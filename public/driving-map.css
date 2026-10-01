@@ -1,0 +1,15 @@
+/* The perspective option projects the existing 2D road map; it adds no building geometry. */
+.route-map--driving .route-map__viewport{background:#e5eee4}
+.route-map--driving .route-map__tiles,.route-map--driving .route-map__lines{inset:auto;will-change:transform}
+.route-map--driving .route-map__route{stroke:#8cb7db;stroke-width:7;opacity:.8}
+.route-map--driving .route-map__route--selected{stroke:#167be5;stroke-width:10;opacity:1;filter:drop-shadow(0 2px 1px #fff) drop-shadow(0 -2px 1px #fff)}
+.route-map__car{filter:drop-shadow(0 3px 4px #173b4966)}
+.route-map__car-halo{fill:#fff;stroke:#166bc8;stroke-width:2;opacity:.95}
+.route-map__car-direction{fill:#166bc8;stroke:#fff;stroke-width:2;stroke-linejoin:round}
+.route-map__car-body{fill:#126fd4;stroke:#fff;stroke-width:2}
+.route-map__car-window{fill:#d9f0ff;stroke:#174d83;stroke-width:1}
+.route-map__car-lights{fill:none;stroke:#fff8cb;stroke-width:2;stroke-linecap:round}
+.route-map__car--heading-unknown .route-map__car-direction{display:none}
+.route-map--driving .route-map__pin{fill:#fff;stroke:#176ec7;stroke-width:3}
+.route-map--driving .route-map__pin-label{fill:#12599f}
+@media(prefers-reduced-motion:reduce){.route-map--driving .route-map__tiles,.route-map--driving .route-map__lines{will-change:auto}}

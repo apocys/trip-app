@@ -66,6 +66,7 @@ display any returned `snappedPoints` to show the difference from selected points
   routes: [{ id, distanceMeters, durationSeconds,
              legs: [{ distanceMeters, durationSeconds }],
              geometry: { type: 'LineString', coordinates: [[lon, lat], ...] },
+             guidance: { status: 'ready' | 'unavailable', steps: [/* below */] },
              tolls: { status: 'unknown', costCents: null },
              fuelCostCents: null, chargingCostCents: null }],
   snappedPoints: [{ coordinates: [lon, lat], distanceMeters: number | null }],
@@ -81,11 +82,62 @@ return an empty leg list when the provider lacks it. OSRM snapped points follow
 origin, each waypoint and destination; malformed or missing stop-route snaps fail
 the preview. TomTom currently returns an empty snapped-point list.
 
-Distance and duration are rounded provider estimates,
-**not a live ETA or turn-by-turn navigation**. Unknown prices remain `null`; no
-fictional cost fallback or synthetic direct-line route is returned on failure.
-The coordinates are sent to FOSSGIS; its public server logs route requests. Link
-both the source policy and “fix the map” from the rendered route.
+Distance and duration are rounded provider estimates, not a guaranteed live ETA.
+Fresh routes with validated guidance can launch embedded foreground driving;
+missing/invalid guidance disables driving without discarding valid preview geometry.
+Unknown prices remain `null`; no fictional cost fallback or synthetic direct-line
+route is returned on failure. Development reference coordinates are sent to
+FOSSGIS; its public server logs route requests. Link both the source policy and
+“fix the map” from the rendered route.
+
+### Provider guidance and foreground session
+
+OSRM is requested with `steps=true`; the optional TomTom route request uses
+`instructionsType=coded`. `server/guidance.mjs` normalizes provider instructions:
+
+```js
+{
+  legIndex, stepIndex, name, ref, destinations,
+  distanceMeters, durationSeconds,
+  geometry: { type: 'LineString', coordinates: [[lon, lat], ...] },
+  maneuver: { type, modifier, location: [lon, lat], bearingBefore, bearingAfter, exit },
+  lanes: [{ indications: ['straight', 'right'], valid: true }]
+}
+```
+
+Leg/step indices are ordered; each leg has departure/arrival and metric totals
+consistent with the route. Step geometry, maneuver locations and adjacent endpoints
+are validated. Road text is bounded to 240 characters and rejects control/bidi
+characters. At most 2,000 steps, 20,000 unique step points, 100,000 total step
+coordinates and 20,000 overview points are accepted. OSRM lanes come only from
+the first intersection at the maneuver, at most 16 lanes with allowlisted
+indications; later intersection lanes are not attached to the current turn.
+TomTom normalizes recognized codes and step slices from its indexed polyline;
+unknown instructions fail guidance closed. Empty lane lists and null bearings/exits
+remain unknown, not invented. No speed limits are supplied.
+
+`createDrivingSession(route,{simulated,waypointLabels})` in
+`public/driving-engine.mjs` validates the normalized route before accepting fixes.
+`update({coordinates,accuracyMeters,timestamp,headingDegrees?,speedMetersPerSecond?,simulated?},{now})`
+returns estimated progress, matched/raw car position, current/next instruction,
+remaining driving distance/time, fix status and waypoint/arrival state. A live
+fix must be no older than 15 seconds, no more than two seconds in the future and
+accurate within 35 m. Forward-window, jump, heading and ambiguity checks prevent
+unreliable fixes from advancing route progress. Three eligible off-route fixes
+spanning at least three seconds can request rerouting; ambiguous fixes do not.
+`continueWaypoint()` is explicit and cannot skip future legs; `stop()` terminates
+the session.
+
+`public/driving-ui.mjs` starts only on a fresh (at most fifteen-minute-old) precise
+route after a tap. Browser `watchPosition` or trusted native `locationWatch`
+supplies continuous foreground fixes. Voice is optional and local-only. Pause,
+End and hidden-page transitions cancel watches/replay/reroutes and require explicit
+Resume. Reroutes use `POST /api/route` with current reliable origin and all remaining
+stops, a 20-second client deadline, 30-second automatic cooldown and at most six
+automatic attempts; manual retries have a five-second cooldown. Server paid budgets
+remain authoritative. Labelled 6× replay uses explicitly simulated fixes, starts
+no GPS and performs no reroutes. Driving guidance is ephemeral and excluded from
+saved historical road snapshots. See [driving limits](../docs/DRIVING.md).
 
 ### Development boundary and request safeguards
 
@@ -99,8 +151,8 @@ before exposing a production service. A public reference server is not a scalabl
 commercial navigation backend or a service availability guarantee.
 
 All upstream origins/paths are fixed in code. Redirects are rejected; timeouts are
-seven seconds including the streamed body; limits are 256 KiB geocoding and 2 MiB
-routing. Geometries are validated and capped at 20,000 points per alternative.
+seven seconds including the streamed body; limits are 256 KiB geocoding and 8 MiB
+routing including maneuver geometry. Geometries are validated and capped at 20,000 points per alternative.
 In-memory caches expire after five minutes with at most 100 entries; identical
 pending requests coalesce. A process-global lane rejects excess requests with
 `busy` rather than queues: starts are spaced at least one second for OSRM (the
@@ -114,7 +166,8 @@ Official documentation verified 2026-10-01:
 
 - [IGN geocoding API and current endpoint](https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/geocodage/), [OpenAPI schema](https://data.geopf.fr/geocodage/openapi.yaml), [IGN terms](https://cartes.gouv.fr/cgu/).
 - [FOSSGIS reference server usage and privacy](https://routing.openstreetmap.de/about.html): attribution, valid user agent, one request/second, no scraping/heavy usage.
-- [OSRM route API](https://project-osrm.org/docs/v5.24.0/api/): alternatives, GeoJSON geometry, snapping radius, `NoRoute`/`NoSegment` statuses.
+- [OSRM route API](https://project-osrm.org/docs/v5.24.0/api/): alternatives, GeoJSON geometry, steps/maneuvers/lanes, snapping radius, `NoRoute`/`NoSegment` statuses.
+- [TomTom coded guidance](https://docs.tomtom.com/routing-api/documentation/tomtom-maps/v1/guidance-instructions): provider instruction fields and codes; account/display entitlements remain unverified.
 
 Deterministic coverage is in `tests/geography.test.mjs`: strict fields/coordinates,
 fixed upstream origins, schema/geometry checks, cache/coalescing/spacing, disabled
@@ -140,7 +193,7 @@ Only these fields are accepted. Dates must both be absent or form a valid increa
 
 `tripWaypointPoints()` projects only label/coordinates for routing. Geometry/order changes invalidate pending roads and quote context, while reservation/contact metadata alone does not change the road identity. `assessTripDrivingDays()` needs one valid provider leg per segment; it aggregates breaks, splits at stays and includes the final destination segment. Unknown metrics remain unknown. Daily driving/date/party warnings do not infer opening windows, arrival time, rest duration, energy feasibility or booking acceptance.
 
-`roadSnapshotForStorage()` whitelists road geometry/legs and local stops, removes expiring provider tickets/quoted costs/inventory, and keeps saved snapshots historical. Reopening retains notes; a fresh explicit road recheck supplies a new quote context. The service worker caches the shell, never these API results.
+`roadSnapshotForStorage()` whitelists road geometry/legs and local stops, removes maneuver guidance and expiring provider tickets/quoted costs/inventory, and keeps saved snapshots historical. Reopening retains notes; a fresh explicit road recheck supplies a new quote context. The service worker caches the shell, never these API results.
 
 ## POST `/api/plan`
 

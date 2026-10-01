@@ -12,3 +12,6 @@
 "Set reminder" = "Créer le rappel";
 "Confirm this action?" = "Confirmer cette action ?";
 "Continue" = "Continuer";
+"Start driving location?" = "Activer le suivi du trajet ?";
+"Follow your journey while this app is open. No background tracking." = "Suivez votre trajet pendant que cette app est ouverte. Aucun suivi en arrière-plan.";
+"Start driving" = "Commencer le trajet";

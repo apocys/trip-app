@@ -55,6 +55,7 @@ struct TripWebView: UIViewRepresentable {
     static func dismantleUIView(_ uiView: WKWebView, coordinator: Coordinator) {
         uiView.stopLoading()
         uiView.configuration.userContentController.removeScriptMessageHandler(forName: "miloroute", contentWorld: .page)
+        coordinator.stopLocationWatch(code: "cancelled", message: "Driving location cancelled")
         coordinator.finishLocation(error: "Location request cancelled")
         coordinator.finishWebConfirm(accepted: false)
     }
@@ -63,12 +64,13 @@ struct TripWebView: UIViewRepresentable {
     (() => {
       if (window.top !== window) return;
       const invoke = (action, payload = {}) => {
-        if (action !== 'cancelLocation' && !navigator.userActivation?.isActive) return Promise.reject(new Error('Use an app button to continue'));
+        if (!['cancelLocation','stopLocationWatch'].includes(action) && !navigator.userActivation?.isActive) return Promise.reject(new Error('Use an app button to continue'));
         return window.webkit.messageHandlers.miloroute.postMessage({action, ...payload});
       };
       Object.defineProperty(window, 'MilorouteNative', {value: Object.freeze({
-        platform: 'ios', supports: Object.freeze(['location','share','notifications','haptics','external']),
-        getLocation: () => invoke('location'), cancelLocation: () => invoke('cancelLocation'), share: payload => invoke('share', payload),
+        platform: 'ios', supports: Object.freeze(['location','locationWatch','share','notifications','haptics','external']),
+        getLocation: () => invoke('location'), cancelLocation: () => invoke('cancelLocation'),
+        startLocationWatch: () => invoke('startLocationWatch'), stopLocationWatch: payload => invoke('stopLocationWatch', payload), share: payload => invoke('share', payload),
         notify: payload => invoke('notify', payload), haptic: () => invoke('haptic'),
         openExternal: payload => invoke('external', payload)
       }), writable: false, configurable: false});
@@ -86,6 +88,12 @@ struct TripWebView: UIViewRepresentable {
         private var webConfirmReply: ((Bool) -> Void)?
         private var locationTimeout: Task<Void, Never>?
         private var locationConsent = false
+        private var watchId: String?
+        private var watchReply: ((Any?, String?) -> Void)?
+        private var watchConsentAlert: UIAlertController?
+        private var watchStartedAt: Date?
+        private var watchTimeout: Task<Void, Never>?
+        private var savedIdleTimerDisabled: Bool?
         private var lastHaptic = Date.distantPast
         private var actionInFlight = false
 
@@ -95,9 +103,14 @@ struct TripWebView: UIViewRepresentable {
             locationManager.delegate = self
             locationManager.desiredAccuracy = kCLLocationAccuracyHundredMeters
             UNUserNotificationCenter.current().delegate = self
+            NotificationCenter.default.addObserver(self, selector: #selector(leaveForeground), name: UIApplication.didEnterBackgroundNotification, object: nil)
+            NotificationCenter.default.addObserver(self, selector: #selector(becameActive), name: UIApplication.didBecomeActiveNotification, object: nil)
+            NotificationCenter.default.addObserver(self, selector: #selector(restoreIdleTimer), name: UIApplication.willResignActiveNotification, object: nil)
         }
 
         func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
+            stopLocationWatch(code: "cancelled", message: "Driving location cancelled")
+            finishLocation(error: "Location request cancelled")
             session.loading = true
             session.issue = nil
         }
@@ -105,6 +118,8 @@ struct TripWebView: UIViewRepresentable {
         func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) { failed(error) }
         func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) { failed(error) }
         func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+            stopLocationWatch(code: "cancelled", message: "Driving location cancelled")
+            finishLocation(error: "Location request cancelled")
             session.loading = false
             session.issue = "Your journey needs a refresh"
         }
@@ -123,6 +138,7 @@ struct TripWebView: UIViewRepresentable {
             guard let url = navigationAction.request.url else { decisionHandler(.cancel); return }
             if navigationAction.targetFrame?.isMainFrame == false { decisionHandler(.allow); return }
             if session.trusts(url) { decisionHandler(.allow); return }
+            stopLocationWatch(code: "cancelled", message: "Driving location cancelled")
             decisionHandler(.cancel)
             if navigationAction.navigationType == .linkActivated { openExternal(url) }
         }
@@ -188,10 +204,18 @@ struct TripWebView: UIViewRepresentable {
                 replyHandler(["cancelled": true], nil)
                 return
             }
+            if action == "stopLocationWatch" {
+                guard watchId != nil, ((payload["watchId"] as? String) == watchId || (payload["watchId"] == nil && watchReply != nil)) else {
+                    replyHandler(["stopped": false], nil); return
+                }
+                stopLocationWatch(code: "cancelled", message: "Driving location cancelled")
+                replyHandler(["stopped": true], nil)
+                return
+            }
             guard UIApplication.shared.applicationState == .active else { replyHandler(nil, "App is inactive"); return }
             switch action {
             case "location":
-                guard locationReply == nil else { replyHandler(nil, "Location request already active"); return }
+                guard locationReply == nil, watchId == nil else { replyHandler(nil, "Location request already active"); return }
                 locationReply = replyHandler
                 locationGeneration += 1
                 let generation = locationGeneration
@@ -204,6 +228,18 @@ struct TripWebView: UIViewRepresentable {
                         self.locationConsent = true
                         self.beginLocation()
                     }
+                }
+            case "startLocationWatch":
+                guard watchId == nil, locationReply == nil else { replyHandler(nil, "Location request already active"); return }
+                watchId = UUID().uuidString
+                watchReply = replyHandler
+                locationGeneration += 1
+                let generation = locationGeneration
+                watchConsentAlert = confirm("Start driving location?", message: "Follow your journey while this app is open. No background tracking.", button: "Start driving") { [weak self] accepted in
+                    guard let self, self.locationGeneration == generation, self.watchId != nil else { return }
+                    self.watchConsentAlert = nil
+                    guard accepted else { self.stopLocationWatch(code: "cancelled", message: "Driving location cancelled"); return }
+                    self.beginLocationWatch()
                 }
             case "share":
                 guard let presenter, !actionInFlight else { replyHandler(nil, "Share sheet unavailable"); return }
@@ -275,7 +311,101 @@ struct TripWebView: UIViewRepresentable {
             default: finishLocation(error: "Location permission disabled")
             }
         }
+        @objc private func becameActive() {
+            if watchId != nil, watchReply != nil, watchConsentAlert == nil,
+               [.authorizedAlways, .authorizedWhenInUse].contains(locationManager.authorizationStatus) {
+                activateLocationWatch()
+            }
+        }
+
+        @objc private func restoreIdleTimer() {
+            if let saved = savedIdleTimerDisabled {
+                UIApplication.shared.isIdleTimerDisabled = saved
+                savedIdleTimerDisabled = nil
+            }
+        }
+
+        @objc private func leaveForeground() {
+            stopLocationWatch(code: "paused", message: "Driving location paused; resume from the app")
+            finishLocation(error: "Location request cancelled")
+        }
+
+        private func beginLocationWatch() {
+            guard watchId != nil, UIApplication.shared.applicationState == .active else {
+                stopLocationWatch(code: "paused", message: "Driving location paused; resume from the app"); return
+            }
+            armWatchTimeout()
+            switch locationManager.authorizationStatus {
+            case .notDetermined: locationManager.requestWhenInUseAuthorization()
+            case .authorizedAlways, .authorizedWhenInUse: activateLocationWatch()
+            default: stopLocationWatch(code: "denied", message: "Location permission disabled")
+            }
+        }
+
+        private func activateLocationWatch() {
+            guard let identifier = watchId, watchReply != nil, UIApplication.shared.applicationState == .active else { return }
+            watchStartedAt = Date()
+            locationManager.desiredAccuracy = kCLLocationAccuracyBestForNavigation
+            locationManager.activityType = .automotiveNavigation
+            locationManager.distanceFilter = kCLDistanceFilterNone
+            locationManager.pausesLocationUpdatesAutomatically = false
+            locationManager.startUpdatingLocation()
+            let reply = watchReply
+            watchReply = nil
+            reply?(["watchId": identifier], nil)
+        }
+
+        private func armWatchTimeout() {
+            watchTimeout?.cancel()
+            let generation = locationGeneration
+            watchTimeout = Task { [weak self] in
+                try? await Task.sleep(nanoseconds: 20_000_000_000)
+                guard !Task.isCancelled, let self, self.locationGeneration == generation, self.watchId != nil else { return }
+                self.stopLocationWatch(code: "timeout", message: "Driving location timed out; resume from the app")
+            }
+        }
+
+        private func emitLocationWatch(_ detail: [String: Any]) {
+            guard let webView, session.trusts(webView.url), let origin = session.origin else { return }
+            webView.callAsyncJavaScript(
+                "if (new URL(origin).origin === window.location.origin) window.dispatchEvent(new CustomEvent('miloroute-location', {detail}));",
+                arguments: ["origin": origin.absoluteString, "detail": detail], in: nil, in: .page,
+                completionHandler: nil)
+        }
+
+        func stopLocationWatch(code: String, message: String) {
+            guard let identifier = watchId else { return }
+            watchId = nil
+            locationGeneration += 1
+            let reply = watchReply
+            watchReply = nil
+            watchStartedAt = nil
+            watchTimeout?.cancel()
+            watchTimeout = nil
+            locationManager.stopUpdatingLocation()
+            locationManager.desiredAccuracy = kCLLocationAccuracyHundredMeters
+            locationManager.activityType = .other
+            locationManager.pausesLocationUpdatesAutomatically = true
+            restoreIdleTimer()
+            if let alert = watchConsentAlert {
+                watchConsentAlert = nil
+                actionInFlight = false
+                alert.dismiss(animated: false)
+            }
+            if let reply { reply(nil, message) }
+            else { emitLocationWatch(["watchId": identifier, "error": ["code": code, "message": message]]) }
+        }
+
         func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+            if watchId != nil {
+                switch manager.authorizationStatus {
+                case .authorizedAlways, .authorizedWhenInUse:
+                    if watchConsentAlert == nil { activateLocationWatch() }
+                case .denied, .restricted: stopLocationWatch(code: "denied", message: "Location permission disabled")
+                default: break
+                }
+                return
+            }
             guard locationReply != nil else { return }
             switch manager.authorizationStatus {
             case .authorizedAlways, .authorizedWhenInUse: manager.requestLocation()
@@ -284,6 +414,26 @@ struct TripWebView: UIViewRepresentable {
             }
         }
         func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+            if let identifier = watchId {
+                guard watchReply == nil, let startedAt = watchStartedAt,
+                      UIApplication.shared.applicationState == .active else { return }
+                guard let location = locations.last, location.horizontalAccuracy >= 0,
+                      location.horizontalAccuracy.isFinite, CLLocationCoordinate2DIsValid(location.coordinate),
+                      location.timestamp >= startedAt, abs(location.timestamp.timeIntervalSinceNow) < 20 else { return }
+                armWatchTimeout()
+                if savedIdleTimerDisabled == nil {
+                    savedIdleTimerDisabled = UIApplication.shared.isIdleTimerDisabled
+                    UIApplication.shared.isIdleTimerDisabled = true
+                }
+                let heading: Any = location.course.isFinite && location.course >= 0 && location.course < 360 ? location.course : NSNull()
+                let speed: Any = location.speed.isFinite && location.speed >= 0 ? location.speed : NSNull()
+                emitLocationWatch(["watchId": identifier, "position": [
+                    "latitude": location.coordinate.latitude, "longitude": location.coordinate.longitude,
+                    "accuracy": location.horizontalAccuracy, "heading": heading, "speed": speed,
+                    "timestamp": location.timestamp.timeIntervalSince1970 * 1000]])
+                return
+            }
+            guard locationReply != nil else { return }
             guard let location = locations.last, location.horizontalAccuracy >= 0,
                   abs(location.timestamp.timeIntervalSinceNow) < 120 else { finishLocation(error: "Location unavailable"); return }
             let reply = locationReply
@@ -291,8 +441,16 @@ struct TripWebView: UIViewRepresentable {
             reply?(["latitude": location.coordinate.latitude, "longitude": location.coordinate.longitude,
                     "accuracy": location.horizontalAccuracy, "timestamp": location.timestamp.timeIntervalSince1970 * 1000], nil)
         }
-        func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) { finishLocation(error: "Location unavailable") }
+        func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
+            if watchId != nil {
+                // A temporary missing fix keeps the bounded timer alive; never invent a position.
+                if (error as? CLError)?.code == .locationUnknown { return }
+                let denied = (error as? CLError)?.code == .denied
+                stopLocationWatch(code: denied ? "denied" : "unavailable", message: denied ? "Location permission disabled" : "Driving location unavailable")
+            } else { finishLocation(error: "Location unavailable") }
+        }
         func finishLocation(error: String) {
+            guard locationReply != nil else { return }
             let reply = locationReply; locationReply = nil
             locationGeneration += 1
             if let alert = locationConsentAlert {

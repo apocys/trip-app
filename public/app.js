@@ -1,3 +1,5 @@
+import {createDrivingController} from './driving-ui.mjs';
+import {drivingMessages} from './driving-i18n.mjs';
 import {chargingSearchPoints,chargingPointsMatching,chargingStationPoint,chargingStationSource,canAddChargingStop} from './charging-search.mjs';
 import {chargingPlanningMessages} from './charging-planning-i18n.mjs';
 import {createFuelSearch} from './fuel-ui.mjs';
@@ -53,7 +55,7 @@ let planningMode = 'precise';
 let precisePlanner;
 let visuals = null;
 let mobile;
-let livePlanner,evQuotes,tripStops,fuelSearch;
+let livePlanner,evQuotes,tripStops,fuelSearch,driving;
 let handoffs=null;
 let chargingController = null;
 let motionPaused = false;
@@ -62,7 +64,7 @@ let chargingData = null;
 let chargingContextKey='',chargingQueryLabel='';
 const storageKey = 'miloroute.saved-trips.v1';
 
-function t(key) { return chargingPlanningMessages[language][key] ?? fuelMessages[language][key] ?? tripStopMessages[language][key] ?? liveMessages[language][key] ?? evMessages[language][key] ?? shellMessages[language][key] ?? mobileMessages[language][key] ?? locationMessages[language][key] ?? messages[language][key] ?? key; }
+function t(key) { return drivingMessages[language][key] ?? chargingPlanningMessages[language][key] ?? fuelMessages[language][key] ?? tripStopMessages[language][key] ?? liveMessages[language][key] ?? evMessages[language][key] ?? shellMessages[language][key] ?? mobileMessages[language][key] ?? locationMessages[language][key] ?? messages[language][key] ?? key; }
 function escapeHtml(value) { return String(value ?? '').replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character])); }
 function money(cents) { return new Intl.NumberFormat(language === 'fr' ? 'fr-FR' : 'en-IE', {style:'currency',currency:'EUR',maximumFractionDigits:2}).format(cents / 100); }
 function duration(minutes) { const rounded = Math.round(minutes); return `${Math.floor(rounded / 60)}h${rounded % 60 ? ` ${String(rounded % 60).padStart(2,'0')}m` : ''}`; }
@@ -242,7 +244,7 @@ function translate() {
   element('language-switch').textContent = language === 'en' ? 'FR' : 'EN';
   element('language-switch').setAttribute('aria-label',language === 'en' ? 'Passer en français' : 'Switch to English');
   updateRange(); renderResults(); renderSaved();
-  updateModeLabels();precisePlanner?.refresh();livePlanner?.render();evQuotes?.render();tripStops?.render();fuelSearch?.refreshContext();refreshChargingContext();renderPlaces();renderServices();renderCharging();hydrateIcons();hydrateMilo();
+  updateModeLabels();precisePlanner?.refresh();livePlanner?.render();evQuotes?.render();tripStops?.render();fuelSearch?.refreshContext();refreshChargingContext();renderPlaces();renderServices();renderCharging();driving?.refresh();hydrateIcons();hydrateMilo();
 }
 function updateRange() { element('daily-hours-value').textContent = `${value('dailyHours')} h`;element('preferences-summary').textContent=`${value('dailyHours')} ${t('perDay')} · ${t(value('vehicle')==='ev'?'electric':value('vehicle'))}`; }
 function defaultDate() { const date = new Date(); date.setDate(date.getDate() + 7); const parts = new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date); return `${parts.find(part => part.type === 'year').value}-${parts.find(part => part.type === 'month').value}-${parts.find(part => part.type === 'day').value}`; }
@@ -365,7 +367,7 @@ function initializePreciseExperience() {
       /** @type {HTMLButtonElement} */(form.querySelector('button[type="submit"]')).disabled=busy;
       if(busy){element('search-title').textContent=`${t('routeSearching')} · ${destination}`;element('search-description').textContent=t('routeSearchNote');if(!searchDialog.open)searchDialog.showModal();setMiloState(/** @type {HTMLImageElement} */(searchDialog.querySelector('img')),'think');}
       else{searchDialog.close();resetMilo(/** @type {HTMLImageElement} */(searchDialog.querySelector('img')));}
-    },onChange:snapshot=>{document.body.dataset.routeReady=String(Boolean(snapshot));renderNavigation(snapshot);tripStops.setRouteSnapshot(snapshot);livePlanner.setSnapshot(planningMode==='precise'?snapshot:null);/** @type {HTMLButtonElement} */(element('save-road')).disabled=!snapshot;hydrateMilo(element('road-details'));if(!snapshot)clearCharging();fuelSearch?.refreshContext();refreshChargingContext();},
+    },onDrivingFollowChanged:value=>driving?.followChanged(value),onChange:snapshot=>{driving?.syncSnapshot(snapshot);document.body.dataset.routeReady=String(Boolean(snapshot));renderNavigation(snapshot);tripStops.setRouteSnapshot(snapshot);livePlanner.setSnapshot(planningMode==='precise'?snapshot:null);/** @type {HTMLButtonElement} */(element('save-road')).disabled=!snapshot;hydrateMilo(element('road-details'));if(!snapshot)clearCharging();fuelSearch?.refreshContext();refreshChargingContext();},
     onReady:kind=>{if(kind==='route'){toast(t('routeReady'));tripAlert({title:t('routeReadyAlert'),body:t('routeReadyBody'),kind:'success'});}else setMiloState(/** @type {HTMLImageElement} */(element('road-details').querySelector('img')),'hop');}
   });
   fuelSearch=createFuelSearch({container:element('fuel-options'),controls:element('fuel-controls'),button:element('refresh-fuel'),t,getLanguage:()=>language,getContext:()=>({origin:precisePlanner.getPoint('origin'),destination:precisePlanner.getPoint('destination'),stops:tripStops.getStops(),vehicle:value('vehicle'),sample:planningMode==='sample'}),onAddBreak:candidate=>{const added=tripStops.addBreak(candidate);if(added){showView('planner');element('trip-stops').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}return added;},onFeedback:toast});
@@ -489,14 +491,15 @@ function renderNavigation(snapshot) {
   catch{actions.hidden=true;return;}
   actions.innerHTML=`<div class="navigation-button-row"><button class="primary-button" id="navigate-route" type="button">${icon('route')}${escapeHtml(t('navigate'))}</button><button class="secondary-button" id="share-route" type="button">${icon('share')}${escapeHtml(t('shareTrip'))}</button><button class="round-button" id="copy-route" type="button" aria-label="${escapeHtml(t('copyLink'))}">${icon('copy')}</button></div>`;
   element('navigate-route').addEventListener('click',()=>{
-    openNavigationHandoffs(handoffs);
+    openNavigationHandoffs(handoffs,true);
   });
   const shareText=navigationShareText(handoffs,t('navigationPart')),copyText=handoffs.google.length===1?handoffs.google[0].url:shareText;
   element('copy-route').addEventListener('click',()=>{void mobile.copy(copyText);});
   element('share-route').addEventListener('click',()=>{void mobile.share({title:'Miloroute',text:shareText,url:handoffs.google[0].url,copyText});});
 }
-function openNavigationHandoffs(selected) {
+function openNavigationHandoffs(selected,embedded=false) {
   element('navigation-links').innerHTML=selected.google.map((part,index)=>`<a class="navigation-provider" href="${escapeHtml(part.url)}" target="_blank" rel="noopener noreferrer">${icon('route')}<span><strong>Google Maps${selected.google.length>1?' · '+escapeHtml(t('navigationPart'))+' '+(index+1):''}</strong><small>${escapeHtml(part.origin.label)} → ${escapeHtml(part.destination.label)}</small></span>${icon('external')}</a>`).join('')+selected.legs.map((leg,index)=>`<div class="navigation-leg"><p>${selected.legs.length>1?escapeHtml(t('navigationLeg'))+' '+(index+1)+' · ':''}${escapeHtml(leg.destination.label)}</p><div class="navigation-button-row"><a class="secondary-button" href="${escapeHtml(leg.appleUrl)}" target="_blank" rel="noopener noreferrer">${icon('compass')}Apple Maps</a><a class="secondary-button" href="${escapeHtml(leg.wazeUrl)}" target="_blank" rel="noopener noreferrer">${icon('route')}Waze</a></div></div>`).join('');
+  if(embedded){const current=precisePlanner.snapshot(),stamp=Date.parse(current?.result?.fetchedAt??''),hasGuidance=current?.result?.routes?.find(route=>route.id===current.selectedRouteId)?.guidance?.status==='ready',ready=hasGuidance&&Number.isFinite(stamp)&&Date.now()-stamp<=900000&&stamp<=Date.now()+2000;element('navigation-links').insertAdjacentHTML('afterbegin',`<section class="drive-launch"><div class="drive-launch-actions"><button type="button" class="primary-button" data-driving-start ${ready?'':'disabled'}>${icon('car')}${escapeHtml(t('driveStart'))}</button><button type="button" class="secondary-button" data-driving-preview ${ready?'':'disabled'}>${icon('route')}${escapeHtml(t('drivePreview'))}</button></div><p>${escapeHtml(t(ready?'driveGPSNote':hasGuidance?'driveOld':'driveMissing'))}</p><p>${escapeHtml(t('driveReplayNote'))}</p></section>`);for(const [selector,simulated] of /** @type {[string,boolean][]} */([['[data-driving-start]',false],['[data-driving-preview]',true]]))element('navigation-links').querySelector(selector).addEventListener('click',()=>{if(driving.start({simulated}))/** @type {HTMLDialogElement} */(element('navigation-dialog')).close();});}
   /** @type {HTMLDialogElement} */(element('navigation-dialog')).showModal();mobile?.vibrate();
 }
 function renderAlerts(items) {
@@ -512,6 +515,7 @@ function initializeMobileExperience() {
   },onLocation:(target,point)=>{if(target==='map')precisePlanner.focusUserLocation(point,point.accuracyMeters);else{precisePlanner.setPoint(target,point);precisePlanner.setUserLocation(point,point.accuracyMeters);}mobile.vibrate();},onFeedback:toast,onNotifications:renderAlerts,onBusy:busy=>{
     for(const id of ['use-location','map-locate']){/** @type {HTMLButtonElement} */(element(id)).disabled=busy;element(id).setAttribute('aria-busy',String(busy));}
   }});
+  driving=createDrivingController({container:element('driving-ui'),t,getLanguage:()=>language,getSnapshot:()=>planningMode==='precise'?precisePlanner.snapshot():null,onMapState:value=>precisePlanner.setDrivingState(value),onMapRoute:route=>precisePlanner.setDrivingRoute(route),onMapFocus:()=>precisePlanner.focusDriving(),onFeedback:toast});
   renderAlerts(mobile.listNotifications());
   for(const id of ['use-location','map-locate'])element(id).addEventListener('click',()=>{void mobile.locate(id==='map-locate'?'map':'origin');});
   // A typed address, new pin or swap supersedes a pending device location.

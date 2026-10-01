@@ -77,7 +77,7 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
     const capabilities = geographyProvider.capabilities?.() ?? { geocoding: 'unknown', reverseGeocoding: 'unknown', routing: 'unknown' };
     const budget=await publicBudget();
     const gates = { configuredRouting: capabilities.routing === 'configured', routingBudget: capabilities.routingProvider!=='tomtom'||budget.providers.routing?.enabled===true, addressUsage: capabilities.geocoding === 'enabled' && (!production || env.TRIP_IGN_USAGE_APPROVED === 'true'), visualRights: env.TRIP_VISUAL_RIGHTS_APPROVED === 'true', privacyReview: env.TRIP_PRIVACY_APPROVED === 'true' };
-    return { status: Object.values(gates).every(Boolean) ? 'ready' : 'not-ready', deploymentScope: 'road-planner-with-external-navigation', gates, capabilities, fullProductReady: false, remaining: ['hotel-inventory-and-booking', 'toll-and-energy-cost-provider', 'native-device-release-validation'], upstreamHealth: 'not-probed' };
+    return { status: Object.values(gates).every(Boolean) ? 'ready' : 'not-ready', deploymentScope: 'road-planner-with-foreground-driving', gates, capabilities, fullProductReady: false, remaining: ['hotel-inventory-and-booking', 'toll-and-energy-cost-provider', 'whole-trip-stop-energy-optimizer', 'physical-driving-and-background-navigation-validation', 'native-device-release-validation'], upstreamHealth: 'not-probed' };
   };
   const allowApi = req => {
     const forwarded = req.headers['x-miloroute-client-ip'];

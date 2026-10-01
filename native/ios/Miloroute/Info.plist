@@ -13,7 +13,7 @@
 <key>LSRequiresIPhoneOS</key><true/>
 <key>MilorouteAppOrigin</key><string>$(MILOROUTE_APP_ORIGIN)</string>
 <key>WKAppBoundDomains</key><array><string>$(MILOROUTE_APP_HOST)</string></array>
-<key>NSLocationWhenInUseUsageDescription</key><string>Find your departure point when you tap Use my location. Your location is never tracked in the background.</string>
+<key>NSLocationWhenInUseUsageDescription</key><string>Set your departure or follow your journey after you tap a location button. Your location is never tracked in the background.</string>
 <key>UIApplicationSceneManifest</key><dict><key>UIApplicationSupportsMultipleScenes</key><false/></dict>
 <key>UILaunchScreen</key><dict><key>UIColorName</key><string></string></dict>
 <key>UISupportedInterfaceOrientations</key><array><string>UIInterfaceOrientationPortrait</string><string>UIInterfaceOrientationLandscapeLeft</string><string>UIInterfaceOrientationLandscapeRight</string></array>

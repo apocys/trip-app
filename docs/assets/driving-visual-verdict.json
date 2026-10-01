@@ -1,0 +1,14 @@
+{
+  "score": 93,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Driving replaces the planning sheet with a green maneuver card, blue road and car, while retaining the established map-first Miloroute identity.",
+    "At 320 px long destinations truncate visually; their accessible labels retain the complete place name.",
+    "The raster road map provides heading-up camera motion; it does not show true 3D buildings."
+  ],
+  "suggestions": [
+    "Retain the clearly labelled replay and actual provider lane indications during device acceptance."
+  ],
+  "reasoning": "English and French phone/desktop views show readable turns, visible car and roads, and unobstructed destination controls. The earlier touch-size and overlapping-toast defects are corrected."
+}

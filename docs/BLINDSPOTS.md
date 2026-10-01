@@ -25,7 +25,7 @@ A fixture demo can proceed with clear labels and bounded scenarios while live-re
 | P0 | Rerouting automatically removes or cancels a booked stay | Financial loss and loss of accommodation | Booking locks, trip revisions, visible conflict, deliberate user/provider cancellation confirmation. | Trip state |
 | P0 | A click or call is treated as a completed booking | Traveller arrives without a reservation | Distinct handoff/call/confirmed states; user confirmation or approved provider receipt; explicit dates/party/reference. | Booking |
 | P0 | Personal trip identifiers or share links reveal exact travel history | Location privacy harm | Authorization tests, opaque scoped tokens, expiry/revoke, separate ownership/share access, minimal retention, redacted logs. | Platform/privacy |
-| P0 | A web/PWA is advertised as dependable continuous navigation | Guidance stops with background/lock/offline use | Web planner positioning; native SDK stage and physical-device lifecycle tests before navigation claims. | Mobile |
+| P0 | A web/PWA is advertised as dependable continuous navigation | Guidance stops with background/lock/offline use | Label foreground-only guidance; pause on background/lock, require explicit Resume, and perform physical-device lifecycle/offline/audio tests before dependable-navigation claims. | Mobile |
 | P1 | Missing toll, parking, hotel tax, or charging fee becomes zero | “Cheapest” result is artificially low | Explicit unknown components/incomplete totals; no cheapest-confirmed ranking for incomplete prices; tariff and invoice reconciliation. | Cost engine |
 | P1 | Cash spent and consumed energy are mixed | Double-counting or apparent savings from an empty tank | Separate views; equal terminal reserve or visible adjustment; disclosed initial-energy valuation. | Cost engine |
 | P1 | Fixed cent precision implies future certainty | Trust loss when traffic/prices change | Integer/decimal tariff arithmetic; estimates and intervals; round at proper boundaries; avoid “guaranteed savings.” | Product/cost |
@@ -102,7 +102,7 @@ Go for the stated supported vehicle/operator/payment coverage after real energy/
 
 ### Active navigation
 
-Go after SDK rights, supported-device/OS field tests, background/lock-screen/offline/audio/permission behavior, route restrictions, safe rerouting, and relevant app-store/car-screen approvals. A web planner with a map is not the required evidence.
+Embedded foreground navigation now consumes validated OSRM steps or recognized optional TomTom coded instructions. Go for a stated supported driving scope only after source/display rights, actual backend coverage and supported-device/OS field tests, including audio, permissions, signal loss, route restrictions and safe rerouting. A labelled 6× replay exercises the UI/engine, not real GPS or road safety. Background/lock-screen/offline navigation, true 3D buildings and car-screen approvals remain open; the current session pauses on background. Continuous native fix delivery and physical driving remain unverified.
 
 ## 5. Questions for provider trials, not blockers for the first build
 
@@ -173,3 +173,14 @@ The fixed-Lyon precise-search gap is corrected. Twenty reported stations around 
 ### Charging-break boundary
 
 The endpoint-only search gap is corrected, but filtering a reported CCS/Type 2 point by nominal power cannot prove the car accepts that power, that the plug works, or that a bay is free on arrival. Connector and power must match on the same point, never different plugs at the station. Unknown power stays visible only without a minimum threshold. Filters apply to the returned bounded subset, not all nearby stations. A selected station is a planned address, not an executable charge schedule: battery reserve, usable energy, charger reachability, dwell time, setup/waiting, backups and tariff eligibility remain separate optimizer gates. Changing filters clears old session quotes; drafts never preserve occupancy or ephemeral tariffs as current facts.
+
+
+## Embedded-driving findings
+
+- Maneuver geometry is a separate contract from a drawable route. Missing, malformed, discontinuous or oversized steps disable embedded driving while retaining a valid preview. Unrecognized TomTom codes stay unavailable rather than becoming guessed turns. Validate roundabouts, slip roads, legal restrictions and motorway direction against actual coverage.
+- Road matching cannot infer the correct level/carriageway from a nearby fix alone. Freshness, accuracy, heading, forward progress and jump/ambiguity guards suppress misleading progress, but require tunnel/parallel-road/interchange/loop field tests. Lane arrows are source-reported; no speed limits or dependable traffic are inferred.
+- Planned stop arrival pauses the watch and requires Continue. A point is still not a legal entrance, open venue, reserved room or available plug. Driving ETA excludes dwell/check-in/charging and cannot certify an arrival window.
+- Rerouting transmits the current reliable point and remaining itinerary to the selected route provider after driving is started. It preserves remaining stops, has a 20-second client deadline and bounded automatic retries; vendor caps and log/privacy review remain required. Client cooldowns cannot establish an invoice ceiling or distributed availability.
+- Optional voice uses an available local English/French speech voice. Device availability, language, interruption, audio routing and errors need phone tests; unavailable voice must not silently use a cloud fallback.
+- Pause/End/background revoke GPS, pending reroutes, replay and voice. Late callbacks must not reopen a session. Browser wake locks and native idle-sleep restoration are best-effort features requiring runtime evidence. Native foreground-only compilation and consent/denial/cancellation checks do not prove a valid continuous fix.
+- Perspective rotates/transforms an IGN 2D raster and route overlay. It does not supply 3D terrain/buildings, offline tiles, reliable background guidance, speed cameras, social traffic reports or Waze/Google parity. The car in 6× replay is explicitly simulated.

@@ -38,7 +38,7 @@ test('route preview preserves provider geometry and unknown money/traffic rather
   assert.equal(result.status, 'ready'); assert.equal(result.dataMode, 'provider-reference');
   assert.equal(result.routes[0].distanceMeters, 931123); assert.equal(result.routes[0].durationSeconds, 31002);
   assert.equal(result.routes[0].tolls.costCents, null); assert.equal(result.routes[0].fuelCostCents, null);
-  assert.equal(result.traffic, 'unknown'); assert.match(result.disclosure, /not navigation/);
+  assert.equal(result.traffic, 'unknown'); assert.match(result.disclosure, /Development.*no guaranteed live ETA/);
   assert.equal(upstream.href.startsWith(ROUTE_ENDPOINT), true); assert.equal(upstream.searchParams.get('radiuses'), '1000;1000');
   assert.equal(upstream.searchParams.get('overview'), 'full');
   assert.equal(result.snappedPoints[0].distanceMeters, 15);

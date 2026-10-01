@@ -14,7 +14,7 @@ export function validPoint(point) {return Boolean(point && typeof point.label===
 const escaped=value=>String(value??'').replace(/[&<>"']/g,character=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
 const https=value=>{try{const url=new URL(value);return url.protocol==='https:'&&!url.username&&!url.password?url.href:null;}catch{return null;}};
 
-export function createPrecisePlanner({t,getLanguage,getPreferences,onBusy,onChange,onFeedback,onReady,getStops=()=>[]}) {
+export function createPrecisePlanner({t,getLanguage,getPreferences,onBusy,onChange,onFeedback,onReady,getStops=()=>[],onDrivingFollowChanged=value=>{}}) {
   const inputs={origin:document.getElementById('location-origin'),destination:document.getElementById('location-destination')};
   const lists={origin:document.getElementById('origin-matches'),destination:document.getElementById('destination-matches')};
   const notes={origin:document.getElementById('origin-confirmed'),destination:document.getElementById('destination-confirmed')};
@@ -23,7 +23,7 @@ export function createPrecisePlanner({t,getLanguage,getPreferences,onBusy,onChan
   const points={origin:null,destination:null};
   const lookups={origin:null,destination:null};
   let generation=0,controller=null,result=null,selectedId='',pickTarget=null,restoredUnverified=false;
-  const map=createRouteMap(document.getElementById('road-map'),{getLabel:t,onPointSelected:point=>{
+  const map=createRouteMap(document.getElementById('road-map'),{getLabel:t,onDrivingFollowChanged,onPointSelected:point=>{
     if(!pickTarget)return;
     const key=pickTarget;
     setPoint(key,{label:t('mapPin'),coordinates:/** @type {[number,number]} */(point.coordinates)});
@@ -139,5 +139,5 @@ export function createPrecisePlanner({t,getLanguage,getPreferences,onBusy,onChan
     for(const key of ['origin','destination']){inputs[key].value=points[key]?.label??'';lists[key].replaceChildren();lists[key].hidden=true;renderPoint(key);}
     invalidate();map.setPoints(points.origin,points.destination);onFeedback('');
   }
-  return {refreshStops:({invalidateRoad=true}={})=>{if(invalidateRoad)invalidate();map.setStops(tripWaypointPoints(getStops()));if(!invalidateRoad)render();},setActive:active=>{if(!active)stopPicking();map.setActive(active);},swap,focusUserLocation:(point,accuracyMeters)=>map.focusUserLocation(point,accuracyMeters),setUserLocation:(point,accuracyMeters)=>map.setUserLocation(point,accuracyMeters),plan,render,snapshot,restore,getPoint:key=>points[key]?structuredClone(points[key]):null,setPoint,refresh:()=>{renderPoint('origin');renderPoint('destination');render();map.fit();},cancel:()=>{generation++;controller?.abort();},reset:()=>{stopPicking();map.setUserLocation(null);for(const key of ['origin','destination']){lookups[key]?.abort();points[key]=null;/** @type {HTMLInputElement} */(inputs[key]).value='';lists[key].hidden=true;renderPoint(key);}invalidate();map.setPoints(null,null);},fit:()=>map.fit()};
+  return {setDrivingState:value=>map.setDrivingState(value),focusDriving:()=>map.focusDriving(),setDrivingRoute:route=>{map.setRoutes(route?[route]:result?.routes??[],route?.id??selectedId);},refreshStops:({invalidateRoad=true}={})=>{if(invalidateRoad)invalidate();map.setStops(tripWaypointPoints(getStops()));if(!invalidateRoad)render();},setActive:active=>{if(!active)stopPicking();map.setActive(active);},swap,focusUserLocation:(point,accuracyMeters)=>map.focusUserLocation(point,accuracyMeters),setUserLocation:(point,accuracyMeters)=>map.setUserLocation(point,accuracyMeters),plan,render,snapshot,restore,getPoint:key=>points[key]?structuredClone(points[key]):null,setPoint,refresh:()=>{renderPoint('origin');renderPoint('destination');render();map.fit();},cancel:()=>{generation++;controller?.abort();},reset:()=>{stopPicking();map.setUserLocation(null);for(const key of ['origin','destination']){lookups[key]?.abort();points[key]=null;/** @type {HTMLInputElement} */(inputs[key]).value='';lists[key].hidden=true;renderPoint(key);}invalidate();map.setPoints(null,null);},fit:()=>map.fit()};
 }
