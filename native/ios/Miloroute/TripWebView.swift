@@ -270,7 +270,11 @@ struct TripWebView: UIViewRepresentable {
                 guard let value = payload["url"] as? String, let url = URL(string: value), safeExternal(url) else {
                     replyHandler(nil, "Invalid external URL"); return
                 }
-                UIApplication.shared.open(url, options: [:]) { opened in replyHandler(["opened": opened], nil) }
+                let organicRoute = url.scheme == "https" && url.host?.lowercased() == "omaps.app" && url.path == "/route"
+                guard !organicRoute || url.port == nil else { replyHandler(nil, "Invalid external URL"); return }
+                // Route links must reach the installed app; the website interprets /route as a map slug.
+                let options: [UIApplication.OpenExternalURLOptionsKey: Any] = organicRoute ? [.universalLinksOnly: true] : [:]
+                UIApplication.shared.open(url, options: options) { opened in replyHandler(["opened": opened], nil) }
             case "notify":
                 guard let title = payload["title"] as? String, !title.isEmpty, title.count <= 120,
                       let body = payload["body"] as? String, !body.isEmpty, body.count <= 500,

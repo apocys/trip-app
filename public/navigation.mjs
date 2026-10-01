@@ -35,9 +35,19 @@ function waze(destination) {
   url.searchParams.set('navigate','yes');url.searchParams.set('utm_source','miloroute');
   return bounded(url);
 }
+/** Basic Organic Maps universal link. Its current route parser accepts exactly two confirmed coordinate points. */
+function organic(origin,destination) {
+  if(!origin.coordinates||!destination.coordinates)return null;
+  const url=new URL('https://omaps.app/route');
+  // Order is part of the documented/native v1 parser contract.
+  url.searchParams.set('sll',location(origin));url.searchParams.set('saddr',origin.label);
+  url.searchParams.set('dll',location(destination));url.searchParams.set('daddr',destination.label);
+  url.searchParams.set('type','vehicle');
+  return url.href.length<=NAVIGATION_URL_LIMIT?url.href:null;
+}
 /**
  * All stops are preserved in order. Google chunks overlap at their end/start point.
- * Apple is exported per leg for broad OS compatibility. Waze starts at the device's current location.
+ * Apple and Organic Maps are exported per leg for broad app compatibility. Waze starts at the device's current location.
  * @param {{origin:NavigationPoint,destination:NavigationPoint,stops?:NavigationPoint[]}} itinerary
  */
 export function buildNavigationHandoffs({origin,destination,stops=[]}) {
@@ -48,7 +58,7 @@ export function buildNavigationHandoffs({origin,destination,stops=[]}) {
     const end=Math.min(start+GOOGLE_WAYPOINT_LIMIT+1,points.length-1),intermediate=points.slice(start+1,end);
     googleChunks.push({url:google(points[start],points[end],intermediate),origin:points[start],destination:points[end],stops:intermediate});
   }
-  const legs=points.slice(1).map((point,index)=>({origin:points[index],destination:point,googleUrl:google(points[index],point),appleUrl:apple(points[index],point),wazeUrl:waze(point)}));
+  const legs=points.slice(1).map((point,index)=>{const organicUrl=organic(points[index],point);return {origin:points[index],destination:point,googleUrl:google(points[index],point),appleUrl:apple(points[index],point),wazeUrl:waze(point),organicUrl,organicAppUrl:organicUrl?`om://route?${new URL(organicUrl).searchParams.toString()}`:null};});
   return {google:googleChunks,legs,recalculated:true};
 }
 

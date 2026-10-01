@@ -83,14 +83,15 @@ origin, each waypoint and destination; malformed or missing stop-route snaps fai
 the preview. TomTom currently returns an empty snapped-point list.
 
 Distance and duration are rounded provider estimates, not a guaranteed live ETA.
-Fresh routes with validated guidance can launch embedded foreground driving;
-missing/invalid guidance disables driving without discarding valid preview geometry.
+Fresh routes with validated guidance can launch secondary labelled road replay;
+missing/invalid guidance disables replay without discarding valid preview geometry.
+Current navigation delegates to external apps; live embedded driving is not exposed.
 Unknown prices remain `null`; no fictional cost fallback or synthetic direct-line
 route is returned on failure. Development reference coordinates are sent to
 FOSSGIS; its public server logs route requests. Link both the source policy and
 “fix the map” from the rendered route.
 
-### Provider guidance and foreground session
+### Provider guidance, replay and retained foreground prototype
 
 OSRM is requested with `steps=true`; the optional TomTom route request uses
 `instructionsType=coded`. `server/guidance.mjs` normalizes provider instructions:
@@ -128,16 +129,33 @@ spanning at least three seconds can request rerouting; ambiguous fixes do not.
 `continueWaypoint()` is explicit and cannot skip future legs; `stop()` terminates
 the session.
 
-`public/driving-ui.mjs` starts only on a fresh (at most fifteen-minute-old) precise
-route after a tap. Browser `watchPosition` or trusted native `locationWatch`
-supplies continuous foreground fixes. Voice is optional and local-only. Pause,
+The product exposes only secondary labelled replay through `public/driving-ui.mjs`,
+on a fresh (at most fifteen-minute-old) precise route after a tap. The following
+continuous-GPS behavior remains retained prototype code/tests, with no live launch
+in the product UI: browser `watchPosition` or trusted native `locationWatch`
+supplies continuous foreground fixes; voice is optional and local-only. Pause,
 End and hidden-page transitions cancel watches/replay/reroutes and require explicit
 Resume. Reroutes use `POST /api/route` with current reliable origin and all remaining
 stops, a 20-second client deadline, 30-second automatic cooldown and at most six
 automatic attempts; manual retries have a five-second cooldown. Server paid budgets
 remain authoritative. Labelled 6× replay uses explicitly simulated fixes, starts
 no GPS and performs no reroutes. Driving guidance is ephemeral and excluded from
-saved historical road snapshots. See [driving limits](../docs/DRIVING.md).
+saved historical road snapshots. See [replay/prototype limits](../docs/DRIVING.md).
+
+### External-navigation export
+
+`buildNavigationHandoffs()` in `public/navigation.mjs` preserves confirmed places
+in Google overlapping parts and ordered per-leg links. Google Maps and Waze are
+the primary navigation choices, with Apple Maps and basic Organic Maps alternatives.
+Organic Maps links use `https://omaps.app/route` with ordered `sll`, `saddr`, `dll`,
+`daddr`, `type=vehicle` parameters; both endpoints require confirmed coordinates,
+serialized latitude first. A missing point or overlong URL returns `organicUrl:null`
+for that leg. The current native parser/iOS adapter supports the basic two-point
+form used here; documented v2 multi-point support is not assumed. No SDK or map
+binaries are installed/reused. The external app recalculates its own roads/times;
+Miloroute geometry and prices are not transferred. Installed app/regional map
+availability and opening behavior need physical-device acceptance. See
+[mobile export bounds](../docs/MOBILE.md#navigation-handoff).
 
 ### Development boundary and request safeguards
 
@@ -163,6 +181,8 @@ processes require a shared limiter before any wider deployment. No search or
 route results are persisted, and expired cache data is not served after failure.
 
 Official documentation verified 2026-10-01:
+
+- [Organic Maps API](https://omaps.app/api) and [current route parser](https://github.com/organicmaps/organicmaps/blob/master/libs/map/mwm_url.cpp): basic installed-app two-point route handoff; v2 multi-point support is not assumed.
 
 - [IGN geocoding API and current endpoint](https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/geocodage/), [OpenAPI schema](https://data.geopf.fr/geocodage/openapi.yaml), [IGN terms](https://cartes.gouv.fr/cgu/).
 - [FOSSGIS reference server usage and privacy](https://routing.openstreetmap.de/about.html): attribution, valid user agent, one request/second, no scraping/heavy usage.
@@ -369,7 +389,7 @@ supports deterministic provider testing. `planTrip`, `normalizeRequest`,
 
 `GET /api/reverse?lon=…&lat=…` accepts one bounded numeric pair, returns `{status,candidates,source,coverage,disclosure,fetchedAt,fromCache}`, and resolves a nearby address within 200 metres. Preserve the user’s original pin/GPS coordinates for routing: a returned address is not a verified entrance. The visible application uses addresses and pins rather than numeric coordinate entry.
 
-`GET /api/readiness` checks configured routing and operator declarations for address usage, visual rights and privacy review. Missing gates return 503. A 200 reports configuration only: `upstreamHealth: not-probed` and `fullProductReady: false` retain the live-cost, hotel and native-release gaps. See [production configuration and verification](../docs/PRODUCTION.md).
+`GET /api/readiness` checks road-planner-with-external-navigation configuration: routing and operator declarations for address usage, visual rights and privacy review. Its navigation capability is external-app-handoff-and-labelled-road-replay; retained live-GPS prototype code does not make it embedded-navigation readiness. Missing gates return 503. A 200 reports configuration only: `upstreamHealth: not-probed` and `fullProductReady: false` retain the live-cost, hotel and native-release gaps. See [production configuration and verification](../docs/PRODUCTION.md).
 
 ## Credential-ready provider endpoints
 
@@ -392,3 +412,6 @@ Tickets are memory-only and expire on restart. Recheck the road/station/search r
 ### Charging planning UI contract
 
 `chargingSearchPoints({origin,destination,stops})` projects explicitly selected human labels and exact internal points. `/api/charging` is unchanged: the UI sends the selected longitude/latitude and `radiusKm=10` only after a tap. Connector and power filters are local and must both match the same valid reported point; unknown power satisfies no positive threshold. They neither refresh observations nor query paid tariffs. Changing point/mode/stops cancels or invalidates pending results. Changing filters clears session selections and quotations. `chargingStationPoint` / `chargingStationSource` restrict additions to valid reported coordinates and canonical public provenance; `canAddChargingStop` enforces the eight-stop limit and exact duplicate checks. Station metadata, prices, occupancy and quote tokens are not copied into saved stops. A route recheck is required after insertion.
+
+
+Organic Maps absent-app guard (final integration): browser actions use the installed-app `om://route` format and keep the official Get-app link visible. The iOS bridge receives the fixed HTTPS universal link and uses `universalLinksOnly`, returning unavailable rather than opening an unrelated browser map; unavailable feedback appears inside the navigation dialog. A live desktop check of the provider's HTTPS `/route` fallback exposed an unrelated map, so that fallback is not used as a browser route preview. Installed-app handling and downloaded maps still require physical-device verification. No SDK or custom-scheme access was added to the native bridge.

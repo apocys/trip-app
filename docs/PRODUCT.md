@@ -1,5 +1,8 @@
 # Miloroute — product and delivery specification
 
+> Current navigation decision (1 October 2026): Miloroute plans trips, costs and stops, then delegates driving to Google Maps/Waze with Apple/Organic Maps alternatives. Basic Organic Maps support is per-leg installed-app links. Embedded navigation parity and an Organic Maps engine fork are outside the revised scope; optional road replay is visibly simulated. See [NAVIGATION-REUSE.md](NAVIGATION-REUSE.md).
+
+
 **Version:** 0.1 · **Prepared:** 1 October 2026 · **Status:** product specification, with an initial implementation in this repository. See [ARCHITECTURE.md](ARCHITECTURE.md) for implementation boundaries and [BLINDSPOTS.md](BLINDSPOTS.md) for release risks.
 
 **Miloroute** is a provisional working name. **Milo**, a small travelling bird, is the provisional mascot. Neither name has undergone trademark, domain, or app-store clearance. **France-first** is a proposed launch boundary, based on useful public fuel data and a manageable geographic scope; it is not a confirmed user requirement.

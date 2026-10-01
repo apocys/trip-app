@@ -1,5 +1,8 @@
 # Miloroute — architecture and build plan
 
+> Current navigation boundary: the web/PWA and native container plan the trip; installed navigation apps calculate driving roads/traffic/voice. Organic Maps integration is a basic HTTPS per-leg handoff, without a new SDK, map binary pipeline or native-engine replacement. The tested live-controller prototype remains unexposed source history; labelled simulated replay remains optional. [Decision and contract](NAVIGATION-REUSE.md) supersede earlier embedded-navigation plans.
+
+
 **Prepared:** 1 October 2026 · **Status:** staged design with a sample planner and bounded development provider integrations. This document distinguishes the implemented previews from production capabilities. The repository [delivery record](DELIVERY.md) owns verification evidence and the README describes the runnable experience.
 
 ## 1. Start with a useful planner

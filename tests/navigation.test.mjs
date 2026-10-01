@@ -155,3 +155,22 @@ test('multi-part share dismissal remains cancellation and does not copy or emit 
  const native=harness({navigator:{clipboard},native:{supports:['share'],share:async()=>({shared:false})}});
  assert.deepEqual(await native.controller.share({text,url:'https://www.google.com/maps/',copyText:text}),{status:'cancelled'});assert.equal(copies,0);assert.deepEqual(native.messages,[]);
 });
+
+test('Organic Maps per-leg universal links preserve all stops and the native ordered query contract',()=>{
+ const stops=[point('Hotel & café',[3,47]),point('Charging break',[4,46])];
+ const handoff=buildNavigationHandoffs({origin:start,destination:end,stops});
+ const pairs=handoff.legs.map(leg=>{const app=new URL(leg.organicAppUrl);assert.equal(app.protocol,'om:');assert.equal(app.hostname,'route');assert.equal(app.pathname,'');const url=new URL(leg.organicUrl);assert.equal(app.search,url.search);assert.equal(url.origin,'https://omaps.app');assert.equal(url.pathname,'/route');assert.deepEqual([...url.searchParams.keys()],['sll','saddr','dll','daddr','type']);assert.equal(url.searchParams.get('type'),'vehicle');assert.equal(url.searchParams.get('saddr'),leg.origin.label);assert.equal(url.searchParams.get('daddr'),leg.destination.label);return [url.searchParams.get('sll'),url.searchParams.get('dll')];});
+ assert.deepEqual(pairs,[['48.85,2.35','47,3'],['47,3','46,4'],['46,4','45.75,4.83']]);
+});
+test('Organic Maps unavailable coordinate legs never discard other navigation providers or invent a location',()=>{
+ const handoff=buildNavigationHandoffs({origin:start,destination:end,stops:[point('Unresolved hotel address'),point('Confirmed charger',[4,46])]});
+ assert.deepEqual(handoff.legs.map(leg=>Boolean(leg.organicUrl)),[false,false,true]);assert.equal(handoff.legs.length,3);assert.equal(handoff.google.length,1);
+ assert.ok(handoff.legs.every(leg=>leg.wazeUrl&&leg.appleUrl));
+});
+test('Organic Maps labels cannot inject callbacks and oversized names fail only that handoff',()=>{
+ const handoff=buildNavigationHandoffs({origin:point('Hotel &callback=evil://x',[2,48]),destination:point('Café #2?x=y',[3,47])});
+ const url=new URL(handoff.legs[0].organicUrl);assert.equal(url.searchParams.get('saddr'),'Hotel &callback=evil://x');assert.equal(url.searchParams.get('daddr'),'Café #2?x=y');assert.equal(url.searchParams.has('callback'),false);assert.equal(url.hash,'');
+ // Existing app exports fit while the two extra encoded labels exceed Organic Maps' shared URL bound.
+ const long=buildNavigationHandoffs({origin:point('é'.repeat(240),[2,48]),destination:point('é'.repeat(240),[3,47])});
+ assert.equal(long.legs[0].organicUrl,null);assert.equal(long.legs[0].organicAppUrl,null);assert.ok(long.google[0].url);assert.ok(long.legs[0].wazeUrl);
+});

@@ -1,53 +1,31 @@
-# Embedded driving
+# Driving and road preview
 
-Embedded driving is required by the product goal. Exporting a trip to another app remains a fallback, rather than satisfying that requirement. The current implementation provides foreground guidance on fresh, provider-instructed roads; it has not passed physical-driving or production acceptance.
+The current product delegates driving to navigation apps. Miloroute provides trip/stop/cost planning and an optional animated road preview. This follows the user's 1 October decision to avoid competing with Google Maps/Waze traffic and guidance.
 
-## Try it
+## Navigate
 
-1. Select precise addresses or pins, add ordered stays/breaks, then Find routes.
-2. Tap Navigate. Drive in Miloroute starts a foreground GPS watch only after a deliberate tap and device permission. Preview drive uses the same provider route with an explicitly labelled 6× simulated car; it requests no device GPS.
-3. Follow the blue road and car. The green card shows the next provider maneuver, distance, road name and reported lanes where available. Optional Voice directions uses a local device voice in English/French. Missing local voices and speech failures remain visible.
-4. At a planned stop, tracking/replay pauses. Continue after stop deliberately starts the next leg. Final arrival stops tracking. End navigation restores the planning road.
-5. Pan the map to inspect it; Follow my car restores tracking. Driver perspective tilts the raster map. Pause, hiding/backgrounding the app, and ending release the watch/wake lock. Resume requires a tap.
+1. Confirm precise addresses or pins and add ordered stays/breaks.
+2. Tap Navigate, then Google Maps or a leg's Waze/Apple Maps/Organic Maps action.
+3. For Organic Maps, install the app and download the required maps before departure. Each leg receives its confirmed start and destination.
+4. Check the receiving app's road route and restrictions; it calculates its own roads, traffic and time. Costs and reservation notes remain in Miloroute.
+5. Return to Miloroute for the next planned leg. No completion callback, continuous in-app tracking or automatic booking is claimed.
 
-![Actual public Paris route with a simulated car](assets/driving-real-route.png)
+[Navigation integration](NAVIGATION-REUSE.md) explains URL formats, app support and limitations.
 
-The photographed screen is a replay on real provider roads, not a physical GPS drive. Prices, traffic and arrival-time amenities are unconfirmed.
+## Road preview
 
-## Reuse and architecture
+The secondary **Road preview · simulated** disclosure launches an explicitly labelled 6× replay on fresh, validated provider maneuvers. It requests no device GPS. The blue road/car, turn instructions, reported lanes, heading-up view and optional raster perspective help review the route. Pause, End and planned-stop Continue controls retain user control. Local voice is optional. Perspective is a CSS tilt of a raster map rather than 3D buildings.
 
-The existing dependency-free map renderer and [OSRM HTTP API](https://project-osrm.org/docs/v5.24.0/api/) are reused. OSRM is an open-source road-routing engine; the backend now requests `steps=true` and validates per-leg maneuver geometry. Hosting an audited OSRM service is an option for production. The free FOSSGIS reference server remains development-only and is disabled under production settings. It is not a commercial navigation backend or a traffic feed.
+![Historical real public Paris route, with a simulated car](assets/driving-real-route.png)
 
-The optional configured TomTom adapter requests coded instructions, maps known maneuvers to the same contract and retains provider geometry/waypoints. Its account, guidance entitlement and real response acceptance are unverified. Unknown unsupported instruction structures disable embedded guidance while preserving a usable road preview.
+This capture uses real provider roads and a simulated car. It is not physical GPS evidence. Sample prices stay labelled and real unknown costs stay unknown.
 
-| Component | Responsibility |
-| --- | --- |
-| `server/guidance.mjs` | Bounded provider instruction validation, continuity, leg summaries and lane indications. No invented turn geometry. |
-| `public/driving-engine.mjs` | Geometry matching, monotonic progress, remaining driving estimates, waypoint gates, replay and reroute signal. |
-| `public/driving-ui.mjs` | Deliberate GPS/voice/wake lifecycle, stable HUD controls, foreground restrictions, reroute cancellation/deadline. |
-| `public/map.mjs` and driving styles | Actual road/car placement, heading-up camera, ordered pins, pan/recenter and optional CSS perspective. |
-| iOS `TripWebView.swift` | Origin-bound foreground location stream, consent/cancellation, background teardown and idle-timer restoration. |
+The backend reuses OSRM instruction geometry and the existing renderer; optional configured TomTom instructions remain supported. The public FOSSGIS router remains development-only, is disabled in production, and provides no guaranteed traffic service. [OSRM API](https://project-osrm.org/docs/v5.24.0/api/)
 
-No new dependency was introduced. Miloroute retains its own visual identity; Google/Waze artwork and proprietary algorithms are not copied.
+Historical saved/old routes need a fresh recheck for replay. The preview does not establish road entrances, legal access, future prices, charging feasibility, traffic or reservation availability. Remote map tiles and provider API responses are not cached as offline navigation data.
 
-## Data quality and lifecycle
+## Prototype evidence retained
 
-Fresh launch requires a road response at most fifteen minutes old and validated guidance. Historical saved routes exclude guidance and need a road recheck. No provider response, route history or remote map tile becomes an offline-navigation promise.
+Before the external-app decision, the foreground controller/native-watch prototype passed 240 Node tests, 97 browser groups and twelve isolated container checks. The running app completed a public Paris provider-route replay through Tour Eiffel → Arc de Triomphe → Place de la Concorde: 4,960 m, 734 seconds, two legs, fourteen instructions, an explicit stop and final arrival. A separate 333-sample replay reached the same final state. Browser GPS/reroute/voice responses in automated checks were TEST ONLY fixtures.
 
-The matcher accepts recent fixes with reported accuracy at most 35 m. It rejects stale/future fixes, impossible jumps, wrong-direction matches and ambiguous parallel/loop segments. Unreliable fixes keep the last car location, suppress fresh ETA/voice and show the uncertainty. Matching is an estimate, not lane-level positioning or proof of legal access. Only reported maneuver-intersection lanes appear; unknown lane/speed-limit data is not fabricated.
-
-After repeated reliable off-route fixes, an automatic road recheck sends the current position and remaining ordered stops through the existing server routing adapter. A 20-second client deadline exposes Retry; cancellation/background/end invalidates late replies. Automatic requests have a thirty-second cooldown and six-attempt session bound; explicit Retry also has a short cooldown. Configured paid-routing server quotas remain enforced and default to zero. A new valid route replaces the driving road without rewriting the saved trip origin. The user sees the GPS/provider transfer notice before launch.
-
-Remaining time uses actual provider step durations and current progress. It excludes stops, charging, check-in and unsourced traffic changes. Voice is optional, local and disabled when location is unreliable. Replay samples are explicitly simulated, follow actual step geometry, and cannot be accepted as live device GPS.
-
-## Evidence and acceptance
-
-On 1 October 2026, the running app resolved and rechecked Tour Eiffel → Arc de Triomphe → Place de la Concorde, Paris. OSRM reported 4,960 m, 734 seconds, two legs and fourteen instruction steps. The browser launched the embedded replay, advanced road instructions, reached the Arc stop, continued only after a tap and reached the destination. A separate model replay processed 333 samples with one stop and final arrival. No personal GPS was transmitted; only public-landmark points were used.
-
-240 Node tests and 97 Chromium groups passed, including sixteen driving groups. Tests cover malformed/missing instructions, lane bounds, metric consistency, wrong/stale/poor fixes, ambiguous/parallel roads, replay distinction, waypoint continuation, local voice failure, background teardown, late/cancelled/deadline reroutes, native stream identity, stale launch and offline isolation. These automated browser driving responses are TEST ONLY fixtures. Real provider evidence above is separately identified.
-
-The unsigned iOS simulator build and location-policy checks passed. Simulator checks verified denied consent, pending-watch cancellation/retry, background interruption and retained share/one-shot behavior. Successful continuous native fix delivery, real-device accuracy, idle behavior after a valid fix and physical driving have not been established.
-
-Before release, test real devices on lawful routes with a passenger operating the app: urban parallel streets, roundabouts, motorway junctions, missed turns, tunnels, weak GPS, stopping/restarting, reroute outages/caps, lifecycle/lock behavior and every ordered stop. Compare maneuver/entrance/restriction data to authoritative roads. Review privacy, tile/provider licensing and operational logs. Do not describe this stage as exact Google Maps/Waze parity.
-
-True 3D buildings, native background/locked-screen guidance, robust offline map/routing packs, speed-limit/restriction coverage, verified traffic, incident reporting, CarPlay/Android Auto and signed mobile releases remain open. This stage does not complete booking or the whole-trip fuel/EV/stay optimizer.
+The prototype includes guarded recent-fix matching, waypoint continuation, foreground watch lifecycle, local voice and bounded/cancelled reroutes. The native shell compiled unsigned and exercised pending/denied/background consent. Physical driving and successful continuous native fix delivery were not established. These live-controller paths remain source code rather than exposed product navigation. Google/Waze/Apple/Organic handoff validation now defines driving acceptance.

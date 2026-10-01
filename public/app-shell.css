@@ -36,3 +36,6 @@ html,body{height:100%;overflow:hidden}body{background:#dfe8d9}button,input,selec
   top:calc(12px + 229px + 26px);bottom:auto;
  }
 }
+
+/* Navigation belongs to the chosen map app; replay is a secondary planning aid. */
+.navigation-provider.navigation-recommended{background:var(--green);color:#fff;border-color:var(--green)}.navigation-recommended small{color:#ffffffc9}.navigation-organic{display:flex;justify-content:center;width:100%;margin-top:8px;min-height:44px}.navigation-organic .icon:last-child{width:15px;height:15px}.navigation-preview{border-top:1px solid var(--line);margin-top:12px;padding-top:8px}.navigation-preview>summary{min-height:44px;display:flex;align-items:center;gap:8px;font-size:12px;cursor:pointer;color:var(--muted)}.navigation-preview>summary::before{content:'＋';font-size:17px}.navigation-preview[open]>summary::before{content:'−'}.navigation-preview .drive-launch{margin-bottom:0}.organic-note{font-size:11px;line-height:1.6}.navigation-leg .navigation-button-row>a{min-height:44px}.navigation-leg p{overflow-wrap:anywhere}

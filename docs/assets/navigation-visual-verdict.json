@@ -1,0 +1,14 @@
+{
+  "score": 93,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Google Maps now leads the green primary card; per-leg Waze and Apple buttons precede an Organic Maps action.",
+    "Long labels wrap at 320 px and the modal scrolls vertically to retain all leg actions and the secondary replay disclosure.",
+    "Navigation app labels use original functional icons; provider logos were not copied."
+  ],
+  "suggestions": [
+    "Verify universal-link launch and downloaded-map readiness on physical phones."
+  ],
+  "reasoning": "English/French phone and desktop dialogs keep the Miloroute hierarchy, readable labels and 44 px controls. Replay is clearly secondary and simulated; live in-app driving is absent."
+}
