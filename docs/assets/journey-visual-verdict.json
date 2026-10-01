@@ -1,0 +1,11 @@
+{
+  "score": 93,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Joint cards add purchase-inclusive arrival clocks while retaining the existing cream/green card hierarchy.",
+    "The expanded mobile sheet scrolls to expose the result scope below both alternatives."
+  ],
+  "suggestions": [],
+  "reasoning": "Both alternatives and the recommendation are readable at 535 by 730 pixels. The rejected case now uses concise labelled reasons without repeated global prose, and the navigation modal retains the established touch layout."
+}

@@ -3,7 +3,7 @@ import {normalizeEnergyItinerary,optimizeEnergyItinerary} from '../shared/energy
 import {validateRouteRequest,validCoordinates,ROUTE_SOURCE,TOMTOM_ROUTE_SOURCE} from './geography.mjs';
 
 const ROAD_TTL=900000,INPUT_LIMIT=16384,UNKNOWN_LIMIT=64,OUTPUT_LIMIT=256*1024;
-const SEARCH_LIMITS=Object.freeze({maxLabels:10000,maxTransitions:100000,maxPlans:128});
+export const ENERGY_TRIP_SEARCH_LIMITS=Object.freeze({maxLabels:10000,maxTransitions:100000,maxPlans:128});
 const INPUT_KEYS=['quoteToken','routeIds','vehicle','stops','terminal','ranking'];
 const STOP_KEYS=['id','point','elapsedSeconds','costs','energyRequired','energyOffers'];
 /** @type {Map<string,{name:string,url:string,attribution:string,termsUrl?:string,fixMapUrl?:string}>} */
@@ -72,14 +72,15 @@ function validateInput(input) {
   return input;
 }
 
-function boundedResponse(response) {
+export function boundedResponse(response) {
   const size=value=>Buffer.byteLength(JSON.stringify(value));
   if(size(response)<=OUTPUT_LIMIT)return response;
   const truncate=count=>{
     const plans=response.plans.slice(0,count),ids=new Set(plans.map(plan=>plan.planId));
     return {...response,status:'search-limit',plans,
       frontiers:response.frontiers.map(group=>({...group,planIds:group.planIds.filter(id=>ids.has(id))})).filter(group=>group.planIds.length),
-      unknownCandidateIds:[...new Set(plans.filter(plan=>plan.unknownComponents.length).map(plan=>plan.candidateId))].sort(),
+      unknownCandidateIds:[...new Set(plans.filter(plan=>plan.unknownComponents.length||plan.constraintsComplete===false).map(plan=>plan.candidateId))].sort(),
+      ...(Object.hasOwn(response,'constraintsComplete')?{constraintsComplete:false,destinationInstant:null}:{}),
       completeComparable:false,recommendedPlanId:null,cheapestPlanId:null,recommendationBasis:'search-limit',
       search:{...response.search,plans:plans.length,exhaustive:false,truncationReason:'output-byte-limit'}};
   };
@@ -95,9 +96,8 @@ function boundedResponse(response) {
   return result;
 }
 
-/** Uses private route tickets and declared finite assumptions; never calls providers. */
-export function createEnergyTripService({now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null)}={}) {
-  function energyTrip(raw) {
+/** Server-only preparation; precise points and private source lifetime never enter the response. */
+export function prepareSourceBoundEnergy(raw,{now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null)}={}) {
     const input=validateInput(raw),clock=now();
     if(!Number.isFinite(clock)||typeof getRouteEntry!=='function')fail('Recheck a precise road before estimating energy.');
     const entry=getRouteEntry(input),result=entry?.result;
@@ -115,22 +115,33 @@ export function createEnergyTripService({now=()=>Date.now(),getRouteEntry=/** @t
       // only. Unentered road charges stay outside its scope, not priced at zero.
       return {id:route.id,legs,stops:input.stops.map(({point:unused,...stop})=>stop),routeCosts:[]};
     });
-    let assessment;
+    let normalized;
     try {
-      const normalized=normalizeEnergyItinerary({version:1,vehicle:input.vehicle,candidates,terminal:input.terminal,ranking:input.ranking});
+      normalized=normalizeEnergyItinerary({version:1,vehicle:input.vehicle,candidates,terminal:input.terminal,ranking:input.ranking});
       const unknownSlots=normalized.candidates[0].stops.reduce((sum,stop)=>sum+stop.costs.filter(cost=>cost.cents===null).length+stop.energyOffers.reduce((count,offer)=>count+(offer.costCents===null?1:0)+offer.unknownComponents.length,0),0);
       if(unknownSlots>UNKNOWN_LIMIT)fail('Use at most 64 unknown cost and energy obligation slots across the declared stops and offers.');
-      assessment=optimizeEnergyItinerary(normalized,SEARCH_LIMITS);
     } catch(error) {
       if(error instanceof TypeError)fail('Check the supported vehicle, finite energy offers and cost assumptions.');
       throw error;
     }
-    const responseTime=now();
-    if(!Number.isFinite(responseTime)||entry.expiresAt<=responseTime||!fresh(result.fetchedAt,responseTime))fail('The road expired while estimating energy; recheck the preview.');
-    const labels=new Map(input.stops.map(stop=>[stop.id,stop.point.label]));
+    const checkFresh=()=>{
+      const responseTime=now();
+      if(!Number.isFinite(responseTime)||entry.expiresAt<=responseTime||!fresh(result.fetchedAt,responseTime))fail('The road expired while estimating energy; recheck the preview.');
+      return responseTime;
+    };
+    return {energy:normalized,checkFresh,labels:new Map(input.stops.map(stop=>[stop.id,stop.point.label])),boundStops:input.stops.map(stop=>({id:stop.id,point:{label:stop.point.label,coordinates:stop.point.coordinates.slice()}})),
+      metadata:{roads:selected.map(route=>({id:route.id,originLabel:request.origin.label,destinationLabel:request.destination.label,stopLabels:input.stops.map(stop=>stop.point.label),distanceMeters:route.distanceMeters,durationSeconds:route.durationSeconds})),
+        routeSource:{...SOURCES.get(result.source.url)},roadFetchedAt:result.fetchedAt,roadDataMode:'provider-reference',energyDataMode:'user-assumptions'}};
+}
+
+/** Uses private route tickets and declared finite assumptions; never calls providers. */
+export function createEnergyTripService({now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null)}={}) {
+  function energyTrip(raw) {
+    const prepared=prepareSourceBoundEnergy(raw,{now,getRouteEntry});
+    const assessment=optimizeEnergyItinerary(prepared.energy,ENERGY_TRIP_SEARCH_LIMITS);
+    const responseTime=prepared.checkFresh(),labels=prepared.labels;
     return boundedResponse({...assessment,plans:assessment.plans.map(plan=>({...plan,actions:plan.actions.map(action=>({...action,stopLabel:labels.get(action.stopId)})),energyAndDeclaredStopCostCents:plan.cashCostCents,totalTripCostCents:null})),
-      roads:selected.map(route=>({id:route.id,originLabel:request.origin.label,destinationLabel:request.destination.label,stopLabels:input.stops.map(stop=>stop.point.label),distanceMeters:route.distanceMeters,durationSeconds:route.durationSeconds})),
-      routeSource:{...SOURCES.get(result.source.url)},roadFetchedAt:result.fetchedAt,assessedAt:new Date(responseTime).toISOString(),roadDataMode:'provider-reference',energyDataMode:'user-assumptions',
+      ...prepared.metadata,assessedAt:new Date(responseTime).toISOString(),
       pricingScope:'energy-and-declared-stop-assumptions',excludedCostComponents:['tolls','parking','meals'],recommendationScope:'energy-and-declared-stop-assumptions-only',totalTripCostCents:null,fullProductReady:false,
       disclosure:'Any recommendation compares only finite user-declared energy and stop assumptions on the selected provider roads. Energy use, access, opening, availability and purchase prices are unverified. Tolls, parking and meals are excluded and remain unknown; this is not a whole-trip cheapest recommendation, whole-trip price or payable quote.'});
   }

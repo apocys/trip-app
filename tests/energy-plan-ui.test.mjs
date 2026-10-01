@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {parseEnergyDecimal,energyRequestFromDraft} from '../public/energy-plan-ui.mjs';
+import {parseEnergyDecimal,energyRequestFromDraft,journeyRequestFromDraft} from '../public/energy-plan-ui.mjs';
 import {normalizeEnergyItinerary} from '../shared/energy-itinerary.mjs';
 
 const stop=()=>({id:'stop-1',point:{label:'A real-looking TEST ONLY street',coordinates:[2.3,48.8]},kind:'break',reservation:'planned',checkin:null,checkout:null,phone:null,sourceUrl:null,party:null});
@@ -36,4 +36,31 @@ test('inventory valuation is explicit and distinct from reserve and purchase amo
 });
 test('missing, historical, expired or mismatched source routes cannot be assessed',()=>{
  for(const change of [value=>value.historical=true,value=>value.result.quoteToken='',value=>value.result.quoteExpiresAt='2020-01-01T00:00:00Z',value=>value.result.dataMode='demo',value=>value.result.waypoints=[],value=>value.result.routes.push({id:'road-1'})]){const value=snapshot();change(value);assert.throws(()=>energyRequestFromDraft(value,'petrol',[stop()],draft()),/source/);}
+});
+
+const planning=(list=[stop()])=>({departureDate:'2026-10-01',schedule:{version:1,timeZone:'Europe/Paris',departureTime:'08:00',stops:list.map(s=>({stopId:s.id,breakMinutes:s.kind==='break'?30:null,nextDepartureLocal:s.kind==='stay'?'2026-10-02T09:00':null}))},party:{adults:2,children:0,rooms:1},preferences:{maxContinuousDrivingMinutes:120,maxDailyDrivingHours:6},stops:list});
+const jointDraft=()=>({...draft(),joint:true,priorContinuous:'0',priorDaily:'90',minimumBreak:'15',minimumOvernight:'480'});
+test('joint request inherits timing and driving preferences without duplicating break activity or rest',()=>{
+ const d=jointDraft();d.stops[0].pause='';const p=planning(),before=structuredClone(p),body=journeyRequestFromDraft(snapshot(),'petrol',[stop()],d,p);
+ assert.equal(body.energy.stops[0].elapsedSeconds,0);assert.deepEqual(body.context.restSeconds,[{stopId:'stop-1',seconds:1800}]);assert.equal(body.context.initialContinuousDrivingSeconds,0);assert.equal(body.context.initialDailyDrivingSeconds,5400);
+ assert.deepEqual(body.context.rules,{maxContinuousDrivingSeconds:7200,maxDailyDrivingSeconds:21600,minimumBreakSeconds:900,minimumOvernightRestSeconds:28800});assert.deepEqual(p,before);assert.equal(d.stops[0].pause,'');
+ p.schedule.stops[0].breakMinutes=null;assert.equal(journeyRequestFromDraft(snapshot(),'petrol',[stop()],d,p).context.restSeconds[0].seconds,null);
+});
+test('joint stay activity and explicit rest remain separate, and missing driving never becomes zero',()=>{
+ const stay={...stop(),kind:'stay',checkin:'2026-10-01',checkout:'2026-10-02'},p=planning([stay]),d=jointDraft();d.stops[0].pause='20';d.stops[0].rest='480';
+ let body=journeyRequestFromDraft(snapshot(),'petrol',[stay],d,p);assert.equal(body.energy.stops[0].elapsedSeconds,1200);assert.equal(body.context.restSeconds[0].seconds,28800);
+ for(const key of ['priorContinuous','priorDaily','minimumBreak','minimumOvernight']){const missing=structuredClone(d);missing[key]='';assert.throws(()=>journeyRequestFromDraft(snapshot(),'petrol',[stay],missing,p),e=>e.fields.includes(key));}
+ d.stops[0].rest='';assert.throws(()=>journeyRequestFromDraft(snapshot(),'petrol',[stay],d,p),e=>e.fields.includes('stop.0.rest'));
+ d.stops[0].rest='0';assert.equal(journeyRequestFromDraft(snapshot(),'petrol',[stay],d,p).context.restSeconds[0].seconds,0);
+});
+test('joint projection rejects detached metadata and unsupported limits without modifying energy-only behavior',()=>{
+ const p=planning(),d=jointDraft();p.stops[0].reservation='confirmed';assert.throws(()=>journeyRequestFromDraft(snapshot(),'petrol',[stop()],d,p),/timing/);
+ const other=planning();other.preferences.maxContinuousDrivingMinutes=60;assert.throws(()=>journeyRequestFromDraft(snapshot(),'petrol',[stop()],d,other),/timing/);
+ assert.deepEqual(energyRequestFromDraft(snapshot(),'petrol',[stop()],d),energyRequestFromDraft(snapshot(),'petrol',[stop()],draft()));
+});
+
+test('joint prior counters and qualification thresholds are bounded before a request',()=>{
+ const d=jointDraft(),p=planning();d.priorContinuous='100';d.priorDaily='90';assert.throws(()=>journeyRequestFromDraft(snapshot(),'petrol',[stop()],d,p),e=>e.fields.includes('priorContinuous'));
+ d.priorContinuous='0';d.minimumOvernight='1441';assert.throws(()=>journeyRequestFromDraft(snapshot(),'petrol',[stop()],d,p),e=>e.fields.includes('minimumOvernight'));
+ d.minimumOvernight='1440';assert.equal(journeyRequestFromDraft(snapshot(),'petrol',[stop()],d,p).context.rules.minimumOvernightRestSeconds,86400);
 });

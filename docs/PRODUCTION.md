@@ -101,3 +101,8 @@ Android source and debug/unsigned-release APK builds are now available, with com
 The Energy & range panel and `/api/energy-trip` model purchases on a fresh source-bound road, without provider calls or credentials. Capacity, starting energy, reserve, consumption, finite transaction prices/durations and final-inventory comparison are explicit user assumptions. Unknown costs block scoped winners; search bounds prevent false optimality after truncation. Energy and entered stop costs are a separate comparison scope; tolls/parking/meals are excluded and whole-trip totals remain unknown. See [the strict contract](../shared/README.md#post-apienergy-trip).
 
 This closes the basic finite range/purchase calculation gap. It does not close the whole-trip optimizer gate: actual vehicle/range evidence, station access and compatibility, windows, arrival tariffs, robust backups, sourced hotels/tolls and complete bills remain necessary. No production deployment is established by this stage.
+
+
+## Finite entered journey constraints
+
+The account-free optional journey comparison is source-bound and checks entered timetable, rest, prior-driving counters and stay date/party locks during energy expansion. It shares the existing request/rate/freshness bounds; limits and unknown constraints prevent winners. This closes a finite model gap, not the `whole-trip-stop-energy-optimizer` readiness gate. Live venue windows, hotel alternatives, EV conditions/tariffs, payable trip totals and credentialed/physical acceptance remain open. [Joint planning contract](JOURNEY-CONSTRAINTS.md).

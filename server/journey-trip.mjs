@@ -1,0 +1,87 @@
+import {RequestError} from '../shared/planner.mjs';
+import {normalizeJourneyItinerary,optimizeJourneyItinerary} from '../shared/journey-itinerary.mjs';
+import {normalizeTripStops} from '../public/trip-stops.mjs';
+import {normalizeTripSchedule,resolveScheduleLocal} from '../public/trip-schedule.mjs';
+import {prepareSourceBoundEnergy,boundedResponse,ENERGY_TRIP_SEARCH_LIMITS} from './energy-trip.mjs';
+
+const CONTEXT_KEYS=['departureDate','schedule','party','stops','rules','initialContinuousDrivingSeconds','initialDailyDrivingSeconds','restSeconds'];
+const RULE_KEYS=['maxContinuousDrivingSeconds','maxDailyDrivingSeconds','minimumBreakSeconds','minimumOvernightRestSeconds'];
+const fail=message=>{throw new RequestError(message,[],'INVALID_PROVIDER_REQUEST');};
+const exact=(value,keys)=>value!==null&&typeof value==='object'&&!Array.isArray(value)&&[Object.prototype,null].includes(Object.getPrototypeOf(value))&&Reflect.ownKeys(value).length===keys.length&&Reflect.ownKeys(value).every(key=>typeof key==='string'&&keys.includes(key));
+const integer=(value,min,max)=>Number.isSafeInteger(value)&&value>=min&&value<=max;
+const nullableSeconds=value=>value===null||integer(value,0,31536000);
+const samePoint=(a,b)=>a.label===b.label&&a.coordinates.every((value,index)=>value===b.coordinates[index]);
+const uncheckedWindow=()=>({status:'not-required',earliestInstant:null,latestInstant:null,allowWait:false});
+
+function validDate(value) {
+  if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value)||value.slice(0,4)<'2020'||value.slice(0,4)>'2100')return false;
+  const time=Date.parse(`${value}T00:00:00.000Z`);
+  return Number.isFinite(time)&&new Date(time).toISOString().slice(0,10)===value;
+}
+
+function contextInput(input) {
+  if(!exact(input,['energy','context'])||!exact(input.context,CONTEXT_KEYS))fail('Send only the supported joint journey fields.');
+  let bytes;
+  try {bytes=Buffer.byteLength(JSON.stringify(input));}catch {fail('Send a bounded JSON joint journey.');}
+  if(bytes>16384)fail('The joint journey exceeds the request size limit.');
+  const value=input.context;
+  if(value.departureDate!==null&&!validDate(value.departureDate))fail('Use a valid pilot departure date or leave it unknown.');
+  if(value.party!==null&&(!exact(value.party,['adults','children','rooms'])||!integer(value.party.adults,1,6)||!integer(value.party.children,0,4)||!integer(value.party.rooms,1,3)))fail('Use a valid current party or leave it unknown.');
+  if(!exact(value.rules,RULE_KEYS)||!Object.values(value.rules).every(number=>integer(number,1,86400))||!nullableSeconds(value.initialContinuousDrivingSeconds)||!nullableSeconds(value.initialDailyDrivingSeconds))fail('Use bounded driving and rest rules with explicit initial counters.');
+  let stops,schedule;
+  try {stops=normalizeTripStops(value.stops);schedule=normalizeTripSchedule(value.schedule,stops);}catch {fail('Use valid full stops and their exact schedule sidecar.');}
+  if(!Array.isArray(value.restSeconds)||value.restSeconds.length!==stops.length||Reflect.ownKeys(value.restSeconds).length!==value.restSeconds.length+1)fail('Declare rest separately for every ordered stop.');
+  for(let index=0;index<stops.length;index++){
+    const row=value.restSeconds[index],stop=stops[index],timing=schedule.stops[index];
+    if(!exact(row,['stopId','seconds'])||row.stopId!==stop.id||!nullableSeconds(row.seconds))fail('Rest assumptions must match every ordered stop ID.');
+    if(stop.kind==='break'&&row.seconds!==(timing.breakMinutes===null?null:timing.breakMinutes*60))fail('A break rest assumption must equal its declared schedule minutes.');
+  }
+  return {value,stops,schedule};
+}
+
+/** Declared joint constraints on private source roads; no booking or provider calls. */
+export function createJourneyTripService({now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null)}={}) {
+  function journeyTrip(input) {
+    const {value,stops,schedule}=contextInput(input),prepared=prepareSourceBoundEnergy(input.energy,{now,getRouteEntry});
+    if(stops.length!==prepared.boundStops.length||!stops.every((stop,index)=>stop.id===prepared.boundStops[index].id&&samePoint(stop.point,prepared.boundStops[index].point)))fail('Joint context must match the source-bound energy stop IDs and addresses in order.');
+    const contextIssues=[];
+    const issue=(code,stopId=null)=>contextIssues.push({code,stopId});
+    const resolve=(local,stopId=null)=>{
+      const result=resolveScheduleLocal(local,schedule.timeZone);
+      if(result.status!=='ready')issue(result.status==='ambiguous'?'local-time-ambiguous':'local-time-invalid',stopId);
+      return result.instant;
+    };
+    let departureInstant=null;
+    if(value.departureDate===null)issue('departure-date-missing');
+    if(schedule.departureTime===null)issue('departure-time-missing');
+    if(value.departureDate!==null&&schedule.departureTime!==null)departureInstant=resolve(`${value.departureDate}T${schedule.departureTime}`);
+    const timingStops=stops.map((stop,index)=>{
+      const row=schedule.stops[index];
+      let nextDepartureInstant=null;
+      if(stop.kind==='stay'){
+        if(row.nextDepartureLocal===null)issue('next-departure-missing',stop.id);
+        else nextDepartureInstant=resolve(row.nextDepartureLocal,stop.id);
+      }
+      const bookingPartyMatches=stop.reservation==='planned'?true:stop.party===null||value.party===null?null:['adults','children','rooms'].every(key=>stop.party[key]===value.party[key]);
+      return {stopId:stop.id,kind:stop.kind,restSeconds:value.restSeconds[index].seconds,nextDepartureInstant,arrivalWindow:uncheckedWindow(),checkin:stop.checkin,checkout:stop.checkout,bookingPartyMatches};
+    });
+    let assessment;
+    try {
+      const model=normalizeJourneyItinerary({version:1,energy:prepared.energy,timing:{departureInstant,timeZone:schedule.timeZone,initialContinuousDrivingSeconds:value.initialContinuousDrivingSeconds,initialDailyDrivingSeconds:value.initialDailyDrivingSeconds,rules:value.rules,stops:timingStops,destinationWindow:uncheckedWindow()}});
+      assessment=optimizeJourneyItinerary(model,ENERGY_TRIP_SEARCH_LIMITS);
+    }catch(error){
+      if(error instanceof TypeError)fail('Check the supported joint driving, rest, date and energy assumptions.');
+      throw error;
+    }
+    const assessedAt=prepared.checkFresh(),destinationLabel=prepared.metadata.roads[0].destinationLabel;
+    return boundedResponse({...assessment,plans:assessment.plans.map(plan=>({...plan,
+      actions:plan.actions.map(action=>({...action,stopLabel:prepared.labels.get(action.stopId)})),
+      timingRows:plan.timingRows.map(row=>({...row,stopLabel:row.stopId===null?destinationLabel:prepared.labels.get(row.stopId)})),
+      energyAndDeclaredStopCostCents:plan.cashCostCents,totalTripCostCents:null})),
+      ...prepared.metadata,assessedAt:new Date(assessedAt).toISOString(),timeZone:schedule.timeZone,contextIssues,
+      reservationContext:stops.map((stop,index)=>({stopId:stop.id,reservation:stop.reservation,kind:stop.kind,checkin:stop.checkin,checkout:stop.checkout,bookingPartyMatches:timingStops[index].bookingPartyMatches})),
+      pricingScope:'energy-and-declared-stop-assumptions',recommendationScope:'entered-journey-constraints-and-energy-assumptions-only',excludedCostComponents:['tolls','parking','meals'],arrivalWindows:'unchecked',destinationWindow:'unchecked',bookingVerification:'user-reported-only',totalTripCostCents:null,fullProductReady:false,
+      disclosure:'Any recommendation compares only the entered energy, stop, clock, driving and rest assumptions on selected provider roads. Rest, availability, prices and reported reservations are unverified. Arrival, check-in opening and destination windows are unchecked; tolls, parking and meals are excluded and remain unknown. This is not a whole-trip price, payable quote or complete trip feasibility guarantee.'});
+  }
+  return {journeyTrip};
+}

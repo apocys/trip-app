@@ -184,3 +184,10 @@ The endpoint-only search gap is corrected, but filtering a reported CCS/Type 2 p
 - HTTPS opening may reach a website instead of an installed app. Organic Maps regional offline maps must be available separately. This stage neither installs an app nor integrates an SDK/engine, redistributes map binaries, downloads maps or guarantees background/offline/car-screen behavior.
 - The secondary road replay depends on validated provider maneuver geometry and remains clearly labelled simulated 6×. Invalid/missing steps must not be guessed. CSS perspective is a transformed 2D IGN raster, not true 3D buildings; replay starts no GPS and performs no reroutes.
 - Continuous native GPS, matching, local voice, waypoint gates and bounded rerouting remain retained prototype source/tests, without a live-driving launch in the product UI. Historic replay/fixture/consent checks do not prove physical driving or valid native stream delivery; these gaps are separate from accepting external navigation.
+
+
+## Joint timetable, rest and energy scope
+
+The optional finite journey comparison enforces entered clocks, explicit rest and driving counters during search. It must never post-filter the old energy frontier: a later constrained arrival can require a previously more expensive offer. Midnight and charging time do not reset driving counters. Overnight spare waiting does not become declared rest. Missing essential time/counters and uncertain stay date/party locks prevent a complete scoped winner.
+
+Venue windows and access remain unchecked by the public service. A passing declared timetable is not proof of an open fuel site, compatible EV session, available room, safe stop or legally compliant driving. Costs cover energy and declared stop assumptions only; tolls, parking, meals and the full-trip bill remain open. Source-bound road evidence remains distinct from hypothetical purchases. See [journey contract](JOURNEY-CONSTRAINTS.md).

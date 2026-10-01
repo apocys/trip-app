@@ -1,0 +1,125 @@
+{
+  "date": "2026-10-01",
+  "kind": "actual public-road UI with hypothetical energy purchases",
+  "route": [
+    "Tour Eiffel",
+    "Ch\u00e2teau de Fontainebleau",
+    "Place Charles Surugue 89000 Auxerre",
+    "Place Carnot 21200 Beaune",
+    "Place Bellecour 69002 Lyon"
+  ],
+  "provider": "OSRM / FOSSGIS reference server",
+  "providerResponseAt": "2026-10-01T19:43:33.744Z",
+  "distanceKm": 476.8,
+  "displayedDriving": "5h 42m",
+  "departure": "2026-10-08 08:00 Europe/Paris",
+  "restMinutes": [
+    30,
+    15,
+    45
+  ],
+  "priorDrivingMinutes": {
+    "continuous": 0,
+    "sinceOvernight": 0
+  },
+  "limits": {
+    "continuousMinutes": 120,
+    "sinceOvernightHours": 6,
+    "qualifyingBreakMinutes": 15,
+    "qualifyingOvernightMinutes": 480
+  },
+  "assumptions": {
+    "energyMode": "petrol",
+    "capacityLitres": 55,
+    "initialLitres": 20,
+    "reserveLitres": 5,
+    "litresPer100Km": 6.5,
+    "destinationMinimumLitres": 5,
+    "timeValueEurPerHour": 20,
+    "remainingInventoryEurPerLitre": 1.9,
+    "otherStopCostsEur": [
+      0,
+      0,
+      0
+    ],
+    "offers": [
+      {
+        "stop": "Fontainebleau",
+        "litres": 20,
+        "cashEur": 38,
+        "minutes": 6
+      },
+      {
+        "stop": "Fontainebleau",
+        "litres": 10,
+        "cashEur": 20,
+        "minutes": 6
+      },
+      {
+        "stop": "Beaune",
+        "litres": 10,
+        "cashEur": 19,
+        "minutes": 5
+      }
+    ]
+  },
+  "results": [
+    {
+      "cashEur": 57,
+      "displayedElapsed": "7h 23",
+      "destinationLitres": 19.007,
+      "arrivalIncludingPurchases": "8 Oct, 15:22",
+      "remainingInventoryCreditEur": 36.11,
+      "inventoryAdjustedEur": 20.89,
+      "recommended": false
+    },
+    {
+      "cashEur": 38,
+      "displayedElapsed": "7h 18",
+      "destinationLitres": 9.007,
+      "arrivalIncludingPurchases": "8 Oct, 15:17",
+      "remainingInventoryCreditEur": 17.11,
+      "inventoryAdjustedEur": 20.89,
+      "recommended": true
+    }
+  ],
+  "negativeCheck": {
+    "edit": "Auxerre pause from 15 to 0 minutes",
+    "oldCardsImmediatelyCleared": true,
+    "explicitReassessment": "no feasible plans or winner",
+    "restoredPauseReassessment": "two options restored"
+  },
+  "draftBindingRegression": "Insertion and repeated hidden snapshots retain existing purchases by stop/offer ID; a new or relocated stop starts unknown.",
+  "navigation": {
+    "googleMaps": "all five points in order",
+    "waze": "four ordered per-leg destinations",
+    "organicMaps": "four installed-app per-leg route links",
+    "nativeAppLaunchVerified": false,
+    "receivingAppsRecalculate": true,
+    "pricesTransferred": false
+  },
+  "visual": {
+    "viewport": [
+      535,
+      730
+    ],
+    "horizontalOverflow": false,
+    "score": 93
+  },
+  "verification": {
+    "nodeTests": 387,
+    "retainedBrowserGroups": 168,
+    "energyJointBrowserGroups": 21,
+    "containerChecks": 11,
+    "typecheck": "pass",
+    "lintSyntaxJsonHygiene": "pass, 126 files before documentation evidence",
+    "build": "pass"
+  },
+  "boundaries": [
+    "Landmark stops are not verified refuelling facilities.",
+    "Prices, purchase durations, consumption and rest are explicit test assumptions.",
+    "No device GPS or paid booking/provider account was used.",
+    "Traffic, venue windows, stock, EV compatibility and availability are unchecked.",
+    "Whole-trip cost is unknown; no production deployment or physical-phone acceptance."
+  ]
+}

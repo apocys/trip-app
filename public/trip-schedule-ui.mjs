@@ -7,8 +7,9 @@ const zoneKeys={'Europe/Paris':'scheduleParis','Europe/Madrid':'scheduleMadrid',
 const issueKeys={'departure-missing':'scheduleDepartureMissing','local-time-invalid':'scheduleLocalInvalid','local-time-ambiguous':'scheduleLocalAmbiguous','break-missing':'scheduleBreakMissing','break-invalid':'scheduleBreakInvalid','next-departure-missing':'scheduleNextMissing','departure-before-arrival':'scheduleBefore','date-conflict':'scheduleDates','source-unknown':'scheduleSource'};
 
 /** Explicit device-local assumptions; this controller never requests a provider or device. */
-export function createTripSchedule({container,t,getLanguage,getStops,getDepartureDate,onDepartureDate}) {
- let snapshot=null,settings=emptyTripSchedule(),signature='',inputIssues=new Map();
+export function createTripSchedule({container,t,getLanguage,getStops,getDepartureDate,onDepartureDate,onChange=()=>{}}) {
+ let snapshot=null,settings=emptyTripSchedule(),signature='',inputIssues=new Map(),changeIdentity='';
+ function notify(){const next=JSON.stringify([getDepartureDate(),current(),[...inputIssues]]);if(next!==changeIdentity){changeIdentity=next;onChange();}}
  const q=selector=>container.querySelector(selector);
  const stops=()=>normalizeTripStops(getStops());
  function current(){settings=scheduleForStops(settings,stops());return settings;}
@@ -54,14 +55,14 @@ export function createTripSchedule({container,t,getLanguage,getStops,getDepartur
    if(target.hasAttribute('data-schedule-break')){const raw=target.value.trim(),value=/^[0-9]{1,4}$/.test(raw)?Number(raw):null;row.breakMinutes=value!==null&&value<=1440?value:null;if(raw&&row.breakMinutes===null)inputIssues.set(stop.id,'break-invalid');}
    else {row.nextDepartureLocal=target.value||null;try{normalizeTripSchedule(settings,stops());}catch{row.nextDepartureLocal=null;inputIssues.set(stop.id,'local-time-invalid');}}
   }
-  renderResult();
+  renderResult();notify();
  }
  container.addEventListener('input',input);container.addEventListener('change',input);
- container.addEventListener('click',event=>{const button=event.target instanceof Element?event.target.closest('[data-schedule-clear]'):null;if(!button)return;settings=emptyTripSchedule(stops());inputIssues.clear();signature='';render();q('[data-schedule-time]')?.focus();});
+ container.addEventListener('click',event=>{const button=event.target instanceof Element?event.target.closest('[data-schedule-clear]'):null;if(!button)return;settings=emptyTripSchedule(stops());inputIssues.clear();signature='';render();notify();q('[data-schedule-time]')?.focus();});
  return {
   getSettings(){return structuredClone(current());},
-  setSettings(value){inputIssues.clear();try{settings=normalizeTripSchedule(value,stops());}catch{settings=emptyTripSchedule(stops());}signature='';render();},
+  setSettings(value){inputIssues.clear();try{settings=normalizeTripSchedule(value,stops());}catch{settings=emptyTripSchedule(stops());}signature='';render();notify();},
   setSnapshot(value){snapshot=value;render();},render,
-  reset(){settings=emptyTripSchedule(stops());inputIssues.clear();signature='';render();},
+  reset(){settings=emptyTripSchedule(stops());inputIssues.clear();signature='';render();notify();},
  };
 }
