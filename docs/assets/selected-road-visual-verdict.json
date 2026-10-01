@@ -1,0 +1,10 @@
+{
+  "score": 95,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "The selected provider road now restores the opaque active green used by navigation actions; route shape and numbered points retain their existing positions."
+  ],
+  "suggestions": [],
+  "reasoning": "The real Paris\u2013Lyon road is easy to follow across detailed tiles and remains visibly distinct at phone width. Selected and alternative styles keep the original Miloroute hierarchy without adding UI text or changing map data."
+}

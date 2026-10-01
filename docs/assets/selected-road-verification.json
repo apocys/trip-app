@@ -1,0 +1,67 @@
+{
+  "checkedAt": "2026-10-01T21:44:59.027158+00:00",
+  "scope": "Selected route rendering, mobile/device fixtures, final cached shell, production packaging guards.",
+  "nodeTests": 428,
+  "affectedBrowserGroups": 121,
+  "affectedBrowserSuites": [
+    {
+      "suite": "precise-browser-check",
+      "groups": 13,
+      "status": "pass"
+    },
+    {
+      "suite": "mobile-browser-check",
+      "groups": 12,
+      "status": "pass"
+    },
+    {
+      "suite": "fuel-browser-check",
+      "groups": 11,
+      "status": "pass"
+    },
+    {
+      "suite": "charging-stop-browser-check",
+      "groups": 11,
+      "status": "pass"
+    },
+    {
+      "suite": "driving-browser-check",
+      "groups": 11,
+      "status": "pass"
+    },
+    {
+      "suite": "discovery-browser-check",
+      "groups": 12,
+      "status": "pass"
+    },
+    {
+      "suite": "discovery-cluster-browser-check",
+      "groups": 17,
+      "status": "pass"
+    },
+    {
+      "suite": "trip-schedule-browser-check",
+      "groups": 18,
+      "status": "pass"
+    },
+    {
+      "suite": "driving-stretches-browser-check",
+      "groups": 16,
+      "status": "pass"
+    }
+  ],
+  "containerChecks": 26,
+  "cache": "miloroute-shell-v45",
+  "publicRoad": {
+    "source": "OSRM/FOSSGIS reference",
+    "fetchedAt": "2026-10-01T21:42:41.289Z",
+    "distanceKm": 480.8,
+    "displayedDriving": "5h47",
+    "orderedPoints": 6,
+    "computedSelectedStroke": "rgb(37, 100, 76)",
+    "computedSelectedOpacity": 1,
+    "computedSelectedWidthPx": 7
+  },
+  "physicalAppAcceptance": false,
+  "productionDeployed": false
+}

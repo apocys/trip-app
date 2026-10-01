@@ -96,6 +96,22 @@ try {
   assert.doesNotMatch(await page.locator('#road-details').innerText(),/€|sample rating|Hotel des/);
   pass('Explicit address lookup and provider separation','Typing sends no request; explicit IGN candidate selection retains exact coordinates. Routing receives only labels and coordinates; three provider options show unknown trip costs.');
 
+  const selectedPaint=()=>page.evaluate(()=>{const element=document.querySelector('.route-map__route--selected');if(!element)return null;const style=getComputedStyle(element);return {stroke:style.stroke,width:Number.parseFloat(style.strokeWidth),opacity:Number(style.opacity),filter:style.filter};});
+  const expectedRgb=await page.locator('.address-dot').first().evaluate(element=>getComputedStyle(element).borderTopColor);
+  for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
+    await page.setViewportSize(viewport);
+    for(const index of [0,1,2,0]){
+      await page.locator('[data-road-id]').nth(index).click();
+      assert.equal(await page.locator('.route-map__route--selected').count(),1);
+      const paint=await selectedPaint();assert.ok(paint);assert.equal(paint.stroke,expectedRgb);assert.equal(paint.opacity,1);assert.ok(paint.width>=7);assert.notEqual(paint.filter,'none');
+      const otherPaint=await page.locator('.route-map__route:not(.route-map__route--selected)').evaluateAll(elements=>elements.map(element=>({stroke:getComputedStyle(element).stroke,opacity:Number(getComputedStyle(element).opacity),width:Number.parseFloat(getComputedStyle(element).strokeWidth)})));
+      assert.equal(otherPaint.length,2);for(const other of otherPaint){assert.notEqual(other.stroke,paint.stroke);assert.ok(other.opacity<paint.opacity);assert.ok(other.width<paint.width);}
+    }
+    await page.screenshot({path:path.join(outputDir,`selected-road-${viewport.width}.png`)});
+  }
+  await page.setViewportSize({width:1440,height:1000});
+  pass('Selected road remains visually distinct','The actual desktop and mobile CSS keeps exactly one opaque brand-green selected road with a wider stroke and white separation. Cycling all three alternatives preserves their lighter, thinner styling.');
+
   await page.fill('#location-origin','New unconfirmed starting address');
   assert.equal(await page.locator('#save-road').isDisabled(),true);
   assert.equal(await page.locator('[data-road-id]').count(),0);

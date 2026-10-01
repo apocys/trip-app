@@ -1,0 +1,72 @@
+{
+  "checkedAt": "2026-10-01T21:43:31.490Z",
+  "browser": "Chromium",
+  "integration": "Isolated server with deterministic geography, charging and fuel fixtures; map and property images may load externally",
+  "observations": [
+    {
+      "name": "Explicit address lookup and provider separation",
+      "result": "pass",
+      "evidence": "Typing sends no request; explicit IGN candidate selection retains exact coordinates. Routing receives only labels and coordinates; three provider options show unknown trip costs."
+    },
+    {
+      "name": "Selected road remains visually distinct",
+      "result": "pass",
+      "evidence": "The actual desktop and mobile CSS keeps exactly one opaque brand-green selected road with a wider stroke and white separation. Cycling all three alternatives preserves their lighter, thinner styling."
+    },
+    {
+      "name": "Dirty address invalidation",
+      "result": "pass",
+      "evidence": "Editing the address removes the old route and disables saving; unconfirmed text cannot silently become a route point."
+    },
+    {
+      "name": "Addressed map pin and point swap",
+      "result": "pass",
+      "evidence": "Keyboard pin receives a nearby street label without exposing coordinates; swapping invalidates the old route and reverses confirmed points. Routing and nearby charging retain the exact chosen pin, rather than the reverse geocoder candidate."
+    },
+    {
+      "name": "Saved route identity, metadata and fallback",
+      "result": "pass",
+      "evidence": "Stable geometry IDs preserve the selected route despite option reordering; absent saved geometry produces an explicit warning and selects the fastest returned route. Candidate metadata remains in the snapshot; malformed local preferences are excluded from listings."
+    },
+    {
+      "name": "Cancelled saved-road recheck",
+      "result": "pass",
+      "evidence": "Cancelling a pending recheck preserves the selected historical road and both visible uncertainty warnings; a subsequent successful provider response clears the historical warning."
+    },
+    {
+      "name": "Charging reports age without losing focus",
+      "result": "pass",
+      "evidence": "Advancing the browser clock ages the fresh point and connector reports to unknown. The original focused source link stays connected and focused, proving the update preserves the card DOM."
+    },
+    {
+      "name": "Per-point charging uncertainty",
+      "result": "pass",
+      "evidence": "A recent exact-ID report is displayed for one point; an old report and unmatched point remain unknown. Station tariffs and access remain unconfirmed."
+    },
+    {
+      "name": "Sourced contacts and visuals",
+      "result": "pass",
+      "evidence": "Four real telephone links, three credited property-photo references, and readable operator names accompany logos; the directory is explicitly separate from route recommendations."
+    },
+    {
+      "name": "Responsive English and French",
+      "result": "pass",
+      "evidence": "No horizontal overflow at 320, 390, 530, 768 and 1440 pixels in both languages; address options stay folded and map/navigation remain accessible."
+    },
+    {
+      "name": "Pending request, motion preference and cancellation",
+      "result": "pass",
+      "evidence": "Milo Think follows the real pending request. Reduced motion and manual pause use stills; cancellation closes the dialog, resets Milo and preserves the previous route. Fixture delay exists only in this test."
+    },
+    {
+      "name": "Offline precise snapshot",
+      "result": "pass",
+      "evidence": "The versioned shell caches precise UI modules but excludes APIs and live data. An escaped saved name and selected route open offline with explicit recheck and unknown-cost warnings."
+    },
+    {
+      "name": "Runtime JavaScript",
+      "result": "pass",
+      "evidence": "No uncaught browser exceptions."
+    }
+  ]
+}

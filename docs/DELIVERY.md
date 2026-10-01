@@ -1,5 +1,16 @@
 # Delivery and verification
 
+## Visible selected road — 1 October 2026
+
+The selected route now retains its opaque brand-green seven-pixel stroke and white separation from tiles. A later generic shell rule had overridden the active rule with the same faint paint as alternatives. The repair gives the selected selector sufficient specificity; provider geometry, numbered stops and external navigation handoffs are unchanged. Driving replay keeps its separate blue treatment. No dependency or additional product text was added.
+
+RED reproduced the pale selected road in the served app. GREEN checks the actual computed paint while cycling all three fixture alternatives at 1440px and 390px; alternatives remain thinner and lighter. **428 Node tests, nine affected Chromium suites with 121 groups, typecheck, lint (133 files), build and whitespace checks passed.** The seven cache-sensitive suites use final v45 assets. The readonly, unprivileged container passed **26 checks** with networking disabled and no external provider attempts. Other product suites retain their previous verified scope.
+
+Actual public browser QA reopened the saved Paris → Fontainebleau → Auxerre → Beaune → Le Clos → Lyon example. OSRM/FOSSGIS returned **480.8 km / approximately 5h47**, with six ordered points. The fitted map visibly displays the strong selected road; computed paint is opaque green and seven pixels wide. This verifies the provider preview, not physical driving or venue entrances. [Public map](assets/selected-road-public.png), [rendered regression](assets/selected-road-browser-verification.json), [container checks](assets/selected-road-container-verification.json), [verification summary](assets/selected-road-verification.json) and [visual verdict](assets/selected-road-visual-verdict.json) preserve the evidence. Visual review passed **95/100**.
+
+Changed files: the existing shell stylesheet, precise-browser harness, shell/cache assertions and this delivery evidence. The production goal stays active: account-backed inventory/booking, complete sourced trip optimization, rights/privacy/hosting and signed physical-device acceptance remain open. No production service was deployed.
+
+
 ## Planned stay details and journey continuity — 1 October 2026
 
 Selected stay dates and guests now survive the actual non-sandbox hotel-card comparison path, exact location confirmation and planned insertion. The shortlist shows their compact context and flags later trip-date or party mismatches. Only normalized planning metadata travels forward; road requests still receive candidate IDs/points only, and provider quote/offer/booking fields remain excluded from saved drafts.
