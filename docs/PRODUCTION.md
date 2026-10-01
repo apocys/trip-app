@@ -106,3 +106,8 @@ This closes the basic finite range/purchase calculation gap. It does not close t
 ## Finite entered journey constraints
 
 The account-free optional journey comparison is source-bound and checks entered timetable, rest, prior-driving counters, stay date/party locks and optional arrival windows during energy expansion. Local windows use the selected pilot time zone and never infer a DST offset or waiting-as-rest. Missing required windows withhold winners. These are traveller-entered assumptions, not verified opening/check-in hours. It shares the existing request/rate/freshness bounds; limits and unknown constraints prevent winners. This closes a finite model gap, not the `whole-trip-stop-energy-optimizer` readiness gate. Live venue windows, hotel alternatives, EV conditions/tariffs, payable trip totals and credentialed/physical acceptance remain open. [Joint planning contract](JOURNEY-CONSTRAINTS.md).
+
+
+## Stay road comparison boundary
+
+The account-free stay shortlist and `/api/stay-detours` compare up to three confirmed points on fresh source-bound roads, using the existing routing connector and budget. They preserve existing stops and support explicit insertion before adding a planned stay. Source expiry/partial failures suppress the scoped least-added-driving badge; the UI independently checks exact result identities and effective expiry. This adds road comparison to the experience flow, not live hotel/toll prices, quality/availability verification, day/window feasibility or a full sourced bill. No deployment, booking or physical-phone launch is established by this stage. [Contract and acceptance](STAY-COMPARISON.md).

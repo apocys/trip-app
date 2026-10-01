@@ -1,0 +1,78 @@
+{
+  "checkedAt": "2026-10-01T20:59:52.272Z",
+  "scope": "Actual public provider road and explicit named-place comparison; no booking, prices, venue-access or physical navigation launch verified",
+  "baseline": {
+    "source": "OSRM \u00b7 FOSSGIS reference server",
+    "sourceUrl": "https://routing.openstreetmap.de/about.html",
+    "fetchedAt": "2026-10-01T20:59:01.624Z",
+    "distanceKm": 476.8,
+    "displayedDriving": "5h42",
+    "orderedPlaces": [
+      "Tour Eiffel",
+      "Ch\u00e2teau de Fontainebleau",
+      "Place Charles Surugue 89000 Auxerre",
+      "Place Carnot 21200 Beaune",
+      "Place Bellecour 69002 Lyon"
+    ]
+  },
+  "comparison": {
+    "insertionAfterStop": 3,
+    "maxExtraMinutes": 30,
+    "scope": "selected-stays-driving-only",
+    "fullTripCost": null,
+    "rows": [
+      {
+        "name": "H\u00f4tel Le Clos",
+        "confirmedAddress": "22 Rue des Gravi\u00e8res 21200 Montagny-l\u00e8s-Beaune",
+        "phone": "tel:+33380259798",
+        "sourceUrl": "https://www.hotelleclos.com/contact",
+        "displayedAddedDistanceKm": 4.1,
+        "displayedAddedDrivingMinutes": 5.3,
+        "displayedDrivingBefore": "4h07",
+        "displayedDrivingAfter": "1h41",
+        "badge": "Least added driving here",
+        "withinLimit": true
+      },
+      {
+        "name": "Les N\u00e9gociants",
+        "confirmedAddress": "27 Avenue Pierre Semard 26000 Valence",
+        "phone": "tel:+33475440186",
+        "sourceUrl": "https://www.hotel-les-negociants.com/en-fr/",
+        "displayedAddedDistanceKm": 205,
+        "displayedAddedDrivingMinutes": 148.3,
+        "displayedDrivingBefore": "6h52",
+        "displayedDrivingAfter": "1h19",
+        "withinLimit": false
+      }
+    ]
+  },
+  "chosenStay": {
+    "insertedIndex": 3,
+    "reservation": false,
+    "oldComparisonRemoved": true,
+    "automaticRoadQuery": false,
+    "explicitRecheck": {
+      "distanceKm": 480.8,
+      "displayedDriving": "5h47",
+      "fetchedAt": "2026-10-01T20:59:52.272Z"
+    },
+    "timing": "Add the missing timings; no invented stay duration or arrival"
+  },
+  "handoff": {
+    "googleMapsParts": 2,
+    "googleMapsUniqueOrderedPoints": 6,
+    "wazeLegs": 5,
+    "organicMapsLegs": 5,
+    "physicalAppLaunchVerified": false,
+    "trafficData": "not supplied by Miloroute; external maps recalculate",
+    "googleWebOpened": true,
+    "googleWebFirstPartOrderedPointsVerified": 5,
+    "googleWebInterpretation": "Google Maps retained the supplied coordinate sequence and returned driving directions; nearby address/place labels differed from the source labels. This does not verify venue entrances or physical turn-by-turn navigation."
+  },
+  "visual": {
+    "viewport": "535x730",
+    "score": 94,
+    "overflow": false
+  },
+  "savedDraftsModified": false
+}

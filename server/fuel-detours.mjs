@@ -15,12 +15,12 @@ const samePoint=(a,b)=>a?.label===b?.label&&validCoordinates(a?.coordinates)&&va
 const points=request=>[request.origin,...(request.waypoints??[]),request.destination];
 const sameCoordinates=(a,b)=>a.every((value,index)=>value===b[index]);
 const roadSource=result=>result?.status==='ready'&&result.dataMode==='provider-reference'&&['reference','configured'].includes(result.providerMode)&&[ROUTE_SOURCE.url,TOMTOM_ROUTE_SOURCE.url,'https://project-osrm.org/'].includes(result.source?.url);
-const pause=(milliseconds,signal)=>new Promise(resolve=>{
+export const pause=(milliseconds,signal)=>new Promise(resolve=>{
   if(milliseconds<=0||signal?.aborted){resolve(undefined);return;}
   const done=()=>{clearTimeout(timer);signal?.removeEventListener('abort',done);resolve(undefined);};
   const timer=setTimeout(done,milliseconds);signal?.addEventListener('abort',done,{once:true});
 });
-function orderedGeometry(coordinates,request) {
+export function orderedGeometry(coordinates,request) {
   const requested=points(request);
   const distance=(point,a,b=a)=>{
     const scale=111195,cos=Math.cos(point[1]*Math.PI/180);
@@ -42,12 +42,12 @@ function orderedGeometry(coordinates,request) {
   }
   return true;
 }
-function validRoad(route,count) {
+export function validRoad(route,count) {
   if(!route||!text(route.id)||!integer(route.distanceMeters,1,50000000)||!integer(route.durationSeconds,1,10000000)||route.geometry?.type!=='LineString'||!Array.isArray(route.geometry.coordinates)||route.geometry.coordinates.length<2||route.geometry.coordinates.length>20000||!route.geometry.coordinates.every(validCoordinates))return false;
   if(!Array.isArray(route.legs)||route.legs.length!==count-1||!route.legs.every(leg=>integer(leg.distanceMeters,0,50000000)&&integer(leg.durationSeconds,0,10000000)))return false;
   return Math.abs(route.legs.reduce((sum,leg)=>sum+leg.distanceMeters,0)-route.distanceMeters)<=count&&Math.abs(route.legs.reduce((sum,leg)=>sum+leg.durationSeconds,0)-route.durationSeconds)<=count;
 }
-function validRoadResult(result,request,clock) {
+export function validRoadResult(result,request,clock) {
   return roadSource(result)&&fresh(result.fetchedAt,clock,ROAD_TTL)&&samePoint(result.origin,request.origin)&&samePoint(result.destination,request.destination)&&Array.isArray(result.waypoints)&&result.waypoints.length===(request.waypoints??[]).length&&result.waypoints.every((point,index)=>samePoint(point,request.waypoints[index]));
 }
 export function validateFuelDetourInput(input) {

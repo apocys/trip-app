@@ -1,3 +1,5 @@
+import {createStayComparison} from './stay-comparison-ui.mjs';
+import {stayComparisonMessages} from './stay-comparison-i18n.mjs';
 import {createFuelDetourPlanner} from './fuel-detour-ui.mjs';
 import {createDrivingController} from './driving-ui.mjs';
 import {drivingMessages} from './driving-i18n.mjs';
@@ -61,7 +63,7 @@ let planningMode = 'precise';
 let precisePlanner;
 let visuals = null;
 let mobile;
-let livePlanner,evQuotes,tripStops,tripSchedule,energyPlanner,fuelSearch,fuelDetours,driving;
+let livePlanner,evQuotes,tripStops,tripSchedule,energyPlanner,fuelSearch,fuelDetours,driving,stayComparison;
 let handoffs=null;
 let chargingController = null;
 let motionPaused = false;
@@ -91,7 +93,7 @@ function openDiscoveryCard(id){
 }
 const storageKey = 'miloroute.saved-trips.v1';
 
-function t(key) { return energyPlanMessages[language][key] ?? scheduleMessages[language][key] ?? drivingMessages[language][key] ?? chargingPlanningMessages[language][key] ?? fuelMessages[language][key] ?? tripStopMessages[language][key] ?? liveMessages[language][key] ?? evMessages[language][key] ?? shellMessages[language][key] ?? mobileMessages[language][key] ?? locationMessages[language][key] ?? messages[language][key] ?? key; }
+function t(key) { return (key==='stayCompareProperty'?stayComparisonMessages[language][key]:undefined) ?? energyPlanMessages[language][key] ?? scheduleMessages[language][key] ?? drivingMessages[language][key] ?? chargingPlanningMessages[language][key] ?? fuelMessages[language][key] ?? tripStopMessages[language][key] ?? liveMessages[language][key] ?? evMessages[language][key] ?? shellMessages[language][key] ?? mobileMessages[language][key] ?? locationMessages[language][key] ?? messages[language][key] ?? key; }
 function escapeHtml(value) { return String(value ?? '').replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character])); }
 function money(cents) { return new Intl.NumberFormat(language === 'fr' ? 'fr-FR' : 'en-IE', {style:'currency',currency:'EUR',maximumFractionDigits:2}).format(cents / 100); }
 function duration(minutes) { const rounded = Math.round(minutes); return `${Math.floor(rounded / 60)}h${rounded % 60 ? ` ${String(rounded % 60).padStart(2,'0')}m` : ''}`; }
@@ -204,7 +206,7 @@ function renderPlaces() {
     const url = safeLink(place.website);
     const source = safeLink(place.sources[0]);
     const charging = place.evCharging?.status && place.evCharging.status !== 'unknown';
-    return `<article class="contact-card">${propertyPhoto(visuals,place.id,language,t)}<h4>${escapeHtml(place.name)}</h4><p class="place-town">${escapeHtml(place.locality)}</p>${providerBrands(visuals,place.id)}<div class="place-tags"><span>${escapeHtml(t('availabilityUnknown'))}</span>${charging ? `<span>${escapeHtml(t('listedCharging'))}</span>` : ''}</div><details class="place-detail"><summary>${escapeHtml(t('details'))}</summary><p class="contact-info">${escapeHtml(t(`place-${place.id}`))}</p><p class="contact-info">${escapeHtml(t('callChecklist'))}</p><a class="source-link" href="${escapeHtml(source ?? url ?? '#')}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('source'))} · ${escapeHtml(t('checked'))} ${escapeHtml(dateLabel(place.checkedDate))} ↗</a></details><div class="contact-actions">${contact ? `<a class="primary-button" href="${escapeHtml(contact.href)}">${icon('phone')}${escapeHtml(t('callProperty'))}</a>` : `<p class="field-note">${escapeHtml(t('noPhone'))}</p>`}${url ? `<a class="secondary-button" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${icon('external')}${escapeHtml(t('officialWebsite'))}</a>` : ''}</div></article>`;
+    return `<article class="contact-card">${propertyPhoto(visuals,place.id,language,t)}<h4>${escapeHtml(place.name)}</h4><p class="place-town">${escapeHtml(place.locality)}</p>${providerBrands(visuals,place.id)}<div class="place-tags"><span>${escapeHtml(t('availabilityUnknown'))}</span>${charging ? `<span>${escapeHtml(t('listedCharging'))}</span>` : ''}</div><details class="place-detail"><summary>${escapeHtml(t('details'))}</summary><p class="contact-info">${escapeHtml(t(`place-${place.id}`))}</p><p class="contact-info">${escapeHtml(t('callChecklist'))}</p><a class="source-link" href="${escapeHtml(source ?? url ?? '#')}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('source'))} · ${escapeHtml(t('checked'))} ${escapeHtml(dateLabel(place.checkedDate))} ↗</a></details><div class="contact-actions"><button class="secondary-button" type="button" data-compare-property="${escapeHtml(place.id)}">${icon('bed')}${escapeHtml(t('stayCompareProperty'))}</button>${contact ? `<a class="primary-button" href="${escapeHtml(contact.href)}">${icon('phone')}${escapeHtml(t('callProperty'))}</a>` : `<p class="field-note">${escapeHtml(t('noPhone'))}</p>`}${url ? `<a class="secondary-button" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${icon('external')}${escapeHtml(t('officialWebsite'))}</a>` : ''}</div></article>`;
   }).join('') : `<div class="view-empty">${escapeHtml(t('noContactMatch'))}</div>`;
 }
 
@@ -271,7 +273,7 @@ function translate() {
   element('language-switch').textContent = language === 'en' ? 'FR' : 'EN';
   element('language-switch').setAttribute('aria-label',language === 'en' ? 'Passer en français' : 'Switch to English');
   updateRange(); renderResults(); renderSaved();
-  updateModeLabels();precisePlanner?.refresh({fit:false});livePlanner?.render();evQuotes?.render();tripStops?.render();tripSchedule?.render();energyPlanner?.render();fuelSearch?.refreshContext();fuelDetours?.sync();fuelDetours?.render();refreshChargingContext();renderPlaces();renderServices();renderCharging();driving?.refresh();hydrateIcons();hydrateMilo();
+  updateModeLabels();precisePlanner?.refresh({fit:false});livePlanner?.render();evQuotes?.render();tripStops?.render();tripSchedule?.render();energyPlanner?.render();stayComparison?.render();fuelSearch?.refreshContext();fuelDetours?.sync();fuelDetours?.render();refreshChargingContext();renderPlaces();renderServices();renderCharging();driving?.refresh();hydrateIcons();hydrateMilo();
 }
 function updateRange() { element('daily-hours-value').textContent = `${value('dailyHours')} h`;element('preferences-summary').textContent=`${value('dailyHours')} ${t('perDay')} · ${t(value('vehicle')==='ev'?'electric':value('vehicle'))}`; }
 function defaultDate() { const date = new Date(); date.setDate(date.getDate() + 7); const parts = new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date); return `${parts.find(part => part.type === 'year').value}-${parts.find(part => part.type === 'month').value}-${parts.find(part => part.type === 'day').value}`; }
@@ -315,7 +317,7 @@ function setPlanningMode(mode,autoSearch=true) {
   updateModeLabels();renderPlaces();renderServices();
   if(mode==='sample' && !response && autoSearch)void search();
   if(mode==='precise')requestAnimationFrame(()=>precisePlanner?.fit());
-  livePlanner?.setSnapshot(mode==='precise'?precisePlanner?.snapshot():null);energyPlanner?.setSnapshot(mode==='precise'?precisePlanner?.snapshot():null);fuelSearch?.refreshContext();fuelDetours?.sync();refreshChargingContext();
+  livePlanner?.setSnapshot(mode==='precise'?precisePlanner?.snapshot():null);energyPlanner?.setSnapshot(mode==='precise'?precisePlanner?.snapshot():null);stayComparison?.sync();fuelSearch?.refreshContext();fuelDetours?.sync();refreshChargingContext();
 }
 function clearCharging() {
   chargingGeneration++;chargingController?.abort();chargingController=null;chargingData=null;updateDiscoveryMap('charging',[]);
@@ -375,7 +377,7 @@ async function loadCharging() {
   } catch {if(!controller.signal.aborted)element('charging-options').textContent=t('chargingUnavailable');}
   finally {if(chargingController===controller){chargingController=null;/** @type {HTMLButtonElement} */(element('find-charging')).disabled=false;}}
 }
-function refreshEnergyContext() {energyPlanner?.setSnapshot(planningMode==='precise'?precisePlanner?.snapshot():null);}
+function refreshEnergyContext() {energyPlanner?.setSnapshot(planningMode==='precise'?precisePlanner?.snapshot():null);stayComparison?.sync();}
 function energyPlanningContext() {
   const request=formRequest();
   return {departureDate:request.departureDate,schedule:tripSchedule.getSettings(),party:request.party,preferences:request.preferences,stops:tripStops.getStops()};
@@ -398,7 +400,7 @@ function initializePreciseExperience() {
   livePlanner=createLivePlanner({container:element('live-planning'),t,getLanguage:()=>language,getPreferences:formRequest,getVehicleKind:()=>value('vehicle'),onFeedback:feedback,onNavigateStop:point=>{
     const snapshot=precisePlanner.snapshot();if(!snapshot)return;
     try{openNavigationHandoffs(buildNavigationHandoffs({origin:snapshot.origin,destination:point}));}catch{toast(t('locationMissing'));}
-  },onAddStay:candidate=>tripStops.addStay(candidate)});
+  },onAddStay:candidate=>tripStops.addStay(candidate),onCompareStay:candidate=>{stayComparison?.prepareStay(candidate);showView('planner');setSheetExpanded(true);element('stay-comparison').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}});
   evQuotes=createEvQuotes({container:element('ev-quotes'),t,getLanguage:()=>language});evQuotes.render();
   precisePlanner=createPrecisePlanner({t,onDiscoverySelected:openDiscoveryCard,getLanguage:()=>language,getPreferences:()=>formRequest().preferences,getStops:()=>tripStops.getStops(),onFeedback:feedback,
     onBusy:(busy,destination)=>{
@@ -406,10 +408,12 @@ function initializePreciseExperience() {
       /** @type {HTMLButtonElement} */(form.querySelector('button[type="submit"]')).disabled=busy;
       if(busy){element('search-title').textContent=`${t('routeSearching')} · ${destination}`;element('search-description').textContent=t('routeSearchNote');if(!searchDialog.open)searchDialog.showModal();setMiloState(/** @type {HTMLImageElement} */(searchDialog.querySelector('img')),'think');}
       else{searchDialog.close();resetMilo(/** @type {HTMLImageElement} */(searchDialog.querySelector('img')));}
-    },onDrivingFollowChanged:value=>driving?.followChanged(value),onChange:snapshot=>{driving?.syncSnapshot(snapshot);document.body.dataset.routeReady=String(Boolean(snapshot));renderNavigation(snapshot);tripStops.setRouteSnapshot(snapshot);tripSchedule.setSnapshot(snapshot);energyPlanner.setSnapshot(planningMode==='precise'?snapshot:null);livePlanner.setSnapshot(planningMode==='precise'?snapshot:null);/** @type {HTMLButtonElement} */(element('save-road')).disabled=!snapshot;hydrateMilo(element('road-details'));if(!snapshot)clearCharging();fuelSearch?.refreshContext();fuelDetours?.sync();refreshChargingContext();},
+    },onDrivingFollowChanged:value=>driving?.followChanged(value),onChange:snapshot=>{driving?.syncSnapshot(snapshot);document.body.dataset.routeReady=String(Boolean(snapshot));renderNavigation(snapshot);tripStops.setRouteSnapshot(snapshot);tripSchedule.setSnapshot(snapshot);energyPlanner.setSnapshot(planningMode==='precise'?snapshot:null);livePlanner.setSnapshot(planningMode==='precise'?snapshot:null);/** @type {HTMLButtonElement} */(element('save-road')).disabled=!snapshot;hydrateMilo(element('road-details'));if(!snapshot)clearCharging();fuelSearch?.refreshContext();fuelDetours?.sync();stayComparison?.sync();refreshChargingContext();},
     onReady:kind=>{if(kind==='route'){toast(t('routeReady'));tripAlert({title:t('routeReadyAlert'),body:t('routeReadyBody'),kind:'success'});}else setMiloState(/** @type {HTMLImageElement} */(element('road-details').querySelector('img')),'hop');}
   });
   fuelDetours=createFuelDetourPlanner({container:element('fuel-detours'),getLanguage:()=>language,getSnapshot:()=>planningMode==='precise'?precisePlanner.snapshot():null,getKind:()=>value('vehicle'),onFeedback:toast,onAddBreak:(candidate,options)=>{const added=tripStops.addBreak(candidate,options);if(added){showView('planner');element('trip-stops').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}return added;}});
+  stayComparison=createStayComparison({container:element('stay-comparison'),getLanguage:()=>language,getSnapshot:()=>{const snapshot=planningMode==='precise'?precisePlanner.snapshot():null;return snapshot?{...snapshot,planningContext:formRequest()}:null;},onFeedback:toast,onAddStay:(candidate,options)=>{const added=tripStops.addStay(candidate,options);if(added){showView('planner');setSheetExpanded(true);element('trip-stops').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}return added;}});
+  element('contact-options').addEventListener('click',event=>{const button=event.target instanceof Element?event.target.closest('[data-compare-property]'):null;if(!(button instanceof HTMLButtonElement))return;const place=places?.overnightProperties.find(place=>place.id===button.dataset.compareProperty);if(!place)return;const contact=getReservationContact(place);stayComparison.prepareStay({name:place.name,address:place.address,phone:contact?.href?.slice(4)??null,sourceUrl:safeLink(place.sources[0])});showView('planner');setSheetExpanded(true);element('stay-comparison').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
   fuelSearch=createFuelSearch({container:element('fuel-options'),controls:element('fuel-controls'),button:element('refresh-fuel'),onResults:items=>updateDiscoveryMap('fuel',items),onData:data=>fuelDetours.setFuelResult(data),onSearch:()=>activateDiscoveryMap('fuel'),onShowMap:showDiscoveryOnMap,t,getLanguage:()=>language,getContext:()=>({origin:precisePlanner.getPoint('origin'),destination:precisePlanner.getPoint('destination'),stops:tripStops.getStops(),vehicle:value('vehicle'),sample:planningMode==='sample'}),onAddBreak:candidate=>{const added=tripStops.addBreak(candidate);if(added){showView('planner');element('trip-stops').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}return added;},onFeedback:toast});
   document.querySelectorAll('button[data-planning-mode]').forEach(button=>button.addEventListener('click',()=>setPlanningMode(/** @type {HTMLElement} */(button).dataset.planningMode)));
   element('save-road').addEventListener('click',()=>{const snapshot=precisePlanner.snapshot();if(!snapshot)return;/** @type {HTMLInputElement} */(element('trip-name')).value=`${snapshot.origin.label} → ${snapshot.destination.label}`.slice(0,70);saveDialog.showModal();});
@@ -422,7 +426,7 @@ function initializePreciseExperience() {
   for(const id of ['charging-connector','charging-power'])element(id).addEventListener('change',()=>{renderCharging();updateChargingQuoteStations();});
   element('charging-options').addEventListener('click',event=>{const button=event.target instanceof Element?event.target.closest('button'):null;if(!(button instanceof HTMLButtonElement))return;if(button.dataset.discoveryShow){showDiscoveryOnMap(button.dataset.discoveryShow);return;}if(button.hasAttribute('data-charging-cancel')){clearCharging();return;}if(button.dataset.chargingAdd!==undefined){const station=filteredChargingStations()[Number(button.dataset.chargingAdd)];if(planningMode!=='precise'||!station||!canAddChargingStop(station,tripStops.getStops(),chargingFilters()))return;const added=tripStops.addBreak({point:chargingStationPoint(station),sourceUrl:chargingStationSource(station)});if(added){showView('planner');toast(t('chargingStopAdded'));element('trip-stops').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}}});
   form.addEventListener('input',event=>{if(event.target instanceof HTMLInputElement&&['dailyHours','continuousMinutes','adults','children','rooms','departureDate','vehicle'].includes(event.target.name))refreshEnergyContext();});
-  form.addEventListener('change',()=>{updateRange();precisePlanner.render();tripStops.render();tripSchedule.render();energyPlanner.setSnapshot(planningMode==='precise'?precisePlanner.snapshot():null);fuelSearch.refreshContext();fuelDetours?.sync();renderPlaces();renderServices();});
+  form.addEventListener('change',()=>{updateRange();precisePlanner.render();tripStops.render();tripSchedule.render();energyPlanner.setSnapshot(planningMode==='precise'?precisePlanner.snapshot():null);stayComparison.sync();fuelSearch.refreshContext();fuelDetours?.sync();renderPlaces();renderServices();});
   element('motion-toggle').addEventListener('click',()=>{motionPaused=!motionPaused;document.documentElement.dataset.motionPaused=String(motionPaused);setMiloPaused(motionPaused);element('motion-toggle').setAttribute('aria-pressed',String(motionPaused));updateModeLabels();});
   hydrateIcons();hydrateMilo();translate();playMiloWelcome();
   setInterval(()=>{if(!document.hidden){if(chargingData)ageChargingReports();fuelSearch?.ageMarkers();}},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){ageChargingReports();fuelSearch?.ageMarkers();}});

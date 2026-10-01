@@ -11,6 +11,7 @@ import {validateRouteRequest} from './geography.mjs';
 import {createFuelDetourService} from './fuel-detours.mjs';
 import {createEnergyTripService} from './energy-trip.mjs';
 import {createJourneyTripService} from './journey-trip.mjs';
+import {createStayDetourService} from './stay-detours.mjs';
 
 const error=message=>{throw new RequestError(message,[],'INVALID_PROVIDER_REQUEST');};
 function exactKeys(input,allowed) {
@@ -47,6 +48,7 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
   const routeEntry=input=>{getRoutes(input);return routes.get(input.quoteToken);};
   const energyTripService=createEnergyTripService({now,getRouteEntry:routeEntry});
   const journeyTripService=createJourneyTripService({now,getRouteEntry:routeEntry});
+  const stayDetourService=createStayDetourService({now,getRouteEntry:routeEntry});
   function stops(input) {
     exactKeys(input,['quoteToken','routeId','maxDailyDrivingHours','departureDate']);
     const route=getRoutes(input).find(route=>route.id===input.routeId);
@@ -96,5 +98,5 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
     const comparison=rankRouteCosts(estimates,profile,{valueOfTimeCentsPerHour:input.valueOfTimeCentsPerHour,maxExtraMinutes:input.maxExtraMinutes});
     return {status:'ready',routes:estimates.map(route=>({id:route.id,distanceMeters:route.distanceMeters,durationSeconds:route.durationSeconds,tollSource:route.tollSource,cost:route.cost})),comparison,fetchedAt:new Date(now()).toISOString(),disclosure:'Road and energy estimates only. Hotels, parking, detours, meals and actual charging sessions are excluded. Unknown components prevent a cheapest-total claim.'};
   }
-  return {budget,register,energyTrip:energyTripService.energyTrip,journeyTrip:journeyTripService.journeyTrip,registerFuel:fuelDetourService.registerFuel,fuelDetours:fuelDetourService.fuelDetours,registerCharging,evEstimate,estimate,stops,hotelSearch,hotelDetail,hotels,capabilities:()=>({hotels:hotels.capabilities(),tolls:tolls.capabilities(),evTariffs:evPrices.capabilities(),booking:'contact-handoff',energyPlanning:'finite-user-assumptions',journeyPlanning:'finite-declared-timing-and-driving-constraints'})};
+  return {budget,register,energyTrip:energyTripService.energyTrip,journeyTrip:journeyTripService.journeyTrip,stayDetours:stayDetourService.stayDetours,registerFuel:fuelDetourService.registerFuel,fuelDetours:fuelDetourService.fuelDetours,registerCharging,evEstimate,estimate,stops,hotelSearch,hotelDetail,hotels,capabilities:()=>({hotels:hotels.capabilities(),tolls:tolls.capabilities(),evTariffs:evPrices.capabilities(),booking:'contact-handoff',energyPlanning:'finite-user-assumptions',journeyPlanning:'finite-declared-timing-and-driving-constraints'})};
 }

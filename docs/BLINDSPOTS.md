@@ -191,3 +191,13 @@ The endpoint-only search gap is corrected, but filtering a reported CCS/Type 2 p
 The optional finite journey comparison enforces entered clocks, explicit rest and driving counters during search. It must never post-filter the old energy frontier: a later constrained arrival can require a previously more expensive offer. Midnight and charging time do not reset driving counters. Overnight spare waiting does not become declared rest. Missing essential time/counters and uncertain stay date/party locks prevent a complete scoped winner.
 
 Optional arrival windows now constrain the public joint search, but their source is the traveller's entry. Opening/check-in hours and access remain unverified. Required blank, reversed or ambiguous windows withhold a winner; waiting and charging never count as declared rest. Window assumptions stay in memory and reset when their place changes, so they cannot silently follow another entrance or destination. A passing declared timetable is not proof of an open fuel site, compatible EV session, available room, safe stop or legally compliant driving. Costs cover energy and declared stop assumptions only; tolls, parking, meals and the full-trip bill remain open. Source-bound road evidence remains distinct from hypothetical purchases. See [journey contract](JOURNEY-CONSTRAINTS.md).
+
+
+### Stay road comparison findings
+
+- A short added-driving estimate does not identify the best stay or establish quality, check-in, dates/party availability, access, toll changes or a complete payable bill. Negative deltas can result from another faster road rather than a negative local detour.
+- Before/after totals include all corresponding driving legs, not elapsed time or an individual day between other stays. Adding a stay still needs a deliberate road/timetable/energy recheck.
+- A cached candidate road can expire before the original road ticket. Effective expiry must include every retained candidate source; duplicate/missing/extra response rows must not produce a complete comparison or winner.
+- An address lookup is not proof of hotel identity or entrance. Phone/source metadata must follow the same confirmed point or an unedited matching civic address, never another edited query. Contact-only and non-sandbox supplier cards remain distinct from verified reservations.
+
+External maps can reverse-geocode the exact exported point into a different nearby street or place name. The public Le Clos handoff retained the coordinates but Google displayed Rue Pisserotte rather than the source Rue des Gravières label. Verify the actual property entrance before departure; a coordinate-preserving redirect is not venue-access acceptance.

@@ -119,15 +119,15 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
         if(url.search)return fail(res,400,'INVALID_PROVIDER_REQUEST','The vehicle list does not accept parameters.');
         return json(res,200,await vehicleCatalog.query());
       }
-      if(url.pathname==='/api/fuel-detours') {
-        if(req.method!=='POST')return fail(res,405,'METHOD_NOT_ALLOWED','Use POST for a fuel detour comparison.');
-        if(url.search)return fail(res,400,'INVALID_PROVIDER_REQUEST','Fuel comparisons do not accept URL parameters.');
+      if(['/api/fuel-detours','/api/stay-detours'].includes(url.pathname)) {
+        if(req.method!=='POST')return fail(res,405,'METHOD_NOT_ALLOWED','Use POST for a road detour comparison.');
+        if(url.search)return fail(res,400,'INVALID_PROVIDER_REQUEST','Detour comparisons do not accept URL parameters.');
         if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']??''))return fail(res,415,'JSON_REQUIRED','Send this request as application/json.');
         const input=await body(req),controller=new AbortController();
         const cancelled=()=>{if(!res.writableEnded)controller.abort();};
         res.once('close',cancelled);
         try {
-          const result=await liveServices.fuelDetours(input,{route:value=>geographyProvider.route(value),signal:controller.signal});
+          const result=await (url.pathname==='/api/stay-detours'?liveServices.stayDetours:liveServices.fuelDetours)(input,{route:value=>geographyProvider.route(value),signal:controller.signal});
           if(!controller.signal.aborted)return json(res,200,result);
           return;
         } finally {res.removeListener('close',cancelled);}

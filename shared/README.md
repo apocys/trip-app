@@ -451,3 +451,8 @@ The compact Energy & range UI accepts explicit local assumptions, with a deliber
 ## Optional joint finite journey comparison
 
 `POST /api/journey-trip` combines a strict existing energy request with local timetable, rest, prior-driving and stay-lock context. An optional ordered `context.arrivalWindows` sidecar adds user-entered stop/destination boundaries in the selected clock zone. Missing or ambiguous required windows stay unknown. It uses fresh stored road legs, does not contact a provider, and searches clocks/counters/energy together rather than post-filtering the energy frontier. Results retain scoped energy cash/inventory fields plus per-plan `destinationInstant`, `timingRows` and declared constraint issues; `incomplete` carries no timing-qualified winner. Entered hours are not provider-verified, venue availability remains unchecked, and whole-trip cost stays null. See [exact request, transition and search-limit contract](../docs/JOURNEY-CONSTRAINTS.md).
+
+
+## POST /api/stay-detours
+
+A deliberate source-bound comparison inserts one of up to three confirmed named stay points into the exact current road at the selected position. Compact results compare driving time/distance only, with separate driving before/after the candidate. Any unknown selected evidence withholds the least-added-driving badge. The earliest baseline/ticket/candidate-source deadline governs all visible results and adding a stay. No hotel prices, geometry, coordinates or private tickets are echoed, and whole-trip totals remain null. See [stay comparison contract](../docs/STAY-COMPARISON.md).
