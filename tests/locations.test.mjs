@@ -38,6 +38,7 @@ function plannerDom() {
   constructor(){this.value='';this.hidden=false;this.dataset={};this.listeners=new Map();this.attributes=new Map();this.children=[];this.clientWidth=600;this.clientHeight=400;this.classList={add(){},remove(){},toggle(){}};this.style={};this.innerHTML='';this.textContent='';}
   addEventListener(type,listener){this.listeners.set(type,listener);}
   removeEventListener(){}
+  querySelector(){return null;}
   setAttribute(key,value){this.attributes.set(key,value);}
   append(...nodes){this.children.push(...nodes);}
   replaceChildren(...nodes){this.children=nodes;}
@@ -53,7 +54,7 @@ function plannerDom() {
  const overlays=[new Node(),new Node()];
  const pickButtons=['origin','destination'].map(key=>{const button=new Node();button.dataset.pickPoint=key;return button;});
  const lookupButtons=['origin','destination'].map(key=>{const button=new Node();button.dataset.lookupPoint=key;return button;});
- globalThis.document={body:{dataset:{}},getElementById:key=>ids.get(key),querySelectorAll:key=>key==='[data-pick-point]'?pickButtons:key==='[data-lookup-point]'?lookupButtons:key.includes('.journey-panel')?overlays:[],createElement:()=>new Node(),createElementNS:()=>new Node()};
+ globalThis.document={body:{dataset:{}},getElementById:key=>ids.get(key),querySelector:()=>null,querySelectorAll:key=>key==='[data-pick-point]'?pickButtons:key==='[data-lookup-point]'?lookupButtons:key.includes('.journey-panel')?overlays:[],createElement:()=>new Node(),createElementNS:()=>new Node()};
  let renderFrame=null;globalThis.requestAnimationFrame=callback=>{renderFrame=callback;return 1;};globalThis.cancelAnimationFrame=()=>{};const observers=[];globalThis.ResizeObserver=class{constructor(callback){this.callback=callback;this.observed=[];observers.push(this);}observe(node){this.observed.push(node);}disconnect(){}};globalThis.matchMedia=()=>({matches:true});
  return {ids,pickButtons,lookupButtons,overlays,resizeOverlays(){for(const observer of observers)if(observer.observed.some(node=>overlays.includes(node)))observer.callback();},viewport:mapNodes.get('.route-map__viewport'),svg:mapNodes.get('svg'),flush(){const callback=renderFrame;renderFrame=null;callback?.();},restore(){for(const [key,descriptor]of originals){if(descriptor)Object.defineProperty(globalThis,key,descriptor);else delete globalThis[key];}}};
 }

@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-10-01",
+  "score": 92,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [],
+  "suggestions": [],
+  "reasoning": "Map-led responsive shell keeps addresses and pointers visible. Compact one-column driving estimates fit the desktop sidebar; stay amounts retain a per-offer sandbox badge, and EV session prices separate membership and unconfirmed fees. Milo, icon controls and EN/FR labels remain consistent. Local preview and deterministic fixture screenshots were inspected; no production quotation or physical-device performance is inferred.",
+  "next_actions": [],
+  "evidence": {
+    "home": "outputs/miloroute-final-preview.png (task output; actual local preview)",
+    "fixtures": [
+      "work/qa-live/live-stays-costs-1440.png",
+      "work/qa-live/live-stays-390.png",
+      "work/qa-live/live-ev-390.png"
+    ],
+    "scope": "Chromium fixture UI and Codex in-app local preview"
+  }
+}

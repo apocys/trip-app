@@ -1,4 +1,8 @@
 import {humanPlaceLabel} from './map.mjs';
+import {createLivePlanner} from './live-planner.mjs';
+import {liveMessages} from './live-i18n.mjs';
+import {createEvQuotes} from './ev-quotes.mjs';
+import {evMessages} from './ev-i18n.mjs';
 import {mobileMessages} from './mobile-i18n.mjs';
 import {shellMessages} from './shell-i18n.mjs';
 import {createMobileController} from './mobile.mjs';
@@ -42,6 +46,7 @@ let planningMode = 'precise';
 let precisePlanner;
 let visuals = null;
 let mobile;
+let livePlanner,evQuotes;
 let handoffs=null;
 let chargingController = null;
 let motionPaused = false;
@@ -49,7 +54,7 @@ let chargingGeneration = 0;
 let chargingData = null;
 const storageKey = 'miloroute.saved-trips.v1';
 
-function t(key) { return shellMessages[language][key] ?? mobileMessages[language][key] ?? locationMessages[language][key] ?? messages[language][key] ?? key; }
+function t(key) { return liveMessages[language][key] ?? evMessages[language][key] ?? shellMessages[language][key] ?? mobileMessages[language][key] ?? locationMessages[language][key] ?? messages[language][key] ?? key; }
 function escapeHtml(value) { return String(value ?? '').replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character])); }
 function money(cents) { return new Intl.NumberFormat(language === 'fr' ? 'fr-FR' : 'en-IE', {style:'currency',currency:'EUR',maximumFractionDigits:2}).format(cents / 100); }
 function duration(minutes) { const rounded = Math.round(minutes); return `${Math.floor(rounded / 60)}h${rounded % 60 ? ` ${String(rounded % 60).padStart(2,'0')}m` : ''}`; }
@@ -246,7 +251,7 @@ function translate() {
   element('language-switch').textContent = language === 'en' ? 'FR' : 'EN';
   element('language-switch').setAttribute('aria-label',language === 'en' ? 'Passer en français' : 'Switch to English');
   updateRange(); renderResults(); renderSaved();
-  updateModeLabels();precisePlanner?.refresh();renderPlaces();renderServices();renderCharging();hydrateIcons();hydrateMilo();
+  updateModeLabels();precisePlanner?.refresh();livePlanner?.render();evQuotes?.render();renderPlaces();renderServices();renderCharging();hydrateIcons();hydrateMilo();
 }
 function updateRange() { element('daily-hours-value').textContent = `${value('dailyHours')} h`;element('preferences-summary').textContent=`${value('dailyHours')} ${t('perDay')} · ${t(value('vehicle')==='ev'?'electric':value('vehicle'))}`; }
 function defaultDate() { const date = new Date(); date.setDate(date.getDate() + 7); const parts = new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date); return `${parts.find(part => part.type === 'year').value}-${parts.find(part => part.type === 'month').value}-${parts.find(part => part.type === 'day').value}`; }
@@ -290,10 +295,12 @@ function setPlanningMode(mode,autoSearch=true) {
   updateModeLabels();renderPlaces();renderServices();
   if(mode==='sample' && !response && autoSearch)void search();
   if(mode==='precise')requestAnimationFrame(()=>precisePlanner?.fit());
+  livePlanner?.setSnapshot(mode==='precise'?precisePlanner?.snapshot():null);
 }
 function clearCharging() {
   chargingGeneration++;chargingController?.abort();chargingController=null;chargingData=null;
   element('charging-options').replaceChildren();/** @type {HTMLButtonElement} */(element('find-charging')).disabled=false;
+  evQuotes?.setStations([], '');
 }
 function connectorConditions(point) {
   const fresh=reportTimestampIsFresh(point);
@@ -328,19 +335,24 @@ async function loadCharging() {
   try {
     const result=await fetch(`/api/charging?lon=${point.coordinates[0].toFixed(8)}&lat=${point.coordinates[1].toFixed(8)}&radiusKm=10`,{signal:controller.signal});
     const data=await result.json();if(generation!==chargingGeneration)return;
-    if(!result.ok)throw new Error('charging');chargingData=data;renderCharging();
+    if(!result.ok)throw new Error('charging');chargingData=data;renderCharging();evQuotes?.setStations(data.stations??[],data.stationToken??'');
   } catch {if(!controller.signal.aborted)element('charging-options').textContent=t('chargingUnavailable');}
   finally {if(chargingController===controller){chargingController=null;/** @type {HTMLButtonElement} */(element('find-charging')).disabled=false;}}
 }
 function initializePreciseExperience() {
   watchVisualFallbacks();
+  livePlanner=createLivePlanner({container:element('live-planning'),t,getLanguage:()=>language,getPreferences:formRequest,getVehicleKind:()=>value('vehicle'),onFeedback:feedback,onNavigateStop:point=>{
+    const snapshot=precisePlanner.snapshot();if(!snapshot)return;
+    try{openNavigationHandoffs(buildNavigationHandoffs({origin:snapshot.origin,destination:point}));}catch{toast(t('locationMissing'));}
+  }});
+  evQuotes=createEvQuotes({container:element('ev-quotes'),t,getLanguage:()=>language});evQuotes.render();
   precisePlanner=createPrecisePlanner({t,getLanguage:()=>language,getPreferences:()=>formRequest().preferences,onFeedback:feedback,
     onBusy:(busy,destination)=>{
       if(planningMode!=='precise')return;
       /** @type {HTMLButtonElement} */(form.querySelector('button[type="submit"]')).disabled=busy;
       if(busy){element('search-title').textContent=`${t('routeSearching')} · ${destination}`;element('search-description').textContent=t('routeSearchNote');if(!searchDialog.open)searchDialog.showModal();setMiloState(/** @type {HTMLImageElement} */(searchDialog.querySelector('img')),'think');}
       else{searchDialog.close();resetMilo(/** @type {HTMLImageElement} */(searchDialog.querySelector('img')));}
-    },onChange:snapshot=>{document.body.dataset.routeReady=String(Boolean(snapshot));renderNavigation(snapshot);/** @type {HTMLButtonElement} */(element('save-road')).disabled=!snapshot;hydrateMilo(element('road-details'));if(!snapshot)clearCharging();},
+    },onChange:snapshot=>{document.body.dataset.routeReady=String(Boolean(snapshot));renderNavigation(snapshot);livePlanner.setSnapshot(planningMode==='precise'?snapshot:null);/** @type {HTMLButtonElement} */(element('save-road')).disabled=!snapshot;hydrateMilo(element('road-details'));if(!snapshot)clearCharging();},
     onReady:kind=>{if(kind==='route'){toast(t('routeReady'));tripAlert({title:t('routeReadyAlert'),body:t('routeReadyBody'),kind:'success'});}else setMiloState(/** @type {HTMLImageElement} */(element('road-details').querySelector('img')),'hop');}
   });
   document.querySelectorAll('button[data-planning-mode]').forEach(button=>button.addEventListener('click',()=>setPlanningMode(/** @type {HTMLElement} */(button).dataset.planningMode)));
@@ -462,11 +474,14 @@ function renderNavigation(snapshot) {
   catch{actions.hidden=true;return;}
   actions.innerHTML=`<div class="navigation-button-row"><button class="primary-button" id="navigate-route" type="button">${icon('route')}${escapeHtml(t('navigate'))}</button><button class="secondary-button" id="share-route" type="button">${icon('share')}${escapeHtml(t('shareTrip'))}</button><button class="round-button" id="copy-route" type="button" aria-label="${escapeHtml(t('copyLink'))}">${icon('copy')}</button></div>`;
   element('navigate-route').addEventListener('click',()=>{
-    element('navigation-links').innerHTML=handoffs.google.map((part,index)=>`<a class="navigation-provider" href="${escapeHtml(part.url)}" target="_blank" rel="noopener noreferrer">${icon('route')}<span><strong>Google Maps${handoffs.google.length>1?' · '+escapeHtml(t('navigationPart'))+' '+(index+1):''}</strong><small>${escapeHtml(part.origin.label)} → ${escapeHtml(part.destination.label)}</small></span>${icon('external')}</a>`).join('')+handoffs.legs.map((leg,index)=>`<div class="navigation-leg"><p>${handoffs.legs.length>1?escapeHtml(t('navigationLeg'))+' '+(index+1)+' · ':''}${escapeHtml(leg.destination.label)}</p><div class="navigation-button-row"><a class="secondary-button" href="${escapeHtml(leg.appleUrl)}" target="_blank" rel="noopener noreferrer">${icon('compass')}Apple Maps</a><a class="secondary-button" href="${escapeHtml(leg.wazeUrl)}" target="_blank" rel="noopener noreferrer">${icon('route')}Waze</a></div></div>`).join('');
-    /** @type {HTMLDialogElement} */(element('navigation-dialog')).showModal();mobile?.vibrate();
+    openNavigationHandoffs(handoffs);
   });
   element('copy-route').addEventListener('click',()=>{void mobile.copy(handoffs.google[0].url);});
   element('share-route').addEventListener('click',()=>{void mobile.share({title:'Miloroute',text:`${snapshot.origin.label} → ${snapshot.destination.label}`,url:handoffs.google[0].url});});
+}
+function openNavigationHandoffs(selected) {
+  element('navigation-links').innerHTML=selected.google.map((part,index)=>`<a class="navigation-provider" href="${escapeHtml(part.url)}" target="_blank" rel="noopener noreferrer">${icon('route')}<span><strong>Google Maps${selected.google.length>1?' · '+escapeHtml(t('navigationPart'))+' '+(index+1):''}</strong><small>${escapeHtml(part.origin.label)} → ${escapeHtml(part.destination.label)}</small></span>${icon('external')}</a>`).join('')+selected.legs.map((leg,index)=>`<div class="navigation-leg"><p>${selected.legs.length>1?escapeHtml(t('navigationLeg'))+' '+(index+1)+' · ':''}${escapeHtml(leg.destination.label)}</p><div class="navigation-button-row"><a class="secondary-button" href="${escapeHtml(leg.appleUrl)}" target="_blank" rel="noopener noreferrer">${icon('compass')}Apple Maps</a><a class="secondary-button" href="${escapeHtml(leg.wazeUrl)}" target="_blank" rel="noopener noreferrer">${icon('route')}Waze</a></div></div>`).join('');
+  /** @type {HTMLDialogElement} */(element('navigation-dialog')).showModal();mobile?.vibrate();
 }
 function renderAlerts(items) {
   const unread=items.filter(item=>!item.read).length;

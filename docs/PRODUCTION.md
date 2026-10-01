@@ -2,6 +2,12 @@
 
 This repository can run a hardened road planner behind HTTPS. It has not been deployed, and the full trip-cost/booking product is not production complete. Configuration approval is separate from runtime verification.
 
+## Recommended low-cost account-ready path
+
+Use `deployment/compose.managed.yaml` for the app and Caddy with optional managed TomTom routing, rather than preprocessing a national OSRM graph on a small host. Provider adapters and the UI are implemented; account setup and real staging acceptance remain open. Follow [Hermes setup](HERMES-HANDOFF.md) and [provider economics](PROVIDERS.md), including explicit commercial approvals, exact station/vehicle catalog imports and caps.
+
+`GET /api/providers` reports sanitized provider configuration and budget usability without external or paid probes. Managed routing readiness also requires an enabled routing budget: missing state or exhausted caps stays 503. `node scripts/provider-preflight.mjs` performs a configuration-only check and exposes detailed local counters without credentials. Each provider defaults off; positive quotas require a writable private state directory and an explicitly initialized ledger. Never mount that state under `public/` or reset it to restore quota.
+
 ## Runtime and operator configuration
 
 Run Node 22 or newer. `HOST` defaults to `127.0.0.1`; `PORT` defaults to `4173`. Container defaults bind `0.0.0.0` only on a private network. The application uses no installed Node dependencies. SIGTERM drains idle connections and bounds shutdown to ten seconds.
@@ -26,7 +32,7 @@ Run Node 22 or newer. `HOST` defaults to `127.0.0.1`; `PORT` defaults to `4173`.
 - `GET /api/reverse?lon=…&lat=…` accepts exactly one numeric longitude/latitude pair and queries fixed IGN reverse. It searches one address within a 200 m circle.
 - Reverse response: `{status,candidates,source,coverage,disclosure,fetchedAt,fromCache}`. Each candidate contains `id,label,coordinates,precision,distanceMeters,source`. The returned address coordinates identify the nearest reported address. Preserve the user's original pin/GPS point for routing and display its nearest-address label; do not claim that this is a verified entrance.
 - No match stays `no-results`; provider failures stay `unavailable`; no demo location fallback. GPS is requested by a deliberate user action and remains same-origin under Permissions-Policy.
-- IGN search/reverse share a single per-process ten-per-second maximum lane, with coalescing and a bounded 100-entry five-minute memory cache. Road lookups are limited to one-per-second per process, seven-second timeout, 2 MiB maximum response. Both reject redirects. Routes keep geometry-derived IDs and unknown toll/fuel/charging prices.
+- IGN search/reverse share a single per-process ten-per-second maximum lane, with coalescing and a bounded 100-entry five-minute memory cache. Road lookups are limited to one-per-second per process, seven-second timeout, 2 MiB maximum response. Both reject redirects. Routes keep geometry-derived IDs. The route response itself keeps money unknown; separately requested estimates carry their own provenance. OSRM requests full geometry for toll assessment, with the same size cap and no downsampling fallback.
 
 The [official IGN geocoding guide](https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/geocodage/) specifies 50 requests/second per IP (checked 1 October 2026). Keep aggregate traffic across replicas sharing an egress IP below that limit. [IGN CGU](https://cartes.gouv.fr/cgu/) require adherence to each dataset's license: accessing an endpoint does not grant blanket display/redistribution rights. Review PLAN IGN V2 metadata and its reuse attribution before launch. The map keeps IGN/Géoplateforme attribution and does not cache upstream tiles offline.
 
@@ -59,8 +65,8 @@ The Node API allows 60 requests/minute per client in production, keeps at most 1
 | --- | --- |
 | Road service | Configurable OSRM API and Docker recipe. Audit chosen extract, run staging routes and load/refresh/rollback checks. No traffic-aware live ETA. |
 | Maps/photos/logos | Attribution and source registry exist. Obtain/verify display rights per asset and dataset, including external hotlink reliability. |
-| Hotel inventory/booking | Contact handoff exists. Contract/API credentials, live price/inventory and booking reconciliation remain unconfigured. |
-| Toll/energy trip costs | Prices stay unknown on road routes. Add an appropriately licensed vehicle/class/time-sensitive source and meaningful cost-model verification. |
+| Hotel inventory/booking | Contact handoff exists. LiteAPI read-only search/details adapter exists. Approved account credentials and real response validation remain unconfigured; booking/payment/reconciliation are not implemented. |
+| Toll/energy trip costs | TollGuru full-route and Chargeprice selected-session adapters plus integer-cent driving comparison exist. Custom pricing, license/mapping validation and real account acceptance remain open; complete energy-stop/purchase optimization is not implemented. |
 | EV reliability | Official reported connector data exists with freshness/uncertainty. Verify coverage and source service behavior; do not claim guaranteed availability or reservation. |
 | Mobile release | Browser device APIs and external maps can be used. Test actual iOS/Android secure origins, install behavior, denied permissions, background restrictions and navigation handoff before a native/store release. |
 | Operations | No production DNS, TLS, approved assets, selected graph or deployment has been supplied. Staging and operational acceptance remain open. |

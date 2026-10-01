@@ -5,6 +5,8 @@ import { RequestError } from '../shared/planner.mjs';
 // Origins and paths are code-owned. Client input never selects a URL or profile.
 export const GEOCODE_ENDPOINT = 'https://data.geopf.fr/geocodage/search';
 export const REVERSE_ENDPOINT = 'https://data.geopf.fr/geocodage/reverse';
+export const TOMTOM_ROUTE_ENDPOINT = 'https://api.tomtom.com/routing/1/calculateRoute/';
+export const TOMTOM_ROUTE_SOURCE = Object.freeze({ name: 'TomTom Routing', url: 'https://www.tomtom.com/copyright', attribution: '© TomTom', termsUrl: 'https://docs.tomtom.com/legal/terms-and-conditions' });
 export const ROUTE_ENDPOINT = 'https://routing.openstreetmap.de/routed-car/route/v1/driving/';
 export const GEOCODE_SOURCE = Object.freeze({ name: 'IGN Géoplateforme · BAN / BD TOPO', url: 'https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/geocodage/', attribution: 'IGN · Base Adresse Nationale · BD TOPO' });
 export const ROUTE_SOURCE = Object.freeze({ name: 'OSRM · FOSSGIS reference server', url: 'https://routing.openstreetmap.de/about.html', attribution: '© OpenStreetMap contributors · OSRM · FOSSGIS', fixMapUrl: 'https://www.openstreetmap.org/fixthemap' });
@@ -27,6 +29,13 @@ export function validateReverseQuery(lon, lat) {
 
 /** Only operator configuration can select this destination; it is never client input. */
 export function routingConfiguration(env = process.env) {
+  const provider=env.TRIP_ROUTING_PROVIDER??'osrm';
+  if(!['osrm','tomtom'].includes(provider))throw new Error('TRIP_ROUTING_PROVIDER must be osrm or tomtom.');
+  if(provider==='tomtom'){
+    const key=typeof env.TRIP_TOMTOM_KEY==='string'?env.TRIP_TOMTOM_KEY.trim():'';
+    const validKey=/^[A-Za-z0-9_-]{8,256}$/.test(key);
+    return {endpoint:TOMTOM_ROUTE_ENDPOINT,provider:'tomtom',apiKey:validKey?key:null,configured:true,mode:'configured',enabled:env.TRIP_TOMTOM_ROUTING_ENABLED==='true'&&validKey};
+  }
   const production = env.NODE_ENV === 'production';
   const raw = env.TRIP_OSRM_BASE_URL;
   if (!raw) return { endpoint: ROUTE_ENDPOINT, configured: false, mode: 'reference', enabled: !production && env.TRIP_REFERENCE_ROUTING_ENABLED !== 'false' };
@@ -87,11 +96,11 @@ async function boundedJson(fetchImpl, url, timeoutMs, byteLimit) {
 }
 
 /** Ephemeral caches only. Production uses an operator-configured road service; public reference routes remain development-only. */
-export function createGeographyProvider({ fetchImpl = globalThis.fetch, now = () => Date.now(), timeoutMs = 7000, cacheMs = 300000,
-  enabled = process.env.TRIP_GEOGRAPHY_ENABLED !== 'false' && (process.env.NODE_ENV !== 'production' || process.env.TRIP_IGN_USAGE_APPROVED === 'true'),
-  routing = routingConfiguration(), routingEnabled = routing.enabled, lanes = sharedLanes } = {}) {
+export function createGeographyProvider({ env=process.env, budget=/** @type {{reserve:(provider:string)=>Promise<boolean>}|null} */(null), fetchImpl = globalThis.fetch, now = () => Date.now(), timeoutMs = 7000, cacheMs = 300000,
+  enabled = env.TRIP_GEOGRAPHY_ENABLED !== 'false' && (env.NODE_ENV !== 'production' || env.TRIP_IGN_USAGE_APPROVED === 'true'),
+  routing = routingConfiguration(env), routingEnabled = routing.enabled, lanes = sharedLanes } = {}) {
   const cache = new Map(); const pending = new Map();
-  async function lookup(kind, key, base, url, transform, allowed) {
+  async function lookup(kind, key, base, url, transform, allowed, reserveProvider=null) {
     if (!allowed) return { ...base, status: 'disabled', message: 'This provider is not enabled for this deployment.', fetchedAt: null, fromCache: false };
     const cached = cache.get(key);
     if (cached && now() - cached.at < cacheMs) return { ...base, ...cached.data, fromCache: true };
@@ -101,6 +110,7 @@ export function createGeographyProvider({ fetchImpl = globalThis.fetch, now = ()
     lane.active = true; lane.lastStart = now();
     const task = Promise.resolve().then(async () => {
       try {
+        if(reserveProvider && !(await budget.reserve(reserveProvider)))return {status:'disabled',message:'The routing request budget is exhausted or unavailable.',fetchedAt:null,fromCache:false};
         const payload = await boundedJson(fetchImpl, url, timeoutMs, kind === 'route' ? 2097152 : 262144);
         const data = { ...transform(payload), fetchedAt: new Date(now()).toISOString(), fromCache: false };
         if (cache.size >= MAX_CACHE) cache.delete(cache.keys().next().value);
@@ -149,9 +159,10 @@ export function createGeographyProvider({ fetchImpl = globalThis.fetch, now = ()
   }
   async function route(value) {
     const { origin, destination } = validateRouteRequest(value);
+    if(routing.provider==='tomtom')return tomtomRoute(origin,destination);
     const pair = `${origin.coordinates.join(',')};${destination.coordinates.join(',')}`;
     const url = new URL(`${routing.endpoint}${pair}`);
-    url.searchParams.set('alternatives', 'true'); url.searchParams.set('overview', 'simplified'); url.searchParams.set('geometries', 'geojson'); url.searchParams.set('steps', 'false'); url.searchParams.set('radiuses', '1000;1000');
+    url.searchParams.set('alternatives', 'true'); url.searchParams.set('overview', 'full'); url.searchParams.set('geometries', 'geojson'); url.searchParams.set('steps', 'false'); url.searchParams.set('radiuses', '1000;1000');
     return lookup('route', `route:${pair}`, { routes: [], origin, destination, source: routing.configured ? { ...ROUTE_SOURCE, name: 'OSRM · configured road service', url: 'https://project-osrm.org/', attribution: '© OpenStreetMap contributors · OSRM' } : ROUTE_SOURCE, traffic: 'unknown', dataMode: 'provider-reference', providerMode: routing.mode,
       disclosure: routing.configured ? 'Road estimate, not navigation or a live ETA. No traffic, toll prices or hotel inventory. Coordinates are sent to the configured routing service.' : 'Development route preview, not navigation or a live ETA. No traffic, toll prices, hotel inventory or EV availability. Coordinates are sent to FOSSGIS, whose server logs requests.' }, url.href, payload => {
       if (payload?.code === 'NoRoute' || payload?.code === 'NoSegment') return { status: 'no-route', routes: [] };
@@ -166,5 +177,39 @@ export function createGeographyProvider({ fetchImpl = globalThis.fetch, now = ()
       return { status: routes.length ? 'ready' : 'no-route', routes, snappedPoints };
     }, enabled && routingEnabled);
   }
-  return { geocode, reverse, route, capabilities: () => ({ geocoding: enabled ? 'enabled' : 'disabled', reverseGeocoding: enabled ? 'enabled' : 'disabled', routing: enabled && routingEnabled ? routing.mode : 'disabled', traffic: 'unavailable', tollPrices: 'unconfigured', hotelInventory: 'unconfigured', navigation: 'external-app-handoff' }) };
+  async function tomtomRoute(origin,destination) {
+    const points=[origin.coordinates,destination.coordinates];
+    const pair=points.map(point=>`${point[1]},${point[0]}`).join(':');
+    const url=new URL(`${TOMTOM_ROUTE_ENDPOINT}${pair}/json`);
+    url.searchParams.set('key',routing.apiKey??'');
+    for(const [key,value]of Object.entries({maxAlternatives:'2',traffic:'true',routeType:'fastest',departAt:'now',travelMode:'car',routeRepresentation:'polyline',computeTravelTimeFor:'all'}))url.searchParams.set(key,value);
+    const allowed=enabled&&routing.enabled&&routingEnabled&&Boolean(budget);
+    return lookup('route',`tomtom:${pair}`,{routes:[],origin,destination,source:TOMTOM_ROUTE_SOURCE,traffic:'provider-estimate',dataMode:'provider-reference',providerMode:'configured',routingProvider:'tomtom',
+      disclosure:'TomTom traffic-aware driving estimate for departure now, not turn-by-turn navigation or a guaranteed arrival time. Coordinates are sent to TomTom. Toll prices, hotel inventory and charging prices are unconfirmed; © TomTom.'},url.href,payload=>{
+      if(!payload||!Array.isArray(payload.routes))throw new Error('provider-format');
+      const number=(value,maximum)=>typeof value==='number'&&Number.isFinite(value)&&value>=0&&value<=maximum;
+      const optionalTime=value=>typeof value==='string'&&value.length<=64&&/^\d{4}-\d{2}-\d{2}T.*(?:Z|[+-]\d{2}:\d{2})$/.test(value)&&Number.isFinite(Date.parse(value))?value:null;
+      const routes=payload.routes.slice(0,3).map(candidate=>{
+        const summary=candidate?.summary;
+        if(!summary||!number(summary.lengthInMeters,50000000)||!number(summary.travelTimeInSeconds,10000000)||!Array.isArray(candidate.legs)||!candidate.legs.length||candidate.legs.length>64)throw new Error('provider-format');
+        const coordinates=[];
+        for(const leg of candidate.legs){
+          if(!Array.isArray(leg.points)||leg.points.length<2||leg.points.length>20000)throw new Error('provider-format');
+          for(const point of leg.points){
+            const coordinate=[point?.longitude,point?.latitude];
+            if(!validCoordinates(coordinate))throw new Error('provider-format');
+            const previous=coordinates.at(-1);
+            if(!previous||previous[0]!==coordinate[0]||previous[1]!==coordinate[1])coordinates.push(coordinate);
+            if(coordinates.length>20000)throw new Error('provider-format');
+          }
+        }
+        if(coordinates.length<2)throw new Error('provider-format');
+        return {id:`route-${idFor(JSON.stringify(coordinates))}`,distanceMeters:Math.round(summary.lengthInMeters),durationSeconds:Math.round(summary.travelTimeInSeconds),geometry:{type:'LineString',coordinates},
+          traffic:{status:'provider-estimate',delaySeconds:number(summary.trafficDelayInSeconds,10000000)?Math.round(summary.trafficDelayInSeconds):null,noTrafficDurationSeconds:number(summary.noTrafficTravelTimeInSeconds,10000000)?Math.round(summary.noTrafficTravelTimeInSeconds):null},
+          departureTime:optionalTime(summary.departureTime),arrivalTime:optionalTime(summary.arrivalTime),tolls:{status:'unknown',costCents:null},fuelCostCents:null,chargingCostCents:null};
+      });
+      return {status:routes.length?'ready':'no-route',routes,snappedPoints:[]};
+    },allowed,'routing');
+  }
+  return { geocode, reverse, route, capabilities: () => ({ geocoding: enabled ? 'enabled' : 'disabled', reverseGeocoding: enabled ? 'enabled' : 'disabled', routing: enabled && routingEnabled && (routing.provider!=='tomtom'||routing.enabled&&Boolean(budget)) ? routing.mode : 'disabled', routingProvider:routing.provider??'osrm', traffic:routing.provider==='tomtom'&&enabled&&routing.enabled&&routingEnabled&&Boolean(budget)?'provider-estimate':'unavailable', tollPrices: 'unconfigured', hotelInventory: 'unconfigured', navigation: 'external-app-handoff' }) };
 }

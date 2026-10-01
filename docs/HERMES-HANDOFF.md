@@ -1,0 +1,181 @@
+# Hermes account and deployment handoff
+
+Prepared **1 October 2026** for Miloroute. Source received at `a333ecb` (`Make road-trip planning usable on phones`); record the final delivered commit SHA from `git rev-parse HEAD` when taking over. Do not assume that source SHA includes this provider implementation.
+
+This handoff describes configuration-ready adapters and a staging recipe. New paid-provider behavior was verified with fixtures, without credentialed account calls. No production service, API account, purchased subscription or booking was created. Sample data remains labelled. Account setup and any paid activation belong to the operator; **do not automatically accept contracts, add a payment card, purchase credits or subscribe**.
+
+## Recommended order
+
+1. Receive the final repository revision and recorded test/build results. Read [PROVIDERS.md](PROVIDERS.md), [PRODUCTION.md](PRODUCTION.md), [VISUAL-SOURCES.md](VISUAL-SOURCES.md) and [NATIVE.md](NATIVE.md).
+2. Agree the monthly spend envelope and provider display/cache rights. Start with IGN/PAN/government fuel plus TomTom routing. Keep hotels/tolls/EV prices disabled until their commercial use is agreed.
+3. Prepare one EU server and a staging hostname, HTTPS, protected state directory and rollback. Use the managed stack without an OSRM graph.
+4. Install credentials privately, leave all request caps at zero initially, and inspect local health/provider capability reports.
+5. After explicit account/rights approval, assign small positive staging caps and enable one service at a time. Each deliberate smoke request may consume provider units. Reconcile the private ledger and provider dashboard.
+6. Complete actual mobile/device, privacy, provider coverage, failure and rollback checks before production DNS/public traffic. Configuration readiness does not certify the full product.
+
+## Accounts and commercial decisions
+
+| Service | Operator action | Required evidence before enabling |
+| --- | --- | --- |
+| Hetzner | Select EU project/region and available CX23/CX33; approve billing, IPv4 and backups | Owner access, budget, recovery contact, protected backups and restore test. |
+| Domain/DNS | Select controlled staging hostname and certificate contact | Correct A/AAAA records, firewall and domain control. No registrar purchase is assumed. |
+| IGN/PAN/fuel | Review current source/dataset terms | Attribution, intended reuse and aggregate rate limits; no blanket rights from endpoint accessibility. |
+| TomTom | Obtain application-owned API key | Commercial API terms, IGN-map route display/caching permission, applicable account allowance and approved limit. Freemium/PAYG accounts are single-user; do not assume team invitations. |
+| LiteAPI / Nuitee Connect | Obtain sandbox first; request terms for read-only searches with phone handoff | Approval for the app's look-to-book pattern, public price/channel rules, photo/contact display rights and production key behavior. |
+| TollGuru | Request France complete-polyline entitlement and quote | Custom transaction price, two-axle passenger-car coverage and payment/discount semantics. |
+| Chargeprice | Request Miloroute commercial license, licensed station/CPO mapping and official vehicle catalog | Consumer tariff coverage, exact identity joins, vehicle import/display/persistence rights and explicit storage/cache exception where needed. Demo access cannot power a commercial release. |
+
+Primary references: [TomTom account/commercial FAQ](https://docs.tomtom.com/platform/documentation/status-and-support/faqs), [LiteAPI onboarding](https://docs.liteapi.travel/docs/getting-a-sandbox-key), [LiteAPI fair use](https://docs.liteapi.travel/reference/api-pricing-usage-costs), [TollGuru polyline pricing](https://tollguru.com/faq/toll-api-transaction-count), [Chargeprice access](https://chargeprice.github.io/chargeprice-api-docs/), [Chargeprice cache/display terms](https://chargeprice.github.io/chargeprice-api-docs/terms.html).
+
+Store contracts and approval evidence in the operator's private system. Approval flags attest that review; credentials do not replace it. Never paste keys, licensed mappings, full environment files or personal route traces into issues, commits, chat reports or screenshots.
+
+## Configuration inventory
+
+Copy `deployment/.env.example` to private, ignored `deployment/.env`; restrict it to the owner. Values below describe settings, not actual keys.
+
+| Environment setting | Meaning |
+| --- | --- |
+| `NODE_IMAGE`, `CADDY_IMAGE` | Audited images pinned by digest. `OSRM_IMAGE` is needed only for the separate self-hosted stack. |
+| `APP_DOMAIN`, `ACME_EMAIL` | Controlled deployment hostname and certificate administration email. |
+| `NODE_ENV=production` | Disables development reference routing and enables production protections. Managed Compose supplies it. |
+| `TRIP_IGN_USAGE_APPROVED=true` | Attests completed IGN usage review; required for production address/road lane. |
+| `TRIP_VISUAL_RIGHTS_APPROVED=true` | Attests rights for the displayed datasets/photos/logos. |
+| `TRIP_PRIVACY_APPROVED=true` | Attests deployment-specific privacy review. |
+| `TRIP_TRUST_PROXY=true` | Use only behind the supplied private Caddy proxy. Never expose the application port. |
+| `TRIP_PROVIDER_BUDGET_FILE=/state/budget.json` | Existing private persistent local request ledger. |
+| `TRIP_ROUTING_PROVIDER=tomtom` | Select managed routing; `osrm` selects the alternative. |
+| `TRIP_TOMTOM_KEY` | Server-only application routing key. |
+| `TRIP_TOMTOM_ROUTING_ENABLED=true` | Explicit TomTom activation, still subject to the ledger/caps. |
+| `TRIP_LITEAPI_KEY` | Server-only hotel key. |
+| `TRIP_LITEAPI_ENV=sandbox` or `production` | Explicit matching hotel environment. Current guard: `sand_`/`sandbox_` versus `prod_`; verify issued prefix rather than weakening the environment separation. |
+| `TRIP_LITEAPI_READ_ONLY_APPROVED=true` | Required for production hotel searches after the provider approves this app's read-only/contact-handoff use. Sandbox does not establish production permission. |
+| `TRIP_HOTELS_ENABLED=true` | Enables read-only rates/details, never booking/payment. |
+| `TRIP_HOTEL_IMAGE_HOSTS` | Comma-separated operator-approved HTTPS photo hostnames. Set only hosts with verified supplier display rights; unknown hosts remain without a photo. |
+| `TRIP_TOLLGURU_KEY` | Server-only complete-polyline toll API key. |
+| `TRIP_TOLLS_ENABLED=true` | Enables supported route toll quotations. |
+| `TRIP_CHARGEPRICE_KEY` | Server-only licensed EV tariff key. |
+| `TRIP_EV_PRICES_ENABLED=true` | Enables charging session quotes subject to commercial/mapping/cap checks. |
+| `TRIP_CHARGEPRICE_COMMERCIAL_APPROVED=true` | Attests agreed commercial use, display and needed data storage/cache rights. |
+| `TRIP_CHARGEPRICE_MAPPING_APPROVED=true` | Attests explicit permission for the persisted licensed station mapping. |
+| `TRIP_CHARGEPRICE_CACHE_APPROVED=true` | Optional attestation of an explicit server-cache exception. Default quote cache is zero; leave false without written permission. |
+| `TRIP_CHARGEPRICE_STATION_MAP_FILE` | Absolute private path to exact licensed station/CPO mapping; use a file in the protected state directory. |
+| `TRIP_CHARGEPRICE_VEHICLES_APPROVED=true` | Attests contractual permission to import, persist and display official Chargeprice vehicle records for Miloroute. Required with commercial approval for the local vehicle list. |
+| `TRIP_CHARGEPRICE_VEHICLE_CATALOG_FILE` | Absolute private path to the approved vehicle catalog. Managed Compose fixes this to `/state/chargeprice-vehicles.json`. |
+
+Paid request settings are **zero by default**:
+
+```dotenv
+TRIP_ROUTING_DAILY_LIMIT=0
+TRIP_ROUTING_MONTHLY_LIMIT=0
+TRIP_HOTELS_DAILY_LIMIT=0
+TRIP_HOTELS_MONTHLY_LIMIT=0
+TRIP_TOLLS_DAILY_LIMIT=0
+TRIP_TOLLS_MONTHLY_LIMIT=0
+TRIP_EV_DAILY_LIMIT=0
+TRIP_EV_MONTHLY_LIMIT=0
+```
+
+Each activated paid service needs valid credentials, its explicit enable flag, both positive caps and a readable/writable valid ledger. Production hotels additionally require read-only-use approval; EV quotes require commercial approval, mapping approval and exact mapping. EV quote submission also requires an available approved vehicle catalog: the server rejects any vehicle ID absent from its current authorized list before invoking the price adapter or reserving a paid EV request. The local vehicle-list request itself makes no paid provider call and consumes no provider request budget. Setting only a key does not authorize requests. Leave unused flags false and caps zero. Avoid arbitrary client-supplied upstream URLs; use the implemented provider factories.
+
+Optional kill switches: `TRIP_GEOGRAPHY_ENABLED=false` disables address/reverse/road lookups; `TRIP_DYNAMIC_CHARGING_ENABLED=false` disables the national dynamic feed. `TRIP_REFERENCE_ROUTING_ENABLED=false` blocks development reference routing. The default government fuel lookup is reported data, not a paid station-price license.
+
+## Private state and spend guard
+
+The ledger reserves one attempt **before** an upstream call. Failures, timeouts and invalid upstream responses still consume a reservation. Periods use UTC, so daily/monthly resets follow UTC dates. A missing, invalid, inaccessible or locked ledger fails closed. Cached/coalesced requests may avoid new calls only where the adapter supports them and the license permits caching.
+
+This is a request-count guard on **one host with a private local filesystem**, not a distributed/NFS database or a guaranteed invoice cap. Providers may bill several units per call, alter allowances, or charge add-ons. Never zero or replace the ledger to bypass spent usage. Retain it across deployment/restart and reconcile it with the provider's account dashboard.
+
+Managed Compose binds `deployment/state` to `/state`, fixing the ledger to `/state/budget.json`, station mapping to `/state/chargeprice-stations.json` and vehicle catalog to `/state/chargeprice-vehicles.json`. Standalone Node uses the operator's absolute paths instead. On Linux, the application runs as UID/GID 1000; state must be owned by that user. Directory mode must be `0700`; ledger, licensed mapping and vehicle catalog must be `0600`. Keep the directory, imported catalogs, mapping and secrets out of Git and public backups.
+
+Initialize **once with every app instance stopped**, from repository root on the Linux host:
+
+```sh
+sudo install -d -m 0700 -o 1000 -g 1000 deployment/state
+sudo -u '#1000' node scripts/init-provider-budget.mjs "$PWD/deployment/state/budget.json"
+```
+
+The CLI requires an absolute path and refuses to overwrite an existing file. If UID 1000 has no suitable local account, run initialization under the equivalent application identity; do not initialize as root and leave a root-owned ledger. Docker's mounted path remains `/state/budget.json`, distinct from the host path above.
+
+A crash can leave `budget.json.lock`. Stop all application processes before inspecting a stale lock; preserve counters, verify no holder remains, then remove only the stale lock directory as the ledger owner. Do not delete the ledger. Restore/rollback must not restore lower spent counters; keep the latest ledger rather than roll it back with the application image.
+
+### Licensed EV mapping and quote inputs
+
+The private map has `version: 1` and a `stations` object keyed by the exact station ID used by the app. Each station contains:
+
+```text
+network: Chargeprice CPO UUID
+coordinates: [longitude, latitude]
+country: "FR"
+chargePoints: [{plug: "ccs", powerKw: 150}]
+sourceUrl: verified HTTPS identity/provenance record
+verifiedAt: "YYYY-MM-DD"
+```
+
+Use actual contract-approved identifiers and supported connector values, not these examples as deployment data. Validate that the app station ID, coordinates and CPO identify the same physical station. Retain the contract's refresh/retention requirements; do not treat a dated map entry as proof of present price or charger availability.
+
+The app's EV quote input is `stationId`, provider `vehicleId`, `socStart`, `socEnd`, `startTimeMinutes`, and optional explicit `tariffIds`, `maxMonthlyFees` and `language` (`en`/`fr`). Vehicle and tariff IDs must come from entitled provider catalog data. Only select membership tariffs the user can actually use; no automatic cheapest-membership substitution. The modeled state-of-charge change and provider vehicle assumptions are not a guaranteed charging duration or final invoice.
+
+### Official vehicle catalog and normal selection
+
+Import the catalog provided under the Chargeprice agreement; no guessed endpoint, invented vehicle UUID or make/model-to-ID inference is used. Obtain explicit rights to import, persist and display the records before setting both `TRIP_CHARGEPRICE_COMMERCIAL_APPROVED=true` and `TRIP_CHARGEPRICE_VEHICLES_APPROVED=true`. This vehicle permission is separate from station mapping and quote-cache approval.
+
+The exact JSON schema is illustrated below. **Placeholders are not deployment data**: replace them with the imported official records and genuine verification date/source.
+
+```json
+{
+  "version": 1,
+  "verifiedAt": "YYYY-MM-DD",
+  "sourceUrl": "https://api.chargeprice.app/provider-approved-catalog-source",
+  "vehicles": [
+    {"id": "<official Chargeprice vehicle UUID>", "label": "<make, model and battery variant>"}
+  ]
+}
+```
+
+Only the four shown catalog fields and each vehicle's `id`/`label` are accepted. Import unique official UUIDs with meaningful human labels, ideally including make, model and battery variant; labels are limited to 120 characters. The catalog is limited to 5,000 records and 512 KiB. `sourceUrl` must be HTTPS on an allowed official Chargeprice host (`chargeprice.github.io`, `chargeprice.app`, `www.chargeprice.app`, `api.chargeprice.app`, `chargeprice.net` or `www.chargeprice.net`) with no credentials, explicit port, query or fragment. Use the source genuinely associated with the licensed import, not the illustration above.
+
+The catalog file must be a regular file owned by the application user with **exact mode `0600` and one hard link**; symbolic links are rejected. Publish refreshed validated files atomically as that owner. `verifiedAt` must be a real calendar date, not in the future, and no more than **366 days old by UTC date**. Refresh sooner if the contract or corrected vehicle data requires it. Missing, unapproved, malformed, unsafe or stale catalogs return no usable choices. Record the import/approval evidence privately; a freshness check does not establish the commercial license.
+
+On the first explicit opening of the EV quote panel, the browser requests `GET /api/ev/vehicles` without parameters. This serves the approved local file, without a provider API call, key, GPS request, provider-budget reservation or server memory cache. The normal UI presents human vehicle names in a select control, so drivers do not enter raw vehicle UUIDs. Until a usable list loads, quote submission stays disabled; direct API requests must also use a vehicle in the server's current authorized catalog. After installing/correcting a catalog, reload the page to make a new initial catalog request. Optional tariff IDs remain advanced inputs requiring verified membership; they are not guessed from vehicle names.
+
+## Managed staging deployment
+
+Use `deployment/compose.managed.yaml` for app+Caddy. The separate `deployment/compose.yaml` adds private OSRM and is a later benchmarked alternative; its graph/image settings do not belong to this managed deployment.
+
+Keep the proxy's 35-second response-header timeout aligned with the bounded comparison of up to three sequential eight-second toll requests plus budget-lock waits. A shorter proxy deadline can hide the response while provider attempts have already been reserved. Cancelling a browser request does not refund attempted provider calls.
+
+1. Install Docker/Compose and Node 22 for host initialization, or use an equivalent controlled Node runtime. Check current supported versions and audit image digests. Copy reviewed configuration privately without activating paid services.
+2. Set DNS and permit only SSH administration plus HTTPS/HTTP ingress. Keep application/state/provider keys inaccessible from the public network. Restrict SSH and protect certificate backups.
+3. Prepare state as above. Install only the licensed mapping and official vehicle catalog formats the EV adapters validate; do not derive identities by fuzzy brand matching, invent vehicle UUIDs or publish the private files. Verify catalog owner/mode/link count, provenance, current date and human battery-variant labels. Preserve import/license evidence privately.
+4. Validate configuration without printing resolved secrets:
+
+```sh
+docker compose --env-file deployment/.env -f deployment/compose.managed.yaml config --quiet
+docker compose --env-file deployment/.env -f deployment/compose.managed.yaml up -d --build
+```
+
+5. Inspect `GET /api/health`, `/api/readiness` and `/api/providers`. These expose capabilities and configuration/budget state; they do not make paid external probes or prove upstream health. Readiness may pass for the road-planner scope while `fullProductReady`/`productionReady` remain false. Run the configuration-only preflight within the configured container:
+
+```sh
+docker compose --env-file deployment/.env -f deployment/compose.managed.yaml exec app node scripts/provider-preflight.mjs
+```
+
+Preflight reads local budget state and the authorized catalog, reports catalog status/count and budget details without credentials, and fails enabled EV configuration with an unavailable catalog. Check for a nonempty model list. With the initial zero caps or missing credentials, managed routing preflight/readiness is expected to remain not ready; do not turn on paid calls just to make that check pass. Preflight does not query commercial upstreams, verify entitlement, download/refresh the catalog, prove station mapping correctness or certify supplier health. Keep detailed local counters private; the public capability endpoint reports sanitized budget usability instead.
+
+6. Check the vehicle panel first: its explicit open must serve the approved local list without consuming a provider request; an absent, stale or unsafe catalog must disable normal quote submission. After approved caps and entitlement, make a few deliberate staging requests through the application. Verify exact pins/addresses, route geometry/traffic metadata, toll currency/class, hotel dates/occupancies/fees, selected official EV model/battery variant, station identity and eligible session assumptions. Use a known toll-free and a known tolled road; check unknown and disabled results as well as successful ones. Account calls were not run by this implementation task.
+7. Test denied permissions, external navigation, updates/offline UI, provider 429/outages, exhausted cap and restart counter persistence. Verify no precise locations or keys in Caddy/application logs; review provider data transfers in the privacy notice.
+8. Run actual iOS/Android device and load checks, controlled image rollback, backup restore without resetting usage, TLS renewal and alerting. Record accepted provider/account costs and deployment revision before public release.
+
+The service worker must not turn cached supplier inventory or tariffs into an apparent current offer. Phone handoff is available when a dated provider-reported/verified-source number exists; absent contact details remain unavailable. A telephone call is an external user action and does not create an in-app reservation.
+
+## Budget to approve
+
+At 1,000 trips/month, three TomTom route calculations per trip give 3,000 calls, within today's 20,000/month free allowance. CX23 + IPv4 + backups is approximately **€7.09/month ex VAT**; CX33 is **€10.69**. These are capacity assumptions, not load-test evidence. [Hetzner current prices](https://docs.hetzner.com/general/infrastructure-and-availability/price-adjustment/), [IP price](https://docs.hetzner.com/general/infrastructure-and-availability/ipv4-pricing/), [backup price](https://docs.hetzner.com/cloud/billing/faq/), [TomTom allowance](https://docs.tomtom.com/pricing).
+
+Budget separately for an illustrative 3,000 hotel calls, 3,000 route-polyline toll calls and 3,000 charging-session quotes monthly. Their applicable readonly/custom/commercial prices require agreement; **the €7.09 subtotal excludes them**. Keep caps zero until those amounts are approved. IGN/PAN/fuel should retain their documented source limits and freshness rules rather than be replaced with paid duplicate feeds.
+
+## Closure evidence Hermes must return
+
+Return the delivered SHA, deployment hostname/revision, provider enablement and approval references, accepted billing units/caps, dashboard usage reconciliation, fixture suite/build result, deliberate staging smoke results, real-device/restore evidence and unresolved gaps. Redact credentials, full mapping data and personal locations. Mark absent evidence unverified.
+
+Do not mark full production complete merely because credentials are installed. Native turn-by-turn and 3D licensing, booking/payment/reconciliation, cancellations/refunds, charger reservation, app-store release, identity/account sync and the complete trip-cost optimizer remain separate acceptance gates.

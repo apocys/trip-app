@@ -152,7 +152,7 @@ test('charging HTTP endpoint forwards precise numeric coordinates and preserves 
   const { url } = await fixture(t, { chargingProvider: { query: async input => { requests.push(input); return payload; } } });
   const response = await fetch(`${url}/api/charging?lon=4.835712&lat=45.764123`);
   assert.equal(response.status, 200); assert.deepEqual(requests[0], { coordinates: [4.835712, 45.764123], radiusKm: 10 });
-  assert.deepEqual(await response.json(), payload); assert.equal(response.headers.get('cache-control'), 'no-store'); assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
+  const {stationToken,...reported}=await response.json();assert.match(stationToken,/^[A-Za-z0-9_-]{32}$/);assert.deepEqual(reported,payload); assert.equal(response.headers.get('cache-control'), 'no-store'); assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
   assert.equal((await fetch(`${url}/api/charging?lon=-1.5&lat=43.7&radiusKm=1`)).status, 200);
   assert.deepEqual(requests[1], { coordinates: [-1.5, 43.7], radiusKm: 1 });
   assert.equal((await fetch(`${url}/api/charging?lon=180&lat=-90&radiusKm=25`)).status, 200);

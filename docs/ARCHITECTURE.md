@@ -8,7 +8,7 @@ Build a responsive web application that works on desktop and mobile. The first s
 
 An installable web shell is useful for planning and saved itinerary access. It is not evidence of background navigation, offline road routing, or car-screen integration. Those require a later native application, licensed SDK, and physical-device verification.
 
-A separately labelled development preview now accepts precise locations and requests real road geometry from the FOSSGIS OSRM reference service under its documented public-use limits. It does not feed fictional lodging/toll/energy estimates into that route. Production routing, tolls and navigation still require approved providers, request economics, privacy and licensed display/caching rights. Do not scrape booking inventory or treat public reference capacity as a commercial routing contract.
+A separately labelled development preview now accepts precise locations and requests real road geometry from the FOSSGIS OSRM reference service under its documented public-use limits. It does not feed fictional lodging/toll/energy estimates into that route. Credential-ready managed routing, toll, hotel and EV session adapters now exist alongside the reference preview. Their production use requires approved accounts, request economics, privacy and licensed display/caching rights. Embedded navigation remains a separate licensed stage. Do not scrape booking inventory or treat public reference capacity as a commercial routing contract.
 
 ### Current implementation boundaries
 
@@ -112,7 +112,7 @@ The UI presents addresses and map pins; provider coordinates remain in API/GeoJS
 evidence of a safe/legal entrance. OSRM snaps within a 1,000-metre radius, with
 returned snapped-point evidence distinct from the original selections.
 
-Public reference routing is disabled by `NODE_ENV=production`. Production supports a fixed operator-owned `TRIP_OSRM_BASE_URL`; IGN search/reverse require the operator’s usage approval. `TRIP_GEOGRAPHY_ENABLED=false` disables geography, while `TRIP_REFERENCE_ROUTING_ENABLED=false` disables only development reference routing. Provider contracts, shared request budgets and operational acceptance still gate a public service; see [production configuration](PRODUCTION.md). Exact addresses are
+Public reference routing is disabled by `NODE_ENV=production`. Production supports managed TomTom behind credential/enablement/budget gates, or a fixed operator-owned `TRIP_OSRM_BASE_URL`; IGN search/reverse require the operator’s usage approval. `TRIP_GEOGRAPHY_ENABLED=false` disables geography, while `TRIP_REFERENCE_ROUTING_ENABLED=false` disables only development reference routing. Provider contracts, shared request budgets and operational acceptance still gate a public service; see [production configuration](PRODUCTION.md). Exact addresses are
 not application log fields. IGN receives search text; FOSSGIS receives route
 coordinates and states that its server logs requests. The route screen must link
 attribution, provider policy and OpenStreetMap's correction page.
@@ -131,6 +131,15 @@ The following are **future production contracts**, not existing API aliases:
 The current slice uses synchronous bounded endpoints and pure shared fixture calculations. Keep domain calculations separate so tests exercise them without a browser/server. Do not build a job queue until provider latency or optimizer runtime requires it.
 
 For a later asynchronous planner, return request status and partial capability results, allow cancellation, cap compute time, and provide the best valid results found with a disclosed search limitation. A progress stage is an actual job phase, never an invented completion percentage.
+
+
+## Credential-ready integration stage
+
+The implemented modular server includes TomTom road/traffic estimates, LiteAPI hotel rates/details, TollGuru complete-polyline toll estimates and Chargeprice session estimates. They have no new package dependencies. Credentials alone do not enable spending: explicit provider flags, positive daily/monthly caps and a preinitialized private durable ledger are required. Hotel search-only commercial approval and Chargeprice mapping/display/cache permissions are separate account gates. [Provider choices](PROVIDERS.md) and the [Hermes handoff](HERMES-HANDOFF.md) contain current configuration.
+
+The precise planner obtains opaque short-lived server tickets for roads, overnight search anchors, returned hotel IDs and discovered charging stations. Clients cannot substitute arbitrary polyline geometry or hotel IDs in billable endpoints. Hotel totals require matching requested room/adult/child occupancy; incomplete fees or public selling prices remain unknown. Driving-cost arithmetic uses rational integer cents, user energy assumptions and comparable toll estimates. Unknown components prevent a cheapest-total claim. This comparison excludes stays, food, parking and charging-route feasibility. Overnight areas are approximate distance-spaced anchors rather than verified accessible stays or time-feasible daily itineraries.
+
+Provider quotes are not placed in saved trip drafts or the service-worker cache. Chargeprice result caching defaults off; a licensed exception is required. Future departure controls affect toll pricing; road comparison durations come from the existing route preview. Production managed readiness checks the routing budget without paid upstream probes. Configuration readiness remains distinct from upstream verification and full-product readiness.
 
 ## 6. Provider selection and integration
 

@@ -7,7 +7,12 @@ docs
 native
 tests
 scripts
+!scripts/
+scripts/*
+!scripts/init-provider-budget.mjs
+!scripts/provider-preflight.mjs
 node_modules
+deployment/state
 .DS_Store
 **/.env
 deployment/osrm-data

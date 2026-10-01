@@ -1,0 +1,84 @@
+import {icon} from './icons.mjs';
+const UUID=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
+const escape=value=>String(value??'').replace(/[&<>"']/g,character=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
+const safeUrl=value=>{try{const url=new URL(value);return url.protocol==='https:'&&!url.username&&!url.password&&url.href.length<=1000?url.href:null;}catch{return null;}};
+const numeric=(value,maximum)=>typeof value==='number'&&Number.isFinite(value)&&value>=0&&value<=maximum;
+
+/** Quotes are explicit, memory-only requests for the current discovered stations. */
+export function createEvQuotes({container,t,getLanguage}) {
+ let stations=[],stationToken='',controller=null,generation=0,result=null,status='',busy=false,destroyed=false;
+ let vehicles=[],catalogStatus='idle',catalogAttempted=false,catalogController=null;
+ let values={stationId:'',vehicleId:'',socStart:'20',socEnd:'80',startTime:'',tariffIds:'',maxMonthlyFees:'0'};
+ const selected=key=>container.querySelector(`[data-ev-input="${key}"]`);
+ function readInputs(){for(const key of Object.keys(values)){const input=selected(key);if(input)values[key]=input.value;}}
+ function invalidate(){generation++;controller?.abort();controller=null;result=null;status='';busy=false;}
+ const money=value=>Number.isInteger(value)&&value>=0?new Intl.NumberFormat(getLanguage()==='fr'?'fr-FR':'en-GB',{style:'currency',currency:'EUR'}).format(value/100):t('evQuoteUnknownValue');
+ const number=value=>new Intl.NumberFormat(getLanguage()==='fr'?'fr-FR':'en-GB',{maximumFractionDigits:1}).format(value);
+ function label(key,translation,type='text',attributes=''){
+  return `<label class="field-group"><span>${escape(t(translation))}</span><input data-ev-input="${key}" type="${type}" value="${escape(values[key])}" ${attributes}></label>`;
+ }
+ function offerMarkup(offer){
+  const eligibility=offer.eligibility==='selected-tariff-needs-confirmation'?'evQuoteSelected':offer.eligibility==='reported-direct-payment'?'evQuoteDirect':'evQuoteMembership';
+  const points=Array.isArray(offer.pointEstimates)?offer.pointEstimates.slice(0,20):[];
+  const source=safeUrl(offer.sourceUrl);
+  return `<article class="service-card"><h4>${escape(offer.provider||t('evQuoteTariff'))}${offer.name?` · ${escape(offer.name)}`:''}</h4>${points.map(point=>{
+   const known=point.isAveragePrice===false&&Number.isInteger(point.sessionCents)&&point.sessionCents>=0&&numeric(point.energyKwh,500)&&point.energyKwh>0&&numeric(point.durationMinutes,1440)&&point.durationMinutes>0;
+   return `<p>${icon('bolt')} ${escape(point.plug||'')} ${numeric(point.powerKw,1500)?`${number(point.powerKw)} kW`:''} · <strong>${known?`${escape(t('evQuoteSession'))}: ${escape(money(point.sessionCents))}`:escape(t(point.isAveragePrice===true?'evQuoteAverage':'evQuoteUnknown'))}</strong>${known?`<small> · ${number(point.energyKwh)} kWh · ${number(point.durationMinutes)} ${escape(t('evQuoteMinutes'))}</small>`:''}</p>`;
+  }).join('')}<p class="field-note">${escape(t('evQuoteMonthly'))}: ${escape(money(offer.monthlyFeeCents))} · ${escape(t('evQuoteMinimum'))}: ${escape(money(offer.monthlyMinSpendCents))}</p><p class="field-note">${escape(t(eligibility))}${offer.providerCustomerOnly===true?` · ${escape(t('evQuoteCustomer'))}`:''}</p>${Array.isArray(offer.tags)?offer.tags.slice(0,12).filter(tag=>typeof tag?.text==='string'&&tag.text.trim()).map(tag=>`<p class="field-note">${icon(['lock','alert'].includes(tag.kind)?'lock':'info')}${escape(tag.text)}</p>`).join(''):''}<p class="field-note">${escape(t('evQuoteExtraFees'))}</p>${source?`<a class="source-link" href="${escape(source)}" target="_blank" rel="noopener noreferrer">${escape(t('evQuoteSource'))} ↗</a>`:''}</article>`;
+ }
+ function renderResult(){
+  const output=container.querySelector('[data-ev-results]');if(!output)return;
+  const messages={disabled:'evQuoteDisabled','not-configured':'evQuoteDisabled','commercial-approval-required':'evQuoteDisabled','mapping-approval-required':'evQuoteUnmapped',unmapped:'evQuoteUnmapped',unavailable:'evQuoteOffline',busy:'evQuoteBusy','budget-exhausted':'evQuoteBudget','needs-input':'evQuoteInvalid','no-data':'evQuoteEmpty',unknown:'evQuoteUnknown','station-expired':'evQuoteRefresh','invalid':'evQuoteInvalid'};
+  output.innerHTML=busy?`<p class="field-note">${escape(t('evQuoteLoading'))}</p>`:status&&status!=='ready'?`<p class="field-note">${escape(t(messages[status]??'evQuoteOffline'))}</p>`:'';
+  if(result&&['ready','unknown'].includes(status)&&Array.isArray(result.offers))output.innerHTML+=result.offers.slice(0,40).map(offerMarkup).join('');
+  if(result&&['ready','unknown'].includes(status))output.innerHTML+=`<p class="field-note">${escape(t('evQuoteDisclosure'))}</p>${typeof result.observedAt==='string'&&Number.isFinite(Date.parse(result.observedAt))?`<p class="source-link">${escape(t('evQuoteObserved'))}: ${escape(new Intl.DateTimeFormat(getLanguage()==='fr'?'fr-FR':'en-GB',{dateStyle:'short',timeStyle:'short'}).format(new Date(result.observedAt)))}</p>`:''}`;
+  const button=container.querySelector('[data-ev-submit]');if(button){button.disabled=busy||catalogStatus!=='ready'||!vehicles.length;button.setAttribute('aria-busy',String(busy));}
+ }
+ async function submit(event){
+  event.preventDefault();readInputs();invalidate();
+  const tariffIds=values.tariffIds.trim()?values.tariffIds.split(',').map(id=>id.trim()):[];
+  const socStart=Number(values.socStart),socEnd=Number(values.socEnd),maxMonthlyFees=Number(values.maxMonthlyFees);
+  const time=values.startTime.match(/^(\d{2}):(\d{2})$/);
+  if(!stationToken||!stations.some(station=>station.id===values.stationId)||!vehicles.some(vehicle=>vehicle.id===values.vehicleId)||!values.socStart.trim()||!values.socEnd.trim()||!numeric(socStart,100)||!numeric(socEnd,100)||socStart>=socEnd||!time||Number(time[1])>23||Number(time[2])>59||!values.maxMonthlyFees.trim()||!numeric(maxMonthlyFees,1000)||tariffIds.length>20||new Set(tariffIds).size!==tariffIds.length||tariffIds.some(id=>!UUID.test(id))){status='invalid';renderResult();return;}
+  const request={stationToken,stationId:values.stationId,vehicleId:values.vehicleId.trim(),socStart,socEnd,startTimeMinutes:Number(time[1])*60+Number(time[2]),tariffIds,maxMonthlyFees,language:getLanguage()==='fr'?'fr':'en'};
+  const requestController=new AbortController(),requestGeneration=generation;controller=requestController;busy=true;renderResult();
+  try{
+   const response=await fetch('/api/ev/session-estimates',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(request),signal:requestController.signal});
+   const data=await response.json();
+   if(destroyed||requestController.signal.aborted||generation!==requestGeneration)return;
+   if(!response.ok){status=response.status===400||response.status===409?'station-expired':'unavailable';result=null;}
+   else{result=data;status=typeof data?.status==='string'?data.status:'unavailable';}
+  }catch{if(!requestController.signal.aborted&&generation===requestGeneration){status='unavailable';result=null;}}
+  finally{if(!destroyed&&generation===requestGeneration&&controller===requestController){controller=null;busy=false;renderResult();}}
+ }
+ async function loadVehicles(){
+  if(destroyed||catalogAttempted)return;
+  catalogAttempted=true;catalogStatus='loading';const requestController=new AbortController();catalogController=requestController;render();
+  try{
+   const response=await fetch('/api/ev/vehicles',{signal:requestController.signal});
+   const data=await response.json();
+   if(destroyed||requestController.signal.aborted||catalogController!==requestController)return;
+   const seen=new Set();
+   vehicles=response.ok&&data?.status==='ready'&&Array.isArray(data.vehicles)?data.vehicles.slice(0,5000).filter(vehicle=>{
+    if(!vehicle||typeof vehicle.id!=='string'||!UUID.test(vehicle.id)||typeof vehicle.label!=='string'||!vehicle.label.trim()||vehicle.label.length>300||seen.has(vehicle.id))return false;
+    seen.add(vehicle.id);return true;
+   }).map(vehicle=>({id:vehicle.id,label:vehicle.label.trim()})):[];
+   catalogStatus=vehicles.length?'ready':'unavailable';
+  }catch{if(!requestController.signal.aborted)catalogStatus='unavailable';}
+  finally{if(!destroyed&&catalogController===requestController){catalogController=null;render();}}
+ }
+ function vehicleMarkup(){
+  return `<label class="field-group"><span>${escape(t('evQuoteVehicle'))}</span><select data-ev-input="vehicleId" required ${catalogStatus==='ready'?'':'disabled'}><option value="">${escape(t('evQuoteChooseVehicle'))}</option>${vehicles.map(vehicle=>`<option value="${escape(vehicle.id)}" ${vehicle.id===values.vehicleId?'selected':''}>${escape(vehicle.label)}</option>`).join('')}</select></label>${catalogStatus!=='ready'?`<p class="field-note" aria-live="polite">${escape(t(catalogStatus==='loading'?'evQuoteVehiclesLoading':'evQuoteVehiclesUnavailable'))}</p>`:''}`;
+ }
+ function render(){
+  if(destroyed)return;
+  readInputs();const open=container.querySelector('details')?.open??false,advanced=container.querySelector('[data-ev-advanced]')?.open??false;
+  generation++;controller?.abort();controller=null;busy=false;
+  container.innerHTML=`<details class="live-planner source-details ev-quote-widget" ${open?'open':''}><summary>${icon('bolt')}${escape(t('evQuoteTitle'))}</summary>${stations.length&&stationToken?`<p class="field-note">${escape(t('evQuoteNote'))}</p><form data-ev-form><label class="field-group"><span>${escape(t('evQuoteStation'))}</span><select data-ev-input="stationId" required><option value="">${escape(t('evQuoteChoose'))}</option>${stations.map(station=>`<option value="${escape(station.id)}" ${station.id===values.stationId?'selected':''}>${escape(station.name||t('evQuoteStation'))}</option>`).join('')}</select></label>${vehicleMarkup()}<div class="form-grid">${label('socStart','evQuoteBatteryStart','number','min="0" max="99" step="1" required')}${label('socEnd','evQuoteBatteryEnd','number','min="1" max="100" step="1" required')}</div><p class="field-note">${escape(t('evQuoteBatteryAssumption'))}</p>${label('startTime','evQuoteStartTime','time','required')}<details class="source-details" data-ev-advanced ${advanced?'open':''}><summary>${escape(t('evQuoteAdvanced'))}</summary>${label('tariffIds','evQuoteMemberships','text','maxlength="739" autocomplete="off" spellcheck="false"')}<p class="field-note">${escape(t('evQuoteMembershipsHelp'))}</p>${label('maxMonthlyFees','evQuoteMonthlyCap','number','min="0" max="1000" step="0.01" required')}<p class="field-note">${escape(t('evQuoteMonthlyHelp'))}</p></details><button class="secondary-button" type="submit" data-ev-submit>${icon('bolt')}${escape(t('evQuoteSubmit'))}</button><div data-ev-results aria-live="polite"></div></form>`:`<p class="field-note">${escape(t('evQuoteNoStations'))}</p>`}</details>`;
+  container.querySelector('.ev-quote-widget').addEventListener('toggle',event=>{if(event.target.open)void loadVehicles();});
+  const form=container.querySelector('[data-ev-form]');
+  if(form){form.addEventListener('submit',submit);form.addEventListener('input',()=>{readInputs();invalidate();renderResult();});form.addEventListener('change',()=>{readInputs();invalidate();renderResult();});form.addEventListener('invalid',()=>{container.querySelector('[data-ev-advanced]').open=true;},true);}
+  renderResult();
+ }
+ return {setStations(nextStations,token=''){readInputs();invalidate();stationToken=typeof token==='string'?token:'';stations=Array.isArray(nextStations)?nextStations.filter(station=>station&&typeof station.id==='string'&&typeof station.name==='string').slice(0,50):[];if(!stations.some(station=>station.id===values.stationId))values.stationId='';render();},render,destroy(){destroyed=true;catalogController?.abort();invalidate();container.replaceChildren();}};
+}

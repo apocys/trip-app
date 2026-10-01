@@ -1,0 +1,90 @@
+import {randomBytes} from 'node:crypto';
+import {RequestError} from '../shared/planner.mjs';
+import {calculateRouteCost,rankRouteCosts,validateCostProfile} from '../shared/costs.mjs';
+import {createProviderBudget} from './provider-budget.mjs';
+import {createHotelProvider} from './hotels.mjs';
+import {createTollProvider} from './tolls.mjs';
+import {suggestedRoadStops} from '../shared/road-stops.mjs';
+import {createEvPriceProvider} from './ev-prices.mjs';
+import {createEvVehicleCatalog} from './ev-vehicles.mjs';
+
+const error=message=>{throw new RequestError(message,[],'INVALID_PROVIDER_REQUEST');};
+function exactKeys(input,allowed) {
+  if(!input||Array.isArray(input)||typeof input!=='object'||Object.keys(input).some(key=>!allowed.includes(key)))error('Send supported provider fields only.');
+}
+export function approvedHotelImageOrigins(env=process.env) {
+  if(env.TRIP_VISUAL_RIGHTS_APPROVED!=='true'||!env.TRIP_HOTEL_IMAGE_HOSTS)return [];
+  const hosts=env.TRIP_HOTEL_IMAGE_HOSTS.split(',').map(host=>host.trim().toLowerCase());
+  if(hosts.length>8||hosts.some(host=>host.length>253||!host.includes('.')||!/^([a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,63}$/.test(host)||/(?:^|\.)(?:localhost|local|internal|invalid|test)$/.test(host)))return [];
+  return [...new Set(hosts)].map(host=>`https://${host}`);
+}
+export function createLiveTripServices({env=process.env,now=()=>Date.now(),budget=createProviderBudget({env,now}),hotels=createHotelProvider({env,now,budget}),tolls=createTollProvider({env,now,budget}),evPrices=createEvPriceProvider({env,now,budget}),vehicleCatalog=createEvVehicleCatalog({env,now})}={}) {
+  const routes=new Map(),anchors=new Map(),hotelSearches=new Map(),stations=new Map();
+  const put=(store,value,expiresAt)=>{for(const [key,row]of store)if(row.expiresAt<=now())store.delete(key);if(store.size>=200)store.delete(store.keys().next().value);const token=randomBytes(24).toString('base64url');store.set(token,{...value,expiresAt});return token;};
+  const imageOrigins=approvedHotelImageOrigins(env);
+  const approvePhotos=hotel=>({...hotel,photos:(hotel.photos??[]).slice(0,10).map(photo=>{let displayApproved=false;try{const url=new URL(photo.url);displayApproved=!url.username&&!url.password&&imageOrigins.includes(url.origin);}catch{}return {...photo,displayApproved};})});
+  function register(result) {
+    if(result.status!=='ready'||!Array.isArray(result.routes)||!result.routes.length)return result;
+    const time=now();for(const [key,value] of routes)if(value.expiresAt<=time)routes.delete(key);
+    if(routes.size>=100)routes.delete(routes.keys().next().value);
+    const token=randomBytes(24).toString('base64url'),expiresAt=time+900000;
+    routes.set(token,{routes:structuredClone(result.routes),expiresAt});
+    return {...result,quoteToken:token,quoteExpiresAt:new Date(expiresAt).toISOString()};
+  }
+  function getRoutes(input) {
+    if(typeof input.quoteToken!=='string'||!/^[A-Za-z0-9_-]{32}$/.test(input.quoteToken))error('Recheck the road before requesting estimates.');
+    const entry=routes.get(input.quoteToken);
+    if(!entry||entry.expiresAt<=now())error('The road preview expired. Recheck it before requesting estimates.');
+    return entry.routes;
+  }
+  function stops(input) {
+    exactKeys(input,['quoteToken','routeId','maxDailyDrivingHours','departureDate']);
+    const route=getRoutes(input).find(route=>route.id===input.routeId);
+    if(!route)error('Choose a road from the current preview.');
+    let suggestions;try{suggestions=suggestedRoadStops(route,{maxDailyDrivingHours:input.maxDailyDrivingHours,departureDate:input.departureDate});}catch{error('Choose a valid driving day and departure date.');}
+    return {status:'ready',anchors:suggestions.map(anchor=>({...anchor,anchorToken:put(anchors,{coordinates:anchor.coordinates},now()+900000)})),disclosure:'Approximate areas along the reported road, spaced by distance. Driving times, hotel detours, rest stops and arrival hours are not verified.'};
+  }
+  async function hotelSearch(input) {
+    exactKeys(input,['anchorToken','checkin','checkout','adults','children','rooms','guestNationality','radiusKm']);
+    const anchor=anchors.get(input.anchorToken);if(!anchor||anchor.expiresAt<=now())error('Recheck the overnight area before searching for stays.');
+    const {anchorToken,...query}=input;
+    const result=await hotels.query({...query,coordinates:anchor.coordinates});
+    if(result.status!=='ready')return result;
+    const detailToken=put(hotelSearches,{ids:(result.hotels??[]).map(hotel=>hotel.id)},now()+600000);
+    return {...result,hotels:result.hotels.map(approvePhotos),detailToken,detourStatus:'unverified'};
+  }
+  async function hotelDetail(input) {
+    exactKeys(input,['detailToken','hotelId']);const search=hotelSearches.get(input.detailToken);
+    if(!search||search.expiresAt<=now()||!search.ids.includes(input.hotelId))error('Choose a stay from a current search.');
+    const result=await hotels.detail({hotelId:input.hotelId});return result.hotel?{...result,hotel:approvePhotos(result.hotel)}:result;
+  }
+  function registerCharging(result) {
+    if(!['ready','stale-cache'].includes(result.status)||!Array.isArray(result.stations)||!result.stations.length)return result;
+    return {...result,stationToken:put(stations,{ids:result.stations.map(station=>station.id)},now()+600000)};
+  }
+  async function evEstimate(input) {
+    exactKeys(input,['stationToken','stationId','vehicleId','socStart','socEnd','startTimeMinutes','tariffIds','maxMonthlyFees','language']);
+    const found=stations.get(input.stationToken);
+    if(!found||found.expiresAt<=now()||!found.ids.includes(input.stationId))error('Recheck nearby charging before requesting a session price.');
+    const catalog=await vehicleCatalog.query();
+    if(catalog.status!=='ready'||!catalog.vehicles.some(vehicle=>vehicle.id===input.vehicleId))error('Choose a vehicle from the current connected model list.');
+    const {stationToken,...query}=input;return evPrices.query(query);
+  }
+  async function estimate(input) {
+    exactKeys(input,['quoteToken','profile','departureAt','paymentMethod','valueOfTimeCentsPerHour','maxExtraMinutes']);
+    const saved=getRoutes(input);if(!validateCostProfile(input.profile))error('Choose valid energy consumption and prices.');const profile=input.profile;
+    if(input.departureAt!==undefined&&(typeof input.departureAt!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(input.departureAt)||!Number.isFinite(Date.parse(input.departureAt))))error('Choose a valid departure time.');
+    if(input.paymentMethod!==undefined&&!['cash','tag'].includes(input.paymentMethod))error('Choose cash or tag toll payment.');
+    for(const [key,max] of [['valueOfTimeCentsPerHour',100000],['maxExtraMinutes',1440]])if(input[key]!==undefined&&(!Number.isSafeInteger(input[key])||input[key]<0||input[key]>max))error('Choose a valid time preference.');
+    // Sequential requests keep concurrency, retries and invoice exposure bounded.
+    const estimates=[];
+    for(const route of saved.slice(0,3)) {
+      const toll=await tolls.query({route:route.geometry,departureAt:input.departureAt,paymentMethod:input.paymentMethod??'cash'});
+      const withToll={...route,tolls:{status:toll.status==='ready'?'estimated':'unknown',costCents:toll.tollCents??toll.costCents??null,currency:toll.currency}};
+      estimates.push({...withToll,tollSource:toll,cost:calculateRouteCost(withToll,profile)});
+    }
+    const comparison=rankRouteCosts(estimates,profile,{valueOfTimeCentsPerHour:input.valueOfTimeCentsPerHour,maxExtraMinutes:input.maxExtraMinutes});
+    return {status:'ready',routes:estimates.map(route=>({id:route.id,distanceMeters:route.distanceMeters,durationSeconds:route.durationSeconds,tollSource:route.tollSource,cost:route.cost})),comparison,fetchedAt:new Date(now()).toISOString(),disclosure:'Road and energy estimates only. Hotels, parking, detours, meals and actual charging sessions are excluded. Unknown components prevent a cheapest-total claim.'};
+  }
+  return {budget,register,registerCharging,evEstimate,estimate,stops,hotelSearch,hotelDetail,hotels,capabilities:()=>({hotels:hotels.capabilities(),tolls:tolls.capabilities(),evTariffs:evPrices.capabilities(),booking:'contact-handoff'})};
+}

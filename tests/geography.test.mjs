@@ -40,6 +40,7 @@ test('route preview preserves provider geometry and unknown money/traffic rather
   assert.equal(result.routes[0].tolls.costCents, null); assert.equal(result.routes[0].fuelCostCents, null);
   assert.equal(result.traffic, 'unknown'); assert.match(result.disclosure, /not navigation/);
   assert.equal(upstream.href.startsWith(ROUTE_ENDPOINT), true); assert.equal(upstream.searchParams.get('radiuses'), '1000;1000');
+  assert.equal(upstream.searchParams.get('overview'), 'full');
   assert.equal(result.snappedPoints[0].distanceMeters, 15);
   const renamed = { ...request, origin: { ...request.origin, label: 'Renamed location' } };
   const cached = await geo.route(renamed);
@@ -154,4 +155,65 @@ test('production routing permits configured operator HTTPS or explicitly private
   const result = await geo.route(request); assert.ok(upstream.startsWith(config.endpoint)); assert.equal(result.providerMode, 'configured');
   assert.equal(result.traffic, 'unknown'); assert.equal(result.routes[0].tolls.costCents, null);
   assert.ok(!JSON.stringify(geo.capabilities()).includes('roads.example'));
+});
+
+const tomtomEnv={NODE_ENV:'production',TRIP_IGN_USAGE_APPROVED:'true',TRIP_ROUTING_PROVIDER:'tomtom',TRIP_TOMTOM_ROUTING_ENABLED:'true',TRIP_TOMTOM_KEY:'fixture_only_not_a_real_key'};
+const tomtomPayload={formatVersion:'0.0.12',routes:[{summary:{lengthInMeters:931123.4,travelTimeInSeconds:32001.8,trafficDelayInSeconds:1000,noTrafficTravelTimeInSeconds:30000,departureTime:'2026-10-01T14:00:00+02:00',arrivalTime:'2026-10-01T22:53:22+02:00'},legs:[{points:[{longitude:2.3522,latitude:48.8566},{longitude:4.8,latitude:45.7}]},{points:[{longitude:4.8,latitude:45.7},{longitude:7.2619,latitude:43.7102}]}]}]};
+const tomtom=options=>createGeographyProvider({env:tomtomEnv,lanes:lanes(),budget:{reserve:async()=>true},...options});
+
+test('TomTom routing requires operator flag, key and budget, with no automatic paid fallback',async()=>{
+ let calls=0;
+ for(const options of [{env:{...tomtomEnv,TRIP_TOMTOM_KEY:''}},{env:{...tomtomEnv,TRIP_TOMTOM_ROUTING_ENABLED:'false'}},{env:{...tomtomEnv,TRIP_GEOGRAPHY_ENABLED:'false'}},{budget:null}]){
+  const geo=tomtom({...options,fetchImpl:async()=>{calls++;return Response.json(tomtomPayload);}});
+  assert.equal((await geo.route(request)).status,'disabled');assert.equal(geo.capabilities().routing,'disabled');
+ }
+ assert.equal(calls,0);
+ const missing=tomtom({env:{...tomtomEnv,TRIP_TOMTOM_KEY:'bad key? secret'},fetchImpl:async()=>{calls++;throw new Error();}});
+ assert.equal((await missing.route(request)).status,'disabled');assert.equal(calls,0);
+});
+
+test('TomTom fixed-origin traffic-aware routes use server key and preserve geometry, times and unknown prices',async()=>{
+ let upstream,init,reserves=0;
+ const geo=tomtom({now:()=>Date.parse('2026-10-01T12:00:00Z'),budget:{reserve:async name=>{assert.equal(name,'routing');reserves++;return true;}},fetchImpl:async(url,options)=>{upstream=new URL(url);init=options;return Response.json(tomtomPayload);}});
+ const result=await geo.route(request);
+ assert.equal(upstream.origin,'https://api.tomtom.com');assert.equal(upstream.pathname,'/routing/1/calculateRoute/48.8566,2.3522:43.7102,7.2619/json');
+ assert.equal(upstream.searchParams.get('key'),tomtomEnv.TRIP_TOMTOM_KEY);
+ for(const[key,value]of Object.entries({maxAlternatives:'2',traffic:'true',routeType:'fastest',departAt:'now',routeRepresentation:'polyline',computeTravelTimeFor:'all'}))assert.equal(upstream.searchParams.get(key),value);
+ assert.equal(init.redirect,'error');assert.equal(reserves,1);assert.equal(result.status,'ready');assert.equal(result.traffic,'provider-estimate');assert.equal(result.routingProvider,'tomtom');
+ assert.equal(result.fetchedAt,'2026-10-01T12:00:00.000Z');assert.equal(result.routes[0].distanceMeters,931123);assert.equal(result.routes[0].durationSeconds,32002);
+ assert.deepEqual(result.routes[0].geometry.coordinates,routePayload.routes[0].geometry.coordinates);
+ assert.equal(result.routes[0].traffic.delaySeconds,1000);assert.equal(result.routes[0].departureTime,'2026-10-01T14:00:00+02:00');assert.equal(result.routes[0].arrivalTime,'2026-10-01T22:53:22+02:00');
+ assert.equal(result.routes[0].tolls.costCents,null);assert.equal(result.routes[0].fuelCostCents,null);assert.equal(result.routes[0].chargingCostCents,null);
+ assert.match(result.source.attribution,/TomTom/);assert.match(result.disclosure,/departure now/);
+ assert.equal(geo.capabilities().routing,'configured');assert.equal(geo.capabilities().routingProvider,'tomtom');
+ assert.ok(!JSON.stringify([result,geo.capabilities()]).includes(tomtomEnv.TRIP_TOMTOM_KEY));assert.ok(!JSON.stringify(result).includes('api.tomtom.com'));
+ const cached=await geo.route({...request,origin:{...request.origin,label:'New display label'}});assert.equal(cached.fromCache,true);assert.equal(cached.origin.label,'New display label');assert.equal(reserves,1);
+});
+
+test('TomTom coalescing and spacing reserve one request per attempt; exhausted budget never fetches',async()=>{
+ let release,calls=0,reserves=0,time=5000;
+ const geo=tomtom({now:()=>time,budget:{reserve:async()=>{reserves++;return true;}},fetchImpl:async()=>{calls++;return new Promise(resolve=>{release=resolve;});}});
+ const first=geo.route(request),same=geo.route(request);await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(calls,1);assert.equal(reserves,1);release(Response.json(tomtomPayload));assert.equal((await first).status,'ready');assert.equal((await same).status,'ready');
+ await geo.route(request);assert.equal(reserves,1);
+ const different={...request,destination:{label:'Montpellier',coordinates:[3.879,43.609]}};
+ assert.equal((await geo.route(different)).status,'busy');assert.equal(reserves,1);
+ const blocked=tomtom({budget:{reserve:async()=>false},fetchImpl:async()=>{calls++;throw new Error('should not fetch');}});
+ assert.equal((await blocked.route(request)).status,'disabled');assert.equal(calls,1);
+ const failed=tomtom({budget:{reserve:async()=>{throw new Error('ledger inaccessible');}},fetchImpl:async()=>{calls++;throw new Error();}});
+ assert.equal((await failed.route(request)).status,'unavailable');assert.equal(calls,1);
+});
+
+test('TomTom malformed/oversized/time-out responses leak no key, never invent prices and keep geometry identities',async()=>{
+ const invalids=[{routes:[{...tomtomPayload.routes[0],summary:{lengthInMeters:'931123',travelTimeInSeconds:1}}]},{routes:[{...tomtomPayload.routes[0],legs:[{points:[{longitude:181,latitude:48},{longitude:2,latitude:48}]}]}]}, {routes:[{...tomtomPayload.routes[0],legs:[{encodedPolyline:'secret-shaped-value'}]}]}];
+ for(const payload of invalids)assert.equal((await tomtom({fetchImpl:async()=>Response.json(payload)}).route(request)).status,'unavailable');
+ const secret=tomtomEnv.TRIP_TOMTOM_KEY;
+ const bad=await tomtom({fetchImpl:async()=>{throw new Error(secret);}}).route(request);assert.equal(bad.status,'unavailable');assert.ok(!JSON.stringify(bad).includes(secret));
+ const tooBig=tomtom({fetchImpl:async()=>new Response(new Uint8Array(2097153))});assert.equal((await tooBig.route(request)).status,'unavailable');
+ const timeout=tomtom({timeoutMs:5,fetchImpl:async()=>new Promise(()=>{})});assert.equal((await timeout.route(request)).status,'unavailable');
+ assert.equal((await tomtom({fetchImpl:async()=>Response.json({routes:[]})}).route(request)).status,'no-route');
+ const alternative={...tomtomPayload.routes[0],legs:[{points:[{longitude:2.3522,latitude:48.8566},{longitude:5,latitude:46},{longitude:7.2619,latitude:43.7102}]}]};
+ const before=await tomtom({fetchImpl:async()=>Response.json({routes:[tomtomPayload.routes[0],alternative]})}).route(request);
+ const after=await tomtom({fetchImpl:async()=>Response.json({routes:[alternative,tomtomPayload.routes[0]]})}).route(request);
+ assert.equal(before.routes[0].id,after.routes[1].id);assert.equal(before.routes[1].id,after.routes[0].id);
 });

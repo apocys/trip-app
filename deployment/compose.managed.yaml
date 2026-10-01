@@ -1,0 +1,70 @@
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile
+      args:
+        NODE_IMAGE: ${NODE_IMAGE:?Set an audited Node 22 image digest}
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 4173
+      TRIP_TRUST_PROXY: 'true'
+      TRIP_ROUTING_PROVIDER: tomtom
+      TRIP_TOMTOM_KEY: ${TRIP_TOMTOM_KEY:-}
+      TRIP_TOMTOM_ROUTING_ENABLED: ${TRIP_TOMTOM_ROUTING_ENABLED:-false}
+      TRIP_ROUTING_DAILY_LIMIT: ${TRIP_ROUTING_DAILY_LIMIT:-0}
+      TRIP_ROUTING_MONTHLY_LIMIT: ${TRIP_ROUTING_MONTHLY_LIMIT:-0}
+      TRIP_IGN_USAGE_APPROVED: ${TRIP_IGN_USAGE_APPROVED:-false}
+      TRIP_VISUAL_RIGHTS_APPROVED: ${TRIP_VISUAL_RIGHTS_APPROVED:-false}
+      TRIP_PRIVACY_APPROVED: ${TRIP_PRIVACY_APPROVED:-false}
+      TRIP_HOTEL_IMAGE_HOSTS: ${TRIP_HOTEL_IMAGE_HOSTS:-}
+      TRIP_PROVIDER_BUDGET_FILE: /state/budget.json
+      TRIP_LITEAPI_KEY: ${TRIP_LITEAPI_KEY:-}
+      TRIP_LITEAPI_ENV: ${TRIP_LITEAPI_ENV:-sandbox}
+      TRIP_LITEAPI_READ_ONLY_APPROVED: ${TRIP_LITEAPI_READ_ONLY_APPROVED:-false}
+      TRIP_HOTELS_ENABLED: ${TRIP_HOTELS_ENABLED:-false}
+      TRIP_HOTELS_DAILY_LIMIT: ${TRIP_HOTELS_DAILY_LIMIT:-0}
+      TRIP_HOTELS_MONTHLY_LIMIT: ${TRIP_HOTELS_MONTHLY_LIMIT:-0}
+      TRIP_TOLLGURU_KEY: ${TRIP_TOLLGURU_KEY:-}
+      TRIP_TOLLS_ENABLED: ${TRIP_TOLLS_ENABLED:-false}
+      TRIP_TOLLS_DAILY_LIMIT: ${TRIP_TOLLS_DAILY_LIMIT:-0}
+      TRIP_TOLLS_MONTHLY_LIMIT: ${TRIP_TOLLS_MONTHLY_LIMIT:-0}
+      TRIP_CHARGEPRICE_KEY: ${TRIP_CHARGEPRICE_KEY:-}
+      TRIP_EV_PRICES_ENABLED: ${TRIP_EV_PRICES_ENABLED:-false}
+      TRIP_CHARGEPRICE_COMMERCIAL_APPROVED: ${TRIP_CHARGEPRICE_COMMERCIAL_APPROVED:-false}
+      TRIP_CHARGEPRICE_MAPPING_APPROVED: ${TRIP_CHARGEPRICE_MAPPING_APPROVED:-false}
+      TRIP_CHARGEPRICE_CACHE_APPROVED: ${TRIP_CHARGEPRICE_CACHE_APPROVED:-false}
+      TRIP_CHARGEPRICE_STATION_MAP_FILE: /state/chargeprice-stations.json
+      TRIP_CHARGEPRICE_VEHICLE_CATALOG_FILE: /state/chargeprice-vehicles.json
+      TRIP_CHARGEPRICE_VEHICLES_APPROVED: ${TRIP_CHARGEPRICE_VEHICLES_APPROVED:-false}
+      TRIP_EV_DAILY_LIMIT: ${TRIP_EV_DAILY_LIMIT:-0}
+      TRIP_EV_MONTHLY_LIMIT: ${TRIP_EV_MONTHLY_LIMIT:-0}
+    volumes: ['./state:/state']
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+    networks: [web]
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: '3'}
+  proxy:
+    image: ${CADDY_IMAGE:?Set an audited Caddy 2 image digest}
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:?Set deployment hostname}
+      ACME_EMAIL: ${ACME_EMAIL:?Set certificate administrator email}
+    ports: ['80:80', '443:443']
+    volumes: ['./Caddyfile:/etc/caddy/Caddyfile:ro', 'caddy-data:/data', 'caddy-config:/config']
+    depends_on: [app]
+    restart: unless-stopped
+    networks: [web]
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: '3'}
+networks:
+  web: {}
+volumes:
+  caddy-data: {}
+  caddy-config: {}

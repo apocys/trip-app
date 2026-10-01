@@ -4,7 +4,7 @@
 
 A road-trip companion built around better driving days, worthwhile breaks and a clear view of the whole trip cost. Overnight stays and motorway service areas are central to the experience. Travellers get several options, a recommendation, and a sourced phone number when online availability cannot be confirmed.
 
-**Current release: a responsive web/PWA planner with precise-location route previews and a separate, explicitly fictional itinerary demonstration.** Choose French addresses, map pins or explicit one-shot GPS; inspect provider road geometry and estimated driving time. Sourced property contacts, motorway listings, reported fuel prices and charging discovery stay distinct from itinerary recommendations. It is not ready to guide a real journey. Miloroute and Milo are provisional names pending clearance.
+**Current release: a responsive web/PWA planner with precise-location road previews, credential-ready provider integrations and a separate, explicitly fictional itinerary demonstration.** Choose French addresses, map pins or explicit one-shot GPS; inspect provider road geometry and estimated driving time. Sourced property contacts, motorway listings, reported fuel prices and charging discovery stay distinct from itinerary recommendations. It is not ready to guide a real journey. Miloroute and Milo are provisional names pending clearance.
 
 ![Miloroute map-led road preview — trip costs remain unconfirmed](docs/assets/preview.png)
 
@@ -21,6 +21,8 @@ Start with the [product specification](docs/PRODUCT.md), then the [architecture 
 | [Brand and mascot](docs/BRAND.md) | Miloroute/Milo, palette, personality, bilingual tone, assets and generation prompt. |
 | [Mobile and navigation](docs/MOBILE.md) | GPS, sharing, local alerts, maps handoff and mobile support limits. |
 | [iOS container](docs/NATIVE.md) | Simulator-tested native shell, secure service configuration and release gates. |
+| [Low-cost providers](docs/PROVIDERS.md) | Verified provider pricing, account conditions and request economics. |
+| [Hermes handoff](docs/HERMES-HANDOFF.md) | Account setup, private state, credentials, activation and deployment steps. |
 | [Production delivery](docs/PRODUCTION.md) | HTTPS/private routing recipe, readiness, operational configuration and remaining full-product gates. |
 | [Delivery and verification](docs/DELIVERY.md) | What works today, evidence, limitations and next implementation milestones. |
 | [API contract](shared/README.md) | Actual endpoints, supported inputs, response fields, booking locks and provider behavior. |
@@ -48,7 +50,7 @@ The build copies the dependency-free application into `dist/`. It includes the s
 ## Try the implemented experience
 
 1. In the map-led **My trip** view, search a French address using IGN and explicitly select a candidate, place a map pin, or tap **My location** for one foreground GPS fix. International pins are supported where routing coverage permits. Pins/GPS retain their chosen point when a nearby street address is returned; no numeric coordinates appear in the interface. **Trip options** expands party, budget, vehicle and pace settings.
-2. Request a route preview. Inspect IGN map tiles, provider geometry, estimated driving time/distance, available alternatives and the indicated fastest reference option. Toll, energy and hotel prices remain unknown. A daily-driving estimate is arithmetic guidance; it supplies no overnight stop, reservation, reachable charger or verified daily schedule.
+2. Request a route preview. Inspect IGN map tiles, provider geometry, estimated driving time/distance, available alternatives and the indicated fastest reference option. With no provider accounts, toll and hotel prices remain unknown. Open Driving costs to use editable consumption and energy-price assumptions; missing components keep the total incomplete. Stay options suggests approximate overnight areas and dates, then explicitly searches configured hotel inventory. Detours, check-in windows, charging feasibility and reservations remain unverified.
 3. Discover charging stations near a selected point. Static IRVE records expose reported connectors, power, source and straight-line distance. Dynamic point reports match exact IDs and appear as available/occupied only when no older than three minutes; stale, future, conflicting or missing reports remain unknown. A fresh report is not an arrival-time guarantee or a tariff quote. Coverage and returned results are bounded, not exhaustive.
 4. Open **Trip options** and switch to **Sample trips** to compare Paris → Barcelona or Paris → Nice. Set dates, adults/children/rooms, driving limits, nightly budget and petrol/diesel/EV.
 5. Compare up to three distinct feasible sample journeys. Inspect the cost breakdown and each driving day. The recommendation explains its sample cost, quality and daily driving tradeoff.
@@ -64,7 +66,7 @@ The build copies the dependency-free application into `dist/`. It includes the s
 
 ## Provider and visual boundaries
 
-IGN address lookup covers France. The local reference route uses FOSSGIS/OSRM, with at most one upstream request per second across this process, attribution, a fixed upstream origin, bounded requests and a five-minute memory cache. Queries/coordinates are disclosed as sent to these providers; the FOSSGIS server logs requests. No traffic, tolls, booking or navigation service is implied. Set `TRIP_GEOGRAPHY_ENABLED=false` to disable both, or `TRIP_REFERENCE_ROUTING_ENABLED=false` for OSRM only. The public reference route is disabled under `NODE_ENV=production`; production needs configured OSRM routing, approved IGN usage, asset/privacy reviews and shared abuse/rate controls. The supplied hardened container reports those gates explicitly. See the [actual API contract](shared/README.md#precise-locations-and-provider-route-previews).
+IGN address lookup covers France. The local reference route uses FOSSGIS/OSRM, with at most one upstream request per second across this process, attribution, a fixed upstream origin, bounded requests and a five-minute memory cache. Queries/coordinates are disclosed as sent to these providers; the FOSSGIS server logs requests. No traffic, tolls, booking or navigation service is implied. Set `TRIP_GEOGRAPHY_ENABLED=false` to disable both, or `TRIP_REFERENCE_ROUTING_ENABLED=false` for OSRM only. The public reference route is disabled under `NODE_ENV=production`; production can select managed TomTom traffic-aware routing or configured OSRM, plus approved IGN usage, asset/privacy reviews and abuse/rate controls. TomTom requests require server credentials, explicit enablement and a usable persistent request budget. The supplied hardened container reports those gates explicitly. See the [actual API contract](shared/README.md#precise-locations-and-provider-route-previews).
 
 Charging discovery uses ODRÉ/Etalab static IRVE data and the national access point's dynamic feed. Set `TRIP_DYNAMIC_CHARGING_ENABLED=false` to turn off dynamic reports. Matching and freshness are evaluated per charging point; retrieving a feed does not make every station current. Costs, opening/access, vehicle suitability and future availability remain unconfirmed.
 
@@ -72,11 +74,11 @@ The supplied [motion package](design/mascot/mascot-kit/README.md) and [deck](des
 
 ## What is deliberately still sample data
 
-Within **sample mode**, route distance/time, road geometry, hotel offers, sample ratings, tolls, consumption assumptions, charging curves and candidate stop schedules are fictional fixtures. **Precise mode** uses provider route geometry/distance/time and unknown money. Neither mode combines the real route with a source-backed overnight/energy optimizer. The sample engine compares bounded hotel sequences along one preset corridor; it does not find a global real-world optimum, optimize real refill purchases or guarantee prices to the cent.
+Within **sample mode**, route distance/time, road geometry, hotel offers, sample ratings, tolls, consumption assumptions, charging curves and candidate stop schedules are fictional fixtures. **Precise mode** uses provider geometry/distance/time; optional driving-cost estimates combine user energy assumptions with configured toll estimates, preserving unknown components. Configured hotel and charging-session quotations are separately sourced and explicitly requested. Neither mode combines the real route with a source-backed overnight/energy optimizer. The sample engine compares bounded hotel sequences along one preset corridor; it does not find a global real-world optimum, optimize real refill purchases or guarantee prices to the cent.
 
 The preview uses consumed-energy costs, not cash paid at the pump. Meals and destination parking are excluded. EV session/idle fees stay unknown. Food preferences filter the break directory; route breaks can still lack a matching meal, which is disclosed beside the itinerary. Children's ages, real room inventory and child tariffs are not modeled.
 
-Live hotel booking, toll-price routing, EV tariff wallet, embedded turn-by-turn/3D guidance, voice, traffic, accounts, payments and car-screen integration remain open. Explicit sharing/maps export, foreground browser capabilities and an unsigned iOS simulator-tested container are implemented. No signed iOS release or native Android binary is claimed. Freshness-gated charging observations and reference route previews are implemented separately from those gates. The current PWA is for planning and saved drafts; it is not background navigation.
+Hotel booking/payment, a complete stop-and-energy optimizer, EV tariff wallet, embedded turn-by-turn/3D guidance, voice, accounts and car-screen integration remain open. TomTom traffic-aware routing, TollGuru toll estimates, LiteAPI hotel search/details and Chargeprice session-estimate adapters are implemented but disabled without approved accounts and request budgets. They have fixture evidence, not credentialed production validation. Explicit sharing/maps export, foreground browser capabilities and an unsigned iOS simulator-tested container are implemented. No signed iOS release or native Android binary is claimed. Freshness-gated charging observations and reference route previews are implemented separately from those gates. The current PWA is for planning and saved drafts; it is not background navigation.
 
 ## Development and verification tooling
 
@@ -101,6 +103,7 @@ node scripts/browser-check.mjs
 # Run the precise-location fixture suite with the same PLAYWRIGHT_MODULE setting:
 PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node scripts/precise-browser-check.mjs
 PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node scripts/mobile-browser-check.mjs
+PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node scripts/live-browser-check.mjs
 ```
 
 That browser check starts an isolated server and uses a clearly named fuel **test fixture** for deterministic outage/freshness UI checks. Normal `npm start` uses the real government provider. No packages or browser binaries are installed by the script.
@@ -109,11 +112,11 @@ That browser check starts an isolated server and uses a clearly named fuel **tes
 
 ```text
 public/       Responsive application, EN/FR text, PWA shell, assets, sourced directory
-shared/       Pure fixture planner, sample data, API contract
-server/       Bounded HTTP API, static serving, geography/fuel/charging adapters
+shared/       Pure fixture planner, integer-cent cost comparison, road anchors, API contract
+server/       Bounded HTTP API, provider adapters, expiring quote tickets, durable request budgets
 scripts/      Syntax/hygiene, type checking, build, optional browser integration
 tests/       Planner, directory and server regression tests
 docs/        Product, architecture, blindspots, identity and delivery evidence
 ```
 
-Provider credentials belong on a future server integration, never in public files. No credentials are required for this sample planner. Source URLs and checked dates are stored with the directory; they establish published facts, not arrival-time guarantees. Before a public live pilot, secure provider/display rights, verify supported routes and essential amenities, add public-host abuse controls, and complete the applicable release gates.
+Provider credentials belong in the server environment, never in public files. Follow the [Hermes handoff](docs/HERMES-HANDOFF.md). Paid providers default off with zero quotas; private state survives restart and attempted calls count against limits. Limits bound request attempts, not an unconfirmed vendor invoice. No credentials are required for this sample planner. Source URLs and checked dates are stored with the directory; they establish published facts, not arrival-time guarantees. Before a public live pilot, secure provider/display rights, verify supported routes and essential amenities, add public-host abuse controls, and complete the applicable release gates.

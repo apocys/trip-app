@@ -7,6 +7,8 @@ import { planTrip, RequestError, reservationContact } from '../shared/planner.mj
 import { createFuelProvider, FUEL_CITIES, FUEL_TYPES } from './fuel.mjs';
 import { createChargingProvider } from './charging.mjs';
 import { createGeographyProvider, validateGeocodeQuery, validateReverseQuery, validateRouteRequest } from './geography.mjs';
+import { createLiveTripServices,approvedHotelImageOrigins } from './live-trip.mjs';
+import {createEvVehicleCatalog} from './ev-vehicles.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BODY_LIMIT = 16384;
@@ -44,13 +46,14 @@ function body(req) {
   });
 }
 
-function securityHeaders(res, production) {
+function securityHeaders(res, production, imageOrigins=[]) {
   if (production) res.setHeader('Strict-Transport-Security', 'max-age=31536000');
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader('X-Frame-Options', 'DENY');
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(self)');
   res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://data.geopf.fr https://static.wixstatic.com https://www.hotel-les-negociants.com https://www.hotel-montpellier-eurociel.fr https://cdn.prod.website-files.com https://totalenergies.com https://www.autogrill.fr https://www.shell.com; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'");
+  if(imageOrigins.length)res.setHeader('Content-Security-Policy',res.getHeader('Content-Security-Policy').toString().replace('; connect-src',` ${imageOrigins.join(' ')}; connect-src`));
 }
 
 async function loadPlaces(routeId) {
@@ -63,12 +66,17 @@ async function loadPlaces(routeId) {
   return Array.isArray(places) ? places.filter(place => !place.routeIds || place.routeIds.includes(routeId)) : [];
 }
 
-export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider = createFuelProvider(), placesProvider = loadPlaces, geographyProvider = /** @type {{geocode:(value:any)=>Promise<any>, route:(value:any)=>Promise<any>, reverse?:(value:any)=>Promise<any>, capabilities?:()=>any}} */ (createGeographyProvider()), chargingProvider = createChargingProvider(), env = process.env, now = () => Date.now(), apiLimit = env.NODE_ENV === 'production' ? 60 : 240 } = {}) {
+export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider = createFuelProvider(), placesProvider = loadPlaces, geographyProvider = /** @type {{geocode:(value:any)=>Promise<any>, route:(value:any)=>Promise<any>, reverse?:(value:any)=>Promise<any>, capabilities?:()=>any}|null} */ (null), chargingProvider = createChargingProvider(), env = process.env, now = () => Date.now(), apiLimit = env.NODE_ENV === 'production' ? 60 : 240, liveServices = /** @type {ReturnType<typeof createLiveTripServices>|null} */ (null),vehicleCatalog=createEvVehicleCatalog({env,now}) } = {}) {
+  liveServices ??= createLiveTripServices({env,now,vehicleCatalog});
+  geographyProvider ??= createGeographyProvider({env,now,budget:liveServices.budget});
   const clients = new Map();
   const production = env.NODE_ENV === 'production';
-  const readiness = () => {
+  const imageOrigins=approvedHotelImageOrigins(env);
+  const publicBudget=async()=>{const state=await liveServices.budget.status();return {enabled:state.enabled,reason:state.reason,providers:Object.fromEntries(Object.entries(state.providers??{}).map(([name,value])=>[name,{enabled:value.enabled}]))};};
+  const readiness = async() => {
     const capabilities = geographyProvider.capabilities?.() ?? { geocoding: 'unknown', reverseGeocoding: 'unknown', routing: 'unknown' };
-    const gates = { configuredRouting: capabilities.routing === 'configured', addressUsage: capabilities.geocoding === 'enabled' && (!production || env.TRIP_IGN_USAGE_APPROVED === 'true'), visualRights: env.TRIP_VISUAL_RIGHTS_APPROVED === 'true', privacyReview: env.TRIP_PRIVACY_APPROVED === 'true' };
+    const budget=await publicBudget();
+    const gates = { configuredRouting: capabilities.routing === 'configured', routingBudget: capabilities.routingProvider!=='tomtom'||budget.providers.routing?.enabled===true, addressUsage: capabilities.geocoding === 'enabled' && (!production || env.TRIP_IGN_USAGE_APPROVED === 'true'), visualRights: env.TRIP_VISUAL_RIGHTS_APPROVED === 'true', privacyReview: env.TRIP_PRIVACY_APPROVED === 'true' };
     return { status: Object.values(gates).every(Boolean) ? 'ready' : 'not-ready', deploymentScope: 'road-planner-with-external-navigation', gates, capabilities, fullProductReady: false, remaining: ['hotel-inventory-and-booking', 'toll-and-energy-cost-provider', 'native-device-release-validation'], upstreamHealth: 'not-probed' };
   };
   const allowApi = req => {
@@ -79,7 +87,7 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
     const value = clients.get(key); value.count++; return value.count <= apiLimit;
   };
   const server = http.createServer(async (req, res) => {
-    securityHeaders(res, production);
+    securityHeaders(res, production, imageOrigins);
     try {
       if (!req.url || req.url.length > 2048) return fail(res, 414, 'URL_TOO_LONG', 'The request URL is too long.');
       let rawPath;
@@ -96,11 +104,33 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
       }
       if (url.pathname === '/api/readiness') {
         if (req.method !== 'GET') return fail(res, 405, 'METHOD_NOT_ALLOWED', 'Use GET for readiness.');
-        const report = readiness(); return json(res, report.status === 'ready' ? 200 : 503, report);
+        const report = await readiness(); return json(res, report.status === 'ready' ? 200 : 503, report);
       }
       if (url.pathname === '/api/health') {
         if (req.method !== 'GET') return fail(res, 405, 'METHOD_NOT_ALLOWED', 'Use GET for this endpoint.');
-        return json(res, 200, { status: 'ok', schemaVersion: 1, planningMode: 'demo', liveFuel: 'optional-reported-price-feed', capabilities: geographyProvider.capabilities?.() ?? {}, productionReady: false, deploymentConfigured: readiness().status === 'ready' });
+        return json(res, 200, { status: 'ok', schemaVersion: 1, planningMode: 'demo', liveFuel: 'optional-reported-price-feed', capabilities: geographyProvider.capabilities?.() ?? {}, productionReady: false, deploymentConfigured: (await readiness()).status === 'ready' });
+      }
+      if (url.pathname === '/api/providers') {
+        if(req.method!=='GET'||url.search)return fail(res,400,'INVALID_PROVIDER_REQUEST','Use GET without parameters for provider capabilities.');
+        return json(res,200,{...liveServices.capabilities(),routing:geographyProvider.capabilities?.(),budget:await publicBudget(),productionReady:false});
+      }
+      if(url.pathname==='/api/ev/vehicles') {
+        if(req.method!=='GET')return fail(res,405,'METHOD_NOT_ALLOWED','Use GET for the vehicle list.');
+        if(url.search)return fail(res,400,'INVALID_PROVIDER_REQUEST','The vehicle list does not accept parameters.');
+        return json(res,200,await vehicleCatalog.query());
+      }
+      if (['/api/hotels/search','/api/hotels/detail','/api/trip-estimates','/api/trip-stops','/api/ev/session-estimates'].includes(url.pathname)) {
+        if(req.method!=='POST')return fail(res,405,'METHOD_NOT_ALLOWED','Use POST for this provider request.');
+        if(url.search)return fail(res,400,'INVALID_PROVIDER_REQUEST','Provider requests do not accept URL parameters.');
+        if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']??''))return fail(res,415,'JSON_REQUIRED','Send this request as application/json.');
+        const input=await body(req);
+        try {
+          const result=url.pathname==='/api/trip-estimates'?await liveServices.estimate(input):url.pathname==='/api/trip-stops'?liveServices.stops(input):url.pathname==='/api/ev/session-estimates'?await liveServices.evEstimate(input):url.pathname==='/api/hotels/detail'?await liveServices.hotelDetail(input):await liveServices.hotelSearch(input);
+          return json(res,200,result);
+        } catch(error) {
+          if(error instanceof RequestError)throw error;
+          return fail(res,400,'INVALID_PROVIDER_REQUEST','Check the dates, party, location and estimate inputs.');
+        }
       }
       if (url.pathname === '/api/plan') {
         if (req.method !== 'POST') return fail(res, 405, 'METHOD_NOT_ALLOWED', 'Use POST to plan a journey.');
@@ -135,7 +165,7 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
         const input = validateRouteRequest(await body(req));
         const result = await geographyProvider.route(input);
         if (result.status === 'busy') res.setHeader('Retry-After', '1');
-        return json(res, 200, result);
+        return json(res, 200, liveServices.register(result));
       }
       if (url.pathname === '/api/charging') {
         if(req.method !== 'GET')return fail(res,405,'METHOD_NOT_ALLOWED','Use GET for charging discovery.');
@@ -145,7 +175,7 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
         if(![lon,lat,radius].every(numeric)||Math.abs(Number(lon))>180||Math.abs(Number(lat))>90||Number(radius)<1||Number(radius)>25)return fail(res,400,'INVALID_QUERY','Use valid coordinates and radiusKm from 1 to 25.');
         const result=await chargingProvider.query({coordinates:[Number(lon),Number(lat)],radiusKm:Number(radius)});
         if(result.status==='busy')res.setHeader('Retry-After','1');
-        return json(res,200,result);
+        return json(res,200,liveServices.registerCharging(result));
       }
       if (url.pathname === '/api/fuel') {
         if (req.method !== 'GET') return fail(res, 405, 'METHOD_NOT_ALLOWED', 'Use GET for reported prices.');

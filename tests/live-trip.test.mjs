@@ -1,0 +1,66 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createLiveTripServices,approvedHotelImageOrigins} from '../server/live-trip.mjs';
+import {createApp} from '../server/app.mjs';
+const routes=[{id:'fast',distanceMeters:100000,durationSeconds:3600,geometry:{type:'LineString',coordinates:[[2,48],[3,47]]}},{id:'cheap',distanceMeters:80000,durationSeconds:4000,geometry:{type:'LineString',coordinates:[[2,48],[2.8,47],[3,47]]}}];
+const profile={kind:'petrol',consumptionPer100:6.5,priceMilliEurosPerUnit:1900};
+const hotelCalls=[],detailCalls=[],tollCalls=[];
+function services(now=()=>Date.now()) {
+  return createLiveTripServices({env:{},now,budget:{reserve:async()=>false,status:async()=>({enabled:false})},hotels:{capabilities:()=>({configured:false}),query:async input=>{hotelCalls.push(input);return {status:'ready',hotels:[{id:'hotel-one',offers:[]}]};},detail:async input=>{detailCalls.push(input);return {status:'ready',hotel:{id:input.hotelId,phone:'+33123456789'}};}},tolls:{capabilities:()=>({configured:false}),query:async input=>{tollCalls.push(input);return {status:'disabled',currency:null,tollCents:null};}}});
+}
+test('cost tickets use server-owned full geometry and do not claim a cheapest total with unknown tolls',async()=>{
+  tollCalls.length=0;const api=services();const original={status:'ready',routes:structuredClone(routes)};const result=api.register(original);original.routes[0].geometry.coordinates[0]=[0,0];
+  const estimate=await api.estimate({quoteToken:result.quoteToken,profile,maxExtraMinutes:30,valueOfTimeCentsPerHour:1000});
+  assert.deepEqual(tollCalls[0].route.coordinates[0],[2,48]);assert.equal(estimate.routes[0].cost.energyEstimateCents,1235);assert.equal(estimate.routes[0].cost.totalEstimateCents,null);assert.equal(estimate.comparison.recommendationBasis,'fastest-incomplete-costs');assert.equal(estimate.comparison.cheapestRouteId,null);
+  await assert.rejects(()=>api.estimate({quoteToken:result.quoteToken,profile:{...profile,consumptionPer100:-1}}));
+  await assert.rejects(()=>api.estimate({quoteToken:result.quoteToken,profile,geometry:routes[0].geometry}));
+});
+test('hotel search and contact details require expiring server-issued anchors and returned hotel identity',async()=>{
+  hotelCalls.length=0;detailCalls.length=0;let time=Date.parse('2026-10-01T12:00:00Z');const api=services(()=>time);const preview=api.register({status:'ready',routes});
+  const stops=api.stops({quoteToken:preview.quoteToken,routeId:'fast',maxDailyDrivingHours:6,departureDate:'2026-10-02'});assert.equal(stops.anchors.length,1);assert.equal(stops.anchors[0].kind,'destination');
+  const search=await api.hotelSearch({anchorToken:stops.anchors[0].anchorToken,checkin:'2026-10-02',checkout:'2026-10-03',adults:2,children:[],rooms:1,guestNationality:'FR'});
+  assert.deepEqual(hotelCalls[0].coordinates,[3,47]);assert.equal(hotelCalls[0].anchorToken,undefined);assert.equal(search.detourStatus,'unverified');
+  await api.hotelDetail({detailToken:search.detailToken,hotelId:'hotel-one'});assert.equal(detailCalls.length,1);
+  await assert.rejects(()=>api.hotelDetail({detailToken:search.detailToken,hotelId:'unseen'}));assert.equal(detailCalls.length,1);
+  await assert.rejects(()=>api.hotelSearch({anchorToken:stops.anchors[0].anchorToken,coordinates:[0,0]}));
+  time+=900001;assert.throws(()=>api.stops({quoteToken:preview.quoteToken,routeId:'fast',maxDailyDrivingHours:6,departureDate:'2026-10-02'}));await assert.rejects(()=>api.hotelDetail({detailToken:search.detailToken,hotelId:'hotel-one'}));
+});
+test('HTTP live endpoints enforce JSON, same origin, expired tickets, and no booking endpoint',async()=>{
+  const api=services();const server=createApp({env:{},liveServices:api,geographyProvider:{geocode:async()=>({status:'disabled'}),route:async()=>({status:'ready',routes})}});
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',()=>resolve(undefined)));const base=`http://127.0.0.1:${server.address().port}`;
+  const post=(endpoint,input,headers={})=>fetch(`${base}${endpoint}`,{method:'POST',headers:{'content-type':'application/json',...headers},body:JSON.stringify(input)});
+  try {
+    const input={origin:{label:'Start',coordinates:[2,48]},destination:{label:'End',coordinates:[3,47]}};
+    const preview=await (await post('/api/route',input)).json();assert.equal(typeof preview.quoteToken,'string');
+    const estimate=await post('/api/trip-estimates',{quoteToken:preview.quoteToken,profile});assert.equal(estimate.status,200);
+    assert.equal((await post('/api/trip-estimates',{quoteToken:preview.quoteToken,profile},{origin:'https://foreign.example'})).status,403);
+    assert.equal((await post('/api/trip-estimates',{quoteToken:'x'.repeat(32),profile})).status,400);
+    assert.equal((await post('/api/hotels/detail',{hotelId:'hotel-one'})).status,400);
+    assert.equal((await post('/api/book',{})).status,404);
+    const capabilities=await (await fetch(`${base}/api/providers`)).json();assert.equal(capabilities.productionReady,false);assert.equal(capabilities.booking,'contact-handoff');assert.ok(!JSON.stringify(capabilities).includes('KEY'));
+  } finally {server.closeAllConnections();await new Promise(resolve=>server.close(()=>resolve(undefined)));}
+});
+test('charging tickets bind discovered station identities and expire before a provider call',async()=>{
+  let time=Date.parse('2026-10-01T12:00:00Z');const calls=[];
+  let catalogReady=true;const api=createLiveTripServices({env:{},now:()=>time,vehicleCatalog:{query:async()=>({status:catalogReady?'ready':'unavailable',vehicles:[{id:'official-car',label:'Fixture car'}]})},evPrices:{capabilities:()=>({configured:false}),query:async input=>{calls.push(input);return {status:'ready'};}}});
+  const discovery=api.registerCharging({status:'ready',stations:[{id:'station-one'}]});
+  const input={stationToken:discovery.stationToken,stationId:'station-one',vehicleId:'official-car',socStart:20,socEnd:80,startTimeMinutes:720};
+  await api.evEstimate(input);assert.equal(calls.length,1);assert.equal(calls[0].stationToken,undefined);
+  await assert.rejects(()=>api.evEstimate({...input,stationId:'unseen'}));
+  await assert.rejects(()=>api.evEstimate({...input,coordinates:[0,0]}));
+  await assert.rejects(()=>api.evEstimate({...input,vehicleId:'guessed-car'}));
+  catalogReady=false;await assert.rejects(()=>api.evEstimate(input));
+  time+=600001;await assert.rejects(()=>api.evEstimate(input));assert.equal(calls.length,1);
+});
+test('hotel photo display needs exact approved origins and cannot trust provider display flags',async()=>{
+  assert.deepEqual(approvedHotelImageOrigins({TRIP_HOTEL_IMAGE_HOSTS:'images.example.com'}),[]);
+  for(const host of ['*.example.com','127.0.0.1','images.local','images.example.com/path','images.example.com:443'])assert.deepEqual(approvedHotelImageOrigins({TRIP_VISUAL_RIGHTS_APPROVED:'true',TRIP_HOTEL_IMAGE_HOSTS:host}),[]);
+  const api=createLiveTripServices({env:{TRIP_VISUAL_RIGHTS_APPROVED:'true',TRIP_HOTEL_IMAGE_HOSTS:'images.example.com'},hotels:{query:async()=>({status:'ready',hotels:[{id:'one',photos:[{url:'https://images.example.com/a.jpg'},{url:'https://other.example.com/a.jpg',displayApproved:true},{url:'https://user:secret@images.example.com/a.jpg'},{url:'http://images.example.com/a.jpg'}]}]}),capabilities:()=>({configured:true})}});
+  const road=api.register({status:'ready',routes});const stop=api.stops({quoteToken:road.quoteToken,routeId:'fast',departureDate:'2026-10-02',maxDailyDrivingHours:6}).anchors[0];
+  const result=await api.hotelSearch({anchorToken:stop.anchorToken});assert.deepEqual(result.hotels[0].photos.map(photo=>photo.displayApproved),[true,false,false,false]);
+});
+test('managed routing readiness stays closed without a usable request budget and catalogs reject query overrides',async()=>{
+  const api=services();const server=createApp({env:{NODE_ENV:'production',TRIP_VISUAL_RIGHTS_APPROVED:'true',TRIP_PRIVACY_APPROVED:'true',TRIP_IGN_USAGE_APPROVED:'true'},liveServices:api,geographyProvider:{capabilities:()=>({routing:'configured',routingProvider:'tomtom',geocoding:'enabled'}),geocode:async()=>({status:'disabled'}),route:async()=>({status:'disabled'})},vehicleCatalog:{query:async()=>({status:'disabled',vehicles:[]})}});
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',()=>resolve(undefined)));const base=`http://127.0.0.1:${server.address().port}`;
+  try{const ready=await fetch(`${base}/api/readiness`);assert.equal(ready.status,503);assert.equal((await ready.json()).gates.routingBudget,false);assert.equal((await fetch(`${base}/api/health`)).status,200);assert.equal((await fetch(`${base}/api/ev/vehicles?source=https://foreign.example`)).status,400);assert.deepEqual((await(await fetch(`${base}/api/ev/vehicles`)).json()).vehicles,[]);}finally{server.closeAllConnections();await new Promise(resolve=>server.close(()=>resolve(undefined)));}
+});
