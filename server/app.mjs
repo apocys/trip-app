@@ -1,0 +1,128 @@
+import http from 'node:http';
+import { readFile, realpath, stat } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { planTrip, RequestError, reservationContact } from '../shared/planner.mjs';
+import { createFuelProvider, FUEL_CITIES, FUEL_TYPES } from './fuel.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const BODY_LIMIT = 16384;
+const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml',
+  '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json' };
+
+function json(res, status, value) {
+  res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+  res.end(JSON.stringify(value));
+}
+
+function fail(res, status, code, message, fields) {
+  json(res, status, { error: { code, message, ...(fields?.length ? { fields } : {}) } });
+}
+
+function body(req) {
+  return new Promise((resolve, reject) => {
+    if (Number(req.headers['content-length']) > BODY_LIMIT) {
+      req.resume(); reject(new RequestError('Request is too large.', [], 'BODY_TOO_LARGE')); return;
+    }
+    let bytes = 0; const chunks = [];
+    req.on('data', chunk => {
+      bytes += chunk.length;
+      if (bytes > BODY_LIMIT) { reject(new RequestError('Request is too large.', [], 'BODY_TOO_LARGE')); chunks.length = 0; }
+      else chunks.push(chunk);
+    });
+    req.on('end', () => {
+      if (bytes > BODY_LIMIT) return;
+      try { resolve(JSON.parse(Buffer.concat(chunks).toString('utf8'))); }
+      catch { reject(new RequestError('Send a valid JSON request.', [], 'INVALID_JSON')); }
+    });
+    req.on('error', () => reject(new RequestError('The request could not be read.', [], 'REQUEST_INTERRUPTED')));
+  });
+}
+
+function securityHeaders(res) {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'");
+}
+
+async function loadPlaces(routeId) {
+  // This confirmed directory stays separate from the fictional pricing model.
+  const directory = JSON.parse(await readFile(path.join(ROOT, 'public', 'data', 'places.json'), 'utf8'));
+  const places = Array.isArray(directory) ? directory : [
+    ...(directory.overnightProperties ?? []).map(place => ({ type: 'accommodation', ...place })),
+    ...(directory.motorwayAreas ?? []),
+  ];
+  return Array.isArray(places) ? places.filter(place => !place.routeIds || place.routeIds.includes(routeId)) : [];
+}
+
+export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider = createFuelProvider(), placesProvider = loadPlaces } = {}) {
+  const server = http.createServer(async (req, res) => {
+    securityHeaders(res);
+    try {
+      if (!req.url || req.url.length > 2048) return fail(res, 414, 'URL_TOO_LONG', 'The request URL is too long.');
+      let rawPath;
+      try { rawPath = decodeURIComponent(req.url.split('?')[0]); }
+      catch { return fail(res, 400, 'INVALID_PATH', 'The request path is invalid.'); }
+      if (rawPath.includes('\\') || rawPath.includes('\0') || rawPath.split('/').some(segment => segment === '..' || segment.startsWith('.'))) {
+        return fail(res, 403, 'PATH_NOT_ALLOWED', 'This path is not available.');
+      }
+      const url = new URL(req.url, 'http://127.0.0.1');
+      if (url.pathname === '/api/health') {
+        if (req.method !== 'GET') return fail(res, 405, 'METHOD_NOT_ALLOWED', 'Use GET for this endpoint.');
+        return json(res, 200, { status: 'ok', schemaVersion: 1, planningMode: 'demo', liveFuel: 'optional-reported-price-feed' });
+      }
+      if (url.pathname === '/api/plan') {
+        if (req.method !== 'POST') return fail(res, 405, 'METHOD_NOT_ALLOWED', 'Use POST to plan a journey.');
+        if (!/^application\/json(?:;|$)/i.test(req.headers['content-type'] ?? '')) return fail(res, 415, 'JSON_REQUIRED', 'Send this request as application/json.');
+        const origin = req.headers.origin;
+        if (origin && origin !== `http://${req.headers.host}` && origin !== `https://${req.headers.host}`) return fail(res, 403, 'ORIGIN_NOT_ALLOWED', 'This origin cannot submit a plan.');
+        const input = await body(req);
+        return json(res, 200, planTrip(input));
+      }
+      if (url.pathname === '/api/fuel') {
+        if (req.method !== 'GET') return fail(res, 405, 'METHOD_NOT_ALLOWED', 'Use GET for reported prices.');
+        const city = url.searchParams.get('city') ?? 'lyon';
+        const fuel = url.searchParams.get('fuel') ?? 'E10';
+        if (!Object.hasOwn(FUEL_CITIES, city) || !Object.hasOwn(FUEL_TYPES, fuel)) return fail(res, 400, 'UNSUPPORTED_FUEL_SEARCH', 'Choose a supported city and fuel grade.', ['city', 'fuel']);
+        if ([...url.searchParams.keys()].some(key => !['city', 'fuel'].includes(key))) return fail(res, 400, 'INVALID_QUERY', 'Only city and fuel parameters are supported.');
+        return json(res, 200, await fuelProvider.query(city, fuel));
+      }
+      if (url.pathname === '/api/places') {
+        if (req.method !== 'GET') return fail(res, 405, 'METHOD_NOT_ALLOWED', 'Use GET for the contact directory.');
+        const routeId = url.searchParams.get('routeId') ?? 'paris-barcelona';
+        if (!['paris-barcelona', 'paris-nice'].includes(routeId)) return fail(res, 400, 'UNSUPPORTED_CORRIDOR', 'Choose a supported example corridor.', ['routeId']);
+        const places = await placesProvider(routeId);
+        return json(res, 200, { status: places.length ? 'ready' : 'no-data', routeId,
+          disclosure: 'Curated contact directory. No quoted stay prices, bookings, ratings, route reachability, or live availability.',
+          places: places.map(place => ({ ...place, nightlyCents: null, availability: 'unknown',
+            contact: reservationContact(place), priceStatus: 'unknown', routeReachability: 'unknown' })) });
+      }
+      if (url.pathname.startsWith('/api/')) return fail(res, 404, 'NOT_FOUND', 'This endpoint is not available.');
+      if (!['GET', 'HEAD'].includes(req.method)) return fail(res, 405, 'METHOD_NOT_ALLOWED', 'Use GET for this page.');
+      const root = await realpath(publicDir);
+      const filename = url.pathname === '/' ? 'index.html' : rawPath.slice(1);
+      const candidate = path.resolve(root, filename);
+      if (candidate !== root && !candidate.startsWith(`${root}${path.sep}`)) return fail(res, 403, 'PATH_NOT_ALLOWED', 'This path is not available.');
+      let resolved;
+      try { resolved = await realpath(candidate); }
+      catch { return fail(res, 404, 'NOT_FOUND', 'This page is not available.'); }
+      if (!resolved.startsWith(`${root}${path.sep}`) || !(await stat(resolved)).isFile()) return fail(res, 403, 'PATH_NOT_ALLOWED', 'This path is not available.');
+      const mime = MIME[path.extname(resolved)];
+      if (!mime) return fail(res, 404, 'NOT_FOUND', 'This file is not available.');
+      const file = await readFile(resolved);
+      res.writeHead(200, { 'Content-Type': mime, 'Cache-Control': 'no-cache', 'Content-Length': file.length });
+      res.end(req.method === 'HEAD' ? undefined : file);
+    } catch (error) {
+      if (res.writableEnded) return;
+      if (error instanceof RequestError) return fail(res, error.code === 'BODY_TOO_LARGE' ? 413 : 400, error.code, error.message, error.fields);
+      // Do not leak filesystem paths, tokens, provider responses, or stack traces.
+      return fail(res, 500, 'REQUEST_FAILED', 'This request could not be completed. Try again.');
+    }
+  });
+  server.requestTimeout = 15000;
+  server.headersTimeout = 10000;
+  return server;
+}

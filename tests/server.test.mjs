@@ -1,0 +1,146 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import http from 'node:http';
+import { mkdtemp, writeFile, mkdir, symlink, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { createApp } from '../server/app.mjs';
+import { createFuelProvider, FUEL_ENDPOINT } from '../server/fuel.mjs';
+
+async function fixture(t, options = {}) {
+  const root = await mkdtemp(path.join(tmpdir(), 'trip-api-'));
+  const publicDir = path.join(root, 'public');
+  await mkdir(publicDir);
+  await writeFile(path.join(publicDir, 'index.html'), '<!doctype html><title>Trip</title>');
+  await writeFile(path.join(root, 'private.txt'), 'private');
+  await symlink(path.join(root, 'private.txt'), path.join(publicDir, 'escape.html'));
+  const app = createApp({ publicDir, fuelProvider: { query: async () => ({ status: 'unavailable', stations: [] }) }, placesProvider: async () => [], ...options });
+  await new Promise(resolve => app.listen(0, '127.0.0.1', resolve));
+  const url = `http://127.0.0.1:${app.address().port}`;
+  t.after(async () => {
+    app.closeAllConnections();
+    await new Promise(resolve => app.close(resolve));
+    await rm(root, { recursive: true, force: true });
+  });
+  return { app, url };
+}
+
+test('HTTP planner serves bounded JSON and a clearly identified demo mode', async t => {
+  const { url } = await fixture(t);
+  const health = await fetch(`${url}/api/health`);
+  assert.equal((await health.json()).planningMode, 'demo');
+  const response = await fetch(`${url}/api/plan`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ departureDate: '2026-10-01' }) });
+  assert.equal(response.status, 200);
+  const result = await response.json();
+  assert.equal(result.plans.length, 3);
+  assert.equal(result.dataMode, 'demo');
+  assert.equal(response.headers.get('cache-control'), 'no-store');
+  assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
+  assert.match(response.headers.get('content-security-policy'), /frame-ancestors 'none'/);
+});
+
+test('body type, malformed JSON, oversized bodies and invalid fields have structured safe errors', async t => {
+  const { url } = await fixture(t);
+  const type = await fetch(`${url}/api/plan`, { method: 'POST', body: '{}' });
+  assert.equal(type.status, 415);
+  const badJson = await fetch(`${url}/api/plan`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{bad' });
+  assert.equal(badJson.status, 400);
+  assert.equal((await badJson.json()).error.code, 'INVALID_JSON');
+  const oversized = await fetch(`${url}/api/plan`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ notes: 'x'.repeat(20000) }) });
+  assert.equal(oversized.status, 413);
+  const badField = await fetch(`${url}/api/plan`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ origin: 42 }) });
+  assert.equal(badField.status, 400);
+  assert.deepEqual((await badField.json()).error.fields, ['origin']);
+  const alien = await fetch(`${url}/api/plan`, { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://elsewhere.example' }, body: '{}' });
+  assert.equal(alien.status, 403);
+});
+
+function rawGet(url, rawPath) {
+  return new Promise((resolve, reject) => {
+    const request = http.request(`${url}/`, { path: rawPath }, response => {
+      const chunks = [];
+      response.on('data', chunk => chunks.push(chunk));
+      response.on('end', () => resolve({ status: response.statusCode, body: Buffer.concat(chunks).toString() }));
+    });
+    request.on('error', reject); request.end();
+  });
+}
+
+test('static serving prevents traversal, dotfiles, escaping symlinks and unknown APIs', async t => {
+  const { url } = await fixture(t);
+  assert.equal((await fetch(url)).status, 200);
+  assert.equal((await rawGet(url, '/%2e%2e/private.txt')).status, 403);
+  assert.equal((await rawGet(url, '/.git/config')).status, 403);
+  assert.equal((await fetch(`${url}/escape.html`)).status, 403);
+  assert.equal((await fetch(`${url}/api/unknown`)).status, 404);
+  assert.equal((await fetch(`${url}/api/plan`)).status, 405);
+});
+
+test('fuel proxy rejects arbitrary URLs and coordinates before provider execution', async t => {
+  let calls = 0;
+  const { url } = await fixture(t, { fuelProvider: { query: async (city, fuel) => { calls += 1; return { status: 'ready', city, fuel, stations: [] }; } } });
+  assert.equal((await fetch(`${url}/api/fuel?city=lyon&fuel=E10`)).status, 200);
+  assert.equal(calls, 1);
+  assert.equal((await fetch(`${url}/api/fuel?city=lyon&url=http://169.254.169.254`)).status, 400);
+  assert.equal((await fetch(`${url}/api/fuel?city=unknown`)).status, 400);
+  assert.equal((await fetch(`${url}/api/fuel?fuel=kerosene`)).status, 400);
+  assert.equal(calls, 1);
+});
+
+test('real directory contacts remain separate from mock prices and unknown availability', async t => {
+  const { url } = await fixture(t, { placesProvider: async () => [
+    { id: 'verified', name: 'Directory venue', nightlyCents: 9999, phone: '+33412345678', phoneSource: { url: 'https://example.com/venue', verifiedAt: '2026-10-01' } },
+    { id: 'unverified', name: 'Other venue', phone: '+33412345679' },
+  ] });
+  const result = await (await fetch(`${url}/api/places`)).json();
+  assert.equal(result.places[0].contact.href, 'tel:+33412345678');
+  assert.equal(result.places[0].nightlyCents, null);
+  assert.equal(result.places[0].availability, 'unknown');
+  assert.equal(result.places[1].contact, null);
+});
+
+test('provider preserves three-decimal fuel prices and station timestamps, with bounded fixed-origin requests', async () => {
+  let calls = 0; let requestedUrl;
+  const now = Date.parse('2026-10-01T08:00:00Z');
+  const provider = createFuelProvider({ now: () => now, fetchImpl: async url => {
+    calls += 1; requestedUrl = new URL(url);
+    return new Response(JSON.stringify({ total_count: 22, results: [
+      { id: 1, adresse: '12 rue Exemple', ville: 'Lyon', cp: '69002', geom: { lat: 45.75, lon: 4.83 }, e10_prix: 2.228, e10_maj: '2026-09-28T08:00:00Z' },
+      { id: 2, adresse: 'Unpriced', e10_prix: null, e10_maj: null },
+      { id: 3, adresse: 'Shortage', e10_prix: 2.3, e10_maj: '2026-10-01T07:00:00Z', e10_rupture_type: 'temporaire' },
+    ] }));
+  } });
+  const result = await provider.query('lyon', 'E10');
+  assert.equal(result.status, 'ready');
+  assert.equal(requestedUrl.origin, new URL(FUEL_ENDPOINT).origin);
+  assert.match(requestedUrl.searchParams.get('where'), /within_distance/);
+  assert.equal(requestedUrl.searchParams.get('limit'), '20');
+  assert.equal(result.stations[0].priceMilliEurosPerLitre, 2228);
+  assert.equal(result.stations[0].freshness, 'older-than-24h');
+  assert.equal(result.stations[0].observedAt, '2026-09-28T08:00:00Z');
+  assert.equal(result.stations[0].name, '12 rue Exemple');
+  assert.equal(result.stations.find(station => station.id === 'fr-fuel-2').pricePerLitre, null);
+  assert.equal(result.stations.find(station => station.id === 'fr-fuel-3').stockStatus, 'reported-shortage');
+  assert.equal(result.truncated, true);
+  assert.equal((await provider.query('lyon', 'E10')).fromCache, true);
+  assert.equal(calls, 1);
+});
+
+test('provider failures and stale cache disclose uncertainty without leaking raw errors', async () => {
+  const throwing = createFuelProvider({ fetchImpl: () => { throw new Error('secret token provider raw error'); } });
+  const failure = await throwing.query('lyon', 'E10');
+  assert.equal(failure.status, 'unavailable');
+  assert.equal(failure.fetchedAt, null);
+  assert.ok(!JSON.stringify(failure).includes('secret'));
+  let clock = Date.parse('2026-10-01T08:00:00Z'); let fail = false;
+  const provider = createFuelProvider({ now: () => clock, cacheMs: 10, fetchImpl: async () => {
+    if (fail) throw new Error('unavailable');
+    return new Response(JSON.stringify({ total_count: 1, results: [{ id: 1, e10_prix: 2.228, e10_maj: '2026-10-01T07:00:00Z' }] }));
+  } });
+  await provider.query('lyon', 'E10');
+  clock += 20; fail = true;
+  const stale = await provider.query('lyon', 'E10');
+  assert.equal(stale.status, 'stale-cache');
+  assert.equal(stale.fetchedAt, '2026-10-01T08:00:00.000Z');
+  assert.match(stale.message, /outdated/);
+});

@@ -1,0 +1,122 @@
+# Miloroute — blindspots and release risk register
+
+**Prepared:** 1 October 2026 · **Status:** proposed risk controls, not a claim that they are all implemented. See [PRODUCT.md](PRODUCT.md) for requirements and [ARCHITECTURE.md](ARCHITECTURE.md) for source links and gates.
+
+The most serious failure would be a persuasive recommendation that relies on a missing price, an unreachable stop, or an unconfirmed essential service. Design the trust model before increasing the number of features.
+
+## 1. Priority definitions
+
+- **P0:** Block the relevant live feature or public launch until controlled; potential stranded traveller, unsafe reliance, unauthorized reservation/payment, or severe privacy exposure.
+- **P1:** Required for the relevant closed pilot; material trust, feasibility, licensing, or unit-economics issue.
+- **P2:** Address as usage expands; meaningful product/operations quality issue.
+
+A fixture demo can proceed with clear labels and bounded scenarios while live-release risks remain open. Priority is tied to the capability being released, not a reason to block all development.
+
+## 2. Prioritized matrix
+
+| Priority | Blindspot | Consequence | Required mitigation / evidence | Stage owner |
+| --- | --- | --- | --- | --- |
+| P0 | Charger observation now is mistaken for availability at arrival | Traveller reaches an occupied or broken site without enough energy | Conservative reserve, timestamped status, refresh near arrival, reachable compatible backup, real trip tests. No stall guarantee without actual reservation. | EV pilot |
+| P0 | Energy consumption ignores weather, load, HVAC, usable battery, or charging curve | Range/charging schedule becomes infeasible | Model assumptions and intervals; vehicle validation; conservative scenarios; manual correction; physical session/route evidence. | EV model |
+| P0 | A stop across the motorway is treated as directly accessible | Illegal turn or large hidden detour | Directed road graph, actual entrance, lawful exit/rejoin, carriageway and vehicle restrictions. Verify named opposite-direction examples. | Routing |
+| P0 | Must-have accessibility, pet acceptance, room capacity, halal requirement, or late check-in is inferred | The traveller cannot use the suggested stop | Field-level confirmed/unknown state; exclude unknown hard requirements from confirmed feasibility; contact checklist; room-specific accessible inventory. | Stop data |
+| P0 | “Allergen-friendly” or dietary marketing becomes a food safety claim | A vulnerable traveller relies on unsupported assurance | Operator confirmation for allergens/cross-contact; source/time; no generic guarantee. Vegan/halal tags remain evidence-specific. | Food data |
+| P0 | No feasible plan is hidden by silently relaxing a constraint | Driving limit, budget, reserve, or arrival deadline is breached | Named binding constraints; explicit traveller-selected relaxations; no false feasible result. | Planner |
+| P0 | Rerouting automatically removes or cancels a booked stay | Financial loss and loss of accommodation | Booking locks, trip revisions, visible conflict, deliberate user/provider cancellation confirmation. | Trip state |
+| P0 | A click or call is treated as a completed booking | Traveller arrives without a reservation | Distinct handoff/call/confirmed states; user confirmation or approved provider receipt; explicit dates/party/reference. | Booking |
+| P0 | Personal trip identifiers or share links reveal exact travel history | Location privacy harm | Authorization tests, opaque scoped tokens, expiry/revoke, separate ownership/share access, minimal retention, redacted logs. | Platform/privacy |
+| P0 | A web/PWA is advertised as dependable continuous navigation | Guidance stops with background/lock/offline use | Web planner positioning; native SDK stage and physical-device lifecycle tests before navigation claims. | Mobile |
+| P1 | Missing toll, parking, hotel tax, or charging fee becomes zero | “Cheapest” result is artificially low | Explicit unknown components/incomplete totals; no cheapest-confirmed ranking for incomplete prices; tariff and invoice reconciliation. | Cost engine |
+| P1 | Cash spent and consumed energy are mixed | Double-counting or apparent savings from an empty tank | Separate views; equal terminal reserve or visible adjustment; disclosed initial-energy valuation. | Cost engine |
+| P1 | Fixed cent precision implies future certainty | Trust loss when traffic/prices change | Integer/decimal tariff arithmetic; estimates and intervals; round at proper boundaries; avoid “guaranteed savings.” | Product/cost |
+| P1 | Hotel nightly teaser price excludes the party/rooms/date | Recommendation understates real lodging cost | Date/occupancy-specific quote, children's ages, room arrangement, mandatory/conditional fees, refresh at handoff. | Lodging |
+| P1 | Telephone fallback uses stale, wrong, or invented numbers | Misdirected calls, wasted time, possible fraud | Official/authorized source, correct business/outlet scope, checked time, correction channel, no unsourced callable demo values. | Contacts |
+| P1 | A phone fallback disguises unavailable inventory | Call-only property wins over actually available stays | Distinct contact-only state, price unknown, shortlist alternatives, confirmation workflow. | Lodging/product |
+| P1 | Hotel charging is assumed to mean available/full overnight charge | Next morning's itinerary fails | Confirm access/hours/price/reservation and vehicle AC limit; model usable energy; morning backup. | Lodging/EV |
+| P1 | Search uses only the fastest road and nearby cheapest station | Misses better whole-trip itineraries | Several corridors, stay-aware regeneration, disclosed heuristic bounds, exhaustive small-case optimizer oracle. | Planner |
+| P1 | Pareto pruning discards state needed later | Apparently optimal plan is infeasible after check-in/energy | Compare future-compatible states; include day/time/energy/break/locks/tariff state; boundary tests. | Planner |
+| P1 | Breaks, meals, charging, and check-in time are all added or all overlapped | Wrong arrival and driving-day balance | Activity overlap rules, parking/walking/setup time, opening windows, separate driving and elapsed time. | Planner |
+| P1 | Toll class ignores height/trailer/payment/vignette/free-flow conditions | Wrong charge or missed payment | Supported vehicle profiles, provider/operator checks, no unsupported-class promises; payment obligation details from authoritative sources. | Tolls |
+| P1 | Fuel feed freshness is mistaken for each station's freshness | Driver detours for an old or out-of-stock price | Separate observation/fetch times; shortages; matching grade; staleness label; route net-benefit calculation. | Fuel |
+| P1 | EV “real time” combines incompatible station IDs and tariff identities | Wrong status, power, or price applied to a charger | Identity reconciliation at station/EVSE/connector level; payment/tariff scope; source contract tests. | EV data |
+| P1 | Charging price ignores time/idle/parking/billing increments or existing subscription | Bad cheapest recommendation and hidden fees | Complete session evaluator, tariff versions, incremental versus new-subscription cost, real invoices. | Tariffs |
+| P1 | Partner APIs assumed available before agreement | Core booking feature cannot ship | Apply for approved access early; contact-first permitted pilot; documented alternate providers; no scraping workaround. | Partnerships |
+| P1 | Data/map licenses are mixed incompatibly | Product must be withdrawn/reworked | Use-rights matrix for display, derived ranking, caching, attribution, offline, export, photos/reviews; contract review before live integration. | Partnerships/platform |
+| P1 | Public OSM tiles used for bulk/offline production maps | Policy breach and unreliable capacity | Contracted provider or own appropriately operated infrastructure; no bulk cache of standard public OSM tiles. | Maps |
+| P1 | Single scalar hotel score hides weak reviews or bias | “Recommended” quality feels arbitrary | Preserve scale/count/recency; aspect evidence; confidence; explain actual fit; no fake review scores. | Ranking |
+| P1 | Affiliate commission affects organic recommendations | Best-fit promise becomes a sales funnel | Commission-independent rank, labelled sponsorship, reproducible explanation and audit. | Business/product |
+| P1 | Planning fan-out multiplies API bills | Revenue cannot cover provider use | Bounded candidates, request budgets, permitted caches, progressive fetch, per-plan cost instrumentation, measured margin. | Platform/business |
+| P1 | Home location and travel plans are sent to unnecessary SDKs | Excessive personal-data exposure | Purpose-specific provider requests, minimal/coarse analytics, no advertising reuse by default, privacy review and retention policy. | Privacy |
+| P1 | Time zone, daylight saving, midnight, and check-in local date are mishandled | Wrong hotel night or missed deadline | UTC event instants + explicit local date/time zone; date-specific occupancy; transition boundary tests. | Planner |
+| P1 | No data/partial data is replaced by silent fixtures | Traveller confuses a polished demo with sourced advice | Global and card-level demo labels; typed provider failures; never change a fixture to live state. | All teams |
+| P1 | Booked cancellation terms or deadline ignored when changing route | Avoidable fee or duplicate reservation | Locked agreed terms, deadline zone, explicit change preview, confirmed cancellation state. | Booking |
+| P2 | Long-trip product measured by daily retention | Useful seasonal product appears unsuccessful or economics are misunderstood | Next-eligible-trip cohort, seasonal acquisition analysis, booking attribution and contribution margin. | Business |
+| P2 | Social reports expected to be reliable at launch | Empty network or malicious/stale incidents | Provider baseline, narrow structured reports, corroboration, expiry, moderation, appeals and abuse limits. | Community |
+| P2 | Route optimization shifts excessive traffic onto unsuitable local roads | Community harm, bad driving experience | Avoidance/restriction support, detour caps, road suitability checks, feedback review; no saving at any cost. | Routing/product |
+| P2 | Scenic/experience options ignore seasonal hours or parking | Expensive detour to a closed venue | Arrival-window hours, permitted seasonal sources, local parking/access cost, alternate choice. | Experience |
+| P2 | Cross-border tariffs, vignettes, low-emission zones, currency, language, roaming ignored | Wrong route/cost/access | Country-specific launch gates and authoritative restrictions; timestamped FX; explicit supported geography. | Expansion |
+| P2 | Campervans/towing/rentals/PHEVs treated as a generic car | Unusable access or energy/cost estimate | Separate profiles and scope; no unsupported vehicle claims; rental restrictions and multi-energy models. | Expansion |
+| P2 | Small mobile text, animation, or chat-like loading blocks accessibility | Excludes users and distracts drivers | Keyboard/screen-reader/focus tests, reduced motion, contrast, status text, native driving-template design. | Design |
+| P2 | Brand mascot/name violates existing rights or feels childish | Rebranding cost or trust issue | Name/domain/trademark/app-store check, original artwork rights, adult-friendly tone, restrained driving use. | Brand |
+| P2 | Discounts, passes, loyalty, or booking attribution are overpromised | Inaccurate cost/savings/revenue | Eligibility-specific offers; record redemption rules; disclose baseline assumptions; reconcile credited conversions. | Business/cost |
+
+## 3. Specific edge cases to keep in the backlog
+
+### A real stay is more complex than a map pin
+
+Multi-room family availability may be different from a single room for the same total party. Children's ages, pet limits, deposits, parking height, and guaranteed accessible rooms matter. An advertised reception window may differ from the room's late-check-in process. Cancellation fees are not necessarily the entire room charge. A reservation lock must store the agreed scope and not overwrite it with a newly fetched public rate.
+
+### An aire is a collection of services
+
+The fuel station can be open while the restaurant is closed. The charger support phone may belong to another operator. A pedestrian bridge between carriageways does not imply the car can cross. An operator menu is not proof every outlet has every item or can prevent cross-contact. A “24h” site label does not prove toilets, café, accessible entrances, and all payment methods operate around the clock.
+
+### Fuel and charging need the correct economic baseline
+
+An existing subscription may make a marginal session cheap, while purchasing the subscription for this journey does not. A fuel refill is cash but not all of it is consumed on the trip. An EV hotel package may include electricity and parking; adding all three prices can double-count. A nominally free charger may require a paid parking ticket, room, app, or time limit. Toll passes and vignettes may cover more than one leg and must not be charged per leg accidentally.
+
+### Planning assumptions must not become safety assurances
+
+Comfort preferences are chosen by the traveller. Miloroute cannot tell whether a driver is alert, guarantee that a car park is safe, or replace road signs and official restrictions. “Need a break now” should favor reachable lawful stops and clearly state information quality. Avoid pressure such as “save €4 by driving another hour” when it conflicts with a chosen break limit.
+
+### “Optimized” has a computational scope
+
+An inexpensive first search can compare finite candidate itineraries. It cannot establish the cheapest possible trip across every road/property/tariff without a defined exhaustive search. Tell the traveller the supported alternatives and uncertainty. Keep a testable deterministic cost/constraint engine; a generative model may explain or interpret preferences later but must not invent contacts, tariffs, inventory, or route feasibility.
+
+## 4. Go/no-go checks by capability
+
+### Sample planner
+
+Go when the sample-only boundaries are obvious, the supported inputs produce internally consistent results, unknown costs stay unknown, the interface works on phone/desktop, and no fake callable contacts/bookings are exposed. Document unsupported paths.
+
+### Source-backed trip planning
+
+Go only for tested geography/vehicle types, with approved provider rights, real route feasibility, complete or explicitly incomplete prices, source health/freshness, input limits, and an operational correction path. Do not expand simply because a provider returns records outside the tested market.
+
+### Booking/contact recommendations
+
+Go when dates/party scope, total-price handling, official contacts, essential unknowns, booking states, check-in, locks, refresh, and cancellation consequences are verified. Contact-only cards must remain distinct from priced available offers.
+
+### EV recommendations
+
+Go for the stated supported vehicle/operator/payment coverage after real energy/session validation, stable identifiers, conservative reserve, useful fallback, and outage/stale simulations. Do not promise arrival availability from a now observation.
+
+### Active navigation
+
+Go after SDK rights, supported-device/OS field tests, background/lock-screen/offline/audio/permission behavior, route restrictions, safe rerouting, and relevant app-store/car-screen approvals. A web planner with a map is not the required evidence.
+
+## 5. Questions for provider trials, not blockers for the first build
+
+1. Which accommodation providers will approve a new planner, with what geographic coverage and non-map/contact/photo display rights?
+2. Can the selected route/toll source correctly model French car classes, trailers, free-flow tolls, pass reuse, and imported itinerary routes?
+3. Can EV availability and personal tariffs be joined reliably at the same physical connector, and what percentage of pilot stops have current data?
+4. Which licensed source supports motorway direction, food/outlet hours, phones, and reviews without incompatible map restrictions?
+5. What is the total API/SDK cost of a completed plan and a full driving journey at pilot and target scale?
+6. Which native SDK supports the desired custom identity and car-screen workflows without excessive integration burden?
+7. Who corrects a wrong phone, late-check-in rule, or charger price before another traveller relies on it?
+8. What evidence threshold turns “call to verify” into a confirmed traveller-specific stop, and how long does that confirmation remain useful?
+
+## 6. Regulatory/source notes
+
+Integration decisions should check current official guidance. The architecture's source matrix links the relevant primary documentation. For EV pricing/data rules, the [European Commission's AFIR overview](https://transport.ec.europa.eu/transport-themes/clean-transport/alternative-fuels-sustainable-mobility-europe/alternative-fuels-infrastructure_en) and [operating-infrastructure questions and answers](https://transport.ec.europa.eu/transport-themes/clean-transport/alternative-fuels-sustainable-mobility-europe/alternative-fuels-infrastructure/questions-and-answers-regulation-deployment-alternative-fuels-infrastructure-eu-20231804_en) are starting points. Rules do not guarantee a complete, accurate, usable feed for this app. Assess the actual jurisdiction, implementation date, access agreement, and operator data before claiming coverage. Checked 1 October 2026.
+
+Country-specific legal restrictions, mobile privacy, consumer booking/payment terms, community-reporting features, and accessibility need a product-specific review before their live release. The initial implementation does not make those operational claims.

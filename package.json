@@ -1,0 +1,16 @@
+{
+  "name": "miloroute",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A calmer road trip, at your pace and within your budget.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node server/index.mjs",
+    "start": "node server/index.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "lint": "node scripts/check.mjs",
+    "typecheck": "node scripts/typecheck.mjs",
+    "build": "node scripts/build.mjs"
+  }
+}

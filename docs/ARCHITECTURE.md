@@ -1,0 +1,282 @@
+# Miloroute — architecture and build plan
+
+**Prepared:** 1 October 2026 · **Status:** staged design. This document distinguishes the initial sample-data implementation from production integrations. The repository README records the exact implemented and verified capability after the first build.
+
+## 1. Start with a useful planner
+
+Build a responsive web application that works on desktop and mobile. The first slice uses Node's built-in server/test facilities and browser JavaScript without new runtime dependencies. It proves trip comparison, overnight alternatives, service-area selection, transparent money, and the Miloroute/Milo identity. Demo inputs and outputs must be visibly labelled as sample data.
+
+An installable web shell is useful for planning and saved itinerary access. It is not evidence of background navigation, offline road routing, or car-screen integration. Those require a later native application, licensed SDK, and physical-device verification.
+
+Do not use an unlicensed public routing endpoint or scrape booking/service-area sites just to make a demo appear live. The dependency-free slice is deliberately independent of provider credentials; production provider trials are separate milestones.
+
+## 2. System shape
+
+```mermaid
+flowchart LR
+  Web[Responsive web planner / PWA] --> API[Versioned planning API]
+  Mobile[Future iOS / Android client] --> API
+  API --> Planner[Constraint and itinerary engine]
+  API --> Trips[Trip revisions and booking locks]
+  Planner --> Catalog[Normalized stop and offer catalog]
+  Catalog --> Adapters[Provider adapters and freshness rules]
+  Adapters --> Routes[Routing / traffic / toll provider]
+  Adapters --> Fuel[Official fuel feed]
+  Adapters --> EV[EV locations / availability / tariffs]
+  Adapters --> Stay[Accommodation partner / verified contacts]
+  Adapters --> Aires[Permitted aires / food / amenity sources]
+  Adapters --> Jobs[Refresh jobs, budgets, and source health]
+  Trips --> Store[Later durable database]
+  Planner --> Audit[Provenance and explanation records]
+  Mobile --> Nav[Future native navigation SDK]
+```
+
+S0 can keep fixture catalog and pure planner functions in modules without pretending these boxes are deployed services. For S1, use a modular server application before considering separate services. Provider I/O, itinerary computation, trip storage, and browser rendering need clear boundaries, but do not create a distributed system for the pilot.
+
+## 3. Client responsibilities
+
+### Web
+
+- Form validation, progressive preferences, ranked cards, stop details, itinerary timeline, accessible search states, and responsive map/list layout.
+- Local draft preferences with a versioned schema and “clear saved data.” Do not store API credentials or full location history in browser storage.
+- Request identifiers and cancellation; ignore an older response after preferences change.
+- Real refresh/provenance states; no fake percentages or time delays.
+- Cache only the shell and explicitly permitted saved itinerary fields. Dynamic provider prices, booking pages, and sensitive API responses must not be cached blindly by a service worker.
+- Manual origin/destination input even when device location is unavailable.
+
+Geolocation requires a secure context and user permission in supported browsers. Service-worker background features are browser-controlled and unsuitable as a promise of continuous driving guidance. [MDN geolocation documentation](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API), [PWA background operation](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Offline_and_background_operation). Checked 1 October 2026.
+
+### Native, later
+
+Evaluate Swift/Kotlin against a cross-platform shell using the chosen provider's maintained mobile integration. Reuse domain/API contracts; do not force a browser map into a WebView and claim equivalent guidance. Evaluate SDK functionality, bridge maintenance, offline rights, battery use, accessibility, voice, route import compatibility, and lifecycle behavior before choosing a framework.
+
+Native responsibilities include location permissions, background/lifecycle handling, map matching, route following, voice, audio focus, rerouting, offline maps/routes where licensed, and safe handoff between itinerary stops. Persist planned stops separately from the active SDK route.
+
+[Mapbox's mobile SDK documentation](https://docs.mapbox.com/android/navigation/guides/) is one candidate for supported navigation functionality. Its [pricing guide](https://docs.mapbox.com/android/navigation/guides/pricing/) distinguishes navigation usage from map/search billing. Compare whole-trip request costs, not only free-tier headline prices. No provider has been selected or licensed for Miloroute. Checked 1 October 2026.
+
+CarPlay requires a supported category and entitlement process; Android for Cars uses supported categories, templates, and publishing requirements. Treat them as separate delivery gates rather than consequences of having a PWA. [Apple CarPlay](https://developer.apple.com/carplay/), [Android navigation apps](https://developer.android.com/training/cars/apps/navigation), [Android Car App Library](https://developer.android.com/training/cars/apps/library). Checked 1 October 2026.
+
+## 4. Domain model
+
+Use discriminated/explicit status fields rather than truthy/falsy defaults. A proposed production model:
+
+| Entity | Essential fields |
+| --- | --- |
+| TripRequest | Origin/destination coordinates and resolved labels; departure instant and time zone; party/rooms; vehicle profile; budgets; driving and break limits; must-haves; soft preferences; arrival deadline. |
+| VehicleProfile | Propulsion; fuel grade or compatible connectors; usable capacity; initial energy; consumption model/version; charge curve; reserve; toll class/dimensions when supported. |
+| RouteLeg | Routed geometry/id; start/end/access nodes; distance; departure/arrival; duration interval; energy interval; restrictions; toll charge ids; provider/version. |
+| Stop | Stable internal id plus source ids; type; actual entrance/parking coordinates; carriageway/access graph; individual amenities; operating windows; contacts; provenance. |
+| LodgingOffer | Property/room ids; real night(s); party and children's ages; inventory scope; check-in/out; cancellation/payment terms; complete price components; offer expiry; booking handoff. |
+| EnergyOffer | Fuel grade or connector; tariff/payment identity; compatible vehicle; unit fees; billing increments; availability observation; usable hours; quantity/power limits. |
+| RatingEvidence | Source/scale/value; review count; observation date; permitted review-derived aspects; attribution; confidence. |
+| ContactEvidence | Number/display format; official source/source id; checked time; business/outlet purpose; verification status. |
+| BookingLock | Stop/date/party; confirmation method; agreed price if entered; check-in window; reference optional; cancellation deadline; traveller confirmation time; status. |
+| Itinerary | Legs/stops; daily partitions; cost components; cash and consumption views; terminal energy; time/cost intervals; unknown fields; recommendation reasons; source coverage. |
+| TripRevision | Request hash/version; selected itinerary; locked stops; generation time; assumptions; provider versions; change log. |
+| ProviderResult | Data or typed failure; observed/fetched/expiry time; source scope; permission/attribution metadata; confidence; warnings. |
+
+Field-level evidence is necessary. A property may have a trustworthy address, an old phone, unknown room availability, and an estimated parking charge at the same time.
+
+Money values use currency + integer payable minor units. Store high-precision unit prices as scaled integers or decimal strings with documented scale. Billing increments and charge rounding belong to tariffs. Distances, times, and energy have named units; do not mix percentage state of charge with kWh. Dates use explicit local-zone semantics for stays and UTC instants for events. Never use midnight UTC as an implicit local hotel night.
+
+## 5. Initial API contract
+
+Names are proposed contracts, not a claim that every endpoint exists in S0:
+
+| Endpoint | Purpose | Important behavior |
+| --- | --- | --- |
+| `POST /api/plans` | Validate a trip request and generate a plan result | Versioned schema; bounded requests; typed no-feasible/partial/provider-unavailable responses. |
+| `GET /api/plans/:id` | Retrieve completed/partial computation | Guest ownership token or authenticated authorization; no enumerable public private trips. |
+| `GET /api/stops/:id` | Read permitted source-backed stop details | Never accepts arbitrary fetch URLs; field provenance and unknown states. |
+| `POST /api/plans/:id/refresh` | Refresh volatile offers and recompute | New revision; preserve locks and highlight changes. |
+| `POST /api/trips/:id/locks` | Record traveller-confirmed commitment | Explicit traveller action; no automatic booking/cancellation side effect. |
+| `GET /api/source-health` | Return public capability/coverage health | No credentials or raw provider debug data. |
+
+The first slice may use a single synchronous planning endpoint or direct shared functions, depending on the repository implementation. Keep pure domain calculations separate so tests can exercise them without a browser/server. Do not build a job queue until provider latency or optimizer runtime requires it.
+
+For a later asynchronous planner, return request status and partial capability results, allow cancellation, cap compute time, and provide the best valid results found with a disclosed search limitation. A progress stage is an actual job phase, never an invented completion percentage.
+
+## 6. Provider selection and integration
+
+### 6.1 Trial matrix
+
+| Capability | Candidate and verified fact | Trial and production gate |
+| --- | --- | --- |
+| Route geometry/time/traffic/tolls | HERE toll API is one candidate. Its documentation identifies fare factors and best-effort costs; toll details add transactions. [Official guide](https://docs.here.com/routing/docs/routing-v8-tolls-for-route). | Compare named French routes and vehicle classes against operator tariffs. Measure alternative diversity, traffic accuracy, route import, restrictions, billing, caching, mixed-map use, and SDK compatibility. |
+| Fuel | France's official open-data feed is free/open under its stated Open Licence; feed refresh is distinct from station observation time. [Official page](https://www.prix-carburants.gouv.fr/rubrique/opendata/). | Parse documented payloads, validate coordinate units/grades, ingest shortages, deduplicate, preserve timestamps, and test actual corridor completeness. |
+| EV locations | National IRVE resources contain static/dynamic data. [National access point](https://transport.data.gouv.fr/datasets/beta-bases-nationales-des-points-de-recharge-pour-vehicules-electriques-en-france-irve). | Audit operator coverage, station/stall ids, licenses, validity and age. Static charger existence cannot be reused as a live status. |
+| EV availability | TomTom updates observations typically within minutes. [Availability documentation](https://docs.tomtom.com/ev-charging-stations-availability-api/documentation/ev-charging-stations-availability-api/ev-charging-stations-availability). | Verify covered operators/identifiers; do not infer future availability or tariffs. Set stale rules and reachable backups. |
+| EV tariffs | Operators/eMSPs or authorized tariff aggregator; OCPI is a candidate interchange format. [OCPI specification repository](https://github.com/ocpi/ocpi), [tariff module](https://github.com/ocpi/ocpi/blob/2.3.0/release/core/mod_tariffs.asciidoc). | Negotiate actual data access and pin each negotiated version. A published protocol is not free access to operator data; versions and supported modules differ. Reconcile session invoices. |
+| Lodging | Booking.com requires managed affiliate access; redirect is documented and embedded orders require approval. [Prerequisites](https://developers.booking.com/demand/docs/getting-started/prerequisites), [integration tutorial](https://developers.booking.com/demand/docs/accommodations/accommodation-tutorial). | Secure partner permission/credentials before coding against production; sandbox approval path; dates/occupancy quotes; terms and cancellation. Contact-first stays remain unconfirmed inventory. |
+| Lodging full price | Booking.com models price and additional charges; conditional/incalculable charges require honest handling. [Pricing guide](https://developers.booking.com/demand/docs/accommodations/prices-accommodations). | Display complete eligible price, fees and unknowns; verify price at handoff. Do not treat a room teaser price as the party's payable total. |
+| Phones, ratings, place details | Google Place Details is an example with phone fields, subject to its display/caching/attribution policies. [Fields](https://developers.google.com/maps/documentation/places/web-service/place-details), [policies](https://developers.google.com/maps/documentation/places/web-service/policies). | Select a source compatible with the app's maps and persistence needs. A available field is not a verified reachable phone. Keep supplier rating scales/attribution. |
+| Aires and food | Authorized operator feed, licensed POI source, or a maintained permitted pilot directory. [ASFA directory](https://www.autoroutes.fr/fr/aires-de-service.htm) provides an example of consumer information. | Obtain redistribution rights; map direction/access; verify outlet-level hours, dietary evidence, contacts, and update ownership. Do not assume the directory is an API. |
+| Basemap and offline | Paid/contracted tile provider or appropriately operated own infrastructure. OSM's public tile policy forbids bulk/offline download of its standard tiles. [Tile policy](https://operations.osmfoundation.org/policies/tiles/). | License/attribution/caching and offline rights separately from the open road dataset; capacity/load test. Do not put public OSM tiles into a bulk service-worker cache. |
+
+All references in this matrix were checked on **1 October 2026**. The matrix lists candidates; no credential, contract, completeness percentage, rate, or production coverage is represented as established. Recheck terms and API versions during integration and record the decision in an architecture decision record.
+
+### 6.2 Adapter boundary
+
+Each adapter accepts validated domain inputs and returns normalized typed results. It owns provider field mapping, units, identities, deduplication, observation times, attribution, and typed failure translation. The planner does not inspect arbitrary raw supplier JSON. Do not normalize away meaningful uncertainty.
+
+Keep server-side secret keys out of the browser and git. Public map tokens need provider-supported restrictions and minimal scopes. Use outbound provider allowlists, timeouts, response size limits, schema validation, and request budgets. Never accept an arbitrary URL from a place record as a server fetch target.
+
+Before adding a provider, record permitted uses: map display, non-map display, ratings/photos, contact retention, caching TTL, offline, sharing/export, derived rankings, AI summarization, user deletion requirements, region terms, and attribution. Provider-specific restrictions can make a seemingly convenient hybrid stack unsuitable.
+
+## 7. Itinerary engine
+
+### 7.1 State
+
+A search label contains:
+
+```text
+(node/access point, current instant, local trip day,
+ energy remaining, driving since last qualifying break,
+ daily driving, elapsed day length, accumulated cost,
+ fulfilled/unknown requirements, selected stops, booking locks,
+ tariff/session state, confidence/scenario bounds)
+```
+
+The graph includes legal directed road legs and candidate activities: drive, wait, refuel, charge, break, meal, stay, or combined compatible activities. Include the destination reserve and arrival window in the terminal state.
+
+A lodging action is feasible only for the correct local night, room/party capacity, check-in arrival window, check-out/departure assumptions, and required amenity evidence. Overnight time must advance to the actual next departure and reset only the daily/continuous counters defined by the user's rest model. A ten-minute meal is not automatically a qualifying reset for any arbitrary break constraint.
+
+### 7.2 Candidate generation
+
+1. Resolve origin/destination and produce several distinct corridor routes under broad toll preferences.
+2. Find break/overnight windows using routed travel time, not kilometres alone.
+3. Discover candidate stops near reachable access nodes; prioritize legal direction, useful combined services, and data confidence.
+4. Request route legs and volatile availability only for bounded promising candidates to control latency and bills.
+5. Revisit corridor choices when a valuable stay/energy stop changes the whole-trip tradeoff.
+
+A route-first shortlist is acceptable in S0/S1 if described as a heuristic. It is not proof of a global optimum: the best itinerary may use an initially excluded road. For a supported production corridor, widen alternatives or explicitly report search bounds when a feasible candidate cannot be found.
+
+### 7.3 Search and ranking
+
+Use label-setting dynamic programming with conservative bucketing of time/energy or a bounded beam over a candidate graph. Enforce hard constraints during expansion. Prune dominated labels only when their future-relevant state is compatible: node, day/window, energy, break counters, locks, tariff/session effects, and evidence obligations. A cheaper label with less energy or a later closed check-in cannot automatically dominate another.
+
+Maintain a Pareto set on complete-trip money, elapsed time, day balance, preference fit, and reliability. Do not collapse the frontier to one hidden weight. Then select distinct views for cheapest, recommended, and experience. The chosen recommendation must generate structured reasons from actual differences, not generic AI text.
+
+Charge/refill quantity is a decision variable. Use selected charge targets/energy buckets initially; constrain by capacity, consumption interval, connector, charge curve, power availability, fee structure, and reserve. Step rounding on a tariff is distinct from energy discretization. Validate approximations against exhaustive small graphs before expanding support.
+
+### 7.4 Robustness
+
+Evaluate a disclosed base scenario and conservative stress scenarios for consumption, time, queues, and unconfirmed charges. Label uncertain amenity inventory separately rather than assigning it a fake probability. Keep reachable fallback energy nodes under the conservative reserve model.
+
+The first implementation can rank a finite fixture set with explicit constraints and interval arithmetic. Later production code may approximate a larger graph; its result must say “best found among supported alternatives,” unless there is an actual optimization guarantee.
+
+## 8. Cost and time accounting
+
+Cash cost:
+
+```text
+cash = energy purchases + tolls + stays + selected meals
+     + parking + mandatory known fees + selected optional costs
+```
+
+Consumption view:
+
+```text
+consumption cost = value of energy consumed over the trip
+                 + non-energy trip costs
+```
+
+Do not add both full energy purchases and consumed-energy value to one total. For cash comparisons, enforce equivalent terminal reserve or show a terminal-inventory adjustment separately. Keep initial inventory valuation and any existing subscription assumptions visible.
+
+Unknown mandatory charges produce `incomplete: true` and a list of unknown components. A lower bound is not a complete total. Intervals preserve low/base/high assumptions, with supplier-confirmed charges exact at their observed time. Normalize currency only with a source/date and preserve the original payable amount.
+
+Time accounting includes driving, routed detours, queues, parking/walking, check-in, breaks, charge/refill, wait for opening, and overnight duration. Combine only overlapping tasks supported by the site's layout/process. Display driving time, elapsed travel duration, and daily schedules separately. Crossing time zones or daylight-saving transitions requires instant arithmetic with local display.
+
+## 9. Freshness, failure, and offline
+
+Set provider-specific policies based on actual data/contract behavior; do not invent one universal “real time” TTL.
+
+| Data | Refresh behavior |
+| --- | --- |
+| Route/traffic | At planning and meaningful route/departure changes; reevaluate during native driving subject to budget/lifecycle. |
+| Fuel | Scheduled feed ingestion with original station timestamps; preserve feed failure state and outage time. |
+| EV availability | At plan selection and near arrival when supported; otherwise display observation age and unknown status. |
+| EV tariff | Versioned schedule/fees/payment identity; refresh before charging recommendation/handoff. |
+| Stay offer | Request for real night/party; respect offer expiry; refresh before handoff and after material itinerary changes. |
+| Contacts/amenities | Source-specific scheduled checks; urgent correction path; label stale/missing essential fields. |
+| Rating | Source update rules and attribution; do not pretend review-derived qualities are live observations. |
+
+Timeouts should yield partial results when useful. Each plan response reports capability coverage, failed providers, remaining unknowns, and whether ranking is complete. Circuit breakers/backoff prevent repeated failures from causing costly cascades; respect supplier rate limits. Do not silently replace live data with fixture records.
+
+Offline saved itineraries include timestamps, commitments, permitted contact data, and explicit unavailable live functions. Future native offline maps/roads depend on SDK/data rights. No connection must not convert unknown charger status to available.
+
+## 10. Bookings and change control
+
+Implement a state machine:
+
+```text
+discovered -> priced or contact-only -> selected -> handoff/call started
+           -> user/provider confirmed -> locked -> completed
+                                          -> cancellation requested
+                                          -> cancelled only after confirmation
+```
+
+Do not infer a completed booking from redirect telemetry. Refresh uses a new trip revision and preserves locks. Highlight changes in room price, tolls, arrival, and next-day reserve. Cancellation must display terms, deadline/time zone, and confirmation method. Provider-native cancellation is later scope only with approved integration and explicit user action.
+
+## 11. Security and privacy before public use
+
+- Validate request sizes, numbers, enums, coordinate ranges, dates, currency, room/party limits, and planning complexity. Prevent prototype pollution/injection where user/provider strings enter UI; use safe text rendering.
+- Limit server static files to the public directory; reject traversal and symlink escapes. Do not expose `.git`, docs with secrets, credentials, or source dumps through arbitrary paths.
+- Authenticate and authorize saved trip/lock operations; use opaque identifiers and guest capability tokens when accounts are absent. Separate share links from ownership credentials.
+- Use TLS, security headers appropriate to the eventual map/provider stack, secure cookies if introduced, and server log redaction.
+- Collect only data needed for requested use. Store live location only for the active navigation purpose; use coarse aggregate analytics where possible.
+- Explicitly separate device permissions, trip sharing, analytics, and advertising choices. Avoid advertising location resale as the business model.
+- Define retention/deletion/export and third-party processor records before accounts and location sharing. Assess whether a DPIA is required for the actual tracking design; a product privacy review decides this, not the demo.
+
+[CNIL mobile geolocation guidance](https://www.cnil.fr/fr/geolocalisation-applications-mobiles-quelles-regles) explains why an OS location permission alone is not blanket authorization for unrelated uses. Checked 1 October 2026.
+
+## 12. Verification plan
+
+### S0
+
+Use built-in Node tests for the meaningful pure calculation/constraint boundaries. Verify server request validation and public-file restrictions. Perform browser checks at desktop and phone widths for the actual planning flow, option switching, empty states, cancelled/superseded search, data labels, keyboard access, reduced motion, and long labels.
+
+Required invariants include:
+
+1. Unknown money is never equal to free money; complete cheapest ranking excludes incomplete totals.
+2. Total known components reconcile to the displayed known subtotal in the correct currency.
+3. Selected stays obey day limits or show explicit infeasibility; edits do not leave stale totals.
+4. A must-have with unknown evidence is not classified as satisfied.
+5. Fixture data never acquires a live/verified-provider label.
+6. A fake phone cannot become a call action; a sourced phone remains tied to the correct business.
+7. A high-scoring inaccessible/opposite-carriageway stop cannot win a feasible ranking.
+
+If a feature is not in S0, test it at its milestone rather than writing tests that merely assert nonexistent UI copy.
+
+### Live-provider stages
+
+Use adapter contract tests with scrubbed permitted fixtures, unit tests for units/timestamps/field status, source-outage simulation, and end-to-end tests of quote refresh and locks. Check actual trips on named corridors against operator/pump/session/hotel evidence. Live API success does not prove route correctness or full coverage.
+
+For the optimizer, use exhaustive small-graph oracles, property/invariant tests, boundary cases near closing/check-in times, tank capacity/reserve, multi-room occupancy, overnight charging failures, daylight saving/time zones, and non-additive tariffs. Benchmark plan latency and provider cost at realistic candidate counts.
+
+### Native stage
+
+Test physical iOS and Android devices with permission denial/revocation, background/locked-screen use, calls/audio interruption, tunnels/poor GPS, data loss/recovery, battery constraints, route changes, and active booking locks. Verify voice/lane map guidance against the actual route. Run car-screen simulator tests plus supported real-car hardware; approvals and simulator success alone do not prove an in-car end state.
+
+No production claim can be made solely from a static screenshot, a web manifest, or unit tests of sample arithmetic.
+
+## 13. Milestones and gates
+
+| Milestone | Deliverable | Exit evidence |
+| --- | --- | --- |
+| M0: foundation | Docs, provisional identity, responsive sample planner, pure ranking/cost logic, accessible truthful search states. | Automated boundary tests + browser walk-through; README states sample-data limitations and exact supported inputs. |
+| M1: provider trials | Candidate API contracts, license/attribution matrix, request-cost model, route/fuel/toll/contact samples. | Verified named corridors; approved access; secrets excluded; unsupported fields explicit. |
+| M2: closed planner pilot | Source-backed routes and aires; stay alternatives with partner offers or verified contact workflow; booking locks. | Real traveller journeys, quote refresh, negative/unknown tests, correction support, privacy review. |
+| M3: EV pilot | Supported vehicle/operator/tariff set, charge targets, freshness and reserve-compatible alternatives. | Invoice reconciliation and real charging trips under base/stress assumptions; no unsupported model claims. |
+| M4: native beta | Selected SDK integration, reliable background guidance, voice, offline rights, safe rerouting. | Physical-device trips; permission/lifecycle/offline regression; platform gates. |
+| M5: car screens / public launch | CarPlay/Android Auto where approved, coverage page, business disclosures, incident/support process. | Entitlements/review, driver UX verification, measured launch gates, sustainable per-trip costs. |
+
+Durations require staffing, partner access, and provider trials; this document does not invent a delivery date. Track functional progress against gates and unresolved evidence rather than percentage-complete claims.
+
+## 14. Operations and decision records
+
+Before a live pilot, assign ownership for provider credentials/licensing, wrong phone/amenity corrections, booking handoff support, energy-model calibration, source outages, and content moderation. Publish capability coverage and support contact.
+
+Measure plan completion, partial results, source age, unknown essential fields, recommendation reasons, quote discrepancies, failed confirmations, CPU/provider requests, and cost per plan. Logs should identify calculation/source versions without storing exact raw travel history by default.
+
+Record provider and native strategy decisions in short ADRs with constraints, rejected options, tested evidence, and untested gaps. Pin versions/contracts only after evaluating current official documentation. Future commits should follow the repository's Lore commit protocol.
