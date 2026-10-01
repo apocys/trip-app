@@ -467,3 +467,7 @@ A deliberate source-bound comparison inserts one of up to three confirmed named 
 ## Selected full-itinerary comparison
 
 `POST /api/itinerary-comparison` combines one to three source-bound journey requests with independent timing and opaque hotel quote selectors. The body cap is 64 KiB, JSON/same-origin/rate controls apply, and response expiry is the minimum surviving source deadline. No private geometry/tickets or client-entered hotel rate is exposed as authoritative. Read the [full contract](../docs/ITINERARY-COMPARISON.md). Existing individual API body limits remain 16 KiB; whole-trip payable money and booking remain unknown.
+
+### Optional selected EV sessions
+
+Energy, joint journey and retained itinerary requests accept the exact `evSessions` sidecar documented in [EV energy](../docs/EV-ENERGY.md). Private licensed tickets bind station/model/tariff/connector/power/SOC and whole modeled quantity/duration; declared capacity remains an assumption. Client source offers have null cost and empty obligations; server derives subtotal and always adds unknown charging-fees/arrival-tariff obligations. Session expiry bounds response reuse, and no assessment makes a provider request automatically. Manual v1 and reported fuel selection remain compatible.

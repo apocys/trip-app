@@ -1,0 +1,116 @@
+{
+  "date": "2026-10-02",
+  "nodeTests": 534,
+  "retainedBrowserSuites": 17,
+  "retainedBrowserGroups": 238,
+  "newBrowserGroups": 14,
+  "totalBrowserGroups": 252,
+  "totalBrowserSuites": 18,
+  "retainedSuites": [
+    {
+      "file": "browser-check.mjs",
+      "status": "pass",
+      "groups": 13
+    },
+    {
+      "file": "discovery-browser-check.mjs",
+      "status": "pass",
+      "groups": 12
+    },
+    {
+      "file": "charging-stop-browser-check.mjs",
+      "status": "pass",
+      "groups": 11
+    },
+    {
+      "file": "discovery-cluster-browser-check.mjs",
+      "status": "pass",
+      "groups": 17
+    },
+    {
+      "file": "driving-browser-check.mjs",
+      "status": "pass",
+      "groups": 11
+    },
+    {
+      "file": "energy-plan-browser-test.mjs",
+      "status": "pass",
+      "groups": 23
+    },
+    {
+      "file": "driving-stretches-browser-check.mjs",
+      "status": "pass",
+      "groups": 16
+    },
+    {
+      "file": "fuel-detour-browser-check.mjs",
+      "status": "pass",
+      "groups": 13
+    },
+    {
+      "file": "fuel-browser-check.mjs",
+      "status": "pass",
+      "groups": 11
+    },
+    {
+      "file": "fuel-energy-browser-test.mjs",
+      "status": "pass",
+      "groups": 12
+    },
+    {
+      "file": "itinerary-comparison-browser-test.mjs",
+      "status": "pass",
+      "groups": 15
+    },
+    {
+      "file": "mobile-browser-check.mjs",
+      "status": "pass",
+      "groups": 12
+    },
+    {
+      "file": "precise-browser-check.mjs",
+      "status": "pass",
+      "groups": 13
+    },
+    {
+      "file": "live-browser-check.mjs",
+      "status": "pass",
+      "groups": 11
+    },
+    {
+      "file": "trip-schedule-browser-check.mjs",
+      "status": "pass",
+      "groups": 18
+    },
+    {
+      "file": "stops-browser-check.mjs",
+      "status": "pass",
+      "groups": 15
+    },
+    {
+      "file": "stay-comparison-browser-test.mjs",
+      "status": "pass",
+      "groups": 15
+    }
+  ],
+  "finalAffectedReruns": [
+    "discovery-cluster-browser-check.mjs",
+    "energy-plan-browser-test.mjs",
+    "driving-stretches-browser-check.mjs",
+    "fuel-energy-browser-test.mjs",
+    "precise-browser-check.mjs",
+    "trip-schedule-browser-check.mjs",
+    "itinerary-comparison-browser-test.mjs",
+    "live-browser-check.mjs"
+  ],
+  "typecheck": "pass",
+  "sourceHygieneFiles": 153,
+  "build": "pass",
+  "diffCheck": "pass",
+  "shellCache": "miloroute-shell-v49",
+  "containerChecks": 45,
+  "containerSourceTests": 27,
+  "dependenciesAdded": 0,
+  "productionDeployed": false,
+  "fullProductionGoal": "active"
+}

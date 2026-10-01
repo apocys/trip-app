@@ -5,7 +5,7 @@ const safeUrl=value=>{try{const url=new URL(value);return url.protocol==='https:
 const numeric=(value,maximum)=>typeof value==='number'&&Number.isFinite(value)&&value>=0&&value<=maximum;
 
 /** Quotes are explicit, memory-only requests for the current discovered stations. */
-export function createEvQuotes({container,t,getLanguage}) {
+export function createEvQuotes({container,t,getLanguage,onData=data=>{}}) {
  let stations=[],stationToken='',controller=null,generation=0,result=null,status='',busy=false,destroyed=false;
  let vehicles=[],catalogStatus='idle',catalogAttempted=false,catalogController=null;
  let values={stationId:'',vehicleId:'',socStart:'20',socEnd:'80',startTime:'',tariffIds:'',maxMonthlyFees:'0'};
@@ -47,7 +47,7 @@ export function createEvQuotes({container,t,getLanguage}) {
    const data=await response.json();
    if(destroyed||requestController.signal.aborted||generation!==requestGeneration)return;
    if(!response.ok){status=response.status===400||response.status===409?'station-expired':'unavailable';result=null;}
-   else{result=data;status=typeof data?.status==='string'?data.status:'unavailable';}
+   else{result=data;status=typeof data?.status==='string'?data.status:'unavailable';if(status==='ready')onData(data);}
   }catch{if(!requestController.signal.aborted&&generation===requestGeneration){status='unavailable';result=null;}}
   finally{if(!destroyed&&generation===requestGeneration&&controller===requestController){controller=null;busy=false;renderResult();}}
  }

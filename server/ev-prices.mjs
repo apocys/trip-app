@@ -102,7 +102,7 @@ export function createEvPriceProvider({ env = process.env, fetchImpl = globalThi
       finally { mappingPending = null; }
     }); return mappingPending;
   }
-  async function query(input) {
+  async function query(input, expectedCoordinates=undefined) {
     const request = validateRequest(input);
     const base = { provider: 'chargeprice', quoteKind: 'provider-session-estimate', offers: [], sourceUrl: EV_PRICE_SOURCE, observedAt: null, fromCache: false, estimateComplete: false,
       disclosure: 'Estimated charging-session prices for a verified mapped station, specified vehicle, battery range and local start time. Tariff eligibility, subscription/minimum-spend fees, parking, idle fees and final billing require confirmation. No automatic cheapest tariff is chosen.' };
@@ -112,7 +112,7 @@ export function createEvPriceProvider({ env = process.env, fetchImpl = globalThi
     if (!mappingApproved) return { ...base, status: 'mapping-approval-required', configured: false };
     if (!key) return { ...base, status: 'not-configured', configured: false };
     const mapping = (await mappings())?.[request.stationId];
-    if (!validMapping(mapping, now())) return { ...base, status: 'unmapped', configured: capabilities().configured, stationId: request.stationId };
+    if (!validMapping(mapping, now()) || expectedCoordinates !== undefined && (!validPoint(expectedCoordinates) || !mapping.coordinates.every((value,index) => value === expectedCoordinates[index]))) return { ...base, status: 'unmapped', configured: capabilities().configured, stationId: request.stationId };
     const cacheKey = createHash('sha256').update(JSON.stringify({ request, mapping })).digest('hex'); const cached = cache.get(cacheKey);
     if (cacheApproved && cached && now() - cached.at < Math.min(Math.max(cacheMs, 300000), 900000)) return { ...cached.data, fromCache: true };
     if (pending.has(cacheKey)) return pending.get(cacheKey);

@@ -135,3 +135,5 @@ docs/        Product, architecture, blindspots, identity and delivery evidence
 ```
 
 Provider credentials belong in the server environment, never in public files. Follow the [Hermes handoff](docs/HERMES-HANDOFF.md). Paid providers default off with zero quotas; private state survives restart and attempted calls count against limits. Limits bound request attempts, not an unconfirmed vendor invoice. No credentials are required for this sample planner. Source URLs and checked dates are stored with the directory; they establish published facts, not arrival-time guarantees. Before a public live pilot, secure provider/display rights, verify supported routes and essential amenities, add public-host abuse controls, and complete the applicable release gates.
+
+Selected EV purchases can reuse an exact whole-session estimate under licensed retention approval; incomplete fees and arrival tariffs remain unknown. See [EV energy contract](docs/EV-ENERGY.md) and [delivery evidence](docs/DELIVERY.md).

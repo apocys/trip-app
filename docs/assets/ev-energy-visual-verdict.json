@@ -1,0 +1,10 @@
+{
+  "score": 93,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "EV adds an explicit tariff eligibility control alongside compatibility; its source and input styling match the existing fuel panel."
+  ],
+  "suggestions": [],
+  "reasoning": "Compact source notes preserve model, SOC, charging clock and incomplete price scope within the existing responsive panel. The direct Keep action now passes after the duplicate blur notification fix."
+}

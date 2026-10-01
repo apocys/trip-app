@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-02",
+  "fixtureOnly": false,
+  "source": "OSRM / FOSSGIS development reference roads",
+  "sourceResponseAt": "2026-10-01T23:29:20.181Z",
+  "places": [
+    "Tour Eiffel",
+    "Château de Fontainebleau",
+    "Place Charles Surugue 89000 Auxerre",
+    "Boulevard Gallieni 89000 Auxerre",
+    "Place Carnot 21200 Beaune",
+    "22 Rue des Gravières 21200 Montagny-lès-Beaune",
+    "Place Bellecour 69002 Lyon"
+  ],
+  "distanceKm": 484.4,
+  "displayedDriving": "5h 52m",
+  "navigation": {
+    "googleMapsParts": 2,
+    "wazeLegs": 6,
+    "organicMapsLegs": 6,
+    "organicMapsMode": "installed-app route links per leg"
+  },
+  "liveEvPricesVerified": false,
+  "physicalNavigationLaunchVerified": false,
+  "trafficVerified": false,
+  "productionDeployed": false
+}

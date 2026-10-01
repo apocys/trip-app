@@ -43,7 +43,7 @@ test('HTTP live endpoints enforce JSON, same origin, expired tickets, and no boo
 test('charging tickets bind discovered station identities and expire before a provider call',async()=>{
   let time=Date.parse('2026-10-01T12:00:00Z');const calls=[];
   let catalogReady=true;const api=createLiveTripServices({env:{},now:()=>time,vehicleCatalog:{query:async()=>({status:catalogReady?'ready':'unavailable',vehicles:[{id:'official-car',label:'Fixture car'}]})},evPrices:{capabilities:()=>({configured:false}),query:async input=>{calls.push(input);return {status:'ready'};}}});
-  const discovery=api.registerCharging({status:'ready',stations:[{id:'station-one'}]});
+  const discovery=api.registerCharging({status:'ready',fetchedAt:new Date(time).toISOString(),stations:[{id:'station-one',name:'TEST ONLY charging station',coordinates:[2.3,48.87]}]});
   const input={stationToken:discovery.stationToken,stationId:'station-one',vehicleId:'official-car',socStart:20,socEnd:80,startTimeMinutes:720};
   await api.evEstimate(input);assert.equal(calls.length,1);assert.equal(calls[0].stationToken,undefined);
   await assert.rejects(()=>api.evEstimate({...input,stationId:'unseen'}));

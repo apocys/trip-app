@@ -402,7 +402,7 @@ function initializePreciseExperience() {
     const snapshot=precisePlanner.snapshot();if(!snapshot)return;
     try{openNavigationHandoffs(buildNavigationHandoffs({origin:snapshot.origin,destination:point}));}catch{toast(t('locationMissing'));}
   },onHotelQuotes:(data,query)=>itineraryComparison?.setHotelQuotes(data,query),onAddStay:candidate=>tripStops.addStay(candidate),onCompareStay:candidate=>{stayComparison?.prepareStay(candidate);showView('planner');setSheetExpanded(true);element('stay-comparison').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}});
-  evQuotes=createEvQuotes({container:element('ev-quotes'),t,getLanguage:()=>language});evQuotes.render();
+  evQuotes=createEvQuotes({container:element('ev-quotes'),t,getLanguage:()=>language,onData:data=>energyPlanner.setEvResult(data)});evQuotes.render();
   precisePlanner=createPrecisePlanner({t,onDiscoverySelected:openDiscoveryCard,getLanguage:()=>language,getPreferences:()=>formRequest().preferences,getStops:()=>tripStops.getStops(),onFeedback:feedback,
     onBusy:(busy,destination)=>{
       if(planningMode!=='precise')return;
@@ -418,7 +418,7 @@ function initializePreciseExperience() {
     if(planningMode!=='precise')return null;
     const snapshot=precisePlanner.snapshot();if(!snapshot)return null;
     const journey=energyPlanner.getJourneyRequest();
-    return {journey,snapshot:structuredClone(snapshot),settings:formRequest(),schedule:tripSchedule.getSettings(),sourceExpiry:snapshot.result.quoteExpiresAt,fuelExpiry:energyPlanner.getFuelExpiry(),energyDraft:energyPlanner.snapshotDraft()};
+    return {journey,snapshot:structuredClone(snapshot),settings:formRequest(),schedule:tripSchedule.getSettings(),sourceExpiry:snapshot.result.quoteExpiresAt,fuelExpiry:energyPlanner.getFuelExpiry(),evExpiry:energyPlanner.getEvExpiry(),energyDraft:energyPlanner.snapshotDraft()};
   },onFeedback:toast,onApplyPlan:option=>{
     const next=option.snapshot?.stops??option.journey?.context?.stops;
     if(!Array.isArray(next))return false;

@@ -1,6 +1,8 @@
 import {RequestError} from '../shared/planner.mjs';
 import {normalizeEnergyItinerary,optimizeEnergyItinerary} from '../shared/energy-itinerary.mjs';
 import {validateRouteRequest,validCoordinates,ROUTE_SOURCE,TOMTOM_ROUTE_SOURCE} from './geography.mjs';
+import {EV_PRICE_SOURCE} from './ev-prices.mjs';
+import {EV_SESSION_PLUGS,exactEvSocEnergy} from './ev-sessions.mjs';
 import {FUEL_SOURCE} from './fuel.mjs';
 
 const ROAD_TTL=900000,INPUT_LIMIT=16384,UNKNOWN_LIMIT=64,OUTPUT_LIMIT=256*1024;
@@ -64,7 +66,7 @@ function validatedLegs(route,request) {
 }
 
 function validateInput(input) {
-  if(!exact(input,INPUT_KEYS)&&!exact(input,[...INPUT_KEYS,'fuelPrices']))fail('Send only the supported energy itinerary fields.');
+  if(!record(input)||!exact(input,[...INPUT_KEYS,...(Object.hasOwn(input,'fuelPrices')?['fuelPrices']:[]),...(Object.hasOwn(input,'evSessions')?['evSessions']:[])]))fail('Send only the supported energy itinerary fields.');
   let size;
   try {size=Buffer.byteLength(JSON.stringify(input));}catch {fail('Send a bounded JSON energy itinerary.');}
   if(size>INPUT_LIMIT)fail('The energy itinerary exceeds the request size limit.');
@@ -72,6 +74,10 @@ function validateInput(input) {
   if(!dense(input.stops,0,8)||!input.stops.every(stop=>exact(stop,STOP_KEYS)&&safeId(stop.id)&&point(stop.point))||new Set(input.stops.map(stop=>stop.id)).size!==input.stops.length)fail('Use up to eight distinct energy stops with precise human addresses.');
   if(Object.hasOwn(input,'fuelPrices')){
     if(!dense(input.fuelPrices,1,32)||!input.fuelPrices.every(row=>exact(row,['stopId','offerId','fuelToken','stationId','fuel','compatible','extraCostCents'])&&safeId(row.stopId)&&safeId(row.offerId)&&typeof row.fuelToken==='string'&&/^[A-Za-z0-9_-]{32}$/.test(row.fuelToken)&&safeId(row.stationId)&&['E10','SP95','SP98','E85','Gazole'].includes(row.fuel)&&row.compatible===true&&(row.extraCostCents===null||integer(row.extraCostCents,0,1000000000)))||new Set(input.fuelPrices.map(row=>JSON.stringify([row.stopId,row.offerId]))).size!==input.fuelPrices.length)fail('Select up to 32 exact reported fuel prices with explicit compatibility and additional fees.');
+  }
+  if(Object.hasOwn(input,'evSessions')){
+    const uuid=value=>typeof value==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(value);
+    if(!dense(input.evSessions,1,32)||!input.evSessions.every(row=>exact(row,['stopId','offerId','sessionToken','tariffId','plug','powerKw','vehicleId','compatible','eligible','extraCostCents'])&&safeId(row.stopId)&&safeId(row.offerId)&&typeof row.sessionToken==='string'&&/^[A-Za-z0-9_-]{32}$/.test(row.sessionToken)&&uuid(row.tariffId)&&uuid(row.vehicleId)&&EV_SESSION_PLUGS.includes(row.plug)&&typeof row.powerKw==='number'&&Number.isFinite(row.powerKw)&&row.powerKw>0&&row.powerKw<=1500&&row.compatible===true&&row.eligible===true&&(row.extraCostCents===null||integer(row.extraCostCents,0,1000000000)))||new Set(input.evSessions.map(row=>JSON.stringify([row.stopId,row.offerId]))).size!==input.evSessions.length||new Set(input.evSessions.map(row=>row.vehicleId)).size!==1)fail('Select exact whole EV sessions for one vehicle with explicit compatibility, eligibility and additional fees.');
   }
   return input;
 }
@@ -108,6 +114,39 @@ function prepareFuelPrices(input,energy,metadata,roadExpiry,now,resolveFuelPrice
   return {refreshFuelPrices,checkFuelPricesCurrent};
 }
 
+function prepareEvSessions(input,energy,metadata,roadExpiry,now,resolveEvSession) {
+  const selected=(input.evSessions??[]).map(row=>{
+    const stop=energy.candidates[0].stops.find(stop=>stop.id===row.stopId),offer=stop?.energyOffers.find(offer=>offer.id===row.offerId),bound=input.stops.find(stop=>stop.id===row.stopId);
+    if(energy.vehicle.kind!=='ev'||!offer||offer.costCents!==null||offer.unknownComponents.length)fail('EV sessions must bind an existing electric offer with unknown client price and no client obligations.');
+    return {row,point:structuredClone(bound.point),offer:structuredClone(offer)};
+  });
+  const refreshEvSessions=()=>{
+    if(!selected.length)return;
+    const clock=now();
+    metadata.evSessions=selected.map(({row,point,offer})=>{
+      let evidence;
+      try{evidence=typeof resolveEvSession==='function'?resolveEvSession({sessionToken:row.sessionToken,tariffId:row.tariffId,plug:row.plug,powerKw:row.powerKw,vehicleId:row.vehicleId,compatible:true,eligible:true,point:structuredClone(point)}):null;}catch{evidence=null;}
+      const observed=Date.parse(evidence?.observedAt),expiry=Date.parse(evidence?.quoteExpiresAt),capacity=energy.vehicle.capacityMilliUnits;
+      const valid=evidence?.status==='ready'&&evidence.vehicleId===row.vehicleId&&evidence.tariffId===row.tariffId&&evidence.plug===row.plug&&evidence.powerKw===row.powerKw&&integer(evidence.sessionCents,0,1000000000)&&integer(evidence.purchaseMilliUnits,1,capacity)&&integer(evidence.durationSeconds,1,86400)&&evidence.source?.url===EV_PRICE_SOURCE&&Number.isFinite(clock)&&observed<=clock&&expiry>clock&&expiry<=observed+600000;
+      const soc=valid?exactEvSocEnergy(capacity,evidence.socStart,evidence.socEnd):null;
+      if(valid&&(!soc||offer.purchaseMilliUnits!==evidence.purchaseMilliUnits||offer.durationSeconds!==evidence.durationSeconds||soc.fromMilliUnits!==offer.fromMilliUnits||soc.purchaseMilliUnits!==offer.purchaseMilliUnits))fail('Use the exact whole EV session quantity, duration and starting SOC with the declared battery capacity.');
+      const sessionCents=valid?evidence.sessionCents:null,costCents=sessionCents===null?null:sessionCents+(row.extraCostCents??0),unknownComponents=['charging-fees','arrival-tariff',...(row.extraCostCents===null?['extra-cost']:[])];
+      if(costCents!==null&&!integer(costCents,0,1000000000))fail('The modeled session and entered fees exceed the supported cent bound.');
+      for(const candidate of energy.candidates){const target=candidate.stops.find(stop=>stop.id===row.stopId).energyOffers.find(offer=>offer.id===row.offerId);target.costCents=costCents;target.unknownComponents=[...unknownComponents];}
+      return {stopId:row.stopId,offerId:row.offerId,vehicleId:row.vehicleId,tariffId:row.tariffId,plug:row.plug,powerKw:row.powerKw,status:valid?'estimated':'unknown',sessionCents,extraCostCents:row.extraCostCents,costCents,purchaseMilliUnits:offer.purchaseMilliUnits,fromMilliUnits:offer.fromMilliUnits,durationSeconds:offer.durationSeconds,socStart:valid?evidence.socStart:null,socEnd:valid?evidence.socEnd:null,startTimeMinutes:valid?evidence.startTimeMinutes:null,vehicleLabel:valid?evidence.vehicleLabel:null,stationId:valid?evidence.stationId:null,monthlyFeeCents:valid?evidence.monthlyFeeCents:null,monthlyMinSpendCents:valid?evidence.monthlyMinSpendCents:null,blockingFeeStartMinutes:valid?evidence.blockingFeeStartMinutes:null,unknownComponents,reason:valid?null:'ev-session-evidence-unavailable-or-unmatched',observedAt:valid?evidence.observedAt:null,quoteExpiresAt:valid?evidence.quoteExpiresAt:null,source:valid?{name:'Chargeprice modeled session',url:EV_PRICE_SOURCE}:null,compatibility:'user-confirmed',eligibility:'user-confirmed-not-verified',capacity:'user-declared',feesComplete:false,arrivalTariffVerified:false,availability:'unconfirmed',pricing:'provider-whole-session-estimate',payableQuote:false};
+    });
+    const expiries=metadata.evSessions.filter(row=>row.status==='estimated').map(row=>Date.parse(row.quoteExpiresAt));
+    metadata.evSessionExpiresAt=expiries.length?new Date(Math.min(...expiries)).toISOString():null;
+    metadata.quoteExpiresAt=new Date(Math.min(roadExpiry,...expiries,...(metadata.fuelPriceExpiresAt?[Date.parse(metadata.fuelPriceExpiresAt)]:[]))).toISOString();
+    metadata.energyDataMode=metadata.fuelPrices?'reported-fuel-and-provider-ev-sessions-and-user-assumptions':'provider-ev-sessions-and-user-assumptions';
+    const unknownSlots=energy.candidates[0].stops.reduce((sum,stop)=>sum+stop.costs.filter(cost=>cost.cents===null).length+stop.energyOffers.reduce((count,offer)=>count+(offer.costCents===null?1:0)+offer.unknownComponents.length,0),0);
+    if(unknownSlots>UNKNOWN_LIMIT)fail('Use at most 64 unknown cost and energy obligation slots across the declared stops and offers.');
+  };
+  const checkEvSessionsCurrent=()=>{if((metadata.evSessions??[]).some(row=>row.status==='estimated'&&Date.parse(row.quoteExpiresAt)<=now()))fail('An EV session expired during assessment; refresh its evidence.');};
+  refreshEvSessions();
+  return {refreshEvSessions,checkEvSessionsCurrent};
+}
+
 export function boundedResponse(response) {
   const size=value=>Buffer.byteLength(JSON.stringify(value));
   if(size(response)<=OUTPUT_LIMIT)return response;
@@ -133,7 +172,7 @@ export function boundedResponse(response) {
 }
 
 /** Server-only preparation; precise points and private source lifetime never enter the response. */
-export function prepareSourceBoundEnergy(raw,{now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null),resolveFuelPrice=/** @type {((input:any)=>any)|null} */(null)}={}) {
+export function prepareSourceBoundEnergy(raw,{now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null),resolveFuelPrice=/** @type {((input:any)=>any)|null} */(null),resolveEvSession=/** @type {((input:any)=>any)|null} */(null)}={}) {
     const input=validateInput(raw),clock=now();
     if(!Number.isFinite(clock)||typeof getRouteEntry!=='function')fail('Recheck a precise road before estimating energy.');
     const entry=getRouteEntry(input),result=entry?.result;
@@ -167,20 +206,22 @@ export function prepareSourceBoundEnergy(raw,{now=()=>Date.now(),getRouteEntry=/
     };
     const metadata=/** @type {any} */({roads:selected.map(route=>({id:route.id,originLabel:request.origin.label,destinationLabel:request.destination.label,stopLabels:input.stops.map(stop=>stop.point.label),distanceMeters:route.distanceMeters,durationSeconds:route.durationSeconds})),routeSource:{...SOURCES.get(result.source.url)},roadFetchedAt:result.fetchedAt,roadDataMode:'provider-reference',energyDataMode:'user-assumptions'});
     const fuel=prepareFuelPrices(input,normalized,metadata,Math.min(entry.expiresAt,Date.parse(result.fetchedAt)+ROAD_TTL),now,resolveFuelPrice);
-    return {energy:normalized,checkFresh,...fuel,labels:new Map(input.stops.map(stop=>[stop.id,stop.point.label])),boundStops:input.stops.map(stop=>({id:stop.id,point:{label:stop.point.label,coordinates:stop.point.coordinates.slice()}})),metadata};
+    const ev=prepareEvSessions(input,normalized,metadata,Math.min(entry.expiresAt,Date.parse(result.fetchedAt)+ROAD_TTL),now,resolveEvSession);
+    return {energy:normalized,checkFresh,...fuel,...ev,labels:new Map(input.stops.map(stop=>[stop.id,stop.point.label])),boundStops:input.stops.map(stop=>({id:stop.id,point:{label:stop.point.label,coordinates:stop.point.coordinates.slice()}})),metadata};
 }
 
 /** Uses private route tickets and declared finite assumptions; never calls providers. */
-export function createEnergyTripService({now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null),resolveFuelPrice=/** @type {((input:any)=>any)|null} */(null)}={}) {
+export function createEnergyTripService({now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null),resolveFuelPrice=/** @type {((input:any)=>any)|null} */(null),resolveEvSession=/** @type {((input:any)=>any)|null} */(null)}={}) {
   function energyTrip(raw) {
-    const prepared=prepareSourceBoundEnergy(raw,{now,getRouteEntry,resolveFuelPrice});
+    const prepared=prepareSourceBoundEnergy(raw,{now,getRouteEntry,resolveFuelPrice,resolveEvSession});
     const assessment=optimizeEnergyItinerary(prepared.energy,ENERGY_TRIP_SEARCH_LIMITS);
     const responseTime=prepared.checkFresh(),labels=prepared.labels;
     prepared.checkFuelPricesCurrent();
+    prepared.checkEvSessionsCurrent();
     return boundedResponse({...assessment,plans:assessment.plans.map(plan=>({...plan,actions:plan.actions.map(action=>({...action,stopLabel:labels.get(action.stopId)})),energyAndDeclaredStopCostCents:plan.cashCostCents,totalTripCostCents:null})),
       ...prepared.metadata,assessedAt:new Date(responseTime).toISOString(),
       pricingScope:'energy-and-declared-stop-assumptions',excludedCostComponents:['tolls','parking','meals'],recommendationScope:'energy-and-declared-stop-assumptions-only',totalTripCostCents:null,fullProductReady:false,
-      disclosure:'Any recommendation compares only finite user-declared energy and stop assumptions on the selected provider roads. Energy use, access, opening, availability and purchase prices are unverified. Tolls, parking and meals are excluded and remain unknown; this is not a whole-trip cheapest recommendation, whole-trip price or payable quote.'+(prepared.metadata.fuelPrices?' Selected reported pump prices estimate only the entered purchase quantities; compatibility and additional fees are user declarations. This is not a payable or guaranteed future fuel price.':'')});
+      disclosure:'Any recommendation compares only finite user-declared energy and stop assumptions on the selected provider roads. Energy use, access, opening, availability and purchase prices are unverified. Tolls, parking and meals are excluded and remain unknown; this is not a whole-trip cheapest recommendation, whole-trip price or payable quote.'+(prepared.metadata.fuelPrices?' Selected reported pump prices estimate only the entered purchase quantities; compatibility and additional fees are user declarations. This is not a payable or guaranteed future fuel price.':'')+(prepared.metadata.evSessions?' Selected whole EV sessions retain unknown charging fees and arrival tariffs; declared capacity, compatibility and eligibility are not verified.':'')});
   }
   return {energyTrip};
 }

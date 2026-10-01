@@ -5,6 +5,7 @@ import {createProviderBudget} from './provider-budget.mjs';
 import {createHotelProvider} from './hotels.mjs';
 import {createTollProvider} from './tolls.mjs';
 import {suggestedRoadStops} from '../shared/road-stops.mjs';
+import {createEvSessionRegistry,evDiscoveryPoint,EV_SESSION_TTL} from './ev-sessions.mjs';
 import {createEvPriceProvider} from './ev-prices.mjs';
 import {createEvVehicleCatalog} from './ev-vehicles.mjs';
 import {validateRouteRequest} from './geography.mjs';
@@ -49,10 +50,12 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
   const fuelDetourService=createFuelDetourService({now,getRouteEntry:input=>{getRoutes(input);return routes.get(input.quoteToken);}});
   const routeEntry=input=>{getRoutes(input);return routes.get(input.quoteToken);};
   const resolveFuelPrice=fuelDetourService.resolveFuelPrice;
-  const energyTripService=createEnergyTripService({now,getRouteEntry:routeEntry,resolveFuelPrice});
-  const journeyTripService=createJourneyTripService({now,getRouteEntry:routeEntry,resolveFuelPrice});
+  const evSessions=createEvSessionRegistry({now,retentionApproved:()=>env.TRIP_CHARGEPRICE_CACHE_APPROVED==='true'&&evPrices.capabilities().cacheApproved===true});
+  const resolveEvSession=evSessions.resolveEvSession;
+  const energyTripService=createEnergyTripService({now,getRouteEntry:routeEntry,resolveFuelPrice,resolveEvSession});
+  const journeyTripService=createJourneyTripService({now,getRouteEntry:routeEntry,resolveFuelPrice,resolveEvSession});
   const stayDetourService=createStayDetourService({now,getRouteEntry:routeEntry});
-  const itineraryService=createItineraryComparisonService({now,getRouteEntry:routeEntry,resolveFuelPrice,resolveStayQuote:selection=>stayQuotes.resolve(selection),quoteTolls:input=>tolls.query(input)});
+  const itineraryService=createItineraryComparisonService({now,getRouteEntry:routeEntry,resolveFuelPrice,resolveEvSession,resolveStayQuote:selection=>stayQuotes.resolve(selection),quoteTolls:input=>tolls.query(input)});
   function stops(input) {
     exactKeys(input,['quoteToken','routeId','maxDailyDrivingHours','departureDate']);
     const route=getRoutes(input).find(route=>route.id===input.routeId);
@@ -77,15 +80,22 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
   }
   function registerCharging(result) {
     if(!['ready','stale-cache'].includes(result.status)||!Array.isArray(result.stations)||!result.stations.length)return result;
-    return {...result,stationToken:put(stations,{ids:result.stations.map(station=>station.id)},now()+600000)};
+    return {...result,stationToken:put(stations,{ids:result.stations.map(station=>station.id),stations:structuredClone(result.stations),fetchedAt:result.fetchedAt},now()+EV_SESSION_TTL)};
   }
   async function evEstimate(input) {
     exactKeys(input,['stationToken','stationId','vehicleId','socStart','socEnd','startTimeMinutes','tariffIds','maxMonthlyFees','language']);
     const found=stations.get(input.stationToken);
     if(!found||found.expiresAt<=now()||!found.ids.includes(input.stationId))error('Recheck nearby charging before requesting a session price.');
+    const station=found.stations.find(station=>station.id===input.stationId),point=evDiscoveryPoint(station),fetched=Date.parse(station?.fetchedAt??found.fetchedAt);
+    if(!point||!Number.isFinite(fetched)||fetched>now()||fetched+EV_SESSION_TTL<=now())error('Recheck a fresh charging point before requesting a session price.');
+    const discoveryExpiresAt=Math.min(found.expiresAt,fetched+EV_SESSION_TTL);
     const catalog=await vehicleCatalog.query();
     if(catalog.status!=='ready'||!catalog.vehicles.some(vehicle=>vehicle.id===input.vehicleId))error('Choose a vehicle from the current connected model list.');
-    const {stationToken,...query}=input;return evPrices.query(query);
+    if(discoveryExpiresAt<=now())error('The charging search expired before requesting a session price.');
+    const {stationToken,...query}=input,result=await evPrices.query(query,point.coordinates.slice());
+    const currentCatalog=await vehicleCatalog.query(),vehicle=currentCatalog.vehicles?.find(vehicle=>vehicle.id===input.vehicleId);
+    if(discoveryExpiresAt<=now()||currentCatalog.status!=='ready'||!vehicle)error('The charging point or vehicle list expired during the session request.');
+    return evSessions.register({result,request:query,point,vehicleLabel:vehicle.label,discoveryExpiresAt});
   }
   async function estimate(input) {
     exactKeys(input,['quoteToken','profile','departureAt','paymentMethod','valueOfTimeCentsPerHour','maxExtraMinutes']);

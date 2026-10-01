@@ -64,3 +64,14 @@ test('collector stays bounded, evicts oldest ticket, prunes expiry and never sil
  assert.deepEqual(retainItineraryHotelQuotes(updated,null,null,{now:now+600000}),[]);
  const sandbox=hotelResult();sandbox.environment='sandbox';assert.equal(retainItineraryHotelQuotes([],sandbox,hotelQuery(),{now}).length,0);
 });
+
+
+test('selected EV sessions project private selectors only and bind retained-plan lifetime',()=>{
+ const value=current(),selector={stopId:'stay-one',offerId:'ev-one',sessionToken:'e'.repeat(32),tariffId:'c6adf982-4e41-431b-833a-dfa89b484c75',plug:'ccs',powerKw:150,vehicleId:'46adf982-4e41-431b-833a-dfa89b484c71',compatible:true,eligible:true,extraCostCents:0};
+ value.journey.energy.vehicle.kind='ev';value.journey.energy.stops[0].energyOffers=[{id:'ev-one',purchaseMilliUnits:30000,fromMilliUnits:10000,durationSeconds:1800,costCents:null,unknownComponents:[]}];
+ value.journey.energy.evSessions=[{...selector,sessionCents:1,providerSecret:'omit'}];value.evExpiry=iso(45000);
+ const plan=capture(value),body=itineraryComparisonRequest([plan],{now});assert.deepEqual(body.candidates[0].journey.energy.evSessions,[selector]);assert.equal(plan.expiry,now+45000);assert.equal(body.candidates[0].journey.energy.stops[0].energyOffers[0].costCents,null);
+ value.journey.energy.evSessions[0].plug='type2';assert.equal(plan.journey.energy.evSessions[0].plug,'ccs');assert.throws(()=>itineraryComparisonRequest([plan],{now:now+45000}),/expired/);
+ for(const expiry of [undefined,null,NaN,iso(0),iso(-1)]){const bad=current();bad.journey.energy.evSessions=[selector];bad.evExpiry=expiry;assert.throws(()=>capture(bad),/expired/);}
+ for(const invalid of [[],{},Array.from({length:33},()=>selector)]){const bad=current();bad.journey.energy.evSessions=invalid;assert.throws(()=>projectItineraryJourney(bad.journey),/invalid/);}
+});
