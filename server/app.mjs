@@ -1,11 +1,12 @@
 import http from 'node:http';
+import { isIP } from 'node:net';
 import { readFile, realpath, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { planTrip, RequestError, reservationContact } from '../shared/planner.mjs';
 import { createFuelProvider, FUEL_CITIES, FUEL_TYPES } from './fuel.mjs';
 import { createChargingProvider } from './charging.mjs';
-import { createGeographyProvider, validateGeocodeQuery, validateRouteRequest } from './geography.mjs';
+import { createGeographyProvider, validateGeocodeQuery, validateReverseQuery, validateRouteRequest } from './geography.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BODY_LIMIT = 16384;
@@ -38,15 +39,17 @@ function body(req) {
       try { resolve(JSON.parse(Buffer.concat(chunks).toString('utf8'))); }
       catch { reject(new RequestError('Send a valid JSON request.', [], 'INVALID_JSON')); }
     });
+    req.on('aborted', () => reject(new RequestError('The request was interrupted.', [], 'REQUEST_INTERRUPTED')));
     req.on('error', () => reject(new RequestError('The request could not be read.', [], 'REQUEST_INTERRUPTED')));
   });
 }
 
-function securityHeaders(res) {
+function securityHeaders(res, production) {
+  if (production) res.setHeader('Strict-Transport-Security', 'max-age=31536000');
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader('X-Frame-Options', 'DENY');
-  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(self)');
   res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://data.geopf.fr https://static.wixstatic.com https://www.hotel-les-negociants.com https://www.hotel-montpellier-eurociel.fr https://cdn.prod.website-files.com https://totalenergies.com https://www.autogrill.fr https://www.shell.com; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'");
 }
 
@@ -60,9 +63,23 @@ async function loadPlaces(routeId) {
   return Array.isArray(places) ? places.filter(place => !place.routeIds || place.routeIds.includes(routeId)) : [];
 }
 
-export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider = createFuelProvider(), placesProvider = loadPlaces, geographyProvider = createGeographyProvider(), chargingProvider = createChargingProvider() } = {}) {
+export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider = createFuelProvider(), placesProvider = loadPlaces, geographyProvider = /** @type {{geocode:(value:any)=>Promise<any>, route:(value:any)=>Promise<any>, reverse?:(value:any)=>Promise<any>, capabilities?:()=>any}} */ (createGeographyProvider()), chargingProvider = createChargingProvider(), env = process.env, now = () => Date.now(), apiLimit = env.NODE_ENV === 'production' ? 60 : 240 } = {}) {
+  const clients = new Map();
+  const production = env.NODE_ENV === 'production';
+  const readiness = () => {
+    const capabilities = geographyProvider.capabilities?.() ?? { geocoding: 'unknown', reverseGeocoding: 'unknown', routing: 'unknown' };
+    const gates = { configuredRouting: capabilities.routing === 'configured', addressUsage: capabilities.geocoding === 'enabled' && (!production || env.TRIP_IGN_USAGE_APPROVED === 'true'), visualRights: env.TRIP_VISUAL_RIGHTS_APPROVED === 'true', privacyReview: env.TRIP_PRIVACY_APPROVED === 'true' };
+    return { status: Object.values(gates).every(Boolean) ? 'ready' : 'not-ready', deploymentScope: 'road-planner-with-external-navigation', gates, capabilities, fullProductReady: false, remaining: ['hotel-inventory-and-booking', 'toll-and-energy-cost-provider', 'native-device-release-validation'], upstreamHealth: 'not-probed' };
+  };
+  const allowApi = req => {
+    const forwarded = req.headers['x-miloroute-client-ip'];
+    const key = env.TRIP_TRUST_PROXY === 'true' && typeof forwarded === 'string' && isIP(forwarded) ? forwarded : req.socket.remoteAddress ?? 'unknown'; const time = now();
+    for (const [client, value] of clients) if (time - value.at >= 60000) clients.delete(client);
+    if (!clients.has(key)) { if (clients.size >= 10000) return false; clients.set(key, { at: time, count: 0 }); }
+    const value = clients.get(key); value.count++; return value.count <= apiLimit;
+  };
   const server = http.createServer(async (req, res) => {
-    securityHeaders(res);
+    securityHeaders(res, production);
     try {
       if (!req.url || req.url.length > 2048) return fail(res, 414, 'URL_TOO_LONG', 'The request URL is too long.');
       let rawPath;
@@ -72,9 +89,18 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
         return fail(res, 403, 'PATH_NOT_ALLOWED', 'This path is not available.');
       }
       const url = new URL(req.url, 'http://127.0.0.1');
+      if (url.pathname.startsWith('/api/') && !['/api/health', '/api/readiness'].includes(url.pathname)) {
+        const origin = req.headers.origin;
+        if (req.headers['sec-fetch-site'] === 'cross-site' || (origin && origin !== `http://${req.headers.host}` && origin !== `https://${req.headers.host}`)) return fail(res, 403, 'ORIGIN_NOT_ALLOWED', 'This origin cannot use the API.');
+        if (!allowApi(req)) { res.setHeader('Retry-After', '60'); return fail(res, 429, 'RATE_LIMITED', 'Too many requests. Retry shortly.'); }
+      }
+      if (url.pathname === '/api/readiness') {
+        if (req.method !== 'GET') return fail(res, 405, 'METHOD_NOT_ALLOWED', 'Use GET for readiness.');
+        const report = readiness(); return json(res, report.status === 'ready' ? 200 : 503, report);
+      }
       if (url.pathname === '/api/health') {
         if (req.method !== 'GET') return fail(res, 405, 'METHOD_NOT_ALLOWED', 'Use GET for this endpoint.');
-        return json(res, 200, { status: 'ok', schemaVersion: 1, planningMode: 'demo', liveFuel: 'optional-reported-price-feed' });
+        return json(res, 200, { status: 'ok', schemaVersion: 1, planningMode: 'demo', liveFuel: 'optional-reported-price-feed', capabilities: geographyProvider.capabilities?.() ?? {}, productionReady: false, deploymentConfigured: readiness().status === 'ready' });
       }
       if (url.pathname === '/api/plan') {
         if (req.method !== 'POST') return fail(res, 405, 'METHOD_NOT_ALLOWED', 'Use POST to plan a journey.');
@@ -89,6 +115,14 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
         if ([...url.searchParams.keys()].some(key => key !== 'q') || url.searchParams.getAll('q').length !== 1) return fail(res, 400, 'INVALID_QUERY', 'Send one address or place query using q.');
         const query = validateGeocodeQuery(url.searchParams.get('q'));
         const result = await geographyProvider.geocode(query);
+        if (result.status === 'busy') res.setHeader('Retry-After', '1');
+        return json(res, 200, result);
+      }
+      if (url.pathname === '/api/reverse') {
+        if (req.method !== 'GET') return fail(res, 405, 'METHOD_NOT_ALLOWED', 'Use GET to identify a map point.');
+        if ([...url.searchParams.keys()].some(key => !['lon', 'lat'].includes(key)) || ['lon', 'lat'].some(key => url.searchParams.getAll(key).length !== 1)) return fail(res, 400, 'INVALID_QUERY', 'Send one longitude and latitude.');
+        const coordinates = validateReverseQuery(url.searchParams.get('lon'), url.searchParams.get('lat'));
+        const result = await geographyProvider.reverse(coordinates);
         if (result.status === 'busy') res.setHeader('Retry-After', '1');
         return json(res, 200, result);
       }
@@ -153,6 +187,9 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
       return fail(res, 500, 'REQUEST_FAILED', 'This request could not be completed. Try again.');
     }
   });
+  server.maxHeadersCount = 60;
+  server.keepAliveTimeout = 5000;
+  server.maxRequestsPerSocket = 200;
   server.requestTimeout = 15000;
   server.headersTimeout = 10000;
   return server;

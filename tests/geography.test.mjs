@@ -117,3 +117,41 @@ test('saved road identity follows geometry when provider alternative order chang
   assert.equal(before.routes[1].id,after.routes[0].id);
   assert.notEqual(before.routes[0].id,before.routes[1].id);
 });
+
+test('reverse lookup uses a fixed IGN address radius, caches by selected point and preserves nearest-address distinction', async () => {
+  let calls = 0; let upstream;
+  const geo = provider({ fetchImpl: async url => { calls++; upstream = new URL(url); return Response.json({ ...geoPayload, features: [{ ...geoPayload.features[0], properties: { ...geoPayload.features[0].properties, distance: 23.6 } }] }); } });
+  const point = [2.4231, 48.8441]; const result = await geo.reverse(point);
+  assert.equal(upstream.pathname, '/geocodage/reverse'); assert.equal(upstream.origin, 'https://data.geopf.fr');
+  assert.equal(upstream.searchParams.get('index'), 'address'); assert.equal(upstream.searchParams.get('limit'), '1');
+  assert.deepEqual(JSON.parse(upstream.searchParams.get('searchgeom')), { type: 'Circle', coordinates: point, radius: 200 });
+  assert.equal(result.status, 'ready'); assert.equal(result.candidates[0].distanceMeters, 24);
+  assert.deepEqual(result.candidates[0].coordinates, [2.423, 48.844]); assert.match(result.disclosure, /not a confirmed entrance/);
+  assert.equal((await geo.reverse(point)).fromCache, true); assert.equal(calls, 1);
+  assert.rejects(() => geo.reverse(['2', 48]));
+});
+
+test('HTTP reverse rejects unexpected, duplicate and coerced parameters without provider calls', async t => {
+  const requests = [];
+  const url = await fixture(t, { reverse: async point => { requests.push(point); return { status: 'ready', candidates: [] }; } });
+  for (const query of ['', '?lon=2', '?lon=2&lat=48&url=https://elsewhere', '?lon=2&lon=3&lat=48', '?lon=NaN&lat=48', '?lon=181&lat=48', '?lon=2&lat=-91', '?lon=2e0&lat=48']) assert.equal((await fetch(`${url}/api/reverse${query}`)).status, 400);
+  assert.equal((await fetch(`${url}/api/reverse?lon=2&lat=48`, { method: 'POST' })).status, 405);
+  assert.equal(requests.length, 0);
+  assert.equal((await fetch(`${url}/api/reverse?lon=2.4231&lat=48.8441`)).status, 200);
+  assert.deepEqual(requests, [[2.4231, 48.8441]]);
+});
+
+test('production routing permits configured operator HTTPS or explicitly private HTTP and excludes reference backends', async () => {
+  const { routingConfiguration } = await import('../server/geography.mjs');
+  const config = routingConfiguration({ NODE_ENV: 'production', TRIP_OSRM_BASE_URL: 'https://roads.example/engine' });
+  assert.equal(config.endpoint, 'https://roads.example/engine/route/v1/driving/'); assert.equal(config.enabled, true);
+  assert.equal(routingConfiguration({ NODE_ENV: 'production' }).enabled, false);
+  for (const url of ['https://routing.openstreetmap.de/routed-car', 'https://router.project-osrm.org', 'https://user:secret@roads.example', 'https://roads.example?key=secret', 'file:///etc/passwd', 'http://public.example', 'http://169.254.169.254', 'http://10.attacker.example', 'http://192.168.attacker.example']) assert.throws(() => routingConfiguration({ NODE_ENV: 'production', TRIP_OSRM_BASE_URL: url, TRIP_OSRM_ALLOW_PRIVATE_HTTP: 'true' }));
+  assert.throws(() => routingConfiguration({ TRIP_OSRM_BASE_URL: 'http://osrm:5000' }));
+  assert.equal(routingConfiguration({ TRIP_OSRM_BASE_URL: 'http://osrm:5000', TRIP_OSRM_ALLOW_PRIVATE_HTTP: 'true' }).endpoint, 'http://osrm:5000/route/v1/driving/');
+  let upstream;
+  const geo = provider({ routing: config, fetchImpl: async url => { upstream = url; return Response.json(routePayload); } });
+  const result = await geo.route(request); assert.ok(upstream.startsWith(config.endpoint)); assert.equal(result.providerMode, 'configured');
+  assert.equal(result.traffic, 'unknown'); assert.equal(result.routes[0].tolls.costCents, null);
+  assert.ok(!JSON.stringify(geo.capabilities()).includes('roads.example'));
+});

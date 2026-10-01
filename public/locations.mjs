@@ -1,4 +1,4 @@
-import { createRouteMap } from './map.mjs';
+import { createRouteMap, humanPlaceLabel } from './map.mjs';
 import { icon } from './icons.mjs';
 
 /** @typedef {{label:string,coordinates:[number,number],source?:{name:string,url:string}}} Point */
@@ -24,26 +24,46 @@ export function createPrecisePlanner({t,getLanguage,getPreferences,onBusy,onChan
   let generation=0,controller=null,result=null,selectedId='',pickTarget=null,restoredUnverified=false;
   const map=createRouteMap(document.getElementById('road-map'),{getLabel:t,onPointSelected:point=>{
     if(!pickTarget)return;
-    setPoint(pickTarget,{label:`${t('mapPin')} · ${point.coordinates[1].toFixed(6)}, ${point.coordinates[0].toFixed(6)}`,coordinates:point.coordinates});
-    pickTarget=null;map.setPickTarget(null);renderPickButtons();
+    const key=pickTarget;
+    setPoint(key,{label:t('mapPin'),coordinates:/** @type {[number,number]} */(point.coordinates)});
+    void resolvePinAddress(key,point.coordinates);
   }});
+  function stopPicking() {pickTarget=null;map.setPickTarget(null);renderPickButtons();}
+  async function resolvePinAddress(key,coordinates) {
+    const reverseController=new AbortController();lookups[key]=reverseController;
+    try {
+      const response=await fetch(`/api/reverse?lon=${encodeURIComponent(coordinates[0].toFixed(8))}&lat=${encodeURIComponent(coordinates[1].toFixed(8))}`,{signal:reverseController.signal});
+      const data=await response.json();
+      if(!response.ok||data.status!=='ready'||reverseController.signal.aborted||lookups[key]!==reverseController||!points[key]||!points[key].coordinates.every((value,index)=>value===coordinates[index]))return;
+      const candidate=(data.candidates??[]).find(validPoint);
+      if(!candidate)return;
+      // The reported address describes the area. Never replace the selected pin
+      // with the geocoder's nearby entrance or silently change an existing road.
+      points[key].label=`${t('mapPin')} · ${humanPlaceLabel(candidate.label,t('mapPin'))}`.slice(0,240);
+      if(candidate.source)points[key].source=structuredClone(candidate.source);
+      inputs[key].value=points[key].label;renderPoint(key);
+      map.setPoints(points.origin,points.destination);
+      if(result)onChange(snapshot());
+    } catch { /* The original pin remains usable when the provider is unavailable. */ }
+    finally {if(lookups[key]===reverseController)lookups[key]=null;}
+  }
   function invalidate() {generation++;controller?.abort();result=null;selectedId='';restoredUnverified=false;output.innerHTML='';details.innerHTML='';map.setRoutes([],null);onChange(null);}
   function renderPoint(key) {
     const point=points[key];
-    notes[key].innerHTML=point?`${icon('check')}<span>${escaped(t('locationConfirmed'))} · ${point.coordinates[1].toFixed(6)}, ${point.coordinates[0].toFixed(6)}</span>`:'';
+    notes[key].innerHTML=point?`${icon('check')}<span>${escaped(humanPlaceLabel(point.label,t('mapPin')))}</span>`:'';
     notes[key].hidden=!point;
     /** @type {HTMLInputElement} */(inputs[key]).setAttribute('aria-expanded','false');
   }
   function setPoint(key,point) {
-    if(!validPoint(point))return;
-    lookups[key]?.abort();points[key]=structuredClone(point);/** @type {HTMLInputElement} */(inputs[key]).value=point.label;
+    if(!(key in points)||!validPoint(point))return;
+    lookups[key]?.abort();points[key]=structuredClone(point);points[key].label=humanPlaceLabel(point.label,t('mapPin'));/** @type {HTMLInputElement} */(inputs[key]).value=points[key].label;stopPicking();
     lists[key].replaceChildren();lists[key].hidden=true;invalidate();renderPoint(key);map.setPoints(points.origin,points.destination);onFeedback('');
   }
-  function renderPickButtons() {document.querySelectorAll('[data-pick-point]').forEach(button=>button.setAttribute('aria-pressed',String(/** @type {HTMLElement} */(button).dataset.pickPoint===pickTarget)));}
+  function renderPickButtons() {document.body.dataset.picking=String(Boolean(pickTarget));document.querySelectorAll('[data-pick-point]').forEach(button=>button.setAttribute('aria-pressed',String(/** @type {HTMLElement} */(button).dataset.pickPoint===pickTarget)));}
   async function lookup(key) {
     const input=/** @type {HTMLInputElement} */(inputs[key]);
-    const coordinates=parseCoordinateInput(input.value);
-    if(coordinates){setPoint(key,{label:input.value.trim(),coordinates:/** @type {[number,number]} */(coordinates)});return;}
+    // Coordinates are an internal representation; the input only accepts places.
+    if(parseCoordinateInput(input.value)){onFeedback(t('locationMissing'));input.focus();return;}
     const query=input.value.trim();
     if(query.length<3||query.length>200){onFeedback(t('locationMissing'));input.focus();return;}
     lookups[key]?.abort();const lookupController=new AbortController();lookups[key]=lookupController;
@@ -59,14 +79,14 @@ export function createPrecisePlanner({t,getLanguage,getPreferences,onBusy,onChan
       box.innerHTML=`<p class="match-heading">${escaped(t('chooseLocation'))}</p>`;
       candidates.forEach(candidate=>{
         const button=document.createElement('button');button.type='button';button.className='location-match';
-        button.innerHTML=`${icon('pin')}<span>${escaped(candidate.label)}<small>${candidate.coordinates[1].toFixed(5)}, ${candidate.coordinates[0].toFixed(5)} · IGN</small></span>${icon('arrow')}`;
+        button.innerHTML=`${icon('pin')}<span>${escaped(humanPlaceLabel(candidate.label,t('mapPin')))}<small>${escaped(candidate.source?.name??'IGN')}</small></span>${icon('arrow')}`;
         button.addEventListener('click',()=>setPoint(key,candidate));box.append(button);
       });
     } catch {if(!lookupController.signal.aborted)box.textContent=t('locationUnavailable');}
     finally {if(lookups[key]===lookupController)lookups[key]=null;}
   }
   Object.entries(inputs).forEach(([key,node])=>{
-    node.addEventListener('input',()=>{lookups[key]?.abort();points[key]=null;lists[key].hidden=true;renderPoint(key);invalidate();map.setPoints(points.origin,points.destination);onFeedback(t('locationChanged'));});
+    node.addEventListener('input',()=>{stopPicking();lookups[key]?.abort();points[key]=null;lists[key].hidden=true;renderPoint(key);invalidate();map.setPoints(points.origin,points.destination);onFeedback(t('locationChanged'));});
     node.addEventListener('keydown',event=>{if(/** @type {KeyboardEvent} */(event).key==='Enter'){event.preventDefault();void lookup(key);}});
   });
   document.querySelectorAll('[data-lookup-point]').forEach(button=>button.addEventListener('click',()=>{void lookup(/** @type {HTMLElement} */(button).dataset.lookupPoint);}));
@@ -86,9 +106,6 @@ export function createPrecisePlanner({t,getLanguage,getPreferences,onBusy,onChan
   }
   output.addEventListener('click',event=>{const button=event.target instanceof Element?event.target.closest('[data-road-id]'):null;if(button instanceof HTMLButtonElement){selectedId=button.dataset.roadId;render();onReady('choice');}});
   async function plan({preferredId=''}={}) {
-    for(const key of ['origin','destination']) {
-      if(!points[key]){const coordinates=parseCoordinateInput(/** @type {HTMLInputElement} */(inputs[key]).value);if(coordinates)setPoint(key,{label:/** @type {HTMLInputElement} */(inputs[key]).value.trim(),coordinates:/** @type {[number,number]} */(coordinates)});}
-    }
     if(!validPoint(points.origin)||!validPoint(points.destination)){onFeedback(t('locationMissing'));return 'failed';}
     controller?.abort();const requestController=new AbortController();controller=requestController;const requestGeneration=++generation;
     onFeedback('');onBusy(true,points.destination.label);
@@ -106,5 +123,11 @@ export function createPrecisePlanner({t,getLanguage,getPreferences,onBusy,onChan
   }
   function snapshot() {return result&&chosenRoute()?{origin:structuredClone(points.origin),destination:structuredClone(points.destination),result:structuredClone(result),selectedRouteId:selectedId}:null;}
   function restore(draft) {if(!validPoint(draft.origin)||!validPoint(draft.destination))throw new Error('draft');setPoint('origin',draft.origin);setPoint('destination',draft.destination);if(draft.result?.routes?.length){result=structuredClone(draft.result);restoredUnverified=true;selectedId=draft.selectedRouteId;map.setRoutes(result.routes,selectedId);render();}}
-  return {plan,render,snapshot,restore,getPoint:key=>points[key]?structuredClone(points[key]):null,setPoint,refresh:()=>{renderPoint('origin');renderPoint('destination');render();map.fit();},cancel:()=>{generation++;controller?.abort();},reset:()=>{for(const key of ['origin','destination']){lookups[key]?.abort();points[key]=null;/** @type {HTMLInputElement} */(inputs[key]).value='';lists[key].hidden=true;renderPoint(key);}invalidate();map.setPoints(null,null);},fit:()=>map.fit()};
+  function swap() {
+    for(const key of ['origin','destination'])lookups[key]?.abort();
+    stopPicking();[points.origin,points.destination]=[points.destination,points.origin];
+    for(const key of ['origin','destination']){inputs[key].value=points[key]?.label??'';lists[key].replaceChildren();lists[key].hidden=true;renderPoint(key);}
+    invalidate();map.setPoints(points.origin,points.destination);onFeedback('');
+  }
+  return {setActive:active=>{if(!active)stopPicking();map.setActive(active);},swap,focusUserLocation:(point,accuracyMeters)=>map.focusUserLocation(point,accuracyMeters),setUserLocation:(point,accuracyMeters)=>map.setUserLocation(point,accuracyMeters),plan,render,snapshot,restore,getPoint:key=>points[key]?structuredClone(points[key]):null,setPoint,refresh:()=>{renderPoint('origin');renderPoint('destination');render();map.fit();},cancel:()=>{generation++;controller?.abort();},reset:()=>{stopPicking();map.setUserLocation(null);for(const key of ['origin','destination']){lookups[key]?.abort();points[key]=null;/** @type {HTMLInputElement} */(inputs[key]).value='';lists[key].hidden=true;renderPoint(key);}invalidate();map.setPoints(null,null);},fit:()=>map.fit()};
 }

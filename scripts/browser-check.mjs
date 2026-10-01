@@ -26,13 +26,15 @@ async function planning(action) {
 }
 try {
   await page.goto(url);
-  await page.click('[data-planning-mode="sample"]');
+  await page.locator('#trip-preferences').evaluate(element=>element.open=true);
+  await page.click('button[data-planning-mode="sample"]');
   await page.locator('.plan-card').first().waitFor();
   await page.locator('.contact-card').first().waitFor();
   assert.equal(await page.locator('.plan-card').count(),3);
   assert.equal(await page.locator('.pick-label').count(),1);
   assert.equal(await page.locator('.contact-card a[href^="tel:"]').count(),4);
-  assert.match(await page.locator('.preview-notice').innerText(),/illustrative/);
+  assert.match(await page.locator('#sample-route-note').innerText(),/Sample/);
+  assert.match(await page.locator('#route-meta').innerText(),/sample/i);
   test('Comparison and contact disclosure','Three distinct options; one recommendation; four real sourced hotel telephone links; sample disclosure.');
 
   for (const width of [320,390,768,1440]) {
@@ -50,6 +52,7 @@ try {
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   await page.click('#language-switch');
   test('French interface','French navigation, controls, comparison and stay notes render.');
+  await page.setViewportSize({width:1440,height:1000});
 
   await page.selectOption('[name="adults"]','1');
   await page.selectOption('[name="rooms"]','2');
@@ -101,6 +104,7 @@ try {
   assert.doesNotMatch(await page.locator('.fuel-row').innerText(),/room availability/);
   test('Food, service contacts and fuel warnings','Unmatched food explicitly disclosed; three commercial aire phones separated from charger support; fixture price retains three decimals and stale/shortage warning.');
 
+  await page.click('[data-view="planner"]');
   await page.selectOption('[name="vehicle"]','ev');
   await planning(()=>page.click('.plan-submit'));
   assert.match(await page.locator('.plan-card').first().innerText(),/Some costs unconfirmed/);
@@ -138,7 +142,8 @@ try {
 
   await page.evaluate(()=>navigator.serviceWorker.ready);
   await page.reload();
-  await page.click('[data-planning-mode="sample"]');
+  await page.locator('#trip-preferences').evaluate(element=>element.open=true);
+  await page.click('button[data-planning-mode="sample"]');
   await page.locator('.plan-card').first().waitFor();
   assert.ok(await page.evaluate(()=>Boolean(navigator.serviceWorker.controller)));
   const cacheKeys=await page.evaluate(async()=>{const keys=await caches.keys();return (await Promise.all(keys.map(async key=>(await (await caches.open(key)).keys()).map(request=>new URL(request.url).pathname)))).flat();});

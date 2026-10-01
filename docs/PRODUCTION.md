@@ -1,0 +1,70 @@
+# Production delivery gates
+
+This repository can run a hardened road planner behind HTTPS. It has not been deployed, and the full trip-cost/booking product is not production complete. Configuration approval is separate from runtime verification.
+
+## Runtime and operator configuration
+
+Run Node 22 or newer. `HOST` defaults to `127.0.0.1`; `PORT` defaults to `4173`. Container defaults bind `0.0.0.0` only on a private network. The application uses no installed Node dependencies. SIGTERM drains idle connections and bounds shutdown to ten seconds.
+
+| Setting | Effect |
+| --- | --- |
+| `NODE_ENV=production` | Public reference routing disabled; HSTS enabled. |
+| `TRIP_OSRM_BASE_URL` | Operator-owned OSRM service base, e.g. `https://roads.example/engine`. Server appends `/route/v1/driving/`. No credentials, queries or fragments allowed. HTTPS required. Public OSRM demo hosts explicitly rejected. |
+| `TRIP_OSRM_ALLOW_PRIVATE_HTTP=true` | Allows HTTP only for literal private IPv4 addresses, loopback or the exact Docker service `osrm`. Use on an isolated private network. |
+| `TRIP_GEOGRAPHY_ENABLED=false` | Disables address, reverse address and road queries. |
+| `TRIP_IGN_USAGE_APPROVED=true` | Enables IGN address/reverse queries in production after operator review. This is an attestation, not an IGN credential or granted permission. |
+| `TRIP_REFERENCE_ROUTING_ENABLED=false` | Disables the development reference server; no effect on a separately configured OSRM backend. |
+| `TRIP_VISUAL_RIGHTS_APPROVED=true` | Operator attests approved display rights for the current hotel photos/operator logos and map data. Review every source in `VISUAL-SOURCES.md`. |
+| `TRIP_PRIVACY_APPROVED=true` | Operator attests completed deployment-specific privacy review. |
+| `TRIP_TRUST_PROXY=true` | Trusts a valid `X-Miloroute-Client-IP` for rate limiting. Enable only behind the supplied private proxy, which overwrites the header; never expose the app port publicly. |
+
+`GET /api/health` is process liveness, with provider capabilities. It performs no paid or external probes. `productionReady` remains false while the full product gates remain open; `deploymentConfigured` reflects operator configuration. `GET /api/readiness` returns 503 for missing configuration/rights/privacy gates, 200 when those declarations are supplied. `upstreamHealth: not-probed` makes clear that this endpoint does not prove routing coverage, freshness or third-party availability. Monitor upstream behavior with an explicit staging synthetic route, not high-rate liveness checks.
+
+## Address and selected pin contract
+
+- `GET /api/geocode?q=address` sends the explicit query to fixed IGN search, at most five candidates.
+- `GET /api/reverse?lon=…&lat=…` accepts exactly one numeric longitude/latitude pair and queries fixed IGN reverse. It searches one address within a 200 m circle.
+- Reverse response: `{status,candidates,source,coverage,disclosure,fetchedAt,fromCache}`. Each candidate contains `id,label,coordinates,precision,distanceMeters,source`. The returned address coordinates identify the nearest reported address. Preserve the user's original pin/GPS point for routing and display its nearest-address label; do not claim that this is a verified entrance.
+- No match stays `no-results`; provider failures stay `unavailable`; no demo location fallback. GPS is requested by a deliberate user action and remains same-origin under Permissions-Policy.
+- IGN search/reverse share a single per-process ten-per-second maximum lane, with coalescing and a bounded 100-entry five-minute memory cache. Road lookups are limited to one-per-second per process, seven-second timeout, 2 MiB maximum response. Both reject redirects. Routes keep geometry-derived IDs and unknown toll/fuel/charging prices.
+
+The [official IGN geocoding guide](https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/geocodage/) specifies 50 requests/second per IP (checked 1 October 2026). Keep aggregate traffic across replicas sharing an egress IP below that limit. [IGN CGU](https://cartes.gouv.fr/cgu/) require adherence to each dataset's license: accessing an endpoint does not grant blanket display/redistribution rights. Review PLAN IGN V2 metadata and its reuse attribution before launch. The map keeps IGN/Géoplateforme attribution and does not cache upstream tiles offline.
+
+## HTTPS + private self-hosted routing recipe
+
+The supplied Compose stack contains the app, Caddy HTTPS ingress and private OSRM. This is a recipe, not a deployed service. No app or OSRM ports are publicly published. App/OSRM run read-only, without capabilities; their files run under unprivileged users. Images must be audited and pinned to digests in release configuration.
+
+1. Copy `deployment/.env.example` to ignored `deployment/.env`. Set the domain, certificate email and audited Node/OSRM/Caddy image digests. Do not set rights/privacy approval flags until their reviews are recorded.
+2. Prepare an appropriately licensed regional `.osm.pbf` under ignored `deployment/osrm-data/region.osm.pbf`. The extract must cover every supported trip, including cross-border corridors. Preserve dataset attribution, extraction date and replication timestamp. Do not silently use a France-only graph for Barcelona trips.
+3. Follow the official [OSRM MLD preprocessing pipeline](https://github.com/Project-OSRM/osrm-backend#using-docker) using the same image digest for extraction and serving:
+
+```sh
+# Set these to your audited digest and absolute data directory first.
+docker run --rm -v "$OSRM_DATA:/data" "$OSRM_IMAGE" osrm-extract -p /opt/car.lua /data/region.osm.pbf
+docker run --rm -v "$OSRM_DATA:/data" "$OSRM_IMAGE" osrm-partition /data/region.osrm
+docker run --rm -v "$OSRM_DATA:/data" "$OSRM_IMAGE" osrm-customize /data/region.osrm
+```
+
+Generated `region.osrm.*` files must be readable by UID 65532. Preprocessing time, disk and memory scale with coverage; size infrastructure from an actual chosen extract and measured load. Replace graphs atomically using a fully prepared versioned directory; retain the previous graph and image digest for rollback.
+
+4. From repository root, validate `docker compose --env-file deployment/.env -f deployment/compose.yaml config --quiet`, then launch `docker compose --env-file deployment/.env -f deployment/compose.yaml up -d --build` on staging. Configure DNS/firewall ports 80/443. Caddy manages TLS; its data volume contains certificate material and needs protected backup.
+5. Verify health, readiness, actual route coverage, fresh address/pin behavior, unknown cost labels, external navigation app handoff, service worker update/offline handling and real iOS/Android devices. Confirm no route-query logging. OSRM/Caddy operation must retain the same privacy discipline as the app; audit upstream logging before enabling production.
+6. Add monitoring/alerts, tested rollback, image vulnerability scans, disk/graph refresh scheduling, safe log retention, status page and a real load/capacity test. These operational checks remain required before deployment.
+
+The Node API allows 60 requests/minute per client in production, keeps at most 10,000 rate buckets and expires them after one minute. Unknown `X-Forwarded-For` is ignored. Cross-site API reads/submissions are rejected; JSON bodies are capped at 16 KiB; request/header timeouts and socket request caps are set. Addresses/provider credentials are never logged by this application. Caddy access logs are disabled. In a multi-replica deployment enforce a shared edge limit and provider egress budget; per-process controls alone are insufficient.
+
+## Open full-product gates
+
+| Gate | Current evidence / required result |
+| --- | --- |
+| Road service | Configurable OSRM API and Docker recipe. Audit chosen extract, run staging routes and load/refresh/rollback checks. No traffic-aware live ETA. |
+| Maps/photos/logos | Attribution and source registry exist. Obtain/verify display rights per asset and dataset, including external hotlink reliability. |
+| Hotel inventory/booking | Contact handoff exists. Contract/API credentials, live price/inventory and booking reconciliation remain unconfigured. |
+| Toll/energy trip costs | Prices stay unknown on road routes. Add an appropriately licensed vehicle/class/time-sensitive source and meaningful cost-model verification. |
+| EV reliability | Official reported connector data exists with freshness/uncertainty. Verify coverage and source service behavior; do not claim guaranteed availability or reservation. |
+| Mobile release | Browser device APIs and external maps can be used. Test actual iOS/Android secure origins, install behavior, denied permissions, background restrictions and navigation handoff before a native/store release. |
+| Operations | No production DNS, TLS, approved assets, selected graph or deployment has been supplied. Staging and operational acceptance remain open. |
+
+## Verification recorded this iteration
+
+Reverse lookup returned a real nearest address from IGN (`ready`, nearest address 14 m away). Deterministic backend tests cover fixed upstreams, coordinate validation, route identity, forbidden configuration, failure/timeout/size limits, rate limits, origin restrictions, same-origin GPS permission, and honest readiness gates. Compose configuration validates. The first Docker Hub metadata lookup timed out. A bounded retry successfully built the Node 22 image; a read-only, unprivileged local container with all capabilities dropped passed its health check. `/api/health` returned 200, `/api/readiness` correctly returned 503 for unconfigured production gates, and same-origin GPS policy was verified. This is local container evidence, not a hosted deployment or OSRM-graph validation. No self-hosted national graph or production deployment is claimed.

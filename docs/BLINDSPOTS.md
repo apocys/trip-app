@@ -133,3 +133,15 @@ Country-specific legal restrictions, mobile privacy, consumer booking/payment te
 - Official photos and marks still require a production display-rights assessment. Image failures keep contacts usable; a property photograph is not an offer for a particular room. No logo implies a commercial partnership.
 - Shell updates must cache every imported module together. Maps, remote photographs, APIs and charging/fuel observations stay outside offline caches; saved previews remain historical evidence requiring a recheck.
 - The supplied animation scripts and supplier validation reports are reference material. Rendered motion needs its own cancellation, viewport, hidden-tab, reduced-motion and explicit-pause checks. The archived model is not a mobile GPU performance benchmark.
+
+## Mobile integration findings
+
+These are concrete regression boundaries from the current build:
+
+- Keep sample and precise map context separate. Switching to a fictional corridor must suppress old precise geometry, endpoint labels and GPS actions while retaining the saved precise state.
+- Serialize GET coordinates to the API’s supported precision while preserving the original numeric pin/fix for routing. A nearby reverse address is a label, not an entrance or substitute coordinate.
+- Observe actual panel transitions when fitting the map. Address controls, bottom sheets, category chips and attribution must not mask either endpoint.
+- Cancel pending native GPS synchronously before retries; revoke pending consent and reject late callbacks. Browser adapter tests do not substitute for the remaining native runtime acceptance check.
+- Require native JavaScript confirmation handling for saved-trip deletion, and align the minimum OS version with transient-user-activation support (iOS 16.4+ here).
+- “Device alerts enabled” must correspond to an implemented granted-only notification path. A failed share needs a separate Copy action with a fresh tap.
+- A valid local container or simulator build cannot establish real toll/hotel prices, a live routing graph, provider usage rights, signing or physical-device behavior.

@@ -1,8 +1,10 @@
 import { createHash } from 'node:crypto';
+import { isIP } from 'node:net';
 import { RequestError } from '../shared/planner.mjs';
 
 // Origins and paths are code-owned. Client input never selects a URL or profile.
 export const GEOCODE_ENDPOINT = 'https://data.geopf.fr/geocodage/search';
+export const REVERSE_ENDPOINT = 'https://data.geopf.fr/geocodage/reverse';
 export const ROUTE_ENDPOINT = 'https://routing.openstreetmap.de/routed-car/route/v1/driving/';
 export const GEOCODE_SOURCE = Object.freeze({ name: 'IGN Géoplateforme · BAN / BD TOPO', url: 'https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/geocodage/', attribution: 'IGN · Base Adresse Nationale · BD TOPO' });
 export const ROUTE_SOURCE = Object.freeze({ name: 'OSRM · FOSSGIS reference server', url: 'https://routing.openstreetmap.de/about.html', attribution: '© OpenStreetMap contributors · OSRM · FOSSGIS', fixMapUrl: 'https://www.openstreetmap.org/fixthemap' });
@@ -13,6 +15,31 @@ const idFor = value => createHash('sha256').update(value).digest('hex').slice(0,
 
 export function validCoordinates(value) {
   return Array.isArray(value) && value.length === 2 && value.every(n => typeof n === 'number' && Number.isFinite(n)) && Math.abs(value[0]) <= 180 && Math.abs(value[1]) <= 90;
+}
+
+export function validateReverseQuery(lon, lat) {
+  const numeric = value => typeof value === 'string' && /^[+-]?\d{1,3}(?:\.\d{1,12})?$/.test(value);
+  if (!numeric(lon) || !numeric(lat) || !validCoordinates([Number(lon), Number(lat)])) {
+    throw new RequestError('Use valid longitude and latitude.', ['lon', 'lat'], 'INVALID_REVERSE_QUERY');
+  }
+  return [Number(lon), Number(lat)];
+}
+
+/** Only operator configuration can select this destination; it is never client input. */
+export function routingConfiguration(env = process.env) {
+  const production = env.NODE_ENV === 'production';
+  const raw = env.TRIP_OSRM_BASE_URL;
+  if (!raw) return { endpoint: ROUTE_ENDPOINT, configured: false, mode: 'reference', enabled: !production && env.TRIP_REFERENCE_ROUTING_ENABLED !== 'false' };
+  let url;
+  try { url = new URL(raw); } catch { throw new Error('TRIP_OSRM_BASE_URL must be an absolute service URL.'); }
+  const localHost = ['localhost', '127.0.0.1', '[::1]', 'osrm'].includes(url.hostname) || (isIP(url.hostname) === 4 && /^(?:10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)/.test(url.hostname));
+  if (url.username || url.password || url.search || url.hash || (url.protocol !== 'https:' && !(url.protocol === 'http:' && localHost && env.TRIP_OSRM_ALLOW_PRIVATE_HTTP === 'true'))) {
+    throw new Error('Routing requires HTTPS, or explicitly approved private HTTP without credentials or query parameters.');
+  }
+  if (['routing.openstreetmap.de', 'router.project-osrm.org'].includes(url.hostname)) throw new Error('Public reference routing servers cannot be configured as a production backend.');
+  const prefix = url.pathname.replace(/\/+$/, '');
+  url.pathname = `${prefix}/route/v1/driving/`;
+  return { endpoint: url.href, configured: true, mode: 'configured', enabled: true };
 }
 
 export function validateGeocodeQuery(value) {
@@ -59,13 +86,13 @@ async function boundedJson(fetchImpl, url, timeoutMs, byteLimit) {
   } finally { clearTimeout(timer); controller.abort(); }
 }
 
-/** Ephemeral caches only. Public reference routes are never a production navigation backend. */
+/** Ephemeral caches only. Production uses an operator-configured road service; public reference routes remain development-only. */
 export function createGeographyProvider({ fetchImpl = globalThis.fetch, now = () => Date.now(), timeoutMs = 7000, cacheMs = 300000,
-  enabled = process.env.TRIP_GEOGRAPHY_ENABLED !== 'false' && process.env.NODE_ENV !== 'production',
-  routingEnabled = process.env.TRIP_REFERENCE_ROUTING_ENABLED !== 'false' && process.env.NODE_ENV !== 'production', lanes = sharedLanes } = {}) {
+  enabled = process.env.TRIP_GEOGRAPHY_ENABLED !== 'false' && (process.env.NODE_ENV !== 'production' || process.env.TRIP_IGN_USAGE_APPROVED === 'true'),
+  routing = routingConfiguration(), routingEnabled = routing.enabled, lanes = sharedLanes } = {}) {
   const cache = new Map(); const pending = new Map();
   async function lookup(kind, key, base, url, transform, allowed) {
-    if (!allowed) return { ...base, status: 'disabled', message: 'This development provider is disabled.', fetchedAt: null, fromCache: false };
+    if (!allowed) return { ...base, status: 'disabled', message: 'This provider is not enabled for this deployment.', fetchedAt: null, fromCache: false };
     const cached = cache.get(key);
     if (cached && now() - cached.at < cacheMs) return { ...base, ...cached.data, fromCache: true };
     if (pending.has(key)) return { ...base, ...await pending.get(key) };
@@ -103,13 +130,30 @@ export function createGeographyProvider({ fetchImpl = globalThis.fetch, now = ()
       return { status: candidates.length ? 'ready' : 'no-results', candidates };
     }, enabled);
   }
+  async function reverse(coordinates) {
+    if (!validCoordinates(coordinates)) throw new RequestError('Use valid longitude and latitude.', ['lon', 'lat'], 'INVALID_REVERSE_QUERY');
+    const url = new URL(REVERSE_ENDPOINT);
+    url.searchParams.set('lon', String(coordinates[0])); url.searchParams.set('lat', String(coordinates[1]));
+    url.searchParams.set('index', 'address'); url.searchParams.set('limit', '1');
+    url.searchParams.set('searchgeom', JSON.stringify({ type: 'Circle', coordinates, radius: 200 }));
+    return lookup('geocode', `reverse:${coordinates.join(',')}`, { candidates: [], source: GEOCODE_SOURCE, coverage: 'France', disclosure: 'Nearest reported address within 200 metres, not a confirmed entrance. Selected coordinates are sent to IGN.' }, url.href, payload => {
+      if (payload?.type !== 'FeatureCollection' || !Array.isArray(payload.features)) throw new Error('provider-format');
+      const candidates = payload.features.slice(0, 1).flatMap(feature => {
+        const label = cleanText(feature?.properties?.label); const point = feature?.geometry?.coordinates;
+        if (!label || feature?.geometry?.type !== 'Point' || !validCoordinates(point)) return [];
+        const distance = feature?.properties?.distance;
+        return [{ id: `ign-${idFor(`${label}:${point.join(',')}`)}`, label, coordinates: point, source: GEOCODE_SOURCE, precision: feature.properties.type === 'housenumber' ? 'address' : 'place', distanceMeters: typeof distance === 'number' && Number.isFinite(distance) && distance >= 0 ? Math.round(distance) : null }];
+      });
+      return { status: candidates.length ? 'ready' : 'no-results', candidates };
+    }, enabled);
+  }
   async function route(value) {
     const { origin, destination } = validateRouteRequest(value);
     const pair = `${origin.coordinates.join(',')};${destination.coordinates.join(',')}`;
-    const url = new URL(`${ROUTE_ENDPOINT}${pair}`);
+    const url = new URL(`${routing.endpoint}${pair}`);
     url.searchParams.set('alternatives', 'true'); url.searchParams.set('overview', 'simplified'); url.searchParams.set('geometries', 'geojson'); url.searchParams.set('steps', 'false'); url.searchParams.set('radiuses', '1000;1000');
-    return lookup('route', `route:${pair}`, { routes: [], origin, destination, source: ROUTE_SOURCE, traffic: 'unknown', dataMode: 'provider-reference',
-      disclosure: 'Development route preview, not navigation or a live ETA. No traffic, toll prices, hotel inventory or EV availability. Coordinates are sent to FOSSGIS, whose server logs requests.' }, url.href, payload => {
+    return lookup('route', `route:${pair}`, { routes: [], origin, destination, source: routing.configured ? { ...ROUTE_SOURCE, name: 'OSRM · configured road service', url: 'https://project-osrm.org/', attribution: '© OpenStreetMap contributors · OSRM' } : ROUTE_SOURCE, traffic: 'unknown', dataMode: 'provider-reference', providerMode: routing.mode,
+      disclosure: routing.configured ? 'Road estimate, not navigation or a live ETA. No traffic, toll prices or hotel inventory. Coordinates are sent to the configured routing service.' : 'Development route preview, not navigation or a live ETA. No traffic, toll prices, hotel inventory or EV availability. Coordinates are sent to FOSSGIS, whose server logs requests.' }, url.href, payload => {
       if (payload?.code === 'NoRoute' || payload?.code === 'NoSegment') return { status: 'no-route', routes: [] };
       if (payload?.code !== 'Ok' || !Array.isArray(payload.routes)) throw new Error('provider-format');
       const routes = payload.routes.slice(0, 3).map((candidate, index) => {
@@ -122,5 +166,5 @@ export function createGeographyProvider({ fetchImpl = globalThis.fetch, now = ()
       return { status: routes.length ? 'ready' : 'no-route', routes, snappedPoints };
     }, enabled && routingEnabled);
   }
-  return { geocode, route };
+  return { geocode, reverse, route, capabilities: () => ({ geocoding: enabled ? 'enabled' : 'disabled', reverseGeocoding: enabled ? 'enabled' : 'disabled', routing: enabled && routingEnabled ? routing.mode : 'disabled', traffic: 'unavailable', tollPrices: 'unconfigured', hotelInventory: 'unconfigured', navigation: 'external-app-handoff' }) };
 }

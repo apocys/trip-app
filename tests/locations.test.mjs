@@ -28,3 +28,107 @@ test('corrupt saved preferences are excluded before the reopening handler can re
  assert.deepEqual(readRoadDrafts(store),[]);
  for(const altered of [{...preferences(),departureDate:'2026-02-30'},{...preferences(),party:{adults:'2',children:0,rooms:1}},{...preferences(),preferences:{...preferences().preferences,foodPreferences:'halal'}}])assert.equal(validRoadPreferences(altered),false);
 });
+
+// A small DOM surface exercises planner state and asynchronous provider races.
+// It intentionally never renders tiles or asks the operating system for GPS.
+function plannerDom() {
+ const globals=['document','requestAnimationFrame','cancelAnimationFrame','ResizeObserver','matchMedia','fetch'];
+ const originals=new Map(globals.map(key=>[key,Object.getOwnPropertyDescriptor(globalThis,key)]));
+ class Node {
+  constructor(){this.value='';this.hidden=false;this.dataset={};this.listeners=new Map();this.attributes=new Map();this.children=[];this.clientWidth=600;this.clientHeight=400;this.classList={add(){},remove(){},toggle(){}};this.style={};this.innerHTML='';this.textContent='';}
+  addEventListener(type,listener){this.listeners.set(type,listener);}
+  removeEventListener(){}
+  setAttribute(key,value){this.attributes.set(key,value);}
+  append(...nodes){this.children.push(...nodes);}
+  replaceChildren(...nodes){this.children=nodes;}
+  remove(){}
+  focus(){}
+  scrollIntoView(){}
+  getBoundingClientRect(){return this.box??{left:0,top:0,right:this.clientWidth,bottom:this.clientHeight,width:this.clientWidth,height:this.clientHeight};}
+  fire(type,detail={}){return this.listeners.get(type)?.({preventDefault(){},...detail});}
+ }
+ const ids=new Map(['location-origin','location-destination','origin-matches','destination-matches','origin-confirmed','destination-confirmed','road-options','road-details','road-map'].map(id=>[id,new Node()]));
+ const mapNodes=new Map(['.route-map__viewport','.route-map__tiles','svg','.route-map__status','.route-map__coordinates','.route-map__attribution'].map(key=>[key,new Node()]));
+ ids.get('road-map').querySelector=key=>{if(!mapNodes.has(key))mapNodes.set(key,new Node());return mapNodes.get(key);};
+ const overlays=[new Node(),new Node()];
+ const pickButtons=['origin','destination'].map(key=>{const button=new Node();button.dataset.pickPoint=key;return button;});
+ const lookupButtons=['origin','destination'].map(key=>{const button=new Node();button.dataset.lookupPoint=key;return button;});
+ globalThis.document={body:{dataset:{}},getElementById:key=>ids.get(key),querySelectorAll:key=>key==='[data-pick-point]'?pickButtons:key==='[data-lookup-point]'?lookupButtons:key.includes('.journey-panel')?overlays:[],createElement:()=>new Node(),createElementNS:()=>new Node()};
+ let renderFrame=null;globalThis.requestAnimationFrame=callback=>{renderFrame=callback;return 1;};globalThis.cancelAnimationFrame=()=>{};const observers=[];globalThis.ResizeObserver=class{constructor(callback){this.callback=callback;this.observed=[];observers.push(this);}observe(node){this.observed.push(node);}disconnect(){}};globalThis.matchMedia=()=>({matches:true});
+ return {ids,pickButtons,lookupButtons,overlays,resizeOverlays(){for(const observer of observers)if(observer.observed.some(node=>overlays.includes(node)))observer.callback();},viewport:mapNodes.get('.route-map__viewport'),svg:mapNodes.get('svg'),flush(){const callback=renderFrame;renderFrame=null;callback?.();},restore(){for(const [key,descriptor]of originals){if(descriptor)Object.defineProperty(globalThis,key,descriptor);else delete globalThis[key];}}};
+}
+
+test('map pins retain exact coordinates through reverse lookup, ignore stale results and swap safely',async()=>{
+ const dom=plannerDom();
+ try {
+  const {createPrecisePlanner}=await import('../public/locations.mjs');
+  let release;const requests=[];
+  globalThis.fetch=(url,options)=>{requests.push({url,signal:options.signal});return new Promise(resolve=>{release=payload=>resolve({ok:true,json:async()=>payload});});};
+  const changes=[],feedback=[];
+  const planner=createPrecisePlanner({t:key=>key==='mapPin'?'Map pin':key,getLanguage:()=> 'en',getPreferences:()=>({maxDailyDrivingHours:6}),onBusy(){},onChange:value=>changes.push(value),onFeedback:value=>feedback.push(value),onReady(){}});
+  dom.ids.get('location-origin').value='48.8566, 2.3522';
+  dom.lookupButtons[0].fire('click');await Promise.resolve();
+  assert.equal(requests.length,0);assert.equal(await planner.plan(),'failed');assert.equal(planner.getPoint('origin'),null);
+  dom.pickButtons[0].fire('click');assert.equal(document.body.dataset.picking,'true');
+  dom.viewport.fire('keydown',{key:'Enter'});
+  assert.equal(document.body.dataset.picking,'false');
+  const initial=planner.getPoint('origin');assert.equal(initial.label,'Map pin');assert.ok(initial.coordinates.every(Number.isFinite));
+  assert.match(requests[0].url,/^\/api\/reverse\?lon=/);
+  const reverseUrl=new URL(requests[0].url,'https://app.test');
+  assert.match(reverseUrl.searchParams.get('lon'),/^-?\d+\.\d{8}$/);assert.match(reverseUrl.searchParams.get('lat'),/^-?\d+\.\d{8}$/);
+  const stale=release;
+  planner.setPoint('origin',{label:'10 Rue de Paris',coordinates:[2,48]});assert.equal(requests[0].signal.aborted,true);
+  stale({status:'ready',candidates:[{label:'Stale address',coordinates:[3,47]}]});await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(planner.getPoint('origin').label,'10 Rue de Paris');
+  dom.pickButtons[0].fire('click');dom.viewport.fire('keydown',{key:'Enter'});
+  const exact=planner.getPoint('origin').coordinates;
+  release({status:'ready',candidates:[{label:'Nearby door',coordinates:[exact[0]+.001,exact[1]+.001]}]});await new Promise(resolve=>setImmediate(resolve));
+  assert.deepEqual(planner.getPoint('origin').coordinates,exact);assert.equal(planner.getPoint('origin').label,'Map pin · Nearby door');
+  assert.doesNotMatch(dom.ids.get('origin-confirmed').innerHTML,/\d+\.\d+\s*,/);
+  planner.setPoint('destination',{label:'Lyon (45.757800, 4.832000)',coordinates:[4.832,45.7578]});
+  planner.swap();assert.equal(planner.getPoint('origin').label,'Lyon');assert.deepEqual(planner.getPoint('destination').coordinates,exact);assert.equal(planner.snapshot(),null);
+  globalThis.fetch=async()=>({ok:true,json:async()=>({status:'ready',routes:[{id:'road',distanceMeters:450000,durationSeconds:18000,geometry:{type:'LineString',coordinates:[planner.getPoint('origin').coordinates,planner.getPoint('destination').coordinates]}}]})});
+  assert.equal(await planner.plan(),'success');planner.setUserLocation({label:'Current location',coordinates:[4,46]},25);dom.flush();
+  assert.equal(dom.svg.children.filter(node=>node.attributes.get('class')==='route-map__gps').length,1);
+  assert.equal(dom.svg.children.filter(node=>node.attributes.get('class')==='route-map__accuracy').length,1);
+  assert.match(dom.viewport.attributes.get('aria-label'),/Lyon.*Nearby door/);assert.doesNotMatch(dom.viewport.attributes.get('aria-label'),/\d+\.\d+\s*,/);
+  const preserved=planner.snapshot();planner.focusUserLocation({label:'Current fix',coordinates:[3,46]},40);dom.flush();
+  assert.deepEqual(planner.snapshot(),preserved);
+  const gps=dom.svg.children.find(node=>node.attributes.get('class')==='route-map__gps');assert.equal(Number(gps.attributes.get('cx')),300);assert.equal(Number(gps.attributes.get('cy')),200);
+  planner.setActive(false);dom.flush();
+  assert.equal(dom.svg.children.length,0);assert.doesNotMatch(dom.viewport.attributes.get('aria-label'),/Lyon|Nearby door|Current location/);assert.deepEqual(planner.snapshot(),preserved);
+  planner.setActive(true);dom.flush();assert.equal(dom.svg.children.filter(node=>node.attributes.get('class')==='route-map__route route-map__route--selected').length,1);
+  dom.pickButtons[1].fire('click');planner.setActive(false);assert.equal(document.body.dataset.picking,'false');planner.setActive(true);
+  dom.pickButtons[1].fire('click');planner.reset();assert.equal(document.body.dataset.picking,'false');assert.equal(planner.getPoint('origin'),null);assert.equal(planner.getPoint('destination'),null);
+ } finally {dom.restore();}
+});
+
+test('animated mobile trip-sheet height changes refit both pins into the exposed map',async()=>{
+ const dom=plannerDom();
+ try{
+  const {createPrecisePlanner}=await import('../public/locations.mjs');
+  dom.viewport.clientWidth=390;dom.viewport.clientHeight=786;dom.viewport.box={left:0,top:58,right:390,bottom:844,width:390,height:786};
+  dom.overlays[0].box={left:12,top:70,right:378,bottom:299,width:366,height:229};
+  const sheet=top=>({left:0,top,right:390,bottom:779,width:390,height:779-top});
+  dom.overlays[1].box=sheet(724);
+  globalThis.fetch=async()=>({ok:true,json:async()=>({status:'ready',routes:[{id:'test-paris-lyon',distanceMeters:467400,durationSeconds:18120,geometry:{type:'LineString',coordinates:[[2.2945,48.8584],[4.832,45.7578]]}}]})});
+  const planner=createPrecisePlanner({t:key=>key,getLanguage:()=> 'en',getPreferences:()=>({maxDailyDrivingHours:6}),onBusy(){},onChange(){},onFeedback(){},onReady(){}});
+  planner.setPoint('origin',{label:'Test Eiffel Tower',coordinates:[2.2945,48.8584]});planner.setPoint('destination',{label:'Test Lyon',coordinates:[4.832,45.7578]});await planner.plan();dom.flush();
+  function assertVisible(){
+   const pins=dom.svg.children.filter(node=>node.attributes.has('transform'));
+   assert.equal(pins.length,2);
+   for(const pin of pins){
+    const [x,y]=pin.attributes.get('transform').match(/translate\(([^ ]+) ([^)]+)\)/).slice(1).map(Number);
+    assert.ok(x>=14&&x<=390-14,`pin x ${x} outside map`);
+    assert.ok(y+58-14>=299,`pin y ${y+58} under address panel`);
+    assert.ok(y+58+14<=dom.overlays[1].box.top,`pin y ${y+58} under trip sheet at ${dom.overlays[1].box.top}`);
+   }
+  }
+  assertVisible();
+  // ResizeObserver notifications model successive CSS max-height frames, not a
+  // second explicit fit call. This was the missing signal in the live app.
+  for(const top of [650,570,488.1875,570,650,724,488.1875]){
+   dom.overlays[1].box=sheet(top);dom.resizeOverlays();dom.flush();assertVisible();
+  }
+ }finally{dom.restore();}
+});

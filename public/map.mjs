@@ -12,6 +12,32 @@ export function validCoordinates(value) {
     && value[0] >= -180 && value[0] <= 180 && value[1] >= -90 && value[1] <= 90;
 }
 
+/** Keep geographic storage values out of visible and accessible place names. */
+export function humanPlaceLabel(value, fallback = 'Map pin') {
+  const text=String(value??'').trim();
+  if (/^[+-]?\d{1,3}(?:\.\d+)?\s*[,;]\s*[+-]?\d{1,3}(?:\.\d+)?$/.test(text)) return fallback;
+  return text.replace(/\(?[+-]?\d{1,3}\.\d+\s*[,;]\s*[+-]?\d{1,3}\.\d+\)?/g,'').replace(/\s*[·,;]\s*$/,'').trim()||fallback;
+}
+
+/** A two-finger transform keeps the initial world point under the moving midpoint. */
+export function pinchView(start, points, width, height) {
+  const midpoint=value=>[(value[0][0]+value[1][0])/2,(value[0][1]+value[1][1])/2];
+  const distance=value=>Math.hypot(value[0][0]-value[1][0],value[0][1]-value[1][1]);
+  const initialDistance=distance(start.points),nextDistance=distance(points);
+  if(initialDistance<1||nextDistance<1)return {center:[...start.center],zoom:start.zoom};
+  const zoom=Math.max(MIN_ZOOM,Math.min(MAX_ZOOM,start.zoom+Math.round(Math.log2(nextDistance/initialDistance))));
+  const size=tileSizeFor(width,height),initialScale=size*2**start.zoom,nextScale=size*2**zoom;
+  const initial=midpoint(start.points),next=midpoint(points);
+  const anchor=[start.center[0]+(initial[0]-width/2)/initialScale,start.center[1]+(initial[1]-height/2)/initialScale];
+  return {center:[anchor[0]-(next[0]-width/2)/nextScale,Math.max(0,Math.min(1,anchor[1]-(next[1]-height/2)/nextScale))],zoom};
+}
+
+/** Screen radius of a reported GPS accuracy, adjusted for Mercator latitude. */
+export function accuracyRadius(meters,latitude,zoom,tileSize=256) {
+  if(!Number.isFinite(meters)||meters<0||!Number.isFinite(latitude))return null;
+  return meters*tileSize*2**zoom/(40075016.686*Math.cos(Math.max(-MAX_LATITUDE,Math.min(MAX_LATITUDE,latitude))*Math.PI/180));
+}
+
 /** Coordinates to normalized Web Mercator world coordinates. */
 export function project(coordinates) {
   if (!validCoordinates(coordinates)) throw new RangeError('Invalid longitude or latitude');
@@ -34,7 +60,7 @@ function tileSizeFor(width, height) {
 }
 
 /** Fit geographic points without loading tiles or making provider requests. */
-export function fitCoordinates(coordinates, width, height, padding = 48) {
+export function fitCoordinates(coordinates, width, height, padding = 48, tileSize = tileSizeFor(width,height)) {
   const points = coordinates.filter(validCoordinates).map(project);
   if (!points.length) return { center: project([2.35, 46.6]), zoom: 5 };
   // Keep points crossing the antimeridian together rather than fitting the entire world.
@@ -42,13 +68,37 @@ export function fitCoordinates(coordinates, width, height, padding = 48) {
   for (const point of points) point[0] += Math.round(referenceX - point[0]);
   let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
   for (const [x, y] of points) { minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y); }
-  const size = tileSizeFor(width, height);
+  const size = tileSize;
   const xScale = Math.max(1, width - padding * 2) / Math.max(0.000001, maxX - minX);
   const yScale = Math.max(1, height - padding * 2) / Math.max(0.000001, maxY - minY);
   return {
     center: [(minX + maxX) / 2, (minY + maxY) / 2],
     zoom: Math.max(MIN_ZOOM, Math.min(points.length === 1 ? 13 : MAX_ZOOM, Math.floor(Math.log2(Math.min(xScale, yScale) / size))))
   };
+}
+
+/** Reserve map space occupied by address/search controls and the trip sheet. */
+export function safeMapInsets(viewport,overlays) {
+  const insets={left:0,right:0,top:0,bottom:0};
+  for(const box of overlays){
+    const left=Math.max(viewport.left,box.left),right=Math.min(viewport.right,box.right);
+    const top=Math.max(viewport.top,box.top),bottom=Math.min(viewport.bottom,box.bottom);
+    if(right<=left||bottom<=top)continue;
+    const width=right-left,height=bottom-top;
+    if(width<viewport.width*.65&&height>viewport.height*.5){
+      if(left<viewport.left+viewport.width*.2)insets.left=Math.max(insets.left,right-viewport.left+16);
+      else if(right>viewport.right-viewport.width*.2)insets.right=Math.max(insets.right,viewport.right-left+16);
+    }else if(width>viewport.width*.7&&height<viewport.height*.65){
+      if(top<viewport.top+viewport.height*.2)insets.top=Math.max(insets.top,bottom-viewport.top+12);
+      else if(bottom>viewport.bottom-viewport.height*.2)insets.bottom=Math.max(insets.bottom,viewport.bottom-top+12);
+    }
+  }
+  // Keep a useful map window when a small screen has both panels expanded.
+  for(const [first,second,dimension]of [['left','right','width'],['top','bottom','height']]){
+    const total=insets[first]+insets[second],maximum=Math.max(0,viewport[dimension]-96);
+    if(total>maximum){insets[first]*=maximum/total;insets[second]*=maximum/total;}
+  }
+  return insets;
 }
 
 /** Visible tiles only, capped to 25 even on very wide or tall screens. */
@@ -82,7 +132,7 @@ export function createRouteMap(container, options = {}) {
     mapLabel: 'Road map. Drag to pan. Use the buttons to zoom.', mapZoomIn: 'Zoom in', mapZoomOut: 'Zoom out', mapFit: 'Fit route',
     mapPickOrigin: 'Choose your departure on the map. Click or press Enter at the centre.',
     mapPickDestination: 'Choose your destination on the map. Click or press Enter at the centre.',
-    mapLoading: 'Loading IGN map…', mapReady: 'Plan IGN map', mapUnavailable: 'Some map tiles are unavailable. Coordinates and routes remain visible.',
+    mapLoading: 'Loading IGN map…', mapReady: 'Plan IGN map', mapUnavailable: 'Some map tiles are unavailable. Your pins and routes remain visible.',
     mapKeyboardHint: 'Arrow keys pan; + and − zoom. Enter selects the centre when choosing a point.'
   };
   const label = key => options.getLabel?.(key) || labels[key] || key;
@@ -100,6 +150,8 @@ export function createRouteMap(container, options = {}) {
   const tileNodes = new Map();
   /** @type {Place|null} */ let origin = null;
   /** @type {Place|null} */ let destination = null;
+  /** @type {Place|null} */ let userLocation = null;
+  let userAccuracy = null;
   /** @type {Route[]} */ let routes = [];
   let selectedId = '';
   let center = project([2.35, 46.6]);
@@ -107,7 +159,10 @@ export function createRouteMap(container, options = {}) {
   /** @type {'origin'|'destination'|null} */ let pickTarget = null;
   let frame = 0;
   let destroyed = false;
+  let active = true;
   let drag = null;
+  const pointers=new Map();
+  let pinch=null;
   let initialFit = true;
   let currentTileSize = 256;
 
@@ -146,7 +201,7 @@ export function createRouteMap(container, options = {}) {
     for (const [key, node] of tileNodes) if (!keys.has(key)) { node.remove(); tileNodes.delete(key); }
     svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
     svg.replaceChildren();
-    const orderedRoutes = [...routes].sort((a, b) => Number(a.id === selectedId) - Number(b.id === selectedId));
+    const orderedRoutes = (active?[...routes]:[]).sort((a, b) => Number(a.id === selectedId) - Number(b.id === selectedId));
     for (const route of orderedRoutes) {
       if (route.geometry?.type !== 'LineString') continue;
       const points = route.geometry.coordinates.filter(validCoordinates);
@@ -157,8 +212,18 @@ export function createRouteMap(container, options = {}) {
       const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
       path.setAttribute('d', d); path.setAttribute('class', route.id === selectedId ? 'route-map__route route-map__route--selected' : 'route-map__route'); svg.append(path);
     }
+    if(active&&userLocation){
+      const [x,y]=screenPoint(userLocation.coordinates,width,height);
+      const radius=accuracyRadius(userAccuracy,userLocation.coordinates[1],zoom,currentTileSize);
+      if(radius!==null&&radius>0){
+        const accuracy=document.createElementNS('http://www.w3.org/2000/svg','circle');
+        accuracy.setAttribute('cx',String(x));accuracy.setAttribute('cy',String(y));accuracy.setAttribute('r',String(radius));accuracy.setAttribute('class','route-map__accuracy');svg.append(accuracy);
+      }
+      const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
+      dot.setAttribute('cx',String(x));dot.setAttribute('cy',String(y));dot.setAttribute('r','8');dot.setAttribute('class','route-map__gps');svg.append(dot);
+    }
     /** @type {[Place|null,string][]} */
-    const pins = [[origin, 'A'], [destination, 'B']];
+    const pins = active?[[origin, 'A'], [destination, 'B']]:[];
     for (const [point, name] of pins) {
       if (!point || !validCoordinates(point.coordinates)) continue;
       const [x, y] = screenPoint(point.coordinates, width, height);
@@ -168,17 +233,23 @@ export function createRouteMap(container, options = {}) {
       const text = document.createElementNS('http://www.w3.org/2000/svg', 'text'); text.setAttribute('class', 'route-map__pin-label'); text.setAttribute('dy', '.35em'); text.textContent = String(name);
       group.append(circle, text); svg.append(group);
     }
-    coordinatesText.textContent = [origin, destination].map((point, index) => point && validCoordinates(point.coordinates) ? `${index ? 'B' : 'A'} · ${point.label || ''} (${point.coordinates[1].toFixed(5)}, ${point.coordinates[0].toFixed(5)})` : '').filter(Boolean).join(' → ');
-    viewport.setAttribute('aria-label', `${label('mapLabel')} ${label('mapKeyboardHint')} ${coordinatesText.textContent}`);
+    coordinatesText.textContent = (active?[origin, destination]:[]).map((point, index) => point && validCoordinates(point.coordinates) ? `${index ? 'B' : 'A'} · ${humanPlaceLabel(point.label)}` : '').filter(Boolean).join(' → ');
+    viewport.setAttribute('aria-label', `${label('mapLabel')} ${label('mapKeyboardHint')} ${coordinatesText.textContent} ${active&&userLocation?humanPlaceLabel(userLocation.label,'Current location'):''}`);
     container.querySelector('[data-map="in"]').setAttribute('aria-label', label('mapZoomIn'));
     container.querySelector('[data-map="out"]').setAttribute('aria-label', label('mapZoomOut'));
     container.querySelector('[data-map="fit"]').setAttribute('aria-label', label('mapFit'));
     updateStatus();
   }
   function fit() {
-    const points = [origin?.coordinates, destination?.coordinates, ...routes.flatMap(route => route.geometry?.type === 'LineString' ? route.geometry.coordinates : [])].filter(validCoordinates);
-    const bounds = fitCoordinates(points, viewport.clientWidth, viewport.clientHeight);
-    center = bounds.center; zoom = bounds.zoom; schedule();
+    const points = (active?[origin?.coordinates, destination?.coordinates, ...routes.flatMap(route => route.geometry?.type === 'LineString' ? route.geometry.coordinates : [])]:[]).filter(validCoordinates);
+    const rect=viewport.getBoundingClientRect();
+    const overlays=[...document.querySelectorAll('.journey-sidebar,.journey-panel,.journey-content')].filter(node=>!/** @type {HTMLElement} */(node).hidden).map(node=>node.getBoundingClientRect());
+    const insets=safeMapInsets(rect,overlays);
+    container.style?.setProperty?.('--map-safe-top',`${insets.top}px`);
+    const width=viewport.clientWidth,height=viewport.clientHeight,size=tileSizeFor(width,height);
+    const bounds = fitCoordinates(points,Math.max(96,width-insets.left-insets.right),Math.max(96,height-insets.top-insets.bottom),24,size);
+    zoom=bounds.zoom;const scale=size*2**zoom;
+    center=[bounds.center[0]-(insets.left-insets.right)/(2*scale),bounds.center[1]-(insets.top-insets.bottom)/(2*scale)];schedule();
   }
   function changeZoom(delta) { zoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, zoom + delta)); schedule(); }
   function pick(x, y) {
@@ -191,26 +262,41 @@ export function createRouteMap(container, options = {}) {
     if (!button) return;
     if (button.dataset.map === 'fit') fit(); else changeZoom(button.dataset.map === 'in' ? 1 : -1);
   }
+  function localPointers() {
+    const rect=viewport.getBoundingClientRect();
+    return [...pointers.values()].map(point=>[point.x-rect.left,point.y-rect.top]);
+  }
   function onPointerDown(event) {
-    if (event.button !== 0 || !event.isPrimary) return;
-    drag = { x: event.clientX, y: event.clientY, center: [...center], moved: false, pointerId: event.pointerId };
+    if(event.button!==0||pointers.size>=2)return;
+    pointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
     viewport.setPointerCapture(event.pointerId);
+    if(pointers.size===2){pinch={points:localPointers(),center:[...center],zoom};drag=null;}
+    else drag={x:event.clientX,y:event.clientY,center:[...center],moved:false,pointerId:event.pointerId};
   }
   function onPointerMove(event) {
-    if (!drag || drag.pointerId !== event.pointerId) return;
-    const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
-    if (Math.hypot(dx, dy) > 5) drag.moved = true;
-    if (drag.moved) {
-      const scale = currentTileSize * 2 ** zoom;
-      center = [drag.center[0] - dx / scale, Math.max(0, Math.min(1, drag.center[1] - dy / scale))];
-      schedule();
+    if(!pointers.has(event.pointerId))return;
+    pointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
+    if(pinch&&pointers.size===2){
+      const next=pinchView(pinch,localPointers(),viewport.clientWidth,viewport.clientHeight);
+      center=next.center;zoom=next.zoom;schedule();return;
+    }
+    if(!drag||drag.pointerId!==event.pointerId)return;
+    const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
+    if(Math.hypot(dx,dy)>5)drag.moved=true;
+    if(drag.moved){
+      const scale=currentTileSize*2**zoom;
+      center=[drag.center[0]-dx/scale,Math.max(0,Math.min(1,drag.center[1]-dy/scale))];schedule();
     }
   }
   function onPointerUp(event) {
-    if (!drag || drag.pointerId !== event.pointerId) return;
-    const moved = drag.moved; drag = null;
-    if (viewport.hasPointerCapture(event.pointerId)) viewport.releasePointerCapture(event.pointerId);
-    if (!moved && event.type === 'pointerup') pick(event.clientX, event.clientY);
+    if(!pointers.has(event.pointerId))return;
+    const wasPinch=Boolean(pinch),moved=drag?.moved??true;
+    pointers.delete(event.pointerId);pinch=null;drag=null;
+    if(viewport.hasPointerCapture(event.pointerId))viewport.releasePointerCapture(event.pointerId);
+    if(wasPinch&&pointers.size){
+      const [pointerId,point]=[...pointers.entries()][0];
+      drag={x:point.x,y:point.y,center:[...center],moved:true,pointerId};
+    }else if(!moved&&event.type==='pointerup')pick(event.clientX,event.clientY);
   }
   function onKey(event) {
     const shift = 80 / (currentTileSize * 2 ** zoom);
@@ -229,14 +315,32 @@ export function createRouteMap(container, options = {}) {
   viewport.addEventListener('pointermove', onPointerMove);
   viewport.addEventListener('pointerup', onPointerUp);
   viewport.addEventListener('pointercancel', onPointerUp);
+  viewport.addEventListener('lostpointercapture', onPointerUp);
   viewport.addEventListener('keydown', onKey);
   const observer = new ResizeObserver(() => { if (initialFit) { fit(); initialFit = false; } else schedule(); });
-  observer.observe(viewport); schedule();
+  observer.observe(viewport);
+  // Bottom-sheet max-height animates after the click's animation frame. Its
+  // actual size, rather than the requested state, determines the safe window.
+  const overlayObserver=new ResizeObserver(()=>fit());
+  document.querySelectorAll('.journey-panel,.journey-content').forEach(node=>overlayObserver.observe(node));
+  schedule();
   return {
+    setActive(value) {active=Boolean(value);if(!active){pickTarget=null;container.classList.remove('route-map--picking');}fit();},
     setPoints(from, to) { origin = from && validCoordinates(from.coordinates) ? from : null; destination = to && validCoordinates(to.coordinates) ? to : null; fit(); },
     setRoutes(nextRoutes, selected) { routes = Array.isArray(nextRoutes) ? nextRoutes : []; selectedId = selected || routes[0]?.id || ''; fit(); },
+    focusUserLocation(point,accuracyMeters=null) {
+      if(!point||!validCoordinates(point.coordinates))return;
+      userLocation=point;userAccuracy=Number.isFinite(accuracyMeters)&&accuracyMeters>=0?accuracyMeters:null;
+      center=project(point.coordinates);zoom=13;schedule();
+    },
+    setUserLocation(point,accuracyMeters=null) {
+      userLocation=point&&validCoordinates(point.coordinates)?point:null;
+      userAccuracy=Number.isFinite(accuracyMeters)&&accuracyMeters>=0?accuracyMeters:null;
+      if(userLocation&&!origin&&!destination&&!routes.length){center=project(userLocation.coordinates);zoom=13;}
+      schedule();
+    },
     selectRoute(id) { selectedId = id; schedule(); }, fit,
-    setPickTarget(target) { pickTarget = target === 'origin' || target === 'destination' ? target : null; container.classList.toggle('route-map--picking', Boolean(pickTarget)); schedule(); },
-    destroy() { destroyed = true; cancelAnimationFrame(frame); observer.disconnect(); container.removeEventListener('click', onControl); viewport.removeEventListener('pointerdown', onPointerDown); viewport.removeEventListener('pointermove', onPointerMove); viewport.removeEventListener('pointerup', onPointerUp); viewport.removeEventListener('pointercancel', onPointerUp); viewport.removeEventListener('keydown', onKey); tileNodes.clear(); container.replaceChildren(); container.classList.remove('route-map', 'route-map--picking', 'route-map--unavailable'); }
+    setPickTarget(target) { pickTarget = active&&(target === 'origin' || target === 'destination') ? target : null; container.classList.toggle('route-map--picking', Boolean(pickTarget)); schedule(); },
+    destroy() { destroyed = true; cancelAnimationFrame(frame); observer.disconnect(); overlayObserver.disconnect(); container.removeEventListener('click', onControl); viewport.removeEventListener('pointerdown', onPointerDown); viewport.removeEventListener('pointermove', onPointerMove); viewport.removeEventListener('pointerup', onPointerUp); viewport.removeEventListener('pointercancel', onPointerUp); viewport.removeEventListener('lostpointercapture', onPointerUp); pointers.clear(); viewport.removeEventListener('keydown', onKey); tileNodes.clear(); container.replaceChildren(); container.classList.remove('route-map', 'route-map--picking', 'route-map--unavailable'); }
   };
 }

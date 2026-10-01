@@ -1,0 +1,14 @@
+"Your trip service is not configured" = "Your trip service is not configured";
+"Set MILOROUTE_APP_ORIGIN to your HTTPS service in the build configuration." = "Set MILOROUTE_APP_ORIGIN to your HTTPS service in the build configuration.";
+"Try again" = "Try again";
+"Preparing your journey" = "Preparing your journey";
+"Your journey needs a refresh" = "Your journey needs a refresh";
+"Cannot reach your trip service" = "Cannot reach your trip service";
+"Use your location?" = "Use your location?";
+"Set your departure point. No background tracking." = "Set your departure point. No background tracking.";
+"Use location" = "Use location";
+"Cancel" = "Cancel";
+"Set a trip reminder?" = "Set a trip reminder?";
+"Set reminder" = "Set reminder";
+"Confirm this action?" = "Confirm this action?";
+"Continue" = "Continue";

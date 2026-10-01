@@ -181,3 +181,36 @@ test('charging HTTP limits methods, exposes busy retry and masks provider except
   const failure = await fetch(`${url}/api/charging?lon=4&lat=45`); assert.equal(failure.status, 500);
   const body = await failure.json(); assert.equal(body.error.code, 'REQUEST_FAILED'); assert.ok(!JSON.stringify(body).includes('private')); assert.equal(calls, 2);
 });
+
+test('API abuse limit is bounded by direct peer, cross-site reads are rejected, and GPS permission is same-origin', async t => {
+  let time = 1000;
+  const { url } = await fixture(t, { apiLimit: 2, now: () => time });
+  const first = await fetch(`${url}/api/fuel`); assert.equal(first.status, 200); assert.match(first.headers.get('permissions-policy'), /geolocation=\(self\)/);
+  assert.equal((await fetch(`${url}/api/fuel`, { headers: { 'sec-fetch-site': 'cross-site' } })).status, 403);
+  assert.equal((await fetch(`${url}/api/fuel`)).status, 200);
+  const limited = await fetch(`${url}/api/fuel`, { headers: { 'x-forwarded-for': '1.2.3.4' } });
+  assert.equal(limited.status, 429); assert.equal(limited.headers.get('retry-after'), '60');
+  assert.equal((await fetch(`${url}/api/health`)).status, 200);
+  time += 60000; assert.equal((await fetch(`${url}/api/fuel`)).status, 200);
+});
+
+test('readiness reports missing production gates and health does not claim upstream reachability or full product readiness', async t => {
+  const geographyProvider = { capabilities: () => ({ geocoding: 'enabled', routing: 'configured' }) };
+  const { url } = await fixture(t, { geographyProvider, env: { NODE_ENV: 'production' } });
+  const response = await fetch(`${url}/api/readiness`); assert.equal(response.status, 503);
+  const report = await response.json(); assert.equal(report.gates.configuredRouting, true); assert.equal(report.gates.addressUsage, false); assert.equal(report.fullProductReady, false); assert.equal(report.upstreamHealth, 'not-probed');
+  assert.match(response.headers.get('strict-transport-security'), /max-age=31536000/);
+  const health = await (await fetch(`${url}/api/health`)).json(); assert.equal(health.productionReady, false);
+  const ready = await fixture(t, { geographyProvider, env: { NODE_ENV: 'production', TRIP_IGN_USAGE_APPROVED: 'true', TRIP_VISUAL_RIGHTS_APPROVED: 'true', TRIP_PRIVACY_APPROVED: 'true' } });
+  const approved = await fetch(`${ready.url}/api/readiness`); assert.equal(approved.status, 200); assert.equal((await approved.json()).fullProductReady, false);
+});
+
+test('explicit private proxy IP buckets remain isolated while invalid forwarding headers cannot bypass limits', async t => {
+  const { url } = await fixture(t, { apiLimit: 1, env: { TRIP_TRUST_PROXY: 'true' } });
+  const request = value => fetch(`${url}/api/fuel`, { headers: { 'x-miloroute-client-ip': value } });
+  assert.equal((await request('203.0.113.1')).status, 200);
+  assert.equal((await request('203.0.113.1')).status, 429);
+  assert.equal((await request('203.0.113.2')).status, 200);
+  assert.equal((await request('bad-address')).status, 200);
+  assert.equal((await request('another-bad-address')).status, 429);
+});

@@ -11,7 +11,7 @@ import { createApp } from '../server/app.mjs';
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE ?? 'playwright');
 const outputDir = process.env.QA_OUTPUT_DIR ?? 'work/qa-precise';
 await mkdir(outputDir, { recursive: true });
-const observations = [], lookups = [], routeRequests = [], chargingRequests = [];
+const observations = [], lookups = [], routeRequests = [], chargingRequests = [], reverseRequests = [];
 const pass = (name, evidence) => observations.push({name, result:'pass', evidence});
 const fetchedAt = '2026-10-01T12:00:00Z';
 const source = {name:'TEST FIXTURE — IGN-shaped response',url:'https://cartes.gouv.fr/'};
@@ -31,6 +31,7 @@ function routesFor(input) {
 }
 const geographyProvider={
   geocode:async query=>{lookups.push(query);return {status:'ready',candidates:[query.includes('Paris')?origin:destination],source,coverage:'France',fetchedAt};},
+  reverse:async coordinates=>{reverseRequests.push(coordinates);return {status:'ready',candidates:[{...origin,label:'TEST ONLY — Selected map street',coordinates:[coordinates[0]+.001,coordinates[1]+.001]}],source,coverage:'France',fetchedAt};},
   route:async input=>{routeRequests.push(structuredClone(input));if(heldRoute)await heldRoute.promise;return {status:'ready',dataMode:'provider-reference',routes:routesFor(input),fetchedAt,source:{name:'TEST FIXTURE — OSRM-shaped response',url:'https://routing.openstreetmap.de/about.html'},snappedPoints:[{coordinates:input.origin.coordinates,distanceMeters:0},{coordinates:input.destination.coordinates,distanceMeters:0}]};}
 };
 const chargingProvider={query:async input=>{
@@ -73,8 +74,8 @@ async function holdAndSearch() {
 try {
   await page.clock.install({time:new Date()});
   await page.goto(url);
-  await page.locator('.contact-card').first().waitFor();
-  assert.equal(await page.locator('[data-planning-mode="precise"]').getAttribute('aria-pressed'),'true');
+  await page.locator('.contact-card').first().waitFor({state:'attached'});
+  assert.equal(await page.locator('button[data-planning-mode="precise"]').getAttribute('aria-pressed'),'true');
   await page.fill('#location-origin','10 Avenue de Paris, Versailles');
   await page.fill('#location-destination','Place de la Comédie, Montpellier');
   // Address typing is deliberately private until the explicit search action.
@@ -85,35 +86,47 @@ try {
   await page.click('[data-lookup-point="destination"]');
   await page.locator('#destination-matches .location-match').click();
   assert.equal(lookups.length,2);
-  assert.match(await page.locator('#origin-confirmed').innerText(),/48\.803000, 2\.126000/);
-  assert.match(await page.locator('#destination-confirmed').innerText(),/43\.609000, 3\.879000/);
+  assert.match(await page.locator('#origin-confirmed').innerText(),/10 Avenue de Paris/);
+  assert.match(await page.locator('#destination-confirmed').innerText(),/Place de la Comédie/);
+  assert.doesNotMatch(await page.locator('#precise-fields').innerText(),/48\.803|43\.609/);
   await compare();
   assert.deepEqual(routeRequests[0],{origin:{label:origin.label,coordinates:origin.coordinates},destination:{label:destination.label,coordinates:destination.coordinates}});
   assert.equal(await page.locator('[data-road-id]').count(),3);
-  assert.match(await page.locator('#road-options').innerText(),/Trip cost unconfirmed/);
+  assert.match(await page.locator('#road-options').innerText(),/Costs unconfirmed/);
   assert.doesNotMatch(await page.locator('#road-details').innerText(),/€|sample rating|Hotel des/);
   pass('Explicit address lookup and provider separation','Typing sends no request; explicit IGN candidate selection retains exact coordinates. Routing receives only labels and coordinates; three provider options show unknown trip costs.');
 
-  await page.fill('#location-origin','48.8566, 2.3522');
+  await page.fill('#location-origin','New unconfirmed starting address');
   assert.equal(await page.locator('#save-road').isDisabled(),true);
   assert.equal(await page.locator('[data-road-id]').count(),0);
-  await compare();
-  assert.deepEqual(routeRequests.at(-1).origin.coordinates,[2.3522,48.8566]);
-  assert.equal(lookups.length,2);
-  pass('Coordinate entry and dirty-input invalidation','Latitude-first human entry becomes longitude-first provider coordinates; editing removes the old route and disables saving.');
+  await page.click('.plan-submit');
+  assert.equal(routeRequests.length,1);
+  assert.equal(await page.locator('#search-dialog').getAttribute('open'),null);
+  pass('Dirty address invalidation','Editing the address removes the old route and disables saving; unconfirmed text cannot silently become a route point.');
 
   await page.click('[data-pick-point="origin"]');
   await page.locator('.route-map__viewport').focus();await page.keyboard.press('Enter');
-  assert.match(await page.locator('#location-origin').inputValue(),/Map pin/);
+  await page.waitForFunction(()=>(/** @type {HTMLInputElement} */(document.querySelector('#location-origin'))).value.includes('Selected map street'));
+  assert.doesNotMatch(await page.locator('#location-origin').inputValue(),/\d+\.\d+,/);
   assert.equal(await page.locator('#save-road').isDisabled(),true);
   await compare();
   assert.ok(routeRequests.at(-1).origin.coordinates.every(Number.isFinite));
   const mapCoordinates=routeRequests.at(-1).origin.coordinates;
+  assert.deepEqual(reverseRequests.at(-1),mapCoordinates.map(number=>Number(number.toFixed(8))));
+  assert.notDeepEqual(mapCoordinates,reverseRequests.at(-1).map(number=>number+.001));
+  assert.doesNotMatch(await page.locator('.route-map__viewport').getAttribute('aria-label'),/\d+\.\d+,/);
+  await page.click('#swap-locations');
+  assert.equal(await page.locator('[data-road-id]').count(),0);
+  await compare();
+  assert.deepEqual(routeRequests.at(-1).origin.coordinates,destination.coordinates);
+  assert.deepEqual(routeRequests.at(-1).destination.coordinates,mapCoordinates);
+  await page.click('#swap-locations');
+  await compare();
   await page.click('[data-view="breaks"]');await page.selectOption('#charging-location','origin');
   await page.click('#find-charging');await page.locator('.charger-point').first().waitFor();
   assert.deepEqual(chargingRequests.at(-1).coordinates,mapCoordinates.map(number=>Number(number.toFixed(8))));
   await page.click('[data-view="planner"]');
-  pass('Explicit map pin','Choosing the map centre through the keyboard confirms coordinates and produces a fresh provider route. Nearby charging receives coordinates rounded to eight decimals, accepted by HTTP validation.');
+  pass('Addressed map pin and point swap','Keyboard pin receives a nearby street label without exposing coordinates; swapping invalidates the old route and reverses confirmed points. Routing and nearby charging retain the exact chosen pin, rather than the reverse geocoder candidate.');
 
   // Return to the full-metadata address candidate before saving.
   await page.fill('#location-origin','10 Avenue de Paris, Versailles');
@@ -184,7 +197,7 @@ try {
   await page.locator('.contact-card .property-photo figcaption').first().waitFor();
   assert.equal(await page.locator('.contact-card .property-photo figcaption a').count(),3);
   assert.ok(await page.locator('.brand-chip span').count()>0);
-  assert.match(await page.locator('#contact-note').innerText(),/not recommendations along this precise route/);
+  assert.match(await page.locator('#contact-note').innerText(),/route access and prices unconfirmed/i);
   assert.match(await page.locator('.brand-chip').first().innerText(),/Eurociel|Total|Autogrill|Shell/);
   pass('Sourced contacts and visuals','Four real telephone links, three credited property-photo references, and readable operator names accompany logos; the directory is explicitly separate from route recommendations.');
 
@@ -193,21 +206,23 @@ try {
     for(const width of [320,390,530,768,1440]) {
       await page.setViewportSize({width,height:1000});
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`${language} overflow at ${width}px`);
-      assert.ok((await page.locator('.planning-modes').boundingBox()).height<100,`${language} planning modes stretch at ${width}px`);
+      assert.ok(await page.locator('.route-map__viewport').isVisible());
+      assert.equal(await page.locator('#trip-preferences').evaluate(element=>element.open),false);
+      const nav=await page.locator('.bottom-nav').boundingBox();assert.ok(nav.x>=0&&nav.x+nav.width<=width+1,`${language} navigation outside ${width}px viewport`);
     }
   }
   await page.setViewportSize({width:390,height:844});
   await page.screenshot({path:path.join(outputDir,'precise-mobile-fr.png'),fullPage:true});
   await page.click('#language-switch');await page.setViewportSize({width:1440,height:1000});
   await page.screenshot({path:path.join(outputDir,'precise-desktop.png'),fullPage:true});
-  pass('Responsive English and French','No horizontal overflow at 320, 390, 530, 768 and 1440 pixels in both languages; planning-mode controls remain below 100 pixels tall.');
+  pass('Responsive English and French','No horizontal overflow at 320, 390, 530, 768 and 1440 pixels in both languages; address options stay folded and map/navigation remain accessible.');
 
   const reducedRequest=await holdAndSearch();
   await page.waitForFunction(()=>(/** @type {HTMLImageElement} */(document.querySelector('#search-dialog img'))).dataset.miloState==='think');
   await page.waitForFunction(()=>(/** @type {HTMLImageElement} */(document.querySelector('#search-dialog img'))).dataset.miloPlaying==='true');
   assert.match(await page.locator('#search-dialog img').getAttribute('src'),/think-256\.webp$/);
   assert.match(await page.locator('#search-title').innerText(),/Montpellier/);
-  assert.match(await page.locator('#search-scope').innerText(),/Provider road preview only/);
+  assert.match(await page.locator('#search-scope').innerText(),/Provider road preview/);
   assert.doesNotMatch(await page.locator('#search-scope').innerText(),/sample itineraries/);
   assert.equal(await page.locator('#search-dialog progress').getAttribute('value'),null);
   await page.emulateMedia({reducedMotion:'reduce'});
@@ -232,7 +247,7 @@ try {
   await page.reload();
   assert.ok(await page.evaluate(()=>Boolean(navigator.serviceWorker.controller)));
   const cachePaths=await page.evaluate(async()=>{const key=(await caches.keys()).find(key=>key.startsWith('miloroute-shell-v'));if(!key)throw new Error('Missing shell cache');const cache=await caches.open(key);return (await cache.keys()).map(request=>new URL(request.url).pathname);});
-  for(const file of ['/locations.mjs','/map.mjs','/map.css','/route-drafts.mjs','/motion.mjs'])assert.ok(cachePaths.includes(file));
+  for(const file of ['/locations.mjs','/map.mjs','/map.css','/route-drafts.mjs','/motion.mjs','/app-shell.css','/mobile.mjs','/mobile-i18n.mjs','/navigation.mjs','/shell-i18n.mjs'])assert.ok(cachePaths.includes(file));
   assert.ok(!cachePaths.some(file=>file.startsWith('/api/')||file.startsWith('/data/')));
   await context.setOffline(true);await page.reload();
   await page.click('[data-view="saved"]');
@@ -242,9 +257,9 @@ try {
   assert.equal(await page.locator(`[data-road-id="${selectedId}"]`).getAttribute('aria-pressed'),'true');
   await page.waitForFunction(()=>document.querySelector('#feedback').textContent.includes('could not be rechecked'));
   assert.match(await page.locator('#feedback').innerText(),/could not be rechecked/);
-  assert.match(await page.locator('#road-options').innerText(),/Trip cost unconfirmed/);
+  assert.match(await page.locator('#road-options').innerText(),/Costs unconfirmed/);
   await context.setOffline(false);
-  pass('Offline precise snapshot','The v2 shell caches precise UI modules but excludes APIs and live data. An escaped saved name and selected route open offline with explicit recheck and unknown-cost warnings.');
+  pass('Offline precise snapshot','The versioned shell caches precise UI modules but excludes APIs and live data. An escaped saved name and selected route open offline with explicit recheck and unknown-cost warnings.');
 
   assert.deepEqual(pageErrors,[]);
   pass('Runtime JavaScript','No uncaught browser exceptions.');

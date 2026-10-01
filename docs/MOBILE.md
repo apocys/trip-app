@@ -1,0 +1,53 @@
+# Mobile delivery
+
+The main product is a responsive, installable web app. Navigation is handed to established map apps; Miloroute does not simulate turn-by-turn guidance or claim its preview geometry will be followed. Confirmed addresses and map pins are the visible location interface. Longitude/latitude remain internal provider inputs.
+
+## Navigation handoff
+
+`buildNavigationHandoffs({origin,destination,stops=[]})` in `public/navigation.mjs` returns:
+
+- `google`: ordered chunks with `{url,origin,destination,stops}`.
+- `legs`: ordered `{origin,destination,googleUrl,appleUrl,wazeUrl}`.
+- `recalculated: true`: receiving apps calculate their own routes, traffic, toll preferences and arrival estimates.
+
+Points have `{label,coordinates?:[longitude,latitude]}`. Prefer exact confirmed coordinates internally; address-only stops are supported where no verified point exists. Do not supply route polyline vertices as stops. Unknown addresses, speculative hotel inventory and unconfirmed charging connectors must not become automatic stops.
+
+Google receives at most three intermediate stops per link, matching the conservative mobile browser limit. Longer trips are split into overlapping parts so no stop is silently discarded. All URLs are bounded at 2,048 characters; overly long address-only itineraries fail explicitly. Apple uses one compatible driving link per leg. Waze receives each destination and navigates from the device's current location; it does not receive a prescribed origin or a multistop tour. Links use fixed HTTPS provider hosts and encoded parameters, not arbitrary URL schemes. The caller shows the stop label, never the raw link as UI text.
+
+Official references checked 2026-10-01: [Google Maps URLs](https://developers.google.com/maps/documentation/urls/get-started), [Apple Map Links](https://developer.apple.com/library/archive/featuredarticles/iPhoneURLScheme_Reference/MapLinks/MapLinks.html), [Waze Deep Links](https://developers.google.com/waze/deeplinks/). Google app launch/navigation is platform dependent; a browser may open instead. The app makes no launch-success or geometry-retention claim.
+
+## Capabilities and user actions
+
+`createMobileController(options)` in `public/mobile.mjs` needs no DOM IDs. Options: `t(key)`, `reverseGeocode(coordinates,{signal})`, `onLocation(target,point)`, `onFeedback(text)`, `onBusy(boolean)`, `onNotifications(alerts)`. Construction reads the local alert tray only. It never queries or requests permissions. The caller renders `listNotifications()` initially and then responds to `onNotifications`.
+
+| Action | API | Behavior |
+|---|---|---|
+| My location | `locate('origin' or 'destination')` | One fresh, high-accuracy request after a tap. Device fix timeout 12 seconds; total request/address deadline 20 seconds. Returns ready, denied, timeout, unavailable, unsupported or cancelled. |
+| Cancel | `cancelLocation()` | Invalidates outstanding device fixes and aborts address lookup. Late callbacks cannot alter the chosen point. |
+| Share | `share({title,text,url})` | Native sheet when available; HTTPS URL only. Browser fallback copies the link. Cancellation is quiet. If sharing fails, a separate Copy action keeps a fresh user gesture. |
+| Copy | `copy(text)` | Secure-context clipboard with graceful unsupported/denied feedback. No deprecated clipboard workaround. |
+| Feedback | `vibrate()` | Optional 15 ms vibration, or native haptic. Unsupported devices return false. |
+| Local tray | `notify({title,body,kind})`, `markRead(id?)`, `clearNotifications()` | At most 24 local alerts, bounded plain-text fields, read state and timestamps. Storage denial falls back to memory. |
+| Device alerts | `requestSystemNotifications()` | Explicit tap only. Browser permission request; denied permission is never repeatedly prompted. Native returns requires-schedule without probing permission. |
+| Display alert | `showSystemNotification({title,body})` | Requires previously granted browser permission and an existing service worker; no permission request here. Native uses the separate explicit reminder action. |
+| Local native reminder | `scheduleLocalNotification({title,body,delaySeconds})` | Direct user tap; native OS permission and one local reminder, 5 seconds to 24 hours. No browser schedule fallback. |
+| Dispose | `destroy()` | Cancels pending location callbacks. |
+
+GPS keeps the original fix and its accuracy. Accuracy over 100 metres remains an approximate pin and is not reverse-geocoded into a falsely precise street address. Failed reverse lookup uses the translated “My location” label. The UI must let the user inspect/move the pin. No device location is stored by this controller, logged or tracked continuously; saving a trip is a separate explicit app action. Reverse lookup transmits the selected point to the configured address provider, so the location control must disclose that data flow.
+
+`mobileMessages` in `public/mobile-i18n.mjs` supplies compact English/French labels. Callbacks receive translated text. Alert titles/bodies remain the language in which they were created, which avoids unexpectedly rewriting historical notifications.
+
+## Native iOS bridge
+
+If the trusted iOS shell exposes `window.MilorouteNative`, the controller prefers its advertised `location`, `share`, `notifications` and `haptics` capabilities. The shell calls OS permissions and enforces a direct user gesture. `getLocation()` returns `{latitude,longitude,accuracy,timestamp}`; those coordinates remain internal. Alerts are local notifications, not push. Native notify schedules one requested reminder and requires a delay from 5 seconds to 24 hours. The permission-only action never creates a dummy reminder; it asks the user to choose a reminder instead. Scheduling replaces the prior native reminder. Invoke it from an explicit button; no unattended trip monitoring occurs. Native external link handling belongs to the shell. The web controller does not assume a bridge exists in ordinary browsers.
+
+## Release gates
+
+- GPS, sharing, clipboard and device notifications need HTTPS (localhost is a development exception), correct browser/OS support and user permission. Browser feature detection is the fallback, not an assurance that every phone implements every capability.
+- [WebKit documents](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/) notification permission for Home Screen web apps on iOS/iPadOS 16.4+. An ordinary browser tab is not equivalent. [MDN geolocation](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation/getCurrentPosition), [sharing](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/share), and [notification permission](https://developer.mozilla.org/en-US/docs/Web/API/Notification/requestPermission) define the browser security/activation requirements.
+- The in-app tray is device-local. Device notifications originate from a running app action. A native reminder can be scheduled explicitly, but no remote push subscription/server, scheduled web alerts, background GPS, traffic monitoring, price-change watcher, trip-progress tracker, CarPlay or Android Auto is implemented.
+- A native simulator build does not prove physical GPS accuracy, app-switch navigation, OS permission behavior, sharing destinations, background delivery or store acceptance. Verify these on supported physical iOS/Android devices before asserting release readiness.
+- Native store delivery still requires signing, app identifiers, privacy disclosures, permission purpose strings, deep-link policy, a configured production HTTPS origin, and platform acceptance. A PWA does not make those requirements disappear.
+- Third-party map apps decide their own 3D view, lane guidance, sounds and rerouting. Building an equivalent embedded navigation engine requires licensed SDK/data, road testing and native lifecycle work; handoff is the current deliberate product choice.
+
+Pure tests cover ordered chunking, coordinate order, address parameter isolation, invalid points and URL bounds; mobile capability tests cover cancellation, approximate fixes, denied location, share cancellation, persistent bounded alerts, permission gating and native bridge selection. Physical-device evidence is separate from these tests.

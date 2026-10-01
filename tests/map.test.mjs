@@ -45,3 +45,47 @@ test('tile requests remain viewport bounded and always use valid matrix coordina
   assert.equal(url.searchParams.get('TILEMATRIXSET'), 'PM_0_19');
   assert.equal(url.searchParams.get('LAYER'), 'GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2');
 });
+
+test('place labels hide legacy coordinate suffixes while keeping street addresses', async () => {
+  const {humanPlaceLabel}=await import('../public/map.mjs');
+  assert.equal(humanPlaceLabel('Map pin · 48.856600, 2.352200'),'Map pin');
+  assert.equal(humanPlaceLabel('Eiffel Tower (48.85840, 2.29450)'),'Eiffel Tower');
+  assert.equal(humanPlaceLabel('48, 2','Selected point'),'Selected point');
+  assert.equal(humanPlaceLabel('25 Rue de Paris, 75008 Paris'),'25 Rue de Paris, 75008 Paris');
+});
+
+test('pinch zoom keeps its world anchor, supports panning and clamps extremes', async () => {
+  const {pinchView}=await import('../public/map.mjs');
+  const start={center:[.51,.35],zoom:8,points:[[200,150],[400,150]]};
+  const next=pinchView(start,[[150,180],[550,180]],600,400);
+  assert.equal(next.zoom,9);
+  const initialScale=256*2**8,nextScale=256*2**next.zoom;
+  const initialAnchor=[start.center[0],start.center[1]-50/initialScale];
+  const nextAnchor=[next.center[0]+50/nextScale,next.center[1]-20/nextScale];
+  nextAnchor.forEach((value,index)=>assert.ok(Math.abs(value-initialAnchor[index])<1e-10));
+  assert.equal(pinchView({...start,zoom:18},[[0,0],[4000,0]],600,400).zoom,18);
+  assert.equal(pinchView({...start,zoom:2},[[0,0],[1,0]],600,400).zoom,2);
+  assert.deepEqual(pinchView({...start,points:[[0,0],[0,0]]},[[0,0],[1,0]],600,400),{center:start.center,zoom:start.zoom});
+});
+
+test('GPS accuracy follows map scale and latitude, unknown values create no halo', async () => {
+  const {accuracyRadius}=await import('../public/map.mjs');
+  const equator=accuracyRadius(100,0,15);
+  assert.ok(Math.abs(accuracyRadius(100,60,15)/equator-2)<1e-10);
+  assert.equal(accuracyRadius(100,0,16),equator*2);
+  for(const meters of [null,undefined,NaN,-1])assert.equal(accuracyRadius(meters,48,13),null);
+  assert.equal(accuracyRadius(0,48,13),0);
+});
+
+test('map fitting reserves desktop sidebar and mobile search/sheet space',async()=>{
+ const {safeMapInsets}=await import('../public/map.mjs');
+ const viewport={left:0,right:1440,top:0,bottom:900,width:1440,height:900};
+ assert.deepEqual(safeMapInsets(viewport,[{left:18,right:398,top:18,bottom:814}]),{left:414,right:0,top:0,bottom:0});
+ const mobile={left:0,right:390,top:58,bottom:844,width:390,height:786};
+ const result=safeMapInsets(mobile,[{left:12,right:378,top:70,bottom:350},{left:12,right:378,top:530,bottom:779}]);
+ assert.deepEqual(result,{left:0,right:0,top:304,bottom:326});
+ const compact=safeMapInsets({...mobile,bottom:500,height:442},[{left:12,right:378,top:70,bottom:300},{left:12,right:378,top:310,bottom:500}]);
+ assert.ok(compact.top+compact.bottom<=442-96);
+ const box={left:100,right:200,top:100,bottom:200};
+ assert.deepEqual(safeMapInsets(viewport,[box]),{left:0,right:0,top:0,bottom:0});
+});

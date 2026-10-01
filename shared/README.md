@@ -17,7 +17,7 @@ The current documented endpoint is `https://data.geopf.fr/geocodage/search`, not
 an arbitrary client-supplied service URL. Query: one `q`, 3–200 characters; control
 characters and URL queries are rejected. This implementation uses explicit
 search (`autocomplete=0`), five candidates maximum. For international addresses,
-enter WGS84 coordinates until a contracted international search provider exists.
+place a map pin until a contracted international search provider exists.
 
 ```js
 {
@@ -30,7 +30,7 @@ enter WGS84 coordinates until a contracted international search provider exists.
 }
 ```
 
-The user selects a candidate and checks its coordinates. A geocoded point is not
+The user selects a candidate and checks its address and map pin. A geocoded point is not
 a guarantee of an accessible entrance, exact building, car park, or safe stopping
 place. Never silently choose the first match. Queries are sent to IGN; do not put
 addresses into application logs or analytics events.
@@ -280,3 +280,9 @@ The entry point binds to `127.0.0.1` and uses `PORT` (default 4173).
 server for integration tests. `createFuelProvider({fetchImpl,now,timeoutMs,cacheMs})`
 supports deterministic provider testing. `planTrip`, `normalizeRequest`,
 `filterServiceAreas`, and `reservationContact` are pure shared exports.
+
+## Reverse address and deployment readiness
+
+`GET /api/reverse?lon=…&lat=…` accepts one bounded numeric pair, returns `{status,candidates,source,coverage,disclosure,fetchedAt,fromCache}`, and resolves a nearby address within 200 metres. Preserve the user’s original pin/GPS coordinates for routing: a returned address is not a verified entrance. The visible application uses addresses and pins rather than numeric coordinate entry.
+
+`GET /api/readiness` checks configured routing and operator declarations for address usage, visual rights and privacy review. Missing gates return 503. A 200 reports configuration only: `upstreamHealth: not-probed` and `fullProductReady: false` retain the live-cost, hotel and native-release gaps. See [production configuration and verification](../docs/PRODUCTION.md).

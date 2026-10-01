@@ -1,0 +1,8 @@
+{
+  "score": 94,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [],
+  "suggestions": [],
+  "reasoning": "The native icon preserves the supplied 3D Milo character, with a readable silhouette on an opaque green brand background. The inspected French configuration state keeps concise text, sufficient contrast and a calm centered hierarchy; this verdict covers native assets and connection states, not production deployment or the map-first web UI."
+}

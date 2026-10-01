@@ -1,0 +1,61 @@
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile
+      args:
+        NODE_IMAGE: ${NODE_IMAGE:?Set an audited Node 22 image digest}
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 4173
+      TRIP_TRUST_PROXY: 'true'
+      TRIP_OSRM_BASE_URL: http://osrm:5000
+      TRIP_OSRM_ALLOW_PRIVATE_HTTP: 'true'
+      TRIP_IGN_USAGE_APPROVED: ${TRIP_IGN_USAGE_APPROVED:-false}
+      TRIP_VISUAL_RIGHTS_APPROVED: ${TRIP_VISUAL_RIGHTS_APPROVED:-false}
+      TRIP_PRIVACY_APPROVED: ${TRIP_PRIVACY_APPROVED:-false}
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+    depends_on: [osrm]
+    networks: [web, routing]
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: '3'}
+  osrm:
+    image: ${OSRM_IMAGE:?Set an audited ghcr.io/project-osrm/osrm-backend image digest}
+    user: '65532:65532'
+    command: [osrm-routed, --algorithm, mld, --max-table-size, '10', --max-viaroute-size, '10', /data/region.osrm]
+    volumes: ['./osrm-data:/data:ro']
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+    networks: [routing]
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: '3'}
+  proxy:
+    image: ${CADDY_IMAGE:?Set an audited Caddy 2 image digest}
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:?Set the deployment hostname}
+      ACME_EMAIL: ${ACME_EMAIL:?Set certificate administrator email}
+    ports: ['80:80', '443:443']
+    volumes: ['./Caddyfile:/etc/caddy/Caddyfile:ro', 'caddy-data:/data', 'caddy-config:/config']
+    depends_on: [app]
+    restart: unless-stopped
+    networks: [web]
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: '3'}
+networks:
+  web: {}
+  routing:
+    internal: true
+volumes:
+  caddy-data: {}
+  caddy-config: {}

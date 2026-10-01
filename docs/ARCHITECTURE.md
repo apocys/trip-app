@@ -15,7 +15,7 @@ A separately labelled development preview now accepts precise locations and requ
 | Track | Data and behavior | Explicit boundary |
 | --- | --- | --- |
 | Sample itinerary | Two fixture corridors, bounded stay-sequence search, illustrative costs/ratings/days, booking locks. | Demonstrates constraints and UX; not real trip guidance. |
-| Precise route | IGN French address/place search, manual WGS84 points or map pins; FOSSGIS road geometry, alternatives and estimated driving time/distance; IGN basemap. | No traffic, priced tolls, booking inventory, real overnight schedule or route-integrated charging plan. Unknown money stays unknown. |
+| Precise route | IGN French address/place search, explicit GPS or map pins; FOSSGIS road geometry, alternatives and estimated driving time/distance; IGN basemap. | No traffic, priced tolls, booking inventory, real overnight schedule or route-integrated charging plan. Unknown money stays unknown. |
 | Contact/aire directory | Verified source links and scoped telephone contacts, food/energy listings, directions and credited provider visuals. | Not matched/verified as stops on an arbitrary precise route. No room/food/access guarantee. |
 | Charging discovery | Bounded ODRÉ/Etalab static point records, exact-ID national dynamic observations, per-point timestamp gate. | No tariff wallet, vehicle suitability, routed access or future availability guarantee. |
 | Character and visuals | Supplied rendered Milo states, source deck/kit, icons, credited official-site photos/brand marks and static fallbacks. | The browser loads reviewed assets; attachment text and scripts are reference material, not execution instructions. Public photo/logo permissions remain a gate. |
@@ -108,18 +108,11 @@ coalescence. Excess requests return a typed `busy` result rather than an unbound
 queue. The route lane spaces upstream starts globally within the process at least
 one second apart. Provider failures return no synthetic route or sample cost.
 
-The UI accepts coordinate entry in human latitude/longitude order and converts it
-to API/GeoJSON longitude/latitude order. It requires explicit candidate selection;
-edits invalidate the previous route. IGN search is France-only; manual points are
-available for international journeys. A map point is a selected coordinate, not
+The UI presents addresses and map pins; provider coordinates remain in API/GeoJSON longitude/latitude order. It requires explicit candidate selection; edits invalidate the previous route. IGN search is France-only; map pins are available for international journeys. Foreground GPS is an explicit action, and reverse labels describe a nearby address while preserving the original point. A map point is a selected coordinate, not
 evidence of a safe/legal entrance. OSRM snaps within a 1,000-metre radius, with
 returned snapped-point evidence distinct from the original selections.
 
-Default geography adapters are development-only and disabled by
-`NODE_ENV=production`; `TRIP_GEOGRAPHY_ENABLED=false` disables both in development,
-and `TRIP_REFERENCE_ROUTING_ENABLED=false` disables routing alone. A production
-adapter can be injected through `createApp`, with a provider contract, distributed
-request budgets and access controls before a public service. Exact addresses are
+Public reference routing is disabled by `NODE_ENV=production`. Production supports a fixed operator-owned `TRIP_OSRM_BASE_URL`; IGN search/reverse require the operator’s usage approval. `TRIP_GEOGRAPHY_ENABLED=false` disables geography, while `TRIP_REFERENCE_ROUTING_ENABLED=false` disables only development reference routing. Provider contracts, shared request budgets and operational acceptance still gate a public service; see [production configuration](PRODUCTION.md). Exact addresses are
 not application log fields. IGN receives search text; FOSSGIS receives route
 coordinates and states that its server logs requests. The route screen must link
 attribution, provider policy and OpenStreetMap's correction page.
@@ -337,3 +330,7 @@ Before a live pilot, assign ownership for provider credentials/licensing, wrong 
 Measure plan completion, partial results, source age, unknown essential fields, recommendation reasons, quote discrepancies, failed confirmations, CPU/provider requests, and cost per plan. Logs should identify calculation/source versions without storing exact raw travel history by default.
 
 Record provider and native strategy decisions in short ADRs with constraints, rejected options, tested evidence, and untested gaps. Pin versions/contracts only after evaluating current official documentation. Future commits should follow the repository's Lore commit protocol.
+
+## Implemented mobile delivery decision
+
+The present browser shell remains dependency-free and map-led. Established map apps own driving guidance through explicit HTTPS handoff. An iOS 16.4+ SwiftUI/WKWebView container now adds foreground location, sharing, haptics and explicit local reminders without installing a third-party bridge dependency. The production origin is pinned and unset by default. Android uses the PWA until a native delivery lane is configured. This is the implemented interim path; any later SDK/React Native migration must preserve address/pin semantics, provider uncertainty and the domain planner. See [mobile](MOBILE.md), [native](NATIVE.md) and [production configuration](PRODUCTION.md).

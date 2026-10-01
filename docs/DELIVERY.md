@@ -7,9 +7,9 @@ Prepared 1 October 2026. This records the foundation and the precise-location/vi
 | Area | Implemented now | Material limitation |
 | --- | --- | --- |
 | Identity and motion | Miloroute mark/palette, supplied Milo rendered motion, icons, welcome/search/confirmation states, reduced-motion and manual pause. Deck and source kit retained as reference. | Names/rights require prelaunch clearance; no client execution of supplied source scripts. |
-| Web/mobile | Responsive browser interface, manifest/icons and service-worker shell. | PWA planning shell; no native binary or background guidance. |
-| Precise locations | Explicit IGN French address/place search, selected candidates, manual WGS84 coordinates, map-pin selection. | International geocoding is not connected; selected/geocoded points do not prove a legally reachable entrance. |
-| Reference routes and map | Provider road alternatives, geometry, estimated distance/driving time, IGN tiles, panning/zooming/pins and attribution. | FOSSGIS/OSRM development reference only; no traffic, toll price, real stop itinerary or turn-by-turn guidance. Alternatives are not guaranteed. |
+| Web/mobile | Map-led responsive browser/PWA, compact address controls, touch-friendly panels, manifest/icons and service-worker shell. | Unsigned iOS simulator-tested container; no signed/store release or native Android binary. No background guidance. |
+| Precise locations | Explicit IGN French address/place selection, nearest-address map pins, one-shot GPS, swap and address-only accessible labels. | International geocoding is not connected; selected/geocoded points do not prove a legally reachable entrance. |
+| Reference routes and map | Provider road alternatives, geometry, estimated distance/driving time, IGN tiles, panning/zooming/pins and attribution. | FOSSGIS/OSRM development reference; configurable operator-owned production OSRM; no traffic, toll price, real stop itinerary or turn-by-turn guidance. Alternatives are not guaranteed. |
 | Provider visuals | Sourced remote hotel photographs and appropriate real logos, reusable SVG icons, credited registry and image-failure fallbacks. | Public display/reuse permissions unconfirmed; marks imply no partnership; photos are not reserved-room inventory. |
 | Itinerary comparison | Up to three distinct sample itineraries with a recommendation, integer-cent arithmetic, breakdown and daily timeline. | Two fictional preset corridors; bounded candidate enumeration, not real routing or a global optimum. |
 | Overnight choices | Multiple eligible sample stays, replacement/recalculation, fixed venue/night/party and infeasible-lock recovery. | Fictional offers/ratings; no actual booking or inventory. |
@@ -23,7 +23,23 @@ Prepared 1 October 2026. This records the foundation and the precise-location/vi
 
 The sample money view uses consumed energy. Meals, destination parking, actual pump purchases and live lodging/charging tariffs are outside that comparison. Precise routes keep all money unknown and do not use sample hotels/aires as verified itinerary stops. A duration-based suggestion for the number of driving days is arithmetic guidance, not a feasible daily itinerary. Food preferences filter the sample break directory; the sample itinerary warns when planned stops have no confirmed matching meal.
 
-## Expansion verification status
+## Current map-led mobile delivery
+
+The current shell starts with addresses and an IGN map. Phone panels fold to preserve map space; touch controls, original icons, compact option cards and supplied Milo motion provide the visual identity. Search sources, privacy and trip-cost uncertainty remain accessible on expansion. Numeric coordinates are internal only, including legacy saved labels.
+
+- Foreground GPS runs only on a tap. Starting-point GPS and map recentering are distinct actions; recentering preserves the trip. Reverse labels say “near”; routing retains the exact fix/pin. Address edits, candidate selection, new pins, swapping and reset supersede pending fixes.
+- **Navigate**, **Share** and **Copy** hand off confirmed start/destination to map apps. The reusable exporter preserves ordered confirmed stops; the current precise planner does not yet schedule real stays/energy stops. Google Maps/Apple Maps recalculate routes and times; Waze starts from the device location. The supplied map apps provide their own guidance, not an embedded Miloroute 3D engine.
+- The local alert tray is bounded and persistent. Browser device alerts run only after explicit permission; native local reminders require an explicit action. No remote push or unattended trip monitor is connected.
+- The iOS container has a pinned HTTPS origin, native capability bridge, English/French states, reduced motion and a supplied-model 1024px icon. Its default origin is empty. Debug/Release simulator builds and most capability flows passed; it is not a signed/store release. The final native cancellation/retry UI check was interrupted by the locked Mac and remains unverified. Android remains the PWA path.
+- Production configuration adds reverse geocoding, fixed configured OSRM, rate/origin limits, same-origin GPS policy, readiness gates and HTTPS/private-graph recipes. A read-only unprivileged local container built and passed health checks; unconfigured readiness correctly returns 503. No hosted service or regional graph is claimed.
+
+**Current evidence (1 October 2026): 95 Node tests; 37 isolated Chromium checks (13 sample, 12 precise, 12 mobile); type checking, syntax/JSON/source hygiene, build and whitespace checks passed.** Mobile regressions cover permission gating, system alerts with a stub, late GPS/candidate cancellation, recentering, route-preserving map export, sample-map suspension and visible endpoints throughout panel transitions. Browser/system-alert fixtures and simulator GPS are test evidence, not physical-device measurements.
+
+A bounded current public-landmark check returned Tour Eiffel → Place Bellecour: **463.9 km / 4h58m** from the provider reference route, with unknown costs and no live traffic. The actual road geometry, address controls and final phone/desktop layout were inspected. This point-in-time result is not a trip-cost quote. Visual review passed at 92/100 against the intended map-led category and supplied identity.
+
+Full production completion still requires live hotel inventory/booking, toll/energy sources, provider/display approvals, a configured HTTPS host and routing graph, operational acceptance, native signing and physical-device testing. See [production gates](PRODUCTION.md), [mobile behavior](MOBILE.md) and [native evidence](NATIVE.md).
+
+## Historical precise-location expansion verification
 
 Final expanded checks passed on 1 October 2026:
 

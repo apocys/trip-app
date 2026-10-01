@@ -1,0 +1,14 @@
+"Your trip service is not configured" = "Le service de voyage n’est pas configuré";
+"Set MILOROUTE_APP_ORIGIN to your HTTPS service in the build configuration." = "Configurez le service HTTPS dans les paramètres de compilation.";
+"Try again" = "Réessayer";
+"Preparing your journey" = "Préparation du voyage";
+"Your journey needs a refresh" = "Votre voyage doit être rechargé";
+"Cannot reach your trip service" = "Le service de voyage est inaccessible";
+"Use your location?" = "Utiliser votre position ?";
+"Set your departure point. No background tracking." = "Définissez le point de départ. Aucun suivi en arrière-plan.";
+"Use location" = "Utiliser ma position";
+"Cancel" = "Annuler";
+"Set a trip reminder?" = "Créer un rappel de voyage ?";
+"Set reminder" = "Créer le rappel";
+"Confirm this action?" = "Confirmer cette action ?";
+"Continue" = "Continuer";
