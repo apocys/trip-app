@@ -1,5 +1,6 @@
 import {createDrivingController} from './driving-ui.mjs';
 import {drivingMessages} from './driving-i18n.mjs';
+import {chargingDiscoveryMarkers} from './discovery-results.mjs';
 import {chargingSearchPoints,chargingPointsMatching,chargingStationPoint,chargingStationSource,canAddChargingStop} from './charging-search.mjs';
 import {chargingPlanningMessages} from './charging-planning-i18n.mjs';
 import {createFuelSearch} from './fuel-ui.mjs';
@@ -62,6 +63,27 @@ let motionPaused = false;
 let chargingGeneration = 0;
 let chargingData = null;
 let chargingContextKey='',chargingQueryLabel='';
+let activeDiscoveryKind='',selectedDiscoveryId='';
+const discoveryLayers={fuel:[],charging:[]};
+function updateDiscoveryMap(kind,items){
+  const geometry=values=>values.map(({id,coordinates})=>({id,coordinates}));
+  const changed=JSON.stringify(geometry(discoveryLayers[kind]))!==JSON.stringify(geometry(items));discoveryLayers[kind]=items;
+  if(activeDiscoveryKind===kind){if(!items.some(item=>item.id===selectedDiscoveryId))selectedDiscoveryId='';precisePlanner?.setDiscoveries(items,{selectedId:selectedDiscoveryId,fit:changed&&items.length>0});}
+}
+function activateDiscoveryMap(kind){activeDiscoveryKind=kind;selectedDiscoveryId='';precisePlanner?.setDiscoveries(discoveryLayers[kind]??[],{fit:true});}
+function showDiscoveryOnMap(id){
+  const kind=id.split(':')[0];if(!discoveryLayers[kind]?.some(item=>item.id===id))return;
+  activeDiscoveryKind=kind;selectedDiscoveryId=id;precisePlanner.setDiscoveries(discoveryLayers[kind],{selectedId:id});
+  setSheetExpanded(false);precisePlanner.focusDiscovery(id);
+  requestAnimationFrame(()=>{const marker=document.querySelector(`[data-discovery-id="${id}"]`);if(marker instanceof HTMLElement)marker.focus({preventScroll:true});});
+}
+function openDiscoveryCard(id){
+  if(!discoveryLayers[activeDiscoveryKind]?.some(item=>item.id===id))return;
+  selectedDiscoveryId=id;precisePlanner.setDiscoveries(discoveryLayers[activeDiscoveryKind],{selectedId:id});showView('breaks');
+  const card=[...document.querySelectorAll('[data-discovery-card]')].find(node=>node.getAttribute('data-discovery-card')===id);
+  card?.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  const heading=card?.querySelector('h4');if(heading instanceof HTMLElement)heading.focus({preventScroll:true});
+}
 const storageKey = 'miloroute.saved-trips.v1';
 
 function t(key) { return drivingMessages[language][key] ?? chargingPlanningMessages[language][key] ?? fuelMessages[language][key] ?? tripStopMessages[language][key] ?? liveMessages[language][key] ?? evMessages[language][key] ?? shellMessages[language][key] ?? mobileMessages[language][key] ?? locationMessages[language][key] ?? messages[language][key] ?? key; }
@@ -244,7 +266,7 @@ function translate() {
   element('language-switch').textContent = language === 'en' ? 'FR' : 'EN';
   element('language-switch').setAttribute('aria-label',language === 'en' ? 'Passer en français' : 'Switch to English');
   updateRange(); renderResults(); renderSaved();
-  updateModeLabels();precisePlanner?.refresh();livePlanner?.render();evQuotes?.render();tripStops?.render();fuelSearch?.refreshContext();refreshChargingContext();renderPlaces();renderServices();renderCharging();driving?.refresh();hydrateIcons();hydrateMilo();
+  updateModeLabels();precisePlanner?.refresh({fit:false});livePlanner?.render();evQuotes?.render();tripStops?.render();fuelSearch?.refreshContext();refreshChargingContext();renderPlaces();renderServices();renderCharging();driving?.refresh();hydrateIcons();hydrateMilo();
 }
 function updateRange() { element('daily-hours-value').textContent = `${value('dailyHours')} h`;element('preferences-summary').textContent=`${value('dailyHours')} ${t('perDay')} · ${t(value('vehicle')==='ev'?'electric':value('vehicle'))}`; }
 function defaultDate() { const date = new Date(); date.setDate(date.getDate() + 7); const parts = new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date); return `${parts.find(part => part.type === 'year').value}-${parts.find(part => part.type === 'month').value}-${parts.find(part => part.type === 'day').value}`; }
@@ -291,7 +313,7 @@ function setPlanningMode(mode,autoSearch=true) {
   livePlanner?.setSnapshot(mode==='precise'?precisePlanner?.snapshot():null);fuelSearch?.refreshContext();refreshChargingContext();
 }
 function clearCharging() {
-  chargingGeneration++;chargingController?.abort();chargingController=null;chargingData=null;
+  chargingGeneration++;chargingController?.abort();chargingController=null;chargingData=null;updateDiscoveryMap('charging',[]);
   element('charging-options').replaceChildren();/** @type {HTMLButtonElement} */(element('find-charging')).disabled=planningMode!=='precise';
   evQuotes?.setStations([], '');
 }
@@ -319,10 +341,10 @@ function connectorConditions(point) {
 }
 function renderCharging() {
   if(!chargingData)return;
-  const data=chargingData,container=element('charging-options');
+  const data=chargingData,container=element('charging-options');updateDiscoveryMap('charging',['ready','stale-cache','no-data'].includes(data.status)?chargingDiscoveryMarkers(filteredChargingStations(),chargingFilters()):[]);
   if(!['ready','stale-cache','no-data'].includes(data.status)){container.textContent=t(data.status==='busy'?'locationBusy':data.status==='no-coverage'?'chargingCoverage':'chargingUnavailable');return;}
   const stations=filteredChargingStations(),filters=chargingFilters(),count=stations.reduce((total,station)=>total+chargingPointsMatching(station,filters).length,0);
-  container.innerHTML=`<p class="charging-area-label">${icon('pin')}${escapeHtml(t('chargingAround'))} ${escapeHtml(chargingQueryLabel)}</p><p class="charging-result-count">${stations.length} ${escapeHtml(t('chargingShown'))} · ${count} ${escapeHtml(t('chargingMatched'))}</p>${data.status==='stale-cache'?`<p class="inline-notice">${escapeHtml(t('chargingStale'))}</p>`:''}<div class="charging-grid">${stations.map((station,index)=>`<article class="charging-card"><h4>${icon('bolt')}${escapeHtml(humanPlaceLabel(station.name,t('unknown')))}</h4><p>${escapeHtml(humanPlaceLabel(station.operator,t('unknown')))}</p><p>${escapeHtml(humanPlaceLabel(station.address,''))} · ${escapeHtml(humanPlaceLabel(station.city,''))}${Number.isFinite(station.distanceKm)?` · ${escapeHtml(station.distanceKm)} ${escapeHtml(t('chargingDistanceKind'))}`:''}</p><p>${escapeHtml(t('chargingUnknown'))}</p><div class="charger-points">${chargingPointsMatching(station,filters).map(point=>{const fresh=pointReportIsFresh(point);return `<div class="charger-point" data-charging-point="${escapeHtml(point.id)}"><strong>${escapeHtml(point.connectors.map(connector=>({ccs:'CCS',type2:'Type 2',chademo:'CHAdeMO',domestic:t('domestic'),other:t('otherConnector')}[connector]??connector)).join(' · '))} · ${point.powerKw===null?escapeHtml(t('unknown')):escapeHtml(point.powerKw)+' kW'}</strong><span class="availability ${fresh?escapeHtml(point.availability):''}">${escapeHtml(t(fresh?'charging-'+point.availability:'chargingAvailabilityUnknown'))}</span><p class="connector-condition">${escapeHtml(connectorConditions(point))}</p><p>${escapeHtml(t('chargingReported'))}: ${point.reportedUpdatedAt?escapeHtml(timestampLabel(point.reportedUpdatedAt)):escapeHtml(t('chargingUnknownTime'))}</p>${point.availabilityObservedAt?`<p class="charging-observation">${escapeHtml(t('chargingObservation'))}: ${escapeHtml(timestampLabel(point.availabilityObservedAt))} · ${escapeHtml(t('chargingFreshness-'+(point.availabilityFreshness==='fresh'&&!fresh?'stale':point.availabilityFreshness)))}</p>`:''}<p>${escapeHtml(t('chargingPointId'))}: ${escapeHtml(humanPlaceLabel(point.id,t('unknown')))}</p></div>`;}).join('')}</div><button class="secondary-button charging-stop-add" type="button" data-charging-add="${index}" ${canAddChargingStop(station,tripStops.getStops(),filters)?'':'disabled'}>${icon('pin')}${escapeHtml(t('chargingAddBreak'))}</button>${!chargingStationPoint(station)?`<p class="field-note">${escapeHtml(t('chargingLocationUnknown'))}</p>`:''}<details class="charging-card-details"><summary>${escapeHtml(t('details'))}</summary><p>${escapeHtml(humanPlaceLabel(station.reportedOpeningHours,t('unknown')))} · ${escapeHtml(humanPlaceLabel(station.reportedAccessConditions,t('unknown')))}</p><p>${escapeHtml(t('chargingFiltersUnverified'))}</p></details><a class="source-link" href="${escapeHtml(chargingStationSource(station)??'https://odre.opendatasoft.com/explore/dataset/bornes-irve/')}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('source'))} ↗</a></article>`).join('')}</div>${!stations.length?`<p class="field-note">${escapeHtml(t(data.stations?.length?'chargingNoMatch':'chargingEmpty'))}</p>`:''}${data.truncated?`<p class="field-note">${escapeHtml(t('chargingTruncated'))}</p>`:''}<p class="field-note">${escapeHtml(t('fetched'))}: ${escapeHtml(timestampLabel(data.fetchedAt))}</p>${data.dynamicFetchedAt?`<p class="field-note">${escapeHtml(t('chargingFeedRetrieved'))}: ${escapeHtml(timestampLabel(data.dynamicFetchedAt))}</p>`:''}<a class="source-link" href="https://transport.data.gouv.fr/datasets/beta-bases-nationales-des-points-de-recharge-pour-vehicules-electriques-en-france-irve" target="_blank" rel="noopener noreferrer">PAN / IRVE ↗</a>`;
+  container.innerHTML=`<p class="charging-area-label">${icon('pin')}${escapeHtml(t('chargingAround'))} ${escapeHtml(chargingQueryLabel)}</p><p class="charging-result-count">${stations.length} ${escapeHtml(t('chargingShown'))} · ${count} ${escapeHtml(t('chargingMatched'))}</p>${data.status==='stale-cache'?`<p class="inline-notice">${escapeHtml(t('chargingStale'))}</p>`:''}<div class="charging-grid">${stations.map((station,index)=>`<article class="charging-card" data-discovery-card="charging:${index}"><h4 tabindex="-1">${icon('bolt')}${escapeHtml(humanPlaceLabel(station.name,t('unknown')))}</h4><p>${escapeHtml(humanPlaceLabel(station.operator,t('unknown')))}</p><p>${escapeHtml(humanPlaceLabel(station.address,''))} · ${escapeHtml(humanPlaceLabel(station.city,''))}${Number.isFinite(station.distanceKm)?` · ${escapeHtml(station.distanceKm)} ${escapeHtml(t('chargingDistanceKind'))}`:''}</p><p>${escapeHtml(t('chargingUnknown'))}</p><div class="charger-points">${chargingPointsMatching(station,filters).map(point=>{const fresh=pointReportIsFresh(point);return `<div class="charger-point" data-charging-point="${escapeHtml(point.id)}"><strong>${escapeHtml(point.connectors.map(connector=>({ccs:'CCS',type2:'Type 2',chademo:'CHAdeMO',domestic:t('domestic'),other:t('otherConnector')}[connector]??connector)).join(' · '))} · ${point.powerKw===null?escapeHtml(t('unknown')):escapeHtml(point.powerKw)+' kW'}</strong><span class="availability ${fresh?escapeHtml(point.availability):''}">${escapeHtml(t(fresh?'charging-'+point.availability:'chargingAvailabilityUnknown'))}</span><p class="connector-condition">${escapeHtml(connectorConditions(point))}</p><p>${escapeHtml(t('chargingReported'))}: ${point.reportedUpdatedAt?escapeHtml(timestampLabel(point.reportedUpdatedAt)):escapeHtml(t('chargingUnknownTime'))}</p>${point.availabilityObservedAt?`<p class="charging-observation">${escapeHtml(t('chargingObservation'))}: ${escapeHtml(timestampLabel(point.availabilityObservedAt))} · ${escapeHtml(t('chargingFreshness-'+(point.availabilityFreshness==='fresh'&&!fresh?'stale':point.availabilityFreshness)))}</p>`:''}<p>${escapeHtml(t('chargingPointId'))}: ${escapeHtml(humanPlaceLabel(point.id,t('unknown')))}</p></div>`;}).join('')}</div>${chargingStationPoint(station)?`<button class="secondary-button discovery-show" type="button" data-discovery-show="charging:${index}">${icon('pin')}${escapeHtml(t('showOnMap'))}</button>`:''}<button class="secondary-button charging-stop-add" type="button" data-charging-add="${index}" ${canAddChargingStop(station,tripStops.getStops(),filters)?'':'disabled'}>${icon('pin')}${escapeHtml(t('chargingAddBreak'))}</button>${!chargingStationPoint(station)?`<p class="field-note">${escapeHtml(t('chargingLocationUnknown'))}</p>`:''}<details class="charging-card-details"><summary>${escapeHtml(t('details'))}</summary><p>${escapeHtml(humanPlaceLabel(station.reportedOpeningHours,t('unknown')))} · ${escapeHtml(humanPlaceLabel(station.reportedAccessConditions,t('unknown')))}</p><p>${escapeHtml(t('chargingFiltersUnverified'))}</p></details><a class="source-link" href="${escapeHtml(chargingStationSource(station)??'https://odre.opendatasoft.com/explore/dataset/bornes-irve/')}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('source'))} ↗</a></article>`).join('')}</div>${!stations.length?`<p class="field-note">${escapeHtml(t(data.stations?.length?'chargingNoMatch':'chargingEmpty'))}</p>`:''}${data.truncated?`<p class="field-note">${escapeHtml(t('chargingTruncated'))}</p>`:''}<p class="field-note">${escapeHtml(t('fetched'))}: ${escapeHtml(timestampLabel(data.fetchedAt))}</p>${data.dynamicFetchedAt?`<p class="field-note">${escapeHtml(t('chargingFeedRetrieved'))}: ${escapeHtml(timestampLabel(data.dynamicFetchedAt))}</p>`:''}<a class="source-link" href="https://transport.data.gouv.fr/datasets/beta-bases-nationales-des-points-de-recharge-pour-vehicules-electriques-en-france-irve" target="_blank" rel="noopener noreferrer">PAN / IRVE ↗</a>`;
 }
 function ageChargingReports() {
   if(!chargingData)return;
@@ -339,7 +361,7 @@ async function loadCharging() {
   refreshChargingContext();if(planningMode!=='precise')return;
   const point=chargingContextPoints().find(item=>item.id===/** @type {HTMLSelectElement} */(element('charging-location')).value)?.point;
   if(!point){element('charging-options').textContent=t('chargingSelectPoint');return;}
-  clearCharging();const generation=chargingGeneration,key=chargingContextKey;const controller=new AbortController();chargingController=controller;chargingQueryLabel=point.label;
+  clearCharging();activateDiscoveryMap('charging');const generation=chargingGeneration,key=chargingContextKey;const controller=new AbortController();chargingController=controller;chargingQueryLabel=point.label;
   element('charging-options').innerHTML=`<div class="charging-query-status" role="status">${icon('bolt')}${escapeHtml(t('chargingLoading'))}<button type="button" class="text-button" data-charging-cancel>${escapeHtml(t('chargingCancel'))}</button></div>`;/** @type {HTMLButtonElement} */(element('find-charging')).disabled=true;
   try {
     const result=await fetch(`/api/charging?lon=${point.coordinates[0].toFixed(8)}&lat=${point.coordinates[1].toFixed(8)}&radiusKm=10`,{signal:controller.signal});
@@ -361,7 +383,7 @@ function initializePreciseExperience() {
     try{openNavigationHandoffs(buildNavigationHandoffs({origin:snapshot.origin,destination:point}));}catch{toast(t('locationMissing'));}
   },onAddStay:candidate=>tripStops.addStay(candidate)});
   evQuotes=createEvQuotes({container:element('ev-quotes'),t,getLanguage:()=>language});evQuotes.render();
-  precisePlanner=createPrecisePlanner({t,getLanguage:()=>language,getPreferences:()=>formRequest().preferences,getStops:()=>tripStops.getStops(),onFeedback:feedback,
+  precisePlanner=createPrecisePlanner({t,onDiscoverySelected:openDiscoveryCard,getLanguage:()=>language,getPreferences:()=>formRequest().preferences,getStops:()=>tripStops.getStops(),onFeedback:feedback,
     onBusy:(busy,destination)=>{
       if(planningMode!=='precise')return;
       /** @type {HTMLButtonElement} */(form.querySelector('button[type="submit"]')).disabled=busy;
@@ -370,7 +392,7 @@ function initializePreciseExperience() {
     },onDrivingFollowChanged:value=>driving?.followChanged(value),onChange:snapshot=>{driving?.syncSnapshot(snapshot);document.body.dataset.routeReady=String(Boolean(snapshot));renderNavigation(snapshot);tripStops.setRouteSnapshot(snapshot);livePlanner.setSnapshot(planningMode==='precise'?snapshot:null);/** @type {HTMLButtonElement} */(element('save-road')).disabled=!snapshot;hydrateMilo(element('road-details'));if(!snapshot)clearCharging();fuelSearch?.refreshContext();refreshChargingContext();},
     onReady:kind=>{if(kind==='route'){toast(t('routeReady'));tripAlert({title:t('routeReadyAlert'),body:t('routeReadyBody'),kind:'success'});}else setMiloState(/** @type {HTMLImageElement} */(element('road-details').querySelector('img')),'hop');}
   });
-  fuelSearch=createFuelSearch({container:element('fuel-options'),controls:element('fuel-controls'),button:element('refresh-fuel'),t,getLanguage:()=>language,getContext:()=>({origin:precisePlanner.getPoint('origin'),destination:precisePlanner.getPoint('destination'),stops:tripStops.getStops(),vehicle:value('vehicle'),sample:planningMode==='sample'}),onAddBreak:candidate=>{const added=tripStops.addBreak(candidate);if(added){showView('planner');element('trip-stops').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}return added;},onFeedback:toast});
+  fuelSearch=createFuelSearch({container:element('fuel-options'),controls:element('fuel-controls'),button:element('refresh-fuel'),onResults:items=>updateDiscoveryMap('fuel',items),onSearch:()=>activateDiscoveryMap('fuel'),onShowMap:showDiscoveryOnMap,t,getLanguage:()=>language,getContext:()=>({origin:precisePlanner.getPoint('origin'),destination:precisePlanner.getPoint('destination'),stops:tripStops.getStops(),vehicle:value('vehicle'),sample:planningMode==='sample'}),onAddBreak:candidate=>{const added=tripStops.addBreak(candidate);if(added){showView('planner');element('trip-stops').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}return added;},onFeedback:toast});
   document.querySelectorAll('button[data-planning-mode]').forEach(button=>button.addEventListener('click',()=>setPlanningMode(/** @type {HTMLElement} */(button).dataset.planningMode)));
   element('save-road').addEventListener('click',()=>{const snapshot=precisePlanner.snapshot();if(!snapshot)return;/** @type {HTMLInputElement} */(element('trip-name')).value=`${snapshot.origin.label} → ${snapshot.destination.label}`.slice(0,70);saveDialog.showModal();});
   element('road-saved-options').addEventListener('click',async event=>{
@@ -380,11 +402,11 @@ function initializePreciseExperience() {
   });
   element('find-charging').addEventListener('click',()=>{void loadCharging();});element('charging-location').addEventListener('change',clearCharging);
   for(const id of ['charging-connector','charging-power'])element(id).addEventListener('change',()=>{renderCharging();updateChargingQuoteStations();});
-  element('charging-options').addEventListener('click',event=>{const button=event.target instanceof Element?event.target.closest('button'):null;if(!(button instanceof HTMLButtonElement))return;if(button.hasAttribute('data-charging-cancel')){clearCharging();return;}if(button.dataset.chargingAdd!==undefined){const station=filteredChargingStations()[Number(button.dataset.chargingAdd)];if(planningMode!=='precise'||!station||!canAddChargingStop(station,tripStops.getStops(),chargingFilters()))return;const added=tripStops.addBreak({point:chargingStationPoint(station),sourceUrl:chargingStationSource(station)});if(added){showView('planner');toast(t('chargingStopAdded'));element('trip-stops').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}}});
+  element('charging-options').addEventListener('click',event=>{const button=event.target instanceof Element?event.target.closest('button'):null;if(!(button instanceof HTMLButtonElement))return;if(button.dataset.discoveryShow){showDiscoveryOnMap(button.dataset.discoveryShow);return;}if(button.hasAttribute('data-charging-cancel')){clearCharging();return;}if(button.dataset.chargingAdd!==undefined){const station=filteredChargingStations()[Number(button.dataset.chargingAdd)];if(planningMode!=='precise'||!station||!canAddChargingStop(station,tripStops.getStops(),chargingFilters()))return;const added=tripStops.addBreak({point:chargingStationPoint(station),sourceUrl:chargingStationSource(station)});if(added){showView('planner');toast(t('chargingStopAdded'));element('trip-stops').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}}});
   form.addEventListener('change',()=>{updateRange();precisePlanner.render();tripStops.render();fuelSearch.refreshContext();renderPlaces();renderServices();});
   element('motion-toggle').addEventListener('click',()=>{motionPaused=!motionPaused;document.documentElement.dataset.motionPaused=String(motionPaused);setMiloPaused(motionPaused);element('motion-toggle').setAttribute('aria-pressed',String(motionPaused));updateModeLabels();});
   hydrateIcons();hydrateMilo();translate();playMiloWelcome();
-  setInterval(()=>{if(chargingData&&!document.hidden)ageChargingReports();},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ageChargingReports();});
+  setInterval(()=>{if(!document.hidden){if(chargingData)ageChargingReports();fuelSearch?.ageMarkers();}},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){ageChargingReports();fuelSearch?.ageMarkers();}});
   fetch('/data/visuals.json').then(result=>{if(!result.ok)throw new Error('visuals');return result.json();}).then(data=>{visuals=data;renderPlaces();renderServices();}).catch(()=>{});
 }
 
@@ -541,13 +563,13 @@ function initializeMobileExperience() {
   element('native-reminder').addEventListener('click',()=>{void mobile.scheduleLocalNotification({title:'Miloroute',body:t('routeReadyBody'),delaySeconds:60});});
   element('navigation-close').addEventListener('click',()=>/** @type {HTMLDialogElement} */(element('navigation-dialog')).close());
   document.querySelectorAll('[data-category]').forEach(button=>button.addEventListener('click',()=>{
-    const category=/** @type {HTMLElement} */(button).dataset.category;
+    const category=/** @type {HTMLElement} */(button).dataset.category;activateDiscoveryMap(category==='fuel'||category==='charging'?category:'');
     showView(category==='stays'?'planner':'breaks');
     const section=category==='stays'?element('real-stays'):category==='charging'?document.querySelector('.charging-section'):category==='fuel'?element('fuel-options').closest('section'):element('service-options');
     section?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
   }));
   form.addEventListener('invalid',()=>{/** @type {HTMLDetailsElement} */(element('trip-preferences')).open=true;},true);
-  window.addEventListener('offline',()=>mobile.notify({title:t('offlineAlert'),body:t('offlineAlertBody'),kind:'warning'}));
+  window.addEventListener('offline',()=>{fuelSearch?.cancel();clearCharging();mobile.notify({title:t('offlineAlert'),body:t('offlineAlertBody'),kind:'warning'});});
   window.addEventListener('online',()=>mobile.notify({title:t('onlineAlert'),body:t('onlineAlertBody')}));
   window.addEventListener('pagehide',()=>{mobile.cancelLocation();clearCharging();});
 }

@@ -17,3 +17,15 @@
 @media(max-width:600px){.route-map{border-radius:18px}.route-map__viewport{height:320px}.route-map__controls{right:10px;top:10px}.route-map__status{left:8px;top:8px;font-size:11px}.route-map__attribution{text-align:left;font-size:10px}}
 @media(prefers-reduced-motion:reduce){.route-map__controls button{transition:none}}
 .route-map__marker-leader{fill:none;stroke:#25483c;stroke-width:1.5;stroke-linecap:round;filter:drop-shadow(0 1px 1px #fff);opacity:.9}.route-map__marker-anchor{fill:#25483c;stroke:#fff;stroke-width:1.5}
+.route-map__discoveries{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.route-map__discovery{position:absolute;display:flex;align-items:center;justify-content:center;gap:5px;min-width:44px;height:44px;max-width:140px;padding:0 10px;border:2px solid #fff;border-radius:24px;background:#fffdf7;color:#825425;box-shadow:0 2px 7px #172c3933;transform:translate(-50%,-50%);font:750 12px/1.2 system-ui;white-space:nowrap;cursor:pointer;pointer-events:auto;touch-action:manipulation;transition:background .16s,color .16s,box-shadow .16s}
+.route-map__discovery--charging{color:#16674e}
+.route-map__discovery-symbol{display:grid;place-items:center;flex:none}.route-map__discovery .icon{width:20px;height:20px}
+.route-map__discovery-badge{max-width:82px;overflow:hidden;text-overflow:ellipsis}
+.route-map__discovery:hover{background:#fff1de}.route-map__discovery--charging:hover{background:#e2f6ec}
+.route-map__discovery--selected{background:#825425;color:white;box-shadow:0 0 0 3px #82542538,0 3px 9px #172c3944;z-index:1}
+.route-map__discovery--charging.route-map__discovery--selected{background:#16674e;box-shadow:0 0 0 3px #16674e38,0 3px 9px #172c3944}
+.route-map__discovery--selected:hover{background:#65431f}.route-map__discovery--charging.route-map__discovery--selected:hover{background:#10523e}
+.route-map__discovery:focus-visible{outline:3px solid #355fbd;outline-offset:3px;z-index:2}
+.route-map__discovery[hidden],.route-map__discoveries[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.route-map__discovery{transition:none}}

@@ -2,6 +2,66 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { project, unproject, validCoordinates, fitCoordinates, visibleTiles, tileUrl } from '../public/map.mjs';
 
+test('fuel decimal-comma prices and charging power survive normalization while unrecognized badges stay absent',async()=>{
+  const {normalizeDiscoveries}=await import('../public/map.mjs');
+  const item={id:'place',kind:'fuel',label:'Station Centrale',coordinates:[2.35,48.85]};
+  for(const badge of ['1,789 €','1.789 €','€1.789','€1.789 /L'])assert.equal(normalizeDiscoveries([{...item,badge}])[0].badge,badge);
+  for(const badge of ['1,789 € 48,2','48.8566, 2.3522','48,2','1.789 USD','1.789 kW','€','0.000 €','10.000 €','1.78 €','<b>1,789 €</b>'])assert.equal(normalizeDiscoveries([{...item,badge}])[0].badge,'');
+  for(const badge of ['22 kW','22.5 kW','22,5 kW','1500 kW'])assert.equal(normalizeDiscoveries([{...item,kind:'charging',badge}])[0].badge,badge);
+  for(const badge of ['0 kW','1501 kW','Infinity kW','22 kWh','1,789 €','48.85,2.35 kW','50 kW extra'])assert.equal(normalizeDiscoveries([{...item,kind:'charging',badge}])[0].badge,'');
+});
+
+test('discovery normalization rejects invalid places, duplicates and raw coordinate labels without fabricating a point',async()=>{
+  const {normalizeDiscoveries}=await import('../public/map.mjs');
+  const original={id:' petrol ',kind:'fuel',label:'<b>Station Centrale</b> · 48.8566, 2.3522',coordinates:[2.3522,48.8566],badge:'€1.820\n/L'};
+  const items=[original,{...original,id:'petrol',label:'Duplicate'},null,{...original,id:'invalid',coordinates:[182,48]},
+    {...original,id:'wrong-kind',kind:'hotel'},{...original,id:'coordinate-name',label:'48, 2'},
+    {...original,id:'raw',label:'<span>  </span>'},{...original,id:'control\n',label:'Bad ID'},
+    {id:'electric',kind:'charging',label:'25 Rue de Paris, 75008 Paris',coordinates:[2.35,48.85],badge:'48.8566, 2.3522'}];
+  assert.deepEqual(normalizeDiscoveries(items),[
+    {id:'petrol',kind:'fuel',label:'Station Centrale',coordinates:[2.3522,48.8566],badge:'€1.820 /L'},
+    {id:'electric',kind:'charging',label:'25 Rue de Paris, 75008 Paris',coordinates:[2.35,48.85],badge:''}
+  ]);
+  assert.equal(original.label,'<b>Station Centrale</b> · 48.8566, 2.3522');
+  const normalized=normalizeDiscoveries([original]);normalized[0].coordinates[0]=100;assert.equal(original.coordinates[0],2.3522);
+  for(const value of [null,{},'[]'])assert.deepEqual(normalizeDiscoveries(value),[]);
+});
+
+test('discovery normalization bounds work and text lengths, retaining at most twenty valid points',async()=>{
+  const {normalizeDiscoveries}=await import('../public/map.mjs');
+  const make=index=>({id:`place:${index}`,kind:index%2?'fuel':'charging',label:'A'.repeat(1000),coordinates:[179,0],badge:'€'.repeat(1000)});
+  const places=normalizeDiscoveries(Array.from({length:40},(_,index)=>make(index)));
+  assert.equal(places.length,20);assert.equal(places[19].id,'place:19');
+  assert.ok(places.every(place=>place.label.length===160&&place.badge===''));
+  assert.deepEqual(normalizeDiscoveries([...Array(200).fill(null),make(201)]),[]);
+});
+
+test('discovery projection preserves exact geographic anchors and nearby antimeridian copies',async()=>{
+  const {discoveryScreenPoint}=await import('../public/map.mjs');
+  assert.deepEqual(discoveryScreenPoint([2.35,48.85],project([2.35,48.85]),13,390,700),[195,350]);
+  const center=project([179.9,0]),point=discoveryScreenPoint([-179.9,0],center,8,390,700);
+  assert.ok(Math.abs(point[0]-195-(.2/360)*256*2**8)<1e-8);assert.equal(point[1],350);
+  assert.deepEqual(discoveryScreenPoint([-179.9,0],[center[0]+1,center[1]],8,390,700),point);
+  for(const invalid of [[181,0],null,[2,NaN]])assert.equal(discoveryScreenPoint(invalid,center,8,390,700),null);
+  for(const invalid of [Infinity,NaN,1,19])assert.equal(discoveryScreenPoint([2,48],center,invalid,390,700),null);
+  assert.equal(discoveryScreenPoint([2,48],[Infinity,.5],8,390,700),null);
+  assert.equal(discoveryScreenPoint([2,48],center,8,0,700),null);
+});
+
+test('discovery hit targets behind furniture or outside safe bounds are hidden at their exact position',async()=>{
+  const {discoveryMarkerVisible}=await import('../public/map.mjs');
+  const bounds={left:0,right:390,top:150,bottom:500},furniture=[{left:310,right:370,top:180,bottom:300}];
+  assert.equal(discoveryMarkerVisible([195,300],bounds,furniture),true);
+  assert.equal(discoveryMarkerVisible([330,230],bounds,furniture),false);
+  assert.equal(discoveryMarkerVisible([295,230],bounds,furniture),false);
+  assert.equal(discoveryMarkerVisible([260,230],bounds,furniture,110),false);
+  assert.equal(discoveryMarkerVisible([20,300],bounds,furniture),false);
+  assert.equal(discoveryMarkerVisible([195,510],bounds,furniture),false);
+  assert.equal(discoveryMarkerVisible([195,160],bounds,furniture),false);
+  assert.equal(discoveryMarkerVisible([195,300],bounds,furniture,40),false);
+  assert.equal(discoveryMarkerVisible([Infinity,300],bounds,furniture),false);
+});
+
 test('coordinate validation rejects malformed locations and Mercator clamps poles', () => {
   for (const point of [[181, 0], [0, 91], [NaN, 0], ['2', 48], [], null]) assert.equal(validCoordinates(point), false);
   assert.equal(validCoordinates([2.35, 48.85]), true);

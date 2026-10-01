@@ -1,5 +1,17 @@
 # Delivery and verification
 
+## Reported fuel and charging on the map
+
+Explicit station searches now populate an accessible map layer with fuel/bolt icons and short reported-price/power badges. Show on map collapses the sheet and focuses a station; tapping its marker opens the matching address card. Exact geographic anchors remain unchanged. Offscreen/obstructed markers hide instead of moving to a false location; the list and Show on map retain access to overlapping locations. Nodes remain stable through ordinary renders and keyboard interaction. Language/price updates preserve the inspected camera.
+
+Fuel uses the same bounded twenty cards, requires public provenance and meaningful human place text, and omits price badges for old/future/shortage/malformed/cached reports. Thirty-second ageing updates badges without requests. Charging uses the same twelve-card subset and actual connector/power matches; badges are reported power, never occupancy or usable vehicle power. Point/order/mode changes, loading, cancellation and connectivity loss clear discovery state. Reconnection makes no automatic request; selected planned stops remain. Sample results, picking and replay do not plot precise discovery markers. No provider credentials, dependency or paid calls were added.
+
+**251 Node tests and 104 distinct Chromium groups passed**: twelve new discovery groups and all 92 retained. The final affected fuel/charging/mobile/precise/discovery groups were rerun after the camera fix on v23; remaining retained groups passed earlier in this phase. Typecheck, 92-file syntax/JSON hygiene, build and whitespace passed. The v23 image passed twelve network-isolated, read-only unprivileged container checks. Visual review passed at 93/100. Regression evidence caught and fixed numeric-only fuel marker labels, French prices being mistaken for coordinates, obstructive collapsed-phone category controls, and language changes resetting a panned map. Fixtures are TEST ONLY and do not prove device/provider acceptance.
+
+A separate running-browser Paris trip explicitly queried the official feeds near Tour Eiffel: twenty fuel records and twelve charging stations/eighteen points rendered with reported addresses. A fuel station at 60 avenue de Stalingrad, Villejuif, mapped and returned to its exact card; a Neuilly-sur-Seine charging record mapped with a 150 kW badge while availability remained unconfirmed. These point-in-time checks prove feed/UI integration, not stock, tariffs, entrances or arrival availability. Partial IGN tiles briefly remained unavailable; the interface retained its warning until loaded. [Actual fuel map](assets/discovery-preview.png) and [French TEST ONLY phone view](assets/discovery-mobile-preview.png) document the distinction.
+
+Production remains open for hosted HTTPS, provider/rights approvals, signing and physical phones, live inventory/prices and whole-trip energy/cost optimization. This map layer improves discovery; it is not a trip-wide station recommendation or production deployment.
+
 ## External navigation and Organic Maps delivery
 
 The user selected a focused product scope: Miloroute plans trips, costs and stops; Google Maps/Waze handle driving. Navigate presents Google first, Waze/Apple per-leg options and basic Organic Maps per-leg installed-app links. Every ordered point remains represented. Get Organic Maps and map-download guidance support missing installations; no SDK, upstream map binaries, provider account or dependency was added.

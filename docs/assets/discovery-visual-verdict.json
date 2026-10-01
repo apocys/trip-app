@@ -1,0 +1,14 @@
+{
+  "score": 93,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Fuel/bolt markers use compact reported price or power pills and a clear selected state.",
+    "The collapsed phone category bar is compact and no longer obscures the map.",
+    "French decimal prices remain intact; address cards preserve compact source details."
+  ],
+  "suggestions": [
+    "Continue physical-phone acceptance and source/entrance validation before production release."
+  ],
+  "reasoning": "The final EN/FR phone and desktop views preserve Miloroute colors and map hierarchy. Exact-anchor markers and readable 44 px controls support card/map roundtrips without visible coordinates."
+}
