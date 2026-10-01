@@ -1,0 +1,76 @@
+{
+  "date": "2026-10-01",
+  "releaseShell": "v29",
+  "nodeTests": {
+    "passed": 293,
+    "failed": 0
+  },
+  "browserGroups": {
+    "newDrivingStretches": 16,
+    "retained": 134,
+    "totalPassed": 150,
+    "failed": 0
+  },
+  "hygieneFiles": 105,
+  "typecheck": "passed",
+  "build": "passed",
+  "whitespace": "passed",
+  "container": {
+    "status": "pass",
+    "checks": 17,
+    "names": [
+      "health",
+      "honest handoff scope and readiness",
+      "driving-engine.mjs",
+      "driving-ui.mjs",
+      "driving-i18n.mjs",
+      "driving.css",
+      "driving-map.css",
+      "fuel-detour-ui.mjs",
+      "fuel-detour-i18n.mjs",
+      "fuel-detour.css",
+      "discovery-layout.mjs",
+      "driving-stretches.mjs",
+      "driving shell",
+      "v29 offline shell",
+      "production reference disabled",
+      "route validation",
+      "new asset no sniff"
+    ],
+    "network": "none",
+    "readOnly": true,
+    "uid": 1000
+  },
+  "visualVerdict": {
+    "score": 92,
+    "verdict": "pass",
+    "category_match": true,
+    "differences": [
+      "The new stretch cards retain the established cream, green and amber palette, icons and address-first hierarchy.",
+      "The short phone pane scrolls to show each complete actionable card while preserving map space."
+    ],
+    "suggestions": [],
+    "reasoning": "Actual public-road and English/French fixture views match the existing map-led planner. Incoming-leg and stretch estimates now agree at sub-minute boundaries; touch targets, wrapping and reduced-motion behavior passed responsive checks."
+  },
+  "publicSourceCheck": {
+    "points": [
+      "Tour Eiffel",
+      "Ch\u00e2teau de Fontainebleau",
+      "Place Carnot 21200 Beaune",
+      "Place Bellecour 69002 Lyon"
+    ],
+    "addressSource": "IGN",
+    "roadSource": "OSRM FOSSGIS reference server",
+    "distanceKm": 472.1,
+    "approximateDriving": "5h25",
+    "pausePreferenceMinutes": 120,
+    "remainingPausesToPlan": 1,
+    "scope": "Point-in-time public-source planning check; no personal GPS, booking, traffic or verified rest."
+  },
+  "openGates": [
+    "Production host and provider accounts/rights",
+    "Signed native releases and physical external-app acceptance",
+    "Rest/arrival timetable and entrance/opening validation",
+    "Whole-trip energy and cost optimizer"
+  ]
+}

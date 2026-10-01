@@ -94,7 +94,7 @@ export function createPrecisePlanner({t,getLanguage,getPreferences,onBusy,onChan
   document.querySelectorAll('[data-pick-point]').forEach(button=>button.addEventListener('click',()=>{pickTarget=pickTarget===/** @type {HTMLElement} */(button).dataset.pickPoint?null:/** @type {HTMLElement} */(button).dataset.pickPoint;map.setPickTarget(pickTarget);renderPickButtons();document.getElementById('road-map').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}));
 
   function chosenRoute() {return result?.routes.find(route=>route.id===selectedId)??result?.routes[0]??null;}
-  function render() {
+  function render({notify=true}={}) {
     if(!result?.routes?.length)return;
     const preferences=getPreferences();const selected=chosenRoute();
     const disclosure=document.querySelector('[data-i18n="routeDisclosure"]');if(disclosure)disclosure.textContent=result.disclosure??t('routeDisclosure');
@@ -107,7 +107,7 @@ export function createPrecisePlanner({t,getLanguage,getPreferences,onBusy,onChan
     const stopSummary=stops.length?`${stays} ${t('routeSelectedStays')} · ${breaks} ${t('routeSelectedBreaks')}`:t('routeUnplanned');
     details.innerHTML=`${restoredUnverified?`<p class="inline-notice saved-road-warning">${escaped(t('savedRoadHistory'))}</p>`:''}<div class="trip-summary"><img data-milo src="/assets/mascot/idle.png" alt="" width="64" height="64"><div><strong>${escaped(t('routeDetails'))}</strong><p>${days} ${escaped(t('routeDays'))} · ${escaped(t('routeDayNote'))}</p></div></div><div class="route-facts"><div>${icon('route')}<span>${escaped(t('routeDistance'))}<strong>${number(selected.distanceMeters/1000)} km</strong></span></div><div>${icon('clock')}<span>${escaped(t('routeDriving'))}<strong>${time(selected.durationSeconds)}</strong></span></div><div>${icon('bed')}<span>${escaped(t('accommodation'))}<strong>${escaped(t('unknown'))}</strong></span></div><div>${icon('fuel')}<span>${escaped(t('tolls'))} / ${escaped(t('energy'))}<strong>${escaped(t('unknown'))}</strong></span></div></div><p class="field-note">${escaped(stopSummary)}</p>${result.snappedPoints?.some(point=>point?.distanceMeters>20)?`<p class="field-note">${escaped(t('routeSnapped'))}</p>`:''}<p class="source-link route-source">${escaped(t('providerFresh'))}: ${escaped(result.fetchedAt??t('unknown'))} · <a href="${escaped(https(result.source?.url)??'https://routing.openstreetmap.de/about.html')}" target="_blank" rel="noopener noreferrer">OSRM / OpenStreetMap ↗</a></p>`;
     const providerLink=details.querySelector('.route-source a');if(providerLink)providerLink.textContent=`${result.source?.name??'Road provider'} ↗`;
-    map.selectRoute(selected.id);onChange(snapshot());
+    map.selectRoute(selected.id);if(notify)onChange(snapshot());
   }
   output.addEventListener('click',event=>{const button=event.target instanceof Element?event.target.closest('[data-road-id]'):null;if(button instanceof HTMLButtonElement){selectedId=button.dataset.roadId;render();onReady('choice');}});
   async function plan({preferredId=''}={}) {
@@ -131,7 +131,7 @@ export function createPrecisePlanner({t,getLanguage,getPreferences,onBusy,onChan
     } catch {if(requestGeneration===generation&&!requestController.signal.aborted)onFeedback(t('routeUnavailable'));return requestController.signal.aborted?'cancelled':'failed';}
     finally {if(controller===requestController){controller=null;onBusy(false,'');}}
   }
-  function snapshot() {return result&&chosenRoute()?{origin:structuredClone(points.origin),destination:structuredClone(points.destination),result:structuredClone(result),selectedRouteId:selectedId,stops:normalizeTripStops(getStops())}:null;}
+  function snapshot() {return result&&chosenRoute()?{origin:structuredClone(points.origin),destination:structuredClone(points.destination),result:structuredClone(result),selectedRouteId:selectedId,stops:normalizeTripStops(getStops()),historical:restoredUnverified}:null;}
   function restore(draft) {if(!validPoint(draft.origin)||!validPoint(draft.destination))throw new Error('draft');setPoint('origin',draft.origin);setPoint('destination',draft.destination);if(draft.result?.routes?.length){result=structuredClone(draft.result);restoredUnverified=true;selectedId=draft.selectedRouteId;map.setRoutes(result.routes,selectedId);render();}}
   function swap() {
     for(const key of ['origin','destination'])lookups[key]?.abort();

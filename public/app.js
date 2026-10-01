@@ -374,7 +374,7 @@ async function loadCharging() {
 function initializePreciseExperience() {
   watchVisualFallbacks();
   let stopsFingerprint=tripStopsFingerprint([]);
-  tripStops=createTripStops({container:element('trip-stops'),t,getLanguage:()=>language,getParty:()=>formRequest().party,getDepartureDate:()=>formRequest().departureDate,getDailyHours:()=>Number(formRequest().preferences.maxDailyDrivingHours),onFeedback:feedback,onChange:stops=>{
+  tripStops=createTripStops({container:element('trip-stops'),t,getLanguage:()=>language,getParty:()=>formRequest().party,getDepartureDate:()=>formRequest().departureDate,getDailyHours:()=>Number(formRequest().preferences.maxDailyDrivingHours),getContinuousMinutes:()=>Number(formRequest().preferences.maxContinuousDrivingMinutes),onFeedback:feedback,onChange:stops=>{
     const next=tripStopsFingerprint(stops),changed=next!==stopsFingerprint;stopsFingerprint=next;
     precisePlanner?.refreshStops({invalidateRoad:changed});fuelSearch?.refreshContext();fuelDetours?.sync();refreshChargingContext();
     if(changed)feedback(t('stopRouteChanged'));
@@ -420,7 +420,7 @@ form.addEventListener('submit',event => {
   if (request.selectedStays.some(stay => stay.booked) && response && (request.departureDate !== response.request.departureDate || request.routeId !== response.request.routeId || JSON.stringify(request.party) !== JSON.stringify(response.request.party))) { feedback(t('bookingChanged')); return; }
   void search(request);
 });
-control('dailyHours').addEventListener('input',updateRange);
+control('dailyHours').addEventListener('input',()=>{updateRange();if(planningMode==='precise'){precisePlanner?.render({notify:false});tripStops?.render();}});
 element('reset-form').addEventListener('click',() => {
   if(planningMode === 'precise'){if(tripStops.getStops().some(stop=>stop.reservation==='confirmed')&&!confirm(t('stopConfirmReset')))return;tripStops.setStops([],{notify:true});precisePlanner.reset();feedback('');return;}
   if (response?.request.selectedStays.some(stay => stay.booked)) { feedback(t('bookingChanged')); return; }

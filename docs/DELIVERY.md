@@ -1,5 +1,19 @@
 # Delivery and verification
 
+## Driving stretches and planned pauses — 1 October 2026
+
+The precise planner now applies the selected 90/120/150-minute pause preference to every source driving leg, including the final destination leg. Compact address-based cards show estimated driving and additional pauses to plan. Add a pause opens an explicit address search for that stretch, then inserts the confirmed place before its endpoint. Earlier stops and reservation notes retain their order; adding the point clears the old road and requires a deliberate recheck. At the eight-stop cap the need remains visible but insertion is disabled.
+
+Only metrics bound to the exact ordered points are assessed. Missing, malformed or inconsistent legs stay unknown; direct routes may use their validated source total. Preference changes recalculate locally. The daily-hours slider now updates its existing assessment immediately without new provider requests. Pending insertion clears after route/point/order changes, and saved offline estimates remain labelled historical. A planned stop is a potential pause boundary, not verified rest: stop lengths, entrance access, traffic and arrival times remain unconfirmed. The v29 shell caches the new module and excludes API responses.
+
+**293 Node tests and all 150 distinct Chromium groups passed on the final v29 shell**: eleven new pure assessment tests, sixteen new browser groups and all 134 retained groups. Typecheck, 105-file syntax/JSON hygiene, build, whitespace and seventeen network-isolated, read-only unprivileged container checks passed. Regression checks cover numeric overflow, sub-minute preference boundaries, obsolete insertion, source cancellation, offline history and a daily slider that previously triggered unrelated provider requests. English/French layouts cover 320/390/530/1440 px and phone landscape. Visual review passed at 92/100.
+
+A separate public-source browser check used Tour Eiffel → Château de Fontainebleau → Place Bellecour, Lyon. At the two-hour preference, the long final leg showed two pauses to plan. An explicit IGN search confirmed Place Carnot, Beaune, and inserted it before Lyon. The fresh OSRM route reported 472.1 km and about 5h25 driving; Fontainebleau → Beaune remained about 2h38, with one additional pause to plan. This is a point-in-time planning check, not a safety, rest, traffic, booking or entrance guarantee.
+
+![Actual public-road pause assessment after inserting Beaune](assets/driving-pauses-public.png)
+
+[French TEST ONLY desktop layout](assets/driving-pauses-desktop-fr.png) and [verification record](assets/driving-pauses-verification.json) separate controlled regression evidence from the public-source check. Google Maps/Waze remain the primary driving handoffs, with basic installed Organic Maps links per leg. Production hosting/accounts, signed releases, physical external-app acceptance, a complete timetable and the whole-trip energy/cost optimizer remain open; the full delivery goal stays active.
+
 ## Dense station map choices — 1 October 2026
 
 Reported fuel and charging markers now group when their screen targets overlap. A count represents only the bounded search subset; it has no aggregate price or power. Tapping opens a native, scrollable chooser with every member's address, icon and own safe reported badge. Zoom expands the map locally; identical coordinates keep a complete chooser with zoom disabled. Show on map isolates the chosen station at its actual source point, and Fit restores the grouped overview. Obstructed and offscreen targets remain hidden rather than moved to invented locations.

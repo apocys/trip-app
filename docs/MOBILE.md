@@ -2,6 +2,8 @@
 
 The main product is a responsive, installable web trip planner. The current navigation choice is an explicit handoff to Google Maps or Waze, with Apple Maps and basic installed-app Organic Maps links as alternatives. Those apps supply driving roads, car position, turns, voice and rerouting according to their own capabilities. Miloroute sends selected places; it does not export its road geometry or trip costs, and the receiving app recalculates. Confirmed addresses and map pins remain the visible location interface; longitude/latitude stay internal.
 
+Between stops, compact address cards apply the chosen pause preference to source driving estimates, including the final leg. Add a pause has a 44px target, respects reduced motion, focuses an explicit address search and inserts the confirmed point in order. Every changed point needs a road recheck; changed preferences alone recalculate locally. At eight stops, insertion is disabled while the count remains visible. Saved offline estimates retain their historical label. Planned stops do not prove rest length, access, opening hours or arrival time; this is planning support before the external navigation handoff.
+
 ## Secondary road replay
 
 A collapsed secondary control can replay a fresh precise provider route with validated instructions. It is visibly labelled “Route replay · 6×”: the car moves through provider road geometry using simulated fixes, with planned-stop Continue and final arrival. It starts no GPS and performs no reroutes. CSS perspective transforms a 2D IGN raster and overlay; it does not supply true 3D buildings. This optional preview is separate from navigation in the selected external app.
