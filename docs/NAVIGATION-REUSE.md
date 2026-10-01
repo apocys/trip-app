@@ -6,7 +6,7 @@ Updated 1 October 2026 after the user's direction: **Miloroute plans the trip; G
 
 Google Maps is the primary action. Ordered stops are retained, with multiple numbered parts when needed. Waze appears first in each leg's alternatives and navigates from the device's current position. Apple Maps remains available.
 
-Organic Maps receives one installed-app route link for each ordered leg, using its app scheme in the browser and app-only HTTPS universal link in iOS. The confirmed start/stop/destination pairs stay visible, so an overnight or charging stop is not silently omitted. Install the app and download the needed maps before departure. Get Organic Maps opens its official download page.
+Organic Maps receives one installed-app route link for each ordered leg, using its app scheme in the browser and app-only HTTPS links in the native shells. The confirmed start/stop/destination pairs stay visible, so an overnight or charging stop is not silently omitted. Install the app and download the needed maps before departure. Get Organic Maps opens its official download page.
 
 The receiving app recalculates its own roads and times. Miloroute's selected road geometry, cost estimate, charging availability and hotel/reservation notes are not transferred. A different road can change tolls, distance, energy and arrival time; check the external route before leaving. No automatic trip-completion or waypoint callback is claimed.
 
@@ -40,3 +40,5 @@ Verify actual receiving-app installation and route/stop transfer on physical iOS
 
 
 Organic Maps absent-app guard (final integration): browser actions use the installed-app `om://route` format and keep the official Get-app link visible. The iOS bridge receives the fixed HTTPS universal link and uses `universalLinksOnly`, returning unavailable rather than opening an unrelated browser map; unavailable feedback appears inside the navigation dialog. A live desktop check of the provider's HTTPS `/route` fallback exposed an unrelated map, so that fallback is not used as a browser route preview. Installed-app handling and downloaded maps still require physical-device verification. No SDK or custom-scheme access was added to the native bridge.
+
+The Android container now targets canonical HTTPS Organic Maps `/route` intents only to `app.organicmaps`. Absent handlers return unavailable and keep the current bridge usable. Alternate/encoded Organic Maps paths are refused rather than sent to a browser. This is basic installed-app support; physical route/return/offline-map acceptance remains open. [Android implementation evidence](NATIVE.md#android-container--1-october-2026).

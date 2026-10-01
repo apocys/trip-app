@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Miloroute</string>
+    <string name="loading">Votre voyage se prépare…</string>
+    <string name="unconfigured_title">Milo est prêt</string>
+    <string name="unconfigured_body">L’adresse sécurisée du service reste à configurer.</string>
+    <string name="retry_title">Reconnectons-nous</string>
+    <string name="retry_body">Le service de voyage est inaccessible.</string>
+    <string name="retry">Réessayer</string>
+    <string name="cancel">Annuler</string>
+    <string name="continue_action">Continuer</string>
+    <string name="confirm_action">Confirmer cette action ?</string>
+    <string name="location_title">Utiliser votre position ?</string>
+    <string name="location_body">Définir le départ. Aucun suivi en arrière-plan.</string>
+    <string name="location_button">Utiliser ma position</string>
+    <string name="reminder_title">Ajouter un rappel ?</string>
+    <string name="reminder_button">Créer le rappel</string>
+    <string name="reminder_delay">Android peut retarder ce rappel pour économiser la batterie.</string>
+    <string name="reminder_channel">Rappels de voyage</string>
+    <string name="share_title">Partager votre voyage</string>
+    <string name="cancelled">Action annulée</string>
+    <string name="inactive">Application inactive</string>
+    <string name="gesture_required">Appuyez sur un bouton pour continuer</string>
+    <string name="untrusted">Requête non autorisée</string>
+    <string name="unsupported">Action indisponible</string>
+    <string name="busy">Terminez l’action en cours</string>
+    <string name="location_denied">Autorisation de position refusée</string>
+    <string name="location_timeout">Délai de localisation dépassé</string>
+    <string name="location_unavailable">Position indisponible</string>
+    <string name="notifications_denied">Notifications désactivées</string>
+    <string name="reminder_unavailable">Rappel indisponible</string>
+    <string name="reminder_timeout">Délai de confirmation du rappel dépassé</string>
+    <string name="invalid_reminder">Rappel invalide</string>
+    <string name="invalid_share">Contenu à partager invalide</string>
+    <string name="invalid_external">Lien externe invalide</string>
+</resources>

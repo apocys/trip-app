@@ -1,0 +1,208 @@
+{
+  "checkedAt": "2026-10-01",
+  "scope": "Android container; external navigation remains primary",
+  "nodeTests": 315,
+  "chromiumGroups": 168,
+  "nativeHostChecks": 90,
+  "runtime": {
+    "unconfigured": 25,
+    "configuredTLSFixture": 30,
+    "device": "Android 15/API35 emulator; target36"
+  },
+  "visualScore": 92,
+  "configuredFixtureReport": {
+    "testOnly": true,
+    "nativeReady": true,
+    "report": {
+      "receivedAt": "2026-10-01T18:06:23.195Z",
+      "userAgent": "Mozilla/5.0 (Linux; Android 15; sdk_gphone64_arm64 Build/AE3A.240806.036; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.6367.219 Mobile Safari/537.36 MilorouteAndroid/1",
+      "data": {
+        "testOnly": true,
+        "phase": "native-ready-checks",
+        "installed": true,
+        "ready": true,
+        "platform": "android",
+        "supports": [
+          "location",
+          "share",
+          "notifications",
+          "haptics",
+          "external"
+        ],
+        "constructionActionCalls": 0,
+        "actionCalls": 6,
+        "bridgeFrozen": true,
+        "noLocationWatch": true,
+        "activationPresent": false,
+        "deviceDataCaptured": false,
+        "probes": {
+          "getLocation": {
+            "status": "rejected",
+            "activationRejected": true,
+            "message": "Use an app button to continue"
+          },
+          "notify": {
+            "status": "rejected",
+            "activationRejected": true,
+            "message": "Use an app button to continue"
+          },
+          "share": {
+            "status": "rejected",
+            "activationRejected": true,
+            "message": "Use an app button to continue"
+          },
+          "haptic": {
+            "status": "rejected",
+            "activationRejected": true,
+            "message": "Use an app button to continue"
+          },
+          "openExternal": {
+            "status": "rejected",
+            "activationRejected": true,
+            "message": "Use an app button to continue"
+          }
+        },
+        "cancellationOnly": {
+          "cancelled": true
+        },
+        "foreignHandshake": {
+          "replies": 0,
+          "bridgeUnchanged": true
+        },
+        "confirmWithoutActivation": true,
+        "complete": true
+      }
+    }
+  },
+  "artifacts": {
+    "debug": {
+      "apk": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/android-build/debug/miloroute-debug.apk",
+      "mode": "local-debug",
+      "productionSigned": false,
+      "serviceOrigin": null,
+      "configured": false,
+      "fixtureCA": false,
+      "instrumentation": false,
+      "minSdk": 26,
+      "targetSdk": 36,
+      "sha256": "8b57473adb051895c84efee854ccf5180c6928b56d93fc95d27551032a9aeffa"
+    },
+    "unsignedRelease": {
+      "apk": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/android-build/release/miloroute-release-unsigned.apk",
+      "mode": "unsigned-release",
+      "productionSigned": false,
+      "serviceOrigin": null,
+      "configured": false,
+      "fixtureCA": false,
+      "instrumentation": false,
+      "minSdk": 26,
+      "targetSdk": 36,
+      "sha256": "e94db3b17658003d729545d945a1652fbb3bbfc7e53e5751dd304e5ad26e7899"
+    }
+  },
+  "limits": [
+    "No production deployment or accounts",
+    "No production signing or App Bundle",
+    "No successful permission/GPS/share/reminder/installed-map acceptance",
+    "Physical phones and API36 runtime pending",
+    "Full energy/cost optimizer remains open"
+  ],
+  "containerChecks": {
+    "status": "pass",
+    "checks": 21,
+    "names": [
+      "health",
+      "honest handoff scope and readiness",
+      "driving-engine.mjs",
+      "driving-ui.mjs",
+      "driving-i18n.mjs",
+      "driving.css",
+      "driving-map.css",
+      "fuel-detour-ui.mjs",
+      "fuel-detour-i18n.mjs",
+      "fuel-detour.css",
+      "discovery-layout.mjs",
+      "driving-stretches.mjs",
+      "trip-schedule.mjs",
+      "trip-schedule-ui.mjs",
+      "trip-schedule-i18n.mjs",
+      "trip-schedule.css",
+      "driving shell",
+      "v33 offline shell",
+      "production reference disabled",
+      "route validation",
+      "new asset no sniff"
+    ],
+    "network": "none",
+    "readOnly": true,
+    "uid": 1000
+  },
+  "hygieneFiles": 112,
+  "browserSuites": [
+    {
+      "suite": "browser",
+      "summary": "13 browser integration checks passed. Screenshots and report: work/qa-android-retained/browser",
+      "passed": true
+    },
+    {
+      "suite": "precise-browser",
+      "summary": "12 precise browser checks passed. Report: work/qa-android-retained/precise-browser",
+      "passed": true
+    },
+    {
+      "suite": "live-browser",
+      "summary": "10 live widget browser checks passed. Report: work/qa-android-retained/live-browser",
+      "passed": true
+    },
+    {
+      "suite": "stops-browser",
+      "summary": "12 ordered-stop browser checks passed. Report: work/qa-android-retained/stops-browser",
+      "passed": true
+    },
+    {
+      "suite": "fuel-browser",
+      "summary": "11 fuel browser checks passed. Report: work/qa-android-retained/fuel-browser",
+      "passed": true
+    },
+    {
+      "suite": "charging-stop-browser",
+      "summary": "11 charging-stop browser checks passed. Report: work/qa-android-retained/charging-stop-browser",
+      "passed": true
+    },
+    {
+      "suite": "discovery-browser",
+      "summary": "12 discovery browser checks passed. Report: work/qa-android-retained/discovery-browser",
+      "passed": true
+    },
+    {
+      "suite": "fuel-detour-browser",
+      "summary": "13 fuel detour browser checks passed. Report: work/qa-android-retained/fuel-detour-browser",
+      "passed": true
+    },
+    {
+      "suite": "discovery-cluster-browser",
+      "summary": "17 discovery-cluster browser checks passed. Report: work/qa-android-retained/discovery-cluster-browser",
+      "passed": true
+    },
+    {
+      "suite": "driving-stretches-browser",
+      "summary": "16 driving-stretch browser checks passed. Report: work/qa-android-retained/driving-stretches-browser",
+      "passed": true
+    },
+    {
+      "suite": "trip-schedule-browser",
+      "summary": "18 trip-schedule browser checks passed. Report: work/qa-android-retained/trip-schedule-browser",
+      "passed": true
+    },
+    {
+      "suite": "mobile-browser",
+      "groups": 12,
+      "passed": true
+    },
+    {
+      "suite": "driving-browser",
+      "groups": 11,
+      "passed": true
+    }
+  ]
+}

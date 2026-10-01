@@ -91,3 +91,46 @@ Implementation references: [WebKit app-bound domains](https://webkit.org/blog/10
 ## Repeat the isolated bridge check
 
 `native/ios/Tests/fixture-server.mjs` binds **127.0.0.1:4443 only**. Supply a short-lived development TLS certificate with IP SAN `127.0.0.1`, trusted only by the disposable test simulator, using `MILOROUTE_TEST_TLS_KEY` and `MILOROUTE_TEST_TLS_CERT` environment paths. Run it with Node. Build a separate simulator fixture with `MILOROUTE_APP_ORIGIN=https://127.0.0.1:4443 MILOROUTE_APP_HOST=127.0.0.1`; those command overrides never change the committed empty production configuration. The fixture buttons exercise the bridge and display promise results. Open Maps uses the public Paris destination. Share verification can dismiss the sheet without sending anything. Notification verification uses a five-second local reminder. Confirm action verifies both Continue/Cancel results; Foreign-frame confirm must return false without presenting any dialog. Cancel pending consent posts revocation after 500 ms without transient activation and must dismiss the consent dialog with a cancelled location result; a new explicit Get location tap must work immediately. The driving buttons additionally expose Start/Stop watch and pending-consent revocation. Check watch IDs, readable denied/paused states, background shutdown and a fresh explicit retry. A successful start reply alone does not establish fix delivery; inspect `miloroute-location` events separately. A haptic success response cannot establish a physical vibration on a simulator.
+
+## Android container — 1 October 2026
+
+`native/android/app` now supplies a dependency-free Java/platform-WebView container, package `app.miloroute`, minimum Android 8/API 26 and compile/target API 36. It uses the supplied Milo poster and app icon unchanged, cream/green loading, connection and retry states, English/French text, reduced animation when the system animation scale is zero, and system/keyboard insets. Google Maps/Waze remain the main driving handoffs. Organic Maps is a basic, independently installed per-leg alternative; canonical HTTPS `/route` intents target only `app.organicmaps`, with no browser fallback. The app does not embed Organic Maps, download regional maps or provide traffic.
+
+The [current Play target policy](https://support.google.com/googleplay/android-developer/answer/11926878), checked 1 October 2026, requires API 36 for new mobile apps and updates. Target compliance alone does not establish store acceptance. The source builds an APK using installed platform tools; a production signing identity, [App Bundle/store packaging](https://developer.android.com/guide/app-bundle), account and physical-phone acceptance remain open. No new dependencies or SDK downloads were introduced.
+
+Build with an existing Android SDK 36/build-tools 36.0.0, Node 22+ and JDK 17:
+
+```sh
+node native/android/scripts/test.mjs
+node native/android/scripts/build.mjs
+node native/android/scripts/build.mjs --release
+
+# After an operator has provided a real HTTPS service:
+node native/android/scripts/build.mjs --release \
+  --origin https://trips.example.com --host trips.example.com
+```
+
+`ANDROID_SDK_ROOT` and `JAVA_HOME` override the documented local tool paths. Default output is `work/android-build/debug/miloroute-debug.apk`, signed with a locally generated debug key. `--release` writes `work/android-build/release/miloroute-release-unsigned.apk`, without a signature or debugging. Both default to an empty service origin: the native Milo configuration screen makes no service request. Origin/host configuration is compiled into `BuildConfig`, never supplied by launch intents. Credentials stay on the backend. Build outputs and debug keys remain ignored.
+
+The main-frame bridge uses platform `WebMessagePort`, delivered only to the exact configured HTTPS origin after the page commits. There is no `addJavascriptInterface`, cleartext/mixed-content allowance, file/content access or SSL-error bypass. Native and JavaScript checks require an active trusted page and an explicit fresh user gesture; cancellation only revokes work and does not need a gesture. The web adapter resolves a late bridge on each explicit action. Same-origin service scripts/frames are trusted app content; foreign frames do not receive the bridge. JavaScript confirmation additionally validates source URL and a fresh native gesture; Android's platform dialog callback does not provide a frame identity.
+
+Android advertises `location`, `share`, `notifications`, `haptics`, `external`, with `platform:'android'`. It does not advertise `locationWatch`. One-shot GPS uses explicit native consent, foreground fine/coarse permission, a twenty-second deadline and post-request elapsed-time validation; it stops after a valid result, cancellation or backgrounding. The system permission sheet suspends the bridge until the activity resumes; stopping the activity revokes pending actions. No background permission, tracking or device-location storage is included. Runtime permission-controller behavior and actual sensor accuracy still need phone acceptance.
+
+Sharing opens the native chooser and returns `{presented:true,shared:false}`: chooser presentation does not prove transmission. Web feedback is “Sharing options opened” / “Options de partage ouvertes”. Reminders need explicit native content consent and notification permission. They replace one local inexact alarm, with delays from five seconds to twenty-four hours; Android can delay delivery for battery management. There is no exact-alarm permission, boot rescheduling, remote push or unattended trip tracking. See [Android alarm behavior](https://developer.android.com/develop/background-work/services/alarms). Haptics are optional and throttled. Safe external HTTPS links and telephone dialing are user actions; no direct-call permission is requested.
+
+### Android verification boundaries
+
+The final source passed **90 native host checks**, **315 Node tests**, **168 retained Chromium groups**, typecheck, 112-file hygiene, build and whitespace checks. Debug APK signatures and 16 KB ZIP alignment were verified; the unsigned release excludes fixture trust and instrumentation. Emulator API 35/Android 15 ran **25 unconfigured assertions** and **30 configured HTTPS-fixture assertions**, including the actual committed page/bridge, absence of passive permissions/requests, native gesture rejection and real Android `Location` validation. The isolated WebView fixture separately rejected all five privileged methods without activation, allowed cancellation, ignored a foreign handshake and confirmed a frozen five-capability adapter. These checks do not establish successful GPS permission, reminder delivery, share destination or installed-map navigation.
+
+Reproduce the unconfigured runtime checks with a dedicated test emulator:
+
+```sh
+node native/android/scripts/build.mjs --instrumentation
+ANDROID_SERIAL=emulator-5554 node native/android/scripts/runtime.mjs
+```
+
+A configured test can pass `--fixture-ca /absolute/test-ca.pem --origin https://127.0.0.1:4444 --host 127.0.0.1 --instrumentation`, with a controlled HTTPS fixture and an ADB reverse for port 4444. Fixture trust is limited to that exact host and generated debug resources. Both fixture trust and instrumentation are rejected for release builds; neither changes OS trust. The disposable fixture and keys stay in ignored `work/android-runtime`. No production origin, provider account or paid request was configured. Runtime evidence and screenshots are in `work/android-build/runtime`; [the compact delivery record](assets/android-verification.json) preserves its limits.
+
+![Actual Android emulator, unconfigured native screen](assets/android-unconfigured.png)
+
+Physical Android 8–16/WebView versions, notification timing, first permission prompts, keyboard/screen-reader interaction, app switching/return, absent map apps, regional offline maps, API 36 runtime behavior, signing and store review remain required before release. The full production goal remains active.

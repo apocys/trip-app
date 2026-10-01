@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Miloroute</string>
+    <string name="loading">Preparing your journey…</string>
+    <string name="unconfigured_title">Milo is ready</string>
+    <string name="unconfigured_body">Your trip service needs its secure address.</string>
+    <string name="retry_title">Let’s reconnect</string>
+    <string name="retry_body">Your trip service could not be reached.</string>
+    <string name="retry">Try again</string>
+    <string name="cancel">Cancel</string>
+    <string name="continue_action">Continue</string>
+    <string name="confirm_action">Confirm this action?</string>
+    <string name="location_title">Use your location?</string>
+    <string name="location_body">Set your departure point. No background tracking.</string>
+    <string name="location_button">Use location</string>
+    <string name="reminder_title">Set a trip reminder?</string>
+    <string name="reminder_button">Set reminder</string>
+    <string name="reminder_delay">Android may delay this reminder to save battery.</string>
+    <string name="reminder_channel">Trip reminders</string>
+    <string name="share_title">Share your trip</string>
+    <string name="cancelled">Action cancelled</string>
+    <string name="inactive">App is inactive</string>
+    <string name="gesture_required">Use an app button to continue</string>
+    <string name="untrusted">Untrusted request</string>
+    <string name="unsupported">Unsupported action</string>
+    <string name="busy">Finish the current action first</string>
+    <string name="location_denied">Location permission disabled</string>
+    <string name="location_timeout">Location timed out</string>
+    <string name="location_unavailable">Location unavailable</string>
+    <string name="notifications_denied">Notifications disabled</string>
+    <string name="reminder_unavailable">Reminder unavailable</string>
+    <string name="reminder_timeout">Reminder confirmation timed out</string>
+    <string name="invalid_reminder">Invalid reminder</string>
+    <string name="invalid_share">Invalid share content</string>
+    <string name="invalid_external">Invalid external URL</string>
+</resources>

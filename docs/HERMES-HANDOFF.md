@@ -4,6 +4,10 @@ Prepared **1 October 2026** for Miloroute. The provider foundation was published
 
 This handoff describes configuration-ready adapters and a staging recipe. New paid-provider behavior was verified with fixtures, without credentialed account calls. No production service, API account, purchased subscription or booking was created. Sample data remains labelled. Account setup and any paid activation belong to the operator; **do not automatically accept contracts, add a payment card, purchase credits or subscribe**.
 
+## Android build handoff
+
+The dependency-free Android container is now implemented alongside iOS. Read [NATIVE.md](NATIVE.md#android-container--1-october-2026). Use the existing SDK 36/JDK 17 tools; the default debug APK has no configured service and the release APK is unsigned. Compile an approved exact HTTPS origin/host after staging is hosted. Debug-only fixture CA/instrumentation are excluded from release. Prepare the operator signing identity, App Bundle/store packaging and physical-phone acceptance separately. Emulator evidence covers startup/HTTPS/bridge and rejection without activation; it does not prove successful GPS permission, share transmission, notification delivery or installed-map navigation. Do not reuse a fixture origin, CA or debug key as production configuration.
+
 ## Recommended order
 
 1. Receive the final repository revision and recorded test/build results. Read [PROVIDERS.md](PROVIDERS.md), [PRODUCTION.md](PRODUCTION.md), [VISUAL-SOURCES.md](VISUAL-SOURCES.md) and [NATIVE.md](NATIVE.md).

@@ -3,7 +3,7 @@ const clean=(value,limit)=>String(value??'').replace(/[\u0000-\u001f\u007f]/g,' 
 const shareText=value=>String(value??'').replace(/\r\n/g,'\n').replace(/[\u0000-\u0009\u000b-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g,'').trim().slice(0,12000);
 function defaultEnvironment() {
   let storage=null;try{storage=globalThis.localStorage??null;}catch{}
-  return {navigator:globalThis.navigator??{},native:/** @type {any} */(globalThis).MilorouteNative??null,secure:globalThis.isSecureContext===true,storage,notification:globalThis.Notification??null,now:()=>Date.now(),id:()=>globalThis.crypto?.randomUUID?.()??`${Date.now()}-${Math.random().toString(36).slice(2)}`};
+  return {navigator:globalThis.navigator??{},get native(){return /** @type {any} */(globalThis).MilorouteNative??null;},secure:globalThis.isSecureContext===true,storage,notification:globalThis.Notification??null,now:()=>Date.now(),id:()=>globalThis.crypto?.randomUUID?.()??`${Date.now()}-${Math.random().toString(36).slice(2)}`};
 }
 function validAlert(alert) {return alert && typeof alert.id==='string' && alert.id.length<=100 && typeof alert.title==='string' && alert.title.length<=80 && typeof alert.body==='string' && alert.body.length<=180 && ['info','success','warning'].includes(alert.kind) && typeof alert.read==='boolean' && Number.isFinite(Date.parse(alert.createdAt));}
 /** No permissions are queried or requested while constructing the controller. Call actions directly from taps. */
@@ -68,7 +68,7 @@ export function createMobileController({reverseGeocode=null,onLocation=(target,p
     let safeUrl;try{const parsed=new URL(url);if(parsed.protocol!=='https:'||parsed.username||parsed.password)throw new Error('url');safeUrl=parsed.href;}catch{feedback('shareFailed');return {status:'invalid'};}
     const data={title:clean(title,80),text:shareText(text),url:safeUrl};
     const fallbackText=copyText===undefined?safeUrl:shareText(copyText);
-    if(nativeHas('share','share'))try{const result=await env.native.share(data);if(result?.shared===false)return {status:'cancelled'};feedback('tripShared');return {status:'shared'};}catch(error){if(error?.name==='AbortError'||error?.code==='cancelled')return {status:'cancelled'};feedback('shareFailed');return {status:'failed',copyText:fallbackText};}
+    if(nativeHas('share','share'))try{const result=await env.native.share(data);if(result?.presented===true){feedback('sharePresented');return {status:'presented'};}if(result?.shared===false)return {status:'cancelled'};if(result?.shared!==true)throw new Error('Sharing result unavailable');feedback('tripShared');return {status:'shared'};}catch(error){if(error?.name==='AbortError'||error?.code==='cancelled')return {status:'cancelled'};feedback('shareFailed');return {status:'failed',copyText:fallbackText};}
     let canShare=true;try{if(typeof nav.canShare==='function')canShare=nav.canShare(data);}catch{canShare=false;}
     if(env.secure&&typeof nav.share==='function'&&canShare) {
       try{await nav.share(data);feedback('tripShared');return {status:'shared'};}catch(error){if(error?.name==='AbortError')return {status:'cancelled'};feedback('shareFailed');return {status:'failed',copyText:fallbackText};}
@@ -102,7 +102,7 @@ export function createMobileController({reverseGeocode=null,onLocation=(target,p
     if(destroyed)return {status:'cancelled'};
     if(!nativeHas('notifications','notify')){feedback('notificationsUnsupported');return {status:'unsupported'};}
     if(!clean(title,80)||!Number.isFinite(delaySeconds)||delaySeconds<5||delaySeconds>86400)return {status:'invalid'};
-    try{const result=await env.native.notify({title:clean(title,80),body:clean(body,180),delaySeconds});if(!result?.scheduled)throw new Error('Not scheduled');feedback('reminderScheduled');return {status:'scheduled',id:result.id};}catch(error){const denied=/notifications disabled|permission disabled/i.test(error?.message??'');feedback(denied?'notificationsDenied':'reminderFailed');return {status:denied?'denied':'failed'};}
+    try{const result=await env.native.notify({title:clean(title,80),body:clean(body,180),delaySeconds});if(!result?.scheduled)throw new Error('Not scheduled');feedback('reminderScheduled');return {status:'scheduled',id:result.id};}catch(error){const denied=error?.code==='denied'||/notifications disabled|permission disabled/i.test(error?.message??'');feedback(denied?'notificationsDenied':'reminderFailed');return {status:denied?'denied':'failed'};}
   }
   return {locate,cancelLocation,share,copy,vibrate,notify,listNotifications:()=>alerts.map(alert=>({...alert})),markRead,clearNotifications,requestSystemNotifications,showSystemNotification,scheduleLocalNotification,destroy(){cancelLocation();destroyed=true;}};
 }

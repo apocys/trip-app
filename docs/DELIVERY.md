@@ -1,5 +1,19 @@
 # Delivery and verification
 
+## Android companion and external navigation — 1 October 2026
+
+The Android container now matches the chosen navigation scope: Miloroute plans stops/costs; Google Maps/Waze handle driving, with basic installed Organic Maps links for each ordered leg. It adds the supplied Milo loading/connection artwork, English/French native consent, one-shot foreground location, a sharing chooser, inexact local reminders and optional haptics. There is no embedded traffic/navigation engine, Organic Maps SDK, background GPS or native watch capability.
+
+The dependency-free platform build targets API 36, with minimum API 26. Default debug and unsigned release APKs have no configured service, fixture trust or instrumentation. The release is nondebuggable and unsigned. A configured exact HTTPS origin is required; no production domain/account/service was deployed. The bridge uses an origin-bound main-frame message channel, resolves late injection per action, and reports sharing chooser presentation honestly. Review corrected handshake parsing, permission suspension, cancellation, and failed external handoffs that could leave the current page disconnected.
+
+**315 Node tests, 168 retained Chromium groups, 90 native host checks, typecheck, 112-file hygiene, build, whitespace and 21 network-isolated/read-only/unprivileged container checks passed.** The actual Android 15/API 35 emulator passed 25 unconfigured and 30 configured HTTPS-fixture assertions. Actual WebView probes rejected all five privileged methods without activation, allowed cancellation and ignored a foreign handshake; no device data or new OS permission was involved. Debug signatures and 16 KB ZIP alignment passed. Visual review of the native setup screen and current navigation modal passed at 92/100. The initial v33 regression run exposed three stale cache-version assertions; updated assertions and complete reruns passed.
+
+The existing public Tour Eiffel → Fontainebleau → Beaune → Lyon itinerary remains visible in the running web planner. Navigate shows Google Maps for all points and Waze/Apple/Organic Maps per leg. Organic Maps requires the independently installed app and downloaded maps; receiving apps recalculate roads and time. This source/UI check is separate from a real phone launch.
+
+![Actual current public-trip navigation choices](assets/navigation-current.png)
+
+[Android native setup screen](assets/android-unconfigured.png), [verification record](assets/android-verification.json) and [build/native contract](NATIVE.md#android-container--1-october-2026) preserve the evidence. Changed sources are `native/android/app`, `native/android/scripts`, `native/android/tests`, the mobile adapter/messages, v33 cache and seven cache assertions, with bridge/navigation regressions. Reusing platform APIs and the existing planner avoided a separate mobile UI or new dependencies. Production origin/credentials/rights, signing/App Bundle/store release, physical permission/GPS/reminder/share/map acceptance, API 36 runtime and the whole-trip energy/cost optimizer remain open. The full production goal stays active.
+
 ## Explicit trip timetable — 1 October 2026
 
 Trip timing now combines source driving legs with a chosen departure date/time, planned pause lengths and explicit next departures after stays. It shows address-based arrival/departure clocks, total elapsed time separately from driving, and the selected time zone. Missing timings block later arrivals rather than becoming zero. Departures before arrival, stay-date mismatches, nonexistent local times and repeated daylight-saving clock times remain conflicts. A planned timetable does not verify rest, traffic, entrances, venue hours or check-in acceptance.

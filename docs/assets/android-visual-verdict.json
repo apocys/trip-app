@@ -1,0 +1,11 @@
+{
+  "score": 92,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Android uses its platform typography for the native connection screen; the planner retains its existing brand typography.",
+    "The three-leg navigation modal scrolls within the phone viewport."
+  ],
+  "suggestions": [],
+  "reasoning": "The supplied Milo poster, cream background and green hierarchy remain coherent with the existing Miloroute reference. The native setup state is readable; navigation choices retain distinct reachable actions and concise uncertainty."
+}

@@ -174,3 +174,28 @@ test('Organic Maps labels cannot inject callbacks and oversized names fail only 
  const long=buildNavigationHandoffs({origin:point('é'.repeat(240),[2,48]),destination:point('é'.repeat(240),[3,47])});
  assert.equal(long.legs[0].organicUrl,null);assert.equal(long.legs[0].organicAppUrl,null);assert.ok(long.google[0].url);assert.ok(long.legs[0].wazeUrl);
 });
+
+test('a native bridge arriving after controller creation is used only on a subsequent explicit action',async()=>{
+ const previous=globalThis.MilorouteNative;delete globalThis.MilorouteNative;
+ const messages=[];let calls=0;const controller=createMobileController({t:key=>key,onFeedback:key=>messages.push(key)});
+ try{
+  globalThis.MilorouteNative={supports:['share'],share:async()=>{calls++;return {presented:true,shared:false};}};
+  assert.equal(calls,0);
+  assert.deepEqual(await controller.share({url:'https://www.google.com/maps/'}),{status:'presented'});
+  assert.equal(calls,1);assert.deepEqual(messages,['sharePresented']);
+  delete globalThis.MilorouteNative;
+  assert.equal((await controller.scheduleLocalNotification({title:'Trip'})).status,'unsupported');
+ }finally{controller.destroy();if(previous===undefined)delete globalThis.MilorouteNative;else globalThis.MilorouteNative=previous;}
+});
+test('an Android sharing chooser reports presentation without claiming transmission or copying',async()=>{
+ let copies=0;const h=harness({native:{supports:['share'],share:async()=>({presented:true,shared:false})},navigator:{clipboard:{writeText:async()=>{copies++;}}}});
+ assert.deepEqual(await h.controller.share({url:'https://www.google.com/maps/'}),{status:'presented'});
+ assert.deepEqual(h.messages,['sharePresented']);assert.equal(copies,0);
+ const invalid=harness({native:{supports:['share'],share:async()=>({})}});
+ assert.equal((await invalid.controller.share({url:'https://www.google.com/maps/'})).status,'failed');assert.deepEqual(invalid.messages,['shareFailed']);
+});
+
+test('native notification permission denial remains actionable with localized Android messages',async()=>{
+ const h=harness({native:{supports:['notifications'],notify:async()=>{const error=new Error('Notifications désactivées');error.code='denied';throw error;}}});
+ assert.equal((await h.controller.scheduleLocalNotification({title:'Trip',body:'Maps',delaySeconds:60})).status,'denied');assert.deepEqual(h.messages,['notificationsDenied']);
+});
