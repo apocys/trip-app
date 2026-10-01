@@ -2,6 +2,7 @@
 // https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/diffusion/wmts/
 // Geometry belongs to the routing provider; this module never invents a route.
 import {icon} from './icons.mjs';
+import {groupDiscoveryMarkers} from './discovery-layout.mjs';
 const MAX_LATITUDE = 85.05112878;
 const MAX_TILES = 25;
 const MIN_ZOOM = 2;
@@ -231,6 +232,7 @@ export function normalizeDrivingHeading(value) {
  */
 export function createRouteMap(container, options = {}) {
   const labels = {
+    discoveryMapLabel:'Reported stations',discoveryGroupTitle:'Reported stations',discoveryGroupNote:'From this search · access and availability unconfirmed.',discoveryFuelGroup:'fuel stations · view options',discoveryChargingGroup:'charging stations · view options',discoveryZoomGroup:'Zoom to these stations',close:'Close',
     mapLabel: 'Road map. Drag to pan. Use the buttons to zoom.', mapZoomIn: 'Zoom in', mapZoomOut: 'Zoom out', mapFit: 'Fit route',
     mapPickOrigin: 'Choose your departure on the map. Click or press Enter at the centre.',
     mapPickDestination: 'Choose your destination on the map. Click or press Enter at the centre.',
@@ -248,6 +250,11 @@ export function createRouteMap(container, options = {}) {
   const discoveriesLayer=document.createElement('div');
   discoveriesLayer.className='route-map__discoveries';discoveriesLayer.setAttribute('role','group');viewport.append(discoveriesLayer);
   const discoveryNodes=new Map();
+  const clusterNodes=new Map();
+  const discoveryDialog=document.createElement('dialog');
+  discoveryDialog.dataset.discoveryDialog='';discoveryDialog.className='route-map__discovery-dialog';
+  discoveryDialog.setAttribute('aria-labelledby','discovery-group-title');container.append(discoveryDialog);
+  let openGroupIds=[],openGroupKey='',groupDialogFingerprint='';
   let discoveries=[],selectedDiscoveryId='',focusedDiscoveryId='';
   const tilesLayer = container.querySelector('.route-map__tiles');
   const svg = container.querySelector('svg');
@@ -331,21 +338,96 @@ export function createRouteMap(container, options = {}) {
       node.lastElementChild.textContent=item.badge;node.lastElementChild.hidden=!item.badge;
     }
   }
+  function closeDiscoveryGroup({restoreFocus=true}={}) {
+    const opener=clusterNodes.get(openGroupKey);
+    openGroupIds=[];openGroupKey='';groupDialogFingerprint='';
+    if(discoveryDialog.open)discoveryDialog.close();
+    for(const node of clusterNodes.values())node.setAttribute('aria-expanded','false');
+    if(restoreFocus&&!destroyed)(opener&&!opener.hidden?opener:viewport).focus({preventScroll:true});
+  }
+  function renderDiscoveryGroup() {
+    if(!openGroupIds.length)return;
+    const members=openGroupIds.map(id=>discoveries.find(item=>item.id===id)).filter(Boolean);
+    if(members.length!==openGroupIds.length||!active||pickTarget||driving.active){closeDiscoveryGroup();return;}
+    const texts=['discoveryGroupTitle','discoveryGroupNote','close','discoveryZoomGroup'].map(label);
+    const canZoom=zoom<MAX_ZOOM&&members.some(item=>item.coordinates.some((value,index)=>value!==members[0].coordinates[index]));
+    const fingerprint=JSON.stringify({members,texts,canZoom});
+    if(fingerprint===groupDialogFingerprint)return;
+    groupDialogFingerprint=fingerprint;
+    const focusedChoice=/** @type {HTMLElement} */(document.activeElement)?.dataset?.discoveryChoice;
+    const wasZoom=document.activeElement?.hasAttribute('data-discovery-zoom'),wasClose=document.activeElement?.hasAttribute('data-discovery-close');
+    const scrollTop=discoveryDialog.querySelector('.route-map__group-list')?.scrollTop??0;
+    discoveryDialog.replaceChildren();
+    const header=document.createElement('div');header.className='route-map__group-header';
+    const heading=document.createElement('h3');heading.id='discovery-group-title';heading.textContent=`${members.length} · ${label('discoveryGroupTitle')}`;
+    const close=document.createElement('button');close.type='button';close.dataset.discoveryClose='';close.setAttribute('aria-label',label('close'));close.innerHTML=icon('close');
+    header.append(heading,close);
+    const list=document.createElement('div');list.className='route-map__group-list';
+    for(const item of members){
+      const button=document.createElement('button');button.type='button';button.dataset.discoveryChoice=item.id;
+      const symbol=document.createElement('span');symbol.className='route-map__group-symbol';symbol.innerHTML=icon(item.kind==='fuel'?'fuel':'bolt');symbol.setAttribute('aria-hidden','true');
+      const copy=document.createElement('span');copy.className='route-map__group-label';copy.textContent=item.label;
+      const badge=document.createElement('strong');badge.className='route-map__group-badge';badge.textContent=item.badge;badge.hidden=!item.badge;
+      button.append(symbol,copy,badge);list.append(button);
+    }
+    const note=document.createElement('p');note.textContent=label('discoveryGroupNote');
+    const zoomButton=document.createElement('button');zoomButton.type='button';zoomButton.dataset.discoveryZoom='';zoomButton.disabled=!canZoom;zoomButton.className='route-map__group-zoom';zoomButton.innerHTML=icon('pin');
+    const zoomCopy=document.createElement('span');zoomCopy.textContent=label('discoveryZoomGroup');zoomButton.append(zoomCopy);
+    discoveryDialog.append(header,list,note,zoomButton);
+    if(discoveryDialog.open){list.scrollTop=scrollTop;const target=[...list.querySelectorAll('button')].find(node=>node.dataset.discoveryChoice===focusedChoice)??(wasZoom?zoomButton:wasClose?close:null);target?.focus({preventScroll:true});}
+  }
+  discoveryDialog.addEventListener('cancel',event=>{event.preventDefault();closeDiscoveryGroup();});
+  discoveryDialog.addEventListener('click',event=>{
+    const button=event.target instanceof Element?event.target.closest('button'):null;
+    if(button?.hasAttribute('data-discovery-close')){closeDiscoveryGroup();return;}
+    if(button?.hasAttribute('data-discovery-zoom')){
+      if(/** @type {HTMLButtonElement} */(button).disabled)return;
+      const members=openGroupIds.map(id=>discoveries.find(item=>item.id===id)).filter(Boolean);
+      closeDiscoveryGroup({restoreFocus:false});focusedDiscoveryId='';fit(false,members.map(item=>item.coordinates),Math.min(MAX_ZOOM,zoom+1));viewport.focus({preventScroll:true});return;
+    }
+    const id=/** @type {HTMLElement} */(button)?.dataset?.discoveryChoice;
+    if(id&&discoveries.some(item=>item.id===id)){closeDiscoveryGroup({restoreFocus:false});selectedDiscoveryId=id;schedule();options.onDiscoverySelected?.(id);return;}
+    if(event.target===discoveryDialog){const rect=discoveryDialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)closeDiscoveryGroup();}
+  });
   function renderDiscoveries(width,height,bounds,furniture) {
     const hidden=!active||Boolean(pickTarget)||driving.active;
     discoveriesLayer.hidden=hidden;
     discoveriesLayer.setAttribute('aria-label',label('discoveryMapLabel'));
+    if(hidden&&openGroupIds.length)closeDiscoveryGroup();
+    const markers=[];
     for(const item of discoveries){
       const node=discoveryNodes.get(item.id),point=discoveryScreenPoint(item.coordinates,center,zoom,width,height,currentTileSize);
       // Measure the real pill before visibility testing, including a short price.
       node.hidden=false;
       const markerWidth=Math.max(44,node.offsetWidth),markerHeight=Math.max(44,node.offsetHeight);
-      const visible=!hidden&&discoveryMarkerVisible(point,bounds,furniture,markerWidth,markerHeight);
-      node.disabled=!visible;node.hidden=!visible;
+      // Defer visibility until the complete layout is known: toggling a visible
+      // target off during measurement would discard its keyboard focus.
       node.classList.toggle('route-map__discovery--selected',item.id===selectedDiscoveryId);
       node.setAttribute('aria-pressed',String(item.id===selectedDiscoveryId));
       if(point){node.style.left=`${point[0]}px`;node.style.top=`${point[1]}px`;}
+      if(!hidden&&point&&(!focusedDiscoveryId||item.id===focusedDiscoveryId))markers.push({id:item.id,kind:item.kind,point,width:markerWidth,height:markerHeight});
     }
+    const groups=groupDiscoveryMarkers(markers,{bounds,obstacles:furniture}),keys=new Set();
+    const visibleIds=new Set(groups.filter(group=>!group.cluster).map(group=>group.ids[0]));
+    for(const [id,node]of discoveryNodes){node.hidden=!visibleIds.has(id);node.disabled=node.hidden;}
+    for(const group of groups){
+      if(!group.cluster)continue;
+      keys.add(group.id);let node=clusterNodes.get(group.id);
+      if(!node){
+        node=document.createElement('button');node.type='button';node.dataset.discoveryCluster=group.id;node.setAttribute('aria-haspopup','dialog');
+        for(const type of ['pointerdown','pointermove','pointerup','pointercancel','keydown'])node.addEventListener(type,event=>event.stopPropagation());
+        node.addEventListener('click',event=>{event.stopPropagation();if(node.disabled||!active||pickTarget||driving.active)return;openGroupIds=[...group.ids];openGroupKey=group.id;renderDiscoveryGroup();if(openGroupIds.length){discoveryDialog.showModal();node.setAttribute('aria-expanded','true');}});
+        discoveriesLayer.append(node);clusterNodes.set(group.id,node);
+      }
+      node.className=`route-map__discovery route-map__discovery--${group.kind} route-map__discovery-cluster`;
+      node.classList.toggle('route-map__discovery--selected',group.ids.includes(selectedDiscoveryId));
+      node.setAttribute('aria-label',`${group.ids.length} ${label(group.kind==='fuel'?'discoveryFuelGroup':group.kind==='charging'?'discoveryChargingGroup':'discoveryGroupTitle')}`);
+      node.setAttribute('aria-expanded',String(openGroupKey===group.id));node.disabled=false;node.hidden=false;
+      node.style.left=`${group.point[0]}px`;node.style.top=`${group.point[1]}px`;
+      node.innerHTML=`${icon(group.kind==='fuel'?'fuel':group.kind==='charging'?'bolt':'pin')}<span aria-hidden="true">${group.ids.length}</span>`;
+    }
+    for(const [id,node]of clusterNodes)if(!keys.has(id)){const focused=document.activeElement===node;node.remove();clusterNodes.delete(id);if(focused)viewport.focus({preventScroll:true});}
+    renderDiscoveryGroup();
   }
   function render() {
     frame = 0;
@@ -446,7 +528,7 @@ export function createRouteMap(container, options = {}) {
     container.querySelector('[data-map="fit"]').setAttribute('aria-label', label('mapFit'));
     updateStatus();
   }
-  function fit(force=false,discoveryPoints=null) {
+  function fit(force=false,discoveryPoints=null,minZoom=MIN_ZOOM) {
     if(driving.active&&!force){schedule();return;}
     const discoveryFit=discoveries.find(item=>item.id===focusedDiscoveryId);
     const points = (active?(discoveryPoints??(!pickTarget&&discoveries.length?(discoveryFit?[discoveryFit.coordinates]:discoveries.map(item=>item.coordinates)):[origin?.coordinates, ...stops.map(point=>point.coordinates), destination?.coordinates, ...routes.flatMap(route => route.geometry?.type === 'LineString' ? route.geometry.coordinates : [])])):[]).filter(validCoordinates);
@@ -457,7 +539,7 @@ export function createRouteMap(container, options = {}) {
     const width=viewport.clientWidth,height=viewport.clientHeight,camera=driving.active?drivingMapFrame(width,height,false):{width,height};
     const size=tileSizeFor(camera.width,camera.height);
     const bounds = fitCoordinates(points,Math.max(96,width-insets.left-insets.right),Math.max(96,height-insets.top-insets.bottom),24,size);
-    zoom=bounds.zoom;const scale=size*2**zoom;
+    zoom=Math.min(MAX_ZOOM,Math.max(bounds.zoom,minZoom));const scale=size*2**zoom;
     center=[bounds.center[0]-(insets.left-insets.right)/(2*scale),bounds.center[1]-(insets.top-insets.bottom)/(2*scale)];schedule();
   }
   function changeZoom(delta) { pauseDrivingFollow();zoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, zoom + delta)); schedule(); }
@@ -469,7 +551,7 @@ export function createRouteMap(container, options = {}) {
   function onControl(event) {
     const button = event.target.closest('[data-map]');
     if (!button) return;
-    if (button.dataset.map === 'fit') {pauseDrivingFollow();fit(true);} else changeZoom(button.dataset.map === 'in' ? 1 : -1);
+    if (button.dataset.map === 'fit') {pauseDrivingFollow();focusedDiscoveryId='';fit(true);} else changeZoom(button.dataset.map === 'in' ? 1 : -1);
   }
   function localPointers() {
     const rect=viewport.getBoundingClientRect();
@@ -540,7 +622,10 @@ export function createRouteMap(container, options = {}) {
     setActive(value) {active=Boolean(value);if(!active){discoveries=[];selectedDiscoveryId='';focusedDiscoveryId='';syncDiscoveries();pickTarget=null;container.classList.remove('route-map--picking');if(driving.active)resetDriving();}fit();},
     setDiscoveries(items,{selectedId='',fit:fitResults=false}={}) {
       if(destroyed)return;
-      discoveries=normalizeDiscoveries(items);selectedDiscoveryId=discoveries.some(item=>item.id===selectedId)?selectedId:'';
+      const next=normalizeDiscoveries(items),identity=values=>JSON.stringify(values.map(({id,kind,coordinates})=>({id,kind,coordinates})));
+      if(openGroupIds.length&&identity(next)!==identity(discoveries))closeDiscoveryGroup();
+      discoveries=next;selectedDiscoveryId=discoveries.some(item=>item.id===selectedId)?selectedId:'';
+      if(openGroupIds.some(id=>!discoveries.some(item=>item.id===id)))closeDiscoveryGroup();
       if(fitResults||!discoveries.some(item=>item.id===focusedDiscoveryId))focusedDiscoveryId='';
       syncDiscoveries();if(fitResults)fit();else schedule();
     },
@@ -574,6 +659,6 @@ export function createRouteMap(container, options = {}) {
       schedule();
     },focusDriving,resetDriving,
     setPickTarget(target) { pickTarget = active&&!driving.active&&(target === 'origin' || target === 'destination') ? target : null; container.classList.toggle('route-map--picking', Boolean(pickTarget)); schedule(); },
-    destroy() { destroyed = true; discoveries=[];discoveryNodes.clear();cancelAnimationFrame(frame); observer.disconnect(); overlayObserver.disconnect(); container.removeEventListener('click', onControl); viewport.removeEventListener('pointerdown', onPointerDown); viewport.removeEventListener('pointermove', onPointerMove); viewport.removeEventListener('pointerup', onPointerUp); viewport.removeEventListener('pointercancel', onPointerUp); viewport.removeEventListener('lostpointercapture', onPointerUp); pointers.clear(); viewport.removeEventListener('keydown', onKey); tileNodes.clear(); container.replaceChildren(); container.classList.remove('route-map', 'route-map--picking', 'route-map--unavailable','route-map--driving','route-map--following','route-map--perspective'); }
+    destroy() { destroyed = true;closeDiscoveryGroup({restoreFocus:false});discoveries=[];discoveryNodes.clear();clusterNodes.clear();cancelAnimationFrame(frame); observer.disconnect(); overlayObserver.disconnect(); container.removeEventListener('click', onControl); viewport.removeEventListener('pointerdown', onPointerDown); viewport.removeEventListener('pointermove', onPointerMove); viewport.removeEventListener('pointerup', onPointerUp); viewport.removeEventListener('pointercancel', onPointerUp); viewport.removeEventListener('lostpointercapture', onPointerUp); pointers.clear(); viewport.removeEventListener('keydown', onKey); tileNodes.clear(); container.replaceChildren(); container.classList.remove('route-map', 'route-map--picking', 'route-map--unavailable','route-map--driving','route-map--following','route-map--perspective'); }
   };
 }

@@ -1,0 +1,63 @@
+{
+  "checkedAt": "2026-10-01",
+  "scope": "Incremental dense reported-station map UX; full production goal remains active",
+  "releaseCache": "miloroute-shell-v27",
+  "node": {
+    "tests": 282,
+    "passed": 282,
+    "failed": 0
+  },
+  "browser": {
+    "retainedGroups": 117,
+    "newGroups": 17,
+    "totalPassed": 134,
+    "runtimeErrors": 0,
+    "newFixtureGpsCalls": 0,
+    "newFixtureRouteCalls": 1,
+    "newFixtureFuelCalls": 1
+  },
+  "checks": {
+    "typecheck": "pass",
+    "syntaxJsonHygieneFiles": 102,
+    "build": "pass",
+    "whitespace": "pass",
+    "networkIsolatedReadOnlyContainer": {
+      "checks": 16,
+      "uid": 1000,
+      "passed": true
+    },
+    "visualScore": 92
+  },
+  "regressions": [
+    "Visible station focus lost during transient hidden/disabled measurement: RED then GREEN",
+    "Open chooser retained focus but lost list scroll on badge/translation refresh: RED then GREEN"
+  ],
+  "publicCheck": {
+    "journey": "Tour Eiffel → Arc de Triomphe → Place de la Concorde",
+    "source": "Official French reported fuel prices, explicit E10 query near Tour Eiffel",
+    "reports": 20,
+    "visibleGroupSizes": [
+      18,
+      2
+    ],
+    "choice": "143/145 BLD JEAN JAURES, Clichy",
+    "actions": [
+      "Choose group member → exact source card",
+      "Show on map → exact station marker and focus",
+      "Fit → clustered overview"
+    ],
+    "claimsExcluded": [
+      "Stock",
+      "Entrance/access verification",
+      "Arrival price",
+      "Physical device or installed navigation acceptance"
+    ]
+  },
+  "openGates": [
+    "Production host and HTTPS",
+    "Provider rights/accounts",
+    "Signed mobile releases and physical devices",
+    "Whole-trip energy/stay/cost optimizer",
+    "Tile availability on pilot corridors"
+  ]
+}

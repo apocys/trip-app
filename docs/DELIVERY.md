@@ -1,5 +1,21 @@
 # Delivery and verification
 
+## Dense station map choices — 1 October 2026
+
+Reported fuel and charging markers now group when their screen targets overlap. A count represents only the bounded search subset; it has no aggregate price or power. Tapping opens a native, scrollable chooser with every member's address, icon and own safe reported badge. Zoom expands the map locally; identical coordinates keep a complete chooser with zoom disabled. Show on map isolates the chosen station at its actual source point, and Fit restores the grouped overview. Obstructed and offscreen targets remain hidden rather than moved to invented locations.
+
+The layout is deterministic, bounded to twenty records and independent of providers. Existing station and count nodes stay stable through ordinary renders. Keyboard, Escape, backdrop and Close restore focus; language and badge refresh preserve an open chooser's selected row and scroll. Search context, picking, replay and offline changes dismiss obsolete choices. The v27 shell caches the new rendering module, never API responses or station prices. No dependency, paid request or additional device-location access was introduced.
+
+**282 Node tests and all 134 distinct Chromium groups passed on the final v27 shell**: thirteen new layout tests, seventeen new browser groups and all 117 retained groups. Typecheck, 102-file syntax/JSON hygiene, build, whitespace and sixteen network-isolated, read-only unprivileged container checks passed. Focus loss during temporary marker hiding and chooser scroll resets were reproduced before the fixes passed. Both languages were checked at 320, 390, 530 and 1440 px, plus 730×390 landscape. Visual review passed at 92/100.
+
+A separate running-browser check restored the public Tour Eiffel → Arc de Triomphe → Concorde road, explicitly searched the government E10 feed near Tour Eiffel and displayed twenty reports as groups of eighteen and two. The eighteen-member chooser omitted the old Paris report's price badge. Selecting the Clichy address opened its matching focused card, Show on map focused its true point, and Fit restored the groups. The map tiles loaded for the final captures. This point-in-time feed/UI check does not prove stock, station entrances, arrival prices or physical-phone navigation.
+
+![Actual public Paris fuel search with grouped reported stations](assets/station-clusters-public.png)
+
+![Actual public station choices with individual reported prices](assets/station-chooser-public.png)
+
+[French TEST ONLY mobile chooser](assets/station-chooser-mobile-fr.png) documents long-label scrolling separately from the public-source check. Production hosting, provider rights/accounts, signed mobile releases, physical external-app acceptance and the whole-trip optimizer remain open. Google Maps/Waze and basic installed Organic Maps per-leg links remain the navigation decision.
+
 ## Explicit fuel detour assessment — 1 October 2026
 
 The precise planner can now compare one to three fresh, source-backed fuel stations after an explicit tap. Users enter their usual price and choose litres, consumption, time value, service time and an insertion leg. The server preserves all existing ordered points and requests a road through each chosen station. Integer-cent estimates include extra consumed fuel and time. A positive recommendation is scoped to fuel and time; unknown toll differences and station access remain visible. Add creates a planned break at the evaluated position, preserving existing stops and reservation metadata, then requires a road recheck.
@@ -14,7 +30,7 @@ An actual public-landmark case was checked with OSRM and government E10 reports:
 
 ![Actual public-address fuel comparison with explicit test price assumptions](assets/fuel-detour-public-check.png)
 
-This is an incremental planner stage. It does not implement a complete overnight/refill/charging optimizer, prove tank range or a globally cheapest trip, install Organic Maps, release signed native apps or deploy production. The current external-navigation decision and full production goal remain unchanged. Low-zoom marker clutter and provider tile availability still need corridor/device acceptance.
+This is an incremental planner stage. It does not implement a complete overnight/refill/charging optimizer, prove tank range or a globally cheapest trip, install Organic Maps, release signed native apps or deploy production. The current external-navigation decision and full production goal remain unchanged. The clustering stage above addresses overlapping station targets; provider tile availability and corridor/device acceptance remain open.
 
 
 ## Reported fuel and charging on the map
