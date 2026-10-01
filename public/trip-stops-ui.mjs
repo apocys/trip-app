@@ -42,6 +42,11 @@ export function createTripStops({container,t,getLanguage,getParty,getDepartureDa
     try{const candidate=plannedStop(selectedPoint,{phone:pendingStay?.phone??null,sourceUrl:pendingStay?.sourceUrl??selectedPoint.sourceUrl??null,party:pendingStay?.party??null});const next=addTripStop(stops,candidate);draft={query:'',kind:'break',checkin:'',checkout:''};selectedPoint=null;pendingStay=null;matches=[];lookupStatus='';cancelLookup();stops=next;routingDirty=true;render(false);expand();onChange(getStops());onFeedback(t('tripStopAdded'));return true;}
     catch{onFeedback(t('tripStopInvalid'));return false;}
   }
+  function addBreak(candidate){
+    const point=confirmedPoint(candidate?.point);if(candidate?.sandbox===true||!point){onFeedback(t('tripStopInvalid'));return false;}
+    if(stops.length>=MAX_TRIP_STOPS){onFeedback(t('tripStopMax'));return false;}
+    try{const next=addTripStop(stops,plannedStop(point,{kind:'break',sourceUrl:candidate?.sourceUrl??null}));changed(next);expand();return true;}catch{onFeedback(t('tripStopInvalid'));return false;}
+  }
   function addStay(candidate){
     if(candidate?.sandbox===true){onFeedback(t('tripStopSandbox'));return false;}if(stops.length>=MAX_TRIP_STOPS){onFeedback(t('tripStopMax'));return false;}
     cancelLookup();matches=[];lookupStatus='';const point=confirmedPoint(candidate?.point??{label:candidate?.address??candidate?.name,coordinates:candidate?.coordinates});
@@ -59,5 +64,5 @@ export function createTripStops({container,t,getLanguage,getParty,getDepartureDa
   function submit(event){if(!(event.target instanceof HTMLFormElement)||!event.target.hasAttribute('data-trip-stop-form'))return;event.preventDefault();addSelected();}
   function keydown(event){if(event.target instanceof HTMLInputElement&&event.target.hasAttribute('data-trip-stop-query')&&event.key==='Enter'){event.preventDefault();void search();}}
   container.addEventListener('input',input);container.addEventListener('change',input);container.addEventListener('change',reservation);container.addEventListener('click',click);container.addEventListener('submit',submit);container.addEventListener('keydown',keydown);render(false);
-  return {getStops,setStops,addStay,render,setRouteSnapshot(value){route=value;try{routeFingerprint=value?tripStopsFingerprint(value.stops??[]):null;}catch{routeFingerprint=null;}if(value&&routeFingerprint===tripStopsFingerprint(stops))routingDirty=false;render();}};
+  return {getStops,setStops,addStay,addBreak,render,setRouteSnapshot(value){route=value;try{routeFingerprint=value?tripStopsFingerprint(value.stops??[]):null;}catch{routeFingerprint=null;}if(value&&routeFingerprint===tripStopsFingerprint(stops))routingDirty=false;render();}};
 }

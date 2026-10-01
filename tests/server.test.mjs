@@ -76,7 +76,7 @@ test('static serving prevents traversal, dotfiles, escaping symlinks and unknown
   assert.equal((await fetch(`${url}/api/plan`)).status, 405);
 });
 
-test('fuel proxy rejects arbitrary URLs and coordinates before provider execution', async t => {
+test('fuel proxy rejects arbitrary URLs and invalid city searches before provider execution', async t => {
   let calls = 0;
   const { url } = await fixture(t, { fuelProvider: { query: async (city, fuel) => { calls += 1; return { status: 'ready', city, fuel, stations: [] }; } } });
   assert.equal((await fetch(`${url}/api/fuel?city=lyon&fuel=E10`)).status, 200);
@@ -85,6 +85,35 @@ test('fuel proxy rejects arbitrary URLs and coordinates before provider executio
   assert.equal((await fetch(`${url}/api/fuel?city=unknown`)).status, 400);
   assert.equal((await fetch(`${url}/api/fuel?fuel=kerosene`)).status, 400);
   assert.equal(calls, 1);
+});
+
+test('fuel HTTP forwards selected coordinates, grade and radius while preserving legacy defaults', async t => {
+  const calls = [];
+  const { url } = await fixture(t, { fuelProvider: { query: async (search, fuel) => { calls.push({ search, fuel }); return { status: 'no-data', stations: [] }; } } });
+  for (const query of ['', '?fuel=Gazole', '?city=paris&fuel=SP98', '?lon=4.835712&lat=45.764123&fuel=E85', '?lon=-180&lat=90&radiusKm=25&fuel=E10', '?lon=2&lat=48&radiusKm=1.5']) {
+    const response = await fetch(`${url}/api/fuel${query}`);
+    assert.equal(response.status, 200, query); assert.equal(response.headers.get('cache-control'), 'no-store');
+  }
+  assert.deepEqual(calls, [
+    { search: 'lyon', fuel: 'E10' }, { search: 'lyon', fuel: 'Gazole' }, { search: 'paris', fuel: 'SP98' },
+    { search: { coordinates: [4.835712, 45.764123], radiusKm: 20 }, fuel: 'E85' },
+    { search: { coordinates: [-180, 90], radiusKm: 25 }, fuel: 'E10' },
+    { search: { coordinates: [2, 48], radiusKm: 1.5 }, fuel: 'E10' },
+  ]);
+});
+
+test('fuel HTTP rejects mixed, duplicate, extra and malformed numeric searches before provider execution', async t => {
+  let calls = 0;
+  const { url } = await fixture(t, { fuelProvider: { query: async () => { calls++; return { status: 'no-data', stations: [] }; } } });
+  const invalid = ['?city=lyon&lon=4&lat=45', '?city=lyon&radiusKm=20', '?city=lyon&city=paris', '?fuel=E10&fuel=E10', '?lon=4&lat=45&lon=5', '?lon=4&lat=45&lat=46', '?lon=4&lat=45&radiusKm=1&radiusKm=2',
+    '?lon=4', '?lat=45', '?radiusKm=20', '?lon=&lat=45', '?lon=Infinity&lat=45', '?lon=NaN&lat=45', '?lon=0x04&lat=45', '?lon=4e0&lat=45', '?lon=%204%20&lat=45', '?lon=181&lat=45', '?lon=4&lat=-91',
+    '?lon=4&lat=45&radiusKm=', '?lon=4&lat=45&radiusKm=0', '?lon=4&lat=45&radiusKm=26', '?lon=4&lat=45&radiusKm=NaN', '?lon=4&lat=45&url=https://example.com', '?lon=4&lat=45&fuel=kerosene', '?city=', '?city=lyon&extra=1'];
+  for (const query of invalid) {
+    const response = await fetch(`${url}/api/fuel${query}`); assert.equal(response.status, 400, query);
+    assert.equal((await response.json()).error.code, 'INVALID_QUERY');
+  }
+  assert.equal((await fetch(`${url}/api/fuel?lon=4&lat=45`, { method: 'POST' })).status, 405);
+  assert.equal(calls, 0);
 });
 
 test('real directory contacts remain separate from mock prices and unknown availability', async t => {

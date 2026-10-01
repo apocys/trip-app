@@ -4,7 +4,7 @@ import { readFile, realpath, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { planTrip, RequestError, reservationContact } from '../shared/planner.mjs';
-import { createFuelProvider, FUEL_CITIES, FUEL_TYPES } from './fuel.mjs';
+import { createFuelProvider, parseFuelSearch } from './fuel.mjs';
 import { createChargingProvider } from './charging.mjs';
 import { createGeographyProvider, validateGeocodeQuery, validateReverseQuery, validateRouteRequest } from './geography.mjs';
 import { createLiveTripServices,approvedHotelImageOrigins } from './live-trip.mjs';
@@ -179,11 +179,10 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
       }
       if (url.pathname === '/api/fuel') {
         if (req.method !== 'GET') return fail(res, 405, 'METHOD_NOT_ALLOWED', 'Use GET for reported prices.');
-        const city = url.searchParams.get('city') ?? 'lyon';
-        const fuel = url.searchParams.get('fuel') ?? 'E10';
-        if (!Object.hasOwn(FUEL_CITIES, city) || !Object.hasOwn(FUEL_TYPES, fuel)) return fail(res, 400, 'UNSUPPORTED_FUEL_SEARCH', 'Choose a supported city and fuel grade.', ['city', 'fuel']);
-        if ([...url.searchParams.keys()].some(key => !['city', 'fuel'].includes(key))) return fail(res, 400, 'INVALID_QUERY', 'Only city and fuel parameters are supported.');
-        return json(res, 200, await fuelProvider.query(city, fuel));
+        let input;
+        try { input = parseFuelSearch(url.searchParams); }
+        catch { return fail(res, 400, 'INVALID_QUERY', 'Choose a supported city or one longitude, latitude and optional radiusKm from 1 to 25, with a supported fuel grade.'); }
+        return json(res, 200, await fuelProvider.query(input.search, input.fuel));
       }
       if (url.pathname === '/api/places') {
         if (req.method !== 'GET') return fail(res, 405, 'METHOD_NOT_ALLOWED', 'Use GET for the contact directory.');

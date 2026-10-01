@@ -165,3 +165,7 @@ These are concrete regression boundaries from the current build:
 - Confirmed notes retain their dates and party when trip preferences change. Removal, unconfirmation, affected reorder and reset require a deliberate choice; the app does not cancel a supplier reservation. Notes retain party counts, not children's ages, cancellation terms or a provider receipt.
 - Local drafts retain sensitive trip points and reservation notes. They exclude quote tickets/inventory/prices and remain historical offline; device deletion/clear remains necessary. No account synchronization or end-to-end encrypted backup is implemented.
 - Longer Google itineraries require multiple links. Every part must survive Copy, browser/native Share and capacity checks; an oversized export must fail explicitly. Receiving map apps may choose different roads, times and toll options.
+
+### Selected-point fuel boundary
+
+The fixed-Lyon precise-search gap is corrected. Twenty reported stations around a selected point are a bounded discovery list, not whole-route recommendations. Straight-line search radius cannot verify the correct carriageway or road detour. An inexpensive record may be old, in shortage or behind an inaccessible entrance. Selected station points require ordered route recheck; prices do not become persisted trip costs. Net detour benefit, refill quantity and reachable fuel reserve remain optimizer work.

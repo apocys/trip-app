@@ -283,23 +283,20 @@ Response `{status,routeId,disclosure,places}` always sets quoted `nightlyCents:n
 `priceStatus:'unknown'`, `availability:'unknown'`, `routeReachability:'unknown'`.
 These places are **not mixed with fictional hotel prices**.
 
-## GET `/api/fuel?city=lyon&fuel=E10`
+## GET `/api/fuel`
 
-Cities: `paris`, `beaune`, `lyon`, `valence`, `montpellier`, `narbonne`. Fuels: `E10`,
-`E85`, `SP95`, `SP98`, `Gazole`, `GPLc`. All upstream URLs are constructed from
-these whitelists and a fixed government dataset origin. No arbitrary URL or
-coordinate parameter is accepted. The endpoint has a 5-second timeout, 5-minute
-in-memory cache, bounded result/body size, and coalesces identical requests.
+Use exactly one search context:
 
-Response `{status:'ready'|'no-data'|'unavailable'|'stale-cache',city,fuel,radiusKm:20,
-sourceUrl,fetchedAt,fromCache,reportedPricesOnly:true,routeReachability:'unknown',
-disclosure,stations,totalReportedMatches,truncated}`. Stations use their reported
-address as name (no invented brand), `pricePerLitre` in EUR,
-`priceMilliEurosPerLitre` preserving three-decimal pump prices, `observedAt`,
-`freshness`, `stockStatus`, `openingStatus:'unknown'`, and source/dataset URLs.
-Fresh retrieval does **not** make an old station price fresh. Shortage records
-remain visible. Missing/invalid prices are null; stale cache is explicitly flagged.
-The provider is separate from fictional itinerary costs.
+- `?lon=2.2945&lat=48.8584&radiusKm=10&fuel=E10` for a selected point. Longitude/latitude are strict decimal strings in WGS84 bounds; optional radius defaults to 20 km and accepts 1–25 km.
+- `?city=lyon&fuel=E10` for the legacy named area. Cities: `paris`, `beaune`, `lyon`, `valence`, `montpellier`, `narbonne`; omitted city defaults to Lyon. Named areas use 20 km.
+
+Fuel grades: `E10`, `E85`, `SP95`, `SP98`, `Gazole`, `GPLc`; omitted grade defaults to E10. Mixed city/coordinate contexts, partial points, duplicates, unknown parameters, exponent/blank coordinates and arbitrary supplier URLs return 400 before upstream execution. Coordinates are internal API data; the interface displays addresses and map labels.
+
+`createFuelProvider.query(search,fuel)` accepts a city key or `{coordinates:[longitude,latitude],radiusKm}`. Every upstream request uses the fixed government dataset origin, longitude-first WKT and an allowlisted grade. It requests at most 20 price-ordered records. There is a five-second total timeout including body consumption, a streamed 256 KiB cap, redirect rejection, maximum three distinct concurrent requests, coalescence and a 100-entry five-minute LRU memory cache. Cache identity binds mode/point/radius/grade; stale fallback never changes the search area.
+
+Response includes `{status:'ready'|'no-data'|'unavailable'|'stale-cache',city,searchMode,coordinates,fuel,radiusKm,sourceUrl,fetchedAt,fromCache,reportedPricesOnly:true,routeReachability:'unknown',scope:'selected-radius',sortScope:'returned-stations-only',maxStations:20,disclosure,stations,totalReportedMatches,truncated}`. Point mode has `city:null`; city mode retains the public city name. `truncated:null` means completeness is unknown, not a complete result; true means omitted matches are known. Stations retain reported address, grade, three-decimal `pricePerLitre` EUR, integer `priceMilliEurosPerLitre`, observation/retrieval times, shortage/freshness flags, valid coordinates or null, unknown opening/road access and source URLs. Cache reads re-evaluate observation age. Fresh retrieval does not refresh an old station price, confirm stock or determine a legal entrance.
+
+The interface searches only on a tap, offers start/destination/ordered stop points and six grades, cancels superseded contexts and rejects late responses. A source-backed station with a valid point can become a user-selected **planned break**, requiring a deliberate route recheck. Station prices are never copied into trip costs or saved route history. Sample mode uses an explicitly labelled Lyon search area and cannot add stations to a precise trip. No detour-net-benefit ranking, refill quantity, whole-route coverage or global cheapest-trip claim is made.
 
 ## Errors and server
 
@@ -311,7 +308,7 @@ No authentication, personal-data persistence, booking, or payment exists in v1.
 The entry point binds to `127.0.0.1` and uses `PORT` (default 4173).
 
 `createApp({publicDir, fuelProvider, placesProvider})` returns an unbound Node HTTP
-server for integration tests. `createFuelProvider({fetchImpl,now,timeoutMs,cacheMs})`
+server for integration tests. `createFuelProvider({fetchImpl,now,timeoutMs,cacheMs,cacheLimit})`
 supports deterministic provider testing. `planTrip`, `normalizeRequest`,
 `filterServiceAreas`, and `reservationContact` are pure shared exports.
 

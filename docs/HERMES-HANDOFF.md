@@ -1,6 +1,6 @@
 # Hermes account and deployment handoff
 
-Prepared **1 October 2026** for Miloroute. The provider foundation was published at `a39e7bd`; this handoff now includes the subsequent ordered-stop delivery. Take the final repository revision and record its SHA with `git rev-parse HEAD` when taking over.
+Prepared **1 October 2026** for Miloroute. The provider foundation was published at `a39e7bd`; this handoff now includes the subsequent ordered-stop and selected-point fuel delivery. Take the final repository revision and record its SHA with `git rev-parse HEAD` when taking over.
 
 This handoff describes configuration-ready adapters and a staging recipe. New paid-provider behavior was verified with fixtures, without credentialed account calls. No production service, API account, purchased subscription or booking was created. Sample data remains labelled. Account setup and any paid activation belong to the operator; **do not automatically accept contracts, add a payment card, purchase credits or subscribe**.
 
@@ -20,6 +20,10 @@ The delivered planner supports eight manually selected stay/break addresses, non
 Run `scripts/stops-browser-check.mjs` with the existing Playwright setup alongside the four previous browser suites. Before the pilot, verify a real multi-stop corridor with approved routing, a non-sandbox hotel point/address, changed party/date warnings, offline historical reopening and all multipart Google links on actual phones. Check the native share sheet includes every part. This source stage has fixture evidence; it establishes neither booked inventory, physical-device acceptance nor a complete cent-level trip optimizer.
 
 Each deliberate route recheck may consume one provider request; changing party/reservation notes alone does not need a new road calculation. Keep automatic paid searches off and measure actual per-trip calls before raising caps. The low-cost managed hosting recommendation and separate hotel/toll/EV commercial gates below still apply.
+
+## Selected-point fuel acceptance
+
+The government adapter needs no paid account. The UI now selects start/destination/ordered stop points and a grade, performs a deliberate bounded 10 km lookup, and optionally adds a reported station as a planned break. Legacy city searches use 20 km. Prices remain separate from trip estimates; no purchase, guaranteed stock, entrance or detour saving is implied. Read the [API contract](../shared/README.md#get-apifuel), run `scripts/fuel-browser-check.mjs` and inspect fresh/old/shortage/no-data/stale/error results on the pilot corridor. Recheck the road after adding a station and verify map-app export on actual phones. Do not claim nationwide completeness from a twenty-record query.
 
 ## Accounts and commercial decisions
 

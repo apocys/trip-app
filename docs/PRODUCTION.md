@@ -40,6 +40,10 @@ The interface requires a fresh preview after changing stop locations/order and r
 
 The [official IGN geocoding guide](https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/geocodage/) specifies 50 requests/second per IP (checked 1 October 2026). Keep aggregate traffic across replicas sharing an egress IP below that limit. [IGN CGU](https://cartes.gouv.fr/cgu/) require adherence to each dataset's license: accessing an endpoint does not grant blanket display/redistribution rights. Review PLAN IGN V2 metadata and its reuse attribution before launch. The map keeps IGN/Géoplateforme attribution and does not cache upstream tiles offline.
 
+## Reported fuel around selected points
+
+`GET /api/fuel` supports either a legacy city or strict longitude/latitude/optional radius, with an allowlisted grade. The UI sends a deliberate 10 km query around a selected start, destination or stay/break. Fixed upstreams, five-second total timeout, streamed 256 KiB body cap, three concurrent queries, bounded/coalesced five-minute memory caching and truthful completeness/freshness are implemented. The station Add break action records only a planned point/source, invalidates old road quotes and requires rechecking. No pump purchase, access/opening guarantee, energy feasibility or net-detour optimization is established. The official source remains separate from sample itinerary money and no price data is stored offline.
+
 ## HTTPS + private self-hosted routing recipe
 
 The supplied Compose stack contains the app, Caddy HTTPS ingress and private OSRM. This is a recipe, not a deployed service. No app or OSRM ports are publicly published. App/OSRM run read-only, without capabilities; their files run under unprivileged users. Images must be audited and pinned to digests in release configuration.

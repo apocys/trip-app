@@ -51,3 +51,7 @@ If the trusted iOS shell exposes `window.MilorouteNative`, the controller prefer
 - Third-party map apps decide their own 3D view, lane guidance, sounds and rerouting. Building an equivalent embedded navigation engine requires licensed SDK/data, road testing and native lifecycle work; handoff is the current deliberate product choice.
 
 Pure tests cover ordered chunking, complete multipart text/copy/native share, coordinate order, address parameter isolation, invalid points and URL/text bounds; mobile capability tests cover cancellation, approximate fixes, denied location, share cancellation, persistent bounded alerts, permission gating and native bridge selection. Physical-device evidence is separate from these tests.
+
+### Point fuel discovery
+
+The Explore fuel section offers start/destination/ordered stop selection and six grades, with 44 px controls and compact EN/FR price cards. Explicit Cancel and context changes abort pending requests. A reported station can become a planned break, after which the road must be rechecked; numeric coordinates remain internal. Saved/offline trips retain selected points, never fuel price snapshots. Physical-phone accessibility, secure-origin networking and actual map-app acceptance remain release checks.

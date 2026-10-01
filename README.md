@@ -57,7 +57,7 @@ The build copies the dependency-free application into `dist/`. It includes the s
 6. Open sample overnight alternatives and select another stay. Mark a stay fixed to preserve its venue, night and party. This is a planning lock, not a reservation; an incompatible request becomes visibly infeasible and the lock remains removable.
 7. Browse four real hotels with sourced call buttons and official websites. Property photos, where sourced, are credited illustrations rather than pictures of a booked room. Availability, room price, ratings and detours remain unconfirmed. Directory properties are not automatically verified stops on a precise route.
 8. Open **Explore** for four real motorway listings, operator sources, listed food/energy services, directions, applicable operator logos and three commercial phone numbers. Ratings, current food suitability, charger tariffs and legal route access are unconfirmed. Missing contacts use the official website.
-9. Check **officially reported fuel prices near Lyon**. The server queries the French government feed; it displays the fuel grade, three-decimal €/L price, station observation time, fetch time, old-price and reported-shortage warnings. These prices do not update either route-preview costs or the fictional itinerary cost model.
+9. Check **reported fuel prices around your selected start, destination or stop**. Choose the grade explicitly; the government feed keeps three-decimal €/L prices, observation/retrieval times, old-price and shortage warnings. Add a station as a planned break, then recheck the road. Search is bounded, road access remains unknown and prices do not update trip costs. Sample mode retains an explicitly labelled Lyon area.
 10. Save named drafts on this device and delete them through **Saved**. Sample drafts and precise routes keep their respective data labels. Precise drafts retain selected stop addresses, dates, party counts and user-reported reservation notes; provider quote tokens and prices are excluded. An offline snapshot is historical and requires a recheck before fresh quotes. Marking “I have a reservation” does not book or verify a room. Removing, reordering, unconfirming or resetting a confirmed stop requires an explicit choice; changed dates/party show conflicts without rewriting those notes.
 11. Switch English/French, install/add the shell where supported, and see the supplied Milo motion in welcome/search/confirmation states. Searching is tied to the actual request and can be cancelled. Reduced-motion, manual pause, visibility and image-failure handling keep the character from obscuring useful feedback.
 
@@ -105,6 +105,7 @@ PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node scripts/precise-br
 PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node scripts/mobile-browser-check.mjs
 PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node scripts/live-browser-check.mjs
 PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node scripts/stops-browser-check.mjs
+PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node scripts/fuel-browser-check.mjs
 ```
 
 That browser check starts an isolated server and uses a clearly named fuel **test fixture** for deterministic outage/freshness UI checks. Normal `npm start` uses the real government provider. No packages or browser binaries are installed by the script.
