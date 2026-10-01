@@ -1,0 +1,127 @@
+{
+  "status": "passed",
+  "model_sha256": "13f8b69bcc6f3a50e42ec3d940fd9c0af64d6bcfcf29a13d385eba35285d0ca1",
+  "clips": [
+    {
+      "clip": "Idle",
+      "mp4_duration": 3.0,
+      "webp": [
+        {
+          "size": 512,
+          "frames": 72,
+          "duration_ms": 3000,
+          "loop_count": 0,
+          "min_alpha_margin_px": 66
+        },
+        {
+          "size": 256,
+          "frames": 72,
+          "duration_ms": 3000,
+          "loop_count": 0,
+          "min_alpha_margin_px": 32
+        }
+      ]
+    },
+    {
+      "clip": "Hello",
+      "mp4_duration": 2.5,
+      "webp": [
+        {
+          "size": 512,
+          "frames": 60,
+          "duration_ms": 2500,
+          "loop_count": 1,
+          "min_alpha_margin_px": 67
+        },
+        {
+          "size": 256,
+          "frames": 60,
+          "duration_ms": 2500,
+          "loop_count": 1,
+          "min_alpha_margin_px": 32
+        }
+      ]
+    },
+    {
+      "clip": "Celebrate",
+      "mp4_duration": 2.5,
+      "webp": [
+        {
+          "size": 512,
+          "frames": 60,
+          "duration_ms": 2500,
+          "loop_count": 1,
+          "min_alpha_margin_px": 44
+        },
+        {
+          "size": 256,
+          "frames": 60,
+          "duration_ms": 2500,
+          "loop_count": 1,
+          "min_alpha_margin_px": 21
+        }
+      ]
+    },
+    {
+      "clip": "Think",
+      "mp4_duration": 3.0,
+      "webp": [
+        {
+          "size": 512,
+          "frames": 72,
+          "duration_ms": 3000,
+          "loop_count": 0,
+          "min_alpha_margin_px": 67
+        },
+        {
+          "size": 256,
+          "frames": 72,
+          "duration_ms": 3000,
+          "loop_count": 0,
+          "min_alpha_margin_px": 32
+        }
+      ]
+    },
+    {
+      "clip": "Hop",
+      "mp4_duration": 1.5,
+      "webp": [
+        {
+          "size": 512,
+          "frames": 36,
+          "duration_ms": 1500,
+          "loop_count": 1,
+          "min_alpha_margin_px": 26
+        },
+        {
+          "size": 256,
+          "frames": 36,
+          "duration_ms": 1500,
+          "loop_count": 1,
+          "min_alpha_margin_px": 10
+        }
+      ]
+    },
+    {
+      "clip": "Fly",
+      "mp4_duration": 3.0,
+      "webp": [
+        {
+          "size": 512,
+          "frames": 72,
+          "duration_ms": 3000,
+          "loop_count": 1,
+          "min_alpha_margin_px": 27
+        },
+        {
+          "size": 256,
+          "frames": 72,
+          "duration_ms": 3000,
+          "loop_count": 1,
+          "min_alpha_margin_px": 12
+        }
+      ]
+    }
+  ],
+  "reel_duration": 15.5
+}

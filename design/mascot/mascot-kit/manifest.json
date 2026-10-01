@@ -1,0 +1,141 @@
+{
+  "name": "Yellow explorer bird",
+  "style": "Stylized 3D adaptation of the supplied reference; smooth real-time surface with procedural microtexture in Blender renders.",
+  "fps": 24,
+  "triangles": 64208,
+  "animated_controls": [
+    "MascotRoot",
+    "Body",
+    "Head",
+    "Wing_L",
+    "Wing_R",
+    "Foot_L",
+    "Foot_R",
+    "Crest",
+    "Backpack",
+    "Eye_L",
+    "Eye_R",
+    "Gaze_L",
+    "Gaze_R",
+    "Eyelid_upper_L",
+    "Eyelid_lower_L",
+    "Eyelid_upper_R",
+    "Eyelid_lower_R"
+  ],
+  "clips": [
+    {
+      "name": "Idle",
+      "duration": 3.0,
+      "loop": true,
+      "poster_frame": 38,
+      "files": {
+        "video": "video/idle.mp4",
+        "transparent": "transparent/idle-512.webp",
+        "mobile": "transparent/idle-256.webp",
+        "poster": "posters/idle.png"
+      },
+      "sizes": {
+        "video": 118137,
+        "transparent": 1152106,
+        "mobile": 513774,
+        "poster": 351190
+      }
+    },
+    {
+      "name": "Hello",
+      "duration": 2.5,
+      "loop": false,
+      "poster_frame": 28,
+      "files": {
+        "video": "video/hello.mp4",
+        "transparent": "transparent/hello-512.webp",
+        "mobile": "transparent/hello-256.webp",
+        "poster": "posters/hello.png"
+      },
+      "sizes": {
+        "video": 95374,
+        "transparent": 857406,
+        "mobile": 377292,
+        "poster": 352478
+      }
+    },
+    {
+      "name": "Celebrate",
+      "duration": 2.5,
+      "loop": false,
+      "poster_frame": 30,
+      "files": {
+        "video": "video/celebrate.mp4",
+        "transparent": "transparent/celebrate-512.webp",
+        "mobile": "transparent/celebrate-256.webp",
+        "poster": "posters/celebrate.png"
+      },
+      "sizes": {
+        "video": 171525,
+        "transparent": 962010,
+        "mobile": 432912,
+        "poster": 357393
+      }
+    },
+    {
+      "name": "Think",
+      "duration": 3.0,
+      "loop": true,
+      "poster_frame": 36,
+      "files": {
+        "video": "video/think.mp4",
+        "transparent": "transparent/think-512.webp",
+        "mobile": "transparent/think-256.webp",
+        "poster": "posters/think.png"
+      },
+      "sizes": {
+        "video": 116667,
+        "transparent": 1165772,
+        "mobile": 520974,
+        "poster": 356212
+      }
+    },
+    {
+      "name": "Hop",
+      "duration": 1.5,
+      "loop": false,
+      "poster_frame": 17,
+      "files": {
+        "video": "video/hop.mp4",
+        "transparent": "transparent/hop-512.webp",
+        "mobile": "transparent/hop-256.webp",
+        "poster": "posters/hop.png"
+      },
+      "sizes": {
+        "video": 94225,
+        "transparent": 402638,
+        "mobile": 254428,
+        "poster": 355746
+      }
+    },
+    {
+      "name": "Fly",
+      "duration": 3.0,
+      "loop": false,
+      "poster_frame": 33,
+      "files": {
+        "video": "video/fly.mp4",
+        "transparent": "transparent/fly-512.webp",
+        "mobile": "transparent/fly-256.webp",
+        "poster": "posters/fly.png"
+      },
+      "sizes": {
+        "video": 180057,
+        "transparent": 1177458,
+        "mobile": 530258,
+        "poster": 353233
+      }
+    }
+  ],
+  "model_bytes": 1508616,
+  "render_resolution": [
+    512,
+    512
+  ],
+  "mesh_primitives": 41
+}

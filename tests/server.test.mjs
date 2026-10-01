@@ -144,3 +144,40 @@ test('provider failures and stale cache disclose uncertainty without leaking raw
   assert.equal(stale.fetchedAt, '2026-10-01T08:00:00.000Z');
   assert.match(stale.message, /outdated/);
 });
+
+test('charging HTTP endpoint forwards precise numeric coordinates and preserves report uncertainty', async t => {
+  const requests = [];
+  const payload = { status: 'ready', availabilityConnected: true, dynamicStatus: 'ready', stations: [{ id: 'FRABC001', availability: 'unknown', pricePerKwh: null,
+    points: [{ id: 'FRABC00101', availability: 'unknown', availabilityFreshness: 'stale', availabilityObservedAt: '2026-07-01T12:00:00Z' }] }] };
+  const { url } = await fixture(t, { chargingProvider: { query: async input => { requests.push(input); return payload; } } });
+  const response = await fetch(`${url}/api/charging?lon=4.835712&lat=45.764123`);
+  assert.equal(response.status, 200); assert.deepEqual(requests[0], { coordinates: [4.835712, 45.764123], radiusKm: 10 });
+  assert.deepEqual(await response.json(), payload); assert.equal(response.headers.get('cache-control'), 'no-store'); assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal((await fetch(`${url}/api/charging?lon=-1.5&lat=43.7&radiusKm=1`)).status, 200);
+  assert.deepEqual(requests[1], { coordinates: [-1.5, 43.7], radiusKm: 1 });
+  assert.equal((await fetch(`${url}/api/charging?lon=180&lat=-90&radiusKm=25`)).status, 200);
+  assert.deepEqual(requests[2], { coordinates: [180, -90], radiusKm: 25 });
+});
+
+test('charging HTTP rejects missing, repeated, unknown and malformed parameters before provider execution', async t => {
+  let calls = 0;
+  const { url } = await fixture(t, { chargingProvider: { query: async () => { calls++; return { status: 'no-data', stations: [] }; } } });
+  const invalid = ['', '?lon=4', '?lat=45', '?lon=4&lat=45&url=http://169.254.169.254', '?lon=4&lat=45&lon=5', '?lon=4&lat=45&lat=46', '?lon=4&lat=45&radiusKm=1&radiusKm=2',
+    '?lon=&lat=45', '?lon=Infinity&lat=45', '?lon=NaN&lat=45', '?lon=0x04&lat=45', '?lon=4e0&lat=45', '?lon=%204%20&lat=45', '?lon=181&lat=45', '?lon=4&lat=-91',
+    '?lon=4&lat=45&radiusKm=', '?lon=4&lat=45&radiusKm=0', '?lon=4&lat=45&radiusKm=26', '?lon=4&lat=45&radiusKm=NaN'];
+  for (const query of invalid) {
+    const response = await fetch(`${url}/api/charging${query}`); assert.equal(response.status, 400, query || 'missing coordinates');
+    assert.ok((await response.json()).error?.code, 'structured validation error');
+  }
+  assert.equal(calls, 0);
+});
+
+test('charging HTTP limits methods, exposes busy retry and masks provider exceptions', async t => {
+  let calls = 0;
+  const { url } = await fixture(t, { chargingProvider: { query: async () => { calls++; if (calls === 1) return { status: 'busy', stations: [] }; throw new Error('private credentials and upstream trace'); } } });
+  for (const method of ['POST', 'PUT', 'DELETE', 'HEAD']) assert.equal((await fetch(`${url}/api/charging?lon=4&lat=45`, { method })).status, 405);
+  assert.equal(calls, 0);
+  const busy = await fetch(`${url}/api/charging?lon=4&lat=45`); assert.equal(busy.status, 200); assert.equal(busy.headers.get('retry-after'), '1'); assert.equal((await busy.json()).status, 'busy');
+  const failure = await fetch(`${url}/api/charging?lon=4&lat=45`); assert.equal(failure.status, 500);
+  const body = await failure.json(); assert.equal(body.error.code, 'REQUEST_FAILED'); assert.ok(!JSON.stringify(body).includes('private')); assert.equal(calls, 2);
+});

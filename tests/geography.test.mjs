@@ -1,0 +1,119 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createApp } from '../server/app.mjs';
+import { createGeographyProvider, GEOCODE_ENDPOINT, ROUTE_ENDPOINT, validateGeocodeQuery, validateRouteRequest } from '../server/geography.mjs';
+
+const lanes = () => ({ geocode: { active: false, lastStart: -Infinity }, route: { active: false, lastStart: -Infinity } });
+const request = { origin: { label: 'Paris address', coordinates: [2.3522, 48.8566] }, destination: { label: 'Nice address', coordinates: [7.2619, 43.7102] } };
+const geoPayload = { type: 'FeatureCollection', features: [{ type: 'Feature', properties: { label: '73 avenue de Paris 94160 Saint-Mandé', type: 'housenumber', score: 0.91 }, geometry: { type: 'Point', coordinates: [2.423, 48.844] } }] };
+const routePayload = { code: 'Ok', routes: [{ distance: 931123.4, duration: 31001.8, geometry: { type: 'LineString', coordinates: [[2.3522, 48.8566], [4.8, 45.7], [7.2619, 43.7102]] } }], waypoints: [{ location: request.origin.coordinates, distance: 15 }, { location: request.destination.coordinates, distance: 21 }] };
+const provider = options => createGeographyProvider({ enabled: true, routingEnabled: true, lanes: lanes(), ...options });
+
+test('precise points reject coerced, out-of-range and injected URL inputs', () => {
+  assert.equal(validateGeocodeQuery('  73 avenue de Paris   Saint-Mandé '), '73 avenue de Paris Saint-Mandé');
+  for (const query of [null, '', 'ab', 'a'.repeat(201), 'https://127.0.0.1/private', 'file:///etc/passwd', 'address\u0000']) assert.throws(() => validateGeocodeQuery(query));
+  assert.deepEqual(validateRouteRequest(request), request);
+  for (const coords of [['2', 48], [Infinity, 48], [181, 48], [2, -91], [2], [2, 48, 0], null]) assert.throws(() => validateRouteRequest({ ...request, origin: { label: 'Point', coordinates: coords } }));
+  assert.throws(() => validateRouteRequest({ ...request, url: 'http://169.254.169.254' }));
+  assert.throws(() => validateRouteRequest({ ...request, origin: { ...request.origin, url: 'https://elsewhere' } }));
+});
+
+test('IGN fixed-origin search maps valid candidates and caches successful responses', async () => {
+  let calls = 0; let upstream; let options;
+  const geo = provider({ fetchImpl: async (url, init) => { calls++; upstream = new URL(url); options = init; return Response.json(geoPayload); } });
+  const first = await geo.geocode('73 avenue de Paris');
+  assert.equal(first.status, 'ready'); assert.equal(first.candidates[0].precision, 'address');
+  assert.deepEqual(first.candidates[0].coordinates, [2.423, 48.844]);
+  assert.equal(upstream.origin, new URL(GEOCODE_ENDPOINT).origin);
+  assert.equal(upstream.pathname, '/geocodage/search'); assert.equal(upstream.searchParams.get('limit'), '5');
+  assert.equal(upstream.searchParams.get('autocomplete'), '0'); assert.equal(options.redirect, 'error');
+  assert.match(options.headers['user-agent'], /Miloroute/);
+  assert.equal((await geo.geocode('73 avenue de Paris')).fromCache, true); assert.equal(calls, 1);
+});
+
+test('route preview preserves provider geometry and unknown money/traffic rather than demo prices', async () => {
+  let upstream;
+  const geo = provider({ fetchImpl: async url => { upstream = new URL(url); return Response.json(routePayload); } });
+  const result = await geo.route(request);
+  assert.equal(result.status, 'ready'); assert.equal(result.dataMode, 'provider-reference');
+  assert.equal(result.routes[0].distanceMeters, 931123); assert.equal(result.routes[0].durationSeconds, 31002);
+  assert.equal(result.routes[0].tolls.costCents, null); assert.equal(result.routes[0].fuelCostCents, null);
+  assert.equal(result.traffic, 'unknown'); assert.match(result.disclosure, /not navigation/);
+  assert.equal(upstream.href.startsWith(ROUTE_ENDPOINT), true); assert.equal(upstream.searchParams.get('radiuses'), '1000;1000');
+  assert.equal(result.snappedPoints[0].distanceMeters, 15);
+  const renamed = { ...request, origin: { ...request.origin, label: 'Renamed location' } };
+  const cached = await geo.route(renamed);
+  assert.equal(cached.fromCache, true); assert.equal(cached.origin.label, 'Renamed location');
+});
+
+test('coalesced searches do not duplicate upstream requests and all route instances share spacing lane', async () => {
+  let resolveFetch; let calls = 0; let time = 2000;
+  const shared = lanes();
+  const options = { now: () => time, lanes: shared, fetchImpl: async () => { calls++; return new Promise(resolve => { resolveFetch = resolve; }); } };
+  const firstProvider = provider(options); const secondProvider = provider(options);
+  const first = firstProvider.route(request); const same = firstProvider.route(request);
+  await Promise.resolve();
+  assert.equal((await secondProvider.route(request)).status, 'busy'); assert.equal(calls, 1);
+  resolveFetch(Response.json(routePayload));
+  assert.equal((await first).status, 'ready'); assert.equal((await same).status, 'ready');
+  assert.equal((await secondProvider.route(request)).status, 'busy');
+  time += 1000;
+  const later = secondProvider.route(request); await Promise.resolve(); resolveFetch(Response.json(routePayload));
+  assert.equal((await later).status, 'ready'); assert.equal(calls, 2);
+});
+
+test('provider failure, malformed geometry, oversized stream, timeout and empty routes remain safe', async () => {
+  const failing = provider({ fetchImpl: async () => { throw new Error('secret address token'); } });
+  const failed = await failing.route(request); assert.equal(failed.status, 'unavailable'); assert.deepEqual(failed.routes, []);
+  assert.ok(!JSON.stringify(failed).includes('secret'));
+  const empty = provider({ fetchImpl: async () => Response.json({ code: 'NoRoute' }) });
+  assert.equal((await empty.route(request)).status, 'no-route');
+  const malformed = provider({ fetchImpl: async () => Response.json({ ...routePayload, routes: [{ ...routePayload.routes[0], geometry: { type: 'LineString', coordinates: [[181, 0], [2, 48]] } }] }) });
+  assert.equal((await malformed.route(request)).status, 'unavailable');
+  const stream = provider({ fetchImpl: async () => new Response(new ReadableStream({ start(controller) { controller.enqueue(new Uint8Array(262145)); controller.close(); } })) });
+  assert.equal((await stream.geocode('Lyon station')).status, 'unavailable');
+  const timeout = provider({ timeoutMs: 5, fetchImpl: async () => new Promise(() => {}) });
+  assert.equal((await timeout.geocode('Lyon station')).status, 'unavailable');
+  const none = provider({ fetchImpl: async () => Response.json({ type: 'FeatureCollection', features: [] }) });
+  assert.equal((await none.geocode('No location')).status, 'no-results');
+});
+
+test('disable switches never contact providers and stale route caches are not served on failure', async () => {
+  let calls = 0; let time = 5000; let unavailable = false;
+  const disabled = provider({ enabled: false, fetchImpl: async () => { calls++; throw new Error(); } });
+  assert.equal((await disabled.geocode('Lyon address')).status, 'disabled'); assert.equal((await disabled.route(request)).status, 'disabled'); assert.equal(calls, 0);
+  const geo = provider({ cacheMs: 10, now: () => time, fetchImpl: async () => { if (unavailable) throw new Error(); return Response.json(routePayload); } });
+  await geo.route(request); time += 1000; unavailable = true;
+  const result = await geo.route(request); assert.equal(result.status, 'unavailable'); assert.deepEqual(result.routes, []);
+});
+
+async function fixture(t, geographyProvider) {
+  const app = createApp({ geographyProvider });
+  await new Promise(resolve => app.listen(0, '127.0.0.1', resolve));
+  t.after(async () => { app.closeAllConnections(); await new Promise(resolve => app.close(resolve)); });
+  return `http://127.0.0.1:${app.address().port}`;
+}
+
+test('HTTP endpoints validate before invoking providers and reject cross-origin route submissions', async t => {
+  let calls = 0;
+  const url = await fixture(t, { geocode: async () => { calls++; return { status: 'ready', candidates: [] }; }, route: async () => { calls++; return { status: 'busy', routes: [] }; } });
+  const post = (value, extra = {}) => fetch(`${url}/api/route`, { method: 'POST', headers: { 'content-type': 'application/json', ...extra }, body: JSON.stringify(value) });
+  assert.equal((await fetch(`${url}/api/geocode?q=Lyon`)).status, 200);
+  for (const query of ['q=https%3A%2F%2F127.0.0.1', 'q=Lyon&url=http://169.254.169.254', 'q=Lyon&q=Paris', 'q=ab']) assert.equal((await fetch(`${url}/api/geocode?${query}`)).status, 400);
+  assert.equal((await post({ ...request, url: 'http://127.0.0.1' })).status, 400);
+  assert.equal((await post(request, { origin: 'https://attacker.example' })).status, 403);
+  assert.equal((await fetch(`${url}/api/route`)).status, 405);
+  assert.equal(calls, 1);
+  const busy = await post(request); assert.equal(busy.status, 200); assert.equal(busy.headers.get('retry-after'), '1'); assert.equal((await busy.json()).status, 'busy');
+  assert.equal(calls, 2);
+});
+
+
+test('saved road identity follows geometry when provider alternative order changes',async()=>{
+  const first=routePayload.routes[0];const second={...first,distance:950000,duration:32000,geometry:{type:'LineString',coordinates:[[2.3522,48.8566],[5.1,46.2],[7.2619,43.7102]]}};
+  const before=await provider({fetchImpl:async()=>Response.json({...routePayload,routes:[first,second]})}).route(request);
+  const after=await provider({fetchImpl:async()=>Response.json({...routePayload,routes:[second,first]})}).route(request);
+  assert.equal(before.routes[0].id,after.routes[1].id);
+  assert.equal(before.routes[1].id,after.routes[0].id);
+  assert.notEqual(before.routes[0].id,before.routes[1].id);
+});

@@ -126,3 +126,13 @@ test('missing operator evidence or an opposite direction prevents area inclusion
     assert.ok(result.excludedAreas[0].matchReasons.length);
   }
 });
+
+
+test('explicit directory browsing skips corridor matching but keeps required amenity evidence',()=>{
+  const browse=filterCuratedPlaces(data,{directoryMode:true,preferences:{requiredAmenities:[]}});
+  assert.equal(browse.stays.length,4);
+  assert.ok(browse.stays.every(place=>place.accessStatus==='routing-unverified'));
+  const accessible=filterCuratedPlaces(data,{directoryMode:true,preferences:{requiredAmenities:['stepFreeAccess']}});
+  assert.equal(accessible.stays.length,0);
+  assert.equal(filterCuratedPlaces(data,{}).stays.length,0,'no implicit corridor bypass');
+});

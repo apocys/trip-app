@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#143d30">
+  <meta name="description" content="Meet a golden explorer bird in six playful, real-time 3D animations for web and mobile.">
+  <title>The Explorer — Motion collection</title>
+  <link rel="stylesheet" href="styles.css?v=20261001-3">
+  <script type="module" src="viewer.js?v=20261001-3"></script>
+</head>
+<body>
+  <a class="skip-link" href="#motion-controls">Skip to motion controls</a>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="The Explorer motion collection home"><span class="brand-icon" aria-hidden="true">✦</span><span>The Explorer<span class="brand-subtitle">MOTION COLLECTION</span></span></a>
+      <a class="header-link" href="../model/mascot.glb" download>Get the 3D model <span aria-hidden="true">↗</span></a>
+    </header>
+    <main>
+      <section class="showcase" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> A LITTLE EXPLORER, IN MOTION</p>
+          <h1 id="hero-title">Small bird.<br>Big <em>personality.</em></h1>
+          <p class="hero-description">A curious companion with a sunny spirit.<br class="desktop-break"> Bring a little warmth to every interaction.</p>
+          <div class="feature-tags" aria-label="Collection features"><span>6 expressive motions</span><span>Web &amp; mobile</span><span>Real-time 3D</span></div>
+          <div class="selected-motion">
+            <span class="motion-index" id="motion-index">01 / 06</span>
+            <div><h2 id="motion-title">A warm hello</h2><p id="motion-description">Welcome someone in. A friendly wing wave for first meetings and onboarding.</p></div>
+          </div>
+        </div>
+        <div class="stage-card" id="stage-card">
+          <div class="stage-top"><span class="stage-label"><i aria-hidden="true"></i> LIVE 3D PREVIEW</span><span class="stage-number" id="stage-number">01 — HELLO</span></div>
+          <div class="stage" id="stage">
+            <div class="sun-disc" aria-hidden="true"></div>
+            <div class="orbit-ring orbit-ring-one" aria-hidden="true"></div>
+            <div class="orbit-ring orbit-ring-two" aria-hidden="true"></div>
+            <span class="stage-spark spark-one" aria-hidden="true">✦</span><span class="stage-spark spark-two" aria-hidden="true">✧</span>
+            <div class="ground-shadow" aria-hidden="true"></div>
+            <img class="static-mascot" id="static-mascot" src="../posters/hero.png?v=20261001-3" alt="Golden bird mascot with orange cheeks, brown wings, and an olive explorer backpack">
+            <canvas id="mascot-canvas" aria-label="Interactive 3D explorer mascot. Drag to rotate, use left and right arrows to turn, and Home to reset the view." tabindex="0"></canvas>
+            <p class="loading-label" id="loading-label">Bringing your explorer to life…</p>
+          </div>
+          <div class="stage-bottom"><span id="orbit-hint"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 0 1 11-3M16 10a6 6 0 0 1-11 3M15 3v4h-4M5 17v-4h4"/></svg> Drag to explore</span><button class="reset-button" id="reset-view" type="button">Reset view <span aria-hidden="true">↺</span></button></div>
+        </div>
+      </section>
+      <section class="motion-panel" id="motion-controls" aria-labelledby="motions-title">
+        <div class="motion-panel-heading"><div><p class="eyebrow">PICK A MOOD</p><h2 id="motions-title">A little moment for every journey.</h2></div><button class="play-button" id="play-toggle" type="button" aria-pressed="true"><span id="play-symbol" aria-hidden="true">Ⅱ</span><span id="play-label">Pause motion</span></button></div>
+        <div class="timeline-controls">
+          <div class="timeline-track"><div class="timeline-heading"><label for="motion-timeline">Preview timeline</label><output id="time-readout" for="motion-timeline">0.00 / 2.50 s</output></div><input id="motion-timeline" type="range" min="0" max="2.5" step="0.01" value="0" aria-label="Animation timeline" aria-valuetext="0 seconds of 2.5 seconds" disabled></div>
+          <label class="repeat-control"><input id="repeat-preview" type="checkbox" disabled><span>Repeat preview</span></label>
+        </div>
+        <div class="motion-grid" role="group" aria-label="Choose mascot animation">
+          <button type="button" class="motion-button selected" data-clip="Hello" aria-pressed="true"><span class="motion-glyph" aria-hidden="true">✋</span><span class="button-copy"><strong>Hello</strong><small>A warm welcome</small></span><span class="motion-indicator" aria-hidden="true">↗</span></button>
+          <button type="button" class="motion-button" data-clip="Idle" aria-pressed="false"><span class="motion-glyph" aria-hidden="true">☀</span><span class="button-copy"><strong>Idle</strong><small>Quiet company</small></span><span class="motion-indicator" aria-hidden="true">↗</span></button>
+          <button type="button" class="motion-button" data-clip="Celebrate" aria-pressed="false"><span class="motion-glyph" aria-hidden="true">✦</span><span class="button-copy"><strong>Celebrate</strong><small>Make it a win</small></span><span class="motion-indicator" aria-hidden="true">↗</span></button>
+          <button type="button" class="motion-button" data-clip="Think" aria-pressed="false"><span class="motion-glyph" aria-hidden="true">?</span><span class="button-copy"><strong>Think</strong><small>A curious pause</small></span><span class="motion-indicator" aria-hidden="true">↗</span></button>
+          <button type="button" class="motion-button" data-clip="Hop" aria-pressed="false"><span class="motion-glyph" aria-hidden="true">↟</span><span class="button-copy"><strong>Hop</strong><small>One happy step</small></span><span class="motion-indicator" aria-hidden="true">↗</span></button>
+          <button type="button" class="motion-button" data-clip="Fly" aria-pressed="false"><span class="motion-glyph" aria-hidden="true">〰</span><span class="button-copy"><strong>Fly</strong><small>On to what’s next</small></span><span class="motion-indicator" aria-hidden="true">↗</span></button>
+        </div>
+        <p class="viewer-status" id="viewer-status" role="status" aria-live="polite">Loading the 3D model. A still preview is available while it loads.</p>
+      </section>
+      <section class="usage-section" aria-labelledby="usage-title" data-style="Stylized 3D adaptation of the supplied mascot"><div><p class="eyebrow">MADE FOR YOUR PRODUCT</p><h2 id="usage-title">Friendly by design.<br>Thoughtful in motion.</h2></div><div class="usage-cards"><article><span>01</span><h3>Welcome with warmth</h3><p>Use Hello at a first visit. Keep the character beside the message so the next step stays clear.</p></article><article><span>02</span><h3>Celebrate the small wins</h3><p>Play Celebrate or Hop once after a completed task. Let the moment end without interrupting the journey.</p></article><article><span>03</span><h3>Make space for everyone</h3><p>Respect reduced motion. Offer a still pose and a visible play control, with touch-friendly buttons.</p></article></div></section>
+    </main>
+    <footer><span>Explorer bird <span aria-hidden="true">·</span> Stylized 3D adaptation</span><span>Golden energy. Gentle interactions.</span></footer>
+  </div>
+  <noscript><p class="noscript-message">This page needs JavaScript for interactive 3D. The static mascot preview is still available above.</p></noscript>
+</body>
+</html>

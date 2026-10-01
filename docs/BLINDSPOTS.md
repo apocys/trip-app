@@ -120,3 +120,16 @@ Go after SDK rights, supported-device/OS field tests, background/lock-screen/off
 Integration decisions should check current official guidance. The architecture's source matrix links the relevant primary documentation. For EV pricing/data rules, the [European Commission's AFIR overview](https://transport.ec.europa.eu/transport-themes/clean-transport/alternative-fuels-sustainable-mobility-europe/alternative-fuels-infrastructure_en) and [operating-infrastructure questions and answers](https://transport.ec.europa.eu/transport-themes/clean-transport/alternative-fuels-sustainable-mobility-europe/alternative-fuels-infrastructure/questions-and-answers-regulation-deployment-alternative-fuels-infrastructure-eu-20231804_en) are starting points. Rules do not guarantee a complete, accurate, usable feed for this app. Assess the actual jurisdiction, implementation date, access agreement, and operator data before claiming coverage. Checked 1 October 2026.
 
 Country-specific legal restrictions, mobile privacy, consumer booking/payment terms, community-reporting features, and accessibility need a product-specific review before their live release. The initial implementation does not make those operational claims.
+
+
+## 7. Findings from the precise-location and motion expansion
+
+- Address candidates contain provider metadata; route requests must project only validated labels and coordinates. Addresses are searched only after an explicit user action. Global coordinate entry must not be confused with international address coverage.
+- A snapped road endpoint may differ from the chosen entrance. Neither a map pin nor a nearby charger proves lawful access from the intended side of a motorway. Preview distances do not establish detours or arrival-time reachability.
+- Alternative ordering is unstable. Saved route identity is derived from geometry; a missing saved road must trigger a visible fallback warning, rather than silently reusing an option index.
+- Unknown tolls, tariffs and inventory cannot be filled with fixture prices. The daily pace division does not prove feasible stops, rest timing, charging range, check-in or overnight availability.
+- A newly downloaded national occupancy file can contain old observations. Exact EVSE identity, operation/occupancy enums and observation age govern each point; station availability stays unknown. On-screen point status also expires while the traveller leaves the page open.
+- Straight-line near-point discovery is a bounded subset. Do not market it as every charger, nearest by road, compatible with the vehicle, or a working route-energy plan.
+- Official photos and marks still require a production display-rights assessment. Image failures keep contacts usable; a property photograph is not an offer for a particular room. No logo implies a commercial partnership.
+- Shell updates must cache every imported module together. Maps, remote photographs, APIs and charging/fuel observations stay outside offline caches; saved previews remain historical evidence requiring a recheck.
+- The supplied animation scripts and supplier validation reports are reference material. Rendered motion needs its own cancellation, viewport, hidden-tab, reduced-motion and explicit-pause checks. The archived model is not a mobile GPU performance benchmark.

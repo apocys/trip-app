@@ -1,5 +1,12 @@
 import { messages } from './i18n.mjs';
 import { filterCuratedPlaces, getReservationContact } from './places.mjs';
+import {pointReportIsFresh,reportTimestampIsFresh} from './charging-status.mjs';
+import {locationMessages} from './location-i18n.mjs';
+import {createPrecisePlanner} from './locations.mjs';
+import {icon,hydrateIcons} from './icons.mjs';
+import {hydrateMilo,setMiloState,resetMilo,playMiloWelcome,setMiloPaused} from './motion.mjs';
+import {propertyPhoto,providerBrands,watchVisualFallbacks} from './provider-visuals.mjs';
+import {readRoadDrafts,saveRoadDraft,deleteRoadDraft,clearRoadDrafts} from './route-drafts.mjs';
 
 /** @typedef {ReturnType<typeof import('../shared/planner.mjs').planTrip>} PlanResponse */
 /** @typedef {typeof import('./data/places.json')} PlacesData */
@@ -26,9 +33,16 @@ let searchController = null;
 /** @type {any} */
 let installEvent = null;
 let toastTimer;
+let planningMode = 'precise';
+let precisePlanner;
+let visuals = null;
+let chargingController = null;
+let motionPaused = false;
+let chargingGeneration = 0;
+let chargingData = null;
 const storageKey = 'miloroute.saved-trips.v1';
 
-function t(key) { return messages[language][key] ?? key; }
+function t(key) { return locationMessages[language][key] ?? messages[language][key] ?? key; }
 function escapeHtml(value) { return String(value ?? '').replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character])); }
 function money(cents) { return new Intl.NumberFormat(language === 'fr' ? 'fr-FR' : 'en-IE', {style:'currency',currency:'EUR',maximumFractionDigits:2}).format(cents / 100); }
 function duration(minutes) { const rounded = Math.round(minutes); return `${Math.floor(rounded / 60)}h${rounded % 60 ? ` ${String(rounded % 60).padStart(2,'0')}m` : ''}`; }
@@ -44,7 +58,7 @@ function value(name) { return control(name).value; }
 function checked(name) { return /** @type {HTMLInputElement} */ (control(name)).checked; }
 function chosenPlan() { return response?.plans.find(plan => plan.id === selectedPlanId) ?? response?.plans[0] ?? null; }
 function feedback(message) { element('feedback').textContent = message; element('feedback').hidden = !message; }
-function toast(message) { clearTimeout(toastTimer); element('toast').textContent = message; element('toast').hidden = false; toastTimer = setTimeout(() => { element('toast').hidden = true; }, 3800); }
+function toast(message,celebrate=false) { clearTimeout(toastTimer); element('toast-text').textContent = message; element('toast').hidden = false; hydrateMilo(element('toast')); if(celebrate)setMiloState(/** @type {HTMLImageElement} */(element('toast-milo')),'celebrate'); toastTimer = setTimeout(() => { element('toast').hidden = true; }, 3800); }
 function formRequest() {
   const kind = value('vehicle');
   return {
@@ -66,6 +80,7 @@ async function search(request = formRequest(), options = {showLoading:true,prefe
     element('search-title').textContent = `${t('loadingTo')} ${request.destination}.`;
     element('search-description').textContent = `${t('loadingFor')} ${request.party.adults + request.party.children} ${t('travellers')}. ${request.vehicle.kind === 'ev' ? t('loadingEv') : request.preferences.foodPreferences.length ? t('loadingDiet') : ''}`;
     if (!searchDialog.open) searchDialog.showModal();
+    setMiloState(/** @type {HTMLImageElement} */(searchDialog.querySelector('img')),'think');
   }
   form.querySelector('button[type="submit"]')?.setAttribute('disabled','');
   try {
@@ -86,8 +101,9 @@ async function search(request = formRequest(), options = {showLoading:true,prefe
     if (searchController === controller) {
       searchController = null;
       renderResults();
-      searchDialog.close();
-      form.querySelector('button[type="submit"]')?.removeAttribute('disabled');
+      if(planningMode==='sample')searchDialog.close();
+      resetMilo(/** @type {HTMLImageElement} */(searchDialog.querySelector('img')));
+      if(planningMode==='sample')form.querySelector('button[type="submit"]')?.removeAttribute('disabled');
     }
   }
 }
@@ -105,6 +121,7 @@ function renderResults() {
   renderFixedStays();
   renderPlaces();
   renderServices();
+  hydrateMilo();
 }
 
 function renderPlan() {
@@ -112,7 +129,7 @@ function renderPlan() {
   const plan = chosenPlan();
   if (!plan) { element('plan-detail').innerHTML = ''; return; }
   const advice = language === 'fr' ? `${plan.overnightCount} ${t('nights')} · vos journées restent sous ${response.request.preferences.maxDailyDrivingHours} h de conduite. Détours et pauses sont inclus dans l’exemple.` : plan.explanation;
-  element('plan-detail').innerHTML = `<div class="trip-summary"><img src="/assets/milo.png" alt=""><div><strong>${escapeHtml(t('recommendation'))}</strong><p>${escapeHtml(advice)}</p></div></div><details class="cost-details"><summary><span>${escapeHtml(t('costBreakdown'))}</span><span>＋</span></summary><div class="cost-grid">${plan.costBreakdown.map(cost => `<div class="cost-item"><span>${escapeHtml(t(cost.key))}</span><strong class="${cost.amountCents === null ? 'unknown-cost' : ''}">${cost.amountCents === null ? escapeHtml(t('unknown')) : escapeHtml(money(cost.amountCents))}</strong></div>`).join('')}</div><p class="section-description cost-basis">${escapeHtml(t('costBasis'))}</p></details><div class="timeline-heading"><h3>${escapeHtml(t('yourDays'))}</h3><span class="small-tag">${plan.days.length} ${escapeHtml(t('drivingDays'))}</span></div>${response.request.preferences.foodPreferences.length ? `<p class="inline-notice">${escapeHtml(t('mealPlanNote'))}</p>` : ''}${plan.days.map(day => {
+  element('plan-detail').innerHTML = `<div class="trip-summary"><img data-milo src="/assets/mascot/idle.png" alt="" width="64" height="64"><div><strong>${escapeHtml(t('recommendation'))}</strong><p>${escapeHtml(advice)}</p></div></div><details class="cost-details"><summary><span>${escapeHtml(t('costBreakdown'))}</span><span>＋</span></summary><div class="cost-grid">${plan.costBreakdown.map(cost => `<div class="cost-item"><span>${escapeHtml(t(cost.key))}</span><strong class="${cost.amountCents === null ? 'unknown-cost' : ''}">${cost.amountCents === null ? escapeHtml(t('unknown')) : escapeHtml(money(cost.amountCents))}</strong></div>`).join('')}</div><p class="section-description cost-basis">${escapeHtml(t('costBasis'))}</p></details><div class="timeline-heading"><h3>${escapeHtml(t('yourDays'))}</h3><span class="small-tag">${plan.days.length} ${escapeHtml(t('drivingDays'))}</span></div>${response.request.preferences.foodPreferences.length ? `<p class="inline-notice">${escapeHtml(t('mealPlanNote'))}</p>` : ''}${plan.days.map(day => {
     const stay = day.overnight;
     const alternatives = response.stayOptions.filter(option => option.eligible && stay && option.region === stay.region && option.id !== stay.id);
     const breaks = day.stops.map(stop => `<span class="road-pause" style="left:${Math.max(5,Math.min(95,Math.round((stop.drivingMinute-day.routeStartMinute)/(day.routeEndMinute-day.routeStartMinute)*100)))}%"></span>`).join('');
@@ -128,32 +145,33 @@ function renderFixedStays() {
 }
 
 function renderPlaces() {
-  if (!places || !response) return;
+  if (!places) return;
+  const request = planningMode === 'sample' && response ? response.request : {...formRequest(),routeId:undefined,directoryMode:true};
   // The form's dietary preference concerns motorway breaks, not hotel breakfast.
-  const filtered = filterCuratedPlaces(places, {...response.request,preferences:{...response.request.preferences,foodPreferences:[]}});
+  const filtered = filterCuratedPlaces(places, {...request,preferences:{...request.preferences,foodPreferences:[]}});
   const contacts = filtered.stays;
   element('contact-options').innerHTML = contacts.length ? contacts.map(place => {
     const contact = getReservationContact(place);
     const url = safeLink(place.website);
     const source = safeLink(place.sources[0]);
     const charging = place.evCharging?.status && place.evCharging.status !== 'unknown';
-    return `<article class="contact-card"><h4>${escapeHtml(place.name)}</h4><p class="place-town">${escapeHtml(place.locality)}</p><div class="place-tags"><span>${escapeHtml(t('availabilityUnknown'))}</span>${charging ? `<span>${escapeHtml(t('listedCharging'))}</span>` : ''}</div><p class="contact-info">${escapeHtml(t(`place-${place.id}`))}</p><p class="contact-info">${escapeHtml(t('callChecklist'))}</p><a class="source-link" href="${escapeHtml(source ?? url ?? '#')}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('source'))} · ${escapeHtml(t('checked'))} ${escapeHtml(dateLabel(place.checkedDate))} ↗</a><div class="contact-actions">${contact ? `<a class="primary-button" href="${escapeHtml(contact.href)}">${escapeHtml(t('callProperty'))} ↗</a>` : `<p class="field-note">${escapeHtml(t('noPhone'))}</p>`}${url ? `<a class="secondary-button" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('officialWebsite'))}</a>` : ''}</div></article>`;
+    return `<article class="contact-card">${propertyPhoto(visuals,place.id,language,t)}<h4>${escapeHtml(place.name)}</h4><p class="place-town">${escapeHtml(place.locality)}</p>${providerBrands(visuals,place.id)}<div class="place-tags"><span>${escapeHtml(t('availabilityUnknown'))}</span>${charging ? `<span>${escapeHtml(t('listedCharging'))}</span>` : ''}</div><p class="contact-info">${escapeHtml(t(`place-${place.id}`))}</p><p class="contact-info">${escapeHtml(t('callChecklist'))}</p><a class="source-link" href="${escapeHtml(source ?? url ?? '#')}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('source'))} · ${escapeHtml(t('checked'))} ${escapeHtml(dateLabel(place.checkedDate))} ↗</a><div class="contact-actions">${contact ? `<a class="primary-button" href="${escapeHtml(contact.href)}">${icon('phone')}${escapeHtml(t('callProperty'))}</a>` : `<p class="field-note">${escapeHtml(t('noPhone'))}</p>`}${url ? `<a class="secondary-button" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${icon('external')}${escapeHtml(t('officialWebsite'))}</a>` : ''}</div></article>`;
   }).join('') : `<div class="view-empty">${escapeHtml(t('noContactMatch'))}</div>`;
 }
 
 function renderServices() {
-  if (!response) return;
-  const curated = places ? filterCuratedPlaces(places, {...response.request,preferences:{...response.request.preferences,requiredAmenities:response.request.preferences.serviceAreaAmenities,requireEvCharging:false}}) : null;
-  const realAreas = curated ? [...curated.areas,...curated.excludedAreas.filter(area => area.routeIds.includes(response.request.routeId))] : [];
+  const request = planningMode === 'sample' && response ? response.request : {...formRequest(),routeId:undefined,directoryMode:true};
+  const curated = places ? filterCuratedPlaces(places, {...request,preferences:{...request.preferences,requiredAmenities:request.preferences.serviceAreaAmenities??[],requireEvCharging:false}}) : null;
+  const realAreas = curated ? [...curated.areas,...curated.excludedAreas.filter(area => planningMode === 'precise' || area.routeIds.includes(request.routeId))] : [];
   const cards = realAreas.map(area => {
     const contact = getReservationContact(area);
     const source = safeLink(area.sources[0]);
     const website = safeLink(area.sources.find(url => url.includes('vinci-autoroutes.com') || url.includes('autogrill.fr') || url.includes('aires-autoroute-areas.com')) ?? area.sources[0]);
     const reasons = area.matchReasons ?? [];
-    return `<article class="service-card"><div class="service-top"><div><h3>${escapeHtml(area.name)}</h3><p class="place-town">${escapeHtml(area.motorway)} · ${escapeHtml(t('direction'))}: ${escapeHtml(area.direction)}</p></div><span class="service-rating">${escapeHtml(t('notRated'))}</span></div><div class="service-columns"><div><h4>${escapeHtml(t('food'))}</h4><p>${escapeHtml(area.foodOutlets.join(' · '))}</p>${response.request.preferences.foodPreferences.length ? `<p class="service-note">${escapeHtml(t('noFoodMatch'))}</p>` : ''}</div><div><h4>${escapeHtml(t('fuelCharging'))}</h4><p>${escapeHtml(area.fuel.brand ?? t('notVerified'))} · ${escapeHtml(t('listedCharging'))}${area.evCharging.operator ? ` (${escapeHtml(area.evCharging.operator)})` : ''}</p><p class="field-note">${escapeHtml(t('unknown'))}: ${escapeHtml(t('fuelGrade'))}, ${escapeHtml(t('chargingFees'))}</p></div></div><p class="service-note">${escapeHtml(t('accessUnverified'))}</p>${reasons.length ? `<p class="field-note">${escapeHtml(reasons.join(' · '))}</p>` : ''}<div class="contact-actions">${contact ? `<a class="secondary-button" href="${escapeHtml(contact.href)}">${escapeHtml(t('callServices'))} ↗</a>` : `<span class="field-note">${escapeHtml(t('noPhone'))}</span>`}${website ? `<a class="secondary-button" href="${escapeHtml(website)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('officialWebsite'))}</a>` : ''}</div>${contact ? `<p class="field-note">${escapeHtml(t('callNotChargingSupport'))}</p>` : ''}${source ? `<a class="source-link" href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('source'))} · ${escapeHtml(t('checked'))} ${escapeHtml(dateLabel(area.checkedDate))} ↗</a>` : ''}</article>`;
+    return `<article class="service-card"><div class="service-top"><div><h3>${escapeHtml(area.name)}</h3><p class="place-town">${escapeHtml(area.motorway)} · ${escapeHtml(t('direction'))}: ${escapeHtml(area.direction)}</p></div><span class="service-rating">${escapeHtml(t('notRated'))}</span></div>${providerBrands(visuals,area.id)}<div class="service-columns"><div><h4>${icon('food')}${escapeHtml(t('food'))}</h4><p>${escapeHtml(area.foodOutlets.join(' · '))}</p>${request.preferences.foodPreferences.length ? `<p class="service-note">${escapeHtml(t('noFoodMatch'))}</p>` : ''}</div><div><h4>${icon('bolt')}${escapeHtml(t('fuelCharging'))}</h4><p>${escapeHtml(area.fuel.brand ?? t('notVerified'))} · ${escapeHtml(t('listedCharging'))}${area.evCharging.operator ? ` (${escapeHtml(area.evCharging.operator)})` : ''}</p><p class="field-note">${escapeHtml(t('unknown'))}: ${escapeHtml(t('fuelGrade'))}, ${escapeHtml(t('chargingFees'))}</p></div></div><p class="service-note">${escapeHtml(t('accessUnverified'))}</p>${reasons.length ? `<p class="field-note">${escapeHtml(reasons.join(' · '))}</p>` : ''}<div class="contact-actions">${contact ? `<a class="secondary-button" href="${escapeHtml(contact.href)}">${escapeHtml(t('callServices'))} ↗</a>` : `<span class="field-note">${escapeHtml(t('noPhone'))}</span>`}${website ? `<a class="secondary-button" href="${escapeHtml(website)}" target="_blank" rel="noopener noreferrer">${icon('external')}${escapeHtml(t('officialWebsite'))}</a>` : ''}</div>${contact ? `<p class="field-note">${escapeHtml(t('callNotChargingSupport'))}</p>` : ''}${source ? `<a class="source-link" href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('source'))} · ${escapeHtml(t('checked'))} ${escapeHtml(dateLabel(area.checkedDate))} ↗</a>` : ''}</article>`;
   }).join('');
-  const sampleCards = response.serviceAreas.slice(0,3).map(area => `<article class="service-card"><div class="service-top"><div><h3>${escapeHtml(area.name)}</h3><p class="place-town">${escapeHtml(t('sample'))} · ${escapeHtml(area.directionDescription)}</p></div><span class="service-rating">${area.quality.toFixed(1)}/5 ${escapeHtml(t('sampleRating'))}</span></div><div class="service-columns"><div><h4>${escapeHtml(t('food'))}</h4><p>${escapeHtml(area.foodPreferences.map(key => t(key)).join(' · '))}</p></div><div><h4>${escapeHtml(t('fuelCharging'))}</h4><p>${escapeHtml(area.fuelTypes.map(key => t(key)).join(' · '))} · CCS2</p><p class="field-note">${escapeHtml(t('unknown'))}: ${escapeHtml(t('chargingFees'))}</p></div></div></article>`).join('');
-  element('service-options').innerHTML = `${cards || ''}<h3>${escapeHtml(t('sampleServices'))}</h3>${sampleCards || `<div class="view-empty">${escapeHtml(t('noServicesMatch'))}</div>`}`;
+  const sampleCards = (planningMode === 'sample' ? response?.serviceAreas??[] : []).slice(0,3).map(area => `<article class="service-card"><div class="service-top"><div><h3>${escapeHtml(area.name)}</h3><p class="place-town">${escapeHtml(t('sample'))} · ${escapeHtml(area.directionDescription)}</p></div><span class="service-rating">${area.quality.toFixed(1)}/5 ${escapeHtml(t('sampleRating'))}</span></div>${providerBrands(visuals,area.id)}<div class="service-columns"><div><h4>${icon('food')}${escapeHtml(t('food'))}</h4><p>${escapeHtml(area.foodPreferences.map(key => t(key)).join(' · '))}</p></div><div><h4>${icon('bolt')}${escapeHtml(t('fuelCharging'))}</h4><p>${escapeHtml(area.fuelTypes.map(key => t(key)).join(' · '))} · CCS2</p><p class="field-note">${escapeHtml(t('unknown'))}: ${escapeHtml(t('chargingFees'))}</p></div></div></article>`).join('');
+  element('service-options').innerHTML = `${cards || ''}${planningMode === 'sample' ? `<h3>${escapeHtml(t('sampleServices'))}</h3>${sampleCards || `<div class="view-empty">${escapeHtml(t('noServicesMatch'))}</div>`}` : ''}<p class="field-note directory-brand-note">${escapeHtml(t('brandNote'))}</p>`;
 }
 
 async function loadPlaces() {
@@ -193,6 +211,7 @@ function savedTrips() {
   } catch { return []; }
 }
 async function openSavedTrip(trip) {
+  setPlanningMode('sample',false);
   fillForm(trip.request);
   const status = navigator.onLine ? await search(trip.request,{showLoading:true,preferredPlanId:trip.selectedPlanId}) : 'failed';
   if (status === 'failed' && trip.response?.dataMode === 'demo' && Array.isArray(trip.response.plans)) {
@@ -202,13 +221,16 @@ async function openSavedTrip(trip) {
 function storeTrips(trips) { try { localStorage.setItem(storageKey,JSON.stringify(trips)); return true; } catch { toast(t('storageUnavailable')); return false; } }
 function renderSaved() {
   const trips = savedTrips();
-  element('saved-options').innerHTML = trips.length ? trips.map(trip => `<article class="saved-card"><div><h3>${escapeHtml(trip.name)}</h3><p>${escapeHtml(trip.request.origin ?? 'Paris')} → ${escapeHtml(trip.request.destination ?? '')} · ${escapeHtml(trip.request.departureDate ?? '')}</p><span class="draft-label">${escapeHtml(t('savedDraft'))}</span></div><div class="saved-actions"><button class="secondary-button" type="button" data-open-trip="${escapeHtml(trip.id)}">${escapeHtml(t('openTrip'))}</button><button class="text-button" type="button" data-delete-trip="${escapeHtml(trip.id)}">${escapeHtml(t('deleteTrip'))}</button></div></article>`).join('') : `<div class="empty-state"><span class="empty-symbol">↝</span><p>${escapeHtml(t('noSaved'))}</p></div>`;
+  const roadDrafts = readRoadDrafts();
+  element('road-saved-options').innerHTML = roadDrafts.map(draft=>`<article class="saved-card"><div><h3>${escapeHtml(draft.name)}</h3><p>${escapeHtml(draft.snapshot.origin.label)} → ${escapeHtml(draft.snapshot.destination.label)}</p><span class="draft-label">${escapeHtml(t('routeSaved'))}</span></div><div class="saved-actions"><button class="secondary-button" type="button" data-open-road="${escapeHtml(draft.id)}">${icon('route')}${escapeHtml(t('openTrip'))}</button><button class="text-button" type="button" data-delete-road="${escapeHtml(draft.id)}">${escapeHtml(t('deleteTrip'))}</button></div></article>`).join('');
+  element('saved-options').innerHTML = trips.length ? trips.map(trip => `<article class="saved-card"><div><h3>${escapeHtml(trip.name)}</h3><p>${escapeHtml(trip.request.origin ?? 'Paris')} → ${escapeHtml(trip.request.destination ?? '')} · ${escapeHtml(trip.request.departureDate ?? '')}</p><span class="draft-label">${escapeHtml(t('savedDraft'))}</span></div><div class="saved-actions"><button class="secondary-button" type="button" data-open-trip="${escapeHtml(trip.id)}">${escapeHtml(t('openTrip'))}</button><button class="text-button" type="button" data-delete-trip="${escapeHtml(trip.id)}">${escapeHtml(t('deleteTrip'))}</button></div></article>`).join('') : roadDrafts.length ? '' : `<div class="empty-state"><span class="empty-symbol">↝</span><p>${escapeHtml(t('noSaved'))}</p></div>`;
 }
 function showView(view) {
   currentView = view;
   document.querySelectorAll('[data-view]').forEach(button => { button.classList.toggle('active', /** @type {HTMLElement} */ (button).dataset.view === view); button.setAttribute('aria-current',/** @type {HTMLElement} */ (button).dataset.view === view ? 'page' : 'false'); });
   ['planner','breaks','saved'].forEach(name => { element(`${name}-view`).hidden = view !== name; });
   if (view === 'saved') renderSaved();
+  if(view==='planner'&&planningMode==='precise')requestAnimationFrame(()=>precisePlanner?.fit());
 }
 function translate() {
   document.documentElement.lang = language;
@@ -216,6 +238,7 @@ function translate() {
   element('language-switch').textContent = language === 'en' ? 'FR' : 'EN';
   element('language-switch').setAttribute('aria-label',language === 'en' ? 'Passer en français' : 'Switch to English');
   updateRange(); renderResults(); renderSaved();
+  updateModeLabels();precisePlanner?.refresh();renderPlaces();renderServices();renderCharging();hydrateIcons();hydrateMilo();
 }
 function updateRange() { element('daily-hours-value').textContent = `${value('dailyHours')} h`; }
 function defaultDate() { const date = new Date(); date.setDate(date.getDate() + 7); const parts = new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date); return `${parts.find(part => part.type === 'year').value}-${parts.find(part => part.type === 'month').value}-${parts.find(part => part.type === 'day').value}`; }
@@ -235,22 +258,114 @@ function fillForm(request) {
   updateRange();
 }
 
+
+function updateModeLabels() {
+  element('search-scope').dataset.i18n=planningMode==='precise'?'routeSearchScope':'sampleSearch';element('search-scope').textContent=t(element('search-scope').dataset.i18n);
+  element('submit-label').textContent=t(planningMode==='precise'?'compareRoutes':'findRhythm');
+  element('contact-note').textContent=t(planningMode==='precise'?'directoryNote':'contactNote');
+  element('motion-toggle').setAttribute('aria-label',t(motionPaused?'motionResume':'motionPause'));
+  for (const key of ['origin','destination']) {
+    element(`location-${key}`).setAttribute('placeholder',t('addressPlaceholder'));
+    document.querySelector(`[data-lookup-point="${key}"]`).setAttribute('aria-label',`${t('lookupAddress')} · ${t(key==='origin'?'preciseOrigin':'preciseDestination')}`);
+  }
+}
+function setPlanningMode(mode,autoSearch=true) {
+  if(!['precise','sample'].includes(mode))return;
+  searchController?.abort();precisePlanner?.cancel();searchDialog.close();
+  planningMode=mode;feedback('');
+  element('precise-fields').hidden=mode!=='precise';element('precise-results').hidden=mode!=='precise';
+  element('sample-fields').hidden=mode!=='sample';element('sample-results').hidden=mode!=='sample';
+  element('precise-preferences-note').hidden=mode!=='precise';
+  document.querySelectorAll('[data-planning-mode]').forEach(button=>button.setAttribute('aria-pressed',String(/** @type {HTMLElement} */(button).dataset.planningMode===mode)));
+  updateModeLabels();renderPlaces();renderServices();
+  if(mode==='sample' && !response && autoSearch)void search();
+  if(mode==='precise')requestAnimationFrame(()=>precisePlanner?.fit());
+}
+function clearCharging() {
+  chargingGeneration++;chargingController?.abort();chargingController=null;chargingData=null;
+  element('charging-options').replaceChildren();/** @type {HTMLButtonElement} */(element('find-charging')).disabled=false;
+}
+function connectorConditions(point) {
+  const fresh=reportTimestampIsFresh(point);
+  return (point.connectors??[]).map(connector=>{
+    const state=fresh&&['functional','unavailable'].includes(point.connectorStates?.[connector])?point.connectorStates[connector]:'unknown';
+    const name=({ccs:'CCS',type2:'Type 2',chademo:'CHAdeMO',domestic:t('domestic'),other:t('otherConnector')}[connector]??connector);
+    return `${name}: ${t('connector-'+state)}`;
+  }).join(' · ');
+}
+function renderCharging() {
+  if(!chargingData)return;
+  const data=chargingData,container=element('charging-options');
+  if(!['ready','stale-cache','no-data'].includes(data.status)){container.textContent=t(data.status==='busy'?'locationBusy':data.status==='no-coverage'?'chargingCoverage':'chargingUnavailable');return;}
+  container.innerHTML=`${data.status==='stale-cache'?`<p class="inline-notice">${escapeHtml(t('chargingStale'))}</p>`:''}<div class="charging-grid">${(data.stations??[]).map(station=>`<article class="charging-card"><h4>${icon('bolt')}${escapeHtml(station.name)}</h4><p>${escapeHtml(station.operator??t('unknown'))}</p><p>${escapeHtml(station.address)} · ${escapeHtml(station.city)} · ${escapeHtml(station.distanceKm)} km</p><p>${escapeHtml(station.reportedOpeningHours??t('unknown'))} · ${escapeHtml(station.reportedAccessConditions??t('unknown'))}</p><p>${escapeHtml(t('chargingUnknown'))}</p><div class="charger-points">${(station.points??[]).map(point=>{const fresh=pointReportIsFresh(point);return `<div class="charger-point" data-charging-point="${escapeHtml(point.id)}"><strong>${escapeHtml(point.connectors.map(connector=>({ccs:'CCS',type2:'Type 2',chademo:'CHAdeMO',domestic:t('domestic'),other:t('otherConnector')}[connector]??connector)).join(' · '))} · ${point.powerKw===null?escapeHtml(t('unknown')):escapeHtml(point.powerKw)+' kW'}</strong><span class="availability ${fresh?escapeHtml(point.availability):''}">${escapeHtml(t(fresh?'charging-'+point.availability:'chargingAvailabilityUnknown'))}</span><p class="connector-condition">${escapeHtml(connectorConditions(point))}</p><p>${escapeHtml(t('chargingReported'))}: ${point.reportedUpdatedAt?escapeHtml(timestampLabel(point.reportedUpdatedAt)):escapeHtml(t('chargingUnknownTime'))}</p>${point.availabilityObservedAt?`<p class="charging-observation">${escapeHtml(t('chargingObservation'))}: ${escapeHtml(timestampLabel(point.availabilityObservedAt))} · ${escapeHtml(t('chargingFreshness-'+(point.availabilityFreshness==='fresh'&&!fresh?'stale':point.availabilityFreshness)))}</p>`:''}<p>${escapeHtml(t('chargingPointId'))}: ${escapeHtml(point.id)}</p></div>`;}).join('')}</div><a class="source-link" href="${escapeHtml(safeLink(station.sourceUrl)??'https://odre.opendatasoft.com/explore/dataset/bornes-irve/')}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('source'))} ↗</a></article>`).join('')}</div>${!data.stations?.length?`<p class="field-note">${escapeHtml(t('chargingEmpty'))}</p>`:''}${data.truncated?`<p class="field-note">${escapeHtml(t('chargingTruncated'))}</p>`:''}<p class="field-note">${escapeHtml(t('fetched'))}: ${escapeHtml(timestampLabel(data.fetchedAt))}</p>${data.dynamicFetchedAt?`<p class="field-note">${escapeHtml(t('chargingFeedRetrieved'))}: ${escapeHtml(timestampLabel(data.dynamicFetchedAt))}</p>`:''}<a class="source-link" href="https://transport.data.gouv.fr/datasets/beta-bases-nationales-des-points-de-recharge-pour-vehicules-electriques-en-france-irve" target="_blank" rel="noopener noreferrer">PAN / IRVE ↗</a>`;
+}
+function ageChargingReports() {
+  if(!chargingData)return;
+  const points=new Map((chargingData.stations??[]).flatMap(station=>(station.points??[]).map(point=>[point.id,point])));
+  element('charging-options').querySelectorAll('[data-charging-point]').forEach(node=>{
+    const point=points.get(/** @type {HTMLElement} */(node).dataset.chargingPoint);if(!point)return;
+    const fresh=pointReportIsFresh(point),status=node.querySelector('.availability'),observation=node.querySelector('.charging-observation');
+    if(status){status.textContent=t(fresh?'charging-'+point.availability:'chargingAvailabilityUnknown');status.className=`availability ${fresh?point.availability:''}`;}
+    const connectors=node.querySelector('.connector-condition');if(connectors)connectors.textContent=connectorConditions(point);
+    if(observation)observation.textContent=`${t('chargingObservation')}: ${timestampLabel(point.availabilityObservedAt)} · ${t('chargingFreshness-'+(point.availabilityFreshness==='fresh'&&!fresh?'stale':point.availabilityFreshness))}`;
+  });
+}
+async function loadCharging() {
+  const point=precisePlanner.getPoint(/** @type {HTMLSelectElement} */(element('charging-location')).value);
+  if(!point){element('charging-options').textContent=t('chargingSelectPoint');return;}
+  clearCharging();const generation=chargingGeneration;const controller=new AbortController();chargingController=controller;
+  element('charging-options').textContent=t('chargingLoading');/** @type {HTMLButtonElement} */(element('find-charging')).disabled=true;
+  try {
+    const result=await fetch(`/api/charging?lon=${point.coordinates[0].toFixed(8)}&lat=${point.coordinates[1].toFixed(8)}&radiusKm=10`,{signal:controller.signal});
+    const data=await result.json();if(generation!==chargingGeneration)return;
+    if(!result.ok)throw new Error('charging');chargingData=data;renderCharging();
+  } catch {if(!controller.signal.aborted)element('charging-options').textContent=t('chargingUnavailable');}
+  finally {if(chargingController===controller){chargingController=null;/** @type {HTMLButtonElement} */(element('find-charging')).disabled=false;}}
+}
+function initializePreciseExperience() {
+  watchVisualFallbacks();
+  precisePlanner=createPrecisePlanner({t,getLanguage:()=>language,getPreferences:()=>formRequest().preferences,onFeedback:feedback,
+    onBusy:(busy,destination)=>{
+      if(planningMode!=='precise')return;
+      /** @type {HTMLButtonElement} */(form.querySelector('button[type="submit"]')).disabled=busy;
+      if(busy){element('search-title').textContent=`${t('routeSearching')} · ${destination}`;element('search-description').textContent=t('routeSearchNote');if(!searchDialog.open)searchDialog.showModal();setMiloState(/** @type {HTMLImageElement} */(searchDialog.querySelector('img')),'think');}
+      else{searchDialog.close();resetMilo(/** @type {HTMLImageElement} */(searchDialog.querySelector('img')));}
+    },onChange:snapshot=>{/** @type {HTMLButtonElement} */(element('save-road')).disabled=!snapshot;hydrateMilo(element('road-details'));if(!snapshot)clearCharging();},
+    onReady:kind=>{if(kind==='route')toast(t('routeReady'));else setMiloState(/** @type {HTMLImageElement} */(element('road-details').querySelector('img')),'hop');}
+  });
+  document.querySelectorAll('[data-planning-mode]').forEach(button=>button.addEventListener('click',()=>setPlanningMode(/** @type {HTMLElement} */(button).dataset.planningMode)));
+  element('save-road').addEventListener('click',()=>{const snapshot=precisePlanner.snapshot();if(!snapshot)return;/** @type {HTMLInputElement} */(element('trip-name')).value=`${snapshot.origin.label} → ${snapshot.destination.label}`.slice(0,70);saveDialog.showModal();});
+  element('road-saved-options').addEventListener('click',async event=>{
+    const button=event.target instanceof Element?event.target.closest('button'):null;if(!(button instanceof HTMLButtonElement))return;
+    if(button.dataset.deleteRoad&&confirm(t('confirmDelete'))){if(deleteRoadDraft(button.dataset.deleteRoad)){renderSaved();toast(t('deleted'));}else toast(t('storageUnavailable'));}
+    if(button.dataset.openRoad){try{const draft=readRoadDrafts().find(item=>item.id===button.dataset.openRoad);if(!draft)return;setPlanningMode('precise');fillForm(draft.preferences);precisePlanner.restore(draft.snapshot);showView('planner');const status=navigator.onLine?await precisePlanner.plan({preferredId:draft.snapshot.selectedRouteId}):'failed';if(status!=='success'&&planningMode==='precise'&&precisePlanner.snapshot())feedback(t('routeRecheckFailed'));}catch{feedback(t('savedRoadInvalid'));showView('planner');}}
+  });
+  element('find-charging').addEventListener('click',()=>{void loadCharging();});element('charging-location').addEventListener('change',clearCharging);
+  form.addEventListener('change',()=>{precisePlanner.render();renderPlaces();renderServices();});
+  element('motion-toggle').addEventListener('click',()=>{motionPaused=!motionPaused;document.documentElement.dataset.motionPaused=String(motionPaused);setMiloPaused(motionPaused);element('motion-toggle').setAttribute('aria-pressed',String(motionPaused));updateModeLabels();});
+  hydrateIcons();hydrateMilo();translate();playMiloWelcome();
+  setInterval(()=>{if(chargingData&&!document.hidden)ageChargingReports();},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ageChargingReports();});
+  fetch('/data/visuals.json').then(result=>{if(!result.ok)throw new Error('visuals');return result.json();}).then(data=>{visuals=data;renderPlaces();renderServices();}).catch(()=>{});
+}
+
 form.addEventListener('submit',event => {
   event.preventDefault();
   const request = formRequest();
+  if (planningMode === 'precise') { showView('planner');void precisePlanner.plan();return; }
   if (request.party.rooms > request.party.adults) { feedback(t('roomsTooMany')); control('rooms').focus(); return; }
   if (request.selectedStays.some(stay => stay.booked) && response && (request.departureDate !== response.request.departureDate || request.routeId !== response.request.routeId || JSON.stringify(request.party) !== JSON.stringify(response.request.party))) { feedback(t('bookingChanged')); return; }
   void search(request);
 });
 control('dailyHours').addEventListener('input',updateRange);
 element('reset-form').addEventListener('click',() => {
+  if(planningMode === 'precise'){precisePlanner.reset();feedback('');return;}
   if (response?.request.selectedStays.some(stay => stay.booked)) { feedback(t('bookingChanged')); return; }
   form.reset(); control('departureDate').value = defaultDate(); response = null; updateRange(); void search();
 });
 element('language-switch').addEventListener('click',() => { language = language === 'en' ? 'fr' : 'en'; translate(); });
 document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click',() => showView(/** @type {HTMLElement} */ (button).dataset.view)));
-element('cancel-search').addEventListener('click',() => { searchController?.abort(); searchDialog.close(); toast(t('cancelled')); });
-searchDialog.addEventListener('cancel',() => { searchController?.abort(); });
+element('cancel-search').addEventListener('click',() => { searchController?.abort();precisePlanner?.cancel(); searchDialog.close(); resetMilo(/** @type {HTMLImageElement} */(searchDialog.querySelector('img'))); toast(t('cancelled')); });
+searchDialog.addEventListener('cancel',() => { searchController?.abort();precisePlanner?.cancel();resetMilo(/** @type {HTMLImageElement} */(searchDialog.querySelector('img'))); });
 element('refresh-fuel').addEventListener('click',() => { void loadFuel(); });
 element('plan-options').addEventListener('click',event => {
   const button = event.target instanceof Element ? event.target.closest('button[data-plan]') : null;
@@ -292,11 +407,13 @@ element('fixed-stays').addEventListener('click',event => {
 element('save-trip').addEventListener('click',() => { /** @type {HTMLInputElement} */ (element('trip-name')).value = `${response?.route.origin ?? 'Paris'} → ${response?.route.destination ?? ''}`; saveDialog.showModal(); });
 element('cancel-save').addEventListener('click',() => saveDialog.close());
 element('save-form').addEventListener('submit',event => {
-  event.preventDefault(); if (!response || !chosenPlan()) return;
+  event.preventDefault();
   const name = /** @type {HTMLInputElement} */ (element('trip-name')).value.trim(); if (!name) return;
+  if(planningMode === 'precise'){const snapshot=precisePlanner.snapshot();if(snapshot && saveRoadDraft({name,snapshot,preferences:formRequest()})){saveDialog.close();toast(t('saved'),true);renderSaved();}else toast(t('storageUnavailable'));return;}
+  if (!response || !chosenPlan()) return;
   const trips = savedTrips();
   const record = {id:crypto.randomUUID(),name,request:response.request,response,selectedPlanId,savedAt:new Date().toISOString()};
-  if (storeTrips([record,...trips].slice(0,20))) { saveDialog.close(); toast(t('saved')); renderSaved(); }
+  if (storeTrips([record,...trips].slice(0,20))) { saveDialog.close(); toast(t('saved'),true); renderSaved(); }
 });
 element('saved-options').addEventListener('click',event => {
   const button = event.target instanceof Element ? event.target.closest('button') : null;
@@ -307,14 +424,14 @@ element('saved-options').addEventListener('click',event => {
     if (trip) void openSavedTrip(trip).catch(()=>feedback(t('planFailed')));
   }
 });
-element('clear-trips').addEventListener('click',() => { if (confirm(t('confirmClear')) && storeTrips([])) {renderSaved();toast(t('cleared'));} });
+element('clear-trips').addEventListener('click',() => { if (confirm(t('confirmClear')) && storeTrips([]) && clearRoadDrafts()) {renderSaved();toast(t('cleared'));} });
 window.addEventListener('offline',() => { feedback(t('offline')); });
 window.addEventListener('online',() => { feedback(''); });
 window.addEventListener('beforeinstallprompt',event => { event.preventDefault();installEvent = event;element('install-app').hidden = false; });
 element('install-app').addEventListener('click',async() => { if (installEvent) { await installEvent.prompt();installEvent = null;element('install-app').hidden = true; } else toast(t('installManual')); });
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+if ('serviceWorker' in navigator) { const hadController=Boolean(navigator.serviceWorker.controller);let refreshed=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController&&!refreshed){refreshed=true;location.reload();}});navigator.serviceWorker.register('/sw.js').catch(() => {}); }
 control('departureDate').value = defaultDate();
 /** @type {HTMLInputElement} */ (control('departureDate')).min = new Date().toLocaleDateString('en-CA');
 updateRange(); renderSaved();
 void loadPlaces();
-void search(formRequest(),{showLoading:false,preferredPlanId:''});
+initializePreciseExperience();

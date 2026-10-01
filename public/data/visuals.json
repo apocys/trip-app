@@ -1,0 +1,192 @@
+{
+  "checkedDate": "2026-10-01",
+  "photos": [
+    {
+      "placeId": "hotel-le-clos-beaune",
+      "url": "https://static.wixstatic.com/media/b87039_46c86013ee204b5fada2d1a2cdeaed60~mv2.jpg/v1/fill/w_416,h_251,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/H%C3%B4tel%20Le%20Clos-standard-55%20EXT%20(13).jpg",
+      "width": 416,
+      "height": 251,
+      "alt": {
+        "en": "Hôtel Le Clos garden, photograph from the property",
+        "fr": "Jardin de l’Hôtel Le Clos, photo de l’établissement"
+      },
+      "source": "https://www.hotelleclos.com/",
+      "credit": "Hôtel Le Clos",
+      "checkedDate": "2026-10-01",
+      "rightsStatus": "official-site-reference; production-permission-unconfirmed"
+    },
+    {
+      "placeId": "hotel-les-negociants-valence",
+      "url": "https://www.hotel-les-negociants.com/ressources/images/HDN-5_e091_lg.jpg",
+      "width": 720,
+      "height": 404,
+      "alt": {
+        "en": "Les Négociants hotel restaurant, property photograph",
+        "fr": "Hôtel restaurant Les Négociants, photo de l’établissement"
+      },
+      "source": "https://www.hotel-les-negociants.com/en-fr/",
+      "credit": "Les Négociants",
+      "checkedDate": "2026-10-01",
+      "rightsStatus": "official-site-reference; production-permission-unconfirmed"
+    },
+    {
+      "placeId": "hotel-eurociel-montpellier",
+      "url": "https://www.hotel-montpellier-eurociel.fr/imgfr/hebergement/chambre-santorin-r.jpg",
+      "width": 800,
+      "height": 600,
+      "alt": {
+        "en": "Eurociel room illustration from the property, not a reserved room",
+        "fr": "Chambre Eurociel présentée par l’établissement, pas une chambre réservée"
+      },
+      "source": "https://www.hotel-montpellier-eurociel.fr/",
+      "credit": "Privilège Hôtel Eurociel",
+      "checkedDate": "2026-10-01",
+      "rightsStatus": "official-site-reference; production-permission-unconfirmed"
+    }
+  ],
+  "logos": [
+    {
+      "id": "eurociel",
+      "name": "Privilège Hôtel Eurociel",
+      "url": "https://www.hotel-montpellier-eurociel.fr/cssimg/eurociel/logo.png",
+      "width": 692,
+      "height": 80,
+      "alt": {
+        "en": "Privilège Hôtel Eurociel logo",
+        "fr": "Logo Privilège Hôtel Eurociel"
+      },
+      "source": "https://www.hotel-montpellier-eurociel.fr/",
+      "placeIds": [
+        "hotel-eurociel-montpellier"
+      ],
+      "kind": "hotel",
+      "checkedDate": "2026-10-01",
+      "rightsStatus": "official-brand-reference; production-permission-unconfirmed"
+    },
+    {
+      "id": "ionity",
+      "name": "IONITY",
+      "url": "https://cdn.prod.website-files.com/66e197644ead7b648dbae27d/66e26e745c1aa1d3d5fc7e7b_ionity_logo-gradient.svg",
+      "width": 196,
+      "height": 39,
+      "alt": {
+        "en": "IONITY logo",
+        "fr": "Logo IONITY"
+      },
+      "source": "https://www.ionity.eu/",
+      "placeIds": [
+        "aire-montelimar-ouest",
+        "aire-mornas-village"
+      ],
+      "kind": "charging",
+      "checkedDate": "2026-10-01",
+      "rightsStatus": "official-brand-reference; production-permission-unconfirmed"
+    },
+    {
+      "id": "totalenergies",
+      "name": "TotalEnergies",
+      "url": "https://totalenergies.com/themes/custom/totalenergies_com/dist/img/logo_totalenergies.png",
+      "width": 208,
+      "height": 152,
+      "alt": {
+        "en": "TotalEnergies logo",
+        "fr": "Logo TotalEnergies"
+      },
+      "source": "https://totalenergies.com/",
+      "placeIds": [],
+      "kind": "fuel",
+      "checkedDate": "2026-10-01",
+      "rightsStatus": "official-brand-reference; production-permission-unconfirmed",
+      "associationNote": "Directory source names the legacy Total brand at Beaune-Tailly. This corporate mark does not confirm current station signage; display only when the named vendor matches TotalEnergies, or label the legacy identity explicitly."
+    },
+    {
+      "id": "autogrill",
+      "name": "Autogrill",
+      "url": "https://www.autogrill.fr/aire-autoroute/logo_2.jpeg",
+      "width": 100,
+      "height": 100,
+      "alt": {
+        "en": "Autogrill logo",
+        "fr": "Logo Autogrill"
+      },
+      "source": "https://www.autogrill.fr/aire-autoroute/aire/autogrill-aire-de-montelimar-ouest-a7",
+      "placeIds": [
+        "aire-montelimar-ouest",
+        "aire-beaune-tailly"
+      ],
+      "kind": "service-operator",
+      "checkedDate": "2026-10-01",
+      "rightsStatus": "official-brand-reference; production-permission-unconfirmed"
+    },
+    {
+      "id": "starbucks",
+      "name": "Starbucks",
+      "url": "https://www.autogrill.fr/aire-autoroute/_next/image?url=https%3A%2F%2Fbackend-api.upmyshop.com%2Fuploads%2Fvenues%2Flogos%2F5f7c5a26d7d38e6c338b4578%2Flogo-1771944390262.png&w=384&q=75",
+      "width": 384,
+      "height": 349,
+      "alt": {
+        "en": "Starbucks logo",
+        "fr": "Logo Starbucks"
+      },
+      "source": "https://www.autogrill.fr/aire-autoroute/aire/autogrill-aire-de-montelimar-ouest-a7",
+      "placeIds": [
+        "aire-montelimar-ouest",
+        "aire-beaune-tailly"
+      ],
+      "kind": "food",
+      "checkedDate": "2026-10-01",
+      "rightsStatus": "official-brand-reference; production-permission-unconfirmed"
+    },
+    {
+      "id": "bistrot",
+      "name": "Bistrot",
+      "url": "https://www.autogrill.fr/aire-autoroute/_next/image?url=https%3A%2F%2Fbackend-api.upmyshop.com%2Fuploads%2Fvenues%2Flogos%2F5f7c5a06d7d38e6c338b456e%2Flogo-1770373841709.jpg&w=384&q=75",
+      "width": 384,
+      "height": 179,
+      "alt": {
+        "en": "Bistrot logo",
+        "fr": "Logo Bistrot"
+      },
+      "source": "https://www.autogrill.fr/aire-autoroute/aire/autogrill-aire-de-montelimar-ouest-a7",
+      "placeIds": [
+        "aire-montelimar-ouest",
+        "aire-beaune-tailly"
+      ],
+      "kind": "food",
+      "checkedDate": "2026-10-01",
+      "rightsStatus": "official-brand-reference; production-permission-unconfirmed"
+    },
+    {
+      "id": "shell",
+      "name": "Shell",
+      "url": "https://www.shell.com/etc.clientlibs/amidala/clientlibs/theme-base/resources/favicon/favicon.svg",
+      "width": 16,
+      "height": 16,
+      "alt": {
+        "en": "Shell logo",
+        "fr": "Logo Shell"
+      },
+      "source": "https://www.shell.com/",
+      "placeIds": [
+        "aire-montelimar-ouest"
+      ],
+      "kind": "fuel",
+      "checkedDate": "2026-10-01",
+      "rightsStatus": "official-brand-reference; production-permission-unconfirmed"
+    }
+  ],
+  "missing": [
+    {
+      "placeId": "hotel-la-residence-narbonne",
+      "reason": "Official site returned HTTP 403; no guessed image URL."
+    },
+    {
+      "providerId": "fastned",
+      "reason": "Official header mark is inline SVG; available footer image is animated GIF. Use readable text until a licensed static mark is supplied."
+    },
+    {
+      "providerId": "esso",
+      "reason": "Official website returned HTTP 403; use readable text."
+    }
+  ]
+}

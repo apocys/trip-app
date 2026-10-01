@@ -1,0 +1,58 @@
+{
+  "status": "passed",
+  "model": {
+    "bytes": 1508616,
+    "sha256": "13f8b69bcc6f3a50e42ec3d940fd9c0af64d6bcfcf29a13d385eba35285d0ca1",
+    "triangles": 64208,
+    "clips": {
+      "Idle": 3,
+      "Hello": 2.5,
+      "Celebrate": 2.5,
+      "Think": 3,
+      "Hop": 1.5,
+      "Fly": 3
+    }
+  },
+  "browser": "Chromium with software WebGL 2",
+  "responsiveWidths": [
+    320,
+    390,
+    600,
+    768,
+    1024,
+    1440
+  ],
+  "passedChecks": [
+    "Hello actual geometry animation",
+    "Idle actual geometry animation",
+    "Celebrate actual geometry animation",
+    "Think actual geometry animation",
+    "Hop actual geometry animation",
+    "Fly actual geometry animation",
+    "Pause and explicit play",
+    "Keyboard and pointer orbit, Home/button reset",
+    "Visibility event handling (simulated document visibility)",
+    "Responsive 1440px",
+    "Responsive 1024px",
+    "Responsive 768px",
+    "Responsive 600px",
+    "Responsive 390px",
+    "Responsive 320px",
+    "Reduced motion still pose and explicit opt-in",
+    "No-WebGL static fallback with selectable still poses",
+    "Model load error accessible fallback",
+    "No page errors or external requests",
+    "One-shot exact final pose, Replay, manual paused scrub, repeat opt-in and opt-out",
+    "Idle and Think repeat by default"
+  ],
+  "visualChecks": {
+    "closedLids": "Passed Idle, Hello, Celebrate, Think, and Fly closed peaks at default and 45-degree view; no pupil crescents or white gaps at full closure.",
+    "framing": "Fixed camera fits the sampled envelope of all six animations.",
+    "screenshots": "Desktop 1440px and mobile 390px; Hello manually paused at 0.95 seconds."
+  },
+  "errors": [],
+  "limitations": [
+    "Physical mobile GPU performance and other browsers are not benchmarked.",
+    "Document visibility changes were simulated for the automated pause/resume check."
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "glb_bytes": 1508616,
+  "meshes": 41,
+  "nodes": 58,
+  "primitives": 41,
+  "animations": [
+    {
+      "name": "Idle",
+      "duration": 3.0,
+      "channels": 51,
+      "endpoint_error": 5.51091050576101e-18,
+      "loop": true
+    },
+    {
+      "name": "Hello",
+      "duration": 2.5,
+      "channels": 51,
+      "endpoint_error": 4.76837158203125e-07,
+      "loop": false
+    },
+    {
+      "name": "Celebrate",
+      "duration": 2.5,
+      "channels": 51,
+      "endpoint_error": 4.76837158203125e-07,
+      "loop": false
+    },
+    {
+      "name": "Think",
+      "duration": 3.0,
+      "channels": 51,
+      "endpoint_error": 8.271806125530277e-25,
+      "loop": true
+    },
+    {
+      "name": "Hop",
+      "duration": 1.5,
+      "channels": 51,
+      "endpoint_error": 1.7881393432617188e-07,
+      "loop": false
+    },
+    {
+      "name": "Fly",
+      "duration": 3.0,
+      "channels": 51,
+      "endpoint_error": 3.0616169246677665e-18,
+      "loop": false
+    }
+  ],
+  "triangles": 64208,
+  "status": "passed"
+}

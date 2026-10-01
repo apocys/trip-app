@@ -13,6 +13,6 @@
     "skipLibCheck": true,
     "strict": false
   },
-  "include": ["public/app.js", "public/i18n.mjs", "public/places.mjs", "server/**/*.mjs", "shared/**/*.mjs", "scripts/**/*.mjs"],
-  "exclude": ["dist", "node_modules", "work"]
+  "include": ["public/**/*.js", "public/**/*.mjs", "server/**/*.mjs", "shared/**/*.mjs", "scripts/**/*.mjs"],
+  "exclude": ["dist", "node_modules", "work", "public/sw.js"]
 }

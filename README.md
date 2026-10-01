@@ -4,7 +4,7 @@
 
 A road-trip companion built around better driving days, worthwhile breaks and a clear view of the whole trip cost. Overnight stays and motorway service areas are central to the experience. Travellers get several options, a recommendation, and a sourced phone number when online availability cannot be confirmed.
 
-**Current release: a working responsive web/PWA foundation, with explicitly fictional itinerary estimates.** Real property contacts, motorway listings and officially reported fuel prices are kept separate. It is not ready to guide a real journey. Miloroute and Milo are provisional names pending clearance.
+**Current release: a responsive web/PWA planner with precise-location route previews and a separate, explicitly fictional itinerary demonstration.** Enter French addresses, WGS84 coordinates, or map pins; inspect provider road geometry and estimated driving time. Sourced property contacts, motorway listings, reported fuel prices and charging discovery stay distinct from itinerary recommendations. It is not ready to guide a real journey. Miloroute and Milo are provisional names pending clearance.
 
 ![Miloroute browser preview — illustrative journey estimates](docs/assets/preview.png)
 
@@ -44,22 +44,33 @@ The build copies the dependency-free application into `dist/`. It includes the s
 
 ## Try the implemented experience
 
-1. Compare the Paris → Barcelona or Paris → Nice **sample** corridor. Set dates, adults/children/rooms, driving limits, nightly budget and petrol/diesel/EV.
-2. Compare up to three distinct feasible journeys. Inspect the cost breakdown and each driving day. The recommendation explains its sample cost, quality and daily driving tradeoff.
-3. Open overnight alternatives and select another stay. Mark a stay fixed to preserve its venue, night and party. This is a planning lock, not a reservation; an incompatible request becomes visibly infeasible and the lock remains removable.
-4. Browse real property contacts below the sample itinerary. Four hotels have sourced call buttons and official websites. Availability, room price, ratings and detours remain unconfirmed.
-5. Open **Along the way** for four real motorway listings, operator sources, listed food/energy services, directions and three commercial phone numbers. Ratings, current food suitability, charger tariffs/availability and legal route access are unconfirmed. Missing contacts use the official website.
-6. Check **officially reported fuel prices near Lyon**. The server queries the French government feed; it displays the fuel grade, three-decimal €/L price, station observation time, fetch time, old-price and reported-shortage warnings. These prices do not update the fictional itinerary cost model.
-7. Save a named journey on this device. Reopening tries to recheck it; a saved sample snapshot is available if the network fails, with a warning. Delete or clear local drafts through **Your trips**.
-8. Switch the interface between English and French. Install/add the shell to your home screen when your browser supports it. Milo's actual search state uses the destination and party size, with cancellation and reduced-motion support.
+1. In **precise-location** mode, search a French address or place using IGN and explicitly select a candidate. International points can be entered as **latitude, longitude** or chosen on the map. The API stores coordinates in GeoJSON order **[longitude, latitude]**. Moving the map and choosing a pin does not resolve a verified entrance or automatically call the route provider.
+2. Request a route preview. Inspect IGN map tiles, provider geometry, estimated driving time/distance, available alternatives and the indicated fastest reference option. Toll, energy and hotel prices remain unknown. A daily-driving estimate is arithmetic guidance; it supplies no overnight stop, reservation, reachable charger or verified daily schedule.
+3. Discover charging stations near a selected point. Static IRVE records expose reported connectors, power, source and straight-line distance. Dynamic point reports match exact IDs and appear as available/occupied only when no older than three minutes; stale, future, conflicting or missing reports remain unknown. A fresh report is not an arrival-time guarantee or a tariff quote. Coverage and returned results are bounded, not exhaustive.
+4. Switch to **sample** mode to compare Paris → Barcelona or Paris → Nice. Set dates, adults/children/rooms, driving limits, nightly budget and petrol/diesel/EV.
+5. Compare up to three distinct feasible sample journeys. Inspect the cost breakdown and each driving day. The recommendation explains its sample cost, quality and daily driving tradeoff.
+6. Open sample overnight alternatives and select another stay. Mark a stay fixed to preserve its venue, night and party. This is a planning lock, not a reservation; an incompatible request becomes visibly infeasible and the lock remains removable.
+7. Browse four real hotels with sourced call buttons and official websites. Property photos, where sourced, are credited illustrations rather than pictures of a booked room. Availability, room price, ratings and detours remain unconfirmed. Directory properties are not automatically verified stops on a precise route.
+8. Open **Along the way** for four real motorway listings, operator sources, listed food/energy services, directions, applicable operator logos and three commercial phone numbers. Ratings, current food suitability, charger tariffs and legal route access are unconfirmed. Missing contacts use the official website.
+9. Check **officially reported fuel prices near Lyon**. The server queries the French government feed; it displays the fuel grade, three-decimal €/L price, station observation time, fetch time, old-price and reported-shortage warnings. These prices do not update either route-preview costs or the fictional itinerary cost model.
+10. Save named drafts on this device and delete them through **Your trips**. Sample drafts and precise routes keep their respective data labels; an offline snapshot is historical, and live provider results are not refreshed offline.
+11. Switch English/French, install/add the shell where supported, and see the supplied Milo motion in welcome/search/confirmation states. Searching is tied to the actual request and can be cancelled. Reduced-motion, manual pause, visibility and image-failure handling keep the character from obscuring useful feedback.
+
+## Provider and visual boundaries
+
+IGN address lookup covers France. The local reference route uses FOSSGIS/OSRM, with at most one upstream request per second across this process, attribution, a fixed upstream origin, bounded requests and a five-minute memory cache. Queries/coordinates are disclosed as sent to these providers; the FOSSGIS server logs requests. No traffic, tolls, booking or navigation service is implied. Set `TRIP_GEOGRAPHY_ENABLED=false` to disable both, or `TRIP_REFERENCE_ROUTING_ENABLED=false` for OSRM only. Default geography adapters are disabled under `NODE_ENV=production`; production needs approved adapters and shared abuse/rate controls. See the [actual API contract](shared/README.md#precise-locations-and-provider-route-previews).
+
+Charging discovery uses ODRÉ/Etalab static IRVE data and the national access point's dynamic feed. Set `TRIP_DYNAMIC_CHARGING_ENABLED=false` to turn off dynamic reports. Matching and freshness are evaluated per charging point; retrieving a feed does not make every station current. Costs, opening/access, vehicle suitability and future availability remain unconfirmed.
+
+The supplied [motion package](design/mascot/mascot-kit/README.md) and [deck](design/mascot/Mascot-Motion-Deck.pptx) are retained as reference assets. Rendered, optimized clips power the interface; the browser does not execute the package's scripts. Official property photographs and real brand marks are referenced remotely with source credits and fallbacks through [the visual registry](public/data/visuals.json). Association is limited to supported directory facts. Display/reuse permissions and trademarks require review before a public release; no partnership is implied. Remote tiles and provider imagery are not bulk-downloaded into the offline shell.
 
 ## What is deliberately still sample data
 
-Route distance/time, road geometry, hotel offers, sample ratings, tolls, consumption assumptions, charging curves and candidate stop schedules are fictional fixtures. The engine compares bounded hotel sequences along a single preset corridor. It does not find a global real-world optimum, optimize real refill purchases or guarantee prices to the cent.
+Within **sample mode**, route distance/time, road geometry, hotel offers, sample ratings, tolls, consumption assumptions, charging curves and candidate stop schedules are fictional fixtures. **Precise mode** uses provider route geometry/distance/time and unknown money. Neither mode combines the real route with a source-backed overnight/energy optimizer. The sample engine compares bounded hotel sequences along one preset corridor; it does not find a global real-world optimum, optimize real refill purchases or guarantee prices to the cent.
 
 The preview uses consumed-energy costs, not cash paid at the pump. Meals and destination parking are excluded. EV session/idle fees stay unknown. Food preferences filter the break directory; route breaks can still lack a matching meal, which is disclosed beside the itinerary. Children's ages, real room inventory and child tariffs are not modeled.
 
-No live hotel booking, live toll routing, EV tariff/availability feed, turn-by-turn guidance, 3D maps, voice, traffic, social sharing, accounts, payments, iOS/Android binary or car-screen integration is implemented. Their design and delivery gates are documented. The current PWA is for planning and saved sample drafts; it is not background navigation.
+No live hotel booking, toll-price routing, EV tariff wallet, turn-by-turn guidance, 3D navigation, voice, traffic, social sharing, accounts, payments, iOS/Android binary or car-screen integration is implemented. Freshness-gated charging observations and reference route previews are implemented separately from those gates. The current PWA is for planning and saved drafts; it is not background navigation.
 
 ## Development and verification tooling
 
@@ -81,6 +92,8 @@ Optional browser integration checks use an existing Playwright installation and 
 PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs \
 QA_OUTPUT_DIR=work/qa \
 node scripts/browser-check.mjs
+# Run the precise-location fixture suite with the same PLAYWRIGHT_MODULE setting:
+PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node scripts/precise-browser-check.mjs
 ```
 
 That browser check starts an isolated server and uses a clearly named fuel **test fixture** for deterministic outage/freshness UI checks. Normal `npm start` uses the real government provider. No packages or browser binaries are installed by the script.
@@ -90,7 +103,7 @@ That browser check starts an isolated server and uses a clearly named fuel **tes
 ```text
 public/       Responsive application, EN/FR text, PWA shell, assets, sourced directory
 shared/       Pure fixture planner, sample data, API contract
-server/       Bounded HTTP API, static serving, official fuel-feed adapter
+server/       Bounded HTTP API, static serving, geography/fuel/charging adapters
 scripts/      Syntax/hygiene, type checking, build, optional browser integration
 tests/       Planner, directory and server regression tests
 docs/        Product, architecture, blindspots, identity and delivery evidence

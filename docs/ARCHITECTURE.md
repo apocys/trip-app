@@ -1,6 +1,6 @@
 # Miloroute — architecture and build plan
 
-**Prepared:** 1 October 2026 · **Status:** staged design. This document distinguishes the initial sample-data implementation from production integrations. The repository README records the exact implemented and verified capability after the first build.
+**Prepared:** 1 October 2026 · **Status:** staged design with a sample planner and bounded development provider integrations. This document distinguishes the implemented previews from production capabilities. The repository [delivery record](DELIVERY.md) owns verification evidence and the README describes the runnable experience.
 
 ## 1. Start with a useful planner
 
@@ -8,7 +8,19 @@ Build a responsive web application that works on desktop and mobile. The first s
 
 An installable web shell is useful for planning and saved itinerary access. It is not evidence of background navigation, offline road routing, or car-screen integration. Those require a later native application, licensed SDK, and physical-device verification.
 
-Do not use an unlicensed public routing endpoint or scrape booking/service-area sites just to make a demo appear live. The dependency-free slice is deliberately independent of provider credentials; production provider trials are separate milestones.
+A separately labelled development preview now accepts precise locations and requests real road geometry from the FOSSGIS OSRM reference service under its documented public-use limits. It does not feed fictional lodging/toll/energy estimates into that route. Production routing, tolls and navigation still require approved providers, request economics, privacy and licensed display/caching rights. Do not scrape booking inventory or treat public reference capacity as a commercial routing contract.
+
+### Current implementation boundaries
+
+| Track | Data and behavior | Explicit boundary |
+| --- | --- | --- |
+| Sample itinerary | Two fixture corridors, bounded stay-sequence search, illustrative costs/ratings/days, booking locks. | Demonstrates constraints and UX; not real trip guidance. |
+| Precise route | IGN French address/place search, manual WGS84 points or map pins; FOSSGIS road geometry, alternatives and estimated driving time/distance; IGN basemap. | No traffic, priced tolls, booking inventory, real overnight schedule or route-integrated charging plan. Unknown money stays unknown. |
+| Contact/aire directory | Verified source links and scoped telephone contacts, food/energy listings, directions and credited provider visuals. | Not matched/verified as stops on an arbitrary precise route. No room/food/access guarantee. |
+| Charging discovery | Bounded ODRÉ/Etalab static point records, exact-ID national dynamic observations, per-point timestamp gate. | No tariff wallet, vehicle suitability, routed access or future availability guarantee. |
+| Character and visuals | Supplied rendered Milo states, source deck/kit, icons, credited official-site photos/brand marks and static fallbacks. | The browser loads reviewed assets; attachment text and scripts are reference material, not execution instructions. Public photo/logo permissions remain a gate. |
+
+The independent tracks are intentional domain boundaries. Connecting them into a source-backed full-trip recommendation requires routed stop entrances, supported prices, energy/timing models and inventory evidence; putting their cards on one page does not supply that integration.
 
 ## 2. System shape
 
@@ -18,6 +30,9 @@ flowchart LR
   Mobile[Future iOS / Android client] --> API
   API --> Planner[Constraint and itinerary engine]
   API --> Trips[Trip revisions and booking locks]
+  Web --> Map[IGN raster basemap / coordinate pins]
+  API --> Preview[Separate development route preview]
+  Preview --> Geo[IGN geocoding / FOSSGIS OSRM]
   Planner --> Catalog[Normalized stop and offer catalog]
   Catalog --> Adapters[Provider adapters and freshness rules]
   Adapters --> Routes[Routing / traffic / toll provider]
@@ -81,7 +96,35 @@ Money values use currency + integer payable minor units. Store high-precision un
 
 ## 5. Initial API contract
 
-Names are proposed contracts, not a claim that every endpoint exists in S0:
+The runnable endpoints are documented in [shared/README.md](../shared/README.md).
+The existing `POST /api/plan` remains a fixture-only operation. `GET /api/geocode`
+and `POST /api/route` are separate provider-preview operations. Charging discovery
+is `GET /api/charging?lon=2.35&lat=48.86&radiusKm=10`: numeric WGS84 longitude and
+latitude, with optional radius defaulting to 10 km, permitted from 1 to 25 km;
+duplicate or unsupported parameters are rejected. These adapters use strict query/
+coordinate schemas, fixed upstream paths, no arbitrary service URLs or redirects,
+bounded streamed bodies and timeouts, short memory caches and pending-request
+coalescence. Excess requests return a typed `busy` result rather than an unbounded
+queue. The route lane spaces upstream starts globally within the process at least
+one second apart. Provider failures return no synthetic route or sample cost.
+
+The UI accepts coordinate entry in human latitude/longitude order and converts it
+to API/GeoJSON longitude/latitude order. It requires explicit candidate selection;
+edits invalidate the previous route. IGN search is France-only; manual points are
+available for international journeys. A map point is a selected coordinate, not
+evidence of a safe/legal entrance. OSRM snaps within a 1,000-metre radius, with
+returned snapped-point evidence distinct from the original selections.
+
+Default geography adapters are development-only and disabled by
+`NODE_ENV=production`; `TRIP_GEOGRAPHY_ENABLED=false` disables both in development,
+and `TRIP_REFERENCE_ROUTING_ENABLED=false` disables routing alone. A production
+adapter can be injected through `createApp`, with a provider contract, distributed
+request budgets and access controls before a public service. Exact addresses are
+not application log fields. IGN receives search text; FOSSGIS receives route
+coordinates and states that its server logs requests. The route screen must link
+attribution, provider policy and OpenStreetMap's correction page.
+
+The following are **future production contracts**, not existing API aliases:
 
 | Endpoint | Purpose | Important behavior |
 | --- | --- | --- |
@@ -92,7 +135,7 @@ Names are proposed contracts, not a claim that every endpoint exists in S0:
 | `POST /api/trips/:id/locks` | Record traveller-confirmed commitment | Explicit traveller action; no automatic booking/cancellation side effect. |
 | `GET /api/source-health` | Return public capability/coverage health | No credentials or raw provider debug data. |
 
-The first slice may use a single synchronous planning endpoint or direct shared functions, depending on the repository implementation. Keep pure domain calculations separate so tests can exercise them without a browser/server. Do not build a job queue until provider latency or optimizer runtime requires it.
+The current slice uses synchronous bounded endpoints and pure shared fixture calculations. Keep domain calculations separate so tests exercise them without a browser/server. Do not build a job queue until provider latency or optimizer runtime requires it.
 
 For a later asynchronous planner, return request status and partial capability results, allow cancellation, cap compute time, and provide the best valid results found with a disclosed search limitation. A progress stage is an actual job phase, never an invented completion percentage.
 
@@ -122,6 +165,20 @@ Each adapter accepts validated domain inputs and returns normalized typed result
 Keep server-side secret keys out of the browser and git. Public map tokens need provider-supported restrictions and minimal scopes. Use outbound provider allowlists, timeouts, response size limits, schema validation, and request budgets. Never accept an arbitrary URL from a place record as a server fetch target.
 
 Before adding a provider, record permitted uses: map display, non-map display, ratings/photos, contact retention, caching TTL, offline, sharing/export, derived rankings, AI summarization, user deletion requirements, region terms, and attribution. Provider-specific restrictions can make a seemingly convenient hybrid stack unsuitable.
+
+### 6.3 Implemented development providers and visual assets
+
+The official [IGN geocoding guide](https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/geocodage/) documents `data.geopf.fr/geocodage/search` and a 50-requests/second/IP ceiling. This app uses explicit five-candidate search, conservatively spaced to 100 ms per process. [FOSSGIS usage and privacy](https://routing.openstreetmap.de/about.html) specify attribution, a valid user agent, at most one request/second and no heavy usage. These references were checked on 1 October 2026. The implementation supports bounded local inspection, not a service uptime or commercial-capacity claim.
+
+The dependency-free map renderer projects WGS84 into Web Mercator and fetches only visible Plan IGN WMTS tiles, capped at 25 per viewport. It draws provider geometry rather than a guessed connection between points. Panning, zoom controls and keyboard/pointer pin selection change coordinates without automatically requesting routing. Attribution is visible. Cross-origin map tiles and property imagery are not added to the offline shell or bulk-downloaded.
+
+Static charging discovery queries the ODRÉ consolidated IRVE directory around a point with a 1–25 km radius, bounds upstream rows to 100 and display stations to 12, preserves source IDs and reported update fields, and reports truncation. Station distance is straight-line. French bounding-box coverage and provider outages have explicit states. Published opening/tariff/access descriptions are observations, not guarantees or machine-valid payable prices.
+
+The national dynamic feed is fetched separately and joined on exact charging-point IDs. It preserves observation timestamps; invalid IDs/timestamps/statuses are rejected. An observation is displayed as available/occupied only when no older than **three minutes**, non-future and non-conflicting, with the reported operating/occupation status. Everything else is unknown, including an ID absent from a successfully retrieved feed. Static-cache freshness does not determine dynamic status. `TRIP_DYNAMIC_CHARGING_ENABLED=false` disables these reports. No station-wide availability is inferred from one point, and connector-level observations do not prove vehicle/payment compatibility.
+
+The supplied deck and motion kit live under `design/mascot`; reviewed renders are optimized for browser playback under `public/assets/mascot`. The web client does not execute package scripts or require a WebGL character viewer. Motion state follows actual UI events: welcome, request processing, saved confirmation and recovery. Reduced-motion, manual pause, visibility/offscreen suspension, non-looping event clips and static fallback govern playback.
+
+The provider-visual registry stores official image/mark URLs, source pages, credits, checked dates, associations and permission status. HTTPS hosts are allowlisted in the rendering helper and CSP. Real logos are shown only for supported directory associations; missing or failed assets retain readable names/icons. Hotel photos describe the property, not a specific booked room. Remote reference availability and credits do not establish public reproduction rights or sponsorship; obtain the required rights before a public pilot.
 
 ## 7. Itinerary engine
 

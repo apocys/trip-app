@@ -1,25 +1,49 @@
-# Initial delivery and verification
+# Delivery and verification
 
-Prepared 1 October 2026. This records the implemented foundation, separately from the future [product specification](PRODUCT.md). The repository contains source code and documentation; no production service, app-store build or provider booking account has been deployed.
+Prepared 1 October 2026. This records the foundation and the precise-location/visual expansion, separately from the future [product specification](PRODUCT.md). The repository contains source code and documentation; no production service, app-store build or provider booking account has been deployed.
 
 ## Delivered capability
 
 | Area | Implemented now | Material limitation |
 | --- | --- | --- |
-| Identity | Miloroute, original route mark, generated transparent Milo bird, warm visual system and personalized search dialog. | Names/rights require prelaunch clearance. |
+| Identity and motion | Miloroute mark/palette, supplied Milo rendered motion, icons, welcome/search/confirmation states, reduced-motion and manual pause. Deck and source kit retained as reference. | Names/rights require prelaunch clearance; no client execution of supplied source scripts. |
 | Web/mobile | Responsive browser interface, manifest/icons and service-worker shell. | PWA planning shell; no native binary or background guidance. |
+| Precise locations | Explicit IGN French address/place search, selected candidates, manual WGS84 coordinates, map-pin selection. | International geocoding is not connected; selected/geocoded points do not prove a legally reachable entrance. |
+| Reference routes and map | Provider road alternatives, geometry, estimated distance/driving time, IGN tiles, panning/zooming/pins and attribution. | FOSSGIS/OSRM development reference only; no traffic, toll price, real stop itinerary or turn-by-turn guidance. Alternatives are not guaranteed. |
+| Provider visuals | Sourced remote hotel photographs and appropriate real logos, reusable SVG icons, credited registry and image-failure fallbacks. | Public display/reuse permissions unconfirmed; marks imply no partnership; photos are not reserved-room inventory. |
 | Itinerary comparison | Up to three distinct sample itineraries with a recommendation, integer-cent arithmetic, breakdown and daily timeline. | Two fictional preset corridors; bounded candidate enumeration, not real routing or a global optimum. |
 | Overnight choices | Multiple eligible sample stays, replacement/recalculation, fixed venue/night/party and infeasible-lock recovery. | Fictional offers/ratings; no actual booking or inventory. |
 | Human fallback | Four real hotels with seven sourced phone numbers across hotels/aires and official websites. | Calling does not reserve anything; prices, availability and detours remain unknown. No phone invented for the eighth listing. |
 | Aires | Four real source-backed motorway listings; direction, food outlets, fuel/charging operators, commercial contact scope. Sample filterable aires also demonstrate the future interface. | Legal access, live hours, compatible grades/connectors, food suitability, prices and ratings unverified. |
 | Fuel | Server adapter to the official French reported-price feed; grade, observation/fetch timestamps, three-decimal prices, shortage/old-price flags and bounded cache. | UI currently searches near Lyon; not guaranteed real-time stock or route accessibility; not fed into fictional itinerary costs. |
-| EV | Sample energy/charge schedule with compatible fixture stops, reserve constraints and unknown session/idle fees. | No real consumption validation, tariff wallet, live charger status or arrival guarantee. |
-| Saved trips | Versioned device-local records; saved selected plan; recheck on reopen; snapshot fallback with warning; delete/clear. | No accounts/sync/sharing; browser data clearing removes drafts; source directory is not cached offline. |
+| Charging discovery | Static ODRÉ/Etalab IRVE locations/connectors/power with bounded near-point searches. Exact-ID national dynamic point reports are gated to three-minute observation age. | Static coverage/results are bounded; stale/future/conflicting/missing dynamic reports are unknown. Straight-line distance is not road reachability. No tariff wallet or arrival guarantee. |
+| Sample EV planning | Sample energy/charge schedule, reserve constraints and unknown session/idle fees. | Real charging discovery does not validate the fixture energy model or become a route charging recommendation. |
+| Saved trips | Versioned device-local sample drafts and precise route snapshots; selection, recheck and offline-history labels; delete/clear. | No accounts/sync/sharing; browser clearing removes drafts; remote map tiles, imagery and provider APIs are not offline navigation data. |
 | Languages | English/French interface, local money/date formatting and translated hotel guidance. | Published place names and some source/directory reason text retain their original wording. |
 
-The money view uses consumed energy. Meals, destination parking, actual pump purchases and live lodging/charging tariffs are outside the current comparison. Food preferences filter the break directory; the itinerary visibly warns when planned rest/energy stops have no confirmed matching meal. A room-count error has actionable client feedback.
+The sample money view uses consumed energy. Meals, destination parking, actual pump purchases and live lodging/charging tariffs are outside that comparison. Precise routes keep all money unknown and do not use sample hotels/aires as verified itinerary stops. A duration-based suggestion for the number of driving days is arithmetic guidance, not a feasible daily itinerary. Food preferences filter the sample break directory; the sample itinerary warns when planned stops have no confirmed matching meal.
 
-## Verification completed
+## Expansion verification status
+
+Final expanded checks passed on 1 October 2026:
+
+- **70 Node tests:** original planner/contact/fuel coverage plus location validation, provider cache/failure/rate/HTTP boundaries, stable geometry-derived saved route identity, explicit directory browsing, strict saved preference validation, static/dynamic charging normalization and freshness, on-screen observation expiry, map projection and supplied motion/hash integrity.
+- **25 Chromium integration checks:** 13 retained sample-flow checks and 12 precise-flow checks. Precise coverage includes explicit address selection, coordinate order, map-pin routing/charging, dirty-input invalidation, alternative reordering/fallback, save/reopen/recheck/cancel/history, corrupt saved data, per-point occupancy and connector faults, on-screen expiry without losing keyboard focus, real contact/credit markup, English/French at 320/390/530/768/1440 pixels, actual Think WebP playback, reduced motion/manual pause/cancellation, offline shell/snapshots and zero uncaught page errors.
+- **Application/tooling and strict service-worker type checking, syntax/JSON/source hygiene, build and Git whitespace checks passed.** No new package dependencies were installed.
+- **Distribution smoke passed:** ten expanded shell/assets, health, disabled production geocoding, charging coverage validation and visual CSP. The source motion kit is excluded from the distribution. This smoke made no upstream provider calls.
+- Desktop, French mobile, search and actual in-app browser states were visually inspected. The 530-pixel tablet mode-row stretch and precise-search sample footer were corrected. The final bounded visual verdict is 93/100; it evaluates brand/motion integration, not a literal clone of the supplier preview.
+
+Both browser suites used isolated servers and explicit deterministic fixtures for routing/charging/fuel. Real map tiles and official photos loaded separately. Fixture screenshots retain TEST ONLY labels and are not proof of live room inventory or current occupancy.
+
+The final running-browser IGN Tour Eiffel selection and coordinate destination produced a provider Paris → Lyon road preview at `2026-10-01T09:03:10.769Z`, 467.4 km and 5h02m, with unknown money and traffic. A final coordinate-entry check at `2026-10-01T09:19:36.923Z` reproduced the 467.4 km / 5h02m provider result in the updated shell. Hotel photographs were visibly loaded from official sources. Earlier bounded live charging probes returned twelve stations near Lyon and a dynamic national feed, but all 27 returned points were unmatched and remained unknown; retrieving the feed did not establish current occupancy coverage.
+
+The geography adapter's seven new deterministic checks cover strict coordinates/fields, fixed upstream origin, cache/coalescence/global spacing, disabled/failure/no-route states, streamed size/time bounds, and cross-origin HTTP/injection rejection. Together with existing server checks, **14 backend/HTTP tests passed** during implementation; application/server type checking and source hygiene passed at that point.
+
+One bounded live IGN lookup on 1 October 2026 returned three candidates with an address-precision match. One public-landmark Paris → Lyon OSRM request returned one real route, 465,121 metres and 24 geometry coordinates; its toll cost remained `null` and traffic `unknown`. These probes show point-in-time provider reachability, not continuous uptime, exact route correctness or production approval. The completed integration checks above are separate from these live reachability probes.
+
+Default geography adapters are disabled in production and configurable off in development. Public route requests are globally spaced within one process; wider deployment requires a shared limiter, provider approval, appropriate privacy controls and production service capacity. Address search goes to IGN; route coordinates go to FOSSGIS, whose provider logs requests. Only five-minute process-memory route/search caches are used.
+
+## Historical foundation verification completed
 
 - **31 Node tests passed:** planner hard limits, energy, unknown costs, exact continuous-driving boundaries, hotel selection/locks, occupancy/calendar validation, source-backed contact/direction/amenity filtering, HTTP boundaries, static path/symlink protection and fuel outage/cache behavior.
 - **13 Chromium integration checks passed:** initial options/disclosure/contacts, widths 320/390/768/1440, French rendering, invalid occupancy, overnight replacement, failed lock update restoration, infeasible-lock recovery, dietary/aire/fuel warning display, EV uncertainty, personalized search/cancellation, selected saved draft and escaped names, offline shell/snapshot/deletion, and uncaught JavaScript exceptions.
@@ -29,11 +53,11 @@ The money view uses consumed energy. Meals, destination parking, actual pump pur
 - **Live fuel probe succeeded** at `2026-10-01T07:38:30.098Z`: E10 near Lyon returned 20 reported station records; the bounded result was flagged truncated. That proves this request worked at that time, not continuous availability or accuracy at the pump.
 - Desktop/mobile/search screenshots were inspected. The original pause-marker CSS overflow was corrected. Small warning text uses a darker accent for contrast; motion respects reduced-motion preferences.
 
-Browser integration tests use a deterministic, explicitly named fuel fixture on an isolated server. The live feed probe is separate evidence. No mocked result is claimed as a live hotel, EV, toll or routing integration. Browser evidence covers Chromium on this computer; Safari, physical iOS/Android devices, installation UX and assistive technology require separate verification. No reference design was supplied, so visual checks assess layout/readability/identity rather than reference-image fidelity.
+Foundation browser integration tests used a deterministic, explicitly named fuel fixture on an isolated server. The live feed probe is separate evidence. No mocked result is claimed as a live hotel, EV, toll or routing integration. Browser evidence covers Chromium on this computer; Safari, physical iOS/Android devices, installation UX and assistive technology require separate verification. The supplied mascot deck/kit are now design reference; their contents are not autonomous instructions or proof of working web playback.
 
 ## How to reproduce
 
-Follow the [README commands](../README.md#run-locally). Run Node tests and the lightweight lint/build without installing dependencies. Type checking and optional browser integration use tooling already installed on the host; paths are supplied through environment variables. `scripts/browser-check.mjs` writes screenshots and a JSON report to `QA_OUTPUT_DIR` (default ignored `work/qa`). It starts/stops its own isolated server.
+Follow the [README commands](../README.md#run-locally). Run Node tests and the lightweight lint/build without installing dependencies. Type checking and optional browser integration use tooling already installed on the host; paths are supplied through environment variables. `scripts/browser-check.mjs` and `scripts/precise-browser-check.mjs` write screenshots and a JSON report to `QA_OUTPUT_DIR` (default ignored `work/qa` / `work/qa-precise`). Each starts/stops its own isolated server.
 
 ## Important issues found and corrected
 
@@ -43,10 +67,13 @@ Offline recovery also handles actual recheck failures instead of relying solely 
 
 ## Next implementation sequence
 
-1. **Provider trial and named-route evidence:** select/licence routing, toll and navigation candidates; test several corridors against authoritative travel/access/tariff evidence; measure request economics. Keep secrets server-side. Confirm directory display/reuse rights and refresh ownership.
+1. **Production providers and named-route evidence:** build on the development IGN/OSRM preview, select/licence scalable routing, toll and navigation services; test named corridors against authoritative access/tariff evidence; measure request economics. Confirm directory/photo/logo display rights and refresh ownership. Do not expose the public reference router as a commercial navigation backend.
 2. **Source-backed planner:** replace fictional roads/prices with typed adapters, bounded route/stop candidates, freshness/unknown fields and conservative consumption. Validate complete-cost comparisons and feasible daily schedules against real trips.
 3. **Overnight/aire pilot:** secure permitted lodging inventory or formal contact-first verification; handle party/rooms/children's ages, check-in, payable taxes/parking, cancellation and actual booking scope. Add service-specific hours, dietary/accessibility evidence, ratings provenance and multiple reliable alternatives.
-4. **EV reliability:** station/EVSE/connector identity, tariff wallet, charge curves, vehicle limits, conservative reserve and reachable backups. Evaluate actual sessions and arrival-time uncertainty before live recommendations.
+4. **EV reliability:** extend exact-ID discovery/observation handling with route-reachable station/EVSE/connector identity, supported operator coverage, tariff wallet, charge curves, vehicle limits, conservative reserve and reachable backups. Evaluate actual sessions and arrival-time uncertainty before live recommendations.
 5. **Native mobile guidance:** select iOS/Android architecture with the navigation SDK; implement 3D/lane/voice/traffic/offline lifecycle and rerouting that respects reservations. Test physical devices before car-screen applications and public launch.
 
-The [44-item risk register](BLINDSPOTS.md) tracks release controls. The initial foundation is useful for reviewing the product and proving constrained sample behavior; it does not close the live-release gates.
+The [risk register and new integration findings](BLINDSPOTS.md) tracks release controls. The foundation and provider preview make the product reviewable; they do not close live booking, toll accounting, route-stop optimization or native-navigation gates.
+
+
+The expansion review also corrected metadata leaking into strict route payloads, incomplete shell caching/CSP imagery hosts, positional saved-road identity, hidden precise-mode contacts, cancelled historical recheck warnings, corrupted stored preferences, charging refresh focus loss and hidden connector faults. Client status ageing updates existing elements instead of replacing focused links. Map-pin charging searches round coordinates to eight decimals before strict URL validation.

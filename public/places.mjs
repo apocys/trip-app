@@ -69,10 +69,10 @@ function amenityReason(place, amenity) {
   return `No confirmed ${amenity}; unknown information does not satisfy a required amenity`;
 }
 
-function record(place, routeId, preferences, vehicle, isArea) {
+function record(place, routeId, preferences, vehicle, isArea, directoryMode=false) {
   const matchReasons = [];
   const notices = [];
-  if (!KNOWN_ROUTES.has(routeId) || !list(place.routeIds).includes(routeId)) {
+  if (!directoryMode && (!KNOWN_ROUTES.has(routeId) || !list(place.routeIds).includes(routeId))) {
     matchReasons.push('Not listed for this supported outbound corridor');
   }
   if (!hasEvidence(place)) matchReasons.push('No dated published source confirms this directory record');
@@ -130,7 +130,7 @@ export function filterCuratedPlaces(data, request = {}) {
   ];
   for (const [source, included, excluded, isArea] of groups) {
     for (const place of list(data?.[source])) {
-      const item = record(place, request.routeId, preferences, vehicle, isArea);
+      const item = record(place, request.routeId, preferences, vehicle, isArea, request.directoryMode === true);
       result[item.matchReasons.length ? excluded : included].push(item);
     }
   }

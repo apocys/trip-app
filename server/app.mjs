@@ -4,6 +4,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { planTrip, RequestError, reservationContact } from '../shared/planner.mjs';
 import { createFuelProvider, FUEL_CITIES, FUEL_TYPES } from './fuel.mjs';
+import { createChargingProvider } from './charging.mjs';
+import { createGeographyProvider, validateGeocodeQuery, validateRouteRequest } from './geography.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BODY_LIMIT = 16384;
@@ -45,7 +47,7 @@ function securityHeaders(res) {
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader('X-Frame-Options', 'DENY');
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
-  res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'");
+  res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://data.geopf.fr https://static.wixstatic.com https://www.hotel-les-negociants.com https://www.hotel-montpellier-eurociel.fr https://cdn.prod.website-files.com https://totalenergies.com https://www.autogrill.fr https://www.shell.com; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'");
 }
 
 async function loadPlaces(routeId) {
@@ -58,7 +60,7 @@ async function loadPlaces(routeId) {
   return Array.isArray(places) ? places.filter(place => !place.routeIds || place.routeIds.includes(routeId)) : [];
 }
 
-export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider = createFuelProvider(), placesProvider = loadPlaces } = {}) {
+export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider = createFuelProvider(), placesProvider = loadPlaces, geographyProvider = createGeographyProvider(), chargingProvider = createChargingProvider() } = {}) {
   const server = http.createServer(async (req, res) => {
     securityHeaders(res);
     try {
@@ -81,6 +83,35 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
         if (origin && origin !== `http://${req.headers.host}` && origin !== `https://${req.headers.host}`) return fail(res, 403, 'ORIGIN_NOT_ALLOWED', 'This origin cannot submit a plan.');
         const input = await body(req);
         return json(res, 200, planTrip(input));
+      }
+      if (url.pathname === '/api/geocode') {
+        if (req.method !== 'GET') return fail(res, 405, 'METHOD_NOT_ALLOWED', 'Use GET to search for a location.');
+        if ([...url.searchParams.keys()].some(key => key !== 'q') || url.searchParams.getAll('q').length !== 1) return fail(res, 400, 'INVALID_QUERY', 'Send one address or place query using q.');
+        const query = validateGeocodeQuery(url.searchParams.get('q'));
+        const result = await geographyProvider.geocode(query);
+        if (result.status === 'busy') res.setHeader('Retry-After', '1');
+        return json(res, 200, result);
+      }
+      if (url.pathname === '/api/route') {
+        if (req.method !== 'POST') return fail(res, 405, 'METHOD_NOT_ALLOWED', 'Use POST to request a route preview.');
+        if (url.search) return fail(res, 400, 'INVALID_QUERY', 'Route preview does not accept URL parameters.');
+        if (!/^application\/json(?:;|$)/i.test(req.headers['content-type'] ?? '')) return fail(res, 415, 'JSON_REQUIRED', 'Send this request as application/json.');
+        const origin = req.headers.origin;
+        if (origin && origin !== `http://${req.headers.host}` && origin !== `https://${req.headers.host}`) return fail(res, 403, 'ORIGIN_NOT_ALLOWED', 'This origin cannot submit a route.');
+        const input = validateRouteRequest(await body(req));
+        const result = await geographyProvider.route(input);
+        if (result.status === 'busy') res.setHeader('Retry-After', '1');
+        return json(res, 200, result);
+      }
+      if (url.pathname === '/api/charging') {
+        if(req.method !== 'GET')return fail(res,405,'METHOD_NOT_ALLOWED','Use GET for charging discovery.');
+        if([...url.searchParams.keys()].some(key=>!['lon','lat','radiusKm'].includes(key)) || ['lon','lat'].some(key=>url.searchParams.getAll(key).length!==1) || url.searchParams.getAll('radiusKm').length>1)return fail(res,400,'INVALID_QUERY','Send one longitude, latitude and optional radiusKm.');
+        const numeric=value=>typeof value==='string' && /^[+-]?\d{1,3}(?:\.\d{1,12})?$/.test(value);
+        const lon=url.searchParams.get('lon'),lat=url.searchParams.get('lat'),radius=url.searchParams.get('radiusKm')??'10';
+        if(![lon,lat,radius].every(numeric)||Math.abs(Number(lon))>180||Math.abs(Number(lat))>90||Number(radius)<1||Number(radius)>25)return fail(res,400,'INVALID_QUERY','Use valid coordinates and radiusKm from 1 to 25.');
+        const result=await chargingProvider.query({coordinates:[Number(lon),Number(lat)],radiusKm:Number(radius)});
+        if(result.status==='busy')res.setHeader('Retry-After','1');
+        return json(res,200,result);
       }
       if (url.pathname === '/api/fuel') {
         if (req.method !== 'GET') return fail(res, 405, 'METHOD_NOT_ALLOWED', 'Use GET for reported prices.');

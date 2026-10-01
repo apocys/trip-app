@@ -26,6 +26,7 @@ async function planning(action) {
 }
 try {
   await page.goto(url);
+  await page.click('[data-planning-mode="sample"]');
   await page.locator('.plan-card').first().waitFor();
   await page.locator('.contact-card').first().waitFor();
   assert.equal(await page.locator('.plan-card').count(),3);
@@ -137,6 +138,7 @@ try {
 
   await page.evaluate(()=>navigator.serviceWorker.ready);
   await page.reload();
+  await page.click('[data-planning-mode="sample"]');
   await page.locator('.plan-card').first().waitFor();
   assert.ok(await page.evaluate(()=>Boolean(navigator.serviceWorker.controller)));
   const cacheKeys=await page.evaluate(async()=>{const keys=await caches.keys();return (await Promise.all(keys.map(async key=>(await (await caches.open(key)).keys()).map(request=>new URL(request.url).pathname)))).flat();});

@@ -4,6 +4,110 @@ The server runs on Node.js 22+ without dependencies. `shared/planner.mjs` is als
 browser-compatible. All planning fixtures are fictional and always labeled demo.
 Real contact-directory records and reported fuel prices are separate integrations.
 
+## Precise locations and provider route previews
+
+These endpoints are separate from the fictional `/api/plan` cost model. A real
+route preview never inherits the sample corridor's toll, stay, fuel, or charging
+prices. The client must explicitly request a preview and display the attribution.
+
+### GET `/api/geocode?q=73%20avenue%20de%20Paris%20Saint-Mand%C3%A9`
+
+Searches the official IGN Géoplateforme address/place indexes, **France coverage**.
+The current documented endpoint is `https://data.geopf.fr/geocodage/search`, not
+an arbitrary client-supplied service URL. Query: one `q`, 3–200 characters; control
+characters and URL queries are rejected. This implementation uses explicit
+search (`autocomplete=0`), five candidates maximum. For international addresses,
+enter WGS84 coordinates until a contracted international search provider exists.
+
+```js
+{
+  status: 'ready' | 'no-results' | 'busy' | 'unavailable' | 'disabled',
+  candidates: [{ id, label, coordinates: [longitude, latitude],
+                precision: 'address' | 'place', score: number | null, source }],
+  coverage: 'France', source: { name, url, attribution },
+  fetchedAt: string | null, fromCache: boolean, disclosure,
+  // For busy responses only: retryAfterMs. Failures may include a safe message.
+}
+```
+
+The user selects a candidate and checks its coordinates. A geocoded point is not
+a guarantee of an accessible entrance, exact building, car park, or safe stopping
+place. Never silently choose the first match. Queries are sent to IGN; do not put
+addresses into application logs or analytics events.
+
+### POST `/api/route`
+
+Content type `application/json`, maximum body 16 KiB. Only two fields are accepted:
+
+```json
+{
+  "origin": { "label": "Departure", "coordinates": [2.3522, 48.8566] },
+  "destination": { "label": "Arrival", "coordinates": [7.2619, 43.7102] }
+}
+```
+
+Coordinates must be two finite JSON numbers, longitude −180…180 and latitude
+−90…90; strings and extra values are rejected. Labels are 1–240 characters.
+The fixed FOSSGIS OSRM car-profile endpoint can return up to three alternatives;
+alternatives are not guaranteed. Snapping is limited to 1,000 m per endpoint;
+display any returned `snappedPoints` to show the difference from selected points.
+
+```js
+{
+  status: 'ready' | 'no-route' | 'busy' | 'unavailable' | 'disabled',
+  dataMode: 'provider-reference', origin, destination,
+  routes: [{ id, distanceMeters, durationSeconds,
+             geometry: { type: 'LineString', coordinates: [[lon, lat], ...] },
+             tolls: { status: 'unknown', costCents: null },
+             fuelCostCents: null, chargingCostCents: null }],
+  snappedPoints: [{ coordinates: [lon, lat], distanceMeters: number | null }],
+  traffic: 'unknown', source: { name, url, attribution, fixMapUrl },
+  fetchedAt: string | null, fromCache: boolean, disclosure
+}
+```
+
+`snappedPoints` exists only after a successful provider response; malformed
+provider points are `null`. Distance and duration are rounded provider estimates,
+**not a live ETA or turn-by-turn navigation**. Unknown prices remain `null`; no
+fictional cost fallback or synthetic direct-line route is returned on failure.
+The coordinates are sent to FOSSGIS; its public server logs route requests. Link
+both the source policy and “fix the map” from the rendered route.
+
+### Development boundary and request safeguards
+
+Both new providers default enabled on this server's **loopback-only development**
+listener. `TRIP_GEOGRAPHY_ENABLED=false` disables both;
+`TRIP_REFERENCE_ROUTING_ENABLED=false` disables OSRM only. `NODE_ENV=production`
+disables both default providers regardless of those environment flags. Replace
+them through `createApp({geographyProvider})` with an approved production adapter,
+contract, attribution/privacy review, distributed rate limits and access controls
+before exposing a production service. A public reference server is not a scalable
+commercial navigation backend or a service availability guarantee.
+
+All upstream origins/paths are fixed in code. Redirects are rejected; timeouts are
+seven seconds including the streamed body; limits are 256 KiB geocoding and 2 MiB
+routing. Geometries are validated and capped at 20,000 points per alternative.
+In-memory caches expire after five minutes with at most 100 entries; identical
+pending requests coalesce. A process-global lane rejects excess requests with
+`busy` rather than queues: starts are spaced at least one second for OSRM (the
+public policy maximum), and 100 ms for IGN (below its 50 requests/sec/IP ceiling).
+Busy HTTP responses carry `Retry-After: 1`; structured result statuses otherwise
+use HTTP 200. Input errors use the standard HTTP 400 error envelope. Concurrent
+processes require a shared limiter before any wider deployment. No search or
+route results are persisted, and expired cache data is not served after failure.
+
+Official documentation verified 2026-10-01:
+
+- [IGN geocoding API and current endpoint](https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/geocodage/), [OpenAPI schema](https://data.geopf.fr/geocodage/openapi.yaml), [IGN terms](https://cartes.gouv.fr/cgu/).
+- [FOSSGIS reference server usage and privacy](https://routing.openstreetmap.de/about.html): attribution, valid user agent, one request/second, no scraping/heavy usage.
+- [OSRM route API](https://project-osrm.org/docs/v5.24.0/api/): alternatives, GeoJSON geometry, snapping radius, `NoRoute`/`NoSegment` statuses.
+
+Deterministic coverage is in `tests/geography.test.mjs`: strict fields/coordinates,
+fixed upstream origins, schema/geometry checks, cache/coalescing/spacing, disabled
+providers, failure/no-route, streamed size/time limits, cross-origin rejection and
+HTTP injection attempts. One live public-landmark lookup and one Paris–Lyon route
+preview returned real geometry on 2026-10-01; that is a point-in-time check.
+
 ## POST `/api/plan`
 
 Content type: `application/json`. Maximum body: 16 KiB.

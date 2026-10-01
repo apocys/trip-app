@@ -1,0 +1,126 @@
+import { createHash } from 'node:crypto';
+import { RequestError } from '../shared/planner.mjs';
+
+// Origins and paths are code-owned. Client input never selects a URL or profile.
+export const GEOCODE_ENDPOINT = 'https://data.geopf.fr/geocodage/search';
+export const ROUTE_ENDPOINT = 'https://routing.openstreetmap.de/routed-car/route/v1/driving/';
+export const GEOCODE_SOURCE = Object.freeze({ name: 'IGN Géoplateforme · BAN / BD TOPO', url: 'https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/geocodage/', attribution: 'IGN · Base Adresse Nationale · BD TOPO' });
+export const ROUTE_SOURCE = Object.freeze({ name: 'OSRM · FOSSGIS reference server', url: 'https://routing.openstreetmap.de/about.html', attribution: '© OpenStreetMap contributors · OSRM · FOSSGIS', fixMapUrl: 'https://www.openstreetmap.org/fixthemap' });
+const sharedLanes = { geocode: { active: false, lastStart: -Infinity }, route: { active: false, lastStart: -Infinity } };
+const MAX_CACHE = 100;
+const cleanText = value => typeof value === 'string' ? value.replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 240) : '';
+const idFor = value => createHash('sha256').update(value).digest('hex').slice(0, 20);
+
+export function validCoordinates(value) {
+  return Array.isArray(value) && value.length === 2 && value.every(n => typeof n === 'number' && Number.isFinite(n)) && Math.abs(value[0]) <= 180 && Math.abs(value[1]) <= 90;
+}
+
+export function validateGeocodeQuery(value) {
+  if (typeof value !== 'string' || value.trim().length < 3 || value.length > 200 || /[\u0000-\u001f\u007f]|(?:https?:|file:|ftp:|\/\/)/i.test(value)) {
+    throw new RequestError('Enter an address or place name between 3 and 200 characters.', ['q'], 'INVALID_LOCATION_QUERY');
+  }
+  return value.trim().replace(/\s+/g, ' ');
+}
+
+export function validateRouteRequest(input) {
+  if (!input || typeof input !== 'object' || Array.isArray(input) || Object.keys(input).some(k => !['origin', 'destination'].includes(k))) {
+    throw new RequestError('Send only an origin and a destination.', ['origin', 'destination'], 'INVALID_ROUTE_REQUEST');
+  }
+  const point = key => {
+    const value = input[key];
+    if (!value || typeof value !== 'object' || Array.isArray(value) || Object.keys(value).some(k => !['label', 'coordinates'].includes(k)) || !validCoordinates(value.coordinates) || typeof value.label !== 'string' || !value.label.trim() || value.label.length > 240 || /[\u0000-\u001f\u007f]/.test(value.label)) {
+      throw new RequestError('Use a label and numeric WGS84 coordinates [longitude, latitude].', [key], 'INVALID_ROUTE_POINT');
+    }
+    return { label: value.label.trim(), coordinates: value.coordinates.slice() };
+  };
+  return { origin: point('origin'), destination: point('destination') };
+}
+
+async function boundedJson(fetchImpl, url, timeoutMs, byteLimit) {
+  const controller = new AbortController();
+  let timer;
+  const work = async () => {
+    const response = await fetchImpl(url, { signal: controller.signal, redirect: 'error', headers: { accept: 'application/json', 'user-agent': 'Miloroute-local-preview/0.1 (+https://github.com/apocys/trip-app)' } });
+    if (!response.ok || !response.body || Number(response.headers.get('content-length')) > byteLimit) throw new Error('provider-response');
+    const reader = response.body.getReader(); const chunks = []; let bytes = 0;
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        bytes += value.byteLength;
+        if (bytes > byteLimit) { void reader.cancel().catch(() => {}); throw new Error('provider-size'); }
+        chunks.push(value);
+      }
+    } finally { reader.releaseLock(); }
+    return JSON.parse(Buffer.concat(chunks).toString('utf8'));
+  };
+  try {
+    return await Promise.race([work(), new Promise((_, reject) => { timer = setTimeout(() => { controller.abort(); reject(new Error('provider-timeout')); }, timeoutMs); })]);
+  } finally { clearTimeout(timer); controller.abort(); }
+}
+
+/** Ephemeral caches only. Public reference routes are never a production navigation backend. */
+export function createGeographyProvider({ fetchImpl = globalThis.fetch, now = () => Date.now(), timeoutMs = 7000, cacheMs = 300000,
+  enabled = process.env.TRIP_GEOGRAPHY_ENABLED !== 'false' && process.env.NODE_ENV !== 'production',
+  routingEnabled = process.env.TRIP_REFERENCE_ROUTING_ENABLED !== 'false' && process.env.NODE_ENV !== 'production', lanes = sharedLanes } = {}) {
+  const cache = new Map(); const pending = new Map();
+  async function lookup(kind, key, base, url, transform, allowed) {
+    if (!allowed) return { ...base, status: 'disabled', message: 'This development provider is disabled.', fetchedAt: null, fromCache: false };
+    const cached = cache.get(key);
+    if (cached && now() - cached.at < cacheMs) return { ...base, ...cached.data, fromCache: true };
+    if (pending.has(key)) return { ...base, ...await pending.get(key) };
+    const lane = lanes[kind]; const spacing = kind === 'route' ? 1000 : 100;
+    if (lane.active || now() - lane.lastStart < spacing) return { ...base, status: 'busy', message: 'Location lookup is busy. Retry shortly.', retryAfterMs: Math.max(100, spacing - (now() - lane.lastStart)), fetchedAt: null, fromCache: false };
+    lane.active = true; lane.lastStart = now();
+    const task = Promise.resolve().then(async () => {
+      try {
+        const payload = await boundedJson(fetchImpl, url, timeoutMs, kind === 'route' ? 2097152 : 262144);
+        const data = { ...transform(payload), fetchedAt: new Date(now()).toISOString(), fromCache: false };
+        if (cache.size >= MAX_CACHE) cache.delete(cache.keys().next().value);
+        cache.set(key, { at: now(), data });
+        return data;
+      } catch {
+        return { status: 'unavailable', message: 'The provider could not return a valid result. Try again later.', fetchedAt: null, fromCache: false };
+      } finally { pending.delete(key); lane.active = false; }
+    });
+    pending.set(key, task);
+    return { ...base, ...await task };
+  }
+  async function geocode(value) {
+    const query = validateGeocodeQuery(value);
+    const url = new URL(GEOCODE_ENDPOINT);
+    url.searchParams.set('q', query); url.searchParams.set('index', 'address,poi'); url.searchParams.set('limit', '5'); url.searchParams.set('autocomplete', '0');
+    return lookup('geocode', `geocode:${query.toLocaleLowerCase('fr')}`, { candidates: [], source: GEOCODE_SOURCE, coverage: 'France', disclosure: 'Select and check the matching location; named places may be approximate. The search text is sent to IGN.' }, url.href, payload => {
+      if (!payload || payload.type !== 'FeatureCollection' || !Array.isArray(payload.features)) throw new Error('provider-format');
+      const candidates = payload.features.slice(0, 5).flatMap(feature => {
+        const properties = feature?.properties;
+        const label = cleanText(properties?.label) || cleanText(properties?.toponym);
+        const coordinates = feature?.geometry?.coordinates;
+        if (!label || feature?.geometry?.type !== 'Point' || !validCoordinates(coordinates)) return [];
+        return [{ id: `ign-${idFor(`${label}:${coordinates.join(',')}`)}`, label, coordinates, source: GEOCODE_SOURCE,
+          precision: properties?.type === 'housenumber' ? 'address' : 'place', score: typeof properties?.score === 'number' && Number.isFinite(properties.score) ? Math.max(0, Math.min(1, properties.score)) : null }];
+      });
+      return { status: candidates.length ? 'ready' : 'no-results', candidates };
+    }, enabled);
+  }
+  async function route(value) {
+    const { origin, destination } = validateRouteRequest(value);
+    const pair = `${origin.coordinates.join(',')};${destination.coordinates.join(',')}`;
+    const url = new URL(`${ROUTE_ENDPOINT}${pair}`);
+    url.searchParams.set('alternatives', 'true'); url.searchParams.set('overview', 'simplified'); url.searchParams.set('geometries', 'geojson'); url.searchParams.set('steps', 'false'); url.searchParams.set('radiuses', '1000;1000');
+    return lookup('route', `route:${pair}`, { routes: [], origin, destination, source: ROUTE_SOURCE, traffic: 'unknown', dataMode: 'provider-reference',
+      disclosure: 'Development route preview, not navigation or a live ETA. No traffic, toll prices, hotel inventory or EV availability. Coordinates are sent to FOSSGIS, whose server logs requests.' }, url.href, payload => {
+      if (payload?.code === 'NoRoute' || payload?.code === 'NoSegment') return { status: 'no-route', routes: [] };
+      if (payload?.code !== 'Ok' || !Array.isArray(payload.routes)) throw new Error('provider-format');
+      const routes = payload.routes.slice(0, 3).map((candidate, index) => {
+        const points = candidate?.geometry?.coordinates;
+        if (typeof candidate?.distance !== 'number' || !Number.isFinite(candidate.distance) || candidate.distance < 0 || candidate.distance > 50000000 || typeof candidate?.duration !== 'number' || !Number.isFinite(candidate.duration) || candidate.duration < 0 || candidate.duration > 10000000 || candidate?.geometry?.type !== 'LineString' || !Array.isArray(points) || points.length < 2 || points.length > 20000 || !points.every(validCoordinates)) throw new Error('provider-format');
+        return { id: `route-${idFor(JSON.stringify(points))}`, distanceMeters: Math.round(candidate.distance), durationSeconds: Math.round(candidate.duration), geometry: { type: 'LineString', coordinates: points },
+          tolls: { status: 'unknown', costCents: null }, fuelCostCents: null, chargingCostCents: null };
+      });
+      const snappedPoints = Array.isArray(payload.waypoints) && payload.waypoints.length === 2 ? payload.waypoints.map(point => validCoordinates(point?.location) ? { coordinates: point.location, distanceMeters: typeof point.distance === 'number' && Number.isFinite(point.distance) && point.distance >= 0 ? Math.round(point.distance) : null } : null) : [];
+      return { status: routes.length ? 'ready' : 'no-route', routes, snappedPoints };
+    }, enabled && routingEnabled);
+  }
+  return { geocode, route };
+}
