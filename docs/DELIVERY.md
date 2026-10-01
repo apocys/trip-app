@@ -1,5 +1,22 @@
 # Delivery and verification
 
+## Explicit fuel detour assessment — 1 October 2026
+
+The precise planner can now compare one to three fresh, source-backed fuel stations after an explicit tap. Users enter their usual price and choose litres, consumption, time value, service time and an insertion leg. The server preserves all existing ordered points and requests a road through each chosen station. Integer-cent estimates include extra consumed fuel and time. A positive recommendation is scoped to fuel and time; unknown toll differences and station access remain visible. Add creates a planned break at the evaluated position, preserving existing stops and reservation metadata, then requires a road recheck.
+
+Private tickets bind prices and points to recent source evidence. Sample, stale-cache, shortage, expired and mismatched-grade reports cannot be costed. A final freshness audit prevents an earlier result from remaining recommended after its evidence expires during a later route request. At most three sequential route calls run, spaced one second, with no automatic retries or paid toll requests. Cancellation stops subsequent calls; the existing provider cannot cancel an upstream request already in flight. Stored route geometry is cloned once rather than duplicated.
+
+**269 Node tests and all 117 Chromium groups passed on the final v26 shell**, including 13 new fuel-detour groups and all 104 retained groups. Typecheck, 99-file syntax/JSON hygiene, build, whitespace and 15 network-isolated, read-only unprivileged container checks passed. Visual review passed at 92/100. Tests use clearly marked fixtures; they do not establish account or physical-device acceptance.
+
+An actual public-landmark case was checked with OSRM and government E10 reports: Tour Eiffel → Arc de Triomphe → Concorde, inserting the reported Clichy station after Arc de Triomphe. With test assumptions of 40 L, €2.200/L reference, 6.5 L/100km, €20/hour and ten-minute service, the routed detour showed about 7.8 km and 24.5 extra minutes, €7.39 fuel savings and −€0.78 after time. The current road remained the recommendation. The reference-price station is not routed and its service time is not modelled. Prices, entrances, traffic and full-trip costs are not guaranteed.
+
+![TEST ONLY integrated fuel comparison](assets/fuel-detour-preview.png)
+
+![Actual public-address fuel comparison with explicit test price assumptions](assets/fuel-detour-public-check.png)
+
+This is an incremental planner stage. It does not implement a complete overnight/refill/charging optimizer, prove tank range or a globally cheapest trip, install Organic Maps, release signed native apps or deploy production. The current external-navigation decision and full production goal remain unchanged. Low-zoom marker clutter and provider tile availability still need corridor/device acceptance.
+
+
 ## Reported fuel and charging on the map
 
 Explicit station searches now populate an accessible map layer with fuel/bolt icons and short reported-price/power badges. Show on map collapses the sheet and focuses a station; tapping its marker opens the matching address card. Exact geographic anchors remain unchanged. Offscreen/obstructed markers hide instead of moving to a false location; the list and Show on map retain access to overlapping locations. Nodes remain stable through ordinary renders and keyboard interaction. Language/price updates preserve the inspected camera.

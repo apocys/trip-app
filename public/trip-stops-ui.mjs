@@ -48,10 +48,10 @@ export function createTripStops({container,t,getLanguage,getParty,getDepartureDa
     try{const candidate=plannedStop(selectedPoint,{phone:pendingStay?.phone??null,sourceUrl:pendingStay?.sourceUrl??selectedPoint.sourceUrl??null,party:pendingStay?.party??null});const next=addTripStop(stops,candidate);draft={query:'',kind:'break',checkin:'',checkout:''};selectedPoint=null;pendingStay=null;matches=[];lookupStatus='';cancelLookup();stops=next;routingDirty=true;render(false);expand();onChange(getStops());onFeedback(t('tripStopAdded'));return true;}
     catch{onFeedback(t('tripStopInvalid'));return false;}
   }
-  function addBreak(candidate){
+  function addBreak(candidate,{index=stops.length}={}){
     const point=confirmedPoint(candidate?.point);if(candidate?.sandbox===true||!point){onFeedback(t('tripStopInvalid'));return false;}
     if(stops.length>=MAX_TRIP_STOPS){onFeedback(t('tripStopMax'));return false;}
-    try{const next=addTripStop(stops,plannedStop(point,{kind:'break',sourceUrl:candidate?.sourceUrl??null}));changed(next);expand();return true;}catch{onFeedback(t('tripStopInvalid'));return false;}
+    try{const next=addTripStop(stops,plannedStop(point,{kind:'break',sourceUrl:candidate?.sourceUrl??null}),index);changed(next);expand();return true;}catch{onFeedback(t('tripStopInvalid'));return false;}
   }
   function addStay(candidate){
     if(candidate?.sandbox===true){onFeedback(t('tripStopSandbox'));return false;}if(stops.length>=MAX_TRIP_STOPS){onFeedback(t('tripStopMax'));return false;}

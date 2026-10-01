@@ -7,6 +7,8 @@ import {createTollProvider} from './tolls.mjs';
 import {suggestedRoadStops} from '../shared/road-stops.mjs';
 import {createEvPriceProvider} from './ev-prices.mjs';
 import {createEvVehicleCatalog} from './ev-vehicles.mjs';
+import {validateRouteRequest} from './geography.mjs';
+import {createFuelDetourService} from './fuel-detours.mjs';
 
 const error=message=>{throw new RequestError(message,[],'INVALID_PROVIDER_REQUEST');};
 function exactKeys(input,allowed) {
@@ -23,12 +25,14 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
   const put=(store,value,expiresAt)=>{for(const [key,row]of store)if(row.expiresAt<=now())store.delete(key);if(store.size>=200)store.delete(store.keys().next().value);const token=randomBytes(24).toString('base64url');store.set(token,{...value,expiresAt});return token;};
   const imageOrigins=approvedHotelImageOrigins(env);
   const approvePhotos=hotel=>({...hotel,photos:(hotel.photos??[]).slice(0,10).map(photo=>{let displayApproved=false;try{const url=new URL(photo.url);displayApproved=!url.username&&!url.password&&imageOrigins.includes(url.origin);}catch{}return {...photo,displayApproved};})});
-  function register(result) {
+  function register(result,routeRequest=undefined) {
     if(result.status!=='ready'||!Array.isArray(result.routes)||!result.routes.length)return result;
     const time=now();for(const [key,value] of routes)if(value.expiresAt<=time)routes.delete(key);
     if(routes.size>=100)routes.delete(routes.keys().next().value);
     const token=randomBytes(24).toString('base64url'),expiresAt=time+900000;
-    routes.set(token,{routes:structuredClone(result.routes),expiresAt});
+    let request;try{if(routeRequest)request=validateRouteRequest(routeRequest);}catch{}
+    const storedResult=structuredClone(result);
+    routes.set(token,{routes:storedResult.routes,result:storedResult,request,expiresAt});
     return {...result,quoteToken:token,quoteExpiresAt:new Date(expiresAt).toISOString()};
   }
   function getRoutes(input) {
@@ -37,6 +41,7 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
     if(!entry||entry.expiresAt<=now())error('The road preview expired. Recheck it before requesting estimates.');
     return entry.routes;
   }
+  const fuelDetourService=createFuelDetourService({now,getRouteEntry:input=>{getRoutes(input);return routes.get(input.quoteToken);}});
   function stops(input) {
     exactKeys(input,['quoteToken','routeId','maxDailyDrivingHours','departureDate']);
     const route=getRoutes(input).find(route=>route.id===input.routeId);
@@ -86,5 +91,5 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
     const comparison=rankRouteCosts(estimates,profile,{valueOfTimeCentsPerHour:input.valueOfTimeCentsPerHour,maxExtraMinutes:input.maxExtraMinutes});
     return {status:'ready',routes:estimates.map(route=>({id:route.id,distanceMeters:route.distanceMeters,durationSeconds:route.durationSeconds,tollSource:route.tollSource,cost:route.cost})),comparison,fetchedAt:new Date(now()).toISOString(),disclosure:'Road and energy estimates only. Hotels, parking, detours, meals and actual charging sessions are excluded. Unknown components prevent a cheapest-total claim.'};
   }
-  return {budget,register,registerCharging,evEstimate,estimate,stops,hotelSearch,hotelDetail,hotels,capabilities:()=>({hotels:hotels.capabilities(),tolls:tolls.capabilities(),evTariffs:evPrices.capabilities(),booking:'contact-handoff'})};
+  return {budget,register,registerFuel:fuelDetourService.registerFuel,fuelDetours:fuelDetourService.fuelDetours,registerCharging,evEstimate,estimate,stops,hotelSearch,hotelDetail,hotels,capabilities:()=>({hotels:hotels.capabilities(),tolls:tolls.capabilities(),evTariffs:evPrices.capabilities(),booking:'contact-handoff'})};
 }

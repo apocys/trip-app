@@ -119,6 +119,19 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
         if(url.search)return fail(res,400,'INVALID_PROVIDER_REQUEST','The vehicle list does not accept parameters.');
         return json(res,200,await vehicleCatalog.query());
       }
+      if(url.pathname==='/api/fuel-detours') {
+        if(req.method!=='POST')return fail(res,405,'METHOD_NOT_ALLOWED','Use POST for a fuel detour comparison.');
+        if(url.search)return fail(res,400,'INVALID_PROVIDER_REQUEST','Fuel comparisons do not accept URL parameters.');
+        if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']??''))return fail(res,415,'JSON_REQUIRED','Send this request as application/json.');
+        const input=await body(req),controller=new AbortController();
+        const cancelled=()=>{if(!res.writableEnded)controller.abort();};
+        res.once('close',cancelled);
+        try {
+          const result=await liveServices.fuelDetours(input,{route:value=>geographyProvider.route(value),signal:controller.signal});
+          if(!controller.signal.aborted)return json(res,200,result);
+          return;
+        } finally {res.removeListener('close',cancelled);}
+      }
       if (['/api/hotels/search','/api/hotels/detail','/api/trip-estimates','/api/trip-stops','/api/ev/session-estimates'].includes(url.pathname)) {
         if(req.method!=='POST')return fail(res,405,'METHOD_NOT_ALLOWED','Use POST for this provider request.');
         if(url.search)return fail(res,400,'INVALID_PROVIDER_REQUEST','Provider requests do not accept URL parameters.');
@@ -165,7 +178,7 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
         const input = validateRouteRequest(await body(req));
         const result = await geographyProvider.route(input);
         if (result.status === 'busy') res.setHeader('Retry-After', '1');
-        return json(res, 200, liveServices.register(result));
+        return json(res, 200, liveServices.register(result,input));
       }
       if (url.pathname === '/api/charging') {
         if(req.method !== 'GET')return fail(res,405,'METHOD_NOT_ALLOWED','Use GET for charging discovery.');
@@ -182,7 +195,7 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
         let input;
         try { input = parseFuelSearch(url.searchParams); }
         catch { return fail(res, 400, 'INVALID_QUERY', 'Choose a supported city or one longitude, latitude and optional radiusKm from 1 to 25, with a supported fuel grade.'); }
-        return json(res, 200, await fuelProvider.query(input.search, input.fuel));
+        return json(res, 200, liveServices.registerFuel(await fuelProvider.query(input.search,input.fuel),input.search));
       }
       if (url.pathname === '/api/places') {
         if (req.method !== 'GET') return fail(res, 405, 'METHOD_NOT_ALLOWED', 'Use GET for the contact directory.');

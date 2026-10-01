@@ -5,14 +5,14 @@ import {FUEL_GRADES,FUEL_SOURCE_URL,fuelSearchPoints,fuelSearchUrl,fuelStationPo
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /** Explicit, cancellable reported-price lookup; no automatic paid routing or cost adoption. */
-export function createFuelSearch({container,controls,button,t,getLanguage,getContext,onAddBreak,onFeedback,onResults=items=>{},onSearch=()=>{},onShowMap=id=>{}}) {
+export function createFuelSearch({container,controls,button,t,getLanguage,getContext,onAddBreak,onFeedback,onResults=items=>{},onData=data=>{},onSearch=()=>{},onShowMap=id=>{}}) {
   let contextKey='',selected='destination',grade='E10',vehicle='',data=null,status='',controller=null,generation=0,searchLabel='';
   const stamp=value=>{const date=new Date(value);return value&&Number.isFinite(date.getTime())?new Intl.DateTimeFormat(getLanguage()==='fr'?'fr-FR':'en-GB',{dateStyle:'short',timeStyle:'short'}).format(date):t('unknown');};
   const context=()=>{const current=getContext();return {...current,points:fuelSearchPoints(current)};};
   function cancel(){generation++;controller?.abort();controller=null;button.disabled=false;}
   function invalidate(message=''){cancel();data=null;status=message;renderResults();}
   function renderResults(){
-    const current=context(),markers=data&&!controller?fuelDiscoveryMarkers(data.stations,{grade,sample:current.sample,language:getLanguage(),status:data.status}):[];onResults(markers);button.disabled=Boolean(controller)||current.vehicle==='ev'||(!current.sample&&!current.points.length);
+    const current=context(),markers=data&&!controller?fuelDiscoveryMarkers(data.stations,{grade,sample:current.sample,language:getLanguage(),status:data.status}):[];onResults(markers);onData(data&&!controller&&!current.sample?data:null);button.disabled=Boolean(controller)||current.vehicle==='ev'||(!current.sample&&!current.points.length);
     button.setAttribute('aria-busy',String(Boolean(controller)));
     if(current.vehicle==='ev'){container.innerHTML=`<p class="field-note">${escape(t('fuelNoEv'))}</p>`;return;}
     if(controller){container.innerHTML=`<div class="fuel-search-status" role="status">${icon('fuel')}<span>${escape(t('fuelLoading'))}</span><button type="button" class="text-button" data-fuel-cancel>${escape(t('fuelCancel'))}</button></div>`;return;}

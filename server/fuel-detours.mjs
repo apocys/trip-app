@@ -1,0 +1,128 @@
+import {randomBytes} from 'node:crypto';
+import {RequestError} from '../shared/planner.mjs';
+import {assessFuelDetour,rankFuelDetours} from '../shared/fuel-detour.mjs';
+import {FUEL_SOURCE} from './fuel.mjs';
+import {validateRouteRequest,validCoordinates,ROUTE_SOURCE,TOMTOM_ROUTE_SOURCE} from './geography.mjs';
+
+const ROAD_TTL=900000,FUEL_TTL=600000,PRICE_TTL=86400000;
+const fail=message=>{throw new RequestError(message,[],'INVALID_PROVIDER_REQUEST');};
+const text=value=>typeof value==='string'&&value.trim().length>=3&&value.length<=240&&!/[\u0000-\u001f\u007f]/.test(value);
+const fresh=(timestamp,clock,ttl)=>typeof timestamp==='string'&&Number.isFinite(Date.parse(timestamp))&&clock-Date.parse(timestamp)>=0&&clock-Date.parse(timestamp)<=ttl;
+const integer=(value,min,max)=>Number.isSafeInteger(value)&&value>=min&&value<=max;
+const decimal=(value,min,max)=>typeof value==='number'&&Number.isFinite(value)&&value>=min&&value<=max&&Math.abs(value*1000-Math.round(value*1000))<1e-8;
+const token=value=>typeof value==='string'&&/^[A-Za-z0-9_-]{32}$/.test(value);
+const samePoint=(a,b)=>a?.label===b?.label&&validCoordinates(a?.coordinates)&&validCoordinates(b?.coordinates)&&a.coordinates.every((value,index)=>value===b.coordinates[index]);
+const points=request=>[request.origin,...(request.waypoints??[]),request.destination];
+const sameCoordinates=(a,b)=>a.every((value,index)=>value===b[index]);
+const roadSource=result=>result?.status==='ready'&&result.dataMode==='provider-reference'&&['reference','configured'].includes(result.providerMode)&&[ROUTE_SOURCE.url,TOMTOM_ROUTE_SOURCE.url,'https://project-osrm.org/'].includes(result.source?.url);
+const pause=(milliseconds,signal)=>new Promise(resolve=>{
+  if(milliseconds<=0||signal?.aborted){resolve(undefined);return;}
+  const done=()=>{clearTimeout(timer);signal?.removeEventListener('abort',done);resolve(undefined);};
+  const timer=setTimeout(done,milliseconds);signal?.addEventListener('abort',done,{once:true});
+});
+function orderedGeometry(coordinates,request) {
+  const requested=points(request);
+  const distance=(point,a,b=a)=>{
+    const scale=111195,cos=Math.cos(point[1]*Math.PI/180);
+    const x1=(a[0]-point[0])*cos*scale,y1=(a[1]-point[1])*scale,x2=(b[0]-point[0])*cos*scale,y2=(b[1]-point[1])*scale;
+    const dx=x2-x1,dy=y2-y1,denominator=dx*dx+dy*dy;
+    const fraction=denominator?Math.max(0,Math.min(1,-(x1*dx+y1*dy)/denominator)):0;
+    return {metres:Math.hypot(x1+fraction*dx,y1+fraction*dy),fraction};
+  };
+  if(distance(requested[0].coordinates,coordinates[0]).metres>1001||distance(requested.at(-1).coordinates,coordinates.at(-1)).metres>1001)return false;
+  let progress=0;
+  for(const point of requested.slice(1,-1)){
+    let best=null;
+    for(let index=Math.floor(progress);index<coordinates.length-1;index++){
+      const match=distance(point.coordinates,coordinates[index],coordinates[index+1]),position=index+match.fraction;
+      if(position+1e-9>=progress&&(!best||match.metres<best.metres))best={metres:match.metres,position};
+    }
+    if(!best||best.metres>1001)return false;
+    progress=best.position;
+  }
+  return true;
+}
+function validRoad(route,count) {
+  if(!route||!text(route.id)||!integer(route.distanceMeters,1,50000000)||!integer(route.durationSeconds,1,10000000)||route.geometry?.type!=='LineString'||!Array.isArray(route.geometry.coordinates)||route.geometry.coordinates.length<2||route.geometry.coordinates.length>20000||!route.geometry.coordinates.every(validCoordinates))return false;
+  if(!Array.isArray(route.legs)||route.legs.length!==count-1||!route.legs.every(leg=>integer(leg.distanceMeters,0,50000000)&&integer(leg.durationSeconds,0,10000000)))return false;
+  return Math.abs(route.legs.reduce((sum,leg)=>sum+leg.distanceMeters,0)-route.distanceMeters)<=count&&Math.abs(route.legs.reduce((sum,leg)=>sum+leg.durationSeconds,0)-route.durationSeconds)<=count;
+}
+function validRoadResult(result,request,clock) {
+  return roadSource(result)&&fresh(result.fetchedAt,clock,ROAD_TTL)&&samePoint(result.origin,request.origin)&&samePoint(result.destination,request.destination)&&Array.isArray(result.waypoints)&&result.waypoints.length===(request.waypoints??[]).length&&result.waypoints.every((point,index)=>samePoint(point,request.waypoints[index]));
+}
+export function validateFuelDetourInput(input) {
+  const keys=['quoteToken','routeId','fuelToken','stationIds','insertionAfterStop','kind','litres','baselinePriceMilliEurosPerLitre','consumptionPer100','valueOfTimeCentsPerHour','maxExtraMinutes','serviceMinutes'];
+  if(!input||typeof input!=='object'||Array.isArray(input)||Object.keys(input).length!==keys.length||Object.keys(input).some(key=>!keys.includes(key)))fail('Send the supported fuel comparison fields.');
+  if(!token(input.quoteToken)||!token(input.fuelToken)||!text(input.routeId)||!Array.isArray(input.stationIds)||input.stationIds.length<1||input.stationIds.length>3||new Set(input.stationIds).size!==input.stationIds.length||!input.stationIds.every(id=>text(id)&&id.length<=100))fail('Choose up to three stations from a current precise search.');
+  if(!['petrol','diesel'].includes(input.kind)||!integer(input.insertionAfterStop,0,7)||!decimal(input.litres,0.1,150)||!integer(input.baselinePriceMilliEurosPerLitre,1,9999)||!decimal(input.consumptionPer100,0.001,50)||!integer(input.valueOfTimeCentsPerHour,0,100000)||!integer(input.maxExtraMinutes,0,180)||!integer(input.serviceMinutes,0,60))fail('Choose valid fuel amounts, consumption and time preferences.');
+  return input;
+}
+function validStation(station,fuel,clock) {
+  return station&&text(station.id)&&station.id.length<=100&&text(station.address)&&text(station.city)&&!/^[-+\d.,()\s]+$/.test(station.address)&&station.fuel===fuel&&station.sourceUrl===FUEL_SOURCE&&station.freshness==='reported-within-24h'&&fresh(station.observedAt,clock,PRICE_TTL)&&fresh(station.fetchedAt,clock,FUEL_TTL)&&station.stockStatus!=='reported-shortage'&&integer(station.priceMilliEurosPerLitre,1,9999)&&validCoordinates([station.coordinates?.lon,station.coordinates?.lat]);
+}
+/** Private short-lived tickets bind station prices and coordinates to the bounded source search. */
+export function createFuelDetourService({now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null)}={}) {
+  const searches=new Map();
+  function registerFuel(result,search) {
+    const clock=now();
+    if(result?.status!=='ready'||result.searchMode!=='coordinates'||result.reportedPricesOnly!==true||result.sourceUrl!==FUEL_SOURCE||!search||typeof search!=='object'||!validCoordinates(search.coordinates)||!validCoordinates(result.coordinates)||!sameCoordinates(result.coordinates,search.coordinates)||!fresh(result.fetchedAt,clock,FUEL_TTL)||!['E10','SP95','SP98','E85','Gazole'].includes(result.fuel)||!Array.isArray(result.stations)||result.stations.length>20)return result;
+    const rows=result.stations.filter(station=>validStation(station,result.fuel,clock));
+    const ids=new Set(rows.map(station=>station.id));
+    if(!rows.length||ids.size!==rows.length)return result;
+    for(const [key,value]of searches)if(value.expiresAt<=clock)searches.delete(key);
+    if(searches.size>=100)searches.delete(searches.keys().next().value);
+    const fuelToken=randomBytes(24).toString('base64url'),expiresAt=clock+FUEL_TTL;
+    searches.set(fuelToken,{stations:structuredClone(rows),fuel:result.fuel,expiresAt,fetchedAt:result.fetchedAt});
+    return {...result,fuelToken,fuelExpiresAt:new Date(expiresAt).toISOString(),eligibleStationIds:[...ids]};
+  }
+  async function fuelDetours(raw,{route=/** @type {((input:any)=>Promise<any>)|null} */(null),signal=/** @type {AbortSignal|null} */(null)}={}) {
+    const input=validateFuelDetourInput(raw),clock=now();
+    if(typeof getRouteEntry!=='function')fail('Recheck a precise road before comparing fuel detours.');
+    const entry=getRouteEntry(input),search=searches.get(input.fuelToken);
+    if(!entry?.request||entry.expiresAt<=clock||!validRoadResult(entry.result,entry.request,clock))fail('Recheck a precise road before comparing fuel detours.');
+    if(!search||search.expiresAt<=clock||!fresh(search.fetchedAt,clock,FUEL_TTL))fail('Recheck reported fuel prices before comparing detours.');
+    if((input.kind==='diesel')!==(search.fuel==='Gazole'))fail('The fuel grade must match the chosen vehicle kind.');
+    const original=validateRouteRequest(entry.request),originalPoints=points(original),stops=original.waypoints??[];
+    if(stops.length>7||input.insertionAfterStop>stops.length)fail('Choose an insertion position within a road with at most seven existing stops.');
+    const baseline=entry.routes.find(candidate=>candidate.id===input.routeId);
+    if(!validRoad(baseline,originalPoints.length)||!orderedGeometry(baseline.geometry.coordinates,original))fail('Choose a complete road from the current preview.');
+    const selected=input.stationIds.map(id=>search.stations.find(station=>station.id===id));
+    if(selected.some(station=>!validStation(station,search.fuel,clock)||originalPoints.some(point=>sameCoordinates(point.coordinates,[station.coordinates.lon,station.coordinates.lat]))))fail('Choose distinct stations with current reported prices and precise addresses.');
+    if(new Set(selected.map(station=>`${station.coordinates.lon},${station.coordinates.lat}`)).size!==selected.length)fail('Choose stations at distinct reported map points.');
+    if(typeof route!=='function')fail('Routing must be connected to compare fuel detours.');
+    const results=[];let lastStart=0;
+    for(const station of selected) {
+      const unknown=reason=>({stationId:station.id,status:'unknown',reason,totalTripCostCents:null});
+      if(signal?.aborted){results.push(unknown('cancelled'));continue;}
+      // The existing routing lane requires one second between request starts, including cache hits.
+      // This spaces only the explicitly selected comparisons; failures are never retried.
+      if(lastStart)await pause(Math.max(0,1000-(Date.now()-lastStart)),signal);
+      if(signal?.aborted){results.push(unknown('cancelled'));continue;}
+      if(entry.expiresAt<=now()||search.expiresAt<=now()||!fresh(entry.result.fetchedAt,now(),ROAD_TTL)||!validStation(station,search.fuel,now())){results.push(unknown('expired'));continue;}
+      const stationPoint={label:`${station.address.trim()}, ${station.city.trim()}`,coordinates:[station.coordinates.lon,station.coordinates.lat]};
+      const request={...original,waypoints:[...stops.slice(0,input.insertionAfterStop),stationPoint,...stops.slice(input.insertionAfterStop)]};
+      let response;
+      lastStart=Date.now();
+      try { response=await route(request); } catch { results.push(unknown('routing-unavailable'));continue; }
+      if(signal?.aborted){results.push(unknown('cancelled'));continue;}
+      if(entry.expiresAt<=now()||search.expiresAt<=now()||!fresh(entry.result.fetchedAt,now(),ROAD_TTL)||!validStation(station,search.fuel,now())){results.push(unknown('expired'));continue;}
+      if(!validRoadResult(response,request,now())||response.source.url!==entry.result.source.url){results.push(unknown('routing-unavailable'));continue;}
+      const candidates=(response.routes??[]).slice(0,3).filter(candidate=>validRoad(candidate,points(request).length)&&orderedGeometry(candidate.geometry.coordinates,request)).sort((a,b)=>a.durationSeconds-b.durationSeconds||a.distanceMeters-b.distanceMeters||a.id.localeCompare(b.id));
+      if(!candidates.length){results.push(unknown('routing-unavailable'));continue;}
+      const candidate=candidates[0];
+      const assessment=assessFuelDetour(baseline,candidate,{...input,stationId:station.id,stationPriceMilliEurosPerLitre:station.priceMilliEurosPerLitre});
+      results.push({...assessment,stationId:station.id,stationLabel:stationPoint.label,fuel:search.fuel,observedAt:station.observedAt,sourceUrl:station.sourceUrl,routeSource:response.source,fetchedAt:response.fetchedAt,routeRequest:request,route:candidate,stationAccess:'unverified',reachability:'unverified',totalTripCostCents:null});
+    }
+    // A later station request can outlive an earlier row's price or route ticket.
+    // Rank only evidence that is still current at the time the complete response is issued.
+    const responseTime=now(),audited=results.map(result=>{
+      if(result.status!=='ready')return result;
+      if(signal?.aborted)return {stationId:result.stationId,status:'unknown',reason:'cancelled',totalTripCostCents:null};
+      const station=search.stations.find(value=>value.id===result.stationId);
+      if(entry.expiresAt<=responseTime||search.expiresAt<=responseTime||!validRoadResult(entry.result,entry.request,responseTime)||!fresh(search.fetchedAt,responseTime,FUEL_TTL)||!validStation(station,search.fuel,responseTime)||!('fetchedAt' in result)||!fresh(result.fetchedAt,responseTime,ROAD_TTL))return {stationId:result.stationId,status:'unknown',reason:'expired',totalTripCostCents:null};
+      return result;
+    });
+    return {status:signal?.aborted?'cancelled':'ready',results:audited,comparison:rankFuelDetours(audited),fetchedAt:new Date(responseTime).toISOString(),scope:'selected-stations-fuel-and-time-only',stationAccess:'unverified',reachability:'unverified',totalTripCostCents:null,disclosure:'Reported prices and routed detours to the reported station vicinity only. Legal entrances and last-mile station access are unverified. Unknown toll changes, tank range, fuel compatibility beyond vehicle kind, opening, stock and whole-trip costs are not verified.'};
+  }
+  return {registerFuel,fuelDetours};
+}

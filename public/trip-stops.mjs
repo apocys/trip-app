@@ -69,10 +69,11 @@ export function normalizeTripStops(input) {
   return stops;
 }
 
-export function addTripStop(current, candidate) {
+export function addTripStop(current, candidate, index = current?.length) {
   const stops = normalizeTripStops(current);
   if (stops.length >= MAX_TRIP_STOPS) throw new RangeError('A trip can have at most eight stops.');
-  return normalizeTripStops([...stops, candidate]);
+  if (!Number.isInteger(index) || index < 0 || index > stops.length) throw new RangeError('Choose an insertion position within the trip.');
+  return normalizeTripStops([...stops.slice(0,index), candidate, ...stops.slice(index)]);
 }
 
 export function removeTripStop(current, id) {

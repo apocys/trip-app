@@ -4,6 +4,14 @@ import { MAX_TRIP_STOPS, normalizeTripStops, addTripStop, removeTripStop, moveTr
 
 const stop = (id = 'stay-1', changes = {}) => ({ id, point: { label: '  Hôtel  des Voyageurs, Beaune  ', coordinates: [4.84, 47.02] }, kind: 'stay', reservation: 'planned', checkin: null, checkout: null, phone: '+33380123456', sourceUrl: 'https://hotel.example/', party: { adults: 2, children: 1, rooms: 1 }, ...changes });
 
+test('evaluated fuel insertion preserves existing stops and confirmed reservation metadata',()=>{
+  const current=[stop('stay',{reservation:'confirmed',checkin:'2026-10-01',checkout:'2026-10-02'}),stop('break',{kind:'break'})];
+  const result=addTripStop(current,stop('fuel',{kind:'break'}),1);
+  assert.deepEqual(result.map(item=>item.id),['stay','fuel','break']);assert.deepEqual(result[0],normalizeTripStops(current)[0]);assert.equal(current.length,2);
+  assert.deepEqual(addTripStop(current,stop('fuel'),0).map(item=>item.id),['fuel','stay','break']);
+  for(const index of [-1,3,0.5,NaN])assert.throws(()=>addTripStop(current,stop('fuel'),index));
+});
+
 test('normalization returns a safe independent clone with human labels and user-reported reservation metadata', () => {
   const input = [stop('a', { reservation: 'confirmed', checkin: '2026-10-01', checkout: '2026-10-02' })];
   const normalized = normalizeTripStops(input);
