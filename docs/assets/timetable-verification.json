@@ -1,0 +1,88 @@
+{
+  "date": "2026-10-01",
+  "releaseShell": "v32",
+  "nodeTests": {
+    "passed": 309,
+    "failed": 0
+  },
+  "browserGroups": {
+    "newTimetable": 18,
+    "retained": 150,
+    "totalPassed": 168,
+    "failed": 0
+  },
+  "hygieneFiles": 111,
+  "typecheck": "passed",
+  "build": "passed",
+  "whitespace": "passed",
+  "container": {
+    "status": "pass",
+    "checks": 21,
+    "names": [
+      "health",
+      "honest handoff scope and readiness",
+      "driving-engine.mjs",
+      "driving-ui.mjs",
+      "driving-i18n.mjs",
+      "driving.css",
+      "driving-map.css",
+      "fuel-detour-ui.mjs",
+      "fuel-detour-i18n.mjs",
+      "fuel-detour.css",
+      "discovery-layout.mjs",
+      "driving-stretches.mjs",
+      "trip-schedule.mjs",
+      "trip-schedule-ui.mjs",
+      "trip-schedule-i18n.mjs",
+      "trip-schedule.css",
+      "driving shell",
+      "v32 offline shell",
+      "production reference disabled",
+      "route validation",
+      "new asset no sniff"
+    ],
+    "network": "none",
+    "readOnly": true,
+    "uid": 1000
+  },
+  "visualVerdict": {
+    "score": 92,
+    "verdict": "pass",
+    "category_match": true,
+    "differences": [
+      "Timetable totals and stop cards follow the existing cream/green map-led design with pin, clock, car and stay/break icons.",
+      "Compact phones retain a scrollable trip pane and map area; full timetable is visible on desktop. Native date controls follow browser/device locale while formatted event clocks use the selected zone and UI language."
+    ],
+    "suggestions": [],
+    "reasoning": "English/French fixtures preserve 44px controls, readable wrapped addresses and compact totals. Numeric-keyboard pause entry prevents wheel edits, and global warnings no longer duplicate row-specific needs."
+  },
+  "publicSourceCheck": {
+    "points": [
+      "Tour Eiffel",
+      "Ch\u00e2teau de Fontainebleau",
+      "Place Carnot 21200 Beaune",
+      "Place Bellecour 69002 Lyon"
+    ],
+    "roadSource": "OSRM FOSSGIS reference server",
+    "distanceKm": 472.1,
+    "approximateDriving": "5h25",
+    "explicitAssumptions": {
+      "departureLocal": "2026-10-08T08:00",
+      "timeZone": "Europe/Paris",
+      "pauseMinutes": [
+        30,
+        45
+      ]
+    },
+    "displayedEstimatedArrival": "8 October 14:40 Paris time",
+    "displayedCeilingElapsed": "6h41",
+    "savedAndReopened": "passed",
+    "scope": "Public-source planning plus explicit test timing assumptions; no personal GPS, booking, traffic or verified rest."
+  },
+  "openGates": [
+    "Production host and approved provider accounts/rights",
+    "Signed native releases and physical external-app/date-keyboard acceptance",
+    "Venue-zone/window/access/rest validation and activity overlap",
+    "Whole-trip energy and cost optimizer"
+  ]
+}

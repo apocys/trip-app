@@ -1,0 +1,67 @@
+import {icon} from './icons.mjs';
+import {normalizeTripStops,tripWaypointPoints} from './trip-stops.mjs';
+import {emptyTripSchedule,normalizeTripSchedule,scheduleForStops,assessTripSchedule} from './trip-schedule.mjs';
+
+const escape=value=>String(value??'').replace(/[&<>"']/g,character=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
+const zoneKeys={'Europe/Paris':'scheduleParis','Europe/Madrid':'scheduleMadrid','Europe/London':'scheduleLondon',UTC:'scheduleUtc'};
+const issueKeys={'departure-missing':'scheduleDepartureMissing','local-time-invalid':'scheduleLocalInvalid','local-time-ambiguous':'scheduleLocalAmbiguous','break-missing':'scheduleBreakMissing','break-invalid':'scheduleBreakInvalid','next-departure-missing':'scheduleNextMissing','departure-before-arrival':'scheduleBefore','date-conflict':'scheduleDates','source-unknown':'scheduleSource'};
+
+/** Explicit device-local assumptions; this controller never requests a provider or device. */
+export function createTripSchedule({container,t,getLanguage,getStops,getDepartureDate,onDepartureDate}) {
+ let snapshot=null,settings=emptyTripSchedule(),signature='',inputIssues=new Map();
+ const q=selector=>container.querySelector(selector);
+ const stops=()=>normalizeTripStops(getStops());
+ function current(){settings=scheduleForStops(settings,stops());return settings;}
+ function timeLabel(instant){
+  if(!instant)return t('scheduleUnknown');
+  return new Intl.DateTimeFormat(getLanguage()==='fr'?'fr-FR':'en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:settings.timeZone}).format(new Date(instant));
+ }
+ function duration(seconds){const minutes=Math.ceil(seconds/60);return `${Math.floor(minutes/60)}h ${String(minutes%60).padStart(2,'0')}`;}
+ function assessment(){
+  const list=stops();
+  if(!snapshot||snapshot.result?.dataMode!=='provider-reference'||JSON.stringify(snapshot.result.waypoints??[])!==JSON.stringify(tripWaypointPoints(list)))return null;
+  return assessTripSchedule(snapshot.result.routes?.find(route=>route.id===snapshot.selectedRouteId),list,current(),{departureDate:getDepartureDate()});
+ }
+ function warning(code){return `<span class="schedule-warning" data-schedule-issue="${escape(code)}">${icon('info')}${escape(t(issueKeys[code]??'scheduleUnknown'))}</span>`;}
+ function renderResult(){
+  const result=assessment(),output=q('[data-schedule-results]');if(!output)return;
+  const date=q('[data-schedule-date]');if(date&&date!==document.activeElement)date.value=getDepartureDate();
+  const summary=q('[data-schedule-summary]');if(summary)summary.textContent=result?.status==='estimated'?`${t('scheduleArrival')} · ${timeLabel(result.destinationInstant)}`:t(result?.status==='conflict'?'scheduleConflict':result?.departureInstant?'scheduleMissing':'scheduleSet');
+  output.innerHTML=`${snapshot?.historical?`<p class="schedule-history" data-schedule-history>${icon('info')}${escape(t('scheduleHistory'))}</p>`:''}<p class="schedule-clock">${escape(t('scheduleZoneScope'))} <b>${escape(t(zoneKeys[settings.timeZone]))}</b> · ${escape(settings.timeZone)}</p><div class="schedule-totals">${result?.status==='estimated'?`<span>${icon('pin')}<span>${escape(t('scheduleArrival'))}<strong data-schedule-arrival>${escape(timeLabel(result.destinationInstant))}</strong></span></span><span>${icon('clock')}<span>${escape(t('scheduleElapsed'))}<strong data-schedule-elapsed>${escape(duration(result.elapsedSeconds))}</strong></span></span>`:''}${result?.drivingSeconds!==null&&result?.drivingSeconds!==undefined?`<span>${icon('car')}<span>${escape(t('scheduleDriving'))}<strong>${escape(duration(result.drivingSeconds))}</strong></span></span>`:''}</div>${(result?.issues??['source-unknown']).filter(code=>!result?.rows.some(row=>row.issues.includes(code))).map(warning).join('')}<p class="schedule-scope">${escape(t('scheduleScope'))}</p>`;
+  for(const [index,stop]of stops().entries()){
+   const row=result?.rows.find(item=>item.stopId===stop.id),target=q(`[data-schedule-stop-time="${index}"]`);
+   if(target)target.innerHTML=`<span>${escape(t('scheduleArrive'))} <b>${escape(timeLabel(row?.arrivalInstant))}</b></span><span>${escape(t('scheduleLeave'))} <b>${escape(timeLabel(row?.departureInstant))}</b></span>${[...(row?.issues??[]).filter(code=>!inputIssues.has(stop.id)||!['break-missing','next-departure-missing'].includes(code)),...(inputIssues.has(stop.id)?[inputIssues.get(stop.id)]:[])].map(warning).join('')}`;
+  }
+ }
+ function render(){
+  current();container.hidden=!snapshot;if(!snapshot)return;
+  const list=stops();for(const id of inputIssues.keys())if(!list.some(stop=>stop.id===id))inputIssues.delete(id);const nextSignature=JSON.stringify([getLanguage(),list.map(stop=>[stop.id,stop.kind,stop.point.label])]);
+  if(signature!==nextSignature||!q('[data-schedule-panel]')){
+   const open=q('[data-schedule-panel]')?.open??false;signature=nextSignature;
+   container.innerHTML=`<details class="trip-schedule" data-schedule-panel ${open?'open':''}><summary>${icon('clock')}<span>${escape(t('scheduleTitle'))}<small data-schedule-summary></small></span>${icon('chevron')}</summary><div class="schedule-body"><div class="schedule-start"><label for="schedule-date">${escape(t('scheduleDeparture'))}<input id="schedule-date" data-schedule-date type="date" value="${escape(getDepartureDate())}"></label><label for="schedule-time">${escape(t('scheduleTime'))}<input id="schedule-time" data-schedule-time type="time" step="60" value="${escape(settings.departureTime)}"></label></div><label class="schedule-zone" for="schedule-zone">${escape(t('scheduleZone'))}<select id="schedule-zone" data-schedule-zone>${Object.entries(zoneKeys).map(([zone,key])=>`<option value="${zone}" ${settings.timeZone===zone?'selected':''}>${escape(t(key))} · ${escape(zone)}</option>`).join('')}</select></label><div data-schedule-results aria-live="polite"></div><ol class="schedule-stops">${list.map((stop,index)=>{const row=settings.stops.find(item=>item.stopId===stop.id);return `<li data-schedule-stop="${index}"><div class="schedule-place">${icon(stop.kind==='stay'?'bed':'coffee')}<strong>${escape(stop.point.label)}</strong></div><div class="schedule-stop-times" data-schedule-stop-time="${index}"></div>${stop.kind==='stay'?`<label for="schedule-stop-${index}">${escape(t('scheduleNext'))}<input id="schedule-stop-${index}" data-schedule-next="${index}" type="datetime-local" step="60" min="2020-01-01T00:00" max="2100-12-31T23:59" value="${escape(row.nextDepartureLocal)}"></label>`:`<label for="schedule-stop-${index}">${escape(t('scheduleBreak'))}<input id="schedule-stop-${index}" data-schedule-break="${index}" type="text" inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" autocomplete="off" value="${row.breakMinutes??''}"></label>`}</li>`;}).join('')}</ol><button type="button" class="schedule-clear" data-schedule-clear>${icon('close')}${escape(t('scheduleClear'))}</button></div></details>`;
+  }
+  renderResult();
+ }
+ function input(event){
+  const target=event.target;if(!(target instanceof HTMLInputElement||target instanceof HTMLSelectElement))return;
+  current();
+  if(target.hasAttribute('data-schedule-date'))onDepartureDate(target.value);
+  else if(target.hasAttribute('data-schedule-time'))settings.departureTime=target.value||null;
+  else if(target.hasAttribute('data-schedule-zone'))settings.timeZone=target.value;
+  else if(target.hasAttribute('data-schedule-break')||target.hasAttribute('data-schedule-next')){
+   const index=Number(target.dataset.scheduleBreak??target.dataset.scheduleNext),stop=stops()[index],row=settings.stops.find(item=>item.stopId===stop?.id);if(!row)return;
+   inputIssues.delete(stop.id);
+   if(target.hasAttribute('data-schedule-break')){const raw=target.value.trim(),value=/^[0-9]{1,4}$/.test(raw)?Number(raw):null;row.breakMinutes=value!==null&&value<=1440?value:null;if(raw&&row.breakMinutes===null)inputIssues.set(stop.id,'break-invalid');}
+   else {row.nextDepartureLocal=target.value||null;try{normalizeTripSchedule(settings,stops());}catch{row.nextDepartureLocal=null;inputIssues.set(stop.id,'local-time-invalid');}}
+  }
+  renderResult();
+ }
+ container.addEventListener('input',input);container.addEventListener('change',input);
+ container.addEventListener('click',event=>{const button=event.target instanceof Element?event.target.closest('[data-schedule-clear]'):null;if(!button)return;settings=emptyTripSchedule(stops());inputIssues.clear();signature='';render();q('[data-schedule-time]')?.focus();});
+ return {
+  getSettings(){return structuredClone(current());},
+  setSettings(value){inputIssues.clear();try{settings=normalizeTripSchedule(value,stops());}catch{settings=emptyTripSchedule(stops());}signature='';render();},
+  setSnapshot(value){snapshot=value;render();},render,
+  reset(){settings=emptyTripSchedule(stops());inputIssues.clear();signature='';render();},
+ };
+}

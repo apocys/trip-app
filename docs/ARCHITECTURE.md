@@ -126,6 +126,8 @@ The current precise-route stop layer supports up to eight ordered stays/breaks. 
 
 Precise drafts persist a whitelisted historical road/leg/stop snapshot, excluding provider tickets, inventory and quoted prices. Google exports split ordered points into conservative mobile-size chunks; share/copy preserve all chunks, while Apple/Waze offer every leg. This is route-aware manual planning, not the complete stop/energy candidate optimizer described below.
 
+The implemented `trip-schedule.mjs` kernel adds an independent version-1 timing sidecar: explicit clock zone/start time plus stop-ID pause minutes or next-departure local timestamps. `trip-schedule-ui.mjs` binds assessment to the exact source waypoint order and existing departure date. Arithmetic uses UTC instants; every clock is displayed in the chosen pilot zone. Strict local-time round trips reject DST gaps/overlaps. Missing or conflicting timings block all subsequent clocks, including known later stay departures. The kernel bounds elapsed time to 366 days and modern pilot dates to 2020–2100. Storage preserves only explicit normalized assumptions; removing a stop prunes its row and new IDs start unset. Stop/provider schemas and routing fingerprints do not include timetable inputs. This does not model verified rest, venue time zones, opening/check-in windows, queues or activity overlap; those remain optimizer requirements below.
+
 The following are **future production contracts**, not existing API aliases:
 
 | Endpoint | Purpose | Important behavior |

@@ -76,6 +76,8 @@ An existing subscription may make a marginal session cheap, while purchasing the
 
 ### Planning assumptions must not become safety assurances
 
+The explicit timetable now handles UTC arithmetic, selected pilot-zone DST gaps/overlaps, midnight, missing stop durations and user stay-date conflicts. It stores only entered assumptions. This reduces clock errors but does not validate venue time zones, real rest, traffic, opening/check-in windows or activity overlap; these remain live-release and optimizer gates.
+
 Comfort preferences are chosen by the traveller. Miloroute cannot tell whether a driver is alert, guarantee that a car park is safe, or replace road signs and official restrictions. “Need a break now” should favor reachable lawful stops and clearly state information quality. Avoid pressure such as “save €4 by driving another hour” when it conflicts with a chosen break limit.
 
 ### “Optimized” has a computational scope

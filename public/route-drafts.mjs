@@ -1,5 +1,6 @@
 import { validPoint } from './locations.mjs';
 import {normalizeTripStops,tripWaypointPoints} from './trip-stops.mjs';
+import {normalizeTripSchedule} from './trip-schedule.mjs';
 const key='miloroute.road-drafts.v1';
 export function validRoadSnapshot(snapshot) {
   try {
@@ -20,7 +21,11 @@ function preferencesForStorage(request) {
   const {destination,departureDate,party,vehicle,preferences}=request;
   return {destination,departureDate,party:{adults:party.adults,children:party.children,rooms:party.rooms},vehicle:{kind:vehicle.kind},preferences:{maxDailyDrivingHours:preferences.maxDailyDrivingHours,maxContinuousDrivingMinutes:preferences.maxContinuousDrivingMinutes,overnightBudgetCents:preferences.overnightBudgetCents,foodPreferences:[...preferences.foodPreferences],requiredAmenities:[...preferences.requiredAmenities],requireEvCharging:preferences.requireEvCharging}};
 }
-/** Explicit device-local history stores roads and user notes, never provider quotes or tickets. */
+/** Invalid optional timing assumptions are omitted without discarding a valid road. */
+function scheduleForStorage(snapshot,stops) {
+  try {return Object.hasOwn(snapshot,'schedule')?{schedule:normalizeTripSchedule(snapshot.schedule,stops)}:{};}catch{return {};}
+}
+/** Explicit device-local history stores roads and user notes, never provider quotes, tickets or calculated arrival times. */
 export function roadSnapshotForStorage(snapshot) {
   if(!validRoadSnapshot(snapshot))throw new TypeError('Invalid road snapshot.');
   const point=value=>({label:value.label,coordinates:[...value.coordinates],...(typeof value.id==='string'&&value.id.length<=100?{id:value.id}:{}),...(value.source&&typeof value.source.name==='string'&&publicSourceUrl(value.source.url)?{source:{name:value.source.name.slice(0,240),url:publicSourceUrl(value.source.url)}}:{})});
@@ -28,7 +33,7 @@ export function roadSnapshotForStorage(snapshot) {
   const source={};
   for(const key of ['name','attribution'])if(typeof result.source?.[key]==='string'&&result.source[key].length<=1000)source[key]=result.source[key];
   for(const key of ['url','fixMapUrl','termsUrl']){const url=publicSourceUrl(result.source?.[key]);if(url)source[key]=url;}
-  return {origin:point(snapshot.origin),destination:point(snapshot.destination),stops,selectedRouteId:snapshot.selectedRouteId,result:{status:'ready',dataMode:'provider-reference',waypoints:tripWaypointPoints(stops),routes:result.routes.map(route=>({id:route.id,distanceMeters:route.distanceMeters,durationSeconds:route.durationSeconds,geometry:{type:'LineString',coordinates:route.geometry.coordinates.map(coordinates=>[...coordinates])},...(Array.isArray(route.legs)?{legs:route.legs.map(leg=>({distanceMeters:leg.distanceMeters,durationSeconds:leg.durationSeconds}))}:{}),tolls:{status:'unknown',costCents:null},fuelCostCents:null,chargingCostCents:null})),source,fetchedAt:typeof result.fetchedAt==='string'?result.fetchedAt:null,disclosure:typeof result.disclosure==='string'?result.disclosure.slice(0,2000):'',snappedPoints:Array.isArray(result.snappedPoints)?result.snappedPoints.slice(0,10).map(value=>value&&validPoint({label:'point',coordinates:value.coordinates})?{coordinates:[...value.coordinates],distanceMeters:Number.isFinite(value.distanceMeters)&&value.distanceMeters>=0?value.distanceMeters:null}:null):[]}};
+  return {origin:point(snapshot.origin),destination:point(snapshot.destination),stops,...scheduleForStorage(snapshot,stops),selectedRouteId:snapshot.selectedRouteId,result:{status:'ready',dataMode:'provider-reference',waypoints:tripWaypointPoints(stops),routes:result.routes.map(route=>({id:route.id,distanceMeters:route.distanceMeters,durationSeconds:route.durationSeconds,geometry:{type:'LineString',coordinates:route.geometry.coordinates.map(coordinates=>[...coordinates])},...(Array.isArray(route.legs)?{legs:route.legs.map(leg=>({distanceMeters:leg.distanceMeters,durationSeconds:leg.durationSeconds}))}:{}),tolls:{status:'unknown',costCents:null},fuelCostCents:null,chargingCostCents:null})),source,fetchedAt:typeof result.fetchedAt==='string'?result.fetchedAt:null,disclosure:typeof result.disclosure==='string'?result.disclosure.slice(0,2000):'',snappedPoints:Array.isArray(result.snappedPoints)?result.snappedPoints.slice(0,10).map(value=>value&&validPoint({label:'point',coordinates:value.coordinates})?{coordinates:[...value.coordinates],distanceMeters:Number.isFinite(value.distanceMeters)&&value.distanceMeters>=0?value.distanceMeters:null}:null):[]}};
 }
 export function validRoadPreferences(request) {
   const party=request?.party,vehicle=request?.vehicle,prefs=request?.preferences;
