@@ -117,6 +117,12 @@ not application log fields. IGN receives search text; FOSSGIS receives route
 coordinates and states that its server logs requests. The route screen must link
 attribution, provider policy and OpenStreetMap's correction page.
 
+The current precise-route stop layer supports up to eight ordered stays/breaks. `public/trip-stops.mjs` validates only human labels/points, stay dates, party counts, E164 contact/public source and a user-reported planned/confirmed state. Manual IGN matches require selection; non-sandbox hotel Add stay never persists an offer or performs a booking. Only projected points reach `POST /api/route`; reservation metadata stays local. Stop geometry/order changes abort stale previews and invalidate their quote context. OSRM and TomTom route through all points and must return one valid distance/time leg per segment.
+
+`assessTripDrivingDays` partitions those provider legs at overnight stays, retains breaks within a day and includes the final destination leg. It flags daily driving limits, date conflicts, missing schedule metadata and changed party counts without rewriting reservation notes. Break duration, opening/check-in windows, queues, range and legal entrances are not inferred. Removing/unconfirming a reported reservation, reordering an affected stop or resetting the trip requires explicit confirmation.
+
+Precise drafts persist a whitelisted historical road/leg/stop snapshot, excluding provider tickets, inventory and quoted prices. Google exports split ordered points into conservative mobile-size chunks; share/copy preserve all chunks, while Apple/Waze offer every leg. This is route-aware manual planning, not the complete stop/energy candidate optimizer described below.
+
 The following are **future production contracts**, not existing API aliases:
 
 | Endpoint | Purpose | Important behavior |

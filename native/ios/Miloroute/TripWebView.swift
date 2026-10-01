@@ -208,7 +208,10 @@ struct TripWebView: UIViewRepresentable {
             case "share":
                 guard let presenter, !actionInFlight else { replyHandler(nil, "Share sheet unavailable"); return }
                 var items: [Any] = []
-                if let text = payload["text"] as? String, !text.isEmpty, text.count <= 4000 { items.append(text) }
+                if let text = payload["text"] as? String {
+                    guard text.count <= 12000 else { replyHandler(nil, "Share text is too long"); return }
+                    if !text.isEmpty { items.append(text) }
+                }
                 if let title = payload["title"] as? String, !title.isEmpty, title.count <= 120 { items.insert(title, at: 0) }
                 if let value = payload["url"] as? String {
                     guard let url = URL(string: value), safeExternal(url), url.scheme == "https" else { replyHandler(nil, "Invalid share URL"); return }

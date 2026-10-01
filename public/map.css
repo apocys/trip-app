@@ -16,3 +16,4 @@
 .route-map--picking .route-map__crosshair{display:block}.route-map--picking .route-map__viewport{cursor:crosshair}
 @media(max-width:600px){.route-map{border-radius:18px}.route-map__viewport{height:320px}.route-map__controls{right:10px;top:10px}.route-map__status{left:8px;top:8px;font-size:11px}.route-map__attribution{text-align:left;font-size:10px}}
 @media(prefers-reduced-motion:reduce){.route-map__controls button{transition:none}}
+.route-map__marker-leader{fill:none;stroke:#25483c;stroke-width:1.5;stroke-linecap:round;filter:drop-shadow(0 1px 1px #fff);opacity:.9}.route-map__marker-anchor{fill:#25483c;stroke:#fff;stroke-width:1.5}

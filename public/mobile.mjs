@@ -1,5 +1,6 @@
 const ALERT_KEY='miloroute.alerts.v1',ALERT_LIMIT=24;
 const clean=(value,limit)=>String(value??'').replace(/[\u0000-\u001f\u007f]/g,' ').trim().slice(0,limit);
+const shareText=value=>String(value??'').replace(/\r\n/g,'\n').replace(/[\u0000-\u0009\u000b-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g,'').trim().slice(0,12000);
 function defaultEnvironment() {
   let storage=null;try{storage=globalThis.localStorage??null;}catch{}
   return {navigator:globalThis.navigator??{},native:/** @type {any} */(globalThis).MilorouteNative??null,secure:globalThis.isSecureContext===true,storage,notification:globalThis.Notification??null,now:()=>Date.now(),id:()=>globalThis.crypto?.randomUUID?.()??`${Date.now()}-${Math.random().toString(36).slice(2)}`};
@@ -61,16 +62,19 @@ export function createMobileController({reverseGeocode=null,onLocation=(target,p
     if(!env.secure||typeof nav.clipboard?.writeText!=='function'){feedback('shareUnavailable');return {status:'unsupported'};}
     try {await nav.clipboard.writeText(String(value).slice(0,12000));feedback('tripCopied');return {status:'copied'};}catch{feedback('copyFailed');return {status:'failed'};}
   }
-  async function share({title='',text='',url=''}={}) {
+  /** @param {{title?:string,text?:string,url?:string,copyText?:string}} [input] */
+  async function share({title='',text='',url='',copyText}={}) {
     if(destroyed)return {status:'cancelled'};
     let safeUrl;try{const parsed=new URL(url);if(parsed.protocol!=='https:'||parsed.username||parsed.password)throw new Error('url');safeUrl=parsed.href;}catch{feedback('shareFailed');return {status:'invalid'};}
-    const data={title:clean(title,80),text:clean(text,500),url:safeUrl};
-    if(nativeHas('share','share'))try{const result=await env.native.share(data);if(result?.shared===false)return {status:'cancelled'};feedback('tripShared');return {status:'shared'};}catch(error){if(error?.name==='AbortError'||error?.code==='cancelled')return {status:'cancelled'};feedback('shareFailed');return {status:'failed',copyText:safeUrl};}
+    const data={title:clean(title,80),text:shareText(text),url:safeUrl};
+    const fallbackText=copyText===undefined?safeUrl:shareText(copyText);
+    if(nativeHas('share','share'))try{const result=await env.native.share(data);if(result?.shared===false)return {status:'cancelled'};feedback('tripShared');return {status:'shared'};}catch(error){if(error?.name==='AbortError'||error?.code==='cancelled')return {status:'cancelled'};feedback('shareFailed');return {status:'failed',copyText:fallbackText};}
     let canShare=true;try{if(typeof nav.canShare==='function')canShare=nav.canShare(data);}catch{canShare=false;}
     if(env.secure&&typeof nav.share==='function'&&canShare) {
-      try{await nav.share(data);feedback('tripShared');return {status:'shared'};}catch(error){if(error?.name==='AbortError')return {status:'cancelled'};feedback('shareFailed');return {status:'failed',copyText:safeUrl};}
+      try{await nav.share(data);feedback('tripShared');return {status:'shared'};}catch(error){if(error?.name==='AbortError')return {status:'cancelled'};feedback('shareFailed');return {status:'failed',copyText:fallbackText};}
     }
-    return copy(safeUrl);
+    const result=await copy(fallbackText);
+    return result.status==='copied'?result:{...result,copyText:fallbackText};
   }
   function vibrate() {if(destroyed)return false;if(nativeHas('haptics','haptic')){try{void env.native.haptic().catch(()=>{});return true;}catch{return false;}}if(typeof nav.vibrate!=='function')return false;try{return nav.vibrate(15);}catch{return false;}}
   function notify({title='',body='',kind='info'}={}) {

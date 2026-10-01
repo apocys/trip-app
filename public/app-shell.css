@@ -19,3 +19,20 @@ html,body{height:100%;overflow:hidden}body{background:#dfe8d9}button,input,selec
 .plan-options{grid-template-columns:1fr}.select-plan{display:grid;grid-template-columns:1fr auto;min-height:105px;padding:16px;gap:4px 8px}.plan-name{margin:0;font-size:13px;max-width:none;padding-right:45px}.plan-price{grid-column:2;grid-row:1/3;font-family:inherit;font-size:25px;font-weight:750;align-self:center}.price-note{margin:4px 0;font-size:10px}.plan-stats{grid-column:1/-1;font-size:10px;margin-top:6px}.plan-card .pick-label{top:0;right:12px;font-size:8px;border-radius:0 0 5px 5px}.cost-grid{grid-template-columns:1fr 1fr}.day-top{flex-wrap:wrap;gap:3px}.plan-footer{font-size:10px}.day-card{grid-template-columns:30px minmax(0,1fr);gap:9px}.day-number{width:30px;height:30px;font-size:18px;line-height:30px}
 
 @media(max-width:800px){body[data-route-ready=true][data-view=planner]:has(#trip-sheet:not(.sheet-collapsed)) .route-map__attribution{bottom:auto;top:calc(var(--map-safe-top,250px) - 2px);left:12px;right:65px;text-align:right;max-width:none;background:#fffffff2;font-size:8px;white-space:nowrap}}
+
+/* On short phones, leave 196px between the compact search panel and results.
+   Header 58px + panel offset 12px + search 229px + navigation 65px.
+   Tall screens keep the existing 37% sheet; its contents scroll independently. */
+@media(max-width:800px){
+ body[data-route-ready=true][data-view=planner]:not([data-picking=true]):has(#trip-preferences:not([open])) #trip-sheet:not(.sheet-collapsed){
+  max-height:max(55px,min(37%,calc(100dvh - 58px - 12px - 229px - 196px - 65px - env(safe-area-inset-bottom))));
+ }
+ /* Zoom and fit inherit the map's measured search-panel clearance.
+    Locate is a sibling of the map, so use the compact panel's 241px bottom. */
+ body[data-route-ready=true][data-view=planner]:not([data-picking=true]):has(#trip-preferences:not([open])):has(#trip-sheet:not(.sheet-collapsed)) .route-map__controls{
+  top:calc(var(--map-safe-top,253px) + 70px);bottom:auto;
+ }
+ body[data-route-ready=true][data-view=planner]:not([data-picking=true]):has(#trip-preferences:not([open])):has(#trip-sheet:not(.sheet-collapsed)) .map-locate{
+  top:calc(12px + 229px + 26px);bottom:auto;
+ }
+}

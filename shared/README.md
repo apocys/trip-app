@@ -37,37 +37,51 @@ addresses into application logs or analytics events.
 
 ### POST `/api/route`
 
-Content type `application/json`, maximum body 16 KiB. Only two fields are accepted:
+Content type `application/json`, maximum body 16 KiB. Required fields are `origin` and `destination`; optional `waypoints` is an ordered array of at most eight points. No other top-level fields are accepted:
 
 ```json
 {
   "origin": { "label": "Departure", "coordinates": [2.3522, 48.8566] },
-  "destination": { "label": "Arrival", "coordinates": [7.2619, 43.7102] }
+  "destination": { "label": "Arrival", "coordinates": [7.2619, 43.7102] },
+  "waypoints": [
+    { "label": "Selected overnight address", "coordinates": [4.8357, 45.7640] }
+  ]
 }
 ```
 
 Coordinates must be two finite JSON numbers, longitude −180…180 and latitude
 −90…90; strings and extra values are rejected. Labels are 1–240 characters.
+Origin, each waypoint and destination accept only `label` and `coordinates`;
+reservation notes, party/dates, supplier IDs or prices must not be sent here.
+An absent or empty waypoint array remains a direct road preview. Coordinates/order
+form the route cache identity; changing stops requires a new preview.
 The fixed FOSSGIS OSRM car-profile endpoint can return up to three alternatives;
-alternatives are not guaranteed. Snapping is limited to 1,000 m per endpoint;
+alternatives are not guaranteed. Snapping is limited to 1,000 m per selected point;
 display any returned `snappedPoints` to show the difference from selected points.
 
 ```js
 {
   status: 'ready' | 'no-route' | 'busy' | 'unavailable' | 'disabled',
-  dataMode: 'provider-reference', origin, destination,
+  dataMode: 'provider-reference', origin, destination, waypoints,
   routes: [{ id, distanceMeters, durationSeconds,
+             legs: [{ distanceMeters, durationSeconds }],
              geometry: { type: 'LineString', coordinates: [[lon, lat], ...] },
              tolls: { status: 'unknown', costCents: null },
              fuelCostCents: null, chargingCostCents: null }],
   snappedPoints: [{ coordinates: [lon, lat], distanceMeters: number | null }],
-  traffic: 'unknown', source: { name, url, attribution, fixMapUrl },
+  traffic: 'unknown' | 'provider-estimate', source: { name, url, attribution, fixMapUrl },
   fetchedAt: string | null, fromCache: boolean, disclosure
 }
 ```
 
-`snappedPoints` exists only after a successful provider response; malformed
-provider points are `null`. Distance and duration are rounded provider estimates,
+For a nonempty waypoint request, both OSRM and TomTom must return exactly
+`waypoints.length + 1` valid distance/time legs in travel order; malformed or
+missing legs fail the preview rather than inventing metrics. Direct previews may
+return an empty leg list when the provider lacks it. OSRM snapped points follow
+origin, each waypoint and destination; malformed or missing stop-route snaps fail
+the preview. TomTom currently returns an empty snapped-point list.
+
+Distance and duration are rounded provider estimates,
 **not a live ETA or turn-by-turn navigation**. Unknown prices remain `null`; no
 fictional cost fallback or synthetic direct-line route is returned on failure.
 The coordinates are sent to FOSSGIS; its public server logs route requests. Link
@@ -107,6 +121,26 @@ fixed upstream origins, schema/geometry checks, cache/coalescing/spacing, disabl
 providers, failure/no-route, streamed size/time limits, cross-origin rejection and
 HTTP injection attempts. One live public-landmark lookup and one Paris–Lyon route
 preview returned real geometry on 2026-10-01; that is a point-in-time check.
+
+## Local precise-trip stop records
+
+These are browser draft records, **not a booking or server reservation API**. `public/trip-stops.mjs` accepts up to eight unique strict records:
+
+```js
+{
+  id, point: { label, coordinates: [longitude, latitude] },
+  kind: 'stay' | 'break', reservation: 'planned' | 'confirmed',
+  checkin: 'YYYY-MM-DD' | null, checkout: 'YYYY-MM-DD' | null,
+  phone: '+33123456789' | null, sourceUrl: 'https://public-property.example/' | null,
+  party: { adults, children, rooms } | null
+}
+```
+
+Only these fields are accepted. Dates must both be absent or form a valid increasing calendar interval. Party limits are adults 1–6, children 0–4 and rooms 1–3; counts do not retain child ages. Phone values must be E164. Sources must be public HTTPS without credentials or token/offer/reservation/price parameters. Stops cannot contain supplier inventory, quote tickets or prices. `confirmed` records only the traveller's explicit report, not provider confirmation.
+
+`tripWaypointPoints()` projects only label/coordinates for routing. Geometry/order changes invalidate pending roads and quote context, while reservation/contact metadata alone does not change the road identity. `assessTripDrivingDays()` needs one valid provider leg per segment; it aggregates breaks, splits at stays and includes the final destination segment. Unknown metrics remain unknown. Daily driving/date/party warnings do not infer opening windows, arrival time, rest duration, energy feasibility or booking acceptance.
+
+`roadSnapshotForStorage()` whitelists road geometry/legs and local stops, removes expiring provider tickets/quoted costs/inventory, and keeps saved snapshots historical. Reopening retains notes; a fresh explicit road recheck supplies a new quote context. The service worker caches the shell, never these API results.
 
 ## POST `/api/plan`
 
@@ -294,7 +328,7 @@ All provider endpoints are same-origin, bounded and uncached by HTTP or service 
 | Endpoint | Input and result |
 | --- | --- |
 | `GET /api/providers` | Provider configuration, sanitized budget usability and `productionReady:false`; never credentials or paid probes. |
-| `POST /api/route` | Existing origin/destination input. Ready responses add opaque `quoteToken` and `quoteExpiresAt`, bound to server-owned full geometry for fifteen minutes. Optional TomTom uses current traffic estimates; OSRM remains traffic-unknown. |
+| `POST /api/route` | Origin/destination plus optional up to eight ordered `waypoints` as documented above. Ready responses add opaque `quoteToken` and `quoteExpiresAt`, bound to server-owned full geometry for fifteen minutes. Optional TomTom uses current traffic estimates; OSRM remains traffic-unknown. |
 | `POST /api/trip-stops` | `{quoteToken,routeId,maxDailyDrivingHours,departureDate}`. Returns approximate road anchors `{day,kind,coordinates,checkin,checkout,anchorToken,detourStatus:'unverified'}`. This operation has no upstream cost. |
 | `POST /api/trip-estimates` | `{quoteToken,profile,paymentMethod?,departureAt?,valueOfTimeCentsPerHour?,maxExtraMinutes?}`. Returns per-road driving costs, source toll response and comparable cost/time ranking. Profile: `{kind,consumptionPer100,priceMilliEurosPerUnit,sessionCount?,fixedSessionCents?}`. Missing inputs stay null; EUR milliunits preserve three-decimal pump/unit prices. Hotels, meals, parking and energy-route feasibility are excluded. Toll departure time does not reroute the traffic preview. |
 | `POST /api/hotels/search` | `{anchorToken,checkin,checkout,adults,children:[ages],rooms,guestNationality,radiusKm?}`. Server supplies the trusted anchor coordinates. Ready response contains up to twelve hotels/three offers each, room occupancy, public whole-stay price status, fees, cancellation data, sandbox label and `detailToken`. No reservation is held. |

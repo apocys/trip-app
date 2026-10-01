@@ -1,7 +1,34 @@
 import { validPoint } from './locations.mjs';
+import {normalizeTripStops,tripWaypointPoints} from './trip-stops.mjs';
 const key='miloroute.road-drafts.v1';
 export function validRoadSnapshot(snapshot) {
+  try {
+    const stops=normalizeTripStops(snapshot?.stops??[]),waypoints=tripWaypointPoints(stops);
+    if(!stops.length&&snapshot?.result?.waypoints!==undefined&&JSON.stringify(snapshot.result.waypoints)!=='[]')return false;
+    if(stops.length&&(JSON.stringify(snapshot?.result?.waypoints)!==JSON.stringify(waypoints)||snapshot?.result?.routes?.some(route=>!Array.isArray(route.legs)||route.legs.length!==stops.length+1||route.legs.some(leg=>!Number.isFinite(leg.distanceMeters)||leg.distanceMeters<0||!Number.isFinite(leg.durationSeconds)||leg.durationSeconds<0))))return false;
+  }catch{return false;}
   return Boolean(snapshot && validPoint(snapshot.origin) && validPoint(snapshot.destination) && typeof snapshot.selectedRouteId==='string' && snapshot.result?.dataMode==='provider-reference' && Array.isArray(snapshot.result.routes) && snapshot.result.routes.length>0 && snapshot.result.routes.length<=3 && snapshot.result.routes.every(route=>typeof route.id==='string' && route.id.length<=100 && Number.isFinite(route.distanceMeters) && route.distanceMeters>=0 && Number.isFinite(route.durationSeconds) && route.durationSeconds>=0 && route.geometry?.type==='LineString' && Array.isArray(route.geometry.coordinates) && route.geometry.coordinates.length>=2 && route.geometry.coordinates.length<=20000 && route.geometry.coordinates.every(coordinates=>validPoint({label:'route',coordinates}))) && snapshot.result.routes.some(route=>route.id===snapshot.selectedRouteId));
+}
+function publicSourceUrl(value) {
+  try {
+    if(typeof value!=='string'||value.length>2000)return null;
+    const url=new URL(value);if(url.protocol!=='https:'||url.username||url.password)return null;
+    url.search='';url.hash='';return url.href;
+  }catch{return null;}
+}
+function preferencesForStorage(request) {
+  const {destination,departureDate,party,vehicle,preferences}=request;
+  return {destination,departureDate,party:{adults:party.adults,children:party.children,rooms:party.rooms},vehicle:{kind:vehicle.kind},preferences:{maxDailyDrivingHours:preferences.maxDailyDrivingHours,maxContinuousDrivingMinutes:preferences.maxContinuousDrivingMinutes,overnightBudgetCents:preferences.overnightBudgetCents,foodPreferences:[...preferences.foodPreferences],requiredAmenities:[...preferences.requiredAmenities],requireEvCharging:preferences.requireEvCharging}};
+}
+/** Explicit device-local history stores roads and user notes, never provider quotes or tickets. */
+export function roadSnapshotForStorage(snapshot) {
+  if(!validRoadSnapshot(snapshot))throw new TypeError('Invalid road snapshot.');
+  const point=value=>({label:value.label,coordinates:[...value.coordinates],...(typeof value.id==='string'&&value.id.length<=100?{id:value.id}:{}),...(value.source&&typeof value.source.name==='string'&&publicSourceUrl(value.source.url)?{source:{name:value.source.name.slice(0,240),url:publicSourceUrl(value.source.url)}}:{})});
+  const stops=normalizeTripStops(snapshot.stops??[]),result=snapshot.result;
+  const source={};
+  for(const key of ['name','attribution'])if(typeof result.source?.[key]==='string'&&result.source[key].length<=1000)source[key]=result.source[key];
+  for(const key of ['url','fixMapUrl','termsUrl']){const url=publicSourceUrl(result.source?.[key]);if(url)source[key]=url;}
+  return {origin:point(snapshot.origin),destination:point(snapshot.destination),stops,selectedRouteId:snapshot.selectedRouteId,result:{status:'ready',dataMode:'provider-reference',waypoints:tripWaypointPoints(stops),routes:result.routes.map(route=>({id:route.id,distanceMeters:route.distanceMeters,durationSeconds:route.durationSeconds,geometry:{type:'LineString',coordinates:route.geometry.coordinates.map(coordinates=>[...coordinates])},...(Array.isArray(route.legs)?{legs:route.legs.map(leg=>({distanceMeters:leg.distanceMeters,durationSeconds:leg.durationSeconds}))}:{}),tolls:{status:'unknown',costCents:null},fuelCostCents:null,chargingCostCents:null})),source,fetchedAt:typeof result.fetchedAt==='string'?result.fetchedAt:null,disclosure:typeof result.disclosure==='string'?result.disclosure.slice(0,2000):'',snappedPoints:Array.isArray(result.snappedPoints)?result.snappedPoints.slice(0,10).map(value=>value&&validPoint({label:'point',coordinates:value.coordinates})?{coordinates:[...value.coordinates],distanceMeters:Number.isFinite(value.distanceMeters)&&value.distanceMeters>=0?value.distanceMeters:null}:null):[]}};
 }
 export function validRoadPreferences(request) {
   const party=request?.party,vehicle=request?.vehicle,prefs=request?.preferences;
@@ -21,12 +48,12 @@ export function validRoadPreferences(request) {
 export function readRoadDrafts(storage=globalThis.localStorage) {
   try {
     const source=storage.getItem(key)??'[]';if(source.length>4500000)return [];
-    const data=JSON.parse(source);return Array.isArray(data)?data.filter(draft=>draft && typeof draft.id==='string' && typeof draft.name==='string' && draft.name.length>0 && draft.name.length<=70 && typeof draft.savedAt==='string' && validRoadSnapshot(draft.snapshot) && validRoadPreferences(draft.preferences)).slice(0,10):[];
+    const data=JSON.parse(source);return Array.isArray(data)?data.filter(draft=>draft && typeof draft.id==='string' && typeof draft.name==='string' && draft.name.length>0 && draft.name.length<=70 && typeof draft.savedAt==='string' && validRoadSnapshot(draft.snapshot) && validRoadPreferences(draft.preferences)).slice(0,10).map(draft=>({id:draft.id,name:draft.name,savedAt:draft.savedAt,snapshot:roadSnapshotForStorage(draft.snapshot),preferences:preferencesForStorage(draft.preferences)})):[];
   } catch {return [];}
 }
 export function saveRoadDraft({name,snapshot,preferences},storage=globalThis.localStorage) {
   if(typeof name!=='string'||!name.trim()||name.length>70||!validRoadSnapshot(snapshot)||!validRoadPreferences(preferences))return false;
-  try {const record={id:globalThis.crypto.randomUUID(),name:name.trim(),snapshot,preferences,savedAt:new Date().toISOString()};storage.setItem(key,JSON.stringify([record,...readRoadDrafts(storage)].slice(0,10)));return true;}catch{return false;}
+  try {const record={id:globalThis.crypto.randomUUID(),name:name.trim(),snapshot:roadSnapshotForStorage(snapshot),preferences:preferencesForStorage(preferences),savedAt:new Date().toISOString()};const serialized=JSON.stringify([record,...readRoadDrafts(storage)].slice(0,10));if(serialized.length>4500000)return false;storage.setItem(key,serialized);return true;}catch{return false;}
 }
 export function deleteRoadDraft(id,storage=globalThis.localStorage) {try{storage.setItem(key,JSON.stringify(readRoadDrafts(storage).filter(draft=>draft.id!==id)));return true;}catch{return false;}}
 export function clearRoadDrafts(storage=globalThis.localStorage) {try{storage.removeItem(key);return true;}catch{return false;}}

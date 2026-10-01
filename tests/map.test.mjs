@@ -89,3 +89,45 @@ test('map fitting reserves desktop sidebar and mobile search/sheet space',async(
  const box={left:100,right:200,top:100,bottom:200};
  assert.deepEqual(safeMapInsets(viewport,[box]),{left:0,right:0,top:0,bottom:0});
 });
+
+test('close marker labels separate deterministically while their geographic screen anchors remain exact',async()=>{
+ const {layoutMapMarkers}=await import('../public/map.mjs');
+ const anchors=[[257,344],[259,348],[272,370]];
+ const bounds={left:0,right:530,top:315,bottom:431};
+ const positions=layoutMapMarkers(anchors,bounds);
+ assert.deepEqual(positions,layoutMapMarkers(anchors,bounds));
+ assert.deepEqual(positions.map(marker=>marker.anchor),anchors);assert.deepEqual(anchors,[[257,344],[259,348],[272,370]]);
+ assert.equal(positions[0].offset,false);assert.ok(positions.slice(1).some(marker=>marker.offset));
+ for(let index=0;index<positions.length;index++){
+  const marker=positions[index];assert.equal(marker.visible,true);assert.equal(marker.crowded,false);
+  assert.ok(marker.position[0]>=16&&marker.position[0]<=514);assert.ok(marker.position[1]>=331&&marker.position[1]<=415);
+  for(const other of positions.slice(0,index))assert.ok(Math.hypot(marker.position[0]-other.position[0],marker.position[1]-other.position[1])>=35.999);
+ }
+});
+
+test('eight coincident stops and both endpoints remain readable inside a narrow map band',async()=>{
+ const {layoutMapMarkers}=await import('../public/map.mjs');
+ const anchors=Array.from({length:10},()=>[265,360]);
+ const layout=layoutMapMarkers(anchors,{left:0,right:530,top:315,bottom:431});
+ assert.equal(layout.length,10);assert.equal(layout.filter(marker=>marker.offset).length,9);
+ for(let index=0;index<layout.length;index++){
+  assert.deepEqual(layout[index].anchor,[265,360]);assert.equal(layout[index].crowded,false);
+  for(const other of layout.slice(0,index))assert.ok(Math.hypot(layout[index].position[0]-other.position[0],layout[index].position[1]-other.position[1])>=35.999);
+ }
+});
+
+test('marker labels avoid attribution obstacles and keep offscreen anchors offscreen',async()=>{
+ const {layoutMapMarkers}=await import('../public/map.mjs');
+ const bounds={left:0,right:390,top:200,bottom:330},viewport={left:0,right:390,top:0,bottom:700};
+ const obstacles=[{left:120,right:270,top:270,bottom:290}];
+ const layout=layoutMapMarkers([[190,280],[190,280],[-70,280],[190,740]],bounds,{viewport,obstacles});
+ for(const marker of layout.slice(0,2)){
+  assert.equal(marker.crowded,false);assert.equal(marker.offset,true);
+  const [x,y]=marker.position;const nearest=[Math.max(120,Math.min(270,x)),Math.max(270,Math.min(290,y))];
+  assert.ok(Math.hypot(x-nearest[0],y-nearest[1])>=18);
+ }
+ assert.deepEqual(layout[2],{anchor:[-70,280],position:[-70,280],offset:false,visible:false,crowded:false});
+ assert.deepEqual(layout[3],{anchor:[190,740],position:[190,740],offset:false,visible:false,crowded:false});
+ const impossible=layoutMapMarkers([[20,20],[20,20]],{left:0,right:40,top:0,bottom:40});
+ assert.equal(impossible.length,2);assert.equal(impossible[1].crowded,true);
+});

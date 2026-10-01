@@ -217,3 +217,82 @@ test('TomTom malformed/oversized/time-out responses leak no key, never invent pr
  const after=await tomtom({fetchImpl:async()=>Response.json({routes:[alternative,tomtomPayload.routes[0]]})}).route(request);
  assert.equal(before.routes[0].id,after.routes[1].id);assert.equal(before.routes[1].id,after.routes[0].id);
 });
+
+const stopRequest={...request,waypoints:[{label:'Lunch stop',coordinates:[3.7,47.1]},{label:'Overnight stop',coordinates:[5.1,45.8]}]};
+function osrmStopPayload(input=stopRequest){
+ const points=[input.origin,...(input.waypoints??[]),input.destination];
+ return {code:'Ok',routes:[{distance:950123.4,duration:32000.2,geometry:{type:'LineString',coordinates:points.map(point=>point.coordinates)},legs:points.slice(1).map((point,index)=>({distance:100001.4+index*1000,duration:3600.2+index*60}))}],waypoints:points.map(point=>({location:[point.coordinates[0]+.00001,point.coordinates[1]],distance:8.5}))};
+}
+function tomtomStopPayload(input=stopRequest){
+ const points=[input.origin,...(input.waypoints??[]),input.destination];
+ return {routes:[{summary:{lengthInMeters:950123.4,travelTimeInSeconds:32000.2},legs:points.slice(1).map((point,index)=>({summary:{lengthInMeters:100001.4+index*1000,travelTimeInSeconds:3600.2+index*60},points:[points[index],point].map(value=>({longitude:value.coordinates[0],latitude:value.coordinates[1]}))}))}]};
+}
+
+test('optional ordered waypoints are bounded and validated like precise endpoints',()=>{
+ assert.deepEqual(validateRouteRequest(request),request);
+ assert.deepEqual(validateRouteRequest({...request,waypoints:[]}),{...request,waypoints:[]});
+ assert.deepEqual(validateRouteRequest(stopRequest),stopRequest);
+ const copied=validateRouteRequest(stopRequest);copied.waypoints[0].coordinates[0]=100;assert.equal(stopRequest.waypoints[0].coordinates[0],3.7);
+ for(const waypoints of [null,{},'3.7,47.1',Array(1),Array.from({length:9},()=>stopRequest.waypoints[0]),[{coordinates:[3,47]}],[{label:' ',coordinates:[3,47]}],[{label:'Invalid',coordinates:['3',47]}],[{label:'Invalid',coordinates:[3,91]}],[{label:'Invalid',coordinates:[3,47,0]}],[{label:'Invalid\u0000',coordinates:[3,47]}],[{label:'URL injection',coordinates:[3,47],url:'https://169.254.169.254/'}],[{label:'Nested injection',coordinates:[3,47],options:{profile:'truck'}}]])assert.throws(()=>validateRouteRequest({...request,waypoints}));
+ assert.throws(()=>validateRouteRequest({...stopRequest,url:'https://attacker.example'}));
+});
+
+test('OSRM sends all stops in order and returns full geometry, per-leg metrics and all snapped road points',async()=>{
+ let upstream;
+ const geo=provider({fetchImpl:async url=>{upstream=new URL(url);return Response.json(osrmStopPayload());}});
+ const result=await geo.route(stopRequest);
+ assert.equal(result.status,'ready');assert.deepEqual(result.waypoints,stopRequest.waypoints);
+ assert.equal(upstream.origin,new URL(ROUTE_ENDPOINT).origin);
+ assert.equal(upstream.pathname,'/routed-car/route/v1/driving/2.3522,48.8566;3.7,47.1;5.1,45.8;7.2619,43.7102');
+ assert.equal(upstream.searchParams.get('radiuses'),'1000;1000;1000;1000');assert.equal(upstream.searchParams.get('overview'),'full');
+ assert.deepEqual(result.routes[0].legs,[{distanceMeters:100001,durationSeconds:3600},{distanceMeters:101001,durationSeconds:3660},{distanceMeters:102001,durationSeconds:3720}]);
+ assert.deepEqual(result.routes[0].geometry.coordinates,[stopRequest.origin,...stopRequest.waypoints,stopRequest.destination].map(point=>point.coordinates));
+ assert.equal(result.snappedPoints.length,4);assert.equal(result.snappedPoints[1].distanceMeters,9);assert.notDeepEqual(result.snappedPoints[1].coordinates,stopRequest.waypoints[0].coordinates);
+ assert.deepEqual(result.waypoints[0].coordinates,stopRequest.waypoints[0].coordinates);assert.equal(result.routes[0].tolls.costCents,null);assert.equal(result.routes[0].chargingCostCents,null);
+});
+
+test('waypoint cache keys distinguish order and coordinates, preserve current labels and reuse empty direct routes',async()=>{
+ let calls=0,time=1000;
+ const geo=provider({now:()=>time,fetchImpl:async url=>{
+  calls++;const all=new URL(url).pathname.split('/driving/')[1].split(';').map(point=>point.split(',').map(Number));
+  return Response.json(osrmStopPayload({origin:{label:'a',coordinates:all[0]},destination:{label:'b',coordinates:all.at(-1)},waypoints:all.slice(1,-1).map(coordinates=>({label:'stop',coordinates}))}));
+ }});
+ await geo.route(stopRequest);const renamed=await geo.route({...stopRequest,waypoints:stopRequest.waypoints.map(point=>({...point,label:`Renamed ${point.label}`}))});
+ assert.equal(renamed.fromCache,true);assert.equal(calls,1);assert.equal(renamed.waypoints[0].label,'Renamed Lunch stop');
+ time+=1000;await geo.route({...stopRequest,waypoints:[...stopRequest.waypoints].reverse()});assert.equal(calls,2);
+ time+=1000;await geo.route({...stopRequest,waypoints:[{...stopRequest.waypoints[0],coordinates:[3.71,47.1]},stopRequest.waypoints[1]]});assert.equal(calls,3);
+ time+=1000;await geo.route(request);assert.equal(calls,4);assert.equal((await geo.route({...request,waypoints:[]})).fromCache,true);assert.equal(calls,4);
+});
+
+test('stop routes fail safely when provider legs or road snapping are missing, malformed or mismatched',async()=>{
+ const base=osrmStopPayload();
+ for(const candidate of [{...base.routes[0],legs:undefined},{...base.routes[0],legs:base.routes[0].legs.slice(1)},{...base.routes[0],legs:[...base.routes[0].legs,base.routes[0].legs[0]]},{...base.routes[0],legs:base.routes[0].legs.map((leg,index)=>index===1?{distance:-1,duration:20}:leg)},{...base.routes[0],legs:base.routes[0].legs.map((leg,index)=>index===1?{distance:20,duration:'3600'}:leg)}]){
+  const result=await provider({fetchImpl:async()=>Response.json({...base,routes:[candidate]})}).route(stopRequest);assert.equal(result.status,'unavailable');assert.deepEqual(result.routes,[]);assert.deepEqual(result.waypoints,stopRequest.waypoints);
+ }
+ for(const snapped of [undefined,base.waypoints.slice(1),base.waypoints.map((point,index)=>index===1?{...point,location:[181,47]}:point)])assert.equal((await provider({fetchImpl:async()=>Response.json({...base,waypoints:snapped})}).route(stopRequest)).status,'unavailable');
+ const noRoute=await provider({fetchImpl:async()=>Response.json({code:'NoRoute'})}).route(stopRequest);assert.equal(noRoute.status,'no-route');assert.deepEqual(noRoute.waypoints,stopRequest.waypoints);
+ const failed=await provider({fetchImpl:async()=>{throw new Error('upstream address detail');}}).route(stopRequest);assert.equal(failed.status,'unavailable');assert.deepEqual(failed.waypoints,stopRequest.waypoints);assert.ok(!JSON.stringify(failed).includes('upstream address detail'));
+});
+
+test('TomTom ordered stops normalize leg summaries and use one budget reservation per provider attempt',async()=>{
+ let upstream,reserves=0,calls=0;
+ const geo=tomtom({budget:{reserve:async name=>{assert.equal(name,'routing');reserves++;return true;}},fetchImpl:async url=>{calls++;upstream=new URL(url);return Response.json(tomtomStopPayload());}});
+ const [result,same]=await Promise.all([geo.route(stopRequest),geo.route(stopRequest)]);
+ assert.equal(result.status,'ready');assert.equal(same.status,'ready');assert.equal(reserves,1);assert.equal(calls,1);
+ assert.equal(upstream.pathname,'/routing/1/calculateRoute/48.8566,2.3522:47.1,3.7:45.8,5.1:43.7102,7.2619/json');
+ assert.deepEqual(result.waypoints,stopRequest.waypoints);assert.deepEqual(result.routes[0].legs,[{distanceMeters:100001,durationSeconds:3600},{distanceMeters:101001,durationSeconds:3660},{distanceMeters:102001,durationSeconds:3720}]);
+ assert.equal(result.routes[0].geometry.coordinates.length,4);assert.equal(result.routes[0].tolls.costCents,null);assert.equal(result.traffic,'provider-estimate');
+ assert.equal((await geo.route(stopRequest)).fromCache,true);assert.equal(reserves,1);assert.ok(!JSON.stringify(result).includes(tomtomEnv.TRIP_TOMTOM_KEY));
+ const base=tomtomStopPayload();
+ for(const legs of [base.routes[0].legs.slice(1),[...base.routes[0].legs,base.routes[0].legs[0]],base.routes[0].legs.map((leg,index)=>index===1?{...leg,summary:undefined}:leg),base.routes[0].legs.map((leg,index)=>index===1?{...leg,summary:{lengthInMeters:5,travelTimeInSeconds:NaN}}:leg)]){
+  const invalid=await tomtom({fetchImpl:async()=>Response.json({routes:[{...base.routes[0],legs}]})}).route(stopRequest);assert.equal(invalid.status,'unavailable');assert.deepEqual(invalid.waypoints,stopRequest.waypoints);assert.deepEqual(invalid.routes,[]);
+ }
+});
+
+test('HTTP stop requests preserve ordered labels and reject invalid waypoints before invoking routing',async t=>{
+ const calls=[];const url=await fixture(t,{route:async input=>{calls.push(input);return {status:'busy',routes:[],waypoints:input.waypoints??[]};}});
+ const post=value=>fetch(`${url}/api/route`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(value)});
+ for(const waypoints of [null,Array.from({length:9},()=>stopRequest.waypoints[0]),[{...stopRequest.waypoints[0],url:'http://169.254.169.254'}],[{label:'Bad coordinates',coordinates:['3',47]}]])assert.equal((await post({...request,waypoints})).status,400);
+ assert.equal(calls.length,0);
+ const response=await post(stopRequest);assert.equal(response.status,200);assert.deepEqual(calls,[stopRequest]);assert.deepEqual((await response.json()).waypoints,stopRequest.waypoints);
+});

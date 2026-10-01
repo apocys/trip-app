@@ -1,5 +1,6 @@
 import { createRouteMap, humanPlaceLabel } from './map.mjs';
 import { icon } from './icons.mjs';
+import {normalizeTripStops,tripWaypointPoints,tripStopsFingerprint} from './trip-stops.mjs';
 
 /** @typedef {{label:string,coordinates:[number,number],source?:{name:string,url:string}}} Point */
 /** Coordinate entry is latitude first for humans; provider APIs use longitude first. */
@@ -13,7 +14,7 @@ export function validPoint(point) {return Boolean(point && typeof point.label===
 const escaped=value=>String(value??'').replace(/[&<>"']/g,character=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
 const https=value=>{try{const url=new URL(value);return url.protocol==='https:'&&!url.username&&!url.password?url.href:null;}catch{return null;}};
 
-export function createPrecisePlanner({t,getLanguage,getPreferences,onBusy,onChange,onFeedback,onReady}) {
+export function createPrecisePlanner({t,getLanguage,getPreferences,onBusy,onChange,onFeedback,onReady,getStops=()=>[]}) {
   const inputs={origin:document.getElementById('location-origin'),destination:document.getElementById('location-destination')};
   const lists={origin:document.getElementById('origin-matches'),destination:document.getElementById('destination-matches')};
   const notes={origin:document.getElementById('origin-confirmed'),destination:document.getElementById('destination-confirmed')};
@@ -101,8 +102,10 @@ export function createPrecisePlanner({t,getLanguage,getPreferences,onBusy,onChan
     const time=seconds=>{const minutes=Math.round(seconds/60);return `${Math.floor(minutes/60)}h ${String(minutes%60).padStart(2,'0')}m`;};
     const number=value=>new Intl.NumberFormat(getLanguage()==='fr'?'fr-FR':'en-GB',{maximumFractionDigits:1}).format(value);
     output.innerHTML=result.routes.map((route,index)=>`<article class="road-option ${route.id===selectedId?'selected':''}"><button type="button" data-road-id="${escaped(route.id)}" aria-pressed="${route.id===selectedId}"><span class="road-option-name">${icon('route')}${escaped(t('routeOption'))} ${index+1}</span><strong>${time(route.durationSeconds)}</strong><span>${number(route.distanceMeters/1000)} km · ${escaped(t('routeDriving'))}</span><small>${route.id===recommended.id?escaped(t('routeRecommended')):escaped(t('choose'))}</small></button><div class="road-unknown">${icon('lock')}${escaped(t('routeUnknownCosts'))}</div></article>`).join('');
+    const stops=normalizeTripStops(getStops()),stays=stops.filter(stop=>stop.kind==='stay').length,breaks=stops.length-stays;
     const days=Math.max(1,Math.ceil(selected.durationSeconds/(Number(preferences.maxDailyDrivingHours)*3600)));
-    details.innerHTML=`${restoredUnverified?`<p class="inline-notice saved-road-warning">${escaped(t('savedRoadHistory'))}</p>`:''}<div class="trip-summary"><img data-milo src="/assets/mascot/idle.png" alt="" width="64" height="64"><div><strong>${escaped(t('routeDetails'))}</strong><p>${days} ${escaped(t('routeDays'))} · ${escaped(t('routeDayNote'))}</p></div></div><div class="route-facts"><div>${icon('route')}<span>${escaped(t('routeDistance'))}<strong>${number(selected.distanceMeters/1000)} km</strong></span></div><div>${icon('clock')}<span>${escaped(t('routeDriving'))}<strong>${time(selected.durationSeconds)}</strong></span></div><div>${icon('bed')}<span>${escaped(t('accommodation'))}<strong>${escaped(t('unknown'))}</strong></span></div><div>${icon('fuel')}<span>${escaped(t('tolls'))} / ${escaped(t('energy'))}<strong>${escaped(t('unknown'))}</strong></span></div></div><p class="field-note">${escaped(t('routeUnplanned'))}</p>${result.snappedPoints?.some(point=>point?.distanceMeters>20)?`<p class="field-note">${escaped(t('routeSnapped'))}</p>`:''}<p class="source-link route-source">${escaped(t('providerFresh'))}: ${escaped(result.fetchedAt??t('unknown'))} · <a href="${escaped(https(result.source?.url)??'https://routing.openstreetmap.de/about.html')}" target="_blank" rel="noopener noreferrer">OSRM / OpenStreetMap ↗</a></p>`;
+    const stopSummary=stops.length?`${stays} ${t('routeSelectedStays')} · ${breaks} ${t('routeSelectedBreaks')}`:t('routeUnplanned');
+    details.innerHTML=`${restoredUnverified?`<p class="inline-notice saved-road-warning">${escaped(t('savedRoadHistory'))}</p>`:''}<div class="trip-summary"><img data-milo src="/assets/mascot/idle.png" alt="" width="64" height="64"><div><strong>${escaped(t('routeDetails'))}</strong><p>${days} ${escaped(t('routeDays'))} · ${escaped(t('routeDayNote'))}</p></div></div><div class="route-facts"><div>${icon('route')}<span>${escaped(t('routeDistance'))}<strong>${number(selected.distanceMeters/1000)} km</strong></span></div><div>${icon('clock')}<span>${escaped(t('routeDriving'))}<strong>${time(selected.durationSeconds)}</strong></span></div><div>${icon('bed')}<span>${escaped(t('accommodation'))}<strong>${escaped(t('unknown'))}</strong></span></div><div>${icon('fuel')}<span>${escaped(t('tolls'))} / ${escaped(t('energy'))}<strong>${escaped(t('unknown'))}</strong></span></div></div><p class="field-note">${escaped(stopSummary)}</p>${result.snappedPoints?.some(point=>point?.distanceMeters>20)?`<p class="field-note">${escaped(t('routeSnapped'))}</p>`:''}<p class="source-link route-source">${escaped(t('providerFresh'))}: ${escaped(result.fetchedAt??t('unknown'))} · <a href="${escaped(https(result.source?.url)??'https://routing.openstreetmap.de/about.html')}" target="_blank" rel="noopener noreferrer">OSRM / OpenStreetMap ↗</a></p>`;
     const providerLink=details.querySelector('.route-source a');if(providerLink)providerLink.textContent=`${result.source?.name??'Road provider'} ↗`;
     map.selectRoute(selected.id);onChange(snapshot());
   }
@@ -112,18 +115,23 @@ export function createPrecisePlanner({t,getLanguage,getPreferences,onBusy,onChan
     controller?.abort();const requestController=new AbortController();controller=requestController;const requestGeneration=++generation;
     onFeedback('');onBusy(true,points.destination.label);
     try {
-      const response=await fetch('/api/route',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({origin:{label:points.origin.label,coordinates:points.origin.coordinates},destination:{label:points.destination.label,coordinates:points.destination.coordinates}}),signal:requestController.signal});
+      const stops=normalizeTripStops(getStops());
+      const waypoints=tripWaypointPoints(stops);
+      const response=await fetch('/api/route',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({origin:{label:points.origin.label,coordinates:points.origin.coordinates},destination:{label:points.destination.label,coordinates:points.destination.coordinates},...(waypoints.length?{waypoints}:{})}),signal:requestController.signal});
       const data=await response.json();
       if(requestGeneration!==generation||requestController.signal.aborted)return 'cancelled';
       if(!response.ok||!['ready','no-route','busy','unavailable','disabled'].includes(data.status))throw new Error('route');
       if(data.status!=='ready'){onFeedback(t(data.status==='no-route'?'routeNoRoute':data.status==='busy'?'locationBusy':data.status==='disabled'?'locationDisabled':'routeUnavailable'));return 'failed';}
       if(!Array.isArray(data.routes)||!data.routes.length||data.routes.length>3||data.routes.some(route=>typeof route.id!=='string'||!Number.isFinite(route.distanceMeters)||!Number.isFinite(route.durationSeconds)||route.geometry?.type!=='LineString'||!Array.isArray(route.geometry.coordinates)||route.geometry.coordinates.length<2||route.geometry.coordinates.length>20000||!route.geometry.coordinates.every(coordinates=>validPoint({label:'route',coordinates}))))throw new Error('route-format');
+      if(!waypoints.length&&data.waypoints!==undefined&&JSON.stringify(data.waypoints)!=='[]')throw new Error('route-waypoints');
+      if(waypoints.length&&(JSON.stringify(data.waypoints)!==JSON.stringify(waypoints)||data.routes.some(route=>!Array.isArray(route.legs)||route.legs.length!==waypoints.length+1||route.legs.some(leg=>!Number.isFinite(leg.distanceMeters)||leg.distanceMeters<0||!Number.isFinite(leg.durationSeconds)||leg.durationSeconds<0))))throw new Error('route-waypoints');
+      if(tripStopsFingerprint(stops)!==tripStopsFingerprint(getStops()))return 'cancelled';
       result=data;restoredUnverified=false;selectedId=data.routes.some(route=>route.id===preferredId)?preferredId:[...data.routes].sort((a,b)=>a.durationSeconds-b.durationSeconds)[0].id;
       map.setRoutes(data.routes,selectedId);render();if(preferredId&&!data.routes.some(route=>route.id===preferredId))onFeedback(t('routeChangedSinceSave'));onReady('route');return 'success';
     } catch {if(requestGeneration===generation&&!requestController.signal.aborted)onFeedback(t('routeUnavailable'));return requestController.signal.aborted?'cancelled':'failed';}
     finally {if(controller===requestController){controller=null;onBusy(false,'');}}
   }
-  function snapshot() {return result&&chosenRoute()?{origin:structuredClone(points.origin),destination:structuredClone(points.destination),result:structuredClone(result),selectedRouteId:selectedId}:null;}
+  function snapshot() {return result&&chosenRoute()?{origin:structuredClone(points.origin),destination:structuredClone(points.destination),result:structuredClone(result),selectedRouteId:selectedId,stops:normalizeTripStops(getStops())}:null;}
   function restore(draft) {if(!validPoint(draft.origin)||!validPoint(draft.destination))throw new Error('draft');setPoint('origin',draft.origin);setPoint('destination',draft.destination);if(draft.result?.routes?.length){result=structuredClone(draft.result);restoredUnverified=true;selectedId=draft.selectedRouteId;map.setRoutes(result.routes,selectedId);render();}}
   function swap() {
     for(const key of ['origin','destination'])lookups[key]?.abort();
@@ -131,5 +139,5 @@ export function createPrecisePlanner({t,getLanguage,getPreferences,onBusy,onChan
     for(const key of ['origin','destination']){inputs[key].value=points[key]?.label??'';lists[key].replaceChildren();lists[key].hidden=true;renderPoint(key);}
     invalidate();map.setPoints(points.origin,points.destination);onFeedback('');
   }
-  return {setActive:active=>{if(!active)stopPicking();map.setActive(active);},swap,focusUserLocation:(point,accuracyMeters)=>map.focusUserLocation(point,accuracyMeters),setUserLocation:(point,accuracyMeters)=>map.setUserLocation(point,accuracyMeters),plan,render,snapshot,restore,getPoint:key=>points[key]?structuredClone(points[key]):null,setPoint,refresh:()=>{renderPoint('origin');renderPoint('destination');render();map.fit();},cancel:()=>{generation++;controller?.abort();},reset:()=>{stopPicking();map.setUserLocation(null);for(const key of ['origin','destination']){lookups[key]?.abort();points[key]=null;/** @type {HTMLInputElement} */(inputs[key]).value='';lists[key].hidden=true;renderPoint(key);}invalidate();map.setPoints(null,null);},fit:()=>map.fit()};
+  return {refreshStops:({invalidateRoad=true}={})=>{if(invalidateRoad)invalidate();map.setStops(tripWaypointPoints(getStops()));if(!invalidateRoad)render();},setActive:active=>{if(!active)stopPicking();map.setActive(active);},swap,focusUserLocation:(point,accuracyMeters)=>map.focusUserLocation(point,accuracyMeters),setUserLocation:(point,accuracyMeters)=>map.setUserLocation(point,accuracyMeters),plan,render,snapshot,restore,getPoint:key=>points[key]?structuredClone(points[key]):null,setPoint,refresh:()=>{renderPoint('origin');renderPoint('destination');render();map.fit();},cancel:()=>{generation++;controller?.abort();},reset:()=>{stopPicking();map.setUserLocation(null);for(const key of ['origin','destination']){lookups[key]?.abort();points[key]=null;/** @type {HTMLInputElement} */(inputs[key]).value='';lists[key].hidden=true;renderPoint(key);}invalidate();map.setPoints(null,null);},fit:()=>map.fit()};
 }

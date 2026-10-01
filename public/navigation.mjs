@@ -1,6 +1,7 @@
 /** Map apps recalculate directions; a handoff never exports our route geometry or prices. */
 export const GOOGLE_WAYPOINT_LIMIT = 3;
 export const NAVIGATION_URL_LIMIT = 2048;
+export const NAVIGATION_SHARE_LIMIT = 12000;
 
 /** @typedef {{label:string,coordinates?:[number,number]}} NavigationPoint */
 export function validNavigationPoint(point) {
@@ -49,4 +50,12 @@ export function buildNavigationHandoffs({origin,destination,stops=[]}) {
   }
   const legs=points.slice(1).map((point,index)=>({origin:points[index],destination:point,googleUrl:google(points[index],point),appleUrl:apple(points[index],point),wazeUrl:waze(point)}));
   return {google:googleChunks,legs,recalculated:true};
+}
+
+/** One text includes every Google segment; callers must never silently export only the first. */
+export function navigationShareText(handoffs,partLabel='Part') {
+  if(!Array.isArray(handoffs?.google)||!handoffs.google.length)throw new TypeError('A map itinerary is required.');
+  const text=handoffs.google.map((part,index)=>`${handoffs.google.length>1?`${partLabel} ${index+1} · `:''}${part.origin.label} → ${part.destination.label}\n${part.url}`).join('\n\n');
+  if(text.length>NAVIGATION_SHARE_LIMIT)throw new RangeError('The itinerary is too long to share together. Use the individual map segments.');
+  return text;
 }

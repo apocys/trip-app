@@ -1,6 +1,6 @@
 # Hermes account and deployment handoff
 
-Prepared **1 October 2026** for Miloroute. Source received at `a333ecb` (`Make road-trip planning usable on phones`); record the final delivered commit SHA from `git rev-parse HEAD` when taking over. Do not assume that source SHA includes this provider implementation.
+Prepared **1 October 2026** for Miloroute. The provider foundation was published at `a39e7bd`; this handoff now includes the subsequent ordered-stop delivery. Take the final repository revision and record its SHA with `git rev-parse HEAD` when taking over.
 
 This handoff describes configuration-ready adapters and a staging recipe. New paid-provider behavior was verified with fixtures, without credentialed account calls. No production service, API account, purchased subscription or booking was created. Sample data remains labelled. Account setup and any paid activation belong to the operator; **do not automatically accept contracts, add a payment card, purchase credits or subscribe**.
 
@@ -12,6 +12,14 @@ This handoff describes configuration-ready adapters and a staging recipe. New pa
 4. Install credentials privately, leave all request caps at zero initially, and inspect local health/provider capability reports.
 5. After explicit account/rights approval, assign small positive staging caps and enable one service at a time. Each deliberate smoke request may consume provider units. Reconcile the private ledger and provider dashboard.
 6. Complete actual mobile/device, privacy, provider coverage, failure and rollback checks before production DNS/public traffic. Configuration readiness does not certify the full product.
+
+## Ordered-stop acceptance before live activation
+
+The delivered planner supports eight manually selected stay/break addresses, non-sandbox hotel Add stay, ordered OSRM/TomTom waypoints and per-leg driving-day checks. Rechecking a changed stop/order is deliberate; existing quotes are invalidated. Reservation notes are user-reported and local, with explicit guards for removal, unconfirmation, affected reorder and reset. Dates/party conflicts remain visible rather than changing a recorded reservation. Saved road/stop snapshots omit provider quote tickets and prices.
+
+Run `scripts/stops-browser-check.mjs` with the existing Playwright setup alongside the four previous browser suites. Before the pilot, verify a real multi-stop corridor with approved routing, a non-sandbox hotel point/address, changed party/date warnings, offline historical reopening and all multipart Google links on actual phones. Check the native share sheet includes every part. This source stage has fixture evidence; it establishes neither booked inventory, physical-device acceptance nor a complete cent-level trip optimizer.
+
+Each deliberate route recheck may consume one provider request; changing party/reservation notes alone does not need a new road calculation. Keep automatic paid searches off and measure actual per-trip calls before raising caps. The low-cost managed hosting recommendation and separate hotel/toll/EV commercial gates below still apply.
 
 ## Accounts and commercial decisions
 

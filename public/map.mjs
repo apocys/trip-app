@@ -101,6 +101,44 @@ export function safeMapInsets(viewport,overlays) {
   return insets;
 }
 
+/** Separate screen-space labels without changing any geographic anchors.
+ * At most ten labels, 64 nearby candidates and a bounded fallback grid per label.
+ * Offscreen anchors stay offscreen; moving their label onto the map would mislead.
+ */
+export function layoutMapMarkers(anchors,bounds,{viewport=bounds,obstacles=[],radius=16,gap=4}={}) {
+  const minimum=radius*2+gap;
+  const fitsWidth=bounds.right-bounds.left>=radius*2,fitsHeight=bounds.bottom-bounds.top>=radius*2;
+  const left=fitsWidth?bounds.left+radius:(bounds.left+bounds.right)/2,right=fitsWidth?bounds.right-radius:left;
+  const top=fitsHeight?bounds.top+radius:(bounds.top+bounds.bottom)/2,bottom=fitsHeight?bounds.bottom-radius:top;
+  const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
+  const inside=(point,box)=>point.every(Number.isFinite)&&point[0]>=box.left&&point[0]<=box.right&&point[1]>=box.top&&point[1]<=box.bottom;
+  const blocked=point=>obstacles.some(box=>box.right>box.left&&box.bottom>box.top&&Math.hypot(point[0]-clamp(point[0],box.left,box.right),point[1]-clamp(point[1],box.top,box.bottom))<radius+2);
+  const placed=[];
+  return anchors.map(anchor=>{
+    if(!inside(anchor,viewport))return {anchor:[...anchor],position:[...anchor],offset:false,visible:false,crowded:false};
+    const base=[clamp(anchor[0],left,right),clamp(anchor[1],top,bottom)];
+    const candidates=[base];
+    for(let ring=1;ring<=4;ring++)for(let angle=0;angle<16;angle++){
+      const radians=angle*Math.PI/8;
+      candidates.push([base[0]+Math.cos(radians)*minimum*ring,base[1]+Math.sin(radians)*minimum*ring]);
+    }
+    const columns=Math.min(32,Math.max(1,Math.floor((right-left)/minimum)+1));
+    const rows=Math.min(16,Math.max(1,Math.floor((bottom-top)/minimum)+1));
+    for(let row=0;row<rows;row++)for(let column=0;column<columns;column++)candidates.push([columns===1?(left+right)/2:left+column*(right-left)/(columns-1),rows===1?(top+bottom)/2:top+row*(bottom-top)/(rows-1)]);
+    let best=base,bestScore=Infinity,crowded=true;
+    for(const candidate of candidates){
+      if(candidate[0]<left||candidate[0]>right||candidate[1]<top||candidate[1]>bottom)continue;
+      const collisions=placed.filter(point=>Math.hypot(point[0]-candidate[0],point[1]-candidate[1])<minimum-.001).length;
+      const obstruction=blocked(candidate);
+      const distance=(candidate[0]-anchor[0])**2+(candidate[1]-anchor[1])**2;
+      const score=distance+(collisions?1e12*collisions:0)+(obstruction?1e14:0);
+      if(score<bestScore){best=candidate;bestScore=score;crowded=Boolean(collisions||obstruction||!fitsWidth||!fitsHeight);}
+    }
+    placed.push(best);
+    return {anchor:[...anchor],position:best,offset:Math.hypot(best[0]-anchor[0],best[1]-anchor[1])>.5,visible:true,crowded};
+  });
+}
+
 /** Visible tiles only, capped to 25 even on very wide or tall screens. */
 export function visibleTiles(center, zoom, width, height) {
   const tileSize = tileSizeFor(width, height);
@@ -150,6 +188,7 @@ export function createRouteMap(container, options = {}) {
   const tileNodes = new Map();
   /** @type {Place|null} */ let origin = null;
   /** @type {Place|null} */ let destination = null;
+  /** @type {Place[]} */ let stops = [];
   /** @type {Place|null} */ let userLocation = null;
   let userAccuracy = null;
   /** @type {Route[]} */ let routes = [];
@@ -168,10 +207,12 @@ export function createRouteMap(container, options = {}) {
 
   function schedule() { if (!frame && !destroyed) frame = requestAnimationFrame(render); }
   function updateStatus() {
+    const previousText=status.textContent;
     if (pickTarget) status.textContent = label(pickTarget === 'origin' ? 'mapPickOrigin' : 'mapPickDestination');
     else if ([...tileNodes.values()].some(node => node.dataset.state === 'error')) status.textContent = label('mapUnavailable');
     else status.textContent = label([...tileNodes.values()].some(node => node.dataset.state === 'loading') ? 'mapLoading' : 'mapReady');
     container.classList.toggle('route-map--unavailable', [...tileNodes.values()].some(node => node.dataset.state === 'error'));
+    if(previousText!==status.textContent)schedule();
   }
   function screenPoint(coordinate, width, height) {
     const point = project(coordinate);
@@ -223,17 +264,33 @@ export function createRouteMap(container, options = {}) {
       dot.setAttribute('cx',String(x));dot.setAttribute('cy',String(y));dot.setAttribute('r','8');dot.setAttribute('class','route-map__gps');svg.append(dot);
     }
     /** @type {[Place|null,string][]} */
-    const pins = active?[[origin, 'A'], [destination, 'B']]:[];
-    for (const [point, name] of pins) {
-      if (!point || !validCoordinates(point.coordinates)) continue;
-      const [x, y] = screenPoint(point.coordinates, width, height);
-      const group = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-      group.setAttribute('transform', `translate(${x} ${y})`);
-      const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); circle.setAttribute('r', '14'); circle.setAttribute('class', 'route-map__pin');
-      const text = document.createElementNS('http://www.w3.org/2000/svg', 'text'); text.setAttribute('class', 'route-map__pin-label'); text.setAttribute('dy', '.35em'); text.textContent = String(name);
-      group.append(circle, text); svg.append(group);
+    const pins = active?[[origin, 'A'], ...stops.map((point,index)=>/** @type {[Place,string]} */([point,String(index+1)])), [destination, 'B']]:[];
+    const visiblePins=pins.filter(([point])=>point&&validCoordinates(point.coordinates));
+    const rect=viewport.getBoundingClientRect();
+    const overlays=[...document.querySelectorAll('.journey-sidebar,.journey-panel,.journey-content')].filter(node=>!/** @type {HTMLElement} */(node).hidden).map(node=>node.getBoundingClientRect());
+    const insets=safeMapInsets(rect,overlays);
+    const bounds={left:insets.left,top:insets.top,right:width-insets.right,bottom:height-insets.bottom};
+    const furniture=[...document.querySelectorAll('.journey-sidebar,.journey-panel,.journey-content,.route-map__attribution,.route-map__controls,.route-map__status,.map-category-bar,.map-locate,.map-milo')].filter(node=>!/** @type {HTMLElement} */(node).hidden).map(node=>node.getBoundingClientRect()).filter(box=>box.width>0&&box.height>0).map(box=>({left:box.left-rect.left,right:box.right-rect.left,top:box.top-rect.top,bottom:box.bottom-rect.top}));
+    const layout=layoutMapMarkers(visiblePins.map(([point])=>screenPoint(point.coordinates,width,height)),bounds,{viewport:{left:0,top:0,right:width,bottom:height},obstacles:furniture});
+    for(const marker of layout){
+      if(!marker.offset)continue;
+      const [x,y]=marker.anchor,[labelX,labelY]=marker.position;
+      const distance=Math.hypot(labelX-x,labelY-y),end=[labelX-(labelX-x)*14/distance,labelY-(labelY-y)*14/distance];
+      const line=document.createElementNS('http://www.w3.org/2000/svg','path');
+      line.setAttribute('d',`M${x},${y} L${end[0]},${end[1]}`);line.setAttribute('class','route-map__marker-leader');svg.append(line);
+      const anchor=document.createElementNS('http://www.w3.org/2000/svg','circle');
+      anchor.setAttribute('cx',String(x));anchor.setAttribute('cy',String(y));anchor.setAttribute('r','3.5');anchor.setAttribute('class','route-map__marker-anchor');svg.append(anchor);
     }
-    coordinatesText.textContent = (active?[origin, destination]:[]).map((point, index) => point && validCoordinates(point.coordinates) ? `${index ? 'B' : 'A'} · ${humanPlaceLabel(point.label)}` : '').filter(Boolean).join(' → ');
+    visiblePins.forEach(([,name],index)=>{
+      const marker=layout[index],[x,y]=marker.position;
+      const group=document.createElementNS('http://www.w3.org/2000/svg','g');
+      group.setAttribute('transform',`translate(${x} ${y})`);group.setAttribute('data-marker',name);
+      group.setAttribute('data-anchor-x',String(marker.anchor[0]));group.setAttribute('data-anchor-y',String(marker.anchor[1]));
+      const circle=document.createElementNS('http://www.w3.org/2000/svg','circle');circle.setAttribute('r','14');circle.setAttribute('class','route-map__pin');
+      const text=document.createElementNS('http://www.w3.org/2000/svg','text');text.setAttribute('class','route-map__pin-label');text.setAttribute('dy','.35em');text.textContent=String(name);
+      group.append(circle,text);svg.append(group);
+    });
+    coordinatesText.textContent = pins.map(([point,name]) => point && validCoordinates(point.coordinates) ? `${name} · ${humanPlaceLabel(point.label)}` : '').filter(Boolean).join(' → ');
     viewport.setAttribute('aria-label', `${label('mapLabel')} ${label('mapKeyboardHint')} ${coordinatesText.textContent} ${active&&userLocation?humanPlaceLabel(userLocation.label,'Current location'):''}`);
     container.querySelector('[data-map="in"]').setAttribute('aria-label', label('mapZoomIn'));
     container.querySelector('[data-map="out"]').setAttribute('aria-label', label('mapZoomOut'));
@@ -241,7 +298,7 @@ export function createRouteMap(container, options = {}) {
     updateStatus();
   }
   function fit() {
-    const points = (active?[origin?.coordinates, destination?.coordinates, ...routes.flatMap(route => route.geometry?.type === 'LineString' ? route.geometry.coordinates : [])]:[]).filter(validCoordinates);
+    const points = (active?[origin?.coordinates, ...stops.map(point=>point.coordinates), destination?.coordinates, ...routes.flatMap(route => route.geometry?.type === 'LineString' ? route.geometry.coordinates : [])]:[]).filter(validCoordinates);
     const rect=viewport.getBoundingClientRect();
     const overlays=[...document.querySelectorAll('.journey-sidebar,.journey-panel,.journey-content')].filter(node=>!/** @type {HTMLElement} */(node).hidden).map(node=>node.getBoundingClientRect());
     const insets=safeMapInsets(rect,overlays);
@@ -327,6 +384,7 @@ export function createRouteMap(container, options = {}) {
   return {
     setActive(value) {active=Boolean(value);if(!active){pickTarget=null;container.classList.remove('route-map--picking');}fit();},
     setPoints(from, to) { origin = from && validCoordinates(from.coordinates) ? from : null; destination = to && validCoordinates(to.coordinates) ? to : null; fit(); },
+    setStops(points) {stops=Array.isArray(points)?points.filter(point=>point&&validCoordinates(point.coordinates)).slice(0,8):[];fit();},
     setRoutes(nextRoutes, selected) { routes = Array.isArray(nextRoutes) ? nextRoutes : []; selectedId = selected || routes[0]?.id || ''; fit(); },
     focusUserLocation(point,accuracyMeters=null) {
       if(!point||!validCoordinates(point.coordinates))return;

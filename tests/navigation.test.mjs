@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {buildNavigationHandoffs,validNavigationPoint,GOOGLE_WAYPOINT_LIMIT} from '../public/navigation.mjs';
+import {buildNavigationHandoffs,validNavigationPoint,GOOGLE_WAYPOINT_LIMIT,navigationShareText,NAVIGATION_SHARE_LIMIT} from '../public/navigation.mjs';
 import {createMobileController} from '../public/mobile.mjs';
 const point=(label,coordinates)=>({label,...(coordinates?{coordinates}:{})});
 const start=point('Paris',[2.35,48.85]),end=point('Lyon',[4.83,45.75]);
@@ -108,4 +108,50 @@ test('the total location deadline stops a still-pending native manager without a
  const pending=h.controller.locate();context.mock.timers.tick(20000);
  assert.equal((await pending).status,'timeout');assert.equal(cancellations,1);assert.equal(h.busy.at(-1),false);
  h.controller.cancelLocation();h.controller.destroy();assert.equal(cancellations,1);
+});
+
+test('multi-part navigation share text includes all eight stops, all three URLs and ordered chunk endpoints',()=>{
+ const stops=Array.from({length:8},(_,index)=>point(`Hotel ${index}`));
+ const handoff=buildNavigationHandoffs({origin:start,destination:end,stops});
+ assert.equal(handoff.google.length,3);
+ const text=navigationShareText(handoff,'Part');
+ for(const chunk of handoff.google)assert.ok(text.includes(chunk.url));
+ assert.ok(text.includes('Part 1'));assert.ok(text.includes('Part 2'));assert.ok(text.includes('Part 3'));
+ const rebuilt=[handoff.google[0].origin.label];for(const chunk of handoff.google)rebuilt.push(...chunk.stops.map(value=>value.label),chunk.destination.label);
+ assert.deepEqual(rebuilt,['Paris',...stops.map(value=>value.label),'Lyon']);
+ assert.ok(text.length<=NAVIGATION_SHARE_LIMIT);
+ assert.throws(()=>navigationShareText(buildNavigationHandoffs({origin:point('é'.repeat(240)),destination:point('é'.repeat(240)),stops:Array.from({length:32},()=>point('é'.repeat(240)))})),RangeError);
+});
+
+test('web and native sharing retain full multi-part itinerary text with line breaks and bounded control cleanup',async()=>{
+ const handoff=buildNavigationHandoffs({origin:start,destination:end,stops:Array.from({length:8},(_,index)=>point(`Hotel ${index}`))});
+ const text=navigationShareText(handoff),url=handoff.google[0].url;let webData,nativeData;
+ const web=harness({navigator:{canShare:data=>data.text===text,share:async data=>{webData=data;}}});
+ assert.equal((await web.controller.share({title:'Trip',text,url,copyText:text})).status,'shared');assert.equal(webData.text,text);assert.equal(webData.url,url);
+ const native=harness({native:{supports:['share'],share:async data=>{nativeData=data;return {shared:true};}}});
+ assert.equal((await native.controller.share({title:'Trip',text:`${text}\r\nEnd\u0000\u202e`,url,copyText:text})).status,'shared');assert.equal(nativeData.text,`${text}\nEnd`);
+ const longText=`Part 1\n${'a'.repeat(5000)}\nPart 2\nhttps://www.google.com/maps/?api=1`;await native.controller.share({text:longText,url,copyText:longText});assert.equal(nativeData.text,longText);
+ const bounded=harness({navigator:{share:async data=>{webData=data;}}});await bounded.controller.share({text:'a'.repeat(13000),url});assert.equal(webData.text.length,12000);
+});
+
+test('unsupported sharing copies every trip part while failed share requires a fresh explicit copy action',async()=>{
+ const handoff=buildNavigationHandoffs({origin:start,destination:end,stops:Array.from({length:8},(_,index)=>point(`Hotel ${index}`))});
+ const text=navigationShareText(handoff),url=handoff.google[0].url;let copied=null,copies=0;
+ const clipboard={writeText:async value=>{copied=value;copies++;}};
+ const fallback=harness({navigator:{clipboard}});assert.equal((await fallback.controller.share({title:'Trip',text,url,copyText:text})).status,'copied');assert.equal(copied,text);
+ const failure=harness({navigator:{clipboard,share:async()=>{throw new Error('Share target failed');}}});const result=await failure.controller.share({text,url,copyText:text});
+ assert.equal(result.status,'failed');assert.equal(result.copyText,text);assert.equal(copies,1);
+ assert.equal((await failure.controller.copy(result.copyText)).status,'copied');assert.equal(copied,text);assert.equal(copies,2);
+ const native=harness({navigator:{clipboard},native:{supports:['share'],share:async()=>{throw new Error('Native sheet failed');}}});
+ const nativeFailure=await native.controller.share({text,url,copyText:text});assert.equal(nativeFailure.copyText,text);assert.equal(copies,2);
+ const deniedClipboard=harness({navigator:{clipboard:{writeText:async()=>{throw new Error('Clipboard permission denied');}}}});const deniedCopy=await deniedClipboard.controller.share({text,url,copyText:text});assert.equal(deniedCopy.status,'failed');assert.equal(deniedCopy.copyText,text);
+ const unavailable=harness();const unsupported=await unavailable.controller.share({text,url,copyText:text});assert.equal(unsupported.status,'unsupported');assert.equal(unsupported.copyText,text);
+});
+
+test('multi-part share dismissal remains cancellation and does not copy or emit failure feedback',async()=>{
+ let copies=0;const clipboard={writeText:async()=>{copies++;}};const text='Part 1\nhttps://www.google.com/maps/\n\nPart 2\nhttps://www.google.com/maps/?api=1';
+ const web=harness({navigator:{clipboard,share:async()=>{const error=new Error('closed');error.name='AbortError';throw error;}}});
+ assert.deepEqual(await web.controller.share({text,url:'https://www.google.com/maps/',copyText:text}),{status:'cancelled'});assert.equal(copies,0);assert.deepEqual(web.messages,[]);
+ const native=harness({navigator:{clipboard},native:{supports:['share'],share:async()=>({shared:false})}});
+ assert.deepEqual(await native.controller.share({text,url:'https://www.google.com/maps/',copyText:text}),{status:'cancelled'});assert.equal(copies,0);assert.deepEqual(native.messages,[]);
 });

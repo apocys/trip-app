@@ -59,17 +59,21 @@ export function validateGeocodeQuery(value) {
 }
 
 export function validateRouteRequest(input) {
-  if (!input || typeof input !== 'object' || Array.isArray(input) || Object.keys(input).some(k => !['origin', 'destination'].includes(k))) {
-    throw new RequestError('Send only an origin and a destination.', ['origin', 'destination'], 'INVALID_ROUTE_REQUEST');
+  if (!input || typeof input !== 'object' || Array.isArray(input) || Object.keys(input).some(k => !['origin', 'destination', 'waypoints'].includes(k))) {
+    throw new RequestError('Send an origin, a destination and optional ordered stops.', ['origin', 'destination', 'waypoints'], 'INVALID_ROUTE_REQUEST');
   }
-  const point = key => {
-    const value = input[key];
+  const point = (value,key) => {
     if (!value || typeof value !== 'object' || Array.isArray(value) || Object.keys(value).some(k => !['label', 'coordinates'].includes(k)) || !validCoordinates(value.coordinates) || typeof value.label !== 'string' || !value.label.trim() || value.label.length > 240 || /[\u0000-\u001f\u007f]/.test(value.label)) {
       throw new RequestError('Use a label and numeric WGS84 coordinates [longitude, latitude].', [key], 'INVALID_ROUTE_POINT');
     }
     return { label: value.label.trim(), coordinates: value.coordinates.slice() };
   };
-  return { origin: point('origin'), destination: point('destination') };
+  const origin=point(input.origin,'origin'),destination=point(input.destination,'destination');
+  if(input.waypoints!==undefined){
+    if(!Array.isArray(input.waypoints)||input.waypoints.length>8)throw new RequestError('Use at most eight ordered stops.', ['waypoints'], 'INVALID_ROUTE_WAYPOINTS');
+    return {origin,destination,waypoints:Array.from(input.waypoints,(value,index)=>point(value,`waypoints.${index}`))};
+  }
+  return {origin,destination};
 }
 
 async function boundedJson(fetchImpl, url, timeoutMs, byteLimit) {
@@ -158,33 +162,40 @@ export function createGeographyProvider({ env=process.env, budget=/** @type {{re
     }, enabled);
   }
   async function route(value) {
-    const { origin, destination } = validateRouteRequest(value);
-    if(routing.provider==='tomtom')return tomtomRoute(origin,destination);
-    const pair = `${origin.coordinates.join(',')};${destination.coordinates.join(',')}`;
+    const { origin, destination, waypoints=[] } = validateRouteRequest(value);
+    if(routing.provider==='tomtom')return tomtomRoute(origin,destination,waypoints);
+    const points=[origin,...waypoints,destination];
+    const pair=points.map(point=>point.coordinates.join(',')).join(';');
     const url = new URL(`${routing.endpoint}${pair}`);
-    url.searchParams.set('alternatives', 'true'); url.searchParams.set('overview', 'full'); url.searchParams.set('geometries', 'geojson'); url.searchParams.set('steps', 'false'); url.searchParams.set('radiuses', '1000;1000');
-    return lookup('route', `route:${pair}`, { routes: [], origin, destination, source: routing.configured ? { ...ROUTE_SOURCE, name: 'OSRM · configured road service', url: 'https://project-osrm.org/', attribution: '© OpenStreetMap contributors · OSRM' } : ROUTE_SOURCE, traffic: 'unknown', dataMode: 'provider-reference', providerMode: routing.mode,
+    url.searchParams.set('alternatives', 'true'); url.searchParams.set('overview', 'full'); url.searchParams.set('geometries', 'geojson'); url.searchParams.set('steps', 'false'); url.searchParams.set('radiuses',points.map(()=> '1000').join(';'));
+    return lookup('route', `route:${pair}`, { routes: [], origin, destination, waypoints, source: routing.configured ? { ...ROUTE_SOURCE, name: 'OSRM · configured road service', url: 'https://project-osrm.org/', attribution: '© OpenStreetMap contributors · OSRM' } : ROUTE_SOURCE, traffic: 'unknown', dataMode: 'provider-reference', providerMode: routing.mode,
       disclosure: routing.configured ? 'Road estimate, not navigation or a live ETA. No traffic, toll prices or hotel inventory. Coordinates are sent to the configured routing service.' : 'Development route preview, not navigation or a live ETA. No traffic, toll prices, hotel inventory or EV availability. Coordinates are sent to FOSSGIS, whose server logs requests.' }, url.href, payload => {
       if (payload?.code === 'NoRoute' || payload?.code === 'NoSegment') return { status: 'no-route', routes: [] };
       if (payload?.code !== 'Ok' || !Array.isArray(payload.routes)) throw new Error('provider-format');
       const routes = payload.routes.slice(0, 3).map((candidate, index) => {
         const points = candidate?.geometry?.coordinates;
         if (typeof candidate?.distance !== 'number' || !Number.isFinite(candidate.distance) || candidate.distance < 0 || candidate.distance > 50000000 || typeof candidate?.duration !== 'number' || !Number.isFinite(candidate.duration) || candidate.duration < 0 || candidate.duration > 10000000 || candidate?.geometry?.type !== 'LineString' || !Array.isArray(points) || points.length < 2 || points.length > 20000 || !points.every(validCoordinates)) throw new Error('provider-format');
-        return { id: `route-${idFor(JSON.stringify(points))}`, distanceMeters: Math.round(candidate.distance), durationSeconds: Math.round(candidate.duration), geometry: { type: 'LineString', coordinates: points },
+        const legs=Array.isArray(candidate.legs)?candidate.legs.map(leg=>{
+          if(!leg||typeof leg.distance!=='number'||!Number.isFinite(leg.distance)||leg.distance<0||leg.distance>50000000||typeof leg.duration!=='number'||!Number.isFinite(leg.duration)||leg.duration<0||leg.duration>10000000)throw new Error('provider-leg-format');
+          return {distanceMeters:Math.round(leg.distance),durationSeconds:Math.round(leg.duration)};
+        }):[];
+        if(waypoints.length&&legs.length!==waypoints.length+1)throw new Error('provider-leg-count');
+        return { id: `route-${idFor(JSON.stringify(points))}`, distanceMeters: Math.round(candidate.distance), durationSeconds: Math.round(candidate.duration), legs, geometry: { type: 'LineString', coordinates: points },
           tolls: { status: 'unknown', costCents: null }, fuelCostCents: null, chargingCostCents: null };
       });
-      const snappedPoints = Array.isArray(payload.waypoints) && payload.waypoints.length === 2 ? payload.waypoints.map(point => validCoordinates(point?.location) ? { coordinates: point.location, distanceMeters: typeof point.distance === 'number' && Number.isFinite(point.distance) && point.distance >= 0 ? Math.round(point.distance) : null } : null) : [];
+      if(waypoints.length&&(!Array.isArray(payload.waypoints)||payload.waypoints.length!==points.length||!payload.waypoints.every(point=>validCoordinates(point?.location))))throw new Error('provider-waypoint-format');
+      const snappedPoints = Array.isArray(payload.waypoints) && payload.waypoints.length === points.length ? payload.waypoints.map(point => validCoordinates(point?.location) ? { coordinates: point.location, distanceMeters: typeof point.distance === 'number' && Number.isFinite(point.distance) && point.distance >= 0 ? Math.round(point.distance) : null } : null) : [];
       return { status: routes.length ? 'ready' : 'no-route', routes, snappedPoints };
     }, enabled && routingEnabled);
   }
-  async function tomtomRoute(origin,destination) {
-    const points=[origin.coordinates,destination.coordinates];
+  async function tomtomRoute(origin,destination,waypoints=[]) {
+    const points=[origin,...waypoints,destination].map(point=>point.coordinates);
     const pair=points.map(point=>`${point[1]},${point[0]}`).join(':');
     const url=new URL(`${TOMTOM_ROUTE_ENDPOINT}${pair}/json`);
     url.searchParams.set('key',routing.apiKey??'');
     for(const [key,value]of Object.entries({maxAlternatives:'2',traffic:'true',routeType:'fastest',departAt:'now',travelMode:'car',routeRepresentation:'polyline',computeTravelTimeFor:'all'}))url.searchParams.set(key,value);
     const allowed=enabled&&routing.enabled&&routingEnabled&&Boolean(budget);
-    return lookup('route',`tomtom:${pair}`,{routes:[],origin,destination,source:TOMTOM_ROUTE_SOURCE,traffic:'provider-estimate',dataMode:'provider-reference',providerMode:'configured',routingProvider:'tomtom',
+    return lookup('route',`tomtom:${pair}`,{routes:[],origin,destination,waypoints,source:TOMTOM_ROUTE_SOURCE,traffic:'provider-estimate',dataMode:'provider-reference',providerMode:'configured',routingProvider:'tomtom',
       disclosure:'TomTom traffic-aware driving estimate for departure now, not turn-by-turn navigation or a guaranteed arrival time. Coordinates are sent to TomTom. Toll prices, hotel inventory and charging prices are unconfirmed; © TomTom.'},url.href,payload=>{
       if(!payload||!Array.isArray(payload.routes))throw new Error('provider-format');
       const number=(value,maximum)=>typeof value==='number'&&Number.isFinite(value)&&value>=0&&value<=maximum;
@@ -192,8 +203,13 @@ export function createGeographyProvider({ env=process.env, budget=/** @type {{re
       const routes=payload.routes.slice(0,3).map(candidate=>{
         const summary=candidate?.summary;
         if(!summary||!number(summary.lengthInMeters,50000000)||!number(summary.travelTimeInSeconds,10000000)||!Array.isArray(candidate.legs)||!candidate.legs.length||candidate.legs.length>64)throw new Error('provider-format');
+        if(waypoints.length&&candidate.legs.length!==waypoints.length+1)throw new Error('provider-leg-count');
+        const legs=[];
         const coordinates=[];
         for(const leg of candidate.legs){
+          const legSummary=leg?.summary;
+          if(legSummary&&number(legSummary.lengthInMeters,50000000)&&number(legSummary.travelTimeInSeconds,10000000))legs.push({distanceMeters:Math.round(legSummary.lengthInMeters),durationSeconds:Math.round(legSummary.travelTimeInSeconds)});
+          else if(waypoints.length||legSummary)throw new Error('provider-leg-format');
           if(!Array.isArray(leg.points)||leg.points.length<2||leg.points.length>20000)throw new Error('provider-format');
           for(const point of leg.points){
             const coordinate=[point?.longitude,point?.latitude];
@@ -204,7 +220,7 @@ export function createGeographyProvider({ env=process.env, budget=/** @type {{re
           }
         }
         if(coordinates.length<2)throw new Error('provider-format');
-        return {id:`route-${idFor(JSON.stringify(coordinates))}`,distanceMeters:Math.round(summary.lengthInMeters),durationSeconds:Math.round(summary.travelTimeInSeconds),geometry:{type:'LineString',coordinates},
+        return {id:`route-${idFor(JSON.stringify(coordinates))}`,distanceMeters:Math.round(summary.lengthInMeters),durationSeconds:Math.round(summary.travelTimeInSeconds),legs:legs.length===candidate.legs.length?legs:[],geometry:{type:'LineString',coordinates},
           traffic:{status:'provider-estimate',delaySeconds:number(summary.trafficDelayInSeconds,10000000)?Math.round(summary.trafficDelayInSeconds):null,noTrafficDurationSeconds:number(summary.noTrafficTravelTimeInSeconds,10000000)?Math.round(summary.noTrafficTravelTimeInSeconds):null},
           departureTime:optionalTime(summary.departureTime),arrivalTime:optionalTime(summary.arrivalTime),tolls:{status:'unknown',costCents:null},fuelCostCents:null,chargingCostCents:null};
       });

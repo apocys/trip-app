@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {parseCoordinateInput,validPoint} from '../public/locations.mjs';
-import {validRoadPreferences,validRoadSnapshot,readRoadDrafts,saveRoadDraft,deleteRoadDraft} from '../public/route-drafts.mjs';
+import {validRoadPreferences,validRoadSnapshot,readRoadDrafts,saveRoadDraft,deleteRoadDraft,roadSnapshotForStorage} from '../public/route-drafts.mjs';
 
 test('human coordinate input keeps latitude/longitude order explicit and rejects invalid locations',()=>{
  assert.deepEqual(parseCoordinateInput('48.8566, 2.3522'),[2.3522,48.8566]);assert.deepEqual(parseCoordinateInput('-33.86;151.21'),[151.21,-33.86]);
@@ -17,6 +17,43 @@ test('saved road drafts require real provider geometry and preserve the selected
  const invalid=snapshot();invalid.result.dataMode='demo';assert.equal(validRoadSnapshot(invalid),false);
  const unknown=snapshot();unknown.selectedRouteId='missing';assert.equal(validRoadSnapshot(unknown),false);
  const bad=snapshot();bad.result.routes[0].geometry.coordinates=[[2,48],[900,48]];assert.equal(validRoadSnapshot(bad),false);
+});
+const stay=()=>({id:'stay-one',point:{label:'Public hotel address',coordinates:[3,47]},kind:'stay',reservation:'confirmed',checkin:'2026-10-08',checkout:'2026-10-09',phone:'+33123456789',sourceUrl:'https://hotel.example.com/',party:{adults:2,children:0,rooms:1}});
+test('saved stop routes retain user reservation notes and road legs but strip provider tickets and quotes',()=>{
+ const route=snapshot();route.stops=[stay()];route.result.waypoints=[route.stops[0].point];route.result.routes[0].legs=[{distanceMeters:200000,durationSeconds:9000},{distanceMeters:250000,durationSeconds:9000}];
+ route.result.quoteToken='private-temporary-ticket';route.result.quoteExpiresAt='2026-10-08T12:00:00Z';route.result.hotels={offerId:'offer-secret'};route.result.routes[0].cost={totalEstimateCents:12345};route.result.routes[0].geometry.quoteToken='private-temporary-ticket';
+ const safe=roadSnapshotForStorage(route);assert.deepEqual(safe.stops,[stay()]);assert.deepEqual(safe.result.routes[0].legs,route.result.routes[0].legs);assert.doesNotMatch(JSON.stringify(safe),/private-temporary-ticket|quoteToken|quoteExpiresAt|offer-secret|totalEstimateCents/);
+ const store=storage();assert.equal(saveRoadDraft({name:'Booked stop',snapshot:route,preferences:preferences()},store),true);assert.deepEqual(readRoadDrafts(store)[0].snapshot.stops,[stay()]);
+ store.setItem('miloroute.road-drafts.v1',JSON.stringify([{id:'legacy',name:'Legacy',savedAt:'2026-10-01',snapshot:route,preferences:preferences()}]));assert.doesNotMatch(JSON.stringify(readRoadDrafts(store)),/private-temporary-ticket|offer-secret/);
+ const changed=structuredClone(route);changed.result.waypoints=[];assert.equal(validRoadSnapshot(changed),false);const missing=structuredClone(route);missing.result.routes[0].legs=[];assert.equal(validRoadSnapshot(missing),false);
+ const extra=structuredClone(route);extra.stops[0].offerId='offer-secret';assert.equal(validRoadSnapshot(extra),false);
+});
+
+
+test('direct saved routes reject unrecorded detours while legacy direct snapshots still reopen',()=>{
+ const direct=snapshot();assert.equal(validRoadSnapshot(direct),true);direct.result.waypoints=[];assert.equal(validRoadSnapshot(direct),true);
+ direct.result.waypoints=[stay().point];direct.result.routes[0].legs=[{distanceMeters:200000,durationSeconds:9000},{distanceMeters:250000,durationSeconds:9000}];
+ assert.equal(validRoadSnapshot(direct),false);direct.stops=[];assert.equal(validRoadSnapshot(direct),false);
+ assert.throws(()=>roadSnapshotForStorage(direct),TypeError);
+});
+test('a full road history rejects oversized additions without losing existing drafts',()=>{
+ const route=snapshot(),store=storage();
+ const geometry={type:'LineString',coordinates:Array.from({length:20000},()=>[-122.12345678901235,48.123456789012344])};
+ route.result.routes=Array.from({length:3},(_,index)=>({...route.result.routes[0],id:`road-${index+1}`,geometry}));
+ assert.equal(saveRoadDraft({name:'Existing large road',snapshot:route,preferences:preferences()},store),true);
+ const prior=store.getItem('miloroute.road-drafts.v1');assert.equal(readRoadDrafts(store).length,1);
+ assert.equal(saveRoadDraft({name:'Too large together',snapshot:route,preferences:preferences()},store),false);
+ assert.equal(store.getItem('miloroute.road-drafts.v1'),prior);assert.equal(readRoadDrafts(store)[0].name,'Existing large road');
+});
+test('local history projects only public source links and known preference fields',()=>{
+ const route=snapshot();route.origin.source={name:'Public geocoder',url:'https://example.com/address?token=private-ticket#secret=hidden'};
+ route.destination.source={name:'Credentialed source',url:'https://user:secret@example.com/address'};
+ route.result.source={name:'Road source',url:'https://example.com/docs?api_key=private-ticket',fixMapUrl:'https://example.com/map#token=secret',termsUrl:'http://example.com/terms'};
+ const pref=preferences();pref.offerToken='private-ticket';pref.party.offerId='private-offer';pref.preferences.quoteToken='private-ticket';pref.vehicle.authorization='secret';
+ const store=storage();assert.equal(saveRoadDraft({name:'Public history',snapshot:route,preferences:pref},store),true);
+ const [draft]=readRoadDrafts(store);assert.equal(draft.snapshot.origin.source.url,'https://example.com/address');assert.equal(draft.snapshot.destination.source,undefined);assert.deepEqual(draft.snapshot.result.source,{name:'Road source',url:'https://example.com/docs',fixMapUrl:'https://example.com/map'});
+ assert.doesNotMatch(JSON.stringify(draft),/private-ticket|private-offer|authorization|token=|secret/);
+ store.setItem('miloroute.road-drafts.v1',JSON.stringify([{...draft,providerOffer:'private-offer',preferences:pref,snapshot:route}]));assert.doesNotMatch(JSON.stringify(readRoadDrafts(store)),/private-ticket|private-offer|providerOffer|secret/);
 });
 
 
@@ -58,6 +95,21 @@ function plannerDom() {
  let renderFrame=null;globalThis.requestAnimationFrame=callback=>{renderFrame=callback;return 1;};globalThis.cancelAnimationFrame=()=>{};const observers=[];globalThis.ResizeObserver=class{constructor(callback){this.callback=callback;this.observed=[];observers.push(this);}observe(node){this.observed.push(node);}disconnect(){}};globalThis.matchMedia=()=>({matches:true});
  return {ids,pickButtons,lookupButtons,overlays,resizeOverlays(){for(const observer of observers)if(observer.observed.some(node=>overlays.includes(node)))observer.callback();},viewport:mapNodes.get('.route-map__viewport'),svg:mapNodes.get('svg'),flush(){const callback=renderFrame;renderFrame=null;callback?.();},restore(){for(const [key,descriptor]of originals){if(descriptor)Object.defineProperty(globalThis,key,descriptor);else delete globalThis[key];}}};
 }
+test('precise stop edits invalidate old road replies and route only ordered public points',async()=>{
+ const dom=plannerDom();let stops=[stay()];const requests=[];let release;
+ try {
+  const {createPrecisePlanner}=await import('../public/locations.mjs');
+  globalThis.fetch=async(url,options)=>{requests.push(JSON.parse(options.body));return new Promise(resolve=>{release=data=>resolve({ok:true,json:async()=>data});});};
+  const planner=createPrecisePlanner({t:key=>key,getLanguage:()=> 'en',getPreferences:()=>({maxDailyDrivingHours:6}),getStops:()=>stops,onBusy(){},onChange(){},onFeedback(){},onReady(){}});
+  planner.setPoint('origin',snapshot().origin);planner.setPoint('destination',snapshot().destination);planner.refreshStops();dom.flush();
+  assert.deepEqual(dom.svg.children.filter(node=>node.attributes.has('transform')).map(node=>node.children[1].textContent),['A','1','B']);assert.doesNotMatch(dom.viewport.attributes.get('aria-label'),/47,3|3,47/);
+  const pending=planner.plan();assert.deepEqual(requests[0].waypoints,[stay().point]);assert.doesNotMatch(JSON.stringify(requests[0]),/reservation|phone|checkin|confirmed/);
+  stops=[];planner.refreshStops();const old=snapshot().result;old.status='ready';old.waypoints=[stay().point];old.routes[0].legs=[{distanceMeters:200000,durationSeconds:9000},{distanceMeters:250000,durationSeconds:9000}];release(old);
+  assert.equal(await pending,'cancelled');assert.equal(planner.snapshot(),null);dom.flush();assert.deepEqual(dom.svg.children.filter(node=>node.attributes.has('transform')).map(node=>node.children[1].textContent),['A','B']);
+  const next=planner.plan();assert.equal(requests[1].waypoints,undefined);release({...snapshot().result,status:'ready'});assert.equal(await next,'success');assert.deepEqual(planner.snapshot().stops,[]);
+  planner.refreshStops();const hiddenDetour=planner.plan();release({...old});assert.equal(await hiddenDetour,'failed');assert.equal(planner.snapshot(),null);
+ }finally{dom.restore();}
+});
 
 test('map pins retain exact coordinates through reverse lookup, ignore stale results and swap safely',async()=>{
  const dom=plannerDom();
