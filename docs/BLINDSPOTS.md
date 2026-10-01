@@ -169,3 +169,7 @@ These are concrete regression boundaries from the current build:
 ### Selected-point fuel boundary
 
 The fixed-Lyon precise-search gap is corrected. Twenty reported stations around a selected point are a bounded discovery list, not whole-route recommendations. Straight-line search radius cannot verify the correct carriageway or road detour. An inexpensive record may be old, in shortage or behind an inaccessible entrance. Selected station points require ordered route recheck; prices do not become persisted trip costs. Net detour benefit, refill quantity and reachable fuel reserve remain optimizer work.
+
+### Charging-break boundary
+
+The endpoint-only search gap is corrected, but filtering a reported CCS/Type 2 point by nominal power cannot prove the car accepts that power, that the plug works, or that a bay is free on arrival. Connector and power must match on the same point, never different plugs at the station. Unknown power stays visible only without a minimum threshold. Filters apply to the returned bounded subset, not all nearby stations. A selected station is a planned address, not an executable charge schedule: battery reserve, usable energy, charger reachability, dwell time, setup/waiting, backups and tariff eligibility remain separate optimizer gates. Changing filters clears old session quotes; drafts never preserve occupancy or ephemeral tariffs as current facts.

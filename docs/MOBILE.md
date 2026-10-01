@@ -55,3 +55,7 @@ Pure tests cover ordered chunking, complete multipart text/copy/native share, co
 ### Point fuel discovery
 
 The Explore fuel section offers start/destination/ordered stop selection and six grades, with 44 px controls and compact EN/FR price cards. Explicit Cancel and context changes abort pending requests. A reported station can become a planned break, after which the road must be rechecked; numeric coordinates remain internal. Saved/offline trips retain selected points, never fuel price snapshots. Physical-phone accessibility, secure-origin networking and actual map-app acceptance remain release checks.
+
+### Point charging discovery
+
+Charging has the same explicit start/destination/ordered-stop selection, with connector and reported-power filters, Cancel, source links and 44 px actions in EN/FR. Only a valid sourced station point can become a planned charging break. Adding it invalidates the road preview; a recheck precedes saving/navigation. Sample trips do not borrow precise-point searches. Filters evaluate actual reported charging points without automatic paid requests, and never certify vehicle compatibility or arrival availability. Offline history retains selected places, not charging observations, tariffs or quote tickets.

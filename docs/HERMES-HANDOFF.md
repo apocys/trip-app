@@ -1,6 +1,6 @@
 # Hermes account and deployment handoff
 
-Prepared **1 October 2026** for Miloroute. The provider foundation was published at `a39e7bd`; this handoff now includes the subsequent ordered-stop and selected-point fuel delivery. Take the final repository revision and record its SHA with `git rev-parse HEAD` when taking over.
+Prepared **1 October 2026** for Miloroute. The provider foundation was published at `a39e7bd`; this handoff now includes the subsequent ordered-stop, selected-point fuel and charging-break delivery. Take the final repository revision and record its SHA with `git rev-parse HEAD` when taking over.
 
 This handoff describes configuration-ready adapters and a staging recipe. New paid-provider behavior was verified with fixtures, without credentialed account calls. No production service, API account, purchased subscription or booking was created. Sample data remains labelled. Account setup and any paid activation belong to the operator; **do not automatically accept contracts, add a payment card, purchase credits or subscribe**.
 
@@ -24,6 +24,12 @@ Each deliberate route recheck may consume one provider request; changing party/r
 ## Selected-point fuel acceptance
 
 The government adapter needs no paid account. The UI now selects start/destination/ordered stop points and a grade, performs a deliberate bounded 10 km lookup, and optionally adds a reported station as a planned break. Legacy city searches use 20 km. Prices remain separate from trip estimates; no purchase, guaranteed stock, entrance or detour saving is implied. Read the [API contract](../shared/README.md#get-apifuel), run `scripts/fuel-browser-check.mjs` and inspect fresh/old/shortage/no-data/stale/error results on the pilot corridor. Recheck the road after adding a station and verify map-app export on actual phones. Do not claim nationwide completeness from a twenty-record query.
+
+## Charging-break acceptance
+
+Charging searches now use an explicitly selected start, destination or ordered stop. Connector/minimum-power filters operate locally on actual points within the returned subset; changing filters sends no provider request and clears the old session selection/quote. Missing power never satisfies a positive power threshold. A sourced station with valid reported coordinates can become a planned break, requiring an explicit road recheck. Its bolt icon and exact point survive map export and saved-trip reopening; occupancy, tariffs and session tickets are not saved.
+
+Run `scripts/charging-stop-browser-check.mjs` alongside the six retained browser suites. Before live acceptance, verify a pilot corridor's connector identity, actual usable power, vehicle AC/DC limits, entrance/access/hours and map-app destination on phones. Exact-ID current occupancy is an observation, not an arrival guarantee. This delivery does not calculate required charge, energy reserve, dwell time or reachable backup stations. Chargeprice remains optional and budget gated; adding/filtering a break makes no paid request.
 
 ## Accounts and commercial decisions
 

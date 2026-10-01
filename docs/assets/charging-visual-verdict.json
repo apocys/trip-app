@@ -1,0 +1,14 @@
+{
+  "score": 92,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Charging uses the existing sage panel and adds a two-column connector/power row; French labels remain legible at 390 px.",
+    "The compact point selector clips long place names in its collapsed native control.",
+    "Some remote map tiles in the isolated mobile capture show the fallback surface; the actual running-browser capture has complete visible tiles."
+  ],
+  "suggestions": [
+    "Retain accessible full place labels in native options and verify the session selector uses the same human-label sanitation."
+  ],
+  "reasoning": "Desktop and English/French phone views retain the established map-first identity, readable icons and 44 px controls. Short-phone captures confirm the charging heading, point selector and search remain below the sticky trip handle."
+}
