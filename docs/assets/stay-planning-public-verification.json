@@ -1,0 +1,56 @@
+{
+  "checkedAt": "2026-10-01T21:36:23.159874+00:00",
+  "scope": "Actual public IGN addresses and OSRM/FOSSGIS roads; stay dates and guests are hypothetical planned inputs, not inventory or booking evidence.",
+  "orderedPlaces": [
+    "Tour Eiffel",
+    "Château de Fontainebleau",
+    "Place Charles Surugue 89000 Auxerre",
+    "Place Carnot 21200 Beaune",
+    "22 Rue des Gravières 21200 Montagny-lès-Beaune",
+    "Place Bellecour 69002 Lyon"
+  ],
+  "stay": {
+    "checkin": "2026-10-08",
+    "checkout": "2026-10-09",
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "reservation": "planned",
+    "phone": "tel:+33380259798",
+    "sourceUrl": "https://www.hotelleclos.com/contact",
+    "invalidReversedDatesRejected": true,
+    "restoredFromNamedDraft": true
+  },
+  "road": {
+    "distanceKm": 480.8,
+    "displayedDriving": "5h47",
+    "beforeMetadataSaveFetchedAt": "2026-10-01T21:24:19.349Z",
+    "afterMetadataSaveFetchedAt": "2026-10-01T21:24:19.349Z",
+    "roadDetailsTextIdenticalAfterMetadataSave": true,
+    "savedDraftExplicitRecheckFetchedAt": "2026-10-01T21:34:31.216Z",
+    "plannedDrivingDays": 2,
+    "missingStayTimingsRemainUnknown": true
+  },
+  "savedDraft": "PUBLIC EXAMPLE · Paris Beaune stay plan",
+  "handoff": {
+    "googleMapsParts": 2,
+    "orderedPoints": 6,
+    "wazeLegs": 5,
+    "organicMapsLegs": 5,
+    "linksVerified": true,
+    "physicalAppLaunchVerified": false,
+    "newExternalAppLaunchThisTurn": false
+  },
+  "visual": {
+    "viewport": "535x730",
+    "score": 94,
+    "languages": [
+      "en",
+      "fr"
+    ]
+  },
+  "productionDeployed": false,
+  "paidOrAccountProviderProbes": false
+}

@@ -1,0 +1,85 @@
+{
+  "fixtureOnly": true,
+  "fixtureGroups": 15,
+  "checks": [
+    {
+      "name": "Explicit prepared address starts no lookup or routing",
+      "result": "pass",
+      "evidence": "Prepare expands and focuses the complete sourced address without adding, requesting location or sending network requests."
+    },
+    {
+      "name": "Human address lookup is explicit and selecting only shortlists",
+      "result": "pass",
+      "evidence": "Coordinate text is blocked locally; address lookup shows at most five full human labels. Matching normalized case/spacing preserves the venue phone and public source, with no automatic road call or stop insertion."
+    },
+    {
+      "name": "Edited and ambiguous addresses never inherit another venue phone",
+      "result": "pass",
+      "evidence": "Choosing a different precise point and editing the prepared address both remove venue-specific phone/source metadata; the selected geocoder reference remains public."
+    },
+    {
+      "name": "Shortlist bounds and point identity prevent duplicate places",
+      "result": "pass",
+      "evidence": "Three finite options disable additional searches; removing restores search. Choosing the same exact point under any label is rejected."
+    },
+    {
+      "name": "Actual service compares finite candidates on a synthetic source road",
+      "result": "pass",
+      "evidence": "Two exact addresses go through real createStayDetourService. Fifteen added minutes is the least-added eligible choice; thirty-five exceeds the explicit thirty-minute limit. Request contains only opaque IDs/points, source ticket and insertion."
+    },
+    {
+      "name": "Response identity is exactly one row per requested stay",
+      "result": "pass",
+      "evidence": "Duplicate and unrequested rows invalidate the entire response before any winner or Add action is rendered."
+    },
+    {
+      "name": "Effective comparison expiry revokes all actions",
+      "result": "pass",
+      "evidence": "A short returned expiry clears winner/cards/Add while the baseline road ticket remains valid."
+    },
+    {
+      "name": "Bilingual narrow layouts preserve focus and explicit scope",
+      "result": "pass",
+      "evidence": "EN/FR320/390/535/desktop keeps every control at least44px, full address labels and before/after driving meaning, with no horizontal overflow or inferred prices."
+    },
+    {
+      "name": "Unknown roads and over-limit alternatives have no driving winner",
+      "result": "pass",
+      "evidence": "Blank limit blocks locally. Zero-minute tolerance excludes both choices; unavailable synthetic routing renders scoped retry guidance and no add/recommendation."
+    },
+    {
+      "name": "Edits and full source context cancel delayed comparison",
+      "result": "pass",
+      "evidence": "Changing limit, party, date, driving preferences, selected route or ticket aborts/suppresses delayed responses. Shortlist is preserved and no replacement comparison is sent."
+    },
+    {
+      "name": "Ordered stops reset insertion and address edits cancel lookup",
+      "result": "pass",
+      "evidence": "Changed stop order resets visibly to departure; stale geocoder results cannot restore matches after typing a new address."
+    },
+    {
+      "name": "Expiry, offline, history and eight-stop capacity invalidate current estimates",
+      "result": "pass",
+      "evidence": "Ticket expiry clears output without requests; offline clears results, and full/historical trips disable comparison while retaining the shortlist."
+    },
+    {
+      "name": "Shortlisting works without a road and signed savings remain driving-only",
+      "result": "pass",
+      "evidence": "Prepare/search/choose can build the shortlist before route readiness; comparison stays disabled. Third synthetic road is five minutes and1km shorter, displayed as signed deltas without a financial claim."
+    },
+    {
+      "name": "Selected stay insertion uses the real trip stop controller at each explicit position",
+      "result": "pass",
+      "evidence": "Actual createTripStops.addStay inserts a planned stay before or after the pause at index0/1. Prepared dates/declared party are retained at index0; a manual unknown-date stay keeps null dates at index1. Both are planned, output clears, and no booking/route/provider request occurs. Source metadata never enters the road DTO or carries quotes; changed trip context shows a mismatch rather than silently replacing retained assumptions."
+    },
+    {
+      "name": "Cleanup and device boundaries",
+      "result": "pass",
+      "evidence": "No geolocation request and no browser errors. Destroy removes panel/listeners and cancels owned work."
+    }
+  ],
+  "requestCount": 21,
+  "lookupCount": 7,
+  "syntheticProviderCalls": 45,
+  "errors": []
+}

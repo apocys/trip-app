@@ -201,3 +201,6 @@ Optional arrival windows now constrain the public joint search, but their source
 - An address lookup is not proof of hotel identity or entrance. Phone/source metadata must follow the same confirmed point or an unedited matching civic address, never another edited query. Contact-only and non-sandbox supplier cards remain distinct from verified reservations.
 
 External maps can reverse-geocode the exact exported point into a different nearby street or place name. The public Le Clos handoff retained the coordinates but Google displayed Rue Pisserotte rather than the source Rue des Gravières label. Verify the actual property entrance before departure; a coordinate-preserving redirect is not venue-access acceptance.
+
+
+Stay comparison must preserve the user's selected dates and guests: keeping only a venue point loses the intent of the preceding search. These are planned details, not a reusable rate or proof of inventory. Contact-only insertion also needs an explicit later editor; otherwise unknown dates cannot be resolved without removing the stop. Changing metadata should invalidate time/party-dependent results while retaining unchanged road geometry, and confirmed reservation notes must stay locked.

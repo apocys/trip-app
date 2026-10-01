@@ -1,0 +1,10 @@
+{
+  "score": 94,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Expanded stay fields occupy most of the small-phone sheet, matching the existing focused energy task."
+  ],
+  "suggestions": [],
+  "reasoning": "The editor retains the reference card hierarchy, muted green styling and compact labels. English and French date years, native guest controls and the save action remain readable and reachable."
+}

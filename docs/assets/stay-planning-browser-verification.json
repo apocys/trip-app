@@ -1,0 +1,83 @@
+{
+  "checkedAt": "2026-10-01T21:36:10.895Z",
+  "browser": "Chromium",
+  "integration": "Isolated server with TEST ONLY addresses, ordered road geometry and driving legs; fixture-only costs; zero paid/account calls",
+  "observations": [
+    {
+      "name": "Explicit address stops invalidate estimates",
+      "result": "pass",
+      "evidence": "No address request occurs until search; choosing a candidate does not add it. Adding a stay and break clears the previous road/cost estimate and disables saving until recheck."
+    },
+    {
+      "name": "Ordered roads and provider legs",
+      "result": "pass",
+      "evidence": "The recheck sends the ordered confirmed stay/break points; all three returned driving legs remain available in the stop cards. Break/rest duration is not invented."
+    },
+    {
+      "name": "Planned driving days follow overnight stops",
+      "result": "pass",
+      "evidence": "An overnight yields two planned driving days although all driving fits the six-hour budget. EN/FR labels distinguish that explicit plan from a no-stay minimum and preserve local feasibility warnings."
+    },
+    {
+      "name": "Planned stay details preserve fresh estimates",
+      "result": "pass",
+      "evidence": "A contact-only stay starts without dates. Partial/reversed pairs are rejected; explicit dates/guest saves preserve road geometry, active cost card and save availability, with zero new route/address/toll calls. Compact editor fits desktop, 390px and 320px."
+    },
+    {
+      "name": "User-reported reservation protections",
+      "result": "pass",
+      "evidence": "Cancelled unmark, removal and cross-reservation reorder keep the confirmed stay. Explicitly accepted reorder retains its marker and invalidates/rechecks route order without making or cancelling a booking."
+    },
+    {
+      "name": "Changed party preserves reservation history",
+      "result": "pass",
+      "evidence": "Changing current guests displays a reservation-party mismatch; original user-reported reservation dates/occupancy remain intact."
+    },
+    {
+      "name": "Driving days include the final leg",
+      "result": "pass",
+      "evidence": "Two stay-separated driving days use all six provider legs; the 8-hour final day exceeds the requested 6-hour limit and explicitly warns without inventing rest or check-in schedules."
+    },
+    {
+      "name": "Numbered map stops and responsive cards",
+      "result": "pass",
+      "evidence": "A, five numbered stops and B render at 390/1440 and short 390x730/530x729 sizes without clipping, mutual marker overlap, overlay collision, overflow or visible coordinates; coincident anchors also retain exact points with separate labels and leaders."
+    },
+    {
+      "name": "Every navigation segment shared",
+      "result": "pass",
+      "evidence": "Five stops produce two ordered Google chunks plus six Apple/Waze legs. Both Copy and Share fallback preserve every Google link rather than silently dropping later segments."
+    },
+    {
+      "name": "Device history excludes quote payloads",
+      "result": "pass",
+      "evidence": "Saving retains ordered stops, user-reported reservation dates and original guests, while stripping the server quote ticket, fixture offer/token/price fields and provider cost amounts."
+    },
+    {
+      "name": "Provider failure and late-route race",
+      "result": "pass",
+      "evidence": "A failed recheck preserves stops/reservations. Cancelling a delayed road request and removing a planned stop prevents the old response from restoring obsolete geometry or stop order."
+    },
+    {
+      "name": "Sample separation preserves precise stops",
+      "result": "pass",
+      "evidence": "Sample mode hides precise geometry/numbered points/accessibility labels. Returning to precise planning preserves the previously saved stop plan."
+    },
+    {
+      "name": "Offline stop history",
+      "result": "pass",
+      "evidence": "A saved road opens offline with five stops and its user-reported reservation, explicit recheck/cost warnings, and no provider offer or driving quote restoration."
+    },
+    {
+      "name": "Editor canonical replacement and strict input boundary",
+      "result": "pass",
+      "evidence": "The actual public controller retains unsaved drafts on harmless render, replaces them when same-ID canonical dates/guests change, supports punctuation IDs through scoped forms, rejects a blank guest count without changing the model, and locks confirmed stays."
+    },
+    {
+      "name": "Runtime and provider boundary",
+      "result": "pass",
+      "evidence": "No uncaught browser exceptions or account/booking/EV/hotel provider calls. Toll estimates are disabled fixture responses only."
+    }
+  ],
+  "routeChecks": 8
+}

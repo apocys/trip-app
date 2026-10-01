@@ -1,0 +1,102 @@
+{
+  "nodeTests": 427,
+  "browserGroups": 210,
+  "suites": [
+    {
+      "suite": "browser-check",
+      "groups": 13,
+      "result": "pass",
+      "assets": "v43 initial full run; unaffected suite retained"
+    },
+    {
+      "suite": "precise-browser-check",
+      "groups": 12,
+      "result": "pass",
+      "assets": "v44"
+    },
+    {
+      "suite": "mobile-browser-check",
+      "groups": 12,
+      "result": "pass",
+      "assets": "v43 initial full run; unaffected suite retained"
+    },
+    {
+      "suite": "live-browser-check",
+      "groups": 11,
+      "result": "pass",
+      "assets": "v44"
+    },
+    {
+      "suite": "stops-browser-check",
+      "groups": 15,
+      "result": "pass",
+      "assets": "v44"
+    },
+    {
+      "suite": "fuel-browser-check",
+      "groups": 11,
+      "result": "pass",
+      "assets": "v44"
+    },
+    {
+      "suite": "charging-stop-browser-check",
+      "groups": 11,
+      "result": "pass",
+      "assets": "v44"
+    },
+    {
+      "suite": "fuel-detour-browser-check",
+      "groups": 13,
+      "result": "pass",
+      "assets": "v43 initial full run; unaffected suite retained"
+    },
+    {
+      "suite": "driving-browser-check",
+      "groups": 11,
+      "result": "pass",
+      "assets": "v44"
+    },
+    {
+      "suite": "discovery-browser-check",
+      "groups": 12,
+      "result": "pass",
+      "assets": "v44"
+    },
+    {
+      "suite": "discovery-cluster-browser-check",
+      "groups": 17,
+      "result": "pass",
+      "assets": "v44"
+    },
+    {
+      "suite": "trip-schedule-browser-check",
+      "groups": 18,
+      "result": "pass",
+      "assets": "v44"
+    },
+    {
+      "suite": "energy-plan-browser-test",
+      "groups": 23,
+      "result": "pass",
+      "assets": "v43 initial full run; unaffected suite retained"
+    },
+    {
+      "suite": "driving-stretches-browser-check",
+      "groups": 16,
+      "result": "pass",
+      "assets": "v44"
+    },
+    {
+      "suite": "stay-comparison-browser-test",
+      "groups": 15,
+      "result": "pass",
+      "assets": "v44"
+    }
+  ],
+  "containerChecks": 25,
+  "cache": "miloroute-shell-v44",
+  "paidProviderProbes": false,
+  "physicalNavigationAcceptance": false,
+  "productionDeployed": false,
+  "regressionResolved": "Legacy driving-stretch assertion updated after explicit overnight-day count changed; all16checks passed."
+}

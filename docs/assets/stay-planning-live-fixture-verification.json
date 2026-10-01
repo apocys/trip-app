@@ -1,0 +1,70 @@
+{
+  "checkedAt": "2026-10-01T21:35:45.526Z",
+  "browser": "Chromium",
+  "integration": "Isolated HTTP server and deterministic hotel/toll/EV/geography fixtures; zero credentialed/paid provider calls; no booking or physical-device claims",
+  "observations": [
+    {
+      "name": "Free stop areas and explicit paid actions",
+      "result": "pass",
+      "evidence": "Current server-issued road token produces three approximate overnight/destination areas with dates; no hotel, toll or EV query runs automatically. Child age and guest nationality are not invented."
+    },
+    {
+      "name": "Driving cents and incomplete-price guard",
+      "result": "pass",
+      "evidence": "Explicit 6.5 L/100km and 1.900 €/L yield €111.15 energy. Unknown tolls prevent a cheapest claim; complete fixture tolls yield €191.15/€118.68 and a cost/time pick using only server-owned geometry."
+    },
+    {
+      "name": "Stay alternatives, phone and server identity",
+      "result": "pass",
+      "evidence": "Explicit rooms, nationality and child age reach the fixture provider. Two sandbox offers show one complete-price recommendation; contact details require a separate tap and valid returned identity. No booking endpoint or sandbox stop handoff exists."
+    },
+    {
+      "name": "Production-shaped hotel comparison handoff is explicit and preserves identity",
+      "result": "pass",
+      "evidence": "Mocked non-sandbox hotel detail supplies one exact public point, address, phone and source. Compare this stay prepares one confirmable match; confirmation only shortlists, with zero automatic geocode, road, hotel/detail, detour or booking requests. A separate explicit comparison sends only the exact point/current ticket. Explicit Add and road recheck preserve planned2026-10-02→03 and declared3adults/1child/2rooms through saved drafts with phone/source, no quote/booking IDs. Current-party mismatch is visible before Add. Legacy sandbox behavior is restored afterwards."
+    },
+    {
+      "name": "Hotel and toll stale-response races",
+      "result": "pass",
+      "evidence": "Changing nationality cancels a delayed hotel request; changing the selected road cancels delayed cost requests. Late responses cannot repaint prior quotes."
+    },
+    {
+      "name": "Mapped EV session fees and eligibility",
+      "result": "pass",
+      "evidence": "Only an explicitly submitted discovered station reaches the fixture adapter. €18.75 is a 30kWh/30-minute session estimate, separate from €12.99 membership fees, with eligibility/final fees unconfirmed and no arbitrary station or vehicle identity accepted before provider billing."
+    },
+    {
+      "name": "EV stale-response race",
+      "result": "pass",
+      "evidence": "Editing arrival/target inputs cancels a delayed session request and removes its quote; the old price cannot return after the edit."
+    },
+    {
+      "name": "Responsive labelled inputs",
+      "result": "pass",
+      "evidence": "Driving, stay and EV forms render at 390 and 1440 pixels with labels, icons and no page overflow or visible GPS coordinates. Fixture screenshots retained for visual review."
+    },
+    {
+      "name": "Friendly vehicle catalog and unavailable fallback",
+      "result": "pass",
+      "evidence": "The vehicle catalog loads once only after opening session pricing, offers a model-name select without visible UUIDs, and blocks session pricing with a clear message when unavailable. No paid query runs for this fallback."
+    },
+    {
+      "name": "Expired route helper and ephemeral offline quotes",
+      "result": "pass",
+      "evidence": "Expired server tokens return HTTP400 and a refresh helper. Saved offline route snapshots contain no hotel/session/driving quote payload and do not resurrect provider prices."
+    },
+    {
+      "name": "Runtime JavaScript",
+      "result": "pass",
+      "evidence": "No uncaught browser exceptions across success, cancellation, expiry and offline flows."
+    }
+  ],
+  "calls": {
+    "hotels": 4,
+    "details": 2,
+    "tolls": 8,
+    "ev": 3,
+    "catalogHttpGets": 2,
+    "catalogValidationQueries": 6
+  }
+}

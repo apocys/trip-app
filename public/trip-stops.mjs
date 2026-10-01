@@ -82,6 +82,14 @@ export function removeTripStop(current, id) {
   return stops.filter(stop => stop.id !== id);
 }
 
+/** Planned stay assumptions may change locally; confirmed reservation notes remain locked. */
+export function updatePlannedStay(current, id, details) {
+  const stops = normalizeTripStops(current), stop = stops.find(item => item.id === id);
+  if (!stop || stop.kind !== 'stay' || stop.reservation !== 'planned') throw new TypeError('Only planned stay details can be edited.');
+  record(details, ['checkin', 'checkout', 'party'], 'planned stay details');
+  return normalizeTripStops(stops.map(item => item.id === id ? { ...item, checkin: details.checkin, checkout: details.checkout, party: details.party } : item));
+}
+
 export function moveTripStop(current, id, direction) {
   const stops = normalizeTripStops(current);
   if (direction !== -1 && direction !== 1) throw new TypeError('Move a trip stop up or down.');

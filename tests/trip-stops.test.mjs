@@ -4,6 +4,26 @@ import { MAX_TRIP_STOPS, normalizeTripStops, addTripStop, removeTripStop, moveTr
 
 const stop = (id = 'stay-1', changes = {}) => ({ id, point: { label: '  Hôtel  des Voyageurs, Beaune  ', coordinates: [4.84, 47.02] }, kind: 'stay', reservation: 'planned', checkin: null, checkout: null, phone: '+33380123456', sourceUrl: 'https://hotel.example/', party: { adults: 2, children: 1, rooms: 1 }, ...changes });
 
+test('planned stay details update dates and guests without changing routing identity or contacts', async () => {
+  const {updatePlannedStay}=await import('../public/trip-stops.mjs');
+  const current=normalizeTripStops([stop('stay',{party:null}),stop('other',{kind:'break'})]),before=structuredClone(current);
+  const details={checkin:'2026-10-02',checkout:'2026-10-03',party:{adults:3,children:0,rooms:2}};
+  const updated=updatePlannedStay(current,'stay',details);
+  assert.deepEqual(current,before);assert.equal(tripStopsFingerprint(updated),tripStopsFingerprint(current));
+  assert.deepEqual(updated[0],{...current[0],...details});assert.deepEqual(updated[1],current[1]);
+  updated[0].party.adults=6;assert.equal(details.party.adults,3);
+  assert.equal(updatePlannedStay(current,'stay',{...details,checkin:null,checkout:null})[0].checkin,null);
+});
+
+test('stay detail updates reject confirmed stays, partial dates, invalid guests and extra fields', async () => {
+  const {updatePlannedStay}=await import('../public/trip-stops.mjs');
+  const details={checkin:'2026-10-02',checkout:'2026-10-03',party:{adults:2,children:0,rooms:1}};
+  assert.throws(()=>updatePlannedStay([stop('stay',{reservation:'confirmed'})],'stay',details));
+  assert.throws(()=>updatePlannedStay([stop('pause',{kind:'break'})],'pause',details));
+  assert.throws(()=>updatePlannedStay([stop()],'missing',details));
+  for(const changes of [{checkout:null},{checkin:'2026-02-30'},{checkout:'2026-10-01'},{party:{adults:7,children:0,rooms:1}},{party:{adults:2,children:0,rooms:0}},{point:{label:'Changed address',coordinates:[4,47]}},{quoteToken:'secret'}])assert.throws(()=>updatePlannedStay([stop()],'stay-1',{...details,...changes}));
+});
+
 test('evaluated fuel insertion preserves existing stops and confirmed reservation metadata',()=>{
   const current=[stop('stay',{reservation:'confirmed',checkin:'2026-10-01',checkout:'2026-10-02'}),stop('break',{kind:'break'})];
   const result=addTripStop(current,stop('fuel',{kind:'break'}),1);
