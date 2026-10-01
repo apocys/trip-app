@@ -232,11 +232,17 @@ Fuel detour acceptance: run `scripts/fuel-detour-browser-check.mjs` and inspect 
 
 ## Finite energy planning acceptance
 
-`POST /api/energy-trip` and the Energy & range panel now compare explicit finite purchases on fresh source-bound ordered roads, with capacity, arrival reserve, exact EV starting energy, full transaction fees, additional pause time and fair final-inventory comparison. No new account or dependency is needed. Entered prices remain assumptions; no paid provider is called. Recommendations cover energy and declared stop costs only, while tolls/parking/meals and the whole-trip total remain unknown. [Detailed units and API](../shared/README.md#post-apienergy-trip).
+`POST /api/energy-trip` and the Energy & range panel compare explicit finite purchases on fresh source-bound ordered roads, with capacity, arrival reserve, exact EV starting energy, additional pause time and fair final-inventory comparison. Manual prices remain assumptions. An optional reported fuel selector derives a subtotal from the exact station/grade ticket and preserves unknown extra charges. This account-free projection is shared by joint journey and selected itinerary comparisons; it makes no new paid request. Recommendations cover their stated finite scope, and whole-trip totals remain unknown. [Detailed units and API](../shared/README.md#post-apienergy-trip).
 
 Before integrating live offers, bind every station/session to the routed entrance, exact compatible vehicle, arriving battery state and tariff window. Do not convert an exact-session quote into a universal per-kWh rate or assume charging overlaps a hotel stay. Retain all fees and missing components. Replace manual assumptions only with licensed, identity-bound evidence. Extend the state for actual calendars, venue windows, reservations, weather/range uncertainty and reachable backup choices before claiming a complete trip optimizer. Verify physical range separately; the current constant-consumption model is an estimate.
 
 Run `node --test tests/energy-*.test.mjs` and `scripts/energy-plan-browser-test.mjs` with the existing Playwright runtime alongside retained regressions. The finite kernel has an independent exhaustive small-grid oracle; that proves the supplied finite model, not global route optimality. Search exhaustion must preserve `search-limit` and no winner. Installed navigation/device/production-host acceptance gates remain open.
+
+## Reported fuel purchase acceptance
+
+Read [FUEL-ENERGY.md](FUEL-ENERGY.md). Keep manual-price v1 unchanged, then explicitly select a government-reported grade/station for an exact routed stop and confirm vehicle compatibility. Quantity and purchase time stay manual. Check a known pump subtotal plus explicit additional fees, blank fees, mismatched labels/coordinates/grade, reported shortage, source expiry during a toll await, and deliberate refresh without station retargeting. A missing fee must remain unknown, never zero. Restored saved trips must contain no fuel tickets, selected source prices or purchase results.
+
+No paid fuel account is needed for the existing source or fixtures. Record commercial reuse/attribution acceptance with source and observation/retrieval dates; confirm the deployed dataset/API conditions and do not imply government endorsement. Validate pilot receipts and actual grade compatibility, entrances, stock and opening hours. Integer cent rounding estimates the supplied quantity at a reported unit price; it does not establish dispensed volume, arrival price, discounts or a payable receipt. Automatic corridor search, identity-bound EV purchase planning and the reliable full-trip bill remain open. Google/Waze and basic Organic Maps handoffs are unchanged.
 
 
 ## Joint comparison acceptance

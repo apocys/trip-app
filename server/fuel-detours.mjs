@@ -63,6 +63,22 @@ function validStation(station,fuel,clock) {
 /** Private short-lived tickets bind station prices and coordinates to the bounded source search. */
 export function createFuelDetourService({now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null)}={}) {
   const searches=new Map();
+  function resolveFuelPrice(input) {
+    const keys=['fuelToken','stationId','fuel','point','kind','compatible'];
+    const exact=(value,fields)=>value&&typeof value==='object'&&!Array.isArray(value)&&[Object.prototype,null].includes(Object.getPrototypeOf(value))&&Reflect.ownKeys(value).length===fields.length&&Reflect.ownKeys(value).every(key=>typeof key==='string'&&fields.includes(key));
+    if(!exact(input,keys)||!token(input.fuelToken)||!text(input.stationId)||input.stationId.length>100||!['E10','SP95','SP98','E85','Gazole'].includes(input.fuel)||!['petrol','diesel'].includes(input.kind)||input.compatible!==true||!exact(input.point,['label','coordinates'])||!text(input.point.label)||!Array.isArray(input.point.coordinates)||Reflect.ownKeys(input.point.coordinates).length!==3||!validCoordinates(input.point.coordinates))fail('Use an exact selected fuel price with explicitly confirmed compatibility.');
+    if(/^[-+\d.,()\s]+$/.test(input.point.label))fail('Use a precise named fuel stop.');
+    try{validateRouteRequest({origin:input.point,destination:input.point});}catch{fail('Use a precise named fuel stop.');}
+    const clock=now(),search=searches.get(input.fuelToken),unknown=reason=>({status:'unknown',reason});
+    if(!search||!Number.isFinite(clock))return unknown('fuel-evidence-unavailable');
+    if(search.fuel!==input.fuel||(input.kind==='diesel')!==(input.fuel==='Gazole'))return unknown('fuel-grade-unmatched');
+    const station=search.stations.find(station=>station.id===input.stationId);
+    if(!station)return unknown('fuel-station-unmatched');
+    if(!sameCoordinates(input.point.coordinates,[station.coordinates.lon,station.coordinates.lat]))return unknown('fuel-point-unmatched');
+    const expiresAt=Math.min(search.expiresAt,Date.parse(search.fetchedAt)+FUEL_TTL,Date.parse(station.fetchedAt)+FUEL_TTL,Date.parse(station.observedAt)+PRICE_TTL);
+    if(!Number.isFinite(expiresAt)||clock>=expiresAt||!fresh(search.fetchedAt,clock,FUEL_TTL)||!validStation(station,input.fuel,clock))return unknown('fuel-evidence-expired');
+    return {status:'ready',stationId:station.id,fuel:station.fuel,priceMilliEurosPerLitre:station.priceMilliEurosPerLitre,observedAt:station.observedAt,fetchedAt:station.fetchedAt,quoteExpiresAt:new Date(expiresAt).toISOString(),source:{name:'French reported fuel prices',url:FUEL_SOURCE}};
+  }
   function registerFuel(result,search) {
     const clock=now();
     if(result?.status!=='ready'||result.searchMode!=='coordinates'||result.reportedPricesOnly!==true||result.sourceUrl!==FUEL_SOURCE||!search||typeof search!=='object'||!validCoordinates(search.coordinates)||!validCoordinates(result.coordinates)||!sameCoordinates(result.coordinates,search.coordinates)||!fresh(result.fetchedAt,clock,FUEL_TTL)||!['E10','SP95','SP98','E85','Gazole'].includes(result.fuel)||!Array.isArray(result.stations)||result.stations.length>20)return result;
@@ -124,5 +140,5 @@ export function createFuelDetourService({now=()=>Date.now(),getRouteEntry=/** @t
     });
     return {status:signal?.aborted?'cancelled':'ready',results:audited,comparison:rankFuelDetours(audited),fetchedAt:new Date(responseTime).toISOString(),scope:'selected-stations-fuel-and-time-only',stationAccess:'unverified',reachability:'unverified',totalTripCostCents:null,disclosure:'Reported prices and routed detours to the reported station vicinity only. Legal entrances and last-mile station access are unverified. Unknown toll changes, tank range, fuel compatibility beyond vehicle kind, opening, stock and whole-trip costs are not verified.'};
   }
-  return {registerFuel,fuelDetours};
+  return {registerFuel,fuelDetours,resolveFuelPrice};
 }

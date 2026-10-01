@@ -48,10 +48,11 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
   }
   const fuelDetourService=createFuelDetourService({now,getRouteEntry:input=>{getRoutes(input);return routes.get(input.quoteToken);}});
   const routeEntry=input=>{getRoutes(input);return routes.get(input.quoteToken);};
-  const energyTripService=createEnergyTripService({now,getRouteEntry:routeEntry});
-  const journeyTripService=createJourneyTripService({now,getRouteEntry:routeEntry});
+  const resolveFuelPrice=fuelDetourService.resolveFuelPrice;
+  const energyTripService=createEnergyTripService({now,getRouteEntry:routeEntry,resolveFuelPrice});
+  const journeyTripService=createJourneyTripService({now,getRouteEntry:routeEntry,resolveFuelPrice});
   const stayDetourService=createStayDetourService({now,getRouteEntry:routeEntry});
-  const itineraryService=createItineraryComparisonService({now,getRouteEntry:routeEntry,resolveStayQuote:selection=>stayQuotes.resolve(selection),quoteTolls:input=>tolls.query(input)});
+  const itineraryService=createItineraryComparisonService({now,getRouteEntry:routeEntry,resolveFuelPrice,resolveStayQuote:selection=>stayQuotes.resolve(selection),quoteTolls:input=>tolls.query(input)});
   function stops(input) {
     exactKeys(input,['quoteToken','routeId','maxDailyDrivingHours','departureDate']);
     const route=getRoutes(input).find(route=>route.id===input.routeId);

@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-02",
+  "nodeTests": 509,
+  "retainedBrowserSuites": 16,
+  "retainedBrowserGroups": 226,
+  "newBrowserGroups": 12,
+  "totalBrowserGroups": 238,
+  "totalBrowserSuites": 17,
+  "finalAffectedReruns": [
+    "energy-plan-browser-test.mjs",
+    "itinerary-comparison-browser-test.mjs",
+    "precise-browser-check.mjs"
+  ],
+  "typecheck": "pass",
+  "sourceHygieneFiles": 147,
+  "build": "pass",
+  "diffCheck": "pass",
+  "shellCache": "miloroute-shell-v48",
+  "containerChecks": 39,
+  "containerSourceTests": 13,
+  "dependenciesAdded": 0,
+  "productionDeployed": false,
+  "fullProductionGoal": "active"
+}

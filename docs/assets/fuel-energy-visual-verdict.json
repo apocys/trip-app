@@ -1,0 +1,20 @@
+{
+  "score": 93,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Long native source-choice labels truncate at phone width; the full grade and three-decimal rate remain readable in adjacent provenance."
+  ],
+  "suggestions": [],
+  "reasoning": "The existing branded energy and retained-plan panels keep labelled touch controls, explicit grade/fee decisions and clearly scoped estimated costs. Source switches reset confirmation, and expired evidence remains visibly unavailable.",
+  "reference_images": [
+    "docs/assets/energy-public.png",
+    "docs/assets/itinerary-stays-fr-320.png"
+  ],
+  "generated_screenshots": [
+    "docs/assets/fuel-energy-fr-320.png",
+    "docs/assets/fuel-energy-retained-en-390.png",
+    "docs/assets/fuel-energy-en-1440.png",
+    "docs/assets/fuel-energy-public.png"
+  ]
+}

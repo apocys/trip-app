@@ -1,0 +1,79 @@
+{
+  "fixtureOnly": true,
+  "groups": 12,
+  "checks": [
+    {
+      "name": "Precise fuel search and explicit source-point recheck",
+      "result": "pass",
+      "evidence": "A local government-shaped E10 report is searched explicitly, added as a planned break at its exact address and map point, then independently rechecked with full ordered road legs. No energy or paid service runs automatically."
+    },
+    {
+      "name": "Grade confirmation and unknown charges remain explicit",
+      "result": "pass",
+      "evidence": "Choosing a source never confirms grade compatibility. Submission is blocked before HTTP until the checkbox is checked; blank charges produce null cash totals and no winner. The previous manual123.45 amount is not used as a fallback."
+    },
+    {
+      "name": "Private source rounding and declared fees reach the real kernel",
+      "result": "pass",
+      "evidence": "Actual registry/service/kernel derives1899 cents for10L at1.899\u20ac/L, then2149 cents with explicit250-cent charges. Exact source selectors carry no browser price authority; response contains no private fuel ticket."
+    },
+    {
+      "name": "Bilingual source controls remain accessible on phone and desktop",
+      "result": "pass",
+      "evidence": "Actual EN/FR320/390/1440 app has no horizontal overflow or raw coordinates/tickets; source, quantity, charges, duration and grade confirmation have labelled44px targets. Input selections and amounts survive translation."
+    },
+    {
+      "name": "Cancel and source assumptions suppress late real responses",
+      "result": "pass",
+      "evidence": "Delayed responses fetched from the actual local kernel cannot restore cards after explicit Cancel or quantity edits. No provider refresh is triggered."
+    },
+    {
+      "name": "Joint and retained itinerary planning use the same source-bound estimate",
+      "result": "pass",
+      "evidence": "The real joint endpoint derives2149 cents while preserving declared break timing. Two retained full journeys carry exact source selectors into the actual comparison registry/kernel; unknown tolls still prevent a whole-trip recommendation."
+    },
+    {
+      "name": "Device storage and API caches exclude private fuel evidence",
+      "result": "pass",
+      "evidence": "Saved plan metadata contains no source ticket, pump observation or private offer evidence. Service-worker caches contain no API response."
+    },
+    {
+      "name": "Refresh never silently retargets a selected quote",
+      "result": "pass",
+      "evidence": "A new2.799\u20ac/L source ticket leaves the selected old1.899\u20ac/L estimate unchanged. Explicit source switching resets compatibility/charges; only renewed confirmation and zero fees produces2799 cents."
+    },
+    {
+      "name": "Clear invalidates retained results and captured Apply restores detached evidence",
+      "result": "pass",
+      "evidence": "Clear resets assumptions and notifies the parent exactly once: ready or held retained results disappear, alternatives remain, and the delayed real response cannot repaint or trigger new requests. Directly applying the kept version to the blank draft restores its detached original ticket,10L,250-cent fees and grade confirmation even though the source collector was cleared."
+    },
+    {
+      "name": "Expiry invalidates live and retained plans without manual fallback",
+      "result": "pass",
+      "evidence": "Expired selected fuel evidence clears energy/retained comparison results and disables retained Apply. Clicking Compare cannot send stale source data or revive the earlier manual123.45 amount; no automatic renewal request occurs."
+    },
+    {
+      "name": "Vehicle and exact stop changes clear place-specific source assumptions",
+      "result": "pass",
+      "evidence": "Switching to diesel clears source purchase and vehicle-unit inputs rather than reusing E10 data. Removing the source stop clears its offers; immutable retained versions remain visible but expired and unusable."
+    },
+    {
+      "name": "Runtime and account boundaries",
+      "result": "pass",
+      "evidence": "Actual app APIs use only TEST ONLY local road/fuel adapters. No browser exception, booking endpoint, GPS permission or paid provider adapter is invoked."
+    }
+  ],
+  "errors": [],
+  "calls": {
+    "roads": 3,
+    "fuel": 3,
+    "energy": 7,
+    "joint": 4,
+    "itinerary": 4,
+    "paid": 0,
+    "bookings": 0
+  },
+  "gpsCalls": 0,
+  "scope": "actual-served-app-with-local-TEST-ONLY-provider-adapters",
+  "productionDeployed": false
+}

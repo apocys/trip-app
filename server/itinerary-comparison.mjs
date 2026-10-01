@@ -57,13 +57,13 @@ function safeTollEvidence(value,departureAt,clock) {
 }
 
 /** One source-bound, finite global comparison; prices are selected evidence, never booking authority. */
-export function createItineraryComparisonService({now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null),resolveStayQuote=/** @type {((input:any)=>any)|null} */(null),quoteTolls=/** @type {((input:any)=>Promise<any>)|null} */(null)}={}) {
+export function createItineraryComparisonService({now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null),resolveStayQuote=/** @type {((input:any)=>any)|null} */(null),quoteTolls=/** @type {((input:any)=>Promise<any>)|null} */(null),resolveFuelPrice=/** @type {((input:any)=>any)|null} */(null)}={}) {
   async function compare(raw,{signal=/** @type {AbortSignal|null} */(null)}={}) {
     const input=validateInput(raw);cancelled(signal);
     const rows=input.candidates.map(candidate=>{
       if(!dense(candidate.journey?.energy?.routeIds,1,1))fail('Each itinerary must select exactly one current source road.');
       let entry;
-      const prepared=prepareSourceBoundJourney(candidate.journey,{now,getRouteEntry:typeof getRouteEntry==='function'?value=>{entry=structuredClone(getRouteEntry(value));return entry;}:null});
+      const prepared=prepareSourceBoundJourney(candidate.journey,{now,resolveFuelPrice,getRouteEntry:typeof getRouteEntry==='function'?value=>{entry=structuredClone(getRouteEntry(value));return entry;}:null});
       const stayStops=prepared.context.stops.filter(stop=>stop.kind==='stay');
       if(candidate.stays.length!==stayStops.length||!candidate.stays.every((stay,index)=>stay.stopId===stayStops[index].id))fail('Every stay must have one exact ordered quote selector or explicit unknown price.');
       for(const stop of prepared.energy.candidates[0].stops)if(stop.costs.some(cost=>cost.id==='hotel-quote'||cost.id==='toll-estimate'||cost.id==='toll-timing'))fail('Reserved quote cost IDs cannot be entered as user costs.');
@@ -116,6 +116,7 @@ export function createItineraryComparisonService({now=()=>Date.now(),getRouteEnt
     // Re-read immutable rate tickets after awaited toll requests; expired quotes stay unknown.
     for(const row of rows)await resolveStays(row);
     cancelled(signal);checkRoads();
+    for(const row of rows)row.prepared.refreshFuelPrices();
     const energy={...rows[0].prepared.energy,candidates:rows.map(row=>{
       const candidate=structuredClone(row.prepared.energy.candidates[0]);candidate.id=row.input.id;
       for(const stop of candidate.stops){const quote=row.stayEvidence.find(quote=>quote.stopId===stop.id);if(quote)stop.costs.push({id:'hotel-quote',cents:quote.priceCents});}
@@ -132,15 +133,17 @@ export function createItineraryComparisonService({now=()=>Date.now(),getRouteEnt
     cancelled(signal);checkRoads();
     const assessedAt=now();
     for(const row of rows){
+      row.prepared.checkFuelPricesCurrent();
       for(const quote of row.stayEvidence.filter(quote=>quote.status==='ready'))if(timestamp(quote.quoteExpiresAt)<=assessedAt)fail('A stay quote expired while comparing; refresh its evidence.');
       if(row.toll.status==='ready'&&timestamp(row.toll.quoteExpiresAt)<=assessedAt)fail('A toll estimate expired while comparing; refresh its evidence.');
     }
-    const expiries=rows.flatMap(row=>[row.entry.expiresAt,timestamp(row.entry.result.fetchedAt)+ROAD_TTL,...row.stayEvidence.filter(quote=>quote.status==='ready').map(quote=>timestamp(quote.quoteExpiresAt)),...(row.toll.status==='ready'?[timestamp(row.toll.quoteExpiresAt)]:[])]);
+    const fuelExpiries=rows.flatMap(row=>row.prepared.metadata.fuelPrices??[]).filter(price=>price.status==='estimated').map(price=>timestamp(price.quoteExpiresAt));
+    const expiries=rows.flatMap(row=>[row.entry.expiresAt,timestamp(row.entry.result.fetchedAt)+ROAD_TTL,...row.stayEvidence.filter(quote=>quote.status==='ready').map(quote=>timestamp(quote.quoteExpiresAt)),...(row.toll.status==='ready'?[timestamp(row.toll.quoteExpiresAt)]:[])]).concat(fuelExpiries);
     const preparedById=new Map(rows.map(row=>[row.input.id,row.prepared]));
     return boundedResponse({...assessment,plans:assessment.plans.map(plan=>{const prepared=preparedById.get(plan.candidateId);return {...plan,actions:plan.actions.map(action=>({...action,stopLabel:prepared.labels.get(action.stopId)})),timingRows:plan.timingRows.map(row=>({...row,stopLabel:row.stopId===null?prepared.metadata.roads[0].destinationLabel:prepared.labels.get(row.stopId)})),quotedStaysEnergyAndDeclaredCostCents:plan.cashCostCents,totalTripCostCents:null};}),
       candidateContexts:rows.map(row=>({candidateId:row.input.id,...row.prepared.metadata,stayQuotes:row.stayEvidence,tolls:row.toll,contextIssues:row.prepared.contextIssues,windowStatuses:{stops:row.prepared.timing.stops.map(stop=>({stopId:stop.stopId,status:stop.arrivalWindow.status})),destination:{status:row.prepared.timing.destinationWindow.status}},tollTimingStatus:row.stayStops.length?'multi-day-unverified':'initial-departure-estimate-only'})),
-      assessedAt:new Date(assessedAt).toISOString(),quoteExpiresAt:new Date(Math.min(...expiries)).toISOString(),pricingScope:'selected-stay-quotes-energy-assumptions-and-declared-costs-with-toll-estimates',recommendationScope:'selected-finite-itineraries-and-entered-constraints-only',excludedCostComponents:['parking','meals'],energyDataMode:'user-assumptions',bookingVerification:'not-booked',arrivalWindowVerification:'not-provider-verified',totalTripCostCents:null,fullProductReady:false,
-      disclosure:'Comparison covers only the selected finite provider roads, current whole-stay EUR rate evidence, entered energy purchases and additional declared stop obligations. Missing or unmatched quotes and tolls remain unknown. Energy purchases are counted once; consumed energy is not charged again. A complete-route toll estimate at the initial departure does not establish later-day tariffs: overnight candidates retain an unknown toll-timing obligation. Parking and meals are excluded. Entered driving, rest and arrival windows are assumptions. No room is held or booked, and no whole-trip payable price or complete feasibility guarantee is established.'});
+      assessedAt:new Date(assessedAt).toISOString(),quoteExpiresAt:new Date(Math.min(...expiries)).toISOString(),pricingScope:'selected-stay-quotes-energy-assumptions-and-declared-costs-with-toll-estimates',recommendationScope:'selected-finite-itineraries-and-entered-constraints-only',excludedCostComponents:['parking','meals'],energyDataMode:rows.some(row=>row.prepared.metadata.fuelPrices)?'reported-fuel-prices-and-user-assumptions':'user-assumptions',...(rows.some(row=>row.prepared.metadata.fuelPrices)?{fuelPriceExpiresAt:fuelExpiries.length?new Date(Math.min(...fuelExpiries)).toISOString():null}:{}),bookingVerification:'not-booked',arrivalWindowVerification:'not-provider-verified',totalTripCostCents:null,fullProductReady:false,
+      disclosure:'Comparison covers only the selected finite provider roads, current whole-stay EUR rate evidence, entered energy purchases and additional declared stop obligations. Missing or unmatched quotes and tolls remain unknown. Energy purchases are counted once; consumed energy is not charged again. A complete-route toll estimate at the initial departure does not establish later-day tariffs: overnight candidates retain an unknown toll-timing obligation. Parking and meals are excluded. Entered driving, rest and arrival windows are assumptions. No room is held or booked, and no whole-trip payable price or complete feasibility guarantee is established.'+(rows.some(row=>row.prepared.metadata.fuelPrices)?' Selected reported pump prices estimate only the entered purchase quantities; compatibility and additional fees are user declarations. This is not a payable or guaranteed future fuel price.':'')});
   }
   return {compare};
 }

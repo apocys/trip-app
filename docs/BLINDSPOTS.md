@@ -209,3 +209,7 @@ Stay comparison must preserve the user's selected dates and guests: keeping only
 ## Selected alternatives boundary — 2 October 2026
 
 Independent stay/timetable alternatives and trusted exact-source rate selection now share one bounded search. Freshness is rechecked after supplier waits and before UI actions; confirmed-stay application includes its ordered position. Unknown prices remain obligations, including later-day toll timing even with an initial-departure estimate. Automatic discovery, quality evidence, legal entrances, arrival-time energy/EV supply, parking/meals and booking are still open. A globally dominated retained option may be absent from the frontier; absence is never presented as proof of infeasibility. No complete payable trip bill or global optimum is claimed.
+
+## Reported fuel estimate boundary
+
+An exact source-selected fuel purchase is estimated at the reported station/grade price, not a future pump guarantee. Petrol versus diesel does not verify ethanol/grade compatibility; the traveller's assertion needs vehicle/pilot acceptance. Blank additional fees remain unknown, and integer cent rounding does not reconcile actual dispensed volume, discounts or receipts. Source refresh must never retarget an existing purchase, while expired/saved evidence requires explicit reselection. Government reuse/attribution and original observation history need acceptance without creating an unnecessary paid credential gate. [Calculation and acceptance](FUEL-ENERGY.md).

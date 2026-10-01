@@ -1,6 +1,7 @@
 import {RequestError} from '../shared/planner.mjs';
 import {normalizeEnergyItinerary,optimizeEnergyItinerary} from '../shared/energy-itinerary.mjs';
 import {validateRouteRequest,validCoordinates,ROUTE_SOURCE,TOMTOM_ROUTE_SOURCE} from './geography.mjs';
+import {FUEL_SOURCE} from './fuel.mjs';
 
 const ROAD_TTL=900000,INPUT_LIMIT=16384,UNKNOWN_LIMIT=64,OUTPUT_LIMIT=256*1024;
 export const ENERGY_TRIP_SEARCH_LIMITS=Object.freeze({maxLabels:10000,maxTransitions:100000,maxPlans:128});
@@ -63,13 +64,48 @@ function validatedLegs(route,request) {
 }
 
 function validateInput(input) {
-  if(!exact(input,INPUT_KEYS))fail('Send only the supported energy itinerary fields.');
+  if(!exact(input,INPUT_KEYS)&&!exact(input,[...INPUT_KEYS,'fuelPrices']))fail('Send only the supported energy itinerary fields.');
   let size;
   try {size=Buffer.byteLength(JSON.stringify(input));}catch {fail('Send a bounded JSON energy itinerary.');}
   if(size>INPUT_LIMIT)fail('The energy itinerary exceeds the request size limit.');
   if(typeof input.quoteToken!=='string'||!/^[A-Za-z0-9_-]{32}$/.test(input.quoteToken)||!dense(input.routeIds,1,3)||!input.routeIds.every(safeId)||new Set(input.routeIds).size!==input.routeIds.length)fail('Choose up to three distinct roads from a current precise preview.');
   if(!dense(input.stops,0,8)||!input.stops.every(stop=>exact(stop,STOP_KEYS)&&safeId(stop.id)&&point(stop.point))||new Set(input.stops.map(stop=>stop.id)).size!==input.stops.length)fail('Use up to eight distinct energy stops with precise human addresses.');
+  if(Object.hasOwn(input,'fuelPrices')){
+    if(!dense(input.fuelPrices,1,32)||!input.fuelPrices.every(row=>exact(row,['stopId','offerId','fuelToken','stationId','fuel','compatible','extraCostCents'])&&safeId(row.stopId)&&safeId(row.offerId)&&typeof row.fuelToken==='string'&&/^[A-Za-z0-9_-]{32}$/.test(row.fuelToken)&&safeId(row.stationId)&&['E10','SP95','SP98','E85','Gazole'].includes(row.fuel)&&row.compatible===true&&(row.extraCostCents===null||integer(row.extraCostCents,0,1000000000)))||new Set(input.fuelPrices.map(row=>JSON.stringify([row.stopId,row.offerId]))).size!==input.fuelPrices.length)fail('Select up to 32 exact reported fuel prices with explicit compatibility and additional fees.');
+  }
   return input;
+}
+
+function prepareFuelPrices(input,energy,metadata,roadExpiry,now,resolveFuelPrice) {
+  const selected=(input.fuelPrices??[]).map(row=>{
+    const stop=energy.candidates[0].stops.find(stop=>stop.id===row.stopId),offer=stop?.energyOffers.find(offer=>offer.id===row.offerId),bound=input.stops.find(stop=>stop.id===row.stopId);
+    if(!['petrol','diesel'].includes(energy.vehicle.kind)||!offer||offer.costCents!==null||offer.unknownComponents.length)fail('Reported fuel prices must bind an existing liquid-fuel offer with unknown price and no client price obligations.');
+    return {row,point:structuredClone(bound.point),purchaseMilliUnits:offer.purchaseMilliUnits};
+  });
+  const refreshFuelPrices=()=>{
+    if(!selected.length)return;
+    const clock=now();
+    metadata.fuelPrices=selected.map(({row,point,purchaseMilliUnits})=>{
+      let evidence;
+      try{evidence=typeof resolveFuelPrice==='function'?resolveFuelPrice({fuelToken:row.fuelToken,stationId:row.stationId,fuel:row.fuel,point:structuredClone(point),kind:energy.vehicle.kind,compatible:true}):null;}catch{evidence=null;}
+      const fetched=Date.parse(evidence?.fetchedAt),observed=Date.parse(evidence?.observedAt),expiry=Date.parse(evidence?.quoteExpiresAt);
+      const valid=evidence?.status==='ready'&&evidence.stationId===row.stationId&&evidence.fuel===row.fuel&&(energy.vehicle.kind==='diesel')===(row.fuel==='Gazole')&&integer(evidence.priceMilliEurosPerLitre,1,9999)&&evidence.source?.url===FUEL_SOURCE&&Number.isFinite(clock)&&fetched<=clock&&observed<=clock&&expiry>clock&&expiry<=Math.min(fetched+600000,observed+86400000);
+      const pumpCostCents=valid?Number((BigInt(purchaseMilliUnits)*BigInt(evidence.priceMilliEurosPerLitre)+5000n)/10000n):null;
+      const costCents=pumpCostCents===null?null:pumpCostCents+(row.extraCostCents??0),unknownComponents=row.extraCostCents===null?['extra-cost']:[];
+      if(costCents!==null&&!integer(costCents,0,1000000000))fail('The reported purchase and entered fees exceed the supported cent bound.');
+      for(const candidate of energy.candidates){const offer=candidate.stops.find(stop=>stop.id===row.stopId).energyOffers.find(offer=>offer.id===row.offerId);offer.costCents=costCents;offer.unknownComponents=[...unknownComponents];}
+      return {stopId:row.stopId,offerId:row.offerId,stationId:row.stationId,fuel:row.fuel,status:valid?'estimated':'unknown',priceMilliEurosPerLitre:valid?evidence.priceMilliEurosPerLitre:null,purchaseMilliUnits,pumpCostCents,extraCostCents:row.extraCostCents,costCents,unknownComponents,reason:valid?null:'fuel-evidence-unavailable-or-unmatched',observedAt:valid?evidence.observedAt:null,fetchedAt:valid?evidence.fetchedAt:null,quoteExpiresAt:valid?evidence.quoteExpiresAt:null,source:valid?{name:'French reported fuel prices',url:FUEL_SOURCE}:null,compatibility:'user-confirmed',pricing:'reported-pump-estimate',payableQuote:false};
+    });
+    const expiries=metadata.fuelPrices.filter(row=>row.status==='estimated').map(row=>Date.parse(row.quoteExpiresAt));
+    metadata.fuelPriceExpiresAt=expiries.length?new Date(Math.min(...expiries)).toISOString():null;
+    metadata.quoteExpiresAt=new Date(Math.min(roadExpiry,...expiries)).toISOString();
+    metadata.energyDataMode='reported-fuel-prices-and-user-assumptions';
+    const unknownSlots=energy.candidates[0].stops.reduce((sum,stop)=>sum+stop.costs.filter(cost=>cost.cents===null).length+stop.energyOffers.reduce((count,offer)=>count+(offer.costCents===null?1:0)+offer.unknownComponents.length,0),0);
+    if(unknownSlots>UNKNOWN_LIMIT)fail('Use at most 64 unknown cost and energy obligation slots across the declared stops and offers.');
+  };
+  const checkFuelPricesCurrent=()=>{if((metadata.fuelPrices??[]).some(row=>row.status==='estimated'&&Date.parse(row.quoteExpiresAt)<=now()))fail('A reported fuel price expired during assessment; refresh its evidence.');};
+  refreshFuelPrices();
+  return {refreshFuelPrices,checkFuelPricesCurrent};
 }
 
 export function boundedResponse(response) {
@@ -97,7 +133,7 @@ export function boundedResponse(response) {
 }
 
 /** Server-only preparation; precise points and private source lifetime never enter the response. */
-export function prepareSourceBoundEnergy(raw,{now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null)}={}) {
+export function prepareSourceBoundEnergy(raw,{now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null),resolveFuelPrice=/** @type {((input:any)=>any)|null} */(null)}={}) {
     const input=validateInput(raw),clock=now();
     if(!Number.isFinite(clock)||typeof getRouteEntry!=='function')fail('Recheck a precise road before estimating energy.');
     const entry=getRouteEntry(input),result=entry?.result;
@@ -129,21 +165,22 @@ export function prepareSourceBoundEnergy(raw,{now=()=>Date.now(),getRouteEntry=/
       if(!Number.isFinite(responseTime)||entry.expiresAt<=responseTime||!fresh(result.fetchedAt,responseTime))fail('The road expired while estimating energy; recheck the preview.');
       return responseTime;
     };
-    return {energy:normalized,checkFresh,labels:new Map(input.stops.map(stop=>[stop.id,stop.point.label])),boundStops:input.stops.map(stop=>({id:stop.id,point:{label:stop.point.label,coordinates:stop.point.coordinates.slice()}})),
-      metadata:{roads:selected.map(route=>({id:route.id,originLabel:request.origin.label,destinationLabel:request.destination.label,stopLabels:input.stops.map(stop=>stop.point.label),distanceMeters:route.distanceMeters,durationSeconds:route.durationSeconds})),
-        routeSource:{...SOURCES.get(result.source.url)},roadFetchedAt:result.fetchedAt,roadDataMode:'provider-reference',energyDataMode:'user-assumptions'}};
+    const metadata=/** @type {any} */({roads:selected.map(route=>({id:route.id,originLabel:request.origin.label,destinationLabel:request.destination.label,stopLabels:input.stops.map(stop=>stop.point.label),distanceMeters:route.distanceMeters,durationSeconds:route.durationSeconds})),routeSource:{...SOURCES.get(result.source.url)},roadFetchedAt:result.fetchedAt,roadDataMode:'provider-reference',energyDataMode:'user-assumptions'});
+    const fuel=prepareFuelPrices(input,normalized,metadata,Math.min(entry.expiresAt,Date.parse(result.fetchedAt)+ROAD_TTL),now,resolveFuelPrice);
+    return {energy:normalized,checkFresh,...fuel,labels:new Map(input.stops.map(stop=>[stop.id,stop.point.label])),boundStops:input.stops.map(stop=>({id:stop.id,point:{label:stop.point.label,coordinates:stop.point.coordinates.slice()}})),metadata};
 }
 
 /** Uses private route tickets and declared finite assumptions; never calls providers. */
-export function createEnergyTripService({now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null)}={}) {
+export function createEnergyTripService({now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null),resolveFuelPrice=/** @type {((input:any)=>any)|null} */(null)}={}) {
   function energyTrip(raw) {
-    const prepared=prepareSourceBoundEnergy(raw,{now,getRouteEntry});
+    const prepared=prepareSourceBoundEnergy(raw,{now,getRouteEntry,resolveFuelPrice});
     const assessment=optimizeEnergyItinerary(prepared.energy,ENERGY_TRIP_SEARCH_LIMITS);
     const responseTime=prepared.checkFresh(),labels=prepared.labels;
+    prepared.checkFuelPricesCurrent();
     return boundedResponse({...assessment,plans:assessment.plans.map(plan=>({...plan,actions:plan.actions.map(action=>({...action,stopLabel:labels.get(action.stopId)})),energyAndDeclaredStopCostCents:plan.cashCostCents,totalTripCostCents:null})),
       ...prepared.metadata,assessedAt:new Date(responseTime).toISOString(),
       pricingScope:'energy-and-declared-stop-assumptions',excludedCostComponents:['tolls','parking','meals'],recommendationScope:'energy-and-declared-stop-assumptions-only',totalTripCostCents:null,fullProductReady:false,
-      disclosure:'Any recommendation compares only finite user-declared energy and stop assumptions on the selected provider roads. Energy use, access, opening, availability and purchase prices are unverified. Tolls, parking and meals are excluded and remain unknown; this is not a whole-trip cheapest recommendation, whole-trip price or payable quote.'});
+      disclosure:'Any recommendation compares only finite user-declared energy and stop assumptions on the selected provider roads. Energy use, access, opening, availability and purchase prices are unverified. Tolls, parking and meals are excluded and remain unknown; this is not a whole-trip cheapest recommendation, whole-trip price or payable quote.'+(prepared.metadata.fuelPrices?' Selected reported pump prices estimate only the entered purchase quantities; compatibility and additional fees are user declarations. This is not a payable or guaranteed future fuel price.':'')});
   }
   return {energyTrip};
 }

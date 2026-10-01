@@ -23,6 +23,18 @@ test('restoration metadata and road source lifetimes are mandatory and bounded',
 
 test('shell visibility shows precise guidance before assumptions are complete and retains captured alternatives',()=>{assert.equal(itineraryComparisonVisible(true,[]),true);assert.equal(itineraryComparisonVisible(false,[]),false);assert.equal(itineraryComparisonVisible(false,[capture()]),true);assert.equal(itineraryComparisonVisible(false,null),false);});
 
+test('reported fuel selectors survive exact projection without client pump amounts and bound retained-plan lifetime',()=>{
+ const value=current(),selector={stopId:'stay-one',offerId:'pump-one',fuelToken:'f'.repeat(32),stationId:'fr-fuel-one',fuel:'E10',compatible:true,extraCostCents:0};
+ value.journey.energy.stops[0].energyOffers=[{id:'pump-one',purchaseMilliUnits:10000,fromMilliUnits:null,durationSeconds:600,costCents:null,unknownComponents:[]}];
+ value.journey.energy.fuelPrices=[{...selector,priceMilliEurosPerLitre:1,providerSecret:'omit'}];value.fuelExpiry=iso(90000);
+ const plan=capture(value),body=itineraryComparisonRequest([plan],{now});
+ assert.deepEqual(body.candidates[0].journey.energy.fuelPrices,[selector]);assert.equal(plan.expiry,now+90000);assert.equal(body.candidates[0].journey.energy.stops[0].energyOffers[0].costCents,null);
+ value.journey.energy.fuelPrices[0].fuel='E85';assert.equal(plan.journey.energy.fuelPrices[0].fuel,'E10');
+ assert.throws(()=>itineraryComparisonRequest([plan],{now:now+90000}),/expired/);
+ for(const expiry of [undefined,null,NaN,iso(0),iso(-1)]){const bad=current();bad.journey.energy.fuelPrices=[selector];bad.fuelExpiry=expiry;assert.throws(()=>capture(bad),/expired/);}
+ for(const invalid of [[],{},Array.from({length:33},()=>selector)]){const bad=current();bad.journey.energy.fuelPrices=invalid;assert.throws(()=>projectItineraryJourney(bad.journey),/invalid/);}
+});
+
 
 test('two different stay dates retain independently selected fresh quote tickets in one captured journey',()=>{
  const value=current(),second={...stay(),id:'stay-two',point:{label:'TEST ONLY Hotel Forest',coordinates:[2.7,49]},checkin:'2026-10-03',checkout:'2026-10-04'},stops=[stay(),second];
