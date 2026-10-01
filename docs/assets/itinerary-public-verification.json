@@ -1,0 +1,87 @@
+{
+  "checkedAt": "2026-10-02",
+  "scope": "Actual Codex in-app browser, public OSRM road, entered hypothetical vehicle/rest/timing; no account pricing or booking",
+  "road": {
+    "points": [
+      "Tour Eiffel",
+      "Ch\u00e2teau de Fontainebleau",
+      "Place Charles Surugue, Auxerre",
+      "Place Carnot, Beaune",
+      "22 Rue des Gravi\u00e8res, Montagny-l\u00e8s-Beaune",
+      "Place Bellecour, Lyon"
+    ],
+    "distanceKm": 480.8,
+    "displayedDriving": "5h47",
+    "providerFetchedAt": "2026-10-01T22:14:09.781Z"
+  },
+  "assumptions": {
+    "departureLocal": "2026-10-08T08:00",
+    "timeZone": "Europe/Paris",
+    "breakMinutes": [
+      30,
+      15,
+      45
+    ],
+    "capacityLitres": 60,
+    "initialLitres": 50,
+    "reserveLitres": 3,
+    "consumptionLitresPer100Km": 6.5,
+    "minimumDestinationLitres": 5,
+    "priorDrivingMinutes": 0,
+    "declaredOvernightRestMinutes": 480,
+    "additionalStopCostsCents": 0,
+    "purchases": []
+  },
+  "comparison": {
+    "retainedPlans": 2,
+    "stayDepartureLocal": [
+      "2026-10-09T09:00",
+      "2026-10-09T10:00"
+    ],
+    "displayedElapsed": [
+      "26h41",
+      "27h41"
+    ],
+    "knownSubtotalCents": [
+      0,
+      0
+    ],
+    "unknownComponents": [
+      "unquoted hotel stay",
+      "unrequested tolls"
+    ],
+    "recommendation": null,
+    "wholeTripPayablePrice": null
+  },
+  "apply": {
+    "selectedPlan": 1,
+    "restoredStayDepartureLocal": "2026-10-09T09:00",
+    "historicalWarning": false,
+    "bookingCreated": false
+  },
+  "navigation": {
+    "googleParts": 2,
+    "wazeLegs": 5,
+    "organicMapsLegs": 5,
+    "orderedPointsPreserved": true,
+    "physicalExternalAppLaunchVerified": false,
+    "trafficVerified": false
+  },
+  "screenshots": [
+    "itinerary-public.png",
+    "itinerary-public-navigation.png",
+    "itinerary-public-map.png"
+  ],
+  "productionDeployed": false,
+  "finalShellReopen": {
+    "savedExample": "PUBLIC EXAMPLE \u00b7 Overnight timetable",
+    "roadRechecked": true,
+    "providerFetchedAt": "2026-10-01T22:25:48.266Z",
+    "distanceKm": 480.8,
+    "displayedDriving": "5h47",
+    "restoredEstimatedArrival": "9 Oct, 10:41",
+    "retainedComparisons": 0,
+    "ephemeralQuotesNotRestored": true,
+    "mapLeftOpen": true
+  }
+}

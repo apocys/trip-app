@@ -1,0 +1,10 @@
+{
+  "score": 92,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Comparison cards add a longer focused reading task; mobile scrolling exposes successive alternatives while retaining the existing map shell."
+  ],
+  "suggestions": [],
+  "reasoning": "Public and TEST ONLY EN/FR320/390/1440 views retain the established green, cream, rounded cards, icons and clear estimate hierarchy. Unknown prices remain visible; controls are labelled and meet44px targets."
+}

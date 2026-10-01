@@ -249,3 +249,8 @@ For external maps acceptance, check coordinate order and the actual venue entran
 
 
 Planned-stay date/guest acceptance: compare a non-sandbox supplier stay for declared dates and room/party counts, confirm its exact location and add it. The original planned details must remain visible and preserved, while quote/offer/ticket fields remain excluded. Contact-only stays can be completed via Stay details after insertion. Test incomplete/reversed dates, room/guest bounds, retained edit drafts, global preference mismatch, confirmed-record locks, saved-history restoration and pending comparison invalidation. A metadata-only save must make no new road/hotel/toll/EV request and must not imply room availability or verified reservation.
+
+
+## Selected itinerary comparison acceptance
+
+Read [ITINERARY-COMPARISON.md](ITINERARY-COMPARISON.md). Run `scripts/itinerary-comparison-browser-test.mjs` with the documented Playwright runtime and retained suites. Keep two independently timed roads/stays, bind exact production-shaped source quotes, compare with optional toll requests explicitly enabled, and apply a captured plan including contacts/party/dates/energy/windows. Confirm changed/moved reservations require confirmation. Missing, expired, sandbox or mismatched rates remain unknown; overnight initial-departure toll estimates cannot establish a later-day winner. Quote tickets/results must not appear in saved storage or cached APIs. Test the same contract with approved provider accounts and real property entrances before asserting live usefulness. No paid account call, booking or production launch was made during fixture verification.

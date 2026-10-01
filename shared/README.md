@@ -456,3 +456,8 @@ The compact Energy & range UI accepts explicit local assumptions, with a deliber
 ## POST /api/stay-detours
 
 A deliberate source-bound comparison inserts one of up to three confirmed named stay points into the exact current road at the selected position. Compact results compare driving time/distance only, with separate driving before/after the candidate. Any unknown selected evidence withholds the least-added-driving badge. The earliest baseline/ticket/candidate-source deadline governs all visible results and adding a stay. No hotel prices, geometry, coordinates or private tickets are echoed, and whole-trip totals remain null. See [stay comparison contract](../docs/STAY-COMPARISON.md).
+
+
+## Selected full-itinerary comparison
+
+`POST /api/itinerary-comparison` combines one to three source-bound journey requests with independent timing and opaque hotel quote selectors. The body cap is 64 KiB, JSON/same-origin/rate controls apply, and response expiry is the minimum surviving source deadline. No private geometry/tickets or client-entered hotel rate is exposed as authoritative. Read the [full contract](../docs/ITINERARY-COMPARISON.md). Existing individual API body limits remain 16 KiB; whole-trip payable money and booking remain unknown.

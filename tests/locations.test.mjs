@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {parseCoordinateInput,validPoint} from '../public/locations.mjs';
+import {parseCoordinateInput,validPoint,freshMemoryRoad} from '../public/locations.mjs';
 import {validRoadPreferences,validRoadSnapshot,readRoadDrafts,saveRoadDraft,deleteRoadDraft,roadSnapshotForStorage} from '../public/route-drafts.mjs';
 
 test('human coordinate input keeps latitude/longitude order explicit and rejects invalid locations',()=>{
@@ -184,4 +184,13 @@ test('animated mobile trip-sheet height changes refit both pins into the exposed
    dom.overlays[1].box=sheet(top);dom.resizeOverlays();dom.flush();assertVisible();
   }
  }finally{dom.restore();}
+});
+
+
+test('only exact fresh session roads can retain current UI status after restoration',()=>{
+ const now=Date.parse('2026-10-02T10:00:00Z'),road=snapshot();road.stops=[stay()];road.historical=false;
+ Object.assign(road.result,{status:'ready',providerMode:'reference',origin:road.origin,destination:road.destination,waypoints:road.stops.map(row=>row.point),quoteToken:'x'.repeat(32),fetchedAt:new Date(now).toISOString(),quoteExpiresAt:new Date(now+900000).toISOString()});
+ assert.equal(freshMemoryRoad(road,road.stops,{now}),true);
+ for(const mutate of [r=>r.historical=true,r=>delete r.historical,r=>r.result.providerMode='sample',r=>r.result.quoteToken='missing',r=>r.result.quoteExpiresAt=new Date(now).toISOString(),r=>r.result.fetchedAt=new Date(now+1).toISOString(),r=>r.result.fetchedAt=new Date(now-900000).toISOString(),r=>r.selectedRouteId='missing',r=>r.result.waypoints=[],r=>r.result.origin={label:'Another origin',coordinates:[2,48]}]){const changed=structuredClone(road);mutate(changed);assert.equal(freshMemoryRoad(changed,road.stops,{now}),false);}
+ const changed=structuredClone(road.stops);changed[0].reservation='planned';assert.equal(freshMemoryRoad(road,changed,{now}),false);
 });

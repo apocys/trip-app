@@ -1,0 +1,93 @@
+{
+  "fixtureOnly": true,
+  "shellCache": "miloroute-shell-v47",
+  "checks": [
+    {
+      "name": "Served comparison shell has no automatic paid work",
+      "result": "pass",
+      "evidence": "The actual index/app modules mount a closed comparison panel; startup invokes no hotel, comparison or toll fixture adapter."
+    },
+    {
+      "name": "Exact rates and declared joint inputs are retained explicitly",
+      "result": "pass",
+      "evidence": "A manually selected provider address becomes a planned stay with exact dates and 3 adults/1 child/2 rooms. Explicit rate search supplies age7/FR, coherent whole-stay EUR fees and a private registry ticket. Finite energy, departure and overnight-rest inputs are completed before Keep; no comparison or toll runs automatically."
+    },
+    {
+      "name": "Alternative complete journeys preserve independent stops",
+      "result": "pass",
+      "evidence": "Editing the active trip from Garden to Riverside preserves the earlier captured source road, dates, energy and timing. Two explicitly kept alternatives have separate point/stop identities; no background comparison or quote occurs."
+    },
+    {
+      "name": "Three-plan cap and unknown tolls prevent a winner",
+      "result": "pass",
+      "evidence": "A third road version reaches the finite cap; removing it restores Keep without network work. Explicit comparison resolves both selected supplier totals10500/16500 cents, while unknown tolls remain null and prevent any best/full-trip price claim."
+    },
+    {
+      "name": "Toll requests are opt-in and bounded",
+      "result": "pass",
+      "evidence": "Exactly two sequential fixture toll requests occur only after opting in. Known initial-departure estimates retain the later-day tariff uncertainty on overnight journeys, so neither alternative becomes a whole-trip winner."
+    },
+    {
+      "name": "Actual app bilingual layouts keep readable explicit controls",
+      "result": "pass",
+      "evidence": "EN/FR320/390/1440 have no horizontal overflow, visible coordinates or internal supplier IDs; every visible comparison control is at least44px and quote selects have labels. Kept options survive translation and resize."
+    },
+    {
+      "name": "Edited and cancelled contexts suppress late responses",
+      "result": "pass",
+      "evidence": "Changing current guests aborts or suppresses a held comparison without losing either immutable kept plan. Explicit Cancel also prevents late prices/recommendations from repainting; neither action sends replacement comparisons."
+    },
+    {
+      "name": "Confirmed stay movement requires explicit acceptance",
+      "result": "pass",
+      "evidence": "A user-reported confirmed version is kept, then an explicit break changes its ordered position. Dismissing Apply preserves the moved confirmed stay and both stops; accepting restores its original index and confirmation without booking or cancelling anything."
+    },
+    {
+      "name": "Explicit Apply honors reported locks and strips prices from history",
+      "result": "pass",
+      "evidence": "Dismissed reservation replacement leaves Riverside confirmed. After explicit user unmarking, Apply restores the exact captured Garden planned stay, full dates/party, schedule and energy draft without provider or booking calls. Device history retains plan metadata but contains no rate tickets/offers/prices or comparison cache."
+    },
+    {
+      "name": "Supplier expiry revokes cached results and actions",
+      "result": "pass",
+      "evidence": "Advancing both isolated clocks past the ten-minute private rate lifetime clears prices/winners and disables Apply/Compare while retaining captured options. No rate refresh or replacement comparison runs automatically."
+    },
+    {
+      "name": "Complete selected day-road estimates yield a scoped recommendation",
+      "result": "pass",
+      "evidence": "Two no-stay source roads share identical declared vehicle, departure, guests and terminal valuation. Default unknown tolls have no winner; two explicit bounded fixture estimates permit one recommendation among selected roads. Explicit Apply selects that captured road and remains not booked, with no whole-trip payable price."
+    },
+    {
+      "name": "Incomplete supplier prices remain null rather than free",
+      "result": "pass",
+      "evidence": "Fresh production-shaped offers with unconfirmed complete prices still bind the exact point/dates/guests, but the private registry and served comparison retain null hotel amounts and unknown cash totals. Neither a zero stay price nor a cheapest plan is invented."
+    },
+    {
+      "name": "Two distinct nights retain independent source quote selectors",
+      "result": "pass",
+      "evidence": "Actual live hotel searches for two successive nights retain both fresh session tickets after the second search and a road change. Both explicit alternatives post both bound selectors; the private registry resolves Garden10500/Riverside16500 cents with exact independent dates. Unknown tolls still prevent a winner."
+    },
+    {
+      "name": "Reload and offline history never revive the comparison cache",
+      "result": "pass",
+      "evidence": "The real service worker reloads the shell offline; saved Garden stop metadata remains available, while every session-only alternative, hotel price and recommendation is absent. No supplier refresh occurs automatically."
+    },
+    {
+      "name": "Runtime, account and device boundaries",
+      "result": "pass",
+      "evidence": "All HTTP services are actual app routes backed by deterministic TEST ONLY adapters. No browser exceptions, booking endpoint, account provider or GPS invocation occurs."
+    }
+  ],
+  "errors": [],
+  "calls": {
+    "roads": 7,
+    "hotels": 6,
+    "details": 0,
+    "comparisons": 13,
+    "tolls": 4,
+    "bookings": 0
+  },
+  "productionAccountCalls": 0,
+  "physicalDeviceAccepted": false,
+  "wholeTripPayablePriceKnown": false
+}

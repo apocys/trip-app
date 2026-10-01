@@ -65,7 +65,7 @@ Generated `region.osrm.*` files must be readable by UID 65532. Preprocessing tim
 5. Verify health, readiness, actual route coverage, fresh address/pin behavior, unknown cost labels, Google/Waze and alternative external map-app exports, service worker update/offline handling and real iOS/Android devices. Confirm no route-query logging. OSRM/Caddy operation must retain the same privacy discipline as the app; audit upstream logging before enabling production.
 6. Add monitoring/alerts, tested rollback, image vulnerability scans, disk/graph refresh scheduling, safe log retention, status page and a real load/capacity test. These operational checks remain required before deployment.
 
-The Node API allows 60 requests/minute per client in production, keeps at most 10,000 rate buckets and expires them after one minute. Unknown `X-Forwarded-For` is ignored. Cross-site API reads/submissions are rejected; JSON bodies are capped at 16 KiB; request/header timeouts and socket request caps are set. Addresses/provider credentials are never logged by this application. Caddy access logs are disabled. In a multi-replica deployment enforce a shared edge limit and provider egress budget; per-process controls alone are insufficient.
+The Node API allows 60 requests/minute per client in production, keeps at most 10,000 rate buckets and expires them after one minute. Unknown `X-Forwarded-For` is ignored. Cross-site API reads/submissions are rejected; Individual JSON bodies are capped at 16 KiB, with a 64 KiB combined itinerary-comparison cap; request/header timeouts and socket request caps are set. Addresses/provider credentials are never logged by this application. Caddy access logs are disabled. In a multi-replica deployment enforce a shared edge limit and provider egress budget; per-process controls alone are insufficient.
 
 ## Open full-product gates
 
@@ -111,3 +111,8 @@ The account-free optional journey comparison is source-bound and checks entered 
 ## Stay road comparison boundary
 
 The account-free stay shortlist and `/api/stay-detours` compare up to three confirmed points on fresh source-bound roads, using the existing routing connector and budget. They preserve existing stops and support explicit insertion before adding a planned stay. Source expiry/partial failures suppress the scoped least-added-driving badge; the UI independently checks exact result identities and effective expiry. This adds road comparison to the experience flow, not live hotel/toll prices, quality/availability verification, day/window feasibility or a full sourced bill. No deployment, booking or physical-phone launch is established by this stage. [Contract and acceptance](STAY-COMPARISON.md).
+
+
+## Selected itinerary comparison acceptance
+
+The [selected itinerary comparison](ITINERARY-COMPARISON.md) is implemented with independently timed source roads and private production hotel-rate selectors. This closes the shared-timetable/quote-evidence implementation gap for a finite user-selected shortlist. It does not close automatic alternatives, complete payable costs, later-day toll tariffs, verified vehicle/venue/charger evidence or booking. Rates are bounded memory-only and expire from original source time. Run the source/HTTP/unit and actual-served-app browser suite, then approved-account staging and physical-device checks before activation. No provider account or production deployment is supplied by this feature.

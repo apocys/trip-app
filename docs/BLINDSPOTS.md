@@ -204,3 +204,8 @@ External maps can reverse-geocode the exact exported point into a different near
 
 
 Stay comparison must preserve the user's selected dates and guests: keeping only a venue point loses the intent of the preceding search. These are planned details, not a reusable rate or proof of inventory. Contact-only insertion also needs an explicit later editor; otherwise unknown dates cannot be resolved without removing the stop. Changing metadata should invalidate time/party-dependent results while retaining unchanged road geometry, and confirmed reservation notes must stay locked.
+
+
+## Selected alternatives boundary — 2 October 2026
+
+Independent stay/timetable alternatives and trusted exact-source rate selection now share one bounded search. Freshness is rechecked after supplier waits and before UI actions; confirmed-stay application includes its ordered position. Unknown prices remain obligations, including later-day toll timing even with an initial-departure estimate. Automatic discovery, quality evidence, legal entrances, arrival-time energy/EV supply, parking/meals and booking are still open. A globally dominated retained option may be absent from the frontier; absence is never presented as proof of infeasibility. No complete payable trip bill or global optimum is claimed.

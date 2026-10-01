@@ -11,6 +11,14 @@ export function parseCoordinateInput(text) {
   return Math.abs(latitude)<=90 && Math.abs(longitude)<=180 ? [longitude,latitude] : null;
 }
 export function validPoint(point) {return Boolean(point && typeof point.label==='string' && point.label.trim() && point.label.length<=240 && Array.isArray(point.coordinates) && point.coordinates.length===2 && point.coordinates.every(Number.isFinite) && Math.abs(point.coordinates[0])<=180 && Math.abs(point.coordinates[1])<=90);}
+/** UI freshness only; the server still validates every opaque road ticket. */
+export function freshMemoryRoad(draft,stops,{now=Date.now()}={}) {
+  try {
+    const result=draft?.result,fetched=Date.parse(result?.fetchedAt??''),expiry=Date.parse(result?.quoteExpiresAt??'');
+    const point=value=>({label:value.label,coordinates:value.coordinates});
+    return draft.historical===false&&validPoint(draft.origin)&&validPoint(draft.destination)&&result?.status==='ready'&&result.dataMode==='provider-reference'&&['reference','configured'].includes(result.providerMode)&&/^[A-Za-z0-9_-]{32}$/.test(result.quoteToken??'')&&Number.isFinite(fetched)&&fetched<=now&&now<Math.min(expiry,fetched+900000)&&result.routes?.some(route=>route.id===draft.selectedRouteId)&&JSON.stringify(point(draft.origin))===JSON.stringify(point(result.origin))&&JSON.stringify(point(draft.destination))===JSON.stringify(point(result.destination))&&JSON.stringify(normalizeTripStops(draft.stops))===JSON.stringify(normalizeTripStops(stops))&&JSON.stringify(tripWaypointPoints(stops))===JSON.stringify(result.waypoints??[]);
+  } catch {return false;}
+}
 const escaped=value=>String(value??'').replace(/[&<>"']/g,character=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
 const https=value=>{try{const url=new URL(value);return url.protocol==='https:'&&!url.username&&!url.password?url.href:null;}catch{return null;}};
 
@@ -133,7 +141,7 @@ export function createPrecisePlanner({t,getLanguage,getPreferences,onBusy,onChan
     finally {if(controller===requestController){controller=null;onBusy(false,'');}}
   }
   function snapshot() {return result&&chosenRoute()?{origin:structuredClone(points.origin),destination:structuredClone(points.destination),result:structuredClone(result),selectedRouteId:selectedId,stops:normalizeTripStops(getStops()),historical:restoredUnverified}:null;}
-  function restore(draft) {if(!validPoint(draft.origin)||!validPoint(draft.destination))throw new Error('draft');setPoint('origin',draft.origin);setPoint('destination',draft.destination);if(draft.result?.routes?.length){result=structuredClone(draft.result);restoredUnverified=true;selectedId=draft.selectedRouteId;map.setRoutes(result.routes,selectedId);render();}}
+  function restore(draft,{fromFreshMemory=false}={}) {if(!validPoint(draft.origin)||!validPoint(draft.destination))throw new Error('draft');setPoint('origin',draft.origin);setPoint('destination',draft.destination);if(draft.result?.routes?.length){result=structuredClone(draft.result);restoredUnverified=!(fromFreshMemory&&freshMemoryRoad(draft,getStops()));selectedId=draft.selectedRouteId;map.setRoutes(result.routes,selectedId);render();}}
   function swap() {
     for(const key of ['origin','destination'])lookups[key]?.abort();
     stopPicking();[points.origin,points.destination]=[points.destination,points.origin];

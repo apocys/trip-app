@@ -26,6 +26,7 @@ Start with the [product specification](docs/PRODUCT.md), then the [architecture 
 | [Finite journey constraints](docs/JOURNEY-CONSTRAINTS.md) | Optional energy, timetable and declared driving/rest comparison; precise scope and remaining gaps. |
 | [Navigation integration](docs/NAVIGATION-REUSE.md) | External-app decision, basic Organic Maps route links, OpenRoute assessment and device acceptance. |
 | [Driving and preview](docs/DRIVING.md) | Navigation-app handoff, optional simulated road replay and historical prototype evidence. |
+| [Selected itinerary comparison](docs/ITINERARY-COMPARISON.md) | Independent stay/timing alternatives, source quote evidence, bounded cost comparison and limitations. |
 | [Mobile and navigation](docs/MOBILE.md) | GPS, sharing, local alerts, maps handoff and mobile support limits. |
 | [iOS container](docs/NATIVE.md) | Simulator-tested native shell, secure service configuration and release gates. |
 | [Low-cost providers](docs/PROVIDERS.md) | Verified provider pricing, account conditions and request economics. |

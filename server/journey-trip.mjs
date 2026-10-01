@@ -54,9 +54,8 @@ function contextInput(input) {
   return {value,stops,schedule};
 }
 
-/** Declared joint constraints on private source roads; no booking or provider calls. */
-export function createJourneyTripService({now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null)}={}) {
-  function journeyTrip(input) {
+/** Server-only normalization shared by v1 assessment and selected itinerary comparison. */
+export function prepareSourceBoundJourney(input,{now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null)}={}) {
     const {value,stops,schedule}=contextInput(input),prepared=prepareSourceBoundEnergy(input.energy,{now,getRouteEntry});
     if(stops.length!==prepared.boundStops.length||!stops.every((stop,index)=>stop.id===prepared.boundStops[index].id&&samePoint(stop.point,prepared.boundStops[index].point)))fail('Joint context must match the source-bound energy stop IDs and addresses in order.');
     const contextIssues=[];
@@ -90,14 +89,22 @@ export function createJourneyTripService({now=()=>Date.now(),getRouteEntry=/** @
       return {stopId:stop.id,kind:stop.kind,restSeconds:value.restSeconds[index].seconds,nextDepartureInstant,arrivalWindow:resolveWindow(value.arrivalWindows?.stops[index],stop.id),checkin:stop.checkin,checkout:stop.checkout,bookingPartyMatches};
     });
     const destinationWindow=resolveWindow(value.arrivalWindows?.destination),hasArrivalWindows=timingStops.some(stop=>stop.arrivalWindow.status!=='not-required')||destinationWindow.status!=='not-required';
-    let assessment;
+    let model;
     try {
-      const model=normalizeJourneyItinerary({version:1,energy:prepared.energy,timing:{departureInstant,timeZone:schedule.timeZone,initialContinuousDrivingSeconds:value.initialContinuousDrivingSeconds,initialDailyDrivingSeconds:value.initialDailyDrivingSeconds,rules:value.rules,stops:timingStops,destinationWindow}});
-      assessment=optimizeJourneyItinerary(model,ENERGY_TRIP_SEARCH_LIMITS);
+      model=normalizeJourneyItinerary({version:1,energy:prepared.energy,timing:{departureInstant,timeZone:schedule.timeZone,initialContinuousDrivingSeconds:value.initialContinuousDrivingSeconds,initialDailyDrivingSeconds:value.initialDailyDrivingSeconds,rules:value.rules,stops:timingStops,destinationWindow}});
     }catch(error){
       if(error instanceof TypeError)fail('Check the supported joint driving, rest, date and energy assumptions.');
       throw error;
     }
+    return {...prepared,energy:model.energy,timing:model.timing,context:{value,stops,schedule},contextIssues,timingStops,destinationWindow,hasArrivalWindows};
+}
+
+/** Declared joint constraints on private source roads; no booking or provider calls. */
+export function createJourneyTripService({now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null)}={}) {
+  function journeyTrip(input) {
+    const prepared=prepareSourceBoundJourney(input,{now,getRouteEntry});
+    const {stops,schedule}=prepared.context,{contextIssues,timingStops,destinationWindow,hasArrivalWindows}=prepared;
+    const assessment=optimizeJourneyItinerary({version:1,energy:prepared.energy,timing:prepared.timing},ENERGY_TRIP_SEARCH_LIMITS);
     const assessedAt=prepared.checkFresh(),destinationLabel=prepared.metadata.roads[0].destinationLabel;
     return boundedResponse({...assessment,plans:assessment.plans.map(plan=>({...plan,
       actions:plan.actions.map(action=>({...action,stopLabel:prepared.labels.get(action.stopId)})),

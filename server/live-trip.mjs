@@ -12,6 +12,8 @@ import {createFuelDetourService} from './fuel-detours.mjs';
 import {createEnergyTripService} from './energy-trip.mjs';
 import {createJourneyTripService} from './journey-trip.mjs';
 import {createStayDetourService} from './stay-detours.mjs';
+import {createStayQuoteRegistry} from './stay-quotes.mjs';
+import {createItineraryComparisonService} from './itinerary-comparison.mjs';
 
 const error=message=>{throw new RequestError(message,[],'INVALID_PROVIDER_REQUEST');};
 function exactKeys(input,allowed) {
@@ -24,7 +26,7 @@ export function approvedHotelImageOrigins(env=process.env) {
   return [...new Set(hosts)].map(host=>`https://${host}`);
 }
 export function createLiveTripServices({env=process.env,now=()=>Date.now(),budget=createProviderBudget({env,now}),hotels=createHotelProvider({env,now,budget}),tolls=createTollProvider({env,now,budget}),evPrices=createEvPriceProvider({env,now,budget}),vehicleCatalog=createEvVehicleCatalog({env,now})}={}) {
-  const routes=new Map(),anchors=new Map(),hotelSearches=new Map(),stations=new Map();
+  const routes=new Map(),anchors=new Map(),hotelSearches=new Map(),stations=new Map(),stayQuotes=createStayQuoteRegistry({now});
   const put=(store,value,expiresAt)=>{for(const [key,row]of store)if(row.expiresAt<=now())store.delete(key);if(store.size>=200)store.delete(store.keys().next().value);const token=randomBytes(24).toString('base64url');store.set(token,{...value,expiresAt});return token;};
   const imageOrigins=approvedHotelImageOrigins(env);
   const approvePhotos=hotel=>({...hotel,photos:(hotel.photos??[]).slice(0,10).map(photo=>{let displayApproved=false;try{const url=new URL(photo.url);displayApproved=!url.username&&!url.password&&imageOrigins.includes(url.origin);}catch{}return {...photo,displayApproved};})});
@@ -49,6 +51,7 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
   const energyTripService=createEnergyTripService({now,getRouteEntry:routeEntry});
   const journeyTripService=createJourneyTripService({now,getRouteEntry:routeEntry});
   const stayDetourService=createStayDetourService({now,getRouteEntry:routeEntry});
+  const itineraryService=createItineraryComparisonService({now,getRouteEntry:routeEntry,resolveStayQuote:selection=>stayQuotes.resolve(selection),quoteTolls:input=>tolls.query(input)});
   function stops(input) {
     exactKeys(input,['quoteToken','routeId','maxDailyDrivingHours','departureDate']);
     const route=getRoutes(input).find(route=>route.id===input.routeId);
@@ -62,13 +65,14 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
     const {anchorToken,...query}=input;
     const result=await hotels.query({...query,coordinates:anchor.coordinates});
     if(result.status!=='ready')return result;
-    const detailToken=put(hotelSearches,{ids:(result.hotels??[]).map(hotel=>hotel.id)},now()+600000);
-    return {...result,hotels:result.hotels.map(approvePhotos),detailToken,detourStatus:'unverified'};
+    const quote=stayQuotes.register({result,request:{...query,coordinates:anchor.coordinates}});
+    const detailToken=put(hotelSearches,{ids:(result.hotels??[]).map(hotel=>hotel.id),quoteToken:quote?.quoteToken??null},now()+600000);
+    return {...result,...(quote??{}),hotels:result.hotels.map(approvePhotos),detailToken,detourStatus:'unverified'};
   }
   async function hotelDetail(input) {
     exactKeys(input,['detailToken','hotelId']);const search=hotelSearches.get(input.detailToken);
     if(!search||search.expiresAt<=now()||!search.ids.includes(input.hotelId))error('Choose a stay from a current search.');
-    const result=await hotels.detail({hotelId:input.hotelId});return result.hotel?{...result,hotel:approvePhotos(result.hotel)}:result;
+    const result=await hotels.detail({hotelId:input.hotelId});if(search.quoteToken)stayQuotes.registerDetails({quoteToken:search.quoteToken,hotelId:input.hotelId,result});return result.hotel?{...result,hotel:approvePhotos(result.hotel)}:result;
   }
   function registerCharging(result) {
     if(!['ready','stale-cache'].includes(result.status)||!Array.isArray(result.stations)||!result.stations.length)return result;
@@ -98,5 +102,5 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
     const comparison=rankRouteCosts(estimates,profile,{valueOfTimeCentsPerHour:input.valueOfTimeCentsPerHour,maxExtraMinutes:input.maxExtraMinutes});
     return {status:'ready',routes:estimates.map(route=>({id:route.id,distanceMeters:route.distanceMeters,durationSeconds:route.durationSeconds,tollSource:route.tollSource,cost:route.cost})),comparison,fetchedAt:new Date(now()).toISOString(),disclosure:'Road and energy estimates only. Hotels, parking, detours, meals and actual charging sessions are excluded. Unknown components prevent a cheapest-total claim.'};
   }
-  return {budget,register,energyTrip:energyTripService.energyTrip,journeyTrip:journeyTripService.journeyTrip,stayDetours:stayDetourService.stayDetours,registerFuel:fuelDetourService.registerFuel,fuelDetours:fuelDetourService.fuelDetours,registerCharging,evEstimate,estimate,stops,hotelSearch,hotelDetail,hotels,capabilities:()=>({hotels:hotels.capabilities(),tolls:tolls.capabilities(),evTariffs:evPrices.capabilities(),booking:'contact-handoff',energyPlanning:'finite-user-assumptions',journeyPlanning:'finite-declared-timing-and-driving-constraints'})};
+  return {budget,register,itineraryComparison:itineraryService.compare,energyTrip:energyTripService.energyTrip,journeyTrip:journeyTripService.journeyTrip,stayDetours:stayDetourService.stayDetours,registerFuel:fuelDetourService.registerFuel,fuelDetours:fuelDetourService.fuelDetours,registerCharging,evEstimate,estimate,stops,hotelSearch,hotelDetail,hotels,capabilities:()=>({hotels:hotels.capabilities(),tolls:tolls.capabilities(),evTariffs:evPrices.capabilities(),booking:'contact-handoff',energyPlanning:'finite-user-assumptions',journeyPlanning:'finite-declared-timing-and-driving-constraints',itineraryComparison:'selected-source-quotes-and-declared-assumptions'})};
 }

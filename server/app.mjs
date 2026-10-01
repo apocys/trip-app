@@ -25,19 +25,19 @@ function fail(res, status, code, message, fields) {
   json(res, status, { error: { code, message, ...(fields?.length ? { fields } : {}) } });
 }
 
-function body(req) {
+function body(req,limit=BODY_LIMIT) {
   return new Promise((resolve, reject) => {
-    if (Number(req.headers['content-length']) > BODY_LIMIT) {
+    if (Number(req.headers['content-length']) > limit) {
       req.resume(); reject(new RequestError('Request is too large.', [], 'BODY_TOO_LARGE')); return;
     }
     let bytes = 0; const chunks = [];
     req.on('data', chunk => {
       bytes += chunk.length;
-      if (bytes > BODY_LIMIT) { reject(new RequestError('Request is too large.', [], 'BODY_TOO_LARGE')); chunks.length = 0; }
+      if (bytes > limit) { reject(new RequestError('Request is too large.', [], 'BODY_TOO_LARGE')); chunks.length = 0; }
       else chunks.push(chunk);
     });
     req.on('end', () => {
-      if (bytes > BODY_LIMIT) return;
+      if (bytes > limit) return;
       try { resolve(JSON.parse(Buffer.concat(chunks).toString('utf8'))); }
       catch { reject(new RequestError('Send a valid JSON request.', [], 'INVALID_JSON')); }
     });
@@ -131,6 +131,15 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
           if(!controller.signal.aborted)return json(res,200,result);
           return;
         } finally {res.removeListener('close',cancelled);}
+      }
+      if(url.pathname==='/api/itinerary-comparison'){
+        if(req.method!=='POST')return fail(res,405,'METHOD_NOT_ALLOWED','Use POST for this comparison.');
+        if(url.search)return fail(res,400,'INVALID_PROVIDER_REQUEST','Comparison requests do not accept URL parameters.');
+        if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']??''))return fail(res,415,'JSON_REQUIRED','Send this request as application/json.');
+        const input=await body(req,65536),controller=new AbortController(),cancelled=()=>{if(!res.writableEnded)controller.abort();};
+        res.once('close',cancelled);
+        try{const result=await liveServices.itineraryComparison(input,{signal:controller.signal});if(!controller.signal.aborted)return json(res,200,result);return;}
+        finally{res.removeListener('close',cancelled);}
       }
       if (['/api/hotels/search','/api/hotels/detail','/api/trip-estimates','/api/trip-stops','/api/ev/session-estimates','/api/energy-trip','/api/journey-trip'].includes(url.pathname)) {
         if(req.method!=='POST')return fail(res,405,'METHOD_NOT_ALLOWED','Use POST for this provider request.');

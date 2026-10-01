@@ -1,0 +1,32 @@
+{
+  "nodeTests": 486,
+  "nodeFailures": 0,
+  "browserSuites": 16,
+  "distinctBrowserGroups": 226,
+  "cacheSensitiveReruns": 7,
+  "additionalAffectedLiveRerun": true,
+  "shellCache": "miloroute-shell-v47",
+  "typecheck": "pass",
+  "hygieneFiles": 142,
+  "build": "pass",
+  "containerSmokeChecks": 33,
+  "containerNetwork": "none",
+  "containerReadonly": true,
+  "containerUID": 1000,
+  "containerMemoryMiB": 128,
+  "externalProviderAttemptsInContainer": 0,
+  "visualScore": 92,
+  "productionDeployed": false,
+  "knownProductionGates": [
+    "provider accounts and commercial rights",
+    "complete sourced bills and later-day toll timing",
+    "vehicle and venue evidence",
+    "booking",
+    "hosting/operations",
+    "signed physical-device acceptance"
+  ],
+  "notes": [
+    "Precise road-paint test found detached SVG nodes across separate locator evaluations; one synchronous DOM paint snapshot preserves the actual selected/alternative assertions.",
+    "Successful-search quote clearing, hidden comparison panel, confirmed stop position guard and multiple-night quote collection were fixed and regressed."
+  ]
+}

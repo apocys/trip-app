@@ -43,11 +43,7 @@ function normalizeWindow(value) {
   } else if(earliestInstant!==null||latestInstant!==null||value.allowWait)throw new TypeError('Unchecked or unknown windows cannot imply waiting.');
   return {status:value.status,earliestInstant,latestInstant,allowWait:value.allowWait};
 }
-/** Strict common timing sidecar, matched to every candidate's ordered stop IDs. */
-export function normalizeJourneyItinerary(input) {
-  record(input,['version','energy','timing']);
-  if(input.version!==1)throw new TypeError('Unsupported joint journey version.');
-  const energy=normalizeEnergyItinerary(input.energy),raw=input.timing;
+function normalizeTiming(raw,candidates) {
   record(raw,['departureInstant','timeZone','initialContinuousDrivingSeconds','initialDailyDrivingSeconds','rules','stops','destinationWindow']);
   if(!ZONES.includes(raw.timeZone))throw new TypeError('Unsupported journey time zone.');
   record(raw.rules,['maxContinuousDrivingSeconds','maxDailyDrivingSeconds','minimumBreakSeconds','minimumOvernightRestSeconds']);
@@ -65,9 +61,30 @@ export function normalizeJourneyItinerary(input) {
   });
   const byId=new Map(rows.map(row=>[row.stopId,row]));
   if(byId.size!==rows.length)throw new TypeError('Timing stop IDs must be unique.');
-  const orderedIds=(energy.candidates[0]?.stops??[]).map(stop=>stop.id);
-  if(rows.length!==orderedIds.length||orderedIds.some(id=>!byId.has(id))||energy.candidates.some(candidate=>JSON.stringify(candidate.stops.map(stop=>stop.id))!==JSON.stringify(orderedIds)))throw new TypeError('Joint timing must match all candidate stop sequences.');
-  return {version:1,energy,timing:{departureInstant:instant(raw.departureInstant),timeZone:raw.timeZone,initialContinuousDrivingSeconds,initialDailyDrivingSeconds,rules,stops:orderedIds.map(id=>byId.get(id)),destinationWindow:normalizeWindow(raw.destinationWindow)}};
+  const orderedIds=(candidates[0]?.stops??[]).map(stop=>stop.id);
+  if(rows.length!==orderedIds.length||orderedIds.some(id=>!byId.has(id))||candidates.some(candidate=>JSON.stringify(candidate.stops.map(stop=>stop.id))!==JSON.stringify(orderedIds)))throw new TypeError('Joint timing must match all candidate stop sequences.');
+  return {departureInstant:instant(raw.departureInstant),timeZone:raw.timeZone,initialContinuousDrivingSeconds,initialDailyDrivingSeconds,rules,stops:orderedIds.map(id=>byId.get(id)),destinationWindow:normalizeWindow(raw.destinationWindow)};
+}
+/** Version one shares timing; version two binds each candidate's own timing. */
+export function normalizeJourneyItinerary(input) {
+  if(input?.version===1){
+    record(input,['version','energy','timing']);
+    const energy=normalizeEnergyItinerary(input.energy);
+    return {version:/** @type {1} */(1),energy,timing:normalizeTiming(input.timing,energy.candidates)};
+  }
+  if(input?.version!==2)throw new TypeError('Unsupported joint journey version.');
+  record(input,['version','energy','timings']);
+  const energy=normalizeEnergyItinerary(input.energy),rows=dense(input.timings,3),byId=new Map();
+  if(!energy.candidates.length||rows.length!==energy.candidates.length)throw new TypeError('Candidate timing must exactly match a nonempty journey set.');
+  for(const row of rows){
+    record(row,['candidateId','timing']);
+    const candidate=energy.candidates.find(candidate=>candidate.id===row.candidateId);
+    if(!candidate||byId.has(row.candidateId))throw new TypeError('Candidate timing IDs must form an exact unique bijection.');
+    byId.set(row.candidateId,normalizeTiming(row.timing,[candidate]));
+  }
+  const timings=energy.candidates.map(candidate=>({candidateId:candidate.id,timing:byId.get(candidate.id)})),first=timings[0].timing;
+  if(timings.some(row=>row.timing.departureInstant!==first.departureInstant||row.timing.timeZone!==first.timeZone))throw new TypeError('Compare journeys with the same departure instant and time zone.');
+  return {version:/** @type {2} */(2),energy,timings};
 }
 function limitsFor(options) {
   if(!options||typeof options!=='object'||Array.isArray(options)||![Object.prototype,null].includes(Object.getPrototypeOf(options))||Reflect.ownKeys(options).some(key=>typeof key!=='string'||!Object.hasOwn(JOURNEY_SEARCH_LIMITS,key)))throw new TypeError('Use supported lower-only journey search limits.');
@@ -113,7 +130,9 @@ class SearchLimit extends Error {}
  * @param {{maxLabels?:number,maxTransitions?:number,maxPlans?:number}} options
  */
 export function optimizeJourneyItinerary(input,options={}) {
-  const model=normalizeJourneyItinerary(input),limits=limitsFor(options),timing=model.timing,energy=model.energy;
+  const model=normalizeJourneyItinerary(input),limits=limitsFor(options),energy=model.energy;
+  const timing=model.version===1?model.timing:model.timings[0].timing;
+  const contexts=energy.candidates.map(candidate=>({candidate,timing:model.version===1?model.timing:model.timings.find(row=>row.candidateId===candidate.id).timing}));
   const search={labels:0,transitions:0,plans:0,exhaustive:true,limits};
   const constraintIssues=new Set(),rejections=new Map();
   const reject=(code,candidateId=null,stopId=null,legIndex=null)=>{
@@ -121,20 +140,27 @@ export function optimizeJourneyItinerary(input,options={}) {
   };
   const base={status:'no-feasible',scope:'finite-declared-journey-constraints',timeZone:timing.timeZone,departureInstant:timing.departureInstant,destinationInstant:null,plans:[],frontiers:[],recommendedPlanId:null,cheapestPlanId:null,completeComparable:false,constraintsComplete:false,unknownCandidateIds:[],recommendationBasis:'no-feasible',constraintIssues:[],constraintRejections:[],search};
   const finishEarly=(status,basis)=>({...base,status,recommendationBasis:basis,constraintIssues:merge([...constraintIssues],status==='no-feasible'?[...rejections.values()].map(value=>value.code):[]),constraintRejections:[...rejections.values()]});
-  if(timing.departureInstant===null)constraintIssues.add('departure-missing');
-  if(timing.initialContinuousDrivingSeconds===null||timing.initialDailyDrivingSeconds===null)constraintIssues.add('initial-driving-missing');
-  for(const [index,row] of timing.stops.entries()){
-    if(row.restSeconds===null)constraintIssues.add('rest-missing');
-    if(row.kind==='stay'&&row.nextDepartureInstant===null)constraintIssues.add('next-departure-missing');
-    if(row.arrivalWindow.status==='unknown'){constraintIssues.add('window-unknown');reject('window-unknown',null,row.stopId,index);}
+  const timingContexts=model.version===1?[{candidateId:null,timing}]:contexts.map(({candidate,timing})=>({candidateId:candidate.id,timing}));
+  for(const {candidateId,timing} of timingContexts){
+    if(timing.departureInstant===null)constraintIssues.add('departure-missing');
+    if(timing.initialContinuousDrivingSeconds===null||timing.initialDailyDrivingSeconds===null)constraintIssues.add('initial-driving-missing');
+    for(const [index,row] of timing.stops.entries()){
+      if(row.restSeconds===null)constraintIssues.add('rest-missing');
+      if(row.kind==='stay'&&row.nextDepartureInstant===null)constraintIssues.add('next-departure-missing');
+      if(row.arrivalWindow.status==='unknown'){constraintIssues.add('window-unknown');reject('window-unknown',candidateId,row.stopId,index);}
+    }
+    if(timing.destinationWindow.status==='unknown'){constraintIssues.add('window-unknown');reject('window-unknown',candidateId);}
   }
-  if(timing.destinationWindow.status==='unknown'){constraintIssues.add('window-unknown');reject('window-unknown');}
   // An unresolved window has no declared wait duration; zero waiting cannot
   // establish any downstream clock or a conclusive timing rejection.
   if(constraintIssues.size)return finishEarly('incomplete','essential-timing-missing');
-  if(timing.initialContinuousDrivingSeconds>timing.rules.maxContinuousDrivingSeconds)reject('continuous-driving-limit');
-  if(timing.initialDailyDrivingSeconds>timing.rules.maxDailyDrivingSeconds)reject('daily-driving-limit');
-  if(rejections.size)return finishEarly('no-feasible','initial-driving-limit');
+  const initialOverLimit=(timing,candidateId=null)=>{
+    let invalid=false;
+    if(timing.initialContinuousDrivingSeconds>timing.rules.maxContinuousDrivingSeconds){reject('continuous-driving-limit',candidateId);invalid=true;}
+    if(timing.initialDailyDrivingSeconds>timing.rules.maxDailyDrivingSeconds){reject('daily-driving-limit',candidateId);invalid=true;}
+    return invalid;
+  };
+  if(model.version===1&&initialOverLimit(timing))return finishEarly('no-feasible','initial-driving-limit');
   const start=Date.parse(timing.departureInstant),terminals=new Map();
   const count=kind=>{if(search[kind]>=limits[kind==='labels'?'maxLabels':'maxTransitions'])throw new SearchLimit();search[kind]++;};
   const generated=label=>{count('labels');return label;};
@@ -148,10 +174,11 @@ export function optimizeJourneyItinerary(input,options={}) {
     if(!withinHorizon(next,candidateId,stopId,legIndex))return null;
     return {instant:next,waitSeconds:(next-epoch)/1000,unknown:[],issues:[]};
   };
-  const prepared=timing.stops.map(row=>({...row,next:row.nextDepartureInstant===null?null:Date.parse(row.nextDepartureInstant)}));
   let exhausted=false;
   try {
-    for(const candidate of energy.candidates) {
+    for(const {candidate,timing} of contexts) {
+      if(model.version===2&&initialOverLimit(timing,candidate.id))continue;
+      const prepared=timing.stops.map(row=>({...row,next:row.nextDepartureInstant===null?null:Date.parse(row.nextDepartureInstant)}));
       const initial=componentCosts(candidate.routeCosts,`candidate:${candidate.id}`);
       let active=[generated({candidateId:candidate.id,energy:energy.vehicle.initialMilliUnits,cash:initial.cash,instant:start,continuous:timing.initialContinuousDrivingSeconds,daily:timing.initialDailyDrivingSeconds,unknown:initial.unknown,unknownConstraints:[],issues:[],actions:[],legs:[],rows:[]})];
       for(let index=0;index<candidate.legs.length;index++) {
