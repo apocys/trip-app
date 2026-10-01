@@ -1,5 +1,8 @@
 # Miloroute
 
+Energy & range now assesses explicit finite purchase options on fresh provider roads, with capacity/reserve checks and scoped cost/time comparison. Prices remain user assumptions; the whole-trip total stays unknown. See [delivery evidence](docs/DELIVERY.md#energy--range--1-october-2026) and [the strict API contract](shared/README.md#post-apienergy-trip).
+
+
 **A good journey, at your pace.**
 
 A road-trip companion built around better driving days, worthwhile breaks and a clear view of the whole trip cost. Overnight stays and motorway service areas are central to the experience. Travellers get several options, a recommendation, and a sourced phone number when online availability cannot be confirmed.

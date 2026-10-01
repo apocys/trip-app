@@ -1,0 +1,138 @@
+import {RequestError} from '../shared/planner.mjs';
+import {normalizeEnergyItinerary,optimizeEnergyItinerary} from '../shared/energy-itinerary.mjs';
+import {validateRouteRequest,validCoordinates,ROUTE_SOURCE,TOMTOM_ROUTE_SOURCE} from './geography.mjs';
+
+const ROAD_TTL=900000,INPUT_LIMIT=16384,UNKNOWN_LIMIT=64,OUTPUT_LIMIT=256*1024;
+const SEARCH_LIMITS=Object.freeze({maxLabels:10000,maxTransitions:100000,maxPlans:128});
+const INPUT_KEYS=['quoteToken','routeIds','vehicle','stops','terminal','ranking'];
+const STOP_KEYS=['id','point','elapsedSeconds','costs','energyRequired','energyOffers'];
+/** @type {Map<string,{name:string,url:string,attribution:string,termsUrl?:string,fixMapUrl?:string}>} */
+const SOURCES=new Map();
+SOURCES.set(ROUTE_SOURCE.url,ROUTE_SOURCE);
+SOURCES.set(TOMTOM_ROUTE_SOURCE.url,TOMTOM_ROUTE_SOURCE);
+SOURCES.set('https://project-osrm.org/',{name:'OSRM · configured road service',url:'https://project-osrm.org/',attribution:'© OpenStreetMap contributors · OSRM'});
+const fail=message=>{throw new RequestError(message,[],'INVALID_PROVIDER_REQUEST');};
+const record=value=>value!==null&&typeof value==='object'&&!Array.isArray(value)&&[Object.prototype,null].includes(Object.getPrototypeOf(value));
+const exact=(value,keys)=>record(value)&&Reflect.ownKeys(value).length===keys.length&&Reflect.ownKeys(value).every(key=>typeof key==='string'&&keys.includes(key));
+const dense=(value,min,max)=>Array.isArray(value)&&value.length>=min&&value.length<=max&&Reflect.ownKeys(value).length===value.length+1&&Array.from({length:value.length},(_,index)=>index).every(index=>Object.hasOwn(value,index));
+const safeId=value=>typeof value==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$/.test(value);
+const integer=(value,min,max)=>Number.isSafeInteger(value)&&value>=min&&value<=max;
+const humanLabel=value=>typeof value==='string'&&value===value.trim()&&value.length>0&&value.length<=240&&!/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/.test(value)&&!/^[-+\d.,()\s]+$/.test(value);
+const coordinates=value=>dense(value,2,2)&&validCoordinates(value);
+const point=value=>exact(value,['label','coordinates'])&&humanLabel(value.label)&&coordinates(value.coordinates);
+const samePoint=(a,b)=>point(a)&&point(b)&&a.label===b.label&&a.coordinates.every((value,index)=>value===b.coordinates[index]);
+const points=request=>[request.origin,...(request.waypoints??[]),request.destination];
+const fresh=(timestamp,clock)=>typeof timestamp==='string'&&timestamp.length<=40&&Number.isFinite(Date.parse(timestamp))&&clock-Date.parse(timestamp)>=0&&clock-Date.parse(timestamp)<=ROAD_TTL;
+
+// The provider may snap a point to a road. Require all requested points in order
+// within the same 1 km vicinity allowance used for source-bound fuel detours.
+function orderedGeometry(coordinates,request) {
+  const requested=points(request);
+  const distance=(target,a,b=a)=>{
+    const scale=111195,cos=Math.cos(target[1]*Math.PI/180);
+    const x1=(a[0]-target[0])*cos*scale,y1=(a[1]-target[1])*scale,x2=(b[0]-target[0])*cos*scale,y2=(b[1]-target[1])*scale;
+    const dx=x2-x1,dy=y2-y1,denominator=dx*dx+dy*dy;
+    const fraction=denominator?Math.max(0,Math.min(1,-(x1*dx+y1*dy)/denominator)):0;
+    return {metres:Math.hypot(x1+fraction*dx,y1+fraction*dy),fraction};
+  };
+  if(distance(requested[0].coordinates,coordinates[0]).metres>1001||distance(requested.at(-1).coordinates,coordinates.at(-1)).metres>1001)return false;
+  let progress=0;
+  for(const target of requested.slice(1,-1)){
+    let best=null;
+    for(let index=Math.floor(progress);index<coordinates.length-1;index++){
+      const match=distance(target.coordinates,coordinates[index],coordinates[index+1]),position=index+match.fraction;
+      if(position+1e-9>=progress&&(!best||match.metres<best.metres))best={metres:match.metres,position};
+    }
+    if(!best||best.metres>1001)return false;
+    progress=best.position;
+  }
+  return true;
+}
+
+function validatedLegs(route,request) {
+  if(!record(route)||!safeId(route.id)||!integer(route.distanceMeters,1,50000000)||!integer(route.durationSeconds,1,10000000)||route.geometry?.type!=='LineString'||!dense(route.geometry.coordinates,2,20000)||!route.geometry.coordinates.every(coordinates)||!orderedGeometry(route.geometry.coordinates,request))fail('Choose a complete road from the current precise preview.');
+  const count=(request.waypoints??[]).length+1;
+  if(!dense(route.legs,0,9))fail('The road must contain ordered leg metrics.');
+  // A direct route has one leg, so validated whole-route totals are sufficient
+  // when its provider omitted that sole leg. Multi-stop roads never infer legs.
+  if(count===1&&route.legs.length===0)return [{distanceMeters:route.distanceMeters,durationSeconds:route.durationSeconds}];
+  if(route.legs.length!==count||!route.legs.every(leg=>record(leg)&&integer(leg.distanceMeters,0,50000000)&&integer(leg.durationSeconds,0,10000000)))fail('Recheck the ordered road legs before estimating energy.');
+  const distance=route.legs.reduce((sum,leg)=>sum+leg.distanceMeters,0),duration=route.legs.reduce((sum,leg)=>sum+leg.durationSeconds,0);
+  if(Math.abs(distance-route.distanceMeters)>count+1||Math.abs(duration-route.durationSeconds)>count+1)fail('The road totals and ordered legs must agree.');
+  return route.legs.map(leg=>({distanceMeters:leg.distanceMeters,durationSeconds:leg.durationSeconds}));
+}
+
+function validateInput(input) {
+  if(!exact(input,INPUT_KEYS))fail('Send only the supported energy itinerary fields.');
+  let size;
+  try {size=Buffer.byteLength(JSON.stringify(input));}catch {fail('Send a bounded JSON energy itinerary.');}
+  if(size>INPUT_LIMIT)fail('The energy itinerary exceeds the request size limit.');
+  if(typeof input.quoteToken!=='string'||!/^[A-Za-z0-9_-]{32}$/.test(input.quoteToken)||!dense(input.routeIds,1,3)||!input.routeIds.every(safeId)||new Set(input.routeIds).size!==input.routeIds.length)fail('Choose up to three distinct roads from a current precise preview.');
+  if(!dense(input.stops,0,8)||!input.stops.every(stop=>exact(stop,STOP_KEYS)&&safeId(stop.id)&&point(stop.point))||new Set(input.stops.map(stop=>stop.id)).size!==input.stops.length)fail('Use up to eight distinct energy stops with precise human addresses.');
+  return input;
+}
+
+function boundedResponse(response) {
+  const size=value=>Buffer.byteLength(JSON.stringify(value));
+  if(size(response)<=OUTPUT_LIMIT)return response;
+  const truncate=count=>{
+    const plans=response.plans.slice(0,count),ids=new Set(plans.map(plan=>plan.planId));
+    return {...response,status:'search-limit',plans,
+      frontiers:response.frontiers.map(group=>({...group,planIds:group.planIds.filter(id=>ids.has(id))})).filter(group=>group.planIds.length),
+      unknownCandidateIds:[...new Set(plans.filter(plan=>plan.unknownComponents.length).map(plan=>plan.candidateId))].sort(),
+      completeComparable:false,recommendedPlanId:null,cheapestPlanId:null,recommendationBasis:'search-limit',
+      search:{...response.search,plans:plans.length,exhaustive:false,truncationReason:'output-byte-limit'}};
+  };
+  // Measure actual UTF-8 metadata before admitting witnesses. Never count only
+  // plan characters or omit the addresses, provenance and frontier overhead.
+  let result=truncate(0);
+  if(size(result)>OUTPUT_LIMIT)fail('The energy assessment metadata exceeds the response size limit.');
+  let low=0,high=response.plans.length-1;
+  while(low<=high){
+    const middle=Math.floor((low+high)/2),candidate=truncate(middle);
+    if(size(candidate)<=OUTPUT_LIMIT){result=candidate;low=middle+1;}else high=middle-1;
+  }
+  return result;
+}
+
+/** Uses private route tickets and declared finite assumptions; never calls providers. */
+export function createEnergyTripService({now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null)}={}) {
+  function energyTrip(raw) {
+    const input=validateInput(raw),clock=now();
+    if(!Number.isFinite(clock)||typeof getRouteEntry!=='function')fail('Recheck a precise road before estimating energy.');
+    const entry=getRouteEntry(input),result=entry?.result;
+    if(!entry?.request||!Number.isFinite(entry.expiresAt)||entry.expiresAt<=clock||entry.expiresAt>clock+ROAD_TTL||result?.status!=='ready'||result.dataMode!=='provider-reference'||!['reference','configured'].includes(result.providerMode)||!SOURCES.has(result.source?.url)||!fresh(result.fetchedAt,clock))fail('Recheck a current provider road before estimating energy.');
+    let request;
+    try {request=validateRouteRequest(entry.request);}catch {fail('The road must have its original precise request.');}
+    if(!points(request).every(point)||!samePoint(result.origin,request.origin)||!samePoint(result.destination,request.destination)||!dense(result.waypoints,0,8)||result.waypoints.length!==(request.waypoints??[]).length||!result.waypoints.every((value,index)=>samePoint(value,request.waypoints[index]))||input.stops.length!==(request.waypoints??[]).length||!input.stops.every((stop,index)=>samePoint(stop.point,request.waypoints[index])))fail('Energy stops must exactly match the road addresses in their original order.');
+    if(!dense(entry.routes,1,3)||!entry.routes.every(route=>record(route)&&safeId(route.id))||new Set(entry.routes.map(route=>route.id)).size!==entry.routes.length||!dense(result.routes,1,3)||!result.routes.every(route=>record(route)&&safeId(route.id))||result.routes.length!==entry.routes.length)fail('The road preview contains inconsistent route identities.');
+    const selected=input.routeIds.map(id=>entry.routes.find(route=>route.id===id));
+    const candidates=selected.map(route=>{
+      const legs=validatedLegs(route,request),sourceRoute=result.routes.find(value=>value?.id===route.id);
+      // Both fields are private stored source data. Refuse inconsistent snapshots.
+      if(!sourceRoute||result.routes.filter(value=>value?.id===route.id).length!==1||JSON.stringify(sourceRoute)!==JSON.stringify(route))fail('The stored road evidence must match the selected route.');
+      // This comparison deliberately covers energy and the entered stop costs
+      // only. Unentered road charges stay outside its scope, not priced at zero.
+      return {id:route.id,legs,stops:input.stops.map(({point:unused,...stop})=>stop),routeCosts:[]};
+    });
+    let assessment;
+    try {
+      const normalized=normalizeEnergyItinerary({version:1,vehicle:input.vehicle,candidates,terminal:input.terminal,ranking:input.ranking});
+      const unknownSlots=normalized.candidates[0].stops.reduce((sum,stop)=>sum+stop.costs.filter(cost=>cost.cents===null).length+stop.energyOffers.reduce((count,offer)=>count+(offer.costCents===null?1:0)+offer.unknownComponents.length,0),0);
+      if(unknownSlots>UNKNOWN_LIMIT)fail('Use at most 64 unknown cost and energy obligation slots across the declared stops and offers.');
+      assessment=optimizeEnergyItinerary(normalized,SEARCH_LIMITS);
+    } catch(error) {
+      if(error instanceof TypeError)fail('Check the supported vehicle, finite energy offers and cost assumptions.');
+      throw error;
+    }
+    const responseTime=now();
+    if(!Number.isFinite(responseTime)||entry.expiresAt<=responseTime||!fresh(result.fetchedAt,responseTime))fail('The road expired while estimating energy; recheck the preview.');
+    const labels=new Map(input.stops.map(stop=>[stop.id,stop.point.label]));
+    return boundedResponse({...assessment,plans:assessment.plans.map(plan=>({...plan,actions:plan.actions.map(action=>({...action,stopLabel:labels.get(action.stopId)})),energyAndDeclaredStopCostCents:plan.cashCostCents,totalTripCostCents:null})),
+      roads:selected.map(route=>({id:route.id,originLabel:request.origin.label,destinationLabel:request.destination.label,stopLabels:input.stops.map(stop=>stop.point.label),distanceMeters:route.distanceMeters,durationSeconds:route.durationSeconds})),
+      routeSource:{...SOURCES.get(result.source.url)},roadFetchedAt:result.fetchedAt,assessedAt:new Date(responseTime).toISOString(),roadDataMode:'provider-reference',energyDataMode:'user-assumptions',
+      pricingScope:'energy-and-declared-stop-assumptions',excludedCostComponents:['tolls','parking','meals'],recommendationScope:'energy-and-declared-stop-assumptions-only',totalTripCostCents:null,fullProductReady:false,
+      disclosure:'Any recommendation compares only finite user-declared energy and stop assumptions on the selected provider roads. Energy use, access, opening, availability and purchase prices are unverified. Tolls, parking and meals are excluded and remain unknown; this is not a whole-trip cheapest recommendation, whole-trip price or payable quote.'});
+  }
+  return {energyTrip};
+}

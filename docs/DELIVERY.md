@@ -1,5 +1,20 @@
 # Delivery and verification
 
+## Energy & range — 1 October 2026
+
+The precise-road planner now exposes a compact Energy & range panel. Explicit capacity, starting inventory, reserve, consumption, finite purchase quantities/full prices/time and destination inventory determine which entered choices can reach the stops. Initial fuel is not charged again; missing fees stay unknown. Fair comparison keeps different final inventories separate unless the user supplies an explicit remaining-energy value. Recommendations cover energy and declared stop costs only; whole-trip totals remain unknown.
+
+The server binds `/api/energy-trip` to fresh stored provider roads and exactly ordered human waypoint identities. No paid provider is called, and no profile, offer or result is stored. Limits cap the finite search, aggregate unknown obligations and complete UTF-8 response. Truncated searches have no winner. Allocation fixes reuse per-offer obligations and avoid serializing unknown-price plans for impossible dominance tests. No dependencies were added.
+
+Verification: **353 Node tests** passed, including an independent exhaustive small-grid oracle and source/HTTP/cancellation/unit/unknown-price regressions; typecheck, syntax/JSON/source hygiene (121 files), build and diff checks passed. All 13 retained browser suites passed their **168 distinct groups**; the new energy suite passed **14 groups**, with final v35 cache assertions rechecked. The readonly, unprivileged, 128 MiB container passed **9 smoke checks** with networking disabled. These smoke checks establish packaging and closed configuration gates, not upstream or physical-device acceptance.
+
+A real public OSRM road, Tour Eiffel → Fontainebleau → Beaune → Lyon, was rechecked through the running interface. With **hypothetical purchases at unverified landmark stops**, the declared 20 L starting tank failed reserve without a purchase. Equal-inventory mode withheld a cross-inventory winner; an explicit €1.90/L final-inventory value selected the €38 purchase with 6h47 rounded road/stop time and 9.313 L remaining. Clearing its price removed the recommendation, while retaining known and uncertain alternatives. These are test assumptions, not fuel prices, verified station facilities or a bookable trip.
+
+Actual 535×730 visual review passed at **93/100** after expanding the focused energy sheet from 170 to 524 px. Both cards and the unknown-total scope are readable; collapsing restores the 55 px map sheet and all named waypoints. [Public screenshot](assets/energy-public.png), [public observations](assets/energy-public-verification.json), [fixture browser evidence](assets/energy-browser-verification.json) and [visual verdict](assets/energy-visual-verdict.json) preserve the boundaries.
+
+Changed areas: `shared/energy-itinerary.mjs`, `server/energy-trip.mjs`, existing API/service wiring, the three energy UI assets and app shell integration, four energy test files and the browser harness, shell cache/assertions, and API/production/Hermes documentation. Reusing the current icons, route tickets, native WebView UI and platform test tools avoided a separate mobile implementation. Live vehicle/session evidence, venue access/windows, backup stops, full sourced trip bills, booking, hosting/rights/credentials and signed physical-device release remain open. The full production goal stays active.
+
+
 ## Android companion and external navigation — 1 October 2026
 
 The Android container now matches the chosen navigation scope: Miloroute plans stops/costs; Google Maps/Waze handle driving, with basic installed Organic Maps links for each ordered leg. It adds the supplied Milo loading/connection artwork, English/French native consent, one-shot foreground location, a sharing chooser, inexact local reminders and optional haptics. There is no embedded traffic/navigation engine, Organic Maps SDK, background GPS or native watch capability.

@@ -1,0 +1,77 @@
+{
+  "fixtureOnly": true,
+  "checks": [
+    {
+      "name": "Collapsed panel has no inferred vehicle assumptions",
+      "result": "pass",
+      "evidence": "All mandatory energy/time inputs are blank and opening the panel starts no API calls or device actions."
+    },
+    {
+      "name": "Explicit finite road assessment uses exact units",
+      "result": "pass",
+      "evidence": "Zero pause/cost/time and exact capacity, starting energy, reserve and consumption produce the source-bound POST and a 7L destination reserve without a purchase."
+    },
+    {
+      "name": "Editing preserves focus and unknown prices never win",
+      "result": "pass",
+      "evidence": "Typing invalidates cards without requests. Blank other-stop fees remain unknown, with subtotal cards and no recommendation."
+    },
+    {
+      "name": "Surplus inventory is retained and valued separately",
+      "result": "pass",
+      "evidence": "Different ending reserves suppress a winner; explicit valuation requires a price and renders remaining-energy credit separately from cash paid."
+    },
+    {
+      "name": "Finite options stay editable and results are initially bounded",
+      "result": "pass",
+      "evidence": "Adding/removing options preserves remaining typed quantities; at most three cards appear first, with an explicit remaining count and Show more."
+    },
+    {
+      "name": "Edits abort assessment and discard stale results",
+      "result": "pass",
+      "evidence": "A delayed synthetic response cannot restore cards after reserve changes cancel the request."
+    },
+    {
+      "name": "Road and unit changes invalidate old evidence; EV start is exact",
+      "result": "pass",
+      "evidence": "A new token clears results, replacement stop IDs start blank, unit changes clear all energy assumptions, and EV purchases require the exact 13.5kWh arrival."
+    },
+    {
+      "name": "Search exhaustion has no winner",
+      "result": "pass",
+      "evidence": "A bounded incomplete search retains witnesses with an actionable limit warning and no cheapest/recommended badge."
+    },
+    {
+      "name": "Service failures have actionable safe messages",
+      "result": "pass",
+      "evidence": "400 combines assumption/recheck advice,413 reduces options and429 asks for a short wait; raw fixture provider text never appears."
+    },
+    {
+      "name": "No feasible reserve and unknown transaction price remain explicit",
+      "result": "pass",
+      "evidence": "Insufficient initial energy cannot reach the first purchase; blank EV transaction cost remains unknown despite a valid exact-start choice."
+    },
+    {
+      "name": "EN/FR touch targets and narrow layouts",
+      "result": "pass",
+      "evidence": "320/390/530/1440px views remain within the viewport with 44px controls, translated labels and human addresses only; fixture requests are explicit assessments."
+    },
+    {
+      "name": "Source ticket expiry is local and invalidates output",
+      "result": "pass",
+      "evidence": "An expired road disables assessment and clears cards with no automatic road/provider request."
+    },
+    {
+      "name": "Controller cleanup",
+      "result": "pass",
+      "evidence": "Destroy removes the panel and listener-owned interface."
+    },
+    {
+      "name": "Focused mobile energy sheet restores ordinary map geometry",
+      "result": "pass",
+      "evidence": "Against the actual app-shell stylesheet,320/535/730px ready planner sheets expand above the address panel only while Energy is open; the44px sticky collapse handle restores a small sheet, and closing Energy restores the original max-height/z-index. This is a CSS geometry fixture, not a provider map test."
+    }
+  ],
+  "requestCount": 13,
+  "errors": []
+}

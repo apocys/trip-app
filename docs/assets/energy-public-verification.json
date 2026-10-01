@@ -1,0 +1,66 @@
+{
+  "roadEvidence": "Public OSRM reference road rechecked1October2026, TourEiffel\u2013Chateau de Fontainebleau\u2013PlaceCarnot Beaune\u2013PlaceBellecour Lyon,472.1km and5h25 reported driving.",
+  "energyEvidence": "Hypothetical manually entered transactions at unverified landmark stops, not provider pump offers or facilities.",
+  "profile": {
+    "kind": "petrol",
+    "capacityLitres": 55,
+    "initialLitres": 20,
+    "reserveLitres": 5,
+    "consumptionLitresPer100Km": 6.5,
+    "minimumAtDestinationLitres": 5,
+    "valueOfTimeEurosPerHour": 20,
+    "inventoryValueEurosPerLitre": 1.9
+  },
+  "basePausesMinutes": [
+    30,
+    45
+  ],
+  "purchaseAlternatives": [
+    {
+      "stop": "Fontainebleau",
+      "quantityLitres": 10,
+      "fullPriceEuros": 20,
+      "additionalMinutes": 6
+    },
+    {
+      "stop": "Fontainebleau",
+      "quantityLitres": 20,
+      "fullPriceEuros": 38,
+      "additionalMinutes": 6
+    },
+    {
+      "stop": "Beaune",
+      "quantityLitres": 10,
+      "fullPriceEuros": 19,
+      "additionalMinutes": 5
+    }
+  ],
+  "checks": [
+    {
+      "name": "No purchases",
+      "observed": "No feasible supplied plan maintains reserve."
+    },
+    {
+      "name": "Equal final inventory",
+      "observed": "Different final inventories remain separate; no cross-inventory winner."
+    },
+    {
+      "name": "Explicit inventory value",
+      "observed": "38EUR scoped purchase,6h47 rounded elapsed,9.313L final energy recommended against57EUR/6h52/19.313L; both inventory-adjusted costs20.31EUR."
+    },
+    {
+      "name": "Unknown purchase price",
+      "observed": "Known39EUR plan retained alongside uncertain offers; no price recommendation or badge."
+    },
+    {
+      "name": "Mobile focus and return",
+      "observed": "Expanded sheet524px, collapsed55px; all named map waypoints retained and no horizontal overflow."
+    }
+  ],
+  "limits": [
+    "No live fuel facility/price/access/stock validation",
+    "Tolls parking meals excluded; whole trip total unknown",
+    "No paid provider or private GPS used",
+    "No physical driving or production deployment proven"
+  ]
+}

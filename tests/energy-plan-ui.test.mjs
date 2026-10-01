@@ -1,0 +1,39 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {parseEnergyDecimal,energyRequestFromDraft} from '../public/energy-plan-ui.mjs';
+import {normalizeEnergyItinerary} from '../shared/energy-itinerary.mjs';
+
+const stop=()=>({id:'stop-1',point:{label:'A real-looking TEST ONLY street',coordinates:[2.3,48.8]},kind:'break',reservation:'planned',checkin:null,checkout:null,phone:null,sourceUrl:null,party:null});
+const snapshot=()=>({selectedRouteId:'road-1',result:{dataMode:'provider-reference',quoteToken:'test-ticket',quoteExpiresAt:new Date(Date.now()+60000).toISOString(),waypoints:[stop().point],routes:[{id:'road-1'},{id:'road-2'}]}});
+const draft=()=>({capacity:'55',initial:'20.125',reserve:'5',consumption:'6,5',minimum:'5',timeValue:'20.25',maxExtra:'',inventoryPrice:'',mode:'equal-inventory',stops:[{id:'stop-1',pause:'0',cost:'',required:false,offers:[{id:'manual-1',quantity:'10.125',from:'',price:'20.35',duration:'5'}]}]});
+test('decimal inputs project exact milliunits and cents without exponent, rounding or silent zero',()=>{
+ assert.equal(parseEnergyDecimal('20.125'),20125);assert.equal(parseEnergyDecimal('6,5'),6500);assert.equal(parseEnergyDecimal('0'),0);assert.equal(parseEnergyDecimal(' 1.23 ',2),123);
+ for(const value of ['',' ','1e2','+1','-1','1.0001','1,2.3','.2','NaN','Infinity'])assert.equal(parseEnergyDecimal(value),null,value);
+ assert.equal(parseEnergyDecimal('1.001',2),null);assert.equal(parseEnergyDecimal('10',0,9),null);
+});
+test('manual transaction request preserves every source route and exact ordered human point',()=>{
+ const input=draft(),copy=structuredClone(input),body=energyRequestFromDraft(snapshot(),'petrol',[stop()],input);
+ assert.deepEqual(body.routeIds,['road-1','road-2']);assert.equal(body.vehicle.initialMilliUnits,20125);assert.equal(body.vehicle.consumptionMilliUnitsPer100Km,6500);assert.equal(body.ranking.valueOfTimeCentsPerHour,2025);assert.equal(body.ranking.maxExtraSeconds,null);
+ assert.equal(body.stops[0].elapsedSeconds,0);assert.equal(body.stops[0].costs[0].cents,null);assert.deepEqual(body.stops[0].point,stop().point);
+ assert.deepEqual(body.stops[0].energyOffers[0],{id:'manual-1',purchaseMilliUnits:10125,fromMilliUnits:null,durationSeconds:300,costCents:2035,unknownComponents:[]});assert.deepEqual(input,copy);
+ const kernel={version:1,vehicle:body.vehicle,terminal:body.terminal,ranking:body.ranking,candidates:[{id:'road-1',legs:[{distanceMeters:1000,durationSeconds:100},{distanceMeters:1000,durationSeconds:100}],routeCosts:[],stops:body.stops.map(({point,...value})=>value)}]};
+ assert.deepEqual(normalizeEnergyItinerary(kernel).vehicle,body.vehicle);
+});
+test('blank required assumptions and fractional minutes remain missing rather than defaults',()=>{
+ for(const field of ['capacity','initial','reserve','consumption','minimum','timeValue']){const value=draft();value[field]='';assert.throws(()=>energyRequestFromDraft(snapshot(),'diesel',[stop()],value),error=>error.fields.includes(field));}
+ for(const [path,value]of [['pause','0.5'],['pause',''],['cost','1.001']]){const input=draft();input.stops[0][path]=value;assert.throws(()=>energyRequestFromDraft(snapshot(),'petrol',[stop()],input));}
+ const input=draft();input.stops[0].offers[0].price='';assert.equal(energyRequestFromDraft(snapshot(),'petrol',[stop()],input).stops[0].energyOffers[0].costCents,null);
+});
+test('EV options require exact starting kWh and never reinterpret fuel transactions',()=>{
+ const input=draft();assert.throws(()=>energyRequestFromDraft(snapshot(),'ev',[stop()],input),error=>error.fields.includes('stop.0.offer.0.from'));
+ input.stops[0].offers[0].from='8.123';const body=energyRequestFromDraft(snapshot(),'ev',[stop()],input);assert.equal(body.stops[0].energyOffers[0].fromMilliUnits,8123);
+ input.stops[0].offers[0].from='50';assert.throws(()=>energyRequestFromDraft(snapshot(),'ev',[stop()],input),error=>error.fields.includes('stop.0.offer.0.quantity'));
+});
+test('inventory valuation is explicit and distinct from reserve and purchase amounts',()=>{
+ const input=draft();input.mode='explicit-inventory-value';assert.throws(()=>energyRequestFromDraft(snapshot(),'petrol',[stop()],input),error=>error.fields.includes('inventoryPrice'));
+ input.inventoryPrice='1.999';input.maxExtra='30';const body=energyRequestFromDraft(snapshot(),'petrol',[stop()],input);assert.equal(body.terminal.inventoryPriceMilliEurosPerUnit,1999);assert.equal(body.ranking.maxExtraSeconds,1800);
+ input.initial='56';assert.throws(()=>energyRequestFromDraft(snapshot(),'petrol',[stop()],input),error=>error.fields.includes('initial'));
+});
+test('missing, historical, expired or mismatched source routes cannot be assessed',()=>{
+ for(const change of [value=>value.historical=true,value=>value.result.quoteToken='',value=>value.result.quoteExpiresAt='2020-01-01T00:00:00Z',value=>value.result.dataMode='demo',value=>value.result.waypoints=[],value=>value.result.routes.push({id:'road-1'})]){const value=snapshot();change(value);assert.throws(()=>energyRequestFromDraft(value,'petrol',[stop()],draft()),/source/);}
+});
