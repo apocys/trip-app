@@ -1,0 +1,125 @@
+{
+  "scope": "Actual running public UI with explicit hypothetical vehicle and timing assumptions; no physical navigation or production acceptance",
+  "publicSource": {
+    "provider": "OSRM / FOSSGIS reference server",
+    "respondedAt": "2026-10-01T20:25:22.329Z",
+    "roadDistanceKm": 476.8,
+    "estimatedDriving": "5h42",
+    "places": [
+      "Tour Eiffel",
+      "Château de Fontainebleau",
+      "Place Charles Surugue 89000 Auxerre",
+      "Place Carnot 21200 Beaune",
+      "Place Bellecour 69002 Lyon"
+    ]
+  },
+  "assumptions": {
+    "departureLocal": "2026-10-08T08:00",
+    "timeZone": "Europe/Paris",
+    "breakMinutes": [
+      30,
+      15,
+      45
+    ],
+    "priorContinuousMinutes": 0,
+    "priorDailyMinutes": 0,
+    "capacityLitres": 55,
+    "initialLitres": 55,
+    "reserveLitres": 5,
+    "consumptionLitresPer100Km": 6.5,
+    "minimumDestinationLitres": 5,
+    "timeValueEurosPerHour": 20,
+    "declaredStopCostsEuros": [
+      0,
+      0,
+      0
+    ],
+    "purchaseOptions": [],
+    "destinationWindowLocal": [
+      "2026-10-08T16:00",
+      "2026-10-08T16:15"
+    ]
+  },
+  "checks": [
+    {
+      "case": "Required destination latest time missing",
+      "result": "incomplete; zero plans and arrival clocks",
+      "specificMissingMessages": 1,
+      "duplicateUnknownRejections": 0
+    },
+    {
+      "case": "Known 16:00–16:15 window without waiting",
+      "result": "no feasible option; place-labelled too-early explanation"
+    },
+    {
+      "case": "Same window with explicit waiting",
+      "result": "one scoped recommendation",
+      "arrivalLocal": "2026-10-08T16:00",
+      "elapsed": "8h00",
+      "waitingDisplayedMinutes": 49,
+      "remainingLitres": 24.007,
+      "cashPaidEuros": 0,
+      "totalTripCost": null
+    },
+    {
+      "case": "Navigation chooser",
+      "result": "Google Maps retains all five points; Waze and Organic Maps expose four ordered legs",
+      "physicalAppLaunched": false
+    }
+  ],
+  "layout": {
+    "width": 535,
+    "height": 730,
+    "horizontalOverflow": false,
+    "visualVerdict": {
+      "score": 94,
+      "verdict": "pass",
+      "category_match": true,
+      "differences": [
+        "The optional arrival-window form and waiting result extend the existing compact trip sheet with the same colours, typography and icons."
+      ],
+      "suggestions": [],
+      "reasoning": "Single-column local date fields remain fully visible on the mobile viewport. Required missing hours show one place-labelled explanation, and the result separates waiting from rest without overflow."
+    }
+  },
+  "verification": {
+    "nodeTests": 399,
+    "distinctChromiumGroups": 191,
+    "retainedGroups": 168,
+    "energyJointGroups": 23,
+    "cacheSensitiveSuitesRerunOnFinalShell": 7,
+    "shellVersion": 40,
+    "hygieneFiles": 126,
+    "typecheck": "pass",
+    "build": "pass",
+    "containerSmoke": {
+      "status": "pass",
+      "checks": 13,
+      "names": [
+        "production closed",
+        "energy-plan-ui.mjs",
+        "energy-plan-i18n.mjs",
+        "energy-plan.css",
+        "energy panel shell",
+        "energy is available without accounts",
+        "invalid ticket no paid request",
+        "joint endpoint packaged and source-bound",
+        "joint unsupported method",
+        "unsupported method",
+        "energy shell cache excludes API",
+        "arrival windows UI packaged",
+        "bilingual arrival windows packaged"
+      ],
+      "uid": 1000,
+      "network": "none",
+      "readOnly": true
+    }
+  },
+  "limitations": [
+    "All entered arrival windows, vehicle quantities and stop costs are assumptions, not provider-verified evidence.",
+    "Zero cash means no energy purchase under the entered starting inventory; it is not a free trip or full-trip bill.",
+    "Waiting is rounded up for display and never counted as qualifying rest.",
+    "The simpler timetable omits energy-purchase and window-waiting time; the joint result includes them.",
+    "Provider credentials, hosting, booking, signed stores and physical-device acceptance remain open."
+  ]
+}

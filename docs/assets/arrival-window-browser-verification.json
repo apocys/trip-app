@@ -1,0 +1,123 @@
+{
+  "fixtureOnly": true,
+  "fixtureGroups": 23,
+  "checks": [
+    {
+      "name": "Collapsed panel has no inferred vehicle assumptions",
+      "result": "pass",
+      "evidence": "All mandatory energy/time inputs are blank and opening the panel starts no API calls or device actions."
+    },
+    {
+      "name": "Explicit finite road assessment uses exact units",
+      "result": "pass",
+      "evidence": "Zero pause/cost/time and exact capacity, starting energy, reserve and consumption produce the source-bound POST and a 7L destination reserve without a purchase."
+    },
+    {
+      "name": "Editing preserves focus and unknown prices never win",
+      "result": "pass",
+      "evidence": "Typing invalidates cards without requests. Blank other-stop fees remain unknown, with subtotal cards and no recommendation."
+    },
+    {
+      "name": "Surplus inventory is retained and valued separately",
+      "result": "pass",
+      "evidence": "Different ending reserves suppress a winner; explicit valuation requires a price and renders remaining-energy credit separately from cash paid."
+    },
+    {
+      "name": "Excluded slow cards explain the extra-time limit",
+      "result": "pass",
+      "evidence": "A finite five-minute purchase remains visible as a witness but explicitly states it is outside the entered zero-extra-minute limit."
+    },
+    {
+      "name": "Finite options stay editable and results are initially bounded",
+      "result": "pass",
+      "evidence": "Adding/removing options preserves remaining typed quantities; at most three cards appear first, with an explicit remaining count and Show more."
+    },
+    {
+      "name": "Edits abort assessment and discard stale results",
+      "result": "pass",
+      "evidence": "A delayed synthetic response cannot restore cards after reserve changes cancel the request."
+    },
+    {
+      "name": "Road and unit changes invalidate old evidence; EV start is exact",
+      "result": "pass",
+      "evidence": "A new token clears results, replacement stop IDs start blank, unit changes clear all energy assumptions, and EV purchases require the exact 13.5kWh arrival."
+    },
+    {
+      "name": "Search exhaustion has no winner",
+      "result": "pass",
+      "evidence": "A bounded incomplete search retains witnesses with an actionable limit warning and no cheapest/recommended badge."
+    },
+    {
+      "name": "Service failures have actionable safe messages",
+      "result": "pass",
+      "evidence": "400 combines assumption/recheck advice,413 reduces options and429 asks for a short wait; raw fixture provider text never appears."
+    },
+    {
+      "name": "No feasible reserve and unknown transaction price remain explicit",
+      "result": "pass",
+      "evidence": "Insufficient initial energy cannot reach the first purchase; blank EV transaction cost remains unknown despite a valid exact-start choice."
+    },
+    {
+      "name": "EN/FR touch targets and narrow layouts",
+      "result": "pass",
+      "evidence": "320/390/530/1440px views remain within the viewport with 44px controls, translated labels and human addresses only; fixture requests are explicit assessments."
+    },
+    {
+      "name": "Full planning context invalidates even energy-only delayed results",
+      "result": "pass",
+      "evidence": "Party, driving preferences, reservation metadata and date changes abort outstanding requests and suppress stale cards without automatic network activity."
+    },
+    {
+      "name": "Entered arrival windows enforce purchase deadlines, uncertainty and waiting",
+      "result": "pass",
+      "evidence": "Real joint service/kernel rejects a12:40 destination deadline after the mandatory20-minute purchase, while13:00 passes; unknown required bounds and DST overlap yield labelled no-winner messages. Explicit waiting admits13:30 and shows40min,never a rest reset. Edits cancel delayed results; EN/FR320/390/530px windows preserve focus/open drafts. Destination changes with repeated null snapshots clear its assumptions."
+    },
+    {
+      "name": "Explicit overnight rest and activity never overlap silently",
+      "result": "pass",
+      "evidence": "Stay rest starts blank and blocks submission until declared. Entered480min rest and10min nonrest activity reach separate payload fields; conflicting stay departure/date has no winner. Clearing actual timing notifies once and clears cards without a request."
+    },
+    {
+      "name": "Real joint service/kernel handles separate rest, missing timings and limits",
+      "result": "pass",
+      "evidence": "Synthetic stored source roads execute actual service/kernel. Thirty-minute inherited rest plus twenty-minute purchase yields2h50; missing rest is incomplete,prior90min exceeds continuous driving and no recommendation appears. Context/schedule edits cancel delayed joint responses."
+    },
+    {
+      "name": "Joint mode shares the actual timing controller and preserves explicit rules",
+      "result": "pass",
+      "evidence": "Toggle performs no request, hides duplicate break duration, starts prior driving blank, inherits editable 15/480-minute assumptions, and Edit timing opens/focuses the real controller. Semantic notifications deduplicate input/change and EN/FR keeps typed rules at320px."
+    },
+    {
+      "name": "Source ticket expiry is local and invalidates output",
+      "result": "pass",
+      "evidence": "An expired road disables assessment and clears cards with no automatic road/provider request."
+    },
+    {
+      "name": "Controller cleanup",
+      "result": "pass",
+      "evidence": "Destroy removes the panel and listener-owned interface."
+    },
+    {
+      "name": "Stable stop and offer IDs survive repeated hidden snapshots",
+      "result": "pass",
+      "evidence": "Insertion starts with unknown cost/no offers; distinct21/47EUR costs,12/23min pauses and5/6L purchases stay bound to the correct IDs through insert/reorder/remove with two null snapshots before each refreshed road. Same-ID kind changes clear pause/rest while retaining same-place purchases; changing the point clears every place-specific assumption. No automatic request occurs."
+    },
+    {
+      "name": "Window assumptions follow stable point/kind identity",
+      "result": "pass",
+      "evidence": "Distinct stop windows survive insert/reorder/remove and repeated hidden snapshots without migrating to the new stop. Same-ID kind or point changes reset the checkbox and local times. Window edits and identity changes make no requests or GPS calls."
+    },
+    {
+      "name": "Focused mobile energy sheet restores ordinary map geometry",
+      "result": "pass",
+      "evidence": "Against the actual app-shell stylesheet,320/535/730px ready planner sheets expand above the address panel only while Energy is open; the44px sticky collapse handle restores a small sheet, and closing Energy restores the original max-height/z-index. This is a CSS geometry fixture, not a provider map test."
+    },
+    {
+      "name": "Actual app Edit timing handoff",
+      "result": "pass",
+      "evidence": "The complete public app confirms TEST ONLY address/road fixtures, opens Energy joint mode, then its real app callback expands Trip timing and focuses the departure-time field. Toggle and timing edits make no assessment requests."
+    }
+  ],
+  "requestCount": 43,
+  "errors": []
+}

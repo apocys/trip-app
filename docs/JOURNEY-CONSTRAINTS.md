@@ -14,6 +14,7 @@ The joint request uses fresh server-owned source road legs. It does not accept r
 - Stays must meet the explicitly selected minimum overnight rest, match local check-in/check-out dates, and retain applicable user-reported party locks. A qualifying overnight resets both counters.
 - “Daily” means driving since the last qualifying overnight. Midnight alone does not reset it. This is a personal planning rule, not a legal hours-of-service or fatigue assessment.
 - The initial continuous/daily counters are explicit assumptions. Zero is entered intentionally; earlier driving is not silently forgotten.
+- Optional arrival windows constrain each stop and the destination in the selected timetable zone. Early waiting is allowed only when explicitly selected; waiting and purchase time never become rest. These are user-entered boundaries, for example after calling a property, not provider-verified opening hours.
 
 The visible minimum-break and overnight-rest defaults are editable planning assumptions (15 and 480 minutes). They do not establish medical safety. Charging or fuel-service time never automatically counts as rest. All clocks use the selected timetable zone; unsupported, invalid and ambiguous local times are not guessed.
 
@@ -21,7 +22,7 @@ The visible minimum-break and overnight-rest defaults are editable planning assu
 
 The comparison covers only the supplied roads, finite user-entered purchase transactions and declared stop costs. Cash paid and explicitly valued final inventory remain separate. Unknown fees, unequal unvalued inventories, essential missing timing or search/output limits prevent a scoped winner. A missing essential clock does not restart from a later known departure.
 
-Opening/check-in windows, access, fuel stock, EV compatibility and charging conditions remain **unchecked** in the current public flow. No real reservation or station availability is asserted. The pure kernel supports explicit required arrival windows, but this service deliberately accepts no venue-window field until a source-backed UI can provide it. Its results are qualified only by the entered timing/rest/driving constraints.
+Opening/check-in hours, access, fuel stock, EV compatibility and charging conditions remain **unverified**. An unchecked arrival window imposes no timing boundary. Marking a window required with missing, invalid, ambiguous or reversed local endpoints makes the timing assessment incomplete before search: no plan, downstream clock or scoped winner is invented. Assuming zero waiting could otherwise falsely reject a later known window. A known entered window can exclude a purchase that would delay a later arrival; it does not establish that the venue is open or accepts the traveller. No real reservation or station availability is asserted.
 
 Tolls, parking and meals are excluded. Whole-trip cost stays null. Hotel alternatives, live tariffs, time/SOC-dependent charging transactions, verified bookings and a globally cheapest whole journey remain open. Purchase offers are finite complete transactions, not tariffs to interpolate.
 
@@ -40,12 +41,21 @@ Tolls, parking and meals are excluded. Whole-trip cost stays null. Hotel alterna
     minimumBreakSeconds, minimumOvernightRestSeconds
   },
   initialContinuousDrivingSeconds, initialDailyDrivingSeconds, // null or integers
-  restSeconds: [{stopId, seconds}] // every stop in order; seconds may be null
+  restSeconds: [{stopId, seconds}], // every stop in order; seconds may be null
+  arrivalWindows: { // optional; absent retains the original unchecked behavior
+    version: 1,
+    stops: [{stopId, required, earliestLocal, latestLocal, allowWait}],
+    destination: {required, earliestLocal, latestLocal, allowWait}
+  }
 }
 ```
 
 Break rest must exactly equal the timetable pause, including null when missing. Stay rest is independent and explicit. The service resolves local clocks once, retains date/party locks, and uses the same source validation and freshness checks as the energy service. It makes no provider call. Requests share the 16 KiB body bound, same-origin policy, API rate limit and no-store response policy.
 
+Arrival-window rows must contain every stop in its exact order. Both flags are booleans; local boundaries are null or minute-precision `YYYY-MM-DDTHH:mm` in the selected timetable zone, within the modern pilot date range. An unchecked row must carry null boundaries and `allowWait:false`. Structural invalidity rejects the request; format-valid nonexistent calendar/DST times, repeated DST times and reversed boundaries become unknown constraints with labelled context issues. Requiring an incomplete window never silently disables it. The existing resolver handles dates, zones and daylight saving without guessing an offset.
+
+Responses report `arrivalWindows`, `destinationWindow`, `arrivalWindowVerification:'not-provider-verified'` and compact `windowStatuses` by stop/destination. They do not echo raw input windows or mark hours verified. Result timing rows separate physical road arrival, activity start and waiting. Destination waiting contributes to elapsed time and the checked destination instant. The simpler Trip timing preview remains a road/rest timetable and does not include purchases or window waiting; joint result arrival clocks do.
+
 The kernel is `shared/journey-itinerary.mjs`, version 1. The existing energy model remains version 1 with its original meaning. Joint search defaults are bounded; the service reduces them to 10,000 generated labels, 100,000 attempted transitions and 128 terminal witnesses. A full UTF-8 response is capped at 256 KiB. Any exhaustion revokes winners and reports a partial search. Dominance only merges future-equivalent states (exact clock, energy, counters and obligations); earlier arrival alone does not dominate a later arrival.
 
-Provider credentials and internal route tickets do not enter result cards, saved drafts or API response metadata. Draft purchases, prior-driving assumptions and generated joint results remain in memory; only the existing explicit timetable sidecar is saved with a trip.
+Provider credentials and internal route tickets do not enter result cards, saved drafts or API response metadata. Draft purchases, arrival windows, prior-driving assumptions and generated joint results remain in memory; only the existing explicit timetable sidecar is saved with a trip. Relocating a stop or destination clears its window; changing a stop kind clears its window as well. Language changes preserve typed assumptions.

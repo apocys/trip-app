@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {parseEnergyDecimal,energyRequestFromDraft,journeyRequestFromDraft} from '../public/energy-plan-ui.mjs';
+import {parseEnergyDecimal,energyRequestFromDraft,journeyRequestFromDraft,arrivalWindowsFromDraft} from '../public/energy-plan-ui.mjs';
 import {normalizeEnergyItinerary} from '../shared/energy-itinerary.mjs';
 
 const stop=()=>({id:'stop-1',point:{label:'A real-looking TEST ONLY street',coordinates:[2.3,48.8]},kind:'break',reservation:'planned',checkin:null,checkout:null,phone:null,sourceUrl:null,party:null});
@@ -63,4 +63,20 @@ test('joint prior counters and qualification thresholds are bounded before a req
  const d=jointDraft(),p=planning();d.priorContinuous='100';d.priorDaily='90';assert.throws(()=>journeyRequestFromDraft(snapshot(),'petrol',[stop()],d,p),e=>e.fields.includes('priorContinuous'));
  d.priorContinuous='0';d.minimumOvernight='1441';assert.throws(()=>journeyRequestFromDraft(snapshot(),'petrol',[stop()],d,p),e=>e.fields.includes('minimumOvernight'));
  d.minimumOvernight='1440';assert.equal(journeyRequestFromDraft(snapshot(),'petrol',[stop()],d,p).context.rules.minimumOvernightRestSeconds,86400);
+});
+
+const windowDraft=()=>({required:false,earliest:'',latest:'',allowWait:false});
+test('optional arrival windows project exact ordered local sidecars and explicitly unknown required bounds',()=>{
+ const d=jointDraft();d.stops[0].window={...windowDraft(),earliest:'bad ignored draft',latest:'2026-10-01T08:00',allowWait:true};d.destinationWindow=windowDraft();
+ let result=arrivalWindowsFromDraft([stop()],d);assert.deepEqual(result,{version:1,stops:[{stopId:'stop-1',required:false,earliestLocal:null,latestLocal:null,allowWait:false}],destination:{required:false,earliestLocal:null,latestLocal:null,allowWait:false}});
+ d.stops[0].window={...windowDraft(),required:true};result=arrivalWindowsFromDraft([stop()],d);assert.deepEqual(result.stops[0],{stopId:'stop-1',required:true,earliestLocal:null,latestLocal:null,allowWait:false});
+ d.destinationWindow={required:true,earliest:'2026-10-01T12:00',latest:'2026-10-01T13:00',allowWait:true};const p=planning();p.schedule.timeZone='Europe/Madrid';const body=journeyRequestFromDraft(snapshot(),'petrol',[stop()],d,p);assert.equal(body.context.schedule.timeZone,'Europe/Madrid');assert.deepEqual(body.context.arrivalWindows.destination,{required:true,earliestLocal:'2026-10-01T12:00',latestLocal:'2026-10-01T13:00',allowWait:true});
+ assert.equal(energyRequestFromDraft(snapshot(),'petrol',[stop()],d).arrivalWindows,undefined);
+});
+test('arrival-window projection rejects coerced flags and malformed local minutes but leaves DST resolution to the server',()=>{
+ const d=jointDraft();d.destinationWindow={...windowDraft(),required:true};
+ for(const key of ['required','allowWait']){const bad=structuredClone(d);bad.destinationWindow[key]='true';assert.throws(()=>arrivalWindowsFromDraft([stop()],bad),e=>e.fields.includes('destinationWindow.'+key));}
+ for(const value of ['2026-02-30T09:00','2026-10-01T09:00:30','2026-10-01T09:00Z','2026-10-01T24:00','1900-01-01T00:00']){d.destinationWindow.earliest=value;assert.throws(()=>arrivalWindowsFromDraft([stop()],d),e=>e.fields.includes('destinationWindow.earliest'));}
+ d.destinationWindow.earliest='2026-03-29T02:30';assert.equal(arrivalWindowsFromDraft([stop()],d).destination.earliestLocal,'2026-03-29T02:30');
+ const second={...stop(),id:'stop-2'},ordered=[second,stop()];d.stops.push({...d.stops[0],id:'stop-2',window:{required:true,earliest:'2026-10-01T09:00',latest:'2026-10-01T10:00',allowWait:false}});assert.deepEqual(arrivalWindowsFromDraft(ordered,d).stops.map(row=>row.stopId),['stop-2','stop-1']);
 });

@@ -104,3 +104,62 @@ test('joint body and byte response limits include local reservation/timing metad
   wide.input.context.schedule.stops=wide.input.context.stops.map(stop=>({stopId:stop.id,breakMinutes:null,nextDepartureLocal:`${stop.checkout}T08:00`}));wide.input.context.restSeconds=wide.input.context.stops.map(stop=>({stopId:stop.id,seconds:28800}));
   const uncertain=wide.api.journeyTrip(wide.input);assert.equal(uncertain.search.truncationReason,'output-byte-limit');assert.ok(uncertain.plans.length>0);assert.ok(uncertain.plans.every(plan=>plan.unknownComponents.length===0&&plan.constraintsComplete===false));assert.deepEqual(uncertain.unknownCandidateIds,['road-test-only']);assert.equal(uncertain.recommendedPlanId,null);assert.ok(Buffer.byteLength(JSON.stringify(uncertain))<=256*1024);
 });
+
+const uncheckedArrival=()=>({required:false,earliestLocal:null,latestLocal:null,allowWait:false});
+function withArrivalWindows(current) {
+  current.input.context.arrivalWindows={version:1,stops:current.input.context.stops.map(stop=>({stopId:stop.id,...uncheckedArrival()})),destination:uncheckedArrival()};
+  return current.input.context.arrivalWindows;
+}
+const enteredArrival=(earliestLocal,latestLocal,allowWait=false)=>({required:true,earliestLocal,latestLocal,allowWait});
+
+test('legacy and explicitly unchecked arrival windows retain identical behavior without private locals',()=>{
+  const current=fixture(),legacy=current.api.journeyTrip(current.input);withArrivalWindows(current);const before=structuredClone(current.input),result=current.api.journeyTrip(current.input);
+  assert.deepEqual(result,legacy);assert.equal(result.arrivalWindows,'unchecked');assert.equal(result.destinationWindow,'unchecked');assert.equal(result.arrivalWindowVerification,'not-provider-verified');assert.deepEqual(result.windowStatuses,{stops:[{stopId:'stop-0',status:'not-required'}],destination:{status:'not-required'}});assert.deepEqual(current.input,before);
+  for(const forbidden of ['earliestLocal','latestLocal',TOKEN,'coordinates'])assert.ok(!JSON.stringify(result).includes(forbidden));
+});
+
+test('strict arrival window fields, booleans, ordered IDs and unchecked residue cannot change source semantics',()=>{
+  for(const edit of [value=>{value.version=2;},value=>{value.price=1;},value=>{value.stops=[];},value=>{delete value.stops[0];},value=>{value.stops[0].stopId='wrong';},value=>{value.stops[0].required='true';},value=>{value.stops[0].allowWait=1;},value=>{value.stops[0].earliestLocal='2026-10-01T09:00';},value=>{value.stops[0].allowWait=true;},value=>{value.destination.latestLocal='2026-10-01T10:30';},value=>{value.destination.stopId='stop-0';},value=>{value.destination=undefined;},value=>{value.stops[0]={...value.stops[0],required:true,earliestLocal:1};},value=>{value.stops[0]={...value.stops[0],required:true,earliestLocal:'2026-10-01T09:00:00Z'};}]){
+    const current=fixture(),windows=withArrivalWindows(current);edit(windows);invalid(()=>current.api.journeyTrip(current.input));assert.equal(current.lookups(),0);
+  }
+  const current=fixture(),stop={...structuredClone(current.input.context.stops[0]),id:'stop-1',point:{label:'TEST ONLY second arrival stop',coordinates:[2.308,48.867]}};
+  current.input.context.stops.push(stop);current.input.context.schedule.stops.push({stopId:stop.id,breakMinutes:15,nextDepartureLocal:null});current.input.context.restSeconds.push({stopId:stop.id,seconds:900});
+  current.input.energy.stops.push({...structuredClone(current.input.energy.stops[0]),id:stop.id,point:stop.point});current.entry.request.waypoints.push(stop.point);current.entry.result.waypoints.push(stop.point);
+  for(const route of [current.entry.routes[0],current.entry.result.routes[0]]){route.distanceMeters=300000;route.durationSeconds=10800;route.legs.push({distanceMeters:100000,durationSeconds:3600});route.geometry.coordinates.splice(2,0,stop.point.coordinates);}
+  const windows=withArrivalWindows(current);assert.equal(current.api.journeyTrip(current.input).status,'ready');const lookups=current.lookups();windows.stops.reverse();invalid(()=>current.api.journeyTrip(current.input));assert.equal(current.lookups(),lookups);
+});
+
+test('required missing, invalid, DST-ambiguous and reversed local windows stay unknown without a winner',()=>{
+  for(const [earliest,latest,code]of [[null,'2026-10-01T09:30','arrival-window-missing'],['2026-10-01T09:00',null,'arrival-window-missing'],['2026-02-30T09:00','2026-03-01T09:00','arrival-window-invalid'],['2026-03-29T02:30','2026-03-29T03:30','arrival-window-invalid'],['2026-10-25T02:30','2026-10-25T03:30','arrival-window-ambiguous'],['2026-10-01T10:00','2026-10-01T09:00','arrival-window-invalid'],['2019-10-01T09:00','2019-10-01T10:00','arrival-window-invalid']]){
+    const current=fixture(),windows=withArrivalWindows(current);windows.stops[0]={stopId:'stop-0',...enteredArrival(earliest,latest,true)};
+    const result=current.api.journeyTrip(current.input);assert.equal(result.status,'incomplete');assert.equal(result.recommendedPlanId,null);assert.equal(result.completeComparable,false);assert.equal(result.windowStatuses.stops[0].status,'unknown');assert.equal(result.arrivalWindows,'user-entered-only');assert.ok(result.contextIssues.some(issue=>issue.code===code&&issue.stopId==='stop-0'));assert.ok(result.plans.every(plan=>plan.constraintsComplete===false));
+  }
+});
+
+test('destination boundaries use the chosen clock zone and account for purchase duration',()=>{
+  const current=fixture(),windows=withArrivalWindows(current);windows.destination=enteredArrival('2026-10-01T10:00','2026-10-01T10:20');
+  assert.equal(current.api.journeyTrip(current.input).status,'no-feasible');windows.destination.latestLocal='2026-10-01T10:30';
+  const ready=current.api.journeyTrip(current.input);assert.equal(ready.status,'ready');assert.equal(ready.plans[0].destinationInstant,'2026-10-01T08:25:00.000Z');assert.equal(ready.destinationWindow,'user-entered-only');assert.equal(ready.windowStatuses.destination.status,'known');assert.equal(ready.arrivalWindowVerification,'not-provider-verified');
+  current.input.context.schedule.timeZone='UTC';const utc=current.api.journeyTrip(current.input);assert.equal(utc.status,'ready');assert.equal(utc.plans[0].destinationInstant,'2026-10-01T10:25:00.000Z');assert.equal(utc.timeZone,'UTC');
+  windows.destination.latestLocal=null;const missing=current.api.journeyTrip(current.input);assert.equal(missing.status,'incomplete');assert.equal(missing.windowStatuses.destination.status,'unknown');assert.ok(missing.contextIssues.some(issue=>issue.code==='arrival-window-missing'&&issue.stopId===null));assert.equal(missing.recommendedPlanId,null);
+});
+
+test('a delayed finite purchase can reach a no-wait destination when the cheaper early transaction cannot',()=>{
+  const current=fixture(),windows=withArrivalWindows(current);windows.destination=enteredArrival('2026-10-01T10:30','2026-10-01T10:40');
+  current.input.energy.stops[0].energyOffers=[{...current.input.energy.stops[0].energyOffers[0],id:'early',durationSeconds:0,costCents:1000},{...current.input.energy.stops[0].energyOffers[0],id:'delayed',durationSeconds:600,costCents:2000}];
+  const result=current.api.journeyTrip(current.input);assert.equal(result.status,'ready');assert.equal(result.plans.length,1);assert.equal(result.plans[0].actions[0].offerId,'delayed');assert.equal(result.plans[0].destinationInstant,'2026-10-01T08:30:00.000Z');assert.equal(result.plans[0].energyAndDeclaredStopCostCents,2500);assert.equal(result.recommendedPlanId,result.plans[0].planId);assert.ok(result.constraintRejections.some(rejection=>rejection.code==='arrival-before-window'));
+});
+
+test('waiting is explicit, and waiting before a stop never supplies a qualifying break',()=>{
+  const current=fixture(),windows=withArrivalWindows(current);windows.destination=enteredArrival('2026-10-01T10:30','2026-10-01T10:40');assert.equal(current.api.journeyTrip(current.input).status,'no-feasible');
+  windows.destination.allowWait=true;const waited=current.api.journeyTrip(current.input);assert.equal(waited.status,'ready');assert.equal(waited.plans[0].timingRows.at(-1).waitingSeconds,300);assert.equal(waited.plans[0].finalContinuousDrivingSeconds,3600);assert.equal(waited.plans[0].elapsedSeconds,9000);
+  windows.destination=uncheckedArrival();windows.stops[0]={stopId:'stop-0',...enteredArrival('2026-10-01T09:15','2026-10-01T09:30',true)};current.input.context.rules.maxContinuousDrivingSeconds=5400;current.input.context.schedule.stops[0].breakMinutes=0;current.input.context.restSeconds[0].seconds=0;
+  const blocked=current.api.journeyTrip(current.input);assert.equal(blocked.status,'no-feasible');assert.ok(blocked.constraintIssues.includes('continuous-driving-limit'));assert.equal(blocked.recommendedPlanId,null);
+  current.input.context.schedule.stops[0].breakMinutes=15;current.input.context.restSeconds[0].seconds=900;const explicit=current.api.journeyTrip(current.input);assert.equal(explicit.status,'ready');assert.equal(explicit.plans[0].timingRows[0].waitingSeconds,900);assert.equal(explicit.plans[0].timingRows[0].restSeconds,900);assert.equal(explicit.plans[0].finalContinuousDrivingSeconds,3600);
+});
+
+test('window evidence remains visible when essential clocks are missing and source expiry cannot be bypassed',()=>{
+  const current=fixture(),windows=withArrivalWindows(current);windows.stops[0]={stopId:'stop-0',...enteredArrival(null,null)};windows.destination=enteredArrival('2026-10-25T02:30','2026-10-25T03:30');current.input.context.schedule.departureTime=null;
+  const result=current.api.journeyTrip(current.input);assert.equal(result.status,'incomplete');assert.deepEqual(result.plans,[]);assert.deepEqual(result.windowStatuses,{stops:[{stopId:'stop-0',status:'unknown'}],destination:{status:'unknown'}});assert.ok(result.contextIssues.some(issue=>issue.code==='arrival-window-missing'&&issue.stopId==='stop-0'));assert.ok(result.contextIssues.some(issue=>issue.code==='arrival-window-ambiguous'&&issue.stopId===null));assert.ok(result.contextIssues.some(issue=>issue.code==='departure-time-missing'));
+  current.setClock(CLOCK+900000);invalid(()=>current.api.journeyTrip(current.input));
+});

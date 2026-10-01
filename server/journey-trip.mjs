@@ -6,6 +6,7 @@ import {prepareSourceBoundEnergy,boundedResponse,ENERGY_TRIP_SEARCH_LIMITS} from
 
 const CONTEXT_KEYS=['departureDate','schedule','party','stops','rules','initialContinuousDrivingSeconds','initialDailyDrivingSeconds','restSeconds'];
 const RULE_KEYS=['maxContinuousDrivingSeconds','maxDailyDrivingSeconds','minimumBreakSeconds','minimumOvernightRestSeconds'];
+const WINDOW_KEYS=['required','earliestLocal','latestLocal','allowWait'];
 const fail=message=>{throw new RequestError(message,[],'INVALID_PROVIDER_REQUEST');};
 const exact=(value,keys)=>value!==null&&typeof value==='object'&&!Array.isArray(value)&&[Object.prototype,null].includes(Object.getPrototypeOf(value))&&Reflect.ownKeys(value).length===keys.length&&Reflect.ownKeys(value).every(key=>typeof key==='string'&&keys.includes(key));
 const integer=(value,min,max)=>Number.isSafeInteger(value)&&value>=min&&value<=max;
@@ -19,8 +20,21 @@ function validDate(value) {
   return Number.isFinite(time)&&new Date(time).toISOString().slice(0,10)===value;
 }
 
+function arrivalWindowInput(value,stopId=undefined) {
+  if(!exact(value,stopId===undefined?WINDOW_KEYS:['stopId',...WINDOW_KEYS])||stopId!==undefined&&value.stopId!==stopId||typeof value.required!=='boolean'||typeof value.allowWait!=='boolean')fail('Use the supported arrival window fields and exact ordered stop IDs.');
+  const local=value=>value===null||typeof value==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value);
+  if(!local(value.earliestLocal)||!local(value.latestLocal))fail('Use bounded local arrival timestamps or leave them unknown.');
+  if(!value.required&&(value.earliestLocal!==null||value.latestLocal!==null||value.allowWait))fail('An unchecked arrival window cannot retain boundaries or imply waiting.');
+}
+
+function validateArrivalWindows(value,stops) {
+  if(!exact(value,['version','stops','destination'])||value.version!==1||!Array.isArray(value.stops)||value.stops.length!==stops.length||Reflect.ownKeys(value.stops).length!==value.stops.length+1)fail('Arrival windows must match every ordered trip stop.');
+  stops.forEach((stop,index)=>arrivalWindowInput(value.stops[index],stop.id));
+  arrivalWindowInput(value.destination);
+}
+
 function contextInput(input) {
-  if(!exact(input,['energy','context'])||!exact(input.context,CONTEXT_KEYS))fail('Send only the supported joint journey fields.');
+  if(!exact(input,['energy','context'])||!exact(input.context,CONTEXT_KEYS)&&!exact(input.context,[...CONTEXT_KEYS,'arrivalWindows']))fail('Send only the supported joint journey fields.');
   let bytes;
   try {bytes=Buffer.byteLength(JSON.stringify(input));}catch {fail('Send a bounded JSON joint journey.');}
   if(bytes>16384)fail('The joint journey exceeds the request size limit.');
@@ -36,6 +50,7 @@ function contextInput(input) {
     if(!exact(row,['stopId','seconds'])||row.stopId!==stop.id||!nullableSeconds(row.seconds))fail('Rest assumptions must match every ordered stop ID.');
     if(stop.kind==='break'&&row.seconds!==(timing.breakMinutes===null?null:timing.breakMinutes*60))fail('A break rest assumption must equal its declared schedule minutes.');
   }
+  if(Object.hasOwn(value,'arrivalWindows'))validateArrivalWindows(value.arrivalWindows,stops);
   return {value,stops,schedule};
 }
 
@@ -51,6 +66,15 @@ export function createJourneyTripService({now=()=>Date.now(),getRouteEntry=/** @
       if(result.status!=='ready')issue(result.status==='ambiguous'?'local-time-ambiguous':'local-time-invalid',stopId);
       return result.instant;
     };
+    const resolveWindow=(window,stopId=null)=>{
+      if(!window?.required)return uncheckedWindow();
+      const unknown=code=>{issue(code,stopId);return {status:'unknown',earliestInstant:null,latestInstant:null,allowWait:false};};
+      if(window.earliestLocal===null||window.latestLocal===null)return unknown('arrival-window-missing');
+      const earliest=resolveScheduleLocal(window.earliestLocal,schedule.timeZone),latest=resolveScheduleLocal(window.latestLocal,schedule.timeZone);
+      if(earliest.status==='ambiguous'||latest.status==='ambiguous')return unknown('arrival-window-ambiguous');
+      if(earliest.status!=='ready'||latest.status!=='ready'||!validDate(earliest.instant.slice(0,10))||!validDate(latest.instant.slice(0,10))||earliest.instant>latest.instant)return unknown('arrival-window-invalid');
+      return {status:'known',earliestInstant:earliest.instant,latestInstant:latest.instant,allowWait:window.allowWait};
+    };
     let departureInstant=null;
     if(value.departureDate===null)issue('departure-date-missing');
     if(schedule.departureTime===null)issue('departure-time-missing');
@@ -63,11 +87,12 @@ export function createJourneyTripService({now=()=>Date.now(),getRouteEntry=/** @
         else nextDepartureInstant=resolve(row.nextDepartureLocal,stop.id);
       }
       const bookingPartyMatches=stop.reservation==='planned'?true:stop.party===null||value.party===null?null:['adults','children','rooms'].every(key=>stop.party[key]===value.party[key]);
-      return {stopId:stop.id,kind:stop.kind,restSeconds:value.restSeconds[index].seconds,nextDepartureInstant,arrivalWindow:uncheckedWindow(),checkin:stop.checkin,checkout:stop.checkout,bookingPartyMatches};
+      return {stopId:stop.id,kind:stop.kind,restSeconds:value.restSeconds[index].seconds,nextDepartureInstant,arrivalWindow:resolveWindow(value.arrivalWindows?.stops[index],stop.id),checkin:stop.checkin,checkout:stop.checkout,bookingPartyMatches};
     });
+    const destinationWindow=resolveWindow(value.arrivalWindows?.destination),hasArrivalWindows=timingStops.some(stop=>stop.arrivalWindow.status!=='not-required')||destinationWindow.status!=='not-required';
     let assessment;
     try {
-      const model=normalizeJourneyItinerary({version:1,energy:prepared.energy,timing:{departureInstant,timeZone:schedule.timeZone,initialContinuousDrivingSeconds:value.initialContinuousDrivingSeconds,initialDailyDrivingSeconds:value.initialDailyDrivingSeconds,rules:value.rules,stops:timingStops,destinationWindow:uncheckedWindow()}});
+      const model=normalizeJourneyItinerary({version:1,energy:prepared.energy,timing:{departureInstant,timeZone:schedule.timeZone,initialContinuousDrivingSeconds:value.initialContinuousDrivingSeconds,initialDailyDrivingSeconds:value.initialDailyDrivingSeconds,rules:value.rules,stops:timingStops,destinationWindow}});
       assessment=optimizeJourneyItinerary(model,ENERGY_TRIP_SEARCH_LIMITS);
     }catch(error){
       if(error instanceof TypeError)fail('Check the supported joint driving, rest, date and energy assumptions.');
@@ -80,8 +105,9 @@ export function createJourneyTripService({now=()=>Date.now(),getRouteEntry=/** @
       energyAndDeclaredStopCostCents:plan.cashCostCents,totalTripCostCents:null})),
       ...prepared.metadata,assessedAt:new Date(assessedAt).toISOString(),timeZone:schedule.timeZone,contextIssues,
       reservationContext:stops.map((stop,index)=>({stopId:stop.id,reservation:stop.reservation,kind:stop.kind,checkin:stop.checkin,checkout:stop.checkout,bookingPartyMatches:timingStops[index].bookingPartyMatches})),
-      pricingScope:'energy-and-declared-stop-assumptions',recommendationScope:'entered-journey-constraints-and-energy-assumptions-only',excludedCostComponents:['tolls','parking','meals'],arrivalWindows:'unchecked',destinationWindow:'unchecked',bookingVerification:'user-reported-only',totalTripCostCents:null,fullProductReady:false,
-      disclosure:'Any recommendation compares only the entered energy, stop, clock, driving and rest assumptions on selected provider roads. Rest, availability, prices and reported reservations are unverified. Arrival, check-in opening and destination windows are unchecked; tolls, parking and meals are excluded and remain unknown. This is not a whole-trip price, payable quote or complete trip feasibility guarantee.'});
+      windowStatuses:{stops:timingStops.map(stop=>({stopId:stop.stopId,status:stop.arrivalWindow.status})),destination:{status:destinationWindow.status}},
+      pricingScope:'energy-and-declared-stop-assumptions',recommendationScope:'entered-journey-constraints-and-energy-assumptions-only',excludedCostComponents:['tolls','parking','meals'],arrivalWindows:hasArrivalWindows?'user-entered-only':'unchecked',destinationWindow:destinationWindow.status==='not-required'?'unchecked':'user-entered-only',arrivalWindowVerification:'not-provider-verified',bookingVerification:'user-reported-only',totalTripCostCents:null,fullProductReady:false,
+      disclosure:'Any recommendation compares only the entered energy, stop, clock, driving, rest and optional arrival-window assumptions on selected provider roads. Rest, availability, prices and reported reservations are unverified. Entered arrival windows are user assumptions and are not provider verified; other arrival, check-in opening and destination windows remain unchecked. Waiting and purchase time never imply qualifying rest. Tolls, parking and meals are excluded and remain unknown. This is not a whole-trip price, payable quote or complete trip feasibility guarantee.'});
   }
   return {journeyTrip};
 }

@@ -1,0 +1,10 @@
+{
+  "score": 94,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "The optional arrival-window form and waiting result extend the existing compact trip sheet with the same colours, typography and icons."
+  ],
+  "suggestions": [],
+  "reasoning": "Single-column local date fields remain fully visible on the mobile viewport. Required missing hours show one place-labelled explanation, and the result separates waiting from rest without overflow."
+}

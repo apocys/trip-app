@@ -123,7 +123,14 @@ export function optimizeJourneyItinerary(input,options={}) {
   const finishEarly=(status,basis)=>({...base,status,recommendationBasis:basis,constraintIssues:merge([...constraintIssues],status==='no-feasible'?[...rejections.values()].map(value=>value.code):[]),constraintRejections:[...rejections.values()]});
   if(timing.departureInstant===null)constraintIssues.add('departure-missing');
   if(timing.initialContinuousDrivingSeconds===null||timing.initialDailyDrivingSeconds===null)constraintIssues.add('initial-driving-missing');
-  for(const row of timing.stops){if(row.restSeconds===null)constraintIssues.add('rest-missing');if(row.kind==='stay'&&row.nextDepartureInstant===null)constraintIssues.add('next-departure-missing');}
+  for(const [index,row] of timing.stops.entries()){
+    if(row.restSeconds===null)constraintIssues.add('rest-missing');
+    if(row.kind==='stay'&&row.nextDepartureInstant===null)constraintIssues.add('next-departure-missing');
+    if(row.arrivalWindow.status==='unknown'){constraintIssues.add('window-unknown');reject('window-unknown',null,row.stopId,index);}
+  }
+  if(timing.destinationWindow.status==='unknown'){constraintIssues.add('window-unknown');reject('window-unknown');}
+  // An unresolved window has no declared wait duration; zero waiting cannot
+  // establish any downstream clock or a conclusive timing rejection.
   if(constraintIssues.size)return finishEarly('incomplete','essential-timing-missing');
   if(timing.initialContinuousDrivingSeconds>timing.rules.maxContinuousDrivingSeconds)reject('continuous-driving-limit');
   if(timing.initialDailyDrivingSeconds>timing.rules.maxDailyDrivingSeconds)reject('daily-driving-limit');
@@ -133,7 +140,6 @@ export function optimizeJourneyItinerary(input,options={}) {
   const generated=label=>{count('labels');return label;};
   const withinHorizon=(epoch,candidateId,stopId=null,legIndex=null)=>Number.isSafeInteger(epoch)&&epoch>=start&&epoch-start<=HORIZON_MS?true:(reject('trip-horizon-limit',candidateId,stopId,legIndex),false);
   const enterWindow=(epoch,window,candidateId,stopId,legIndex,scope)=>{
-    if(window.status==='unknown'){constraintIssues.add('window-unknown');return {instant:epoch,waitSeconds:0,unknown:[`${scope}/window-unknown`],issues:['window-unknown']};}
     if(window.status==='not-required')return {instant:epoch,waitSeconds:0,unknown:[],issues:[]};
     const earliest=Date.parse(window.earliestInstant),latest=Date.parse(window.latestInstant);
     if(epoch>latest)return reject('arrival-after-window',candidateId,stopId,legIndex);
