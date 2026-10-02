@@ -7,17 +7,19 @@ import { createHash, X509Certificate } from 'node:crypto';
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const source = join(repo, 'native/android/app/src/main');
 const args = process.argv.slice(2);
-const options = { release: false, instrumentation: false, origin: process.env.MILOROUTE_APP_ORIGIN ?? '', host: process.env.MILOROUTE_APP_HOST ?? '', testCA: '' };
+const options = { release: false, instrumentation: false, origin: process.env.MILOROUTE_APP_ORIGIN ?? '', host: process.env.MILOROUTE_APP_HOST ?? '', testCA: '', versionCode: '1', versionName: '0.1.0' };
 for (let index = 0; index < args.length; index += 1) {
   const arg = args[index];
   if (arg === '--release') options.release = true;
   else if (arg === '--instrumentation') options.instrumentation = true;
-  else if (['--origin', '--host', '--fixture-ca'].includes(arg)) {
+  else if (['--origin', '--host', '--fixture-ca', '--version-code', '--version-name'].includes(arg)) {
     const value = args[++index];
     if (!value || value.startsWith('--')) throw new Error(`Missing value for ${arg}`);
-    options[arg === '--origin' ? 'origin' : arg === '--host' ? 'host' : 'testCA'] = value;
+    options[({ '--origin': 'origin', '--host': 'host', '--fixture-ca': 'testCA', '--version-code': 'versionCode', '--version-name': 'versionName' })[arg]] = value;
   } else throw new Error(`Unknown argument: ${arg}`);
 }
+if (!/^[1-9][0-9]{0,9}$/.test(options.versionCode) || Number(options.versionCode) > 2100000000) throw new Error('Version code must be a decimal integer from 1 to 2100000000, without leading zeros');
+if (!/^[0-9][A-Za-z0-9._+-]{0,63}$/.test(options.versionName)) throw new Error('Version name must contain 1 to 64 release-label characters and start with a digit');
 
 function configuredService(origin, host) {
   if (!origin && !host) return { origin: '', host: '' };
@@ -72,7 +74,7 @@ mkdirSync(output, { recursive: true });
 for (const directory of ['generated/app/miloroute', 'classes', 'dex']) mkdirSync(join(output, directory), { recursive: true });
 let manifest = readFileSync(join(source, 'AndroidManifest.xml'), 'utf8');
 if (!manifest.includes('android:targetSdkVersion="36"')) throw new Error('App manifest must target API 36');
-if (!manifest.includes('android:debuggable="false"') || manifest.includes('android:networkSecurityConfig=')) throw new Error('Source manifest must be nondebuggable and must not include a fixture TLS configuration');
+if (!manifest.includes('android:debuggable="false"') || manifest.includes('android:networkSecurityConfig=') || manifest.includes('android:testOnly=')) throw new Error('Source manifest must be nondebuggable and must not include test-only or fixture TLS configuration');
 if (!manifest.includes('android:usesCleartextTraffic="false"')) throw new Error('Source manifest must prohibit cleartext traffic');
 manifest = manifest.replace('android:debuggable="false"', `android:debuggable="${!options.release}"`);
 if (options.instrumentation) manifest = manifest.replace('</manifest>', '<instrumentation android:name="app.miloroute.NativeRuntimeChecks" android:targetPackage="app.miloroute" android:label="Miloroute local runtime checks" /></manifest>');
@@ -90,7 +92,7 @@ const literal = (value) => JSON.stringify(value);
 writeFileSync(join(output, 'generated/app/miloroute/BuildConfig.java'), `package app.miloroute;\npublic final class BuildConfig {\n public static final String APP_ORIGIN = ${literal(service.origin)};\n public static final String APP_HOST = ${literal(service.host)};\n public static final boolean DEBUG = ${!options.release};\n private BuildConfig() {}\n}\n`);
 run(tool('aapt2'), ['compile', '--dir', join(source, 'res'), '-o', join(output, 'resources.zip')]);
 const resourceAPK = join(output, 'resources.apk');
-const link = ['link', '-o', resourceAPK, '--manifest', join(output, 'AndroidManifest.xml'), '-I', androidJar, '--java', join(output, 'generated'), '--min-sdk-version', '26', '--target-sdk-version', '36', '--version-code', '1', '--version-name', '0.1.0', '-A', join(source, 'assets'), join(output, 'resources.zip')];
+const link = ['link', '-o', resourceAPK, '--manifest', join(output, 'AndroidManifest.xml'), '-I', androidJar, '--java', join(output, 'generated'), '--min-sdk-version', '26', '--target-sdk-version', '36', '--version-code', options.versionCode, '--version-name', options.versionName, '-A', join(source, 'assets'), join(output, 'resources.zip')];
 if (options.testCA) link.push(join(output, 'fixture-res.zip'));
 run(tool('aapt2'), link);
 const sources = [...files(join(source, 'java'), '.java'), ...files(join(output, 'generated'), '.java')];
@@ -113,10 +115,11 @@ if (!options.release) {
 run(tool('zipalign'), ['-c', '-P', '16', '4', apk]);
 const badging = run(tool('aapt2'), ['dump', 'badging', apk]);
 if (!badging.includes("minSdkVersion:'26'") || !badging.includes("targetSdkVersion:'36'")) throw new Error('Packaged SDK bounds do not match min 26 / target 36');
+if (!badging.includes(`versionCode='${options.versionCode}'`) || !badging.includes(`versionName='${options.versionName}'`)) throw new Error('Packaged app version does not match the requested release version');
 if (badging.includes('application-debuggable') === options.release) throw new Error('Packaged debuggability does not match the requested mode');
 const packagedManifest = run(tool('aapt2'), ['dump', 'xmltree', apk, '--file', 'AndroidManifest.xml'], repo, true);
 if (packagedManifest.includes('networkSecurityConfig') !== Boolean(options.testCA)
     || packagedManifest.includes('E: instrumentation ') !== options.instrumentation) throw new Error('Packaged fixture trust or instrumentation does not match the requested mode');
-const summary = { apk, mode: options.release ? 'unsigned-release' : 'local-debug', productionSigned: false, serviceOrigin: service.origin || null, configured: Boolean(service.origin), fixtureCA: Boolean(options.testCA), instrumentation: options.instrumentation, minSdk: 26, targetSdk: 36, sha256: createHash('sha256').update(readFileSync(apk)).digest('hex') };
+const summary = { apk, mode: options.release ? 'unsigned-release' : 'local-debug', productionSigned: false, serviceOrigin: service.origin || null, configured: Boolean(service.origin), fixtureCA: Boolean(options.testCA), instrumentation: options.instrumentation, minSdk: 26, targetSdk: 36, versionCode: Number(options.versionCode), versionName: options.versionName, sha256: createHash('sha256').update(readFileSync(apk)).digest('hex') };
 writeFileSync(join(output, 'build-summary.json'), `${JSON.stringify(summary, null, 2)}\n`);
 process.stdout.write(`${JSON.stringify(summary, null, 2)}\n`);

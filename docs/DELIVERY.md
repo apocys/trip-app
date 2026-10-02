@@ -1,5 +1,13 @@
 # Delivery and verification
 
+## Android App Bundle packaging — 2 October 2026
+
+The Android container now produces a validated unsigned AAB through explicitly selected installed bundletool and Google Maven AAPT2. APK/AAB version flags preserve the existing defaults and reject invalid release labels/codes. The pipeline requires a fresh ordinary release, checks bounded archive paths/checksums, exact manifest policy and unchanged DEX/bridge, and records source/tool/artifact hashes. Once a build starts, failures remove its AAB/PASS summary. No dependency, signing account, tool download or provider request was introduced.
+
+The genuine version `2 / 0.2.0` unconfigured AAB passed independent validation. Bundletool generated universal and static ARM64 EN/FR API 26/API 36 sets: all five APKs passed local-debug signatures and alignment. Independent review verified 37 stable app resource IDs, all 33 English/French strings, exact artwork/notification resources, DEX and bridge. **697 Node tests**, **90 host checks**, typecheck, 177-file hygiene, JavaScript syntax, web build and whitespace checks passed. A default ordinary debug APK was rebuilt; the preserved release/AAB use the explicit version 2. [Build/reproduction commands and exact evidence](ANDROID-BUNDLE.md).
+
+No generated APK was installed: native UI access was unavailable on the locked Mac. The newly created test emulator was removed and the pre-existing emulator preserved. The AAB is unsigned and has no production service origin; static packaging proves neither physical-device behavior nor Play acceptance. HTTPS hosting, operator upload key/account, provider configuration and phone/store acceptance remain open. Google Maps/Waze still handle driving, with basic installed Organic Maps links per leg.
+
 ## Charging discovery along selected road areas — 2 October 2026
 
 **Along this road** now finds reported charging stations on the confirmed precise road. The server samples up to three paced 10 km directory areas and returns at most twelve stations near the road line, in approximate progress order. Compact cards, pins and connector/power filters preserve exact reported point identities and independent occupancy freshness. Compare detour opens an empty focused itinerary-position selector; only deliberate insertion and a separate comparison route the stop before Add/recheck. Google Maps/Waze remain the driving handoff and Organic Maps the basic ordered per-leg alternative.
