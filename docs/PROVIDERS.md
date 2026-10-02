@@ -15,6 +15,7 @@ Use the existing IGN address/map services, government reported fuel feed and PAN
 | Accommodation | Nuitee Connect / LiteAPI read-only rates/details | Exact dates and room occupancy; supplier price is not a held reservation. |
 | Toll cost | TollGuru complete-route polyline | Quote for the supported passenger-car/payment assumptions; custom endpoint pricing. |
 | Charging cost | Licensed Chargeprice session quote | Verified station/CPO mapping, official vehicle catalog and eligible tariff; commercial agreement required. |
+| Venue reviews | Optional Google Places UI Kit details | Preferred roadmap path for Google ratings with the IGN map; disabled until account, identity, attribution and cost controls are verified. See [the experience roadmap](EXPERIENCE-ROADMAP.md#google-ratings-preferred-display-path). |
 
 The intended hosted release is a planner with external navigation and contact handoff; it has not been deployed. Hosted booking, payment, refunds, charger reservation, continuous native navigation and store release are separate stages. Sample routes, stays, tolls and charging estimates continue to be labelled sample data in sample mode.
 

@@ -2,6 +2,8 @@
 
 From Explore, search charging around an address or planned stop, set the reported connector/power filters, and use **Compare detour** on up to three stations. Choose where the new stop belongs and the maximum added driving, then explicitly compare. Full addresses and signed distance/time changes remain visible. The least-added-driving badge is scoped to complete selected evidence inside that limit; it does not recommend a charger by price, reliability or arrival range.
 
+Explicit station selection now expands the trip sheet and visibly focuses its insertion/comparison control, rather than leaving focus below a long list. Successful comparison reveals the eligible result and Add action. Missing road/location, expired or partial discovery, duplicate stops and capacity explain disabled choices beside the card. Refreshing data alone does not steal focus. The external Google Maps review search is a venue search, not an imported station rating or connector-reliability measure; see the [experience roadmap](EXPERIENCE-ROADMAP.md).
+
 **Add this charging stop** inserts the exact source point at the evaluated position, preserves existing ordered stops and requires a road recheck. It neither requests a tariff nor books a charger. Google Maps/Waze drive; Organic Maps receives each ordered leg through its installed-app link. Receiving apps calculate their own roads and times.
 
 ## Source and request contract

@@ -1,0 +1,83 @@
+# Experience roadmap: meals, ratings and one-click trips
+
+Decision recorded **2 October 2026** from traveller feedback. This is a delivery plan; planned features are not advertised as working. The current release still separates precise provider roads, reported infrastructure, source quotations, user assumptions and fictional sample itineraries. Driving stays with Google Maps/Waze, with Apple Maps and basic installed Organic Maps alternatives.
+
+## The experience to build
+
+Miloroute should answer **“Where should we pause, eat, recharge and sleep on this journey?”** A traveller sees a recommended complete plan and, whenever supply permits, two alternatives. Each explains added driving, expected arrival, total known cash, unresolved costs and why it fits the party and vehicle. A cheaper plan must not quietly remove a meal, required rest or destination energy reserve.
+
+Three interfaces share one calculation and the same factual boundaries:
+
+| Mode | Traveller input | Result |
+| --- | --- | --- |
+| Easy | Exact start/destination, departure, party and vehicle; reuse already confirmed preferences. Reveal further fields only when necessary. | One recommended draft and alternatives, with simple Change actions for a meal, energy stop or stay. Advanced comparisons stay collapsed. |
+| My trip in one click | A locally saved, reviewed profile plus this trip's exact destination/date/departure. | Generate a complete draft in one deliberate action, using a bounded provider allowance. Present the plan and material exceptions for review. |
+| Customize | The same inputs plus editable timetable, stop order, constraints and comparison assumptions. | The existing detailed planning tools, preserving stop identity and user reservations. |
+
+“One click” means **generate the plan**, not book, pay, grant location permission or declare an unknown price to be zero. Departure, party, payment memberships and vehicle assumptions cannot silently come from stale defaults. If critical information is missing, ask the smallest necessary question and keep any useful provisional plan visibly incomplete. Both simple modes must remain usable without a Google account or Google rating coverage.
+
+## Delivery order and acceptance
+
+| Priority | Work | Acceptance before calling it delivered |
+| --- | --- | --- |
+| P0 | Restaurant and charging selection | Food category reaches food options. Listed outlets have an explicit selection action. The chosen outlet remains attached to area review and the eventual stop. Charging selection visibly reveals its insertion/comparison controls. Disabled actions explain their prerequisite. Keyboard and EN/FR phone flows work. |
+| P1 | Meal windows on the actual timetable | Detect lunch/dinner opportunities per travel day and local venue time. Discover a bounded set of exact restaurant candidates around the predicted road position, compare legal detours, and retain opening/access uncertainty. Offer alternatives and a reasoned recommendation. |
+| P1 | Optional Google venue details | Verified place identity, permitted display, attribution, missing-rating state, bounded costs and actual credentialed staging checks. Hotel, restaurant and charging-station identities remain distinct. |
+| P1 | Saved traveller and vehicle profiles | Versioned, editable local profile; explicit reuse; energy/reserve/connector and membership validation; no credentials, provider content or booking tokens saved. |
+| P2 | Easy mode | Complete a real trip without navigating the detailed comparison panels. One recommendation and alternatives reflect the same constraints and unknowns as Customize. |
+| P2 | My trip in one click | One orchestration action computes bounded road/meal/energy/stay alternatives, handles partial provider failures and produces a reviewable complete draft or an explicit incomplete result. Cancellation and changed input prevent late replies from applying. |
+| P3 | Adaptive trip companion | On explicit refresh, reconsider remaining stops after delays or changed needs. Offer a backup when a meal closes or a charger is unavailable. Preserve reservations and require approval before changing the chosen plan. Continuous tracking needs a separate privacy/device decision. |
+
+P0 is implemented and covered by [served EN/FR phone-size acceptance](assets/stop-selection-verification.json). Food selection remains a reviewed area meal intent, and Google reviews currently open an external search. P1–P3 depend on additional source coverage and implementation; credentials alone do not deliver them. Native map SDK evaluation remains in [its existing roadmap](NATIVE-MAP-ROADMAP.md).
+
+## Smart lunch and dinner stops
+
+1. Use the selected departure instant and timezone, dated road legs, confirmed stops, declared service durations and overnight departures. An unknown pause/charging duration makes subsequent arrival clocks uncertain; do not locate a meal from a fictional precise ETA.
+2. Start with editable lunch **12:00–14:00** and dinner **19:00–21:00** local windows as product defaults, not assumed cultural or dietary requirements. Allow no meal, packed food, children’s earlier meals, a longer break and per-day overrides. A short trip outside these windows should produce no forced restaurant.
+3. Project each relevant window onto the legal directed road. Query small candidate areas before/within the window, then compare actual road detours and arrival at the restaurant entrance. A nearby motorway outlet on the opposite carriageway may be unsuitable. A hotel restaurant needs its own access and opening evidence.
+4. Filter with confirmed requirements: food preferences, budget for the entire party, accessibility, pets, children and maximum detour. A brand name or a user review does not verify a menu, allergens or accessibility. Offer an independent contact/source link and explain what still needs confirmation.
+5. Recommend from feasible candidates using arrival fit, detour, whole-party cost, preference fit and a compatible quality source. Treat ratings as experience evidence, not a safety or freshness guarantee. Show two alternatives when available; explain scarcity rather than inventing more choices.
+6. Combine charging and eating only when the exact charger, parking permission, compatible connector, walking path and restaurant opening support it. Count the overlapping duration once. Otherwise keep queue, charging, walking and meal sequential. Never infer that a meal satisfies the user’s required driving break.
+7. After insertion, recheck the entire road/timetable and all subsequent meal, check-in, reserve and budget constraints. Changing a meal time should not trigger paid discovery until the traveller requests a new plan.
+
+The current directory lists food outlets at service areas; it does not identify independently verified restaurant entrances or service hours. Its selection flow prepares an explicitly reviewed area break. Timed restaurant discovery must not relabel these directory cards as verified on-route recommendations.
+
+## Google ratings: preferred display path
+
+Use Google as the preferred **venue experience** source where identity and display rights permit. Missing ratings stay unknown. Show the original scale, review count, source link and retrieval context; distinguish a restaurant from its surrounding area and a charging station from a hotel with a charger. A station rating is not a per-connector reliability score.
+
+For a new EEA-billed project, ordinary Places API content cannot be associated with our map except for latitude, longitude and Place ID. Google explicitly exempts **Places UI Kit** from these map/permitted-use restrictions. Recommend its lazily opened, attributed venue-details component instead of copying REST stars into our IGN cards. Keep widget content out of saved drafts and our optimizer unless separate rights permit that use. [Official EEA guidance](https://developers.google.com/maps/comms/eea/places).
+
+Maintain an independently reviewed supplier-POI → Google Place ID mapping using name, address, coordinates and category. Ambiguous, moved or closed matches remain unresolved; the nearest business is not an automatic match. Place IDs can be stored and should be refreshed when older than twelve months. [Place ID guidance](https://developers.google.com/maps/documentation/places/web-service/place-id).
+
+Enable the component only after account/terms review, exact identity checks, restricted browser key, approved script/CSP integration and staging acceptance. Keep Google's attribution and controls intact. Without the capability, an explicit Google Maps search link can help the traveller inspect reviews externally; that link does not establish a matched place or import a rating.
+
+### Cost controls for Hermes
+
+Published global USD prices checked 2 October 2026: UI Kit Query has **10,000 free monthly events**, then **$1/1,000** in the first paid tier; UI Kit Pro has **5,000 free**, then **$5/1,000**. Basic details and advanced/search components have different tiers. Events are component instantiations, not trips; avoid remounting on every render. Check the selected component's release status and actual account pricing before enabling it. [Capabilities/billing](https://developers.google.com/maps/documentation/javascript/places-ui-kit/overview), [pricing](https://developers.google.com/maps/billing-and-pricing/pricing).
+
+Initially enable details only on deliberate venue selection, cap permitted openings per session, configure small account quotas and a feature kill switch, and monitor aggregate usage. No automatic rating refresh across every route variant. Billing alerts are not spending caps. Keep browser API restrictions separate from any server credential; no new npm dependency is needed for the documented JavaScript loader.
+
+## Profile and orchestration contract
+
+A profile contains party/room defaults, driving/rest preferences, meal windows/preferences, detour tolerance, currency/budget, vehicle type and confirmed energy assumptions. For EVs retain connector support, usable capacity, starting charge/reserve and actual charging limits; for fuel retain grade, tank/start/reserve and consumption. Membership eligibility, vehicle details and departure energy can change: show them in the review and allow a trip override.
+
+The generation action snapshots the inputs, assigns a cancellation generation, builds a source-bound road and timetable, discovers bounded candidate stops, compares complete feasible variants, and returns a recommendation plus alternatives. Set an overall deadline and per-provider allowance before fan-out. Reuse only permitted fresh evidence; preserve quote expiry, currency, whole-party costs and terminal inventory comparability. Exhausted search bounds must not produce a global-optimum claim.
+
+Apply one complete proposal atomically after review, preserving explicit reservations and stop identity. If a source fails, report which comparisons remain possible and which obligations remain unknown. Easy mode must not hide the eight-stop limit, route access review or incomplete cash calculation behind a confident recommendation.
+
+## Blindspots and test cases
+
+| Case | Required behavior |
+| --- | --- |
+| Lyon → Montélimar, 11:00 departure, EV, lunch preference | Locate lunch from the actual timetable; compare exact food and charger access separately; combine only with evidence; offer a backup. |
+| Paris → Barcelona over two nights | Plan lunch/dinner for each dated travel day, with venue timezone and check-in constraints. A restaurant closed on that date is not feasible. |
+| Departure delayed 90 minutes | Old meal timing becomes provisional; explicit refresh recomputes the remaining plan without changing reservations automatically. |
+| Midnight/DST/zone change or unknown service duration | Preserve dated local windows and ambiguous/unknown clocks; never fabricate an exact arrival. |
+| Vegan, allergies, wheelchair, infant or pet | Require suitable source evidence or show an unresolved requirement; a chain logo/rating does not establish suitability. |
+| Hotel/area/charger share coordinates or have multiple Google IDs | Keep distinct supplier identities and unresolved matches; never transfer ratings between entities. |
+| Only one/no usable restaurant | Explain the coverage gap; suggest an earlier stop/packed meal or source/contact action without inventing availability. |
+| Saved profile changed, browser offline or provider reply arrives late | Reject stale application, preserve the user's input, and label historical data. |
+| No prices, tariffs or Google credentials | Produce a clearly incomplete draft where useful; no complete-cost claim, invented stars or automatic paid requests. |
+
+Automated contracts must cover these boundaries, and served EN/FR phone-size browser tests must cover selection, alternatives, focus/scroll, cancellation and return from navigation. Credentialed staging and physical phones remain separate acceptance stages. No booking, provider account or production service is activated by this roadmap.

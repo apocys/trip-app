@@ -40,6 +40,7 @@ Start with the [product specification](docs/PRODUCT.md), then the [architecture 
 | [Hard trip budget](docs/TRIP-BUDGET.md) | Optional exact cash ceiling, partial-cost rejection and conservative whole-trip uncertainty. |
 | [Break reminders](docs/BREAK-REMINDERS.md) | Native interval picker, permission/cancellation handling and honest browser/OS acceptance scope. |
 | [Native map SDK roadmap](docs/NATIVE-MAP-ROADMAP.md) | Planned Android Google Maps/Yandex evaluation and iOS MapKit prototype, cost controls and physical-device acceptance. |
+| [Experience roadmap](docs/EXPERIENCE-ROADMAP.md) | Meal-time restaurant discovery, Google venue ratings, Easy mode and profile-based one-click trip generation, with delivery gates and cost controls. |
 | [iOS container](docs/NATIVE.md) | Simulator-tested native shell, secure service configuration and release gates. |
 | [Low-cost providers](docs/PROVIDERS.md) | Verified provider pricing, account conditions and request economics. |
 | [Hermes handoff](docs/HERMES-HANDOFF.md) | Account setup, private state, credentials, activation and deployment steps. |

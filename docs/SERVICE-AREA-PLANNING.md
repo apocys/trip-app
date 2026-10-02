@@ -2,6 +2,8 @@
 
 Miloroute's sourced pilot directory now connects to the precise itinerary. It remains a four-area directory, not an exhaustive list or an automatic match to the selected road. Google Maps/Waze handle driving; installed Organic Maps supports ordered legs.
 
+The **Food** map category now opens the visible food directory. **Plan a meal here** selects a listed outlet as meal intent, carries its area/direction through exact-place review and retains it in the planned break label after comparison and explicit Add. It does not identify a separately verified restaurant entrance, menu, opening time or restaurant phone; the area's commercial contact is not attached as an outlet phone. Lunch/dinner arrival matching is planned in the [experience roadmap](EXPERIENCE-ROADMAP.md). Hotel, outlet and charging cards offer an explicitly external Google Maps review search; ratings remain unavailable until a permitted, identity-matched integration is enabled.
+
 ## Traveller flow
 
 1. Open Explore and choose **Compare this break** on a sourced service-area card. Its actual address, or a search query formed from the name and motorway, is prepared. This sends no address, routing or supplier request.

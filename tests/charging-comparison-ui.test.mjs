@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {chargingDiscoveryContext,chargingComparisonRequest,chargingResultReady,chargingResponseCurrent,chargingLeastAddedStationId} from '../public/charging-comparison-ui.mjs';
+import {chargingDiscoveryContext,chargingComparisonRequest,chargingResultReady,chargingResponseCurrent,chargingLeastAddedStationId,createChargingComparison} from '../public/charging-comparison-ui.mjs';
 import {chargingComparisonMessages} from '../public/charging-comparison-i18n.mjs';
 import {CHARGING_DIRECTORY_SOURCE} from '../public/charging-search.mjs';
 const now=100000,iso=value=>new Date(value).toISOString(),point=(label,coordinates)=>({label,coordinates});
@@ -77,4 +77,33 @@ test('corridor comparison remains bound to its road and does not outlive the exp
  assert.equal(chargingResponseCurrent({...response(),quoteExpiresAt:iso(120001)},rows,snapshot(),input,{now}),false);
  assert.equal(chargingResponseCurrent({...response(),quoteExpiresAt:iso(120000)},rows,snapshot(),{...input,routeId:'different-road'},{now}),false);
  for(const insertion of ['',null,undefined])assert.throws(()=>chargingComparisonRequest(snapshot(),rows,input,insertion,'30',{now}));
+});
+
+class NodeStub {
+ dataset={};attrs=new Map();value='';open=false;listeners=new Map();classList={add(){}};
+ getAttribute(name){return this.attrs.get(name)??null;}hasAttribute(name){return this.attrs.has(name);}setAttribute(name,value){this.attrs.set(name,value);}
+ querySelectorAll(){return [];}contains(){return false;}closest(){return this;}focus(){}getBoundingClientRect(){return {top:800};}setSelectionRange(){}replaceChildren(){}
+ addEventListener(name,handler){this.listeners.set(name,handler);}removeEventListener(name){this.listeners.delete(name);}emit(name,target){this.listeners.get(name)?.({target,preventDefault(){}});}
+}
+class InputStub extends NodeStub{}class SelectStub extends NodeStub{}class ButtonStub extends NodeStub{}class FormStub extends NodeStub{}
+class ContainerStub extends NodeStub {
+ closestSelector='';closest(selector){this.closestSelector=selector;return this;}
+ id='test-charging';html='';nodes=new Map();focuses=[];scrolls=[];scrollTop=100;
+ set innerHTML(value){this.html=value;this.nodes.clear();for(const tag of value.match(/<(?:input|select|details|div|h4|button)\b[^>]*>/g)??[]){const key=/\b(data-charging-(?:limit|insertion|panel|detour-compare|result-heading))\b/.exec(tag)?.[1];if(!key)continue;const node=tag.startsWith('<input')?new InputStub():tag.startsWith('<select')?new SelectStub():tag.startsWith('<button')?new ButtonStub():new NodeStub(),id=/data-charging-result-heading="([^"]+)"/.exec(tag)?.[1];node.value=tag.startsWith('<select')?(/<option value="([^"]*)"[^>]* selected/.exec(value)?.[1]??'0'):/value="([^"]*)"/.exec(tag)?.[1]??'';node.open=/\sopen(?:\s|>)/.test(tag);node.focus=options=>this.focuses.push({key,id,options});this.nodes.set(id?`[${key}="${id}"]`:`[${key}]`,node);}}
+ get innerHTML(){return this.html;}querySelector(selector){return this.nodes.get(selector)??null;}getBoundingClientRect(){return {top:50};}scrollTo(options){this.scrolls.push(options);}
+}
+function uiHarness(context){
+ context.mock.timers.enable({apis:['Date','setTimeout'],now});const names=['fetch','navigator','Element','HTMLElement','HTMLInputElement','HTMLSelectElement','HTMLButtonElement','HTMLFormElement','document','window'],saved=new Map(names.map(name=>[name,Object.getOwnPropertyDescriptor(globalThis,name)])),events=new EventTarget(),container=new ContainerStub();
+ const globals={fetch:async()=>({ok:true,json:async()=>response()}),navigator:{onLine:true},Element:NodeStub,HTMLElement:NodeStub,HTMLInputElement:InputStub,HTMLSelectElement:SelectStub,HTMLButtonElement:ButtonStub,HTMLFormElement:FormStub,document:{activeElement:null},window:events};for(const [name,value]of Object.entries(globals))Object.defineProperty(globalThis,name,{configurable:true,writable:true,value});events.matchMedia=()=>({matches:false});
+ const controller=createChargingComparison({container,getLanguage:()=> 'en',getSnapshot:snapshot,getStations:discovery,onAddStop:()=>true});context.after(()=>{controller.destroy();for(const [name,value]of saved)if(value)Object.defineProperty(globalThis,name,value);else delete globalThis[name];});return {container,controller,events};
+}
+for(const reduced of [false,true])test(`explicit station selection brings insertion into the trip sheet with ${reduced?'reduced':'normal'} motion`,context=>{
+ const {container,controller,events}=uiHarness(context);events.matchMedia=()=>({matches:reduced});assert.equal(controller.selectStation(station(),{requireInsertion:true}),true);assert.deepEqual(container.focuses,[{key:'data-charging-insertion',id:undefined,options:{preventScroll:true}}]);assert.deepEqual(container.scrolls,[{top:798,behavior:reduced?'auto':'smooth'}]);controller.refresh();assert.equal(container.scrolls.length,1);assert.equal(container.focuses.length,1);
+});
+test('successful explicit charging comparison brings the eligible Add result into view without refresh stealing focus',async context=>{
+ const {container,controller}=uiHarness(context);controller.selectStation(station());container.focuses=[];container.scrolls=[];const form=new FormStub();form.setAttribute('data-charging-compare-form','');container.emit('submit',form);for(let i=0;i<12;i++)await Promise.resolve();assert.match(container.html,/data-charging-add=/);assert.deepEqual(container.focuses,[{key:'data-charging-result-heading',id:station().id,options:{preventScroll:true}}]);assert.equal(container.scrolls.length,1);controller.refresh();assert.equal(container.scrolls.length,1);
+});
+
+test('desktop charging handoff scrolls the actual sidebar rather than unbounded trip-sheet content',context=>{
+ const {container,controller,events}=uiHarness(context);events.innerWidth=1440;controller.selectStation(station(),{requireInsertion:true});assert.equal(container.closestSelector,'.journey-sidebar');assert.equal(container.scrolls.length,1);
 });

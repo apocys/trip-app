@@ -15,6 +15,8 @@ Implemented automatic retained-source choice: Find trip options explores hotel o
 
 Miloroute plans the whole journey: roads, tolls, energy, motorway stops, meals, and overnight stays. It presents several feasible alternatives, recommends one, explains the tradeoffs, and keeps the traveller in control.
 
+The [experience roadmap](EXPERIENCE-ROADMAP.md) adds timed lunch/dinner discovery, Google venue details where permitted, an Easy interface and profile-based one-click generation. These stages are planned, not current automatic restaurant recommendations or booking capability. Listed food outlets currently prepare a reviewed service-area break; actual restaurant entrance, hours, suitability and rating identity require additional evidence.
+
 The defining experience is an itinerary built around the traveller's preferred pace. Driving guidance is delegated to the chosen map app. Miloroute preserves the ordered itinerary and provides its own planning, stop selection and explicit trip sharing. The platform has its own visual identity rather than copying Waze's artwork, sounds, map styling, or proprietary assets.
 
 The product hypothesis is that higher energy costs make complete trip economics more valuable. This document does not assume current price increases or claim demonstrated market demand. Validate willingness to use, trust, and pay through real journeys.
