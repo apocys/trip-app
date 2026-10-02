@@ -8,7 +8,7 @@ import {mealAgendaMessages} from './meal-agenda-i18n.mjs';
 const escape=value=>String(value??'').replace(/[&<>"']/g,character=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
 const modes=['suggest','packed','skip'];
 /** Local timing suggestions, never restaurant inventory or concurrent charging/rest. */
-export function createMealAgenda({container,getLanguage,getFoodPreferences=()=>[],onShowMap=_id=>{},onBrowseFood=()=>{},onEditTiming=()=>{}}) {
+export function createMealAgenda({container,getLanguage,getFoodPreferences=()=>[],onShowMap=_id=>{},onFindRestaurants=_id=>{},onBrowseFood=()=>{},onEditTiming=()=>{}}) {
  let context=null,draft=defaultMealPreferences(),signature='',expiryTimer=null,visibleCount=6;
  const language=()=>getLanguage()==='fr'?'fr':'en';
  const t=key=>mealAgendaMessages[language()][key]??key;
@@ -30,7 +30,7 @@ export function createMealAgenda({container,getLanguage,getFoodPreferences=()=>[
  function optionCard(option,recommended,packed){
   const stop=context.stops.find(row=>row.id===option.stopId);if(!stop)return '';
   const link=packed?null:searchLink(stop);
-  return `<div class="meal-stop ${recommended?'meal-stop--recommended':''}" data-meal-option="${escape(stop.id)}"><span class="meal-stop-badge">${icon(recommended?'check':'coffee')}${escape(t(packed?'packedFit':recommended?'pause':'alternatives'))}</span><strong>${escape(humanPlaceLabel(stop.point.label,t('browse')))}</strong><span class="meal-stop-time">${icon('clock')}${escape(clock(option.overlapStartInstant))}–${escape(clock(option.overlapEndInstant))} · ${Math.floor(option.overlapSeconds/60)} min</span><div class="meal-actions"><button type="button" data-meal-map="${escape(stop.id)}">${icon('pin')}${escape(t('map'))}</button>${link?`<a data-meal-search="${escape(stop.id)}" href="${escape(link)}" target="_blank" rel="noopener noreferrer">${icon('external')}${escape(t('reviews'))}</a>`:''}</div></div>`;
+  return `<div class="meal-stop ${recommended?'meal-stop--recommended':''}" data-meal-option="${escape(stop.id)}"><span class="meal-stop-badge">${icon(recommended?'check':'coffee')}${escape(t(packed?'packedFit':recommended?'pause':'alternatives'))}</span><strong>${escape(humanPlaceLabel(stop.point.label,t('browse')))}</strong><span class="meal-stop-time">${icon('clock')}${escape(clock(option.overlapStartInstant))}–${escape(clock(option.overlapEndInstant))} · ${Math.floor(option.overlapSeconds/60)} min</span><div class="meal-actions"><button type="button" data-meal-map="${escape(stop.id)}">${icon('pin')}${escape(t('map'))}</button>${!packed?`<button type="button" data-meal-find="${escape(stop.id)}">${icon('food')}${escape(t('find'))}</button>`:''}${link?`<a data-meal-search="${escape(stop.id)}" href="${escape(link)}" target="_blank" rel="noopener noreferrer">${icon('external')}${escape(t('reviews'))}</a>`:''}</div></div>`;
  }
  function renderResults(){
   const output=query('[data-meal-results]');if(!output)return;
@@ -59,12 +59,13 @@ export function createMealAgenda({container,getLanguage,getFoodPreferences=()=>[
   visibleCount=6;renderResults();
  });
  container.addEventListener('click',event=>{
-  const target=event.target instanceof Element?event.target.closest('[data-meal-map],[data-meal-search],[data-meal-browse],[data-meal-timing],[data-meal-edit],[data-meal-more]'):null;if(!(target instanceof HTMLElement))return;
+  const target=event.target instanceof Element?event.target.closest('[data-meal-map],[data-meal-search],[data-meal-find],[data-meal-browse],[data-meal-timing],[data-meal-edit],[data-meal-more]'):null;if(!(target instanceof HTMLElement))return;
   if(target.hasAttribute('data-meal-timing')){onEditTiming();return;}
   if(target.hasAttribute('data-meal-edit')){const settings=query('[data-meal-settings]');if(settings)settings.open=true;query('[data-meal-config="lunch.start"]')?.focus();return;}
   if(!fresh()){event.preventDefault();renderResults();return;}
   if(target.dataset.mealSearch){const result=assessment();if(!result?.windows.some(window=>window.mode==='suggest'&&window.stopOptions.some(option=>option.meetsMinimum&&option.stopId===target.dataset.mealSearch)))event.preventDefault();return;}
-  if(target.dataset.mealMap){const result=assessment();if(!result?.windows.some(window=>window.stopOptions.some(option=>option.meetsMinimum&&option.stopId===target.dataset.mealMap)))return;onShowMap(target.dataset.mealMap);}
+  if(target.dataset.mealFind){const result=assessment();if(!result?.windows.some(window=>window.mode==='suggest'&&window.stopOptions.some(option=>option.meetsMinimum&&option.stopId===target.dataset.mealFind)))return;onFindRestaurants(target.dataset.mealFind);}
+  else if(target.dataset.mealMap){const result=assessment();if(!result?.windows.some(window=>window.stopOptions.some(option=>option.meetsMinimum&&option.stopId===target.dataset.mealMap)))return;onShowMap(target.dataset.mealMap);}
   else if(target.hasAttribute('data-meal-browse'))onBrowseFood();
   else if(target.hasAttribute('data-meal-more')){const firstNew=visibleCount;visibleCount+=6;renderResults();const heading=container.querySelectorAll('[data-meal-window]')[firstNew]?.querySelector('.meal-window-heading');if(heading instanceof HTMLElement){heading.focus({preventScroll:true});heading.scrollIntoView({block:'nearest',behavior:'auto'});}}
  });

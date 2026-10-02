@@ -95,3 +95,7 @@ Keep quote source, assumptions, observation/retrieval time, cache status, curren
 A 16 GB CX43 with IPv4/backups is approximately €19.69/month; a 32 GB CX53 is €35.89. These are hardware budget examples, **not verified France graph fit**. Include temporary preprocessing compute and graph refresh operations. OSRM alone does not provide current traffic or monetary tolls.
 
 The account/deployment procedure and exact credential switches are in [HERMES-HANDOFF.md](HERMES-HANDOFF.md).
+
+## Restaurant discovery — bounded development source
+
+[Restaurant discovery](RESTAURANT-DISCOVERY.md) uses OpenStreetMap/Overpass listings near a server-owned point on a fresh selected road. It has no paid account integration. Production defaults off; Hermes must select an owned/commercial HTTPS Overpass endpoint and explicitly set `TRIP_RESTAURANTS_ENABLED=true`, `TRIP_RESTAURANT_SOURCE_APPROVED=true`, `TRIP_RESTAURANT_ENDPOINT=https://…/interpreter`. Shared public hosts are rejected in production. These switches are operator attestations, not proof of rights or live acceptance. Add durable distributed limits, monitoring and privacy/source review before hosting; current budgets are process-local. Google venue ratings remain on the separate [experience roadmap](EXPERIENCE-ROADMAP.md#google-ratings-preferred-display-path).

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {groupDiscoveryMarkers} from '../public/discovery-layout.mjs';
+import {normalizeDiscoveries} from '../public/map.mjs';
 
 const bounds={left:0,right:500,top:0,bottom:400};
 const marker=(id,x,y=150,width=44,kind='fuel')=>({id,kind,point:[x,y],width,height:44});
@@ -70,6 +71,31 @@ test('already projected nearby world-copy points group without geographic interp
 test('mixed overlapping report types use a neutral cluster and cannot hide each other',()=>{
   const result=groupDiscoveryMarkers([marker('fuel',150),marker('electric',150,150,44,'charging')],{bounds});
   assert.equal(result.length,1);assert.equal(result[0].kind,'mixed');
+});
+
+test('food discoveries survive the map layout and preserve individual place identity',()=>{
+  const places=normalizeDiscoveries([
+    {id:'food:osm-node-901',kind:'food',label:'Reported restaurant',coordinates:[2.3522,48.8566],badge:'4.8 stars'},
+    {id:'food:osm-way-902',kind:'food',label:'Reported café',coordinates:[2.3532,48.8576],badge:''},
+  ]);
+  assert.equal(places.length,2);assert.ok(places.every(place=>place.badge===''));
+  const markers=places.map((place,index)=>marker(place.id,index?350:100,150,44,place.kind));
+  const before=structuredClone(markers),groups=groupDiscoveryMarkers(markers,{bounds});
+  assert.deepEqual(groups.map(group=>({ids:group.ids,kind:group.kind,cluster:group.cluster,point:group.point})),[
+    {ids:['food:osm-node-901'],kind:'food',cluster:false,point:[100,150]},
+    {ids:['food:osm-way-902'],kind:'food',cluster:false,point:[350,150]},
+  ]);
+  assert.deepEqual(markers,before);
+});
+
+test('overlapping food targets remain reachable in a food or mixed cluster',()=>{
+  const food=[marker('food:osm-node-901',150,150,44,'food'),marker('food:osm-way-902',150,150,44,'food')];
+  const groups=groupDiscoveryMarkers(food,{bounds});
+  assert.equal(groups.length,1);assert.equal(groups[0].kind,'food');assert.equal(groups[0].cluster,true);
+  assert.deepEqual(groups[0].ids,['food:osm-node-901','food:osm-way-902']);
+  const mixed=groupDiscoveryMarkers([...food,marker('fuel:station',150),marker('charging:station',150,150,44,'charging')],{bounds});
+  assert.equal(mixed.length,1);assert.equal(mixed[0].kind,'mixed');assert.equal(mixed[0].ids.length,4);
+  assert.deepEqual(groupDiscoveryMarkers([...food].reverse(),{bounds}),groups);
 });
 
 test('invalid arguments and duplicate identities fail safely with order-independent filtering',()=>{

@@ -37,7 +37,7 @@ function summarize(members,inputIds) {
 }
 
 /**
- * Screen-only grouping: cluster centers represent groups, never station locations.
+ * Screen-only grouping: cluster centers represent groups, never place locations.
  * @param {*} markers
  * @param {{bounds?:{left:number,right:number,top:number,bottom:number},obstacles?:Array<{left:number,right:number,top:number,bottom:number}>,gap?:number}} options
  */
@@ -50,7 +50,7 @@ export function groupDiscoveryMarkers(markers,options={}) {
   for(const marker of markers)if(typeof marker?.id==='string')counts.set(marker.id,(counts.get(marker.id)??0)+1);
   const valid=markers.filter(marker=>marker&&typeof marker.id==='string'&&marker.id.length>0&&marker.id.length<=200
     &&marker.id===marker.id.trim()&&!/[\u0000-\u001f\u007f]/.test(marker.id)&&counts.get(marker.id)===1
-    &&['fuel','charging'].includes(marker.kind)&&Array.isArray(marker.point)&&marker.point.length===2&&marker.point.every(Number.isFinite)
+    &&['fuel','charging','food'].includes(marker.kind)&&Array.isArray(marker.point)&&marker.point.length===2&&marker.point.every(Number.isFinite)
     &&Number.isFinite(marker.width)&&marker.width>=44&&Number.isFinite(marker.height)&&marker.height>=44
     &&fits({...marker,width:44,height:44},bounds,obstacles)).sort((a,b)=>compareIds(a.id,b.id));
   const inputIds=new Set(valid.map(marker=>marker.id));

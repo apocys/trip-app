@@ -57,7 +57,7 @@ export function normalizeDiscoveries(items) {
   const seen=new Set(),result=[];
   const text=(value,limit)=>typeof value==='string'?humanPlaceLabel(value.slice(0,4096).replace(/[\u0000-\u001f\u007f]/g,' ').replace(/<[^>]*>/g,'').replace(/\(?[+-]?\b\d{1,3}(?:\.\d+)?\s*[,;]\s*[+-]?\d{1,3}(?:\.\d+)?\b\)?/g,''),'').replace(/\s+/g,' ').trim().slice(0,limit):'';
   for(const item of items.slice(0,200)){
-    if(!item||typeof item!=='object'||!['fuel','charging'].includes(item.kind)||!validCoordinates(item.coordinates))continue;
+    if(!item||typeof item!=='object'||!['fuel','charging','food'].includes(item.kind)||!validCoordinates(item.coordinates))continue;
     const id=typeof item.id==='string'?item.id.trim():'';
     if(!id||id.length>160||/[\u0000-\u001f\u007f]/.test(item.id)||seen.has(id))continue;
     const label=text(item.label,160);
@@ -261,7 +261,7 @@ export function normalizeDrivingHeading(value) {
 export function createRouteMap(container, options = {}) {
   const labels = {
     mapStopsLabel:'Trip stops',mapOpenStop:'Open stop',
-    discoveryMapLabel:'Reported stations',discoveryGroupTitle:'Reported stations',discoveryGroupNote:'From this search · access and availability unconfirmed.',discoveryFuelGroup:'fuel stations · view options',discoveryChargingGroup:'charging stations · view options',discoveryZoomGroup:'Zoom to these stations',close:'Close',
+    discoveryMapLabel:'Reported places',discoveryGroupTitle:'Reported places',discoveryGroupNote:'From this search · access and availability unconfirmed.',discoveryFuelGroup:'fuel stations · view options',discoveryChargingGroup:'charging stations · view options',discoveryFoodGroup:'food places · view options',discoveryZoomGroup:'Zoom to these places',close:'Close',
     mapLabel: 'Road map. Drag to pan. Use the buttons to zoom.', mapZoomIn: 'Zoom in', mapZoomOut: 'Zoom out', mapFit: 'Fit route',
     mapPickOrigin: 'Choose your departure on the map. Click or press Enter at the centre.',
     mapPickDestination: 'Choose your destination on the map. Click or press Enter at the centre.',
@@ -433,7 +433,7 @@ export function createRouteMap(container, options = {}) {
       }
       node.className=`route-map__discovery route-map__discovery--${item.kind}`;
       node.setAttribute('aria-label',item.badge?`${item.label} · ${item.badge}`:item.label);node.title=item.label;
-      node.firstElementChild.innerHTML=icon(item.kind==='fuel'?'fuel':'bolt');
+      node.firstElementChild.innerHTML=icon(item.kind==='fuel'?'fuel':item.kind==='food'?'food':'bolt');
       node.lastElementChild.textContent=item.badge;node.lastElementChild.hidden=!item.badge;
     }
   }
@@ -464,7 +464,7 @@ export function createRouteMap(container, options = {}) {
     const list=document.createElement('div');list.className='route-map__group-list';
     for(const item of members){
       const button=document.createElement('button');button.type='button';button.dataset.discoveryChoice=item.id;
-      const symbol=document.createElement('span');symbol.className='route-map__group-symbol';symbol.innerHTML=icon(item.kind==='fuel'?'fuel':'bolt');symbol.setAttribute('aria-hidden','true');
+      const symbol=document.createElement('span');symbol.className='route-map__group-symbol';symbol.innerHTML=icon(item.kind==='fuel'?'fuel':item.kind==='food'?'food':'bolt');symbol.setAttribute('aria-hidden','true');
       const copy=document.createElement('span');copy.className='route-map__group-label';copy.textContent=item.label;
       const badge=document.createElement('strong');badge.className='route-map__group-badge';badge.textContent=item.badge;badge.hidden=!item.badge;
       button.append(symbol,copy,badge);list.append(button);
@@ -530,10 +530,10 @@ export function createRouteMap(container, options = {}) {
       }
       node.className=`route-map__discovery route-map__discovery--${group.kind} route-map__discovery-cluster`;
       node.classList.toggle('route-map__discovery--selected',group.ids.includes(selectedDiscoveryId));
-      node.setAttribute('aria-label',`${group.ids.length} ${label(group.kind==='fuel'?'discoveryFuelGroup':group.kind==='charging'?'discoveryChargingGroup':'discoveryGroupTitle')}`);
+      node.setAttribute('aria-label',`${group.ids.length} ${label(group.kind==='fuel'?'discoveryFuelGroup':group.kind==='charging'?'discoveryChargingGroup':group.kind==='food'?'discoveryFoodGroup':'discoveryGroupTitle')}`);
       node.setAttribute('aria-expanded',String(openGroupKey===group.id));node.disabled=false;node.hidden=false;
       node.style.left=`${group.point[0]}px`;node.style.top=`${group.point[1]}px`;
-      node.innerHTML=`${icon(group.kind==='fuel'?'fuel':group.kind==='charging'?'bolt':'pin')}<span aria-hidden="true">${group.ids.length}</span>`;
+      node.innerHTML=`${icon(group.kind==='fuel'?'fuel':group.kind==='charging'?'bolt':group.kind==='food'?'food':'pin')}<span aria-hidden="true">${group.ids.length}</span>`;
     }
     for(const [id,node]of clusterNodes)if(!keys.has(id)){const focused=document.activeElement===node;node.remove();clusterNodes.delete(id);if(focused)viewport.focus({preventScroll:true});}
     renderDiscoveryGroup();

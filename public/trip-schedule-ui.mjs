@@ -10,9 +10,9 @@ const issueKeys={'departure-missing':'scheduleDepartureMissing','local-time-inva
 /** Explicit device-local assumptions; this controller never requests a provider or device.
  * Activity sidecars update the read-only elapsed-time view. Absent entries preserve
  * saved assumptions; explicit unknown entries block later clock projections. */
-export function createTripSchedule({container,t,getLanguage,getStops,getDepartureDate,onDepartureDate,onChange=()=>{},getActivitySeconds=()=>[],mealContainer=null,getFoodPreferences=()=>[],onShowMealStop=()=>{},onBrowseFood=()=>{},onEditTiming=()=>{}}) {
+export function createTripSchedule({container,t,getLanguage,getStops,getDepartureDate,onDepartureDate,onChange=()=>{},getActivitySeconds=()=>[],mealContainer=null,getFoodPreferences=()=>[],onShowMealStop=()=>{},onFindRestaurants=_id=>{},onBrowseFood=()=>{},onEditTiming=()=>{}}) {
  let snapshot=null,settings=emptyTripSchedule(),signature='',inputIssues=new Map(),changeIdentity='';
- const meals=mealContainer?createMealAgenda({container:mealContainer,getLanguage,getFoodPreferences,onShowMap:onShowMealStop,onBrowseFood,onEditTiming}):null;
+ const meals=mealContainer?createMealAgenda({container:mealContainer,getLanguage,getFoodPreferences,onShowMap:onShowMealStop,onFindRestaurants,onBrowseFood,onEditTiming}):null;
  function notify(){const next=JSON.stringify([getDepartureDate(),current(),[...inputIssues]]);if(next!==changeIdentity){changeIdentity=next;onChange();}}
  const q=selector=>container.querySelector(selector);
  const stops=()=>normalizeTripStops(getStops());
@@ -64,7 +64,8 @@ export function createTripSchedule({container,t,getLanguage,getStops,getDepartur
  function input(event){
   const target=event.target;if(!(target instanceof HTMLInputElement||target instanceof HTMLSelectElement))return;
   current();
-  if(target.hasAttribute('data-schedule-date'))onDepartureDate(target.value);
+  const before=JSON.stringify([getDepartureDate(),settings,[...inputIssues]]);
+  if(target.hasAttribute('data-schedule-date')){if(target.value!==getDepartureDate())onDepartureDate(target.value);}
   else if(target.hasAttribute('data-schedule-time'))settings.departureTime=target.value||null;
   else if(target.hasAttribute('data-schedule-zone'))settings.timeZone=target.value;
   else if(target.hasAttribute('data-schedule-break')||target.hasAttribute('data-schedule-next')){
@@ -73,6 +74,9 @@ export function createTripSchedule({container,t,getLanguage,getStops,getDepartur
    if(target.hasAttribute('data-schedule-break')){const raw=target.value.trim(),value=/^[0-9]{1,4}$/.test(raw)?Number(raw):null;row.breakMinutes=value!==null&&value<=1440?value:null;if(raw&&row.breakMinutes===null)inputIssues.set(stop.id,'break-invalid');}
    else {row.nextDepartureLocal=target.value||null;try{normalizeTripSchedule(settings,stops());}catch{row.nextDepartureLocal=null;inputIssues.set(stop.id,'local-time-invalid');}}
   }
+  // The blur change event often repeats the preceding input event. Replacing
+  // meal actions here would detach the button between pointerdown and click.
+  if(before===JSON.stringify([getDepartureDate(),settings,[...inputIssues]]))return;
   renderResult();notify();
  }
  container.addEventListener('input',input);container.addEventListener('change',input);

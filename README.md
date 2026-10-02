@@ -17,6 +17,8 @@ A road-trip companion built around better driving days, worthwhile breaks and a 
 
 **Saved preferences:** keep party, food/stay needs, budgets and reusable vehicle-energy assumptions on this device. Reuse explicitly from the planner or Saved; check starting energy for every trip. [Scope and verification](docs/TRAVELLER-PROFILES.md). Easy mode and one-click generation remain planned.
 
+**Meals:** dated lunch/dinner windows suggest existing pauses. Search food near a selected stop, inspect several reported places and Google review searches, then review access and compare the detour before adding. Hours, dietary suitability, meal prices and imported Google ratings remain unconfirmed. [Restaurant discovery](docs/RESTAURANT-DISCOVERY.md).
+
 ## The full document
 
 Start with the [product specification](docs/PRODUCT.md), then the [architecture and implementation plan](docs/ARCHITECTURE.md).

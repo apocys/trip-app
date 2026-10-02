@@ -1,0 +1,173 @@
+{
+  "checkedAt": "2026-10-02T23:01:02.629Z",
+  "fixtureOnly": true,
+  "scope": "Served production controllers with isolated TEST ONLY restaurant, address and road adapters. Google/contact links inspected without requesting external pages. No actual provider imagery, venue hours, Google ratings, booking, device or navigation acceptance.",
+  "sourceHashes": {
+    "public/app.js": "d0e2c3502a1f21860a5ad49414aa598b5580d80a17c1edcb88599ce161876bc0",
+    "public/index.html": "c19d5960ad766d8b47b7c5219d8ab9c0dc13273695e3a5091afd87e3faedf6de",
+    "public/sw.js": "ac01958fbcf18c49f8a61967f2148d78f35091fc1e89175cdc094071f1cb20b3",
+    "public/map.mjs": "31a2ed360e63e203c56e4e607eaad341b8444227577184ab191417a0604da7ab",
+    "public/map.css": "bb79b541af93df163c85c35c7fed7fbee83b5431c9cc1485dcc95f448ce7783a",
+    "public/discovery-layout.mjs": "bad92a87005a2eb38b804f6379e3fbc5d47474b5e4833aa09676d9b20c2ca1a3",
+    "public/restaurant-search.mjs": "82a9153233aec6109b54cd56298344cdfb887a9c10771bf6aeda0b20e6be5d23",
+    "public/restaurant-search-ui.mjs": "767f2aeed695bf6a7c6d140a8e26d377a093bf757985112b03cab014f2089818",
+    "public/restaurant-search-i18n.mjs": "c0147e5bab12b917769d886077578daa56699a75ca9554da63ef47ec97a27193",
+    "public/restaurant-search.css": "fe71fa226e803ce9c8a24f58c211c0e463889701c3ccce9469b2ca288d5accc8",
+    "public/meal-agenda-ui.mjs": "ec09e81149cc27b12bd85eea9f2a4f2d429840482c1aaecd555ab0515d382e80",
+    "public/trip-schedule-ui.mjs": "214dd03f7fd62582aee0ab11abd0030153997d2341902bd114a21afe0f9606dc",
+    "public/area-comparison-ui.mjs": "c76261a4723c30566b9c514fff6638e9e0acafc1225d659d5d18cd2c1525d43c",
+    "server/app.mjs": "585aeebfba3b07acbd4f62653fca1558d63c5cd8e8a3858269c684b39da419f0",
+    "server/live-trip.mjs": "c2393da2ab5078bdc5d8ac750d65f5e99d740a4ad06b29e6053bef3eee19cca5",
+    "server/restaurant-search.mjs": "37a8ff3f17f345bac2672c7a61616a990e5df70ecc7a45400e6a419df909bec3",
+    "server/restaurants.mjs": "379e851cde5f6b06db382b2c76e81be6be1bdfbbf1e4e83ea00f3695b89cd265",
+    "scripts/restaurant-search-browser-check.mjs": "81628e99ca73a7a92e7e870dcf92e93935c2ca1b6598cdc4e83b505405a24fe6"
+  },
+  "hashesMatch": true,
+  "checks": [
+    {
+      "name": "Discovery requires a fresh precise road and deliberate search",
+      "result": "pass",
+      "evidence": "No restaurant request runs on initial load, point selection or road calculation; the finder appears only with precise road context."
+    },
+    {
+      "name": "Multiple sourced choices retain honest venue limits and contacts",
+      "result": "pass",
+      "evidence": "Three named TEST ONLY listings render with exact OSM links, reported contact links, unknown ratings/dietary suitability and explicit geometry centre/entrance uncertainty. Google review search URL is inspected without requesting Google content."
+    },
+    {
+      "name": "Origin and bounded radius edits revoke the previous list",
+      "result": "pass",
+      "evidence": "Changing point or radius immediately removes prior choices; only explicit new searches use exact stored origin and 500m radius."
+    },
+    {
+      "name": "Responsive sourced choices en/320",
+      "result": "pass",
+      "evidence": "Three options fit without coordinate labels or horizontal overflow; controls are 44px, an actual unobstructed map action reveals the food marker, and its callback opens/focuses the matching venue card."
+    },
+    {
+      "name": "Responsive sourced choices en/390",
+      "result": "pass",
+      "evidence": "Three options fit without coordinate labels or horizontal overflow; controls are 44px, an actual unobstructed map action reveals the food marker, and its callback opens/focuses the matching venue card."
+    },
+    {
+      "name": "Responsive sourced choices en/1440",
+      "result": "pass",
+      "evidence": "Three options fit without coordinate labels or horizontal overflow; controls are 44px, an actual unobstructed map action reveals the food marker, and its callback opens/focuses the matching venue card."
+    },
+    {
+      "name": "Responsive sourced choices fr/320",
+      "result": "pass",
+      "evidence": "Three options fit without coordinate labels or horizontal overflow; controls are 44px, an actual unobstructed map action reveals the food marker, and its callback opens/focuses the matching venue card."
+    },
+    {
+      "name": "Responsive sourced choices fr/390",
+      "result": "pass",
+      "evidence": "Three options fit without coordinate labels or horizontal overflow; controls are 44px, an actual unobstructed map action reveals the food marker, and its callback opens/focuses the matching venue card."
+    },
+    {
+      "name": "Responsive sourced choices fr/1440",
+      "result": "pass",
+      "evidence": "Three options fit without coordinate labels or horizontal overflow; controls are 44px, an actual unobstructed map action reveals the food marker, and its callback opens/focuses the matching venue card."
+    },
+    {
+      "name": "Venue review, explicit access acknowledgement, detour comparison and Add",
+      "result": "pass",
+      "evidence": "Choosing does not route or insert automatically. Exact human label/point and reported phone reach the break review; Compare stays disabled until acknowledgement. Actual HTTP detour assessment precedes one planned break, and explicit road recheck uses its exact coordinates."
+    },
+    {
+      "name": "Lunch pause invokes discovery at the exact timed waypoint",
+      "result": "pass",
+      "evidence": "A declared 11:00 departure and 45-minute selected pause creates an actionable lunch option. Find near this stop sends waypoint index 0, rather than an invented along-road restaurant location."
+    },
+    {
+      "name": "Cancellation ignores a late source reply",
+      "result": "pass",
+      "evidence": "A held server fixture completes after client cancellation without restoring cards or map authority; focus returns to Find."
+    },
+    {
+      "name": "Pending radius changes invalidate reply and preserve field focus",
+      "result": "pass",
+      "evidence": "Changing radius aborts the client request; its later response is discarded. The select retains focus and the next explicit search uses 2km."
+    },
+    {
+      "name": "Food profile edit revokes pending choices without dietary inference",
+      "result": "pass",
+      "evidence": "Changing the saved trip preference during a held response prevents old choices returning. A new search still labels dietary suitability unknown."
+    },
+    {
+      "name": "Empty, disabled and busy source states never become recommendations",
+      "result": "pass",
+      "evidence": "Explicit no-data, disabled and busy replies remain clear states with zero selectable listings."
+    },
+    {
+      "name": "Original source deadline revokes venue authority with real elapsed time",
+      "result": "pass",
+      "evidence": "A fixture fetched 14m56s ago expires in four seconds; its existing list and map actions disappear without patching clocks or refreshing the source date."
+    },
+    {
+      "name": "Offline and hidden-page lifecycle clear selectable source results",
+      "result": "pass",
+      "evidence": "Offline removes cards and disables Find. Returning online requires explicit search, and pagehide/pageshow cannot restore old options."
+    },
+    {
+      "name": "Eight-stop capacity blocks another venue insertion",
+      "result": "pass",
+      "evidence": "An actual eight-stop trip may inspect nearby source listings, but every Review & compare action is disabled with the explicit capacity reason."
+    }
+  ],
+  "counts": {
+    "groups": 18,
+    "restaurantQueries": 16,
+    "roadQueries": 5,
+    "httpRequests": 37,
+    "paidCalls": 0,
+    "gpsCalls": 0
+  },
+  "externalBrowserResources": "blocked",
+  "physicalDevice": false,
+  "errors": [],
+  "verification": {
+    "nodeTests": {
+      "passed": 1264,
+      "failed": 0,
+      "skipped": 0
+    },
+    "typecheck": "pass",
+    "lint": {
+      "result": "pass",
+      "files": 290
+    },
+    "build": "pass",
+    "configurationOnlyProductionPreflight": "defaults off; explicit unapproved source fails closed; no upstream calls",
+    "localPreview": {
+      "servedSourceHashesMatched": 9,
+      "restaurantEndpointRejectsInvalidBody": 400,
+      "productionReady": false,
+      "deploymentConfigured": false
+    }
+  },
+  "regressions": {
+    "mealAgenda": {
+      "groups": 16,
+      "report": "restaurant-meal-regression.json",
+      "checkedAt": "2026-10-02T23:01:29.830Z"
+    },
+    "tripSchedule": {
+      "groups": 18,
+      "report": "restaurant-schedule-regression.json",
+      "checkedAt": "2026-10-02T23:01:38.452Z"
+    },
+    "foodChargingSelection": {
+      "groups": 7,
+      "report": "restaurant-selection-regression.json",
+      "checkedAt": "2026-10-02T23:02:12.831Z"
+    }
+  },
+  "publicSourceProbe": {
+    "status": "unavailable",
+    "candidateCount": 0,
+    "attempts": 1,
+    "report": "restaurant-public-source-probe.json",
+    "scope": "One public-landmark development-source request; no retries. Actual source availability not established."
+  }
+}

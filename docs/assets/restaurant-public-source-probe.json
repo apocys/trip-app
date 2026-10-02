@@ -1,0 +1,18 @@
+{
+  "checkedAt": "2026-10-02T22:48:39.261Z",
+  "location": "Tour Eiffel public landmark",
+  "radiusMeters": 500,
+  "status": "unavailable",
+  "source": {
+    "name": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/copyright",
+    "attribution": "© OpenStreetMap contributors · ODbL"
+  },
+  "fetchedAt": null,
+  "osmBaseAt": null,
+  "coverage": "limited",
+  "truncated": false,
+  "candidateCount": 0,
+  "namedChoices": [],
+  "scope": "Single actual development-source request at a public landmark; no private location, Google content, road detour, booking or production/device acceptance."
+}

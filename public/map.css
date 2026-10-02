@@ -47,3 +47,5 @@
 .route-map__stop:hover{background:#376753}.route-map__stop--selected{background:#bd754f;box-shadow:0 0 0 3px #bd754f38,0 3px 9px #172c3944}.route-map__stop--selected:hover{background:#9f603f}
 .route-map__stop:focus-visible{outline:3px solid #355fbd;outline-offset:3px}.route-map__stop[hidden],.route-map__stops[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){.route-map__stop{transition:none}}
+
+.route-map__discovery--food{color:#9a4b43}.route-map__discovery--food:hover{background:#fff0e9}.route-map__discovery--food.route-map__discovery--selected{background:#9a4b43;color:#fff;box-shadow:0 0 0 3px #9a4b4338,0 3px 9px #172c3944}.route-map__discovery--food.route-map__discovery--selected:hover{background:#783b34}.route-map__discovery-cluster.route-map__discovery--food{outline-color:#9a4b4325}

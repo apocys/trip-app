@@ -159,6 +159,15 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
         try{const result=await (url.pathname==='/api/itinerary-search'?liveServices.itinerarySearch:liveServices.itineraryComparison)(input,{signal:controller.signal});if(!controller.signal.aborted)return json(res,200,result);return;}
         finally{res.removeListener('close',cancelled);}
       }
+      if (url.pathname === '/api/restaurants/search') {
+        if(req.method!=='POST')return fail(res,405,'METHOD_NOT_ALLOWED','Use POST for restaurant discovery.');
+        if(url.search)return fail(res,400,'INVALID_PROVIDER_REQUEST','Restaurant searches do not accept URL parameters.');
+        if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']??''))return fail(res,415,'JSON_REQUIRED','Send this request as application/json.');
+        const origin=req.headers.origin;
+        if(origin&&origin!==`http://${req.headers.host}`&&origin!==`https://${req.headers.host}`)return fail(res,403,'ORIGIN_NOT_ALLOWED','This origin cannot search trip points.');
+        const result=await liveServices.restaurantSearch(await body(req));
+        return json(res,200,result);
+      }
       if (['/api/hotels/search','/api/hotels/detail','/api/trip-estimates','/api/trip-stops','/api/ev/session-estimates','/api/energy-trip','/api/journey-trip','/api/fuel-purchase-plan'].includes(url.pathname)) {
         if(req.method!=='POST')return fail(res,405,'METHOD_NOT_ALLOWED','Use POST for this provider request.');
         if(url.search)return fail(res,400,'INVALID_PROVIDER_REQUEST','Provider requests do not accept URL parameters.');
