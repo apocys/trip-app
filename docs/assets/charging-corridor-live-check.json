@@ -1,0 +1,559 @@
+{
+  "checkedAt": "2026-10-02T03:29:04.284Z",
+  "scope": "Single read-only public-landmark development route plus at most three government reported-charging-directory area queries; no paid or account calls",
+  "origin": "Tour Eiffel, Paris",
+  "destination": "Place Bellecour, Lyon",
+  "production": false,
+  "road": {
+    "httpStatus": 200,
+    "status": "ready",
+    "providerMode": "reference",
+    "source": {
+      "name": "OSRM · FOSSGIS reference server",
+      "url": "https://routing.openstreetmap.de/about.html",
+      "attribution": "© OpenStreetMap contributors · OSRM · FOSSGIS",
+      "fixMapUrl": "https://www.openstreetmap.org/fixthemap"
+    },
+    "routeCount": 2,
+    "fetchedAt": "2026-10-02T03:29:04.746Z",
+    "distanceMeters": 463890,
+    "durationSeconds": 17947
+  },
+  "charging": {
+    "httpStatus": 200,
+    "status": "ready",
+    "scope": "sampled-road-areas",
+    "coverageComplete": false,
+    "queryCount": 3,
+    "stations": [
+      {
+        "id": "FREVZP3F0FDE7946D8464EA74043AB21FC4:3.0671:48.0423",
+        "address": "Rue de l'Artisanat 45320 Courtenay",
+        "city": "Courtenay",
+        "fetchedAt": "2026-10-02T03:29:05.304Z",
+        "sourceUrl": "https://www.data.gouv.fr/datasets/6818bce2d9af175f6e01a1b2/",
+        "points": [
+          {
+            "id": "FREVZECUCA2",
+            "connectors": [
+              "ccs"
+            ],
+            "powerKw": 180,
+            "availability": "unknown",
+            "availabilityFreshness": "stale",
+            "availabilityObservedAt": "2026-09-29 13:20:27+00:00",
+            "dynamicFetchedAt": "2026-10-02T03:29:07.855Z",
+            "dynamicSourceUrl": "https://transport.data.gouv.fr/datasets/beta-bases-nationales-des-points-de-recharge-pour-vehicules-electriques-en-france-irve"
+          },
+          {
+            "id": "FREVZECUCA1",
+            "connectors": [
+              "ccs"
+            ],
+            "powerKw": 180,
+            "availability": "unknown",
+            "availabilityFreshness": "stale",
+            "availabilityObservedAt": "2026-10-01 08:52:27+00:00",
+            "dynamicFetchedAt": "2026-10-02T03:29:07.855Z",
+            "dynamicSourceUrl": "https://transport.data.gouv.fr/datasets/beta-bases-nationales-des-points-de-recharge-pour-vehicules-electriques-en-france-irve"
+          },
+          {
+            "id": "FREVZECREE1",
+            "connectors": [
+              "ccs"
+            ],
+            "powerKw": 180,
+            "availability": "unknown",
+            "availabilityFreshness": "stale",
+            "availabilityObservedAt": "2026-10-01 09:55:43+00:00",
+            "dynamicFetchedAt": "2026-10-02T03:29:07.855Z",
+            "dynamicSourceUrl": "https://transport.data.gouv.fr/datasets/beta-bases-nationales-des-points-de-recharge-pour-vehicules-electriques-en-france-irve"
+          },
+          {
+            "id": "FREVZECREE2",
+            "connectors": [
+              "ccs"
+            ],
+            "powerKw": 180,
+            "availability": "unknown",
+            "availabilityFreshness": "stale",
+            "availabilityObservedAt": "2026-10-01 15:22:46+00:00",
+            "dynamicFetchedAt": "2026-10-02T03:29:07.855Z",
+            "dynamicSourceUrl": "https://transport.data.gouv.fr/datasets/beta-bases-nationales-des-points-de-recharge-pour-vehicules-electriques-en-france-irve"
+          },
+          {
+            "id": "FREVZEEFSA1",
+            "connectors": [
+              "type2"
+            ],
+            "powerKw": 22,
+            "availability": "unknown",
+            "availabilityFreshness": "stale",
+            "availabilityObservedAt": "2026-10-01 14:07:04+00:00",
+            "dynamicFetchedAt": "2026-10-02T03:29:07.855Z",
+            "dynamicSourceUrl": "https://transport.data.gouv.fr/datasets/beta-bases-nationales-des-points-de-recharge-pour-vehicules-electriques-en-france-irve"
+          }
+        ],
+        "distanceAlongRouteMeters": 117460,
+        "distanceFromRouteMeters": 2624,
+        "routeReachability": "unknown"
+      },
+      {
+        "id": "FRMFCPCOURTENAY:3.0964:48.0613",
+        "address": "1 Parc Logistique Sud Ile de France 89150 Savigny-sur-Clairis",
+        "city": "Savigny-sur-Clairis",
+        "fetchedAt": "2026-10-02T03:29:05.304Z",
+        "sourceUrl": "https://www.data.gouv.fr/datasets/6818bce2d9af175f6e01a1b2/",
+        "points": [
+          {
+            "id": "FRMFCECOURTENAY121",
+            "connectors": [
+              "ccs"
+            ],
+            "powerKw": 320,
+            "availability": "unknown",
+            "availabilityFreshness": "stale",
+            "availabilityObservedAt": "2026-10-01 21:58:06+00:00",
+            "dynamicFetchedAt": "2026-10-02T03:29:07.855Z",
+            "dynamicSourceUrl": "https://transport.data.gouv.fr/datasets/beta-bases-nationales-des-points-de-recharge-pour-vehicules-electriques-en-france-irve"
+          },
+          {
+            "id": "FRMFCECOURTENAY122",
+            "connectors": [
+              "ccs"
+            ],
+            "powerKw": 320,
+            "availability": "unknown",
+            "availabilityFreshness": "stale",
+            "availabilityObservedAt": "2026-10-01 21:58:06+00:00",
+            "dynamicFetchedAt": "2026-10-02T03:29:07.855Z",
+            "dynamicSourceUrl": "https://transport.data.gouv.fr/datasets/beta-bases-nationales-des-points-de-recharge-pour-vehicules-electriques-en-france-irve"
+          },
+          {
+            "id": "FRMFCECOURTENAY566",
+            "connectors": [
+              "ccs"
+            ],
+            "powerKw": 320,
+            "availability": "unknown",
+            "availabilityFreshness": "stale",
+            "availabilityObservedAt": "2026-10-01 21:58:54+00:00",
+            "dynamicFetchedAt": "2026-10-02T03:29:07.855Z",
+            "dynamicSourceUrl": "https://transport.data.gouv.fr/datasets/beta-bases-nationales-des-points-de-recharge-pour-vehicules-electriques-en-france-irve"
+          },
+          {
+            "id": "FRMFCECOURTENAY343",
+            "connectors": [
+              "ccs"
+            ],
+            "powerKw": 320,
+            "availability": "unknown",
+            "availabilityFreshness": "stale",
+            "availabilityObservedAt": "2026-10-01 22:05:53+00:00",
+            "dynamicFetchedAt": "2026-10-02T03:29:07.855Z",
+            "dynamicSourceUrl": "https://transport.data.gouv.fr/datasets/beta-bases-nationales-des-points-de-recharge-pour-vehicules-electriques-en-france-irve"
+          },
+          {
+            "id": "FRMFCECOURTENAY7",
+            "connectors": [
+              "type2"
+            ],
+            "powerKw": 22.08,
+            "availability": "unknown",
+            "availabilityFreshness": "stale",
+            "availabilityObservedAt": "2026-10-02 00:28:07+00:00",
+            "dynamicFetchedAt": "2026-10-02T03:29:07.855Z",
+            "dynamicSourceUrl": "https://transport.data.gouv.fr/datasets/beta-bases-nationales-des-points-de-recharge-pour-vehicules-electriques-en-france-irve"
+          },
+          {
+            "id": "FRMFCECOURTENAY344",
+            "connectors": [
+              "ccs"
+            ],
+            "powerKw": 320,
+            "availability": "unknown",
+            "availabilityFreshness": "stale",
+            "availabilityObservedAt": "2026-10-01 22:05:53+00:00",
+            "dynamicFetchedAt": "2026-10-02T03:29:07.855Z",
+            "dynamicSourceUrl": "https://transport.data.gouv.fr/datasets/beta-bases-nationales-des-points-de-recharge-pour-vehicules-electriques-en-france-irve"
+          },
+          {
+            "id": "FRMFCECOURTENAY565",
+            "connectors": [
+              "ccs"
+            ],
+            "powerKw": 320,
+            "availability": "unknown",
+            "availabilityFreshness": "stale",
+            "availabilityObservedAt": "2026-10-01 21:58:54+00:00",
+            "dynamicFetchedAt": "2026-10-02T03:29:07.855Z",
+            "dynamicSourceUrl": "https://transport.data.gouv.fr/datasets/beta-bases-nationales-des-points-de-recharge-pour-vehicules-electriques-en-france-irve"
+          }
+        ],
+        "distanceAlongRouteMeters": 117564,
+        "distanceFromRouteMeters": 403,
+        "routeReachability": "unknown"
+      },
+      {
+        "id": "FREVZPE1ECBE2B195F42949F1DD8C53B022:4.1254:47.4993",
+        "address": "Route de Vieux Château 21460 Toutry",
+        "city": "Toutry",
+        "fetchedAt": "2026-10-02T03:29:08.092Z",
+        "sourceUrl": "https://www.data.gouv.fr/datasets/6818bce2d9af175f6e01a1b2/",
+        "points": [
+          {
+            "id": "FREVZECAMA1",
+            "connectors": [
+              "type2"
+            ],
+            "powerKw": 22,
+            "availability": "unknown",
+            "availabilityFreshness": "stale",
+            "availabilityObservedAt": "2026-09-04 14:21:32+00:00",
+            "dynamicFetchedAt": "2026-10-02T03:29:07.855Z",
+            "dynamicSourceUrl": "https://transport.data.gouv.fr/datasets/beta-bases-nationales-des-points-de-recharge-pour-vehicules-electriques-en-france-irve"
+          },
+          {
+            "id": "FREVZEDEYA1",
+            "connectors": [
+              "ccs"
+            ],
+            "powerKw": 50,
+            "availability": "unknown",
+            "availabilityFreshness": "stale",
+            "availabilityObservedAt": "2026-09-30 18:59:31+00:00",
+            "dynamicFetchedAt": "2026-10-02T03:29:07.855Z",
+            "dynamicSourceUrl": "https://transport.data.gouv.fr/datasets/beta-bases-nationales-des-points-de-recharge-pour-vehicules-electriques-en-france-irve"
+          },
+          {
+            "id": "FREVZEDEYA2",
+            "connectors": [
+              "ccs"
+            ],
+            "powerKw": 50,
+            "availability": "unknown",
+            "availabilityFreshness": "stale",
+            "availabilityObservedAt": "2026-09-26 15:15:16+00:00",
+            "dynamicFetchedAt": "2026-10-02T03:29:07.855Z",
+            "dynamicSourceUrl": "https://transport.data.gouv.fr/datasets/beta-bases-nationales-des-points-de-recharge-pour-vehicules-electriques-en-france-irve"
+          }
+        ],
+        "distanceAlongRouteMeters": 226544,
+        "distanceFromRouteMeters": 533,
+        "routeReachability": "unknown"
+      },
+      {
+        "id": "FRBFCPVDWBX:4.1746:47.5058",
+        "address": "31 Rue des Forges 21247 EPOISSES",
+        "city": "Époisses",
+        "fetchedAt": "2026-10-02T03:29:08.092Z",
+        "sourceUrl": "https://www.data.gouv.fr/datasets/6818bce2d9af175f6e01a1b2/",
+        "points": [
+          {
+            "id": "FRBFCEVDWBX2",
+            "connectors": [
+              "domestic",
+              "type2"
+            ],
+            "powerKw": 22,
+            "availability": "unknown",
+            "availabilityFreshness": "stale",
+            "availabilityObservedAt": "2026-09-29 02:01:15.514742+00:00",
+            "dynamicFetchedAt": "2026-10-02T03:29:07.855Z",
+            "dynamicSourceUrl": "https://transport.data.gouv.fr/datasets/beta-bases-nationales-des-points-de-recharge-pour-vehicules-electriques-en-france-irve"
+          },
+          {
+            "id": "FRBFCEVDWBX1",
+            "connectors": [
+              "domestic",
+              "type2"
+            ],
+            "powerKw": 22,
+            "availability": "unknown",
+            "availabilityFreshness": "stale",
+            "availabilityObservedAt": "2026-09-29 02:01:15.578687+00:00",
+            "dynamicFetchedAt": "2026-10-02T03:29:07.855Z",
+            "dynamicSourceUrl": "https://transport.data.gouv.fr/datasets/beta-bases-nationales-des-points-de-recharge-pour-vehicules-electriques-en-france-irve"
+          }
+        ],
+        "distanceAlongRouteMeters": 230053,
+        "distanceFromRouteMeters": 2451,
+        "routeReachability": "unknown"
+      },
+      {
+        "id": "FRECHPCGSDS:4.8324:46.7725",
+        "address": "95 rue Auguste Martin 71100 SAINT-RÉMY",
+        "city": "Saint-Rémy",
+        "fetchedAt": "2026-10-02T03:29:09.269Z",
+        "sourceUrl": "https://www.data.gouv.fr/datasets/6818bce2d9af175f6e01a1b2/",
+        "points": [
+          {
+            "id": "FRECHECGSDS2",
+            "connectors": [
+              "type2"
+            ],
+            "powerKw": 22,
+            "availability": "unknown",
+            "availabilityFreshness": "stale",
+            "availabilityObservedAt": "2026-10-01 02:01:32.987330+00:00",
+            "dynamicFetchedAt": "2026-10-02T03:29:07.855Z",
+            "dynamicSourceUrl": "https://transport.data.gouv.fr/datasets/beta-bases-nationales-des-points-de-recharge-pour-vehicules-electriques-en-france-irve"
+          }
+        ],
+        "distanceAlongRouteMeters": 339731,
+        "distanceFromRouteMeters": 897,
+        "routeReachability": "unknown"
+      },
+      {
+        "id": "FRETIP71475A:4.8432:46.7692",
+        "address": "20 Rte de Lyon 71100 Saint-Rémy",
+        "city": "Saint-Rémy",
+        "fetchedAt": "2026-10-02T03:29:09.269Z",
+        "sourceUrl": "https://www.data.gouv.fr/datasets/64493602aee955d13a3edde5/",
+        "points": [
+          {
+            "id": "FRETIE71475A11",
+            "connectors": [
+              "ccs"
+            ],
+            "powerKw": 150,
+            "availability": "unknown",
+            "availabilityFreshness": "stale",
+            "availabilityObservedAt": "2026-10-01 16:39:39+00:00",
+            "dynamicFetchedAt": "2026-10-02T03:29:07.855Z",
+            "dynamicSourceUrl": "https://transport.data.gouv.fr/datasets/beta-bases-nationales-des-points-de-recharge-pour-vehicules-electriques-en-france-irve"
+          }
+        ],
+        "distanceAlongRouteMeters": 340408,
+        "distanceFromRouteMeters": 1506,
+        "routeReachability": "unknown"
+      },
+      {
+        "id": "FRALLPGO000899:4.8606:46.7722",
+        "address": "Rue Thomas Dumorey",
+        "city": "Chalon-sur-Saône",
+        "fetchedAt": "2026-10-02T03:29:09.269Z",
+        "sourceUrl": "https://www.data.gouv.fr/datasets/6818bce2d9af175f6e01a1b2/",
+        "points": [
+          {
+            "id": "FRALLEGO4000092",
+            "connectors": [
+              "ccs"
+            ],
+            "powerKw": 200,
+            "availability": "unknown",
+            "availabilityFreshness": "stale",
+            "availabilityObservedAt": "2026-09-16 09:58:25.449357+00:00",
+            "dynamicFetchedAt": "2026-10-02T03:29:07.855Z",
+            "dynamicSourceUrl": "https://transport.data.gouv.fr/datasets/beta-bases-nationales-des-points-de-recharge-pour-vehicules-electriques-en-france-irve"
+          },
+          {
+            "id": "FRALLEGO4000101",
+            "connectors": [
+              "ccs"
+            ],
+            "powerKw": 200,
+            "availability": "unknown",
+            "availabilityFreshness": "stale",
+            "availabilityObservedAt": "2026-09-16 19:18:08.561394+00:00",
+            "dynamicFetchedAt": "2026-10-02T03:29:07.855Z",
+            "dynamicSourceUrl": "https://transport.data.gouv.fr/datasets/beta-bases-nationales-des-points-de-recharge-pour-vehicules-electriques-en-france-irve"
+          },
+          {
+            "id": "FRALLEGO4000112",
+            "connectors": [
+              "domestic",
+              "type2"
+            ],
+            "powerKw": 22,
+            "availability": "unknown",
+            "availabilityFreshness": "stale",
+            "availabilityObservedAt": "2026-10-02 02:57:37.948946+00:00",
+            "dynamicFetchedAt": "2026-10-02T03:29:07.855Z",
+            "dynamicSourceUrl": "https://transport.data.gouv.fr/datasets/beta-bases-nationales-des-points-de-recharge-pour-vehicules-electriques-en-france-irve"
+          }
+        ],
+        "distanceAlongRouteMeters": 340614,
+        "distanceFromRouteMeters": 2851,
+        "routeReachability": "unknown"
+      },
+      {
+        "id": "FRSSDPSAVYBMW711001:4.8601:46.7689",
+        "address": "2 Avenue de l'Automobile, 71100 Chalon-sur-Saône",
+        "city": "Chalon-sur-Saône",
+        "fetchedAt": "2026-10-02T03:29:09.269Z",
+        "sourceUrl": "https://www.data.gouv.fr/datasets/5fd093b73438a6a99bdf3606/",
+        "points": [
+          {
+            "id": "FRSSDE21102A00011201P1",
+            "connectors": [
+              "ccs"
+            ],
+            "powerKw": 50,
+            "availability": "unknown",
+            "availabilityFreshness": "unmatched",
+            "availabilityObservedAt": null,
+            "dynamicFetchedAt": "2026-10-02T03:29:07.855Z",
+            "dynamicSourceUrl": "https://transport.data.gouv.fr/datasets/beta-bases-nationales-des-points-de-recharge-pour-vehicules-electriques-en-france-irve"
+          }
+        ],
+        "distanceAlongRouteMeters": 340926,
+        "distanceFromRouteMeters": 2670,
+        "routeReachability": "unknown"
+      },
+      {
+        "id": "FRIGFPFRAI37:4.8607:46.7684",
+        "address": "4 Rue Louis Alphonse Poitevin 71100 Chalon-sur-Saône",
+        "city": "Chalon-sur-Saône",
+        "fetchedAt": "2026-10-02T03:29:09.269Z",
+        "sourceUrl": "https://www.data.gouv.fr/datasets/69038a9e039343a6da2a2efa/",
+        "points": [
+          {
+            "id": "FRIGFEFRAI3722",
+            "connectors": [
+              "type2"
+            ],
+            "powerKw": 22,
+            "availability": "unknown",
+            "availabilityFreshness": "unmatched",
+            "availabilityObservedAt": null,
+            "dynamicFetchedAt": "2026-10-02T03:29:07.855Z",
+            "dynamicSourceUrl": "https://transport.data.gouv.fr/datasets/beta-bases-nationales-des-points-de-recharge-pour-vehicules-electriques-en-france-irve"
+          },
+          {
+            "id": "FRIGFEFRAI3732",
+            "connectors": [
+              "type2"
+            ],
+            "powerKw": 22,
+            "availability": "unknown",
+            "availabilityFreshness": "unmatched",
+            "availabilityObservedAt": null,
+            "dynamicFetchedAt": "2026-10-02T03:29:07.855Z",
+            "dynamicSourceUrl": "https://transport.data.gouv.fr/datasets/beta-bases-nationales-des-points-de-recharge-pour-vehicules-electriques-en-france-irve"
+          },
+          {
+            "id": "FRIGFEFRAI3742",
+            "connectors": [
+              "ccs"
+            ],
+            "powerKw": 150,
+            "availability": "unknown",
+            "availabilityFreshness": "stale",
+            "availabilityObservedAt": "2026-09-30 06:56:54+00:00",
+            "dynamicFetchedAt": "2026-10-02T03:29:07.855Z",
+            "dynamicSourceUrl": "https://transport.data.gouv.fr/datasets/beta-bases-nationales-des-points-de-recharge-pour-vehicules-electriques-en-france-irve"
+          }
+        ],
+        "distanceAlongRouteMeters": 340992,
+        "distanceFromRouteMeters": 2689,
+        "routeReachability": "unknown"
+      },
+      {
+        "id": "FRVIAP122052:4.8414:46.7601",
+        "address": "Rue Charles Dodille 28, 71100 Saint-Rémy",
+        "city": "Saint-Rémy",
+        "fetchedAt": "2026-10-02T03:29:09.269Z",
+        "sourceUrl": "https://www.data.gouv.fr/datasets/6818bce2d9af175f6e01a1b2/",
+        "points": [
+          {
+            "id": "FRVIAE12346382743",
+            "connectors": [
+              "type2"
+            ],
+            "powerKw": 22,
+            "availability": "unknown",
+            "availabilityFreshness": "stale",
+            "availabilityObservedAt": "2026-09-24 05:26:47+00:00",
+            "dynamicFetchedAt": "2026-10-02T03:29:07.855Z",
+            "dynamicSourceUrl": "https://transport.data.gouv.fr/datasets/beta-bases-nationales-des-points-de-recharge-pour-vehicules-electriques-en-france-irve"
+          }
+        ],
+        "distanceAlongRouteMeters": 341206,
+        "distanceFromRouteMeters": 980,
+        "routeReachability": "unknown"
+      },
+      {
+        "id": "FRECHPCGSYB:4.8601:46.7246",
+        "address": "1 rue de l'église 71240 SAINT-LOUP-DE-VARENNES",
+        "city": "Saint-Loup-de-Varennes",
+        "fetchedAt": "2026-10-02T03:29:09.269Z",
+        "sourceUrl": "https://www.data.gouv.fr/datasets/6818bce2d9af175f6e01a1b2/",
+        "points": [
+          {
+            "id": "FRECHECGSYB2",
+            "connectors": [
+              "domestic",
+              "type2"
+            ],
+            "powerKw": 22,
+            "availability": "unknown",
+            "availabilityFreshness": "stale",
+            "availabilityObservedAt": "2026-10-01 19:16:11.283204+00:00",
+            "dynamicFetchedAt": "2026-10-02T03:29:07.855Z",
+            "dynamicSourceUrl": "https://transport.data.gouv.fr/datasets/beta-bases-nationales-des-points-de-recharge-pour-vehicules-electriques-en-france-irve"
+          }
+        ],
+        "distanceAlongRouteMeters": 345135,
+        "distanceFromRouteMeters": 1694,
+        "routeReachability": "unknown"
+      },
+      {
+        "id": "FRECHPCGVIR:4.8759:46.7118",
+        "address": "21 rue du 8 mai 1945 71240 Varennes-le-Grand",
+        "city": "Varennes-le-Grand",
+        "fetchedAt": "2026-10-02T03:29:09.269Z",
+        "sourceUrl": "https://www.data.gouv.fr/datasets/6818bce2d9af175f6e01a1b2/",
+        "points": [
+          {
+            "id": "FRECHECGVIR2",
+            "connectors": [
+              "domestic",
+              "type2"
+            ],
+            "powerKw": 22,
+            "availability": "unknown",
+            "availabilityFreshness": "stale",
+            "availabilityObservedAt": "2026-10-01 02:01:35.402740+00:00",
+            "dynamicFetchedAt": "2026-10-02T03:29:07.855Z",
+            "dynamicSourceUrl": "https://transport.data.gouv.fr/datasets/beta-bases-nationales-des-points-de-recharge-pour-vehicules-electriques-en-france-irve"
+          }
+        ],
+        "distanceAlongRouteMeters": 346664,
+        "distanceFromRouteMeters": 2685,
+        "routeReachability": "unknown"
+      }
+    ],
+    "sampledAreas": [
+      {
+        "progress": 0.25,
+        "radiusKm": 10,
+        "status": "ready",
+        "fetchedAt": "2026-10-02T03:29:05.304Z",
+        "totalReportedRowsInBoundingBox": 28,
+        "returnedReportedRows": 28,
+        "truncated": false
+      },
+      {
+        "progress": 0.5,
+        "radiusKm": 10,
+        "status": "ready",
+        "fetchedAt": "2026-10-02T03:29:08.092Z",
+        "totalReportedRowsInBoundingBox": 14,
+        "returnedReportedRows": 14,
+        "truncated": false
+      },
+      {
+        "progress": 0.75,
+        "radiusKm": 10,
+        "status": "ready",
+        "fetchedAt": "2026-10-02T03:29:09.269Z",
+        "totalReportedRowsInBoundingBox": 461,
+        "returnedReportedRows": 100,
+        "truncated": true
+      }
+    ],
+    "privateStationTicket": true,
+    "fetchedAt": "2026-10-02T03:29:05.304Z"
+  }
+}

@@ -1,5 +1,6 @@
 import {humanPlaceLabel} from './map.mjs';
 import {MAX_TRIP_STOPS} from './trip-stops.mjs';
+import {roadSearchIdentity} from './road-search.mjs';
 
 export const CHARGING_DIRECTORY_SOURCE = 'https://odre.opendatasoft.com/explore/dataset/bornes-irve/';
 export const CHARGING_CONNECTORS = Object.freeze(['any','ccs','type2','chademo','domestic','other']);
@@ -85,4 +86,16 @@ export function canAddChargingStop(station,stops,filters={}) {
   return Boolean(selected && Array.isArray(stops) && stops.length < MAX_TRIP_STOPS && chargingPointsMatching(station,filters).length
     && !stops.some(stop => stop?.point?.label === selected.label && coordinates(stop.point.coordinates)
       && stop.point.coordinates[0] === selected.coordinates[0] && stop.point.coordinates[1] === selected.coordinates[1]));
+}
+
+/** An explicit sampled search accepts only the server-held current road identity. */
+export function chargingCorridorRequest(snapshot,options={}) {return roadSearchIdentity(snapshot,options);}
+
+/** Partial or cached corridor discovery never authorizes road or tariff requests. */
+export function chargingCorridorCurrent(data,{now=Date.now()}={}) {
+  const fetched=Date.parse(data?.fetchedAt??''),expiry=Date.parse(data?.stationExpiresAt??'');
+  return data?.searchMode==='corridor'&&data.scope==='sampled-road-areas'&&data.coverageComplete===false
+    &&data.status==='ready'&&data.sourceUrl===CHARGING_DIRECTORY_SOURCE
+    &&/^[A-Za-z0-9_-]{32}$/.test(data.stationToken??'')&&Number.isFinite(fetched)&&fetched<=now
+    &&now<Math.min(expiry,fetched+600000);
 }

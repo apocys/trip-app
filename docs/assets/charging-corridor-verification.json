@@ -1,0 +1,545 @@
+{
+  "checkedAt": "2026-10-02T03:35:00.967451+00:00",
+  "scope": "Source-backed sampled charging discovery and planning; TEST ONLY served Chromium fixtures, plus one separately labelled public-source check. No production deployment, physical phone, installed map launch or paid account verification.",
+  "sourceSha256": {
+    "public/app.js": "09dc3bdccfca4e5657a5697162afff4ee7d896069b0ad3ebe1872237a193337d",
+    "public/charging-search.mjs": "73bedd8daa154a8a91ad9d9c2b97569c77a2f163e2e823a3fa8082c611084d42",
+    "public/road-search.mjs": "43012bb4189a4ba6bdbf398473eb328303a37e485d89dfd97a921bc5cd537877",
+    "public/charging-comparison-ui.mjs": "89883b68739b380e6c2ba60b8da51f41bdcbb085030ea81b0923bf4531237383",
+    "public/charging-planning.css": "278d7a89fdc1495efccc9f75ab9c5dd7adfdf384cbd60aaf0bb8798021230686",
+    "public/index.html": "6b4735c7239b6ff74add065e0914cf1b2b3c407544748a6c8466a3a9b7a49e67",
+    "public/sw.js": "aab65f9bc4f1c7957311bfdeec6d31e0b0c6e6549efc766cdda8909e3d393748",
+    "server/app.mjs": "57dac65376bb154a5023e5fa78af11acb4ca60cc5fa64374a81c5fb13cdf2c9b",
+    "server/charging-corridor.mjs": "5bfca3301630f442d1f4b85cfebf373f2075172f426dde1d440c1aed0db34ea0",
+    "server/live-trip.mjs": "013c4d73e31070dfcfd322fe01d94b9ef58281e0467f924df0f90fd979c05015",
+    "server/charging-detours.mjs": "07c267ca3dae20816cfd53c2516ad93f5ffb1cae2d8dad71fa09070216e49562",
+    "shared/road-areas.mjs": "b7b3661b0e9c1fda6d34fe3f04c126c1705ff2c4ed13225c73e4af4828bd0abd",
+    "scripts/charging-corridor-browser-check.mjs": "cf2bfde17dd10c9429bdfc59c6ba0c9ea99c1e3a8cd80e14e2760694f05fb932",
+    "tests/charging-corridor.test.mjs": "d545e05795b7ff0cf7d22cf2510752bbf433012985698bc24bb1f8879de8b055",
+    "tests/charging-corridor-http.test.mjs": "c758fe4afb94327e451370c8db1318a8ebcc5f65fdf6d98393415a28aeaf6524"
+  },
+  "verification": {
+    "nodeTests": 620,
+    "sourceFilesChecked": 174,
+    "typecheck": "pass",
+    "build": "pass; native/test fixture exclusion retained",
+    "whitespace": "pass",
+    "newChargingBrowserGroups": 10,
+    "retainedBrowserGroups": {
+      "nearbyCharging": 11,
+      "chargingComparison": 13,
+      "fuelCorridor": 10,
+      "evEnergy": 14,
+      "discovery": 12,
+      "discoveryClusters": 17,
+      "driving": 11,
+      "fuel": 11,
+      "drivingStretches": 16,
+      "tripSchedule": 18
+    },
+    "totalBrowserGroups": 143,
+    "visualScore": 94,
+    "independentReview": "One original-road lifetime issue found and repaired; aged-source regression RED then GREEN, final66 focused review tests pass. No remaining material finding in reviewed scope."
+  },
+  "browser": {
+    "checkedAt": "2026-10-02T03:33:12.820Z",
+    "scope": "TEST ONLY served Chromium with real route/source registry and charging-detour services; geography/charging adapters are deterministic fixtures and all external requests are blocked",
+    "checks": [
+      {
+        "name": "Confirmed road and explicit charging search",
+        "result": "pass",
+        "evidence": "Opening, precise address selection, planned break, road creation and corridor selection never query charging, tariffs or GPS. Corridor requires a current source-backed road."
+      },
+      {
+        "name": "Bounded source discovery and road progress",
+        "result": "pass",
+        "evidence": "Actual HTTP registration makes three sequential 10km fixture queries. At most12 addresses follow road progress; off-area rows are excluded and repeated source identity deduplicated. Coverage and arrival reachability remain unconfirmed."
+      },
+      {
+        "name": "Same-point connector and power filters",
+        "result": "pass",
+        "evidence": "CCS150 cannot borrow150kW from a different Type2 point. Filters are local and do not query sources. Unknown and five-minute-old occupancy never becomes green current availability."
+      },
+      {
+        "name": "Explicit insertion and actual routed detour",
+        "result": "pass",
+        "evidence": "A corridor Compare action creates a shortlist with an empty focused insertion control, without calls. Only deliberate insertion submits real charging-detour services and measures added driving. Direct corridor Add is absent."
+      },
+      {
+        "name": "Bilingual phone and desktop layouts",
+        "result": "pass",
+        "evidence": "EN/FR at320,390 and1440px show no horizontal overflow. Real44px Compare controls receive center-point hits. Category landing and initial road-progress cards are captured; external tiles/photos are intentionally blocked."
+      },
+      {
+        "name": "Ordered stops, map pointers, handoff and safe save",
+        "result": "pass",
+        "evidence": "Evaluated Add preserves the existing break, invalidates the old road and requires explicit recheck. Four pointers, Google waypoints and three Organic Maps legs preserve order. Save retains reported addresses/provenance and excludes transient occupancy, tariffs and tickets."
+      },
+      {
+        "name": "Actual cancellation and late-response isolation",
+        "result": "pass",
+        "evidence": "Cancel, selected point, connector, vehicle, chosen road, unconfirmed address and offline changes abort owned work. The server observes response-close before held-source release; later sample areas and stale cards stay suppressed."
+      },
+      {
+        "name": "Partial, stale and conflicting identity remain discovery only",
+        "result": "pass",
+        "evidence": "Unavailable sample, cached evidence and a repeated station ID moved outside its original static scope cannot receive a comparison or EV-price ticket. Explicit retry restores fresh source-backed discovery."
+      },
+      {
+        "name": "Actual source and shorter station expiry remove discovery",
+        "result": "pass",
+        "evidence": "Four seconds of real source lifetime clear cards, map markers and comparison controls. Separately, old station evidence shortens stationExpiresAt on a fresh area response; its real timer removes EV pricing eligibility without renewing providers."
+      },
+      {
+        "name": "Real road expiry and motion/device boundaries",
+        "result": "pass",
+        "evidence": "A road with three seconds of real source lifetime aborts held discovery; late reply cannot restore it. Normal Milo loading and reduced-motion layouts complete without passive GPS, paid calls, external requests or browser exceptions."
+      }
+    ],
+    "counts": {
+      "chargingQueries": 30,
+      "roads": 10,
+      "corridorRequests": 16,
+      "detourRequests": 1,
+      "paidCalls": 0
+    },
+    "queries": [
+      {
+        "search": {
+          "coordinates": [
+            4.801815922152835,
+            45.75136241856034
+          ],
+          "radiusKm": 10
+        },
+        "startedAt": 1790911950524
+      },
+      {
+        "search": {
+          "coordinates": [
+            4.852593972216167,
+            45.78945838903758
+          ],
+          "radiusKm": 10
+        },
+        "startedAt": 1790911951526
+      },
+      {
+        "search": {
+          "coordinates": [
+            4.912359497761603,
+            45.80191148141251
+          ],
+          "radiusKm": 10
+        },
+        "startedAt": 1790911952527
+      },
+      {
+        "search": {
+          "coordinates": [
+            4.801403050650006,
+            45.75105266486277
+          ],
+          "radiusKm": 10
+        },
+        "startedAt": 1790911955906
+      },
+      {
+        "search": {
+          "coordinates": [
+            4.801403050650006,
+            45.75105266486277
+          ],
+          "radiusKm": 10
+        },
+        "startedAt": 1790911956906
+      },
+      {
+        "search": {
+          "coordinates": [
+            4.801403050650006,
+            45.75105266486277
+          ],
+          "radiusKm": 10
+        },
+        "startedAt": 1790911957908
+      },
+      {
+        "search": {
+          "coordinates": [
+            4.801403050650006,
+            45.75105266486277
+          ],
+          "radiusKm": 10
+        },
+        "startedAt": 1790911958909
+      },
+      {
+        "search": {
+          "coordinates": [
+            4.801403050650006,
+            45.75105266486277
+          ],
+          "radiusKm": 10
+        },
+        "startedAt": 1790911959910
+      },
+      {
+        "search": {
+          "coordinates": [
+            4.801403050650006,
+            45.75105266486277
+          ],
+          "radiusKm": 10
+        },
+        "startedAt": 1790911960910
+      },
+      {
+        "search": {
+          "coordinates": [
+            4.801403050650006,
+            45.75105266486277
+          ],
+          "radiusKm": 10
+        },
+        "startedAt": 1790911961910
+      },
+      {
+        "search": {
+          "coordinates": [
+            4.801403050650006,
+            45.75105266486277
+          ],
+          "radiusKm": 10
+        },
+        "startedAt": 1790911962912
+      },
+      {
+        "search": {
+          "coordinates": [
+            4.8608080180153905,
+            45.77413592579795
+          ],
+          "radiusKm": 10
+        },
+        "startedAt": 1790911963913
+      },
+      {
+        "search": {
+          "coordinates": [
+            4.920379483267175,
+            45.797083454037974
+          ],
+          "radiusKm": 10
+        },
+        "startedAt": 1790911964915
+      },
+      {
+        "search": {
+          "coordinates": [
+            4.801403050650006,
+            45.75105266486277
+          ],
+          "radiusKm": 10
+        },
+        "startedAt": 1790911965918
+      },
+      {
+        "search": {
+          "coordinates": [
+            4.8608080180153905,
+            45.77413592579795
+          ],
+          "radiusKm": 10
+        },
+        "startedAt": 1790911966921
+      },
+      {
+        "search": {
+          "coordinates": [
+            4.920379483267175,
+            45.797083454037974
+          ],
+          "radiusKm": 10
+        },
+        "startedAt": 1790911967921
+      },
+      {
+        "search": {
+          "coordinates": [
+            4.801403050650006,
+            45.75105266486277
+          ],
+          "radiusKm": 10
+        },
+        "startedAt": 1790911968923
+      },
+      {
+        "search": {
+          "coordinates": [
+            4.8608080180153905,
+            45.77413592579795
+          ],
+          "radiusKm": 10
+        },
+        "startedAt": 1790911969925
+      },
+      {
+        "search": {
+          "coordinates": [
+            4.920379483267175,
+            45.797083454037974
+          ],
+          "radiusKm": 10
+        },
+        "startedAt": 1790911970927
+      },
+      {
+        "search": {
+          "coordinates": [
+            4.801403050650006,
+            45.75105266486277
+          ],
+          "radiusKm": 10
+        },
+        "startedAt": 1790911971929
+      },
+      {
+        "search": {
+          "coordinates": [
+            4.8608080180153905,
+            45.77413592579795
+          ],
+          "radiusKm": 10
+        },
+        "startedAt": 1790911972932
+      },
+      {
+        "search": {
+          "coordinates": [
+            4.920379483267175,
+            45.797083454037974
+          ],
+          "radiusKm": 10
+        },
+        "startedAt": 1790911973934
+      },
+      {
+        "search": {
+          "coordinates": [
+            4.801403050650006,
+            45.75105266486277
+          ],
+          "radiusKm": 10
+        },
+        "startedAt": 1790911974936
+      },
+      {
+        "search": {
+          "coordinates": [
+            4.8608080180153905,
+            45.77413592579795
+          ],
+          "radiusKm": 10
+        },
+        "startedAt": 1790911975938
+      },
+      {
+        "search": {
+          "coordinates": [
+            4.920379483267175,
+            45.797083454037974
+          ],
+          "radiusKm": 10
+        },
+        "startedAt": 1790911976939
+      },
+      {
+        "search": {
+          "coordinates": [
+            4.801403050650006,
+            45.75105266486277
+          ],
+          "radiusKm": 10
+        },
+        "startedAt": 1790911981523
+      },
+      {
+        "search": {
+          "coordinates": [
+            4.8608080180153905,
+            45.77413592579795
+          ],
+          "radiusKm": 10
+        },
+        "startedAt": 1790911982526
+      },
+      {
+        "search": {
+          "coordinates": [
+            4.920379483267175,
+            45.797083454037974
+          ],
+          "radiusKm": 10
+        },
+        "startedAt": 1790911983526
+      },
+      {
+        "search": {
+          "coordinates": [
+            4.801403050650006,
+            45.75105266486277
+          ],
+          "radiusKm": 10
+        },
+        "startedAt": 1790911988108
+      },
+      {
+        "search": {
+          "coordinates": [
+            4.801403050650006,
+            45.75105266486277
+          ],
+          "radiusKm": 10
+        },
+        "startedAt": 1790911989109
+      }
+    ],
+    "corridorRequests": [
+      {
+        "quoteToken": "vfA4sRME-B3MuTfPIiaYiIzwEg3iqTxc",
+        "routeId": "fixture-road"
+      },
+      {
+        "quoteToken": "d-NLJi33us63AtCyzdH9sRLn9AdaOR4R",
+        "routeId": "fixture-detour"
+      },
+      {
+        "quoteToken": "d-NLJi33us63AtCyzdH9sRLn9AdaOR4R",
+        "routeId": "fixture-detour"
+      },
+      {
+        "quoteToken": "d-NLJi33us63AtCyzdH9sRLn9AdaOR4R",
+        "routeId": "fixture-detour"
+      },
+      {
+        "quoteToken": "d-NLJi33us63AtCyzdH9sRLn9AdaOR4R",
+        "routeId": "fixture-detour"
+      },
+      {
+        "quoteToken": "UfgufJfS32HNMN5DUshp1hoXDSYsvha5",
+        "routeId": "fixture-detour"
+      },
+      {
+        "quoteToken": "vXz9bkcPgOSZHo1eupGYhF9L0vKi-xs5",
+        "routeId": "fixture-detour"
+      },
+      {
+        "quoteToken": "PwcPUQMI9Fu-5lfV1KlXG7v4WmHeSVMN",
+        "routeId": "fixture-detour"
+      },
+      {
+        "quoteToken": "igR8ZpH2Up1uu4Qj1PIlcRARwvxsyhrS",
+        "routeId": "fixture-detour"
+      },
+      {
+        "quoteToken": "igR8ZpH2Up1uu4Qj1PIlcRARwvxsyhrS",
+        "routeId": "fixture-detour"
+      },
+      {
+        "quoteToken": "igR8ZpH2Up1uu4Qj1PIlcRARwvxsyhrS",
+        "routeId": "fixture-detour"
+      },
+      {
+        "quoteToken": "igR8ZpH2Up1uu4Qj1PIlcRARwvxsyhrS",
+        "routeId": "fixture-detour"
+      },
+      {
+        "quoteToken": "igR8ZpH2Up1uu4Qj1PIlcRARwvxsyhrS",
+        "routeId": "fixture-detour"
+      },
+      {
+        "quoteToken": "igR8ZpH2Up1uu4Qj1PIlcRARwvxsyhrS",
+        "routeId": "fixture-detour"
+      },
+      {
+        "quoteToken": "igR8ZpH2Up1uu4Qj1PIlcRARwvxsyhrS",
+        "routeId": "fixture-detour"
+      },
+      {
+        "quoteToken": "oJTeYifJ7SSoNP8AqUtamjvjq4nWnqPR",
+        "routeId": "fixture-detour"
+      }
+    ],
+    "detourRequests": [
+      {
+        "quoteToken": "vfA4sRME-B3MuTfPIiaYiIzwEg3iqTxc",
+        "routeId": "fixture-road",
+        "stationToken": "qeQdpUfnqyP2HwiTQ1hGKyUWolAhiaCT",
+        "stationIds": [
+          "cross-0"
+        ],
+        "insertionAfterStop": 1,
+        "maxExtraMinutes": 30,
+        "connector": "ccs",
+        "minPowerKw": 0
+      }
+    ],
+    "sourceResults": [
+      {
+        "status": "ready",
+        "scope": "sampled-road-areas",
+        "stations": 12,
+        "hasTicket": true,
+        "stationExpiresAt": "2026-10-02T03:42:30.524Z"
+      },
+      {
+        "status": "partial",
+        "scope": "sampled-road-areas",
+        "stations": 9,
+        "hasTicket": false
+      },
+      {
+        "status": "stale-cache",
+        "scope": "sampled-road-areas",
+        "stations": 12,
+        "hasTicket": false
+      },
+      {
+        "status": "partial",
+        "scope": "sampled-road-areas",
+        "stations": 12,
+        "hasTicket": false
+      },
+      {
+        "status": "ready",
+        "scope": "sampled-road-areas",
+        "stations": 12,
+        "hasTicket": true,
+        "stationExpiresAt": "2026-10-02T03:42:51.929Z"
+      },
+      {
+        "status": "ready",
+        "scope": "sampled-road-areas",
+        "stations": 12,
+        "hasTicket": true,
+        "stationExpiresAt": "2026-10-02T03:32:57.954Z"
+      },
+      {
+        "status": "ready",
+        "scope": "sampled-road-areas",
+        "stations": 12,
+        "hasTicket": true,
+        "stationExpiresAt": "2026-10-02T03:33:05.471Z"
+      }
+    ],
+    "errors": []
+  },
+  "sourceCheck": "charging-corridor-live-check.json",
+  "releaseLimits": [
+    "Three sampled areas are incomplete coverage; truncation remains separate",
+    "Arrival availability, power, vehicle compatibility, range, tariffs, queues and entrances unverified",
+    "Automatic hotel alternatives and whole-trip payable bill remain open",
+    "Physical GPS, installed map handoff, signed stores, entitled providers and hosting not accepted"
+  ]
+}

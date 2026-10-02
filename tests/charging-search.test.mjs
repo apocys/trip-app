@@ -70,3 +70,18 @@ test('adding a charging break protects the cap, exact duplicates and point-level
   assert.equal(canAddChargingStop({...station,sourceUrl:'https://fake.example/'},[]),false);
   assert.equal(canAddChargingStop(station,[{point:{...chargingStationPoint(station),coordinates:[4.85,47.04]}}]),true);
 });
+
+test('charging corridor requests require a current selected source road and online explicit identity',async()=>{
+  const {chargingCorridorRequest}=await import('../public/charging-search.mjs');
+  const now=100000,iso=value=>new Date(value).toISOString(),snapshot={historical:false,selectedRouteId:'selected-road',result:{status:'ready',dataMode:'provider-reference',providerMode:'reference',quoteToken:'R'.repeat(32),fetchedAt:iso(90000),quoteExpiresAt:iso(150000),routes:[{id:'selected-road'}]}};
+  assert.deepEqual(chargingCorridorRequest(snapshot,{now}),{quoteToken:'R'.repeat(32),routeId:'selected-road'});
+  assert.equal(chargingCorridorRequest(snapshot,{now,online:false}),null);
+  for(const mutate of [row=>row.historical=true,row=>row.historical=undefined,row=>row.selectedRouteId='other',row=>row.result.status='partial',row=>row.result.dataMode='sample',row=>row.result.providerMode='sample',row=>row.result.quoteToken='expired',row=>row.result.fetchedAt=iso(now+1),row=>row.result.fetchedAt=iso(now-900000),row=>row.result.quoteExpiresAt=iso(now)]){const value=structuredClone(snapshot);mutate(value);assert.equal(chargingCorridorRequest(value,{now}),null);}
+  assert.equal(chargingCorridorRequest(null,{now}),null);
+});
+test('a charging corridor ticket requires sparse canonical ready evidence within original road and source expiry',async()=>{
+  const {chargingCorridorCurrent}=await import('../public/charging-search.mjs');
+  const now=100000,iso=value=>new Date(value).toISOString(),data={searchMode:'corridor',scope:'sampled-road-areas',coverageComplete:false,status:'ready',sourceUrl:CHARGING_DIRECTORY_SOURCE,stationToken:'S'.repeat(32),fetchedAt:iso(90000),stationExpiresAt:iso(110000)};
+  assert.equal(chargingCorridorCurrent(data,{now}),true);
+  for(const change of [{searchMode:'nearby'},{scope:'whole-route'},{coverageComplete:true},{status:'partial'},{status:'stale-cache'},{sourceUrl:'https://example.com/'},{stationToken:'copied-token'},{fetchedAt:iso(now+1)},{fetchedAt:iso(now-600000)},{stationExpiresAt:iso(now)},{stationExpiresAt:null}])assert.equal(chargingCorridorCurrent({...data,...change},{now}),false);
+});

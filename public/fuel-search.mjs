@@ -1,4 +1,5 @@
 import {humanPlaceLabel} from './map.mjs';
+import {roadSearchIdentity} from './road-search.mjs';
 
 export const FUEL_GRADES = Object.freeze(['E10','E85','SP95','SP98','Gazole','GPLc']);
 export const FUEL_SOURCE_URL = 'https://www.prix-carburants.gouv.fr/rubrique/opendata/';
@@ -6,13 +7,8 @@ const validCoordinates = value => Array.isArray(value) && value.length===2 && va
 
 /** Only a current confirmed provider road may start a server-owned sampled search. */
 export function fuelCorridorRequest(snapshot,grade='E10',{now=Date.now()}={}) {
-  const result=snapshot?.result,route=result?.routes?.find(item=>item.id===snapshot.selectedRouteId);
-  const fetched=Date.parse(result?.fetchedAt??''),expiry=Date.parse(result?.quoteExpiresAt??'');
-  if(!FUEL_GRADES.includes(grade)||snapshot?.historical!==false||result?.status!=='ready'
-    ||result.dataMode!=='provider-reference'||!['reference','configured'].includes(result.providerMode)
-    ||!/^[A-Za-z0-9_-]{32}$/.test(result.quoteToken??'')||!route||typeof route.id!=='string'
-    ||!Number.isFinite(fetched)||fetched>now||!Number.isFinite(expiry)||now>=Math.min(expiry,fetched+900000))return null;
-  return {quoteToken:result.quoteToken,routeId:route.id,fuel:grade};
+  const road=roadSearchIdentity(snapshot,{now});
+  return road&&FUEL_GRADES.includes(grade)?{...road,fuel:grade}:null;
 }
 
 /** Corridor evidence never masquerades as a complete single-radius search. */

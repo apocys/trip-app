@@ -66,3 +66,15 @@ test('least-added driving is derived from a complete eligible set and ignores a 
 test('English and French keep every short driving-only warning without quoting live compatibility or price',()=>{
  assert.deepEqual(Object.keys(chargingComparisonMessages.en).sort(),Object.keys(chargingComparisonMessages.fr).sort());assert.match(chargingComparisonMessages.en.scope,/Price, range, access, availability and charging time unconfirmed/);assert.match(chargingComparisonMessages.fr.scope,/autonomie/);assert.match(chargingComparisonMessages.en.pick,/driving/);assert.match(chargingComparisonMessages.fr.noBooking,/Aucune réservation/);
 });
+
+test('corridor comparison remains bound to its road and does not outlive the explicit source ticket',()=>{
+ const input={...discovery(),searchMode:'corridor',scope:'sampled-road-areas',coverageComplete:false,sourceUrl:CHARGING_DIRECTORY_SOURCE,stationExpiresAt:iso(120000),routeId:'road'},rows=selected(input);
+ assert.equal(chargingDiscoveryContext(input,{now}).expiry,120000);
+ assert.equal(chargingComparisonRequest(snapshot(),rows,input,1,'30',{now}).routeId,'road');
+ assert.throws(()=>chargingComparisonRequest(snapshot(),rows,{...input,routeId:'different-road'},1,'30',{now}));
+ assert.equal(chargingDiscoveryContext({...input,stationExpiresAt:iso(now)},{now}),null);
+ assert.equal(chargingResponseCurrent({...response(),quoteExpiresAt:iso(120000)},rows,snapshot(),input,{now}),true);
+ assert.equal(chargingResponseCurrent({...response(),quoteExpiresAt:iso(120001)},rows,snapshot(),input,{now}),false);
+ assert.equal(chargingResponseCurrent({...response(),quoteExpiresAt:iso(120000)},rows,snapshot(),{...input,routeId:'different-road'},{now}),false);
+ for(const insertion of ['',null,undefined])assert.throws(()=>chargingComparisonRequest(snapshot(),rows,input,insertion,'30',{now}));
+});

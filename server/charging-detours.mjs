@@ -24,6 +24,7 @@ export function validateChargingDetourInput(input) {
 
 function selectedEvidence(entry,input,clock) {
   if(!Number.isFinite(clock)||entry?.status!=='ready'||!integer(entry.expiresAt,0,Number.MAX_SAFE_INTEGER)||entry.expiresAt<=clock||!fresh(entry.fetchedAt,clock)||!Array.isArray(entry.stations)||entry.stations.length>100)return null;
+  if(entry.corridorRoad&&(entry.corridorRoad.quoteToken!==input.quoteToken||entry.corridorRoad.routeId!==input.routeId))return null;
   const selected=[];
   for(const id of input.stationIds){
     const matches=entry.stations.filter(station=>station?.id===id),station=matches[0];
