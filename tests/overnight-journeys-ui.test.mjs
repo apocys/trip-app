@@ -20,7 +20,8 @@ test('source areas support zero-to-two complete nights without placeholder stays
  assert.equal(context.reason,'');assert.equal(context.nights.length,2);assert.ok(context.nights.every(row=>row.stay===null));assert.deepEqual(value,before);
  for(const mutate of [a=>a.roadIdentity='wrong',a=>a.expiry=time,a=>a.expiry=time+900001]){const area=areas(value);mutate(area);assert.equal(overnightJourneyContext(value,area,{now:time}).reason,'need');}
  for(const mutate of [a=>a.anchors[0].checkin='2026-10-03',a=>a.anchors[1].day=3,a=>a.anchors[1].anchorToken=a.anchors[0].anchorToken,a=>a.anchors[0].anchorExpiresAt=iso(0)]){const area=areas(value);mutate(area);assert.equal(overnightJourneyContext(value,area,{now:time}).reason,'mismatch');}
- const advanced=current();advanced.energyDraft.joint=true;assert.equal(overnightJourneyContext(advanced,areas(),{now:time}).reason,'advanced');
+ const invalid=current();invalid.energyDraft.joint=true;assert.equal(overnightJourneyContext(invalid,areas(),{now:time}).reason,'need');
+ const advanced=current();delete advanced.mode;advanced.energyDraft.joint=true;advanced.journey.energy={vehicle:{kind:'petrol'}};assert.equal(overnightJourneyContext(advanced,areas(advanced),{now:time}).reason,'');
 });
 test('exact existing stay is read only; outside, overlapping or party-mismatched stays are refused',()=>{
  const value=current(),stay={id:'locked',point:point('TEST ONLY Locked hotel',[2.25,48.25]),kind:'stay',reservation:'confirmed',checkin:query().checkin,checkout:query().checkout,party,phone:null,sourceUrl:null};
@@ -67,12 +68,13 @@ class FakeContainer {
 class FakeElement {constructor(attrs={},value=''){this.attrs=attrs;this.value=value;this.disabled=false;}hasAttribute(name){return Object.hasOwn(this.attrs,name);}getAttribute(name){return this.attrs[name]??null;}closest(){return this;}}
 class FakeSelect extends FakeElement{}
 class FakeButton extends FakeElement{}
+class FakeInput extends FakeElement{}
 async function controllerTest(run){
- const oldNow=Date.now,globals=['Element','HTMLSelectElement','HTMLButtonElement','HTMLDetailsElement','addEventListener','removeEventListener'],saved=Object.fromEntries(globals.map(key=>[key,globalThis[key]])),events=new Map();
- let clock=time;Date.now=()=>clock;globalThis.Element=FakeElement;globalThis.HTMLSelectElement=FakeSelect;globalThis.HTMLButtonElement=FakeButton;globalThis.HTMLDetailsElement=FakeElement;globalThis.addEventListener=(name,handler)=>events.set(name,handler);globalThis.removeEventListener=name=>events.delete(name);
- const container=new FakeContainer();let value=current(),calls=0,published=0,routeHandler=async()=>{throw new Error('unavailable');};
- const ui=createOvernightJourneys({container,getLanguage:()=> 'en',getCurrentPlan:()=>value,getExistingPlans:()=>[],onPreparedPlans:()=>{published++;return true;},route:async(request,options)=>{calls++;return routeHandler(request,options);}});
- try{await run({ui,container,events,get calls(){return calls;},get published(){return published;},get value(){return value;},set value(next){value=next;},set route(next){routeHandler=next;},get clock(){return clock;},set clock(next){clock=next;}});}finally{ui.destroy();Date.now=oldNow;for(const key of globals){if(saved[key]===undefined)delete globalThis[key];else globalThis[key]=saved[key];}}
+ const oldNow=Date.now,globals=['Element','HTMLSelectElement','HTMLButtonElement','HTMLInputElement','HTMLDetailsElement','addEventListener','removeEventListener'],saved=Object.fromEntries(globals.map(key=>[key,globalThis[key]])),events=new Map();
+ let clock=time;Date.now=()=>clock;globalThis.Element=FakeElement;globalThis.HTMLSelectElement=FakeSelect;globalThis.HTMLButtonElement=FakeButton;globalThis.HTMLInputElement=FakeInput;globalThis.HTMLDetailsElement=FakeElement;globalThis.addEventListener=(name,handler)=>events.set(name,handler);globalThis.removeEventListener=name=>events.delete(name);
+ const container=new FakeContainer();let value=current(),calls=0,published=0,fuel=null,combinedHandler=null,routeHandler=async()=>{throw new Error('unavailable');};
+ const ui=createOvernightJourneys({container,getLanguage:()=> 'en',getCurrentPlan:()=>value,getExistingPlans:()=>[],onPreparedPlans:()=>{published++;return true;},route:async(request,options)=>{calls++;return routeHandler(request,options);},getFuelSelection:()=>fuel,prepareCombined:(...args)=>combinedHandler(...args)});
+ try{await run({ui,container,events,get calls(){return calls;},get published(){return published;},get value(){return value;},set value(next){value=next;},set route(next){routeHandler=next;},set fuel(next){fuel=next;},set combined(next){combinedHandler=next;},get clock(){return clock;},set clock(next){clock=next;}});}finally{ui.destroy();Date.now=oldNow;for(const key of globals){if(saved[key]===undefined)delete globalThis[key];else globalThis[key]=saved[key];}}
 }
 const choiceKey=day=>JSON.stringify([(day===1?'h':'j').repeat(32),`hotel-${day}`,`offer-${day}`]);
 const select=(container,attrs,value)=>container.listeners.get('change')({target:new FakeSelect(attrs,value)});
@@ -146,4 +148,43 @@ test('a short road with no overnight anchors does not claim stays are already pr
 test('a fully covered required night still reports the existing stay is kept',()=>{
  const value=current(),stay={id:'locked',point:point('TEST ONLY Locked hotel',[2.25,48.25]),kind:'stay',reservation:'confirmed',checkin:query().checkin,checkout:query().checkout,party,phone:null,sourceUrl:null};
  value.snapshot.stops=[stay];value.snapshot.result.waypoints=[stay.point];value.snapshot.result.routes[0].legs=[{distanceMeters:200000,durationSeconds:36000},{distanceMeters:200000,durationSeconds:36000}];const area=areas(value);area.anchors=area.anchors.slice(0,1);const context=overnightJourneyContext(value,area,{now:time});assert.equal(context.reason,'noNewNight');assert.equal(context.nights[0].stay.reservation,'confirmed');assert.equal(context.nights[0].stay.id,'locked');
+});
+
+const advancedCurrent=()=>{const value=current();delete value.mode;value.energyDraft.joint=true;value.journey.energy={vehicle:{kind:'petrol'}};return value;};
+const editNight=(container,day,field,value)=>container.listeners.get('input')({target:new FakeInput({'data-overnight-journeys-assumption':field,'data-anchor':String(day).repeat(32)},value)});
+const declareNights=container=>{for(const day of [1,2])for(const [field,value] of Object.entries({activityMinutes:'0',restMinutes:'480',nextDepartureTime:'09:00',extraCost:''}))editNight(container,day,field,value);};
+test('advanced nights require explicit timing and preserve unknown fees with no hidden defaults',async()=>controllerTest(async state=>{
+ state.value=advancedCurrent();const {ui,container}=state;ui.setStayAreas(areas(state.value));ui.setHotelQuotes(rates(),query());ui.setHotelQuotes(rates(2),query(2));chooseBoth(container);
+ assert.match(container.innerHTML,/data-overnight-journeys-assumption="restMinutes"/);assert.match(container.innerHTML,/value="" required/);press(container,'data-overnight-journeys-build');await flush();assert.equal(state.calls,0);
+ declareNights(container);assert.match(container.innerHTML,/<button[^>]+data-overnight-journeys-build[^>]*data-overnight-journeys-focus="build" >/);assert.equal(state.calls,0);
+}));
+test('combined build requires ordered placements and guards changed fuel snapshot while pending',async()=>controllerTest(async state=>{
+ state.value=advancedCurrent();const {ui,container}=state;ui.setStayAreas(areas(state.value));ui.setHotelQuotes(rates(),query());ui.setHotelQuotes(rates(2),query(2));chooseBoth(container);declareNights(container);
+ const box=new FakeInput({'data-overnight-journeys-combined':''});box.checked=true;container.listeners.get('change')({target:box});assert.match(container.innerHTML,/Choose split refills first/);
+ state.fuel={purchaseMode:'multi-stop-split',stationIds:['one','two'],fuelRecord:{sources:[{stationId:'one',point:{label:'First pump',address:'One street'}},{stationId:'two',point:{label:'Second pump',address:'Two street'}}]}};ui.sync();
+ for(const stationId of ['one','two'])select(container,{'data-overnight-journeys-fuel-position':stationId},'origin');
+ let finish,signal,captured;state.combined=async(value,batch,options)=>{captured=batch;signal=options.signal;return new Promise(resolve=>{finish=resolve;});};press(container,'data-overnight-journeys-build');await flush();assert.equal(state.calls,0);assert.deepEqual(captured.placements,[{stationId:'one',position:'origin'},{stationId:'two',position:'origin'}]);assert.equal(captured.overnight.nightAssumptions[0].extraCostCents,null);assert.equal(captured.overnight.nightAssumptions[0].restMinutes,480);
+ state.fuel={...state.fuel,stationIds:['two','one']};ui.syncFuelSelection();assert.equal(signal.aborted,true);finish([]);await flush();assert.equal(state.published,0);
+}));
+
+const buildDisabled=container=>/data-overnight-journeys-focus="build" disabled/.test(container.innerHTML);
+const fuelBatch=()=>({purchaseMode:'multi-stop-split',stationIds:['one','two'],fuelRecord:{sources:[{stationId:'one',point:{label:'First pump · One street'}},{stationId:'two',point:{label:'Second pump · Two street'}}]}});
+const chooseCombined=container=>{const box=new FakeInput({'data-overnight-journeys-combined':''});box.checked=true;container.listeners.get('change')({target:box});};
+test('advanced inputs reject missing, excessive or imprecise durations and invalid clocks or fees',async()=>controllerTest(async state=>{
+ state.value=advancedCurrent();const {ui,container}=state;ui.setStayAreas(areas(state.value));ui.setHotelQuotes(rates(),query());ui.setHotelQuotes(rates(2),query(2));chooseBoth(container);declareNights(container);assert.equal(buildDisabled(container),false);
+ for(const [field,invalid,valid] of [['activityMinutes','','0'],['activityMinutes','1441','0'],['restMinutes','2.5','480'],['restMinutes','-1','480'],['nextDepartureTime','24:00','09:00'],['extraCost','1.001','0'],['extraCost','1e2','0']]){editNight(container,1,field,invalid);assert.equal(buildDisabled(container),true,field+' '+invalid);editNight(container,1,field,valid);assert.equal(buildDisabled(container),false);}
+}));
+test('combined placements have no defaults and cannot reverse the chosen station order',async()=>controllerTest(async state=>{
+ state.value=advancedCurrent();state.fuel=fuelBatch();const {ui,container}=state;ui.setStayAreas(areas(state.value));ui.setHotelQuotes(rates(),query());ui.setHotelQuotes(rates(2),query(2));chooseBoth(container);declareNights(container);chooseCombined(container);
+ assert.match(container.innerHTML,/First pump · One street/);assert.equal(buildDisabled(container),true);
+ assert.match(container.innerHTML,/Before Night 1/);assert.doesNotMatch(container.innerHTML,/After Night [12]/);
+ select(container,{'data-overnight-journeys-fuel-position':'one'},'end');select(container,{'data-overnight-journeys-fuel-position':'two'},'origin');assert.equal(buildDisabled(container),true);
+ select(container,{'data-overnight-journeys-fuel-position':'one'},'night:'+query().anchorToken);select(container,{'data-overnight-journeys-fuel-position':'two'},'end');assert.equal(buildDisabled(container),false);
+}));
+test('night or placement edits abort a held combined build and publish no partial plan',async()=>{
+ for(const cause of ['night','placement'])await controllerTest(async state=>{
+  state.value=advancedCurrent();state.fuel=fuelBatch();const {ui,container}=state;ui.setStayAreas(areas(state.value));ui.setHotelQuotes(rates(),query());ui.setHotelQuotes(rates(2),query(2));chooseBoth(container);declareNights(container);chooseCombined(container);for(const id of ['one','two'])select(container,{'data-overnight-journeys-fuel-position':id},'origin');
+  let finish,signal;state.combined=async(value,batch,options)=>{signal=options.signal;return new Promise(resolve=>{finish=resolve;});};press(container,'data-overnight-journeys-build');await flush();assert.equal(signal.aborted,false);
+  if(cause==='night')editNight(container,1,'restMinutes','600');else select(container,{'data-overnight-journeys-fuel-position':'two'},'end');assert.equal(signal.aborted,true);finish([{id:'must-not-publish'}]);await flush();assert.equal(state.published,0);assert.equal(state.calls,0);
+ });
 });

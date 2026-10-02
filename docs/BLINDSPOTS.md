@@ -231,3 +231,9 @@ Three-to-eight-station search supports at most 1,000,000 cumulative-purchase sta
 ## Physical receiving-map boundary
 
 [Debug Android acceptance](PHONE-NAVIGATION.md) now proves Google Maps launch/preview and return, preserved planner points and missing-Organic-Maps feedback. All public point parameters reaching Google plus visible overview markers do not independently verify the final textual destination or every multipart itinerary. Keep those receiving checks, Waze/installed Organic Maps and signed-origin/device variants open. A short road with no suggested overnight areas must not claim that stays already exist; the separate zero-anchor message now preserves that distinction without creating or deleting a stay.
+
+## Combined hotel and fuel proposals
+
+[Combined preparation](JOINT-TRIPS.md) now joins selected overnight rates with refills explicitly placed before/between/after nights. A single atomic batch can still be a poor combination: selected source coverage is sparse, pump order is supplied by the traveller, required overnight count comes from the original planning areas, and entered rest/departure are assumptions. Comparing three hand-selected versions does not exhaust the source graph or establish a global cost/time optimum. Every build can use up to six whole-road requests; rate-limit/budget pacing must span both stages, rather than restart for each helper.
+
+Room prices stay in opaque hotel selectors; additional stay fees must never duplicate them. Re-routing must not renew fuel/hotel deadlines, silently move confirmed stays or publish intermediate night-only versions after a later failure. Combined petrol/diesel planning requires equal final inventory and no existing purchase offers; EV/night energy, existing-offer interaction, quantity-dependent service/queues, entrance/opening/stock verification and full billing remain open. All browser fixture prices and road metrics remain TEST ONLY.

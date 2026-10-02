@@ -6,7 +6,7 @@ Choose two to eight reported-price stations on a precise trip and let Miloroute 
 
 1. Confirm start, destination, existing breaks/stays and a fresh provider road. Enter the joint petrol/diesel profile: tank capacity, initial amount, reserve and constant consumption. Use equal terminal inventory and no existing purchase offers.
 2. Explicitly search reported fuel prices. Open Fuel trip options and choose **Split refills** (**Répartir les pleins**). Select two to eight eligible stations. Numbered badges show selection order; the local reverse action changes that order without a provider request.
-3. Choose the insertion point. New stations are inserted consecutively there, preserving existing stop order, confirmed stays, dates, party, timetable, arrival windows and cash cap. Enter extra fees, refuelling/queue activity and separate rest **per station**, then confirm grade compatibility. Blank fees remain unknown; zero explicitly declares none. There is no manual quantity field in this mode.
+3. Choose the insertion point. The standalone fuel builder inserts new stations consecutively there, preserving existing stop order, confirmed stays, dates, party, timetable, arrival windows and cash cap. The [combined overnight builder](JOINT-TRIPS.md) can explicitly place those selected refills in different gaps between nights. Enter extra fees, refuelling/queue activity and separate rest **per station**, then confirm grade compatibility. Blank fees remain unknown; zero explicitly declares none. There is no manual quantity field in this mode.
 4. Prepare one complete road and one local source-bound quantity assessment. Milo indicates pending work and Cancel stays available. No new price discovery occurs. The current itinerary stays unchanged; the complete proposal occupies one of the three retained comparison slots. Existing and new stops together cannot exceed eight.
 5. **Assess plan** checks a single proposal; **Compare** checks several. Explicit Apply inserts every station address, its quantity and its separate activity/rest declarations. Map pins and external navigation preserve the ordered stops. Offline history retains addresses and declared activity but removes prices/tickets; the saved road is labelled historical.
 
@@ -30,7 +30,7 @@ This establishes the minimum **reported pump estimate for the chosen stations an
 
 The browser checks exact response shape, retained source selectors, vehicle/terminal policy, route identity, deadlines, canonical provenance, quantities and cents. It reruns the solver against the returned source-derived prices. Existing shared journey comparison resolves private evidence again and evaluates timing, rest, windows and known/unknown costs. Two-stop responses retain `selected-two-stop-reported-pump-estimate`; longer sequences use `selected-stops-reported-pump-estimate`. Both have `payableQuote: false` and `fullProductReady: false`.
 
-Only `/shared/fuel-split.mjs` and `/shared/fuel-purchases.mjs` are exposed by the arithmetic static-file exception; other server/shared files remain private. The v71 service worker caches the public/shared arithmetic for the planner shell, without caching API responses or source authority.
+Only `/shared/fuel-split.mjs` and `/shared/fuel-purchases.mjs` are exposed by the arithmetic static-file exception; other server/shared files remain private. The v72 service worker caches public/shared arithmetic and combined preparation for the planner shell, without caching API responses or source authority.
 
 ## Verification and remaining gates
 

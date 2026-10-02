@@ -1,9 +1,12 @@
 import {overnightHotelChoices,validateOvernightRoad} from './overnight-alternatives.mjs';
-import {captureItineraryPlan,itineraryCollectedHotelOptions,itineraryCompatibilityKey,itineraryIdentity,projectRoadsStaysJourney} from './itinerary-comparison-ui.mjs';
+import {captureItineraryPlan,itineraryCollectedHotelOptions,itineraryCompatibilityKey,itineraryIdentity,projectItineraryJourney,projectRoadsStaysJourney} from './itinerary-comparison-ui.mjs';
 import {liveHotelRoadContext} from './live-planner.mjs';
 import {validRoadSnapshot} from './route-drafts.mjs';
 import {normalizeTripStops,tripWaypointPoints} from './trip-stops.mjs';
 import {scheduleForStops} from './trip-schedule.mjs';
+import {journeyRequestFromDraft} from './energy-plan-ui.mjs';
+import {fuelEnergyDraftExpiry} from './fuel-energy.mjs';
+import {evEnergyDraftExpiry} from './ev-energy.mjs';
 
 const clone=value=>structuredClone(value),key=value=>JSON.stringify(value);
 const fail=code=>{throw new TypeError(code);};
@@ -23,17 +26,20 @@ const sleep=(ms,signal)=>new Promise((resolve,reject)=>{
  const timer=setTimeout(()=>{signal?.removeEventListener('abort',abort);resolve();},ms);signal?.addEventListener('abort',abort,{once:true});
 });
 
-/** Explicit complete BASIC journeys. Inventory is supplied by prior deliberate
+/** Explicit complete basic or declared advanced journeys. Inventory is supplied by prior deliberate
  * searches; this action routes at most three proposals and never searches rates.
- * Missing energy, fees and arrival feasibility remain unknown in Compare.
+ * Basic energy and timing remain unknown. Advanced new-night fees, activity,
+ * rest and departure are explicit declarations; source hotel prices stay opaque.
  * @param {any} current
- * @param {{areas:any,hotelRecords:any[],proposals:any[],existingPlans?:any[]}} batch
+ * @param {{areas:any,hotelRecords:any[],proposals:any[],existingPlans?:any[],nightAssumptions?:any[]}} batch
  * @param {{route?:(request:any,options:{signal?:AbortSignal})=>Promise<any>,signal?:AbortSignal,now?:(()=>number)|number,wait?:(ms:number,signal?:AbortSignal)=>Promise<any>,isCurrent?:()=>boolean}} dependencies
  */
 export async function prepareOvernightJourneys(current,batch,{route,signal,now=()=>Date.now(),wait=sleep,isCurrent=()=>true}={}){
  const clock=typeof now==='function'?now:()=>now,initial=clock();
  if(signal?.aborted)fail('cancelled');if(!isCurrent())fail('changed');
- if(typeof route!=='function'||!current||current.mode!=='roads-stays'||current.energyDraft?.joint!==false||!validRoadSnapshot(current.snapshot))fail('need');
+ const advanced=current?.mode===undefined&&current?.energyDraft?.joint===true;
+ if(typeof route!=='function'||!Number.isFinite(initial)||!current||!advanced&&(current.mode!=='roads-stays'||current.energyDraft?.joint!==false)||!validRoadSnapshot(current.snapshot))fail('need');
+ if(!advanced&&Object.hasOwn(batch??{},'nightAssumptions'))fail('invalid');
  const road=liveHotelRoadContext(current.snapshot,{now:initial});if(!road)fail('need');
  if(!batch||!exact(batch.areas,['roadIdentity','expiry','anchors'])||!dense(batch.areas.anchors,0,2)||!dense(batch.proposals,1,3)||!dense(batch.hotelRecords,0,24)||!dense(batch.existingPlans??[],0,3))fail('limit');
  if(batch.areas.roadIdentity!==road.identity)fail('changed');
@@ -42,13 +48,17 @@ export async function prepareOvernightJourneys(current,batch,{route,signal,now=(
  const captured=clone(current),input=clone(batch),existingPlans=input.existingPlans??[],identity=key(current),inputIdentity=key(batch);
  if(existingPlans.length+input.proposals.length>3)fail('limit');
  const baseOptions=itineraryCollectedHotelOptions(input.hotelRecords,captured.snapshot.stops,{now:initial});
- const base=captureItineraryPlan(captured,captured.staySelections??{},baseOptions,{id:'journeys-base',now:initial});
+ const baseSelections={...(captured.staySelections??{})};
+ for(const stay of captured.stays??[]){if(!stay.quote||baseSelections[stay.stopId])continue;const matches=baseOptions.filter(option=>option.stopId===stay.stopId&&key(option.quote)===key(stay.quote));if(matches.length!==1)fail('expired');baseSelections[stay.stopId]=matches[0].key;}
+ for(const [stopId,selection] of Object.entries(baseSelections)){const matches=baseOptions.filter(option=>option.stopId===stopId&&option.key===selection);if(matches.length!==1||!Number.isFinite(matches[0].expiry)||matches[0].expiry<=initial)fail('expired');}
+ const base=captureItineraryPlan(captured,baseSelections,baseOptions,{id:'journeys-base',now:initial});
  if(!base.journey.context.party||!sameParty(base.journey.context.party,base.settings.party)||base.settings.departureDate!==base.journey.context.departureDate)fail('invalid');
  const departure=base.journey.context.departureDate;nextDate(departure,0);
  if(existingPlans.some(plan=>!Number.isFinite(plan.expiry)||plan.expiry<=initial))fail('expired');
  if(existingPlans.some(plan=>itineraryCompatibilityKey(plan)!==itineraryCompatibilityKey(base)))fail('invalid');
  const party=base.journey.context.party,stops=base.snapshot.stops;
- if(!dense(base.energyDraft.stops,stops.length,stops.length)||base.energyDraft.stops.some((row,index)=>row.id!==stops[index].id||row.pointIdentity!==key(stops[index].point)||row.stopKind!==stops[index].kind))fail('invalid');
+ if(!dense(base.energyDraft.stops,stops.length,stops.length)||base.energyDraft.stops.some((row,index)=>row.id!==stops[index].id||row.pointIdentity!==key(stops[index].point)||row.stopKind!==stops[index].kind||advanced&&(!Number.isSafeInteger(row.pointVersion)||row.pointVersion<0||row.pointVersion>Number.MAX_SAFE_INTEGER-3)))fail('invalid');
+ if(advanced){const projected=journeyRequestFromDraft(base.snapshot,base.journey.energy.vehicle.kind,stops,base.energyDraft,{...base.settings,schedule:base.schedule,stops});projected.energy.routeIds=[base.snapshot.selectedRouteId];if(key(projectItineraryJourney(projected))!==key(base.journey))fail('changed');}
  const required=input.areas.anchors.map((anchor,index)=>{
   if(!anchor||anchor.kind!=='overnight-anchor'||anchor.day!==index+1||!token(anchor.anchorToken)||!precise(anchor.coordinates)||anchor.checkin!==nextDate(departure,index)||anchor.checkout!==nextDate(anchor.checkin))fail('invalid');
   const expiry=instant(anchor.anchorExpiresAt);if(!Number.isFinite(expiry)||expiry<=initial||expiry>input.areas.expiry)fail('expired');
@@ -60,7 +70,14 @@ export async function prepareOvernightJourneys(current,batch,{route,signal,now=(
  // A current stay outside these exact nights cannot be silently reassigned or
  // hidden in a supposedly complete zero-to-two-night proposal.
  if(stops.some(stop=>stop.kind==='stay'&&!required.some(row=>row.existing?.id===stop.id)))fail('invalid');
- const newCount=required.filter(row=>!row.existing).length;if(!newCount)fail('noNewNight');
+ const newNights=required.filter(row=>!row.existing),newCount=newNights.length;if(!newCount)fail('noNewNight');
+ if(advanced){
+  if(!dense(input.nightAssumptions,newCount,newCount))fail('invalid');
+  for(const [index,row] of input.nightAssumptions.entries()){
+   if(!exact(row,['anchorToken','activityMinutes','restMinutes','nextDepartureTime','extraCostCents'])||row.anchorToken!==newNights[index].anchor.anchorToken||![row.activityMinutes,row.restMinutes].every(value=>Number.isSafeInteger(value)&&value>=0&&value<=1440)||typeof row.nextDepartureTime!=='string'||!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(row.nextDepartureTime)||row.extraCostCents!==null&&(!Number.isSafeInteger(row.extraCostCents)||row.extraCostCents<0||row.extraCostCents>1000000000))fail('invalid');
+   newNights[index].assumptions=row;
+  }
+ }
  if(stops.length+newCount>8)fail('limit');
  if(required.some(row=>!row.existing&&stops.some(stop=>stop.id===row.id)))fail('duplicate');
  const records=input.hotelRecords;
@@ -104,15 +121,21 @@ export async function prepareOvernightJourneys(current,batch,{route,signal,now=(
   const nextStops=normalizeTripStops(ordered),stayIds=nextStops.filter(stop=>stop.kind==='stay').map(stop=>stop.id);
   if(key(stayIds)!==key(required.map(row=>row.id)))fail('invalid');
   const schedule=scheduleForStops(base.schedule,nextStops),energyDraft=clone(base.energyDraft);
-  energyDraft.stops=nextStops.map(stop=>clone(base.energyDraft.stops.find(row=>row.id===stop.id)??blankDraftStop(stop,firstVersion+required.findIndex(row=>row.id===stop.id))));
-  const options=itineraryCollectedHotelOptions(records,nextStops,{now:initial}),selections={...(captured.staySelections??{})};
+  energyDraft.stops=nextStops.map(stop=>{
+   const existing=base.energyDraft.stops.find(row=>row.id===stop.id);if(existing)return clone(existing);
+   const night=required.find(row=>row.id===stop.id),row=blankDraftStop(stop,firstVersion+required.indexOf(night));
+   if(advanced){const assumption=night.assumptions;row.pause=String(assumption.activityMinutes);row.rest=String(assumption.restMinutes);row.cost=assumption.extraCostCents===null?'':(assumption.extraCostCents/100).toFixed(2);schedule.stops.find(timing=>timing.stopId===stop.id).nextDepartureLocal=stop.checkout+'T'+assumption.nextDepartureTime;}
+   return row;
+  });
+  const options=itineraryCollectedHotelOptions(records,nextStops,{now:initial}),selections={...baseSelections};
   for(const selection of selected){const matches=options.filter(option=>option.stopId===selection.stopId&&key(option.quote)===key(selection.choice.quote));if(matches.length!==1)fail('expired');selections[selection.stopId]=matches[0].key;}
   const signature=key(nextStops.map(stop=>({id:stop.id,point:stop.point.coordinates})));
   return {stops:nextStops,schedule,energyDraft,selected,selections,signature};
  });
  if(new Set(preparations.map(row=>row.signature)).size!==preparations.length)fail('duplicate');
  if(guestContext&&base.stays.some(stay=>stay.quote&&key({childAges:stay.quote.childAges,guestNationality:stay.quote.guestNationality})!==key(guestContext)))fail('invalid');
- const earliest=Math.min(base.expiry,input.areas.expiry,...required.map(row=>row.expiry),...existingQuoteDeadlines,...preparations.flatMap(row=>row.selected.map(selection=>selection.expiry)),...existingPlans.map(plan=>plan.expiry));
+ const energyDeadlines=advanced?[fuelEnergyDraftExpiry(base.energyDraft,{now:initial}),evEnergyDraftExpiry(base.energyDraft,{now:initial})].filter(value=>value!==null):[];
+ const earliest=Math.min(base.expiry,...energyDeadlines,input.areas.expiry,...required.map(row=>row.expiry),...existingQuoteDeadlines,...preparations.flatMap(row=>row.selected.map(selection=>selection.expiry)),...existingPlans.map(plan=>plan.expiry));
  function guard(){
   if(signal?.aborted)fail('cancelled');if(!isCurrent()||key(current)!==identity||key(batch)!==inputIdentity)fail('changed');
   if(!Number.isFinite(earliest)||!Number.isFinite(clock())||clock()>=earliest)fail('expired');
@@ -124,7 +147,9 @@ export async function prepareOvernightJourneys(current,batch,{route,signal,now=(
   guard();lastStart=clock();let result;try{result=await route(clone(request),{signal});}catch(error){guard();throw error;}guard();
   const fresh=validateOvernightRoad(result,request,base.snapshot.result,preparation.stops,clock());if(!fresh)fail('unavailable');
   const snapshot={...clone(base.snapshot),...fresh,origin:clone(base.snapshot.origin),destination:clone(base.snapshot.destination)};
-  const journey=projectRoadsStaysJourney(base.journey);journey.road={quoteToken:snapshot.result.quoteToken,routeId:snapshot.selectedRouteId};journey.context.stops=clone(preparation.stops);journey.context.schedule=clone(preparation.schedule);
+  let journey;
+  if(advanced){journey=journeyRequestFromDraft(snapshot,base.journey.energy.vehicle.kind,preparation.stops,preparation.energyDraft,{...base.settings,schedule:preparation.schedule,stops:preparation.stops});journey.energy.routeIds=[snapshot.selectedRouteId];}
+  else{journey=projectRoadsStaysJourney(base.journey);journey.road={quoteToken:snapshot.result.quoteToken,routeId:snapshot.selectedRouteId};journey.context.stops=clone(preparation.stops);journey.context.schedule=clone(preparation.schedule);}
   const next={...captured,journey,snapshot,schedule:preparation.schedule,energyDraft:preparation.energyDraft,sourceExpiry:Math.min(earliest,instant(snapshot.result.quoteExpiresAt))};
   const options=itineraryCollectedHotelOptions(records,preparation.stops,{now:clock()});
   const plan=captureItineraryPlan(next,preparation.selections,options,{id:`journey-${globalThis.crypto.randomUUID()}`,now:clock()});

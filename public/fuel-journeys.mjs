@@ -72,15 +72,17 @@ function validatedFuelSplit(result,request,legs,indices,sources,deadline,now){
  * (null remains unknown), with zero duplicate other-stop charge. All costs remain source
  * selectors or explicit declarations, with unknown additional fees preserved.
  * @param {any} current Capturable advanced joint plan.
- * @param {{fuelRecord:any,stationIds:string[],insertionAfterStop:string|null,serviceMinutes:number,breakMinutes:number,compatible:boolean,extraCostCents:number|null,purchaseMode:string,purchaseMilliUnits:number|null,hotelOptions:any[],existingPlans:any[]}} batch Bounded retained evidence and traveller declarations.
+ * @param {{fuelRecord:any,stationIds:string[],insertionAfterStop:string|null,stationInsertions?:Array<{stationId:string,beforeStopId:string|null}>,serviceMinutes:number,breakMinutes:number,compatible:boolean,extraCostCents:number|null,purchaseMode:string,purchaseMilliUnits:number|null,hotelOptions:any[],existingPlans:any[]}} batch Bounded retained evidence and traveller declarations. Optional paired insertion gaps refer to existing stops, in driving order; null places a station after the last existing stop.
  * @param {{route?:(request:any,options:{signal?:AbortSignal})=>Promise<any>,planFuelPurchases?:(request:any,options:{signal?:AbortSignal})=>Promise<any>,signal?:AbortSignal,now?:(()=>number)|number,wait?:(ms:number,signal?:AbortSignal)=>Promise<any>,isCurrent?:()=>boolean}} dependencies
  */
 export async function prepareFuelJourneys(current,batch,{route,planFuelPurchases,signal,now=()=>Date.now(),wait=sleep,isCurrent=()=>true}={}){
  const clock=typeof now==='function'?now:()=>now,initial=clock();
  if(signal?.aborted)fail('cancelled');if(!isCurrent())fail('changed');
  if(typeof route!=='function'||!Number.isFinite(initial)||!current||current.mode!==undefined||current.energyDraft?.joint!==true||!validRoadSnapshot(current.snapshot)||!liveHotelRoadContext(current.snapshot,{now:initial}))fail('need');
- if(!exact(batch,['fuelRecord','stationIds','insertionAfterStop','serviceMinutes','breakMinutes','compatible','extraCostCents','purchaseMode','purchaseMilliUnits','hotelOptions','existingPlans'])||!dense(batch.stationIds,1,8)||!dense(batch.hotelOptions,0,864)||!dense(batch.existingPlans,0,3)||!exact(batch.fuelRecord,['fuelToken','expiry','sources'])||!dense(batch.fuelRecord.sources,1,20))fail('invalid');
+ const interleaved=Object.hasOwn(batch??{},'stationInsertions');
+ if(!exact(batch,['fuelRecord','stationIds','insertionAfterStop',...(interleaved?['stationInsertions']:[]),'serviceMinutes','breakMinutes','compatible','extraCostCents','purchaseMode','purchaseMilliUnits','hotelOptions','existingPlans'])||!dense(batch.stationIds,1,8)||!dense(batch.hotelOptions,0,864)||!dense(batch.existingPlans,0,3)||!exact(batch.fuelRecord,['fuelToken','expiry','sources'])||!dense(batch.fuelRecord.sources,1,20))fail('invalid');
  const paired=['two-stop-split','multi-stop-split'].includes(batch.purchaseMode);
+ if(interleaved&&(!paired||batch.insertionAfterStop!==null||!dense(batch.stationInsertions,batch.stationIds.length,batch.stationIds.length)||batch.stationInsertions.some((row,index)=>!exact(row,['stationId','beforeStopId'])||row.stationId!==batch.stationIds[index])))fail('invalid');
  if((paired?1:batch.stationIds.length)+batch.existingPlans.length>3)fail('limit');
  if(paired&&(!dense(batch.stationIds,2,batch.purchaseMode==='two-stop-split'?2:8)||typeof planFuelPurchases!=='function'))fail('invalid');
  if(new Set(batch.stationIds).size!==batch.stationIds.length)fail('duplicate');
@@ -90,6 +92,8 @@ export async function prepareFuelJourneys(current,batch,{route,planFuelPurchases
  for(const [stopId,selection] of Object.entries(selections)){const matches=input.hotelOptions.filter(option=>option?.stopId===stopId&&option.key===selection);if(matches.length!==1||!Number.isFinite(matches[0].expiry)||matches[0].expiry<=initial)fail('expired');}
  const base=captureItineraryPlan(captured,selections,input.hotelOptions,{id:'fuel-journeys-base',now:initial}),kind=base.journey.energy.vehicle.kind,stops=base.snapshot.stops;
  if(!['petrol','diesel'].includes(kind)||stops.length>(paired?8-input.stationIds.length:7)||input.insertionAfterStop!==null&&!stops.some(stop=>stop.id===input.insertionAfterStop))fail('invalid');
+ const gaps=interleaved?input.stationInsertions.map(row=>row.beforeStopId===null?stops.length:stops.findIndex(stop=>stop.id===row.beforeStopId)):null;
+ if(gaps?.some((gap,index)=>gap<0||index>0&&gap<gaps[index-1]))fail('invalid');
  if(!dense(base.energyDraft.stops,stops.length,stops.length)||base.energyDraft.stops.some((row,index)=>row.id!==stops[index].id||row.pointIdentity!==key(stops[index].point)||row.stopKind!==stops[index].kind||!integer(row.pointVersion,0,Number.MAX_SAFE_INTEGER-1)))fail('invalid');
  const projected=journeyRequestFromDraft(base.snapshot,kind,stops,base.energyDraft,{...base.settings,schedule:base.schedule,stops});projected.energy.routeIds=[base.snapshot.selectedRouteId];
  if(key(projectItineraryJourney(projected))!==key(base.journey))fail('changed');
@@ -112,19 +116,21 @@ export async function prepareFuelJourneys(current,batch,{route,planFuelPurchases
   if(lastStart!==-Infinity){guard();await wait(Math.max(0,1000-(clock()-lastStart)),signal);guard();}
   const index=input.insertionAfterStop===null?0:stops.findIndex(row=>row.id===input.insertionAfterStop)+1;
   const inserted=group.map((selection,ordinal)=>({id:ordinal===0?stopId:`fuel-journey-${globalThis.crypto.randomUUID()}`,point:clone(selection.source.point),kind:'break',reservation:'planned',checkin:null,checkout:null,party:null,phone:null,sourceUrl:selection.source.sourceUrl}));
-  const ordered=clone(stops);ordered.splice(index,0,...inserted);const nextStops=normalizeTripStops(ordered),schedule=scheduleForStops(base.schedule,nextStops);
-  for(let ordinal=0;ordinal<group.length;ordinal++){schedule.stops[index+ordinal].breakMinutes=input.breakMinutes;schedule.stops[index+ordinal].activitySeconds=input.serviceMinutes*60;}
+  const ordered=[];
+  for(let gap=0;gap<=stops.length;gap++){inserted.forEach((stop,ordinal)=>{if((gaps?.[ordinal]??index)===gap)ordered.push(stop);});if(gap<stops.length)ordered.push(clone(stops[gap]));}
+  const nextStops=normalizeTripStops(ordered),indices=inserted.map(stop=>nextStops.findIndex(row=>row.id===stop.id)),schedule=scheduleForStops(base.schedule,nextStops);
+  for(const stationIndex of indices){schedule.stops[stationIndex].breakMinutes=input.breakMinutes;schedule.stops[stationIndex].activitySeconds=input.serviceMinutes*60;}
   const request={origin:routePoint(base.snapshot.origin),destination:routePoint(base.snapshot.destination),waypoints:tripWaypointPoints(nextStops)};
   guard();lastStart=clock();let result;try{result=await route(clone(request),{signal});}catch(error){guard();throw error;}guard();
   const fresh=validateOvernightRoad(result,request,base.snapshot.result,nextStops,clock());if(!fresh)fail('unavailable');
   const snapshot={...clone(base.snapshot),...fresh,origin:clone(base.snapshot.origin),destination:clone(base.snapshot.destination)},road=snapshot.result.routes.find(row=>row.id===snapshot.selectedRouteId);
   const energyDraft=clone(base.energyDraft),rows=inserted.map((stop,ordinal)=>({id:stop.id,pause:'0',rest:'',cost:'0',required:true,offers:[{id:offerId,quantity:decimal(paired?1:input.purchaseMode==='minimum-terminal'?minimumFuelPurchase({vehicle:base.journey.energy.vehicle,terminal:base.journey.energy.terminal,legs:road.legs,stationStopIndex:index}):input.purchaseMilliUnits,3),from:'',duration:String(input.serviceMinutes),price:'',sourceMode:'reported',compatible:true,extraCost:input.extraCostCents===null?'':decimal(input.extraCostCents,2),fuelSource:selectFuelEnergySource(group[ordinal].source,stop,kind,{now:clock()})}],window:{required:false,earliest:'',latest:'',allowWait:false,open:false},pointIdentity:key(stop.point),pointVersion:version,stopKind:'break'}));
-  energyDraft.stops.splice(index,0,...rows);
+  const energyRows=new Map([...energyDraft.stops,...rows].map(row=>[row.id,row]));energyDraft.stops=nextStops.map(stop=>energyRows.get(stop.id));
   const project=()=>{const journey=journeyRequestFromDraft(snapshot,kind,nextStops,energyDraft,{...base.settings,schedule,stops:nextStops});journey.energy.routeIds=[snapshot.selectedRouteId];return journey;};
   let journey=project(),splitExpiry=earliest;
   if(paired){
    const seed=clone(journey.energy);let response;guard();try{response=await planFuelPurchases(clone(seed),{signal});}catch(error){guard();throw error;}guard();
-   const split=validatedFuelSplit(response,seed,road.legs,group.map((selection,ordinal)=>index+ordinal),group.map(selection=>selection.source),Math.min(instant(snapshot.result.quoteExpiresAt),...group.map(selection=>selection.expiry)),clock());splitExpiry=split.expiry;
+   const split=validatedFuelSplit(response,seed,road.legs,indices,group.map(selection=>selection.source),Math.min(instant(snapshot.result.quoteExpiresAt),...group.map(selection=>selection.expiry)),clock());splitExpiry=split.expiry;
    rows.forEach((row,ordinal)=>{row.offers[0].quantity=decimal(split.quantities[ordinal],3);});journey=project();
   }
   const next={...captured,journey,snapshot,schedule,energyDraft,sourceExpiry:Math.min(earliest,splitExpiry,instant(snapshot.result.quoteExpiresAt)),fuelExpiry:Math.min(earliest,fuelEnergyDraftExpiry(energyDraft,{now:clock()}))};

@@ -1,4 +1,5 @@
 import {createOvernightJourneys} from './overnight-journeys-ui.mjs';
+import {prepareJointTripJourneys} from './joint-trip-journeys.mjs';
 import {createOvernightAlternatives} from './overnight-alternatives-ui.mjs';
 import {createItineraryComparison} from './itinerary-comparison-ui.mjs';
 import {createStayComparison} from './stay-comparison-ui.mjs';
@@ -498,11 +499,11 @@ function initializePreciseExperience() {
     const retained=itineraryComparison.retainPreparedPlans(plans);if(!retained)return false;
     showView('planner');setSheetExpanded(true);element('itinerary-comparison').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return true;
   }});
-  overnightJourneys=createOvernightJourneys({container:element('overnight-journeys'),getLanguage:()=>language,getCurrentPlan:currentItineraryPlan,getExistingPlans:()=>itineraryComparison.getPlans(),onFeedback:toast,onPreparedPlans:plans=>{
+  overnightJourneys=createOvernightJourneys({container:element('overnight-journeys'),getLanguage:()=>language,getCurrentPlan:currentItineraryPlan,getExistingPlans:()=>itineraryComparison.getPlans(),getFuelSelection:()=>fuelJourneys?.getSelection()??null,prepareCombined:prepareJointTripJourneys,onFeedback:toast,onPreparedPlans:plans=>{
     const retained=itineraryComparison.retainPreparedPlans(plans);if(!retained)return false;
     showView('planner');setSheetExpanded(true);element('itinerary-comparison').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return true;
   }});
-  fuelJourneys=createFuelJourneys({container:element('fuel-journeys'),getLanguage:()=>language,getCurrentPlan:currentItineraryPlan,getSnapshot:()=>planningMode==='precise'?precisePlanner.snapshot():null,getKind:()=>value('vehicle'),getExistingPlans:()=>itineraryComparison.getPlans(),getHotelOptions:()=>itineraryComparison.getHotelOptions(),onFeedback:toast,onEditProfile:()=>{
+  fuelJourneys=createFuelJourneys({container:element('fuel-journeys'),getLanguage:()=>language,getCurrentPlan:currentItineraryPlan,getSnapshot:()=>planningMode==='precise'?precisePlanner.snapshot():null,getKind:()=>value('vehicle'),getExistingPlans:()=>itineraryComparison.getPlans(),getHotelOptions:()=>itineraryComparison.getHotelOptions(),onSelectionChange:()=>overnightJourneys?.sync(),onFeedback:toast,onEditProfile:()=>{
     showView('planner');setSheetExpanded(true);const panel=element('energy-planning'),details=/** @type {HTMLDetailsElement|null} */(panel.querySelector('[data-energy-panel]'));if(details)details.open=true;
     const joint=/** @type {HTMLInputElement|null} */(panel.querySelector('[data-energy-path="joint"]'));(joint&&!joint.checked?joint:panel.querySelector('[data-energy-path="capacity"]'))?.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});/** @type {HTMLElement|null} */(joint&&!joint.checked?joint:panel.querySelector('[data-energy-path="capacity"]'))?.focus({preventScroll:true});
   },onPreparedPlans:plans=>{

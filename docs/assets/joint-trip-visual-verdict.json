@@ -1,0 +1,11 @@
+{
+  "score": 94,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Combined choices add two explicit night declaration cards and a bounded station-placement disclosure to the established map sheet.",
+    "The existing comparison card has a longer supplier disclosure with three fuel stops; it remains scrollable and its Apply control is unobstructed."
+  ],
+  "suggestions": [],
+  "reasoning": "Actual EN/FR 320/390/530/1440 controls and layouts match the established green map-sheet style. The Before/Avant night label now matches the applied ordering; full addresses remain readable, all measured targets meet 44px and no horizontal overflow appears."
+}

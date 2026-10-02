@@ -199,3 +199,43 @@ test('multi-stop search limits are surfaced without retaining an incomplete prop
  await assert.rejects(prepareFuelJourneys(value.current,value.batch,{...deps(async request=>road(request,1,[50000,100000,100000,100000])),planFuelPurchases:async()=>{assessments++;return {status:'unavailable',reason:'search-limit',payableQuote:false,fullProductReady:false};}}),/searchLimit/);
  assert.equal(assessments,1);assert.deepEqual(value.current,before);
 });
+
+function interleavedSetup(){
+ const stays=[0,1].map(index=>({id:'night-'+(index+1),point:point('hotel '+(index+1),2.5+index*.1),kind:'stay',reservation:index===0?'confirmed':'planned',checkin:'2026-10-0'+(3+index),checkout:'2026-10-0'+(4+index),party,phone:'+33123456789',sourceUrl:'https://example.com/hotel/'+index}));
+ const value=multiSetup({stops:stays});value.batch.extraCostCents=123;value.current.sourceExpiry=iso(15000);
+ value.batch.stationInsertions=value.batch.stationIds.map((stationId,index)=>({stationId,beforeStopId:stays[index]?.id??null}));
+ value.batch.hotelOptions=stays.map((stop,index)=>({key:'selected-'+stop.id,stopId:stop.id,name:stop.point.label,room:'Room',expiry:time+30000+index*1000,quote:{quoteToken:String(index).repeat(32),hotelId:stop.id,offerId:'room',childAges:[],guestNationality:'FR'}}));
+ value.current.staySelections=Object.fromEntries(value.batch.hotelOptions.map(option=>[option.stopId,option.key]));
+ value.current.schedule.stops[1].nextDepartureLocal='2026-10-05T09:00';
+ value.current.energyDraft.stops.forEach((row,index)=>{row.window={required:true,earliest:'2026-10-0'+(3+index)+'T12:00',latest:'2026-10-0'+(3+index)+'T22:00',allowWait:true,open:true};});
+ value.current.journey=journeyRequestFromDraft(value.current.snapshot,'petrol',stays,value.current.energyDraft,{...value.current.settings,schedule:value.current.schedule,stops:stays});value.current.journey.energy.routeIds=['base-road'];return value;
+}
+
+test('explicit three-station gaps preserve two nights and bind one whole-road assessment by stable stop IDs',async()=>{
+ const value=interleavedSetup(),before=structuredClone(value);let roads=0,assessments=0,snapshot;
+ const [plan]=await prepareFuelJourneys(value.current,value.batch,{...deps(async request=>{roads++;assert.deepEqual(request.waypoints.map(row=>row.label),['TEST ONLY station 1','TEST ONLY hotel 1','TEST ONLY station 2','TEST ONLY hotel 2','TEST ONLY station 3']);snapshot={origin:request.origin,destination:request.destination,result:road(request,1,[50000,50000,50000,50000,50000,50000])};return snapshot.result;}),planFuelPurchases:async request=>{assessments++;assert.deepEqual(request.fuelPrices.map(row=>request.stops.findIndex(stop=>stop.id===row.stopId)),[0,2,4]);return pairedAssessment(request,snapshot,{prices:[2000,1900,2100]});}});
+ assert.equal(roads,1);assert.equal(assessments,1);assert.deepEqual(value,before);assert.equal(plan.expiry,time+15000);
+ for(const [oldIndex,newIndex] of [[0,1],[1,3]]){assert.deepEqual(plan.snapshot.stops[newIndex],before.current.snapshot.stops[oldIndex]);assert.deepEqual(plan.schedule.stops[newIndex],before.current.schedule.stops[oldIndex]);assert.deepEqual(plan.energyDraft.stops[newIndex],before.current.energyDraft.stops[oldIndex]);}
+ assert.deepEqual(plan.stays,value.batch.hotelOptions.map(option=>({stopId:option.stopId,quote:option.quote})));
+ assert.deepEqual(plan.energyDraft.destinationWindow,value.current.energyDraft.destinationWindow);assert.deepEqual(plan.settings,value.current.settings);
+ assert.deepEqual(plan.journey.energy.fuelPrices.map(row=>row.stationId),value.batch.stationIds);assert.deepEqual(plan.journey.energy.fuelPrices.map(row=>row.extraCostCents),[123,123,123]);
+ for(const index of [0,2,4]){assert.equal(plan.schedule.stops[index].activitySeconds,300);assert.equal(plan.schedule.stops[index].breakMinutes,15);assert.equal(plan.journey.context.restSeconds[index].seconds,900);assert.equal(plan.energyDraft.stops[index].pointVersion,4);assert.equal(plan.energyDraft.stops[index].pointIdentity,JSON.stringify(plan.snapshot.stops[index].point));assert.ok(plan.journey.energy.stops[index].energyOffers[0].purchaseMilliUnits>0);}
+ assert.equal(plan.journey.energy.stops.reduce((sum,row)=>sum+(row.energyOffers[0]?.purchaseMilliUnits??0),0),17000);
+});
+
+test('gap placement accepts repeated gaps and ordered endpoint insertion for paired modes',async()=>{
+ for(const mode of ['two-stop-split','multi-stop-split']){const value=interleavedSetup();value.batch.purchaseMode=mode;value.batch.stationIds=value.batch.stationIds.slice(0,2);value.batch.stationInsertions=value.batch.stationIds.map(stationId=>({stationId,beforeStopId:null}));let snapshot;
+ const [plan]=await prepareFuelJourneys(value.current,value.batch,{...deps(async request=>{snapshot={origin:request.origin,destination:request.destination,result:road(request,1,[10000,10000,10000,100000,100000])};return snapshot.result;}),planFuelPurchases:request=>pairedAssessment(request,snapshot)});
+ assert.deepEqual(plan.snapshot.stops.slice(0,2),value.current.snapshot.stops);assert.deepEqual(plan.journey.energy.fuelPrices.map(row=>plan.snapshot.stops.findIndex(stop=>stop.id===row.stopId)),[2,3]);}
+});
+
+test('malformed, reordered, nonmonotonic or single-mode station gaps reject before either query',async()=>{
+ const mutations=[v=>v.batch.stationInsertions.pop(),v=>v.batch.stationInsertions.reverse(),v=>v.batch.stationInsertions[0].stationId='absent',v=>v.batch.stationInsertions[0].beforeStopId='absent',v=>v.batch.stationInsertions[0].extra=true,v=>delete v.batch.stationInsertions[0].beforeStopId,v=>delete v.batch.stationInsertions[1],v=>v.batch.stationInsertions.extra=true,v=>v.batch.stationInsertions=null,v=>v.batch.insertionAfterStop='night-1',v=>{v.batch.stationInsertions[0].beforeStopId='night-2';v.batch.stationInsertions[1].beforeStopId='night-1';},v=>v.batch.stationInsertions[0].beforeStopId=null,v=>v.batch.purchaseMode='minimum-terminal',v=>{v.batch.purchaseMode='finite-declared';v.batch.purchaseMilliUnits=12000;}];
+ for(const mutate of mutations){const value=interleavedSetup();mutate(value);let queries=0;await assert.rejects(prepareFuelJourneys(value.current,value.batch,{...deps(async()=>{queries++;}),planFuelPurchases:async()=>{queries++;}}));assert.equal(queries,0,mutate.toString());}
+});
+
+test('interleaved refill plans cancel or reject edited placements after either awaited stage',async()=>{
+ for(const stage of ['road','assessment'])for(const reason of ['abort','placement']){const value=interleavedSetup(),before=structuredClone(value.current),controller=new AbortController();let snapshot,assessments=0;const change=()=>{if(reason==='abort')controller.abort();else value.batch.stationInsertions[1].beforeStopId=null;};
+ await assert.rejects(prepareFuelJourneys(value.current,value.batch,{...deps(async request=>{snapshot={origin:request.origin,destination:request.destination,result:road(request,1,[50000,50000,50000,50000,50000,50000])};if(stage==='road')change();return snapshot.result;}),planFuelPurchases:async request=>{assessments++;const response=await pairedAssessment(request,snapshot,{prices:[2000,1900,2100]});change();return response;},signal:controller.signal}),new RegExp(reason==='abort'?'cancelled':'changed'));
+ assert.equal(assessments,stage==='road'?0:1);assert.deepEqual(value.current,before);}
+});

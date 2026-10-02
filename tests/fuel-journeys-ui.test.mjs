@@ -38,6 +38,15 @@ test('reconnection only enables explicit preparation and destroy removes lifecyc
 
 const mode=(c,value)=>c.listeners.get('change')({target:new FakeSelect({'data-fuel-journeys-mode':''},value)});
 const pairReady=s=>{ready(s);mode(s.container,'two-stop');choose(s.container,2);};
+test('combined builder reads a detached complete split selection without triggering work',async()=>exercise(async s=>{
+ assert.equal(s.ui.getSelection(),null);ready(s);assert.equal(s.ui.getSelection(),null);mode(s.container,'two-stop');assert.equal(s.ui.getSelection(),null);choose(s.container,2);choose(s.container,3);
+ const selected=s.ui.getSelection();assert.deepEqual(selected.stationIds,['station-1','station-2','station-3']);assert.equal(selected.purchaseMode,'multi-stop-split');assert.equal(selected.extraCostCents,null);assert.equal(selected.serviceMinutes,5);assert.equal(selected.breakMinutes,15);assert.equal(selected.compatible,true);
+ selected.stationIds.reverse();selected.fuelRecord.sources[0].point.label='MUTATED';assert.deepEqual(s.ui.getSelection().stationIds,['station-1','station-2','station-3']);assert.doesNotMatch(JSON.stringify(s.ui.getSelection()),/MUTATED/);assert.equal(s.calls,0);assert.equal(s.planningCalls,0);
+ press(s.container,'swap');assert.deepEqual(s.ui.getSelection().stationIds,['station-3','station-2','station-1']);input(s.container,'breakMinutes','');assert.equal(s.ui.getSelection(),null);
+}));
+test('combined selection is unavailable while preparing, offline or after source expiry',async()=>{
+ for(const cause of ['busy','offline','expiry'])await exercise(async s=>{pairReady(s);assert.ok(s.ui.getSelection());if(cause==='busy'){let release;s.route=()=>new Promise(resolve=>{release=()=>resolve(road({origin:s.snapshot.origin,destination:s.snapshot.destination,waypoints:[]},1));});press(s.container,'build');await flush();assert.equal(s.ui.getSelection(),null);press(s.container,'cancel');release();await flush();}else if(cause==='offline'){navigator.onLine=false;s.events.get('offline')();assert.equal(s.ui.getSelection(),null);}else{s.clock=time+600000;assert.equal(s.ui.getSelection(),null);}});
+});
 test('split mode keeps manual quantity draft separate and numbers stations in click order with local Reverse',async()=>exercise(async s=>{
  ready(s);input(s.container,'purchaseLitres','12.125');mode(s.container,'two-stop');choose(s.container,2);choose(s.container,3);assert.doesNotMatch(s.container.innerHTML,/Choose exactly two/);assert.doesNotMatch(s.container.innerHTML,/data-fuel-journeys-input="purchaseLitres"/);assert.match(s.container.innerHTML,/data-fuel-journeys-order="1"[^>]*>1/);assert.match(s.container.innerHTML,/data-fuel-journeys-order="2"[^>]*>2/);press(s.container,'swap');assert.equal(s.calls,0);assert.equal(s.planningCalls,0);mode(s.container,'one-stop');assert.match(s.container.innerHTML,/data-fuel-journeys-input="purchaseLitres"[^>]*value="12.125"/);
 }));

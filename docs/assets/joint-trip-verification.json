@@ -1,0 +1,744 @@
+{
+  "status": "pass",
+  "testOnly": true,
+  "checkedAt": "2026-10-02T18:27:45.730Z",
+  "scope": "Actual served app, synthetic supplier responses, genuine source registries; no app-state injection, passive GPS, paid providers or receiving map app launch",
+  "checks": [
+    {
+      "name": "Explicit complete nights and three refills",
+      "result": "pass",
+      "evidence": "Real UI selected two quoted hotel versions, declared every new night, then placed three selected fuel stops before, between and after nights. No base stops were added."
+    },
+    {
+      "name": "Atomic composed preparation and real private quantity assessment",
+      "result": "pass",
+      "evidence": "Four paced source-bound roads and two private price assessments retained only two final whole journeys. No supplier refresh or partial hotel-only plan was published; current trip remains unchanged."
+    },
+    {
+      "name": "Whole-trip comparison preserves exact selectors and uncertainty",
+      "result": "pass",
+      "evidence": "Each candidate includes all three assessed quantities and both quoted nights, explicit rest and departure declarations. Blank fees, unknown tolls and complete-trip costs remain unconfirmed; no fabricated winner."
+    },
+    {
+      "name": "Apply updates ordered pointers and map-app payloads",
+      "result": "pass",
+      "evidence": "Second version applies exact fuel/hotel source selections and seven map pointers. Multipart Google handoff and six Waze/Organic legs preserve every ordered point; no receiving application launched."
+    },
+    {
+      "name": "Offline history keeps addresses and loses pricing authority",
+      "result": "pass",
+      "evidence": "Saved whole journey retains ordered stops offline but strips source tickets and cannot compare fresh alternatives."
+    },
+    {
+      "name": "Held composed quantity stage rejects cancel",
+      "result": "pass",
+      "evidence": "Two intermediate overnight roads and the first combined road completed, but interruption retained no intermediate/final plans, started no later road or supplier query and left the original trip unchanged."
+    },
+    {
+      "name": "Held composed quantity stage rejects fuel-selection",
+      "result": "pass",
+      "evidence": "Two intermediate overnight roads and the first combined road completed, but interruption retained no intermediate/final plans, started no later road or supplier query and left the original trip unchanged."
+    },
+    {
+      "name": "Held composed quantity stage rejects profile",
+      "result": "pass",
+      "evidence": "Two intermediate overnight roads and the first combined road completed, but interruption retained no intermediate/final plans, started no later road or supplier query and left the original trip unchanged."
+    },
+    {
+      "name": "Held composed quantity stage rejects offline",
+      "result": "pass",
+      "evidence": "Two intermediate overnight roads and the first combined road completed, but interruption retained no intermediate/final plans, started no later road or supplier query and left the original trip unchanged."
+    },
+    {
+      "name": "Held composed quantity stage rejects pagehide",
+      "result": "pass",
+      "evidence": "Two intermediate overnight roads and the first combined road completed, but interruption retained no intermediate/final plans, started no later road or supplier query and left the original trip unchanged."
+    }
+  ],
+  "sourceHashes": {
+    "public/app.js": "46658e7ec05b2eb26d2370cbccab23ede67d6c9234501857c1f002c2cee87a1f",
+    "public/overnight-journeys-ui.mjs": "85182ade3410a7c4a5b3a84e46fcaab9c93fe394f74d49661f023ce5f9b790e6",
+    "public/overnight-journeys-i18n.mjs": "b69bfe91112be88573d2564253f1886d66b3dc34c9045b8c21ed495bfb11f395",
+    "public/overnight-journeys.css": "172c29991c222b2afe8b61be5e55ceaf0ff5a3fbbeb227480808e644761fdd65",
+    "public/overnight-journeys.mjs": "89a287fffb9dd95a646e2307c130ceddfb6299a2d0c1115856f63ef8ac4e72df",
+    "public/fuel-journeys-ui.mjs": "97c6aa33fbf37277e26e63b5cbd4766ce12d0ea2ebb2f5d1642a7a4211bb9f81",
+    "public/fuel-journeys.mjs": "3b1f10bdb0a13baecc88a90bef112efee9d9c6f4322aa3bf13c8eb95ca140ac1",
+    "public/joint-trip-journeys.mjs": "0c3176c8ee00c2c597c095f6d2cb098edd66cd15c3e94cab55502787355f5a51",
+    "public/itinerary-comparison-ui.mjs": "827c3e5aebb00ebd8d1b551054042c6a13c0dc7d91f595d7ff33a0edb6bf3a64",
+    "public/sw.js": "b808fb1508abb3e76041e136ee2d74d863a9abb75784272f323f6b0080427fd7",
+    "server/energy-trip.mjs": "80022e2a154c459bd41964f35a95b6b0c1f158e3d4a1d5c8638f20cba4b00858",
+    "server/itinerary-comparison.mjs": "0e4822105cd7921a9f526083101d16c1ba64f4fb67eda80b1fede6d6a42679ec",
+    "scripts/fixtures/fuel-journeys-trip-e2e.mjs": "51179ce40c7cd1c0de594516ce3e222846e150aaddb33a779e5d5ef785c89ccb",
+    "scripts/joint-trip-e2e.mjs": "c1e1fa9c03b1c128c24a930d9b05d7c4eebf6ab18009fd81493e8378f8cb0ae1"
+  },
+  "verifiedSourceHashes": {
+    "public/app.js": "46658e7ec05b2eb26d2370cbccab23ede67d6c9234501857c1f002c2cee87a1f",
+    "public/overnight-journeys-ui.mjs": "85182ade3410a7c4a5b3a84e46fcaab9c93fe394f74d49661f023ce5f9b790e6",
+    "public/overnight-journeys-i18n.mjs": "b69bfe91112be88573d2564253f1886d66b3dc34c9045b8c21ed495bfb11f395",
+    "public/overnight-journeys.css": "172c29991c222b2afe8b61be5e55ceaf0ff5a3fbbeb227480808e644761fdd65",
+    "public/overnight-journeys.mjs": "89a287fffb9dd95a646e2307c130ceddfb6299a2d0c1115856f63ef8ac4e72df",
+    "public/fuel-journeys-ui.mjs": "97c6aa33fbf37277e26e63b5cbd4766ce12d0ea2ebb2f5d1642a7a4211bb9f81",
+    "public/fuel-journeys.mjs": "3b1f10bdb0a13baecc88a90bef112efee9d9c6f4322aa3bf13c8eb95ca140ac1",
+    "public/joint-trip-journeys.mjs": "0c3176c8ee00c2c597c095f6d2cb098edd66cd15c3e94cab55502787355f5a51",
+    "public/itinerary-comparison-ui.mjs": "827c3e5aebb00ebd8d1b551054042c6a13c0dc7d91f595d7ff33a0edb6bf3a64",
+    "public/sw.js": "b808fb1508abb3e76041e136ee2d74d863a9abb75784272f323f6b0080427fd7",
+    "server/energy-trip.mjs": "80022e2a154c459bd41964f35a95b6b0c1f158e3d4a1d5c8638f20cba4b00858",
+    "server/itinerary-comparison.mjs": "0e4822105cd7921a9f526083101d16c1ba64f4fb67eda80b1fede6d6a42679ec",
+    "scripts/fixtures/fuel-journeys-trip-e2e.mjs": "51179ce40c7cd1c0de594516ce3e222846e150aaddb33a779e5d5ef785c89ccb",
+    "scripts/joint-trip-e2e.mjs": "c1e1fa9c03b1c128c24a930d9b05d7c4eebf6ab18009fd81493e8378f8cb0ae1"
+  },
+  "counts": {
+    "roads": 25,
+    "fuel": 18,
+    "hotels": 12,
+    "comparisons": 1
+  },
+  "touchChecks": [
+    {
+      "stage": "choices",
+      "language": "en",
+      "width": 320,
+      "selector": ".overnight-journeys-combined",
+      "widthPx": 264,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "en",
+      "width": 320,
+      "selector": "[data-overnight-journeys-assumption]",
+      "widthPx": 116,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "en",
+      "width": 320,
+      "selector": "[data-overnight-journeys-fuel-position]",
+      "widthPx": 238,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "en",
+      "width": 320,
+      "selector": "[data-overnight-journeys-choice]",
+      "widthPx": 242,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "en",
+      "width": 320,
+      "selector": "[data-overnight-journeys-build]",
+      "widthPx": 114,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "en",
+      "width": 390,
+      "selector": ".overnight-journeys-combined",
+      "widthPx": 326,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "en",
+      "width": 390,
+      "selector": "[data-overnight-journeys-assumption]",
+      "widthPx": 145,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "en",
+      "width": 390,
+      "selector": "[data-overnight-journeys-fuel-position]",
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "en",
+      "width": 390,
+      "selector": "[data-overnight-journeys-choice]",
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "en",
+      "width": 390,
+      "selector": "[data-overnight-journeys-build]",
+      "widthPx": 114,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "en",
+      "width": 530,
+      "selector": ".overnight-journeys-combined",
+      "widthPx": 466,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "en",
+      "width": 530,
+      "selector": "[data-overnight-journeys-assumption]",
+      "widthPx": 215,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "en",
+      "width": 530,
+      "selector": "[data-overnight-journeys-fuel-position]",
+      "widthPx": 440,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "en",
+      "width": 530,
+      "selector": "[data-overnight-journeys-choice]",
+      "widthPx": 440,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "en",
+      "width": 530,
+      "selector": "[data-overnight-journeys-build]",
+      "widthPx": 114,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "en",
+      "width": 1440,
+      "selector": ".overnight-journeys-combined",
+      "widthPx": 312,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "en",
+      "width": 1440,
+      "selector": "[data-overnight-journeys-assumption]",
+      "widthPx": 138,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "en",
+      "width": 1440,
+      "selector": "[data-overnight-journeys-fuel-position]",
+      "widthPx": 286,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "en",
+      "width": 1440,
+      "selector": "[data-overnight-journeys-choice]",
+      "widthPx": 286,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "en",
+      "width": 1440,
+      "selector": "[data-overnight-journeys-build]",
+      "widthPx": 114,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "fr",
+      "width": 320,
+      "selector": ".overnight-journeys-combined",
+      "widthPx": 264,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "fr",
+      "width": 320,
+      "selector": "[data-overnight-journeys-assumption]",
+      "widthPx": 116,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "fr",
+      "width": 320,
+      "selector": "[data-overnight-journeys-fuel-position]",
+      "widthPx": 238,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "fr",
+      "width": 320,
+      "selector": "[data-overnight-journeys-choice]",
+      "widthPx": 242,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "fr",
+      "width": 320,
+      "selector": "[data-overnight-journeys-build]",
+      "widthPx": 145,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "fr",
+      "width": 390,
+      "selector": ".overnight-journeys-combined",
+      "widthPx": 326,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "fr",
+      "width": 390,
+      "selector": "[data-overnight-journeys-assumption]",
+      "widthPx": 145,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "fr",
+      "width": 390,
+      "selector": "[data-overnight-journeys-fuel-position]",
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "fr",
+      "width": 390,
+      "selector": "[data-overnight-journeys-choice]",
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "fr",
+      "width": 390,
+      "selector": "[data-overnight-journeys-build]",
+      "widthPx": 145,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "fr",
+      "width": 530,
+      "selector": ".overnight-journeys-combined",
+      "widthPx": 466,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "fr",
+      "width": 530,
+      "selector": "[data-overnight-journeys-assumption]",
+      "widthPx": 215,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "fr",
+      "width": 530,
+      "selector": "[data-overnight-journeys-fuel-position]",
+      "widthPx": 440,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "fr",
+      "width": 530,
+      "selector": "[data-overnight-journeys-choice]",
+      "widthPx": 440,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "fr",
+      "width": 530,
+      "selector": "[data-overnight-journeys-build]",
+      "widthPx": 145,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "fr",
+      "width": 1440,
+      "selector": ".overnight-journeys-combined",
+      "widthPx": 312,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "fr",
+      "width": 1440,
+      "selector": "[data-overnight-journeys-assumption]",
+      "widthPx": 138,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "fr",
+      "width": 1440,
+      "selector": "[data-overnight-journeys-fuel-position]",
+      "widthPx": 286,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "fr",
+      "width": 1440,
+      "selector": "[data-overnight-journeys-choice]",
+      "widthPx": 286,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "fr",
+      "width": 1440,
+      "selector": "[data-overnight-journeys-build]",
+      "widthPx": 145,
+      "heightPx": 44
+    },
+    {
+      "stage": "comparison",
+      "language": "en",
+      "width": 320,
+      "selector": "[data-itinerary-compare]",
+      "widthPx": 194,
+      "heightPx": 44
+    },
+    {
+      "stage": "comparison",
+      "language": "en",
+      "width": 320,
+      "selector": "[data-itinerary-apply]",
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "stage": "comparison",
+      "language": "en",
+      "width": 390,
+      "selector": "[data-itinerary-compare]",
+      "widthPx": 194,
+      "heightPx": 44
+    },
+    {
+      "stage": "comparison",
+      "language": "en",
+      "width": 390,
+      "selector": "[data-itinerary-apply]",
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "stage": "comparison",
+      "language": "en",
+      "width": 530,
+      "selector": "[data-itinerary-compare]",
+      "widthPx": 194,
+      "heightPx": 44
+    },
+    {
+      "stage": "comparison",
+      "language": "en",
+      "width": 530,
+      "selector": "[data-itinerary-apply]",
+      "widthPx": 440,
+      "heightPx": 44
+    },
+    {
+      "stage": "comparison",
+      "language": "en",
+      "width": 1440,
+      "selector": "[data-itinerary-compare]",
+      "widthPx": 194,
+      "heightPx": 44
+    },
+    {
+      "stage": "comparison",
+      "language": "en",
+      "width": 1440,
+      "selector": "[data-itinerary-apply]",
+      "widthPx": 286,
+      "heightPx": 44
+    },
+    {
+      "stage": "comparison",
+      "language": "fr",
+      "width": 320,
+      "selector": "[data-itinerary-compare]",
+      "widthPx": 247,
+      "heightPx": 44
+    },
+    {
+      "stage": "comparison",
+      "language": "fr",
+      "width": 320,
+      "selector": "[data-itinerary-apply]",
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "stage": "comparison",
+      "language": "fr",
+      "width": 390,
+      "selector": "[data-itinerary-compare]",
+      "widthPx": 247,
+      "heightPx": 44
+    },
+    {
+      "stage": "comparison",
+      "language": "fr",
+      "width": 390,
+      "selector": "[data-itinerary-apply]",
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "stage": "comparison",
+      "language": "fr",
+      "width": 530,
+      "selector": "[data-itinerary-compare]",
+      "widthPx": 247,
+      "heightPx": 44
+    },
+    {
+      "stage": "comparison",
+      "language": "fr",
+      "width": 530,
+      "selector": "[data-itinerary-apply]",
+      "widthPx": 440,
+      "heightPx": 44
+    },
+    {
+      "stage": "comparison",
+      "language": "fr",
+      "width": 1440,
+      "selector": "[data-itinerary-compare]",
+      "widthPx": 247,
+      "heightPx": 44
+    },
+    {
+      "stage": "comparison",
+      "language": "fr",
+      "width": 1440,
+      "selector": "[data-itinerary-apply]",
+      "widthPx": 286,
+      "heightPx": 44
+    }
+  ],
+  "screenshots": [
+    "joint-choices-en-320.png",
+    "joint-assumptions-en-320.png",
+    "joint-placements-en-320.png",
+    "joint-choices-en-390.png",
+    "joint-choices-en-530.png",
+    "joint-choices-en-1440.png",
+    "joint-choices-fr-320.png",
+    "joint-assumptions-fr-320.png",
+    "joint-placements-fr-320.png",
+    "joint-choices-fr-390.png",
+    "joint-choices-fr-530.png",
+    "joint-choices-fr-1440.png",
+    "joint-comparison-en-320.png",
+    "joint-comparison-en-390.png",
+    "joint-comparison-en-530.png",
+    "joint-comparison-en-1440.png",
+    "joint-comparison-fr-320.png",
+    "joint-comparison-fr-390.png",
+    "joint-comparison-fr-530.png",
+    "joint-comparison-fr-1440.png",
+    "joint-applied-map.png",
+    "joint-navigation.png",
+    "joint-loading.png"
+  ],
+  "gps": 0,
+  "errors": [],
+  "blockedExternalImagery": 1027,
+  "api": [
+    "/api/geocode",
+    "/api/geocode",
+    "/api/route",
+    "/api/trip-stops",
+    "/api/hotels/search",
+    "/api/hotels/search",
+    "/api/fuel-corridor",
+    "/api/route",
+    "/api/route",
+    "/api/route",
+    "/api/fuel-purchase-plan",
+    "/api/route",
+    "/api/fuel-purchase-plan",
+    "/api/itinerary-comparison",
+    "/api/trip-stops",
+    "/api/route",
+    "/api/geocode",
+    "/api/geocode",
+    "/api/route",
+    "/api/trip-stops",
+    "/api/hotels/search",
+    "/api/hotels/search",
+    "/api/fuel-corridor",
+    "/api/route",
+    "/api/route",
+    "/api/route",
+    "/api/fuel-purchase-plan",
+    "/api/geocode",
+    "/api/geocode",
+    "/api/route",
+    "/api/trip-stops",
+    "/api/hotels/search",
+    "/api/hotels/search",
+    "/api/fuel-corridor",
+    "/api/route",
+    "/api/route",
+    "/api/route",
+    "/api/fuel-purchase-plan",
+    "/api/geocode",
+    "/api/geocode",
+    "/api/route",
+    "/api/trip-stops",
+    "/api/hotels/search",
+    "/api/hotels/search",
+    "/api/fuel-corridor",
+    "/api/route",
+    "/api/route",
+    "/api/route",
+    "/api/fuel-purchase-plan",
+    "/api/geocode",
+    "/api/geocode",
+    "/api/route",
+    "/api/trip-stops",
+    "/api/hotels/search",
+    "/api/hotels/search",
+    "/api/fuel-corridor",
+    "/api/route",
+    "/api/route",
+    "/api/route",
+    "/api/fuel-purchase-plan",
+    "/api/trip-stops",
+    "/api/geocode",
+    "/api/geocode",
+    "/api/route",
+    "/api/trip-stops",
+    "/api/hotels/search",
+    "/api/hotels/search",
+    "/api/fuel-corridor",
+    "/api/route",
+    "/api/route",
+    "/api/route",
+    "/api/fuel-purchase-plan"
+  ],
+  "validation": {
+    "nodeTests": 1125,
+    "nodeFailures": 0,
+    "servedGroups": {
+      "combined": 10,
+      "retainedOvernight": 14,
+      "retainedThreeRefills": 12
+    },
+    "typecheck": "pass",
+    "sourceHygieneFiles": 253,
+    "sourceHygiene": "pass",
+    "diffCheck": "pass",
+    "newDependencies": false
+  },
+  "regressions": {
+    "advancedNights": "New model groups failed before advanced construction; 20 model groups green.",
+    "interleavedRefills": "New interleaved flows failed invalid before implementation; 31 model groups green.",
+    "combinedGetter": "Two new fuel UI groups failed before detached selection API; 29 groups green.",
+    "knownPumpHotelCollision": "RED sent two unnecessary roads; GREEN rejects before all queries.",
+    "beforeNightCopy": "RED 20 of21 UI groups; GREEN21 of21 with before/Avant matching actual order."
+  },
+  "builtSmoke": {
+    "status": "pass",
+    "verifiedAt": "2026-10-02T18:24:51.172Z",
+    "scope": "Built application in loopback production mode; not a deployment",
+    "assets": [
+      {
+        "file": "public/app.js",
+        "sha256": "46658e7ec05b2eb26d2370cbccab23ede67d6c9234501857c1f002c2cee87a1f"
+      },
+      {
+        "file": "public/joint-trip-journeys.mjs",
+        "sha256": "0c3176c8ee00c2c597c095f6d2cb098edd66cd15c3e94cab55502787355f5a51"
+      },
+      {
+        "file": "public/overnight-journeys.mjs",
+        "sha256": "89a287fffb9dd95a646e2307c130ceddfb6299a2d0c1115856f63ef8ac4e72df"
+      },
+      {
+        "file": "public/overnight-journeys-ui.mjs",
+        "sha256": "85182ade3410a7c4a5b3a84e46fcaab9c93fe394f74d49661f023ce5f9b790e6"
+      },
+      {
+        "file": "public/overnight-journeys-i18n.mjs",
+        "sha256": "b69bfe91112be88573d2564253f1886d66b3dc34c9045b8c21ed495bfb11f395"
+      },
+      {
+        "file": "public/overnight-journeys.css",
+        "sha256": "172c29991c222b2afe8b61be5e55ceaf0ff5a3fbbeb227480808e644761fdd65"
+      },
+      {
+        "file": "public/fuel-journeys.mjs",
+        "sha256": "3b1f10bdb0a13baecc88a90bef112efee9d9c6f4322aa3bf13c8eb95ca140ac1"
+      },
+      {
+        "file": "public/fuel-journeys-ui.mjs",
+        "sha256": "97c6aa33fbf37277e26e63b5cbd4766ce12d0ea2ebb2f5d1642a7a4211bb9f81"
+      },
+      {
+        "file": "public/fuel-purchases.mjs",
+        "sha256": "d70cc549c55f5b274c17b807ad678193d0f98c4ca1b1128748d0253d2d42e005"
+      },
+      {
+        "file": "shared/fuel-purchases.mjs",
+        "sha256": "4b79db240efd0f0252bb5a9afd1c07acdc23b7256e030d8fa621f6d3620170a9"
+      },
+      {
+        "file": "public/sw.js",
+        "sha256": "b808fb1508abb3e76041e136ee2d74d863a9abb75784272f323f6b0080427fd7"
+      }
+    ],
+    "healthStatus": 200,
+    "readinessStatus": 503,
+    "fullProductReady": false,
+    "cache": "v72",
+    "privatePaths": "404",
+    "productionDeployed": false
+  },
+  "visualVerdict": {
+    "score": 94,
+    "verdict": "pass",
+    "category_match": true,
+    "differences": [
+      "Combined choices add two explicit night declaration cards and a bounded station-placement disclosure to the established map sheet.",
+      "The existing comparison card has a longer supplier disclosure with three fuel stops; it remains scrollable and its Apply control is unobstructed."
+    ],
+    "suggestions": [],
+    "reasoning": "Actual EN/FR 320/390/530/1440 controls and layouts match the established green map-sheet style. The Before/Avant night label now matches the applied ordering; full addresses remain readable, all measured targets meet 44px and no horizontal overflow appears."
+  },
+  "physicalPhoneThisStage": {
+    "androidAuthorizedUsb": 0,
+    "phoneInstalledOrLaunched": false,
+    "signingOrSettingsChanged": false
+  },
+  "productionDeployed": false,
+  "wholeTripGlobalOptimumClaimed": false
+}
