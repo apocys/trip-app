@@ -130,3 +130,43 @@ test('search-limited over-budget witnesses cannot imply an exhaustive budget rej
  response.budget.status='unverified';response.recommendationBasis='cash-budget-unverified';
  assert.equal(energyUi.energyBudgetResponseCurrent(response,0),true);
 });
+
+const activityDraft=(list=[stop()])=>({joint:true,stops:list.map(s=>({id:s.id,pointIdentity:JSON.stringify(s.point),stopKind:s.kind,pause:'0',rest:'480',required:true,offers:[{id:'declared-purchase',duration:'10'}]}))});
+test('primary activity projection includes required purchase minutes without claiming fuel work is rest',()=>{
+ assert.equal(typeof energyUi.declaredJourneyActivity,'function');
+ const input=activityDraft(),before=structuredClone(input);
+ assert.deepEqual(energyUi.declaredJourneyActivity(input,[stop()]),[{stopId:'stop-1',seconds:600}]);
+ assert.deepEqual(input,before);
+ input.stops[0].offers[0].duration='15';assert.deepEqual(energyUi.declaredJourneyActivity(input,[stop()]),[{stopId:'stop-1',seconds:900}]);
+ input.stops[0].pause='120';input.stops[0].rest='0';assert.deepEqual(energyUi.declaredJourneyActivity(input,[stop()]),[{stopId:'stop-1',seconds:900}]);
+ input.stops[0].offers[0].duration='0';assert.deepEqual(energyUi.declaredJourneyActivity(input,[stop()]),[{stopId:'stop-1',seconds:0}]);
+});
+test('stay activity is added once to a required purchase and stays separate from explicit overnight rest',()=>{
+ const stay={...stop(),kind:'stay',checkin:'2026-10-01',checkout:'2026-10-02'},input=activityDraft([stay]);input.stops[0].pause='20';
+ assert.deepEqual(energyUi.declaredJourneyActivity(input,[stay]),[{stopId:'stop-1',seconds:1800}]);
+ input.stops[0].rest='';assert.deepEqual(energyUi.declaredJourneyActivity(input,[stay]),[{stopId:'stop-1',seconds:1800}]);
+ input.stops[0].offers=[];input.stops[0].required=false;assert.deepEqual(energyUi.declaredJourneyActivity(input,[stay]),[{stopId:'stop-1',seconds:1200}]);
+ for(const pause of ['',null,'0.5','1e2','-1','525601']){input.stops[0].pause=pause;assert.deepEqual(energyUi.declaredJourneyActivity(input,[stay]),[{stopId:'stop-1',seconds:null}]);}
+});
+test('optional, multiple, missing and invalid purchase declarations leave primary activity unconfirmed',()=>{
+ for(const mutate of [d=>d.stops[0].required=false,d=>d.stops[0].required='true',d=>d.stops[0].offers.push({duration:'2'}),d=>d.stops[0].offers=[],d=>d.stops[0].offers=null,d=>d.stops[0].offers[0].duration='',d=>d.stops[0].offers[0].duration='0.5',d=>d.stops[0].offers[0].duration='1e2',d=>d.stops[0].offers[0].duration='525601']){
+  const input=activityDraft();mutate(input);assert.deepEqual(energyUi.declaredJourneyActivity(input,[stop()]),[{stopId:'stop-1',seconds:null}],mutate.toString());
+ }
+ const input=activityDraft();input.stops[0].required=false;input.stops[0].offers=[];assert.deepEqual(energyUi.declaredJourneyActivity(input,[stop()]),[{stopId:'stop-1',seconds:0}]);
+});
+test('activity projection binds every row to ordered current stop identity and kind',()=>{
+ const second={...stop(),id:'stop-2',point:{label:'TEST ONLY second street',coordinates:[2.4,48.8]}},list=[second,stop()],input=activityDraft(list);input.stops[0].offers[0].duration='5';
+ assert.deepEqual(energyUi.declaredJourneyActivity(input,list),[{stopId:'stop-2',seconds:300},{stopId:'stop-1',seconds:600}]);
+ for(const mutate of [d=>d.stops[0].id='detached',d=>d.stops[0].pointIdentity='detached',d=>d.stops[0].stopKind='stay',d=>d.stops=[],d=>d.stops.push(structuredClone(d.stops[0]))]){
+  const d=activityDraft();mutate(d);assert.deepEqual(energyUi.declaredJourneyActivity(d,[stop()]),[{stopId:'stop-1',seconds:null}],mutate.toString());
+ }
+ const renamed={...stop(),point:{...stop().point,label:'TEST ONLY edited street'}};assert.deepEqual(energyUi.declaredJourneyActivity(activityDraft(),[renamed]),[{stopId:'stop-1',seconds:null}]);
+});
+test('legacy energy-only drafts do not change primary timetable activity',()=>{
+ for(const input of [null,{},draft(),{...activityDraft(),joint:false},{...activityDraft(),joint:'true'}])assert.deepEqual(energyUi.declaredJourneyActivity(input,[stop()]),[]);
+});
+test('combined declared stay and purchase activity obeys the primary schedule bound',()=>{
+ const stay={...stop(),kind:'stay',checkin:'2026-10-01',checkout:'2026-10-02'},input=activityDraft([stay]);
+ input.stops[0].pause='525590';assert.deepEqual(energyUi.declaredJourneyActivity(input,[stay]),[{stopId:'stop-1',seconds:31536000}]);
+ input.stops[0].pause='525591';assert.deepEqual(energyUi.declaredJourneyActivity(input,[stay]),[{stopId:'stop-1',seconds:null}]);
+});

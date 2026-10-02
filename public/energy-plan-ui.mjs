@@ -104,6 +104,28 @@ export function arrivalWindowsFromDraft(stops,draft){
  return {version:1,stops:rows,destination};
 }
 
+/** Primary timetable activity is known only when the joint draft declares one
+ * required transaction. Rest remains owned by the schedule and joint rules. */
+export function declaredJourneyActivity(draft,stops){
+ if(draft?.joint!==true)return [];
+ let list;try{list=normalizeTripStops(stops);}catch{return [];}
+ return list.map(stop=>{
+  const rows=Array.isArray(draft.stops)?draft.stops.filter(row=>row?.id===stop.id):[],row=rows.length===1?rows[0]:null;
+  const unknown=()=>({stopId:stop.id,seconds:null});
+  if(!row||row.pointIdentity!==JSON.stringify(stop.point)||row.stopKind!==stop.kind||typeof row.required!=='boolean'||!Array.isArray(row.offers))return unknown();
+  const activityMinutes=stop.kind==='break'?0:parseEnergyDecimal(row.pause,0,525600);
+  if(activityMinutes===null)return unknown();
+  let purchaseMinutes=0;
+  if(row.offers.length){
+   if(row.required!==true||row.offers.length!==1)return unknown();
+   purchaseMinutes=parseEnergyDecimal(row.offers[0]?.duration,0,525600);
+   if(purchaseMinutes===null)return unknown();
+  }else if(row.required)return unknown();
+  const seconds=(activityMinutes+purchaseMinutes)*60;
+  return seconds<=31536000?{stopId:stop.id,seconds}:unknown();
+ });
+}
+
 /** Joint projection shares the existing schedule; no pause, departure or quote is copied into a draft. */
 export function journeyRequestFromDraft(snapshot,kind,stops,draft,planningContext){
  const list=normalizeTripStops(stops),errors=[];

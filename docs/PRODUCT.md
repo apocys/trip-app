@@ -81,7 +81,7 @@ Every card includes total distance, total driving time, elapsed arrival time, ni
 
 ### 4.3 Explore and choose stops
 
-The itinerary is a timeline of driving legs, breaks, meals, energy stops, and stays. Selecting a stop opens a ranked list, a map, and a detail view. Selecting another stay recalculates both the preceding day and the next day.
+The itinerary is a timeline of driving legs, breaks, meals, energy stops, and stays. The implemented primary timetable includes declared energy service separately from rest; an optional or ambiguous purchase duration leaves subsequent clocks unknown. The joint assessment uses transaction durations once and independently checks rest, driving and entered windows. Selecting a stop opens a ranked list, a map, and a detail view. Selecting another stay recalculates both the preceding day and the next day.
 
 Each lodging window should normally offer three to five feasible candidates, subject to actual supply and source quotas. Include filters, sorting, an explanation of the best fit, and an option to inspect alternatives in another stopping area. Avoid presenting five rooms from the same property as five different places.
 
@@ -179,6 +179,8 @@ Energy use depends on distance, road speeds, grade, load, weather, HVAC, and dri
 
 Recommend stations by net benefit after detour, toll changes, and consumption. Match fuel grade; do not assume a cheaper substitute is suitable. Support purchase quantities subject to tank capacity and reserve. Eventually compare buying a small amount now with buying more later. Include initial and terminal fuel so one option does not appear cheaper by emptying the tank.
 
+The [implemented fuel proposal flow](FUEL-JOURNEYS.md) prepares up to three complete alternatives from deliberately selected reported stations, retaining existing stops, stays, purchases, timing and budget until Apply. A single new refill can receive the exact minimum quantity for a common terminal target under declared constant consumption and per-leg rounding; this mode requires equal terminal-inventory comparison and no existing purchase offers. Explicit quantities preserve finite alternatives. Multiple automatic refills, automatic fuel/overnight combination selection, complete corridor coverage and a payable whole-trip optimum remain subsequent work.
+
 France's official [fuel open-data feed](https://www.prix-carburants.gouv.fr/rubrique/opendata/) is a candidate input. It offers an instantaneous feed described as under ten minutes old, including a separate feed with shortages. This describes feed refresh, not a promise that every individual station price was recently observed. Preserve both ingestion time and the station's price timestamp. Checked 1 October 2026.
 
 ### 7.3 Tolls
@@ -201,7 +203,7 @@ Charging-card membership is a pricing input; do not store the card secret or aut
 
 Reject or mark unverified candidates against dates, room occupancy, mandatory accessibility/pet needs, check-in windows, legal road access, continuous/daily driving limits, energy reserve, arrival deadlines, and an explicit hard budget. Unknown must-haves do not count as satisfied. Let the user explicitly accept an unverified candidate to contact it; that does not turn it into confirmed feasibility.
 
-The [implemented hard cash budget](TRIP-BUDGET.md) now rejects evaluated candidates whose known costs exceed the user ceiling. Precise whole-trip candidates with incomplete billing stay budget unverified; matching the cap is not enough to satisfy this must-have. Automatic complete-trip generation and the complete payable bill remain subsequent work.
+The [implemented hard cash budget](TRIP-BUDGET.md) now rejects evaluated candidates whose known costs exceed the user ceiling. Precise whole-trip candidates with incomplete billing stay budget unverified; matching the cap is not enough to satisfy this must-have. Bounded complete fuel proposals and sourced overnight proposals now advance candidate generation. Automatic joint station/overnight combination selection and the complete payable bill remain subsequent work.
 
 ### 8.2 Compare the feasible frontier
 

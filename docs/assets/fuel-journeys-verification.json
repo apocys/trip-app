@@ -1,0 +1,241 @@
+{
+  "status": "pass",
+  "verifiedAt": "2026-10-02T13:09:50.131Z",
+  "testOnly": true,
+  "scope": "Bounded complete reported-fuel alternatives and declared energy activity in the primary timetable; synthetic source suppliers, actual served application and registered road/price selectors",
+  "unitTests": 968,
+  "browserGroups": 104,
+  "lint": "pass:224 files",
+  "typecheck": "pass",
+  "buildSmoke": {
+    "status": "pass",
+    "testOnly": true,
+    "scope": "Loopback production-mode build assets, not deployed",
+    "assets": [
+      {
+        "file": "index.html",
+        "sha256": "46db16dd83570a015701d9bf6539dc580e2fd4ffc7b5a4f66f12ecf0d8f97e0d"
+      },
+      {
+        "file": "app.js",
+        "sha256": "4f4de52e2205e774db6702407aaaa8a9168ab0b7062c616a8eb5755f97d43b14"
+      },
+      {
+        "file": "fuel-journeys.mjs",
+        "sha256": "d338567986e97af1c9a5eb0d2d24f3139fa2b0839d617d75dd1e233a9ee8ad63"
+      },
+      {
+        "file": "fuel-journeys-ui.mjs",
+        "sha256": "93f32d26c3cf23987e23ca1a925e36bd29f321b6ba760dfbfcb43447348f27b8"
+      },
+      {
+        "file": "fuel-journeys-i18n.mjs",
+        "sha256": "dd7cfe833e788bd8984d9b5fca54512286f537289995afd496b6a0677d9a4436"
+      },
+      {
+        "file": "fuel-journeys.css",
+        "sha256": "1d3b6e971de17b3519387d8567c9cc38d21baa9fb8b92ac55176675132ffb73a"
+      },
+      {
+        "file": "energy-plan-ui.mjs",
+        "sha256": "12f6ba0883541dcba66edf9152912f6aaeb76627debab1e4ae0802ea611566ce"
+      },
+      {
+        "file": "itinerary-comparison-ui.mjs",
+        "sha256": "1a12aae1e8e6e3105127cca58847910e6eede297d32bd679eb8e323a10435c3c"
+      },
+      {
+        "file": "trip-schedule.mjs",
+        "sha256": "3add66e254acf036a634e58e5bcb0e65f3843975bc9db7faa0b57a421cb29d9c"
+      },
+      {
+        "file": "trip-schedule-ui.mjs",
+        "sha256": "ccbc80ada54dadeb3827c3bd6085b57930733bc3202795e54c5c61589e563ff6"
+      },
+      {
+        "file": "trip-schedule-i18n.mjs",
+        "sha256": "a978a23cffb6a7ba19c86584e633ebe460db748964cc729269082f1993b0dc2e"
+      },
+      {
+        "file": "sw.js",
+        "sha256": "ab3237aec21c6955868362acee5c43144c9e52cc349b5394b1d503ece0ac80f3"
+      }
+    ],
+    "shell": "v66",
+    "readinessStatus": 503,
+    "fullProductReady": false
+  },
+  "suites": {
+    "fuelJourneys": {
+      "status": "pass",
+      "groups": 16,
+      "checks": [
+        {
+          "name": "Deliberate source selection and joint declarations",
+          "result": "pass",
+          "evidence": "Actual address selection, confirmed stay, party/date/budget and manual energy/driver/rest inputs precede source choices. Two private source rows are registered by the real corridor endpoint; selection does not route."
+        },
+        {
+          "name": "Native keyboard and exact decimal interaction",
+          "result": "pass",
+          "evidence": "Tab and Shift+Tab preserve the natural input sequence; typing a comma decimal survives real rerenders without route/provider calls."
+        },
+        {
+          "name": "Two complete proposals preserve the current trip before Apply",
+          "result": "pass",
+          "evidence": "Explicit Build routes exactly two station alternatives and collects them. Original confirmed stay and selected road remain current, no provider rate query or comparison occurs automatically; genuine ordinary loading shows Milo."
+        },
+        {
+          "name": "Real private source prices and joint kernel keep whole-trip budget unverified",
+          "result": "pass",
+          "evidence": "Comparison receives different complete detour roads and minimum purchases, exact cap, source-selected pump quote, ten-minute service with zero rest, unchanged confirmed stay, declared arrival windows and no invented fee. Missing whole-trip components prevent a recommendation."
+        },
+        {
+          "name": "Primary schedule agrees with actual joint fuel activity",
+          "result": "pass",
+          "evidence": "The ordinary timetable includes ten-minute refuelling without rest and matches the source-kernel stay arrival. Editing activity to15 minutes updates both departure and next arrival without queries; restoring10 prepares the saved schedule."
+        },
+        {
+          "name": "Bilingual mobile activity timetable",
+          "result": "pass",
+          "evidence": "The actual applied timetable with separate fuel activity, zero rest and confirmed night has no horizontal overflow at320/390/1440 EN/FR. Planned-rest and next-departure controls receive real center hits and have44px minimum targets."
+        },
+        {
+          "name": "Apply preserves locks, cash cap, rest and ordered map handoff",
+          "result": "pass",
+          "evidence": "Apply inserts exactly the source station before the original locked night. Four numbered map pointers, ordered Google waypoints and three Waze/Organic legs reflect both stops; receiving applications are not launched."
+        },
+        {
+          "name": "Actual offline reload retains addresses and cap, discards private quotes",
+          "result": "pass",
+          "evidence": "Saved trip persists ordered pointers and confirmed night with the exact cap; real service-worker offline reload restores the trip with a clearly labelled historical road preview and no fresh source prices/tickets."
+        },
+        {
+          "name": "Explicit cancellation stops candidate publication",
+          "result": "pass",
+          "evidence": "Releasing a held actual route after cancel cannot retain alternatives or trigger comparison."
+        },
+        {
+          "name": "Budget edits invalidate a held preparation",
+          "result": "pass",
+          "evidence": "Changing the real main cap while a candidate route is held aborts publication; the late response cannot restore alternatives."
+        },
+        {
+          "name": "Profile edits invalidate a held preparation",
+          "result": "pass",
+          "evidence": "The exact energy profile used for minimum purchase cannot change during candidate routing; a late response stays isolated."
+        },
+        {
+          "name": "Offline transition aborts held preparation",
+          "result": "pass",
+          "evidence": "An offline event removes pending alternatives and no late provider response publishes them."
+        },
+        {
+          "name": "Pagehide aborts held preparation",
+          "result": "pass",
+          "evidence": "A page lifecycle exit cancels candidate collection without synthetic state or clock injection."
+        },
+        {
+          "name": "Three finite proposals and a strict retention ceiling",
+          "result": "pass",
+          "evidence": "A deliberate nine-litre/zero-extra-fee preparation routes three complete source-station trips. Three retained plans block further selection without calls; real comparison preserves declared quantities and zero fees, while missing whole-trip costs still prevent a winner."
+        },
+        {
+          "name": "Actual source expiry rejects held preparation",
+          "result": "pass",
+          "evidence": "A fresh registered fuel source with four seconds remaining expires on the real timer. Cards disappear and the held candidate cannot publish or renew prices."
+        },
+        {
+          "name": "Stable source and bounded runtime scope",
+          "result": "pass",
+          "evidence": "No passive GPS, paid queries, booking or receiving app launch. Start/end source hashes match; external imagery requests are blocked."
+        }
+      ],
+      "counts": {
+        "roads": 18,
+        "fuel": 24,
+        "comparisons": 2
+      },
+      "sourceHashes": {
+        "public/app.js": "4f4de52e2205e774db6702407aaaa8a9168ab0b7062c616a8eb5755f97d43b14",
+        "public/index.html": "46db16dd83570a015701d9bf6539dc580e2fd4ffc7b5a4f66f12ecf0d8f97e0d",
+        "public/fuel-journeys.mjs": "d338567986e97af1c9a5eb0d2d24f3139fa2b0839d617d75dd1e233a9ee8ad63",
+        "public/fuel-journeys-ui.mjs": "93f32d26c3cf23987e23ca1a925e36bd29f321b6ba760dfbfcb43447348f27b8",
+        "public/fuel-journeys-i18n.mjs": "dd7cfe833e788bd8984d9b5fca54512286f537289995afd496b6a0677d9a4436",
+        "public/fuel-journeys.css": "1d3b6e971de17b3519387d8567c9cc38d21baa9fb8b92ac55176675132ffb73a",
+        "public/energy-plan-ui.mjs": "12f6ba0883541dcba66edf9152912f6aaeb76627debab1e4ae0802ea611566ce",
+        "public/itinerary-comparison-ui.mjs": "1a12aae1e8e6e3105127cca58847910e6eede297d32bd679eb8e323a10435c3c",
+        "public/trip-stops-ui.mjs": "1f9136484bb588f8347b863da5a26f44dbd5d61aadc676d83c6867cb7f3faaee",
+        "public/trip-schedule-ui.mjs": "ccbc80ada54dadeb3827c3bd6085b57930733bc3202795e54c5c61589e563ff6",
+        "public/trip-schedule.mjs": "3add66e254acf036a634e58e5bcb0e65f3843975bc9db7faa0b57a421cb29d9c",
+        "public/trip-schedule-i18n.mjs": "a978a23cffb6a7ba19c86584e633ebe460db748964cc729269082f1993b0dc2e",
+        "public/energy-plan-i18n.mjs": "ff1530f2ec9b442e6d6e1bfb4bc659dc3ab68db0f8b2b5f9dab28d15749b1393",
+        "public/fuel-energy.mjs": "1b35b05d266feae492d29e3d428c5c14e509c72472d6fa5056d8a07fedbec197",
+        "public/fuel-search.mjs": "d03c289d4be856e4c54e1e6ac42dc77786ffe5dd229d5c2c62cd77dfdd621dcf",
+        "public/fuel-ui.mjs": "23684fe5c55b604dce2474833ddd93d666296d316b75414992235d60cc9c4c22",
+        "server/fuel-corridor.mjs": "2c6b33ad1ab2d81207d76cca331b6ffc88e053e6f2a9efe4245b6de8ba153b20",
+        "public/route-drafts.mjs": "ab8106af4cb8e7138b7faae3840f947ad5d6a37f4af713299ae779b4ad1032da",
+        "public/sw.js": "ab3237aec21c6955868362acee5c43144c9e52cc349b5394b1d503ece0ac80f3",
+        "server/app.mjs": "cbc6c8e07f8ec3296fbc0135917f2717b6e9d3c3eedfd1fb4c558ddc32aa78ec",
+        "server/energy-trip.mjs": "4d67b24781bb506d519bdf289bc231cbe6122e2f39b1cb2055d445d0a0359272",
+        "server/journey-trip.mjs": "e6392968f545aa3c3043c03ad7e39b00e0e58963a0bb8567ab02c6bfae53f483",
+        "server/itinerary-comparison.mjs": "c2f2d4874090e0f229e0a3f120e18ab1cba595ae77ff36a87bb7f29eac79c68e",
+        "shared/journey-itinerary.mjs": "b73fc5fd06b28d855973249fd4089ac56a6a29afba815804cf7042114e522fd1",
+        "shared/energy-itinerary.mjs": "fa13e9d270e6af192473d3095f05e630c05607a82dd093beb335b23dd9d3195e",
+        "scripts/fuel-journeys-trip-e2e.mjs": "a1f29411121d8383098104b92730908374a3e7c146d6a0671e259a5a06ba5078",
+        "scripts/fixtures/fuel-journeys-trip-e2e.mjs": "25cbbf56031fa715adea29b8566ac5bc98d95c2c4ca2a8f46c4b4bee8b90bd22"
+      },
+      "touchTargets": 72,
+      "screenshots": 30,
+      "errors": [],
+      "gps": 0
+    },
+    "energyPlanner": {
+      "status": "pass",
+      "groups": 28
+    },
+    "itineraryComparison": {
+      "status": "pass",
+      "groups": 15
+    },
+    "tripBudget": {
+      "status": "pass",
+      "groups": 11
+    },
+    "roadsAndStays": {
+      "status": "pass",
+      "groups": 10
+    },
+    "overnightJourneys": {
+      "status": "pass",
+      "groups": 14
+    },
+    "fuelCorridor": {
+      "status": "pass",
+      "groups": 10
+    }
+  },
+  "visualVerdict": {
+    "score": 94,
+    "threshold": 90,
+    "verdict": "pass"
+  },
+  "regressionFound": "Served-app RED exposed primary timetable omission of purchase duration. Primary clock now agrees with actual joint kernel at10 and15 minutes, restores10 and retains600seconds after real offline reload.",
+  "screenshots": [
+    "fuel-journeys-choices-en-320.png",
+    "fuel-journeys-activity-fr-390.png",
+    "fuel-journeys-applied-map.png",
+    "fuel-journeys-ordered-navigation.png"
+  ],
+  "privateTickets": "Excluded from this published evidence and historical device storage",
+  "upstreamCalls": 0,
+  "physicalDeviceTest": false,
+  "externalNavigationLaunched": false,
+  "productionDeployed": false,
+  "remaining": [
+    "Multiple-refill and joint automatic station/night generation",
+    "Complete payable trip bill and global optimum",
+    "Approved production providers, rights and HTTPS operations",
+    "Signed physical Android/iOS tests and receiving-map-app launch/return"
+  ]
+}

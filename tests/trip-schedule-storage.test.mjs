@@ -73,3 +73,12 @@ test('schedule rows follow stored stop identity and order, including explicit un
   const direct=snapshot([]);direct.schedule={version:1,timeZone:'UTC',departureTime:'00:00',stops:[]};
   assert.deepEqual(roadSnapshotForStorage(direct).schedule,direct.schedule);
 });
+
+test('saved explicit energy activity round-trips without quotes, inventory or computed times',()=>{
+ for(const activitySeconds of [0,600,null,31536000]){
+  const route=snapshot();route.schedule=schedule();route.schedule.stops[0].activitySeconds=activitySeconds;const store=storage();
+  assert.equal(saveRoadDraft({name:'Activity timing',snapshot:route,preferences:preferences()},store),true);
+  assert.deepEqual(readRoadDrafts(store)[0].snapshot.schedule,route.schedule);
+  assert.deepEqual(Object.keys(readRoadDrafts(store)[0].snapshot.schedule.stops[0]),['stopId','breakMinutes','nextDepartureLocal','activitySeconds']);
+ }
+});

@@ -26,15 +26,19 @@ function rawSchedule(input) {
   const ids = new Set();
   const stops = [];
   for (const row of input.stops) {
-    record(row, ['stopId','breakMinutes','nextDepartureLocal']);
+    const activity=Object.hasOwn(row??{},'activitySeconds');
+    record(row, ['stopId','breakMinutes','nextDepartureLocal',...(activity?['activitySeconds']:[])]);
+    if(activity&&row.activitySeconds!==null&&(!Number.isSafeInteger(row.activitySeconds)||row.activitySeconds<0||row.activitySeconds>31536000))throw new TypeError('Invalid stop activity.');
     if (typeof row.stopId !== 'string' || !row.stopId.trim() || row.stopId.length > 100 || /[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/.test(row.stopId) || ids.has(row.stopId)) throw new TypeError('Invalid stop timing ID.');
     if (row.breakMinutes !== null && (!Number.isInteger(row.breakMinutes) || row.breakMinutes < 0 || row.breakMinutes > 1440) || row.nextDepartureLocal !== null && !localParts(row.nextDepartureLocal) || row.breakMinutes !== null && row.nextDepartureLocal !== null) throw new TypeError('Invalid stop timing.');
     ids.add(row.stopId);
-    stops.push({ stopId:row.stopId,breakMinutes:row.breakMinutes,nextDepartureLocal:row.nextDepartureLocal });
+    stops.push({ stopId:row.stopId,breakMinutes:row.breakMinutes,nextDepartureLocal:row.nextDepartureLocal,...(activity?{activitySeconds:row.activitySeconds}:{}) });
   }
   return { version:1,timeZone:input.timeZone,departureTime:input.departureTime,stops };
 }
-/** User assumptions only; no inferred break duration or hotel departure. */
+/** User assumptions only; no inferred break duration or hotel departure.
+ * @returns {{version:number,timeZone:string,departureTime:string|null,stops:Array<{stopId:string,breakMinutes:number|null,nextDepartureLocal:string|null,activitySeconds?:number|null}>}}
+ */
 export function emptyTripSchedule(stops = []) {
   return { version:1,timeZone:'Europe/Paris',departureTime:null,stops:normalizeTripStops(stops).map(stop=>({stopId:stop.id,breakMinutes:null,nextDepartureLocal:null})) };
 }
@@ -53,7 +57,7 @@ export function normalizeTripSchedule(input, stops = []) {
 /** Preserve same-ID assumptions while pruning removed stops and resetting changed kinds. */
 export function scheduleForStops(input, stops = []) {
   const normalized = normalizeTripStops(stops), schedule = rawSchedule(input), rows = new Map(schedule.stops.map(row=>[row.stopId,row]));
-  schedule.stops = normalized.map(stop=>({stopId:stop.id,breakMinutes:stop.kind==='break'?(rows.get(stop.id)?.breakMinutes??null):null,nextDepartureLocal:stop.kind==='stay'?(rows.get(stop.id)?.nextDepartureLocal??null):null}));
+  schedule.stops = normalized.map(stop=>({stopId:stop.id,breakMinutes:stop.kind==='break'?(rows.get(stop.id)?.breakMinutes??null):null,nextDepartureLocal:stop.kind==='stay'?(rows.get(stop.id)?.nextDepartureLocal??null):null,...(Object.hasOwn(rows.get(stop.id)??{},'activitySeconds')?{activitySeconds:rows.get(stop.id).activitySeconds}:{})}));
   return schedule;
 }
 /**
@@ -106,7 +110,7 @@ export function assessTripSchedule(route, stops, settings, {departureDate} = {})
   const issues = new Set(); let blocked=false, conflicting=false, start=null, current=null;
   const add = (code, row=null) => {
     issues.add(code);if(row&&!row.issues.includes(code))row.issues.push(code);
-    if (!['departure-missing','break-missing','next-departure-missing'].includes(code)) conflicting=true;
+    if (!['departure-missing','break-missing','next-departure-missing','activity-missing'].includes(code)) conflicting=true;
     blocked=true;
   };
   const resolve = (local,row=null) => {
@@ -123,6 +127,10 @@ export function assessTripSchedule(route, stops, settings, {departureDate} = {})
       if (!Number.isFinite(current) || start===null || current-start>HORIZON_SECONDS*1000) return {...base,timeZone:schedule.timeZone};
       row.arrivalInstant=new Date(current).toISOString();
     }
+    if(stop&&Object.hasOwn(timing,'activitySeconds')){
+      if(timing.activitySeconds===null)add('activity-missing',row);
+      else if(!blocked&&current!==null){current+=timing.activitySeconds*1000;if(start===null||current-start>HORIZON_SECONDS*1000)return {...base,timeZone:schedule.timeZone};}
+    }
     if (stop?.kind==='break') {
       if (timing.breakMinutes===null) add('break-missing',row);
       else if (!blocked && current!==null) {
@@ -132,13 +140,13 @@ export function assessTripSchedule(route, stops, settings, {departureDate} = {})
       }
     } else if (stop?.kind==='stay') {
       if (row.arrivalInstant!==null && stop.checkin!==null) {
-        const dateParts=Object.fromEntries(new Intl.DateTimeFormat('en-GB-u-ca-gregory-nu-latn',{timeZone:schedule.timeZone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(current).filter(part=>part.type!=='literal').map(part=>[part.type,part.value]));
+        const dateParts=Object.fromEntries(new Intl.DateTimeFormat('en-GB-u-ca-gregory-nu-latn',{timeZone:schedule.timeZone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(Date.parse(row.arrivalInstant)).filter(part=>part.type!=='literal').map(part=>[part.type,part.value]));
         if (`${dateParts.year}-${dateParts.month}-${dateParts.day}`!==stop.checkin) add('date-conflict',row);
       }
       if (timing.nextDepartureLocal===null) add('next-departure-missing',row);
       else {
         const next=resolve(timing.nextDepartureLocal,row);
-        if (next!==null && current!==null && row.arrivalInstant!==null && next<=current) add('departure-before-arrival',row);
+        if (next!==null && current!==null && row.arrivalInstant!==null && (next<current||next<=Date.parse(row.arrivalInstant))) add('departure-before-arrival',row);
         if (stop.checkout!==null && timing.nextDepartureLocal.slice(0,10)!==stop.checkout) add('date-conflict',row);
         if (!blocked && next!==null) {
           if (start===null || next-start>HORIZON_SECONDS*1000) return {...base,timeZone:schedule.timeZone};
