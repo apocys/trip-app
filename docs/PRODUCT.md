@@ -13,7 +13,7 @@
 
 Miloroute plans the whole journey: roads, tolls, energy, motorway stops, meals, and overnight stays. It presents several feasible alternatives, recommends one, explains the tradeoffs, and keeps the traveller in control.
 
-The defining experience is an itinerary built around the traveller's preferred pace. Familiar navigation—3D guidance, voice, traffic, lane indications, incidents, and optional journey sharing—supports that itinerary. The platform has its own visual identity rather than copying Waze's artwork, sounds, map styling, or proprietary assets.
+The defining experience is an itinerary built around the traveller's preferred pace. Driving guidance is delegated to the chosen map app. Miloroute preserves the ordered itinerary and provides its own planning, stop selection and explicit trip sharing. The platform has its own visual identity rather than copying Waze's artwork, sounds, map styling, or proprietary assets.
 
 The product hypothesis is that higher energy costs make complete trip economics more valuable. This document does not assume current price increases or claim demonstrated market demand. Validate willingness to use, trust, and pay through real journeys.
 
@@ -29,9 +29,9 @@ The product hypothesis is that higher energy costs make complete trip economics 
 | Our recommendation | Recommend with a short evidence-based explanation and visible tradeoffs. |
 | Phone reservation fallback | Display a sourced business phone when verified booking or amenity information is unavailable, if a reliable number exists. Do not invent a number. |
 | Aires d'autoroute | Treat motorway service and rest areas as first-class stops with direction of access, amenities, food preferences, fuel, charging, and relevant ratings. |
-| Web and mobile | Begin with a responsive web planner/PWA; deliver native mobile guidance after proving planner value and selecting a licensed navigation SDK. |
+| Web and mobile | Responsive web/PWA and native planning containers with explicit GPS, sharing and local alerts; sign and validate on supported physical phones. |
 | Distinct identity | Miloroute/Milo, a warm visual system, consistent tone, and truthful personalized search progress. |
-| Real driving experience | Plan a later native navigation stage with traffic, voice, rerouting, offline capabilities, and car-screen support. Do not label a web route illustration as turn-by-turn navigation. |
+| Real driving experience | Hand the ordered journey to Google Maps/Waze; offer Apple Maps and basic installed Organic Maps per-leg actions. Validate actual receiving-app launch and return on physical phones. |
 
 The [market positioning note](MARKET.md) records existing competitor overlap and the differentiation hypotheses to validate.
 
@@ -93,7 +93,7 @@ An external click, a telephone call, or a displayed listing never proves a reser
 
 ### 4.5 Travel and adapt
 
-In the eventual mobile guidance app, the itinerary supports the drive: route, next stop, arrival, voice guidance, and a reachable energy fallback. “Stop sooner” searches within the remaining comfortable driving window. It may suggest a different stay but must show the effect on an existing reservation.
+The mobile planner supports the journey before departure and during pauses; the chosen map app owns driving guidance. The planner retains the route, next stop, estimated timing and any verified energy fallback. “Stop sooner” searches within the remaining comfortable driving window. It may suggest a different stay but must show the effect on an existing reservation.
 
 Booked stays and explicit stops become locks. Rerouting preserves them, or presents the conflict and asks the traveller to resolve it while parked. Never automatically book, cancel, pay, or discard a confirmed reservation. An estimate becoming infeasible is a visible state, not a reason to quietly remove a commitment.
 
@@ -241,7 +241,7 @@ Each progress stage must reflect work being performed. No fabricated percentage,
 
 ## 10. Navigation, social, and later capabilities
 
-The web planner initially hands off to an established map application when appropriate. Its illustrated route is for planning. Native mobile guidance is a separate stage with a licensed SDK, route matching, lane/voice guidance, traffic changes, safe rerouting, and field-tested offline recovery.
+Web and native planning surfaces hand driving to established map applications. Their road previews support planning; simulated replay remains labelled. The [native map SDK roadmap](NATIVE-MAP-ROADMAP.md) evaluates Google Maps/Yandex on Android and MapKit on iOS for planning maps. Embedded turn-by-turn navigation would require a separate product decision, licensing and field acceptance; it is not a prerequisite for the selected external-navigation release.
 
 Later social features include expiring ETA sharing, passenger co-planning, and structured incident/amenity reports. A recipient must not gain access to a traveller's full history. Give sharing a clear end and revoke control. Community reporting requires moderation, duplicate consolidation, expiry, appeals, and anti-abuse limits. Do not rely on a community cold start for essential navigation or charging reliability.
 
@@ -273,7 +273,7 @@ Business phone links are deliberate user actions. Booking handoffs show the dest
 | S1: sourced planner pilot | One selected geographic corridor set, real route geometry/time, applicable fuel/toll data, verified contact directory, and data provenance. | Launch only published covered features; unknown provider coverage remains visible. |
 | S2: stay and service-area pilot | Date/party-specific offers via an approved partner or verified call workflow; permitted aires data; confirmed amenity states; booked-stop locks. | Contact-only discovery must remain distinct from available/bookable inventory. |
 | S3: EV reliability pilot | Tariff wallet, conservative energy/charging model, covered live station observations, and reachable backups. | Publish vehicle, operator, tariff, and geography support. No arrival-time guarantee. |
-| S4: native driving | iOS/Android navigation integration, voice/3D/lane guidance, background lifecycle, field-tested rerouting, and car-screen integrations where approved. | Requires SDK licensing, device testing, platform approvals, and release readiness. |
+| S4: native planning release | Signed iOS/Android containers, device GPS/sharing/local alerts and ordered external navigation launch/return. Evaluate native planning-map SDKs through the separate roadmap. | Requires reachable trusted HTTPS, signing, device/platform/privacy acceptance and provider display rights. A map SDK alone does not implement navigation. |
 | S5: broader platform | Community, sharing, return trips, advanced subscriptions, additional countries/vehicle types. | Each extension needs its own coverage, moderation, and economics assessment. |
 
 S1–S3 may share engineering work but each has an independent trust gate. The first implementation is a coherent foundation, not a declaration that the full specification is implemented.
@@ -331,7 +331,7 @@ These do not block a fixture-based implementation, but they do block specific pr
 4. Accommodation partner approval versus a verified contact-first pilot.
 5. Permitted service-area, menu, rating, and phone sources.
 6. Supported EV models/operators/tariffs and minimum reserve methodology.
-7. Native app strategy after SDK/device evaluation; platform entitlement eligibility.
+7. Native planning release after signing/device acceptance; separate planning-map SDK evaluation and platform entitlement eligibility.
 8. Measured launch gates, support ownership, and business model validation.
 
 The engineering plan in [ARCHITECTURE.md](ARCHITECTURE.md) turns these choices into provider trials and explicit release gates. The risks in [BLINDSPOTS.md](BLINDSPOTS.md) identify where a polished interface could otherwise make a promise the data cannot support.

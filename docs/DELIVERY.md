@@ -1,5 +1,13 @@
 # Delivery and verification
 
+## Roadmap alignment and signing recovery — 2 October 2026
+
+The product stages now consistently reflect the selected scope: Miloroute plans trips and hands driving to Google Maps/Waze, with basic installed Organic Maps per-leg support. Native Google Maps/Yandex on Android and MapKit on iOS remain a separate [planned map evaluation](NATIVE-MAP-ROADMAP.md), including cost/terms, overlays, precise pins and physical-device acceptance. Provider documentation now describes the hosted release as undeployed and matches the implemented ten-minute hotel detail-cache lifetime.
+
+One bounded Automatic-signing recovery removed the earlier Manual/profile conflict, but Xcode still rejected the cached unexpired development certificate. The cause remains unverified; no signed artifact, installation or launch resulted. [Sanitized record](assets/ios-physical-auto-development-signing.json) includes sixteen post-build native input hashes matching the audited HEAD. No provisioning update or device registration was requested; Xcode background network activity was not measured. The later device audit found the iPhone tunnel disconnected and no physical Android attached. [Native checkpoint](NATIVE.md#physical-device-and-development-signing-preflight--2-october-2026) and [Hermes handoff](HERMES-HANDOFF.md#full-overnight-flow-and-physical-signing-checkpoint) identify the remaining signing, connection and HTTPS gates.
+
+This update changes documentation and preserves failure evidence only. Application source and the previous 818-test/63-browser-group implementation are unchanged. The runtime remains unconfigured for production suppliers, rights/privacy and deployment; the full production goal is not complete.
+
 ## Ordinary overnight planning without a vehicle profile — 2 October 2026
 
 The precise trip flow now compares roads and stay quotes without requiring capacity, consumption, reserve or energy purchases. Default **Compare roads & stays** retains full source-backed trip versions; Prepare → Compare → Apply replaces only the chosen planned night and restores its exact supplier selector, dates/party, timetable, confirmed later stay and untouched blank or partial energy draft. The existing explicit advanced switch keeps strict finite energy/timing validation. Mode changes clear results, incomplete advanced inputs do not silently fall back, and basic/advanced captures cannot mix.

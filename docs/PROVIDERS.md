@@ -16,7 +16,7 @@ Use the existing IGN address/map services, government reported fuel feed and PAN
 | Toll cost | TollGuru complete-route polyline | Quote for the supported passenger-car/payment assumptions; custom endpoint pricing. |
 | Charging cost | Licensed Chargeprice session quote | Verified station/CPO mapping, official vehicle catalog and eligible tariff; commercial agreement required. |
 
-The deployed app is a planner with external navigation and contact handoff. Hosted booking, payment, refunds, charger reservation, continuous native navigation and store release are separate stages. Sample routes, stays, tolls and charging estimates continue to be labelled sample data in sample mode.
+The intended hosted release is a planner with external navigation and contact handoff; it has not been deployed. Hosted booking, payment, refunds, charger reservation, continuous native navigation and store release are separate stages. Sample routes, stays, tolls and charging estimates continue to be labelled sample data in sample mode.
 
 ## Published hosting and routing prices
 
@@ -81,7 +81,7 @@ Generic OCPI remains an extension path, not a configured public tariff feed. Joi
 
 ## Freshness, missing data and operational limits
 
-Route estimates can be cached for five minutes; current traffic can change sooner. Toll estimates currently cache for ten minutes. Hotel rate cache defaults to 30 seconds, details to one hour; a cached response never holds inventory. These are implementation limits, not contractual caching permissions. Confirm rights before enabling each adapter.
+Route estimates can be cached for five minutes; current traffic can change sooner. Toll estimates currently cache for ten minutes. Hotel rate cache defaults to 30 seconds and details to ten minutes from their original provider timestamp; an explicit refresh after expiry may consume a new budgeted request. Cached responses never renew observation age or hold inventory. These are implementation limits, not contractual caching permissions. Confirm rights before enabling each adapter.
 
 PAN observations are evaluated against their source timestamp, not merely the download time. The app accepts a known connector state only within three minutes and marks missing, old, future or conflicting observations unknown. A fresh download is not proof of fresh occupancy. Static discovery may survive an outage with an explicit cached-data label. See [CHARGING.md](CHARGING.md).
 

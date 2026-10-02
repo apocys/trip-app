@@ -13,6 +13,8 @@ Status: planned, added at the user's request on 2 October 2026. No SDK, dependen
 
 Recommendation: prototype Google on Android and MapKit on iOS; keep Yandex as a measured alternative. This is a proposed evaluation order, not a completed selection or a claim of lower cost or better coverage.
 
+The linked official Google, Yandex and Apple candidate documentation was checked on 2 October 2026. Recheck terms and prices when starting the prototype; no pricing commitment is made by this roadmap.
+
 ## Implementation sequence
 
 1. **Record terms and economics.** Check current prices, eligible billing region, display/attribution rules, route-overlay rights, caching and privacy for France/Europe first. Google requires a billing-enabled project and restricted API key; [its usage guide](https://developers.google.com/maps/documentation/android-sdk/usage-and-billing) distinguishes map use from separately priced services. Budget map loads, address/Places queries and routing independently. Use enforceable quotas where supported; a billing alert alone is not a spending cap. Hermes supplies chosen credentials and operator decisions later.
