@@ -29,20 +29,32 @@ export function createMobileController({reverseGeocode=null,onLocation=(target,p
     if(!nativeHas('location','getLocation')&&(!env.secure||typeof nav.geolocation?.getCurrentPosition!=='function')){feedback('gpsUnsupported');return Promise.resolve({status:'unsupported'});}
     const generation=++locationGeneration,controller=new AbortController();locationController=controller;onBusy(true);feedback('gpsFinding');
     return new Promise(resolve=>{
-      let settled=false,deadline=null,nativeRequest=null;
+      let settled=false,received=false,deadline=null,nativeRequest=null;
       const finish=result=>{if(settled)return;settled=true;clearTimeout(deadline);if(generation===locationGeneration){locationController=null;onBusy(false);}resolve(result);};
       controller.signal.addEventListener('abort',()=>{stopNativeLocation(nativeRequest);finish({status:'cancelled'});},{once:true});
-      const fail=error=>{if(generation!==locationGeneration||destroyed||/cancelled/i.test(error?.message??'')){finish({status:'cancelled'});return;}const denied=error?.code===1||error?.code==='denied'||error?.name==='NotAllowedError'||/permission disabled/i.test(error?.message??''),timedOut=error?.code===3||error?.code==='timeout'||/timed out/i.test(error?.message??'');const key=denied?'gpsDenied':timedOut?'gpsTimeout':'gpsUnavailable';feedback(key);finish({status:denied?'denied':timedOut?'timeout':'unavailable'});};
-      deadline=setTimeout(()=>{fail({code:3});controller.abort();},20000);
+      const fail=error=>{if(settled)return;if(generation!==locationGeneration||destroyed||error?.code==='cancelled'||/cancelled/i.test(error?.message??'')){finish({status:'cancelled'});return;}const disabled=error?.code==='disabled',denied=error?.code===1||error?.code==='denied'||error?.name==='NotAllowedError'||/permission disabled/i.test(error?.message??''),timedOut=error?.code===3||error?.code==='timeout'||/timed out/i.test(error?.message??'');const key=disabled?'gpsDisabled':denied?'gpsDenied':timedOut?'gpsTimeout':'gpsUnavailable';feedback(key);finish({status:disabled?'disabled':denied?'denied':timedOut?'timeout':'unavailable'});};
+      // Android allows bounded consent/permission and acquisition stages before its bridge deadline.
+      const acquisitionLimit=nativeHas('location','getLocation')&&env.native.platform==='android'?70000:20000;
+      deadline=setTimeout(()=>{fail({code:3});controller.abort();},acquisitionLimit);
       const found=async position=>{
+        if(settled||received)return;
         if(generation!==locationGeneration||destroyed){finish({status:'cancelled'});return;}
         const {longitude,latitude,accuracy}=position.coords??{};
         if(!Number.isFinite(longitude)||!Number.isFinite(latitude)||Math.abs(longitude)>180||Math.abs(latitude)>90||!Number.isFinite(accuracy)||accuracy<0){fail({code:2});return;}
+        received=true;clearTimeout(deadline);
         /** @type {[number,number]} */ const coordinates=[longitude,latitude];
         // Large uncertainty must remain a selectable pin, not a falsely precise nearby street address.
         const approximate=accuracy>100;
         let address=null;
-        if(reverseGeocode&&!approximate)try{address=await reverseGeocode(coordinates,{signal:controller.signal});}catch{}
+        if(reverseGeocode&&!approximate){
+          const lookupController=new AbortController();let resolveLookup;
+          const boundedLookup=new Promise(resolve=>{resolveLookup=resolve;});
+          const abortLookup=()=>{lookupController.abort();resolveLookup(null);};
+          controller.signal.addEventListener('abort',abortLookup,{once:true});
+          const lookupDeadline=setTimeout(abortLookup,3000);
+          try{address=await Promise.race([Promise.resolve(reverseGeocode(coordinates,{signal:lookupController.signal})).catch(()=>null),boundedLookup]);}catch{}
+          finally{clearTimeout(lookupDeadline);controller.signal.removeEventListener('abort',abortLookup);lookupController.abort();}
+        }
         if(generation!==locationGeneration||controller.signal.aborted||destroyed){finish({status:'cancelled'});return;}
         const label=typeof address?.label==='string'&&address.label.trim()?clean(address.label,240):t('currentLocation');
         const point={label,coordinates,accuracyMeters:accuracy,approximate,source:address?.source??{name:'Device location',url:'https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API'}};

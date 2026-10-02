@@ -67,3 +67,5 @@ html,body{height:100%;overflow:hidden}body{background:#dfe8d9}button,input,selec
  body[data-route-ready=true][data-view=planner]:not([data-picking=true]):has(#trip-sheet.sheet-collapsed) .route-map__controls{top:14px;bottom:auto}
  body[data-route-ready=true][data-view=planner]:not([data-picking=true]):has(#trip-sheet.sheet-collapsed) .map-locate{top:116px;bottom:auto}
 }
+
+.header-actions .round-button{min-width:44px;min-height:44px}

@@ -27,6 +27,7 @@
     <string name="location_denied">Location permission disabled</string>
     <string name="location_timeout">Location timed out</string>
     <string name="location_unavailable">Location unavailable</string>
+    <string name="location_disabled">Turn on Location in Android settings, then try again.</string>
     <string name="notifications_denied">Notifications disabled</string>
     <string name="reminder_unavailable">Reminder unavailable</string>
     <string name="reminder_timeout">Reminder confirmation timed out</string>

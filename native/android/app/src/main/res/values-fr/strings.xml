@@ -27,6 +27,7 @@
     <string name="location_denied">Autorisation de position refusée</string>
     <string name="location_timeout">Délai de localisation dépassé</string>
     <string name="location_unavailable">Position indisponible</string>
+    <string name="location_disabled">Activez la localisation dans les réglages Android, puis réessayez.</string>
     <string name="notifications_denied">Notifications désactivées</string>
     <string name="reminder_unavailable">Rappel indisponible</string>
     <string name="reminder_timeout">Délai de confirmation du rappel dépassé</string>

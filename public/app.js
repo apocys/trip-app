@@ -28,6 +28,7 @@ import {createEnergyPlanner,parseEnergyDecimal,declaredJourneyActivity} from './
 import {createFuelJourneys} from './fuel-journeys-ui.mjs';
 import {createTripExpenses} from './trip-expenses-ui.mjs';
 import {tripExpensesMessages} from './trip-expenses-i18n.mjs';
+import {createBreakReminder} from './break-reminder-ui.mjs';
 import {energyPlanMessages} from './energy-plan-i18n.mjs';
 import {mobileMessages} from './mobile-i18n.mjs';
 import {shellMessages} from './shell-i18n.mjs';
@@ -72,6 +73,7 @@ let planningMode = 'precise';
 let precisePlanner;
 let visuals = null;
 let mobile;
+let breakReminder;
 let livePlanner,evQuotes,tripStops,tripSchedule,energyPlanner,fuelSearch,fuelDetours,driving,stayComparison,areaComparison,itineraryComparison,chargingComparison,overnightAlternatives,overnightJourneys,fuelJourneys,tripExpenses;
 let handoffs=null;
 let chargingController = null;
@@ -295,6 +297,7 @@ function showView(view) {
   if(view==='planner'&&planningMode==='precise')requestAnimationFrame(()=>precisePlanner?.fit());
 }
 function translate() {
+  breakReminder?.render();
   document.documentElement.lang = language;
   document.querySelectorAll('[data-i18n]').forEach(node => { node.textContent = t(/** @type {HTMLElement} */ (node).dataset.i18n); });
   element('language-switch').textContent = language === 'en' ? 'FR' : 'EN';
@@ -661,7 +664,8 @@ function initializeMobileExperience() {
     if(!result.ok)return null;const data=await result.json();const address=data.status==='ready'?data.candidates?.[0]:null;return address?{...address,label:`${t('currentLocation')} · ${t('nearPlace')} ${address.label}`.slice(0,240)}:null;
   },onLocation:(target,point)=>{if(target==='map')precisePlanner.focusUserLocation(point,point.accuracyMeters);else{precisePlanner.setPoint(target,point);precisePlanner.setUserLocation(point,point.accuracyMeters);}mobile.vibrate();},onFeedback:toast,onNotifications:renderAlerts,onBusy:busy=>{
     for(const id of ['use-location','map-locate']){/** @type {HTMLButtonElement} */(element(id)).disabled=busy;element(id).setAttribute('aria-busy',String(busy));}
-  },onReminderBusy:busy=>{for(const id of ['native-reminder','native-clear-reminder']){/** @type {HTMLButtonElement} */(element(id)).disabled=busy;element(id).setAttribute('aria-busy',String(busy));}}});
+  },onReminderBusy:busy=>{breakReminder?.setBusy(busy);for(const id of ['native-reminder','native-clear-reminder']){/** @type {HTMLButtonElement} */(element(id)).disabled=busy;element(id).setAttribute('aria-busy',String(busy));}}});
+  breakReminder=createBreakReminder({dialog:/** @type {HTMLDialogElement} */(element('break-reminder-dialog')),getLanguage:()=>language,canSchedule:()=>mobile.canScheduleReminder(),schedule:payload=>mobile.scheduleLocalNotification(payload)});
   driving=createDrivingController({container:element('driving-ui'),t,getLanguage:()=>language,getSnapshot:()=>planningMode==='precise'?precisePlanner.snapshot():null,onMapState:value=>precisePlanner.setDrivingState(value),onMapRoute:route=>precisePlanner.setDrivingRoute(route),onMapFocus:()=>precisePlanner.focusDriving(),onFeedback:toast});
   renderAlerts(mobile.listNotifications());
   for(const id of ['use-location','map-locate'])element(id).addEventListener('click',()=>{void mobile.locate(id==='map-locate'?'map':'origin');});
@@ -677,10 +681,10 @@ function initializeMobileExperience() {
   const closeAlerts=()=>{element('notifications-panel').hidden=true;element('notifications-toggle').setAttribute('aria-expanded','false');element('notifications-toggle').focus();};
   element('notifications-toggle').addEventListener('click',()=>{const opening=element('notifications-panel').hidden;element('notifications-panel').hidden=!opening;element('notifications-toggle').setAttribute('aria-expanded',String(opening));if(opening){refreshReminderActions();mobile.markRead();element('notifications-close').focus();}});
   element('notifications-close').addEventListener('click',closeAlerts);
-  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!element('notifications-panel').hidden)closeAlerts();});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!document.querySelector('dialog[open]')&&!element('notifications-panel').hidden)closeAlerts();});
   element('clear-notifications').addEventListener('click',()=>mobile.clearNotifications());
   element('enable-notifications').addEventListener('click',async()=>{const result=await mobile.requestSystemNotifications();element('native-reminder').hidden=result.status!=='requires-schedule';refreshReminderActions();});
-  element('native-reminder').addEventListener('click',()=>{void mobile.scheduleLocalNotification({title:'Miloroute',body:t('routeReadyBody'),delaySeconds:60});});
+  element('native-reminder').addEventListener('click',()=>{breakReminder.open();});
   element('native-clear-reminder').addEventListener('click',()=>{void mobile.clearLocalReminder();});
   element('navigation-close').addEventListener('click',()=>/** @type {HTMLDialogElement} */(element('navigation-dialog')).close());
   document.querySelectorAll('[data-category]').forEach(button=>button.addEventListener('click',()=>{

@@ -32,8 +32,8 @@ try{
   await page.evaluate(()=>{const tag=document.createElement('div');tag.textContent='TEST ONLY · native actions stubbed';tag.style='position:fixed;bottom:5px;left:8px;z-index:100;font:11px system-ui;background:#fff;color:#214537;padding:5px;border-radius:6px';document.body.append(tag);});
   await page.screenshot({path:path.join(output,`reminder-${row.name}.png`)});
   pass(`${row.name} alert controls`,'Native controls appear without a permission request or a passive action; labelled icon buttons fit the viewport with 44px targets.');
-  await page.click('#native-reminder');assert.equal(await page.locator('#native-clear-reminder').isDisabled(),true);assert.equal(await page.locator('#native-reminder').getAttribute('aria-busy'),'true');
-  assert.equal(await page.evaluate(()=>(/** @type {any} */(window)).__reminderQA.schedules[0].delaySeconds),60);
+  await page.click('#native-reminder');await page.locator('#break-reminder-dialog[open]').waitFor();assert.equal(await page.evaluate(()=>(/** @type {any} */(window)).__reminderQA.schedules.length),0);await page.click('.break-reminder-submit');assert.equal(await page.locator('#native-clear-reminder').isDisabled(),true);assert.equal(await page.locator('#native-reminder').getAttribute('aria-busy'),'true');
+  assert.equal(await page.evaluate(()=>(/** @type {any} */(window)).__reminderQA.schedules[0].delaySeconds),1800);
   await page.evaluate(()=>(/** @type {any} */(window)).__reminderQA.resolve({scheduled:true,id:'miloroute.trip-reminder'}));await page.waitForFunction(()=>!(/** @type {HTMLButtonElement} */(document.getElementById('native-clear-reminder'))).disabled);
   await page.click('#native-clear-reminder');await page.waitForFunction(()=>(/** @type {any} */(window)).__reminderQA.clears===1);await page.waitForFunction(()=>/Reminder cleared|Rappel effacé/.test(document.getElementById('toast-text').textContent));
   assert.equal(await page.locator('#native-clear-reminder').isDisabled(),false);assert.equal(await page.evaluate(()=>(/** @type {any} */(window)).__reminderQA.schedules.length),1);

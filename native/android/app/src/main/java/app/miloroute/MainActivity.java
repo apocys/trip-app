@@ -56,6 +56,7 @@ import java.io.InputStream;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.ArrayList;
 
 /** Origin-bound trip companion; external map apps own driving navigation. */
 public final class MainActivity extends Activity {
@@ -76,6 +77,7 @@ public final class MainActivity extends Activity {
     private Runnable dialogCancelled;
     private LocationManager locationManager;
     private LocationListener locationListener;
+    private final List<String> locationProviders = new ArrayList<>();
     private Reply locationReply, reminderReply;
     private JSONObject reminderPayload;
     private long locationStartedNanos;
@@ -357,11 +359,11 @@ public final class MainActivity extends Activity {
     private void requestLocation(Reply reply) {
         if (locationReply != null) { reply.error("busy", R.string.busy); return; }
         locationReply = reply;
-        handler.postDelayed(locationTimeout, 20000);
+        // Human consent and the OS permission sheet must not consume acquisition time.
+        handler.postDelayed(locationTimeout, 30000);
         confirm(R.string.location_title, getString(R.string.location_body), R.string.location_button,
                 () -> {
                     if (locationReply != reply) return;
-                    locationStartedNanos = SystemClock.elapsedRealtimeNanos();
                     if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED
                             && checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
                         permissionActive = true;
@@ -373,8 +375,17 @@ public final class MainActivity extends Activity {
     private void beginLocation() {
         if (!trustedActive() || locationReply == null) { finishLocation(null, "cancelled", R.string.cancelled); return; }
         locationManager = getSystemService(LocationManager.class);
+        if (locationManager == null) { finishLocation(null, "unavailable", R.string.location_unavailable); return; }
+        if (Build.VERSION.SDK_INT >= 28 && !locationManager.isLocationEnabled()) {
+            finishLocation(null, "disabled", R.string.location_disabled); return;
+        }
+        handler.removeCallbacks(locationTimeout);
+        locationStartedNanos = SystemClock.elapsedRealtimeNanos();
+        handler.postDelayed(locationTimeout, 30000);
+        Reply acquisitionReply = locationReply;
         locationListener = new LocationListener() {
             @Override public void onLocationChanged(Location fix) {
+                if (locationReply != acquisitionReply) return;
                 if (!trustedActive() || locationReply == null) { finishLocation(null, "cancelled", R.string.cancelled); return; }
                 if (!validLocation(fix, locationStartedNanos, SystemClock.elapsedRealtimeNanos())) return;
                 JSONObject result = object("latitude", fix.getLatitude());
@@ -383,18 +394,38 @@ public final class MainActivity extends Activity {
                 finishLocation(result, null, 0);
             }
             @Override public void onProviderEnabled(String provider) {}
-            @Override public void onProviderDisabled(String provider) {}
+            @Override public void onProviderDisabled(String provider) {
+                if (locationReply == acquisitionReply && !hasEnabledLocationProvider()) finishLocation(null, "disabled", R.string.location_disabled);
+            }
             @Override public void onStatusChanged(String provider, int state, Bundle extras) {}
         };
-        boolean requested = false;
-        for (String provider : new String[]{LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER}) {
+        String[] providers = Build.VERSION.SDK_INT >= 31
+                ? new String[]{LocationManager.FUSED_PROVIDER, LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER}
+                : new String[]{LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER};
+        List<String> availableProviders = locationManager.getAllProviders();
+        boolean available = false, enabled = false;
+        for (String provider : providers) {
+            if (!availableProviders.contains(provider)) continue;
+            available = true;
             try {
                 if (locationManager.isProviderEnabled(provider)) {
-                    locationManager.requestLocationUpdates(provider, 0, 0, locationListener, Looper.getMainLooper()); requested = true;
+                    enabled = true;
+                    locationManager.requestLocationUpdates(provider, 0, 0, locationListener, Looper.getMainLooper());
+                    locationProviders.add(provider);
                 }
             } catch (SecurityException | IllegalArgumentException ignored) {}
         }
-        if (!requested) finishLocation(null, "unavailable", R.string.location_unavailable);
+        if (locationProviders.isEmpty()) finishLocation(null, enabled || !available ? "unavailable" : "disabled",
+                enabled || !available ? R.string.location_unavailable : R.string.location_disabled);
+    }
+
+    private boolean hasEnabledLocationProvider() {
+        if (locationManager == null || Build.VERSION.SDK_INT >= 28 && !locationManager.isLocationEnabled()) return false;
+        for (String provider : locationProviders) {
+            try { if (locationManager.isProviderEnabled(provider)) return true; }
+            catch (IllegalArgumentException ignored) {}
+        }
+        return false;
     }
 
     static boolean validLocation(Location fix, long startedNanos, long nowNanos) {
@@ -409,7 +440,7 @@ public final class MainActivity extends Activity {
         if (reply != null && dialog != null) dismissDialog();
         handler.removeCallbacks(locationTimeout);
         if (locationManager != null && locationListener != null) locationManager.removeUpdates(locationListener);
-        locationListener = null; locationManager = null;
+        locationListener = null; locationManager = null; locationProviders.clear();
         if (reply != null) {
             if (value != null) reply.success(value); else reply.error(code, message);
         }

@@ -33,6 +33,7 @@ Start with the [product specification](docs/PRODUCT.md), then the [architecture 
 | [Mobile and navigation](docs/MOBILE.md) | GPS, sharing, local alerts, maps handoff and mobile support limits. |
 | [Complete fuel alternatives](docs/FUEL-JOURNEYS.md) | Source-bound station/purchase proposals with preserved stops, exact minimum refill and explicit Apply. |
 | [Hard trip budget](docs/TRIP-BUDGET.md) | Optional exact cash ceiling, partial-cost rejection and conservative whole-trip uncertainty. |
+| [Break reminders](docs/BREAK-REMINDERS.md) | Native interval picker, permission/cancellation handling and honest browser/OS acceptance scope. |
 | [Native map SDK roadmap](docs/NATIVE-MAP-ROADMAP.md) | Planned Android Google Maps/Yandex evaluation and iOS MapKit prototype, cost controls and physical-device acceptance. |
 | [iOS container](docs/NATIVE.md) | Simulator-tested native shell, secure service configuration and release gates. |
 | [Low-cost providers](docs/PROVIDERS.md) | Verified provider pricing, account conditions and request economics. |
@@ -157,3 +158,5 @@ Precise [overnight areas](docs/OVERNIGHT-AREAS.md) follow reported driving-time 
 Fresh hotel results can prepare up to three full trip alternatives for the same planned night. Choose properties, prepare roads, compare and explicitly Apply; the active trip stays unchanged during preparation. [Overnight alternative flow and limits](docs/OVERNIGHT-ALTERNATIVES.md).
 
 [Trip expense accounting](docs/TRIP-EXPENSES.md) covers declared additional payments, scoped estimated cash and saved history.
+
+- [Foreground GPS reliability and physical-device limits](docs/GPS.md).

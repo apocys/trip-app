@@ -1,0 +1,771 @@
+{
+  "status": "pass",
+  "verifiedAt": "2026-10-02T15:45:39.239Z",
+  "testOnly": true,
+  "scope": "Actual served app, explicit native bridge stubs, no direct product state injection or substitute page",
+  "unitTests": 1025,
+  "browserGroups": 32,
+  "browserSuites": {
+    "breakReminder": 13,
+    "legacyReminder": 19
+  },
+  "typecheck": "pass",
+  "lint": "pass:239 files",
+  "buildSmoke": {
+    "status": "pass",
+    "verifiedAt": "2026-10-02T15:45:29.854Z",
+    "scope": "Loopback production mode, not deployed",
+    "assets": [
+      {
+        "file": "index.html",
+        "sha256": "b42736b2edf532f18063f7b549488a9a2ef0cb46dac07124ff62df492066f106"
+      },
+      {
+        "file": "app.js",
+        "sha256": "d7dd55088b35c55a6c5f98d21055198f6242dee6c77550804ba9d7391681eb18"
+      },
+      {
+        "file": "app-shell.css",
+        "sha256": "6d512ff09f1b7efa02b9aa4bf86255164edc855dbdd6d56b2db0dc49d6347cb6"
+      },
+      {
+        "file": "mobile.mjs",
+        "sha256": "d84556532b7d13357d4fe0f39460d907809df86b422a9a0068d85849a3714f4a"
+      },
+      {
+        "file": "mobile-i18n.mjs",
+        "sha256": "852d1f9fd71a980723b5665ea1a9fd45aa80edacbb038383f8bb06680666d0b3"
+      },
+      {
+        "file": "break-reminder-ui.mjs",
+        "sha256": "2eb08c0613373647297eea6717a4badf042bbbd8795697dc9948ba161f8a4069"
+      },
+      {
+        "file": "break-reminder-i18n.mjs",
+        "sha256": "1852e31e3dca446f3faa2c5091855a3fb54d56f1aeb90305bb5a93e3d2d8eea6"
+      },
+      {
+        "file": "break-reminder.css",
+        "sha256": "fe9242144adbfd5aa4d949ae5e4a91138d4c28aac5d35b29ff6f509af849e10d"
+      },
+      {
+        "file": "sw.js",
+        "sha256": "1c875559eb0732da2c1902554e434b9c44bc8469f787a8e833e50a2af9bd117d"
+      }
+    ],
+    "cache": "v68",
+    "readinessStatus": 503,
+    "readiness": {
+      "status": "not-ready",
+      "deploymentScope": "road-planner-with-external-navigation",
+      "gates": {
+        "configuredRouting": false,
+        "routingBudget": true,
+        "addressUsage": false,
+        "visualRights": false,
+        "privacyReview": false
+      },
+      "capabilities": {
+        "geocoding": "disabled",
+        "reverseGeocoding": "disabled",
+        "routing": "disabled",
+        "routingProvider": "osrm",
+        "traffic": "unavailable",
+        "tollPrices": "unconfigured",
+        "hotelInventory": "unconfigured",
+        "navigation": "external-app-handoff-and-labelled-road-replay"
+      },
+      "fullProductReady": false,
+      "remaining": [
+        "hotel-inventory-and-booking",
+        "toll-and-energy-cost-provider",
+        "whole-trip-stop-energy-optimizer",
+        "external-navigation-device-validation",
+        "native-device-release-validation"
+      ],
+      "upstreamHealth": "not-probed"
+    }
+  },
+  "checks": [
+    {
+      "name": "en-320-short native interval controls",
+      "result": "pass",
+      "evidence": "Default30 and explicit90-minute payload, language labels, native Escape/focus,16px numeric keyboard and44px unclipped center-hit controls passed. No opening/editing schedule or GPS."
+    },
+    {
+      "name": "fr-390-short native interval controls",
+      "result": "pass",
+      "evidence": "Default30 and explicit90-minute payload, language labels, native Escape/focus,16px numeric keyboard and44px unclipped center-hit controls passed. No opening/editing schedule or GPS."
+    },
+    {
+      "name": "en-landscape native interval controls",
+      "result": "pass",
+      "evidence": "Default30 and explicit90-minute payload, language labels, native Escape/focus,16px numeric keyboard and44px unclipped center-hit controls passed. No opening/editing schedule or GPS."
+    },
+    {
+      "name": "en-foldable native interval controls",
+      "result": "pass",
+      "evidence": "Default30 and explicit90-minute payload, language labels, native Escape/focus,16px numeric keyboard and44px unclipped center-hit controls passed. No opening/editing schedule or GPS."
+    },
+    {
+      "name": "en-desktop native interval controls",
+      "result": "pass",
+      "evidence": "Default30 and explicit90-minute payload, language labels, native Escape/focus,16px numeric keyboard and44px unclipped center-hit controls passed. No opening/editing schedule or GPS."
+    },
+    {
+      "name": "fr-reduced native interval controls",
+      "result": "pass",
+      "evidence": "Default30 and explicit90-minute payload, language labels, native Escape/focus,16px numeric keyboard and44px unclipped center-hit controls passed. No opening/editing schedule or GPS."
+    },
+    {
+      "name": "Exact custom minutes, validation and language reopening",
+      "result": "pass",
+      "evidence": "Blank,0,1441,fraction andscientific notation cannot schedule;1and1440 produce60and86400seconds. Native tab reaches Cancel. A47-minute draft survives Cancel and actual app language change."
+    },
+    {
+      "name": "Denied, failed, held and cleared native work",
+      "result": "pass",
+      "evidence": "Errors retain47minutes and require a new submit. Held work disables duplicate and clear actions; Escape can close but cannot retract an OS submission. Settlement cannot reopen it. Existing explicit Clear removes only the native reminder."
+    },
+    {
+      "name": "Page lifecycle cannot revive a closed chooser",
+      "result": "pass",
+      "evidence": "A real window pagehide event closes the UI; an already submitted native operation settling later cannot reopen or schedule again. Browser evidence does not establish OS cancellation."
+    },
+    {
+      "name": "Offline native chooser uses cached shell without persisted authority",
+      "result": "pass",
+      "evidence": "v68 reloads offline and sends explicit22-minute interval to the advertised native stub. No OS state or reminder authority is inferred from storage."
+    },
+    {
+      "name": "browser capability fallback",
+      "result": "pass",
+      "evidence": "Browser schedules no timer or native call; notify-only older shells retain explicit chooser scheduling while unsupported Clear stays hidden."
+    },
+    {
+      "name": "old-native capability fallback",
+      "result": "pass",
+      "evidence": "Browser schedules no timer or native call; notify-only older shells retain explicit chooser scheduling while unsupported Clear stays hidden."
+    },
+    {
+      "name": "Stable source and no unintended work",
+      "result": "pass",
+      "evidence": "All eleven start/end hashes match; no geography/fuel/charging query or uncaught error. Native bridge is a TEST ONLY stub, not OS/physical-device acceptance."
+    }
+  ],
+  "legacyChecks": [
+    {
+      "name": "en-390 alert controls",
+      "result": "PASS",
+      "evidence": "Native controls appear without a permission request or a passive action; labelled icon buttons fit the viewport with 44px targets."
+    },
+    {
+      "name": "en-390 schedule and clear",
+      "result": "PASS",
+      "evidence": "Schedule and clear each require a tap; pending actions disable both controls and clearing returns readable feedback without scheduling again."
+    },
+    {
+      "name": "en-390 rejected clear",
+      "result": "PASS",
+      "evidence": "Unknown or failed clearing stays a readable failure, never a success."
+    },
+    {
+      "name": "en-390 reload",
+      "result": "PASS",
+      "evidence": "Clearing remains available after reload without stored trip, reminder, price or permission state."
+    },
+    {
+      "name": "fr-320 alert controls",
+      "result": "PASS",
+      "evidence": "Native controls appear without a permission request or a passive action; labelled icon buttons fit the viewport with 44px targets."
+    },
+    {
+      "name": "fr-320 schedule and clear",
+      "result": "PASS",
+      "evidence": "Schedule and clear each require a tap; pending actions disable both controls and clearing returns readable feedback without scheduling again."
+    },
+    {
+      "name": "fr-320 rejected clear",
+      "result": "PASS",
+      "evidence": "Unknown or failed clearing stays a readable failure, never a success."
+    },
+    {
+      "name": "fr-320 reload",
+      "result": "PASS",
+      "evidence": "Clearing remains available after reload without stored trip, reminder, price or permission state."
+    },
+    {
+      "name": "en-1440 alert controls",
+      "result": "PASS",
+      "evidence": "Native controls appear without a permission request or a passive action; labelled icon buttons fit the viewport with 44px targets."
+    },
+    {
+      "name": "en-1440 schedule and clear",
+      "result": "PASS",
+      "evidence": "Schedule and clear each require a tap; pending actions disable both controls and clearing returns readable feedback without scheduling again."
+    },
+    {
+      "name": "en-1440 rejected clear",
+      "result": "PASS",
+      "evidence": "Unknown or failed clearing stays a readable failure, never a success."
+    },
+    {
+      "name": "en-1440 reload",
+      "result": "PASS",
+      "evidence": "Clearing remains available after reload without stored trip, reminder, price or permission state."
+    },
+    {
+      "name": "en-reduced alert controls",
+      "result": "PASS",
+      "evidence": "Native controls appear without a permission request or a passive action; labelled icon buttons fit the viewport with 44px targets."
+    },
+    {
+      "name": "en-reduced schedule and clear",
+      "result": "PASS",
+      "evidence": "Schedule and clear each require a tap; pending actions disable both controls and clearing returns readable feedback without scheduling again."
+    },
+    {
+      "name": "en-reduced rejected clear",
+      "result": "PASS",
+      "evidence": "Unknown or failed clearing stays a readable failure, never a success."
+    },
+    {
+      "name": "en-reduced reload",
+      "result": "PASS",
+      "evidence": "Clearing remains available after reload without stored trip, reminder, price or permission state."
+    },
+    {
+      "name": "browser capability fallback",
+      "result": "PASS",
+      "evidence": "Unsupported shells hide native clearing and make no synthetic success or native action."
+    },
+    {
+      "name": "old-native capability fallback",
+      "result": "PASS",
+      "evidence": "Unsupported shells hide native clearing and make no synthetic success or native action."
+    },
+    {
+      "name": "No unintended effects",
+      "result": "PASS",
+      "evidence": "No uncaught errors or geography/fuel/charging provider attempt. Browser stubs do not prove OS behavior."
+    }
+  ],
+  "touchCheckCount": 48,
+  "touchChecks": [
+    {
+      "case": "en-320-short",
+      "selector": "#notifications-toggle",
+      "width": 44,
+      "height": 44,
+      "hit": true
+    },
+    {
+      "case": "en-320-short",
+      "selector": "[data-break-reminder-cancel]",
+      "width": 44,
+      "height": 44,
+      "x": 245,
+      "y": 119,
+      "hit": true
+    },
+    {
+      "case": "en-320-short",
+      "selector": "[data-break-reminder-preset=\"15\"]",
+      "width": 60,
+      "height": 48,
+      "x": 31,
+      "y": 216.5,
+      "hit": true
+    },
+    {
+      "case": "en-320-short",
+      "selector": "[data-break-reminder-preset=\"30\"]",
+      "width": 60,
+      "height": 48,
+      "x": 97,
+      "y": 216.5,
+      "hit": true
+    },
+    {
+      "case": "en-320-short",
+      "selector": "[data-break-reminder-preset=\"60\"]",
+      "width": 60,
+      "height": 48,
+      "x": 163,
+      "y": 216.5,
+      "hit": true
+    },
+    {
+      "case": "en-320-short",
+      "selector": "[data-break-reminder-preset=\"90\"]",
+      "width": 60,
+      "height": 48,
+      "x": 229,
+      "y": 216.5,
+      "hit": true
+    },
+    {
+      "case": "en-320-short",
+      "selector": "[data-break-reminder-minutes]",
+      "width": 100,
+      "height": 48,
+      "x": 189,
+      "y": 280.5,
+      "hit": true
+    },
+    {
+      "case": "en-320-short",
+      "selector": ".break-reminder-submit",
+      "width": 125.703125,
+      "height": 48,
+      "x": 163.296875,
+      "y": 403,
+      "hit": true
+    },
+    {
+      "case": "fr-390-short",
+      "selector": "#notifications-toggle",
+      "width": 44,
+      "height": 44,
+      "hit": true
+    },
+    {
+      "case": "fr-390-short",
+      "selector": "[data-break-reminder-cancel]",
+      "width": 44,
+      "height": 44,
+      "x": 311,
+      "y": 135,
+      "hit": true
+    },
+    {
+      "case": "fr-390-short",
+      "selector": "[data-break-reminder-preset=\"15\"]",
+      "width": 74,
+      "height": 48,
+      "x": 35,
+      "y": 233,
+      "hit": true
+    },
+    {
+      "case": "fr-390-short",
+      "selector": "[data-break-reminder-preset=\"30\"]",
+      "width": 74,
+      "height": 48,
+      "x": 117,
+      "y": 233,
+      "hit": true
+    },
+    {
+      "case": "fr-390-short",
+      "selector": "[data-break-reminder-preset=\"60\"]",
+      "width": 74,
+      "height": 48,
+      "x": 199,
+      "y": 233,
+      "hit": true
+    },
+    {
+      "case": "fr-390-short",
+      "selector": "[data-break-reminder-preset=\"90\"]",
+      "width": 74,
+      "height": 48,
+      "x": 281,
+      "y": 233,
+      "hit": true
+    },
+    {
+      "case": "fr-390-short",
+      "selector": "[data-break-reminder-minutes]",
+      "width": 100,
+      "height": 48,
+      "x": 255,
+      "y": 297,
+      "hit": true
+    },
+    {
+      "case": "fr-390-short",
+      "selector": ".break-reminder-submit",
+      "width": 129.0625,
+      "height": 48,
+      "x": 225.9375,
+      "y": 419.5,
+      "hit": true
+    },
+    {
+      "case": "en-landscape",
+      "selector": "#notifications-toggle",
+      "width": 44,
+      "height": 44,
+      "hit": true
+    },
+    {
+      "case": "en-landscape",
+      "selector": "[data-break-reminder-cancel]",
+      "width": 44,
+      "height": 44,
+      "x": 561,
+      "y": 39,
+      "hit": true
+    },
+    {
+      "case": "en-landscape",
+      "selector": "[data-break-reminder-preset=\"15\"]",
+      "width": 85.5,
+      "height": 48,
+      "x": 239,
+      "y": 127,
+      "hit": true
+    },
+    {
+      "case": "en-landscape",
+      "selector": "[data-break-reminder-preset=\"30\"]",
+      "width": 85.5,
+      "height": 48,
+      "x": 332.5,
+      "y": 127,
+      "hit": true
+    },
+    {
+      "case": "en-landscape",
+      "selector": "[data-break-reminder-preset=\"60\"]",
+      "width": 85.5,
+      "height": 48,
+      "x": 426,
+      "y": 127,
+      "hit": true
+    },
+    {
+      "case": "en-landscape",
+      "selector": "[data-break-reminder-preset=\"90\"]",
+      "width": 85.5,
+      "height": 48,
+      "x": 519.5,
+      "y": 127,
+      "hit": true
+    },
+    {
+      "case": "en-landscape",
+      "selector": "[data-break-reminder-minutes]",
+      "width": 100,
+      "height": 48,
+      "x": 505,
+      "y": 187,
+      "hit": true
+    },
+    {
+      "case": "en-landscape",
+      "selector": ".break-reminder-submit",
+      "width": 131.703125,
+      "height": 48,
+      "x": 473.296875,
+      "y": 305.5,
+      "hit": true
+    },
+    {
+      "case": "en-foldable",
+      "selector": "#notifications-toggle",
+      "width": 44,
+      "height": 44,
+      "hit": true
+    },
+    {
+      "case": "en-foldable",
+      "selector": "[data-break-reminder-cancel]",
+      "width": 44,
+      "height": 44,
+      "x": 478,
+      "y": 210,
+      "hit": true
+    },
+    {
+      "case": "en-foldable",
+      "selector": "[data-break-reminder-preset=\"15\"]",
+      "width": 82.5,
+      "height": 48,
+      "x": 168,
+      "y": 308,
+      "hit": true
+    },
+    {
+      "case": "en-foldable",
+      "selector": "[data-break-reminder-preset=\"30\"]",
+      "width": 82.5,
+      "height": 48,
+      "x": 258.5,
+      "y": 308,
+      "hit": true
+    },
+    {
+      "case": "en-foldable",
+      "selector": "[data-break-reminder-preset=\"60\"]",
+      "width": 82.5,
+      "height": 48,
+      "x": 349,
+      "y": 308,
+      "hit": true
+    },
+    {
+      "case": "en-foldable",
+      "selector": "[data-break-reminder-preset=\"90\"]",
+      "width": 82.5,
+      "height": 48,
+      "x": 439.5,
+      "y": 308,
+      "hit": true
+    },
+    {
+      "case": "en-foldable",
+      "selector": "[data-break-reminder-minutes]",
+      "width": 100,
+      "height": 48,
+      "x": 422,
+      "y": 372,
+      "hit": true
+    },
+    {
+      "case": "en-foldable",
+      "selector": ".break-reminder-submit",
+      "width": 131.703125,
+      "height": 48,
+      "x": 390.296875,
+      "y": 494.5,
+      "hit": true
+    },
+    {
+      "case": "en-desktop",
+      "selector": "#notifications-toggle",
+      "width": 44,
+      "height": 44,
+      "hit": true
+    },
+    {
+      "case": "en-desktop",
+      "selector": "[data-break-reminder-cancel]",
+      "width": 44,
+      "height": 44,
+      "x": 853,
+      "y": 285.5766296386719,
+      "hit": true
+    },
+    {
+      "case": "en-desktop",
+      "selector": "[data-break-reminder-preset=\"15\"]",
+      "width": 82.5,
+      "height": 48,
+      "x": 543,
+      "y": 383,
+      "hit": true
+    },
+    {
+      "case": "en-desktop",
+      "selector": "[data-break-reminder-preset=\"30\"]",
+      "width": 82.5,
+      "height": 48,
+      "x": 633.5,
+      "y": 383,
+      "hit": true
+    },
+    {
+      "case": "en-desktop",
+      "selector": "[data-break-reminder-preset=\"60\"]",
+      "width": 82.5,
+      "height": 48,
+      "x": 724,
+      "y": 383,
+      "hit": true
+    },
+    {
+      "case": "en-desktop",
+      "selector": "[data-break-reminder-preset=\"90\"]",
+      "width": 82.5,
+      "height": 48,
+      "x": 814.5,
+      "y": 383,
+      "hit": true
+    },
+    {
+      "case": "en-desktop",
+      "selector": "[data-break-reminder-minutes]",
+      "width": 100,
+      "height": 48,
+      "x": 797,
+      "y": 447,
+      "hit": true
+    },
+    {
+      "case": "en-desktop",
+      "selector": ".break-reminder-submit",
+      "width": 131.703125,
+      "height": 48,
+      "x": 765.296875,
+      "y": 569.5,
+      "hit": true
+    },
+    {
+      "case": "fr-reduced",
+      "selector": "#notifications-toggle",
+      "width": 44,
+      "height": 44,
+      "hit": true
+    },
+    {
+      "case": "fr-reduced",
+      "selector": "[data-break-reminder-cancel]",
+      "width": 44,
+      "height": 44,
+      "x": 311,
+      "y": 257,
+      "hit": true
+    },
+    {
+      "case": "fr-reduced",
+      "selector": "[data-break-reminder-preset=\"15\"]",
+      "width": 74,
+      "height": 48,
+      "x": 35,
+      "y": 355,
+      "hit": true
+    },
+    {
+      "case": "fr-reduced",
+      "selector": "[data-break-reminder-preset=\"30\"]",
+      "width": 74,
+      "height": 48,
+      "x": 117,
+      "y": 355,
+      "hit": true
+    },
+    {
+      "case": "fr-reduced",
+      "selector": "[data-break-reminder-preset=\"60\"]",
+      "width": 74,
+      "height": 48,
+      "x": 199,
+      "y": 355,
+      "hit": true
+    },
+    {
+      "case": "fr-reduced",
+      "selector": "[data-break-reminder-preset=\"90\"]",
+      "width": 74,
+      "height": 48,
+      "x": 281,
+      "y": 355,
+      "hit": true
+    },
+    {
+      "case": "fr-reduced",
+      "selector": "[data-break-reminder-minutes]",
+      "width": 100,
+      "height": 48,
+      "x": 255,
+      "y": 419,
+      "hit": true
+    },
+    {
+      "case": "fr-reduced",
+      "selector": ".break-reminder-submit",
+      "width": 129.0625,
+      "height": 48,
+      "x": 225.9375,
+      "y": 541.5,
+      "hit": true
+    }
+  ],
+  "screenshotCount": 9,
+  "sourceHashes": {
+    "public/app.js": "d7dd55088b35c55a6c5f98d21055198f6242dee6c77550804ba9d7391681eb18",
+    "public/app-shell.css": "6d512ff09f1b7efa02b9aa4bf86255164edc855dbdd6d56b2db0dc49d6347cb6",
+    "public/index.html": "b42736b2edf532f18063f7b549488a9a2ef0cb46dac07124ff62df492066f106",
+    "public/sw.js": "1c875559eb0732da2c1902554e434b9c44bc8469f787a8e833e50a2af9bd117d",
+    "public/mobile.mjs": "d84556532b7d13357d4fe0f39460d907809df86b422a9a0068d85849a3714f4a",
+    "public/mobile-i18n.mjs": "852d1f9fd71a980723b5665ea1a9fd45aa80edacbb038383f8bb06680666d0b3",
+    "public/break-reminder-ui.mjs": "2eb08c0613373647297eea6717a4badf042bbbd8795697dc9948ba161f8a4069",
+    "public/break-reminder-i18n.mjs": "1852e31e3dca446f3faa2c5091855a3fb54d56f1aeb90305bb5a93e3d2d8eea6",
+    "public/break-reminder.css": "fe9242144adbfd5aa4d949ae5e4a91138d4c28aac5d35b29ff6f509af849e10d",
+    "scripts/break-reminder-e2e.mjs": "37e5abfa697f3d595292bd8215b12a068834fad29f4a99a4ab00dbb217100504",
+    "scripts/reminder-browser-check.mjs": "96f4dee321eb750d775367905218c2d4d66e7b949d56cf5b441fdf01bc4637f9"
+  },
+  "startEndCurrentMatch": true,
+  "visualVerdict": {
+    "score": 94,
+    "threshold": 90,
+    "threshold_pass": true,
+    "verdict": "pass",
+    "category_match": true,
+    "differences": [],
+    "suggestions": [],
+    "reasoning": "Compact moss/cream EN/FR chooser stays legible on narrow, short, landscape and foldable screens. Final 44 px header and chooser targets pass center-hit measurements; no visual overflow.",
+    "next_actions": [],
+    "reference_images": [
+      "docs/assets/reminder-control-en-390.png"
+    ],
+    "generated_screenshots": [
+      "work/break-reminder-e2e/break-reminder-en-320-short.png",
+      "work/break-reminder-e2e/break-reminder-fr-390-short.png",
+      "work/break-reminder-e2e/break-reminder-en-foldable.png"
+    ]
+  },
+  "androidBuild": {
+    "kind": "TEST ONLY local-debug with scoped fixture CA and instrumentation",
+    "sha256": "712cfebaed6ef4eac333f2fcf01b8ea64fed7841aef74d18742ba65053bdf4ac",
+    "minSdk": 26,
+    "targetSdk": 36,
+    "productionSigned": false,
+    "installed": false,
+    "physicalDeviceTest": true,
+    "androidTestOnlyFlag": false,
+    "testScope": "Local debug fixture build; TEST ONLY is the QA scope, not an Android testOnly manifest attribute",
+    "installAttempted": true,
+    "installedForTest": true
+  },
+  "realNativeOS": true,
+  "physicalDeviceTest": true,
+  "gpsCalls": 0,
+  "paidCalls": 0,
+  "providerCalls": 0,
+  "externalNavigationLaunched": false,
+  "productionDeployed": false,
+  "deviceReadiness": {
+    "physicalAndroidObserved": true,
+    "androidApi": 36,
+    "screenLocked": false,
+    "physicalAppTest": "Local debug reminder and disabled-GPS acceptance; real position pending Location-enabled retest"
+  },
+  "physicalAcceptance": {
+    "debugOnly": true,
+    "androidApi": 36,
+    "productionSigned": false,
+    "reminder": {
+      "apkSha256": "712cfebaed6ef4eac333f2fcf01b8ea64fed7841aef74d18742ba65053bdf4ac",
+      "chosen90MinutesRegistered": true,
+      "explicitClearRemovedPendingAlarm": true,
+      "custom1MinuteRegistered": true,
+      "actualOSNotificationObserved": true,
+      "deliveryForced": false,
+      "inexactAlarm": true,
+      "initialManualConsentInspectionExpired": true,
+      "withinDeadlineRetryPassed": true,
+      "cleanup": "User requested pause; temporary app uninstalled and its reminder removed. GPS-stage test installation is separate."
+    },
+    "gps": {
+      "apkSha256": "d238dd4f86e3d56cdd7459a07456279c4eac29f5660515dd2537cec1326ec360",
+      "systemLocationOffObserved": true,
+      "foregroundPermissionGranted": true,
+      "actualAppDisabledMessageObserved": "Turn on Location in phone settings, then retry.",
+      "buttonsRestored": true,
+      "noActiveLocationRegistrationsAfterDisabled": true,
+      "realPositionFixVerified": false,
+      "coordinatesInjected": false,
+      "systemSettingsChanged": false
+    }
+  },
+  "cleanup": {
+    "temporaryAndroidPackageRemoved": true,
+    "adbForwardRemoved": true,
+    "adbReverseRemoved": true,
+    "fixtureServerStopped": true,
+    "unrelatedAppsOrSettingsChanged": false
+  }
+}

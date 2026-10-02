@@ -153,3 +153,11 @@ The explicit [charging road-area search](CHARGING-CORRIDOR.md) now supplies repo
 
 
 [Overnight area planning](OVERNIGHT-AREAS.md) now uses complete source maneuver times and geometry to balance reported driving days; unusable timing retains distance-based areas with unknown daily times. A source-time area is approximate and does not establish actual next-day traffic, verified rest, hotel detours or arrival feasibility. This calculation adds no provider request or account cost. Existing source-lifetime guards and explicit hotel search remain required.
+
+## Reminder and multi-day tariff boundaries
+
+The implemented [break reminder picker](BREAK-REMINDERS.md) closes the fixed-one-minute UX gap through the existing native bridge, without background tracking or automatic permission requests. The local debug Android build and browser interval/clear tests pass; local debug phone delivery is verified; signed production-origin acceptance remains a release gate.
+
+Multi-day toll work needs more than summing leg quotes. The current adapter exposes an aggregate amount without fare/payment-event coverage identities; a fare spanning segments cannot be reconciled from that normalized result. Preserve the existing toll-timing unknown until valid coverage and deduplication are supported. Ordered leg geometry must come from the selected source road, and departure time can depend on purchase/rest/wait choices. Quoting only an already pruned energy frontier cannot establish a joint toll optimum, because a different tariff may make an excluded action schedule competitive.
+
+[GPS reliability](GPS.md) closes overlapping Android consent/acquisition deadlines and lost positions during optional reverse geocoding. Physical Android verified disabled-system-Location feedback and cleanup; no real fix was acquired while the phone setting stayed off. Enabled-device accuracy/provider behavior, signed-origin acceptance and native navigation handoffs remain gates. Earlier local debug reminder delivery has real OS evidence; it does not close these GPS or release gates.

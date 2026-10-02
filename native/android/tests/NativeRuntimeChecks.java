@@ -719,6 +719,7 @@ public final class NativeRuntimeChecks extends Instrumentation {
         long started=System.currentTimeMillis();
         tapFixtureButton("location");
         acceptNativeConsent(R.string.location_title,R.string.location_button,"locationConsentScreenshot","android-location-consent.png",output);
+        long permissionStartedNanos=SystemClock.elapsedRealtimeNanos();
         tapPermissionButton("permission_location_accuracy_radio_fine",true,output,"locationPermissionScreenshot","android-location-permission.png");
         tapPermissionButton("permission_allow_one_time_button",false,null,null,null);
         long deadline=SystemClock.elapsedRealtime()+4000;final boolean[] listening={false};
@@ -729,13 +730,19 @@ public final class NativeRuntimeChecks extends Instrumentation {
         }while(!listening[0]&&SystemClock.elapsedRealtime()<deadline);
         check(listening[0]&&getTargetContext().checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)==PackageManager.PERMISSION_GRANTED,
                 "real precise one-time permission resumed the pending native location listener");
+        inspect(()->{try{
+            check((Long)field("locationStartedNanos")>=permissionStartedNanos,
+                    "fresh-fix acquisition clock starts after the OS permission interaction");
+            check(!((java.util.List<?>)field("locationProviders")).isEmpty(),"acquisition records its active providers");
+        }catch(Exception error){throw new IllegalStateException(error);}});
         phase("location-listening");
         positive=waitDeviceAction("location");JSONObject location=positive.getJSONObject("location").getJSONObject("result");
         check(Math.abs(location.optDouble("latitude")-48.8584)<0.0001&&Math.abs(location.optDouble("longitude")-2.2945)<0.0001
                 &&Double.isFinite(location.optDouble("accuracy"))&&location.optDouble("accuracy")>=0
                 &&location.optLong("timestamp")>=started&&location.optLong("timestamp")<=System.currentTimeMillis(),
                 "real LocationManager callback returned the newly injected simulated Eiffel Tower fix");
-        inspect(()->{try{check(field("locationListener")==null&&field("locationReply")==null&&field("locationManager")==null,
+        inspect(()->{try{check(field("locationListener")==null&&field("locationReply")==null&&field("locationManager")==null
+                &&((java.util.List<?>)field("locationProviders")).isEmpty(),
                 "successful one-shot fix removed listener and pending reply");}catch(Exception error){throw new IllegalStateException(error);}});
         requireVisibleNativePage();
         JSONObject payload=positive.getJSONObject("reminder").getJSONObject("payload");
@@ -891,6 +898,7 @@ public final class NativeRuntimeChecks extends Instrumentation {
         inspect(() -> {
             try {
                 check(field("locationReply") == null, "no location request was started passively");
+                check(((java.util.List<?>)field("locationProviders")).isEmpty(), "no passive provider registration remains");
                 check(field("reminderReply") == null, "no reminder request was started passively");
                 check(field("dialog") == null, "no native consent dialog was started passively");
                 check(((Long) field("gestureTime")) == 0L, "no native gesture was synthesized");

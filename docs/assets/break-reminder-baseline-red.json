@@ -1,0 +1,11 @@
+{
+  "status": "RED",
+  "testOnly": true,
+  "observed": {
+    "delaySeconds": 60,
+    "body": "Choose your route, then open maps.",
+    "chooserCount": 0
+  },
+  "expected": "Open interval chooser without a native schedule; user selects break reminder time explicitly",
+  "realNativeOS": false
+}

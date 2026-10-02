@@ -222,3 +222,32 @@ test('browser and older native shells do not pretend to cancel a scheduled nativ
  const h=harness({native:{supports:['notifications'],cancelReminder:async()=>{throw new Error('Native failed');}}});assert.equal((await h.controller.clearLocalReminder()).status,'failed');
  h.controller.destroy();assert.equal((await h.controller.clearLocalReminder()).status,'cancelled');
 });
+
+test('Android consent time cannot exhaust acquisition before a valid fix arrives',async context=>{
+ context.mock.timers.enable({apis:['setTimeout']});let resolveFix,cancelled=0;
+ const h=harness({native:{platform:'android',supports:['location'],getLocation:()=>new Promise(resolve=>{resolveFix=resolve;}),cancelLocation:async()=>{cancelled++;}}});
+ const pending=h.controller.locate();context.mock.timers.tick(25000);assert.equal(h.busy.at(-1),true);assert.equal(cancelled,0);
+ resolveFix({longitude:2.35,latitude:48.85,accuracy:10});assert.equal((await pending).status,'ready');assert.equal(h.locations.length,1);h.controller.destroy();
+});
+test('a valid GPS fix survives a hanging optional address lookup with its selectable pin',async context=>{
+ context.mock.timers.enable({apis:['setTimeout']});let finishLookup,signal;const h=harness({navigator:{geolocation:{getCurrentPosition:success=>success({coords:{longitude:2.35,latitude:48.85,accuracy:12}})}}});
+ const controller=createMobileController({environment:h.environment,reverseGeocode:(_point,options)=>{signal=options.signal;return new Promise(resolve=>{finishLookup=resolve;});},onLocation:(target,point)=>h.locations.push({target,point}),t:key=>key,onBusy:busy=>h.busy.push(busy)});
+ const pending=controller.locate();context.mock.timers.tick(3000);await Promise.resolve();await Promise.resolve();assert.equal(h.locations.length,1);const result=await pending;assert.equal(result.status,'ready');assert.equal(result.point.label,'currentLocation');assert.deepEqual(result.point.coordinates,[2.35,48.85]);assert.equal(signal.aborted,true);assert.equal(h.busy.at(-1),false);
+ finishLookup({label:'Too late street'});await Promise.resolve();assert.equal(h.locations.length,1);controller.destroy();
+});
+test('system location disabled is distinct from denied permission and generic signal failure',async()=>{
+ const h=harness({native:{platform:'android',supports:['location'],getLocation:async()=>{throw Object.assign(new Error('Location is off'),{code:'disabled'});}}});assert.equal((await h.controller.locate()).status,'disabled');assert.equal(h.messages.at(-1),'gpsDisabled');assert.equal(h.busy.at(-1),false);h.controller.destroy();
+});
+
+test('Android outer deadline cancels the native listener and rejects late fixes exactly once',async context=>{
+ context.mock.timers.enable({apis:['setTimeout']});let resolveFix,cancelled=0;const h=harness({native:{platform:'android',supports:['location'],getLocation:()=>new Promise(resolve=>{resolveFix=resolve;}),cancelLocation:async()=>{cancelled++;}}});
+ const pending=h.controller.locate();context.mock.timers.tick(69999);assert.equal(cancelled,0);context.mock.timers.tick(1);assert.equal((await pending).status,'timeout');assert.equal(cancelled,1);resolveFix({longitude:2.35,latitude:48.85,accuracy:10});await Promise.resolve();assert.equal(h.locations.length,0);h.controller.destroy();assert.equal(cancelled,1);
+});
+test('cancelling a hanging GPS address lookup aborts it and resolves without a late selection',async()=>{
+ let signal;const h=harness({navigator:{geolocation:{getCurrentPosition:success=>success({coords:{longitude:2.35,latitude:48.85,accuracy:12}})}}});const controller=createMobileController({environment:h.environment,reverseGeocode:(_point,options)=>{signal=options.signal;return new Promise(()=>{});},onLocation:(target,point)=>h.locations.push(point)});
+ const pending=controller.locate();controller.cancelLocation();assert.equal((await pending).status,'cancelled');assert.equal(signal.aborted,true);assert.equal(h.locations.length,0);controller.destroy();
+});
+
+test('localized native consent cancellation stays quiet and restores location controls',async()=>{
+ const h=harness({native:{platform:'android',supports:['location'],getLocation:async()=>{throw Object.assign(new Error('Action annulée'),{code:'cancelled'});}}});assert.equal((await h.controller.locate()).status,'cancelled');assert.equal(h.messages.at(-1),'gpsFinding');assert.equal(h.busy.at(-1),false);assert.equal(h.locations.length,0);h.controller.destroy();
+});

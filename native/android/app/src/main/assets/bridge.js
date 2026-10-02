@@ -19,7 +19,8 @@
     if (payload === null || typeof payload !== 'object' || Array.isArray(payload)) return Promise.reject(new Error('Invalid request'));
     const id = ++sequence;
     return new Promise((resolve, reject) => {
-      const timer = setTimeout(() => { pending.delete(id); reject(new Error('Native action timed out')); }, 30000);
+      // Location has separate bounded consent/permission and fresh-fix windows.
+      const timer = setTimeout(() => { pending.delete(id); reject(new Error('Native action timed out')); }, action === 'location' ? 65000 : 30000);
       pending.set(id, {resolve, reject, timer});
       try { port.postMessage(JSON.stringify({...payload, action, id})); }
       catch (error) { clearTimeout(timer); pending.delete(id); reject(error); }

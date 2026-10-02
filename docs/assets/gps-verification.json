@@ -1,0 +1,173 @@
+{
+  "status": "pass",
+  "verifiedAt": "2026-10-02T15:47:25.633Z",
+  "unitTests": 1025,
+  "focusedUnitTests": 36,
+  "browserSuites": {
+    "gps": 5,
+    "mobile": 12
+  },
+  "typecheck": "pass",
+  "lint": "pass:239 files",
+  "buildSmoke": {
+    "status": "pass",
+    "verifiedAt": "2026-10-02T15:45:29.854Z",
+    "scope": "Loopback production mode, not deployed",
+    "assets": [
+      {
+        "file": "index.html",
+        "sha256": "b42736b2edf532f18063f7b549488a9a2ef0cb46dac07124ff62df492066f106"
+      },
+      {
+        "file": "app.js",
+        "sha256": "d7dd55088b35c55a6c5f98d21055198f6242dee6c77550804ba9d7391681eb18"
+      },
+      {
+        "file": "app-shell.css",
+        "sha256": "6d512ff09f1b7efa02b9aa4bf86255164edc855dbdd6d56b2db0dc49d6347cb6"
+      },
+      {
+        "file": "mobile.mjs",
+        "sha256": "d84556532b7d13357d4fe0f39460d907809df86b422a9a0068d85849a3714f4a"
+      },
+      {
+        "file": "mobile-i18n.mjs",
+        "sha256": "852d1f9fd71a980723b5665ea1a9fd45aa80edacbb038383f8bb06680666d0b3"
+      },
+      {
+        "file": "break-reminder-ui.mjs",
+        "sha256": "2eb08c0613373647297eea6717a4badf042bbbd8795697dc9948ba161f8a4069"
+      },
+      {
+        "file": "break-reminder-i18n.mjs",
+        "sha256": "1852e31e3dca446f3faa2c5091855a3fb54d56f1aeb90305bb5a93e3d2d8eea6"
+      },
+      {
+        "file": "break-reminder.css",
+        "sha256": "fe9242144adbfd5aa4d949ae5e4a91138d4c28aac5d35b29ff6f509af849e10d"
+      },
+      {
+        "file": "sw.js",
+        "sha256": "1c875559eb0732da2c1902554e434b9c44bc8469f787a8e833e50a2af9bd117d"
+      }
+    ],
+    "cache": "v68",
+    "readinessStatus": 503,
+    "readiness": {
+      "status": "not-ready",
+      "deploymentScope": "road-planner-with-external-navigation",
+      "gates": {
+        "configuredRouting": false,
+        "routingBudget": true,
+        "addressUsage": false,
+        "visualRights": false,
+        "privacyReview": false
+      },
+      "capabilities": {
+        "geocoding": "disabled",
+        "reverseGeocoding": "disabled",
+        "routing": "disabled",
+        "routingProvider": "osrm",
+        "traffic": "unavailable",
+        "tollPrices": "unconfigured",
+        "hotelInventory": "unconfigured",
+        "navigation": "external-app-handoff-and-labelled-road-replay"
+      },
+      "fullProductReady": false,
+      "remaining": [
+        "hotel-inventory-and-booking",
+        "toll-and-energy-cost-provider",
+        "whole-trip-stop-energy-optimizer",
+        "external-navigation-device-validation",
+        "native-device-release-validation"
+      ],
+      "upstreamHealth": "not-probed"
+    }
+  },
+  "browser": {
+    "status": "pass",
+    "testOnly": true,
+    "verifiedAt": "2026-10-02T15:45:31.509Z",
+    "scope": "Actual app; explicit native/clock fixtures. No physical fix or OS permission proof.",
+    "checks": [
+      {
+        "name": "Permission time followed by genuine app selection",
+        "result": "pass",
+        "evidence": "Explicit TEST ONLY native fix after25seconds retains the actual app pin and nonnumeric My location label. No implicit GPS or provider work."
+      },
+      {
+        "name": "Slow optional address cannot discard a valid fix",
+        "result": "pass",
+        "evidence": "Real hanging reverse endpoint is aborted after3seconds; actual app retains coordinates internally and displays a selectable pin with no fabricated address or GPS timeout."
+      },
+      {
+        "name": "System Location off gives actionable EN and FR feedback",
+        "result": "pass",
+        "evidence": "Native disabled code restores buttons and requests phone settings, without inventing a pin, opening settings or reverse lookup."
+      },
+      {
+        "name": "User edits supersede a late native fix",
+        "result": "pass",
+        "evidence": "Actual input event cancels native work once; a late reply cannot replace the typed start or call reverse geocoding."
+      },
+      {
+        "name": "Outer Android guard stops unresolved native work",
+        "result": "pass",
+        "evidence": "70seconds cancels once and restores controls; a late callback cannot produce a pin. This is a browser stub, not OS acquisition evidence."
+      }
+    ],
+    "errors": [],
+    "providerQueries": 0,
+    "reverseRequests": 2,
+    "startHashes": {
+      "public/app.js": "d7dd55088b35c55a6c5f98d21055198f6242dee6c77550804ba9d7391681eb18",
+      "public/mobile.mjs": "d84556532b7d13357d4fe0f39460d907809df86b422a9a0068d85849a3714f4a",
+      "public/mobile-i18n.mjs": "852d1f9fd71a980723b5665ea1a9fd45aa80edacbb038383f8bb06680666d0b3",
+      "scripts/gps-browser-check.mjs": "b0e4d2bb1faa9553bd8670f304b30eae332a0cb24ac8a811d25d3bc371849475"
+    },
+    "endHashes": {
+      "public/app.js": "d7dd55088b35c55a6c5f98d21055198f6242dee6c77550804ba9d7391681eb18",
+      "public/mobile.mjs": "d84556532b7d13357d4fe0f39460d907809df86b422a9a0068d85849a3714f4a",
+      "public/mobile-i18n.mjs": "852d1f9fd71a980723b5665ea1a9fd45aa80edacbb038383f8bb06680666d0b3",
+      "scripts/gps-browser-check.mjs": "b0e4d2bb1faa9553bd8670f304b30eae332a0cb24ac8a811d25d3bc371849475"
+    }
+  },
+  "physicalAndroid": {
+    "apkSha256": "d238dd4f86e3d56cdd7459a07456279c4eac29f5660515dd2537cec1326ec360",
+    "systemLocationOffObserved": true,
+    "foregroundPermissionGranted": true,
+    "actualAppDisabledMessageObserved": "Turn on Location in phone settings, then retry.",
+    "buttonsRestored": true,
+    "noActiveLocationRegistrationsAfterDisabled": true,
+    "realPositionFixVerified": false,
+    "coordinatesInjected": false,
+    "systemSettingsChanged": false
+  },
+  "physicalReminder": {
+    "apkSha256": "712cfebaed6ef4eac333f2fcf01b8ea64fed7841aef74d18742ba65053bdf4ac",
+    "chosen90MinutesRegistered": true,
+    "explicitClearRemovedPendingAlarm": true,
+    "custom1MinuteRegistered": true,
+    "actualOSNotificationObserved": true,
+    "deliveryForced": false,
+    "inexactAlarm": true,
+    "initialManualConsentInspectionExpired": true,
+    "withinDeadlineRetryPassed": true,
+    "cleanup": "User requested pause; temporary app uninstalled and its reminder removed. GPS-stage test installation is separate."
+  },
+  "productionDeployed": false,
+  "productionSigned": false,
+  "realGPSFixVerified": false,
+  "limits": [
+    "Android Location remains off; enabled-device acquisition and accuracy not verified",
+    "New positive native instrumentation assertions compiled but not device-executed",
+    "No background GPS, production host, booking, navigation handoff or signed-release acceptance"
+  ],
+  "cleanup": {
+    "temporaryAndroidPackageRemoved": true,
+    "adbForwardRemoved": true,
+    "adbReverseRemoved": true,
+    "fixtureServerStopped": true,
+    "unrelatedAppsOrSettingsChanged": false
+  }
+}
