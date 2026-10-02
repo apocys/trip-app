@@ -1,7 +1,8 @@
 import {validateOvernightRoad} from './overnight-alternatives.mjs';
 import {captureItineraryPlan,itineraryCompatibilityKey,itineraryIdentity,projectItineraryJourney} from './itinerary-comparison-ui.mjs';
 import {journeyRequestFromDraft} from './energy-plan-ui.mjs';
-import {fuelEnergySourceExpiry,fuelEnergyDraftExpiry,selectFuelEnergySource} from './fuel-energy.mjs';
+import {fuelEnergySourceExpiry,fuelEnergyDraftExpiry,selectFuelEnergySource,FUEL_ENERGY_SOURCE} from './fuel-energy.mjs';
+import {optimizeTwoFuelPurchases} from './fuel-split.mjs';
 import {liveHotelRoadContext} from './live-planner.mjs';
 import {validRoadSnapshot} from './route-drafts.mjs';
 import {normalizeTripStops,tripWaypointPoints} from './trip-stops.mjs';
@@ -41,33 +42,56 @@ export function minimumFuelPurchase({vehicle,terminal,legs,stationStopIndex}){
  if(inventory!==target)fail('invalid');return quantity;
 }
 
+/** Validate the complete server assessment against the captured road/profile and
+ * selectors. The shared integer solver independently checks its scoped optimum;
+ * public card prices never become purchase authority.
+ */
+function validatedFuelSplit(result,request,legs,indices,sources,deadline,now){
+ const fields=['status','pricingScope','quoteToken','routeId','vehicle','terminal','quoteExpiresAt','assessedAt','purchases','fuelPrices','totalPumpCostCents','terminalMilliUnits','search','payableQuote','fullProductReady'];
+ const priceFields=['stopId','offerId','stationId','fuel','status','priceMilliEurosPerLitre','purchaseMilliUnits','pumpCostCents','extraCostCents','costCents','unknownComponents','reason','observedAt','fetchedAt','quoteExpiresAt','source','compatibility','pricing','payableQuote'];
+ if(!exact(result,fields)||result.status!=='ready'||result.pricingScope!=='selected-two-stop-reported-pump-estimate'||result.quoteToken!==request.quoteToken||result.routeId!==request.routeIds[0]||key(result.vehicle)!==key(request.vehicle)||key(result.terminal)!==key(request.terminal)||result.payableQuote!==false||result.fullProductReady!==false||!dense(result.purchases,2,2)||!dense(result.fuelPrices,2,2)||!Number.isFinite(instant(result.assessedAt))||instant(result.assessedAt)>now||instant(result.assessedAt)<Math.max(...sources.map(source=>instant(source.fetchedAt))))fail('unavailable');
+ const expiry=instant(result.quoteExpiresAt);
+ if(!Number.isFinite(expiry)||expiry<=now||expiry>deadline)fail('expired');
+ const prices=result.fuelPrices.map((row,index)=>{
+  const selector=request.fuelPrices[index],purchase=result.purchases[index],source=sources[index],stop=request.stops[indices[index]];
+  if(!exact(row,priceFields)||!exact(purchase,['stopId','offerId','stationId','fuel','purchaseMilliUnits','pumpCostCents'])||['stopId','offerId','stationId','fuel'].some(field=>row[field]!==selector[field]||purchase[field]!==selector[field])||row.stopId!==stop.id||row.status!=='estimated'||!integer(row.priceMilliEurosPerLitre,1,9999)||!integer(row.purchaseMilliUnits,1,request.vehicle.capacityMilliUnits)||row.purchaseMilliUnits!==purchase.purchaseMilliUnits||row.pumpCostCents!==purchase.pumpCostCents||!integer(row.pumpCostCents,0,1000000000)||row.extraCostCents!==selector.extraCostCents||row.costCents!==row.pumpCostCents+(selector.extraCostCents??0)||!integer(row.costCents,0,1000000000)||key(row.unknownComponents)!==key(selector.extraCostCents===null?['extra-cost']:[])||row.reason!==null||row.observedAt!==source.observedAt||row.fetchedAt!==source.fetchedAt||!Number.isFinite(instant(row.quoteExpiresAt))||instant(row.quoteExpiresAt)<=now||instant(row.quoteExpiresAt)>source.expiresAt||expiry>instant(row.quoteExpiresAt)||!exact(row.source,['name','url'])||row.source.name!=='French reported fuel prices'||row.source.url!==FUEL_ENERGY_SOURCE||row.compatibility!=='user-confirmed'||row.pricing!=='reported-pump-estimate'||row.payableQuote!==false)fail('unavailable');
+  const pump=Number((BigInt(row.purchaseMilliUnits)*BigInt(row.priceMilliEurosPerLitre)+5000n)/10000n);if(pump!==row.pumpCostCents)fail('unavailable');return row.priceMilliEurosPerLitre;
+ });
+ let optimum;try{optimum=optimizeTwoFuelPurchases({vehicle:request.vehicle,terminal:request.terminal,legs,stationStopIndices:indices,priceMilliEurosPerLitre:prices});}catch{fail('unavailable');}
+ if(key(optimum.purchaseMilliUnits)!==key(result.purchases.map(row=>row.purchaseMilliUnits))||key(optimum.pumpCostCents)!==key(result.purchases.map(row=>row.pumpCostCents))||optimum.totalPumpCostCents!==result.totalPumpCostCents||optimum.terminalMilliUnits!==result.terminalMilliUnits||key(optimum.search)!==key(result.search))fail('unavailable');
+ return {quantities:optimum.purchaseMilliUnits,expiry};
+}
+
 /** Detached, atomic complete advanced fuel proposals from an already retained
  * source ticket. At most three whole roads are requested, one second apart;
- * no fuel/rate search or base itinerary edit occurs. extraCostCents declares all
+ * no fuel/rate search or base itinerary edit occurs. A selected pair shares one
+ * whole road and a local private-price assessment, retaining one proposal. extraCostCents declares all
  * additional charges at the inserted stop; it is represented once on the offer
  * (null remains unknown), with zero duplicate other-stop charge. All costs remain source
  * selectors or explicit declarations, with unknown additional fees preserved.
  * @param {any} current Capturable advanced joint plan.
  * @param {{fuelRecord:any,stationIds:string[],insertionAfterStop:string|null,serviceMinutes:number,breakMinutes:number,compatible:boolean,extraCostCents:number|null,purchaseMode:string,purchaseMilliUnits:number|null,hotelOptions:any[],existingPlans:any[]}} batch Bounded retained evidence and traveller declarations.
- * @param {{route?:(request:any,options:{signal?:AbortSignal})=>Promise<any>,signal?:AbortSignal,now?:(()=>number)|number,wait?:(ms:number,signal?:AbortSignal)=>Promise<any>,isCurrent?:()=>boolean}} dependencies
+ * @param {{route?:(request:any,options:{signal?:AbortSignal})=>Promise<any>,planFuelPurchases?:(request:any,options:{signal?:AbortSignal})=>Promise<any>,signal?:AbortSignal,now?:(()=>number)|number,wait?:(ms:number,signal?:AbortSignal)=>Promise<any>,isCurrent?:()=>boolean}} dependencies
  */
-export async function prepareFuelJourneys(current,batch,{route,signal,now=()=>Date.now(),wait=sleep,isCurrent=()=>true}={}){
+export async function prepareFuelJourneys(current,batch,{route,planFuelPurchases,signal,now=()=>Date.now(),wait=sleep,isCurrent=()=>true}={}){
  const clock=typeof now==='function'?now:()=>now,initial=clock();
  if(signal?.aborted)fail('cancelled');if(!isCurrent())fail('changed');
  if(typeof route!=='function'||!Number.isFinite(initial)||!current||current.mode!==undefined||current.energyDraft?.joint!==true||!validRoadSnapshot(current.snapshot)||!liveHotelRoadContext(current.snapshot,{now:initial}))fail('need');
  if(!exact(batch,['fuelRecord','stationIds','insertionAfterStop','serviceMinutes','breakMinutes','compatible','extraCostCents','purchaseMode','purchaseMilliUnits','hotelOptions','existingPlans'])||!dense(batch.stationIds,1,3)||!dense(batch.hotelOptions,0,864)||!dense(batch.existingPlans,0,3)||!exact(batch.fuelRecord,['fuelToken','expiry','sources'])||!dense(batch.fuelRecord.sources,1,20))fail('invalid');
- if(batch.stationIds.length+batch.existingPlans.length>3)fail('limit');
+ const paired=batch.purchaseMode==='two-stop-split';
+ if((paired?1:batch.stationIds.length)+batch.existingPlans.length>3)fail('limit');
+ if(paired&&(batch.stationIds.length!==2||typeof planFuelPurchases!=='function'))fail('invalid');
  if(new Set(batch.stationIds).size!==batch.stationIds.length)fail('duplicate');
- if(!integer(batch.serviceMinutes,0,60)||!integer(batch.breakMinutes,0,1440)||batch.compatible!==true||batch.extraCostCents!==null&&!integer(batch.extraCostCents,0,1000000000)||!['minimum-terminal','finite-declared'].includes(batch.purchaseMode)||batch.purchaseMode==='minimum-terminal'&&batch.purchaseMilliUnits!==null)fail('invalid');
+ if(!integer(batch.serviceMinutes,0,60)||!integer(batch.breakMinutes,0,1440)||batch.compatible!==true||batch.extraCostCents!==null&&!integer(batch.extraCostCents,0,1000000000)||!['minimum-terminal','finite-declared','two-stop-split'].includes(batch.purchaseMode)||batch.purchaseMode!=='finite-declared'&&batch.purchaseMilliUnits!==null)fail('invalid');
  const captured=clone(current),input=clone(batch),identity=key(current),inputIdentity=key(batch),selections={...(captured.staySelections??{})};
  for(const stay of captured.stays??[]){if(!stay.quote||selections[stay.stopId])continue;const matches=input.hotelOptions.filter(option=>option.stopId===stay.stopId&&key(option.quote)===key(stay.quote));if(matches.length!==1)fail('expired');selections[stay.stopId]=matches[0].key;}
  for(const [stopId,selection] of Object.entries(selections)){const matches=input.hotelOptions.filter(option=>option?.stopId===stopId&&option.key===selection);if(matches.length!==1||!Number.isFinite(matches[0].expiry)||matches[0].expiry<=initial)fail('expired');}
  const base=captureItineraryPlan(captured,selections,input.hotelOptions,{id:'fuel-journeys-base',now:initial}),kind=base.journey.energy.vehicle.kind,stops=base.snapshot.stops;
- if(!['petrol','diesel'].includes(kind)||stops.length>=8||input.insertionAfterStop!==null&&!stops.some(stop=>stop.id===input.insertionAfterStop))fail('invalid');
+ if(!['petrol','diesel'].includes(kind)||stops.length>(paired?6:7)||input.insertionAfterStop!==null&&!stops.some(stop=>stop.id===input.insertionAfterStop))fail('invalid');
  if(!dense(base.energyDraft.stops,stops.length,stops.length)||base.energyDraft.stops.some((row,index)=>row.id!==stops[index].id||row.pointIdentity!==key(stops[index].point)||row.stopKind!==stops[index].kind||!integer(row.pointVersion,0,Number.MAX_SAFE_INTEGER-1)))fail('invalid');
  const projected=journeyRequestFromDraft(base.snapshot,kind,stops,base.energyDraft,{...base.settings,schedule:base.schedule,stops});projected.energy.routeIds=[base.snapshot.selectedRouteId];
  if(key(projectItineraryJourney(projected))!==key(base.journey))fail('changed');
- if(input.purchaseMode==='minimum-terminal'&&(base.journey.energy.terminal.comparisonMode!=='equal-inventory'||base.energyDraft.stops.some(row=>row.offers.length)))fail('invalid');
+ if(input.purchaseMode!=='finite-declared'&&(base.journey.energy.terminal.comparisonMode!=='equal-inventory'||base.energyDraft.stops.some(row=>row.offers.length)))fail('invalid');
  if(input.purchaseMode==='finite-declared'&&!integer(input.purchaseMilliUnits,1,base.journey.energy.vehicle.capacityMilliUnits))fail('invalid');
  if(input.existingPlans.some(plan=>!Number.isFinite(plan?.expiry)||plan.expiry<=initial))fail('expired');
  if(input.existingPlans.some(plan=>itineraryCompatibilityKey(plan)!==itineraryCompatibilityKey(base)))fail('invalid');
@@ -82,19 +106,26 @@ export async function prepareFuelJourneys(current,batch,{route,signal,now=()=>Da
  const stopId=`fuel-journey-${globalThis.crypto.randomUUID()}`,offerId='reported-fill',version=Math.max(0,...base.energyDraft.stops.map(row=>row.pointVersion))+1;
  function guard(){if(signal?.aborted)fail('cancelled');if(!isCurrent()||key(current)!==identity||key(batch)!==inputIdentity)fail('changed');if(!Number.isFinite(earliest)||!Number.isFinite(clock())||clock()>=earliest)fail('expired');}
  guard();const plans=[];let lastStart=-Infinity;
- for(const selection of selected){
+ for(const group of paired?[selected]:selected.map(selection=>[selection])){
   if(lastStart!==-Infinity){guard();await wait(Math.max(0,1000-(clock()-lastStart)),signal);guard();}
-  const stop={id:stopId,point:clone(selection.source.point),kind:'break',reservation:'planned',checkin:null,checkout:null,party:null,phone:null,sourceUrl:selection.source.sourceUrl},index=input.insertionAfterStop===null?0:stops.findIndex(row=>row.id===input.insertionAfterStop)+1;
-  const ordered=clone(stops);ordered.splice(index,0,stop);const nextStops=normalizeTripStops(ordered),schedule=scheduleForStops(base.schedule,nextStops);schedule.stops[index].breakMinutes=input.breakMinutes;schedule.stops[index].activitySeconds=input.serviceMinutes*60;
+  const index=input.insertionAfterStop===null?0:stops.findIndex(row=>row.id===input.insertionAfterStop)+1;
+  const inserted=group.map((selection,ordinal)=>({id:ordinal===0?stopId:`fuel-journey-${globalThis.crypto.randomUUID()}`,point:clone(selection.source.point),kind:'break',reservation:'planned',checkin:null,checkout:null,party:null,phone:null,sourceUrl:selection.source.sourceUrl}));
+  const ordered=clone(stops);ordered.splice(index,0,...inserted);const nextStops=normalizeTripStops(ordered),schedule=scheduleForStops(base.schedule,nextStops);
+  for(let ordinal=0;ordinal<group.length;ordinal++){schedule.stops[index+ordinal].breakMinutes=input.breakMinutes;schedule.stops[index+ordinal].activitySeconds=input.serviceMinutes*60;}
   const request={origin:routePoint(base.snapshot.origin),destination:routePoint(base.snapshot.destination),waypoints:tripWaypointPoints(nextStops)};
   guard();lastStart=clock();let result;try{result=await route(clone(request),{signal});}catch(error){guard();throw error;}guard();
   const fresh=validateOvernightRoad(result,request,base.snapshot.result,nextStops,clock());if(!fresh)fail('unavailable');
   const snapshot={...clone(base.snapshot),...fresh,origin:clone(base.snapshot.origin),destination:clone(base.snapshot.destination)},road=snapshot.result.routes.find(row=>row.id===snapshot.selectedRouteId);
-  const quantity=input.purchaseMode==='minimum-terminal'?minimumFuelPurchase({vehicle:base.journey.energy.vehicle,terminal:base.journey.energy.terminal,legs:road.legs,stationStopIndex:index}):input.purchaseMilliUnits;
-  const energyDraft=clone(base.energyDraft),row={id:stopId,pause:'0',rest:'',cost:'0',required:true,offers:[{id:offerId,quantity:decimal(quantity,3),from:'',duration:String(input.serviceMinutes),price:'',sourceMode:'reported',compatible:true,extraCost:input.extraCostCents===null?'':decimal(input.extraCostCents,2),fuelSource:selectFuelEnergySource(selection.source,stop,kind,{now:clock()})}],window:{required:false,earliest:'',latest:'',allowWait:false,open:false},pointIdentity:key(stop.point),pointVersion:version,stopKind:'break'};
-  energyDraft.stops.splice(index,0,row);
-  const journey=journeyRequestFromDraft(snapshot,kind,nextStops,energyDraft,{...base.settings,schedule,stops:nextStops});journey.energy.routeIds=[snapshot.selectedRouteId];
-  const next={...captured,journey,snapshot,schedule,energyDraft,sourceExpiry:Math.min(earliest,instant(snapshot.result.quoteExpiresAt)),fuelExpiry:Math.min(earliest,fuelEnergyDraftExpiry(energyDraft,{now:clock()}))};
+  const energyDraft=clone(base.energyDraft),rows=inserted.map((stop,ordinal)=>({id:stop.id,pause:'0',rest:'',cost:'0',required:true,offers:[{id:offerId,quantity:decimal(paired?1:input.purchaseMode==='minimum-terminal'?minimumFuelPurchase({vehicle:base.journey.energy.vehicle,terminal:base.journey.energy.terminal,legs:road.legs,stationStopIndex:index}):input.purchaseMilliUnits,3),from:'',duration:String(input.serviceMinutes),price:'',sourceMode:'reported',compatible:true,extraCost:input.extraCostCents===null?'':decimal(input.extraCostCents,2),fuelSource:selectFuelEnergySource(group[ordinal].source,stop,kind,{now:clock()})}],window:{required:false,earliest:'',latest:'',allowWait:false,open:false},pointIdentity:key(stop.point),pointVersion:version,stopKind:'break'}));
+  energyDraft.stops.splice(index,0,...rows);
+  const project=()=>{const journey=journeyRequestFromDraft(snapshot,kind,nextStops,energyDraft,{...base.settings,schedule,stops:nextStops});journey.energy.routeIds=[snapshot.selectedRouteId];return journey;};
+  let journey=project(),splitExpiry=earliest;
+  if(paired){
+   const seed=clone(journey.energy);let response;guard();try{response=await planFuelPurchases(clone(seed),{signal});}catch(error){guard();throw error;}guard();
+   const split=validatedFuelSplit(response,seed,road.legs,[index,index+1],group.map(selection=>selection.source),Math.min(instant(snapshot.result.quoteExpiresAt),...group.map(selection=>selection.expiry)),clock());splitExpiry=split.expiry;
+   rows.forEach((row,ordinal)=>{row.offers[0].quantity=decimal(split.quantities[ordinal],3);});journey=project();
+  }
+  const next={...captured,journey,snapshot,schedule,energyDraft,sourceExpiry:Math.min(earliest,splitExpiry,instant(snapshot.result.quoteExpiresAt)),fuelExpiry:Math.min(earliest,fuelEnergyDraftExpiry(energyDraft,{now:clock()}))};
   const plan=captureItineraryPlan(next,selections,input.hotelOptions,{id:`fuel-${globalThis.crypto.randomUUID()}`,now:clock()});
   if(itineraryCompatibilityKey(plan)!==itineraryCompatibilityKey(base)||input.existingPlans.some(existing=>itineraryCompatibilityKey(existing)!==itineraryCompatibilityKey(plan)))fail('invalid');
   if([...input.existingPlans,...plans].some(existing=>itineraryIdentity(existing)===itineraryIdentity(plan)))fail('duplicate');

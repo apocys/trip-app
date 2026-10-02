@@ -159,13 +159,13 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
         try{const result=await liveServices.itineraryComparison(input,{signal:controller.signal});if(!controller.signal.aborted)return json(res,200,result);return;}
         finally{res.removeListener('close',cancelled);}
       }
-      if (['/api/hotels/search','/api/hotels/detail','/api/trip-estimates','/api/trip-stops','/api/ev/session-estimates','/api/energy-trip','/api/journey-trip'].includes(url.pathname)) {
+      if (['/api/hotels/search','/api/hotels/detail','/api/trip-estimates','/api/trip-stops','/api/ev/session-estimates','/api/energy-trip','/api/journey-trip','/api/fuel-purchase-plan'].includes(url.pathname)) {
         if(req.method!=='POST')return fail(res,405,'METHOD_NOT_ALLOWED','Use POST for this provider request.');
         if(url.search)return fail(res,400,'INVALID_PROVIDER_REQUEST','Provider requests do not accept URL parameters.');
         if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']??''))return fail(res,415,'JSON_REQUIRED','Send this request as application/json.');
         const input=await body(req);
         try {
-          const result=url.pathname==='/api/journey-trip'?liveServices.journeyTrip(input):url.pathname==='/api/energy-trip'?liveServices.energyTrip(input):url.pathname==='/api/trip-estimates'?await liveServices.estimate(input):url.pathname==='/api/trip-stops'?liveServices.stops(input):url.pathname==='/api/ev/session-estimates'?await liveServices.evEstimate(input):url.pathname==='/api/hotels/detail'?await liveServices.hotelDetail(input):await liveServices.hotelSearch(input);
+          const result=url.pathname==='/api/fuel-purchase-plan'?liveServices.fuelPurchasePlan(input):url.pathname==='/api/journey-trip'?liveServices.journeyTrip(input):url.pathname==='/api/energy-trip'?liveServices.energyTrip(input):url.pathname==='/api/trip-estimates'?await liveServices.estimate(input):url.pathname==='/api/trip-stops'?liveServices.stops(input):url.pathname==='/api/ev/session-estimates'?await liveServices.evEstimate(input):url.pathname==='/api/hotels/detail'?await liveServices.hotelDetail(input):await liveServices.hotelSearch(input);
           return json(res,200,result);
         } catch(error) {
           if(error instanceof RequestError)throw error;
@@ -236,8 +236,9 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
       }
       if (url.pathname.startsWith('/api/')) return fail(res, 404, 'NOT_FOUND', 'This endpoint is not available.');
       if (!['GET', 'HEAD'].includes(req.method)) return fail(res, 405, 'METHOD_NOT_ALLOWED', 'Use GET for this page.');
-      const root = await realpath(publicDir);
-      const filename = url.pathname === '/' ? 'index.html' : rawPath.slice(1);
+      const fuelMath=url.pathname==='/shared/fuel-split.mjs';
+      const root = await realpath(fuelMath?path.resolve(publicDir,'../shared'):publicDir);
+      const filename = fuelMath?'fuel-split.mjs':url.pathname === '/' ? 'index.html' : rawPath.slice(1);
       const candidate = path.resolve(root, filename);
       if (candidate !== root && !candidate.startsWith(`${root}${path.sep}`)) return fail(res, 403, 'PATH_NOT_ALLOWED', 'This path is not available.');
       let resolved;

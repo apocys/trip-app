@@ -1,0 +1,18 @@
+{
+  "score": 94,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "The chooser adds numbered station badges and a compact two-stop mode.",
+    "The French selector now fits the 320px screen; single-plan assessment is available."
+  ],
+  "suggestions": [],
+  "reasoning": "The restrained map-led layout matches the established fuel chooser. Measured controls meet 44px, and bilingual narrow layouts expose selection, order and explicit preparation without horizontal overflow.",
+  "threshold": 90,
+  "threshold_pass": true,
+  "next_actions": [],
+  "reference_images": [
+    "work/fuel-journeys-trip-e2e/fuel-journeys-choices-en-390.png"
+  ],
+  "generated_screenshot": "work/fuel-split-trip-e2e/fuel-split-choices-fr-320.png"
+}

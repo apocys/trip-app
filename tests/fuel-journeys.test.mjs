@@ -75,3 +75,59 @@ test('optional source fees keep cent precision, including declared zero, without
   assert.equal(plan.journey.energy.fuelPrices[0].extraCostCents,extraCostCents);assert.equal(plan.journey.energy.stops[0].energyOffers[0].durationSeconds,3600);assert.equal(plan.journey.context.restSeconds[0].seconds,0);assert.deepEqual(plan.journey.energy.stops[0].costs,[{id:'other-stop',cents:0}]);
  }
 });
+
+
+async function pairedAssessment(request,snapshot,{prices=[1999,1999],expiry=time+600000}={}){
+ const {createEnergyTripService}=await import('../server/energy-trip.mjs');
+ const service=createEnergyTripService({now:()=>time,getRouteEntry:()=>({request:{origin:snapshot.origin,destination:snapshot.destination,waypoints:snapshot.result.waypoints},routes:snapshot.result.routes,result:snapshot.result,expiresAt:time+900000}),resolveFuelPrice:selection=>({status:'ready',stationId:selection.stationId,fuel:selection.fuel,priceMilliEurosPerLitre:prices[request.fuelPrices.findIndex(row=>row.stationId===selection.stationId)],observedAt:iso(-10000),fetchedAt:iso(0),quoteExpiresAt:new Date(expiry).toISOString(),source:{url:FUEL_ENERGY_SOURCE}})});
+ return service.fuelPurchasePlan(request);
+}
+
+test('paired source stops prepare one exact split in click order and preserve two retained plans',async()=>{
+ const value=setup(),before=structuredClone(value);value.batch.purchaseMode='two-stop-split';value.batch.stationIds.reverse();
+ const base=captureItineraryPlan(value.current,{},[],{now:time});value.batch.existingPlans=[{...base,id:'existing-a'},{...base,id:'existing-b'}];
+ let roads=0,assessments=0,snapshot;
+ const plans=await prepareFuelJourneys(value.current,value.batch,{...deps(async request=>{roads++;snapshot={origin:request.origin,destination:request.destination,result:road(request,1,[50000,100000,150000])};return snapshot.result;}),planFuelPurchases:async(request,{signal})=>{assert.equal(signal,undefined);assessments++;assert.equal(request.fuelPrices.length,2);assert.ok(request.stops.every(stop=>stop.energyRequired&&stop.energyOffers[0].purchaseMilliUnits===1));return pairedAssessment(request,snapshot);}});
+ assert.equal(roads,1);assert.equal(assessments,1);assert.equal(plans.length,1);
+ const plan=plans[0];assert.deepEqual(plan.journey.energy.fuelPrices.map(row=>row.stationId),['station-2','station-1']);
+ assert.deepEqual(plan.journey.energy.stops.map(row=>row.energyOffers[0].purchaseMilliUnits),[5002,11998]);
+ assert.ok(plan.journey.energy.stops.every(row=>row.energyOffers[0].costCents===null));assert.equal(plan.expiry,time+600000);
+ assert.deepEqual(value.current,before.current);assert.equal(value.batch.stationIds[0],'station-2');assert.equal(itineraryComparisonRequest([...value.batch.existingPlans,plan],{now:time}).candidates.length,3);
+});
+
+test('paired pricing uses private prices and clamps assessment deadline before final capture',async()=>{
+ const value=setup({stops:[pause('locked',2.5)]});value.batch.purchaseMode='two-stop-split';value.batch.extraCostCents=123;let snapshot;
+ const [plan]=await prepareFuelJourneys(value.current,value.batch,{...deps(async request=>{snapshot={origin:request.origin,destination:request.destination,result:road(request,1,[50000,100000,50000,100000])};return snapshot.result;}),planFuelPurchases:async request=>pairedAssessment(request,snapshot,{prices:[1800,2100],expiry:time+30000})});
+ assert.equal(plan.expiry,time+30000);assert.deepEqual(plan.snapshot.stops[2],value.current.snapshot.stops[0]);assert.deepEqual(plan.energyDraft.stops[2],value.current.energyDraft.stops[0]);
+ assert.ok(plan.journey.energy.stops.slice(0,2).every(stop=>stop.energyOffers[0].durationSeconds===300));assert.deepEqual(plan.journey.context.restSeconds.slice(0,2).map(row=>row.seconds),[900,900]);
+ assert.deepEqual(plan.journey.energy.fuelPrices.map(row=>row.extraCostCents),[123,123]);assert.notEqual(plan.journey.energy.stops[0].energyOffers[0].purchaseMilliUnits,5002);
+});
+
+test('paired eligibility refuses wrong count, explicit quantity, extra offers or insufficient stop slots before work',async()=>{
+ for(const mutate of [v=>v.batch.stationIds.pop(),v=>v.batch.stationIds.push('station-3'),v=>v.batch.purchaseMilliUnits=1000,v=>v.current.energyDraft.mode='explicit-inventory-value',v=>v.current.energyDraft.stops[0].offers=[{id:'old'}]]){
+  const value=setup({stops:[pause('locked',2.5)]});value.batch.purchaseMode='two-stop-split';mutate(value);let work=0;
+  await assert.rejects(prepareFuelJourneys(value.current,value.batch,{...deps(async()=>{work++;}),planFuelPurchases:async()=>{work++;}}));assert.equal(work,0);
+ }
+ const value=setup({stops:Array.from({length:7},(_,i)=>pause('old-'+i,2.6+i*.01))});value.batch.purchaseMode='two-stop-split';let work=0;
+ await assert.rejects(prepareFuelJourneys(value.current,value.batch,{...deps(async()=>{work++;}),planFuelPurchases:async()=>{work++;}}));assert.equal(work,0);
+});
+
+test('paired response binding rejects unavailable, wrong profile, source order, costs, quantities and expiry',async()=>{
+ const mutations=[r=>r.status='unavailable',r=>r.quoteToken='x'.repeat(32),r=>r.routeId='wrong',r=>r.vehicle.initialMilliUnits++,r=>r.terminal.minimumMilliUnits++,r=>r.purchases.reverse(),r=>r.purchases[0].purchaseMilliUnits++,r=>r.fuelPrices[0].stationId='wrong',r=>r.fuelPrices[0].pumpCostCents++,r=>r.totalPumpCostCents++,r=>r.terminalMilliUnits++,r=>r.search.complete=false,r=>r.quoteExpiresAt=iso(600001),r=>r.assessedAt=iso(1),r=>r.fuelPrices[0].quoteExpiresAt=iso(900000),r=>r.fuelPrices[0].observedAt=iso(-9999),r=>r.purchases.pop(),r=>r.payableQuote=true];
+ for(const mutate of mutations){const value=setup();value.batch.purchaseMode='two-stop-split';let snapshot;
+ await assert.rejects(prepareFuelJourneys(value.current,value.batch,{...deps(async request=>{snapshot={origin:request.origin,destination:request.destination,result:road(request,1,[50000,100000,150000])};return snapshot.result;}),planFuelPurchases:async request=>{const result=await pairedAssessment(request,snapshot);mutate(result);return result;}}),undefined,mutate.toString());
+ }
+});
+
+test('both async paired stages reject cancellation, edits and expired sources without partial publication',async()=>{
+ for(const stage of ['road','assessment'])for(const reason of ['abort','input','context','expiry']){const value=setup(),controller=new AbortController();value.batch.purchaseMode='two-stop-split';let clock=time,snapshot,assessments=0;const change=()=>{if(reason==='abort')controller.abort();if(reason==='input')value.batch.stationIds.reverse();if(reason==='context')value.current.settings.preferences.totalBudgetCents++;if(reason==='expiry')clock=time+600000;};
+ await assert.rejects(prepareFuelJourneys(value.current,value.batch,{route:async request=>{snapshot={origin:request.origin,destination:request.destination,result:road(request,1,[50000,100000,150000])};if(stage==='road')change();return snapshot.result;},planFuelPurchases:async request=>{assessments++;const response=await pairedAssessment(request,snapshot);change();return response;},now:()=>clock,wait:async()=>{},signal:controller.signal}));assert.equal(assessments,stage==='road'?0:1);
+ }
+});
+
+
+test('paired source planning cannot extend a shorter original trip deadline',async()=>{
+ const value=setup();value.batch.purchaseMode='two-stop-split';value.current.sourceExpiry=iso(15000);let snapshot;
+ const [plan]=await prepareFuelJourneys(value.current,value.batch,{...deps(async request=>{snapshot={origin:request.origin,destination:request.destination,result:road(request,1,[50000,100000,150000])};return snapshot.result;}),planFuelPurchases:request=>pairedAssessment(request,snapshot)});
+ assert.equal(plan.expiry,time+15000);
+});

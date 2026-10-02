@@ -257,3 +257,54 @@ test('kept cards show their own expense declarations before comparison and after
   language='fr';ui.render();assert.match(container.innerHTML,/Repas <b>10,00/);assert.match(container.innerHTML,/Stationnement <b>2,34/);assert.match(container.innerHTML,/Autres <b>Non confirmé/);
  }finally{ui?.destroy();Date.now=oldNow;for(const key of names){if(saved[key].exists)globalThis[key]=saved[key].value;else delete globalThis[key];}}
 });
+
+async function withSinglePlanAssessment(run){
+ const names=['HTMLElement','Element','HTMLButtonElement','HTMLSelectElement','HTMLInputElement','HTMLDetailsElement','document','fetch','navigator'],saved=Object.fromEntries(names.map(key=>[key,Object.getOwnPropertyDescriptor(globalThis,key)])),oldNow=Date.now;
+ class Node{};class Button extends Node{constructor(attrs){super();this.attrs=attrs;this.dataset={itineraryApply:attrs.apply};this.disabled=false;}closest(){return this;}hasAttribute(name){return Object.hasOwn(this.attrs,name);}}
+ const listeners=new Map(),container={hidden:false,innerHTML:'',classList:{add(){}},dataset:{},contains:()=>false,querySelector:()=>null,querySelectorAll:()=>[],addEventListener:(name,handler)=>listeners.set(name,handler),removeEventListener:name=>listeners.delete(name),replaceChildren(){this.innerHTML='';}};
+ const state={value:current(),language:'en',at:now,online:true,calls:[],applied:null,respond:null};let ui;
+ try{
+  Date.now=()=>state.at;
+  Object.assign(globalThis,{HTMLElement:Node,Element:Node,HTMLButtonElement:Button,HTMLSelectElement:class extends Node{},HTMLInputElement:class extends Node{},HTMLDetailsElement:class extends Node{},document:{activeElement:null},fetch:async(url,options)=>{state.calls.push({url,options,body:JSON.parse(options.body)});return state.respond?state.respond():{ok:true,json:async()=>response(ui.getPlans())};}});
+  Object.defineProperty(globalThis,'navigator',{configurable:true,value:{get onLine(){return state.online;}}});
+  ui=createItineraryComparison({container,getLanguage:()=>state.language,getCurrentPlan:()=>state.value,onApplyPlan:plan=>{state.applied=plan;}});
+  const click=attrs=>listeners.get('click')({target:new Button(attrs)}),button=()=>container.innerHTML.match(/<button[^>]*data-itinerary-compare[^>]*>[\s\S]*?<\/button>/)?.[0];
+  await run({state,ui,container,click,button,settle:()=>new Promise(resolve=>setImmediate(resolve))});
+ }finally{ui?.destroy();Date.now=oldNow;for(const key of names){if(saved[key])Object.defineProperty(globalThis,key,saved[key]);else delete globalThis[key];}}
+}
+test('one retained plan offers explicit bilingual assessment and sends one captured candidate to the comparison endpoint',async()=>{
+ await withSinglePlanAssessment(async({state,ui,container,click,button,settle})=>{
+  assert.match(button(),/disabled/);assert.equal(ui.retainPreparedPlans([capture()]),true);
+  assert.doesNotMatch(button(),/disabled/);assert.match(button(),/Assess plan/);assert.equal(state.calls.length,0);
+  state.language='fr';ui.render();assert.match(button(),/Évaluer le trajet/);assert.equal(state.calls.length,0);
+  state.language='en';ui.render();click({'data-itinerary-compare':true});await settle();
+  assert.equal(state.calls.length,1);assert.equal(state.calls[0].url,'/api/itinerary-comparison');assert.equal(state.calls[0].options.method,'POST');
+  assert.equal(state.calls[0].body.candidates.length,1);assert.deepEqual(state.calls[0].body,itineraryComparisonRequest(ui.getPlans(),{now}));
+  assert.match(container.innerHTML,/data-itinerary-toll-status/);assert.match(container.innerHTML,/Compared cash estimate/);
+  click({apply:ui.getPlans()[0].id});assert.equal(state.applied.id,'plan-one');assert.equal(state.calls.length,1);
+  const next=current();next.snapshot.selectedRouteId='road-two';next.snapshot.result.routes[0].id='road-two';next.journey.energy.routeIds=['road-two'];
+  assert.equal(ui.retainPreparedPlans([capture(next,'second')]),true);assert.match(button(),/Compare selected plans/);assert.doesNotMatch(button(),/disabled/);
+ });
+});
+test('one-plan assessment preserves unavailable and source-expiry guards without automatic requests',async()=>{
+ for(const reason of ['unavailable','expired','offline'])await withSinglePlanAssessment(async({state,ui,container,click,button,settle})=>{
+  assert.equal(ui.retainPreparedPlans([capture()]),true);
+  if(reason==='unavailable'){
+   state.respond=()=>({ok:false,status:503,json:async()=>response(ui.getPlans())});click({'data-itinerary-compare':true});await settle();
+   assert.equal(state.calls.length,1);assert.match(container.innerHTML,/Comparison unavailable/);assert.doesNotMatch(container.innerHTML,/data-itinerary-toll-status/);
+  }else{
+   if(reason==='expired')state.at=now+900000;else state.online=false;
+   ui.sync();assert.match(button(),/disabled/);click({'data-itinerary-compare':true});await settle();assert.equal(state.calls.length,0);assert.doesNotMatch(container.innerHTML,/data-itinerary-toll-status/);
+  }
+ });
+});
+test('a held one-plan assessment aborts after profile edits or expiry and ignores late results',async()=>{
+ for(const reason of ['profile','expired'])await withSinglePlanAssessment(async({state,ui,container,click,settle})=>{
+  assert.equal(ui.retainPreparedPlans([capture()]),true);const captured=ui.getPlans();let release;
+  state.respond=()=>new Promise(resolve=>{release=resolve;});click({'data-itinerary-compare':true});await settle();assert.equal(state.calls.length,1);
+  if(reason==='profile')state.value.energyDraft.capacity='55';else state.at=now+900000;
+  ui.sync();assert.equal(state.calls[0].options.signal.aborted,true);
+  release({ok:true,json:async()=>response(captured)});await settle();
+  assert.doesNotMatch(container.innerHTML,/data-itinerary-toll-status/);assert.doesNotMatch(container.innerHTML,/Compared cash estimate/);assert.deepEqual(ui.getPlans(),captured);assert.equal(state.calls.length,1);
+ });
+});

@@ -1,6 +1,6 @@
 {
   "status": "pass",
-  "verifiedAt": "2026-10-02T15:47:25.633Z",
+  "verifiedAt": "2026-10-02T16:32:26.696544+00:00",
   "unitTests": 1025,
   "focusedUnitTests": 36,
   "browserSuites": {
@@ -141,7 +141,8 @@
     "noActiveLocationRegistrationsAfterDisabled": true,
     "realPositionFixVerified": false,
     "coordinatesInjected": false,
-    "systemSettingsChanged": false
+    "systemSettingsChanged": false,
+    "scope": "Historical initial Location-off debug check; positive enabled-device retest is recorded separately below."
   },
   "physicalReminder": {
     "apkSha256": "712cfebaed6ef4eac333f2fcf01b8ea64fed7841aef74d18742ba65053bdf4ac",
@@ -157,11 +158,11 @@
   },
   "productionDeployed": false,
   "productionSigned": false,
-  "realGPSFixVerified": false,
+  "realGPSFixVerified": true,
   "limits": [
-    "Android Location remains off; enabled-device acquisition and accuracy not verified",
-    "New positive native instrumentation assertions compiled but not device-executed",
-    "No background GPS, production host, booking, navigation handoff or signed-release acceptance"
+    "Physical debug foreground fixes verified; measured accuracy, approximate-only and outdoor GNSS acceptance remain open",
+    "Positive instrumentation scenario compiled but not executed on this physical phone; actual app/native taps were used",
+    "No production origin, signed-release or receiving navigation-app acceptance"
   ],
   "cleanup": {
     "temporaryAndroidPackageRemoved": true,
@@ -169,5 +170,41 @@
     "adbReverseRemoved": true,
     "fixtureServerStopped": true,
     "unrelatedAppsOrSettingsChanged": false
-  }
+  },
+  "physicalAndroidRetest": {
+    "verifiedAt": "2026-10-02T16:32:26.696544+00:00",
+    "scope": "Physical Android API36; local debug APK, actual Miloroute UI/native bridge and isolated fixture TLS; reverse lookup deliberately unavailable.",
+    "apkSha256": "d238dd4f86e3d56cdd7459a07456279c4eac29f5660515dd2537cec1326ec360",
+    "systemLocationEnabledObserved": true,
+    "foregroundPermissionGranted": true,
+    "startingPointFixVerified": true,
+    "mapCenterFixVerified": true,
+    "realPositionFixVerified": true,
+    "realProviderDeliveryObserved": true,
+    "registeredProviderEntries": 6,
+    "removedProviderEntries": 6,
+    "buttonsRestored": true,
+    "positionPinDisplayed": true,
+    "visibleLocationLabel": "My location",
+    "startingPointPreservedOnRecenter": true,
+    "coordinatesInjected": false,
+    "coordinatesPublished": false,
+    "phoneIdentifierPublished": false,
+    "systemSettingsChangedByAgent": false,
+    "productionSigned": false,
+    "productionDeployed": false,
+    "limits": [
+      "No measured accuracy, approximate-only or outdoor GNSS acceptance",
+      "No production-origin/release validation or receiving map-app launch"
+    ],
+    "cleanup": {
+      "temporaryAndroidPackageRemoved": true,
+      "adbForwardRemoved": true,
+      "adbReverseRemoved": true,
+      "fixtureServerStopped": true,
+      "privateUIDumpsDeleted": true,
+      "unrelatedAppsOrSettingsChanged": false
+    }
+  },
+  "initialVerificationAt": "2026-10-02T15:47:25.633Z"
 }

@@ -1,3 +1,19 @@
+## Exact quantities for two chosen fuel stops — 2 October 2026
+
+**Two-stop split** prepares one complete proposal from two explicitly chosen reported-price stations, preserving confirmed stays and trip preferences. Numbered badges and a local Swap action show the order; fees, purchase activity and rest are per station. The shared integer-mL solver minimizes separately rounded pump cents over the entire feasible split interval through an exact 10000-residue reduction. Private source prices and road legs remain authoritative; final quantities are repriced privately and original deadlines cannot be renewed. A single proposal now offers **Assess plan** before explicit Apply.
+
+**1,056 Node tests, 81 actual served-app browser groups, typecheck, 244-file source hygiene, build and 11 source/build/served matches pass.** The new eleven browser groups independently exhaust every feasible split for a 350 km fixture requiring both refills, apply five ordered map pins and a confirmed night, inspect ordered Google/Waze/Organic links, reopen real v69 offline history, and reject interrupted quantity requests. Seventy retained groups cover fuel, energy, itinerary comparison and budget. All browser suppliers are TEST ONLY; no receiving map app was launched. Eighty measured controls meet 44 px. The shortened French selector fits 320 px; final visual verdict 94/pass.
+
+Changed files cover the shared arithmetic/public re-export, existing private energy service/HTTP route, fuel preparation/controller/copy/CSS, single-plan assessment, cache, fixtures, regressions and documentation. The service reuses existing source registries and journey comparison; no dependency, provider call, ticket renewal or extra duplicate cost layer is introduced. [Contract and limits](FUEL-SPLIT.md), [sanitized acceptance](assets/fuel-split-verification.json), [narrow French chooser](assets/fuel-split-choices-fr-320.png) and [ordered applied map](assets/fuel-split-applied-map.png).
+
+The exact result is scoped to the chosen pair/road and constant consumption, not a globally cheapest station/night itinerary or future payable bill. Unknown fees stay unknown. More than two automatic refills, verified access/arrival prices, calibrated consumption, complete billing, supplier approval/accounts, signed phone navigation and hosted operations remain open. Built readiness remains 503 with fullProductReady false; no production service was deployed. Real debug-phone GPS evidence follows separately.
+
+## Real foreground phone position — 2 October 2026
+
+After the user enabled Android Location, the local debug APK acquired **two real foreground positions** through actual My location and map-center taps. The app displayed a selectable My location pin, retained the starting point when recentering and restored both controls. OS provider evidence recorded real delivery and all six matching listener removals. No coordinates were injected or published; the optional address endpoint was intentionally unavailable and no remote supplier received the fix. The temporary app, bridge connections and private UI dumps were removed and the local server stopped.
+
+This closes the earlier Location-off collection blocker for the debug phone flow. Measured GNSS accuracy, approximate-only/provider variants, signed production origin and receiving navigation applications remain unverified. [GPS evidence and remaining acceptance](GPS.md), [sanitized physical retest](assets/gps-verification.json). No production deployment.
+
 # Delivery and verification
 
 ## Foreground GPS reliability — 2 October 2026

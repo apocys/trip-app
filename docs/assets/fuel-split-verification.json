@@ -1,0 +1,836 @@
+{
+  "status": "pass",
+  "verifiedAt": "2026-10-02T16:45:30.687Z",
+  "testOnly": true,
+  "scope": "TEST ONLY actual served app; synthetic provider inputs, genuine private ticket registries, joint comparison and navigation URLs. No live prices, GPS, booking or receiving app proof.",
+  "unitTests": 1056,
+  "browserGroups": 81,
+  "browserSuites": {
+    "newTwoStopSplit": 11,
+    "retainedFuelJourneys": 16,
+    "retainedEnergy": 28,
+    "retainedItinerary": 15,
+    "retainedBudget": 11
+  },
+  "typecheck": "pass",
+  "lint": "pass:244 files",
+  "buildSmoke": {
+    "checkedAt": "2026-10-02T16:47:49.702Z",
+    "scope": "Local built production-mode server; no provider calls or deployment",
+    "assetMatches": 11,
+    "hashes": [
+      {
+        "file": "public/index.html",
+        "url": "/",
+        "source": "b42736b2edf532f18063f7b549488a9a2ef0cb46dac07124ff62df492066f106",
+        "build": "b42736b2edf532f18063f7b549488a9a2ef0cb46dac07124ff62df492066f106",
+        "served": "b42736b2edf532f18063f7b549488a9a2ef0cb46dac07124ff62df492066f106"
+      },
+      {
+        "file": "public/mobile.mjs",
+        "url": "/mobile.mjs",
+        "source": "d84556532b7d13357d4fe0f39460d907809df86b422a9a0068d85849a3714f4a",
+        "build": "d84556532b7d13357d4fe0f39460d907809df86b422a9a0068d85849a3714f4a",
+        "served": "d84556532b7d13357d4fe0f39460d907809df86b422a9a0068d85849a3714f4a"
+      },
+      {
+        "file": "public/fuel-split.mjs",
+        "url": "/fuel-split.mjs",
+        "source": "cd0f6d39c0bb0690b74efe132c1359c40e1a35762eec6081e1524fb73790a74e",
+        "build": "cd0f6d39c0bb0690b74efe132c1359c40e1a35762eec6081e1524fb73790a74e",
+        "served": "cd0f6d39c0bb0690b74efe132c1359c40e1a35762eec6081e1524fb73790a74e"
+      },
+      {
+        "file": "shared/fuel-split.mjs",
+        "url": "/shared/fuel-split.mjs",
+        "source": "f015eaa59d69ceaf4d14a168b68614daa60666b843723a257285e117faee2861",
+        "build": "f015eaa59d69ceaf4d14a168b68614daa60666b843723a257285e117faee2861",
+        "served": "f015eaa59d69ceaf4d14a168b68614daa60666b843723a257285e117faee2861"
+      },
+      {
+        "file": "public/fuel-journeys.mjs",
+        "url": "/fuel-journeys.mjs",
+        "source": "cb42f6cd93ece117c30a8c095102ba424bfca988cccf10b6fd280a409fa912a6",
+        "build": "cb42f6cd93ece117c30a8c095102ba424bfca988cccf10b6fd280a409fa912a6",
+        "served": "cb42f6cd93ece117c30a8c095102ba424bfca988cccf10b6fd280a409fa912a6"
+      },
+      {
+        "file": "public/fuel-journeys-ui.mjs",
+        "url": "/fuel-journeys-ui.mjs",
+        "source": "1b72b6dbfb9663e01fd25bb0514e25a7627e7e27765a4af6bf30b00b27155fb4",
+        "build": "1b72b6dbfb9663e01fd25bb0514e25a7627e7e27765a4af6bf30b00b27155fb4",
+        "served": "1b72b6dbfb9663e01fd25bb0514e25a7627e7e27765a4af6bf30b00b27155fb4"
+      },
+      {
+        "file": "public/fuel-journeys-i18n.mjs",
+        "url": "/fuel-journeys-i18n.mjs",
+        "source": "be15c0b9d269bf2bb8563f98068ff9ab4f203fd2a43acb546336fc0966b92174",
+        "build": "be15c0b9d269bf2bb8563f98068ff9ab4f203fd2a43acb546336fc0966b92174",
+        "served": "be15c0b9d269bf2bb8563f98068ff9ab4f203fd2a43acb546336fc0966b92174"
+      },
+      {
+        "file": "public/fuel-journeys.css",
+        "url": "/fuel-journeys.css",
+        "source": "edee1ab09cb8c1fc820c797e0ea38315dbc39b40c773ec1db22d439c93fa7e58",
+        "build": "edee1ab09cb8c1fc820c797e0ea38315dbc39b40c773ec1db22d439c93fa7e58",
+        "served": "edee1ab09cb8c1fc820c797e0ea38315dbc39b40c773ec1db22d439c93fa7e58"
+      },
+      {
+        "file": "public/itinerary-comparison-ui.mjs",
+        "url": "/itinerary-comparison-ui.mjs",
+        "source": "827c3e5aebb00ebd8d1b551054042c6a13c0dc7d91f595d7ff33a0edb6bf3a64",
+        "build": "827c3e5aebb00ebd8d1b551054042c6a13c0dc7d91f595d7ff33a0edb6bf3a64",
+        "served": "827c3e5aebb00ebd8d1b551054042c6a13c0dc7d91f595d7ff33a0edb6bf3a64"
+      },
+      {
+        "file": "public/itinerary-comparison-i18n.mjs",
+        "url": "/itinerary-comparison-i18n.mjs",
+        "source": "698cdbbf289294e073e85c710d872ec651f1da81d8df1c54bf71215b98c975a1",
+        "build": "698cdbbf289294e073e85c710d872ec651f1da81d8df1c54bf71215b98c975a1",
+        "served": "698cdbbf289294e073e85c710d872ec651f1da81d8df1c54bf71215b98c975a1"
+      },
+      {
+        "file": "public/sw.js",
+        "url": "/sw.js",
+        "source": "e47799475741cb3376a82f0594c9d8fe49afd1d810c9a13a755e88f00e6bcd94",
+        "build": "e47799475741cb3376a82f0594c9d8fe49afd1d810c9a13a755e88f00e6bcd94",
+        "served": "e47799475741cb3376a82f0594c9d8fe49afd1d810c9a13a755e88f00e6bcd94"
+      }
+    ],
+    "healthStatus": 200,
+    "readinessStatus": 503,
+    "fullProductReady": false,
+    "privateModulesUnavailable": true,
+    "productionDeployed": false
+  },
+  "checks": [
+    {
+      "name": "Explicit pair mode and visible click order",
+      "result": "pass",
+      "evidence": "Two selected stations carry numbered1/2 pointers; Swap is local, manual quantity is hidden, fees/time/rest are per station, no route or price work occurs during selection."
+    },
+    {
+      "name": "One paired road and private assessment retain one proposal",
+      "result": "pass",
+      "evidence": "Both chosen stations use one real source ticket road and one local quantity assessment, with a genuine Milo loading frame. The confirmed night and current trip remain unchanged before Apply."
+    },
+    {
+      "name": "Long road requires both refills and agrees with independent cent oracle",
+      "result": "pass",
+      "evidence": "For a25L tank,12L start,5L reserve and350km road, neither selected station alone is feasible. Real private-price assessment and joint comparison agree with exhaustive replay of every possible positive mL split; source selectors carry unknown client cost. Whole-trip budget remains unverified."
+    },
+    {
+      "name": "Apply shows both refills and the locked night in map and handoff",
+      "result": "pass",
+      "evidence": "Five ordered road pointers and three precise internal Google waypoints preserve both stations and the original confirmed stay. Four Waze/Organic legs are prepared; no receiving map app is launched."
+    },
+    {
+      "name": "Offline history preserves ordered addresses and drops source authority",
+      "result": "pass",
+      "evidence": "Actual v69 offline reload retains both station stops and the confirmed stay, per-stop activity and cash cap; source prices/tickets are absent and the road is historical. The public shared solver is cached without caching APIs."
+    },
+    {
+      "name": "Unknown additional charges survive at both selected stations",
+      "result": "pass",
+      "evidence": "Blank fees remain two independent unknown obligations after real assessment/comparison; no complete total or budget winner is fabricated."
+    },
+    {
+      "name": "Held quantity stage rejects cancel",
+      "result": "pass",
+      "evidence": "Actual paired road completes but interrupted quantity response cannot publish a partial proposal or alter the trip."
+    },
+    {
+      "name": "Held quantity stage rejects profile",
+      "result": "pass",
+      "evidence": "Actual paired road completes but interrupted quantity response cannot publish a partial proposal or alter the trip."
+    },
+    {
+      "name": "Held quantity stage rejects offline",
+      "result": "pass",
+      "evidence": "Actual paired road completes but interrupted quantity response cannot publish a partial proposal or alter the trip."
+    },
+    {
+      "name": "Held quantity stage rejects pagehide",
+      "result": "pass",
+      "evidence": "Actual paired road completes but interrupted quantity response cannot publish a partial proposal or alter the trip."
+    },
+    {
+      "name": "Stable sources and explicit runtime limits",
+      "result": "pass",
+      "evidence": "No passive GPS, real suppliers, paid query, booking or receiving application launch; source hashes remain stable."
+    }
+  ],
+  "sourceHashes": {
+    "public/app.js": "d7dd55088b35c55a6c5f98d21055198f6242dee6c77550804ba9d7391681eb18",
+    "public/index.html": "b42736b2edf532f18063f7b549488a9a2ef0cb46dac07124ff62df492066f106",
+    "public/fuel-journeys.mjs": "cb42f6cd93ece117c30a8c095102ba424bfca988cccf10b6fd280a409fa912a6",
+    "public/fuel-journeys-ui.mjs": "1b72b6dbfb9663e01fd25bb0514e25a7627e7e27765a4af6bf30b00b27155fb4",
+    "public/fuel-journeys-i18n.mjs": "be15c0b9d269bf2bb8563f98068ff9ab4f203fd2a43acb546336fc0966b92174",
+    "public/fuel-journeys.css": "edee1ab09cb8c1fc820c797e0ea38315dbc39b40c773ec1db22d439c93fa7e58",
+    "public/energy-plan-ui.mjs": "12f6ba0883541dcba66edf9152912f6aaeb76627debab1e4ae0802ea611566ce",
+    "public/itinerary-comparison-ui.mjs": "827c3e5aebb00ebd8d1b551054042c6a13c0dc7d91f595d7ff33a0edb6bf3a64",
+    "public/trip-stops-ui.mjs": "1f9136484bb588f8347b863da5a26f44dbd5d61aadc676d83c6867cb7f3faaee",
+    "public/trip-schedule-ui.mjs": "ccbc80ada54dadeb3827c3bd6085b57930733bc3202795e54c5c61589e563ff6",
+    "public/trip-schedule.mjs": "3add66e254acf036a634e58e5bcb0e65f3843975bc9db7faa0b57a421cb29d9c",
+    "public/trip-schedule-i18n.mjs": "a978a23cffb6a7ba19c86584e633ebe460db748964cc729269082f1993b0dc2e",
+    "public/energy-plan-i18n.mjs": "ff1530f2ec9b442e6d6e1bfb4bc659dc3ab68db0f8b2b5f9dab28d15749b1393",
+    "public/fuel-energy.mjs": "1b35b05d266feae492d29e3d428c5c14e509c72472d6fa5056d8a07fedbec197",
+    "public/fuel-search.mjs": "d03c289d4be856e4c54e1e6ac42dc77786ffe5dd229d5c2c62cd77dfdd621dcf",
+    "public/fuel-ui.mjs": "23684fe5c55b604dce2474833ddd93d666296d316b75414992235d60cc9c4c22",
+    "server/fuel-corridor.mjs": "2c6b33ad1ab2d81207d76cca331b6ffc88e053e6f2a9efe4245b6de8ba153b20",
+    "public/route-drafts.mjs": "ef3d02ccef2147926e0d43b52c2554fb43875974f93b860ecb0e20b780b4c529",
+    "public/sw.js": "e47799475741cb3376a82f0594c9d8fe49afd1d810c9a13a755e88f00e6bcd94",
+    "server/app.mjs": "85e7ab91bf12205b1dcec4d1cb0e54a8017f68e5fbad9218b7f2d0cde9463e5a",
+    "server/energy-trip.mjs": "feb917f9b2e78129575313e6fb364fa3a8bc248ac06cdc9fa90053c0d6be9e77",
+    "server/journey-trip.mjs": "e6392968f545aa3c3043c03ad7e39b00e0e58963a0bb8567ab02c6bfae53f483",
+    "server/itinerary-comparison.mjs": "0e4822105cd7921a9f526083101d16c1ba64f4fb67eda80b1fede6d6a42679ec",
+    "shared/journey-itinerary.mjs": "b73fc5fd06b28d855973249fd4089ac56a6a29afba815804cf7042114e522fd1",
+    "shared/energy-itinerary.mjs": "fa13e9d270e6af192473d3095f05e630c05607a82dd093beb335b23dd9d3195e",
+    "scripts/fuel-split-trip-e2e.mjs": "49ab591550b517c3672c0b6aaf7e6abc5a6a86f36aa0f588bef890ac0c5fdde8",
+    "public/fuel-split.mjs": "cd0f6d39c0bb0690b74efe132c1359c40e1a35762eec6081e1524fb73790a74e",
+    "shared/fuel-split.mjs": "f015eaa59d69ceaf4d14a168b68614daa60666b843723a257285e117faee2861",
+    "scripts/fixtures/fuel-journeys-trip-e2e.mjs": "877dc8098aa5bf1cd130a087a4456efce51497e199c3eef2ecee2ca45e3450f1"
+  },
+  "verifiedSourceHashes": {
+    "public/app.js": "d7dd55088b35c55a6c5f98d21055198f6242dee6c77550804ba9d7391681eb18",
+    "public/index.html": "b42736b2edf532f18063f7b549488a9a2ef0cb46dac07124ff62df492066f106",
+    "public/fuel-journeys.mjs": "cb42f6cd93ece117c30a8c095102ba424bfca988cccf10b6fd280a409fa912a6",
+    "public/fuel-journeys-ui.mjs": "1b72b6dbfb9663e01fd25bb0514e25a7627e7e27765a4af6bf30b00b27155fb4",
+    "public/fuel-journeys-i18n.mjs": "be15c0b9d269bf2bb8563f98068ff9ab4f203fd2a43acb546336fc0966b92174",
+    "public/fuel-journeys.css": "edee1ab09cb8c1fc820c797e0ea38315dbc39b40c773ec1db22d439c93fa7e58",
+    "public/energy-plan-ui.mjs": "12f6ba0883541dcba66edf9152912f6aaeb76627debab1e4ae0802ea611566ce",
+    "public/itinerary-comparison-ui.mjs": "827c3e5aebb00ebd8d1b551054042c6a13c0dc7d91f595d7ff33a0edb6bf3a64",
+    "public/trip-stops-ui.mjs": "1f9136484bb588f8347b863da5a26f44dbd5d61aadc676d83c6867cb7f3faaee",
+    "public/trip-schedule-ui.mjs": "ccbc80ada54dadeb3827c3bd6085b57930733bc3202795e54c5c61589e563ff6",
+    "public/trip-schedule.mjs": "3add66e254acf036a634e58e5bcb0e65f3843975bc9db7faa0b57a421cb29d9c",
+    "public/trip-schedule-i18n.mjs": "a978a23cffb6a7ba19c86584e633ebe460db748964cc729269082f1993b0dc2e",
+    "public/energy-plan-i18n.mjs": "ff1530f2ec9b442e6d6e1bfb4bc659dc3ab68db0f8b2b5f9dab28d15749b1393",
+    "public/fuel-energy.mjs": "1b35b05d266feae492d29e3d428c5c14e509c72472d6fa5056d8a07fedbec197",
+    "public/fuel-search.mjs": "d03c289d4be856e4c54e1e6ac42dc77786ffe5dd229d5c2c62cd77dfdd621dcf",
+    "public/fuel-ui.mjs": "23684fe5c55b604dce2474833ddd93d666296d316b75414992235d60cc9c4c22",
+    "server/fuel-corridor.mjs": "2c6b33ad1ab2d81207d76cca331b6ffc88e053e6f2a9efe4245b6de8ba153b20",
+    "public/route-drafts.mjs": "ef3d02ccef2147926e0d43b52c2554fb43875974f93b860ecb0e20b780b4c529",
+    "public/sw.js": "e47799475741cb3376a82f0594c9d8fe49afd1d810c9a13a755e88f00e6bcd94",
+    "server/app.mjs": "85e7ab91bf12205b1dcec4d1cb0e54a8017f68e5fbad9218b7f2d0cde9463e5a",
+    "server/energy-trip.mjs": "feb917f9b2e78129575313e6fb364fa3a8bc248ac06cdc9fa90053c0d6be9e77",
+    "server/journey-trip.mjs": "e6392968f545aa3c3043c03ad7e39b00e0e58963a0bb8567ab02c6bfae53f483",
+    "server/itinerary-comparison.mjs": "0e4822105cd7921a9f526083101d16c1ba64f4fb67eda80b1fede6d6a42679ec",
+    "shared/journey-itinerary.mjs": "b73fc5fd06b28d855973249fd4089ac56a6a29afba815804cf7042114e522fd1",
+    "shared/energy-itinerary.mjs": "fa13e9d270e6af192473d3095f05e630c05607a82dd093beb335b23dd9d3195e",
+    "scripts/fuel-split-trip-e2e.mjs": "49ab591550b517c3672c0b6aaf7e6abc5a6a86f36aa0f588bef890ac0c5fdde8",
+    "public/fuel-split.mjs": "cd0f6d39c0bb0690b74efe132c1359c40e1a35762eec6081e1524fb73790a74e",
+    "shared/fuel-split.mjs": "f015eaa59d69ceaf4d14a168b68614daa60666b843723a257285e117faee2861",
+    "scripts/fixtures/fuel-journeys-trip-e2e.mjs": "877dc8098aa5bf1cd130a087a4456efce51497e199c3eef2ecee2ca45e3450f1"
+  },
+  "screenshots": [
+    "fuel-split-choices-en-390.png",
+    "fuel-split-choices-fr-320.png",
+    "fuel-split-footer-fr-320.png",
+    "fuel-split-comparison-en-390.png",
+    "fuel-split-applied-map.png",
+    "fuel-split-loading.png"
+  ],
+  "touchChecks": [
+    {
+      "language": "en",
+      "width": 260,
+      "selector": "[data-fuel-journeys-mode]",
+      "height": 46,
+      "hit": true
+    },
+    {
+      "language": "en",
+      "width": 237,
+      "selector": "[data-fuel-journeys-station]",
+      "height": 186.84375,
+      "hit": true
+    },
+    {
+      "language": "en",
+      "width": 124.59375,
+      "selector": "[data-fuel-journeys-swap]",
+      "height": 44,
+      "hit": true
+    },
+    {
+      "language": "en",
+      "width": 260,
+      "selector": "[data-fuel-journeys-compatible]",
+      "height": 44,
+      "hit": true
+    },
+    {
+      "language": "en",
+      "width": 113.75,
+      "selector": "[data-fuel-journeys-input=\"extraFees\"]",
+      "height": 46,
+      "hit": true
+    },
+    {
+      "language": "en",
+      "width": 101.84375,
+      "selector": "[data-fuel-journeys-input=\"serviceMinutes\"]",
+      "height": 46,
+      "hit": true
+    },
+    {
+      "language": "en",
+      "width": 101.84375,
+      "selector": "[data-fuel-journeys-input=\"breakMinutes\"]",
+      "height": 46,
+      "hit": true
+    },
+    {
+      "language": "en",
+      "width": 260,
+      "selector": "[data-fuel-journeys-build]",
+      "height": 44,
+      "hit": true
+    },
+    {
+      "language": "en",
+      "width": 322,
+      "selector": "[data-fuel-journeys-mode]",
+      "height": 46,
+      "hit": true
+    },
+    {
+      "language": "en",
+      "width": 299,
+      "selector": "[data-fuel-journeys-station]",
+      "height": 91.125,
+      "hit": true
+    },
+    {
+      "language": "en",
+      "width": 124.59375,
+      "selector": "[data-fuel-journeys-swap]",
+      "height": 44,
+      "hit": true
+    },
+    {
+      "language": "en",
+      "width": 322,
+      "selector": "[data-fuel-journeys-compatible]",
+      "height": 44,
+      "hit": true
+    },
+    {
+      "language": "en",
+      "width": 142.75,
+      "selector": "[data-fuel-journeys-input=\"extraFees\"]",
+      "height": 46,
+      "hit": true
+    },
+    {
+      "language": "en",
+      "width": 130.84375,
+      "selector": "[data-fuel-journeys-input=\"serviceMinutes\"]",
+      "height": 46,
+      "hit": true
+    },
+    {
+      "language": "en",
+      "width": 130.84375,
+      "selector": "[data-fuel-journeys-input=\"breakMinutes\"]",
+      "height": 46,
+      "hit": true
+    },
+    {
+      "language": "en",
+      "width": 322,
+      "selector": "[data-fuel-journeys-build]",
+      "height": 44,
+      "hit": true
+    },
+    {
+      "language": "en",
+      "width": 462,
+      "selector": "[data-fuel-journeys-mode]",
+      "height": 46,
+      "hit": true
+    },
+    {
+      "language": "en",
+      "width": 439,
+      "selector": "[data-fuel-journeys-station]",
+      "height": 74.859375,
+      "hit": true
+    },
+    {
+      "language": "en",
+      "width": 124.59375,
+      "selector": "[data-fuel-journeys-swap]",
+      "height": 44,
+      "hit": true
+    },
+    {
+      "language": "en",
+      "width": 462,
+      "selector": "[data-fuel-journeys-compatible]",
+      "height": 44,
+      "hit": true
+    },
+    {
+      "language": "en",
+      "width": 212.75,
+      "selector": "[data-fuel-journeys-input=\"extraFees\"]",
+      "height": 46,
+      "hit": true
+    },
+    {
+      "language": "en",
+      "width": 200.84375,
+      "selector": "[data-fuel-journeys-input=\"serviceMinutes\"]",
+      "height": 46,
+      "hit": true
+    },
+    {
+      "language": "en",
+      "width": 200.84375,
+      "selector": "[data-fuel-journeys-input=\"breakMinutes\"]",
+      "height": 46,
+      "hit": true
+    },
+    {
+      "language": "en",
+      "width": 462,
+      "selector": "[data-fuel-journeys-build]",
+      "height": 44,
+      "hit": true
+    },
+    {
+      "language": "en",
+      "width": 308,
+      "selector": "[data-fuel-journeys-mode]",
+      "height": 46,
+      "hit": true
+    },
+    {
+      "language": "en",
+      "width": 285,
+      "selector": "[data-fuel-journeys-station]",
+      "height": 91.125,
+      "hit": true
+    },
+    {
+      "language": "en",
+      "width": 124.59375,
+      "selector": "[data-fuel-journeys-swap]",
+      "height": 44,
+      "hit": true
+    },
+    {
+      "language": "en",
+      "width": 308,
+      "selector": "[data-fuel-journeys-compatible]",
+      "height": 44,
+      "hit": true
+    },
+    {
+      "language": "en",
+      "width": 135.75,
+      "selector": "[data-fuel-journeys-input=\"extraFees\"]",
+      "height": 46,
+      "hit": true
+    },
+    {
+      "language": "en",
+      "width": 123.84375,
+      "selector": "[data-fuel-journeys-input=\"serviceMinutes\"]",
+      "height": 46,
+      "hit": true
+    },
+    {
+      "language": "en",
+      "width": 123.84375,
+      "selector": "[data-fuel-journeys-input=\"breakMinutes\"]",
+      "height": 46,
+      "hit": true
+    },
+    {
+      "language": "en",
+      "width": 308,
+      "selector": "[data-fuel-journeys-build]",
+      "height": 44,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 260,
+      "selector": "[data-fuel-journeys-mode]",
+      "height": 46,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 237,
+      "selector": "[data-fuel-journeys-station]",
+      "height": 171.515625,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 145.90625,
+      "selector": "[data-fuel-journeys-swap]",
+      "height": 44,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 260,
+      "selector": "[data-fuel-journeys-compatible]",
+      "height": 44,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 113.75,
+      "selector": "[data-fuel-journeys-input=\"extraFees\"]",
+      "height": 46,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 101.84375,
+      "selector": "[data-fuel-journeys-input=\"serviceMinutes\"]",
+      "height": 46,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 101.84375,
+      "selector": "[data-fuel-journeys-input=\"breakMinutes\"]",
+      "height": 46,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 260,
+      "selector": "[data-fuel-journeys-build]",
+      "height": 44,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 322,
+      "selector": "[data-fuel-journeys-mode]",
+      "height": 46,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 299,
+      "selector": "[data-fuel-journeys-station]",
+      "height": 91.125,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 145.90625,
+      "selector": "[data-fuel-journeys-swap]",
+      "height": 44,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 322,
+      "selector": "[data-fuel-journeys-compatible]",
+      "height": 44,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 142.75,
+      "selector": "[data-fuel-journeys-input=\"extraFees\"]",
+      "height": 46,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 130.84375,
+      "selector": "[data-fuel-journeys-input=\"serviceMinutes\"]",
+      "height": 46,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 130.84375,
+      "selector": "[data-fuel-journeys-input=\"breakMinutes\"]",
+      "height": 46,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 322,
+      "selector": "[data-fuel-journeys-build]",
+      "height": 44,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 462,
+      "selector": "[data-fuel-journeys-mode]",
+      "height": 46,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 439,
+      "selector": "[data-fuel-journeys-station]",
+      "height": 74.859375,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 145.90625,
+      "selector": "[data-fuel-journeys-swap]",
+      "height": 44,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 462,
+      "selector": "[data-fuel-journeys-compatible]",
+      "height": 44,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 212.75,
+      "selector": "[data-fuel-journeys-input=\"extraFees\"]",
+      "height": 46,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 200.84375,
+      "selector": "[data-fuel-journeys-input=\"serviceMinutes\"]",
+      "height": 46,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 200.84375,
+      "selector": "[data-fuel-journeys-input=\"breakMinutes\"]",
+      "height": 46,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 462,
+      "selector": "[data-fuel-journeys-build]",
+      "height": 44,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 308,
+      "selector": "[data-fuel-journeys-mode]",
+      "height": 46,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 285,
+      "selector": "[data-fuel-journeys-station]",
+      "height": 91.125,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 145.90625,
+      "selector": "[data-fuel-journeys-swap]",
+      "height": 44,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 308,
+      "selector": "[data-fuel-journeys-compatible]",
+      "height": 44,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 135.75,
+      "selector": "[data-fuel-journeys-input=\"extraFees\"]",
+      "height": 46,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 123.84375,
+      "selector": "[data-fuel-journeys-input=\"serviceMinutes\"]",
+      "height": 46,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 123.84375,
+      "selector": "[data-fuel-journeys-input=\"breakMinutes\"]",
+      "height": 46,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 308,
+      "selector": "[data-fuel-journeys-build]",
+      "height": 44,
+      "hit": true
+    },
+    {
+      "language": "en",
+      "width": 121.203125,
+      "selector": "[data-itinerary-compare]",
+      "height": 44,
+      "hit": true
+    },
+    {
+      "language": "en",
+      "width": 230,
+      "selector": "[data-itinerary-apply]",
+      "height": 44,
+      "hit": true
+    },
+    {
+      "language": "en",
+      "width": 121.203125,
+      "selector": "[data-itinerary-compare]",
+      "height": 44,
+      "hit": true
+    },
+    {
+      "language": "en",
+      "width": 300,
+      "selector": "[data-itinerary-apply]",
+      "height": 44,
+      "hit": true
+    },
+    {
+      "language": "en",
+      "width": 121.203125,
+      "selector": "[data-itinerary-compare]",
+      "height": 44,
+      "hit": true
+    },
+    {
+      "language": "en",
+      "width": 440,
+      "selector": "[data-itinerary-apply]",
+      "height": 44,
+      "hit": true
+    },
+    {
+      "language": "en",
+      "width": 121.203125,
+      "selector": "[data-itinerary-compare]",
+      "height": 44,
+      "hit": true
+    },
+    {
+      "language": "en",
+      "width": 286,
+      "selector": "[data-itinerary-apply]",
+      "height": 44,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 145.34375,
+      "selector": "[data-itinerary-compare]",
+      "height": 44,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 230,
+      "selector": "[data-itinerary-apply]",
+      "height": 44,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 145.34375,
+      "selector": "[data-itinerary-compare]",
+      "height": 44,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 300,
+      "selector": "[data-itinerary-apply]",
+      "height": 44,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 145.34375,
+      "selector": "[data-itinerary-compare]",
+      "height": 44,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 440,
+      "selector": "[data-itinerary-apply]",
+      "height": 44,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 145.34375,
+      "selector": "[data-itinerary-compare]",
+      "height": 44,
+      "hit": true
+    },
+    {
+      "language": "fr",
+      "width": 286,
+      "selector": "[data-itinerary-apply]",
+      "height": 44,
+      "hit": true
+    }
+  ],
+  "errors": [],
+  "passiveGPSCalls": 0,
+  "syntheticExample": {
+    "tankLitres": 25,
+    "initialLitres": 12,
+    "reserveLitres": 5,
+    "distanceKm": 350,
+    "reportedMilliEurosPerLitre": [
+      1703,
+      1649
+    ],
+    "purchaseMilliUnits": [
+      5000,
+      16000
+    ],
+    "pumpCostCents": [
+      852,
+      2638
+    ],
+    "totalPumpCostCents": 3490,
+    "search": {
+      "complete": true,
+      "evaluatedSplits": 10000,
+      "feasibleSplits": 12001
+    },
+    "neitherStationAloneFeasible": true,
+    "wholeTripCostKnown": false
+  },
+  "physicalGPS": {
+    "evidence": "gps-verification.json",
+    "scope": "Separate real physical Android debug foreground fixes; not fuel-price or driving evidence"
+  },
+  "productionDeployed": false,
+  "fullProductReady": false,
+  "limits": [
+    "Fixed chosen pair, road and declared constant consumption; not globally optimal station/night search",
+    "Reported pump cents and mL quantities are model estimates; arrival prices and dispensing precision are unverified",
+    "Whole-trip costs remain unknown; blank fees remain unknown",
+    "Synthetic road/price suppliers and blocked imagery in browser acceptance",
+    "No receiving map application was launched; signed origin and navigation acceptance remain open"
+  ]
+}
