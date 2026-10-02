@@ -4,8 +4,14 @@
 {$APP_DOMAIN} {
   encode zstd gzip
   header Strict-Transport-Security "max-age=31536000"
-  request_body {
-    max_size 16KB
+  # Keep the larger envelope case-sensitive and unnormalized, like the Node API.
+  @itinerary expression `{http.request.orig_uri}.matches('^/api/itinerary-comparison([?].*)?$')`
+  @standard expression `!{http.request.orig_uri}.matches('^/api/itinerary-comparison([?].*)?$')`
+  request_body @itinerary {
+    max_size 65536
+  }
+  request_body @standard {
+    max_size 16384
   }
   reverse_proxy app:4173 {
     header_up X-Miloroute-Client-IP {remote_host}

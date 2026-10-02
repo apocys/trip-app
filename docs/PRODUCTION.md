@@ -10,6 +10,8 @@ Use `deployment/compose.managed.yaml` for the app and Caddy with optional manage
 
 ## Runtime and operator configuration
 
+Before staging, run the [actual reverse-proxy boundary acceptance](PROXY-ACCEPTANCE.md) using explicitly cached local images. Both Compose recipes share the Caddyfile: the exact itinerary-comparison path accepts 65,536 bytes; ordinary requests retain 16,384 bytes. Local fixture acceptance does not establish public TLS, credentials or supplier availability.
+
 Run Node 22 or newer. `HOST` defaults to `127.0.0.1`; `PORT` defaults to `4173`. Container defaults bind `0.0.0.0` only on a private network. The application uses no installed Node dependencies. SIGTERM drains idle connections and bounds shutdown to ten seconds.
 
 | Setting | Effect |

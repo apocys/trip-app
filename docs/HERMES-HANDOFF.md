@@ -16,6 +16,8 @@ The native Alerts tray now includes **Clear reminder**, available after reload a
 
 ## Recommended order
 
+Run the [reverse-proxy boundary check](PROXY-ACCEPTANCE.md) before hosted acceptance. It exercises the actual Caddyfile and current server with a valid three-itinerary request, exact body limits, malformed requests and rate/origin guards using TEST ONLY records and no provider calls. Keep staging HTTPS and credentialed supplier checks separate.
+
 Stay-search freshness acceptance now binds approximate daily areas, current hotel cards and details to the original road/source deadline. Expiry, offline state, same-ticket source edits and late supplier replies clear current results; cached hotel rates/details cannot gain a new lifetime. Exact fresh hotel quotes already retained for a selected itinerary keep their own original quote expiry. Run `scripts/hotel-freshness-browser-check.mjs` with the existing Playwright runtime plus the retained live/stay/itinerary suites before approving real supplier credentials. [Fixture evidence and boundaries](assets/hotel-freshness-verification.json); no upstream provider or physical-device acceptance is implied.
 
 1. Receive the final repository revision and recorded test/build results. Read [PROVIDERS.md](PROVIDERS.md), [PRODUCTION.md](PRODUCTION.md), [VISUAL-SOURCES.md](VISUAL-SOURCES.md) and [NATIVE.md](NATIVE.md).

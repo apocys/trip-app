@@ -1,0 +1,372 @@
+{
+  "status": "pass",
+  "phase": "green",
+  "testOnly": true,
+  "checkedAt": "2026-10-02T06:44:58.197Z",
+  "checks": [
+    {
+      "name": "direct current app accepts the valid three-itinerary baseline",
+      "status": "pass",
+      "evidence": {
+        "bytes": 34423,
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "valid three-itinerary body above 20k reaches real finite comparison with same-origin Host preserved",
+      "status": "pass",
+      "evidence": {
+        "bytes": 34423,
+        "httpStatus": 200,
+        "actualFiniteCandidates": 3,
+        "sameOriginAccepted": true,
+        "preservedHstsValues": [
+          "max-age=31536000",
+          "max-age=31536000"
+        ]
+      }
+    },
+    {
+      "name": "ordinary JSON accepts exact 16384 bytes and reaches real service validation",
+      "status": "pass",
+      "evidence": {
+        "bytes": 16384,
+        "httpStatus": 400,
+        "parsedAdapterInvocations": 1
+      }
+    },
+    {
+      "name": "combined JSON accepts exact 65536 bytes through real comparison",
+      "status": "pass",
+      "evidence": {
+        "bytes": 65536,
+        "httpStatus": 200,
+        "whitespaceTransportPadding": true
+      }
+    },
+    {
+      "name": "energy 16385-byte content-length overflow is 413 before adapter",
+      "status": "pass",
+      "evidence": {
+        "bytes": 16385,
+        "httpStatus": 413,
+        "chunked": false,
+        "adapterInvocations": 0,
+        "responseOrigin": "proxy-generated",
+        "bodyBytes": 0,
+        "cacheControl": null
+      }
+    },
+    {
+      "name": "energy 16385-byte chunked overflow is 413 before adapter",
+      "status": "pass",
+      "evidence": {
+        "bytes": 16385,
+        "httpStatus": 413,
+        "chunked": true,
+        "adapterInvocations": 0,
+        "responseOrigin": "proxy-generated",
+        "bodyBytes": 0,
+        "cacheControl": null
+      }
+    },
+    {
+      "name": "itinerary 65537-byte content-length overflow is 413 before adapter",
+      "status": "pass",
+      "evidence": {
+        "bytes": 65537,
+        "httpStatus": 413,
+        "chunked": false,
+        "adapterInvocations": 0,
+        "responseOrigin": "proxy-generated",
+        "bodyBytes": 0,
+        "cacheControl": null
+      }
+    },
+    {
+      "name": "itinerary 65537-byte chunked overflow is 413 before adapter",
+      "status": "pass",
+      "evidence": {
+        "bytes": 65537,
+        "httpStatus": 413,
+        "chunked": true,
+        "adapterInvocations": 0,
+        "responseOrigin": "proxy-generated",
+        "bodyBytes": 0,
+        "cacheControl": null
+      }
+    },
+    {
+      "name": "unsupported method, query and content type remain rejected",
+      "status": "pass",
+      "evidence": {
+        "statuses": [
+          405,
+          400,
+          415
+        ]
+      }
+    },
+    {
+      "name": "raw alias /api/itinerary%2dcomparison receives only the ordinary proxy envelope",
+      "status": "pass",
+      "evidence": {
+        "fixtureOnlyReader": true,
+        "ordinaryBoundaryBytes": 16384,
+        "overflowBytes": 16385,
+        "overflowHttpStatus": 413,
+        "chunkedAlsoChecked": true,
+        "noProductionAdapter": true,
+        "rejections": [
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          },
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw alias /api%2Fitinerary-comparison receives only the ordinary proxy envelope",
+      "status": "pass",
+      "evidence": {
+        "fixtureOnlyReader": true,
+        "ordinaryBoundaryBytes": 16384,
+        "overflowBytes": 16385,
+        "overflowHttpStatus": 413,
+        "chunkedAlsoChecked": true,
+        "noProductionAdapter": true,
+        "rejections": [
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          },
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw alias /API/itinerary-comparison receives only the ordinary proxy envelope",
+      "status": "pass",
+      "evidence": {
+        "fixtureOnlyReader": true,
+        "ordinaryBoundaryBytes": 16384,
+        "overflowBytes": 16385,
+        "overflowHttpStatus": 413,
+        "chunkedAlsoChecked": true,
+        "noProductionAdapter": true,
+        "rejections": [
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          },
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw alias /api//itinerary-comparison receives only the ordinary proxy envelope",
+      "status": "pass",
+      "evidence": {
+        "fixtureOnlyReader": true,
+        "ordinaryBoundaryBytes": 16384,
+        "overflowBytes": 16385,
+        "overflowHttpStatus": 413,
+        "chunkedAlsoChecked": true,
+        "noProductionAdapter": true,
+        "rejections": [
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          },
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw alias /api/itinerary-comparison/ receives only the ordinary proxy envelope",
+      "status": "pass",
+      "evidence": {
+        "fixtureOnlyReader": true,
+        "ordinaryBoundaryBytes": 16384,
+        "overflowBytes": 16385,
+        "overflowHttpStatus": 413,
+        "chunkedAlsoChecked": true,
+        "noProductionAdapter": true,
+        "rejections": [
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          },
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw alias /api/itinerary-comparison-suffix receives only the ordinary proxy envelope",
+      "status": "pass",
+      "evidence": {
+        "fixtureOnlyReader": true,
+        "ordinaryBoundaryBytes": 16384,
+        "overflowBytes": 16385,
+        "overflowHttpStatus": 413,
+        "chunkedAlsoChecked": true,
+        "noProductionAdapter": true,
+        "rejections": [
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          },
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw alias /api/./itinerary-comparison receives only the ordinary proxy envelope",
+      "status": "pass",
+      "evidence": {
+        "fixtureOnlyReader": true,
+        "ordinaryBoundaryBytes": 16384,
+        "overflowBytes": 16385,
+        "overflowHttpStatus": 413,
+        "chunkedAlsoChecked": true,
+        "noProductionAdapter": true,
+        "rejections": [
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          },
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "foreign origin and cross-site remain rejected before adapter",
+      "status": "pass",
+      "evidence": {
+        "httpStatus": 403,
+        "adapterInvocations": 0
+      }
+    },
+    {
+      "name": "Caddy overwrites spoofed private rate-limit forwarding header",
+      "status": "pass",
+      "evidence": {
+        "spoofedValueOverwritten": true
+      }
+    },
+    {
+      "name": "readiness remains unconfigured 503 and preserves production security",
+      "status": "pass",
+      "evidence": {
+        "httpStatus": 503,
+        "fullProductReady": false
+      }
+    },
+    {
+      "name": "actual app 60-per-minute rate guard survives the private proxy",
+      "status": "pass",
+      "evidence": {
+        "httpStatus": 429,
+        "retryAfterSeconds": 60
+      }
+    },
+    {
+      "name": "fixture made zero external provider calls",
+      "status": "pass",
+      "evidence": {
+        "externalProviderAttempts": 0
+      }
+    }
+  ],
+  "scope": "actual-Caddy-current-createApp-HTTP-boundaries-with-test-only-adapters",
+  "limits": {
+    "ordinaryBytes": 16384,
+    "itineraryBytes": 65536
+  },
+  "liveProvidersVerified": false,
+  "productionDeployment": false,
+  "tlsIssuanceVerified": false,
+  "configOrigin": "current-deployment/Caddyfile",
+  "caddyImageId": "sha256:6aeddd44c3078b0f9a35206472a11420648a79c184603ef95957d0a20044cb2b",
+  "appImageId": "sha256:6da350a69cfd05a712bd94a3a81a7e21d8215f19f46d071596ba83cdd89cd971",
+  "caddyVersion": "v2.11.4 h1:XKxkMTgNSizEvKG6QHue6cAsFOteU2qA61w2tKkCWi0=",
+  "caddyConfigSha256": "01aeb6134aa4adfe6a744e2f1f3572674d8dcde6f861bb4a4c0d114ed9135671",
+  "sourceHashes": {
+    "server/app.mjs": "cbc6c8e07f8ec3296fbc0135917f2717b6e9d3c3eedfd1fb4c558ddc32aa78ec",
+    "server/live-trip.mjs": "f538eae03ba0c524864bb1802266b1dcbdde7e88768205f45fe1be95e5fddc2a",
+    "server/itinerary-comparison.mjs": "0af6c6346fb7476bb8d3505c0f773ae43993041f829e1e38a0e46e32370621d9",
+    "server/journey-trip.mjs": "13fa4465d82c11b49df92bdd5abb94d8110a176ab1f394a6f9d9fd9af6ff7126",
+    "server/energy-trip.mjs": "8856ec4b44d6365154f21770bd53e77bd4c043fe14b635db40a0b7b2a68851b3",
+    "shared/journey-itinerary.mjs": "b16877a1e3896e8b26a0b73551e940fb35a06abc766d93fcf331c32d4ddd153f",
+    "shared/energy-itinerary.mjs": "838edfd1156fac381585f317339668b38b6b1197eb0a0cd022b8e99375633ca7",
+    "scripts/fixtures/proxy-boundary-app.mjs": "8174134a32784f912d32e97e55aa1f341850a161f3e28a2e16ae6268d3ea988d",
+    "scripts/proxy-boundary-check.mjs": "d3115f384436d5a8cfb8594eca0f8c5d807fd4d158ea05b0460d2821c83e517b"
+  },
+  "caddyBinarySha256": "e1f904038fc11ca897ac5a12fdacfb2a7add02a8720c426d562a37f6fdad2afe",
+  "nodeVersion": "v22.23.3",
+  "validSelectedItineraryBytes": 34423,
+  "directBaseline": {
+    "bytes": 34423,
+    "httpStatus": 200
+  },
+  "initialComparisonHttpStatus": 200,
+  "initialComparisonAdapterInvocations": 1,
+  "caddyErrorLogs": {
+    "errorRows": 0,
+    "requestUriEmitted": false,
+    "requestHeadersEmitted": false,
+    "fixturePaths": [],
+    "headerKeys": []
+  },
+  "cleanup": [
+    {
+      "kind": "container",
+      "removed": true
+    },
+    {
+      "kind": "container",
+      "removed": true
+    },
+    {
+      "kind": "network",
+      "removed": true
+    }
+  ],
+  "checkCount": 21
+}

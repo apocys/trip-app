@@ -1,0 +1,115 @@
+{
+  "status": "fail",
+  "phase": "red",
+  "testOnly": true,
+  "checkedAt": "2026-10-02T06:44:35.187Z",
+  "checks": [
+    {
+      "name": "direct current app accepts the valid three-itinerary baseline",
+      "status": "pass",
+      "evidence": {
+        "bytes": 34423,
+        "httpStatus": 200
+      }
+    }
+  ],
+  "scope": "actual-Caddy-current-createApp-HTTP-boundaries-with-test-only-adapters",
+  "limits": {
+    "ordinaryBytes": 16384,
+    "itineraryBytes": 65536
+  },
+  "liveProvidersVerified": false,
+  "productionDeployment": false,
+  "tlsIssuanceVerified": false,
+  "configOrigin": "git:HEAD:deployment/Caddyfile",
+  "configRevision": "cd10a20e5c04d575b5094c29059d39a2bfaaf3d4",
+  "caddyImageId": "sha256:6aeddd44c3078b0f9a35206472a11420648a79c184603ef95957d0a20044cb2b",
+  "appImageId": "sha256:6da350a69cfd05a712bd94a3a81a7e21d8215f19f46d071596ba83cdd89cd971",
+  "caddyVersion": "v2.11.4 h1:XKxkMTgNSizEvKG6QHue6cAsFOteU2qA61w2tKkCWi0=",
+  "caddyConfigSha256": "6076d98963a10b2fe18601c6cff95dc35f9eabfbaf78fdc55ebc21a20c710ae1",
+  "sourceHashes": {
+    "server/app.mjs": "cbc6c8e07f8ec3296fbc0135917f2717b6e9d3c3eedfd1fb4c558ddc32aa78ec",
+    "server/live-trip.mjs": "f538eae03ba0c524864bb1802266b1dcbdde7e88768205f45fe1be95e5fddc2a",
+    "server/itinerary-comparison.mjs": "0af6c6346fb7476bb8d3505c0f773ae43993041f829e1e38a0e46e32370621d9",
+    "server/journey-trip.mjs": "13fa4465d82c11b49df92bdd5abb94d8110a176ab1f394a6f9d9fd9af6ff7126",
+    "server/energy-trip.mjs": "8856ec4b44d6365154f21770bd53e77bd4c043fe14b635db40a0b7b2a68851b3",
+    "shared/journey-itinerary.mjs": "b16877a1e3896e8b26a0b73551e940fb35a06abc766d93fcf331c32d4ddd153f",
+    "shared/energy-itinerary.mjs": "838edfd1156fac381585f317339668b38b6b1197eb0a0cd022b8e99375633ca7",
+    "scripts/fixtures/proxy-boundary-app.mjs": "8174134a32784f912d32e97e55aa1f341850a161f3e28a2e16ae6268d3ea988d",
+    "scripts/proxy-boundary-check.mjs": "d3115f384436d5a8cfb8594eca0f8c5d807fd4d158ea05b0460d2821c83e517b"
+  },
+  "caddyBinarySha256": "e1f904038fc11ca897ac5a12fdacfb2a7add02a8720c426d562a37f6fdad2afe",
+  "nodeVersion": "v22.23.3",
+  "validSelectedItineraryBytes": 34423,
+  "directBaseline": {
+    "bytes": 34423,
+    "httpStatus": 200
+  },
+  "initialComparisonHttpStatus": 413,
+  "initialComparisonAdapterInvocations": 0,
+  "failure": {
+    "name": "AssertionError",
+    "message": "actual Caddy returned 413 for 34423 bytes\n\n413 !== 200\n"
+  },
+  "caddyErrorLogs": {
+    "errorRows": 0,
+    "requestUriEmitted": false,
+    "requestHeadersEmitted": false,
+    "fixturePaths": [],
+    "headerKeys": []
+  },
+  "containerDiagnostics": [
+    {
+      "role": "app",
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 29229,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-10-02T06:44:35.586827542Z",
+        "FinishedAt": "0001-01-01T00:00:00Z",
+        "Health": {
+          "Status": "starting",
+          "FailingStreak": 0,
+          "Log": []
+        }
+      }
+    },
+    {
+      "role": "caddy",
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 29289,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-10-02T06:44:35.760183084Z",
+        "FinishedAt": "0001-01-01T00:00:00Z"
+      }
+    }
+  ],
+  "cleanup": [
+    {
+      "kind": "container",
+      "removed": true
+    },
+    {
+      "kind": "container",
+      "removed": true
+    },
+    {
+      "kind": "network",
+      "removed": true
+    }
+  ],
+  "checkCount": 1
+}

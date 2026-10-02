@@ -1,5 +1,13 @@
 # Delivery and verification
 
+## Hosted request limits — 2 October 2026
+
+Both deployment recipes now preserve the server's actual request envelope: 65,536 bytes for the literal itinerary-comparison path and 16,384 bytes otherwise. The original global decimal `16KB` cap rejected a supported three-itinerary comparison before it reached Node. Raw-URI matchers prevent encoded, mixed-case or normalized aliases from gaining the larger cap; the single proxy and existing upstream timeout remain.
+
+An actual Caddy 2.11.4 → current production-mode app run first accepted the **34,423-byte TEST ONLY comparison** directly, then reproduced HTTP 413 through the original proxy. The corrected proxy returned HTTP 200 with three finite candidate contexts, unknown whole-trip cost and no fabricated winner. **21 acceptance groups** passed: exact byte limits, content-length/chunked overflows before adapters, seven raw aliases measured through fixture-only readers, same/foreign origins, method/query/content-type rejection, private forwarding, rate limiting and unconfigured readiness. App JSON keeps security/no-store headers; measured generic proxy 413 responses are empty with no Cache-Control header. No upstream provider calls were made. Nine source hashes and the current Caddyfile hash were verified; both test containers and their internal network were removed.
+
+**766 Node tests**, typecheck, 191-file source hygiene, build and whitespace checks passed. No browser or native source changed. [Acceptance contract and reproduction](PROXY-ACCEPTANCE.md), [original RED](assets/proxy-boundary-red.json) and [current GREEN](assets/proxy-boundary-verification.json) distinguish local HTTP evidence from hosted TLS and credentialed acceptance. Production hosting/accounts, supplier/visual/privacy approval, signed native releases and physical-phone acceptance remain open; the full delivery goal remains active.
+
 ## Overnight areas balanced by reported driving time — 2 October 2026
 
 Precise Stay options now locates approximate overnight search areas using complete source maneuver geometry and durations. The actual unequal-speed regression was RED before repair: an eight-hour short first portion and two-hour long later portion produced an equal-distance midpoint instead of the five-hour target. Ordered geometry alignment and complete time/leg totals now guard the source-time calculation. Missing or incoherent timing retains distance-based areas with **null daily times**, including the destination; a one-day destination retains the reported route total. Compact EN/FR labels show approximate hours only for explicit supported bases. Original source/ticket expiry and explicit hotel inventory searches remain intact; calculating areas adds no upstream request.
