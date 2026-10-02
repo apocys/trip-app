@@ -6,6 +6,10 @@ Between stops, compact address cards apply the chosen pause preference to source
 
 Trip timing adds explicitly chosen start/date/zone, pause minutes and next departures after stays. Compact clocks include dates; elapsed and driving times stay separate. Missing/conflicting inputs block later arrivals. Pause fields use a numeric keyboard without wheel-sensitive spinners, controls have 44px targets and motion respects reduced-motion preferences. Edits retain focused inputs and make no provider/GPS requests. Saved timings are local assumptions; offline source clocks remain historical. Paris/Madrid/London/UTC are explicit pilot zones. Physical date-keyboard behavior, automatic venue zones, opening/check-in windows and actual rest/arrival validation remain open.
 
+## Planned native map SDKs
+
+The [native map SDK roadmap](NATIVE-MAP-ROADMAP.md) adds a planned Android Google Maps/Yandex evaluation and an iOS MapKit (`MKMapView`) prototype for the planning map. These SDKs are not installed or active. The external driving handoff remains the release scope.
+
 ## Secondary road replay
 
 A collapsed secondary control can replay a fresh precise provider route with validated instructions. It is visibly labelled “Route replay · 6×”: the car moves through provider road geometry using simulated fixes, with planned-stop Continue and final arrival. It starts no GPS and performs no reroutes. CSS perspective transforms a 2D IGN raster and overlay; it does not supply true 3D buildings. This optional preview is separate from navigation in the selected external app.

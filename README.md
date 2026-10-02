@@ -30,6 +30,7 @@ Start with the [product specification](docs/PRODUCT.md), then the [architecture 
 | [Driving and preview](docs/DRIVING.md) | Navigation-app handoff, optional simulated road replay and historical prototype evidence. |
 | [Selected itinerary comparison](docs/ITINERARY-COMPARISON.md) | Independent stay/timing alternatives, source quote evidence, bounded cost comparison and limitations. |
 | [Mobile and navigation](docs/MOBILE.md) | GPS, sharing, local alerts, maps handoff and mobile support limits. |
+| [Native map SDK roadmap](docs/NATIVE-MAP-ROADMAP.md) | Planned Android Google Maps/Yandex evaluation and iOS MapKit prototype, cost controls and physical-device acceptance. |
 | [iOS container](docs/NATIVE.md) | Simulator-tested native shell, secure service configuration and release gates. |
 | [Low-cost providers](docs/PROVIDERS.md) | Verified provider pricing, account conditions and request economics. |
 | [Hermes handoff](docs/HERMES-HANDOFF.md) | Account setup, private state, credentials, activation and deployment steps. |
