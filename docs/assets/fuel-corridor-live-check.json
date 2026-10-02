@@ -1,0 +1,179 @@
+{
+  "checkedAt": "2026-10-02T03:06:06.422Z",
+  "scope": "Single read-only public-landmark development route plus at most three government reported-price area queries; no paid or account calls",
+  "origin": "Tour Eiffel, Paris",
+  "destination": "Place Bellecour, Lyon",
+  "production": false,
+  "road": {
+    "httpStatus": 200,
+    "status": "ready",
+    "providerMode": "reference",
+    "source": {
+      "name": "OSRM · FOSSGIS reference server",
+      "url": "https://routing.openstreetmap.de/about.html",
+      "attribution": "© OpenStreetMap contributors · OSRM · FOSSGIS",
+      "fixMapUrl": "https://www.openstreetmap.org/fixthemap"
+    },
+    "routeCount": 2,
+    "fetchedAt": "2026-10-02T03:06:07.097Z",
+    "distanceMeters": 463890,
+    "durationSeconds": 17947
+  },
+  "fuel": {
+    "httpStatus": 200,
+    "status": "ready",
+    "scope": "sampled-road-areas",
+    "coverageComplete": false,
+    "queryCount": 3,
+    "stations": [
+      {
+        "id": "fr-fuel-45320005",
+        "address": "4 ROUTE DE SENS",
+        "city": "Courtenay",
+        "priceMilliEurosPerLitre": 2280,
+        "observedAt": "2026-09-28T23:55:00+00:00",
+        "fetchedAt": "2026-10-02T03:06:07.578Z",
+        "freshness": "older-than-24h",
+        "distanceAlongRouteMeters": 117315,
+        "distanceFromRouteMeters": 2942,
+        "routeReachability": "unknown"
+      },
+      {
+        "id": "fr-fuel-21460003",
+        "address": "1 rue de la sagesse",
+        "city": "Époisses",
+        "priceMilliEurosPerLitre": 2199,
+        "observedAt": "2026-09-22T00:00:00+00:00",
+        "fetchedAt": "2026-10-02T03:06:07.766Z",
+        "freshness": "older-than-24h",
+        "distanceAlongRouteMeters": 230321,
+        "distanceFromRouteMeters": 1993,
+        "routeReachability": "unknown"
+      },
+      {
+        "id": "fr-fuel-71100008",
+        "address": "37 AV NICEPHORE NIEPCE",
+        "city": "Chalon-sur-Saône",
+        "priceMilliEurosPerLitre": 2226,
+        "observedAt": "2026-10-01T11:20:00+00:00",
+        "fetchedAt": "2026-10-02T03:06:07.894Z",
+        "freshness": "reported-within-24h",
+        "distanceAlongRouteMeters": 338212,
+        "distanceFromRouteMeters": 2088,
+        "routeReachability": "unknown"
+      },
+      {
+        "id": "fr-fuel-71100011",
+        "address": "70 rue des lieutenants chauveau",
+        "city": "Chalon-sur-Saône",
+        "priceMilliEurosPerLitre": 2173,
+        "observedAt": "2026-09-30T11:11:42+00:00",
+        "fetchedAt": "2026-10-02T03:06:07.894Z",
+        "freshness": "older-than-24h",
+        "distanceAlongRouteMeters": 338915,
+        "distanceFromRouteMeters": 1348,
+        "routeReachability": "unknown"
+      },
+      {
+        "id": "fr-fuel-71100002",
+        "address": "7 Rue Thomas Dumorey",
+        "city": "Chalon-sur-Saône",
+        "priceMilliEurosPerLitre": 2217,
+        "observedAt": "2026-10-01T13:09:00+00:00",
+        "fetchedAt": "2026-10-02T03:06:07.894Z",
+        "freshness": "reported-within-24h",
+        "distanceAlongRouteMeters": 340517,
+        "distanceFromRouteMeters": 2799,
+        "routeReachability": "unknown"
+      },
+      {
+        "id": "fr-fuel-71100027",
+        "address": "52 RTE DE LYON",
+        "city": "Saint-Rémy",
+        "priceMilliEurosPerLitre": 1990,
+        "observedAt": "2026-10-02T00:01:00+00:00",
+        "fetchedAt": "2026-10-02T03:06:07.894Z",
+        "freshness": "reported-within-24h",
+        "distanceAlongRouteMeters": 340756,
+        "distanceFromRouteMeters": 1270,
+        "routeReachability": "unknown"
+      },
+      {
+        "id": "fr-fuel-71100022",
+        "address": "27 rue charles dumoulin",
+        "city": "Lux",
+        "priceMilliEurosPerLitre": 2217,
+        "observedAt": "2026-10-01T08:42:55+00:00",
+        "fetchedAt": "2026-10-02T03:06:07.894Z",
+        "freshness": "reported-within-24h",
+        "distanceAlongRouteMeters": 342032,
+        "distanceFromRouteMeters": 1307,
+        "routeReachability": "unknown"
+      },
+      {
+        "id": "fr-fuel-71100019",
+        "address": "RN6",
+        "city": "Sevrey",
+        "priceMilliEurosPerLitre": 2299,
+        "observedAt": "2026-09-15T00:01:00+00:00",
+        "fetchedAt": "2026-10-02T03:06:07.894Z",
+        "freshness": "older-than-24h",
+        "distanceAlongRouteMeters": 342456,
+        "distanceFromRouteMeters": 1314,
+        "routeReachability": "unknown"
+      },
+      {
+        "id": "fr-fuel-71240009",
+        "address": "AUTOROUTE DU SOLEIL A6 - SENS PARIS / PROVINCE",
+        "city": "Saint-Ambreuil",
+        "priceMilliEurosPerLitre": 2328,
+        "observedAt": "2026-09-30T07:52:33+00:00",
+        "fetchedAt": "2026-10-02T03:06:07.894Z",
+        "freshness": "older-than-24h",
+        "distanceAlongRouteMeters": 348346,
+        "distanceFromRouteMeters": 1102,
+        "routeReachability": "unknown"
+      },
+      {
+        "id": "fr-fuel-71240008",
+        "address": "Autoroute A6",
+        "city": "Saint-Ambreuil",
+        "priceMilliEurosPerLitre": 2292,
+        "observedAt": "2026-10-01T12:39:32+00:00",
+        "fetchedAt": "2026-10-02T03:06:07.894Z",
+        "freshness": "reported-within-24h",
+        "distanceAlongRouteMeters": 348548,
+        "distanceFromRouteMeters": 93,
+        "routeReachability": "unknown"
+      }
+    ],
+    "sampledAreas": [
+      {
+        "progress": 0.25,
+        "radiusKm": 10,
+        "status": "ready",
+        "fetchedAt": "2026-10-02T03:06:07.578Z",
+        "totalReportedMatches": 2,
+        "truncated": false
+      },
+      {
+        "progress": 0.5,
+        "radiusKm": 10,
+        "status": "ready",
+        "fetchedAt": "2026-10-02T03:06:07.766Z",
+        "totalReportedMatches": 3,
+        "truncated": false
+      },
+      {
+        "progress": 0.75,
+        "radiusKm": 10,
+        "status": "ready",
+        "fetchedAt": "2026-10-02T03:06:07.894Z",
+        "totalReportedMatches": 9,
+        "truncated": false
+      }
+    ],
+    "privatePriceTicket": true,
+    "fetchedAt": "2026-10-02T03:06:07.578Z"
+  }
+}

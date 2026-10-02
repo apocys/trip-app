@@ -22,3 +22,16 @@ test('fuel stop points require the public source and valid reported geometry and
 test('fuel additions protect the stop cap and avoid exact duplicate station stops',()=>{
  assert.equal(canAddFuelStop(station,[]),true);const stop={point:fuelStationPoint(station)};assert.equal(canAddFuelStop(station,[stop]),false);assert.equal(canAddFuelStop(station,Array.from({length:8},()=>({point}))),false);assert.equal(canAddFuelStop({...station,coordinates:null},[]),false);
 });
+test('corridor requests require a current selected provider road and carry no caller geometry',async()=>{
+ const {fuelCorridorRequest}=await import('../public/fuel-search.mjs');
+ const now=Date.parse('2026-10-02T12:00:00Z'),snapshot={historical:false,selectedRouteId:'road-one',origin,destination,result:{status:'ready',dataMode:'provider-reference',providerMode:'configured',quoteToken:'r'.repeat(32),fetchedAt:new Date(now).toISOString(),quoteExpiresAt:new Date(now+900000).toISOString(),routes:[{id:'road-one',geometry:{type:'LineString',coordinates:[origin.coordinates,destination.coordinates]}}]}};
+ assert.deepEqual(fuelCorridorRequest(snapshot,'Gazole',{now}),{quoteToken:'r'.repeat(32),routeId:'road-one',fuel:'Gazole'});
+ for(const change of [s=>s.historical=true,s=>s.historical=undefined,s=>s.selectedRouteId='missing',s=>s.result.providerMode='demo',s=>s.result.dataMode='sample',s=>s.result.quoteToken='forged',s=>s.result.fetchedAt=new Date(now+1).toISOString(),s=>s.result.quoteExpiresAt=new Date(now).toISOString(),s=>s.result.fetchedAt=new Date(now-900000).toISOString()]){const invalid=structuredClone(snapshot);change(invalid);assert.equal(fuelCorridorRequest(invalid,'E10',{now}),null);}
+ assert.equal(fuelCorridorRequest(snapshot,'Kerosene',{now}),null);
+});
+test('fuel cost scope preserves sparse corridor provenance instead of claiming complete coverage',async()=>{
+ const {fuelPriceSearchScope}=await import('../public/fuel-search.mjs');
+ assert.equal(fuelPriceSearchScope({searchMode:'coordinates'}),true);
+ const corridor={searchMode:'corridor',scope:'sampled-road-areas',coverageComplete:false,status:'ready'};assert.equal(fuelPriceSearchScope(corridor),true);
+ for(const change of [r=>r.coverageComplete=true,r=>delete r.coverageComplete,r=>r.scope='full-road',r=>r.status='partial',r=>r.status='stale-cache']){const invalid={...corridor};change(invalid);assert.equal(fuelPriceSearchScope(invalid),false);}
+});

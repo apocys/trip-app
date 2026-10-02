@@ -1,0 +1,13 @@
+{
+  "score": 94,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": ["Added route progress and a sampled-area line beneath the existing fuel controls.", "French labels wrap at 320 px while retaining clear touch targets.", "The acceptance fixture intentionally blocks map tiles; source-backed fixture pins and road geometry remain visible."],
+  "suggestions": [],
+  "reasoning": "The new search retains the established green and cream map-led layout, compact icons and legible price hierarchy. EN 390 and FR 320 screenshots show the feature controls and complete fresh-station actions without overflow.",
+  "threshold": 90,
+  "threshold_passed": true,
+  "reference_images": ["docs/assets/fuel-mobile-preview.png"],
+  "generated_screenshots": ["work/qa-fuel-corridor/corridor-en-390.png", "work/qa-fuel-corridor/corridor-fr-320.png"],
+  "next_actions": ["Complete near-expiry and lifecycle browser acceptance", "Save final evidence without implying physical-phone or hosted acceptance"]
+}

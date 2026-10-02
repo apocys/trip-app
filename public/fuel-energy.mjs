@@ -1,3 +1,4 @@
+import {fuelPriceSearchScope} from './fuel-search.mjs';
 export const FUEL_ENERGY_SOURCE='https://www.prix-carburants.gouv.fr/rubrique/opendata/';
 const grades=['E10','SP95','SP98','E85','Gazole'];
 const token=value=>typeof value==='string'&&/^[A-Za-z0-9_-]{32}$/.test(value);
@@ -19,7 +20,7 @@ export function fuelEnergySourceExpiry(source,{now=Date.now()}={}){
 /** Fresh private source tickets only; later callbacks never mutate an existing ticket. */
 export function retainFuelEnergyResults(records,data,{now=Date.now()}={}){
  const retained=(Array.isArray(records)?records:[]).filter(row=>row.expiry>now).slice(-24).map(row=>structuredClone(row));
- if(!data||data.status!=='ready'||data.searchMode!=='coordinates'||data.reportedPricesOnly!==true||data.sourceUrl!==FUEL_ENERGY_SOURCE||!token(data.fuelToken)||!grades.includes(data.fuel)||!Array.isArray(data.eligibleStationIds)||!Array.isArray(data.stations)||retained.some(row=>row.fuelToken===data.fuelToken))return retained;
+ if(!data||data.status!=='ready'||!fuelPriceSearchScope(data)||data.reportedPricesOnly!==true||data.sourceUrl!==FUEL_ENERGY_SOURCE||!token(data.fuelToken)||!grades.includes(data.fuel)||!Array.isArray(data.eligibleStationIds)||!Array.isArray(data.stations)||retained.some(row=>row.fuelToken===data.fuelToken))return retained;
  const fetched=at(data.fetchedAt),ticketExpiry=at(data.fuelExpiresAt);
  if(!Number.isFinite(fetched)||fetched>now||!Number.isFinite(ticketExpiry)||Math.min(ticketExpiry,fetched+600000)<=now)return retained;
  const seen=new Set(),sources=[];

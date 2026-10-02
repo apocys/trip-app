@@ -1,0 +1,188 @@
+{
+  "checkedAt": "2026-10-02T03:14:04.302Z",
+  "baseRevision": "9f935a5",
+  "scope": "Road planner fuel candidate discovery; source integration and fixture web acceptance, not a hosted or physical-navigation release",
+  "checks": {
+    "nodeTests": 602,
+    "lintFiles": 168,
+    "typecheck": "PASS",
+    "webBuild": "PASS",
+    "whitespace": "PASS",
+    "nativeFixturesExcludedFromWebBuild": "PASS",
+    "independentReview": "No remaining material findings after evidence-expiry fix",
+    "visualVerdict": 94
+  },
+  "browser": {
+    "scope": "TEST ONLY served app, real server token registration and fuel-detour math, fixture OSRM/address/fuel providers; all external requests blocked",
+    "observations": [
+      {
+        "name": "Confirmed road and explicit sampled search",
+        "result": "pass",
+        "evidence": "No fuel call on mount, address selection, route creation or corridor selection. Corridor option appears only after a confirmed fresh road."
+      },
+      {
+        "name": "Three road areas, bounded evidence and real tickets",
+        "result": "pass",
+        "evidence": "The real server consumes the registered road token, makes three sequential 10 km fixture queries, filters off-road rows, deduplicates source identity and issues a fresh ticket only for eligible reports. Sparse coverage remains explicit."
+      },
+      {
+        "name": "Deliberate detour insertion and real routed estimate",
+        "result": "pass",
+        "evidence": "Compare opens the panel, selects the exact station and focuses an empty insertion control without calls. Submission cannot route until the user chooses insertion; explicit comparison reaches the actual fuel-detour service."
+      },
+      {
+        "name": "English and French touch layouts",
+        "result": "pass",
+        "evidence": "At 320, 390 and 1440 pixels there is no horizontal overflow; corridor Compare controls have 44 px targets and receive actual center-point hits."
+      },
+      {
+        "name": "Planned break, map pointers, ordered handoff and safe save",
+        "result": "pass",
+        "evidence": "Add preserves the existing break, inserts the evaluated source station, clears the road without rerouting and requires recheck. Four map pointers and three Organic Maps legs preserve order; Google receives both stops. Save retains addresses/source and excludes transient price/ticket evidence."
+      },
+      {
+        "name": "Late response isolation",
+        "result": "pass",
+        "evidence": "Explicit cancellation, grade, vehicle, chosen-road and address changes, and offline transition remove pending results; held fixture replies cannot restore them. Cancellation stops subsequent provider areas."
+      },
+      {
+        "name": "Partial and cached evidence stays discovery only",
+        "result": "pass",
+        "evidence": "An unavailable sample area or cached source data never receives a fuel comparison ticket or an enabled Compare action. A deliberate retry restores current source discovery."
+      },
+      {
+        "name": "Actual fuel evidence timer clears live cards",
+        "result": "pass",
+        "evidence": "Source fixture returns real server-bound fuel evidence with four seconds remaining. Waiting in real time clears cards and comparison eligibility while preserving the road and enabled retry, without renewing providers."
+      },
+      {
+        "name": "Local road expiry rejects a held response",
+        "result": "pass",
+        "evidence": "A registered road with three seconds remaining in its real source timestamp aborts held discovery on the actual browser timer, clears comparison eligibility and disables corridor selection. Releasing the source reply cannot restore it."
+      },
+      {
+        "name": "Runtime and motion scope",
+        "result": "pass",
+        "evidence": "Normal-motion loading is captured and reduced-motion layouts complete. No browser exceptions, passive GPS, live providers or paid requests were used."
+      }
+    ],
+    "counts": {
+      "fuel": 23,
+      "roads": 10,
+      "corridor": 13,
+      "detours": 1
+    },
+    "sourceResults": [
+      {
+        "status": "ready",
+        "searchMode": "corridor",
+        "scope": "sampled-road-areas",
+        "coverageComplete": false,
+        "stations": 10,
+        "hasTicket": true
+      },
+      {
+        "status": "partial",
+        "searchMode": "corridor",
+        "scope": "sampled-road-areas",
+        "coverageComplete": false,
+        "stations": 7,
+        "hasTicket": false
+      },
+      {
+        "status": "stale-cache",
+        "searchMode": "corridor",
+        "scope": "sampled-road-areas",
+        "coverageComplete": false,
+        "stations": 10,
+        "hasTicket": false
+      },
+      {
+        "status": "ready",
+        "searchMode": "corridor",
+        "scope": "sampled-road-areas",
+        "coverageComplete": false,
+        "stations": 10,
+        "hasTicket": true
+      },
+      {
+        "status": "ready",
+        "searchMode": "corridor",
+        "scope": "sampled-road-areas",
+        "coverageComplete": false,
+        "stations": 10,
+        "hasTicket": true
+      }
+    ]
+  },
+  "retainedBrowserChecks": {
+    "fuel": 11,
+    "fuelDetours": 13,
+    "fuelEnergy": 12,
+    "discovery": 12
+  },
+  "live": {
+    "artifact": "fuel-corridor-live-check.json",
+    "roadStatus": "ready",
+    "providerMode": "reference",
+    "source": "OSRM · FOSSGIS reference server",
+    "distanceMeters": 463890,
+    "fuelStatus": "ready",
+    "sampledAreas": 3,
+    "stations": 10,
+    "coverageComplete": false,
+    "paidCalls": 0
+  },
+  "sources": [
+    {
+      "file": "server/fuel-corridor.mjs",
+      "sha256": "32dcb1fe3a80afa29176ce50152ef1daf200b51a7dc802b71d2f5de5a0f81c54"
+    },
+    {
+      "file": "server/app.mjs",
+      "sha256": "168d06050ae59a26558a720a4b71ec6dd1dd0f03f06272d1c80e5580219a49ab"
+    },
+    {
+      "file": "server/live-trip.mjs",
+      "sha256": "5f0db8069c15df4ec9f974f1f432b93cdb1f9d5893d7e17eaca3429f3808773d"
+    },
+    {
+      "file": "server/fuel-detours.mjs",
+      "sha256": "e1497ff77ea62ce0ad59e4895f7461454d8a554871e8125b2c78a13ee1a92dfe"
+    },
+    {
+      "file": "public/fuel-search.mjs",
+      "sha256": "5f878b38600df5f2ce973d2533bd512a2370b1b6cfcac8b71bc1aae396935060"
+    },
+    {
+      "file": "public/fuel-ui.mjs",
+      "sha256": "23684fe5c55b604dce2474833ddd93d666296d316b75414992235d60cc9c4c22"
+    },
+    {
+      "file": "public/fuel-detour-ui.mjs",
+      "sha256": "7b938eb046225cfabf41e4b2feb001775cf377bbd70312ebbe6d4d854627f566"
+    },
+    {
+      "file": "public/fuel-energy.mjs",
+      "sha256": "1b35b05d266feae492d29e3d428c5c14e509c72472d6fa5056d8a07fedbec197"
+    },
+    {
+      "file": "public/app.js",
+      "sha256": "87338f6e22bab89b7a1f730a9306d4385233bc056f6f1ee2a83e32009c209f71"
+    },
+    {
+      "file": "public/sw.js",
+      "sha256": "42003b5d2029f574c3536f20a2d000f69698052fe5f23efa76711806faa0327f"
+    },
+    {
+      "file": "scripts/fuel-corridor-browser-check.mjs",
+      "sha256": "2e3a7bcbcb194ebfb76d1088f2d3ee975ea75d8ac8d9ba277ff31f57dbc9ff70"
+    }
+  ],
+  "limitations": [
+    "Three sampled 10 km areas leave road gaps; geometric proximity/order is not legal access, direction, range, driving time or a global price optimum",
+    "Fixture UI blocks external tiles/photos and calls no GPS/paid providers",
+    "Live integration used public landmarks and a development-only reference road; no production routing or hosted acceptance",
+    "No physical phone/map app launch, booking, payment, pump receipt or production deployment in this stage"
+  ]
+}

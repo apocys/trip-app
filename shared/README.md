@@ -475,3 +475,9 @@ Energy, joint journey and retained itinerary requests accept the exact `evSessio
 ## POST /api/charging-detours
 
 Source-bound comparison for one to three reported charging stations: [strict request/response and acceptance](../docs/CHARGING-COMPARISON.md). No client coordinates/prices or returned private tickets. Existing detour HTTP/body/origin/rate/cancellation guards apply.
+
+## POST `/api/fuel-corridor`
+
+Same-origin JSON: `{quoteToken,routeId,fuel}` only. The token identifies an unexpired server-registered provider road; caller geometry/coordinates are rejected. An explicit lookup samples at most three 10 km government-feed areas at 25/50/75% of geometric road length, keeps reported stations within roughly 3 km of its line and returns at most 20 in road order. No road/toll/provider cost request follows discovery automatically.
+
+Responses retain `searchMode: corridor`, `scope: sampled-road-areas`, `sortScope: route-progress`, `coverageComplete: false`, source/fuel/route identities, `queryCount`, each `sampledAreas` status/truncation/retrieval date and original station observation/retrieval dates. Station progress/distance are geometric estimates, not routed detours or legal-access proof. Fresh ready results may include a private eligible fuel-price ticket bound to that road; partial/stale rows are display-only. Cancellation stops remaining source probes; expiry invalidates quotes. [Detailed contract and limits](../docs/FUEL-CORRIDOR.md).
