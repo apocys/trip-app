@@ -84,7 +84,7 @@ The share sheet preserves user control over recipients. It accepts up to 12,000 
 - The current release needs a real HTTPS deployment, physical-device one-shot GPS/permission checks, completed share targets, physical notification delivery, WebKit offline behavior and external map-app opening/ordered-leg acceptance. Simulator compilation does not prove those behaviors. Continuous fix delivery, embedded turn/waypoint/reroute and audio/idle checks remain prototype gaps, separate from current external-navigation acceptance.
 - Release signing, team/bundle ownership, production support/privacy URLs, full accessibility review, store screenshots and App Store review are not completed. No signed archive was produced or uploaded.
 - Apple requires useful functionality beyond a repackaged website; native capabilities alone do not guarantee acceptance. See [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/#minimum-functionality).
-- Android SDK/Gradle were absent in this environment. Android currently uses the web/PWA path; there is no claimed Android native binary.
+- At the initial iOS stage, Android tooling was absent. The Android container and APK evidence delivered subsequently are recorded below.
 
 Implementation references: [WebKit app-bound domains](https://webkit.org/blog/10882/app-bound-domains/), [reply-capable bridge](https://developer.apple.com/documentation/webkit/wkscriptmessagehandlerwithreply), [When In Use location](https://developer.apple.com/documentation/corelocation/cllocationmanager/requestwheninuseauthorization()), [foreground notification delivery](https://developer.apple.com/documentation/usernotifications/unusernotificationcenterdelegate/usernotificationcenter(_:willpresent:withcompletionhandler:)).
 
@@ -94,7 +94,7 @@ Implementation references: [WebKit app-bound domains](https://webkit.org/blog/10
 
 ## Android container — 1 October 2026
 
-`native/android/app` now supplies a dependency-free Java/platform-WebView container, package `app.miloroute`, minimum Android 8/API 26 and compile/target API 36. It uses the supplied Milo poster and app icon unchanged, cream/green loading, connection and retry states, English/French text, reduced animation when the system animation scale is zero, and system/keyboard insets. Google Maps/Waze remain the main driving handoffs. Organic Maps is a basic, independently installed per-leg alternative; canonical HTTPS `/route` intents target only `app.organicmaps`, with no browser fallback. The app does not embed Organic Maps, download regional maps or provide traffic.
+`native/android/app` now supplies a dependency-free Java/platform-WebView container, package `app.miloroute`, minimum Android 8/API 26 and compile/target API 36. It uses the supplied Milo poster and app icon unchanged, cream/green loading, connection and retry states, English/French text, reduced animation when the system animation scale is zero, and system/keyboard insets. Google Maps/Waze remain the main driving handoffs. Organic Maps is a basic, independently installed per-leg alternative; canonical HTTPS `/route` intents try only `app.organicmaps`, then the official direct-download package `app.organicmaps.web`, with no browser fallback. The app does not embed Organic Maps, download regional maps or provide traffic.
 
 The [current Play target policy](https://support.google.com/googleplay/android-developer/answer/11926878), checked 1 October 2026, requires API 36 for new mobile apps and updates. Target compliance alone does not establish store acceptance. The source builds an APK using installed platform tools; a production signing identity, [App Bundle/store packaging](https://developer.android.com/guide/app-bundle), account and physical-phone acceptance remain open. No new dependencies or SDK downloads were introduced.
 
@@ -117,6 +117,33 @@ The main-frame bridge uses platform `WebMessagePort`, delivered only to the exac
 Android advertises `location`, `share`, `notifications`, `haptics`, `external`, with `platform:'android'`. It does not advertise `locationWatch`. One-shot GPS uses explicit native consent, foreground fine/coarse permission, a twenty-second deadline and post-request elapsed-time validation; it stops after a valid result, cancellation or backgrounding. The system permission sheet suspends the bridge until the activity resumes; stopping the activity revokes pending actions. No background permission, tracking or device-location storage is included. Runtime permission-controller behavior and actual sensor accuracy still need phone acceptance.
 
 Sharing opens the native chooser and returns `{presented:true,shared:false}`: chooser presentation does not prove transmission. Web feedback is “Sharing options opened” / “Options de partage ouvertes”. Reminders need explicit native content consent and notification permission. They replace one local inexact alarm, with delays from five seconds to twenty-four hours; Android can delay delivery for battery management. There is no exact-alarm permission, boot rescheduling, remote push or unattended trip tracking. See [Android alarm behavior](https://developer.android.com/develop/background-work/services/alarms). Haptics are optional and throttled. Safe external HTTPS links and telephone dialing are user actions; no direct-call permission is requested.
+
+### Organic Maps Android launch and return — 2 October 2026
+
+The genuine [official 2026.09.29-32 direct-download APK](https://github.com/organicmaps/organicmaps/releases/tag/2026.09.29-32-android) has package `app.organicmaps.web`. Its signature was checked with `apksigner`; the runner independently matched the installed 63,888,223-byte APK and SHA256 before touching the fixture. The first real installed test failed at assertion 47 because Miloroute targeted only the standard package. The production repair tries exactly the standard package followed by this official web package, with the original URI and trusted-page checks intact.
+
+An exclusively owned Android 16/API 36 emulator then passed **66 missing-app assertions** and **110 installed-app assertions**. Genuine fixture touches exported Tour Eiffel → Arc de Triomphe → Musée du Louvre as two ordered legs through the real navigation-link builder and native bridge. Both actual Organic Maps launches were observed in OS task/window state; Back returned to the visible Miloroute page, a fresh native channel and a separate explicit haptic action. The missing-app case returned `opened:false`, tried both official packages without a browser fallback and kept the existing page/channel usable.
+
+One actual first-use Organic Maps location prompt was denied through its verified visible Android button. No permission was granted, terms accepted, onboarding completed or map download requested. The receiving app's **startup/splash** was captured; this proves launch and return, not route parsing/calculation, downloaded maps or driving. The canonical store package was absent in this controlled fallback test. Physical phones, store-package handling, iOS links and actual guidance still need acceptance.
+
+The opt-in runner refuses any other device serial/AVD, locked state, foreground app, APK hash, fixture origin or package. It records real unblocked intents and exact package order, fails on unknown dialogs, removes stale PASS artifacts and bounds logs/screenshots. Test fixtures/classes/trust are absent from the web distribution and rebuilt ordinary debug/unsigned release APKs. **680 Node tests**, **90 native host checks**, typecheck, 176-file hygiene and builds passed; the native-only change did not rerun the retained 143 browser groups. The owned emulator, port reverse, fixture server and eight temporary TLS files were removed; the pre-existing emulator was preserved. No service was deployed.
+
+Reproduce only with a fresh dedicated SDK API 36 emulator named `miloroute_maps_qa_20261002` on serial `emulator-5556`, already awake/unlocked, with the standard Organic Maps package absent. Use the short-lived loopback certificates from the sharing reproduction below. All APKs, certificates and logs stay under ignored `work/`. Start the first fixture, then build and run from another terminal:
+
+```sh
+node native/android/tests/share-fixture.mjs --scenario organic-absent \
+  --key "$PWD/work/android-share-fixture/key.pem" --cert "$PWD/work/android-share-fixture/cert.pem"
+
+node native/android/scripts/build.mjs --instrumentation \
+  --origin https://127.0.0.1:4444 --host 127.0.0.1 \
+  --fixture-ca "$PWD/work/android-share-fixture/ca.pem"
+adb -s emulator-5556 reverse tcp:4444 tcp:4444
+ANDROID_SERIAL=emulator-5556 node native/android/scripts/organic-runtime.mjs --scenario organic-absent
+```
+
+Stop only that fixture and restart it with `--scenario organic-return`. Install the exact pinned official APK only on that owned emulator, then run the runner with `--scenario organic-return`; a different release safely fails the pin. Keep the standard package absent to test the documented fallback. Do not pre-accept Organic Maps onboarding or permissions. Preserve evidence before rebuilding ordinary APKs; remove only the owned test device and fixture files afterward. The runner never downloads or installs Organic Maps automatically.
+
+[Verification record](assets/android-organic-verification.json), [actual startup](assets/android-organic-startup.png), [real location prompt](assets/android-organic-location-prompt.png), [returned Miloroute page](assets/android-organic-return.png) and [missing-app result](assets/android-organic-absent.png) retain the scoped evidence.
 
 ### Android verification boundaries
 

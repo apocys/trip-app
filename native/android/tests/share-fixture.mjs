@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 import {buildNavigationHandoffs,navigationShareText} from '../../../public/navigation.mjs';
 import {deviceFixturePage} from './device-fixture.mjs';
+import {organicFixturePage} from './organic-fixture.mjs';
 
 export function shareFixturePage(session) {
   const handoff=buildNavigationHandoffs({origin:{label:'TEST ONLY Tour Eiffel',coordinates:[2.2945,48.8584]},destination:{label:'TEST ONLY Promenade des Anglais',coordinates:[7.2619,43.6944]},stops:[
@@ -35,9 +36,10 @@ window.addEventListener('miloroute-native-ready',()=>{positive.readyCount++;post
 }
 
 export async function createShareFixture({key,cert,scenario='share-return'}) {
-  if(!['share-return','location-reminder','reminder-cancel'].includes(scenario))throw new Error('Unknown TEST ONLY native fixture scenario');
-  const fixture=scenario==='share-return'?'android-share-v1':'android-capabilities-v1';
-  const buildPage=scenario==='share-return'?shareFixturePage:deviceFixturePage;
+  if(!['share-return','location-reminder','reminder-cancel','organic-absent','organic-return'].includes(scenario))throw new Error('Unknown TEST ONLY native fixture scenario');
+  const organic=scenario.startsWith('organic-');
+  const fixture=organic?'android-organic-v1':scenario==='share-return'?'android-share-v1':'android-capabilities-v1';
+  const buildPage=organic?organicFixturePage:scenario==='share-return'?shareFixturePage:deviceFixturePage;
   let session=null,revision=0,report={testOnly:true,fixture,nativeReady:false};
   const json=(response,status,value)=>{response.writeHead(status,{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'});response.end(JSON.stringify(value));};
   return https.createServer({key,cert},async(request,response)=>{
@@ -66,7 +68,7 @@ export async function createShareFixture({key,cert,scenario='share-return'}) {
 
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const args=process.argv.slice(2);
-  if(![4,6].includes(args.length)||args[0]!=='--key'||args[2]!=='--cert'||args.length===6&&args[4]!=='--scenario')throw new Error('TEST ONLY: use --key /absolute/test-key.pem --cert /absolute/test-cert.pem [--scenario location-reminder|reminder-cancel]');
+  if(![4,6].includes(args.length)||args[0]!=='--key'||args[2]!=='--cert'||args.length===6&&args[4]!=='--scenario')throw new Error('TEST ONLY: use --key /absolute/test-key.pem --cert /absolute/test-cert.pem [--scenario location-reminder|reminder-cancel|organic-absent|organic-return]');
   if(!args[1].startsWith('/')||!args[3].startsWith('/'))throw new Error('Fixture certificate paths must be absolute');
   const scenario=args[5]??'share-return';
   const server=await createShareFixture({key:await readFile(args[1]),cert:await readFile(args[3]),scenario});

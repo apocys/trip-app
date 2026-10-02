@@ -1,6 +1,6 @@
 # Navigation integration decision
 
-Updated 1 October 2026 after the user's direction: **Miloroute plans the trip; Google Maps, Waze, Apple Maps or Organic Maps handle driving.** We do not need to compete with their traffic-aware navigation. The default product flow delegates driving and provides basic Organic Maps support through installed-app links.
+Updated 2 October 2026 after the user's direction: **Miloroute plans the trip; Google Maps, Waze, Apple Maps or Organic Maps handle driving.** We do not need to compete with their traffic-aware navigation. The default product flow delegates driving and provides basic Organic Maps support through installed-app links.
 
 ## Delivered handoff
 
@@ -41,4 +41,6 @@ Verify actual receiving-app installation and route/stop transfer on physical iOS
 
 Organic Maps absent-app guard (final integration): browser actions use the installed-app `om://route` format and keep the official Get-app link visible. The iOS bridge receives the fixed HTTPS universal link and uses `universalLinksOnly`, returning unavailable rather than opening an unrelated browser map; unavailable feedback appears inside the navigation dialog. A live desktop check of the provider's HTTPS `/route` fallback exposed an unrelated map, so that fallback is not used as a browser route preview. Installed-app handling and downloaded maps still require physical-device verification. No SDK or custom-scheme access was added to the native bridge.
 
-The Android container now targets canonical HTTPS Organic Maps `/route` intents only to `app.organicmaps`. Absent handlers return unavailable and keep the current bridge usable. Alternate/encoded Organic Maps paths are refused rather than sent to a browser. This is basic installed-app support; physical route/return/offline-map acceptance remains open. [Android implementation evidence](NATIVE.md#android-container--1-october-2026).
+The Android container tries canonical HTTPS Organic Maps `/route` intents only with `app.organicmaps`, then `app.organicmaps.web`. The latter is the package in the [official direct-download release tested on 2 October](https://github.com/organicmaps/organicmaps/releases/tag/2026.09.29-32-android). The first real installed-app test exposed the missing second package; the corrected handoff passed two ordered launches and genuine Back returns on an isolated API 36 emulator. Each return restored the native channel and a separate explicit action. A real first-use Organic Maps location prompt was denied. The screenshots show startup, not a calculated route; onboarding, map preparation and physical navigation remain unverified. [Exact acceptance and limits](NATIVE.md#organic-maps-android-launch-and-return--2-october-2026).
+
+Absent handlers return unavailable and keep the current bridge usable. Alternate/encoded Organic Maps paths are refused rather than sent to a browser. No SDK, binary map redistribution, traffic feed or new package dependency is involved.

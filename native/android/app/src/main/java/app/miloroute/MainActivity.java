@@ -437,7 +437,16 @@ public final class MainActivity extends Activity {
         URI uri = NativeURLPolicy.externalURL(value);
         if (!trustedActive() || uri == null) return false;
         Intent intent = new Intent("tel".equals(uri.getScheme()) ? Intent.ACTION_DIAL : Intent.ACTION_VIEW, Uri.parse(uri.toString()));
-        if (NativeURLPolicy.isOrganicRoute(uri)) intent.setPackage("app.organicmaps");
+        if (NativeURLPolicy.isOrganicRoute(uri)) {
+            // The official direct-download release has a separate Android package.
+            for (String name : new String[] {"app.organicmaps", "app.organicmaps.web"}) {
+                if (!trustedActive()) return false;
+                intent.setPackage(name);
+                try { startActivity(intent); return true; }
+                catch (ActivityNotFoundException | SecurityException error) { /* Try the other official package. */ }
+            }
+            return false;
+        }
         try { startActivity(intent); return true; }
         catch (ActivityNotFoundException | SecurityException error) { return false; }
     }

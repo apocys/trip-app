@@ -87,6 +87,8 @@ Test a confirmed multi-stop trip on supported phones. Google links preserve all 
 
 Organic Maps handoff uses installed-app browser links and native HTTPS universal-link handling, not an SDK or redistributed map binaries. Confirm the installed app and regional maps separately; no map-download, offline readiness or automatic full-trip navigation is guaranteed. Native SDK/data-package licensing is not a prerequisite for this simple link. Current readiness addresses planner configuration and external navigation, while booking/cost/provider/native-store gates remain separate.
 
+Android now supports both official package names and has real API 36 emulator evidence for missing-app feedback and two ordered launches/returns with the pinned direct-download release. One first-use location prompt was denied; only startup was reached. This closes that emulator dispatch/return gap, while store-package, route/entrance acceptance, regional map preparation and physical guidance remain open. [Exact evidence](NATIVE.md#organic-maps-android-launch-and-return--2-october-2026). No production host, signer or account was activated.
+
 Secondary replay is explicitly simulated at 6× and starts no device GPS. Retained live-GPS controller/watch tests are historical prototype evidence; they do not establish current embedded navigation or impose a physical embedded-driving acceptance gate on this scope.
 
 ## Historical map-led infrastructure verification

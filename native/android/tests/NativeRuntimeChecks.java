@@ -18,6 +18,7 @@ import android.location.Location;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.PowerManager;
+import android.os.ParcelFileDescriptor;
 import android.os.SystemClock;
 import android.service.notification.StatusBarNotification;
 import android.view.InputDevice;
@@ -37,6 +38,8 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
+import java.util.ArrayList;
+import org.json.JSONArray;
 import org.json.JSONObject;
 import org.json.JSONTokener;
 
@@ -369,6 +372,225 @@ public final class NativeRuntimeChecks extends Instrumentation {
     }
     private void phase(String name) {
         Bundle progress = new Bundle(); progress.putString("phase", name); sendStatus(0, progress);
+    }
+    private JSONObject organicPositive(String scenario) throws Exception {
+        JSONObject report = fixtureReport(), positive = report.optJSONObject("positive");
+        if (!report.optBoolean("testOnly") || !"android-organic-v1".equals(report.optString("fixture"))
+                || positive == null || !positive.optBoolean("testOnly") || !scenario.equals(positive.optString("scenario")))
+            throw new AssertionError("Unexpected TEST ONLY Organic Maps report");
+        return positive;
+    }
+    private JSONObject waitOrganicAction(String scenario, String name, int calls, int ready) throws Exception {
+        long deadline = SystemClock.elapsedRealtime() + 8000;
+        JSONObject positive = new JSONObject();
+        do {
+            positive = organicPositive(scenario);
+            JSONObject action = positive.optJSONObject(name);
+            if (action != null && action.optInt("calls") == calls && !action.isNull("error"))
+                throw new AssertionError("Organic Maps " + name + " action failed: " + action.optString("error"));
+            if (action != null && action.optInt("calls") == calls && action.optJSONObject("result") != null
+                    && positive.optInt("readyCount") >= ready) return positive;
+            SystemClock.sleep(100);
+        } while (SystemClock.elapsedRealtime() < deadline);
+        throw new AssertionError("Organic Maps action/returned readiness did not settle: " + positive);
+    }
+    private boolean organicInstalled(String name) throws Exception {
+        if (!"app.organicmaps".equals(name) && !"app.organicmaps.web".equals(name))
+            throw new AssertionError("Package inspection requires an exact official map package");
+        // Read-only shell package inspection avoids Android11 caller package-visibility filtering.
+        ParcelFileDescriptor descriptor = getUiAutomation().executeShellCommand("pm path " + name);
+        try (InputStream input = new ParcelFileDescriptor.AutoCloseInputStream(descriptor); ByteArrayOutputStream bytes = new ByteArrayOutputStream()) {
+            byte[] buffer = new byte[1024]; int count;
+            while ((count = input.read(buffer)) != -1) {
+                bytes.write(buffer,0,count); if (bytes.size() > 8192) throw new AssertionError("Package path readback exceeded its bound");
+            }
+            String value = bytes.toString("UTF-8").trim();
+            if (value.isEmpty()) return false;
+            for (String line : value.split("\\r?\\n")) if (!line.startsWith("package:/") || !line.endsWith(".apk"))
+                throw new AssertionError("Package path readback did not identify an installed APK");
+            return true;
+        }
+    }
+    private String waitActivePackage(String expected) {
+        long deadline = SystemClock.elapsedRealtime() + 8000;
+        String actual;
+        do { actual = activePackage(); if (expected.equals(actual)) return actual; SystemClock.sleep(100); }
+        while (SystemClock.elapsedRealtime() < deadline);
+        return actual;
+    }
+    private JSONObject denyOrganicFirstLocation(String organicPackage, Bundle output) throws Exception {
+        AccessibilityServiceInfo service = getUiAutomation().getServiceInfo();
+        service.flags |= AccessibilityServiceInfo.FLAG_REPORT_VIEW_IDS;
+        getUiAutomation().setServiceInfo(service); getUiAutomation().clearCache();
+        AccessibilityNodeInfo window = getUiAutomation().getRootInActiveWindow(), button = null;
+        try {
+            String owner = window == null || window.getPackageName() == null ? "" : window.getPackageName().toString();
+            check(window != null && ("com.google.android.permissioncontroller".equals(owner) || "com.android.permissioncontroller".equals(owner))
+                    && (containsText(window,"Allow Organic Maps to access this device’s location?")
+                        || containsText(window,"Allow Organic Maps to access this device's location?")),
+                    "optional first-launch window is the exact Organic Maps OS location prompt");
+            for (String namespace : new String[]{"com.google.android.permissioncontroller","com.android.permissioncontroller"}) {
+                java.util.List<AccessibilityNodeInfo> nodes = window.findAccessibilityNodeInfosByViewId(namespace + ":id/permission_deny_button");
+                for (AccessibilityNodeInfo node : nodes) {
+                    String text = node.getText() == null ? "" : node.getText().toString();
+                    if (button == null && node.isVisibleToUser() && node.isEnabled() && node.isClickable()
+                            && ("Don’t allow".equals(text) || "Don't allow".equals(text))) button = node;
+                    else node.recycle();
+                }
+            }
+            check(button != null, "only the exact visible enabled OS Don't allow button may be touched");
+            String id = button.getViewIdResourceName(), text = button.getText().toString();
+            output.putString("organicPermissionScreenshot",capture("android-organic-location-prompt.png"));
+            check(owner.equals(activePackage()) && button.refresh() && button.isVisibleToUser() && button.isEnabled() && button.isClickable()
+                    && id.equals(button.getViewIdResourceName()) && text.contentEquals(button.getText())
+                    && (containsText(window,"Allow Organic Maps to access this device’s location?")
+                        || containsText(window,"Allow Organic Maps to access this device's location?")),
+                    "exact Organic Maps location denial remains visible immediately before genuine touch");
+            Rect bounds = new Rect(); button.getBoundsInScreen(bounds);
+            check(!bounds.isEmpty() && bounds.left >= 0 && bounds.top >= 0, "OS denial has measured visible screen bounds");
+            tapPosition(new float[]{bounds.exactCenterX(),bounds.exactCenterY()},"Organic Maps OS location denial");
+            check(organicPackage.equals(waitActivePackage(organicPackage)), "denying optional location returns to the exact installed Organic Maps package");
+            return new JSONObject().put("observed",true).put("denied",true).put("controller",owner).put("buttonId",id)
+                    .put("buttonText",text).put("appPackage",organicPackage).put("permission","location");
+        } finally { if (button != null) button.recycle(); if (window != null) window.recycle(); }
+    }
+    private void organicHandoff(Bundle output, String scenario) throws Exception {
+        boolean installed = "organic-return".equals(scenario);
+        check("emulator-5556".equals(arguments.getString("emulator_serial")) && Build.VERSION.SDK_INT == 36
+                && "miloroute_maps_qa_20261002".equals(arguments.getString("avd_name")),
+                "map scenario requires the exact exclusively owned API36 disposable AVD");
+        String organicPackage = arguments.getString("organic_package", "app.organicmaps");
+        check("app.organicmaps".equals(organicPackage) || "app.organicmaps.web".equals(organicPackage),
+                "installed map package is in the exact official allowlist");
+        check(!organicInstalled("app.organicmaps") && (installed ? "app.organicmaps.web".equals(organicPackage) && organicInstalled(organicPackage) : !organicInstalled("app.organicmaps.web")),
+                installed ? "declared official Organic Maps package is really installed" : "both official Organic Maps packages are absent");
+        requireVisibleNativePage();
+        JSONObject visible = readPage("({origin:location.origin,marker:document.body.innerText.includes('TEST ONLY')})");
+        check(BuildConfig.APP_ORIGIN.equals(visible.optString("origin")) && visible.optBoolean("marker"),
+                "visible Organic Maps fixture has exact trusted origin and TEST ONLY marker");
+        JSONObject positive = organicPositive(scenario);
+        JSONArray legs = positive.getJSONArray("legs");
+        check(legs.length() == 2 && positive.optInt("readyCount") >= 1
+                && positive.getJSONObject("first").optInt("calls") == 0 && positive.getJSONObject("second").optInt("calls") == 0
+                && positive.getJSONObject("haptic").optInt("calls") == 0, "map fixture starts with two ordered legs and no native actions");
+        String[] labels = {"Tour Eiffel, Paris", "Arc de Triomphe, Paris", "Musée du Louvre, Paris"};
+        String[] coordinates = {"48.8584,2.2945", "48.8738,2.295", "48.8606,2.3364"};
+        String[] urls = new String[2];
+        for (int index = 0; index < 2; index++) {
+            JSONObject leg = legs.getJSONObject(index); urls[index] = leg.getString("url");
+            android.net.Uri uri = android.net.Uri.parse(urls[index]);
+            check("https".equals(uri.getScheme()) && "omaps.app".equals(uri.getHost()) && "/route".equals(uri.getPath())
+                    && uri.getPort() == -1 && uri.getFragment() == null && uri.getUserInfo() == null
+                    && coordinates[index].equals(uri.getQueryParameter("sll")) && coordinates[index + 1].equals(uri.getQueryParameter("dll"))
+                    && labels[index].equals(uri.getQueryParameter("saddr")) && labels[index + 1].equals(uri.getQueryParameter("daddr"))
+                    && "vehicle".equals(uri.getQueryParameter("type")) && uri.getQueryParameterNames().size() == 5
+                    && labels[index].equals(leg.getJSONObject("origin").optString("label"))
+                    && labels[index + 1].equals(leg.getJSONObject("destination").optString("label")),
+                    "fixture leg " + (index + 1) + " preserves the exact public-landmark route order");
+        }
+        final ArrayList<Intent> attempts = new ArrayList<>();
+        Instrumentation.ActivityMonitor monitor = new Instrumentation.ActivityMonitor() {
+            @Override public Instrumentation.ActivityResult onStartActivity(Intent intent) {
+                synchronized (attempts) { attempts.add(new Intent(intent)); }
+                return null; // Observe the genuine dispatch; never intercept, block or fabricate a result.
+            }
+        };
+        JSONArray dispatched = new JSONArray(), observations = new JSONArray();
+        JSONObject screenshots = new JSONObject();
+        JSONObject permissionDenial = new JSONObject().put("observed",false).put("denied",false);
+        addMonitor(monitor);
+        try {
+            int ready = positive.optInt("readyCount");
+            int count = installed ? 2 : 1;
+            for (int index = 0; index < count; index++) {
+                final int leg = index + 1;
+                int before;
+                synchronized (attempts) { before = attempts.size(); }
+                int generation = ((Integer) field("channelGeneration")).intValue();
+                tapFixtureButton(index == 0 ? "organic-first" : "organic-second");
+                if (installed) {
+                    String openedPackage = waitActivePackage(organicPackage);
+                    if (index == 0 && ("com.google.android.permissioncontroller".equals(openedPackage) || "com.android.permissioncontroller".equals(openedPackage))) {
+                        permissionDenial = denyOrganicFirstLocation(organicPackage,output);
+                        openedPackage = activePackage();
+                    }
+                    check(organicPackage.equals(openedPackage), "actual installed Organic Maps is foreground for leg " + leg);
+                    long deadline = SystemClock.elapsedRealtime() + 3000;
+                    JSONObject paused;
+                    do { paused = state(); if (!paused.optBoolean("foreground") && !paused.optBoolean("port")) break; SystemClock.sleep(100); }
+                    while (SystemClock.elapsedRealtime() < deadline);
+                    check(!paused.optBoolean("foreground") && !paused.optBoolean("port") && ((Long) field("gestureTime")) == 0L,
+                            "map departure genuinely paused Miloroute and revoked its channel for leg " + leg);
+                    screenshots.put(index == 0 ? "first" : "second", capture("android-organic-leg-" + leg + ".png"));
+                    phase("organic-leg-" + leg + "-opened");
+                    SystemClock.sleep(1200); // Keep the observed window available for the host's actual OS task readback.
+                    check(organicPackage.equals(activePackage()), "one Back will target only the verified Organic Maps window");
+                    long time = SystemClock.uptimeMillis();
+                    check(getUiAutomation().injectInputEvent(new KeyEvent(time,time,KeyEvent.ACTION_DOWN,KeyEvent.KEYCODE_BACK,0),true),
+                            "verified Organic Maps Back down delivered for leg " + leg);
+                    check(getUiAutomation().injectInputEvent(new KeyEvent(time,SystemClock.uptimeMillis(),KeyEvent.ACTION_UP,KeyEvent.KEYCODE_BACK,0),true),
+                            "verified Organic Maps Back up delivered for leg " + leg);
+                    check("app.miloroute".equals(waitActivePackage("app.miloroute")), "one genuine Back returned to Miloroute for leg " + leg);
+                    requireVisibleNativePage();
+                    positive = waitOrganicAction(scenario,index == 0 ? "first" : "second",1,ready + 1);
+                    check(positive.getJSONObject(index == 0 ? "first" : "second").getJSONObject("result").optBoolean("opened"),
+                            "genuine map dispatch returned opened true for leg " + leg);
+                    ready = positive.optInt("readyCount");
+                    observations.put(new JSONObject().put("leg",leg).put("opened",paused).put("returned",state()).put("activePackage",organicPackage));
+                } else {
+                    positive = waitOrganicAction(scenario,"first",1,ready);
+                    JSONObject reply = positive.getJSONObject("first").getJSONObject("result");
+                    check(reply.has("opened") && !reply.getBoolean("opened"), "absent installed map returns opened false without a browser fallback");
+                    requireVisibleNativePage();
+                    check("app.miloroute".equals(activePackage()) && ((Integer) field("channelGeneration")).intValue() == generation
+                            && positive.optInt("readyCount") == ready, "missing map keeps the original foreground page and native channel");
+                    observations.put(new JSONObject().put("leg",leg).put("returned",state()));
+                }
+                synchronized (attempts) {
+                    int added = attempts.size() - before;
+                    check(added == 2 && "app.organicmaps".equals(attempts.get(before).getPackage())
+                            && "app.organicmaps.web".equals(attempts.get(before + 1).getPackage()),
+                            "map leg " + leg + " tries the absent standard package then the exact official web package only");
+                    for (int position = before; position < attempts.size(); position++) {
+                        Intent attempt = attempts.get(position); String target = attempt.getPackage();
+                        check(Intent.ACTION_VIEW.equals(attempt.getAction()) && urls[index].equals(attempt.getDataString())
+                                && ("app.organicmaps".equals(target) || "app.organicmaps.web".equals(target)),
+                                "actual unblocked intent preserves the exact route URI and official map package");
+                        dispatched.put(new JSONObject().put("leg",leg).put("action",attempt.getAction()).put("package",target).put("url",attempt.getDataString()));
+                    }
+                    if (installed) check(organicPackage.equals(attempts.get(attempts.size()-1).getPackage()), "final dispatch targets the actually foreground installed package");
+                }
+                tapFixtureButton("organic-haptic");
+                positive = waitOrganicAction(scenario,"haptic",leg,ready);
+                check(positive.getJSONObject("haptic").getJSONObject("result").opt("performed") instanceof Boolean,
+                        "separate genuine native action works after map attempt " + leg);
+            }
+            JSONObject rendered = readPage("JSON.parse(document.getElementById('status').textContent)");
+            check(rendered.optInt("readyCount") == positive.optInt("readyCount")
+                    && rendered.getJSONObject("haptic").optInt("calls") == (installed ? 2 : 1)
+                    && rendered.getJSONObject("first").getJSONObject("result").getBoolean("opened") == installed
+                    && (!installed || rendered.getJSONObject("second").getJSONObject("result").getBoolean("opened")),
+                    "visible fixture results match the genuine map and post-return native replies");
+            String expectedVisible = installed ? "Both map legs opened · Native return checked" : "Map app missing · Native return checked";
+            JSONObject visibleResult = readPage("({text:document.getElementById('result').textContent})");
+            check(expectedVisible.equals(visibleResult.optString("text")), "visible compact result honestly describes map launch and native return");
+            CountDownLatch drawn = new CountDownLatch(1);
+            inspect(() -> {
+                try {
+                    WebView view = (WebView) field("web");
+                    view.postVisualStateCallback(SystemClock.uptimeMillis(),new WebView.VisualStateCallback() {
+                        @Override public void onComplete(long requestId) { view.postOnAnimation(() -> view.postOnAnimation(drawn::countDown)); }
+                    });
+                } catch (Exception error) { throw new IllegalStateException(error); }
+            });
+            check(drawn.await(5,TimeUnit.SECONDS), "returned map fixture visual state settled before the final screenshot");
+            requireVisibleNativePage();
+            positive.put("dispatches",dispatched).put("nativeObservations",observations).put("installedApp",installed).put("launchOnly",true)
+                    .put("permissionDenial",permissionDenial).put("permissionsDenied",permissionDenial.optBoolean("denied") ? 1 : 0);
+            output.putString("positiveReport",positive.toString());
+            if (installed) output.putString("organicScreenshots",screenshots.toString());
+            output.putString("screenshot",capture(installed ? "android-organic-return.png" : "android-organic-absent.png"));
+        } finally { removeMonitor(monitor); }
     }
     private void requireDeviceEnvironment() {
         check("emulator-5556".equals(arguments.getString("emulator_serial")) && Build.VERSION.SDK_INT >= 35 && Build.VERSION.SDK_INT <= 36,
@@ -703,7 +925,8 @@ public final class NativeRuntimeChecks extends Instrumentation {
         Bundle result = new Bundle();
         try {
             String scenario = arguments.getString("scenario", "passive");
-            if (!"passive".equals(scenario) && !"share-return".equals(scenario) && !"location-reminder".equals(scenario) && !"reminder-cancel".equals(scenario)) throw new AssertionError("Unknown runtime scenario");
+            if (!"passive".equals(scenario) && !"share-return".equals(scenario) && !"location-reminder".equals(scenario) && !"reminder-cancel".equals(scenario)
+                    && !"organic-absent".equals(scenario) && !"organic-return".equals(scenario)) throw new AssertionError("Unknown runtime scenario");
             if (!"passive".equals(scenario)) requirePositiveEnvironment();
             if ("location-reminder".equals(scenario) || "reminder-cancel".equals(scenario)) requireDeviceEnvironment();
             if ("reminder-cancel".equals(scenario)) check(Build.VERSION.SDK_INT==36,"reminder cancellation runs on the owned API36 emulator");
@@ -724,6 +947,11 @@ public final class NativeRuntimeChecks extends Instrumentation {
                 shareReturn(result); result.putString("mode", "share-return-fixture");
                 result.putInt("checks", checks); result.putString("result", "PASS");
                 finish(Activity.RESULT_OK, result); return;
+            }
+            if ("organic-absent".equals(scenario) || "organic-return".equals(scenario)) {
+                organicHandoff(result,scenario); result.putString("mode",scenario+"-fixture");
+                result.putInt("checks",checks); result.putString("result","PASS");
+                finish(Activity.RESULT_OK,result); return;
             }
             getUiAutomation().waitForIdle(500, 5000);
             Bitmap screenshot = getUiAutomation().takeScreenshot();

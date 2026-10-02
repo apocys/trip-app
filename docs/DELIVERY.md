@@ -454,6 +454,16 @@ Foundation browser integration tests used a deterministic, explicitly named fuel
 
 ## How to reproduce
 
+### Organic Maps installed-app acceptance — 2 October 2026
+
+A real official APK exposed a missed package variant: the direct download is `app.organicmaps.web`, while Miloroute tried only `app.organicmaps`. The installed test failed before the receiving app became foreground. The corrected native handoff keeps the exact URI/origin/gesture contract and tries only those two packages in order.
+
+Fresh isolated API 36 runs passed **66 missing-app** and **110 installed-app assertions**, including both ordered public-landmark legs, actual OS foreground state, genuine Back returns, renewed native channels and separate native actions. The exact installed APK size/hash matched the signed official release. The test denied one genuine Organic Maps location prompt and captured startup; it did not complete onboarding, calculate roads, download maps or start navigation. [Record and screenshots](NATIVE.md#organic-maps-android-launch-and-return--2-october-2026).
+
+**680 Node tests**, **90 native host checks**, typecheck, 176-file hygiene, web build and ordinary debug/unsigned release builds passed. Independent targeted review found no remaining blocker; strict fallback-order and OS resource-namespace regressions were added. Test trust/classes are excluded from ordinary artifacts. The disposable emulator and TLS fixture were removed, preserving the pre-existing emulator. No new dependency, paid account or production deployment was introduced; phone/store-package/actual-route acceptance remains open.
+
+### General reproduction
+
 Follow the [README commands](../README.md#run-locally). Run Node tests and the lightweight lint/build without installing dependencies. Type checking and optional browser integration use tooling already installed on the host; paths are supplied through environment variables. The sample, precise, mobile, live-provider, ordered-stop and selected-point fuel browser scripts write screenshots and a JSON report to `QA_OUTPUT_DIR` (default ignored `work/qa` / `work/qa-precise`). Each starts/stops its own isolated server.
 
 ## Important issues found and corrected

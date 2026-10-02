@@ -1,0 +1,352 @@
+{
+  "date": "2026-10-02",
+  "result": "PASS",
+  "testOnly": true,
+  "baseRevision": "9ca823dc5db480b27f2a8e844d5f64427e5aa899",
+  "sourceSha256": {
+    "native/android/app/src/main/java/app/miloroute/MainActivity.java": "7d84867f569a9f93e8b5f97257dce356ff7af6071479b1be4719d160942fa013",
+    "native/android/tests/NativeRuntimeChecks.java": "bb26eb839238de365d0ab16ab6fce06d8f0ad78a456c0d365c09f069aa1126e4",
+    "native/android/scripts/organic-runtime.mjs": "01f26f03ebc6b5df175bebfa34f3916ac85582b78889c44c2600ea43e2cc8001",
+    "native/android/tests/organic-fixture.mjs": "ac6803dc50f9a9f73ab1f8fcbf3fb97e3d8ac93465e6853bbc1c84acf1b7d7c5",
+    "native/android/tests/share-fixture.mjs": "fea4cd62b6a4ba2152b373e8e1070231a1cf09dfc912ef08ba89ce64410e4d18",
+    "tests/android-organic-fixture.test.mjs": "f2e6c40e468af0919073ab56215e51e508459b3af28227b48f4b438d8b4f9fb8",
+    "tests/android-organic-runner.test.mjs": "cee28186a039a7295353ee9b3c977ed47dce73fd8089113ad64d17e4cd4f4daa"
+  },
+  "navigationScope": "Miloroute plans trips; Google Maps and Waze handle driving. Organic Maps is an installed-app alternative per ordered leg.",
+  "emulator": {
+    "serial": "emulator-5556",
+    "avd": "miloroute_maps_qa_20261002",
+    "runtimeSDK": 36,
+    "targetSDK": 36,
+    "physicalDevice": false
+  },
+  "officialRelease": {
+    "source": "https://github.com/organicmaps/organicmaps/releases/tag/2026.09.29-32-android",
+    "asset": "OrganicMaps-26092932-web-release.apk",
+    "package": "app.organicmaps.web",
+    "versionCode": 26092932,
+    "bytes": 63888223,
+    "sha256": "d7dbdfc3cbfdbcce6d437f11147f2cd15384c03052d2b4594fd8c1c7777dd497",
+    "certificateSha256": "b9c7ae79a5a90270df08a132e536b9c666f5bef1f59b304fcecf8687865e4b5b",
+    "signatureVerification": "Downloaded release APK verified with apksigner; exact installed APK size and SHA256 independently matched before input."
+  },
+  "fixture": {
+    "origin": "https://127.0.0.1:4444",
+    "marker": "TEST ONLY",
+    "syntheticPublicLandmarkTrip": true,
+    "orderedLegs": 2,
+    "tripProviderCalls": 0,
+    "productionAccounts": 0
+  },
+  "regression": {
+    "before": {
+      "checks": 47,
+      "apkSha256": "5d9d1c6d901106f96762ffe6dad61e2cff1a07766fce532b647b331164da0e1b",
+      "failure": "Installed official .web release did not become foreground because only app.organicmaps was attempted."
+    },
+    "after": "Each genuine leg tries app.organicmaps then app.organicmaps.web, opens the actual official app and returns via Back to a fresh ready channel."
+  },
+  "cases": {
+    "organic-absent": {
+      "checks": 66,
+      "apkSha256": "88bd856b7aeca5fa5f3248a3086e22fbe2d63bd10db9f1c0bb81ecc6f27ee7c0",
+      "report": {
+        "testOnly": true,
+        "scenario": "organic-absent",
+        "marker": "TEST ONLY",
+        "readyCount": 1,
+        "legs": [
+          {
+            "url": "https://omaps.app/route?sll=48.8584%2C2.2945&saddr=Tour+Eiffel%2C+Paris&dll=48.8738%2C2.295&daddr=Arc+de+Triomphe%2C+Paris&type=vehicle",
+            "origin": {
+              "label": "Tour Eiffel, Paris"
+            },
+            "destination": {
+              "label": "Arc de Triomphe, Paris"
+            }
+          },
+          {
+            "url": "https://omaps.app/route?sll=48.8738%2C2.295&saddr=Arc+de+Triomphe%2C+Paris&dll=48.8606%2C2.3364&daddr=Mus%C3%A9e+du+Louvre%2C+Paris&type=vehicle",
+            "origin": {
+              "label": "Arc de Triomphe, Paris"
+            },
+            "destination": {
+              "label": "Musée du Louvre, Paris"
+            }
+          }
+        ],
+        "first": {
+          "calls": 1,
+          "result": {
+            "opened": false
+          },
+          "error": null
+        },
+        "second": {
+          "calls": 0,
+          "result": null,
+          "error": null
+        },
+        "haptic": {
+          "calls": 1,
+          "result": {
+            "performed": true
+          },
+          "error": null
+        },
+        "dispatches": [
+          {
+            "leg": 1,
+            "action": "android.intent.action.VIEW",
+            "package": "app.organicmaps",
+            "url": "https://omaps.app/route?sll=48.8584%2C2.2945&saddr=Tour+Eiffel%2C+Paris&dll=48.8738%2C2.295&daddr=Arc+de+Triomphe%2C+Paris&type=vehicle"
+          },
+          {
+            "leg": 1,
+            "action": "android.intent.action.VIEW",
+            "package": "app.organicmaps.web",
+            "url": "https://omaps.app/route?sll=48.8584%2C2.2945&saddr=Tour+Eiffel%2C+Paris&dll=48.8738%2C2.295&daddr=Arc+de+Triomphe%2C+Paris&type=vehicle"
+          }
+        ],
+        "nativeObservations": [
+          {
+            "leg": 1,
+            "returned": {
+              "foreground": true,
+              "pageReady": true,
+              "port": true,
+              "web": true,
+              "webVisible": true,
+              "windowFocused": true,
+              "nativeOverlayVisible": false,
+              "nativeRetryVisible": false,
+              "pageProgress": 100
+            }
+          }
+        ],
+        "installedApp": false,
+        "launchOnly": true,
+        "permissionDenial": {
+          "observed": false,
+          "denied": false
+        },
+        "permissionsDenied": 0
+      },
+      "hostForegroundObservations": []
+    },
+    "organic-return": {
+      "checks": 110,
+      "apkSha256": "88bd856b7aeca5fa5f3248a3086e22fbe2d63bd10db9f1c0bb81ecc6f27ee7c0",
+      "report": {
+        "testOnly": true,
+        "scenario": "organic-return",
+        "marker": "TEST ONLY",
+        "readyCount": 3,
+        "legs": [
+          {
+            "url": "https://omaps.app/route?sll=48.8584%2C2.2945&saddr=Tour+Eiffel%2C+Paris&dll=48.8738%2C2.295&daddr=Arc+de+Triomphe%2C+Paris&type=vehicle",
+            "origin": {
+              "label": "Tour Eiffel, Paris"
+            },
+            "destination": {
+              "label": "Arc de Triomphe, Paris"
+            }
+          },
+          {
+            "url": "https://omaps.app/route?sll=48.8738%2C2.295&saddr=Arc+de+Triomphe%2C+Paris&dll=48.8606%2C2.3364&daddr=Mus%C3%A9e+du+Louvre%2C+Paris&type=vehicle",
+            "origin": {
+              "label": "Arc de Triomphe, Paris"
+            },
+            "destination": {
+              "label": "Musée du Louvre, Paris"
+            }
+          }
+        ],
+        "first": {
+          "calls": 1,
+          "result": {
+            "opened": true
+          },
+          "error": null
+        },
+        "second": {
+          "calls": 1,
+          "result": {
+            "opened": true
+          },
+          "error": null
+        },
+        "haptic": {
+          "calls": 2,
+          "result": {
+            "performed": true
+          },
+          "error": null
+        },
+        "dispatches": [
+          {
+            "leg": 1,
+            "action": "android.intent.action.VIEW",
+            "package": "app.organicmaps",
+            "url": "https://omaps.app/route?sll=48.8584%2C2.2945&saddr=Tour+Eiffel%2C+Paris&dll=48.8738%2C2.295&daddr=Arc+de+Triomphe%2C+Paris&type=vehicle"
+          },
+          {
+            "leg": 1,
+            "action": "android.intent.action.VIEW",
+            "package": "app.organicmaps.web",
+            "url": "https://omaps.app/route?sll=48.8584%2C2.2945&saddr=Tour+Eiffel%2C+Paris&dll=48.8738%2C2.295&daddr=Arc+de+Triomphe%2C+Paris&type=vehicle"
+          },
+          {
+            "leg": 2,
+            "action": "android.intent.action.VIEW",
+            "package": "app.organicmaps",
+            "url": "https://omaps.app/route?sll=48.8738%2C2.295&saddr=Arc+de+Triomphe%2C+Paris&dll=48.8606%2C2.3364&daddr=Mus%C3%A9e+du+Louvre%2C+Paris&type=vehicle"
+          },
+          {
+            "leg": 2,
+            "action": "android.intent.action.VIEW",
+            "package": "app.organicmaps.web",
+            "url": "https://omaps.app/route?sll=48.8738%2C2.295&saddr=Arc+de+Triomphe%2C+Paris&dll=48.8606%2C2.3364&daddr=Mus%C3%A9e+du+Louvre%2C+Paris&type=vehicle"
+          }
+        ],
+        "nativeObservations": [
+          {
+            "leg": 1,
+            "opened": {
+              "foreground": false,
+              "pageReady": true,
+              "port": false,
+              "web": true,
+              "webVisible": false,
+              "windowFocused": false,
+              "nativeOverlayVisible": false,
+              "nativeRetryVisible": false,
+              "pageProgress": 100
+            },
+            "returned": {
+              "foreground": true,
+              "pageReady": true,
+              "port": true,
+              "web": true,
+              "webVisible": true,
+              "windowFocused": true,
+              "nativeOverlayVisible": false,
+              "nativeRetryVisible": false,
+              "pageProgress": 100
+            },
+            "activePackage": "app.organicmaps.web"
+          },
+          {
+            "leg": 2,
+            "opened": {
+              "foreground": false,
+              "pageReady": true,
+              "port": false,
+              "web": true,
+              "webVisible": true,
+              "windowFocused": false,
+              "nativeOverlayVisible": false,
+              "nativeRetryVisible": false,
+              "pageProgress": 100
+            },
+            "returned": {
+              "foreground": true,
+              "pageReady": true,
+              "port": true,
+              "web": true,
+              "webVisible": true,
+              "windowFocused": true,
+              "nativeOverlayVisible": false,
+              "nativeRetryVisible": false,
+              "pageProgress": 100
+            },
+            "activePackage": "app.organicmaps.web"
+          }
+        ],
+        "installedApp": true,
+        "launchOnly": true,
+        "permissionDenial": {
+          "observed": true,
+          "denied": true,
+          "controller": "com.google.android.permissioncontroller",
+          "buttonId": "com.android.permissioncontroller:id/permission_deny_button",
+          "buttonText": "Don’t allow",
+          "appPackage": "app.organicmaps.web",
+          "permission": "location"
+        },
+        "permissionsDenied": 1
+      },
+      "hostForegroundObservations": [
+        {
+          "phase": "organic-leg-1-opened",
+          "observedAt": "2026-10-02T04:04:46.387Z",
+          "resumed": "app.organicmaps.web",
+          "focused": "app.organicmaps.web"
+        },
+        {
+          "phase": "organic-leg-2-opened",
+          "observedAt": "2026-10-02T04:04:48.958Z",
+          "resumed": "app.organicmaps.web",
+          "focused": "app.organicmaps.web"
+        }
+      ]
+    }
+  },
+  "ordinaryArtifacts": {
+    "debug": {
+      "mode": "local-debug",
+      "productionSigned": false,
+      "serviceOrigin": null,
+      "configured": false,
+      "fixtureCA": false,
+      "instrumentation": false,
+      "minSdk": 26,
+      "targetSdk": 36,
+      "sha256": "795e66edf486cc4d1106545394166f50c80c6db10e44148cef610eef0d51b172"
+    },
+    "release": {
+      "mode": "unsigned-release",
+      "productionSigned": false,
+      "serviceOrigin": null,
+      "configured": false,
+      "fixtureCA": false,
+      "instrumentation": false,
+      "minSdk": 26,
+      "targetSdk": 36,
+      "sha256": "88024e4bd6e86414be9d0fe76d0bde4154bfd1e11bb4ae9f0c7b211f116f2e48"
+    }
+  },
+  "checks": {
+    "node": 680,
+    "nativeHost": 90,
+    "runnerUnit": 56,
+    "fixtureUnit": 4,
+    "independentTargetedReview": 60,
+    "typecheck": "PASS",
+    "syntaxJsonSourceHygieneFiles": 176,
+    "webBuild": "PASS",
+    "testToolingExcludedFromWebAndOrdinaryAPKs": true,
+    "priorBrowserBaseline": 143,
+    "browserRerunThisStage": false
+  },
+  "screenshots": {
+    "startup": "android-organic-startup.png",
+    "locationPrompt": "android-organic-location-prompt.png",
+    "returnedPage": "android-organic-return.png",
+    "absent": "android-organic-absent.png"
+  },
+  "cleanup": {
+    "ownedAVDRemoved": true,
+    "fixtureServerStopped": true,
+    "ownedPortReverseRemoved": true,
+    "fixtureFilesRemoved": true,
+    "preExistingAndroidAVD": "remember_review_20260930",
+    "preExistingAndroidAVDPreserved": true
+  },
+  "limits": [
+    "Official direct-download .web package launch/return only; canonical store package was absent and is not accepted by this test.",
+    "Screenshot shows Organic Maps startup/splash. No route parsing/calculation, roads, downloaded regional maps, arrival or offline navigation is proved.",
+    "One real first-use Organic Maps location prompt was denied. No permission granted, terms accepted, onboarding completed or map download requested.",
+    "No physical-phone, GPS, physical vibration, signed-store release, production provider account, booking or service deployment acceptance."
+  ]
+}
