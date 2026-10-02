@@ -1,0 +1,28 @@
+{
+  "status": "expected-failure",
+  "testOnly": true,
+  "observedAt": "2026-10-02T11:06:06.197Z",
+  "scope": "Actual unmodified app; native pre-road Trip options and Start pin at740x320",
+  "appStateInjection": false,
+  "pickingEntered": true,
+  "originButtonPressed": true,
+  "assertion": {
+    "sheetHeightPx": 55,
+    "unobstructed44pxMapArea": false,
+    "message": "Pin picker exposes an unobstructed44px map area"
+  },
+  "counts": {
+    "api": 2,
+    "geocodes": 2,
+    "roads": 0,
+    "hotels": 0,
+    "gps": 0,
+    "unexpected": 0
+  },
+  "runtimeErrors": [],
+  "resourceErrors": [],
+  "screenshot": "discovery-focus-pick-obstruction-red.png",
+  "sourceSnapshot": "Not retained; no prior source-hash claim",
+  "physicalDeviceTest": false,
+  "externalImagery": "Intentionally blocked"
+}

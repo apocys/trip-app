@@ -8,6 +8,8 @@ Trip timing adds explicitly chosen start/date/zone, pause minutes and next depar
 
 Planned hotel/break pins now open their existing address/contact cards. Card pin buttons return to the same map point; 44px targets, native keyboard order and selected focus follow stable stop IDs through reordering. Selection preserves unsaved edits and makes no provider/GPS call, including historical offline stops. [Interaction contract](PLANNED-STOP-MAP.md).
 
+Fuel and charging Show on map waits for a visible marker before moving keyboard focus. Source removal/offline changes move focus to the map viewport; later restoration stops after the traveller moves focus. On short landscape screens, a collapsed sheet uses 44px category icons and horizontal map controls, retaining accessible address/category names. Expanding the planner separates address inputs and stop cards into independently scrollable columns; map-point picking retains its smaller sheet and narrow source pane. Decorative Milo copy makes room for the selected place; Milo remains in the regular map and loading experience. These changes do not request GPS or a provider search. Run `scripts/discovery-focus-e2e.mjs` with the existing Playwright module, then repeat with `QA_FOCUS_MOTION=ordinary`; the acceptance uses labelled TEST ONLY suppliers and deliberately blocked imagery. Start pin enter/cancel is checked with confirmed endpoints before Find roads; the existing route-ready pin-chip flow needs separate acceptance.
+
 ## Planned native map SDKs
 
 The [native map SDK roadmap](NATIVE-MAP-ROADMAP.md) adds a planned Android Google Maps/Yandex evaluation and an iOS MapKit (`MKMapView`) prototype for the planning map. These SDKs are not installed or active. The external driving handoff remains the release scope.

@@ -9,14 +9,15 @@ function mapDom(){
  class Node{
   constructor(){this.children=[];this.attributes=new Map();this.dataset={};this.style={};this.listeners=new Map();this.clientWidth=390;this.clientHeight=730;this.offsetWidth=44;this.offsetHeight=44;this.textContent='';this.classes=new Set();this.hidden=false;this.classList={add:(...values)=>values.forEach(value=>this.classes.add(value)),remove:(...values)=>values.forEach(value=>this.classes.delete(value)),toggle:(value,on)=>on?this.classes.add(value):this.classes.delete(value)};}
   setAttribute(name,value){this.attributes.set(name,value);}hasAttribute(name){return this.attributes.has(name);}append(...nodes){for(const node of nodes)this.insertBefore(node,null);}insertBefore(node,before){if(node===before)return;if(node.parent){node.parent.children=node.parent.children.filter(child=>child!==node);if(document.activeElement===node)document.activeElement=null;}const index=before?this.children.indexOf(before):this.children.length;if(index<0)throw new Error('Invalid insertion anchor');node.parent=this;node.removed=false;this.children.splice(index,0,node);}replaceChildren(...nodes){this.children=[];this.append(...nodes);}remove(){this.removed=true;if(this.parent)this.parent.children=this.parent.children.filter(node=>node!==this);this.parent=null;}addEventListener(name,callback){this.listeners.set(name,callback);}removeEventListener(name){this.listeners.delete(name);}getBoundingClientRect(){return this.box??{left:0,top:0,width:this.clientWidth,height:this.clientHeight,right:this.clientWidth,bottom:this.clientHeight};}setPointerCapture(){}hasPointerCapture(){return false;}focus(){document.activeElement=this;}closest(selector){return selector.includes('data-map-stop-id')&&this.dataset.mapStopId?this:null;}querySelector(){return null;}querySelectorAll(){return [];}get firstElementChild(){return this.children[0];}get lastElementChild(){return this.children.at(-1);}fire(name,values={}){let stopped=false,prevented=false;this.listeners.get(name)?.({target:this,stopPropagation(){stopped=true;},preventDefault(){prevented=true;},...values});return {stopped,prevented};}
+  showModal(){this.open=true;}close(){this.open=false;}
  }
  const container=new Node(),nodes=new Map(),overlays=[];
  container.querySelector=selector=>{if(!nodes.has(selector))nodes.set(selector,new Node());return nodes.get(selector);};
- globalThis.document={activeElement:null,querySelectorAll:selector=>selector.includes('journey-')?overlays:[],createElement:()=>{const node=new Node();created.push(node);return node;},createElementNS:()=>new Node()};
+ globalThis.document={activeElement:null,querySelectorAll:selector=>overlays.filter(node=>node.className==='bottom-nav'?selector.includes('.bottom-nav'):selector.includes('journey-')),createElement:()=>{const node=new Node();created.push(node);return node;},createElementNS:()=>new Node()};
  const focusListeners=new Set();document.addEventListener=(name,callback)=>{if(name==='focusin')focusListeners.add(callback);};document.removeEventListener=(name,callback)=>{if(name==='focusin')focusListeners.delete(callback);};
  Node.prototype.focus=function(){document.activeElement=this;for(const callback of focusListeners)callback({target:this});};
  let pending=null;globalThis.requestAnimationFrame=callback=>{pending=callback;return 1;};globalThis.cancelAnimationFrame=()=>{pending=null;};
- const observers=[];globalThis.ResizeObserver=class{constructor(callback){this.callback=callback;observers.push(this);}observe(){}disconnect(){this.disconnected=true;}};
+ const observers=[];globalThis.ResizeObserver=class{constructor(callback){this.callback=callback;this.observed=[];observers.push(this);}observe(node){this.observed.push(node);}disconnect(){this.disconnected=true;}};
  return {container,nodes,created,overlays,observers,Node,flush(){const callback=pending;pending=null;callback?.();},resize(){observers.forEach(observer=>observer.callback());},buttons(){return created.filter(node=>node.dataset.mapStopId&&!node.removed);},restore(){for(const [name,descriptor]of originals){if(descriptor)Object.defineProperty(globalThis,name,descriptor);else delete globalThis[name];}}};
 }
 const point=(stopId,label='Hotel Central',coordinates=[2.35,48.85])=>({stopId,label,coordinates});
@@ -122,6 +123,85 @@ test('resize temporarily hides a focused stop and restores it only while viewpor
  }finally{dom.restore();}
 });
 
+const discovery=(id='fuel-1',coordinates=[2.35,48.85])=>({id,kind:'fuel',label:'TEST ONLY Fuel station',coordinates,badge:'1.789 €'});
+const discoveryButton=(dom,id='fuel-1')=>dom.created.find(node=>node.dataset.discoveryId===id&&!node.removed);
+function coverMap(dom){const overlay=new dom.Node();overlay.box={left:0,right:390,top:0,bottom:730,width:390,height:730};dom.overlays.push(overlay);return overlay;}
+
+test('discovery card focus waits for the visible render after sheet resize',()=>{
+ const dom=mapDom();
+ try{
+  const map=createRouteMap(dom.container),opener=new dom.Node();map.setDiscoveries([discovery()]);dom.flush();const button=discoveryButton(dom);coverMap(dom);opener.focus();
+  map.focusDiscovery('fuel-1',{focusButton:true});dom.flush();assert.equal(button.hidden,true);assert.equal(document.activeElement,opener);
+  dom.overlays.length=0;dom.resize();dom.flush();assert.equal(button.hidden,false);assert.equal(button.disabled,false);assert.equal(document.activeElement,button);map.destroy();
+ }finally{dom.restore();}
+});
+
+test('discovery pending focus cancels after unrelated focus even if the opener regains focus',()=>{
+ const dom=mapDom();
+ try{
+  const map=createRouteMap(dom.container),opener=new dom.Node(),other=new dom.Node();map.setDiscoveries([discovery()]);dom.flush();coverMap(dom);opener.focus();map.focusDiscovery('fuel-1',{focusButton:true});dom.flush();
+  other.focus();opener.focus();dom.overlays.length=0;dom.resize();dom.flush();assert.equal(document.activeElement,opener);map.destroy();
+ }finally{dom.restore();}
+});
+
+test('discovery resize hiding moves focus to map and restores only while that fallback remains focused',()=>{
+ const dom=mapDom();
+ try{
+  const map=createRouteMap(dom.container),other=new dom.Node();map.setDiscoveries([discovery()]);map.focusDiscovery('fuel-1');dom.flush();const button=discoveryButton(dom);button.focus();
+  coverMap(dom);dom.resize();dom.flush();assert.equal(button.hidden,true);assert.equal(document.activeElement,dom.nodes.get('.route-map__viewport'));
+  dom.overlays.length=0;dom.resize();dom.flush();assert.equal(button.hidden,false);assert.equal(document.activeElement,button);
+  coverMap(dom);dom.resize();dom.flush();other.focus();dom.overlays.length=0;dom.resize();dom.flush();assert.equal(document.activeElement,other);map.destroy();
+ }finally{dom.restore();}
+});
+
+test('removing or replacing a focused discovery releases focus and cannot restore the old target',()=>{
+ const dom=mapDom();
+ try{
+  const map=createRouteMap(dom.container);map.setDiscoveries([discovery()]);dom.flush();const button=discoveryButton(dom);button.focus();map.setDiscoveries([]);dom.flush();
+  assert.equal(button.removed,true);assert.equal(document.activeElement,dom.nodes.get('.route-map__viewport'));
+  map.setDiscoveries([discovery()]);dom.flush();assert.notEqual(discoveryButton(dom),button);assert.equal(document.activeElement,dom.nodes.get('.route-map__viewport'));
+  const opener=new dom.Node();coverMap(dom);opener.focus();map.focusDiscovery('fuel-1',{focusButton:true});dom.flush();map.setDiscoveries([discovery('fuel-2')]);dom.overlays.length=0;dom.resize();dom.flush();assert.equal(document.activeElement,opener);map.destroy();
+ }finally{dom.restore();}
+});
+
+test('discovery pending focus is cancelled by explicit fit, stop, mode, picking and destruction',()=>{
+ for(const state of ['fit','stop','picking','driving','inactive','replacement','selection','destroy']){
+  const dom=mapDom();
+  try{
+   const map=createRouteMap(dom.container),opener=new dom.Node();map.setStops([point('night-1')]);map.setDiscoveries([discovery()]);dom.flush();coverMap(dom);opener.focus();map.focusDiscovery('fuel-1',{focusButton:true});dom.flush();
+   if(state==='fit'){const fit=new dom.Node();fit.dataset.map='fit';fit.closest=()=>fit;dom.container.fire('click',{target:fit});}
+   if(state==='stop')map.focusStop('night-1');if(state==='picking'){map.setPickTarget('origin');map.setPickTarget(null);}
+   if(state==='driving'){map.setDrivingState({active:true,coordinates:[2.35,48.85],follow:true});map.setDrivingState({active:false});}
+   if(state==='inactive'){map.setActive(false);map.setActive(true);map.setDiscoveries([discovery()]);}
+   if(state==='replacement')map.setDiscoveries([discovery('fuel-1',[2.4,48.9])]);
+   if(state==='selection')map.setDiscoveries([discovery()],{selectedId:''});if(state==='destroy')map.destroy();
+   dom.overlays.length=0;dom.resize();dom.flush();assert.equal(document.activeElement,opener,state);if(state!=='destroy')map.destroy();
+  }finally{dom.restore();}
+ }
+});
+
+test('pending discovery target changes retain only the latest deliberate request',()=>{
+ const dom=mapDom();
+ try{
+  const map=createRouteMap(dom.container),opener=new dom.Node();map.setDiscoveries([discovery(),discovery('fuel-2',[2.4,48.9])]);dom.flush();coverMap(dom);opener.focus();
+  map.focusDiscovery('fuel-1',{focusButton:true});dom.flush();map.focusDiscovery('fuel-2',{focusButton:true});dom.flush();dom.overlays.length=0;dom.resize();dom.flush();
+  assert.equal(document.activeElement,discoveryButton(dom,'fuel-2'));assert.equal(discoveryButton(dom).hidden,true);map.destroy();
+ }finally{dom.restore();}
+});
+
+test('default discovery focusing preserves caller focus and stale requests cannot steal it',()=>{
+ const dom=mapDom();
+ try{
+  const map=createRouteMap(dom.container),opener=new dom.Node();map.setDiscoveries([discovery()]);dom.flush();opener.focus();map.focusDiscovery('fuel-1');dom.flush();assert.equal(document.activeElement,opener);
+  coverMap(dom);map.focusDiscovery('fuel-1',{focusButton:true});dom.flush();map.focusDiscovery('fuel-1');dom.overlays.length=0;dom.resize();dom.flush();assert.equal(document.activeElement,opener);
+  for(const state of ['picking','driving','inactive']){
+   if(state==='picking')map.setPickTarget('origin');if(state==='driving')map.setDrivingState({active:true,coordinates:[2.35,48.85],follow:true});if(state==='inactive')map.setActive(false);
+   map.focusDiscovery('fuel-1',{focusButton:true});map.setPickTarget(null);map.setDrivingState({active:false});map.setActive(true);dom.flush();assert.equal(document.activeElement,opener);
+  }
+  map.destroy();map.focusDiscovery('fuel-1',{focusButton:true});dom.flush();assert.equal(document.activeElement,opener);
+ }finally{dom.restore();}
+});
+
 test('pending button focus is cleared by removal, picking, inactive and driving transitions',()=>{
  const dom=mapDom();
  try{
@@ -133,4 +213,64 @@ test('pending button focus is cleared by removal, picking, inactive and driving 
   }
   map.destroy();
  }finally{dom.restore();}
+});
+
+test('a cluster chooser closes to the visible viewport when its opener layer becomes hidden',()=>{
+ for(const state of ['picking','driving','inactive']){
+  const dom=mapDom();
+  try{
+   const map=createRouteMap(dom.container);map.setDiscoveries([discovery(),discovery('fuel-2')],{fit:true});dom.flush();
+   const cluster=dom.created.find(node=>node.dataset.discoveryCluster),layer=dom.created.find(node=>node.className==='route-map__discoveries');assert.ok(cluster);
+   // Match browser focus semantics: a hidden ancestor cannot receive focus,
+   // even if this individual cluster button has hidden=false.
+   cluster.focus=function(){if(!layer.hidden&&!this.hidden)dom.Node.prototype.focus.call(this);};
+   cluster.focus();cluster.fire('click');const dialog=dom.created.find(node=>node.className==='route-map__discovery-dialog');assert.equal(dialog.open,true);
+   const choice=dom.created.find(node=>node.dataset.discoveryChoice);choice.focus();
+   if(state==='picking')map.setPickTarget('origin');if(state==='driving')map.setDrivingState({active:true,coordinates:[2.35,48.85],follow:true});if(state==='inactive')map.setActive(false);
+   dom.flush();assert.equal(dialog.open,false);assert.equal(document.activeElement,dom.nodes.get('.route-map__viewport'),state);map.destroy();
+  }finally{dom.restore();}
+ }
+});
+
+test('viewport-only resizing refits explicitly focused station and stop against the unchanged sheet',()=>{
+ for(const kind of ['discovery','stop']){
+  const dom=mapDom();
+  try{
+   const map=createRouteMap(dom.container),sheet=new dom.Node(),viewport=dom.nodes.get('.route-map__viewport');sheet.box={left:0,right:390,top:500,bottom:600,width:390,height:100};dom.overlays.push(sheet);
+   dom.observers[0].callback();dom.flush();map.setDiscoveries([discovery()]);map.setStops([point('night-1')]);
+   if(kind==='discovery')map.focusDiscovery('fuel-1');else map.focusStop('night-1');dom.flush();
+   const before=kind==='discovery'?Number.parseFloat(discoveryButton(dom).style.top):anchor(marker(dom,'1'))[1];assert.ok(Math.abs(before-244)<.01,before);
+   viewport.clientHeight=600;dom.observers[0].callback();dom.flush();
+   const after=kind==='discovery'?Number.parseFloat(discoveryButton(dom).style.top):anchor(marker(dom,'1'))[1];assert.ok(Math.abs(after-244)<.01,`${kind}: ${after}`);map.destroy();
+  }finally{dom.restore();}
+ }
+});
+
+test('viewport-only resizing preserves the ordinary manually panned camera without an explicit focus',()=>{
+ const dom=mapDom();
+ try{
+  const map=createRouteMap(dom.container),viewport=dom.nodes.get('.route-map__viewport');map.setStops([point('night-1')]);dom.observers[0].callback();dom.flush();
+  viewport.fire('keydown',{key:'ArrowDown'});dom.flush();const before=anchor(marker(dom,'1'));
+  viewport.clientHeight=600;dom.observers[0].callback();dom.flush();const after=anchor(marker(dom,'1'));
+  assert.ok(Math.abs(after[0]-before[0])<.01);assert.ok(Math.abs(after[1]-(before[1]-65))<.01);map.destroy();
+ }finally{dom.restore();}
+});
+
+test('a focused station or stop fits above the joined compact trip sheet and bottom navigation',()=>{
+ for(const kind of ['discovery','stop']){
+  const dom=mapDom();
+  try{
+   const sheet=new dom.Node(),footer=new dom.Node();sheet.className='journey-content';footer.className='bottom-nav';
+   sheet.box={left:0,right:740,top:199,bottom:255,width:740,height:56};footer.box={left:0,right:740,top:255,bottom:320,width:740,height:65};dom.overlays.push(sheet,footer);
+   const map=createRouteMap(dom.container),viewport=dom.nodes.get('.route-map__viewport');viewport.clientWidth=740;viewport.clientHeight=262;viewport.box={left:0,right:740,top:58,bottom:320,width:740,height:262};
+   const original=kind==='discovery'?discovery():point('night-1');
+   if(kind==='discovery')map.setDiscoveries([original]);else map.setStops([original]);
+   if(kind==='discovery')map.focusDiscovery('fuel-1',{focusButton:true});else map.focusStop('night-1',{focusButton:true});dom.observers[0].callback();dom.flush();
+   const button=kind==='discovery'?discoveryButton(dom):dom.buttons()[0];
+   const anchorY=kind==='discovery'?Number.parseFloat(button.style.top):anchor(marker(dom,'1'))[1];
+   assert.ok(anchorY+58+22<sheet.box.top,`${kind} anchor ${anchorY+58} is obstructed`);
+   assert.equal(button.hidden,false);assert.equal(document.activeElement,button);assert.ok(dom.observers[1].observed.includes(footer),'footer resizing must update the safe window');
+   assert.deepEqual(original.coordinates,[2.35,48.85]);map.destroy();
+  }finally{dom.restore();}
+ }
 });

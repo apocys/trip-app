@@ -124,6 +124,8 @@ PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node scripts/stops-brow
 PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node scripts/overnight-trip-e2e.mjs
 PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node scripts/roads-stays-trip-e2e.mjs
 PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node scripts/fuel-browser-check.mjs
+PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node scripts/discovery-focus-e2e.mjs
+PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs QA_FOCUS_MOTION=ordinary node scripts/discovery-focus-e2e.mjs
 ```
 
 That browser check starts an isolated server and uses a clearly named fuel **test fixture** for deterministic outage/freshness UI checks. Normal `npm start` uses the real government provider. No packages or browser binaries are installed by the script.

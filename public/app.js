@@ -88,8 +88,7 @@ function activateDiscoveryMap(kind){activeDiscoveryKind=kind;selectedDiscoveryId
 function showDiscoveryOnMap(id){
   const kind=id.split(':')[0];if(!discoveryLayers[kind]?.some(item=>item.id===id))return;
   activeDiscoveryKind=kind;selectedDiscoveryId=id;precisePlanner.setDiscoveries(discoveryLayers[kind],{selectedId:id});
-  setSheetExpanded(false);precisePlanner.focusDiscovery(id);
-  requestAnimationFrame(()=>{const marker=document.querySelector(`[data-discovery-id="${id}"]`);if(marker instanceof HTMLElement)marker.focus({preventScroll:true});});
+  setSheetExpanded(false);precisePlanner.focusDiscovery(id,{focusButton:true});
 }
 function openDiscoveryCard(id){
   if(!discoveryLayers[activeDiscoveryKind]?.some(item=>item.id===id))return;

@@ -1,0 +1,62 @@
+{
+  "checkedAt": "2026-10-02T11:10:16.360Z",
+  "browser": "Chromium",
+  "integration": "Primary external map links and optional simulated road replay, using isolated TEST ONLY road/device/voice fixtures; no actual GPS, paid requests or completed external app launch",
+  "observations": [
+    {
+      "name": "Google and ordered external app navigation first",
+      "result": "pass",
+      "evidence": "Google Maps is the primary action with the complete ordered waypoint. Each leg has HTTPS Waze/Apple links and installed-app Organic Maps URI plus safe native HTTPS payload preserving exact point order; labels show addresses. No in-app live Drive action is exposed. Opening the modal requests no GPS, wake or voice, and replay stays folded after external apps."
+    },
+    {
+      "name": "Organic Maps requires actual map points",
+      "result": "pass",
+      "evidence": "The browser imports the production handoff builder: address-only and mixed address/map-point legs expose no Organic URL, while Google/Waze address links remain usable. No zero or fabricated coordinate route is generated."
+    },
+    {
+      "name": "Absent Organic app cannot send driver to a wrong web location",
+      "result": "pass",
+      "evidence": "A stubbed native app-open returns false. Organic tap submits only the ordered HTTPS universal payload to the native bridge, makes no browser navigation/GPS request and shows a visible install-first alert inside the open modal and retains the explicit Get Organic Maps link. The UI exposes no clickable HTTPS /route fallback. No real OS app launch is claimed."
+    },
+    {
+      "name": "Optional simulated provider road replay",
+      "result": "pass",
+      "evidence": "Only explicit secondary Preview launches the clearly labelled 6x replay, with a moving car, selected provider line, three ordered map pins, supplied turn name and reported valid lane. Device GPS, wake locks and voice remain off."
+    },
+    {
+      "name": "Replay controls, local voice and ordered waypoint gate",
+      "result": "pass",
+      "evidence": "Voice is opt-in; old cancellation cannot mute a newer prompt, and genuine current error or absent local voice returns to muted. Focus survives fixes. Perspective, pan/recenter and pause work. A stop holds until Continue, then final arrival ends replay."
+    },
+    {
+      "name": "Background replay pauses",
+      "result": "pass",
+      "evidence": "Backgrounding pauses the optional replay and requires an explicit Resume on return. No GPS or wake-lock request occurs."
+    },
+    {
+      "name": "English/French app selection and replay layouts",
+      "result": "pass",
+      "evidence": "Primary map apps and folded preview have no horizontal overflow at 320/390/530/1440. Replay controls are at least 44px, inside the viewport and unobscured; English/French local speech and reduced-motion controls work. Screenshots record external navigation and optional replay."
+    },
+    {
+      "name": "Preview invalidation and missing maneuvers",
+      "result": "pass",
+      "evidence": "An explicitly dispatched point edit clears optional replay/car/old road. Missing maneuvers disable Preview while preserving the primary external app links. Pagehide tears down replay."
+    },
+    {
+      "name": "Old-preview guard keeps map apps usable",
+      "result": "pass",
+      "evidence": "After fifteen minutes the secondary Preview requires road recheck and cannot start. Primary external map navigation remains available."
+    },
+    {
+      "name": "Offline shell restores no replay or device tracking",
+      "result": "pass",
+      "evidence": "The current source-declared shell caches app-selection/replay UI and styles while excluding APIs/data. Offline reload starts no car, route replay, GPS watch or wake lock."
+    },
+    {
+      "name": "Runtime and device isolation",
+      "result": "pass",
+      "evidence": "No uncaught browser exceptions. All road/voice/device responses are deterministic TEST ONLY fixtures; no physical driving, external app launch completion, paid service or live in-app navigation is claimed."
+    }
+  ]
+}

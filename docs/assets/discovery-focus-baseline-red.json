@@ -1,0 +1,32 @@
+{
+  "status": "fail",
+  "verifiedAt": "2026-10-02T10:21:01.147Z",
+  "scope": "Actual unmodified createApp/index/app with TEST ONLY providers; no injected application state",
+  "error": "Focused station removal must preserve keyboard access on map viewport: {\"tag\":\"BODY\",\"id\":\"\",\"className\":\"\",\"discovery\":null}\n\nfalse !== true\n",
+  "focus": {
+    "tag": "BODY",
+    "id": "",
+    "className": "",
+    "discovery": null
+  },
+  "sourceHashesAtStart": {
+    "public/app.js": "76b0f505601a53b35d4f99a5800964aecb467db568b2c32360ae7125618e7b65",
+    "public/locations.mjs": "c7dc832e067bd6e39c040f40cb2759b5cb28fd994317492416d5a7658486a3fc",
+    "public/map.mjs": "ba38d3825f95ca66593cad44ea38e4fc7a78ec3a95c80c851922a7194f2fa943",
+    "public/map.css": "f6d9179b83e4279a52d1e82ecd36db8f9079735bffb5de8779d818fa00d7ee24",
+    "public/sw.js": "9c8be25e82ad7e03cba7cde97e891aeb3871db474c5ef78760c143f7307004bf"
+  },
+  "sourceHashes": {
+    "public/app.js": "76b0f505601a53b35d4f99a5800964aecb467db568b2c32360ae7125618e7b65",
+    "public/locations.mjs": "c7dc832e067bd6e39c040f40cb2759b5cb28fd994317492416d5a7658486a3fc",
+    "public/map.mjs": "ba38d3825f95ca66593cad44ea38e4fc7a78ec3a95c80c851922a7194f2fa943",
+    "public/map.css": "f6d9179b83e4279a52d1e82ecd36db8f9079735bffb5de8779d818fa00d7ee24",
+    "public/sw.js": "9c8be25e82ad7e03cba7cde97e891aeb3871db474c5ef78760c143f7307004bf"
+  },
+  "sourceUnchanged": true,
+  "errors": [],
+  "screenshots": [
+    "discovery-focus-red-selected-en-390.png",
+    "discovery-focus-red-offline-en-390.png"
+  ]
+}

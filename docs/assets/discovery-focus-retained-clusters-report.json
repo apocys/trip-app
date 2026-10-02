@@ -1,0 +1,124 @@
+{
+  "checkedAt": "2026-10-02T11:10:22.134Z",
+  "browser": "Chromium",
+  "scope": "TEST ONLY dense-source fixtures; no paid providers, live station or physical-device claims",
+  "observations": [
+    {
+      "name": "Dense reports partition without collisions",
+      "result": "pass",
+      "evidence": "All twenty fitted true points belong to exactly one visible marker or count. Count pills do not overlap station-price or other count targets and contain no aggregate price."
+    },
+    {
+      "name": "Chooser preserves each reported station",
+      "result": "pass",
+      "evidence": "A native modal lists unique human labels, glyphs and their own reported badges. An unknown badge stays empty; the count does not imply the cheapest price."
+    },
+    {
+      "name": "Native keyboard and Escape return focus",
+      "result": "pass",
+      "evidence": "Enter opens the chooser, Escape closes it and restores the cluster button; no map-point selection is fired."
+    },
+    {
+      "name": "Backdrop and close restore the opener",
+      "result": "pass",
+      "evidence": "Both the outside backdrop tap and44px close control dismiss the modal and return focus to the same count button."
+    },
+    {
+      "name": "Chooser dispatches the exact selected station",
+      "result": "pass",
+      "evidence": "Selecting a row emits exactly its original discovery ID once and does not pick an origin or destination."
+    },
+    {
+      "name": "Stable geometry preserves station and cluster nodes",
+      "result": "pass",
+      "evidence": "Same-point price and language refreshes reuse nodes; a pan retains original station nodes. The layout remains collision-free."
+    },
+    {
+      "name": "Open chooser translation preserves the selected row",
+      "result": "pass",
+      "evidence": "The live open modal updates French heading, close label and each own price, preserves focused station and its scroll position, and remains local."
+    },
+    {
+      "name": "Explicit group zoom expands the road map",
+      "result": "pass",
+      "evidence": "Zoom is local, closes the chooser and raises the map zoom by at least one level, capped at18, while preserving collision handling."
+    },
+    {
+      "name": "Coincident reports remain individually reachable",
+      "result": "pass",
+      "evidence": "Twenty identical points retain a complete chooser. Zoom is disabled because it cannot separate them, and the last unknown-price station is selectable."
+    },
+    {
+      "name": "Charging groups preserve individual power uncertainty",
+      "result": "pass",
+      "evidence": "Twelve coincident charging reports use a count with no aggregate power; the chooser shows each safe own power and allows the unknown-power station."
+    },
+    {
+      "name": "Furniture and offscreen points are hidden rather than relocated",
+      "result": "pass",
+      "evidence": "An overlay over the exact group anchor suppresses every obscured target. Panning all points offscreen hides them; removing the overlay and fitting restore the same reports without invented positions."
+    },
+    {
+      "name": "Explicit focus shows only the actual station anchor",
+      "result": "pass",
+      "evidence": "Show focus suppresses identical neighbors and places one station at the independent tile-projected coordinate. Fit restores the complete clustered overview."
+    },
+    {
+      "name": "Changed context closes and clears the chooser",
+      "result": "pass",
+      "evidence": "Replacing reports, switching inactive, choosing a map point and starting a simulated driving frame dismiss the station modal, suppress cluster targets and restore native focus to the available map viewport. This lifecycle proof uses the isolated real map component."
+    },
+    {
+      "name": "EN/FR touch layouts keep every option reachable",
+      "result": "pass",
+      "evidence": "320,390,530 and1440 widths plus730×390 landscape in both languages keep long labels inside the viewport, use scrollable bounded modals and44px clickable rows, and reach the twentieth station without horizontal overflow."
+    },
+    {
+      "name": "Actual Explore cards and offline context integrate",
+      "result": "pass",
+      "evidence": "The app queries twenty fresh source-backed fuel fixtures once, resolves a cluster choice to the matching focused card, and Show on map isolates its exact point. Offline clears the open chooser and reports; reconnect starts no lookup."
+    },
+    {
+      "name": "Offline shell caches rendering but excludes reports",
+      "result": "pass",
+      "evidence": "The current release caches actual map/chooser code and styles. Provider API/data paths and prior fuel records remain excluded."
+    },
+    {
+      "name": "No hidden routing or location calls",
+      "result": "pass",
+      "evidence": "All cluster opening, choice, zoom, language and layout operations invoke zero GPS requests and no extra routing or discovery calls; browser runtime errors are empty."
+    }
+  ],
+  "requests": [
+    {
+      "kind": "route",
+      "input": {
+        "origin": {
+          "label": "TEST ONLY Departure street",
+          "coordinates": [
+            2.3,
+            48.87
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY Arrival street",
+          "coordinates": [
+            2.33,
+            48.88
+          ]
+        }
+      }
+    },
+    {
+      "kind": "fuel",
+      "input": {
+        "coordinates": [
+          2.3,
+          48.87
+        ],
+        "radiusKm": 10
+      },
+      "grade": "E10"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "verifiedAt": "2026-10-02T11:13:06.032Z",
+  "status": "pass",
+  "scope": "Temporary built production-mode loopback server; no deployment, credentials, upstream calls or private state changes.",
+  "cacheVersion": "miloroute-shell-v63",
+  "checks": [
+    {
+      "file": "app.js",
+      "httpStatus": 200,
+      "sourceEqualsBuildEqualsServed": true,
+      "sha256": "d1c1b5fec9cd9bcc68fa69a637c72bdf56a67c28d720df71a1586f710592dca4"
+    },
+    {
+      "file": "locations.mjs",
+      "httpStatus": 200,
+      "sourceEqualsBuildEqualsServed": true,
+      "sha256": "bef801e428abb9444edea3ecccc67c1587f7154c07521aef25adfec350fdbb1d"
+    },
+    {
+      "file": "map.mjs",
+      "httpStatus": 200,
+      "sourceEqualsBuildEqualsServed": true,
+      "sha256": "30861f9bb4c854c7d146796783568f2123bd7e997bc8d5d04c50d40e938141bc"
+    },
+    {
+      "file": "map.css",
+      "httpStatus": 200,
+      "sourceEqualsBuildEqualsServed": true,
+      "sha256": "f6d9179b83e4279a52d1e82ecd36db8f9079735bffb5de8779d818fa00d7ee24"
+    },
+    {
+      "file": "app-shell.css",
+      "httpStatus": 200,
+      "sourceEqualsBuildEqualsServed": true,
+      "sha256": "8c255f3d53a95b0376c324a2ca95d5f2ac33553bd6346b65306fbf0b09b8ed96"
+    },
+    {
+      "file": "sw.js",
+      "httpStatus": 200,
+      "sourceEqualsBuildEqualsServed": true,
+      "sha256": "8e19b2e38d4ef38293751143078558f87e18bfa3c7688c2180509d3b235f5b79"
+    }
+  ],
+  "health": {
+    "productionReady": false,
+    "deploymentConfigured": false
+  },
+  "readiness": {
+    "httpStatus": 503,
+    "fullProductReady": false
+  }
+}

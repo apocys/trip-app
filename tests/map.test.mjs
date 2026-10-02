@@ -173,6 +173,16 @@ test('map fitting reserves desktop sidebar and mobile search/sheet space',async(
  assert.deepEqual(safeMapInsets(viewport,[box]),{left:0,right:0,top:0,bottom:0});
 });
 
+test('compact map reserves the complete edge-connected sheet and footer without consuming floating panels',async()=>{
+ const {safeMapInsets}=await import('../public/map.mjs');
+ const viewport={left:0,right:740,top:58,bottom:320,width:740,height:262};
+ const sheet={left:0,right:740,top:199,bottom:255},footer={left:0,right:740,top:255,bottom:320};
+ for(const overlays of [[sheet,footer],[footer,sheet]])assert.deepEqual(safeMapInsets(viewport,overlays),{left:0,right:0,top:0,bottom:133});
+ assert.deepEqual(safeMapInsets(viewport,[sheet]),{left:0,right:0,top:0,bottom:0});
+ assert.deepEqual(safeMapInsets(viewport,[{...sheet,bottom:253},footer]),{left:0,right:0,top:0,bottom:77});
+ assert.deepEqual(safeMapInsets(viewport,[{left:300,right:440,top:199,bottom:255},footer]),{left:0,right:0,top:0,bottom:77});
+});
+
 test('close marker labels separate deterministically while their geographic screen anchors remain exact',async()=>{
  const {layoutMapMarkers}=await import('../public/map.mjs');
  const anchors=[[257,344],[259,348],[272,370]];

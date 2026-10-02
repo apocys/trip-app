@@ -1,0 +1,28 @@
+{
+  "status": "expected-failure",
+  "testOnly": true,
+  "observedAt": "2026-10-02T11:04:01.753Z",
+  "scope": "Actual unmodified app; pre-road confirmed endpoints; native Trip options then Start pin click at740x320",
+  "appStateInjection": false,
+  "pickingEntered": true,
+  "originButtonPressed": true,
+  "assertion": {
+    "expectedMaximumSheetHeightPx": 55,
+    "actualSheetHeightPx": 169,
+    "message": "Pick-mode sheet remains at most55px rather than an expanded blank pane"
+  },
+  "counts": {
+    "api": 2,
+    "geocodes": 2,
+    "roads": 0,
+    "hotels": 0,
+    "gps": 0,
+    "unexpected": 0
+  },
+  "runtimeErrors": [],
+  "resourceErrors": [],
+  "sourceSnapshot": "Not retained; no prior source-hash claim",
+  "screenshot": "discovery-focus-pick-sheet-red.png",
+  "physicalDeviceTest": false,
+  "externalImagery": "Intentionally blocked"
+}

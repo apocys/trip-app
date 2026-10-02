@@ -146,6 +146,7 @@ export function fitCoordinates(coordinates, width, height, padding = 48, tileSiz
 /** Reserve map space occupied by address/search controls and the trip sheet. */
 export function safeMapInsets(viewport,overlays) {
   const insets={left:0,right:0,top:0,bottom:0};
+  const horizontal=[];
   for(const box of overlays){
     const left=Math.max(viewport.left,box.left),right=Math.min(viewport.right,box.right);
     const top=Math.max(viewport.top,box.top),bottom=Math.min(viewport.bottom,box.bottom);
@@ -155,10 +156,25 @@ export function safeMapInsets(viewport,overlays) {
       if(left<viewport.left+viewport.width*.2)insets.left=Math.max(insets.left,right-viewport.left+16);
       else if(right>viewport.right-viewport.width*.2)insets.right=Math.max(insets.right,viewport.right-left+16);
     }else if(width>viewport.width*.7&&height<viewport.height*.65){
+      horizontal.push({top,bottom});
       if(top<viewport.top+viewport.height*.2)insets.top=Math.max(insets.top,bottom-viewport.top+12);
       else if(bottom>viewport.bottom-viewport.height*.2)insets.bottom=Math.max(insets.bottom,viewport.bottom-top+12);
     }
   }
+  // A short landscape map can have a sheet above a footer that itself uses
+  // more than 20% of the viewport. Reserve their complete edge-connected
+  // band; an isolated panel in the middle must not extend this band.
+  let topEdge=viewport.top,bottomEdge=viewport.bottom;
+  for(let pass=0;pass<horizontal.length;pass++){
+    const previousTop=topEdge,previousBottom=bottomEdge;
+    for(const box of horizontal){
+      if(box.top<=topEdge+1&&box.bottom>topEdge)topEdge=box.bottom;
+      if(box.bottom>=bottomEdge-1&&box.top<bottomEdge)bottomEdge=box.top;
+    }
+    if(topEdge===previousTop&&bottomEdge===previousBottom)break;
+  }
+  if(topEdge>viewport.top)insets.top=Math.max(insets.top,topEdge-viewport.top+12);
+  if(bottomEdge<viewport.bottom)insets.bottom=Math.max(insets.bottom,viewport.bottom-bottomEdge+12);
   // Keep a useful map window when a small screen has both panels expanded.
   for(const [first,second,dimension]of [['left','right','width'],['top','bottom','height']]){
     const total=insets[first]+insets[second],maximum=Math.max(0,viewport[dimension]-96);
@@ -267,6 +283,7 @@ export function createRouteMap(container, options = {}) {
   const stopsLayer=document.createElement('div');stopsLayer.className='route-map__stops';stopsLayer.setAttribute('role','group');viewport.append(stopsLayer);
   const stopNodes=new Map();let selectedStopId='',focusedStopId='';
   /** @type {{id:string,initiator:Element|null}|null} */ let pendingStopFocus=null;
+  /** @type {{id:string,initiator:Element|null}|null} */ let pendingDiscoveryFocus=null;
   const discoveryDialog=document.createElement('dialog');
   discoveryDialog.dataset.discoveryDialog='';discoveryDialog.className='route-map__discovery-dialog';
   discoveryDialog.setAttribute('aria-labelledby','discovery-group-title');container.append(discoveryDialog);
@@ -334,7 +351,7 @@ export function createRouteMap(container, options = {}) {
     if(destroyed||!active||pickTarget||driving.active)return false;
     const point=stops.find(stop=>stop.stopId===id);
     if(!point)return false;
-    closeDiscoveryGroup({restoreFocus:false});selectedDiscoveryId='';focusedDiscoveryId='';
+    closeDiscoveryGroup({restoreFocus:false});selectedDiscoveryId='';focusedDiscoveryId='';pendingDiscoveryFocus=null;
     pendingStopFocus=focusButton?{id,initiator:document.activeElement}:null;
     selectedStopId=id;focusedStopId=id;fit(false,[point.coordinates]);return true;
   }
@@ -391,11 +408,13 @@ export function createRouteMap(container, options = {}) {
   }
   function onStopFocusChange(event){
     if(pendingStopFocus&&event.target!==pendingStopFocus.initiator&&event.target!==stopNodes.get(pendingStopFocus.id))pendingStopFocus=null;
+    if(pendingDiscoveryFocus&&event.target!==pendingDiscoveryFocus.initiator&&event.target!==discoveryNodes.get(pendingDiscoveryFocus.id))pendingDiscoveryFocus=null;
   }
   document.addEventListener?.('focusin',onStopFocusChange);
   function syncDiscoveries() {
     const ids=new Set(discoveries.map(item=>item.id));
-    for(const [id,node]of discoveryNodes)if(!ids.has(id)){node.remove();discoveryNodes.delete(id);}
+    for(const [id,node]of discoveryNodes)if(!ids.has(id)){const focused=document.activeElement===node;node.remove();discoveryNodes.delete(id);if(focused&&!destroyed)viewport.focus({preventScroll:true});}
+    if(pendingDiscoveryFocus&&!ids.has(pendingDiscoveryFocus.id))pendingDiscoveryFocus=null;
     for(const item of discoveries){
       let node=discoveryNodes.get(item.id);
       if(!node){
@@ -408,7 +427,7 @@ export function createRouteMap(container, options = {}) {
         node.addEventListener('click',event=>{
           event.stopPropagation();
           if(node.disabled||!active||pickTarget||driving.active)return;
-          clearStopSelection();selectedDiscoveryId=item.id;schedule();options.onDiscoverySelected?.(item.id);
+          clearStopSelection();pendingDiscoveryFocus=null;selectedDiscoveryId=item.id;schedule();options.onDiscoverySelected?.(item.id);
         });
         discoveriesLayer.append(node);discoveryNodes.set(item.id,node);
       }
@@ -423,7 +442,7 @@ export function createRouteMap(container, options = {}) {
     openGroupIds=[];openGroupKey='';groupDialogFingerprint='';
     if(discoveryDialog.open)discoveryDialog.close();
     for(const node of clusterNodes.values())node.setAttribute('aria-expanded','false');
-    if(restoreFocus&&!destroyed)(opener&&!opener.hidden?opener:viewport).focus({preventScroll:true});
+    if(restoreFocus&&!destroyed)(opener&&!opener.hidden&&!opener.disabled&&!discoveriesLayer.hidden?opener:viewport).focus({preventScroll:true});
   }
   function renderDiscoveryGroup() {
     if(!openGroupIds.length)return;
@@ -463,14 +482,17 @@ export function createRouteMap(container, options = {}) {
     if(button?.hasAttribute('data-discovery-zoom')){
       if(/** @type {HTMLButtonElement} */(button).disabled)return;
       const members=openGroupIds.map(id=>discoveries.find(item=>item.id===id)).filter(Boolean);
-      closeDiscoveryGroup({restoreFocus:false});clearStopSelection();focusedDiscoveryId='';fit(false,members.map(item=>item.coordinates),Math.min(MAX_ZOOM,zoom+1));viewport.focus({preventScroll:true});return;
+      closeDiscoveryGroup({restoreFocus:false});clearStopSelection();pendingDiscoveryFocus=null;focusedDiscoveryId='';fit(false,members.map(item=>item.coordinates),Math.min(MAX_ZOOM,zoom+1));viewport.focus({preventScroll:true});return;
     }
     const id=/** @type {HTMLElement} */(button)?.dataset?.discoveryChoice;
-    if(id&&discoveries.some(item=>item.id===id)){closeDiscoveryGroup({restoreFocus:false});clearStopSelection();selectedDiscoveryId=id;schedule();options.onDiscoverySelected?.(id);return;}
+    if(id&&discoveries.some(item=>item.id===id)){closeDiscoveryGroup({restoreFocus:false});clearStopSelection();pendingDiscoveryFocus=null;selectedDiscoveryId=id;schedule();options.onDiscoverySelected?.(id);return;}
     if(event.target===discoveryDialog){const rect=discoveryDialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)closeDiscoveryGroup();}
   });
   function renderDiscoveries(width,height,bounds,furniture) {
     const hidden=!active||Boolean(pickTarget)||driving.active;
+    // Move focus before hiding the ancestor; browsers can otherwise blur its
+    // focused child synchronously and leave keyboard users on document.body.
+    if(hidden&&[...discoveryNodes.values(),...clusterNodes.values()].some(node=>document.activeElement===node)){pendingDiscoveryFocus=null;viewport.focus({preventScroll:true});}
     discoveriesLayer.hidden=hidden;
     discoveriesLayer.setAttribute('aria-label',label('discoveryMapLabel'));
     if(hidden&&openGroupIds.length)closeDiscoveryGroup();
@@ -489,14 +511,21 @@ export function createRouteMap(container, options = {}) {
     }
     const groups=groupDiscoveryMarkers(markers,{bounds,obstacles:furniture}),keys=new Set();
     const visibleIds=new Set(groups.filter(group=>!group.cluster).map(group=>group.ids[0]));
-    for(const [id,node]of discoveryNodes){node.hidden=!visibleIds.has(id);node.disabled=node.hidden;}
+    for(const [id,node]of discoveryNodes){
+      const visible=visibleIds.has(id);
+      if(!visible&&document.activeElement===node){
+        pendingDiscoveryFocus=!hidden&&id===selectedDiscoveryId?{id,initiator:viewport}:null;
+        viewport.focus({preventScroll:true});
+      }
+      node.hidden=!visible;node.disabled=!visible;
+    }
     for(const group of groups){
       if(!group.cluster)continue;
       keys.add(group.id);let node=clusterNodes.get(group.id);
       if(!node){
         node=document.createElement('button');node.type='button';node.dataset.discoveryCluster=group.id;node.setAttribute('aria-haspopup','dialog');
         for(const type of ['pointerdown','pointermove','pointerup','pointercancel','keydown'])node.addEventListener(type,event=>event.stopPropagation());
-        node.addEventListener('click',event=>{event.stopPropagation();if(node.disabled||!active||pickTarget||driving.active)return;clearStopSelection();openGroupIds=[...group.ids];openGroupKey=group.id;renderDiscoveryGroup();if(openGroupIds.length){discoveryDialog.showModal();node.setAttribute('aria-expanded','true');}});
+        node.addEventListener('click',event=>{event.stopPropagation();if(node.disabled||!active||pickTarget||driving.active)return;clearStopSelection();pendingDiscoveryFocus=null;openGroupIds=[...group.ids];openGroupKey=group.id;renderDiscoveryGroup();if(openGroupIds.length){discoveryDialog.showModal();node.setAttribute('aria-expanded','true');}});
         discoveriesLayer.append(node);clusterNodes.set(group.id,node);
       }
       node.className=`route-map__discovery route-map__discovery--${group.kind} route-map__discovery-cluster`;
@@ -508,6 +537,11 @@ export function createRouteMap(container, options = {}) {
     }
     for(const [id,node]of clusterNodes)if(!keys.has(id)){const focused=document.activeElement===node;node.remove();clusterNodes.delete(id);if(focused)viewport.focus({preventScroll:true});}
     renderDiscoveryGroup();
+    if(pendingDiscoveryFocus){
+      const node=discoveryNodes.get(pendingDiscoveryFocus.id);
+      if(hidden||!node||document.activeElement!==pendingDiscoveryFocus.initiator&&document.activeElement!==node)pendingDiscoveryFocus=null;
+      else if(!node.hidden&&!node.disabled){pendingDiscoveryFocus=null;node.focus({preventScroll:true});}
+    }
   }
   function render() {
     frame = 0;
@@ -566,10 +600,10 @@ export function createRouteMap(container, options = {}) {
     const pins = active?[[origin, 'A'], ...stops.map((point,index)=>/** @type {[Place,string]} */([point,String(index+1)])), [destination, 'B']]:[];
     const visiblePins=pins.filter(([point])=>point&&validCoordinates(point.coordinates));
     const rect=viewport.getBoundingClientRect();
-    const overlays=[...document.querySelectorAll('.journey-sidebar,.journey-panel,.journey-content')].filter(node=>!/** @type {HTMLElement} */(node).hidden).map(node=>node.getBoundingClientRect());
+    const overlays=[...document.querySelectorAll('.journey-sidebar,.journey-panel,.journey-content,.bottom-nav')].filter(node=>!/** @type {HTMLElement} */(node).hidden).map(node=>node.getBoundingClientRect());
     const insets=safeMapInsets(rect,overlays);
     const bounds={left:insets.left-camera.left,top:insets.top-camera.top,right:viewportWidth-insets.right-camera.left,bottom:viewportHeight-insets.bottom-camera.top};
-    const furniture=[...document.querySelectorAll('.journey-sidebar,.journey-panel,.journey-content,.route-map__attribution,.route-map__controls,.route-map__status,.map-category-bar,.map-locate,.map-milo')].filter(node=>!/** @type {HTMLElement} */(node).hidden).map(node=>node.getBoundingClientRect()).filter(box=>box.width>0&&box.height>0).map(box=>({left:box.left-rect.left-camera.left,right:box.right-rect.left-camera.left,top:box.top-rect.top-camera.top,bottom:box.bottom-rect.top-camera.top}));
+    const furniture=[...document.querySelectorAll('.journey-sidebar,.journey-panel,.journey-content,.bottom-nav,.route-map__attribution,.route-map__controls,.route-map__status,.map-category-bar,.map-locate,.map-milo')].filter(node=>!/** @type {HTMLElement} */(node).hidden).map(node=>node.getBoundingClientRect()).filter(box=>box.width>0&&box.height>0).map(box=>({left:box.left-rect.left-camera.left,right:box.right-rect.left-camera.left,top:box.top-rect.top-camera.top,bottom:box.bottom-rect.top-camera.top}));
     // During driving pins retain exact anchors; collision offsets are for the overview only.
     const anchors=visiblePins.map(([point])=>screenPoint(point.coordinates,width,height));
     // Give the explicitly selected stop first use of the safe window, without
@@ -620,7 +654,7 @@ export function createRouteMap(container, options = {}) {
     const stopFit=!pickTarget&&stops.find(item=>item.stopId===focusedStopId);
     const points = (active?(discoveryPoints??(stopFit?[stopFit.coordinates]:!pickTarget&&discoveries.length?(discoveryFit?[discoveryFit.coordinates]:discoveries.map(item=>item.coordinates)):[origin?.coordinates, ...stops.map(point=>point.coordinates), destination?.coordinates, ...routes.flatMap(route => route.geometry?.type === 'LineString' ? route.geometry.coordinates : [])])):[]).filter(validCoordinates);
     const rect=viewport.getBoundingClientRect();
-    const overlays=[...document.querySelectorAll('.journey-sidebar,.journey-panel,.journey-content')].filter(node=>!/** @type {HTMLElement} */(node).hidden).map(node=>node.getBoundingClientRect());
+    const overlays=[...document.querySelectorAll('.journey-sidebar,.journey-panel,.journey-content,.bottom-nav')].filter(node=>!/** @type {HTMLElement} */(node).hidden).map(node=>node.getBoundingClientRect());
     const insets=safeMapInsets(rect,overlays);
     container.style?.setProperty?.('--map-safe-top',`${insets.top}px`);
     const width=viewport.clientWidth,height=viewport.clientHeight,camera=driving.active?drivingMapFrame(width,height,false):{width,height};
@@ -638,7 +672,7 @@ export function createRouteMap(container, options = {}) {
   function onControl(event) {
     const button = event.target.closest('[data-map]');
     if (!button) return;
-    if (button.dataset.map === 'fit') {pauseDrivingFollow();clearStopSelection();focusedDiscoveryId='';fit(true,[origin?.coordinates,...stops.map(point=>point.coordinates),destination?.coordinates,...routes.flatMap(route=>route.geometry?.type==='LineString'?route.geometry.coordinates:[])]);} else changeZoom(button.dataset.map === 'in' ? 1 : -1);
+    if (button.dataset.map === 'fit') {pauseDrivingFollow();clearStopSelection();pendingDiscoveryFocus=null;focusedDiscoveryId='';fit(true,[origin?.coordinates,...stops.map(point=>point.coordinates),destination?.coordinates,...routes.flatMap(route=>route.geometry?.type==='LineString'?route.geometry.coordinates:[])]);} else changeZoom(button.dataset.map === 'in' ? 1 : -1);
   }
   function localPointers() {
     const rect=viewport.getBoundingClientRect();
@@ -698,29 +732,31 @@ export function createRouteMap(container, options = {}) {
   viewport.addEventListener('pointercancel', onPointerUp);
   viewport.addEventListener('lostpointercapture', onPointerUp);
   viewport.addEventListener('keydown', onKey);
-  const observer = new ResizeObserver(() => { if (initialFit) { fit(); initialFit = false; } else schedule(); });
+  const observer = new ResizeObserver(() => { if (initialFit||focusedDiscoveryId||focusedStopId) { fit(); initialFit = false; } else schedule(); });
   observer.observe(viewport);
   // Bottom-sheet max-height animates after the click's animation frame. Its
   // actual size, rather than the requested state, determines the safe window.
   const overlayObserver=new ResizeObserver(()=>fit());
-  document.querySelectorAll('.journey-panel,.journey-content').forEach(node=>overlayObserver.observe(node));
+  document.querySelectorAll('.journey-panel,.journey-content,.bottom-nav').forEach(node=>overlayObserver.observe(node));
   schedule();
   return {
-    setActive(value) {active=Boolean(value);if(!active){clearStopSelection();discoveries=[];selectedDiscoveryId='';focusedDiscoveryId='';syncDiscoveries();pickTarget=null;container.classList.remove('route-map--picking');if(driving.active)resetDriving();}fit();},
+    setActive(value) {active=Boolean(value);if(!active){clearStopSelection();pendingDiscoveryFocus=null;discoveries=[];selectedDiscoveryId='';focusedDiscoveryId='';syncDiscoveries();pickTarget=null;container.classList.remove('route-map--picking');if(driving.active)resetDriving();}fit();},
     setDiscoveries(items,{selectedId='',fit:fitResults=false}={}) {
       if(destroyed)return;
       const next=normalizeDiscoveries(items),identity=values=>JSON.stringify(values.map(({id,kind,coordinates})=>({id,kind,coordinates})));
+      if(pendingDiscoveryFocus&&(fitResults||selectedId!==pendingDiscoveryFocus.id||identity(next)!==identity(discoveries)))pendingDiscoveryFocus=null;
       if(openGroupIds.length&&identity(next)!==identity(discoveries))closeDiscoveryGroup();
       discoveries=next;selectedDiscoveryId=discoveries.some(item=>item.id===selectedId)?selectedId:'';
       if(openGroupIds.some(id=>!discoveries.some(item=>item.id===id)))closeDiscoveryGroup();
       if(fitResults||!discoveries.some(item=>item.id===focusedDiscoveryId))focusedDiscoveryId='';
       syncDiscoveries();if(fitResults)fit();else schedule();
     },
-    focusDiscovery(id) {
+    focusDiscovery(id,{focusButton=false}={}) {
       if(destroyed)return;
       const item=discoveries.find(item=>item.id===id);
       if(!item||!active||driving.active||pickTarget)return;
       clearStopSelection();
+      pendingDiscoveryFocus=focusButton?{id,initiator:document.activeElement}:null;
       selectedDiscoveryId=id;focusedDiscoveryId=id;fit(false,[item.coordinates]);
     },
     setPoints(from, to) { origin = from && validCoordinates(from.coordinates) ? from : null; destination = to && validCoordinates(to.coordinates) ? to : null; fit(); },
@@ -741,13 +777,13 @@ export function createRouteMap(container, options = {}) {
     setDrivingState(value) {
       if(!value?.active){resetDriving();return;}
       const started=!driving.active;
-      pendingStopFocus=null;
+      pendingStopFocus=null;pendingDiscoveryFocus=null;
       driving={active:true,coordinates:validCoordinates(value.coordinates)?[...value.coordinates]:null,headingDegrees:normalizeDrivingHeading(value.headingDegrees),follow:Boolean(value.follow),tilted:Boolean(value.tilted)};
       pickTarget=null;container.classList.remove('route-map--picking');
       if(driving.follow&&driving.coordinates){center=project(driving.coordinates);if(started)zoom=16;}
       schedule();
     },focusDriving,resetDriving,
-    setPickTarget(target) { pickTarget = active&&!driving.active&&(target === 'origin' || target === 'destination') ? target : null;if(pickTarget)pendingStopFocus=null; container.classList.toggle('route-map--picking', Boolean(pickTarget)); schedule(); },
-    destroy() { destroyed = true;closeDiscoveryGroup({restoreFocus:false});selectedStopId='';focusedStopId='';pendingStopFocus=null;document.removeEventListener?.('focusin',onStopFocusChange);stopNodes.clear();discoveries=[];discoveryNodes.clear();clusterNodes.clear();cancelAnimationFrame(frame); observer.disconnect(); overlayObserver.disconnect(); container.removeEventListener('click', onControl); viewport.removeEventListener('pointerdown', onPointerDown); viewport.removeEventListener('pointermove', onPointerMove); viewport.removeEventListener('pointerup', onPointerUp); viewport.removeEventListener('pointercancel', onPointerUp); viewport.removeEventListener('lostpointercapture', onPointerUp); pointers.clear(); viewport.removeEventListener('keydown', onKey); tileNodes.clear(); container.replaceChildren(); container.classList.remove('route-map', 'route-map--picking', 'route-map--unavailable','route-map--driving','route-map--following','route-map--perspective'); }
+    setPickTarget(target) { pickTarget = active&&!driving.active&&(target === 'origin' || target === 'destination') ? target : null;if(pickTarget){pendingStopFocus=null;pendingDiscoveryFocus=null;} container.classList.toggle('route-map--picking', Boolean(pickTarget)); schedule(); },
+    destroy() { destroyed = true;closeDiscoveryGroup({restoreFocus:false});selectedStopId='';focusedStopId='';pendingStopFocus=null;pendingDiscoveryFocus=null;document.removeEventListener?.('focusin',onStopFocusChange);stopNodes.clear();discoveries=[];discoveryNodes.clear();clusterNodes.clear();cancelAnimationFrame(frame); observer.disconnect(); overlayObserver.disconnect(); container.removeEventListener('click', onControl); viewport.removeEventListener('pointerdown', onPointerDown); viewport.removeEventListener('pointermove', onPointerMove); viewport.removeEventListener('pointerup', onPointerUp); viewport.removeEventListener('pointercancel', onPointerUp); viewport.removeEventListener('lostpointercapture', onPointerUp); pointers.clear(); viewport.removeEventListener('keydown', onKey); tileNodes.clear(); container.replaceChildren(); container.classList.remove('route-map', 'route-map--picking', 'route-map--unavailable','route-map--driving','route-map--following','route-map--perspective'); }
   };
 }

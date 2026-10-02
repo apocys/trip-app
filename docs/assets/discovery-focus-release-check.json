@@ -1,0 +1,146 @@
+{
+  "status": "pass",
+  "verifiedAt": "2026-10-02T11:13:06.036Z",
+  "scope": "Discovery focus, compact map and initial pre-road point picking; labelled synthetic sources, external imagery deliberately blocked.",
+  "unit": {
+    "command": "node --test tests/*.test.mjs",
+    "tests": 878,
+    "passed": 878,
+    "failed": 0,
+    "skipped": 0
+  },
+  "browser": {
+    "groups": 83,
+    "runs": [
+      {
+        "file": "discovery-focus-verification.json",
+        "groups": 9,
+        "verifiedAt": "2026-10-02T11:10:13.386Z",
+        "sourceUnchanged": true,
+        "counts": {
+          "groups": 9,
+          "api": 9,
+          "fuel": 4,
+          "charging": 2,
+          "roads": 1,
+          "gps": 0
+        },
+        "measuredTargets": 84,
+        "screenshots": 12
+      },
+      {
+        "file": "discovery-focus-ordinary-verification.json",
+        "groups": 9,
+        "verifiedAt": "2026-10-02T11:10:21.010Z",
+        "sourceUnchanged": true,
+        "counts": {
+          "groups": 9,
+          "api": 9,
+          "fuel": 4,
+          "charging": 2,
+          "roads": 1,
+          "gps": 0
+        },
+        "measuredTargets": 84,
+        "screenshots": 12
+      },
+      {
+        "file": "discovery-focus-planned-stop-verification.json",
+        "groups": 10,
+        "verifiedAt": "2026-10-02T11:10:30.518Z",
+        "sourceUnchanged": true,
+        "counts": {
+          "groups": 10,
+          "api": 28,
+          "roads": 8,
+          "hotels": 4,
+          "geocodes": 8,
+          "details": 0,
+          "comparisons": 0,
+          "unexpected": 0,
+          "gps": 0,
+          "blockedExternalImagery": 569
+        },
+        "measuredTargets": 156,
+        "screenshots": 23
+      },
+      {
+        "file": "discovery-focus-retained-discovery-report.json",
+        "groups": 12,
+        "verifiedAt": "2026-10-02T11:10:24.744Z"
+      },
+      {
+        "file": "discovery-focus-retained-clusters-report.json",
+        "groups": 17,
+        "verifiedAt": "2026-10-02T11:10:22.134Z"
+      },
+      {
+        "file": "discovery-focus-retained-driving-report.json",
+        "groups": 11,
+        "verifiedAt": "2026-10-02T11:10:16.360Z"
+      },
+      {
+        "file": "discovery-focus-retained-stops-report.json",
+        "groups": 15,
+        "verifiedAt": "2026-10-02T11:10:36.889Z"
+      }
+    ]
+  },
+  "checks": {
+    "typecheck": "pass",
+    "syntaxJsonSourceHygiene": {
+      "status": "pass",
+      "files": 215
+    },
+    "whitespace": "pass",
+    "build": "pass",
+    "distributionSmoke": "discovery-focus-distribution-smoke.json",
+    "independentReview": "No remaining material finding in scoped focus/CSS changes"
+  },
+  "sourceHashes": {
+    "public/app.js": "d1c1b5fec9cd9bcc68fa69a637c72bdf56a67c28d720df71a1586f710592dca4",
+    "public/index.html": "6fc3059db7fc5ab730a9de59f8d656628c6d717fd98c7001e0ea6d29b8ed08c0",
+    "public/app-shell.css": "8c255f3d53a95b0376c324a2ca95d5f2ac33553bd6346b65306fbf0b09b8ed96",
+    "public/locations.mjs": "bef801e428abb9444edea3ecccc67c1587f7154c07521aef25adfec350fdbb1d",
+    "public/location-i18n.mjs": "51c210fe27216f7635a501c6b9ced256908efed70cfac41eda5a5327c722ecc1",
+    "public/map.mjs": "30861f9bb4c854c7d146796783568f2123bd7e997bc8d5d04c50d40e938141bc",
+    "public/map.css": "f6d9179b83e4279a52d1e82ecd36db8f9079735bffb5de8779d818fa00d7ee24",
+    "public/trip-stops.mjs": "3847ea88ef2028b448de06f3094d16da1afa6e5d018cb3ffb1a23f101ef62c48",
+    "public/trip-stops-ui.mjs": "1f9136484bb588f8347b863da5a26f44dbd5d61aadc676d83c6867cb7f3faaee",
+    "public/trip-stops.css": "a0330474ba7eb87e26fb06185dbc634af4a528e2ca75adc971c39983d28d1255",
+    "public/trip-stops-i18n.mjs": "65450712e4179ba5caa6fd79612f2c729878712ab462f3bbc6c3e21d66766da4",
+    "public/navigation.mjs": "672dea08fea78cac28fe14c12db43947a42654f61518d3b2208baad4b56b0e65",
+    "public/route-drafts.mjs": "8f203d6cbbc3d3e5d38f177bd9a0e47869aaabf10402d7513b54045aed6a309e",
+    "public/trip-schedule.mjs": "8e7cac29dfbf14601f88e1dc64c095ba6467251d5af342771b0a49cee8734ed8",
+    "public/trip-schedule-ui.mjs": "e92bdeb17d570e8f394f0976e63cf2fe4e5489c49790e7b1efb107cdfa0f8968",
+    "public/live-planner.mjs": "69a271080f8b86a5dbd7d5ae2a96fb653f9ec8e448c27e49cc07a73c1abcf5e7",
+    "public/sw.js": "8e19b2e38d4ef38293751143078558f87e18bfa3c7688c2180509d3b235f5b79",
+    "server/app.mjs": "cbc6c8e07f8ec3296fbc0135917f2717b6e9d3c3eedfd1fb4c558ddc32aa78ec",
+    "server/live-trip.mjs": "f538eae03ba0c524864bb1802266b1dcbdde7e88768205f45fe1be95e5fddc2a",
+    "server/geography.mjs": "ca36c3f4e00533de08398db29c65c6f46ecf59426c52423cac6fdd940c5f7355",
+    "server/hotels.mjs": "66ef1292f848ff05749c214e01f663e78d643f28cdbc753d3828539c3d64f370",
+    "shared/road-stops.mjs": "f7dd4f10c434d8cbbea7a968ea3bb39408af11bb249bd1bd98dc57cf71f1a439",
+    "scripts/planned-stop-map-e2e.mjs": "5d5d8f08813968534733d9620471352b6f31e3ec68b88768d4e7a9cfebf2c3bf",
+    "scripts/fixtures/planned-stop-map-e2e.mjs": "1ef4d3ca02f657e618891710c922c9a7822d6a0f456680d5e3e9bd3197787046",
+    "scripts/discovery-focus-e2e.mjs": "26c826875f055a81271a8867544aa09690ef9b5e6b7639d414bfe907867c9656",
+    "scripts/discovery-cluster-browser-check.mjs": "20c51f67b5fec4a2dae3f879870112f980a7e0656915ca9428f481bb9757b2f4",
+    "tests/map-stops-ui.test.mjs": "5241adf062cf84ebee33a4b6f614f654ac537610981a8647cde181460477eb71",
+    "tests/map.test.mjs": "0e7505521cc9a16d5546a9f3a23967a16e42f3e469c576e23d3dcbe8585eb019"
+  },
+  "initialRed": "discovery-focus-baseline-red.json",
+  "pickerRed": [
+    "discovery-focus-pick-sheet-red.json",
+    "discovery-focus-pick-obstruction-red.json"
+  ],
+  "visualVerdict": "discovery-focus-visual-verdict.json",
+  "noNewDependencies": true,
+  "productionDeployed": false,
+  "livePaidProviderValidation": false,
+  "physicalDeviceTest": false,
+  "externalNavigationLaunched": false,
+  "remainingAcceptance": [
+    "Production provider accounts, rights and real payable-cost optimization",
+    "Trusted HTTPS operations, valid native signing and physical-phone map-app acceptance",
+    "Older route-ready pin-chip interaction; new native pick/cancel acceptance precedes Find roads"
+  ]
+}

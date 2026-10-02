@@ -1,0 +1,11 @@
+{
+  "score": 94,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Compact landscape deliberately uses category icons and a horizontal map-control row; portrait retains bilingual labels and Milo.",
+    "External imagery is deliberately blocked in the acceptance screenshots; live basemap equivalence is outside this verdict."
+  ],
+  "suggestions": [],
+  "reasoning": "Compared with the existing portrait reference, cream and green styling, rounded source markers and brand remain cohesive. Current landscape screenshots show reachable selected markers, independently scrollable address/cards and visible map space beside the initial point picker; this is scoped visual acceptance, not production or physical-device acceptance."
+}

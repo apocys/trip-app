@@ -1,0 +1,70 @@
+{
+  "checkedAt": "2026-10-02T11:10:24.744Z",
+  "browser": "Chromium",
+  "integration": "Isolated TEST ONLY geography/fuel/charging fixtures; external map tiles/photos intentionally blocked for fixture isolation; no paid calls or physical-device claims",
+  "observations": [
+    {
+      "name": "Explicit discovery only",
+      "result": "pass",
+      "evidence": "Opening Explore, choosing source-backed addresses and comparing a road do not request fuel, charging or device GPS."
+    },
+    {
+      "name": "Source and price uncertainty guards",
+      "result": "pass",
+      "evidence": "Only source-backed, human-labelled exact points receive fuel markers and map actions. Old and shortage reports have no price badge. Missing coordinates and unsafe/numeric labels remain unplottable."
+    },
+    {
+      "name": "Fuel card to map and marker to card",
+      "result": "pass",
+      "evidence": "Show on map collapses the trip sheet and focuses its true-location marker. Marker tap and native Enter expand Explore and focus the same heading without adding a stop, changing a road or making another provider call."
+    },
+    {
+      "name": "Projection and stable keyboard nodes",
+      "result": "pass",
+      "evidence": "Marker center matches an independent Mercator calculation from actual IGN tile rows/columns and CSS positions. Panning and resize preserve the HTML node; resize preserves focused marker rather than rebuilding it."
+    },
+    {
+      "name": "Language changes preserve chosen map camera",
+      "result": "pass",
+      "evidence": "After selecting a fuel site and deliberately panning, both actual language-switch taps retain the same selected marker node and true screen anchor, localize the price and preserve button focus without another provider request or automatic camera fit."
+    },
+    {
+      "name": "Fuel clears on loading, cancel, context and sample",
+      "result": "pass",
+      "evidence": "Loading immediately removes old markers. Cancellation, search-point and grade changes, unavailable replies and sample mode keep markers cleared; released obsolete fixture replies cannot restore them. Sample fuel remains list-only."
+    },
+    {
+      "name": "Charging markers follow same-point filters",
+      "result": "pass",
+      "evidence": "CCS150 excludes a station whose CCS is only 22 kW even when its other Type2 plug is 150 kW. Unknown power remains only at Any power. Filtered indexes map to actual matching station; filters make no lookup."
+    },
+    {
+      "name": "Charging interaction and current-filter acceptance",
+      "result": "pass",
+      "evidence": "Charging card/marker focus works both ways. Loading, cancellation, unavailable response and point edits clear markers. A held point-only lookup uses the latest local CCS150 filter when accepted: only its actual fast CCS point appears, without another lookup or old filter badge."
+    },
+    {
+      "name": "English/French touch layouts",
+      "result": "pass",
+      "evidence": "320/390/530/1440 widths in both languages have no page overflow. Actual source-backed marker centers receive real clicks with 44 px minimum hit boxes, exact projection and correctly translated map actions; card focus survives every layout."
+    },
+    {
+      "name": "Connectivity loss clears reports immediately",
+      "result": "pass",
+      "evidence": "Losing connectivity clears the open marker layer and fuel/charging reports before any reload. Reconnection starts no search and cannot restore an old source report."
+    },
+    {
+      "name": "Offline excludes reported station locations",
+      "result": "pass",
+      "evidence": "Reload and offline shell restore neither fuel nor charging marker results and make no automatic discovery call. The current source-declared shell excludes provider API and data paths."
+    },
+    {
+      "name": "Runtime and GPS",
+      "result": "pass",
+      "evidence": "No uncaught JavaScript exceptions and no device GPS invocation; all provider responses are TEST ONLY fixtures and no paid provider/account is used."
+    }
+  ],
+  "fuelRequests": 17,
+  "chargingRequests": 15,
+  "routeRequests": 1
+}
