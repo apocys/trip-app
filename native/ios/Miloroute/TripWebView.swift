@@ -35,6 +35,9 @@ struct TripWebView: UIViewRepresentable {
         let controller = WKUserContentController()
         controller.addScriptMessageHandler(context.coordinator, contentWorld: .page, name: "miloroute")
         controller.addUserScript(WKUserScript(source: Self.bridge, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+#if MILOROUTE_REMINDER_QA
+        controller.addUserScript(WKUserScript(source: ReminderQAObserver.bridge, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+#endif
         let configuration = WKWebViewConfiguration()
         configuration.userContentController = controller
         configuration.limitsNavigationsToAppBoundDomains = true
@@ -219,6 +222,19 @@ struct TripWebView: UIViewRepresentable {
             }
             guard UIApplication.shared.applicationState == .active else { replyHandler(nil, "App is inactive"); return }
             switch action {
+#if MILOROUTE_REMINDER_QA
+            case "qaInspectReminder":
+                let generation = reminderGeneration
+                Task { @MainActor in
+                    let observation = await ReminderQAObserver.inspect()
+                    guard self.reminderGeneration == generation,
+                          UIApplication.shared.applicationState == .active,
+                          self.session.trusts(self.webView?.url) else {
+                        replyHandler(nil, "QA observation cancelled"); return
+                    }
+                    replyHandler(observation, nil)
+                }
+#endif
             case "location":
                 guard locationReply == nil, watchId == nil else { replyHandler(nil, "Location request already active"); return }
                 locationReply = replyHandler
@@ -304,7 +320,25 @@ struct TripWebView: UIViewRepresentable {
                             guard try await center.requestAuthorization(options: [.alert, .sound]) else {
                                 replyHandler(nil, "Notifications disabled"); return
                             }
-                            guard self.reminderGeneration == generation,
+#if MILOROUTE_REMINDER_QA
+                            ReminderQAObserver.recordAuthorizationPhase("permission-return", state: UIApplication.shared.applicationState.rawValue,
+                                generationCurrent: self.reminderGeneration == generation, originTrusted: self.session.trusts(self.webView?.url))
+#endif
+                            let resumed = await ReminderAuthorizationGate.waitForForeground(
+                                isCurrent: { self.reminderGeneration == generation && self.session.trusts(self.webView?.url) },
+                                phase: {
+                                    switch UIApplication.shared.applicationState {
+                                    case .active: return .active
+                                    case .inactive: return .inactive
+                                    case .background: return .background
+                                    @unknown default: return .background
+                                    }
+                                })
+#if MILOROUTE_REMINDER_QA
+                            ReminderQAObserver.recordAuthorizationPhase("foreground-resolved", state: UIApplication.shared.applicationState.rawValue,
+                                generationCurrent: self.reminderGeneration == generation, originTrusted: self.session.trusts(self.webView?.url), resumed: resumed)
+#endif
+                            guard resumed, self.reminderGeneration == generation,
                                   UIApplication.shared.applicationState == .active,
                                   self.session.trusts(self.webView?.url) else {
                                 replyHandler(nil, "Reminder cancelled"); return

@@ -1,0 +1,970 @@
+{
+  "checkedAt": "2026-10-02T02:41:47.172Z",
+  "baseRevision": "8c109e4",
+  "scope": "Genuine XCTest input and app-owned iOS OS notification readbacks through a TEST ONLY WebView fixture; production notify/cancelReminder handlers, not browser/native stubs",
+  "native": {
+    "result": "PASS",
+    "testMethod": "ReminderUITests/testActualPendingAndDeliveredRemoval()",
+    "testCount": 1,
+    "failures": 0,
+    "durationSeconds": 140.593,
+    "runtime": "iOS26.5 (23F77)",
+    "simulator": "miloroute_reminder_qa_20261002_verified",
+    "udid": "36DFD960-192C-4D69-BE64-C51C2FF1423A",
+    "bundleIdentifier": "com.apocys.miloroute.qa",
+    "fixtureRunId": "3eb21b89-b2f4-4876-91ee-a95a9e28bbfb",
+    "factoryFresh": true,
+    "pregrantedPermissions": false,
+    "realOSPermissionButtons": [
+      "Autoriser",
+      "Refuser"
+    ],
+    "permissionReturnedInactive": true,
+    "foregroundResumeMilliseconds": 471.06591796875,
+    "pendingDelaySeconds": 60,
+    "backgroundDeliveryDelaySeconds": 15,
+    "actualDeliveryObserved": true,
+    "finalPending": 0,
+    "finalDelivered": 0,
+    "qaCodeImages": [
+      {
+        "file": "MilorouteReminderQA",
+        "sha256": "8d8af5d85c05a51dc1036df95d1e914505f0b87cee5c569f09f65691bbc2d810",
+        "architectures": "x86_64 arm64"
+      },
+      {
+        "file": "MilorouteReminderQA.debug.dylib",
+        "sha256": "a8058a9c71c7662e51cc0cf481cb30d4c23a5fbfb7ba4cd4e4833cc157f78f1b",
+        "architectures": "x86_64 arm64"
+      },
+      {
+        "file": "__preview.dylib",
+        "sha256": "8472bdf0e3c1da50c060f11a99d994491cc8e6837e5e7ce477c3fc955428231e",
+        "architectures": "x86_64 arm64"
+      }
+    ],
+    "observations": [
+      {
+        "name": "01-fresh-os-state",
+        "value": {
+          "delivered": [],
+          "authorizationStatus": 0,
+          "testOnly": true,
+          "bundleIdentifier": "com.apocys.miloroute.qa",
+          "checkedAt": 1790908514868.5552,
+          "pending": [],
+          "authorizationPhases": []
+        }
+      },
+      {
+        "name": "04-pending-registered",
+        "value": {
+          "authorizationStatus": 2,
+          "bundleIdentifier": "com.apocys.miloroute.qa",
+          "testOnly": true,
+          "delivered": [],
+          "pending": [
+            {
+              "body": "Isolated iOS reminder acceptance",
+              "id": "miloroute.trip-reminder",
+              "title": "TEST ONLY pending 3eb21b89-b2f4-4876-91ee-a95a9e28bbfb"
+            }
+          ],
+          "checkedAt": 1790908527295.903,
+          "authorizationPhases": [
+            {
+              "state": 1,
+              "originTrusted": true,
+              "stage": "permission-return",
+              "generationCurrent": true,
+              "checkedAt": 1790908523452.5571
+            },
+            {
+              "originTrusted": true,
+              "generationCurrent": true,
+              "state": 0,
+              "stage": "foreground-resolved",
+              "checkedAt": 1790908523923.623,
+              "resumed": true
+            }
+          ]
+        }
+      },
+      {
+        "name": "05-pending-cleared",
+        "value": {
+          "testOnly": true,
+          "pending": [],
+          "authorizationPhases": [
+            {
+              "state": 1,
+              "checkedAt": 1790908523452.5571,
+              "stage": "permission-return",
+              "generationCurrent": true,
+              "originTrusted": true
+            },
+            {
+              "state": 0,
+              "originTrusted": true,
+              "checkedAt": 1790908523923.623,
+              "generationCurrent": true,
+              "stage": "foreground-resolved",
+              "resumed": true
+            }
+          ],
+          "bundleIdentifier": "com.apocys.miloroute.qa",
+          "delivered": [],
+          "checkedAt": 1790908535627.8848,
+          "authorizationStatus": 2
+        }
+      },
+      {
+        "name": "06-idempotent-clear",
+        "value": {
+          "authorizationPhases": [
+            {
+              "state": 1,
+              "generationCurrent": true,
+              "originTrusted": true,
+              "checkedAt": 1790908523452.5571,
+              "stage": "permission-return"
+            },
+            {
+              "originTrusted": true,
+              "state": 0,
+              "generationCurrent": true,
+              "resumed": true,
+              "checkedAt": 1790908523923.623,
+              "stage": "foreground-resolved"
+            }
+          ],
+          "authorizationStatus": 2,
+          "checkedAt": 1790908543944.9138,
+          "delivered": [],
+          "testOnly": true,
+          "bundleIdentifier": "com.apocys.miloroute.qa",
+          "pending": []
+        }
+      },
+      {
+        "name": "07-reload-pending-persists",
+        "value": {
+          "delivered": [],
+          "pending": [
+            {
+              "body": "Isolated iOS reminder acceptance",
+              "title": "TEST ONLY pending 3eb21b89-b2f4-4876-91ee-a95a9e28bbfb",
+              "id": "miloroute.trip-reminder"
+            }
+          ],
+          "authorizationStatus": 2,
+          "testOnly": true,
+          "authorizationPhases": [
+            {
+              "state": 1,
+              "generationCurrent": true,
+              "originTrusted": true,
+              "checkedAt": 1790908523452.5571,
+              "stage": "permission-return"
+            },
+            {
+              "originTrusted": true,
+              "resumed": true,
+              "checkedAt": 1790908523923.623,
+              "state": 0,
+              "generationCurrent": true,
+              "stage": "foreground-resolved"
+            },
+            {
+              "state": 0,
+              "originTrusted": true,
+              "generationCurrent": true,
+              "checkedAt": 1790908550685.09,
+              "stage": "permission-return"
+            },
+            {
+              "stage": "foreground-resolved",
+              "resumed": true,
+              "checkedAt": 1790908550685.111,
+              "state": 0,
+              "generationCurrent": true,
+              "originTrusted": true
+            }
+          ],
+          "bundleIdentifier": "com.apocys.miloroute.qa",
+          "checkedAt": 1790908557579.365
+        }
+      },
+      {
+        "name": "08-reload-cleared",
+        "value": {
+          "authorizationStatus": 2,
+          "delivered": [],
+          "bundleIdentifier": "com.apocys.miloroute.qa",
+          "pending": [],
+          "authorizationPhases": [
+            {
+              "generationCurrent": true,
+              "originTrusted": true,
+              "state": 1,
+              "stage": "permission-return",
+              "checkedAt": 1790908523452.5571
+            },
+            {
+              "state": 0,
+              "originTrusted": true,
+              "generationCurrent": true,
+              "resumed": true,
+              "stage": "foreground-resolved",
+              "checkedAt": 1790908523923.623
+            },
+            {
+              "generationCurrent": true,
+              "originTrusted": true,
+              "state": 0,
+              "stage": "permission-return",
+              "checkedAt": 1790908550685.09
+            },
+            {
+              "originTrusted": true,
+              "state": 0,
+              "generationCurrent": true,
+              "resumed": true,
+              "stage": "foreground-resolved",
+              "checkedAt": 1790908550685.111
+            }
+          ],
+          "testOnly": true,
+          "checkedAt": 1790908565894.858
+        }
+      },
+      {
+        "name": "09-restart-pending-persists",
+        "value": {
+          "authorizationPhases": [],
+          "checkedAt": 1790908590385.0388,
+          "pending": [
+            {
+              "body": "Isolated iOS reminder acceptance",
+              "title": "TEST ONLY pending 3eb21b89-b2f4-4876-91ee-a95a9e28bbfb",
+              "id": "miloroute.trip-reminder"
+            }
+          ],
+          "authorizationStatus": 2,
+          "bundleIdentifier": "com.apocys.miloroute.qa",
+          "testOnly": true,
+          "delivered": []
+        }
+      },
+      {
+        "name": "10-restart-cleared",
+        "value": {
+          "bundleIdentifier": "com.apocys.miloroute.qa",
+          "pending": [],
+          "authorizationStatus": 2,
+          "authorizationPhases": [],
+          "testOnly": true,
+          "delivered": [],
+          "checkedAt": 1790908598512.562
+        }
+      },
+      {
+        "name": "11-delivery-registered",
+        "value": {
+          "authorizationStatus": 2,
+          "pending": [
+            {
+              "body": "Isolated iOS reminder acceptance",
+              "id": "miloroute.trip-reminder",
+              "title": "TEST ONLY delivery 3eb21b89-b2f4-4876-91ee-a95a9e28bbfb"
+            }
+          ],
+          "authorizationPhases": [
+            {
+              "state": 0,
+              "checkedAt": 1790908605260.618,
+              "generationCurrent": true,
+              "stage": "permission-return",
+              "originTrusted": true
+            },
+            {
+              "state": 0,
+              "checkedAt": 1790908605260.679,
+              "generationCurrent": true,
+              "resumed": true,
+              "originTrusted": true,
+              "stage": "foreground-resolved"
+            }
+          ],
+          "checkedAt": 1790908608628.8938,
+          "delivered": [],
+          "bundleIdentifier": "com.apocys.miloroute.qa",
+          "testOnly": true
+        }
+      },
+      {
+        "name": "12-delivery-poll",
+        "value": {
+          "delivered": [
+            {
+              "date": 1790908620262.6738,
+              "id": "miloroute.trip-reminder",
+              "title": "TEST ONLY delivery 3eb21b89-b2f4-4876-91ee-a95a9e28bbfb",
+              "body": "Isolated iOS reminder acceptance"
+            }
+          ],
+          "authorizationStatus": 2,
+          "checkedAt": 1790908629746.2502,
+          "testOnly": true,
+          "pending": [],
+          "bundleIdentifier": "com.apocys.miloroute.qa",
+          "authorizationPhases": [
+            {
+              "generationCurrent": true,
+              "stage": "permission-return",
+              "originTrusted": true,
+              "state": 0,
+              "checkedAt": 1790908605260.618
+            },
+            {
+              "resumed": true,
+              "stage": "foreground-resolved",
+              "checkedAt": 1790908605260.679,
+              "generationCurrent": true,
+              "originTrusted": true,
+              "state": 0
+            }
+          ]
+        }
+      },
+      {
+        "name": "13-actual-delivery",
+        "value": {
+          "body": "Isolated iOS reminder acceptance",
+          "date": 1790908620262.6738,
+          "id": "miloroute.trip-reminder",
+          "title": "TEST ONLY delivery 3eb21b89-b2f4-4876-91ee-a95a9e28bbfb"
+        }
+      },
+      {
+        "name": "14-delivered-cleared",
+        "value": {
+          "checkedAt": 1790908638028.798,
+          "pending": [],
+          "authorizationPhases": [
+            {
+              "originTrusted": true,
+              "checkedAt": 1790908605260.618,
+              "stage": "permission-return",
+              "generationCurrent": true,
+              "state": 0
+            },
+            {
+              "originTrusted": true,
+              "checkedAt": 1790908605260.679,
+              "stage": "foreground-resolved",
+              "resumed": true,
+              "generationCurrent": true,
+              "state": 0
+            }
+          ],
+          "delivered": [],
+          "authorizationStatus": 2,
+          "bundleIdentifier": "com.apocys.miloroute.qa",
+          "testOnly": true
+        }
+      },
+      {
+        "name": "15-final-idempotent-clear",
+        "value": {
+          "testOnly": true,
+          "authorizationPhases": [
+            {
+              "originTrusted": true,
+              "state": 0,
+              "checkedAt": 1790908605260.618,
+              "generationCurrent": true,
+              "stage": "permission-return"
+            },
+            {
+              "checkedAt": 1790908605260.679,
+              "generationCurrent": true,
+              "stage": "foreground-resolved",
+              "state": 0,
+              "resumed": true,
+              "originTrusted": true
+            }
+          ],
+          "checkedAt": 1790908646312.2,
+          "authorizationStatus": 2,
+          "pending": [],
+          "delivered": [],
+          "bundleIdentifier": "com.apocys.miloroute.qa"
+        }
+      }
+    ],
+    "fixtureEvents": [
+      {
+        "action": "inspect",
+        "result": {
+          "delivered": [],
+          "authorizationStatus": 0,
+          "testOnly": true,
+          "bundleIdentifier": "com.apocys.miloroute.qa",
+          "checkedAt": 1790908514868.5552,
+          "pending": [],
+          "authorizationPhases": []
+        },
+        "receivedAt": "2026-10-02T02:35:14.880Z"
+      },
+      {
+        "action": "schedule-pending",
+        "result": {
+          "scheduled": true,
+          "id": "miloroute.trip-reminder"
+        },
+        "receivedAt": "2026-10-02T02:35:24.116Z"
+      },
+      {
+        "action": "inspect",
+        "result": {
+          "authorizationStatus": 2,
+          "bundleIdentifier": "com.apocys.miloroute.qa",
+          "testOnly": true,
+          "delivered": [],
+          "pending": [
+            {
+              "body": "Isolated iOS reminder acceptance",
+              "id": "miloroute.trip-reminder",
+              "title": "TEST ONLY pending 3eb21b89-b2f4-4876-91ee-a95a9e28bbfb"
+            }
+          ],
+          "checkedAt": 1790908527295.903,
+          "authorizationPhases": [
+            {
+              "state": 1,
+              "originTrusted": true,
+              "stage": "permission-return",
+              "generationCurrent": true,
+              "checkedAt": 1790908523452.5571
+            },
+            {
+              "originTrusted": true,
+              "generationCurrent": true,
+              "state": 0,
+              "stage": "foreground-resolved",
+              "checkedAt": 1790908523923.623,
+              "resumed": true
+            }
+          ]
+        },
+        "receivedAt": "2026-10-02T02:35:27.298Z"
+      },
+      {
+        "action": "clear",
+        "result": {
+          "cleared": true,
+          "id": "miloroute.trip-reminder"
+        },
+        "receivedAt": "2026-10-02T02:35:32.056Z"
+      },
+      {
+        "action": "inspect",
+        "result": {
+          "testOnly": true,
+          "pending": [],
+          "authorizationPhases": [
+            {
+              "state": 1,
+              "checkedAt": 1790908523452.5571,
+              "stage": "permission-return",
+              "generationCurrent": true,
+              "originTrusted": true
+            },
+            {
+              "state": 0,
+              "originTrusted": true,
+              "checkedAt": 1790908523923.623,
+              "generationCurrent": true,
+              "stage": "foreground-resolved",
+              "resumed": true
+            }
+          ],
+          "bundleIdentifier": "com.apocys.miloroute.qa",
+          "delivered": [],
+          "checkedAt": 1790908535627.8848,
+          "authorizationStatus": 2
+        },
+        "receivedAt": "2026-10-02T02:35:35.629Z"
+      },
+      {
+        "action": "clear",
+        "result": {
+          "cleared": true,
+          "id": "miloroute.trip-reminder"
+        },
+        "receivedAt": "2026-10-02T02:35:40.388Z"
+      },
+      {
+        "action": "inspect",
+        "result": {
+          "authorizationPhases": [
+            {
+              "state": 1,
+              "generationCurrent": true,
+              "originTrusted": true,
+              "checkedAt": 1790908523452.5571,
+              "stage": "permission-return"
+            },
+            {
+              "originTrusted": true,
+              "state": 0,
+              "generationCurrent": true,
+              "resumed": true,
+              "checkedAt": 1790908523923.623,
+              "stage": "foreground-resolved"
+            }
+          ],
+          "authorizationStatus": 2,
+          "checkedAt": 1790908543944.9138,
+          "delivered": [],
+          "testOnly": true,
+          "bundleIdentifier": "com.apocys.miloroute.qa",
+          "pending": []
+        },
+        "receivedAt": "2026-10-02T02:35:43.947Z"
+      },
+      {
+        "action": "schedule-pending",
+        "result": {
+          "id": "miloroute.trip-reminder",
+          "scheduled": true
+        },
+        "receivedAt": "2026-10-02T02:35:50.700Z"
+      },
+      {
+        "action": "inspect",
+        "result": {
+          "delivered": [],
+          "pending": [
+            {
+              "body": "Isolated iOS reminder acceptance",
+              "title": "TEST ONLY pending 3eb21b89-b2f4-4876-91ee-a95a9e28bbfb",
+              "id": "miloroute.trip-reminder"
+            }
+          ],
+          "authorizationStatus": 2,
+          "testOnly": true,
+          "authorizationPhases": [
+            {
+              "state": 1,
+              "generationCurrent": true,
+              "originTrusted": true,
+              "checkedAt": 1790908523452.5571,
+              "stage": "permission-return"
+            },
+            {
+              "originTrusted": true,
+              "resumed": true,
+              "checkedAt": 1790908523923.623,
+              "state": 0,
+              "generationCurrent": true,
+              "stage": "foreground-resolved"
+            },
+            {
+              "state": 0,
+              "originTrusted": true,
+              "generationCurrent": true,
+              "checkedAt": 1790908550685.09,
+              "stage": "permission-return"
+            },
+            {
+              "stage": "foreground-resolved",
+              "resumed": true,
+              "checkedAt": 1790908550685.111,
+              "state": 0,
+              "generationCurrent": true,
+              "originTrusted": true
+            }
+          ],
+          "bundleIdentifier": "com.apocys.miloroute.qa",
+          "checkedAt": 1790908557579.365
+        },
+        "receivedAt": "2026-10-02T02:35:57.581Z"
+      },
+      {
+        "action": "clear",
+        "result": {
+          "cleared": true,
+          "id": "miloroute.trip-reminder"
+        },
+        "receivedAt": "2026-10-02T02:36:02.317Z"
+      },
+      {
+        "action": "inspect",
+        "result": {
+          "authorizationStatus": 2,
+          "delivered": [],
+          "bundleIdentifier": "com.apocys.miloroute.qa",
+          "pending": [],
+          "authorizationPhases": [
+            {
+              "generationCurrent": true,
+              "originTrusted": true,
+              "state": 1,
+              "stage": "permission-return",
+              "checkedAt": 1790908523452.5571
+            },
+            {
+              "state": 0,
+              "originTrusted": true,
+              "generationCurrent": true,
+              "resumed": true,
+              "stage": "foreground-resolved",
+              "checkedAt": 1790908523923.623
+            },
+            {
+              "generationCurrent": true,
+              "originTrusted": true,
+              "state": 0,
+              "stage": "permission-return",
+              "checkedAt": 1790908550685.09
+            },
+            {
+              "originTrusted": true,
+              "state": 0,
+              "generationCurrent": true,
+              "resumed": true,
+              "stage": "foreground-resolved",
+              "checkedAt": 1790908550685.111
+            }
+          ],
+          "testOnly": true,
+          "checkedAt": 1790908565894.858
+        },
+        "receivedAt": "2026-10-02T02:36:05.896Z"
+      },
+      {
+        "action": "schedule-pending",
+        "result": {
+          "scheduled": true,
+          "id": "miloroute.trip-reminder"
+        },
+        "receivedAt": "2026-10-02T02:36:12.665Z"
+      },
+      {
+        "action": "inspect",
+        "result": {
+          "authorizationPhases": [],
+          "checkedAt": 1790908590385.0388,
+          "pending": [
+            {
+              "body": "Isolated iOS reminder acceptance",
+              "title": "TEST ONLY pending 3eb21b89-b2f4-4876-91ee-a95a9e28bbfb",
+              "id": "miloroute.trip-reminder"
+            }
+          ],
+          "authorizationStatus": 2,
+          "bundleIdentifier": "com.apocys.miloroute.qa",
+          "testOnly": true,
+          "delivered": []
+        },
+        "receivedAt": "2026-10-02T02:36:30.393Z"
+      },
+      {
+        "action": "clear",
+        "result": {
+          "cleared": true,
+          "id": "miloroute.trip-reminder"
+        },
+        "receivedAt": "2026-10-02T02:36:34.988Z"
+      },
+      {
+        "action": "inspect",
+        "result": {
+          "bundleIdentifier": "com.apocys.miloroute.qa",
+          "pending": [],
+          "authorizationStatus": 2,
+          "authorizationPhases": [],
+          "testOnly": true,
+          "delivered": [],
+          "checkedAt": 1790908598512.562
+        },
+        "receivedAt": "2026-10-02T02:36:38.514Z"
+      },
+      {
+        "action": "schedule-delivery",
+        "result": {
+          "scheduled": true,
+          "id": "miloroute.trip-reminder"
+        },
+        "receivedAt": "2026-10-02T02:36:45.274Z"
+      },
+      {
+        "action": "inspect",
+        "result": {
+          "authorizationStatus": 2,
+          "pending": [
+            {
+              "body": "Isolated iOS reminder acceptance",
+              "id": "miloroute.trip-reminder",
+              "title": "TEST ONLY delivery 3eb21b89-b2f4-4876-91ee-a95a9e28bbfb"
+            }
+          ],
+          "authorizationPhases": [
+            {
+              "state": 0,
+              "checkedAt": 1790908605260.618,
+              "generationCurrent": true,
+              "stage": "permission-return",
+              "originTrusted": true
+            },
+            {
+              "state": 0,
+              "checkedAt": 1790908605260.679,
+              "generationCurrent": true,
+              "resumed": true,
+              "originTrusted": true,
+              "stage": "foreground-resolved"
+            }
+          ],
+          "checkedAt": 1790908608628.8938,
+          "delivered": [],
+          "bundleIdentifier": "com.apocys.miloroute.qa",
+          "testOnly": true
+        },
+        "receivedAt": "2026-10-02T02:36:48.630Z"
+      },
+      {
+        "action": "inspect",
+        "result": {
+          "delivered": [
+            {
+              "date": 1790908620262.6738,
+              "id": "miloroute.trip-reminder",
+              "title": "TEST ONLY delivery 3eb21b89-b2f4-4876-91ee-a95a9e28bbfb",
+              "body": "Isolated iOS reminder acceptance"
+            }
+          ],
+          "authorizationStatus": 2,
+          "checkedAt": 1790908629746.2502,
+          "testOnly": true,
+          "pending": [],
+          "bundleIdentifier": "com.apocys.miloroute.qa",
+          "authorizationPhases": [
+            {
+              "generationCurrent": true,
+              "stage": "permission-return",
+              "originTrusted": true,
+              "state": 0,
+              "checkedAt": 1790908605260.618
+            },
+            {
+              "resumed": true,
+              "stage": "foreground-resolved",
+              "checkedAt": 1790908605260.679,
+              "generationCurrent": true,
+              "originTrusted": true,
+              "state": 0
+            }
+          ]
+        },
+        "receivedAt": "2026-10-02T02:37:09.753Z"
+      },
+      {
+        "action": "clear",
+        "result": {
+          "cleared": true,
+          "id": "miloroute.trip-reminder"
+        },
+        "receivedAt": "2026-10-02T02:37:14.474Z"
+      },
+      {
+        "action": "inspect",
+        "result": {
+          "checkedAt": 1790908638028.798,
+          "pending": [],
+          "authorizationPhases": [
+            {
+              "originTrusted": true,
+              "checkedAt": 1790908605260.618,
+              "stage": "permission-return",
+              "generationCurrent": true,
+              "state": 0
+            },
+            {
+              "originTrusted": true,
+              "checkedAt": 1790908605260.679,
+              "stage": "foreground-resolved",
+              "resumed": true,
+              "generationCurrent": true,
+              "state": 0
+            }
+          ],
+          "delivered": [],
+          "authorizationStatus": 2,
+          "bundleIdentifier": "com.apocys.miloroute.qa",
+          "testOnly": true
+        },
+        "receivedAt": "2026-10-02T02:37:18.030Z"
+      },
+      {
+        "action": "clear",
+        "result": {
+          "cleared": true,
+          "id": "miloroute.trip-reminder"
+        },
+        "receivedAt": "2026-10-02T02:37:22.755Z"
+      },
+      {
+        "action": "inspect",
+        "result": {
+          "testOnly": true,
+          "authorizationPhases": [
+            {
+              "originTrusted": true,
+              "state": 0,
+              "checkedAt": 1790908605260.618,
+              "generationCurrent": true,
+              "stage": "permission-return"
+            },
+            {
+              "checkedAt": 1790908605260.679,
+              "generationCurrent": true,
+              "stage": "foreground-resolved",
+              "state": 0,
+              "resumed": true,
+              "originTrusted": true
+            }
+          ],
+          "checkedAt": 1790908646312.2,
+          "authorizationStatus": 2,
+          "pending": [],
+          "delivered": [],
+          "bundleIdentifier": "com.apocys.miloroute.qa"
+        },
+        "receivedAt": "2026-10-02T02:37:26.314Z"
+      }
+    ]
+  },
+  "checks": {
+    "nodeTests": 579,
+    "swiftForegroundChecks": 14,
+    "swiftOriginPolicy": "PASS",
+    "ordinaryDebugBuild": "PASS",
+    "ordinaryReleaseBuild": "PASS",
+    "ordinaryAnalyze": "PASS",
+    "lintFiles": 164,
+    "typecheck": "PASS",
+    "webBuild": "PASS",
+    "webNativeFixtureExclusion": "PASS",
+    "whitespace": "PASS",
+    "independentReview": "No material blocker"
+  },
+  "ordinaryArtifacts": {
+    "scope": "Default ordinary simulator artifacts; all Mach-O images inspected, including debug dylibs",
+    "artifacts": [
+      {
+        "directory": "work/ios-reminder-ordinary/Build/Products/Debug-iphonesimulator/Miloroute.app",
+        "bundleIdentifier": "com.apocys.miloroute",
+        "origin": "",
+        "boundDomains": [
+          ""
+        ],
+        "codeImages": [
+          {
+            "file": "Miloroute",
+            "sha256": "af4e992e2f4303dc9f039282b97ee6a3dc32de3b40b9969776d19d70cf072b2a",
+            "architectures": "x86_64 arm64",
+            "qaMarkersAbsent": true
+          },
+          {
+            "file": "Miloroute.debug.dylib",
+            "sha256": "e8f28b26dee6463a3d5290cacced1c3790de983fb8cbed96332aa1a7fa867c1d",
+            "architectures": "x86_64 arm64",
+            "qaMarkersAbsent": true
+          },
+          {
+            "file": "__preview.dylib",
+            "sha256": "01ed0d8e94a5265b9405ed874b09a258a302a1d0ee55d44255117bff14874cce",
+            "architectures": "x86_64 arm64",
+            "qaMarkersAbsent": true
+          }
+        ]
+      },
+      {
+        "directory": "work/ios-reminder-ordinary/Build/Products/Release-iphonesimulator/Miloroute.app",
+        "bundleIdentifier": "com.apocys.miloroute",
+        "origin": "",
+        "boundDomains": [
+          ""
+        ],
+        "codeImages": [
+          {
+            "file": "Miloroute",
+            "sha256": "aa1712d390c7a996fd4754879f2ade1d63981857531238ae452bd5a079518a69",
+            "architectures": "x86_64 arm64",
+            "qaMarkersAbsent": true
+          }
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "file": "native/ios/Miloroute/TripWebView.swift",
+      "sha256": "cdce4bc9090ec698f66c1e9e4ced78a696da19ed9fe5441d9e73097e55ba900a"
+    },
+    {
+      "file": "native/ios/Miloroute/ReminderAuthorizationGate.swift",
+      "sha256": "3c416759b455e7990271325d1fc325d4f4ab539b33d50540ce99a752e94b2699"
+    },
+    {
+      "file": "native/ios/Tests/ReminderQAObserver.swift",
+      "sha256": "b69e9e57fcf58a4adc4f02865fc43f8c16b1ed5270446a482c55a8034fe5dd04"
+    },
+    {
+      "file": "native/ios/Tests/ReminderUITests.swift",
+      "sha256": "c2aeb4d3c67b498f8ed2a8c49ba1648d26f6a368449268078f85ac5c41738ce5"
+    },
+    {
+      "file": "native/ios/Tests/reminder-fixture.mjs",
+      "sha256": "d151626bd9a3b0acfbe35f9fba92d569dde77d7b8f175f73ce9f7965156eaa9e"
+    },
+    {
+      "file": "native/ios/Miloroute.xcodeproj/project.pbxproj",
+      "sha256": "4cf5859f364aafb4d76b66c336d96727f3da77a53f60369cd3524474f489ca6c"
+    }
+  ],
+  "cleanup": {
+    "checkedAt": "2026-10-02T02:39:38.866Z",
+    "ownedSimulatorsDeleted": 4,
+    "protectedExistingSimulatorStillBooted": true,
+    "fixtureStopped": true,
+    "fixtureKeyAndCertificateDeleted": true,
+    "finalPending": 0,
+    "finalDelivered": 0
+  },
+  "priorAttempts": [
+    {
+      "result": "FAIL",
+      "reason": "Test assumed English OS labels before permission tap"
+    },
+    {
+      "result": "FAIL",
+      "reason": "Real first authorization returned inactive; product cancelled the accepted reminder"
+    },
+    {
+      "result": "PASS",
+      "durationSeconds": 130.303,
+      "scope": "Before additional monotonic deadline hardening"
+    }
+  ],
+  "limits": [
+    "One iOS26.5 simulator and app-owned XCTest fixture; no physical phone acceptance",
+    "Production web Alerts control has prior browser-stub evidence; this runtime verifies native handlers through the isolated fixture",
+    "No denial, notification-tap, locked-screen, power-saving, olderOS/device diversity or unrelated-notification preservation acceptance in this flow",
+    "No GPS, paid provider request, booking, external map-app launch, signed release or production deployment",
+    "Ordinary default simulator artifacts were checked across all Mach-O code images, including Xcode debug dylibs; no archive/store claim"
+  ]
+}
