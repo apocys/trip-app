@@ -92,6 +92,9 @@ struct TripWebView: UIViewRepresentable {
         private var webConfirmReply: ((Bool) -> Void)?
         private var locationTimeout: Task<Void, Never>?
         private var locationConsent = false
+        private var locationRequestGate = LocationRequestGate()
+        private var oneShotLocationManager: CLLocationManager?
+        private var locationPermissionRequested = false
         private var watchId: String?
         private var watchReply: ((Any?, String?) -> Void)?
         private var watchConsentAlert: UIAlertController?
@@ -240,6 +243,13 @@ struct TripWebView: UIViewRepresentable {
                 locationReply = replyHandler
                 locationGeneration += 1
                 let generation = locationGeneration
+                locationRequestGate.begin(generation: generation, now: Date().timeIntervalSince1970)
+                let manager = CLLocationManager()
+                manager.desiredAccuracy = kCLLocationAccuracyHundredMeters
+                oneShotLocationManager = manager
+                manager.delegate = self
+                locationPermissionRequested = false
+                armLocationTimeout()
                 if locationConsent { beginLocation() }
                 else {
                     locationConsentAlert = confirm("Use your location?", message: "Set your departure point. No background tracking.", button: "Use location") { [weak self] accepted in
@@ -400,18 +410,44 @@ struct TripWebView: UIViewRepresentable {
         }
 
         private func beginLocation() {
-            guard locationReply != nil else { return }
-            locationTimeout = Task { [weak self] in
-                try? await Task.sleep(nanoseconds: 20_000_000_000)
-                if !Task.isCancelled { self?.finishLocation(error: "Location timed out") }
+            guard locationReply != nil, let manager = oneShotLocationManager, locationConsent else { return }
+            locationRequestGate.acceptConsent(generation: locationGeneration, now: Date().timeIntervalSince1970)
+            guard CLLocationManager.locationServicesEnabled() else {
+                finishLocation(error: "Location services disabled"); return
             }
-            switch locationManager.authorizationStatus {
-            case .notDetermined: locationManager.requestWhenInUseAuthorization()
-            case .authorizedAlways, .authorizedWhenInUse: locationManager.requestLocation()
+            switch manager.authorizationStatus {
+            case .notDetermined:
+                if !locationPermissionRequested, UIApplication.shared.applicationState == .active {
+                    locationPermissionRequested = true
+                    manager.requestWhenInUseAuthorization()
+                }
+            case .authorizedAlways, .authorizedWhenInUse:
+                if locationRequestGate.acquire(generation: locationGeneration, authorized: true,
+                    active: UIApplication.shared.applicationState == .active, now: Date().timeIntervalSince1970) {
+                    armLocationTimeout()
+                    // Bounded foreground collection stops at the first fresh fix. Temporary
+                    // locationUnknown errors may recover without restarting its 20-second clock.
+                    manager.startUpdatingLocation()
+                }
             default: finishLocation(error: "Location permission disabled")
             }
         }
+        private func armLocationTimeout() {
+            locationTimeout?.cancel()
+            guard let deadline = locationRequestGate.deadline else { return }
+            let generation = locationGeneration
+            let delay = max(0, deadline - Date().timeIntervalSince1970)
+            locationTimeout = Task { [weak self] in
+                try? await Task.sleep(nanoseconds: UInt64(delay * 1_000_000_000))
+                guard !Task.isCancelled, let self, self.locationGeneration == generation,
+                      self.locationReply != nil else { return }
+                self.finishLocation(error: "Location timed out")
+            }
+        }
         @objc private func becameActive() {
+            if locationReply != nil, locationConsentAlert == nil, locationRequestGate.consentAccepted {
+                beginLocation()
+            }
             if watchId != nil, watchReply != nil, watchConsentAlert == nil,
                [.authorizedAlways, .authorizedWhenInUse].contains(locationManager.authorizationStatus) {
                 activateLocationWatch()
@@ -502,6 +538,12 @@ struct TripWebView: UIViewRepresentable {
         }
 
         func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+            if manager !== locationManager {
+                guard manager === oneShotLocationManager, locationReply != nil,
+                      locationConsentAlert == nil, locationRequestGate.consentAccepted else { return }
+                beginLocation()
+                return
+            }
             if watchId != nil {
                 switch manager.authorizationStatus {
                 case .authorizedAlways, .authorizedWhenInUse:
@@ -511,14 +553,20 @@ struct TripWebView: UIViewRepresentable {
                 }
                 return
             }
-            guard locationReply != nil else { return }
-            switch manager.authorizationStatus {
-            case .authorizedAlways, .authorizedWhenInUse: manager.requestLocation()
-            case .denied, .restricted: finishLocation(error: "Location permission disabled")
-            default: break
-            }
         }
         func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+            if manager !== locationManager {
+                guard manager === oneShotLocationManager, locationReply != nil,
+                      UIApplication.shared.applicationState == .active,
+                      session.trusts(webView?.url), let location = locations.last,
+                      locationRequestGate.accepts(generation: locationGeneration,
+                        timestamp: location.timestamp.timeIntervalSince1970,
+                        latitude: location.coordinate.latitude, longitude: location.coordinate.longitude,
+                        accuracy: location.horizontalAccuracy, now: Date().timeIntervalSince1970) else { return }
+                completeLocation(value: ["latitude": location.coordinate.latitude, "longitude": location.coordinate.longitude,
+                    "accuracy": location.horizontalAccuracy, "timestamp": location.timestamp.timeIntervalSince1970 * 1000], error: nil)
+                return
+            }
             if let identifier = watchId {
                 guard watchReply == nil, let startedAt = watchStartedAt,
                       UIApplication.shared.applicationState == .active else { return }
@@ -538,33 +586,42 @@ struct TripWebView: UIViewRepresentable {
                     "timestamp": location.timestamp.timeIntervalSince1970 * 1000]])
                 return
             }
-            guard locationReply != nil else { return }
-            guard let location = locations.last, location.horizontalAccuracy >= 0,
-                  abs(location.timestamp.timeIntervalSinceNow) < 120 else { finishLocation(error: "Location unavailable"); return }
-            let reply = locationReply
-            locationReply = nil; locationTimeout?.cancel(); locationManager.stopUpdatingLocation()
-            reply?(["latitude": location.coordinate.latitude, "longitude": location.coordinate.longitude,
-                    "accuracy": location.horizontalAccuracy, "timestamp": location.timestamp.timeIntervalSince1970 * 1000], nil)
         }
         func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
+            if manager !== locationManager {
+                guard manager === oneShotLocationManager, locationReply != nil else { return }
+                if !CLLocationManager.locationServicesEnabled() { finishLocation(error: "Location services disabled"); return }
+                if (error as? CLError)?.code == .locationUnknown { return }
+                finishLocation(error: (error as? CLError)?.code == .denied ? "Location permission disabled" : "Location unavailable")
+                return
+            }
             if watchId != nil {
                 // A temporary missing fix keeps the bounded timer alive; never invent a position.
                 if (error as? CLError)?.code == .locationUnknown { return }
                 let denied = (error as? CLError)?.code == .denied
                 stopLocationWatch(code: denied ? "denied" : "unavailable", message: denied ? "Location permission disabled" : "Driving location unavailable")
-            } else { finishLocation(error: "Location unavailable") }
+            }
         }
         func finishLocation(error: String) {
+            completeLocation(value: nil, error: error)
+        }
+        private func completeLocation(value: Any?, error: String?) {
             guard locationReply != nil else { return }
             let reply = locationReply; locationReply = nil
             locationGeneration += 1
+            locationRequestGate.cancel()
+            oneShotLocationManager?.delegate = nil
+            oneShotLocationManager?.stopUpdatingLocation()
+            oneShotLocationManager = nil
+            locationPermissionRequested = false
             if let alert = locationConsentAlert {
                 locationConsentAlert = nil
                 actionInFlight = false
                 alert.dismiss(animated: false)
             }
-            locationTimeout?.cancel(); locationManager.stopUpdatingLocation()
-            reply?(nil, error)
+            locationTimeout?.cancel()
+            locationTimeout = nil
+            reply?(value, error)
         }
     }
 }

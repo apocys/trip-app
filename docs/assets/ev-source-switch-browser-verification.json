@@ -1,0 +1,1598 @@
+{
+  "fixtureOnly": true,
+  "checks": [
+    {
+      "name": "Charging discovery adds an exact planned point without pricing",
+      "result": "pass",
+      "evidence": "Reported CCS station insertion does not quote a session or assess range; explicit road recheck joins its human address and ordered map point."
+    },
+    {
+      "name": "Only an explicit licensed session becomes a selectable source",
+      "result": "pass",
+      "evidence": "Model picker and deliberate session query produce a privately bound source. Choosing it never confirms vehicle/connector compatibility or tariff eligibility. Unconfirmed submission is blocked before HTTP."
+    },
+    {
+      "name": "Whole-session subtotal preserves unknown fees and arrival tariff",
+      "result": "pass",
+      "evidence": "Actual private registry and finite kernel reuse1875 cents for30kWh/30min once; entered250 cents produce2125 subtotal, null cash and no winner. Current adapter fees and trip-time tariff applicability remain unresolved."
+    },
+    {
+      "name": "Declared capacity, SOC quantity and duration cannot scale the quote",
+      "result": "pass",
+      "evidence": "Changed capacity, whole-session quantity or duration blocks submission. Restoring explicit50kWh capacity,10kWh from,30kWh purchase and30min restores the modeled estimate without a provider call."
+    },
+    {
+      "name": "Bilingual source controls work on phone and desktop",
+      "result": "pass",
+      "evidence": "EN/FR320/390/1440 screenshots retain current mascot/green/icon system, human model/place labels,44px labelled targets and no horizontal overflow or raw coordinates/UUIDs."
+    },
+    {
+      "name": "Direct Keep click survives field blur",
+      "result": "pass",
+      "evidence": "Changing declared charges and immediately clicking Keep retains a second immutable plan on the first click; a duplicate blur event cannot replace the action mid-click."
+    },
+    {
+      "name": "Edited EV assumptions suppress late real kernel responses",
+      "result": "pass",
+      "evidence": "A delayed response fetched from the actual joint service cannot restore old estimates after charge edits; renewed assessment requires an explicit action."
+    },
+    {
+      "name": "Joint and retained comparisons share source identity and scope",
+      "result": "pass",
+      "evidence": "Entered timing and captured whole journey retain the exact session selector; both derive the same subtotal and withhold a winner. Retained ledger shows selected connector and modeled12:00 clock alongside unresolved charging scope."
+    },
+    {
+      "name": "Source prices and private selectors stay out of saved/offline trips",
+      "result": "pass",
+      "evidence": "Device storage keeps route metadata only; session identity/model estimate/tokens are absent. Service worker never caches API responses."
+    },
+    {
+      "name": "Refreshing never retargets the earlier selected session",
+      "result": "pass",
+      "evidence": "A new2500-cent quote leaves the old1875-cent selection intact. Explicit switching resets both confirmations and additional charges."
+    },
+    {
+      "name": "Clear invalidates dependent comparisons and retained Apply restores the original session",
+      "result": "pass",
+      "evidence": "Clearing current assumptions cancels comparison state without requests; fresh kept version restores the exact old session, fees and explicit confirmations even after the collector reset."
+    },
+    {
+      "name": "Original expiry clears live/retained estimates without renewal",
+      "result": "pass",
+      "evidence": "Elapsed source deadline removes cards and disables kept Apply; stale browser submission is blocked, directAPI projection is unknown and never recovers a copied monetary amount."
+    },
+    {
+      "name": "Default unlicensed retention cannot supply reusable price tickets",
+      "result": "pass",
+      "evidence": "Revoking the storage/cache exception leaves ordinary explicit session display available but returns no private planning token; a new UI session offers manual transaction entry only."
+    },
+    {
+      "name": "Account and device boundaries",
+      "result": "pass",
+      "evidence": "Actual same-origin endpoints and finite kernels ran against TEST ONLY adapters; zero paid/account probes, bookings, permissions or uncaught browser errors."
+    }
+  ],
+  "errors": [],
+  "calls": {
+    "roads": [
+      {
+        "origin": {
+          "label": "TEST ONLY Departure avenue, Lyon",
+          "coordinates": [
+            4.8,
+            45.74
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY Arrival avenue, Lyon",
+          "coordinates": [
+            4.9,
+            45.85
+          ]
+        }
+      },
+      {
+        "origin": {
+          "label": "TEST ONLY Departure avenue, Lyon",
+          "coordinates": [
+            4.8,
+            45.74
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY Arrival avenue, Lyon",
+          "coordinates": [
+            4.9,
+            45.85
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+            "coordinates": [
+              4.85,
+              45.8
+            ]
+          }
+        ]
+      },
+      {
+        "origin": {
+          "label": "TEST ONLY Departure avenue, Lyon",
+          "coordinates": [
+            4.8,
+            45.74
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY Arrival avenue, Lyon",
+          "coordinates": [
+            4.9,
+            45.85
+          ]
+        }
+      },
+      {
+        "origin": {
+          "label": "TEST ONLY Departure avenue, Lyon",
+          "coordinates": [
+            4.8,
+            45.74
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY Arrival avenue, Lyon",
+          "coordinates": [
+            4.9,
+            45.85
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+            "coordinates": [
+              4.85,
+              45.8
+            ]
+          }
+        ]
+      }
+    ],
+    "charging": [
+      {
+        "coordinates": [
+          4.8,
+          45.74
+        ],
+        "radiusKm": 10
+      },
+      {
+        "coordinates": [
+          4.8,
+          45.74
+        ],
+        "radiusKm": 10
+      },
+      {
+        "coordinates": [
+          4.8,
+          45.74
+        ],
+        "radiusKm": 10
+      },
+      {
+        "coordinates": [
+          4.8,
+          45.74
+        ],
+        "radiusKm": 10
+      },
+      {
+        "coordinates": [
+          4.8,
+          45.74
+        ],
+        "radiusKm": 10
+      }
+    ],
+    "quotes": [
+      {
+        "input": {
+          "stationId": "test-ev-station",
+          "vehicleId": "46adf982-4e41-431b-833a-dfa89b484c71",
+          "socStart": 20,
+          "socEnd": 80,
+          "startTimeMinutes": 720,
+          "tariffIds": [],
+          "maxMonthlyFees": 0,
+          "language": "en"
+        },
+        "options": [
+          4.85,
+          45.8
+        ]
+      },
+      {
+        "input": {
+          "stationId": "test-ev-station",
+          "vehicleId": "46adf982-4e41-431b-833a-dfa89b484c71",
+          "socStart": 20,
+          "socEnd": 80,
+          "startTimeMinutes": 720,
+          "tariffIds": [],
+          "maxMonthlyFees": 0,
+          "language": "en"
+        },
+        "options": [
+          4.85,
+          45.8
+        ]
+      },
+      {
+        "input": {
+          "stationId": "test-ev-station",
+          "vehicleId": "46adf982-4e41-431b-833a-dfa89b484c71",
+          "socStart": 20,
+          "socEnd": 80,
+          "startTimeMinutes": 720,
+          "tariffIds": [],
+          "maxMonthlyFees": 0,
+          "language": "en"
+        },
+        "options": [
+          4.85,
+          45.8
+        ]
+      }
+    ],
+    "energy": [
+      {
+        "evSessions": [
+          {
+            "stopId": "b46755c4-549e-4f2e-b962-be281effa6dd",
+            "offerId": "manual-1",
+            "sessionToken": "csvx431fAVxO6uTaWnwI19a_tAWmZhBu",
+            "tariffId": "c6adf982-4e41-431b-833a-dfa89b484c75",
+            "plug": "ccs",
+            "powerKw": 150,
+            "vehicleId": "46adf982-4e41-431b-833a-dfa89b484c71",
+            "compatible": true,
+            "eligible": true,
+            "extraCostCents": null
+          }
+        ],
+        "quoteToken": "sX6VlZ4Hm2v0o4DEYXUHBZ6TcJyu_kJ_",
+        "routeIds": [
+          "test-ev-road-0",
+          "test-ev-road-1"
+        ],
+        "vehicle": {
+          "kind": "ev",
+          "capacityMilliUnits": 50000,
+          "initialMilliUnits": 20000,
+          "reserveMilliUnits": 3000,
+          "consumptionMilliUnitsPer100Km": 20000
+        },
+        "stops": [
+          {
+            "id": "b46755c4-549e-4f2e-b962-be281effa6dd",
+            "point": {
+              "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+              "coordinates": [
+                4.85,
+                45.8
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": 0
+              }
+            ],
+            "energyRequired": true,
+            "energyOffers": [
+              {
+                "id": "manual-1",
+                "purchaseMilliUnits": 30000,
+                "fromMilliUnits": 10000,
+                "durationSeconds": 1800,
+                "costCents": null,
+                "unknownComponents": []
+              }
+            ]
+          }
+        ],
+        "terminal": {
+          "minimumMilliUnits": 5000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "ranking": {
+          "valueOfTimeCentsPerHour": 1000,
+          "maxExtraSeconds": null
+        }
+      },
+      {
+        "evSessions": [
+          {
+            "stopId": "b46755c4-549e-4f2e-b962-be281effa6dd",
+            "offerId": "manual-1",
+            "sessionToken": "csvx431fAVxO6uTaWnwI19a_tAWmZhBu",
+            "tariffId": "c6adf982-4e41-431b-833a-dfa89b484c75",
+            "plug": "ccs",
+            "powerKw": 150,
+            "vehicleId": "46adf982-4e41-431b-833a-dfa89b484c71",
+            "compatible": true,
+            "eligible": true,
+            "extraCostCents": 250
+          }
+        ],
+        "quoteToken": "sX6VlZ4Hm2v0o4DEYXUHBZ6TcJyu_kJ_",
+        "routeIds": [
+          "test-ev-road-0",
+          "test-ev-road-1"
+        ],
+        "vehicle": {
+          "kind": "ev",
+          "capacityMilliUnits": 50000,
+          "initialMilliUnits": 20000,
+          "reserveMilliUnits": 3000,
+          "consumptionMilliUnitsPer100Km": 20000
+        },
+        "stops": [
+          {
+            "id": "b46755c4-549e-4f2e-b962-be281effa6dd",
+            "point": {
+              "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+              "coordinates": [
+                4.85,
+                45.8
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": 0
+              }
+            ],
+            "energyRequired": true,
+            "energyOffers": [
+              {
+                "id": "manual-1",
+                "purchaseMilliUnits": 30000,
+                "fromMilliUnits": 10000,
+                "durationSeconds": 1800,
+                "costCents": null,
+                "unknownComponents": []
+              }
+            ]
+          }
+        ],
+        "terminal": {
+          "minimumMilliUnits": 5000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "ranking": {
+          "valueOfTimeCentsPerHour": 1000,
+          "maxExtraSeconds": null
+        }
+      },
+      {
+        "evSessions": [
+          {
+            "stopId": "b46755c4-549e-4f2e-b962-be281effa6dd",
+            "offerId": "manual-1",
+            "sessionToken": "csvx431fAVxO6uTaWnwI19a_tAWmZhBu",
+            "tariffId": "c6adf982-4e41-431b-833a-dfa89b484c75",
+            "plug": "ccs",
+            "powerKw": 150,
+            "vehicleId": "46adf982-4e41-431b-833a-dfa89b484c71",
+            "compatible": true,
+            "eligible": true,
+            "extraCostCents": 250
+          }
+        ],
+        "quoteToken": "sX6VlZ4Hm2v0o4DEYXUHBZ6TcJyu_kJ_",
+        "routeIds": [
+          "test-ev-road-0",
+          "test-ev-road-1"
+        ],
+        "vehicle": {
+          "kind": "ev",
+          "capacityMilliUnits": 50000,
+          "initialMilliUnits": 20000,
+          "reserveMilliUnits": 3000,
+          "consumptionMilliUnitsPer100Km": 20000
+        },
+        "stops": [
+          {
+            "id": "b46755c4-549e-4f2e-b962-be281effa6dd",
+            "point": {
+              "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+              "coordinates": [
+                4.85,
+                45.8
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": 0
+              }
+            ],
+            "energyRequired": true,
+            "energyOffers": [
+              {
+                "id": "manual-1",
+                "purchaseMilliUnits": 30000,
+                "fromMilliUnits": 10000,
+                "durationSeconds": 1800,
+                "costCents": null,
+                "unknownComponents": []
+              }
+            ]
+          }
+        ],
+        "terminal": {
+          "minimumMilliUnits": 5000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "ranking": {
+          "valueOfTimeCentsPerHour": 1000,
+          "maxExtraSeconds": null
+        }
+      }
+    ],
+    "joint": [
+      {
+        "energy": {
+          "evSessions": [
+            {
+              "stopId": "b46755c4-549e-4f2e-b962-be281effa6dd",
+              "offerId": "manual-1",
+              "sessionToken": "csvx431fAVxO6uTaWnwI19a_tAWmZhBu",
+              "tariffId": "c6adf982-4e41-431b-833a-dfa89b484c75",
+              "plug": "ccs",
+              "powerKw": 150,
+              "vehicleId": "46adf982-4e41-431b-833a-dfa89b484c71",
+              "compatible": true,
+              "eligible": true,
+              "extraCostCents": 250
+            }
+          ],
+          "quoteToken": "sX6VlZ4Hm2v0o4DEYXUHBZ6TcJyu_kJ_",
+          "routeIds": [
+            "test-ev-road-0",
+            "test-ev-road-1"
+          ],
+          "vehicle": {
+            "kind": "ev",
+            "capacityMilliUnits": 50000,
+            "initialMilliUnits": 20000,
+            "reserveMilliUnits": 3000,
+            "consumptionMilliUnitsPer100Km": 20000
+          },
+          "stops": [
+            {
+              "id": "b46755c4-549e-4f2e-b962-be281effa6dd",
+              "point": {
+                "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+                "coordinates": [
+                  4.85,
+                  45.8
+                ]
+              },
+              "elapsedSeconds": 0,
+              "costs": [
+                {
+                  "id": "other-stop",
+                  "cents": 0
+                }
+              ],
+              "energyRequired": true,
+              "energyOffers": [
+                {
+                  "id": "manual-1",
+                  "purchaseMilliUnits": 30000,
+                  "fromMilliUnits": 10000,
+                  "durationSeconds": 1800,
+                  "costCents": null,
+                  "unknownComponents": []
+                }
+              ]
+            }
+          ],
+          "terminal": {
+            "minimumMilliUnits": 5000,
+            "comparisonMode": "equal-inventory",
+            "inventoryPriceMilliEurosPerUnit": null
+          },
+          "ranking": {
+            "valueOfTimeCentsPerHour": 1000,
+            "maxExtraSeconds": null
+          }
+        },
+        "context": {
+          "departureDate": "2026-10-09",
+          "schedule": {
+            "version": 1,
+            "timeZone": "Europe/Paris",
+            "departureTime": "08:00",
+            "stops": [
+              {
+                "stopId": "b46755c4-549e-4f2e-b962-be281effa6dd",
+                "breakMinutes": 15,
+                "nextDepartureLocal": null,
+                "activitySeconds": 1800
+              }
+            ]
+          },
+          "party": {
+            "adults": 2,
+            "children": 0,
+            "rooms": 1
+          },
+          "stops": [
+            {
+              "id": "b46755c4-549e-4f2e-b962-be281effa6dd",
+              "point": {
+                "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+                "coordinates": [
+                  4.85,
+                  45.8
+                ]
+              },
+              "kind": "break",
+              "reservation": "planned",
+              "checkin": null,
+              "checkout": null,
+              "phone": null,
+              "sourceUrl": "https://odre.opendatasoft.com/explore/dataset/bornes-irve/",
+              "party": null
+            }
+          ],
+          "rules": {
+            "maxContinuousDrivingSeconds": 7200,
+            "maxDailyDrivingSeconds": 21600,
+            "minimumBreakSeconds": 900,
+            "minimumOvernightRestSeconds": 28800
+          },
+          "initialContinuousDrivingSeconds": 0,
+          "initialDailyDrivingSeconds": 0,
+          "restSeconds": [
+            {
+              "stopId": "b46755c4-549e-4f2e-b962-be281effa6dd",
+              "seconds": 900
+            }
+          ],
+          "arrivalWindows": {
+            "version": 1,
+            "stops": [
+              {
+                "stopId": "b46755c4-549e-4f2e-b962-be281effa6dd",
+                "required": false,
+                "earliestLocal": null,
+                "latestLocal": null,
+                "allowWait": false
+              }
+            ],
+            "destination": {
+              "required": false,
+              "earliestLocal": null,
+              "latestLocal": null,
+              "allowWait": false
+            }
+          }
+        }
+      },
+      {
+        "energy": {
+          "evSessions": [
+            {
+              "stopId": "b46755c4-549e-4f2e-b962-be281effa6dd",
+              "offerId": "manual-1",
+              "sessionToken": "csvx431fAVxO6uTaWnwI19a_tAWmZhBu",
+              "tariffId": "c6adf982-4e41-431b-833a-dfa89b484c75",
+              "plug": "ccs",
+              "powerKw": 150,
+              "vehicleId": "46adf982-4e41-431b-833a-dfa89b484c71",
+              "compatible": true,
+              "eligible": true,
+              "extraCostCents": 250
+            }
+          ],
+          "quoteToken": "sX6VlZ4Hm2v0o4DEYXUHBZ6TcJyu_kJ_",
+          "routeIds": [
+            "test-ev-road-0",
+            "test-ev-road-1"
+          ],
+          "vehicle": {
+            "kind": "ev",
+            "capacityMilliUnits": 50000,
+            "initialMilliUnits": 20000,
+            "reserveMilliUnits": 3000,
+            "consumptionMilliUnitsPer100Km": 20000
+          },
+          "stops": [
+            {
+              "id": "b46755c4-549e-4f2e-b962-be281effa6dd",
+              "point": {
+                "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+                "coordinates": [
+                  4.85,
+                  45.8
+                ]
+              },
+              "elapsedSeconds": 0,
+              "costs": [
+                {
+                  "id": "other-stop",
+                  "cents": 0
+                }
+              ],
+              "energyRequired": true,
+              "energyOffers": [
+                {
+                  "id": "manual-1",
+                  "purchaseMilliUnits": 30000,
+                  "fromMilliUnits": 10000,
+                  "durationSeconds": 1800,
+                  "costCents": null,
+                  "unknownComponents": []
+                }
+              ]
+            }
+          ],
+          "terminal": {
+            "minimumMilliUnits": 5000,
+            "comparisonMode": "equal-inventory",
+            "inventoryPriceMilliEurosPerUnit": null
+          },
+          "ranking": {
+            "valueOfTimeCentsPerHour": 1000,
+            "maxExtraSeconds": null
+          }
+        },
+        "context": {
+          "departureDate": "2026-10-09",
+          "schedule": {
+            "version": 1,
+            "timeZone": "Europe/Paris",
+            "departureTime": "08:00",
+            "stops": [
+              {
+                "stopId": "b46755c4-549e-4f2e-b962-be281effa6dd",
+                "breakMinutes": 15,
+                "nextDepartureLocal": null,
+                "activitySeconds": 1800
+              }
+            ]
+          },
+          "party": {
+            "adults": 2,
+            "children": 0,
+            "rooms": 1
+          },
+          "stops": [
+            {
+              "id": "b46755c4-549e-4f2e-b962-be281effa6dd",
+              "point": {
+                "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+                "coordinates": [
+                  4.85,
+                  45.8
+                ]
+              },
+              "kind": "break",
+              "reservation": "planned",
+              "checkin": null,
+              "checkout": null,
+              "phone": null,
+              "sourceUrl": "https://odre.opendatasoft.com/explore/dataset/bornes-irve/",
+              "party": null
+            }
+          ],
+          "rules": {
+            "maxContinuousDrivingSeconds": 7200,
+            "maxDailyDrivingSeconds": 21600,
+            "minimumBreakSeconds": 900,
+            "minimumOvernightRestSeconds": 28800
+          },
+          "initialContinuousDrivingSeconds": 0,
+          "initialDailyDrivingSeconds": 0,
+          "restSeconds": [
+            {
+              "stopId": "b46755c4-549e-4f2e-b962-be281effa6dd",
+              "seconds": 900
+            }
+          ],
+          "arrivalWindows": {
+            "version": 1,
+            "stops": [
+              {
+                "stopId": "b46755c4-549e-4f2e-b962-be281effa6dd",
+                "required": false,
+                "earliestLocal": null,
+                "latestLocal": null,
+                "allowWait": false
+              }
+            ],
+            "destination": {
+              "required": false,
+              "earliestLocal": null,
+              "latestLocal": null,
+              "allowWait": false
+            }
+          }
+        }
+      },
+      {
+        "energy": {
+          "evSessions": [
+            {
+              "stopId": "b46755c4-549e-4f2e-b962-be281effa6dd",
+              "offerId": "manual-1",
+              "sessionToken": "csvx431fAVxO6uTaWnwI19a_tAWmZhBu",
+              "tariffId": "c6adf982-4e41-431b-833a-dfa89b484c75",
+              "plug": "ccs",
+              "powerKw": 150,
+              "vehicleId": "46adf982-4e41-431b-833a-dfa89b484c71",
+              "compatible": true,
+              "eligible": true,
+              "extraCostCents": 250
+            }
+          ],
+          "quoteToken": "sX6VlZ4Hm2v0o4DEYXUHBZ6TcJyu_kJ_",
+          "routeIds": [
+            "test-ev-road-0",
+            "test-ev-road-1"
+          ],
+          "vehicle": {
+            "kind": "ev",
+            "capacityMilliUnits": 50000,
+            "initialMilliUnits": 20000,
+            "reserveMilliUnits": 3000,
+            "consumptionMilliUnitsPer100Km": 20000
+          },
+          "stops": [
+            {
+              "id": "b46755c4-549e-4f2e-b962-be281effa6dd",
+              "point": {
+                "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+                "coordinates": [
+                  4.85,
+                  45.8
+                ]
+              },
+              "elapsedSeconds": 0,
+              "costs": [
+                {
+                  "id": "other-stop",
+                  "cents": 0
+                }
+              ],
+              "energyRequired": true,
+              "energyOffers": [
+                {
+                  "id": "manual-1",
+                  "purchaseMilliUnits": 30000,
+                  "fromMilliUnits": 10000,
+                  "durationSeconds": 1800,
+                  "costCents": null,
+                  "unknownComponents": []
+                }
+              ]
+            }
+          ],
+          "terminal": {
+            "minimumMilliUnits": 5000,
+            "comparisonMode": "equal-inventory",
+            "inventoryPriceMilliEurosPerUnit": null
+          },
+          "ranking": {
+            "valueOfTimeCentsPerHour": 1000,
+            "maxExtraSeconds": null
+          }
+        },
+        "context": {
+          "departureDate": "2026-10-09",
+          "schedule": {
+            "version": 1,
+            "timeZone": "Europe/Paris",
+            "departureTime": "08:00",
+            "stops": [
+              {
+                "stopId": "b46755c4-549e-4f2e-b962-be281effa6dd",
+                "breakMinutes": 15,
+                "nextDepartureLocal": null,
+                "activitySeconds": 1800
+              }
+            ]
+          },
+          "party": {
+            "adults": 2,
+            "children": 0,
+            "rooms": 1
+          },
+          "stops": [
+            {
+              "id": "b46755c4-549e-4f2e-b962-be281effa6dd",
+              "point": {
+                "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+                "coordinates": [
+                  4.85,
+                  45.8
+                ]
+              },
+              "kind": "break",
+              "reservation": "planned",
+              "checkin": null,
+              "checkout": null,
+              "phone": null,
+              "sourceUrl": "https://odre.opendatasoft.com/explore/dataset/bornes-irve/",
+              "party": null
+            }
+          ],
+          "rules": {
+            "maxContinuousDrivingSeconds": 7200,
+            "maxDailyDrivingSeconds": 21600,
+            "minimumBreakSeconds": 900,
+            "minimumOvernightRestSeconds": 28800
+          },
+          "initialContinuousDrivingSeconds": 0,
+          "initialDailyDrivingSeconds": 0,
+          "restSeconds": [
+            {
+              "stopId": "b46755c4-549e-4f2e-b962-be281effa6dd",
+              "seconds": 900
+            }
+          ],
+          "arrivalWindows": {
+            "version": 1,
+            "stops": [
+              {
+                "stopId": "b46755c4-549e-4f2e-b962-be281effa6dd",
+                "required": false,
+                "earliestLocal": null,
+                "latestLocal": null,
+                "allowWait": false
+              }
+            ],
+            "destination": {
+              "required": false,
+              "earliestLocal": null,
+              "latestLocal": null,
+              "allowWait": false
+            }
+          }
+        }
+      },
+      {
+        "energy": {
+          "evSessions": [
+            {
+              "stopId": "b46755c4-549e-4f2e-b962-be281effa6dd",
+              "offerId": "manual-1",
+              "sessionToken": "csvx431fAVxO6uTaWnwI19a_tAWmZhBu",
+              "tariffId": "c6adf982-4e41-431b-833a-dfa89b484c75",
+              "plug": "ccs",
+              "powerKw": 150,
+              "vehicleId": "46adf982-4e41-431b-833a-dfa89b484c71",
+              "compatible": true,
+              "eligible": true,
+              "extraCostCents": 250
+            }
+          ],
+          "quoteToken": "sX6VlZ4Hm2v0o4DEYXUHBZ6TcJyu_kJ_",
+          "routeIds": [
+            "test-ev-road-0",
+            "test-ev-road-1"
+          ],
+          "vehicle": {
+            "kind": "ev",
+            "capacityMilliUnits": 50000,
+            "initialMilliUnits": 20000,
+            "reserveMilliUnits": 3000,
+            "consumptionMilliUnitsPer100Km": 20000
+          },
+          "stops": [
+            {
+              "id": "b46755c4-549e-4f2e-b962-be281effa6dd",
+              "point": {
+                "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+                "coordinates": [
+                  4.85,
+                  45.8
+                ]
+              },
+              "elapsedSeconds": 0,
+              "costs": [
+                {
+                  "id": "other-stop",
+                  "cents": 0
+                }
+              ],
+              "energyRequired": true,
+              "energyOffers": [
+                {
+                  "id": "manual-1",
+                  "purchaseMilliUnits": 30000,
+                  "fromMilliUnits": 10000,
+                  "durationSeconds": 1800,
+                  "costCents": null,
+                  "unknownComponents": []
+                }
+              ]
+            }
+          ],
+          "terminal": {
+            "minimumMilliUnits": 5000,
+            "comparisonMode": "equal-inventory",
+            "inventoryPriceMilliEurosPerUnit": null
+          },
+          "ranking": {
+            "valueOfTimeCentsPerHour": 1000,
+            "maxExtraSeconds": null
+          }
+        },
+        "context": {
+          "departureDate": "2026-10-09",
+          "schedule": {
+            "version": 1,
+            "timeZone": "Europe/Paris",
+            "departureTime": "08:00",
+            "stops": [
+              {
+                "stopId": "b46755c4-549e-4f2e-b962-be281effa6dd",
+                "breakMinutes": 15,
+                "nextDepartureLocal": null,
+                "activitySeconds": 1800
+              }
+            ]
+          },
+          "party": {
+            "adults": 2,
+            "children": 0,
+            "rooms": 1
+          },
+          "stops": [
+            {
+              "id": "b46755c4-549e-4f2e-b962-be281effa6dd",
+              "point": {
+                "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+                "coordinates": [
+                  4.85,
+                  45.8
+                ]
+              },
+              "kind": "break",
+              "reservation": "planned",
+              "checkin": null,
+              "checkout": null,
+              "phone": null,
+              "sourceUrl": "https://odre.opendatasoft.com/explore/dataset/bornes-irve/",
+              "party": null
+            }
+          ],
+          "rules": {
+            "maxContinuousDrivingSeconds": 7200,
+            "maxDailyDrivingSeconds": 21600,
+            "minimumBreakSeconds": 900,
+            "minimumOvernightRestSeconds": 28800
+          },
+          "initialContinuousDrivingSeconds": 0,
+          "initialDailyDrivingSeconds": 0,
+          "restSeconds": [
+            {
+              "stopId": "b46755c4-549e-4f2e-b962-be281effa6dd",
+              "seconds": 900
+            }
+          ],
+          "arrivalWindows": {
+            "version": 1,
+            "stops": [
+              {
+                "stopId": "b46755c4-549e-4f2e-b962-be281effa6dd",
+                "required": false,
+                "earliestLocal": null,
+                "latestLocal": null,
+                "allowWait": false
+              }
+            ],
+            "destination": {
+              "required": false,
+              "earliestLocal": null,
+              "latestLocal": null,
+              "allowWait": false
+            }
+          }
+        }
+      },
+      {
+        "energy": {
+          "evSessions": [
+            {
+              "stopId": "b46755c4-549e-4f2e-b962-be281effa6dd",
+              "offerId": "manual-1",
+              "sessionToken": "csvx431fAVxO6uTaWnwI19a_tAWmZhBu",
+              "tariffId": "c6adf982-4e41-431b-833a-dfa89b484c75",
+              "plug": "ccs",
+              "powerKw": 150,
+              "vehicleId": "46adf982-4e41-431b-833a-dfa89b484c71",
+              "compatible": true,
+              "eligible": true,
+              "extraCostCents": 250
+            }
+          ],
+          "quoteToken": "sX6VlZ4Hm2v0o4DEYXUHBZ6TcJyu_kJ_",
+          "routeIds": [
+            "test-ev-road-0",
+            "test-ev-road-1"
+          ],
+          "vehicle": {
+            "kind": "ev",
+            "capacityMilliUnits": 50000,
+            "initialMilliUnits": 20000,
+            "reserveMilliUnits": 3000,
+            "consumptionMilliUnitsPer100Km": 20000
+          },
+          "stops": [
+            {
+              "id": "b46755c4-549e-4f2e-b962-be281effa6dd",
+              "point": {
+                "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+                "coordinates": [
+                  4.85,
+                  45.8
+                ]
+              },
+              "elapsedSeconds": 0,
+              "costs": [
+                {
+                  "id": "other-stop",
+                  "cents": 0
+                }
+              ],
+              "energyRequired": true,
+              "energyOffers": [
+                {
+                  "id": "manual-1",
+                  "purchaseMilliUnits": 30000,
+                  "fromMilliUnits": 10000,
+                  "durationSeconds": 1800,
+                  "costCents": null,
+                  "unknownComponents": []
+                }
+              ]
+            }
+          ],
+          "terminal": {
+            "minimumMilliUnits": 5000,
+            "comparisonMode": "equal-inventory",
+            "inventoryPriceMilliEurosPerUnit": null
+          },
+          "ranking": {
+            "valueOfTimeCentsPerHour": 1000,
+            "maxExtraSeconds": null
+          }
+        },
+        "context": {
+          "departureDate": "2026-10-09",
+          "schedule": {
+            "version": 1,
+            "timeZone": "Europe/Paris",
+            "departureTime": "08:00",
+            "stops": [
+              {
+                "stopId": "b46755c4-549e-4f2e-b962-be281effa6dd",
+                "breakMinutes": 15,
+                "nextDepartureLocal": null,
+                "activitySeconds": 1800
+              }
+            ]
+          },
+          "party": {
+            "adults": 2,
+            "children": 0,
+            "rooms": 1
+          },
+          "stops": [
+            {
+              "id": "b46755c4-549e-4f2e-b962-be281effa6dd",
+              "point": {
+                "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+                "coordinates": [
+                  4.85,
+                  45.8
+                ]
+              },
+              "kind": "break",
+              "reservation": "planned",
+              "checkin": null,
+              "checkout": null,
+              "phone": null,
+              "sourceUrl": "https://odre.opendatasoft.com/explore/dataset/bornes-irve/",
+              "party": null
+            }
+          ],
+          "rules": {
+            "maxContinuousDrivingSeconds": 7200,
+            "maxDailyDrivingSeconds": 21600,
+            "minimumBreakSeconds": 900,
+            "minimumOvernightRestSeconds": 28800
+          },
+          "initialContinuousDrivingSeconds": 0,
+          "initialDailyDrivingSeconds": 0,
+          "restSeconds": [
+            {
+              "stopId": "b46755c4-549e-4f2e-b962-be281effa6dd",
+              "seconds": 900
+            }
+          ],
+          "arrivalWindows": {
+            "version": 1,
+            "stops": [
+              {
+                "stopId": "b46755c4-549e-4f2e-b962-be281effa6dd",
+                "required": false,
+                "earliestLocal": null,
+                "latestLocal": null,
+                "allowWait": false
+              }
+            ],
+            "destination": {
+              "required": false,
+              "earliestLocal": null,
+              "latestLocal": null,
+              "allowWait": false
+            }
+          }
+        }
+      },
+      {
+        "energy": {
+          "evSessions": [
+            {
+              "stopId": "b46755c4-549e-4f2e-b962-be281effa6dd",
+              "offerId": "manual-1",
+              "sessionToken": "csvx431fAVxO6uTaWnwI19a_tAWmZhBu",
+              "tariffId": "c6adf982-4e41-431b-833a-dfa89b484c75",
+              "plug": "ccs",
+              "powerKw": 150,
+              "vehicleId": "46adf982-4e41-431b-833a-dfa89b484c71",
+              "compatible": true,
+              "eligible": true,
+              "extraCostCents": 250
+            }
+          ],
+          "quoteToken": "sX6VlZ4Hm2v0o4DEYXUHBZ6TcJyu_kJ_",
+          "routeIds": [
+            "test-ev-road-0",
+            "test-ev-road-1"
+          ],
+          "vehicle": {
+            "kind": "ev",
+            "capacityMilliUnits": 50000,
+            "initialMilliUnits": 20000,
+            "reserveMilliUnits": 3000,
+            "consumptionMilliUnitsPer100Km": 20000
+          },
+          "stops": [
+            {
+              "id": "b46755c4-549e-4f2e-b962-be281effa6dd",
+              "point": {
+                "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+                "coordinates": [
+                  4.85,
+                  45.8
+                ]
+              },
+              "elapsedSeconds": 0,
+              "costs": [
+                {
+                  "id": "other-stop",
+                  "cents": 0
+                }
+              ],
+              "energyRequired": true,
+              "energyOffers": [
+                {
+                  "id": "manual-1",
+                  "purchaseMilliUnits": 30000,
+                  "fromMilliUnits": 10000,
+                  "durationSeconds": 1800,
+                  "costCents": null,
+                  "unknownComponents": []
+                }
+              ]
+            }
+          ],
+          "terminal": {
+            "minimumMilliUnits": 5000,
+            "comparisonMode": "equal-inventory",
+            "inventoryPriceMilliEurosPerUnit": null
+          },
+          "ranking": {
+            "valueOfTimeCentsPerHour": 1000,
+            "maxExtraSeconds": null
+          }
+        },
+        "context": {
+          "departureDate": "2026-10-09",
+          "schedule": {
+            "version": 1,
+            "timeZone": "Europe/Paris",
+            "departureTime": "08:00",
+            "stops": [
+              {
+                "stopId": "b46755c4-549e-4f2e-b962-be281effa6dd",
+                "breakMinutes": 15,
+                "nextDepartureLocal": null,
+                "activitySeconds": 1800
+              }
+            ]
+          },
+          "party": {
+            "adults": 2,
+            "children": 0,
+            "rooms": 1
+          },
+          "stops": [
+            {
+              "id": "b46755c4-549e-4f2e-b962-be281effa6dd",
+              "point": {
+                "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+                "coordinates": [
+                  4.85,
+                  45.8
+                ]
+              },
+              "kind": "break",
+              "reservation": "planned",
+              "checkin": null,
+              "checkout": null,
+              "phone": null,
+              "sourceUrl": "https://odre.opendatasoft.com/explore/dataset/bornes-irve/",
+              "party": null
+            }
+          ],
+          "rules": {
+            "maxContinuousDrivingSeconds": 7200,
+            "maxDailyDrivingSeconds": 21600,
+            "minimumBreakSeconds": 900,
+            "minimumOvernightRestSeconds": 28800
+          },
+          "initialContinuousDrivingSeconds": 0,
+          "initialDailyDrivingSeconds": 0,
+          "restSeconds": [
+            {
+              "stopId": "b46755c4-549e-4f2e-b962-be281effa6dd",
+              "seconds": 900
+            }
+          ],
+          "arrivalWindows": {
+            "version": 1,
+            "stops": [
+              {
+                "stopId": "b46755c4-549e-4f2e-b962-be281effa6dd",
+                "required": false,
+                "earliestLocal": null,
+                "latestLocal": null,
+                "allowWait": false
+              }
+            ],
+            "destination": {
+              "required": false,
+              "earliestLocal": null,
+              "latestLocal": null,
+              "allowWait": false
+            }
+          }
+        }
+      }
+    ],
+    "itinerary": [
+      {
+        "candidates": [
+          {
+            "id": "plan-1",
+            "journey": {
+              "energy": {
+                "quoteToken": "sX6VlZ4Hm2v0o4DEYXUHBZ6TcJyu_kJ_",
+                "routeIds": [
+                  "test-ev-road-0"
+                ],
+                "vehicle": {
+                  "kind": "ev",
+                  "capacityMilliUnits": 50000,
+                  "initialMilliUnits": 20000,
+                  "reserveMilliUnits": 3000,
+                  "consumptionMilliUnitsPer100Km": 20000
+                },
+                "stops": [
+                  {
+                    "id": "b46755c4-549e-4f2e-b962-be281effa6dd",
+                    "elapsedSeconds": 0,
+                    "energyRequired": true,
+                    "point": {
+                      "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+                      "coordinates": [
+                        4.85,
+                        45.8
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": 0
+                      }
+                    ],
+                    "energyOffers": [
+                      {
+                        "id": "manual-1",
+                        "purchaseMilliUnits": 30000,
+                        "fromMilliUnits": 10000,
+                        "durationSeconds": 1800,
+                        "costCents": null,
+                        "unknownComponents": []
+                      }
+                    ]
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "equal-inventory",
+                  "inventoryPriceMilliEurosPerUnit": null
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null
+                },
+                "evSessions": [
+                  {
+                    "stopId": "b46755c4-549e-4f2e-b962-be281effa6dd",
+                    "offerId": "manual-1",
+                    "sessionToken": "csvx431fAVxO6uTaWnwI19a_tAWmZhBu",
+                    "tariffId": "c6adf982-4e41-431b-833a-dfa89b484c75",
+                    "plug": "ccs",
+                    "powerKw": 150,
+                    "vehicleId": "46adf982-4e41-431b-833a-dfa89b484c71",
+                    "compatible": true,
+                    "eligible": true,
+                    "extraCostCents": 250
+                  }
+                ]
+              },
+              "context": {
+                "departureDate": "2026-10-09",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "08:00",
+                  "stops": [
+                    {
+                      "stopId": "b46755c4-549e-4f2e-b962-be281effa6dd",
+                      "breakMinutes": 15,
+                      "nextDepartureLocal": null,
+                      "activitySeconds": 1800
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 2,
+                  "children": 0,
+                  "rooms": 1
+                },
+                "stops": [
+                  {
+                    "id": "b46755c4-549e-4f2e-b962-be281effa6dd",
+                    "point": {
+                      "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+                      "coordinates": [
+                        4.85,
+                        45.8
+                      ]
+                    },
+                    "kind": "break",
+                    "reservation": "planned",
+                    "checkin": null,
+                    "checkout": null,
+                    "phone": null,
+                    "sourceUrl": "https://odre.opendatasoft.com/explore/dataset/bornes-irve/",
+                    "party": null
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 7200,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "b46755c4-549e-4f2e-b962-be281effa6dd",
+                    "seconds": 900
+                  }
+                ],
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "b46755c4-549e-4f2e-b962-be281effa6dd",
+                      "required": false,
+                      "earliestLocal": null,
+                      "latestLocal": null,
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": false,
+                    "earliestLocal": null,
+                    "latestLocal": null,
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [],
+            "tolls": "unknown"
+          },
+          {
+            "id": "plan-2",
+            "journey": {
+              "energy": {
+                "quoteToken": "sX6VlZ4Hm2v0o4DEYXUHBZ6TcJyu_kJ_",
+                "routeIds": [
+                  "test-ev-road-0"
+                ],
+                "vehicle": {
+                  "kind": "ev",
+                  "capacityMilliUnits": 50000,
+                  "initialMilliUnits": 20000,
+                  "reserveMilliUnits": 3000,
+                  "consumptionMilliUnitsPer100Km": 20000
+                },
+                "stops": [
+                  {
+                    "id": "b46755c4-549e-4f2e-b962-be281effa6dd",
+                    "elapsedSeconds": 0,
+                    "energyRequired": true,
+                    "point": {
+                      "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+                      "coordinates": [
+                        4.85,
+                        45.8
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": 0
+                      }
+                    ],
+                    "energyOffers": [
+                      {
+                        "id": "manual-1",
+                        "purchaseMilliUnits": 30000,
+                        "fromMilliUnits": 10000,
+                        "durationSeconds": 1800,
+                        "costCents": null,
+                        "unknownComponents": []
+                      }
+                    ]
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "equal-inventory",
+                  "inventoryPriceMilliEurosPerUnit": null
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null
+                },
+                "evSessions": [
+                  {
+                    "stopId": "b46755c4-549e-4f2e-b962-be281effa6dd",
+                    "offerId": "manual-1",
+                    "sessionToken": "csvx431fAVxO6uTaWnwI19a_tAWmZhBu",
+                    "tariffId": "c6adf982-4e41-431b-833a-dfa89b484c75",
+                    "plug": "ccs",
+                    "powerKw": 150,
+                    "vehicleId": "46adf982-4e41-431b-833a-dfa89b484c71",
+                    "compatible": true,
+                    "eligible": true,
+                    "extraCostCents": 350
+                  }
+                ]
+              },
+              "context": {
+                "departureDate": "2026-10-09",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "08:00",
+                  "stops": [
+                    {
+                      "stopId": "b46755c4-549e-4f2e-b962-be281effa6dd",
+                      "breakMinutes": 15,
+                      "nextDepartureLocal": null,
+                      "activitySeconds": 1800
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 2,
+                  "children": 0,
+                  "rooms": 1
+                },
+                "stops": [
+                  {
+                    "id": "b46755c4-549e-4f2e-b962-be281effa6dd",
+                    "point": {
+                      "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+                      "coordinates": [
+                        4.85,
+                        45.8
+                      ]
+                    },
+                    "kind": "break",
+                    "reservation": "planned",
+                    "checkin": null,
+                    "checkout": null,
+                    "phone": null,
+                    "sourceUrl": "https://odre.opendatasoft.com/explore/dataset/bornes-irve/",
+                    "party": null
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 7200,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "b46755c4-549e-4f2e-b962-be281effa6dd",
+                    "seconds": 900
+                  }
+                ],
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "b46755c4-549e-4f2e-b962-be281effa6dd",
+                      "required": false,
+                      "earliestLocal": null,
+                      "latestLocal": null,
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": false,
+                    "earliestLocal": null,
+                    "latestLocal": null,
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [],
+            "tolls": "unknown"
+          }
+        ]
+      }
+    ],
+    "paid": [],
+    "bookings": []
+  }
+}

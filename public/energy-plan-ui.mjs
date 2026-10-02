@@ -149,6 +149,7 @@ export function journeyRequestFromDraft(snapshot,kind,stops,draft,planningContex
 /** In-memory finite transaction assumptions. Only the explicit assess button sends a request. */
 export function createEnergyPlanner({container,t,getLanguage,getKind,getStops,getPlanningContext=()=>null,onEditTiming=()=>{},onFeedback=message=>{},onContextChange=()=>{}}){
  let snapshot=null,draft=emptyDraft(),kind=getKind(),identity='',renderIdentity='',result=null,status='',controller=null,generation=0,destroyed=false,fuelRecords=[],fuelExpiryTimer=null,evRecords=[],evExpiryTimer=null,visible=3,offerSequence=0,preserveOpen=false,expiryTimer=null,pointSequence=0,destinationIdentity='',destinationVersion=0;
+ let projectionDepth=0;
  const ft=key=>fuelEnergyMessages[getLanguage()==='fr'?'fr':'en'][key];
  const et=key=>evEnergyMessages[getLanguage()==='fr'?'fr':'en'][key];
  const q=selector=>container.querySelector(selector),unit=()=>t(kind==='ev'?'energyKwh':'energyLitres');
@@ -157,7 +158,9 @@ export function createEnergyPlanner({container,t,getLanguage,getKind,getStops,ge
  const energy=value=>`${new Intl.NumberFormat(getLanguage()==='fr'?'fr-FR':'en-GB',{maximumFractionDigits:3}).format(value/1000)} ${unit()}`;
  const duration=seconds=>{const minutes=Math.ceil(seconds/60);return `${Math.floor(minutes/60)}h ${String(minutes%60).padStart(2,'0')}`;};
  function syncStops(){const list=stops();draft.stops=list.map(stop=>{const row=draft.stops.find(item=>item.id===stop.id),pointIdentity=JSON.stringify(stop.point);if(!row||row.pointIdentity!==pointIdentity)return {...blankStop(stop.id),pointIdentity,pointVersion:++pointSequence,stopKind:stop.kind};return row.stopKind===stop.kind?row:{...row,stopKind:stop.kind,pause:'',rest:'',window:blankWindow()};});return list;}
- function capture(){for(const panel of container.querySelectorAll('[data-energy-window]')){const key=panel.getAttribute('data-energy-window'),row=draft.stops.find(item=>`stop:${item.id}`===key);if(key==='destination'&&panel.getAttribute('data-energy-window-version')===String(destinationVersion))draft.destinationWindow.open=/** @type {HTMLDetailsElement} */(panel).open;else if(row&&panel.getAttribute('data-energy-window-version')===String(row.pointVersion)&&panel.getAttribute('data-energy-window-kind')===row.stopKind)row.window.open=/** @type {HTMLDetailsElement} */(panel).open;}for(const field of container.querySelectorAll('[data-energy-path]')){
+ // Planning callbacks can read this draft while its replacement DOM is being built.
+ // The old controls must not overwrite an explicit source switch or draft restore.
+ function capture(){if(projectionDepth)return;for(const panel of container.querySelectorAll('[data-energy-window]')){const key=panel.getAttribute('data-energy-window'),row=draft.stops.find(item=>`stop:${item.id}`===key);if(key==='destination'&&panel.getAttribute('data-energy-window-version')===String(destinationVersion))draft.destinationWindow.open=/** @type {HTMLDetailsElement} */(panel).open;else if(row&&panel.getAttribute('data-energy-window-version')===String(row.pointVersion)&&panel.getAttribute('data-energy-window-kind')===row.stopKind)row.window.open=/** @type {HTMLDetailsElement} */(panel).open;}for(const field of container.querySelectorAll('[data-energy-path]')){
   const input=/** @type {HTMLInputElement|HTMLSelectElement} */(field),path=input.dataset.energyPath;
   if(path==='joint')draft.joint=/** @type {HTMLInputElement} */(input).checked;
   else if(path.startsWith('destinationWindow.')){if(input.closest('[data-energy-window]')?.getAttribute('data-energy-window-version')!==String(destinationVersion))continue;const key=path.split('.')[1];draft.destinationWindow[key]=['required','allowWait'].includes(key)?/** @type {HTMLInputElement} */(input).checked:input.value;}
@@ -228,7 +231,8 @@ export function createEnergyPlanner({container,t,getLanguage,getKind,getStops,ge
   }).join('')}</div>${plans.length>visible?`<button type="button" class="energy-button" data-energy-more>${escape(t('energyShowMore'))} · ${plans.length-visible} ${escape(t('energyRemaining'))}</button>`:''}`;
  }
  function render(preserveInputs=true){
-  if(destroyed)return;if(preserveInputs)capture();const nextKind=getKind();
+  if(destroyed)return;if(preserveInputs)capture();projectionDepth++;
+  try{const nextKind=getKind();
   if(nextKind!==kind){preserveOpen=q('[data-energy-panel]')?.open??false;kind=nextKind;draft=emptyDraft();renderIdentity='';container.replaceChildren();invalidate('energyResetUnits');}
   const list=syncStops(),destinationPoint=snapshot?.destination??snapshot?.result?.destination,nextDestination=JSON.stringify(destinationPoint?{label:destinationPoint.label,coordinates:destinationPoint.coordinates}:null);if(snapshot&&nextDestination!==destinationIdentity){destinationIdentity=nextDestination;destinationVersion++;draft.destinationWindow=blankWindow();renderIdentity='';}const nextContext=JSON.stringify([kind,snapshot?.selectedRouteId,snapshot?.result?.quoteToken,snapshot?.result?.quoteExpiresAt,snapshot?.result?.fetchedAt,snapshot?.result?.routes,snapshot?.result?.waypoints,snapshot?.destination,snapshot?.result?.destination,list,getPlanningContext()]);
   if(nextContext!==identity){if(identity&&status!=='energyResetUnits')invalidate();identity=nextContext;}
@@ -242,6 +246,7 @@ export function createEnergyPlanner({container,t,getLanguage,getKind,getStops,ge
    if(focused)q(`[data-energy-path="${focused}"]`)?.focus({preventScroll:true});
   }
   renderOutput();
+  }finally{projectionDepth--;}
  }
  async function assess(){
   capture();let request;

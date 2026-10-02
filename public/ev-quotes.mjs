@@ -5,13 +5,13 @@ const safeUrl=value=>{try{const url=new URL(value);return url.protocol==='https:
 const numeric=(value,maximum)=>typeof value==='number'&&Number.isFinite(value)&&value>=0&&value<=maximum;
 
 /** Quotes are explicit, memory-only requests for the current discovered stations. */
-export function createEvQuotes({container,t,getLanguage,onData=data=>{}}) {
+export function createEvQuotes({container,t,getLanguage,onData=data=>{},onBusy=value=>{}}) {
  let stations=[],stationToken='',controller=null,generation=0,result=null,status='',busy=false,destroyed=false;
  let vehicles=[],catalogStatus='idle',catalogAttempted=false,catalogController=null;
  let values={stationId:'',vehicleId:'',socStart:'20',socEnd:'80',startTime:'',tariffIds:'',maxMonthlyFees:'0'};
  const selected=key=>container.querySelector(`[data-ev-input="${key}"]`);
  function readInputs(){for(const key of Object.keys(values)){const input=selected(key);if(input)values[key]=input.value;}}
- function invalidate(){generation++;controller?.abort();controller=null;result=null;status='';busy=false;}
+ function invalidate(){generation++;controller?.abort();controller=null;result=null;status='';if(busy){busy=false;onBusy(false);}}
  const money=value=>Number.isInteger(value)&&value>=0?new Intl.NumberFormat(getLanguage()==='fr'?'fr-FR':'en-GB',{style:'currency',currency:'EUR'}).format(value/100):t('evQuoteUnknownValue');
  const number=value=>new Intl.NumberFormat(getLanguage()==='fr'?'fr-FR':'en-GB',{maximumFractionDigits:1}).format(value);
  function label(key,translation,type='text',attributes=''){
@@ -41,7 +41,7 @@ export function createEvQuotes({container,t,getLanguage,onData=data=>{}}) {
   const time=values.startTime.match(/^(\d{2}):(\d{2})$/);
   if(!stationToken||!stations.some(station=>station.id===values.stationId)||!vehicles.some(vehicle=>vehicle.id===values.vehicleId)||!values.socStart.trim()||!values.socEnd.trim()||!numeric(socStart,100)||!numeric(socEnd,100)||socStart>=socEnd||!time||Number(time[1])>23||Number(time[2])>59||!values.maxMonthlyFees.trim()||!numeric(maxMonthlyFees,1000)||tariffIds.length>20||new Set(tariffIds).size!==tariffIds.length||tariffIds.some(id=>!UUID.test(id))){status='invalid';renderResult();return;}
   const request={stationToken,stationId:values.stationId,vehicleId:values.vehicleId.trim(),socStart,socEnd,startTimeMinutes:Number(time[1])*60+Number(time[2]),tariffIds,maxMonthlyFees,language:getLanguage()==='fr'?'fr':'en'};
-  const requestController=new AbortController(),requestGeneration=generation;controller=requestController;busy=true;renderResult();
+  const requestController=new AbortController(),requestGeneration=generation;controller=requestController;busy=true;onBusy(true);renderResult();
   try{
    const response=await fetch('/api/ev/session-estimates',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(request),signal:requestController.signal});
    const data=await response.json();
@@ -49,7 +49,7 @@ export function createEvQuotes({container,t,getLanguage,onData=data=>{}}) {
    if(!response.ok){status=response.status===400||response.status===409?'station-expired':'unavailable';result=null;}
    else{result=data;status=typeof data?.status==='string'?data.status:'unavailable';if(status==='ready')onData(data);}
   }catch{if(!requestController.signal.aborted&&generation===requestGeneration){status='unavailable';result=null;}}
-  finally{if(!destroyed&&generation===requestGeneration&&controller===requestController){controller=null;busy=false;renderResult();}}
+  finally{if(!destroyed&&generation===requestGeneration&&controller===requestController){controller=null;busy=false;onBusy(false);renderResult();}}
  }
  async function loadVehicles(){
   if(destroyed||catalogAttempted)return;

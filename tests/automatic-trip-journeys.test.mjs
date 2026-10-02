@@ -7,6 +7,8 @@ import {captureItineraryPlan,itineraryCollectedHotelOptions,itineraryComparisonR
 import {journeyRequestFromDraft} from '../public/energy-plan-ui.mjs';
 import {scheduleForStops} from '../public/trip-schedule.mjs';
 import {FUEL_ENERGY_SOURCE} from '../public/fuel-energy.mjs';
+import {EV_ENERGY_SOURCE,retainEvEnergyResults,selectEvEnergySource} from '../public/ev-energy.mjs';
+import {createEvSessionRegistry} from '../server/ev-sessions.mjs';
 import {createEnergyTripService} from '../server/energy-trip.mjs';
 
 const time=Date.parse('2026-10-02T08:00:00Z'),iso=offset=>new Date(time+offset).toISOString();
@@ -166,4 +168,74 @@ test('hotel pool child ages and nationality cannot silently vary across the Cart
   value.batch.overnight.proposals[1].nights[0].choiceKey=overnightHotelChoices(other.result,other.query,{now:time})[1].key;
   const run=harness(value);await assert.rejects(prepareAutomaticTripJourneys(value.current,value.batch,run.dependencies),/invalid/);assert.equal(run.roads,0);assert.equal(run.prices,0);
  }
+});
+
+function evSetup({existing=[],candidates=2,stations=2}={}){
+ const value=setup({existing,candidates,pumps:0});value.current.settings.vehicle.kind='ev';Object.assign(value.current.energyDraft,{capacity:'60',initial:'30',reserve:'6',minimum:'6',consumption:'18'});
+ value.current.journey=journeyRequestFromDraft(value.current.snapshot,'ev',value.current.snapshot.stops,value.current.energyDraft,{...value.current.settings,schedule:value.current.schedule,stops:value.current.snapshot.stops});value.current.journey.energy.routeIds=['base-road'];
+ const registry=createEvSessionRegistry({now:()=>time,retentionApproved:()=>true}),vehicleId='22222222-2222-4222-8222-222222222222',selections=[];
+ for(let index=0;index<stations;index++){
+  const stationId='station-'+(index+1),tariffId=(index?'bbbbbbbb':'aaaaaaaa')+'-1111-4111-8111-111111111111',stationPoint=point('station '+(index+1),2.02+index*.02),socStart=20+index*20,socEnd=socStart+20,request={stationId,vehicleId,socStart,socEnd,startTimeMinutes:540};
+  const result={status:'ready',...request,observedAt:iso(0),sourceUrl:EV_ENERGY_SOURCE,offers:[{tariffId,name:'TEST ONLY tariff '+index,currency:'EUR',startTimeMinutes:540,monthlyFeeCents:0,monthlyMinSpendCents:0,eligibility:'registration-needs-confirmation',feesComplete:false,pointEstimates:[{plug:'ccs',powerKw:100,sessionCents:480,energyKwh:12,durationMinutes:10,isAveragePrice:false,noPriceReason:null,sessionEstimateAvailable:true,blockingFeeStartMinutes:60,feesComplete:false}]}]};
+  const registered=registry.register({result,request,point:stationPoint,vehicleLabel:'TEST ONLY 60 kWh EV',discoveryExpiresAt:time+600000}),source=retainEvEnergyResults([],registered,{now:time})[0].sources[0];
+  selections.push({source,compatible:true,eligible:true,breakMinutes:15,extraCostCents:null});
+ }
+ value.batch={overnight:value.batch.overnight,charging:stations?{selections}:null,existingPlans:value.batch.existingPlans};return {...value,registry};
+}
+function existingEvSource(value,stop){
+ const template=value.batch.charging.selections[0].source,request={stationId:stop.id,vehicleId:template.vehicleId,socStart:template.socStart,socEnd:template.socEnd,startTimeMinutes:template.startTimeMinutes};
+ const result={status:'ready',...request,observedAt:template.observedAt,sourceUrl:EV_ENERGY_SOURCE,offers:[{tariffId:template.tariffId,currency:'EUR',startTimeMinutes:template.startTimeMinutes,monthlyFeeCents:0,monthlyMinSpendCents:0,feesComplete:false,pointEstimates:[{plug:template.plug,powerKw:template.powerKw,sessionCents:template.sessionCents,energyKwh:template.purchaseMilliUnits/1000,durationMinutes:template.durationSeconds/60,isAveragePrice:false,noPriceReason:null,sessionEstimateAvailable:true,feesComplete:false}]}]};
+ const registered=value.registry.register({result,request,point:stop.point,vehicleLabel:template.vehicleLabel,discoveryExpiresAt:time+600000}),source=retainEvEnergyResults([],registered,{now:time})[0].sources[0];return selectEvEnergySource(source,stop,'ev',{now:time});
+}
+
+test('EV whole-session optional universe has all 22 roads without any local quantity or tariff query',async t=>{
+ t.mock.method(Date,'now',()=>time);const value=evSetup(),before=structuredClone({current:value.current,batch:value.batch}),run=harness(value);delete run.dependencies.planFuelPurchases;
+ const result=await prepareAutomaticTripJourneys(value.current,value.batch,run.dependencies);
+ assert.equal(result.plans.length,22);assert.equal(result.search.candidateCount,22);assert.equal(result.search.routedCount,22);assert.equal(result.search.infeasibleQuantityCount,0);assert.equal(result.search.feasibleQuantityCount,0);assert.equal(run.prices,0);assert.equal(run.roads,22);
+ const expected=[];for(const hotel of ['hotel-0-1','hotel-0-2']){expected.push(hotel);for(const station of ['S1','S2'])expected.push(station+'|'+hotel,hotel+'|'+station);for(const order of [['S1','S2'],['S2','S1']])expected.push([...order,hotel].join('|'),[order[0],hotel,order[1]].join('|'),[hotel,...order].join('|'));}
+ assert.deepEqual(result.plans.map(signature).sort(),expected.sort());assert.deepEqual(run.starts,Array.from({length:22},(_,i)=>time+i*1000));assert.deepEqual({current:value.current,batch:value.batch},before);
+ for(const plan of result.plans)for(const selector of plan.journey.energy.evSessions??[]){
+  const selection=value.batch.charging.selections.find(row=>row.source.sessionToken===selector.sessionToken),offer=plan.journey.energy.stops.find(row=>row.id===selector.stopId).energyOffers[0];
+  assert.equal(offer.fromMilliUnits,selection.source.socStart*600);assert.equal(offer.purchaseMilliUnits,12000);assert.equal(offer.durationSeconds,600);assert.equal(offer.costCents,null);assert.equal(selector.extraCostCents,null);assert.equal(selector.compatible,true);assert.equal(selector.eligible,true);
+ }
+});
+
+test('EV zero and single-source pools remain optional with immutable source SOC',async t=>{
+ t.mock.method(Date,'now',()=>time);
+ for(const stations of [0,1]){const value=evSetup({stations}),run=harness(value);delete run.dependencies.planFuelPurchases;const result=await prepareAutomaticTripJourneys(value.current,value.batch,run.dependencies);assert.equal(result.plans.length,stations?6:2);assert.equal(run.roads,stations?6:2);assert.equal(run.prices,0);assert.equal(result.plans.filter(plan=>!plan.journey.energy.evSessions?.length).length,2);}
+});
+
+test('EV exact starting-energy mismatch stays in the road universe for private kernel rejection',async t=>{
+ t.mock.method(Date,'now',()=>time);const value=evSetup(),run=harness(value);delete run.dependencies.planFuelPurchases;const result=await prepareAutomaticTripJourneys(value.current,value.batch,run.dependencies);let feasible=0,infeasible=0;
+ for(const plan of result.plans){const assessment=createEnergyTripService({now:()=>time,getRouteEntry:()=>({request:{origin:plan.snapshot.origin,destination:plan.snapshot.destination,waypoints:plan.snapshot.result.waypoints},routes:plan.snapshot.result.routes,result:plan.snapshot.result,expiresAt:plan.expiry}),resolveEvSession:selection=>value.registry.resolveEvSession(selection)}).energyTrip(plan.journey.energy);if(assessment.status==='no-feasible')infeasible++;else{feasible++;assert.equal(assessment.recommendedPlanId,null);}}
+ assert.equal(feasible,2);assert.equal(infeasible,20);assert.equal(result.search.infeasibleQuantityCount,0);assert.equal(result.search.candidateCount,22);
+});
+
+test('EV existing source-backed offers and their original deadline survive every added station variant',async t=>{
+ t.mock.method(Date,'now',()=>time);const value=evSetup({existing:[pause('old-charger',2.8)],candidates:1}),existing=value.current.snapshot.stops[0],source=existingEvSource(value,existing);assert.equal(value.registry.resolveEvSession({sessionToken:source.sessionToken,tariffId:source.tariffId,plug:source.plug,powerKw:source.powerKw,vehicleId:source.vehicleId,compatible:true,eligible:true,point:existing.point}).status,'ready');
+ value.current.energyDraft.stops[0].required=true;value.current.energyDraft.stops[0].offers=[{id:'old-session',quantity:'12',from:'12',duration:'10',price:'',sourceMode:'ev-session',compatible:true,eligible:true,extraCost:'0',evSource:source}];value.current.evExpiry=iso(45000);
+ value.current.journey=journeyRequestFromDraft(value.current.snapshot,'ev',value.current.snapshot.stops,value.current.energyDraft,{...value.current.settings,schedule:value.current.schedule,stops:value.current.snapshot.stops});value.current.journey.energy.routeIds=['base-road'];
+ const before=structuredClone(value.current),run=harness(value);delete run.dependencies.planFuelPurchases;const result=await prepareAutomaticTripJourneys(value.current,value.batch,run.dependencies);assert.equal(result.plans.length,19);assert.equal(result.search.expiry,time+45000);
+ for(const plan of result.plans){assert.deepEqual(plan.snapshot.stops.find(row=>row.id==='old-charger'),before.snapshot.stops[0]);assert.deepEqual(plan.energyDraft.stops.find(row=>row.id==='old-charger'),before.energyDraft.stops[0]);assert.deepEqual(plan.schedule.stops.find(row=>row.stopId==='old-charger'),before.schedule.stops[0]);assert.equal(plan.expiry,time+45000);}
+ assert.deepEqual(value.current,before);
+});
+
+test('EV capacity vehicle confirmations expiry and coordinate authority reject before any road',async t=>{
+ t.mock.method(Date,'now',()=>time);
+ const mutations=[v=>v.batch.charging.selections[0].compatible=false,v=>v.batch.charging.selections[0].eligible=false,v=>v.batch.charging.selections[0].breakMinutes=1441,v=>v.batch.charging.selections[0].extraCostCents=-1,v=>v.batch.charging.selections[0].source.purchaseMilliUnits++,v=>v.batch.charging.selections[1].source.vehicleId='33333333-3333-4333-8333-333333333333',v=>v.batch.charging.selections[0].source.expiresAt=time,v=>v.batch.charging.selections[0].source.point.coordinates=[...v.batch.overnight.hotelRecords[0].result.hotels[0].coordinates],v=>v.batch.charging.selections[1].source.point.coordinates=[...v.batch.charging.selections[0].source.point.coordinates],v=>v.batch.charging.selections[0].source.sourceUrl='https://example.com/',v=>v.batch.fuel=null,v=>v.current.settings.vehicle.kind='petrol'];
+ for(const mutate of mutations){const value=evSetup();mutate(value);const run=harness(value);delete run.dependencies.planFuelPurchases;await assert.rejects(prepareAutomaticTripJourneys(value.current,value.batch,run.dependencies),undefined,mutate.toString());assert.equal(run.roads,0,mutate.toString());}
+ const bound=evSetup({candidates:3}),run=harness(bound);delete run.dependencies.planFuelPurchases;await assert.rejects(prepareAutomaticTripJourneys(bound.current,bound.batch,run.dependencies),/searchLimit/);assert.equal(run.roads,0);
+});
+
+test('EV cancellation profile source edits and expiry during a later road discard the complete pool',async t=>{
+ t.mock.method(Date,'now',()=>time);
+ for(const reason of ['abort','profile','source','expiry']){const value=evSetup(),controller=new AbortController(),run=harness(value,{onRoad:({index,setClock})=>{if(index!==2)return;if(reason==='abort')controller.abort();if(reason==='profile')value.current.energyDraft.initial='31';if(reason==='source')value.batch.charging.selections[0].source.sessionCents++;if(reason==='expiry')setClock(time+500000);}});delete run.dependencies.planFuelPurchases;run.dependencies.signal=controller.signal;await assert.rejects(prepareAutomaticTripJourneys(value.current,value.batch,run.dependencies));assert.equal(run.roads,2);assert.equal(run.prices,0);}
+});
+
+test('EV declared capacity must independently match retained sessions and the full selector pool stays bounded',async t=>{
+ t.mock.method(Date,'now',()=>time);const mismatch=evSetup();mismatch.current.energyDraft.capacity='59';mismatch.current.journey=journeyRequestFromDraft(mismatch.current.snapshot,'ev',[],mismatch.current.energyDraft,{...mismatch.current.settings,schedule:mismatch.current.schedule,stops:[]});mismatch.current.journey.energy.routeIds=['base-road'];
+ const first=harness(mismatch);delete first.dependencies.planFuelPurchases;await assert.rejects(prepareAutomaticTripJourneys(mismatch.current,mismatch.batch,first.dependencies),/ev-source/);assert.equal(first.roads,0);
+ const full=evSetup({existing:[pause('old-charger',2.8)],candidates:1,stations:1}),stop=full.current.snapshot.stops[0],source=existingEvSource(full,stop);
+ full.current.energyDraft.stops[0].offers=Array.from({length:32},(_,i)=>({id:'old-'+i,quantity:'12',from:'12',duration:'10',price:'',sourceMode:'ev-session',compatible:true,eligible:true,extraCost:'0',evSource:source}));full.current.evExpiry=iso(45000);full.current.journey=journeyRequestFromDraft(full.current.snapshot,'ev',full.current.snapshot.stops,full.current.energyDraft,{...full.current.settings,schedule:full.current.schedule,stops:full.current.snapshot.stops});full.current.journey.energy.routeIds=['base-road'];
+ const second=harness(full);delete second.dependencies.planFuelPurchases;await assert.rejects(prepareAutomaticTripJourneys(full.current,full.batch,second.dependencies),/limit/);assert.equal(second.roads,0);
 });

@@ -1,0 +1,85 @@
+{
+  "checkedAt": "2026-10-02T19:38:15.802Z",
+  "scope": "Policy/controller tests, actual served app with explicit native and clock fixtures, and ordinary unsigned iOS Simulator compilation. No physical GPS or permission UI, installation, account changes or signing.",
+  "webRegression": {
+    "before": {
+      "failed": 3,
+      "passed": 1
+    },
+    "focusedGreen": 44
+  },
+  "nativePolicy": {
+    "beforeExtractedPolicy": {
+      "failed": 14,
+      "passed": 11
+    },
+    "after": 25
+  },
+  "browser": {
+    "groups": 7,
+    "providerQueries": 0,
+    "errors": [],
+    "sourceHashes": {
+      "public/app.js": "1a4e9e0ff4f1e9918d32e3093334aae126dd0f7b4ebd6e4ec785b5a789488ecd",
+      "public/mobile.mjs": "760629cc93dbcc534c207331b402ff63cd6d83f1fe9d4eed09f640709d934ed5",
+      "public/mobile-i18n.mjs": "852d1f9fd71a980723b5665ea1a9fd45aa80edacbb038383f8bb06680666d0b3",
+      "scripts/gps-browser-check.mjs": "e44c7d5d2f7f7d03d98caed68f5aa8698fccb310d687c76f267d1efe36b94af2",
+      "native/ios/Miloroute/TripWebView.swift": "a5f3d4a14bab59a261ad5e7fe8f74c513cb21884d1d251c92309e7ad59fbb67e",
+      "native/ios/Miloroute/LocationRequestGate.swift": "8c19ba704ab9aa19c99c8bd0c1ccb228f21250775aa760bf4ce37f87f3da67d1",
+      "native/ios/Miloroute.xcodeproj/project.pbxproj": "1f3103941749e27ee12677f2860fd13b55dee4db5abd6cdda7ceeb00a32d563f",
+      "tests/mobile-ios-gps.test.mjs": "1d95e02a4ff3d50e9784f9fd2c78b58a53c98a2185b7f6d5bb9a1d981b80125e"
+    },
+    "currentMatches": true
+  },
+  "unsignedSimulatorBuild": {
+    "result": "BUILD SUCCEEDED",
+    "scheme": "Miloroute",
+    "sdk": "iphonesimulator",
+    "codeSigningAllowed": false
+  },
+  "remaining": [
+    "Actual iOS consent/OS permission dismissal sequence on a device",
+    "Real foreground fresh fix and measured accuracy",
+    "Approximate permission, system Location-off, denied permission, background cancellation and retry on a device"
+  ],
+  "ordinaryArtifacts": {
+    "scope": "Default ordinary simulator artifacts; all Mach-O images inspected, including debug dylibs",
+    "artifacts": [
+      {
+        "directory": "work/ios-gps-policy/build/Build/Products/Debug-iphonesimulator/Miloroute.app",
+        "bundleIdentifier": "com.apocys.miloroute",
+        "origin": "",
+        "boundDomains": [
+          ""
+        ],
+        "codeImages": [
+          {
+            "file": "Miloroute",
+            "sha256": "af4e992e2f4303dc9f039282b97ee6a3dc32de3b40b9969776d19d70cf072b2a",
+            "architectures": "x86_64 arm64",
+            "qaMarkersAbsent": true
+          },
+          {
+            "file": "Miloroute.debug.dylib",
+            "sha256": "182be17b295922ad4d7da4788e62afee8633b820b14bdbac066a5169e8069559",
+            "architectures": "x86_64 arm64",
+            "qaMarkersAbsent": true
+          },
+          {
+            "file": "__preview.dylib",
+            "sha256": "01ed0d8e94a5265b9405ed874b09a258a302a1d0ee55d44255117bff14874cce",
+            "architectures": "x86_64 arm64",
+            "qaMarkersAbsent": true
+          }
+        ]
+      }
+    ]
+  },
+  "originPolicy": "passed",
+  "propertyLists": "passed",
+  "typecheck": "passed",
+  "sourceHygiene": {
+    "passed": true,
+    "files": 267
+  }
+}

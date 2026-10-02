@@ -32,9 +32,9 @@ export function createMobileController({reverseGeocode=null,onLocation=(target,p
       let settled=false,received=false,deadline=null,nativeRequest=null;
       const finish=result=>{if(settled)return;settled=true;clearTimeout(deadline);if(generation===locationGeneration){locationController=null;onBusy(false);}resolve(result);};
       controller.signal.addEventListener('abort',()=>{stopNativeLocation(nativeRequest);finish({status:'cancelled'});},{once:true});
-      const fail=error=>{if(settled)return;if(generation!==locationGeneration||destroyed||error?.code==='cancelled'||/cancelled/i.test(error?.message??'')){finish({status:'cancelled'});return;}const disabled=error?.code==='disabled',denied=error?.code===1||error?.code==='denied'||error?.name==='NotAllowedError'||/permission disabled/i.test(error?.message??''),timedOut=error?.code===3||error?.code==='timeout'||/timed out/i.test(error?.message??'');const key=disabled?'gpsDisabled':denied?'gpsDenied':timedOut?'gpsTimeout':'gpsUnavailable';feedback(key);finish({status:disabled?'disabled':denied?'denied':timedOut?'timeout':'unavailable'});};
-      // Android allows bounded consent/permission and acquisition stages before its bridge deadline.
-      const acquisitionLimit=nativeHas('location','getLocation')&&env.native.platform==='android'?70000:20000;
+      const fail=error=>{if(settled)return;if(generation!==locationGeneration||destroyed||error?.code==='cancelled'||/cancelled/i.test(error?.message??'')){finish({status:'cancelled'});return;}const disabled=error?.code==='disabled'||/location services disabled/i.test(error?.message??''),denied=error?.code===1||error?.code==='denied'||error?.name==='NotAllowedError'||/permission disabled/i.test(error?.message??''),timedOut=error?.code===3||error?.code==='timeout'||/timed out/i.test(error?.message??'');const key=disabled?'gpsDisabled':denied?'gpsDenied':timedOut?'gpsTimeout':'gpsUnavailable';feedback(key);finish({status:disabled?'disabled':denied?'denied':timedOut?'timeout':'unavailable'});};
+      // Native app consent precedes acquisition; its bounded outer guard must allow both stages.
+      const acquisitionLimit=nativeHas('location','getLocation')&&['android','ios'].includes(env.native.platform)?70000:20000;
       deadline=setTimeout(()=>{fail({code:3});controller.abort();},acquisitionLimit);
       const found=async position=>{
         if(settled||received)return;

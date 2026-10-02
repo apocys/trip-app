@@ -1,0 +1,11 @@
+{
+  "score": 94,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Charging source cards add fixed SOC, session and rest details while retaining the existing compact card hierarchy.",
+    "TEST ONLY banners and unavailable external tiles reflect isolated test conditions."
+  ],
+  "suggestions": [],
+  "reasoning": "Final 320px French EV results match the established compact Miloroute reference, with clear icons and unknown-cost labels. The applied desktop map preserves numbered ordered stops; missing tiles and synthetic roads are explicitly labelled test conditions."
+}

@@ -1,5 +1,7 @@
 # Miloroute
 
+Automatic trip options now include retained whole EV sessions plus new overnight stays. Confirm a compatible battery/model, rest and fees, then compare the bounded complete candidate set. Session quantities stay fixed; exact arrival SOC and unknown charging fees/tariffs remain explicit. See [automatic trips](docs/AUTOMATIC-TRIPS.md).
+
 **Automatic trip options:** combine retained hotel offers with optional zero, one or two refills, both station orders and every supported placement. A one-night/two-hotel/two-station search assesses all 22 whole routes together, then presents up to three compact review cards. Unknown costs stay labelled; Keep and Apply remain separate. [Contract and limits](docs/AUTOMATIC-TRIPS.md).
 
 Energy & range assesses explicit finite purchases on fresh provider roads, with capacity/reserve checks and scoped cost/time comparison. A selected liquid-fuel purchase can use a fresh government-reported price bound to the exact station and grade; quantity, duration, compatibility and additional charges remain entered assumptions. Whole-trip totals stay unknown. See [the fuel-price bridge](docs/FUEL-ENERGY.md) and [the strict API contract](shared/README.md#post-apienergy-trip).

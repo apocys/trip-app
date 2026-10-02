@@ -1,0 +1,66 @@
+{
+  "status": "pass",
+  "testOnly": true,
+  "verifiedAt": "2026-10-02T19:37:17.628Z",
+  "scope": "Actual app; explicit native/clock fixtures. No physical fix or OS permission proof.",
+  "checks": [
+    {
+      "name": "Permission time followed by genuine app selection",
+      "result": "pass",
+      "evidence": "Explicit TEST ONLY native fix after25seconds retains the actual app pin and nonnumeric My location label. No implicit GPS or provider work."
+    },
+    {
+      "name": "Slow optional address cannot discard a valid fix",
+      "result": "pass",
+      "evidence": "Real hanging reverse endpoint is aborted after3seconds; actual app retains coordinates internally and displays a selectable pin with no fabricated address or GPS timeout."
+    },
+    {
+      "name": "System Location off gives actionable EN and FR feedback",
+      "result": "pass",
+      "evidence": "Native disabled code restores buttons and requests phone settings, without inventing a pin, opening settings or reverse lookup."
+    },
+    {
+      "name": "User edits supersede a late native fix",
+      "result": "pass",
+      "evidence": "Actual input event cancels native work once; a late reply cannot replace the typed start or call reverse geocoding."
+    },
+    {
+      "name": "Outer android guard stops unresolved native work",
+      "result": "pass",
+      "evidence": "70seconds cancels once and restores controls; a late callback cannot produce a pin. This is a browser stub, not OS acquisition evidence."
+    },
+    {
+      "name": "Outer ios guard stops unresolved native work",
+      "result": "pass",
+      "evidence": "70seconds cancels once and restores controls; a late callback cannot produce a pin. This is a browser stub, not OS acquisition evidence."
+    },
+    {
+      "name": "iOS delayed app consent preserves a valid selectable fix",
+      "result": "pass",
+      "evidence": "Actual served app using an explicitly TEST ONLY iOS native bridge and clock: a25-second consent wait stays pending, then a valid fixture fix selects My location. This does not exercise iOS permission UI or physical GPS."
+    }
+  ],
+  "errors": [],
+  "providerQueries": 0,
+  "reverseRequests": 3,
+  "startHashes": {
+    "public/app.js": "1a4e9e0ff4f1e9918d32e3093334aae126dd0f7b4ebd6e4ec785b5a789488ecd",
+    "public/mobile.mjs": "760629cc93dbcc534c207331b402ff63cd6d83f1fe9d4eed09f640709d934ed5",
+    "public/mobile-i18n.mjs": "852d1f9fd71a980723b5665ea1a9fd45aa80edacbb038383f8bb06680666d0b3",
+    "scripts/gps-browser-check.mjs": "e44c7d5d2f7f7d03d98caed68f5aa8698fccb310d687c76f267d1efe36b94af2",
+    "native/ios/Miloroute/TripWebView.swift": "a5f3d4a14bab59a261ad5e7fe8f74c513cb21884d1d251c92309e7ad59fbb67e",
+    "native/ios/Miloroute/LocationRequestGate.swift": "8c19ba704ab9aa19c99c8bd0c1ccb228f21250775aa760bf4ce37f87f3da67d1",
+    "native/ios/Miloroute.xcodeproj/project.pbxproj": "1f3103941749e27ee12677f2860fd13b55dee4db5abd6cdda7ceeb00a32d563f",
+    "tests/mobile-ios-gps.test.mjs": "1d95e02a4ff3d50e9784f9fd2c78b58a53c98a2185b7f6d5bb9a1d981b80125e"
+  },
+  "endHashes": {
+    "public/app.js": "1a4e9e0ff4f1e9918d32e3093334aae126dd0f7b4ebd6e4ec785b5a789488ecd",
+    "public/mobile.mjs": "760629cc93dbcc534c207331b402ff63cd6d83f1fe9d4eed09f640709d934ed5",
+    "public/mobile-i18n.mjs": "852d1f9fd71a980723b5665ea1a9fd45aa80edacbb038383f8bb06680666d0b3",
+    "scripts/gps-browser-check.mjs": "e44c7d5d2f7f7d03d98caed68f5aa8698fccb310d687c76f267d1efe36b94af2",
+    "native/ios/Miloroute/TripWebView.swift": "a5f3d4a14bab59a261ad5e7fe8f74c513cb21884d1d251c92309e7ad59fbb67e",
+    "native/ios/Miloroute/LocationRequestGate.swift": "8c19ba704ab9aa19c99c8bd0c1ccb228f21250775aa760bf4ce37f87f3da67d1",
+    "native/ios/Miloroute.xcodeproj/project.pbxproj": "1f3103941749e27ee12677f2860fd13b55dee4db5abd6cdda7ceeb00a32d563f",
+    "tests/mobile-ios-gps.test.mjs": "1d95e02a4ff3d50e9784f9fd2c78b58a53c98a2185b7f6d5bb9a1d981b80125e"
+  }
+}

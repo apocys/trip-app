@@ -1,0 +1,11 @@
+{
+  "checkedAt": "2026-10-02T19:28:21.118053+00:00",
+  "scope": "Read-only wired-device and exact ordinary bundle preflight; no position acquisition, installation, trust, account or signing change.",
+  "pairedIphoneAvailable": true,
+  "androidAdbDevices": 0,
+  "ordinaryMilorouteInstalled": false,
+  "ordinaryBundleQuery": "com.apocys.miloroute including default apps",
+  "gpsAcquired": false,
+  "signingGate": "Previously verified cached development certificate rejected as revoked; no compatible alternative profile supplied.",
+  "productionOriginConfigured": false
+}

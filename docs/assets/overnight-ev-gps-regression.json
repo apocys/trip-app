@@ -1,0 +1,417 @@
+{
+  "status": "pass",
+  "testOnly": true,
+  "verifiedAt": "2026-10-02T19:45:08.306Z",
+  "scope": "Actual unmodified createApp/index/app.js ordinary zero-placeholder-stay flow with real registries and synthetic independent nightly supplier results",
+  "clock": "Real elapsed wall clock; no replacement",
+  "appStateInjection": false,
+  "customControlPage": false,
+  "upstreamCalls": 0,
+  "physicalDeviceTest": false,
+  "externalNavigationLaunched": false,
+  "privateTickets": "Excluded from report and historical storage",
+  "checks": [
+    {
+      "name": "Ordinary trip collects two explicit independent quoted nights",
+      "result": "pass",
+      "evidence": "Actual precise endpoints and dates/party controls create a 13-hour TEST ONLY road with two server-issued overnight areas, zero placeholder stays and blank energy inputs. Two deliberate hotel searches retain distinct per-night source properties without automatic preparation. Repeating unchanged age and nationality input events keeps both selected nightly sources without querying."
+    },
+    {
+      "name": "Build creates two whole journeys atomically and leaves the base untouched",
+      "result": "pass",
+      "evidence": "Two explicit complete combinations route sequentially through the actual registered API at least one second apart. Each includes both quoted nights; Build makes no hotel/detail/energy/toll query, adds no base stop and retains both only after the full batch succeeds."
+    },
+    {
+      "name": "Compare resolves both exact source quotes and retains uncertainty",
+      "result": "pass",
+      "evidence": "The real finite comparison resolves €220 and €280 two-night sums. Reported whole-road driving remains at least thirteen hours. Unknown energy, tolls, total cost, arrival and feasibility remain unknown, with no invented cheapest complete-trip winner."
+    },
+    {
+      "name": "Bilingual actual-app controls and comparison layouts",
+      "result": "pass",
+      "evidence": "EN/FR 320/390/1440 captures use reduced motion and a TEST ONLY banner, with no horizontal overflow, exposed source tickets or raw coordinates. Thirty-six measured interaction targets are at least 44px and have unobstructed centers. External map imagery is deliberately blocked."
+    },
+    {
+      "name": "Apply updates the actual ordered map, both selectors and navigation",
+      "result": "pass",
+      "evidence": "Applying the second complete trip restores both exact source-bound night selectors and contact cards, dates/party and blank energy assumptions without a query. The real map shows A/1/2/B; Google, Waze and Organic Maps payloads retain every exact ordered point. No external navigation is launched."
+    },
+    {
+      "name": "Subsequent Keep retains both applied source quotes",
+      "result": "pass",
+      "evidence": "The normal Keep action captures the actual applied journey again; a second real comparison still resolves both exact B offers without a new search or route."
+    },
+    {
+      "name": "Offline saved history strips private quotes",
+      "result": "pass",
+      "evidence": "Actual Save/reopen preserves exact ordered stops and dates while storing no source quote tickets, rate offers or comparison prices. Offline history cannot prepare or compare fresh alternatives and triggers no refresh."
+    },
+    {
+      "name": "Guest changes invalidate both nights without querying",
+      "result": "pass",
+      "evidence": "A normal FR→GB nationality edit clears all source-backed nightly choices and disables Build before any new search. It issues no route, hotel or comparison request and cannot reuse rates from the earlier guest context."
+    },
+    {
+      "name": "Later route failure publishes no partial journey",
+      "result": "pass",
+      "evidence": "A synthetic unavailable second route exercises the real API failure path after one successful route. Neither a retained first proposal nor any placeholder stop, quote display or base edit is published."
+    },
+    {
+      "name": "Cancel and departure changes reject late results",
+      "result": "pass",
+      "evidence": "Explicit Cancel and a normal departure-date edit abort held builds. A late supplier-road response cannot retain a partial journey or show stale prices; no hotel refresh or second batch route starts."
+    },
+    {
+      "name": "Offline and page lifecycle withdraw unfinished work",
+      "result": "pass",
+      "evidence": "Real offline events and pagehide cancel a held build, discard source choices and publish no journey. Returning online/pageshow performs no hotel query or second route."
+    },
+    {
+      "name": "Real source expiry cancels a held complete batch",
+      "result": "pass",
+      "evidence": "The second nightly quote is deliberately issued with only one second of its original ten-minute lifetime remaining. Real elapsed expiry withdraws selections and prevents any held response from retaining a plan, with no clock replacement or automatic rate refresh."
+    },
+    {
+      "name": "Zero-night and single-night journeys have distinct bounded behavior",
+      "result": "pass",
+      "evidence": "A five-hour trip has no overnight requirement and cannot build new nights, even under a dispatched click. An eight-hour trip deliberately searches and builds exactly one quoted stay, with one route rather than a fabricated second night."
+    },
+    {
+      "name": "Explicit insertion preserves a break, confirmed night and partial draft",
+      "result": "pass",
+      "evidence": "A later ordinary trip retains an existing food break and user-confirmed second night. Only the missing first night requires a search. Build stays blocked until the user chooses its exact insertion position, then Apply keeps original IDs/order, reservation, timing and optional capacity with blank consumption; the confirmed night receives no invented quote."
+    }
+  ],
+  "counts": {
+    "groups": 14,
+    "roads": 22,
+    "hotels": 18,
+    "comparisons": 2,
+    "geocodes": 24,
+    "areaHttpQueries": 17,
+    "details": 0,
+    "tollHttpQueries": 0,
+    "evHttpQueries": 0,
+    "energyHttpQueries": 0,
+    "unexpected": 0,
+    "gps": 0,
+    "blockedExternalImagery": 1066
+  },
+  "sourceHashes": {
+    "public/app.js": "1a4e9e0ff4f1e9918d32e3093334aae126dd0f7b4ebd6e4ec785b5a789488ecd",
+    "public/index.html": "7070de181c82c1d9c67d6f0a82bcf59fb304f2dbadd7656f8111054eaec13464",
+    "public/live-planner.mjs": "69a271080f8b86a5dbd7d5ae2a96fb653f9ec8e448c27e49cc07a73c1abcf5e7",
+    "public/overnight-journeys.mjs": "89a287fffb9dd95a646e2307c130ceddfb6299a2d0c1115856f63ef8ac4e72df",
+    "public/overnight-journeys-ui.mjs": "b255f1db3e1bcf07b765409c4f114b21882147083ece04326559901b9e8b6ede",
+    "public/overnight-journeys.css": "a1efa60233dcb67cd2af4ba4547bf6e53db169c64b05951df4104edc19ea1f62",
+    "public/overnight-journeys-i18n.mjs": "0795a18fbb475e12bb8ec28a09c32acaf7b222c6c48605a8fb16631ed2abb3a7",
+    "public/overnight-alternatives.mjs": "adc0f163ab48332a03025ad31a0150dcc44e77b083f0de86176f4590dde1e125",
+    "public/locations.mjs": "fe8ae042a74e1cfe79e312121503f8efc3aa01e064bad38f107a2155868e131b",
+    "public/trip-stops.mjs": "3847ea88ef2028b448de06f3094d16da1afa6e5d018cb3ffb1a23f101ef62c48",
+    "public/trip-stops-ui.mjs": "1f9136484bb588f8347b863da5a26f44dbd5d61aadc676d83c6867cb7f3faaee",
+    "public/trip-schedule.mjs": "3add66e254acf036a634e58e5bcb0e65f3843975bc9db7faa0b57a421cb29d9c",
+    "public/energy-plan-ui.mjs": "129b85853f000fd4a7d8a1bc036b37f1c3cd0d3bfce592e4b740cb192e1d2e1c",
+    "public/route-drafts.mjs": "ef3d02ccef2147926e0d43b52c2554fb43875974f93b860ecb0e20b780b4c529",
+    "public/navigation.mjs": "672dea08fea78cac28fe14c12db43947a42654f61518d3b2208baad4b56b0e65",
+    "public/map.mjs": "f996a69ba4730813c369cf692d14c3a3d099d0fa1de4d5d3e0c37835326cb065",
+    "public/sw.js": "c28c62845394bd3e3658eb7cfa714c172d862ee4d60e765192f967a00a3c3a7b",
+    "public/itinerary-comparison-ui.mjs": "827c3e5aebb00ebd8d1b551054042c6a13c0dc7d91f595d7ff33a0edb6bf3a64",
+    "server/app.mjs": "3590f715127b4081e1c699d6462c1f9f883e7a91b42051834ae3ab6c3790dfe3",
+    "server/live-trip.mjs": "684fd9533dcdb4e5a50a2dcbb930d2fd9d227f92ce93f957215e3c829a39d6cb",
+    "server/itinerary-comparison.mjs": "572a8c1a3c9455a0e58fbc89c52ef80f255d32a9935ee6bd93be60e60a8054af",
+    "server/energy-trip.mjs": "4cd0fb3f1d3231a428f5a86d332c84f4ca19412c36fc4813d05fbdd04ab3b2bb",
+    "server/stay-quotes.mjs": "4c2e08b084fed0d0e5012079f490615c59b673cc039042826749503aca49eae0",
+    "shared/road-stops.mjs": "f7dd4f10c434d8cbbea7a968ea3bb39408af11bb249bd1bd98dc57cf71f1a439",
+    "shared/road-areas.mjs": "b7b3661b0e9c1fda6d34fe3f04c126c1705ff2c4ed13225c73e4af4828bd0abd",
+    "public/road-search.mjs": "43012bb4189a4ba6bdbf398473eb328303a37e485d89dfd97a921bc5cd537877",
+    "public/stay-comparison-ui.mjs": "c05f4c00b608db71090611a3c13c4e18a9e579d84b2ca5ff9f328038a51bec63",
+    "public/trip-schedule-ui.mjs": "ccbc80ada54dadeb3827c3bd6085b57930733bc3202795e54c5c61589e563ff6",
+    "public/itinerary-comparison-i18n.mjs": "698cdbbf289294e073e85c710d872ec651f1da81d8df1c54bf71215b98c975a1",
+    "public/itinerary-comparison.css": "318a0fded3a7963de7f571413f3f04bef4549da7aa5d408ecbedcdf67cff0885",
+    "public/live-i18n.mjs": "00c52bb804d46bc77503a11672f5640003a219ffe3e5bf4ae941cc39809763ad",
+    "public/live-planner.css": "7a1e73d945ba6bfec8998c776e6115bdcf36d7461bcd12e9dd90411bea2327b6",
+    "public/overnight-alternatives.css": "3d37753b601ad48f1f5bc0e1f7d3846c5b8cc9998bb6f3b1754657adb2d02c2c",
+    "server/geography.mjs": "ca36c3f4e00533de08398db29c65c6f46ecf59426c52423cac6fdd940c5f7355",
+    "server/hotels.mjs": "66ef1292f848ff05749c214e01f663e78d643f28cdbc753d3828539c3d64f370",
+    "server/journey-trip.mjs": "e6392968f545aa3c3043c03ad7e39b00e0e58963a0bb8567ab02c6bfae53f483",
+    "scripts/overnight-journeys-trip-e2e.mjs": "b27487b0bf4a8443f586182276034685b5e0b5920b00b3c98551035e4b9cc966",
+    "scripts/fixtures/overnight-journeys-trip-e2e.mjs": "c708e04ae0b13f5aedf4ea451a2b2bba09e3f93f0cc3583b804cf0cf849ae765"
+  },
+  "errors": [],
+  "resourceErrors": [],
+  "touchChecks": [
+    {
+      "lang": "en",
+      "width": 320,
+      "selector": "[data-overnight-journeys-versions]",
+      "widthPx": 264,
+      "heightPx": 44
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "selector": "[data-overnight-journeys-choice]",
+      "widthPx": 242,
+      "heightPx": 44
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "selector": "[data-overnight-journeys-build]",
+      "widthPx": 114,
+      "heightPx": 44
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "selector": ".overnight-journeys-phone",
+      "widthPx": 94,
+      "heightPx": 44
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "selector": "[data-overnight-journeys-versions]",
+      "widthPx": 326,
+      "heightPx": 44
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "selector": "[data-overnight-journeys-choice]",
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "selector": "[data-overnight-journeys-build]",
+      "widthPx": 114,
+      "heightPx": 44
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "selector": ".overnight-journeys-phone",
+      "widthPx": 94,
+      "heightPx": 44
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "selector": "[data-overnight-journeys-versions]",
+      "widthPx": 312,
+      "heightPx": 44
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "selector": "[data-overnight-journeys-choice]",
+      "widthPx": 286,
+      "heightPx": 44
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "selector": "[data-overnight-journeys-build]",
+      "widthPx": 114,
+      "heightPx": 44
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "selector": ".overnight-journeys-phone",
+      "widthPx": 94,
+      "heightPx": 44
+    },
+    {
+      "lang": "fr",
+      "width": 320,
+      "selector": "[data-overnight-journeys-versions]",
+      "widthPx": 264,
+      "heightPx": 44
+    },
+    {
+      "lang": "fr",
+      "width": 320,
+      "selector": "[data-overnight-journeys-choice]",
+      "widthPx": 242,
+      "heightPx": 44
+    },
+    {
+      "lang": "fr",
+      "width": 320,
+      "selector": "[data-overnight-journeys-build]",
+      "widthPx": 145,
+      "heightPx": 44
+    },
+    {
+      "lang": "fr",
+      "width": 320,
+      "selector": ".overnight-journeys-phone",
+      "widthPx": 123,
+      "heightPx": 44
+    },
+    {
+      "lang": "fr",
+      "width": 390,
+      "selector": "[data-overnight-journeys-versions]",
+      "widthPx": 326,
+      "heightPx": 44
+    },
+    {
+      "lang": "fr",
+      "width": 390,
+      "selector": "[data-overnight-journeys-choice]",
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "lang": "fr",
+      "width": 390,
+      "selector": "[data-overnight-journeys-build]",
+      "widthPx": 145,
+      "heightPx": 44
+    },
+    {
+      "lang": "fr",
+      "width": 390,
+      "selector": ".overnight-journeys-phone",
+      "widthPx": 123,
+      "heightPx": 44
+    },
+    {
+      "lang": "fr",
+      "width": 1440,
+      "selector": "[data-overnight-journeys-versions]",
+      "widthPx": 312,
+      "heightPx": 44
+    },
+    {
+      "lang": "fr",
+      "width": 1440,
+      "selector": "[data-overnight-journeys-choice]",
+      "widthPx": 286,
+      "heightPx": 44
+    },
+    {
+      "lang": "fr",
+      "width": 1440,
+      "selector": "[data-overnight-journeys-build]",
+      "widthPx": 145,
+      "heightPx": 44
+    },
+    {
+      "lang": "fr",
+      "width": 1440,
+      "selector": ".overnight-journeys-phone",
+      "widthPx": 123,
+      "heightPx": 44
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "selector": "[data-itinerary-compare]",
+      "widthPx": 194,
+      "heightPx": 44
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "selector": "[data-itinerary-apply]",
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "selector": "[data-itinerary-compare]",
+      "widthPx": 194,
+      "heightPx": 44
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "selector": "[data-itinerary-apply]",
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "selector": "[data-itinerary-compare]",
+      "widthPx": 194,
+      "heightPx": 44
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "selector": "[data-itinerary-apply]",
+      "widthPx": 286,
+      "heightPx": 44
+    },
+    {
+      "lang": "fr",
+      "width": 320,
+      "selector": "[data-itinerary-compare]",
+      "widthPx": 247,
+      "heightPx": 44
+    },
+    {
+      "lang": "fr",
+      "width": 320,
+      "selector": "[data-itinerary-apply]",
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "lang": "fr",
+      "width": 390,
+      "selector": "[data-itinerary-compare]",
+      "widthPx": 247,
+      "heightPx": 44
+    },
+    {
+      "lang": "fr",
+      "width": 390,
+      "selector": "[data-itinerary-apply]",
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "lang": "fr",
+      "width": 1440,
+      "selector": "[data-itinerary-compare]",
+      "widthPx": 247,
+      "heightPx": 44
+    },
+    {
+      "lang": "fr",
+      "width": 1440,
+      "selector": "[data-itinerary-apply]",
+      "widthPx": 286,
+      "heightPx": 44
+    }
+  ],
+  "screenshots": [
+    "overnight-journeys-trip-choices-en-320.png",
+    "overnight-journeys-trip-choices-en-320-footer.png",
+    "overnight-journeys-trip-choices-en-390.png",
+    "overnight-journeys-trip-choices-en-1440.png",
+    "overnight-journeys-trip-choices-fr-320.png",
+    "overnight-journeys-trip-choices-fr-320-footer.png",
+    "overnight-journeys-trip-choices-fr-390.png",
+    "overnight-journeys-trip-choices-fr-1440.png",
+    "overnight-journeys-trip-comparison-en-320.png",
+    "overnight-journeys-trip-comparison-en-390.png",
+    "overnight-journeys-trip-comparison-en-1440.png",
+    "overnight-journeys-trip-comparison-fr-320.png",
+    "overnight-journeys-trip-comparison-fr-390.png",
+    "overnight-journeys-trip-comparison-fr-1440.png",
+    "overnight-journeys-trip-applied-map-en-390.png",
+    "overnight-journeys-trip-applied-map-en-1440.png",
+    "overnight-journeys-trip-applied-map-fr-390.png",
+    "overnight-journeys-trip-applied-map-fr-1440.png",
+    "overnight-journeys-trip-navigation.png"
+  ]
+}

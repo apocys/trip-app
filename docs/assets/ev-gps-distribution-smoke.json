@@ -1,0 +1,76 @@
+{
+  "status": "pass",
+  "checkedAt": "2026-10-02T19:47:52.699Z",
+  "assets": [
+    {
+      "file": "index.html",
+      "sha256": "7070de181c82c1d9c67d6f0a82bcf59fb304f2dbadd7656f8111054eaec13464",
+      "sourceBuildServedLocalMatch": true
+    },
+    {
+      "file": "app.js",
+      "sha256": "1a4e9e0ff4f1e9918d32e3093334aae126dd0f7b4ebd6e4ec785b5a789488ecd",
+      "sourceBuildServedLocalMatch": true
+    },
+    {
+      "file": "sw.js",
+      "sha256": "c28c62845394bd3e3658eb7cfa714c172d862ee4d60e765192f967a00a3c3a7b",
+      "sourceBuildServedLocalMatch": true
+    },
+    {
+      "file": "mobile.mjs",
+      "sha256": "760629cc93dbcc534c207331b402ff63cd6d83f1fe9d4eed09f640709d934ed5",
+      "sourceBuildServedLocalMatch": true
+    },
+    {
+      "file": "energy-plan-ui.mjs",
+      "sha256": "129b85853f000fd4a7d8a1bc036b37f1c3cd0d3bfce592e4b740cb192e1d2e1c",
+      "sourceBuildServedLocalMatch": true
+    },
+    {
+      "file": "ev-quotes.mjs",
+      "sha256": "ff9995efdfc7f8c6098e750ee6a1a7d8f8f9fdd7129dde78e6ca79daad4b2779",
+      "sourceBuildServedLocalMatch": true
+    },
+    {
+      "file": "charging-journeys.mjs",
+      "sha256": "a2e9434792f8bb0bfdf19ef8ace278576b20e93d572487203a60009c5bce1d51",
+      "sourceBuildServedLocalMatch": true
+    },
+    {
+      "file": "charging-journeys-ui.mjs",
+      "sha256": "af28548eb6edf4abc69c3ac1912317b2caf6dd4d9ec7afc4b90877f8a403eedb",
+      "sourceBuildServedLocalMatch": true
+    },
+    {
+      "file": "charging-journeys-i18n.mjs",
+      "sha256": "d63f1a2c11166af02202bc42eec03762dee1be941c3d318f3713deb57ac96dbe",
+      "sourceBuildServedLocalMatch": true
+    },
+    {
+      "file": "automatic-trip-journeys.mjs",
+      "sha256": "93798afd01ce4012d907c6807914fa72eb402cbc39b27de80487c5e4883372ab",
+      "sourceBuildServedLocalMatch": true
+    },
+    {
+      "file": "automatic-trip-assessment.mjs",
+      "sha256": "decbe98eb6cd0c97c33dddd4e77310a069ab9b0eec1077d06f515129a49bc33f",
+      "sourceBuildServedLocalMatch": true
+    },
+    {
+      "file": "overnight-journeys-ui.mjs",
+      "sha256": "b255f1db3e1bcf07b765409c4f114b21882147083ece04326559901b9e8b6ede",
+      "sourceBuildServedLocalMatch": true
+    },
+    {
+      "file": "overnight-journeys-i18n.mjs",
+      "sha256": "0795a18fbb475e12bb8ec28a09c32acaf7b222c6c48605a8fb16631ed2abb3a7",
+      "sourceBuildServedLocalMatch": true
+    }
+  ],
+  "buildReadinessStatus": 503,
+  "localReadinessStatus": 503,
+  "fullProductReady": false,
+  "upstreamHealth": "not-probed",
+  "scope": "Local passive source/build/served hash verification; no GPS, providers, booking or deployment."
+}
