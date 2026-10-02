@@ -1,0 +1,82 @@
+{
+  "date": "2026-10-02",
+  "fixtureOnly": false,
+  "roadSource": "OSRM / FOSSGIS development reference roads",
+  "chargingSource": "PAN / IRVE public French reported station directory",
+  "directoryRetrievedAt": "2026-10-01T23:51:29.540Z",
+  "originalComparisonDeadline": "2026-10-02T00:01:29.540Z",
+  "displayedStations": 10,
+  "reportedMatchingPoints": 15,
+  "filters": {
+    "connector": "ccs",
+    "minimumReportedPowerKw": 50
+  },
+  "baseline": {
+    "distanceKm": 484.4,
+    "displayedDriving": "5h 52m",
+    "orderedPoints": 7
+  },
+  "insertionAfter": "Place Charles Surugue 89000 Auxerre",
+  "maxAddedDrivingMinutes": 30,
+  "comparisonScope": "selected-charging-driving-only",
+  "stations": [
+    {
+      "name": "EVzen - Auxerre, Holi Auxerre",
+      "address": "Rue du moulin du president 53 89000 Auxerre",
+      "extraDistanceMeters": 4252,
+      "extraDrivingSeconds": 474,
+      "drivingBeforeStopSeconds": 8682,
+      "drivingAfterStopSeconds": 12913,
+      "durationSeconds": 21596,
+      "roadResponseAt": "2026-10-01T23:51:47.888Z",
+      "withinTimeLimit": true
+    },
+    {
+      "name": "Carrefour Market - Auxerre",
+      "address": "97 Av. de Saint-Georges, 89000 Auxerre",
+      "extraDistanceMeters": 1362,
+      "extraDrivingSeconds": 176,
+      "drivingBeforeStopSeconds": 8612,
+      "drivingAfterStopSeconds": 12687,
+      "durationSeconds": 21298,
+      "roadResponseAt": "2026-10-01T23:51:49.427Z",
+      "withinTimeLimit": true
+    }
+  ],
+  "leastAddedDriving": "Carrefour Market - Auxerre",
+  "updatedRoad": {
+    "sourceResponseAt": "2026-10-02T00:00:05.820Z",
+    "distanceKm": 485.8,
+    "displayedDriving": "5h 55m",
+    "places": [
+      "Tour Eiffel",
+      "Ch\u00e2teau de Fontainebleau",
+      "Place Charles Surugue 89000 Auxerre",
+      "Carrefour Market - Auxerre \u00b7 97 Av. de Saint-Georges, 89000 Auxerre",
+      "Boulevard Gallieni 89000 Auxerre",
+      "Place Carnot 21200 Beaune",
+      "22 Rue des Gravi\u00e8res 21200 Montagny-l\u00e8s-Beaune",
+      "Place Bellecour 69002 Lyon"
+    ],
+    "breaks": 5,
+    "unreservedStays": 1
+  },
+  "navigation": {
+    "googleMapsParts": 2,
+    "wazeLegs": 7,
+    "organicMapsLegs": 7,
+    "organicMapsMode": "installed-app route links per leg"
+  },
+  "sourceIndependentDurationRoundingVerified": true,
+  "liveEvPricesVerified": false,
+  "availabilityVerified": false,
+  "stationAccessVerified": false,
+  "arrivalRangeVerified": false,
+  "physicalNavigationLaunchVerified": false,
+  "trafficVerified": false,
+  "deviceGpsRequested": false,
+  "paidProviderRequest": false,
+  "bookingMade": false,
+  "savedExampleOverwritten": false,
+  "productionDeployed": false
+}

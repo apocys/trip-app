@@ -1,0 +1,78 @@
+{
+  "fixtureOnly": true,
+  "checks": [
+    {
+      "name": "Station cards build an explicit finite shortlist",
+      "result": "pass",
+      "evidence": "Selecting two reported addresses expands the comparison without routing, tariffs, navigation or GPS."
+    },
+    {
+      "name": "Actual HTTP service measures each insertion once",
+      "result": "pass",
+      "evidence": "15-minute and40-minute deterministic detours use real services and ordered reroutes; only the first meets30min. Independent one-second leg rounding is accepted; signed metrics remain driving-only, no trip price."
+    },
+    {
+      "name": "Bilingual map sheet remains usable on phones",
+      "result": "pass",
+      "evidence": "EN/FR320/390/1440 preserve full addresses,44px controls,icons,driving-only labels and no horizontal overflow or visible coordinate values."
+    },
+    {
+      "name": "Entered limit controls actions and unknown is not zero",
+      "result": "pass",
+      "evidence": "Blank input makes no HTTP request. Explicit0min excludes both positive detours and clears Add/recommendation."
+    },
+    {
+      "name": "Partial routing withholds the driving recommendation",
+      "result": "pass",
+      "evidence": "An unavailable selected station stays unknown rather than disappearing; no winner is inferred from the remaining row."
+    },
+    {
+      "name": "Three-option bounds and negative driving deltas stay explicit",
+      "result": "pass",
+      "evidence": "The third modeled road is1km/5min shorter. It wins only this full driving shortlist; repeated selection never duplicates a station."
+    },
+    {
+      "name": "Editing cancels subsequent routing and late output",
+      "result": "pass",
+      "evidence": "Changing the limit during the first real service request aborts the HTTP flow; later selected stations are not requested and late output cannot restore cards."
+    },
+    {
+      "name": "Cancel stops owned comparison work",
+      "result": "pass",
+      "evidence": "Explicit cancel suppresses remaining paced route requests and removes loading without another search."
+    },
+    {
+      "name": "Changed filters and refreshed sources cannot retarget selection",
+      "result": "pass",
+      "evidence": "A connector edit or new directory ticket clears the old shortlist/results; the next comparison requires explicit reselection."
+    },
+    {
+      "name": "Original directory expiry revokes browser and API actions",
+      "result": "pass",
+      "evidence": "Ten-minute source lifetime clears selected controls/results and old private ticket is refused before routing."
+    },
+    {
+      "name": "Chosen station enters the real stop model and external map legs",
+      "result": "pass",
+      "evidence": "Add creates a planned break at its reported point, invalidates the old road and preserves it after explicit recheck; Google/Waze/Organic handoffs retain the stop. No automatic route request or reservation."
+    },
+    {
+      "name": "Saved planning metadata excludes directory tickets and estimates",
+      "result": "pass",
+      "evidence": "The chosen address/break survives save; shortlist, private tickets, price data and comparison metrics stay outside storage/offline cache."
+    },
+    {
+      "name": "Device and account boundaries",
+      "result": "pass",
+      "evidence": "Actual served app, source registry and paced routing service use labeled fixtures; no paid provider request, booking, GPS permission or browser exception occurred."
+    }
+  ],
+  "errors": [],
+  "calls": {
+    "roads": 20,
+    "charging": 3,
+    "comparisons": 11,
+    "paid": 0,
+    "bookings": 0
+  }
+}

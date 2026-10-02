@@ -43,14 +43,14 @@ export function stayComparisonRequest(snapshot,candidates,insertion,limit,{now=D
  const rows=candidates.map(row=>{const candidate=stayCandidate(row);if(!candidate||typeof row.id!=='string'||!/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$/.test(row.id)||ids.has(row.id)||points.has(pointKey(candidate.point)))throw new TypeError('assumptions');ids.add(row.id);points.add(pointKey(candidate.point));return {id:row.id,point:candidate.point};});
  return {quoteToken:context.quoteToken,routeId:context.routeId,candidates:rows,insertionAfterStop:insertion,maxExtraMinutes:Number(limit)};
 }
-export function stayResultReady(row){return row?.status==='ready'&&['extraDistanceMeters','extraDrivingSeconds','distanceMeters','durationSeconds','drivingBeforeStaySeconds','drivingAfterStaySeconds'].every(key=>Number.isSafeInteger(row[key]))&&['distanceMeters','durationSeconds','drivingBeforeStaySeconds','drivingAfterStaySeconds'].every(key=>row[key]>=0)&&row.drivingBeforeStaySeconds+row.drivingAfterStaySeconds===row.durationSeconds&&typeof row.withinTimeLimit==='boolean';}
+export function stayResultReady(row){return row?.status==='ready'&&['extraDistanceMeters','extraDrivingSeconds','distanceMeters','durationSeconds','drivingBeforeStaySeconds','drivingAfterStaySeconds'].every(key=>Number.isSafeInteger(row[key]))&&['distanceMeters','durationSeconds','drivingBeforeStaySeconds','drivingAfterStaySeconds'].every(key=>row[key]>=0)&&Math.abs(row.drivingBeforeStaySeconds+row.drivingAfterStaySeconds-row.durationSeconds)<=10&&typeof row.withinTimeLimit==='boolean';}
 
 /** A response is current only with one unfiltered row per requested ID and fresh bounded evidence. */
 export function stayResponseCurrent(data,candidates,snapshot,{now=Date.now(),online=true}={}){
  const road=stayRoadContext(snapshot,{now,online}),expiry=Date.parse(data?.quoteExpiresAt??'');
  if(!road||!['ready','partial','unknown'].includes(data?.status)||!Array.isArray(data.results)||data.results.length!==candidates.length||!Number.isFinite(expiry)||expiry<=now||expiry>road.expiry||data.comparison?.scope!=='selected-stays-driving-only')return false;
  const ids=new Set(candidates.map(row=>row.id)),seen=new Set();
- for(const row of data.results){if(!row||!ids.has(row.candidateId)||seen.has(row.candidateId)||!['ready','unknown'].includes(row.status))return false;seen.add(row.candidateId);if(row.status==='ready'&&(!stayResultReady(row)||!fresh(row.fetchedAt,now)||row.source?.url!==snapshot.result.source.url||expiry>Date.parse(row.fetchedAt)+900000))return false;}
+ for(const row of data.results){if(!row||!ids.has(row.candidateId)||seen.has(row.candidateId)||!['ready','unknown'].includes(row.status))return false;seen.add(row.candidateId);if(row.status==='ready'&&(!stayResultReady(row)||Math.abs(row.drivingBeforeStaySeconds+row.drivingAfterStaySeconds-row.durationSeconds)>road.stops.length+3||!fresh(row.fetchedAt,now)||row.source?.url!==snapshot.result.source.url||expiry>Date.parse(row.fetchedAt)+900000))return false;}
  return data.status!=='ready'||data.results.every(stayResultReady);
 }
 

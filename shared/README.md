@@ -471,3 +471,7 @@ A deliberate source-bound comparison inserts one of up to three confirmed named 
 ### Optional selected EV sessions
 
 Energy, joint journey and retained itinerary requests accept the exact `evSessions` sidecar documented in [EV energy](../docs/EV-ENERGY.md). Private licensed tickets bind station/model/tariff/connector/power/SOC and whole modeled quantity/duration; declared capacity remains an assumption. Client source offers have null cost and empty obligations; server derives subtotal and always adds unknown charging-fees/arrival-tariff obligations. Session expiry bounds response reuse, and no assessment makes a provider request automatically. Manual v1 and reported fuel selection remain compatible.
+
+## POST /api/charging-detours
+
+Source-bound comparison for one to three reported charging stations: [strict request/response and acceptance](../docs/CHARGING-COMPARISON.md). No client coordinates/prices or returned private tickets. Existing detour HTTP/body/origin/rate/cancellation guards apply.

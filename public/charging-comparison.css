@@ -1,0 +1,1 @@
+@media(max-width:800px){body[data-view=breaks]:not([data-picking=true]) #trip-sheet:not(.sheet-collapsed):has([data-charging-panel][open]){max-height:min(78dvh,calc(100% - 130px))!important;z-index:9}body[data-view=breaks]:not([data-picking=true]) #trip-sheet:not(.sheet-collapsed):has([data-charging-panel][open])>.sheet-handle{min-height:44px}}

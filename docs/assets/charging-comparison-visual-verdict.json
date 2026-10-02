@@ -1,0 +1,10 @@
+{
+  "score": 93,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Charging uses bolt icons and the existing Explore sheet while retaining the established Miloroute shortlist cards."
+  ],
+  "suggestions": [],
+  "reasoning": "Wrapped civic addresses, signed driving metrics, scoped highlighting and large actions remain readable in English and French phone layouts. The public station result and navigation handoff preserve the established map and card language."
+}

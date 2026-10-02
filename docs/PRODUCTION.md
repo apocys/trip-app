@@ -122,3 +122,7 @@ The [selected itinerary comparison](ITINERARY-COMPARISON.md) is implemented with
 ## Selected EV purchase acceptance
 
 [The EV source bridge](EV-ENERGY.md) now binds whole modeled sessions to exact planned purchases across finite energy, joint timing and retained itineraries. It requires explicit licensed retention approval, matching station/vehicle/connector/SOC/quantity/duration and declared battery capacity. Charging fees and arrival tariff remain unknown even with declared zero extras. Test entitled provider responses, loss semantics, actual receipts and phones before public activation; this implementation does not close the full-cost or production gate.
+
+## Selected charging road acceptance
+
+[Charging comparison](CHARGING-COMPARISON.md) measures up to three source-selected station detours on the current ordered road. Original directory/road deadlines, connector/power identity, partial routing and entered limits gate the driving-only badge. Explicit Add inserts the exact point and requires recheck. Arrival range, charging time, access, tariffs, availability, automatic corridor optimization and physical/provider/operations acceptance remain open.

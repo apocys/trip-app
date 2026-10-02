@@ -13,6 +13,7 @@ import {createFuelDetourService} from './fuel-detours.mjs';
 import {createEnergyTripService} from './energy-trip.mjs';
 import {createJourneyTripService} from './journey-trip.mjs';
 import {createStayDetourService} from './stay-detours.mjs';
+import {createChargingDetourService} from './charging-detours.mjs';
 import {createStayQuoteRegistry} from './stay-quotes.mjs';
 import {createItineraryComparisonService} from './itinerary-comparison.mjs';
 
@@ -55,6 +56,7 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
   const energyTripService=createEnergyTripService({now,getRouteEntry:routeEntry,resolveFuelPrice,resolveEvSession});
   const journeyTripService=createJourneyTripService({now,getRouteEntry:routeEntry,resolveFuelPrice,resolveEvSession});
   const stayDetourService=createStayDetourService({now,getRouteEntry:routeEntry});
+  const chargingDetourService=createChargingDetourService({now,getRouteEntry:routeEntry,getChargingEntry:input=>stations.get(input.stationToken)});
   const itineraryService=createItineraryComparisonService({now,getRouteEntry:routeEntry,resolveFuelPrice,resolveEvSession,resolveStayQuote:selection=>stayQuotes.resolve(selection),quoteTolls:input=>tolls.query(input)});
   function stops(input) {
     exactKeys(input,['quoteToken','routeId','maxDailyDrivingHours','departureDate']);
@@ -80,7 +82,7 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
   }
   function registerCharging(result) {
     if(!['ready','stale-cache'].includes(result.status)||!Array.isArray(result.stations)||!result.stations.length)return result;
-    return {...result,stationToken:put(stations,{ids:result.stations.map(station=>station.id),stations:structuredClone(result.stations),fetchedAt:result.fetchedAt},now()+EV_SESSION_TTL)};
+    return {...result,stationToken:put(stations,{ids:result.stations.map(station=>station.id),stations:structuredClone(result.stations),status:result.status,fetchedAt:result.fetchedAt},now()+EV_SESSION_TTL)};
   }
   async function evEstimate(input) {
     exactKeys(input,['stationToken','stationId','vehicleId','socStart','socEnd','startTimeMinutes','tariffIds','maxMonthlyFees','language']);
@@ -113,5 +115,5 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
     const comparison=rankRouteCosts(estimates,profile,{valueOfTimeCentsPerHour:input.valueOfTimeCentsPerHour,maxExtraMinutes:input.maxExtraMinutes});
     return {status:'ready',routes:estimates.map(route=>({id:route.id,distanceMeters:route.distanceMeters,durationSeconds:route.durationSeconds,tollSource:route.tollSource,cost:route.cost})),comparison,fetchedAt:new Date(now()).toISOString(),disclosure:'Road and energy estimates only. Hotels, parking, detours, meals and actual charging sessions are excluded. Unknown components prevent a cheapest-total claim.'};
   }
-  return {budget,register,itineraryComparison:itineraryService.compare,energyTrip:energyTripService.energyTrip,journeyTrip:journeyTripService.journeyTrip,stayDetours:stayDetourService.stayDetours,registerFuel:fuelDetourService.registerFuel,fuelDetours:fuelDetourService.fuelDetours,registerCharging,evEstimate,estimate,stops,hotelSearch,hotelDetail,hotels,capabilities:()=>({hotels:hotels.capabilities(),tolls:tolls.capabilities(),evTariffs:evPrices.capabilities(),booking:'contact-handoff',energyPlanning:'finite-user-assumptions',journeyPlanning:'finite-declared-timing-and-driving-constraints',itineraryComparison:'selected-source-quotes-and-declared-assumptions'})};
+  return {budget,register,itineraryComparison:itineraryService.compare,energyTrip:energyTripService.energyTrip,journeyTrip:journeyTripService.journeyTrip,stayDetours:stayDetourService.stayDetours,chargingDetours:chargingDetourService.chargingDetours,registerFuel:fuelDetourService.registerFuel,fuelDetours:fuelDetourService.fuelDetours,registerCharging,evEstimate,estimate,stops,hotelSearch,hotelDetail,hotels,capabilities:()=>({hotels:hotels.capabilities(),tolls:tolls.capabilities(),evTariffs:evPrices.capabilities(),booking:'contact-handoff',energyPlanning:'finite-user-assumptions',journeyPlanning:'finite-declared-timing-and-driving-constraints',itineraryComparison:'selected-source-quotes-and-declared-assumptions'})};
 }

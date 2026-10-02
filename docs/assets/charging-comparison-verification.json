@@ -1,0 +1,114 @@
+{
+  "date": "2026-10-02",
+  "nodeTests": 564,
+  "retainedBrowserSuites": 18,
+  "retainedBrowserGroups": 252,
+  "newBrowserGroups": 13,
+  "totalBrowserGroups": 265,
+  "totalBrowserSuites": 19,
+  "retainedSuites": [
+    {
+      "file": "browser-check.mjs",
+      "status": "pass",
+      "groups": 13
+    },
+    {
+      "file": "discovery-cluster-browser-check.mjs",
+      "status": "pass",
+      "groups": 17
+    },
+    {
+      "file": "discovery-browser-check.mjs",
+      "status": "pass",
+      "groups": 12
+    },
+    {
+      "file": "charging-stop-browser-check.mjs",
+      "status": "pass",
+      "groups": 11
+    },
+    {
+      "file": "driving-browser-check.mjs",
+      "status": "pass",
+      "groups": 11
+    },
+    {
+      "file": "energy-plan-browser-test.mjs",
+      "status": "pass",
+      "groups": 23
+    },
+    {
+      "file": "driving-stretches-browser-check.mjs",
+      "status": "pass",
+      "groups": 16
+    },
+    {
+      "file": "ev-energy-browser-test.mjs",
+      "status": "pass",
+      "groups": 14
+    },
+    {
+      "file": "fuel-detour-browser-check.mjs",
+      "status": "pass",
+      "groups": 13
+    },
+    {
+      "file": "fuel-browser-check.mjs",
+      "status": "pass",
+      "groups": 11
+    },
+    {
+      "file": "fuel-energy-browser-test.mjs",
+      "status": "pass",
+      "groups": 12
+    },
+    {
+      "file": "live-browser-check.mjs",
+      "status": "pass",
+      "groups": 11
+    },
+    {
+      "file": "precise-browser-check.mjs",
+      "status": "pass",
+      "groups": 13
+    },
+    {
+      "file": "itinerary-comparison-browser-test.mjs",
+      "status": "pass",
+      "groups": 15
+    },
+    {
+      "file": "mobile-browser-check.mjs",
+      "status": "pass",
+      "groups": 12
+    },
+    {
+      "file": "trip-schedule-browser-check.mjs",
+      "status": "pass",
+      "groups": 18
+    },
+    {
+      "file": "stops-browser-check.mjs",
+      "status": "pass",
+      "groups": 15
+    },
+    {
+      "file": "stay-comparison-browser-test.mjs",
+      "status": "pass",
+      "groups": 15
+    }
+  ],
+  "finalShellAllSuites": true,
+  "typecheck": "pass",
+  "sourceHygieneFiles": 161,
+  "build": "pass",
+  "diffCheck": "pass",
+  "shellCache": "miloroute-shell-v51",
+  "containerChecks": 51,
+  "containerSourceTests": 30,
+  "containerEphemeralWriteMount": false,
+  "independentReview": "no blocker; response rounding/source expiry/insertion reviewed",
+  "dependenciesAdded": 0,
+  "productionDeployed": false,
+  "fullProductionGoal": "active"
+}
