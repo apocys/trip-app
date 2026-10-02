@@ -2,6 +2,29 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { project, unproject, validCoordinates, fitCoordinates, visibleTiles, tileUrl } from '../public/map.mjs';
 
+test('itinerary map points retain exact coordinates and only unique validated IDs become interactive',async()=>{
+ const {normalizeMapStops}=await import('../public/map.mjs');
+ const source={label:'Hotel Central · 48.856600, 2.352200',coordinates:[2.3522,48.8566],stopId:'stay-1'};
+ const normalized=normalizeMapStops([source,{...source,label:'Duplicate'},...['',' whitespace ','bad\n','\u202eevil',3].map(stopId=>({...source,stopId})),{label:'Legacy pause',coordinates:[2,48]},null,{...source,coordinates:[181,48]}]);
+ assert.equal(normalized.length,8);assert.equal(normalized[0].stopId,'stay-1');assert.equal(normalized[0].label,'Hotel Central');
+ assert.ok(normalized.slice(1).every(point=>!Object.hasOwn(point,'stopId')));assert.deepEqual(normalized[0].coordinates,source.coordinates);
+ normalized[0].coordinates[0]=0;assert.equal(source.coordinates[0],2.3522);assert.equal(source.label,'Hotel Central · 48.856600, 2.352200');
+ assert.deepEqual(normalizeMapStops(null),[]);assert.equal(normalizeMapStops(Array.from({length:10},(_,i)=>({...source,stopId:String(i)}))).length,8);
+});
+
+test('44px stop targets have square separation and avoid furniture corners while preserving anchors',async()=>{
+ const {layoutMapMarkers,discoveryMarkerVisible}=await import('../public/map.mjs');
+ const anchors=Array.from({length:5},()=>[195,310]),bounds={left:0,right:390,top:190,bottom:460};
+ const furniture=[{left:180,right:235,top:295,bottom:350}];
+ const layout=layoutMapMarkers(anchors,bounds,{obstacles:furniture,radius:22,gap:4,squareTargets:true});
+ for(const [i,marker]of layout.entries()){
+  assert.equal(marker.crowded,false);assert.deepEqual(marker.anchor,anchors[i]);assert.equal(discoveryMarkerVisible(marker.position,bounds,furniture),true);
+  for(const other of layout.slice(0,i))assert.ok(Math.max(Math.abs(marker.position[0]-other.position[0]),Math.abs(marker.position[1]-other.position[1]))>=47.999);
+ }
+ const impossible=layoutMapMarkers([[20,20],[20,20]],{left:0,right:40,top:0,bottom:40},{radius:22,gap:4,squareTargets:true});
+ assert.ok(impossible.every(marker=>marker.crowded));
+});
+
 test('fuel decimal-comma prices and charging power survive normalization while unrecognized badges stay absent',async()=>{
   const {normalizeDiscoveries}=await import('../public/map.mjs');
   const item={id:'place',kind:'fuel',label:'Station Centrale',coordinates:[2.35,48.85]};

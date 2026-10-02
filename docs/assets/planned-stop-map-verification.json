@@ -1,0 +1,728 @@
+{
+  "status": "pass",
+  "testOnly": true,
+  "verifiedAt": "2026-10-02T10:04:38.613Z",
+  "scope": "Actual unmodified createApp/index/app.js with ordinary planning and source contact cards; isolated Chromium; synthetic providers",
+  "appStateInjection": false,
+  "customControlPage": false,
+  "clock": "Real elapsed wall clock",
+  "baseline": "Unavailable: product implementation was already being changed when this independent lane started; no historical runtime evidence is fabricated.",
+  "upstreamCalls": 0,
+  "externalNavigationLaunched": false,
+  "physicalDeviceTest": false,
+  "privateTickets": "Not included",
+  "checks": [
+    {
+      "name": "Ordinary complete trip creates matching numbered map and address cards",
+      "result": "pass",
+      "evidence": "Normal precise endpoint and break searches, two separate source hotel-card Add stay actions, a user-confirmed second night and a manual timetable create three stable stop IDs. Both hotel addresses and phone controls come from the supplied source cards."
+    },
+    {
+      "name": "Every numbered pin opens its exact contact card and preserves pending input",
+      "result": "pass",
+      "evidence": "All three map pins open the matching stable-ID card, expand Stops, highlight only that card and focus its heading. Each card returns to its selected map pin. Unsaved add-stop text and unsaved stay dates/guest count, reservations and timetable remain byte-for-byte unchanged. Selection makes no API, provider, route, booking or GPS call. Ordered Google/Waze/Organic Maps payloads stay exact."
+    },
+    {
+      "name": "Native keyboard activation reaches the correct stop",
+      "result": "pass",
+      "evidence": "Enter and Space on focused numbered HTML buttons open the matching card and transfer focus to its heading, without panning, submitting editors, altering input or requesting data."
+    },
+    {
+      "name": "Bilingual mobile and desktop map-card layouts have real touch targets",
+      "result": "pass",
+      "evidence": "EN/FR 320px,390px and 1440px actual-app screenshots with reduced motion show selected map controls and exact address cards. Measured control targets are at least 44px with unobstructed centers; no page-wide horizontal overflow. External road imagery is deliberately blocked, so these screenshots do not prove road-tile fidelity."
+    },
+    {
+      "name": "Ordinary mobile motion keeps the selected stop reachable",
+      "result": "pass",
+      "evidence": "A 390×844 mobile viewport with ordinary motion executes sheet opening, card focus and return to its exact selected map target. The finite unobstructed-hit wait observes real layout rather than forcing clicks or disabling animation; selection requests no data."
+    },
+    {
+      "name": "Saved offline history retains map-to-card identity and exports",
+      "result": "pass",
+      "evidence": "Actual Save/reopen offline restores the committed stops, phone contacts, stable IDs, reservation and timetable with no private rate ticket. Pending editor fields were never applied. Each historical pin still reaches its exact card and every map-app handoff retains ordered coordinates, with zero network or GPS request while offline."
+    },
+    {
+      "name": "Reorder and removal keep map controls bound to stable stop IDs",
+      "result": "pass",
+      "evidence": "Ordinary move/remove controls update numbering while preserving each remaining property contact and reservation. A removed ID disappears from the map; later pin activation cannot open a stale or newly numbered different card. Selection after mutations performs no new request."
+    },
+    {
+      "name": "Coincident and nearby points remain separately reachable",
+      "result": "pass",
+      "evidence": "Two distinct supplied hotel addresses intentionally share exact coordinates; a third break is nearby. Every stable-ID numbered control remains reachable and opens its own address and phone card. Geographic coincidence does not merge records or change ordered Google/Waze/Organic exports."
+    },
+    {
+      "name": "DOM and native Tab order follow reordered and inserted stops",
+      "result": "pass",
+      "evidence": "Reordering preserves existing map-button DOM identities and changes DOM traversal to the itinerary order. With all coincident targets visible, native Shift+Tab/Tab follows numbered stops. A newly added break moved before all previous stops appears first in DOM and native Tab order. Each Tab is followed by two rendered frames to reject deferred focus stealing; exact ordered exports remain intact."
+    }
+  ],
+  "counts": {
+    "groups": 9,
+    "api": 25,
+    "roads": 7,
+    "hotels": 4,
+    "geocodes": 7,
+    "details": 0,
+    "comparisons": 0,
+    "unexpected": 0,
+    "gps": 0,
+    "blockedExternalImagery": 407
+  },
+  "sourceHashesAtStart": {
+    "public/app.js": "76b0f505601a53b35d4f99a5800964aecb467db568b2c32360ae7125618e7b65",
+    "public/index.html": "6fc3059db7fc5ab730a9de59f8d656628c6d717fd98c7001e0ea6d29b8ed08c0",
+    "public/locations.mjs": "c7dc832e067bd6e39c040f40cb2759b5cb28fd994317492416d5a7658486a3fc",
+    "public/location-i18n.mjs": "51c210fe27216f7635a501c6b9ced256908efed70cfac41eda5a5327c722ecc1",
+    "public/map.mjs": "ba38d3825f95ca66593cad44ea38e4fc7a78ec3a95c80c851922a7194f2fa943",
+    "public/map.css": "f6d9179b83e4279a52d1e82ecd36db8f9079735bffb5de8779d818fa00d7ee24",
+    "public/trip-stops.mjs": "3847ea88ef2028b448de06f3094d16da1afa6e5d018cb3ffb1a23f101ef62c48",
+    "public/trip-stops-ui.mjs": "1f9136484bb588f8347b863da5a26f44dbd5d61aadc676d83c6867cb7f3faaee",
+    "public/trip-stops.css": "a0330474ba7eb87e26fb06185dbc634af4a528e2ca75adc971c39983d28d1255",
+    "public/trip-stops-i18n.mjs": "65450712e4179ba5caa6fd79612f2c729878712ab462f3bbc6c3e21d66766da4",
+    "public/navigation.mjs": "672dea08fea78cac28fe14c12db43947a42654f61518d3b2208baad4b56b0e65",
+    "public/route-drafts.mjs": "8f203d6cbbc3d3e5d38f177bd9a0e47869aaabf10402d7513b54045aed6a309e",
+    "public/trip-schedule.mjs": "8e7cac29dfbf14601f88e1dc64c095ba6467251d5af342771b0a49cee8734ed8",
+    "public/trip-schedule-ui.mjs": "e92bdeb17d570e8f394f0976e63cf2fe4e5489c49790e7b1efb107cdfa0f8968",
+    "public/live-planner.mjs": "69a271080f8b86a5dbd7d5ae2a96fb653f9ec8e448c27e49cc07a73c1abcf5e7",
+    "public/sw.js": "9c8be25e82ad7e03cba7cde97e891aeb3871db474c5ef78760c143f7307004bf",
+    "server/app.mjs": "cbc6c8e07f8ec3296fbc0135917f2717b6e9d3c3eedfd1fb4c558ddc32aa78ec",
+    "server/live-trip.mjs": "f538eae03ba0c524864bb1802266b1dcbdde7e88768205f45fe1be95e5fddc2a",
+    "server/geography.mjs": "ca36c3f4e00533de08398db29c65c6f46ecf59426c52423cac6fdd940c5f7355",
+    "server/hotels.mjs": "66ef1292f848ff05749c214e01f663e78d643f28cdbc753d3828539c3d64f370",
+    "shared/road-stops.mjs": "f7dd4f10c434d8cbbea7a968ea3bb39408af11bb249bd1bd98dc57cf71f1a439",
+    "scripts/planned-stop-map-e2e.mjs": "470595bf3fda5e9e6905618a3a7a3283c1b0f19a11f52dd2981c0ecefbffce0b",
+    "scripts/fixtures/planned-stop-map-e2e.mjs": "1ef4d3ca02f657e618891710c922c9a7822d6a0f456680d5e3e9bd3197787046"
+  },
+  "sourceHashes": {
+    "public/app.js": "76b0f505601a53b35d4f99a5800964aecb467db568b2c32360ae7125618e7b65",
+    "public/index.html": "6fc3059db7fc5ab730a9de59f8d656628c6d717fd98c7001e0ea6d29b8ed08c0",
+    "public/locations.mjs": "c7dc832e067bd6e39c040f40cb2759b5cb28fd994317492416d5a7658486a3fc",
+    "public/location-i18n.mjs": "51c210fe27216f7635a501c6b9ced256908efed70cfac41eda5a5327c722ecc1",
+    "public/map.mjs": "ba38d3825f95ca66593cad44ea38e4fc7a78ec3a95c80c851922a7194f2fa943",
+    "public/map.css": "f6d9179b83e4279a52d1e82ecd36db8f9079735bffb5de8779d818fa00d7ee24",
+    "public/trip-stops.mjs": "3847ea88ef2028b448de06f3094d16da1afa6e5d018cb3ffb1a23f101ef62c48",
+    "public/trip-stops-ui.mjs": "1f9136484bb588f8347b863da5a26f44dbd5d61aadc676d83c6867cb7f3faaee",
+    "public/trip-stops.css": "a0330474ba7eb87e26fb06185dbc634af4a528e2ca75adc971c39983d28d1255",
+    "public/trip-stops-i18n.mjs": "65450712e4179ba5caa6fd79612f2c729878712ab462f3bbc6c3e21d66766da4",
+    "public/navigation.mjs": "672dea08fea78cac28fe14c12db43947a42654f61518d3b2208baad4b56b0e65",
+    "public/route-drafts.mjs": "8f203d6cbbc3d3e5d38f177bd9a0e47869aaabf10402d7513b54045aed6a309e",
+    "public/trip-schedule.mjs": "8e7cac29dfbf14601f88e1dc64c095ba6467251d5af342771b0a49cee8734ed8",
+    "public/trip-schedule-ui.mjs": "e92bdeb17d570e8f394f0976e63cf2fe4e5489c49790e7b1efb107cdfa0f8968",
+    "public/live-planner.mjs": "69a271080f8b86a5dbd7d5ae2a96fb653f9ec8e448c27e49cc07a73c1abcf5e7",
+    "public/sw.js": "9c8be25e82ad7e03cba7cde97e891aeb3871db474c5ef78760c143f7307004bf",
+    "server/app.mjs": "cbc6c8e07f8ec3296fbc0135917f2717b6e9d3c3eedfd1fb4c558ddc32aa78ec",
+    "server/live-trip.mjs": "f538eae03ba0c524864bb1802266b1dcbdde7e88768205f45fe1be95e5fddc2a",
+    "server/geography.mjs": "ca36c3f4e00533de08398db29c65c6f46ecf59426c52423cac6fdd940c5f7355",
+    "server/hotels.mjs": "66ef1292f848ff05749c214e01f663e78d643f28cdbc753d3828539c3d64f370",
+    "shared/road-stops.mjs": "f7dd4f10c434d8cbbea7a968ea3bb39408af11bb249bd1bd98dc57cf71f1a439",
+    "scripts/planned-stop-map-e2e.mjs": "470595bf3fda5e9e6905618a3a7a3283c1b0f19a11f52dd2981c0ecefbffce0b",
+    "scripts/fixtures/planned-stop-map-e2e.mjs": "1ef4d3ca02f657e618891710c922c9a7822d6a0f456680d5e3e9bd3197787046"
+  },
+  "sourceUnchanged": true,
+  "errors": [],
+  "resourceErrors": [],
+  "touchChecks": [
+    {
+      "kind": "card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "numbered-map-stop",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "selected-card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "numbered-map-stop",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "source-phone-contact",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "source-contact-link",
+      "widthPx": 53,
+      "heightPx": 44
+    },
+    {
+      "kind": "selected-card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "numbered-map-stop",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "source-phone-contact",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "source-contact-link",
+      "widthPx": 53,
+      "heightPx": 44
+    },
+    {
+      "kind": "selected-card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "numbered-map-stop",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "source-phone-contact",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "source-contact-link",
+      "widthPx": 53,
+      "heightPx": 44
+    },
+    {
+      "kind": "selected-card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "numbered-map-stop",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "source-phone-contact",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "source-contact-link",
+      "widthPx": 53,
+      "heightPx": 44
+    },
+    {
+      "kind": "selected-card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "numbered-map-stop",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "source-phone-contact",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "source-contact-link",
+      "widthPx": 53,
+      "heightPx": 44
+    },
+    {
+      "kind": "selected-card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "map-layout-en-320",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "numbered-map-stop",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "source-phone-contact",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "source-contact-link",
+      "widthPx": 53,
+      "heightPx": 44
+    },
+    {
+      "kind": "selected-card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "map-layout-en-390",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "numbered-map-stop",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "source-phone-contact",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "source-contact-link",
+      "widthPx": 53,
+      "heightPx": 44
+    },
+    {
+      "kind": "selected-card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "map-layout-en-1440",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "numbered-map-stop",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "source-phone-contact",
+      "widthPx": 59,
+      "heightPx": 44
+    },
+    {
+      "kind": "source-contact-link",
+      "widthPx": 53,
+      "heightPx": 44
+    },
+    {
+      "kind": "selected-card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "map-layout-fr-320",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "numbered-map-stop",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "source-phone-contact",
+      "widthPx": 59,
+      "heightPx": 44
+    },
+    {
+      "kind": "source-contact-link",
+      "widthPx": 53,
+      "heightPx": 44
+    },
+    {
+      "kind": "selected-card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "map-layout-fr-390",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "numbered-map-stop",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "source-phone-contact",
+      "widthPx": 59,
+      "heightPx": 44
+    },
+    {
+      "kind": "source-contact-link",
+      "widthPx": 53,
+      "heightPx": 44
+    },
+    {
+      "kind": "selected-card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "map-layout-fr-1440",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "numbered-map-stop",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "source-phone-contact",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "source-contact-link",
+      "widthPx": 53,
+      "heightPx": 44
+    },
+    {
+      "kind": "selected-card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "ordinary-motion-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "numbered-map-stop",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "selected-card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "numbered-map-stop",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "source-phone-contact",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "source-contact-link",
+      "widthPx": 53,
+      "heightPx": 44
+    },
+    {
+      "kind": "selected-card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "numbered-map-stop",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "source-phone-contact",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "source-contact-link",
+      "widthPx": 53,
+      "heightPx": 44
+    },
+    {
+      "kind": "selected-card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "numbered-map-stop",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "source-phone-contact",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "source-contact-link",
+      "widthPx": 53,
+      "heightPx": 44
+    },
+    {
+      "kind": "selected-card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "numbered-map-stop",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "selected-card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "numbered-map-stop",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "source-phone-contact",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "source-contact-link",
+      "widthPx": 53,
+      "heightPx": 44
+    },
+    {
+      "kind": "selected-card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "numbered-map-stop",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "source-phone-contact",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "source-contact-link",
+      "widthPx": 53,
+      "heightPx": 44
+    },
+    {
+      "kind": "selected-card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "numbered-map-stop",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "selected-card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "numbered-map-stop",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "source-phone-contact",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "source-contact-link",
+      "widthPx": 53,
+      "heightPx": 44
+    },
+    {
+      "kind": "selected-card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "numbered-map-stop",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "source-phone-contact",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "source-contact-link",
+      "widthPx": 53,
+      "heightPx": 44
+    },
+    {
+      "kind": "selected-card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "coincident-separated-map-target",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "coincident-separated-map-target",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "coincident-separated-map-target",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "numbered-map-stop",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "selected-card-to-map",
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "kind": "inserted-first-map-target",
+      "widthPx": 44,
+      "heightPx": 44
+    }
+  ],
+  "screenshots": [
+    "planned-stop-map-card-en-320.png",
+    "planned-stop-map-contact-en-320.png",
+    "planned-stop-map-selected-en-320.png",
+    "planned-stop-map-card-en-390.png",
+    "planned-stop-map-selected-en-390.png",
+    "planned-stop-map-card-en-1440.png",
+    "planned-stop-map-selected-en-1440.png",
+    "planned-stop-map-card-fr-320.png",
+    "planned-stop-map-contact-fr-320.png",
+    "planned-stop-map-selected-fr-320.png",
+    "planned-stop-map-card-fr-390.png",
+    "planned-stop-map-selected-fr-390.png",
+    "planned-stop-map-card-fr-1440.png",
+    "planned-stop-map-selected-fr-1440.png",
+    "planned-stop-map-ordinary-motion-card-en-390.png",
+    "planned-stop-map-ordinary-motion-map-en-390.png",
+    "planned-stop-map-historical-offline-en-1440.png",
+    "planned-stop-map-coincident-selected-en-1440.png"
+  ]
+}

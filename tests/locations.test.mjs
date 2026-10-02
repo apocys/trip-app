@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {parseCoordinateInput,validPoint,freshMemoryRoad} from '../public/locations.mjs';
+import {parseCoordinateInput,validPoint,freshMemoryRoad,plannedStopMapPoints} from '../public/locations.mjs';
 import {validRoadPreferences,validRoadSnapshot,readRoadDrafts,saveRoadDraft,deleteRoadDraft,roadSnapshotForStorage} from '../public/route-drafts.mjs';
+import {tripWaypointPoints} from '../public/trip-stops.mjs';
 
 test('human coordinate input keeps latitude/longitude order explicit and rejects invalid locations',()=>{
  assert.deepEqual(parseCoordinateInput('48.8566, 2.3522'),[2.3522,48.8566]);assert.deepEqual(parseCoordinateInput('-33.86;151.21'),[151.21,-33.86]);
@@ -19,6 +20,15 @@ test('saved road drafts require real provider geometry and preserve the selected
  const bad=snapshot();bad.result.routes[0].geometry.coordinates=[[2,48],[900,48]];assert.equal(validRoadSnapshot(bad),false);
 });
 const stay=()=>({id:'stay-one',point:{label:'Public hotel address',coordinates:[3,47]},kind:'stay',reservation:'confirmed',checkin:'2026-10-08',checkout:'2026-10-09',phone:'+33123456789',sourceUrl:'https://hotel.example.com/',party:{adults:2,children:0,rooms:1}});
+test('map stop identity follows a reordered stop without leaking reservation metadata into points',()=>{
+ const first=stay(),second={...stay(),id:'stay-two',point:{label:'Another hotel',coordinates:[3,47]}};
+ const source=[first,second],mapped=plannedStopMapPoints(source);
+ assert.deepEqual(mapped,[{...first.point,stopId:'stay-one'},{...second.point,stopId:'stay-two'}]);
+ assert.deepEqual(plannedStopMapPoints([second,first]).map(row=>row.stopId),['stay-two','stay-one']);
+ assert.deepEqual(tripWaypointPoints(source),source.map(row=>row.point));
+ mapped[0].coordinates[0]=100;assert.equal(first.point.coordinates[0],3);
+ assert.throws(()=>plannedStopMapPoints([{...first,point:{label:'Invalid',coordinates:[181,48]}}]));
+});
 test('saved stop routes retain user reservation notes and road legs but strip provider tickets and quotes',()=>{
  const route=snapshot();route.stops=[stay()];route.result.waypoints=[route.stops[0].point];route.result.routes[0].legs=[{distanceMeters:200000,durationSeconds:9000},{distanceMeters:250000,durationSeconds:9000}];
  route.result.quoteToken='private-temporary-ticket';route.result.quoteExpiresAt='2026-10-08T12:00:00Z';route.result.hotels={offerId:'offer-secret'};route.result.routes[0].cost={totalEstimateCents:12345};route.result.routes[0].geometry.quoteToken='private-temporary-ticket';

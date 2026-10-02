@@ -1,0 +1,136 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createRouteMap} from '../public/map.mjs';
+
+function mapDom(){
+ const names=['document','requestAnimationFrame','cancelAnimationFrame','ResizeObserver'];
+ const originals=new Map(names.map(name=>[name,Object.getOwnPropertyDescriptor(globalThis,name)]));
+ const created=[];
+ class Node{
+  constructor(){this.children=[];this.attributes=new Map();this.dataset={};this.style={};this.listeners=new Map();this.clientWidth=390;this.clientHeight=730;this.offsetWidth=44;this.offsetHeight=44;this.textContent='';this.classes=new Set();this.hidden=false;this.classList={add:(...values)=>values.forEach(value=>this.classes.add(value)),remove:(...values)=>values.forEach(value=>this.classes.delete(value)),toggle:(value,on)=>on?this.classes.add(value):this.classes.delete(value)};}
+  setAttribute(name,value){this.attributes.set(name,value);}hasAttribute(name){return this.attributes.has(name);}append(...nodes){for(const node of nodes)this.insertBefore(node,null);}insertBefore(node,before){if(node===before)return;if(node.parent){node.parent.children=node.parent.children.filter(child=>child!==node);if(document.activeElement===node)document.activeElement=null;}const index=before?this.children.indexOf(before):this.children.length;if(index<0)throw new Error('Invalid insertion anchor');node.parent=this;node.removed=false;this.children.splice(index,0,node);}replaceChildren(...nodes){this.children=[];this.append(...nodes);}remove(){this.removed=true;if(this.parent)this.parent.children=this.parent.children.filter(node=>node!==this);this.parent=null;}addEventListener(name,callback){this.listeners.set(name,callback);}removeEventListener(name){this.listeners.delete(name);}getBoundingClientRect(){return this.box??{left:0,top:0,width:this.clientWidth,height:this.clientHeight,right:this.clientWidth,bottom:this.clientHeight};}setPointerCapture(){}hasPointerCapture(){return false;}focus(){document.activeElement=this;}closest(selector){return selector.includes('data-map-stop-id')&&this.dataset.mapStopId?this:null;}querySelector(){return null;}querySelectorAll(){return [];}get firstElementChild(){return this.children[0];}get lastElementChild(){return this.children.at(-1);}fire(name,values={}){let stopped=false,prevented=false;this.listeners.get(name)?.({target:this,stopPropagation(){stopped=true;},preventDefault(){prevented=true;},...values});return {stopped,prevented};}
+ }
+ const container=new Node(),nodes=new Map(),overlays=[];
+ container.querySelector=selector=>{if(!nodes.has(selector))nodes.set(selector,new Node());return nodes.get(selector);};
+ globalThis.document={activeElement:null,querySelectorAll:selector=>selector.includes('journey-')?overlays:[],createElement:()=>{const node=new Node();created.push(node);return node;},createElementNS:()=>new Node()};
+ const focusListeners=new Set();document.addEventListener=(name,callback)=>{if(name==='focusin')focusListeners.add(callback);};document.removeEventListener=(name,callback)=>{if(name==='focusin')focusListeners.delete(callback);};
+ Node.prototype.focus=function(){document.activeElement=this;for(const callback of focusListeners)callback({target:this});};
+ let pending=null;globalThis.requestAnimationFrame=callback=>{pending=callback;return 1;};globalThis.cancelAnimationFrame=()=>{pending=null;};
+ const observers=[];globalThis.ResizeObserver=class{constructor(callback){this.callback=callback;observers.push(this);}observe(){}disconnect(){this.disconnected=true;}};
+ return {container,nodes,created,overlays,observers,Node,flush(){const callback=pending;pending=null;callback?.();},resize(){observers.forEach(observer=>observer.callback());},buttons(){return created.filter(node=>node.dataset.mapStopId&&!node.removed);},restore(){for(const [name,descriptor]of originals){if(descriptor)Object.defineProperty(globalThis,name,descriptor);else delete globalThis[name];}}};
+}
+const point=(stopId,label='Hotel Central',coordinates=[2.35,48.85])=>({stopId,label,coordinates});
+const marker=(dom,number)=>dom.nodes.get('svg').children.find(node=>node.attributes.get('data-marker')===number);
+const anchor=node=>[Number(node.attributes.get('data-anchor-x')),Number(node.attributes.get('data-anchor-y'))];
+
+test('stable stop buttons select exact ID locally, keep addresses accessible and isolate gestures',()=>{
+ const dom=mapDom(),selected=[];
+ try{
+  const map=createRouteMap(dom.container,{onStopSelected:id=>selected.push(id)}),original=point('night-1');
+  map.setPoints({label:'Paris',coordinates:[2.3,48.8]},{label:'Lyon',coordinates:[4.8,45.7]});map.setStops([original,point('night-2','Hotel Riverside')]);dom.flush();
+  const buttons=dom.buttons();assert.equal(buttons.length,2);assert.equal(buttons[0].attributes.get('aria-label'),'Open stop 1 · Hotel Central');assert.equal(buttons[0].attributes.get('aria-pressed'),'false');
+  assert.equal(buttons[0].hidden,false);assert.deepEqual(buttons[0].fire('click'),{stopped:true,prevented:false});dom.flush();
+  assert.deepEqual(selected,['night-1']);assert.equal(buttons[0].attributes.get('aria-pressed'),'true');assert.deepEqual(original.coordinates,[2.35,48.85]);
+  assert.deepEqual(anchor(marker(dom,'1')),[195,365]);assert.ok(dom.nodes.get('svg').children.some(node=>node.attributes.has('data-marker')));
+  for(const event of ['pointerdown','pointermove','pointerup','pointercancel','keydown'])assert.equal(buttons[0].fire(event,{key:'ArrowRight'}).stopped,true);
+  map.clearStopSelection();dom.flush();assert.equal(buttons[0].attributes.get('aria-pressed'),'false');map.destroy();
+ }finally{dom.restore();}
+});
+
+test('selected stop survives sheet fitting, reorder and language refresh; removed ID releases focus',()=>{
+ const dom=mapDom();let language='en';
+ try{
+  const map=createRouteMap(dom.container,{getLabel:key=>key==='mapOpenStop'?(language==='fr'?'Ouvrir étape':'Open stop'):key});
+  map.setPoints({label:'Paris',coordinates:[2.3,48.8]},{label:'Lyon',coordinates:[4.8,45.7]});map.setStops([point('night-1'),point('night-2','Hotel Riverside',[3,47])]);assert.equal(map.focusStop('night-2'),true);dom.flush();
+  const button=dom.buttons().find(node=>node.dataset.mapStopId==='night-2');button.focus();
+  const sheet=new dom.Node();sheet.box={left:0,right:390,top:490,bottom:730,width:390,height:240};dom.overlays.push(sheet);dom.resize();dom.flush();
+  assert.equal(button.hidden,false);assert.equal(button.attributes.get('aria-pressed'),'true');assert.ok(anchor(marker(dom,'2'))[1]<490-22);assert.equal(document.activeElement,button);
+  language='fr';map.setStops([point('night-2','Hotel Riverside',[3,47]),point('night-1')]);dom.flush();
+  assert.equal(dom.buttons().find(node=>node.dataset.mapStopId==='night-2'),button);assert.equal(button.textContent,'1');assert.equal(button.attributes.get('aria-label'),'Ouvrir étape 1 · Hotel Riverside');assert.equal(button.attributes.get('aria-pressed'),'true');
+  map.setStops([point('night-1')]);dom.flush();assert.equal(button.removed,true);assert.equal(document.activeElement,dom.nodes.get('.route-map__viewport'));assert.equal(map.focusStop('night-2'),false);
+  map.destroy();assert.ok(dom.observers.every(observer=>observer.disconnected));assert.equal(map.focusStop('night-1'),false);
+ }finally{dom.restore();}
+});
+
+test('picking, inactive and driving states hide and disable targets without triggering selection',()=>{
+ const dom=mapDom(),selected=[];
+ try{
+  const map=createRouteMap(dom.container,{onStopSelected:id=>selected.push(id)});map.setStops([point('night-1')]);dom.flush();const button=dom.buttons()[0];
+  for(const state of ['picking','inactive','driving']){
+   if(state==='picking')map.setPickTarget('origin');if(state==='inactive')map.setActive(false);if(state==='driving')map.setDrivingState({active:true,coordinates:[2.35,48.85],headingDegrees:0,follow:true});dom.flush();
+   assert.equal(button.hidden,true);assert.equal(button.disabled,true);assert.equal(map.focusStop('night-1'),false);button.fire('click');assert.deepEqual(selected,[]);
+   map.setPickTarget(null);map.setActive(true);map.setDrivingState({active:false});dom.flush();assert.equal(button.hidden,false);
+  }
+  map.destroy();
+ }finally{dom.restore();}
+});
+
+test('point-only and duplicate-ID callers keep SVG pins without ambiguous interactive controls',()=>{
+ const dom=mapDom();
+ try{
+  const map=createRouteMap(dom.container);map.setPoints({label:'A',coordinates:[2,48]},{label:'B',coordinates:[3,49]});map.setStops([point('same'),point('same'),{label:'Legacy pause',coordinates:[2.4,48.9]}]);dom.flush();
+  assert.equal(dom.buttons().length,1);assert.deepEqual(dom.nodes.get('svg').children.filter(node=>node.attributes.has('data-marker')).map(node=>node.attributes.get('data-marker')),['A','1','2','3','B']);
+  map.setStops([{label:'Legacy pause',coordinates:[2.4,48.9]}]);dom.flush();assert.equal(dom.buttons().length,0);assert.equal(map.focusStop('same'),false);map.destroy();
+ }finally{dom.restore();}
+});
+
+test('reordering and inserting stops updates keyboard DOM order while retaining focused stable buttons',()=>{
+ const dom=mapDom();
+ try{
+  const map=createRouteMap(dom.container);map.setStops([point('first'),point('second')]);dom.flush();
+  const layer=dom.created.find(node=>node.className==='route-map__stops'),first=dom.buttons().find(node=>node.dataset.mapStopId==='first'),second=dom.buttons().find(node=>node.dataset.mapStopId==='second');
+  first.focus();map.setStops([point('second'),point('first')]);dom.flush();
+  assert.deepEqual(layer.children.map(node=>node.dataset.mapStopId),['second','first']);assert.deepEqual(layer.children.map(node=>node.textContent),['1','2']);assert.equal(document.activeElement,first);assert.equal(layer.children[1],first);assert.equal(layer.children[0],second);
+  map.setStops([point('inserted'),point('second'),point('first')]);dom.flush();
+  assert.deepEqual(layer.children.map(node=>node.dataset.mapStopId),['inserted','second','first']);assert.deepEqual(layer.children.map(node=>node.textContent),['1','2','3']);assert.equal(document.activeElement,first);assert.equal(layer.children[2],first);assert.equal(layer.children[1],second);
+  // Moving the focused node itself may blur in the browser; restore it after
+  // the minimal DOM move rather than replacing any stable control.
+  first.focus();map.setStops([point('first'),point('inserted'),point('second')]);dom.flush();
+  assert.deepEqual(layer.children.map(node=>node.dataset.mapStopId),['first','inserted','second']);assert.equal(document.activeElement,first);assert.equal(layer.children[0],first);map.destroy();
+ }finally{dom.restore();}
+});
+
+test('discovery selection clears planned-stop focus and Fit route returns to the complete itinerary',()=>{
+ const dom=mapDom();
+ try{
+  const map=createRouteMap(dom.container);map.setPoints({label:'A',coordinates:[2,48]},{label:'B',coordinates:[4,46]});map.setStops([point('night-1')]);map.setDiscoveries([{id:'fuel-1',kind:'fuel',label:'Station',coordinates:[3,47],badge:'1.789 €'}]);assert.equal(map.focusStop('night-1'),true);dom.flush();
+  map.focusDiscovery('fuel-1');dom.flush();assert.equal(dom.buttons()[0].attributes.get('aria-pressed'),'false');
+  assert.equal(map.focusStop('night-1'),true);dom.flush();const fit=new dom.Node();fit.dataset.map='fit';fit.closest=()=>fit;dom.container.fire('click',{target:fit});dom.flush();
+  assert.equal(dom.buttons()[0].attributes.get('aria-pressed'),'false');assert.notDeepEqual(anchor(marker(dom,'1')),[195,365]);map.destroy();
+ }finally{dom.restore();}
+});
+
+test('explicit card-to-map focus waits for the target render and cancels after unrelated focus',()=>{
+ const dom=mapDom();
+ try{
+  const map=createRouteMap(dom.container);map.setStops([point('night-1')]);dom.flush();const button=dom.buttons()[0],opener=new dom.Node(),other=new dom.Node(),overlay=new dom.Node();
+  overlay.box={left:0,right:390,top:0,bottom:730,width:390,height:730};dom.overlays.push(overlay);opener.focus();
+  assert.equal(map.focusStop('night-1',{focusButton:true}),true);dom.flush();assert.equal(button.hidden,true);assert.equal(document.activeElement,opener);
+  dom.overlays.length=0;dom.resize();dom.flush();assert.equal(button.hidden,false);assert.equal(document.activeElement,button);
+  dom.overlays.push(overlay);opener.focus();map.focusStop('night-1',{focusButton:true});dom.flush();other.focus();opener.focus();dom.overlays.length=0;dom.resize();dom.flush();assert.equal(document.activeElement,opener);
+  map.destroy();
+ }finally{dom.restore();}
+});
+
+test('resize temporarily hides a focused stop and restores it only while viewport fallback retains focus',()=>{
+ const dom=mapDom();
+ try{
+  const map=createRouteMap(dom.container);map.setStops([point('night-1')]);map.focusStop('night-1',{focusButton:true});dom.flush();const button=dom.buttons()[0],other=new dom.Node(),overlay=new dom.Node();assert.equal(document.activeElement,button);
+  overlay.box={left:0,right:390,top:0,bottom:730,width:390,height:730};dom.overlays.push(overlay);dom.resize();dom.flush();assert.equal(button.hidden,true);assert.equal(document.activeElement,dom.nodes.get('.route-map__viewport'));
+  dom.overlays.length=0;dom.resize();dom.flush();assert.equal(document.activeElement,button);
+  dom.overlays.push(overlay);dom.resize();dom.flush();other.focus();dom.overlays.length=0;dom.resize();dom.flush();assert.equal(document.activeElement,other);map.destroy();
+ }finally{dom.restore();}
+});
+
+test('pending button focus is cleared by removal, picking, inactive and driving transitions',()=>{
+ const dom=mapDom();
+ try{
+  const map=createRouteMap(dom.container),overlay=new dom.Node(),opener=new dom.Node();overlay.box={left:0,right:390,top:0,bottom:730,width:390,height:730};
+  for(const transition of ['removal','picking','inactive','driving']){
+   map.setStops([point('night-1')]);dom.overlays.push(overlay);opener.focus();map.focusStop('night-1',{focusButton:true});dom.flush();
+   if(transition==='removal')map.setStops([]);if(transition==='picking')map.setPickTarget('origin');if(transition==='inactive')map.setActive(false);if(transition==='driving')map.setDrivingState({active:true,coordinates:[2.35,48.85],follow:true});
+   dom.flush();dom.overlays.length=0;map.setPickTarget(null);map.setActive(true);map.setDrivingState({active:false});map.setStops([point('night-1')]);dom.resize();dom.flush();assert.equal(document.activeElement,opener);
+  }
+  map.destroy();
+ }finally{dom.restore();}
+});

@@ -1,0 +1,70 @@
+{
+  "verifiedAt": "2026-10-02T10:04:11.534Z",
+  "status": "pass",
+  "scope": "Temporary built production-mode loopback server. No deployment, credentials, upstream calls or private state changes.",
+  "cacheVersion": "miloroute-shell-v62",
+  "checks": [
+    {
+      "file": "app.js",
+      "httpStatus": 200,
+      "sourceEqualsBuildEqualsServed": true,
+      "sha256": "76b0f505601a53b35d4f99a5800964aecb467db568b2c32360ae7125618e7b65"
+    },
+    {
+      "file": "locations.mjs",
+      "httpStatus": 200,
+      "sourceEqualsBuildEqualsServed": true,
+      "sha256": "c7dc832e067bd6e39c040f40cb2759b5cb28fd994317492416d5a7658486a3fc"
+    },
+    {
+      "file": "location-i18n.mjs",
+      "httpStatus": 200,
+      "sourceEqualsBuildEqualsServed": true,
+      "sha256": "51c210fe27216f7635a501c6b9ced256908efed70cfac41eda5a5327c722ecc1"
+    },
+    {
+      "file": "map.mjs",
+      "httpStatus": 200,
+      "sourceEqualsBuildEqualsServed": true,
+      "sha256": "ba38d3825f95ca66593cad44ea38e4fc7a78ec3a95c80c851922a7194f2fa943"
+    },
+    {
+      "file": "map.css",
+      "httpStatus": 200,
+      "sourceEqualsBuildEqualsServed": true,
+      "sha256": "f6d9179b83e4279a52d1e82ecd36db8f9079735bffb5de8779d818fa00d7ee24"
+    },
+    {
+      "file": "trip-stops-ui.mjs",
+      "httpStatus": 200,
+      "sourceEqualsBuildEqualsServed": true,
+      "sha256": "1f9136484bb588f8347b863da5a26f44dbd5d61aadc676d83c6867cb7f3faaee"
+    },
+    {
+      "file": "trip-stops.css",
+      "httpStatus": 200,
+      "sourceEqualsBuildEqualsServed": true,
+      "sha256": "a0330474ba7eb87e26fb06185dbc634af4a528e2ca75adc971c39983d28d1255"
+    },
+    {
+      "file": "trip-stops-i18n.mjs",
+      "httpStatus": 200,
+      "sourceEqualsBuildEqualsServed": true,
+      "sha256": "65450712e4179ba5caa6fd79612f2c729878712ab462f3bbc6c3e21d66766da4"
+    },
+    {
+      "file": "sw.js",
+      "httpStatus": 200,
+      "sourceEqualsBuildEqualsServed": true,
+      "sha256": "9c8be25e82ad7e03cba7cde97e891aeb3871db474c5ef78760c143f7307004bf"
+    }
+  ],
+  "health": {
+    "productionReady": false,
+    "deploymentConfigured": false
+  },
+  "readiness": {
+    "httpStatus": 503,
+    "fullProductReady": false
+  }
+}

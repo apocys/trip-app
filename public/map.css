@@ -42,3 +42,8 @@
 @keyframes discovery-group-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.route-map__discovery-dialog[open]{animation:none}.route-map__group-list button{transition:none}}
 [data-motion-paused="true"] .route-map__discovery-dialog[open]{animation:none}
+.route-map__stops{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.route-map__stop{position:absolute;display:grid;place-items:center;width:44px;height:44px;box-sizing:border-box;padding:0;border:3px solid white;border-radius:50%;background:#25483c;color:white;box-shadow:0 2px 7px #172c3933;transform:translate(-50%,-50%);font:750 14px/1 system-ui;cursor:pointer;pointer-events:auto;touch-action:manipulation;transition:background .16s,box-shadow .16s}
+.route-map__stop:hover{background:#376753}.route-map__stop--selected{background:#bd754f;box-shadow:0 0 0 3px #bd754f38,0 3px 9px #172c3944}.route-map__stop--selected:hover{background:#9f603f}
+.route-map__stop:focus-visible{outline:3px solid #355fbd;outline-offset:3px}.route-map__stop[hidden],.route-map__stops[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.route-map__stop{transition:none}}

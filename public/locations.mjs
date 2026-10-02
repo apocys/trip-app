@@ -11,6 +11,10 @@ export function parseCoordinateInput(text) {
   return Math.abs(latitude)<=90 && Math.abs(longitude)<=180 ? [longitude,latitude] : null;
 }
 export function validPoint(point) {return Boolean(point && typeof point.label==='string' && point.label.trim() && point.label.length<=240 && Array.isArray(point.coordinates) && point.coordinates.length===2 && point.coordinates.every(Number.isFinite) && Math.abs(point.coordinates[0])<=180 && Math.abs(point.coordinates[1])<=90);}
+/** Map selection binds to a stable stop identity; road requests still contain points only. */
+export function plannedStopMapPoints(stops) {
+  return normalizeTripStops(stops).map(stop=>({...stop.point,stopId:stop.id}));
+}
 /** UI freshness only; the server still validates every opaque road ticket. */
 export function freshMemoryRoad(draft,stops,{now=Date.now()}={}) {
   try {
@@ -22,7 +26,7 @@ export function freshMemoryRoad(draft,stops,{now=Date.now()}={}) {
 const escaped=value=>String(value??'').replace(/[&<>"']/g,character=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
 const https=value=>{try{const url=new URL(value);return url.protocol==='https:'&&!url.username&&!url.password?url.href:null;}catch{return null;}};
 
-export function createPrecisePlanner({t,getLanguage,getPreferences,onBusy,onChange,onFeedback,onReady,getStops=()=>[],onDrivingFollowChanged=value=>{},onDiscoverySelected=id=>{}}) {
+export function createPrecisePlanner({t,getLanguage,getPreferences,onBusy,onChange,onFeedback,onReady,getStops=()=>[],onDrivingFollowChanged=value=>{},onDiscoverySelected=id=>{},onStopSelected=id=>{}}) {
   const inputs={origin:document.getElementById('location-origin'),destination:document.getElementById('location-destination')};
   const lists={origin:document.getElementById('origin-matches'),destination:document.getElementById('destination-matches')};
   const notes={origin:document.getElementById('origin-confirmed'),destination:document.getElementById('destination-confirmed')};
@@ -31,7 +35,7 @@ export function createPrecisePlanner({t,getLanguage,getPreferences,onBusy,onChan
   const points={origin:null,destination:null};
   const lookups={origin:null,destination:null};
   let generation=0,controller=null,result=null,selectedId='',pickTarget=null,restoredUnverified=false;
-  const map=createRouteMap(document.getElementById('road-map'),{getLabel:t,onDrivingFollowChanged,onDiscoverySelected,onPointSelected:point=>{
+  const map=createRouteMap(document.getElementById('road-map'),{getLabel:t,onDrivingFollowChanged,onDiscoverySelected,onStopSelected,onPointSelected:point=>{
     if(!pickTarget)return;
     const key=pickTarget;
     setPoint(key,{label:t('mapPin'),coordinates:/** @type {[number,number]} */(point.coordinates)});
@@ -148,5 +152,5 @@ export function createPrecisePlanner({t,getLanguage,getPreferences,onBusy,onChan
     for(const key of ['origin','destination']){inputs[key].value=points[key]?.label??'';lists[key].replaceChildren();lists[key].hidden=true;renderPoint(key);}
     invalidate();map.setPoints(points.origin,points.destination);onFeedback('');
   }
-  return {setDiscoveries:(items,options)=>map.setDiscoveries(items,options),focusDiscovery:id=>map.focusDiscovery(id),setDrivingState:value=>map.setDrivingState(value),focusDriving:()=>map.focusDriving(),setDrivingRoute:route=>{map.setRoutes(route?[route]:result?.routes??[],route?.id??selectedId);},refreshStops:({invalidateRoad=true}={})=>{if(invalidateRoad)invalidate();map.setStops(tripWaypointPoints(getStops()));if(!invalidateRoad)render();},setActive:active=>{if(!active)stopPicking();map.setActive(active);},swap,focusUserLocation:(point,accuracyMeters)=>map.focusUserLocation(point,accuracyMeters),setUserLocation:(point,accuracyMeters)=>map.setUserLocation(point,accuracyMeters),plan,render,snapshot,restore,getPoint:key=>points[key]?structuredClone(points[key]):null,setPoint,refresh:({fit=true}={})=>{renderPoint('origin');renderPoint('destination');render();if(fit)map.fit();},cancel:()=>{generation++;controller?.abort();},reset:()=>{stopPicking();map.setUserLocation(null);for(const key of ['origin','destination']){lookups[key]?.abort();points[key]=null;/** @type {HTMLInputElement} */(inputs[key]).value='';lists[key].hidden=true;renderPoint(key);}invalidate();map.setPoints(null,null);},fit:()=>map.fit()};
+  return {focusStop:(id,options={})=>map.focusStop(id,options),clearStopSelection:()=>map.clearStopSelection(),setDiscoveries:(items,options)=>map.setDiscoveries(items,options),focusDiscovery:id=>map.focusDiscovery(id),setDrivingState:value=>map.setDrivingState(value),focusDriving:()=>map.focusDriving(),setDrivingRoute:route=>{map.setRoutes(route?[route]:result?.routes??[],route?.id??selectedId);},refreshStops:({invalidateRoad=true}={})=>{if(invalidateRoad)invalidate();map.setStops(plannedStopMapPoints(getStops()));if(!invalidateRoad)render();},setActive:active=>{if(!active)stopPicking();map.setActive(active);},swap,focusUserLocation:(point,accuracyMeters)=>map.focusUserLocation(point,accuracyMeters),setUserLocation:(point,accuracyMeters)=>map.setUserLocation(point,accuracyMeters),plan,render,snapshot,restore,getPoint:key=>points[key]?structuredClone(points[key]):null,setPoint,refresh:({fit=true}={})=>{renderPoint('origin');renderPoint('destination');render();if(fit)map.fit();},cancel:()=>{generation++;controller?.abort();},reset:()=>{stopPicking();map.setUserLocation(null);for(const key of ['origin','destination']){lookups[key]?.abort();points[key]=null;/** @type {HTMLInputElement} */(inputs[key]).value='';lists[key].hidden=true;renderPoint(key);}invalidate();map.setPoints(null,null);},fit:()=>map.fit()};
 }

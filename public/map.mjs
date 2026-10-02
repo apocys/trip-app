@@ -21,6 +21,18 @@ export function humanPlaceLabel(value, fallback = 'Map pin') {
   return text.replace(/\(?[+-]?\d{1,3}\.\d+\s*[,;]\s*[+-]?\d{1,3}\.\d+\)?/g,'').replace(/\s*[·,;]\s*$/,'').trim()||fallback;
 }
 
+/** Keep legacy point-only pins; only validated, unique stable IDs become controls. */
+export function normalizeMapStops(points) {
+  if(!Array.isArray(points))return [];
+  const seen=new Set();
+  return points.filter(point=>point&&validCoordinates(point.coordinates)).slice(0,8).map(point=>{
+    const stop=/** @type {Place} */({label:humanPlaceLabel(point.label),coordinates:[...point.coordinates]});
+    const id=point.stopId;
+    if(typeof id==='string'&&id.trim()===id&&id.length>0&&id.length<=100&&!/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/.test(id)&&!seen.has(id)){stop.stopId=id;seen.add(id);}
+    return stop;
+  });
+}
+
 /** A reported unit distinguishes a localized amount from a coordinate pair. */
 export function normalizeDiscoveryBadge(value,kind) {
   if(typeof value!=='string'||value.length>64)return '';
@@ -159,14 +171,14 @@ export function safeMapInsets(viewport,overlays) {
  * At most ten labels, 64 nearby candidates and a bounded fallback grid per label.
  * Offscreen anchors stay offscreen; moving their label onto the map would mislead.
  */
-export function layoutMapMarkers(anchors,bounds,{viewport=bounds,obstacles=[],radius=16,gap=4}={}) {
+export function layoutMapMarkers(anchors,bounds,{viewport=bounds,obstacles=[],radius=16,gap=4,squareTargets=false}={}) {
   const minimum=radius*2+gap;
   const fitsWidth=bounds.right-bounds.left>=radius*2,fitsHeight=bounds.bottom-bounds.top>=radius*2;
   const left=fitsWidth?bounds.left+radius:(bounds.left+bounds.right)/2,right=fitsWidth?bounds.right-radius:left;
   const top=fitsHeight?bounds.top+radius:(bounds.top+bounds.bottom)/2,bottom=fitsHeight?bounds.bottom-radius:top;
   const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
   const inside=(point,box)=>point.every(Number.isFinite)&&point[0]>=box.left&&point[0]<=box.right&&point[1]>=box.top&&point[1]<=box.bottom;
-  const blocked=point=>obstacles.some(box=>box.right>box.left&&box.bottom>box.top&&Math.hypot(point[0]-clamp(point[0],box.left,box.right),point[1]-clamp(point[1],box.top,box.bottom))<radius+2);
+  const blocked=point=>obstacles.some(box=>box.right>box.left&&box.bottom>box.top&&(squareTargets?Math.max(Math.abs(point[0]-clamp(point[0],box.left,box.right)),Math.abs(point[1]-clamp(point[1],box.top,box.bottom))):Math.hypot(point[0]-clamp(point[0],box.left,box.right),point[1]-clamp(point[1],box.top,box.bottom)))<radius+2);
   const placed=[];
   return anchors.map(anchor=>{
     if(!inside(anchor,viewport))return {anchor:[...anchor],position:[...anchor],offset:false,visible:false,crowded:false};
@@ -182,7 +194,7 @@ export function layoutMapMarkers(anchors,bounds,{viewport=bounds,obstacles=[],ra
     let best=base,bestScore=Infinity,crowded=true;
     for(const candidate of candidates){
       if(candidate[0]<left||candidate[0]>right||candidate[1]<top||candidate[1]>bottom)continue;
-      const collisions=placed.filter(point=>Math.hypot(point[0]-candidate[0],point[1]-candidate[1])<minimum-.001).length;
+      const collisions=placed.filter(point=>(squareTargets?Math.max(Math.abs(point[0]-candidate[0]),Math.abs(point[1]-candidate[1])):Math.hypot(point[0]-candidate[0],point[1]-candidate[1]))<minimum-.001).length;
       const obstruction=blocked(candidate);
       const distance=(candidate[0]-anchor[0])**2+(candidate[1]-anchor[1])**2;
       const score=distance+(collisions?1e12*collisions:0)+(obstruction?1e14:0);
@@ -225,13 +237,14 @@ export function normalizeDrivingHeading(value) {
 }
 
 /** @typedef {{id?:string,geometry?:{type:string,coordinates:number[][]},distanceMeters?:number,durationSeconds?:number}} Route */
-/** @typedef {{label?:string, coordinates:number[]}} Place */
+/** @typedef {{label?:string, coordinates:number[],stopId?:string}} Place */
 /**
  * @param {HTMLElement} container
- * @param {{onPointSelected?:(point:{coordinates:number[],target:'origin'|'destination'})=>void,getLabel?:(key:string)=>string,onDrivingFollowChanged?:(follow:boolean)=>void,onDiscoverySelected?:(id:string)=>void}} options
+ * @param {{onPointSelected?:(point:{coordinates:number[],target:'origin'|'destination'})=>void,getLabel?:(key:string)=>string,onDrivingFollowChanged?:(follow:boolean)=>void,onDiscoverySelected?:(id:string)=>void,onStopSelected?:(id:string)=>void}} options
  */
 export function createRouteMap(container, options = {}) {
   const labels = {
+    mapStopsLabel:'Trip stops',mapOpenStop:'Open stop',
     discoveryMapLabel:'Reported stations',discoveryGroupTitle:'Reported stations',discoveryGroupNote:'From this search · access and availability unconfirmed.',discoveryFuelGroup:'fuel stations · view options',discoveryChargingGroup:'charging stations · view options',discoveryZoomGroup:'Zoom to these stations',close:'Close',
     mapLabel: 'Road map. Drag to pan. Use the buttons to zoom.', mapZoomIn: 'Zoom in', mapZoomOut: 'Zoom out', mapFit: 'Fit route',
     mapPickOrigin: 'Choose your departure on the map. Click or press Enter at the centre.',
@@ -251,6 +264,9 @@ export function createRouteMap(container, options = {}) {
   discoveriesLayer.className='route-map__discoveries';discoveriesLayer.setAttribute('role','group');viewport.append(discoveriesLayer);
   const discoveryNodes=new Map();
   const clusterNodes=new Map();
+  const stopsLayer=document.createElement('div');stopsLayer.className='route-map__stops';stopsLayer.setAttribute('role','group');viewport.append(stopsLayer);
+  const stopNodes=new Map();let selectedStopId='',focusedStopId='';
+  /** @type {{id:string,initiator:Element|null}|null} */ let pendingStopFocus=null;
   const discoveryDialog=document.createElement('dialog');
   discoveryDialog.dataset.discoveryDialog='';discoveryDialog.className='route-map__discovery-dialog';
   discoveryDialog.setAttribute('aria-labelledby','discovery-group-title');container.append(discoveryDialog);
@@ -313,6 +329,70 @@ export function createRouteMap(container, options = {}) {
     const scale = currentTileSize * 2 ** zoom;
     return [(point[0] - center[0]) * scale + width / 2, (point[1] - center[1]) * scale + height / 2];
   }
+  function clearStopSelection(){selectedStopId='';focusedStopId='';pendingStopFocus=null;schedule();}
+  function focusStop(id,{focusButton=false}={}){
+    if(destroyed||!active||pickTarget||driving.active)return false;
+    const point=stops.find(stop=>stop.stopId===id);
+    if(!point)return false;
+    closeDiscoveryGroup({restoreFocus:false});selectedDiscoveryId='';focusedDiscoveryId='';
+    pendingStopFocus=focusButton?{id,initiator:document.activeElement}:null;
+    selectedStopId=id;focusedStopId=id;fit(false,[point.coordinates]);return true;
+  }
+  function syncStops(){
+    const ids=new Set(stops.flatMap(point=>point.stopId?[point.stopId]:[]));
+    for(const [id,node]of stopNodes)if(!ids.has(id)){const focused=document.activeElement===node;node.remove();stopNodes.delete(id);if(focused&&!destroyed)viewport.focus({preventScroll:true});}
+    if(!ids.has(selectedStopId))selectedStopId='';if(!ids.has(focusedStopId))focusedStopId='';
+    if(pendingStopFocus&&!ids.has(pendingStopFocus.id))pendingStopFocus=null;
+    for(const [index,point]of stops.entries()){
+      if(!point.stopId)continue;
+      const id=point.stopId;let node=stopNodes.get(id);
+      if(!node){
+        node=document.createElement('button');node.type='button';node.className='route-map__stop';node.dataset.mapStopId=id;
+        for(const type of ['pointerdown','pointermove','pointerup','pointercancel','keydown'])node.addEventListener(type,event=>event.stopPropagation());
+        node.addEventListener('click',event=>{event.stopPropagation();if(node.disabled||!focusStop(id))return;options.onStopSelected?.(id);});
+        stopsLayer.append(node);stopNodes.set(id,node);
+      }
+      node.textContent=String(index+1);node.setAttribute('aria-label',`${label('mapOpenStop')} ${index+1} · ${humanPlaceLabel(point.label)}`);node.title=humanPlaceLabel(point.label);
+    }
+    // Keyboard order must follow the itinerary even when stable buttons are
+    // reused. Move only out-of-order nodes, retaining focus across DOM moves.
+    const focused=[...stopNodes.values()].find(node=>document.activeElement===node);
+    const ordered=stops.flatMap(point=>point.stopId?[stopNodes.get(point.stopId)]:[]);
+    ordered.forEach((node,index)=>{if(stopsLayer.children[index]!==node)stopsLayer.insertBefore(node,stopsLayer.children[index]??null);});
+    if(focused&&document.activeElement!==focused)focused.focus({preventScroll:true});
+  }
+  function renderStops(pins,layout,bounds,furniture){
+    const hidden=!active||Boolean(pickTarget)||driving.active,boxes=[],handled=new Set();
+    stopsLayer.hidden=hidden;stopsLayer.setAttribute('aria-label',label('mapStopsLabel'));
+    pins.forEach(([point],index)=>{
+      const node=stopNodes.get(point?.stopId);if(!node)return;
+      handled.add(point.stopId);
+      const marker=layout[index],position=marker.position;
+      const visible=!hidden&&marker.visible&&!marker.crowded&&discoveryMarkerVisible(position,bounds,[...furniture,...boxes]);
+      if(!visible&&document.activeElement===node){
+        // Preserve a temporarily obscured keyboard target through resize, but
+        // only while the map's own fallback remains focused.
+        pendingStopFocus=!hidden&&point.stopId===selectedStopId?{id:point.stopId,initiator:viewport}:null;
+        viewport.focus({preventScroll:true});
+      }
+      node.hidden=!visible;node.disabled=!visible;node.style.left=`${position[0]}px`;node.style.top=`${position[1]}px`;
+      const number=stops.findIndex(stop=>stop.stopId===point.stopId)+1;
+      node.setAttribute('aria-label',`${label('mapOpenStop')} ${number} · ${humanPlaceLabel(point.label)}`);node.title=humanPlaceLabel(point.label);
+      node.classList.toggle('route-map__stop--selected',point.stopId===selectedStopId);node.setAttribute('aria-pressed',String(point.stopId===selectedStopId));
+      if(visible)boxes.push({left:position[0]-22,right:position[0]+22,top:position[1]-22,bottom:position[1]+22});
+    });
+    for(const [id,node]of stopNodes)if(!handled.has(id)){node.hidden=true;node.disabled=true;}
+    if(pendingStopFocus){
+      const node=stopNodes.get(pendingStopFocus.id);
+      if(hidden||!node||document.activeElement!==pendingStopFocus.initiator&&document.activeElement!==node)pendingStopFocus=null;
+      else if(!node.hidden&&!node.disabled){pendingStopFocus=null;node.focus({preventScroll:true});}
+    }
+    return boxes;
+  }
+  function onStopFocusChange(event){
+    if(pendingStopFocus&&event.target!==pendingStopFocus.initiator&&event.target!==stopNodes.get(pendingStopFocus.id))pendingStopFocus=null;
+  }
+  document.addEventListener?.('focusin',onStopFocusChange);
   function syncDiscoveries() {
     const ids=new Set(discoveries.map(item=>item.id));
     for(const [id,node]of discoveryNodes)if(!ids.has(id)){node.remove();discoveryNodes.delete(id);}
@@ -328,7 +408,7 @@ export function createRouteMap(container, options = {}) {
         node.addEventListener('click',event=>{
           event.stopPropagation();
           if(node.disabled||!active||pickTarget||driving.active)return;
-          selectedDiscoveryId=item.id;schedule();options.onDiscoverySelected?.(item.id);
+          clearStopSelection();selectedDiscoveryId=item.id;schedule();options.onDiscoverySelected?.(item.id);
         });
         discoveriesLayer.append(node);discoveryNodes.set(item.id,node);
       }
@@ -383,10 +463,10 @@ export function createRouteMap(container, options = {}) {
     if(button?.hasAttribute('data-discovery-zoom')){
       if(/** @type {HTMLButtonElement} */(button).disabled)return;
       const members=openGroupIds.map(id=>discoveries.find(item=>item.id===id)).filter(Boolean);
-      closeDiscoveryGroup({restoreFocus:false});focusedDiscoveryId='';fit(false,members.map(item=>item.coordinates),Math.min(MAX_ZOOM,zoom+1));viewport.focus({preventScroll:true});return;
+      closeDiscoveryGroup({restoreFocus:false});clearStopSelection();focusedDiscoveryId='';fit(false,members.map(item=>item.coordinates),Math.min(MAX_ZOOM,zoom+1));viewport.focus({preventScroll:true});return;
     }
     const id=/** @type {HTMLElement} */(button)?.dataset?.discoveryChoice;
-    if(id&&discoveries.some(item=>item.id===id)){closeDiscoveryGroup({restoreFocus:false});selectedDiscoveryId=id;schedule();options.onDiscoverySelected?.(id);return;}
+    if(id&&discoveries.some(item=>item.id===id)){closeDiscoveryGroup({restoreFocus:false});clearStopSelection();selectedDiscoveryId=id;schedule();options.onDiscoverySelected?.(id);return;}
     if(event.target===discoveryDialog){const rect=discoveryDialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)closeDiscoveryGroup();}
   });
   function renderDiscoveries(width,height,bounds,furniture) {
@@ -416,7 +496,7 @@ export function createRouteMap(container, options = {}) {
       if(!node){
         node=document.createElement('button');node.type='button';node.dataset.discoveryCluster=group.id;node.setAttribute('aria-haspopup','dialog');
         for(const type of ['pointerdown','pointermove','pointerup','pointercancel','keydown'])node.addEventListener(type,event=>event.stopPropagation());
-        node.addEventListener('click',event=>{event.stopPropagation();if(node.disabled||!active||pickTarget||driving.active)return;openGroupIds=[...group.ids];openGroupKey=group.id;renderDiscoveryGroup();if(openGroupIds.length){discoveryDialog.showModal();node.setAttribute('aria-expanded','true');}});
+        node.addEventListener('click',event=>{event.stopPropagation();if(node.disabled||!active||pickTarget||driving.active)return;clearStopSelection();openGroupIds=[...group.ids];openGroupKey=group.id;renderDiscoveryGroup();if(openGroupIds.length){discoveryDialog.showModal();node.setAttribute('aria-expanded','true');}});
         discoveriesLayer.append(node);clusterNodes.set(group.id,node);
       }
       node.className=`route-map__discovery route-map__discovery--${group.kind} route-map__discovery-cluster`;
@@ -490,10 +570,16 @@ export function createRouteMap(container, options = {}) {
     const insets=safeMapInsets(rect,overlays);
     const bounds={left:insets.left-camera.left,top:insets.top-camera.top,right:viewportWidth-insets.right-camera.left,bottom:viewportHeight-insets.bottom-camera.top};
     const furniture=[...document.querySelectorAll('.journey-sidebar,.journey-panel,.journey-content,.route-map__attribution,.route-map__controls,.route-map__status,.map-category-bar,.map-locate,.map-milo')].filter(node=>!/** @type {HTMLElement} */(node).hidden).map(node=>node.getBoundingClientRect()).filter(box=>box.width>0&&box.height>0).map(box=>({left:box.left-rect.left-camera.left,right:box.right-rect.left-camera.left,top:box.top-rect.top-camera.top,bottom:box.bottom-rect.top-camera.top}));
-    renderDiscoveries(width,height,bounds,furniture);
     // During driving pins retain exact anchors; collision offsets are for the overview only.
     const anchors=visiblePins.map(([point])=>screenPoint(point.coordinates,width,height));
-    const layout=driving.active?anchors.map(anchor=>({anchor,position:anchor,offset:false})):layoutMapMarkers(anchors,bounds,{viewport:{left:0,top:0,right:width,bottom:height},obstacles:furniture});
+    // Give the explicitly selected stop first use of the safe window, without
+    // changing waypoint order, geographic anchors or displayed numbering.
+    const layoutOrder=anchors.map((_,index)=>index),focusedIndex=visiblePins.findIndex(([point])=>point.stopId===selectedStopId);
+    if(focusedIndex>0)layoutOrder.unshift(...layoutOrder.splice(focusedIndex,1));
+    const orderedLayout=driving.active?layoutOrder.map(index=>({anchor:anchors[index],position:anchors[index],offset:false,visible:true,crowded:false})):layoutMapMarkers(layoutOrder.map(index=>anchors[index]),bounds,{viewport:{left:0,top:0,right:width,bottom:height},obstacles:furniture,radius:stopNodes.size?22:16,gap:4,squareTargets:Boolean(stopNodes.size)});
+    const layout=anchors.map((_,index)=>orderedLayout[layoutOrder.indexOf(index)]);
+    const stopBoxes=renderStops(visiblePins,layout,bounds,furniture);
+    renderDiscoveries(width,height,bounds,[...furniture,...stopBoxes]);
     for(const marker of layout){
       if(!marker.offset)continue;
       const [x,y]=marker.anchor,[labelX,labelY]=marker.position;
@@ -531,7 +617,8 @@ export function createRouteMap(container, options = {}) {
   function fit(force=false,discoveryPoints=null,minZoom=MIN_ZOOM) {
     if(driving.active&&!force){schedule();return;}
     const discoveryFit=discoveries.find(item=>item.id===focusedDiscoveryId);
-    const points = (active?(discoveryPoints??(!pickTarget&&discoveries.length?(discoveryFit?[discoveryFit.coordinates]:discoveries.map(item=>item.coordinates)):[origin?.coordinates, ...stops.map(point=>point.coordinates), destination?.coordinates, ...routes.flatMap(route => route.geometry?.type === 'LineString' ? route.geometry.coordinates : [])])):[]).filter(validCoordinates);
+    const stopFit=!pickTarget&&stops.find(item=>item.stopId===focusedStopId);
+    const points = (active?(discoveryPoints??(stopFit?[stopFit.coordinates]:!pickTarget&&discoveries.length?(discoveryFit?[discoveryFit.coordinates]:discoveries.map(item=>item.coordinates)):[origin?.coordinates, ...stops.map(point=>point.coordinates), destination?.coordinates, ...routes.flatMap(route => route.geometry?.type === 'LineString' ? route.geometry.coordinates : [])])):[]).filter(validCoordinates);
     const rect=viewport.getBoundingClientRect();
     const overlays=[...document.querySelectorAll('.journey-sidebar,.journey-panel,.journey-content')].filter(node=>!/** @type {HTMLElement} */(node).hidden).map(node=>node.getBoundingClientRect());
     const insets=safeMapInsets(rect,overlays);
@@ -551,14 +638,14 @@ export function createRouteMap(container, options = {}) {
   function onControl(event) {
     const button = event.target.closest('[data-map]');
     if (!button) return;
-    if (button.dataset.map === 'fit') {pauseDrivingFollow();focusedDiscoveryId='';fit(true);} else changeZoom(button.dataset.map === 'in' ? 1 : -1);
+    if (button.dataset.map === 'fit') {pauseDrivingFollow();clearStopSelection();focusedDiscoveryId='';fit(true,[origin?.coordinates,...stops.map(point=>point.coordinates),destination?.coordinates,...routes.flatMap(route=>route.geometry?.type==='LineString'?route.geometry.coordinates:[])]);} else changeZoom(button.dataset.map === 'in' ? 1 : -1);
   }
   function localPointers() {
     const rect=viewport.getBoundingClientRect();
     return [...pointers.values()].map(point=>[point.x-rect.left,point.y-rect.top]);
   }
   function onPointerDown(event) {
-    if(event.target?.closest?.('[data-discovery-id]'))return;
+    if(event.target?.closest?.('[data-discovery-id],[data-map-stop-id]'))return;
     if(event.button!==0||pointers.size>=2)return;
     pointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
     viewport.setPointerCapture(event.pointerId);
@@ -591,7 +678,7 @@ export function createRouteMap(container, options = {}) {
     }else if(!moved&&event.type==='pointerup')pick(event.clientX,event.clientY);
   }
   function onKey(event) {
-    if(event.target?.closest?.('[data-discovery-id]'))return;
+    if(event.target?.closest?.('[data-discovery-id],[data-map-stop-id]'))return;
     if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key))pauseDrivingFollow();
     const shift = 80 / (currentTileSize * 2 ** zoom);
     if (event.key === '+' || event.key === '=') changeZoom(1);
@@ -619,7 +706,7 @@ export function createRouteMap(container, options = {}) {
   document.querySelectorAll('.journey-panel,.journey-content').forEach(node=>overlayObserver.observe(node));
   schedule();
   return {
-    setActive(value) {active=Boolean(value);if(!active){discoveries=[];selectedDiscoveryId='';focusedDiscoveryId='';syncDiscoveries();pickTarget=null;container.classList.remove('route-map--picking');if(driving.active)resetDriving();}fit();},
+    setActive(value) {active=Boolean(value);if(!active){clearStopSelection();discoveries=[];selectedDiscoveryId='';focusedDiscoveryId='';syncDiscoveries();pickTarget=null;container.classList.remove('route-map--picking');if(driving.active)resetDriving();}fit();},
     setDiscoveries(items,{selectedId='',fit:fitResults=false}={}) {
       if(destroyed)return;
       const next=normalizeDiscoveries(items),identity=values=>JSON.stringify(values.map(({id,kind,coordinates})=>({id,kind,coordinates})));
@@ -633,10 +720,11 @@ export function createRouteMap(container, options = {}) {
       if(destroyed)return;
       const item=discoveries.find(item=>item.id===id);
       if(!item||!active||driving.active||pickTarget)return;
+      clearStopSelection();
       selectedDiscoveryId=id;focusedDiscoveryId=id;fit(false,[item.coordinates]);
     },
     setPoints(from, to) { origin = from && validCoordinates(from.coordinates) ? from : null; destination = to && validCoordinates(to.coordinates) ? to : null; fit(); },
-    setStops(points) {stops=Array.isArray(points)?points.filter(point=>point&&validCoordinates(point.coordinates)).slice(0,8):[];fit();},
+    setStops(points) {stops=normalizeMapStops(points);syncStops();fit();},focusStop,clearStopSelection,
     setRoutes(nextRoutes, selected) { routes = Array.isArray(nextRoutes) ? nextRoutes : []; selectedId = selected || routes[0]?.id || ''; fit(); },
     focusUserLocation(point,accuracyMeters=null) {
       if(!point||!validCoordinates(point.coordinates))return;
@@ -653,12 +741,13 @@ export function createRouteMap(container, options = {}) {
     setDrivingState(value) {
       if(!value?.active){resetDriving();return;}
       const started=!driving.active;
+      pendingStopFocus=null;
       driving={active:true,coordinates:validCoordinates(value.coordinates)?[...value.coordinates]:null,headingDegrees:normalizeDrivingHeading(value.headingDegrees),follow:Boolean(value.follow),tilted:Boolean(value.tilted)};
       pickTarget=null;container.classList.remove('route-map--picking');
       if(driving.follow&&driving.coordinates){center=project(driving.coordinates);if(started)zoom=16;}
       schedule();
     },focusDriving,resetDriving,
-    setPickTarget(target) { pickTarget = active&&!driving.active&&(target === 'origin' || target === 'destination') ? target : null; container.classList.toggle('route-map--picking', Boolean(pickTarget)); schedule(); },
-    destroy() { destroyed = true;closeDiscoveryGroup({restoreFocus:false});discoveries=[];discoveryNodes.clear();clusterNodes.clear();cancelAnimationFrame(frame); observer.disconnect(); overlayObserver.disconnect(); container.removeEventListener('click', onControl); viewport.removeEventListener('pointerdown', onPointerDown); viewport.removeEventListener('pointermove', onPointerMove); viewport.removeEventListener('pointerup', onPointerUp); viewport.removeEventListener('pointercancel', onPointerUp); viewport.removeEventListener('lostpointercapture', onPointerUp); pointers.clear(); viewport.removeEventListener('keydown', onKey); tileNodes.clear(); container.replaceChildren(); container.classList.remove('route-map', 'route-map--picking', 'route-map--unavailable','route-map--driving','route-map--following','route-map--perspective'); }
+    setPickTarget(target) { pickTarget = active&&!driving.active&&(target === 'origin' || target === 'destination') ? target : null;if(pickTarget)pendingStopFocus=null; container.classList.toggle('route-map--picking', Boolean(pickTarget)); schedule(); },
+    destroy() { destroyed = true;closeDiscoveryGroup({restoreFocus:false});selectedStopId='';focusedStopId='';pendingStopFocus=null;document.removeEventListener?.('focusin',onStopFocusChange);stopNodes.clear();discoveries=[];discoveryNodes.clear();clusterNodes.clear();cancelAnimationFrame(frame); observer.disconnect(); overlayObserver.disconnect(); container.removeEventListener('click', onControl); viewport.removeEventListener('pointerdown', onPointerDown); viewport.removeEventListener('pointermove', onPointerMove); viewport.removeEventListener('pointerup', onPointerUp); viewport.removeEventListener('pointercancel', onPointerUp); viewport.removeEventListener('lostpointercapture', onPointerUp); pointers.clear(); viewport.removeEventListener('keydown', onKey); tileNodes.clear(); container.replaceChildren(); container.classList.remove('route-map', 'route-map--picking', 'route-map--unavailable','route-map--driving','route-map--following','route-map--perspective'); }
   };
 }

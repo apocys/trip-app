@@ -1,0 +1,366 @@
+{
+  "verifiedAt": "2026-10-02T10:14:46.312674+00:00",
+  "status": "pass",
+  "unitTests": {
+    "passed": 866,
+    "failed": 0,
+    "skipped": 0,
+    "new": 21
+  },
+  "browserGroups": 78,
+  "actualApp": "planned-stop-map-verification.json",
+  "retainedSuites": [
+    {
+      "report": "discovery-cluster-browser-report.json",
+      "checkedAt": "2026-10-02T10:00:42.090Z",
+      "groups": 17,
+      "checks": [
+        {
+          "name": "Dense reports partition without collisions",
+          "result": "pass"
+        },
+        {
+          "name": "Chooser preserves each reported station",
+          "result": "pass"
+        },
+        {
+          "name": "Native keyboard and Escape return focus",
+          "result": "pass"
+        },
+        {
+          "name": "Backdrop and close restore the opener",
+          "result": "pass"
+        },
+        {
+          "name": "Chooser dispatches the exact selected station",
+          "result": "pass"
+        },
+        {
+          "name": "Stable geometry preserves station and cluster nodes",
+          "result": "pass"
+        },
+        {
+          "name": "Open chooser translation preserves the selected row",
+          "result": "pass"
+        },
+        {
+          "name": "Explicit group zoom expands the road map",
+          "result": "pass"
+        },
+        {
+          "name": "Coincident reports remain individually reachable",
+          "result": "pass"
+        },
+        {
+          "name": "Charging groups preserve individual power uncertainty",
+          "result": "pass"
+        },
+        {
+          "name": "Furniture and offscreen points are hidden rather than relocated",
+          "result": "pass"
+        },
+        {
+          "name": "Explicit focus shows only the actual station anchor",
+          "result": "pass"
+        },
+        {
+          "name": "Changed context closes and clears the chooser",
+          "result": "pass"
+        },
+        {
+          "name": "EN/FR touch layouts keep every option reachable",
+          "result": "pass"
+        },
+        {
+          "name": "Actual Explore cards and offline context integrate",
+          "result": "pass"
+        },
+        {
+          "name": "Offline shell caches rendering but excludes reports",
+          "result": "pass"
+        },
+        {
+          "name": "No hidden routing or location calls",
+          "result": "pass"
+        }
+      ]
+    },
+    {
+      "report": "discovery-browser-report.json",
+      "checkedAt": "2026-10-02T10:00:44.736Z",
+      "groups": 12,
+      "checks": [
+        {
+          "name": "Explicit discovery only",
+          "result": "pass"
+        },
+        {
+          "name": "Source and price uncertainty guards",
+          "result": "pass"
+        },
+        {
+          "name": "Fuel card to map and marker to card",
+          "result": "pass"
+        },
+        {
+          "name": "Projection and stable keyboard nodes",
+          "result": "pass"
+        },
+        {
+          "name": "Language changes preserve chosen map camera",
+          "result": "pass"
+        },
+        {
+          "name": "Fuel clears on loading, cancel, context and sample",
+          "result": "pass"
+        },
+        {
+          "name": "Charging markers follow same-point filters",
+          "result": "pass"
+        },
+        {
+          "name": "Charging interaction and current-filter acceptance",
+          "result": "pass"
+        },
+        {
+          "name": "English/French touch layouts",
+          "result": "pass"
+        },
+        {
+          "name": "Connectivity loss clears reports immediately",
+          "result": "pass"
+        },
+        {
+          "name": "Offline excludes reported station locations",
+          "result": "pass"
+        },
+        {
+          "name": "Runtime and GPS",
+          "result": "pass"
+        }
+      ]
+    },
+    {
+      "report": "driving-browser-report.json",
+      "checkedAt": "2026-10-02T10:00:40.765Z",
+      "groups": 11,
+      "checks": [
+        {
+          "name": "Google and ordered external app navigation first",
+          "result": "pass"
+        },
+        {
+          "name": "Organic Maps requires actual map points",
+          "result": "pass"
+        },
+        {
+          "name": "Absent Organic app cannot send driver to a wrong web location",
+          "result": "pass"
+        },
+        {
+          "name": "Optional simulated provider road replay",
+          "result": "pass"
+        },
+        {
+          "name": "Replay controls, local voice and ordered waypoint gate",
+          "result": "pass"
+        },
+        {
+          "name": "Background replay pauses",
+          "result": "pass"
+        },
+        {
+          "name": "English/French app selection and replay layouts",
+          "result": "pass"
+        },
+        {
+          "name": "Preview invalidation and missing maneuvers",
+          "result": "pass"
+        },
+        {
+          "name": "Old-preview guard keeps map apps usable",
+          "result": "pass"
+        },
+        {
+          "name": "Offline shell restores no replay or device tracking",
+          "result": "pass"
+        },
+        {
+          "name": "Runtime and device isolation",
+          "result": "pass"
+        }
+      ]
+    },
+    {
+      "report": "stops-browser-report.json",
+      "checkedAt": "2026-10-02T10:00:58.951Z",
+      "groups": 15,
+      "checks": [
+        {
+          "name": "Explicit address stops invalidate estimates",
+          "result": "pass"
+        },
+        {
+          "name": "Ordered roads and provider legs",
+          "result": "pass"
+        },
+        {
+          "name": "Planned driving days follow overnight stops",
+          "result": "pass"
+        },
+        {
+          "name": "Planned stay details preserve fresh estimates",
+          "result": "pass"
+        },
+        {
+          "name": "User-reported reservation protections",
+          "result": "pass"
+        },
+        {
+          "name": "Changed party preserves reservation history",
+          "result": "pass"
+        },
+        {
+          "name": "Driving days include the final leg",
+          "result": "pass"
+        },
+        {
+          "name": "Numbered map stops and responsive cards",
+          "result": "pass"
+        },
+        {
+          "name": "Every navigation segment shared",
+          "result": "pass"
+        },
+        {
+          "name": "Device history excludes quote payloads",
+          "result": "pass"
+        },
+        {
+          "name": "Provider failure and late-route race",
+          "result": "pass"
+        },
+        {
+          "name": "Sample separation preserves precise stops",
+          "result": "pass"
+        },
+        {
+          "name": "Offline stop history",
+          "result": "pass"
+        },
+        {
+          "name": "Editor canonical replacement and strict input boundary",
+          "result": "pass"
+        },
+        {
+          "name": "Runtime and provider boundary",
+          "result": "pass"
+        }
+      ]
+    },
+    {
+      "report": "overnight-journeys-trip-verification.json",
+      "checkedAt": "2026-10-02T10:00:56.218Z",
+      "groups": 14,
+      "checks": [
+        {
+          "name": "Ordinary trip collects two explicit independent quoted nights",
+          "result": "pass"
+        },
+        {
+          "name": "Build creates two whole journeys atomically and leaves the base untouched",
+          "result": "pass"
+        },
+        {
+          "name": "Compare resolves both exact source quotes and retains uncertainty",
+          "result": "pass"
+        },
+        {
+          "name": "Bilingual actual-app controls and comparison layouts",
+          "result": "pass"
+        },
+        {
+          "name": "Apply updates the actual ordered map, both selectors and navigation",
+          "result": "pass"
+        },
+        {
+          "name": "Subsequent Keep retains both applied source quotes",
+          "result": "pass"
+        },
+        {
+          "name": "Offline saved history strips private quotes",
+          "result": "pass"
+        },
+        {
+          "name": "Guest changes invalidate both nights without querying",
+          "result": "pass"
+        },
+        {
+          "name": "Later route failure publishes no partial journey",
+          "result": "pass"
+        },
+        {
+          "name": "Cancel and departure changes reject late results",
+          "result": "pass"
+        },
+        {
+          "name": "Offline and page lifecycle withdraw unfinished work",
+          "result": "pass"
+        },
+        {
+          "name": "Real source expiry cancels a held complete batch",
+          "result": "pass"
+        },
+        {
+          "name": "Zero-night and single-night journeys have distinct bounded behavior",
+          "result": "pass"
+        },
+        {
+          "name": "Explicit insertion preserves a break, confirmed night and partial draft",
+          "result": "pass"
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "syntaxJsonSourceHygiene": {
+      "status": "pass",
+      "files": 214
+    },
+    "typecheck": "pass",
+    "build": "pass",
+    "whitespace": "pass"
+  },
+  "sourceHashes": {
+    "public/app.js": "76b0f505601a53b35d4f99a5800964aecb467db568b2c32360ae7125618e7b65",
+    "public/index.html": "6fc3059db7fc5ab730a9de59f8d656628c6d717fd98c7001e0ea6d29b8ed08c0",
+    "public/locations.mjs": "c7dc832e067bd6e39c040f40cb2759b5cb28fd994317492416d5a7658486a3fc",
+    "public/location-i18n.mjs": "51c210fe27216f7635a501c6b9ced256908efed70cfac41eda5a5327c722ecc1",
+    "public/map.mjs": "ba38d3825f95ca66593cad44ea38e4fc7a78ec3a95c80c851922a7194f2fa943",
+    "public/map.css": "f6d9179b83e4279a52d1e82ecd36db8f9079735bffb5de8779d818fa00d7ee24",
+    "public/trip-stops.mjs": "3847ea88ef2028b448de06f3094d16da1afa6e5d018cb3ffb1a23f101ef62c48",
+    "public/trip-stops-ui.mjs": "1f9136484bb588f8347b863da5a26f44dbd5d61aadc676d83c6867cb7f3faaee",
+    "public/trip-stops.css": "a0330474ba7eb87e26fb06185dbc634af4a528e2ca75adc971c39983d28d1255",
+    "public/trip-stops-i18n.mjs": "65450712e4179ba5caa6fd79612f2c729878712ab462f3bbc6c3e21d66766da4",
+    "public/navigation.mjs": "672dea08fea78cac28fe14c12db43947a42654f61518d3b2208baad4b56b0e65",
+    "public/route-drafts.mjs": "8f203d6cbbc3d3e5d38f177bd9a0e47869aaabf10402d7513b54045aed6a309e",
+    "public/trip-schedule.mjs": "8e7cac29dfbf14601f88e1dc64c095ba6467251d5af342771b0a49cee8734ed8",
+    "public/trip-schedule-ui.mjs": "e92bdeb17d570e8f394f0976e63cf2fe4e5489c49790e7b1efb107cdfa0f8968",
+    "public/live-planner.mjs": "69a271080f8b86a5dbd7d5ae2a96fb653f9ec8e448c27e49cc07a73c1abcf5e7",
+    "public/sw.js": "9c8be25e82ad7e03cba7cde97e891aeb3871db474c5ef78760c143f7307004bf",
+    "server/app.mjs": "cbc6c8e07f8ec3296fbc0135917f2717b6e9d3c3eedfd1fb4c558ddc32aa78ec",
+    "server/live-trip.mjs": "f538eae03ba0c524864bb1802266b1dcbdde7e88768205f45fe1be95e5fddc2a",
+    "server/geography.mjs": "ca36c3f4e00533de08398db29c65c6f46ecf59426c52423cac6fdd940c5f7355",
+    "server/hotels.mjs": "66ef1292f848ff05749c214e01f663e78d643f28cdbc753d3828539c3d64f370",
+    "shared/road-stops.mjs": "f7dd4f10c434d8cbbea7a968ea3bb39408af11bb249bd1bd98dc57cf71f1a439",
+    "scripts/planned-stop-map-e2e.mjs": "470595bf3fda5e9e6905618a3a7a3283c1b0f19a11f52dd2981c0ecefbffce0b",
+    "scripts/fixtures/planned-stop-map-e2e.mjs": "1ef4d3ca02f657e618891710c922c9a7822d6a0f456680d5e3e9bd3197787046"
+  },
+  "distributionSmoke": "planned-stop-map-distribution-smoke.json",
+  "visualVerdict": "planned-stop-map-visual-verdict.json",
+  "limits": [
+    "Synthetic acceptance suppliers and blocked external imagery.",
+    "No receiving map-app launch or physical-phone test in these browser suites.",
+    "No production deployment or paid activation; readiness remains 503."
+  ]
+}

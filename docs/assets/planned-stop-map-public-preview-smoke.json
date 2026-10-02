@@ -1,0 +1,26 @@
+{
+  "observedAt": "2026-10-02T10:07:10.844Z",
+  "scope": "Manual observation in the existing local development preview, using public IGN addresses and OSRM/FOSSGIS reference routing.",
+  "origin": "Place Bellecour, 69002 Lyon",
+  "break": "Place du March\u00e9, 26200 Mont\u00e9limar",
+  "destination": "Place Castellane, 13006 Marseille",
+  "orderedRoad": {
+    "distanceKm": 316.8,
+    "drivingTime": "3 h 44 min"
+  },
+  "observations": [
+    "Actual map tiles, road geometry and A/1/B markers displayed.",
+    "Card pin action focused the matching numbered map button.",
+    "Numbered map button opened and focused the exact Mont\u00e9limar stop heading.",
+    "Fit route restored the ordered whole-trip view."
+  ],
+  "gpsRequested": false,
+  "bookingOrCallLaunched": false,
+  "externalNavigationLaunched": false,
+  "limits": [
+    "Development reference routing, not production-entitled routing or live traffic.",
+    "Trip costs, entrance/access and actual rest are unconfirmed.",
+    "No physical-device or receiving-app guidance acceptance.",
+    "No screenshot file or actual-preview console-error audit is claimed."
+  ]
+}

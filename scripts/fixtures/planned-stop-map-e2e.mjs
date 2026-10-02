@@ -1,0 +1,32 @@
+/** TEST ONLY planned-stop suppliers behind unmodified createApp. No upstream accounts, clocks or app-state injection. Synthetic co-located hotel addresses are deliberately distinct. */
+import {createApp} from '../../server/app.mjs';
+import {createLiveTripServices} from '../../server/live-trip.mjs';
+import {validateHotelQuery,HOTEL_SOURCE,HOTEL_DETAILS_SOURCE} from '../../server/hotels.mjs';
+import {ROUTE_SOURCE} from '../../server/geography.mjs';
+import {angle,vector,R} from '../../shared/road-areas.mjs';
+const day=n=>{const date=new Date();date.setUTCDate(date.getUTCDate()+n);return date.toISOString().slice(0,10);};
+export const dates={departure:day(2),second:day(3),end:day(4)},party={adults:2,children:1,rooms:1};
+export const origin={label:'TEST ONLY — Departure avenue',coordinates:[2,48]},destination={label:'TEST ONLY — Arrival avenue',coordinates:[6,44]};
+export const pause={label:'TEST ONLY — 25 Market street, food pause',coordinates:[4.0001,46]},fixed={label:'TEST ONLY — Confirmed stay',coordinates:[5.7,44.3]};
+export const venues=[0,1].map(night=>[0,1].map(option=>({id:`test-only-night-${night}-hotel-${option}`,name:`TEST ONLY — Night ${night+1} ${option?'Riverside':'Garden'}`,address:`TEST ONLY — ${10+option} overnight avenue, area ${night+1}`,coordinates:[2+4*(night+1)/3+option*.01,48-4*(night+1)/3],phone:`+3312345678${night*2+option}`,sourceUrl:HOTEL_DETAILS_SOURCE})));
+const metres=a=>a.slice(1).reduce((sum,p,i)=>sum+angle(vector(a[i]),vector(p))*R,0);
+export async function startPlannedStopMapFixture(){
+ const calls={roads:[],roadTimes:[],hotels:[],details:[],comparisons:[],geocodes:[],unexpected:0},state={hours:13,crowded:false,rateAgeMs:0,roadAgeMs:0,failNext:false,failAtRoad:null,hold:null};
+ const forbidden=async()=>{calls.unexpected++;throw new Error('Unexpected provider call in TEST ONLY overnight journeys');};
+ const services=createLiveTripServices({env:{},budget:{reserve:forbidden,status:async()=>({enabled:false})},hotels:{capabilities:()=>(/** @type {any} */({configured:true,sandbox:false})),query:async input=>{
+  calls.hotels.push(structuredClone(input));const query=validateHotelQuery(input),night=query.checkin===dates.second?1:0;
+  const reported=venues[night].map(hotel=>({...hotel,coordinates:state.crowded?[4,46]:hotel.coordinates}));
+  return {...query,status:'ready',environment:'production',sandbox:false,fetchedAt:new Date(Date.now()-state.rateAgeMs).toISOString(),sourceUrl:HOTEL_SOURCE,recommendation:null,hotels:reported.map((hotel,index)=>({...hotel,sandbox:false,photos:[],offers:[{id:`test-only-offer-${night}-${index}`,roomName:'TEST ONLY — Family room',checkin:query.checkin,checkout:query.checkout,nights:query.nights,occupancies:query.occupancies,occupancyConfirmed:true,sandbox:false,refundableTag:'RFN',cancellationPolicies:[],price:{complete:true,status:'complete-provider-quote',currency:'EUR',basis:'whole-stay-all-requested-rooms',totalCents:10000+night*2000+index*3000,retailTotalCents:10000+night*2000+index*3000,publicPriceCents:10000+night*2000+index*3000,providerPublicSubtotalCents:10000+night*2000+index*3000,excludedTaxesAndFeesCents:0,taxesAndFees:[]}}]}))};
+ },detail:forbidden},tolls:{capabilities:()=>(/** @type {any} */({configured:false})),query:forbidden},evPrices:{capabilities:()=>(/** @type {any} */({configured:false})),query:forbidden},vehicleCatalog:{query:forbidden}});
+ const compare=services.itineraryComparison;services.itineraryComparison=async(input,options)=>{calls.comparisons.push(structuredClone(input));return compare(input,options);};
+ const geographyProvider={geocode:async query=>{calls.geocodes.push(query);return {status:'ready',source:ROUTE_SOURCE,candidates:[{...(query.includes('Departure')?origin:query.includes('Arrival')?destination:query.includes('Confirmed')?fixed:pause),id:'test-only-point',source:ROUTE_SOURCE}]};},route:async input=>{
+  calls.roads.push(structuredClone(input));calls.roadTimes.push(Date.now());if(state.hold)await state.hold.promise;if(state.failNext||state.failAtRoad===calls.roads.length){state.failNext=false;return {status:'unavailable',source:ROUTE_SOURCE,routes:[]};}
+  const stops=[input.origin,...(input.waypoints??[]),input.destination],coords=stops.map(p=>p.coordinates),distanceMeters=Math.round(metres(coords)),durationSeconds=state.hours*3600+((input.waypoints??[]).some(p=>venues.flat().some(v=>JSON.stringify(v.coordinates)===JSON.stringify(p.coordinates)&&v.id.endsWith('-1')))?600:0),count=stops.length-1;
+  const legs=Array.from({length:count},(_,i)=>({distanceMeters:i===count-1?distanceMeters-Math.floor(distanceMeters/count)*(count-1):Math.floor(distanceMeters/count),durationSeconds:i===count-1?durationSeconds-Math.floor(durationSeconds/count)*(count-1):Math.floor(durationSeconds/count)}));
+  const steps=legs.flatMap((leg,i)=>([{...leg,legIndex:i,stepIndex:0,name:'TEST ONLY road',ref:'',destinations:'',geometry:{type:'LineString',coordinates:[coords[i],coords[i+1]]},maneuver:{type:'depart',modifier:null,location:coords[i],bearingBefore:135,bearingAfter:135,exit:null},lanes:[]},{distanceMeters:0,durationSeconds:0,legIndex:i,stepIndex:1,name:'TEST ONLY arrival',geometry:{type:'LineString',coordinates:[coords[i+1],coords[i+1]]},maneuver:{type:'arrive',location:coords[i+1]},lanes:[]}]));
+  return {status:'ready',...input,waypoints:input.waypoints??[],source:ROUTE_SOURCE,providerMode:'reference',dataMode:'provider-reference',fetchedAt:new Date(Date.now()-state.roadAgeMs).toISOString(),routes:[{id:'test-only-journey-'+calls.roads.length,distanceMeters,durationSeconds,geometry:{type:'LineString',coordinates:coords},legs,guidance:{status:'ready',provider:'TEST ONLY',steps}}]};
+ }};
+ const server=createApp({env:{},apiLimit:2000,liveServices:services,vehicleCatalog:{query:forbidden},geographyProvider,fuelProvider:{query:async()=>({status:'no-data',stations:[]})},chargingProvider:{query:async()=>({status:'no-data',stations:[]})},placesProvider:async()=>[]});
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',()=>resolve(undefined)));const base=`http://127.0.0.1:${(/** @type {import('node:net').AddressInfo} */(server.address())).port}`;
+ return {base,calls,state,hold(){let release;const promise=new Promise(resolve=>{release=resolve;});state.hold={promise,release:()=>{state.hold=null;release(undefined);}};return state.hold;},async close(){server.closeAllConnections();await new Promise(resolve=>server.close(()=>resolve(undefined)));}};
+}

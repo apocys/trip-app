@@ -98,6 +98,15 @@ function openDiscoveryCard(id){
   card?.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
   const heading=card?.querySelector('h4');if(heading instanceof HTMLElement)heading.focus({preventScroll:true});
 }
+function openPlannedStopCard(id){
+  if(planningMode!=='precise'||!tripStops?.getStops().some(stop=>stop.id===id))return;
+  showView('planner');tripStops.focusStop(id);
+}
+function showPlannedStopOnMap(id){
+  if(planningMode!=='precise'||!tripStops?.getStops().some(stop=>stop.id===id))return;
+  tripStops.selectStop(id);setSheetExpanded(false);
+  precisePlanner.focusStop(id,{focusButton:true});
+}
 const storageKey = 'miloroute.saved-trips.v1';
 
 function t(key) { return (key==='areaPlanBreak'?areaComparisonMessages[language][key]:key==='stayCompareProperty'?stayComparisonMessages[language][key]:undefined) ?? energyPlanMessages[language][key] ?? scheduleMessages[language][key] ?? drivingMessages[language][key] ?? chargingPlanningMessages[language][key] ?? fuelMessages[language][key] ?? tripStopMessages[language][key] ?? liveMessages[language][key] ?? evMessages[language][key] ?? shellMessages[language][key] ?? mobileMessages[language][key] ?? locationMessages[language][key] ?? messages[language][key] ?? key; }
@@ -425,7 +434,7 @@ function currentItineraryPlan() {
 function initializePreciseExperience() {
   watchVisualFallbacks();
   let stopsFingerprint=tripStopsFingerprint([]);
-  tripStops=createTripStops({container:element('trip-stops'),t,getLanguage:()=>language,getParty:()=>formRequest().party,getDepartureDate:()=>formRequest().departureDate,getDailyHours:()=>Number(formRequest().preferences.maxDailyDrivingHours),getContinuousMinutes:()=>Number(formRequest().preferences.maxContinuousDrivingMinutes),onFeedback:feedback,onChange:stops=>{
+  tripStops=createTripStops({container:element('trip-stops'),t,getLanguage:()=>language,getParty:()=>formRequest().party,getDepartureDate:()=>formRequest().departureDate,getDailyHours:()=>Number(formRequest().preferences.maxDailyDrivingHours),getContinuousMinutes:()=>Number(formRequest().preferences.maxContinuousDrivingMinutes),onShowOnMap:showPlannedStopOnMap,onFeedback:feedback,onChange:stops=>{
     const next=tripStopsFingerprint(stops),changed=next!==stopsFingerprint;stopsFingerprint=next;
     precisePlanner?.refreshStops({invalidateRoad:changed});fuelSearch?.refreshContext();fuelDetours?.sync();refreshChargingContext();
     tripSchedule?.render();energyPlanner?.setSnapshot(planningMode==='precise'?precisePlanner?.snapshot():null);if(changed)feedback(t('stopRouteChanged'));
@@ -437,7 +446,7 @@ function initializePreciseExperience() {
     try{openNavigationHandoffs(buildNavigationHandoffs({origin:snapshot.origin,destination:point}));}catch{toast(t('locationMissing'));}
   },onStayAreas:areas=>overnightJourneys?.setStayAreas(areas),onHotelGuestsChange:()=>overnightJourneys?.clearGuestQuotes(),onHotelQuotes:(data,query)=>{itineraryComparison?.setHotelQuotes(data,query);overnightAlternatives?.setHotelQuotes(data,query);overnightJourneys?.setHotelQuotes(data,query);},onAddStay:candidate=>tripStops.addStay(candidate),onCompareStay:candidate=>{stayComparison?.prepareStay(candidate);showView('planner');setSheetExpanded(true);element('stay-comparison').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}});
   evQuotes=createEvQuotes({container:element('ev-quotes'),t,getLanguage:()=>language,onData:data=>energyPlanner.setEvResult(data)});evQuotes.render();
-  precisePlanner=createPrecisePlanner({t,onDiscoverySelected:openDiscoveryCard,getLanguage:()=>language,getPreferences:()=>formRequest().preferences,getStops:()=>tripStops.getStops(),onFeedback:feedback,
+  precisePlanner=createPrecisePlanner({t,onDiscoverySelected:openDiscoveryCard,onStopSelected:openPlannedStopCard,getLanguage:()=>language,getPreferences:()=>formRequest().preferences,getStops:()=>tripStops.getStops(),onFeedback:feedback,
     onBusy:(busy,destination)=>{
       if(planningMode!=='precise')return;
       /** @type {HTMLButtonElement} */(form.querySelector('button[type="submit"]')).disabled=busy;

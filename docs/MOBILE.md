@@ -6,6 +6,8 @@ Between stops, compact address cards apply the chosen pause preference to source
 
 Trip timing adds explicitly chosen start/date/zone, pause minutes and next departures after stays. Compact clocks include dates; elapsed and driving times stay separate. Missing/conflicting inputs block later arrivals. Pause fields use a numeric keyboard without wheel-sensitive spinners, controls have 44px targets and motion respects reduced-motion preferences. Edits retain focused inputs and make no provider/GPS requests. Saved timings are local assumptions; offline source clocks remain historical. Paris/Madrid/London/UTC are explicit pilot zones. Physical date-keyboard behavior, automatic venue zones, opening/check-in windows and actual rest/arrival validation remain open.
 
+Planned hotel/break pins now open their existing address/contact cards. Card pin buttons return to the same map point; 44px targets, native keyboard order and selected focus follow stable stop IDs through reordering. Selection preserves unsaved edits and makes no provider/GPS call, including historical offline stops. [Interaction contract](PLANNED-STOP-MAP.md).
+
 ## Planned native map SDKs
 
 The [native map SDK roadmap](NATIVE-MAP-ROADMAP.md) adds a planned Android Google Maps/Yandex evaluation and an iOS MapKit (`MKMapView`) prototype for the planning map. These SDKs are not installed or active. The external driving handoff remains the release scope.
