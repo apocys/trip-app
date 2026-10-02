@@ -308,6 +308,8 @@ Run `scripts/overnight-trip-e2e.mjs` with existing Playwright for the complete a
 
 The physical iPhone was reachable during the initial preflight; its tunnel was disconnected at the later audit. Both the Manual attempt and one bounded Automatic-signing recovery failed with existing material. Automatic selection removed the profile-mode conflict, but Xcode still rejected the unexpired development certificate; the cause remains unverified. Supply usable approved development signing material, restore device connectivity and configure an exact reachable HTTPS origin. Do not treat profile metadata or a certificate listing as successful signing. [Manual failure](assets/ios-physical-development-signing.json), [Automatic recovery failure](assets/ios-physical-auto-development-signing.json) and [native checkpoint](NATIVE.md#physical-device-and-development-signing-preflight--2-october-2026) preserve the distinction; no provisioning update, phone install or launch was requested. Xcode background network activity was not measured.
 
+The later [read-only diagnosis](assets/ios-development-revocation-audit.json) proves offline/local revocation rejection of that exact cached development certificate (`CSSMERR_TP_CERT_REVOKED`), despite unexpired dates and a listed private-key pair. A live Apple revocation check and private-key signing operation were not performed. Replace/select usable approved signing material through the owner's Apple/Xcode workflow; do not override trust or revocation. No account, keychain, provisioning or device state changed during diagnosis.
+
 
 ### Ordinary road-and-stay acceptance
 

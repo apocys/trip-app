@@ -1,0 +1,68 @@
+{
+  "scope": "Read-only local diagnosis of the exact cached development certificate rejected by the ordinary iOS device build",
+  "auditedAt": "2026-10-02T09:00:45.098969+00:00",
+  "result": "LOCAL_CACHED_REVOCATION_REJECTION_PROVED",
+  "bundleIdentifier": "com.apocys.miloroute",
+  "exactXcodeRejectedCertificateMatchesCachedProfileLeaf": true,
+  "bindingMethod": "Compare the private Xcode-reported certificate serial with the existing cached profile leaf serial; compare the leaf fingerprint with the matching keychain identity entry. Values remain private.",
+  "cachedProfileBundleMatch": "wildcard",
+  "certificateValidityAsObserved": {
+    "notBeforeUTC": "2026-08-10T14:34:59Z",
+    "notAfterUTC": "2027-08-10T14:34:58Z",
+    "dateUnexpired": true
+  },
+  "profileValidityAsObserved": {
+    "expirationUTC": "2027-08-26T11:39:02Z",
+    "dateUnexpired": true
+  },
+  "certificatePrivateKeyPairPresentInIdentityEnumeration": true,
+  "privateKeyReadExportedOrSigningOperationTested": false,
+  "checks": [
+    {
+      "commandSemantics": "security verify-cert -c <exact-cached-public-leaf> -p codeSign -L -R offline -v",
+      "exitCode": 1,
+      "statusCodes": [
+        "CSSMERR_TP_CERT_REVOKED"
+      ],
+      "localCertificatesOnly": true,
+      "cachedRevocationResponsesOnly": true
+    },
+    {
+      "commandSemantics": "security find-identity -p codesigning; inspect only the exact matching entry",
+      "exitCode": 0,
+      "matchingEntryStatusCodes": [
+        "CSSMERR_TP_CERT_REVOKED"
+      ],
+      "certificatePrivateKeyPairListed": true
+    },
+    {
+      "commandSemantics": "security find-identity -v -p codesigning; inspect only the exact matching entry",
+      "exitCode": 0,
+      "matchingEntryStatusCodes": [
+        "CSSMERR_TP_CERT_REVOKED"
+      ],
+      "matchingEntryPresent": true,
+      "entryPresenceDoesNotProveUsableSigning": true
+    },
+    {
+      "commandSemantics": "openssl x509 -inform DER -in <exact-cached-public-leaf> -noout -dates -checkend 0",
+      "exitCode": 0,
+      "dateUnexpired": true
+    }
+  ],
+  "provedCause": "The exact cached leaf rejected by Xcode is also rejected by local/offline code-signing trust as revoked. This explains why unexpired certificate dates and identity enumeration did not establish usable cached signing.",
+  "limits": [
+    "No live Apple revocation or account eligibility query was made.",
+    "Private-key pairing was observed in identity metadata; a private-key signing operation was not tested.",
+    "This audit performed no build retry, signing, installation or physical runtime acceptance."
+  ],
+  "operatorRemedy": "Obtain or select a fresh approved, valid Apple Development signing identity through the owner-controlled Apple/Xcode account workflow, and a compatible development profile referencing that valid certificate and the intended phone. Preserve other signing material; do not override local trust or bypass revocation. Revalidate the replacement before another build.",
+  "keychainTrustAccountsProvisioningOrDeviceStateModified": false,
+  "credentialNetworkCallsRequested": false,
+  "localTrustBypassAttempted": false,
+  "buildRetried": false,
+  "installed": false,
+  "launched": false,
+  "privateSigningAndDeviceIdentifiersExcluded": true,
+  "productionReady": false
+}
