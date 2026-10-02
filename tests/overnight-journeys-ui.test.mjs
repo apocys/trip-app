@@ -1,0 +1,139 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {collectOvernightJourneyQuotes,overnightJourneyContext,createOvernightJourneys} from '../public/overnight-journeys-ui.mjs';
+import {overnightJourneysMessages} from '../public/overnight-journeys-i18n.mjs';
+import {liveHotelRoadContext} from '../public/live-planner.mjs';
+const time=Date.parse('2026-10-02T08:00:00Z'),iso=offset=>new Date(time+offset).toISOString();
+const party={adults:2,children:1,rooms:1},point=(label,coordinates)=>({label,coordinates});
+function current(){
+ const stops=[],schedule={version:1,timeZone:'Europe/Paris',departureTime:'09:00',stops:[]};
+ const result={status:'ready',dataMode:'provider-reference',providerMode:'configured',sandbox:false,source:{name:'OSRM · configured road service',url:'https://project-osrm.org/'},quoteToken:'r'.repeat(32),fetchedAt:iso(0),quoteExpiresAt:iso(900000),origin:point('TEST ONLY Paris',[2,48]),destination:point('TEST ONLY Lyon',[3,49]),waypoints:[],routes:[{id:'road-one',distanceMeters:400000,durationSeconds:72000,geometry:{type:'LineString',coordinates:[[2,48],[3,49]]},legs:[{distanceMeters:400000,durationSeconds:72000}]}]};
+ return {mode:'roads-stays',snapshot:{origin:result.origin,destination:result.destination,historical:false,selectedRouteId:'road-one',stops,result},journey:{road:{quoteToken:result.quoteToken,routeId:'road-one'},context:{departureDate:'2026-10-02',schedule,party,stops}},settings:{departureDate:'2026-10-02',party},schedule,sourceExpiry:iso(900000),energyDraft:{joint:false,capacity:'',stops:[]},staySelections:{}};
+}
+function areas(value=current()){return {roadIdentity:liveHotelRoadContext(value.snapshot,{now:time}).identity,expiry:time+900000,anchors:[1,2].map(day=>({day,kind:'overnight-anchor',coordinates:[2+day/3,48+day/3],checkin:`2026-10-0${day+1}`,checkout:`2026-10-0${day+2}`,anchorToken:String(day).repeat(32),anchorExpiresAt:iso(900000)}))};}
+function query(day=1){return {anchorToken:String(day).repeat(32),checkin:`2026-10-0${day+1}`,checkout:`2026-10-0${day+2}`,adults:2,rooms:1,children:[7],guestNationality:'FR'};}
+function rates(day=1){const request=query(day);return {status:'ready',sandbox:false,environment:'production',quoteToken:(day===1?'h':'j').repeat(32),quoteExpiresAt:iso(600000),fetchedAt:iso(0),roadExpiresAt:iso(900000),hotels:[{id:`hotel-${day}`,name:`TEST ONLY Hotel ${day}`,address:'Test street',phone:'+33123456789',sourceUrl:'https://example.com/hotel',coordinates:[2+day/4,48+day/4],sandbox:false,offers:[{id:`offer-${day}`,roomName:'Family room',checkin:request.checkin,checkout:request.checkout,occupancyConfirmed:true,sandbox:false,price:{complete:true,totalCents:10000*day,currency:'EUR'}}]}]};}
+const collect=(records,result,request=query(),value=current(),area=areas(value),now=time)=>collectOvernightJourneyQuotes(records,result,request,area,value,{now});
+
+test('source areas support zero-to-two complete nights without placeholder stays or energy data',()=>{
+ const value=current(),before=structuredClone(value),context=overnightJourneyContext(value,areas(value),{now:time});
+ assert.equal(context.reason,'');assert.equal(context.nights.length,2);assert.ok(context.nights.every(row=>row.stay===null));assert.deepEqual(value,before);
+ for(const mutate of [a=>a.roadIdentity='wrong',a=>a.expiry=time,a=>a.expiry=time+900001]){const area=areas(value);mutate(area);assert.equal(overnightJourneyContext(value,area,{now:time}).reason,'need');}
+ for(const mutate of [a=>a.anchors[0].checkin='2026-10-03',a=>a.anchors[1].day=3,a=>a.anchors[1].anchorToken=a.anchors[0].anchorToken,a=>a.anchors[0].anchorExpiresAt=iso(0)]){const area=areas(value);mutate(area);assert.equal(overnightJourneyContext(value,area,{now:time}).reason,'mismatch');}
+ const advanced=current();advanced.energyDraft.joint=true;assert.equal(overnightJourneyContext(advanced,areas(),{now:time}).reason,'advanced');
+});
+test('exact existing stay is read only; outside, overlapping or party-mismatched stays are refused',()=>{
+ const value=current(),stay={id:'locked',point:point('TEST ONLY Locked hotel',[2.25,48.25]),kind:'stay',reservation:'confirmed',checkin:query().checkin,checkout:query().checkout,party,phone:null,sourceUrl:null};
+ value.snapshot.stops=[stay];value.snapshot.result.waypoints=[stay.point];value.snapshot.result.routes[0].legs=[{distanceMeters:200000,durationSeconds:36000},{distanceMeters:200000,durationSeconds:36000}];
+ const area=areas(value),context=overnightJourneyContext(value,area,{now:time});assert.deepEqual(context.nights[0].stay,stay);assert.equal(context.nights[1].stay,null);assert.equal(stay.reservation,'confirmed');
+ for(const mutate of [s=>s.party={...party,adults:3},s=>s.checkout='2026-10-04',s=>{s.checkin='2026-10-04';s.checkout='2026-10-05';}]){const next=structuredClone(value);mutate(next.snapshot.stops[0]);next.snapshot.result.waypoints=[next.snapshot.stops[0].point];assert.equal(overnightJourneyContext(next,areas(next),{now:time}).reason,'mismatch');}
+});
+test('searching second night retains exact original first-night ticket, strict anchor and source lifetime',()=>{
+ const value=current(),area=areas(value),original=rates();original.hotels[0].offers[0].price.providerSecret='omit';const first=collect([],original,query(),value,area),records=collect(first,rates(2),query(2),value,area);
+ assert.equal(records.length,2);assert.deepEqual(records[0],first[0]);assert.equal(records[0].query.anchorToken,'1'.repeat(32));assert.equal(records[1].query.anchorToken,'2'.repeat(32));assert.equal(records[0].expiry,time+600000);
+ assert.equal(records[0].result.hotels[0].offers[0].price,undefined);assert.equal(records[0].displayPrices['["hotel-1","offer-1"]'].totalCents,10000);assert.equal(records[0].displayPrices['["hotel-1","offer-1"]'].providerSecret,undefined);
+ assert.throws(()=>records[0].query.children.push(8));assert.equal(first.length,1);
+});
+test('collector refuses wrong anchor, dates, guests, nationality, sandbox and quote provenance before any retention',()=>{
+ for(const change of [{anchorToken:'x'.repeat(32)},{anchorToken:query(2).anchorToken},{checkin:'2026-10-03'},{adults:3},{children:[]},{children:['7']},{guestNationality:'fr'}])assert.deepEqual(collect([],rates(),{...query(),...change}),[]);
+ for(const mutate of [r=>r.sandbox=true,r=>r.environment='sandbox',r=>r.fetchedAt=iso(1),r=>r.quoteExpiresAt=iso(0),r=>r.quoteToken='bad']){const result=rates();mutate(result);assert.deepEqual(collect([],result),[]);}
+ const first=collect([],rates());const otherAge=collect(first,rates(2),{...query(2),children:[8]});assert.equal(otherAge.length,1);assert.deepEqual(otherAge[0].query.children,[8]);assert.equal(otherAge[0].query.anchorToken,query(2).anchorToken);const otherCountry=collect(first,rates(2),{...query(2),guestNationality:'GB'});assert.equal(otherCountry.length,1);assert.equal(otherCountry[0].query.guestNationality,'GB');
+ const forged=rates(2);forged.quoteToken=rates().quoteToken;assert.deepEqual(collect(first,forged,query(2)),first);
+});
+test('same-ticket detail fill never renews rates or adopts a changed price, offer or property point',()=>{
+ const value=current(),area=areas(value),missing=rates();missing.hotels[0].coordinates=null;
+ const first=collect([],missing,query(),value,area),later=rates();later.fetchedAt=iso(100000);later.quoteExpiresAt=iso(700000);later.hotels[0].offers[0].price.totalCents=1;later.hotels[0].offers[0].id='new-rate';
+ const filled=collect(first,later,query(),value,area,time+100000);
+ assert.equal(filled[0].result.fetchedAt,iso(0));assert.equal(filled[0].expiry,time+600000);assert.deepEqual(filled[0].result.hotels[0].coordinates,rates().hotels[0].coordinates);assert.equal(filled[0].result.hotels[0].offers[0].id,'offer-1');assert.equal(filled[0].displayPrices['["hotel-1","offer-1"]'].totalCents,10000);
+ later.hotels[0].coordinates=[9,9];const unchanged=collect(filled,later,query(),value,area,time+100000);assert.deepEqual(unchanged[0].result.hotels[0].coordinates,rates().hotels[0].coordinates);
+ later.detailExpiresAt=iso(150000);const capped=collect(unchanged,later,query(),value,area,time+100000);assert.equal(capped[0].expiry,time+150000);
+ assert.deepEqual(collect(capped,null,query(),value,area,time+150000),[]);
+});
+test('editing timetable or road context purges all retained nights without retimestamping',()=>{
+ const first=collect([],rates()),changed=current();changed.schedule.departureTime='10:00';
+ assert.deepEqual(collect(first,null,query(),changed,areas(changed)),[]);
+ const next=current();next.snapshot.result.routes[0].geometry.coordinates[0]=[2.1,48];assert.deepEqual(collect(first,null,query(),next,areas(next)),[]);
+});
+
+class FakeContainer {
+ constructor(){this.listeners=new Map();this.classList={add(){}};this.innerHTML='';this.hidden=false;}
+ addEventListener(name,handler){this.listeners.set(name,handler);}
+ removeEventListener(name){this.listeners.delete(name);}
+ querySelectorAll(){return [];}
+ querySelector(){return null;}
+ contains(){return false;}
+ replaceChildren(){this.innerHTML='';}
+}
+class FakeElement {constructor(attrs={},value=''){this.attrs=attrs;this.value=value;this.disabled=false;}hasAttribute(name){return Object.hasOwn(this.attrs,name);}getAttribute(name){return this.attrs[name]??null;}closest(){return this;}}
+class FakeSelect extends FakeElement{}
+class FakeButton extends FakeElement{}
+async function controllerTest(run){
+ const oldNow=Date.now,globals=['Element','HTMLSelectElement','HTMLButtonElement','HTMLDetailsElement','addEventListener','removeEventListener'],saved=Object.fromEntries(globals.map(key=>[key,globalThis[key]])),events=new Map();
+ let clock=time;Date.now=()=>clock;globalThis.Element=FakeElement;globalThis.HTMLSelectElement=FakeSelect;globalThis.HTMLButtonElement=FakeButton;globalThis.HTMLDetailsElement=FakeElement;globalThis.addEventListener=(name,handler)=>events.set(name,handler);globalThis.removeEventListener=name=>events.delete(name);
+ const container=new FakeContainer();let value=current(),calls=0,published=0,routeHandler=async()=>{throw new Error('unavailable');};
+ const ui=createOvernightJourneys({container,getLanguage:()=> 'en',getCurrentPlan:()=>value,getExistingPlans:()=>[],onPreparedPlans:()=>{published++;return true;},route:async(request,options)=>{calls++;return routeHandler(request,options);}});
+ try{await run({ui,container,events,get calls(){return calls;},get published(){return published;},get value(){return value;},set value(next){value=next;},set route(next){routeHandler=next;},get clock(){return clock;},set clock(next){clock=next;}});}finally{ui.destroy();Date.now=oldNow;for(const key of globals){if(saved[key]===undefined)delete globalThis[key];else globalThis[key]=saved[key];}}
+}
+const choiceKey=day=>JSON.stringify([(day===1?'h':'j').repeat(32),`hotel-${day}`,`offer-${day}`]);
+const select=(container,attrs,value)=>container.listeners.get('change')({target:new FakeSelect(attrs,value)});
+const press=(container,name)=>container.listeners.get('click')({target:new FakeButton({[name]:''})});
+const flush=()=>new Promise(resolve=>setImmediate(resolve));
+
+test('UI explicit two-night selection makes zero route requests until Build and preserves first-night choice',async()=>controllerTest(async state=>{
+ const {ui,container}=state;ui.setStayAreas(areas(state.value));ui.setHotelQuotes(rates(),query());
+ select(container,{'data-overnight-journeys-choice':'','data-version':'0','data-anchor':'1'.repeat(32)},choiceKey(1));
+ ui.setHotelQuotes(rates(2),query(2));assert.match(container.innerHTML,/TEST ONLY Hotel 1/);assert.match(container.innerHTML,/value="\[&quot;h{32}&quot;,&quot;hotel-1&quot;,&quot;offer-1&quot;\]" selected/);
+ select(container,{'data-overnight-journeys-choice':'','data-version':'0','data-anchor':'2'.repeat(32)},choiceKey(2));assert.equal(state.calls,0);
+ press(container,'data-overnight-journeys-build');await flush();assert.equal(state.calls,1);assert.equal(state.published,0);assert.match(container.innerHTML,/Roads could not be checked/);
+}));
+test('context edits and page hide clear both selected nights and cancel preparation without partial publication',async()=>controllerTest(async state=>{
+ const {ui,container,events}=state;ui.setStayAreas(areas(state.value));ui.setHotelQuotes(rates(),query());ui.setHotelQuotes(rates(2),query(2));
+ for(const day of [1,2])select(container,{'data-overnight-journeys-choice':'','data-version':'0','data-anchor':String(day).repeat(32)},choiceKey(day));
+ events.get('pagehide')();assert.doesNotMatch(container.innerHTML,/TEST ONLY Hotel 1/);assert.match(container.innerHTML,/Search cancelled/);assert.equal(state.calls,0);
+ ui.setHotelQuotes(rates(),query());state.value=structuredClone(state.value);state.value.schedule.departureTime='10:00';ui.sync();assert.doesNotMatch(container.innerHTML,/TEST ONLY Hotel 1/);assert.match(container.innerHTML,/Trip changed/);assert.equal(state.published,0);
+}));
+test('UI renders bilingual concise messages and avoids coordinate text or a full-cost recommendation',()=>{
+ assert.deepEqual(Object.keys(overnightJourneysMessages.en).sort(),Object.keys(overnightJourneysMessages.fr).sort());
+ assert.equal(overnightJourneysMessages.en.scope,'Selected combinations · full costs unconfirmed');assert.ok(Object.values(overnightJourneysMessages.fr).every(value=>typeof value==='string'&&value.length<120));
+});
+
+function roadReply(request){return {status:'ready',dataMode:'provider-reference',providerMode:'configured',sandbox:false,source:{name:'OSRM · configured road service',url:'https://project-osrm.org/'},quoteToken:'n'.repeat(32),fetchedAt:iso(0),quoteExpiresAt:iso(900000),...structuredClone(request),routes:[{id:'new-road',distanceMeters:400000,durationSeconds:72000,geometry:{type:'LineString',coordinates:[request.origin,...request.waypoints,request.destination].map(row=>row.coordinates)},legs:Array.from({length:request.waypoints.length+1},()=>({distanceMeters:400000/(request.waypoints.length+1),durationSeconds:72000/(request.waypoints.length+1)}))}]};}
+const chooseBoth=container=>{for(const day of [1,2])select(container,{'data-overnight-journeys-choice':'','data-version':'0','data-anchor':String(day).repeat(32)},choiceKey(day));};
+test('held route cancelled by button, edit, source expiry or page hide publishes no partial trip',async()=>{
+ for(const cause of ['button','edit','expiry','pagehide'])await controllerTest(async state=>{
+  const {ui,container,events}=state;ui.setStayAreas(areas(state.value));ui.setHotelQuotes(rates(),query());ui.setHotelQuotes(rates(2),query(2));chooseBoth(container);
+  let reply,signal;state.route=(request,options)=>{signal=options.signal;return new Promise(resolve=>{reply=()=>resolve(roadReply(request));});};
+  press(container,'data-overnight-journeys-build');await flush();assert.equal(state.calls,1);assert.match(container.innerHTML,/Milo is checking each road/);
+  if(cause==='button')press(container,'data-overnight-journeys-cancel');
+  else if(cause==='edit'){state.value=structuredClone(state.value);state.value.schedule.departureTime='10:00';ui.sync();}
+  else if(cause==='expiry'){state.clock=time+600000;ui.sync();}
+  else events.get('pagehide')();
+  assert.equal(signal.aborted,true);reply();await flush();assert.equal(state.published,0);assert.equal(state.calls,1);assert.doesNotMatch(container.innerHTML,/Milo is checking each road/);
+ });
+});
+test('an existing stop requires explicit insertion positions and versions have no hidden hotel defaults',async()=>controllerTest(async state=>{
+ const value=current(),stop={id:'break-one',point:point('TEST ONLY Lunch',[2.1,48.1]),kind:'break',reservation:'planned',checkin:null,checkout:null,party:null,phone:null,sourceUrl:null};
+ value.snapshot.stops=[stop];value.snapshot.result.waypoints=[stop.point];value.snapshot.result.routes[0].geometry.coordinates=[[2,48],stop.point.coordinates,[3,49]];value.snapshot.result.routes[0].legs=[{distanceMeters:200000,durationSeconds:36000},{distanceMeters:200000,durationSeconds:36000}];value.journey.context.stops=[stop];value.schedule.stops=[{stopId:stop.id,breakMinutes:15,nextDepartureLocal:null}];value.energyDraft.stops=[{id:stop.id,pointIdentity:JSON.stringify(stop.point),pointVersion:1,stopKind:'break'}];state.value=value;
+ const {ui,container}=state;ui.setStayAreas(areas(value));ui.setHotelQuotes(rates(),query());ui.setHotelQuotes(rates(2),query(2));chooseBoth(container);
+ press(container,'data-overnight-journeys-build');await flush();assert.equal(state.calls,0);assert.match(container.innerHTML,/Choose every new night and its place/);
+ for(const day of [1,2])select(container,{'data-overnight-journeys-position':String(day).repeat(32)},'__end');
+ select(container,{'data-overnight-journeys-versions':''},'2');press(container,'data-overnight-journeys-build');await flush();assert.equal(state.calls,0);assert.match(container.innerHTML,/Option 2/);
+ select(container,{'data-overnight-journeys-versions':''},'1');press(container,'data-overnight-journeys-build');await flush();assert.equal(state.calls,1);
+}));
+test('fresh child-age or nationality search clears previous-night selections; same-ticket rebinding is rejected',async()=>controllerTest(async state=>{
+ const {ui,container}=state;ui.setStayAreas(areas(state.value));ui.setHotelQuotes(rates(),query());select(container,{'data-overnight-journeys-choice':'','data-version':'0','data-anchor':'1'.repeat(32)},choiceKey(1));
+ ui.setHotelQuotes(rates(2),{...query(2),children:[8]});assert.doesNotMatch(container.innerHTML,/TEST ONLY Hotel 1/);press(container,'data-overnight-journeys-build');await flush();assert.equal(state.calls,0);
+ const first=collect([],rates());assert.deepEqual(collect(first,rates(),{...query(),children:[8]}),first);
+}));
+
+test('guest input change cancels a held road and clears all prior offers while retaining source areas',async()=>controllerTest(async state=>{
+ const {ui,container}=state;ui.setStayAreas(areas(state.value));ui.setHotelQuotes(rates(),query());ui.setHotelQuotes(rates(2),query(2));chooseBoth(container);
+ let reply,signal;state.route=(request,options)=>{signal=options.signal;return new Promise(resolve=>{reply=()=>resolve(roadReply(request));});};
+ press(container,'data-overnight-journeys-build');await flush();assert.equal(state.calls,1);ui.clearGuestQuotes();assert.equal(signal.aborted,true);assert.equal(container.hidden,false);assert.doesNotMatch(container.innerHTML,/TEST ONLY Hotel/);assert.match(container.innerHTML,/Trip changed/);reply();await flush();assert.equal(state.published,0);assert.equal(state.calls,1);
+}));
+test('expiry of an unused older ticket retains selected fresh night offers and insertion choices',async()=>controllerTest(async state=>{
+ const {ui,container}=state;ui.setStayAreas(areas(state.value));const older=rates();older.quoteExpiresAt=iso(1000);ui.setHotelQuotes(older,query());
+ const newer=rates();newer.quoteToken='k'.repeat(32);ui.setHotelQuotes(newer,query());ui.setHotelQuotes(rates(2),query(2));
+ select(container,{'data-overnight-journeys-choice':'','data-version':'0','data-anchor':'1'.repeat(32)},JSON.stringify(['k'.repeat(32),'hotel-1','offer-1']));select(container,{'data-overnight-journeys-choice':'','data-version':'0','data-anchor':'2'.repeat(32)},choiceKey(2));
+ state.clock=time+1001;ui.sync();assert.match(container.innerHTML,/value="\[&quot;k{32}&quot;,&quot;hotel-1&quot;,&quot;offer-1&quot;\]" selected/);assert.match(container.innerHTML,/value="\[&quot;j{32}&quot;,&quot;hotel-2&quot;,&quot;offer-2&quot;\]" selected/);assert.equal(state.calls,0);
+}));

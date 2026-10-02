@@ -89,6 +89,8 @@ Daily stay-area tickets and contact details now inherit the original selected ro
 
 ## External-navigation staging acceptance
 
+The [complete sourced overnight flow](OVERNIGHT-JOURNEYS.md) now assembles normal one/two-night proposals without manually added placeholder stays. It retains exact source offers for each required night, existing commitments and original deadlines, routes at most three complete selected combinations, then reuses Compare/Apply. This closes an account-free whole-journey assembly gap. Automatic corridor/energy stop generation, verified venue/vehicle evidence, complete payable costs and approved-account/physical/hosted acceptance remain separate; readiness is unchanged.
+
 Test a confirmed multi-stop trip on supported phones. Google links preserve all places through overlapping parts; Waze starts from the device’s current location toward each selected stop. Apple Maps and Organic Maps use ordered two-point legs. Check the human labels and every exported part/leg, opening from the browser/native shell, absent-app behavior, return to Miloroute and explicit choice of the next leg. The receiving app calculates its own road and time; Miloroute prices and polyline are not transferred.
 
 Organic Maps handoff uses installed-app browser links and native HTTPS universal-link handling, not an SDK or redistributed map binaries. Confirm the installed app and regional maps separately; no map-download, offline readiness or automatic full-trip navigation is guaranteed. Native SDK/data-package licensing is not a prerequisite for this simple link. Current readiness addresses planner configuration and external navigation, while booking/cost/provider/native-store gates remain separate.

@@ -1,0 +1,11 @@
+{
+  "score": 94,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Complete-night combinations use contained native selects and explicit address/price/phone rows rather than single-night checkbox cards.",
+    "The narrow sheet scrolls through two complete versions while the map and navigation remain visible; provider tiles/photos are intentionally absent in this fixture."
+  ],
+  "suggestions": [],
+  "reasoning": "The selected EN/FR 320px states, footer and applied 390px A/1/2/B map preserve the existing cream/green hierarchy, icons and readable primary action. Thirty-six measured 44px unobstructed targets complement the pixel review; this does not establish real provider imagery, road fidelity or physical navigation."
+}

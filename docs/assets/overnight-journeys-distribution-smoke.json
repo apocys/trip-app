@@ -1,0 +1,32 @@
+{
+  "scope": "Local ordinary built distribution; source/built/HTTP byte equality only",
+  "checkedAt": "2026-10-02T09:30:23.754Z",
+  "status": "passed",
+  "assets": {
+    "app.js": "5ce22de1e25b7cd4c1bf4ab7481421c29d89fb0716a809976fbb9eddc094bcfb",
+    "index.html": "6fc3059db7fc5ab730a9de59f8d656628c6d717fd98c7001e0ea6d29b8ed08c0",
+    "live-planner.mjs": "69a271080f8b86a5dbd7d5ae2a96fb653f9ec8e448c27e49cc07a73c1abcf5e7",
+    "overnight-alternatives.mjs": "adc0f163ab48332a03025ad31a0150dcc44e77b083f0de86176f4590dde1e125",
+    "overnight-journeys.mjs": "7efbe747e623dfd32225ff91fcbc2a7377a2df1620a5daa746b6ba14a696d03d",
+    "overnight-journeys-ui.mjs": "8389944aaa1203172578eff110810c1e264117e0aa570137f0b8c5c4e71e975b",
+    "overnight-journeys-i18n.mjs": "405e3bdc41d8342ca63ea5acf6d86bfb1f477f11ad3c421deca6918e11e64c02",
+    "overnight-journeys.css": "220084bd6a4b85185d601477b37743d5f1e52b2f94300ebc4fcecab39cafcc75",
+    "sw.js": "ce07aa5a45377c8e44dd657378b331dc9e69846fabaf2ca96cf229872fd94268"
+  },
+  "shell": "v61",
+  "healthHttpStatus": 200,
+  "productionReady": false,
+  "deploymentConfigured": false,
+  "readinessHttpStatus": 503,
+  "fullProductReady": false,
+  "gates": {
+    "configuredRouting": false,
+    "routingBudget": true,
+    "addressUsage": false,
+    "visualRights": false,
+    "privacyReview": false
+  },
+  "upstreamProbed": false,
+  "externalDeployment": false,
+  "physicalDeviceTest": false
+}

@@ -222,6 +222,8 @@ A route-first shortlist is acceptable in S0/S1 if described as a heuristic. It i
 
 ### 7.3 Search and ranking
 
+The implemented [overnight journey assembler](OVERNIGHT-JOURNEYS.md) covers explicitly selected one/two-night combinations on existing source stopping areas without placeholder stays. A session-only collector binds each exact night's prior hotel search to its original road/area/guest context; preparation routes up to three complete proposals, preserves existing stops/locks and publishes atomically after freshness checks. It reuses finite basic comparison and leaves unknown energy/tolls/feasibility visible. This advances candidate construction but does not implement automatic alternative-corridor/energy graph search described below.
+
 Use label-setting dynamic programming with conservative bucketing of time/energy or a bounded beam over a candidate graph. Enforce hard constraints during expansion. Prune dominated labels only when their future-relevant state is compatible: node, day/window, energy, break counters, locks, tariff/session effects, and evidence obligations. A cheaper label with less energy or a later closed check-in cannot automatically dominate another.
 
 Maintain a Pareto set on complete-trip money, elapsed time, day balance, preference fit, and reliability. Do not collapse the frontier to one hidden weight. Then select distinct views for cheapest, recommended, and experience. The chosen recommendation must generate structured reasons from actual differences, not generic AI text.

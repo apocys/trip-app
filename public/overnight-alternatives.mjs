@@ -114,6 +114,9 @@ function freshRoute(result,request,previous,stops,now) {
   return liveHotelRoadContext(snapshot,{now})?snapshot:null;
 }
 
+// Whole-journey proposals use the same source/geometry/leg validation as replacements.
+export {freshRoute as validateOvernightRoad};
+
 /** Explicit bounded batch. Every choice is checked before the first request;
  * source expiry/context changes cancel the entire batch, never publishing part.
  * @param {any} current

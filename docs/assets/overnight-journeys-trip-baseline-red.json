@@ -1,0 +1,36 @@
+{
+  "status": "red",
+  "testOnly": true,
+  "verifiedAt": "2026-10-02T09:10:41.201Z",
+  "problem": "A normal precise three-day route with two explicit fresh independent overnight hotel searches and no placeholder stay has no Build overnight trips control",
+  "evidence": {
+    "existingStops": 0,
+    "overnightAreas": 2,
+    "explicitHotelQueries": 2,
+    "sourceCards": 2,
+    "buildControls": 0,
+    "blankCapacity": true,
+    "joint": false
+  },
+  "sourceHashes": {
+    "public/app.js": "b0183699e7f0b1210084d941dffee9ba17030aa4ce16f2116f8450e9a19bfc1a",
+    "public/index.html": "cf38624e4e4cdde8df5c8038dca2f3b3ce10774a9569c31fea31faf0ea7549a6",
+    "public/live-planner.mjs": "d890c3c6e3cc0abe64b0e2a21d2bb5ea3d2aae738e175113622753a215252b44",
+    "public/itinerary-comparison-ui.mjs": "4c146a1e133b84d526f0eaa88474210f92a573d10e5150c82771d697945e5c57",
+    "server/app.mjs": "cbc6c8e07f8ec3296fbc0135917f2717b6e9d3c3eedfd1fb4c558ddc32aa78ec",
+    "server/live-trip.mjs": "f538eae03ba0c524864bb1802266b1dcbdde7e88768205f45fe1be95e5fddc2a",
+    "server/itinerary-comparison.mjs": "c4970f6b237f5298037ac7cbd2bda155c66d2e4db6978a176b1f244d745bbe20",
+    "server/energy-trip.mjs": "07d53810b78bc5140c4993597e2f89b5f85a787cd6a9b15e49a3203a58874f19",
+    "server/stay-quotes.mjs": "4c2e08b084fed0d0e5012079f490615c59b673cc039042826749503aca49eae0",
+    "shared/road-stops.mjs": "f7dd4f10c434d8cbbea7a968ea3bb39408af11bb249bd1bd98dc57cf71f1a439",
+    "scripts/overnight-journeys-trip-e2e.mjs": "11541f4521aa6c7d1027f4a6e34b2ae66c6fe3bae814ee755f7360620c5af182",
+    "scripts/fixtures/overnight-journeys-trip-e2e.mjs": "8b330091afaf90064f1253c05cf8aa8389e10396ccb4cefce6b75e5126e165e7"
+  },
+  "errors": [],
+  "resourceErrors": [],
+  "upstreamCalls": 0,
+  "physicalDeviceTest": false,
+  "screenshots": [
+    "overnight-journeys-trip-baseline-red.png"
+  ]
+}
