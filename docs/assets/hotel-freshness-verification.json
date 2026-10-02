@@ -1,0 +1,155 @@
+{
+  "status": "pass",
+  "testOnly": true,
+  "scope": "actual-served-livePlanner-and-createApp-with-normalized-fixture-providers",
+  "actualAccountsUsed": false,
+  "upstreamRequests": 0,
+  "physicalDeviceTest": false,
+  "clockMode": "real-wall-clock-with-source-fetchedAt-near-15-minute-deadline",
+  "verifiedAt": "2026-10-02T05:06:10.341Z",
+  "observations": [
+    {
+      "name": "Cached road source age bounds areas, cards and actions",
+      "result": "pass",
+      "evidence": "Actual register issues a new 15-minute ticket for a source with 4 seconds remaining. Actual areas, hotel/detail tickets and visible cards stop at the original source deadline. Expired form submission and exact old API tickets make zero new provider calls. One fresh explicit shortlist action and one contact request worked before expiry."
+    },
+    {
+      "name": "Held hotel search crosses actual road expiry",
+      "result": "pass",
+      "evidence": "One deliberate provider search is held while the real 4-second source lifetime expires. The widget aborts and clears; releasing the supplier reply publishes no quote, card, contact or action."
+    },
+    {
+      "name": "Held contact details cross actual road expiry",
+      "result": "pass",
+      "evidence": "Fresh supplier rates render first. Exactly one explicit contact request is held past the original road deadline; its late reply cannot add the phone or emit an updated quote."
+    },
+    {
+      "name": "Offline clearing suppresses supplier actions",
+      "result": "pass",
+      "evidence": "Browser offline state clears visible hotel results and quote callbacks immediately. A submitted stale hotel form generates no API or provider request."
+    },
+    {
+      "name": "Cached supplier quote lifetime is preserved",
+      "result": "pass",
+      "evidence": "A normalized supplier response already 596.5 seconds old receives only its remaining 3.5-second quote lifetime. Cards and detail access expire before the current road/area; rereading the cached quote does not renew it."
+    },
+    {
+      "name": "Same-ticket source identity change suppresses late result",
+      "result": "pass",
+      "evidence": "Changing source identity through the public snapshot API invalidates the held hotel request. The late reply cannot render a quote or action despite the unchanged road ticket."
+    }
+  ],
+  "providerCounts": {
+    "search": 6,
+    "detail": 2
+  },
+  "browserApiRequests": [
+    {
+      "path": "/api/trip-stops",
+      "method": "POST"
+    },
+    {
+      "path": "/api/hotels/search",
+      "method": "POST"
+    },
+    {
+      "path": "/api/hotels/detail",
+      "method": "POST"
+    },
+    {
+      "path": "/api/trip-stops",
+      "method": "POST"
+    },
+    {
+      "path": "/api/hotels/search",
+      "method": "POST"
+    },
+    {
+      "path": "/api/trip-stops",
+      "method": "POST"
+    },
+    {
+      "path": "/api/hotels/search",
+      "method": "POST"
+    },
+    {
+      "path": "/api/hotels/detail",
+      "method": "POST"
+    },
+    {
+      "path": "/api/trip-stops",
+      "method": "POST"
+    },
+    {
+      "path": "/api/hotels/search",
+      "method": "POST"
+    },
+    {
+      "path": "/api/trip-stops",
+      "method": "POST"
+    },
+    {
+      "path": "/api/trip-stops",
+      "method": "POST"
+    },
+    {
+      "path": "/api/hotels/search",
+      "method": "POST"
+    },
+    {
+      "path": "/api/trip-stops",
+      "method": "POST"
+    },
+    {
+      "path": "/api/hotels/search",
+      "method": "POST"
+    },
+    {
+      "path": "/api/trip-stops",
+      "method": "POST"
+    }
+  ],
+  "externalRequests": [],
+  "pageErrors": [],
+  "sourceHashes": {
+    "public/live-planner.mjs": "04b501b989f31b0cfc2b5fe6039616dd5f3119ca17a79b941d918fa5bbcfeedb",
+    "server/live-trip.mjs": "420c13092998e33fb00ac0d0aca8003f9246ad0176bedda7cdcbed3448f037b4",
+    "server/stay-quotes.mjs": "4c2e08b084fed0d0e5012079f490615c59b673cc039042826749503aca49eae0",
+    "public/live-i18n.mjs": "ecaa0156ff2dfe39a14fce56f9aab2c5a0f551a672eb9c964858943454e0b2e8",
+    "public/stay-comparison-i18n.mjs": "b402e263a0bc8e9023e65dcb0d145f5619df8e377173a1069a6fbda688c4bf11",
+    "public/app-shell.css": "5fa941c99fa8a54d1474b558969c89cf60aaa2dfe8d03d246ba3a0f0a3a436a8",
+    "public/enhancements.css": "5a4518804afb8de20e820f26d53bb1719aa874b7947cb346a3bc64c1376e5629",
+    "scripts/hotel-freshness-browser-check.mjs": "2494b69f9cb764d382bebcb7a190419dd4f38d999fc412293d8c1978968f373b"
+  },
+  "screenshots": [
+    "hotel-freshness-fresh.png",
+    "hotel-freshness-expired.png"
+  ],
+  "checks": {
+    "nodeTests": 723,
+    "serverAndClientLifetimeTests": 26,
+    "totalServedBrowserGroups": 92,
+    "servedBrowserGroups": {
+      "freshness": 6,
+      "live": 11,
+      "stayComparison": 15,
+      "itineraryComparison": 15,
+      "discovery": 12,
+      "navigationReplay": 11,
+      "fuel": 11,
+      "chargingStops": 11
+    },
+    "typecheck": "PASS",
+    "sourceHygieneFiles": 180,
+    "syntax": "PASS",
+    "webBuild": "PASS",
+    "whitespace": "PASS",
+    "independentReview": "PASS"
+  },
+  "fixtureClockCorrection": "Retained live suite advanced server clock for expiry; restored current time before separately generating a fresh preview. No production guard was relaxed.",
+  "limits": [
+    "Normalized test supplier data, no live accounts or upstreams.",
+    "No production hosting, actual booking, native package change or physical-device acceptance.",
+    "Approximate daily road-distance areas do not verify arrival times, access, openings or detours."
+  ]
+}

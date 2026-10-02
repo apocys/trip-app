@@ -62,27 +62,49 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
   const stayDetourService=createStayDetourService({now,getRouteEntry:routeEntry});
   const chargingDetourService=createChargingDetourService({now,getRouteEntry:routeEntry,getChargingEntry:input=>stations.get(input.stationToken)});
   const itineraryService=createItineraryComparisonService({now,getRouteEntry:routeEntry,resolveFuelPrice,resolveEvSession,resolveStayQuote:selection=>stayQuotes.resolve(selection),quoteTolls:input=>tolls.query(input)});
+  function stayRoadDeadline(entry) {
+    const time=now(),observed=Date.parse(entry?.result?.fetchedAt??'');
+    if(!entry||!Number.isFinite(time)||!Number.isFinite(entry.expiresAt)
+      ||(Object.hasOwn(entry.result,'fetchedAt')||entry.result.dataMode==='provider-reference')&&(!Number.isFinite(observed)||observed>time))error('Recheck the road before searching for stays.');
+    const deadline=Math.min(entry.expiresAt,Number.isFinite(observed)?observed+900000:entry.expiresAt);
+    if(deadline<=time)error('The road preview expired. Recheck it before searching for stays.');
+    return deadline;
+  }
+  function currentStayArea(binding) {
+    if(!binding||!Number.isFinite(binding.expiresAt)||binding.expiresAt<=now())error('Recheck the overnight area before searching for stays.');
+    const entry=routes.get(binding.roadToken),deadline=stayRoadDeadline(entry);
+    if(!entry.routes.some(route=>route.id===binding.routeId))error('Recheck the selected road before searching for stays.');
+    return Math.min(binding.expiresAt,deadline);
+  }
   function stops(input) {
     exactKeys(input,['quoteToken','routeId','maxDailyDrivingHours','departureDate']);
     const route=getRoutes(input).find(route=>route.id===input.routeId);
     if(!route)error('Choose a road from the current preview.');
+    const deadline=stayRoadDeadline(routes.get(input.quoteToken));
     let suggestions;try{suggestions=suggestedRoadStops(route,{maxDailyDrivingHours:input.maxDailyDrivingHours,departureDate:input.departureDate});}catch{error('Choose a valid driving day and departure date.');}
-    return {status:'ready',anchors:suggestions.map(anchor=>({...anchor,anchorToken:put(anchors,{coordinates:anchor.coordinates},now()+900000)})),disclosure:'Approximate areas along the reported road, spaced by distance. Driving times, hotel detours, rest stops and arrival hours are not verified.'};
+    return {status:'ready',anchors:suggestions.map(anchor=>({...anchor,anchorToken:put(anchors,{coordinates:anchor.coordinates,roadToken:input.quoteToken,routeId:input.routeId},deadline),anchorExpiresAt:new Date(deadline).toISOString()})),disclosure:'Approximate areas along the reported road, spaced by distance. Driving times, hotel detours, rest stops and arrival hours are not verified.'};
   }
   async function hotelSearch(input) {
     exactKeys(input,['anchorToken','checkin','checkout','adults','children','rooms','guestNationality','radiusKm']);
-    const anchor=anchors.get(input.anchorToken);if(!anchor||anchor.expiresAt<=now())error('Recheck the overnight area before searching for stays.');
+    const anchor=anchors.get(input.anchorToken);currentStayArea(anchor);
     const {anchorToken,...query}=input;
     const result=await hotels.query({...query,coordinates:anchor.coordinates});
+    const deadline=currentStayArea(anchor);
     if(result.status!=='ready')return result;
+    const observed=Date.parse(result.fetchedAt??'');
+    if(Number.isFinite(observed)&&observed>now())error('Refresh the hotel search before requesting details.');
+    const detailDeadline=Math.min(deadline,now()+600000,Number.isFinite(observed)?observed+600000:deadline);
+    if(detailDeadline<=now())error('Refresh the hotel search before requesting details.');
     const quote=stayQuotes.register({result,request:{...query,coordinates:anchor.coordinates}});
-    const detailToken=put(hotelSearches,{ids:(result.hotels??[]).map(hotel=>hotel.id),quoteToken:quote?.quoteToken??null},now()+600000);
-    return {...result,...(quote??{}),hotels:result.hotels.map(approvePhotos),detailToken,detourStatus:'unverified'};
+    const detailToken=put(hotelSearches,{ids:(result.hotels??[]).map(hotel=>hotel.id),quoteToken:quote?.quoteToken??null,roadToken:anchor.roadToken,routeId:anchor.routeId},detailDeadline);
+    return {...result,...(quote??{}),hotels:result.hotels.map(approvePhotos),detailToken,detailExpiresAt:new Date(detailDeadline).toISOString(),roadExpiresAt:new Date(deadline).toISOString(),detourStatus:'unverified'};
   }
   async function hotelDetail(input) {
     exactKeys(input,['detailToken','hotelId']);const search=hotelSearches.get(input.detailToken);
     if(!search||search.expiresAt<=now()||!search.ids.includes(input.hotelId))error('Choose a stay from a current search.');
-    const result=await hotels.detail({hotelId:input.hotelId});if(search.quoteToken)stayQuotes.registerDetails({quoteToken:search.quoteToken,hotelId:input.hotelId,result});return result.hotel?{...result,hotel:approvePhotos(result.hotel)}:result;
+    currentStayArea(search);
+    const result=await hotels.detail({hotelId:input.hotelId});currentStayArea(search);
+    if(search.quoteToken)stayQuotes.registerDetails({quoteToken:search.quoteToken,hotelId:input.hotelId,result});return result.hotel?{...result,hotel:approvePhotos(result.hotel)}:result;
   }
   function registerCharging(result) {
     if(!['ready','stale-cache'].includes(result.status)||!Array.isArray(result.stations)||!result.stations.length)return result;

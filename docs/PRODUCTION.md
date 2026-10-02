@@ -71,6 +71,8 @@ The Node API allows 60 requests/minute per client in production, keeps at most 1
 
 ## Open full-product gates
 
+Daily stay-area tickets and contact details now inherit the original selected road/source deadline. The UI clears current hotel results at road/rate/detail expiry or offline transitions and rejects late replies and same-ticket context changes. Independent exact stay quotes retained while fresh still use their original rate deadline in a subsequently fresh itinerary. This closes a stale-search implementation gap, not live supplier, property-access, booking or physical-device acceptance. [Scoped verification](assets/hotel-freshness-verification.json).
+
 | Gate | Current evidence / required result |
 | --- | --- |
 | Road service | Configurable OSRM and budget-gated TomTom adapters accept ordered stop routes. TomTom optionally returns provider traffic estimates; no entitled account/traffic accuracy validation has run. Audit chosen service/coverage and run staging routes, load/refresh/rollback checks. OSRM remains traffic-unknown. OSRM steps and recognized TomTom coded instructions feed a secondary route replay. Current product navigation delegates to Google/Waze and alternative external apps; instruction field-testing for the retained live-driving prototype is outside this release scope. |

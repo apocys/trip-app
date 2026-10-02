@@ -16,6 +16,8 @@ The native Alerts tray now includes **Clear reminder**, available after reload a
 
 ## Recommended order
 
+Stay-search freshness acceptance now binds approximate daily areas, current hotel cards and details to the original road/source deadline. Expiry, offline state, same-ticket source edits and late supplier replies clear current results; cached hotel rates/details cannot gain a new lifetime. Exact fresh hotel quotes already retained for a selected itinerary keep their own original quote expiry. Run `scripts/hotel-freshness-browser-check.mjs` with the existing Playwright runtime plus the retained live/stay/itinerary suites before approving real supplier credentials. [Fixture evidence and boundaries](assets/hotel-freshness-verification.json); no upstream provider or physical-device acceptance is implied.
+
 1. Receive the final repository revision and recorded test/build results. Read [PROVIDERS.md](PROVIDERS.md), [PRODUCTION.md](PRODUCTION.md), [VISUAL-SOURCES.md](VISUAL-SOURCES.md) and [NATIVE.md](NATIVE.md).
 2. Agree the monthly spend envelope and provider display/cache rights. Start with IGN/PAN/government fuel plus TomTom routing. Keep hotels/tolls/EV prices disabled until their commercial use is agreed.
 3. Prepare one EU server and a staging hostname, HTTPS, protected state directory and rollback. Use the managed stack without an OSRM graph.
