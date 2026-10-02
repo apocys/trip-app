@@ -1,0 +1,22 @@
+{
+  "score": 93,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Fixture map tiles/photos are intentionally blocked; screenshots assess the app layout and controls, not provider imagery or actual roads."
+  ],
+  "suggestions": [],
+  "reasoning": "The original map, green sheet/card hierarchy and icons remain consistent. Compact 44px review labels and focused results keep the chosen break and Add action visible on 320/390px phones.",
+  "reference_images": [
+    "docs/assets/charging-corridor-en-390.png"
+  ],
+  "generated_screenshots": [
+    "docs/assets/service-area-en-390.png",
+    "docs/assets/service-area-fr-320.png",
+    "docs/assets/service-area-en-1440.png"
+  ],
+  "threshold": 90,
+  "threshold_pass": true,
+  "next_actions": [],
+  "testOnly": true
+}

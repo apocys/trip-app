@@ -1,0 +1,347 @@
+{
+  "checkedAt": "2026-10-02T05:34:57.868Z",
+  "publicLandmarksOnly": true,
+  "geocodingOnly": false,
+  "actualAccountsUsed": false,
+  "observations": [
+    {
+      "query": "Place Bellecour Lyon",
+      "httpStatus": 200,
+      "status": "ready",
+      "candidates": [
+        {
+          "id": "ign-3ccf247b735315c8eda0",
+          "label": "Place Bellecour 69002 Lyon",
+          "coordinates": [
+            4.831662,
+            45.757597
+          ],
+          "source": {
+            "name": "IGN Géoplateforme · BAN / BD TOPO",
+            "url": "https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/geocodage/",
+            "attribution": "IGN · Base Adresse Nationale · BD TOPO"
+          },
+          "precision": "place",
+          "score": 0.9673672727272726
+        },
+        {
+          "id": "ign-23e4435888d9d45fe811",
+          "label": "Place de la Poterne",
+          "coordinates": [
+            4.392139,
+            45.637799
+          ],
+          "source": {
+            "name": "IGN Géoplateforme · BAN / BD TOPO",
+            "url": "https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/geocodage/",
+            "attribution": "IGN · Base Adresse Nationale · BD TOPO"
+          },
+          "precision": "place",
+          "score": 0.6367768595041322
+        },
+        {
+          "id": "ign-44b5dc6f7730debd8f4b",
+          "label": "Parc Bellecour",
+          "coordinates": [
+            4.830751,
+            45.757819
+          ],
+          "source": {
+            "name": "IGN Géoplateforme · BAN / BD TOPO",
+            "url": "https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/geocodage/",
+            "attribution": "IGN · Base Adresse Nationale · BD TOPO"
+          },
+          "precision": "place",
+          "score": 0.6348308668076109
+        },
+        {
+          "id": "ign-516840423bdf199374a4",
+          "label": "Poste de Lyon - Bellecour",
+          "coordinates": [
+            4.834298,
+            45.75558
+          ],
+          "source": {
+            "name": "IGN Géoplateforme · BAN / BD TOPO",
+            "url": "https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/geocodage/",
+            "attribution": "IGN · Base Adresse Nationale · BD TOPO"
+          },
+          "precision": "place",
+          "score": 0.6184294871794871
+        },
+        {
+          "id": "ign-516709ead567c959e934",
+          "label": "École d'Arts Appliqués Bellecour",
+          "coordinates": [
+            4.820009,
+            45.745368
+          ],
+          "source": {
+            "name": "IGN Géoplateforme · BAN / BD TOPO",
+            "url": "https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/geocodage/",
+            "attribution": "IGN · Base Adresse Nationale · BD TOPO"
+          },
+          "precision": "place",
+          "score": 0.6183984187526838
+        }
+      ],
+      "source": {
+        "name": "IGN Géoplateforme · BAN / BD TOPO",
+        "url": "https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/geocodage/",
+        "attribution": "IGN · Base Adresse Nationale · BD TOPO"
+      },
+      "fetchedAt": "2026-10-02T05:33:23.322Z",
+      "fromCache": false
+    },
+    {
+      "query": "Place Castellane Marseille",
+      "httpStatus": 200,
+      "status": "ready",
+      "candidates": [
+        {
+          "id": "ign-25e34d31b09cb77cbaeb",
+          "label": "Place castellane 13006 Marseille",
+          "coordinates": [
+            5.383658,
+            43.285993
+          ],
+          "source": {
+            "name": "IGN Géoplateforme · BAN / BD TOPO",
+            "url": "https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/geocodage/",
+            "attribution": "IGN · Base Adresse Nationale · BD TOPO"
+          },
+          "precision": "place",
+          "score": 0.9667190909090908
+        },
+        {
+          "id": "ign-6dfce8fcd9793b7ff7b7",
+          "label": "Poste de Marseille - Place Castellane",
+          "coordinates": [
+            5.383553,
+            43.285387
+          ],
+          "source": {
+            "name": "IGN Géoplateforme · BAN / BD TOPO",
+            "url": "https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/geocodage/",
+            "attribution": "IGN · Base Adresse Nationale · BD TOPO"
+          },
+          "precision": "place",
+          "score": 0.9106430155210642
+        },
+        {
+          "id": "ign-91365779240acc0433b9",
+          "label": "Porte de la castellane 13011 Marseille",
+          "coordinates": [
+            5.426655,
+            43.29094
+          ],
+          "source": {
+            "name": "IGN Géoplateforme · BAN / BD TOPO",
+            "url": "https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/geocodage/",
+            "attribution": "IGN · Base Adresse Nationale · BD TOPO"
+          },
+          "precision": "place",
+          "score": 0.6363934759358288
+        },
+        {
+          "id": "ign-0f4e3f3cabd8af7cce7c",
+          "label": "Boulevard de castellane 13015 Marseille",
+          "coordinates": [
+            5.34129,
+            43.375625
+          ],
+          "source": {
+            "name": "IGN Géoplateforme · BAN / BD TOPO",
+            "url": "https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/geocodage/",
+            "attribution": "IGN · Base Adresse Nationale · BD TOPO"
+          },
+          "precision": "place",
+          "score": 0.591210303030303
+        },
+        {
+          "id": "ign-8be776e51062fea1c5b3",
+          "label": "Place Marcel-sauvaire 04120 Castellane",
+          "coordinates": [
+            6.513127,
+            43.8465
+          ],
+          "source": {
+            "name": "IGN Géoplateforme · BAN / BD TOPO",
+            "url": "https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/geocodage/",
+            "attribution": "IGN · Base Adresse Nationale · BD TOPO"
+          },
+          "precision": "place",
+          "score": 0.5059013759213759
+        }
+      ],
+      "source": {
+        "name": "IGN Géoplateforme · BAN / BD TOPO",
+        "url": "https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/geocodage/",
+        "attribution": "IGN · Base Adresse Nationale · BD TOPO"
+      },
+      "fetchedAt": "2026-10-02T05:33:23.471Z",
+      "fromCache": false
+    },
+    {
+      "query": "Aire de Montélimar Ouest, autoroute A7, 26780 Allan",
+      "httpStatus": 200,
+      "status": "ready",
+      "candidates": [
+        {
+          "id": "ign-b3da475e77f6bfa2ce54",
+          "label": "Aire de Service de Montélimar Ouest",
+          "coordinates": [
+            4.780347,
+            44.516207
+          ],
+          "source": {
+            "name": "IGN Géoplateforme · BAN / BD TOPO",
+            "url": "https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/geocodage/",
+            "attribution": "IGN · Base Adresse Nationale · BD TOPO"
+          },
+          "precision": "place",
+          "score": 0.6745614774835553
+        },
+        {
+          "id": "ign-f652f3ee1783ea4f4aa0",
+          "label": "Route de Montelimar 26780 Allan",
+          "coordinates": [
+            4.780619,
+            44.509013
+          ],
+          "source": {
+            "name": "IGN Géoplateforme · BAN / BD TOPO",
+            "url": "https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/geocodage/",
+            "attribution": "IGN · Base Adresse Nationale · BD TOPO"
+          },
+          "precision": "place",
+          "score": 0.6133081818181818
+        },
+        {
+          "id": "ign-c083410554e3fd4e3373",
+          "label": "Autoroute Aire de Toul Dommartin 54200 Chaudeney-sur-Moselle",
+          "coordinates": [
+            5.906751,
+            48.658344
+          ],
+          "source": {
+            "name": "IGN Géoplateforme · BAN / BD TOPO",
+            "url": "https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/geocodage/",
+            "attribution": "IGN · Base Adresse Nationale · BD TOPO"
+          },
+          "precision": "place",
+          "score": 0.3363100462249614
+        },
+        {
+          "id": "ign-cfb0f929ceb7e41bb76a",
+          "label": "Aire de Service Autoroute 33610 Cestas",
+          "coordinates": [
+            -0.697743,
+            44.745715
+          ],
+          "source": {
+            "name": "IGN Géoplateforme · BAN / BD TOPO",
+            "url": "https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/geocodage/",
+            "attribution": "IGN · Base Adresse Nationale · BD TOPO"
+          },
+          "precision": "place",
+          "score": 0.33022333333333326
+        },
+        {
+          "id": "ign-5ae14ca9a8a0974e738d",
+          "label": "Aire Autoroute A 10 Paris 79800 Sainte-Eanne",
+          "coordinates": [
+            -0.126898,
+            46.413234
+          ],
+          "source": {
+            "name": "IGN Géoplateforme · BAN / BD TOPO",
+            "url": "https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/geocodage/",
+            "attribution": "IGN · Base Adresse Nationale · BD TOPO"
+          },
+          "precision": "place",
+          "score": 0.3253990909090909
+        }
+      ],
+      "source": {
+        "name": "IGN Géoplateforme · BAN / BD TOPO",
+        "url": "https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/geocodage/",
+        "attribution": "IGN · Base Adresse Nationale · BD TOPO"
+      },
+      "fetchedAt": "2026-10-02T05:31:56.533Z",
+      "fromCache": true
+    }
+  ],
+  "baseline": {
+    "httpStatus": 200,
+    "status": "ready",
+    "source": {
+      "name": "OSRM · FOSSGIS reference server",
+      "url": "https://routing.openstreetmap.de/about.html",
+      "attribution": "© OpenStreetMap contributors · OSRM · FOSSGIS",
+      "fixMapUrl": "https://www.openstreetmap.org/fixthemap"
+    },
+    "fetchedAt": "2026-10-02T05:33:57.276Z",
+    "routeId": "route-087b5b3a35fb8e3a5b9e",
+    "distanceMeters": 314266,
+    "durationSeconds": 12371,
+    "geometryPoints": 4143
+  },
+  "comparison": {
+    "httpStatus": 200,
+    "status": "ready",
+    "results": [
+      {
+        "candidateId": "public-montelimar",
+        "status": "ready",
+        "extraDistanceMeters": 496,
+        "extraDrivingSeconds": 242,
+        "distanceMeters": 314762,
+        "durationSeconds": 12613,
+        "withinTimeLimit": true,
+        "source": {
+          "name": "OSRM · FOSSGIS reference server",
+          "url": "https://routing.openstreetmap.de/about.html"
+        },
+        "fetchedAt": "2026-10-02T05:34:57.865Z",
+        "totalTripCostCents": null,
+        "drivingBeforeStopSeconds": 6120,
+        "drivingAfterStopSeconds": 6492
+      }
+    ],
+    "comparison": {
+      "scope": "selected-breaks-driving-only",
+      "leastAddedDrivingCandidateId": "public-montelimar"
+    },
+    "assessedAt": "2026-10-02T05:34:57.867Z",
+    "quoteExpiresAt": "2026-10-02T05:48:57.276Z",
+    "totalTripCostCents": null,
+    "disclosure": "Road driving estimates to caller-confirmed break addresses only. Before and after driving totals include existing road legs, exclude breaks and rest, and do not establish daily or continuous-driving feasibility. Least added driving is scoped to complete selected evidence within the entered extra-time limit. Motorway direction, legal entrance access, service-area identity, food, amenities, fuel grades, charging compatibility, prices, availability, ratings, toll changes and arrival windows are unverified."
+  },
+  "sourceCheckOnly": true,
+  "physicalNavigation": false,
+  "entranceDirectionVerified": false,
+  "roomsPricesFuelChargingVerified": false,
+  "limits": "One deliberately selected named point, development reference roads. No actual motorway entrance, carriageway access, availability, traffic or physical guidance verified. Contact is not transferred because the returned name differs from the published full address; original operator card remains available.",
+  "firstComparison": {
+    "httpStatus": 200,
+    "status": "unknown",
+    "results": [
+      {
+        "candidateId": "public-montelimar",
+        "status": "unknown",
+        "reason": "routing-unavailable",
+        "totalTripCostCents": null
+      }
+    ],
+    "comparison": {
+      "scope": "selected-breaks-driving-only",
+      "leastAddedDrivingCandidateId": null
+    },
+    "assessedAt": "2026-10-02T05:33:57.292Z",
+    "quoteExpiresAt": "2026-10-02T05:48:57.276Z",
+    "totalTripCostCents": null,
+    "disclosure": "Road driving estimates to caller-confirmed break addresses only. Before and after driving totals include existing road legs, exclude breaks and rest, and do not establish daily or continuous-driving feasibility. Least added driving is scoped to complete selected evidence within the entered extra-time limit. Motorway direction, legal entrance access, service-area identity, food, amenities, fuel grades, charging compatibility, prices, availability, ratings, toll changes and arrival windows are unverified."
+  },
+  "explicitSecondCheck": "Separate deliberate comparison after the documented one-second routing lane spacing; no automatic product retry."
+}

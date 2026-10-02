@@ -3,3 +3,5 @@
 @media(max-width:800px){body[data-route-ready=true][data-view=planner]:not([data-picking=true]) #trip-sheet:not(.sheet-collapsed):has([data-stay-panel][open]){max-height:min(72dvh,calc(100% - 148px))!important;z-index:9}body[data-route-ready=true][data-view=planner]:not([data-picking=true]) #trip-sheet:not(.sheet-collapsed):has([data-stay-panel][open])>.sheet-handle{min-height:44px}}
 
 .stay-planning{display:grid;gap:5px;font-size:11px;line-height:1.5;color:#5b725f;margin:9px 0}.stay-planning>span{display:flex;align-items:flex-start;gap:6px;min-width:0}.stay-planning>span>span{min-width:0;overflow-wrap:anywhere}.stay-planning .icon{width:15px;height:15px;margin-top:1px}.stay-planning-warning{font-size:11px}.stay-planning-warning>span{display:block;margin-top:3px}
+
+.stay-comparison .area-review{display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer;line-height:1.4}.stay-comparison .area-review input[type=checkbox]{width:20px;height:20px;min-height:20px;flex:0 0 20px;padding:0;accent-color:#315b43}

@@ -71,6 +71,8 @@ The Node API allows 60 requests/minute per client in production, keeps at most 1
 
 ## Open full-product gates
 
+[Sourced service-area planning](SERVICE-AREA-PLANNING.md) connects pilot directory cards to explicit address selection, traveller place/direction review, a three-location driving comparison and ordered planned breaks. It does not certify entrances, road coverage or services; live/physical acceptance remains open.
+
 Daily stay-area tickets and contact details now inherit the original selected road/source deadline. The UI clears current hotel results at road/rate/detail expiry or offline transitions and rejects late replies and same-ticket context changes. Independent exact stay quotes retained while fresh still use their original rate deadline in a subsequently fresh itinerary. This closes a stale-search implementation gap, not live supplier, property-access, booking or physical-device acceptance. [Scoped verification](assets/hotel-freshness-verification.json).
 
 | Gate | Current evidence / required result |

@@ -1,0 +1,76 @@
+{
+  "checkedAt": "2026-10-02T05:30:05.394Z",
+  "fixtureOnly": true,
+  "browser": "Chromium",
+  "clock": "Real elapsed time; no patched browser/server clock",
+  "upstreamCalls": 0,
+  "externalImagery": "Blocked; no claim of actual provider imagery",
+  "physicalDeviceOrNavigationLaunch": false,
+  "checks": [
+    {
+      "name": "Listed-area preparation is explicit and uses the complete human address",
+      "result": "pass",
+      "evidence": "The actual Montélimar card expands its dedicated panel and focuses the operator-listed address without geocoding, comparison, insertion, GPS or implied entrance access."
+    },
+    {
+      "name": "Three deliberate options and conservative source binding",
+      "result": "pass",
+      "evidence": "Opposite-direction result is first but never selected automatically. Only the exact prepared address retains the commercial phone/direction; alternative and edited addresses retain no copied venue contact. Each candidate requires the identity/direction acknowledgement; the original operator card keeps its contact/source."
+    },
+    {
+      "name": "Actual HTTP service ranks selected breaks by driving only",
+      "result": "pass",
+      "evidence": "Real source token and explicit 0/30-minute limits reach /api/break-detours. Primary adds 15 minutes, local alternative 25, opposite candidate 35. Only the complete eligible primary is least-added driving; no stay dates, party, prices, amenities or legal-access inference enters the DTO."
+    },
+    {
+      "name": "Bilingual mobile layouts, focus and reduced-motion presentation",
+      "result": "pass",
+      "evidence": "EN/FR320/390/1440 screenshots carry the TEST ONLY banner. Full addresses and explicit driving scope fit without horizontal overflow; visible panel actions are at least44px. Language rerender retains the shortlist and address focus; reduced motion is enabled."
+    },
+    {
+      "name": "Cancellation, edits, offline and planning context revoke current actions",
+      "result": "pass",
+      "evidence": "Actual held synthetic supplier replies cannot resurrect results after cancel or limit edits. Going offline clears cards and disables compare; changing driving preferences revokes the prior estimate. No automatic replacement comparison is issued."
+    },
+    {
+      "name": "Actual elapsed source expiry removes add and recommendation",
+      "result": "pass",
+      "evidence": "Held replies stay discarded across pagehide/pageshow with no automatic comparison. A source road originally fetched14m56s ago has only four remaining seconds; hide immediately revokes Add, real elapsed expiry while hidden followed by pageshow cannot restore stale cards or actions. Browser/server clocks remain unpatched."
+    },
+    {
+      "name": "Confirmed break insertion, road recheck and ordered external handoffs",
+      "result": "pass",
+      "evidence": "Adding the selected primary inserts one planned break with exact confirmed point and matched commercial contact, performs no implicit routing, and clears estimates. Saved authoritative stop is kindbreak/planned with null stay dates/party and the exact commercial phone/source. Explicit road recheck uses that waypoint, with A/1/B map pins; Google carries it in order, Waze and Organic Maps expose departure→break and break→destination legs. URLs are inspected; no external app is launched."
+    }
+  ],
+  "counts": {
+    "groups": 7,
+    "httpRequests": 24,
+    "roadProviderCalls": 25,
+    "geocodeProviderCalls": 5,
+    "breakComparisons": 9,
+    "deviceCalls": 0
+  },
+  "sourceHashes": {
+    "public/app.js": "049cd4603f51e7720106ef689a593e1ba2c008283770d21e4c07c3deb447dc7b",
+    "public/index.html": "4c2551b54694a9e6ecfac85c16c8c823eeb384ad7b8e20c649245ecddc2e1e00",
+    "public/stay-comparison-ui.mjs": "c05f4c00b608db71090611a3c13c4e18a9e579d84b2ca5ff9f328038a51bec63",
+    "public/stay-comparison.css": "3dfbf6752daccf2a6709b8e64331d4a9392a8bd9ca214654bf7aa93f458bc315",
+    "public/area-comparison-ui.mjs": "0cc34a99f61181ff32d3cf8e13c9573f6679ca4edeee1fc49f0c347d5b81d613",
+    "public/area-comparison-i18n.mjs": "aefac60c7cd50b34020cfcad971718bd886d1918c7c3e8bdfc61f7c396d0f204",
+    "public/trip-stops-ui.mjs": "99ad8ba22f0e115d845055c78c962c272e313a8d5db65c62fff14a04ccc60b52",
+    "public/navigation.mjs": "672dea08fea78cac28fe14c12db43947a42654f61518d3b2208baad4b56b0e65",
+    "public/map.mjs": "59f58615ad7cb18a150a63c1fd595a0e970e574166f1eab00cc1575399dd5cef",
+    "server/break-detours.mjs": "314a7ff87d3d7099152b7f7e193acb1e827616b3d6d3c2e888b274d6e34748bc",
+    "server/app.mjs": "cbc6c8e07f8ec3296fbc0135917f2717b6e9d3c3eedfd1fb4c558ddc32aa78ec",
+    "server/live-trip.mjs": "9c959098ef6093e25b4d46d10d1bb06769844df321a483f6002db703825df3d9",
+    "scripts/area-comparison-browser-check.mjs": "32e5af9a6534fcdd4c202e0ced4b5e4bad88f618f017916840a436b16dcd64b6"
+  },
+  "errors": [],
+  "screenshots": [
+    "service-area-en-390.png",
+    "service-area-fr-320.png",
+    "service-area-en-1440.png"
+  ],
+  "lifecycleLimits": "Browser checks dispatch pagehide/pageshow events and exercise real elapsed hidden-source expiry. They do not prove a history-navigation BFCache round trip, OS app switch or physical phone."
+}

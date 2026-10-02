@@ -84,7 +84,7 @@ export function createTripStops({container,t,getLanguage,getParty,getDepartureDa
   function addBreak(candidate,{index=stops.length}={}){
     const point=confirmedPoint(candidate?.point);if(candidate?.sandbox===true||!point){onFeedback(t('tripStopInvalid'));return false;}
     if(stops.length>=MAX_TRIP_STOPS){onFeedback(t('tripStopMax'));return false;}
-    try{const next=addTripStop(stops,plannedStop(point,{kind:'break',sourceUrl:candidate?.sourceUrl??null}),index);changed(next);expand();return true;}catch{onFeedback(t('tripStopInvalid'));return false;}
+    try{const next=addTripStop(stops,plannedStop(point,{kind:'break',phone:candidate?.phone??null,sourceUrl:candidate?.sourceUrl??null}),index);changed(next);expand();return true;}catch{onFeedback(t('tripStopInvalid'));return false;}
   }
   function addStay(candidate,{index=stops.length}={}){
     if(!Number.isInteger(index)||index<0||index>stops.length){onFeedback(t('tripStopInvalid'));return false;}
