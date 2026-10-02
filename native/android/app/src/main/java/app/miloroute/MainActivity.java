@@ -69,7 +69,7 @@ public final class MainActivity extends Activity {
     private ObjectAnimator animation;
     private WebMessagePort nativePort;
     private int channelGeneration;
-    private boolean foreground, pageReady, permissionActive, permissionSuspended;
+    private boolean foreground, pageReady, permissionActive, permissionSuspended, statusLoading;
     private int deferredPermission;
     private long gestureTime, lastHaptic;
     private AlertDialog dialog;
@@ -138,11 +138,17 @@ public final class MainActivity extends Activity {
             @Override public void onPageStarted(WebView view, String url, android.graphics.Bitmap icon) {
                 revoke(); pageReady = false;
                 if (!NativeURLPolicy.trusts(url, origin)) { view.stopLoading(); showFailure(); return; }
+                // An HTTP error can arrive before this callback. Keep its blocking retry
+                // screen; an explicit Retry sets loading again through loadService.
+                if (status != null && !statusLoading) return;
                 showStatus(R.string.app_name, R.string.loading, false, true);
             }
             @Override public void onPageCommitVisible(WebView view, String url) {
-                if (!NativeURLPolicy.trusts(url, origin)) return;
+                if (!NativeURLPolicy.trusts(url, origin) || !statusLoading) return;
                 pageReady = true;
+                // Load completion can precede the first visible commit. Reveal the page here,
+                // while a nonloading connection/error screen remains blocking.
+                hideStatus();
                 installBridge();
             }
             @Override public void onPageFinished(WebView view, String url) {
@@ -193,7 +199,9 @@ public final class MainActivity extends Activity {
 
     private void showStatus(int titleId, int bodyId, boolean retry, boolean loading) {
         hideStatus();
+        statusLoading = loading;
         status = new LinearLayout(this);
+        status.setClickable(true);
         status.setOrientation(LinearLayout.VERTICAL); status.setGravity(Gravity.CENTER);
         status.setPadding(dp(24), dp(24), dp(24), dp(24));
         status.setBackgroundColor(Color.rgb(250, 251, 246));
@@ -227,6 +235,7 @@ public final class MainActivity extends Activity {
     }
     private int dp(int value) { return Math.round(getResources().getDisplayMetrics().density * value); }
     private void hideStatus() {
+        statusLoading = false;
         if (animation != null) { animation.cancel(); animation = null; }
         if (status != null) { root.removeView(status); status = null; }
     }

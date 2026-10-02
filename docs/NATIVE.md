@@ -134,3 +134,38 @@ A configured test can pass `--fixture-ca /absolute/test-ca.pem --origin https://
 ![Actual Android emulator, unconfigured native screen](assets/android-unconfigured.png)
 
 Physical Android 8–16/WebView versions, notification timing, first permission prompts, keyboard/screen-reader interaction, app switching/return, absent map apps, regional offline maps, API 36 runtime behavior, signing and store review remain required before release. The full production goal remains active.
+
+### Positive Android sharing acceptance — 2 October 2026
+
+An opt-in debug scenario now exercises actual controlled touchscreen input in an awake, unlocked Android 15/API 35 emulator. The HTTPS fixture supplies a 6,000-character synthetic trip containing all three Google Maps parts and ten public-landmark points. The genuine native chooser opened; Back dismissed it without choosing a recipient. The bridge returned `{presented:true,shared:false}`, emitted a second ready event after the app resumed, and accepted a separate explicit haptic action. The haptic reply was `performed:true`; an emulator reply does not prove physical vibration.
+
+**76 positive runtime assertions passed**, including the retained passive/source boundaries, exact fixture/OS checks, actual chooser state and matching rendered results. A separate final configured passive run passed 30 assertions; a final unconfigured passive run passed 25 assertions. The first positive attempt stopped before input because the accessibility connection had not produced an active window. Bounded polling for the same exact app predicate fixed test startup. A fresh-certificate reproduction then exposed a real shell lifecycle race: page-finished may precede the first visible page commit. A regression requiring the native loader to be absent failed before repair. The trusted visible-commit callback now removes the loading screen; status screens consume background touches. Actual callback tracing also showed HTTP-error arriving before page-start, which had replaced the retry screen with a loader. Page-start now preserves an existing terminal screen; explicit Retry starts a fresh load. Native visibility checks, a visual-state callback and two rendered frames gate the final screenshot. A separate same-origin HTTP 404 check follows the returned-page screenshot and verifies that the retry overlay remains blocking with the bridge revoked. A genuine tap on the exact native Retry button then recovers the visible root page and a fresh bridge. No native permissions or dependencies changed.
+
+The runner requires an explicit emulator serial, verifies the actual emulator, matches an instrumented debuggable APK by hash, requires the exact loopback origin and debug-only CA, and verifies the visible TEST ONLY page/report before any input. The instrumentation independently checks an awake, unlocked SDK emulator. It never wakes/unlocks a device, writes gesture fields directly, invokes private sharing methods, grants permissions or selects a recipient. Default runtime checks remain passive. The fixture and instrumentation are excluded from web builds and release APKs.
+
+Reproduce with a dedicated awake, unlocked test emulator and short-lived local fixture certificates. Keep all keys and generated APKs under ignored `work/`; use no production account, origin, certificate or personal trip. Generate a local root and leaf, for example:
+
+```sh
+umask 077
+mkdir -p work/android-share-fixture
+openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj '/CN=Miloroute TEST ONLY CA' -keyout work/android-share-fixture/ca-key.pem -out work/android-share-fixture/ca.pem
+openssl req -new -newkey rsa:2048 -nodes -subj '/CN=127.0.0.1' -keyout work/android-share-fixture/key.pem -out work/android-share-fixture/server.csr
+cat > work/android-share-fixture/server.ext <<'EOF'
+subjectAltName=IP:127.0.0.1
+basicConstraints=CA:FALSE
+keyUsage=digitalSignature,keyEncipherment
+extendedKeyUsage=serverAuth
+EOF
+openssl x509 -req -in work/android-share-fixture/server.csr -CA work/android-share-fixture/ca.pem -CAkey work/android-share-fixture/ca-key.pem -CAcreateserial -days 1 -extfile work/android-share-fixture/server.ext -out work/android-share-fixture/cert.pem
+node native/android/tests/share-fixture.mjs --key "$PWD/work/android-share-fixture/key.pem" --cert "$PWD/work/android-share-fixture/cert.pem"
+```
+
+Leave the fixture running. In another terminal, with the installed SDK/JDK and the actual dedicated emulator serial:
+
+```sh
+node native/android/scripts/build.mjs --fixture-ca "$PWD/work/android-share-fixture/ca.pem" --origin https://127.0.0.1:4444 --host 127.0.0.1 --instrumentation
+adb -s emulator-5554 reverse tcp:4444 tcp:4444
+ANDROID_SERIAL=emulator-5554 node native/android/scripts/runtime.mjs --scenario share-return
+```
+
+Results and screenshots use separate `work/android-build/runtime/share-return-*` names. A test fixture build is not a deployable release; preserve it separately and rebuild normal debug/unsigned release outputs afterward. [Actual chooser](assets/android-share-chooser.png), [returned fixture](assets/android-share-return.png), [blocking error screen](assets/android-share-error.png) and [scoped verification record](assets/android-share-verification.json) capture the current evidence. Actual share receipt, first-permission GPS, reminder delivery, installed-map opening, physical phones, API 36 runtime, signed releases and production service acceptance remain open.
