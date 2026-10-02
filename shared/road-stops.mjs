@@ -1,4 +1,4 @@
-import {angle,vector,R} from './road-areas.mjs';
+import {angle,vector,R} from './road-sphere.mjs';
 
 // Search areas are approximate. Step timing locates a reported driving-time
 // target, never an arrival promise or a verified hotel detour/opening time.
@@ -76,7 +76,7 @@ function timedSteps(route,points) {
     // Permit stationary delays and rounded subsecond movement. Meaningful
     // travel with no reported time cannot establish a time-based search area.
     if(!road||step.durationSeconds===0&&(step.distanceMeters>5||road.length>5))return null;
-    timed.push({road,durationSeconds:step.durationSeconds});
+    timed.push({road,durationSeconds:step.durationSeconds,legIndex:step.legIndex});
     distance+=step.distanceMeters;duration+=step.durationSeconds;
     previousEnd=values.at(-1);previousType=type;stepIndex++;
   }
@@ -99,6 +99,29 @@ function pointAtTime(timing,fraction) {
     remaining-=step.durationSeconds;
   }
   return [...timing.steps.at(-1).road.last];
+}
+
+/** Locate an approximate elapsed driving time on one source-validated leg.
+ * Missing timing never authorizes a distance-based meal search location.
+ * Harmless provider rounding is distributed over this leg's reported steps;
+ * it does not replace their relative speeds with a whole-road distance ratio.
+ * @param {any} route
+ * @param {{legIndex?:number,elapsedSeconds?:number}} selectors
+ */
+export function roadPositionAtLegTime(route,{legIndex,elapsedSeconds}={}) {
+  if(!Number.isSafeInteger(legIndex)||legIndex<0||legIndex>8||!Number.isSafeInteger(elapsedSeconds)||elapsedSeconds<0||elapsedSeconds>10000000)return null;
+  const points=route?.geometry?.coordinates;
+  if(route?.geometry?.type!=='LineString'||!Array.isArray(points)||points.length<2||points.length>20000||!Array.from(points).every(coordinate)||!number(route.durationSeconds,10000000)||!Array.isArray(route.legs)||!route.legs.length||route.legs.length>9||legIndex>=route.legs.length)return null;
+  const timing=timedSteps(route,points);
+  if(!timing)return null;
+  const steps=timing.steps.filter(step=>step.legIndex===legIndex),legDurationSeconds=route.legs[legIndex].durationSeconds;
+  if(!steps.length||elapsedSeconds>legDurationSeconds)return null;
+  const duration=steps.reduce((total,step)=>total+step.durationSeconds,0);
+  // A zero-time leg can retain its confirmed endpoint only. Positive elapsed
+  // time needs actual reported step timing; never synthesize it from a total.
+  if(legDurationSeconds>0&&duration<=0)return null;
+  const coordinates=elapsedSeconds===0?[...steps[0].road.first]:elapsedSeconds===legDurationSeconds?[...steps.at(-1).road.last]:pointAtTime({steps,duration},elapsedSeconds/legDurationSeconds);
+  return {coordinates,legIndex,elapsedSeconds,legDurationSeconds,planningBasis:'provider-step-time',approximate:true};
 }
 export function suggestedRoadStops(route, {maxDailyDrivingHours = 6, departureDate = ''} = {}) {
   const points = route?.geometry?.coordinates;

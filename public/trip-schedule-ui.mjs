@@ -10,9 +10,9 @@ const issueKeys={'departure-missing':'scheduleDepartureMissing','local-time-inva
 /** Explicit device-local assumptions; this controller never requests a provider or device.
  * Activity sidecars update the read-only elapsed-time view. Absent entries preserve
  * saved assumptions; explicit unknown entries block later clock projections. */
-export function createTripSchedule({container,t,getLanguage,getStops,getDepartureDate,onDepartureDate,onChange=()=>{},getActivitySeconds=()=>[],mealContainer=null,getFoodPreferences=()=>[],onShowMealStop=()=>{},onFindRestaurants=_id=>{},onBrowseFood=()=>{},onEditTiming=()=>{}}) {
+export function createTripSchedule({container,t,getLanguage,getStops,getDepartureDate,onDepartureDate,onChange=()=>{},getActivitySeconds=()=>[],mealContainer=null,getFoodPreferences=()=>[],onShowMealStop=()=>{},onFindRestaurants=_id=>{},onFindMealRoad=_id=>{},onMealPreferencesChange=()=>{},onBrowseFood=()=>{},onEditTiming=()=>{}}) {
  let snapshot=null,settings=emptyTripSchedule(),signature='',inputIssues=new Map(),changeIdentity='';
- const meals=mealContainer?createMealAgenda({container:mealContainer,getLanguage,getFoodPreferences,onShowMap:onShowMealStop,onFindRestaurants,onBrowseFood,onEditTiming}):null;
+ const meals=mealContainer?createMealAgenda({container:mealContainer,getLanguage,getFoodPreferences,onShowMap:onShowMealStop,onFindRestaurants,onFindAlongRoad:onFindMealRoad,onPreferencesChange:onMealPreferencesChange,onBrowseFood,onEditTiming}):null;
  function notify(){const next=JSON.stringify([getDepartureDate(),current(),[...inputIssues]]);if(next!==changeIdentity){changeIdentity=next;onChange();}}
  const q=selector=>container.querySelector(selector);
  const stops=()=>normalizeTripStops(getStops());
@@ -82,6 +82,7 @@ export function createTripSchedule({container,t,getLanguage,getStops,getDepartur
  container.addEventListener('input',input);container.addEventListener('change',input);
  container.addEventListener('click',event=>{const button=event.target instanceof Element?event.target.closest('[data-schedule-clear]'):null;if(!button)return;settings=emptyTripSchedule(stops());inputIssues.clear();signature='';render();notify();q('[data-schedule-time]')?.focus();});
  return {
+  getMealPreferences(){return meals?.getPreferences()??null;},
   getSettings(){return structuredClone(current());},
   setSettings(value){inputIssues.clear();try{settings=normalizeTripSchedule(value,stops());}catch{settings=emptyTripSchedule(stops());}signature='';render();notify();},
   setSnapshot(value){snapshot=value;render();},render,

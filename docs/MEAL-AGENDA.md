@@ -10,6 +10,8 @@ Only **timing fit** at an already selected address. A break must have enough dec
 
 Missing timing exposes only the known prefix; nothing restarts after an unknown pause or energy duration. Conflicting schedules suppress opportunities. DST gaps/duplicated local clocks need correction. All windows use the explicitly selected trip timezone, not a verified restaurant timezone. Hotel-only days are excluded. An overnight meal at a hotel still needs a separate restaurant source and is not inferred here.
 
+A [timed food search](TIMED-MEAL-DISCOVERY.md) is now available for suggested windows with known road legs, including direct trips without stops. It uses source step times, returns an approximate search area and then reported places. Missing guidance remains unknown; no distance-only meal position is used.
+
 A short drive outside the configured windows has no forced meal. A drive inside a window without a suitable known pause shows that a stop remains to be chosen. It does not invent a roadside position from average speed or draw a restaurant marker on the road. At most the first 30 active travel dates are evaluated, with an explicit truncation notice. The interface initially reveals six windows and expands further batches with keyboard focus on the new content.
 
 Actionable choices require the exact current ordered provider road, source identity and a road observation/ticket within its deadline. Saved historical roads and expired/mismatched responses offer recheck, with no meal actions. Expiry removes choices automatically; each search/map/directory action checks freshness again.
@@ -40,4 +42,4 @@ The timetable regression now chooses a future fixture year, avoiding the main fo
 
 ## Next release gates
 
-Source-backed restaurant discovery around dated road positions; verified independent restaurant identity and permitted ratings display; actual entrance/direction/detour/hour checks; contact fallback; hotel-arrival meals; per-day/venue-zone overrides; persisted meal/profile settings; bounded complete-plan orchestration and explicit whole-party meal-cost obligations. The agenda does not alter the complete-trip cash calculation or make Easy/one-click production ready. Provider accounts alone do not close these gaps. Signed phone acceptance and production hosting remain separate gates.
+Verified independent restaurant identity and permitted ratings display; actual entrance/direction/detour/hour checks; contact fallback; hotel-arrival meals; per-day/venue-zone overrides; persisted meal/profile settings; bounded complete-plan orchestration and explicit whole-party meal-cost obligations. The agenda does not alter the complete-trip cash calculation or make Easy/one-click production ready. Provider accounts alone do not close these gaps. Signed phone acceptance and production hosting remain separate gates.

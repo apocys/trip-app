@@ -1,0 +1,134 @@
+{
+  "checkedAt": "2026-10-02T23:30:06.004Z",
+  "fixtureOnly": true,
+  "scope": "Served production controllers with TEST ONLY source-timed step geometry, address and restaurant adapters. External imagery/pages blocked; no live venue, rating, opening, dietary, booking, device or navigation acceptance.",
+  "sourceHashes": {
+    "public/app.js": "84dbf6a480c04a377aa269ccf959a74b7f0c86041ad02f66fcb8792fafa01f0f",
+    "public/index.html": "8d6c56f19aa31eb265c315611df8a2874ec8ddb6d01984689803ed214961cc54",
+    "public/sw.js": "65ac6426510322d6cce65531fa9aca831cd2a8a2829c9dc625ea45ab0c7f8cf0",
+    "public/meal-road-position.mjs": "38c759cb6da2d5a03bc65bc2b7b2d046dfabe5ec419d77c7e5749809fe9f3d3f",
+    "public/meal-road-search.mjs": "3c9521576e9fc3727938a6f743ad26da104b4c50c8e1714dc90eef5a02172987",
+    "public/meal-road-search-ui.mjs": "0a328f9f90954c7dc71c3b95dc7747a63f4a30beef743edf66cb11fdc0ad498b",
+    "public/meal-road-search-i18n.mjs": "f39242ebbc0c7648342c85c92874673562dd82410b46114684277f5e1cd5e432",
+    "public/meal-agenda-ui.mjs": "8bb85784f923572f82203397e36d06964e00148b7a2e37ff3aa8b8c1c82d948e",
+    "public/meal-agenda.mjs": "f10eff89f2711ca3db2dc3c3cb0add87c2e6d96d187856cd8755335606162e0a",
+    "public/trip-schedule.mjs": "3add66e254acf036a634e58e5bcb0e65f3843975bc9db7faa0b57a421cb29d9c",
+    "public/trip-schedule-ui.mjs": "5af2aed9842055c7d330b650801ab5d59ce07a33b7fd9ca918ca00fd495c287d",
+    "public/restaurant-search.mjs": "a5b0ec0108fac860d4fd029facc407c3e6069395b89477869559d74fcf5a34a6",
+    "public/restaurant-cards.mjs": "687a367ad49e33a2e705604b6940f39b737cc14806274cb2a6124b9e34e45214",
+    "public/restaurant-search.css": "7fc3165298738539255e0f28c2b31e5661675b580bb6e1b2958cb0b9032b1dbf",
+    "public/map.mjs": "31a2ed360e63e203c56e4e607eaad341b8444227577184ab191417a0604da7ab",
+    "public/discovery-layout.mjs": "bad92a87005a2eb38b804f6379e3fbc5d47474b5e4833aa09676d9b20c2ca1a3",
+    "shared/road-stops.mjs": "c217bc7057458aaecfa7b84483cc9eb02b9b5ae5bbbe4c2ec83955625fd0a9e1",
+    "shared/road-sphere.mjs": "43639f14e2f0b34828e58bcbcd8854843a9db8a72f8fd0889c09dfd8b181fb68",
+    "server/app.mjs": "3edb9620f75d17876011429d6bde8d651fb078918f32e2bbcd9bde896c96dad7",
+    "server/live-trip.mjs": "6cf938cc4031ba206a71189d9b751066af724c999684097964a2037a03f41502",
+    "server/meal-road-search.mjs": "4f2e6f718b5ed890d947f584364ded7c76aaaceb6ec39f2ded441c784afd2e30",
+    "scripts/meal-road-search-browser-check.mjs": "df33825d896327122d822fb8dd535429275b3a5abdf31b35bcec9201c8dd40f4"
+  },
+  "hashesMatch": true,
+  "checks": [
+    {
+      "name": "Direct road with no stops gains a dated lunch action only after timing",
+      "result": "pass",
+      "evidence": "Choosing an address and requesting a precise road starts no restaurant search. Declared 11:00 Europe/Paris departure creates lunch without requiring a manually entered pause."
+    },
+    {
+      "name": "Two real HTTP stages bind discovery to source step time",
+      "result": "pass",
+      "evidence": "The server derives an approximate 12:45 search area at 6300 elapsed source seconds, issues its own opaque area token, and searches that exact point. Browser submits no arbitrary coordinates; three source fixture places remain uninserted alternatives."
+    },
+    {
+      "name": "Ratings, opening, diets and legal entrances remain explicitly unknown",
+      "result": "pass",
+      "evidence": "Multiple named venue fixtures retain exact OSM identity and contact fallback. Google review search is inspected as an external link; no embedded score, dated opening, menu or legal access is inferred."
+    },
+    {
+      "name": "Responsive timed discovery en/1440",
+      "result": "pass",
+      "evidence": "Source area and three options fit without horizontal overflow; 44px actions and actual unobstructed food-pin clicks return focus to the correct meal venue card. Screenshots contain TEST ONLY disclosure and no coordinate labels."
+    },
+    {
+      "name": "Responsive timed discovery en/320",
+      "result": "pass",
+      "evidence": "Source area and three options fit without horizontal overflow; 44px actions and actual unobstructed food-pin clicks return focus to the correct meal venue card. Screenshots contain TEST ONLY disclosure and no coordinate labels."
+    },
+    {
+      "name": "Responsive timed discovery fr/390",
+      "result": "pass",
+      "evidence": "Source area and three options fit without horizontal overflow; 44px actions and actual unobstructed food-pin clicks return focus to the correct meal venue card. Screenshots contain TEST ONLY disclosure and no coordinate labels."
+    },
+    {
+      "name": "Responsive timed discovery fr/320",
+      "result": "pass",
+      "evidence": "Source area and three options fit without horizontal overflow; 44px actions and actual unobstructed food-pin clicks return focus to the correct meal venue card. Screenshots contain TEST ONLY disclosure and no coordinate labels."
+    },
+    {
+      "name": "Cancelled second-stage query cannot restore late choices",
+      "result": "pass",
+      "evidence": "A held restaurant response after a valid area ticket remains discarded after cancellation; focus returns to Find."
+    },
+    {
+      "name": "Departure timing changes revoke area and pending source authority",
+      "result": "pass",
+      "evidence": "Editing departure during the held second stage removes its estimated position and choices. A new explicit lunch search binds the current schedule again."
+    },
+    {
+      "name": "Preference change invalidates the pending listing without inventing suitability",
+      "result": "pass",
+      "evidence": "A food preference edit during a held query revokes the old area/list; refreshed venues keep unknown dietary suitability."
+    },
+    {
+      "name": "Radius change discards pending results and preserves field focus",
+      "result": "pass",
+      "evidence": "The late response for the old radius cannot return. A new two-stage search uses the chosen 500m radius."
+    },
+    {
+      "name": "Packed and skipped meal preferences remove the along-road action",
+      "result": "pass",
+      "evidence": "Changing the meal mode clears existing source choices. Packed and skipped lunches do not retain a restaurant discovery action; suggest mode requires an explicit new search."
+    },
+    {
+      "name": "Original source age expires cards with real elapsed time",
+      "result": "pass",
+      "evidence": "A source fixture fetched 14m56s ago expires in four seconds without clock patching, source-date renewal or retained map authority."
+    },
+    {
+      "name": "Parent road expires while the first-stage area response is held",
+      "result": "pass",
+      "evidence": "A ready area reply is held past its original four-second parent road deadline. The UI cancels loading before it arrives; releasing the late reply starts zero restaurant queries and restores no area/cards. Real elapsed time is used."
+    },
+    {
+      "name": "A preview without guidance triggers zero restaurant source queries",
+      "result": "pass",
+      "evidence": "The area service reports position-unknown for a road lacking timed steps; it neither substitutes a whole-route distance ratio nor calls the restaurant source."
+    },
+    {
+      "name": "Offline and hidden-page lifecycle cannot restore prior meal places",
+      "result": "pass",
+      "evidence": "Offline clears source choices; returning requires deliberate search. pagehide/pageshow does not resurrect prior cards or map selection."
+    },
+    {
+      "name": "Exact venue review, access acknowledgement, detour assessment and Add",
+      "result": "pass",
+      "evidence": "The timed search alone inserts nothing. Chosen source point and phone reach explicit review; acknowledgement enables a real HTTP driving-only comparison before Add. One planned break appears and explicit road recheck carries its exact source coordinates. Arrival-window fit, opening and meal cost remain unconfirmed."
+    },
+    {
+      "name": "Energy activity duration immediately revokes timed discovery",
+      "result": "pass",
+      "evidence": "A selected stop with declared joint transaction duration supports an explicit lunch search. Changing that duration from ten to twenty minutes clears the area and source cards immediately without an automatic new request or implied energy purchase."
+    }
+  ],
+  "counts": {
+    "groups": 18,
+    "restaurantQueries": 15,
+    "roadQueries": 7,
+    "httpRequests": 50,
+    "paidCalls": 0,
+    "gpsCalls": 0
+  },
+  "clock": "Real elapsed time; no clock patches",
+  "externalBrowserResources": "blocked",
+  "physicalDevice": false,
+  "errors": []
+}

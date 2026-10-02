@@ -1,12 +1,11 @@
 import {RequestError} from './planner.mjs';
-export const R=6371008.8;
+import {R,angle,vector} from './road-sphere.mjs';
+export {R,angle,vector};
 const fail=message=>{throw new RequestError(message,[],'INVALID_PROVIDER_REQUEST');};
 const dot=(a,b)=>a.reduce((sum,value,index)=>sum+value*b[index],0);
 const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
 const norm=a=>Math.hypot(...a);
 const unit=a=>a.map(value=>value/norm(a));
-export const angle=(a,b)=>Math.atan2(norm(cross(a,b)),Math.max(-1,Math.min(1,dot(a,b))));
-export const vector=point=>{const x=point[0]*Math.PI/180,y=point[1]*Math.PI/180;return [Math.cos(y)*Math.cos(x),Math.cos(y)*Math.sin(x),Math.sin(y)];};
 const coordinates=a=>[Math.atan2(a[1],a[0])*180/Math.PI,Math.atan2(a[2],Math.hypot(a[0],a[1]))*180/Math.PI];
 export function geometry(points) {
   const segments=[];let length=0;

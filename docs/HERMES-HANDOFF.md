@@ -371,3 +371,8 @@ The [meal agenda](MEAL-AGENDA.md) is implemented: dated lunch/dinner windows, al
 ## Restaurant discovery — bounded development source
 
 [Restaurant discovery](RESTAURANT-DISCOVERY.md) uses OpenStreetMap/Overpass listings near a server-owned point on a fresh selected road. It has no paid account integration. Production defaults off; Hermes must select an owned/commercial HTTPS Overpass endpoint and explicitly set `TRIP_RESTAURANTS_ENABLED=true`, `TRIP_RESTAURANT_SOURCE_APPROVED=true`, `TRIP_RESTAURANT_ENDPOINT=https://…/interpreter`. Shared public hosts are rejected in production. These switches are operator attestations, not proof of rights or live acceptance. Add durable distributed limits, monitoring and privacy/source review before hosting; current budgets are process-local. Google venue ratings remain on the separate [experience roadmap](EXPERIENCE-ROADMAP.md#google-ratings-preferred-display-path).
+
+
+### Timed meal areas — 3 October 2026
+
+[Timed discovery](TIMED-MEAL-DISCOVERY.md) is implemented for uninterrupted provider roads, with a private area token, original source clocks, multiple reported choices, separate pins and explicit review/Compare/Add. The restaurant endpoint/source configuration and shared budget lane are unchanged. No accounts are activated. The actual Paris → Lyon probe derived a lunch area but returned no food within 1 km: bounded meal-corridor coverage is still needed. Meal intent/duration/cash propagation, dated venue evidence, complete Easy/one-click orchestration, atomic Apply, signed phones and production hosting remain open.

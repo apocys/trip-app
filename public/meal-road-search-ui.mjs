@@ -1,0 +1,67 @@
+import {icon} from './icons.mjs';
+import {humanPlaceLabel} from './map.mjs';
+import {restaurantCards} from './restaurant-cards.mjs';
+import {restaurantBreakCandidate} from './restaurant-search.mjs';
+import {mealRoadContext,mealAreaReplyValid,mealRestaurantsReplyValid} from './meal-road-search.mjs';
+import {mealRoadSearchMessages} from './meal-road-search-i18n.mjs';
+import {hydrateMilo,setMiloState,releaseMilo} from './motion.mjs';
+
+const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/** Deliberate timed-area discovery; reviewed place access and detour remain separate. */
+export function createMealRoadSearch({container,getLanguage,getSnapshot,getSchedule,getDepartureDate,getMealPreferences,getFoodPreferences=()=>[],onChoose=_candidate=>{},onShowMap=_id=>{},onDiscoveries=_items=>{}}){
+ let windowId='',radiusMeters=1000,captured=null,areaReply=null,result=null,controller=null,generation=0,expiryTimer=null,status='',phase='',signature='',selectedId='',open=true;
+ const language=()=>getLanguage()==='fr'?'fr':'en',t=key=>mealRoadSearchMessages[language()][key]??key,q=selector=>container.querySelector(selector);
+ const current=()=>mealRoadContext(getSnapshot(),{departureDate:getDepartureDate(),schedule:getSchedule(),mealPreferences:getMealPreferences(),foodPreferences:getFoodPreferences(),online:globalThis.navigator?.onLine!==false});
+ function clear(message=''){generation++;controller?.abort();controller=null;captured=null;areaReply=null;result=null;selectedId='';phase='';status=message;clearTimeout(expiryTimer);onDiscoveries([]);}
+ function freshArea(){const context=current();return context&&captured?.identity===context.identity&&mealAreaReplyValid(areaReply,context,windowId);}
+ function valid(){const context=current();return freshArea()&&mealRestaurantsReplyValid(result,context,areaReply.area,radiusMeters);}
+ function publish(){onDiscoveries(valid()?result.candidates.map(item=>({id:`meal-food:${item.id}`,kind:'food',label:item.name,coordinates:item.coordinates,badge:''})):[]);}
+ function clock(instant){return new Intl.DateTimeFormat(language()==='fr'?'fr-FR':'en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:areaReply.area.timeZone}).format(new Date(instant));}
+ function areaMarkup(){
+  if(!freshArea())return '';
+  const area=areaReply.area,date=new Intl.DateTimeFormat(language()==='fr'?'fr-FR':'en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(`${area.localDate}T12:00:00Z`));
+  return `<div class="restaurant-card" data-meal-road-area><div class="restaurant-heading">${icon('route')}<div><h4 tabindex="-1">${escape(t(area.meal))} · ${escape(date)}</h4><span>${escape(clock(area.windowStartInstant))}–${escape(clock(area.windowEndInstant))} · ${escape(area.timeZone)}</span></div></div><p class="restaurant-basis">${icon('clock')}${escape(t('estimated'))} · ${escape(clock(area.searchInstant))}</p><p class="restaurant-address">${icon('pin')}${escape(humanPlaceLabel(area.point.label,t('estimated')))}</p><p class="restaurant-note">${escape(t('minimum'))} · ${area.minimumMinutes} ${escape(t('minutes'))} · ${escape(t('approximate'))}</p></div>`;
+ }
+ function render(){
+  const focused=document.activeElement instanceof HTMLElement&&container.contains(document.activeElement)?document.activeElement:null;
+  const focusKey=focused?.dataset.restaurantChoose?['data-restaurant-choose',focused.dataset.restaurantChoose]:focused?.dataset.restaurantMap?['data-restaurant-map',focused.dataset.restaurantMap]:focused?.hasAttribute('data-meal-road-radius')?['data-meal-road-radius',null]:focused?.hasAttribute('data-meal-road-find')?['data-meal-road-find',null]:null;
+  container.hidden=!getSnapshot()||!windowId;if(container.hidden){clear();releaseMilo(container);container.replaceChildren();signature='';return;}
+  if(captured&&current()?.identity!==captured.identity)clear('expired');else if(areaReply&&!freshArea()||result&&!valid())clear('expired');
+  const next=JSON.stringify([language(),radiusMeters,open]);
+  if(signature!==next||!q('[data-meal-road-panel]')){signature=next;releaseMilo(container);container.innerHTML=`<details class="restaurant-search" data-meal-road-panel ${open?'open':''}><summary>${icon('route')}<span>${escape(t('title'))}</span>${icon('chevron')}</summary><div class="restaurant-body"><div data-meal-road-position></div><div class="restaurant-controls"><label>${escape(t('radius'))}<select data-meal-road-radius>${[500,1000,2000].map(radius=>`<option value="${radius}" ${radius===radiusMeters?'selected':''}>${radius/1000} km</option>`).join('')}</select></label></div><button class="restaurant-find" type="button" data-meal-road-find>${icon('food')}${escape(t('find'))}</button><div data-meal-road-status role="status" aria-live="polite"></div><div data-meal-road-results></div><p class="restaurant-note">${escape(t('scope'))}</p></div></details>`;}
+  const position=q('[data-meal-road-position]');if(position){const html=areaMarkup();if(position.innerHTML!==html)position.innerHTML=html;}
+  const button=q('[data-meal-road-find]');if(button){button.disabled=Boolean(controller)||!current();button.setAttribute('aria-busy',String(Boolean(controller)));}
+  const box=q('[data-meal-road-status]');if(box){const html=controller?`<div class="restaurant-loading"><img data-milo src="/assets/mascot/think.png" alt="" width="44" height="44"><span>${escape(t(phase==='area'?'locating':'searching'))}</span><button type="button" data-meal-road-cancel>${icon('close')}${escape(t('cancel'))}</button></div>`:`<p class="restaurant-note">${escape(t(status||(!current()?'recheck':'window')))}</p>`;if(box.innerHTML!==html){releaseMilo(box);box.innerHTML=html;if(controller){hydrateMilo(box);setMiloState(box.querySelector('img'),'think');}}}
+  const output=q('[data-meal-road-results]');if(output){const html=valid()?restaurantCards(result,{language:language(),selectedId,stopCount:getSnapshot()?.stops?.length??0,discoveryPrefix:'meal-food:'}):'';if(output.innerHTML!==html)output.innerHTML=html;}
+  if(focusKey&&focused&&!focused.isConnected){const selector=focusKey[1]===null?`[${focusKey[0]}]`:`[${focusKey[0]}="${CSS.escape(focusKey[1])}"]`;q(selector)?.focus({preventScroll:true});}
+ }
+ function deadline(expires,id){clearTimeout(expiryTimer);expiryTimer=setTimeout(()=>{if(id!==generation)return;clear('expired');render();},Math.max(1,Date.parse(expires)-Date.now()+1));}
+ const sourceStatus=reply=>reply.status==='disabled'?'disabled':reply.status==='busy'?'busy':reply.status==='budget-exhausted'?'budget':reply.status==='expired'?'expired':'unavailable';
+ async function search(id=windowId){
+  const context=current();if(!context){clear('recheck');render();return false;}if(typeof id!=='string'||!id)return false;
+  clear();windowId=id;open=true;captured=context;const token=++generation,active=new AbortController();controller=active;phase='area';deadline(new Date(context.expiry).toISOString(),token);render();
+  const matches=()=>!active.signal.aborted&&token===generation&&current()?.identity===context.identity;
+  const post=async(path,body)=>{const response=await fetch(path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:active.signal});const reply=await response.json();if(!response.ok)throw new Error('source');return reply;};
+  try{
+   const first=await post('/api/meal-areas',{...context.requestBase,windowId});if(!matches())return false;
+   if(first.status!=='ready'){status=first.status==='position-unknown'?'unknown':first.status==='window-unavailable'?'window':sourceStatus(first);return false;}
+   if(!mealAreaReplyValid(first,current(),windowId))throw new Error('source');areaReply=first;phase='restaurants';deadline(first.expiresAt,token);render();
+   const reply=await post('/api/meal-restaurants/search',{mealAreaToken:first.area.token,radiusMeters});if(!matches()||!freshArea())return false;
+   if(['ready','no-data'].includes(reply.status)){if(!mealRestaurantsReplyValid(reply,current(),first.area,radiusMeters))throw new Error('source');result=reply;status=reply.status==='ready'?'options':'empty';deadline(reply.expiresAt,token);}else status=sourceStatus(reply);
+   return Boolean(result);
+  }catch{if(token===generation&&!active.signal.aborted)status='unavailable';return false;}
+  finally{if(token===generation){controller=null;phase='';render();publish();}}
+ }
+ container.addEventListener('toggle',event=>{if(event.target instanceof HTMLDetailsElement&&event.target.hasAttribute('data-meal-road-panel'))open=event.target.open;},true);
+ container.addEventListener('change',event=>{const target=event.target;if(!(target instanceof HTMLSelectElement)||!target.hasAttribute('data-meal-road-radius'))return;const radius=Number(target.value);if(![500,1000,2000].includes(radius))return;radiusMeters=radius;clear();signature='';render();q('[data-meal-road-radius]')?.focus();});
+ container.addEventListener('click',event=>{
+  const target=event.target instanceof Element?event.target.closest('button,a'):null;if(!(target instanceof HTMLElement))return;
+  if(target.hasAttribute('data-meal-road-find')){void search();return;}
+  if(target.hasAttribute('data-meal-road-cancel')){clear('cancelled');render();q('[data-meal-road-find]')?.focus();return;}
+  if(target.closest('.restaurant-card')&&(target.dataset.restaurantChoose||target.dataset.restaurantMap||target instanceof HTMLAnchorElement)&&!valid()){event.preventDefault();clear('expired');render();return;}
+  const item=result?.candidates.find(row=>row.id===(target.dataset.restaurantChoose??target.dataset.restaurantMap));if(!item||!valid())return;
+  if(target.dataset.restaurantChoose){const point=restaurantBreakCandidate(item);if(point&&(getSnapshot()?.stops?.length??0)<8){selectedId=item.id;onChoose(point);}}
+  else if(target.dataset.restaurantMap){selectedId=item.id;onShowMap(`meal-food:${item.id}`);}
+ });
+ return {sync:render,searchWindow:search,cancel(){clear('cancelled');render();},destroy(){clear();releaseMilo(container);}};
+}

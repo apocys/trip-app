@@ -1,0 +1,40 @@
+import {randomBytes} from 'node:crypto';
+import {RequestError} from '../shared/planner.mjs';
+import {validateRouteRequest} from './geography.mjs';
+import {validRoad,validRoadResult,orderedGeometry} from './fuel-detours.mjs';
+import {normalizeMealRoadContext,deriveMealRoadArea} from '../public/meal-road-position.mjs';
+
+const fail=()=>{throw new RequestError('Choose a current road and meal window.',[],'INVALID_PROVIDER_REQUEST');};
+const exact=(value,keys)=>value&&typeof value==='object'&&!Array.isArray(value)&&[Object.prototype,null].includes(Object.getPrototypeOf(value))&&Reflect.ownKeys(value).length===keys.length&&Reflect.ownKeys(value).every(key=>typeof key==='string'&&keys.includes(key));
+const token=value=>typeof value==='string'&&/^[A-Za-z0-9_-]{32}$/.test(value);
+const samePoint=(a,b)=>a?.label===b?.label&&JSON.stringify(a?.coordinates)===JSON.stringify(b?.coordinates);
+export function createMealRoadSearchService({getRouteEntry,provider,now=()=>Date.now()}){
+ const areas=new Map();
+ function road(input){
+  if(!token(input.quoteToken)||typeof input.routeId!=='string'||!/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$/.test(input.routeId))fail();
+  const entry=getRouteEntry(input);let request;try{request=validateRouteRequest(entry?.request);}catch{fail();}
+  const selected=entry.routes?.find(row=>row.id===input.routeId),count=(request.waypoints?.length??0)+2,expiry=Math.min(entry.expiresAt,Date.parse(entry.result?.fetchedAt??'')+900000);
+  const current=()=>Number.isFinite(expiry)&&expiry>now()&&validRoadResult(entry.result,request,now())&&selected&&validRoad(selected,count)&&orderedGeometry(selected.geometry.coordinates,request);
+  if(!current())fail();return {entry,request,selected,expiry,current};
+ }
+ function area(raw){
+  if(!exact(raw,['quoteToken','routeId','windowId','context'])||typeof raw.windowId!=='string'||!/^20\d{2}-\d{2}-\d{2}:(?:lunch|dinner)$/.test(raw.windowId))fail();
+  const bound=road(raw);let context;try{context=normalizeMealRoadContext(raw.context);}catch{fail();}
+  if(context.stops.length!==(bound.request.waypoints?.length??0)||context.stops.some((stop,index)=>!samePoint(stop.point,bound.request.waypoints[index])))fail();
+  const derived=deriveMealRoadArea(bound.selected,context,raw.windowId),clock=now(),base={road:{quoteToken:raw.quoteToken,routeId:raw.routeId},context,source:structuredClone(bound.entry.result.source),fetchedAt:bound.entry.result.fetchedAt,expiresAt:new Date(bound.expiry).toISOString()};
+  if(derived.status!=='ready')return {...base,...derived};
+  for(const [key,value] of areas)if(value.expiresAt<=clock)areas.delete(key);if(areas.size>=100)areas.delete(areas.keys().next().value);
+  const areaToken=randomBytes(24).toString('base64url'),value={...derived.area,token:areaToken};
+  areas.set(areaToken,{...structuredClone(base),area:structuredClone(value),expiresAt:bound.expiry});return {...base,status:'ready',area:value};
+ }
+ async function search(raw){
+  if(!exact(raw,['mealAreaToken','radiusMeters'])||!token(raw.mealAreaToken)||![500,1000,2000].includes(raw.radiusMeters))fail();
+  const stored=areas.get(raw.mealAreaToken);if(!stored||stored.expiresAt<=now())fail();const bound=road(stored.road);
+  const result=await provider.query({coordinates:stored.area.point.coordinates.slice(),radiusMeters:raw.radiusMeters});
+  if(!bound.current()||stored.expiresAt<=now())return {status:'expired',candidates:[],fetchedAt:null,expiresAt:null};
+  const fetched=Date.parse(result.fetchedAt??''),expiry=Math.min(stored.expiresAt,bound.expiry,fetched+900000);
+  if(['ready','no-data'].includes(result.status)&&(!Number.isFinite(fetched)||fetched>now()||expiry<=now()))return {status:'expired',candidates:[],fetchedAt:null,expiresAt:null};
+  return {...result,scope:'meal-road-area',radiusMeters:raw.radiusMeters,area:structuredClone(stored.area),road:structuredClone(stored.road),context:structuredClone(stored.context),expiresAt:['ready','no-data'].includes(result.status)?new Date(expiry).toISOString():null};
+ }
+ return {area,search};
+}

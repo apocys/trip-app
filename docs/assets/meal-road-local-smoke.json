@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-10-02T23:34:18.626Z",
+  "servedAssetsMatch": [
+    "public/meal-road-search.mjs",
+    "public/meal-road-position.mjs",
+    "public/meal-road-search-ui.mjs",
+    "public/meal-road-search-i18n.mjs",
+    "public/restaurant-cards.mjs",
+    "public/app.js",
+    "public/sw.js",
+    "shared/road-stops.mjs",
+    "shared/road-sphere.mjs"
+  ],
+  "shellAssetsServed": 126,
+  "privateModulesDenied": true,
+  "invalidBodiesRejected": true,
+  "productionReady": false,
+  "sourceReportsMatch": true
+}

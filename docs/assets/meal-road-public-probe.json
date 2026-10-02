@@ -1,0 +1,67 @@
+{
+  "checkedAt": "2026-10-02T23:31:27.321Z",
+  "scope": "Single bounded actual development reference request per IGN address and OSRM road, then one timed-area food request if guidance usable. Public landmarks only; no traffic, venue access/hours/rating/cost, booking, physical device or production acceptance.",
+  "calls": {
+    "geocode": 2,
+    "route": 1,
+    "food": 1,
+    "paid": 0
+  },
+  "originAddress": "Tour Eiffel",
+  "destinationAddress": "Place Bellecour 69002 Lyon",
+  "geocoding": [
+    "ready",
+    "ready"
+  ],
+  "routing": "ready",
+  "road": {
+    "source": {
+      "name": "OSRM · FOSSGIS reference server",
+      "url": "https://routing.openstreetmap.de/about.html",
+      "attribution": "© OpenStreetMap contributors · OSRM · FOSSGIS",
+      "fixMapUrl": "https://www.openstreetmap.org/fixthemap"
+    },
+    "providerMode": "reference",
+    "fetchedAt": "2026-10-02T23:31:28.355Z",
+    "distanceMeters": 463927,
+    "durationSeconds": 17895,
+    "geometryPointCount": 8606,
+    "guidance": "ready"
+  },
+  "areaStatus": "ready",
+  "status": "no-data",
+  "area": {
+    "id": "2026-10-03:lunch",
+    "meal": "lunch",
+    "localDate": "2026-10-03",
+    "timeZone": "Europe/Paris",
+    "windowStartInstant": "2026-10-03T10:00:00.000Z",
+    "windowEndInstant": "2026-10-03T12:00:00.000Z",
+    "searchInstant": "2026-10-03T10:45:00.000Z",
+    "minimumMinutes": 30,
+    "legIndex": 0,
+    "elapsedSeconds": 6300,
+    "planningBasis": "provider-step-time",
+    "approximate": true,
+    "entranceVerified": false,
+    "point": {
+      "label": "Lunch search area · 2026-10-03",
+      "coordinates": [
+        3.415068753091915,
+        47.88909077610338
+      ]
+    }
+  },
+  "food": {
+    "status": "no-data",
+    "source": {
+      "name": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "attribution": "© OpenStreetMap contributors · ODbL"
+    },
+    "fetchedAt": "2026-10-02T23:31:29.086Z",
+    "expiresAt": "2026-10-02T23:46:28.355Z",
+    "candidateCount": 0,
+    "choices": []
+  }
+}

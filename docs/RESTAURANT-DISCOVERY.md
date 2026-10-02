@@ -18,6 +18,8 @@ Development defaults to the public `overpass-api.de` instance. It is a limited p
 
 Every listing carries its original OpenStreetMap link and visible attribution. Review ODbL/privacy and commercial endpoint obligations for the hosted product. [OpenStreetMap copyright](https://www.openstreetmap.org/copyright). APIs/results are never added to the service worker offline shell cache. Search point, radius, food preferences, route order or freshness changes clear old results and map pins. Offline/page departure cancels client work. Historical/sample roads cannot authorize this search.
 
+For trips without existing stops, [timed meal discovery](TIMED-MEAL-DISCOVERY.md) now derives a private source search area from validated provider step timing. It shares the same source lane and still requires access/detour review.
+
 ## Next stages
 
 - Exact matched Google venue details through the reviewed permitted display path; separate hotel, restaurant and charger identities, no guessed stars. [Google policies](https://developers.google.com/maps/documentation/places/web-service/policies).
