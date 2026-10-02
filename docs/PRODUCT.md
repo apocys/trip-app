@@ -201,6 +201,8 @@ Charging-card membership is a pricing input; do not store the card secret or aut
 
 Reject or mark unverified candidates against dates, room occupancy, mandatory accessibility/pet needs, check-in windows, legal road access, continuous/daily driving limits, energy reserve, arrival deadlines, and an explicit hard budget. Unknown must-haves do not count as satisfied. Let the user explicitly accept an unverified candidate to contact it; that does not turn it into confirmed feasibility.
 
+The [implemented hard cash budget](TRIP-BUDGET.md) now rejects evaluated candidates whose known costs exceed the user ceiling. Precise whole-trip candidates with incomplete billing stay budget unverified; matching the cap is not enough to satisfy this must-have. Automatic complete-trip generation and the complete payable bill remain subsequent work.
+
 ### 8.2 Compare the feasible frontier
 
 Compute nondominated options on cost, total elapsed time, driving distribution, experience fit, and reliability. A plan dominated by another on all relevant dimensions need not clutter the default comparison, but keep user-selected/locked stops visible.

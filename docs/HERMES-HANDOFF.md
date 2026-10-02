@@ -1,5 +1,7 @@
 # Hermes account and deployment handoff
 
+The [hard trip budget](TRIP-BUDGET.md) now spans ordinary/advanced capture, source-bound assessment and saved preferences. Validate exact decimal/zero/blank input, local edits without automatic queries, matching retained caps, explicit Apply and legacy history. With current partial billing, precise results may reject known over-budget plans but cannot confirm whole-trip fit or issue a budget winner. Supplier activation remains separate.
+
 Prepared **1 October 2026** for Miloroute. The provider foundation was published at `a39e7bd`; this handoff now includes the subsequent ordered-stop, selected-point fuel, charging-break, external navigation and secondary road-replay delivery. Take the final repository revision and record its SHA with `git rev-parse HEAD` when taking over.
 
 This handoff describes configuration-ready adapters and a staging recipe. New paid-provider behavior was verified with fixtures, without credentialed account calls. No production service, API account, purchased subscription or booking was created. Sample data remains labelled. Account setup and any paid activation belong to the operator; **do not automatically accept contracts, add a payment card, purchase credits or subscribe**.

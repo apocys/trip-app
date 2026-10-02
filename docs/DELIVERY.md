@@ -1,5 +1,19 @@
 # Delivery and verification
 
+## Exact optional trip budget — 2 October 2026
+
+Trip options now includes one optional EUR cash ceiling. Blank is unlimited; zero is valid. Exact dot/comma cents flow through basic/advanced capture, retained alternatives, energy/journey assessment, explicit Apply and device-local history. A cap edit clears current results locally without querying suppliers. Existing history without a cap remains compatible. Sample Reset clears an old invalid-budget message after a genuine browser RED reproduced the problem.
+
+Known lower bounds above the ceiling reject the evaluated option, even with other costs unknown. Time valuation and leftover energy credit cannot offset cash spent. Missing prices, excluded trip costs, empty/no-feasible searches and bounded/truncated search remain **Budget unverified**; whole-trip totals and budget winners remain unavailable. Strict client guards reject mismatched caps, false budget status, unsupported totals/eligibility and forged recommendation basis. See the [contract and remaining scope](TRIP-BUDGET.md).
+
+Verification: **930 Node tests, 91 Chromium groups, typecheck, source hygiene for 216 files, build and seven source/build/served asset matches** passed. The actual served-app budget flow covers prepared stays, zero/blank/malformed input, exact equality, mixed-cap blocking, local edits without queries, Apply, offline reload/history and Reset in 11 groups. Twelve EN/FR screenshots and eighteen native 44px center-hit checks passed; visual verdict 94/pass. Other served groups cover energy28, comparison15, roads/stays10, overnight14 and planned map stops13. Relevant reported source hashes match the final files. Shell cache is v65.
+
+One overnight server-arrival pacing assertion failed during concurrent verification; the unchanged retry passed. The failed delta was not logged, so its cause remains unproven. No timing threshold was weakened; production retains its independent one-second route gate.
+
+Evidence: [sanitized verification](assets/trip-budget-verification.json), [Reset RED](assets/trip-budget-reset-red.json), [EN mobile budget field](assets/trip-budget-field-en-390.png), [EN comparison](assets/trip-budget-compared-en-390.png), [FR narrow comparison](assets/trip-budget-compared-fr-320.png). Browser suppliers are TEST ONLY and external imagery is blocked. No paid supplier, live booking, GPS, receiving map app or physical-device release was validated in this patch. Production-mode loopback readiness remains503; no service was deployed. The full production goal remains active.
+
+Changed files span the existing form/persistence, energy and comparison UI/copy, finite kernels, source-bound services, regressions, cache and guides. Existing decimal parsing, icons, currency styling and quote/expiry guards are reused; no dependency or second budget control was introduced. Google Maps/Waze handoff with basic Organic Maps remains current scope; native Google/Yandex Android and iOS MapKit remain the [planned SDK evaluation](NATIVE-MAP-ROADMAP.md).
+
 ## Precise pin editing after routing — 2 October 2026
 
 Start/End pin controls remain available after Find roads. Pointer, native Enter/Space and Escape activate/cancel without changing the selected road, ordered stops, reservations, timetable or pending edits. Alerts/modal dismissal owns Escape first; a hidden opener returns focus to the map viewport. Map taps retain their precise chosen point even when reverse lookup reports a nearby address, clear stale roads and require explicit Find roads before exporting the updated itinerary.

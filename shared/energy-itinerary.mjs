@@ -47,8 +47,10 @@ export function normalizeEnergyItinerary(input) {
   record(input.terminal,['minimumMilliUnits','comparisonMode','inventoryPriceMilliEurosPerUnit']);
   if(!['equal-inventory','explicit-inventory-value'].includes(input.terminal.comparisonMode))throw new TypeError('Choose an explicit terminal inventory comparison.');
   const terminal={minimumMilliUnits:integer(input.terminal.minimumMilliUnits,0,capacity),comparisonMode:input.terminal.comparisonMode,inventoryPriceMilliEurosPerUnit:input.terminal.inventoryPriceMilliEurosPerUnit===null?null:integer(input.terminal.inventoryPriceMilliEurosPerUnit,0,100000)};
-  record(input.ranking,['valueOfTimeCentsPerHour','maxExtraSeconds']);
+  const hasCashCap=Object.hasOwn(input.ranking??{},'maxCashCostCents');
+  record(input.ranking,['valueOfTimeCentsPerHour','maxExtraSeconds',...(hasCashCap?['maxCashCostCents']:[])]);
   const ranking={valueOfTimeCentsPerHour:integer(input.ranking.valueOfTimeCentsPerHour,0,10000000),maxExtraSeconds:input.ranking.maxExtraSeconds===null?null:integer(input.ranking.maxExtraSeconds,0,MAX_SECONDS)};
+  if(hasCashCap)ranking.maxCashCostCents=input.ranking.maxCashCostCents===null?null:integer(input.ranking.maxCashCostCents,0,MAX_CENTS);
   const candidates=unique(array(input.candidates,3).map(candidate=>{
     record(candidate,['id','legs','stops','routeCosts']);
     const id=identifier(candidate.id);
@@ -179,17 +181,21 @@ export function optimizeEnergyItinerary(input,options={}) {
   // partial witness set and explicitly prohibit every winner after exhaustion.
   const bounded=terminalLabels.slice(0,limits.maxPlans);
   search.plans=bounded.length;
-  const fastest=bounded.length?Math.min(...bounded.map(label=>label.elapsed)):0;
+  const cashCap=model.ranking.maxCashCostCents??null;
+  // Unknown charges can only increase this nonnegative payable lower bound.
+  // Retain exceeded terminal witnesses; never prune purchases by adjusted value.
+  const cashFeasible=bounded.filter(label=>cashCap===null||label.cash<=cashCap);
+  const fastest=cashFeasible.length?Math.min(...cashFeasible.map(label=>label.elapsed)):0;
   const valued=model.terminal.comparisonMode==='explicit-inventory-value'&&model.terminal.inventoryPriceMilliEurosPerUnit!==null;
   const plans=bounded.map((label,index)=>{
     const cashCostCents=label.unknown.length?null:label.cash;
     const terminalInventoryValueCents=valued?rounded(BigInt(label.energy)*BigInt(model.terminal.inventoryPriceMilliEurosPerUnit),10000n):null;
     const adjustedCostCents=cashCostCents!==null&&terminalInventoryValueCents!==null?cashCostCents-terminalInventoryValueCents:null;
     const extraSeconds=label.elapsed-fastest;
-    return {planId:`energy-plan-${index+1}`,candidateId:label.candidateId,legs:label.legs,actions:label.actions,terminalMilliUnits:label.energy,elapsedSeconds:label.elapsed,knownSubtotalCents:label.cash,cashCostCents,unknownComponents:[...label.unknown],terminalInventoryValueCents,adjustedCostCents,comparisonCostCents:valued?adjustedCostCents:cashCostCents,timePenaltyCents:rounded(BigInt(label.elapsed)*BigInt(model.ranking.valueOfTimeCentsPerHour),3600n),extraSeconds,eligible:model.ranking.maxExtraSeconds===null||extraSeconds<=model.ranking.maxExtraSeconds};
+    return {planId:`energy-plan-${index+1}`,candidateId:label.candidateId,legs:label.legs,actions:label.actions,terminalMilliUnits:label.energy,elapsedSeconds:label.elapsed,knownSubtotalCents:label.cash,cashCostCents,unknownComponents:[...label.unknown],terminalInventoryValueCents,adjustedCostCents,comparisonCostCents:valued?adjustedCostCents:cashCostCents,timePenaltyCents:rounded(BigInt(label.elapsed)*BigInt(model.ranking.valueOfTimeCentsPerHour),3600n),extraSeconds,eligible:(cashCap===null||label.cash<=cashCap)&&(model.ranking.maxExtraSeconds===null||extraSeconds<=model.ranking.maxExtraSeconds),...(cashCap===null?{}:{budgetStatus:label.cash>cashCap?'exceeded':label.unknown.length?'unverified':'within-declared-costs'})};
   });
   const eligible=plans.filter(plan=>plan.eligible);
-  const unknownCandidateIds=[...new Set(plans.filter(plan=>plan.unknownComponents.length).map(plan=>plan.candidateId))].sort(lexical);
+  const unknownCandidateIds=[...new Set(plans.filter(plan=>plan.budgetStatus!=='exceeded'&&plan.unknownComponents.length).map(plan=>plan.candidateId))].sort(lexical);
   const groups=new Map();
   for(const plan of eligible) {
     const key=valued?'valued':`${plan.terminalMilliUnits}`;
@@ -199,7 +205,7 @@ export function optimizeEnergyItinerary(input,options={}) {
     const frontier=group.filter(plan=>!group.some(other=>other!==plan&&other.comparisonCostCents!==null&&plan.comparisonCostCents!==null&&JSON.stringify(other.unknownComponents)===JSON.stringify(plan.unknownComponents)&&other.comparisonCostCents<=plan.comparisonCostCents&&other.elapsedSeconds<=plan.elapsedSeconds&&(other.comparisonCostCents<plan.comparisonCostCents||other.elapsedSeconds<plan.elapsedSeconds||lexical(other.planId,plan.planId)<0)));
     return {terminalMilliUnits:valued?null:group[0].terminalMilliUnits,planIds:frontier.map(plan=>plan.planId)};
   });
-  const completeComparable=!exhausted&&plans.length>0&&unknownCandidateIds.length===0&&(valued||model.terminal.comparisonMode==='equal-inventory'&&groups.size===1);
+  const completeComparable=!exhausted&&eligible.length>0&&unknownCandidateIds.length===0&&(valued||model.terminal.comparisonMode==='equal-inventory'&&groups.size===1);
   let recommendedPlanId=null,cheapestPlanId=null;
   const tie=(a,b)=>a.elapsedSeconds-b.elapsedSeconds||lexical(a.planId,b.planId);
   if(completeComparable) {
@@ -209,6 +215,6 @@ export function optimizeEnergyItinerary(input,options={}) {
     cheapestPlanId=byCash[0].planId;recommendedPlanId=byScore[0].planId;
   }
   const status=exhausted?'search-limit':plans.length?'ready':'no-feasible';
-  const recommendationBasis=exhausted?'search-limit':!plans.length?'no-feasible':unknownCandidateIds.length?'unknown-costs':model.terminal.comparisonMode==='explicit-inventory-value'&&!valued?'inventory-value-missing':!completeComparable?'unequal-terminal-inventory':'complete-cost-time';
+  const recommendationBasis=exhausted?'search-limit':!plans.length?'no-feasible':cashCap!==null&&!cashFeasible.length?'cash-budget-exceeded':unknownCandidateIds.length?'unknown-costs':model.terminal.comparisonMode==='explicit-inventory-value'&&!valued?'inventory-value-missing':!completeComparable?'unequal-terminal-inventory':'complete-cost-time';
   return {status,scope:'provided-finite-candidates',plans,frontiers,recommendedPlanId,cheapestPlanId,completeComparable,unknownCandidateIds,recommendationBasis,search};
 }

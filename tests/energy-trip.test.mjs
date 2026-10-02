@@ -152,3 +152,56 @@ test('a bounded uncertain response keeps unknown candidates and frontier IDs con
   assert.deepEqual(result.unknownCandidateIds,[...new Set(result.plans.filter(plan=>plan.unknownComponents.length).map(plan=>plan.candidateId))].sort());
   const ids=new Set(result.plans.map(plan=>plan.planId));assert.ok(result.frontiers.flatMap(group=>group.planIds).every(id=>ids.has(id)));
 });
+
+
+test('whole-trip cash caps reject known lower bounds and never promote incomplete totals',()=>{
+  for(const [cap,status] of [[0,'exceeded'],[5999,'exceeded'],[6000,'unverified'],[1000000000,'unverified']]){
+    const current=fixture();current.input.ranking.maxCashCostCents=cap;
+    const result=current.service.energyTrip(current.input);
+    assert.deepEqual(result.budget,{maxCashCostCents:cap,status,scope:'whole-trip-cash'});
+    assert.equal(result.plans[0].budgetStatus,status);assert.equal(result.plans[0].eligible,false);
+    assert.equal(result.plans[0].knownSubtotalCents,6000);assert.equal(result.totalTripCostCents,null);
+    assert.equal(result.recommendedPlanId,null);assert.equal(result.cheapestPlanId,null);assert.equal(result.completeComparable,false);
+    assert.equal(result.recommendationBasis,'cash-budget-'+status);assert.equal(current.lookups(),1);
+  }
+  const unknown=fixture();unknown.input.ranking.maxCashCostCents=999;unknown.input.stops[0].costs[0].cents=null;
+  const result=unknown.service.energyTrip(unknown.input);assert.equal(result.plans[0].knownSubtotalCents,1000);assert.equal(result.plans[0].cashCostCents,null);assert.equal(result.plans[0].budgetStatus,'exceeded');
+  unknown.input.ranking.maxCashCostCents=1000;assert.equal(unknown.service.energyTrip(unknown.input).budget.status,'unverified');
+});
+
+test('unlimited energy budgets preserve the legacy response and reject malformed finite caps',()=>{
+  const current=fixture(),legacy=current.service.energyTrip(current.input);current.input.ranking.maxCashCostCents=null;
+  assert.deepEqual(current.service.energyTrip(current.input),legacy);assert.equal(Object.hasOwn(legacy,'budget'),false);
+  for(const cap of [-1,1.5,1000000001,Infinity,'6000',undefined]){const malformed=fixture();malformed.input.ranking.maxCashCostCents=cap;invalid(()=>malformed.service.energyTrip(malformed.input));}
+});
+
+
+test('active cash caps retain entered fees when selected fuel or EV purchase prices are unavailable',()=>{
+  for(const kind of ['petrol','ev']){
+    const current=fixture();current.input.vehicle.kind=kind;current.input.stops[0].costs=[];current.input.stops[0].energyOffers[0].costCents=null;
+    if(kind==='petrol')current.input.fuelPrices=[{stopId:'stop-0',offerId:'refill',fuelToken:'F'.repeat(32),stationId:'test-station',fuel:'E10',compatible:true,extraCostCents:500}];
+    else{current.input.stops[0].energyOffers[0].fromMilliUnits=1000;current.input.evSessions=[{stopId:'stop-0',offerId:'refill',sessionToken:'E'.repeat(32),tariffId:'c6adf982-4e41-431b-833a-dfa89b484c75',plug:'ccs',powerKw:150,vehicleId:'46adf982-4e41-431b-833a-dfa89b484c71',compatible:true,eligible:true,extraCostCents:500}];}
+    const legacy=current.service.energyTrip(current.input);assert.equal(legacy.plans[0].knownSubtotalCents,0);assert.equal(legacy.plans[0].cashCostCents,null);
+    current.input.ranking.maxCashCostCents=499;const result=current.service.energyTrip(current.input);
+    assert.equal(result.plans[0].knownSubtotalCents,500);assert.equal(result.plans[0].cashCostCents,null);assert.equal(result.plans[0].budgetStatus,'exceeded');assert.equal(result.budget.status,'exceeded');
+    assert.ok(result.plans[0].unknownComponents.some(key=>key.endsWith(kind==='petrol'?'/fuel-price':'/session-price')));
+    current.input.ranking.maxCashCostCents=500;assert.equal(current.service.energyTrip(current.input).budget.status,'unverified');
+  }
+});
+
+test('whole-trip cap applies to cash without deducting terminal inventory or time benefits',()=>{
+  const current=fixture();current.input.terminal={minimumMilliUnits:1000,comparisonMode:'explicit-inventory-value',inventoryPriceMilliEurosPerUnit:100000};current.input.ranking.maxCashCostCents=5999;
+  const result=current.service.energyTrip(current.input),plan=result.plans[0];assert.ok(plan.adjustedCostCents<0);assert.equal(plan.cashCostCents,6000);assert.equal(plan.knownSubtotalCents,6000);assert.equal(plan.budgetStatus,'exceeded');assert.equal(result.budget.status,'exceeded');assert.equal(result.recommendedPlanId,null);
+});
+
+test('response byte truncation cannot claim an exhaustive budget excess from retained witnesses',()=>{
+  const current=wideResponseFixture();current.input.stops[0].costs=[{id:'known-fee',cents:1}];current.input.ranking.maxCashCostCents=0;
+  const result=current.service.energyTrip(current.input);assert.equal(result.status,'search-limit');assert.equal(result.search.exhaustive,false);assert.equal(result.search.truncationReason,'output-byte-limit');assert.equal(result.budget.status,'unverified');assert.equal(result.recommendationBasis,'cash-budget-unverified');assert.equal(result.recommendedPlanId,null);assert.equal(result.cheapestPlanId,null);
+  assert.ok(result.plans.length>0);assert.ok(result.plans.every(plan=>plan.knownSubtotalCents===1&&plan.budgetStatus==='exceeded'&&plan.eligible===false));assert.ok(Buffer.byteLength(JSON.stringify(result))<=256*1024);
+});
+
+
+test('an active cap with no feasible witness remains unverified instead of vacuously exceeding',()=>{
+  const current=fixture();current.input.vehicle.kind='ev';current.input.stops[0].energyOffers[0].fromMilliUnits=1001;current.input.ranking.maxCashCostCents=0;
+  const result=current.service.energyTrip(current.input);assert.equal(result.status,'no-feasible');assert.deepEqual(result.plans,[]);assert.equal(result.budget.status,'unverified');assert.equal(result.recommendationBasis,'cash-budget-unverified');assert.equal(result.recommendedPlanId,null);
+});

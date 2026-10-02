@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import * as energyUi from '../public/energy-plan-ui.mjs';
 import {parseEnergyDecimal,energyRequestFromDraft,journeyRequestFromDraft,arrivalWindowsFromDraft} from '../public/energy-plan-ui.mjs';
 import {normalizeEnergyItinerary} from '../shared/energy-itinerary.mjs';
 
@@ -79,4 +80,53 @@ test('arrival-window projection rejects coerced flags and malformed local minute
  for(const value of ['2026-02-30T09:00','2026-10-01T09:00:30','2026-10-01T09:00Z','2026-10-01T24:00','1900-01-01T00:00']){d.destinationWindow.earliest=value;assert.throws(()=>arrivalWindowsFromDraft([stop()],d),e=>e.fields.includes('destinationWindow.earliest'));}
  d.destinationWindow.earliest='2026-03-29T02:30';assert.equal(arrivalWindowsFromDraft([stop()],d).destination.earliestLocal,'2026-03-29T02:30');
  const second={...stop(),id:'stop-2'},ordered=[second,stop()];d.stops.push({...d.stops[0],id:'stop-2',window:{required:true,earliest:'2026-10-01T09:00',latest:'2026-10-01T10:00',allowWait:false}});assert.deepEqual(arrivalWindowsFromDraft(ordered,d).stops.map(row=>row.stopId),['stop-2','stop-1']);
+});
+
+
+test('cash cap projection preserves exact cents including zero and unlimited legacy requests',()=>{
+ const source=snapshot(),input=draft(),legacy=energyRequestFromDraft(source,'petrol',[stop()],input);
+ for(const maxCashCostCents of [0,1,2035,1000000000]){
+  const result=energyRequestFromDraft(source,'petrol',[stop()],input,{maxCashCostCents});
+  assert.equal(result.ranking.maxCashCostCents,maxCashCostCents);
+  assert.deepEqual({...result,ranking:legacy.ranking},legacy);
+ }
+ for(const maxCashCostCents of [null,undefined])assert.deepEqual(energyRequestFromDraft(source,'petrol',[stop()],input,{maxCashCostCents}),legacy);
+ assert.equal(input.maxCashCostCents,undefined);
+});
+test('invalid caps cannot silently become unlimited or pass to an assessment',()=>{
+ for(const maxCashCostCents of [-1,0.5,1000000001,Number.MAX_SAFE_INTEGER,NaN,Infinity,'100',true,{}])
+  assert.throws(()=>energyRequestFromDraft(snapshot(),'petrol',[stop()],draft(),{maxCashCostCents}),error=>error.fields.includes('tripBudget'));
+});
+test('joint energy requests inherit the main cash cap without changing captured preferences',()=>{
+ const context=planning();context.preferences.totalBudgetCents=2035;
+ const before=structuredClone(context),input=jointDraft();
+ assert.equal(journeyRequestFromDraft(snapshot(),'petrol',[stop()],input,context).energy.ranking.maxCashCostCents,2035);
+ assert.deepEqual(context,before);assert.equal(input.maxCashCostCents,undefined);
+ context.preferences.totalBudgetCents=NaN;
+ assert.throws(()=>journeyRequestFromDraft(snapshot(),'petrol',[stop()],input,context),error=>error.fields.includes('tripBudget'));
+});
+const budgetResponse=(cap=2035,subtotals=[2035])=>{
+ const plans=subtotals.map((knownSubtotalCents,index)=>({planId:'plan-'+index,knownSubtotalCents,totalTripCostCents:null,eligible:false,budgetStatus:knownSubtotalCents>cap?'exceeded':'unverified'}));
+ const status=plans.length&&plans.every(plan=>plan.budgetStatus==='exceeded')?'exceeded':'unverified';
+ return {status:'ready',plans,budget:{maxCashCostCents:cap,status,scope:'whole-trip-cash'},recommendedPlanId:null,cheapestPlanId:null,completeComparable:false,recommendationBasis:'cash-budget-'+status,search:{exhaustive:true}};
+};
+test('whole trip cap guard accepts only lower-bound rejection or explicitly unverified results',()=>{
+ assert.equal(typeof energyUi.energyBudgetResponseCurrent,'function');
+ for(const [cap,subtotals] of [[0,[0]],[0,[1]],[2035,[2035]],[2035,[2036]],[2035,[0,9999]],[2035,[]]])
+  assert.equal(energyUi.energyBudgetResponseCurrent(budgetResponse(cap,subtotals),cap),true);
+ assert.equal(energyUi.energyBudgetResponseCurrent({},undefined),true);
+ assert.equal(energyUi.energyBudgetResponseCurrent({},null),true);
+});
+test('whole trip cap guard rejects stale limits, claimed winners and malformed subtotal evidence',()=>{
+ assert.equal(typeof energyUi.energyBudgetResponseCurrent,'function');
+ const changes=[r=>delete r.budget,r=>r.budget.maxCashCostCents=2036,r=>r.budget.scope='energy-only',r=>r.budget.status='within-declared-costs',r=>r.recommendedPlanId='plan-0',r=>r.cheapestPlanId='plan-0',r=>r.completeComparable=true,r=>r.recommendationBasis='cash-budget-exceeded',r=>r.plans[0].budgetStatus='exceeded',r=>r.plans[0].eligible=true,r=>r.plans[0].knownSubtotalCents=-1,r=>r.plans[0].knownSubtotalCents=0.5,r=>delete r.plans[0].totalTripCostCents,r=>r.plans[0].totalTripCostCents=2035];
+ for(const change of changes){const response=budgetResponse();change(response);assert.equal(energyUi.energyBudgetResponseCurrent(response,2035),false,change.toString());}
+ for(const cap of [NaN,-1,'2035',1000000001])assert.equal(energyUi.energyBudgetResponseCurrent(budgetResponse(),cap),false);
+});
+test('search-limited over-budget witnesses cannot imply an exhaustive budget rejection',()=>{
+ assert.equal(typeof energyUi.energyBudgetResponseCurrent,'function');
+ const response=budgetResponse(0,[1]);response.status='search-limit';response.search.exhaustive=false;
+ assert.equal(energyUi.energyBudgetResponseCurrent(response,0),false);
+ response.budget.status='unverified';response.recommendationBasis='cash-budget-unverified';
+ assert.equal(energyUi.energyBudgetResponseCurrent(response,0),true);
 });

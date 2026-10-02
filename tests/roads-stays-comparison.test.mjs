@@ -81,3 +81,35 @@ test('aborting during a source resolver stops later candidate probes',async()=>{
   const current=fixture(),controller=new AbortController();current.options.resolveStayQuote=async input=>{current.rates.push(clone(input));controller.abort();return null;};
   await assert.rejects(()=>current.api().compare(current.input,{signal:controller.signal}),error=>error.code==='REQUEST_INTERRUPTED');assert.equal(current.rates.length,1);assert.equal(current.tolls.length,0);
 });
+
+
+test('basic whole-trip caps bound quoted stays but keep missing energy and tolls unknown',async()=>{
+  for(const [cap,status,plans] of [[0,'exceeded',['exceeded','exceeded']],[10399,'exceeded',['exceeded','exceeded']],[10400,'unverified',['unverified','exceeded']],[1000000000,'unverified',['unverified','unverified']]]){
+    const current=fixture();current.input.candidates.forEach(row=>{row.journey.context.totalBudgetCents=cap;});const before=clone(current.input),result=await current.api().compare(current.input);
+    assert.deepEqual(result.budget,{maxCashCostCents:cap,status,scope:'whole-trip-cash'});assert.deepEqual(result.plans.map(row=>row.budgetStatus),plans);assert.deepEqual(result.candidateContexts.map(row=>row.budgetStatus),plans);assert.deepEqual(result.candidateContexts.map(row=>row.quotedStaysCents),[10400,15400]);assert.ok(result.plans.every(row=>row.eligible===false));
+    assert.equal(result.recommendationBasis,'cash-budget-'+status);assert.equal(result.recommendedPlanId,null);assert.equal(result.cheapestPlanId,null);assert.equal(result.completeComparable,false);assert.equal(result.totalTripCostCents,null);
+    assert.equal(current.rates.length,4);assert.equal(current.tolls.length,0);assert.deepEqual(current.input,before);
+  }
+});
+
+test('basic cap validation and common policy reject before source prices, while omitted and null remain unlimited',async()=>{
+  const legacy=fixture(),unlimited=fixture();unlimited.input.candidates[1].journey.context.totalBudgetCents=null;
+  const old=await legacy.api().compare(legacy.input),result=await unlimited.api().compare(unlimited.input);assert.deepEqual(result,old);assert.equal(Object.hasOwn(result,'budget'),false);
+  for(const value of [-1,1.5,1000000001,'10400',undefined]){const current=fixture();current.input.candidates[0].journey.context.totalBudgetCents=value;await invalid(()=>current.api().compare(current.input));assert.equal(current.rates.length,0);assert.equal(current.tolls.length,0);}
+  for(const value of [null,10401]){const current=fixture();current.input.candidates[0].journey.context.totalBudgetCents=10400;current.input.candidates[1].journey.context.totalBudgetCents=value;await invalid(()=>current.api().compare(current.input));assert.equal(current.rates.length,0);assert.equal(current.tolls.length,0);}
+});
+
+test('expired basic stay quotes cannot prove a budget excess from discarded amounts',async()=>{
+  const current=fixture(1);current.input.candidates[0].journey.context.totalBudgetCents=10000;let calls=0;
+  const resolve=current.options.resolveStayQuote;current.options.resolveStayQuote=value=>{const result=resolve(value);if(++calls===1)current.setClock(CLOCK+600000);return result;};
+  const result=await current.api().compare(current.input);assert.equal(result.plans[0].knownSubtotalCents,0);assert.equal(result.plans[0].budgetStatus,'unverified');assert.equal(result.budget.status,'unverified');assert.equal(result.recommendedPlanId,null);assert.equal(current.tolls.length,0);
+});
+
+
+test('basic known partial stay subtotal disproves a cap despite another missing stay quote',async()=>{
+  const current=fixture(1),candidate=current.input.candidates[0],context=candidate.journey.context,first=context.stops[0],missing={...clone(first),id:'night-two',checkin:'2026-10-04',checkout:'2026-10-05'},entry=[...current.entries.values()][0];
+  context.stops.push(missing);context.schedule.stops.push({stopId:missing.id,breakMinutes:null,nextDepartureLocal:null});context.totalBudgetCents=10399;candidate.stays.push({stopId:missing.id,quote:null});
+  entry.request.waypoints.push(clone(missing.point));entry.result.waypoints.push(clone(missing.point));
+  for(const route of [entry.routes[0],entry.result.routes[0]]){route.legs=[{distanceMeters:100000,durationSeconds:3600},{distanceMeters:100000,durationSeconds:3600},{distanceMeters:200000,durationSeconds:7200}];route.geometry.coordinates.splice(2,0,clone(missing.point.coordinates));}
+  const result=await current.api().compare(current.input);assert.equal(result.plans[0].knownSubtotalCents,10400);assert.equal(result.plans[0].cashCostCents,null);assert.ok(result.plans[0].unknownComponents.includes('stay:night-two'));assert.equal(result.plans[0].budgetStatus,'exceeded');assert.equal(result.budget.status,'exceeded');assert.equal(result.candidateContexts[0].quotedStaysCents,10400);assert.equal(result.candidateContexts[0].budgetStatus,'exceeded');assert.equal(result.recommendedPlanId,null);assert.equal(current.tolls.length,0);assert.equal(current.rates.length,2);
+});

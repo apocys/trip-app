@@ -163,3 +163,15 @@ test('window evidence remains visible when essential clocks are missing and sour
   const result=current.api.journeyTrip(current.input);assert.equal(result.status,'incomplete');assert.deepEqual(result.plans,[]);assert.deepEqual(result.windowStatuses,{stops:[{stopId:'stop-0',status:'unknown'}],destination:{status:'unknown'}});assert.ok(result.contextIssues.some(issue=>issue.code==='arrival-window-missing'&&issue.stopId==='stop-0'));assert.ok(result.contextIssues.some(issue=>issue.code==='arrival-window-ambiguous'&&issue.stopId===null));assert.ok(result.contextIssues.some(issue=>issue.code==='departure-time-missing'));
   current.setClock(CLOCK+900000);invalid(()=>current.api.journeyTrip(current.input));
 });
+
+
+test('joint whole-trip cap retains feasibility evidence without a budget-qualified winner',()=>{
+  for(const [cap,status] of [[0,'exceeded'],[1499,'exceeded'],[1500,'unverified']]){
+    const current=fixture();current.input.energy.ranking.maxCashCostCents=cap;const result=current.api.journeyTrip(current.input);
+    assert.deepEqual(result.budget,{maxCashCostCents:cap,status,scope:'whole-trip-cash'});assert.equal(result.plans[0].budgetStatus,status);
+    assert.equal(result.plans[0].eligible,false);assert.equal(result.plans[0].constraintsComplete,true);
+    assert.equal(result.plans[0].knownSubtotalCents,1500);assert.equal(result.recommendedPlanId,null);assert.equal(result.cheapestPlanId,null);assert.equal(result.completeComparable,false);assert.equal(result.destinationInstant,null);
+    assert.equal(result.recommendationBasis,'cash-budget-'+status);assert.equal(current.lookups(),1);
+  }
+  const current=fixture(),legacy=current.api.journeyTrip(current.input);current.input.energy.ranking.maxCashCostCents=null;assert.deepEqual(current.api.journeyTrip(current.input),legacy);
+});

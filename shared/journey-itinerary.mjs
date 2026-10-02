@@ -241,17 +241,22 @@ export function optimizeJourneyItinerary(input,options={}) {
   } catch(error){if(!(error instanceof SearchLimit))throw error;exhausted=true;search.exhaustive=false;}
   const bounded=[...terminals.values()].flat().sort((a,b)=>lexical(signature(a),signature(b))).slice(0,limits.maxPlans);
   search.plans=bounded.length;
-  const fastest=bounded.length?Math.min(...bounded.map(label=>label.instant)):start;
+  const cashCap=energy.ranking.maxCashCostCents??null;
+  // Cash eligibility precedes the extra-time baseline. Exceeded lower bounds
+  // remain witnesses, but cannot exclude a slower affordable journey.
+  const cashFeasible=bounded.filter(label=>cashCap===null||label.cash<=cashCap);
+  const fastest=cashFeasible.length?Math.min(...cashFeasible.map(label=>label.instant)):start;
   const valued=energy.terminal.comparisonMode==='explicit-inventory-value'&&energy.terminal.inventoryPriceMilliEurosPerUnit!==null;
   const plans=bounded.map((label,index)=>{
     const cashCostCents=label.unknown.length?null:label.cash,inventory=valued?rounded(BigInt(label.energy)*BigInt(energy.terminal.inventoryPriceMilliEurosPerUnit),10000n):null,adjusted=cashCostCents!==null&&inventory!==null?cashCostCents-inventory:null;
-    return {planId:`journey-plan-${index+1}`,candidateId:label.candidateId,legs:label.legs,actions:label.actions,terminalMilliUnits:label.energy,elapsedSeconds:(label.instant-start)/1000,knownSubtotalCents:label.cash,cashCostCents,unknownComponents:[...label.unknown],terminalInventoryValueCents:inventory,adjustedCostCents:adjusted,comparisonCostCents:valued?adjusted:cashCostCents,timePenaltyCents:rounded(BigInt(label.instant-start)*BigInt(energy.ranking.valueOfTimeCentsPerHour),3600000n),extraSeconds:(label.instant-fastest)/1000,eligible:energy.ranking.maxExtraSeconds===null||label.instant-fastest<=energy.ranking.maxExtraSeconds*1000,departureInstant:timing.departureInstant,destinationInstant:iso(label.instant),timingRows:label.rows,finalContinuousDrivingSeconds:label.continuous,finalDailyDrivingSeconds:label.daily,constraintsComplete:label.unknownConstraints.length===0,unknownConstraints:[...label.unknownConstraints],constraintIssues:[...label.issues]};
+    return {planId:`journey-plan-${index+1}`,candidateId:label.candidateId,legs:label.legs,actions:label.actions,terminalMilliUnits:label.energy,elapsedSeconds:(label.instant-start)/1000,knownSubtotalCents:label.cash,cashCostCents,unknownComponents:[...label.unknown],terminalInventoryValueCents:inventory,adjustedCostCents:adjusted,comparisonCostCents:valued?adjusted:cashCostCents,timePenaltyCents:rounded(BigInt(label.instant-start)*BigInt(energy.ranking.valueOfTimeCentsPerHour),3600000n),extraSeconds:(label.instant-fastest)/1000,eligible:(cashCap===null||label.cash<=cashCap)&&(energy.ranking.maxExtraSeconds===null||label.instant-fastest<=energy.ranking.maxExtraSeconds*1000),...(cashCap===null?{}:{budgetStatus:label.cash>cashCap?'exceeded':label.unknown.length?'unverified':'within-declared-costs'}),departureInstant:timing.departureInstant,destinationInstant:iso(label.instant),timingRows:label.rows,finalContinuousDrivingSeconds:label.continuous,finalDailyDrivingSeconds:label.daily,constraintsComplete:label.unknownConstraints.length===0,unknownConstraints:[...label.unknownConstraints],constraintIssues:[...label.issues]};
   });
   const eligible=plans.filter(plan=>plan.eligible),groups=new Map();
   for(const plan of eligible){const key=valued?'valued':String(plan.terminalMilliUnits),group=groups.get(key)??[];group.push(plan);groups.set(key,group);}
   const frontiers=[...groups.entries()].sort(([a],[b])=>valued?0:Number(a)-Number(b)).map(([,group])=>({terminalMilliUnits:valued?null:group[0].terminalMilliUnits,planIds:group.filter(plan=>!group.some(other=>other!==plan&&other.comparisonCostCents!==null&&plan.comparisonCostCents!==null&&JSON.stringify(other.unknownComponents)===JSON.stringify(plan.unknownComponents)&&JSON.stringify(other.unknownConstraints)===JSON.stringify(plan.unknownConstraints)&&other.comparisonCostCents<=plan.comparisonCostCents&&other.elapsedSeconds<=plan.elapsedSeconds&&(other.comparisonCostCents<plan.comparisonCostCents||other.elapsedSeconds<plan.elapsedSeconds||lexical(other.planId,plan.planId)<0))).map(plan=>plan.planId)}));
-  const unknownCandidateIds=[...new Set(plans.filter(plan=>plan.unknownComponents.length||!plan.constraintsComplete).map(plan=>plan.candidateId))].sort(lexical),constraintsComplete=plans.length>0&&plans.every(plan=>plan.constraintsComplete);
-  const completeComparable=!exhausted&&plans.length>0&&unknownCandidateIds.length===0&&(valued||energy.terminal.comparisonMode==='equal-inventory'&&groups.size===1);
+  const budgetRelevant=plans.filter(plan=>plan.budgetStatus!=='exceeded');
+  const unknownCandidateIds=[...new Set(budgetRelevant.filter(plan=>plan.unknownComponents.length||!plan.constraintsComplete).map(plan=>plan.candidateId))].sort(lexical),constraintsComplete=plans.length>0&&budgetRelevant.every(plan=>plan.constraintsComplete);
+  const completeComparable=!exhausted&&eligible.length>0&&unknownCandidateIds.length===0&&(valued||energy.terminal.comparisonMode==='equal-inventory'&&groups.size===1);
   let cheapestPlanId=null,recommendedPlanId=null;
   const tie=(a,b)=>a.elapsedSeconds-b.elapsedSeconds||lexical(a.planId,b.planId);
   if(completeComparable){
@@ -260,6 +265,6 @@ export function optimizeJourneyItinerary(input,options={}) {
     recommendedPlanId=[...eligible].sort((a,b)=>{const delta=score(a)-score(b);return delta<0n?-1:delta>0n?1:tie(a,b);})[0].planId;
   }
   const status=exhausted?'search-limit':!plans.length?'no-feasible':!constraintsComplete?'incomplete':'ready';
-  const recommendationBasis=exhausted?'search-limit':!plans.length?'no-feasible':!constraintsComplete?'unknown-constraints':unknownCandidateIds.length?'unknown-costs':energy.terminal.comparisonMode==='explicit-inventory-value'&&!valued?'inventory-value-missing':!completeComparable?'unequal-terminal-inventory':'complete-cost-time';
+  const recommendationBasis=exhausted?'search-limit':!plans.length?'no-feasible':cashCap!==null&&!cashFeasible.length?'cash-budget-exceeded':!constraintsComplete?'unknown-constraints':unknownCandidateIds.length?'unknown-costs':energy.terminal.comparisonMode==='explicit-inventory-value'&&!valued?'inventory-value-missing':!completeComparable?'unequal-terminal-inventory':'complete-cost-time';
   return {...base,status,plans,frontiers,recommendedPlanId,cheapestPlanId,completeComparable,constraintsComplete,unknownCandidateIds,recommendationBasis,destinationInstant:plans.find(plan=>plan.planId===recommendedPlanId)?.destinationInstant??null,constraintIssues:merge(plans.flatMap(plan=>plan.constraintIssues),!plans.length?[...constraintIssues,...[...rejections.values()].map(value=>value.code)]:[]),constraintRejections:[...rejections.values()]};
 }

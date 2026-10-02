@@ -1,5 +1,7 @@
 # Production delivery gates
 
+The optional [hard trip cash budget](TRIP-BUDGET.md) is implemented across precise capture, energy/journey comparison and device-local history. Known-cost rejection, strict client response guards and no-limit legacy behavior are verified separately from supplier activation. Current partial whole-trip bills remain budget unverified, and the production-readiness gates remain open.
+
 This repository can run a hardened road planner behind HTTPS. It has not been deployed, and the full trip-cost/booking product is not production complete. Configuration approval is separate from runtime verification.
 
 ## Recommended low-cost account-ready path

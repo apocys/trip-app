@@ -142,3 +142,36 @@ test('global witness and UTF-8 response limits include candidate-specific source
   // search budget covers all retained offers, not a fresh budget per candidate.
   current.input.candidates.push({...clone(candidate),id:'alternative-1'},{...clone(candidate),id:'alternative-2'});const global=await current.api().compare(current.input);assert.equal(global.status,'search-limit');assert.equal(global.search.exhaustive,false);assert.equal(global.recommendedPlanId,null);assert.ok(global.plans.length<=128);assert.ok(Buffer.byteLength(JSON.stringify(global))<=256*1024);assert.equal(global.candidateContexts.length,3);
 });
+
+
+test('advanced caps count selected whole stays and tolls once before rejecting known excess',async()=>{
+  for(const [cap,status] of [[13799,'exceeded'],[13800,'unverified']]){
+    const current=fixture(),candidate=current.input.candidates[0];candidate.tolls='request';candidate.journey.energy.ranking.maxCashCostCents=cap;
+    const result=await current.api().compare(current.input);assert.equal(result.plans[0].knownSubtotalCents,13800);assert.equal(result.plans[0].cashCostCents,null);assert.equal(result.plans[0].budgetStatus,status);
+    assert.deepEqual(result.budget,{maxCashCostCents:cap,status,scope:'whole-trip-cash'});assert.equal(result.plans[0].eligible,false);assert.equal(result.recommendedPlanId,null);assert.equal(result.cheapestPlanId,null);assert.equal(result.completeComparable,false);assert.equal(result.destinationInstant,null);assert.equal(result.recommendationBasis,'cash-budget-'+status);
+    assert.equal(current.rateCalls.length,2);assert.equal(current.tollCalls.length,1);
+  }
+  const current=fixture({kind:'break'});current.input.candidates[0].tolls='request';current.input.candidates[0].journey.energy.ranking.maxCashCostCents=1750;
+  const result=await current.api().compare(current.input);assert.equal(result.plans[0].cashCostCents,1750);assert.equal(result.plans[0].budgetStatus,'unverified');assert.equal(result.recommendedPlanId,null);
+});
+
+test('advanced normalized caps form a common policy before paid tolls or rate lookups',async()=>{
+  const unlimited=fixture({kind:'break',count:2});unlimited.input.candidates[1].journey.energy.ranking.maxCashCostCents=null;unlimited.input.ranking={valueOfTimeCentsPerHour:1000,maxExtraSeconds:null};
+  assert.equal((await unlimited.api().compare(unlimited.input)).budget,undefined);
+  for(const cap of [null,1751]){const current=fixture({count:2});current.input.candidates.forEach(row=>{row.tolls='request';row.journey.energy.ranking.maxCashCostCents=1750;});current.input.candidates[1].journey.energy.ranking.maxCashCostCents=cap;await invalid(()=>current.api().compare(current.input));assert.equal(current.rateCalls.length,0);assert.equal(current.tollCalls.length,0);}
+  const mismatch=fixture();mismatch.input.candidates[0].journey.energy.ranking.maxCashCostCents=1750;mismatch.input.ranking={valueOfTimeCentsPerHour:1000,maxExtraSeconds:null,maxCashCostCents:1751};await invalid(()=>mismatch.api().compare(mismatch.input));assert.equal(mismatch.rateCalls.length,0);assert.equal(mismatch.tollCalls.length,0);
+});
+
+test('advanced cap uses re-resolved rates after paid work and does not retain expired hotel excess',async()=>{
+  const current=fixture();current.input.candidates[0].tolls='request';current.input.candidates[0].journey.energy.ranking.maxCashCostCents=2000;
+  current.options.quoteTolls=async input=>{current.tollCalls.push(clone(input));current.setClock(CLOCK+600000);return tollEvidence(input,current.getClock());};
+  const result=await current.api().compare(current.input);assert.equal(result.plans[0].knownSubtotalCents,1750);assert.equal(result.plans[0].budgetStatus,'unverified');assert.equal(result.budget.status,'unverified');assert.equal(result.candidateContexts[0].stayQuotes[0].status,'unknown');assert.equal(current.tollCalls.length,1);assert.equal(current.rateCalls.length,2);
+});
+
+
+test('optional common ranking rejects an explicitly undefined or hidden budget before adapter work',async()=>{
+  for(const decorate of [ranking=>{ranking.maxCashCostCents=undefined;},ranking=>{Object.defineProperty(ranking,'maxCashCostCents',{value:null});},ranking=>{Object.defineProperty(ranking,Symbol('cash-cap'),{value:100});}]){
+    const current=fixture();current.input.candidates[0].tolls='request';current.input.ranking=clone(current.input.candidates[0].journey.energy.ranking);decorate(current.input.ranking);
+    await invalid(()=>current.api().compare(current.input));assert.equal(current.tollCalls.length,0);assert.equal(current.rateCalls.length,0);
+  }
+});

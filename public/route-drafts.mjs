@@ -19,7 +19,7 @@ function publicSourceUrl(value) {
 }
 function preferencesForStorage(request) {
   const {destination,departureDate,party,vehicle,preferences}=request;
-  return {destination,departureDate,party:{adults:party.adults,children:party.children,rooms:party.rooms},vehicle:{kind:vehicle.kind},preferences:{maxDailyDrivingHours:preferences.maxDailyDrivingHours,maxContinuousDrivingMinutes:preferences.maxContinuousDrivingMinutes,overnightBudgetCents:preferences.overnightBudgetCents,foodPreferences:[...preferences.foodPreferences],requiredAmenities:[...preferences.requiredAmenities],requireEvCharging:preferences.requireEvCharging}};
+  return {destination,departureDate,party:{adults:party.adults,children:party.children,rooms:party.rooms},vehicle:{kind:vehicle.kind},preferences:{...(preferences.totalBudgetCents!==undefined?{totalBudgetCents:preferences.totalBudgetCents}:{}),maxDailyDrivingHours:preferences.maxDailyDrivingHours,maxContinuousDrivingMinutes:preferences.maxContinuousDrivingMinutes,overnightBudgetCents:preferences.overnightBudgetCents,foodPreferences:[...preferences.foodPreferences],requiredAmenities:[...preferences.requiredAmenities],requireEvCharging:preferences.requireEvCharging}};
 }
 /** Invalid optional timing assumptions are omitted without discarding a valid road. */
 function scheduleForStorage(snapshot,stops) {
@@ -46,6 +46,7 @@ export function validRoadPreferences(request) {
     && ['petrol','diesel','ev'].includes(vehicle.kind)
     && Number.isFinite(prefs.maxDailyDrivingHours)&&prefs.maxDailyDrivingHours>=4&&prefs.maxDailyDrivingHours<=9
     && integer(prefs.overnightBudgetCents,4000,100000)&&[90,120,150].includes(prefs.maxContinuousDrivingMinutes)
+    && (prefs.totalBudgetCents===undefined||prefs.totalBudgetCents===null||integer(prefs.totalBudgetCents,0,10000000))
     && typeof prefs.requireEvCharging==='boolean'
     && strings(prefs.foodPreferences,['vegetarian','vegan','halal','glutenFree'])
     && strings(prefs.requiredAmenities,['parking','petFriendly','stepFreeAccess']));

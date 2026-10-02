@@ -1,0 +1,20 @@
+{
+  "status": "red",
+  "testOnly": true,
+  "verifiedAt": "2026-10-02T12:25:15.506Z",
+  "error": "Sample Reset must clear old custom validity\n\nfalse !== true\n",
+  "checks": [],
+  "counts": {
+    "roads": 0,
+    "hotels": 0,
+    "comparisons": 0,
+    "geocodes": 0,
+    "details": 0
+  },
+  "errors": [],
+  "resourceErrors": [],
+  "screenshots": [
+    "trip-budget-reset-failure.png"
+  ],
+  "upstreamCalls": 0
+}

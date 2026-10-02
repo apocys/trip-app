@@ -31,6 +31,7 @@ Start with the [product specification](docs/PRODUCT.md), then the [architecture 
 | [Driving and preview](docs/DRIVING.md) | Navigation-app handoff, optional simulated road replay and historical prototype evidence. |
 | [Selected itinerary comparison](docs/ITINERARY-COMPARISON.md) | Independent stay/timing alternatives, source quote evidence, bounded cost comparison and limitations. |
 | [Mobile and navigation](docs/MOBILE.md) | GPS, sharing, local alerts, maps handoff and mobile support limits. |
+| [Hard trip budget](docs/TRIP-BUDGET.md) | Optional exact cash ceiling, partial-cost rejection and conservative whole-trip uncertainty. |
 | [Native map SDK roadmap](docs/NATIVE-MAP-ROADMAP.md) | Planned Android Google Maps/Yandex evaluation and iOS MapKit prototype, cost controls and physical-device acceptance. |
 | [iOS container](docs/NATIVE.md) | Simulator-tested native shell, secure service configuration and release gates. |
 | [Low-cost providers](docs/PROVIDERS.md) | Verified provider pricing, account conditions and request economics. |

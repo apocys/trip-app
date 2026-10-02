@@ -128,3 +128,49 @@ test('candidate-specific stay windows and fixed departures match exhaustive purc
     const expected=unique.filter(x=>!unique.some(y=>y[0]===x[0]&&y[1]<=x[1]&&y[2]<=x[2]&&(y[1]<x[1]||y[2]<x[2]))).sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]);assert.deepEqual(tuples(optimizeJourneyItinerary(value)),expected,JSON.stringify({initial,rest,allowWait,maxExtraSeconds}));
   }
 });
+
+const cappedJourney=(value,cap)=>({...value,energy:{...value.energy,ranking:{...value.energy.ranking,maxCashCostCents:cap}}});
+test('joint cash cap schema inherits strict optional cents and preserves legacy unlimited output',()=>{
+  const value=input();assert.deepEqual(normalizeJourneyItinerary(value),value);assert.deepEqual(optimizeJourneyItinerary(cappedJourney(value,null)),optimizeJourneyItinerary(value));
+  for(const cap of [-1,1.5,1000000001,undefined,'100',Infinity])assert.throws(()=>normalizeJourneyItinerary(cappedJourney(value,cap)));
+});
+test('joint hard cap accepts exact cash and zero, keeps over-cap witnesses and reports no winner safely',()=>{
+  const value=input({candidates:[candidate([leg()],[],{routeCosts:[{id:'toll',cents:100}]})]});
+  let r=optimizeJourneyItinerary(cappedJourney(value,100));assert.equal(winner(r).cashCostCents,100);assert.equal(winner(r).budgetStatus,'within-declared-costs');
+  r=optimizeJourneyItinerary(cappedJourney(value,99));assert.equal(r.plans.length,1);assert.equal(r.plans[0].eligible,false);assert.equal(r.plans[0].budgetStatus,'exceeded');assert.equal(r.completeComparable,false);assert.equal(r.recommendedPlanId,null);assert.equal(r.cheapestPlanId,null);assert.equal(r.destinationInstant,null);assert.equal(r.recommendationBasis,'cash-budget-exceeded');assert.deepEqual(r.frontiers,[]);
+  r=optimizeJourneyItinerary(cappedJourney(input(),0));assert.equal(winner(r).cashCostCents,0);
+});
+test('joint feasible cash baseline ignores the fastest over-cap journey despite extreme time value',()=>{
+  const candidates=[candidate([leg(1)],[],{id:'fast',routeCosts:[{id:'toll',cents:101}]}),candidate([leg(100)],[],{id:'slow',routeCosts:[{id:'toll',cents:100}]})],value=joint(candidates,[{},{}],{ranking:{valueOfTimeCentsPerHour:10000000,maxExtraSeconds:0}}),r=optimizeJourneyItinerary(cappedJourney(value,100));
+  assert.equal(winner(r).candidateId,'slow');assert.equal(winner(r).extraSeconds,0);assert.equal(r.plans.find(p=>p.candidateId==='fast').eligible,false);
+});
+test('joint terminal inventory value never reduces payable cash for cap feasibility',()=>{
+  const value=input({candidates:[candidate([leg()],[],{routeCosts:[{id:'cash',cents:101}]})],terminal:{minimumMilliUnits:1000,comparisonMode:'explicit-inventory-value',inventoryPriceMilliEurosPerUnit:10000}}),r=optimizeJourneyItinerary(cappedJourney(value,100));
+  assert.ok(r.plans[0].comparisonCostCents<0);assert.equal(r.plans[0].budgetStatus,'exceeded');assert.equal(r.recommendationBasis,'cash-budget-exceeded');assert.equal(r.recommendedPlanId,null);
+});
+test('joint unknown payable subtotal within budget blocks ranking; proven exceeded obligations do not',()=>{
+  const candidates=[candidate([leg()],[],{id:'finite',routeCosts:[{id:'cash',cents:90}]}),candidate([leg()],[],{id:'unknown',routeCosts:[{id:'cash',cents:100},{id:'fee',cents:null}]})],value=joint(candidates,[{},{}]);
+  let r=optimizeJourneyItinerary(cappedJourney(value,100));assert.equal(r.plans.find(p=>p.candidateId==='unknown').budgetStatus,'unverified');assert.equal(r.recommendationBasis,'unknown-costs');assert.equal(r.recommendedPlanId,null);
+  candidates[1].routeCosts[0].cents=101;r=optimizeJourneyItinerary(cappedJourney(value,100));assert.equal(winner(r).candidateId,'finite');assert.deepEqual(r.unknownCandidateIds,[]);assert.equal(r.plans.find(p=>p.candidateId==='unknown').budgetStatus,'exceeded');
+});
+test('joint cash covers purchases, stays, meals and road costs without terminal credit or rest valuation',()=>{
+  const value=input({candidates:[candidate([leg(),leg()],[energyStop('hotel',{costs:[{id:'stay',cents:50},{id:'food',cents:10}],energyRequired:true,energyOffers:[offer('energy',0,30)]})],{routeCosts:[{id:'toll',cents:10}]})]},{stops:[stay()]});
+  assert.equal(winner(optimizeJourneyItinerary(cappedJourney(value,100))).cashCostCents,100);assert.equal(optimizeJourneyItinerary(cappedJourney(value,99)).recommendationBasis,'cash-budget-exceeded');
+});
+test('joint cap and candidate clocks match exhaustive purchase-grid feasibility before fastest ranking',()=>{
+  for(const cap of [0,1,2,3,4,6,10])for(const maxExtraSeconds of [null,0,2])for(const rest of [0,1]){
+    const candidates=['a','b'].map((id,index)=>candidate([leg(1+index,100000),leg(1,100000)],[energyStop(`site-${id}`,{energyOffers:[offer('fast',0,3,{purchaseMilliUnits:1}),offer('cheap',2,1,{purchaseMilliUnits:2})]})],{id}));
+    const value=cappedJourney(joint(candidates,candidates.map(c=>({rules:{maxContinuousDrivingSeconds:5,maxDailyDrivingSeconds:6,minimumBreakSeconds:1,minimumOvernightRestSeconds:8},stops:[timingStop(c.stops[0].id,{restSeconds:rest})]})),{vehicle:{kind:'petrol',capacityMilliUnits:6,initialMilliUnits:2,reserveMilliUnits:0,consumptionMilliUnitsPer100Km:1},terminal:{minimumMilliUnits:0,comparisonMode:'equal-inventory',inventoryPriceMilliEurosPerUnit:null},ranking:{valueOfTimeCentsPerHour:0,maxExtraSeconds}}),cap);
+    const all=candidates.flatMap((c,index)=>oracle({version:1,energy:{...value.energy,candidates:[c]},timing:value.timings[index].timing})),cashFeasible=all.filter(row=>row[1]<=cap),fastest=cashFeasible.length?Math.min(...cashFeasible.map(row=>row[2])):0,allowed=cashFeasible.filter(row=>maxExtraSeconds===null||row[2]-fastest<=maxExtraSeconds),unique=[...new Map(allowed.map(row=>[JSON.stringify(row),row])).values()];
+    const expected=unique.filter(x=>!unique.some(y=>y[0]===x[0]&&y[1]<=x[1]&&y[2]<=x[2]&&(y[1]<x[1]||y[2]<x[2]))).sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]);assert.deepEqual(tuples(optimizeJourneyItinerary(value)),expected,JSON.stringify({cap,maxExtraSeconds,rest}));
+  }
+});
+
+test('joint under-cap unknown charges outside time allowance retain the conservative winner veto',()=>{
+  const value=cappedJourney(joint([candidate([leg(1)],[],{id:'finite'}),candidate([leg(100)],[],{id:'unknown',routeCosts:[{id:'fee',cents:null}]})],[{},{}],{ranking:{valueOfTimeCentsPerHour:0,maxExtraSeconds:0}}),0),r=optimizeJourneyItinerary(value);
+  assert.equal(r.plans.find(p=>p.candidateId==='unknown').eligible,false);assert.equal(r.plans.find(p=>p.candidateId==='unknown').budgetStatus,'unverified');assert.equal(r.recommendationBasis,'unknown-costs');assert.equal(r.recommendedPlanId,null);
+});
+test('over-cap terminal unknown constraints remain visible witnesses without vetoing a complete affordable stay',()=>{
+  const candidates=[candidate([leg(),leg()],[energyStop('finite-hotel',{costs:[{id:'stay',cents:90}]})],{id:'finite'}),candidate([leg(),leg()],[energyStop('unknown-hotel',{costs:[{id:'stay',cents:101}]})],{id:'unknown'})],value=cappedJourney(joint(candidates,[{stops:[stay('finite-hotel')]},{stops:[stay('unknown-hotel',{bookingPartyMatches:null})]}]),100),r=optimizeJourneyItinerary(value);
+  assert.equal(winner(r).candidateId,'finite');assert.equal(r.completeComparable,true);assert.equal(r.plans.find(p=>p.candidateId==='unknown').constraintsComplete,false);assert.equal(r.plans.find(p=>p.candidateId==='unknown').budgetStatus,'exceeded');assert.ok(r.constraintIssues.includes('booking-party-unknown'));
+});

@@ -1,5 +1,7 @@
 # Mobile delivery
 
+Trip options includes a single optional EUR [trip budget](TRIP-BUDGET.md), with decimal keyboard and exact cents. Saved trips and explicit Apply restore it; old histories reopen without a limit. Budget edits invalidate results locally. Confirm the EN/FR field, validation focus, zero/blank semantics and budget badges on physical phones alongside navigation handoff acceptance.
+
 The main product is a responsive, installable web trip planner. The current navigation choice is an explicit handoff to Google Maps or Waze, with Apple Maps and basic installed-app Organic Maps links as alternatives. Those apps supply driving roads, car position, turns, voice and rerouting according to their own capabilities. Miloroute sends selected places; it does not export its road geometry or trip costs, and the receiving app recalculates. Confirmed addresses and map pins remain the visible location interface; longitude/latitude stay internal.
 
 Between stops, compact address cards apply the chosen pause preference to source driving estimates, including the final leg. Add a pause has a 44px target, respects reduced motion, focuses an explicit address search and inserts the confirmed point in order. Every changed point needs a road recheck; changed preferences alone recalculate locally. At eight stops, insertion is disabled while the count remains visible. Saved offline estimates retain their historical label. Planned stops do not prove rest length, access, opening hours or arrival time; this is planning support before the external navigation handoff.

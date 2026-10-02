@@ -25,6 +25,12 @@ test('energy HTTP binds fresh server-owned ordered roads, keeps scope explicit a
   assert.deepEqual(result.excludedCostComponents,['tolls','parking','meals']);
   const best=result.plans.find(plan=>plan.planId===result.recommendedPlanId);assert.ok(best);assert.equal(best.energyAndDeclaredStopCostCents,2000);assert.equal(best.totalTripCostCents,null);assert.equal(best.terminalMilliUnits,12000);assert.equal(best.elapsedSeconds,4500);assert.equal(best.actions[0].stopLabel,'Test fuel stop');
   const serialized=JSON.stringify(result);assert.ok(!serialized.includes(preview.quoteToken));assert.ok(!serialized.includes('coordinates'));assert.ok(!serialized.includes('geometry'));assert.equal(paidCalls,0);
+  for(const [cap,status] of [[0,'exceeded'],[1999,'exceeded'],[2000,'unverified'],[1000000000,'unverified']]){
+   const bounded=structuredClone(input);bounded.ranking.maxCashCostCents=cap;const response=await post('/api/energy-trip',bounded);assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'no-store');
+   const budget=await response.json();assert.deepEqual(budget.budget,{maxCashCostCents:cap,status,scope:'whole-trip-cash'});assert.equal(budget.plans[0].knownSubtotalCents,2000);assert.equal(budget.plans[0].budgetStatus,status);assert.equal(budget.plans[0].eligible,false);assert.equal(budget.recommendedPlanId,null);assert.equal(budget.cheapestPlanId,null);assert.equal(budget.completeComparable,false);assert.equal(budget.totalTripCostCents,null);assert.equal(paidCalls,0);
+  }
+  const unlimited=structuredClone(input);unlimited.ranking.maxCashCostCents=null;assert.deepEqual(await(await post('/api/energy-trip',unlimited)).json(),result);
+  for(const cap of [-1,1.5,1000000001,'2000',false]){const invalid=structuredClone(input);invalid.ranking.maxCashCostCents=cap;assert.equal((await post('/api/energy-trip',invalid)).status,400);}assert.equal(paidCalls,0);
   assert.equal((await post('/api/energy-trip',input,{origin:'https://foreign.example'})).status,403);
   assert.equal((await fetch(`${base}/api/energy-trip`)).status,405);
   assert.equal((await post('/api/energy-trip?road=other',input)).status,400);

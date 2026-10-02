@@ -97,7 +97,8 @@ function prepareFuelPrices(input,energy,metadata,roadExpiry,now,resolveFuelPrice
       const fetched=Date.parse(evidence?.fetchedAt),observed=Date.parse(evidence?.observedAt),expiry=Date.parse(evidence?.quoteExpiresAt);
       const valid=evidence?.status==='ready'&&evidence.stationId===row.stationId&&evidence.fuel===row.fuel&&(energy.vehicle.kind==='diesel')===(row.fuel==='Gazole')&&integer(evidence.priceMilliEurosPerLitre,1,9999)&&evidence.source?.url===FUEL_SOURCE&&Number.isFinite(clock)&&fetched<=clock&&observed<=clock&&expiry>clock&&expiry<=Math.min(fetched+600000,observed+86400000);
       const pumpCostCents=valid?Number((BigInt(purchaseMilliUnits)*BigInt(evidence.priceMilliEurosPerLitre)+5000n)/10000n):null;
-      const costCents=pumpCostCents===null?null:pumpCostCents+(row.extraCostCents??0),unknownComponents=row.extraCostCents===null?['extra-cost']:[];
+      const cashCapActive=energy.ranking.maxCashCostCents!==null&&energy.ranking.maxCashCostCents!==undefined;
+      const costCents=pumpCostCents===null?(cashCapActive?row.extraCostCents??0:null):pumpCostCents+(row.extraCostCents??0),unknownComponents=[...(pumpCostCents===null&&cashCapActive?['fuel-price']:[]),...(row.extraCostCents===null?['extra-cost']:[])];
       if(costCents!==null&&!integer(costCents,0,1000000000))fail('The reported purchase and entered fees exceed the supported cent bound.');
       for(const candidate of energy.candidates){const offer=candidate.stops.find(stop=>stop.id===row.stopId).energyOffers.find(offer=>offer.id===row.offerId);offer.costCents=costCents;offer.unknownComponents=[...unknownComponents];}
       return {stopId:row.stopId,offerId:row.offerId,stationId:row.stationId,fuel:row.fuel,status:valid?'estimated':'unknown',priceMilliEurosPerLitre:valid?evidence.priceMilliEurosPerLitre:null,purchaseMilliUnits,pumpCostCents,extraCostCents:row.extraCostCents,costCents,unknownComponents,reason:valid?null:'fuel-evidence-unavailable-or-unmatched',observedAt:valid?evidence.observedAt:null,fetchedAt:valid?evidence.fetchedAt:null,quoteExpiresAt:valid?evidence.quoteExpiresAt:null,source:valid?{name:'French reported fuel prices',url:FUEL_SOURCE}:null,compatibility:'user-confirmed',pricing:'reported-pump-estimate',payableQuote:false};
@@ -130,7 +131,8 @@ function prepareEvSessions(input,energy,metadata,roadExpiry,now,resolveEvSession
       const valid=evidence?.status==='ready'&&evidence.vehicleId===row.vehicleId&&evidence.tariffId===row.tariffId&&evidence.plug===row.plug&&evidence.powerKw===row.powerKw&&integer(evidence.sessionCents,0,1000000000)&&integer(evidence.purchaseMilliUnits,1,capacity)&&integer(evidence.durationSeconds,1,86400)&&evidence.source?.url===EV_PRICE_SOURCE&&Number.isFinite(clock)&&observed<=clock&&expiry>clock&&expiry<=observed+600000;
       const soc=valid?exactEvSocEnergy(capacity,evidence.socStart,evidence.socEnd):null;
       if(valid&&(!soc||offer.purchaseMilliUnits!==evidence.purchaseMilliUnits||offer.durationSeconds!==evidence.durationSeconds||soc.fromMilliUnits!==offer.fromMilliUnits||soc.purchaseMilliUnits!==offer.purchaseMilliUnits))fail('Use the exact whole EV session quantity, duration and starting SOC with the declared battery capacity.');
-      const sessionCents=valid?evidence.sessionCents:null,costCents=sessionCents===null?null:sessionCents+(row.extraCostCents??0),unknownComponents=['charging-fees','arrival-tariff',...(row.extraCostCents===null?['extra-cost']:[])];
+      const cashCapActive=energy.ranking.maxCashCostCents!==null&&energy.ranking.maxCashCostCents!==undefined;
+      const sessionCents=valid?evidence.sessionCents:null,costCents=sessionCents===null?(cashCapActive?row.extraCostCents??0:null):sessionCents+(row.extraCostCents??0),unknownComponents=['charging-fees','arrival-tariff',...(sessionCents===null&&cashCapActive?['session-price']:[]),...(row.extraCostCents===null?['extra-cost']:[])];
       if(costCents!==null&&!integer(costCents,0,1000000000))fail('The modeled session and entered fees exceed the supported cent bound.');
       for(const candidate of energy.candidates){const target=candidate.stops.find(stop=>stop.id===row.stopId).energyOffers.find(offer=>offer.id===row.offerId);target.costCents=costCents;target.unknownComponents=[...unknownComponents];}
       return {stopId:row.stopId,offerId:row.offerId,vehicleId:row.vehicleId,tariffId:row.tariffId,plug:row.plug,powerKw:row.powerKw,status:valid?'estimated':'unknown',sessionCents,extraCostCents:row.extraCostCents,costCents,purchaseMilliUnits:offer.purchaseMilliUnits,fromMilliUnits:offer.fromMilliUnits,durationSeconds:offer.durationSeconds,socStart:valid?evidence.socStart:null,socEnd:valid?evidence.socEnd:null,startTimeMinutes:valid?evidence.startTimeMinutes:null,vehicleLabel:valid?evidence.vehicleLabel:null,stationId:valid?evidence.stationId:null,monthlyFeeCents:valid?evidence.monthlyFeeCents:null,monthlyMinSpendCents:valid?evidence.monthlyMinSpendCents:null,blockingFeeStartMinutes:valid?evidence.blockingFeeStartMinutes:null,unknownComponents,reason:valid?null:'ev-session-evidence-unavailable-or-unmatched',observedAt:valid?evidence.observedAt:null,quoteExpiresAt:valid?evidence.quoteExpiresAt:null,source:valid?{name:'Chargeprice modeled session',url:EV_PRICE_SOURCE}:null,compatibility:'user-confirmed',eligibility:'user-confirmed-not-verified',capacity:'user-declared',feesComplete:false,arrivalTariffVerified:false,availability:'unconfirmed',pricing:'provider-whole-session-estimate',payableQuote:false};
@@ -147,6 +149,15 @@ function prepareEvSessions(input,energy,metadata,roadExpiry,now,resolveEvSession
   return {refreshEvSessions,checkEvSessionsCurrent};
 }
 
+/** A declared subtotal can disprove, but never prove, a whole-trip cash cap. */
+export function projectWholeTripBudget(response,maxCashCostCents) {
+  if(maxCashCostCents===null||maxCashCostCents===undefined)return response;
+  const plans=response.plans.map(plan=>({...plan,budgetStatus:plan.knownSubtotalCents>maxCashCostCents?'exceeded':'unverified',eligible:false}));
+  const status=plans.length>0&&response.search?.exhaustive!==false&&plans.every(plan=>plan.budgetStatus==='exceeded')?'exceeded':'unverified';
+  return {...response,plans,budget:{maxCashCostCents,status,scope:'whole-trip-cash'},completeComparable:false,recommendedPlanId:null,cheapestPlanId:null,recommendationBasis:'cash-budget-'+status,
+    ...(Object.hasOwn(response,'destinationInstant')?{destinationInstant:null}:{})};
+}
+
 export function boundedResponse(response) {
   const size=value=>Buffer.byteLength(JSON.stringify(value));
   if(size(response)<=OUTPUT_LIMIT)return response;
@@ -156,7 +167,8 @@ export function boundedResponse(response) {
       frontiers:response.frontiers.map(group=>({...group,planIds:group.planIds.filter(id=>ids.has(id))})).filter(group=>group.planIds.length),
       unknownCandidateIds:[...new Set(plans.filter(plan=>plan.unknownComponents.length||plan.constraintsComplete===false).map(plan=>plan.candidateId))].sort(),
       ...(Object.hasOwn(response,'constraintsComplete')?{constraintsComplete:false,destinationInstant:null}:{}),
-      completeComparable:false,recommendedPlanId:null,cheapestPlanId:null,recommendationBasis:'search-limit',
+      completeComparable:false,recommendedPlanId:null,cheapestPlanId:null,recommendationBasis:response.budget?'cash-budget-unverified':'search-limit',
+      ...(response.budget?{budget:{...response.budget,status:'unverified'}}:{}),
       search:{...response.search,plans:plans.length,exhaustive:false,truncationReason:'output-byte-limit'}};
   };
   // Measure actual UTF-8 metadata before admitting witnesses. Never count only
@@ -223,10 +235,10 @@ export function createEnergyTripService({now=()=>Date.now(),getRouteEntry=/** @t
     const responseTime=prepared.checkFresh(),labels=prepared.labels;
     prepared.checkFuelPricesCurrent();
     prepared.checkEvSessionsCurrent();
-    return boundedResponse({...assessment,plans:assessment.plans.map(plan=>({...plan,actions:plan.actions.map(action=>({...action,stopLabel:labels.get(action.stopId)})),energyAndDeclaredStopCostCents:plan.cashCostCents,totalTripCostCents:null})),
+    return boundedResponse(projectWholeTripBudget({...assessment,plans:assessment.plans.map(plan=>({...plan,actions:plan.actions.map(action=>({...action,stopLabel:labels.get(action.stopId)})),energyAndDeclaredStopCostCents:plan.cashCostCents,totalTripCostCents:null})),
       ...prepared.metadata,assessedAt:new Date(responseTime).toISOString(),
       pricingScope:'energy-and-declared-stop-assumptions',excludedCostComponents:['tolls','parking','meals'],recommendationScope:'energy-and-declared-stop-assumptions-only',totalTripCostCents:null,fullProductReady:false,
-      disclosure:'Any recommendation compares only finite user-declared energy and stop assumptions on the selected provider roads. Energy use, access, opening, availability and purchase prices are unverified. Tolls, parking and meals are excluded and remain unknown; this is not a whole-trip cheapest recommendation, whole-trip price or payable quote.'+(prepared.metadata.fuelPrices?' Selected reported pump prices estimate only the entered purchase quantities; compatibility and additional fees are user declarations. This is not a payable or guaranteed future fuel price.':'')+(prepared.metadata.evSessions?' Selected whole EV sessions retain unknown charging fees and arrival tariffs; declared capacity, compatibility and eligibility are not verified.':'')});
+      disclosure:'Any recommendation compares only finite user-declared energy and stop assumptions on the selected provider roads. Energy use, access, opening, availability and purchase prices are unverified. Tolls, parking and meals are excluded and remain unknown; this is not a whole-trip cheapest recommendation, whole-trip price or payable quote.'+(prepared.metadata.fuelPrices?' Selected reported pump prices estimate only the entered purchase quantities; compatibility and additional fees are user declarations. This is not a payable or guaranteed future fuel price.':'')+(prepared.metadata.evSessions?' Selected whole EV sessions retain unknown charging fees and arrival tariffs; declared capacity, compatibility and eligibility are not verified.':'')},prepared.energy.ranking.maxCashCostCents));
   }
   return {energyTrip};
 }

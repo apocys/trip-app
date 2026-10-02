@@ -240,3 +240,24 @@ test('only exact fresh session roads can retain current UI status after restorat
  for(const mutate of [r=>r.historical=true,r=>delete r.historical,r=>r.result.providerMode='sample',r=>r.result.quoteToken='missing',r=>r.result.quoteExpiresAt=new Date(now).toISOString(),r=>r.result.fetchedAt=new Date(now+1).toISOString(),r=>r.result.fetchedAt=new Date(now-900000).toISOString(),r=>r.selectedRouteId='missing',r=>r.result.waypoints=[],r=>r.result.origin={label:'Another origin',coordinates:[2,48]}]){const changed=structuredClone(road);mutate(changed);assert.equal(freshMemoryRoad(changed,road.stops,{now}),false);}
  const changed=structuredClone(road.stops);changed[0].reservation='planned';assert.equal(freshMemoryRoad(road,changed,{now}),false);
 });
+
+
+test('road history retains an exact optional cash ceiling without supplier prices',()=>{
+ for(const cap of [0,12345,10000000,null]){
+  const store=storage(),pref=preferences();pref.preferences.totalBudgetCents=cap;pref.preferences.quoteToken='private-budget-quote';
+  assert.equal(saveRoadDraft({name:'Budget road',snapshot:snapshot(),preferences:pref},store),true);
+  const [saved]=readRoadDrafts(store);assert.equal(saved.preferences.preferences.totalBudgetCents,cap);
+  assert.doesNotMatch(JSON.stringify(saved),/private-budget-quote/);
+ }
+ const store=storage();assert.equal(saveRoadDraft({name:'Legacy road',snapshot:snapshot(),preferences:preferences()},store),true);
+ assert.equal(readRoadDrafts(store)[0].preferences.preferences.totalBudgetCents,undefined);
+});
+test('malformed budget preferences never overwrite valid local road history',()=>{
+ const store=storage();saveRoadDraft({name:'Existing',snapshot:snapshot(),preferences:preferences()},store);
+ const before=store.getItem('miloroute.road-drafts.v1');
+ for(const cap of [-1,0.5,'12345',10000001,NaN,Infinity]){
+  const pref=preferences();pref.preferences.totalBudgetCents=cap;assert.equal(validRoadPreferences(pref),false);
+  assert.equal(saveRoadDraft({name:'Invalid',snapshot:snapshot(),preferences:pref},store),false);
+  assert.equal(store.getItem('miloroute.road-drafts.v1'),before);
+ }
+});

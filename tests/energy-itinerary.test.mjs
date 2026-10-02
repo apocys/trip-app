@@ -24,3 +24,51 @@ test('entire finite purchase-grid frontier matches independent exhaustive enumer
 test('EV exact quote state is preserved even when another path arrives with more energy',()=>{const c=candidate('ev',{legs:[leg(100000),leg(100000),leg(100000)],stops:[stop('first',[offer('small',1,1,{fromMilliUnits:4}),offer('large',2,1,{fromMilliUnits:4})],{energyRequired:true}),stop('second',[offer('exact',5,1,{fromMilliUnits:4})],{energyRequired:true})]});const r=optimizeEnergyItinerary(input({vehicle:vehicle({kind:'ev',capacityMilliUnits:10,initialMilliUnits:5,reserveMilliUnits:1,consumptionMilliUnitsPer100Km:1}),candidates:[c],terminal:{minimumMilliUnits:6,comparisonMode:'equal-inventory',inventoryPriceMilliEurosPerUnit:null}}));assert.equal(r.status,'ready');assert.deepEqual(r.plans[0].actions.map(a=>a.offerId),['small','exact']);assert.equal(r.plans[0].terminalMilliUnits,8);});
 test('different unknown transaction obligations are incomparable despite cheaper known subtotal',()=>{const c=candidate('road',{legs:[leg(),leg()],stops:[stop('site',[offer('unknown',1000,null,{durationSeconds:1}),offer('fees',1000,50,{durationSeconds:2,unknownComponents:['service-fee']})],{energyRequired:true})]});const value=input({candidates:[c]});const original=structuredClone(value),r=optimizeEnergyItinerary(value);assert.equal(r.plans.length,2);assert.ok(r.plans.every(p=>p.cashCostCents===null));assert.equal(r.completeComparable,false);assert.deepEqual(value,original);const reversed=structuredClone(value);reversed.candidates[0].stops[0].energyOffers.reverse();assert.deepEqual(r,optimizeEnergyItinerary(reversed));});
 test('branching transactions retain each selected offer obligation exactly once with unchanged scoped identities',()=>{const c=candidate('branch',{legs:Array.from({length:4},()=>leg(0,1)),stops:Array.from({length:3},(_,index)=>stop(`site-${index}`,['a','b'].map(id=>offer(id,1000,null,{durationSeconds:1,unknownComponents:['access-fee','idle-fee']})),{energyRequired:true,elapsedSeconds:1})),routeCosts:[{id:'toll',cents:null}]});const value=input({vehicle:vehicle({capacityMilliUnits:10000,initialMilliUnits:1000,reserveMilliUnits:0}),candidates:[c],terminal:{minimumMilliUnits:0,comparisonMode:'equal-inventory',inventoryPriceMilliEurosPerUnit:null}}),original=structuredClone(value);const result=optimizeEnergyItinerary(value);assert.equal(result.plans.length,8);assert.equal(result.recommendedPlanId,null);for(const p of result.plans){assert.equal(p.cashCostCents,null);assert.equal(p.knownSubtotalCents,0);assert.equal(p.unknownComponents.length,10);assert.equal(new Set(p.unknownComponents).size,10);for(const action of p.actions){const prefix=`candidate:branch/stop:${action.stopId}/offer:${action.offerId}`;assert.deepEqual(action.unknownComponents,[`${prefix}/access-fee`,`${prefix}/cost`,`${prefix}/idle-fee`]);assert.ok(action.unknownComponents.every(key=>p.unknownComponents.includes(key)));}assert.equal(p.elapsedSeconds,10);}assert.deepEqual(value,original);});
+
+const capped=(value,cap)=>({...value,ranking:{...value.ranking,maxCashCostCents:cap}});
+const selected=result=>result.plans.find(plan=>plan.planId===result.recommendedPlanId);
+test('cash cap schema is optional, strict, bounded and keeps the unlimited legacy result shape',()=>{
+  const legacy=input();assert.deepEqual(normalizeEnergyItinerary(legacy),legacy);
+  const unlimited=capped(legacy,null);assert.deepEqual(optimizeEnergyItinerary(unlimited),optimizeEnergyItinerary(legacy));
+  assert.equal(normalizeEnergyItinerary(unlimited).ranking.maxCashCostCents,null);
+  for(const cap of [-1,1.1,1000000001,NaN,Infinity,undefined,'100',{},false])assert.throws(()=>normalizeEnergyItinerary(capped(legacy,cap)));
+  for(const cap of [0,1,1000000000])assert.equal(normalizeEnergyItinerary(capped(legacy,cap)).ranking.maxCashCostCents,cap);
+  assert.throws(()=>normalizeEnergyItinerary({...legacy,ranking:{...legacy.ranking,cashCap:10}}));
+  const hidden=capped(legacy,100);hidden.ranking[Symbol('cap')]=1;assert.throws(()=>normalizeEnergyItinerary(hidden));
+});
+test('cash caps accept exact equality and zero, retain exceeded witnesses and never dereference an empty winner',()=>{
+  const value=input({candidates:[candidate('paid',{routeCosts:[{id:'toll',cents:100}]})]});
+  let r=optimizeEnergyItinerary(capped(value,100));assert.equal(selected(r).cashCostCents,100);assert.equal(r.plans[0].budgetStatus,'within-declared-costs');
+  r=optimizeEnergyItinerary(capped(value,99));assert.equal(r.plans.length,1);assert.equal(r.plans[0].budgetStatus,'exceeded');assert.equal(r.plans[0].eligible,false);assert.equal(r.completeComparable,false);assert.equal(r.cheapestPlanId,null);assert.equal(r.recommendedPlanId,null);assert.equal(r.recommendationBasis,'cash-budget-exceeded');assert.deepEqual(r.frontiers,[]);
+  r=optimizeEnergyItinerary(capped(input(),0));assert.equal(selected(r).cashCostCents,0);assert.equal(r.plans[0].budgetStatus,'within-declared-costs');
+});
+test('budget feasibility precedes the fastest baseline and time valuation never buys cash eligibility',()=>{
+  const value=input({candidates:[candidate('fast',{legs:[leg(100000,1)],routeCosts:[{id:'toll',cents:101}]}),candidate('slow',{legs:[leg(100000,100)],routeCosts:[{id:'toll',cents:100}]})],ranking:{valueOfTimeCentsPerHour:10000000,maxExtraSeconds:0}});
+  const r=optimizeEnergyItinerary(capped(value,100));assert.equal(selected(r).candidateId,'slow');assert.equal(selected(r).extraSeconds,0);assert.equal(r.plans.find(p=>p.candidateId==='fast').eligible,false);assert.equal(r.plans.find(p=>p.candidateId==='fast').budgetStatus,'exceeded');
+});
+test('terminal inventory credit cannot pay the hard cash cap',()=>{
+  const value=input({candidates:[candidate('credited',{routeCosts:[{id:'toll',cents:101}]})],terminal:{minimumMilliUnits:1000,comparisonMode:'explicit-inventory-value',inventoryPriceMilliEurosPerUnit:10000}}),r=optimizeEnergyItinerary(capped(value,100));
+  assert.ok(r.plans[0].comparisonCostCents<0);assert.equal(r.plans[0].knownSubtotalCents,101);assert.equal(r.plans[0].budgetStatus,'exceeded');assert.equal(r.recommendedPlanId,null);
+});
+test('unknown cash below the cap remains unverified while a exceeded known lower bound cannot veto a valid winner',()=>{
+  const uncertain=candidate('unknown',{routeCosts:[{id:'known',cents:100},{id:'toll',cents:null}]}),value=input({candidates:[candidate('finite',{routeCosts:[{id:'toll',cents:90}]}),uncertain]});
+  let r=optimizeEnergyItinerary(capped(value,100));const p=r.plans.find(p=>p.candidateId==='unknown');assert.equal(p.cashCostCents,null);assert.equal(p.knownSubtotalCents,100);assert.equal(p.budgetStatus,'unverified');assert.equal(p.eligible,true);assert.equal(r.recommendationBasis,'unknown-costs');assert.equal(r.recommendedPlanId,null);
+  uncertain.routeCosts[0].cents=101;r=optimizeEnergyItinerary(capped(value,100));assert.equal(selected(r).candidateId,'finite');assert.deepEqual(r.unknownCandidateIds,[]);assert.equal(r.plans.find(p=>p.candidateId==='unknown').budgetStatus,'exceeded');
+  value.candidates=[uncertain];r=optimizeEnergyItinerary(capped(value,100));assert.equal(r.recommendationBasis,'cash-budget-exceeded');assert.equal(r.completeComparable,false);
+});
+test('cash cap covers road costs, stop purchases and complete energy transactions once',()=>{
+  const value=input({candidates:[candidate('road',{legs:[leg(),leg()],routeCosts:[{id:'toll',cents:10}],stops:[stop('site',[offer('energy',1000,40)],{energyRequired:true,costs:[{id:'meal',cents:50}]})]})]});
+  const exact=optimizeEnergyItinerary(capped(value,100));assert.equal(selected(exact).cashCostCents,100);assert.equal(optimizeEnergyItinerary(capped(value,99)).recommendationBasis,'cash-budget-exceeded');
+});
+test('bounded purchase-grid frontier matches a brute-force cash cap and feasible-fastest oracle',()=>{
+  for(const cap of [0,1,2,3,4,6,10])for(const maxExtraSeconds of [null,0,2]){
+    const value=capped(input({vehicle:vehicle({capacityMilliUnits:6,initialMilliUnits:2,reserveMilliUnits:0,consumptionMilliUnitsPer100Km:1}),terminal:{minimumMilliUnits:0,comparisonMode:'equal-inventory',inventoryPriceMilliEurosPerUnit:null},candidates:[candidate('grid',{legs:[leg(100000,2),leg(100000,3),leg(100000,4)],stops:[stop('one',[offer('a',1,2,{durationSeconds:4}),offer('b',2,3,{durationSeconds:1})],{elapsedSeconds:1}),stop('two',[offer('x',1,1,{durationSeconds:2}),offer('y',2,4,{durationSeconds:0})],{elapsedSeconds:2})]})],ranking:{valueOfTimeCentsPerHour:0,maxExtraSeconds}}),cap);
+    const cashFeasible=oracle(value).filter(row=>row[1]<=cap),fastest=cashFeasible.length?Math.min(...cashFeasible.map(row=>row[2])):0,expected=cashFeasible.filter(row=>maxExtraSeconds===null||row[2]-fastest<=maxExtraSeconds);
+    const before=structuredClone(value),r=optimizeEnergyItinerary(value);assert.deepEqual(frontierTuples(r),expected,JSON.stringify({cap,maxExtraSeconds}));assert.deepEqual(value,before);for(const p of r.plans)assert.equal(p.budgetStatus,p.knownSubtotalCents>cap?'exceeded':'within-declared-costs');
+  }
+});
+
+test('under-cap unknown charges still veto a winner when excluded only by extra-time allowance',()=>{
+  const value=capped(input({candidates:[candidate('finite'),candidate('unknown',{legs:[leg(100000,1000)],routeCosts:[{id:'fee',cents:null}]})],ranking:{valueOfTimeCentsPerHour:0,maxExtraSeconds:0}}),0),r=optimizeEnergyItinerary(value);
+  assert.equal(r.plans.find(p=>p.candidateId==='unknown').eligible,false);assert.equal(r.plans.find(p=>p.candidateId==='unknown').budgetStatus,'unverified');assert.deepEqual(r.unknownCandidateIds,['unknown']);assert.equal(r.recommendationBasis,'unknown-costs');assert.equal(r.recommendedPlanId,null);
+});

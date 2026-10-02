@@ -23,6 +23,12 @@ test('joint HTTP enforces timing and driving on server-owned roads without a pai
   const result=await response.json();assert.equal(result.status,'ready');assert.equal(result.totalTripCostCents,null);assert.equal(result.fullProductReady,false);
   const best=result.plans.find(plan=>plan.planId===result.recommendedPlanId);assert.ok(best);assert.equal(best.elapsedSeconds,5100);assert.equal(best.destinationInstant,'2026-10-01T07:25:00.000Z');assert.equal(best.cashCostCents,2000);
   const encoded=JSON.stringify(result);assert.ok(!encoded.includes(preview.quoteToken));assert.ok(!encoded.includes('coordinates'));assert.ok(!encoded.includes('geometry'));assert.equal(paidCalls,0);
+  for(const [cap,status] of [[0,'exceeded'],[1999,'exceeded'],[2000,'unverified']]){
+   const bounded=structuredClone(input);bounded.energy.ranking.maxCashCostCents=cap;const response=await post('/api/journey-trip',bounded);assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'no-store');
+   const budget=await response.json();assert.deepEqual(budget.budget,{maxCashCostCents:cap,status,scope:'whole-trip-cash'});assert.equal(budget.plans[0].knownSubtotalCents,2000);assert.equal(budget.plans[0].budgetStatus,status);assert.equal(budget.plans[0].eligible,false);assert.equal(budget.recommendedPlanId,null);assert.equal(budget.cheapestPlanId,null);assert.equal(budget.completeComparable,false);assert.equal(budget.destinationInstant,null);assert.equal(paidCalls,0);
+  }
+  const unlimited=structuredClone(input);unlimited.energy.ranking.maxCashCostCents=null;assert.deepEqual(await(await post('/api/journey-trip',unlimited)).json(),result);
+  for(const cap of [-1,1.5,1000000001,'2000',false]){const invalid=structuredClone(input);invalid.energy.ranking.maxCashCostCents=cap;assert.equal((await post('/api/journey-trip',invalid)).status,400);}assert.equal(paidCalls,0);
   const short=structuredClone(input);short.context.schedule.stops[0].breakMinutes=0;short.context.restSeconds[0].seconds=0;
   const rejected=await(await post('/api/journey-trip',short)).json();assert.equal(rejected.status,'no-feasible');assert.equal(rejected.recommendedPlanId,null);
   const missing=structuredClone(input);missing.context.schedule.departureTime=null;

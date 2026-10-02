@@ -1,0 +1,687 @@
+{
+  "status": "pass",
+  "verifiedAt": "2026-10-02T12:31:22.264066+00:00",
+  "testOnly": true,
+  "scope": "Exact optional cash ceiling and conservative partial-cost rejection, not full payable-trip optimization",
+  "unitTests": 930,
+  "browserGroups": 91,
+  "lint": "pass:216 files",
+  "typecheck": "pass",
+  "buildSmoke": {
+    "status": "pass",
+    "testOnly": true,
+    "scope": "Loopback production-mode build assets; not deployed",
+    "assets": [
+      {
+        "file": "index.html",
+        "sha256": "44304d11a19db857465c220466358a68d60468d710e1d858b7b5860dc66d196f"
+      },
+      {
+        "file": "app.js",
+        "sha256": "21b2b91a53f39419c35cc7d3def3269652a03e6082c358fc6da379e51dc2a642"
+      },
+      {
+        "file": "i18n.mjs",
+        "sha256": "16ae2ba9fab89e23e8d04c90d77553ac35981290f95c2eb297ec4440c8c5a8a4"
+      },
+      {
+        "file": "energy-plan-ui.mjs",
+        "sha256": "abfcbcd15ff409170b3d3d36c690591f8a82c86aa30f9994bae4a5b622c92f24"
+      },
+      {
+        "file": "itinerary-comparison-ui.mjs",
+        "sha256": "9e54554c832658a8f182dee32ffe2a55bbf430335ae01b222fe1a3c362eb1ea5"
+      },
+      {
+        "file": "route-drafts.mjs",
+        "sha256": "ab8106af4cb8e7138b7faae3840f947ad5d6a37f4af713299ae779b4ad1032da"
+      },
+      {
+        "file": "sw.js",
+        "sha256": "53bb2dbad4b10d376b2d21067d1b9103a29abc20f0ded63e392ed53cbed1351e"
+      }
+    ],
+    "shell": "v65",
+    "readinessStatus": 503,
+    "fullProductReady": false
+  },
+  "suites": {
+    "trip-budget": {
+      "status": "pass",
+      "groups": 11,
+      "checks": [
+        {
+          "name": "Whole-trip cap enters through the ordinary real app",
+          "result": "pass",
+          "evidence": "The optional currency field accepts comma decimals through native input. Exact addresses, departure, party and one overnight stay are entered without an advanced energy profile. No manual app state or private ticket is injected."
+        },
+        {
+          "name": "Prepared alternatives retain one exact cap and cannot invent an affordable winner",
+          "result": "pass",
+          "evidence": "Two source-bound prepared roads preserve the 10000-cent cap. The actual endpoint resolves fixture stay lower bounds 10400/15400 cents, marks both over budget and leaves the whole-trip total and recommendation null. Missing energy, tolls and other costs are not zero."
+        },
+        {
+          "name": "Editing the active cap clears results locally and Apply restores the kept cap",
+          "result": "pass",
+          "evidence": "Changing to €200 clears comparison results without any provider request and preserves both retained €100 alternatives. Explicit Apply restores the first retained road/stay and its €100 field without a new query."
+        },
+        {
+          "name": "Lower known stay sums remain Budget unverified",
+          "result": "pass",
+          "evidence": "After an explicit fresh rate search, keeping the applied €104 stay and an unquoted version under €200 gives a partial-budget result. The unquoted stay remains null, and neither plan is labelled within the whole-trip cap or recommended."
+        },
+        {
+          "name": "EN/FR ordinary phone and desktop controls remain usable",
+          "result": "pass",
+          "evidence": "Native budget and comparison actions have clear labels, unobstructed 44px targets and no document overflow at 320/390/1440px. Twelve fixture-labelled screenshots show cap scope and uncertainty without coordinates or supplier internals."
+        },
+        {
+          "name": "Different retained caps block comparison before any request",
+          "result": "pass",
+          "evidence": "Keeping a third version under €100 beside two €200 versions disables Compare through the real client compatibility guard. No comparison, rate, route or other supplier query runs."
+        },
+        {
+          "name": "Exact known-cost equality cannot establish whole-trip affordability",
+          "result": "pass",
+          "evidence": "With a €104 cap and an exact €104 stay quote, the actual endpoint reports Budget unverified. The lower bound equalling the cap is not marked exceeded, and unpriced whole-trip components prevent any winner or within-budget claim."
+        },
+        {
+          "name": "Malformed caps never submit; exact zero remains a cap",
+          "result": "pass",
+          "evidence": "Negative, nonnumeric, excessive precision, over-limit and exponent amounts fail native validation and cannot trigger roads or other providers. Keep is blocked. Zero is accepted and retained as €0 rather than changed to unlimited."
+        },
+        {
+          "name": "Device-local save and offline reopen retain only the cap and historical trip",
+          "result": "pass",
+          "evidence": "Real Save stores the exact 20000-cent preference while stripping private tickets, comparison prices and offers. A real offline shell reload then reopen restores €200 and the historical trip with no new provider query or revived fresh comparison."
+        },
+        {
+          "name": "Blank restores legacy unlimited behavior",
+          "result": "pass",
+          "evidence": "Clearing the optional field permits an explicit fresh road and basic Keep with no budget badge. Saving records null rather than zero; only the explicit Find roads action runs routing."
+        },
+        {
+          "name": "Sample Reset clears stale field validity",
+          "result": "pass",
+          "evidence": "Normal sample-mode Reset restores a blank unlimited cap and clears the former malformed-field validity error. Only existing sample reset search is allowed; no geography, hotel or comparison query runs."
+        }
+      ],
+      "sourceHashes": {
+        "public/app.js": "21b2b91a53f39419c35cc7d3def3269652a03e6082c358fc6da379e51dc2a642",
+        "public/index.html": "44304d11a19db857465c220466358a68d60468d710e1d858b7b5860dc66d196f",
+        "public/i18n.mjs": "16ae2ba9fab89e23e8d04c90d77553ac35981290f95c2eb297ec4440c8c5a8a4",
+        "public/styles.css": "789ff924d0db4a4763f8f48a76cb33f8f88381fbe21835a4f570df9f99cfdbc2",
+        "public/app-shell.css": "c867c7a9403723d8b5e6d7e4198c3cb6070f4c11f7440d88fc43ec0435b6ad67",
+        "public/sw.js": "53bb2dbad4b10d376b2d21067d1b9103a29abc20f0ded63e392ed53cbed1351e",
+        "public/energy-plan-ui.mjs": "abfcbcd15ff409170b3d3d36c690591f8a82c86aa30f9994bae4a5b622c92f24",
+        "public/energy-plan-i18n.mjs": "ff1530f2ec9b442e6d6e1bfb4bc659dc3ab68db0f8b2b5f9dab28d15749b1393",
+        "public/itinerary-comparison-ui.mjs": "9e54554c832658a8f182dee32ffe2a55bbf430335ae01b222fe1a3c362eb1ea5",
+        "public/itinerary-comparison-i18n.mjs": "f28a782f2d1d2f4570b853e568a09d5aaf8d3d4965fd04d010465c151dc5c0f5",
+        "public/itinerary-comparison.css": "318a0fded3a7963de7f571413f3f04bef4549da7aa5d408ecbedcdf67cff0885",
+        "public/route-drafts.mjs": "ab8106af4cb8e7138b7faae3840f947ad5d6a37f4af713299ae779b4ad1032da",
+        "public/overnight-alternatives-ui.mjs": "fcefe05214ed5db56d25381bbcf4a4f167db57b2c5bea812092bd78f08be0b25",
+        "public/overnight-alternatives.mjs": "adc0f163ab48332a03025ad31a0150dcc44e77b083f0de86176f4590dde1e125",
+        "shared/energy-itinerary.mjs": "fa13e9d270e6af192473d3095f05e630c05607a82dd093beb335b23dd9d3195e",
+        "shared/journey-itinerary.mjs": "b73fc5fd06b28d855973249fd4089ac56a6a29afba815804cf7042114e522fd1",
+        "server/energy-trip.mjs": "4d67b24781bb506d519bdf289bc231cbe6122e2f39b1cb2055d445d0a0359272",
+        "server/journey-trip.mjs": "e6392968f545aa3c3043c03ad7e39b00e0e58963a0bb8567ab02c6bfae53f483",
+        "server/itinerary-comparison.mjs": "c2f2d4874090e0f229e0a3f120e18ab1cba595ae77ff36a87bb7f29eac79c68e",
+        "scripts/trip-budget-e2e.mjs": "682a9ccff8107cd505a9b319a6dae0eedd9c282735e37038a40a8d97bc1fc7f2",
+        "scripts/fixtures/overnight-trip-e2e.mjs": "8ce964ac9194f78ecfd4b5131a5faeb4347cd196a6a1e93745be186b7e30c4d9"
+      },
+      "runtimeErrors": 0,
+      "resourceErrors": 0
+    },
+    "energy-controller": {
+      "status": "pass",
+      "groups": 28,
+      "checks": [
+        {
+          "name": "Collapsed panel has no inferred vehicle assumptions",
+          "result": "pass",
+          "evidence": "All mandatory energy/time inputs are blank and opening the panel starts no API calls or device actions."
+        },
+        {
+          "name": "Explicit finite road assessment uses exact units",
+          "result": "pass",
+          "evidence": "Zero pause/cost/time and exact capacity, starting energy, reserve and consumption produce the source-bound POST and a 7L destination reserve without a purchase."
+        },
+        {
+          "name": "Editing preserves focus and unknown prices never win",
+          "result": "pass",
+          "evidence": "Typing invalidates cards without requests. Blank other-stop fees remain unknown, with subtotal cards and no recommendation."
+        },
+        {
+          "name": "Surplus inventory is retained and valued separately",
+          "result": "pass",
+          "evidence": "Different ending reserves suppress a winner; explicit valuation requires a price and renders remaining-energy credit separately from cash paid."
+        },
+        {
+          "name": "Excluded slow cards explain the extra-time limit",
+          "result": "pass",
+          "evidence": "A finite five-minute purchase remains visible as a witness but explicitly states it is outside the entered zero-extra-minute limit."
+        },
+        {
+          "name": "Finite options stay editable and results are initially bounded",
+          "result": "pass",
+          "evidence": "Adding/removing options preserves remaining typed quantities; at most three cards appear first, with an explicit remaining count and Show more."
+        },
+        {
+          "name": "Edits abort assessment and discard stale results",
+          "result": "pass",
+          "evidence": "A delayed synthetic response cannot restore cards after reserve changes cancel the request."
+        },
+        {
+          "name": "Road and unit changes invalidate old evidence; EV start is exact",
+          "result": "pass",
+          "evidence": "A new token clears results, replacement stop IDs start blank, unit changes clear all energy assumptions, and EV purchases require the exact 13.5kWh arrival."
+        },
+        {
+          "name": "Search exhaustion has no winner",
+          "result": "pass",
+          "evidence": "A bounded incomplete search retains witnesses with an actionable limit warning and no cheapest/recommended badge."
+        },
+        {
+          "name": "Service failures have actionable safe messages",
+          "result": "pass",
+          "evidence": "400 combines assumption/recheck advice,413 reduces options and429 asks for a short wait; raw fixture provider text never appears."
+        },
+        {
+          "name": "No feasible reserve and unknown transaction price remain explicit",
+          "result": "pass",
+          "evidence": "Insufficient initial energy cannot reach the first purchase; blank EV transaction cost remains unknown despite a valid exact-start choice."
+        },
+        {
+          "name": "EN/FR touch targets and narrow layouts",
+          "result": "pass",
+          "evidence": "320/390/530/1440px views remain within the viewport with 44px controls, translated labels and human addresses only; fixture requests are explicit assessments."
+        },
+        {
+          "name": "Full planning context invalidates even energy-only delayed results",
+          "result": "pass",
+          "evidence": "Party, driving preferences, reservation metadata and date changes abort outstanding requests and suppress stale cards without automatic network activity."
+        },
+        {
+          "name": "Entered arrival windows enforce purchase deadlines, uncertainty and waiting",
+          "result": "pass",
+          "evidence": "Real joint service/kernel rejects a12:40 destination deadline after the mandatory20-minute purchase, while13:00 passes; unknown required bounds and DST overlap yield labelled no-winner messages. Explicit waiting admits13:30 and shows40min,never a rest reset. Edits cancel delayed results; EN/FR320/390/530px windows preserve focus/open drafts. Destination changes with repeated null snapshots clear its assumptions."
+        },
+        {
+          "name": "Explicit overnight rest and activity never overlap silently",
+          "result": "pass",
+          "evidence": "Stay rest starts blank and blocks submission until declared. Entered480min rest and10min nonrest activity reach separate payload fields; conflicting stay departure/date has no winner. Clearing actual timing notifies once and clears cards without a request."
+        },
+        {
+          "name": "Real joint service/kernel handles separate rest, missing timings and limits",
+          "result": "pass",
+          "evidence": "Synthetic stored source roads execute actual service/kernel. Thirty-minute inherited rest plus twenty-minute purchase yields2h50; missing rest is incomplete,prior90min exceeds continuous driving and no recommendation appears. Context/schedule edits cancel delayed joint responses."
+        },
+        {
+          "name": "Joint mode shares the actual timing controller and preserves explicit rules",
+          "result": "pass",
+          "evidence": "Toggle performs no request, hides duplicate break duration, starts prior driving blank, inherits editable 15/480-minute assumptions, and Edit timing opens/focuses the real controller. Semantic notifications deduplicate input/change and EN/FR keeps typed rules at320px."
+        },
+        {
+          "name": "Source ticket expiry is local and invalidates output",
+          "result": "pass",
+          "evidence": "An expired road disables assessment and clears cards with no automatic road/provider request."
+        },
+        {
+          "name": "Controller cleanup",
+          "result": "pass",
+          "evidence": "Destroy removes the panel and listener-owned interface."
+        },
+        {
+          "name": "Stable stop and offer IDs survive repeated hidden snapshots",
+          "result": "pass",
+          "evidence": "Insertion starts with unknown cost/no offers; distinct21/47EUR costs,12/23min pauses and5/6L purchases stay bound to the correct IDs through insert/reorder/remove with two null snapshots before each refreshed road. Same-ID kind changes clear pause/rest while retaining same-place purchases; changing the point clears every place-specific assumption. No automatic request occurs."
+        },
+        {
+          "name": "Window assumptions follow stable point/kind identity",
+          "result": "pass",
+          "evidence": "Distinct stop windows survive insert/reorder/remove and repeated hidden snapshots without migrating to the new stop. Same-ID kind or point changes reset the checkbox and local times. Window edits and identity changes make no requests or GPS calls."
+        },
+        {
+          "name": "A zero whole-trip cash cap stays explicit and unverified",
+          "result": "pass",
+          "evidence": "The actual energy controller posts exact0 cents from global preferences. A0-cent known subtotal does not qualify the missing whole-trip bill; no winner or false extra-time warning appears."
+        },
+        {
+          "name": "Cash equality remains unverified and a one-cent excess disproves the cap",
+          "result": "pass",
+          "evidence": "Exact12.34EUR declared stop cost is unverified at1234 cents and exceeds a1233-cent cap; inventory valuation and time cannot qualify it. Cards remain witnesses with no recommendation."
+        },
+        {
+          "name": "Unknown charges and translated cash-cap witnesses remain honest",
+          "result": "pass",
+          "evidence": "Blank declared fees leave a1-cent cap unverified. EN/FR exceeded badges fit320/390px with the cap shown and no coordinates, winner or false time exclusion."
+        },
+        {
+          "name": "Active cash-cap responses are checked before any result badge",
+          "result": "pass",
+          "evidence": "Deliberately mismatched cap, forged winner and claimed within-budget status each fail in the actual controller before cards or recommendation badges are rendered."
+        },
+        {
+          "name": "Joint timing uses the same global cap and edits never trigger assessments",
+          "result": "pass",
+          "evidence": "The real joint service receives exact0 and1 cents, remains whole-trip budget unverified, and displays no false time warning. Local cap edits clear output without fetch; restoring null removes the cap field and returns ordinary scoped recommendations. No device GPS is used."
+        },
+        {
+          "name": "Focused mobile energy sheet restores ordinary map geometry",
+          "result": "pass",
+          "evidence": "Against the actual app-shell stylesheet,320/535/730px ready planner sheets expand above the address panel only while Energy is open; the44px sticky collapse handle restores a small sheet, and closing Energy restores the original max-height/z-index. This is a CSS geometry fixture, not a provider map test."
+        },
+        {
+          "name": "Actual app Edit timing handoff",
+          "result": "pass",
+          "evidence": "The complete public app confirms TEST ONLY address/road fixtures, opens Energy joint mode, then its real app callback expands Trip timing and focuses the departure-time field. Toggle and timing edits make no assessment requests."
+        }
+      ],
+      "sourceHashes": {},
+      "runtimeErrors": 0,
+      "resourceErrors": 0
+    },
+    "comparison": {
+      "status": "pass",
+      "groups": 15,
+      "checks": [
+        {
+          "name": "Served comparison shell has no automatic paid work",
+          "result": "pass",
+          "evidence": "The actual index/app modules mount a closed comparison panel; startup invokes no hotel, comparison or toll fixture adapter."
+        },
+        {
+          "name": "Exact rates and declared joint inputs are retained explicitly",
+          "result": "pass",
+          "evidence": "A manually selected provider address becomes a planned stay with exact dates and 3 adults/1 child/2 rooms. Explicit rate search supplies age7/FR, coherent whole-stay EUR fees and a private registry ticket. Finite energy, departure and overnight-rest inputs are completed before Keep; no comparison or toll runs automatically."
+        },
+        {
+          "name": "Alternative complete journeys preserve independent stops",
+          "result": "pass",
+          "evidence": "Editing the active trip from Garden to Riverside preserves the earlier captured source road, dates, energy and timing. Two explicitly kept alternatives have separate point/stop identities; no background comparison or quote occurs."
+        },
+        {
+          "name": "Three-plan cap and unknown tolls prevent a winner",
+          "result": "pass",
+          "evidence": "A third road version reaches the finite cap; removing it restores Keep without network work. Explicit comparison resolves both selected supplier totals10500/16500 cents, while unknown tolls remain null and prevent any best/full-trip price claim."
+        },
+        {
+          "name": "Toll requests are opt-in and bounded",
+          "result": "pass",
+          "evidence": "Exactly two sequential fixture toll requests occur only after opting in. Known initial-departure estimates retain the later-day tariff uncertainty on overnight journeys, so neither alternative becomes a whole-trip winner."
+        },
+        {
+          "name": "Actual app bilingual layouts keep readable explicit controls",
+          "result": "pass",
+          "evidence": "EN/FR320/390/1440 have no horizontal overflow, visible coordinates or internal supplier IDs; every visible comparison control is at least44px and quote selects have labels. Kept options survive translation and resize."
+        },
+        {
+          "name": "Edited and cancelled contexts suppress late responses",
+          "result": "pass",
+          "evidence": "Changing current guests aborts or suppresses a held comparison without losing either immutable kept plan. Explicit Cancel also prevents late prices/recommendations from repainting; neither action sends replacement comparisons."
+        },
+        {
+          "name": "Confirmed stay movement requires explicit acceptance",
+          "result": "pass",
+          "evidence": "A user-reported confirmed version is kept, then an explicit break changes its ordered position. Dismissing Apply preserves the moved confirmed stay and both stops; accepting restores its original index and confirmation without booking or cancelling anything."
+        },
+        {
+          "name": "Explicit Apply honors reported locks and strips prices from history",
+          "result": "pass",
+          "evidence": "Dismissed reservation replacement leaves Riverside confirmed. After explicit user unmarking, Apply restores the exact captured Garden planned stay, full dates/party, schedule and energy draft without provider or booking calls. Device history retains plan metadata but contains no rate tickets/offers/prices or comparison cache."
+        },
+        {
+          "name": "Supplier expiry revokes cached results and actions",
+          "result": "pass",
+          "evidence": "Advancing both isolated clocks past the ten-minute private rate lifetime clears prices/winners and disables Apply/Compare while retaining captured options. No rate refresh or replacement comparison runs automatically."
+        },
+        {
+          "name": "Complete selected day-road estimates yield a scoped recommendation",
+          "result": "pass",
+          "evidence": "Two no-stay source roads share identical declared vehicle, departure, guests and terminal valuation. Default unknown tolls have no winner; two explicit bounded fixture estimates permit one recommendation among selected roads. Explicit Apply selects that captured road and remains not booked, with no whole-trip payable price."
+        },
+        {
+          "name": "Incomplete supplier prices remain null rather than free",
+          "result": "pass",
+          "evidence": "Fresh production-shaped offers with unconfirmed complete prices still bind the exact point/dates/guests, but the private registry and served comparison retain null hotel amounts and unknown cash totals. Neither a zero stay price nor a cheapest plan is invented."
+        },
+        {
+          "name": "Two distinct nights retain independent source quote selectors",
+          "result": "pass",
+          "evidence": "Actual live hotel searches for two successive nights retain both fresh session tickets after the second search and a road change. Both explicit alternatives post both bound selectors; the private registry resolves Garden10500/Riverside16500 cents with exact independent dates. Unknown tolls still prevent a winner."
+        },
+        {
+          "name": "Reload and offline history never revive the comparison cache",
+          "result": "pass",
+          "evidence": "The real service worker reloads the shell offline; saved Garden stop metadata remains available, while every session-only alternative, hotel price and recommendation is absent. No supplier refresh occurs automatically."
+        },
+        {
+          "name": "Runtime, account and device boundaries",
+          "result": "pass",
+          "evidence": "All HTTP services are actual app routes backed by deterministic TEST ONLY adapters. No browser exceptions, booking endpoint, account provider or GPS invocation occurs."
+        }
+      ],
+      "sourceHashes": {},
+      "runtimeErrors": 0,
+      "resourceErrors": 0
+    },
+    "roads-stays": {
+      "status": "pass",
+      "groups": 10,
+      "checks": [
+        {
+          "name": "Actual address, stop and schedule editors create a normal trip",
+          "result": "pass",
+          "evidence": "Five explicit geocoder selections create source-bound endpoints, a pause, a planned overnight stay and a user-reported confirmed later stay. The registered road and actual map retain A/1/2/3/B order. Dates, guests and timing come through normal form controls; no fuel or battery assumption is entered."
+        },
+        {
+          "name": "Explicit advanced-mode switch enforces its missing inputs",
+          "result": "pass",
+          "evidence": "With two hotels selected and basic Prepare enabled, turning joint energy planning on with blank energy fields leaves it on and blocks Prepare/Keep. It clears selections and issues no query. A second switch after a displayed basic comparison clears that cached result, and switching back does not republish it. Turning it back off restores basic Keep eligibility and the fresh source choices; no automatic selection, comparison or silent fallback occurs."
+        },
+        {
+          "name": "One explicit source search prepares two complete alternatives without changing the base",
+          "result": "pass",
+          "evidence": "The normal hotel form supplies exact dates, guests, child age and nationality. Two explicit hotel checkboxes generate two paced, registered roads and retain both alternatives atomically through the actual app callback. Original labels and every inspected schedule/blank-energy/preference input remain unchanged."
+        },
+        {
+          "name": "Actual trip comparison resolves exact rates and reports uncertainty",
+          "result": "pass",
+          "evidence": "The real roads-and-stays endpoint resolves €104/€154 known stay sums and exact 2h/2h05 driving metrics. Cash, total trip cost, elapsed arrival and feasibility remain unknown; the later confirmed stay has no quote and tolls remain unknown. No energy request or winner is invented."
+        },
+        {
+          "name": "Full application EN/FR phone and desktop captures",
+          "result": "pass",
+          "evidence": "Twelve TEST ONLY screenshots show the actual app at 320/390/1440px. Hotel card text stays inside its card, private supplier IDs/coordinate strings are absent from the panel, and the document has no horizontal overflow. External map imagery is deliberately blocked; no native-device claim is made."
+        },
+        {
+          "name": "Apply B restores actual app state and map without provider calls",
+          "result": "pass",
+          "evidence": "The second option replaces only the planned stay at the same ordered stop ID. The map, public source phone, exact B quote selector, original dates/party, confirmed later stay, departure and blank optional energy draft are restored by the real application orchestration. Applying performs no road, hotel or comparison query."
+        },
+        {
+          "name": "A subsequent Keep preserves the applied source quote",
+          "result": "pass",
+          "evidence": "Removing the previously retained B card and pressing normal Keep captures the actual applied trip again. A new real comparison still resolves B’s exact €154 supplier quote, with no stale selector, new hotel search or routing request."
+        },
+        {
+          "name": "Optional partial energy draft survives basic Keep and Apply",
+          "result": "pass",
+          "evidence": "After proving the blank ordinary flow, the user enters only an optional capacity value while joint planning stays off. Basic Keep and comparison require no other energy data. Applying that captured option restores its partial capacity and blank consumption without any provider query or inferred energy calculation."
+        },
+        {
+          "name": "Explicit navigation dialog preserves every exact point",
+          "result": "pass",
+          "evidence": "Google receives the original endpoints and all three waypoints in order. Four Waze destination links and four Organic Maps vehicle links retain each successive exact origin/destination pair. Only link payloads are inspected; no external app, navigation session or GPS is launched."
+        },
+        {
+          "name": "Save and offline reopen retain historical metadata without supplier quotes",
+          "result": "pass",
+          "evidence": "Actual device-local Save stores B’s ordered road, dates, party, confirmed later stay and departure schedule while stripping opaque route/rate tickets, prices, offers and comparison cache. Offline reopening uses the saved historical preview and disables fresh comparison/preparation. Navigation payloads remain exact and ordered without any refresh query."
+        }
+      ],
+      "sourceHashes": {
+        "public/app.js": "21b2b91a53f39419c35cc7d3def3269652a03e6082c358fc6da379e51dc2a642",
+        "public/index.html": "44304d11a19db857465c220466358a68d60468d710e1d858b7b5860dc66d196f",
+        "public/sw.js": "53bb2dbad4b10d376b2d21067d1b9103a29abc20f0ded63e392ed53cbed1351e",
+        "public/overnight-alternatives.mjs": "adc0f163ab48332a03025ad31a0150dcc44e77b083f0de86176f4590dde1e125",
+        "public/overnight-alternatives-ui.mjs": "fcefe05214ed5db56d25381bbcf4a4f167db57b2c5bea812092bd78f08be0b25",
+        "public/overnight-alternatives.css": "3d37753b601ad48f1f5bc0e1f7d3846c5b8cc9998bb6f3b1754657adb2d02c2c",
+        "public/overnight-alternatives-i18n.mjs": "d1b2ca22f6635e252268551dbb761ccb76d8098a634f5c34425c672860eb4eca",
+        "public/itinerary-comparison-ui.mjs": "9e54554c832658a8f182dee32ffe2a55bbf430335ae01b222fe1a3c362eb1ea5",
+        "public/itinerary-comparison.css": "318a0fded3a7963de7f571413f3f04bef4549da7aa5d408ecbedcdf67cff0885",
+        "public/itinerary-comparison-i18n.mjs": "f28a782f2d1d2f4570b853e568a09d5aaf8d3d4965fd04d010465c151dc5c0f5",
+        "public/locations.mjs": "fe8ae042a74e1cfe79e312121503f8efc3aa01e064bad38f107a2155868e131b",
+        "public/trip-stops-ui.mjs": "1f9136484bb588f8347b863da5a26f44dbd5d61aadc676d83c6867cb7f3faaee",
+        "public/trip-schedule-ui.mjs": "e92bdeb17d570e8f394f0976e63cf2fe4e5489c49790e7b1efb107cdfa0f8968",
+        "public/energy-plan-ui.mjs": "abfcbcd15ff409170b3d3d36c690591f8a82c86aa30f9994bae4a5b622c92f24",
+        "public/live-planner.mjs": "69a271080f8b86a5dbd7d5ae2a96fb653f9ec8e448c27e49cc07a73c1abcf5e7",
+        "public/map.mjs": "f996a69ba4730813c369cf692d14c3a3d099d0fa1de4d5d3e0c37835326cb065",
+        "public/navigation.mjs": "672dea08fea78cac28fe14c12db43947a42654f61518d3b2208baad4b56b0e65",
+        "public/route-drafts.mjs": "ab8106af4cb8e7138b7faae3840f947ad5d6a37f4af713299ae779b4ad1032da",
+        "server/app.mjs": "cbc6c8e07f8ec3296fbc0135917f2717b6e9d3c3eedfd1fb4c558ddc32aa78ec",
+        "server/live-trip.mjs": "f538eae03ba0c524864bb1802266b1dcbdde7e88768205f45fe1be95e5fddc2a",
+        "server/itinerary-comparison.mjs": "c2f2d4874090e0f229e0a3f120e18ab1cba595ae77ff36a87bb7f29eac79c68e",
+        "server/stay-quotes.mjs": "4c2e08b084fed0d0e5012079f490615c59b673cc039042826749503aca49eae0",
+        "scripts/roads-stays-trip-e2e.mjs": "46611366323b4149854b15fabf5fec00304977ec3fc5b19b9d0db29ad56a6078",
+        "scripts/fixtures/overnight-trip-e2e.mjs": "8ce964ac9194f78ecfd4b5131a5faeb4347cd196a6a1e93745be186b7e30c4d9",
+        "scripts/fixtures/overnight-alternatives-browser.mjs": "bcb3b18dde042fd408f06f58458fab9de3bc32899258be8d15fd4b3fe437754b"
+      },
+      "runtimeErrors": 0,
+      "resourceErrors": 0
+    },
+    "overnight": {
+      "status": "pass",
+      "groups": 14,
+      "checks": [
+        {
+          "name": "Ordinary trip collects two explicit independent quoted nights",
+          "result": "pass",
+          "evidence": "Actual precise endpoints and dates/party controls create a 13-hour TEST ONLY road with two server-issued overnight areas, zero placeholder stays and blank energy inputs. Two deliberate hotel searches retain distinct per-night source properties without automatic preparation. Repeating unchanged age and nationality input events keeps both selected nightly sources without querying."
+        },
+        {
+          "name": "Build creates two whole journeys atomically and leaves the base untouched",
+          "result": "pass",
+          "evidence": "Two explicit complete combinations route sequentially through the actual registered API at least one second apart. Each includes both quoted nights; Build makes no hotel/detail/energy/toll query, adds no base stop and retains both only after the full batch succeeds."
+        },
+        {
+          "name": "Compare resolves both exact source quotes and retains uncertainty",
+          "result": "pass",
+          "evidence": "The real finite comparison resolves €220 and €280 two-night sums. Reported whole-road driving remains at least thirteen hours. Unknown energy, tolls, total cost, arrival and feasibility remain unknown, with no invented cheapest complete-trip winner."
+        },
+        {
+          "name": "Bilingual actual-app controls and comparison layouts",
+          "result": "pass",
+          "evidence": "EN/FR 320/390/1440 captures use reduced motion and a TEST ONLY banner, with no horizontal overflow, exposed source tickets or raw coordinates. Thirty-six measured interaction targets are at least 44px and have unobstructed centers. External map imagery is deliberately blocked."
+        },
+        {
+          "name": "Apply updates the actual ordered map, both selectors and navigation",
+          "result": "pass",
+          "evidence": "Applying the second complete trip restores both exact source-bound night selectors and contact cards, dates/party and blank energy assumptions without a query. The real map shows A/1/2/B; Google, Waze and Organic Maps payloads retain every exact ordered point. No external navigation is launched."
+        },
+        {
+          "name": "Subsequent Keep retains both applied source quotes",
+          "result": "pass",
+          "evidence": "The normal Keep action captures the actual applied journey again; a second real comparison still resolves both exact B offers without a new search or route."
+        },
+        {
+          "name": "Offline saved history strips private quotes",
+          "result": "pass",
+          "evidence": "Actual Save/reopen preserves exact ordered stops and dates while storing no source quote tickets, rate offers or comparison prices. Offline history cannot prepare or compare fresh alternatives and triggers no refresh."
+        },
+        {
+          "name": "Guest changes invalidate both nights without querying",
+          "result": "pass",
+          "evidence": "A normal FR→GB nationality edit clears all source-backed nightly choices and disables Build before any new search. It issues no route, hotel or comparison request and cannot reuse rates from the earlier guest context."
+        },
+        {
+          "name": "Later route failure publishes no partial journey",
+          "result": "pass",
+          "evidence": "A synthetic unavailable second route exercises the real API failure path after one successful route. Neither a retained first proposal nor any placeholder stop, quote display or base edit is published."
+        },
+        {
+          "name": "Cancel and departure changes reject late results",
+          "result": "pass",
+          "evidence": "Explicit Cancel and a normal departure-date edit abort held builds. A late supplier-road response cannot retain a partial journey or show stale prices; no hotel refresh or second batch route starts."
+        },
+        {
+          "name": "Offline and page lifecycle withdraw unfinished work",
+          "result": "pass",
+          "evidence": "Real offline events and pagehide cancel a held build, discard source choices and publish no journey. Returning online/pageshow performs no hotel query or second route."
+        },
+        {
+          "name": "Real source expiry cancels a held complete batch",
+          "result": "pass",
+          "evidence": "The second nightly quote is deliberately issued with only one second of its original ten-minute lifetime remaining. Real elapsed expiry withdraws selections and prevents any held response from retaining a plan, with no clock replacement or automatic rate refresh."
+        },
+        {
+          "name": "Zero-night and single-night journeys have distinct bounded behavior",
+          "result": "pass",
+          "evidence": "A five-hour trip has no overnight requirement and cannot build new nights, even under a dispatched click. An eight-hour trip deliberately searches and builds exactly one quoted stay, with one route rather than a fabricated second night."
+        },
+        {
+          "name": "Explicit insertion preserves a break, confirmed night and partial draft",
+          "result": "pass",
+          "evidence": "A later ordinary trip retains an existing food break and user-confirmed second night. Only the missing first night requires a search. Build stays blocked until the user chooses its exact insertion position, then Apply keeps original IDs/order, reservation, timing and optional capacity with blank consumption; the confirmed night receives no invented quote."
+        }
+      ],
+      "sourceHashes": {
+        "public/app.js": "21b2b91a53f39419c35cc7d3def3269652a03e6082c358fc6da379e51dc2a642",
+        "public/index.html": "44304d11a19db857465c220466358a68d60468d710e1d858b7b5860dc66d196f",
+        "public/live-planner.mjs": "69a271080f8b86a5dbd7d5ae2a96fb653f9ec8e448c27e49cc07a73c1abcf5e7",
+        "public/overnight-journeys.mjs": "7efbe747e623dfd32225ff91fcbc2a7377a2df1620a5daa746b6ba14a696d03d",
+        "public/overnight-journeys-ui.mjs": "8389944aaa1203172578eff110810c1e264117e0aa570137f0b8c5c4e71e975b",
+        "public/overnight-journeys.css": "220084bd6a4b85185d601477b37743d5f1e52b2f94300ebc4fcecab39cafcc75",
+        "public/overnight-journeys-i18n.mjs": "405e3bdc41d8342ca63ea5acf6d86bfb1f477f11ad3c421deca6918e11e64c02",
+        "public/overnight-alternatives.mjs": "adc0f163ab48332a03025ad31a0150dcc44e77b083f0de86176f4590dde1e125",
+        "public/locations.mjs": "fe8ae042a74e1cfe79e312121503f8efc3aa01e064bad38f107a2155868e131b",
+        "public/trip-stops.mjs": "3847ea88ef2028b448de06f3094d16da1afa6e5d018cb3ffb1a23f101ef62c48",
+        "public/trip-stops-ui.mjs": "1f9136484bb588f8347b863da5a26f44dbd5d61aadc676d83c6867cb7f3faaee",
+        "public/trip-schedule.mjs": "8e7cac29dfbf14601f88e1dc64c095ba6467251d5af342771b0a49cee8734ed8",
+        "public/energy-plan-ui.mjs": "abfcbcd15ff409170b3d3d36c690591f8a82c86aa30f9994bae4a5b622c92f24",
+        "public/route-drafts.mjs": "ab8106af4cb8e7138b7faae3840f947ad5d6a37f4af713299ae779b4ad1032da",
+        "public/navigation.mjs": "672dea08fea78cac28fe14c12db43947a42654f61518d3b2208baad4b56b0e65",
+        "public/map.mjs": "f996a69ba4730813c369cf692d14c3a3d099d0fa1de4d5d3e0c37835326cb065",
+        "public/sw.js": "53bb2dbad4b10d376b2d21067d1b9103a29abc20f0ded63e392ed53cbed1351e",
+        "public/itinerary-comparison-ui.mjs": "9e54554c832658a8f182dee32ffe2a55bbf430335ae01b222fe1a3c362eb1ea5",
+        "server/app.mjs": "cbc6c8e07f8ec3296fbc0135917f2717b6e9d3c3eedfd1fb4c558ddc32aa78ec",
+        "server/live-trip.mjs": "f538eae03ba0c524864bb1802266b1dcbdde7e88768205f45fe1be95e5fddc2a",
+        "server/itinerary-comparison.mjs": "c2f2d4874090e0f229e0a3f120e18ab1cba595ae77ff36a87bb7f29eac79c68e",
+        "server/energy-trip.mjs": "4d67b24781bb506d519bdf289bc231cbe6122e2f39b1cb2055d445d0a0359272",
+        "server/stay-quotes.mjs": "4c2e08b084fed0d0e5012079f490615c59b673cc039042826749503aca49eae0",
+        "shared/road-stops.mjs": "f7dd4f10c434d8cbbea7a968ea3bb39408af11bb249bd1bd98dc57cf71f1a439",
+        "shared/road-areas.mjs": "b7b3661b0e9c1fda6d34fe3f04c126c1705ff2c4ed13225c73e4af4828bd0abd",
+        "public/road-search.mjs": "43012bb4189a4ba6bdbf398473eb328303a37e485d89dfd97a921bc5cd537877",
+        "public/stay-comparison-ui.mjs": "c05f4c00b608db71090611a3c13c4e18a9e579d84b2ca5ff9f328038a51bec63",
+        "public/trip-schedule-ui.mjs": "e92bdeb17d570e8f394f0976e63cf2fe4e5489c49790e7b1efb107cdfa0f8968",
+        "public/itinerary-comparison-i18n.mjs": "f28a782f2d1d2f4570b853e568a09d5aaf8d3d4965fd04d010465c151dc5c0f5",
+        "public/itinerary-comparison.css": "318a0fded3a7963de7f571413f3f04bef4549da7aa5d408ecbedcdf67cff0885",
+        "public/live-i18n.mjs": "00c52bb804d46bc77503a11672f5640003a219ffe3e5bf4ae941cc39809763ad",
+        "public/live-planner.css": "7a1e73d945ba6bfec8998c776e6115bdcf36d7461bcd12e9dd90411bea2327b6",
+        "public/overnight-alternatives.css": "3d37753b601ad48f1f5bc0e1f7d3846c5b8cc9998bb6f3b1754657adb2d02c2c",
+        "server/geography.mjs": "ca36c3f4e00533de08398db29c65c6f46ecf59426c52423cac6fdd940c5f7355",
+        "server/hotels.mjs": "66ef1292f848ff05749c214e01f663e78d643f28cdbc753d3828539c3d64f370",
+        "server/journey-trip.mjs": "e6392968f545aa3c3043c03ad7e39b00e0e58963a0bb8567ab02c6bfae53f483",
+        "scripts/overnight-journeys-trip-e2e.mjs": "b27487b0bf4a8443f586182276034685b5e0b5920b00b3c98551035e4b9cc966",
+        "scripts/fixtures/overnight-journeys-trip-e2e.mjs": "c708e04ae0b13f5aedf4ea451a2b2bba09e3f93f0cc3583b804cf0cf849ae765"
+      },
+      "runtimeErrors": 0,
+      "resourceErrors": 0
+    },
+    "planned-stop-map": {
+      "status": "pass",
+      "groups": 13,
+      "checks": [
+        {
+          "name": "Ordinary complete trip creates matching numbered map and address cards",
+          "result": "pass",
+          "evidence": "Normal precise endpoint and break searches, two separate source hotel-card Add stay actions, a user-confirmed second night and a manual timetable create three stable stop IDs. Both hotel addresses and phone controls come from the supplied source cards."
+        },
+        {
+          "name": "Route-ready point pickers survive native focus and cancellation",
+          "result": "pass",
+          "evidence": "Both endpoints activate and cancel with actual pointer clicks, native Tab+Enter, Tab+Space and Escape in EN/FR320px,390px,740×320 and1440px layouts. Header Alerts owns its first Escape while retaining active picking; the next Escape cancels, with compact collapsed landscape restoring map focus. Expanded mobile stay/compact editing hides map actions, which cannot take native focus; an explicit native sheet collapse restores map presentation without changing drafts. Every picker/cancel and visible Zoom/Fit/GPS control has an unobstructed44×44px hit target and picking exposes an unobstructed44px map surface. Exact endpoints, selected road markup, stops, reservations, timetable and pending pause input stay unchanged, with no API or GPS request; ordered Google/Waze/Organic exports remain exact. The reverse-address flow is verified separately against a bounded TESTONLY nearby-address supplier."
+        },
+        {
+          "name": "Native map picks confirm nearby addresses and require explicit road recheck",
+          "result": "pass",
+          "evidence": "Actual320px origin and740×320 destination map taps make exactly one TESTONLY reverse request each. The reported nearby address has deliberately different coordinates; the chosen geographic anchor survives confirmation. Tapping clears stale roads without an automatic reroute and preserves the other endpoint, stops, reservation and timetable drafts. Explicit Find roads uses the exact chosen anchor and ordered stops, and every Google/Waze/Organic export remains exact. Original endpoints are restored by ordinary search and explicit planning."
+        },
+        {
+          "name": "Short portrait stay editor supports native edits and explicit save",
+          "result": "pass",
+          "evidence": "A390×600 ordinary-motion viewport exposes the real planned-stay guest field and Save control at unobstructed44px centers. Native field editing and explicit save commit3adults while preserving the separate pending pause draft, selected source road, exact stop/contact/reservation identity, timetable and exports. Each explicit Save makes only one cached-road /api/trip-stops area refresh, with no routing, hotel, geocode, reverse, comparison or GPS call. A second native edit/save restores the original planned party. Hidden map actions cannot take native focus during editing. AfterSave, native Navigate opens exact exports in the same short viewport, then native Collapse restores44px Zoom/Fit/GPS targets and exact stop anchors without requesting data."
+        },
+        {
+          "name": "Short landscape preserves map, card and address access",
+          "result": "pass",
+          "evidence": "At 740×320 with ordinary motion, every planned stay and break returns to its exact map anchor and focused numbered target. Zoom, Fit, GPS and all four category controls have unobstructed 44px center hits without horizontal overflow; the mascot is intentionally hidden instead of clipped. Expanding restores accessible confirmed-address fields. Pending pause and endpoint text survive toggles without lookup, GPS or selection requests. Before planning, native Trip options → Start pin keeps the sheet at55px, exposes an unobstructed44px map area, and same-button cancellation preserves endpoints/drafts with zero data or GPS calls. Restoring the endpoint and road afterward is an explicit normal UI action; committed stops, reservations and timetable remain intact."
+        },
+        {
+          "name": "Every numbered pin opens its exact contact card and preserves pending input",
+          "result": "pass",
+          "evidence": "All three map pins open the matching stable-ID card, expand Stops, highlight only that card and focus its heading. Each card returns to its selected map pin. Unsaved add-stop text and unsaved stay dates/guest count, reservations and timetable remain byte-for-byte unchanged. Selection makes no API, provider, route, booking or GPS call. Ordered Google/Waze/Organic Maps payloads stay exact."
+        },
+        {
+          "name": "Native keyboard activation reaches the correct stop",
+          "result": "pass",
+          "evidence": "Enter and Space on focused numbered HTML buttons open the matching card and transfer focus to its heading, without panning, submitting editors, altering input or requesting data."
+        },
+        {
+          "name": "Bilingual mobile and desktop map-card layouts have real touch targets",
+          "result": "pass",
+          "evidence": "EN/FR 320px,390px and 1440px actual-app screenshots with reduced motion show selected map controls and exact address cards. Measured control targets are at least 44px with unobstructed centers; no page-wide horizontal overflow. External road imagery is deliberately blocked, so these screenshots do not prove road-tile fidelity."
+        },
+        {
+          "name": "Ordinary mobile motion keeps the selected stop reachable",
+          "result": "pass",
+          "evidence": "A 390×844 mobile viewport with ordinary motion executes sheet opening, card focus and return to its exact selected map target. The finite unobstructed-hit wait observes real layout rather than forcing clicks or disabling animation; selection requests no data."
+        },
+        {
+          "name": "Saved offline history retains map-to-card identity and exports",
+          "result": "pass",
+          "evidence": "Actual Save/reopen offline restores the committed stops, phone contacts, stable IDs, reservation and timetable with no private rate ticket. Pending editor fields were never applied. Each historical pin still reaches its exact card and every map-app handoff retains ordered coordinates, with zero network or GPS request while offline."
+        },
+        {
+          "name": "Reorder and removal keep map controls bound to stable stop IDs",
+          "result": "pass",
+          "evidence": "Ordinary move/remove controls update numbering while preserving each remaining property contact and reservation. A removed ID disappears from the map; later pin activation cannot open a stale or newly numbered different card. Selection after mutations performs no new request."
+        },
+        {
+          "name": "Coincident and nearby points remain separately reachable",
+          "result": "pass",
+          "evidence": "Two distinct supplied hotel addresses intentionally share exact coordinates; a third break is nearby. Every stable-ID numbered control remains reachable and opens its own address and phone card. Geographic coincidence does not merge records or change ordered Google/Waze/Organic exports."
+        },
+        {
+          "name": "DOM and native Tab order follow reordered and inserted stops",
+          "result": "pass",
+          "evidence": "Reordering preserves existing map-button DOM identities and changes DOM traversal to the itinerary order. With all coincident targets visible, native Shift+Tab/Tab follows numbered stops. A newly added break moved before all previous stops appears first in DOM and native Tab order. Each Tab is followed by two rendered frames to reject deferred focus stealing; exact ordered exports remain intact."
+        }
+      ],
+      "sourceHashes": {
+        "public/app.js": "21b2b91a53f39419c35cc7d3def3269652a03e6082c358fc6da379e51dc2a642",
+        "public/index.html": "44304d11a19db857465c220466358a68d60468d710e1d858b7b5860dc66d196f",
+        "public/app-shell.css": "c867c7a9403723d8b5e6d7e4198c3cb6070f4c11f7440d88fc43ec0435b6ad67",
+        "public/locations.mjs": "fe8ae042a74e1cfe79e312121503f8efc3aa01e064bad38f107a2155868e131b",
+        "public/location-i18n.mjs": "51c210fe27216f7635a501c6b9ced256908efed70cfac41eda5a5327c722ecc1",
+        "public/map.mjs": "f996a69ba4730813c369cf692d14c3a3d099d0fa1de4d5d3e0c37835326cb065",
+        "public/map.css": "f6d9179b83e4279a52d1e82ecd36db8f9079735bffb5de8779d818fa00d7ee24",
+        "public/trip-stops.mjs": "3847ea88ef2028b448de06f3094d16da1afa6e5d018cb3ffb1a23f101ef62c48",
+        "public/trip-stops-ui.mjs": "1f9136484bb588f8347b863da5a26f44dbd5d61aadc676d83c6867cb7f3faaee",
+        "public/trip-stops.css": "1abb2cd8671d35ae1f5726e712cac30c6931ac0a145eeb995dc5ca9fad9d3c01",
+        "public/trip-stops-i18n.mjs": "65450712e4179ba5caa6fd79612f2c729878712ab462f3bbc6c3e21d66766da4",
+        "public/navigation.mjs": "672dea08fea78cac28fe14c12db43947a42654f61518d3b2208baad4b56b0e65",
+        "public/route-drafts.mjs": "ab8106af4cb8e7138b7faae3840f947ad5d6a37f4af713299ae779b4ad1032da",
+        "public/trip-schedule.mjs": "8e7cac29dfbf14601f88e1dc64c095ba6467251d5af342771b0a49cee8734ed8",
+        "public/trip-schedule-ui.mjs": "e92bdeb17d570e8f394f0976e63cf2fe4e5489c49790e7b1efb107cdfa0f8968",
+        "public/live-planner.mjs": "69a271080f8b86a5dbd7d5ae2a96fb653f9ec8e448c27e49cc07a73c1abcf5e7",
+        "public/sw.js": "53bb2dbad4b10d376b2d21067d1b9103a29abc20f0ded63e392ed53cbed1351e",
+        "server/app.mjs": "cbc6c8e07f8ec3296fbc0135917f2717b6e9d3c3eedfd1fb4c558ddc32aa78ec",
+        "server/live-trip.mjs": "f538eae03ba0c524864bb1802266b1dcbdde7e88768205f45fe1be95e5fddc2a",
+        "server/geography.mjs": "ca36c3f4e00533de08398db29c65c6f46ecf59426c52423cac6fdd940c5f7355",
+        "server/hotels.mjs": "66ef1292f848ff05749c214e01f663e78d643f28cdbc753d3828539c3d64f370",
+        "shared/road-stops.mjs": "f7dd4f10c434d8cbbea7a968ea3bb39408af11bb249bd1bd98dc57cf71f1a439",
+        "scripts/planned-stop-map-e2e.mjs": "c1f8d7efb713ee0eafef2f91a422f7308db5c6d586ceff44379de54a969be05e",
+        "scripts/fixtures/planned-stop-map-e2e.mjs": "a53a79f2062e3a996311a57c90bd35ceb6cde3dbaff28cb8ca48cefb5a5b9112"
+      },
+      "runtimeErrors": 0,
+      "resourceErrors": 0
+    }
+  },
+  "visualVerdict": {
+    "score": 94,
+    "verdict": "pass",
+    "category_match": true,
+    "differences": [
+      "The optional whole-trip field follows the existing currency-field pattern.",
+      "The comparison adds a compact warning-colored budget badge beside the euro cap and whole-trip scope."
+    ],
+    "suggestions": [],
+    "reasoning": "Inspected French 320px form and English 390px comparison screenshots preserve the established cream and green map-planning hierarchy. The field and icon-led uncertainty badge fit without horizontal overflow; native control center-hit checks pass. External map imagery is blocked in these fixture screenshots, and no production or physical-device claim is made."
+  },
+  "limitations": [
+    "TEST ONLY providers; external imagery blocked; no paid account, booking, GPS, receiving navigation app or physical-device acceptance.",
+    "One overnight server-arrival pacing assertion failed under concurrent verification; unchanged retry passed. The failed delta was not logged, so the cause remains unproven. Production keeps an independent one-second route gate.",
+    "Whole-trip bills are incomplete and budget winners remain withheld. Production readiness is503; no production deployment."
+  ]
+}

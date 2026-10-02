@@ -2,7 +2,7 @@ import {RequestError} from '../shared/planner.mjs';
 import {normalizeJourneyItinerary,optimizeJourneyItinerary} from '../shared/journey-itinerary.mjs';
 import {normalizeTripStops} from '../public/trip-stops.mjs';
 import {normalizeTripSchedule,resolveScheduleLocal} from '../public/trip-schedule.mjs';
-import {prepareSourceBoundEnergy,boundedResponse,ENERGY_TRIP_SEARCH_LIMITS} from './energy-trip.mjs';
+import {prepareSourceBoundEnergy,boundedResponse,projectWholeTripBudget,ENERGY_TRIP_SEARCH_LIMITS} from './energy-trip.mjs';
 
 const CONTEXT_KEYS=['departureDate','schedule','party','stops','rules','initialContinuousDrivingSeconds','initialDailyDrivingSeconds','restSeconds'];
 const RULE_KEYS=['maxContinuousDrivingSeconds','maxDailyDrivingSeconds','minimumBreakSeconds','minimumOvernightRestSeconds'];
@@ -108,7 +108,7 @@ export function createJourneyTripService({now=()=>Date.now(),getRouteEntry=/** @
     const assessedAt=prepared.checkFresh(),destinationLabel=prepared.metadata.roads[0].destinationLabel;
     prepared.checkFuelPricesCurrent();
     prepared.checkEvSessionsCurrent();
-    return boundedResponse({...assessment,plans:assessment.plans.map(plan=>({...plan,
+    return boundedResponse(projectWholeTripBudget({...assessment,plans:assessment.plans.map(plan=>({...plan,
       actions:plan.actions.map(action=>({...action,stopLabel:prepared.labels.get(action.stopId)})),
       timingRows:plan.timingRows.map(row=>({...row,stopLabel:row.stopId===null?destinationLabel:prepared.labels.get(row.stopId)})),
       energyAndDeclaredStopCostCents:plan.cashCostCents,totalTripCostCents:null})),
@@ -116,7 +116,7 @@ export function createJourneyTripService({now=()=>Date.now(),getRouteEntry=/** @
       reservationContext:stops.map((stop,index)=>({stopId:stop.id,reservation:stop.reservation,kind:stop.kind,checkin:stop.checkin,checkout:stop.checkout,bookingPartyMatches:timingStops[index].bookingPartyMatches})),
       windowStatuses:{stops:timingStops.map(stop=>({stopId:stop.stopId,status:stop.arrivalWindow.status})),destination:{status:destinationWindow.status}},
       pricingScope:'energy-and-declared-stop-assumptions',recommendationScope:'entered-journey-constraints-and-energy-assumptions-only',excludedCostComponents:['tolls','parking','meals'],arrivalWindows:hasArrivalWindows?'user-entered-only':'unchecked',destinationWindow:destinationWindow.status==='not-required'?'unchecked':'user-entered-only',arrivalWindowVerification:'not-provider-verified',bookingVerification:'user-reported-only',totalTripCostCents:null,fullProductReady:false,
-      disclosure:'Any recommendation compares only the entered energy, stop, clock, driving, rest and optional arrival-window assumptions on selected provider roads. Rest, availability, prices and reported reservations are unverified. Entered arrival windows are user assumptions and are not provider verified; other arrival, check-in opening and destination windows remain unchecked. Waiting and purchase time never imply qualifying rest. Tolls, parking and meals are excluded and remain unknown. This is not a whole-trip price, payable quote or complete trip feasibility guarantee.'+(prepared.metadata.fuelPrices?' Selected reported pump prices estimate only the entered purchase quantities; compatibility and additional fees are user declarations. This is not a payable or guaranteed future fuel price.':'')+(prepared.metadata.evSessions?' Selected whole EV sessions retain unknown charging fees and arrival tariffs; declared capacity, compatibility and eligibility are not verified.':'')});
+      disclosure:'Any recommendation compares only the entered energy, stop, clock, driving, rest and optional arrival-window assumptions on selected provider roads. Rest, availability, prices and reported reservations are unverified. Entered arrival windows are user assumptions and are not provider verified; other arrival, check-in opening and destination windows remain unchecked. Waiting and purchase time never imply qualifying rest. Tolls, parking and meals are excluded and remain unknown. This is not a whole-trip price, payable quote or complete trip feasibility guarantee.'+(prepared.metadata.fuelPrices?' Selected reported pump prices estimate only the entered purchase quantities; compatibility and additional fees are user declarations. This is not a payable or guaranteed future fuel price.':'')+(prepared.metadata.evSessions?' Selected whole EV sessions retain unknown charging fees and arrival tariffs; declared capacity, compatibility and eligibility are not verified.':'')},prepared.energy.ranking.maxCashCostCents));
   }
   return {journeyTrip};
 }
