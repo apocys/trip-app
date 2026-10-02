@@ -339,3 +339,7 @@ These do not block a fixture-based implementation, but they do block specific pr
 8. Measured launch gates, support ownership, and business model validation.
 
 The engineering plan in [ARCHITECTURE.md](ARCHITECTURE.md) turns these choices into provider trials and explicit release gates. The risks in [BLINDSPOTS.md](BLINDSPOTS.md) identify where a polished interface could otherwise make a promise the data cannot support.
+
+## Declared trip expenses — implemented stage
+
+[Trip expenses](TRIP-EXPENSES.md) supplies the missing additional-payment categories: whole-party/trip meals, parking and other payments, separate from energy, lodging, tolls and stop extras. Exact declarations participate before finite ranking; missing amounts retain uncertainty. A complete declared/source estimate can qualify against the cash budget, while a recommendation still needs the entered trip constraints and comparable energy inventory. Shared assumptions across prepared alternatives require review. Receipts, arrival prices, source fees/tariff timing, joint automatic station/night optimization and live/physical acceptance remain separate requirements.

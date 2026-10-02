@@ -1,6 +1,8 @@
 import {icon} from './icons.mjs';
 import {normalizeTripStops,tripWaypointPoints} from './trip-stops.mjs';
 import {normalizeTripSchedule} from './trip-schedule.mjs';
+import {normalizeTripExpenses,tripExpenseCosts,tripExpensesKnownSubtotal} from './trip-expenses.mjs';
+import {tripExpensesMessages} from './trip-expenses-i18n.mjs';
 import {itineraryComparisonMessages} from './itinerary-comparison-i18n.mjs';
 
 const clone=value=>structuredClone(value);
@@ -19,9 +21,12 @@ const planMode=plan=>basic(plan)?'roads-stays':'energy';
 const normalizeBudget=value=>{if(value===undefined||value===null)return null;if(!Number.isSafeInteger(value)||value<0||value>1000000000)throw new TypeError('invalid');return value;};
 const planBudget=plan=>normalizeBudget(basic(plan)?plan?.journey?.context?.totalBudgetCents:plan?.journey?.energy?.ranking?.maxCashCostCents);
 const validateBudgetBinding=plan=>{const cap=planBudget(plan);if(cap!==normalizeBudget(plan?.settings?.preferences?.totalBudgetCents))throw new TypeError('invalid');return cap;};
+const expensesOf=plan=>plan?.expenses===undefined?undefined:normalizeTripExpenses(plan.expenses);
+const expensePolicy=plan=>{const expenses=expensesOf(plan);return expenses?{expenses:{version:expenses.version,currency:expenses.currency,scope:expenses.scope}}:{};};
 const budgetStatus=(subtotal,cap)=>subtotal>cap?'exceeded':'unverified';
 function budgetResponseCurrent(result,plans,isBasic=false){
  try{
+  if(plans.some(plan=>expensesOf(plan)))return expenseBudgetResponseCurrent(result,plans,isBasic);
   const caps=plans.map(validateBudgetBinding);if(new Set(caps).size!==1)return false;
   const cap=caps[0];if(cap===null)return true;
   if(result.completeComparable!==false||result.recommendedPlanId!==null||result.cheapestPlanId!==null||result.budget?.maxCashCostCents!==cap||result.budget.scope!=='whole-trip-cash')return false;
@@ -32,6 +37,110 @@ function budgetResponseCurrent(result,plans,isBasic=false){
   const status=exceeded?'exceeded':'unverified';
   return result.budget.status===status&&result.recommendationBasis===`cash-budget-${status}`;
  }catch{return false;}
+}
+
+const cents=value=>Number.isSafeInteger(value)&&value>=0&&value<=1000000000;
+const sameJson=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const sorted=value=>[...value].sort();
+function sourceCurrent(evidence,expiry,now,ttl,field='fetchedAt'){
+ const fetched=instant(evidence?.[field]),deadline=instant(evidence?.quoteExpiresAt);
+ return Number.isFinite(fetched)&&fetched<=now&&fetched+ttl>now&&Number.isFinite(deadline)&&deadline>now&&deadline<=fetched+ttl&&expiry<=deadline;
+}
+function departureMatches(value,plan){
+ try{const date=new Date(value);if(!Number.isFinite(date.getTime()))return false;const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:plan.journey.context.schedule.timeZone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(date).map(row=>[row.type,row.value]));return `${parts.year}-${parts.month}-${parts.day}`===plan.journey.context.departureDate&&`${parts.hour}:${parts.minute}`===plan.journey.context.schedule.departureTime;}catch{return false;}
+}
+function expenseBreakdownExpected(plan,row,context,expiry,now){
+ const expected=[],prefix=`candidate:${plan.id}`,cost=(id,kind,value,stopId=null)=>{if(value!==null&&!cents(value))throw new TypeError('invalid');expected.push({id,kind,stopId,offerId:null,cents:value,unknownComponents:value===null?[id]:[]});};
+ for(const item of tripExpenseCosts(plan.expenses))cost(`${prefix}/cost:${item.id}`,item.id.slice('trip-expense-'.length),item.cents);
+ const stayQuotes=context.stayQuotes;
+ if(!Array.isArray(stayQuotes)||stayQuotes.length!==plan.stays.length)throw new TypeError('invalid');
+ function lodging(stay){
+  const evidence=stayQuotes.find(value=>value.stopId===stay.stopId),stop=plan.journey.context.stops.find(value=>value.id===stay.stopId);
+  if(!evidence)throw new TypeError('invalid');
+  if(evidence.status==='ready'){
+   if(!stay.quote||evidence.hotelId!==stay.quote.hotelId||evidence.offerId!==stay.quote.offerId||evidence.stopLabel!==stop.point.label||evidence.currency!=='EUR'||!cents(evidence.priceCents)||evidence.source?.url!=='https://docs.liteapi.travel/reference/post_hotels-rates'||!sourceCurrent(evidence,expiry,now,600000))throw new TypeError('invalid');
+   return evidence.priceCents;
+  }
+  if(evidence.status!=='unknown'||evidence.priceCents!==null)throw new TypeError('invalid');return null;
+ }
+ const toll=context.tolls;
+ let tollCents=null;
+ if(toll?.status==='ready'){
+  if(basic(plan)||toll.currency!=='EUR'||!cents(toll.tollCents)||toll.source?.url!=='https://tollguru.com/toll-api-docs'||toll.paymentMethod!=='cash'||toll.timingScope!=='initial-departure-whole-polyline-estimate'||!departureMatches(toll.departureAt,plan)||!sourceCurrent(toll,expiry,now,900000))throw new TypeError('invalid');tollCents=toll.tollCents;
+ }else if(toll?.status!=='unknown'||toll.tollCents!==null)throw new TypeError('invalid');
+ if(basic(plan)){
+  cost('energy','energy-unassessed',null);cost('tolls','tolls',null);
+  for(const stay of plan.stays)cost(`stay:${stay.stopId}`,'lodging',lodging(stay),stay.stopId);
+  return expected;
+ }
+ cost(`${prefix}/cost:toll-estimate`,'tolls',tollCents);
+ if(plan.stays.length&&tollCents!==null)cost(`${prefix}/cost:toll-timing`,'toll-timing',null);
+ for(const stop of plan.journey.energy.stops){for(const item of stop.costs)cost(`${prefix}/stop:${stop.id}/cost:${item.id}`,'stop-extra',item.cents,stop.id);const stay=plan.stays.find(value=>value.stopId===stop.id);if(stay)cost(`${prefix}/stop:${stop.id}/cost:hotel-quote`,'lodging',lodging(stay),stop.id);}
+ if(!Array.isArray(row.actions))throw new TypeError('invalid');
+ const actions=new Set(),actionStops=new Set();
+ for(const action of row.actions){
+  const stop=plan.journey.energy.stops.find(value=>value.id===action.stopId),offer=stop?.energyOffers.find(value=>value.id===action.offerId),actionKey=JSON.stringify([action.stopId,action.offerId]);
+  if(!offer||actions.has(actionKey)||actionStops.has(action.stopId)||action.purchaseMilliUnits!==offer.purchaseMilliUnits||action.durationSeconds!==offer.durationSeconds)throw new TypeError('invalid');actions.add(actionKey);actionStops.add(action.stopId);
+  let value=offer.costCents,unknown=offer.unknownComponents;
+  const fuel=plan.journey.energy.fuelPrices?.find(value=>value.stopId===stop.id&&value.offerId===offer.id),ev=plan.journey.energy.evSessions?.find(value=>value.stopId===stop.id&&value.offerId===offer.id);
+  if(fuel||ev){
+   const source=(fuel?context.fuelPrices:context.evSessions)?.find(value=>value.stopId===stop.id&&value.offerId===offer.id),selector=fuel??ev;
+   if(!source||!['estimated','unknown'].includes(source.status)||source.extraCostCents!==selector.extraCostCents||source.purchaseMilliUnits!==offer.purchaseMilliUnits||source.payableQuote!==false)throw new TypeError('invalid');
+   let sourceCost=null;
+   if(fuel){
+    if(source.stationId!==fuel.stationId||source.fuel!==fuel.fuel)throw new TypeError('invalid');
+    if(source.status==='estimated'){
+     if(!Number.isSafeInteger(source.priceMilliEurosPerLitre)||source.priceMilliEurosPerLitre<1||source.priceMilliEurosPerLitre>9999||source.source?.url!=='https://www.prix-carburants.gouv.fr/rubrique/opendata/'||!sourceCurrent(source,expiry,now,600000)||instant(source.observedAt)>now||instant(source.observedAt)+86400000<=now||instant(source.quoteExpiresAt)>instant(source.observedAt)+86400000)throw new TypeError('invalid');
+     sourceCost=Number((BigInt(offer.purchaseMilliUnits)*BigInt(source.priceMilliEurosPerLitre)+5000n)/10000n);if(source.pumpCostCents!==sourceCost)throw new TypeError('invalid');
+    }else if(source.priceMilliEurosPerLitre!==null||source.pumpCostCents!==null)throw new TypeError('invalid');
+   }else{
+    if(source.vehicleId!==ev.vehicleId||source.tariffId!==ev.tariffId||source.plug!==ev.plug||source.powerKw!==ev.powerKw||source.durationSeconds!==offer.durationSeconds||source.fromMilliUnits!==offer.fromMilliUnits||source.feesComplete!==false||source.arrivalTariffVerified!==false)throw new TypeError('invalid');
+    if(source.status==='estimated'){if(!cents(source.sessionCents)||source.source?.url!=='https://chargeprice.github.io/chargeprice-api-docs/api/v1/charge_prices/'||!sourceCurrent(source,expiry,now,600000,'observedAt'))throw new TypeError('invalid');sourceCost=source.sessionCents;}else if(source.sessionCents!==null)throw new TypeError('invalid');
+   }
+   const cashCap=planBudget(plan)!==null;
+   value=sourceCost===null?(cashCap?selector.extraCostCents??0:null):sourceCost+(selector.extraCostCents??0);
+   unknown=[...(ev?['charging-fees','arrival-tariff']:[]),...(sourceCost===null&&cashCap?[fuel?'fuel-price':'session-price']:[]),...(selector.extraCostCents===null?['extra-cost']:[])];
+   if(source.costCents!==value||!sameJson(sorted(source.unknownComponents??[]),sorted(unknown)))throw new TypeError('invalid');
+  }
+  const id=`${prefix}/stop:${stop.id}/offer:${offer.id}`,obligations=[...(value===null?[id+'/cost']:[]),...unknown.map(key=>id+'/'+key)];
+  if(action.costCents!==value||!sameJson(sorted(action.unknownComponents??[]),sorted(obligations)))throw new TypeError('invalid');
+  expected.push({id,kind:'energy-purchase',stopId:stop.id,offerId:offer.id,cents:value,unknownComponents:sorted(obligations)});
+ }
+ for(const stop of plan.journey.energy.stops)if(stop.energyRequired&&!row.actions.some(action=>action.stopId===stop.id))throw new TypeError('invalid');
+ return expected;
+}
+function expenseResponseCurrent(result,plans,now){
+ try{
+  if(plans.some(plan=>!expensesOf(plan))||result.cashAccountingScope!=='declared-trip-expenses-and-source-estimates'||result.payableQuote!==false)return false;
+  const expiry=instant(result.quoteExpiresAt);
+  for(const plan of plans){
+   const context=result.candidateContexts.find(row=>row.candidateId===plan.id),route=plan.snapshot.result.routes.find(row=>row.id===plan.snapshot.selectedRouteId),road=context?.roads?.[0];
+   if(!context||!sameJson(normalizeTripExpenses(context.expenses),expensesOf(plan))||context.roadDataMode!=='provider-reference'||context.roadFetchedAt!==plan.snapshot.result.fetchedAt||context.roads.length!==1||road.id!==route.id||road.originLabel!==plan.snapshot.origin.label||road.destinationLabel!==plan.snapshot.destination.label||!sameJson(road.stopLabels,plan.snapshot.stops.map(stop=>stop.point.label))||road.distanceMeters!==route.distanceMeters||road.durationSeconds!==route.durationSeconds)return false;
+   for(const row of result.plans.filter(row=>row.candidateId===plan.id)){
+    const expected=expenseBreakdownExpected(plan,row,context,expiry,now),actual=row.cashBreakdown;
+    if(!Array.isArray(actual)||actual.length!==expected.length||new Set(actual.map(value=>value.id)).size!==actual.length)return false;
+    for(const item of expected){const value=actual.find(row=>row.id===item.id);if(!value||Object.keys(value).length!==6||!['id','kind','stopId','offerId','cents'].every(key=>value[key]===item[key])||!sameJson(sorted(value.unknownComponents??[]),sorted(item.unknownComponents)))return false;}
+    const subtotal=expected.reduce((sum,row)=>sum+(row.cents??0),0),unknown=sorted([...new Set(expected.flatMap(row=>row.unknownComponents))]);
+    if(row.knownSubtotalCents!==subtotal||!sameJson(sorted(row.unknownComponents),unknown)||row.totalTripCostCents!==null)return false;
+    const estimate=unknown.length?null:subtotal;
+    if(row.cashCostCents!==estimate||row.estimatedTripCashCents!==estimate)return false;
+   }
+  }
+  const cap=planBudget(plans[0]),relevant=result.plans.filter(row=>cap===null||row.knownSubtotalCents<=cap),moneyComplete=relevant.length>0&&relevant.every(row=>row.estimatedTripCashCents!==null),complete=result.search?.exhaustive!==false&&moneyComplete&&relevant.every(row=>row.constraintsComplete===true);
+  if(result.completeComparable===true&&!complete)return false;
+  for(const id of [result.recommendedPlanId,result.cheapestPlanId])if(id!==null&&id!==undefined&&(!complete||!result.plans.some(row=>row.planId===id&&row.eligible===true&&row.constraintsComplete===true&&row.estimatedTripCashCents!==null)))return false;
+  return true;
+ }catch{return false;}
+}
+function expenseBudgetResponseCurrent(result,plans,isBasic=false){
+ const caps=plans.map(validateBudgetBinding);if(new Set(caps).size!==1)return false;const cap=caps[0];if(cap===null)return true;
+ if(result.budget?.maxCashCostCents!==cap||result.budget.scope!=='whole-trip-cash')return false;
+ for(const row of result.plans){const status=row.knownSubtotalCents>cap?'exceeded':row.estimatedTripCashCents===null?'unverified':'within-estimated-costs';if(row.budgetStatus!==status||status==='exceeded'&&row.eligible!==false)return false;}
+ const rows=isBasic?result.candidateContexts:result.plans;
+ if(isBasic&&rows.some(row=>row.budgetStatus!==budgetStatus(row.knownSubtotalCents,cap)))return false;
+ const relevant=result.plans.filter(row=>row.knownSubtotalCents<=cap),exhaustive=isBasic||result.search?.exhaustive!==false;
+ const status=rows.length&&exhaustive&&rows.every(row=>row.budgetStatus==='exceeded')?'exceeded':!isBasic&&exhaustive&&relevant.length&&relevant.every(row=>row.estimatedTripCashCents!==null)?'within-estimated-costs':'unverified';
+ return result.budget.status===status&&result.recommendationBasis==='cash-budget-'+status;
 }
 
 /** Roads and stay offers can be compared without inventing an energy profile. */
@@ -117,12 +226,12 @@ export function itineraryCollectedHotelOptions(records,stops,{now=Date.now()}={}
 }
 
 export function itineraryCompatibilityKey(plan){
- const cap=validateBudgetBinding(plan),budget=cap===null?{}:{maxCashCostCents:cap};
+ const cap=validateBudgetBinding(plan),budget={...(cap===null?{}:{maxCashCostCents:cap}),...expensePolicy(plan)};
  if(basic(plan))return JSON.stringify({...budget,mode:'roads-stays',origin:plan.snapshot.origin?.coordinates,destination:plan.snapshot.destination?.coordinates,party:plan.journey.context.party,departureDate:plan.journey.context.departureDate,departureTime:plan.journey.context.schedule.departureTime,timeZone:plan.journey.context.schedule.timeZone});
  const ranking=clone(plan.journey.energy.ranking);if(cap===null)delete ranking.maxCashCostCents;
- return JSON.stringify({origin:plan.snapshot.origin?.coordinates,destination:plan.snapshot.destination?.coordinates,vehicle:plan.journey.energy.vehicle,party:plan.journey.context.party,ranking,terminal:plan.journey.energy.terminal,departureDate:plan.journey.context.departureDate,departureTime:plan.journey.context.schedule.departureTime,timeZone:plan.journey.context.schedule.timeZone,rules:plan.journey.context.rules,initialContinuousDrivingSeconds:plan.journey.context.initialContinuousDrivingSeconds,initialDailyDrivingSeconds:plan.journey.context.initialDailyDrivingSeconds});
+ return JSON.stringify({...expensePolicy(plan),origin:plan.snapshot.origin?.coordinates,destination:plan.snapshot.destination?.coordinates,vehicle:plan.journey.energy.vehicle,party:plan.journey.context.party,ranking,terminal:plan.journey.energy.terminal,departureDate:plan.journey.context.departureDate,departureTime:plan.journey.context.schedule.departureTime,timeZone:plan.journey.context.schedule.timeZone,rules:plan.journey.context.rules,initialContinuousDrivingSeconds:plan.journey.context.initialContinuousDrivingSeconds,initialDailyDrivingSeconds:plan.journey.context.initialDailyDrivingSeconds});
 }
-export function itineraryIdentity(plan){const cap=validateBudgetBinding(plan),journey=clone(plan.journey);if(basic(plan)){delete journey.road.quoteToken;if(cap===null)delete journey.context.totalBudgetCents;}else{delete journey.energy.quoteToken;if(cap===null)delete journey.energy.ranking.maxCashCostCents;}return JSON.stringify({...(basic(plan)?{mode:'roads-stays'}:{}),journey,origin:plan.snapshot.origin.coordinates,destination:plan.snapshot.destination.coordinates,stays:plan.stays.map(row=>({...row,quote:row.quote===null?null:pick(row.quote,['hotelId','offerId','childAges','guestNationality'])}))});}
+export function itineraryIdentity(plan){const cap=validateBudgetBinding(plan),journey=clone(plan.journey);if(basic(plan)){delete journey.road.quoteToken;if(cap===null)delete journey.context.totalBudgetCents;}else{delete journey.energy.quoteToken;if(cap===null)delete journey.energy.ranking.maxCashCostCents;}return JSON.stringify({...(basic(plan)?{mode:'roads-stays'}:{}),...(expensesOf(plan)?{expenses:expensesOf(plan)}:{}),journey,origin:plan.snapshot.origin.coordinates,destination:plan.snapshot.destination.coordinates,stays:plan.stays.map(row=>({...row,quote:row.quote===null?null:pick(row.quote,['hotelId','offerId','childAges','guestNationality'])}))});}
 
 /** Captures source snapshots and opaque selections only in this session's memory. */
 export function captureItineraryPlan(current,selections={},options=[],{id='plan-1',now=Date.now()}={}){
@@ -131,7 +240,7 @@ export function captureItineraryPlan(current,selections={},options=[],{id='plan-
  if(current.mode!==undefined&&current.mode!=='roads-stays')throw new TypeError('invalid');
  if(basic(current)&&current.energyDraft.joint!==false)throw new TypeError('invalid');
  const isBasic=basic(current),journey=/** @type {any} */(isBasic?projectRoadsStaysJourney(current.journey):projectItineraryJourney(current.journey)),snapshot=current.snapshot,stops=normalizeTripStops(snapshot.stops),routeId=snapshot.selectedRouteId,route=snapshot.result.routes?.find(row=>row.id===routeId);
- validateBudgetBinding({...current,journey});
+ validateBudgetBinding({...current,journey});const expenses=expensesOf(current);
  const roadToken=isBasic?journey.road.quoteToken:journey.energy.quoteToken,routeIds=isBasic?[journey.road.routeId]:journey.energy.routeIds;
  if(!safeId(id)||!ticket(roadToken)||roadToken!==snapshot.result.quoteToken||!Array.isArray(routeIds)||routeIds.length!==1||routeIds[0]!==routeId||!route||!snapshot.origin||!snapshot.destination)throw new TypeError('need');
  if(JSON.stringify(normalizeTripSchedule(current.schedule,stops))!==JSON.stringify(journey.context.schedule)||JSON.stringify(stops)!==JSON.stringify(journey.context.stops)||JSON.stringify(tripWaypointPoints(stops))!==JSON.stringify(snapshot.result.waypoints??[])||!isBasic&&(journey.energy.stops.length!==stops.length||journey.energy.stops.some((row,i)=>row.id!==stops[i].id||JSON.stringify(row.point)!==JSON.stringify(stops[i].point))))throw new TypeError('invalid');
@@ -154,7 +263,7 @@ export function captureItineraryPlan(current,selections={},options=[],{id='plan-
   expiry=Math.min(expiry,option.expiry);
   return {stopId:stop.id,quote:pick(option.quote,['quoteToken','hotelId','offerId','childAges','guestNationality'])};
  });
- return freeze({...(isBasic?{mode:'roads-stays'}:{}),id,journey,snapshot:clone({...snapshot,stops}),settings:clone(current.settings),schedule:clone(current.schedule),energyDraft:clone(current.energyDraft),stays,expiry});
+ return freeze({...(isBasic?{mode:'roads-stays'}:{}),...(expenses?{expenses}:{}),id,journey,snapshot:clone({...snapshot,stops}),settings:clone(current.settings),schedule:clone(current.schedule),energyDraft:clone(current.energyDraft),stays,expiry});
 }
 
 export function itineraryComparisonRequest(plans,{requestTolls=false,now=Date.now(),online=true}={}){
@@ -164,7 +273,7 @@ export function itineraryComparisonRequest(plans,{requestTolls=false,now=Date.no
  if(new Set(plans.map(planMode)).size!==1)throw new TypeError('mismatch');
  if(new Set(plans.map(itineraryCompatibilityKey)).size!==1)throw new TypeError('mismatch');
  const isBasic=basic(plans[0]);if(isBasic&&requestTolls)throw new TypeError('invalid');
- return {...(isBasic?{mode:'roads-stays'}:{}),candidates:plans.map(row=>({id:row.id,journey:isBasic?projectRoadsStaysJourney(row.journey):projectItineraryJourney(row.journey),stays:row.stays.map(stay=>({stopId:stay.stopId,quote:stay.quote===null?null:pick(stay.quote,['quoteToken','hotelId','offerId','childAges','guestNationality'])})),tolls:requestTolls?'request':'unknown'}))};
+ return {...(isBasic?{mode:'roads-stays'}:{}),candidates:plans.map(row=>({id:row.id,...(expensesOf(row)?{expenses:expensesOf(row)}:{}),journey:isBasic?projectRoadsStaysJourney(row.journey):projectItineraryJourney(row.journey),stays:row.stays.map(stay=>({stopId:stay.stopId,quote:stay.quote===null?null:pick(stay.quote,['quoteToken','hotelId','offerId','childAges','guestNationality'])})),tolls:requestTolls?'request':'unknown'}))};
 }
 
 function roadsStaysResponseCurrent(result,plans,now){
@@ -187,10 +296,10 @@ function roadsStaysResponseCurrent(result,plans,now){
      subtotal+=evidence.priceCents;if(!Number.isSafeInteger(subtotal))return false;
     }else if(evidence.status!=='unknown'||evidence.priceCents!==null||!row.unknownComponents.includes(`stay:${stay.stopId}`))return false;
    }
-   if(row.knownSubtotalCents!==subtotal||planBudget(plan)!==null&&context.quotedStaysCents!==subtotal)return false;
+   if(row.knownSubtotalCents!==subtotal+(expensesOf(plan)?tripExpensesKnownSubtotal(plan.expenses):0)||planBudget(plan)!==null&&context.quotedStaysCents!==subtotal||expensesOf(plan)&&context.knownSubtotalCents!==row.knownSubtotalCents)return false;
    planIds.add(row.planId);candidateIds.add(row.candidateId);
   }
-  return budgetResponseCurrent(result,plans,true);
+  return (!plans.some(plan=>expensesOf(plan))||expenseResponseCurrent(result,plans,now))&&budgetResponseCurrent(result,plans,true);
  }catch{return false;}
 }
 
@@ -200,7 +309,7 @@ export function itineraryComparisonResponseCurrent(result,plans,{now=Date.now()}
  const expiry=instant(result.quoteExpiresAt);if(!Number.isFinite(expiry)||expiry<=now||expiry>Math.min(...plans.map(row=>row.expiry))||!Array.isArray(result.candidateContexts)||result.candidateContexts.length!==plans.length||new Set(result.candidateContexts.map(row=>row.candidateId)).size!==plans.length||result.candidateContexts.some(row=>!plans.some(plan=>plan.id===row.candidateId)))return false;
  const ids=new Set(plans.map(row=>row.id)),planIds=new Set();
  for(const row of result.plans){if(typeof row.planId!=='string'||!row.planId||planIds.has(row.planId)||!ids.has(row.candidateId)||!Number.isSafeInteger(row.knownSubtotalCents)||row.knownSubtotalCents<0||row.cashCostCents!==null&&(!Number.isSafeInteger(row.cashCostCents)||row.cashCostCents<0)||!Number.isSafeInteger(row.elapsedSeconds)||row.elapsedSeconds<0||!Array.isArray(row.unknownComponents)||row.unknownComponents.some(value=>typeof value!=='string'))return false;planIds.add(row.planId);}
- if(!budgetResponseCurrent(result,plans))return false;
+ if(plans.some(plan=>expensesOf(plan))&&!expenseResponseCurrent(result,plans,now)||!budgetResponseCurrent(result,plans))return false;
  return result.recommendedPlanId===null||result.status==='ready'&&result.completeComparable===true&&result.plans.some(row=>row.planId===result.recommendedPlanId&&row.cashCostCents!==null&&row.unknownComponents.length===0&&row.eligible!==false&&row.constraintsComplete!==false);
 }
 
@@ -247,22 +356,27 @@ export function createItineraryComparison({container,getLanguage,getCurrentPlan,
  function budgetMarkup(plan,row){
   const cap=planBudget(plan);if(cap===null)return '';
   const evidence=basic(plan)?result?.candidateContexts?.find(value=>value.candidateId===plan.id):row,status=evidence?.budgetStatus??'unverified';
-  return `<p class="itinerary-warning itinerary-facts" data-itinerary-budget-status="${escape(status)}"><span>${icon('info')}<b>${escape(t(status==='exceeded'?'budgetExceeded':'budgetUnverified'))}</b> · ${escape(money(cap))}</span><span>${escape(t('budgetScope'))}</span></p>`;
+  return `<p class="itinerary-warning itinerary-facts" data-itinerary-budget-status="${escape(status)}"><span>${icon('info')}<b>${escape(t(status==='exceeded'?'budgetExceeded':status==='within-estimated-costs'?'budgetWithinEstimated':'budgetUnverified'))}</b> · ${escape(money(cap))}</span><span>${escape(t('budgetScope'))}</span></p>`;
  }
  function estimateMarkup(plan,row){
   const budget=budgetMarkup(plan,row);
-  if(basic(plan))return `${budget}<div class="itinerary-estimate" data-itinerary-estimate-mode="roads-stays"><span>${escape(t('basicSubtotal'))}<b>${escape(money(row.knownSubtotalCents))}${row.unknownComponents.some(value=>value.startsWith('stay:'))?' + ?':''}</b></span><p class="itinerary-warning">${escape(t('basicUnknown'))}</p></div>`;
-  return `${budget}<div class="itinerary-estimate"><span>${escape(t(row.cashCostCents===null?'subtotal':'cash'))}<b>${escape(money(row.knownSubtotalCents))}${row.cashCostCents===null?' + ?':''}</b></span><span>${escape(t('elapsed'))}<b>${escape(duration(row.elapsedSeconds))}</b></span>${row.unknownComponents.length?`<p class="itinerary-warning">${escape(t('unknown'))}</p>`:''}</div>`;
+  if(basic(plan))return `${budget}<div class="itinerary-estimate" data-itinerary-estimate-mode="roads-stays"><span>${escape(t(expensesOf(plan)?'basicLedgerSubtotal':'basicSubtotal'))}<b>${escape(money(row.knownSubtotalCents))}${row.unknownComponents.some(value=>value.startsWith('stay:'))?' + ?':''}</b></span><p class="itinerary-warning">${escape(t('basicUnknown'))}</p></div>`;
+  return `${budget}<div class="itinerary-estimate" ${expensesOf(plan)?'data-itinerary-estimated-trip':''}><span>${escape(t(row.cashCostCents===null?'subtotal':expensesOf(plan)?'estimatedTrip':'cash'))}<b>${escape(money(row.knownSubtotalCents))}${row.cashCostCents===null?' + ?':''}</b></span><span>${escape(t('elapsed'))}<b>${escape(duration(row.elapsedSeconds))}</b></span>${row.unknownComponents.length?`<p class="itinerary-warning">${escape(t('unknown'))}</p>`:''}</div>`;
+ }
+ function expensesMarkup(plan){
+  const expenses=expensesOf(plan);if(!expenses)return '';
+  const labels=tripExpensesMessages[language()];
+  return `<div class="itinerary-facts" data-itinerary-trip-expenses>${[['mealsCents','meals','food'],['parkingCents','parking','parking'],['otherCents','other','wallet']].map(([field,label,glyph])=>`<span data-itinerary-trip-expense="${field}">${icon(glyph)}${escape(labels[label])} <b>${escape(expenses[field]===null?t('unknownLabel'):money(expenses[field]))}</b></span>`).join('')}</div>`;
  }
  function card(plan,index){
   const route=plan.snapshot.result.routes.find(row=>row.id===plan.snapshot.selectedRouteId),rows=(result?.plans??[]).filter(row=>row.candidateId===plan.id),expired=plan.expiry<=Date.now(),stayStops=plan.journey.context.stops.filter(row=>row.kind==='stay'),recommended=result?.status==='ready'&&result.completeComparable===true&&rows.some(row=>row.planId===result.recommendedPlanId);
-  return `<article class="itinerary-card ${recommended?'is-recommended':''}" data-itinerary-plan="${escape(plan.id)}"><div class="itinerary-head"><strong>${escape(t('option'))} ${index+1}</strong><button type="button" class="itinerary-button itinerary-remove" data-itinerary-remove="${escape(plan.id)}" data-itinerary-focus="remove-${escape(plan.id)}" aria-label="${escape(t('remove'))} ${escape(t('option'))} ${index+1}">${icon('close')}</button></div><p class="itinerary-place">${escape(human(plan.snapshot.origin.label))} → ${escape(human(plan.snapshot.destination.label))}</p><p class="itinerary-note">${escape(plan.journey.context.departureDate??t('datesUnknown'))} · ${escape(plan.journey.context.schedule.departureTime??t('unknownLabel'))}</p><div class="itinerary-facts"><span>${icon('route')}${escape(t('distance'))} <b>${Number.isFinite(route.distanceMeters)?escape(new Intl.NumberFormat(language(),{maximumFractionDigits:1}).format(route.distanceMeters/1000))+' km':escape(t('unknownLabel'))}</b></span><span>${icon('clock')}${escape(t('driving'))} <b>${Number.isFinite(route.durationSeconds)?escape(duration(route.durationSeconds)):escape(t('unknownLabel'))}</b></span></div>${stayStops.length?`<ul class="itinerary-stays">${stayStops.map(stop=>`<li>${icon('bed')}<span>${escape(human(stop.point.label))}<small>${escape(stop.checkin??t('datesUnknown'))} → ${escape(stop.checkout??t('datesUnknown'))} · ${escape(t(plan.stays.find(row=>row.stopId===stop.id)?.quote?'quote':'noQuote'))}</small></span></li>`).join('')}</ul>`:''}${expired?`<p class="itinerary-warning">${escape(t('expiredCard'))}</p>`:`<p class="itinerary-note">${escape(t('freshUntil'))} ${escape(date(plan.expiry))}</p>`}${recommended?`<p class="itinerary-pick">${icon('check')}${escape(t('pick'))}</p>`:''}${rows.length?rows.map(row=>estimateMarkup(plan,row)).join(''):budgetMarkup(plan,null)}${ledgerMarkup(plan)}${result&&!rows.length?`<p class="itinerary-note">${escape(t('noResult'))}</p>`:''}<button type="button" class="itinerary-button" data-itinerary-apply="${escape(plan.id)}" data-itinerary-focus="apply-${escape(plan.id)}" ${expired||!online()||!canApply()?'disabled':''}>${icon('arrow')}${escape(t('apply'))}</button></article>`;
+  return `<article class="itinerary-card ${recommended?'is-recommended':''}" data-itinerary-plan="${escape(plan.id)}"><div class="itinerary-head"><strong>${escape(t('option'))} ${index+1}</strong><button type="button" class="itinerary-button itinerary-remove" data-itinerary-remove="${escape(plan.id)}" data-itinerary-focus="remove-${escape(plan.id)}" aria-label="${escape(t('remove'))} ${escape(t('option'))} ${index+1}">${icon('close')}</button></div><p class="itinerary-place">${escape(human(plan.snapshot.origin.label))} → ${escape(human(plan.snapshot.destination.label))}</p><p class="itinerary-note">${escape(plan.journey.context.departureDate??t('datesUnknown'))} · ${escape(plan.journey.context.schedule.departureTime??t('unknownLabel'))}</p><div class="itinerary-facts"><span>${icon('route')}${escape(t('distance'))} <b>${Number.isFinite(route.distanceMeters)?escape(new Intl.NumberFormat(language(),{maximumFractionDigits:1}).format(route.distanceMeters/1000))+' km':escape(t('unknownLabel'))}</b></span><span>${icon('clock')}${escape(t('driving'))} <b>${Number.isFinite(route.durationSeconds)?escape(duration(route.durationSeconds)):escape(t('unknownLabel'))}</b></span></div>${expensesMarkup(plan)}${stayStops.length?`<ul class="itinerary-stays">${stayStops.map(stop=>`<li>${icon('bed')}<span>${escape(human(stop.point.label))}<small>${escape(stop.checkin??t('datesUnknown'))} → ${escape(stop.checkout??t('datesUnknown'))} · ${escape(t(plan.stays.find(row=>row.stopId===stop.id)?.quote?'quote':'noQuote'))}</small></span></li>`).join('')}</ul>`:''}${expired?`<p class="itinerary-warning">${escape(t('expiredCard'))}</p>`:`<p class="itinerary-note">${escape(t('freshUntil'))} ${escape(date(plan.expiry))}</p>`}${recommended?`<p class="itinerary-pick">${icon('check')}${escape(t('pick'))}</p>`:''}${rows.length?rows.map(row=>estimateMarkup(plan,row)).join(''):budgetMarkup(plan,null)}${ledgerMarkup(plan)}${result&&!rows.length?`<p class="itinerary-note">${escape(t('noResult'))}</p>`:''}<button type="button" class="itinerary-button" data-itinerary-apply="${escape(plan.id)}" data-itinerary-focus="apply-${escape(plan.id)}" ${expired||!online()||!canApply()?'disabled':''}>${icon('arrow')}${escape(t('apply'))}</button></article>`;
  }
  function render(){
   if(destroyed)return;container.hidden=!itineraryComparisonVisible(isVisible(),plans);checkCurrent();const focused=typeof document==='undefined'?null:document.activeElement,focusKey=focused instanceof HTMLElement&&container.contains(focused)?focused.getAttribute('data-itinerary-focus'):null,available=options();let draft,blocked='';try{draft=captureItineraryPlan(current(),selections,available);}catch(error){blocked=error.message==='expired'?'expired':error.message==='invalid'?'invalid':'need';}if(blocked==='need'&&basic(current()))blocked='basicNeed';if(!online())blocked='offline';
   const modeMismatch=draft&&plans.length>0&&planMode(draft)!==planMode(plans[0]),isBasic=basic(draft??current())||basic(plans[0]);
   let compareBlocked=modeMismatch?'modeMismatch':blocked;try{if(plans.length>=2)itineraryComparisonRequest(plans,{online:online()});}catch(error){compareBlocked=error.message;}const stays=draft?.journey.context.stops.filter(row=>row.kind==='stay')??current()?.snapshot?.stops?.filter(row=>row.kind==='stay')??[];
-  container.classList.add('itinerary-comparison');container.dataset.itineraryMode=isBasic?'roads-stays':'energy';container.innerHTML=`<details class="itinerary-panel" data-itinerary-panel ${open?'open':''}><summary>${icon('layers')}<span>${escape(t(isBasic?'basicTitle':'title'))}<small>${plans.length}/3</small></span>${icon('chevron')}</summary><div class="itinerary-body"><p class="itinerary-note">${escape(t(isBasic?'basicIntro':'intro'))}</p>${blocked?`<p class="itinerary-warning" data-itinerary-blocked>${escape(t(blocked))}</p>`:''}<div class="itinerary-quote-choices">${stays.map(stop=>{const rows=available.filter(row=>row.stopId===stop.id);return `<label><span>${icon('bed')}${escape(human(stop.point.label))}</span><select data-itinerary-quote="${escape(stop.id)}" data-itinerary-focus="quote-${escape(stop.id)}"><option value="">${escape(t('noQuote'))}</option>${selections[stop.id]&&!rows.some(row=>row.key===selections[stop.id])?`<option value="${escape(selections[stop.id])}" selected disabled>${escape(t('quoteChanged'))}</option>`:''}${rows.map(row=>`<option value="${escape(row.key)}" ${selections[stop.id]===row.key?'selected':''}>${escape(row.name)}${row.room?' · '+escape(row.room):''}</option>`).join('')}</select>${!rows.length?`<small>${escape(t('noOffers'))}</small>`:''}</label>`;}).join('')}</div><button type="button" class="itinerary-button itinerary-primary" data-itinerary-keep data-itinerary-focus="keep" ${blocked||modeMismatch||plans.length>=3||controller?'disabled':''}>${icon('save')}${escape(t('keep'))}</button><div class="itinerary-cards">${plans.map(card).join('')}</div>${!plans.length?`<p class="itinerary-note">${escape(t('empty'))}</p>`:''}${isBasic?'':`<label class="itinerary-toll-toggle"><input type="checkbox" data-itinerary-tolls data-itinerary-focus="tolls" ${tolls?'checked':''}><span>${escape(t('tolls'))}</span></label><p class="itinerary-note">${escape(t('tollHint'))}</p>`}${compareBlocked&&plans.length>=1&&compareBlocked!==blocked?`<p class="itinerary-warning">${escape(t(compareBlocked))}</p>`:''}<div class="itinerary-actions"><button type="button" class="itinerary-button itinerary-primary" data-itinerary-compare data-itinerary-focus="compare" ${compareBlocked||plans.length<2||controller?'disabled':''}>${icon('route')}${escape(t('compare'))}</button><button type="button" class="itinerary-button" data-itinerary-clear data-itinerary-focus="clear" ${!plans.length?'disabled':''}>${escape(t('clear'))}</button>${controller?`<button type="button" class="itinerary-button" data-itinerary-cancel>${escape(t('cancel'))}</button>`:''}</div><p class="itinerary-status" role="status" aria-live="polite" data-itinerary-status>${escape(t(controller?'loading':status)||'')}</p><p class="itinerary-note">${escape(t(isBasic?'basicScope':'scope'))}</p><p class="itinerary-note">${escape(t('noBooking'))}</p></div></details>`;
+  container.classList.add('itinerary-comparison');container.dataset.itineraryMode=isBasic?'roads-stays':'energy';container.innerHTML=`<details class="itinerary-panel" data-itinerary-panel ${open?'open':''}><summary>${icon('layers')}<span>${escape(t(isBasic?'basicTitle':'title'))}<small>${plans.length}/3</small></span>${icon('chevron')}</summary><div class="itinerary-body"><p class="itinerary-note">${escape(t(isBasic?'basicIntro':'intro'))}</p>${blocked?`<p class="itinerary-warning" data-itinerary-blocked>${escape(t(blocked))}</p>`:''}<div class="itinerary-quote-choices">${stays.map(stop=>{const rows=available.filter(row=>row.stopId===stop.id);return `<label><span>${icon('bed')}${escape(human(stop.point.label))}</span><select data-itinerary-quote="${escape(stop.id)}" data-itinerary-focus="quote-${escape(stop.id)}"><option value="">${escape(t('noQuote'))}</option>${selections[stop.id]&&!rows.some(row=>row.key===selections[stop.id])?`<option value="${escape(selections[stop.id])}" selected disabled>${escape(t('quoteChanged'))}</option>`:''}${rows.map(row=>`<option value="${escape(row.key)}" ${selections[stop.id]===row.key?'selected':''}>${escape(row.name)}${row.room?' · '+escape(row.room):''}</option>`).join('')}</select>${!rows.length?`<small>${escape(t('noOffers'))}</small>`:''}</label>`;}).join('')}</div><button type="button" class="itinerary-button itinerary-primary" data-itinerary-keep data-itinerary-focus="keep" ${blocked||modeMismatch||plans.length>=3||controller?'disabled':''}>${icon('save')}${escape(t('keep'))}</button><div class="itinerary-cards">${plans.map(card).join('')}</div>${!plans.length?`<p class="itinerary-note">${escape(t('empty'))}</p>`:''}${isBasic?'':`<label class="itinerary-toll-toggle"><input type="checkbox" data-itinerary-tolls data-itinerary-focus="tolls" ${tolls?'checked':''}><span>${escape(t('tolls'))}</span></label><p class="itinerary-note">${escape(t('tollHint'))}</p>`}${compareBlocked&&plans.length>=1&&compareBlocked!==blocked?`<p class="itinerary-warning">${escape(t(compareBlocked))}</p>`:''}<div class="itinerary-actions"><button type="button" class="itinerary-button itinerary-primary" data-itinerary-compare data-itinerary-focus="compare" ${compareBlocked||plans.length<2||controller?'disabled':''}>${icon('route')}${escape(t('compare'))}</button><button type="button" class="itinerary-button" data-itinerary-clear data-itinerary-focus="clear" ${!plans.length?'disabled':''}>${escape(t('clear'))}</button>${controller?`<button type="button" class="itinerary-button" data-itinerary-cancel>${escape(t('cancel'))}</button>`:''}</div><p class="itinerary-status" role="status" aria-live="polite" data-itinerary-status>${escape(t(controller?'loading':status)||'')}</p><p class="itinerary-note">${escape(t(plans.some(plan=>expensesOf(plan))?'ledgerScope':isBasic?'basicScope':'scope'))}</p><p class="itinerary-note">${escape(t('noBooking'))}</p></div></details>`;
   if(focusKey){const node=[...container.querySelectorAll('[data-itinerary-focus]')].find(node=>node.getAttribute('data-itinerary-focus')===focusKey);if(node instanceof HTMLElement)node.focus({preventScroll:true});}
  }
  async function compare(){checkCurrent();let body;try{const draft=captureItineraryPlan(current(),selections,options());if(plans.some(plan=>planMode(plan)!==planMode(draft)))throw new TypeError('modeMismatch');body=itineraryComparisonRequest(plans,{requestTolls:basic(draft)?false:tolls,online:online()});}catch(error){notify(error.message);render();return;}invalidate();const active=new AbortController(),version=generation,key=contextKey,captured=plans;controller=active;status='';render();try{const raw=await fetch('/api/itinerary-comparison',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:active.signal}),data=await raw.json();if(destroyed||active.signal.aborted||generation!==version||key!==currentKey()||!online())return;if(!raw.ok||!itineraryComparisonResponseCurrent(data,captured)){notify(raw.status===429?'retry':raw.status===400?'expired':'unavailable');return;}result=data;status=data.mode==='roads-stays'?'basicIncomplete':data.status==='ready'&&data.completeComparable?'':data.status==='no-feasible'?'noFeasible':data.status==='search-limit'?'searchLimit':'incomplete';}catch{if(!active.signal.aborted&&generation===version)notify('unavailable');}finally{if(controller===active){controller=null;render();}}}

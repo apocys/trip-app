@@ -1,10 +1,12 @@
 # Production delivery gates
 
-The optional [hard trip cash budget](TRIP-BUDGET.md) is implemented across precise capture, energy/journey comparison and device-local history. Known-cost rejection, strict client response guards and no-limit legacy behavior are verified separately from supplier activation. Current partial whole-trip bills remain budget unverified, and the production-readiness gates remain open.
+The optional [hard trip cash budget](TRIP-BUDGET.md) is implemented across precise capture, energy/journey comparison and device-local history. Known-cost rejection, strict client response guards and no-limit legacy behavior are verified separately from supplier activation. Legacy partial whole-trip bills remain budget unverified. The optional expense ledger can qualify a complete declared/source cash estimate; production-readiness gates remain open.
 
 This repository can run a hardened road planner behind HTTPS. It has not been deployed, and the full trip-cost/booking product is not production complete. Configuration approval is separate from runtime verification.
 
 The [complete fuel proposal stage](FUEL-JOURNEYS.md) now prepares up to three registered whole-road alternatives using deliberately selected reported-price stations and preserved joint trip assumptions. Automatic minimum quantities cover a single new liquid-fuel refill with equal terminal inventory and no existing offers; other purchase choices remain finite declarations. The primary timetable includes declared energy service separately from rest, propagates unknown duration, and does not double-count activity in joint assessment. This advances candidate assembly, without closing `whole-trip-stop-energy-optimizer`, complete payable costs, supplier/rights, hosted operations or physical-device acceptance gates.
+
+The [trip expense ledger](TRIP-EXPENSES.md) now includes additional declared whole-party/trip meals, parking and other payments before finite ranking. A complete estimated cash result requires every modeled obligation to be known; source EV fees/arrival tariffs, overnight toll timing and expired/missing quotes still block it. Complete entered constraints and comparable inventory are separately required for a recommendation. The estimate is not a payable quote, and neither this ledger nor fixture acceptance closes supplier, full joint optimizer, hosted or physical-device gates.
 
 ## Recommended low-cost account-ready path
 

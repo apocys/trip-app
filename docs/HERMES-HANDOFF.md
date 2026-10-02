@@ -1,6 +1,6 @@
 # Hermes account and deployment handoff
 
-The [hard trip budget](TRIP-BUDGET.md) now spans ordinary/advanced capture, source-bound assessment and saved preferences. Validate exact decimal/zero/blank input, local edits without automatic queries, matching retained caps, explicit Apply and legacy history. With current partial billing, precise results may reject known over-budget plans but cannot confirm whole-trip fit or issue a budget winner. Supplier activation remains separate.
+The [hard trip budget](TRIP-BUDGET.md) now spans ordinary/advanced capture, source-bound assessment and saved preferences. Validate exact decimal/zero/blank input, local edits without automatic queries, matching retained caps, explicit Apply and legacy history. Legacy partial billing may reject known over-budget plans but cannot confirm whole-trip fit. The opt-in expense ledger adds a separately scoped complete declared/source estimate where every modeled payment is known; it cannot override source uncertainty or establish a payable receipt. Supplier activation remains separate.
 
 Prepared **1 October 2026** for Miloroute. The provider foundation was published at `a39e7bd`; this handoff now includes the subsequent ordered-stop, selected-point fuel, charging-break, external navigation and secondary road-replay delivery. Take the final repository revision and record its SHA with `git rev-parse HEAD` when taking over.
 
@@ -9,6 +9,10 @@ This handoff describes configuration-ready adapters and a staging recipe. New pa
 ## Map interaction acceptance
 
 Use [mobile behavior](MOBILE.md) and `scripts/discovery-focus-e2e.mjs` in both reduced and ordinary motion, alongside `scripts/planned-stop-map-e2e.mjs`. Check station/card focus, removal/offline fallback, short landscape, expanded address/card scrolling and initial Start pin enter/cancel without unintended searches. The route-ready Start/End pin checks cover pointer/keyboard cancellation with unsaved stays and pending stops preserved, then exact map selection and explicit road recheck. Open stay editors, short portrait and compact expanded landscape hide map actions until native sheet collapse; verify both presentations, actual stay Save and Navigate at 390×600, and map controls after collapse. Browser acceptance uses TEST ONLY suppliers and blocked imagery; physical-device behavior remains separate. Repeat with approved source records and real devices before release. Native Google Maps/Yandex Android and iOS MapKit remain the separate [planned SDK milestone](NATIVE-MAP-ROADMAP.md); this patch adds no SDK or subscription.
+
+## Trip expense acceptance
+
+Run `scripts/trip-expenses-e2e.mjs` and read [TRIP-EXPENSES.md](TRIP-EXPENSES.md). Verify expense-driven ranking before frontier selection, exact cash-cap equality, unknown declarations/source obligations withdrawing the estimate and recommendation, local edits cancelling late comparison/preparation, separate Apply and real offline history. Repeat with approved account evidence and physical phones. The declarations are shared whole-party/trip additions across prepared alternatives: review meal/parking/other changes after adding nights or changing travellers, and exclude source lodging, energy, tolls and existing stop charges. No provider price or booking authority is stored.
 
 ## Complete fuel proposal acceptance
 

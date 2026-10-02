@@ -1,0 +1,280 @@
+{
+  "status": "pass",
+  "verifiedAt": "2026-10-02T13:47:52.287Z",
+  "testOnly": true,
+  "scope": "TESTONLY actualapp / real source registries, comparator and optimizer; local synthetic providers, blocked map imagery; no payable guarantee or native-device validation",
+  "unitTests": 1003,
+  "browserGroups": 97,
+  "suites": [
+    {
+      "name": "expenses",
+      "groups": 13,
+      "result": "pass"
+    },
+    {
+      "name": "energy",
+      "groups": 28,
+      "result": "pass"
+    },
+    {
+      "name": "itinerary",
+      "groups": 15,
+      "result": "pass"
+    },
+    {
+      "name": "budget",
+      "groups": 11,
+      "result": "pass"
+    },
+    {
+      "name": "fuel",
+      "groups": 16,
+      "result": "pass"
+    },
+    {
+      "name": "overnight",
+      "groups": 14,
+      "result": "pass"
+    }
+  ],
+  "lint": "pass:233 files",
+  "typecheck": "pass",
+  "buildSmoke": {
+    "status": "pass",
+    "verifiedAt": "2026-10-02T13:46:26.529Z",
+    "testOnly": true,
+    "scope": "Loopback production-mode build assets, not deployed",
+    "assets": [
+      {
+        "file": "index.html",
+        "sha256": "7d32eb3adccabd874095bc34742abbdbe18bc31ae3ff6adeddf8e5dd38421762"
+      },
+      {
+        "file": "app.js",
+        "sha256": "74dd8c2479786ef5a97caa33df0819a340b402c58719c589620bde1d49a8b800"
+      },
+      {
+        "file": "icons.mjs",
+        "sha256": "9d7b5a63ae281b238393f084be41484b64bc2354f478ff46e0e3647ff68d6ac4"
+      },
+      {
+        "file": "trip-expenses.mjs",
+        "sha256": "0bee61e27d05dffebf65837e8010b12010b5a28cca96a916fd13d1301b9468c8"
+      },
+      {
+        "file": "trip-expenses-ui.mjs",
+        "sha256": "2fc855f70a1be82f4504af1c16db684c4428cb594b34bc65c77cde1b980c1a20"
+      },
+      {
+        "file": "trip-expenses-i18n.mjs",
+        "sha256": "cee7720108202742a508a2f52d59359696dba01c02b2d01a8c99b0ac6b145ff5"
+      },
+      {
+        "file": "trip-expenses.css",
+        "sha256": "1a8dd6c9bf8c48c304197a67e75272ebda2d5f240355b925c2ee98e190298c5c"
+      },
+      {
+        "file": "route-drafts.mjs",
+        "sha256": "ef3d02ccef2147926e0d43b52c2554fb43875974f93b860ecb0e20b780b4c529"
+      },
+      {
+        "file": "itinerary-comparison-ui.mjs",
+        "sha256": "b94bdcea8d00e5544d2209c0c4447344e173fbd4058849bf3cd89bca19cfa82c"
+      },
+      {
+        "file": "itinerary-comparison-i18n.mjs",
+        "sha256": "31d28b84ca42223f1f7aab29ee556f634197c6616fffaf9e5418896baf63e418"
+      },
+      {
+        "file": "energy-plan-ui.mjs",
+        "sha256": "12f6ba0883541dcba66edf9152912f6aaeb76627debab1e4ae0802ea611566ce"
+      },
+      {
+        "file": "trip-schedule.mjs",
+        "sha256": "3add66e254acf036a634e58e5bcb0e65f3843975bc9db7faa0b57a421cb29d9c"
+      },
+      {
+        "file": "trip-schedule-ui.mjs",
+        "sha256": "ccbc80ada54dadeb3827c3bd6085b57930733bc3202795e54c5c61589e563ff6"
+      },
+      {
+        "file": "fuel-journeys-ui.mjs",
+        "sha256": "93f32d26c3cf23987e23ca1a925e36bd29f321b6ba760dfbfcb43447348f27b8"
+      },
+      {
+        "file": "sw.js",
+        "sha256": "a0f6b5eb030d6c8924a59b9b36708d7fed71baa5436f6b8e0a094190d7bedfa1"
+      }
+    ],
+    "cache": "v67",
+    "readinessStatus": 503,
+    "readiness": {
+      "status": "not-ready",
+      "deploymentScope": "road-planner-with-external-navigation",
+      "gates": {
+        "configuredRouting": false,
+        "routingBudget": true,
+        "addressUsage": false,
+        "visualRights": false,
+        "privacyReview": false
+      },
+      "capabilities": {
+        "geocoding": "disabled",
+        "reverseGeocoding": "disabled",
+        "routing": "disabled",
+        "routingProvider": "osrm",
+        "traffic": "unavailable",
+        "tollPrices": "unconfigured",
+        "hotelInventory": "unconfigured",
+        "navigation": "external-app-handoff-and-labelled-road-replay"
+      },
+      "fullProductReady": false,
+      "remaining": [
+        "hotel-inventory-and-booking",
+        "toll-and-energy-cost-provider",
+        "whole-trip-stop-energy-optimizer",
+        "external-navigation-device-validation",
+        "native-device-release-validation"
+      ],
+      "upstreamHealth": "not-probed"
+    },
+    "noUpstreamProbes": true,
+    "productionDeployed": false
+  },
+  "checks": [
+    {
+      "name": "Native optional editor, exact declarations and keyboard",
+      "result": "pass",
+      "evidence": "Opt-in fields distinguish blank from0; comma cents survive edits. Tab order is native, excess decimal precision marks the field invalid and blocks capture without routing or supplier calls. EN/FR320/390/1440 controls receive44px center hits."
+    },
+    {
+      "name": "Complete declared expenses permit an estimated source-backed comparison",
+      "result": "pass",
+      "evidence": "With explicit0 additional payments, registered road, declared manual5/9EUR energy transactions and exact500cent toll estimates, the real finite kernel picks the1000cent trip. Receipt total remainsnull andpayableQuote=false."
+    },
+    {
+      "name": "Expense sums reverse the actual winner before frontier selection",
+      "result": "pass",
+      "evidence": "Additional10EUR meals+2.34EUR parking+0.66EUR other add1300cents to the cheaper energy candidate. Its estimatedcash becomes2300cents and the1400cent candidate wins despite a5-minute-longer declared service;  the returned frontier contains that winner and the real UI labels estimated spend."
+    },
+    {
+      "name": "Capture freezes expenses and Apply restores the exact declaration",
+      "result": "pass",
+      "evidence": "The second capture uses zero extras while the first retained trip keeps1300cents. Applying the first restores10.00/2.34/0.66 without requests or rewriting the other candidate."
+    },
+    {
+      "name": "Cash budget excludes known excesses before time or credits",
+      "result": "pass",
+      "evidence": "A20EUR ceiling excludes2300cents and retains the1400cent trip. At13.99EUR both known amounts exceed the cap, so no winner remains."
+    },
+    {
+      "name": "A blank expense stays unknown and vetoes a global winner",
+      "result": "pass",
+      "evidence": "The same optional expense policy with an explicitly unknown meals amount retains an unknown obligation. It cannot become0 or establish that the whole selected comparison fits the cap."
+    },
+    {
+      "name": "Unknown supplier tolls are never filled by declared extras",
+      "result": "pass",
+      "evidence": "All three expense fields setto0 cannot replace missing toll evidence. Both estimated-trip amounts remainunknown with no recommendation."
+    },
+    {
+      "name": "Expense edits reject a held source comparison",
+      "result": "pass",
+      "evidence": "Changing the real editor while the first toll estimate is held removes pending result eligibility. Releasing it cannot show stale totals or query the second toll source."
+    },
+    {
+      "name": "Expense edits reject a held complete fuel preparation",
+      "result": "pass",
+      "evidence": "The real source-station proposal carries the shared user declaration. A meals edit aborts its held road and blocks late candidate retention; genuine normal-motion loading shows Milo."
+    },
+    {
+      "name": "Shared extras do not erase unknown reported-price fees",
+      "result": "pass",
+      "evidence": "Two actual complete station trips retain the exact456cent meals declaration. Reported pump prices and fresh toll estimates still retain unknown additional fuel fees, so neither cash total nor winner is invented."
+    },
+    {
+      "name": "Real offline reopen preserves only user payments and opt-out clears history",
+      "result": "pass",
+      "evidence": "Saved history carries the normalized additional payments without computed totals or private source quotes. Service-worker offline reload restores10.00/2.34/0.66; optingout and saving again removes the historical expense record."
+    },
+    {
+      "name": "Basic road plans keep expense lower bounds without energy promises",
+      "result": "pass",
+      "evidence": "In ordinary roads-and-stays mode,1300cents additional payments disproves a5EUR ceiling but never supplies unassessed energy/tolls/constraints. The lodging subtotal stays separate at0; estimated complete cash and recommendations staynull."
+    },
+    {
+      "name": "Stable source and bounded runtime",
+      "result": "pass",
+      "evidence": "Start/end source hashes match. All suppliers are local TESTONLY adapters, imagery isblocked; no passive GPS, paid account activation, booking or receiving app launch occurred."
+    }
+  ],
+  "touchChecks": 36,
+  "screenshotCount": 17,
+  "syntheticProviderCounts": {
+    "roads": 7,
+    "tolls": 17,
+    "fuel": 3,
+    "comparisons": 10
+  },
+  "sourceHashes": {
+    "public/app.js": "74dd8c2479786ef5a97caa33df0819a340b402c58719c589620bde1d49a8b800",
+    "public/index.html": "7d32eb3adccabd874095bc34742abbdbe18bc31ae3ff6adeddf8e5dd38421762",
+    "public/sw.js": "a0f6b5eb030d6c8924a59b9b36708d7fed71baa5436f6b8e0a094190d7bedfa1",
+    "public/icons.mjs": "9d7b5a63ae281b238393f084be41484b64bc2354f478ff46e0e3647ff68d6ac4",
+    "public/trip-expenses.mjs": "0bee61e27d05dffebf65837e8010b12010b5a28cca96a916fd13d1301b9468c8",
+    "public/trip-expenses-ui.mjs": "2fc855f70a1be82f4504af1c16db684c4428cb594b34bc65c77cde1b980c1a20",
+    "public/trip-expenses-i18n.mjs": "cee7720108202742a508a2f52d59359696dba01c02b2d01a8c99b0ac6b145ff5",
+    "public/trip-expenses.css": "1a8dd6c9bf8c48c304197a67e75272ebda2d5f240355b925c2ee98e190298c5c",
+    "public/route-drafts.mjs": "ef3d02ccef2147926e0d43b52c2554fb43875974f93b860ecb0e20b780b4c529",
+    "public/itinerary-comparison-ui.mjs": "b94bdcea8d00e5544d2209c0c4447344e173fbd4058849bf3cd89bca19cfa82c",
+    "public/itinerary-comparison-i18n.mjs": "31d28b84ca42223f1f7aab29ee556f634197c6616fffaf9e5418896baf63e418",
+    "public/energy-plan-ui.mjs": "12f6ba0883541dcba66edf9152912f6aaeb76627debab1e4ae0802ea611566ce",
+    "public/fuel-journeys.mjs": "d338567986e97af1c9a5eb0d2d24f3139fa2b0839d617d75dd1e233a9ee8ad63",
+    "public/fuel-journeys-ui.mjs": "93f32d26c3cf23987e23ca1a925e36bd29f321b6ba760dfbfcb43447348f27b8",
+    "public/trip-schedule.mjs": "3add66e254acf036a634e58e5bcb0e65f3843975bc9db7faa0b57a421cb29d9c",
+    "public/trip-schedule-ui.mjs": "ccbc80ada54dadeb3827c3bd6085b57930733bc3202795e54c5c61589e563ff6",
+    "server/app.mjs": "cbc6c8e07f8ec3296fbc0135917f2717b6e9d3c3eedfd1fb4c558ddc32aa78ec",
+    "server/energy-trip.mjs": "fd4ca8eb4696000d98a2e72487ead4dcd0ad78fa0b31535276d9cb42fa772f20",
+    "server/journey-trip.mjs": "e6392968f545aa3c3043c03ad7e39b00e0e58963a0bb8567ab02c6bfae53f483",
+    "server/itinerary-comparison.mjs": "0e4822105cd7921a9f526083101d16c1ba64f4fb67eda80b1fede6d6a42679ec",
+    "shared/energy-itinerary.mjs": "fa13e9d270e6af192473d3095f05e630c05607a82dd093beb335b23dd9d3195e",
+    "shared/journey-itinerary.mjs": "b73fc5fd06b28d855973249fd4089ac56a6a29afba815804cf7042114e522fd1",
+    "scripts/trip-expenses-e2e.mjs": "2dff2bb925ceec5066cd26388ad8af4906eaae7bd39ca2c99a1297ddeba184a3",
+    "scripts/fixtures/trip-expenses-e2e.mjs": "8f76cd1f92ebc97b227b77a897c4bb93b4e9fa749e4913236f44f143b624bdee"
+  },
+  "startEndCurrentMatch": true,
+  "visualVerdict": {
+    "score": 94,
+    "threshold": 90,
+    "threshold_pass": true,
+    "verdict": "pass",
+    "category_match": true,
+    "differences": [],
+    "suggestions": [],
+    "reasoning": "Actual retained cards now expose icon-labelled captured meals, parking and other amounts before comparison and after Apply. EN320 and FR390 wrap those facts without horizontal clipping while keeping the estimated price and budget label readable; typography and moss/cream styling match the existing expense editor.",
+    "next_actions": [],
+    "reference_images": [
+      "work/trip-expenses-e2e/trip-expenses-editor-en-320.png",
+      "work/trip-expenses-e2e/trip-expenses-editor-fr-390.png"
+    ],
+    "generated_screenshots": [
+      "work/trip-expenses-e2e/trip-expenses-captured-before-comparison.png",
+      "work/trip-expenses-e2e/trip-expenses-captured-after-apply.png",
+      "work/trip-expenses-e2e/trip-expenses-comparison-en-320.png",
+      "work/trip-expenses-e2e/trip-expenses-comparison-fr-390.png",
+      "work/trip-expenses-e2e/trip-expenses-comparison-en-1440.png"
+    ]
+  },
+  "privateResponsesAndSelectorsExcluded": true,
+  "liveUpstreamCalls": 0,
+  "gpsCalls": 0,
+  "externalNavigationLaunched": false,
+  "physicalDeviceTest": false,
+  "productionDeployed": false,
+  "remaining": [
+    "Approved supplier accounts, tariffs and visual/privacy rights",
+    "Complete payable multi-day trip and charging obligations",
+    "Multiple automatic refills and joint overnight/energy exploration",
+    "Hosted HTTPS operations, native signing and physical-device navigation acceptance"
+  ]
+}

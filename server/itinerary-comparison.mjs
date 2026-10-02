@@ -1,11 +1,12 @@
 import {RequestError} from '../shared/planner.mjs';
 import {normalizeJourneyItinerary,optimizeJourneyItinerary} from '../shared/journey-itinerary.mjs';
 import {prepareSourceBoundJourney} from './journey-trip.mjs';
-import {boundedResponse,projectWholeTripBudget,ENERGY_TRIP_SEARCH_LIMITS,prepareSourceBoundRoad} from './energy-trip.mjs';
+import {boundedResponse,projectWholeTripBudget,projectEstimatedTripBudget,ENERGY_TRIP_SEARCH_LIMITS,prepareSourceBoundRoad} from './energy-trip.mjs';
 import {normalizeTripStops} from '../public/trip-stops.mjs';
 import {normalizeTripSchedule} from '../public/trip-schedule.mjs';
 import {HOTEL_SOURCE} from './hotels.mjs';
 import {TOLL_SOURCE} from './tolls.mjs';
+import {normalizeTripExpenses,tripExpenseCosts,tripExpensesKnownSubtotal} from '../public/trip-expenses.mjs';
 
 const ROAD_TTL=900000,HOTEL_TTL=600000,INPUT_LIMIT=256*1024;
 const fail=message=>{throw new RequestError(message,[],'INVALID_PROVIDER_REQUEST');};
@@ -31,19 +32,50 @@ const unknownStopSlots=stops=>stops.reduce((count,stop)=>count+stop.costs.filter
 const unknownStay=reason=>({status:'unknown',priceCents:null,currency:'EUR',reasons:[reason],fetchedAt:null,quoteExpiresAt:null,source:null});
 const unknownToll=reason=>({status:'unknown',tollCents:null,currency:'EUR',reason,fetchedAt:null,quoteExpiresAt:null,source:null,departureAt:null,paymentMethod:'cash',timingScope:'initial-departure-whole-polyline-estimate'});
 
+// A breakdown is an audit of the actual optimized cash obligations, not a
+// second price calculation. Unselected transactions and inventory credits never
+// enter it. Scoped unknown IDs are identical to the kernel's obligations.
+function costKind(id){return id.startsWith('trip-expense-')?id.slice(13):id==='toll-estimate'?'tolls':id==='toll-timing'?'toll-timing':id==='hotel-quote'?'lodging':'stop-extra';}
+function cashBreakdown(candidate,plan){
+ const rows=[],prefix=`candidate:${candidate.id}`;
+ const cost=(value,scope,stopId=null)=>{const id=`${scope}/cost:${value.id}`;rows.push({id,kind:costKind(value.id),stopId,offerId:null,cents:value.cents,unknownComponents:value.cents===null?[id]:[]});};
+ for(const value of candidate.routeCosts)cost(value,prefix);
+ for(const stop of candidate.stops){
+  const scope=`${prefix}/stop:${stop.id}`;for(const value of stop.costs)cost(value,scope,stop.id);
+  for(const action of plan.actions.filter(action=>action.stopId===stop.id)){
+   const offer=stop.energyOffers.find(offer=>offer.id===action.offerId);if(!offer)fail('The selected transaction has no cash obligation.');
+   const id=`${scope}/offer:${offer.id}`;rows.push({id,kind:'energy-purchase',stopId:stop.id,offerId:offer.id,cents:offer.costCents,unknownComponents:[...(offer.costCents===null?[id+'/cost']:[]),...offer.unknownComponents.map(key=>id+'/'+key)]});
+  }
+ }
+ const unknown=[...new Set(rows.flatMap(row=>row.unknownComponents))].sort();
+ if(rows.reduce((sum,row)=>sum+(row.cents??0),0)!==plan.knownSubtotalCents||!same(unknown,[...plan.unknownComponents].sort())||new Set(rows.map(row=>row.id)).size!==rows.length)fail('The cash breakdown does not reconcile with the selected finite plan.');
+ return rows;
+}
+function basicCashBreakdown(row){
+ const item=(id,kind,cents,stopId=null)=>({id,kind,stopId,offerId:null,cents,unknownComponents:cents===null?[id]:[]});
+ return [item('energy','energy-unassessed',null),item('tolls','tolls',null),...row.stayEvidence.map(quote=>item('stay:'+quote.stopId,'lodging',quote.priceCents,quote.stopId)),...tripExpenseCosts(row.input.expenses).map(cost=>item(`candidate:${row.input.id}/cost:${cost.id}`,costKind(cost.id),cost.cents))];
+}
+
 function validateInput(raw) {
   if(!exact(raw,['candidates'])&&!exact(raw,['candidates','ranking']))fail('Send only selected itinerary candidates and optional common ranking.');
   if(Object.hasOwn(raw,'ranking'))commonRanking(raw.ranking);
   let bytes;try{bytes=Buffer.byteLength(JSON.stringify(raw));}catch{fail('Send a bounded JSON itinerary comparison.');}
   if(bytes>INPUT_LIMIT||!dense(raw.candidates,1,3))fail('Choose one to three explicitly selected itineraries within the request limit.');
   for(const candidate of raw.candidates){
-    if(!exact(candidate,['id','journey','stays','tolls'])||!id(candidate.id)||!['request','unknown'].includes(candidate.tolls)||!dense(candidate.stays,0,8))fail('Use the supported itinerary ID, journey, stays and explicit toll choice.');
+    if(!exact(candidate,['id','journey','stays','tolls',...(Object.hasOwn(candidate??{},'expenses')?['expenses']:[])])||!id(candidate.id)||!['request','unknown'].includes(candidate.tolls)||!dense(candidate.stays,0,8))fail('Use the supported itinerary ID, journey, stays and explicit toll choice.');
+    if(Object.hasOwn(candidate,'expenses')){try{normalizeTripExpenses(candidate.expenses);}catch{fail('Use exact additional trip expenses with explicit whole cents or unknown amounts.');}}
+    if(Array.isArray(candidate.journey?.energy?.stops)&&candidate.journey.energy.stops.some(stop=>Array.isArray(stop?.costs)&&stop.costs.some(cost=>typeof cost?.id==='string'&&cost.id.startsWith('trip-expense-'))))fail('Trip expense IDs are reserved for the additional expense ledger.');
     for(const stay of candidate.stays){
       if(!exact(stay,['stopId','quote'])||!id(stay.stopId))fail('Select quote evidence or explicit unknown pricing for every stay.');
       if(stay.quote!==null&&(!exact(stay.quote,['quoteToken','hotelId','offerId','childAges','guestNationality'])||typeof stay.quote.quoteToken!=='string'||!/^[A-Za-z0-9_-]{32}$/.test(stay.quote.quoteToken)||!quoteId(stay.quote.hotelId)||!quoteId(stay.quote.offerId)||!dense(stay.quote.childAges,0,4)||!stay.quote.childAges.every(age=>integer(age,0,17))||typeof stay.quote.guestNationality!=='string'||!/^[A-Z]{2}$/.test(stay.quote.guestNationality)))fail('Use a current opaque stay quote, explicit child ages and nationality.');
     }
   }
   if(new Set(raw.candidates.map(candidate=>candidate.id)).size!==raw.candidates.length)fail('Choose distinct itinerary candidate IDs.');
+  if(new Set(raw.candidates.map(candidate=>Object.hasOwn(candidate,'expenses'))).size!==1)fail('Compare candidates with the same additional trip expense policy.');
+  if(Object.hasOwn(raw.candidates[0],'expenses')){
+    const unknown=raw.candidates.reduce((sum,candidate)=>sum+tripExpenseCosts(candidate.expenses).filter(cost=>cost.cents===null).length+candidate.stays.filter(stay=>stay.quote===null).length+(candidate.tolls==='unknown'||candidate.stays.length?1:0)+(Array.isArray(candidate.journey?.energy?.stops)?candidate.journey.energy.stops.reduce((count,stop)=>count+(Array.isArray(stop?.costs)?stop.costs.filter(cost=>cost?.cents===null).length:0)+(Array.isArray(stop?.energyOffers)?stop.energyOffers.reduce((n,offer)=>n+(offer?.costCents===null?1:0)+(Array.isArray(offer?.unknownComponents)?offer.unknownComponents.length:0),0):0),0):0),0);
+    if(unknown>64)fail('Use at most 64 declared unknown obligations including trip expenses.');
+  }
   return structuredClone(raw);
 }
 
@@ -126,12 +158,13 @@ async function compareRoadsStays(raw,{now,getRouteEntry,resolveStayQuote,signal}
   const assessedAt=now();
   for(const row of rows)row.stayEvidence=row.stayEvidence.map(quote=>quote.status==='ready'&&timestamp(quote.quoteExpiresAt)<=assessedAt?{stopId:quote.stopId,stopLabel:quote.stopLabel,...unknownStay('expired')}:quote);
   const expiries=rows.flatMap(row=>[row.prepared.entry.expiresAt,timestamp(row.prepared.entry.result.fetchedAt)+ROAD_TTL,...row.stayEvidence.filter(quote=>quote.status==='ready').map(quote=>timestamp(quote.quoteExpiresAt))]);
+  const ledger=Object.hasOwn(rows[0].input,'expenses');
   const plans=rows.map((row,index)=>{
     const route=row.prepared.selected[0].route;
-    return {planId:`roads-stays-${index+1}`,candidateId:row.input.id,routeId:route.id,distanceMeters:route.distanceMeters,drivingSeconds:route.durationSeconds,knownSubtotalCents:row.stayEvidence.reduce((sum,quote)=>sum+(quote.priceCents??0),0),cashCostCents:null,totalTripCostCents:null,elapsedSeconds:null,unknownComponents:['energy','tolls','parking','meals',...row.stayEvidence.filter(quote=>quote.status!=='ready').map(quote=>'stay:'+quote.stopId)],constraintsComplete:false};
+    return {planId:`roads-stays-${index+1}`,candidateId:row.input.id,routeId:route.id,distanceMeters:route.distanceMeters,drivingSeconds:route.durationSeconds,knownSubtotalCents:row.stayEvidence.reduce((sum,quote)=>sum+(quote.priceCents??0),0)+(ledger?tripExpensesKnownSubtotal(row.input.expenses):0),cashCostCents:null,totalTripCostCents:null,elapsedSeconds:null,unknownComponents:ledger?basicCashBreakdown(row).flatMap(cost=>cost.unknownComponents):['energy','tolls','parking','meals',...row.stayEvidence.filter(quote=>quote.status!=='ready').map(quote=>'stay:'+quote.stopId)],constraintsComplete:false,...(ledger?{cashBreakdown:basicCashBreakdown(row),estimatedTripCashCents:null}:{})};
   });
   const maxCashCostCents=rows[0].context.totalBudgetCents;
-  return projectWholeTripBudget({mode:'roads-stays',status:'incomplete',plans,completeComparable:false,constraintsComplete:false,recommendedPlanId:null,cheapestPlanId:null,totalTripCostCents:null,energyStatus:'unknown',energyDataMode:'unknown',fullProductReady:false,recommendationScope:'selected-roads-and-stay-quotes-only',pricingScope:'selected-whole-stay-quotes-only',assessedAt:new Date(assessedAt).toISOString(),quoteExpiresAt:new Date(Math.min(...expiries)).toISOString(),candidateContexts:rows.map((row,index)=>({candidateId:row.input.id,...row.prepared.metadata,departureDate:row.context.departureDate,schedule:structuredClone(row.context.schedule),party:party(row.context.party),energyDataMode:'unknown',stayQuotes:row.stayEvidence,...(maxCashCostCents===null||maxCashCostCents===undefined?{}:{quotedStaysCents:plans[index].knownSubtotalCents,budgetStatus:plans[index].knownSubtotalCents>maxCashCostCents?'exceeded':'unverified'}),tolls:unknownToll('not-requested'),contextIssues:[{code:'energy-unassessed',stopId:null}],tollTimingStatus:row.stayStops.length?'multi-day-unverified':'unchecked'})),bookingVerification:'not-booked',arrivalWindowVerification:'not-provider-verified',excludedCostComponents:['energy','tolls','parking','meals'],disclosure:'Driving estimates and selected whole-stay supplier quotes only. Energy, tolls, parking, meals, range, driving/rest constraints and arrival feasibility remain unassessed. Missing or unmatched stay rates remain unknown. Applying a trip does not hold or book a room.'},maxCashCostCents);
+  return (ledger?projectEstimatedTripBudget:projectWholeTripBudget)({mode:'roads-stays',status:'incomplete',plans,completeComparable:false,constraintsComplete:false,recommendedPlanId:null,cheapestPlanId:null,totalTripCostCents:null,energyStatus:'unknown',energyDataMode:'unknown',fullProductReady:false,recommendationScope:'selected-roads-and-stay-quotes-only',pricingScope:'selected-whole-stay-quotes-only',assessedAt:new Date(assessedAt).toISOString(),quoteExpiresAt:new Date(Math.min(...expiries)).toISOString(),candidateContexts:rows.map((row,index)=>({candidateId:row.input.id,...row.prepared.metadata,departureDate:row.context.departureDate,schedule:structuredClone(row.context.schedule),party:party(row.context.party),energyDataMode:'unknown',stayQuotes:row.stayEvidence,...(ledger?{expenses:normalizeTripExpenses(row.input.expenses),knownSubtotalCents:plans[index].knownSubtotalCents,quotedStaysCents:row.stayEvidence.reduce((sum,quote)=>sum+(quote.priceCents??0),0)}:{}),...(maxCashCostCents===null||maxCashCostCents===undefined?{}:{quotedStaysCents:row.stayEvidence.reduce((sum,quote)=>sum+(quote.priceCents??0),0),budgetStatus:plans[index].knownSubtotalCents>maxCashCostCents?'exceeded':'unverified'}),tolls:unknownToll('not-requested'),contextIssues:[{code:'energy-unassessed',stopId:null}],tollTimingStatus:row.stayStops.length?'multi-day-unverified':'unchecked'})),bookingVerification:'not-booked',arrivalWindowVerification:'not-provider-verified',excludedCostComponents:ledger?['energy','tolls']:['energy','tolls','parking','meals'],...(ledger?{cashAccountingScope:'declared-trip-expenses-and-source-estimates',payableQuote:false}:{}),disclosure:ledger?'Driving and selected stay source estimates plus additional declared trip payments. Energy, tolls, range, driving/rest constraints and arrival feasibility remain unassessed. Null expense declarations and unmatched stay rates remain unknown. This is not a payable price or booking.':'Driving estimates and selected whole-stay supplier quotes only. Energy, tolls, parking, meals, range, driving/rest constraints and arrival feasibility remain unassessed. Missing or unmatched stay rates remain unknown. Applying a trip does not hold or book a room.'},maxCashCostCents);
 }
 
 /** One source-bound, finite global comparison; prices are selected evidence, never booking authority. */
@@ -157,7 +190,7 @@ export function createItineraryComparisonService({now=()=>Date.now(),getRouteEnt
     const evVehicles=new Set(rows.flatMap(row=>row.input.journey.energy.evSessions??[]).map(session=>session.vehicleId));
     if(evVehicles.size>1)fail('Selected EV sessions must use the same provider vehicle across itineraries.');
     // An overnight road has unknown tolls or unknown later-day tariff timing.
-    const minimumUnknownSlots=rows.reduce((sum,row)=>sum+unknownStopSlots(row.prepared.energy.candidates[0].stops)+row.input.stays.filter(stay=>stay.quote===null).length+(row.input.tolls==='unknown'||row.stayStops.length?1:0),0);
+    const minimumUnknownSlots=rows.reduce((sum,row)=>sum+unknownStopSlots(row.prepared.energy.candidates[0].stops)+row.input.stays.filter(stay=>stay.quote===null).length+(row.input.tolls==='unknown'||row.stayStops.length?1:0)+(Object.hasOwn(row.input,'expenses')?tripExpenseCosts(row.input.expenses).filter(cost=>cost.cents===null).length:0),0);
     if(minimumUnknownSlots>64)fail('Use at most 64 unknown obligations across all selected itineraries.');
     const checkRoads=()=>{
       for(const row of rows){row.prepared.checkFresh();if(timestamp(row.entry.result.fetchedAt)+ROAD_TTL<=now())fail('The source road expired while comparing itineraries.');}
@@ -178,7 +211,7 @@ export function createItineraryComparisonService({now=()=>Date.now(),getRouteEnt
         // A supplier price for a different party cannot establish this itinerary's price.
         if(common.party===null)value=unknownStay('current-party-missing');
         else if(stop.party&&!same(party(stop.party),common.party))value=unknownStay('current-party-mismatch');
-        evidence.push({stopId:stop.id,stopLabel:stop.point.label,...value});
+        evidence.push({stopId:stop.id,stopLabel:stop.point.label,...value,...(Object.hasOwn(row.input,'expenses')&&value.status==='ready'?{hotelId:selector.quote.hotelId,offerId:selector.quote.offerId}:{})});
       }
       row.stayEvidence=evidence;
     };
@@ -205,6 +238,7 @@ export function createItineraryComparisonService({now=()=>Date.now(),getRouteEnt
       row.toll=toll.status==='ready'?toll:row.toll.status==='ready'?unknownToll('expired'):row.toll;
       candidate.routeCosts=[{id:'toll-estimate',cents:row.toll.tollCents}];
       if(row.stayStops.length&&row.toll.status==='ready')candidate.routeCosts.push({id:'toll-timing',cents:null});
+      if(Object.hasOwn(row.input,'expenses'))candidate.routeCosts.push(...tripExpenseCosts(row.input.expenses));
       return candidate;
     })};
     const unknownSlots=energy.candidates.reduce((sum,candidate)=>sum+candidate.routeCosts.filter(cost=>cost.cents===null).length+unknownStopSlots(candidate.stops),0);
@@ -222,11 +256,12 @@ export function createItineraryComparisonService({now=()=>Date.now(),getRouteEnt
     const evExpiries=rows.flatMap(row=>row.prepared.metadata.evSessions??[]).filter(session=>session.status==='estimated').map(session=>timestamp(session.quoteExpiresAt));
     const fuelExpiries=rows.flatMap(row=>row.prepared.metadata.fuelPrices??[]).filter(price=>price.status==='estimated').map(price=>timestamp(price.quoteExpiresAt));
     const expiries=rows.flatMap(row=>[row.entry.expiresAt,timestamp(row.entry.result.fetchedAt)+ROAD_TTL,...row.stayEvidence.filter(quote=>quote.status==='ready').map(quote=>timestamp(quote.quoteExpiresAt)),...(row.toll.status==='ready'?[timestamp(row.toll.quoteExpiresAt)]:[])]).concat(fuelExpiries,evExpiries);
-    const preparedById=new Map(rows.map(row=>[row.input.id,row.prepared]));
-    return boundedResponse(projectWholeTripBudget({...assessment,plans:assessment.plans.map(plan=>{const prepared=preparedById.get(plan.candidateId);return {...plan,actions:plan.actions.map(action=>({...action,stopLabel:prepared.labels.get(action.stopId)})),timingRows:plan.timingRows.map(row=>({...row,stopLabel:row.stopId===null?prepared.metadata.roads[0].destinationLabel:prepared.labels.get(row.stopId)})),quotedStaysEnergyAndDeclaredCostCents:plan.cashCostCents,totalTripCostCents:null};}),
-      candidateContexts:rows.map(row=>({candidateId:row.input.id,...row.prepared.metadata,stayQuotes:row.stayEvidence,tolls:row.toll,contextIssues:row.prepared.contextIssues,windowStatuses:{stops:row.prepared.timing.stops.map(stop=>({stopId:stop.stopId,status:stop.arrivalWindow.status})),destination:{status:row.prepared.timing.destinationWindow.status}},tollTimingStatus:row.stayStops.length?'multi-day-unverified':'initial-departure-estimate-only'})),
-      assessedAt:new Date(assessedAt).toISOString(),quoteExpiresAt:new Date(Math.min(...expiries)).toISOString(),pricingScope:'selected-stay-quotes-energy-assumptions-and-declared-costs-with-toll-estimates',recommendationScope:'selected-finite-itineraries-and-entered-constraints-only',excludedCostComponents:['parking','meals'],energyDataMode:rows.some(row=>row.prepared.metadata.evSessions)?'provider-ev-sessions-and-user-assumptions':rows.some(row=>row.prepared.metadata.fuelPrices)?'reported-fuel-prices-and-user-assumptions':'user-assumptions',...(rows.some(row=>row.prepared.metadata.fuelPrices)?{fuelPriceExpiresAt:fuelExpiries.length?new Date(Math.min(...fuelExpiries)).toISOString():null}:{}),...(rows.some(row=>row.prepared.metadata.evSessions)?{evSessionExpiresAt:evExpiries.length?new Date(Math.min(...evExpiries)).toISOString():null}:{}),bookingVerification:'not-booked',arrivalWindowVerification:'not-provider-verified',totalTripCostCents:null,fullProductReady:false,
-      disclosure:'Comparison covers only the selected finite provider roads, current whole-stay EUR rate evidence, entered energy purchases and additional declared stop obligations. Missing or unmatched quotes and tolls remain unknown. Energy purchases are counted once; consumed energy is not charged again. A complete-route toll estimate at the initial departure does not establish later-day tariffs: overnight candidates retain an unknown toll-timing obligation. Parking and meals are excluded. Entered driving, rest and arrival windows are assumptions. No room is held or booked, and no whole-trip payable price or complete feasibility guarantee is established.'+(rows.some(row=>row.prepared.metadata.fuelPrices)?' Selected reported pump prices estimate only the entered purchase quantities; compatibility and additional fees are user declarations. This is not a payable or guaranteed future fuel price.':'')+(rows.some(row=>row.prepared.metadata.evSessions)?' Selected whole EV sessions retain unknown charging fees and arrival tariffs; declared capacity, compatibility and eligibility are not verified.':'')},rows[0].prepared.energy.ranking.maxCashCostCents));
+    const preparedById=new Map(rows.map(row=>[row.input.id,row.prepared])),ledger=Object.hasOwn(rows[0].input,'expenses'),cashCandidates=new Map(energy.candidates.map(candidate=>[candidate.id,candidate]));
+    const projectBudget=ledger?projectEstimatedTripBudget:projectWholeTripBudget;
+    return boundedResponse(projectBudget({...assessment,plans:assessment.plans.map(plan=>{const prepared=preparedById.get(plan.candidateId);return {...plan,actions:plan.actions.map(action=>({...action,stopLabel:prepared.labels.get(action.stopId)})),timingRows:plan.timingRows.map(row=>({...row,stopLabel:row.stopId===null?prepared.metadata.roads[0].destinationLabel:prepared.labels.get(row.stopId)})),quotedStaysEnergyAndDeclaredCostCents:plan.cashCostCents,totalTripCostCents:null,...(ledger?{cashBreakdown:cashBreakdown(cashCandidates.get(plan.candidateId),plan),estimatedTripCashCents:plan.cashCostCents}:{})};}),
+      candidateContexts:rows.map(row=>({candidateId:row.input.id,...row.prepared.metadata,...(ledger?{expenses:normalizeTripExpenses(row.input.expenses)}:{}),stayQuotes:row.stayEvidence,tolls:row.toll,contextIssues:row.prepared.contextIssues,windowStatuses:{stops:row.prepared.timing.stops.map(stop=>({stopId:stop.stopId,status:stop.arrivalWindow.status})),destination:{status:row.prepared.timing.destinationWindow.status}},tollTimingStatus:row.stayStops.length?'multi-day-unverified':'initial-departure-estimate-only'})),
+      assessedAt:new Date(assessedAt).toISOString(),quoteExpiresAt:new Date(Math.min(...expiries)).toISOString(),pricingScope:'selected-stay-quotes-energy-assumptions-and-declared-costs-with-toll-estimates',recommendationScope:'selected-finite-itineraries-and-entered-constraints-only',excludedCostComponents:ledger?[]:['parking','meals'],...(ledger?{cashAccountingScope:'declared-trip-expenses-and-source-estimates',payableQuote:false}:{}),energyDataMode:rows.some(row=>row.prepared.metadata.evSessions)?'provider-ev-sessions-and-user-assumptions':rows.some(row=>row.prepared.metadata.fuelPrices)?'reported-fuel-prices-and-user-assumptions':'user-assumptions',...(rows.some(row=>row.prepared.metadata.fuelPrices)?{fuelPriceExpiresAt:fuelExpiries.length?new Date(Math.min(...fuelExpiries)).toISOString():null}:{}),...(rows.some(row=>row.prepared.metadata.evSessions)?{evSessionExpiresAt:evExpiries.length?new Date(Math.min(...evExpiries)).toISOString():null}:{}),bookingVerification:'not-booked',arrivalWindowVerification:'not-provider-verified',totalTripCostCents:null,fullProductReady:false,
+      disclosure:'Comparison covers only the selected finite provider roads, current whole-stay EUR rate evidence, entered energy purchases and additional declared stop obligations. Missing or unmatched quotes and tolls remain unknown. Energy purchases are counted once; consumed energy is not charged again. A complete-route toll estimate at the initial departure does not establish later-day tariffs: overnight candidates retain an unknown toll-timing obligation. '+(ledger?'Additional whole-trip meals, parking and other payments are counted once as declared; blank amounts remain unknown. ':'Parking and meals are excluded. ')+'Entered driving, rest and arrival windows are assumptions. No room is held or booked, and no whole-trip payable price or complete feasibility guarantee is established.'+(rows.some(row=>row.prepared.metadata.fuelPrices)?' Selected reported pump prices estimate only the entered purchase quantities; compatibility and additional fees are user declarations. This is not a payable or guaranteed future fuel price.':'')+(rows.some(row=>row.prepared.metadata.evSessions)?' Selected whole EV sessions retain unknown charging fees and arrival tariffs; declared capacity, compatibility and eligibility are not verified.':'')},rows[0].prepared.energy.ranking.maxCashCostCents));
   }
   return {compare};
 }

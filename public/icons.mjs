@@ -1,5 +1,6 @@
 /** Original interface symbols. Brand marks are sourced separately, never redrawn here. */
 const paths = {
+  wallet:'<path d="M20 7H5a2 2 0 0 1 0-4h13v4M3 5v14a2 2 0 0 0 2 2h15V7M20 11h-5v6h5"/><path d="M16 14h.1"/>',
   sound:'<path d="M11 4 6 8H3v8h3l5 4V4ZM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>',
   pause:'<path d="M8 4v16M16 4v16"/>',
   layers:'<path d="m3 7 9-5 9 5-9 5-9-5Zm0 5 9 5 9-5M3 17l9 5 9-5"/>',

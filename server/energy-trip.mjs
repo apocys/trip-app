@@ -158,6 +158,23 @@ export function projectWholeTripBudget(response,maxCashCostCents) {
     ...(Object.hasOwn(response,'destinationInstant')?{destinationInstant:null}:{})};
 }
 
+/** Cash estimate coverage for the opt-in expense ledger. Payable totals remain
+ * unknown; a scoped estimate never establishes a provider receipt or booking. */
+export function projectEstimatedTripBudget(response,maxCashCostCents){
+ const cap=maxCashCostCents??null,active=cap!==null;
+ if(active&&!integer(cap,0,1000000000))fail('Use a bounded whole-cent trip budget.');
+ const plans=response.plans.map(plan=>{
+  const known=Number.isSafeInteger(plan.estimatedTripCashCents)&&plan.estimatedTripCashCents>=0&&plan.estimatedTripCashCents===plan.cashCostCents&&plan.estimatedTripCashCents===plan.knownSubtotalCents&&Array.isArray(plan.unknownComponents)&&plan.unknownComponents.length===0;
+  return {...plan,estimatedTripCashCents:known?plan.estimatedTripCashCents:null,eligible:plan.eligible!==false&&known&&plan.constraintsComplete!==false,...(active?{budgetStatus:plan.knownSubtotalCents>cap?'exceeded':known?'within-estimated-costs':'unverified'}:{})};
+ });
+ const relevant=plans.filter(plan=>!active||plan.knownSubtotalCents<=cap),moneyComplete=relevant.length>0&&relevant.every(plan=>plan.estimatedTripCashCents!==null),completeComparable=response.completeComparable===true&&moneyComplete&&response.search?.exhaustive!==false;
+ const eligibleIds=new Set(plans.filter(plan=>plan.eligible).map(plan=>plan.planId));
+ const result={...response,plans,completeComparable,recommendedPlanId:completeComparable?response.recommendedPlanId:null,cheapestPlanId:completeComparable?response.cheapestPlanId:null,...(Array.isArray(response.frontiers)?{frontiers:response.frontiers.map(group=>({...group,planIds:group.planIds.filter(id=>eligibleIds.has(id))})).filter(group=>group.planIds.length)}:{})};
+ if(!active)return result;
+ const status=response.search?.exhaustive===false?'unverified':plans.length&&plans.every(plan=>plan.knownSubtotalCents>cap)?'exceeded':moneyComplete?'within-estimated-costs':'unverified';
+ return {...result,budget:{maxCashCostCents:cap,status,scope:'whole-trip-cash'},recommendationBasis:'cash-budget-'+status,...(!completeComparable&&Object.hasOwn(response,'destinationInstant')?{destinationInstant:null}:{})};
+}
+
 export function boundedResponse(response) {
   const size=value=>Buffer.byteLength(JSON.stringify(value));
   if(size(response)<=OUTPUT_LIMIT)return response;

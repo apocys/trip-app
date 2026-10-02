@@ -1,6 +1,7 @@
 import { validPoint } from './locations.mjs';
 import {normalizeTripStops,tripWaypointPoints} from './trip-stops.mjs';
 import {normalizeTripSchedule} from './trip-schedule.mjs';
+import {normalizeTripExpenses} from './trip-expenses.mjs';
 const key='miloroute.road-drafts.v1';
 export function validRoadSnapshot(snapshot) {
   try {
@@ -25,6 +26,9 @@ function preferencesForStorage(request) {
 function scheduleForStorage(snapshot,stops) {
   try {return Object.hasOwn(snapshot,'schedule')?{schedule:normalizeTripSchedule(snapshot.schedule,stops)}:{};}catch{return {};}
 }
+function expensesForStorage(snapshot) {
+  try{return Object.hasOwn(snapshot,'expenses')?{expenses:normalizeTripExpenses(snapshot.expenses)}:{};}catch{return {};}
+}
 /** Explicit device-local history stores roads and user notes, never provider quotes, tickets or calculated arrival times. */
 export function roadSnapshotForStorage(snapshot) {
   if(!validRoadSnapshot(snapshot))throw new TypeError('Invalid road snapshot.');
@@ -33,7 +37,7 @@ export function roadSnapshotForStorage(snapshot) {
   const source={};
   for(const key of ['name','attribution'])if(typeof result.source?.[key]==='string'&&result.source[key].length<=1000)source[key]=result.source[key];
   for(const key of ['url','fixMapUrl','termsUrl']){const url=publicSourceUrl(result.source?.[key]);if(url)source[key]=url;}
-  return {origin:point(snapshot.origin),destination:point(snapshot.destination),stops,...scheduleForStorage(snapshot,stops),selectedRouteId:snapshot.selectedRouteId,result:{status:'ready',dataMode:'provider-reference',waypoints:tripWaypointPoints(stops),routes:result.routes.map(route=>({id:route.id,distanceMeters:route.distanceMeters,durationSeconds:route.durationSeconds,geometry:{type:'LineString',coordinates:route.geometry.coordinates.map(coordinates=>[...coordinates])},...(Array.isArray(route.legs)?{legs:route.legs.map(leg=>({distanceMeters:leg.distanceMeters,durationSeconds:leg.durationSeconds}))}:{}),tolls:{status:'unknown',costCents:null},fuelCostCents:null,chargingCostCents:null})),source,fetchedAt:typeof result.fetchedAt==='string'?result.fetchedAt:null,disclosure:typeof result.disclosure==='string'?result.disclosure.slice(0,2000):'',snappedPoints:Array.isArray(result.snappedPoints)?result.snappedPoints.slice(0,10).map(value=>value&&validPoint({label:'point',coordinates:value.coordinates})?{coordinates:[...value.coordinates],distanceMeters:Number.isFinite(value.distanceMeters)&&value.distanceMeters>=0?value.distanceMeters:null}:null):[]}};
+  return {origin:point(snapshot.origin),destination:point(snapshot.destination),stops,...scheduleForStorage(snapshot,stops),...expensesForStorage(snapshot),selectedRouteId:snapshot.selectedRouteId,result:{status:'ready',dataMode:'provider-reference',waypoints:tripWaypointPoints(stops),routes:result.routes.map(route=>({id:route.id,distanceMeters:route.distanceMeters,durationSeconds:route.durationSeconds,geometry:{type:'LineString',coordinates:route.geometry.coordinates.map(coordinates=>[...coordinates])},...(Array.isArray(route.legs)?{legs:route.legs.map(leg=>({distanceMeters:leg.distanceMeters,durationSeconds:leg.durationSeconds}))}:{}),tolls:{status:'unknown',costCents:null},fuelCostCents:null,chargingCostCents:null})),source,fetchedAt:typeof result.fetchedAt==='string'?result.fetchedAt:null,disclosure:typeof result.disclosure==='string'?result.disclosure.slice(0,2000):'',snappedPoints:Array.isArray(result.snappedPoints)?result.snappedPoints.slice(0,10).map(value=>value&&validPoint({label:'point',coordinates:value.coordinates})?{coordinates:[...value.coordinates],distanceMeters:Number.isFinite(value.distanceMeters)&&value.distanceMeters>=0?value.distanceMeters:null}:null):[]}};
 }
 export function validRoadPreferences(request) {
   const party=request?.party,vehicle=request?.vehicle,prefs=request?.preferences;

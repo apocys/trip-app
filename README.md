@@ -155,3 +155,5 @@ Precise charging now also offers **Along this road**: bounded sampled directory 
 Precise [overnight areas](docs/OVERNIGHT-AREAS.md) follow reported driving-time targets when complete source guidance is usable. Distance-only fallback keeps daily hours unknown; traffic, rest, hotel detours and arrivals still require separate checks.
 
 Fresh hotel results can prepare up to three full trip alternatives for the same planned night. Choose properties, prepare roads, compare and explicitly Apply; the active trip stays unchanged during preparation. [Overnight alternative flow and limits](docs/OVERNIGHT-ALTERNATIVES.md).
+
+[Trip expense accounting](docs/TRIP-EXPENSES.md) covers declared additional payments, scoped estimated cash and saved history.
