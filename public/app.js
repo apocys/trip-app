@@ -47,6 +47,8 @@ import {icon,hydrateIcons} from './icons.mjs';
 import {hydrateMilo,setMiloState,resetMilo,playMiloWelcome,setMiloPaused,releaseMilo} from './motion.mjs';
 import {propertyPhoto,providerBrands,watchVisualFallbacks} from './provider-visuals.mjs';
 import {readRoadDrafts,saveRoadDraft,deleteRoadDraft,clearRoadDrafts} from './route-drafts.mjs';
+import {createTravellerProfile} from './traveller-profile-ui.mjs';
+import {normalizeTravellerProfile} from './traveller-profiles.mjs';
 
 /** @typedef {ReturnType<typeof import('../shared/planner.mjs').planTrip>} PlanResponse */
 /** @typedef {typeof import('./data/places.json')} PlacesData */
@@ -78,6 +80,7 @@ let precisePlanner;
 let visuals = null;
 let mobile;
 let breakReminder;
+let travellerProfile;
 let livePlanner,evQuotes,tripStops,tripSchedule,energyPlanner,fuelSearch,fuelDetours,driving,stayComparison,areaComparison,itineraryComparison,chargingComparison,overnightAlternatives,overnightJourneys,fuelJourneys,chargingJourneys,tripExpenses;
 let handoffs=null;
 let chargingController = null;
@@ -310,6 +313,7 @@ function showView(view) {
 }
 function translate() {
   breakReminder?.render();
+  travellerProfile?.render();
   document.documentElement.lang = language;
   document.querySelectorAll('[data-i18n]').forEach(node => { node.textContent = t(/** @type {HTMLElement} */ (node).dataset.i18n); });
   element('language-switch').textContent = language === 'en' ? 'FR' : 'EN';
@@ -644,6 +648,17 @@ control('departureDate').value = defaultDate();
 updateRange(); renderSaved();
 void loadPlaces();
 initializePreciseExperience();
+travellerProfile=createTravellerProfile({buttons:[element('traveller-profile-button'),element('saved-profile-button')],dialog:/** @type {HTMLDialogElement} */(element('traveller-profile-dialog')),getLanguage:()=>language,getCurrent:()=>{
+  const request=formRequest(),draft=energyPlanner.snapshotDraft(),energy=Object.fromEntries(['capacity','reserve','consumption','minimum','timeValue','maxExtra'].map(key=>[key,draft[key]]));
+  const profile=normalizeTravellerProfile({version:1,name:'Profile',party:request.party,vehicle:{kind:request.vehicle.kind,energy:{}},preferences:request.preferences});
+  profile.vehicle.energy=energy;return profile;
+},onApply:profile=>{
+  // Reuse only declarations. Addresses, dates, stops and reservations stay trip-specific.
+  const request=formRequest();fillForm({...request,party:profile.party,vehicle:{kind:profile.vehicle.kind},preferences:profile.preferences});
+  energyPlanner.applyProfile(profile.vehicle.energy??{});showView('planner');updateRange();precisePlanner.render();tripStops.render();tripSchedule.render();refreshEnergyContext();livePlanner.render();fuelSearch.refreshContext();fuelDetours.sync();refreshChargingContext();renderPlaces();renderServices();return true;
+},onEditOptions:()=>{
+  showView('planner');const panel=/** @type {HTMLDetailsElement} */(element('trip-preferences'));panel.open=true;panel.scrollIntoView({block:'center',behavior:'auto'});control('vehicle').focus({preventScroll:true});
+},onFeedback:message=>toast(message)});
 initializeMobileExperience();
 if(matchMedia('(max-width:800px)').matches)setSheetExpanded(false);
 

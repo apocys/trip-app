@@ -15,6 +15,8 @@ A road-trip companion built around better driving days, worthwhile breaks and a 
 
 ![Miloroute map-led road preview — trip costs remain unconfirmed](docs/assets/preview.png)
 
+**Saved preferences:** keep party, food/stay needs, budgets and reusable vehicle-energy assumptions on this device. Reuse explicitly from the planner or Saved; check starting energy for every trip. [Scope and verification](docs/TRAVELLER-PROFILES.md). Easy mode and one-click generation remain planned.
+
 ## The full document
 
 Start with the [product specification](docs/PRODUCT.md), then the [architecture and implementation plan](docs/ARCHITECTURE.md).

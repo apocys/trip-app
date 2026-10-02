@@ -746,6 +746,7 @@ export function createRouteMap(container, options = {}) {
   document.querySelectorAll('.journey-panel,.journey-content,.bottom-nav').forEach(node=>overlayObserver.observe(node));
   schedule();
   return {
+    refreshLabels:()=>schedule(),
     setActive(value) {active=Boolean(value);if(!active){clearStopSelection();pendingDiscoveryFocus=null;discoveries=[];selectedDiscoveryId='';focusedDiscoveryId='';syncDiscoveries();pickTarget=null;container.classList.remove('route-map--picking');if(driving.active)resetDriving();}fit();},
     setDiscoveries(items,{selectedId='',fit:fitResults=false}={}) {
       if(destroyed)return;

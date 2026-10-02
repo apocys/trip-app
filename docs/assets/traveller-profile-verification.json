@@ -1,0 +1,122 @@
+{
+  "status": "passed",
+  "checkedAt": "2026-10-02T21:55:07.805Z",
+  "scope": "TEST ONLY served local traveller/vehicle profile workflow; synthetic geography, no live provider/GPS/native-phone/booking proof",
+  "sourceHashes": {
+    "public/map.mjs": "f354cc4e087be38979b9235862a4899d110d15a47ce82f41bbe46099697343c7",
+    "public/locations.mjs": "f95870a09314da00ba67762c557a9b29244aec507b944ccf6b47d4f79c91b765",
+    "public/sw.js": "ef094c95e991ff088311c4f3ee2b4dd30a014a59d006c3f3fbbda0a0acc5ed65",
+    "public/app.js": "57555271fb08afca5a539218ca3a8cdab2c1918e00247f5584c62066d1a585cb",
+    "public/index.html": "63effec72a71378e1c9fd5df02bb2e1b1bb088184d8c9c8123af8693d5f128f9",
+    "public/energy-plan-ui.mjs": "3a96a9a627e93d097013f542fc70f1a25aa9245b1338eb6cffe7c0cda9e57586",
+    "public/traveller-profiles.mjs": "d79a099cd90a104f2076ca561c0d87f2f60ad1e02c4fa2c10a35f447379b8e08",
+    "public/traveller-profile-ui.mjs": "e94f8370bdf30700b1ea86c1c5eba33da189f77407b85dd0cc499b83c12e6336",
+    "public/traveller-profile-i18n.mjs": "bdf9d3d05a6a5fef74eceea985b21838871780beb14671e51c74e7298cf9bdbe",
+    "public/traveller-profile.css": "7708ff342b7503c23419a787c6115d1327f1bae227f4607cfad35731052b6f71",
+    "scripts/traveller-profile-browser-check.mjs": "48c8a358f56eb66c28c890a20fc7fd244b6d34023e8597bd78a75f2884a4d687"
+  },
+  "checks": [
+    {
+      "name": "Explicit save, reload, apply, edit and deletion \u00b7 en 320px",
+      "result": "pass",
+      "evidence": {
+        "startingEnergyCleared": true,
+        "noAutoApply": true,
+        "tripDateAddressesAndConfirmedStayPreserved": true,
+        "providerCallsOnReuse": 0,
+        "lateEnergyRejected": false
+      }
+    },
+    {
+      "name": "Explicit save, reload, apply, edit and deletion \u00b7 en 390px",
+      "result": "pass",
+      "evidence": {
+        "startingEnergyCleared": true,
+        "noAutoApply": true,
+        "tripDateAddressesAndConfirmedStayPreserved": true,
+        "providerCallsOnReuse": 0,
+        "lateEnergyRejected": true
+      }
+    },
+    {
+      "name": "Explicit save, reload, apply, edit and deletion \u00b7 en 1440px",
+      "result": "pass",
+      "evidence": {
+        "startingEnergyCleared": true,
+        "noAutoApply": true,
+        "tripDateAddressesAndConfirmedStayPreserved": true,
+        "providerCallsOnReuse": 0,
+        "lateEnergyRejected": false
+      }
+    },
+    {
+      "name": "Explicit save, reload, apply, edit and deletion \u00b7 fr 320px",
+      "result": "pass",
+      "evidence": {
+        "startingEnergyCleared": true,
+        "noAutoApply": true,
+        "tripDateAddressesAndConfirmedStayPreserved": true,
+        "providerCallsOnReuse": 0,
+        "lateEnergyRejected": false
+      }
+    },
+    {
+      "name": "Explicit save, reload, apply, edit and deletion \u00b7 fr 390px",
+      "result": "pass",
+      "evidence": {
+        "startingEnergyCleared": true,
+        "noAutoApply": true,
+        "tripDateAddressesAndConfirmedStayPreserved": true,
+        "providerCallsOnReuse": 0,
+        "lateEnergyRejected": false
+      }
+    },
+    {
+      "name": "Explicit save, reload, apply, edit and deletion \u00b7 fr 1440px",
+      "result": "pass",
+      "evidence": {
+        "startingEnergyCleared": true,
+        "noAutoApply": true,
+        "tripDateAddressesAndConfirmedStayPreserved": true,
+        "providerCallsOnReuse": 0,
+        "lateEnergyRejected": false
+      }
+    },
+    {
+      "name": "Language switch, changed profile, invalid current trip, future version and denied storage",
+      "result": "pass",
+      "evidence": {
+        "unsavedFieldsPreserved": true,
+        "failedApplyUnchanged": true,
+        "failedSaveNotClaimed": true
+      }
+    }
+  ],
+  "errors": [],
+  "calls": {
+    "roads": 18,
+    "geocodes": 30,
+    "localStopAssessments": 24,
+    "localEnergyAssessments": 1,
+    "unexpected": []
+  },
+  "paidCalls": 0,
+  "bookingCalls": 0,
+  "screenshots": [
+    {
+      "originalCapture": "profile-start-fr-320.png",
+      "artifact": "traveller-profile-entry-fr-320.png",
+      "sha256": "0a598ceda24595e65e59734d0be8bbfbb3a826188614396ee614828d16e068e1"
+    },
+    {
+      "originalCapture": "profile-reuse-fr-390.png",
+      "artifact": "traveller-profile-reuse-fr-390.png",
+      "sha256": "d395cecee4c67da99dc0b644f3d474d087b50c933cfd4472f69556f15db0fe31"
+    },
+    {
+      "originalCapture": "profile-energy-review-en-320.png",
+      "artifact": "traveller-profile-energy-review-en-320.png",
+      "sha256": "756ae3bc5fa183cf5fa0dca8223cb5c4b0621f5c2daa247d3f788c70fa95ada2"
+    }
+  ]
+}
