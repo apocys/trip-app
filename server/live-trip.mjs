@@ -84,7 +84,7 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
     if(!route)error('Choose a road from the current preview.');
     const deadline=stayRoadDeadline(routes.get(input.quoteToken));
     let suggestions;try{suggestions=suggestedRoadStops(route,{maxDailyDrivingHours:input.maxDailyDrivingHours,departureDate:input.departureDate});}catch{error('Choose a valid driving day and departure date.');}
-    return {status:'ready',anchors:suggestions.map(anchor=>({...anchor,anchorToken:put(anchors,{coordinates:anchor.coordinates,roadToken:input.quoteToken,routeId:input.routeId},deadline),anchorExpiresAt:new Date(deadline).toISOString()})),disclosure:'Approximate areas along the reported road, spaced by distance. Driving times, hotel detours, rest stops and arrival hours are not verified.'};
+    return {status:'ready',anchors:suggestions.map(anchor=>({...anchor,anchorToken:put(anchors,{coordinates:anchor.coordinates,roadToken:input.quoteToken,routeId:input.routeId},deadline),anchorExpiresAt:new Date(deadline).toISOString()})),disclosure:suggestions.some(anchor=>anchor.planningBasis==='provider-step-time')?'Approximate areas balanced by reported step driving time. Within-step times are interpolated; traffic, hotel detours, rest stops and arrival hours are not verified.':suggestions.length===1?'Destination area with reported total driving time. Traffic, hotel detours, rest stops and arrival hours are not verified.':'Approximate areas spaced by distance. Daily driving times are unknown; traffic, hotel detours, rest stops and arrival hours are not verified.'};
   }
   async function hotelSearch(input) {
     exactKeys(input,['anchorToken','checkin','checkout','adults','children','rooms','guestNationality','radiusKm']);

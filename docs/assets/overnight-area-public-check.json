@@ -1,0 +1,102 @@
+{
+  "scope": "Development reference-source check on public landmarks; no hotel, paid provider, GPS, live navigation or production service.",
+  "checkedAt": "2026-10-02T05:51:22.674Z",
+  "inputs": {
+    "origin": {
+      "label": "Place Bellecour, Lyon",
+      "coordinates": [
+        4.831662,
+        45.757597
+      ]
+    },
+    "destination": {
+      "label": "Place Castellane, Marseille",
+      "coordinates": [
+        5.383658,
+        43.285993
+      ]
+    }
+  },
+  "status": "ready",
+  "source": {
+    "name": "OSRM · FOSSGIS reference server",
+    "url": "https://routing.openstreetmap.de/about.html",
+    "attribution": "© OpenStreetMap contributors · OSRM · FOSSGIS",
+    "fixMapUrl": "https://www.openstreetmap.org/fixthemap"
+  },
+  "traffic": "unknown",
+  "providerMode": "reference",
+  "selectedRoad": {
+    "id": "route-087b5b3a35fb8e3a5b9e",
+    "distanceMeters": 314266,
+    "durationSeconds": 12371,
+    "geometryPoints": 4143,
+    "guidanceStatus": "ready",
+    "steps": 24,
+    "sha256": "b2a3c3700a849329a1fa77a6b69e1a06ed0a06ca4256602efb7a2b703ea854bb"
+  },
+  "options": {
+    "maxDailyDrivingHours": 2,
+    "departureDate": "2026-10-03"
+  },
+  "areas": [
+    {
+      "day": 1,
+      "kind": "overnight-anchor",
+      "coordinates": [
+        4.7507105710495106,
+        44.43986624093923
+      ],
+      "checkin": "2026-10-03",
+      "checkout": "2026-10-04",
+      "planningBasis": "provider-step-time",
+      "estimatedDrivingSeconds": 6186,
+      "detourStatus": "unverified",
+      "approximate": true
+    },
+    {
+      "day": 2,
+      "kind": "destination",
+      "coordinates": [
+        5.38407,
+        43.285891
+      ],
+      "checkin": "2026-10-04",
+      "checkout": "2026-10-05",
+      "planningBasis": "provider-step-time",
+      "estimatedDrivingSeconds": 6185,
+      "detourStatus": "unverified",
+      "approximate": true
+    }
+  ],
+  "distanceFallback": [
+    {
+      "day": 1,
+      "kind": "overnight-anchor",
+      "coordinates": [
+        4.761889982314622,
+        44.46479410162619
+      ],
+      "checkin": "2026-10-03",
+      "checkout": "2026-10-04",
+      "planningBasis": "distance-only",
+      "estimatedDrivingSeconds": null,
+      "detourStatus": "unverified",
+      "approximate": true
+    },
+    {
+      "day": 2,
+      "kind": "destination",
+      "coordinates": [
+        5.38407,
+        43.285891
+      ],
+      "checkin": "2026-10-04",
+      "checkout": "2026-10-05",
+      "planningBasis": "distance-only",
+      "estimatedDrivingSeconds": null,
+      "detourStatus": "unverified",
+      "approximate": true
+    }
+  ]
+}

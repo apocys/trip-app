@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createLivePlanner,liveHotelRoadContext,liveHotelQuoteExpiry} from '../public/live-planner.mjs';
+import {createLivePlanner,liveHotelRoadContext,liveHotelQuoteExpiry,liveAnchorDrivingTime} from '../public/live-planner.mjs';
 import {retainItineraryHotelQuotes} from '../public/itinerary-comparison-ui.mjs';
 
 const START=100000,iso=value=>new Date(value).toISOString();
@@ -104,4 +104,14 @@ test('a quote already expired on arrival never renders or enters the rate collec
 
 test('a shorter detail deadline clears cards and cancels an in-flight detail fetch',async context=>{
  const h=harness(context);await settle();h.replies['/api/hotels/search']=()=>({...rates(),detailExpiresAt:iso(START+500)});h.submit();await settle();const held=deferred();h.replies['/api/hotels/detail']=()=>held.promise;h.click('liveDetail');await settle();const pending=h.calls.at(-1);context.mock.timers.tick(500);assert.equal(pending.signal.aborted,true);assert.equal(h.container.querySelector('[data-live-hotel-results]').html,'');held.resolve({status:'ready',hotel:{id:'hotel-one',phone:'+33123456789'}});await settle();assert.equal(h.quotes.filter(row=>row.data?.hotels?.[0]?.phone).length,0);assert.equal(h.container.querySelector('[data-live-status="hotels"]').html,'liveRefresh');
+});
+
+test('overnight driving labels require an explicit compatible source timing basis',()=>{
+  const anchor={planningBasis:'provider-step-time',estimatedDrivingSeconds:18000,kind:'overnight',day:1};
+  assert.equal(liveAnchorDrivingTime(anchor),'≈5h00');
+  assert.equal(liveAnchorDrivingTime({...anchor,estimatedDrivingSeconds:3599}),'≈1h00');
+  for(const update of [{planningBasis:'distance-only'},{planningBasis:undefined},{estimatedDrivingSeconds:null},{estimatedDrivingSeconds:NaN},{estimatedDrivingSeconds:-1},{estimatedDrivingSeconds:1.5},{estimatedDrivingSeconds:10000000}])assert.equal(liveAnchorDrivingTime({...anchor,...update}),null);
+  assert.equal(liveAnchorDrivingTime({...anchor,planningBasis:'route-total'}),null);
+  assert.equal(liveAnchorDrivingTime({...anchor,planningBasis:'route-total',kind:'destination',day:2}),null);
+  assert.equal(liveAnchorDrivingTime({...anchor,planningBasis:'route-total',kind:'destination',day:1}),'≈5h00');
 });

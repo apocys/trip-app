@@ -1,0 +1,95 @@
+{
+  "status": "pass",
+  "testOnly": true,
+  "verifiedAt": "2026-10-02T05:58:38.926Z",
+  "scope": "Actual served createApp/livePlanner with synthetic provider-step geography and hotel suppliers",
+  "clock": "Real elapsed wall clock; no clock replacement",
+  "upstreamCalls": 0,
+  "physicalDeviceTest": false,
+  "checks": [
+    {
+      "name": "Unequal provider-step timing drives the issued hotel-search area",
+      "result": "pass",
+      "evidence": "Ten reported hours are balanced into two five-hour days. The first short portion takes eight hours and the longer second portion two; the issued five-hour area lies5/8 through the first portion, rather than halfway by distance. One explicit hotel query uses that exact server-issued area and dates; the client sends only its opaque anchor ticket."
+    },
+    {
+      "name": "Departure dates and daily limits revoke rates and refetch only free areas",
+      "result": "pass",
+      "evidence": "Date edits replace anchor tickets/dates and clear visible old rates; a deliberate new search uses the edited date. Changing the daily maximum6→4 rebalances ten hours into three3h20 areas on the same source road. These edits issue no automatic hotel search or road-provider request."
+    },
+    {
+      "name": "Bilingual compact time-based area controls",
+      "result": "pass",
+      "evidence": "EN/FR320/390/1440 screenshots show the actual served hotel panel and TEST ONLY banner, source-time labels, dates and short disclosure. Controls have44px unobscured targets, and native date inputs stay inside their field bounds with full rows at320px. Extra320pxfooter screenshots show the disclosure and action. No coordinate text or horizontal overflow, with reduced motion enabled."
+    },
+    {
+      "name": "Distance-only fallback has no invented per-day driving time",
+      "result": "pass",
+      "evidence": "The same preview with missing step timing retains approximate distance-spaced hotel areas and dates. Both returned per-day times are null; overnight and destination options display no approximate hours, and the selected-area disclosure says daily driving remains unconfirmed. Selection and language changes issue no hotel search."
+    },
+    {
+      "name": "Single-day route uses its reported total rather than claiming segment timing",
+      "result": "pass",
+      "evidence": "A reported five-hour road with a six-hour limit has exactly one destination area, basisroute-total and five-hour estimate. It retains the actual destination coordinate and a separate total-driving disclosure."
+    },
+    {
+      "name": "Original road lifetime still bounds timing-derived area tickets",
+      "result": "pass",
+      "evidence": "With a source originally fetched14m56s ago, actual elapsed expiry disables the hotel form. Submitted stale UI and exact old HTTP anchor ticket produce zero supplier calls; the anchor deadline is the original source deadline, rather than the fresh route-ticket issuance."
+    }
+  ],
+  "counts": {
+    "groups": 6,
+    "hotelSupplierQueries": 2,
+    "geographyRoadQueries": 4,
+    "areaHttpQueries": 8,
+    "hotelHttpQueries": 2,
+    "blockedExternalImageryRequests": 201
+  },
+  "sourceHashes": {
+    "shared/road-stops.mjs": "f7dd4f10c434d8cbbea7a968ea3bb39408af11bb249bd1bd98dc57cf71f1a439",
+    "server/live-trip.mjs": "f538eae03ba0c524864bb1802266b1dcbdde7e88768205f45fe1be95e5fddc2a",
+    "server/app.mjs": "cbc6c8e07f8ec3296fbc0135917f2717b6e9d3c3eedfd1fb4c558ddc32aa78ec",
+    "public/live-planner.mjs": "8a02069098d713c5ae22271729b1ae1686422ae135e9ebf054eebb79a8f158e0",
+    "public/live-i18n.mjs": "00c52bb804d46bc77503a11672f5640003a219ffe3e5bf4ae941cc39809763ad",
+    "public/app.js": "049cd4603f51e7720106ef689a593e1ba2c008283770d21e4c07c3deb447dc7b",
+    "public/live-planner.css": "7a1e73d945ba6bfec8998c776e6115bdcf36d7461bcd12e9dd90411bea2327b6",
+    "public/app-shell.css": "5fa941c99fa8a54d1474b558969c89cf60aaa2dfe8d03d246ba3a0f0a3a436a8",
+    "scripts/overnight-area-browser-check.mjs": "a4eeb2a8bc1f707381f50d8b56e5ec9b8e6437414dbb803513bc6718fc4b7264"
+  },
+  "errors": [],
+  "screenshots": [
+    "overnight-area-timed-en-320.png",
+    "overnight-area-timed-en-320-footer.png",
+    "overnight-area-timed-en-390.png",
+    "overnight-area-timed-en-1440.png",
+    "overnight-area-timed-fr-320.png",
+    "overnight-area-timed-fr-320-footer.png",
+    "overnight-area-timed-fr-390.png",
+    "overnight-area-timed-fr-1440.png",
+    "overnight-area-distance-en-320.png",
+    "overnight-area-distance-en-320-footer.png",
+    "overnight-area-distance-en-390.png",
+    "overnight-area-distance-en-1440.png",
+    "overnight-area-distance-fr-320.png",
+    "overnight-area-distance-fr-320-footer.png",
+    "overnight-area-distance-fr-390.png",
+    "overnight-area-distance-fr-1440.png"
+  ],
+  "validation": {
+    "typecheck": "pass",
+    "sourceHashesUnchangedDuringBrowserRun": true,
+    "sourceHashesRecheckedBeforeCopy": true
+  },
+  "layoutRegression": {
+    "red": {
+      "language": "en",
+      "viewportWidth": 320,
+      "field": "live-checkin",
+      "inputWidth": 166,
+      "fieldWidth": 126,
+      "overflowPixels": 40
+    },
+    "green": "Native date fields stay inside parent bounds at all six language/width combinations; full rows at320px, with16 current screenshots."
+  }
+}

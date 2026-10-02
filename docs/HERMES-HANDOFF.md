@@ -290,3 +290,8 @@ Android now tries the standard installed package, then the official direct-downl
 ## Service-area planning acceptance
 
 Follow [the source and routing contract](SERVICE-AREA-PLANNING.md). Test a sourced card → explicit address choice → place/direction review → comparison → ordered break insertion → road recheck → every external navigation part/leg. Verify the actual motorway entrance and carriageway on supported phones. A selected geocoder point or a successful router does not certify service-area identity or access. Compare uses the configured routing quota; contact/source metadata follows only a bound original point or actual published address. No new service-area account or dependency is required for the pilot directory flow.
+
+
+## Overnight area timing acceptance
+
+Read [OVERNIGHT-AREAS.md](OVERNIGHT-AREAS.md) and run `scripts/overnight-area-browser-check.mjs` alongside retained live, hotel freshness and stay comparison checks. Inspect unequal-speed source roads: the hotel query must use the issued reported-time area, not a distance midpoint. Missing/incoherent guidance must show distance-based areas without daily hours. Check EN/FR, alternate days, departure-date/daily-limit changes and original source expiry; no paid inventory request should happen before Find stays. Verify actual property access, hotel detours, rest, later-day traffic and the entered timetable separately. No new provider subscription is required to calculate areas; the current public check used the development OSRM reference source and proves neither production nor phone acceptance.

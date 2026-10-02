@@ -1,0 +1,11 @@
+{
+  "score": 94,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "At 320 px, date fields use separate full-width rows to preserve native calendar controls; wider layouts retain two columns.",
+    "Fixture imagery is deliberately blocked, so screenshots show road markers and an unavailable-tiles helper instead of provider map tiles."
+  ],
+  "suggestions": [],
+  "reasoning": "The final bilingual controls match the established map-led sheet, Milo artwork, green icons and compact typography. Dates are contained and readable, and separate narrow-screen footer captures confirm the short basis disclosure and action are reachable."
+}
