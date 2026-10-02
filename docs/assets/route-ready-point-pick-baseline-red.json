@@ -1,0 +1,31 @@
+{
+  "status": "expected-failure",
+  "testOnly": true,
+  "observedAt": "2026-10-02T11:20:17.928Z",
+  "scope": "Actual normal route-ready two stays and break; no app-state injection",
+  "viewport": {
+    "width": 320,
+    "height": 1000
+  },
+  "language": "en",
+  "endpoint": "origin",
+  "activation": "pointer",
+  "pickingEntered": false,
+  "buttonVisibleAfterFocus": false,
+  "buttonPressed": "false",
+  "counts": {
+    "api": 11,
+    "roads": 3,
+    "hotels": 2,
+    "geocodes": 3,
+    "details": 0,
+    "comparisons": 0,
+    "unexpected": 0,
+    "gps": 0
+  },
+  "runtimeErrors": [],
+  "resourceErrors": [],
+  "privateTickets": "Not included",
+  "physicalDeviceTest": false,
+  "externalImagery": "Blocked"
+}

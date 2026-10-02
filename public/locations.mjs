@@ -104,6 +104,15 @@ export function createPrecisePlanner({t,getLanguage,getPreferences,onBusy,onChan
   });
   document.querySelectorAll('[data-lookup-point]').forEach(button=>button.addEventListener('click',()=>{void lookup(/** @type {HTMLElement} */(button).dataset.lookupPoint);}));
   document.querySelectorAll('[data-pick-point]').forEach(button=>button.addEventListener('click',()=>{pickTarget=pickTarget===/** @type {HTMLElement} */(button).dataset.pickPoint?null:/** @type {HTMLElement} */(button).dataset.pickPoint;map.setPickTarget(pickTarget);renderPickButtons();document.getElementById('road-map').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}));
+  document.addEventListener('keydown',event=>{
+    if(event.key!=='Escape'||!pickTarget||event.defaultPrevented)return;
+    const alerts=document.getElementById('notifications-panel');
+    if(document.querySelector('dialog[open]')||alerts&&!alerts.hidden)return;
+    const key=pickTarget;event.preventDefault();stopPicking();
+    const button=document.querySelector(`[data-pick-point="${key}"]`);
+    const target=button instanceof HTMLElement&&button.getClientRects().length?button:document.querySelector('#road-map .route-map__viewport');
+    if(target instanceof HTMLElement)target.focus({preventScroll:true});
+  });
 
   function chosenRoute() {return result?.routes.find(route=>route.id===selectedId)??result?.routes[0]??null;}
   function render({notify=true}={}) {

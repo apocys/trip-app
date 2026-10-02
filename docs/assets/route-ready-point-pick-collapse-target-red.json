@@ -1,0 +1,12 @@
+{
+  "status": "expected-failure",
+  "testOnly": true,
+  "observedAt": "2026-10-02T11:55:40.897Z",
+  "kind": "short-portrait-after-save-collapse",
+  "widthPx": 356,
+  "heightPx": 39,
+  "x": 17,
+  "y": 374,
+  "centerUnobstructed": true,
+  "computedMinHeight": "38px"
+}

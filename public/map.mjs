@@ -656,7 +656,13 @@ export function createRouteMap(container, options = {}) {
     const rect=viewport.getBoundingClientRect();
     const overlays=[...document.querySelectorAll('.journey-sidebar,.journey-panel,.journey-content,.bottom-nav')].filter(node=>!/** @type {HTMLElement} */(node).hidden).map(node=>node.getBoundingClientRect());
     const insets=safeMapInsets(rect,overlays);
-    container.style?.setProperty?.('--map-safe-top',`${insets.top}px`);
+    const layoutHost=container.closest?.('.workspace')??container;
+    /** @type {HTMLElement} */(layoutHost).style?.setProperty?.('--map-safe-top',`${insets.top}px`);
+    // Source controls need their actual clearance, independently of camera
+    // inset clamping and the sheet that consumes this CSS variable.
+    const searchBoxes=[...document.querySelectorAll('.journey-panel')].map(node=>node.getBoundingClientRect());
+    const searchBottom=Math.max(0,...searchBoxes.filter(box=>box.width>0&&box.height>0&&box.bottom>rect.top&&box.top<rect.bottom).map(box=>Math.min(box.bottom,rect.bottom)-rect.top+12));
+    /** @type {HTMLElement} */(layoutHost).style?.setProperty?.('--map-search-bottom',`${searchBottom}px`);
     const width=viewport.clientWidth,height=viewport.clientHeight,camera=driving.active?drivingMapFrame(width,height,false):{width,height};
     const size=tileSizeFor(camera.width,camera.height);
     const bounds = fitCoordinates(points,Math.max(96,width-insets.left-insets.right),Math.max(96,height-insets.top-insets.bottom),24,size);

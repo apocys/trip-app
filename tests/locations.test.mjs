@@ -79,7 +79,7 @@ test('corrupt saved preferences are excluded before the reopening handler can re
 // A small DOM surface exercises planner state and asynchronous provider races.
 // It intentionally never renders tiles or asks the operating system for GPS.
 function plannerDom() {
- const globals=['document','requestAnimationFrame','cancelAnimationFrame','ResizeObserver','matchMedia','fetch'];
+ const globals=['document','HTMLElement','requestAnimationFrame','cancelAnimationFrame','ResizeObserver','matchMedia','fetch'];
  const originals=new Map(globals.map(key=>[key,Object.getOwnPropertyDescriptor(globalThis,key)]));
  class Node {
   constructor(){this.value='';this.hidden=false;this.dataset={};this.listeners=new Map();this.attributes=new Map();this.children=[];this.clientWidth=600;this.clientHeight=400;this.classList={add(){},remove(){},toggle(){}};this.style={};this.innerHTML='';this.textContent='';}
@@ -90,9 +90,10 @@ function plannerDom() {
   append(...nodes){this.children.push(...nodes);}
   replaceChildren(...nodes){this.children=nodes;}
   remove(){}
-  focus(){}
+  focus(){document.activeElement=this;document.fire?.('focusin',{target:this});}
   scrollIntoView(){}
   getBoundingClientRect(){return this.box??{left:0,top:0,right:this.clientWidth,bottom:this.clientHeight,width:this.clientWidth,height:this.clientHeight};}
+  getClientRects(){return this.hidden?[]:[this.getBoundingClientRect()];}
   fire(type,detail={}){return this.listeners.get(type)?.({preventDefault(){},...detail});}
  }
  const ids=new Map(['location-origin','location-destination','origin-matches','destination-matches','origin-confirmed','destination-confirmed','road-options','road-details','road-map'].map(id=>[id,new Node()]));
@@ -101,10 +102,45 @@ function plannerDom() {
  const overlays=[new Node(),new Node()];
  const pickButtons=['origin','destination'].map(key=>{const button=new Node();button.dataset.pickPoint=key;return button;});
  const lookupButtons=['origin','destination'].map(key=>{const button=new Node();button.dataset.lookupPoint=key;return button;});
- globalThis.document={body:{dataset:{}},getElementById:key=>ids.get(key),querySelector:()=>null,querySelectorAll:key=>key==='[data-pick-point]'?pickButtons:key==='[data-lookup-point]'?lookupButtons:key.includes('.journey-panel')?overlays:[],createElement:()=>new Node(),createElementNS:()=>new Node()};
+ const listeners=new Map(),dialog=new Node(),alerts=new Node();dialog.open=false;alerts.hidden=true;ids.set('notifications-panel',alerts);
+ globalThis.HTMLElement=Node;
+ globalThis.document={body:{dataset:{}},activeElement:null,getElementById:key=>ids.get(key),querySelector:key=>key==='dialog[open]'?(dialog.open?dialog:null):key==='#road-map .route-map__viewport'?mapNodes.get('.route-map__viewport'):pickButtons.find(button=>key===`[data-pick-point="${button.dataset.pickPoint}"]`)??null,querySelectorAll:key=>key==='[data-pick-point]'?pickButtons:key==='[data-lookup-point]'?lookupButtons:key.includes('.journey-panel')?overlays:[],createElement:()=>new Node(),createElementNS:()=>new Node(),addEventListener(type,listener){listeners.set(type,[...(listeners.get(type)??[]),listener]);},removeEventListener(type,listener){listeners.set(type,(listeners.get(type)??[]).filter(value=>value!==listener));},fire(type,detail={}){const event={defaultPrevented:false,preventDefault(){this.defaultPrevented=true;},...detail};for(const listener of listeners.get(type)??[])listener(event);return event;}};
  let renderFrame=null;globalThis.requestAnimationFrame=callback=>{renderFrame=callback;return 1;};globalThis.cancelAnimationFrame=()=>{};const observers=[];globalThis.ResizeObserver=class{constructor(callback){this.callback=callback;this.observed=[];observers.push(this);}observe(node){this.observed.push(node);}disconnect(){}};globalThis.matchMedia=()=>({matches:true});
- return {ids,pickButtons,lookupButtons,overlays,resizeOverlays(){for(const observer of observers)if(observer.observed.some(node=>overlays.includes(node)))observer.callback();},viewport:mapNodes.get('.route-map__viewport'),svg:mapNodes.get('svg'),flush(){const callback=renderFrame;renderFrame=null;callback?.();},restore(){for(const [key,descriptor]of originals){if(descriptor)Object.defineProperty(globalThis,key,descriptor);else delete globalThis[key];}}};
+ return {ids,pickButtons,lookupButtons,overlays,dialog,alerts,resizeOverlays(){for(const observer of observers)if(observer.observed.some(node=>overlays.includes(node)))observer.callback();},viewport:mapNodes.get('.route-map__viewport'),svg:mapNodes.get('svg'),flush(){const callback=renderFrame;renderFrame=null;callback?.();},restore(){for(const [key,descriptor]of originals){if(descriptor)Object.defineProperty(globalThis,key,descriptor);else delete globalThis[key];}}};
 }
+test('Escape cancels either endpoint picker without changing its ready road or requesting providers',async()=>{
+ const dom=plannerDom(),requests=[];
+ try{
+  const {createPrecisePlanner}=await import('../public/locations.mjs');
+  globalThis.fetch=async(url,options)=>{requests.push(url);const input=JSON.parse(options.body);return {ok:true,json:async()=>({status:'ready',routes:[{id:'road',distanceMeters:1000,durationSeconds:600,geometry:{type:'LineString',coordinates:[input.origin.coordinates,input.destination.coordinates]}}]})};};
+  const planner=createPrecisePlanner({t:key=>key,getLanguage:()=> 'en',getPreferences:()=>({maxDailyDrivingHours:6}),onBusy(){},onChange(){},onFeedback(){},onReady(){}});
+  planner.setPoint('origin',{label:'Departure street',coordinates:[2,48]});planner.setPoint('destination',{label:'Arrival street',coordinates:[3,47]});assert.equal(await planner.plan(),'success');const ready=planner.snapshot();
+  for(const button of dom.pickButtons){button.fire('click');dom.viewport.focus();assert.equal(document.body.dataset.picking,'true');assert.equal(document.fire('keydown',{key:'Escape'}).defaultPrevented,true);assert.equal(document.body.dataset.picking,'false');assert.equal(button.attributes.get('aria-pressed'),'false');assert.equal(document.activeElement,button);assert.deepEqual(planner.snapshot(),ready);}
+  assert.deepEqual(requests,['/api/route']);assert.equal(document.fire('keydown',{key:'Escape'}).defaultPrevented,false);
+ }finally{dom.restore();}
+});
+
+test('Escape leaves an active picker intact while modal or alert dismissal owns the key',async()=>{
+ const dom=plannerDom();
+ try{
+  const {createPrecisePlanner}=await import('../public/locations.mjs');let queries=0;globalThis.fetch=async()=>{queries++;throw new Error('No request during cancellation');};
+  createPrecisePlanner({t:key=>key,getLanguage:()=> 'en',getPreferences:()=>({maxDailyDrivingHours:6}),onBusy(){},onChange(){},onFeedback(){},onReady(){}});
+  dom.pickButtons[0].fire('click');dom.dialog.open=true;assert.equal(document.fire('keydown',{key:'Escape'}).defaultPrevented,false);assert.equal(document.body.dataset.picking,'true');dom.dialog.open=false;
+  dom.alerts.hidden=false;assert.equal(document.fire('keydown',{key:'Escape'}).defaultPrevented,false);assert.equal(document.body.dataset.picking,'true');dom.alerts.hidden=true;
+  document.fire('keydown',{key:'Escape',defaultPrevented:true});assert.equal(document.body.dataset.picking,'true');document.fire('keydown',{key:'Escape'});assert.equal(document.body.dataset.picking,'false');assert.equal(queries,0);
+ }finally{dom.restore();}
+});
+
+test('Escape uses the map viewport when the picker button has become hidden',async()=>{
+ const dom=plannerDom();
+ try{
+  const {createPrecisePlanner}=await import('../public/locations.mjs');
+  const planner=createPrecisePlanner({t:key=>key,getLanguage:()=> 'en',getPreferences:()=>({maxDailyDrivingHours:6}),onBusy(){},onChange(){},onFeedback(){},onReady(){}});
+  planner.setPoint('origin',{label:'Departure street',coordinates:[2,48]});const point=planner.getPoint('origin');dom.pickButtons[0].fire('click');dom.pickButtons[0].hidden=true;dom.viewport.focus();document.fire('keydown',{key:'Escape'});
+  assert.equal(document.body.dataset.picking,'false');assert.equal(document.activeElement,dom.viewport);assert.deepEqual(planner.getPoint('origin'),point);
+ }finally{dom.restore();}
+});
+
 test('precise stop edits invalidate old road replies and route only ordered public points',async()=>{
  const dom=plannerDom();let stops=[stay()];const requests=[];let release;
  try {

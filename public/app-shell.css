@@ -12,28 +12,26 @@ html,body{height:100%;overflow:hidden}body{background:#dfe8d9}button,input,selec
 @media(max-width:800px){.location-source{display:block;margin:0}.location-source>summary{min-height:25px;font-size:9px}.journey-panel{max-height:52%;}.map-category-bar{max-width:calc(100% - 24px)}.notification-settings .secondary-button{min-height:44px}.navigation-provider{min-height:65px}}
 
 /* Touch targets and the initial map-first phone state. */
-@media(max-width:800px){.lookup-button{width:44px;height:44px;min-width:44px;min-height:44px}.chip{min-height:44px;padding:8px 12px}.trip-preferences>summary{min-height:44px}.panel-heading>.round-button{width:44px;height:44px;min-height:44px}.contact-actions .primary-button,.contact-actions .secondary-button{min-height:44px}body:has(#trip-sheet.sheet-collapsed) .map-category-bar{top:auto;bottom:133px}body:has(#trip-sheet.sheet-collapsed) .map-locate{bottom:189px}body:has(#trip-sheet.sheet-collapsed) .route-map__controls{bottom:245px}body:has(#trip-sheet.sheet-collapsed) .route-map__attribution{bottom:122px}body:has(#trip-sheet.sheet-collapsed) .route-map__status{bottom:175px;top:auto}body[data-route-ready=true][data-view=planner] .journey-panel .panel-heading,body[data-route-ready=true][data-view=planner] .pin-actions,body[data-route-ready=true][data-view=planner] .location-source{display:none}body[data-route-ready=true][data-view=planner] .journey-panel:has(input:focus) .pin-actions,body[data-route-ready=true][data-view=planner] .journey-panel:has(input:focus) .trip-preferences{display:flex}body:has(#trip-sheet.sheet-collapsed) .map-milo{display:flex;left:16px;bottom:228px;padding:5px 12px 5px 4px;border-radius:15px}body:has(#trip-sheet.sheet-collapsed) .map-milo img{width:45px;height:45px}body:has(#trip-sheet.sheet-collapsed) .map-milo strong{font-size:11px}body:has(#trip-sheet.sheet-collapsed) .map-milo span{font-size:9px}}
+@media(max-width:800px){.lookup-button{width:44px;height:44px;min-width:44px;min-height:44px}.chip{min-height:44px;padding:8px 12px}.trip-preferences>summary{min-height:44px}.panel-heading>.round-button{width:44px;height:44px;min-height:44px}.contact-actions .primary-button,.contact-actions .secondary-button{min-height:44px}body:has(#trip-sheet.sheet-collapsed) .map-category-bar{top:auto;bottom:133px}body:has(#trip-sheet.sheet-collapsed) .map-locate{bottom:189px}body:has(#trip-sheet.sheet-collapsed) .route-map__controls{bottom:245px}body:has(#trip-sheet.sheet-collapsed) .route-map__attribution{bottom:122px}body:has(#trip-sheet.sheet-collapsed) .route-map__status{bottom:175px;top:auto}body[data-route-ready=true][data-view=planner] .journey-panel .panel-heading,body[data-route-ready=true][data-view=planner] .location-source{display:none}body[data-route-ready=true][data-view=planner] .journey-panel:has(input:focus) .trip-preferences{display:flex}body:has(#trip-sheet.sheet-collapsed) .map-milo{display:flex;left:16px;bottom:228px;padding:5px 12px 5px 4px;border-radius:15px}body:has(#trip-sheet.sheet-collapsed) .map-milo img{width:45px;height:45px}body:has(#trip-sheet.sheet-collapsed) .map-milo strong{font-size:11px}body:has(#trip-sheet.sheet-collapsed) .map-milo span{font-size:9px}}
 
 @media(max-width:800px){body[data-route-ready=true][data-view=planner]:has(#trip-sheet:not(.sheet-collapsed)) .map-category-bar{display:none}.plan-options{grid-template-columns:1fr}}
 /* Comparison cards use the same compact vertical rhythm as provider routes. */
 .plan-options{grid-template-columns:1fr}.select-plan{display:grid;grid-template-columns:1fr auto;min-height:105px;padding:16px;gap:4px 8px}.plan-name{margin:0;font-size:13px;max-width:none;padding-right:45px}.plan-price{grid-column:2;grid-row:1/3;font-family:inherit;font-size:25px;font-weight:750;align-self:center}.price-note{margin:4px 0;font-size:10px}.plan-stats{grid-column:1/-1;font-size:10px;margin-top:6px}.plan-card .pick-label{top:0;right:12px;font-size:8px;border-radius:0 0 5px 5px}.cost-grid{grid-template-columns:1fr 1fr}.day-top{flex-wrap:wrap;gap:3px}.plan-footer{font-size:10px}.day-card{grid-template-columns:30px minmax(0,1fr);gap:9px}.day-number{width:30px;height:30px;font-size:18px;line-height:30px}
 
-@media(max-width:800px){body[data-route-ready=true][data-view=planner]:has(#trip-sheet:not(.sheet-collapsed)) .route-map__attribution{bottom:auto;top:calc(var(--map-safe-top,250px) - 2px);left:12px;right:65px;text-align:right;max-width:none;background:#fffffff2;font-size:8px;white-space:nowrap}}
+@media(max-width:800px){body[data-route-ready=true][data-view=planner]:has(#trip-sheet:not(.sheet-collapsed)) .route-map__attribution{bottom:auto;top:calc(var(--map-search-bottom,250px) - 2px);left:12px;right:65px;text-align:right;max-width:none;background:#fffffff2;font-size:8px;white-space:nowrap}}
 
-/* On short phones, leave 196px between the compact search panel and results.
-   Header 58px + panel offset 12px + search 229px + navigation 65px.
+/* Keep 196px between the measured search-panel clearance and results.
    Tall screens keep the existing 37% sheet; its contents scroll independently. */
 @media(max-width:800px){
  body[data-route-ready=true][data-view=planner]:not([data-picking=true]):has(#trip-preferences:not([open])) #trip-sheet:not(.sheet-collapsed){
-  max-height:max(55px,min(37%,calc(100dvh - 58px - 12px - 229px - 196px - 65px - env(safe-area-inset-bottom))));
+  max-height:max(55px,min(37%,calc(100dvh - 58px - var(--map-search-bottom,253px) - 196px - 65px - env(safe-area-inset-bottom))));
  }
- /* Zoom and fit inherit the map's measured search-panel clearance.
-    Locate is a sibling of the map, so use the compact panel's 241px bottom. */
+ /* Zoom, Fit and sibling Locate inherit measured map clearance through the workspace. */
  body[data-route-ready=true][data-view=planner]:not([data-picking=true]):has(#trip-preferences:not([open])):has(#trip-sheet:not(.sheet-collapsed)) .route-map__controls{
-  top:calc(var(--map-safe-top,253px) + 70px);bottom:auto;
+  top:calc(var(--map-search-bottom,253px) + 70px);bottom:auto;
  }
  body[data-route-ready=true][data-view=planner]:not([data-picking=true]):has(#trip-preferences:not([open])):has(#trip-sheet:not(.sheet-collapsed)) .map-locate{
-  top:calc(12px + 229px + 26px);bottom:auto;
+  top:calc(var(--map-search-bottom,253px) + 26px);bottom:auto;
  }
 }
 
@@ -45,6 +43,7 @@ html,body{height:100%;overflow:hidden}body{background:#dfe8d9}button,input,selec
 /* Compact landscape keeps the selected place and map actions in view. */
 @media(min-width:600px) and (max-width:800px) and (max-height:420px){
  body:has(#trip-sheet.sheet-collapsed) .map-milo{display:none}
+ body[data-view=planner]:has(#trip-sheet:not(.sheet-collapsed)) :is(.route-map__controls,.map-locate){display:none}
  body[data-view=planner]:not([data-picking=true]):has(#trip-sheet:not(.sheet-collapsed)) .journey-panel,
  body[data-view=planner][data-picking=true] .journey-panel{left:12px;right:calc(50% + 6px);top:14px;max-height:calc(100% - 93px - env(safe-area-inset-bottom));border-radius:16px}
  body[data-view=planner]:not([data-picking=true]):has(#trip-sheet:not(.sheet-collapsed)) #trip-sheet:not(.sheet-collapsed){left:calc(50% + 6px);right:12px;top:14px;bottom:calc(79px + env(safe-area-inset-bottom));max-height:none!important;border-radius:16px;transition:none}
@@ -55,4 +54,16 @@ html,body{height:100%;overflow:hidden}body{background:#dfe8d9}button,input,selec
  body:has(#trip-sheet.sheet-collapsed) .route-map__controls{top:14px;bottom:auto;right:12px;flex-direction:row;gap:6px}
  body:has(#trip-sheet.sheet-collapsed) .route-map__controls [data-map=out]{display:grid}
  body:has(#trip-sheet.sheet-collapsed) .map-locate{top:70px;bottom:auto;right:12px;width:44px;height:44px}
+}
+
+.pin-actions .chip{min-width:44px;min-height:44px}
+
+/* Short portrait uses the same explicit editing/map switch as compact landscape. */
+@media(max-width:599px) and (max-height:700px){
+ .sheet-handle{min-height:44px}
+ body[data-route-ready=true][data-view=planner]:not([data-picking=true]) #trip-sheet:not(.sheet-collapsed){max-height:max(55px,min(72dvh,calc(100% - var(--map-search-bottom,253px) - 12px - 65px - env(safe-area-inset-bottom))))!important}
+ body[data-route-ready=true][data-view=planner]:has(#trip-sheet:not(.sheet-collapsed)) :is(.route-map__controls,.map-locate){display:none}
+ body[data-route-ready=true][data-view=planner]:not([data-picking=true]):has(#trip-sheet.sheet-collapsed) :is(.journey-panel,.map-milo){display:none}
+ body[data-route-ready=true][data-view=planner]:not([data-picking=true]):has(#trip-sheet.sheet-collapsed) .route-map__controls{top:14px;bottom:auto}
+ body[data-route-ready=true][data-view=planner]:not([data-picking=true]):has(#trip-sheet.sheet-collapsed) .map-locate{top:116px;bottom:auto}
 }

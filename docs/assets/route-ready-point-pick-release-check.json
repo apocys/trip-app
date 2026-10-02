@@ -1,0 +1,88 @@
+{
+  "verifiedAt": "2026-10-02T11:58:22.422Z",
+  "status": "pass",
+  "scope": "TEST ONLY served Chromium fixtures; no app-state injection, paid provider, GPS, receiving app launch or production activation.",
+  "unitTests": {
+    "total": 881,
+    "pass": 881,
+    "fail": 0,
+    "command": "node --test tests/*.test.mjs"
+  },
+  "browserGroups": {
+    "total": 86,
+    "plannedStopMap": 13,
+    "discoveryFocusReduced": 9,
+    "discoveryFocusOrdinary": 9,
+    "discovery": 12,
+    "clusters": 17,
+    "orderedStops": 15,
+    "navigationReplay": 11
+  },
+  "checks": {
+    "typecheck": true,
+    "syntaxJsonSourceHygieneFiles": 215,
+    "whitespace": true,
+    "build": true,
+    "sourceBuildServedAssets": 7
+  },
+  "changedRuntimeSourceHashes": {
+    "public/app.js": "d1c1b5fec9cd9bcc68fa69a637c72bdf56a67c28d720df71a1586f710592dca4",
+    "public/index.html": "6fc3059db7fc5ab730a9de59f8d656628c6d717fd98c7001e0ea6d29b8ed08c0",
+    "public/app-shell.css": "c867c7a9403723d8b5e6d7e4198c3cb6070f4c11f7440d88fc43ec0435b6ad67",
+    "public/locations.mjs": "fe8ae042a74e1cfe79e312121503f8efc3aa01e064bad38f107a2155868e131b",
+    "public/location-i18n.mjs": "51c210fe27216f7635a501c6b9ced256908efed70cfac41eda5a5327c722ecc1",
+    "public/map.mjs": "f996a69ba4730813c369cf692d14c3a3d099d0fa1de4d5d3e0c37835326cb065",
+    "public/map.css": "f6d9179b83e4279a52d1e82ecd36db8f9079735bffb5de8779d818fa00d7ee24",
+    "public/trip-stops.mjs": "3847ea88ef2028b448de06f3094d16da1afa6e5d018cb3ffb1a23f101ef62c48",
+    "public/trip-stops-ui.mjs": "1f9136484bb588f8347b863da5a26f44dbd5d61aadc676d83c6867cb7f3faaee",
+    "public/trip-stops.css": "1abb2cd8671d35ae1f5726e712cac30c6931ac0a145eeb995dc5ca9fad9d3c01",
+    "public/trip-stops-i18n.mjs": "65450712e4179ba5caa6fd79612f2c729878712ab462f3bbc6c3e21d66766da4",
+    "public/navigation.mjs": "672dea08fea78cac28fe14c12db43947a42654f61518d3b2208baad4b56b0e65",
+    "public/route-drafts.mjs": "8f203d6cbbc3d3e5d38f177bd9a0e47869aaabf10402d7513b54045aed6a309e",
+    "public/trip-schedule.mjs": "8e7cac29dfbf14601f88e1dc64c095ba6467251d5af342771b0a49cee8734ed8",
+    "public/trip-schedule-ui.mjs": "e92bdeb17d570e8f394f0976e63cf2fe4e5489c49790e7b1efb107cdfa0f8968",
+    "public/live-planner.mjs": "69a271080f8b86a5dbd7d5ae2a96fb653f9ec8e448c27e49cc07a73c1abcf5e7",
+    "public/sw.js": "9554ca44cfe4a59242e2eddc817bfef5d1ae5d33a80bd6e09696caf6293e28ec",
+    "server/app.mjs": "cbc6c8e07f8ec3296fbc0135917f2717b6e9d3c3eedfd1fb4c558ddc32aa78ec",
+    "server/live-trip.mjs": "f538eae03ba0c524864bb1802266b1dcbdde7e88768205f45fe1be95e5fddc2a",
+    "server/geography.mjs": "ca36c3f4e00533de08398db29c65c6f46ecf59426c52423cac6fdd940c5f7355",
+    "server/hotels.mjs": "66ef1292f848ff05749c214e01f663e78d643f28cdbc753d3828539c3d64f370",
+    "shared/road-stops.mjs": "f7dd4f10c434d8cbbea7a968ea3bb39408af11bb249bd1bd98dc57cf71f1a439",
+    "scripts/planned-stop-map-e2e.mjs": "c1f8d7efb713ee0eafef2f91a422f7308db5c6d586ceff44379de54a969be05e",
+    "scripts/fixtures/planned-stop-map-e2e.mjs": "a53a79f2062e3a996311a57c90bd35ceb6cde3dbaff28cb8ca48cefb5a5b9112"
+  },
+  "sourceStartEndCurrentMatch": true,
+  "routeReadyPinCases": 64,
+  "nativeMapTapCases": 2,
+  "mapAcceptance": {
+    "groups": 13,
+    "api": 42,
+    "roads": 12,
+    "hotels": 4,
+    "geocodes": 10,
+    "reverses": 2,
+    "details": 0,
+    "comparisons": 0,
+    "unexpected": 0,
+    "gps": 0,
+    "blockedExternalImagery": 2159
+  },
+  "unobstructed44pxTargets": 730,
+  "freshScreenshots": 68,
+  "explicitStaySaves": {
+    "localAreaRefreshes": 2,
+    "paths": [
+      "/api/trip-stops",
+      "/api/trip-stops"
+    ],
+    "upstreamCalls": 0
+  },
+  "independentReview": "No material finding in changed CSS, clearance observation or Escape handling.",
+  "remainingGates": [
+    "Approved supplier accounts and data rights",
+    "Complete payable trip optimization",
+    "Trusted HTTPS operations",
+    "Usable native signing",
+    "Physical phone and receiving map-app acceptance"
+  ]
+}
