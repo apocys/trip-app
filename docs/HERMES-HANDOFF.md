@@ -362,3 +362,8 @@ Read [Build sourced overnight trips](OVERNIGHT-JOURNEYS.md) and run `scripts/ove
 ## Saved profile stage — 2 October 2026
 
 The [device-local reusable-settings base](TRAVELLER-PROFILES.md) is implemented without accounts or provider spend. It preserves trip addresses/dates/stops and clears departure energy on explicit reuse. Connectors/models/charging limits, fuel-grade defaults, membership eligibility and meal-window preferences remain open; Easy mode and one-click complete-plan generation are not enabled. Validate signed phones and hosting-origin persistence separately. Do not treat a saved manual energy baseline or preserved reservation as verified compatibility, current inventory or guest coverage.
+
+
+## Meal timing stage — 3 October 2026
+
+The [meal agenda](MEAL-AGENDA.md) is implemented: dated lunch/dinner windows, alternatives at existing declared pauses, exact-stop map actions and deliberate Google restaurant searches. Preferences are session-local; the UI does not verify food or change meal costs. Complete restaurant discovery still needs exact identity, opening/access/detour and whole-party cash evidence. Keep Google ratings within permitted source display; external searches do not establish matched ratings. Easy/one-click complete-plan orchestration, meal/profile persistence, signed phone and hosting-origin acceptance remain open. No account activation or paid request was made.

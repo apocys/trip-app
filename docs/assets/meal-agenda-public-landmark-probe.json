@@ -1,0 +1,47 @@
+{
+  "checkedAt": "2026-10-02T22:25:11.147Z",
+  "integration": "Actual local reference IGN/OSRM public-landmark API responses + production meal model; no browser meal UI or actual restaurant acceptance in this probe",
+  "originAddress": "Tour Eiffel",
+  "destinationAddress": "Place Bellecour 69002 Lyon",
+  "source": {
+    "name": "OSRM · FOSSGIS reference server",
+    "url": "https://routing.openstreetmap.de/about.html",
+    "attribution": "© OpenStreetMap contributors · OSRM · FOSSGIS",
+    "fixMapUrl": "https://www.openstreetmap.org/fixthemap"
+  },
+  "providerMode": "reference",
+  "fetchedAt": "2026-10-02T22:25:11.070Z",
+  "distanceMeters": 463927,
+  "durationSeconds": 17895,
+  "geometryPointCount": 8606,
+  "agenda": {
+    "status": "estimated",
+    "timeZone": "Europe/Paris",
+    "timetableStatus": "estimated",
+    "timingOnly": true,
+    "issues": [],
+    "truncated": false,
+    "windows": [
+      {
+        "id": "2026-10-03:lunch",
+        "meal": "lunch",
+        "localDate": "2026-10-03",
+        "mode": "suggest",
+        "startInstant": "2026-10-03T10:00:00.000Z",
+        "endInstant": "2026-10-03T12:00:00.000Z",
+        "timingOnly": true,
+        "roadLegIndices": [
+          0
+        ],
+        "stopOptions": [],
+        "recommendationStopId": null
+      }
+    ]
+  },
+  "accountCalls": 0,
+  "limits": [
+    "Development reference routing; no traffic guarantee",
+    "No real restaurant identity, access, hours, rating or cost",
+    "No physical device or production service"
+  ]
+}
