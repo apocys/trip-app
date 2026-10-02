@@ -1,4 +1,4 @@
-import {captureItineraryPlan,itineraryHotelOptions,itineraryCollectedHotelOptions,itineraryCompatibilityKey,itineraryIdentity,projectItineraryJourney} from './itinerary-comparison-ui.mjs';
+import {captureItineraryPlan,itineraryHotelOptions,itineraryCollectedHotelOptions,itineraryCompatibilityKey,itineraryIdentity,projectItineraryJourney,projectRoadsStaysJourney} from './itinerary-comparison-ui.mjs';
 import {normalizeTripStops,tripWaypointPoints} from './trip-stops.mjs';
 import {stayCandidate,stayDateLabel} from './stay-comparison-ui.mjs';
 import {liveHotelRoadContext} from './live-planner.mjs';
@@ -39,7 +39,7 @@ function targetAllowed(current,stop) {
   if(stop.kind!=='stay'||stop.reservation!=='planned'||!stop.checkin||!stop.checkout||!stop.party||!sameParty(stop.party,current.journey?.context?.party)||!sameParty(stop.party,current.settings?.party))return false;
   const energy=current.journey?.energy?.stops?.find(row=>row.id===stop.id),draft=current.energyDraft?.stops?.find(row=>row.id===stop.id);
   if(!draft||draft.pointIdentity!==key(stop.point))return false;
-  if(!energy||energy.energyRequired||energy.energyOffers?.length||energy.costs?.some(row=>row.cents!==null)||current.journey.energy.fuelPrices?.some(row=>row.stopId===stop.id)||current.journey.energy.evSessions?.some(row=>row.stopId===stop.id))return false;
+  if(current.mode!=='roads-stays'&&(!energy||energy.energyRequired||energy.energyOffers?.length||energy.costs?.some(row=>row.cents!==null)||current.journey.energy.fuelPrices?.some(row=>row.stopId===stop.id)||current.journey.energy.evSessions?.some(row=>row.stopId===stop.id)))return false;
   if(draft&&(draft.required||draft.offers?.length||typeof draft.cost==='string'&&draft.cost.trim()||draft.window?.required))return false;
   return !current.journey?.context?.arrivalWindows?.stops?.some(row=>row.stopId===stop.id&&row.required);
 }
@@ -156,7 +156,10 @@ export async function prepareOvernightAlternatives(current,{stopId,choices,hotel
     let result;try{result=await route(clone(request),{signal});}catch(error){guard();throw error;}guard();
     const fresh=freshRoute(result,request,base.snapshot.result,stops,clock());if(!fresh)fail('unavailable');
     const snapshot={...clone(base.snapshot),...fresh,origin:clone(base.snapshot.origin),destination:clone(base.snapshot.destination)};
-    const journey=projectItineraryJourney(base.journey);journey.energy.quoteToken=snapshot.result.quoteToken;journey.energy.routeIds=[snapshot.selectedRouteId];journey.context.stops=clone(stops);journey.energy.stops=journey.energy.stops.map(row=>row.id===stopId?{...row,point:clone(choice.point)}:row);
+    const basic=base.mode==='roads-stays',journey=basic?projectRoadsStaysJourney(base.journey):projectItineraryJourney(base.journey);
+    journey.context.stops=clone(stops);
+    if(basic)journey.road={quoteToken:snapshot.result.quoteToken,routeId:snapshot.selectedRouteId};
+    else{journey.energy.quoteToken=snapshot.result.quoteToken;journey.energy.routeIds=[snapshot.selectedRouteId];journey.energy.stops=journey.energy.stops.map(row=>row.id===stopId?{...row,point:clone(choice.point)}:row);}
     const energyDraft=clone(base.energyDraft),draft=energyDraft.stops?.find(row=>row.id===stopId);if(draft){draft.pointIdentity=key(choice.point);if(Number.isSafeInteger(draft.pointVersion))draft.pointVersion++;}
     const next={...captured,journey,snapshot,energyDraft,sourceExpiry:Math.min(base.expiry,Date.parse(snapshot.result.quoteExpiresAt))};
     const nextOptions=itineraryCollectedHotelOptions(hotelRecords,stops,{now:clock()}),option=nextOptions.find(row=>row.stopId===stopId&&key(row.quote)===key(choice.quote));if(!option)fail('expired');

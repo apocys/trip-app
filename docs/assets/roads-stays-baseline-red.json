@@ -1,0 +1,51 @@
+{
+  "status": "red",
+  "testOnly": true,
+  "verifiedAt": "2026-10-02T08:10:31.044Z",
+  "scope": "Actual ordinary app flow with normal precise address/stop/date/party/schedule controls and no energy input",
+  "problem": "Fresh source hotel offers cannot prepare alternatives unless joint energy assumptions are entered",
+  "evidence": {
+    "freshHotelCards": 2,
+    "hotelOptions": 0,
+    "selectedAfterTwoLabelClicks": 0,
+    "prepareDisabled": true,
+    "energyJoint": false,
+    "capacity": "",
+    "consumption": "",
+    "roadQueries": 1,
+    "explicitHotelQueries": 1
+  },
+  "sourceHashes": {
+    "public/app.js": "42c037a1917a774fcb91d258327e43faaed31b8071878b420033292c7defe35f",
+    "public/index.html": "cf38624e4e4cdde8df5c8038dca2f3b3ce10774a9569c31fea31faf0ea7549a6",
+    "public/sw.js": "0a3502f238a4188eb14fd7c95650e6fc8b71f4172c86bc7dd43ccac2b09cf280",
+    "public/overnight-alternatives.mjs": "53553f8976ec7299126833e4ecbe0032aed4e59e80ce00bc443e754cbf7c567b",
+    "public/overnight-alternatives-ui.mjs": "fcefe05214ed5db56d25381bbcf4a4f167db57b2c5bea812092bd78f08be0b25",
+    "public/overnight-alternatives.css": "3d37753b601ad48f1f5bc0e1f7d3846c5b8cc9998bb6f3b1754657adb2d02c2c",
+    "public/overnight-alternatives-i18n.mjs": "e9e55983c1d1433d6c1d0d80e2ec9e5f9f7ae7a31e59163bf1eee49cc805b3c8",
+    "public/itinerary-comparison-ui.mjs": "421005e1e9d5e5396592d10ee139616f2711ea0240886005c6468760e2af47ae",
+    "public/itinerary-comparison.css": "318a0fded3a7963de7f571413f3f04bef4549da7aa5d408ecbedcdf67cff0885",
+    "public/locations.mjs": "f6f2218b29661101e8d6b8607baec5ec63e557a26975deb42e227f99a9eabc5d",
+    "public/trip-stops-ui.mjs": "99ad8ba22f0e115d845055c78c962c272e313a8d5db65c62fff14a04ccc60b52",
+    "public/trip-schedule-ui.mjs": "e92bdeb17d570e8f394f0976e63cf2fe4e5489c49790e7b1efb107cdfa0f8968",
+    "public/energy-plan-ui.mjs": "fe034a116e01360556e764914de7b558012851f8d54f8698e2df555c3bf60640",
+    "public/live-planner.mjs": "4660d95176105b390ecb882529f93e276238ef4e98db6ab00092f15cb578adc1",
+    "public/map.mjs": "59f58615ad7cb18a150a63c1fd595a0e970e574166f1eab00cc1575399dd5cef",
+    "public/navigation.mjs": "672dea08fea78cac28fe14c12db43947a42654f61518d3b2208baad4b56b0e65",
+    "public/route-drafts.mjs": "8f203d6cbbc3d3e5d38f177bd9a0e47869aaabf10402d7513b54045aed6a309e",
+    "server/app.mjs": "cbc6c8e07f8ec3296fbc0135917f2717b6e9d3c3eedfd1fb4c558ddc32aa78ec",
+    "server/live-trip.mjs": "f538eae03ba0c524864bb1802266b1dcbdde7e88768205f45fe1be95e5fddc2a",
+    "server/itinerary-comparison.mjs": "0af6c6346fb7476bb8d3505c0f773ae43993041f829e1e38a0e46e32370621d9",
+    "server/stay-quotes.mjs": "4c2e08b084fed0d0e5012079f490615c59b673cc039042826749503aca49eae0",
+    "scripts/roads-stays-trip-e2e.mjs": "5ca405a7fc66e21280e4ee3a3e988a3fb0486a3b2ed84d14f39fd247ecff6608",
+    "scripts/fixtures/overnight-trip-e2e.mjs": "8ce964ac9194f78ecfd4b5131a5faeb4347cd196a6a1e93745be186b7e30c4d9",
+    "scripts/fixtures/overnight-alternatives-browser.mjs": "bcb3b18dde042fd408f06f58458fab9de3bc32899258be8d15fd4b3fe437754b"
+  },
+  "errors": [],
+  "resourceErrors": [],
+  "upstreamCalls": 0,
+  "physicalDeviceTest": false,
+  "screenshots": [
+    "roads-stays-baseline-red.png"
+  ]
+}

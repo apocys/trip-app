@@ -153,3 +153,52 @@ test('trip departure mismatches and target nights before departure are rejected 
   await assert.rejects(prepareOvernightAlternatives(value,{stopId:'stay',choices:[choices[0]],hotelRecords},deps(async()=>{calls++;})),/invalid/);assert.equal(calls,0);
  }
 });
+
+// Ordinary trips keep their untouched draft without inventing vehicle assumptions.
+function basicCurrent(){
+ const value=current();value.mode='roads-stays';
+ value.journey={road:{quoteToken:value.snapshot.result.quoteToken,routeId:value.snapshot.selectedRouteId},context:{departureDate:value.settings.departureDate,schedule:structuredClone(value.schedule),party:structuredClone(party),stops:structuredClone(value.snapshot.stops)}};
+ value.energyDraft.joint=false;value.energyDraft.capacity='';
+ value.energyDraft.stops.forEach(row=>{row.pause='';row.rest='';});
+ return value;
+}
+test('basic overnight slots do not require capacity, consumption or energy assumptions',()=>{
+ const value=basicCurrent(),{result}=setup();
+ assert.deepEqual(overnightStaySlots(value,result,query,{now:time}).map(row=>row.id),['stay']);
+ assert.equal(value.journey.energy,undefined);assert.equal(value.energyDraft.capacity,'');
+});
+test('basic overnight preparation replaces only the planned stay and keeps blank energy untouched',async()=>{
+ const value=basicCurrent(),before=structuredClone(value),{choices,hotelRecords}=setup();let calls=0;
+ const plans=await prepareOvernightAlternatives(value,{stopId:'stay',choices:choices.slice(0,2),hotelRecords},deps(async request=>roadResult(request,++calls)));
+ assert.equal(calls,2);assert.deepEqual(value,before);
+ for(const [index,plan]of plans.entries()){
+  assert.equal(plan.mode,'roads-stays');assert.equal(plan.journey.energy,undefined);
+  assert.equal(plan.journey.road.quoteToken,plan.snapshot.result.quoteToken);assert.equal(plan.journey.road.routeId,plan.snapshot.selectedRouteId);
+  assert.deepEqual(plan.journey.context.stops,plan.snapshot.stops);assert.deepEqual(plan.schedule,before.schedule);assert.deepEqual(plan.settings,before.settings);
+  assert.deepEqual(plan.snapshot.stops[0],before.snapshot.stops[0]);assert.deepEqual(plan.snapshot.stops[2],before.snapshot.stops[2]);
+  assert.equal(plan.snapshot.stops[1].id,'stay');assert.deepEqual(plan.snapshot.stops[1].point,choices[index].point);
+  assert.equal(plan.stays[0].quote.hotelId,choices[index].hotelId);assert.equal(plan.energyDraft.capacity,'');
+  assert.deepEqual(plan.energyDraft.stops[0],before.energyDraft.stops[0]);assert.deepEqual(plan.energyDraft.stops[2],before.energyDraft.stops[2]);
+  assert.equal(plan.energyDraft.stops[1].pointIdentity,JSON.stringify(choices[index].point));assert.equal(plan.energyDraft.stops[1].rest,'');
+ }
+});
+test('basic overnight preparation still refuses confirmed stays and location-bound draft obligations before routing',async()=>{
+ const {result,choices,hotelRecords}=setup();
+ for(const mutate of [v=>v.snapshot.stops[1].reservation='confirmed',v=>v.energyDraft.stops[1].cost='0',v=>v.energyDraft.stops[1].required=true,v=>v.energyDraft.stops[1].offers=[{}],v=>v.energyDraft.stops[1].window.required=true,v=>v.energyDraft.stops[1].pointIdentity='other',v=>v.energyDraft.stops.splice(1,1)]){
+  const value=basicCurrent();mutate(value);let calls=0;
+  assert.deepEqual(overnightStaySlots(value,result,query,{now:time}),[]);
+  await assert.rejects(prepareOvernightAlternatives(value,{stopId:'stay',choices:[choices[0]],hotelRecords},deps(async request=>{calls++;return roadResult(request);})),/invalid/);assert.equal(calls,0);
+ }
+});
+test('basic overnight preparation rejects advanced retained plans before any route call',async()=>{
+ const existing=captureItineraryPlan(current(),{},[],{id:'advanced',now:time}),{choices,hotelRecords}=setup();let calls=0;
+ await assert.rejects(prepareOvernightAlternatives(basicCurrent(),{stopId:'stay',choices:[choices[0]],hotelRecords,existingPlans:[existing]},deps(async request=>{calls++;return roadResult(request);})),/invalid/);assert.equal(calls,0);
+});
+test('basic overnight batches discard all plans on expiry, cancellation or changed context',async()=>{
+ const {choices,hotelRecords}=setup();
+ for(const change of ['expiry','context','abort']){
+  let clock=time,valid=true,calls=0;const controller=new AbortController(),value=basicCurrent(),before=structuredClone(value);
+  await assert.rejects(prepareOvernightAlternatives(value,{stopId:'stay',choices:choices.slice(0,2),hotelRecords},{route:async request=>{calls++;if(calls===2){if(change==='expiry')clock+=600000;if(change==='context')valid=false;if(change==='abort')controller.abort();}return roadResult(request,calls);},now:()=>clock,wait:async()=>{},isCurrent:()=>valid,signal:controller.signal}),new RegExp(change==='expiry'?'expired':change==='context'?'changed':'cancelled'));
+  assert.equal(calls,2);assert.deepEqual(value,before);
+ }
+});

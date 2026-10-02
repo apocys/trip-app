@@ -1,0 +1,20 @@
+{
+  "status": "red",
+  "verifiedAt": "2026-10-02T08:10:00.007Z",
+  "baselineCommit": "bd2530fa532f91d89952f76473ea03e13c0f539d",
+  "command": "node --test --test-name-pattern='basic overnight' tests/overnight-alternatives.test.mjs",
+  "tests": 5,
+  "passed": 2,
+  "failed": 3,
+  "failures": [
+    "blank energy draft exposes no eligible planned stay",
+    "basic preparation throws invalid before any route preparation",
+    "basic expiry/cancellation batch cannot reach its guarded road await"
+  ],
+  "sourceHashes": {
+    "public/app.js": "42c037a1917a774fcb91d258327e43faaed31b8071878b420033292c7defe35f",
+    "public/overnight-alternatives.mjs": "53553f8976ec7299126833e4ecbe0032aed4e59e80ce00bc443e754cbf7c567b",
+    "public/itinerary-comparison-ui.mjs": "421005e1e9d5e5396592d10ee139616f2711ea0240886005c6468760e2af47ae",
+    "tests/overnight-alternatives.test.mjs": "366d086f23fb4ce62afd8f7106e723af6ff921181027ba3408c00806340a8702"
+  }
+}

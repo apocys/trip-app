@@ -171,25 +171,35 @@ export function boundedResponse(response) {
   return result;
 }
 
-/** Server-only preparation; precise points and private source lifetime never enter the response. */
-export function prepareSourceBoundEnergy(raw,{now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null),resolveFuelPrice=/** @type {((input:any)=>any)|null} */(null),resolveEvSession=/** @type {((input:any)=>any)|null} */(null)}={}) {
-    const input=validateInput(raw),clock=now();
+/** Private source-road binding shared by energy and roads/stays comparisons. */
+export function prepareSourceBoundRoad(input,{now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null)}={}) {
+    if(!exact(input,['quoteToken','routeIds','stops'])||typeof input.quoteToken!=='string'||!/^[A-Za-z0-9_-]{32}$/.test(input.quoteToken)||!dense(input.routeIds,1,3)||!input.routeIds.every(safeId)||new Set(input.routeIds).size!==input.routeIds.length||!dense(input.stops,0,8)||!input.stops.every(stop=>exact(stop,['id','point'])&&safeId(stop.id)&&point(stop.point))||new Set(input.stops.map(stop=>stop.id)).size!==input.stops.length)fail('Choose current source roads and exact ordered named stops.');
+    const clock=now();
     if(!Number.isFinite(clock)||typeof getRouteEntry!=='function')fail('Recheck a precise road before estimating energy.');
-    const entry=getRouteEntry(input),result=entry?.result;
+    const entry=structuredClone(getRouteEntry(input)),result=entry?.result;
     if(!entry?.request||!Number.isFinite(entry.expiresAt)||entry.expiresAt<=clock||entry.expiresAt>clock+ROAD_TTL||result?.status!=='ready'||result.dataMode!=='provider-reference'||!['reference','configured'].includes(result.providerMode)||!SOURCES.has(result.source?.url)||!fresh(result.fetchedAt,clock))fail('Recheck a current provider road before estimating energy.');
     let request;
     try {request=validateRouteRequest(entry.request);}catch {fail('The road must have its original precise request.');}
     if(!points(request).every(point)||!samePoint(result.origin,request.origin)||!samePoint(result.destination,request.destination)||!dense(result.waypoints,0,8)||result.waypoints.length!==(request.waypoints??[]).length||!result.waypoints.every((value,index)=>samePoint(value,request.waypoints[index]))||input.stops.length!==(request.waypoints??[]).length||!input.stops.every((stop,index)=>samePoint(stop.point,request.waypoints[index])))fail('Energy stops must exactly match the road addresses in their original order.');
     if(!dense(entry.routes,1,3)||!entry.routes.every(route=>record(route)&&safeId(route.id))||new Set(entry.routes.map(route=>route.id)).size!==entry.routes.length||!dense(result.routes,1,3)||!result.routes.every(route=>record(route)&&safeId(route.id))||result.routes.length!==entry.routes.length)fail('The road preview contains inconsistent route identities.');
-    const selected=input.routeIds.map(id=>entry.routes.find(route=>route.id===id));
-    const candidates=selected.map(route=>{
-      const legs=validatedLegs(route,request),sourceRoute=result.routes.find(value=>value?.id===route.id);
-      // Both fields are private stored source data. Refuse inconsistent snapshots.
+    const selected=input.routeIds.map(id=>{
+      const route=entry.routes.find(route=>route.id===id),legs=validatedLegs(route,request),sourceRoute=result.routes.find(value=>value?.id===route.id);
       if(!sourceRoute||result.routes.filter(value=>value?.id===route.id).length!==1||JSON.stringify(sourceRoute)!==JSON.stringify(route))fail('The stored road evidence must match the selected route.');
-      // This comparison deliberately covers energy and the entered stop costs
-      // only. Unentered road charges stay outside its scope, not priced at zero.
-      return {id:route.id,legs,stops:input.stops.map(({point:unused,...stop})=>stop),routeCosts:[]};
+      return {route,legs};
     });
+    const checkFresh=()=>{
+      const responseTime=now();
+      if(!Number.isFinite(responseTime)||entry.expiresAt<=responseTime||!fresh(result.fetchedAt,responseTime))fail('The road expired while estimating energy; recheck the preview.');
+      return responseTime;
+    };
+    const metadata={roads:selected.map(({route})=>({id:route.id,originLabel:request.origin.label,destinationLabel:request.destination.label,stopLabels:input.stops.map(stop=>stop.point.label),distanceMeters:route.distanceMeters,durationSeconds:route.durationSeconds})),routeSource:{...SOURCES.get(result.source.url)},roadFetchedAt:result.fetchedAt,roadDataMode:'provider-reference'};
+    return {entry,request,selected,checkFresh,metadata};
+}
+
+/** Server-only preparation; precise points and private source lifetime never enter the response. */
+export function prepareSourceBoundEnergy(raw,{now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null),resolveFuelPrice=/** @type {((input:any)=>any)|null} */(null),resolveEvSession=/** @type {((input:any)=>any)|null} */(null)}={}) {
+    const input=validateInput(raw),bound=prepareSourceBoundRoad({quoteToken:input.quoteToken,routeIds:input.routeIds,stops:input.stops.map(stop=>({id:stop.id,point:stop.point}))},{now,getRouteEntry}),{entry,selected,checkFresh}=bound,result=entry.result;
+    const candidates=selected.map(({route,legs})=>({id:route.id,legs,stops:input.stops.map(({point:unused,...stop})=>stop),routeCosts:[]}));
     let normalized;
     try {
       normalized=normalizeEnergyItinerary({version:1,vehicle:input.vehicle,candidates,terminal:input.terminal,ranking:input.ranking});
@@ -199,12 +209,7 @@ export function prepareSourceBoundEnergy(raw,{now=()=>Date.now(),getRouteEntry=/
       if(error instanceof TypeError)fail('Check the supported vehicle, finite energy offers and cost assumptions.');
       throw error;
     }
-    const checkFresh=()=>{
-      const responseTime=now();
-      if(!Number.isFinite(responseTime)||entry.expiresAt<=responseTime||!fresh(result.fetchedAt,responseTime))fail('The road expired while estimating energy; recheck the preview.');
-      return responseTime;
-    };
-    const metadata=/** @type {any} */({roads:selected.map(route=>({id:route.id,originLabel:request.origin.label,destinationLabel:request.destination.label,stopLabels:input.stops.map(stop=>stop.point.label),distanceMeters:route.distanceMeters,durationSeconds:route.durationSeconds})),routeSource:{...SOURCES.get(result.source.url)},roadFetchedAt:result.fetchedAt,roadDataMode:'provider-reference',energyDataMode:'user-assumptions'});
+    const metadata=/** @type {any} */({...bound.metadata,energyDataMode:'user-assumptions'});
     const fuel=prepareFuelPrices(input,normalized,metadata,Math.min(entry.expiresAt,Date.parse(result.fetchedAt)+ROAD_TTL),now,resolveFuelPrice);
     const ev=prepareEvSessions(input,normalized,metadata,Math.min(entry.expiresAt,Date.parse(result.fetchedAt)+ROAD_TTL),now,resolveEvSession);
     return {energy:normalized,checkFresh,...fuel,...ev,labels:new Map(input.stops.map(stop=>[stop.id,stop.point.label])),boundStops:input.stops.map(stop=>({id:stop.id,point:{label:stop.point.label,coordinates:stop.point.coordinates.slice()}})),metadata};

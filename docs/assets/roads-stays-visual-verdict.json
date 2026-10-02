@@ -1,0 +1,13 @@
+{
+  "score": 94,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Basic cards replace advanced elapsed/cash details with quoted stays and a concise energy/toll/feasibility notice.",
+    "TEST ONLY banners and deliberately blocked tiles limit this comparison to cards, controls and ordered marker fallback; real road imagery and navigation fidelity were not assessed."
+  ],
+  "suggestions": [
+    "Repeat map imagery, exact entrances and external navigation acceptance with approved providers on physical phones."
+  ],
+  "reasoning": "Inspected French 320px choice/comparison screenshots against the existing itinerary-stays reference: green icons, natural card height, borders, typography and sheet layout remain coherent, with no visible overlap. The applied 390px fallback map preserves A/1/2/3/B markers and its tile-unavailable notice."
+}

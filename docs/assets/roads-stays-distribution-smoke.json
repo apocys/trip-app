@@ -1,0 +1,44 @@
+{
+  "status": "pass",
+  "verifiedAt": "2026-10-02T08:26:39.715Z",
+  "checks": [
+    {
+      "asset": "/app.js",
+      "status": 200,
+      "sha256": "b0183699e7f0b1210084d941dffee9ba17030aa4ce16f2116f8450e9a19bfc1a"
+    },
+    {
+      "asset": "/itinerary-comparison-ui.mjs",
+      "status": 200,
+      "sha256": "4c146a1e133b84d526f0eaa88474210f92a573d10e5150c82771d697945e5c57"
+    },
+    {
+      "asset": "/itinerary-comparison-i18n.mjs",
+      "status": 200,
+      "sha256": "b70a70a11afe54d4c0f1d0fe6a1340c88b8dec0df564f491bc8b9629f250b38f"
+    },
+    {
+      "asset": "/overnight-alternatives.mjs",
+      "status": 200,
+      "sha256": "9d60873483ff365cfd10d536c251fd4134dc86189dd7fe8ab248f0d18b00c6a2"
+    },
+    {
+      "asset": "/overnight-alternatives-i18n.mjs",
+      "status": 200,
+      "sha256": "d1b2ca22f6635e252268551dbb761ccb76d8098a634f5c34425c672860eb4eca"
+    },
+    {
+      "asset": "/sw.js",
+      "status": 200,
+      "sha256": "bfa28ea22483bbf9d501e2f3b1ea8ef75098784208533db0539b2638fae3e000"
+    }
+  ],
+  "health": {
+    "status": 200,
+    "productionReady": false
+  },
+  "readinessStatus": 503,
+  "shell": "v60",
+  "upstreamRequests": 0,
+  "physicalDeviceTest": false
+}

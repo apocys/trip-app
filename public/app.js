@@ -414,7 +414,12 @@ function editTripTiming() {
 function currentItineraryPlan() {
   if(planningMode!=='precise')return null;
   const snapshot=precisePlanner.snapshot();if(!snapshot)return null;
-  return {journey:energyPlanner.getJourneyRequest(),snapshot:structuredClone(snapshot),settings:formRequest(),schedule:tripSchedule.getSettings(),sourceExpiry:snapshot.result.quoteExpiresAt,fuelExpiry:energyPlanner.getFuelExpiry(),evExpiry:energyPlanner.getEvExpiry(),energyDraft:energyPlanner.snapshotDraft(),staySelections:itineraryComparison?.getStaySelections()??{}};
+  const settings=formRequest(),schedule=tripSchedule.getSettings(),energyDraft=energyPlanner.snapshotDraft();
+  // The explicit advanced switch keeps its strict energy validation. Ordinary
+  // planning binds roads and stays without inventing a vehicle or range model.
+  const basic=!energyDraft.joint;
+  const journey=basic?{road:{quoteToken:snapshot.result.quoteToken,routeId:snapshot.selectedRouteId},context:{departureDate:settings.departureDate,schedule:structuredClone(schedule),party:structuredClone(settings.party),stops:structuredClone(snapshot.stops)}}:energyPlanner.getJourneyRequest();
+  return {...(basic?{mode:'roads-stays'}:{}),journey,snapshot:structuredClone(snapshot),settings,schedule,sourceExpiry:snapshot.result.quoteExpiresAt,...(basic?{}:{fuelExpiry:energyPlanner.getFuelExpiry(),evExpiry:energyPlanner.getEvExpiry()}),energyDraft,staySelections:itineraryComparison?.getStaySelections()??{}};
 }
 function initializePreciseExperience() {
   watchVisualFallbacks();

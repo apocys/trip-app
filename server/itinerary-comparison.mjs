@@ -1,7 +1,9 @@
 import {RequestError} from '../shared/planner.mjs';
 import {normalizeJourneyItinerary,optimizeJourneyItinerary} from '../shared/journey-itinerary.mjs';
 import {prepareSourceBoundJourney} from './journey-trip.mjs';
-import {boundedResponse,ENERGY_TRIP_SEARCH_LIMITS} from './energy-trip.mjs';
+import {boundedResponse,ENERGY_TRIP_SEARCH_LIMITS,prepareSourceBoundRoad} from './energy-trip.mjs';
+import {normalizeTripStops} from '../public/trip-stops.mjs';
+import {normalizeTripSchedule} from '../public/trip-schedule.mjs';
 import {HOTEL_SOURCE} from './hotels.mjs';
 import {TOLL_SOURCE} from './tolls.mjs';
 
@@ -56,9 +58,77 @@ function safeTollEvidence(value,departureAt,clock) {
   return {status:'ready',tollCents:value.tollCents,currency:'EUR',reason:null,fetchedAt:fetched,quoteExpiresAt:new Date(timestamp(fetched)+ROAD_TTL).toISOString(),source:{name:'TollGuru',url:TOLL_SOURCE},departureAt,paymentMethod:'cash',timingScope:'initial-departure-whole-polyline-estimate'};
 }
 
+function roadsStaysInput(raw) {
+  if(!exact(raw,['mode','candidates'])||raw.mode!=='roads-stays'||!dense(raw.candidates,1,3))fail('Choose one to three roads/stays candidates.');
+  let bytes;try{bytes=Buffer.byteLength(JSON.stringify(raw));}catch{fail('Send a bounded roads/stays comparison.');}
+  if(bytes>65536)fail('The roads/stays comparison exceeds its request limit.');
+  // Reuse the existing strict candidate/selector envelope without changing the
+  // advanced protocol. Basic mode never accepts costs or energy assumptions.
+  validateInput({candidates:raw.candidates});
+  const normalizedCandidates=[];
+  for(const candidate of raw.candidates) {
+    const journey=candidate.journey,context=journey?.context;
+    if(candidate.tolls!=='unknown'||!exact(journey,['road','context'])||!exact(journey.road,['quoteToken','routeId'])||!id(journey.road.routeId)||typeof journey.road.quoteToken!=='string'||!/^[A-Za-z0-9_-]{32}$/.test(journey.road.quoteToken)||!exact(context,['departureDate','schedule','party','stops']))fail('Use source road selectors and basic trip context only; tolls remain unknown.');
+    if(context.departureDate!==null&&(typeof context.departureDate!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(context.departureDate)||context.departureDate.slice(0,4)<'2020'||context.departureDate.slice(0,4)>'2100'||!Number.isFinite(Date.parse(context.departureDate+'T00:00:00.000Z'))||new Date(context.departureDate+'T00:00:00.000Z').toISOString().slice(0,10)!==context.departureDate))fail('Use a valid basic departure date or leave it unknown.');
+    if(context.party!==null&&(!exact(context.party,['adults','children','rooms'])||!integer(context.party.adults,1,6)||!integer(context.party.children,0,4)||!integer(context.party.rooms,1,3)))fail('Use valid trip guests or leave them unknown.');
+    let stops,schedule;try{stops=normalizeTripStops(context.stops);schedule=normalizeTripSchedule(context.schedule,stops);}catch{fail('Use valid ordered trip stops and their exact timetable.');}
+    const stays=stops.filter(stop=>stop.kind==='stay');
+    if(candidate.stays.length!==stays.length||!candidate.stays.every((stay,index)=>stay.stopId===stays[index].id))fail('Every stay must have one exact ordered quote selector or explicit unknown price.');
+    for(const [index,selector] of candidate.stays.entries())if(selector.quote&&stays[index].party&&selector.quote.childAges.length!==stays[index].party.children)fail('Child ages must match the declared stay party.');
+    // Normalize detached context once, before invoking any source resolver.
+    normalizedCandidates.push({...candidate,journey:{...journey,context:{...context,stops,schedule}}});
+  }
+  return structuredClone({mode:raw.mode,candidates:normalizedCandidates});
+}
+
+async function compareRoadsStays(raw,{now,getRouteEntry,resolveStayQuote,signal}) {
+  // Never retain or mutate the caller's context or private stored road entry.
+  const input=roadsStaysInput(raw);cancelled(signal);
+  const rows=input.candidates.map(candidate=>{
+    const {road,context}=candidate.journey;
+    const prepared=prepareSourceBoundRoad({quoteToken:road.quoteToken,routeIds:[road.routeId],stops:context.stops.map(stop=>({id:stop.id,point:stop.point}))},{now,getRouteEntry});
+    if(prepared.entry.result.sandbox===true)fail('Use a current non-sandbox source road.');
+    return {input:candidate,prepared,context,stayStops:context.stops.filter(stop=>stop.kind==='stay'),stayEvidence:[]};
+  });
+  const common=row=>({origin:row.prepared.request.origin,destination:row.prepared.request.destination,source:row.prepared.metadata.routeSource.url,party:row.context.party,departureDate:row.context.departureDate,departureTime:row.context.schedule.departureTime,timeZone:row.context.schedule.timeZone});
+  if(rows.some(row=>!same(common(row),common(rows[0]))))fail('Compare the same endpoints, source, guests, departure date and timetable.');
+  const checkRoads=()=>{cancelled(signal);for(const row of rows){row.prepared.checkFresh();if(timestamp(row.prepared.entry.result.fetchedAt)+ROAD_TTL<=now())fail('The source road expired while comparing itineraries.');}};
+  const resolveStays=async row=>{
+    const evidence=[];
+    for(const [index,selector] of row.input.stays.entries()) {
+      checkRoads();const stop=row.stayStops[index];let value=unknownStay('quote-not-selected');
+      if(selector.quote!==null) {
+        if(!stop.party||!stop.checkin||!stop.checkout)value=unknownStay('stay-context-missing');
+        else if(row.context.party===null||!same(party(stop.party),party(row.context.party)))value=unknownStay('current-party-mismatch');
+        else if(typeof resolveStayQuote!=='function')value=unknownStay('quote-registry-unavailable');
+        else {
+          const selection={...selector.quote,point:structuredClone(stop.point),checkin:stop.checkin,checkout:stop.checkout,party:party(stop.party)};
+          let source;try{source=await resolveStayQuote(selection);}catch{source=null;}
+          checkRoads();value=safeStayEvidence(source,selection,now());
+        }
+      }
+      evidence.push({stopId:stop.id,stopLabel:stop.point.label,...value,...(value.status==='ready'?{hotelId:selector.quote.hotelId,offerId:selector.quote.offerId}:{})});
+    }
+    row.stayEvidence=evidence;
+  };
+  checkRoads();for(const row of rows)await resolveStays(row);
+  // A later resolver can outlive a rate used by an earlier candidate. Re-read
+  // source tickets, then audit every retained price against the final clock.
+  for(const row of rows)await resolveStays(row);checkRoads();
+  const assessedAt=now();
+  for(const row of rows)row.stayEvidence=row.stayEvidence.map(quote=>quote.status==='ready'&&timestamp(quote.quoteExpiresAt)<=assessedAt?{stopId:quote.stopId,stopLabel:quote.stopLabel,...unknownStay('expired')}:quote);
+  const expiries=rows.flatMap(row=>[row.prepared.entry.expiresAt,timestamp(row.prepared.entry.result.fetchedAt)+ROAD_TTL,...row.stayEvidence.filter(quote=>quote.status==='ready').map(quote=>timestamp(quote.quoteExpiresAt))]);
+  const plans=rows.map((row,index)=>{
+    const route=row.prepared.selected[0].route;
+    return {planId:`roads-stays-${index+1}`,candidateId:row.input.id,routeId:route.id,distanceMeters:route.distanceMeters,drivingSeconds:route.durationSeconds,knownSubtotalCents:row.stayEvidence.reduce((sum,quote)=>sum+(quote.priceCents??0),0),cashCostCents:null,totalTripCostCents:null,elapsedSeconds:null,unknownComponents:['energy','tolls','parking','meals',...row.stayEvidence.filter(quote=>quote.status!=='ready').map(quote=>'stay:'+quote.stopId)],constraintsComplete:false};
+  });
+  return {mode:'roads-stays',status:'incomplete',plans,completeComparable:false,constraintsComplete:false,recommendedPlanId:null,cheapestPlanId:null,totalTripCostCents:null,energyStatus:'unknown',energyDataMode:'unknown',fullProductReady:false,recommendationScope:'selected-roads-and-stay-quotes-only',pricingScope:'selected-whole-stay-quotes-only',assessedAt:new Date(assessedAt).toISOString(),quoteExpiresAt:new Date(Math.min(...expiries)).toISOString(),candidateContexts:rows.map(row=>({candidateId:row.input.id,...row.prepared.metadata,departureDate:row.context.departureDate,schedule:structuredClone(row.context.schedule),party:party(row.context.party),energyDataMode:'unknown',stayQuotes:row.stayEvidence,tolls:unknownToll('not-requested'),contextIssues:[{code:'energy-unassessed',stopId:null}],tollTimingStatus:row.stayStops.length?'multi-day-unverified':'unchecked'})),bookingVerification:'not-booked',arrivalWindowVerification:'not-provider-verified',excludedCostComponents:['energy','tolls','parking','meals'],disclosure:'Driving estimates and selected whole-stay supplier quotes only. Energy, tolls, parking, meals, range, driving/rest constraints and arrival feasibility remain unassessed. Missing or unmatched stay rates remain unknown. Applying a trip does not hold or book a room.'};
+}
+
 /** One source-bound, finite global comparison; prices are selected evidence, never booking authority. */
 export function createItineraryComparisonService({now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null),resolveStayQuote=/** @type {((input:any)=>any)|null} */(null),quoteTolls=/** @type {((input:any)=>Promise<any>)|null} */(null),resolveFuelPrice=/** @type {((input:any)=>any)|null} */(null),resolveEvSession=/** @type {((input:any)=>any)|null} */(null)}={}) {
   async function compare(raw,{signal=/** @type {AbortSignal|null} */(null)}={}) {
+    if(raw&&Object.hasOwn(raw,'mode'))return compareRoadsStays(raw,{now,getRouteEntry,resolveStayQuote,signal});
     const input=validateInput(raw);cancelled(signal);
     const rows=input.candidates.map(candidate=>{
       if(!dense(candidate.journey?.energy?.routeIds,1,1))fail('Each itinerary must select exactly one current source road.');

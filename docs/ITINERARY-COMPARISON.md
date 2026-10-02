@@ -2,7 +2,7 @@
 
 The precise planner can compare up to three explicitly retained itineraries. Each retains its own source road, ordered stays/breaks, timetable, arrival windows, entered energy choices and destination inventory policy. Google Maps/Waze handle driving; Organic Maps remains an installed-app handoff for each ordered leg.
 
-Open **Energy & range**, enter the necessary assumptions and enable timing/driving limits. Configure the trip timetable, choose any applicable hotel quote in **Compare plans**, then **Keep this plan**. Change the selected road or stays/timing and retain another option. Ordinary edits preserve retained alternatives and invalidate the previous comparison. Removing/clearing options, reloading or source expiry prevents reuse of stale recommendations. Captures, up to 24 fresh source quote tickets across different stay dates, selectors and comparison results remain in session memory; saving a road continues to exclude supplier rates and private tickets.
+For the optional advanced comparison, open **Energy & range**, enter the necessary assumptions and enable timing/driving limits. Configure the trip timetable, choose any applicable hotel quote in **Compare plans**, then **Keep this plan**. Change the selected road or stays/timing and retain another option. Ordinary edits preserve retained alternatives and invalidate the previous comparison. Removing/clearing options, reloading or source expiry prevents reuse of stale recommendations. Captures, up to 24 fresh source quote tickets across different stay dates, selectors and comparison results remain in session memory; saving a road continues to exclude supplier rates and private tickets.
 
 Hotel selection requires an explicitly requested production supplier response for the exact property coordinates, dates, adult/child/room party, child ages and nationality. Address-only contacts retain unknown prices until a verified supplier point is available. An incomplete quote can be selected, but cannot become zero or establish a cheapest result. Calling a property or applying a plan does not reserve a room. Entered additional stop costs must exclude the separately selected hotel rate to avoid double counting.
 
@@ -13,6 +13,35 @@ The single bounded search evaluates all candidates together using their independ
 Each candidate may also retain an explicitly selected government-reported fuel price for a finite liquid-fuel purchase at its exact stop. Quantity, duration, compatible grade and additional fees remain entered assumptions; the server owns the source-bound pump calculation. Fuel evidence is checked again around awaited toll work, and its effective deadline participates in comparison expiry. Missing or expired prices/fees remain unknown. Captured fuel tickets and selectors stay in session memory and never enter saved drafts. [Fuel calculation, sidecar and acceptance](FUEL-ENERGY.md).
 
 **Apply** restores the captured stop metadata, road, timetable and energy inputs, never response-supplied context. Moving/changing a confirmed stay requires an explicit confirmation. Only an exact fresh session snapshot can retain current road status; persisted or expired snapshots remain historical and need road rechecking. Receiving navigation apps calculate their own roads/times and do not receive price guarantees.
+
+## Ordinary road and stay comparison
+
+The normal **Compare roads & stays** flow needs confirmed addresses and a fresh ordered road, not vehicle capacity or consumption. Keep up to three trip versions or use **Try other stays** to prepare alternatives for one planned night. Each version preserves its timetable, party, other stops, confirmed reservation notes and untouched energy draft. Apply is explicit; it restores the captured inputs and exact hotel selector without requesting a new supplier price.
+
+Driving time/distance and selected whole-stay EUR quotes are separate facts. **Quoted stays** is only the sum of matching fresh supplier rates. A missing second stay remains unknown; fuel, charging, tolls, meals, parking, range, driving/rest and arrival feasibility remain unassessed. This mode has no full-cost winner, elapsed-time guarantee or booking authority. Missing timetable values remain missing.
+
+Enabling the existing **Use timing & driving limits** switch selects the advanced comparison. Incomplete advanced inputs block that assessment rather than falling back silently. Basic and advanced captures cannot be retained or compared together; remove the retained versions before changing comparison modes. Deliberately applying an older version restores that version's captured mode and inputs.
+
+The same endpoint accepts this exact alternative envelope:
+
+```js
+{
+  mode: 'roads-stays',
+  candidates: [{
+    id: 'selected-plan-1',
+    journey: {
+      road: { quoteToken: 'opaque-road-ticket', routeId: 'selected-road-id' },
+      context: { departureDate, schedule, party, stops }
+    },
+    stays: [{ stopId: 'stay-1', quote: null /* or the same opaque selector */ }],
+    tolls: 'unknown'
+  }]
+}
+```
+
+No energy model, client room amount or paid toll request is accepted in this variant. Every ordered point, selected road ID, coherent leg/geometry and original source deadline is validated by the same private road binding used by energy assessment. Each candidate's schedule must match its own ordered stop IDs; common endpoints, routing source, party, departure date/time and clock zone must agree. Room prices are re-resolved from the existing private registry for exact hotel/offer/point/dates/party/ages/nationality and audited again after awaited work. Preparation retains the existing paced, atomic route batch and venue-bound obligation guards.
+
+The basic response has one row per candidate and `mode:'roads-stays'`, `status:'incomplete'`, `energyStatus:'unknown'`, `recommendationScope:'selected-roads-and-stay-quotes-only'`. `cashCostCents`, `totalTripCostCents`, `elapsedSeconds` and winner IDs are null; `constraintsComplete`, `completeComparable` and `fullProductReady` are false. The client checks the exact road labels/metrics, schedule/party, selected hotel IDs, quote provenance and original lifetimes before displaying amounts. Responses omit precise points, geometry and private tickets. Basic comparisons invoke no toll, energy, hotel-search or booking adapter.
 
 ## HTTP contract
 
