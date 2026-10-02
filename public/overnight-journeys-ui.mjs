@@ -22,7 +22,7 @@ export function overnightJourneyContext(current,areas,{now=Date.now()}={}) {
   const road=liveHotelRoadContext(current.snapshot,{now});
   if(!road||areas?.roadIdentity!==road.identity||!Number.isFinite(areas?.expiry)||areas.expiry<=now||areas.expiry>road.expiry||!date(current.settings?.departureDate)||current.settings.departureDate!==current.journey?.context?.departureDate||!sameParty(current.settings?.party,current.journey?.context?.party))return {reason:'need',nights:[]};
   const anchors=(Array.isArray(areas.anchors)?areas.anchors:[]).filter(row=>row.kind==='overnight-anchor').sort((a,b)=>a.checkin?.localeCompare(b.checkin??'')||a.day-b.day);
-  if(!anchors.length)return {reason:'noNewNight',nights:[]};
+  if(!anchors.length)return {reason:'noOvernight',nights:[]};
   if(anchors.length>2)return {reason:'unsupported',nights:[]};
   if(anchors.some((row,index)=>!ticket(row.anchorToken)||!Number.isInteger(row.day)||row.day!==index+1||!date(row.checkin)||!date(row.checkout)||Date.parse(row.checkout)-Date.parse(row.checkin)!==86400000||(index===0&&row.checkin!==current.settings.departureDate)||!Number.isFinite(instant(row.anchorExpiresAt))||instant(row.anchorExpiresAt)<=now||instant(row.anchorExpiresAt)>areas.expiry||index>0&&anchors[index-1].checkout!==row.checkin)||new Set(anchors.map(row=>row.anchorToken)).size!==anchors.length)return {reason:'mismatch',nights:[]};
   const stays=(current.snapshot?.stops??[]).filter(row=>row.kind==='stay'),nights=[];

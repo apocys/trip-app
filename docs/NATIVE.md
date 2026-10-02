@@ -1,5 +1,10 @@
 # Native mobile container
 
+## Physical Android Google Maps handoff — 2 October 2026
+
+[Actual phone acceptance](PHONE-NAVIGATION.md) now verifies public-landmark address selection, a chosen break, Google Maps native launch/calculated road preview, return with all planner points preserved and real missing-Organic-Maps feedback after return. This is local debug evidence on one API36 phone; final receiving destination text, multipart plans, Waze/installed Organic Maps and signed production-origin acceptance remain open. No physical driving or GPS request occurred in this test.
+
+
 `native/ios/Miloroute.xcodeproj` is a dependency-free SwiftUI/WKWebView iPhone/iPad app (iOS 16.4+). It adds one-shot GPS, native sharing, haptics, local reminders and external map-app handoff. A continuous foreground GPS bridge remains retained prototype code, without a live-driving launch in the product UI. Native loading/connection text and location purpose strings include English/French; reduced-motion disables transitions. The supplied Milo poster is copied unchanged into the loading and connection states. The opaque 1024 px app icon is rendered directly from the supplied 3D model, with the original camera/materials and a green background; no asset-provided script is executed.
 
 The web app supplies trip planning and a secondary labelled road replay. Navigation opens Google Maps or Waze; Apple Maps and basic Organic Maps links are alternatives. The chosen app recalculates roads, traffic and turns from exported places; no Miloroute cost or route polyline is transferred. Organic Maps uses HTTPS two-coordinate links for each ordered leg and requires an independently installed app and appropriate maps. No Organic Maps SDK, source engine or map binaries were integrated. See [handoff behavior](MOBILE.md#navigation-handoff).

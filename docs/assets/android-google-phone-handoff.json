@@ -1,0 +1,76 @@
+{
+  "verifiedAt": "2026-10-02T17:13:03.437Z",
+  "scope": "Physical Android API36, actual served planner and native debug container with isolated fixture TLS; public landmark addresses and synthetic Miloroute road metrics. Real receiving Google Maps calculated its own road.",
+  "apkSha256": "d238dd4f86e3d56cdd7459a07456279c4eac29f5660515dd2537cec1326ec360",
+  "publicTrip": [
+    "Tour Eiffel, Paris",
+    "Arc de Triomphe, Paris",
+    "Mus\u00e9e du Louvre, Paris"
+  ],
+  "actualUIAddressSelection": true,
+  "actualUIBreakInsertion": true,
+  "actualUIRoadRecheck": true,
+  "orderedPlannerPins": [
+    "A",
+    "1",
+    "B"
+  ],
+  "googleMapsInstalled": true,
+  "wazeInstalled": true,
+  "organicMapsInstalled": false,
+  "actualGoogleLinkTap": true,
+  "googleMapsForegroundVerified": true,
+  "googleActivityReceivedAllPublicPointParameters": true,
+  "googleRoadPreviewVisible": true,
+  "googleFirstLegOriginAndStopLabelsVerified": true,
+  "googleOverviewOriginIntermediateAndFinalMarkersObserved": true,
+  "receivingFinalDestinationTextNotVerified": true,
+  "returnedToActualPlanner": true,
+  "startingAndStoppingPointsPreserved": true,
+  "nativeBridgeRestored": true,
+  "organicAbsentInlineFeedback": "Install Organic Maps first, then try again. The download link is in Navigate.",
+  "organicAbsentKeptPlannerForeground": true,
+  "ownAppLocationPermissionGranted": false,
+  "locationRequested": false,
+  "personalCoordinatesPublished": false,
+  "phoneIdentifierPublished": false,
+  "realDriving": false,
+  "wazeLaunched": false,
+  "organicMapsInstalledLaunchVerified": false,
+  "productionSigned": false,
+  "productionDeployed": false,
+  "sourceHashes": {
+    "public/app.js": "d7dd55088b35c55a6c5f98d21055198f6242dee6c77550804ba9d7391681eb18",
+    "public/navigation.mjs": "672dea08fea78cac28fe14c12db43947a42654f61518d3b2208baad4b56b0e65",
+    "public/mobile.mjs": "d84556532b7d13357d4fe0f39460d907809df86b422a9a0068d85849a3714f4a",
+    "native/android/app/src/main/java/app/miloroute/MainActivity.java": "407fb4a3aeef2feb7fcacb1cb6993b228dfc1be8723ff71006fa28b7c182d8f3",
+    "native/android/app/src/main/java/app/miloroute/NativeURLPolicy.java": "82f56a57ff628ce42beb6ebb7c086ba7bdb7cd44d8e9c53b8a799aa687a25859",
+    "native/android/app/src/main/assets/bridge.js": "013a6c719970c4272378e20b89fee06dded16b0d8071a8d142877d33824875be",
+    "scripts/fixtures/navigation-phone.mjs": "f5275a001da4d0fbc40e0b90cbf56577e79a19db4e41b06baaf5a6d3bf2d1448"
+  },
+  "limits": [
+    "Synthetic local road metrics; not configured supplier or full trip-cost acceptance",
+    "Actual Google preview/handoff/return, not physical road driving or car-screen navigation",
+    "Final destination label and multipart receiving-map retention need further acceptance",
+    "No Waze launch or installed Organic Maps acceptance on this physical phone",
+    "Signed production origin, other devices/OS versions and release activation remain open"
+  ],
+  "cleanup": {
+    "temporaryAppRemoved": true,
+    "ownAdbForwardRemoved": true,
+    "ownAdbReverseRemoved": true,
+    "privateUiDumpsAndScreenshotsDeleted": true,
+    "phoneReturnedHome": true,
+    "settingsOrOtherAppStorageChanged": false,
+    "fixtureServerStopped": true,
+    "otherAppStorageCleared": false
+  },
+  "observedShellVersion": "v69",
+  "fixtureInstances": 2,
+  "fixtureCalls": {
+    "geocode": 3,
+    "roads": 2,
+    "reverse": 0
+  },
+  "deviceGPSCoordinatesInjected": false
+}

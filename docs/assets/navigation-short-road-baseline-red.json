@@ -1,0 +1,17 @@
+{
+  "error": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /No overnight stop planned on this road/. Input:\n\n'Build overnight trips\\n' +\n  'Choose every night. Compare the roads.\\n' +\n  '\\n' +\n  'Your overnight stays are already in the trip.\\n' +\n  '\\n' +\n  'Build trips\\n' +\n  '\\n' +\n  'Selected combinations \u00b7 full costs unconfirmed'\n",
+  "checks": [
+    {
+      "name": "Public addresses retain a chosen stop in the real planner",
+      "result": "pass",
+      "evidence": "Normal address selection, Add break and explicit road recheck produce three map pins and exact ordered public Google parameters; Waze/Organic remain two distinct legs. No app state is injected or receiving app launched."
+    }
+  ],
+  "errors": [],
+  "calls": {
+    "geocode": 3,
+    "roads": 2,
+    "reverse": 0
+  },
+  "scope": "Intentional pre-repair TEST ONLY browser failure; actual short road with one break falsely claims overnight stays exist."
+}

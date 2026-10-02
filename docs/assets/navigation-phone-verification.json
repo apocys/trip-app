@@ -1,0 +1,69 @@
+{
+  "status": "pass",
+  "verifiedAt": "2026-10-02T17:24:50.201242+00:00",
+  "unitTests": 1061,
+  "browserSuites": {
+    "newPublicTripAndShortRoad": 3,
+    "retainedOvernightJourneys": 14
+  },
+  "typecheck": "pass",
+  "lint": "pass:247 files",
+  "buildSmoke": {
+    "checkedAt": "2026-10-02T17:23:23.109Z",
+    "scope": "Built loopback production mode, no upstream or deployment",
+    "matches": [
+      {
+        "file": "index.html",
+        "source": "b42736b2edf532f18063f7b549488a9a2ef0cb46dac07124ff62df492066f106",
+        "build": "b42736b2edf532f18063f7b549488a9a2ef0cb46dac07124ff62df492066f106",
+        "served": "b42736b2edf532f18063f7b549488a9a2ef0cb46dac07124ff62df492066f106"
+      },
+      {
+        "file": "app.js",
+        "source": "d7dd55088b35c55a6c5f98d21055198f6242dee6c77550804ba9d7391681eb18",
+        "build": "d7dd55088b35c55a6c5f98d21055198f6242dee6c77550804ba9d7391681eb18",
+        "served": "d7dd55088b35c55a6c5f98d21055198f6242dee6c77550804ba9d7391681eb18"
+      },
+      {
+        "file": "navigation.mjs",
+        "source": "672dea08fea78cac28fe14c12db43947a42654f61518d3b2208baad4b56b0e65",
+        "build": "672dea08fea78cac28fe14c12db43947a42654f61518d3b2208baad4b56b0e65",
+        "served": "672dea08fea78cac28fe14c12db43947a42654f61518d3b2208baad4b56b0e65"
+      },
+      {
+        "file": "overnight-journeys-ui.mjs",
+        "source": "5421351743ed92927948de48feae2a5afac5293b128eab175fe0286bfa42940b",
+        "build": "5421351743ed92927948de48feae2a5afac5293b128eab175fe0286bfa42940b",
+        "served": "5421351743ed92927948de48feae2a5afac5293b128eab175fe0286bfa42940b"
+      },
+      {
+        "file": "overnight-journeys-i18n.mjs",
+        "source": "f45ee9739d5efabf2056a8c1c547a10d7d1e3c27181a59862818b1e43be6f0af",
+        "build": "f45ee9739d5efabf2056a8c1c547a10d7d1e3c27181a59862818b1e43be6f0af",
+        "served": "f45ee9739d5efabf2056a8c1c547a10d7d1e3c27181a59862818b1e43be6f0af"
+      },
+      {
+        "file": "sw.js",
+        "source": "cd9554ddce3ea6435518ea6e2899ea90d28db4080d713c5e9f1b84bd98af70f3",
+        "build": "cd9554ddce3ea6435518ea6e2899ea90d28db4080d713c5e9f1b84bd98af70f3",
+        "served": "cd9554ddce3ea6435518ea6e2899ea90d28db4080d713c5e9f1b84bd98af70f3"
+      }
+    ],
+    "healthStatus": 200,
+    "readinessStatus": 503,
+    "fullProductReady": false,
+    "fixtureExcluded": true,
+    "productionDeployed": false
+  },
+  "physicalDeviceEvidence": "android-google-phone-handoff.json",
+  "browserEvidence": "navigation-phone-browser-verification.json",
+  "baselineRed": "navigation-short-road-baseline-red.json",
+  "visualVerdict": "navigation-phone-visual-verdict.json",
+  "productionDeployed": false,
+  "fullProductReady": false,
+  "limits": [
+    "One local debug physical Android Google preview/return and absent Organic Maps path",
+    "Synthetic planner road in fixture; receiving Google independently calculates roads",
+    "Final receiving destination text, multipart plans, Waze/installed Organic Maps, signed production origin and device matrix remain open"
+  ]
+}

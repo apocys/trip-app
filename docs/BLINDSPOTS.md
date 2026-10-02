@@ -225,3 +225,7 @@ The selected-road charging search samples only three areas and returns at most t
 ## Two chosen fuel stops: exact quantity scope
 
 The [two-stop split](FUEL-SPLIT.md) proves the cheapest positive integer-mL allocation under the two retained reported prices, fixed road, declared constant consumption and terminal reserve. It does not choose globally best stations, move stays, verify access or predict arrival prices. Both selected stops remain mandatory; each incurs its declared fees, activity and separate rest. Unknown fees remain unknown. A cent-rounded estimate at millilitre granularity is a mathematical model, not a guarantee that the pump dispenses that increment or charges that future amount. More than two automatic refills, calibration for speed/weather/vehicle/load, arrival availability and full trip billing remain gates. Rechecking sources may change the result; no newer road may renew older fuel/hotel evidence.
+
+## Physical receiving-map boundary
+
+[Debug Android acceptance](PHONE-NAVIGATION.md) now proves Google Maps launch/preview and return, preserved planner points and missing-Organic-Maps feedback. All public point parameters reaching Google plus visible overview markers do not independently verify the final textual destination or every multipart itinerary. Keep those receiving checks, Waze/installed Organic Maps and signed-origin/device variants open. A short road with no suggested overnight areas must not claim that stays already exist; the separate zero-anchor message now preserves that distinction without creating or deleting a stay.

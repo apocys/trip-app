@@ -137,3 +137,13 @@ test('expiry of an unused older ticket retains selected fresh night offers and i
  select(container,{'data-overnight-journeys-choice':'','data-version':'0','data-anchor':'1'.repeat(32)},JSON.stringify(['k'.repeat(32),'hotel-1','offer-1']));select(container,{'data-overnight-journeys-choice':'','data-version':'0','data-anchor':'2'.repeat(32)},choiceKey(2));
  state.clock=time+1001;ui.sync();assert.match(container.innerHTML,/value="\[&quot;k{32}&quot;,&quot;hotel-1&quot;,&quot;offer-1&quot;\]" selected/);assert.match(container.innerHTML,/value="\[&quot;j{32}&quot;,&quot;hotel-2&quot;,&quot;offer-2&quot;\]" selected/);assert.equal(state.calls,0);
 }));
+
+test('a short road with no overnight anchors does not claim stays are already present',()=>{
+ const value=current(),area={...areas(value),anchors:[]},before=structuredClone(value),context=overnightJourneyContext(value,area,{now:time});
+ assert.equal(context.reason,'noOvernight');assert.deepEqual(context.nights,[]);assert.deepEqual(value,before);
+});
+
+test('a fully covered required night still reports the existing stay is kept',()=>{
+ const value=current(),stay={id:'locked',point:point('TEST ONLY Locked hotel',[2.25,48.25]),kind:'stay',reservation:'confirmed',checkin:query().checkin,checkout:query().checkout,party,phone:null,sourceUrl:null};
+ value.snapshot.stops=[stay];value.snapshot.result.waypoints=[stay.point];value.snapshot.result.routes[0].legs=[{distanceMeters:200000,durationSeconds:36000},{distanceMeters:200000,durationSeconds:36000}];const area=areas(value);area.anchors=area.anchors.slice(0,1);const context=overnightJourneyContext(value,area,{now:time});assert.equal(context.reason,'noNewNight');assert.equal(context.nights[0].stay.reservation,'confirmed');assert.equal(context.nights[0].stay.id,'locked');
+});

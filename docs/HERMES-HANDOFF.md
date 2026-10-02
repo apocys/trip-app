@@ -1,6 +1,9 @@
+# Hermes account and deployment handoff
+
+Read [physical Android map handoff](PHONE-NAVIGATION.md) before signed-device acceptance. Debug phone Google Maps launch/road preview/return and absent Organic Maps feedback pass. Final receiving labels, multipart routes, Waze/installed Organic Maps and signed production origin still need verification. The public-point fixture and browser regression are reusable without provider accounts; never substitute their synthetic road for live supplier evidence.
+
 The [two-stop fuel split](FUEL-SPLIT.md) prepares one complete proposal from two explicitly selected source stations, computes both quantities against private reported prices, and supports **Assess plan** before Apply. Run `scripts/fuel-split-trip-e2e.mjs` with existing Playwright for the actual served app, ordered map/export and offline history. Fees, activity and rest are declared per station. This exact quantity result is scoped to the chosen pair/road and constant consumption; whole-trip costs, automatic station/night search and future payable prices remain unconfirmed.
 
-# Hermes account and deployment handoff
 
 The [hard trip budget](TRIP-BUDGET.md) now spans ordinary/advanced capture, source-bound assessment and saved preferences. Validate exact decimal/zero/blank input, local edits without automatic queries, matching retained caps, explicit Apply and legacy history. Legacy partial billing may reject known over-budget plans but cannot confirm whole-trip fit. The opt-in expense ledger adds a separately scoped complete declared/source estimate where every modeled payment is known; it cannot override source uncertainty or establish a payable receipt. Supplier activation remains separate.
 

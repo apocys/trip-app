@@ -1,5 +1,8 @@
 # Production delivery gates
 
+The [physical Android map handoff](PHONE-NAVIGATION.md) now has real debug-phone Google Maps launch/preview/return and absent Organic Maps evidence. This advances the native boundary; final receiving labels, multipart itineraries, Waze/installed Organic Maps, signed origin and the rest of the device matrix remain open. No production or physical-driving acceptance is implied.
+
+
 The optional [hard trip cash budget](TRIP-BUDGET.md) is implemented across precise capture, energy/journey comparison and device-local history. Known-cost rejection, strict client response guards and no-limit legacy behavior are verified separately from supplier activation. Legacy partial whole-trip bills remain budget unverified. The optional expense ledger can qualify a complete declared/source cash estimate; production-readiness gates remain open.
 
 This repository can run a hardened road planner behind HTTPS. It has not been deployed, and the full trip-cost/booking product is not production complete. Configuration approval is separate from runtime verification.

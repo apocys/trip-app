@@ -1,0 +1,17 @@
+{
+  "score": 94,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "The zero-anchor message now describes no extra overnight suggestion without claiming an existing stay."
+  ],
+  "suggestions": [],
+  "reasoning": "The concise bilingual state fits the existing narrow drawer and leaves the chosen stop and numbered map pins intact. No layout or interaction layer was added.",
+  "threshold": 90,
+  "threshold_pass": true,
+  "next_actions": [],
+  "reference_images": [
+    "work/navigation-phone-baseline/navigation-short-road-en-390.png"
+  ],
+  "generated_screenshot": "work/navigation-phone-browser/navigation-short-road-fr-320.png"
+}
