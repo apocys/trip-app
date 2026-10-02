@@ -1,0 +1,27 @@
+{
+  "status": "blocked",
+  "verifiedAt": "2026-10-02T07:53:50.092355+00:00",
+  "scope": "Read-only paired physical-phone preflight and ordinary generic-iOS Debug signing attempt using existing local material",
+  "deviceAvailable": true,
+  "developerModeEnabled": true,
+  "physicalAndroidAttached": false,
+  "existingMaterialMetadataEligible": true,
+  "buildSucceeded": false,
+  "signedArtifactProduced": false,
+  "installed": false,
+  "launched": false,
+  "provisioningUpdatesAllowed": false,
+  "accountActivation": false,
+  "originConfigured": false,
+  "failureGates": [
+    "Xcode-managed cached profile rejected for the attempted Manual signing configuration",
+    "Xcode rejected the profile-matching development certificate for code signing; certificate/profile dates unexpired"
+  ],
+  "remaining": [
+    "Operator-approved usable development signing material and profile",
+    "Phone-reachable exact HTTPS service with device-trusted TLS",
+    "Physical GPS/share/reminder/installed-map acceptance",
+    "Production distribution signing and store acceptance"
+  ],
+  "privacy": "Device, team, profile and certificate identifiers and private diagnostics omitted; local diagnostics are ignored under work/ios-physical-development"
+}

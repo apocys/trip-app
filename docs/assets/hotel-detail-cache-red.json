@@ -1,0 +1,12 @@
+{
+  "status": "fail",
+  "testOnly": true,
+  "baselineCommit": "1a7bf2da88bcdb723b47aeeb244e85102dd46c32",
+  "baselineSourceHash": "a9f8861195b34e855721cf0e027a0fa0f4479a9ad15519d5ebe48310fef96d68",
+  "command": "node --test tests/hotels.test.mjs",
+  "failedRegressionCount": 1,
+  "assertion": "At the original detail observation +600000ms, explicit refresh still returned fromCache=true because the provider detail cache retained it for one hour.",
+  "upstreamCalls": 0,
+  "providerExecution": "Actual createHotelProvider with injected normalized synthetic response, budget and clock; no account access",
+  "physicalDeviceTest": false
+}

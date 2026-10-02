@@ -115,3 +115,51 @@ test('overnight driving labels require an explicit compatible source timing basi
   assert.equal(liveAnchorDrivingTime({...anchor,planningBasis:'route-total',kind:'destination',day:2}),null);
   assert.equal(liveAnchorDrivingTime({...anchor,planningBasis:'route-total',kind:'destination',day:1}),'≈5h00');
 });
+
+for(const [name,mutate]of [
+ ['retargeted',reply=>{reply.hotel.coordinates=[3.5,47.5];}],
+ ['stale',reply=>{reply.fetchedAt=iso(START-600000);}],
+ ['future',reply=>{reply.fetchedAt=iso(START+1);}],
+ ['wrong-source',reply=>{reply.sourceUrl='https://example.com/unrelated';}]
+])test(`${name} hotel details cannot decorate source cards or any place action`,async context=>{
+ const h=harness(context);await settle();h.submit();await settle();
+ const reply={status:'ready',environment:'production',sandbox:false,fetchedAt:iso(START),sourceUrl:'https://docs.liteapi.travel/reference/get_data-hotel',hotel:{id:'hotel-one',name:'UNTRUSTED DETAIL NAME',address:'UNTRUSTED DETAIL ADDRESS',coordinates:[3,47],phone:'+33123456789',sourceUrl:'https://example.com/detail-venue'}};
+ mutate(reply);h.replies['/api/hotels/detail']=()=>reply;h.click('liveDetail');await settle();
+ const html=h.container.querySelector('[data-live-hotel-results]').html;
+ assert.doesNotMatch(html,/UNTRUSTED DETAIL|tel:\+33123456789/);
+ for(const action of ['liveCompareStay','liveItinerary','liveAdd'])h.click(action);
+ assert.equal(h.actions.length,3);
+ for(const action of h.actions){const point=action.point??action;assert.deepEqual(point.coordinates,[3,47]);assert.doesNotMatch(point.label,/UNTRUSTED/);assert.ok(!action.phone);}
+ assert.equal(h.calls.filter(row=>row.path==='/api/hotels/detail').length,1);
+});
+
+test('accepted detail contact expires independently while original rate point remains usable',async context=>{
+ const h=harness(context);await settle();h.submit();await settle();
+ h.replies['/api/hotels/detail']=()=>({status:'ready',environment:'production',sandbox:false,fetchedAt:iso(START-599800),sourceUrl:'https://docs.liteapi.travel/reference/get_data-hotel',hotel:{id:'hotel-one',name:'TEST ONLY Fresh Detail',address:'TEST ONLY 12 rue des Voyageurs',coordinates:[3,47],phone:'+33123456789'}});
+ h.click('liveDetail');await settle();assert.match(h.container.querySelector('[data-live-hotel-results]').html,/tel:\+33123456789/);
+ context.mock.timers.tick(200);assert.doesNotMatch(h.container.querySelector('[data-live-hotel-results]').html,/tel:\+33123456789|TEST ONLY Fresh Detail/);
+ h.click('liveCompareStay');assert.deepEqual(h.actions[0].point.coordinates,[3,47]);assert.equal(h.actions[0].phone,null);
+ assert.match(h.container.querySelector('[data-live-hotel-results]').html,/TEST ONLY Hotel/);assert.equal(h.calls.filter(row=>row.path==='/api/hotels/search').length,1);
+});
+
+test('a filled missing rate point cannot be relocated by a later same-search detail',async context=>{
+ const h=harness(context);await settle();h.replies['/api/hotels/search']=()=>{const result=rates();result.hotels[0].coordinates=null;return result;};h.submit();await settle();
+ const reply=point=>({status:'ready',environment:'production',sandbox:false,fetchedAt:iso(START),sourceUrl:'https://docs.liteapi.travel/reference/get_data-hotel',hotel:{id:'hotel-one',name:point[0]===3?'TEST ONLY Accepted A':'UNTRUSTED B',coordinates:point,phone:point[0]===3?'+33111111111':'+33222222222'}});
+ h.replies['/api/hotels/detail']=()=>reply([3,47]);h.click('liveDetail');await settle();h.click('liveCompareStay');assert.deepEqual(h.actions[0].point.coordinates,[3,47]);assert.equal(h.actions[0].phone,'+33111111111');
+ h.replies['/api/hotels/detail']=()=>reply([3.5,47.5]);h.click('liveDetail');await settle();h.click('liveItinerary');assert.deepEqual(h.actions[1].point.coordinates,[3,47]);assert.equal(h.actions[1].phone,'+33111111111');assert.doesNotMatch(h.container.querySelector('[data-live-hotel-results]').html,/UNTRUSTED B|33222222222/);
+});
+
+test('fresh phone-only sandbox details remain labelled and cannot add a real stay',async context=>{
+ const h=harness(context);await settle();h.replies['/api/hotels/search']=()=>{const result=rates();result.sandbox=true;result.environment='sandbox';result.hotels[0].sandbox=true;return result;};h.submit();await settle();
+ h.replies['/api/hotels/detail']=()=>({status:'ready',environment:'sandbox',sandbox:true,fetchedAt:iso(START),sourceUrl:'https://docs.liteapi.travel/reference/get_data-hotel',hotel:{id:'hotel-one',phone:'+33123456789'}});
+ h.click('liveDetail');await settle();const html=h.container.querySelector('[data-live-hotel-results]').html;assert.match(html,/tel:\+33123456789/);assert.match(html,/liveTestPrices/);for(const action of ['liveCompareStay','liveItinerary','liveAdd'])h.click(action);assert.equal(h.actions.length,0);
+});
+
+test('phone-only refresh retains the first detail point and its original deadline',async context=>{
+ const h=harness(context);await settle();h.replies['/api/hotels/search']=()=>{const result=rates();result.hotels[0].coordinates=null;return result;};h.submit();await settle();
+ let detailPoint=[3,47],observed=START-599800;
+ h.replies['/api/hotels/detail']=()=>({status:'ready',environment:'production',sandbox:false,fetchedAt:iso(observed),sourceUrl:'https://docs.liteapi.travel/reference/get_data-hotel',hotel:{id:'hotel-one',name:'TEST ONLY Detail',coordinates:detailPoint,phone:'+33111111111'}});
+ h.click('liveDetail');await settle();detailPoint=null;observed=START;h.click('liveDetail');await settle();h.click('liveCompareStay');assert.deepEqual(h.actions[0].point.coordinates,[3,47]);
+ detailPoint=[3.5,47.5];h.click('liveDetail');await settle();h.click('liveCompareStay');assert.deepEqual(h.actions[1].point.coordinates,[3,47]);
+ context.mock.timers.tick(200);const before=h.calls.length;h.click('liveCompareStay');assert.equal(h.actions[2].point,null);assert.equal(h.actions[2].phone,null);assert.equal(h.calls.length,before);assert.doesNotMatch(h.container.querySelector('[data-live-hotel-results]').html,/tel:\+33111111111/);
+});

@@ -35,3 +35,5 @@ node scripts/overnight-alternatives-browser-check.mjs
 ```
 
 The acceptance fixture serves the actual application/controllers and actual HTTP quote registries with explicitly synthetic suppliers. It makes no external provider, booking or GPS request. Its screenshots and rates are TEST ONLY, not live inventory or physical-phone evidence. See [delivery evidence](DELIVERY.md) for the verified source hashes, regressions and remaining release gates.
+
+Full actual-app acceptance now covers address entry, planned/confirmed stop editing, declared timetable/energy, Prepare → Compare → Apply → Keep → Save/offline reopen and exact ordered navigation links without app-state injection. [Source-hashed record](assets/overnight-trip-e2e-verification.json) uses TEST ONLY suppliers and does not launch external apps. Live cards and all place actions share original detail-point/contact validation; stale or retargeted details do not decorate a fresh rate.

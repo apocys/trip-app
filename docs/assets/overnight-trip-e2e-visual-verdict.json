@@ -1,0 +1,10 @@
+{
+  "score": 94,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Fixture screenshots block upstream tiles and photos and carry an explicit TEST ONLY banner; map geography/imagery fidelity is outside this verdict."
+  ],
+  "suggestions": [],
+  "reasoning": "The actual app maintains the established map-first address controls, compact green icons, rounded bottom sheet and legible stay/comparison cards. At320px room/address text stays contained and navigation retains clearly separated provider and ordered-leg actions."
+}

@@ -1,0 +1,17 @@
+{
+  "status": "fail",
+  "testOnly": true,
+  "baselineCommit": "1a7bf2da88bcdb723b47aeeb244e85102dd46c32",
+  "baselineSourceHash": "fc8f57255e52021757a9576dd5bfddecdb5b6ccc2db7c2ff91799b90120be35a",
+  "command": "node --test tests/live-planner-freshness.test.mjs",
+  "failedRegressionCount": 4,
+  "assertion": "Original live cards rendered mismatched, stale, future and wrong-source detail names/phones before place actions.",
+  "regressions": [
+    "retargeted hotel details cannot decorate source cards or any place action",
+    "stale hotel details cannot decorate source cards or any place action",
+    "future hotel details cannot decorate source cards or any place action",
+    "wrong-source hotel details cannot decorate source cards or any place action"
+  ],
+  "upstreamCalls": 0,
+  "physicalDeviceTest": false
+}

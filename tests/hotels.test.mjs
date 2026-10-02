@@ -151,3 +151,12 @@ test('hotel timeout bounds a fetch that ignores abort and clears pending work', 
   const p = provider({ timeoutMs: 5, fetchImpl: async () => new Promise(() => {}) });
   const result = await p.query(input); assert.equal(result.status, 'unavailable'); assert.equal((await p.query(input)).status, 'unavailable');
 });
+
+test('explicit detail refresh recovers after the ten-minute source lifetime without renewing cache age',async()=>{
+ let clock=at,calls=0,reserves=0;
+ const p=provider({now:()=>clock,budget:{reserve:async()=>{reserves++;return true;}},fetchImpl:async()=>{calls++;return json({data:{id:'lp-one',phone:'+33123456789',location:{longitude:4.8357,latitude:45.764}}});}});
+ const first=await p.detail({hotelId:'lp-one'});assert.equal(first.fetchedAt,new Date(at).toISOString());
+ clock=at+599999;const cached=await p.detail({hotelId:'lp-one'});assert.equal(cached.fromCache,true);assert.equal(cached.fetchedAt,first.fetchedAt);assert.equal(calls,1);assert.equal(reserves,1);
+ clock=at+600000;assert.equal(calls,1,'Expiry alone must never query');const refreshed=await p.detail({hotelId:'lp-one'});assert.equal(refreshed.fromCache,false);assert.equal(refreshed.fetchedAt,new Date(clock).toISOString());assert.equal(calls,2);assert.equal(reserves,2);
+ const repeated=await p.detail({hotelId:'lp-one'});assert.equal(repeated.fromCache,true);assert.equal(repeated.fetchedAt,refreshed.fetchedAt);assert.equal(calls,2);
+});

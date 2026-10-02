@@ -120,6 +120,7 @@ PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node scripts/driving-br
 PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node scripts/mobile-browser-check.mjs
 PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node scripts/live-browser-check.mjs
 PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node scripts/stops-browser-check.mjs
+PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node scripts/overnight-trip-e2e.mjs
 PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node scripts/fuel-browser-check.mjs
 ```
 

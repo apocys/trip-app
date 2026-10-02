@@ -1,0 +1,44 @@
+{
+  "status": "pass",
+  "testOnly": true,
+  "verifiedAt": "2026-10-02T07:50:57.548505+00:00",
+  "scope": "Current source regressions for live hotel card/action binding and explicit provider cache recovery; actual-app E2E separately source-hashed",
+  "nodeTests": 797,
+  "newRegressions": 9,
+  "targetedSourceTests": 42,
+  "servedBrowserGroups": 53,
+  "browserSuites": {
+    "fullActualApp": 10,
+    "liveWidget": 11,
+    "hotelFreshness": 6,
+    "itineraryComparison": 15,
+    "overnightControllers": 11
+  },
+  "staticChecks": [
+    "JavaScript/JSDoc and service-worker typecheck",
+    "200-file syntax/JSON/source hygiene",
+    "Git whitespace",
+    "Dependency-free web build"
+  ],
+  "redEvidence": [
+    "hotel-card-binding-red.json",
+    "hotel-detail-cache-red.json"
+  ],
+  "sourceHashes": {
+    "public/live-planner.mjs": "4660d95176105b390ecb882529f93e276238ef4e98db6ab00092f15cb578adc1",
+    "public/sw.js": "0a3502f238a4188eb14fd7c95650e6fc8b71f4172c86bc7dd43ccac2b09cf280",
+    "server/hotels.mjs": "66ef1292f848ff05749c214e01f663e78d643f28cdbc753d3828539c3d64f370",
+    "tests/hotels.test.mjs": "0894a05d5036a553a6939c8f7a54b2011d8f5ee8ad05fcfb375bb8c7667e6877",
+    "tests/live-planner-freshness.test.mjs": "0d1755fad55a54fb3208a38ff1951db596ac9b307a58848d311ba0ff48dcf1a7",
+    "tests/hotel-alternative-binding.test.mjs": "d834f6a2db80092966999ce2f23d33b1f9b64fa524f367e51284c2c948c21352",
+    "scripts/live-browser-check.mjs": "8b3af3516505f18d50fb4328a9c0bc0fb8aedb81921c4b1c904beb75da562568"
+  },
+  "upstreamCalls": 0,
+  "physicalDeviceTest": false,
+  "providerCacheProof": "Actual createHotelProvider with injected fetch/budget/clock; cached at599999ms with original fetchedAt; one explicit refreshed observation and reserve at600000ms; no automatic request",
+  "remaining": [
+    "Entitled supplier inventory/payable-cost acceptance",
+    "Hosted HTTPS origin and operational acceptance",
+    "Native distribution signing and physical GPS/share/reminder/navigation acceptance"
+  ]
+}

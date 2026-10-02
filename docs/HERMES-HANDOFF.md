@@ -301,3 +301,9 @@ Read [OVERNIGHT-AREAS.md](OVERNIGHT-AREAS.md) and run `scripts/overnight-area-br
 ### Overnight alternative acceptance
 
 The [sourced overnight preparation](OVERNIGHT-ALTERNATIVES.md) is implemented behind already-fetched fresh production inventory. Validate exact hotel/room/dates/party, original rate and detail-point deadlines, complete taxes/parking/cancellation, and permitted route overlays before a live pilot. One explicit batch consumes at most three paced road requests; hotel/details are not automatically refetched. Confirm actual supplier prices and full app Apply/navigation on physical phones; local acceptance uses TEST ONLY suppliers. Native SDK evaluation remains [planned](NATIVE-MAP-ROADMAP.md).
+
+### Full overnight flow and physical signing checkpoint
+
+Run `scripts/overnight-trip-e2e.mjs` with existing Playwright for the complete actual app flow; its [source-hashed TEST ONLY evidence](assets/overnight-trip-e2e-verification.json) includes Apply, saved historical reopening, exact ordered links and real-elapsed hotel contact/point expiry. The actual hotel detail adapter now caches for ten minutes with original fetchedAt; expiry never queries, and explicit refresh can reserve a new request. Confirm exact supplier points/contacts and billing before enabling real inventory.
+
+A physical iPhone is reachable, but an actual existing-material development build failed. Supply a usable approved development certificate/profile combination and exact reachable HTTPS origin. Do not treat a cached profile's metadata or available certificate listing as successful signing. [Sanitized failure](assets/ios-physical-development-signing.json) and [native checkpoint](NATIVE.md#physical-device-and-development-signing-preflight--2-october-2026) preserve the distinction; no signing account action or phone install was made.

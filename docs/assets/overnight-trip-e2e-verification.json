@@ -1,0 +1,123 @@
+{
+  "status": "pass",
+  "testOnly": true,
+  "verifiedAt": "2026-10-02T07:43:42.191Z",
+  "scope": "Unmodified actual createApp/index/app.js through normal UI; actual registry-backed road, hotel and finite comparison services with local synthetic suppliers",
+  "clock": "Real elapsed wall clock; no replacement",
+  "appStateInjection": false,
+  "customControlPage": false,
+  "upstreamCalls": 0,
+  "externalNavigationLaunched": false,
+  "physicalDeviceTest": false,
+  "privateTickets": "Excluded from report and device history",
+  "checks": [
+    {
+      "name": "Actual address, stop, schedule and energy editors create the trip",
+      "result": "pass",
+      "evidence": "Five explicit geocoder selections create source-bound endpoints, a fuel pause, a planned overnight stay and a user-reported confirmed later stay. The registered road and actual map retain A/1/2/3/B order. All timing/energy assumptions come through normal form inputs; only the separate fuel stop has a manual purchase and entered venue cost."
+    },
+    {
+      "name": "One explicit source search prepares two complete alternatives without changing the base",
+      "result": "pass",
+      "evidence": "The normal hotel form supplies exact dates, guests, child age and nationality. Two explicit hotel checkboxes generate two paced, registered roads and retain both alternatives atomically through the actual app callback. Original labels and every inspected schedule/energy/preference input remain unchanged."
+    },
+    {
+      "name": "Actual trip comparison resolves exact rates and reports uncertainty",
+      "result": "pass",
+      "evidence": "The real finite endpoint resolves €104/€154 whole-stay source quotes. The later confirmed stay has no quote and tolls remain unknown; no complete trip price or winner is invented."
+    },
+    {
+      "name": "Full application EN/FR phone and desktop captures",
+      "result": "pass",
+      "evidence": "Twelve TEST ONLY screenshots show the actual app at 320/390/1440px. Hotel card text stays inside its card, private supplier IDs/coordinate strings are absent from the panel, and the document has no horizontal overflow. External map imagery is deliberately blocked; no native-device claim is made."
+    },
+    {
+      "name": "Apply B restores actual app state and map without provider calls",
+      "result": "pass",
+      "evidence": "The second option replaces only the planned stay at the same ordered stop ID. The map, public source phone, exact B quote selector, original dates/party, confirmed later stay, departure, manual fuel purchase and all inspected assumptions are restored by the real application orchestration. Applying performs no road, hotel or comparison query."
+    },
+    {
+      "name": "A subsequent Keep preserves the applied source quote",
+      "result": "pass",
+      "evidence": "Removing the previously retained B card and pressing normal Keep captures the actual applied trip again. A new real comparison still resolves B’s exact €154 supplier quote, with no stale selector, new hotel search or routing request."
+    },
+    {
+      "name": "Explicit navigation dialog preserves every exact point",
+      "result": "pass",
+      "evidence": "Google receives the original endpoints and all three waypoints in order. Four Waze destination links and four Organic Maps vehicle links retain each successive exact origin/destination pair. Only link payloads are inspected; no external app, navigation session or GPS is launched."
+    },
+    {
+      "name": "Save and offline reopen retain historical metadata without supplier quotes",
+      "result": "pass",
+      "evidence": "Actual device-local Save stores B’s ordered road, dates, party, confirmed later stay and departure schedule while stripping opaque route/rate tickets, prices, offers and comparison cache. Offline reopening uses the saved historical preview and disables fresh comparison/preparation. Navigation payloads remain exact and ordered without any refresh query."
+    },
+    {
+      "name": "Actual hotel card and Add reject opposite-property metadata",
+      "result": "pass",
+      "evidence": "An explicit detail response proposes B coordinates, name, address and phone for known A. The unmodified live card retains A metadata/contact; its normal Add action creates only A, and an explicit route recheck confirms A’s actual point. The test then removes that separate added stop."
+    },
+    {
+      "name": "Phone refresh cannot extend an originally aged property point",
+      "result": "pass",
+      "evidence": "A fresh rate lacks A’s point/phone; the first explicit A detail is already 9m59s old. A fresh phone-only detail retains its original point deadline, and opposite B detail is rejected. Real elapsed expiry clears the phone and precise point while the €104 rate card remains. Its navigation dialog then uses only the human address and has no Organic Maps precise-point link. No automatic detail, hotel or road query occurs."
+    }
+  ],
+  "counts": {
+    "groups": 10,
+    "hotelSupplierQueries": 3,
+    "geographyRoadQueries": 6,
+    "geocoderQueries": 5,
+    "itineraryComparisons": 2,
+    "hotelDetailQueries": 4,
+    "blockedExternalImageryRequests": 183,
+    "gpsRequests": 0
+  },
+  "sourceHashes": {
+    "public/app.js": "42c037a1917a774fcb91d258327e43faaed31b8071878b420033292c7defe35f",
+    "public/index.html": "cf38624e4e4cdde8df5c8038dca2f3b3ce10774a9569c31fea31faf0ea7549a6",
+    "public/sw.js": "0a3502f238a4188eb14fd7c95650e6fc8b71f4172c86bc7dd43ccac2b09cf280",
+    "public/overnight-alternatives.mjs": "53553f8976ec7299126833e4ecbe0032aed4e59e80ce00bc443e754cbf7c567b",
+    "public/overnight-alternatives-ui.mjs": "fcefe05214ed5db56d25381bbcf4a4f167db57b2c5bea812092bd78f08be0b25",
+    "public/overnight-alternatives.css": "3d37753b601ad48f1f5bc0e1f7d3846c5b8cc9998bb6f3b1754657adb2d02c2c",
+    "public/overnight-alternatives-i18n.mjs": "e9e55983c1d1433d6c1d0d80e2ec9e5f9f7ae7a31e59163bf1eee49cc805b3c8",
+    "public/itinerary-comparison-ui.mjs": "421005e1e9d5e5396592d10ee139616f2711ea0240886005c6468760e2af47ae",
+    "public/itinerary-comparison.css": "318a0fded3a7963de7f571413f3f04bef4549da7aa5d408ecbedcdf67cff0885",
+    "public/locations.mjs": "f6f2218b29661101e8d6b8607baec5ec63e557a26975deb42e227f99a9eabc5d",
+    "public/trip-stops-ui.mjs": "99ad8ba22f0e115d845055c78c962c272e313a8d5db65c62fff14a04ccc60b52",
+    "public/trip-schedule-ui.mjs": "e92bdeb17d570e8f394f0976e63cf2fe4e5489c49790e7b1efb107cdfa0f8968",
+    "public/energy-plan-ui.mjs": "fe034a116e01360556e764914de7b558012851f8d54f8698e2df555c3bf60640",
+    "public/live-planner.mjs": "4660d95176105b390ecb882529f93e276238ef4e98db6ab00092f15cb578adc1",
+    "public/map.mjs": "59f58615ad7cb18a150a63c1fd595a0e970e574166f1eab00cc1575399dd5cef",
+    "public/navigation.mjs": "672dea08fea78cac28fe14c12db43947a42654f61518d3b2208baad4b56b0e65",
+    "public/route-drafts.mjs": "8f203d6cbbc3d3e5d38f177bd9a0e47869aaabf10402d7513b54045aed6a309e",
+    "server/app.mjs": "cbc6c8e07f8ec3296fbc0135917f2717b6e9d3c3eedfd1fb4c558ddc32aa78ec",
+    "server/live-trip.mjs": "f538eae03ba0c524864bb1802266b1dcbdde7e88768205f45fe1be95e5fddc2a",
+    "server/itinerary-comparison.mjs": "0af6c6346fb7476bb8d3505c0f773ae43993041f829e1e38a0e46e32370621d9",
+    "server/stay-quotes.mjs": "4c2e08b084fed0d0e5012079f490615c59b673cc039042826749503aca49eae0",
+    "scripts/overnight-trip-e2e.mjs": "8e08b998b9cc5fa212049240a8b634f99b988cceecd423b64a125eba20e7664b",
+    "scripts/fixtures/overnight-trip-e2e.mjs": "8ce964ac9194f78ecfd4b5131a5faeb4347cd196a6a1e93745be186b7e30c4d9",
+    "scripts/fixtures/overnight-alternatives-browser.mjs": "bcb3b18dde042fd408f06f58458fab9de3bc32899258be8d15fd4b3fe437754b"
+  },
+  "errors": [],
+  "resourceErrors": [],
+  "screenshots": [
+    "overnight-trip-e2e-choices-en-320.png",
+    "overnight-trip-e2e-comparison-en-320.png",
+    "overnight-trip-e2e-choices-en-390.png",
+    "overnight-trip-e2e-comparison-en-390.png",
+    "overnight-trip-e2e-choices-en-1440.png",
+    "overnight-trip-e2e-comparison-en-1440.png",
+    "overnight-trip-e2e-choices-fr-320.png",
+    "overnight-trip-e2e-comparison-fr-320.png",
+    "overnight-trip-e2e-choices-fr-390.png",
+    "overnight-trip-e2e-comparison-fr-390.png",
+    "overnight-trip-e2e-choices-fr-1440.png",
+    "overnight-trip-e2e-comparison-fr-1440.png",
+    "overnight-trip-e2e-applied-map-en-390.png",
+    "overnight-trip-e2e-applied-map-en-1440.png",
+    "overnight-trip-e2e-applied-map-fr-390.png",
+    "overnight-trip-e2e-applied-map-fr-1440.png",
+    "overnight-trip-e2e-navigation-fresh-en-desktop.png",
+    "overnight-trip-e2e-navigation-historical-en-desktop.png"
+  ]
+}

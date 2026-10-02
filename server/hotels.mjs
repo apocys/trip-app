@@ -195,7 +195,7 @@ export function createHotelProvider({ env = process.env, fetchImpl = globalThis.
     if (!ownObject(input) || Object.keys(input).some(key => key !== 'hotelId') || !id(input.hotelId)) invalid(['hotelId'], 'Provide a valid provider hotel ID.');
     const fallback = { ...base(), sourceUrl: HOTEL_DETAILS_SOURCE, hotel: null, disclosure: 'Supplier-reported hotel metadata. Contact availability and image rights must be verified; no booking is created.' };
     if (!enabled) return { ...fallback, status: disabledStatus };
-    return cachedCall(`detail:${input.hotelId}`, 3600000, fallback, async () => {
+    return cachedCall(`detail:${input.hotelId}`, 600000, fallback, async () => {
       const url = new URL(HOTEL_DETAILS_ENDPOINT); url.searchParams.set('hotelId', input.hotelId); url.searchParams.set('timeout', '4');
       const payload = await requestJson(url.href, { method: 'GET' });
       if (!ownObject(payload?.data) || payload.data.id !== input.hotelId) throw new Error('hotel-details-format');
