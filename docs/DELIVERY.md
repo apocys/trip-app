@@ -1,3 +1,11 @@
+## Native iOS GPS acceptance — 2 October 2026
+
+The repaired GPS handler passes actual iOS consent and permission screens, a 25-second consent delay, three fresh Core Location simulator callbacks, cancellation, background cancellation, immediate retry and OS denial. The new fixture and XCTest use the production bridge; only sensor positions are simulated. Production code and dependencies are unchanged. [Runtime proof, screenshots and reproduction](NATIVE.md#ios-gps-consent-fresh-callbacks-and-cancellation--2-october-2026) distinguish this from physical-phone acceptance.
+
+Eleven native bridge/fixture checks, 25 Swift policy checks and all 1,203 product tests pass, alongside typecheck, source hygiene, ordinary Debug/Release simulator builds, compiled QA-hook exclusion and native static analysis. The disposable simulator, sensor input, test server and temporary TLS are removed after evidence preservation; the preexisting booted simulator and connected phone remain untouched.
+
+The plugged iPhone is reachable. Installation still needs usable development signing and a phone-reachable trusted HTTPS origin; real GPS accuracy, phone permissions, native map-app handoff and production deployment remain unverified. The full production goal remains active.
+
 ## Automatic retained-source trip options — 2 October 2026
 
 ## EV charging with new nights and iOS GPS repair — 2 October 2026

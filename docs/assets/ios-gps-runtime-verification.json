@@ -1,0 +1,446 @@
+{
+  "checkedAt": "2026-10-02T20:15:05.622892+00:00",
+  "testOnly": true,
+  "scope": "Genuine iOS 26.5 consent/permission UI and production Core Location handler, with externally generated simulator sensor positions. No physical GPS, production page outer-clock/map UI, phone installation or provider/deployment acceptance.",
+  "runtime": {
+    "platform": "iOS Simulator",
+    "version": "26.5",
+    "model": "iPhone 17 Pro",
+    "xcode": "26.6",
+    "disposableOwnedSimulator": true,
+    "permissionPregrant": false,
+    "temporaryTLS": "IP SAN127.0.0.1, trusted only on owned simulator; no bypass"
+  },
+  "nativeAcceptance": [
+    {
+      "method": "testActualGPSConsentFreshFixAndCancellation",
+      "result": "passed",
+      "durationSeconds": 67.492
+    },
+    {
+      "method": "testActualOSLocationDenialAndRetry",
+      "result": "passed",
+      "durationSeconds": 18.766
+    }
+  ],
+  "consentHoldSeconds": 25,
+  "nativeResults": {
+    "acceptedEvents": [
+      {
+        "eventID": 21,
+        "action": "qa-get",
+        "stage": "start",
+        "requestNumber": 1,
+        "startedAt": 1790971859724,
+        "observedAt": 1790971859724,
+        "result": {
+          "pending": true
+        },
+        "receivedAt": "2026-10-02T20:10:59.780Z"
+      },
+      {
+        "eventID": 22,
+        "action": "qa-get",
+        "stage": "settled",
+        "requestNumber": 1,
+        "startedAt": 1790971859724,
+        "observedAt": 1790971861862,
+        "result": {
+          "outcome": "cancelled",
+          "error": "Location cancelled"
+        },
+        "receivedAt": "2026-10-02T20:11:01.864Z"
+      },
+      {
+        "eventID": 23,
+        "action": "qa-cancel",
+        "stage": "start",
+        "requestNumber": 2,
+        "startedAt": 1790971865381,
+        "observedAt": 1790971865381,
+        "result": {
+          "pending": true
+        },
+        "receivedAt": "2026-10-02T20:11:05.383Z"
+      },
+      {
+        "eventID": 24,
+        "action": "qa-cancel",
+        "stage": "settled",
+        "requestNumber": 2,
+        "startedAt": 1790971865381,
+        "observedAt": 1790971866902,
+        "result": {
+          "outcome": "cancelled",
+          "error": "Location request cancelled"
+        },
+        "receivedAt": "2026-10-02T20:11:06.906Z"
+      },
+      {
+        "eventID": 25,
+        "action": "qa-cancel",
+        "stage": "cancel-ack",
+        "requestNumber": 2,
+        "startedAt": 1790971865381,
+        "observedAt": 1790971866902,
+        "result": {
+          "cancelled": true
+        },
+        "receivedAt": "2026-10-02T20:11:06.941Z"
+      },
+      {
+        "eventID": 26,
+        "action": "qa-get",
+        "stage": "start",
+        "requestNumber": 3,
+        "startedAt": 1790971869365,
+        "observedAt": 1790971869365,
+        "result": {
+          "pending": true
+        },
+        "receivedAt": "2026-10-02T20:11:09.367Z"
+      },
+      {
+        "eventID": 27,
+        "action": "qa-get",
+        "stage": "settled",
+        "requestNumber": 3,
+        "startedAt": 1790971869365,
+        "observedAt": 1790971899021,
+        "result": {
+          "outcome": "ready",
+          "position": {
+            "timestamp": 1790971899019.7449,
+            "accuracy": 5,
+            "latitude": 48.8566,
+            "longitude": 2.3522
+          }
+        },
+        "receivedAt": "2026-10-02T20:11:39.027Z"
+      },
+      {
+        "eventID": 28,
+        "action": "qa-cancel",
+        "stage": "start",
+        "requestNumber": 4,
+        "startedAt": 1790971902381,
+        "observedAt": 1790971902381,
+        "result": {
+          "pending": true
+        },
+        "receivedAt": "2026-10-02T20:11:42.384Z"
+      },
+      {
+        "eventID": 29,
+        "action": "qa-cancel",
+        "stage": "cancel-ack",
+        "requestNumber": 4,
+        "startedAt": 1790971902381,
+        "observedAt": 1790971903885,
+        "result": {
+          "cancelled": true
+        },
+        "receivedAt": "2026-10-02T20:11:43.894Z"
+      },
+      {
+        "eventID": 30,
+        "action": "qa-cancel",
+        "stage": "settled",
+        "requestNumber": 4,
+        "startedAt": 1790971902381,
+        "observedAt": 1790971903886,
+        "result": {
+          "outcome": "cancelled",
+          "error": "Location request cancelled"
+        },
+        "receivedAt": "2026-10-02T20:11:43.901Z"
+      },
+      {
+        "eventID": 31,
+        "action": "qa-retry",
+        "stage": "start",
+        "requestNumber": 5,
+        "startedAt": 1790971907065,
+        "observedAt": 1790971907065,
+        "result": {
+          "pending": true
+        },
+        "receivedAt": "2026-10-02T20:11:47.068Z"
+      },
+      {
+        "eventID": 32,
+        "action": "qa-retry",
+        "stage": "settled",
+        "requestNumber": 5,
+        "startedAt": 1790971907065,
+        "observedAt": 1790971907340,
+        "result": {
+          "outcome": "ready",
+          "position": {
+            "timestamp": 1790971907337.1511,
+            "latitude": 48.8566,
+            "longitude": 2.3522,
+            "accuracy": 5
+          }
+        },
+        "receivedAt": "2026-10-02T20:11:47.344Z"
+      },
+      {
+        "eventID": 33,
+        "action": "qa-background",
+        "stage": "start",
+        "requestNumber": 6,
+        "startedAt": 1790971910765,
+        "observedAt": 1790971910765,
+        "result": {
+          "pending": true
+        },
+        "receivedAt": "2026-10-02T20:11:50.767Z"
+      },
+      {
+        "eventID": 34,
+        "action": "qa-background",
+        "stage": "settled",
+        "requestNumber": 6,
+        "startedAt": 1790971910765,
+        "observedAt": 1790971911892,
+        "result": {
+          "outcome": "cancelled",
+          "error": "Location request cancelled"
+        },
+        "receivedAt": "2026-10-02T20:11:51.895Z"
+      },
+      {
+        "eventID": 35,
+        "action": "qa-retry",
+        "stage": "start",
+        "requestNumber": 7,
+        "startedAt": 1790971915931,
+        "observedAt": 1790971915931,
+        "result": {
+          "pending": true
+        },
+        "receivedAt": "2026-10-02T20:11:55.939Z"
+      },
+      {
+        "eventID": 36,
+        "action": "qa-retry",
+        "stage": "settled",
+        "requestNumber": 7,
+        "startedAt": 1790971915931,
+        "observedAt": 1790971916073,
+        "result": {
+          "outcome": "ready",
+          "position": {
+            "latitude": 48.8566,
+            "timestamp": 1790971916071.964,
+            "longitude": 2.3522,
+            "accuracy": 5
+          }
+        },
+        "receivedAt": "2026-10-02T20:11:56.075Z"
+      }
+    ],
+    "deniedEvents": [
+      {
+        "eventID": 17,
+        "action": "qa-get",
+        "stage": "start",
+        "requestNumber": 1,
+        "startedAt": 1790971746057,
+        "observedAt": 1790971746057,
+        "result": {
+          "pending": true
+        },
+        "receivedAt": "2026-10-02T20:09:06.082Z"
+      },
+      {
+        "eventID": 18,
+        "action": "qa-get",
+        "stage": "settled",
+        "requestNumber": 1,
+        "startedAt": 1790971746057,
+        "observedAt": 1790971749752,
+        "result": {
+          "outcome": "error",
+          "error": "Location permission disabled"
+        },
+        "receivedAt": "2026-10-02T20:09:09.755Z"
+      },
+      {
+        "eventID": 19,
+        "action": "qa-retry",
+        "stage": "start",
+        "requestNumber": 2,
+        "startedAt": 1790971753648,
+        "observedAt": 1790971753648,
+        "result": {
+          "pending": true
+        },
+        "receivedAt": "2026-10-02T20:09:13.650Z"
+      },
+      {
+        "eventID": 20,
+        "action": "qa-retry",
+        "stage": "settled",
+        "requestNumber": 2,
+        "startedAt": 1790971753648,
+        "observedAt": 1790971753651,
+        "result": {
+          "outcome": "error",
+          "error": "Location permission disabled"
+        },
+        "receivedAt": "2026-10-02T20:09:13.653Z"
+      }
+    ]
+  },
+  "sensorFeed": {
+    "testOnly": true,
+    "scope": "OS simulator sensor input, not physical GPS or bridge/permission stubs",
+    "sets": 107,
+    "clears": 6,
+    "requests": [
+      {
+        "key": "1790971859724:1",
+        "action": "qa-get",
+        "requestNumber": 1
+      },
+      {
+        "key": "1790971869365:3",
+        "action": "qa-get",
+        "requestNumber": 3
+      },
+      {
+        "key": "1790971907065:5",
+        "action": "qa-retry",
+        "requestNumber": 5
+      },
+      {
+        "key": "1790971915931:7",
+        "action": "qa-retry",
+        "requestNumber": 7
+      }
+    ],
+    "errors": []
+  },
+  "regression": {
+    "productTests": 1203,
+    "nativeBridgeAndFixtureTests": 11,
+    "swiftPolicyChecks": 25,
+    "typecheck": true,
+    "sourceHygiene": true,
+    "nativeStaticAnalysis": "ANALYZE SUCCEEDED"
+  },
+  "ordinaryBuilds": [
+    {
+      "configuration": "Debug",
+      "bundleIdentifier": "com.apocys.miloroute",
+      "origin": "",
+      "boundDomains": [
+        ""
+      ],
+      "codeImages": [
+        {
+          "file": "Miloroute",
+          "sha256": "af4e992e2f4303dc9f039282b97ee6a3dc32de3b40b9969776d19d70cf072b2a",
+          "architectures": "x86_64 arm64",
+          "qaMarkersAbsent": true
+        },
+        {
+          "file": "Miloroute.debug.dylib",
+          "sha256": "fdd228535b41ecbed025dae20be6def91dc0e39e4e29b985dee24d427eb56250",
+          "architectures": "x86_64 arm64",
+          "qaMarkersAbsent": true
+        },
+        {
+          "file": "__preview.dylib",
+          "sha256": "01ed0d8e94a5265b9405ed874b09a258a302a1d0ee55d44255117bff14874cce",
+          "architectures": "x86_64 arm64",
+          "qaMarkersAbsent": true
+        }
+      ]
+    },
+    {
+      "configuration": "Release",
+      "bundleIdentifier": "com.apocys.miloroute",
+      "origin": "",
+      "boundDomains": [
+        ""
+      ],
+      "codeImages": [
+        {
+          "file": "Miloroute",
+          "sha256": "6655e35a0aadd4a6b18e5008200241e355a5718683329ce8f109f36049ddcbe4",
+          "architectures": "x86_64 arm64",
+          "qaMarkersAbsent": true
+        }
+      ]
+    }
+  ],
+  "sourceHashes": {
+    "native/ios/Miloroute.xcodeproj/project.pbxproj": "1bbe669d7a42c2c99897946dc020da1c4e09bb904e51af72b9c5e26bb88c0778",
+    "native/ios/Miloroute.xcodeproj/xcshareddata/xcschemes/Miloroute.xcscheme": "d93b4f914188763635e128960f04a618c3a328f8ea89e3918b07ed8542a0bae4",
+    "native/ios/Miloroute.xcodeproj/xcshareddata/xcschemes/MilorouteReminderQA.xcscheme": "37c4e3a9649ad3aeb6344f9553e2f4fa32d55f2626c2bb838f4bb2dd0ba78cf2",
+    "native/ios/Miloroute/App.swift": "50ee1604192523e7d1d3db19d117c4a8fac638d3d97be5459b75d212a7767a63",
+    "native/ios/Miloroute/Assets.xcassets/AppIcon.appiconset/AppIcon.png": "9065cdc5acc3925c9268022a3c9ca575b934cc7f1a9774f0a27316b1a7aa81c5",
+    "native/ios/Miloroute/Assets.xcassets/AppIcon.appiconset/Contents.json": "6ad2c5c3bbcf972c7f02d217d6afcac3f24a10e30510c7e2d06c582371ed9d22",
+    "native/ios/Miloroute/Assets.xcassets/Contents.json": "10e3b5dc202f1cd9fad1f688c8fc9fe9e9669bf3f8295e67d216b10fd99b6f49",
+    "native/ios/Miloroute/Assets.xcassets/Milo.imageset/Contents.json": "ed30f253eaecc3b4a5dfbb49deaf445ac732859cdd74903465004e1d885f2bf4",
+    "native/ios/Miloroute/Assets.xcassets/Milo.imageset/milo.png": "5f10233feff5702963d97d15a9b81ebed9acdff75c54e03d09a54f7bdb8d6363",
+    "native/ios/Miloroute/Info.plist": "ce32de4bad4d60803f429ded1163eb74d2c6e52dd88ce31a8ed77bda989983e9",
+    "native/ios/Miloroute/LocationRequestGate.swift": "8c19ba704ab9aa19c99c8bd0c1ccb228f21250775aa760bf4ce37f87f3da67d1",
+    "native/ios/Miloroute/OriginPolicy.swift": "90006a131416037812d31b82686a365dd8dacaa07306ea099f2d147b9b7111f1",
+    "native/ios/Miloroute/ReminderAuthorizationGate.swift": "3c416759b455e7990271325d1fc325d4f4ab539b33d50540ce99a752e94b2699",
+    "native/ios/Miloroute/TripWebView.swift": "a5f3d4a14bab59a261ad5e7fe8f74c513cb21884d1d251c92309e7ad59fbb67e",
+    "native/ios/Miloroute/en.lproj/InfoPlist.strings": "96cacd4b313daaa97b3ba08e778006c07bb6b0fb367964e18f58594a517b1cc1",
+    "native/ios/Miloroute/en.lproj/Localizable.strings": "eef0cfde951f87aa1c6fb476894193c13285724e1411b98ac41c7b234e8d6fa4",
+    "native/ios/Miloroute/fr.lproj/InfoPlist.strings": "105126abc1ba9648fc97b5354bdb3ef98edb03cf451eeeab7a2de1024bcfb45c",
+    "native/ios/Miloroute/fr.lproj/Localizable.strings": "6fbe31521b82bceb01b9077202cadb757f25499ea9517dbe0858401a02d8f936",
+    "native/ios/Tests/LocationRequestChecks.swift": "80c9568f6bbaf12bc6711497eb18a6a37c95ac8e1b69d558b61c78fa2993e861",
+    "native/ios/Tests/ReminderAuthorizationChecks.swift": "739d91af659b52892f7088e4659da4fad5048089624b667891599aecda7ebb75",
+    "native/ios/Tests/ReminderQAObserver.swift": "b69e9e57fcf58a4adc4f02865fc43f8c16b1ed5270446a482c55a8034fe5dd04",
+    "native/ios/Tests/ReminderUITests.swift": "c2aeb4d3c67b498f8ed2a8c49ba1648d26f6a368449268078f85ac5c41738ce5",
+    "native/ios/Tests/bridge.test.mjs": "2281141e92a5812b3c4ec6b807a7dcf724cd3a716f06316a73385a40a8f23b94",
+    "native/ios/Tests/check-ordinary-artifacts.mjs": "eb466d61acffb72e8f5854d45bacd4a8727472853c7de5fe2e81f628556e53eb",
+    "native/ios/Tests/fixture-server.mjs": "2448e85fd45f194030d8c9edcd7b41450a24c0c4170453072e78a10474bebf30",
+    "native/ios/Tests/main.swift": "6e78fd65d9cb4a697ed6b9a26d10243ea9e694f39bc50ed94c008c6ebf7249ef",
+    "native/ios/Tests/reminder-fixture.mjs": "d151626bd9a3b0acfbe35f9fba92d569dde77d7b8f175f73ce9f7965156eaa9e",
+    "native/ios/Tests/reminder-fixture.test.mjs": "cc003fa1f5e960cedad537c7182624c61459ed980977f036be9c85d338129470",
+    "native/ios/scripts/render-icon.py": "f3ca38ba02934044701be7e718354489cda616e10c41f34426606e8736490ced",
+    "native/ios/Tests/LocationUITests.swift": "4dc7590333fcaefdad8c3f2215e85411038fc689a94655ae9cc9f9b170d99622",
+    "native/ios/Tests/location-fixture.mjs": "8a1c627456a805d235ec6aabe99a843d81f446bf66a7b1836f042a5c072eda16",
+    "native/ios/Tests/location-sensor-feed.mjs": "23ee592335e31294f38e088fda8a6cf06eec0e747897a1f23be3f0450b203922",
+    "native/ios/Tests/location-fixture.test.mjs": "88c5f73559076fedcb8ebf6a1dca35f9e25fc99e3767c173ae95d0376cfe61b1"
+  },
+  "runtimeInputsUnchanged": true,
+  "screenshots": {
+    "ios-gps-os-permission.png": "51a245f19e4992004ccdf0e0424a7b9abf87baf197bf255d1d850104d72ae547",
+    "ios-gps-delayed-consent.png": "f796297982fe12a79ee4940b90b10583c76c1526ca6ecd4ab2b261105f4d1e52",
+    "ios-gps-fresh-callback.png": "bffb362379c367eecf45b377df540af1f3308a88a46ca4454955f9abb2512438",
+    "ios-gps-denied.png": "f4e06974eaed95ec8c6dda6ee07b8d9323bc25c0a237658eb38e3313ad921b44"
+  },
+  "cleanup": {
+    "sensorInputCleared": true,
+    "sensorFeedExitedCleanly": true,
+    "qaAppRemoved": true,
+    "ownedSimulatorDeleted": true,
+    "temporaryTLSRemoved": true,
+    "preexistingBootedSimulatorPreserved": true,
+    "phoneSigningSettingsAndLocationUnchanged": true,
+    "fixtureStoppedAndPortClosed": true
+  },
+  "remaining": [
+    "Physical phone fresh GPS and measured accuracy",
+    "Signed phone approximate/global-location-off/timeout/locked/power-saving behavior",
+    "Receiving-map application handoff",
+    "Usable approved Apple Development certificate and compatible phone profile",
+    "Phone-reachable trusted HTTPS origin and configured provider rights/accounts",
+    "Production deployment and operational acceptance"
+  ],
+  "independentReview": {
+    "result": "pass",
+    "issues": [],
+    "nativeNodeContractsRerun": 11,
+    "scope": "Read-only QA isolation, sensor ownership, actual permission/callback assertions, source/screenshot hashes, claim limits and identity redaction"
+  }
+}

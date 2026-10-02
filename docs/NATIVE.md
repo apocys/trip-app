@@ -316,3 +316,43 @@ The native request now owns its own location manager and generation. Initializat
 [Verification](assets/ios-gps-verification.json) records 25 Swift policy checks, 44 focused JS/bridge checks, seven genuine served-app groups with explicit native/clock fixtures, and a successful ordinary unsigned simulator build. All three ordinary Mach-O images lack QA markers and keep the production origin unconfigured. [Served evidence](assets/ios-gps-browser-verification.json) has eight unchanged input hashes and no provider requests or browser errors. Reproduce policy checks with `swiftc native/ios/Miloroute/LocationRequestGate.swift native/ios/Tests/LocationRequestChecks.swift -o work/location-request-checks` then execute that binary; use `scripts/gps-browser-check.mjs` with the existing Playwright runtime for served checks.
 
 The [read-only plugged-phone checkpoint](assets/phone-connection-checkpoint.json) found a paired wired iPhone, no Android ADB device and no ordinary Miloroute installation. The previously established revoked development certificate and missing compatible replacement profile still prevent installation. No physical fix, OS permission flow, native GPS accuracy, signing recovery or phone launch is claimed. Supply usable development signing and a phone-reachable trusted HTTPS origin before real-device acceptance.
+
+## iOS GPS consent, fresh callbacks and cancellation — 2 October 2026
+
+The repaired production `TripWebView` handler now passes genuine iOS 26.5 XCTest acceptance in a separately created disposable simulator. Custom consent is rejected and cancelled through the real bridge before any OS authorization. A subsequent consent screen remains open for **25 seconds**, then the test selects the actual **Allow While Using App** permission. Core Location supplies a fresh fix, an immediate retry after acquisition cancellation supplies another, and Home/background cancellation followed by retry supplies a third. All returned timestamps follow their respective request/permission actions; cancelled requests never become successful positions. A separately reset, app-scoped permission run chooses the actual **Don't Allow** button and verifies a readable denial on immediate retry without another OS sheet.
+
+The coordinates come from **TEST ONLY simulator sensor input**, supplied externally using `simctl location`, rather than injected JavaScript values or a mocked CLLocation delegate. Returned accuracy is the simulator's declared value; it does not measure physical GPS accuracy. The fixture passes native timestamps through unchanged. Six fixture contract tests prove that loading the page, cancellation acknowledgements and visibility events cannot manufacture a native result. Existing native bridge tests bring that separate contract suite to eleven checks. This is native-handler acceptance; the production page's outer waiting clock and map-pin projection are covered separately by the earlier served-app tests.
+
+[Sanitized runtime evidence](assets/ios-gps-runtime-verification.json), [actual OS permission](assets/ios-gps-os-permission.png), [delayed custom consent](assets/ios-gps-delayed-consent.png), [fresh simulator callback](assets/ios-gps-fresh-callback.png) and [actual denial](assets/ios-gps-denied.png) preserve the scope. Ordinary Debug/Release builds, all compiled code-image QA exclusion checks, native static analysis, 25 Swift policy checks, 1,203 product tests, typecheck and source hygiene pass. No production source, dependency, signing account or phone settings changed in this acceptance stage.
+
+Reproduce only on a new owned simulator named `Miloroute GPS disposable QA`. Preserve any existing booted simulators. Generate a one-day loopback TLS certificate with IP SAN `127.0.0.1`, and trust it **only** in this disposable simulator. Do not pregrant permissions or bypass TLS. The following setup uses the installed iOS 26.5 runtime and keeps certificate/key material in ignored `work/`:
+
+```sh
+mkdir -p work/ios-location-qa
+export MILOROUTE_QA_UDID="$(xcrun simctl create 'Miloroute GPS disposable QA' com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro com.apple.CoreSimulator.SimRuntime.iOS-26-5)"
+xcrun simctl boot "$MILOROUTE_QA_UDID"
+xcrun simctl bootstatus "$MILOROUTE_QA_UDID" -b
+export MILOROUTE_TEST_TLS_KEY="$PWD/work/ios-location-qa/key.pem"
+export MILOROUTE_TEST_TLS_CERT="$PWD/work/ios-location-qa/cert.pem"
+openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj '/CN=Miloroute disposable GPS QA' -addext 'subjectAltName=IP:127.0.0.1' -keyout "$MILOROUTE_TEST_TLS_KEY" -out "$MILOROUTE_TEST_TLS_CERT"
+chmod 600 "$MILOROUTE_TEST_TLS_KEY"
+xcrun simctl keychain "$MILOROUTE_QA_UDID" add-root-cert "$MILOROUTE_TEST_TLS_CERT"
+export MILOROUTE_SENSOR_REPORT="$PWD/work/ios-location-qa/sensor-report.json"
+```
+
+Start the fixture in a separate process and build the simulator-only QA scheme:
+
+```sh
+node native/ios/Tests/location-fixture.mjs
+xcodebuild build-for-testing -project native/ios/Miloroute.xcodeproj -scheme MilorouteReminderQA -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath work/ios-location-runtime-build CODE_SIGNING_ALLOWED=NO
+```
+
+In a separate process, set `MILOROUTE_QA_UDID`, `MILOROUTE_TEST_TLS_CERT` and `MILOROUTE_SENSOR_REPORT` to an ignored-work JSON path, then run `node native/ios/Tests/location-sensor-feed.mjs`. It validates the exact owned simulator name, supplies positions only for pending get/retry requests, and clears sensor input for cancellation/background requests. Keep this process alive through the test, stop it with SIGTERM and wait for its final report before closing its parent shell.
+
+```sh
+xcodebuild test-without-building -project native/ios/Miloroute.xcodeproj -scheme MilorouteReminderQA -destination "platform=iOS Simulator,id=$MILOROUTE_QA_UDID" -derivedDataPath work/ios-location-runtime-build -parallel-testing-enabled NO -resultBundlePath work/ios-location-accepted.xcresult -only-testing:MilorouteReminderUITests/LocationUITests/testActualGPSConsentFreshFixAndCancellation CODE_SIGNING_ALLOWED=NO
+```
+
+Stop the sensor feed and terminate only the QA app. Reset only its Location permission on this owned simulator with `xcrun simctl privacy "$MILOROUTE_QA_UDID" reset location com.apocys.miloroute.qa`; run the same test command with a distinct result bundle and `-only-testing:MilorouteReminderUITests/LocationUITests/testActualOSLocationDenialAndRetry`. Export XCTest attachments before cleanup. Clear sensor input, remove the QA app and delete **only** the owned disposable simulator; stop the fixture and remove its temporary TLS material. The ordinary application scheme remains separate, with no configured production origin or QA hooks.
+
+Physical phone GPS, approximate-fix behavior, global Location-off guidance, timeout recovery, receiving-map handoff and locked/power-saving conditions still require signed-phone acceptance. The plugged iPhone is reachable, but the existing development-signing and trusted hosted HTTPS gates remain open. No app was installed or launched on that phone, and no production service was deployed.

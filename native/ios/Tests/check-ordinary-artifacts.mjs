@@ -13,7 +13,7 @@ function files(directory){
     return entry.isDirectory()?files(file):entry.isFile()?[file]:[];
   });
 }
-const markers=['MilorouteReminderQA','qaInspectReminder','ReminderQAObserver','authorizationPhases','https://127.0.0.1:4445','TEST ONLY pending'];
+const markers=['MilorouteReminderQA','qaInspectReminder','ReminderQAObserver','authorizationPhases','https://127.0.0.1:4445','TEST ONLY pending','LocationUITests','QA GPS READY'];
 const artifacts=paths.map(directory=>{
   const info=JSON.parse(execFileSync('plutil',['-convert','json','-o','-',path.join(directory,'Info.plist')],{encoding:'utf8'}));
   assert.equal(info.CFBundleIdentifier,'com.apocys.miloroute');
