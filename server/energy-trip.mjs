@@ -4,7 +4,7 @@ import {validateRouteRequest,validCoordinates,ROUTE_SOURCE,TOMTOM_ROUTE_SOURCE} 
 import {EV_PRICE_SOURCE} from './ev-prices.mjs';
 import {EV_SESSION_PLUGS,exactEvSocEnergy} from './ev-sessions.mjs';
 import {FUEL_SOURCE} from './fuel.mjs';
-import {optimizeTwoFuelPurchases} from '../shared/fuel-split.mjs';
+import {optimizeFuelPurchases} from '../shared/fuel-purchases.mjs';
 
 const ROAD_TTL=900000,INPUT_LIMIT=16384,UNKNOWN_LIMIT=64,OUTPUT_LIMIT=256*1024;
 export const ENERGY_TRIP_SEARCH_LIMITS=Object.freeze({maxLabels:10000,maxTransitions:100000,maxPlans:128});
@@ -246,7 +246,7 @@ export function prepareSourceBoundEnergy(raw,{now=()=>Date.now(),getRouteEntry=/
 }
 
 /** Uses private route tickets and declared finite assumptions; never calls providers. */
-/** Quantity-only planning against two existing immutable pump tickets. No
+/** Quantity-only planning against two to eight existing immutable pump tickets. No
  * source ticket is minted, no source query is sent, and caller quantities are
  * seeds only. Repreparing the chosen quantities avoids reusing seed price rows. */
 function fuelPurchasePlan(raw,{now,getRouteEntry,resolveFuelPrice}){
@@ -254,7 +254,7 @@ function fuelPurchasePlan(raw,{now,getRouteEntry,resolveFuelPrice}){
  try{normalizeEnergyItinerary({version:1,vehicle:input.vehicle,terminal:input.terminal,ranking:input.ranking,candidates:[{id:'quantity-plan',legs:Array.from({length:input.stops.length+1},()=>({distanceMeters:0,durationSeconds:0})),stops:input.stops.map(({point:unused,...stop})=>stop),routeCosts:[]}]});}catch(error){if(error instanceof TypeError)fail('Use supported bounded vehicle, terminal and finite purchase assumptions.');throw error;}
  input=structuredClone(input);
  const offers=input.stops.flatMap((stop,index)=>stop.energyOffers.map(offer=>({stop,index,offer})));
- if(input.routeIds.length!==1||!['petrol','diesel'].includes(input.vehicle?.kind)||input.terminal?.comparisonMode!=='equal-inventory'||input.evSessions!==undefined||offers.length!==2||!dense(input.fuelPrices,2,2)||offers[0].index>=offers[1].index||new Set(input.fuelPrices.map(row=>row.stationId)).size!==2)fail('Choose exactly two ordered source-backed liquid-fuel stops on one road.');
+ if(input.routeIds.length!==1||!['petrol','diesel'].includes(input.vehicle?.kind)||input.terminal?.comparisonMode!=='equal-inventory'||input.evSessions!==undefined||offers.length<2||offers.length>8||!dense(input.fuelPrices,offers.length,offers.length)||offers.some((row,index)=>index>0&&offers[index-1].index>=row.index)||new Set(input.fuelPrices.map(row=>row.stationId)).size!==offers.length)fail('Choose two to eight ordered source-backed liquid-fuel stops on one road.');
  for(const {stop,offer}of offers){
   if(stop.energyRequired!==true||offer.purchaseMilliUnits!==1||offer.fromMilliUnits!==null||offer.costCents!==null||!dense(offer.unknownComponents,0,0)||input.fuelPrices.filter(row=>row.stopId===stop.id&&row.offerId===offer.id).length!==1)fail('Use one required reported-price offer with a one-mL seed at each fuel stop.');
  }
@@ -265,7 +265,7 @@ function fuelPurchasePlan(raw,{now,getRouteEntry,resolveFuelPrice}){
  const firstPrices=offers.map(({stop,offer})=>first.metadata.fuelPrices.find(row=>row.stopId===stop.id&&row.offerId===offer.id));
  if(firstPrices.some(row=>row?.status!=='estimated'))return unavailable('fuel-evidence-unavailable');
  let optimized;
- try{optimized=optimizeTwoFuelPurchases({vehicle:first.energy.vehicle,terminal:first.energy.terminal,legs:first.energy.candidates[0].legs,stationStopIndices:offers.map(row=>row.index),priceMilliEurosPerLitre:firstPrices.map(row=>row.priceMilliEurosPerLitre)});}catch(error){if(error instanceof TypeError)return unavailable('no-feasible-split');throw error;}
+ try{optimized=optimizeFuelPurchases({vehicle:first.energy.vehicle,terminal:first.energy.terminal,legs:first.energy.candidates[0].legs,stationStopIndices:offers.map(row=>row.index),priceMilliEurosPerLitre:firstPrices.map(row=>row.priceMilliEurosPerLitre)});}catch(error){if(error instanceof TypeError&&['no-feasible-split','search-limit'].includes(error.message))return unavailable(error.message);throw error;}
  const chosen=structuredClone(input);
  for(const [index,{stop,offer}]of offers.entries()){
   if(optimized.pumpCostCents[index]+(input.fuelPrices.find(row=>row.stopId===stop.id&&row.offerId===offer.id).extraCostCents??0)>1000000000)return unavailable('purchase-cost-bound');
@@ -279,7 +279,7 @@ function fuelPurchasePlan(raw,{now,getRouteEntry,resolveFuelPrice}){
  const expiry=Math.min(Date.parse(first.metadata.quoteExpiresAt),Date.parse(final.metadata.quoteExpiresAt));let assessedAt;
  try{assessedAt=final.checkFresh();first.checkFresh();first.checkFuelPricesCurrent();final.checkFuelPricesCurrent();}catch(error){if(error instanceof RequestError)return unavailable('fuel-evidence-unavailable');throw error;}
  if(!Number.isFinite(expiry)||!Number.isFinite(assessedAt)||assessedAt>=expiry)return unavailable('fuel-evidence-unavailable');
- return {status:'ready',pricingScope:'selected-two-stop-reported-pump-estimate',quoteToken:input.quoteToken,routeId:input.routeIds[0],vehicle:structuredClone(input.vehicle),terminal:structuredClone(input.terminal),quoteExpiresAt:new Date(expiry).toISOString(),assessedAt:new Date(assessedAt).toISOString(),purchases:offers.map(({stop,offer},index)=>({stopId:stop.id,offerId:offer.id,stationId:finalPrices[index].stationId,fuel:finalPrices[index].fuel,purchaseMilliUnits:optimized.purchaseMilliUnits[index],pumpCostCents:optimized.pumpCostCents[index]})),fuelPrices:finalPrices.map((row,index)=>({...row,quoteExpiresAt:new Date(Math.min(Date.parse(row.quoteExpiresAt),Date.parse(firstPrices[index].quoteExpiresAt))).toISOString()})),totalPumpCostCents:optimized.totalPumpCostCents,terminalMilliUnits:optimized.terminalMilliUnits,search:optimized.search,payableQuote:false,fullProductReady:false};
+ return {status:'ready',pricingScope:offers.length===2?'selected-two-stop-reported-pump-estimate':'selected-stops-reported-pump-estimate',quoteToken:input.quoteToken,routeId:input.routeIds[0],vehicle:structuredClone(input.vehicle),terminal:structuredClone(input.terminal),quoteExpiresAt:new Date(expiry).toISOString(),assessedAt:new Date(assessedAt).toISOString(),purchases:offers.map(({stop,offer},index)=>({stopId:stop.id,offerId:offer.id,stationId:finalPrices[index].stationId,fuel:finalPrices[index].fuel,purchaseMilliUnits:optimized.purchaseMilliUnits[index],pumpCostCents:optimized.pumpCostCents[index]})),fuelPrices:finalPrices.map((row,index)=>({...row,quoteExpiresAt:new Date(Math.min(Date.parse(row.quoteExpiresAt),Date.parse(firstPrices[index].quoteExpiresAt))).toISOString()})),totalPumpCostCents:optimized.totalPumpCostCents,terminalMilliUnits:optimized.terminalMilliUnits,search:optimized.search,payableQuote:false,fullProductReady:false};
 }
 
 export function createEnergyTripService({now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null),resolveFuelPrice=/** @type {((input:any)=>any)|null} */(null),resolveEvSession=/** @type {((input:any)=>any)|null} */(null)}={}) {

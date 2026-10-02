@@ -131,3 +131,71 @@ test('paired source planning cannot extend a shorter original trip deadline',asy
  const [plan]=await prepareFuelJourneys(value.current,value.batch,{...deps(async request=>{snapshot={origin:request.origin,destination:request.destination,result:road(request,1,[50000,100000,150000])};return snapshot.result;}),planFuelPurchases:request=>pairedAssessment(request,snapshot)});
  assert.equal(plan.expiry,time+15000);
 });
+
+
+function multiSetup({stops=[],count=3}={}){
+ const value=setup({stops});value.batch.purchaseMode='multi-stop-split';
+ const template=value.batch.fuelRecord.sources[0];
+ value.batch.fuelRecord.sources=Array.from({length:count},(_,i)=>({...structuredClone(template),stationId:'station-'+(i+1),point:point('station '+(i+1),2.11+i*.02)}));
+ value.batch.stationIds=value.batch.fuelRecord.sources.map(row=>row.stationId);return value;
+}
+
+test('three mandatory fuel purchases cover a road beyond two tank ranges in chosen order',async()=>{
+ const value=multiSetup();value.batch.stationIds.reverse();value.batch.extraCostCents=0;
+ const before=structuredClone(value.current),base=captureItineraryPlan(value.current,{},[],{now:time});value.batch.existingPlans=[{...base,id:'retained-a'},{...base,id:'retained-b'}];
+ let roads=0,assessments=0,snapshot;
+ const [plan]=await prepareFuelJourneys(value.current,value.batch,{...deps(async request=>{roads++;snapshot={origin:request.origin,destination:request.destination,result:road(request,1,[50000,600000,600000,600000])};return snapshot.result;}),planFuelPurchases:async request=>{assessments++;assert.equal(request.fuelPrices.length,3);return pairedAssessment(request,snapshot,{prices:[2000,2000,2000]});}});
+ assert.equal(roads,1);assert.equal(assessments,1);assert.deepEqual(value.current,before);
+ assert.deepEqual(plan.journey.energy.fuelPrices.map(row=>row.stationId),['station-3','station-2','station-1']);
+ // Three individually rounded transactions save one cent; the first feasible
+ // lexicographic split reaching the 28199-cent lower bound is exact to the mL.
+ assert.deepEqual(plan.journey.energy.stops.map(row=>row.energyOffers[0].purchaseMilliUnits),[45001,48002,47997]);
+ assert.equal(itineraryComparisonRequest([...value.batch.existingPlans,plan],{now:time}).candidates.length,3);
+ const assessment=optimizeEnergyItinerary({version:1,vehicle:plan.journey.energy.vehicle,terminal:plan.journey.energy.terminal,ranking:plan.journey.energy.ranking,candidates:[{id:plan.snapshot.selectedRouteId,legs:plan.snapshot.result.routes[0].legs,routeCosts:[],stops:plan.journey.energy.stops.map(({point:unused,...stop})=>({...stop,energyOffers:stop.energyOffers.map(offer=>({...offer,costCents:Math.floor((offer.purchaseMilliUnits*2000+5000)/10000),unknownComponents:[]}))}))}]});
+ assert.equal(assessment.plans[0].terminalMilliUnits,5000);
+});
+
+test('multi-stop split preserves existing reservations, windows and per-source fees in one proposal',async()=>{
+ const locked={id:'locked',point:point('reserved hotel',2.5),kind:'stay',reservation:'confirmed',checkin:'2026-10-03',checkout:'2026-10-04',party,phone:'+33123456789',sourceUrl:'https://example.com/hotel'};
+ const value=multiSetup({stops:[locked]});value.batch.insertionAfterStop='locked';value.batch.extraCostCents=123;value.current.sourceExpiry=iso(15000);
+ const quote={quoteToken:'h'.repeat(32),hotelId:'hotel',offerId:'room',childAges:[],guestNationality:'FR'},option={key:'selected-hotel',stopId:'locked',name:'TEST ONLY reserved hotel',room:'Room',expiry:time+30000,quote};
+ value.batch.hotelOptions=[option];value.current.staySelections={locked:option.key};let snapshot;
+ const [plan]=await prepareFuelJourneys(value.current,value.batch,{...deps(async request=>{snapshot={origin:request.origin,destination:request.destination,result:road(request,1,[10000,10000,100000,100000,100000])};return snapshot.result;}),planFuelPurchases:request=>pairedAssessment(request,snapshot,{prices:[2000,2000,2000]})});
+ assert.deepEqual(plan.snapshot.stops[0],value.current.snapshot.stops[0]);assert.deepEqual(plan.energyDraft.stops[0],value.current.energyDraft.stops[0]);assert.deepEqual(plan.schedule.stops[0],value.current.schedule.stops[0]);
+ assert.deepEqual(plan.energyDraft.destinationWindow,value.current.energyDraft.destinationWindow);assert.equal(plan.expiry,time+15000);assert.deepEqual(plan.stays,[{stopId:'locked',quote}]);
+ assert.deepEqual(plan.journey.energy.fuelPrices.map(row=>row.extraCostCents),[123,123,123]);
+ assert.deepEqual(plan.journey.context.restSeconds.slice(1).map(row=>row.seconds),[900,900,900]);
+ assert.ok(plan.journey.energy.stops.slice(1).every(stop=>stop.energyOffers[0].durationSeconds===300));
+});
+
+test('multi-stop quantities support two through eight sources with the existing eight-stop bound',async()=>{
+ for(const count of [2,8]){
+  const value=multiSetup({count});value.current.energyDraft.initial='5.4';value.current.journey=journeyRequestFromDraft(value.current.snapshot,'petrol',[],value.current.energyDraft,{...value.current.settings,schedule:value.current.schedule,stops:[]});value.current.journey.energy.routeIds=['base-road'];let snapshot;
+  const [plan]=await prepareFuelJourneys(value.current,value.batch,{...deps(async request=>{snapshot={origin:request.origin,destination:request.destination,result:road(request,1,Array(count+1).fill(5000))};return snapshot.result;}),planFuelPurchases:request=>pairedAssessment(request,snapshot,{prices:Array(count).fill(2000)})});
+  assert.equal(plan.snapshot.stops.length,count);assert.equal(plan.journey.energy.fuelPrices.length,count);assert.ok(plan.journey.energy.stops.every(stop=>stop.energyOffers[0].purchaseMilliUnits>0));
+  assert.equal(plan.journey.energy.stops.reduce((sum,stop)=>sum+stop.energyOffers[0].purchaseMilliUnits,0),400*count);
+ }
+ for(const value of [multiSetup({count:1}),multiSetup({count:9}),multiSetup({count:8,stops:[pause('locked',2.5)]})]){
+  let work=0;await assert.rejects(prepareFuelJourneys(value.current,value.batch,{...deps(async()=>{work++;}),planFuelPurchases:async()=>{work++;}}));assert.equal(work,0);
+ }
+});
+
+test('multi-stop private-price binding rejects partial, reordered, forged or incomplete assessments',async()=>{
+ const mutations=[r=>r.pricingScope='selected-two-stop-reported-pump-estimate',r=>r.purchases.pop(),r=>r.fuelPrices.pop(),r=>r.purchases.reverse(),r=>r.fuelPrices.reverse(),r=>r.purchases[2].purchaseMilliUnits++,r=>r.fuelPrices[2].observedAt=iso(-9999),r=>r.search.complete=false,r=>r.totalPumpCostCents++,r=>r.unknown='extra',r=>{const quantities=[5005,7995,8000];r.purchases.forEach((row,index)=>{row.purchaseMilliUnits=quantities[index];row.pumpCostCents=quantities[index]/5;r.fuelPrices[index].purchaseMilliUnits=quantities[index];r.fuelPrices[index].pumpCostCents=row.pumpCostCents;r.fuelPrices[index].costCents=row.pumpCostCents;});r.totalPumpCostCents=4200;}];
+ for(const mutate of mutations){const value=multiSetup();let snapshot;await assert.rejects(prepareFuelJourneys(value.current,value.batch,{...deps(async request=>{snapshot={origin:request.origin,destination:request.destination,result:road(request,1,[50000,100000,100000,100000])};return snapshot.result;}),planFuelPurchases:async request=>{const response=await pairedAssessment(request,snapshot,{prices:[2000,2000,2000]});mutate(response);return response;}}));}
+});
+
+test('multi-stop source assessment remains atomic across both awaited stages',async()=>{
+ for(const stage of ['road','assessment'])for(const reason of ['abort','order','context','expiry']){
+  const value=multiSetup(),controller=new AbortController(),before=structuredClone(value.current);let clock=time,snapshot,assessments=0;
+  const change=()=>{if(reason==='abort')controller.abort();if(reason==='order')value.batch.stationIds.reverse();if(reason==='context')value.current.settings.preferences.totalBudgetCents++;if(reason==='expiry')clock=time+600000;};
+  await assert.rejects(prepareFuelJourneys(value.current,value.batch,{route:async request=>{snapshot={origin:request.origin,destination:request.destination,result:road(request,1,[50000,100000,100000,100000])};if(stage==='road')change();return snapshot.result;},planFuelPurchases:async request=>{assessments++;const response=await pairedAssessment(request,snapshot,{prices:[2000,2000,2000]});change();return response;},now:()=>clock,wait:async()=>{},signal:controller.signal}),new RegExp(reason==='abort'?'cancelled':reason==='expiry'?'expired':'changed'));
+  assert.equal(assessments,stage==='road'?0:1);if(reason!=='context')assert.deepEqual(value.current,before);
+ }
+});
+
+test('multi-stop search limits are surfaced without retaining an incomplete proposal',async()=>{
+ const value=multiSetup(),before=structuredClone(value.current);let assessments=0;
+ await assert.rejects(prepareFuelJourneys(value.current,value.batch,{...deps(async request=>road(request,1,[50000,100000,100000,100000])),planFuelPurchases:async()=>{assessments++;return {status:'unavailable',reason:'search-limit',payableQuote:false,fullProductReady:false};}}),/searchLimit/);
+ assert.equal(assessments,1);assert.deepEqual(value.current,before);
+});

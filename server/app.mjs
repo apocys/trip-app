@@ -236,9 +236,9 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
       }
       if (url.pathname.startsWith('/api/')) return fail(res, 404, 'NOT_FOUND', 'This endpoint is not available.');
       if (!['GET', 'HEAD'].includes(req.method)) return fail(res, 405, 'METHOD_NOT_ALLOWED', 'Use GET for this page.');
-      const fuelMath=url.pathname==='/shared/fuel-split.mjs';
+      const fuelMath=['/shared/fuel-split.mjs','/shared/fuel-purchases.mjs'].includes(url.pathname);
       const root = await realpath(fuelMath?path.resolve(publicDir,'../shared'):publicDir);
-      const filename = fuelMath?'fuel-split.mjs':url.pathname === '/' ? 'index.html' : rawPath.slice(1);
+      const filename = fuelMath?url.pathname.slice('/shared/'.length):url.pathname === '/' ? 'index.html' : rawPath.slice(1);
       const candidate = path.resolve(root, filename);
       if (candidate !== root && !candidate.startsWith(`${root}${path.sep}`)) return fail(res, 403, 'PATH_NOT_ALLOWED', 'This path is not available.');
       let resolved;

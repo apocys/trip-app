@@ -1,0 +1,20 @@
+{
+  "score": 94,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "The compact selector supports three ordered selections in the rendered case.",
+    "At 320 px, full station addresses have wider space and prices sit below them.",
+    "Navigation retains both Google route parts and all five per-leg options."
+  ],
+  "suggestions": [],
+  "reasoning": "The map-led layout and existing icons remain coherent. EN/FR controls meet 44 px, addresses stay readable, and the disclosure remains open while editing.",
+  "threshold": 90,
+  "threshold_pass": true,
+  "next_actions": [],
+  "reference_images": [
+    "docs/assets/fuel-split-choices-fr-320.png",
+    "docs/assets/fuel-split-choices-en-390.png"
+  ],
+  "generated_screenshot": "docs/assets/multi-refill-choices-fr-320.png"
+}

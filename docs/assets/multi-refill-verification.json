@@ -1,0 +1,445 @@
+{
+  "status": "pass",
+  "verifiedAt": "2026-10-02T17:55:47.269784+00:00",
+  "scope": "TEST ONLY source-bound selected-station optimization, actual served app and local built smoke. No live receipt, supplier, GPS, booking or receiving-app acceptance.",
+  "unitTests": 1093,
+  "mathTests": 11,
+  "independentOracleCases": {
+    "smallCompleteVectors": 240,
+    "multiPeriodConstrainedVectors": 15,
+    "largeCumulativeMilliUnits": 8000000000
+  },
+  "browserGroups": 39,
+  "browser": {
+    "multi": {
+      "verifiedAt": "2026-10-02T17:51:18.062Z",
+      "groups": 12,
+      "checks": [
+        {
+          "name": "Explicit pair mode and visible click order",
+          "result": "pass",
+          "evidence": "Selected stations carry ordered pointers; reversing is local, manual quantity is hidden, fees/time/rest are per station, no route or price work occurs during selection."
+        },
+        {
+          "name": "One paired road and private assessment retain one proposal",
+          "result": "pass",
+          "evidence": "All chosen stations use one real source ticket road and one local quantity assessment, with a genuine Milo loading frame. The confirmed night and current trip remain unchanged before Apply."
+        },
+        {
+          "name": "Long road requires both refills and agrees with independent cent oracle",
+          "result": "pass",
+          "evidence": "For a25L tank,12L start and5L reserve, every chosen refill is necessary on the declared long road. Real private-price assessment and joint comparison agree with exhaustive replay of every feasible positive mL purchase vector; source selectors carry unknown client cost. Whole-trip budget remains unverified."
+        },
+        {
+          "name": "Apply shows both refills and the locked night in map and handoff",
+          "result": "pass",
+          "evidence": "Ordered road pointers and precise internal Google waypoints preserve all chosen stations and the original confirmed stay. Separate Waze/Organic legs are prepared; no receiving map app is launched."
+        },
+        {
+          "name": "Offline history preserves ordered addresses and drops source authority",
+          "result": "pass",
+          "evidence": "Actual offline reload retains all chosen station stops and the confirmed stay, per-stop activity and cash cap; source prices/tickets are absent and the road is historical. The public shared solver is cached without caching APIs."
+        },
+        {
+          "name": "Unknown additional charges survive at both selected stations",
+          "result": "pass",
+          "evidence": "Blank fees remain independent unknown obligations at every refill after real assessment/comparison; no complete total or budget winner is fabricated."
+        },
+        {
+          "name": "Held quantity stage rejects cancel",
+          "result": "pass",
+          "evidence": "Actual paired road completes but interrupted quantity response cannot publish a partial proposal or alter the trip."
+        },
+        {
+          "name": "Held quantity stage rejects profile",
+          "result": "pass",
+          "evidence": "Actual paired road completes but interrupted quantity response cannot publish a partial proposal or alter the trip."
+        },
+        {
+          "name": "Held quantity stage rejects offline",
+          "result": "pass",
+          "evidence": "Actual paired road completes but interrupted quantity response cannot publish a partial proposal or alter the trip."
+        },
+        {
+          "name": "Held quantity stage rejects pagehide",
+          "result": "pass",
+          "evidence": "Actual paired road completes but interrupted quantity response cannot publish a partial proposal or alter the trip."
+        },
+        {
+          "name": "Oversized exact search produces no partial proposal",
+          "result": "pass",
+          "evidence": "A deliberate TEST ONLY billion-mL tank/zero pre-pump consumption fixture exceeds the deterministic state budget. The real API and visible form report the limit; the confirmed night and current trip remain untouched."
+        },
+        {
+          "name": "Stable sources and explicit runtime limits",
+          "result": "pass",
+          "evidence": "No passive GPS, real suppliers, paid query, booking or receiving application launch; source hashes remain stable."
+        }
+      ],
+      "sourceHashes": {
+        "public/app.js": "d7dd55088b35c55a6c5f98d21055198f6242dee6c77550804ba9d7391681eb18",
+        "public/index.html": "b42736b2edf532f18063f7b549488a9a2ef0cb46dac07124ff62df492066f106",
+        "public/fuel-journeys.mjs": "63e2f2f5b572d669523665c0840050e5d13419c3e7f3f40cc6e0b27da686cf56",
+        "public/fuel-journeys-ui.mjs": "f131731fa9ae6b773e38124fc17a55f2da08cc1d4f258bbfa340afb673f84995",
+        "public/fuel-journeys-i18n.mjs": "bb8e7ab24a5245cf7d9dd34c29ebf26a0066fb848f3b681113420f1e77ab7aa6",
+        "public/fuel-journeys.css": "3778dd8ae83e7722599af3a23e615dc1c01178157965052c7317a5f5a6d331b1",
+        "public/energy-plan-ui.mjs": "12f6ba0883541dcba66edf9152912f6aaeb76627debab1e4ae0802ea611566ce",
+        "public/itinerary-comparison-ui.mjs": "827c3e5aebb00ebd8d1b551054042c6a13c0dc7d91f595d7ff33a0edb6bf3a64",
+        "public/trip-stops-ui.mjs": "1f9136484bb588f8347b863da5a26f44dbd5d61aadc676d83c6867cb7f3faaee",
+        "public/trip-schedule-ui.mjs": "ccbc80ada54dadeb3827c3bd6085b57930733bc3202795e54c5c61589e563ff6",
+        "public/trip-schedule.mjs": "3add66e254acf036a634e58e5bcb0e65f3843975bc9db7faa0b57a421cb29d9c",
+        "public/trip-schedule-i18n.mjs": "a978a23cffb6a7ba19c86584e633ebe460db748964cc729269082f1993b0dc2e",
+        "public/energy-plan-i18n.mjs": "ff1530f2ec9b442e6d6e1bfb4bc659dc3ab68db0f8b2b5f9dab28d15749b1393",
+        "public/fuel-energy.mjs": "1b35b05d266feae492d29e3d428c5c14e509c72472d6fa5056d8a07fedbec197",
+        "public/fuel-search.mjs": "d03c289d4be856e4c54e1e6ac42dc77786ffe5dd229d5c2c62cd77dfdd621dcf",
+        "public/fuel-ui.mjs": "23684fe5c55b604dce2474833ddd93d666296d316b75414992235d60cc9c4c22",
+        "server/fuel-corridor.mjs": "2c6b33ad1ab2d81207d76cca331b6ffc88e053e6f2a9efe4245b6de8ba153b20",
+        "public/route-drafts.mjs": "ef3d02ccef2147926e0d43b52c2554fb43875974f93b860ecb0e20b780b4c529",
+        "public/sw.js": "cff0f1e6d704f6b6177a2656dfe39de52f20648d680b682e2d52417fa203766a",
+        "server/app.mjs": "5e0c6d52d726ad4d5081cce5d11c8d683a380acf235b0d401ce344241ab34a9e",
+        "server/energy-trip.mjs": "80022e2a154c459bd41964f35a95b6b0c1f158e3d4a1d5c8638f20cba4b00858",
+        "server/journey-trip.mjs": "e6392968f545aa3c3043c03ad7e39b00e0e58963a0bb8567ab02c6bfae53f483",
+        "server/itinerary-comparison.mjs": "0e4822105cd7921a9f526083101d16c1ba64f4fb67eda80b1fede6d6a42679ec",
+        "shared/journey-itinerary.mjs": "b73fc5fd06b28d855973249fd4089ac56a6a29afba815804cf7042114e522fd1",
+        "shared/energy-itinerary.mjs": "fa13e9d270e6af192473d3095f05e630c05607a82dd093beb335b23dd9d3195e",
+        "scripts/fuel-split-trip-e2e.mjs": "782ec2ec0283ed40a0795219f99d90af4ed88ef1274d51d9ace1264e683a28e5",
+        "public/fuel-split.mjs": "cd0f6d39c0bb0690b74efe132c1359c40e1a35762eec6081e1524fb73790a74e",
+        "shared/fuel-split.mjs": "f015eaa59d69ceaf4d14a168b68614daa60666b843723a257285e117faee2861",
+        "public/fuel-purchases.mjs": "d70cc549c55f5b274c17b807ad678193d0f98c4ca1b1128748d0253d2d42e005",
+        "shared/fuel-purchases.mjs": "4b79db240efd0f0252bb5a9afd1c07acdc23b7256e030d8fa621f6d3620170a9",
+        "scripts/fixtures/fuel-journeys-trip-e2e.mjs": "19d590a229e6a06303781996b8df8d44e2cbd16ffef63e803ff497efb506b922"
+      },
+      "touchChecks": 80,
+      "errors": [],
+      "gpsRequests": 0
+    },
+    "two": {
+      "verifiedAt": "2026-10-02T17:52:40.951Z",
+      "groups": 11,
+      "checks": [
+        {
+          "name": "Explicit pair mode and visible click order",
+          "result": "pass",
+          "evidence": "Selected stations carry ordered pointers; reversing is local, manual quantity is hidden, fees/time/rest are per station, no route or price work occurs during selection."
+        },
+        {
+          "name": "One paired road and private assessment retain one proposal",
+          "result": "pass",
+          "evidence": "All chosen stations use one real source ticket road and one local quantity assessment, with a genuine Milo loading frame. The confirmed night and current trip remain unchanged before Apply."
+        },
+        {
+          "name": "Long road requires both refills and agrees with independent cent oracle",
+          "result": "pass",
+          "evidence": "For a25L tank,12L start and5L reserve, every chosen refill is necessary on the declared long road. Real private-price assessment and joint comparison agree with exhaustive replay of every feasible positive mL purchase vector; source selectors carry unknown client cost. Whole-trip budget remains unverified."
+        },
+        {
+          "name": "Apply shows both refills and the locked night in map and handoff",
+          "result": "pass",
+          "evidence": "Ordered road pointers and precise internal Google waypoints preserve all chosen stations and the original confirmed stay. Separate Waze/Organic legs are prepared; no receiving map app is launched."
+        },
+        {
+          "name": "Offline history preserves ordered addresses and drops source authority",
+          "result": "pass",
+          "evidence": "Actual offline reload retains all chosen station stops and the confirmed stay, per-stop activity and cash cap; source prices/tickets are absent and the road is historical. The public shared solver is cached without caching APIs."
+        },
+        {
+          "name": "Unknown additional charges survive at both selected stations",
+          "result": "pass",
+          "evidence": "Blank fees remain independent unknown obligations at every refill after real assessment/comparison; no complete total or budget winner is fabricated."
+        },
+        {
+          "name": "Held quantity stage rejects cancel",
+          "result": "pass",
+          "evidence": "Actual paired road completes but interrupted quantity response cannot publish a partial proposal or alter the trip."
+        },
+        {
+          "name": "Held quantity stage rejects profile",
+          "result": "pass",
+          "evidence": "Actual paired road completes but interrupted quantity response cannot publish a partial proposal or alter the trip."
+        },
+        {
+          "name": "Held quantity stage rejects offline",
+          "result": "pass",
+          "evidence": "Actual paired road completes but interrupted quantity response cannot publish a partial proposal or alter the trip."
+        },
+        {
+          "name": "Held quantity stage rejects pagehide",
+          "result": "pass",
+          "evidence": "Actual paired road completes but interrupted quantity response cannot publish a partial proposal or alter the trip."
+        },
+        {
+          "name": "Stable sources and explicit runtime limits",
+          "result": "pass",
+          "evidence": "No passive GPS, real suppliers, paid query, booking or receiving application launch; source hashes remain stable."
+        }
+      ],
+      "sourceHashes": {
+        "public/app.js": "d7dd55088b35c55a6c5f98d21055198f6242dee6c77550804ba9d7391681eb18",
+        "public/index.html": "b42736b2edf532f18063f7b549488a9a2ef0cb46dac07124ff62df492066f106",
+        "public/fuel-journeys.mjs": "63e2f2f5b572d669523665c0840050e5d13419c3e7f3f40cc6e0b27da686cf56",
+        "public/fuel-journeys-ui.mjs": "f131731fa9ae6b773e38124fc17a55f2da08cc1d4f258bbfa340afb673f84995",
+        "public/fuel-journeys-i18n.mjs": "bb8e7ab24a5245cf7d9dd34c29ebf26a0066fb848f3b681113420f1e77ab7aa6",
+        "public/fuel-journeys.css": "3778dd8ae83e7722599af3a23e615dc1c01178157965052c7317a5f5a6d331b1",
+        "public/energy-plan-ui.mjs": "12f6ba0883541dcba66edf9152912f6aaeb76627debab1e4ae0802ea611566ce",
+        "public/itinerary-comparison-ui.mjs": "827c3e5aebb00ebd8d1b551054042c6a13c0dc7d91f595d7ff33a0edb6bf3a64",
+        "public/trip-stops-ui.mjs": "1f9136484bb588f8347b863da5a26f44dbd5d61aadc676d83c6867cb7f3faaee",
+        "public/trip-schedule-ui.mjs": "ccbc80ada54dadeb3827c3bd6085b57930733bc3202795e54c5c61589e563ff6",
+        "public/trip-schedule.mjs": "3add66e254acf036a634e58e5bcb0e65f3843975bc9db7faa0b57a421cb29d9c",
+        "public/trip-schedule-i18n.mjs": "a978a23cffb6a7ba19c86584e633ebe460db748964cc729269082f1993b0dc2e",
+        "public/energy-plan-i18n.mjs": "ff1530f2ec9b442e6d6e1bfb4bc659dc3ab68db0f8b2b5f9dab28d15749b1393",
+        "public/fuel-energy.mjs": "1b35b05d266feae492d29e3d428c5c14e509c72472d6fa5056d8a07fedbec197",
+        "public/fuel-search.mjs": "d03c289d4be856e4c54e1e6ac42dc77786ffe5dd229d5c2c62cd77dfdd621dcf",
+        "public/fuel-ui.mjs": "23684fe5c55b604dce2474833ddd93d666296d316b75414992235d60cc9c4c22",
+        "server/fuel-corridor.mjs": "2c6b33ad1ab2d81207d76cca331b6ffc88e053e6f2a9efe4245b6de8ba153b20",
+        "public/route-drafts.mjs": "ef3d02ccef2147926e0d43b52c2554fb43875974f93b860ecb0e20b780b4c529",
+        "public/sw.js": "cff0f1e6d704f6b6177a2656dfe39de52f20648d680b682e2d52417fa203766a",
+        "server/app.mjs": "5e0c6d52d726ad4d5081cce5d11c8d683a380acf235b0d401ce344241ab34a9e",
+        "server/energy-trip.mjs": "80022e2a154c459bd41964f35a95b6b0c1f158e3d4a1d5c8638f20cba4b00858",
+        "server/journey-trip.mjs": "e6392968f545aa3c3043c03ad7e39b00e0e58963a0bb8567ab02c6bfae53f483",
+        "server/itinerary-comparison.mjs": "0e4822105cd7921a9f526083101d16c1ba64f4fb67eda80b1fede6d6a42679ec",
+        "shared/journey-itinerary.mjs": "b73fc5fd06b28d855973249fd4089ac56a6a29afba815804cf7042114e522fd1",
+        "shared/energy-itinerary.mjs": "fa13e9d270e6af192473d3095f05e630c05607a82dd093beb335b23dd9d3195e",
+        "scripts/fuel-split-trip-e2e.mjs": "782ec2ec0283ed40a0795219f99d90af4ed88ef1274d51d9ace1264e683a28e5",
+        "public/fuel-split.mjs": "cd0f6d39c0bb0690b74efe132c1359c40e1a35762eec6081e1524fb73790a74e",
+        "shared/fuel-split.mjs": "f015eaa59d69ceaf4d14a168b68614daa60666b843723a257285e117faee2861",
+        "public/fuel-purchases.mjs": "d70cc549c55f5b274c17b807ad678193d0f98c4ca1b1128748d0253d2d42e005",
+        "shared/fuel-purchases.mjs": "4b79db240efd0f0252bb5a9afd1c07acdc23b7256e030d8fa621f6d3620170a9",
+        "scripts/fixtures/fuel-journeys-trip-e2e.mjs": "19d590a229e6a06303781996b8df8d44e2cbd16ffef63e803ff497efb506b922"
+      },
+      "touchChecks": 80,
+      "errors": [],
+      "gpsRequests": 0
+    },
+    "single": {
+      "verifiedAt": "2026-10-02T17:52:49.779Z",
+      "groups": 16,
+      "checks": [
+        {
+          "name": "Deliberate source selection and joint declarations",
+          "result": "pass",
+          "evidence": "Actual address selection, confirmed stay, party/date/budget and manual energy/driver/rest inputs precede source choices. Two private source rows are registered by the real corridor endpoint; selection does not route."
+        },
+        {
+          "name": "Native keyboard and exact decimal interaction",
+          "result": "pass",
+          "evidence": "Tab and Shift+Tab preserve the natural input sequence; typing a comma decimal survives real rerenders without route/provider calls."
+        },
+        {
+          "name": "Two complete proposals preserve the current trip before Apply",
+          "result": "pass",
+          "evidence": "Explicit Build routes exactly two station alternatives and collects them. Original confirmed stay and selected road remain current, no provider rate query or comparison occurs automatically; genuine ordinary loading shows Milo."
+        },
+        {
+          "name": "Real private source prices and joint kernel keep whole-trip budget unverified",
+          "result": "pass",
+          "evidence": "Comparison receives different complete detour roads and minimum purchases, exact cap, source-selected pump quote, ten-minute service with zero rest, unchanged confirmed stay, declared arrival windows and no invented fee. Missing whole-trip components prevent a recommendation."
+        },
+        {
+          "name": "Primary schedule agrees with actual joint fuel activity",
+          "result": "pass",
+          "evidence": "The ordinary timetable includes ten-minute refuelling without rest and matches the source-kernel stay arrival. Editing activity to15 minutes updates both departure and next arrival without queries; restoring10 prepares the saved schedule."
+        },
+        {
+          "name": "Bilingual mobile activity timetable",
+          "result": "pass",
+          "evidence": "The actual applied timetable with separate fuel activity, zero rest and confirmed night has no horizontal overflow at320/390/1440 EN/FR. Planned-rest and next-departure controls receive real center hits and have44px minimum targets."
+        },
+        {
+          "name": "Apply preserves locks, cash cap, rest and ordered map handoff",
+          "result": "pass",
+          "evidence": "Apply inserts exactly the source station before the original locked night. Four numbered map pointers, ordered Google waypoints and three Waze/Organic legs reflect both stops; receiving applications are not launched."
+        },
+        {
+          "name": "Actual offline reload retains addresses and cap, discards private quotes",
+          "result": "pass",
+          "evidence": "Saved trip persists ordered pointers and confirmed night with the exact cap; real service-worker offline reload restores the trip with a clearly labelled historical road preview and no fresh source prices/tickets."
+        },
+        {
+          "name": "Explicit cancellation stops candidate publication",
+          "result": "pass",
+          "evidence": "Releasing a held actual route after cancel cannot retain alternatives or trigger comparison."
+        },
+        {
+          "name": "Budget edits invalidate a held preparation",
+          "result": "pass",
+          "evidence": "Changing the real main cap while a candidate route is held aborts publication; the late response cannot restore alternatives."
+        },
+        {
+          "name": "Profile edits invalidate a held preparation",
+          "result": "pass",
+          "evidence": "The exact energy profile used for minimum purchase cannot change during candidate routing; a late response stays isolated."
+        },
+        {
+          "name": "Offline transition aborts held preparation",
+          "result": "pass",
+          "evidence": "An offline event removes pending alternatives and no late provider response publishes them."
+        },
+        {
+          "name": "Pagehide aborts held preparation",
+          "result": "pass",
+          "evidence": "A page lifecycle exit cancels candidate collection without synthetic state or clock injection."
+        },
+        {
+          "name": "Three finite proposals and a strict retention ceiling",
+          "result": "pass",
+          "evidence": "A deliberate nine-litre/zero-extra-fee preparation routes three complete source-station trips. Three retained plans block further selection without calls; real comparison preserves declared quantities and zero fees, while missing whole-trip costs still prevent a winner."
+        },
+        {
+          "name": "Actual source expiry rejects held preparation",
+          "result": "pass",
+          "evidence": "A fresh registered fuel source with four seconds remaining expires on the real timer. Cards disappear and the held candidate cannot publish or renew prices."
+        },
+        {
+          "name": "Stable source and bounded runtime scope",
+          "result": "pass",
+          "evidence": "No passive GPS, paid queries, booking or receiving app launch. Start/end source hashes match; external imagery requests are blocked."
+        }
+      ],
+      "sourceHashes": {
+        "public/app.js": "d7dd55088b35c55a6c5f98d21055198f6242dee6c77550804ba9d7391681eb18",
+        "public/index.html": "b42736b2edf532f18063f7b549488a9a2ef0cb46dac07124ff62df492066f106",
+        "public/fuel-journeys.mjs": "63e2f2f5b572d669523665c0840050e5d13419c3e7f3f40cc6e0b27da686cf56",
+        "public/fuel-journeys-ui.mjs": "f131731fa9ae6b773e38124fc17a55f2da08cc1d4f258bbfa340afb673f84995",
+        "public/fuel-journeys-i18n.mjs": "bb8e7ab24a5245cf7d9dd34c29ebf26a0066fb848f3b681113420f1e77ab7aa6",
+        "public/fuel-journeys.css": "3778dd8ae83e7722599af3a23e615dc1c01178157965052c7317a5f5a6d331b1",
+        "public/energy-plan-ui.mjs": "12f6ba0883541dcba66edf9152912f6aaeb76627debab1e4ae0802ea611566ce",
+        "public/itinerary-comparison-ui.mjs": "827c3e5aebb00ebd8d1b551054042c6a13c0dc7d91f595d7ff33a0edb6bf3a64",
+        "public/trip-stops-ui.mjs": "1f9136484bb588f8347b863da5a26f44dbd5d61aadc676d83c6867cb7f3faaee",
+        "public/trip-schedule-ui.mjs": "ccbc80ada54dadeb3827c3bd6085b57930733bc3202795e54c5c61589e563ff6",
+        "public/trip-schedule.mjs": "3add66e254acf036a634e58e5bcb0e65f3843975bc9db7faa0b57a421cb29d9c",
+        "public/trip-schedule-i18n.mjs": "a978a23cffb6a7ba19c86584e633ebe460db748964cc729269082f1993b0dc2e",
+        "public/energy-plan-i18n.mjs": "ff1530f2ec9b442e6d6e1bfb4bc659dc3ab68db0f8b2b5f9dab28d15749b1393",
+        "public/fuel-energy.mjs": "1b35b05d266feae492d29e3d428c5c14e509c72472d6fa5056d8a07fedbec197",
+        "public/fuel-search.mjs": "d03c289d4be856e4c54e1e6ac42dc77786ffe5dd229d5c2c62cd77dfdd621dcf",
+        "public/fuel-ui.mjs": "23684fe5c55b604dce2474833ddd93d666296d316b75414992235d60cc9c4c22",
+        "server/fuel-corridor.mjs": "2c6b33ad1ab2d81207d76cca331b6ffc88e053e6f2a9efe4245b6de8ba153b20",
+        "public/route-drafts.mjs": "ef3d02ccef2147926e0d43b52c2554fb43875974f93b860ecb0e20b780b4c529",
+        "public/sw.js": "cff0f1e6d704f6b6177a2656dfe39de52f20648d680b682e2d52417fa203766a",
+        "server/app.mjs": "5e0c6d52d726ad4d5081cce5d11c8d683a380acf235b0d401ce344241ab34a9e",
+        "server/energy-trip.mjs": "80022e2a154c459bd41964f35a95b6b0c1f158e3d4a1d5c8638f20cba4b00858",
+        "server/journey-trip.mjs": "e6392968f545aa3c3043c03ad7e39b00e0e58963a0bb8567ab02c6bfae53f483",
+        "server/itinerary-comparison.mjs": "0e4822105cd7921a9f526083101d16c1ba64f4fb67eda80b1fede6d6a42679ec",
+        "shared/journey-itinerary.mjs": "b73fc5fd06b28d855973249fd4089ac56a6a29afba815804cf7042114e522fd1",
+        "shared/energy-itinerary.mjs": "fa13e9d270e6af192473d3095f05e630c05607a82dd093beb335b23dd9d3195e",
+        "scripts/fuel-journeys-trip-e2e.mjs": "a1f29411121d8383098104b92730908374a3e7c146d6a0671e259a5a06ba5078",
+        "scripts/fixtures/fuel-journeys-trip-e2e.mjs": "19d590a229e6a06303781996b8df8d44e2cbd16ffef63e803ff497efb506b922"
+      },
+      "touchChecks": 72,
+      "errors": [],
+      "gpsRequests": 0
+    }
+  },
+  "threeRefillFixture": {
+    "distanceMeters": 650000,
+    "tankMilliUnits": 25000,
+    "initialMilliUnits": 12000,
+    "reserveMilliUnits": 5000,
+    "confirmedStaysRetained": 1,
+    "purchaseMilliUnits": [
+      13003,
+      19906,
+      12091
+    ],
+    "pumpCostCents": [
+      2214,
+      3282,
+      2032
+    ],
+    "reportedPumpEstimateCents": 7528,
+    "terminalMilliUnits": 5000,
+    "search": {
+      "complete": true,
+      "evaluatedStates": 8003,
+      "feasibleStates": 8003,
+      "algorithm": "integer-residue-dp"
+    },
+    "eachRefillNecessary": true,
+    "oracle": "Independent complete positive-vector enumeration with reserve/capacity replay",
+    "mapPins": [
+      "A",
+      "1",
+      "2",
+      "3",
+      "4",
+      "B"
+    ],
+    "googleParts": 2,
+    "wazeOrganicLegs": 5
+  },
+  "typecheck": "pass",
+  "buildSmoke": {
+    "status": "pass",
+    "verifiedAt": "2026-10-02T17:52:51.846Z",
+    "scope": "Built application in loopback production mode; not a deployment",
+    "assets": [
+      {
+        "file": "public/fuel-purchases.mjs",
+        "sha256": "d70cc549c55f5b274c17b807ad678193d0f98c4ca1b1128748d0253d2d42e005"
+      },
+      {
+        "file": "shared/fuel-purchases.mjs",
+        "sha256": "4b79db240efd0f0252bb5a9afd1c07acdc23b7256e030d8fa621f6d3620170a9"
+      },
+      {
+        "file": "shared/fuel-split.mjs",
+        "sha256": "f015eaa59d69ceaf4d14a168b68614daa60666b843723a257285e117faee2861"
+      },
+      {
+        "file": "public/fuel-journeys.mjs",
+        "sha256": "63e2f2f5b572d669523665c0840050e5d13419c3e7f3f40cc6e0b27da686cf56"
+      },
+      {
+        "file": "public/fuel-journeys-ui.mjs",
+        "sha256": "f131731fa9ae6b773e38124fc17a55f2da08cc1d4f258bbfa340afb673f84995"
+      },
+      {
+        "file": "public/fuel-journeys-i18n.mjs",
+        "sha256": "bb8e7ab24a5245cf7d9dd34c29ebf26a0066fb848f3b681113420f1e77ab7aa6"
+      },
+      {
+        "file": "public/fuel-journeys.css",
+        "sha256": "3778dd8ae83e7722599af3a23e615dc1c01178157965052c7317a5f5a6d331b1"
+      },
+      {
+        "file": "public/sw.js",
+        "sha256": "cff0f1e6d704f6b6177a2656dfe39de52f20648d680b682e2d52417fa203766a"
+      }
+    ],
+    "healthStatus": 200,
+    "readinessStatus": 503,
+    "fullProductReady": false,
+    "cache": "v71",
+    "privatePaths": "404",
+    "productionDeployed": false
+  },
+  "visualVerdict": {
+    "score": 94,
+    "verdict": "pass",
+    "category_match": true,
+    "differences": [
+      "The compact selector supports three ordered selections in the rendered case.",
+      "At 320 px, full station addresses have wider space and prices sit below them.",
+      "Navigation retains both Google route parts and all five per-leg options."
+    ],
+    "suggestions": [],
+    "reasoning": "The map-led layout and existing icons remain coherent. EN/FR controls meet 44 px, addresses stay readable, and the disclosure remains open while editing.",
+    "threshold": 90,
+    "threshold_pass": true,
+    "next_actions": [],
+    "reference_images": [
+      "docs/assets/fuel-split-choices-fr-320.png",
+      "docs/assets/fuel-split-choices-en-390.png"
+    ],
+    "generated_screenshot": "docs/assets/multi-refill-choices-fr-320.png"
+  },
+  "productionDeployed": false,
+  "fullProductReady": false,
+  "remaining": [
+    "Live source approval/accounts and arrival access/stock/price acceptance",
+    "Joint station/order/night optimization and quantity-dependent service/queues",
+    "Signed physical-device release and receiving-app multipart acceptance",
+    "Hosted operations, privacy/rights approvals and store delivery"
+  ],
+  "lint": "pass:250 files",
+  "review": "No defects found; separate 200-case read-only exhaustive oracle matched 3\u20135 purchases including gapped station indices."
+}
