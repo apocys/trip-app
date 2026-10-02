@@ -1,0 +1,10 @@
+{
+  "score": 93,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "The isolated acceptance page omits the main map and app chrome; it verifies the overnight and itinerary components. The native stay select keeps platform styling."
+  ],
+  "suggestions": [],
+  "reasoning": "Natural-height cards now contain every room and address line at320px. The green/cream palette, compact icons, rounded cards and separate comparison/apply actions remain consistent with the existing itinerary reference."
+}

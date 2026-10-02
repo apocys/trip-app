@@ -5,6 +5,17 @@ const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 const dateValid=value=>/^\d{4}-\d{2}-\d{2}$/.test(value??'')&&Number.isFinite(Date.parse(value))&&new Date(value).toISOString().slice(0,10)===value;
 const coordinatesValid=value=>Array.isArray(value)&&value.length===2&&value.every(Number.isFinite)&&Math.abs(value[0])<=180&&Math.abs(value[1])<=90;
 function safeHttps(value){try{const url=new URL(value);return url.protocol==='https:'&&!url.username&&!url.password?url.href:null;}catch{return null;}}
+/** Details may fill an absent supplier point, never replace a quoted property's point. */
+export function liveHotelQuoteDetails(result,details,{now=Date.now()}={}) {
+  return {...result,hotels:(result.hotels??[]).map(hotel=>{
+    const reply=details?.get(hotel.id),at=Date.parse(reply?.fetchedAt??'');
+    if(reply?.status!=='ready'||reply.environment!=='production'||reply.sandbox!==false||reply.hotel?.id!==hotel.id||reply.sourceUrl!=='https://docs.liteapi.travel/reference/get_data-hotel'||!Number.isFinite(at)||at>now||at+600000<=now||!coordinatesValid(reply.hotel.coordinates))return hotel;
+    if(coordinatesValid(hotel.coordinates)&&JSON.stringify(hotel.coordinates)!==JSON.stringify(reply.hotel.coordinates))return hotel;
+    const deadline=Math.min(at+600000,Date.parse(result.quoteExpiresAt),Date.parse(result.detailExpiresAt),Date.parse(result.roadExpiresAt));
+    if(!Number.isFinite(deadline)||deadline<=now)return hotel;
+    return {...hotel,name:reply.hotel.name??hotel.name,address:reply.hotel.address??hotel.address,phone:/^\+[1-9]\d{6,14}$/.test(reply.hotel.phone??'')?reply.hotel.phone:hotel.phone,sourceUrl:safeHttps(reply.hotel.sourceUrl)??hotel.sourceUrl,coordinates:coordinatesValid(hotel.coordinates)?hotel.coordinates:reply.hotel.coordinates,pointExpiresAt:coordinatesValid(hotel.coordinates)?hotel.pointExpiresAt??result.quoteExpiresAt:new Date(deadline).toISOString()};
+  })};
+}
 function scaledDecimal(value,decimals) {
   const normalized=String(value).trim().replace(',','.').replace(/^\./,'0.');
   const match=normalized.match(new RegExp(`^(\\d{1,6})(?:\\.(\\d{1,${decimals}}))?$`));
@@ -42,7 +53,7 @@ export function liveHotelQuoteExpiry(result,road,{now=Date.now()}={}) {
 /** All paid queries require a button. Server-issued tokens bind searches to provider-generated roads. */
 export function createLivePlanner({container,t,getLanguage,getPreferences,getVehicleKind,onFeedback,onNavigateStop=null,onAddStay=null,onCompareStay=null,onHotelQuotes=(_data,_query=null)=>{}}) {
   let snapshot=null,context='',generation=0,destroyed=false,anchors=[],costs=null,hotels=null,draft={},costBusy=false,hotelBusy=false,previousKind='',hotelQuoteQuery=null,roadContext=null,expiryTimer=null,suspended=false;
-  const requests={anchors:null,costs:null,hotels:null,details:new Map()},statuses={anchors:'',costs:'',hotels:''},metadata=new Map();
+  const requests={anchors:null,costs:null,hotels:null,details:new Map()},statuses={anchors:'',costs:'',hotels:''},metadata=new Map(),quoteDetails=new Map();
   const q=selector=>container.querySelector(selector);
   const preferences=()=>getPreferences()??{},kind=()=>getVehicleKind()??preferences().vehicle?.kind??'petrol';
   const money=value=>Number.isSafeInteger(value)?new Intl.NumberFormat(getLanguage()==='fr'?'fr-FR':'en-GB',{style:'currency',currency:'EUR',maximumFractionDigits:2}).format(value/100):t('liveUnknown');
@@ -96,7 +107,7 @@ export function createLivePlanner({container,t,getLanguage,getPreferences,getVeh
     try{const data=await post('/api/trip-stops',{quoteToken:road.quoteToken,routeId:road.routeId,maxDailyDrivingHours:pref.preferences?.maxDailyDrivingHours??6,departureDate:pref.departureDate},controller);if(destroyed||version!==generation||controller.signal.aborted||!requireRoad()||currentRoad()?.identity!==road.identity)return;anchors=(data.anchors??[]).filter(anchor=>/^[A-Za-z0-9_-]{32}$/.test(anchor.anchorToken??'')&&coordinatesValid(anchor.coordinates)&&dateValid(anchor.checkin)&&dateValid(anchor.checkout)&&Number.isFinite(Date.parse(anchor.anchorExpiresAt))&&Date.parse(anchor.anchorExpiresAt)>Date.now()&&Date.parse(anchor.anchorExpiresAt)<=road.expiry).slice(0,14);statuses.anchors=anchors.length?'':t('liveNoAnchors');draft.anchor='0';if(anchors[0]){draft.checkin=anchors[0].checkin;draft.checkout=anchors[0].checkout;}render(false);scheduleExpiry();}
     catch(error){if(!controller.signal.aborted&&version===generation&&requireRoad()){statuses.anchors=t(error.status===400?'liveRefresh':'liveUnavailable');setStatus('anchors',statuses.anchors);}}finally{if(requests.anchors===controller)requests.anchors=null;}
   }
-  function invalidate(name){requests[name]?.abort();requests[name]=null;if(name==='costs'){costs=null;costBusy=false;statuses.costs='';renderCosts();}else{hotels=null;hotelQuoteQuery=null;onHotelQuotes(null);hotelBusy=false;statuses.hotels='';metadata.clear();for(const controller of requests.details.values())controller.abort();requests.details.clear();renderHotels();}setStatus(name,'');const button=q(`[data-live-run="${name}"]`);if(button)button.disabled=name==='hotels'&&!anchors.length;}
+  function invalidate(name){requests[name]?.abort();requests[name]=null;if(name==='costs'){costs=null;costBusy=false;statuses.costs='';renderCosts();}else{hotels=null;hotelQuoteQuery=null;onHotelQuotes(null);hotelBusy=false;statuses.hotels='';metadata.clear();quoteDetails.clear();for(const controller of requests.details.values())controller.abort();requests.details.clear();renderHotels();}setStatus(name,'');const button=q(`[data-live-run="${name}"]`);if(button)button.disabled=name==='hotels'&&!anchors.length;}
   async function estimate(){
     capture();if(!snapshot?.result?.quoteToken){onFeedback(t('liveRefresh'));return;}
     const profile={kind:kind(),consumptionPer100:Number(draft.consumption?.replace(',','.')),priceMilliEurosPerUnit:draft.price?.trim()?scaledDecimal(draft.price,3):null};
@@ -120,7 +131,7 @@ export function createLivePlanner({container,t,getLanguage,getPreferences,getVeh
   }
   async function hotelDetail(hotelId){
     const road=requireHotel(true);if(!road||!hotels?.detailToken||requests.details.has(hotelId))return;const controller=new AbortController();requests.details.set(hotelId,controller);const version=generation,search=hotels;const article=[...container.querySelectorAll('[data-live-hotel]')].find(node=>/** @type {HTMLElement} */(node).dataset.liveHotel===hotelId);const button=article?.querySelector('[data-live-detail]');if(button)button.disabled=true;
-    try{const data=await post('/api/hotels/detail',{detailToken:search.detailToken,hotelId},controller);if(destroyed||version!==generation||search!==hotels||controller.signal.aborted||!requireHotel()||currentRoad()?.identity!==road.identity)return;if(data.status==='ready'&&data.hotel?.id===hotelId){metadata.set(hotelId,data.hotel);onHotelQuotes({...hotels,hotels:hotels.hotels.map(hotel=>hotel.id===hotelId?{...hotel,...data.hotel,offers:hotel.offers}:hotel)},hotelQuoteQuery);renderHotels();}else onFeedback(t(textKey(data.status)));}
+    try{const data=await post('/api/hotels/detail',{detailToken:search.detailToken,hotelId},controller);if(destroyed||version!==generation||search!==hotels||controller.signal.aborted||!requireHotel()||currentRoad()?.identity!==road.identity)return;if(data.status==='ready'&&data.hotel?.id===hotelId){metadata.set(hotelId,data.hotel);quoteDetails.set(hotelId,data);onHotelQuotes(liveHotelQuoteDetails(hotels,quoteDetails),hotelQuoteQuery);renderHotels();}else onFeedback(t(textKey(data.status)));}
     catch(error){if(!controller.signal.aborted&&version===generation&&requireHotel())onFeedback(t(error.status===400?'liveRefresh':'liveUnavailable'));}
     finally{if(requests.details.get(hotelId)===controller)requests.details.delete(hotelId);if(button?.isConnected)button.disabled=false;}
   }
@@ -135,7 +146,7 @@ export function createLivePlanner({container,t,getLanguage,getPreferences,getVeh
   globalThis.addEventListener?.('offline',connectivity);globalThis.addEventListener?.('online',connectivity);globalThis.addEventListener?.('pagehide',pagehide);globalThis.addEventListener?.('pageshow',pageshow);
   function setSnapshot(value){if(destroyed)return;const pref=preferences(),road=liveHotelRoadContext(value,{online:online()}),next=value?JSON.stringify({route:value.selectedRouteId,token:value.result?.quoteToken,road:road?.identity??null,date:pref.departureDate,party:pref.party,vehicle:kind(),daily:pref.preferences?.maxDailyDrivingHours}):'';
     if(next===context){snapshot=value;if(!currentRoad())clearHotelRoad();else scheduleExpiry();renderCosts();return;}
-    capture();const priorKind=previousKind;previousKind=kind();stopExpiry();abortAll();snapshot=value;roadContext=road;context=next;anchors=[];costs=null;hotels=null;hotelQuoteQuery=null;onHotelQuotes(null);metadata.clear();statuses.anchors='';statuses.costs='';statuses.hotels='';for(const key of Object.keys(draft))if(['anchor','checkin','checkout','adults','rooms','departureAt'].includes(key)||key.startsWith('age-'))delete draft[key];if(priorKind!==kind()){delete draft.consumption;delete draft.price;delete draft.sessions;delete draft.sessionFee;}render(false);
+    capture();const priorKind=previousKind;previousKind=kind();stopExpiry();abortAll();snapshot=value;roadContext=road;context=next;anchors=[];costs=null;hotels=null;hotelQuoteQuery=null;onHotelQuotes(null);metadata.clear();quoteDetails.clear();statuses.anchors='';statuses.costs='';statuses.hotels='';for(const key of Object.keys(draft))if(['anchor','checkin','checkout','adults','rooms','departureAt'].includes(key)||key.startsWith('age-'))delete draft[key];if(priorKind!==kind()){delete draft.consumption;delete draft.price;delete draft.sessions;delete draft.sessionFee;}render(false);
     if(currentRoad()){scheduleExpiry();void loadAnchors();}else if(snapshot){statuses.anchors=t('liveRefresh');setStatus('anchors',statuses.anchors);}
   }
   return {setSnapshot,render,destroy(){stopExpiry();abortAll();globalThis.removeEventListener?.('offline',connectivity);globalThis.removeEventListener?.('online',connectivity);globalThis.removeEventListener?.('pagehide',pagehide);globalThis.removeEventListener?.('pageshow',pageshow);hotelQuoteQuery=null;onHotelQuotes(null);destroyed=true;releaseMilo(container);container.removeEventListener('error',photoError,true);container.removeEventListener('input',input);container.removeEventListener('change',input);container.removeEventListener('submit',submit);container.removeEventListener('click',click);}};

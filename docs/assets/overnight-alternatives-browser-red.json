@@ -1,0 +1,12 @@
+{
+  "testOnly": true,
+  "status": "red",
+  "verifiedAt": "2026-10-02T07:11:03.719Z",
+  "scope": "Actual createApp served module dependency, no rewritten production module",
+  "module": "public/overnight-alternatives.mjs",
+  "importPath": "/shared/road-areas.mjs",
+  "httpStatus": 404,
+  "sourceHash": "0ebc8ede9efded4cddca3406b157a038b80b21ba4480c297ba8cbd8befbeb26a",
+  "effect": "Actual browser controller imports could not initialize",
+  "upstreamCalls": 0
+}

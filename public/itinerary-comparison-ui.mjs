@@ -9,6 +9,8 @@ const safeId=value=>typeof value==='string'&&/^[A-Za-z0-9_-]{1,200}$/.test(value
 const ticket=value=>typeof value==='string'&&/^[A-Za-z0-9_-]{32}$/.test(value);
 const pointEqual=(a,b)=>Array.isArray(a?.coordinates)&&Array.isArray(b?.coordinates)&&a.coordinates.length===2&&b.coordinates.length===2&&a.coordinates.every((v,i)=>v===b.coordinates[i]);
 const instant=value=>typeof value==='number'?value:Date.parse(value??'');
+const contactUrl=value=>{try{const url=new URL(value);return url.protocol==='https:'&&!url.username&&!url.password?url.href:null;}catch{return null;}};
+const pointDeadline=(hotel,expiry)=>hotel.pointExpiresAt===undefined?expiry:Math.min(expiry,instant(hotel.pointExpiresAt));
 const escape=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const human=value=>typeof value==='string'?value.replace(/[\u0000-\u001f\u007f]/g,'').replace(/[+-]?\d{1,3}[.,]\d{3,}\s*[,;]\s*[+-]?\d{1,3}[.,]\d{3,}/g,'').trim().slice(0,240):'';
 const freeze=value=>{if(value&&typeof value==='object'){Object.freeze(value);Object.values(value).forEach(freeze);}return value;};
@@ -46,11 +48,12 @@ export function itineraryHotelOptions(result,query,stops,{now=Date.now()}={}){
  for(const stop of normalizeTripStops(stops)){
   if(stop.kind!=='stay'||!stop.party||stop.checkin!==query.checkin||stop.checkout!==query.checkout||stop.party.adults!==query.adults||stop.party.rooms!==query.rooms||stop.party.children!==ages.length)continue;
   for(const hotel of (result.hotels??[]).slice(0,12)){
-   if(!safeId(hotel.id)||hotel.sandbox!==false||!pointEqual(stop.point,{coordinates:hotel.coordinates}))continue;
+   const pointExpiry=pointDeadline(hotel,expiry);
+   if(!safeId(hotel.id)||hotel.sandbox!==false||!Number.isFinite(pointExpiry)||pointExpiry<=now||!pointEqual(stop.point,{coordinates:hotel.coordinates}))continue;
    for(const offer of (hotel.offers??[]).slice(0,3)){
     const key=JSON.stringify([result.quoteToken,stop.id,hotel.id,offer.id]);
     if(seen.has(key)||!safeId(offer.id)||offer.sandbox!==false||offer.occupancyConfirmed!==true||offer.checkin!==stop.checkin||offer.checkout!==stop.checkout)continue;
-    seen.add(key);rows.push({key,stopId:stop.id,name:human(hotel.name)||stop.point.label,room:human(offer.roomName),expiry,quote:{quoteToken:result.quoteToken,hotelId:hotel.id,offerId:offer.id,childAges:[...ages],guestNationality:query.guestNationality}});
+    seen.add(key);rows.push({key,stopId:stop.id,name:human(hotel.name)||stop.point.label,room:human(offer.roomName),expiry:pointExpiry,quote:{quoteToken:result.quoteToken,hotelId:hotel.id,offerId:offer.id,childAges:[...ages],guestNationality:query.guestNationality}});
    }
   }
  }
@@ -64,16 +67,16 @@ export function retainItineraryHotelQuotes(records,result,query,{now=Date.now()}
  const fetched=instant(result.fetchedAt),expiry=Math.min(instant(result.quoteExpiresAt),fetched+600000),ages=query?.children??query?.childAges;
  if(result.status!=='ready'||result.environment!=='production'||result.sandbox!==false||!ticket(result.quoteToken)||!Number.isFinite(fetched)||fetched>now||!Number.isFinite(expiry)||expiry<=now||!Array.isArray(ages)||ages.length>4||ages.some(age=>!Number.isInteger(age)||age<0||age>17)||!/^[A-Z]{2}$/.test(query?.guestNationality??'')||!Number.isInteger(query?.adults)||!Number.isInteger(query?.rooms))return retained;
  const normalizedQuery={checkin:query.checkin,checkout:query.checkout,adults:query.adults,rooms:query.rooms,children:[...ages],guestNationality:query.guestNationality};
- const hotels=(Array.isArray(result.hotels)?result.hotels:[]).slice(0,12).filter(hotel=>safeId(hotel?.id)&&hotel.sandbox===false).map(hotel=>({id:hotel.id,name:human(hotel.name),coordinates:Array.isArray(hotel.coordinates)&&hotel.coordinates.length===2&&hotel.coordinates.every(Number.isFinite)?[...hotel.coordinates]:null,sandbox:false,offers:(Array.isArray(hotel.offers)?hotel.offers:[]).slice(0,3).filter(offer=>safeId(offer?.id)&&offer.sandbox===false).map(offer=>({id:offer.id,roomName:human(offer.roomName),checkin:offer.checkin,checkout:offer.checkout,occupancyConfirmed:offer.occupancyConfirmed===true,sandbox:false}))}));
+ const hotels=(Array.isArray(result.hotels)?result.hotels:[]).slice(0,12).filter(hotel=>safeId(hotel?.id)&&hotel.sandbox===false).map(hotel=>({id:hotel.id,name:human(hotel.name),coordinates:Array.isArray(hotel.coordinates)&&hotel.coordinates.length===2&&hotel.coordinates.every(Number.isFinite)&&Math.abs(hotel.coordinates[0])<=180&&Math.abs(hotel.coordinates[1])<=90&&Number.isFinite(pointDeadline(hotel,expiry))&&pointDeadline(hotel,expiry)>now?[...hotel.coordinates]:null,pointExpiresAt:new Date(Number.isFinite(pointDeadline(hotel,expiry))?pointDeadline(hotel,expiry):now).toISOString(),address:human(hotel.address),phone:/^\+[1-9]\d{6,14}$/.test(hotel.phone??'')?hotel.phone:null,sourceUrl:contactUrl(hotel.sourceUrl),sandbox:false,offers:(Array.isArray(hotel.offers)?hotel.offers:[]).slice(0,3).filter(offer=>safeId(offer?.id)&&offer.sandbox===false).map(offer=>({id:offer.id,roomName:human(offer.roomName),checkin:offer.checkin,checkout:offer.checkout,occupancyConfirmed:offer.occupancyConfirmed===true,sandbox:false}))}));
  const found=retained.findIndex(row=>row.result.quoteToken===result.quoteToken);
  if(found>=0){
   const original=retained[found];if(JSON.stringify(original.query)!==JSON.stringify(normalizedQuery))return retained;
   original.expiry=Math.min(original.expiry,expiry);original.result.quoteExpiresAt=new Date(original.expiry).toISOString();
   // Details may fill a missing provider point; they cannot replace a known point or rates.
-  for(const hotel of original.result.hotels){const incoming=hotels.find(row=>row.id===hotel.id);if(!incoming)continue;if(hotel.coordinates===null&&incoming.coordinates!==null)hotel.coordinates=[...incoming.coordinates];if(incoming.name)hotel.name=incoming.name;}
+  for(const hotel of original.result.hotels){const incoming=hotels.find(row=>row.id===hotel.id);if(!incoming)continue;if(hotel.coordinates===null&&incoming.coordinates!==null){hotel.coordinates=[...incoming.coordinates];hotel.pointExpiresAt=incoming.pointExpiresAt;}else if(hotel.coordinates!==null&&incoming.coordinates!==null&&pointEqual(hotel,incoming))hotel.pointExpiresAt=new Date(Math.min(instant(hotel.pointExpiresAt),instant(incoming.pointExpiresAt))).toISOString();if(hotel.coordinates!==null&&incoming.coordinates!==null&&pointEqual(hotel,incoming)){if(incoming.name)hotel.name=incoming.name;if(incoming.address)hotel.address=incoming.address;hotel.phone=incoming.phone;hotel.sourceUrl=incoming.sourceUrl;}}
   return retained;
  }
- retained.push({expiry,query:normalizedQuery,result:{status:'ready',environment:'production',sandbox:false,quoteToken:result.quoteToken,quoteExpiresAt:new Date(expiry).toISOString(),fetchedAt:new Date(fetched).toISOString(),hotels}});
+ retained.push({expiry,query:normalizedQuery,result:{status:'ready',environment:'production',sandbox:false,quoteToken:result.quoteToken,quoteExpiresAt:new Date(expiry).toISOString(),fetchedAt:new Date(fetched).toISOString(),...(typeof result.roadExpiresAt==='string'?{roadExpiresAt:result.roadExpiresAt}:{}),...(typeof result.detailExpiresAt==='string'?{detailExpiresAt:result.detailExpiresAt}:{}),hotels}});
  return retained.slice(-24);
 }
 
@@ -133,6 +136,29 @@ export function itineraryComparisonResponseCurrent(result,plans,{now=Date.now()}
 /** Shell visibility does not depend on valid joint assumptions. */
 export function itineraryComparisonVisible(preciseVisible,plans){return Boolean(preciseVisible)||Array.isArray(plans)&&plans.length>0;}
 
+/** Restore selectors for the applied points, including newly prepared hotel choices. */
+export function itineraryPlanSelections(plan,hotelRecords,{now=Date.now()}={}) {
+ const available=itineraryCollectedHotelOptions(hotelRecords,plan.snapshot?.stops??[],{now}),selectors={};
+ const stayStops=(plan.snapshot?.stops??[]).filter(stop=>stop.kind==='stay');
+ if(!Array.isArray(plan.stays)||plan.stays.length!==stayStops.length||plan.stays.some((stay,index)=>stay.stopId!==stayStops[index].id))throw new TypeError('invalid');
+ for(const stay of plan.stays){if(stay.quote!==null){const option=available.find(row=>row.stopId===stay.stopId&&JSON.stringify(row.quote)===JSON.stringify(stay.quote));if(!option)throw new TypeError('expired');selectors[stay.stopId]=option.key;}}
+ return selectors;
+}
+
+/** Revalidate a complete prepared batch before retaining any option. */
+export function retainPreparedItineraries(existing,incoming,{hotelRecords=[],now=Date.now(),online=true}={}) {
+ if(!Array.isArray(existing)||!Array.isArray(incoming)||incoming.length<1||incoming.length>3)throw new TypeError('invalid');
+ if(existing.length+incoming.length>3)throw new TypeError('limit');
+ const prepared=incoming.map(plan=>{
+  const available=itineraryCollectedHotelOptions(hotelRecords,plan.snapshot?.stops??[],{now}),selectors=itineraryPlanSelections(plan,hotelRecords,{now});
+  return captureItineraryPlan({...plan,sourceExpiry:plan.expiry,fuelExpiry:plan.expiry,evExpiry:plan.expiry},selectors,available,{id:plan.id,now});
+ });
+ const combined=[...existing,...prepared];
+ if(new Set(combined.map(itineraryIdentity)).size!==combined.length)throw new TypeError('duplicate');
+ itineraryComparisonRequest(combined,{now,online});
+ return combined;
+}
+
 export function createItineraryComparison({container,getLanguage,getCurrentPlan,onApplyPlan,onFeedback=message=>{},isVisible=()=>true,canApplyPlan=null}){
  let plans=[],selections={},hotelQuotes=[],result=null,status='',open=false,tolls=false,controller=null,generation=0,contextKey='',expiryTimer=null,destroyed=false,sequence=0;
  const q=selector=>container.querySelector(selector),online=()=>typeof navigator==='undefined'||navigator.onLine!==false,language=()=>getLanguage()==='fr'?'fr':'en',t=key=>itineraryComparisonMessages[language()][key]??key;
@@ -158,11 +184,11 @@ export function createItineraryComparison({container,getLanguage,getCurrentPlan,
   if(focusKey){const node=[...container.querySelectorAll('[data-itinerary-focus]')].find(node=>node.getAttribute('data-itinerary-focus')===focusKey);if(node instanceof HTMLElement)node.focus({preventScroll:true});}
  }
  async function compare(){checkCurrent();let body;try{captureItineraryPlan(current(),selections,options());body=itineraryComparisonRequest(plans,{requestTolls:tolls,online:online()});}catch(error){notify(error.message);render();return;}invalidate();const active=new AbortController(),version=generation,key=contextKey,captured=plans;controller=active;status='';render();try{const raw=await fetch('/api/itinerary-comparison',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:active.signal}),data=await raw.json();if(destroyed||active.signal.aborted||generation!==version||key!==currentKey()||!online())return;if(!raw.ok||!itineraryComparisonResponseCurrent(data,captured)){notify(raw.status===429?'retry':raw.status===400?'expired':'unavailable');return;}result=data;status=data.status==='ready'&&data.completeComparable?'':data.status==='no-feasible'?'noFeasible':data.status==='search-limit'?'searchLimit':'incomplete';}catch{if(!active.signal.aborted&&generation===version)notify('unavailable');}finally{if(controller===active){controller=null;render();}}}
- function click(event){const button=event.target instanceof Element?event.target.closest('button'):null;if(!(button instanceof HTMLButtonElement)||button.disabled)return;checkCurrent();if(button.hasAttribute('data-itinerary-keep')){try{const plan=captureItineraryPlan(current(),selections,options(),{id:`plan-${++sequence}`});if(plans.length>=3)notify('limit');else if(plans.some(row=>itineraryIdentity(row)===itineraryIdentity(plan)))notify('duplicate');else{invalidate();plans=[...plans,plan];notify('kept');}}catch(error){notify(error.message);}render();}else if(button.dataset.itineraryRemove){invalidate();plans=plans.filter(row=>row.id!==button.dataset.itineraryRemove);status='';render();}else if(button.hasAttribute('data-itinerary-clear'))reset();else if(button.hasAttribute('data-itinerary-cancel')){invalidate();status='';render();}else if(button.hasAttribute('data-itinerary-compare'))void compare();else if(button.dataset.itineraryApply){const plan=plans.find(row=>row.id===button.dataset.itineraryApply);if(!plan||plan.expiry<=Date.now()||!online()||!canApply())return;invalidate();onApplyPlan(clone(plan));render();}}
+ function click(event){const button=event.target instanceof Element?event.target.closest('button'):null;if(!(button instanceof HTMLButtonElement)||button.disabled)return;checkCurrent();if(button.hasAttribute('data-itinerary-keep')){try{const plan=captureItineraryPlan(current(),selections,options(),{id:`plan-${++sequence}`});if(plans.length>=3)notify('limit');else if(plans.some(row=>itineraryIdentity(row)===itineraryIdentity(plan)))notify('duplicate');else{invalidate();plans=[...plans,plan];notify('kept');}}catch(error){notify(error.message);}render();}else if(button.dataset.itineraryRemove){invalidate();plans=plans.filter(row=>row.id!==button.dataset.itineraryRemove);status='';render();}else if(button.hasAttribute('data-itinerary-clear'))reset();else if(button.hasAttribute('data-itinerary-cancel')){invalidate();status='';render();}else if(button.hasAttribute('data-itinerary-compare'))void compare();else if(button.dataset.itineraryApply){const plan=plans.find(row=>row.id===button.dataset.itineraryApply);if(!plan||plan.expiry<=Date.now()||!online()||!canApply())return;let restored;try{restored=itineraryPlanSelections(plan,hotelQuotes);}catch(error){notify(error.message);render();return;}invalidate();if(onApplyPlan(clone(plan))!==false)selections=restored;render();}}
  function change(event){const input=event.target;if(!(input instanceof HTMLSelectElement||input instanceof HTMLInputElement))return;if(input.hasAttribute('data-itinerary-quote')){selections={...selections,[input.getAttribute('data-itinerary-quote')]:input.value};invalidate();render();}else if(input.hasAttribute('data-itinerary-tolls')){tolls=/** @type {HTMLInputElement} */(input).checked;invalidate();render();}}
  function toggle(event){if(event.target instanceof HTMLDetailsElement&&event.target.hasAttribute('data-itinerary-panel'))open=event.target.open;}
  function reset(){invalidate();plans=[];selections={};hotelQuotes=[];tolls=false;status='';render();}
  function connectivity(){invalidate();status=online()?'':'offline';render();}
  container.addEventListener('click',click);container.addEventListener('change',change);container.addEventListener('toggle',toggle,true);globalThis.addEventListener?.('offline',connectivity);globalThis.addEventListener?.('online',connectivity);render();
- return {render,sync:render,setHotelQuotes(value,query){if(destroyed)return;invalidate();hotelQuotes=retainItineraryHotelQuotes(hotelQuotes,value,query);render();},reset,destroy(){destroyed=true;invalidate();clearTimeout(expiryTimer);container.removeEventListener('click',click);container.removeEventListener('change',change);container.removeEventListener('toggle',toggle,true);globalThis.removeEventListener?.('offline',connectivity);globalThis.removeEventListener?.('online',connectivity);container.replaceChildren();}};
+ return {render,sync:render,getPlans:()=>clone(plans),getStaySelections:()=>clone(selections),retainPreparedPlans(incoming){if(destroyed||!canApply())return false;checkCurrent();try{const next=retainPreparedItineraries(plans,incoming,{hotelRecords:hotelQuotes,online:online()});invalidate();plans=next;status='kept';open=true;render();q('[data-itinerary-compare]')?.focus({preventScroll:true});return true;}catch(error){notify(error.message);render();return false;}},setHotelQuotes(value,query){if(destroyed)return;invalidate();hotelQuotes=retainItineraryHotelQuotes(hotelQuotes,value,query);render();},reset,destroy(){destroyed=true;invalidate();clearTimeout(expiryTimer);container.removeEventListener('click',click);container.removeEventListener('change',change);container.removeEventListener('toggle',toggle,true);globalThis.removeEventListener?.('offline',connectivity);globalThis.removeEventListener?.('online',connectivity);container.replaceChildren();}};
 }

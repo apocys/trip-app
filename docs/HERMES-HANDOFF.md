@@ -297,3 +297,7 @@ Follow [the source and routing contract](SERVICE-AREA-PLANNING.md). Test a sourc
 ## Overnight area timing acceptance
 
 Read [OVERNIGHT-AREAS.md](OVERNIGHT-AREAS.md) and run `scripts/overnight-area-browser-check.mjs` alongside retained live, hotel freshness and stay comparison checks. Inspect unequal-speed source roads: the hotel query must use the issued reported-time area, not a distance midpoint. Missing/incoherent guidance must show distance-based areas without daily hours. Check EN/FR, alternate days, departure-date/daily-limit changes and original source expiry; no paid inventory request should happen before Find stays. Verify actual property access, hotel detours, rest, later-day traffic and the entered timetable separately. No new provider subscription is required to calculate areas; the current public check used the development OSRM reference source and proves neither production nor phone acceptance.
+
+### Overnight alternative acceptance
+
+The [sourced overnight preparation](OVERNIGHT-ALTERNATIVES.md) is implemented behind already-fetched fresh production inventory. Validate exact hotel/room/dates/party, original rate and detail-point deadlines, complete taxes/parking/cancellation, and permitted route overlays before a live pilot. One explicit batch consumes at most three paced road requests; hotel/details are not automatically refetched. Confirm actual supplier prices and full app Apply/navigation on physical phones; local acceptance uses TEST ONLY suppliers. Native SDK evaluation remains [planned](NATIVE-MAP-ROADMAP.md).

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {captureItineraryPlan,itineraryHotelOptions,itineraryComparisonRequest,itineraryIdentity,itineraryComparisonResponseCurrent,projectItineraryJourney,itineraryComparisonVisible,retainItineraryHotelQuotes,itineraryCollectedHotelOptions} from '../public/itinerary-comparison-ui.mjs';
+import {captureItineraryPlan,retainPreparedItineraries,itineraryPlanSelections,itineraryHotelOptions,itineraryComparisonRequest,itineraryIdentity,itineraryComparisonResponseCurrent,projectItineraryJourney,itineraryComparisonVisible,retainItineraryHotelQuotes,itineraryCollectedHotelOptions} from '../public/itinerary-comparison-ui.mjs';
 import {itineraryComparisonMessages} from '../public/itinerary-comparison-i18n.mjs';
 const now=Date.parse('2026-10-02T08:00:00Z'),iso=offset=>new Date(now+offset).toISOString();
 const stay=()=>({id:'stay-one',point:{label:'TEST ONLY Hotel Rivage',coordinates:[2.4,48.8]},kind:'stay',reservation:'planned',checkin:'2026-10-02',checkout:'2026-10-03',phone:'+33123456789',sourceUrl:'https://example.com/hotel',party:{adults:2,children:1,rooms:1}});
@@ -74,4 +74,35 @@ test('selected EV sessions project private selectors only and bind retained-plan
  value.journey.energy.evSessions[0].plug='type2';assert.equal(plan.journey.energy.evSessions[0].plug,'ccs');assert.throws(()=>itineraryComparisonRequest([plan],{now:now+45000}),/expired/);
  for(const expiry of [undefined,null,NaN,iso(0),iso(-1)]){const bad=current();bad.journey.energy.evSessions=[selector];bad.evExpiry=expiry;assert.throws(()=>capture(bad),/expired/);}
  for(const invalid of [[],{},Array.from({length:33},()=>selector)]){const bad=current();bad.journey.energy.evSessions=invalid;assert.throws(()=>projectItineraryJourney(bad.journey),/invalid/);}
+});
+
+
+test('prepared batch retention is atomic, bounded and rejects duplicate or incompatible alternatives',()=>{
+ const base=capture(),other=current();other.snapshot.selectedRouteId='road-two';other.snapshot.result.routes[0].id='road-two';other.journey.energy.routeIds=['road-two'];
+ const next=capture(other,'plan-two'),before=JSON.stringify([base,next]);
+ const retained=retainPreparedItineraries([base],[next],{now});assert.equal(retained.length,2);assert.equal(retained[0],base);assert.equal(JSON.stringify([base,next]),before);
+ assert.throws(()=>retainPreparedItineraries([base],[capture(current(),'duplicate')],{now}),/duplicate/);
+ assert.throws(()=>retainPreparedItineraries([base,next],[base,next],{now}),/limit/);
+ const wrong=current();wrong.journey.context.party.adults=3;assert.throws(()=>retainPreparedItineraries([base],[capture(wrong,'wrong')],{now}),/mismatch/);
+ assert.throws(()=>retainPreparedItineraries([base],[next],{now:now+900000}),/expired/);
+ assert.throws(()=>retainPreparedItineraries([base],[next],{now,online:false}),/offline/);
+ assert.equal(JSON.stringify([base,next]),before);
+});
+test('prepared batch retention revalidates opaque stay selections against current collected rates',()=>{
+ const value=current(),records=retainItineraryHotelQuotes([],hotelResult(),hotelQuery(),{now}),available=itineraryCollectedHotelOptions(records,value.snapshot.stops,{now});
+ const quoted=captureItineraryPlan(value,{'stay-one':available[0].key},available,{id:'quoted',now});
+ assert.throws(()=>retainPreparedItineraries([],[quoted],{now}),/expired/);
+ const retained=retainPreparedItineraries([],[quoted],{hotelRecords:records,now});assert.deepEqual(retained[0].stays,quoted.stays);assert.equal(retained[0].expiry,now+600000);
+ const invalid=structuredClone(quoted);invalid.stays[0].quote.hotelId='another-hotel';assert.throws(()=>retainPreparedItineraries([],[invalid],{hotelRecords:records,now}),/expired/);
+});
+
+
+test('applying a prepared property restores that exact offer selection rather than the former hotel',()=>{
+ const value=current(),result=hotelResult(),records=retainItineraryHotelQuotes([],result,hotelQuery(),{now}),options=itineraryCollectedHotelOptions(records,value.snapshot.stops,{now});
+ const plan=captureItineraryPlan(value,{'stay-one':options[0].key},options,{id:'applied',now});
+ const restored=itineraryPlanSelections(plan,records,{now});assert.equal(restored['stay-one'],options[0].key);
+ assert.deepEqual(captureItineraryPlan(value,restored,options,{now}).stays,plan.stays);
+ assert.deepEqual(itineraryPlanSelections(capture(value),records,{now}),{});
+ assert.throws(()=>itineraryPlanSelections(plan,records,{now:now+600000}),/expired/);
+ const wrong=structuredClone(plan);wrong.stays[0].stopId='another-stay';assert.throws(()=>itineraryPlanSelections(wrong,records,{now}),/invalid/);
 });

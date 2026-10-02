@@ -1,0 +1,115 @@
+{
+  "status": "pass",
+  "testOnly": true,
+  "verifiedAt": "2026-10-02T07:19:32.660Z",
+  "scope": "Actual served overnight and itinerary controllers; actual createApp HTTP road registry, hotel registry and finite itinerary comparison; synthetic providers only",
+  "clock": "Real elapsed wall clock; no replacement",
+  "privateTickets": "Opaque runtime values excluded from report and storage",
+  "upstreamCalls": 0,
+  "physicalDeviceTest": false,
+  "checks": [
+    {
+      "name": "One explicit search produces an atomic, paced pair of whole-trip options",
+      "result": "pass",
+      "evidence": "The real registry issues one hotel rate source. Deliberately selecting two exact offers sends two sequential actual route HTTP requests at least one second apart and publishes one complete batch. The base remains identical. Stop order, confirmed later stay, original dates/party, source phone, entered fuel purchase, arrival windows, rest and schedule survive; returned copies cannot mutate retained plans. No booking, automatic comparison or toll query."
+    },
+    {
+      "name": "Actual comparison resolves supplier prices and retains honest unknowns",
+      "result": "pass",
+      "evidence": "Exact source-bound whole-stay amounts are €104 and €154. The later confirmed stay has no source quote; unknown tolls remain unknown. Only the explicit toll toggle requests two synthetic €5 estimates, and the existing multi-day toll-time uncertainty still prevents a fabricated total or winner."
+    },
+    {
+      "name": "Bilingual responsive served-controller visuals and control targets",
+      "result": "pass",
+      "evidence": "Sixteen TEST ONLY screenshots cover EN/FR at 320, 390, landscape and desktop. Every measured select, full checkbox label, preparation, compare and apply target is at least 44px, unobscured and horizontally contained. Reduced motion removes transitions. Actual source labels, whole-stay prices, private session selection, separate comparison and apply controls are visible. This is an isolated controller fixture, without real imagery or native-device proof."
+    },
+    {
+      "name": "Applying is a separate explicit step",
+      "result": "pass",
+      "evidence": "Preparing and comparing leave the base untouched; only pressing Apply calls the actual itinerary callback with a complete detached selected plan. A rejected callback preserves the original selectors/base; successful Apply restores the second hotel’s exact source selector. Keeping that applied draft produces no stale-source error. Production application integration remains the parent lane."
+    },
+    {
+      "name": "Capacity is bounded to three retained alternatives",
+      "result": "pass",
+      "evidence": "Three explicit selections disable the fourth; after the one complete three-plan batch, every new selection and preparation is disabled until an option is removed."
+    },
+    {
+      "name": "A later route failure cannot publish a partial batch",
+      "result": "pass",
+      "evidence": "The first registered road succeeds and the second provider reports unavailable. The real core/UI publish no prepared options and preserve the original full trip."
+    },
+    {
+      "name": "Cancellation and lifecycle changes reject late provider results",
+      "result": "pass",
+      "evidence": "Held first-road replies are released after Cancel, edited trip context, offline and pagehide. Each prevents the second request and all publication; three unchanged cases keep the base intact. The browser and production clocks remain real."
+    },
+    {
+      "name": "Same-ticket details cannot retarget known property metadata",
+      "result": "pass",
+      "evidence": "The first exact-source hotel originally has no phone. A same-ticket refresh proposes a different point, name, address and phone. The actual UI retains the original name/address and prepares only the original point with its missing phone; one explicit road request is made and no new hotel query."
+    },
+    {
+      "name": "An unrelated property expiry preserves fresh selected hotels",
+      "result": "pass",
+      "evidence": "One unselected fourth property has a two-second original point deadline. Real elapsed expiry removes only that property, retains the two fresh checked hotels and the visible panel, and allows their held batch to finish atomically. No provider or account query is automatically issued."
+    },
+    {
+      "name": "Original supplier lifetime bounds held alternatives",
+      "result": "pass",
+      "evidence": "A normalized source fetched 9m58s earlier expires during a held real HTTP request. Actual elapsed expiry hides the panel, aborts the batch and publishes nothing, even when the provider finishes later. No clock replacement or automatic refresh."
+    },
+    {
+      "name": "Actual main application imports and initializes normally",
+      "result": "pass",
+      "evidence": "A separate unmodified main-app navigation uses actual createApp static serving and initializes the precise-location controls and new overnight container. The final served module graph has no missing static resources or browser runtime errors; the earlier shared-module HTTP 404 is retained as separate RED evidence."
+    }
+  ],
+  "counts": {
+    "groups": 11,
+    "hotelSupplierQueries": 10,
+    "geographyRoadQueries": 25,
+    "maxConcurrentGeographyQueries": 1,
+    "itineraryHttpQueries": 2,
+    "tollSupplierQueries": 2,
+    "blockedExternalRequests": 12,
+    "gpsRequests": 0
+  },
+  "sourceHashes": {
+    "public/overnight-alternatives.mjs": "53553f8976ec7299126833e4ecbe0032aed4e59e80ce00bc443e754cbf7c567b",
+    "public/overnight-alternatives-ui.mjs": "fcefe05214ed5db56d25381bbcf4a4f167db57b2c5bea812092bd78f08be0b25",
+    "public/overnight-alternatives-i18n.mjs": "e9e55983c1d1433d6c1d0d80e2ec9e5f9f7ae7a31e59163bf1eee49cc805b3c8",
+    "public/overnight-alternatives.css": "3d37753b601ad48f1f5bc0e1f7d3846c5b8cc9998bb6f3b1754657adb2d02c2c",
+    "public/itinerary-comparison-ui.mjs": "421005e1e9d5e5396592d10ee139616f2711ea0240886005c6468760e2af47ae",
+    "public/itinerary-comparison.css": "318a0fded3a7963de7f571413f3f04bef4549da7aa5d408ecbedcdf67cff0885",
+    "public/app.js": "42c037a1917a774fcb91d258327e43faaed31b8071878b420033292c7defe35f",
+    "public/index.html": "cf38624e4e4cdde8df5c8038dca2f3b3ce10774a9569c31fea31faf0ea7549a6",
+    "server/app.mjs": "cbc6c8e07f8ec3296fbc0135917f2717b6e9d3c3eedfd1fb4c558ddc32aa78ec",
+    "server/live-trip.mjs": "f538eae03ba0c524864bb1802266b1dcbdde7e88768205f45fe1be95e5fddc2a",
+    "server/itinerary-comparison.mjs": "0af6c6346fb7476bb8d3505c0f773ae43993041f829e1e38a0e46e32370621d9",
+    "server/stay-quotes.mjs": "4c2e08b084fed0d0e5012079f490615c59b673cc039042826749503aca49eae0",
+    "public/itinerary-comparison-i18n.mjs": "753143ada6c24aa8079cf995635b6b7fe63cf8fe1e095a99123809eaf8e5952b",
+    "public/live-planner.mjs": "fc8f57255e52021757a9576dd5bfddecdb5b6ccc2db7c2ff91799b90120be35a",
+    "scripts/fixtures/overnight-alternatives-browser.mjs": "bcb3b18dde042fd408f06f58458fab9de3bc32899258be8d15fd4b3fe437754b",
+    "scripts/overnight-alternatives-browser-check.mjs": "69ca490839e8c91ae204b752c00f6f61d95e721263c21bbea05ceaaca75a7217"
+  },
+  "errors": [],
+  "resourceFailures": [],
+  "screenshots": [
+    "overnight-alternatives-choices-en-320.png",
+    "overnight-alternatives-comparison-en-320.png",
+    "overnight-alternatives-choices-en-390.png",
+    "overnight-alternatives-comparison-en-390.png",
+    "overnight-alternatives-choices-en-landscape.png",
+    "overnight-alternatives-comparison-en-landscape.png",
+    "overnight-alternatives-choices-en-desktop.png",
+    "overnight-alternatives-comparison-en-desktop.png",
+    "overnight-alternatives-choices-fr-320.png",
+    "overnight-alternatives-comparison-fr-320.png",
+    "overnight-alternatives-choices-fr-390.png",
+    "overnight-alternatives-comparison-fr-390.png",
+    "overnight-alternatives-choices-fr-landscape.png",
+    "overnight-alternatives-comparison-fr-landscape.png",
+    "overnight-alternatives-choices-fr-desktop.png",
+    "overnight-alternatives-comparison-fr-desktop.png"
+  ]
+}
