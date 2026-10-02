@@ -168,4 +168,42 @@ adb -s emulator-5554 reverse tcp:4444 tcp:4444
 ANDROID_SERIAL=emulator-5554 node native/android/scripts/runtime.mjs --scenario share-return
 ```
 
-Results and screenshots use separate `work/android-build/runtime/share-return-*` names. A test fixture build is not a deployable release; preserve it separately and rebuild normal debug/unsigned release outputs afterward. [Actual chooser](assets/android-share-chooser.png), [returned fixture](assets/android-share-return.png), [blocking error screen](assets/android-share-error.png) and [scoped verification record](assets/android-share-verification.json) capture the current evidence. Actual share receipt, first-permission GPS, reminder delivery, installed-map opening, physical phones, API 36 runtime, signed releases and production service acceptance remain open.
+Results and screenshots use separate `work/android-build/runtime/share-return-*` names. A test fixture build is not a deployable release; preserve it separately and rebuild normal debug/unsigned release outputs afterward. The newer GPS/reminder acceptance below closes those emulator-only permission/delivery checks; physical-device gates remain open. [Actual chooser](assets/android-share-chooser.png), [returned fixture](assets/android-share-return.png), [blocking error screen](assets/android-share-error.png) and [scoped verification record](assets/android-share-verification.json) capture the current evidence. Actual share receipt, first-permission GPS, reminder delivery, installed-map opening, physical phones, API 36 runtime, signed releases and production service acceptance remain open.
+
+### Android GPS and local reminder acceptance — 2 October 2026
+
+The isolated `location-reminder` scenario passed **98 assertions** through genuine native consent and Android permission sheets on a new API 35 emulator, with a target-36 debug APK. It selected precise **Only this time**, observed the active native LocationManager listener, and then used the [official emulator GPS command](https://developer.android.com/studio/run/emulator-console) to inject the public Eiffel Tower point. A current native callback returned the simulated point with 5 m reported accuracy and cleared the listener, manager and pending reply. Visible results contain a labelled simulated address, not coordinates. This proves the permission/bridge/callback lifecycle on that emulator, not physical location accuracy.
+
+The second genuine action accepted the content consent and [Android notification permission](https://developer.android.com/develop/ui/compose/notifications/notification-permission). The bridge reported `scheduled:true,inexact:true`, and the host captured the actual AlarmManager registration. The normal receiver subsequently posted a notification matching the app, ID, channel, exact content, current post time and app-owned content intent, inspected via [NotificationManager.getActiveNotifications](https://developer.android.com/reference/android/app/NotificationManager#getActiveNotifications()). Its delivered notification was canceled. There was no exact-alarm substitution or forced receiver invocation; the test does not claim a visible notification drawer/banner. [Inexact Android alarms](https://developer.android.com/develop/background-work/services/alarms) have platform-controlled timing, including power-saving delays. A five-second requested delay is not a delivery guarantee.
+
+Before input, the runner verifies the exact disposable AVD `miloroute_device_qa_20261002` on `emulator-5556`, fresh denied fine/coarse/notification permissions, no actual pending test alarm, verified emulator identity, configured debug fixture CA and hash-matched instrumentation APK. Instrumentation verifies the awake/unlocked device, exact app/consent controls and permission-controller package plus measured visible button bounds. The runner never wakes/unlocks devices or pregrants permissions. The default scenario remains passive. Active-alarm checks exclude historical statistics.
+
+After observed delivery, all three test grants were revoked and verified denied; retained Android ONE_TIME flags are not factory-fresh state. Failed action runs force-stop only this test app and revoke its grants. If the bounded 80-second observation expires, the result is **SCHEDULED_ONLY**, never PASS; the record explicitly retains ownership of this disposable AVD and its pending reminder/grants for observation and eventual cleanup. The owner must finish that cleanup, then remove only this AVD. Our successful run required no further notification observation. No physical device or other running emulator was altered.
+
+Reproduce using already installed Android SDK/JDK tools and a fresh, dedicated AVD; use no account or personal trip. This exact test name/port is intentionally restricted. Refuse an existing AVD or occupied device serial rather than reusing another session's device. For example, with an installed API 35 ARM64 image and a free port 5556:
+
+```sh
+export JAVA_HOME=/absolute/installed/jdk17
+export ANDROID_SDK_ROOT=/absolute/installed/android-sdk
+mkdir -p work/android-device-avd
+printf 'no\n' | "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/avdmanager" create avd --name miloroute_device_qa_20261002 --package 'system-images;android-35;google_apis_playstore;arm64-v8a' --device pixel_8 --path "$PWD/work/android-device-avd/avd"
+"$ANDROID_SDK_ROOT/emulator/emulator" -avd miloroute_device_qa_20261002 -port 5556 -no-snapshot -no-audio -no-boot-anim -no-window -gpu swiftshader_indirect -memory 2048
+```
+
+In another terminal, generate the short-lived loopback fixture certificates using the recipe above, then start the isolated page:
+
+```sh
+node native/android/tests/share-fixture.mjs --key "$PWD/work/android-share-fixture/key.pem" --cert "$PWD/work/android-share-fixture/cert.pem" --scenario location-reminder
+```
+
+Leave it running, wait for the owned emulator to boot, and run:
+
+```sh
+node native/android/scripts/build.mjs --fixture-ca "$PWD/work/android-share-fixture/ca.pem" --origin https://127.0.0.1:4444 --host 127.0.0.1 --instrumentation
+adb -s emulator-5556 reverse tcp:4444 tcp:4444
+ANDROID_SERIAL=emulator-5556 node native/android/scripts/runtime.mjs --scenario location-reminder
+```
+
+Results use `work/android-build/runtime/location-reminder-*`; the four consent/permission screenshots use `android-location-*` / `android-reminder-*`. Confirm `deliveryObserved`, denied permissions and no active test reminder, preserve evidence outside generated build slots, remove this device's reverse, shut down only its verified AVD and delete only that newly created AVD. Rebuild ordinary debug and unsigned release outputs afterward. Test CA, instrumentation, fixture HTML and keys must remain excluded from deployable artifacts.
+
+[Location consent](assets/android-gps-consent.png), [actual Android location prompt](assets/android-gps-permission.png), [reminder content consent](assets/android-reminder-consent.png), [actual Android notification prompt](assets/android-reminder-permission.png), [simulated result page](assets/android-device-actions.png) and [scoped verification](assets/android-device-verification.json) retain the proof. Physical GPS, Android 8–16/WebView diversity, API 36 runtime, background/locked/Doze notification behavior, actual share receipt, installed-map acceptance, signed releases and production hosting/provider rights remain separate release gates.

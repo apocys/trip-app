@@ -1,0 +1,231 @@
+{
+  "date": "2026-10-02",
+  "result": "PASS",
+  "testOnly": true,
+  "baseRevision": "a7032aa6d70d8992835620c4c9fa5e80c2f3c070",
+  "sourceSha256": {
+    "native/android/app/src/main/java/app/miloroute/MainActivity.java": "ea85467ced0ae2df4ba25a502cdb565e27fe20a5ea3949746acd503e9991e51e",
+    "native/android/app/src/main/java/app/miloroute/ReminderReceiver.java": "dfa84032993c872ad8aa0ebeee8d53c43af544f457920e4f0b7921986c9f6ad3",
+    "native/android/scripts/runtime.mjs": "225e8df530635a98221efd9bea810ffcb2b4f612d3a5008da19772e128d8866e",
+    "native/android/tests/NativeRuntimeChecks.java": "f53ed8026a84d49b4691f079e63935c0a6c278f5c2042b4810d180043b9f02dd",
+    "native/android/tests/device-fixture.mjs": "327dc58b3a7b40ec1550a4452279ca17dee95a8c03d50f98ec6f33cc18952528",
+    "native/android/tests/share-fixture.mjs": "da7a2e31402b817a857d31a78d62adb6dde2d8f22f00af18a387cc632ddd7362",
+    "tests/android-device-fixture.test.mjs": "cc3c7ff524c021e1fb5f6a388c5ed68f87061ebc767b41a30dbd73eeeb615466"
+  },
+  "applicationSourceChangedThisStage": false,
+  "newDependencies": 0,
+  "navigationScope": "Miloroute plans; Google Maps/Waze handle driving; Organic Maps is a basic installed-app handoff per ordered leg.",
+  "emulator": {
+    "serial": "emulator-5556",
+    "avd": "miloroute_device_qa_20261002",
+    "disposable": true,
+    "runtimeSDK": 35,
+    "targetSDK": 36,
+    "physicalDevice": false
+  },
+  "fixture": {
+    "origin": "https://127.0.0.1:4444",
+    "synthetic": true,
+    "visibleLocation": "SIMULATED · Tour Eiffel, Paris",
+    "visibleCoordinates": false,
+    "providerCalls": 0,
+    "accountsCreated": 0
+  },
+  "positiveRuntime": {
+    "checks": 98,
+    "apkSha256": "eec76f0e3422922e929b56cd5b04fc6f7102a5e1874af063927a9d7c042ea012",
+    "positiveReport": {
+      "testOnly": true,
+      "scenario": "location-reminder",
+      "marker": "TEST ONLY",
+      "simulatedLocation": {
+        "simulated": true,
+        "source": "Android emulator GPS injection",
+        "latitude": 48.8584,
+        "longitude": 2.2945
+      },
+      "readyCount": 3,
+      "location": {
+        "calls": 1,
+        "result": {
+          "latitude": 48.8584,
+          "longitude": 2.2945,
+          "accuracy": 5,
+          "timestamp": 1790903696421
+        },
+        "error": null
+      },
+      "reminder": {
+        "calls": 1,
+        "result": {
+          "scheduled": true,
+          "id": "miloroute.trip-reminder",
+          "inexact": true
+        },
+        "error": null,
+        "payload": {
+          "title": "TEST ONLY local reminder 34c5ecb3",
+          "body": "TEST ONLY simulated Eiffel Tower trip. No booking or provider.",
+          "delaySeconds": 5
+        }
+      }
+    },
+    "gpsInjectedAfterActiveListener": true,
+    "nativeConsent": "Actual measured native button touch for location and reminder",
+    "osLocationPermission": "Actual precise Only this time selection",
+    "osNotificationPermission": "Actual Allow selection",
+    "oneShotListenerRemoved": true,
+    "alarmRegistration": {
+      "testOnly": true,
+      "registered": true,
+      "observedAt": "2026-10-02T01:14:57.726Z",
+      "lines": [
+        "    ELAPSED_WAKEUP #4: Alarm{9db6d9d type 2 origWhen 66325 whenElapsed 66325 app.miloroute}",
+        "      tag=*walarm*:app.miloroute.TRIP_REMINDER",
+        "      operation=PendingIntent{241b212: PendingIntentRecord{6267de3 app.miloroute broadcastIntent}}"
+      ]
+    },
+    "deliveryReport": {
+      "testOnly": true,
+      "scheduled": true,
+      "inexact": true,
+      "deliveryObserved": true,
+      "observationSeconds": 80,
+      "postTime": 1790903702790,
+      "channel": "miloroute.trip-reminder",
+      "title": "TEST ONLY local reminder 34c5ecb3",
+      "body": "TEST ONLY simulated Eiffel Tower trip. No booking or provider."
+    },
+    "notificationMatch": [
+      "package app.miloroute",
+      "ID 1",
+      "channel miloroute.trip-reminder",
+      "exact unique title and body",
+      "current postTime",
+      "app-owned contentIntent"
+    ],
+    "deliveredNotificationCanceled": true,
+    "receiverForced": false,
+    "exactAlarmSubstituted": false,
+    "permissionCleanup": {
+      "allThreeDenied": true,
+      "factoryFreshFlags": false,
+      "retainedOneTimeFlag": true
+    },
+    "observationTimeoutResult": "SCHEDULED_ONLY with explicit retained disposable AVD ownership, never delivered PASS"
+  },
+  "retainedSharingRuntime": {
+    "checks": 76,
+    "apkSha256": "fd4677136d6d5ddf85f958b217d9bc6a07231a71938636362545c8b90b6c0c10",
+    "positiveReport": {
+      "testOnly": true,
+      "scenario": "share-return",
+      "marker": "TEST ONLY",
+      "readyCount": 2,
+      "share": {
+        "calls": 1,
+        "result": {
+          "shared": false,
+          "presented": true
+        },
+        "error": null
+      },
+      "haptic": {
+        "calls": 1,
+        "result": {
+          "performed": true
+        },
+        "error": null
+      }
+    },
+    "retryRecovered": true,
+    "actualHTTP404": 404,
+    "serial": "emulator-5556",
+    "recipientSelected": false
+  },
+  "passiveRuntime": {
+    "configured-fixture": {
+      "checks": 30,
+      "apkSha256": "eec76f0e3422922e929b56cd5b04fc6f7102a5e1874af063927a9d7c042ea012",
+      "serial": "emulator-5556",
+      "passive": true
+    },
+    "unconfigured": {
+      "checks": 25,
+      "apkSha256": "56e52e3c3e23f29d5a11a521570ada19821df0e8fbfd8e61401f43ad6156678f",
+      "serial": "emulator-5556",
+      "passive": true
+    }
+  },
+  "hostChecks": {
+    "urlPolicy": 67,
+    "buildRejections": 15,
+    "manifest": 8,
+    "runnerRefusalsBeforeADB": 4,
+    "actualPendingVsHistoricalAlarmChecks": 2,
+    "finalReadOnlyReview": "No material cleanup or false-PASS issue"
+  },
+  "webChecks": {
+    "nodeTests": 569,
+    "typecheck": "PASS",
+    "syntaxJsonSourceHygieneFiles": 163,
+    "build": "PASS",
+    "testToolingExcluded": true,
+    "diffCheck": "PASS",
+    "priorBrowserBaseline": 265,
+    "browserRerunThisStage": false
+  },
+  "ordinaryArtifacts": {
+    "debug": {
+      "mode": "local-debug",
+      "productionSigned": false,
+      "serviceOrigin": null,
+      "configured": false,
+      "fixtureCA": false,
+      "instrumentation": false,
+      "minSdk": 26,
+      "targetSdk": 36,
+      "sha256": "a4b6ef68d14f2d54a33fa8ecec049f453acb57a076405f7a0515a2d9ea1006ed"
+    },
+    "release": {
+      "mode": "unsigned-release",
+      "productionSigned": false,
+      "serviceOrigin": null,
+      "configured": false,
+      "fixtureCA": false,
+      "instrumentation": false,
+      "minSdk": 26,
+      "targetSdk": 36,
+      "sha256": "0f884c991d8c349c627cb2edf58cfe9440ed310f9314f68a8c2d53fe1bd6ec54"
+    }
+  },
+  "screenshots": {
+    "locationConsent": "android-gps-consent.png",
+    "locationPermission": "android-gps-permission.png",
+    "reminderConsent": "android-reminder-consent.png",
+    "notificationPermission": "android-reminder-permission.png",
+    "resultPage": "android-device-actions.png"
+  },
+  "limits": [
+    "GPS is an emulator-injected public landmark, not physical sensor accuracy.",
+    "Actual NotificationManager delivery was verified, not a notification drawer or banner screenshot.",
+    "Inexact alarm timing, locked/background/Doze phones and Android/WebView diversity remain unverified.",
+    "No API 36 runtime, physical share receipt or installed-map launch acceptance.",
+    "No signed store release, provider accounts/rights, booking or production deployment."
+  ],
+  "ordinaryArtifactLeakChecks": {
+    "result": "PASS",
+    "actualZIPAndDEXInspected": true,
+    "fixtureHTMLTrustInstrumentationAndTraceExcluded": true
+  },
+  "cleanup": {
+    "identityAndPathVerified": true,
+    "allThreePermissionsDenied": true,
+    "noActiveMiloAlarm": true,
+    "reverseRemoved": true,
+    "disposableEmulatorStopped": true,
+    "onlyOwnedAVDDeleted": true,
+    "existingEmulator5554UntouchedAndStillRunning": true,
+    "testHTTPSFixtureStopped": true
+  }
+}

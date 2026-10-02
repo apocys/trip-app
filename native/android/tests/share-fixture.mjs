@@ -5,6 +5,7 @@ import {randomUUID} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 import {buildNavigationHandoffs,navigationShareText} from '../../../public/navigation.mjs';
+import {deviceFixturePage} from './device-fixture.mjs';
 
 export function shareFixturePage(session) {
   const handoff=buildNavigationHandoffs({origin:{label:'TEST ONLY Tour Eiffel',coordinates:[2.2945,48.8584]},destination:{label:'TEST ONLY Promenade des Anglais',coordinates:[7.2619,43.6944]},stops:[
@@ -33,15 +34,18 @@ window.addEventListener('miloroute-native-ready',()=>{positive.readyCount++;post
 </script></html>`;
 }
 
-export async function createShareFixture({key,cert}) {
-  let session=null,revision=0,report={testOnly:true,fixture:'android-share-v1',nativeReady:false};
+export async function createShareFixture({key,cert,scenario='share-return'}) {
+  if(!['share-return','location-reminder'].includes(scenario))throw new Error('Unknown TEST ONLY native fixture scenario');
+  const fixture=scenario==='share-return'?'android-share-v1':'android-capabilities-v1';
+  const buildPage=scenario==='share-return'?shareFixturePage:deviceFixturePage;
+  let session=null,revision=0,report={testOnly:true,fixture,nativeReady:false};
   const json=(response,status,value)=>{response.writeHead(status,{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'});response.end(JSON.stringify(value));};
   return https.createServer({key,cert},async(request,response)=>{
     const origin='https://127.0.0.1:4444';
     if(request.headers.origin&&request.headers.origin!==origin)return json(response,403,{testOnly:true,error:'origin'});
     if(request.url==='/'&&request.method==='GET'){
-      session=randomUUID();revision=0;report={testOnly:true,fixture:'android-share-v1',nativeReady:false};
-      response.writeHead(200,{'content-type':'text/html; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'});response.end(shareFixturePage(session));return;
+      session=randomUUID();revision=0;report={testOnly:true,fixture,nativeReady:false};
+      response.writeHead(200,{'content-type':'text/html; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'});response.end(buildPage(session));return;
     }
     if(request.url==='/test-only-missing'&&request.method==='GET'){
       response.writeHead(404,{'content-type':'text/html; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'});
@@ -53,7 +57,7 @@ export async function createShareFixture({key,cert}) {
       let bytes=0;const chunks=[];
       for await(const chunk of request){bytes+=chunk.length;if(bytes>4096)return json(response,413,{testOnly:true,error:'size'});chunks.push(chunk);}
       const data=JSON.parse(Buffer.concat(chunks).toString('utf8'));
-      if(data?.testOnly!==true||data.fixture!=='android-share-v1'||data.session!==session||!Number.isSafeInteger(data.revision)||data.revision<1||data.positive?.testOnly!==true||data.positive.scenario!=='share-return')return json(response,400,{testOnly:true,error:'fixture-report'});
+      if(data?.testOnly!==true||data.fixture!==fixture||data.session!==session||!Number.isSafeInteger(data.revision)||data.revision<1||data.positive?.testOnly!==true||data.positive.scenario!==scenario)return json(response,400,{testOnly:true,error:'fixture-report'});
       if(data.revision>revision){revision=data.revision;report=data;}
       json(response,200,{testOnly:true,recorded:true});
     }catch{json(response,400,{testOnly:true,error:'fixture-report'});}
@@ -62,9 +66,10 @@ export async function createShareFixture({key,cert}) {
 
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const args=process.argv.slice(2);
-  if(args.length!==4||args[0]!=='--key'||args[2]!=='--cert')throw new Error('TEST ONLY: use --key /absolute/test-key.pem --cert /absolute/test-cert.pem');
+  if(![4,6].includes(args.length)||args[0]!=='--key'||args[2]!=='--cert'||args.length===6&&args[4]!=='--scenario')throw new Error('TEST ONLY: use --key /absolute/test-key.pem --cert /absolute/test-cert.pem [--scenario location-reminder]');
   if(!args[1].startsWith('/')||!args[3].startsWith('/'))throw new Error('Fixture certificate paths must be absolute');
-  const server=await createShareFixture({key:await readFile(args[1]),cert:await readFile(args[3])});
-  server.listen(4444,'127.0.0.1',()=>console.log('TEST ONLY share-return fixture: https://127.0.0.1:4444; no providers or permissions.'));
+  const scenario=args[5]??'share-return';
+  const server=await createShareFixture({key:await readFile(args[1]),cert:await readFile(args[3]),scenario});
+  server.listen(4444,'127.0.0.1',()=>console.log('TEST ONLY '+scenario+' fixture: https://127.0.0.1:4444; no providers or passive actions.'));
   for(const signal of ['SIGTERM','SIGINT'])process.on(signal,()=>{server.closeAllConnections();server.close(()=>process.exit(0));});
 }

@@ -1,16 +1,24 @@
 package app.miloroute;
 
+import android.Manifest;
+import android.accessibilityservice.AccessibilityServiceInfo;
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.app.Notification;
+import android.app.NotificationManager;
 import android.app.Instrumentation;
 import android.app.KeyguardManager;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
+import android.graphics.Rect;
 import android.location.Location;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.PowerManager;
 import android.os.SystemClock;
+import android.service.notification.StatusBarNotification;
 import android.view.InputDevice;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
@@ -358,6 +366,197 @@ public final class NativeRuntimeChecks extends Instrumentation {
         output.putString("screenshot", capture("android-share-return.png"));
         verifyTerminalFailure(output);
     }
+    private void phase(String name) {
+        Bundle progress = new Bundle(); progress.putString("phase", name); sendStatus(0, progress);
+    }
+    private void requireDeviceEnvironment() {
+        check("emulator-5556".equals(arguments.getString("emulator_serial")) && Build.VERSION.SDK_INT >= 35 && Build.VERSION.SDK_INT <= 36,
+                "permission scenario is restricted to the exclusively owned disposable API35/36 emulator5556");
+        for (String permission : new String[]{Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.POST_NOTIFICATIONS})
+            check(getTargetContext().checkSelfPermission(permission) == PackageManager.PERMISSION_DENIED,
+                    "fresh disposable app permission starts denied: " + permission);
+        check(getTargetContext().getSystemService(NotificationManager.class).getActiveNotifications().length == 0,
+                "fresh disposable app has no active notification");
+    }
+    private JSONObject devicePositive() throws Exception {
+        JSONObject report = fixtureReport();
+        check(report.optBoolean("testOnly") && "android-capabilities-v1".equals(report.optString("fixture")),
+                "server identifies the isolated location/reminder fixture");
+        return report.getJSONObject("positive");
+    }
+    private void acceptNativeConsent(int titleId, int buttonId, String screenshotField, String filename, Bundle output) throws Exception {
+        long deadline = SystemClock.elapsedRealtime() + 3000;
+        final float[] position = new float[2]; final boolean[] ready = {false};
+        do {
+            inspect(() -> {
+                try {
+                    AlertDialog consent = (AlertDialog) field("dialog");
+                    if (consent == null || !consent.isShowing()) return;
+                    android.widget.Button button = consent.getButton(AlertDialog.BUTTON_POSITIVE);
+                    android.widget.TextView title = consent.findViewById(getTargetContext().getResources().getIdentifier("alertTitle", "id", "android"));
+                    if (button == null || !button.isShown() || !button.isEnabled() || button.getWidth() <= 0 || button.getHeight() <= 0 || title == null
+                            || !getTargetContext().getString(titleId).contentEquals(title.getText())
+                            || !getTargetContext().getString(buttonId).contentEquals(button.getText())) return;
+                    int[] offset = new int[2]; button.getLocationOnScreen(offset);
+                    position[0] = offset[0] + button.getWidth()/2f; position[1] = offset[1] + button.getHeight()/2f; ready[0] = true;
+                } catch (Exception error) { throw new IllegalStateException(error); }
+            });
+            if (!ready[0]) SystemClock.sleep(50);
+        } while (!ready[0] && SystemClock.elapsedRealtime() < deadline);
+        check(ready[0] && "app.miloroute".equals(activePackage()) && state().optBoolean("foreground"),
+                "exact in-app consent title and positive button are visible in the foreground test app");
+        output.putString(screenshotField, capture(filename));
+        inspect(() -> {
+            try {
+                AlertDialog consent = (AlertDialog) field("dialog");
+                android.widget.Button button = consent == null ? null : consent.getButton(AlertDialog.BUTTON_POSITIVE);
+                check(consent != null && consent.isShowing() && button != null && button.isShown() && button.isEnabled()
+                        && button.getWidth() > 0 && button.getHeight() > 0,
+                        "native consent button retains measured visible bounds immediately before touch");
+                int[] offset = new int[2]; button.getLocationOnScreen(offset);
+                position[0] = offset[0] + button.getWidth()/2f; position[1] = offset[1] + button.getHeight()/2f;
+            } catch (Exception error) { throw new IllegalStateException(error); }
+        });
+        check("app.miloroute".equals(activePackage()), "consent touch still targets only the exact native app window");
+        tapPosition(position, "native consent");
+    }
+    private boolean containsText(AccessibilityNodeInfo node, String text) {
+        if (node.getText() != null && node.getText().toString().contains(text)) return true;
+        for (int index=0; index<node.getChildCount(); index++) {
+            AccessibilityNodeInfo child=node.getChild(index); if(child==null)continue;
+            try { if(containsText(child,text))return true; } finally {child.recycle();}
+        }
+        return false;
+    }
+    private void tapPermissionButton(String id, boolean skipSelected, Bundle output, String screenshotField, String filename) throws Exception {
+        AccessibilityServiceInfo service = getUiAutomation().getServiceInfo();
+        service.flags |= AccessibilityServiceInfo.FLAG_REPORT_VIEW_IDS;
+        getUiAutomation().setServiceInfo(service);
+        getUiAutomation().clearCache();
+        long deadline=SystemClock.elapsedRealtime()+3000;
+        AccessibilityNodeInfo window=null, button=null; String owner="";
+        do {
+            if(window!=null)window.recycle(); window=getUiAutomation().getRootInActiveWindow();
+            owner=window==null||window.getPackageName()==null?"":window.getPackageName().toString();
+            if (("com.google.android.permissioncontroller".equals(owner)||"com.android.permissioncontroller".equals(owner))
+                    && containsText(window,getTargetContext().getString(R.string.app_name))) {
+                for (String namespace : new String[]{"com.google.android.permissioncontroller", "com.android.permissioncontroller"}) {
+                    java.util.List<AccessibilityNodeInfo> nodes=window.findAccessibilityNodeInfosByViewId(namespace+":id/"+id);
+                    for(AccessibilityNodeInfo node:nodes) {
+                        if(button==null && node.isVisibleToUser() && node.isEnabled())button=node; else node.recycle();
+                    }
+                }
+            }
+            if(button==null)SystemClock.sleep(50);
+        } while(button==null&&SystemClock.elapsedRealtime()<deadline);
+        try {
+            check(button!=null,"exact Android permission button is visible for Miloroute only: "+id+" owner="+owner);
+            if (output != null) {
+                SystemClock.sleep(150);
+                output.putString(screenshotField,capture(filename));
+            }
+            check(owner.equals(activePackage()) && button.refresh() && button.isVisibleToUser() && button.isEnabled(),
+                    "same exact permission controller button remains visible immediately before touch");
+            Rect bounds=new Rect();button.getBoundsInScreen(bounds);
+            check(!bounds.isEmpty(),"permission button has visible screen bounds");
+            if(!skipSelected||!button.isChecked())tapPosition(new float[]{bounds.exactCenterX(),bounds.exactCenterY()},"OS "+id);
+        } finally {if(button!=null)button.recycle();if(window!=null)window.recycle();}
+    }
+    private JSONObject waitDeviceAction(String name) throws Exception {
+        long deadline=SystemClock.elapsedRealtime()+12000;JSONObject positive=new JSONObject();
+        do {
+            JSONObject report=fixtureReport();
+            if(report.optBoolean("testOnly")&&"android-capabilities-v1".equals(report.optString("fixture")))positive=report.getJSONObject("positive");
+            JSONObject action=positive.optJSONObject(name);
+            if(action!=null&&action.optInt("calls")==1&&!action.isNull("error"))throw new AssertionError("Native "+name+" rejected: "+action);
+            if(action!=null&&action.optInt("calls")==1&&action.optJSONObject("result")!=null)return positive;
+            SystemClock.sleep(100);
+        }while(SystemClock.elapsedRealtime()<deadline);
+        throw new AssertionError("Native "+name+" did not complete: "+positive+" state="+state());
+    }
+    private void settleDevicePage() throws Exception {
+        CountDownLatch settled=new CountDownLatch(1);
+        inspect(()->{try {WebView view=(WebView)field("web");view.postVisualStateCallback(SystemClock.uptimeMillis(),new WebView.VisualStateCallback(){
+            @Override public void onComplete(long id){view.postOnAnimation(()->view.postOnAnimation(settled::countDown));}
+        });}catch(Exception error){throw new IllegalStateException(error);}});
+        check(settled.await(5,TimeUnit.SECONDS),"simulated device result page settled visually");requireVisibleNativePage();
+    }
+    private void locationReminder(Bundle output) throws Exception {
+        JSONObject positive=devicePositive(),simulated=positive.getJSONObject("simulatedLocation");
+        check(positive.optBoolean("testOnly")&&"location-reminder".equals(positive.optString("scenario"))&&"TEST ONLY".equals(positive.optString("marker"))
+                &&simulated.optBoolean("simulated")&&"Android emulator GPS injection".equals(simulated.optString("source"))
+                &&simulated.optDouble("latitude")==48.8584&&simulated.optDouble("longitude")==2.2945,
+                "fixture explicitly labels the simulated public-landmark fix");
+        check(positive.getJSONObject("location").optInt("calls")==0&&positive.getJSONObject("reminder").optInt("calls")==0,
+                "location and reminder started with no passive actions");
+        JSONObject page=readPage("({origin:location.origin,marker:document.body.innerText.includes('TEST ONLY'),simulated:document.body.innerText.includes('SIMULATED')})");
+        check(BuildConfig.APP_ORIGIN.equals(page.optString("origin"))&&page.optBoolean("marker")&&page.optBoolean("simulated"),
+                "foreground device fixture visibly identifies TEST ONLY SIMULATED use");
+        long started=System.currentTimeMillis();
+        tapFixtureButton("location");
+        acceptNativeConsent(R.string.location_title,R.string.location_button,"locationConsentScreenshot","android-location-consent.png",output);
+        tapPermissionButton("permission_location_accuracy_radio_fine",true,output,"locationPermissionScreenshot","android-location-permission.png");
+        tapPermissionButton("permission_allow_one_time_button",false,null,null,null);
+        long deadline=SystemClock.elapsedRealtime()+4000;final boolean[] listening={false};
+        do {
+            inspect(()->{try{listening[0]=field("locationListener")!=null&&field("locationReply")!=null&&Boolean.TRUE.equals(field("foreground"));}
+                catch(Exception error){throw new IllegalStateException(error);}});
+            if(!listening[0])SystemClock.sleep(50);
+        }while(!listening[0]&&SystemClock.elapsedRealtime()<deadline);
+        check(listening[0]&&getTargetContext().checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)==PackageManager.PERMISSION_GRANTED,
+                "real precise one-time permission resumed the pending native location listener");
+        phase("location-listening");
+        positive=waitDeviceAction("location");JSONObject location=positive.getJSONObject("location").getJSONObject("result");
+        check(Math.abs(location.optDouble("latitude")-48.8584)<0.0001&&Math.abs(location.optDouble("longitude")-2.2945)<0.0001
+                &&Double.isFinite(location.optDouble("accuracy"))&&location.optDouble("accuracy")>=0
+                &&location.optLong("timestamp")>=started&&location.optLong("timestamp")<=System.currentTimeMillis(),
+                "real LocationManager callback returned the newly injected simulated Eiffel Tower fix");
+        inspect(()->{try{check(field("locationListener")==null&&field("locationReply")==null&&field("locationManager")==null,
+                "successful one-shot fix removed listener and pending reply");}catch(Exception error){throw new IllegalStateException(error);}});
+        requireVisibleNativePage();
+        JSONObject payload=positive.getJSONObject("reminder").getJSONObject("payload");
+        String title=payload.getString("title"),body=payload.getString("body");
+        check(title.startsWith("TEST ONLY local reminder ")&&body.startsWith("TEST ONLY ")&&payload.optDouble("delaySeconds")==5,
+                "local reminder content and delay are isolated TEST ONLY values");
+        tapFixtureButton("reminder");
+        acceptNativeConsent(R.string.reminder_title,R.string.reminder_button,"reminderConsentScreenshot","android-reminder-consent.png",output);
+        tapPermissionButton("permission_allow_button",false,output,"reminderPermissionScreenshot","android-reminder-permission.png");
+        positive=waitDeviceAction("reminder");JSONObject scheduled=positive.getJSONObject("reminder").getJSONObject("result");
+        check(getTargetContext().checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)==PackageManager.PERMISSION_GRANTED
+                &&scheduled.optBoolean("scheduled")&&scheduled.optBoolean("inexact")&&ReminderReceiver.CHANNEL.equals(scheduled.optString("id")),
+                "real notification permission returned honest scheduled and inexact reminder status");
+        phase("reminder-scheduled");
+        NotificationManager manager=getTargetContext().getSystemService(NotificationManager.class);
+        StatusBarNotification delivered=null;deadline=SystemClock.elapsedRealtime()+80000;
+        do {
+            for(StatusBarNotification notification:manager.getActiveNotifications()) {
+                Notification value=notification.getNotification();
+                if("app.miloroute".equals(notification.getPackageName())&&notification.getId()==ReminderReceiver.ID
+                        &&ReminderReceiver.CHANNEL.equals(value.getChannelId())&&title.equals(value.extras.getString(Notification.EXTRA_TITLE))
+                        &&body.equals(value.extras.getString(Notification.EXTRA_TEXT))&&notification.getPostTime()>=started
+                        &&value.contentIntent!=null&&"app.miloroute".equals(value.contentIntent.getCreatorPackage()))delivered=notification;
+            }
+            if(delivered==null)SystemClock.sleep(200);
+        }while(delivered==null&&SystemClock.elapsedRealtime()<deadline);
+        output.putBoolean("deliveryObserved",delivered!=null);
+        output.putString("positiveReport",positive.toString());
+        JSONObject delivery=new JSONObject().put("testOnly",true).put("scheduled",true).put("inexact",true)
+                .put("deliveryObserved",delivered!=null).put("observationSeconds",80);
+        if(delivered!=null) {
+            check(delivered.getId()==ReminderReceiver.ID,"actual matching local notification delivery observed without forcing a receiver");
+            delivery.put("postTime",delivered.getPostTime()).put("channel",delivered.getNotification().getChannelId())
+                    .put("title",title).put("body",body);
+            manager.cancel(ReminderReceiver.ID);
+            check(manager.getActiveNotifications().length==0,"only the matching TEST ONLY notification was cleaned up");
+        }
+        output.putString("deliveryReport",delivery.toString());
+        JSONObject rendered=readPage("(() => { try{return JSON.parse(document.getElementById('status').textContent)}catch{return {}} })()");
+        check(rendered.getJSONObject("location").getJSONObject("result").toString().equals(positive.getJSONObject("location").getJSONObject("result").toString())
+                &&rendered.getJSONObject("reminder").getJSONObject("result").optBoolean("scheduled"),
+                "rendered simulated fixture status matches real location and reminder results");
+        settleDevicePage();output.putString("screenshot",capture("android-location-reminder.png"));
+        output.putString("result",delivered!=null?"PASS":"SCHEDULED_ONLY");
+    }
     private void configuredPage() throws Exception {
         long deadline = SystemClock.elapsedRealtime() + 40000;
         JSONObject page;
@@ -424,8 +623,9 @@ public final class NativeRuntimeChecks extends Instrumentation {
         Bundle result = new Bundle();
         try {
             String scenario = arguments.getString("scenario", "passive");
-            if (!"passive".equals(scenario) && !"share-return".equals(scenario)) throw new AssertionError("Unknown runtime scenario");
-            if ("share-return".equals(scenario)) requirePositiveEnvironment();
+            if (!"passive".equals(scenario) && !"share-return".equals(scenario) && !"location-reminder".equals(scenario)) throw new AssertionError("Unknown runtime scenario");
+            if (!"passive".equals(scenario)) requirePositiveEnvironment();
+            if ("location-reminder".equals(scenario)) requireDeviceEnvironment();
             activity = (MainActivity) startActivitySync(new Intent(getTargetContext(), MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             waitForIdleSync();
             if (BuildConfig.APP_ORIGIN.isEmpty()) {
@@ -435,6 +635,10 @@ public final class NativeRuntimeChecks extends Instrumentation {
                 inspect(() -> { try { check(field("status") instanceof View && ((View) field("status")).getVisibility() == View.VISIBLE, "unconfigured branded status is visible"); } catch (Exception error) { throw new IllegalStateException(error); } });
             } else configuredPage();
             passiveNativeState(); locations();
+            if ("location-reminder".equals(scenario)) {
+                locationReminder(result); result.putString("mode", "location-reminder-fixture");
+                result.putInt("checks", checks); finish(Activity.RESULT_OK, result); return;
+            }
             if ("share-return".equals(scenario)) {
                 shareReturn(result); result.putString("mode", "share-return-fixture");
                 result.putInt("checks", checks); result.putString("result", "PASS");
