@@ -1,6 +1,6 @@
 # Miloroute — architecture and build plan
 
-> Current navigation boundary: the web/PWA and native container plan the trip; installed navigation apps calculate driving roads/traffic/voice. Organic Maps integration is a basic HTTPS per-leg handoff, without a new SDK, map binary pipeline or native-engine replacement. The tested live-controller prototype remains unexposed source history; labelled simulated replay remains optional. [Decision and contract](NAVIGATION-REUSE.md) supersede earlier embedded-navigation plans.
+> Current navigation boundary: the web/PWA and native containers plan the trip; navigation apps calculate driving roads, times and turns. Google Maps is the primary handoff, with Waze, Apple Maps and basic Organic Maps per-leg alternatives. Organic Maps uses browser app links and native app-only HTTPS links, without an SDK, map binary pipeline or native-engine replacement. The tested live-controller prototype remains unexposed source history; labelled simulated replay remains optional. [Decision and contract](NAVIGATION-REUSE.md) supersede earlier embedded-navigation plans.
 
 
 **Prepared:** 1 October 2026 · **Status:** staged design with a sample planner and bounded development provider integrations. This document distinguishes the implemented previews from production capabilities. The repository [delivery record](DELIVERY.md) owns verification evidence and the README describes the runnable experience.
@@ -9,9 +9,9 @@
 
 Build a responsive web application that works on desktop and mobile. The first slice uses Node's built-in server/test facilities and browser JavaScript without new runtime dependencies. It proves trip comparison, overnight alternatives, service-area selection, transparent money, and the Miloroute/Milo identity. Demo inputs and outputs must be visibly labelled as sample data.
 
-An installable web shell is useful for planning and saved itinerary access. It is not evidence of background navigation, offline road routing, or car-screen integration. Those require a later native application, licensed SDK, and physical-device verification.
+An installable web shell is useful for planning and saved itinerary access. Driving, background guidance and offline roads belong to the chosen navigation app. Organic Maps needs installation and the appropriate downloaded maps. Verify actual handoff and return behavior on physical devices before launch.
 
-A separately labelled development preview now accepts precise locations and requests real road geometry from the FOSSGIS OSRM reference service under its documented public-use limits. It does not feed fictional lodging/toll/energy estimates into that route. Credential-ready managed routing, toll, hotel and EV session adapters now exist alongside the reference preview. Their production use requires approved accounts, request economics, privacy and licensed display/caching rights. Embedded navigation remains a separate licensed stage. Do not scrape booking inventory or treat public reference capacity as a commercial routing contract.
+A separately labelled development preview now accepts precise locations and requests real road geometry from the FOSSGIS OSRM reference service under its documented public-use limits. It does not feed fictional lodging/toll/energy estimates into that route. Credential-ready managed routing, toll, hotel and EV session adapters now exist alongside the reference preview. Their production use requires approved accounts, request economics, privacy and licensed display/caching rights. Embedded navigation is outside the selected scope. Do not scrape booking inventory or treat public reference capacity as a commercial routing contract.
 
 ### Current implementation boundaries
 
@@ -30,7 +30,7 @@ The independent tracks are intentional domain boundaries. Connecting them into a
 ```mermaid
 flowchart LR
   Web[Responsive web planner / PWA] --> API[Versioned planning API]
-  Mobile[Future iOS / Android client] --> API
+  Mobile[iOS / Android planner containers] --> API
   API --> Planner[Constraint and itinerary engine]
   API --> Trips[Trip revisions and booking locks]
   Web --> Map[IGN raster basemap / coordinate pins]
@@ -46,7 +46,8 @@ flowchart LR
   Adapters --> Jobs[Refresh jobs, budgets, and source health]
   Trips --> Store[Later durable database]
   Planner --> Audit[Provenance and explanation records]
-  Mobile --> Nav[Future native navigation SDK]
+  Web --> Nav[Google Maps / Waze / Apple Maps / Organic Maps]
+  Mobile --> Nav
 ```
 
 S0 can keep fixture catalog and pure planner functions in modules without pretending these boxes are deployed services. For S1, use a modular server application before considering separate services. Provider I/O, itinerary computation, trip storage, and browser rendering need clear boundaries, but do not create a distributed system for the pilot.
@@ -64,15 +65,13 @@ S0 can keep fixture catalog and pure planner functions in modules without preten
 
 Geolocation requires a secure context and user permission in supported browsers. Service-worker background features are browser-controlled and unsuitable as a promise of continuous driving guidance. [MDN geolocation documentation](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API), [PWA background operation](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Offline_and_background_operation). Checked 1 October 2026.
 
-### Native, later
+### Native planner containers
 
-Evaluate Swift/Kotlin against a cross-platform shell using the chosen provider's maintained mobile integration. Reuse domain/API contracts; do not force a browser map into a WebView and claim equivalent guidance. Evaluate SDK functionality, bridge maintenance, offline rights, battery use, accessibility, voice, route import compatibility, and lifecycle behavior before choosing a framework.
+The SwiftUI/WKWebView iOS container and dependency-free Android WebView container reuse the web planner and API contracts. Their responsibilities are trusted-origin loading, explicit foreground location, sharing, haptics, local reminders and external-app handoff. Signed releases and physical-device acceptance remain release gates.
 
-Native responsibilities include location permissions, background/lifecycle handling, map matching, route following, voice, audio focus, rerouting, offline maps/routes where licensed, and safe handoff between itinerary stops. Persist planned stops separately from the active SDK route.
+Keep planned stops in Miloroute. Export every ordered point through Google Maps parts or individual Waze/Apple/Organic legs, and let the traveller return to choose the next leg. The receiving app recalculates roads and times; it receives neither Miloroute's polyline nor its prices or reservation notes. Do not infer completed stops, downloaded maps or successful driving from a link click.
 
-[Mapbox's mobile SDK documentation](https://docs.mapbox.com/android/navigation/guides/) is one candidate for supported navigation functionality. Its [pricing guide](https://docs.mapbox.com/android/navigation/guides/pricing/) distinguishes navigation usage from map/search billing. Compare whole-trip request costs, not only free-tier headline prices. No provider has been selected or licensed for Miloroute. Checked 1 October 2026.
-
-CarPlay requires a supported category and entitlement process; Android for Cars uses supported categories, templates, and publishing requirements. Treat them as separate delivery gates rather than consequences of having a PWA. [Apple CarPlay](https://developer.apple.com/carplay/), [Android navigation apps](https://developer.android.com/training/cars/apps/navigation), [Android Car App Library](https://developer.android.com/training/cars/apps/library). Checked 1 October 2026.
+Map matching, voice, traffic, background guidance, offline routing and car-screen driving belong to the receiving app. An embedded SDK or Miloroute CarPlay/Android Auto application would require a separate future scope decision; neither is a prerequisite for this planner release.
 
 ## 4. Domain model
 
@@ -273,7 +272,7 @@ Set provider-specific policies based on actual data/contract behavior; do not in
 
 Timeouts should yield partial results when useful. Each plan response reports capability coverage, failed providers, remaining unknowns, and whether ranking is complete. Circuit breakers/backoff prevent repeated failures from causing costly cascades; respect supplier rate limits. Do not silently replace live data with fixture records.
 
-Offline saved itineraries include timestamps, commitments, permitted contact data, and explicit unavailable live functions. Future native offline maps/roads depend on SDK/data rights. No connection must not convert unknown charger status to available.
+Offline saved itineraries include timestamps, commitments, permitted contact data, and explicit unavailable live functions. Offline navigation depends on the receiving app and its downloaded maps; Miloroute does not supply offline roads. No connection must not convert unknown charger status to available.
 
 ## 10. Bookings and change control
 
@@ -338,8 +337,8 @@ No production claim can be made solely from a static screenshot, a web manifest,
 | M1: provider trials | Candidate API contracts, license/attribution matrix, request-cost model, route/fuel/toll/contact samples. | Verified named corridors; approved access; secrets excluded; unsupported fields explicit. |
 | M2: closed planner pilot | Source-backed routes and aires; stay alternatives with partner offers or verified contact workflow; booking locks. | Real traveller journeys, quote refresh, negative/unknown tests, correction support, privacy review. |
 | M3: EV pilot | Supported vehicle/operator/tariff set, charge targets, freshness and reserve-compatible alternatives. | Invoice reconciliation and real charging trips under base/stress assumptions; no unsupported model claims. |
-| M4: native beta | Selected SDK integration, reliable background guidance, voice, offline rights, safe rerouting. | Physical-device trips; permission/lifecycle/offline regression; platform gates. |
-| M5: car screens / public launch | CarPlay/Android Auto where approved, coverage page, business disclosures, incident/support process. | Entitlements/review, driver UX verification, measured launch gates, sustainable per-trip costs. |
+| M4: native planner beta | Signed iOS/Android containers, explicit device capabilities and ordered external-navigation handoff. | Physical-device trips; absent-app, permission, lifecycle, return and Organic Maps preparation checks; platform gates. |
+| M5: public planner launch | Coverage page, business disclosures, incident/support process and measured provider economics. | Store/hosting acceptance, planner UX verification, source rights and sustainable per-trip costs. Receiving apps own car-screen driving. |
 
 Durations require staffing, partner access, and provider trials; this document does not invent a delivery date. Track functional progress against gates and unresolved evidence rather than percentage-complete claims.
 
@@ -353,4 +352,4 @@ Record provider and native strategy decisions in short ADRs with constraints, re
 
 ## Implemented mobile delivery decision
 
-The present browser shell remains dependency-free and map-led. Established map apps own driving guidance through explicit HTTPS handoff. An iOS 16.4+ SwiftUI/WKWebView container now adds foreground location, sharing, haptics and explicit local reminders without installing a third-party bridge dependency. The production origin is pinned and unset by default. Android uses the PWA until a native delivery lane is configured. This is the implemented interim path; any later SDK/React Native migration must preserve address/pin semantics, provider uncertainty and the domain planner. See [mobile](MOBILE.md), [native](NATIVE.md) and [production configuration](PRODUCTION.md).
+The present browser shell remains dependency-free and map-led. Established map apps own driving guidance through explicit handoff. The iOS 16.4+ SwiftUI/WKWebView and Android containers add foreground location, sharing, haptics and explicit local reminders without installing a third-party bridge dependency. Production origins are pinned and unset by default; signed releases and physical-device acceptance remain open. Preserve address/pin semantics, provider uncertainty and the domain planner when changing either container. See [mobile](MOBILE.md), [native](NATIVE.md) and [production configuration](PRODUCTION.md).

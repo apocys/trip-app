@@ -367,7 +367,9 @@ A durable private daily/monthly request ledger defaults every account lane to ze
 
 The provider-stage Docker image built successfully and ran as `node` with a read-only root filesystem, dropped capabilities and no-new-privileges. Health passed; unconfigured readiness correctly returned 503, provider/catalog endpoints stayed disabled, and the new UI modules were served. The packaged private-ledger initializer and configuration-only preflight also ran successfully under the unprivileged image. The initializer used disposable private tmpfs for this smoke check; production requires the persistent local state mount. No paid upstream health probe or deployment was performed.
 
-## Map-led mobile delivery
+## Historical map-led mobile delivery
+
+This section records the earlier iOS/PWA stage. Current Android containers and external-navigation behavior are documented above and in [NATIVE.md](NATIVE.md); the earlier foreground controller is retained only as a prototype, with simulated road replay available in the product.
 
 The current shell starts with addresses and an IGN map. Phone panels fold to preserve map space; touch controls, original icons, compact option cards and supplied Milo motion provide the visual identity. Search sources, privacy and trip-cost uncertainty remain accessible on expansion. Numeric coordinates are internal only, including legacy saved labels.
 
@@ -427,13 +429,13 @@ Offline recovery also handles actual recheck failures instead of relying solely 
 
 ## Next implementation sequence
 
-1. **Production providers and named-route evidence:** build on the development IGN/OSRM preview, select/licence scalable routing, toll and navigation services; test named corridors against authoritative access/tariff evidence; measure request economics. Confirm directory/photo/logo display rights and refresh ownership. Do not expose the public reference router as a commercial navigation backend.
+1. **Production providers and named-route evidence:** build on the development IGN/OSRM preview, select/licence scalable planner routing and toll services; test named corridors against authoritative access/tariff evidence; measure request economics. Confirm directory/photo/logo display rights and refresh ownership. Do not expose the public reference router as a commercial routing backend.
 2. **Source-backed planner:** replace fictional roads/prices with typed adapters, bounded route/stop candidates, freshness/unknown fields and conservative consumption. Validate complete-cost comparisons and feasible daily schedules against real trips.
 3. **Overnight/aire pilot:** secure permitted lodging inventory or formal contact-first verification; handle party/rooms/children's ages, check-in, payable taxes/parking, cancellation and actual booking scope. Add service-specific hours, dietary/accessibility evidence, ratings provenance and multiple reliable alternatives.
 4. **EV reliability:** extend exact-ID discovery/observation handling with route-reachable station/EVSE/connector identity, supported operator coverage, tariff wallet, charge curves, vehicle limits, conservative reserve and reachable backups. Evaluate actual sessions and arrival-time uncertainty before live recommendations.
-5. **Native mobile guidance:** select iOS/Android architecture with the navigation SDK; implement 3D/lane/voice/traffic/offline lifecycle and rerouting that respects reservations. Test physical devices before car-screen applications and public launch.
+5. **Native planner release and navigation handoff:** sign the implemented iOS/Android containers and test explicit device capabilities, every ordered Google Maps part and Waze/Apple/Organic leg, absent apps, return to Miloroute and Organic Maps installation/map preparation on physical devices. The receiving apps own traffic, voice, background guidance and car-screen driving. An embedded navigation SDK is outside the selected scope.
 
-The [risk register and new integration findings](BLINDSPOTS.md) tracks release controls. The foundation and provider preview make the product reviewable; they do not close live booking, toll accounting, route-stop optimization or native-navigation gates.
+The [risk register and new integration findings](BLINDSPOTS.md) tracks release controls. The foundation and provider preview make the product reviewable; they do not close live booking, toll accounting, route-stop optimization or physical navigation-handoff acceptance.
 
 
 The expansion review also corrected metadata leaking into strict route payloads, incomplete shell caching/CSP imagery hosts, positional saved-road identity, hidden precise-mode contacts, cancelled historical recheck warnings, corrupted stored preferences, charging refresh focus loss and hidden connector faults. Client status ageing updates existing elements instead of replacing focused links. Map-pin charging searches round coordinates to eight decimals before strict URL validation.
