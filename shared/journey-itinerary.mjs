@@ -1,4 +1,4 @@
-import { normalizeEnergyItinerary, ENERGY_SEARCH_LIMITS } from './energy-itinerary.mjs';
+import { normalizeEnergyItinerary, normalizeEnergySearchItinerary, ENERGY_SEARCH_LIMITS } from './energy-itinerary.mjs';
 
 /** Independent joint expansion; energy-v1 optima cannot be safely post-filtered. */
 export const JOURNEY_SEARCH_LIMITS = ENERGY_SEARCH_LIMITS;
@@ -67,14 +67,22 @@ function normalizeTiming(raw,candidates) {
 }
 /** Version one shares timing; version two binds each candidate's own timing. */
 export function normalizeJourneyItinerary(input) {
+  return normalizeJourneyModel(input,3);
+}
+/** Internal complete-universe projection; ordinary JSON protocols stay capped. */
+export function normalizeJourneySearchItinerary(input) {
+  return normalizeJourneyModel(input,24);
+}
+function normalizeJourneyModel(input,candidateLimit) {
+  const normalizeEnergy=candidateLimit===24?normalizeEnergySearchItinerary:normalizeEnergyItinerary;
   if(input?.version===1){
     record(input,['version','energy','timing']);
-    const energy=normalizeEnergyItinerary(input.energy);
+    const energy=normalizeEnergy(input.energy);
     return {version:/** @type {1} */(1),energy,timing:normalizeTiming(input.timing,energy.candidates)};
   }
   if(input?.version!==2)throw new TypeError('Unsupported joint journey version.');
   record(input,['version','energy','timings']);
-  const energy=normalizeEnergyItinerary(input.energy),rows=dense(input.timings,3),byId=new Map();
+  const energy=normalizeEnergy(input.energy),rows=dense(input.timings,candidateLimit),byId=new Map();
   if(!energy.candidates.length||rows.length!==energy.candidates.length)throw new TypeError('Candidate timing must exactly match a nonempty journey set.');
   for(const row of rows){
     record(row,['candidateId','timing']);
@@ -130,7 +138,17 @@ class SearchLimit extends Error {}
  * @param {{maxLabels?:number,maxTransitions?:number,maxPlans?:number}} options
  */
 export function optimizeJourneyItinerary(input,options={}) {
-  const model=normalizeJourneyItinerary(input),limits=limitsFor(options),energy=model.energy;
+  return optimizeJourneyModel(normalizeJourneyItinerary(input),options);
+}
+/** Global timing, uncertainty and inventory across a bounded closed universe.
+ * @param {any} input
+ * @param {{maxLabels?:number,maxTransitions?:number,maxPlans?:number}} options
+ */
+export function optimizeJourneySearchItinerary(input,options={}) {
+  return optimizeJourneyModel(normalizeJourneySearchItinerary(input),options);
+}
+function optimizeJourneyModel(model,options) {
+  const limits=limitsFor(options),energy=model.energy;
   const timing=model.version===1?model.timing:model.timings[0].timing;
   const contexts=energy.candidates.map(candidate=>({candidate,timing:model.version===1?model.timing:model.timings.find(row=>row.candidateId===candidate.id).timing}));
   const search={labels:0,transitions:0,plans:0,exhaustive:true,limits};

@@ -25,6 +25,13 @@ function fixture({price=1701,grade='E10',observedAt=CLOCK,fetchedAt=CLOCK,stockS
  const options={now:()=>clock,getRouteEntry:()=>entry,resolveFuelPrice:registry.resolveFuelPrice};
  return {point,request,result,registry,station,feed,selector,energy,context,entry,options,setClock:value=>{clock=value;},clock:()=>clock};
 }
+test('private quantity assessment supports one required source pump without public-price authority',()=>{
+ const f=fixture();f.energy.vehicle.initialMilliUnits=2000;f.energy.vehicle.consumptionMilliUnitsPer100Km=10000;f.energy.stops[0].energyOffers[0].purchaseMilliUnits=1;
+ const result=createEnergyTripService(f.options).fuelPurchasePlan(f.energy);
+ assert.equal(result.status,'ready');assert.equal(result.pricingScope,'selected-one-stop-reported-pump-estimate');assert.equal(result.purchases[0].purchaseMilliUnits,1000);assert.equal(result.totalPumpCostCents,170);assert.equal(result.search.algorithm,'single-terminal-deficit');assert.equal(result.quoteExpiresAt,iso(CLOCK+600000));
+ f.energy.vehicle.initialMilliUnits=3000;assert.equal(createEnergyTripService(f.options).fuelPurchasePlan(f.energy).reason,'no-feasible-split');
+ f.setClock(CLOCK+600000);assert.equal(createEnergyTripService(f.options).fuelPurchasePlan(f.energy).reason,'fuel-evidence-unavailable');
+});
 test('private fuel resolver binds exact station coordinates and grade without requiring a literal address label',()=>{
  const f=fixture(),before=structuredClone(f.feed),price=f.registry.resolveFuelPrice(f.selector);assert.equal(price.status,'ready');assert.equal(price.priceMilliEurosPerLitre,1701);assert.equal(price.quoteExpiresAt,iso(CLOCK+600000));assert.deepEqual(f.feed,before);
  for(const patch of [{fuelToken:'X'.repeat(32)},{stationId:'unseen'},{point:{...f.point,coordinates:[2.31,48.87]}},{fuel:'SP95'},{kind:'diesel'}])assert.equal(f.registry.resolveFuelPrice({...f.selector,...patch}).status,'unknown');

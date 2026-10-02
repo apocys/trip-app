@@ -1,5 +1,7 @@
 # Miloroute — product and delivery specification
 
+Implemented automatic retained-source choice: Find trip options explores hotel offer combinations and optional 0–2 liquid-fuel stops, both orders and every supported gap, up to 24 whole candidates. It shows up to three review cards after one private global assessment. Unknown costs remain explicit and Apply remains deliberate. This is a finite retained-source search, not proof of the lowest payable journey across all suppliers. [Contract](AUTOMATIC-TRIPS.md).
+
 > Current navigation decision (1 October 2026): Miloroute plans trips, costs and stops, then delegates driving to Google Maps/Waze with Apple/Organic Maps alternatives. Basic Organic Maps support is per-leg installed-app links. Embedded navigation parity and an Organic Maps engine fork are outside the revised scope; optional road replay is visibly simulated. See [NAVIGATION-REUSE.md](NAVIGATION-REUSE.md).
 
 

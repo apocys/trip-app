@@ -21,26 +21,32 @@ export function proxyBoundaryComparison(tickets) {
 }
 
 export function startProxyBoundaryFixture() {
- const counters={itinerary:0,energy:0,externalProviderAttempts:0},clock=Date.now();
+ const counters={itinerary:0,search:0,energy:0,externalProviderAttempts:0},clock=Date.now();
  globalThis.fetch=async()=>{counters.externalProviderAttempts++;throw new Error('TEST ONLY external requests are forbidden.');};
  const env={NODE_ENV:'production',TRIP_TRUST_PROXY:'true',TRIP_GEOGRAPHY_ENABLED:'false'};
  const services=createLiveTripServices({env,now:()=>clock});
  const tickets=Array.from({length:3},(_,index)=>{const {request,route}=proxyBoundaryRoad(index);return services.register({status:'ready',...request,routes:[route],source:ROUTE_SOURCE,dataMode:'provider-reference',providerMode:'reference',fetchedAt:new Date(clock).toISOString()},request).quoteToken;});
  const comparison=proxyBoundaryComparison(tickets),originalCompare=services.itineraryComparison,originalEnergy=services.energyTrip;
+ const searchTickets=Array.from({length:24},(_,index)=>{
+  const {request,route}=proxyBoundaryRoad(index);request.waypoints=[];route.legs=[{distanceMeters:1000,durationSeconds:60}];route.distanceMeters=1000;route.durationSeconds=60;route.geometry.coordinates=[request.origin.coordinates,request.destination.coordinates];
+  return services.register({status:'ready',...request,routes:[route],source:ROUTE_SOURCE,dataMode:'provider-reference',providerMode:'reference',fetchedAt:new Date(clock).toISOString()},request).quoteToken;
+ });
+ const search=proxyBoundaryComparison(searchTickets);for(const candidate of search.candidates){candidate.journey.energy.stops=[];candidate.journey.context.stops=[];candidate.journey.context.schedule.stops=[];candidate.journey.context.restSeconds=[];}
+ const originalSearch=services.itinerarySearch;services.itinerarySearch=async(input,options)=>{counters.search++;return originalSearch(input,options);};
  services.itineraryComparison=async(input,options)=>{counters.itinerary++;return originalCompare(input,options);};
  services.energyTrip=input=>{counters.energy++;return originalEnergy(input);};
  const never=async()=>{counters.externalProviderAttempts++;throw new Error('TEST ONLY provider fixture must not be called.');};
  const server=createApp({env,now:()=>clock,apiLimit:60,liveServices:services,geographyProvider:{geocode:never,reverse:never,route:never,capabilities:()=>({routing:'disabled',geocoding:'disabled',reverseGeocoding:'disabled'})},fuelProvider:{query:never},chargingProvider:{query:never}});
  const handler=server.listeners('request')[0];server.removeAllListeners('request');
  server.on('request',(req,res)=>{
-  if(req.method==='GET'&&['/__proxy-boundary-report','/__proxy-boundary-input'].includes(req.url)){
+  if(req.method==='GET'&&['/__proxy-boundary-report','/__proxy-boundary-input','/__proxy-boundary-search-input'].includes(req.url)){
    res.writeHead(200,{'content-type':'application/json','cache-control':'no-store'});
-   res.end(JSON.stringify(req.url==='/__proxy-boundary-input'?comparison:{testOnly:true,...counters,uid:process.getuid?.(),nodeVersion:process.version,forwardedClientIp:req.headers['x-miloroute-client-ip']??null}));return;
+   res.end(JSON.stringify(req.url==='/__proxy-boundary-input'?comparison:req.url==='/__proxy-boundary-search-input'?search:{testOnly:true,...counters,uid:process.getuid?.(),nodeVersion:process.version,forwardedClientIp:req.headers['x-miloroute-client-ip']??null}));return;
   }
   // These paths are unsupported by the real app. This reader exists ONLY to
   // prove the proxy selected the smaller raw-URI envelope, rather than inferring
   // a byte limit from an application 404 that never consumes its request body.
-  if(req.method==='POST'&&['/api/itinerary%2dcomparison','/api%2Fitinerary-comparison','/API/itinerary-comparison','/api//itinerary-comparison','/api/itinerary-comparison/','/api/itinerary-comparison-suffix','/api/./itinerary-comparison'].includes(req.url)){
+  if(req.method==='POST'&&['/api/itinerary%2dcomparison','/api%2Fitinerary-comparison','/API/itinerary-comparison','/api//itinerary-comparison','/api/itinerary-comparison/','/api/itinerary-comparison-suffix','/api/./itinerary-comparison','/api/itinerary%2dsearch','/api%2Fitinerary-search','/API/itinerary-search','/api//itinerary-search','/api/itinerary-search/','/api/itinerary-search-suffix','/api/./itinerary-search'].includes(req.url)){
    let bytes=0;req.on('data',chunk=>{bytes+=chunk.length;});req.on('error',()=>{});req.on('end',()=>{res.writeHead(200,{'content-type':'application/json','cache-control':'no-store'});res.end(JSON.stringify({testOnly:true,scope:'forced-raw-alias-body-reader',bytes}));});return;
   }
   void handler.call(server,req,res);

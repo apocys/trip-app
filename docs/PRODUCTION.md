@@ -1,5 +1,7 @@
 # Production delivery gates
 
+The [automatic finite search](AUTOMATIC-TRIPS.md) now compares retained hotel combinations, optional 0–2 petrol/diesel refills, both orders and all mandatory-stop gaps. Its closed universe is capped at 24 before routing, assessed together privately, and discarded atomically on missing/expired evidence or interruption. Ordinary comparison stays three candidates. This closes manual enumeration for the supported pool; corridor coverage, variable overnight counts, EV/night optimization, complete payable costs, provider/hosting and signed-phone gates remain open.
+
 The [combined nights/refills stage](JOINT-TRIPS.md) assembles up to three explicitly selected hotel versions and places selected fuel stops between nights before Apply. It reuses private hotel/fuel evidence, exact scoped quantity allocation and joint timing comparison. Declared new-night fees, rest and departure remain distinct from room prices. Atomic preparation does not close automatic global station/order/night search, complete payable costs, arrival availability, provider activation, signed-phone or hosting gates.
 
 The [physical Android map handoff](PHONE-NAVIGATION.md) now has real debug-phone Google Maps launch/preview/return and absent Organic Maps evidence. This advances the native boundary; final receiving labels, multipart itineraries, Waze/installed Organic Maps, signed origin and the rest of the device matrix remain open. No production or physical-driving acceptance is implied.

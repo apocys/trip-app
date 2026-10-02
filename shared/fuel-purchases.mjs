@@ -7,7 +7,7 @@ const fail=reason=>{throw new TypeError(reason);};
 const price=(quantity,unit)=>Number((BigInt(quantity)*BigInt(unit)+5000n)/10000n);
 const MODULUS=10000,MAX_STATES=1000000;
 
-/** Exact integer-mL purchases at 2..8 required ordered liquid-fuel stations.
+/** Exact integer-mL purchases at 1..8 required ordered liquid-fuel stations.
  * The road, prices, constant consumption and equal terminal inventory are
  * fixed inputs. It does not search station choice, order, timing or fees.
  * Oversized domains fail before search rather than return a partial optimum.
@@ -17,12 +17,23 @@ export function optimizeFuelPurchases(input){
  if(!exact(input,['vehicle','terminal','legs','stationStopIndices','priceMilliEurosPerLitre']))fail('invalid-fuel-purchases');
  const {vehicle:v,terminal:t,legs,stationStopIndices:indices,priceMilliEurosPerLitre:prices}=input;
  if(!exact(v,['kind','capacityMilliUnits','initialMilliUnits','reserveMilliUnits','consumptionMilliUnitsPer100Km'])||!['petrol','diesel'].includes(v.kind)||!integer(v.capacityMilliUnits,1,1000000000)||!integer(v.initialMilliUnits,0,v.capacityMilliUnits)||!integer(v.reserveMilliUnits,0,v.capacityMilliUnits)||!integer(v.consumptionMilliUnitsPer100Km,1,2000000)||!exact(t,['minimumMilliUnits','comparisonMode','inventoryPriceMilliEurosPerUnit'])||t.comparisonMode!=='equal-inventory'||!integer(t.minimumMilliUnits,0,v.capacityMilliUnits)||t.inventoryPriceMilliEurosPerUnit!==null&&!integer(t.inventoryPriceMilliEurosPerUnit,0,100000))fail('invalid-fuel-purchases');
- if(!dense(legs,3,9)||legs.some(leg=>!exact(leg,['distanceMeters','durationSeconds'])||!integer(leg.distanceMeters,0,50000000)||!integer(leg.durationSeconds,0,31536000))||!dense(indices,2,8)||!indices.every((index,i)=>integer(index,0,legs.length-2)&&(i===0||indices[i-1]<index))||!dense(prices,indices.length,indices.length)||!prices.every(value=>integer(value,1,9999)))fail('invalid-fuel-purchases');
+ if(!dense(legs,2,9)||legs.some(leg=>!exact(leg,['distanceMeters','durationSeconds'])||!integer(leg.distanceMeters,0,50000000)||!integer(leg.durationSeconds,0,31536000))||!dense(indices,1,8)||!indices.every((index,i)=>integer(index,0,legs.length-2)&&(i===0||indices[i-1]<index))||!dense(prices,indices.length,indices.length)||!prices.every(value=>integer(value,1,9999)))fail('invalid-fuel-purchases');
  // Keep the analytic two-pump reduction, including its large-tank support.
  if(indices.length===2)return optimizeTwoFuelPurchases(input);
  const consumed=legs.map(leg=>Number((BigInt(leg.distanceMeters)*BigInt(v.consumptionMilliUnitsPer100Km)+99999n)/100000n)),cumulative=[];let sum=0;
  for(const value of consumed){sum+=value;cumulative.push(sum);}
  const I=v.initialMilliUnits,C=v.capacityMilliUnits,R=v.reserveMilliUnits,T=Math.max(R,t.minimumMilliUnits),Q=T+sum-I,n=indices.length;
+ if(n===1){
+  if(!integer(Q,1,C))fail('no-feasible-split');
+  let inventory=I;
+  for(const [index,used] of consumed.entries()){
+   inventory-=used;if(inventory<R)fail('no-feasible-split');
+   if(index===indices[0]){inventory+=Q;if(inventory>C)fail('no-feasible-split');}
+  }
+  if(inventory!==T)fail('no-feasible-split');
+  const cents=price(Q,prices[0]);
+  return {purchaseMilliUnits:[Q],pumpCostCents:[cents],totalPumpCostCents:cents,terminalMilliUnits:inventory,search:{complete:true,evaluatedStates:1,feasibleStates:1,algorithm:'single-terminal-deficit'}};
+ }
  if(I-cumulative[indices[0]]<R||I+Q-cumulative[indices[n-1]]>C||Q<n)fail('no-feasible-split');
  // P is total bought so far. Arrival at the next pump imposes its lower
  // bound; current tank headroom imposes its upper bound. Q fixes the tail.

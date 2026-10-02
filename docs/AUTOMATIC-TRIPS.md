@@ -1,0 +1,29 @@
+# Automatic trip options
+
+**Find trip options / Trouver des trajets** compares retained hotel offers and optional petrol/diesel refills before changing the current trip. Travellers still deliberately collect supplier results and declare their vehicle, driving/rest limits, overnight departure, service time and extra charges. Driving remains a Google Maps/Waze handoff, with basic Organic Maps support.
+
+## Complete finite search
+
+Hotel selections across the proposal rows supply a distinct offer pool for each required night. The search forms their Cartesian combinations, preserving confirmed stays and the declared placement of each night among existing stops. It considers no refill, each single selected station, and both orders of a two-station pool, in every insertion gap among the mandatory stops.
+
+One new night, two hotel offers and two stations produce **22 complete candidates**: two hotel-only roads, eight one-refill roads and twelve two-refill roads. Each whole candidate is routed through the source registry. A private reported-price assessment allocates positive refill quantities to the exact final inventory target using integer millilitres and transaction cent rounding. No-refill candidates retain their actual remaining fuel; surplus is never discarded. Incompatible final inventories withhold a cost-qualified winner.
+
+All supported paths are counted before requests. More than **24 complete candidates**, more than two optional stations or more than eight total stops fails transparently; the search never silently truncates hotel choices, subsets, order or placement. Routing starts are globally spaced by at least one second. The action makes no hotel/fuel discovery request. It reuses current source tickets rather than renewing quotes.
+
+`public/automatic-trip-journeys.mjs` prepares detached plans. Only the exact private `no-feasible-split` response can classify a required positive refill allocation as infeasible; changed/missing source evidence, failed roads, exhausted computation, cancellation, input changes, offline state or expiry abort the whole action. Original deadlines—including an excluded candidate's road—bound the complete search proof.
+
+## One global assessment, then review
+
+`POST /api/itinerary-search` accepts up to 24 advanced candidates, within an exact 262,144-byte JSON envelope. The dedicated factory resolves private road, lodging and fuel evidence and evaluates the entire universe together. Fastest-trip allowances, cash caps, unknown prices, timetable rules and final inventory comparisons remain global. Merging three-candidate chunk winners would be invalid. Ordinary `/api/itinerary-comparison` remains capped at three candidates and 65,536 bytes.
+
+The compact result area shows at most three review cards, using the actual assessment rather than reranking known subtotals as full costs. Unknown costs remain labelled; a recommendation requires a complete, eligible assessment. **Keep option** retains one plan for review in the existing comparison panel; **Apply** is separate. Unfinished searches publish no partial cards. The v73 service worker caches arithmetic and shell assets only, never supplier responses, source tickets or location requests.
+
+The server's hard input/source bounds and ordinary rate guards remain in effect. A complete candidate search does not imply that prices or operational feasibility are complete. Default unrequested toll prices remain unknown, and overnight toll timing has its own missing-cost obligation.
+
+## Verification and release limits
+
+The 22-path fixture independently enumerates the expected waypoint sequences and checks actual source roads, private quantities, the single whole-universe assessment, explicit Keep/Apply and ordered map-app payloads. Separate kernel tests cover 24 candidates, global fastest-time limits, unknown last candidates, unequal inventory, unknown-accounting bounds and source expiry. HTTP and actual Caddy checks enforce the new body boundary without enlarging ordinary or malformed-path envelopes. These are TEST ONLY supplier fixtures; see the [delivery evidence](DELIVERY.md).
+
+This is exhaustive over **retained offer/station choices and declared stop placements**, with exact-target positive refills. It does not search the whole corridor, discover omitted suppliers, vary overnight count, optimize arbitrary surplus purchases or rest-only station visits without refuelling, vary stop durations/departure times, infer fuel access/opening, model quantity-dependent service time, or combine EV charging and new hotel choices. Approximate area coverage, possible route-provider alternatives, availability at arrival, cancellation policies, payable receipts, robust backups and actual vehicle consumption remain material blindspots. Complete cost coverage and provider rights/accounts must be accepted on staging.
+
+No production service, booking, paid provider account or native SDK was activated. Native Google/Yandex Android map SDKs and iOS MapKit remain a separate roadmap milestone. Signed production-origin phones, physical navigation acceptance, usable iOS signing and hosted operations remain release gates.

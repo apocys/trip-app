@@ -1,5 +1,7 @@
 # Miloroute — blindspots and release risk register
 
+Automatic retained-source search now exhaustively enumerates a supported closed inventory, with a hard 24-candidate limit and no heuristic truncation. A complete universe still excludes uncollected suppliers, alternate night counts/corridors, arbitrary terminal surplus purchases, rest-only station visits without refilling, quantity-dependent dwell and EV/night combinations. All positive refill allocations use an exact declared final target; a zero-refill candidate keeps its real inventory. Unknown totals and unequal inventories must never acquire a whole-trip recommendation. [Current contract](AUTOMATIC-TRIPS.md).
+
 **Prepared:** 1 October 2026 · **Status:** proposed risk controls, not a claim that they are all implemented. See [PRODUCT.md](PRODUCT.md) for requirements and [ARCHITECTURE.md](ARCHITECTURE.md) for source links and gates.
 
 The most serious failure would be a persuasive recommendation that relies on a missing price, an unreachable stop, or an unconfirmed essential service. Design the trust model before increasing the number of features.

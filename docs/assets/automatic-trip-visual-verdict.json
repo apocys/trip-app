@@ -1,0 +1,11 @@
+{
+  "score": 95,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Automatic results add neutral option cards with source-backed stop labels and explicit unknown-cost badges.",
+    "Whole-trip elapsed time now uses compact days/hours/minutes and the manual action is visually secondary to automatic search."
+  ],
+  "suggestions": [],
+  "reasoning": "Updated actual served FR320 choices/results match the published joint map-sheet reference while making the search and review steps compact. Existing browser checks measured44px unobstructed controls and no overflow inEN/FR320/390; labels include complete source addresses without rawcoordinates."
+}

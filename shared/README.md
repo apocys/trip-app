@@ -502,8 +502,12 @@ The ledger response adds exact per-context declarations, `cashAccountingScope:"d
 
 ### Selected fuel purchase quantities
 
-`POST /api/fuel-purchase-plan` accepts one existing private road ticket and two to eight ordered, distinct reported-price liquid-fuel stations. Each station has one required one-mL seed offer. The service derives prices and road legs privately and reprepares the optimized quantities; it sends no provider query or source-ticket renewal. See [the complete contract](../docs/FUEL-SPLIT.md).
+`POST /api/fuel-purchase-plan` accepts one existing private road ticket and one to eight ordered, distinct reported-price liquid-fuel stations. Each station has one required one-mL seed offer. The service derives prices and road legs privately and reprepares the optimized quantities; it sends no provider query or source-ticket renewal. See [the complete contract](../docs/FUEL-SPLIT.md).
 
 `optimizeFuelPurchases()` in `fuel-purchases.mjs` minimizes independently rounded pump cents at integer-mL precision for fixed stations, constant consumption and equal final inventory. Two stations retain the existing analytic solver. Three to eight stations use exact cumulative-purchase states and fail with `search-limit` before searching more than 1,000,000 states. They never return a partial optimum. Every chosen station remains a positive purchase; capacity, reserve and final inventory are replayed. Equal-cost ties choose the lexicographically smallest whole quantity vector. Station choice/order, overnight choice, arrival price, complete billing and quantity-dependent queue/service duration are outside this model.
 
 The ready DTO retains `selected-two-stop-reported-pump-estimate` for two purchases; longer sequences use `selected-stops-reported-pump-estimate`. `payableQuote` and `fullProductReady` remain false. The browser rechecks exact private-price quantities and clamps the proposal to original road, station and stay lifetimes.
+
+## POST `/api/itinerary-search`
+
+Automatic retained-source searches use the existing advanced comparison candidate envelope, with a hard 24-candidate and 262144-byte body cap, one private whole-universe assessment, and 512 total unknown obligations. Basic `roads-stays` and client-supplied limit overrides are unsupported. Ordinary comparison remains three candidates and 64 unknown obligations. The browser coordinator proves its closed source enumeration; the endpoint independently binds each submitted candidate to private road/price evidence. Results retain the same finite-scope disclosures, computation limits and expiry guards. Positive source refills use an exact final inventory target; zero-refill roads keep actual inventory. [Complete search and release contract](../docs/AUTOMATIC-TRIPS.md).

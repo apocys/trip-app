@@ -1,5 +1,7 @@
 # Reverse-proxy request boundary acceptance
 
+Automatic search now adds an exact 262144-byte envelope for `/api/itinerary-search`, with 24 privately registered candidates assessed together. The current 31-check Caddy run also rejects content-length/chunked overflow before the adapter and verifies seven raw search aliases keep the ordinary 16384-byte limit. Ordinary comparison stays 65536bytes; production HTTPS/provider acceptance remains separate.
+
 Both deployment recipes use `deployment/Caddyfile`. The proxy must preserve the server's supported request limits: **65,536 bytes** for `/api/itinerary-comparison`, **16,384 bytes** for other paths. These are explicit byte counts. Decimal `16KB` is only 16,000 bytes, and applying it to every path prevents supported combined comparisons from reaching the app.
 
 The fix uses mutually exclusive raw-URI expression matchers with the existing single reverse proxy. The larger envelope is case-sensitive and unnormalized: only the literal comparison path, optionally followed by a query, receives it. The app still rejects unsupported query fields. Encoded, mixed-case, repeated-slash, dot-segment, suffix and trailing-slash aliases receive the ordinary limit. Server validation, same-origin rules, rate limits, provider budgets and independent per-journey limits remain in force. Unsupported bodies and malformed requests cannot authorize a provider query. Host/IP forwarding, disabled access logs and the existing upstream timeout are preserved.

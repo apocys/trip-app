@@ -112,3 +112,9 @@ test('opening the fuel panel survives immediate mode changes before the deferred
 test('queued toggles from replaced fuel panels cannot overwrite the current disclosure state',async()=>exercise(async s=>{
  ready(s);const surface=panelSurface(s.container);surface.panel.open=true;s.container.listeners.get('toggle')({target:surface.panel});const replaced=surface.panel;mode(s.container,'two-stop');replaced.open=false;s.container.listeners.get('toggle')({target:replaced});surface.detach();s.ui.sync();assert.match(s.container.innerHTML,/<details[^>]*\sopen(?:\s|>)/);
 }));
+
+test('automatic fuel getter distinguishes zero, one, two and invalid chosen sources without work',async()=>exercise(async s=>{
+ assert.deepEqual(s.ui.getAutomaticSelection(),{status:'ready',selection:null});ready(s);let pool=s.ui.getAutomaticSelection();assert.equal(pool.status,'ready');assert.equal(pool.selection.purchaseMode,'single-stop-source');assert.equal(pool.selection.stationIds.length,1);assert.equal(pool.selection.purchaseMilliUnits,null);choose(s.container,2);pool=s.ui.getAutomaticSelection();assert.equal(pool.status,'ready');assert.equal(pool.selection.purchaseMode,'two-stop-split');assert.deepEqual(pool.selection.stationIds,['station-1','station-2']);choose(s.container,3);assert.equal(s.ui.getAutomaticSelection().status,'unavailable');assert.equal(s.calls,0);assert.equal(s.planningCalls,0);
+}));
+
+test('expired deliberately selected fuel never silently becomes a zero-pump automatic search',async()=>exercise(async s=>{ready(s);assert.equal(s.ui.getAutomaticSelection().status,'ready');s.clock=time+600000;assert.equal(s.ui.getAutomaticSelection().status,'unavailable');assert.equal(s.ui.getAutomaticSelection().status,'unavailable');assert.equal(s.calls,0);}));

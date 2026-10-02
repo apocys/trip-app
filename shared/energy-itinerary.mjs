@@ -37,6 +37,13 @@ function costs(value) {
 }
 /** Strict JSON projection; unsupported constraints/tariff fields are rejected rather than ignored. */
 export function normalizeEnergyItinerary(input) {
+  return normalizeEnergyModel(input,3);
+}
+/** Internal closed-universe projection. Public finite comparisons stay at three. */
+export function normalizeEnergySearchItinerary(input) {
+  return normalizeEnergyModel(input,24);
+}
+function normalizeEnergyModel(input,candidateLimit) {
   record(input,['version','vehicle','candidates','terminal','ranking']);
   if(input.version!==1)throw new TypeError('Unsupported energy model version.');
   record(input.vehicle,['kind','capacityMilliUnits','initialMilliUnits','reserveMilliUnits','consumptionMilliUnitsPer100Km']);
@@ -51,7 +58,7 @@ export function normalizeEnergyItinerary(input) {
   record(input.ranking,['valueOfTimeCentsPerHour','maxExtraSeconds',...(hasCashCap?['maxCashCostCents']:[])]);
   const ranking={valueOfTimeCentsPerHour:integer(input.ranking.valueOfTimeCentsPerHour,0,10000000),maxExtraSeconds:input.ranking.maxExtraSeconds===null?null:integer(input.ranking.maxExtraSeconds,0,MAX_SECONDS)};
   if(hasCashCap)ranking.maxCashCostCents=input.ranking.maxCashCostCents===null?null:integer(input.ranking.maxCashCostCents,0,MAX_CENTS);
-  const candidates=unique(array(input.candidates,3).map(candidate=>{
+  const candidates=unique(array(input.candidates,candidateLimit).map(candidate=>{
     record(candidate,['id','legs','stops','routeCosts']);
     const id=identifier(candidate.id);
     const legs=array(candidate.legs,9).map(leg=>{
@@ -126,7 +133,17 @@ class SearchLimit extends Error {}
  * @param {{maxLabels?:number,maxTransitions?:number,maxPlans?:number}} options
  */
 export function optimizeEnergyItinerary(input,options={}) {
-  const model=normalizeEnergyItinerary(input),limits=limitsFor(options);
+  return optimizeEnergyModel(normalizeEnergyItinerary(input),options);
+}
+/** Assess a complete internal universe together; never merge chunk winners.
+ * @param {any} input
+ * @param {{maxLabels?:number,maxTransitions?:number,maxPlans?:number}} options
+ */
+export function optimizeEnergySearchItinerary(input,options={}) {
+  return optimizeEnergyModel(normalizeEnergySearchItinerary(input),options);
+}
+function optimizeEnergyModel(model,options) {
+  const limits=limitsFor(options);
   const search={labels:0,transitions:0,plans:0,exhaustive:true,limits};
   const terminals=new Map();
   const count=kind=>{if(search[kind]>=limits[kind==='labels'?'maxLabels':'maxTransitions'])throw new SearchLimit();search[kind]++;};

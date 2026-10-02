@@ -72,7 +72,7 @@ test('multi-station exhaustive state bound is an explicit unavailable result wit
  const result=f.api().fuelPurchasePlan(f.raw);assert.equal(result.status,'unavailable');assert.equal(result.reason,'search-limit');assert.equal(result.purchases,undefined);assert.equal(f.calls(),3);
 });
 test('extra offers duplicate stations and excess waypoint counts fail before private evidence lookup',()=>{
- for(const edit of [raw=>raw.stops[0].energyOffers.push({...clone(raw.stops[0].energyOffers[0]),id:'other'}),raw=>raw.fuelPrices[2].stationId=raw.fuelPrices[0].stationId,raw=>raw.fuelPrices.pop(),raw=>raw.stops[2].energyRequired=false,raw=>{raw.stops.splice(1);raw.fuelPrices.splice(1);}]){
+ for(const edit of [raw=>raw.stops[0].energyOffers.push({...clone(raw.stops[0].energyOffers[0]),id:'other'}),raw=>raw.fuelPrices[2].stationId=raw.fuelPrices[0].stationId,raw=>raw.fuelPrices.pop(),raw=>raw.stops[2].energyRequired=false,raw=>{raw.stops.splice(0);raw.fuelPrices.splice(0);}]){
   const f=multiFixture();edit(f.raw);assert.throws(()=>f.api().fuelPurchasePlan(f.raw),error=>error.code==='INVALID_PROVIDER_REQUEST');assert.equal(f.calls(),0);
  }
  const f=multiFixture(9);assert.throws(()=>f.api().fuelPurchasePlan(f.raw),error=>error.code==='INVALID_PROVIDER_REQUEST');assert.equal(f.calls(),0);

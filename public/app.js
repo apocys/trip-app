@@ -1,5 +1,6 @@
 import {createOvernightJourneys} from './overnight-journeys-ui.mjs';
 import {prepareJointTripJourneys} from './joint-trip-journeys.mjs';
+import {assessAutomaticTripJourneys} from './automatic-trip-assessment.mjs';
 import {createOvernightAlternatives} from './overnight-alternatives-ui.mjs';
 import {createItineraryComparison} from './itinerary-comparison-ui.mjs';
 import {createStayComparison} from './stay-comparison-ui.mjs';
@@ -499,7 +500,7 @@ function initializePreciseExperience() {
     const retained=itineraryComparison.retainPreparedPlans(plans);if(!retained)return false;
     showView('planner');setSheetExpanded(true);element('itinerary-comparison').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return true;
   }});
-  overnightJourneys=createOvernightJourneys({container:element('overnight-journeys'),getLanguage:()=>language,getCurrentPlan:currentItineraryPlan,getExistingPlans:()=>itineraryComparison.getPlans(),getFuelSelection:()=>fuelJourneys?.getSelection()??null,prepareCombined:prepareJointTripJourneys,onFeedback:toast,onPreparedPlans:plans=>{
+  overnightJourneys=createOvernightJourneys({container:element('overnight-journeys'),getLanguage:()=>language,getCurrentPlan:currentItineraryPlan,getExistingPlans:()=>itineraryComparison.getPlans(),getFuelSelection:()=>fuelJourneys?.getSelection()??null,getFuelPool:()=>fuelJourneys?.getAutomaticSelection()??{status:'unavailable',reason:'need'},prepareCombined:prepareJointTripJourneys,prepareAutomatic:assessAutomaticTripJourneys,onFeedback:toast,onPreparedPlans:plans=>{
     const retained=itineraryComparison.retainPreparedPlans(plans);if(!retained)return false;
     showView('planner');setSheetExpanded(true);element('itinerary-comparison').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return true;
   }});

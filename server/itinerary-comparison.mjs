@@ -1,5 +1,5 @@
 import {RequestError} from '../shared/planner.mjs';
-import {normalizeJourneyItinerary,optimizeJourneyItinerary} from '../shared/journey-itinerary.mjs';
+import {normalizeJourneyItinerary,optimizeJourneyItinerary,normalizeJourneySearchItinerary,optimizeJourneySearchItinerary} from '../shared/journey-itinerary.mjs';
 import {prepareSourceBoundJourney} from './journey-trip.mjs';
 import {boundedResponse,projectWholeTripBudget,projectEstimatedTripBudget,ENERGY_TRIP_SEARCH_LIMITS,prepareSourceBoundRoad} from './energy-trip.mjs';
 import {normalizeTripStops} from '../public/trip-stops.mjs';
@@ -56,11 +56,11 @@ function basicCashBreakdown(row){
  return [item('energy','energy-unassessed',null),item('tolls','tolls',null),...row.stayEvidence.map(quote=>item('stay:'+quote.stopId,'lodging',quote.priceCents,quote.stopId)),...tripExpenseCosts(row.input.expenses).map(cost=>item(`candidate:${row.input.id}/cost:${cost.id}`,costKind(cost.id),cost.cents))];
 }
 
-function validateInput(raw) {
+function validateInput(raw,candidateLimit=3,unknownLimit=64) {
   if(!exact(raw,['candidates'])&&!exact(raw,['candidates','ranking']))fail('Send only selected itinerary candidates and optional common ranking.');
   if(Object.hasOwn(raw,'ranking'))commonRanking(raw.ranking);
   let bytes;try{bytes=Buffer.byteLength(JSON.stringify(raw));}catch{fail('Send a bounded JSON itinerary comparison.');}
-  if(bytes>INPUT_LIMIT||!dense(raw.candidates,1,3))fail('Choose one to three explicitly selected itineraries within the request limit.');
+  if(bytes>INPUT_LIMIT||!dense(raw.candidates,1,candidateLimit))fail(candidateLimit===3?'Choose one to three explicitly selected itineraries within the request limit.':'Use at most twenty-four complete internal itineraries within the request limit.');
   for(const candidate of raw.candidates){
     if(!exact(candidate,['id','journey','stays','tolls',...(Object.hasOwn(candidate??{},'expenses')?['expenses']:[])])||!id(candidate.id)||!['request','unknown'].includes(candidate.tolls)||!dense(candidate.stays,0,8))fail('Use the supported itinerary ID, journey, stays and explicit toll choice.');
     if(Object.hasOwn(candidate,'expenses')){try{normalizeTripExpenses(candidate.expenses);}catch{fail('Use exact additional trip expenses with explicit whole cents or unknown amounts.');}}
@@ -74,7 +74,7 @@ function validateInput(raw) {
   if(new Set(raw.candidates.map(candidate=>Object.hasOwn(candidate,'expenses'))).size!==1)fail('Compare candidates with the same additional trip expense policy.');
   if(Object.hasOwn(raw.candidates[0],'expenses')){
     const unknown=raw.candidates.reduce((sum,candidate)=>sum+tripExpenseCosts(candidate.expenses).filter(cost=>cost.cents===null).length+candidate.stays.filter(stay=>stay.quote===null).length+(candidate.tolls==='unknown'||candidate.stays.length?1:0)+(Array.isArray(candidate.journey?.energy?.stops)?candidate.journey.energy.stops.reduce((count,stop)=>count+(Array.isArray(stop?.costs)?stop.costs.filter(cost=>cost?.cents===null).length:0)+(Array.isArray(stop?.energyOffers)?stop.energyOffers.reduce((n,offer)=>n+(offer?.costCents===null?1:0)+(Array.isArray(offer?.unknownComponents)?offer.unknownComponents.length:0),0):0),0):0),0);
-    if(unknown>64)fail('Use at most 64 declared unknown obligations including trip expenses.');
+    if(unknown>unknownLimit)fail(`Use at most ${unknownLimit} declared unknown obligations including trip expenses.`);
   }
   return structuredClone(raw);
 }
@@ -169,9 +169,19 @@ async function compareRoadsStays(raw,{now,getRouteEntry,resolveStayQuote,signal}
 
 /** One source-bound, finite global comparison; prices are selected evidence, never booking authority. */
 export function createItineraryComparisonService({now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null),resolveStayQuote=/** @type {((input:any)=>any)|null} */(null),quoteTolls=/** @type {((input:any)=>Promise<any>)|null} */(null),resolveFuelPrice=/** @type {((input:any)=>any)|null} */(null),resolveEvSession=/** @type {((input:any)=>any)|null} */(null)}={}) {
+  return createComparison({now,getRouteEntry,resolveStayQuote,quoteTolls,resolveFuelPrice,resolveEvSession},3);
+}
+/** Internal automatic-search assessment only. The public comparison factory
+ * retains its three-candidate ceiling; no request field can widen either cap.
+ */
+export function createItinerarySearchService(options={}) {
+  return createComparison(options,24);
+}
+function createComparison({now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null),resolveStayQuote=/** @type {((input:any)=>any)|null} */(null),quoteTolls=/** @type {((input:any)=>Promise<any>)|null} */(null),resolveFuelPrice=/** @type {((input:any)=>any)|null} */(null),resolveEvSession=/** @type {((input:any)=>any)|null} */(null)}={},candidateLimit=3) {
+  const unknownLimit=candidateLimit===24?512:64,normalize=candidateLimit===24?normalizeJourneySearchItinerary:normalizeJourneyItinerary,optimize=candidateLimit===24?optimizeJourneySearchItinerary:optimizeJourneyItinerary;
   async function compare(raw,{signal=/** @type {AbortSignal|null} */(null)}={}) {
-    if(raw&&Object.hasOwn(raw,'mode'))return compareRoadsStays(raw,{now,getRouteEntry,resolveStayQuote,signal});
-    const input=validateInput(raw);cancelled(signal);
+    if(raw&&Object.hasOwn(raw,'mode')){if(candidateLimit!==3)fail('Internal search requires complete declared energy journeys.');return compareRoadsStays(raw,{now,getRouteEntry,resolveStayQuote,signal});}
+    const input=validateInput(raw,candidateLimit,unknownLimit);cancelled(signal);
     const rows=input.candidates.map(candidate=>{
       if(!dense(candidate.journey?.energy?.routeIds,1,1))fail('Each itinerary must select exactly one current source road.');
       let entry;
@@ -191,7 +201,7 @@ export function createItineraryComparisonService({now=()=>Date.now(),getRouteEnt
     if(evVehicles.size>1)fail('Selected EV sessions must use the same provider vehicle across itineraries.');
     // An overnight road has unknown tolls or unknown later-day tariff timing.
     const minimumUnknownSlots=rows.reduce((sum,row)=>sum+unknownStopSlots(row.prepared.energy.candidates[0].stops)+row.input.stays.filter(stay=>stay.quote===null).length+(row.input.tolls==='unknown'||row.stayStops.length?1:0)+(Object.hasOwn(row.input,'expenses')?tripExpenseCosts(row.input.expenses).filter(cost=>cost.cents===null).length:0),0);
-    if(minimumUnknownSlots>64)fail('Use at most 64 unknown obligations across all selected itineraries.');
+    if(minimumUnknownSlots>unknownLimit)fail(`Use at most ${unknownLimit} unknown obligations across all selected itineraries.`);
     const checkRoads=()=>{
       for(const row of rows){row.prepared.checkFresh();if(timestamp(row.entry.result.fetchedAt)+ROAD_TTL<=now())fail('The source road expired while comparing itineraries.');}
     };
@@ -242,9 +252,9 @@ export function createItineraryComparisonService({now=()=>Date.now(),getRouteEnt
       return candidate;
     })};
     const unknownSlots=energy.candidates.reduce((sum,candidate)=>sum+candidate.routeCosts.filter(cost=>cost.cents===null).length+unknownStopSlots(candidate.stops),0);
-    if(unknownSlots>64)fail('Use at most 64 unknown obligations across all selected itineraries.');
+    if(unknownSlots>unknownLimit)fail(`Use at most ${unknownLimit} unknown obligations across all selected itineraries.`);
     let assessment;
-    try{assessment=optimizeJourneyItinerary(normalizeJourneyItinerary({version:2,energy,timings:rows.map(row=>({candidateId:row.input.id,timing:row.prepared.timing}))}),ENERGY_TRIP_SEARCH_LIMITS);}catch(error){if(error instanceof TypeError)fail('Check the combined supported journey and quote assumptions.');throw error;}
+    try{assessment=optimize(normalize({version:2,energy,timings:rows.map(row=>({candidateId:row.input.id,timing:row.prepared.timing}))}),ENERGY_TRIP_SEARCH_LIMITS);}catch(error){if(error instanceof TypeError)fail('Check the combined supported journey and quote assumptions.');throw error;}
     cancelled(signal);checkRoads();
     const assessedAt=now();
     for(const row of rows){

@@ -1,5 +1,7 @@
 # Miloroute — architecture and build plan
 
+The [automatic finite trip search](AUTOMATIC-TRIPS.md) reuses overnight/fuel construction and private source registries. A separate internal 24-candidate kernel/service evaluates one closed universe together, leaving ordinary 3-candidate comparison unchanged. Source identity, deadlines, whole-party expenses, timing, reserve/capacity and global ranking survive candidate generation. No provider SDK/dependency or credential was added.
+
 > Current navigation boundary: the web/PWA and native containers plan the trip; navigation apps calculate driving roads, times and turns. Google Maps is the primary handoff, with Waze, Apple Maps and basic Organic Maps per-leg alternatives. Organic Maps uses browser app links and native app-only HTTPS links, without an SDK, map binary pipeline or native-engine replacement. The tested live-controller prototype remains unexposed source history; labelled simulated replay remains optional. [Decision and contract](NAVIGATION-REUSE.md) supersede earlier embedded-navigation plans.
 
 
