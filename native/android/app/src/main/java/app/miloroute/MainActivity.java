@@ -301,6 +301,17 @@ public final class MainActivity extends Activity {
             case "location": requestLocation(reply); break;
             case "share": share(payload, reply); break;
             case "notify": requestReminder(payload, reply); break;
+            case "cancelReminder": {
+                try {
+                    ReminderReceiver.clear(this);
+                    JSONObject cleared = object("cleared", true);
+                    cleared.put("id", ReminderReceiver.CHANNEL);
+                    reply.success(cleared);
+                } catch (SecurityException | IllegalStateException | JSONException error) {
+                    reply.error("unavailable", R.string.reminder_unavailable);
+                }
+                break;
+            }
             case "external": {
                 String value = string(payload, "url");
                 if (NativeURLPolicy.externalURL(value) == null) reply.error("invalid", R.string.invalid_external);
@@ -464,7 +475,7 @@ public final class MainActivity extends Activity {
             JSONObject result = object("scheduled", true);
             result.put("id", ReminderReceiver.CHANNEL).put("inexact", true);
             finishReminder(result, null, 0);
-        } catch (SecurityException | JSONException error) { finishReminder(null, "unavailable", R.string.reminder_unavailable); }
+        } catch (SecurityException | IllegalStateException | JSONException error) { finishReminder(null, "unavailable", R.string.reminder_unavailable); }
     }
     private void finishReminder(JSONObject value, String code, int message) {
         Reply reply = reminderReply; reminderReply = null; reminderPayload = null;

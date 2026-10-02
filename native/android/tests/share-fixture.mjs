@@ -35,7 +35,7 @@ window.addEventListener('miloroute-native-ready',()=>{positive.readyCount++;post
 }
 
 export async function createShareFixture({key,cert,scenario='share-return'}) {
-  if(!['share-return','location-reminder'].includes(scenario))throw new Error('Unknown TEST ONLY native fixture scenario');
+  if(!['share-return','location-reminder','reminder-cancel'].includes(scenario))throw new Error('Unknown TEST ONLY native fixture scenario');
   const fixture=scenario==='share-return'?'android-share-v1':'android-capabilities-v1';
   const buildPage=scenario==='share-return'?shareFixturePage:deviceFixturePage;
   let session=null,revision=0,report={testOnly:true,fixture,nativeReady:false};
@@ -45,7 +45,7 @@ export async function createShareFixture({key,cert,scenario='share-return'}) {
     if(request.headers.origin&&request.headers.origin!==origin)return json(response,403,{testOnly:true,error:'origin'});
     if(request.url==='/'&&request.method==='GET'){
       session=randomUUID();revision=0;report={testOnly:true,fixture,nativeReady:false};
-      response.writeHead(200,{'content-type':'text/html; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'});response.end(buildPage(session));return;
+      response.writeHead(200,{'content-type':'text/html; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'});response.end(buildPage(session,scenario));return;
     }
     if(request.url==='/test-only-missing'&&request.method==='GET'){
       response.writeHead(404,{'content-type':'text/html; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'});
@@ -66,7 +66,7 @@ export async function createShareFixture({key,cert,scenario='share-return'}) {
 
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const args=process.argv.slice(2);
-  if(![4,6].includes(args.length)||args[0]!=='--key'||args[2]!=='--cert'||args.length===6&&args[4]!=='--scenario')throw new Error('TEST ONLY: use --key /absolute/test-key.pem --cert /absolute/test-cert.pem [--scenario location-reminder]');
+  if(![4,6].includes(args.length)||args[0]!=='--key'||args[2]!=='--cert'||args.length===6&&args[4]!=='--scenario')throw new Error('TEST ONLY: use --key /absolute/test-key.pem --cert /absolute/test-cert.pem [--scenario location-reminder|reminder-cancel]');
   if(!args[1].startsWith('/')||!args[3].startsWith('/'))throw new Error('Fixture certificate paths must be absolute');
   const scenario=args[5]??'share-return';
   const server=await createShareFixture({key:await readFile(args[1]),cert:await readFile(args[3]),scenario});

@@ -1,0 +1,10 @@
+{
+  "score": 94,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "The second native action increases tray height; French labels wrap the controls into two rows at 320px."
+  ],
+  "suggestions": [],
+  "reasoning": "The new clear control reuses the existing green icon, white button, rounded tray and short labels. English and French phone screenshots retain readable 44px targets and fit the viewport."
+}

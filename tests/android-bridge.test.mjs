@@ -41,3 +41,12 @@ test('Android permission suspension preserves one pending reply while refusing n
  port.onmessage({data:'{"ready":true}'});port.onmessage({data:JSON.stringify({id,result:{latitude:48.8584,longitude:2.2945,accuracy:4}})});
  assert.equal((await gps).accuracy,4);assert.equal(h.timers.size,0);
 });
+
+test('Android reminder clearing requires a fresh action and retains exact native outcome',async()=>{
+ const h=harness(),port=h.connect();port.onmessage({data:'{"ready":true}'});
+ await assert.rejects(h.window.MilorouteNative.cancelReminder(),/button/);assert.equal(h.sent.length,1);
+ h.navigator.userActivation.isActive=true;const pending=h.window.MilorouteNative.cancelReminder();assert.equal(h.sent.at(-1).action,'cancelReminder');
+ port.onmessage({data:JSON.stringify({id:h.sent.at(-1).id,result:{cleared:true,id:'miloroute.trip-reminder'}})});assert.equal((await pending).id,'miloroute.trip-reminder');
+ h.window.__milorouteNativeSuspend();await assert.rejects(h.window.MilorouteNative.cancelReminder(),/not ready/);
+ h.window.__milorouteNativeRevoke();await assert.rejects(h.window.MilorouteNative.cancelReminder(),/not ready/);assert.equal(h.timers.size,0);
+});

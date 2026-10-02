@@ -12,6 +12,8 @@ Android positive sharing acceptance now also proves chooser presentation, dismis
 
 Android GPS/reminder acceptance adds **98 assertions** on a newly created disposable API 35 emulator. Genuine native consent and Android permission sheets led to a simulated Eiffel Tower LocationManager callback and a matching actually posted local notification. The test used the existing inexact alarm, canceled its delivered notification and verified all test permissions denied afterward. It did not prove physical GPS, exact notification timing, background/locked-phone behavior or map-app launch. The fixture never enters ordinary builds. [Reproduction, screenshots and limits](NATIVE.md#android-gps-and-local-reminder-acceptance--2-october-2026).
 
+The native Alerts tray now includes **Clear reminder**, available after reload and distinct from clearing the in-app alert list. Android 16/API 36 passed 175 genuine permission/simulated-location/reminder assertions, including clearing a pending alarm after reload and removing a notification after actual delivery. iOS builds and injected-bridge checks pass; verify its new fixed-ID OS removal on a simulator/phone, then both platforms under lock/background/power-saving conditions. Neither this nor the prior emulator proof closes physical GPS/map-app/signing/hosting gates. [Clear control and acceptance](NATIVE.md#clearing-local-reminders--2-october-2026).
+
 ## Recommended order
 
 1. Receive the final repository revision and recorded test/build results. Read [PROVIDERS.md](PROVIDERS.md), [PRODUCTION.md](PRODUCTION.md), [VISUAL-SOURCES.md](VISUAL-SOURCES.md) and [NATIVE.md](NATIVE.md).

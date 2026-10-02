@@ -1,0 +1,360 @@
+{
+  "date": "2026-10-02",
+  "result": "PASS",
+  "testOnly": true,
+  "baseRevision": "551e2a54a88eb75b049e11484a5988ac34a0af5d",
+  "sourceSha256": {
+    "public/mobile.mjs": "9c818cdd58523f1d04064e61b3b5f12e41e51625cb873b13b10b79499955bac6",
+    "public/app.js": "ff114f0a979e746672f67ed8b31ba38503a74f4413d025083733d7aefa59bc95",
+    "public/index.html": "eaf8036a33c412b67bb34b6debdd330bab0e430becbc7b763a9ff7bc72b00a7b",
+    "public/mobile-i18n.mjs": "1f7db8ff4d78642b363134c07b2d8a9685a9830c5c51f3f0d6584f1489f0ef4e",
+    "public/sw.js": "b36e23d59b26d80a931cf495b176822570a5b3ba2f463f64df612e40b4e6fa3c",
+    "native/android/app/src/main/assets/bridge.js": "eca8fcea7fac8ebfc9405d7c848d524153671316153c7e3fd1ab3033cca44dea",
+    "native/android/app/src/main/java/app/miloroute/MainActivity.java": "46a25acf742c31e78658bac582645e684761babb31d0bcc1ca2f99b3d31c8133",
+    "native/android/app/src/main/java/app/miloroute/ReminderReceiver.java": "3f046a5f2f7a80fd7fb32df210523861905caebe787f35813d6c112642202287",
+    "native/android/scripts/runtime.mjs": "487dee5e9af5fdbfc359a311e4fed2ed5f4a20083afad0590fa70ca6d212c6f6",
+    "native/android/tests/NativeRuntimeChecks.java": "ddd1c2e35a49f26f379779c8eafdd0b1e609e6f9346be1f5fa3f04661875b850",
+    "native/android/tests/device-fixture.mjs": "ec3dc64cc16ea721437b029655c4ec5be7a3861e10aeb9266ebd6441572473c2",
+    "native/android/tests/share-fixture.mjs": "b684d4c5c2f893b0adaedec49ae23482bcfd3a6f73db86431dfbac3e5989e7a7",
+    "native/ios/Miloroute/TripWebView.swift": "6ef315f13eace1031f4fe459a4a23dea7ff245cf469572f9978b5460fdc5c574",
+    "native/ios/Tests/bridge.test.mjs": "2281141e92a5812b3c4ec6b807a7dcf724cd3a716f06316a73385a40a8f23b94",
+    "scripts/reminder-browser-check.mjs": "0a6222faef43e2a2c50b3de49ab48dd6e6d5ec9f4120451a70a043af9cd52974"
+  },
+  "feature": {
+    "actions": [
+      "Remind me in 1 min",
+      "Clear reminder"
+    ],
+    "languages": [
+      "en",
+      "fr"
+    ],
+    "webStorageForReminder": false,
+    "supportsExistingNotificationsCapability": true,
+    "unsupportedCapabilityHidden": true,
+    "clearsOnly": "miloroute.trip-reminder fixed pending and delivered notification",
+    "clearRequestsPermission": false,
+    "noNewDependencies": true
+  },
+  "webChecks": {
+    "nodeTests": 574,
+    "typecheck": "PASS",
+    "syntaxJsonSourceHygieneFiles": 164,
+    "build": "PASS",
+    "nativeTestToolingExcluded": true,
+    "diffCheck": "PASS",
+    "browserSuites": 20,
+    "browserGroups": 284,
+    "browserGroupsBySuite": {
+      "mobile": 12,
+      "charging-stop": 11,
+      "discovery": 12,
+      "fuel": 11,
+      "driving": 11,
+      "reminder": 19,
+      "stay-comparison-browser-test": 15,
+      "browser-check": 13,
+      "stops-browser-check": 15,
+      "itinerary-comparison-browser-test": 15,
+      "driving-stretches-browser-check": 16,
+      "ev-energy-browser-test": 14,
+      "live-browser-check": 11,
+      "precise-browser-check": 13,
+      "charging-comparison-browser-test": 13,
+      "trip-schedule-browser-check": 18,
+      "fuel-detour-browser-check": 13,
+      "discovery-cluster-browser-check": 17,
+      "fuel-energy-browser-test": 12,
+      "energy-plan-browser-test": 23
+    },
+    "browserNativeStubbed": true,
+    "zeroProviderRequestsInReminderSuite": true,
+    "cacheVersion": "v52",
+    "visualScore": 94,
+    "screenshotsWidths": [
+      320,
+      390,
+      1440
+    ],
+    "reducedMotionVerified": true,
+    "redThenGreenControllerRegressions": 3,
+    "cacheRegressionRepair": "Seven retained harness expectations updated from v51 to v52; two offline checks initially exposed the stale defaults, then passed unchanged product predicates."
+  },
+  "android": {
+    "disposableEmulator": true,
+    "serial": "emulator-5556",
+    "runtimeSDK": 36,
+    "targetSDK": 36,
+    "checks": 175,
+    "fixtureApkSha256": "e7c1fa5eaef5a98317e0eac23cf803a23be04dd39e3c04153af3242222ea7a07",
+    "simulatedGPS": true,
+    "positiveReportBeforeReload": {
+      "testOnly": true,
+      "scenario": "reminder-cancel",
+      "marker": "TEST ONLY",
+      "simulatedLocation": {
+        "simulated": true,
+        "source": "Android emulator GPS injection",
+        "latitude": 48.8584,
+        "longitude": 2.2945
+      },
+      "readyCount": 3,
+      "location": {
+        "calls": 1,
+        "result": {
+          "latitude": 48.8584,
+          "longitude": 2.2945,
+          "accuracy": 5,
+          "timestamp": 1790905303426
+        },
+        "error": null
+      },
+      "reminder": {
+        "calls": 1,
+        "result": {
+          "scheduled": true,
+          "id": "miloroute.trip-reminder",
+          "inexact": true
+        },
+        "error": null,
+        "payload": {
+          "title": "TEST ONLY local reminder 1ba0b994",
+          "body": "TEST ONLY simulated Eiffel Tower trip. No booking or provider.",
+          "delaySeconds": 60
+        }
+      },
+      "cancelBefore": {
+        "calls": 0,
+        "result": null,
+        "error": null
+      },
+      "reminderDelivered": {
+        "calls": 0,
+        "result": null,
+        "error": null,
+        "payload": {
+          "title": "TEST ONLY delivered reminder 1ba0b994",
+          "body": "TEST ONLY local delivery cancellation check.",
+          "delaySeconds": 5
+        }
+      },
+      "cancelAfter": {
+        "calls": 0,
+        "result": null,
+        "error": null
+      }
+    },
+    "cancellationReportAfterReload": {
+      "testOnly": true,
+      "scenario": "reminder-cancel",
+      "marker": "TEST ONLY",
+      "simulatedLocation": {
+        "simulated": true,
+        "source": "Android emulator GPS injection",
+        "latitude": 48.8584,
+        "longitude": 2.2945
+      },
+      "readyCount": 1,
+      "location": {
+        "calls": 0,
+        "result": null,
+        "error": null
+      },
+      "reminder": {
+        "calls": 0,
+        "result": null,
+        "error": null,
+        "payload": {
+          "title": "TEST ONLY local reminder 495f23b0",
+          "body": "TEST ONLY simulated Eiffel Tower trip. No booking or provider.",
+          "delaySeconds": 60
+        }
+      },
+      "cancelBefore": {
+        "calls": 2,
+        "result": {
+          "cleared": true,
+          "id": "miloroute.trip-reminder"
+        },
+        "error": null
+      },
+      "reminderDelivered": {
+        "calls": 1,
+        "result": {
+          "scheduled": true,
+          "id": "miloroute.trip-reminder",
+          "inexact": true
+        },
+        "error": null,
+        "payload": {
+          "title": "TEST ONLY delivered reminder 495f23b0",
+          "body": "TEST ONLY local delivery cancellation check.",
+          "delaySeconds": 5
+        }
+      },
+      "cancelAfter": {
+        "calls": 2,
+        "result": {
+          "cleared": true,
+          "id": "miloroute.trip-reminder"
+        },
+        "error": null
+      }
+    },
+    "deliveryReport": {
+      "testOnly": true,
+      "scheduled": true,
+      "inexact": true,
+      "deliveryObserved": true,
+      "observationSeconds": 80,
+      "clearedBeforeDue": true,
+      "clearedAfterDelivery": true,
+      "postTime": 1790905310788,
+      "channel": "miloroute.trip-reminder",
+      "title": "TEST ONLY delivered reminder 495f23b0",
+      "body": "TEST ONLY local delivery cancellation check."
+    },
+    "actualAlarmRegistration": {
+      "testOnly": true,
+      "registered": true,
+      "observedAt": "2026-10-02T01:41:44.514Z",
+      "lines": [
+        "    ELAPSED_WAKEUP #6: Alarm{8aed6bd type 2 origWhen 637283 whenElapsed 637283 app.miloroute}",
+        "      tag=*walarm*:app.miloroute.TRIP_REMINDER",
+        "      operation=PendingIntent{b0d34b2: PendingIntentRecord{e59dc03 app.miloroute broadcastIntent}}"
+      ]
+    },
+    "cancellationAlarms": {
+      "clearedBefore": {
+        "testOnly": true,
+        "observedAt": "2026-10-02T01:41:44.811Z",
+        "registered": false,
+        "lines": []
+      },
+      "deliveryScheduled": {
+        "testOnly": true,
+        "observedAt": "2026-10-02T01:41:45.654Z",
+        "registered": true,
+        "lines": [
+          "    ELAPSED_WAKEUP #5: Alarm{444205b type 2 origWhen 583364 whenElapsed 583365 app.miloroute}",
+          "      tag=*walarm*:app.miloroute.TRIP_REMINDER",
+          "      operation=PendingIntent{43fb0f8: PendingIntentRecord{eda19d1 app.miloroute broadcastIntent}}"
+        ]
+      },
+      "clearedAfter": {
+        "testOnly": true,
+        "observedAt": "2026-10-02T01:41:50.839Z",
+        "registered": false,
+        "lines": []
+      }
+    },
+    "matchingNotificationAbsentAfterClear": true,
+    "generationAndPendingIntentRemoved": true,
+    "genuineIdempotentClearTouches": 4,
+    "permissionsDeniedAfterward": true,
+    "factoryFreshFlagsAfterward": false,
+    "receiversForced": false,
+    "exactAlarmSubstituted": false,
+    "processDeathVerified": false,
+    "passive": {
+      "configured": {
+        "checks": 30,
+        "apkSha256": "e7c1fa5eaef5a98317e0eac23cf803a23be04dd39e3c04153af3242222ea7a07"
+      },
+      "unconfigured": {
+        "checks": 25,
+        "apkSha256": "91a11306bc48220dacd0cfe59db89c9d0309dbe6991990f2dbf6b20099bb4fa4"
+      }
+    },
+    "sharing": {
+      "checks": 76,
+      "apkSha256": "45de67727adfbd40d9afececf41b64ae69eb6562778a11527231e842dee7d209",
+      "positiveReport": {
+        "testOnly": true,
+        "scenario": "share-return",
+        "marker": "TEST ONLY",
+        "readyCount": 2,
+        "share": {
+          "calls": 1,
+          "result": {
+            "shared": false,
+            "presented": true
+          },
+          "error": null
+        },
+        "haptic": {
+          "calls": 1,
+          "result": {
+            "performed": true
+          },
+          "error": null
+        }
+      },
+      "retryRecovered": true
+    },
+    "hostChecks": 90,
+    "preADBRunnerRefusals": 4
+  },
+  "ios": {
+    "simulatorBuild": "PASS arm64/x86_64",
+    "actualInjectedBridgeTests": 3,
+    "hostURLPolicy": "PASS",
+    "scopedOSReadbackImplemented": true,
+    "actualOSCancellationVerified": false,
+    "unsignedAndUnconfigured": true
+  },
+  "review": "No material clear/origin/busy/lifecycle/token issue found in bounded read-only review",
+  "ordinaryAndroidArtifacts": {
+    "debug": {
+      "mode": "local-debug",
+      "productionSigned": false,
+      "serviceOrigin": null,
+      "configured": false,
+      "fixtureCA": false,
+      "instrumentation": false,
+      "minSdk": 26,
+      "targetSdk": 36,
+      "sha256": "eb5ac5a58c801034bd25c83d9290f88e76d02db0a6e60ee206b3c18433bd28da"
+    },
+    "release": {
+      "mode": "unsigned-release",
+      "productionSigned": false,
+      "serviceOrigin": null,
+      "configured": false,
+      "fixtureCA": false,
+      "instrumentation": false,
+      "minSdk": 26,
+      "targetSdk": 36,
+      "sha256": "c29935d8d5234397349e291d7a78fe1c986af424763cde123a80b2701fe0ac1e"
+    },
+    "actualZipDexManifestLeakChecks": "PASS"
+  },
+  "cleanup": {
+    "ownedIdentityAndPathVerified": true,
+    "allThreePermissionsDenied": true,
+    "noActiveOwnAlarm": true,
+    "ownReverseRemoved": true,
+    "ownedAVDStoppedAndDeleted": true,
+    "ownedFixtureStopped": true,
+    "existingEmulator5554Untouched": true
+  },
+  "navigationScope": "Miloroute plans; Google Maps/Waze drive; Organic Maps is a basic installed-app handoff per ordered leg.",
+  "providerAccountCalls": 0,
+  "productionDeployment": false,
+  "screenshots": [
+    "reminder-control-en-390.png",
+    "reminder-control-fr-320.png",
+    "reminder-control-en-1440.png",
+    "reminder-control-reference.png",
+    "android-reminder-cleared.png",
+    "android36-gps-permission.png",
+    "android36-reminder-permission.png"
+  ],
+  "limits": [
+    "GPS was simulated; no physical sensor accuracy.",
+    "Actual Android notification absence is OS readback, not notification drawer/banner/tap acceptance.",
+    "iOS OS removal and authorization/foreground behavior require simulator/phone acceptance.",
+    "Process-death, phone lock/background/Doze and Android/WebView/device diversity remain unverified.",
+    "No real share receipt, installed-map launch, signed stores, provider rights/credentials or production hosting."
+  ]
+}

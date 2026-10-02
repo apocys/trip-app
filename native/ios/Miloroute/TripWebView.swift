@@ -58,6 +58,7 @@ struct TripWebView: UIViewRepresentable {
         coordinator.stopLocationWatch(code: "cancelled", message: "Driving location cancelled")
         coordinator.finishLocation(error: "Location request cancelled")
         coordinator.finishWebConfirm(accepted: false)
+        coordinator.invalidateReminderRequest()
     }
 
     private static let bridge = """
@@ -71,7 +72,7 @@ struct TripWebView: UIViewRepresentable {
         platform: 'ios', supports: Object.freeze(['location','locationWatch','share','notifications','haptics','external']),
         getLocation: () => invoke('location'), cancelLocation: () => invoke('cancelLocation'),
         startLocationWatch: () => invoke('startLocationWatch'), stopLocationWatch: payload => invoke('stopLocationWatch', payload), share: payload => invoke('share', payload),
-        notify: payload => invoke('notify', payload), haptic: () => invoke('haptic'),
+        notify: payload => invoke('notify', payload), cancelReminder: () => invoke('cancelReminder'), haptic: () => invoke('haptic'),
         openExternal: payload => invoke('external', payload)
       }), writable: false, configurable: false});
     })();
@@ -96,6 +97,8 @@ struct TripWebView: UIViewRepresentable {
         private var savedIdleTimerDisabled: Bool?
         private var lastHaptic = Date.distantPast
         private var actionInFlight = false
+        private var reminderInFlight = false
+        private var reminderGeneration = 0
 
         init(session: TripSession) {
             self.session = session
@@ -109,6 +112,7 @@ struct TripWebView: UIViewRepresentable {
         }
 
         func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
+            invalidateReminderRequest()
             stopLocationWatch(code: "cancelled", message: "Driving location cancelled")
             finishLocation(error: "Location request cancelled")
             session.loading = true
@@ -118,6 +122,7 @@ struct TripWebView: UIViewRepresentable {
         func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) { failed(error) }
         func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) { failed(error) }
         func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+            invalidateReminderRequest()
             stopLocationWatch(code: "cancelled", message: "Driving location cancelled")
             finishLocation(error: "Location request cancelled")
             session.loading = false
@@ -281,13 +286,28 @@ struct TripWebView: UIViewRepresentable {
                       let delay = payload["delaySeconds"] as? Double, delay.isFinite, delay >= 5, delay <= 86400 else {
                     replyHandler(nil, "Invalid reminder"); return
                 }
-                confirm("Set a trip reminder?", message: body, button: "Set reminder") { accepted in
-                    guard accepted else { replyHandler(nil, "Reminder cancelled"); return }
+                guard !reminderInFlight else { replyHandler(nil, "Reminder request already active"); return }
+                reminderInFlight = true
+                let generation = reminderGeneration
+                confirm("Set a trip reminder?", message: body, button: "Set reminder") { [weak self] accepted in
+                    guard let self else { replyHandler(nil, "Reminder unavailable"); return }
+                    guard accepted else { self.reminderInFlight = false; replyHandler(nil, "Reminder cancelled"); return }
                     Task { @MainActor in
+                        defer { self.reminderInFlight = false }
                         do {
+                            guard self.reminderGeneration == generation,
+                                  UIApplication.shared.applicationState == .active,
+                                  self.session.trusts(self.webView?.url) else {
+                                replyHandler(nil, "Reminder cancelled"); return
+                            }
                             let center = UNUserNotificationCenter.current()
                             guard try await center.requestAuthorization(options: [.alert, .sound]) else {
                                 replyHandler(nil, "Notifications disabled"); return
+                            }
+                            guard self.reminderGeneration == generation,
+                                  UIApplication.shared.applicationState == .active,
+                                  self.session.trusts(self.webView?.url) else {
+                                replyHandler(nil, "Reminder cancelled"); return
                             }
                             let content = UNMutableNotificationContent()
                             content.title = title; content.body = body; content.sound = .default
@@ -298,6 +318,48 @@ struct TripWebView: UIViewRepresentable {
                             replyHandler(["scheduled": true, "id": identifier], nil)
                         } catch { replyHandler(nil, "Reminder unavailable") }
                     }
+                }
+            case "cancelReminder":
+                guard !actionInFlight, !reminderInFlight else { replyHandler(nil, "Reminder request already active"); return }
+                reminderInFlight = true
+                let generation = reminderGeneration
+                let identifier = "miloroute.trip-reminder"
+                let center = UNUserNotificationCenter.current()
+                center.removePendingNotificationRequests(withIdentifiers: [identifier])
+                center.removeDeliveredNotifications(withIdentifiers: [identifier])
+                var finished = false
+                func finish(_ value: Any?, error: String?) {
+                    guard !finished else { return }
+                    finished = true
+                    self.reminderInFlight = false
+                    guard self.reminderGeneration == generation,
+                          UIApplication.shared.applicationState == .active,
+                          self.session.trusts(self.webView?.url) else {
+                        replyHandler(nil, "Reminder cancelled"); return
+                    }
+                    replyHandler(value, error)
+                }
+                let timeout = Task { @MainActor in
+                    try? await Task.sleep(nanoseconds: 2_000_000_000)
+                    guard !Task.isCancelled else { return }
+                    finish(nil, error: "Reminder removal unavailable")
+                }
+                Task { @MainActor in
+                    defer { timeout.cancel() }
+                    for attempt in 0..<3 {
+                        guard !finished else { return }
+                        let pending = await center.pendingNotificationRequests()
+                        guard !finished else { return }
+                        let delivered = await center.deliveredNotifications()
+                        guard !finished else { return }
+                        if !pending.contains(where: { $0.identifier == identifier }),
+                           !delivered.contains(where: { $0.request.identifier == identifier }) {
+                            finish(["cleared": true, "id": identifier], error: nil)
+                            return
+                        }
+                        if attempt < 2 { try? await Task.sleep(nanoseconds: 100_000_000) }
+                    }
+                    finish(nil, error: "Reminder removal unavailable")
                 }
             default: replyHandler(nil, "Unsupported action")
             }
@@ -330,8 +392,13 @@ struct TripWebView: UIViewRepresentable {
         }
 
         @objc private func leaveForeground() {
+            invalidateReminderRequest()
             stopLocationWatch(code: "paused", message: "Driving location paused; resume from the app")
             finishLocation(error: "Location request cancelled")
+        }
+
+        func invalidateReminderRequest() {
+            reminderGeneration += 1
         }
 
         private func beginLocationWatch() {

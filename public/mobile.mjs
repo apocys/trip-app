@@ -7,9 +7,9 @@ function defaultEnvironment() {
 }
 function validAlert(alert) {return alert && typeof alert.id==='string' && alert.id.length<=100 && typeof alert.title==='string' && alert.title.length<=80 && typeof alert.body==='string' && alert.body.length<=180 && ['info','success','warning'].includes(alert.kind) && typeof alert.read==='boolean' && Number.isFinite(Date.parse(alert.createdAt));}
 /** No permissions are queried or requested while constructing the controller. Call actions directly from taps. */
-export function createMobileController({reverseGeocode=null,onLocation=(target,point)=>{},onFeedback=message=>{},onNotifications=items=>{},onBusy=busy=>{},t=key=>key,environment=null}={}) {
+export function createMobileController({reverseGeocode=null,onLocation=(target,point)=>{},onFeedback=message=>{},onNotifications=items=>{},onBusy=busy=>{},onReminderBusy=busy=>{},t=key=>key,environment=null}={}) {
   const env=environment??defaultEnvironment(),nav=env.navigator??{};
-  let locationGeneration=0,locationController=null,pendingNativeLocation=null,destroyed=false,alerts=[];
+  let locationGeneration=0,locationController=null,pendingNativeLocation=null,destroyed=false,alerts=[],reminderBusy=false;
   const nativeHas=(feature,method)=>Array.isArray(env.native?.supports)&&env.native.supports.includes(feature)&&typeof env.native[method]==='function';
   try {const raw=env.storage?.getItem(ALERT_KEY);if(raw&&raw.length<=20000) {const parsed=JSON.parse(raw);if(Array.isArray(parsed))alerts=parsed.filter(validAlert).slice(0,ALERT_LIMIT).map(alert=>({...alert,title:clean(alert.title,80),body:clean(alert.body,180)}));}}catch{}
   function emitAlerts() {if(!destroyed)onNotifications(alerts.map(alert=>({...alert})));}
@@ -102,7 +102,16 @@ export function createMobileController({reverseGeocode=null,onLocation=(target,p
     if(destroyed)return {status:'cancelled'};
     if(!nativeHas('notifications','notify')){feedback('notificationsUnsupported');return {status:'unsupported'};}
     if(!clean(title,80)||!Number.isFinite(delaySeconds)||delaySeconds<5||delaySeconds>86400)return {status:'invalid'};
-    try{const result=await env.native.notify({title:clean(title,80),body:clean(body,180),delaySeconds});if(!result?.scheduled)throw new Error('Not scheduled');feedback('reminderScheduled');return {status:'scheduled',id:result.id};}catch(error){const denied=error?.code==='denied'||/notifications disabled|permission disabled/i.test(error?.message??'');feedback(denied?'notificationsDenied':'reminderFailed');return {status:denied?'denied':'failed'};}
+    if(reminderBusy){feedback('reminderBusy');return {status:'busy'};}
+    reminderBusy=true;onReminderBusy(true);
+    try{const result=await env.native.notify({title:clean(title,80),body:clean(body,180),delaySeconds});if(!result?.scheduled)throw new Error('Not scheduled');feedback('reminderScheduled');return {status:'scheduled',id:result.id};}catch(error){if(error?.code==='cancelled'||/reminder cancelled/i.test(error?.message??''))return {status:'cancelled'};const denied=error?.code==='denied'||/notifications disabled|permission disabled/i.test(error?.message??'');feedback(denied?'notificationsDenied':'reminderFailed');return {status:denied?'denied':'failed'};}finally{reminderBusy=false;if(!destroyed)onReminderBusy(false);}
   }
-  return {locate,cancelLocation,share,copy,vibrate,notify,listNotifications:()=>alerts.map(alert=>({...alert})),markRead,clearNotifications,requestSystemNotifications,showSystemNotification,scheduleLocalNotification,destroy(){cancelLocation();destroyed=true;}};
+  async function clearLocalReminder() {
+    if(destroyed)return {status:'cancelled'};
+    if(!nativeHas('notifications','cancelReminder')){feedback('notificationsUnsupported');return {status:'unsupported'};}
+    if(reminderBusy){feedback('reminderBusy');return {status:'busy'};}
+    reminderBusy=true;onReminderBusy(true);
+    try{const result=await env.native.cancelReminder();if(result?.cleared!==true||result.id!=='miloroute.trip-reminder')throw new Error('Clear not confirmed');feedback('reminderCleared');return {status:'cleared',id:result.id};}catch{feedback('reminderClearFailed');return {status:'failed'};}finally{reminderBusy=false;if(!destroyed)onReminderBusy(false);}
+  }
+  return {locate,cancelLocation,share,copy,vibrate,notify,listNotifications:()=>alerts.map(alert=>({...alert})),markRead,clearNotifications,requestSystemNotifications,showSystemNotification,scheduleLocalNotification,clearLocalReminder,canScheduleReminder:()=>nativeHas('notifications','notify'),canClearReminder:()=>nativeHas('notifications','cancelReminder'),destroy(){cancelLocation();destroyed=true;}};
 }

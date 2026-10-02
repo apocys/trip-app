@@ -5,6 +5,7 @@ import android.accessibilityservice.AccessibilityServiceInfo;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Notification;
+import android.app.PendingIntent;
 import android.app.NotificationManager;
 import android.app.Instrumentation;
 import android.app.KeyguardManager;
@@ -462,14 +463,15 @@ public final class NativeRuntimeChecks extends Instrumentation {
             if(!skipSelected||!button.isChecked())tapPosition(new float[]{bounds.exactCenterX(),bounds.exactCenterY()},"OS "+id);
         } finally {if(button!=null)button.recycle();if(window!=null)window.recycle();}
     }
-    private JSONObject waitDeviceAction(String name) throws Exception {
+    private JSONObject waitDeviceAction(String name) throws Exception { return waitDeviceAction(name,1); }
+    private JSONObject waitDeviceAction(String name, int expectedCalls) throws Exception {
         long deadline=SystemClock.elapsedRealtime()+12000;JSONObject positive=new JSONObject();
         do {
             JSONObject report=fixtureReport();
             if(report.optBoolean("testOnly")&&"android-capabilities-v1".equals(report.optString("fixture")))positive=report.getJSONObject("positive");
             JSONObject action=positive.optJSONObject(name);
-            if(action!=null&&action.optInt("calls")==1&&!action.isNull("error"))throw new AssertionError("Native "+name+" rejected: "+action);
-            if(action!=null&&action.optInt("calls")==1&&action.optJSONObject("result")!=null)return positive;
+            if(action!=null&&action.optInt("calls")==expectedCalls&&!action.isNull("error"))throw new AssertionError("Native "+name+" rejected: "+action);
+            if(action!=null&&action.optInt("calls")==expectedCalls&&action.optJSONObject("result")!=null)return positive;
             SystemClock.sleep(100);
         }while(SystemClock.elapsedRealtime()<deadline);
         throw new AssertionError("Native "+name+" did not complete: "+positive+" state="+state());
@@ -481,9 +483,9 @@ public final class NativeRuntimeChecks extends Instrumentation {
         });}catch(Exception error){throw new IllegalStateException(error);}});
         check(settled.await(5,TimeUnit.SECONDS),"simulated device result page settled visually");requireVisibleNativePage();
     }
-    private void locationReminder(Bundle output) throws Exception {
+    private void locationReminder(Bundle output, boolean cancellation) throws Exception {
         JSONObject positive=devicePositive(),simulated=positive.getJSONObject("simulatedLocation");
-        check(positive.optBoolean("testOnly")&&"location-reminder".equals(positive.optString("scenario"))&&"TEST ONLY".equals(positive.optString("marker"))
+        check(positive.optBoolean("testOnly")&&(cancellation?"reminder-cancel":"location-reminder").equals(positive.optString("scenario"))&&"TEST ONLY".equals(positive.optString("marker"))
                 &&simulated.optBoolean("simulated")&&"Android emulator GPS injection".equals(simulated.optString("source"))
                 &&simulated.optDouble("latitude")==48.8584&&simulated.optDouble("longitude")==2.2945,
                 "fixture explicitly labels the simulated public-landmark fix");
@@ -516,7 +518,7 @@ public final class NativeRuntimeChecks extends Instrumentation {
         requireVisibleNativePage();
         JSONObject payload=positive.getJSONObject("reminder").getJSONObject("payload");
         String title=payload.getString("title"),body=payload.getString("body");
-        check(title.startsWith("TEST ONLY local reminder ")&&body.startsWith("TEST ONLY ")&&payload.optDouble("delaySeconds")==5,
+        check(title.startsWith("TEST ONLY local reminder ")&&body.startsWith("TEST ONLY ")&&payload.optDouble("delaySeconds")== (cancellation?60:5),
                 "local reminder content and delay are isolated TEST ONLY values");
         tapFixtureButton("reminder");
         acceptNativeConsent(R.string.reminder_title,R.string.reminder_button,"reminderConsentScreenshot","android-reminder-consent.png",output);
@@ -526,6 +528,7 @@ public final class NativeRuntimeChecks extends Instrumentation {
                 &&scheduled.optBoolean("scheduled")&&scheduled.optBoolean("inexact")&&ReminderReceiver.CHANNEL.equals(scheduled.optString("id")),
                 "real notification permission returned honest scheduled and inexact reminder status");
         phase("reminder-scheduled");
+        if(cancellation) { cancelReminderScenario(output,positive,started);return; }
         NotificationManager manager=getTargetContext().getSystemService(NotificationManager.class);
         StatusBarNotification delivered=null;deadline=SystemClock.elapsedRealtime()+80000;
         do {
@@ -555,6 +558,83 @@ public final class NativeRuntimeChecks extends Instrumentation {
                 &&rendered.getJSONObject("reminder").getJSONObject("result").optBoolean("scheduled"),
                 "rendered simulated fixture status matches real location and reminder results");
         settleDevicePage();output.putString("screenshot",capture("android-location-reminder.png"));
+        output.putString("result",delivered!=null?"PASS":"SCHEDULED_ONLY");
+    }
+    private String reminderToken() {
+        return getTargetContext().getSharedPreferences(ReminderReceiver.STORE,android.content.Context.MODE_PRIVATE).getString(ReminderReceiver.TOKEN,null);
+    }
+    private void requireReminderCleared(JSONObject positive, String action, int calls) throws Exception {
+        JSONObject entry=positive.getJSONObject(action),result=entry.getJSONObject("result");
+        check(entry.optInt("calls")==calls&&entry.isNull("error")&&result.optBoolean("cleared")
+                &&ReminderReceiver.CHANNEL.equals(result.optString("id")),"genuine "+action+" returned the fixed cleared reminder identity");
+        check(reminderToken()==null,"cancellation durably removed the active generation");
+        PendingIntent pending=PendingIntent.getBroadcast(getTargetContext(),ReminderReceiver.ID,
+                new Intent(getTargetContext(),ReminderReceiver.class).setAction(ReminderReceiver.ACTION),
+                PendingIntent.FLAG_NO_CREATE|PendingIntent.FLAG_IMMUTABLE);
+        check(pending==null,"fixed local reminder PendingIntent no longer exists");
+        check(getTargetContext().getSystemService(NotificationManager.class).getActiveNotifications().length==0,
+                "cancellation removed only the isolated app's active local notification");
+        inspect(()->{try{check(field("dialog")==null&&field("reminderReply")==null&&field("locationReply")==null,
+                "clear requested no permission or consent and started no unrelated location action");}
+            catch(Exception error){throw new IllegalStateException(error);}});
+        check(getTargetContext().checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)==PackageManager.PERMISSION_GRANTED,
+                "clear did not change the granted notification permission");
+    }
+    private void cancelReminderScenario(Bundle output, JSONObject beforeReload, long started) throws Exception {
+        String firstToken=reminderToken();long scheduledAt=SystemClock.elapsedRealtime();
+        check(firstToken!=null&&!firstToken.isEmpty(),"scheduled reminder persisted an opaque active generation");
+        output.putString("positiveReport",beforeReload.toString());
+        inspect(()->{try{((WebView)field("web")).reload();}catch(Exception error){throw new IllegalStateException(error);}});
+        SystemClock.sleep(200);configuredPage();requireVisibleNativePage();
+        JSONObject positive=devicePositive();
+        check("reminder-cancel".equals(positive.optString("scenario"))&&positive.getJSONObject("location").optInt("calls")==0
+                &&positive.getJSONObject("reminder").optInt("calls")==0&&firstToken.equals(reminderToken()),
+                "page reload kept the pending native reminder with fresh page action counters");
+        tapFixtureButton("cancel-before");positive=waitDeviceAction("cancelBefore");requireReminderCleared(positive,"cancelBefore",1);
+        check(SystemClock.elapsedRealtime()-scheduledAt<60000,"real clear completed before the original 60-second due time");
+        phase("reminder-cleared-before-due");
+        tapFixtureButton("cancel-before");positive=waitDeviceAction("cancelBefore",2);requireReminderCleared(positive,"cancelBefore",2);
+        JSONObject payload=positive.getJSONObject("reminderDelivered").getJSONObject("payload");
+        String title=payload.getString("title"),body=payload.getString("body");
+        check(title.startsWith("TEST ONLY delivered reminder ")&&body.equals("TEST ONLY local delivery cancellation check.")
+                &&payload.optInt("delaySeconds")==5,"replacement delivery content is isolated TEST ONLY five-second data");
+        tapFixtureButton("reminder-deliver");
+        acceptNativeConsent(R.string.reminder_title,R.string.reminder_button,"replacementConsentScreenshot","android-reminder-replacement-consent.png",output);
+        positive=waitDeviceAction("reminderDelivered");JSONObject scheduled=positive.getJSONObject("reminderDelivered").getJSONObject("result");
+        check(scheduled.optBoolean("scheduled")&&scheduled.optBoolean("inexact")&&ReminderReceiver.CHANNEL.equals(scheduled.optString("id")),
+                "genuine replacement scheduling returned honest inexact status");
+        check(reminderToken()!=null&&!firstToken.equals(reminderToken()),"new reminder generation differs from the canceled broadcast generation");
+        phase("reminder-delivery-scheduled");
+        NotificationManager manager=getTargetContext().getSystemService(NotificationManager.class);
+        StatusBarNotification delivered=null;long deadline=SystemClock.elapsedRealtime()+80000;
+        do {
+            for(StatusBarNotification notification:manager.getActiveNotifications()) {
+                Notification value=notification.getNotification();
+                if("app.miloroute".equals(notification.getPackageName())&&notification.getId()==ReminderReceiver.ID
+                        &&ReminderReceiver.CHANNEL.equals(value.getChannelId())&&title.equals(value.extras.getString(Notification.EXTRA_TITLE))
+                        &&body.equals(value.extras.getString(Notification.EXTRA_TEXT))&&notification.getPostTime()>=started
+                        &&value.contentIntent!=null&&"app.miloroute".equals(value.contentIntent.getCreatorPackage()))delivered=notification;
+            }
+            if(delivered==null)SystemClock.sleep(200);
+        }while(delivered==null&&SystemClock.elapsedRealtime()<deadline);
+        JSONObject delivery=new JSONObject().put("testOnly",true).put("scheduled",true).put("inexact",true)
+                .put("deliveryObserved",delivered!=null).put("observationSeconds",80).put("clearedBeforeDue",true).put("clearedAfterDelivery",false);
+        if(delivered!=null) {
+            check(delivered.getId()==ReminderReceiver.ID,"replacement local notification actually delivered without a forced receiver");
+            delivery.put("postTime",delivered.getPostTime()).put("channel",delivered.getNotification().getChannelId()).put("title",title).put("body",body);
+            tapFixtureButton("cancel-after");positive=waitDeviceAction("cancelAfter");requireReminderCleared(positive,"cancelAfter",1);
+            phase("reminder-cleared-after-delivery");
+            tapFixtureButton("cancel-after");positive=waitDeviceAction("cancelAfter",2);requireReminderCleared(positive,"cancelAfter",2);
+            delivery.put("clearedAfterDelivery",true);
+        }
+        output.putString("cancellationReport",positive.toString());output.putString("deliveryReport",delivery.toString());
+        output.putBoolean("deliveryObserved",delivered!=null);
+        JSONObject rendered=readPage("(() => {try{return JSON.parse(document.getElementById('status').textContent)}catch{return {}}})()");
+        check(rendered.getJSONObject("cancelBefore").optInt("calls")==2&&rendered.getJSONObject("cancelBefore").getJSONObject("result").optBoolean("cleared")
+                &&(!delivery.optBoolean("clearedAfterDelivery")||(rendered.getJSONObject("cancelAfter").optInt("calls")==2
+                &&rendered.getJSONObject("cancelAfter").getJSONObject("result").optBoolean("cleared"))),
+                "rendered TEST ONLY status matches genuine idempotent cancellation results");
+        settleDevicePage();output.putString("screenshot",capture("android-reminder-cancel.png"));
         output.putString("result",delivered!=null?"PASS":"SCHEDULED_ONLY");
     }
     private void configuredPage() throws Exception {
@@ -623,9 +703,10 @@ public final class NativeRuntimeChecks extends Instrumentation {
         Bundle result = new Bundle();
         try {
             String scenario = arguments.getString("scenario", "passive");
-            if (!"passive".equals(scenario) && !"share-return".equals(scenario) && !"location-reminder".equals(scenario)) throw new AssertionError("Unknown runtime scenario");
+            if (!"passive".equals(scenario) && !"share-return".equals(scenario) && !"location-reminder".equals(scenario) && !"reminder-cancel".equals(scenario)) throw new AssertionError("Unknown runtime scenario");
             if (!"passive".equals(scenario)) requirePositiveEnvironment();
-            if ("location-reminder".equals(scenario)) requireDeviceEnvironment();
+            if ("location-reminder".equals(scenario) || "reminder-cancel".equals(scenario)) requireDeviceEnvironment();
+            if ("reminder-cancel".equals(scenario)) check(Build.VERSION.SDK_INT==36,"reminder cancellation runs on the owned API36 emulator");
             activity = (MainActivity) startActivitySync(new Intent(getTargetContext(), MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             waitForIdleSync();
             if (BuildConfig.APP_ORIGIN.isEmpty()) {
@@ -635,8 +716,8 @@ public final class NativeRuntimeChecks extends Instrumentation {
                 inspect(() -> { try { check(field("status") instanceof View && ((View) field("status")).getVisibility() == View.VISIBLE, "unconfigured branded status is visible"); } catch (Exception error) { throw new IllegalStateException(error); } });
             } else configuredPage();
             passiveNativeState(); locations();
-            if ("location-reminder".equals(scenario)) {
-                locationReminder(result); result.putString("mode", "location-reminder-fixture");
+            if ("location-reminder".equals(scenario) || "reminder-cancel".equals(scenario)) {
+                locationReminder(result,"reminder-cancel".equals(scenario)); result.putString("mode", scenario+"-fixture");
                 result.putInt("checks", checks); finish(Activity.RESULT_OK, result); return;
             }
             if ("share-return".equals(scenario)) {

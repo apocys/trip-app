@@ -584,7 +584,7 @@ function initializeMobileExperience() {
     if(!result.ok)return null;const data=await result.json();const address=data.status==='ready'?data.candidates?.[0]:null;return address?{...address,label:`${t('currentLocation')} · ${t('nearPlace')} ${address.label}`.slice(0,240)}:null;
   },onLocation:(target,point)=>{if(target==='map')precisePlanner.focusUserLocation(point,point.accuracyMeters);else{precisePlanner.setPoint(target,point);precisePlanner.setUserLocation(point,point.accuracyMeters);}mobile.vibrate();},onFeedback:toast,onNotifications:renderAlerts,onBusy:busy=>{
     for(const id of ['use-location','map-locate']){/** @type {HTMLButtonElement} */(element(id)).disabled=busy;element(id).setAttribute('aria-busy',String(busy));}
-  }});
+  },onReminderBusy:busy=>{for(const id of ['native-reminder','native-clear-reminder']){/** @type {HTMLButtonElement} */(element(id)).disabled=busy;element(id).setAttribute('aria-busy',String(busy));}}});
   driving=createDrivingController({container:element('driving-ui'),t,getLanguage:()=>language,getSnapshot:()=>planningMode==='precise'?precisePlanner.snapshot():null,onMapState:value=>precisePlanner.setDrivingState(value),onMapRoute:route=>precisePlanner.setDrivingRoute(route),onMapFocus:()=>precisePlanner.focusDriving(),onFeedback:toast});
   renderAlerts(mobile.listNotifications());
   for(const id of ['use-location','map-locate'])element(id).addEventListener('click',()=>{void mobile.locate(id==='map-locate'?'map':'origin');});
@@ -595,13 +595,16 @@ function initializeMobileExperience() {
   element('swap-locations').addEventListener('click',()=>{mobile.cancelLocation();precisePlanner.swap();mobile.vibrate();});
   element('reset-form').addEventListener('click',()=>mobile.cancelLocation());
   element('sheet-toggle').addEventListener('click',()=>{setSheetExpanded(element('sheet-toggle').getAttribute('aria-expanded')!=='true');});
+  const refreshReminderActions=()=>{element('native-reminder').hidden=!mobile.canScheduleReminder();element('native-clear-reminder').hidden=!mobile.canClearReminder();element('enable-notifications').hidden=mobile.canScheduleReminder();};
+  window.addEventListener('miloroute-native-ready',refreshReminderActions);refreshReminderActions();
   const closeAlerts=()=>{element('notifications-panel').hidden=true;element('notifications-toggle').setAttribute('aria-expanded','false');element('notifications-toggle').focus();};
-  element('notifications-toggle').addEventListener('click',()=>{const opening=element('notifications-panel').hidden;element('notifications-panel').hidden=!opening;element('notifications-toggle').setAttribute('aria-expanded',String(opening));if(opening){mobile.markRead();element('notifications-close').focus();}});
+  element('notifications-toggle').addEventListener('click',()=>{const opening=element('notifications-panel').hidden;element('notifications-panel').hidden=!opening;element('notifications-toggle').setAttribute('aria-expanded',String(opening));if(opening){refreshReminderActions();mobile.markRead();element('notifications-close').focus();}});
   element('notifications-close').addEventListener('click',closeAlerts);
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!element('notifications-panel').hidden)closeAlerts();});
   element('clear-notifications').addEventListener('click',()=>mobile.clearNotifications());
-  element('enable-notifications').addEventListener('click',async()=>{const result=await mobile.requestSystemNotifications();element('native-reminder').hidden=result.status!=='requires-schedule';});
+  element('enable-notifications').addEventListener('click',async()=>{const result=await mobile.requestSystemNotifications();element('native-reminder').hidden=result.status!=='requires-schedule';refreshReminderActions();});
   element('native-reminder').addEventListener('click',()=>{void mobile.scheduleLocalNotification({title:'Miloroute',body:t('routeReadyBody'),delaySeconds:60});});
+  element('native-clear-reminder').addEventListener('click',()=>{void mobile.clearLocalReminder();});
   element('navigation-close').addEventListener('click',()=>/** @type {HTMLDialogElement} */(element('navigation-dialog')).close());
   document.querySelectorAll('[data-category]').forEach(button=>button.addEventListener('click',()=>{
     const category=/** @type {HTMLElement} */(button).dataset.category;activateDiscoveryMap(category==='fuel'||category==='charging'?category:'');

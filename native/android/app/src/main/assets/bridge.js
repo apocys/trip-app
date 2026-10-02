@@ -29,6 +29,7 @@
     platform: 'android', supports: Object.freeze(['location', 'share', 'notifications', 'haptics', 'external']),
     getLocation: () => invoke('location'), cancelLocation: () => invoke('cancelLocation'),
     share: payload => invoke('share', payload), notify: payload => invoke('notify', payload),
+    cancelReminder: () => invoke('cancelReminder'),
     haptic: () => invoke('haptic'), openExternal: payload => invoke('external', payload)
   };
   Object.defineProperty(window, 'MilorouteNative', {value: Object.freeze(methods), writable: false, configurable: false});

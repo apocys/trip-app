@@ -199,3 +199,26 @@ test('native notification permission denial remains actionable with localized An
  const h=harness({native:{supports:['notifications'],notify:async()=>{const error=new Error('Notifications désactivées');error.code='denied';throw error;}}});
  assert.equal((await h.controller.scheduleLocalNotification({title:'Trip',body:'Maps',delaySeconds:60})).status,'denied');assert.deepEqual(h.messages,['notificationsDenied']);
 });
+
+test('native reminder clearing is explicit, scoped and available after controller recreation',async()=>{
+ let calls=0;const native={supports:['notifications'],notify:async()=>({scheduled:true}),cancelReminder:async()=>{calls++;return {cleared:true,id:'miloroute.trip-reminder'};}};
+ const first=harness({native});assert.equal(calls,0);assert.equal(first.controller.canClearReminder(),true);assert.equal(first.controller.canScheduleReminder(),true);
+ first.controller.destroy();const reopened=harness({native});assert.equal(calls,0);
+ assert.deepEqual(await reopened.controller.clearLocalReminder(),{status:'cleared',id:'miloroute.trip-reminder'});assert.equal(calls,1);assert.equal(reopened.messages.at(-1),'reminderCleared');
+ assert.equal(reopened.data.has('miloroute.reminder'),false);
+});
+test('reminder actions serialize scheduling and clearing without misreporting unknown native results',async()=>{
+ let release,clears=0;const h=harness({native:{supports:['notifications'],notify:()=>new Promise(resolve=>{release=resolve;}),cancelReminder:async()=>{clears++;return {cleared:false,id:'miloroute.trip-reminder'};}}});
+ const pending=h.controller.scheduleLocalNotification({title:'Trip',body:'A reminder',delaySeconds:60});
+ assert.equal((await h.controller.clearLocalReminder()).status,'busy');assert.equal(clears,0);
+ release({scheduled:true,id:'miloroute.trip-reminder'});assert.equal((await pending).status,'scheduled');
+ assert.equal((await h.controller.clearLocalReminder()).status,'failed');assert.equal(h.messages.at(-1),'reminderClearFailed');
+ h.environment.native.cancelReminder=async()=>({cleared:true,id:'some-other-app'});assert.equal((await h.controller.clearLocalReminder()).status,'failed');
+});
+test('browser and older native shells do not pretend to cancel a scheduled native reminder',async()=>{
+ for(const native of [null,{supports:['notifications'],notify:async()=>({scheduled:true})},{supports:[],cancelReminder:async()=>({cleared:true,id:'miloroute.trip-reminder'})}]){
+  const h=harness({native});assert.equal(h.controller.canClearReminder(),false);assert.equal((await h.controller.clearLocalReminder()).status,'unsupported');
+ }
+ const h=harness({native:{supports:['notifications'],cancelReminder:async()=>{throw new Error('Native failed');}}});assert.equal((await h.controller.clearLocalReminder()).status,'failed');
+ h.controller.destroy();assert.equal((await h.controller.clearLocalReminder()).status,'cancelled');
+});

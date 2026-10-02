@@ -27,3 +27,12 @@ test('Device fixture script setup escapes closing tags',()=>{
 test('Native fixture server refuses unknown scenarios before creating HTTPS resources',async()=>{
   await assert.rejects(createShareFixture({key:null,cert:null,scenario:'production'}),/Unknown TEST ONLY/);
 });
+
+test('Reminder cancellation fixture separates pending cancellation, delivery and repeatable clear taps',()=>{
+ const page=deviceFixturePage('test-cancel','reminder-cancel'),setup=JSON.parse(page.match(/const setup=(.+);/)[1]);
+ assert.equal(setup.payload.delaySeconds,60);assert.equal(setup.deliveredPayload.delaySeconds,5);
+ assert.match(page,/scenario:'reminder-cancel'/);assert.match(page,/id="cancel-before" type="button">/);
+ assert.match(page,/id="cancel-after" type="button" hidden/);assert.match(page,/window\.MilorouteNative\.cancelReminder\(\)/);
+ assert.doesNotMatch(page.split('<script>')[0],/48\.8584|2\.2945/);
+ assert.throws(()=>deviceFixturePage('test','unexpected'),/Unknown TEST ONLY/);
+});
