@@ -143,3 +143,5 @@ Next acceptance items:
 - **P2:** expand shortlist coverage only within an explicit provider-cost allowance; distinguish sources discovered, shortlisted and actually compared.
 
 [Safe app updates and compact search feedback](APP-UPDATES.md) now keep installed updates waiting while any Miloroute tab is open, preserve unsaved inputs without reloading, and keep Milo/progress/Cancel visible during searches and draft generation on small phones. Signed Android/iOS background, restoration and keyboard acceptance remain required.
+
+Mobile editing/restoration stage: [simulator Safari and Chrome cache acceptance](MOBILE-EDITING.md) now verifies address/decimal rotation and restored waiting updates. Keep physical Android/iOS keyboards, standalone OS background suspension, signed WKWebView and trusted-host GPS/navigation on the release roadmap.

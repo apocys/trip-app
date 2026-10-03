@@ -1,0 +1,252 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project native/ios/Miloroute.xcodeproj -scheme MilorouteReminderQA -destination "platform=iOS Simulator,id=30CF67C4-6527-4FA8-9E45-702EE3ADFCF6" -derivedDataPath work/mobile-keyboard-ios-build -parallel-testing-enabled NO -resultBundlePath work/mobile-keyboard-ios/candidate2-accessory.xcresult "-only-testing:MilorouteReminderUITests/MobileKeyboardSafariUITests/testVisibleAddressAndDecimalKeyboardRotation" CODE_SIGNING_ALLOWED=NO
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Writing result bundle at path:
+	/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/mobile-keyboard-ios/candidate2-accessory.xcresult
+
+2026-10-03 13:08:13.187206+0200 MilorouteReminderUITests-Runner[14799:16426714] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-10-03 13:08:13.748.
+Test Suite 'MilorouteReminderUITests.xctest' started at 2026-10-03 13:08:13.749.
+Test Suite 'MobileKeyboardSafariUITests' started at 2026-10-03 13:08:13.749.
+Test Case '-[MilorouteReminderUITests.MobileKeyboardSafariUITests testVisibleAddressAndDecimalKeyboardRotation]' started.
+    t =     0.00s Start Test at 2026-10-03 13:08:13.749
+    t =     0.02s Set Up
+    t =     0.02s Setting device orientation to Portrait
+    t =     0.02s     Wait for com.apple.mobilesafari to idle
+    t =     0.03s Open com.apple.mobilesafari
+    t =     0.03s     Activate com.apple.mobilesafari
+    t =     0.04s         Wait for com.apple.mobilesafari to idle
+    t =     0.04s Waiting 2.0s for "xmark.circle.fill" Button to exist
+objc[14799]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10b024310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x109d0c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     1.05s     Checking `Expect predicate `existsNoRetry == 1` for object "xmark.circle.fill" Button`
+    t =     1.06s         Checking existence of `"xmark.circle.fill" Button`
+    t =     1.10s         Capturing element debug description
+    t =     2.04s     Checking `Expect predicate `existsNoRetry == 1` for object "xmark.circle.fill" Button`
+    t =     2.04s         Checking existence of `"xmark.circle.fill" Button`
+    t =     2.09s         Capturing element debug description
+    t =     2.09s     Checking existence of `"xmark.circle.fill" Button`
+    t =     2.12s Collecting debug information to assist test failure triage
+    t =     2.12s     Requesting snapshot of accessibility hierarchy for app with pid 1602
+    t =     2.18s Waiting 20.0s for "Starting point" SearchField to exist
+    t =     3.21s     Checking `Expect predicate `existsNoRetry == 1` for object "Starting point" SearchField`
+    t =     3.21s         Checking existence of `"Starting point" SearchField`
+    t =     3.25s Requesting snapshot of accessibility hierarchy for app with pid 1602
+    t =     3.68s Requesting snapshot of accessibility hierarchy for app with pid 1602
+    t =     3.74s Added attachment named '01-portrait-before-address-tree'
+    t =     3.74s Find the Application 'com.apple.mobilesafari'
+    t =     3.90s Added attachment named '01-portrait-before-address-screen'
+    t =     3.90s Tap "Starting point" SearchField
+    t =     3.90s     Wait for com.apple.mobilesafari to idle
+    t =     3.90s     Find the "Starting point" SearchField
+    t =     3.94s     Check for interrupting elements affecting "Starting point" SearchField
+    t =     3.98s     Synthesize event
+    t =     4.27s     Wait for com.apple.mobilesafari to idle
+    t =     5.48s Type 'Paris QA keyboard' into "Starting point" SearchField
+    t =     5.48s     Wait for com.apple.mobilesafari to idle
+    t =     5.48s     Find the "Starting point" SearchField
+    t =     5.53s     Check for interrupting elements affecting "Starting point" SearchField
+    t =     5.57s     Synthesize event
+    t =     6.05s     Wait for com.apple.mobilesafari to idle
+    t =     6.05s Waiting 5.0s for Keyboard (First Match) to exist
+    t =     7.09s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =     7.09s         Checking existence of `Keyboard (First Match)`
+    t =     7.11s Requesting snapshot of accessibility hierarchy for app with pid 1602
+    t =     7.54s Requesting snapshot of accessibility hierarchy for app with pid 1602
+    t =     7.61s Added attachment named '02-portrait-address-keyboard-tree'
+    t =     7.61s Find the Application 'com.apple.mobilesafari'
+    t =     7.72s Added attachment named '02-portrait-address-keyboard-screen'
+    t =     7.72s Requesting snapshot of accessibility hierarchy for app with pid 1602
+    t =     8.14s Requesting snapshot of accessibility hierarchy for app with pid 1602
+    t =     8.21s Added attachment named '02-portrait-address-visible-tree'
+    t =     8.21s Find the Application 'com.apple.mobilesafari'
+    t =     8.32s Added attachment named '02-portrait-address-visible-screen'
+    t =     8.32s Find the Keyboard (First Match)
+    t =     8.33s Checking existence of `"SystemInputAssistantView" Other`
+    t =     8.39s Find the "SystemInputAssistantView" Other
+    t =     8.46s Find the "SystemInputAssistantView" Other
+    t =     8.53s Get all elements bound by index for: Descendants matching type Toolbar
+    t =     8.55s Checking existence of `Button (First Match)`
+    t =     8.56s Find the Toolbar (Element at index 0)
+    t =     8.60s Find the "Toolbar" Toolbar
+    t =     8.63s Find the "Starting point" SearchField
+    t =     8.68s Find the "Starting point" SearchField
+    t =     8.73s Find the "Starting point" SearchField
+    t =     8.77s Setting device orientation to Landscape Left
+    t =     8.77s     Device orientation changed to Landscape Left
+    t =     8.84s     Interface orientation changed to Landscape Right
+    t =     8.84s     Wait for com.apple.mobilesafari to idle
+    t =    11.04s Requesting snapshot of accessibility hierarchy for app with pid 1602
+    t =    11.61s Requesting snapshot of accessibility hierarchy for app with pid 1602
+    t =    11.71s Added attachment named '03-landscape-address-keyboard-tree'
+    t =    11.71s Find the Application 'com.apple.mobilesafari'
+    t =    11.81s Added attachment named '03-landscape-address-keyboard-screen'
+    t =    11.81s Checking existence of `Keyboard (First Match)`
+    t =    11.82s Find the "Starting point" SearchField
+    t =    11.87s Requesting snapshot of accessibility hierarchy for app with pid 1602
+    t =    12.49s Requesting snapshot of accessibility hierarchy for app with pid 1602
+    t =    12.59s Added attachment named '03-landscape-address-visible-tree'
+    t =    12.59s Find the Application 'com.apple.mobilesafari'
+    t =    12.69s Added attachment named '03-landscape-address-visible-screen'
+    t =    12.69s Find the Keyboard (First Match)
+    t =    12.71s Checking existence of `"SystemInputAssistantView" Other`
+    t =    12.79s Find the "SystemInputAssistantView" Other
+    t =    12.90s Find the "SystemInputAssistantView" Other
+    t =    12.99s Get all elements bound by index for: Descendants matching type Toolbar
+    t =    13.03s Checking existence of `Button (First Match)`
+    t =    13.04s Find the Toolbar (Element at index 0)
+    t =    13.08s Find the "Toolbar" Toolbar
+    t =    13.12s Find the "Starting point" SearchField
+    t =    13.18s Find the "Starting point" SearchField
+    t =    13.24s Find the "Starting point" SearchField
+/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/native/ios/Tests/PlannerLocationUITests.swift:161: error: -[MilorouteReminderUITests.MobileKeyboardSafariUITests testVisibleAddressAndDecimalKeyboardRotation] : XCTAssertLessThanOrEqual failed: ("234.0") is greater than ("140.0") - Focused input must clear the actual OS keypad, prediction row and native form toolbar
+    t =    13.34s Setting device orientation to Portrait
+    t =    13.35s     Device orientation changed to Portrait
+    t =    13.43s     Interface orientation changed to Portrait
+    t =    13.43s     Wait for com.apple.mobilesafari to idle
+    t =    15.65s Requesting snapshot of accessibility hierarchy for app with pid 1602
+    t =    16.10s Requesting snapshot of accessibility hierarchy for app with pid 1602
+    t =    16.17s Added attachment named '04-return-portrait-address-keyboard-tree'
+    t =    16.17s Find the Application 'com.apple.mobilesafari'
+    t =    16.29s Added attachment named '04-return-portrait-address-keyboard-screen'
+    t =    16.31s Find the "Starting point" SearchField
+    t =    16.35s Checking existence of `Button (First Match)`
+    t =    16.37s Tap Button (First Match)
+    t =    16.37s     Wait for com.apple.mobilesafari to idle
+    t =    16.38s     Find the Button (First Match)
+    t =    16.40s     Check for interrupting elements affecting "OK" Button
+    t =    16.43s     Synthesize event
+    t =    16.72s     Wait for com.apple.mobilesafari to idle
+    t =    17.73s Requesting snapshot of accessibility hierarchy for app with pid 1602
+    t =    18.06s Requesting snapshot of accessibility hierarchy for app with pid 1602
+    t =    18.11s Added attachment named '05-address-keyboard-dismissed-tree'
+    t =    18.11s Find the Application 'com.apple.mobilesafari'
+    t =    18.21s Added attachment named '05-address-keyboard-dismissed-screen'
+    t =    18.21s Waiting 5.0s for Button (First Match) to exist
+    t =    19.25s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    19.25s         Checking existence of `Button (First Match)`
+    t =    19.29s Tap Button (First Match)
+    t =    19.30s     Wait for com.apple.mobilesafari to idle
+    t =    19.30s     Find the Button (First Match)
+    t =    19.33s     Check for interrupting elements affecting "Trip options 6 h/day · Petrol" Button
+    t =    19.36s     Synthesize event
+    t =    19.65s     Wait for com.apple.mobilesafari to idle
+    t =    19.65s Requesting snapshot of accessibility hierarchy for app with pid 1602
+    t =    20.14s Requesting snapshot of accessibility hierarchy for app with pid 1602
+    t =    20.21s Added attachment named '06-trip-options-tree'
+    t =    20.21s Find the Application 'com.apple.mobilesafari'
+    t =    20.31s Added attachment named '06-trip-options-screen'
+    t =    20.31s Waiting 5.0s for TextField (First Match) to exist
+    t =    21.35s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    21.35s         Checking existence of `TextField (First Match)`
+    t =    21.39s Tap TextField (First Match)
+    t =    21.39s     Wait for com.apple.mobilesafari to idle
+    t =    21.40s     Find the TextField (First Match)
+    t =    21.44s     Check for interrupting elements affecting "Trip budget Optional · blank for no limit" TextField
+    t =    21.47s     Synthesize event
+    t =    21.48s         Scroll element to visible
+    t =    21.48s         Find the "Trip budget Optional · blank for no limit" TextField
+    t =    21.52s         Computed hit point {201, 417} after scrolling to visible
+    t =    21.81s     Wait for com.apple.mobilesafari to idle
+    t =    23.22s Type '1200.50' into "Trip budget Optional · blank for no limit" TextField
+    t =    23.22s     Wait for com.apple.mobilesafari to idle
+    t =    23.22s     Find the "Trip budget Optional · blank for no limit" TextField
+    t =    23.29s     Check for interrupting elements affecting "Trip budget Optional · blank for no limit" TextField
+    t =    23.33s     Synthesize event
+    t =    23.64s     Wait for com.apple.mobilesafari to idle
+    t =    23.65s Waiting 5.0s for Keyboard (First Match) to exist
+    t =    24.68s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =    24.69s         Checking existence of `Keyboard (First Match)`
+    t =    24.70s Requesting snapshot of accessibility hierarchy for app with pid 1602
+    t =    25.06s Requesting snapshot of accessibility hierarchy for app with pid 1602
+    t =    25.14s Added attachment named '07-portrait-budget-keyboard-tree'
+    t =    25.14s Find the Application 'com.apple.mobilesafari'
+    t =    25.25s Added attachment named '07-portrait-budget-keyboard-screen'
+    t =    25.25s Requesting snapshot of accessibility hierarchy for app with pid 1602
+    t =    25.64s Requesting snapshot of accessibility hierarchy for app with pid 1602
+    t =    25.74s Added attachment named '07-portrait-budget-visible-tree'
+    t =    25.74s Find the Application 'com.apple.mobilesafari'
+    t =    25.85s Added attachment named '07-portrait-budget-visible-screen'
+    t =    25.85s Find the Keyboard (First Match)
+    t =    25.85s Checking existence of `"SystemInputAssistantView" Other`
+    t =    25.92s Get all elements bound by index for: Descendants matching type Toolbar
+    t =    25.96s Checking existence of `Button (First Match)`
+    t =    25.97s Find the Toolbar (Element at index 0)
+    t =    26.01s Find the "Toolbar" Toolbar
+    t =    26.04s Find the "Trip budget Optional · blank for no limit" TextField
+    t =    26.09s Find the "Trip budget Optional · blank for no limit" TextField
+    t =    26.15s Find the "Trip budget Optional · blank for no limit" TextField
+    t =    26.20s Setting device orientation to Landscape Left
+    t =    26.20s     Device orientation changed to Landscape Left
+    t =    26.27s     Interface orientation changed to Landscape Right
+    t =    26.27s     Wait for com.apple.mobilesafari to idle
+    t =    28.46s Requesting snapshot of accessibility hierarchy for app with pid 1602
+    t =    29.03s Requesting snapshot of accessibility hierarchy for app with pid 1602
+    t =    29.13s Added attachment named '08-landscape-budget-keyboard-tree'
+    t =    29.13s Find the Application 'com.apple.mobilesafari'
+    t =    29.24s Added attachment named '08-landscape-budget-keyboard-screen'
+    t =    29.24s Checking existence of `Keyboard (First Match)`
+    t =    29.25s Find the "Trip budget Optional · blank for no limit" TextField
+    t =    29.31s Requesting snapshot of accessibility hierarchy for app with pid 1602
+    t =    29.86s Requesting snapshot of accessibility hierarchy for app with pid 1602
+    t =    29.97s Added attachment named '08-landscape-budget-visible-tree'
+    t =    29.97s Find the Application 'com.apple.mobilesafari'
+    t =    30.08s Added attachment named '08-landscape-budget-visible-screen'
+    t =    30.08s Find the Keyboard (First Match)
+    t =    30.09s Checking existence of `"SystemInputAssistantView" Other`
+    t =    30.16s Get all elements bound by index for: Descendants matching type Toolbar
+    t =    30.20s Checking existence of `Button (First Match)`
+    t =    30.21s Find the Toolbar (Element at index 0)
+    t =    30.26s Find the "Toolbar" Toolbar
+    t =    30.30s Find the "Trip budget Optional · blank for no limit" TextField
+    t =    30.38s Find the "Trip budget Optional · blank for no limit" TextField
+    t =    30.47s Find the "Trip budget Optional · blank for no limit" TextField
+/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/native/ios/Tests/PlannerLocationUITests.swift:161: error: -[MilorouteReminderUITests.MobileKeyboardSafariUITests testVisibleAddressAndDecimalKeyboardRotation] : XCTAssertLessThanOrEqual failed: ("236.0") is greater than ("184.0") - Focused input must clear the actual OS keypad, prediction row and native form toolbar
+    t =    30.60s Setting device orientation to Portrait
+    t =    30.60s     Device orientation changed to Portrait
+    t =    30.66s     Interface orientation changed to Portrait
+    t =    30.66s     Wait for com.apple.mobilesafari to idle
+    t =    32.81s Requesting snapshot of accessibility hierarchy for app with pid 1602
+    t =    33.33s Requesting snapshot of accessibility hierarchy for app with pid 1602
+    t =    33.41s Added attachment named '09-return-portrait-budget-keyboard-tree'
+    t =    33.41s Find the Application 'com.apple.mobilesafari'
+    t =    33.52s Added attachment named '09-return-portrait-budget-keyboard-screen'
+    t =    33.52s Find the "Trip budget Optional · blank for no limit" TextField
+    t =    33.56s Find the "Starting point" SearchField
+    t =    33.61s Checking existence of `"OK" Button`
+    t =    33.63s Tap "OK" Button
+    t =    33.63s     Wait for com.apple.mobilesafari to idle
+    t =    33.63s     Find the "OK" Button
+    t =    33.65s     Check for interrupting elements affecting "OK" Button
+    t =    33.68s     Synthesize event
+    t =    33.97s     Wait for com.apple.mobilesafari to idle
+    t =    34.20s Requesting snapshot of accessibility hierarchy for app with pid 1602
+    t =    34.70s Requesting snapshot of accessibility hierarchy for app with pid 1602
+    t =    34.79s Added attachment named '10-budget-keyboard-dismissed-tree'
+    t =    34.79s Find the Application 'com.apple.mobilesafari'
+    t =    34.90s Added attachment named '10-budget-keyboard-dismissed-screen'
+    t =    34.90s Tear Down
+Test Case '-[MilorouteReminderUITests.MobileKeyboardSafariUITests testVisibleAddressAndDecimalKeyboardRotation]' failed (35.092 seconds).
+Test Suite 'MobileKeyboardSafariUITests' failed at 2026-10-03 13:08:48.842.
+	 Executed 1 test, with 2 failures (0 unexpected) in 35.092 (35.093) seconds
+Test Suite 'MilorouteReminderUITests.xctest' failed at 2026-10-03 13:08:48.843.
+	 Executed 1 test, with 2 failures (0 unexpected) in 35.092 (35.094) seconds
+Test Suite 'Selected tests' failed at 2026-10-03 13:08:48.843.
+	 Executed 1 test, with 2 failures (0 unexpected) in 35.092 (35.095) seconds
+2026-10-03 13:09:03.823 xcodebuild[14756:16426556] [MT] IDETestOperationsObserverDebug: 51.802 elapsed -- Testing started completed.
+2026-10-03 13:09:03.823 xcodebuild[14756:16426556] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-10-03 13:09:03.823 xcodebuild[14756:16426556] [MT] IDETestOperationsObserverDebug: 51.802 sec, +51.802 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/mobile-keyboard-ios/candidate2-accessory.xcresult
+
+Failing tests:
+	MobileKeyboardSafariUITests.testVisibleAddressAndDecimalKeyboardRotation()
+	MobileKeyboardSafariUITests.testVisibleAddressAndDecimalKeyboardRotation()
+
+** TEST EXECUTE FAILED **
+
+Testing started

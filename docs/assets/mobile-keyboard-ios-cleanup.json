@@ -1,0 +1,25 @@
+{
+  "testOnly": true,
+  "checkedAt": "2026-10-03T11:15:12.785244+00:00",
+  "ownedSimulator": "30CF67C4-6527-4FA8-9E45-702EE3ADFCF6",
+  "ownedName": "Miloroute keyboard disposable QA 20261003",
+  "ownedSimulatorShutdown": true,
+  "ownedSimulatorDeleted": true,
+  "protectedSimulator": "497240E0-8480-4193-A7F3-29D237D2021D",
+  "protectedStillBooted": true,
+  "onlyExactOwnedUDIDMutated": true,
+  "preexistingDeviceIDsPreserved": true,
+  "fixturePortsClosed": {
+    "60185": true,
+    "64486": true,
+    "64680": true,
+    "65485": true,
+    "50067": true,
+    "50417": true,
+    "50951": true
+  },
+  "physicalDeviceCommandsPerformed": false,
+  "trustCommandsPerformed": false,
+  "permissionControlsTouched": false,
+  "evidencePreserved": "baseline/candidate/final XCTest bundles, screenshots, telemetry, manifests and reports remain under work/mobile-keyboard-ios"
+}

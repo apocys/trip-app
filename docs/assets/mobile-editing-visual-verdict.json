@@ -1,0 +1,11 @@
+{
+  "score": 95,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Wide touch landscape temporarily gives focused address/budget editing the header space; the header returns on blur.",
+    "Address autocorrection and prediction assistance are disabled; text and44px targets remain readable."
+  ],
+  "suggestions": [],
+  "reasoning": "Actual Safari screenshots show the full address and decimal budget above native navigation/prediction/keypad surfaces, preserving the compact map-first styling."
+}

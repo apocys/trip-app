@@ -17,3 +17,9 @@ The installed-worker acceptance runs Chromium against the actual server and a te
 ## Follow-up
 
 Verify the waiting/update experience in installed Android and iOS apps with real background/foreground transitions, browser restoration and device keyboard behavior. Add explicit checkpoint recovery only if it preserves traveller privacy, distinguishes historical assumptions from current source authority and covers all trip-specific declarations. No immediate activation or automatic reload should be added without that proof.
+
+## Cached-page restoration and short-screen editing · 3 October 2026
+
+The update observer now detaches worker listeners while a page is cached and reattaches on restoration/foreground visibility. Permanent closure performs full cleanup. Two genuine back/forward restorations in an isolated Chrome profile preserve the document, raw trip fields and focus; an update installed while cached becomes visible on return and remains waiting. Native hidden freeze/resume events are recorded. This does not establish standalone OS app suspension or signed-device behavior.
+
+[Current mobile and restoration evidence](MOBILE-EDITING.md) adds actual Safari address/decimal keyboard acceptance, short landscape search controls and full trip regression coverage. The v106 shell includes the mobile focus helper; its 151 assets are verified against source, build and both isolated built servers. No forced activation, automatic reload or source-ticket persistence was added.

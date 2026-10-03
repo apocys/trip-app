@@ -73,3 +73,14 @@ html,body{height:100%;overflow:hidden}body{background:#dfe8d9}button,input,selec
 /* Waiting updates never cover an open trip or force it to reload. */
 .app-update-ready{position:absolute;top:100%;left:0;width:100%;min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--green-soft);color:var(--green);font-size:12px;font-weight:700;z-index:20}.app-update-ready .icon{width:18px;height:18px}.app-update-ready:hover{background:#e1ebdb}body[data-app-update=ready] .site-header{margin-bottom:44px}body[data-app-update=ready] .workspace{height:calc(100dvh - 112px)}
 @media(max-width:800px){body[data-app-update=ready] .workspace{height:calc(100dvh - 102px)}}
+
+/* Touch devices keep readable field text when rotation crosses the desktop breakpoint. */
+@media(pointer:coarse){.address-line input,.preference-body input,.preference-body select{font-size:16px}.address-line input{min-height:44px}.lookup-button{width:44px;height:44px;min-width:44px;min-height:44px}}
+
+/* Leave room for Safari toolbar and keyboard when a touch phone rotates. */
+@media(pointer:coarse) and (min-width:801px) and (max-height:430px){.journey-sidebar{top:4px}}
+
+@media(pointer:coarse) and (min-width:801px) and (max-height:430px){
+ body:has(.journey-sidebar input:is([type=search],[type=text],[type=number]):focus) .site-header{display:none}
+ body:has(.journey-sidebar input:is([type=search],[type=text],[type=number]):focus) .workspace{height:100dvh}
+}

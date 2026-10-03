@@ -114,3 +114,101 @@ final class PlannerLocationUITests: XCTestCase {
         attach("08-return-to-planner")
     }
 }
+
+// TEST ONLY: genuine Safari software keyboard and device rotation; no native permissions.
+@MainActor
+final class MobileKeyboardSafariUITests: XCTestCase {
+    private let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+
+    private func record(_ name: String) {
+        let tree = XCTAttachment(string: safari.debugDescription)
+        tree.name = name + "-tree"
+        tree.lifetime = .keepAlways
+        add(tree)
+        let screen = XCTAttachment(screenshot: safari.screenshot())
+        screen.name = name + "-screen"
+        screen.lifetime = .keepAlways
+        add(screen)
+    }
+
+    private func rotate(_ orientation: UIDeviceOrientation, _ name: String) {
+        XCUIDevice.shared.orientation = orientation
+        Thread.sleep(forTimeInterval: 2)
+        record(name)
+    }
+
+    func testActualAddressAndDecimalKeyboardRotation() throws {
+        try keyboardScenario(requireVisible: false)
+    }
+
+    func testVisibleAddressAndDecimalKeyboardRotation() throws {
+        try keyboardScenario(requireVisible: true)
+    }
+
+    private func checkVisible(_ field: XCUIElement, _ name: String) {
+        record(name)
+        let keyboard = safari.keyboards.firstMatch
+        var surfaceTop = keyboard.frame.minY
+        let prediction = safari.otherElements["SystemInputAssistantView"]
+        if prediction.exists && prediction.frame.height > 0 { surfaceTop = min(surfaceTop, prediction.frame.minY) }
+        // Safari's native Previous/Next/Done toolbar also obscures inputs above the keypad.
+        for toolbar in safari.toolbars.allElementsBoundByIndex {
+            let done = toolbar.buttons.matching(NSPredicate(format: "label IN %@", ["Done", "OK", "Terminé"])).firstMatch
+            if done.exists && toolbar.frame.height > 0 { surfaceTop = min(surfaceTop, toolbar.frame.minY) }
+        }
+        XCTAssertGreaterThanOrEqual(field.frame.height, 44, "Focused input needs a 44pt touch target")
+        XCTAssertGreaterThanOrEqual(field.frame.minY, 0)
+        XCTAssertLessThanOrEqual(field.frame.maxY, surfaceTop, "Focused input must clear the actual OS keypad, prediction row and native form toolbar")
+    }
+
+    private func keyboardScenario(requireVisible: Bool) throws {
+        continueAfterFailure = requireVisible
+        XCUIDevice.shared.orientation = .portrait
+        safari.activate()
+        // A fresh Safari may show its own first-use tip; dismiss only that popover.
+        let tip = safari.popovers.buttons["xmark.circle.fill"]
+        if tip.waitForExistence(timeout: 2) { tip.tap() }
+        let origin = safari.searchFields["Starting point"]
+        XCTAssertTrue(origin.waitForExistence(timeout: 20))
+        record("01-portrait-before-address")
+        origin.tap()
+        origin.typeText("Paris QA keyboard")
+        XCTAssertTrue(safari.keyboards.firstMatch.waitForExistence(timeout: 5), "Require real OS software keyboard")
+        record("02-portrait-address-keyboard")
+        if requireVisible { checkVisible(origin, "02-portrait-address-visible") }
+        rotate(.landscapeLeft, "03-landscape-address-keyboard")
+        XCTAssertTrue(safari.keyboards.firstMatch.exists)
+        XCTAssertEqual(origin.value as? String, "Paris QA keyboard")
+        if requireVisible { checkVisible(origin, "03-landscape-address-visible") }
+        rotate(.portrait, "04-return-portrait-address-keyboard")
+        XCTAssertEqual(origin.value as? String, "Paris QA keyboard")
+
+        let done = safari.buttons.matching(NSPredicate(format: "label IN %@", ["Done", "OK", "Terminé"])).firstMatch
+        if done.exists { done.tap() }
+        else {
+            let search = safari.keyboards.buttons.matching(NSPredicate(format: "label IN %@", ["Search", "Rechercher", "rechercher"])).firstMatch
+            if search.exists { search.tap() }
+        }
+        record("05-address-keyboard-dismissed")
+        let options = safari.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Trip options")).firstMatch
+        XCTAssertTrue(options.waitForExistence(timeout: 5))
+        options.tap()
+        record("06-trip-options")
+        let budget = safari.textFields.matching(NSPredicate(format: "label BEGINSWITH %@", "Trip budget")).firstMatch
+        XCTAssertTrue(budget.waitForExistence(timeout: 5))
+        budget.tap()
+        budget.typeText("1200.50")
+        XCTAssertTrue(safari.keyboards.firstMatch.waitForExistence(timeout: 5))
+        record("07-portrait-budget-keyboard")
+        if requireVisible { checkVisible(budget, "07-portrait-budget-visible") }
+        rotate(.landscapeLeft, "08-landscape-budget-keyboard")
+        XCTAssertTrue(safari.keyboards.firstMatch.exists)
+        XCTAssertEqual(budget.value as? String, "1200.50")
+        if requireVisible { checkVisible(budget, "08-landscape-budget-visible") }
+        rotate(.portrait, "09-return-portrait-budget-keyboard")
+        XCTAssertEqual(budget.value as? String, "1200.50")
+        XCTAssertEqual(origin.value as? String, "Paris QA keyboard")
+        if done.exists { done.tap() }
+        record("10-budget-keyboard-dismissed")
+    }
+}

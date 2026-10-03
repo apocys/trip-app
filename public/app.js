@@ -1,4 +1,5 @@
 import {observeAppUpdates} from './app-updates.mjs';
+import {createMobileFieldFocus} from './mobile-field-focus.mjs';
 import {googleVenueButton} from './google-venue-link.mjs';
 import {createGoogleVenueDetails} from './google-venue-details-ui.mjs';
 import {createMealRoadSearch} from './meal-road-search-ui.mjs';
@@ -761,11 +762,10 @@ element('install-app').addEventListener('click',async() => { if (installEvent) {
 element('app-update-ready').addEventListener('click',()=>toast(t('appUpdateHint')));
 if ('serviceWorker' in navigator) {
   void navigator.serviceWorker.register('/sw.js').then(registration=>{
-    const updates=observeAppUpdates(registration,{onChange:({pending})=>{
+    observeAppUpdates(registration,{onChange:({pending})=>{
       element('app-update-ready').hidden=!pending;
       if(pending)document.body.dataset.appUpdate='ready';else delete document.body.dataset.appUpdate;
     }});
-    window.addEventListener('pagehide',()=>updates.destroy(),{once:true});
   }).catch(()=>{});
 }
 control('departureDate').value = defaultDate();
@@ -797,6 +797,7 @@ travellerProfile=createTravellerProfile({buttons:[element('traveller-profile-but
   showView('planner');const panel=/** @type {HTMLDetailsElement} */(element('trip-preferences'));panel.open=true;panel.scrollIntoView({block:'center',behavior:'auto'});control('vehicle').focus({preventScroll:true});
 },onFeedback:message=>toast(message)});
 initializeMobileExperience();
+createMobileFieldFocus();
 if(matchMedia('(max-width:800px)').matches)setSheetExpanded(false);
 
 function setSheetExpanded(expanded) {

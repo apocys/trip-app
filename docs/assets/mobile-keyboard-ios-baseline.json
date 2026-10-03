@@ -1,0 +1,150 @@
+{
+  "testOnly": true,
+  "scope": "Actual iOS26.5 simulator Safari software keyboards and rotations; passive same-origin telemetry in frozen public mirror. No physical phone or signed WKWebView acceptance.",
+  "ownedSimulator": "30CF67C4-6527-4FA8-9E45-702EE3ADFCF6",
+  "baselineObservationTest": "PASS:1test/0failures/28.349sec",
+  "rawAddress": "Paris QA keyboard",
+  "rawBudget": "1200.50",
+  "samePageInstance": true,
+  "observedVisualViewportScales": [
+    1
+  ],
+  "snapshots": {
+    "location-origin-portrait": {
+      "reason": "observation",
+      "inner": {
+        "width": 402,
+        "height": 714
+      },
+      "viewport": {
+        "width": 402,
+        "height": 377,
+        "scale": 1,
+        "offsetTop": 0,
+        "offsetLeft": 0
+      },
+      "active": {
+        "id": "location-origin",
+        "value": "Paris QA keyboard",
+        "font": "16px",
+        "rect": {
+          "x": 53,
+          "y": 145,
+          "width": 219,
+          "height": 40,
+          "bottom": 185,
+          "right": 272
+        }
+      },
+      "values": {
+        "origin": "Paris QA keyboard",
+        "budget": ""
+      }
+    },
+    "location-origin-landscape": {
+      "reason": "observation",
+      "inner": {
+        "width": 874,
+        "height": 338
+      },
+      "viewport": {
+        "width": 874,
+        "height": 34,
+        "scale": 1,
+        "offsetTop": 0,
+        "offsetLeft": 0
+      },
+      "active": {
+        "id": "location-origin",
+        "value": "Paris QA keyboard",
+        "font": "14px",
+        "rect": {
+          "x": 66,
+          "y": 175,
+          "width": 193,
+          "height": 41,
+          "bottom": 216,
+          "right": 259
+        }
+      },
+      "values": {
+        "origin": "Paris QA keyboard",
+        "budget": ""
+      }
+    },
+    "trip-budget-portrait": {
+      "reason": "observation",
+      "inner": {
+        "width": 402,
+        "height": 714
+      },
+      "viewport": {
+        "width": 402,
+        "height": 408,
+        "scale": 1,
+        "offsetTop": 0,
+        "offsetLeft": 0
+      },
+      "active": {
+        "id": "trip-budget",
+        "value": "1200.50",
+        "font": "16px",
+        "rect": {
+          "x": 28,
+          "y": 332,
+          "width": 346,
+          "height": 46,
+          "bottom": 378,
+          "right": 374
+        }
+      },
+      "values": {
+        "origin": "Paris QA keyboard",
+        "budget": "1200.50"
+      }
+    },
+    "trip-budget-landscape": {
+      "reason": "observation",
+      "inner": {
+        "width": 874,
+        "height": 338
+      },
+      "viewport": {
+        "width": 874,
+        "height": 82,
+        "scale": 1,
+        "offsetTop": 0,
+        "offsetLeft": 0
+      },
+      "active": {
+        "id": "trip-budget",
+        "value": "1200.50",
+        "font": "14px",
+        "rect": {
+          "x": 38,
+          "y": 147,
+          "width": 306,
+          "height": 44,
+          "bottom": 191,
+          "right": 344
+        }
+      },
+      "values": {
+        "origin": "Paris QA keyboard",
+        "budget": "1200.50"
+      }
+    }
+  },
+  "visibilityGate": "FAIL from actual measured frames: address height40pt portrait/41pt landscape; landscape addressy239..280 under actual OSkeyboardtop238; budgety211..255 overlaps keyboard17pt. Observation test only checks keyboard and retained text.",
+  "nativeKeyboardLandscape": {
+    "top": 238,
+    "height": 162
+  },
+  "evidence": [
+    "baseline.xcresult",
+    "baseline.log",
+    "baseline-telemetry.json",
+    "baseline-manifest.json",
+    "baseline-attachments/manifest.json"
+  ]
+}

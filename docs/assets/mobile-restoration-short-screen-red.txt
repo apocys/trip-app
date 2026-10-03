@@ -1,0 +1,99 @@
+PASS source held loading EN/FR portrait, landscape and short screen preserves declarations/focus/authority without requests
+PASS Held source fee revokes whole fresh fuel batch
+PASS generation held loading EN/FR portrait, landscape and short screen preserves declarations/focus/authority without requests
+PASS Held route service revokes whole fresh fuel batch
+PASS Numeric field remains focused and reachable after EN/FR landscape and short portrait resizing; metadata stays available
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'AssertionError [ERR_ASSERTION]: {"phase":"source","language":"en","width":844,"height":390,"name":"footer","box":{"top":104,"bottom":447.5,"left":222,"right":622,"width":400,"height":343.5}}',
++   'AssertionError [ERR_ASSERTION]: {"phase":"source","language":"en","width":844,"height":390,"name":"disclosure","box":{"top":389.5,"bottom":433.5,"left":240,"right":604,"width":364,"height":44}}',
++   'AssertionError [ERR_ASSERTION]: body retains space for a numeric field: {"phase":"source","language":"en","width":844,"height":390,"body":{"top":88,"bottom":104,"left":222,"right":622,"width":400,"height":16}}',
++   'AssertionError [ERR_ASSERTION]: {"phase":"source","language":"en","width":700,"height":320,"name":"footer","box":{"top":104,"bottom":447.5,"left":150,"right":550,"width":400,"height":343.5}}',
++   'AssertionError [ERR_ASSERTION]: {"phase":"source","language":"en","width":700,"height":320,"name":"cancel","box":{"top":305,"bottom":349,"left":168,"right":532,"width":364,"height":44}}',
++   'AssertionError [ERR_ASSERTION]: {"phase":"source","language":"en","width":700,"height":320,"name":"disclosure","box":{"top":389.5,"bottom":433.5,"left":168,"right":532,"width":364,"height":44}}',
++   'AssertionError [ERR_ASSERTION]: {"phase":"source","language":"en","width":700,"height":320,"name":"allowance","box":{"top":357,"bottom":381.5,"left":168,"right":532,"width":364,"height":24.5}}',
++   'AssertionError [ERR_ASSERTION]: body retains space for a numeric field: {"phase":"source","language":"en","width":700,"height":320,"body":{"top":88,"bottom":104,"left":150,"right":550,"width":400,"height":16}}',
++   'AssertionError [ERR_ASSERTION]: body retains space for a numeric field: {"phase":"source","language":"en","width":390,"height":480,"body":{"top":88,"bottom":124.5,"left":12,"right":378,"width":366,"height":36.5}}',
++   'AssertionError [ERR_ASSERTION]: {"phase":"source","language":"fr","width":844,"height":390,"name":"footer","box":{"top":104,"bottom":447.5,"left":222,"right":622,"width":400,"height":343.5}}',
++   'AssertionError [ERR_ASSERTION]: {"phase":"source","language":"fr","width":844,"height":390,"name":"disclosure","box":{"top":389.5,"bottom":433.5,"left":240,"right":604,"width":364,"height":44}}',
++   'AssertionError [ERR_ASSERTION]: body retains space for a numeric field: {"phase":"source","language":"fr","width":844,"height":390,"body":{"top":88,"bottom":104,"left":222,"right":622,"width":400,"height":16}}',
++   'AssertionError [ERR_ASSERTION]: {"phase":"source","language":"fr","width":700,"height":320,"name":"footer","box":{"top":104,"bottom":447.5,"left":150,"right":550,"width":400,"height":343.5}}',
++   'AssertionError [ERR_ASSERTION]: {"phase":"source","language":"fr","width":700,"height":320,"name":"cancel","box":{"top":305,"bottom":349,"left":168,"right":532,"width":364,"height":44}}',
++   'AssertionError [ERR_ASSERTION]: {"phase":"source","language":"fr","width":700,"height":320,"name":"disclosure","box":{"top":389.5,"bottom":433.5,"left":168,"right":532,"width":364,"height":44}}',
++   'AssertionError [ERR_ASSERTION]: {"phase":"source","language":"fr","width":700,"height":320,"name":"allowance","box":{"top":357,"bottom":381.5,"left":168,"right":532,"width":364,"height":24.5}}',
++   'AssertionError [ERR_ASSERTION]: body retains space for a numeric field: {"phase":"source","language":"fr","width":700,"height":320,"body":{"top":88,"bottom":104,"left":150,"right":550,"width":400,"height":16}}',
++   'AssertionError [ERR_ASSERTION]: body retains space for a numeric field: {"phase":"source","language":"fr","width":390,"height":480,"body":{"top":88,"bottom":124.5,"left":12,"right":378,"width":366,"height":36.5}}',
++   'AssertionError [ERR_ASSERTION]: {"phase":"generation","language":"en","width":844,"height":390,"name":"footer","box":{"top":104,"bottom":395.5,"left":222,"right":622,"width":400,"height":291.5}}',
++   'AssertionError [ERR_ASSERTION]: body retains space for a numeric field: {"phase":"generation","language":"en","width":844,"height":390,"body":{"top":88,"bottom":104,"left":222,"right":622,"width":400,"height":16}}',
++   'AssertionError [ERR_ASSERTION]: {"phase":"generation","language":"en","width":700,"height":320,"name":"footer","box":{"top":104,"bottom":395.5,"left":150,"right":550,"width":400,"height":291.5}}',
++   'AssertionError [ERR_ASSERTION]: {"phase":"generation","language":"en","width":700,"height":320,"name":"disclosure","box":{"top":337.5,"bottom":381.5,"left":168,"right":532,"width":364,"height":44}}',
++   'AssertionError [ERR_ASSERTION]: {"phase":"generation","language":"en","width":700,"height":320,"name":"allowance","box":{"top":305,"bottom":329.5,"left":168,"right":532,"width":364,"height":24.5}}',
++   'AssertionError [ERR_ASSERTION]: body retains space for a numeric field: {"phase":"generation","language":"en","width":700,"height":320,"body":{"top":88,"bottom":104,"left":150,"right":550,"width":400,"height":16}}',
++   'AssertionError [ERR_ASSERTION]: {"phase":"generation","language":"fr","width":844,"height":390,"name":"footer","box":{"top":104,"bottom":395.5,"left":222,"right":622,"width":400,"height":291.5}}',
++   'AssertionError [ERR_ASSERTION]: body retains space for a numeric field: {"phase":"generation","language":"fr","width":844,"height":390,"body":{"top":88,"bottom":104,"left":222,"right":622,"width":400,"height":16}}',
++   'AssertionError [ERR_ASSERTION]: {"phase":"generation","language":"fr","width":700,"height":320,"name":"footer","box":{"top":104,"bottom":395.5,"left":150,"right":550,"width":400,"height":291.5}}',
++   'AssertionError [ERR_ASSERTION]: {"phase":"generation","language":"fr","width":700,"height":320,"name":"disclosure","box":{"top":337.5,"bottom":381.5,"left":168,"right":532,"width":364,"height":44}}',
++   'AssertionError [ERR_ASSERTION]: {"phase":"generation","language":"fr","width":700,"height":320,"name":"allowance","box":{"top":305,"bottom":329.5,"left":168,"right":532,"width":364,"height":24.5}}',
++   'AssertionError [ERR_ASSERTION]: body retains space for a numeric field: {"phase":"generation","language":"fr","width":700,"height":320,"body":{"top":88,"bottom":104,"left":150,"right":550,"width":400,"height":16}}',
++   'AssertionError [ERR_ASSERTION]: numeric field reachable inside scrolling body',
++   'AssertionError [ERR_ASSERTION]: {"language":"en","width":700,"height":320,"name":"disclosure","box":{"top":311.5,"bottom":355.5,"left":168,"right":532,"width":364,"height":44}}',
++   'AssertionError [ERR_ASSERTION]: numeric field reachable inside scrolling body',
++   'AssertionError [ERR_ASSERTION]: numeric field reachable inside scrolling body',
++   'AssertionError [ERR_ASSERTION]: {"language":"fr","width":700,"height":320,"name":"disclosure","box":{"top":311.5,"bottom":355.5,"left":168,"right":532,"width":364,"height":44}}',
++   'AssertionError [ERR_ASSERTION]: numeric field reachable inside scrolling body'
++ ]
+- []
+
+    at file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/easy-fuel-drafts-browser-check.mjs:68:9 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'AssertionError [ERR_ASSERTION]: {"phase":"source","language":"en","width":844,"height":390,"name":"footer","box":{"top":104,"bottom":447.5,"left":222,"right":622,"width":400,"height":343.5}}',
+    'AssertionError [ERR_ASSERTION]: {"phase":"source","language":"en","width":844,"height":390,"name":"disclosure","box":{"top":389.5,"bottom":433.5,"left":240,"right":604,"width":364,"height":44}}',
+    'AssertionError [ERR_ASSERTION]: body retains space for a numeric field: {"phase":"source","language":"en","width":844,"height":390,"body":{"top":88,"bottom":104,"left":222,"right":622,"width":400,"height":16}}',
+    'AssertionError [ERR_ASSERTION]: {"phase":"source","language":"en","width":700,"height":320,"name":"footer","box":{"top":104,"bottom":447.5,"left":150,"right":550,"width":400,"height":343.5}}',
+    'AssertionError [ERR_ASSERTION]: {"phase":"source","language":"en","width":700,"height":320,"name":"cancel","box":{"top":305,"bottom":349,"left":168,"right":532,"width":364,"height":44}}',
+    'AssertionError [ERR_ASSERTION]: {"phase":"source","language":"en","width":700,"height":320,"name":"disclosure","box":{"top":389.5,"bottom":433.5,"left":168,"right":532,"width":364,"height":44}}',
+    'AssertionError [ERR_ASSERTION]: {"phase":"source","language":"en","width":700,"height":320,"name":"allowance","box":{"top":357,"bottom":381.5,"left":168,"right":532,"width":364,"height":24.5}}',
+    'AssertionError [ERR_ASSERTION]: body retains space for a numeric field: {"phase":"source","language":"en","width":700,"height":320,"body":{"top":88,"bottom":104,"left":150,"right":550,"width":400,"height":16}}',
+    'AssertionError [ERR_ASSERTION]: body retains space for a numeric field: {"phase":"source","language":"en","width":390,"height":480,"body":{"top":88,"bottom":124.5,"left":12,"right":378,"width":366,"height":36.5}}',
+    'AssertionError [ERR_ASSERTION]: {"phase":"source","language":"fr","width":844,"height":390,"name":"footer","box":{"top":104,"bottom":447.5,"left":222,"right":622,"width":400,"height":343.5}}',
+    'AssertionError [ERR_ASSERTION]: {"phase":"source","language":"fr","width":844,"height":390,"name":"disclosure","box":{"top":389.5,"bottom":433.5,"left":240,"right":604,"width":364,"height":44}}',
+    'AssertionError [ERR_ASSERTION]: body retains space for a numeric field: {"phase":"source","language":"fr","width":844,"height":390,"body":{"top":88,"bottom":104,"left":222,"right":622,"width":400,"height":16}}',
+    'AssertionError [ERR_ASSERTION]: {"phase":"source","language":"fr","width":700,"height":320,"name":"footer","box":{"top":104,"bottom":447.5,"left":150,"right":550,"width":400,"height":343.5}}',
+    'AssertionError [ERR_ASSERTION]: {"phase":"source","language":"fr","width":700,"height":320,"name":"cancel","box":{"top":305,"bottom":349,"left":168,"right":532,"width":364,"height":44}}',
+    'AssertionError [ERR_ASSERTION]: {"phase":"source","language":"fr","width":700,"height":320,"name":"disclosure","box":{"top":389.5,"bottom":433.5,"left":168,"right":532,"width":364,"height":44}}',
+    'AssertionError [ERR_ASSERTION]: {"phase":"source","language":"fr","width":700,"height":320,"name":"allowance","box":{"top":357,"bottom":381.5,"left":168,"right":532,"width":364,"height":24.5}}',
+    'AssertionError [ERR_ASSERTION]: body retains space for a numeric field: {"phase":"source","language":"fr","width":700,"height":320,"body":{"top":88,"bottom":104,"left":150,"right":550,"width":400,"height":16}}',
+    'AssertionError [ERR_ASSERTION]: body retains space for a numeric field: {"phase":"source","language":"fr","width":390,"height":480,"body":{"top":88,"bottom":124.5,"left":12,"right":378,"width":366,"height":36.5}}',
+    'AssertionError [ERR_ASSERTION]: {"phase":"generation","language":"en","width":844,"height":390,"name":"footer","box":{"top":104,"bottom":395.5,"left":222,"right":622,"width":400,"height":291.5}}',
+    'AssertionError [ERR_ASSERTION]: body retains space for a numeric field: {"phase":"generation","language":"en","width":844,"height":390,"body":{"top":88,"bottom":104,"left":222,"right":622,"width":400,"height":16}}',
+    'AssertionError [ERR_ASSERTION]: {"phase":"generation","language":"en","width":700,"height":320,"name":"footer","box":{"top":104,"bottom":395.5,"left":150,"right":550,"width":400,"height":291.5}}',
+    'AssertionError [ERR_ASSERTION]: {"phase":"generation","language":"en","width":700,"height":320,"name":"disclosure","box":{"top":337.5,"bottom":381.5,"left":168,"right":532,"width":364,"height":44}}',
+    'AssertionError [ERR_ASSERTION]: {"phase":"generation","language":"en","width":700,"height":320,"name":"allowance","box":{"top":305,"bottom":329.5,"left":168,"right":532,"width":364,"height":24.5}}',
+    'AssertionError [ERR_ASSERTION]: body retains space for a numeric field: {"phase":"generation","language":"en","width":700,"height":320,"body":{"top":88,"bottom":104,"left":150,"right":550,"width":400,"height":16}}',
+    'AssertionError [ERR_ASSERTION]: {"phase":"generation","language":"fr","width":844,"height":390,"name":"footer","box":{"top":104,"bottom":395.5,"left":222,"right":622,"width":400,"height":291.5}}',
+    'AssertionError [ERR_ASSERTION]: body retains space for a numeric field: {"phase":"generation","language":"fr","width":844,"height":390,"body":{"top":88,"bottom":104,"left":222,"right":622,"width":400,"height":16}}',
+    'AssertionError [ERR_ASSERTION]: {"phase":"generation","language":"fr","width":700,"height":320,"name":"footer","box":{"top":104,"bottom":395.5,"left":150,"right":550,"width":400,"height":291.5}}',
+    'AssertionError [ERR_ASSERTION]: {"phase":"generation","language":"fr","width":700,"height":320,"name":"disclosure","box":{"top":337.5,"bottom":381.5,"left":168,"right":532,"width":364,"height":44}}',
+    'AssertionError [ERR_ASSERTION]: {"phase":"generation","language":"fr","width":700,"height":320,"name":"allowance","box":{"top":305,"bottom":329.5,"left":168,"right":532,"width":364,"height":24.5}}',
+    'AssertionError [ERR_ASSERTION]: body retains space for a numeric field: {"phase":"generation","language":"fr","width":700,"height":320,"body":{"top":88,"bottom":104,"left":150,"right":550,"width":400,"height":16}}',
+    'AssertionError [ERR_ASSERTION]: numeric field reachable inside scrolling body',
+    'AssertionError [ERR_ASSERTION]: {"language":"en","width":700,"height":320,"name":"disclosure","box":{"top":311.5,"bottom":355.5,"left":168,"right":532,"width":364,"height":44}}',
+    'AssertionError [ERR_ASSERTION]: numeric field reachable inside scrolling body',
+    'AssertionError [ERR_ASSERTION]: numeric field reachable inside scrolling body',
+    'AssertionError [ERR_ASSERTION]: {"language":"fr","width":700,"height":320,"name":"disclosure","box":{"top":311.5,"bottom":355.5,"left":168,"right":532,"width":364,"height":44}}',
+    'AssertionError [ERR_ASSERTION]: numeric field reachable inside scrolling body'
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.1

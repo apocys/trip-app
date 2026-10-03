@@ -5,7 +5,7 @@ class Events{
  listeners=new Map();
  addEventListener(name,listener){const rows=this.listeners.get(name)??new Set();rows.add(listener);this.listeners.set(name,rows);}
  removeEventListener(name,listener){this.listeners.get(name)?.delete(listener);}
- emit(name){for(const listener of [...this.listeners.get(name)??[]])listener({type:name,target:this});}
+ emit(name,properties={}){for(const listener of [...this.listeners.get(name)??[]])listener({type:name,target:this,...properties});}
  get count(){return [...this.listeners.values()].reduce((sum,rows)=>sum+rows.size,0);}
 }
 const worker=(state='installing')=>Object.assign(new Events(),{state});
@@ -37,4 +37,19 @@ test('failed and redundant installing workers never announce an update',()=>{
 test('observer survives initial installation, recognizes the later update and clears a redundant waiting worker',()=>{
  const f=fixture({active:false,controller:false}),initial=worker();f.registration.installing=initial;const observer=f.observe();initial.state='installed';f.registration.waiting=initial;initial.emit('statechange');f.registration.waiting=null;initial.state='activated';f.registration.active=initial;f.serviceWorker.controller=initial;f.serviceWorker.emit('controllerchange');assert.deepEqual(f.changes,[]);
  const later=worker();f.registration.installing=later;f.registration.emit('updatefound');later.state='installed';f.registration.waiting=later;later.emit('statechange');assert.equal(observer.pending,true);assert.deepEqual(f.changes,[{pending:true}]);later.state='redundant';later.emit('statechange');assert.equal(observer.pending,false);assert.deepEqual(f.changes,[{pending:true},{pending:false}]);observer.destroy();assert.equal(initial.count,0);assert.equal(later.count,0);
+});
+
+test('restored page observes a waiting update whose worker events were missed while cached',()=>{
+ const f=fixture(),page=new Events(),document=Object.assign(new Events(),{hidden:false}),trip={address:'Unsaved precise address',capacity:'37.5'},observer=observeAppUpdates(f.registration,{serviceWorker:f.serviceWorker,page,document,onChange:value=>f.changes.push(value)});
+ page.emit('pagehide',{persisted:true});assert.equal(f.registration.count,0);assert.equal(f.serviceWorker.count,0);const waiting=worker('installed');f.registration.waiting=waiting;f.registration.emit('updatefound');assert.deepEqual(f.changes,[]);page.emit('pageshow',{persisted:true});assert.equal(observer.pending,true);assert.deepEqual(f.changes,[{pending:true}]);assert.equal(f.registration.count,1);assert.equal(f.serviceWorker.count,1);assert.equal(waiting.count,1);page.emit('pageshow',{persisted:true});document.emit('visibilitychange');assert.deepEqual(f.changes,[{pending:true}]);assert.equal(waiting.count,1);assert.deepEqual(trip,{address:'Unsaved precise address',capacity:'37.5'});observer.destroy();assert.equal(page.count,0);assert.equal(document.count,0);assert.equal(waiting.count,0);
+});
+test('visible resume reads missed waiting state and activation without issuing worker commands',()=>{
+ const f=fixture(),page=new Events(),document=Object.assign(new Events(),{hidden:true});let forbidden=0;f.registration.update=()=>forbidden++;const observer=observeAppUpdates(f.registration,{serviceWorker:f.serviceWorker,page,document,onChange:value=>f.changes.push(value)}),waiting=worker('installed');waiting.postMessage=()=>forbidden++;f.registration.waiting=waiting;document.emit('visibilitychange');assert.deepEqual(f.changes,[]);document.hidden=false;document.emit('visibilitychange');assert.equal(observer.pending,true);assert.deepEqual(f.changes,[{pending:true}]);f.registration.waiting=null;f.registration.active=waiting;f.serviceWorker.controller=waiting;document.emit('visibilitychange');assert.equal(observer.pending,false);assert.deepEqual(f.changes,[{pending:true},{pending:false}]);assert.equal(forbidden,0);observer.destroy();document.emit('visibilitychange');page.emit('pageshow');assert.deepEqual(f.changes,[{pending:true},{pending:false}]);
+});
+test('noncached pagehide destroys lifecycle observers permanently and first install stays quiet on restore',()=>{
+ const f=fixture({active:false,controller:false}),page=new Events(),document=Object.assign(new Events(),{hidden:false}),observer=observeAppUpdates(f.registration,{serviceWorker:f.serviceWorker,page,document,onChange:value=>f.changes.push(value)});page.emit('pagehide',{persisted:true});f.registration.waiting=worker('installed');page.emit('pageshow',{persisted:true});assert.equal(observer.pending,false);assert.deepEqual(f.changes,[]);page.emit('pagehide',{persisted:false});assert.equal(page.count,0);assert.equal(document.count,0);assert.equal(f.registration.count,0);assert.equal(f.serviceWorker.count,0);f.registration.active=worker('activated');page.emit('pageshow',{persisted:true});document.emit('visibilitychange');assert.deepEqual(f.changes,[]);observer.destroy();observer.destroy();
+});
+
+test('a frozen page resume resynchronizes while hidden without waiting for a visibility transition',()=>{
+ const f=fixture(),page=new Events(),document=Object.assign(new Events(),{hidden:true}),observer=observeAppUpdates(f.registration,{serviceWorker:f.serviceWorker,page,document,onChange:value=>f.changes.push(value)});f.registration.waiting=worker('installed');document.emit('resume');assert.equal(observer.pending,true);document.emit('resume');assert.deepEqual(f.changes,[{pending:true}]);observer.destroy();assert.equal(document.count,0);document.emit('resume');assert.deepEqual(f.changes,[{pending:true}]);
 });

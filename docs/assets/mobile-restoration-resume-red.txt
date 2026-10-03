@@ -1,0 +1,102 @@
+TAP version 13
+# Subtest: an already waiting update is reported once without changing workers or existing trip data
+ok 1 - an already waiting update is reported once without changing workers or existing trip data
+  ---
+  duration_ms: 1.26225
+  type: 'test'
+  ...
+# Subtest: installing update becomes pending on installed, repeated events are idempotent, and controller activation clears it
+ok 2 - installing update becomes pending on installed, repeated events are idempotent, and controller activation clears it
+  ---
+  duration_ms: 0.208833
+  type: 'test'
+  ...
+# Subtest: first installation and its controllerchange never report a pending update
+ok 3 - first installation and its controllerchange never report a pending update
+  ---
+  duration_ms: 0.098708
+  type: 'test'
+  ...
+# Subtest: an uncontrolled tab can observe an update to an existing active registration
+ok 4 - an uncontrolled tab can observe an update to an existing active registration
+  ---
+  duration_ms: 0.059334
+  type: 'test'
+  ...
+# Subtest: missing registration, absent service worker support and malformed dependencies are inert
+ok 5 - missing registration, absent service worker support and malformed dependencies are inert
+  ---
+  duration_ms: 0.153583
+  type: 'test'
+  ...
+# Subtest: cleanup detaches registration, every tracked worker and controller events and prevents later callbacks
+ok 6 - cleanup detaches registration, every tracked worker and controller events and prevents later callbacks
+  ---
+  duration_ms: 0.124834
+  type: 'test'
+  ...
+# Subtest: failed and redundant installing workers never announce an update
+ok 7 - failed and redundant installing workers never announce an update
+  ---
+  duration_ms: 0.0905
+  type: 'test'
+  ...
+# Subtest: observer survives initial installation, recognizes the later update and clears a redundant waiting worker
+ok 8 - observer survives initial installation, recognizes the later update and clears a redundant waiting worker
+  ---
+  duration_ms: 0.067917
+  type: 'test'
+  ...
+# Subtest: restored page observes a waiting update whose worker events were missed while cached
+ok 9 - restored page observes a waiting update whose worker events were missed while cached
+  ---
+  duration_ms: 0.29425
+  type: 'test'
+  ...
+# Subtest: visible resume reads missed waiting state and activation without issuing worker commands
+ok 10 - visible resume reads missed waiting state and activation without issuing worker commands
+  ---
+  duration_ms: 0.283958
+  type: 'test'
+  ...
+# Subtest: noncached pagehide destroys lifecycle observers permanently and first install stays quiet on restore
+ok 11 - noncached pagehide destroys lifecycle observers permanently and first install stays quiet on restore
+  ---
+  duration_ms: 0.17925
+  type: 'test'
+  ...
+# Subtest: a frozen page resume resynchronizes while hidden without waiting for a visibility transition
+not ok 12 - a frozen page resume resynchronizes while hidden without waiting for a visibility transition
+  ---
+  duration_ms: 0.352458
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/app-updates.test.mjs:53:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    false !== true
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/app-updates.test.mjs:54:290)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 11
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 41.053959

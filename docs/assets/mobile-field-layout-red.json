@@ -1,0 +1,83 @@
+{
+  "error": "AssertionError [ERR_ASSERTION]: {\"language\":\"en\",\"width\":844,\"height\":390,\"id\":\"location-origin\",\"font\":14,\"mode\":null,\"coarse\":true,\"value\":\"TEST ONLY — unsaved address\"}",
+  "captures": [
+    {
+      "language": "en",
+      "width": 320,
+      "height": 700,
+      "fields": [
+        {
+          "id": "location-origin",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "TEST ONLY — unsaved address"
+        },
+        {
+          "id": "location-destination",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": ""
+        },
+        {
+          "id": "trip-budget",
+          "font": 16,
+          "mode": "decimal",
+          "coarse": true,
+          "value": "1200.50"
+        },
+        {
+          "id": "night-budget",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "140"
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "height": 844,
+      "fields": [
+        {
+          "id": "location-origin",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "TEST ONLY — unsaved address"
+        },
+        {
+          "id": "location-destination",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": ""
+        },
+        {
+          "id": "trip-budget",
+          "font": 16,
+          "mode": "decimal",
+          "coarse": true,
+          "value": "1200.50"
+        },
+        {
+          "id": "night-budget",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "140"
+        }
+      ]
+    }
+  ],
+  "sourceHashes": {
+    "public/app-shell.css": "01441e64245b1d71d3f77fc3944378eee3846013733352eab1b4870a4a97d1ac",
+    "public/index.html": "e8c4a884a9ecd1b31374399591969ffae9930420445a75746b9ac63f71821754",
+    "public/app.js": "fe9c0e811952052e0db4586d0371158117270859ff782b3f25e0115766aed3db",
+    "public/live-planner.css": "7a1e73d945ba6bfec8998c776e6115bdcf36d7461bcd12e9dd90411bea2327b6",
+    "scripts/mobile-field-layout-browser-check.mjs": "a37e3ac1ce4969b2802d15d801909d4ae8152e8297eae39057a36d0c697f68e0"
+  },
+  "errors": []
+}
