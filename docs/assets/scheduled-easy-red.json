@@ -1,0 +1,20 @@
+{
+  "status": "red",
+  "testOnly": true,
+  "baselineCommit": "d31f848",
+  "scope": "Actual served application after choosing a hotel, retaining its quote and declaring the next departure. Scheduled Easy entry missing before implementation.",
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n",
+  "counts": {
+    "roads": 2,
+    "restaurants": 0,
+    "hotels": 1,
+    "comparison": 0,
+    "fuel": 0,
+    "charging": 0,
+    "evQuotes": 0,
+    "advanced": 0
+  },
+  "browserErrors": [],
+  "expected": "One enabled Create trip drafts action for the complete chosen overnight timetable",
+  "actual": "Zero scheduled Easy actions"
+}

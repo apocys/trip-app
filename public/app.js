@@ -491,7 +491,7 @@ function tripSourceInput(){
   const stay=livePlanner.getPreparationContext(),collector=JSON.parse((value('vehicle')==='ev'?chargingJourneys:fuelJourneys)?.getReviewKey()??'{}');
   const retainedEnergy=Boolean(collector.selected?.length||collector.lost||current.energyDraft.stops.some(row=>row.offers?.some(offer=>['reported','ev-session'].includes(offer.sourceMode))));
   const mealState=mealRoadSearch?.getPreparationState(),mealInput={snapshot:current.snapshot,schedule:current.schedule,departureDate:current.settings.departureDate,mealPreferences:tripSchedule.getMealPreferences(),foodPreferences:current.settings.preferences.foodPreferences,meals:tripSchedule.getMeals(),radiusMeters:mealState?.radiusMeters??1000};
-  return {current,...stay,mealInput,fuelSearchState:fuelSearch?.getPreparationState(),sourceBusy:stay.busy||Boolean(mealState?.busy)||Boolean(collector.busy)||Boolean(chargingController)||Boolean(fuelSearch?.getPreparationState().busy),kind:value('vehicle'),fuelGrade:fuelSearch?.getProfileDefaults().fuelGrade??null,chargingFilters:chargingFilters(),retainedEnergy,energyChoicesLost:Boolean(collector.lost),retainedRecords:overnightJourneys.getSourceRecords()};
+  return {current,...stay,mealInput,hotelRecords:itineraryComparison?.getHotelRecords()??[],fuelSearchState:fuelSearch?.getPreparationState(),sourceBusy:stay.busy||Boolean(mealState?.busy)||Boolean(collector.busy)||Boolean(chargingController)||Boolean(fuelSearch?.getPreparationState().busy),kind:value('vehicle'),fuelGrade:fuelSearch?.getProfileDefaults().fuelGrade??null,chargingFilters:chargingFilters(),retainedEnergy,energyChoicesLost:Boolean(collector.lost),retainedRecords:overnightJourneys.getSourceRecords()};
 }
 function editTripReview(panel,path=null) {
   showView('planner');setSheetExpanded(true);
@@ -613,7 +613,7 @@ function initializePreciseExperience() {
   },onGenerate:async(prepared,input,{signal,isCurrent,onProgress})=>{
     const guard=()=>{if(signal.aborted)throw new TypeError('cancelled');if(!isCurrent())throw new TypeError('changed');};
     guard();
-    const drafts=await prepareEasyTripDrafts({current:input.current,mealInput:input.mealInput,areas:input.areas},prepared,{signal,isCurrent,onProgress,route:async(body,options)=>{
+    const drafts=await prepareEasyTripDrafts({current:input.current,mealInput:input.mealInput,areas:input.areas,hotelRecords:input.hotelRecords},prepared,{signal,isCurrent,onProgress,route:async(body,options)=>{
       guard();const response=await fetch('/api/route',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal});guard();
       if(!response.ok)throw new TypeError('unavailable');const result=await response.json();guard();return result;
     }});

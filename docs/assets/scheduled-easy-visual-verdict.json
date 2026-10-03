@@ -1,0 +1,11 @@
+{
+  "score": 95,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Scheduled cards are taller than the same-day reference because they include a hotel and two dated meal stops; the original scrolling body and fixed footer remain.",
+    "Hotel dates, next departure, quote amount and source/call actions use the existing small-text hierarchy and icons."
+  ],
+  "suggestions": [],
+  "reasoning": "The final EN390 and FR320 captures preserve the established rounded dialog, green palette, readable route order and phone controls. Scrolling keeps the additional overnight information accessible without horizontal overflow."
+}

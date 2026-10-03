@@ -1,0 +1,294 @@
+{
+  "status": "pass",
+  "checkedAt": "2026-10-03T04:57:39.734Z",
+  "scope": "TEST ONLY served app, synthetic providers, genuine private registries and whole-universe assessment. No live inventory, GPS, booking, production deployment or receiving-app acceptance.",
+  "checks": [
+    {
+      "name": "Explicit finite inventory and declarations",
+      "result": "pass",
+      "evidence": "Actual app selected two supplier hotel offers and two sourced pump points with grade, timing, rest and fees. No manual pump placement or combined-trip toggle required."
+    },
+    {
+      "name": "Complete 22-road universe and one authoritative assessment",
+      "result": "pass",
+      "evidence": "Independent waypoint-set oracle proves both hotels, zero/one/two pumps, both orders and every gap. Starts remain globally paced; retained source registries handle pricing. No extra hotel/fuel search or current-trip mutation."
+    },
+    {
+      "name": "Mobile source shortlist keeps unknown totals honest",
+      "result": "pass",
+      "evidence": "EN/FR 320/390px layouts show sourced addresses, compact subtotal/time cards, 44px targets and no overflow or raw coordinates. Unknown toll timing withholds cheapest-total and recommendation badges."
+    },
+    {
+      "name": "Direct Use this trip restores a reviewed option without another query",
+      "result": "pass",
+      "evidence": "The same source-backed automatic option applies its ordered stops and exact selected purchases in one explicit action; no new road, fuel, hotel or comparison request; one local stop-area derivation runs."
+    },
+    {
+      "name": "Keep, legacy assessment, Apply and ordered external navigation",
+      "result": "pass",
+      "evidence": "Only explicit Keep publishes one option; legacy Compare/Apply retains exact source-backed stops and numbered map pointers. Google waypoints and each Waze/Organic leg match the applied route; no receiving map app is launched."
+    },
+    {
+      "name": "Held first road cancellation",
+      "result": "pass",
+      "evidence": "First candidate road held; interruption publishes no partial options and starts no further supplier discovery."
+    },
+    {
+      "name": "Held first road profile edit",
+      "result": "pass",
+      "evidence": "First candidate road held; interruption publishes no partial options and starts no further supplier discovery."
+    },
+    {
+      "name": "Held first road offline",
+      "result": "pass",
+      "evidence": "First candidate road held; interruption publishes no partial options and starts no further supplier discovery."
+    },
+    {
+      "name": "Held first road real source expiry",
+      "result": "pass",
+      "evidence": "First candidate road held; interruption publishes no partial options and starts no further supplier discovery."
+    },
+    {
+      "name": "Held global assessment cancellation",
+      "result": "pass",
+      "evidence": "All 22 routed variants wait at one global assessment; interruption publishes no partial options and starts no further supplier discovery."
+    },
+    {
+      "name": "Stable sources and runtime boundaries",
+      "result": "pass",
+      "evidence": "No GPS, real supplier accounts, paid requests, booking, hosting or receiving-app launch. External imagery blocked; actual-app source hashes stay stable."
+    }
+  ],
+  "sourceHashes": {
+    "public/app.js": "515cb76b28bd03b5b1675f53f11a57d4c9cbca70dd23743699047c490da64d2f",
+    "public/automatic-trip-journeys.mjs": "adf0c57f4a4ffb6144800e523f8c14f124870c9fc882090af142ae3a1b348175",
+    "public/automatic-trip-assessment.mjs": "decbe98eb6cd0c97c33dddd4e77310a069ab9b0eec1077d06f515129a49bc33f",
+    "public/overnight-journeys-ui.mjs": "c1f5f46f29d8af0d1d471f1feba3a4a9964664ff9f7d44fd37f7a958b4424c93",
+    "public/overnight-journeys-i18n.mjs": "4c5458332064474bc7cf48d366202004713d85db64a502f2b5e2503de79d65a9",
+    "public/overnight-journeys.css": "a1efa60233dcb67cd2af4ba4547bf6e53db169c64b05951df4104edc19ea1f62",
+    "public/fuel-journeys-ui.mjs": "68f259e2d45fe8763d0123b127e14a1024ea59f69cb9f8aaaaca88657ded83f0",
+    "public/fuel-journeys.mjs": "ef325f4618f56642f441c8f2783d60e1fd0b868732f29f3e6617ffdbae30d821",
+    "public/itinerary-comparison-ui.mjs": "543f81aa9da8274befe92e6210e72009ebe6887dab3ebb0d735a349a10c1bdf4",
+    "public/sw.js": "d8263d0b128c1dbb0b1dc641687ba64b3a3f9ae4a37a165dc22d31e7ae08dc33",
+    "public/trip-schedule-ui.mjs": "30fb67671fd861851d2a505003584bf40a90d440b249f2cad1ca785db6dc631c",
+    "public/trip-schedule.mjs": "7f2db3ca27e1405a12a9ab85a69a646743c5d2b606cbf8bd14008e9d5761d1c7",
+    "public/trip-meals.mjs": "d600ecf5482a73072e7fcda8e5a63884ed1ae7ff6e743eaa569d766f282caf6b",
+    "public/meal-agenda.mjs": "b02deff7f6e0c90daea889fb12a698265e30f66bfbe6594e64f55d0384627c9a",
+    "public/meal-agenda-ui.mjs": "a5adc99ec66f0ea7bbc7182f4085d789a49dc09e554cac310b6638bb57d9aca5",
+    "server/app.mjs": "66a20cbecce93aba8e63ce3241bdee89b92a84593af068305810788390507dcf",
+    "server/live-trip.mjs": "4d562b3a97c077d24fd1116881db5976adb0b6eb0283706c8ba0e9482e47c537",
+    "server/energy-trip.mjs": "4cd0fb3f1d3231a428f5a86d332c84f4ca19412c36fc4813d05fbdd04ab3b2bb",
+    "server/itinerary-comparison.mjs": "98094e3ee1b8833b8de15ea7f960deba6005e12483ebe0439719583b45c38aa7",
+    "shared/fuel-purchases.mjs": "0436e8ee0ed4aa789e42dba23482de6398e1ec9f6450d665f6cee27621071a98",
+    "shared/energy-itinerary.mjs": "5ab7229196a3b9fd5d2857890b2727e671a3997e1cf5ba69fb367cb937618c58",
+    "shared/journey-itinerary.mjs": "5375823f997ea11a771f58bc6844350b98b5314366833c53590e7c2a1e5b6db8",
+    "scripts/fixtures/fuel-journeys-trip-e2e.mjs": "6a1f7823cea34a433d2780838ba4347b319b922ec1d7636cbd7d92d14af5c880",
+    "scripts/automatic-trip-e2e.mjs": "19b72aa439f19b068a2a2945aa4dbf20c30ef9d307b0004ff9647fdfc6926204"
+  },
+  "verifiedSourceHashes": {
+    "public/app.js": "515cb76b28bd03b5b1675f53f11a57d4c9cbca70dd23743699047c490da64d2f",
+    "public/automatic-trip-journeys.mjs": "adf0c57f4a4ffb6144800e523f8c14f124870c9fc882090af142ae3a1b348175",
+    "public/automatic-trip-assessment.mjs": "decbe98eb6cd0c97c33dddd4e77310a069ab9b0eec1077d06f515129a49bc33f",
+    "public/overnight-journeys-ui.mjs": "c1f5f46f29d8af0d1d471f1feba3a4a9964664ff9f7d44fd37f7a958b4424c93",
+    "public/overnight-journeys-i18n.mjs": "4c5458332064474bc7cf48d366202004713d85db64a502f2b5e2503de79d65a9",
+    "public/overnight-journeys.css": "a1efa60233dcb67cd2af4ba4547bf6e53db169c64b05951df4104edc19ea1f62",
+    "public/fuel-journeys-ui.mjs": "68f259e2d45fe8763d0123b127e14a1024ea59f69cb9f8aaaaca88657ded83f0",
+    "public/fuel-journeys.mjs": "ef325f4618f56642f441c8f2783d60e1fd0b868732f29f3e6617ffdbae30d821",
+    "public/itinerary-comparison-ui.mjs": "543f81aa9da8274befe92e6210e72009ebe6887dab3ebb0d735a349a10c1bdf4",
+    "public/sw.js": "d8263d0b128c1dbb0b1dc641687ba64b3a3f9ae4a37a165dc22d31e7ae08dc33",
+    "public/trip-schedule-ui.mjs": "30fb67671fd861851d2a505003584bf40a90d440b249f2cad1ca785db6dc631c",
+    "public/trip-schedule.mjs": "7f2db3ca27e1405a12a9ab85a69a646743c5d2b606cbf8bd14008e9d5761d1c7",
+    "public/trip-meals.mjs": "d600ecf5482a73072e7fcda8e5a63884ed1ae7ff6e743eaa569d766f282caf6b",
+    "public/meal-agenda.mjs": "b02deff7f6e0c90daea889fb12a698265e30f66bfbe6594e64f55d0384627c9a",
+    "public/meal-agenda-ui.mjs": "a5adc99ec66f0ea7bbc7182f4085d789a49dc09e554cac310b6638bb57d9aca5",
+    "server/app.mjs": "66a20cbecce93aba8e63ce3241bdee89b92a84593af068305810788390507dcf",
+    "server/live-trip.mjs": "4d562b3a97c077d24fd1116881db5976adb0b6eb0283706c8ba0e9482e47c537",
+    "server/energy-trip.mjs": "4cd0fb3f1d3231a428f5a86d332c84f4ca19412c36fc4813d05fbdd04ab3b2bb",
+    "server/itinerary-comparison.mjs": "98094e3ee1b8833b8de15ea7f960deba6005e12483ebe0439719583b45c38aa7",
+    "shared/fuel-purchases.mjs": "0436e8ee0ed4aa789e42dba23482de6398e1ec9f6450d665f6cee27621071a98",
+    "shared/energy-itinerary.mjs": "5ab7229196a3b9fd5d2857890b2727e671a3997e1cf5ba69fb367cb937618c58",
+    "shared/journey-itinerary.mjs": "5375823f997ea11a771f58bc6844350b98b5314366833c53590e7c2a1e5b6db8",
+    "scripts/fixtures/fuel-journeys-trip-e2e.mjs": "6a1f7823cea34a433d2780838ba4347b319b922ec1d7636cbd7d92d14af5c880",
+    "scripts/automatic-trip-e2e.mjs": "19b72aa439f19b068a2a2945aa4dbf20c30ef9d307b0004ff9647fdfc6926204"
+  },
+  "screenshots": [
+    "automatic-choices-en-320.png",
+    "automatic-choices-en-390.png",
+    "automatic-choices-fr-320.png",
+    "automatic-choices-fr-390.png",
+    "automatic-loading.png",
+    "automatic-results-en-320.png",
+    "automatic-results-en-390.png",
+    "automatic-results-fr-320.png",
+    "automatic-results-fr-390.png",
+    "automatic-applied-map.png",
+    "automatic-navigation.png"
+  ],
+  "touchChecks": [
+    {
+      "stage": "choices",
+      "language": "en",
+      "width": 320,
+      "selector": "[data-overnight-journeys-assumption]",
+      "widthPx": 116,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "en",
+      "width": 320,
+      "selector": "[data-overnight-journeys-automatic]",
+      "widthPx": 150,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "en",
+      "width": 390,
+      "selector": "[data-overnight-journeys-assumption]",
+      "widthPx": 145,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "en",
+      "width": 390,
+      "selector": "[data-overnight-journeys-automatic]",
+      "widthPx": 150,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "fr",
+      "width": 320,
+      "selector": "[data-overnight-journeys-assumption]",
+      "widthPx": 116,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "fr",
+      "width": 320,
+      "selector": "[data-overnight-journeys-automatic]",
+      "widthPx": 161,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "fr",
+      "width": 390,
+      "selector": "[data-overnight-journeys-assumption]",
+      "widthPx": 145,
+      "heightPx": 44
+    },
+    {
+      "stage": "choices",
+      "language": "fr",
+      "width": 390,
+      "selector": "[data-overnight-journeys-automatic]",
+      "widthPx": 161,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "en",
+      "width": 320,
+      "selector": "[data-overnight-journeys-auto-keep]",
+      "widthPx": 242,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "en",
+      "width": 320,
+      "selector": "[data-overnight-journeys-auto-apply]",
+      "widthPx": 242,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "en",
+      "width": 390,
+      "selector": "[data-overnight-journeys-auto-keep]",
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "en",
+      "width": 390,
+      "selector": "[data-overnight-journeys-auto-apply]",
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "fr",
+      "width": 320,
+      "selector": "[data-overnight-journeys-auto-keep]",
+      "widthPx": 242,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "fr",
+      "width": 320,
+      "selector": "[data-overnight-journeys-auto-apply]",
+      "widthPx": 242,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "fr",
+      "width": 390,
+      "selector": "[data-overnight-journeys-auto-keep]",
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "fr",
+      "width": 390,
+      "selector": "[data-overnight-journeys-auto-apply]",
+      "widthPx": 300,
+      "heightPx": 44
+    }
+  ],
+  "counts": {
+    "roads": 54,
+    "fuel": 18,
+    "hotels": 6,
+    "comparisons": 1,
+    "searches": 2
+  },
+  "gps": 0,
+  "errors": [],
+  "unexpectedSuppliers": 0,
+  "apiPaths": [
+    "/api/geocode",
+    "/api/route",
+    "/api/trip-stops",
+    "/api/hotels/search",
+    "/api/fuel-corridor",
+    "/api/fuel-purchase-plan",
+    "/api/itinerary-search",
+    "/api/itinerary-comparison"
+  ],
+  "mainSearch": {
+    "candidateCount": 22,
+    "contexts": 22,
+    "assessmentStatus": "ready",
+    "exhaustive": true,
+    "recommendedPlanId": null,
+    "completeComparable": false
+  },
+  "externalImageryBlocked": [
+    "data.geopf.fr",
+    "static.wixstatic.com",
+    "www.hotel-les-negociants.com",
+    "www.hotel-montpellier-eurociel.fr",
+    "www.autogrill.fr",
+    "cdn.prod.website-files.com",
+    "www.shell.com"
+  ]
+}

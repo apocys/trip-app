@@ -186,3 +186,5 @@ Fresh hotel results can prepare up to three full trip alternatives for the same 
 [Reusable profile defaults](docs/TRAVELLER-PROFILES.md) now include daily lunch/dinner windows, fuel grade, EV connector/minimum-power search filters and qualifying rest rules. Explicit reuse preserves trip addresses and commitments, clears starting energy and stale comparisons, and makes no provider search. Complete Easy/one-click generation remains on the [roadmap](docs/EXPERIENCE-ROADMAP.md).
 
 [Routes without a stay](docs/AUTOMATIC-TRIPS.md#routes-without-a-stay) now compare the current source road with selected fuel/EV choices. Cards preserve meal/break constraints, show addresses and support reviewed direct Apply and ordered navigation handoff. Fresh automatic discovery remains on the roadmap; [verification and limits](docs/DELIVERY.md#automatic-trips-without-a-stay--3-october-2026).
+
+Easy planning also supports [already chosen, scheduled stays](docs/EASY-TRIP-DRAFTS.md): dated road meals around the hotel, retained reservation/quote selection, three reviewable alternatives and ordered map handoff. New hotel selection and full energy/cost optimization remain open.

@@ -91,3 +91,8 @@ Apply one complete proposal atomically after review, preserving explicit reserva
 | No prices, tariffs or Google credentials | Produce a clearly incomplete draft where useful; no complete-cost claim, invented stars or automatic paid requests. |
 
 Automated contracts must cover these boundaries, and served EN/FR phone-size browser tests must cover selection, alternatives, focus/scroll, cancellation and return from navigation. Credentialed staging and physical phones remain separate acceptance stages. No booking, provider account or production service is activated by this roadmap.
+
+### Scheduled Easy drafts
+
+- Implemented: basic Easy generation around up to two already chosen, explicitly scheduled stays; at most two unmet road meal windows keep their real dates. Original hotel quote selection and reservation remain; final reroutes cannot silently introduce uncovered meals. Cards expose stay dates, next departure, dated meals and contact links.
+- Next: choose fresh hotels before discovering the resulting days’ meals, then compose qualified refills or EV sessions and assess the complete bounded alternatives. Saved vehicle preferences do not supply starting energy, driving history, availability or payable booking authority.
