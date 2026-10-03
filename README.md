@@ -206,3 +206,5 @@ Easy planning also supports [already chosen, scheduled stays](docs/EASY-TRIP-DRA
 ## Multi-day meal coverage
 
 [Multi-day meals](docs/MULTI-DAY-MEALS.md) removes the two-window restaurant limit. Search uses actual dated driving windows after hotels and charging, preserves original commitments and packed/skip preferences, and retains explicit source/stop/request limits. Validate this stage with real supplier access and signed devices before production acceptance. Full-price optimization, live availability, provider credentials, visual rights, hosted operations and signed native acceptance remain open.
+
+[Charging estimate clocks](docs/EV-SESSION-CLOCK.md) now follow each joint option’s planned start before cost ranking; mismatched prices remain unknown, with declared extras preserved.

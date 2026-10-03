@@ -1,0 +1,394 @@
+TAP version 13
+# Subtest: genuine selected session comparison keeps its private source and modeled-clock result
+ok 1 - genuine selected session comparison keeps its private source and modeled-clock result
+  ---
+  duration_ms: 28.587417
+  type: 'test'
+  ...
+# Subtest: selected source actions cannot omit or forge per-plan clock qualification
+ok 2 - selected source actions cannot omit or forge per-plan clock qualification
+  ---
+  duration_ms: 2.021
+  type: 'test'
+  ...
+# Subtest: selected source action prices and uncertainty cannot be replaced with a complete transaction
+ok 3 - selected source action prices and uncertainty cannot be replaced with a complete transaction
+  ---
+  duration_ms: 2.033083
+  type: 'test'
+  ...
+# Subtest: mismatched source price is withdrawn in both ledger and ordinary captured comparisons
+ok 4 - mismatched source price is withdrawn in both ledger and ordinary captured comparisons
+  ---
+  duration_ms: 15.720916
+  type: 'test'
+  ...
+# Subtest: capture is immutable, includes complete stop contacts and restore drafts, and uses minimum source expiry
+ok 5 - capture is immutable, includes complete stop contacts and restore drafts, and uses minimum source expiry
+  ---
+  duration_ms: 3.987917
+  type: 'test'
+  ...
+# Subtest: unknown stays remain explicit null and exact API projection never sends hotel prices or restore snapshots
+ok 6 - unknown stays remain explicit null and exact API projection never sends hotel prices or restore snapshots
+  ---
+  duration_ms: 0.955541
+  type: 'test'
+  ...
+# Subtest: fresh production offers require exact point, dates, party, explicit child ages and nationality
+ok 7 - fresh production offers require exact point, dates, party, explicit child ages and nationality
+  ---
+  duration_ms: 0.439666
+  type: 'test'
+  ...
+# Subtest: incomplete provider prices are never converted to zero; unknown-rate opaque offer can remain selected
+ok 8 - incomplete provider prices are never converted to zero; unknown-rate opaque offer can remain selected
+  ---
+  duration_ms: 0.47525
+  type: 'test'
+  ...
+# Subtest: road/quote expiry, historical/sample contexts and detached stops cannot be captured
+ok 9 - road/quote expiry, historical/sample contexts and detached stops cannot be captured
+  ---
+  duration_ms: 0.933916
+  type: 'test'
+  ...
+# Subtest: comparison bounds candidates, detects incompatible assumptions, and keeps captured versions after current changes
+ok 10 - comparison bounds candidates, detects incompatible assumptions, and keeps captured versions after current changes
+  ---
+  duration_ms: 2.205875
+  type: 'test'
+  ...
+# Subtest: stable duplicate identity excludes refreshed opaque tickets but includes selected offers and road choice
+ok 11 - stable duplicate identity excludes refreshed opaque tickets but includes selected offers and road choice
+  ---
+  duration_ms: 0.521708
+  type: 'test'
+  ...
+# Subtest: response guard allows globally dominated candidate omission without declaring it infeasible
+ok 12 - response guard allows globally dominated candidate omission without declaring it infeasible
+  ---
+  duration_ms: 1.553875
+  type: 'test'
+  ...
+# Subtest: EN/FR strings stay paired and exact projection drops outer metadata
+ok 13 - EN/FR strings stay paired and exact projection drops outer metadata
+  ---
+  duration_ms: 0.58625
+  type: 'test'
+  ...
+# Subtest: restoration metadata and road source lifetimes are mandatory and bounded
+ok 14 - restoration metadata and road source lifetimes are mandatory and bounded
+  ---
+  duration_ms: 0.944625
+  type: 'test'
+  ...
+# Subtest: shell visibility shows precise guidance before assumptions are complete and retains captured alternatives
+ok 15 - shell visibility shows precise guidance before assumptions are complete and retains captured alternatives
+  ---
+  duration_ms: 0.203833
+  type: 'test'
+  ...
+# Subtest: reported fuel selectors survive exact projection without client pump amounts and bound retained-plan lifetime
+ok 16 - reported fuel selectors survive exact projection without client pump amounts and bound retained-plan lifetime
+  ---
+  duration_ms: 0.824
+  type: 'test'
+  ...
+# Subtest: two different stay dates retain independently selected fresh quote tickets in one captured journey
+ok 17 - two different stay dates retain independently selected fresh quote tickets in one captured journey
+  ---
+  duration_ms: 0.699125
+  type: 'test'
+  ...
+# Subtest: same-ticket details fill a missing point without extending the rate lifetime or replacing original rates
+ok 18 - same-ticket details fill a missing point without extending the rate lifetime or replacing original rates
+  ---
+  duration_ms: 0.206833
+  type: 'test'
+  ...
+# Subtest: collector stays bounded, evicts oldest ticket, prunes expiry and never silently retargets refreshed offers
+ok 19 - collector stays bounded, evicts oldest ticket, prunes expiry and never silently retargets refreshed offers
+  ---
+  duration_ms: 2.123584
+  type: 'test'
+  ...
+# Subtest: selected EV sessions project private selectors only and bind retained-plan lifetime
+ok 20 - selected EV sessions project private selectors only and bind retained-plan lifetime
+  ---
+  duration_ms: 1.143083
+  type: 'test'
+  ...
+# Subtest: prepared batch retention is atomic, bounded and rejects duplicate or incompatible alternatives
+ok 21 - prepared batch retention is atomic, bounded and rejects duplicate or incompatible alternatives
+  ---
+  duration_ms: 1.655458
+  type: 'test'
+  ...
+# Subtest: prepared batch retention revalidates opaque stay selections against current collected rates
+ok 22 - prepared batch retention revalidates opaque stay selections against current collected rates
+  ---
+  duration_ms: 0.401625
+  type: 'test'
+  ...
+# Subtest: applying a prepared property restores that exact offer selection rather than the former hotel
+ok 23 - applying a prepared property restores that exact offer selection rather than the former hotel
+  ---
+  duration_ms: 0.387083
+  type: 'test'
+  ...
+# Subtest: whole-trip caps capture exact cents, restore settings and project only the appropriate optional field
+ok 24 - whole-trip caps capture exact cents, restore settings and project only the appropriate optional field
+  ---
+  duration_ms: 1.723625
+  type: 'test'
+  ...
+# Subtest: malformed or detached caps are rejected at projection, capture and request rather than silently unlimited
+ok 25 - malformed or detached caps are rejected at projection, capture and request rather than silently unlimited
+  ---
+  duration_ms: 0.906792
+  type: 'test'
+  ...
+# Subtest: every compared candidate must retain the same normalized cap; null and omitted remain legacy unlimited
+ok 26 - every compared candidate must retain the same normalized cap; null and omitted remain legacy unlimited
+  ---
+  duration_ms: 1.344125
+  type: 'test'
+  ...
+# Subtest: active whole-trip caps require explicit partial-budget evidence and can never accept a winner
+ok 27 - active whole-trip caps require explicit partial-budget evidence and can never accept a winner
+  ---
+  duration_ms: 0.816292
+  type: 'test'
+  ...
+# Subtest: basic cap evidence binds to the exact quoted-stay lower bound and never calls zero an affordable whole trip
+ok 28 - basic cap evidence binds to the exact quoted-stay lower bound and never calls zero an affordable whole trip
+  ---
+  duration_ms: 1.007792
+  type: 'test'
+  ...
+# Subtest: a bounded or empty advanced search cannot establish all plans over the whole-trip cap
+ok 29 - a bounded or empty advanced search cannot establish all plans over the whole-trip cap
+  ---
+  duration_ms: 0.277666
+  type: 'test'
+  ...
+# Subtest: kept cap badges, local edit invalidation and explicit Apply restore the captured cap without fetching
+ok 30 - kept cap badges, local edit invalidation and explicit Apply restore the captured cap without fetching
+  ---
+  duration_ms: 20.834334
+  type: 'test'
+  ...
+# Subtest: active comparison budget rejects contradictory recommendation basis and per-plan affordability metadata
+ok 31 - active comparison budget rejects contradictory recommendation basis and per-plan affordability metadata
+  ---
+  duration_ms: 0.963083
+  type: 'test'
+  ...
+# Subtest: expense capture request identity and compatibility preserve declared cents without certifying completeness
+ok 32 - expense capture request identity and compatibility preserve declared cents without certifying completeness
+  ---
+  duration_ms: 1.754375
+  type: 'test'
+  ...
+# Subtest: malformed expense declarations fail before keeping or querying a candidate
+ok 33 - malformed expense declarations fail before keeping or querying a candidate
+  ---
+  duration_ms: 0.471708
+  type: 'test'
+  ...
+# Subtest: ledger guard verifies declared payments and source cost accounting before accepting an estimated-budget winner
+ok 34 - ledger guard verifies declared payments and source cost accounting before accepting an estimated-budget winner
+  ---
+  duration_ms: 2.478208
+  type: 'test'
+  ...
+# Subtest: null expenses and unknown tolls cannot be erased by forged totals or winners
+ok 35 - null expenses and unknown tolls cannot be erased by forged totals or winners
+  ---
+  duration_ms: 0.680875
+  type: 'test'
+  ...
+# Subtest: basic expenses add a lower bound while energy tolls and range stay unassessed
+ok 36 - basic expenses add a lower bound while energy tolls and range stay unassessed
+  ---
+  duration_ms: 0.4995
+  type: 'test'
+  ...
+# Subtest: reported fuel amount fees source freshness and overnight toll timing bind the cash ledger
+ok 37 - reported fuel amount fees source freshness and overnight toll timing bind the cash ledger
+  ---
+  duration_ms: 1.305459
+  type: 'test'
+  ...
+# Subtest: EV modeled sessions keep charging fees and arrival tariffs unknown despite declared trip extras
+ok 38 - EV modeled sessions keep charging fees and arrival tariffs unknown despite declared trip extras
+  ---
+  duration_ms: 16.9285
+  type: 'test'
+  ...
+# Subtest: a ledger cannot omit a required purchase or invent two transactions at one stop
+ok 39 - a ledger cannot omit a required purchase or invent two transactions at one stop
+  ---
+  duration_ms: 0.596041
+  type: 'test'
+  ...
+# Subtest: estimated budget fit can be shown while unknown feasibility still forbids a recommendation
+ok 40 - estimated budget fit can be shown while unknown feasibility still forbids a recommendation
+  ---
+  duration_ms: 0.239333
+  type: 'test'
+  ...
+# Subtest: kept cards show their own expense declarations before comparison and after main edits
+ok 41 - kept cards show their own expense declarations before comparison and after main edits
+  ---
+  duration_ms: 1.4225
+  type: 'test'
+  ...
+# Subtest: one retained plan offers explicit bilingual assessment and sends one captured candidate to the comparison endpoint
+ok 42 - one retained plan offers explicit bilingual assessment and sends one captured candidate to the comparison endpoint
+  ---
+  duration_ms: 4.51975
+  type: 'test'
+  ...
+# Subtest: one-plan assessment preserves unavailable and source-expiry guards without automatic requests
+ok 43 - one-plan assessment preserves unavailable and source-expiry guards without automatic requests
+  ---
+  duration_ms: 3.808667
+  type: 'test'
+  ...
+# Subtest: a held one-plan assessment aborts after profile edits or expiry and ignores late results
+ok 44 - a held one-plan assessment aborts after profile edits or expiry and ignores late results
+  ---
+  duration_ms: 2.986084
+  type: 'test'
+  ...
+# Subtest: captured meal purpose stays immutable and reaches only the bound journey context
+ok 45 - captured meal purpose stays immutable and reaches only the bound journey context
+  ---
+  duration_ms: 0.557
+  type: 'test'
+  ...
+# Subtest: capturing a prepared alternative prunes replaced meal points and rejects hidden sidecar fields
+ok 46 - capturing a prepared alternative prunes replaced meal points and rejects hidden sidecar fields
+  ---
+  duration_ms: 0.222875
+  type: 'test'
+  ...
+# Subtest: meal policy cannot disappear or change between compared candidates, while exact venues may differ
+ok 47 - meal policy cannot disappear or change between compared candidates, while exact venues may differ
+  ---
+  duration_ms: 0.618958
+  type: 'test'
+  ...
+# Subtest: both projectors validate exact meal sidecars and preserve arrival-window and budget options
+ok 48 - both projectors validate exact meal sidecars and preserve arrival-window and budget options
+  ---
+  duration_ms: 0.335792
+  type: 'test'
+  ...
+# Subtest: meal response guard replays source legs and rejects swapped requirements, purchase or fabricated clocks
+ok 49 - meal response guard replays source legs and rejects swapped requirements, purchase or fabricated clocks
+  ---
+  duration_ms: 25.560708
+  type: 'test'
+  ...
+# Subtest: meal response guard uses actual selected purchase and ignores presentation activity
+ok 50 - meal response guard uses actual selected purchase and ignores presentation activity
+  ---
+  duration_ms: 0.517541
+  type: 'test'
+  ...
+# Subtest: advanced meal replay accepts the authoritative source rounding boundary but rejects larger drift
+ok 51 - advanced meal replay accepts the authoritative source rounding boundary but rejects larger drift
+  ---
+  duration_ms: 0.341584
+  type: 'test'
+  ...
+# Subtest: missing essential driving counters cannot grant required-meal Apply through forged ready rows
+ok 52 - missing essential driving counters cannot grant required-meal Apply through forged ready rows
+  ---
+  duration_ms: 0.311542
+  type: 'test'
+  ...
+# Subtest: assessed result selector applies only its chosen purchase without another request
+ok 53 - assessed result selector applies only its chosen purchase without another request
+  ---
+  duration_ms: 7.180667
+  type: 'test'
+  ...
+# Subtest: prepared Apply installs exact new hotel selectors without supplier work and returns refusal without changing them
+ok 54 - prepared Apply installs exact new hotel selectors without supplier work and returns refusal without changing them
+  ---
+  duration_ms: 1.273542
+  type: 'test'
+  ...
+# Subtest: prepared Apply revalidates quote, point, dates and lifetime before invoking the trip mutation
+ok 55 - prepared Apply revalidates quote, point, dates and lifetime before invoking the trip mutation
+  ---
+  duration_ms: 0.683708
+  type: 'test'
+  ...
+# Subtest: reviewed Apply narrows multiple offers to the selected action and restores known actual activity without mutation
+ok 56 - reviewed Apply narrows multiple offers to the selected action and restores known actual activity without mutation
+  ---
+  duration_ms: 29.464333
+  type: 'test'
+  ...
+# Subtest: reviewed optional no-purchase Apply clears all offers without manufacturing activity or prices
+ok 57 - reviewed optional no-purchase Apply clears all offers without manufacturing activity or prices
+  ---
+  duration_ms: 2.16575
+  type: 'test'
+  ...
+# Subtest: selected fuel and EV source quantities, confirmations, selectors and original expiry remain exact
+ok 58 - selected fuel and EV source quantities, confirmations, selectors and original expiry remain exact
+  ---
+  duration_ms: 6.476666
+  type: 'test'
+  ...
+# Subtest: selected overnight and explicit arrival waiting retain canonical commitments and full assessed clocks
+ok 59 - selected overnight and explicit arrival waiting retain canonical commitments and full assessed clocks
+  ---
+  duration_ms: 46.818584
+  type: 'test'
+  ...
+# Subtest: chosen row IDs, source clocks, energy arithmetic and incomplete constraints cannot be forged for Apply
+ok 60 - chosen row IDs, source clocks, energy arithmetic and incomplete constraints cannot be forged for Apply
+  ---
+  duration_ms: 3.543417
+  type: 'test'
+  ...
+# Subtest: source-bound no-stop roads use the server total-metrics leg fallback
+ok 61 - source-bound no-stop roads use the server total-metrics leg fallback
+  ---
+  duration_ms: 0.8955
+  type: 'test'
+  ...
+# Subtest: chosen meal proof remains bound and selected purchases reproduce the same private assessment clocks
+ok 62 - chosen meal proof remains bound and selected purchases reproduce the same private assessment clocks
+  ---
+  duration_ms: 18.841209
+  type: 'test'
+  ...
+# Subtest: exceeded budgets block selection while unknown full-trip costs remain a reviewable declaration
+ok 63 - exceeded budgets block selection while unknown full-trip costs remain a reviewable declaration
+  ---
+  duration_ms: 1.875709
+  type: 'test'
+  ...
+# Subtest: selected source declarations and driving counters cannot be substituted through a forged restore draft
+ok 64 - selected source declarations and driving counters cannot be substituted through a forged restore draft
+  ---
+  duration_ms: 3.225208
+  type: 'test'
+  ...
+1..64
+# tests 64
+# suites 0
+# pass 64
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 174.491834

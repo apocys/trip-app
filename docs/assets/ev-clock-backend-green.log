@@ -1,0 +1,958 @@
+TAP version 13
+# Subtest: fresh modeled EV scope binds genuine private assessment without weakening issuer validation
+ok 1 - fresh modeled EV scope binds genuine private assessment without weakening issuer validation
+  ---
+  duration_ms: 72.828625
+  type: 'test'
+  ...
+# Subtest: fresh Easy retains no-charge baseline and two final-road privately qualified charging alternatives
+ok 2 - fresh Easy retains no-charge baseline and two final-road privately qualified charging alternatives
+  ---
+  duration_ms: 64.381417
+  type: 'test'
+  ...
+# Subtest: bounded changing session durations keep the baseline and withhold every unconverged charging alternative
+ok 3 - bounded changing session durations keep the baseline and withhold every unconverged charging alternative
+  ---
+  duration_ms: 47.247042
+  type: 'test'
+  ...
+# Subtest: private infeasible charging arrivals preserve original no-charge candidate without querying a session
+ok 4 - private infeasible charging arrivals preserve original no-charge candidate without querying a session
+  ---
+  duration_ms: 15.209417
+  type: 'test'
+  ...
+# Subtest: held charging forecast/session host edits cancellation expiry and malformed answers revoke entire unpublished batch
+ok 5 - held charging forecast/session host edits cancellation expiry and malformed answers revoke entire unpublished batch
+  ---
+  duration_ms: 64.834708
+  type: 'test'
+  ...
+# Subtest: real final restaurant detours change the forecast and every retained ticket belongs to its complete meal road
+ok 6 - real final restaurant detours change the forecast and every retained ticket belongs to its complete meal road
+  ---
+  duration_ms: 73.48175
+  type: 'test'
+  ...
+# Subtest: actual session time moves the later lunch search; generated meals are replaced until final clocks and road stabilize
+ok 7 - actual session time moves the later lunch search; generated meals are replaced until final clocks and road stabilize
+  ---
+  duration_ms: 55.14525
+  type: 'test'
+  ...
+# Subtest: separate meal-policy requests keep private group authority and Apply never manufactures a whole-batch winner
+ok 8 - separate meal-policy requests keep private group authority and Apply never manufactures a whole-batch winner
+  ---
+  duration_ms: 63.746
+  type: 'test'
+  ...
+# Subtest: a discarded early session deadline narrows later tickets and every candidate without renewal
+ok 9 - a discarded early session deadline narrows later tickets and every candidate without renewal
+  ---
+  duration_ms: 29.638125
+  type: 'test'
+  ...
+# Subtest: fresh overnight hotel proposals pair baseline and charging branches while retaining private stay quotes and dated clocks
+ok 10 - fresh overnight hotel proposals pair baseline and charging branches while retaining private stay quotes and dated clocks
+  ---
+  duration_ms: 412.309709
+  type: 'test'
+  ...
+# Subtest: road pacing waits after completion so delayed transport cannot bunch provider requests below one second
+ok 11 - road pacing waits after completion so delayed transport cannot bunch provider requests below one second
+  ---
+  duration_ms: 27.395292
+  type: 'test'
+  ...
+# Subtest: explicit two-session Easy option qualifies the entire long trip and applies both whole private sessions
+ok 12 - explicit two-session Easy option qualifies the entire long trip and applies both whole private sessions
+  ---
+  duration_ms: 40.297042
+  type: 'test'
+  ...
+# Subtest: two-session duration stabilization respects nine exact quote pairs and withholds unconverged chains
+ok 13 - two-session duration stabilization respects nine exact quote pairs and withholds unconverged chains
+  ---
+  duration_ms: 49.47975
+  type: 'test'
+  ...
+# Subtest: cancellation edit expiry and malformed second-session answers revoke the unpublished paired batch
+ok 14 - cancellation edit expiry and malformed second-session answers revoke the unpublished paired batch
+  ---
+  duration_ms: 92.732958
+  type: 'test'
+  ...
+# Subtest: actual committed stops plus two sessions exceeding capacity reject before any generated road forecast or quote
+ok 15 - actual committed stops plus two sessions exceeding capacity reject before any generated road forecast or quote
+  ---
+  duration_ms: 1.80025
+  type: 'test'
+  ...
+# Subtest: two-session meal capacity uses the actual dated agenda instead of reserving two guessed meals
+ok 16 - two-session meal capacity uses the actual dated agenda instead of reserving two guessed meals
+  ---
+  duration_ms: 122.948625
+  type: 'test'
+  ...
+# Subtest: selected expensive private whole session fixes prefix inventory and clock without price ranking or mutation
+ok 17 - selected expensive private whole session fixes prefix inventory and clock without price ranking or mutation
+  ---
+  duration_ms: 26.85475
+  type: 'test'
+  ...
+# Subtest: explicit skip stays skipped while required skip and malformed ordered paths fail
+ok 18 - explicit skip stays skipped while required skip and malformed ordered paths fail
+  ---
+  duration_ms: 5.440084
+  type: 'test'
+  ...
+# Subtest: selected action exact start and privately quoted local minute must match replay
+ok 19 - selected action exact start and privately quoted local minute must match replay
+  ---
+  duration_ms: 1.7745
+  type: 'test'
+  ...
+# Subtest: unknown private evidence and original or mid-assessment expiry cannot yield ready
+ok 20 - unknown private evidence and original or mid-assessment expiry cannot yield ready
+  ---
+  duration_ms: 2.011375
+  type: 'test'
+  ...
+# Subtest: selected evidence must exactly reconcile source SOC, quantity, duration, point and declarations
+ok 21 - selected evidence must exactly reconcile source SOC, quantity, duration, point and declarations
+  ---
+  duration_ms: 1.757333
+  type: 'test'
+  ...
+# Subtest: two selected earlier sessions accumulate exact inventory and timing while target and downstream are untouched
+ok 22 - two selected earlier sessions accumulate exact inventory and timing while target and downstream are untouched
+  ---
+  duration_ms: 1.184041
+  type: 'test'
+  ...
+# Subtest: earlier purchase duration remains subject to reviewed meal and dated stay constraints
+ok 23 - earlier purchase duration remains subject to reviewed meal and dated stay constraints
+  ---
+  duration_ms: 47.256583
+  type: 'test'
+  ...
+# Subtest: per-leg ceil Wh remains exact after selected sessions and an absent private resolver stays incomplete
+ok 24 - per-leg ceil Wh remains exact after selected sessions and an absent private resolver stays incomplete
+  ---
+  duration_ms: 1.022541
+  type: 'test'
+  ...
+# Subtest: all-null prior path without an EV sidecar preserves the private road deadline
+ok 25 - all-null prior path without an EV sidecar preserves the private road deadline
+  ---
+  duration_ms: 0.926583
+  type: 'test'
+  ...
+# Subtest: empty prior path at the first target needs no EV sidecar or session deadline
+ok 26 - empty prior path at the first target needs no EV sidecar or session deadline
+  ---
+  duration_ms: 0.603083
+  type: 'test'
+  ...
+# Subtest: private joint clock match retains modeled subtotal but never certifies future tariffs or fees
+ok 27 - private joint clock match retains modeled subtotal but never certifies future tariffs or fees
+  ---
+  duration_ms: 27.101667
+  type: 'test'
+  ...
+# Subtest: one-minute timetable change removes the modeled price while preserving entered extras and immutable observation
+ok 28 - one-minute timetable change removes the modeled price while preserving entered extras and immutable observation
+  ---
+  duration_ms: 11.587333
+  type: 'test'
+  ...
+# Subtest: expired private evidence is unchecked without restoring prices, even when declared extras remain known
+ok 29 - expired private evidence is unchecked without restoring prices, even when declared extras remain known
+  ---
+  duration_ms: 0.907709
+  type: 'test'
+  ...
+# Subtest: explicit arrival waiting and setup precede clock qualification at minute precision
+ok 30 - explicit arrival waiting and setup precede clock qualification at minute precision
+  ---
+  duration_ms: 19.1145
+  type: 'test'
+  ...
+# Subtest: actual UTC progression across the DST fallback supplies the repeated local modeling minute
+ok 31 - actual UTC progression across the DST fallback supplies the repeated local modeling minute
+  ---
+  duration_ms: 9.584458
+  type: 'test'
+  ...
+# Subtest: potential model-clock uncertainty exceeds64 without truncation or optional supplier calls
+ok 32 - potential model-clock uncertainty exceeds64 without truncation or optional supplier calls
+  ---
+  duration_ms: 2.610875
+  type: 'test'
+  ...
+# Subtest: candidate road clocks qualify separately and cash ledgers retain only that action estimate
+ok 33 - candidate road clocks qualify separately and cash ledgers retain only that action estimate
+  ---
+  duration_ms: 2.3115
+  type: 'test'
+  ...
+# Subtest: a dated overnight departure changes the actual model clock without confirming next-day tariff validity
+ok 34 - a dated overnight departure changes the actual model clock without confirming next-day tariff validity
+  ---
+  duration_ms: 9.379458
+  type: 'test'
+  ...
+# Subtest: private modeled session binds original point/model/tariff/connector without label inference or mutation
+ok 35 - private modeled session binds original point/model/tariff/connector without label inference or mutation
+  ---
+  duration_ms: 3.628292
+  type: 'test'
+  ...
+# Subtest: retention approval and original cached observation bound ticket lifetime without price renewal
+ok 36 - retention approval and original cached observation bound ticket lifetime without price renewal
+  ---
+  duration_ms: 0.34475
+  type: 'test'
+  ...
+# Subtest: whole modeled energy/duration must represent exact integer milli-units and seconds without interpolation
+ok 37 - whole modeled energy/duration must represent exact integer milli-units and seconds without interpolation
+  ---
+  duration_ms: 0.190709
+  type: 'test'
+  ...
+# Subtest: EV purchases count whole session once and retain fees and arrival-tariff uncertainty even with entered zero extras
+ok 38 - EV purchases count whole session once and retain fees and arrival-tariff uncertainty even with entered zero extras
+  ---
+  duration_ms: 3.09825
+  type: 'test'
+  ...
+# Subtest: EV source bridge rejects monetary/shape spoofing and any change in declared SOC capacity or whole purchase
+ok 39 - EV source bridge rejects monetary/shape spoofing and any change in declared SOC capacity or whole purchase
+  ---
+  duration_ms: 2.8475
+  type: 'test'
+  ...
+# Subtest: expired/unmatched EV sessions never become manual prices in energy, journey or comparison
+ok 40 - expired/unmatched EV sessions never become manual prices in energy, journey or comparison
+  ---
+  duration_ms: 24.38725
+  type: 'test'
+  ...
+# Subtest: comparison re-resolves EV sessions after provider waits and rejects different model identities across alternatives
+ok 41 - comparison re-resolves EV sessions after provider waits and rejects different model identities across alternatives
+  ---
+  duration_ms: 2.012083
+  type: 'test'
+  ...
+# Subtest: expiry crossing synchronous energy and journey search rejects stale source evidence
+ok 42 - expiry crossing synchronous energy and journey search rejects stale source evidence
+  ---
+  duration_ms: 0.864458
+  type: 'test'
+  ...
+# Subtest: unknown source fee expansion accepts 64 slots exactly and rejects excess before assessment
+ok 43 - unknown source fee expansion accepts 64 slots exactly and rejects excess before assessment
+  ---
+  duration_ms: 2.439334
+  type: 'test'
+  ...
+# Subtest: trusted discovery coordinates reject a licensed mapping mismatch before budget or paid fetch
+ok 44 - trusted discovery coordinates reject a licensed mapping mismatch before budget or paid fetch
+  ---
+  duration_ms: 7.052167
+  type: 'test'
+  ...
+# Subtest: live EV registry requires both cache approvals and protects discovery/catalog expiry after awaits
+ok 45 - live EV registry requires both cache approvals and protects discovery/catalog expiry after awaits
+  ---
+  duration_ms: 4.42475
+  type: 'test'
+  ...
+# Subtest: same-origin HTTP energy/journey/comparison endpoints use licensed private EV evidence without extra provider requests
+ok 46 - same-origin HTTP energy/journey/comparison endpoints use licensed private EV evidence without extra provider requests
+  ---
+  duration_ms: 18.395625
+  type: 'test'
+  ...
+# Subtest: actual source projection accepts exact decimal SOC with no binary subtraction or energy-price scaling
+ok 47 - actual source projection accepts exact decimal SOC with no binary subtraction or energy-price scaling
+  ---
+  duration_ms: 0.303458
+  type: 'test'
+  ...
+# Subtest: bounded private registry eviction and revoked retention cannot restore an older source ticket
+ok 48 - bounded private registry eviction and revoked retention cannot restore an older source ticket
+  ---
+  duration_ms: 1.362541
+  type: 'test'
+  ...
+# Subtest: selected whole-stay quote and declared purchases are counted once with private derived binding
+ok 49 - selected whole-stay quote and declared purchases are counted once with private derived binding
+  ---
+  duration_ms: 36.036584
+  type: 'test'
+  ...
+# Subtest: global known same-day alternatives share ranking and can yield a scoped winner
+ok 50 - global known same-day alternatives share ranking and can yield a scoped winner
+  ---
+  duration_ms: 2.94125
+  type: 'test'
+  ...
+# Subtest: missing, mismatched and unavailable quotes remain explicit candidate obligations
+ok 51 - missing, mismatched and unavailable quotes remain explicit candidate obligations
+  ---
+  duration_ms: 13.953833
+  type: 'test'
+  ...
+# Subtest: strict selectors and reserved quote obligations reject client monetary authority before adapter work
+ok 52 - strict selectors and reserved quote obligations reject client monetary authority before adapter work
+  ---
+  duration_ms: 3.996417
+  type: 'test'
+  ...
+# Subtest: malformed, expired, stale or inconsistent source snapshots block every supplier probe
+ok 53 - malformed, expired, stale or inconsistent source snapshots block every supplier probe
+  ---
+  duration_ms: 3.174708
+  type: 'test'
+  ...
+# Subtest: a comparison cannot change endpoints, party, policy, inventory, ranking or departure between candidates
+ok 54 - a comparison cannot change endpoints, party, policy, inventory, ranking or departure between candidates
+  ---
+  duration_ms: 24.099834
+  type: 'test'
+  ...
+# Subtest: overnight whole-polyline toll estimates retain explicit later-day tariff uncertainty
+ok 55 - overnight whole-polyline toll estimates retain explicit later-day tariff uncertainty
+  ---
+  duration_ms: 0.876084
+  type: 'test'
+  ...
+# Subtest: quotes expire at their original observation even after an awaited explicit toll request
+ok 56 - quotes expire at their original observation even after an awaited explicit toll request
+  ---
+  duration_ms: 1.078042
+  type: 'test'
+  ...
+# Subtest: source expiration and cancellation after a toll await stop subsequent calls
+ok 57 - source expiration and cancellation after a toll await stop subsequent calls
+  ---
+  duration_ms: 3.030084
+  type: 'test'
+  ...
+# Subtest: toll evidence binds EUR cash source, vehicle, original departure and original freshness
+ok 58 - toll evidence binds EUR cash source, vehicle, original departure and original freshness
+  ---
+  duration_ms: 5.266708
+  type: 'test'
+  ...
+# Subtest: unknown toll choices and unresolved departure never trigger a supplier request
+ok 59 - unknown toll choices and unresolved departure never trigger a supplier request
+  ---
+  duration_ms: 1.407834
+  type: 'test'
+  ...
+# Subtest: unknown costs and new source obligations share a total 64-slot cap
+ok 60 - unknown costs and new source obligations share a total 64-slot cap
+  ---
+  duration_ms: 1.389292
+  type: 'test'
+  ...
+# Subtest: unknown finite energy fees block a winner over otherwise known feasible alternatives
+ok 61 - unknown finite energy fees block a winner over otherwise known feasible alternatives
+  ---
+  duration_ms: 0.960458
+  type: 'test'
+  ...
+# Subtest: unresolved clocks and windows remain visible across all alternatives without provisional timestamps
+ok 62 - unresolved clocks and windows remain visible across all alternatives without provisional timestamps
+  ---
+  duration_ms: 14.408542
+  type: 'test'
+  ...
+# Subtest: missing current party cannot turn a selected supplier room rate into a known journey price
+ok 63 - missing current party cannot turn a selected supplier room rate into a known journey price
+  ---
+  duration_ms: 1.208541
+  type: 'test'
+  ...
+# Subtest: global witness and UTF-8 response limits include candidate-specific source labels
+ok 64 - global witness and UTF-8 response limits include candidate-specific source labels
+  ---
+  duration_ms: 14.423583
+  type: 'test'
+  ...
+# Subtest: advanced caps count selected whole stays and tolls once before rejecting known excess
+ok 65 - advanced caps count selected whole stays and tolls once before rejecting known excess
+  ---
+  duration_ms: 1.62125
+  type: 'test'
+  ...
+# Subtest: advanced normalized caps form a common policy before paid tolls or rate lookups
+ok 66 - advanced normalized caps form a common policy before paid tolls or rate lookups
+  ---
+  duration_ms: 2.404667
+  type: 'test'
+  ...
+# Subtest: advanced cap uses re-resolved rates after paid work and does not retain expired hotel excess
+ok 67 - advanced cap uses re-resolved rates after paid work and does not retain expired hotel excess
+  ---
+  duration_ms: 0.53475
+  type: 'test'
+  ...
+# Subtest: optional common ranking rejects an explicitly undefined or hidden budget before adapter work
+ok 68 - optional common ranking rejects an explicitly undefined or hidden budget before adapter work
+  ---
+  duration_ms: 0.839125
+  type: 'test'
+  ...
+# Subtest: same meal policy at distinct reviewed venues can compare while dropped or changed intent cannot win
+ok 69 - same meal policy at distinct reviewed venues can compare while dropped or changed intent cannot win
+  ---
+  duration_ms: 28.082375
+  type: 'test'
+  ...
+# Subtest: basic complete-plan meal timing evaluates authoritative route and declared sequential activity
+ok 70 - basic complete-plan meal timing evaluates authoritative route and declared sequential activity
+  ---
+  duration_ms: 2.356292
+  type: 'test'
+  ...
+# Subtest: basic meal bindings and changed meal policies fail before optional paid stay resolvers
+ok 71 - basic meal bindings and changed meal policies fail before optional paid stay resolvers
+  ---
+  duration_ms: 1.928042
+  type: 'test'
+  ...
+# Subtest: basic meal zones and missing clocks preserve unknown evidence without a feasibility claim
+ok 72 - basic meal zones and missing clocks preserve unknown evidence without a feasibility claim
+  ---
+  duration_ms: 32.9365
+  type: 'test'
+  ...
+# Subtest: meal notes attached to a stay never trigger its paid quote resolver in either protocol
+ok 73 - meal notes attached to a stay never trigger its paid quote resolver in either protocol
+  ---
+  duration_ms: 0.65825
+  type: 'test'
+  ...
+# Subtest: additional expenses alter actual finite ranking and permit complete estimated budget without receipt claims
+ok 74 - additional expenses alter actual finite ranking and permit complete estimated budget without receipt claims
+  ---
+  duration_ms: 25.194875
+  type: 'test'
+  ...
+# Subtest: ledger counts only actual selected purchase, never unselected offers or consumed initial inventory
+ok 75 - ledger counts only actual selected purchase, never unselected offers or consumed initial inventory
+  ---
+  duration_ms: 2.116667
+  type: 'test'
+  ...
+# Subtest: unknown declared extra preserves source lower bound but refuses fit and recommendations
+ok 76 - unknown declared extra preserves source lower bound but refuses fit and recommendations
+  ---
+  duration_ms: 0.621209
+  type: 'test'
+  ...
+# Subtest: cash ceiling is checked before inventory credit or time valuation and excludes proven expensive plans
+ok 77 - cash ceiling is checked before inventory credit or time valuation and excludes proven expensive plans
+  ---
+  duration_ms: 0.870792
+  type: 'test'
+  ...
+# Subtest: all-over-budget lower bounds and incomplete basic roads remain honest
+ok 78 - all-over-budget lower bounds and incomplete basic roads remain honest
+  ---
+  duration_ms: 1.633666
+  type: 'test'
+  ...
+# Subtest: malformed expenses mixed presence and reserved user IDs reject before source or toll calls
+ok 79 - malformed expenses mixed presence and reserved user IDs reject before source or toll calls
+  ---
+  duration_ms: 0.862209
+  type: 'test'
+  ...
+# Subtest: ledger omission keeps the exact legacy API response fields and budget suppressor
+ok 80 - ledger omission keeps the exact legacy API response fields and budget suppressor
+  ---
+  duration_ms: 0.786416
+  type: 'test'
+  ...
+# Subtest: overnight source estimates retain toll timing uncertainty and expose bound selected lodging IDs
+ok 81 - overnight source estimates retain toll timing uncertainty and expose bound selected lodging IDs
+  ---
+  duration_ms: 11.086417
+  type: 'test'
+  ...
+# Subtest: provider EV whole-session estimate retains charging fees and arrival tariff uncertainty in exact ledger
+ok 82 - provider EV whole-session estimate retains charging fees and arrival tariff uncertainty in exact ledger
+  ---
+  duration_ms: 3.1765
+  type: 'test'
+  ...
+# Subtest: expense unknown slots enforce the total cap before any source or paid work
+ok 83 - expense unknown slots enforce the total cap before any source or paid work
+  ---
+  duration_ms: 0.483125
+  type: 'test'
+  ...
+# Subtest: response byte truncation revokes aggregate estimate fit and every winner
+ok 84 - response byte truncation revokes aggregate estimate fit and every winner
+  ---
+  duration_ms: 1.560666
+  type: 'test'
+  ...
+# Subtest: budget estimator cannot treat missing or inconsistent cash evidence as within and validates cap
+ok 85 - budget estimator cannot treat missing or inconsistent cash evidence as within and validates cap
+  ---
+  duration_ms: 0.611875
+  type: 'test'
+  ...
+# Subtest: a slow costly offer survives when its cheaper faster alternative begins the meal too early
+ok 86 - a slow costly offer survives when its cheaper faster alternative begins the meal too early
+  ---
+  duration_ms: 4.071333
+  type: 'test'
+  ...
+# Subtest: meal bounds are inclusive and never create implicit waiting
+ok 87 - meal bounds are inclusive and never create implicit waiting
+  ---
+  duration_ms: 0.914916
+  type: 'test'
+  ...
+# Subtest: the entire declared break must fit and charging never contributes to minimum meal duration
+ok 88 - the entire declared break must fit and charging never contributes to minimum meal duration
+  ---
+  duration_ms: 0.35075
+  type: 'test'
+  ...
+# Subtest: unknown meal windows stop expansion before any downstream clocks or conclusive timing rejection
+ok 89 - unknown meal windows stop expansion before any downstream clocks or conclusive timing rejection
+  ---
+  duration_ms: 0.309833
+  type: 'test'
+  ...
+# Subtest: optional meal schema is strict, cloned, break-only and absent from legacy normalized timing
+ok 90 - optional meal schema is strict, cloned, break-only and absent from legacy normalized timing
+  ---
+  duration_ms: 1.543542
+  type: 'test'
+  ...
+# Subtest: upstream purchase time and explicit arrival waits determine the actual meal interval
+ok 91 - upstream purchase time and explicit arrival waits determine the actual meal interval
+  ---
+  duration_ms: 0.322875
+  type: 'test'
+  ...
+# Subtest: candidate-specific meal windows preserve order independence and scope unknown stop diagnostics
+ok 92 - candidate-specific meal windows preserve order independence and scope unknown stop diagnostics
+  ---
+  duration_ms: 0.474167
+  type: 'test'
+  ...
+# Subtest: joint schema is strict, cloned and independent of unchanged energy version one
+ok 93 - joint schema is strict, cloned and independent of unchanged energy version one
+  ---
+  duration_ms: 0.238916
+  type: 'test'
+  ...
+# Subtest: direct route produces UTC destination, source energy and exact continuous/daily counters
+ok 94 - direct route produces UTC destination, source energy and exact continuous/daily counters
+  ---
+  duration_ms: 0.274417
+  type: 'test'
+  ...
+# Subtest: cheap early transaction cannot dominate expensive later arrival at a venue that forbids waiting
+ok 95 - cheap early transaction cannot dominate expensive later arrival at a venue that forbids waiting
+  ---
+  duration_ms: 9.505084
+  type: 'test'
+  ...
+# Subtest: fixed overnight departure absorbs purchase timing before final cash/time comparison
+ok 96 - fixed overnight departure absorbs purchase timing before final cash/time comparison
+  ---
+  duration_ms: 0.242833
+  type: 'test'
+  ...
+# Subtest: charging duration and unassigned stay waiting never silently become qualifying rest
+ok 97 - charging duration and unassigned stay waiting never silently become qualifying rest
+  ---
+  duration_ms: 0.124166
+  type: 'test'
+  ...
+# Subtest: explicit break duration resets only continuous counter at exact threshold
+ok 98 - explicit break duration resets only continuous counter at exact threshold
+  ---
+  duration_ms: 0.100333
+  type: 'test'
+  ...
+# Subtest: over-limit initial counters are infeasible and reserve/terminal energy remain enforced
+ok 99 - over-limit initial counters are infeasible and reserve/terminal energy remain enforced
+  ---
+  duration_ms: 0.0925
+  type: 'test'
+  ...
+# Subtest: missing essential departure/counters/rest/stay departure never yield reconstructed joint clocks
+ok 100 - missing essential departure/counters/rest/stay departure never yield reconstructed joint clocks
+  ---
+  duration_ms: 0.130625
+  type: 'test'
+  ...
+# Subtest: known windows admit explicitly allowed waiting, apply terminal limits and reject one-second late arrivals
+ok 101 - known windows admit explicitly allowed waiting, apply terminal limits and reject one-second late arrivals
+  ---
+  duration_ms: 0.089667
+  type: 'test'
+  ...
+# Subtest: unknown destination windows stop expansion without downstream clocks or winners
+ok 102 - unknown destination windows stop expansion without downstream clocks or winners
+  ---
+  duration_ms: 0.052542
+  type: 'test'
+  ...
+# Subtest: an unknown upstream window cannot prove a downstream no-wait arrival infeasible
+ok 103 - an unknown upstream window cannot prove a downstream no-wait arrival infeasible
+  ---
+  duration_ms: 0.147291
+  type: 'test'
+  ...
+# Subtest: missing stay dates and party block complete winners while retaining declared timing
+ok 104 - missing stay dates and party block complete winners while retaining declared timing
+  ---
+  duration_ms: 0.0885
+  type: 'test'
+  ...
+# Subtest: stay dates/party locks and purchase completion before fixed departure reject conflicts
+ok 105 - stay dates/party locks and purchase completion before fixed departure reject conflicts
+  ---
+  duration_ms: 0.200916
+  type: 'test'
+  ...
+# Subtest: UTC arithmetic crosses DST and midnight without automatic daily resets
+ok 106 - UTC arithmetic crosses DST and midnight without automatic daily resets
+  ---
+  duration_ms: 0.207084
+  type: 'test'
+  ...
+# Subtest: joint search limits and 366-day horizon never claim a truncated optimum
+ok 107 - joint search limits and 366-day horizon never claim a truncated optimum
+  ---
+  duration_ms: 0.819583
+  type: 'test'
+  ...
+# Subtest: full constrained terminal frontier matches independent exhaustive finite purchase enumeration
+ok 108 - full constrained terminal frontier matches independent exhaustive finite purchase enumeration
+  ---
+  duration_ms: 4.060166
+  type: 'test'
+  ...
+# Subtest: exhaustive oracle also covers window admission and fixed overnight convergence during purchase expansion
+ok 109 - exhaustive oracle also covers window admission and fixed overnight convergence during purchase expansion
+  ---
+  duration_ms: 7.138959
+  type: 'test'
+  ...
+# Subtest: overnight completion is accepted exactly at fixed departure and rejected one purchase second beyond it
+ok 110 - overnight completion is accepted exactly at fixed departure and rejected one purchase second beyond it
+  ---
+  duration_ms: 0.160125
+  type: 'test'
+  ...
+# Subtest: joint clocks retain unknown payable obligations and suppress cost winners without breaking timing completeness
+ok 111 - joint clocks retain unknown payable obligations and suppress cost winners without breaking timing completeness
+  ---
+  duration_ms: 0.09425
+  type: 'test'
+  ...
+# Subtest: joint purchase expansion preserves exact EV starting energy instead of extrapolating another session
+ok 112 - joint purchase expansion preserves exact EV starting energy instead of extrapolating another session
+  ---
+  duration_ms: 0.099083
+  type: 'test'
+  ...
+# Subtest: version two strictly binds candidate-specific timing and preserves version one results
+ok 113 - version two strictly binds candidate-specific timing and preserves version one results
+  ---
+  duration_ms: 1.025375
+  type: 'test'
+  ...
+# Subtest: a farther cheaper stay can win after its own fixed departure and driving constraints
+ok 114 - a farther cheaper stay can win after its own fixed departure and driving constraints
+  ---
+  duration_ms: 0.283625
+  type: 'test'
+  ...
+# Subtest: cheap stays violating their own arrival window or first-leg energy reserve never win
+ok 115 - cheap stays violating their own arrival window or first-leg energy reserve never win
+  ---
+  duration_ms: 0.171541
+  type: 'test'
+  ...
+# Subtest: whole journey timing and extra-time eligibility compare every candidate after purchases and rest
+ok 116 - whole journey timing and extra-time eligibility compare every candidate after purchases and rest
+  ---
+  duration_ms: 0.11425
+  type: 'test'
+  ...
+# Subtest: candidate-specific unknowns, terminal inventory and shared search exhaustion suppress global winners
+ok 117 - candidate-specific unknowns, terminal inventory and shared search exhaustion suppress global winners
+  ---
+  duration_ms: 0.196083
+  type: 'test'
+  ...
+# Subtest: candidate-specific exhaustive frontiers and deterministic ties agree across finite choices
+ok 118 - candidate-specific exhaustive frontiers and deterministic ties agree across finite choices
+  ---
+  duration_ms: 3.108042
+  type: 'test'
+  ...
+# Subtest: candidate-specific initial limits reject only that candidate and incomplete alternatives block comparison
+ok 119 - candidate-specific initial limits reject only that candidate and incomplete alternatives block comparison
+  ---
+  duration_ms: 0.299083
+  type: 'test'
+  ...
+# Subtest: terminal-plan limits are shared across candidate tradeoffs
+ok 120 - terminal-plan limits are shared across candidate tradeoffs
+  ---
+  duration_ms: 0.174084
+  type: 'test'
+  ...
+# Subtest: candidate-specific stay windows and fixed departures match exhaustive purchase enumeration
+ok 121 - candidate-specific stay windows and fixed departures match exhaustive purchase enumeration
+  ---
+  duration_ms: 26.285958
+  type: 'test'
+  ...
+# Subtest: joint cash cap schema inherits strict optional cents and preserves legacy unlimited output
+ok 122 - joint cash cap schema inherits strict optional cents and preserves legacy unlimited output
+  ---
+  duration_ms: 0.250792
+  type: 'test'
+  ...
+# Subtest: joint hard cap accepts exact cash and zero, keeps over-cap witnesses and reports no winner safely
+ok 123 - joint hard cap accepts exact cash and zero, keeps over-cap witnesses and reports no winner safely
+  ---
+  duration_ms: 0.129875
+  type: 'test'
+  ...
+# Subtest: joint feasible cash baseline ignores the fastest over-cap journey despite extreme time value
+ok 124 - joint feasible cash baseline ignores the fastest over-cap journey despite extreme time value
+  ---
+  duration_ms: 0.092625
+  type: 'test'
+  ...
+# Subtest: joint terminal inventory value never reduces payable cash for cap feasibility
+ok 125 - joint terminal inventory value never reduces payable cash for cap feasibility
+  ---
+  duration_ms: 0.059667
+  type: 'test'
+  ...
+# Subtest: joint unknown payable subtotal within budget blocks ranking; proven exceeded obligations do not
+ok 126 - joint unknown payable subtotal within budget blocks ranking; proven exceeded obligations do not
+  ---
+  duration_ms: 0.113542
+  type: 'test'
+  ...
+# Subtest: joint cash covers purchases, stays, meals and road costs without terminal credit or rest valuation
+ok 127 - joint cash covers purchases, stays, meals and road costs without terminal credit or rest valuation
+  ---
+  duration_ms: 0.122125
+  type: 'test'
+  ...
+# Subtest: joint cap and candidate clocks match exhaustive purchase-grid feasibility before fastest ranking
+ok 128 - joint cap and candidate clocks match exhaustive purchase-grid feasibility before fastest ranking
+  ---
+  duration_ms: 4.545791
+  type: 'test'
+  ...
+# Subtest: joint under-cap unknown charges outside time allowance retain the conservative winner veto
+ok 129 - joint under-cap unknown charges outside time allowance retain the conservative winner veto
+  ---
+  duration_ms: 0.123708
+  type: 'test'
+  ...
+# Subtest: over-cap terminal unknown constraints remain visible witnesses without vetoing a complete affordable stay
+ok 130 - over-cap terminal unknown constraints remain visible witnesses without vetoing a complete affordable stay
+  ---
+  duration_ms: 0.139292
+  type: 'test'
+  ...
+# Subtest: qualified offer prices and unknowns precede exact-state merging and retain matched alternatives
+ok 131 - qualified offer prices and unknowns precede exact-state merging and retain matched alternatives
+  ---
+  duration_ms: 13.4715
+  type: 'test'
+  ...
+# Subtest: a wrong modeled price cannot disprove the actual hard cash budget
+ok 132 - a wrong modeled price cannot disprove the actual hard cash budget
+  ---
+  duration_ms: 0.692042
+  type: 'test'
+  ...
+# Subtest: qualification cannot throw, return async or malformed results and silently issue a winner
+ok 133 - qualification cannot throw, return async or malformed results and silently issue a winner
+  ---
+  duration_ms: 1.793459
+  type: 'test'
+  ...
+# Subtest: qualification is an optional trusted argument, not client JSON or a raised search limit
+ok 134 - qualification is an optional trusted argument, not client JSON or a raised search limit
+  ---
+  duration_ms: 0.551417
+  type: 'test'
+  ...
+# Subtest: later sessions use each earlier purchase duration before merging the final cash and clock state
+ok 135 - later sessions use each earlier purchase duration before merging the final cash and clock state
+  ---
+  duration_ms: 0.411375
+  type: 'test'
+  ...
+# Subtest: a qualifier cannot erase original source uncertainties or mutate the normalized offer
+ok 136 - a qualifier cannot erase original source uncertainties or mutate the normalized offer
+  ---
+  duration_ms: 0.521792
+  type: 'test'
+  ...
+# Subtest: unchecked clock metadata cannot carry an apparently known modeled minute
+ok 137 - unchecked clock metadata cannot carry an apparently known modeled minute
+  ---
+  duration_ms: 0.116208
+  type: 'test'
+  ...
+# Subtest: joint road, energy, explicit break and nonoverlapping activity times share one source-bound recommendation
+ok 138 - joint road, energy, explicit break and nonoverlapping activity times share one source-bound recommendation
+  ---
+  duration_ms: 26.501125
+  type: 'test'
+  ...
+# Subtest: a fixed next-day stay departure advances clocks only with explicit adequate rest
+ok 139 - a fixed next-day stay departure advances clocks only with explicit adequate rest
+  ---
+  duration_ms: 12.56625
+  type: 'test'
+  ...
+# Subtest: missing initial clocks/counters/rest stay incomplete rather than receiving synthetic defaults
+ok 140 - missing initial clocks/counters/rest stay incomplete rather than receiving synthetic defaults
+  ---
+  duration_ms: 2.26875
+  type: 'test'
+  ...
+# Subtest: DST gaps and overlaps are explicitly incomplete in the selected pilot zone
+ok 141 - DST gaps and overlaps are explicitly incomplete in the selected pilot zone
+  ---
+  duration_ms: 23.6945
+  type: 'test'
+  ...
+# Subtest: locked party/date conflicts reject feasibility while missing reported booking evidence stays unknown
+ok 142 - locked party/date conflicts reject feasibility while missing reported booking evidence stays unknown
+  ---
+  duration_ms: 10.157625
+  type: 'test'
+  ...
+# Subtest: strict context, rule, party, rest and schedule fields reject unsupported or malformed requests
+ok 143 - strict context, rule, party, rest and schedule fields reject unsupported or malformed requests
+  ---
+  duration_ms: 0.971375
+  type: 'test'
+  ...
+# Subtest: context stop IDs and source address coordinates cannot be replaced after energy source binding
+ok 144 - context stop IDs and source address coordinates cannot be replaced after energy source binding
+  ---
+  duration_ms: 0.808625
+  type: 'test'
+  ...
+# Subtest: joint assessment uses the exact existing source freshness/provenance/leg gates
+ok 145 - joint assessment uses the exact existing source freshness/provenance/leg gates
+  ---
+  duration_ms: 1.115417
+  type: 'test'
+  ...
+# Subtest: unknown energy fees stay incomplete for cash comparison even with known timing constraints
+ok 146 - unknown energy fees stay incomplete for cash comparison even with known timing constraints
+  ---
+  duration_ms: 0.672958
+  type: 'test'
+  ...
+# Subtest: joint body and byte response limits include local reservation/timing metadata
+ok 147 - joint body and byte response limits include local reservation/timing metadata
+  ---
+  duration_ms: 45.899292
+  type: 'test'
+  ...
+# Subtest: legacy and explicitly unchecked arrival windows retain identical behavior without private locals
+ok 148 - legacy and explicitly unchecked arrival windows retain identical behavior without private locals
+  ---
+  duration_ms: 0.74925
+  type: 'test'
+  ...
+# Subtest: strict arrival window fields, booleans, ordered IDs and unchecked residue cannot change source semantics
+ok 149 - strict arrival window fields, booleans, ordered IDs and unchecked residue cannot change source semantics
+  ---
+  duration_ms: 0.944583
+  type: 'test'
+  ...
+# Subtest: required missing, invalid, DST-ambiguous and reversed local windows stay unknown without a winner
+ok 150 - required missing, invalid, DST-ambiguous and reversed local windows stay unknown without a winner
+  ---
+  duration_ms: 40.8175
+  type: 'test'
+  ...
+# Subtest: destination boundaries use the chosen clock zone and account for purchase duration
+ok 151 - destination boundaries use the chosen clock zone and account for purchase duration
+  ---
+  duration_ms: 39.559833
+  type: 'test'
+  ...
+# Subtest: a delayed finite purchase can reach a no-wait destination when the cheaper early transaction cannot
+ok 152 - a delayed finite purchase can reach a no-wait destination when the cheaper early transaction cannot
+  ---
+  duration_ms: 8.034
+  type: 'test'
+  ...
+# Subtest: waiting is explicit, and waiting before a stop never supplies a qualifying break
+ok 153 - waiting is explicit, and waiting before a stop never supplies a qualifying break
+  ---
+  duration_ms: 16.34475
+  type: 'test'
+  ...
+# Subtest: window evidence remains visible when essential clocks are missing and source expiry cannot be bypassed
+ok 154 - window evidence remains visible when essential clocks are missing and source expiry cannot be bypassed
+  ---
+  duration_ms: 0.342958
+  type: 'test'
+  ...
+# Subtest: joint whole-trip cap retains feasibility evidence without a budget-qualified winner
+ok 155 - joint whole-trip cap retains feasibility evidence without a budget-qualified winner
+  ---
+  duration_ms: 0.851042
+  type: 'test'
+  ...
+# Subtest: bound meal intent coexists with arrival windows and uses actual selected purchase clocks
+ok 156 - bound meal intent coexists with arrival windows and uses actual selected purchase clocks
+  ---
+  duration_ms: 16.209542
+  type: 'test'
+  ...
+# Subtest: meal intent binds exact break ID and point before private source or supplier access
+ok 157 - meal intent binds exact break ID and point before private source or supplier access
+  ---
+  duration_ms: 0.577917
+  type: 'test'
+  ...
+# Subtest: meal boundaries resolve in their own zone and DST uncertainty stays incomplete
+ok 158 - meal boundaries resolve in their own zone and DST uncertainty stays incomplete
+  ---
+  duration_ms: 15.697542
+  type: 'test'
+  ...
+1..158
+# tests 158
+# suites 0
+# pass 158
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1309.154417

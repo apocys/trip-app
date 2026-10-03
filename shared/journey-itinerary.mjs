@@ -141,24 +141,49 @@ function keepTerminal(groups,label) {
 }
 function rounded(numerator,denominator){return Number((numerator+denominator/2n)/denominator);}
 class SearchLimit extends Error {}
+// Server-supplied pricing runs before cash/uncertainty dominance. It is never
+// part of JSON normalization or the lower-only search-limit options.
+function qualifiedPrice(qualifyOffer,input) {
+  const original=input.offer,result=qualifyOffer(structuredClone(input));
+  const clock=Object.hasOwn(result??{},'evSessionClock');
+  record(result,['costCents','unknownComponents',...(clock?['evSessionClock']:[])]);
+  if(result.costCents!==null)integer(result.costCents,0,1000000000);
+  const unknown=dense(result.unknownComponents,64);
+  if(unknown.some(value=>typeof value!=='string'||!/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$/.test(value))||new Set(unknown).size!==unknown.length||original.unknownComponents.some(value=>!unknown.includes(value)))throw new TypeError('Retain exact bounded offer uncertainty.');
+  if(clock){
+    const value=result.evSessionClock;
+    record(value,['status','modeledStartTimeMinutes','plannedStartTimeMinutes','localDate','timeZone','precision']);
+    if(!['matched','mismatched','unchecked'].includes(value.status)||value.timeZone!==input.timeZone||value.precision!=='minute')throw new TypeError('Use supported modeled session clock evidence.');
+    if((value.status==='unchecked')!==(value.modeledStartTimeMinutes===null))throw new TypeError('Unchecked modeled clocks must remain unknown.');
+    if(value.modeledStartTimeMinutes!==null)integer(value.modeledStartTimeMinutes,0,1439);
+    integer(value.plannedStartTimeMinutes,0,1439);date(value.localDate);
+    if(value.localDate===null)throw new TypeError('Use the actual purchase date.');
+    const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:input.timeZone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(input.purchaseStartInstant)).map(row=>[row.type,row.value]));
+    if(value.localDate!==`${parts.year}-${parts.month}-${parts.day}`||value.plannedStartTimeMinutes!==Number(parts.hour)*60+Number(parts.minute)||value.status==='matched'&&value.modeledStartTimeMinutes!==value.plannedStartTimeMinutes||value.status==='mismatched'&&(value.modeledStartTimeMinutes===null||value.modeledStartTimeMinutes===value.plannedStartTimeMinutes))throw new TypeError('Clock evidence must match this exact purchase action.');
+  }
+  return structuredClone(result);
+}
 /**
  * Every energy, rest, clock and driving constraint is enforced during expansion.
  * Daily driving means since qualifying overnight rest, not a calendar-day reset.
  * Fixed stay departures absorb waiting, never silently count that waiting as rest.
  * @param {any} input
  * @param {{maxLabels?:number,maxTransitions?:number,maxPlans?:number}} options
+ * @param {((input:any)=>any)|null} qualifyOffer
  */
-export function optimizeJourneyItinerary(input,options={}) {
-  return optimizeJourneyModel(normalizeJourneyItinerary(input),options);
+export function optimizeJourneyItinerary(input,options={},qualifyOffer=null) {
+  return optimizeJourneyModel(normalizeJourneyItinerary(input),options,qualifyOffer);
 }
 /** Global timing, uncertainty and inventory across a bounded closed universe.
  * @param {any} input
  * @param {{maxLabels?:number,maxTransitions?:number,maxPlans?:number}} options
+ * @param {((input:any)=>any)|null} qualifyOffer
  */
-export function optimizeJourneySearchItinerary(input,options={}) {
-  return optimizeJourneyModel(normalizeJourneySearchItinerary(input),options);
+export function optimizeJourneySearchItinerary(input,options={},qualifyOffer=null) {
+  return optimizeJourneyModel(normalizeJourneySearchItinerary(input),options,qualifyOffer);
 }
-function optimizeJourneyModel(model,options) {
+function optimizeJourneyModel(model,options,qualifyOffer) {
+  if(qualifyOffer!==null&&typeof qualifyOffer!=='function')throw new TypeError('Use a synchronous trusted offer qualifier.');
   const limits=limitsFor(options),energy=model.energy;
   const timing=model.version===1?model.timing:model.timings[0].timing;
   const contexts=energy.candidates.map(candidate=>({candidate,timing:model.version===1?model.timing:model.timings.find(row=>row.candidateId===candidate.id).timing}));
@@ -237,7 +262,7 @@ function optimizeJourneyModel(model,options) {
               if(row.checkin===null||row.checkout===null){localIssues.push('stay-dates-unknown');unknownConstraints.push(`${scope}/stay-dates-unknown`);constraintIssues.add('stay-dates-unknown');}
               if(row.checkin!==null&&localDate(entered.instant,timing.timeZone)!==row.checkin||row.checkout!==null&&localDate(row.next,timing.timeZone)!==row.checkout){reject('stay-date-conflict',candidate.id,stop.id,index);continue;}
             }
-            for(const {offer,unknown:offerUnknown} of offers) {
+            for(const {offer,unknown:originalUnknown} of offers) {
               count('transitions');
               if(offer&&offer.fromMilliUnits!==null&&offer.fromMilliUnits!==label.energy){reject('offer-start-energy',candidate.id,stop.id,index);continue;}
               const remaining=label.energy+(offer?.purchaseMilliUnits??0);
@@ -256,9 +281,11 @@ function optimizeJourneyModel(model,options) {
               const departure=row.kind==='stay'?row.next:completion;
               if(!withinHorizon(departure,candidate.id,stop.id,index))continue;
               const continuous=row.kind==='stay'||row.restSeconds>=timing.rules.minimumBreakSeconds?0:label.continuous,daily=row.kind==='stay'?0:label.daily;
-              const action=offer?{stopId:stop.id,offerId:offer.id,purchaseMilliUnits:offer.purchaseMilliUnits,fromMilliUnits:label.energy,toMilliUnits:remaining,durationSeconds:purchaseSeconds,costCents:offer.costCents,unknownComponents:offerUnknown,startInstant:iso(purchaseStart),endInstant:iso(purchaseStart+purchaseSeconds*1000)}:null;
+              const price=offer&&qualifyOffer?qualifiedPrice(qualifyOffer,{candidateId:candidate.id,stopId:stop.id,offer,timeZone:timing.timeZone,purchaseStartInstant:iso(purchaseStart)}):offer;
+              const offerUnknown=price&&qualifyOffer?merge(price.costCents===null?[`${scope}/offer:${offer.id}/cost`]:[],price.unknownComponents.map(key=>`${scope}/offer:${offer.id}/${key}`)):originalUnknown;
+              const action=offer?{stopId:stop.id,offerId:offer.id,purchaseMilliUnits:offer.purchaseMilliUnits,fromMilliUnits:label.energy,toMilliUnits:remaining,durationSeconds:purchaseSeconds,costCents:price.costCents,unknownComponents:offerUnknown,startInstant:iso(purchaseStart),endInstant:iso(purchaseStart+purchaseSeconds*1000),...(price.evSessionClock?{evSessionClock:price.evSessionClock}:{})}:null;
               const timeline={stopId:stop.id,arrivalInstant:iso(label.instant),activityStartInstant:iso(entered.instant),departureInstant:iso(departure),restSeconds:row.restSeconds,purchaseSeconds,waitingSeconds:entered.waitSeconds+(departure-completion)/1000,arrivalContinuousDrivingSeconds:label.continuous,arrivalDailyDrivingSeconds:label.daily,continuousDrivingSeconds:continuous,dailyDrivingSeconds:daily,issues:merge(localIssues),...(row.mealWindow?{mealTiming:{status:'fits',startInstant:iso(mealStart),endInstant:iso(completion),timingOnly:true}}:{})};
-              keepExact(advanced,generated({...label,energy:remaining,cash:label.cash+stopCosts.cash+(offer?.costCents??0),instant:departure,continuous,daily,unknown:merge(label.unknown,stopCosts.unknown,offerUnknown),unknownConstraints:merge(label.unknownConstraints,unknownConstraints),issues:merge(label.issues,localIssues),actions:action?[...label.actions,action]:label.actions,rows:[...label.rows,timeline]}));
+              keepExact(advanced,generated({...label,energy:remaining,cash:label.cash+stopCosts.cash+(price?.costCents??0),instant:departure,continuous,daily,unknown:merge(label.unknown,stopCosts.unknown,offerUnknown),unknownConstraints:merge(label.unknownConstraints,unknownConstraints),issues:merge(label.issues,localIssues),actions:action?[...label.actions,action]:label.actions,rows:[...label.rows,timeline]}));
             }
           }
           active=[...advanced.values()];

@@ -162,3 +162,7 @@ The explicit two-charge Easy shortlist now supports genuine sequential private s
 ## Multi-day meal coverage
 
 [Multi-day meals](MULTI-DAY-MEALS.md) removes the two-window restaurant limit. Search uses actual dated driving windows after hotels and charging, preserves original commitments and packed/skip preferences, and retains explicit source/stop/request limits. Validate this stage with real supplier access and signed devices before production acceptance. Full-price optimization, live availability, provider credentials, visual rights, hosted operations and signed native acceptance remain open.
+
+## Charging estimate clock qualification
+
+[Per-plan charging clocks](EV-SESSION-CLOCK.md) now qualify source session prices during finite search and reconcile selected cash ledgers. Repeat matching/mismatched timing, waits, setup, overnight departures and DST with approved provider data. Matching a time of day does not close future tariffs, fee completeness, receipts, availability, signed-device or hosting acceptance.

@@ -1,0 +1,3422 @@
+{
+  "status": "pass",
+  "fixtureOnly": true,
+  "checkedAt": "2026-10-03T17:22:41.341Z",
+  "checks": [
+    {
+      "name": "Charging discovery adds an exact planned point without pricing",
+      "result": "pass",
+      "evidence": "Reported CCS station insertion does not quote a session or assess range; explicit road recheck joins its human address and ordered map point."
+    },
+    {
+      "name": "Only an explicit licensed session becomes a selectable source",
+      "result": "pass",
+      "evidence": "Model picker and deliberate session query produce a privately bound source. Choosing it never confirms vehicle/connector compatibility or tariff eligibility. Unconfirmed submission is blocked before HTTP."
+    },
+    {
+      "name": "Whole-session subtotal preserves unknown fees and arrival tariff",
+      "result": "pass",
+      "evidence": "Actual private registry and finite kernel reuse1875 cents for30kWh/30min once; entered250 cents produce2125 subtotal, null cash and no winner. Current adapter fees and trip-time tariff applicability remain unresolved."
+    },
+    {
+      "name": "Declared capacity, SOC quantity and duration cannot scale the quote",
+      "result": "pass",
+      "evidence": "Changed capacity, whole-session quantity or duration blocks submission. Restoring explicit50kWh capacity,10kWh from,30kWh purchase and30min restores the modeled estimate without a provider call."
+    },
+    {
+      "name": "Bilingual source controls work on phone and desktop",
+      "result": "pass",
+      "evidence": "EN/FR320/390/1440 screenshots retain current mascot/green/icon system, human model/place labels,44px labelled targets and no horizontal overflow or raw coordinates/UUIDs."
+    },
+    {
+      "name": "Matching planned clock retains only the modeled subtotal",
+      "result": "pass",
+      "evidence": "Actual private joint purchase begins12:00 after11:30 departure. The1875-cent source plus250 entered extras remain2125 known cents; fees and future tariff applicability still prevent a payable winner. Source expiry is unchanged."
+    },
+    {
+      "name": "Changed planned clock withdraws the source subtotal without changing its observation",
+      "result": "pass",
+      "evidence": "08:00 departure reaches charging08:30 while the source was modeled12:00. Only250 explicit extra cents remain known, session-price becomes unknown, and selected-action UI hides the inapplicable18.75. Private source observation and deadline remain unchanged."
+    },
+    {
+      "name": "Direct Keep click survives field blur",
+      "result": "pass",
+      "evidence": "Changing declared charges and immediately clicking Keep retains a second immutable plan on the first click; a duplicate blur event cannot replace the action mid-click."
+    },
+    {
+      "name": "Edited EV assumptions suppress late real kernel responses",
+      "result": "pass",
+      "evidence": "A delayed response fetched from the actual joint service cannot restore old estimates after charge edits; renewed assessment requires an explicit action."
+    },
+    {
+      "name": "Joint and retained comparisons share source identity and clock qualification",
+      "result": "pass",
+      "evidence": "Retained alternatives preserve250/350 explicit extras and the same1875-cent12:00 source observation while charging08:30. Both withhold the mismatched source amount, show compact clock status and keep the original private deadline."
+    },
+    {
+      "name": "Source prices and private selectors stay out of saved/offline trips",
+      "result": "pass",
+      "evidence": "Device storage keeps route metadata only; session identity/model estimate/tokens are absent. Service worker never caches API responses."
+    },
+    {
+      "name": "Refreshing never retargets the earlier selected session",
+      "result": "pass",
+      "evidence": "A new2500-cent quote leaves the old1875-cent selection intact. Explicit switching resets both confirmations and additional charges."
+    },
+    {
+      "name": "Clear invalidates dependent comparisons and retained Apply restores the original session",
+      "result": "pass",
+      "evidence": "Clearing current assumptions cancels comparison state without requests; fresh kept version restores the exact old session, fees and explicit confirmations even after the collector reset."
+    },
+    {
+      "name": "Original expiry clears live/retained estimates without renewal",
+      "result": "pass",
+      "evidence": "Elapsed source deadline removes cards and disables kept Apply; stale browser submission is blocked, directAPI projection is unknown and never recovers a copied monetary amount;250 entered extra cents survive with an unchecked clock."
+    },
+    {
+      "name": "Default unlicensed retention cannot supply reusable price tickets",
+      "result": "pass",
+      "evidence": "Revoking the storage/cache exception leaves ordinary explicit session display available but returns no private planning token; a new UI session offers manual transaction entry only."
+    },
+    {
+      "name": "Account and device boundaries",
+      "result": "pass",
+      "evidence": "Actual same-origin endpoints and finite kernels ran against TEST ONLY adapters; zero paid/account probes, bookings, permissions or uncaught browser errors."
+    }
+  ],
+  "screenshots": [
+    "ev-clock-matched-en-320.png",
+    "ev-clock-matched-en-390.png",
+    "ev-clock-matched-fr-320.png",
+    "ev-clock-matched-fr-390.png",
+    "ev-clock-mismatched-en-320.png",
+    "ev-clock-mismatched-en-390.png",
+    "ev-clock-mismatched-fr-320.png",
+    "ev-clock-mismatched-fr-390.png",
+    "ev-clock-retained-mismatched-en-320.png",
+    "ev-clock-retained-mismatched-en-390.png",
+    "ev-clock-retained-mismatched-fr-320.png",
+    "ev-clock-retained-mismatched-fr-390.png"
+  ],
+  "touchChecks": [
+    {
+      "scope": "matched",
+      "lang": "en",
+      "width": 320,
+      "targets": [
+        {
+          "tag": "SUMMARY",
+          "height": 63.5,
+          "label": "Energy & range1 finite options"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "joint"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Edit trip timing"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "priorContinuous"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "priorDaily"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "minimumBreak"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "minimumOvernight"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "capacity"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "initial"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "reserve"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "consumption"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "minimum"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "timeValue"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "maxExtra"
+        },
+        {
+          "tag": "SELECT",
+          "height": 44,
+          "label": "mode"
+        },
+        {
+          "tag": "SUMMARY",
+          "height": 49.5,
+          "label": "Destination arrival windowOptional"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "destinationWindow.required"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.cost"
+        },
+        {
+          "tag": "SUMMARY",
+          "height": 49.5,
+          "label": "Arrival windowOptional"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.window.required"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.required"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": ""
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.quantity"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.from"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.extraCost"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.duration"
+        },
+        {
+          "tag": "SELECT",
+          "height": 44,
+          "label": "stop.0.offer.0.sourceChoice"
+        },
+        {
+          "tag": "A",
+          "height": 44,
+          "label": "Chargeprice session estimate"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.compatible"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.eligible"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Add purchase option"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Assess my energy plan"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Clear assumptions"
+        }
+      ]
+    },
+    {
+      "scope": "matched",
+      "lang": "en",
+      "width": 390,
+      "targets": [
+        {
+          "tag": "SUMMARY",
+          "height": 63.5,
+          "label": "Energy & range1 finite options"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "joint"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Edit trip timing"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "priorContinuous"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "priorDaily"
+        },
+        {
+          "tag": "INPUT",
+          "height": 52.25,
+          "label": "minimumBreak"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "minimumOvernight"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "capacity"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "initial"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "reserve"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "consumption"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "minimum"
+        },
+        {
+          "tag": "INPUT",
+          "height": 52.25,
+          "label": "timeValue"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "maxExtra"
+        },
+        {
+          "tag": "SELECT",
+          "height": 44,
+          "label": "mode"
+        },
+        {
+          "tag": "SUMMARY",
+          "height": 49.5,
+          "label": "Destination arrival windowOptional"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "destinationWindow.required"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.cost"
+        },
+        {
+          "tag": "SUMMARY",
+          "height": 49.5,
+          "label": "Arrival windowOptional"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.window.required"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.required"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": ""
+        },
+        {
+          "tag": "INPUT",
+          "height": 52.25,
+          "label": "stop.0.offer.0.quantity"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.from"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.extraCost"
+        },
+        {
+          "tag": "INPUT",
+          "height": 52.25,
+          "label": "stop.0.offer.0.duration"
+        },
+        {
+          "tag": "SELECT",
+          "height": 44,
+          "label": "stop.0.offer.0.sourceChoice"
+        },
+        {
+          "tag": "A",
+          "height": 44,
+          "label": "Chargeprice session estimate"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.compatible"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.eligible"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Add purchase option"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Assess my energy plan"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Clear assumptions"
+        }
+      ]
+    },
+    {
+      "scope": "matched",
+      "lang": "fr",
+      "width": 320,
+      "targets": [
+        {
+          "tag": "SUMMARY",
+          "height": 63.5,
+          "label": "Énergie et autonomie1 options finies"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "joint"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Modifier les horaires"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "priorContinuous"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "priorDaily"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "minimumBreak"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "minimumOvernight"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "capacity"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "initial"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "reserve"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "consumption"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "minimum"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "timeValue"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "maxExtra"
+        },
+        {
+          "tag": "SELECT",
+          "height": 44,
+          "label": "mode"
+        },
+        {
+          "tag": "SUMMARY",
+          "height": 49.5,
+          "label": "Créneau d’arrivée à destinationFacultatif"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "destinationWindow.required"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.cost"
+        },
+        {
+          "tag": "SUMMARY",
+          "height": 49.5,
+          "label": "Créneau d’arrivéeFacultatif"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.window.required"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.required"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": ""
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.quantity"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.from"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.extraCost"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.duration"
+        },
+        {
+          "tag": "SELECT",
+          "height": 44,
+          "label": "stop.0.offer.0.sourceChoice"
+        },
+        {
+          "tag": "A",
+          "height": 44,
+          "label": "Estimation de session Chargeprice"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.compatible"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.eligible"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Ajouter une option d’achat"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Évaluer mon programme"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Effacer les hypothèses"
+        }
+      ]
+    },
+    {
+      "scope": "matched",
+      "lang": "fr",
+      "width": 390,
+      "targets": [
+        {
+          "tag": "SUMMARY",
+          "height": 63.5,
+          "label": "Énergie et autonomie1 options finies"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "joint"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Modifier les horaires"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "priorContinuous"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "priorDaily"
+        },
+        {
+          "tag": "INPUT",
+          "height": 52.25,
+          "label": "minimumBreak"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "minimumOvernight"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "capacity"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "initial"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "reserve"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "consumption"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "minimum"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "timeValue"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "maxExtra"
+        },
+        {
+          "tag": "SELECT",
+          "height": 44,
+          "label": "mode"
+        },
+        {
+          "tag": "SUMMARY",
+          "height": 49.5,
+          "label": "Créneau d’arrivée à destinationFacultatif"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "destinationWindow.required"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.cost"
+        },
+        {
+          "tag": "SUMMARY",
+          "height": 49.5,
+          "label": "Créneau d’arrivéeFacultatif"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.window.required"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.required"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": ""
+        },
+        {
+          "tag": "INPUT",
+          "height": 52.25,
+          "label": "stop.0.offer.0.quantity"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.from"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.extraCost"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.duration"
+        },
+        {
+          "tag": "SELECT",
+          "height": 44,
+          "label": "stop.0.offer.0.sourceChoice"
+        },
+        {
+          "tag": "A",
+          "height": 44,
+          "label": "Estimation de session Chargeprice"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.compatible"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.eligible"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Ajouter une option d’achat"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Évaluer mon programme"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Effacer les hypothèses"
+        }
+      ]
+    },
+    {
+      "scope": "mismatched",
+      "lang": "en",
+      "width": 320,
+      "targets": [
+        {
+          "tag": "SUMMARY",
+          "height": 63.5,
+          "label": "Energy & range1 finite options"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "joint"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Edit trip timing"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "priorContinuous"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "priorDaily"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "minimumBreak"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "minimumOvernight"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "capacity"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "initial"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "reserve"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "consumption"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "minimum"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "timeValue"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "maxExtra"
+        },
+        {
+          "tag": "SELECT",
+          "height": 44,
+          "label": "mode"
+        },
+        {
+          "tag": "SUMMARY",
+          "height": 49.5,
+          "label": "Destination arrival windowOptional"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "destinationWindow.required"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.cost"
+        },
+        {
+          "tag": "SUMMARY",
+          "height": 49.5,
+          "label": "Arrival windowOptional"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.window.required"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.required"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": ""
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.quantity"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.from"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.extraCost"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.duration"
+        },
+        {
+          "tag": "SELECT",
+          "height": 44,
+          "label": "stop.0.offer.0.sourceChoice"
+        },
+        {
+          "tag": "A",
+          "height": 44,
+          "label": "Chargeprice session estimate"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.compatible"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.eligible"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Add purchase option"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Assess my energy plan"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Clear assumptions"
+        }
+      ]
+    },
+    {
+      "scope": "mismatched",
+      "lang": "en",
+      "width": 390,
+      "targets": [
+        {
+          "tag": "SUMMARY",
+          "height": 63.5,
+          "label": "Energy & range1 finite options"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "joint"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Edit trip timing"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "priorContinuous"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "priorDaily"
+        },
+        {
+          "tag": "INPUT",
+          "height": 52.25,
+          "label": "minimumBreak"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "minimumOvernight"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "capacity"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "initial"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "reserve"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "consumption"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "minimum"
+        },
+        {
+          "tag": "INPUT",
+          "height": 52.25,
+          "label": "timeValue"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "maxExtra"
+        },
+        {
+          "tag": "SELECT",
+          "height": 44,
+          "label": "mode"
+        },
+        {
+          "tag": "SUMMARY",
+          "height": 49.5,
+          "label": "Destination arrival windowOptional"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "destinationWindow.required"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.cost"
+        },
+        {
+          "tag": "SUMMARY",
+          "height": 49.5,
+          "label": "Arrival windowOptional"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.window.required"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.required"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": ""
+        },
+        {
+          "tag": "INPUT",
+          "height": 52.25,
+          "label": "stop.0.offer.0.quantity"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.from"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.extraCost"
+        },
+        {
+          "tag": "INPUT",
+          "height": 52.25,
+          "label": "stop.0.offer.0.duration"
+        },
+        {
+          "tag": "SELECT",
+          "height": 44,
+          "label": "stop.0.offer.0.sourceChoice"
+        },
+        {
+          "tag": "A",
+          "height": 44,
+          "label": "Chargeprice session estimate"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.compatible"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.eligible"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Add purchase option"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Assess my energy plan"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Clear assumptions"
+        }
+      ]
+    },
+    {
+      "scope": "mismatched",
+      "lang": "fr",
+      "width": 320,
+      "targets": [
+        {
+          "tag": "SUMMARY",
+          "height": 63.5,
+          "label": "Énergie et autonomie1 options finies"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "joint"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Modifier les horaires"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "priorContinuous"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "priorDaily"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "minimumBreak"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "minimumOvernight"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "capacity"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "initial"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "reserve"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "consumption"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "minimum"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "timeValue"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "maxExtra"
+        },
+        {
+          "tag": "SELECT",
+          "height": 44,
+          "label": "mode"
+        },
+        {
+          "tag": "SUMMARY",
+          "height": 49.5,
+          "label": "Créneau d’arrivée à destinationFacultatif"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "destinationWindow.required"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.cost"
+        },
+        {
+          "tag": "SUMMARY",
+          "height": 49.5,
+          "label": "Créneau d’arrivéeFacultatif"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.window.required"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.required"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": ""
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.quantity"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.from"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.extraCost"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.duration"
+        },
+        {
+          "tag": "SELECT",
+          "height": 44,
+          "label": "stop.0.offer.0.sourceChoice"
+        },
+        {
+          "tag": "A",
+          "height": 44,
+          "label": "Estimation de session Chargeprice"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.compatible"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.eligible"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Ajouter une option d’achat"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Évaluer mon programme"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Effacer les hypothèses"
+        }
+      ]
+    },
+    {
+      "scope": "mismatched",
+      "lang": "fr",
+      "width": 390,
+      "targets": [
+        {
+          "tag": "SUMMARY",
+          "height": 63.5,
+          "label": "Énergie et autonomie1 options finies"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "joint"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Modifier les horaires"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "priorContinuous"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "priorDaily"
+        },
+        {
+          "tag": "INPUT",
+          "height": 52.25,
+          "label": "minimumBreak"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "minimumOvernight"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "capacity"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "initial"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "reserve"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "consumption"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "minimum"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "timeValue"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "maxExtra"
+        },
+        {
+          "tag": "SELECT",
+          "height": 44,
+          "label": "mode"
+        },
+        {
+          "tag": "SUMMARY",
+          "height": 49.5,
+          "label": "Créneau d’arrivée à destinationFacultatif"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "destinationWindow.required"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.cost"
+        },
+        {
+          "tag": "SUMMARY",
+          "height": 49.5,
+          "label": "Créneau d’arrivéeFacultatif"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.window.required"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.required"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": ""
+        },
+        {
+          "tag": "INPUT",
+          "height": 52.25,
+          "label": "stop.0.offer.0.quantity"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.from"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.extraCost"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.duration"
+        },
+        {
+          "tag": "SELECT",
+          "height": 44,
+          "label": "stop.0.offer.0.sourceChoice"
+        },
+        {
+          "tag": "A",
+          "height": 44,
+          "label": "Estimation de session Chargeprice"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.compatible"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": "stop.0.offer.0.eligible"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Ajouter une option d’achat"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Évaluer mon programme"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Effacer les hypothèses"
+        }
+      ]
+    },
+    {
+      "scope": "retained-mismatched",
+      "lang": "en",
+      "width": 320,
+      "targets": [
+        {
+          "tag": "SUMMARY",
+          "height": 64.5,
+          "label": "Compare plans2/3"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Keep this plan"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": ""
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "plan-1"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": ""
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "plan-2"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": ""
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Compare selected plans"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Clear plans"
+        }
+      ]
+    },
+    {
+      "scope": "retained-mismatched",
+      "lang": "en",
+      "width": 390,
+      "targets": [
+        {
+          "tag": "SUMMARY",
+          "height": 64.5,
+          "label": "Compare plans2/3"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Keep this plan"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": ""
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "plan-1"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": ""
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "plan-2"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": ""
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Compare selected plans"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Clear plans"
+        }
+      ]
+    },
+    {
+      "scope": "retained-mismatched",
+      "lang": "fr",
+      "width": 320,
+      "targets": [
+        {
+          "tag": "SUMMARY",
+          "height": 64.5,
+          "label": "Comparer les trajets2/3"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Garder ce trajet"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": ""
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "plan-1"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": ""
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "plan-2"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": ""
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Comparer les trajets sélectionnés"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Effacer les trajets"
+        }
+      ]
+    },
+    {
+      "scope": "retained-mismatched",
+      "lang": "fr",
+      "width": 390,
+      "targets": [
+        {
+          "tag": "SUMMARY",
+          "height": 64.5,
+          "label": "Comparer les trajets2/3"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Garder ce trajet"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": ""
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "plan-1"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": ""
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "plan-2"
+        },
+        {
+          "tag": "INPUT",
+          "height": 44,
+          "label": ""
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Comparer les trajets sélectionnés"
+        },
+        {
+          "tag": "BUTTON",
+          "height": 44,
+          "label": "Effacer les trajets"
+        }
+      ]
+    }
+  ],
+  "gpsCalls": 0,
+  "errors": [],
+  "calls": {
+    "roads": [
+      {
+        "origin": {
+          "label": "TEST ONLY Departure avenue, Lyon",
+          "coordinates": [
+            4.8,
+            45.74
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY Arrival avenue, Lyon",
+          "coordinates": [
+            4.9,
+            45.85
+          ]
+        }
+      },
+      {
+        "origin": {
+          "label": "TEST ONLY Departure avenue, Lyon",
+          "coordinates": [
+            4.8,
+            45.74
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY Arrival avenue, Lyon",
+          "coordinates": [
+            4.9,
+            45.85
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+            "coordinates": [
+              4.85,
+              45.8
+            ]
+          }
+        ]
+      },
+      {
+        "origin": {
+          "label": "TEST ONLY Departure avenue, Lyon",
+          "coordinates": [
+            4.8,
+            45.74
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY Arrival avenue, Lyon",
+          "coordinates": [
+            4.9,
+            45.85
+          ]
+        }
+      },
+      {
+        "origin": {
+          "label": "TEST ONLY Departure avenue, Lyon",
+          "coordinates": [
+            4.8,
+            45.74
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY Arrival avenue, Lyon",
+          "coordinates": [
+            4.9,
+            45.85
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+            "coordinates": [
+              4.85,
+              45.8
+            ]
+          }
+        ]
+      }
+    ],
+    "charging": [
+      {
+        "coordinates": [
+          4.8,
+          45.74
+        ],
+        "radiusKm": 10
+      },
+      {
+        "coordinates": [
+          4.8,
+          45.74
+        ],
+        "radiusKm": 10
+      },
+      {
+        "coordinates": [
+          4.8,
+          45.74
+        ],
+        "radiusKm": 10
+      },
+      {
+        "coordinates": [
+          4.8,
+          45.74
+        ],
+        "radiusKm": 10
+      },
+      {
+        "coordinates": [
+          4.8,
+          45.74
+        ],
+        "radiusKm": 10
+      }
+    ],
+    "quotes": [
+      {
+        "input": {
+          "stationId": "test-ev-station",
+          "vehicleId": "46adf982-4e41-431b-833a-dfa89b484c71",
+          "socStart": 20,
+          "socEnd": 80,
+          "startTimeMinutes": 720,
+          "tariffIds": [],
+          "maxMonthlyFees": 0,
+          "language": "en"
+        },
+        "options": [
+          4.85,
+          45.8
+        ]
+      },
+      {
+        "input": {
+          "stationId": "test-ev-station",
+          "vehicleId": "46adf982-4e41-431b-833a-dfa89b484c71",
+          "socStart": 20,
+          "socEnd": 80,
+          "startTimeMinutes": 720,
+          "tariffIds": [],
+          "maxMonthlyFees": 0,
+          "language": "en"
+        },
+        "options": [
+          4.85,
+          45.8
+        ]
+      },
+      {
+        "input": {
+          "stationId": "test-ev-station",
+          "vehicleId": "46adf982-4e41-431b-833a-dfa89b484c71",
+          "socStart": 20,
+          "socEnd": 80,
+          "startTimeMinutes": 720,
+          "tariffIds": [],
+          "maxMonthlyFees": 0,
+          "language": "en"
+        },
+        "options": [
+          4.85,
+          45.8
+        ]
+      }
+    ],
+    "energy": [
+      {
+        "evSessions": [
+          {
+            "stopId": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+            "offerId": "manual-1",
+            "sessionToken": "hvz5IqIrgOtu-RuZuHgpQPM-Ewbm56OP",
+            "tariffId": "c6adf982-4e41-431b-833a-dfa89b484c75",
+            "plug": "ccs",
+            "powerKw": 150,
+            "vehicleId": "46adf982-4e41-431b-833a-dfa89b484c71",
+            "compatible": true,
+            "eligible": true,
+            "extraCostCents": null
+          }
+        ],
+        "quoteToken": "TVXOw_KqS3qROlCJ0XIHredZP_Z-_Pw9",
+        "routeIds": [
+          "test-ev-road-0",
+          "test-ev-road-1"
+        ],
+        "vehicle": {
+          "kind": "ev",
+          "capacityMilliUnits": 50000,
+          "initialMilliUnits": 20000,
+          "reserveMilliUnits": 3000,
+          "consumptionMilliUnitsPer100Km": 20000
+        },
+        "stops": [
+          {
+            "id": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+            "point": {
+              "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+              "coordinates": [
+                4.85,
+                45.8
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": 0
+              }
+            ],
+            "energyRequired": true,
+            "energyOffers": [
+              {
+                "id": "manual-1",
+                "purchaseMilliUnits": 30000,
+                "fromMilliUnits": 10000,
+                "durationSeconds": 1800,
+                "costCents": null,
+                "unknownComponents": []
+              }
+            ]
+          }
+        ],
+        "terminal": {
+          "minimumMilliUnits": 5000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "ranking": {
+          "valueOfTimeCentsPerHour": 1000,
+          "maxExtraSeconds": null
+        }
+      },
+      {
+        "evSessions": [
+          {
+            "stopId": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+            "offerId": "manual-1",
+            "sessionToken": "hvz5IqIrgOtu-RuZuHgpQPM-Ewbm56OP",
+            "tariffId": "c6adf982-4e41-431b-833a-dfa89b484c75",
+            "plug": "ccs",
+            "powerKw": 150,
+            "vehicleId": "46adf982-4e41-431b-833a-dfa89b484c71",
+            "compatible": true,
+            "eligible": true,
+            "extraCostCents": 250
+          }
+        ],
+        "quoteToken": "TVXOw_KqS3qROlCJ0XIHredZP_Z-_Pw9",
+        "routeIds": [
+          "test-ev-road-0",
+          "test-ev-road-1"
+        ],
+        "vehicle": {
+          "kind": "ev",
+          "capacityMilliUnits": 50000,
+          "initialMilliUnits": 20000,
+          "reserveMilliUnits": 3000,
+          "consumptionMilliUnitsPer100Km": 20000
+        },
+        "stops": [
+          {
+            "id": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+            "point": {
+              "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+              "coordinates": [
+                4.85,
+                45.8
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": 0
+              }
+            ],
+            "energyRequired": true,
+            "energyOffers": [
+              {
+                "id": "manual-1",
+                "purchaseMilliUnits": 30000,
+                "fromMilliUnits": 10000,
+                "durationSeconds": 1800,
+                "costCents": null,
+                "unknownComponents": []
+              }
+            ]
+          }
+        ],
+        "terminal": {
+          "minimumMilliUnits": 5000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "ranking": {
+          "valueOfTimeCentsPerHour": 1000,
+          "maxExtraSeconds": null
+        }
+      },
+      {
+        "evSessions": [
+          {
+            "stopId": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+            "offerId": "manual-1",
+            "sessionToken": "hvz5IqIrgOtu-RuZuHgpQPM-Ewbm56OP",
+            "tariffId": "c6adf982-4e41-431b-833a-dfa89b484c75",
+            "plug": "ccs",
+            "powerKw": 150,
+            "vehicleId": "46adf982-4e41-431b-833a-dfa89b484c71",
+            "compatible": true,
+            "eligible": true,
+            "extraCostCents": 250
+          }
+        ],
+        "quoteToken": "TVXOw_KqS3qROlCJ0XIHredZP_Z-_Pw9",
+        "routeIds": [
+          "test-ev-road-0",
+          "test-ev-road-1"
+        ],
+        "vehicle": {
+          "kind": "ev",
+          "capacityMilliUnits": 50000,
+          "initialMilliUnits": 20000,
+          "reserveMilliUnits": 3000,
+          "consumptionMilliUnitsPer100Km": 20000
+        },
+        "stops": [
+          {
+            "id": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+            "point": {
+              "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+              "coordinates": [
+                4.85,
+                45.8
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": 0
+              }
+            ],
+            "energyRequired": true,
+            "energyOffers": [
+              {
+                "id": "manual-1",
+                "purchaseMilliUnits": 30000,
+                "fromMilliUnits": 10000,
+                "durationSeconds": 1800,
+                "costCents": null,
+                "unknownComponents": []
+              }
+            ]
+          }
+        ],
+        "terminal": {
+          "minimumMilliUnits": 5000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "ranking": {
+          "valueOfTimeCentsPerHour": 1000,
+          "maxExtraSeconds": null
+        }
+      }
+    ],
+    "joint": [
+      {
+        "energy": {
+          "evSessions": [
+            {
+              "stopId": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+              "offerId": "manual-1",
+              "sessionToken": "hvz5IqIrgOtu-RuZuHgpQPM-Ewbm56OP",
+              "tariffId": "c6adf982-4e41-431b-833a-dfa89b484c75",
+              "plug": "ccs",
+              "powerKw": 150,
+              "vehicleId": "46adf982-4e41-431b-833a-dfa89b484c71",
+              "compatible": true,
+              "eligible": true,
+              "extraCostCents": 250
+            }
+          ],
+          "quoteToken": "TVXOw_KqS3qROlCJ0XIHredZP_Z-_Pw9",
+          "routeIds": [
+            "test-ev-road-0",
+            "test-ev-road-1"
+          ],
+          "vehicle": {
+            "kind": "ev",
+            "capacityMilliUnits": 50000,
+            "initialMilliUnits": 20000,
+            "reserveMilliUnits": 3000,
+            "consumptionMilliUnitsPer100Km": 20000
+          },
+          "stops": [
+            {
+              "id": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+              "point": {
+                "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+                "coordinates": [
+                  4.85,
+                  45.8
+                ]
+              },
+              "elapsedSeconds": 0,
+              "costs": [
+                {
+                  "id": "other-stop",
+                  "cents": 0
+                }
+              ],
+              "energyRequired": true,
+              "energyOffers": [
+                {
+                  "id": "manual-1",
+                  "purchaseMilliUnits": 30000,
+                  "fromMilliUnits": 10000,
+                  "durationSeconds": 1800,
+                  "costCents": null,
+                  "unknownComponents": []
+                }
+              ]
+            }
+          ],
+          "terminal": {
+            "minimumMilliUnits": 5000,
+            "comparisonMode": "equal-inventory",
+            "inventoryPriceMilliEurosPerUnit": null
+          },
+          "ranking": {
+            "valueOfTimeCentsPerHour": 1000,
+            "maxExtraSeconds": null
+          }
+        },
+        "context": {
+          "departureDate": "2026-10-10",
+          "schedule": {
+            "version": 1,
+            "timeZone": "Europe/Paris",
+            "departureTime": "11:30",
+            "stops": [
+              {
+                "stopId": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+                "breakMinutes": 15,
+                "nextDepartureLocal": null,
+                "activitySeconds": 1800
+              }
+            ]
+          },
+          "party": {
+            "adults": 2,
+            "children": 0,
+            "rooms": 1
+          },
+          "stops": [
+            {
+              "id": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+              "point": {
+                "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+                "coordinates": [
+                  4.85,
+                  45.8
+                ]
+              },
+              "kind": "break",
+              "reservation": "planned",
+              "checkin": null,
+              "checkout": null,
+              "phone": null,
+              "sourceUrl": "https://odre.opendatasoft.com/explore/dataset/bornes-irve/",
+              "party": null
+            }
+          ],
+          "rules": {
+            "maxContinuousDrivingSeconds": 7200,
+            "maxDailyDrivingSeconds": 21600,
+            "minimumBreakSeconds": 900,
+            "minimumOvernightRestSeconds": 28800
+          },
+          "initialContinuousDrivingSeconds": 0,
+          "initialDailyDrivingSeconds": 0,
+          "restSeconds": [
+            {
+              "stopId": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+              "seconds": 900
+            }
+          ],
+          "arrivalWindows": {
+            "version": 1,
+            "stops": [
+              {
+                "stopId": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+                "required": false,
+                "earliestLocal": null,
+                "latestLocal": null,
+                "allowWait": false
+              }
+            ],
+            "destination": {
+              "required": false,
+              "earliestLocal": null,
+              "latestLocal": null,
+              "allowWait": false
+            }
+          }
+        }
+      },
+      {
+        "energy": {
+          "evSessions": [
+            {
+              "stopId": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+              "offerId": "manual-1",
+              "sessionToken": "hvz5IqIrgOtu-RuZuHgpQPM-Ewbm56OP",
+              "tariffId": "c6adf982-4e41-431b-833a-dfa89b484c75",
+              "plug": "ccs",
+              "powerKw": 150,
+              "vehicleId": "46adf982-4e41-431b-833a-dfa89b484c71",
+              "compatible": true,
+              "eligible": true,
+              "extraCostCents": 250
+            }
+          ],
+          "quoteToken": "TVXOw_KqS3qROlCJ0XIHredZP_Z-_Pw9",
+          "routeIds": [
+            "test-ev-road-0",
+            "test-ev-road-1"
+          ],
+          "vehicle": {
+            "kind": "ev",
+            "capacityMilliUnits": 50000,
+            "initialMilliUnits": 20000,
+            "reserveMilliUnits": 3000,
+            "consumptionMilliUnitsPer100Km": 20000
+          },
+          "stops": [
+            {
+              "id": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+              "point": {
+                "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+                "coordinates": [
+                  4.85,
+                  45.8
+                ]
+              },
+              "elapsedSeconds": 0,
+              "costs": [
+                {
+                  "id": "other-stop",
+                  "cents": 0
+                }
+              ],
+              "energyRequired": true,
+              "energyOffers": [
+                {
+                  "id": "manual-1",
+                  "purchaseMilliUnits": 30000,
+                  "fromMilliUnits": 10000,
+                  "durationSeconds": 1800,
+                  "costCents": null,
+                  "unknownComponents": []
+                }
+              ]
+            }
+          ],
+          "terminal": {
+            "minimumMilliUnits": 5000,
+            "comparisonMode": "equal-inventory",
+            "inventoryPriceMilliEurosPerUnit": null
+          },
+          "ranking": {
+            "valueOfTimeCentsPerHour": 1000,
+            "maxExtraSeconds": null
+          }
+        },
+        "context": {
+          "departureDate": "2026-10-10",
+          "schedule": {
+            "version": 1,
+            "timeZone": "Europe/Paris",
+            "departureTime": "08:00",
+            "stops": [
+              {
+                "stopId": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+                "breakMinutes": 15,
+                "nextDepartureLocal": null,
+                "activitySeconds": 1800
+              }
+            ]
+          },
+          "party": {
+            "adults": 2,
+            "children": 0,
+            "rooms": 1
+          },
+          "stops": [
+            {
+              "id": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+              "point": {
+                "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+                "coordinates": [
+                  4.85,
+                  45.8
+                ]
+              },
+              "kind": "break",
+              "reservation": "planned",
+              "checkin": null,
+              "checkout": null,
+              "phone": null,
+              "sourceUrl": "https://odre.opendatasoft.com/explore/dataset/bornes-irve/",
+              "party": null
+            }
+          ],
+          "rules": {
+            "maxContinuousDrivingSeconds": 7200,
+            "maxDailyDrivingSeconds": 21600,
+            "minimumBreakSeconds": 900,
+            "minimumOvernightRestSeconds": 28800
+          },
+          "initialContinuousDrivingSeconds": 0,
+          "initialDailyDrivingSeconds": 0,
+          "restSeconds": [
+            {
+              "stopId": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+              "seconds": 900
+            }
+          ],
+          "arrivalWindows": {
+            "version": 1,
+            "stops": [
+              {
+                "stopId": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+                "required": false,
+                "earliestLocal": null,
+                "latestLocal": null,
+                "allowWait": false
+              }
+            ],
+            "destination": {
+              "required": false,
+              "earliestLocal": null,
+              "latestLocal": null,
+              "allowWait": false
+            }
+          }
+        }
+      },
+      {
+        "energy": {
+          "evSessions": [
+            {
+              "stopId": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+              "offerId": "manual-1",
+              "sessionToken": "hvz5IqIrgOtu-RuZuHgpQPM-Ewbm56OP",
+              "tariffId": "c6adf982-4e41-431b-833a-dfa89b484c75",
+              "plug": "ccs",
+              "powerKw": 150,
+              "vehicleId": "46adf982-4e41-431b-833a-dfa89b484c71",
+              "compatible": true,
+              "eligible": true,
+              "extraCostCents": 250
+            }
+          ],
+          "quoteToken": "TVXOw_KqS3qROlCJ0XIHredZP_Z-_Pw9",
+          "routeIds": [
+            "test-ev-road-0",
+            "test-ev-road-1"
+          ],
+          "vehicle": {
+            "kind": "ev",
+            "capacityMilliUnits": 50000,
+            "initialMilliUnits": 20000,
+            "reserveMilliUnits": 3000,
+            "consumptionMilliUnitsPer100Km": 20000
+          },
+          "stops": [
+            {
+              "id": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+              "point": {
+                "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+                "coordinates": [
+                  4.85,
+                  45.8
+                ]
+              },
+              "elapsedSeconds": 0,
+              "costs": [
+                {
+                  "id": "other-stop",
+                  "cents": 0
+                }
+              ],
+              "energyRequired": true,
+              "energyOffers": [
+                {
+                  "id": "manual-1",
+                  "purchaseMilliUnits": 30000,
+                  "fromMilliUnits": 10000,
+                  "durationSeconds": 1800,
+                  "costCents": null,
+                  "unknownComponents": []
+                }
+              ]
+            }
+          ],
+          "terminal": {
+            "minimumMilliUnits": 5000,
+            "comparisonMode": "equal-inventory",
+            "inventoryPriceMilliEurosPerUnit": null
+          },
+          "ranking": {
+            "valueOfTimeCentsPerHour": 1000,
+            "maxExtraSeconds": null
+          }
+        },
+        "context": {
+          "departureDate": "2026-10-10",
+          "schedule": {
+            "version": 1,
+            "timeZone": "Europe/Paris",
+            "departureTime": "08:00",
+            "stops": [
+              {
+                "stopId": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+                "breakMinutes": 15,
+                "nextDepartureLocal": null,
+                "activitySeconds": 1800
+              }
+            ]
+          },
+          "party": {
+            "adults": 2,
+            "children": 0,
+            "rooms": 1
+          },
+          "stops": [
+            {
+              "id": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+              "point": {
+                "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+                "coordinates": [
+                  4.85,
+                  45.8
+                ]
+              },
+              "kind": "break",
+              "reservation": "planned",
+              "checkin": null,
+              "checkout": null,
+              "phone": null,
+              "sourceUrl": "https://odre.opendatasoft.com/explore/dataset/bornes-irve/",
+              "party": null
+            }
+          ],
+          "rules": {
+            "maxContinuousDrivingSeconds": 7200,
+            "maxDailyDrivingSeconds": 21600,
+            "minimumBreakSeconds": 900,
+            "minimumOvernightRestSeconds": 28800
+          },
+          "initialContinuousDrivingSeconds": 0,
+          "initialDailyDrivingSeconds": 0,
+          "restSeconds": [
+            {
+              "stopId": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+              "seconds": 900
+            }
+          ],
+          "arrivalWindows": {
+            "version": 1,
+            "stops": [
+              {
+                "stopId": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+                "required": false,
+                "earliestLocal": null,
+                "latestLocal": null,
+                "allowWait": false
+              }
+            ],
+            "destination": {
+              "required": false,
+              "earliestLocal": null,
+              "latestLocal": null,
+              "allowWait": false
+            }
+          }
+        }
+      },
+      {
+        "energy": {
+          "evSessions": [
+            {
+              "stopId": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+              "offerId": "manual-1",
+              "sessionToken": "hvz5IqIrgOtu-RuZuHgpQPM-Ewbm56OP",
+              "tariffId": "c6adf982-4e41-431b-833a-dfa89b484c75",
+              "plug": "ccs",
+              "powerKw": 150,
+              "vehicleId": "46adf982-4e41-431b-833a-dfa89b484c71",
+              "compatible": true,
+              "eligible": true,
+              "extraCostCents": 250
+            }
+          ],
+          "quoteToken": "TVXOw_KqS3qROlCJ0XIHredZP_Z-_Pw9",
+          "routeIds": [
+            "test-ev-road-0",
+            "test-ev-road-1"
+          ],
+          "vehicle": {
+            "kind": "ev",
+            "capacityMilliUnits": 50000,
+            "initialMilliUnits": 20000,
+            "reserveMilliUnits": 3000,
+            "consumptionMilliUnitsPer100Km": 20000
+          },
+          "stops": [
+            {
+              "id": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+              "point": {
+                "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+                "coordinates": [
+                  4.85,
+                  45.8
+                ]
+              },
+              "elapsedSeconds": 0,
+              "costs": [
+                {
+                  "id": "other-stop",
+                  "cents": 0
+                }
+              ],
+              "energyRequired": true,
+              "energyOffers": [
+                {
+                  "id": "manual-1",
+                  "purchaseMilliUnits": 30000,
+                  "fromMilliUnits": 10000,
+                  "durationSeconds": 1800,
+                  "costCents": null,
+                  "unknownComponents": []
+                }
+              ]
+            }
+          ],
+          "terminal": {
+            "minimumMilliUnits": 5000,
+            "comparisonMode": "equal-inventory",
+            "inventoryPriceMilliEurosPerUnit": null
+          },
+          "ranking": {
+            "valueOfTimeCentsPerHour": 1000,
+            "maxExtraSeconds": null
+          }
+        },
+        "context": {
+          "departureDate": "2026-10-10",
+          "schedule": {
+            "version": 1,
+            "timeZone": "Europe/Paris",
+            "departureTime": "08:00",
+            "stops": [
+              {
+                "stopId": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+                "breakMinutes": 15,
+                "nextDepartureLocal": null,
+                "activitySeconds": 1800
+              }
+            ]
+          },
+          "party": {
+            "adults": 2,
+            "children": 0,
+            "rooms": 1
+          },
+          "stops": [
+            {
+              "id": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+              "point": {
+                "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+                "coordinates": [
+                  4.85,
+                  45.8
+                ]
+              },
+              "kind": "break",
+              "reservation": "planned",
+              "checkin": null,
+              "checkout": null,
+              "phone": null,
+              "sourceUrl": "https://odre.opendatasoft.com/explore/dataset/bornes-irve/",
+              "party": null
+            }
+          ],
+          "rules": {
+            "maxContinuousDrivingSeconds": 7200,
+            "maxDailyDrivingSeconds": 21600,
+            "minimumBreakSeconds": 900,
+            "minimumOvernightRestSeconds": 28800
+          },
+          "initialContinuousDrivingSeconds": 0,
+          "initialDailyDrivingSeconds": 0,
+          "restSeconds": [
+            {
+              "stopId": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+              "seconds": 900
+            }
+          ],
+          "arrivalWindows": {
+            "version": 1,
+            "stops": [
+              {
+                "stopId": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+                "required": false,
+                "earliestLocal": null,
+                "latestLocal": null,
+                "allowWait": false
+              }
+            ],
+            "destination": {
+              "required": false,
+              "earliestLocal": null,
+              "latestLocal": null,
+              "allowWait": false
+            }
+          }
+        }
+      },
+      {
+        "energy": {
+          "evSessions": [
+            {
+              "stopId": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+              "offerId": "manual-1",
+              "sessionToken": "hvz5IqIrgOtu-RuZuHgpQPM-Ewbm56OP",
+              "tariffId": "c6adf982-4e41-431b-833a-dfa89b484c75",
+              "plug": "ccs",
+              "powerKw": 150,
+              "vehicleId": "46adf982-4e41-431b-833a-dfa89b484c71",
+              "compatible": true,
+              "eligible": true,
+              "extraCostCents": 250
+            }
+          ],
+          "quoteToken": "TVXOw_KqS3qROlCJ0XIHredZP_Z-_Pw9",
+          "routeIds": [
+            "test-ev-road-0",
+            "test-ev-road-1"
+          ],
+          "vehicle": {
+            "kind": "ev",
+            "capacityMilliUnits": 50000,
+            "initialMilliUnits": 20000,
+            "reserveMilliUnits": 3000,
+            "consumptionMilliUnitsPer100Km": 20000
+          },
+          "stops": [
+            {
+              "id": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+              "point": {
+                "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+                "coordinates": [
+                  4.85,
+                  45.8
+                ]
+              },
+              "elapsedSeconds": 0,
+              "costs": [
+                {
+                  "id": "other-stop",
+                  "cents": 0
+                }
+              ],
+              "energyRequired": true,
+              "energyOffers": [
+                {
+                  "id": "manual-1",
+                  "purchaseMilliUnits": 30000,
+                  "fromMilliUnits": 10000,
+                  "durationSeconds": 1800,
+                  "costCents": null,
+                  "unknownComponents": []
+                }
+              ]
+            }
+          ],
+          "terminal": {
+            "minimumMilliUnits": 5000,
+            "comparisonMode": "equal-inventory",
+            "inventoryPriceMilliEurosPerUnit": null
+          },
+          "ranking": {
+            "valueOfTimeCentsPerHour": 1000,
+            "maxExtraSeconds": null
+          }
+        },
+        "context": {
+          "departureDate": "2026-10-10",
+          "schedule": {
+            "version": 1,
+            "timeZone": "Europe/Paris",
+            "departureTime": "08:00",
+            "stops": [
+              {
+                "stopId": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+                "breakMinutes": 15,
+                "nextDepartureLocal": null,
+                "activitySeconds": 1800
+              }
+            ]
+          },
+          "party": {
+            "adults": 2,
+            "children": 0,
+            "rooms": 1
+          },
+          "stops": [
+            {
+              "id": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+              "point": {
+                "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+                "coordinates": [
+                  4.85,
+                  45.8
+                ]
+              },
+              "kind": "break",
+              "reservation": "planned",
+              "checkin": null,
+              "checkout": null,
+              "phone": null,
+              "sourceUrl": "https://odre.opendatasoft.com/explore/dataset/bornes-irve/",
+              "party": null
+            }
+          ],
+          "rules": {
+            "maxContinuousDrivingSeconds": 7200,
+            "maxDailyDrivingSeconds": 21600,
+            "minimumBreakSeconds": 900,
+            "minimumOvernightRestSeconds": 28800
+          },
+          "initialContinuousDrivingSeconds": 0,
+          "initialDailyDrivingSeconds": 0,
+          "restSeconds": [
+            {
+              "stopId": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+              "seconds": 900
+            }
+          ],
+          "arrivalWindows": {
+            "version": 1,
+            "stops": [
+              {
+                "stopId": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+                "required": false,
+                "earliestLocal": null,
+                "latestLocal": null,
+                "allowWait": false
+              }
+            ],
+            "destination": {
+              "required": false,
+              "earliestLocal": null,
+              "latestLocal": null,
+              "allowWait": false
+            }
+          }
+        }
+      },
+      {
+        "energy": {
+          "evSessions": [
+            {
+              "stopId": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+              "offerId": "manual-1",
+              "sessionToken": "hvz5IqIrgOtu-RuZuHgpQPM-Ewbm56OP",
+              "tariffId": "c6adf982-4e41-431b-833a-dfa89b484c75",
+              "plug": "ccs",
+              "powerKw": 150,
+              "vehicleId": "46adf982-4e41-431b-833a-dfa89b484c71",
+              "compatible": true,
+              "eligible": true,
+              "extraCostCents": 250
+            }
+          ],
+          "quoteToken": "TVXOw_KqS3qROlCJ0XIHredZP_Z-_Pw9",
+          "routeIds": [
+            "test-ev-road-0",
+            "test-ev-road-1"
+          ],
+          "vehicle": {
+            "kind": "ev",
+            "capacityMilliUnits": 50000,
+            "initialMilliUnits": 20000,
+            "reserveMilliUnits": 3000,
+            "consumptionMilliUnitsPer100Km": 20000
+          },
+          "stops": [
+            {
+              "id": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+              "point": {
+                "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+                "coordinates": [
+                  4.85,
+                  45.8
+                ]
+              },
+              "elapsedSeconds": 0,
+              "costs": [
+                {
+                  "id": "other-stop",
+                  "cents": 0
+                }
+              ],
+              "energyRequired": true,
+              "energyOffers": [
+                {
+                  "id": "manual-1",
+                  "purchaseMilliUnits": 30000,
+                  "fromMilliUnits": 10000,
+                  "durationSeconds": 1800,
+                  "costCents": null,
+                  "unknownComponents": []
+                }
+              ]
+            }
+          ],
+          "terminal": {
+            "minimumMilliUnits": 5000,
+            "comparisonMode": "equal-inventory",
+            "inventoryPriceMilliEurosPerUnit": null
+          },
+          "ranking": {
+            "valueOfTimeCentsPerHour": 1000,
+            "maxExtraSeconds": null
+          }
+        },
+        "context": {
+          "departureDate": "2026-10-10",
+          "schedule": {
+            "version": 1,
+            "timeZone": "Europe/Paris",
+            "departureTime": "08:00",
+            "stops": [
+              {
+                "stopId": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+                "breakMinutes": 15,
+                "nextDepartureLocal": null,
+                "activitySeconds": 1800
+              }
+            ]
+          },
+          "party": {
+            "adults": 2,
+            "children": 0,
+            "rooms": 1
+          },
+          "stops": [
+            {
+              "id": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+              "point": {
+                "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+                "coordinates": [
+                  4.85,
+                  45.8
+                ]
+              },
+              "kind": "break",
+              "reservation": "planned",
+              "checkin": null,
+              "checkout": null,
+              "phone": null,
+              "sourceUrl": "https://odre.opendatasoft.com/explore/dataset/bornes-irve/",
+              "party": null
+            }
+          ],
+          "rules": {
+            "maxContinuousDrivingSeconds": 7200,
+            "maxDailyDrivingSeconds": 21600,
+            "minimumBreakSeconds": 900,
+            "minimumOvernightRestSeconds": 28800
+          },
+          "initialContinuousDrivingSeconds": 0,
+          "initialDailyDrivingSeconds": 0,
+          "restSeconds": [
+            {
+              "stopId": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+              "seconds": 900
+            }
+          ],
+          "arrivalWindows": {
+            "version": 1,
+            "stops": [
+              {
+                "stopId": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+                "required": false,
+                "earliestLocal": null,
+                "latestLocal": null,
+                "allowWait": false
+              }
+            ],
+            "destination": {
+              "required": false,
+              "earliestLocal": null,
+              "latestLocal": null,
+              "allowWait": false
+            }
+          }
+        }
+      },
+      {
+        "energy": {
+          "evSessions": [
+            {
+              "stopId": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+              "offerId": "manual-1",
+              "sessionToken": "hvz5IqIrgOtu-RuZuHgpQPM-Ewbm56OP",
+              "tariffId": "c6adf982-4e41-431b-833a-dfa89b484c75",
+              "plug": "ccs",
+              "powerKw": 150,
+              "vehicleId": "46adf982-4e41-431b-833a-dfa89b484c71",
+              "compatible": true,
+              "eligible": true,
+              "extraCostCents": 250
+            }
+          ],
+          "quoteToken": "TVXOw_KqS3qROlCJ0XIHredZP_Z-_Pw9",
+          "routeIds": [
+            "test-ev-road-0",
+            "test-ev-road-1"
+          ],
+          "vehicle": {
+            "kind": "ev",
+            "capacityMilliUnits": 50000,
+            "initialMilliUnits": 20000,
+            "reserveMilliUnits": 3000,
+            "consumptionMilliUnitsPer100Km": 20000
+          },
+          "stops": [
+            {
+              "id": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+              "point": {
+                "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+                "coordinates": [
+                  4.85,
+                  45.8
+                ]
+              },
+              "elapsedSeconds": 0,
+              "costs": [
+                {
+                  "id": "other-stop",
+                  "cents": 0
+                }
+              ],
+              "energyRequired": true,
+              "energyOffers": [
+                {
+                  "id": "manual-1",
+                  "purchaseMilliUnits": 30000,
+                  "fromMilliUnits": 10000,
+                  "durationSeconds": 1800,
+                  "costCents": null,
+                  "unknownComponents": []
+                }
+              ]
+            }
+          ],
+          "terminal": {
+            "minimumMilliUnits": 5000,
+            "comparisonMode": "equal-inventory",
+            "inventoryPriceMilliEurosPerUnit": null
+          },
+          "ranking": {
+            "valueOfTimeCentsPerHour": 1000,
+            "maxExtraSeconds": null
+          }
+        },
+        "context": {
+          "departureDate": "2026-10-10",
+          "schedule": {
+            "version": 1,
+            "timeZone": "Europe/Paris",
+            "departureTime": "08:00",
+            "stops": [
+              {
+                "stopId": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+                "breakMinutes": 15,
+                "nextDepartureLocal": null,
+                "activitySeconds": 1800
+              }
+            ]
+          },
+          "party": {
+            "adults": 2,
+            "children": 0,
+            "rooms": 1
+          },
+          "stops": [
+            {
+              "id": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+              "point": {
+                "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+                "coordinates": [
+                  4.85,
+                  45.8
+                ]
+              },
+              "kind": "break",
+              "reservation": "planned",
+              "checkin": null,
+              "checkout": null,
+              "phone": null,
+              "sourceUrl": "https://odre.opendatasoft.com/explore/dataset/bornes-irve/",
+              "party": null
+            }
+          ],
+          "rules": {
+            "maxContinuousDrivingSeconds": 7200,
+            "maxDailyDrivingSeconds": 21600,
+            "minimumBreakSeconds": 900,
+            "minimumOvernightRestSeconds": 28800
+          },
+          "initialContinuousDrivingSeconds": 0,
+          "initialDailyDrivingSeconds": 0,
+          "restSeconds": [
+            {
+              "stopId": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+              "seconds": 900
+            }
+          ],
+          "arrivalWindows": {
+            "version": 1,
+            "stops": [
+              {
+                "stopId": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+                "required": false,
+                "earliestLocal": null,
+                "latestLocal": null,
+                "allowWait": false
+              }
+            ],
+            "destination": {
+              "required": false,
+              "earliestLocal": null,
+              "latestLocal": null,
+              "allowWait": false
+            }
+          }
+        }
+      }
+    ],
+    "itinerary": [
+      {
+        "candidates": [
+          {
+            "id": "plan-1",
+            "journey": {
+              "energy": {
+                "quoteToken": "TVXOw_KqS3qROlCJ0XIHredZP_Z-_Pw9",
+                "routeIds": [
+                  "test-ev-road-0"
+                ],
+                "vehicle": {
+                  "kind": "ev",
+                  "capacityMilliUnits": 50000,
+                  "initialMilliUnits": 20000,
+                  "reserveMilliUnits": 3000,
+                  "consumptionMilliUnitsPer100Km": 20000
+                },
+                "stops": [
+                  {
+                    "id": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+                    "elapsedSeconds": 0,
+                    "energyRequired": true,
+                    "point": {
+                      "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+                      "coordinates": [
+                        4.85,
+                        45.8
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": 0
+                      }
+                    ],
+                    "energyOffers": [
+                      {
+                        "id": "manual-1",
+                        "purchaseMilliUnits": 30000,
+                        "fromMilliUnits": 10000,
+                        "durationSeconds": 1800,
+                        "costCents": null,
+                        "unknownComponents": []
+                      }
+                    ]
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "equal-inventory",
+                  "inventoryPriceMilliEurosPerUnit": null
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null
+                },
+                "evSessions": [
+                  {
+                    "stopId": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+                    "offerId": "manual-1",
+                    "sessionToken": "hvz5IqIrgOtu-RuZuHgpQPM-Ewbm56OP",
+                    "tariffId": "c6adf982-4e41-431b-833a-dfa89b484c75",
+                    "plug": "ccs",
+                    "powerKw": 150,
+                    "vehicleId": "46adf982-4e41-431b-833a-dfa89b484c71",
+                    "compatible": true,
+                    "eligible": true,
+                    "extraCostCents": 250
+                  }
+                ]
+              },
+              "context": {
+                "departureDate": "2026-10-10",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "08:00",
+                  "stops": [
+                    {
+                      "stopId": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+                      "breakMinutes": 15,
+                      "nextDepartureLocal": null,
+                      "activitySeconds": 1800
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 2,
+                  "children": 0,
+                  "rooms": 1
+                },
+                "stops": [
+                  {
+                    "id": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+                    "point": {
+                      "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+                      "coordinates": [
+                        4.85,
+                        45.8
+                      ]
+                    },
+                    "kind": "break",
+                    "reservation": "planned",
+                    "checkin": null,
+                    "checkout": null,
+                    "phone": null,
+                    "sourceUrl": "https://odre.opendatasoft.com/explore/dataset/bornes-irve/",
+                    "party": null
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 7200,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+                    "seconds": 900
+                  }
+                ],
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+                      "required": false,
+                      "earliestLocal": null,
+                      "latestLocal": null,
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": false,
+                    "earliestLocal": null,
+                    "latestLocal": null,
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [],
+            "tolls": "unknown"
+          },
+          {
+            "id": "plan-2",
+            "journey": {
+              "energy": {
+                "quoteToken": "TVXOw_KqS3qROlCJ0XIHredZP_Z-_Pw9",
+                "routeIds": [
+                  "test-ev-road-0"
+                ],
+                "vehicle": {
+                  "kind": "ev",
+                  "capacityMilliUnits": 50000,
+                  "initialMilliUnits": 20000,
+                  "reserveMilliUnits": 3000,
+                  "consumptionMilliUnitsPer100Km": 20000
+                },
+                "stops": [
+                  {
+                    "id": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+                    "elapsedSeconds": 0,
+                    "energyRequired": true,
+                    "point": {
+                      "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+                      "coordinates": [
+                        4.85,
+                        45.8
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": 0
+                      }
+                    ],
+                    "energyOffers": [
+                      {
+                        "id": "manual-1",
+                        "purchaseMilliUnits": 30000,
+                        "fromMilliUnits": 10000,
+                        "durationSeconds": 1800,
+                        "costCents": null,
+                        "unknownComponents": []
+                      }
+                    ]
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "equal-inventory",
+                  "inventoryPriceMilliEurosPerUnit": null
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null
+                },
+                "evSessions": [
+                  {
+                    "stopId": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+                    "offerId": "manual-1",
+                    "sessionToken": "hvz5IqIrgOtu-RuZuHgpQPM-Ewbm56OP",
+                    "tariffId": "c6adf982-4e41-431b-833a-dfa89b484c75",
+                    "plug": "ccs",
+                    "powerKw": 150,
+                    "vehicleId": "46adf982-4e41-431b-833a-dfa89b484c71",
+                    "compatible": true,
+                    "eligible": true,
+                    "extraCostCents": 350
+                  }
+                ]
+              },
+              "context": {
+                "departureDate": "2026-10-10",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "08:00",
+                  "stops": [
+                    {
+                      "stopId": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+                      "breakMinutes": 15,
+                      "nextDepartureLocal": null,
+                      "activitySeconds": 1800
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 2,
+                  "children": 0,
+                  "rooms": 1
+                },
+                "stops": [
+                  {
+                    "id": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+                    "point": {
+                      "label": "TEST ONLY Charging garden · 12 Charging street · Lyon",
+                      "coordinates": [
+                        4.85,
+                        45.8
+                      ]
+                    },
+                    "kind": "break",
+                    "reservation": "planned",
+                    "checkin": null,
+                    "checkout": null,
+                    "phone": null,
+                    "sourceUrl": "https://odre.opendatasoft.com/explore/dataset/bornes-irve/",
+                    "party": null
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 7200,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+                    "seconds": 900
+                  }
+                ],
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "aed1510c-6d61-4d33-9446-34b183a2c23c",
+                      "required": false,
+                      "earliestLocal": null,
+                      "latestLocal": null,
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": false,
+                    "earliestLocal": null,
+                    "latestLocal": null,
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [],
+            "tolls": "unknown"
+          }
+        ]
+      }
+    ],
+    "paid": [],
+    "bookings": []
+  },
+  "sourceHashes": {
+    "public/app.js": "353e51ee0b3a8344a1c6911a27fed449527dc195d4b4b36be418a01b14413cf0",
+    "public/styles.css": "789ff924d0db4a4763f8f48a76cb33f8f88381fbe21835a4f570df9f99cfdbc2",
+    "public/icons.mjs": "9d7b5a63ae281b238393f084be41484b64bc2354f478ff46e0e3647ff68d6ac4",
+    "public/sw.js": "e49eeef0dc98a460ba0c03fa68c21d736b62cbb1252fa67f6e2aff684aa6df1c",
+    "public/energy-plan-ui.mjs": "ebcf1a5fc703cf5d3c815b385609d08d96ad45d99704fc55d1f231f6c22bf03a",
+    "public/energy-plan-i18n.mjs": "ff1530f2ec9b442e6d6e1bfb4bc659dc3ab68db0f8b2b5f9dab28d15749b1393",
+    "public/energy-plan.css": "e1858b229d42d5468101f3b83f74b64d4be6bd2b8349a152531f908585b97111",
+    "public/ev-energy.mjs": "6bedb7459310cfe943ac998c240d090acf151ff6a6692f456b9666b30fe517e6",
+    "public/ev-energy-i18n.mjs": "e4bda923277e86bf662d8544d1a0bfb0838a93748377710b5179737a1687991c",
+    "public/ev-session-clock.mjs": "d08bd3a8fba69db923d04e53a8c355865d66254facbcac12893d9922549b22a0",
+    "public/itinerary-comparison-ui.mjs": "2772b696e0b489683458d41d30a2f82df20894964776278b627d361d8de77058",
+    "public/itinerary-comparison-i18n.mjs": "22d8ad6019f3d6776a617579e2302133ede04ff9c650e620908d4907ab4e8c56",
+    "public/itinerary-comparison.css": "318a0fded3a7963de7f571413f3f04bef4549da7aa5d408ecbedcdf67cff0885",
+    "public/trip-schedule.mjs": "7f2db3ca27e1405a12a9ab85a69a646743c5d2b606cbf8bd14008e9d5761d1c7",
+    "public/trip-schedule-ui.mjs": "30fb67671fd861851d2a505003584bf40a90d440b249f2cad1ca785db6dc631c",
+    "public/trip-interface-ui.mjs": "3db3e7b028cbf8c141713647330d6c270eed836fe9ba08f7c504a1b3f5585257",
+    "public/trip-interface-i18n.mjs": "0ccb2dc1d5317b41040b66bbcc94c13ff8b1ed38267162a8584cc294687c898a",
+    "public/charging-search.mjs": "73bedd8daa154a8a91ad9d9c2b97569c77a2f163e2e823a3fa8082c611084d42",
+    "public/ev-quotes.mjs": "2c678239fb2094700b13495df1d88bc221e24e6b30c3e9910301075d7e672da8",
+    "public/ev-i18n.mjs": "a0737d13017efafe0de16fdbede9dc899085033e57a5ebdeaede8751acea8a92",
+    "server/app.mjs": "04e7da2c40a27e49fc5930a1bcd3aa1dabfb488ba62bbf194e7e0906218f0259",
+    "server/live-trip.mjs": "44f43bab7e5d1e281652b46c1a6b6cedee5ea6b41eacddc3b695cc9b17822436",
+    "server/energy-trip.mjs": "4cd0fb3f1d3231a428f5a86d332c84f4ca19412c36fc4813d05fbdd04ab3b2bb",
+    "server/journey-trip.mjs": "781de2601c204d412cb6d069b4b27bcb540f5a927cec3fbf18f36e0d482bb4d2",
+    "server/itinerary-comparison.mjs": "367311c6fdf607facbb805f133c9ae6c65574632dc690452bd5ce8776b093c0d",
+    "server/ev-sessions.mjs": "76c3182f13e8ff9f3c1c6bc96eeb640ea2bae5b0ec0ab868fd45aad338021bd0",
+    "server/ev-session-clock.mjs": "b7405da46841cd5cf51690884f7aafdef1a7d2ed2c93b6a555788f473d8a93da",
+    "server/ev-prices.mjs": "6fb1d4a92fb447513aa44e4c904bd69a630936834fb8d31f6b965af305b6bbc5",
+    "server/ev-vehicles.mjs": "7b1ca33ee92fab03bd93d83fdc98dcb1d240389e1c3ad7b84f6768228869a935",
+    "server/geography.mjs": "ca36c3f4e00533de08398db29c65c6f46ecf59426c52423cac6fdd940c5f7355",
+    "shared/energy-itinerary.mjs": "5ab7229196a3b9fd5d2857890b2727e671a3997e1cf5ba69fb367cb937618c58",
+    "shared/journey-itinerary.mjs": "6fb0e033f379edee7ff60eddd41ec984fc6ad15ec41d5a1ef4ec40d51b3f8147",
+    "scripts/ev-energy-browser-test.mjs": "93cfca1c6ea1a2b5b8a06ed13246da2c14fb1a35d7a89d5cd7545004d7130440"
+  },
+  "verifiedSourceHashes": {
+    "public/app.js": "353e51ee0b3a8344a1c6911a27fed449527dc195d4b4b36be418a01b14413cf0",
+    "public/styles.css": "789ff924d0db4a4763f8f48a76cb33f8f88381fbe21835a4f570df9f99cfdbc2",
+    "public/icons.mjs": "9d7b5a63ae281b238393f084be41484b64bc2354f478ff46e0e3647ff68d6ac4",
+    "public/sw.js": "e49eeef0dc98a460ba0c03fa68c21d736b62cbb1252fa67f6e2aff684aa6df1c",
+    "public/energy-plan-ui.mjs": "ebcf1a5fc703cf5d3c815b385609d08d96ad45d99704fc55d1f231f6c22bf03a",
+    "public/energy-plan-i18n.mjs": "ff1530f2ec9b442e6d6e1bfb4bc659dc3ab68db0f8b2b5f9dab28d15749b1393",
+    "public/energy-plan.css": "e1858b229d42d5468101f3b83f74b64d4be6bd2b8349a152531f908585b97111",
+    "public/ev-energy.mjs": "6bedb7459310cfe943ac998c240d090acf151ff6a6692f456b9666b30fe517e6",
+    "public/ev-energy-i18n.mjs": "e4bda923277e86bf662d8544d1a0bfb0838a93748377710b5179737a1687991c",
+    "public/ev-session-clock.mjs": "d08bd3a8fba69db923d04e53a8c355865d66254facbcac12893d9922549b22a0",
+    "public/itinerary-comparison-ui.mjs": "2772b696e0b489683458d41d30a2f82df20894964776278b627d361d8de77058",
+    "public/itinerary-comparison-i18n.mjs": "22d8ad6019f3d6776a617579e2302133ede04ff9c650e620908d4907ab4e8c56",
+    "public/itinerary-comparison.css": "318a0fded3a7963de7f571413f3f04bef4549da7aa5d408ecbedcdf67cff0885",
+    "public/trip-schedule.mjs": "7f2db3ca27e1405a12a9ab85a69a646743c5d2b606cbf8bd14008e9d5761d1c7",
+    "public/trip-schedule-ui.mjs": "30fb67671fd861851d2a505003584bf40a90d440b249f2cad1ca785db6dc631c",
+    "public/trip-interface-ui.mjs": "3db3e7b028cbf8c141713647330d6c270eed836fe9ba08f7c504a1b3f5585257",
+    "public/trip-interface-i18n.mjs": "0ccb2dc1d5317b41040b66bbcc94c13ff8b1ed38267162a8584cc294687c898a",
+    "public/charging-search.mjs": "73bedd8daa154a8a91ad9d9c2b97569c77a2f163e2e823a3fa8082c611084d42",
+    "public/ev-quotes.mjs": "2c678239fb2094700b13495df1d88bc221e24e6b30c3e9910301075d7e672da8",
+    "public/ev-i18n.mjs": "a0737d13017efafe0de16fdbede9dc899085033e57a5ebdeaede8751acea8a92",
+    "server/app.mjs": "04e7da2c40a27e49fc5930a1bcd3aa1dabfb488ba62bbf194e7e0906218f0259",
+    "server/live-trip.mjs": "44f43bab7e5d1e281652b46c1a6b6cedee5ea6b41eacddc3b695cc9b17822436",
+    "server/energy-trip.mjs": "4cd0fb3f1d3231a428f5a86d332c84f4ca19412c36fc4813d05fbdd04ab3b2bb",
+    "server/journey-trip.mjs": "781de2601c204d412cb6d069b4b27bcb540f5a927cec3fbf18f36e0d482bb4d2",
+    "server/itinerary-comparison.mjs": "367311c6fdf607facbb805f133c9ae6c65574632dc690452bd5ce8776b093c0d",
+    "server/ev-sessions.mjs": "76c3182f13e8ff9f3c1c6bc96eeb640ea2bae5b0ec0ab868fd45aad338021bd0",
+    "server/ev-session-clock.mjs": "b7405da46841cd5cf51690884f7aafdef1a7d2ed2c93b6a555788f473d8a93da",
+    "server/ev-prices.mjs": "6fb1d4a92fb447513aa44e4c904bd69a630936834fb8d31f6b965af305b6bbc5",
+    "server/ev-vehicles.mjs": "7b1ca33ee92fab03bd93d83fdc98dcb1d240389e1c3ad7b84f6768228869a935",
+    "server/geography.mjs": "ca36c3f4e00533de08398db29c65c6f46ecf59426c52423cac6fdd940c5f7355",
+    "shared/energy-itinerary.mjs": "5ab7229196a3b9fd5d2857890b2727e671a3997e1cf5ba69fb367cb937618c58",
+    "shared/journey-itinerary.mjs": "6fb0e033f379edee7ff60eddd41ec984fc6ad15ec41d5a1ef4ec40d51b3f8147",
+    "scripts/ev-energy-browser-test.mjs": "93cfca1c6ea1a2b5b8a06ed13246da2c14fb1a35d7a89d5cd7545004d7130440"
+  }
+}

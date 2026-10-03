@@ -1,3 +1,4 @@
+import {createEvSessionClockQualifier,evSessionClockUnknownSlots} from './ev-session-clock.mjs';
 import {RequestError} from '../shared/planner.mjs';
 import {normalizeJourneyItinerary,optimizeJourneyItinerary,normalizeJourneySearchItinerary,optimizeJourneySearchItinerary} from '../shared/journey-itinerary.mjs';
 import {prepareSourceBoundJourney} from './journey-trip.mjs';
@@ -45,7 +46,7 @@ function cashBreakdown(candidate,plan){
   const scope=`${prefix}/stop:${stop.id}`;for(const value of stop.costs)cost(value,scope,stop.id);
   for(const action of plan.actions.filter(action=>action.stopId===stop.id)){
    const offer=stop.energyOffers.find(offer=>offer.id===action.offerId);if(!offer)fail('The selected transaction has no cash obligation.');
-   const id=`${scope}/offer:${offer.id}`;rows.push({id,kind:'energy-purchase',stopId:stop.id,offerId:offer.id,cents:offer.costCents,unknownComponents:[...(offer.costCents===null?[id+'/cost']:[]),...offer.unknownComponents.map(key=>id+'/'+key)]});
+   const id=`${scope}/offer:${offer.id}`;rows.push({id,kind:'energy-purchase',stopId:stop.id,offerId:offer.id,cents:action.costCents,unknownComponents:[...action.unknownComponents]});
   }
  }
  const unknown=[...new Set(rows.flatMap(row=>row.unknownComponents))].sort();
@@ -204,7 +205,7 @@ function createComparison({now=()=>Date.now(),getRouteEntry=/** @type {((input:a
     const evVehicles=new Set(rows.flatMap(row=>row.input.journey.energy.evSessions??[]).map(session=>session.vehicleId));
     if(evVehicles.size>1)fail('Selected EV sessions must use the same provider vehicle across itineraries.');
     // An overnight road has unknown tolls or unknown later-day tariff timing.
-    const minimumUnknownSlots=rows.reduce((sum,row)=>sum+unknownStopSlots(row.prepared.energy.candidates[0].stops)+row.input.stays.filter(stay=>stay.quote===null).length+(row.input.tolls==='unknown'||row.stayStops.length?1:0)+(Object.hasOwn(row.input,'expenses')?tripExpenseCosts(row.input.expenses).filter(cost=>cost.cents===null).length:0),0);
+    const minimumUnknownSlots=rows.reduce((sum,row)=>sum+evSessionClockUnknownSlots(row.prepared.energy.candidates[0],row.prepared.metadata.evSessions??[])+row.input.stays.filter(stay=>stay.quote===null).length+(row.input.tolls==='unknown'||row.stayStops.length?1:0)+(Object.hasOwn(row.input,'expenses')?tripExpenseCosts(row.input.expenses).filter(cost=>cost.cents===null).length:0),0);
     if(minimumUnknownSlots>unknownLimit)fail(`Use at most ${unknownLimit} unknown obligations across all selected itineraries.`);
     const checkRoads=()=>{
       for(const row of rows){row.prepared.checkFresh();if(timestamp(row.entry.result.fetchedAt)+ROAD_TTL<=now())fail('The source road expired while comparing itineraries.');}
@@ -255,10 +256,11 @@ function createComparison({now=()=>Date.now(),getRouteEntry=/** @type {((input:a
       if(Object.hasOwn(row.input,'expenses'))candidate.routeCosts.push(...tripExpenseCosts(row.input.expenses));
       return candidate;
     })};
-    const unknownSlots=energy.candidates.reduce((sum,candidate)=>sum+candidate.routeCosts.filter(cost=>cost.cents===null).length+unknownStopSlots(candidate.stops),0);
+    const unknownSlots=energy.candidates.reduce((sum,candidate)=>sum+evSessionClockUnknownSlots(candidate,rows.find(row=>row.input.id===candidate.id).prepared.metadata.evSessions??[]),0);
     if(unknownSlots>unknownLimit)fail(`Use at most ${unknownLimit} unknown obligations across all selected itineraries.`);
+    const qualify=rows.some(row=>row.prepared.metadata.evSessions?.length)?createEvSessionClockQualifier(energy.candidates.map(candidate=>({candidateId:candidate.id,candidate,sessions:rows.find(row=>row.input.id===candidate.id).prepared.metadata.evSessions??[]})),{unknownLimit}):null;
     let assessment;
-    try{assessment=optimize(normalize({version:2,energy,timings:rows.map(row=>({candidateId:row.input.id,timing:row.prepared.timing}))}),ENERGY_TRIP_SEARCH_LIMITS);}catch(error){if(error instanceof TypeError)fail('Check the combined supported journey and quote assumptions.');throw error;}
+    try{assessment=optimize(normalize({version:2,energy,timings:rows.map(row=>({candidateId:row.input.id,timing:row.prepared.timing}))}),ENERGY_TRIP_SEARCH_LIMITS,qualify);}catch(error){if(error instanceof TypeError)fail('Check the combined supported journey and quote assumptions.');throw error;}
     cancelled(signal);checkRoads();
     const assessedAt=now();
     for(const row of rows){

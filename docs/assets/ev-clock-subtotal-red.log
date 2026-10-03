@@ -1,0 +1,50 @@
+TAP version 13
+# Subtest: genuine selected session comparison keeps its private source and modeled-clock result
+ok 1 - genuine selected session comparison keeps its private source and modeled-clock result
+  ---
+  duration_ms: 24.291625
+  type: 'test'
+  ...
+# Subtest: selected source actions cannot omit or forge per-plan clock qualification
+ok 2 - selected source actions cannot omit or forge per-plan clock qualification
+  ---
+  duration_ms: 2.066084
+  type: 'test'
+  ...
+# Subtest: selected source action prices and uncertainty cannot be replaced with a complete transaction
+ok 3 - selected source action prices and uncertainty cannot be replaced with a complete transaction
+  ---
+  duration_ms: 2.023125
+  type: 'test'
+  ...
+# Subtest: mismatched source price is withdrawn in both ledger and ordinary captured comparisons
+not ok 4 - mismatched source price is withdrawn in both ledger and ordinary captured comparisons
+  ---
+  duration_ms: 10.231334
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-session-clock-ui.test.mjs:14:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    true !== false
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-session-clock-ui.test.mjs:14:995)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 84.387334

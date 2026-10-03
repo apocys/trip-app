@@ -33,7 +33,7 @@ export function selectedItineraryFixture({kind='petrol',optional=false,overnight
  const entry={request:clone(request),routes:[clone(road)],result:clone(result),expiresAt:CLOCK+900000};
  const options={now:()=>CLOCK,getRouteEntry:()=>entry,
  resolveFuelPrice:input=>({status:'ready',stationId:input.stationId,fuel:input.fuel,point:clone(stops[0].point),priceMilliEurosPerLitre:1750,observedAt:iso(0),fetchedAt:iso(0),quoteExpiresAt:iso(300),source:{url:FUEL_ENERGY_SOURCE}}),
- resolveEvSession:input=>({status:'ready',vehicleId:input.vehicleId,tariffId:input.tariffId,plug:input.plug,powerKw:input.powerKw,purchaseMilliUnits:2000,durationSeconds:600,socStart:40,socEnd:60,sessionCents:100,observedAt:iso(0),quoteExpiresAt:iso(300),source:{url:EV_ENERGY_SOURCE}})};
+ resolveEvSession:input=>({status:'ready',vehicleId:input.vehicleId,tariffId:input.tariffId,plug:input.plug,powerKw:input.powerKw,purchaseMilliUnits:2000,durationSeconds:600,socStart:40,socEnd:60,startTimeMinutes:540,sessionCents:100,observedAt:iso(0),quoteExpiresAt:iso(300),source:{url:EV_ENERGY_SOURCE}})};
  async function assess(plan=capture()){return {plan,result:await createItineraryComparisonService(options).compare(ui.itineraryComparisonRequest([plan],{now:CLOCK}))};}
  return {current,draft,stops,schedule,road,entry,capture,assess};
 }

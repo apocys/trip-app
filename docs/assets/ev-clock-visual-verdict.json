@@ -1,0 +1,11 @@
+{
+  "score": 94,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Compact clock row adds an explicit planned date/time to charging results.",
+    "Source links now have 44-pixel touch targets."
+  ],
+  "suggestions": [],
+  "reasoning": "Map background, rounded cards, green controls, icon style and fixed mobile footer retain the established identity. Selected amounts and clock status remain readable on EN/FR narrow screens."
+}

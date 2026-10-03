@@ -1,3 +1,4 @@
+import {createEvSessionClockQualifier,evSessionClockUnknownSlots} from './ev-session-clock.mjs';
 import {RequestError} from '../shared/planner.mjs';
 import {normalizeJourneyItinerary,optimizeJourneyItinerary} from '../shared/journey-itinerary.mjs';
 import {normalizeTripStops} from '../public/trip-stops.mjs';
@@ -116,7 +117,10 @@ export function createJourneyTripService({now=()=>Date.now(),getRouteEntry=/** @
   function journeyTrip(input) {
     const prepared=prepareSourceBoundJourney(input,{now,getRouteEntry,resolveFuelPrice,resolveEvSession});
     const {stops,schedule,meals}=prepared.context,{contextIssues,timingStops,destinationWindow,hasArrivalWindows}=prepared;
-    const assessment=optimizeJourneyItinerary({version:1,energy:prepared.energy,timing:prepared.timing},ENERGY_TRIP_SEARCH_LIMITS);
+    const sessions=prepared.metadata.evSessions??[];
+    const qualify=sessions.length?createEvSessionClockQualifier(prepared.energy.candidates.map(candidate=>({candidateId:candidate.id,candidate,sessions})),{unknownLimit:64*prepared.energy.candidates.length}):null;
+    if(sessions.length&&prepared.energy.candidates.some(candidate=>evSessionClockUnknownSlots(candidate,sessions)>64))fail('Use at most 64 unknown obligations including potentially unmatched EV session clocks.');
+    const assessment=optimizeJourneyItinerary({version:1,energy:prepared.energy,timing:prepared.timing},ENERGY_TRIP_SEARCH_LIMITS,qualify);
     const assessedAt=prepared.checkFresh(),destinationLabel=prepared.metadata.roads[0].destinationLabel;
     prepared.checkFuelPricesCurrent();
     prepared.checkEvSessionsCurrent();
