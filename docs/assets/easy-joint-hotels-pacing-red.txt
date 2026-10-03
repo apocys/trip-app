@@ -1,0 +1,32 @@
+TAP version 13
+# Subtest: meal corridor spaces source calls after asynchronous validation overhead
+not ok 1 - meal corridor spaces source calls after asynchronous validation overhead
+  ---
+  duration_ms: 61.042041
+  type: 'test'
+  location: 'tests/meal-corridor.test.mjs:122:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'partial' !== 'ready'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'ready'
+  actual: 'partial'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://tests/meal-corridor.test.mjs:126:55)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 121.695333

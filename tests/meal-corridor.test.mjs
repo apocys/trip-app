@@ -117,3 +117,11 @@ test('HTTP sampled meal endpoint validates scope and spaces actual source querie
   const response=await post(input,{origin:base});assert.equal(response.status,200);assert.match(response.headers.get('cache-control'),/no-store/);const reply=await response.json();assert.equal(reply.status,'ready');assert.equal(item.calls.length,3);for(let index=1;index<item.calls.length;index++)assert.ok(item.calls[index].wall-item.calls[index-1].wall>=2000);assert.deepEqual(reply.counts,{planned:3,queried:3,completed:3});
  }finally{server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
 });
+
+
+test('meal corridor spaces source calls after asynchronous validation overhead',async()=>{
+ const item=setup(),starts=[];
+ const mealService={corridorAreas:request=>item.mealService.corridorAreas(request),search:async request=>{if(!starts.length)item.advance(7);starts.push(item.wallNow());return item.mealService.search(request);}};
+ const corridor=createMealCorridorService({mealService,provider:item.provider,now:item.now,wallNow:item.wallNow,wait:item.wait,lane:{active:false}});
+ const reply=await corridor.search(item.input);assert.equal(reply.status,'ready');assert.equal(starts.length,3);assert.ok(starts.every((at,index)=>index===0||at-starts[index-1]>=2000));assert.deepEqual(reply.counts,{planned:3,queried:3,completed:3});
+});

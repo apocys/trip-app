@@ -1,0 +1,11 @@
+{
+  "score": 93,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "New hotel rows add dates, source price, explicit activity/rest and contacts to the existing joint draft card. The complete card therefore scrolls farther before its checks and Apply action.",
+    "At 320px longer synthetic addresses wrap across several lines; the fixed heading and footer remain visible."
+  ],
+  "suggestions": [],
+  "reasoning": "The source hotel/meal alternatives keep the existing icon cards, rounded sheet and contact actions. The additionally inspected French390review section shows distinct range/driving checks, elapsed time,100 EUR + unknownsubtotal, opening-hours review and disabled Apply without crowding or overflow."
+}

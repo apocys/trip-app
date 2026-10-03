@@ -1,4 +1,7 @@
 import {prepareEasyTripDrafts} from './easy-trip-drafts.mjs';
+import {prepareEasyHotelDrafts} from './easy-hotel-drafts.mjs';
+import {overnightJourneyContext} from './overnight-journeys-ui.mjs';
+import {prepareStaySources} from './stay-source-preparation.mjs';
 import {journeyRequestFromDraft,declaredJourneyActivity} from './energy-plan-ui.mjs';
 import {fuelEnergyDraftExpiry} from './fuel-energy.mjs';
 import {evEnergyDraftExpiry} from './ev-energy.mjs';
@@ -9,7 +12,7 @@ const instant=value=>typeof value==='number'?value:typeof value==='string'?Date.
 const canonical=value=>Array.isArray(value)?value.map(canonical):value&&typeof value==='object'?Object.fromEntries(Object.keys(value).sort().map(name=>[name,canonical(value[name])])):value;
 const same=(a,b)=>key(canonical(a))===key(canonical(b));
 const freeze=value=>{if(value&&typeof value==='object'){Object.freeze(value);Object.values(value).forEach(freeze);}return value;};
-const scopes=['same-day-source-shortlist','scheduled-trip-source-shortlist'];
+const scopes=['same-day-source-shortlist','scheduled-trip-source-shortlist','fresh-hotel-source-shortlist'];
 function projection(current,now){
  const stops=current.snapshot.stops;
  const journey=journeyRequestFromDraft(current.snapshot,current.settings.vehicle.kind,stops,current.energyDraft,{...current.settings,schedule:current.schedule,stops},{now});
@@ -47,7 +50,10 @@ export async function prepareEasyJointDrafts(input,prepared,dependencies={}){
  if(!same(projection(current,start),projectItineraryJourney(current.journey)))fail('changed');
  const activities=declaredJourneyActivity(current.energyDraft,current.snapshot.stops);
  if(activities.length!==current.snapshot.stops.length||activities.some(activity=>activity.seconds===null||current.schedule.stops.find(row=>row.stopId===activity.stopId)?.activitySeconds!==activity.seconds))fail('timing-needed');
- if(!Array.isArray(captured.areas?.anchors)||captured.areas.anchors.some(anchor=>current.snapshot.stops.filter(stop=>stop.kind==='stay'&&stop.checkin===anchor.checkin&&stop.checkout===anchor.checkout).length!==1))fail('missing-stays');
+ if(!Array.isArray(captured.areas?.anchors))fail('missing-stays');
+ const fresh=captured.areas.anchors.some(anchor=>current.snapshot.stops.filter(stop=>stop.kind==='stay'&&stop.checkin===anchor.checkin&&stop.checkout===anchor.checkout).length!==1);
+ if(fresh){const context=overnightJourneyContext(current,captured.areas,{now:guard()});if(context.reason||!context.nights.some(row=>!row.stay))fail('missing-stays');if(!Object.hasOwn(batch,'nightDeclarations'))fail('timing-needed');}
+ else if(Object.hasOwn(batch,'nightDeclarations')&&(!Array.isArray(batch.nightDeclarations)||batch.nightDeclarations.length))fail('timing-needed');
  const records=[...(captured.hotelRecords??[]),...(batch.stays?.records??[])],options=itineraryCollectedHotelOptions(records,current.snapshot.stops,{now:start});
  const selected=current.staySelections??(Array.isArray(current.stays)?itineraryPlanSelections(current,records,{now:start}):{});
  const base=captureItineraryPlan({...current,sourceExpiry:Math.min(...deadlines),fuelExpiry:Math.min(...deadlines),evExpiry:Math.min(...deadlines)},selected,options,{id:'easy-joint-base',now:guard()});
@@ -57,7 +63,18 @@ export async function prepareEasyJointDrafts(input,prepared,dependencies={}){
  const basic=clone(current);basic.mode='roads-stays';basic.energyDraft.joint=false;basic.sourceExpiry=Math.min(...deadlines);
  basic.journey={road:{quoteToken:current.snapshot.result.quoteToken,routeId:current.snapshot.selectedRouteId},context:{departureDate:current.settings.departureDate,schedule:clone(current.schedule),party:clone(current.settings.party),stops:clone(current.snapshot.stops),...(current.settings.preferences.totalBudgetCents===null||current.settings.preferences.totalBudgetCents===undefined?{}:{totalBudgetCents:current.settings.preferences.totalBudgetCents}),...(Object.hasOwn(current.journey.context,'meals')?{meals:clone(current.journey.context.meals)}:{})}};
  const basicInput={...captured,current:basic};
- const composed=await prepareEasyTripDrafts(basicInput,batch,{...rest,signal,now,isCurrent:()=>{guard();return true;}});guard();deadlines.push(composed.expiry);
+ if(fresh){
+  // The original collector binds quotes to the complete joint input. Validate
+  // that authority before adapting its binding to the detached geometry clone.
+  const originalBinding=key({current,roadIdentity:captured.areas.roadIdentity});
+  if(!Array.isArray(batch.stays?.records)||batch.stays.records.some(record=>record?.binding!==originalBinding))fail('changed');
+  const verified=await prepareStaySources({current,areas:captured.areas,guestNationality:batch.guests?.guestNationality,childAges:batch.guests?.childAges,retainedRecords:batch.stays?.records},{signal,now,isCurrent:()=>{guard();return true;}});guard();
+  if(verified.observations.length||verified.nights.some(row=>!row.existingStay&&!row.choices.length))fail('source');
+  const binding=key({current:basic,roadIdentity:captured.areas.roadIdentity});
+  batch.stays.records=batch.stays.records.map(record=>({...record,binding}));
+ }
+ const compose=fresh?prepareEasyHotelDrafts:prepareEasyTripDrafts;
+ const composed=await compose(basicInput,batch,{...rest,signal,now,isCurrent:()=>{guard();return true;}});guard();deadlines.push(composed.expiry);
  const plans=composed.plans.map(plan=>{
   guard();const candidate=clone(plan);delete candidate.mode;candidate.energyDraft.joint=true;candidate.journey=projection(candidate,guard());
   const available=itineraryCollectedHotelOptions(records,candidate.snapshot.stops,{now:guard()}),selectors=itineraryPlanSelections(candidate,records,{now:guard()});

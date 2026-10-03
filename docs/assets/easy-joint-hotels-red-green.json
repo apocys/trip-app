@@ -1,0 +1,39 @@
+{
+  "status": "pass",
+  "scope": "Actual deterministic helper and private source regressions. Initial UI entry and blur-focus failures were observed during served runs; their transient failure files were overwritten, so no preserved artifact is claimed for those observations. Final served typing and source checks are independently recorded.",
+  "regressions": [
+    {
+      "name": "Original joint source binding",
+      "red": "actual failing regression",
+      "redLogSha256": "3594fa26b1f301cbbfa191b560f7513ddacf4300f2333de332b6c9972c387fe0",
+      "green": "actual passing regression",
+      "greenLogSha256": "b71bb22b0f0fac92bf0190b8fc23bf7462d40d0ff038e0ad61bdb92686c6c070",
+      "currentSourceHashes": {
+        "public/easy-joint-drafts.mjs": "9ee0d3d51abbda86a485496e9bd6312979d75e5c0be1f7d72f195a5101ae010b",
+        "tests/easy-joint-drafts.test.mjs": "2d2dde862e1d99fa251a2c6988926aa2bb3f8dc923772fbcd58b5af40f9f4453"
+      }
+    },
+    {
+      "name": "Deleted binding downgrade",
+      "red": "actual failing regression",
+      "redLogSha256": "6dde7e7625f449fa07265ceebb81793f98a4c6c3419a1e51175da2318dca3698",
+      "green": "actual passing regression",
+      "greenLogSha256": "8b807b2345786c94af06081ce54ff6e868151730e7b7ed50fd541ad0b9c09b5e",
+      "currentSourceHashes": {
+        "public/easy-joint-drafts.mjs": "9ee0d3d51abbda86a485496e9bd6312979d75e5c0be1f7d72f195a5101ae010b",
+        "tests/easy-joint-drafts.test.mjs": "2d2dde862e1d99fa251a2c6988926aa2bb3f8dc923772fbcd58b5af40f9f4453"
+      }
+    },
+    {
+      "name": "Actual provider request spacing",
+      "red": "actual failing regression",
+      "redLogSha256": "ddaddfa5f93fc6bf4daaec9eb92bb6cfee1a011cbfdf687e42588446e3a902fe",
+      "green": "actual passing regression",
+      "greenLogSha256": "c41b18c23275bd647a922cc46fd51f694749115f60a568cac447f2da1dfff109",
+      "currentSourceHashes": {
+        "server/meal-corridor.mjs": "e786741b1fb060d7b589eaa2ee270843b29629117c9573ae7c0a73d2f67c27eb",
+        "tests/meal-corridor.test.mjs": "9a21da7ac8d9da12960847e6ea2e60c07c8006263156c91b79a53bbf9ff1912c"
+      }
+    }
+  ]
+}

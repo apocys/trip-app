@@ -14,7 +14,7 @@ export function createMealCorridorService({mealService,provider,now=()=>Date.now
   const reportedSpacing=provider.capabilities?.().minimumIntervalMs,spacing=Number.isFinite(reportedSpacing)?Math.max(2000,reportedSpacing):2000;
   const base={...bound,scope:'meal-window-corridor',radiusMeters,results:[],counts:{planned:derived.areas.length,queried:0,completed:0},completed:false};
   if(areaStatus!=='ready')return {...base,status:areaStatus};
-  let expiry=Date.parse(base.expiresAt);const active=new AbortController();let reason='',lastStart=null,queries=0,timer;
+  let expiry=Date.parse(base.expiresAt);const active=new AbortController();let reason='',lastQueryEnd=null,queries=0,timer;
   const cancel=()=>{reason='cancelled';active.abort();};signal?.addEventListener('abort',cancel,{once:true});if(signal?.aborted)cancel();
   const cap=Number.isFinite(timeoutMs)?Math.max(1,Math.min(25000,timeoutMs)):25000;
   const hardDeadline=wallNow()+cap;
@@ -25,12 +25,12 @@ export function createMealCorridorService({mealService,provider,now=()=>Date.now
   const stopped=area=>({scope:'meal-road-area',radiusMeters,road:structuredClone(base.road),context:structuredClone(base.context),area:structuredClone(area),status:'not-searched',candidates:[],fetchedAt:null,expiresAt:null});
   async function query(area){
    if(!current())return null;
-   while(lastStart!==null&&wallNow()-lastStart<spacing&&current())await wait(spacing-(wallNow()-lastStart),active.signal);
+   while(lastQueryEnd!==null&&wallNow()-lastQueryEnd<spacing&&current())await wait(spacing-(wallNow()-lastQueryEnd),active.signal);
    if(!current())return null;
-   lastStart=wallNow();queries++;
+   queries++;
    const promise=mealService.search({mealAreaToken:area.token,radiusMeters});
    let aborted;const stop=new Promise(resolve=>{aborted=()=>resolve(null);active.signal.addEventListener('abort',aborted,{once:true});if(active.signal.aborted)aborted();});
-   try{return await Promise.race([promise,stop]);}finally{active.signal.removeEventListener('abort',aborted);}
+   try{return await Promise.race([promise,stop]);}finally{lastQueryEnd=wallNow();active.signal.removeEventListener('abort',aborted);}
   }
   try{
    const results=[];let stop=false;

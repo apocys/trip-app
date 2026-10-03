@@ -6,9 +6,24 @@ import {prepareEasyTripDrafts} from './easy-trip-drafts.mjs';
 import {liveHotelRoadContext} from './live-planner.mjs';
 import {itineraryCompatibilityKey} from './itinerary-comparison-ui.mjs';
 import {emptyTripMeals} from './trip-meals.mjs';
+import {parseEnergyDecimal} from './energy-plan-ui.mjs';
+import {assessTripSchedule,resolveScheduleLocal} from './trip-schedule.mjs';
 
 const clone=structuredClone,key=value=>JSON.stringify(value),same=(a,b)=>key(a)===key(b),fail=code=>{throw new TypeError(code);};
 const instant=value=>typeof value==='number'?value:Date.parse(value??'');
+const exact=(value,fields)=>value&&typeof value==='object'&&!Array.isArray(value)&&Reflect.ownKeys(value).length===fields.length&&Reflect.ownKeys(value).every(field=>typeof field==='string'&&fields.includes(field));
+function nightDeclarationsFor(missing,batch,timeZone){
+ if(!Object.hasOwn(batch,'nightDeclarations'))return null;
+ const declarations=batch.nightDeclarations,departures=batch.nightDepartures;
+ if(!Array.isArray(declarations)||declarations.length!==missing.length||Reflect.ownKeys(declarations).length!==declarations.length+1||!Array.isArray(departures)||departures.length!==missing.length)fail('timing-needed');
+ const result=new Map();
+ for(const [index,{anchor}]of missing.entries()){
+  const row=declarations[index],departure=departures[index];
+  if(!exact(row,['anchorToken','activityMinutes','restMinutes','extraCost'])||row.anchorToken!==anchor.anchorToken||![row.activityMinutes,row.restMinutes].every(value=>Number.isSafeInteger(value)&&value>=0&&value<=525600)||typeof row.extraCost!=='string'||row.extraCost.trim()!==''&&parseEnergyDecimal(row.extraCost,2,1000000000)===null||!exact(departure,['anchorToken','nextDepartureTime'])||departure.anchorToken!==anchor.anchorToken||resolveScheduleLocal(anchor.checkout+'T'+departure.nextDepartureTime,timeZone).status!=='ready')fail('timing-needed');
+  result.set(anchor.anchorToken,clone(row));
+ }
+ return result;
+}
 const freeze=value=>{if(value&&typeof value==='object'){Object.freeze(value);Object.values(value).forEach(freeze);}return value;};
 const sleep=(ms,signal)=>new Promise((resolve,reject)=>{
  if(signal?.aborted){reject(new TypeError('cancelled'));return;}
@@ -35,6 +50,7 @@ export async function prepareEasyHotelDrafts(input,prepared,{route,searchCorrido
  if(!batch?.stays||batch.stays.status!=='ready'||!same(batch.stays.areas,areas)||!Array.isArray(batch.stays.records)||batch.stays.records.length>24)fail('missing-stays');
  const context=overnightJourneyContext(current,areas,{now:start});if(context.reason||!context.nights.length)fail(context.reason||'missing-stays');
  const missing=context.nights.filter(row=>!row.stay);if(!missing.length||missing.length>2)fail('limit');
+ const declarations=nightDeclarationsFor(missing,batch,current.schedule.timeZone);
  const deadlines=[road.expiry,instant(current.sourceExpiry),areas.expiry,batch.expiry,...context.nights.map(row=>instant(row.anchor.anchorExpiresAt))];
  for(const [name,component] of Object.entries({stays:batch.stays,energy:batch.energy,meals:batch.meals})){
   if(component===null||component===undefined||name==='energy'&&component.expiry===null&&component.status!=='ready')continue;
@@ -92,7 +108,19 @@ export async function prepareEasyHotelDrafts(input,prepared,{route,searchCorrido
  deadlines.push(...hotelPlans.map(plan=>plan.expiry));guard();
  const plans=[],finalProposals=[],windows=[],exceptions=new Set();
  for(const [index,hotelPlan] of hotelPlans.entries()){
-  const branchCurrent={...clone(hotelPlan),sourceExpiry:Math.min(...deadlines)},branchInput={...clone(mealInput),snapshot:branchCurrent.snapshot,schedule:branchCurrent.schedule,departureDate:branchCurrent.settings.departureDate,meals:branchCurrent.snapshot.meals??emptyTripMeals()};
+  const branchCurrent={...clone(hotelPlan),sourceExpiry:Math.min(...deadlines)};
+  if(declarations){
+   for(const [night,choice]of selections[index].entries()){
+    const anchor=missing[night].anchor,declaration=declarations.get(anchor.anchorToken),stay=branchCurrent.snapshot.stops.find(stop=>stop.kind==='stay'&&stop.checkin===anchor.checkin&&stop.checkout===anchor.checkout&&same(stop.point,choice.point));
+    if(!stay||current.snapshot.stops.some(stop=>stop.id===stay.id)||!branchCurrent.stays.some(row=>row.stopId===stay.id&&same(row.quote,choice.quote)))fail('hotel-source');
+    const row=branchCurrent.energyDraft.stops.find(row=>row.id===stay.id),timing=branchCurrent.schedule.stops.find(row=>row.stopId===stay.id);
+    if(!row||!timing)fail('invalid');row.pause=String(declaration.activityMinutes);row.rest=String(declaration.restMinutes);row.cost=declaration.extraCost;timing.activitySeconds=declaration.activityMinutes*60;
+   }
+   branchCurrent.journey.context.schedule=clone(branchCurrent.schedule);if(Object.hasOwn(branchCurrent.snapshot,'schedule'))branchCurrent.snapshot.schedule=clone(branchCurrent.schedule);
+   const timetable=assessTripSchedule(branchCurrent.snapshot.result.routes.find(row=>row.id===branchCurrent.snapshot.selectedRouteId),branchCurrent.snapshot.stops,branchCurrent.schedule,{departureDate:branchCurrent.settings.departureDate});
+   if(timetable.status!=='estimated'||!timetable.destinationInstant||timetable.issues.length)fail('timing-needed');
+  }
+  const branchInput={...clone(mealInput),snapshot:branchCurrent.snapshot,schedule:branchCurrent.schedule,departureDate:branchCurrent.settings.departureDate,meals:branchCurrent.snapshot.meals??emptyTripMeals()};
   const meals=await prepareMealSources(branchInput,{searchCorridor:pacedCorridor,signal,now,wait,isCurrent:()=>{guard();return true;}});guard();
   if(meals.status!=='ready')fail('meal-policy');deadlines.push(meals.expiry);guard();
   const fixedAreas={roadIdentity:liveHotelRoadContext(branchCurrent.snapshot,{now:guard()})?.identity,expiry:Math.min(areas.expiry,hotelPlan.expiry),anchors:[]};

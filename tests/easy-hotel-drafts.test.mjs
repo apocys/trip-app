@@ -112,3 +112,17 @@ test('different provider hotel IDs sharing one reported point do not consume com
  const signatures=drafts.plans.map(plan=>JSON.stringify(plan.snapshot.stops.map(stop=>stop.point.coordinates)));assert.equal(new Set(signatures).size,3);assert.ok(drafts.proposals.every(row=>row.hotelChoices.every(choice=>!choice.hotelId.startsWith('zz-'))));
  const fixed=await fixture({mode:'packed',mandatory:true});for(const hotel of fixed.prepared.stays.records[0].result.hotels)hotel.coordinates=clone(fixed.input.current.snapshot.stops[0].point.coordinates);await assert.rejects(prepareEasyHotelDrafts(fixed.input,fixed.prepared,fixed.deps));assert.equal(fixed.routeCalls,0);
 });
+
+test('explicit optional night declarations enter every detached hotel timetable before restaurant searches',async()=>{
+ const value=await fixture(),before=clone(value.input);value.prepared.nightDeclarations=value.input.areas.anchors.map((anchor,index)=>({anchorToken:anchor.anchorToken,activityMinutes:index?0:37,restMinutes:1500,extraCost:index?'0':''}));
+ const seen=[];const drafts=await prepareEasyHotelDrafts(value.input,value.prepared,{...value.deps,searchCorridor:async(request,options)=>{seen.push(clone(request));return value.deps.searchCorridor(request,options);}});
+ assert.equal(seen.length,6);for(const request of seen){const stays=request.context.stops.filter(stop=>stop.kind==='stay');for(const [index,stay]of stays.entries())assert.equal(request.context.schedule.stops.find(row=>row.stopId===stay.id).activitySeconds,index?0:2220);}
+ for(const plan of drafts.plans)for(const [index,stay]of plan.snapshot.stops.filter(stop=>stop.kind==='stay').entries()){const row=plan.energyDraft.stops.find(row=>row.id===stay.id);assert.equal(row.pause,index?'0':'37');assert.equal(row.rest,'1500');assert.equal(row.cost,index?'0':'');assert.equal(plan.schedule.stops.find(row=>row.stopId===stay.id).activitySeconds,index?0:2220);}assert.deepEqual(value.input,before);
+});
+test('explicit night declaration schema rejects missing, guessed or changed anchors before any route or meal provider',async()=>{
+ const mutations=[v=>v.prepared.nightDeclarations.pop(),v=>v.prepared.nightDeclarations.reverse(),v=>v.prepared.nightDeclarations[0].anchorToken='other',v=>v.prepared.nightDeclarations[0].activityMinutes='',v=>v.prepared.nightDeclarations[0].restMinutes=null,v=>v.prepared.nightDeclarations[0].activityMinutes=525601,v=>v.prepared.nightDeclarations[0].restMinutes=525601,v=>v.prepared.nightDeclarations[0].extraCost='oops',v=>v.prepared.nightDeclarations[0].extraCost=0,v=>v.prepared.nightDeclarations[0].inferred=true];
+ for(const mutate of mutations){const value=await fixture({mode:'packed'});value.prepared.nightDeclarations=value.input.areas.anchors.map(anchor=>({anchorToken:anchor.anchorToken,activityMinutes:0,restMinutes:480,extraCost:''}));mutate(value);await assert.rejects(prepareEasyHotelDrafts(value.input,value.prepared,value.deps));assert.equal(value.routeCalls,0);assert.equal(value.queryCalls,0);}
+});
+test('an explicit new hotel activity that crosses its fixed departure blocks restaurant discovery',async()=>{
+ const value=await fixture();value.prepared.nightDeclarations=value.input.areas.anchors.map(anchor=>({anchorToken:anchor.anchorToken,activityMinutes:1500,restMinutes:480,extraCost:'0'}));await assert.rejects(prepareEasyHotelDrafts(value.input,value.prepared,value.deps),/timing-needed/);assert.equal(value.queryCalls,0);
+});
