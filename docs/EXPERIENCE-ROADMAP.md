@@ -137,7 +137,9 @@ Optional or multiple original purchase offers have unknown activity. Do not repl
 
 Next acceptance items:
 
-- **P1:** include a qualified no-refill candidate and multi-refill routes before claiming complete automatic liquid-fuel planning. No positive purchase currently produces an incomplete result in the opted-in refill flow.
+- **Delivered:** a genuine no-refill baseline and up to two privately sized single-refill alternatives; route-dependent meal obligations retain separate private assessments and group-local Apply. Unknown cash and unequal arrival inventory still suppress complete recommendations. [Current scope](EASY-FUEL-DRAFTS.md).
+- **P1:** multi-refill generation and complete station/order/night coverage before claiming complete automatic liquid-fuel planning.
+- **P2:** introduce a source-verifiable shared meal-preferences contract before ranking across routes with different meal obligations. Today those routes are explicitly assessed separately.
 - **P1:** qualify fresh EV sessions from actual arrival SOC/time, connector, vehicle limits, memberships and required charge, then repeat meal/stay/range checks.
 - **P1:** verify motorway direction and entrance access, dated hours, stock/connector availability and overlapping meal/charge activity.
 - **P1:** complete whole-party cash coverage, including tolls, meal/parking and station fees; show unresolved obligations without a cheapest-trip claim.

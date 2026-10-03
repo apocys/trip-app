@@ -1,6 +1,6 @@
 import {prepareEnergySources} from './energy-source-preparation.mjs';
 import {retainFuelEnergyResults,fuelEnergySourceExpiry,fuelEnergySourceKey,fuelEnergyDraftExpiry} from './fuel-energy.mjs';
-import {prepareFuelJourneys,validatedFuelSplit} from './fuel-journeys.mjs';
+import {prepareFuelJourneys,validatedFuelSplit,minimumFuelPurchase} from './fuel-journeys.mjs';
 import {journeyRequestFromDraft,declaredJourneyActivity,parseEnergyDecimal} from './energy-plan-ui.mjs';
 import {projectItineraryJourney} from './itinerary-comparison-ui.mjs';
 import {liveHotelRoadContext} from './live-planner.mjs';
@@ -107,7 +107,8 @@ export async function prepareEasyFuelBranch(current,pool,{sourceIndex=0,hotelOpt
  * genuine private prices and independent integer replay of the full split.
  * @param {any} current @param {any} pool @param {any} descriptor @param {any} dependencies
  */
-export async function finalizeEasyFuelBranch(current,pool,descriptor,{planFuelPurchases,now=Date.now,signal,isCurrent=()=>true}={}){
+export async function finalizeEasyFuelBranch(current,pool,descriptor,{planFuelPurchases,now=Date.now,signal,isCurrent=()=>true,allowNoFeasible=false}={}){
+ if(typeof allowNoFeasible!=='boolean')fail('invalid');
  if(typeof planFuelPurchases!=='function'||typeof now!=='function'||typeof isCurrent!=='function')fail('invalid');
  const proof=branches.get(descriptor);if(!proof||proof.pool!==pool)fail('fuel-source');const captured=clone(current),identity=key(current),start=now();poolProof(pool,start);proof.guard();
  if(captured.mode!==undefined||captured.energyDraft?.joint!==true||key(globals(captured))!==key(globals(proof.base)))fail('changed');retainedStops(captured,proof.base);
@@ -122,6 +123,16 @@ export async function finalizeEasyFuelBranch(current,pool,descriptor,{planFuelPu
  if(key(projectItineraryJourney(journey))!==key(projectItineraryJourney(current.journey)))fail('changed');
  try{response=await planFuelPurchases(clone(request),{signal});}catch(error){guard();throw error;}guard();
  const issuerDeadline=Math.min(instant(captured.snapshot.result.quoteExpiresAt),instant(captured.snapshot.result.fetchedAt)+900000,fuelEnergySourceExpiry(proof.source,{now:guard()}));
- const split=validatedFuelSplit(response,request,road.legs,[index],[proof.source],issuerDeadline,guard());generated.offers[0].quantity=decimal(split.quantities[0]);captured.journey=project(captured,guard());captured.expiry=Math.min(...deadlines,split.expiry);captured.sourceExpiry=captured.expiry;captured.fuelExpiry=Math.min(captured.expiry,fuelEnergyDraftExpiry(captured.energyDraft,{now:guard()}));guard();
+ let split;
+ try{split=validatedFuelSplit(response,request,road.legs,[index],[proof.source],issuerDeadline,guard());}
+ catch(error){
+  // Only an exactly validated private negative, independently confirmed on the
+  // final road, may remove a station branch. Transport failures stay atomic.
+  if(!allowNoFeasible||!(error instanceof TypeError)||error.message!=='noFeasible')throw error;
+  guard();let reason;
+  try{minimumFuelPurchase({vehicle:request.vehicle,terminal:request.terminal,legs:road.legs,stationStopIndex:index});}catch(value){reason=value?.message;}
+  if(!['notNeeded','unreachable','headroom'].includes(reason))fail('unavailable');guard();return null;
+ }
+ generated.offers[0].quantity=decimal(split.quantities[0]);captured.journey=project(captured,guard());captured.expiry=Math.min(...deadlines,split.expiry);captured.sourceExpiry=captured.expiry;captured.fuelExpiry=Math.min(captured.expiry,fuelEnergyDraftExpiry(captured.energyDraft,{now:guard()}));guard();
  return freeze(captured);
 }

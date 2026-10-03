@@ -126,3 +126,22 @@ test('explicit night declaration schema rejects missing, guessed or changed anch
 test('an explicit new hotel activity that crosses its fixed departure blocks restaurant discovery',async()=>{
  const value=await fixture();value.prepared.nightDeclarations=value.input.areas.anchors.map(anchor=>({anchorToken:anchor.anchorToken,activityMinutes:1500,restMinutes:480,extraCost:'0'}));await assert.rejects(prepareEasyHotelDrafts(value.input,value.prepared,value.deps),/timing-needed/);assert.equal(value.queryCalls,0);
 });
+
+test('hotel branch reuse refuses sparse, out-of-range or dropped source selections before meal or transform work',async()=>{
+ for(const indices of [[],[0],[0,1,3],[0,,2],[0,1,2,2]]){
+  const value=await fixture({mode:'packed'});let transformed=0;
+  await assert.rejects(prepareEasyHotelDrafts(value.input,value.prepared,{...value.deps,selectHotelBranches:()=>indices,transformBranch:async plan=>{transformed++;return plan;}}),/invalid/);
+  assert.equal(transformed,0);assert.equal(value.queryCalls,0);
+ }
+ const value=await fixture({mode:'packed'});await assert.rejects(prepareEasyHotelDrafts(value.input,value.prepared,{...value.deps,selectHotelBranches:()=>[0,1,2]}),/invalid/);assert.equal(value.routeCalls,0);
+});
+
+test('hotel branch selections are detached before asynchronous transform work',async()=>{
+ const value=await fixture({mode:'packed'}),indices=[0,1,2],seen=[];
+ const drafts=await prepareEasyHotelDrafts(value.input,value.prepared,{...value.deps,selectHotelBranches:()=>indices,transformBranch:async(plan,{index})=>{seen.push(index);if(index===0){indices[1]=2;indices.push(2);}return plan;}});
+ assert.deepEqual(seen,[0,1,2]);assert.equal(drafts.plans.length,3);assert.deepEqual(drafts.plans.map(plan=>plan.stays[1].quote.hotelId),['hotel-1-1','hotel-1-2','hotel-1-3']);
+});
+test('hotel branch selections reject sparse arrays padded by named properties',async()=>{
+ const value=await fixture({mode:'packed'}),indices=[0,,2];indices.extra=1;let transforms=0;
+ await assert.rejects(prepareEasyHotelDrafts(value.input,value.prepared,{...value.deps,selectHotelBranches:()=>indices,transformBranch:async plan=>{transforms++;return plan;}}),/invalid/);assert.equal(transforms,0);
+});

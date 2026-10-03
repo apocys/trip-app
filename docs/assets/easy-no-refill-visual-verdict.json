@@ -1,0 +1,12 @@
+{
+  "score": 94,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "At 320px, source and review actions stack; long meal details require the existing scroll body."
+  ],
+  "suggestions": [
+    "Keep the 44px actions, independent body scrolling and compact bilingual no-refill and separate-meal labels."
+  ],
+  "reasoning": "Compared with the existing EN390 refill card, the served no-refill EN390 and meal FR320 views preserve the green/cream identity, address labels, icons, cost uncertainty and deliberate Apply. The mixed desktop view clearly discloses separate meal assessments. Phone measurements confirm targets and no horizontal overflow; this is browser layout evidence, not a new OS keyboard or physical GPS test."
+}

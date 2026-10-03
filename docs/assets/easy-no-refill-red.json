@@ -1,0 +1,1109 @@
+{
+  "error": "AssertionError [ERR_ASSERTION]: Find your stops\nTEST ONLY — Place Bellecour, Lyon\nTEST ONLY — Allées provençales, Montélimar\n\n2 · 2026-10-05\n\nFuel\n3 options · Options ready to review\nReview energy options\n\nReview choices and assumptions before trip assessment.\n\nRefill planning is incomplete. Review range or choose sources manually.\n\nCheck trip inputs\nCancel\n\n≤ 1\nBounded search · no booking\n\nSources & limits\n\n0 !== 1\n",
+  "layoutFailures": [],
+  "loadingChecks": [],
+  "rotationChecks": [],
+  "checks": [],
+  "errors": [],
+  "requests": [
+    {
+      "path": "/api/geocode",
+      "body": null
+    },
+    {
+      "path": "/api/geocode",
+      "body": null
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        }
+      }
+    },
+    {
+      "path": "/api/trip-stops",
+      "body": {
+        "quoteToken": "HNLRLyRdNndkJpNNMcaoIYG56xIgyzcC",
+        "routeId": "test-only-fuel-road-1",
+        "maxDailyDrivingHours": 6,
+        "departureDate": "2026-10-05"
+      }
+    },
+    {
+      "path": "/api/fuel-corridor",
+      "body": {
+        "quoteToken": "HNLRLyRdNndkJpNNMcaoIYG56xIgyzcC",
+        "routeId": "test-only-fuel-road-1",
+        "fuel": "E10"
+      }
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Garden refill avenue, TEST ONLY fixture town",
+            "coordinates": [
+              4.813,
+              45.46
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Hill refill avenue, TEST ONLY fixture town",
+            "coordinates": [
+              4.813,
+              45.451
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — River refill avenue, TEST ONLY fixture town",
+            "coordinates": [
+              4.813,
+              45.44
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/fuel-purchase-plan",
+      "body": {
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-4a2479d9-0fbe-4260-b079-98df42a5b793",
+            "offerId": "reported-fill",
+            "fuelToken": "dkVtSWD5YN930XVQgaCfjGoeno7OmAIj",
+            "stationId": "test-only-fuel-garden",
+            "fuel": "E10",
+            "compatible": true,
+            "extraCostCents": null
+          }
+        ],
+        "quoteToken": "aBorrgLDewIQL3-6SmIXVY-iNaFslMxp",
+        "routeIds": [
+          "test-only-fuel-road-2"
+        ],
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "stops": [
+          {
+            "id": "fuel-journey-4a2479d9-0fbe-4260-b079-98df42a5b793",
+            "point": {
+              "label": "TEST ONLY — Garden refill avenue, TEST ONLY fixture town",
+              "coordinates": [
+                4.813,
+                45.46
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": true,
+            "energyOffers": [
+              {
+                "id": "reported-fill",
+                "purchaseMilliUnits": 1,
+                "fromMilliUnits": null,
+                "durationSeconds": 300,
+                "costCents": null,
+                "unknownComponents": []
+              }
+            ]
+          }
+        ],
+        "terminal": {
+          "minimumMilliUnits": 5000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "ranking": {
+          "valueOfTimeCentsPerHour": 1000,
+          "maxExtraSeconds": null,
+          "maxCashCostCents": 50000
+        }
+      }
+    }
+  ],
+  "sizing": [
+    {
+      "request": {
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-4a2479d9-0fbe-4260-b079-98df42a5b793",
+            "offerId": "reported-fill",
+            "fuelToken": "dkVtSWD5YN930XVQgaCfjGoeno7OmAIj",
+            "stationId": "test-only-fuel-garden",
+            "fuel": "E10",
+            "compatible": true,
+            "extraCostCents": null
+          }
+        ],
+        "quoteToken": "aBorrgLDewIQL3-6SmIXVY-iNaFslMxp",
+        "routeIds": [
+          "test-only-fuel-road-2"
+        ],
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "stops": [
+          {
+            "id": "fuel-journey-4a2479d9-0fbe-4260-b079-98df42a5b793",
+            "point": {
+              "label": "TEST ONLY — Garden refill avenue, TEST ONLY fixture town",
+              "coordinates": [
+                4.813,
+                45.46
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": true,
+            "energyOffers": [
+              {
+                "id": "reported-fill",
+                "purchaseMilliUnits": 1,
+                "fromMilliUnits": null,
+                "durationSeconds": 300,
+                "costCents": null,
+                "unknownComponents": []
+              }
+            ]
+          }
+        ],
+        "terminal": {
+          "minimumMilliUnits": 5000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "ranking": {
+          "valueOfTimeCentsPerHour": 1000,
+          "maxExtraSeconds": null,
+          "maxCashCostCents": 50000
+        }
+      },
+      "response": {
+        "status": "unavailable",
+        "reason": "no-feasible-split",
+        "payableQuote": false,
+        "fullProductReady": false
+      }
+    }
+  ],
+  "roads": [
+    {
+      "request": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        }
+      },
+      "response": {
+        "status": "ready",
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [],
+        "source": {
+          "name": "OSRM · FOSSGIS reference server",
+          "url": "https://routing.openstreetmap.de/about.html",
+          "attribution": "© OpenStreetMap contributors · OSRM · FOSSGIS",
+          "fixMapUrl": "https://www.openstreetmap.org/fixthemap"
+        },
+        "providerMode": "reference",
+        "dataMode": "provider-reference",
+        "fetchedAt": "2026-10-03T12:12:39.637Z",
+        "routes": [
+          {
+            "id": "test-only-fuel-road-1",
+            "distanceMeters": 160000,
+            "durationSeconds": 7200,
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [
+                  4.8357,
+                  45.764
+                ],
+                [
+                  4.75,
+                  44.559
+                ]
+              ]
+            },
+            "legs": [
+              {
+                "distanceMeters": 160000,
+                "durationSeconds": 7200
+              }
+            ],
+            "guidance": {
+              "status": "ready",
+              "provider": "TEST ONLY",
+              "steps": [
+                {
+                  "distanceMeters": 160000,
+                  "durationSeconds": 7200,
+                  "legIndex": 0,
+                  "stepIndex": 0,
+                  "name": "TEST ONLY road",
+                  "ref": "",
+                  "destinations": "",
+                  "geometry": {
+                    "type": "LineString",
+                    "coordinates": [
+                      [
+                        4.8357,
+                        45.764
+                      ],
+                      [
+                        4.75,
+                        44.559
+                      ]
+                    ]
+                  },
+                  "maneuver": {
+                    "type": "depart",
+                    "modifier": null,
+                    "location": [
+                      4.8357,
+                      45.764
+                    ],
+                    "bearingBefore": 180,
+                    "bearingAfter": 180,
+                    "exit": null
+                  },
+                  "lanes": []
+                },
+                {
+                  "distanceMeters": 0,
+                  "durationSeconds": 0,
+                  "legIndex": 0,
+                  "stepIndex": 1,
+                  "name": "TEST ONLY arrival",
+                  "geometry": {
+                    "type": "LineString",
+                    "coordinates": [
+                      [
+                        4.75,
+                        44.559
+                      ],
+                      [
+                        4.75,
+                        44.559
+                      ]
+                    ]
+                  },
+                  "maneuver": {
+                    "type": "arrive",
+                    "location": [
+                      4.75,
+                      44.559
+                    ]
+                  },
+                  "lanes": []
+                }
+              ]
+            }
+          }
+        ],
+        "quoteToken": "HNLRLyRdNndkJpNNMcaoIYG56xIgyzcC",
+        "quoteExpiresAt": "2026-10-03T12:27:39.637Z"
+      }
+    },
+    {
+      "request": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Garden refill avenue, TEST ONLY fixture town",
+            "coordinates": [
+              4.813,
+              45.46
+            ]
+          }
+        ]
+      },
+      "response": {
+        "status": "ready",
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Garden refill avenue, TEST ONLY fixture town",
+            "coordinates": [
+              4.813,
+              45.46
+            ]
+          }
+        ],
+        "source": {
+          "name": "OSRM · FOSSGIS reference server",
+          "url": "https://routing.openstreetmap.de/about.html",
+          "attribution": "© OpenStreetMap contributors · OSRM · FOSSGIS",
+          "fixMapUrl": "https://www.openstreetmap.org/fixthemap"
+        },
+        "providerMode": "reference",
+        "dataMode": "provider-reference",
+        "fetchedAt": "2026-10-03T12:12:40.516Z",
+        "routes": [
+          {
+            "id": "test-only-fuel-road-2",
+            "distanceMeters": 170000,
+            "durationSeconds": 7200,
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [
+                  4.8357,
+                  45.764
+                ],
+                [
+                  4.813,
+                  45.46
+                ],
+                [
+                  4.75,
+                  44.559
+                ]
+              ]
+            },
+            "legs": [
+              {
+                "distanceMeters": 42892,
+                "durationSeconds": 3600
+              },
+              {
+                "distanceMeters": 127108,
+                "durationSeconds": 3600
+              }
+            ],
+            "guidance": {
+              "status": "ready",
+              "provider": "TEST ONLY",
+              "steps": [
+                {
+                  "distanceMeters": 42892,
+                  "durationSeconds": 3600,
+                  "legIndex": 0,
+                  "stepIndex": 0,
+                  "name": "TEST ONLY road",
+                  "ref": "",
+                  "destinations": "",
+                  "geometry": {
+                    "type": "LineString",
+                    "coordinates": [
+                      [
+                        4.8357,
+                        45.764
+                      ],
+                      [
+                        4.813,
+                        45.46
+                      ]
+                    ]
+                  },
+                  "maneuver": {
+                    "type": "depart",
+                    "modifier": null,
+                    "location": [
+                      4.8357,
+                      45.764
+                    ],
+                    "bearingBefore": 180,
+                    "bearingAfter": 180,
+                    "exit": null
+                  },
+                  "lanes": []
+                },
+                {
+                  "distanceMeters": 0,
+                  "durationSeconds": 0,
+                  "legIndex": 0,
+                  "stepIndex": 1,
+                  "name": "TEST ONLY arrival",
+                  "geometry": {
+                    "type": "LineString",
+                    "coordinates": [
+                      [
+                        4.813,
+                        45.46
+                      ],
+                      [
+                        4.813,
+                        45.46
+                      ]
+                    ]
+                  },
+                  "maneuver": {
+                    "type": "arrive",
+                    "location": [
+                      4.813,
+                      45.46
+                    ]
+                  },
+                  "lanes": []
+                },
+                {
+                  "distanceMeters": 127108,
+                  "durationSeconds": 3600,
+                  "legIndex": 1,
+                  "stepIndex": 0,
+                  "name": "TEST ONLY road",
+                  "ref": "",
+                  "destinations": "",
+                  "geometry": {
+                    "type": "LineString",
+                    "coordinates": [
+                      [
+                        4.813,
+                        45.46
+                      ],
+                      [
+                        4.75,
+                        44.559
+                      ]
+                    ]
+                  },
+                  "maneuver": {
+                    "type": "depart",
+                    "modifier": null,
+                    "location": [
+                      4.813,
+                      45.46
+                    ],
+                    "bearingBefore": 180,
+                    "bearingAfter": 180,
+                    "exit": null
+                  },
+                  "lanes": []
+                },
+                {
+                  "distanceMeters": 0,
+                  "durationSeconds": 0,
+                  "legIndex": 1,
+                  "stepIndex": 1,
+                  "name": "TEST ONLY arrival",
+                  "geometry": {
+                    "type": "LineString",
+                    "coordinates": [
+                      [
+                        4.75,
+                        44.559
+                      ],
+                      [
+                        4.75,
+                        44.559
+                      ]
+                    ]
+                  },
+                  "maneuver": {
+                    "type": "arrive",
+                    "location": [
+                      4.75,
+                      44.559
+                    ]
+                  },
+                  "lanes": []
+                }
+              ]
+            }
+          }
+        ],
+        "quoteToken": "aBorrgLDewIQL3-6SmIXVY-iNaFslMxp",
+        "quoteExpiresAt": "2026-10-03T12:27:40.516Z"
+      }
+    },
+    {
+      "request": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Hill refill avenue, TEST ONLY fixture town",
+            "coordinates": [
+              4.813,
+              45.451
+            ]
+          }
+        ]
+      },
+      "response": {
+        "status": "ready",
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Hill refill avenue, TEST ONLY fixture town",
+            "coordinates": [
+              4.813,
+              45.451
+            ]
+          }
+        ],
+        "source": {
+          "name": "OSRM · FOSSGIS reference server",
+          "url": "https://routing.openstreetmap.de/about.html",
+          "attribution": "© OpenStreetMap contributors · OSRM · FOSSGIS",
+          "fixMapUrl": "https://www.openstreetmap.org/fixthemap"
+        },
+        "providerMode": "reference",
+        "dataMode": "provider-reference",
+        "fetchedAt": "2026-10-03T12:12:41.526Z",
+        "routes": [
+          {
+            "id": "test-only-fuel-road-3",
+            "distanceMeters": 170000,
+            "durationSeconds": 7200,
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [
+                  4.8357,
+                  45.764
+                ],
+                [
+                  4.813,
+                  45.451
+                ],
+                [
+                  4.75,
+                  44.559
+                ]
+              ]
+            },
+            "legs": [
+              {
+                "distanceMeters": 44158,
+                "durationSeconds": 3600
+              },
+              {
+                "distanceMeters": 125842,
+                "durationSeconds": 3600
+              }
+            ],
+            "guidance": {
+              "status": "ready",
+              "provider": "TEST ONLY",
+              "steps": [
+                {
+                  "distanceMeters": 44158,
+                  "durationSeconds": 3600,
+                  "legIndex": 0,
+                  "stepIndex": 0,
+                  "name": "TEST ONLY road",
+                  "ref": "",
+                  "destinations": "",
+                  "geometry": {
+                    "type": "LineString",
+                    "coordinates": [
+                      [
+                        4.8357,
+                        45.764
+                      ],
+                      [
+                        4.813,
+                        45.451
+                      ]
+                    ]
+                  },
+                  "maneuver": {
+                    "type": "depart",
+                    "modifier": null,
+                    "location": [
+                      4.8357,
+                      45.764
+                    ],
+                    "bearingBefore": 180,
+                    "bearingAfter": 180,
+                    "exit": null
+                  },
+                  "lanes": []
+                },
+                {
+                  "distanceMeters": 0,
+                  "durationSeconds": 0,
+                  "legIndex": 0,
+                  "stepIndex": 1,
+                  "name": "TEST ONLY arrival",
+                  "geometry": {
+                    "type": "LineString",
+                    "coordinates": [
+                      [
+                        4.813,
+                        45.451
+                      ],
+                      [
+                        4.813,
+                        45.451
+                      ]
+                    ]
+                  },
+                  "maneuver": {
+                    "type": "arrive",
+                    "location": [
+                      4.813,
+                      45.451
+                    ]
+                  },
+                  "lanes": []
+                },
+                {
+                  "distanceMeters": 125842,
+                  "durationSeconds": 3600,
+                  "legIndex": 1,
+                  "stepIndex": 0,
+                  "name": "TEST ONLY road",
+                  "ref": "",
+                  "destinations": "",
+                  "geometry": {
+                    "type": "LineString",
+                    "coordinates": [
+                      [
+                        4.813,
+                        45.451
+                      ],
+                      [
+                        4.75,
+                        44.559
+                      ]
+                    ]
+                  },
+                  "maneuver": {
+                    "type": "depart",
+                    "modifier": null,
+                    "location": [
+                      4.813,
+                      45.451
+                    ],
+                    "bearingBefore": 180,
+                    "bearingAfter": 180,
+                    "exit": null
+                  },
+                  "lanes": []
+                },
+                {
+                  "distanceMeters": 0,
+                  "durationSeconds": 0,
+                  "legIndex": 1,
+                  "stepIndex": 1,
+                  "name": "TEST ONLY arrival",
+                  "geometry": {
+                    "type": "LineString",
+                    "coordinates": [
+                      [
+                        4.75,
+                        44.559
+                      ],
+                      [
+                        4.75,
+                        44.559
+                      ]
+                    ]
+                  },
+                  "maneuver": {
+                    "type": "arrive",
+                    "location": [
+                      4.75,
+                      44.559
+                    ]
+                  },
+                  "lanes": []
+                }
+              ]
+            }
+          }
+        ],
+        "quoteToken": "_3yQz2OAamm9uddIH7sJRL3BuC376BPm",
+        "quoteExpiresAt": "2026-10-03T12:27:41.526Z"
+      }
+    },
+    {
+      "request": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — River refill avenue, TEST ONLY fixture town",
+            "coordinates": [
+              4.813,
+              45.44
+            ]
+          }
+        ]
+      },
+      "response": {
+        "status": "ready",
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — River refill avenue, TEST ONLY fixture town",
+            "coordinates": [
+              4.813,
+              45.44
+            ]
+          }
+        ],
+        "source": {
+          "name": "OSRM · FOSSGIS reference server",
+          "url": "https://routing.openstreetmap.de/about.html",
+          "attribution": "© OpenStreetMap contributors · OSRM · FOSSGIS",
+          "fixMapUrl": "https://www.openstreetmap.org/fixthemap"
+        },
+        "providerMode": "reference",
+        "dataMode": "provider-reference",
+        "fetchedAt": "2026-10-03T12:12:42.533Z",
+        "routes": [
+          {
+            "id": "test-only-fuel-road-4",
+            "distanceMeters": 175000,
+            "durationSeconds": 7200,
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [
+                  4.8357,
+                  45.764
+                ],
+                [
+                  4.813,
+                  45.44
+                ],
+                [
+                  4.75,
+                  44.559
+                ]
+              ]
+            },
+            "legs": [
+              {
+                "distanceMeters": 47051,
+                "durationSeconds": 3600
+              },
+              {
+                "distanceMeters": 127949,
+                "durationSeconds": 3600
+              }
+            ],
+            "guidance": {
+              "status": "ready",
+              "provider": "TEST ONLY",
+              "steps": [
+                {
+                  "distanceMeters": 47051,
+                  "durationSeconds": 3600,
+                  "legIndex": 0,
+                  "stepIndex": 0,
+                  "name": "TEST ONLY road",
+                  "ref": "",
+                  "destinations": "",
+                  "geometry": {
+                    "type": "LineString",
+                    "coordinates": [
+                      [
+                        4.8357,
+                        45.764
+                      ],
+                      [
+                        4.813,
+                        45.44
+                      ]
+                    ]
+                  },
+                  "maneuver": {
+                    "type": "depart",
+                    "modifier": null,
+                    "location": [
+                      4.8357,
+                      45.764
+                    ],
+                    "bearingBefore": 180,
+                    "bearingAfter": 180,
+                    "exit": null
+                  },
+                  "lanes": []
+                },
+                {
+                  "distanceMeters": 0,
+                  "durationSeconds": 0,
+                  "legIndex": 0,
+                  "stepIndex": 1,
+                  "name": "TEST ONLY arrival",
+                  "geometry": {
+                    "type": "LineString",
+                    "coordinates": [
+                      [
+                        4.813,
+                        45.44
+                      ],
+                      [
+                        4.813,
+                        45.44
+                      ]
+                    ]
+                  },
+                  "maneuver": {
+                    "type": "arrive",
+                    "location": [
+                      4.813,
+                      45.44
+                    ]
+                  },
+                  "lanes": []
+                },
+                {
+                  "distanceMeters": 127949,
+                  "durationSeconds": 3600,
+                  "legIndex": 1,
+                  "stepIndex": 0,
+                  "name": "TEST ONLY road",
+                  "ref": "",
+                  "destinations": "",
+                  "geometry": {
+                    "type": "LineString",
+                    "coordinates": [
+                      [
+                        4.813,
+                        45.44
+                      ],
+                      [
+                        4.75,
+                        44.559
+                      ]
+                    ]
+                  },
+                  "maneuver": {
+                    "type": "depart",
+                    "modifier": null,
+                    "location": [
+                      4.813,
+                      45.44
+                    ],
+                    "bearingBefore": 180,
+                    "bearingAfter": 180,
+                    "exit": null
+                  },
+                  "lanes": []
+                },
+                {
+                  "distanceMeters": 0,
+                  "durationSeconds": 0,
+                  "legIndex": 1,
+                  "stepIndex": 1,
+                  "name": "TEST ONLY arrival",
+                  "geometry": {
+                    "type": "LineString",
+                    "coordinates": [
+                      [
+                        4.75,
+                        44.559
+                      ],
+                      [
+                        4.75,
+                        44.559
+                      ]
+                    ]
+                  },
+                  "maneuver": {
+                    "type": "arrive",
+                    "location": [
+                      4.75,
+                      44.559
+                    ]
+                  },
+                  "lanes": []
+                }
+              ]
+            }
+          }
+        ],
+        "quoteToken": "h0pdfJqQO9GxjFnOIv7blHbPDHG11-Uw",
+        "quoteExpiresAt": "2026-10-03T12:27:42.533Z"
+      }
+    }
+  ],
+  "assessments": [],
+  "dialog": "Find your stops\nTEST ONLY — Place Bellecour, Lyon\nTEST ONLY — Allées provençales, Montélimar\n\n2 · 2026-10-05\n\nFuel\n3 options · Options ready to review\nReview energy options\n\nReview choices and assumptions before trip assessment.\n\nRefill planning is incomplete. Review range or choose sources manually.\n\nCheck trip inputs\nCancel\n\n≤ 1\nBounded search · no booking\n\nSources & limits",
+  "body": "Plan your journey\nmiloroute\n.\nEnjoy the in-between.\nFR\n1\nA\nB\n+\n−\n⌖\n\nSome map tiles are unavailable. Pins and roads remain visible.\n\n© IGN / Géoplateforme · Routes © OpenStreetMap contributors\nStays\nCharging\nFood\nFuel\nA good place to pause.\nYour road. Your rhythm.\nWhere are we off to?\nEasy\nCustomize\nStarting point\nTEST ONLY — Place Bellecour, Lyon\nDestination\nTEST ONLY — Allées provençales, Montélimar\nStart pin\nEnd pin\nTrip options\n6 h/day · Petrol\nFind routes\nSearch & privacy\nYour trip\nYour road ahead\nSave trip\nNavigate\nShare\nSources & estimates\nRoad option 1\n2h 00m\n160 km · estimated driving\nFastest estimate\nCosts unconfirmed\nYour road, with room to pause\n\n1 minimum driving day · Driving time ÷ daily limit · stops unplanned\n\nroad distance\n160 km\nestimated driving\n2h 00m\nStays\nUnconfirmed\nTolls / Energy consumed\nUnconfirmed\n\nNo stays or energy stops scheduled yet.\n\nProvider response: 2026-10-03T12:12:39.637Z · OSRM · FOSSGIS reference server ↗\n\nStops\n0/8\nCheck energy & timing\nStarting energy and driving history are trip-specific.\nFind stops for this trip\nStays, meals and energy in one search.\nTrip timing\nEstimated arrival · 5 Oct, 10:00\nDeparture\nStart time\nClock time zone\nParis · Europe/Paris\nMadrid · Europe/Madrid\nLondon · Europe/London\nUTC · UTC\n\nAll times use Paris · Europe/Paris\n\nEstimated arrival\n5 Oct, 10:00\nTotal elapsed\n2h 00\nDriving\n2h 00\n\nYour timings + road estimates · traffic, access and opening hours unconfirmed.\n\nClear timings\nMeals along the way\nNo meal window during this drive\nMeal preferences\n\nNo meal window during this drive\n\nFood near your stops\nAdd trip expenses\nWhole party · whole trip\n\nAdditional to fuel, stays, tolls and stop extras.\n\nEnergy & range\nYour tank, your assumptions\nCompare plans\n0/3\nDriving costs\nEUR\nConsumption\nL/100km\nEnergy price\n€/L\nValue of time\n€/h\nExtra minutes\nmin\nToll departure time · local\nToll payment\nCard / cash\nToll tag\n\nEditable consumption assumption and your energy price. Times come from the road preview.\n\nEstimate\nStay options\n—\nDay trip options\nKeep your stops. Compare energy choices.\nFind trip options\n\nTrip changed. Choose again.\n\nSelected energy choices · no hotel search\n\nStay a little longer\nConfirm directly\n\nPilot listings · route access and prices unconfirmed.\n\nCompare stays on this road\nStay shortlist · 0/3\nProperty photo unavailable\nProperty image · Hôtel Le Clos ↗\nHôtel Le Clos\n\nMontagny-lès-Beaune\n\nPrice & room availability unconfirmed\nCharging listed · confirm access\nDetails\nCompare this stay\nCall\nWebsite\nFind reviews on Google Maps\n\nRating unavailable · External search · check the exact venue. Ratings are not imported.\n\nProperty photo unavailable\nProperty image · Les Négociants ↗\nLes Négociants\n\nValence\n\nPrice & room availability unconfirmed\nDetails\nCompare this stay\nCall\nWebsite\nFind reviews on Google Maps\n\nRating unavailable · External search · check the exact venue. Ratings are not imported.\n\nProperty photo unavailable\nProperty image · Privilège Hôtel Eurociel ↗\nPrivilège Hôtel Eurociel\n\nMontpellier\n\nPrivilège Hôtel Eurociel\nPrice & room availability unconfirmed\nCharging listed · confirm access\nDetails\nCompare this stay\nCall\nWebsite\nFind reviews on Google Maps\n\nRating unavailable · External search · check the exact venue. Ratings are not imported.\n\nProperty photo unavailable\nHôtel La Résidence\n\nNarbonne\n\nPrice & room availability unconfirmed\nDetails\nCompare this stay\nCall\nWebsite\nFind reviews on Google Maps\n\nRating unavailable · External search · check the exact venue. Ratings are not imported.\n\nMy trip\nExplore\nSaved\nFind your stops\nTEST ONLY — Place Bellecour, Lyon\nTEST ONLY — Allées provençales, Montélimar\n\n2 · 2026-10-05\n\nFuel\n3 options · Options ready to review\nReview energy options\n\nReview choices and assumptions before trip assessment.\n\nRefill planning is incomplete. Review range or choose sources manually.\n\nCheck trip inputs\nCancel\n\n≤ 1\nBounded search · no booking\n\nSources & limits\nRoute preview ready\nTEST ONLY · synthetic suppliers · actual private routing/assessment · no booking or GPS"
+}

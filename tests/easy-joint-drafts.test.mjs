@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {prepareEasyJointDrafts,bindEasyJointAssessment} from '../public/easy-joint-drafts.mjs';
+import {prepareEasyJointDrafts,bindEasyJointAssessment,easyJointComparisonGroups,bindEasyJointAssessments} from '../public/easy-joint-drafts.mjs';
 import {selectedItineraryFixture,SELECTED_ITINERARY_CLOCK as CLOCK} from './fixtures/selected-itinerary-fixture.mjs';
 import {liveHotelRoadContext} from '../public/live-planner.mjs';
 import {defaultMealPreferences} from '../public/meal-agenda.mjs';
@@ -93,7 +93,7 @@ async function mealFixture(t){
  return {...f,input:f.input,prepared:f.prepared,deps:f.deps,clockNow:()=>f.clock,get calls(){return calls;},setClock:value=>{f.clock=value;},assess:plans=>assess.compare(itineraryComparisonRequest(plans,{now:f.clock}))};
 }
 test('fresh source restaurants reroute all three joint alternatives while retaining qualified fuel and exact full meal clocks',async t=>{
- const f=await mealFixture(t),before=clone(f.input),batch=await prepareEasyJointDrafts(f.input,f.prepared,f.deps);assert.equal(f.calls,3);assert.equal(batch.plans.length,3);assert.deepEqual(f.input,before);
+ const f=await mealFixture(t),before=clone(f.input),batch=await prepareEasyJointDrafts(f.input,f.prepared,f.deps);assert.equal(f.calls,3);assert.equal(batch.plans.length,3);assert.deepEqual(f.input,before);assert.equal(batch.windows.length,1);assert.equal(batch.windows[0].windowId,'2026-10-03:lunch');assert.equal(batch.windows[0].shortlistedCount,3);
  for(const plan of batch.plans){assert.equal(plan.snapshot.stops.length,2);assert.equal(plan.snapshot.meals.meals.length,1);assert.deepEqual(plan.energyDraft.stops.find(row=>row.id==='meal-break'),before.current.energyDraft.stops[0]);const added=plan.energyDraft.stops.find(row=>row.id!=='meal-break');assert.equal(added.cost,'');assert.equal(added.required,false);assert.deepEqual(added.offers,[]);assert.equal(plan.schedule.stops.find(row=>row.stopId===added.id).breakMinutes,45);}
  const raw=await f.assess(batch.plans),bound=bindEasyJointAssessment(raw,batch,{now:f.clockNow()});assert.ok(itineraryComparisonResponseCurrent(bound.assessment,batch.plans,{now:f.clockNow()}));assert.ok(bound.assessment.plans.length>0);for(const row of bound.assessment.plans){assert.equal(row.constraintsComplete,true);const meal=row.timingRows.find(value=>value.mealTiming);assert.equal(Date.parse(meal.mealTiming.endInstant)-Date.parse(meal.mealTiming.startInstant),2700000);assert.equal(row.cashCostCents,null);}
 });
@@ -233,21 +233,21 @@ async function addFreshFuel(f){
 }
 test('fresh joint hotel and fuel pairs finalize private purchases before complete assessment',async t=>{
  const f=await addFreshFuel(await freshJointFixture(t,{nights:1,mode:'packed'})),before=clone({input:f.input,prepared:f.prepared}),batch=await prepareEasyJointDrafts(f.input,f.prepared,f.deps);
- assert.equal(batch.qualifiedEnergyScope,'fresh-reported-fuel-shortlist');assert.equal(batch.fuelSourceCount,3);assert.equal(batch.plans.length,3);assert.equal(batch.routedCount,6);assert.equal(batch.mealQueryCount,0);
- for(const plan of batch.plans){const energy=plan.energyDraft.stops.find(row=>row.offers.length);assert.ok(energy);assert.notEqual(energy.offers[0].quantity,'0.001');assert.equal(energy.cost,'');assert.equal(energy.offers[0].extraCost,'');assert.equal(plan.schedule.stops.find(row=>row.stopId===energy.id).activitySeconds,420);assert.equal(plan.schedule.stops.find(row=>row.stopId===energy.id).breakMinutes,20);assert.equal(plan.snapshot.stops.filter(row=>row.kind==='stay').length,1);}
+ assert.equal(batch.qualifiedEnergyScope,'fresh-reported-fuel-shortlist');assert.equal(batch.fuelSourceCount,3);assert.equal(batch.plans.length,3);assert.equal(batch.routedCount,5);assert.equal(batch.mealQueryCount,0);
+ assert.equal(batch.noRefillCandidateCount,1);assert.ok(batch.plans[0].energyDraft.stops.every(row=>row.offers.length===0));for(const plan of batch.plans.slice(1)){const energy=plan.energyDraft.stops.find(row=>row.offers.length);assert.ok(energy);assert.notEqual(energy.offers[0].quantity,'0.001');assert.equal(energy.cost,'');assert.equal(energy.offers[0].extraCost,'');assert.equal(plan.schedule.stops.find(row=>row.stopId===energy.id).activitySeconds,420);assert.equal(plan.schedule.stops.find(row=>row.stopId===energy.id).breakMinutes,20);assert.equal(plan.snapshot.stops.filter(row=>row.kind==='stay').length,1);}
  assert.deepEqual({input:f.input,prepared:f.prepared},before);const raw=await f.api.itineraryComparison(itineraryComparisonRequest(batch.plans,{now:f.clock}));assert.ok(bindEasyJointAssessment(raw,batch,{now:f.clock}));
 });
 
 test('three fresh fuel alternatives search meals on their declared service roads and cap all hotel calls at nine',async t=>{
  const f=await addFreshFuel(await freshJointFixture(t,{nights:1})),seen=[];let sized=0;
  const batch=await prepareEasyJointDrafts(f.input,f.prepared,{...f.deps,searchCorridor:async(request,options)=>{seen.push(clone(request));return f.deps.searchCorridor(request,options);},planFuelPurchases:async request=>{sized++;return f.deps.planFuelPurchases(request);}});
- assert.equal(batch.routedCount,9);assert.equal(batch.mealQueryCount,6);assert.equal(batch.roadCallLimit,9);assert.equal(batch.mealCallLimit,6);assert.equal(f.routeCalls,9);assert.equal(sized,3);assert.equal(seen.length,6);assert.equal(batch.selectionPolicy,'balanced-hotel-and-stable-fuel-id-with-meal-distance-shortlist');
- for(const plan of batch.plans){assert.equal(plan.snapshot.meals.meals.length,2);const offer=plan.energyDraft.stops.flatMap(row=>row.offers)[0],route=plan.snapshot.result.routes[0];const consumed=route.legs.reduce((sum,leg)=>sum+Math.ceil(leg.distanceMeters*30000/100000),0);assert.equal(Number(offer.quantity)*1000,1000+consumed-15000);assert.notEqual(offer.quantity,'0.001');}
+ assert.equal(batch.routedCount,8);assert.equal(batch.mealQueryCount,6);assert.equal(batch.roadCallLimit,9);assert.equal(batch.mealCallLimit,6);assert.equal(f.routeCalls,8);assert.equal(sized,2);assert.equal(seen.length,6);assert.equal(batch.selectionPolicy,'balanced-hotel-and-stable-fuel-id-with-meal-distance-shortlist');
+ assert.equal(batch.plans[0].snapshot.meals.meals.length,2);for(const plan of batch.plans.slice(1)){assert.equal(plan.snapshot.meals.meals.length,2);const offer=plan.energyDraft.stops.flatMap(row=>row.offers)[0],route=plan.snapshot.result.routes[0];const consumed=route.legs.reduce((sum,leg)=>sum+Math.ceil(leg.distanceMeters*30000/100000),0);assert.equal(Number(offer.quantity)*1000,1000+consumed-15000);assert.notEqual(offer.quantity,'0.001');}
  assert.ok(seen.every(request=>request.quoteToken!==f.input.current.snapshot.result.quoteToken));for(let i=1;i<f.starts.length;i++)assert.ok(f.starts[i]-f.starts[i-1]>=1000);for(let i=1;i<f.corridorStarts.length;i++)assert.ok(f.corridorStarts[i]-f.corridorEnds[i-1]>=2000);
 });
 test('source-only fresh refill alternatives preserve legacy scope and avoid hotel source queries',async t=>{
  const f=await addFreshFuel(await freshJointFixture(t,{nights:1,mode:'packed'}));f.input.areas.anchors=[];f.prepared.stays=null;delete f.prepared.nightDeclarations;delete f.prepared.nightDepartures;
- const batch=await prepareEasyJointDrafts(f.input,f.prepared,f.deps);assert.equal(batch.scope,'same-day-source-shortlist');assert.equal(batch.plans.length,3);assert.equal(batch.routedCount,3);assert.equal(batch.mealQueryCount,0);assert.ok(batch.plans.every(plan=>plan.snapshot.stops.length===1&&plan.stays.length===0));
+ const batch=await prepareEasyJointDrafts(f.input,f.prepared,f.deps);assert.equal(batch.scope,'same-day-source-shortlist');assert.equal(batch.plans.length,3);assert.equal(batch.routedCount,2);assert.equal(batch.mealQueryCount,0);assert.equal(batch.plans[0].snapshot.stops.length,0);assert.ok(batch.plans.slice(1).every(plan=>plan.snapshot.stops.length===1&&plan.stays.length===0));
  const raw=await f.api.itineraryComparison(itineraryComparisonRequest(batch.plans,{now:f.clock}));assert.ok(bindEasyJointAssessment(raw,batch,{now:f.clock}));
 });
 test('fresh fuel declaration, partial corridor and edited captured packet fail before any new road',async t=>{
@@ -255,8 +255,8 @@ test('fresh fuel declaration, partial corridor and edited captured packet fail b
   const f=await addFreshFuel(await freshJointFixture(t,{nights:1,mode:'packed'}));mutate(f);await assert.rejects(prepareEasyJointDrafts(f.input,f.prepared,f.deps));assert.equal(f.routeCalls,0);assert.equal(f.queryCalls,0);
  }
 });
-test('one failed fresh purchase, no positive purchase and late host edits revoke the whole balanced batch',async t=>{
- for(const reason of ['failed','none','edit','cancel']){
+test('transport purchase failures and late host edits revoke the whole balanced batch',async t=>{
+ for(const reason of ['failed','edit','cancel']){
   const f=await addFreshFuel(await freshJointFixture(t,{nights:1,mode:'packed'})),controller=new AbortController();let calls=0;
   if(reason==='none'){f.input.current.energyDraft.initial='50';f.input.current.journey=journeyRequestFromDraft(f.input.current.snapshot,'petrol',f.input.current.snapshot.stops,f.input.current.energyDraft,{...f.input.current.settings,schedule:f.input.current.schedule,stops:f.input.current.snapshot.stops},{now:f.clock});f.input.current.journey.energy.routeIds=[f.input.current.snapshot.selectedRouteId];f.prepared.stays=await prepareStaySources({current:f.input.current,areas:f.input.areas,...f.prepared.guests},{searchHotels:q=>f.api.hotelSearch(q),now:()=>f.clock});}
   await assert.rejects(prepareEasyJointDrafts(f.input,f.prepared,{...f.deps,signal:controller.signal,planFuelPurchases:async request=>{calls++;if(reason==='failed'&&calls===2)throw new TypeError('noFeasible');const raw=await f.deps.planFuelPurchases(request);if(reason==='edit')f.input.current.energyDraft.initial='9';if(reason==='cancel')controller.abort();return raw;}}));assert.equal(calls,reason==='failed'?2:1);
@@ -265,5 +265,65 @@ test('one failed fresh purchase, no positive purchase and late host edits revoke
 test('fresh hotel plus fuel preserves a confirmed original stop and explicit zero fee',async t=>{
  const f=await freshJointFixture(t,{mandatory:true,nights:1,mode:'packed'}),current=f.input.current;current.energyDraft.stops[0].offers=[];current.energyDraft.stops[0].required=false;current.schedule.stops[0].activitySeconds=0;delete current.fuelExpiry;await addFreshFuel(f);f.prepared.fuelDeclaration.extraCost='0';
  const original=clone(current.snapshot.stops[0]),draft=clone(current.energyDraft.stops[0]),schedule=clone(current.schedule.stops[0]),batch=await prepareEasyJointDrafts(f.input,f.prepared,f.deps);
- for(const plan of batch.plans){assert.deepEqual(plan.snapshot.stops.find(row=>row.id===original.id),original);assert.deepEqual(plan.energyDraft.stops.find(row=>row.id===original.id),draft);assert.deepEqual(plan.schedule.stops.find(row=>row.stopId===original.id),schedule);const added=plan.energyDraft.stops.find(row=>row.offers.length);assert.equal(added.offers[0].extraCost,'0');assert.equal(added.cost,'');}
+ for(const plan of batch.plans){assert.deepEqual(plan.snapshot.stops.find(row=>row.id===original.id),original);assert.deepEqual(plan.energyDraft.stops.find(row=>row.id===original.id),draft);assert.deepEqual(plan.schedule.stops.find(row=>row.stopId===original.id),schedule);const added=plan.energyDraft.stops.find(row=>row.offers.length);if(added){assert.equal(added.offers[0].extraCost,'0');assert.equal(added.cost,'');}}
+});
+
+async function enoughFreshFuel(f){
+ f.input.current.energyDraft.initial='50';
+ const c=f.input.current;c.journey=journeyRequestFromDraft(c.snapshot,'petrol',c.snapshot.stops,c.energyDraft,{...c.settings,schedule:c.schedule,stops:c.snapshot.stops},{now:f.clock});c.journey.energy.routeIds=[c.snapshot.selectedRouteId];
+ f.prepared.stays=await prepareStaySources({current:c,areas:f.input.areas,...f.prepared.guests},{searchHotels:q=>f.api.hotelSearch(q),now:()=>f.clock});return f;
+}
+test('fresh fuel flow keeps a genuine no-refill hotel road when positive pump purchases are unnecessary',async t=>{
+ const f=await enoughFreshFuel(await addFreshFuel(await freshJointFixture(t,{nights:1}))),before=clone({input:f.input,prepared:f.prepared});
+ const batch=await prepareEasyJointDrafts(f.input,f.prepared,f.deps);
+ assert.equal(batch.noRefillCandidateCount,1);assert.equal(batch.rejectedRefillCandidateCount,2);assert.equal(batch.plans.length,1);assert.equal(batch.proposalCount,1);assert.equal(batch.fuelComparedSourceCount,0);
+ const plan=batch.plans[0];assert.ok(plan.energyDraft.stops.every(row=>row.offers.length===0));assert.equal(plan.snapshot.stops.filter(row=>row.kind==='stay').length,1);assert.equal(plan.snapshot.meals.meals.length,2);assert.ok(batch.proposals.every(row=>row.planId===plan.id));assert.ok(batch.windows.every(row=>row.planId===plan.id));assert.ok(!batch.exceptions.includes('positive-purchase-required'));
+ const raw=await f.api.itineraryComparison(itineraryComparisonRequest(batch.plans,{now:f.clock})),bound=bindEasyJointAssessment(raw,batch,{now:f.clock});
+ const selected=bound.assessment.plans.find(row=>row.candidateId===plan.id);assert.ok(selected,JSON.stringify(raw));assert.ok(selected.actions.every(row=>row.purchaseMilliUnits===0));
+ const applied=itineraryPlanForApply(plan,bound.assessment,batch.plans,{planId:selected.planId,now:f.clock});assert.ok(applied.energyDraft.stops.every(row=>row.offers.length===0));assert.deepEqual(applied.snapshot.stops,plan.snapshot.stops);assert.deepEqual({input:f.input,prepared:f.prepared},before);
+});
+test('a single hotel source still provides no-refill and privately sized refill variants',async t=>{
+ const f=await addFreshFuel(await freshJointFixture(t,{nights:1,mode:'packed'}));
+ for(const record of f.prepared.stays.records)record.result.hotels=record.result.hotels.slice(0,1);
+ const batch=await prepareEasyJointDrafts(f.input,f.prepared,f.deps);
+ assert.equal(batch.plans.length,3);assert.equal(new Set(batch.plans.map(row=>row.id)).size,3);assert.equal(batch.hotelCombinationCount,1);assert.equal(batch.noRefillCandidateCount,1);assert.equal(batch.fuelComparedSourceCount,2);
+ assert.equal(new Set(batch.plans.map(row=>row.snapshot.stops.find(stop=>stop.kind==='stay').point.label)).size,1);
+ assert.ok(batch.plans[0].energyDraft.stops.every(row=>row.offers.length===0));assert.ok(batch.plans.slice(1).every(row=>row.energyDraft.stops.some(stop=>stop.offers.length===1)));
+ assert.ok(batch.routedCount<=9);assert.ok(batch.mealQueryCount<=6);
+});
+test('a false private no-feasible response cannot exclude a genuinely feasible positive purchase',async t=>{
+ const f=await addFreshFuel(await freshJointFixture(t,{nights:1,mode:'packed'}));
+ await assert.rejects(prepareEasyJointDrafts(f.input,f.prepared,{...f.deps,planFuelPurchases:async()=>({status:'unavailable',reason:'no-feasible-split',payableQuote:false,fullProductReady:false})}),/unavailable/);
+});
+
+test('malformed and search-limited pump replies remain atomic even when the no-refill road exists',async t=>{
+ for(const response of [{status:'unavailable',reason:'no-feasible-split',payableQuote:false,fullProductReady:false,forged:true},{status:'unavailable',reason:'search-limit',payableQuote:false,fullProductReady:false}]){
+  const f=await enoughFreshFuel(await addFreshFuel(await freshJointFixture(t,{nights:1,mode:'packed'})));
+  await assert.rejects(prepareEasyJointDrafts(f.input,f.prepared,{...f.deps,planFuelPurchases:async()=>clone(response)}),/unavailable|searchLimit/);
+ }
+});
+
+test('different meal obligations retain genuine separate assessments and group-local Apply authority',async t=>{
+ const f=await mealFixture(t),mealBatch=await prepareEasyJointDrafts(f.input,f.prepared,f.deps);
+ const packed=clone(f.input);packed.mealInput.mealPreferences.lunch.mode='packed';
+ const base=await prepareEasyJointDrafts(packed,{...f.prepared,meals:null},f.deps);
+ const drafts={...mealBatch,plans:[base.plans[0],...mealBatch.plans.slice(0,2)]};
+ const groups=easyJointComparisonGroups(drafts,{now:f.clockNow()});assert.deepEqual(groups.map(group=>group.length),[1,2]);
+ assert.throws(()=>itineraryComparisonRequest(drafts.plans,{now:f.clockNow()}),/mismatch/);
+ const raw=[];for(const group of groups)raw.push(await f.assess(group));
+ const bound=bindEasyJointAssessments(raw,drafts,{now:f.clockNow()});assert.equal(bound.assessment,null);assert.equal(bound.assessmentGroups.length,2);
+ assert.equal(bound.expiry,Math.min(...bound.assessmentGroups.map(group=>group.expiry)));assert.ok(Object.isFrozen(bound.assessmentGroups));
+ for(const [index,group]of bound.assessmentGroups.entries()){
+  assert.equal(itineraryComparisonResponseCurrent(group.assessment,group.plans,{now:f.clockNow()}),true);
+  assert.equal(Date.parse(group.assessment.quoteExpiresAt),bound.expiry);
+  assert.equal(group.assessment.candidateContexts.every(context=>(context.meals?.meals.length??0)===(index===0?0:1)),true);
+  const plan=group.plans[0],row=group.assessment.plans.find(row=>row.candidateId===plan.id&&row.constraintsComplete);assert.ok(row);
+  const applied=itineraryPlanForApply(plan,group.assessment,group.plans,{planId:row.planId,now:f.clockNow()});assert.ok(applied.appliedJourney);
+  assert.throws(()=>itineraryPlanForApply(plan,bound.assessmentGroups[1-index].assessment,bound.assessmentGroups[1-index].plans,{planId:row.planId,now:f.clockNow()}));
+ }
+ assert.throws(()=>bindEasyJointAssessments(raw.toReversed(),drafts,{now:f.clockNow()}));
+ assert.throws(()=>bindEasyJointAssessments(raw.slice(0,1),drafts,{now:f.clockNow()}));
+ const expired=clone(raw);expired[1].quoteExpiresAt=iso(f.clockNow());assert.throws(()=>bindEasyJointAssessments(expired,drafts,{now:f.clockNow()}));
+ const changed=clone(drafts);changed.plans[1].journey.energy.vehicle.initialMilliUnits++;assert.throws(()=>easyJointComparisonGroups(changed,{now:f.clockNow()}),/changed/);
+ assert.throws(()=>easyJointComparisonGroups({...drafts,comparisonGroups:groups.toReversed().map(group=>group.map(plan=>plan.id))},{now:f.clockNow()}),/changed/);
 });

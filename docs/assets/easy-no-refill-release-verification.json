@@ -1,0 +1,102 @@
+{
+  "status": "pass",
+  "date": "2026-10-03",
+  "baselineCommit": "9dd325e613041f1c3f7979fd0977bda0fffc5977",
+  "scope": "Local Easy liquid-fuel no-refill alternatives and independent route-dependent meal assessment groups. All suppliers synthetic; actual private services and served UI.",
+  "nodeTests": 1774,
+  "servedGroups": 122,
+  "matrix": [
+    {
+      "name": "fresh fuel/no-refill/meal groups",
+      "groups": 43,
+      "status": "pass",
+      "evidence": "easy-no-refill-verification.json"
+    },
+    {
+      "name": "retained joint",
+      "groups": 16,
+      "status": "pass",
+      "evidence": "easy-no-refill-joint-verification.json"
+    },
+    {
+      "name": "fresh joint hotels",
+      "groups": 21,
+      "status": "pass",
+      "evidence": "easy-no-refill-joint-hotels-verification.json"
+    },
+    {
+      "name": "basic fresh hotels",
+      "groups": 10,
+      "status": "pass",
+      "evidence": "easy-no-refill-hotels-verification.json"
+    },
+    {
+      "name": "basic Easy",
+      "groups": 13,
+      "status": "pass",
+      "evidence": "easy-no-refill-basic-verification.json"
+    },
+    {
+      "name": "scheduled Easy",
+      "groups": 9,
+      "status": "pass",
+      "evidence": "easy-no-refill-scheduled-verification.json"
+    },
+    {
+      "name": "installed service workers",
+      "groups": 10,
+      "status": "pass",
+      "evidence": "easy-no-refill-worker-verification.json"
+    }
+  ],
+  "freshFuelEvidence": {
+    "groups": 43,
+    "screenshots": 71,
+    "touchMeasurements": 556,
+    "pageErrors": [],
+    "automaticGPSCalls": 0,
+    "sourceHashesUnchanged": true
+  },
+  "checks": {
+    "typecheck": "pass",
+    "sourceHygieneFiles": 372,
+    "build": "pass",
+    "sourceBuildAndThreePreviews": "151 assets, v108",
+    "visualScore": 94,
+    "physicalPhoneActions": 0,
+    "newDependencies": 0
+  },
+  "sourceHashes": {
+    "public/app.js": "befece1e4db666ea411a71d276d55f41724077f5011c9fb1f2c54314cb5b80b7",
+    "public/easy-fuel-drafts.mjs": "335555eafc7fdc424dd6eec2e9060d800b1cd4568ff3eca02c77365d2b7bd561",
+    "public/easy-hotel-drafts.mjs": "b8635c083e7fc1999a1df02c58ef0d76d485056a760673d3467297718efcbf69",
+    "public/easy-joint-drafts.mjs": "4a7bdfa8218bc366715f2e0ec5eb152d83a88f919ec9c5efb5aae3cb7ed2418a",
+    "public/sw.js": "4a28ca386444c013ad2034a7d07121dce96e3af5a6059d33e7bc6c5b9f2df537",
+    "public/trip-source-preparation-i18n.mjs": "27eb1ae31dca330374f765c8490e71518e7901fa63161d3f828cbc617beaf631",
+    "public/trip-source-preparation-ui.mjs": "5d383ab9909a5599e16a2c32a1c78a8556288c95adc89589e54f1c7566deb797",
+    "scripts/easy-fuel-drafts-browser-check.mjs": "d7124d67fc631ac7f4064695b2b7747790e9085db9882e2881c6b31c8301644a",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "63c40c62fa453d8459c6cbc25d6c07a72cc3c08ea0634fdc19bf4206e841fca2",
+    "tests/easy-hotel-drafts.test.mjs": "a82979e2cf358fbbb82c761bb0f3ce89fb2a7d59f4ae5abd2a962c4b38250ed1",
+    "tests/easy-joint-drafts.test.mjs": "2f21d8630b7cf4a953b6cc575237c839ee39640cfbcddceec0fcd90e0b2d10f2",
+    "tests/trip-source-preparation-ui.test.mjs": "9eb1f43bb6b427ab26ee46987a69d7de2bc33f9ec29ea165e5d706418b1fdba0"
+  },
+  "redEvidence": [
+    "easy-no-refill-red.json",
+    "easy-no-refill-red.png",
+    "easy-no-refill-meal-group-red.json",
+    "easy-no-refill-unit-red.log",
+    "easy-no-refill-metadata-red.log"
+  ],
+  "distribution": "easy-no-refill-distribution-verification.json",
+  "visualVerdict": "easy-no-refill-visual-verdict.json",
+  "limitations": [
+    "Bounded baseline plus up to two single-refill variants, not global station/order/night optimization or multiple generated refills.",
+    "Meal-policy groups have genuine separate results; no across-group recommendation or merged private response.",
+    "Unequal terminal inventory and unknown meals, tolls or extra fees suppress complete ranking/budget claims.",
+    "No live supplier or Google-rating import, booking, paid activation or production deployment.",
+    "Navigation checks ordered handoff links and map stops, not receiving native app acceptance or physical GPS.",
+    "Current phone checks are served viewport layouts; prior Android OS keyboard evidence remains separately scoped."
+  ],
+  "fullProductReady": false,
+  "readinessHttpStatus": 503
+}

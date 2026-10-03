@@ -1,5 +1,7 @@
 # Production delivery gates
 
+[Easy no-refill alternatives](EASY-FUEL-DRAFTS.md) now provide one genuine baseline and up to two privately sized refill choices. Different meal obligations use separate private comparison requests and group-local Apply. Final-road detours, range and driving checks remain mandatory; unknown whole-trip costs and unequal terminal inventory still prevent a complete recommendation. This bounded local stage does not close global optimization, live availability, account, signed-device or hosting gates.
+
 [Physical Android editing](ANDROID-KEYBOARD.md) now preserves the live page and raw address/decimal through both rotations on a Z Fold5 outer display. The final genuine IME/full-field guard passes 177 assertions; inner-display folding, process death, broader devices and production-signed origin remain open. This local debug checkpoint does not close hosted/supplier/full-product gates.
 
 The v105 PWA shell waits to activate an update until the final app tab/window closes. Open trips are never automatically reloaded; the update action only explains how to finish and reopen. [Installed-worker acceptance and limitations](APP-UPDATES.md). Physical installed Android/iOS lifecycle and restoration remain required before release.

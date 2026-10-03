@@ -1,0 +1,31 @@
+{
+  "status": "pass",
+  "cache": "miloroute-shell-v108",
+  "shellAssets": 151,
+  "distribution": [
+    {
+      "origin": "http://127.0.0.1:4173",
+      "shellAssets": 151,
+      "workerHash": "4a28ca386444c013ad2034a7d07121dce96e3af5a6059d33e7bc6c5b9f2df537",
+      "sourceBuildAndServedMatch": true
+    },
+    {
+      "origin": "http://127.0.0.1:4290",
+      "shellAssets": 151,
+      "workerHash": "4a28ca386444c013ad2034a7d07121dce96e3af5a6059d33e7bc6c5b9f2df537",
+      "sourceBuildAndServedMatch": true
+    },
+    {
+      "origin": "http://127.0.0.1:4293",
+      "shellAssets": 151,
+      "workerHash": "4a28ca386444c013ad2034a7d07121dce96e3af5a6059d33e7bc6c5b9f2df537",
+      "sourceBuildAndServedMatch": true
+    }
+  ],
+  "readiness": {
+    "httpStatus": 503,
+    "fullProductReady": false
+  },
+  "preservedUserPreviews": true,
+  "scope": "Static HTTP bytes verified; no existing tab reloaded or preview process restarted. No production deployment."
+}

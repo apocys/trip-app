@@ -1,0 +1,235 @@
+TAP version 13
+# Subtest: retained required petrol and modeled EV transactions survive joint Easy composition and actual private assessment
+ok 1 - retained required petrol and modeled EV transactions survive joint Easy composition and actual private assessment
+  ---
+  duration_ms: 75.4755
+  type: 'test'
+  ...
+# Subtest: fully dated confirmed overnight stays and declared rest remain intact
+ok 2 - fully dated confirmed overnight stays and declared rest remain intact
+  ---
+  duration_ms: 47.021209
+  type: 'test'
+  ...
+# Subtest: unknown fees and whole-trip budget remain unknown rather than inferred cash
+ok 3 - unknown fees and whole-trip budget remain unknown rather than inferred cash
+  ---
+  duration_ms: 3.614292
+  type: 'test'
+  ...
+# Subtest: discovery pools constrain deadlines without promoting directory stations
+ok 4 - discovery pools constrain deadlines without promoting directory stations
+  ---
+  duration_ms: 3.090792
+  type: 'test'
+  ...
+# Subtest: malformed, expired or mismatched original joint declarations fail before route
+ok 5 - malformed, expired or mismatched original joint declarations fail before route
+  ---
+  duration_ms: 5.241875
+  type: 'test'
+  ...
+# Subtest: cancelled, offline host and changed input never publish a batch
+ok 6 - cancelled, offline host and changed input never publish a batch
+  ---
+  duration_ms: 1.387
+  type: 'test'
+  ...
+# Subtest: joint binder cannot renew expired sources or launder a malicious issuer deadline
+ok 7 - joint binder cannot renew expired sources or launder a malicious issuer deadline
+  ---
+  duration_ms: 3.808167
+  type: 'test'
+  ...
+# Subtest: fresh source restaurants reroute all three joint alternatives while retaining qualified fuel and exact full meal clocks
+ok 8 - fresh source restaurants reroute all three joint alternatives while retaining qualified fuel and exact full meal clocks
+  ---
+  duration_ms: 48.293916
+  type: 'test'
+  ...
+# Subtest: held restaurant route cancellation, original ticket expiry and host edits revoke the entire joint batch
+ok 9 - held restaurant route cancellation, original ticket expiry and host edits revoke the entire joint batch
+  ---
+  duration_ms: 21.402333
+  type: 'test'
+  ...
+# Subtest: mixed fitting and incomplete meal response rows fail closed without filtering an invented winner
+ok 10 - mixed fitting and incomplete meal response rows fail closed without filtering an invented winner
+  ---
+  duration_ms: 19.825292
+  type: 'test'
+  ...
+# Subtest: client display pump-price changes cannot spoof private source pricing
+ok 11 - client display pump-price changes cannot spoof private source pricing
+  ---
+  duration_ms: 2.678041
+  type: 'test'
+  ...
+# Subtest: selected ordinary hotel ticket and original point deadline survive scheduled joint composition
+ok 12 - selected ordinary hotel ticket and original point deadline survive scheduled joint composition
+  ---
+  duration_ms: 5.315083
+  type: 'test'
+  ...
+# Subtest: declared arrival waiting remains in the privately selected timetable without changing canonical pause or rest
+ok 13 - declared arrival waiting remains in the privately selected timetable without changing canonical pause or rest
+  ---
+  duration_ms: 11.268209
+  type: 'test'
+  ...
+# Subtest: unresolved multiple or optional purchase activity is never replaced by ordinary timetable zero
+ok 14 - unresolved multiple or optional purchase activity is never replaced by ordinary timetable zero
+  ---
+  duration_ms: 2.470625
+  type: 'test'
+  ...
+# Subtest: fresh joint hotel quotes, declared stay activity and dated meals bind to actual retained fuel assessment
+ok 15 - fresh joint hotel quotes, declared stay activity and dated meals bind to actual retained fuel assessment
+  ---
+  duration_ms: 114.810792
+  type: 'test'
+  ...
+# Subtest: fresh joint declarations and original bound hotel quote changes fail before any provider
+ok 16 - fresh joint declarations and original bound hotel quote changes fail before any provider
+  ---
+  duration_ms: 12.240333
+  type: 'test'
+  ...
+# Subtest: held fresh joint hotel roads revoke all work on cancellation, quote expiry and source-context edits
+ok 17 - held fresh joint hotel roads revoke all work on cancellation, quote expiry and source-context edits
+  ---
+  duration_ms: 17.524417
+  type: 'test'
+  ...
+# Subtest: two declared new nights preserve dated quotes and meals without inventing feasibility for an uninterrupted final day
+ok 18 - two declared new nights preserve dated quotes and meals without inventing feasibility for an uninterrupted final day
+  ---
+  duration_ms: 121.942458
+  type: 'test'
+  ...
+# Subtest: fresh joint hotel authority cannot downgrade to unbound legacy records after vehicle edits
+ok 19 - fresh joint hotel authority cannot downgrade to unbound legacy records after vehicle edits
+  ---
+  duration_ms: 2.597084
+  type: 'test'
+  ...
+# Subtest: fresh joint hotel and fuel pairs finalize private purchases before complete assessment
+ok 20 - fresh joint hotel and fuel pairs finalize private purchases before complete assessment
+  ---
+  duration_ms: 66.40375
+  type: 'test'
+  ...
+# Subtest: three fresh fuel alternatives search meals on their declared service roads and cap all hotel calls at nine
+ok 21 - three fresh fuel alternatives search meals on their declared service roads and cap all hotel calls at nine
+  ---
+  duration_ms: 104.332625
+  type: 'test'
+  ...
+# Subtest: source-only fresh refill alternatives preserve legacy scope and avoid hotel source queries
+ok 22 - source-only fresh refill alternatives preserve legacy scope and avoid hotel source queries
+  ---
+  duration_ms: 22.280875
+  type: 'test'
+  ...
+# Subtest: fresh fuel declaration, partial corridor and edited captured packet fail before any new road
+ok 23 - fresh fuel declaration, partial corridor and edited captured packet fail before any new road
+  ---
+  duration_ms: 10.277875
+  type: 'test'
+  ...
+# Subtest: one failed fresh purchase, no positive purchase and late host edits revoke the whole balanced batch
+ok 24 - one failed fresh purchase, no positive purchase and late host edits revoke the whole balanced batch
+  ---
+  duration_ms: 184.992125
+  type: 'test'
+  ...
+# Subtest: fresh hotel plus fuel preserves a confirmed original stop and explicit zero fee
+ok 25 - fresh hotel plus fuel preserves a confirmed original stop and explicit zero fee
+  ---
+  duration_ms: 74.290834
+  type: 'test'
+  ...
+# Subtest: fresh fuel flow keeps a genuine no-refill hotel road when positive pump purchases are unnecessary
+not ok 26 - fresh fuel flow keeps a genuine no-refill hotel road when positive pump purchases are unnecessary
+  ---
+  duration_ms: 46.206792
+  type: 'test'
+  location: '[repo]/tests/easy-joint-drafts.test.mjs:276:1'
+  failureType: 'testCodeFailure'
+  error: 'noFeasible'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    fail (file://[repo]/public/fuel-journeys.mjs:12:25)
+    validatedFuelSplit (file://[repo]/public/fuel-journeys.mjs:53:203)
+    finalizeEasyFuelBranch (file://[repo]/public/easy-fuel-drafts.mjs:125:14)
+    async prepareEasyJointDrafts (file://[repo]/public/easy-joint-drafts.mjs:117:33)
+    async TestContext.<anonymous> (file://[repo]/tests/easy-joint-drafts.test.mjs:278:14)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a single hotel source still provides no-refill and privately sized refill variants
+not ok 27 - a single hotel source still provides no-refill and privately sized refill variants
+  ---
+  duration_ms: 25.540209
+  type: 'test'
+  location: '[repo]/tests/easy-joint-drafts.test.mjs:285:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    1 !== 3
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 3
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://[repo]/tests/easy-joint-drafts.test.mjs:289:9)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a false private no-feasible response cannot exclude a genuinely feasible positive purchase
+not ok 28 - a false private no-feasible response cannot exclude a genuinely feasible positive purchase
+  ---
+  duration_ms: 47.167625
+  type: 'test'
+  location: '[repo]/tests/easy-joint-drafts.test.mjs:294:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /unavailable/. Input:
+
+    'TypeError: noFeasible'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: 'noFeasible'
+  name: 'TypeError'
+  stack: |-
+    fail (file://[repo]/public/fuel-journeys.mjs:12:25)
+    validatedFuelSplit (file://[repo]/public/fuel-journeys.mjs:53:203)
+    finalizeEasyFuelBranch (file://[repo]/public/easy-fuel-drafts.mjs:125:14)
+    async prepareEasyJointDrafts (file://[repo]/public/easy-joint-drafts.mjs:117:33)
+    async waitForActual (node:assert:644:5)
+    async Function.rejects (node:assert:767:25)
+    async TestContext.<anonymous> (file://[repo]/tests/easy-joint-drafts.test.mjs:296:2)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file://[repo]/tests/easy-joint-drafts.test.mjs:296:2)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..28
+# tests 28
+# suites 0
+# pass 25
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1189.6205

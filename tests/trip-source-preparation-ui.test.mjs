@@ -7,6 +7,8 @@ import {createTripSourcePreparation} from '../public/trip-source-preparation-ui.
 import {overnightJourneyContext} from '../public/overnight-journeys-ui.mjs';
 import {liveHotelRoadContext} from '../public/live-planner.mjs';
 import {createLiveTripServices} from '../server/live-trip.mjs';
+import {createItineraryComparisonService} from '../server/itinerary-comparison.mjs';
+import {captureItineraryPlan,itineraryComparisonRequest,itineraryComparisonResponseCurrent,itineraryPlanForApply} from '../public/itinerary-comparison-ui.mjs';
 import {FUEL_SOURCE} from '../server/fuel.mjs';
 import {validateHotelQuery,HOTEL_SOURCE,HOTEL_DETAILS_SOURCE} from '../server/hotels.mjs';
 import {selectedItineraryFixture,SELECTED_ITINERARY_CLOCK as CLOCK} from './fixtures/selected-itinerary-fixture.mjs';
@@ -298,4 +300,46 @@ for(const language of ['en','fr'])for(const phase of ['source','generation'])tes
  const html=h.dialog.innerHTML;assert.equal((html.match(/class="source-loading"/g)??[]).length,1);assert.equal((html.match(/<img data-milo/g)??[]).length,1);assert.equal((html.match(/<progress /g)??[]).length,1);assert.ok(html.indexOf('class="source-loading"')>html.indexOf('<footer class="source-footer"'),'loading feedback must be in the action footer');assert.equal((html.match(/role="status"/g)??[]).length,1,'busy feedback has one live status');assert.ok(h.dialog.querySelector('[data-source-close]'));
  const body=h.dialog.querySelector('.source-body');body.scrollTop=157;h.ui.render();assert.equal(h.dialog.querySelector('.source-body').scrollTop,157);
  if(phase==='source')h.held.resolve();else held.resolve();await pending;assert.equal((h.dialog.innerHTML.match(/class="source-loading"/g)??[]).length,0);
+});
+
+// Genuine private comparison responses remain separate when one road has a meal
+// requirement and the other does not. No provider or native device is involved.
+function groupedJointInput(h){
+ refillInput(h);h.dialog.click('[data-source-close]');
+ const current=h.input.current;current.schedule.departureTime='11:00';current.schedule.stops.find(row=>row.stopId==='meal-break').breakMinutes=30;
+ current.journey=journeyRequestFromDraft(current.snapshot,'petrol',current.snapshot.stops,current.energyDraft,{...current.settings,schedule:current.schedule,stops:current.snapshot.stops},{now:CLOCK});current.journey.energy.routeIds=[current.snapshot.selectedRouteId];
+ h.ui.open();h.dialog.querySelector('[data-source-field="energy"]').checked=false;
+}
+async function groupedJointBundle(captured){
+ const plans=[false,true].map((meals,index)=>{
+  const current=structuredClone(captured.current),stop=current.snapshot.stops.find(row=>row.id==='meal-break');
+  current.snapshot.meals={version:1,meals:meals?[{stopId:stop.id,point:structuredClone(stop.point),intent:{meal:'lunch',localDate:'2026-10-03',start:'12:00',end:'14:00',timeZone:'Europe/Paris',minimumMinutes:30}}]:[]};
+  current.journey.context.meals=structuredClone(current.snapshot.meals);
+  return captureItineraryPlan(current,{},[],{id:'TEST-ONLY-grouped-'+index,now:CLOCK});
+ });
+ const service=createItineraryComparisonService({now:()=>CLOCK,getRouteEntry:input=>{
+  const plan=plans.find(plan=>plan.snapshot.result.quoteToken===input.quoteToken);if(!plan)return null;
+  return {request:{origin:plan.snapshot.origin,destination:plan.snapshot.destination,waypoints:plan.snapshot.stops.map(stop=>stop.point)},result:plan.snapshot.result,routes:plan.snapshot.result.routes,expiresAt:plan.expiry};
+ }});
+ const assessmentGroups=[];
+ for(const plan of plans){const assessment=await service.compare(itineraryComparisonRequest([plan],{now:CLOCK}));assert.equal(itineraryComparisonResponseCurrent(assessment,[plan],{now:CLOCK}),true);assert.ok(assessment.plans.length>0);itineraryPlanForApply(plan,assessment,[plan],{planId:assessment.plans[0].planId,now:CLOCK});assessmentGroups.push({plans:[plan],assessment,expiry:Date.parse(assessment.quoteExpiresAt)});}
+ return {scope:'same-day-source-shortlist',assessmentMode:'joint',qualifiedEnergyScope:'retained-selected-offers',plans,assessment:null,assessmentGroups,expiry:Math.min(...assessmentGroups.map(group=>group.expiry))};
+}
+test('mixed meal groups show separate genuine rows and Apply only the selected private group',async context=>{
+ let bundle,error;const applied=[],h=harness(context,{onGenerate:async(_prepared,captured)=>{try{return bundle=await groupedJointBundle(captured);}catch(cause){error=cause;throw cause;}},onApplyDraft:(...args)=>{applied.push(args);return false;}});groupedJointInput(h);await h.dialog.submit('[data-source-generate]');
+ assert.ifError(error);assert.ok(bundle);assert.equal(h.dialog.nodes.filter(node=>node.hasAttribute('data-easy-draft')).length,2);assert.match(h.dialog.innerHTML,/Different meal timing · assessed separately/);assert.equal(h.dialog.querySelector('[data-easy-recommended]'),null);assert.equal(h.dialog.querySelector('[data-easy-apply="TEST-ONLY-grouped-0"]').disabled,false);assert.equal(h.dialog.querySelector('[data-easy-apply="TEST-ONLY-grouped-1"]').disabled,true);
+ h.dialog.click('[data-easy-apply="TEST-ONLY-grouped-0"]');assert.equal(applied.length,1);assert.deepEqual(applied[0][0],bundle.plans[0]);assert.deepEqual(applied[0][1],bundle.assessmentGroups[0].assessment);assert.deepEqual(applied[0][2],bundle.assessmentGroups[0].plans);assert.deepEqual(applied[0][3],{planId:bundle.assessmentGroups[0].assessment.plans[0].planId});
+ const ack=h.dialog.querySelector('[data-easy-review="TEST-ONLY-grouped-1"]');ack.checked=true;h.dialog.listeners.get('change')({target:ack});assert.equal(h.dialog.querySelector('[data-easy-apply="TEST-ONLY-grouped-1"]').disabled,false);h.dialog.click('[data-easy-apply="TEST-ONLY-grouped-1"]');assert.equal(applied.length,2);assert.deepEqual(applied[1][1],bundle.assessmentGroups[1].assessment);assert.deepEqual(applied[1][2],bundle.assessmentGroups[1].plans);
+ h.setLanguage('fr');h.ui.render();assert.match(h.dialog.innerHTML,/Horaires de repas différents · évalués séparément/);assert.equal(h.dialog.querySelector('[data-easy-recommended]'),null);
+});
+for(const [name,mutate]of [
+ ['duplicate candidate membership',bundle=>{bundle.assessmentGroups[1].plans=[bundle.plans[0]];}],
+ ['omitted candidate',bundle=>{bundle.assessmentGroups[1].plans=[];}],
+ ['detached candidate declaration',bundle=>{bundle.assessmentGroups[1].plans=structuredClone(bundle.assessmentGroups[1].plans);bundle.assessmentGroups[1].plans[0].energyDraft.initial='4';}],
+ ['incompatible group',bundle=>{assert.throws(()=>itineraryComparisonRequest(bundle.plans,{now:CLOCK}),/mismatch/);bundle.assessmentGroups[0].plans=bundle.plans;bundle.assessmentGroups[1].plans=[bundle.plans[1]];}],
+ ['expired group',bundle=>{bundle.assessmentGroups[1].expiry=CLOCK;}],
+ ['nonminimum global expiry',bundle=>{bundle.expiry--;}],
+ ['foreign private response',bundle=>{bundle.assessmentGroups[1].assessment=bundle.assessmentGroups[0].assessment;}]
+])test(`mixed meal bundle rejects ${name} without rendering an applicable card`,async context=>{
+ let mutated=false;const applied=[],h=harness(context,{onGenerate:async(_prepared,captured)=>{const bundle=await groupedJointBundle(captured);mutate(bundle);mutated=true;return bundle;},onApplyDraft:(...args)=>{applied.push(args);return true;}});groupedJointInput(h);await h.dialog.submit('[data-source-generate]');assert.equal(mutated,true,'a genuine valid bundle must reach the invalid mutation');assert.equal(h.dialog.querySelector('[data-easy-draft]'),null);assert.equal(h.dialog.querySelector('[data-easy-apply]'),null);assert.deepEqual(applied,[]);assert.doesNotMatch(h.dialog.innerHTML,/Trip drafts ready/);
 });
