@@ -1,0 +1,11 @@
+{
+  "score": 94,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Day-trip cards include start and destination addresses around the selected energy stops, adding useful vertical space at 320px.",
+    "Result screenshots show a scrolled card region; the sheet's sticky heading and bottom navigation remain visible. TEST ONLY imagery is intentionally unavailable."
+  ],
+  "suggestions": [],
+  "reasoning": "Final frozen v90 screenshots preserve the established green map and compact card hierarchy. Addresses wrap, incomplete costs remain explicit, 44px phone actions stay unobstructed, and the two-stop handoff dialog shows each ordered leg."
+}

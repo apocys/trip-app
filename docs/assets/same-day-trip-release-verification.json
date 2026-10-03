@@ -1,0 +1,105 @@
+{
+  "checkedAt": "2026-10-03T02:18:52.419Z",
+  "status": "passed",
+  "sourceHashes": {
+    "public/app.js": "3d4b3e61207be7c376ad1f0a556868601a4c6958f447cfeba1836832eee0d819",
+    "public/automatic-trip-journeys.mjs": "adf0c57f4a4ffb6144800e523f8c14f124870c9fc882090af142ae3a1b348175",
+    "public/automatic-trip-assessment.mjs": "decbe98eb6cd0c97c33dddd4e77310a069ab9b0eec1077d06f515129a49bc33f",
+    "public/overnight-journeys-ui.mjs": "9633a0ae0562c482db6df1f6f8f4ef2d0777ba1fb1430e064734aa557825b410",
+    "public/overnight-journeys-i18n.mjs": "4c5458332064474bc7cf48d366202004713d85db64a502f2b5e2503de79d65a9",
+    "public/overnight-journeys.css": "a1efa60233dcb67cd2af4ba4547bf6e53db169c64b05951df4104edc19ea1f62",
+    "public/fuel-journeys-ui.mjs": "10846145adef17a0783c04c38925e64a5145a0c83b47ca9411b7d85fb6031a32",
+    "public/fuel-journeys.mjs": "ef325f4618f56642f441c8f2783d60e1fd0b868732f29f3e6617ffdbae30d821",
+    "public/charging-journeys-ui.mjs": "af28548eb6edf4abc69c3ac1912317b2caf6dd4d9ec7afc4b90877f8a403eedb",
+    "public/charging-journeys.mjs": "a2e9434792f8bb0bfdf19ef8ace278576b20e93d572487203a60009c5bce1d51",
+    "public/energy-plan-ui.mjs": "a7915b2ee4043a70219a96c53378d9557f0271ff9cfa05c1b3778ac8202a1c4d",
+    "public/ev-energy.mjs": "6bedb7459310cfe943ac998c240d090acf151ff6a6692f456b9666b30fe517e6",
+    "public/ev-quotes.mjs": "ff9995efdfc7f8c6098e750ee6a1a7d8f8f9fdd7129dde78e6ca79daad4b2779",
+    "public/fuel-ui.mjs": "1d0cf3b0ceb794d9987b983a97b7f6e0d464d2c35d80e542534dee32e009c964",
+    "public/fuel-energy.mjs": "1b35b05d266feae492d29e3d428c5c14e509c72472d6fa5056d8a07fedbec197",
+    "public/itinerary-comparison-ui.mjs": "a34e5736ab68a9df001a128a92633df02fc6cf4f208c8f79904815b0663e20b1",
+    "public/trip-schedule-ui.mjs": "30fb67671fd861851d2a505003584bf40a90d440b249f2cad1ca785db6dc631c",
+    "public/trip-schedule.mjs": "7f2db3ca27e1405a12a9ab85a69a646743c5d2b606cbf8bd14008e9d5761d1c7",
+    "public/trip-meals.mjs": "d600ecf5482a73072e7fcda8e5a63884ed1ae7ff6e743eaa569d766f282caf6b",
+    "public/meal-agenda.mjs": "b02deff7f6e0c90daea889fb12a698265e30f66bfbe6594e64f55d0384627c9a",
+    "public/meal-agenda-ui.mjs": "a5adc99ec66f0ea7bbc7182f4085d789a49dc09e554cac310b6638bb57d9aca5",
+    "public/navigation.mjs": "672dea08fea78cac28fe14c12db43947a42654f61518d3b2208baad4b56b0e65",
+    "public/map.mjs": "31a2ed360e63e203c56e4e607eaad341b8444227577184ab191417a0604da7ab",
+    "public/sw.js": "7a517c2594349fd7f2ae01fea456b291c968d4f020a27349d1bb9ec21c8632ba",
+    "server/app.mjs": "66a20cbecce93aba8e63ce3241bdee89b92a84593af068305810788390507dcf",
+    "server/live-trip.mjs": "4d562b3a97c077d24fd1116881db5976adb0b6eb0283706c8ba0e9482e47c537",
+    "server/energy-trip.mjs": "4cd0fb3f1d3231a428f5a86d332c84f4ca19412c36fc4813d05fbdd04ab3b2bb",
+    "server/itinerary-comparison.mjs": "98094e3ee1b8833b8de15ea7f960deba6005e12483ebe0439719583b45c38aa7",
+    "shared/fuel-purchases.mjs": "0436e8ee0ed4aa789e42dba23482de6398e1ec9f6450d665f6cee27621071a98",
+    "shared/energy-itinerary.mjs": "5ab7229196a3b9fd5d2857890b2727e671a3997e1cf5ba69fb367cb937618c58",
+    "shared/journey-itinerary.mjs": "5375823f997ea11a771f58bc6844350b98b5314366833c53590e7c2a1e5b6db8",
+    "scripts/fixtures/fuel-journeys-trip-e2e.mjs": "6a1f7823cea34a433d2780838ba4347b319b922ec1d7636cbd7d92d14af5c880",
+    "scripts/same-day-trip-e2e.mjs": "3a8c831aa6c331b4687edc0804d513270207b161c8e6dc1ed017e4276263497e",
+    "scripts/automatic-trip-e2e.mjs": "19b72aa439f19b068a2a2945aa4dbf20c30ef9d307b0004ff9647fdfc6926204",
+    "public/charging-journeys-i18n.mjs": "d63f1a2c11166af02202bc42eec03762dee1be941c3d318f3713deb57ac96dbe",
+    "server/ev-sessions.mjs": "76c3182f13e8ff9f3c1c6bc96eeb640ea2bae5b0ec0ab868fd45aad338021bd0",
+    "scripts/automatic-ev-trip-e2e.mjs": "6365ea86a386fd1c0ac71c82b816ea1161bc4d4f285a8b6a73ac794712843136",
+    "tests/automatic-trip-journeys.test.mjs": "93d326fd898956a8a3609c92b1fdbfaa86e0fb71c67b2324d62069cd523dde25",
+    "tests/overnight-journeys-ui.test.mjs": "0a202a3fb3512acd85ec2bdc00ba33c3f5c1f7f4b004579d68fb2ec24be628dd"
+  },
+  "changedServedAssets": [
+    {
+      "path": "/app.js",
+      "sha256": "3d4b3e61207be7c376ad1f0a556868601a4c6958f447cfeba1836832eee0d819"
+    },
+    {
+      "path": "/automatic-trip-journeys.mjs",
+      "sha256": "adf0c57f4a4ffb6144800e523f8c14f124870c9fc882090af142ae3a1b348175"
+    },
+    {
+      "path": "/overnight-journeys-ui.mjs",
+      "sha256": "9633a0ae0562c482db6df1f6f8f4ef2d0777ba1fb1430e064734aa557825b410"
+    },
+    {
+      "path": "/overnight-journeys-i18n.mjs",
+      "sha256": "4c5458332064474bc7cf48d366202004713d85db64a502f2b5e2503de79d65a9"
+    },
+    {
+      "path": "/sw.js",
+      "sha256": "7a517c2594349fd7f2ae01fea456b291c968d4f020a27349d1bb9ec21c8632ba"
+    }
+  ],
+  "shell": {
+    "cache": "miloroute-shell-v90",
+    "assets": 127,
+    "privateDataCached": false
+  },
+  "productionReady": false,
+  "upstreamProviderCalls": 0,
+  "scope": "Local served/build integrity and TEST ONLY browser supplier fixtures. No production deployment, real supplier, physical phone or receiving-navigation-app acceptance.",
+  "nodeTests": 1416,
+  "browserSuites": [
+    {
+      "name": "day",
+      "groups": 21,
+      "scope": "TEST ONLY served application with synthetic supplier roads/fuel/EV and genuine private source registries/kernel. Retained-source options only; no fresh automatic discovery, hotels, physical GPS, booking, deployment or receiving-app acceptance."
+    },
+    {
+      "name": "petrol",
+      "groups": 11,
+      "scope": "TEST ONLY served app, synthetic providers, genuine private registries and whole-universe assessment. No live inventory, GPS, booking, production deployment or receiving-app acceptance."
+    },
+    {
+      "name": "ev",
+      "groups": 8,
+      "scope": "TEST ONLY providers; genuine served app/private registries/kernel. No live booking, physical GPS, paid queries or receiving-app acceptance."
+    }
+  ],
+  "browserGroups": 40,
+  "typecheck": "passed",
+  "lint": {
+    "status": "passed",
+    "files": 313
+  },
+  "build": "passed",
+  "diffCheck": "passed",
+  "visual": {
+    "score": 94,
+    "verdict": "pass"
+  }
+}

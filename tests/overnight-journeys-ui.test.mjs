@@ -192,6 +192,17 @@ test('night or placement edits abort a held combined build and publish no partia
 
 const automaticResult=()=>({plans:[{id:'candidate-one',expiry:time+600000,snapshot:{stops:[{kind:'stay',point:{label:'First hotel'}},{kind:'break',point:{label:'Pump address'}}]}}],search:{complete:true,expiry:time+600000,completed:1,total:1},assessment:{status:'ready',completeComparable:false,recommendedPlanId:null,frontiers:[{planIds:['solver-one']}],plans:[{planId:'solver-one',candidateId:'candidate-one',eligible:true,constraintsComplete:true,knownSubtotalCents:12345,cashCostCents:null,elapsedSeconds:36000,unknownComponents:['tolls']}]}});
 const automaticSetup=(state,kind='petrol')=>{state.value=advancedCurrent();state.value.journey.energy.vehicle.kind=kind;const {ui,container}=state;ui.setStayAreas(areas(state.value));ui.setHotelQuotes(rates(),query());ui.setHotelQuotes(rates(2),query(2));chooseBoth(container);declareNights(container);};
+test('day-trip action uses zero-night authority without hotel controls or unrequested sources',async()=>controllerTest(async state=>{
+ state.value=advancedCurrent();const area=areas(state.value);area.anchors=[];state.ui.setStayAreas(area);
+ assert.match(state.container.innerHTML,/Day trip options/);assert.doesNotMatch(state.container.innerHTML,/data-overnight-journeys-choice|data-overnight-journeys-assumption|data-overnight-journeys-build/);
+ let captured;state.automatic=async(value,batch)=>{captured=batch;return {...automaticResult(),assessment:{status:'no-feasible',plans:[],completeComparable:false}};};press(state.container,'data-overnight-journeys-automatic');await flush();
+ assert.deepEqual(captured,{overnight:null,fuel:null,existingPlans:[]});assert.equal(state.calls,0);assert.equal(state.published,0);assert.match(state.container.innerHTML,/No option meets these declared limits/);
+}));
+test('day-trip action refuses missing vehicle assumptions and invalid or expired area authority',async()=>controllerTest(async state=>{
+ const area=areas(state.value);area.anchors=[];state.ui.setStayAreas(area);assert.match(state.container.innerHTML,/Check vehicle and departure energy/);let calls=0;state.automatic=async()=>{calls++;return automaticResult();};press(state.container,'data-overnight-journeys-automatic');await flush();assert.equal(calls,0);
+ state.value=advancedCurrent();const bad=areas(state.value);bad.anchors=[];bad.roadIdentity='unrelated';state.ui.setStayAreas(bad);press(state.container,'data-overnight-journeys-automatic');await flush();assert.equal(calls,0);
+ const expired=areas(state.value);expired.anchors=[];state.ui.setStayAreas(expired);state.clock=expired.expiry;state.ui.sync();press(state.container,'data-overnight-journeys-automatic');await flush();assert.equal(calls,0);
+}));
 test('automatic search displays its reviewed pool but an incomplete proof cannot be kept',async()=>controllerTest(async state=>{
  automaticSetup(state);let captured;state.automatic=async(value,batch,options)=>{captured=batch;options.onProgress({completed:1,total:1});return automaticResult();};press(state.container,'data-overnight-journeys-automatic');await flush();assert.equal(state.automaticResults.length,1);assert.equal(state.published,0);assert.equal(captured.fuel,null);assert.deepEqual(captured.existingPlans,[]);assert.match(state.container.innerHTML,/Keep option/);assert.match(state.container.innerHTML,/Cost unconfirmed/);assert.doesNotMatch(state.container.innerHTML,/Recommended/);state.container.listeners.get('click')({target:new FakeButton({'data-overnight-journeys-auto-keep':'candidate-one'})});await flush();assert.equal(state.published,0);
 }));
@@ -245,3 +256,7 @@ test('automatic direct Apply and Keep materialize real chosen evidence with no e
   if(action==='keep')assert.equal(state.published,1);else {assert.equal(state.applied.length,1);assert.ok(state.applied[0].appliedJourney);assert.equal(state.applied[0].energyDraft.stops[1].offers.length,1);assert.equal(state.published,0);if(action==='apply-refused'){assert.match(state.container.innerHTML,/data-overnight-journeys-auto-results/);state.applyResult=true;state.container.listeners.get('click')({target:new FakeButton({'data-overnight-journeys-auto-apply':plan.id})});assert.equal(state.applied.length,2);assert.doesNotMatch(state.container.innerHTML,/data-overnight-journeys-auto-results/);}}
  });
 });
+
+test('zero-night preparation errors point to vehicle and timing rather than hotel selection',async()=>controllerTest(async state=>{
+ automaticSetup(state);const area=areas(state.value);area.anchors=[];state.ui.setStayAreas(area);state.automatic=async()=>{throw new TypeError('invalid');};press(state.container,'data-overnight-journeys-automatic');await flush();assert.match(state.container.innerHTML,/Check selected stops, vehicle and timing/);assert.doesNotMatch(state.container.innerHTML,/Choose every new night and its place/);assert.equal(state.published,0);assert.equal(state.applied.length,0);
+}));

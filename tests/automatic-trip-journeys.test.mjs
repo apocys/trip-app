@@ -10,6 +10,8 @@ import {FUEL_ENERGY_SOURCE} from '../public/fuel-energy.mjs';
 import {EV_ENERGY_SOURCE,retainEvEnergyResults,selectEvEnergySource} from '../public/ev-energy.mjs';
 import {createEvSessionRegistry} from '../server/ev-sessions.mjs';
 import {createEnergyTripService} from '../server/energy-trip.mjs';
+import {createItinerarySearchService} from '../server/itinerary-comparison.mjs';
+import {automaticTripAssessmentRequest} from '../public/automatic-trip-assessment.mjs';
 
 const time=Date.parse('2026-10-02T08:00:00Z'),iso=offset=>new Date(time+offset).toISOString();
 const party={adults:2,children:1,rooms:1},point=(label,x)=>({label:'TEST ONLY '+label,coordinates:[x,48]});
@@ -238,4 +240,59 @@ test('EV declared capacity must independently match retained sessions and the fu
  const full=evSetup({existing:[pause('old-charger',2.8)],candidates:1,stations:1}),stop=full.current.snapshot.stops[0],source=existingEvSource(full,stop);
  full.current.energyDraft.stops[0].offers=Array.from({length:32},(_,i)=>({id:'old-'+i,quantity:'12',from:'12',duration:'10',price:'',sourceMode:'ev-session',compatible:true,eligible:true,extraCost:'0',evSource:source}));full.current.evExpiry=iso(45000);full.current.journey=journeyRequestFromDraft(full.current.snapshot,'ev',full.current.snapshot.stops,full.current.energyDraft,{...full.current.settings,schedule:full.current.schedule,stops:full.current.snapshot.stops});full.current.journey.energy.routeIds=['base-road'];
  const second=harness(full);delete second.dependencies.planFuelPurchases;await assert.rejects(prepareAutomaticTripJourneys(full.current,full.batch,second.dependencies),/limit/);assert.equal(second.roads,0);
+});
+function sameDay(value){value.batch.overnight=null;return value;}
+test('same-day null overnight retains one fresh no-source base with no hotel or road request',async t=>{
+ t.mock.method(Date,'now',()=>time);
+ for(const value of [sameDay(setup({pumps:0})),sameDay(evSetup({stations:0}))]){
+  const before=structuredClone({current:value.current,batch:value.batch}),run=harness(value);delete run.dependencies.planFuelPurchases;
+  const result=await prepareAutomaticTripJourneys(value.current,value.batch,run.dependencies);
+  assert.deepEqual({current:value.current,batch:value.batch},before);assert.equal(result.plans.length,1);assert.equal(run.roads,0);assert.equal(run.prices,0);
+  assert.deepEqual(result.search,{complete:true,candidateCount:1,routedCount:0,feasibleQuantityCount:0,infeasibleQuantityCount:0,hotelCombinationCount:1,stationPoolCount:0,scope:'retained-offer-station-order-gap-universe',expiry:time+900000});
+  assert.equal(result.plans[0].snapshot.result.quoteToken,value.current.snapshot.result.quoteToken);assert.deepEqual(result.plans[0].stays,[]);assert.ok(Object.isFrozen(result));
+ }
+});
+test('same-day petrol and EV enumerate every retained optional station subset and order',async t=>{
+ t.mock.method(Date,'now',()=>time);
+ for(const electric of [false,true])for(const count of [1,2]){
+  const value=sameDay(electric?evSetup({stations:count}):setup({pumps:count})),run=harness(value);if(electric)delete run.dependencies.planFuelPurchases;
+  const result=await prepareAutomaticTripJourneys(value.current,value.batch,run.dependencies),expected=count===1?['','S1']:['','S1','S2','S1|S2','S2|S1'];
+  assert.deepEqual(result.plans.map(signature).sort(),expected.sort());assert.equal(result.search.candidateCount,expected.length);assert.equal(result.search.hotelCombinationCount,1);assert.equal(result.search.routedCount,expected.length-1);assert.equal(run.prices,electric?0:expected.length-1);assert.equal(new Set(result.plans.map(row=>row.id)).size,expected.length);
+ }
+});
+test('same-day insertion gaps retain exact declared breaks, meals, party, budget and rest assumptions',async t=>{
+ t.mock.method(Date,'now',()=>time);const value=sameDay(setup({existing:[pause('meal-stop',2.8)],pumps:2}));
+ value.current.snapshot.meals={version:1,meals:[{stopId:'meal-stop',point:structuredClone(value.current.snapshot.stops[0].point),intent:{meal:'dinner',localDate:'2026-10-02',timeZone:'Europe/Paris',start:'19:00',end:'21:00',minimumMinutes:15}}]};
+ const before=structuredClone(value.current),run=harness(value),result=await prepareAutomaticTripJourneys(value.current,value.batch,run.dependencies);
+ assert.equal(result.search.candidateCount,11);assert.equal(result.search.routedCount,10);assert.equal(result.plans.length,11);
+ const expected=['meal-stop','S1|meal-stop','meal-stop|S1','S2|meal-stop','meal-stop|S2','S1|S2|meal-stop','S1|meal-stop|S2','meal-stop|S1|S2','S2|S1|meal-stop','S2|meal-stop|S1','meal-stop|S2|S1'];
+ assert.deepEqual(result.plans.map(signature).map(value=>value.replaceAll('TEST ONLY ','')).sort(),expected.sort());
+ for(const plan of result.plans){assert.deepEqual(plan.snapshot.meals,before.snapshot.meals);assert.deepEqual(plan.snapshot.stops.find(row=>row.id==='meal-stop'),before.snapshot.stops[0]);assert.deepEqual(plan.schedule.stops.find(row=>row.stopId==='meal-stop'),before.schedule.stops[0]);assert.deepEqual(plan.energyDraft.stops.find(row=>row.id==='meal-stop'),before.energyDraft.stops[0]);assert.deepEqual(plan.settings,before.settings);assert.deepEqual(plan.journey.context.rules,before.journey.context.rules);assert.deepEqual(plan.journey.context.party,party);}
+});
+test('same-day null mode rejects every existing stay and malformed night contract before any source request',async t=>{
+ t.mock.method(Date,'now',()=>time);
+ for(const reservation of ['confirmed','planned']){const existing=stay('retained-night',1,2.8);existing.reservation=reservation;const value=sameDay(setup({existing:[existing]})),run=harness(value);await assert.rejects(prepareAutomaticTripJourneys(value.current,value.batch,run.dependencies),/invalid/);assert.equal(run.roads,0);assert.equal(run.prices,0);}
+ for(const overnight of [undefined,{}, {nights:[]}]){const value=sameDay(setup());value.batch.overnight=overnight;const run=harness(value);await assert.rejects(prepareAutomaticTripJourneys(value.current,value.batch,run.dependencies),/invalid/);assert.equal(run.roads,0);}
+});
+test('same-day source expiry is road-derived and can only shorten with retained evidence',async t=>{
+ t.mock.method(Date,'now',()=>time);const value=sameDay(setup({pumps:0}));delete value.current.sourceExpiry;const run=harness(value),result=await prepareAutomaticTripJourneys(value.current,value.batch,run.dependencies);assert.equal(result.search.expiry,time+900000);
+ const bounded=sameDay(setup({pumps:1}));bounded.current.sourceExpiry=iso(45000);const priced=harness(bounded,{priceExpiry:time+30000}),second=await prepareAutomaticTripJourneys(bounded.current,bounded.batch,priced.dependencies);assert.equal(second.search.expiry,time+30000);
+ for(const mutate of [v=>v.current.snapshot.historical=true,v=>v.current.snapshot.result.quoteExpiresAt=iso(0),v=>v.current.sourceExpiry=iso(0),v=>v.batch.fuel.fuelRecord.sources[0].expiresAt=time]){const bad=sameDay(setup({pumps:1}));mutate(bad);const failed=harness(bad);await assert.rejects(prepareAutomaticTripJourneys(bad.current,bad.batch,failed.dependencies));assert.equal(failed.roads,0);assert.equal(failed.prices,0);}
+});
+test('same-day cancels or rejects changes during routing and bounds the full universe before requests',async t=>{
+ t.mock.method(Date,'now',()=>time);
+ for(const reason of ['cancel','profile','source','expiry']){const value=sameDay(setup({pumps:2})),controller=new AbortController(),run=harness(value,{onRoad:({index,setClock})=>{if(index!==1)return;if(reason==='cancel')controller.abort();if(reason==='profile')value.current.energyDraft.initial='8';if(reason==='source')value.batch.fuel.fuelRecord.sources[0].priceMilliEurosPerLitre++;if(reason==='expiry')setClock(time+600000);}});run.dependencies.signal=controller.signal;await assert.rejects(prepareAutomaticTripJourneys(value.current,value.batch,run.dependencies));assert.equal(run.roads,1);assert.equal(run.prices,0);}
+ for(const electric of [false,true]){const value=sameDay(electric?evSetup({existing:[pause('A',2.6),pause('B',2.7),pause('C',2.8)]}):setup({existing:[pause('A',2.6),pause('B',2.7),pause('C',2.8)]})),run=harness(value);await assert.rejects(prepareAutomaticTripJourneys(value.current,value.batch,run.dependencies),/searchLimit/);assert.equal(run.roads,0);assert.equal(run.prices,0);}
+});
+test('same-day generated base reaches the existing private kernel with exact retained meal timing and unknown costs',async t=>{
+ t.mock.method(Date,'now',()=>time);const value=sameDay(setup({existing:[pause('meal-stop',2.8)],pumps:0})),route=value.current.snapshot.result.routes[0];
+ route.durationSeconds=7200;route.legs.forEach(row=>{row.durationSeconds=3600;});value.current.energyDraft.initial='20';project(value.current);
+ value.current.snapshot.meals={version:1,meals:[{stopId:'meal-stop',point:structuredClone(value.current.snapshot.stops[0].point),intent:{meal:'lunch',localDate:'2026-10-02',timeZone:'Europe/Paris',start:'10:00',end:'11:00',minimumMinutes:15}}]};
+ const run=harness(value),generated=await prepareAutomaticTripJourneys(value.current,value.batch,run.dependencies),request=automaticTripAssessmentRequest(generated.plans,{now:time});
+ assert.deepEqual(request.candidates[0].journey.context.meals,value.current.snapshot.meals);
+ const snapshot=generated.plans[0].snapshot,entry={request:{origin:snapshot.origin,destination:snapshot.destination,waypoints:snapshot.result.waypoints},routes:snapshot.result.routes,result:snapshot.result,expiresAt:generated.search.expiry};
+ const assessment=await createItinerarySearchService({now:()=>time,getRouteEntry:()=>entry}).compare(request);
+ assert.equal(assessment.plans.length,1);assert.equal(assessment.fullProductReady,false);assert.equal(assessment.totalTripCostCents,null);assert.ok(assessment.plans[0].unknownComponents.length);
+ assert.deepEqual(assessment.plans[0].timingRows[0].mealTiming,{status:'fits',startInstant:'2026-10-02T08:00:00.000Z',endInstant:'2026-10-02T08:20:00.000Z',timingOnly:true});assert.equal(run.roads,0);assert.equal(run.prices,0);
+ const conflicting=structuredClone(request);conflicting.candidates[0].journey.context.meals.meals[0].intent.start='10:30';const outside=await createItinerarySearchService({now:()=>time,getRouteEntry:()=>entry}).compare(conflicting);assert.equal(outside.status,'no-feasible');assert.deepEqual(outside.plans,[]);
 });

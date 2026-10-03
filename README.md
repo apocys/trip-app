@@ -1,6 +1,6 @@
 # Miloroute
 
-Automatic trip options now include retained whole EV sessions plus new overnight stays. Confirm a compatible battery/model, rest and fees, then compare the bounded complete candidate set. Session quantities stay fixed; exact arrival SOC and unknown charging fees/tariffs remain explicit. See [automatic trips](docs/AUTOMATIC-TRIPS.md).
+Automatic trip options now support routes without a stay as well as new overnight stays, with retained fuel or whole EV session choices. Confirm vehicle, starting energy, timing, rest and fees, then compare the bounded complete candidate set. Session quantities stay fixed; exact arrival SOC and unknown charging fees/tariffs remain explicit. See [automatic trips](docs/AUTOMATIC-TRIPS.md).
 
 **Automatic trip options:** combine retained hotel offers with optional zero, one or two refills, both station orders and every supported placement. A one-night/two-hotel/two-station search assesses all 22 whole routes together, then presents up to three compact review cards. Unknown costs stay labelled; Keep and Apply remain separate. [Contract and limits](docs/AUTOMATIC-TRIPS.md).
 
@@ -137,6 +137,7 @@ PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node scripts/mobile-bro
 PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node scripts/live-browser-check.mjs
 PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node scripts/stops-browser-check.mjs
 PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node scripts/overnight-trip-e2e.mjs
+PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs QA_OUTPUT_DIR=work/qa-same-day node scripts/same-day-trip-e2e.mjs
 PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node scripts/roads-stays-trip-e2e.mjs
 PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node scripts/fuel-browser-check.mjs
 PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node scripts/discovery-focus-e2e.mjs
@@ -176,3 +177,5 @@ Fresh hotel results can prepare up to three full trip alternatives for the same 
 - [Foreground GPS reliability and physical-device limits](docs/GPS.md).
 
 [Reusable profile defaults](docs/TRAVELLER-PROFILES.md) now include daily lunch/dinner windows, fuel grade, EV connector/minimum-power search filters and qualifying rest rules. Explicit reuse preserves trip addresses and commitments, clears starting energy and stale comparisons, and makes no provider search. Complete Easy/one-click generation remains on the [roadmap](docs/EXPERIENCE-ROADMAP.md).
+
+[Routes without a stay](docs/AUTOMATIC-TRIPS.md#routes-without-a-stay) now compare the current source road with selected fuel/EV choices. Cards preserve meal/break constraints, show addresses and support reviewed direct Apply and ordered navigation handoff. Fresh automatic discovery remains on the roadmap; [verification and limits](docs/DELIVERY.md#automatic-trips-without-a-stay--3-october-2026).
