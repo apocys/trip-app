@@ -1,0 +1,75 @@
+{
+  "status": "pass",
+  "checkedAt": "2026-10-03T22:18:31.219Z",
+  "scope": "TEST ONLY visible local declarations and actual fresh private assessment; no authentic prices, GPS, booking or receiving navigation app",
+  "checks": [
+    {
+      "name": "Visible vehicle review opens in Easy without supplier work or silently enabling energy",
+      "result": "pass"
+    },
+    {
+      "name": "Invalid history keeps the local declaration uncommitted and focuses its exact visible field",
+      "result": "pass"
+    },
+    {
+      "name": "Valid explicit Save continues to fresh stop planning without retained-source prerequisites or new road work",
+      "result": "pass"
+    },
+    {
+      "name": "Visible declarations reach actual private energy/driving assessment and only the reviewed trip is applied",
+      "result": "pass"
+    },
+    {
+      "name": "Cancel preserves committed departure energy and opens no supplier dialog",
+      "result": "pass"
+    },
+    {
+      "name": "EN/FR 320/390 local vehicle review keeps edited declarations and 44px actions without overflow",
+      "result": "pass"
+    },
+    {
+      "name": "Offline revokes local continuation without publishing or requesting a trip",
+      "result": "pass"
+    },
+    {
+      "name": "Held stop preparation disables vehicle review and delivers one dialog before local review is allowed",
+      "result": "pass"
+    }
+  ],
+  "screenshots": [
+    "guided-inputs-entry-en-320.png",
+    "guided-inputs-entry-en-390.png",
+    "guided-inputs-entry-fr-320.png",
+    "guided-inputs-entry-fr-390.png",
+    "guided-inputs-en-320.png",
+    "guided-inputs-top-en-320.png",
+    "guided-inputs-en-390.png",
+    "guided-inputs-top-en-390.png",
+    "guided-inputs-fr-320.png",
+    "guided-inputs-top-fr-320.png",
+    "guided-inputs-fr-390.png",
+    "guided-inputs-top-fr-390.png"
+  ],
+  "sourceHashes": {
+    "public/app.js": "e30e366b6dc5d218e082d455950bafd99f2175190cceee643a8c43f596bcfc7c",
+    "public/index.html": "dbaeb68f196af729b310b4167f0b7c99d7a0c2539a47b62a487ea0785363c198",
+    "public/trip-input-review-ui.mjs": "bcdc60e8411f8e1e824fd49f4e9cbb4001e4f914abfed2fcf221d9b26c88cafd",
+    "public/trip-input-review-i18n.mjs": "10f77e5eca08d85763d4d6cb3ad2dec37defb8d1487df5233c7b11f466e82868",
+    "public/trip-input-review.css": "d742136561b0f4adb1f53f8729ec66348b8e019d854b82e84bcbad5063597526",
+    "public/guided-trip-i18n.mjs": "ffa0281f94ff4c1dbe539324bcf63e5a5f5cda79255b9207c312d6fd7622ede1",
+    "public/trip-interface.css": "9a26ce5cb4e6c1c47b80611e9e59bdaa47e38c30b5511ea8058500e65cc1f2a3",
+    "public/sw.js": "fdfd3ced66c6f0dbc08ecdbc825376a5d0247b5632f6f75348f51f902ad1090f"
+  },
+  "verifiedSourceHashes": {
+    "public/app.js": "e30e366b6dc5d218e082d455950bafd99f2175190cceee643a8c43f596bcfc7c",
+    "public/index.html": "dbaeb68f196af729b310b4167f0b7c99d7a0c2539a47b62a487ea0785363c198",
+    "public/trip-input-review-ui.mjs": "bcdc60e8411f8e1e824fd49f4e9cbb4001e4f914abfed2fcf221d9b26c88cafd",
+    "public/trip-input-review-i18n.mjs": "10f77e5eca08d85763d4d6cb3ad2dec37defb8d1487df5233c7b11f466e82868",
+    "public/trip-input-review.css": "d742136561b0f4adb1f53f8729ec66348b8e019d854b82e84bcbad5063597526",
+    "public/guided-trip-i18n.mjs": "ffa0281f94ff4c1dbe539324bcf63e5a5f5cda79255b9207c312d6fd7622ede1",
+    "public/trip-interface.css": "9a26ce5cb4e6c1c47b80611e9e59bdaa47e38c30b5511ea8058500e65cc1f2a3",
+    "public/sw.js": "fdfd3ced66c6f0dbc08ecdbc825376a5d0247b5632f6f75348f51f902ad1090f"
+  },
+  "gps": 0,
+  "errors": []
+}

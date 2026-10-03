@@ -1,0 +1,18 @@
+{
+  "score": 93,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "At 320x700, departure controls scroll within the compact panel while Plan remains visible."
+  ],
+  "suggestions": [],
+  "reasoning": "EN/FR short-screen entry retains readable 44px controls and the primary action. Returned 320/390 reviews leave starting energy unknown and use the established fixed Continue footer.",
+  "reference_images": [
+    "docs/assets/guided-inputs-entry-fr-320.png"
+  ],
+  "generated_screenshot": "work/qa-guided-profile-return/guided-profile-return-fr-320.png",
+  "threshold": 90,
+  "next_actions": [
+    "Retain controlled visual acceptance; uncoached traveller validation remains open."
+  ]
+}

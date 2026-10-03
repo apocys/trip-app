@@ -1,0 +1,119 @@
+{
+  "status": "pass",
+  "checkedAt": "2026-10-03T22:23:36.945Z",
+  "scope": "TEST ONLY local profile, visible declarations and actual private assessment; no authentic prices, GPS, booking or navigation app",
+  "checks": [
+    {
+      "name": "Explicit saved-profile reuse returns to one fresh Easy review with exact places/time and no supplier request",
+      "result": "pass"
+    },
+    {
+      "name": "Reused profile cannot substitute starting energy or driving history for this departure",
+      "result": "pass"
+    },
+    {
+      "name": "Returning traveller continues through actual private assessment, three alternatives and explicit Apply",
+      "result": "pass"
+    },
+    {
+      "name": "Short 320x700 Easy form keeps Plan clickable while departure fields remain reachable by scrolling",
+      "result": "pass"
+    },
+    {
+      "name": "EN/FR 320/390 returned review keeps reusable fields, fresh starting energy and 44px controls",
+      "result": "pass"
+    },
+    {
+      "name": "Cancelled profile opening cannot resume review on unrelated later reuse",
+      "result": "pass"
+    },
+    {
+      "name": "Saving reusable preferences alone does not apply them or resume trip planning",
+      "result": "pass"
+    },
+    {
+      "name": "Changed stored profile requires another deliberate Use before returning with its reviewed declarations",
+      "result": "pass"
+    },
+    {
+      "name": "Offline profile reuse does not regain authority to continue source planning",
+      "result": "pass"
+    },
+    {
+      "name": "Same-kind profile reuse clears saved and unsaved starting energy while preserving this trip committed history",
+      "result": "pass"
+    },
+    {
+      "name": "Fuel to EV reuse returns with new units and cleared incompatible departure/history assumptions",
+      "result": "pass"
+    },
+    {
+      "name": "Changed road inputs revoke the profile-return intent without a new road or supplier request",
+      "result": "pass"
+    },
+    {
+      "name": "Native Escape cancels the return intent and later ordinary profile reuse stays ordinary",
+      "result": "pass"
+    },
+    {
+      "name": "Held profile-triggered stop refresh returns after changed party/driving limits without supplier fan-out",
+      "result": "pass"
+    },
+    {
+      "name": "Held profile-triggered stop refresh revokes return on cancel without supplier fan-out",
+      "result": "pass"
+    },
+    {
+      "name": "Held profile-triggered stop refresh revokes return on changed without supplier fan-out",
+      "result": "pass"
+    },
+    {
+      "name": "Held profile-triggered stop refresh revokes return on offline without supplier fan-out",
+      "result": "pass"
+    },
+    {
+      "name": "Held profile-triggered stop refresh revokes return on reopened without supplier fan-out",
+      "result": "pass"
+    },
+    {
+      "name": "Held profile-triggered stop refresh revokes return on view without supplier fan-out",
+      "result": "pass"
+    },
+    {
+      "name": "Held profile-triggered stop refresh revokes return on expired without supplier fan-out",
+      "result": "pass"
+    }
+  ],
+  "screenshots": [
+    "guided-profile-return-en-320.png",
+    "guided-profile-return-en-390.png",
+    "guided-profile-return-fr-320.png",
+    "guided-profile-return-fr-390.png"
+  ],
+  "sourceHashes": {
+    "public/app.js": "e30e366b6dc5d218e082d455950bafd99f2175190cceee643a8c43f596bcfc7c",
+    "public/trip-input-review-ui.mjs": "bcdc60e8411f8e1e824fd49f4e9cbb4001e4f914abfed2fcf221d9b26c88cafd",
+    "public/traveller-profile-ui.mjs": "47e72066bd9ede61acdf662c75c110847280f52f87010db36d39f7808e3d1a6f",
+    "public/traveller-profile-i18n.mjs": "4897abdd6977d4f9a1d653617a73e0727bb100b2c244f547b70af9f625b88b7a",
+    "public/traveller-profile.css": "fefb08626410add4b8bdeed22690d920c6add1e77ca4b1e691cbdb3b4d326e4d",
+    "public/traveller-profiles.mjs": "d797cbb5a6cff01057b48857e77fa31bd311d502da9c744485e55808652bf302",
+    "public/energy-plan-ui.mjs": "ebcf1a5fc703cf5d3c815b385609d08d96ad45d99704fc55d1f231f6c22bf03a",
+    "public/sw.js": "fdfd3ced66c6f0dbc08ecdbc825376a5d0247b5632f6f75348f51f902ad1090f",
+    "public/trip-interface.css": "9a26ce5cb4e6c1c47b80611e9e59bdaa47e38c30b5511ea8058500e65cc1f2a3",
+    "scripts/guided-profile-browser-check.mjs": "2eb9099ba0f5b4cdf6ce3c260c7448fc298669904cfc2d8fc3d472f1a624921f"
+  },
+  "verifiedSourceHashes": {
+    "public/app.js": "e30e366b6dc5d218e082d455950bafd99f2175190cceee643a8c43f596bcfc7c",
+    "public/trip-input-review-ui.mjs": "bcdc60e8411f8e1e824fd49f4e9cbb4001e4f914abfed2fcf221d9b26c88cafd",
+    "public/traveller-profile-ui.mjs": "47e72066bd9ede61acdf662c75c110847280f52f87010db36d39f7808e3d1a6f",
+    "public/traveller-profile-i18n.mjs": "4897abdd6977d4f9a1d653617a73e0727bb100b2c244f547b70af9f625b88b7a",
+    "public/traveller-profile.css": "fefb08626410add4b8bdeed22690d920c6add1e77ca4b1e691cbdb3b4d326e4d",
+    "public/traveller-profiles.mjs": "d797cbb5a6cff01057b48857e77fa31bd311d502da9c744485e55808652bf302",
+    "public/energy-plan-ui.mjs": "ebcf1a5fc703cf5d3c815b385609d08d96ad45d99704fc55d1f231f6c22bf03a",
+    "public/sw.js": "fdfd3ced66c6f0dbc08ecdbc825376a5d0247b5632f6f75348f51f902ad1090f",
+    "public/trip-interface.css": "9a26ce5cb4e6c1c47b80611e9e59bdaa47e38c30b5511ea8058500e65cc1f2a3",
+    "scripts/guided-profile-browser-check.mjs": "2eb9099ba0f5b4cdf6ce3c260c7448fc298669904cfc2d8fc3d472f1a624921f"
+  },
+  "gps": 0,
+  "errors": []
+}

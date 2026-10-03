@@ -86,7 +86,7 @@ export function createTripInputReview({container,dialog,getLanguage,getInput,get
   const button=event.target instanceof Element?event.target.closest('button'):null;if(!button||button.disabled)return;
   if(button.hasAttribute('data-trip-review-open'))open();
   else if(button.hasAttribute('data-trip-review-close'))close();
-  else if(button.hasAttribute('data-trip-review-profile')){close();onProfile?.();}
+  else if(button.hasAttribute('data-trip-review-profile')){const requestedPurpose=purpose;close();onProfile?.({purpose:requestedPurpose});}
   else if(button.hasAttribute('data-trip-review-edit')){const panel=button.getAttribute('data-trip-review-edit'),path=button.getAttribute('data-trip-review-path');close();onEdit(panel,path);}
  }
  const input=event=>{const field=event.target;if(field?.hasAttribute('data-trip-review-field')){field.removeAttribute('aria-invalid');errors=errors.filter(name=>name!==field.getAttribute('data-trip-review-field'));status='';}};

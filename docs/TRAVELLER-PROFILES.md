@@ -2,6 +2,8 @@
 
 Implemented **2 October 2026**, with reusable meal, fuel/charging and rest defaults added **3 October 2026**. A single, named profile is saved on this browser/app origin and device. Open it from the people icon beside the map-pin actions or **Saved**, which remains reachable while editing the energy sheet. Reuse is explicit; reloading the app does not apply a profile automatically. This is the reusable-settings stage of [the experience roadmap](EXPERIENCE-ROADMAP.md), not Easy mode or one-click trip generation.
 
+The [returning-profile stage](GUIDED-PROFILE.md) now returns explicit reuse from the Easy trip check to fresh departure declarations. It waits for profile-triggered stop-context refresh and revokes stale returns. The original storage/privacy contract below remains unchanged.
+
 ## What travellers can do
 
 1. Set party, rooms, driving/rest interval, trip/stay budgets, food and stay needs in Trip options.

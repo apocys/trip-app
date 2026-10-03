@@ -7,13 +7,13 @@ import {travellerProfileMessages} from '../public/traveller-profile-i18n.mjs';
 
 const key='miloroute.traveller-profile.v1';
 const base=()=>normalizeTravellerProfile({name:'Family',party:{adults:2,children:0,rooms:1},vehicle:{kind:'ev',energy:{}},preferences:{totalBudgetCents:null,maxDailyDrivingHours:6,maxContinuousDrivingMinutes:120,overnightBudgetCents:14000,foodPreferences:[],requiredAmenities:[],requireEvCharging:false}});
-function setup(t,profile,{saved=null}={}){
+function setup(t,profile,{saved=null,onApply}={}){
  const global=(key,value)=>{const descriptor=Object.getOwnPropertyDescriptor(globalThis,key);Object.defineProperty(globalThis,key,{configurable:true,writable:true,value});t.after(()=>{if(descriptor)Object.defineProperty(globalThis,key,descriptor);else delete globalThis[key];});};
  const values=new Map(),storage={getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v),removeItem:k=>values.delete(k)};global('localStorage',storage);global('document',{activeElement:null});
  if(saved)saveTravellerProfile(saved,storage);
  class Node{constructor(attributes={}){this.attributes=attributes;this.handlers=new Map();this.value='';this.checked=false;this.open=false;this.focuses=0;}hasAttribute(key){return Object.hasOwn(this.attributes,key);}getAttribute(key){return this.attributes[key]??null;}setAttribute(key,value){this.attributes[key]=value;}closest(){return this;}addEventListener(key,handler){this.handlers.set(key,handler);}removeEventListener(key){this.handlers.delete(key);}focus(){this.focuses++;document.activeElement=this;}fire(key,event={}){this.handlers.get(key)?.({target:this,...event});}}
  global('Element',Node);const nodes=new Map(),button=new Node(),dialog=new Node();dialog.querySelector=selector=>nodes.get(selector)??null;dialog.contains=node=>[...nodes.values()].includes(node);dialog.replaceChildren=()=>{nodes.clear();dialog.innerHTML='';};dialog.showModal=()=>{dialog.open=true;};dialog.close=()=>{dialog.open=false;};
- let language='en',applied=0;const feedback=[],controller=createTravellerProfile({buttons:[button],dialog,getLanguage:()=>language,getCurrent:()=>structuredClone(profile),onApply:()=>{applied++;return true;},onEditOptions:()=>{},onFeedback:text=>feedback.push(text)});
+ let language='en',applied=0;const feedback=[],controller=createTravellerProfile({buttons:[button],dialog,getLanguage:()=>language,getCurrent:()=>structuredClone(profile),onApply:profile=>{applied++;return onApply?onApply(profile):true;},onEditOptions:()=>{},onFeedback:text=>feedback.push(text)});
  const field=(path,value)=>{const node=new Node({'data-profile-default':path});node.value=value;nodes.set(`[data-profile-default="${path}"]`,node);return node;};
  const toggle=(name,checked)=>{const node=new Node({'data-profile-default-enabled':name});node.checked=checked;nodes.set(`[data-profile-default-enabled="${name}"]`,node);return node;};
  const submit=()=>dialog.fire('submit',{target:{matches:selector=>selector==='[data-profile-form]'},preventDefault(){}});
@@ -44,4 +44,42 @@ test('profile translations expose exactly matching EN and FR defaults keys',()=>
 test('legacy callback without energy remains editable and creates an energy sidecar only for mounted fields',t=>{
  const current=base();delete current.vehicle.energy;const f=setup(t,current);f.button.fire('click');f.name('Legacy');f.submit();assert.equal(Object.hasOwn(readTravellerProfile(f.storage).vehicle,'energy'),false);
  f.button.fire('click');const input=f.energy('capacity','55');input.focus();f.setLanguage('fr');assert.doesNotThrow(()=>f.controller.render());assert.equal(document.activeElement,input);f.submit();const result=readTravellerProfile(f.storage);assert.equal(result.vehicle.energy.capacity,'55');assert.equal(result.vehicle.energy.reserve,'');f.controller.destroy();
+});
+
+function action(f,name){f.dialog.fire('click',{target:new Element({[`data-profile-${name}`]:''})});}
+test('deliberate profile reuse continues once after apply, closed dialog, rendered state and feedback',t=>{
+ const current=base(),f=setup(t,current,{saved:current});let continued=0;
+ f.controller.open({onApplied:()=>{continued++;assert.equal(f.applied(),1);assert.equal(f.dialog.open,false);assert.match(f.button.innerHTML,/Family/);assert.deepEqual(f.feedback,[travellerProfileMessages.en.applied]);}});
+ action(f,'use');assert.equal(continued,1);f.button.fire('click');action(f,'use');assert.equal(continued,1);f.controller.destroy();
+});
+test('changed saved profile requires a second deliberate Use before continuing',t=>{
+ const current=base(),f=setup(t,current,{saved:current});let continued=0;f.controller.open({onApplied:()=>continued++});
+ saveTravellerProfile({...current,name:'Updated'},f.storage);action(f,'use');assert.equal(f.applied(),0);assert.equal(continued,0);assert.equal(f.dialog.open,true);assert.match(f.dialog.innerHTML,/Updated/);
+ action(f,'use');assert.equal(f.applied(),1);assert.equal(continued,1);f.controller.destroy();
+});
+test('failed apply never continues or closes and cancellation clears pending continuation',t=>{
+ const current=base();let applySucceeds=false;const f=setup(t,current,{saved:current,onApply:()=>applySucceeds});let continued=0;f.controller.open({onApplied:()=>continued++});
+ action(f,'use');assert.equal(continued,0);assert.equal(f.dialog.open,true);assert.ok(f.dialog.innerHTML.includes(travellerProfileMessages.en.applyFailed));
+ action(f,'close');applySucceeds=true;f.controller.open();action(f,'use');assert.equal(continued,0);f.controller.destroy();
+});
+for(const exit of ['close','cancel','native-close','save','delete','options','destroy'])test(`${exit} does not continue and clears callbacks before ordinary reopen`,t=>{
+ const current=base(),f=setup(t,current,{saved:current});let continued=0;f.controller.open({onApplied:()=>continued++});
+ if(exit==='cancel')f.dialog.fire('cancel');else if(exit==='native-close'){f.dialog.close();f.dialog.fire('close');}else if(exit==='save'){f.name('Family');f.submit();}else if(exit==='destroy')f.controller.destroy();else action(f,exit);
+ assert.equal(continued,0);if(exit!=='destroy'){saveTravellerProfile(current,f.storage);f.controller.open();action(f,'use');assert.equal(continued,0);f.controller.destroy();}else{f.controller.open({onApplied:()=>continued++});assert.equal(f.dialog.open,false);}
+});
+test('delayed native close from a prior session cannot clear a newly opened continuation',t=>{
+ const current=base(),f=setup(t,current,{saved:current});let stale=0,fresh=0;f.controller.open({onApplied:()=>stale++});action(f,'close');
+ f.controller.open({onApplied:()=>fresh++});f.dialog.fire('close');action(f,'use');assert.equal(stale,0);assert.equal(fresh,1);f.controller.destroy();
+});
+test('onApply reopening the profile invalidates the previous continuation',t=>{
+ const current=base();let f;f=setup(t,current,{saved:current,onApply:()=>{f.controller.open();return true;}});let continued=0;f.controller.open({onApplied:()=>continued++});action(f,'use');assert.equal(continued,0);assert.equal(f.dialog.open,true);f.controller.destroy();
+});
+test('feedback reopening the profile cannot invoke a stale applied continuation',t=>{
+ const current=base(),f=setup(t,current,{saved:current});let continued=0;f.feedback.push=()=>{f.controller.open();};f.controller.open({onApplied:()=>continued++});action(f,'use');assert.equal(continued,0);assert.equal(f.dialog.open,true);f.controller.destroy();
+});
+
+test('a successful continuation may open a new profile session despite the queued native close event',t=>{
+ const current=base(),f=setup(t,current,{saved:current});let first=0,second=0;
+ f.controller.open({onApplied:()=>{first++;assert.equal(f.dialog.open,false);f.controller.open({onApplied:()=>second++});}});action(f,'use');assert.equal(first,1);assert.equal(f.dialog.open,true);
+ f.dialog.fire('close');action(f,'use');assert.equal(first,1);assert.equal(second,1);f.controller.destroy();
 });

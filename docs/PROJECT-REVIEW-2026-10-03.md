@@ -61,7 +61,7 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 
 ### R02 — Make Easy a guided traveller journey
 
-- **Priority:** P1 · next. **Status:** [first guided](GUIDED-TRIP.md) and [visible vehicle/departure](GUIDED-INPUTS.md) stages delivered; full journey and traveller acceptance open.
+- **Priority:** P1 · next. **Status:** [first guided](GUIDED-TRIP.md) and [visible vehicle/departure](GUIDED-INPUTS.md) and [profile return](GUIDED-PROFILE.md) stages delivered; full journey and traveller acceptance open.
 - **Finding:** Easy currently hides specialist panels, but the underlying source and validation journey can still require several dialogs and advanced declarations. A simpler first screen does not establish a simple completed trip.
 - **Proposed work:** Use one guided flow: exact locations → departure/party/vehicle → plan → change a stop → save/navigate. Ask only necessary missing questions inline. Reuse confirmed preferences and derive source-backed values; expose editable assumptions and exceptions without pretending they are facts.
 - **Acceptance:** Fresh and returning users can generate an appropriately qualified plan without hunting through Customize. Errors focus the exact field and preserve the trip. Departure energy and actual driving history remain trip-specific.
@@ -157,7 +157,7 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 
 ### R14 — Profile freshness, saved trips and one refresh action
 
-- **Priority:** P1 · continuity. **Status:** approved; acceptance open.
+- **Priority:** P1 · continuity. **Status:** [local profile confirmation stage delivered](GUIDED-PROFILE.md); Recheck trip and full continuity acceptance open.
 - **Finding:** Reusable preferences help, but current energy, date, party and driving history can change. Quotes expire; private state can disappear on server restart. Saved historical plans are not current bookings.
 - **Proposed work:** Use a compact per-trip confirmation and editable saved-profile chips. Offer one explicit Recheck trip action that preserves user edits/reservations and explains material changes. Design recovery for weak signal, restart, app switching and unavailable storage.
 - **Acceptance:** Old SOC/history never silently become current. Changed vehicle clears incompatible assumptions. Expired evidence cannot Apply; refresh does not loop paid calls or replace locked reservations. Local deletion and unsaved-work recovery are understandable.

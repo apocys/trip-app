@@ -7,7 +7,9 @@ const fields=['capacity','reserve','consumption','minimum','timeValue','maxExtra
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /** One deliberate local profile; opening, saving and reuse never discover providers. */
 export function createTravellerProfile({buttons,dialog,getLanguage,getCurrent,onApply,onEditOptions,onFeedback}){
- let saved=readTravellerProfile(),candidate=null,statusKey='';
+ let saved=readTravellerProfile(),candidate=null,statusKey='',onApplied=null,generation=0,destroyed=false;
+ const clearContinuation=()=>{onApplied=null;generation++;};
+ const close=()=>{clearContinuation();dialog.close();};
  const t=key=>travellerProfileMessages[getLanguage()==='fr'?'fr':'en'][key];
  const money=cents=>new Intl.NumberFormat(getLanguage()==='fr'?'fr-FR':'en-IE',{style:'currency',currency:'EUR',maximumFractionDigits:2}).format(cents/100);
  function capture(){
@@ -63,23 +65,30 @@ export function createTravellerProfile({buttons,dialog,getLanguage,getCurrent,on
   dialog.innerHTML=`<div class="panel-heading"><h2 id="traveller-profile-title">${escape(t('title'))}</h2><button type="button" class="round-button" data-profile-close aria-label="${escape(t('close'))}">${icon('close')}</button></div>${saved?`<article class="profile-saved"><div class="profile-identity">${icon(saved.vehicle.kind==='ev'?'bolt':'car')}<div><strong>${escape(saved.name)}</strong><small>${escape(t('local'))}</small></div></div>${summary(saved)}${energyReview(saved,savedEnergyOpen)}${defaultsReview(saved,savedDefaultsOpen)}<p class="field-note">${escape(t('review'))}</p><div class="profile-actions"><button type="button" class="primary-button" data-profile-use>${icon('check')}${escape(t('use'))}</button><button type="button" class="text-button" data-profile-delete>${icon('close')}${escape(t('remove'))}</button></div></article>`:''}${candidate?`<details class="profile-save-panel" data-profile-save-panel ${saveOpen?'open':''}><summary>${icon('save')}<span>${escape(t('current'))}</span>${icon('chevron')}</summary><form data-profile-form><label for="traveller-profile-name">${escape(t('name'))}</label><input id="traveller-profile-name" data-profile-name type="text" maxlength="50" required autocomplete="off" value="${escape(candidate.name)}" placeholder="${escape(t('nameHint'))}">${summary(candidate)}<button type="button" class="secondary-button" data-profile-options>${icon('settings')}${escape(t('options'))}</button><details class="profile-energy-panel" data-profile-energy-panel ${energyOpen?'open':''}><summary>${icon(candidate.vehicle.kind==='ev'?'bolt':'fuel')}<span>${escape(t('energy'))}</span>${icon('chevron')}</summary><p class="field-note">${escape(t('optional'))}</p><div class="profile-energy-grid">${fields.map(key=>`<label for="profile-energy-${key}"><span>${escape(t(key))}${['capacity','reserve','consumption','minimum'].includes(key)?' · '+escape(t(candidate.vehicle.kind==='ev'?'kwh':'litres')):''}</span><input id="profile-energy-${key}" type="text" maxlength="14" inputmode="${key==='maxExtra'?'numeric':'decimal'}" data-profile-energy="${key}" value="${escape(candidate.vehicle.energy?.[key]??'')}"></label>`).join('')}</div></details><p class="field-note">${escape(t('energyNote'))}</p>${defaultsEditor(candidate,defaultsOpen)}<button type="submit" class="primary-button" data-profile-save>${icon('save')}${escape(t('save'))}</button></form></details>`:`<button type="button" class="secondary-button" data-profile-options>${icon('settings')}${escape(t('options'))}</button>`}<p class="field-note profile-privacy">${icon('lock')}${escape(t('scope'))}</p><p data-profile-status role="status" aria-live="polite">${escape(statusKey?t(statusKey):'')}</p>`;
   if(focused)dialog.querySelector(focused==='data-profile-name'?'[data-profile-name]':`[${focused}="${escape(focusValue)}"]`)?.focus({preventScroll:true});
  }
- function open(){saved=readTravellerProfile();statusKey='';try{candidate=getCurrent();}catch{candidate=null;statusKey='invalid';if(!saved){onEditOptions();onFeedback(t('invalid'));return;}}if(candidate)candidate.name=saved?.name??'';dialog.replaceChildren();render();dialog.showModal();dialog.querySelector(saved?'[data-profile-use]':'[data-profile-name]')?.focus();}
+ function open(options={}){if(destroyed)return;clearContinuation();onApplied=typeof options?.onApplied==='function'?options.onApplied:null;saved=readTravellerProfile();statusKey='';try{candidate=getCurrent();}catch{candidate=null;statusKey='invalid';if(!saved){clearContinuation();onEditOptions();onFeedback(t('invalid'));return;}}if(candidate)candidate.name=saved?.name??'';dialog.replaceChildren();render();dialog.showModal();dialog.querySelector(saved?'[data-profile-use]':'[data-profile-name]')?.focus();}
  function submit(event){if(!event.target.matches('[data-profile-form]'))return;event.preventDefault();capture();let normalized;
   try{normalized=normalizeTravellerProfile(candidate);}catch{statusKey='invalid';render();return;}
   if(!saveTravellerProfile(normalized)){statusKey='storage';render();return;}
-  saved=normalized;candidate=normalized;statusKey='';dialog.close();render();onFeedback(t('saved'));
+  saved=normalized;candidate=normalized;statusKey='';close();render();onFeedback(t('saved'));
  }
  function click(event){const node=event.target instanceof Element?event.target.closest('button'):null;if(!node)return;
-  if(node.hasAttribute('data-profile-close'))dialog.close();
-  else if(node.hasAttribute('data-profile-options')){dialog.close();onEditOptions();}
+  if(node.hasAttribute('data-profile-close'))close();
+  else if(node.hasAttribute('data-profile-options')){close();onEditOptions();}
   else if(node.hasAttribute('data-profile-use')){
-   const current=readTravellerProfile();if(current&&JSON.stringify(current)!==JSON.stringify(saved)){saved=current;statusKey='changed';render();return;}if(!current||onApply(current)!==true){statusKey='applyFailed';render();return;}
-   saved=current;dialog.close();render();onFeedback(t('applied'));
+   const current=readTravellerProfile();if(current&&JSON.stringify(current)!==JSON.stringify(saved)){saved=current;statusKey='changed';render();return;}
+   const appliedGeneration=generation;
+   if(!current||onApply(current)!==true){if(generation===appliedGeneration){statusKey='applyFailed';render();}return;}
+   if(destroyed||generation!==appliedGeneration)return;
+   const continuation=onApplied;onApplied=null;saved=current;dialog.close();render();onFeedback(t('applied'));
+   if(!destroyed&&generation===appliedGeneration&&!dialog.open)continuation?.();
   }else if(node.hasAttribute('data-profile-delete')){
-   const current=readTravellerProfile();if(current&&JSON.stringify(current)!==JSON.stringify(saved)){saved=current;statusKey='changed';render();return;}if(!clearTravellerProfile()){statusKey='deleteFailed';render();return;}saved=null;statusKey='';dialog.close();render();onFeedback(t('deleted'));
+   const current=readTravellerProfile();if(current&&JSON.stringify(current)!==JSON.stringify(saved)){saved=current;statusKey='changed';render();return;}if(!clearTravellerProfile()){statusKey='deleteFailed';render();return;}saved=null;statusKey='';close();render();onFeedback(t('deleted'));
   }
  }
+ // Native close events may arrive after a new session has already opened.
+ const nativeClose=()=>{if(!dialog.open&&onApplied)clearContinuation();};
+ const cancel=()=>clearContinuation();
  const change=event=>{if(event.target?.hasAttribute('data-profile-default-enabled')){capture();render();}};
- for(const button of buttons)button.addEventListener('click',open);dialog.addEventListener('change',change);dialog.addEventListener('submit',submit);dialog.addEventListener('click',click);render();
- return {open,render,destroy(){for(const button of buttons)button.removeEventListener('click',open);dialog.removeEventListener('change',change);dialog.removeEventListener('submit',submit);dialog.removeEventListener('click',click);dialog.close();}};
+ for(const button of buttons)button.addEventListener('click',open);dialog.addEventListener('change',change);dialog.addEventListener('submit',submit);dialog.addEventListener('click',click);dialog.addEventListener('cancel',cancel);dialog.addEventListener('close',nativeClose);render();
+ return {open,render,destroy(){destroyed=true;clearContinuation();for(const button of buttons)button.removeEventListener('click',open);dialog.removeEventListener('change',change);dialog.removeEventListener('submit',submit);dialog.removeEventListener('click',click);dialog.removeEventListener('cancel',cancel);dialog.removeEventListener('close',nativeClose);dialog.close();}};
 }

@@ -49,7 +49,7 @@ function harness(context,options={}){
  Object.defineProperty(globalThis,'fetch',{configurable:true,value:()=>{networkCalls++;throw new Error('Unexpected supplier request');}});
  Date.now=()=>{if(nextClockRead){const hook=nextClockRead;nextClockRead=null;return hook();}return clock;};
  const container=new Surface(),dialog=new Surface(),saved=[];
- const ui=createTripInputReview({container,dialog,getLanguage:()=> options.language??'en',getInput:()=>input,getGuard:()=>{guardReads++;return guardHook?guardHook(guardReads):'retained-source-revision';},getAutomaticState:()=>{automaticReads++;return automaticState;},getFreshState:options.omitFreshState?undefined:()=>{freshReads++;return freshHook?freshHook():freshState;},onFreshContinue:()=>freshCalls++,onSave:(prepared,original)=>{if(saveHook&&saveHook(prepared,original)!==true)return false;saved.push({prepared:structuredClone(prepared),original});input.draft=structuredClone(prepared.draft);input.context.schedule=structuredClone(prepared.schedule);return true;},onFindOptions:()=>findCalls++});
+ const ui=createTripInputReview({container,dialog,getLanguage:()=> options.language??'en',getInput:()=>input,getGuard:()=>{guardReads++;return guardHook?guardHook(guardReads):'retained-source-revision';},getAutomaticState:()=>{automaticReads++;return automaticState;},getFreshState:options.omitFreshState?undefined:()=>{freshReads++;return freshHook?freshHook():freshState;},onFreshContinue:()=>freshCalls++,onSave:(prepared,original)=>{if(saveHook&&saveHook(prepared,original)!==true)return false;saved.push({prepared:structuredClone(prepared),original});input.draft=structuredClone(prepared.draft);input.context.schedule=structuredClone(prepared.schedule);return true;},onFindOptions:()=>findCalls++,onProfile:options.onProfile});
  context.after(()=>{ui.destroy();Date.now=originalNow;for(const [name,descriptor]of originals)if(descriptor)Object.defineProperty(globalThis,name,descriptor);else delete globalThis[name];});
  ui.open(options.open);
  return {input,dialog,saved,ui,get findCalls(){return findCalls;},get freshCalls(){return freshCalls;},get freshReads(){return freshReads;},get automaticReads(){return automaticReads;},setFreshState:value=>{freshState=value;},setFreshHook:hook=>{freshHook=hook;},setSaveHook:hook=>{saveHook=hook;},setAutomaticState:value=>{automaticState=value;},get networkCalls(){return networkCalls;},get guardReads(){return guardReads;},setGuardHook:hook=>{guardHook=hook;},atValidation:hook=>{nextClockRead=()=>{hook();return CLOCK;};},setClock:value=>{clock=value;}};
@@ -171,4 +171,13 @@ test('cancel and retained reopen during fresh readiness cannot transfer authorit
 test('fresh retained energy source expiring during readiness prevents continuation',context=>{
  const h=harness(context,{open:{purpose:'fresh'}});h.setFreshHook(()=>{h.setClock(CLOCK+300000);return {ready:true,reason:'ready'};});h.dialog.submit();
  assert.equal(h.saved.length,1);assert.equal(h.freshCalls,0);assert.equal(h.findCalls,0);assert.equal(h.dialog.open,true);
+});
+
+for(const purpose of ['fresh','retained'])test(`saved preferences handoff preserves ${purpose} purpose after closing local review`,context=>{
+ const descriptor=Object.getOwnPropertyDescriptor(globalThis,'Element');
+ class Button{hasAttribute(name){return name==='data-trip-review-profile';}closest(){return this;}}
+ Object.defineProperty(globalThis,'Element',{configurable:true,value:Button});context.after(()=>{if(descriptor)Object.defineProperty(globalThis,'Element',descriptor);else delete globalThis.Element;});
+ let received=null,closed=false;const h=harness(context,{open:{purpose},onProfile:options=>{received=options;closed=!h.dialog.open;}});
+ h.dialog.listeners.get('click')({target:new Button()});
+ assert.deepEqual(received,{purpose});assert.equal(closed,true);assert.equal(h.saved.length,0);assert.equal(h.freshCalls,0);assert.equal(h.findCalls,0);assert.equal(h.networkCalls,0);
 });

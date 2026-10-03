@@ -2,14 +2,14 @@
 
 ## Whole-project review — 3 October 2026 · approved, implementation resumed
 
-**The user approved the review and resumed implementation.** The [detailed whole-project assessment](PROJECT-REVIEW-2026-10-03.md) recommends keeping the experience-led stop planner and external driving apps, then proving a simpler complete journey with authentic sources. Initial address/map UX is promising; novice end-to-end simplicity, real provider completeness and signed release acceptance remain unproven. The review itself changed documentation only. R01 now provides the [current capability matrix](CAPABILITIES.md). The [first guided Easy stage](GUIDED-TRIP.md) advances R02–R03 with verified road-to-stop continuation and compact choices; their full journey and traveller acceptance remain open. The [second R02 stage](GUIDED-INPUTS.md) adds visible vehicle/departure declarations continuing into fresh planning. Other items stay open until their acceptance evidence is recorded.
+**The user approved the review and resumed implementation.** The [detailed whole-project assessment](PROJECT-REVIEW-2026-10-03.md) recommends keeping the experience-led stop planner and external driving apps, then proving a simpler complete journey with authentic sources. Initial address/map UX is promising; novice end-to-end simplicity, real provider completeness and signed release acceptance remain unproven. The review itself changed documentation only. R01 now provides the [current capability matrix](CAPABILITIES.md). The [first guided Easy stage](GUIDED-TRIP.md) advances R02–R03 with verified road-to-stop continuation and compact choices; their full journey and traveller acceptance remain open. The [second R02 stage](GUIDED-INPUTS.md) adds visible vehicle/departure declarations continuing into fresh planning. The [returning-profile stage](GUIDED-PROFILE.md) advances R02/R14 local confirmation. Other items stay open until their acceptance evidence is recorded.
 
 This table is the approved next-work priority overlay. Earlier sections record historical delivery stages; the [capability matrix](CAPABILITIES.md) owns present evidence boundaries. P0 blocks the relevant live feature/launch, not labelled local demonstrations. The detailed report gives the finding, proposed change, acceptance, evidence and dependency sequence for **every** item.
 
 | ID | Priority / gate | Roadmap addition | Status |
 | --- | --- | --- | --- |
 | R01 | P1 · next | [One current capability and evidence matrix](CAPABILITIES.md) | Documentation delivered · acceptance review |
-| R02 | P1 · next | [Make Easy a guided traveller journey](PROJECT-REVIEW-2026-10-03.md) | [First](GUIDED-TRIP.md) and [vehicle/departure](GUIDED-INPUTS.md) stages delivered · full acceptance open |
+| R02 | P1 · next | [Make Easy a guided traveller journey](PROJECT-REVIEW-2026-10-03.md) | [First](GUIDED-TRIP.md) and [vehicle/departure](GUIDED-INPUTS.md) and [profile return](GUIDED-PROFILE.md) stages delivered · full acceptance open |
 | R03 | P1 · next | [One primary action and compact plan comparison](PROJECT-REVIEW-2026-10-03.md) | [First stage delivered](GUIDED-TRIP.md) · full acceptance open |
 | R04 | P0 · recommendation | [Earn the recommended/faster/cheaper labels](PROJECT-REVIEW-2026-10-03.md) | Approved · open |
 | R05 | P0 · live pilot | [Prove one complete authentic itinerary](PROJECT-REVIEW-2026-10-03.md) | Approved · open |
@@ -21,7 +21,7 @@ This table is the approved next-work priority overlay. Earlier sections record h
 | R11 | P0 · provider activation | [Accept suppliers, Google identities and visual rights](PROJECT-REVIEW-2026-10-03.md) | Approved · open |
 | R12 | P1 · experience | [A visual day-by-day itinerary with obvious stop changes](PROJECT-REVIEW-2026-10-03.md) | Approved · open |
 | R13 | P1 · experience | [Simplify ratings, charger cards and trust status](PROJECT-REVIEW-2026-10-03.md) | Approved · open |
-| R14 | P1 · continuity | [Profile freshness, saved trips and one refresh action](PROJECT-REVIEW-2026-10-03.md) | Approved · open |
+| R14 | P1 · continuity | [Profile freshness, saved trips and one refresh action](PROJECT-REVIEW-2026-10-03.md) | [Local profile confirmation stage delivered](GUIDED-PROFILE.md) · refresh/full acceptance open |
 | R15 | P1 · experience | [A travel-day companion and explicit replanning](PROJECT-REVIEW-2026-10-03.md) | Approved · open |
 | R16 | P0 · mobile release | [Verify signed physical phones across lifecycle and fold states](PROJECT-REVIEW-2026-10-03.md) | Approved · open |
 | R17 | P0 · handoff release | [Navigate to the next stop and preserve trip continuity](PROJECT-REVIEW-2026-10-03.md) | Approved · open |
