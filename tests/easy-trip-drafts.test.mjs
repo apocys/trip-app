@@ -215,3 +215,9 @@ test('explicit cleared quote selector preserves the confirmed stay with unknown 
  const assessment=bindEasyTripAssessment(await assessDrafts(value,drafts),drafts,{now:value.clock}).assessment;assert.ok(assessment.candidateContexts.every(context=>context.stayQuotes[0].status==='unknown'&&context.stayQuotes[0].priceCents===null));
  for(const selector of [{unknown:''},{'locked-stay-0':'malformed'}]){const bad=await fixture({stayCount:1,hours:8});bad.input.current.staySelections=selector;await assert.rejects(prepareEasyTripDrafts(bad.input,bad.prepared,bad.deps));assert.equal(bad.calls,0);}
 });
+
+test('explicit proposalLimit bounds complete meal alternatives without weakening source validation',async()=>{
+ for(const limit of [1,2,3]){const value=await fixture({hours:4}),drafts=await prepareEasyTripDrafts(value.input,value.prepared,{...value.deps,proposalLimit:limit});assert.equal(drafts.plans.length,limit);assert.equal(value.calls,limit);assert.ok(drafts.proposals.every(row=>row.mealChoices.length===1));}
+ for(const limit of [0,4,1.5,'1',null]){const value=await fixture({hours:4});await assert.rejects(prepareEasyTripDrafts(value.input,value.prepared,{...value.deps,proposalLimit:limit}),/invalid/);assert.equal(value.calls,0);}
+ const tampered=await fixture({hours:4});tampered.prepared.meals.observations[0].result.context.departureDate='2026-10-04';await assert.rejects(prepareEasyTripDrafts(tampered.input,tampered.prepared,{...tampered.deps,proposalLimit:1}));assert.equal(tampered.calls,0);
+});

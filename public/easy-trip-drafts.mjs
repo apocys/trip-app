@@ -89,9 +89,10 @@ function coveredMeals(preview){
  * declared-break meal windows are covered; hotel dwell is deliberately excluded.
  * @param {{current:any,mealInput:any,areas:any,hotelRecords?:any[]}} input
  * @param {{stays:any,energy:any,meals:any,guests:any,expiry:number}} prepared
- * @param {{route?:(request:any,options:{signal?:AbortSignal})=>Promise<any>,signal?:AbortSignal,isCurrent?:()=>boolean,now?:()=>number,wait?:(milliseconds:number,signal?:AbortSignal)=>Promise<any>,onProgress?:(progress:{completed:number,total:number})=>void}} dependencies
+ * @param {{route?:(request:any,options:{signal?:AbortSignal})=>Promise<any>,signal?:AbortSignal,isCurrent?:()=>boolean,now?:()=>number,wait?:(milliseconds:number,signal?:AbortSignal)=>Promise<any>,onProgress?:(progress:{completed:number,total:number})=>void,proposalLimit?:number}} dependencies
  */
-export async function prepareEasyTripDrafts(input,prepared,{route,signal,isCurrent=()=>true,now=Date.now,wait=sleep,onProgress=()=>{}}={}){
+export async function prepareEasyTripDrafts(input,prepared,{route,signal,isCurrent=()=>true,now=Date.now,wait=sleep,onProgress=()=>{},proposalLimit=3}={}){
+ if(!Number.isInteger(proposalLimit)||proposalLimit<1||proposalLimit>3)fail('invalid');
  if(typeof now!=='function'||typeof wait!=='function'||typeof isCurrent!=='function'||typeof onProgress!=='function')fail('invalid');
  if(signal?.aborted)fail('cancelled');if(!isCurrent())fail('changed');
  let captured,batch,inputIdentity,batchIdentity;
@@ -146,7 +147,7 @@ export async function prepareEasyTripDrafts(input,prepared,{route,signal,isCurre
  const combinations=[];
  function combine(index,rows){if(index===pools.length){if(new Set(rows.map(row=>row.identity)).size===rows.length)combinations.push(rows);return;}for(const row of pools[index])combine(index+1,[...rows,row]);}
  combine(0,[]);combinations.sort((a,b)=>a.reduce((sum,row)=>sum+row.distanceMeters,0)-b.reduce((sum,row)=>sum+row.distanceMeters,0)||key(a.map(row=>row.identity)).localeCompare(key(b.map(row=>row.identity))));
- const shortlist=combinations.slice(0,3);if(!shortlist.length)fail('meal-source');
+ const shortlist=combinations.slice(0,proposalLimit);if(!shortlist.length)fail('meal-source');
  const stopIds=pools.map(()=>`easy-meal-${globalThis.crypto.randomUUID()}`),version=Math.max(0,...base.energyDraft.stops.map(row=>Number.isSafeInteger(row.pointVersion)?row.pointVersion:0))+1;
  if(!Number.isSafeInteger(version+pools.length))fail('limit');
  function guard(){if(signal?.aborted)fail('cancelled');if(!isCurrent()||key(input)!==inputIdentity||key(prepared)!==batchIdentity)fail('changed');const time=now();if(!Number.isSafeInteger(time)||time<start||deadlines.some(value=>!Number.isFinite(value)||value<=time))fail('expired');return time;}
@@ -188,7 +189,7 @@ export async function prepareEasyTripDrafts(input,prepared,{route,signal,isCurre
  * @param {any} drafts
  */
 export function bindEasyTripAssessment(raw,drafts,{now=Date.now()}={}){
- if(!Number.isSafeInteger(now)||!['same-day-source-shortlist','scheduled-trip-source-shortlist'].includes(drafts?.scope)||!Array.isArray(drafts.plans)||drafts.plans.length<1||drafts.plans.length>3||!Number.isSafeInteger(drafts.expiry)||drafts.expiry<=now||drafts.plans.some(plan=>plan?.mode!=='roads-stays'||!Number.isSafeInteger(plan.expiry)||plan.expiry<=now))fail('unavailable');
+ if(!Number.isSafeInteger(now)||!['same-day-source-shortlist','scheduled-trip-source-shortlist','fresh-hotel-source-shortlist'].includes(drafts?.scope)||!Array.isArray(drafts.plans)||drafts.plans.length<1||drafts.plans.length>3||!Number.isSafeInteger(drafts.expiry)||drafts.expiry<=now||drafts.plans.some(plan=>plan?.mode!=='roads-stays'||!Number.isSafeInteger(plan.expiry)||plan.expiry<=now))fail('unavailable');
  const privateExpiry=typeof raw?.quoteExpiresAt==='string'?Date.parse(raw.quoteExpiresAt):NaN;
  if(!Number.isSafeInteger(privateExpiry)||privateExpiry<=now||new Date(privateExpiry).toISOString()!==raw.quoteExpiresAt)fail('expired');
  // Do not launder an overlong private response by shortening it. Its issuer

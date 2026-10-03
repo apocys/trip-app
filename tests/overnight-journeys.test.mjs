@@ -261,3 +261,31 @@ test('advanced existing quote must match one original source and cannot detach f
  const plans=await prepareOvernightJourneys(value.current,value.batch,deps(async request=>road(request,1)));assert.ok(plans.every(plan=>plan.expiry===time+10000));
  row.offers[0].fuelSource.expiresAt=time;let calls=0;await assert.rejects(prepareOvernightJourneys(value.current,value.batch,deps(async()=>{calls++;})));assert.equal(calls,0);
 });
+
+test('basic explicit night departures complete dated schedules without inventing energy activity rest or fees',async()=>{
+ const value=setup();value.batch.nightDepartures=value.batch.areas.anchors.map(anchor=>({anchorToken:anchor.anchorToken,nextDepartureTime:'08:15'}));
+ const before=structuredClone(value.current),plans=await prepareOvernightJourneys(value.current,value.batch,deps(async request=>road(request,1)));
+ assert.deepEqual(value.current,before);for(const plan of plans){assert.deepEqual(plan.schedule.stops.map(row=>row.nextDepartureLocal),['2026-10-03T08:15','2026-10-04T08:15']);assert.ok(plan.schedule.stops.every(row=>!Object.hasOwn(row,'activitySeconds')));assert.ok(plan.energyDraft.stops.every(row=>row.pause===''&&row.rest===''&&row.cost===''&&row.offers.length===0));}
+});
+test('basic departure declarations cover only new nights and malformed or advanced fields fail before routes',async t=>{
+ t.mock.method(Date,'now',()=>time);
+ for(const mutate of [value=>value.batch.nightDepartures.pop(),value=>value.batch.nightDepartures.reverse(),value=>value.batch.nightDepartures[0].nextDepartureTime='24:00',value=>value.batch.nightDepartures[0].restMinutes=480,value=>value.batch.nightDepartures[0].anchorToken='x'.repeat(32)]){
+  const value=setup();value.batch.nightDepartures=value.batch.areas.anchors.map(anchor=>({anchorToken:anchor.anchorToken,nextDepartureTime:'08:15'}));mutate(value);let calls=0;await assert.rejects(prepareOvernightJourneys(value.current,value.batch,deps(async()=>{calls++;})),/invalid/);assert.equal(calls,0);
+ }
+ const value=advancedSetup();value.batch.nightDepartures=[];let calls=0;await assert.rejects(prepareOvernightJourneys(value.current,value.batch,deps(async()=>{calls++;})),/invalid/);assert.equal(calls,0);
+});
+
+test('basic explicit departures reject ambiguous checkout local clocks rather than choosing an offset',async()=>{
+ const value=setup();value.current.settings.departureDate='2026-10-24';value.current.journey.context.departureDate='2026-10-24';
+ value.batch.areas.anchors.forEach((anchor,index)=>{anchor.checkin='2026-10-'+(24+index);anchor.checkout='2026-10-'+(25+index);});
+ value.batch.nightDepartures=value.batch.areas.anchors.map(anchor=>({anchorToken:anchor.anchorToken,nextDepartureTime:'02:30'}));let calls=0;
+ await assert.rejects(prepareOvernightJourneys(value.current,value.batch,deps(async()=>{calls++;})),/invalid/);assert.equal(calls,0);
+});
+test('basic separate ordinary selected hotel records preserve opaque quotes and every original deadline',async()=>{
+ const value=setup({existing:[stay('locked',1,2.25)]}),record=structuredClone(value.batch.hotelRecords[0]);record.result.hotels[0].coordinates=[2.25,48];record.expiry=time+120000;delete record.query.anchorToken;
+ const options=itineraryCollectedHotelOptions([record],value.current.snapshot.stops,{now:time});value.current.stays=[{stopId:'locked',quote:structuredClone(options[0].quote)}];value.batch.baseHotelRecords=[record];value.batch.hotelRecords.splice(0,1);
+ value.current.schedule.stops[0].nextDepartureLocal='2026-10-03T08:15';for(const proposal of value.batch.proposals){proposal.nights[0].choiceKey=null;proposal.nights[0].beforeStopId=null;}value.batch.nightDepartures=[{anchorToken:value.batch.areas.anchors[1].anchorToken,nextDepartureTime:'07:00'}];
+ const plans=await prepareOvernightJourneys(value.current,value.batch,deps(async request=>road(request,1)));assert.ok(plans.every(plan=>plan.expiry===time+120000));assert.ok(plans.every(plan=>JSON.stringify(plan.stays[0])===JSON.stringify(value.current.stays[0])));
+ const stale=structuredClone(value);stale.batch.baseHotelRecords[0].expiry=time;let calls=0;await assert.rejects(prepareOvernightJourneys(stale.current,stale.batch,deps(async()=>{calls++;})),/expired/);assert.equal(calls,0);
+ const clear=structuredClone(value);clear.current.staySelections={locked:''};clear.batch.baseHotelRecords[0].expiry=time;const unknown=await prepareOvernightJourneys(clear.current,clear.batch,deps(async request=>road(request,1)));assert.ok(unknown.every(plan=>plan.stays[0].quote===null));
+});

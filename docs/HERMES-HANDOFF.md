@@ -436,3 +436,9 @@ Keep missing inputs, partial required meal pools, stays/multi-day clocks, incomp
 ## Scheduled Easy trip acceptance
 
 Easy generation now supports up to two already chosen stays with complete explicit departure timing and at most two unmet dated road meal windows. Run `scripts/scheduled-easy-trip-browser-check.mjs` with the existing Playwright runtime. Check retained hotel tickets, confirmed reservation preservation, lunch before and after the stay, per-option review, saved historical drafts and ordered map handoff. No fresh hotel search or default overnight time is introduced by generation. New hotel selection, integrated source-qualified energy, permitted Google details, device signing and hosting remain separate delivery gates.
+
+## Fresh hotel Easy acceptance — 3 October 2026
+
+Run `scripts/fresh-hotel-easy-browser-check.mjs` with the existing Playwright runtime, alongside retained scheduled stays, ordinary/advanced day trips and petrol/EV overnight regressions. Check explicit checkout-day clocks and guests, two alternative hotel prices, lunches on both actual travel dates, two new nights with packed-meal preferences, independent review, quote selector installation, historical save and ordered map handoff. Missing hotel/meal sources or a night-clock edit during an in-flight source request must produce no applied partial trip. Private quote/source authority must remain out of saved drafts.
+
+Keep the hotel-ID shortlist, driving-only badge and unknown full costs visible in staging. Exact hotel entrance/check-in/hour and meal dietary/access evidence, integrated source-qualified energy and full constraint/cost recommendation remain open. Google venue details still require permitted account/display integration; physical phones, signing and hosted operations remain separate gates. This stage adds no provider account, paid activation or production deployment.

@@ -1,0 +1,11 @@
+{
+  "score": 95,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Fresh hotel cards use a shorter property label and show two alternatives; the existing address/date/contact hierarchy remains intact.",
+    "The new dated departure field uses native time input and wraps its French heading cleanly at 320px."
+  ],
+  "suggestions": [],
+  "reasoning": "Results preserve the reference phone layout, icons, readable dates and fixed footer. EN/FR 320/390 input/result measurements show no horizontal overflow and all tested actions at least 44px; estimates remain visibly TEST ONLY."
+}

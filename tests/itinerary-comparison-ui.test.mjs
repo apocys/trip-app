@@ -370,3 +370,20 @@ test('assessed result selector applies only its chosen purchase without another 
   assert.deepEqual(state.applied.energyDraft.stops[0].offers.map(offer=>offer.id),['selected']);assert.equal(state.applied.schedule.stops[0].activitySeconds,600);
  });
 });
+
+test('prepared Apply installs exact new hotel selectors without supplier work and returns refusal without changing them',async()=>{
+ await withSinglePlanAssessment(async({state,ui})=>{
+  const value=current(),rates=hotelResult(),query=hotelQuery(),options=itineraryHotelOptions(rates,query,value.snapshot.stops,{now}),plan=captureItineraryPlan(value,{'stay-one':options[0].key},options,{id:'prepared-stay',now});
+  ui.setHotelQuotes(rates,query);assert.deepEqual(ui.getStaySelections(),{});state.applyResult=false;
+  assert.equal(ui.applyPreparedPlan(plan),false);assert.deepEqual(ui.getStaySelections(),{});assert.equal(state.calls.length,0);
+  state.applyResult=true;assert.equal(ui.applyPreparedPlan(plan),true);assert.deepEqual(ui.getStaySelections(),{'stay-one':options[0].key});assert.deepEqual(state.applied.stays,plan.stays);assert.equal(state.calls.length,0);
+  assert.equal(ui.applyPreparedPlan(capture(value)),true);assert.deepEqual(ui.getStaySelections(),{});assert.equal(state.calls.length,0);
+ });
+});
+test('prepared Apply revalidates quote, point, dates and lifetime before invoking the trip mutation',async()=>{
+ await withSinglePlanAssessment(async({state,ui})=>{
+  const value=current(),rates=hotelResult(),query=hotelQuery(),options=itineraryHotelOptions(rates,query,value.snapshot.stops,{now}),plan=captureItineraryPlan(value,{'stay-one':options[0].key},options,{now});ui.setHotelQuotes(rates,query);
+  for(const mutate of [p=>p.expiry=now,p=>p.stays[0].quote.offerId='unknown',p=>p.snapshot.stops[0].point.coordinates[0]+=.001,p=>p.stays[0].quote.guestNationality='GB']){const bad=structuredClone(plan);mutate(bad);state.applied=null;assert.equal(ui.applyPreparedPlan(bad),false);assert.equal(state.applied,null);assert.deepEqual(ui.getStaySelections(),{});}
+  state.online=false;assert.equal(ui.applyPreparedPlan(plan),false);assert.equal(state.applied,null);state.online=true;state.at=now+600000;assert.equal(ui.applyPreparedPlan(plan),false);assert.equal(state.applied,null);assert.equal(state.calls.length,0);
+ });
+});

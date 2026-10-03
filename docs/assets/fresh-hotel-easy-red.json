@@ -1,0 +1,26 @@
+{
+  "checkedAt": "2026-10-03T05:25:15.270350+00:00",
+  "scope": "Recorded actual test failures before corresponding fixes; synthetic sources, no provider or production proof.",
+  "failures": [
+    {
+      "case": "fresh-quote-apply",
+      "logSha256": "b2947f7da35813511413483628d3f9790b1502e3a46531d45c5b9d78d7a27467",
+      "evidence": "Public prepared-plan Apply method absent: 49 passed, 2 failed before addition."
+    },
+    {
+      "case": "malformed-meal-policy",
+      "logSha256": "21e257b2cd5caacaa964d9b47cb25063064cf953ac4dca7b65d17b36e8064514",
+      "evidence": "Invalid meal radius reached three hotel roads instead of rejecting before provider work."
+    },
+    {
+      "case": "manual-source-without-clock",
+      "logSha256": "0f3aa6847142b037f881546f0d83ab5878a7426cb5974224d00a44b5c770227c",
+      "evidence": "Original Find options produced no hotel review because future meals blocked manual source preparation."
+    },
+    {
+      "case": "unsupported-meal-control",
+      "logSha256": "d23f4c978d7f7bfdeac9d499b74b19b06c17676ed855427cf1bb988daeb2e1c9",
+      "evidence": "Meal control was enabled despite missing original departure timing."
+    }
+  ]
+}
