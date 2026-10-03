@@ -1,0 +1,205 @@
+TAP version 13
+# Subtest: Easy composes three complete final roads from distinct source shortlists without selecting or mutating
+ok 1 - Easy composes three complete final roads from distinct source shortlists without selecting or mutating
+  ---
+  duration_ms: 137.28975
+  type: 'test'
+  ...
+# Subtest: mandatory confirmed point and its schedule, meal sidecar and energy offers survive final route composition
+ok 2 - mandatory confirmed point and its schedule, meal sidecar and energy offers survive final route composition
+  ---
+  duration_ms: 21.1405
+  type: 'test'
+  ...
+# Subtest: no-meal and before-lunch same-day trips keep the unchanged source road without a route call
+ok 3 - no-meal and before-lunch same-day trips keep the unchanged source road without a route call
+  ---
+  duration_ms: 2.894459
+  type: 'test'
+  ...
+# Subtest: unvalidated aggregate candidates are ignored and every original observation must remain source-bound
+ok 4 - unvalidated aggregate candidates are ignored and every original observation must remain source-bound
+  ---
+  duration_ms: 58.184958
+  type: 'test'
+  ...
+# Subtest: unknown timing, incomplete pools, missing new night and advanced mode reject before road calls
+ok 5 - unknown timing, incomplete pools, missing new night and advanced mode reject before road calls
+  ---
+  duration_ms: 69.511542
+  type: 'test'
+  ...
+# Subtest: source expiry, cancellation, raw edits and host changes revoke all prior final roads
+ok 6 - source expiry, cancellation, raw edits and host changes revoke all prior final roads
+  ---
+  duration_ms: 92.50325
+  type: 'test'
+  ...
+# Subtest: malformed later road geometry, source, waypoint order and legs never yield a subset
+ok 7 - malformed later road geometry, source, waypoint order and legs never yield a subset
+  ---
+  duration_ms: 32.95575
+  type: 'test'
+  ...
+# Subtest: route expiry clamps the entire frozen batch and cannot renew original source lifetime
+ok 8 - route expiry clamps the entire frozen batch and cannot renew original source lifetime
+  ---
+  duration_ms: 19.094875
+  type: 'test'
+  ...
+# Subtest: one required dated window yields three whole alternatives with canonical duration and reported-point flags
+ok 9 - one required dated window yields three whole alternatives with canonical duration and reported-point flags
+  ---
+  duration_ms: 7.571791
+  type: 'test'
+  ...
+# Subtest: existing exact45minute selected meal is retained with its original confirmed declaration and no requery/reroute
+ok 10 - existing exact45minute selected meal is retained with its original confirmed declaration and no requery/reroute
+  ---
+  duration_ms: 2.00425
+  type: 'test'
+  ...
+# Subtest: each prepared component deadline clamps plans independently of a forged later aggregate
+ok 11 - each prepared component deadline clamps plans independently of a forged later aggregate
+  ---
+  duration_ms: 9.080166
+  type: 'test'
+  ...
+# Subtest: reported restaurant point labels include the source address for later location acknowledgement
+ok 12 - reported restaurant point labels include the source address for later location acknowledgement
+  ---
+  duration_ms: 7.784542
+  type: 'test'
+  ...
+# Subtest: restaurant identity is display-only and retains full original source fields without entering private requests
+not ok 13 - restaurant identity is display-only and retains full original source fields without entering private requests
+  ---
+  duration_ms: 8.659917
+  type: 'test'
+  location: '[repo]/tests/easy-trip-drafts.test.mjs:119:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+    + undefined
+    - {
+    -   address: '1 Test meal street',
+    -   coordinates: [
+    -     2.606249696264781,
+    -     48.850531413709
+    -   ],
+    -   id: 'osm-node-1',
+    -   name: 'TEST ONLY Cafe 1',
+    -   namespace: 'restaurant-osm'
+    - }
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    namespace: 'restaurant-osm'
+    id: 'osm-node-1'
+    name: 'TEST ONLY Cafe 1'
+    address: '1 Test meal street'
+    coordinates:
+      0: 2.606249696264781
+      1: 48.850531413709
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://[repo]/tests/easy-trip-drafts.test.mjs:123:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: actual private basic assessment is conservatively bound to discovery lifetime before full response validation
+ok 14 - actual private basic assessment is conservatively bound to discovery lifetime before full response validation
+  ---
+  duration_ms: 12.866792
+  type: 'test'
+  ...
+# Subtest: assessment binding never renews expired or malformed source/private deadlines or bypasses response guards
+ok 15 - assessment binding never renews expired or malformed source/private deadlines or bypasses response guards
+  ---
+  duration_ms: 12.3585
+  type: 'test'
+  ...
+# Subtest: assessment narrowing cannot hide a raw deadline beyond its actual issuer lifetime
+ok 16 - assessment narrowing cannot hide a raw deadline beyond its actual issuer lifetime
+  ---
+  duration_ms: 9.785125
+  type: 'test'
+  ...
+# Subtest: already scheduled confirmed night retains its opaque quote and complete dated meal alternatives
+ok 17 - already scheduled confirmed night retains its opaque quote and complete dated meal alternatives
+  ---
+  duration_ms: 27.20975
+  type: 'test'
+  ...
+# Subtest: actual private basic comparison validates scheduled quotes and meals on each side of the retained night
+ok 18 - actual private basic comparison validates scheduled quotes and meals on each side of the retained night
+  ---
+  duration_ms: 22.140334
+  type: 'test'
+  ...
+# Subtest: two retained stays outside empty/sparse source anchors remain mandatory even with unknown lodging prices
+ok 19 - two retained stays outside empty/sparse source anchors remain mandatory even with unknown lodging prices
+  ---
+  duration_ms: 53.192292
+  type: 'test'
+  ...
+# Subtest: retained selected quotes resolve from current.stays and prepared records without changing original selection or deadlines
+ok 20 - retained selected quotes resolve from current.stays and prepared records without changing original selection or deadlines
+  ---
+  duration_ms: 18.00475
+  type: 'test'
+  ...
+# Subtest: same ticket from both original collectors deduplicates conservatively and stale evidence cannot be laundered
+ok 21 - same ticket from both original collectors deduplicates conservatively and stale evidence cannot be laundered
+  ---
+  duration_ms: 37.672375
+  type: 'test'
+  ...
+# Subtest: undeclared stay departures, missing/changed quote authority, excess nights and extra unmet windows reject before routing
+ok 22 - undeclared stay departures, missing/changed quote authority, excess nights and extra unmet windows reject before routing
+  ---
+  duration_ms: 105.752459
+  type: 'test'
+  ...
+# Subtest: later reroute acquisition of an unfilled meal window rejects the whole batch while fit failures stay assessable
+ok 23 - later reroute acquisition of an unfilled meal window rejects the whole batch while fit failures stay assessable
+  ---
+  duration_ms: 12.577166
+  type: 'test'
+  ...
+# Subtest: hotel source expiry and original record edits at asynchronous boundaries revoke all scheduled proposals
+ok 24 - hotel source expiry and original record edits at asynchronous boundaries revoke all scheduled proposals
+  ---
+  duration_ms: 84.783625
+  type: 'test'
+  ...
+# Subtest: expired unrelated hotel history does not block fresh selected quotes while expired chosen tickets still reject
+ok 25 - expired unrelated hotel history does not block fresh selected quotes while expired chosen tickets still reject
+  ---
+  duration_ms: 22.888291
+  type: 'test'
+  ...
+# Subtest: explicit cleared quote selector preserves the confirmed stay with unknown lodging cost
+ok 26 - explicit cleared quote selector preserves the confirmed stay with unknown lodging cost
+  ---
+  duration_ms: 29.138333
+  type: 'test'
+  ...
+# Subtest: explicit proposalLimit bounds complete meal alternatives without weakening source validation
+ok 27 - explicit proposalLimit bounds complete meal alternatives without weakening source validation
+  ---
+  duration_ms: 25.751167
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 26
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1049.092083

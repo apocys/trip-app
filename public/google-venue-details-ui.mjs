@@ -21,7 +21,7 @@ async function prepare(venue,{signal}){
  * @param {{dialog:HTMLDialogElement,getLanguage:()=>string,request?:(venue:any,options:{signal:AbortSignal})=>Promise<any>}} options
  */
 export function createGoogleVenueDetails({dialog,getLanguage,request=prepare}){
- let venue=null,returnFocus=null,status='empty',generation=0,destroyed=false,created=0,controller=null,deadline=null,expiryTimer=null,frame=null;
+ let venue=null,returnFocus=null,returnResolver=null,status='empty',generation=0,destroyed=false,created=0,controller=null,deadline=null,expiryTimer=null,frame=null;
  const doc=dialog.ownerDocument??document,language=()=>getLanguage()==='fr'?'fr':'en',t=key=>googleVenueDetailsMessages[language()][key];
  dialog.classList.add('google-venue-dialog');dialog.setAttribute('aria-labelledby','google-venue-title');
  const header=doc.createElement('header');header.className='google-venue-heading';
@@ -49,15 +49,15 @@ export function createGoogleVenueDetails({dialog,getLanguage,request=prepare}){
   }else{releaseMilo(state);state.textContent=t(status)||t('unavailable');}
   if(frame)frame.title=t('title');
  }
- function closed(){cancelRequest();release();venue=null;status='empty';const target=returnFocus;returnFocus=null;if(target?.isConnected!==false)target?.focus?.({preventScroll:true});}
+ function closed(){cancelRequest();release();venue=null;status='empty';let target=returnFocus;const resolve=returnResolver;returnFocus=returnResolver=null;if(resolve){try{target=resolve();}catch{target=null;}}if(target?.isConnected!==false)target?.focus?.({preventScroll:true});}
  function nativeClosed(){if(!dialog.open)closed();}
- function dismiss(){closed();if(dialog.open)dialog.close();}
+ function dismiss(){if(dialog.open)dialog.close();closed();}
  function cancelled(event){event.preventDefault();dismiss();}
  function offline(){if(!dialog.open)return;cancelRequest();release();status='offline';render();}
  close.addEventListener('click',dismiss);dialog.addEventListener('cancel',cancelled);dialog.addEventListener('close',nativeClosed);globalThis.addEventListener?.('offline',offline);
- async function open(value,focus=doc.activeElement){
-  if(destroyed)return false;let next;try{next=descriptor(value);}catch{return false;}
-  cancelRequest();release();venue=next;returnFocus=focus;status=globalThis.navigator?.onLine===false?'offline':created>=4?'limit':'loading';if(!dialog.open)dialog.showModal();render();close.focus({preventScroll:true});if(status!=='loading')return false;
+ async function open(value,focus=doc.activeElement,{restoreFocus=/** @type {(() => HTMLElement|null)|null} */(null)}={}){
+  if(destroyed||restoreFocus!==null&&typeof restoreFocus!=='function')return false;let next;try{next=descriptor(value);}catch{return false;}
+  cancelRequest();release();venue=next;returnFocus=focus;returnResolver=restoreFocus;status=globalThis.navigator?.onLine===false?'offline':created>=4?'limit':'loading';if(!dialog.open)dialog.showModal();render();close.focus({preventScroll:true});if(status!=='loading')return false;
   const active=new AbortController();controller=active;const version=generation;
   deadline=setTimeout(()=>{if(destroyed||version!==generation)return;cancelRequest();release();status='unavailable';render();},15000);
   let result;try{result=await request(structuredClone(next),{signal:active.signal});}catch{result={status:'unavailable'};}

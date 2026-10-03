@@ -1,0 +1,11 @@
+{
+  "score": 94,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Generated cards add a star action using existing rounded controls and wrap the existing action row at 320px.",
+    "Source names vary; the nested Google sheet keeps the reference spacing, colors and visible Close/fallback."
+  ],
+  "suggestions": [],
+  "reasoning": "Current EN/FR320/390 views preserve the established cream/green mobile hierarchy, readable source addresses and 44px controls. Provider pixels are explicitly intercepted test content; authentic Google presentation still needs credentialed acceptance."
+}

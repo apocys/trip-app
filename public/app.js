@@ -497,7 +497,7 @@ function tripSourceInput(){
   const stay=livePlanner.getPreparationContext(),collector=JSON.parse((value('vehicle')==='ev'?chargingJourneys:fuelJourneys)?.getReviewKey()??'{}');
   const retainedEnergy=Boolean(collector.selected?.length||collector.lost||current.energyDraft.stops.some(row=>row.offers?.some(offer=>['reported','ev-session'].includes(offer.sourceMode))));
   const mealState=mealRoadSearch?.getPreparationState(),mealInput={snapshot:current.snapshot,schedule:current.schedule,departureDate:current.settings.departureDate,mealPreferences:tripSchedule.getMealPreferences(),foodPreferences:current.settings.preferences.foodPreferences,meals:tripSchedule.getMeals(),radiusMeters:mealState?.radiusMeters??1000};
-  return {current,...stay,mealInput,hotelRecords:itineraryComparison?.getHotelRecords()??[],fuelSearchState:fuelSearch?.getPreparationState(),sourceBusy:stay.busy||Boolean(mealState?.busy)||Boolean(collector.busy)||Boolean(chargingController)||Boolean(fuelSearch?.getPreparationState().busy),kind:value('vehicle'),fuelGrade:fuelSearch?.getProfileDefaults().fuelGrade??null,chargingFilters:chargingFilters(),retainedEnergy,energyChoicesLost:Boolean(collector.lost),retainedRecords:overnightJourneys.getSourceRecords()};
+  return {current,...stay,mealInput,hotelRecords:itineraryComparison?.getHotelRecords()??[],chargingVenueSources:chargingData?.status==='ready'?(chargingData.stations??[]).slice(0,200).map(station=>Object.fromEntries(['id','name','address','coordinates','fetchedAt','sourceUrl'].filter(field=>station[field]!==undefined).map(field=>[field,structuredClone(station[field])]))):[],fuelSearchState:fuelSearch?.getPreparationState(),sourceBusy:stay.busy||Boolean(mealState?.busy)||Boolean(collector.busy)||Boolean(chargingController)||Boolean(fuelSearch?.getPreparationState().busy),kind:value('vehicle'),fuelGrade:fuelSearch?.getProfileDefaults().fuelGrade??null,chargingFilters:chargingFilters(),retainedEnergy,energyChoicesLost:Boolean(collector.lost),retainedRecords:overnightJourneys.getSourceRecords()};
 }
 function revealTripTool(id) {tripInterface?.reveal(id);return element(id);}
 function reviewSourceInputs() {
@@ -622,7 +622,7 @@ function initializePreciseExperience() {
     if(original.kind==='ev'&&hasDiscovery){clearCharging();/** @type {HTMLSelectElement} */(element('charging-location')).value='corridor';chargingQueryLabel=t('chargingAlongRoad');chargingData=structuredClone(discovery);renderCharging();updateChargingQuoteStations();scheduleChargingEvidenceExpiry();}
 
     return true;
-  },onGenerate:async(prepared,input,{signal,isCurrent,onProgress})=>{
+  },onVenueDetails:(venue,trigger,options)=>{void googleVenueDetails?.open(venue,trigger,options);},onGenerate:async(prepared,input,{signal,isCurrent,onProgress})=>{
     const guard=()=>{if(signal.aborted)throw new TypeError('cancelled');if(!isCurrent())throw new TypeError('changed');};
     guard();
     const joint=input.current.mode===undefined&&input.current.energyDraft?.joint===true;

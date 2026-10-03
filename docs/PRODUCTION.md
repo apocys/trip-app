@@ -1,5 +1,7 @@
 # Production delivery gates
 
+[Generated Easy Google details](GOOGLE-VENUE-DETAILS.md) now retain exact original hotel, restaurant and qualified charging identities, with safe return to the exact card after language redraw. Repeat nested Close, offline/real source expiry, unchanged review/variant/Apply and missing/conflicting identity cases using `scripts/google-venues-browser-check.mjs` on approved HTTPS staging and signed phones. Google remains disabled by default; genuine SDK, restricted-key/CORS/referrer, rights/quota, account and device acceptance are open. No Google rating enters the optimizer or saved trip, and no production service was deployed.
+
 [Easy no-refill alternatives](EASY-FUEL-DRAFTS.md) now provide one genuine baseline and up to two privately sized refill choices. Different meal obligations use separate private comparison requests and group-local Apply. Final-road detours, range and driving checks remain mandatory; unknown whole-trip costs and unequal terminal inventory still prevent a complete recommendation. This bounded local stage does not close global optimization, live availability, account, signed-device or hosting gates.
 
 [Physical Android editing](ANDROID-KEYBOARD.md) now preserves the live page and raw address/decimal through both rotations on a Z Fold5 outer display. The final genuine IME/full-field guard passes 177 assertions; inner-display folding, process death, broader devices and production-signed origin remain open. This local debug checkpoint does not close hosted/supplier/full-product gates.

@@ -109,3 +109,14 @@ test('ready authority cannot outlive the server two-minute frame preparation lif
  }
  const reply=ready();reply.expiresAt=new Date(CLOCK+120000).toISOString();const view=createGoogleVenueDetails({dialog:f.dialog,getLanguage:()=> 'en',request:async()=>reply});t.after(()=>view.destroy());assert.equal(await view.open(venue()),true);
 });
+
+test('nested details restores the current trigger only after its child dialog has closed',async t=>{
+ const f=dom(t),old=new f.Node('button'),replacement=new f.Node('button'),calls=[];
+ const view=createGoogleVenueDetails({dialog:f.dialog,getLanguage:()=> 'en',request:async()=>ready()});t.after(()=>view.destroy());
+ await view.open(venue(),old,{restoreFocus:()=>{calls.push(f.dialog.open);return replacement;}});old.isConnected=false;view.render();
+ f.dialog.querySelector('[data-google-venue-close]').fire('click');assert.deepEqual(calls,[false]);assert.equal(f.document.activeElement,replacement);assert.equal(f.frames().length,0);
+});
+test('nested details focus resolution tolerates a removed parent or an unavailable target',async t=>{
+ const f=dom(t),old=new f.Node('button'),view=createGoogleVenueDetails({dialog:f.dialog,getLanguage:()=> 'en',request:async()=>ready()});t.after(()=>view.destroy());
+ for(const restoreFocus of [()=>null,()=>{throw new Error('parent gone');}]){await view.open(venue(),old,{restoreFocus});old.isConnected=false;f.dialog.querySelector('[data-google-venue-close]').fire('click');assert.equal(f.dialog.open,false);assert.equal(f.frames().length,0);}
+});

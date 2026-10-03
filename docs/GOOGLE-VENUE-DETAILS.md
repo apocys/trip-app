@@ -4,7 +4,9 @@ Hotels, reported restaurants and charging stations can open a separate **Google 
 
 The existing source cards keep their own facts. Hotel property classification is not a Google review score. Restaurant ratings stay unknown until a permitted Google view supplies them; a station review does not establish an individual connector's occupancy, access, compatibility or tariff. Address-only directory entries keep external Google search and contact links; they do not gain guessed coordinates or a matched Google identity.
 
-Generated Easy trip rows now retain an external Google Maps review-search action for stays, meals and qualified EV-session points, alongside source/contact links. These searches use the retained human label and point and do not import scores or establish a matched Google venue. Exact-identity UI Kit actions inside generated cards require preserving the original source descriptors and separate nested-dialog focus/return acceptance; they are not implemented by this fallback.
+Generated Easy stay, meal and qualified EV-session rows now offer the same optional **Google details** action when their exact original source identity is available. Original names, addresses, IDs and points remain display metadata outside private assessment and Apply. Hotel identity comes from the selected current quote; restaurants retain their independently reported descriptor; charging requires the original station catalogue and qualified session. Missing, conflicting or expired source identity keeps external search/contact without a guessed match.
+
+Closing nested details returns to the exact plan and stop, including after an EN/FR redraw. Expired or offline drafts return focus to Close; a closed parent returns to its entry action. Viewing details does not select an option, acknowledge its review, alter its private assessment or enable Apply.
 
 ## Display and factual boundaries
 
@@ -35,6 +37,13 @@ Repeat in the signed Android/iOS containers: WebView sandbox behavior, third-par
 
 ## Verification and reproduction
 
-Run the normal Node tests, typecheck, lint and build. With the existing Playwright runtime run `scripts/google-venues-browser-check.mjs`. It exercises actual served source cards/private matching/token pages with synthetic suppliers and an **intercepted SDK**; no authentic Google rating or availability is fabricated. Ten groups cover restaurant, hotel and charger cards, opaque origin, attribution/rating slots, no source/declaration side effects, EN/FR320/390, focus/reopen, unmatched/disabled state, blocked SDK, the soft allowance and held-response cancellation.
+Run the normal Node tests, typecheck, lint and build. With the existing Playwright runtime run `scripts/google-venues-browser-check.mjs`. It exercises actual served source cards/private matching/token pages with synthetic suppliers and an **intercepted SDK**; no authentic Google rating or availability is fabricated. Ten original groups cover restaurant, hotel and charger cards, opaque origin, attribution/rating slots, no source/declaration side effects, EN/FR320/390, focus/reopen, unmatched/disabled state, blocked SDK, the soft allowance and held-response cancellation.
 
 [Release evidence](assets/google-venues-release-verification.json), [served acceptance](assets/google-venues-verification.json), [controller RED/GREEN](assets/google-venues-controller-red-green.json) and [visual verdict](assets/google-venues-visual-verdict.json) separate local proof from live supplier/device/hosting acceptance. Existing selection, dated meals, profile and Easy flows are retained and regression-tested. Complete assessed energy and whole-trip payable cost remain separate roadmap work.
+
+
+## Generated Easy acceptance — 3 October 2026
+
+Seven additional served groups exercise generated restaurant, hotel and qualified-EV actions through actual private routing/assessment and synthetic source records. The SDK alone is intercepted. They cover exact source matching, 44px EN/FR320/390 controls, language redraw/focus, review and variant preservation, each own assessed Apply, real earliest road expiry, offline invalidation, missing restaurant address and contradictory charging identity. No view causes routing, tariffs, GPS or history writes.
+
+[Current served proof](assets/easy-google-venues-verification.json), [release evidence](assets/easy-google-venues-release-verification.json), [distribution](assets/easy-google-venues-distribution-verification.json) and [visual verdict](assets/easy-google-venues-visual-verdict.json) cover this integration. These are local tests; restricted credentials, authentic SDK/CORS/referrer acceptance, supplier rights, signed devices and hosting remain required. Google details remains disabled by default.

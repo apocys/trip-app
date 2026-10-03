@@ -11,3 +11,7 @@ test('Google venue descriptors normalize identity text and escape attributes wit
 test('No venue request button for unknown point, source namespace, incomplete address or unsafe text',()=>{
  for(const patch of [{coordinates:null},{coordinates:new Array(2)},{coordinates:[NaN,45]},{coordinates:[181,45]},{namespace:'nearby'},{address:''},{name:'Cafe\u202e'},{id:'https://forged'}])assert.equal(googleVenueButton({...venue,...patch}),'');
 });
+
+test('sparse descriptor coordinates padded by a named property never render a request',()=>{
+ const coordinates=[,45.7];coordinates.extra=true;assert.equal(googleVenueButton({...venue,coordinates}),'');
+});

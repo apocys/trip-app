@@ -116,6 +116,17 @@ test('reported restaurant point labels include the source address for later loca
  const value=await fixture({hours:4}),batch=await prepareEasyTripDrafts(value.input,value.prepared,value.deps);assert.ok(batch.plans.every(plan=>plan.snapshot.stops[0].point.label.includes('Test meal street')));
 });
 
+test('restaurant identity is display-only and retains full original source fields without entering private requests',async()=>{
+ const value=await fixture({hours:4}),before=clone({input:value.input,prepared:value.prepared}),batch=await prepareEasyTripDrafts(value.input,value.prepared,value.deps);
+ for(const proposal of batch.proposals)for(const choice of proposal.mealChoices){
+  const source=value.prepared.meals.observations.flatMap(row=>row.result.results).flatMap(row=>row.candidates).find(row=>row.id===choice.venueId&&JSON.stringify(row.coordinates)===JSON.stringify(choice.point.coordinates));
+  assert.deepEqual(choice.venueSource,{namespace:'restaurant-osm',id:source.id,name:source.name,address:source.address,coordinates:source.coordinates});
+  assert.notEqual(choice.venueSource.coordinates,source.coordinates);assert.ok(Object.isFrozen(choice.venueSource));
+ }
+ const request=itineraryComparisonRequest(batch.plans,{now:value.clock});assert.ok(!JSON.stringify(request).includes('venueSource'));assert.ok(!JSON.stringify(batch.plans).includes('venueSource'));assert.deepEqual({input:value.input,prepared:value.prepared},before);
+ const copy=clone(batch),without=clone(batch);without.proposals.forEach(row=>row.mealChoices.forEach(choice=>delete choice.venueSource));copy.proposals.forEach(row=>row.mealChoices.forEach(choice=>choice.venueSource.name='Display edit only'));assert.deepEqual(itineraryComparisonRequest(copy.plans,{now:value.clock}),itineraryComparisonRequest(without.plans,{now:value.clock}));
+});
+
 async function assessmentFixture(){
  const value=await fixture({hours:4});value.prepared.energy={status:'ready',expiry:value.clock+60000};
  const drafts=await prepareEasyTripDrafts(value.input,value.prepared,value.deps),entries=new Map(drafts.plans.map(plan=>[plan.snapshot.result.quoteToken,{request:{origin:clone(plan.snapshot.origin),destination:clone(plan.snapshot.destination),waypoints:plan.snapshot.stops.map(stop=>clone(stop.point))},routes:clone(plan.snapshot.result.routes),result:clone(plan.snapshot.result),expiresAt:Date.parse(plan.snapshot.result.quoteExpiresAt)}]));

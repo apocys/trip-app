@@ -13,30 +13,42 @@ import {FUEL_SOURCE} from '../server/fuel.mjs';
 import {validateHotelQuery,HOTEL_SOURCE,HOTEL_DETAILS_SOURCE} from '../server/hotels.mjs';
 import {selectedItineraryFixture,SELECTED_ITINERARY_CLOCK as CLOCK} from './fixtures/selected-itinerary-fixture.mjs';
 
+const decodeHtml=value=>value.replace(/&(?:amp|lt|gt|quot|#39);/g,entity=>({'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&#39;':"'"}[entity]));
+const matches=(node,selector)=>selector==='button'?node.tag==='button':/^\[([^=\]]+)(?:="([^"]*)")?\]$/.test(selector)&&(()=>{const [,name,value]=/^\[([^=\]]+)(?:="([^"]*)")?\]$/.exec(selector);return node.hasAttribute(name)&&(value===undefined||node.getAttribute(name)===value);})();
 class Node {
- constructor(tag,attrs){this.tag=tag;this.attrs=attrs;this.value=attrs.value??'';this.checked=Object.hasOwn(attrs,'checked');this.disabled=Object.hasOwn(attrs,'disabled');this.isConnected=true;this.scrollTop=0;}
+ constructor(tag,attrs){this.tag=tag;this.attrs=attrs;this.value=attrs.value??'';this.checked=Object.hasOwn(attrs,'checked');this.disabled=Object.hasOwn(attrs,'disabled');this.isConnected=true;this.scrollTop=0;this.parentNode=null;this.children=[];}
  getAttribute(name){return this.attrs[name]??null;}
  hasAttribute(name){return Object.hasOwn(this.attrs,name);}
  removeAttribute(name){delete this.attrs[name];}
- closest(selector){return selector==='button'&&this.tag==='button'?this:null;}
+ closest(selector){return matches(this,selector)?this:this.parentNode?.closest(selector)??null;}
+ querySelector(selector){for(const node of this.children){if(matches(node,selector))return node;const descendant=node.querySelector(selector);if(descendant)return descendant;}return null;}
  focus(){globalThis.document.activeElement=this;}
 }
 class Surface {
  constructor(){this.listeners=new Map();this.classList={add(){}};this.open=false;this.nodes=[];this.html='';}
- set innerHTML(value){this.html=value;this.nodes=[];for(const match of value.matchAll(/<(input|button|a|div|li|small|article)\b([^>]*)>/g)){const attrs={};for(const item of match[2].matchAll(/([^\s=]+)(?:="([^"]*)")?/g))attrs[item[1]]=item[2]??'';this.nodes.push(new Node(match[1],attrs));}}
+ set innerHTML(value){
+  for(const node of this.nodes)node.isConnected=false;this.html=value;this.nodes=[];const stack=[];
+  for(const match of value.matchAll(/<(\/?)([a-z][a-z0-9-]*)\b([^>]*)>/g)){
+   const [,closing,tag,raw]=match;if(closing){const index=stack.findLastIndex(node=>node.tag===tag);if(index>=0)stack.splice(index);continue;}
+   const attrs={};for(const item of raw.matchAll(/([^\s=]+)(?:="([^"]*)")?/g))attrs[item[1]]=decodeHtml(item[2]??'');
+   const node=new Node(tag,attrs);node.parentNode=stack.at(-1)??null;node.parentNode?.children.push(node);if(['input','button','a','div','li','small','article','span','select','option'].includes(tag))this.nodes.push(node);
+   if(!['input','img','br','hr','meta','link','area','base','col','embed','param','source','track','wbr'].includes(tag)&&!raw.endsWith('/'))stack.push(node);
+  }
+  for(const node of this.nodes.filter(node=>node.tag==='select'))node.value=node.children.find(child=>child.tag==='option'&&child.hasAttribute('selected'))?.value??node.children.find(child=>child.tag==='option')?.value??'';
+ }
  get innerHTML(){return this.html;}
  addEventListener(name,handler){this.listeners.set(name,handler);}
  removeEventListener(name){this.listeners.delete(name);}
- querySelectorAll(selector){return selector==='[data-source-field]'?this.nodes.filter(node=>node.hasAttribute('data-source-field')):[];}
+ querySelectorAll(selector){return this.nodes.filter(node=>matches(node,selector));}
  querySelector(selector){if(selector==='.source-body')return this.nodes.find(node=>node.getAttribute('class')==='source-body')??null;const field=/^\[([^=\]]+)(?:="([^"]*)")?\]$/.exec(selector);return field?this.nodes.find(node=>node.hasAttribute(field[1])&&(field[2]===undefined||node.getAttribute(field[1])===field[2]))??null:null;}
  replaceChildren(){this.innerHTML='';}
  showModal(){this.open=true;}
  close(){this.open=false;}
  submit(selector){return this.listeners.get('submit')({preventDefault(){},submitter:selector?this.querySelector(selector):null});}
- click(selector){const target=this.querySelector(selector);assert.ok(target,selector);this.listeners.get('click')({target});}
+ click(selector){const target=this.querySelector(selector);assert.ok(target,selector);const event={target,defaultPrevented:false,preventDefault(){this.defaultPrevented=true;}};this.listeners.get('click')(event);return event;}
 }
 function deferred(){let resolve;const promise=new Promise(done=>{resolve=done;});return {promise,resolve};}
-function harness(context,{hold=false,noTicket=false,missingNights=0,guidance=missingNights>0,overnight=false,partialHotels=false,onPublish=()=>true,onGenerate,onApplyDraft}={}){
+function harness(context,{hold=false,noTicket=false,missingNights=0,guidance=missingNights>0,overnight=false,partialHotels=false,onPublish=()=>true,onGenerate,onApplyDraft,onVenueDetails}={}){
  const originalNow=Date.now,originals=new Map(['document','navigator','Element','CSS','setTimeout','clearTimeout'].map(name=>[name,Object.getOwnPropertyDescriptor(globalThis,name)]));
  let clock=CLOCK,guard='TEST ONLY raw collector revision',timerSequence=0,sourceCalls=0,hotelCalls=0,holding=false,language='en';
  const timers=new Map(),requests=[],publications=[],reviews=[],held=deferred();
@@ -55,7 +67,7 @@ function harness(context,{hold=false,noTicket=false,missingNights=0,guidance=mis
  assert.equal(overnightJourneyContext(current,input.areas,{now:CLOCK}).reason,missingNights?'':overnight?'noNewNight':'noOvernight','the current registered road must reach real source preparation');
  const feed=async search=>{sourceCalls++;return {status:'ready',searchMode:'coordinates',coordinates:search.coordinates,radiusKm:10,reportedPricesOnly:true,sourceUrl:FUEL_SOURCE,fuel:'E10',fetchedAt:new Date(CLOCK).toISOString(),totalReportedMatches:1,truncated:false,stations:[{id:'test-fuel-'+sourceCalls,address:'10 TEST ONLY road',city:'Test city',fuel:'E10',sourceUrl:FUEL_SOURCE,observedAt:new Date(noTicket?CLOCK-86400001:CLOCK).toISOString(),fetchedAt:new Date(CLOCK).toISOString(),stockStatus:'unknown',priceMilliEurosPerLitre:1700,coordinates:{lon:search.coordinates[0],lat:search.coordinates[1]}}]};};
  const container=new Surface(),dialog=new Surface();
- const ui=createTripSourcePreparation({container,dialog,getInput:()=>input,getGuard:()=>guard,getLanguage:()=>language,request:async(path,body,{signal})=>{requests.push({path,body:structuredClone(body),signal});assert.ok(['/api/fuel-corridor','/api/hotels/search'].includes(path),'unexpected discovery '+path);const payload=path==='/api/hotels/search'?await api.hotelSearch(body):await api.fuelCorridor(body,{queryFuel:feed,signal});if(hold){holding=true;await held.promise;}return payload;},onPrepared:(prepared,original)=>{publications.push({prepared:structuredClone(prepared),original:structuredClone(original)});return onPublish(prepared,input,value=>{clock=value;});},onReview:panel=>reviews.push(panel),onGenerate,onApplyDraft});
+ const ui=createTripSourcePreparation({container,dialog,getInput:()=>input,getGuard:()=>guard,getLanguage:()=>language,request:async(path,body,{signal})=>{requests.push({path,body:structuredClone(body),signal});assert.ok(['/api/fuel-corridor','/api/hotels/search'].includes(path),'unexpected discovery '+path);const payload=path==='/api/hotels/search'?await api.hotelSearch(body):await api.fuelCorridor(body,{queryFuel:feed,signal});if(hold){holding=true;await held.promise;}return payload;},onPrepared:(prepared,original)=>{publications.push({prepared:structuredClone(prepared),original:structuredClone(original)});return onPublish(prepared,input,value=>{clock=value;});},onReview:panel=>reviews.push(panel),onGenerate,onApplyDraft,onVenueDetails});
  context.after(()=>{ui.destroy();Date.now=originalNow;for(const [name,descriptor]of originals)if(descriptor)Object.defineProperty(globalThis,name,descriptor);else delete globalThis[name];});ui.open();
  return {ui,input,container,dialog,requests,publications,reviews,timers,held,get holding(){return holding;},get sourceCalls(){return sourceCalls;},get hotelCalls(){return hotelCalls;},setClock:value=>{clock=value;},setGuard:value=>{guard=value;},setLanguage:value=>{language=value;}};
 }
@@ -310,10 +322,11 @@ function groupedJointInput(h){
  current.journey=journeyRequestFromDraft(current.snapshot,'petrol',current.snapshot.stops,current.energyDraft,{...current.settings,schedule:current.schedule,stops:current.snapshot.stops},{now:CLOCK});current.journey.energy.routeIds=[current.snapshot.selectedRouteId];
  h.ui.open();h.dialog.querySelector('[data-source-field="energy"]').checked=false;
 }
-async function groupedJointBundle(captured){
- const plans=[false,true].map((meals,index)=>{
+async function groupedJointBundle(captured,{bothMeals=false,multipleOptions=false}={}){
+ const plans=[bothMeals,true].map((meals,index)=>{
   const current=structuredClone(captured.current),stop=current.snapshot.stops.find(row=>row.id==='meal-break');
-  current.snapshot.meals={version:1,meals:meals?[{stopId:stop.id,point:structuredClone(stop.point),intent:{meal:'lunch',localDate:'2026-10-03',start:'12:00',end:'14:00',timeZone:'Europe/Paris',minimumMinutes:30}}]:[]};
+  if(multipleOptions&&index===0){current.energyDraft.stops.find(row=>row.id===stop.id).offers=[{id:'fast',quantity:'1',from:'',duration:'0',price:'1',sourceMode:'manual'},{id:'selected',quantity:'2',from:'',duration:'10',price:'2',sourceMode:'manual'}];current.journey=journeyRequestFromDraft(current.snapshot,'petrol',current.snapshot.stops,current.energyDraft,{...current.settings,schedule:current.schedule,stops:current.snapshot.stops},{now:CLOCK});current.journey.energy.routeIds=[current.snapshot.selectedRouteId];}
+  current.snapshot.meals={version:1,meals:meals?[{stopId:stop.id,point:structuredClone(stop.point),intent:{meal:'lunch',localDate:'2026-10-03',start:index===0&&bothMeals?'11:30':'12:00',end:'14:00',timeZone:'Europe/Paris',minimumMinutes:30}}]:[]};
   current.journey.context.meals=structuredClone(current.snapshot.meals);
   return captureItineraryPlan(current,{},[],{id:'TEST-ONLY-grouped-'+index,now:CLOCK});
  });
@@ -342,4 +355,31 @@ for(const [name,mutate]of [
  ['foreign private response',bundle=>{bundle.assessmentGroups[1].assessment=bundle.assessmentGroups[0].assessment;}]
 ])test(`mixed meal bundle rejects ${name} without rendering an applicable card`,async context=>{
  let mutated=false;const applied=[],h=harness(context,{onGenerate:async(_prepared,captured)=>{const bundle=await groupedJointBundle(captured);mutate(bundle);mutated=true;return bundle;},onApplyDraft:(...args)=>{applied.push(args);return true;}});groupedJointInput(h);await h.dialog.submit('[data-source-generate]');assert.equal(mutated,true,'a genuine valid bundle must reach the invalid mutation');assert.equal(h.dialog.querySelector('[data-easy-draft]'),null);assert.equal(h.dialog.querySelector('[data-easy-apply]'),null);assert.deepEqual(applied,[]);assert.doesNotMatch(h.dialog.innerHTML,/Trip drafts ready/);
+});
+
+async function venueJointBundle(captured,{multipleOptions=false}={}){
+ const bundle=await groupedJointBundle(captured,{bothMeals:true,multipleOptions});
+ bundle.proposals=bundle.plans.map(plan=>{const stop=plan.snapshot.stops.find(row=>row.id==='meal-break');return {planId:plan.id,mealChoices:[{stopId:stop.id,point:structuredClone(stop.point),venueId:'osm-node-42',venueSource:{namespace:'restaurant-osm',id:'osm-node-42',name:'TEST ONLY Cafe',address:'1 Food Street',coordinates:structuredClone(stop.point.coordinates)}}]};});
+ return bundle;
+}
+test('generated Google details requires an explicit click and passes only the exact display source without changing review or purchase choices',async context=>{
+ let bundle,error;const opened=[],h=harness(context,{onGenerate:async(_prepared,captured)=>{try{return bundle=await venueJointBundle(captured,{multipleOptions:true});}catch(cause){error=cause;throw cause;}},onApplyDraft:()=>true,onVenueDetails:(...args)=>opened.push(args)});groupedJointInput(h);const original=structuredClone(h.input);await h.dialog.submit('[data-source-generate]');assert.ifError(error);assert.ok(bundle);assert.equal(opened.length,0);
+ const rows=bundle.assessmentGroups[0].assessment.plans;assert.ok(rows.length>1,'the genuine private result must supply multiple purchase options');const variant=h.dialog.querySelector('[data-easy-variant="TEST-ONLY-grouped-0"]');assert.ok(variant);variant.value=rows[1].planId;h.dialog.listeners.get('change')({target:variant});const ack=h.dialog.querySelector('[data-easy-review="TEST-ONLY-grouped-0"]');ack.checked=true;h.dialog.listeners.get('change')({target:ack});
+ const expected=bundle.proposals[0].mealChoices[0].venueSource,owner=h.dialog.querySelector('[data-easy-venue-plan="TEST-ONLY-grouped-0"]'),trigger=owner.querySelector('[data-google-venue]');assert.ok(trigger);assert.deepEqual(JSON.parse(trigger.getAttribute('data-google-venue')),expected);const clicked=h.dialog.click('[data-google-venue]');assert.equal(clicked.defaultPrevented,true);assert.equal(opened.length,1);assert.equal(opened[0].length,3);assert.deepEqual(opened[0][0],expected);assert.equal(opened[0][1],trigger);assert.equal(typeof opened[0][2].restoreFocus,'function');assert.deepEqual(Object.keys(opened[0][0]).sort(),['address','coordinates','id','name','namespace']);
+ assert.equal(h.dialog.querySelector('[data-easy-review="TEST-ONLY-grouped-0"]').checked,true);assert.equal(h.dialog.querySelector('[data-easy-variant="TEST-ONLY-grouped-0"]').value,rows[1].planId);assert.deepEqual(h.input,original);assert.equal(h.dialog.open,true);assert.deepEqual(h.reviews,[]);
+});
+test('Google details return resolver finds the exact replacement trigger after EN/FR redraw when drafts share one venue',async context=>{
+ let bundle;const opened=[],h=harness(context,{onGenerate:async(_prepared,captured)=>bundle=await venueJointBundle(captured),onApplyDraft:()=>true,onVenueDetails:(...args)=>opened.push(args)});groupedJointInput(h);await h.dialog.submit('[data-source-generate]');assert.ok(bundle);assert.equal(opened.length,0);
+ const first=h.dialog.querySelector('[data-easy-venue-plan="TEST-ONLY-grouped-0"]').querySelector('[data-google-venue]'),second=h.dialog.querySelector('[data-easy-venue-plan="TEST-ONLY-grouped-1"]').querySelector('[data-google-venue]');assert.equal(first.getAttribute('data-google-venue'),second.getAttribute('data-google-venue'),'both drafts intentionally display the same source');let prevented=false;h.dialog.listeners.get('click')({target:second,preventDefault(){prevented=true;}});assert.equal(prevented,true);assert.equal(opened.length,1);assert.equal(opened[0][2].restoreFocus(),second);
+ h.setLanguage('fr');h.ui.render();assert.match(h.dialog.innerHTML,/Infos Google/);assert.equal(second.isConnected,false);const replacement=opened[0][2].restoreFocus();assert.notEqual(replacement,first);assert.notEqual(replacement,second);assert.equal(replacement.closest('[data-easy-venue-plan]').getAttribute('data-easy-venue-plan'),'TEST-ONLY-grouped-1');assert.equal(replacement.closest('[data-easy-venue-plan]').getAttribute('data-easy-venue-stop'),'meal-break');assert.equal(replacement.getAttribute('data-google-venue'),second.getAttribute('data-google-venue'));
+ replacement.attrs['data-google-venue']=JSON.stringify({...opened[0][0],id:'osm-node-43'});assert.equal(opened[0][2].restoreFocus(),h.dialog.querySelector('[data-source-close]'),'a different replacement descriptor cannot inherit the return target');
+});
+for(const boundary of ['expired','offline','closed'])test(`Google details return resolver safely falls back after ${boundary}`,async context=>{
+ let bundle;const opened=[],h=harness(context,{onGenerate:async(_prepared,captured)=>bundle=await venueJointBundle(captured),onApplyDraft:()=>true,onVenueDetails:(...args)=>opened.push(args)});groupedJointInput(h);await h.dialog.submit('[data-source-generate]');assert.ok(bundle);h.dialog.click('[data-google-venue]');assert.equal(opened.length,1);
+ if(boundary==='expired')h.setClock(bundle.expiry);else if(boundary==='offline')globalThis.navigator.onLine=false;else h.dialog.click('[data-source-close]');
+ const fallback=opened[0][2].restoreFocus();assert.equal(fallback,boundary==='closed'?h.container.querySelector('[data-source-open]'):h.dialog.querySelector('[data-source-close]'));assert.notEqual(fallback,opened[0][1]);
+ if(boundary!=='closed'){h.dialog.click('[data-google-venue]');assert.equal(opened.length,1,'stale or offline parents cannot open another venue');}
+});
+test('generated Google details action stays absent when no details callback is configured',async context=>{
+ let bundle;const h=harness(context,{onGenerate:async(_prepared,captured)=>bundle=await venueJointBundle(captured),onApplyDraft:()=>true});groupedJointInput(h);await h.dialog.submit('[data-source-generate]');assert.ok(bundle);assert.equal(h.dialog.nodes.filter(node=>node.hasAttribute('data-easy-draft')).length,2);assert.equal(h.dialog.querySelector('[data-google-venue]'),null);assert.ok(h.dialog.querySelector('[data-easy-reviews]'),'ordinary Google review search remains available');
 });
