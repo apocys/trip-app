@@ -539,7 +539,34 @@ export function createItineraryComparison({container,getLanguage,getCurrentPlan,
   if(onApplyPlan(prepared)===false)return false;
   invalidate();selections=restored;render();return true;
  }
+ // Joint drafts must be recaptured before reconstructing the selected private
+ // assessment. Recapture deliberately discards transient timetable proofs.
+ /** @param {any} plan @param {any} assessment @param {any[]} allPlans
+  * @param {{planId?:string}} selected
+  */
+ function applyAssessedPreparedPlan(plan,assessment,allPlans,{planId}={}){
+  if(destroyed||controller||!online()||!canApply())return false;
+  const key=currentKey(),version=generation;
+  if(!key||key!==contextKey)return false;
+  let prepared,restored,expiry;
+  try{
+   if(basic(plan)||!Array.isArray(allPlans)||allPlans.some(row=>Object.hasOwn(row,'appliedJourney'))||Object.hasOwn(plan,'appliedJourney'))return false;
+   const retained=retainPreparedItineraries([],allPlans,{hotelRecords:hotelQuotes,online:online()});
+   if(!sameJson(retained,allPlans)||allPlans.filter(row=>row.id===plan.id&&sameJson(row,plan)).length!==1)return false;
+   const present=captureItineraryPlan(current(),selections,options());
+   if(planMode(present)!==planMode(plan)||!sameJson(present.settings,plan.settings))return false;
+   const common=value=>{const policy=JSON.parse(itineraryCompatibilityKey(value));delete policy.mealPolicy;return policy;};
+   const globals=value=>Object.fromEntries(Object.entries(value.energyDraft).filter(([name])=>name!=='stops'));
+   if(!sameJson(common(present),common(plan))||!sameJson(globals(present),globals(plan)))return false;
+   prepared=itineraryPlanForApply(plan,assessment,allPlans,{planId});
+   restored=itineraryPlanSelections(prepared,hotelQuotes);
+   expiry=prepared.appliedJourney.expiresAt;
+  }catch{return false;}
+  if(destroyed||controller||generation!==version||!online()||!canApply()||currentKey()!==key||expiry<=Date.now())return false;
+  if(onApplyPlan(prepared)===false)return false;
+  invalidate();selections=restored;render();return true;
+ }
  function connectivity(){invalidate();status=online()?'':'offline';render();}
  container.addEventListener('click',click);container.addEventListener('change',change);container.addEventListener('toggle',toggle,true);globalThis.addEventListener?.('offline',connectivity);globalThis.addEventListener?.('online',connectivity);render();
- return {render,sync:render,applyPreparedPlan,getPlans:()=>clone(plans),getStaySelections:()=>clone(selections),getHotelRecords:()=>clone(hotelQuotes),getHotelOptions:()=>itineraryCollectedHotelOptions(hotelQuotes,current()?.snapshot?.stops??[]),retainPreparedPlans(incoming){if(destroyed||!canApply())return false;checkCurrent();try{const next=retainPreparedItineraries(plans,incoming,{hotelRecords:hotelQuotes,online:online()});invalidate();plans=next;status='kept';open=true;render();q('[data-itinerary-compare]')?.focus({preventScroll:true});return true;}catch(error){notify(error.message);render();return false;}},setHotelQuotes(value,query){if(destroyed)return;invalidate();hotelQuotes=retainItineraryHotelQuotes(hotelQuotes,value,query);render();},reset,destroy(){destroyed=true;invalidate();clearTimeout(expiryTimer);container.removeEventListener('click',click);container.removeEventListener('change',change);container.removeEventListener('toggle',toggle,true);globalThis.removeEventListener?.('offline',connectivity);globalThis.removeEventListener?.('online',connectivity);container.replaceChildren();}};
+ return {render,sync:render,applyPreparedPlan,applyAssessedPreparedPlan,getPlans:()=>clone(plans),getStaySelections:()=>clone(selections),getHotelRecords:()=>clone(hotelQuotes),getHotelOptions:()=>itineraryCollectedHotelOptions(hotelQuotes,current()?.snapshot?.stops??[]),retainPreparedPlans(incoming){if(destroyed||!canApply())return false;checkCurrent();try{const next=retainPreparedItineraries(plans,incoming,{hotelRecords:hotelQuotes,online:online()});invalidate();plans=next;status='kept';open=true;render();q('[data-itinerary-compare]')?.focus({preventScroll:true});return true;}catch(error){notify(error.message);render();return false;}},setHotelQuotes(value,query){if(destroyed)return;invalidate();hotelQuotes=retainItineraryHotelQuotes(hotelQuotes,value,query);render();},reset,destroy(){destroyed=true;invalidate();clearTimeout(expiryTimer);container.removeEventListener('click',click);container.removeEventListener('change',change);container.removeEventListener('toggle',toggle,true);globalThis.removeEventListener?.('offline',connectivity);globalThis.removeEventListener?.('online',connectivity);container.replaceChildren();}};
 }

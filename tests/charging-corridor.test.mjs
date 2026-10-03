@@ -92,7 +92,7 @@ test('an aged road caps the private charging ticket at original source expiry an
  const api=createLiveTripServices({env:{},now:()=>clock,evPrices:{query:async()=>{tariffCalls++;return {status:'disabled'};},capabilities:()=>({cacheApproved:false})},vehicleCatalog:{query:async()=>{catalogCalls++;clock=START+60001;return {status:'ready',vehicles:[{id:'official-car',label:'TEST ONLY vehicle'}]};}}});
  const aged={...preview(),fetchedAt:new Date(START-840000).toISOString()},registered=api.register(aged,request);
  const result=await api.chargingCorridor({quoteToken:registered.quoteToken,routeId:'route-corridor'},{queryCharging:async search=>{queries++;return feed(search,[station(search,`aged-${queries}`)]);}});
- assert.equal(result.status,'ready');assert.equal(queries,3);assert.equal(registered.quoteExpiresAt,new Date(START+900000).toISOString());assert.equal(result.stationExpiresAt,new Date(START+60000).toISOString());
+ assert.equal(result.status,'ready');assert.equal(queries,3);assert.equal(registered.quoteExpiresAt,new Date(START+60000).toISOString());assert.equal(result.stationExpiresAt,registered.quoteExpiresAt);
  const priceInput={stationToken:result.stationToken,stationId:result.stations[0].id,vehicleId:'official-car',socStart:20,socEnd:80,startTimeMinutes:720};
  await assert.rejects(()=>api.evEstimate(priceInput));assert.equal(catalogCalls,1);assert.equal(tariffCalls,0);
  await assert.rejects(()=>api.evEstimate(priceInput));assert.equal(catalogCalls,1);assert.equal(tariffCalls,0);

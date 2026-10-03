@@ -1,0 +1,102 @@
+import {prepareEasyTripDrafts} from './easy-trip-drafts.mjs';
+import {journeyRequestFromDraft,declaredJourneyActivity} from './energy-plan-ui.mjs';
+import {fuelEnergyDraftExpiry} from './fuel-energy.mjs';
+import {evEnergyDraftExpiry} from './ev-energy.mjs';
+import {captureItineraryPlan,projectItineraryJourney,itineraryCollectedHotelOptions,itineraryPlanSelections,itineraryCompatibilityKey,itineraryComparisonRequest,itineraryComparisonResponseCurrent} from './itinerary-comparison-ui.mjs';
+
+const clone=structuredClone,key=value=>JSON.stringify(value),fail=code=>{throw new TypeError(code);};
+const instant=value=>typeof value==='number'?value:typeof value==='string'?Date.parse(value):NaN;
+const canonical=value=>Array.isArray(value)?value.map(canonical):value&&typeof value==='object'?Object.fromEntries(Object.keys(value).sort().map(name=>[name,canonical(value[name])])):value;
+const same=(a,b)=>key(canonical(a))===key(canonical(b));
+const freeze=value=>{if(value&&typeof value==='object'){Object.freeze(value);Object.values(value).forEach(freeze);}return value;};
+const scopes=['same-day-source-shortlist','scheduled-trip-source-shortlist'];
+function projection(current,now){
+ const stops=current.snapshot.stops;
+ const journey=journeyRequestFromDraft(current.snapshot,current.settings.vehicle.kind,stops,current.energyDraft,{...current.settings,schedule:current.schedule,stops},{now});
+ journey.energy.routeIds=[current.snapshot.selectedRouteId];
+ if(Object.hasOwn(current.journey.context,'meals'))journey.context.meals=clone(current.journey.context.meals);
+ return projectItineraryJourney(journey);
+}
+function sourceDeadlines(current,now){
+ const deadlines=[];
+ const sources={fuelExpiry:fuelEnergyDraftExpiry(current.energyDraft,{now}),evExpiry:evEnergyDraftExpiry(current.energyDraft,{now})};
+ for(const [name,computed]of Object.entries(sources)){
+  if(computed===null)continue;
+  deadlines.push(computed);
+  if(current[name]!==undefined){const declared=instant(current[name]);if(!Number.isSafeInteger(declared)||declared<=now)fail('expired');deadlines.push(declared);}
+ }
+ return deadlines;
+}
+/** Compose only sourced meal locations on a detached basic clone, then restore
+ * the original qualified joint declarations. Discovery never creates a purchase.
+ * @param {any} input @param {any} prepared @param {any} dependencies
+ */
+export async function prepareEasyJointDrafts(input,prepared,dependencies={}){
+ const {now=Date.now,signal,isCurrent=()=>true,...rest}=dependencies;
+ if(typeof now!=='function'||typeof isCurrent!=='function')fail('invalid');
+ let captured,batch,identity,batchIdentity;try{captured=clone(input);batch=clone(prepared);identity=key(input);batchIdentity=key(prepared);}catch{fail('invalid');}
+ const start=now(),current=captured?.current;
+ if(!Number.isSafeInteger(start))fail('invalid');
+ if(current?.mode!==undefined||current?.energyDraft?.joint!==true)fail('advanced-unsupported');
+ const deadlines=[instant(current.sourceExpiry??current.expiry),instant(batch?.expiry),...sourceDeadlines(current,start)];
+ function guard(){
+  if(signal?.aborted)fail('cancelled');if(!isCurrent()||key(input)!==identity||key(prepared)!==batchIdentity)fail('changed');
+  const time=now();if(!Number.isSafeInteger(time)||time<start||deadlines.some(value=>!Number.isSafeInteger(value)||value<=time))fail('expired');return time;
+ }
+ guard();
+ if(!same(projection(current,start),projectItineraryJourney(current.journey)))fail('changed');
+ const activities=declaredJourneyActivity(current.energyDraft,current.snapshot.stops);
+ if(activities.length!==current.snapshot.stops.length||activities.some(activity=>activity.seconds===null||current.schedule.stops.find(row=>row.stopId===activity.stopId)?.activitySeconds!==activity.seconds))fail('timing-needed');
+ if(!Array.isArray(captured.areas?.anchors)||captured.areas.anchors.some(anchor=>current.snapshot.stops.filter(stop=>stop.kind==='stay'&&stop.checkin===anchor.checkin&&stop.checkout===anchor.checkout).length!==1))fail('missing-stays');
+ const records=[...(captured.hotelRecords??[]),...(batch.stays?.records??[])],options=itineraryCollectedHotelOptions(records,current.snapshot.stops,{now:start});
+ const selected=current.staySelections??(Array.isArray(current.stays)?itineraryPlanSelections(current,records,{now:start}):{});
+ const base=captureItineraryPlan({...current,sourceExpiry:Math.min(...deadlines),fuelExpiry:Math.min(...deadlines),evExpiry:Math.min(...deadlines)},selected,options,{id:'easy-joint-base',now:guard()});
+ deadlines.push(base.expiry);
+ // Only the geometry composer sees basic mode. Every original draft scalar,
+ // offer, required window and fee is retained for the final strict projection.
+ const basic=clone(current);basic.mode='roads-stays';basic.energyDraft.joint=false;basic.sourceExpiry=Math.min(...deadlines);
+ basic.journey={road:{quoteToken:current.snapshot.result.quoteToken,routeId:current.snapshot.selectedRouteId},context:{departureDate:current.settings.departureDate,schedule:clone(current.schedule),party:clone(current.settings.party),stops:clone(current.snapshot.stops),...(current.settings.preferences.totalBudgetCents===null||current.settings.preferences.totalBudgetCents===undefined?{}:{totalBudgetCents:current.settings.preferences.totalBudgetCents}),...(Object.hasOwn(current.journey.context,'meals')?{meals:clone(current.journey.context.meals)}:{})}};
+ const basicInput={...captured,current:basic};
+ const composed=await prepareEasyTripDrafts(basicInput,batch,{...rest,signal,now,isCurrent:()=>{guard();return true;}});guard();deadlines.push(composed.expiry);
+ const plans=composed.plans.map(plan=>{
+  guard();const candidate=clone(plan);delete candidate.mode;candidate.energyDraft.joint=true;candidate.journey=projection(candidate,guard());
+  const available=itineraryCollectedHotelOptions(records,candidate.snapshot.stops,{now:guard()}),selectors=itineraryPlanSelections(candidate,records,{now:guard()});
+  const energyDeadlines=sourceDeadlines(candidate,guard());deadlines.push(...energyDeadlines);
+  const expiry=Math.min(plan.expiry,...deadlines);
+  return captureItineraryPlan({...candidate,sourceExpiry:expiry,fuelExpiry:expiry,evExpiry:expiry},selectors,available,{id:plan.id,now:guard()});
+ });
+ guard();if(new Set(plans.map(itineraryCompatibilityKey)).size!==1)fail('changed');itineraryComparisonRequest(plans,{now:guard()});
+ const expiry=Math.min(...deadlines,...plans.map(plan=>plan.expiry));
+ return freeze({...clone(composed),plans:plans.map(plan=>({...clone(plan),expiry})),expiry,assessmentMode:'joint',qualifiedEnergyScope:'retained-selected-offers',exceptions:composed.exceptions.filter(code=>!['energy-unknown','driving-rules-not-assessed','prepared-energy-not-integrated'].includes(code)).concat(['energy-directory-not-integrated','selected-offers-only']),globalOptimum:false});
+}
+
+/** Validate the private issuer's genuine source lifetime before narrowing to
+ * earlier local discovery deadlines. Existing full response validation remains
+ * authoritative; no result row or price is rewritten.
+ * @param {any} raw @param {any} drafts
+ */
+export function bindEasyJointAssessment(raw,drafts,{now=Date.now()}={}){
+ if(!Number.isSafeInteger(now)||drafts?.assessmentMode!=='joint'||drafts?.qualifiedEnergyScope!=='retained-selected-offers'||!scopes.includes(drafts.scope)||!Array.isArray(drafts.plans)||drafts.plans.length<1||drafts.plans.length>3||!Number.isSafeInteger(drafts.expiry)||drafts.expiry<=now||drafts.plans.some(plan=>plan?.mode!==undefined||plan.energyDraft?.joint!==true||!Number.isSafeInteger(plan.expiry)||plan.expiry<=now))fail('unavailable');
+ itineraryComparisonRequest(drafts.plans,{now});
+ const privateExpiry=instant(raw?.quoteExpiresAt);
+ if(typeof raw?.quoteExpiresAt!=='string'||!Number.isSafeInteger(privateExpiry)||privateExpiry<=now||new Date(privateExpiry).toISOString()!==raw.quoteExpiresAt)fail('expired');
+ const issuerDeadlines=[];
+ const issuer=(fetchedAt,quoteExpiresAt,ttl)=>{
+  const fetched=instant(fetchedAt),quoted=instant(quoteExpiresAt);
+  if(typeof fetchedAt!=='string'||typeof quoteExpiresAt!=='string'||!Number.isSafeInteger(fetched)||fetched>now||new Date(fetched).toISOString()!==fetchedAt||!Number.isSafeInteger(quoted)||quoted<=now||new Date(quoted).toISOString()!==quoteExpiresAt||quoted>fetched+ttl||fetched+ttl<=now)fail('unavailable');
+  issuerDeadlines.push(quoted,fetched+ttl);
+ };
+ for(const plan of drafts.plans)issuer(plan.snapshot?.result?.fetchedAt,plan.snapshot?.result?.quoteExpiresAt,900000);
+ if(!Array.isArray(raw?.candidateContexts)||raw.candidateContexts.length!==drafts.plans.length)fail('unavailable');
+ for(const context of raw.candidateContexts){
+  if(!Array.isArray(context?.stayQuotes))fail('unavailable');
+  for(const quote of context.stayQuotes)if(quote?.status==='ready')issuer(quote.fetchedAt,quote.quoteExpiresAt,600000);
+  for(const price of context.fuelPrices??[])if(price?.status==='estimated')issuer(price.fetchedAt,price.quoteExpiresAt,600000);
+  for(const session of context.evSessions??[])if(session?.status==='estimated')issuer(session.observedAt,session.quoteExpiresAt,600000);
+  if(context.tolls?.status==='ready')issuer(context.tolls.fetchedAt,context.tolls.quoteExpiresAt,900000);
+ }
+ if(privateExpiry>Math.min(...issuerDeadlines))fail('unavailable');
+ const expiry=Math.min(privateExpiry,drafts.expiry,...drafts.plans.map(plan=>plan.expiry));let assessment;try{assessment=clone(raw);}catch{fail('unavailable');}assessment.quoteExpiresAt=new Date(expiry).toISOString();
+ if(!itineraryComparisonResponseCurrent(assessment,drafts.plans,{now}))fail('unavailable');
+ return freeze({assessment,expiry});
+}

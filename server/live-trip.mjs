@@ -43,7 +43,8 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
     if(result.status!=='ready'||!Array.isArray(result.routes)||!result.routes.length)return result;
     const time=now();for(const [key,value] of routes)if(value.expiresAt<=time)routes.delete(key);
     if(routes.size>=100)routes.delete(routes.keys().next().value);
-    const token=randomBytes(24).toString('base64url'),expiresAt=time+900000;
+    // A new ticket may reference a cached observation, but cannot renew it.
+    const observed=Date.parse(result.fetchedAt??''),token=randomBytes(24).toString('base64url'),expiresAt=Math.min(time+900000,Number.isFinite(observed)?observed+900000:time+900000);
     let request;try{if(routeRequest)request=validateRouteRequest(routeRequest);}catch{}
     const storedResult=structuredClone(result);
     routes.set(token,{routes:storedResult.routes,result:storedResult,request,expiresAt});

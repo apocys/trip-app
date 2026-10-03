@@ -6,6 +6,7 @@ import {createTripInputReview} from './trip-input-review-ui.mjs';
 import {createTripSourcePreparation} from './trip-source-preparation-ui.mjs';
 import {createTripInterface} from './trip-interface-ui.mjs';
 import {prepareEasyTripDrafts,bindEasyTripAssessment} from './easy-trip-drafts.mjs';
+import {prepareEasyJointDrafts,bindEasyJointAssessment} from './easy-joint-drafts.mjs';
 import {createOvernightJourneys} from './overnight-journeys-ui.mjs';
 import {prepareJointTripJourneys} from './joint-trip-journeys.mjs';
 import {assessAutomaticTripJourneys} from './automatic-trip-assessment.mjs';
@@ -622,7 +623,9 @@ function initializePreciseExperience() {
   },onGenerate:async(prepared,input,{signal,isCurrent,onProgress})=>{
     const guard=()=>{if(signal.aborted)throw new TypeError('cancelled');if(!isCurrent())throw new TypeError('changed');};
     guard();
-    const compose=prepared.nightDepartures?.length?(await import('./easy-hotel-drafts.mjs')).prepareEasyHotelDrafts:prepareEasyTripDrafts;
+    const joint=input.current.mode===undefined&&input.current.energyDraft?.joint===true;
+    /** @type {(input:any,prepared:any,dependencies:any)=>Promise<any>} */
+    const compose=joint?prepareEasyJointDrafts:prepared.nightDepartures?.length?(await import('./easy-hotel-drafts.mjs')).prepareEasyHotelDrafts:prepareEasyTripDrafts;
     guard();
     const drafts=await compose({current:input.current,mealInput:input.mealInput,areas:input.areas,hotelRecords:input.hotelRecords},prepared,{signal,isCurrent,onProgress,searchCorridor:async(body,options)=>{
       guard();const response=await fetch('/api/meal-corridor/search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal});guard();
@@ -634,9 +637,9 @@ function initializePreciseExperience() {
     guard();const body=itineraryComparisonRequest(drafts.plans,{online:navigator.onLine!==false});
     const response=await fetch('/api/itinerary-comparison',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal});guard();
     if(!response.ok)throw new TypeError('unavailable');const assessment=await response.json();guard();
-    const bound=bindEasyTripAssessment(assessment,drafts);guard();
+    const bound=joint?bindEasyJointAssessment(assessment,drafts):bindEasyTripAssessment(assessment,drafts);guard();
     return {...drafts,...bound};
-  },onApplyDraft:plan=>itineraryComparison.applyPreparedPlan(plan),onReview:panel=>{if(panel==='inputs')reviewSourceInputs();else if(panel==='meal-settings'){showView('planner');setSheetExpanded(true);const target=element('meal-agenda');for(const details of target.querySelectorAll('details'))details.open=true;target.scrollIntoView({block:'start',behavior:'auto'});/** @type {HTMLElement|null} */(target.querySelector('[data-meal-config="minimumMinutes"]'))?.focus({preventScroll:true});}else if(panel==='meal-plans'){showView('planner');setSheetExpanded(true);const target=element('meal-agenda'),panel=/** @type {HTMLDetailsElement|null} */(target.querySelector('[data-meal-panel]'));if(panel)panel.open=true;target.scrollIntoView({block:'start',behavior:'auto'});const action=/** @type {HTMLElement|null} */(target.querySelector('[data-meal-edit-stop]'));action?.focus({preventScroll:true});}else if(panel==='meals'){showView('planner');setSheetExpanded(true);const target=element('meal-road-search'),panel=/** @type {HTMLDetailsElement|null} */(target.querySelector('[data-meal-road-panel]'));if(panel)panel.open=true;const visible=target.hidden?element('meal-agenda'):target;visible.scrollIntoView({block:'start',behavior:'auto'});const action=/** @type {HTMLElement|null} */(visible.querySelector('button:not([disabled])'));action?.focus({preventScroll:true});}else if(panel==='fuel-discovery'){showView('breaks');activateDiscoveryMap('fuel');element('fuel-options').scrollIntoView({block:'start',behavior:'auto'});}else if(panel==='charging'){showView('breaks');activateDiscoveryMap('charging');element('charging-options').scrollIntoView({block:'start',behavior:'auto'});}else editTripReview(panel);}});
+  },onApplyDraft:(plan,assessment,plans,options)=>assessment?itineraryComparison.applyAssessedPreparedPlan(plan,assessment,plans,options):itineraryComparison.applyPreparedPlan(plan),onReview:panel=>{if(panel==='inputs')reviewSourceInputs();else if(panel==='meal-settings'){showView('planner');setSheetExpanded(true);const target=element('meal-agenda');for(const details of target.querySelectorAll('details'))details.open=true;target.scrollIntoView({block:'start',behavior:'auto'});/** @type {HTMLElement|null} */(target.querySelector('[data-meal-config="minimumMinutes"]'))?.focus({preventScroll:true});}else if(panel==='meal-plans'){showView('planner');setSheetExpanded(true);const target=element('meal-agenda'),panel=/** @type {HTMLDetailsElement|null} */(target.querySelector('[data-meal-panel]'));if(panel)panel.open=true;target.scrollIntoView({block:'start',behavior:'auto'});const action=/** @type {HTMLElement|null} */(target.querySelector('[data-meal-edit-stop]'));action?.focus({preventScroll:true});}else if(panel==='meals'){showView('planner');setSheetExpanded(true);const target=element('meal-road-search'),panel=/** @type {HTMLDetailsElement|null} */(target.querySelector('[data-meal-road-panel]'));if(panel)panel.open=true;const visible=target.hidden?element('meal-agenda'):target;visible.scrollIntoView({block:'start',behavior:'auto'});const action=/** @type {HTMLElement|null} */(visible.querySelector('button:not([disabled])'));action?.focus({preventScroll:true});}else if(panel==='fuel-discovery'){showView('breaks');activateDiscoveryMap('fuel');element('fuel-options').scrollIntoView({block:'start',behavior:'auto'});}else if(panel==='charging'){showView('breaks');activateDiscoveryMap('charging');element('charging-options').scrollIntoView({block:'start',behavior:'auto'});}else editTripReview(panel);}});
 
   element('service-options').addEventListener('click',event=>{
     const button=event.target instanceof Element?event.target.closest('[data-plan-area],[data-plan-meal-area]'):null;

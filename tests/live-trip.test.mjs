@@ -64,3 +64,29 @@ test('managed routing readiness stays closed without a usable request budget and
   await new Promise(resolve=>server.listen(0,'127.0.0.1',()=>resolve(undefined)));const base=`http://127.0.0.1:${server.address().port}`;
   try{const ready=await fetch(`${base}/api/readiness`);assert.equal(ready.status,503);assert.equal((await ready.json()).gates.routingBudget,false);assert.equal((await fetch(`${base}/api/health`)).status,200);assert.equal((await fetch(`${base}/api/ev/vehicles?source=https://foreign.example`)).status,400);assert.deepEqual((await(await fetch(`${base}/api/ev/vehicles`)).json()).vehicles,[]);}finally{server.closeAllConnections();await new Promise(resolve=>server.close(()=>resolve(undefined)));}
 });
+
+test('provider road quote issuance cannot extend original observation lifetime by even one millisecond',async()=>{
+ const observed=Date.parse('2026-10-03T06:00:00.000Z');let time=observed+1;
+ const api=services(()=>time),source={status:'ready',routes:structuredClone(routes),dataMode:'provider-reference',providerMode:'reference',fetchedAt:new Date(observed).toISOString(),fromCache:false};
+ const before=structuredClone(source),preview=api.register(source);
+ assert.equal(Date.parse(preview.quoteExpiresAt),observed+900000);assert.equal(preview.fetchedAt,source.fetchedAt);assert.deepEqual(source,before);
+ const anchor=api.stops({quoteToken:preview.quoteToken,routeId:'fast',maxDailyDrivingHours:6,departureDate:'2026-10-03'}).anchors[0];assert.equal(anchor.anchorExpiresAt,preview.quoteExpiresAt);
+ time=observed+900000;tollCalls.length=0;
+ await assert.rejects(()=>api.estimate({quoteToken:preview.quoteToken,profile}),error=>error.code==='INVALID_PROVIDER_REQUEST');assert.equal(tollCalls.length,0);
+});
+
+test('reissuing a cached road preserves its original deadline and expired observations cannot reach paid estimates',async()=>{
+ const observed=Date.parse('2026-10-03T06:00:00.000Z');let time=observed+300000;
+ const api=services(()=>time),source={status:'ready',routes:structuredClone(routes),dataMode:'provider-reference',providerMode:'reference',fetchedAt:new Date(observed).toISOString(),fromCache:true};
+ const first=api.register(source);assert.equal(first.quoteExpiresAt,new Date(observed+900000).toISOString());
+ time=observed+899999;const cached=api.register(source);assert.equal(cached.quoteExpiresAt,first.quoteExpiresAt);assert.equal(cached.fetchedAt,source.fetchedAt);assert.equal(cached.fromCache,true);
+ time=observed+900000;const expired=api.register(source);assert.equal(expired.quoteExpiresAt,first.quoteExpiresAt);tollCalls.length=0;
+ for(const preview of [first,cached,expired])await assert.rejects(()=>api.estimate({quoteToken:preview.quoteToken,profile}),error=>error.code==='INVALID_PROVIDER_REQUEST');
+ assert.equal(tollCalls.length,0);
+});
+
+test('route issuance is still bounded by the current issuance clock and legacy previews retain their old lifetime',()=>{
+ const time=Date.parse('2026-10-03T06:00:00.000Z'),api=services(()=>time);
+ const future=api.register({status:'ready',routes:structuredClone(routes),fetchedAt:new Date(time+1).toISOString()});assert.equal(future.quoteExpiresAt,new Date(time+900000).toISOString());
+ const legacy=api.register({status:'ready',routes:structuredClone(routes)});assert.equal(legacy.quoteExpiresAt,new Date(time+900000).toISOString());
+});

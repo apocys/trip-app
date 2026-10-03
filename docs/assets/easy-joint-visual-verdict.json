@@ -1,0 +1,14 @@
+{
+  "score": 94,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Reviewed vehicle, elapsed-time and known-subtotal chips extend the existing source card design.",
+    "320px views scroll tall cards while Close and footer stay visible."
+  ],
+  "suggestions": [
+    "Retain the separate scrollable body and fixed controls.",
+    "Continue treating unavailable fixture tiles and unknown costs as explicit fallbacks."
+  ],
+  "reasoning": "EN/FR phone cards preserve addresses, contact icons and verified status without the incorrect meal warning. Actual Apply restores ordered pins and navigation links; map tiles and supplier data in this acceptance remain synthetic or blocked."
+}

@@ -1,0 +1,35 @@
+{
+  "scope": "TEST ONLY actual regressions; no provider, paid or device acceptance",
+  "cases": [
+    {
+      "name": "Reviewed joint source dialog omitted Easy generation",
+      "evidence": "Actual served app before integration: expected one data-source-generate control, found zero.",
+      "result": "red",
+      "logSha256": "2743393feda92f829cb352fd5c6ff172e12b735d35e439f7f3e95b487eb7ca4f"
+    },
+    {
+      "name": "Prepared recapture discarded assessed timetable proof",
+      "evidence": "New controller method absent; four genuine private fuel/EV/wait/overnight/meal groups failed before implementation.",
+      "result": "red"
+    },
+    {
+      "name": "Missing or ambiguous activity was treated as zero",
+      "evidence": "Actual helper accepted an original offer with omitted activity before the validation repair; focused regression reported missing expected rejection.",
+      "result": "red",
+      "logSha256": "b6db2f192f012961953818162b8fbddb2e0c83de724d18745cdfb76b42f6be22"
+    },
+    {
+      "name": "Route issuance renewed observation by one millisecond",
+      "evidence": "Actual served private route emitted expiry 1ms beyond fetchedAt plus 900000ms; unchanged strict binder rejected it. Registry and public deadline now retain original observation lifetime.",
+      "result": "red"
+    }
+  ],
+  "green": {
+    "nodeTests": 1690,
+    "newJointBrowserGroups": 13,
+    "newHelperGroups": 14,
+    "newPreparedApplyGroups": 6,
+    "newRouteLifetimeGroups": 3,
+    "strictBindersUnchanged": true
+  }
+}
