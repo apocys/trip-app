@@ -277,11 +277,27 @@ export function createEnergyPlanner({container,t,getLanguage,getKind,getStops,ge
  }
  function reset(){fuelRecords=[];evRecords=[];clearTimeout(fuelExpiryTimer);clearTimeout(evExpiryTimer);preserveOpen=q('[data-energy-panel]')?.open??false;invalidate();draft=emptyDraft();renderIdentity='';container.replaceChildren();render();onContextChange();}
  container.addEventListener('input',input);container.addEventListener('change',input);container.addEventListener('click',click);
- function applyProfile(energy){
+ function applyProfile(energy,driverRest=undefined){
   // Normalized reusable declarations only; departure energy needs a fresh check.
+  let rest;
+  if(driverRest!==undefined){
+   if(driverRest===null||typeof driverRest!=='object'||Array.isArray(driverRest))throw new TypeError('driver-rest');
+   rest={};
+   for(const [key,field] of [['minimumBreakMinutes','minimumBreak'],['minimumOvernightRestMinutes','minimumOvernight']]){
+    const value=driverRest[key];if(value!==null&&(!Number.isSafeInteger(value)||value<1||value>1440))throw new TypeError('driver-rest');
+    rest[field]=value===null?'':String(value);
+   }
+  }
   capture();preserveOpen=q('[data-energy-panel]')?.open??false;
   if(kind!==getKind()){kind=getKind();draft=emptyDraft();fuelRecords=[];evRecords=[];clearTimeout(fuelExpiryTimer);clearTimeout(evExpiryTimer);}
   for(const key of ['capacity','reserve','consumption','minimum','timeValue','maxExtra'])draft[key]=energy[key]??'';
+  if(rest)Object.assign(draft,rest);
+  // Keep this trip's chosen purchases, but a reused vehicle declaration does
+  // not carry forward compatibility or tariff eligibility for those sources.
+  for(const row of draft.stops)for(const offer of row.offers){
+   if(['reported','ev-session'].includes(offer.sourceMode))offer.compatible=false;
+   if(offer.sourceMode==='ev-session')offer.eligible=false;
+  }
   draft.initial='';invalidate('energyEdited');renderIdentity='';container.replaceChildren();render();onContextChange();
  }
 

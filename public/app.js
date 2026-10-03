@@ -677,12 +677,21 @@ void loadPlaces();
 initializePreciseExperience();
 travellerProfile=createTravellerProfile({buttons:[element('traveller-profile-button'),element('saved-profile-button')],dialog:/** @type {HTMLDialogElement} */(element('traveller-profile-dialog')),getLanguage:()=>language,getCurrent:()=>{
   const request=formRequest(),draft=energyPlanner.snapshotDraft(),energy=Object.fromEntries(['capacity','reserve','consumption','minimum','timeValue','maxExtra'].map(key=>[key,draft[key]]));
-  const profile=normalizeTravellerProfile({version:1,name:'Profile',party:request.party,vehicle:{kind:request.vehicle.kind,energy:{}},preferences:request.preferences});
+  const restMinutes=raw=>raw.trim()===''?null:/^\d{1,4}$/.test(raw.trim())?Number(raw):NaN;
+  const profile=normalizeTravellerProfile({version:1,name:'Profile',party:request.party,vehicle:{kind:request.vehicle.kind,energy:{},...(request.vehicle.kind==='ev'?{charging:chargingFilters()}:fuelSearch.getProfileDefaults())},preferences:request.preferences,mealPreferences:tripSchedule.getMealPreferences(),driverRest:{minimumBreakMinutes:restMinutes(draft.minimumBreak),minimumOvernightRestMinutes:restMinutes(draft.minimumOvernight)}});
   profile.vehicle.energy=energy;return profile;
 },onApply:profile=>{
   // Reuse only declarations. Addresses, dates, stops and reservations stay trip-specific.
   const request=formRequest();fillForm({...request,party:profile.party,vehicle:{kind:profile.vehicle.kind},preferences:profile.preferences});
-  energyPlanner.applyProfile(profile.vehicle.energy??{});showView('planner');updateRange();precisePlanner.render();tripStops.render();tripSchedule.render();refreshEnergyContext();livePlanner.render();fuelSearch.refreshContext();fuelDetours.sync();refreshChargingContext();renderPlaces();renderServices();return true;
+  energyPlanner.applyProfile(profile.vehicle.energy??{},profile.driverRest);
+  if(profile.mealPreferences!==undefined)tripSchedule.setMealPreferences(profile.mealPreferences);
+  fuelSearch.applyProfileDefaults(profile.vehicle);
+  if(profile.vehicle.charging!==undefined){
+    /** @type {HTMLSelectElement} */(element('charging-connector')).value=profile.vehicle.charging.connector;
+    /** @type {HTMLSelectElement} */(element('charging-power')).value=String(profile.vehicle.charging.minPowerKw);
+    clearCharging();
+  }
+  showView('planner');updateRange();precisePlanner.render();tripStops.render();tripSchedule.render();refreshEnergyContext();livePlanner.render();fuelSearch.refreshContext();fuelDetours.sync();refreshChargingContext();renderPlaces();renderServices();return true;
 },onEditOptions:()=>{
   showView('planner');const panel=/** @type {HTMLDetailsElement} */(element('trip-preferences'));panel.open=true;panel.scrollIntoView({block:'center',behavior:'auto'});control('vehicle').focus({preventScroll:true});
 },onFeedback:message=>toast(message)});

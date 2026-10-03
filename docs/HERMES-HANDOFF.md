@@ -404,3 +404,9 @@ No new account, dependency, source configuration or provider request is required
 [Selected itinerary Apply](SELECTED-ITINERARY-APPLY.md) materializes the assessed offer and restores its private source-bound timetable. Automatic cards have a direct Use this trip action; Keep remains deliberate. Run the meal itinerary and automatic petrol/EV served suites, including chosen purchase, arrival waiting, meal clocks, saved-history exclusion, profile edit/offline/expiry revocation and no additional HTTP on Apply. Timetable cache acceptance now uses `SCHEDULE_CACHE_VERSION=88`.
 
 Full Easy/profile orchestration, dated source completeness, permitted Google details, signed phones and production operations remain required. Configure accounts only after source rights, quotas and hard-budget settings are settled. No service or account was activated by this stage.
+
+## Reusable meal and vehicle defaults · 3 October 2026
+
+[Traveller profiles](TRAVELLER-PROFILES.md) now save supported daily meal windows, fuel grade, EV discovery filters and rest thresholds. No new account or dependency is needed. Old v1 profiles remain valid and omitted defaults leave the current trip choices intact. Reuse does not request suppliers, persist station/quote identities, confirm engine/connector compatibility or overwrite dated meal commitments. Starting energy still needs a fresh check; current-trip driving history remains trip-specific.
+
+The complete Easy/profile journey still needs zero-night automatic generation, bounded fresh source preparation, vehicle model/charging curves and compatibility, hotel guest requirements, dated venue evidence and a recommendation with alternatives. The current automatic engine requires one or two nights and reviewed source pools. Retain those limitations in staging; no production readiness or deployment is claimed by saved defaults.

@@ -1,4 +1,6 @@
 import {parseEnergyDecimal} from './energy-plan-ui.mjs';
+import {normalizeMealPreferences} from './meal-agenda.mjs';
+import {CHARGING_CONNECTORS,CHARGING_POWER_FILTERS} from './charging-search.mjs';
 
 const storageKey='miloroute.traveller-profile.v1';
 const maximumStoredLength=8192;
@@ -23,6 +25,7 @@ function canonicalDecimal(value,places,max){
 }
 function normalizeEnergy(input){
  if(!record(input))invalid();
+ /** @type {Record<string,string>} */
  const result={};
  for(const field of energyFields){
   const places=field==='maxExtra'?0:field==='timeValue'?2:3;
@@ -40,13 +43,29 @@ export function normalizeTravellerProfile(input){
  const name=input.name.trim();if(!name||name.length>50||/[\u0000-\u001f\u007f]/.test(name))invalid();
  const party={adults:integer(input.party.adults,1,6),children:integer(input.party.children,0,4),rooms:integer(input.party.rooms,1,3)};
  if(!['petrol','diesel','ev'].includes(input.vehicle.kind))invalid();
+ /** @type {{kind:string,energy?:Record<string,string>,fuelGrade?:string,charging?:{connector:string,minPowerKw:number}}} */
  const vehicle={kind:input.vehicle.kind,...(input.vehicle.energy===undefined?{}:{energy:normalizeEnergy(input.vehicle.energy)})};
+ if(Object.hasOwn(input.vehicle,'fuelGrade')){
+  const supported=vehicle.kind==='petrol'?['E10','E85','SP95','SP98']:vehicle.kind==='diesel'?['Gazole']:[];
+  if(!supported.includes(input.vehicle.fuelGrade))invalid();vehicle.fuelGrade=input.vehicle.fuelGrade;
+ }
+ if(Object.hasOwn(input.vehicle,'charging')){
+  const value=input.vehicle.charging;
+  if(vehicle.kind!=='ev'||!record(value)||!CHARGING_CONNECTORS.includes(value.connector)||!CHARGING_POWER_FILTERS.includes(value.minPowerKw))invalid();
+  vehicle.charging={connector:value.connector,minPowerKw:value.minPowerKw};
+ }
+ const optional={};
+ if(Object.hasOwn(input,'mealPreferences'))optional.mealPreferences=normalizeMealPreferences(input.mealPreferences);
+ if(Object.hasOwn(input,'driverRest')){
+  if(!record(input.driverRest))invalid();
+  optional.driverRest=Object.fromEntries(['minimumBreakMinutes','minimumOvernightRestMinutes'].map(key=>[key,input.driverRest[key]===null?null:integer(input.driverRest[key],1,1440)]));
+ }
  const source=input.preferences;
  const totalBudgetCents=source.totalBudgetCents===null?null:integer(source.totalBudgetCents,0,10000000);
  const daily=source.maxDailyDrivingHours;if(typeof daily!=='number'||!Number.isFinite(daily)||daily<4||daily>9||!Number.isInteger(daily*2))invalid();
  if(![90,120,150].includes(source.maxContinuousDrivingMinutes))invalid();
  const nightly=integer(source.overnightBudgetCents,4000,100000);if(nightly%500!==0||typeof source.requireEvCharging!=='boolean')invalid();
- return {version:1,name,party,vehicle,preferences:{totalBudgetCents,maxDailyDrivingHours:daily,maxContinuousDrivingMinutes:source.maxContinuousDrivingMinutes,overnightBudgetCents:nightly,foodPreferences:choices(source.foodPreferences,foodChoices,1),requiredAmenities:choices(source.requiredAmenities,amenityChoices,3),requireEvCharging:source.requireEvCharging}};
+ return {version:1,name,party,vehicle,preferences:{totalBudgetCents,maxDailyDrivingHours:daily,maxContinuousDrivingMinutes:source.maxContinuousDrivingMinutes,overnightBudgetCents:nightly,foodPreferences:choices(source.foodPreferences,foodChoices,1),requiredAmenities:choices(source.requiredAmenities,amenityChoices,3),requireEvCharging:source.requireEvCharging},...optional};
 }
 
 /** Resolve default storage inside the guard: browsers can deny even access to its getter. */

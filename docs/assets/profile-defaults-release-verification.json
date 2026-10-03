@@ -1,0 +1,132 @@
+{
+  "checkedAt": "2026-10-03T01:56:09.282Z",
+  "status": "passed",
+  "sourceHashes": {
+    "public/map.mjs": "31a2ed360e63e203c56e4e607eaad341b8444227577184ab191417a0604da7ab",
+    "public/locations.mjs": "f95870a09314da00ba67762c557a9b29244aec507b944ccf6b47d4f79c91b765",
+    "public/sw.js": "2d547d2b622891ad2904c9a0f727b8a32caf5d40d7f784024671c16e2b837b81",
+    "public/app.js": "b9ae39a93e0a2819b71cee8c14376904f58341d2a3a71f3845193e9708b7cd35",
+    "public/index.html": "8d6c56f19aa31eb265c315611df8a2874ec8ddb6d01984689803ed214961cc54",
+    "public/energy-plan-ui.mjs": "a7915b2ee4043a70219a96c53378d9557f0271ff9cfa05c1b3778ac8202a1c4d",
+    "public/fuel-ui.mjs": "1d0cf3b0ceb794d9987b983a97b7f6e0d464d2c35d80e542534dee32e009c964",
+    "public/meal-agenda-ui.mjs": "a5adc99ec66f0ea7bbc7182f4085d789a49dc09e554cac310b6638bb57d9aca5",
+    "public/trip-schedule-ui.mjs": "30fb67671fd861851d2a505003584bf40a90d440b249f2cad1ca785db6dc631c",
+    "public/traveller-profiles.mjs": "d797cbb5a6cff01057b48857e77fa31bd311d502da9c744485e55808652bf302",
+    "public/traveller-profile-ui.mjs": "39ef3f0b1050ae559870c59f368170225cb98018b52e1334f2869dee1f7b051c",
+    "public/traveller-profile-i18n.mjs": "4897abdd6977d4f9a1d653617a73e0727bb100b2c244f547b70af9f625b88b7a",
+    "public/traveller-profile.css": "fefb08626410add4b8bdeed22690d920c6add1e77ca4b1e691cbdb3b4d326e4d",
+    "scripts/traveller-profile-browser-check.mjs": "16663513e6a5284b8bc5a624a967087245c26ec0a40f04d0059533b9aad86a6f",
+    "public/trip-meals.mjs": "d600ecf5482a73072e7fcda8e5a63884ed1ae7ff6e743eaa569d766f282caf6b",
+    "public/trip-schedule.mjs": "7f2db3ca27e1405a12a9ab85a69a646743c5d2b606cbf8bd14008e9d5761d1c7",
+    "public/meal-agenda-i18n.mjs": "6398eb9de57ae275b4d18daed0c5ea5094500364bb966a81b4f7a31474c1777d",
+    "public/meal-agenda.css": "a36a02e804bc65c9f69906b79e1a2f93462787fe86ab450cfa4fe5bf7eb23a47",
+    "public/meal-road-search-ui.mjs": "2d1813e2a9c2319e7b203a3b0ac88bcc2313d76cb0f51268609d79bd345b53d3",
+    "public/area-comparison-ui.mjs": "d27f81dcb953dfb3fb49c19f575f69e3fb6f742120a2d69878be28641e3dda4c",
+    "public/stay-comparison-ui.mjs": "42baa4ec292445a478da0175edaea92d8ca08dee41dca3c6a08ddc81ddca579d",
+    "public/stay-comparison-i18n.mjs": "b402e263a0bc8e9023e65dcb0d145f5619df8e377173a1069a6fbda688c4bf11",
+    "public/stay-comparison.css": "3dfbf6752daccf2a6709b8e64331d4a9392a8bd9ca214654bf7aa93f458bc315",
+    "public/trip-stops-ui.mjs": "00ad9edaae8d8a1046900455accb7d30b636a122dfcaf5b53cd0896516ac4091",
+    "public/route-drafts.mjs": "fb5d420ac670723886d05ee8c4550603318491eaf00046d569a43d964e6ae377",
+    "scripts/meal-itinerary-browser-check.mjs": "62145e3126fc3b7eb1ff70efa30d5306aa5a5b01cac3a46a7f2fd50923ce186e",
+    "public/itinerary-comparison-ui.mjs": "a34e5736ab68a9df001a128a92633df02fc6cf4f208c8f79904815b0663e20b1",
+    "public/itinerary-comparison-i18n.mjs": "7cbb727e940e25f13b81b9cbda9be652997ee953d2f1e5efbf10f14ee378df80",
+    "public/itinerary-comparison.css": "318a0fded3a7963de7f571413f3f04bef4549da7aa5d408ecbedcdf67cff0885",
+    "server/journey-trip.mjs": "a50d433f5244483485233d8e5675bd7eac3b2fb08f7a47f2ccd51537165ce381",
+    "server/itinerary-comparison.mjs": "98094e3ee1b8833b8de15ea7f960deba6005e12483ebe0439719583b45c38aa7",
+    "shared/journey-itinerary.mjs": "5375823f997ea11a771f58bc6844350b98b5314366833c53590e7c2a1e5b6db8",
+    "public/meal-agenda.mjs": "b02deff7f6e0c90daea889fb12a698265e30f66bfbe6594e64f55d0384627c9a",
+    "tests/traveller-profile-energy.test.mjs": "a5b183890e39c08ee38ef919102c65eefcefc94f1dfea2cfc14e4dbbd94d782f",
+    "tests/traveller-profiles.test.mjs": "54378b8e04bcef034f607c2b804165466299fdd40eedd5e3616b97499c70b3b4",
+    "tests/profile-controller-defaults.test.mjs": "42bfaea8239de30f968f5fa1ab6610b1f4bbdf703e31f811b56a893ec1fc2ca1",
+    "tests/traveller-profile-ui.test.mjs": "93a6f3df3a03438eed6ea82a724e2d646d2e447a4fe9a4b8f63de1bb92005300"
+  },
+  "changedServedAssets": [
+    {
+      "path": "/app.js",
+      "sha256": "b9ae39a93e0a2819b71cee8c14376904f58341d2a3a71f3845193e9708b7cd35"
+    },
+    {
+      "path": "/energy-plan-ui.mjs",
+      "sha256": "a7915b2ee4043a70219a96c53378d9557f0271ff9cfa05c1b3778ac8202a1c4d"
+    },
+    {
+      "path": "/fuel-ui.mjs",
+      "sha256": "1d0cf3b0ceb794d9987b983a97b7f6e0d464d2c35d80e542534dee32e009c964"
+    },
+    {
+      "path": "/meal-agenda-ui.mjs",
+      "sha256": "a5adc99ec66f0ea7bbc7182f4085d789a49dc09e554cac310b6638bb57d9aca5"
+    },
+    {
+      "path": "/meal-agenda.mjs",
+      "sha256": "b02deff7f6e0c90daea889fb12a698265e30f66bfbe6594e64f55d0384627c9a"
+    },
+    {
+      "path": "/sw.js",
+      "sha256": "2d547d2b622891ad2904c9a0f727b8a32caf5d40d7f784024671c16e2b837b81"
+    },
+    {
+      "path": "/traveller-profile-i18n.mjs",
+      "sha256": "4897abdd6977d4f9a1d653617a73e0727bb100b2c244f547b70af9f625b88b7a"
+    },
+    {
+      "path": "/traveller-profile-ui.mjs",
+      "sha256": "39ef3f0b1050ae559870c59f368170225cb98018b52e1334f2869dee1f7b051c"
+    },
+    {
+      "path": "/traveller-profile.css",
+      "sha256": "fefb08626410add4b8bdeed22690d920c6add1e77ca4b1e691cbdb3b4d326e4d"
+    },
+    {
+      "path": "/traveller-profiles.mjs",
+      "sha256": "d797cbb5a6cff01057b48857e77fa31bd311d502da9c744485e55808652bf302"
+    },
+    {
+      "path": "/trip-schedule-ui.mjs",
+      "sha256": "30fb67671fd861851d2a505003584bf40a90d440b249f2cad1ca785db6dc631c"
+    }
+  ],
+  "shell": {
+    "cache": "miloroute-shell-v89",
+    "assets": 127,
+    "privateDataCached": false
+  },
+  "productionReady": false,
+  "upstreamProviderCalls": 0,
+  "scope": "Local served/build integrity only; no deployment, supplier, physical phone or live availability acceptance",
+  "nodeTests": 1406,
+  "browserSuites": [
+    {
+      "name": "profile",
+      "groups": 8,
+      "scope": "TEST ONLY served local traveller/vehicle profile workflow; synthetic geography, no live provider/GPS/native-phone/booking proof"
+    },
+    {
+      "name": "meal",
+      "groups": 28,
+      "scope": "Served production selected-purchase Apply, transient arrival waiting, meal and complete-plan controllers backed by TEST ONLY restaurants and roads. Exact meal intent, basic timetable and actual joint selected-purchase clocks, required-meal Apply gates, persistence, cancellation and basic/advanced response tampering; no actual availability, rating, routing provider, paid account, navigation or phone acceptance."
+    },
+    {
+      "name": "schedule",
+      "groups": 18,
+      "scope": "TEST ONLY served controllers and synthetic providers"
+    },
+    {
+      "name": "fuel",
+      "groups": 10,
+      "scope": "TEST ONLY served app, real server token registration and fuel-detour math, fixture OSRM/address/fuel providers; all external requests blocked"
+    }
+  ],
+  "browserGroups": 64,
+  "typecheck": "passed",
+  "lint": {
+    "status": "passed",
+    "files": 312
+  },
+  "build": "passed",
+  "diffCheck": "passed",
+  "visual": {
+    "score": 94,
+    "verdict": "pass"
+  }
+}

@@ -76,5 +76,13 @@ export function createFuelSearch({container,controls,button,t,getLanguage,getCon
     if(target.dataset.fuelAdd!==undefined){const station=rows()[Number(target.dataset.fuelAdd)];if(current.sample||data?.searchMode==='corridor'||!station||!canAddFuelStop(station,current.stops))return;const point=fuelStationPoint(station);if(onAddBreak({point,sourceUrl:FUEL_SOURCE_URL})===true)onFeedback(t('fuelAdded'));}
   });
   button.addEventListener('click',()=>{void search();});window.addEventListener('pagehide',()=>{clearTimeout(expiryTimer);invalidate();});refreshContext();
-  return {refreshContext,ageMarkers:()=>{if(selected==='corridor'&&data&&!context().road){invalidate('fuelRoadExpired');refreshContext();}else onResults(data&&!controller?fuelDiscoveryMarkers(data.stations,{grade,sample:context().sample,language:getLanguage(),status:data.status}):[]);},cancel:()=>invalidate()};
+  const compatibleGrade=(kind,value)=>FUEL_GRADES.includes(value)&&value!=='GPLc'&&(kind==='petrol'&&value!=='Gazole'||kind==='diesel'&&value==='Gazole');
+  function getProfileDefaults(){return compatibleGrade(getContext().vehicle,grade)?{fuelGrade:grade}:{};}
+  function applyProfileDefaults(value){
+    if(!value||typeof value!=='object'||Array.isArray(value)||![Object.prototype,null].includes(Object.getPrototypeOf(value)))throw new TypeError('Invalid fuel defaults.');
+    if(!Object.hasOwn(value,'fuelGrade'))return;
+    const next=value.fuelGrade;if(!compatibleGrade(getContext().vehicle,next))throw new TypeError('Fuel grade does not match the vehicle.');
+    invalidate();refreshContext();grade=next;refreshContext();
+  }
+  return {getProfileDefaults,applyProfileDefaults,refreshContext,ageMarkers:()=>{if(selected==='corridor'&&data&&!context().road){invalidate('fuelRoadExpired');refreshContext();}else onResults(data&&!controller?fuelDiscoveryMarkers(data.stations,{grade,sample:context().sample,language:getLanguage(),status:data.status}):[]);},cancel:()=>invalidate()};
 }

@@ -2,7 +2,7 @@ import {icon} from './icons.mjs';
 import {humanPlaceLabel} from './map.mjs';
 import {freshMemoryRoad} from './locations.mjs';
 import {googleReviewSearchLink} from './google-reviews.mjs';
-import {defaultMealPreferences,assessMealAgenda} from './meal-agenda.mjs';
+import {defaultMealPreferences,normalizeMealPreferences,assessMealAgenda} from './meal-agenda.mjs';
 import {mealAgendaMessages} from './meal-agenda-i18n.mjs';
 import {emptyTripMeals,mealsForStops,assessTripMeals} from './trip-meals.mjs';
 
@@ -90,6 +90,7 @@ export function createMealAgenda({container,getLanguage,getFoodPreferences=()=>[
  });
  return {
   getPreferences(){return structuredClone(preferences());},
+  setPreferences(value){const next=normalizeMealPreferences(value);draft=next;signature='';visibleCount=6;render();onPreferencesChange();},
   setContext(value){context=value;clearTimeout(expiryTimer);render();if(context?.snapshot){const result=context.snapshot.result,expires=Math.min(Date.parse(result?.quoteExpiresAt??''),Date.parse(result?.fetchedAt??'')+900000);if(Number.isFinite(expires)&&expires>Date.now())expiryTimer=setTimeout(renderResults,Math.min(2147483647,expires-Date.now()+1));}},
   reset(){draft=defaultMealPreferences();signature='';visibleCount=6;render();onPreferencesChange();},
   destroy(){clearTimeout(expiryTimer);},

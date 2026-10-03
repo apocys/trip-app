@@ -1,6 +1,7 @@
 import {icon} from './icons.mjs';
 import {freshMemoryRoad} from './locations.mjs';
 import {createMealAgenda} from './meal-agenda-ui.mjs';
+import {normalizeMealPreferences} from './meal-agenda.mjs';
 import {normalizeTripStops,tripWaypointPoints} from './trip-stops.mjs';
 import {emptyTripSchedule,normalizeTripSchedule,scheduleForStops,assessTripSchedule,normalizeAssessedTripSchedule,resolveScheduleLocal} from './trip-schedule.mjs';
 import {emptyTripMeals,normalizeTripMeals,mealsForStops,normalizeMealIntent,addTripMeal} from './trip-meals.mjs';
@@ -57,8 +58,8 @@ export function prepareAssessedJourney(plan,{now=Date.now(),online=true}={}) {
  * saved assumptions; explicit unknown entries block later clock projections. */
 export function createTripSchedule({container,t,getLanguage,getStops,getDepartureDate,onDepartureDate,onChange=()=>{},getActivitySeconds=()=>[],mealContainer=null,getFoodPreferences=()=>[],onShowMealStop=()=>{},onFindRestaurants=_id=>{},onFindMealRoad=_id=>{},onFindMealCorridor=_id=>{},onMealPreferencesChange=()=>{},onBrowseFood=()=>{},onEditTiming=()=>{}}) {
  let snapshot=null,settings=emptyTripSchedule(),mealNotes=emptyTripMeals(),signature='',inputIssues=new Map(),changeIdentity='',assessedJourney=null,assessedTimer=null;
- const meals=mealContainer?createMealAgenda({container:mealContainer,getLanguage,getFoodPreferences,onShowMap:onShowMealStop,onFindRestaurants,onFindAlongRoad:onFindMealRoad,onExploreWindow:onFindMealCorridor,onPreferencesChange:onMealPreferencesChange,onBrowseFood,onEditTiming,onEditMealStop:id=>{const index=stops().findIndex(stop=>stop.id===id);const panel=q('[data-schedule-panel]');if(panel)panel.open=true;const field=q(`[data-schedule-break="${index}"]`);field?.scrollIntoView({block:'center',behavior:'auto'});field?.focus({preventScroll:true});}}):null;
- function notify(){const next=JSON.stringify([getDepartureDate(),current(),[...inputIssues]]);if(next!==changeIdentity){changeIdentity=next;onChange();}}
+ const meals=mealContainer?createMealAgenda({container:mealContainer,getLanguage,getFoodPreferences,onShowMap:onShowMealStop,onFindRestaurants,onFindAlongRoad:onFindMealRoad,onExploreWindow:onFindMealCorridor,onPreferencesChange:()=>{clearAssessedJourney();renderResult();notify();onMealPreferencesChange();},onBrowseFood,onEditTiming,onEditMealStop:id=>{const index=stops().findIndex(stop=>stop.id===id);const panel=q('[data-schedule-panel]');if(panel)panel.open=true;const field=q(`[data-schedule-break="${index}"]`);field?.scrollIntoView({block:'center',behavior:'auto'});field?.focus({preventScroll:true});}}):null;
+ function notify(){const next=JSON.stringify([getDepartureDate(),current(),[...inputIssues],meals?.getPreferences()??null]);if(next!==changeIdentity){changeIdentity=next;onChange();}}
  const q=selector=>container.querySelector(selector);
  const stops=()=>normalizeTripStops(getStops());
  function current(){
@@ -167,6 +168,7 @@ export function createTripSchedule({container,t,getLanguage,getStops,getDepartur
    settings=normalizeTripSchedule(nextSettings,nextStops);mealNotes=nextMeals;inputIssues.delete(stop.id);signature='';
   },
   getMealPreferences(){return meals?.getPreferences()??null;},
+  setMealPreferences(value){const normalized=normalizeMealPreferences(value);meals?.setPreferences(normalized);},
   getSettings(){return structuredClone(current());},
   setSettings(value){inputIssues.clear();try{settings=normalizeTripSchedule(value,stops());}catch{settings=emptyTripSchedule(stops());}signature='';render();notify();},
   setSnapshot(value){snapshot=value;render();},render,

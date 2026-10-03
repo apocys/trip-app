@@ -174,3 +174,5 @@ Fresh hotel results can prepare up to three full trip alternatives for the same 
 [Trip expense accounting](docs/TRIP-EXPENSES.md) covers declared additional payments, scoped estimated cash and saved history.
 
 - [Foreground GPS reliability and physical-device limits](docs/GPS.md).
+
+[Reusable profile defaults](docs/TRAVELLER-PROFILES.md) now include daily lunch/dinner windows, fuel grade, EV connector/minimum-power search filters and qualifying rest rules. Explicit reuse preserves trip addresses and commitments, clears starting energy and stale comparisons, and makes no provider search. Complete Easy/one-click generation remains on the [roadmap](docs/EXPERIENCE-ROADMAP.md).

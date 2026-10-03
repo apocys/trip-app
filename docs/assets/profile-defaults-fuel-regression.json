@@ -1,0 +1,445 @@
+{
+  "checkedAt": "2026-10-03T01:54:09.960Z",
+  "scope": "TEST ONLY served app, real server token registration and fuel-detour math, fixture OSRM/address/fuel providers; all external requests blocked",
+  "observations": [
+    {
+      "name": "Confirmed road and explicit sampled search",
+      "result": "pass",
+      "evidence": "No fuel call on mount, address selection, route creation or corridor selection. Corridor option appears only after a confirmed fresh road."
+    },
+    {
+      "name": "Three road areas, bounded evidence and real tickets",
+      "result": "pass",
+      "evidence": "The real server consumes the registered road token, makes three sequential 10 km fixture queries, filters off-road rows, deduplicates source identity and issues a fresh ticket only for eligible reports. Sparse coverage remains explicit."
+    },
+    {
+      "name": "Deliberate detour insertion and real routed estimate",
+      "result": "pass",
+      "evidence": "Compare opens the panel, selects the exact station and focuses an empty insertion control without calls. Submission cannot route until the user chooses insertion; explicit comparison reaches the actual fuel-detour service."
+    },
+    {
+      "name": "English and French touch layouts",
+      "result": "pass",
+      "evidence": "At 320, 390 and 1440 pixels there is no horizontal overflow; corridor Compare controls have 44 px targets and receive actual center-point hits."
+    },
+    {
+      "name": "Planned break, map pointers, ordered handoff and safe save",
+      "result": "pass",
+      "evidence": "Add preserves the existing break, inserts the evaluated source station, clears the road without rerouting and requires recheck. Four map pointers and three Organic Maps legs preserve order; Google receives both stops. Save retains addresses/source and excludes transient price/ticket evidence."
+    },
+    {
+      "name": "Late response isolation",
+      "result": "pass",
+      "evidence": "Explicit cancellation, grade, vehicle, chosen-road and address changes, and offline transition remove pending results; held fixture replies cannot restore them. Cancellation stops subsequent provider areas."
+    },
+    {
+      "name": "Partial and cached evidence stays discovery only",
+      "result": "pass",
+      "evidence": "An unavailable sample area or cached source data never receives a fuel comparison ticket or an enabled Compare action. A deliberate retry restores current source discovery."
+    },
+    {
+      "name": "Actual fuel evidence timer clears live cards",
+      "result": "pass",
+      "evidence": "Source fixture returns real server-bound fuel evidence with four seconds remaining. Waiting in real time clears cards and comparison eligibility while preserving the road and enabled retry, without renewing providers."
+    },
+    {
+      "name": "Local road expiry rejects a held response",
+      "result": "pass",
+      "evidence": "A registered road with three seconds remaining in its real source timestamp aborts held discovery on the actual browser timer, clears comparison eligibility and disables corridor selection. Releasing the source reply cannot restore it."
+    },
+    {
+      "name": "Runtime and motion scope",
+      "result": "pass",
+      "evidence": "Normal-motion loading is captured and reduced-motion layouts complete. No browser exceptions, passive GPS, live providers or paid requests were used."
+    }
+  ],
+  "counts": {
+    "fuel": 23,
+    "roads": 10,
+    "corridor": 13,
+    "detours": 1
+  },
+  "fuelCalls": [
+    {
+      "search": {
+        "coordinates": [
+          4.830833017086407,
+          45.773132462523165
+        ],
+        "radiusKm": 10
+      },
+      "grade": "E10",
+      "startedAt": 1790992433152
+    },
+    {
+      "search": {
+        "coordinates": [
+          4.924869291844838,
+          45.807202654981225
+        ],
+        "radiusKm": 10
+      },
+      "grade": "E10",
+      "startedAt": 1790992433205
+    },
+    {
+      "search": {
+        "coordinates": [
+          5.006885990120725,
+          45.851899717258455
+        ],
+        "radiusKm": 10
+      },
+      "grade": "E10",
+      "startedAt": 1790992433205
+    },
+    {
+      "search": {
+        "coordinates": [
+          4.829267187324556,
+          45.771958361298026
+        ],
+        "radiusKm": 10
+      },
+      "grade": "E10",
+      "startedAt": 1790992438473
+    },
+    {
+      "search": {
+        "coordinates": [
+          4.829267187324556,
+          45.771958361298026
+        ],
+        "radiusKm": 10
+      },
+      "grade": "E10",
+      "startedAt": 1790992438772
+    },
+    {
+      "search": {
+        "coordinates": [
+          4.829267187324556,
+          45.771958361298026
+        ],
+        "radiusKm": 10
+      },
+      "grade": "E10",
+      "startedAt": 1790992439082
+    },
+    {
+      "search": {
+        "coordinates": [
+          4.829267187324556,
+          45.771958361298026
+        ],
+        "radiusKm": 10
+      },
+      "grade": "E10",
+      "startedAt": 1790992439574
+    },
+    {
+      "search": {
+        "coordinates": [
+          4.829267187324556,
+          45.771958361298026
+        ],
+        "radiusKm": 10
+      },
+      "grade": "E10",
+      "startedAt": 1790992440018
+    },
+    {
+      "search": {
+        "coordinates": [
+          4.829267187324556,
+          45.771958361298026
+        ],
+        "radiusKm": 10
+      },
+      "grade": "E10",
+      "startedAt": 1790992440497
+    },
+    {
+      "search": {
+        "coordinates": [
+          4.829267187324556,
+          45.771958361298026
+        ],
+        "radiusKm": 10
+      },
+      "grade": "E10",
+      "startedAt": 1790992440939
+    },
+    {
+      "search": {
+        "coordinates": [
+          4.919149086157088,
+          45.814892304448485
+        ],
+        "radiusKm": 10
+      },
+      "grade": "E10",
+      "startedAt": 1790992440940
+    },
+    {
+      "search": {
+        "coordinates": [
+          5.009505342782047,
+          45.85748181409819
+        ],
+        "radiusKm": 10
+      },
+      "grade": "E10",
+      "startedAt": 1790992440940
+    },
+    {
+      "search": {
+        "coordinates": [
+          4.829267187324556,
+          45.771958361298026
+        ],
+        "radiusKm": 10
+      },
+      "grade": "E10",
+      "startedAt": 1790992441034
+    },
+    {
+      "search": {
+        "coordinates": [
+          4.919149086157088,
+          45.814892304448485
+        ],
+        "radiusKm": 10
+      },
+      "grade": "E10",
+      "startedAt": 1790992441034
+    },
+    {
+      "search": {
+        "coordinates": [
+          5.009505342782047,
+          45.85748181409819
+        ],
+        "radiusKm": 10
+      },
+      "grade": "E10",
+      "startedAt": 1790992441034
+    },
+    {
+      "search": {
+        "coordinates": [
+          4.829267187324556,
+          45.771958361298026
+        ],
+        "radiusKm": 10
+      },
+      "grade": "E10",
+      "startedAt": 1790992441125
+    },
+    {
+      "search": {
+        "coordinates": [
+          4.919149086157088,
+          45.814892304448485
+        ],
+        "radiusKm": 10
+      },
+      "grade": "E10",
+      "startedAt": 1790992441126
+    },
+    {
+      "search": {
+        "coordinates": [
+          5.009505342782047,
+          45.85748181409819
+        ],
+        "radiusKm": 10
+      },
+      "grade": "E10",
+      "startedAt": 1790992441126
+    },
+    {
+      "search": {
+        "coordinates": [
+          4.829267187324556,
+          45.771958361298026
+        ],
+        "radiusKm": 10
+      },
+      "grade": "E10",
+      "startedAt": 1790992441225
+    },
+    {
+      "search": {
+        "coordinates": [
+          4.919149086157088,
+          45.814892304448485
+        ],
+        "radiusKm": 10
+      },
+      "grade": "E10",
+      "startedAt": 1790992441225
+    },
+    {
+      "search": {
+        "coordinates": [
+          5.009505342782047,
+          45.85748181409819
+        ],
+        "radiusKm": 10
+      },
+      "grade": "E10",
+      "startedAt": 1790992441225
+    },
+    {
+      "search": {
+        "coordinates": [
+          4.829267187324556,
+          45.771958361298026
+        ],
+        "radiusKm": 10
+      },
+      "grade": "E10",
+      "startedAt": 1790992445830
+    },
+    {
+      "search": {
+        "coordinates": [
+          4.829267187324556,
+          45.771958361298026
+        ],
+        "radiusKm": 10
+      },
+      "grade": "E10",
+      "startedAt": 1790992446247
+    }
+  ],
+  "corridorCalls": [
+    {
+      "quoteToken": "mOusbW2a73GU4wPhx9xlIavdLfr-1plR",
+      "routeId": "fixture-road",
+      "fuel": "E10"
+    },
+    {
+      "quoteToken": "WoOWcD-3laJOlcXEdXyH4NazD7-jHumk",
+      "routeId": "fixture-detour",
+      "fuel": "E10"
+    },
+    {
+      "quoteToken": "WoOWcD-3laJOlcXEdXyH4NazD7-jHumk",
+      "routeId": "fixture-detour",
+      "fuel": "E10"
+    },
+    {
+      "quoteToken": "WoOWcD-3laJOlcXEdXyH4NazD7-jHumk",
+      "routeId": "fixture-detour",
+      "fuel": "E10"
+    },
+    {
+      "quoteToken": "SR3tC0NVM1TySESHeAg5uyqDX7uQ9b8m",
+      "routeId": "fixture-detour",
+      "fuel": "E10"
+    },
+    {
+      "quoteToken": "FyW_6Ciwo2Ai2oHxiffnGtwlbW92Nnor",
+      "routeId": "fixture-detour",
+      "fuel": "E10"
+    },
+    {
+      "quoteToken": "-VrKasvcp9YQZDQ3O4p-_wboLq9cr7b5",
+      "routeId": "fixture-detour",
+      "fuel": "E10"
+    },
+    {
+      "quoteToken": "RAAvB_GUhSeDf0sRlANy5WO3P7R7do9e",
+      "routeId": "fixture-detour",
+      "fuel": "E10"
+    },
+    {
+      "quoteToken": "RAAvB_GUhSeDf0sRlANy5WO3P7R7do9e",
+      "routeId": "fixture-detour",
+      "fuel": "E10"
+    },
+    {
+      "quoteToken": "RAAvB_GUhSeDf0sRlANy5WO3P7R7do9e",
+      "routeId": "fixture-detour",
+      "fuel": "E10"
+    },
+    {
+      "quoteToken": "RAAvB_GUhSeDf0sRlANy5WO3P7R7do9e",
+      "routeId": "fixture-detour",
+      "fuel": "E10"
+    },
+    {
+      "quoteToken": "RAAvB_GUhSeDf0sRlANy5WO3P7R7do9e",
+      "routeId": "fixture-detour",
+      "fuel": "E10"
+    },
+    {
+      "quoteToken": "3s4uAkTUXVCa6SC_wR4VTxlTDXmiE-CH",
+      "routeId": "fixture-detour",
+      "fuel": "E10"
+    }
+  ],
+  "detourCalls": [
+    {
+      "quoteToken": "mOusbW2a73GU4wPhx9xlIavdLfr-1plR",
+      "routeId": "fixture-road",
+      "fuelToken": "9zaG2f-QMDXuq8X8sRnzGioIsHiazmv9",
+      "stationIds": [
+        "fresh-0"
+      ],
+      "insertionAfterStop": 1,
+      "kind": "petrol",
+      "litres": 40,
+      "baselinePriceMilliEurosPerLitre": 2000,
+      "consumptionPer100": 6.5,
+      "valueOfTimeCentsPerHour": 2000,
+      "maxExtraMinutes": 30,
+      "serviceMinutes": 10
+    }
+  ],
+  "sourceResults": [
+    {
+      "status": "ready",
+      "searchMode": "corridor",
+      "scope": "sampled-road-areas",
+      "coverageComplete": false,
+      "stations": 10,
+      "hasTicket": true
+    },
+    {
+      "status": "partial",
+      "searchMode": "corridor",
+      "scope": "sampled-road-areas",
+      "coverageComplete": false,
+      "stations": 7,
+      "hasTicket": false
+    },
+    {
+      "status": "stale-cache",
+      "searchMode": "corridor",
+      "scope": "sampled-road-areas",
+      "coverageComplete": false,
+      "stations": 10,
+      "hasTicket": false
+    },
+    {
+      "status": "ready",
+      "searchMode": "corridor",
+      "scope": "sampled-road-areas",
+      "coverageComplete": false,
+      "stations": 10,
+      "hasTicket": true
+    },
+    {
+      "status": "ready",
+      "searchMode": "corridor",
+      "scope": "sampled-road-areas",
+      "coverageComplete": false,
+      "stations": 10,
+      "hasTicket": true
+    }
+  ],
+  "stationLabel": "TEST ONLY Fuel street fresh-0"
+}

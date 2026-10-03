@@ -17,6 +17,7 @@ export function defaultMealPreferences() {
   return {version:1,minimumMinutes:30,lunch:{mode:'suggest',start:'12:00',end:'14:00'},dinner:{mode:'suggest',start:'19:00',end:'21:00'}};
 }
 
+/** @returns {ReturnType<typeof defaultMealPreferences>} */
 export function normalizeMealPreferences(input) {
   record(input,['version','minimumMinutes','lunch','dinner']);
   if (input.version!==1 || !Number.isInteger(input.minimumMinutes) || input.minimumMinutes<15 || input.minimumMinutes>180) throw new TypeError('Invalid meal duration.');
@@ -27,7 +28,8 @@ export function normalizeMealPreferences(input) {
     if (!['suggest','packed','skip'].includes(row.mode) || typeof row.start!=='string' || typeof row.end!=='string' || !CLOCK.test(row.start) || !CLOCK.test(row.end) || row.end<=row.start) throw new TypeError('Use a same-day meal window.');
     result[meal]={mode:row.mode,start:row.start,end:row.end};
   }
-  return result;
+  // Both validated meal rows are populated by the bounded loop above.
+  return /** @type {ReturnType<typeof defaultMealPreferences>} */ (result);
 }
 
 function localDate(instant, formatter) {

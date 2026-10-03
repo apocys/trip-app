@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {normalizeTravellerProfile,readTravellerProfile,saveTravellerProfile,clearTravellerProfile} from '../public/traveller-profiles.mjs';
 import {energyRequestFromDraft} from '../public/energy-plan-ui.mjs';
+import {defaultMealPreferences} from '../public/meal-agenda.mjs';
 
 const key='miloroute.traveller-profile.v1';
 const profile=()=>({name:'  Family  ',party:{adults:2,children:1,rooms:1},vehicle:{kind:'petrol',energy:{capacity:'055,500',reserve:'005.000',consumption:'6,500',minimum:'5.5',timeValue:'10,50',maxExtra:'00030'}},preferences:{totalBudgetCents:null,maxDailyDrivingHours:6,maxContinuousDrivingMinutes:120,overnightBudgetCents:14000,foodPreferences:['vegetarian'],requiredAmenities:['parking','petFriendly'],requireEvCharging:false}});
@@ -73,4 +74,28 @@ test('storage denial, quota exhaustion and unavailable storage fail safely',()=>
  for(const storage of [null,{}, {getItem(){throw new Error('denied');},setItem(){throw new Error('quota');},removeItem(){throw new Error('denied');}}]){assert.equal(readTravellerProfile(storage),null);assert.equal(saveTravellerProfile(profile(),storage),false);assert.equal(clearTravellerProfile(storage),false);}
  const descriptor=Object.getOwnPropertyDescriptor(globalThis,'localStorage');Object.defineProperty(globalThis,'localStorage',{configurable:true,get(){throw new Error('denied getter');}});
  try{assert.equal(readTravellerProfile(),null);assert.equal(saveTravellerProfile(profile()),false);assert.equal(clearTravellerProfile(),false);}finally{if(descriptor)Object.defineProperty(globalThis,'localStorage',descriptor);else delete globalThis.localStorage;}
+});
+test('optional reusable defaults roundtrip without dating meals or expanding the legacy shape',()=>{
+ const legacy=normalizeTravellerProfile(profile());assert.deepEqual(Object.keys(legacy),['version','name','party','vehicle','preferences']);assert.equal(Object.hasOwn(legacy.vehicle,'fuelGrade'),false);assert.equal(Object.hasOwn(legacy.vehicle,'charging'),false);
+ const input=profile();input.vehicle.fuelGrade='SP98';input.mealPreferences=defaultMealPreferences();input.driverRest={minimumBreakMinutes:null,minimumOvernightRestMinutes:1440};
+ const normalized=normalizeTravellerProfile(input);assert.equal(normalized.vehicle.fuelGrade,'SP98');assert.deepEqual(normalized.mealPreferences,input.mealPreferences);assert.deepEqual(normalized.driverRest,input.driverRest);
+ input.mealPreferences.lunch.start='11:00';input.driverRest.minimumBreakMinutes=15;assert.equal(normalized.mealPreferences.lunch.start,'12:00');assert.equal(normalized.driverRest.minimumBreakMinutes,null);
+ const storage=memory();assert.equal(saveTravellerProfile(normalized,storage),true);assert.deepEqual(readTravellerProfile(storage),normalized);
+});
+test('fuel grades bind supported vehicle kind and incompatible or unsupported grades cannot overwrite a profile',()=>{
+ const storage=memory();saveTravellerProfile(profile(),storage);const before=storage.values.get(key);
+ for(const [kind,grades]of [['petrol',['E10','E85','SP95','SP98']],['diesel',['Gazole']]])for(const grade of grades){const input=profile();input.vehicle.kind=kind;input.vehicle.fuelGrade=grade;assert.equal(normalizeTravellerProfile(input).vehicle.fuelGrade,grade);}
+ for(const [kind,grade]of [['ev','E10'],['diesel','E10'],['petrol','Gazole'],['petrol','GPLc'],['diesel','GPLc'],['petrol','e10'],['petrol',null]]){const input=profile();input.vehicle.kind=kind;input.vehicle.fuelGrade=grade;assert.throws(()=>normalizeTravellerProfile(input),TypeError);assert.equal(saveTravellerProfile(input,storage),false);assert.equal(storage.values.get(key),before);}
+});
+test('EV directory filter defaults retain exact supported enums while rejecting non-EV or malformed filters',()=>{
+ for(const connector of ['any','ccs','type2','chademo','domestic','other'])for(const minPowerKw of [0,22,50,150,350]){const input=profile();input.vehicle.kind='ev';input.vehicle.charging={connector,minPowerKw};assert.deepEqual(normalizeTravellerProfile(input).vehicle.charging,input.vehicle.charging);}
+ for(const charging of [null,[],{}, {connector:'nacs',minPowerKw:50},{connector:'ccs',minPowerKw:100},{connector:'ccs',minPowerKw:'50'}]){const input=profile();input.vehicle.kind='ev';input.vehicle.charging=charging;assert.throws(()=>normalizeTravellerProfile(input),TypeError);}
+ const petrol=profile();petrol.vehicle.charging={connector:'ccs',minPowerKw:50};assert.throws(()=>normalizeTravellerProfile(petrol),TypeError);
+});
+test('rest defaults preserve explicit unknown and enforce consumer minute boundaries with a privacy projection',()=>{
+ for(const minimumBreakMinutes of [null,1,1440])for(const minimumOvernightRestMinutes of [null,1,1440]){const input=profile();input.driverRest={minimumBreakMinutes,minimumOvernightRestMinutes};assert.deepEqual(normalizeTravellerProfile(input).driverRest,input.driverRest);}
+ for(const field of ['minimumBreakMinutes','minimumOvernightRestMinutes'])for(const value of [undefined,0,1441,-1,0.5,'15',Infinity]){const input=profile();input.driverRest={minimumBreakMinutes:15,minimumOvernightRestMinutes:480};input.driverRest[field]=value;assert.throws(()=>normalizeTravellerProfile(input),TypeError);}
+ const input=profile();input.vehicle.kind='ev';input.vehicle.charging={connector:'ccs',minPowerKw:50,vehicleId:'private',memberships:['secret'],quoteToken:'private',sourceOffers:[],socStart:20};input.driverRest={minimumBreakMinutes:15,minimumOvernightRestMinutes:null,priorContinuous:60,initialDailyDrivingSeconds:100,point:{coordinates:[2,48]}};input.mealPreferences=defaultMealPreferences();input.meals={version:1,meals:[{localDate:'2026-10-03',stopId:'private'}]};
+ const result=normalizeTravellerProfile(input);assert.deepEqual(result.vehicle.charging,{connector:'ccs',minPowerKw:50});assert.deepEqual(result.driverRest,{minimumBreakMinutes:15,minimumOvernightRestMinutes:null});assert.equal(Object.hasOwn(result,'meals'),false);assert.doesNotMatch(JSON.stringify(result),/quoteToken|sourceOffers|vehicleId|memberships|socStart|priorContinuous|initialDaily|coordinates|localDate|stopId/);
+ for(const mutate of [m=>m.minimumMinutes=14,m=>m.minimumMinutes=181,m=>m.lunch.end=m.lunch.start,m=>m.dinner.start='25:00',m=>m.lunch.mode='automatic']){const bad=profile();bad.mealPreferences=defaultMealPreferences();mutate(bad.mealPreferences);assert.throws(()=>normalizeTravellerProfile(bad),TypeError);}
 });

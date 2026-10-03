@@ -1,0 +1,124 @@
+{
+  "status": "passed",
+  "checkedAt": "2026-10-03T01:52:46.725Z",
+  "scope": "TEST ONLY served local traveller/vehicle profile workflow; synthetic geography, no live provider/GPS/native-phone/booking proof",
+  "sourceHashes": {
+    "public/map.mjs": "31a2ed360e63e203c56e4e607eaad341b8444227577184ab191417a0604da7ab",
+    "public/locations.mjs": "f95870a09314da00ba67762c557a9b29244aec507b944ccf6b47d4f79c91b765",
+    "public/sw.js": "2d547d2b622891ad2904c9a0f727b8a32caf5d40d7f784024671c16e2b837b81",
+    "public/app.js": "b9ae39a93e0a2819b71cee8c14376904f58341d2a3a71f3845193e9708b7cd35",
+    "public/index.html": "8d6c56f19aa31eb265c315611df8a2874ec8ddb6d01984689803ed214961cc54",
+    "public/energy-plan-ui.mjs": "a7915b2ee4043a70219a96c53378d9557f0271ff9cfa05c1b3778ac8202a1c4d",
+    "public/fuel-ui.mjs": "1d0cf3b0ceb794d9987b983a97b7f6e0d464d2c35d80e542534dee32e009c964",
+    "public/meal-agenda-ui.mjs": "a5adc99ec66f0ea7bbc7182f4085d789a49dc09e554cac310b6638bb57d9aca5",
+    "public/trip-schedule-ui.mjs": "30fb67671fd861851d2a505003584bf40a90d440b249f2cad1ca785db6dc631c",
+    "public/traveller-profiles.mjs": "d797cbb5a6cff01057b48857e77fa31bd311d502da9c744485e55808652bf302",
+    "public/traveller-profile-ui.mjs": "39ef3f0b1050ae559870c59f368170225cb98018b52e1334f2869dee1f7b051c",
+    "public/traveller-profile-i18n.mjs": "4897abdd6977d4f9a1d653617a73e0727bb100b2c244f547b70af9f625b88b7a",
+    "public/traveller-profile.css": "fefb08626410add4b8bdeed22690d920c6add1e77ca4b1e691cbdb3b4d326e4d",
+    "scripts/traveller-profile-browser-check.mjs": "16663513e6a5284b8bc5a624a967087245c26ec0a40f04d0059533b9aad86a6f"
+  },
+  "checks": [
+    {
+      "name": "Explicit save, reload, apply, edit and deletion · en 320px",
+      "result": "pass",
+      "evidence": {
+        "startingEnergyCleared": true,
+        "noAutoApply": true,
+        "tripDateAddressesAndConfirmedStayPreserved": true,
+        "providerCallsOnReuse": 0,
+        "mealWindowsChargingFiltersAndRestReused": true,
+        "lateEnergyRejected": false
+      }
+    },
+    {
+      "name": "Explicit save, reload, apply, edit and deletion · en 390px",
+      "result": "pass",
+      "evidence": {
+        "startingEnergyCleared": true,
+        "noAutoApply": true,
+        "tripDateAddressesAndConfirmedStayPreserved": true,
+        "providerCallsOnReuse": 0,
+        "mealWindowsChargingFiltersAndRestReused": true,
+        "lateEnergyRejected": true
+      }
+    },
+    {
+      "name": "Explicit save, reload, apply, edit and deletion · en 1440px",
+      "result": "pass",
+      "evidence": {
+        "startingEnergyCleared": true,
+        "noAutoApply": true,
+        "tripDateAddressesAndConfirmedStayPreserved": true,
+        "providerCallsOnReuse": 0,
+        "mealWindowsChargingFiltersAndRestReused": true,
+        "lateEnergyRejected": false
+      }
+    },
+    {
+      "name": "Explicit save, reload, apply, edit and deletion · fr 320px",
+      "result": "pass",
+      "evidence": {
+        "startingEnergyCleared": true,
+        "noAutoApply": true,
+        "tripDateAddressesAndConfirmedStayPreserved": true,
+        "providerCallsOnReuse": 0,
+        "mealWindowsChargingFiltersAndRestReused": true,
+        "lateEnergyRejected": false
+      }
+    },
+    {
+      "name": "Explicit save, reload, apply, edit and deletion · fr 390px",
+      "result": "pass",
+      "evidence": {
+        "startingEnergyCleared": true,
+        "noAutoApply": true,
+        "tripDateAddressesAndConfirmedStayPreserved": true,
+        "providerCallsOnReuse": 0,
+        "mealWindowsChargingFiltersAndRestReused": true,
+        "lateEnergyRejected": false
+      }
+    },
+    {
+      "name": "Explicit save, reload, apply, edit and deletion · fr 1440px",
+      "result": "pass",
+      "evidence": {
+        "startingEnergyCleared": true,
+        "noAutoApply": true,
+        "tripDateAddressesAndConfirmedStayPreserved": true,
+        "providerCallsOnReuse": 0,
+        "mealWindowsChargingFiltersAndRestReused": true,
+        "lateEnergyRejected": false
+      }
+    },
+    {
+      "name": "Petrol fuel default, explicit unknown rest and omitted legacy fields",
+      "result": "pass",
+      "evidence": {
+        "fuelGradeReusedAndRecaptured": "E85",
+        "unknownRestNotZero": true,
+        "legacyDefaultsUnchanged": true,
+        "providerCalls": 0
+      }
+    },
+    {
+      "name": "Language switch, changed profile, invalid current trip, future version and denied storage",
+      "result": "pass",
+      "evidence": {
+        "unsavedFieldsPreserved": true,
+        "failedApplyUnchanged": true,
+        "failedSaveNotClaimed": true
+      }
+    }
+  ],
+  "errors": [],
+  "calls": {
+    "roads": 18,
+    "geocodes": 30,
+    "localStopAssessments": 24,
+    "localEnergyAssessments": 1,
+    "unexpected": []
+  },
+  "paidCalls": 0,
+  "bookingCalls": 0
+}
