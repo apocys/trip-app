@@ -1,0 +1,10 @@
+{
+  "score": 95,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Complete route cards add ordered addresses, a scoped driving badge, source/contact actions and a separate review checkbox."
+  ],
+  "suggestions": [],
+  "reasoning": "The final EN/FR phone screens retain the established green action hierarchy, readable addresses and icons. Per-candidate review keeps its scroll position, exposes the Apply action, and the measured controls fit 320/390px with 44px targets and no horizontal overflow."
+}

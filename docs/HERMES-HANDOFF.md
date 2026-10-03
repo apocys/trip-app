@@ -423,3 +423,12 @@ The [automatic trip flow](AUTOMATIC-TRIPS.md) now accepts an explicit zero-night
 [Trip input checks](TRIP-INPUT-CHECKS.md) provide the compact Easy input-review stage with existing saved declarations. Review fresh starting energy, driving history and local departure time. Missing stop timing, required windows, budget and source/night choices open their exact existing controls. No account or new dependency is needed; no source is fetched while editing. Complete fresh hotel/fuel/charging/meal preparation and a complete one-click recommendation remain the next orchestration gates.
 
 Run `scripts/trip-input-review-browser-check.mjs` and retained zero-night/overnight petrol/EV suites. Check blank versus explicit zero, DST overlap/gap, exact field focus, preservation of reservations/meals/source offers, raw source-choice edits with incomplete vehicle profiles, offline/expiry and explicit assessment/Apply. The v91 shell includes only public modules/assets, with no supplier authority cached. Physical GPS, receiving navigation apps, supplier coverage/prices and signed hosting retain their independent acceptance gates.
+
+
+## Easy same-day generation acceptance — 3 October 2026
+
+[Easy trip drafts](EASY-TRIP-DRAFTS.md) are available in basic same-day, zero-night planning. With a fresh precise road and departure clock, **Create trip drafts** prepares bounded pools, routes up to three nearest-reported-venue combinations and performs one basic private comparison. Run `scripts/easy-trip-drafts-browser-check.mjs` with the existing Playwright runtime, then retain source preparation, guided departure and ordinary/advanced day-trip suites.
+
+Verify per-candidate location/hours acknowledgement, final-road meal timing, cancellation during routing, raw input/source changes, offline and earliest component deadlines. A new route cannot renew an older pool. The driving badge is scoped to these drafts; the server still returns unknown energy, tolls and full cost and no cost-qualified recommendation. Reviewed Apply uses the existing complete-road transaction and ordered external navigation links. Directory fuel/charging choices are visible but do not become range-qualified energy stops.
+
+Keep missing inputs, partial required meal pools, stays/multi-day clocks, incompatible tariffs and unverified budgets explicit. No new supplier credentials or paid activation is needed for this local implementation. Production supplier, Google UI Kit rights/accounts, signed physical phones and hosted operations remain separate gates.

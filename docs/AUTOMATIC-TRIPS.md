@@ -2,6 +2,8 @@
 
 **Find trip options / Trouver des trajets** compares retained hotel offers and optional petrol/diesel refills or whole EV charging sessions before changing the current trip. Routes without an overnight stop use the same assessment without a hotel search. Travellers still deliberately collect supplier results and declare their vehicle, driving/rest limits, service time and extra charges; trips with new stays also need overnight departures. Driving remains a Google Maps/Waze handoff, with basic Organic Maps support.
 
+Ordinary basic planning now also offers [Easy same-day drafts](EASY-TRIP-DRAFTS.md): up to three source-shortlist routed meal proposals without advanced fuel/battery declarations. That path uses the existing basic comparison, reports incomplete costs and requires per-candidate location review; the retained-source exhaustive advanced contract below is unchanged.
+
 ## Routes without a stay
 
 A fresh source road and validated zero-night area result expose **Day trip options / Trajets sans nuit**. The basic planner first offers **Check vehicle & timing**; advanced declarations and a ready fuel/charging pool enable the search. A deliberately empty pool assesses the current road once without requesting a replacement route. One selected station adds one station route; two stations and no mandatory stops produce five complete candidates: the base, each single station, and both two-station orders.

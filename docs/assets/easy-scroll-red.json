@@ -1,0 +1,34 @@
+{
+  "status": "expected-red",
+  "testOnly": true,
+  "scope": "Actual served source dialog with synthetic suppliers before scroll preservation. Private request/response tokens excluded.",
+  "error": "AssertionError [ERR_ASSERTION]: Acknowledgement lost the selected draft scroll position",
+  "completedChecks": [
+    {
+      "name": "start EN/FR320/390 layouts",
+      "result": "pass",
+      "evidence": "Icons, human addresses and44px actions fit small touchscreens; tokens and raw coordinates absent."
+    },
+    {
+      "name": "One action builds three complete same-day meal drafts and one private comparison",
+      "result": "pass",
+      "evidence": "No advanced model inputs or collector selections. Final provider routes, original dated30min lunch purposes and basic source-bound assessment; energy/tolls/fullcash unknown."
+    },
+    {
+      "name": "results EN/FR320/390 layouts",
+      "result": "pass",
+      "evidence": "Icons, human addresses and44px actions fit small touchscreens; tokens and raw coordinates absent."
+    }
+  ],
+  "counts": {
+    "roads": 4,
+    "restaurants": 3,
+    "fuel": 3,
+    "hotels": 0,
+    "charging": 0,
+    "evQuotes": 0,
+    "comparison": 1,
+    "advanced": 0
+  },
+  "fixedBy": "Preserve scrollTop across same-stage candidate review/language redraws; final served assertion passes."
+}
