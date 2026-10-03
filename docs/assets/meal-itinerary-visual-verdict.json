@@ -1,0 +1,8 @@
+{
+  "score": 94,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [],
+  "suggestions": [],
+  "reasoning": "The existing Miloroute card typography, food icon, colors and hierarchy remain coherent. Meal window and actual interval are readable in EN/FR at 320/390px and desktop, with 44px Apply targets and no horizontal overflow; map content is an explicitly isolated fixture."
+}

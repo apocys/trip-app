@@ -43,6 +43,15 @@ function normalizeWindow(value) {
   } else if(earliestInstant!==null||latestInstant!==null||value.allowWait)throw new TypeError('Unchecked or unknown windows cannot imply waiting.');
   return {status:value.status,earliestInstant,latestInstant,allowWait:value.allowWait};
 }
+function normalizeMealWindow(value) {
+  record(value,['status','earliestInstant','latestInstant','minimumSeconds']);
+  if(!['known','unknown'].includes(value.status))throw new TypeError('Declare the meal window state.');
+  const earliestInstant=instant(value.earliestInstant),latestInstant=instant(value.latestInstant),minimumSeconds=integer(value.minimumSeconds,900,10800);
+  if(value.status==='known') {
+    if(earliestInstant===null||latestInstant===null||earliestInstant>latestInstant)throw new TypeError('Use a complete ordered meal window.');
+  } else if(earliestInstant!==null||latestInstant!==null)throw new TypeError('An unknown meal window cannot carry inferred clocks.');
+  return {status:value.status,earliestInstant,latestInstant,minimumSeconds};
+}
 function normalizeTiming(raw,candidates) {
   record(raw,['departureInstant','timeZone','initialContinuousDrivingSeconds','initialDailyDrivingSeconds','rules','stops','destinationWindow']);
   if(!ZONES.includes(raw.timeZone))throw new TypeError('Unsupported journey time zone.');
@@ -52,12 +61,14 @@ function normalizeTiming(raw,candidates) {
   const initialDailyDrivingSeconds=raw.initialDailyDrivingSeconds===null?null:integer(raw.initialDailyDrivingSeconds,0,MAX_SECONDS);
   if(initialContinuousDrivingSeconds!==null&&initialDailyDrivingSeconds!==null&&initialContinuousDrivingSeconds>initialDailyDrivingSeconds)throw new TypeError('Continuous driving cannot exceed the current driving day.');
   const rows=dense(raw.stops,8).map(row=>{
-    record(row,['stopId','kind','restSeconds','nextDepartureInstant','arrivalWindow','checkin','checkout','bookingPartyMatches']);
+    const hasMeal=Object.hasOwn(row??{},'mealWindow');
+    record(row,['stopId','kind','restSeconds','nextDepartureInstant','arrivalWindow','checkin','checkout','bookingPartyMatches',...(hasMeal?['mealWindow']:[])]);
     if(typeof row.stopId!=='string'||!/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$/.test(row.stopId)||!['break','stay'].includes(row.kind)||![true,false,null].includes(row.bookingPartyMatches))throw new TypeError('Use a supported stop timing and party state.');
+    if(hasMeal&&row.kind!=='break')throw new TypeError('Only a break can carry a meal window.');
     const nextDepartureInstant=instant(row.nextDepartureInstant),checkin=date(row.checkin),checkout=date(row.checkout);
     if(row.kind==='break'&&(nextDepartureInstant!==null||checkin!==null||checkout!==null))throw new TypeError('A break cannot carry overnight departure or stay dates.');
     if(checkin!==null&&checkout!==null&&checkout<=checkin)throw new TypeError('Check-out must follow check-in.');
-    return {stopId:row.stopId,kind:row.kind,restSeconds:row.restSeconds===null?null:integer(row.restSeconds,0,MAX_SECONDS),nextDepartureInstant,arrivalWindow:normalizeWindow(row.arrivalWindow),checkin,checkout,bookingPartyMatches:row.bookingPartyMatches};
+    return {stopId:row.stopId,kind:row.kind,restSeconds:row.restSeconds===null?null:integer(row.restSeconds,0,MAX_SECONDS),nextDepartureInstant,arrivalWindow:normalizeWindow(row.arrivalWindow),checkin,checkout,bookingPartyMatches:row.bookingPartyMatches,...(hasMeal?{mealWindow:normalizeMealWindow(row.mealWindow)}:{})};
   });
   const byId=new Map(rows.map(row=>[row.stopId,row]));
   if(byId.size!==rows.length)throw new TypeError('Timing stop IDs must be unique.');
@@ -166,6 +177,7 @@ function optimizeJourneyModel(model,options) {
       if(row.restSeconds===null)constraintIssues.add('rest-missing');
       if(row.kind==='stay'&&row.nextDepartureInstant===null)constraintIssues.add('next-departure-missing');
       if(row.arrivalWindow.status==='unknown'){constraintIssues.add('window-unknown');reject('window-unknown',candidateId,row.stopId,index);}
+      if(row.mealWindow?.status==='unknown'){constraintIssues.add('meal-window-unknown');reject('meal-window-unknown',candidateId,row.stopId,index);}
     }
     if(timing.destinationWindow.status==='unknown'){constraintIssues.add('window-unknown');reject('window-unknown',candidateId);}
   }
@@ -232,12 +244,20 @@ function optimizeJourneyModel(model,options) {
               if(remaining>energy.vehicle.capacityMilliUnits){reject('energy-capacity',candidate.id,stop.id,index);continue;}
               const purchaseStart=entered.instant+stop.elapsedSeconds*1000,purchaseSeconds=offer?.durationSeconds??0,completion=purchaseStart+(purchaseSeconds+row.restSeconds)*1000;
               if(!withinHorizon(completion,candidate.id,stop.id,index))continue;
+              // Meal clocks follow the chosen purchase, never a baseline offer.
+              // Reject before state merging or terminal dominance can lose an option.
+              const mealStart=purchaseStart+purchaseSeconds*1000;
+              if(row.mealWindow) {
+                if(row.restSeconds<row.mealWindow.minimumSeconds){reject('meal-too-short',candidate.id,stop.id,index);continue;}
+                if(mealStart<Date.parse(row.mealWindow.earliestInstant)){reject('meal-before-window',candidate.id,stop.id,index);continue;}
+                if(completion>Date.parse(row.mealWindow.latestInstant)){reject('meal-after-window',candidate.id,stop.id,index);continue;}
+              }
               if(row.kind==='stay'&&completion>row.next){reject('stay-departure-before-completion',candidate.id,stop.id,index);continue;}
               const departure=row.kind==='stay'?row.next:completion;
               if(!withinHorizon(departure,candidate.id,stop.id,index))continue;
               const continuous=row.kind==='stay'||row.restSeconds>=timing.rules.minimumBreakSeconds?0:label.continuous,daily=row.kind==='stay'?0:label.daily;
               const action=offer?{stopId:stop.id,offerId:offer.id,purchaseMilliUnits:offer.purchaseMilliUnits,fromMilliUnits:label.energy,toMilliUnits:remaining,durationSeconds:purchaseSeconds,costCents:offer.costCents,unknownComponents:offerUnknown,startInstant:iso(purchaseStart),endInstant:iso(purchaseStart+purchaseSeconds*1000)}:null;
-              const timeline={stopId:stop.id,arrivalInstant:iso(label.instant),activityStartInstant:iso(entered.instant),departureInstant:iso(departure),restSeconds:row.restSeconds,purchaseSeconds,waitingSeconds:entered.waitSeconds+(departure-completion)/1000,arrivalContinuousDrivingSeconds:label.continuous,arrivalDailyDrivingSeconds:label.daily,continuousDrivingSeconds:continuous,dailyDrivingSeconds:daily,issues:merge(localIssues)};
+              const timeline={stopId:stop.id,arrivalInstant:iso(label.instant),activityStartInstant:iso(entered.instant),departureInstant:iso(departure),restSeconds:row.restSeconds,purchaseSeconds,waitingSeconds:entered.waitSeconds+(departure-completion)/1000,arrivalContinuousDrivingSeconds:label.continuous,arrivalDailyDrivingSeconds:label.daily,continuousDrivingSeconds:continuous,dailyDrivingSeconds:daily,issues:merge(localIssues),...(row.mealWindow?{mealTiming:{status:'fits',startInstant:iso(mealStart),endInstant:iso(completion),timingOnly:true}}:{})};
               keepExact(advanced,generated({...label,energy:remaining,cash:label.cash+stopCosts.cash+(offer?.costCents??0),instant:departure,continuous,daily,unknown:merge(label.unknown,stopCosts.unknown,offerUnknown),unknownConstraints:merge(label.unknownConstraints,unknownConstraints),issues:merge(label.issues,localIssues),actions:action?[...label.actions,action]:label.actions,rows:[...label.rows,timeline]}));
             }
           }

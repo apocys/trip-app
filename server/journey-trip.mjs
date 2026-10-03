@@ -2,6 +2,7 @@ import {RequestError} from '../shared/planner.mjs';
 import {normalizeJourneyItinerary,optimizeJourneyItinerary} from '../shared/journey-itinerary.mjs';
 import {normalizeTripStops} from '../public/trip-stops.mjs';
 import {normalizeTripSchedule,resolveScheduleLocal} from '../public/trip-schedule.mjs';
+import {normalizeTripMeals} from '../public/trip-meals.mjs';
 import {prepareSourceBoundEnergy,boundedResponse,projectWholeTripBudget,ENERGY_TRIP_SEARCH_LIMITS} from './energy-trip.mjs';
 
 const CONTEXT_KEYS=['departureDate','schedule','party','stops','rules','initialContinuousDrivingSeconds','initialDailyDrivingSeconds','restSeconds'];
@@ -34,7 +35,7 @@ function validateArrivalWindows(value,stops) {
 }
 
 function contextInput(input) {
-  if(!exact(input,['energy','context'])||!exact(input.context,CONTEXT_KEYS)&&!exact(input.context,[...CONTEXT_KEYS,'arrivalWindows']))fail('Send only the supported joint journey fields.');
+  if(!exact(input,['energy','context'])||!exact(input.context,[...CONTEXT_KEYS,...['arrivalWindows','meals'].filter(key=>Object.hasOwn(input.context??{},key))]))fail('Send only the supported joint journey fields.');
   let bytes;
   try {bytes=Buffer.byteLength(JSON.stringify(input));}catch {fail('Send a bounded JSON joint journey.');}
   if(bytes>16384)fail('The joint journey exceeds the request size limit.');
@@ -51,12 +52,14 @@ function contextInput(input) {
     if(stop.kind==='break'&&row.seconds!==(timing.breakMinutes===null?null:timing.breakMinutes*60))fail('A break rest assumption must equal its declared schedule minutes.');
   }
   if(Object.hasOwn(value,'arrivalWindows'))validateArrivalWindows(value.arrivalWindows,stops);
-  return {value,stops,schedule};
+  let meals;
+  if(Object.hasOwn(value,'meals')){try{meals=normalizeTripMeals(value.meals,stops);}catch{fail('Bind each reviewed meal intent to its exact break ID and point.');}}
+  return {value,stops,schedule,...(meals?{meals}:{})};
 }
 
 /** Server-only normalization shared by v1 assessment and selected itinerary comparison. */
 export function prepareSourceBoundJourney(input,{now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null),resolveFuelPrice=/** @type {((input:any)=>any)|null} */(null),resolveEvSession=/** @type {((input:any)=>any)|null} */(null)}={}) {
-    const {value,stops,schedule}=contextInput(input),prepared=prepareSourceBoundEnergy(input.energy,{now,getRouteEntry,resolveFuelPrice,resolveEvSession});
+    const {value,stops,schedule,meals}=contextInput(input),prepared=prepareSourceBoundEnergy(input.energy,{now,getRouteEntry,resolveFuelPrice,resolveEvSession});
     if(stops.length!==prepared.boundStops.length||!stops.every((stop,index)=>stop.id===prepared.boundStops[index].id&&samePoint(stop.point,prepared.boundStops[index].point)))fail('Joint context must match the source-bound energy stop IDs and addresses in order.');
     const contextIssues=[];
     const issue=(code,stopId=null)=>contextIssues.push({code,stopId});
@@ -74,6 +77,15 @@ export function prepareSourceBoundJourney(input,{now=()=>Date.now(),getRouteEntr
       if(earliest.status!=='ready'||latest.status!=='ready'||!validDate(earliest.instant.slice(0,10))||!validDate(latest.instant.slice(0,10))||earliest.instant>latest.instant)return unknown('arrival-window-invalid');
       return {status:'known',earliestInstant:earliest.instant,latestInstant:latest.instant,allowWait:window.allowWait};
     };
+    const resolveMealWindow=meal=>{
+      const {intent}=meal,earliest=resolveScheduleLocal(`${intent.localDate}T${intent.start}`,intent.timeZone),latest=resolveScheduleLocal(`${intent.localDate}T${intent.end}`,intent.timeZone);
+      if(earliest.status!=='ready'||latest.status!=='ready'||!validDate(earliest.instant.slice(0,10))||!validDate(latest.instant.slice(0,10))||earliest.instant>latest.instant){
+        issue('meal-window-unknown',meal.stopId);
+        return {status:'unknown',earliestInstant:null,latestInstant:null,minimumSeconds:intent.minimumMinutes*60};
+      }
+      return {status:'known',earliestInstant:earliest.instant,latestInstant:latest.instant,minimumSeconds:intent.minimumMinutes*60};
+    };
+    const mealById=new Map((meals?.meals??[]).map(meal=>[meal.stopId,meal]));
     let departureInstant=null;
     if(value.departureDate===null)issue('departure-date-missing');
     if(schedule.departureTime===null)issue('departure-time-missing');
@@ -86,7 +98,7 @@ export function prepareSourceBoundJourney(input,{now=()=>Date.now(),getRouteEntr
         else nextDepartureInstant=resolve(row.nextDepartureLocal,stop.id);
       }
       const bookingPartyMatches=stop.reservation==='planned'?true:stop.party===null||value.party===null?null:['adults','children','rooms'].every(key=>stop.party[key]===value.party[key]);
-      return {stopId:stop.id,kind:stop.kind,restSeconds:value.restSeconds[index].seconds,nextDepartureInstant,arrivalWindow:resolveWindow(value.arrivalWindows?.stops[index],stop.id),checkin:stop.checkin,checkout:stop.checkout,bookingPartyMatches};
+      return {stopId:stop.id,kind:stop.kind,restSeconds:value.restSeconds[index].seconds,nextDepartureInstant,arrivalWindow:resolveWindow(value.arrivalWindows?.stops[index],stop.id),checkin:stop.checkin,checkout:stop.checkout,bookingPartyMatches,...(mealById.has(stop.id)?{mealWindow:resolveMealWindow(mealById.get(stop.id))}:{})};
     });
     const destinationWindow=resolveWindow(value.arrivalWindows?.destination),hasArrivalWindows=timingStops.some(stop=>stop.arrivalWindow.status!=='not-required')||destinationWindow.status!=='not-required';
     let model;
@@ -96,14 +108,14 @@ export function prepareSourceBoundJourney(input,{now=()=>Date.now(),getRouteEntr
       if(error instanceof TypeError)fail('Check the supported joint driving, rest, date and energy assumptions.');
       throw error;
     }
-    return {...prepared,timing:model.timing,context:{value,stops,schedule},contextIssues,timingStops,destinationWindow,hasArrivalWindows};
+    return {...prepared,timing:model.timing,context:{value,stops,schedule,...(meals?{meals}:{})},contextIssues,timingStops,destinationWindow,hasArrivalWindows};
 }
 
 /** Declared joint constraints on private source roads; no booking or provider calls. */
 export function createJourneyTripService({now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null),resolveFuelPrice=/** @type {((input:any)=>any)|null} */(null),resolveEvSession=/** @type {((input:any)=>any)|null} */(null)}={}) {
   function journeyTrip(input) {
     const prepared=prepareSourceBoundJourney(input,{now,getRouteEntry,resolveFuelPrice,resolveEvSession});
-    const {stops,schedule}=prepared.context,{contextIssues,timingStops,destinationWindow,hasArrivalWindows}=prepared;
+    const {stops,schedule,meals}=prepared.context,{contextIssues,timingStops,destinationWindow,hasArrivalWindows}=prepared;
     const assessment=optimizeJourneyItinerary({version:1,energy:prepared.energy,timing:prepared.timing},ENERGY_TRIP_SEARCH_LIMITS);
     const assessedAt=prepared.checkFresh(),destinationLabel=prepared.metadata.roads[0].destinationLabel;
     prepared.checkFuelPricesCurrent();
@@ -112,11 +124,11 @@ export function createJourneyTripService({now=()=>Date.now(),getRouteEntry=/** @
       actions:plan.actions.map(action=>({...action,stopLabel:prepared.labels.get(action.stopId)})),
       timingRows:plan.timingRows.map(row=>({...row,stopLabel:row.stopId===null?destinationLabel:prepared.labels.get(row.stopId)})),
       energyAndDeclaredStopCostCents:plan.cashCostCents,totalTripCostCents:null})),
-      ...prepared.metadata,assessedAt:new Date(assessedAt).toISOString(),timeZone:schedule.timeZone,contextIssues,
+      ...prepared.metadata,assessedAt:new Date(assessedAt).toISOString(),timeZone:schedule.timeZone,contextIssues,...(meals?{meals,mealWindowStatuses:timingStops.filter(stop=>stop.mealWindow).map(stop=>({stopId:stop.stopId,status:stop.mealWindow.status}))}:{}),
       reservationContext:stops.map((stop,index)=>({stopId:stop.id,reservation:stop.reservation,kind:stop.kind,checkin:stop.checkin,checkout:stop.checkout,bookingPartyMatches:timingStops[index].bookingPartyMatches})),
       windowStatuses:{stops:timingStops.map(stop=>({stopId:stop.stopId,status:stop.arrivalWindow.status})),destination:{status:destinationWindow.status}},
       pricingScope:'energy-and-declared-stop-assumptions',recommendationScope:'entered-journey-constraints-and-energy-assumptions-only',excludedCostComponents:['tolls','parking','meals'],arrivalWindows:hasArrivalWindows?'user-entered-only':'unchecked',destinationWindow:destinationWindow.status==='not-required'?'unchecked':'user-entered-only',arrivalWindowVerification:'not-provider-verified',bookingVerification:'user-reported-only',totalTripCostCents:null,fullProductReady:false,
-      disclosure:'Any recommendation compares only the entered energy, stop, clock, driving, rest and optional arrival-window assumptions on selected provider roads. Rest, availability, prices and reported reservations are unverified. Entered arrival windows are user assumptions and are not provider verified; other arrival, check-in opening and destination windows remain unchecked. Waiting and purchase time never imply qualifying rest. Tolls, parking and meals are excluded and remain unknown. This is not a whole-trip price, payable quote or complete trip feasibility guarantee.'+(prepared.metadata.fuelPrices?' Selected reported pump prices estimate only the entered purchase quantities; compatibility and additional fees are user declarations. This is not a payable or guaranteed future fuel price.':'')+(prepared.metadata.evSessions?' Selected whole EV sessions retain unknown charging fees and arrival tariffs; declared capacity, compatibility and eligibility are not verified.':'')},prepared.energy.ranking.maxCashCostCents));
+      disclosure:'Any recommendation compares only the entered energy, stop, clock, driving, rest and optional arrival-window assumptions on selected provider roads. Rest, availability, prices and reported reservations are unverified. Entered arrival windows are user assumptions and are not provider verified; other arrival, check-in opening and destination windows remain unchecked. Waiting and purchase time never imply qualifying rest. Tolls, parking and meals are excluded and remain unknown. This is not a whole-trip price, payable quote or complete trip feasibility guarantee.'+(meals?.meals.length?' Reviewed meal timing uses the entered window and full break after the selected energy activity; it does not verify food availability, opening hours or meal prices.':'')+(prepared.metadata.fuelPrices?' Selected reported pump prices estimate only the entered purchase quantities; compatibility and additional fees are user declarations. This is not a payable or guaranteed future fuel price.':'')+(prepared.metadata.evSessions?' Selected whole EV sessions retain unknown charging fees and arrival tariffs; declared capacity, compatibility and eligibility are not verified.':'')},prepared.energy.ranking.maxCashCostCents));
   }
   return {journeyTrip};
 }

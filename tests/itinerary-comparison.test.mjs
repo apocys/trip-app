@@ -175,3 +175,66 @@ test('optional common ranking rejects an explicitly undefined or hidden budget b
     await invalid(()=>current.api().compare(current.input));assert.equal(current.tollCalls.length,0);assert.equal(current.rateCalls.length,0);
   }
 });
+
+function candidateMeal(candidate,overrides={}) {
+ const stop=candidate.journey.context.stops[0];
+ candidate.journey.context.meals={version:1,meals:[{stopId:stop.id,point:clone(stop.point),intent:{meal:'lunch',localDate:'2026-10-03',timeZone:'Europe/Paris',start:'09:00',end:'09:30',minimumMinutes:15,...overrides}}]};
+ return candidate.journey.context.meals;
+}
+function basicMealsFixture(count=1) {
+ const current=fixture({kind:'break',count});current.input.mode='roads-stays';
+ for(const candidate of current.input.candidates){candidateMeal(candidate);const {energy,context}=candidate.journey;candidate.journey={road:{quoteToken:energy.quoteToken,routeId:energy.routeIds[0]},context:Object.fromEntries(['departureDate','schedule','party','stops','meals'].map(key=>[key,context[key]]))};}
+ return current;
+}
+test('same meal policy at distinct reviewed venues can compare while dropped or changed intent cannot win',async()=>{
+ const current=fixture({kind:'break',count:2});current.input.candidates.forEach(candidate=>candidateMeal(candidate));
+ const result=await current.api().compare(current.input);assert.equal(result.status,'ready');
+ assert.deepEqual(result.candidateContexts[1].meals,current.input.candidates[1].journey.context.meals);assert.deepEqual(result.candidateContexts[1].mealWindowStatuses,[{stopId:'stop-1',status:'known'}]);
+ assert.ok(result.plans.every(plan=>plan.timingRows[0].mealTiming.status==='fits'));
+ for(const edit of [candidate=>{delete candidate.journey.context.meals;},candidate=>{candidate.journey.context.meals.meals=[];},candidate=>{candidate.journey.context.meals.meals[0].intent.minimumMinutes=20;},candidate=>{candidate.journey.context.meals.meals[0].intent.end='10:00';}]){
+  const other=fixture({kind:'break',count:2});other.input.candidates.forEach(candidate=>{candidateMeal(candidate);candidate.tolls='request';});edit(other.input.candidates[1]);await invalid(()=>other.api().compare(other.input));assert.equal(other.rateCalls.length,0);assert.equal(other.tollCalls.length,0);
+ }
+});
+test('basic complete-plan meal timing evaluates authoritative route and declared sequential activity',async()=>{
+ const current=basicMealsFixture();current.input.candidates[0].journey.context.totalBudgetCents=0;
+ let result=await current.api().compare(current.input),plan=result.plans[0];
+ assert.equal(result.status,'incomplete');assert.equal(result.energyStatus,'unknown');assert.equal(plan.mealsEligible,true);assert.equal(plan.constraintsComplete,false);assert.equal(plan.totalTripCostCents,null);assert.equal(result.recommendedPlanId,null);
+ assert.deepEqual(plan.mealTiming.rows[0],{stopId:'stop-0',intent:current.input.candidates[0].journey.context.meals.meals[0].intent,status:'fits',startInstant:'2026-10-03T07:00:00.000Z',endInstant:'2026-10-03T07:15:00.000Z',timingOnly:true});
+ assert.deepEqual(result.candidateContexts[0].meals,current.input.candidates[0].journey.context.meals);
+ current.input.candidates[0].journey.context.schedule.stops[0].activitySeconds=1800;
+ result=await current.api().compare(current.input);assert.equal(result.plans[0].mealsEligible,false);assert.equal(result.plans[0].mealTiming.rows[0].status,'outside-window');
+ current.input.candidates[0].journey.context.schedule.stops[0].activitySeconds=null;
+ result=await current.api().compare(current.input);assert.equal(result.plans[0].mealTiming.rows[0].status,'unknown');assert.equal(result.plans[0].mealsEligible,false);
+ current.input.candidates[0].journey.context.schedule.stops[0].activitySeconds=0;current.input.candidates[0].journey.context.schedule.stops[0].breakMinutes=10;
+ result=await current.api().compare(current.input);assert.equal(result.plans[0].mealTiming.rows[0].status,'too-short');assert.equal(result.plans[0].mealsEligible,false);
+});
+test('basic meal bindings and changed meal policies fail before optional paid stay resolvers',async()=>{
+ for(const edit of [candidate=>{candidate.journey.context.meals.meals[0].point.coordinates[0]+=.01;},candidate=>{candidate.journey.context.meals.meals[0].stopId='missing';},candidate=>{candidate.journey.context.meals.meals[0].intent.rating=5;}]){
+  const current=basicMealsFixture();edit(current.input.candidates[0]);await invalid(()=>current.api().compare(current.input));assert.equal(current.rateCalls.length,0);assert.equal(current.tollCalls.length,0);
+ }
+ const current=basicMealsFixture(2);delete current.input.candidates[1].journey.context.meals;await invalid(()=>current.api().compare(current.input));assert.equal(current.rateCalls.length,0);assert.equal(current.tollCalls.length,0);
+ const good=basicMealsFixture(2);const result=await good.api().compare(good.input);assert.ok(result.plans.every(plan=>plan.mealsEligible));
+});
+
+test('basic meal zones and missing clocks preserve unknown evidence without a feasibility claim',async()=>{
+ const current=basicMealsFixture(),candidate=current.input.candidates[0];
+ candidate.journey.context.meals.meals[0].intent={meal:'lunch',localDate:'2026-10-03',timeZone:'UTC',start:'07:00',end:'07:30',minimumMinutes:15};
+ assert.equal((await current.api().compare(current.input)).plans[0].mealsEligible,true);
+ for(const [localDate,start,end] of [['2026-03-29','02:30','03:30'],['2026-10-25','02:30','03:30']]){
+  candidate.journey.context.meals.meals[0].intent={meal:'lunch',localDate,timeZone:'Europe/Paris',start,end,minimumMinutes:15};
+  const result=await current.api().compare(current.input);assert.equal(result.plans[0].mealTiming.rows[0].status,'unknown');assert.equal(result.plans[0].mealsEligible,false);assert.equal(result.status,'incomplete');assert.equal(result.recommendedPlanId,null);
+ }
+ candidate.journey.context.departureDate=null;
+ const missing=await current.api().compare(current.input);assert.equal(missing.plans[0].mealTiming.rows[0].startInstant,null);assert.equal(missing.plans[0].mealTiming.rows[0].endInstant,null);assert.equal(missing.plans[0].mealsEligible,false);
+});
+test('meal notes attached to a stay never trigger its paid quote resolver in either protocol',async()=>{
+ for(const mode of ['advanced','roads-stays']){
+  const current=fixture();const candidate=current.input.candidates[0];candidateMeal(candidate);candidate.tolls='request';
+  if(mode==='roads-stays'){
+   current.input.mode=mode;candidate.tolls='unknown';const {energy,context}=candidate.journey;
+   candidate.journey={road:{quoteToken:energy.quoteToken,routeId:energy.routeIds[0]},context:Object.fromEntries(['departureDate','schedule','party','stops','meals'].map(key=>[key,context[key]]))};
+  }
+  let sourceReads=0;current.options.getRouteEntry=()=>{sourceReads++;return [...current.entries.values()][0];};
+  await invalid(()=>current.api().compare(current.input));assert.equal(current.rateCalls.length,0);assert.equal(current.tollCalls.length,0);assert.equal(sourceReads,0);
+ }
+});

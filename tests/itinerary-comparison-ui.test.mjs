@@ -310,11 +310,46 @@ test('a held one-plan assessment aborts after profile edits or expiry and ignore
 });
 
 
-function mealCurrent(){const value=current(),stop=value.snapshot.stops[0];stop.kind='break';stop.checkin=null;stop.checkout=null;stop.party=null;value.schedule.stops[0].breakMinutes=45;value.schedule.stops[0].nextDepartureLocal=null;value.journey.context.restSeconds=[];value.snapshot.meals={version:1,meals:[{stopId:stop.id,point:structuredClone(stop.point),intent:{meal:'lunch',localDate:'2026-10-02',timeZone:'Europe/Paris',start:'12:00',end:'14:00',minimumMinutes:30}}]};return value;}
-test('captured meal purpose stays immutable, distinguishes plans and remains outside server requests',()=>{
- const value=mealCurrent(),a=capture(value);assert.deepEqual(a.snapshot.meals,value.snapshot.meals);value.snapshot.meals.meals[0].intent.end='15:00';const b=capture(value,'other');assert.notEqual(itineraryIdentity(a),itineraryIdentity(b));assert.equal(a.snapshot.meals.meals[0].intent.end,'14:00');const body=itineraryComparisonRequest([a],{now});assert.equal(body.candidates[0].journey.context.meals,undefined);assert.equal(body.candidates[0].meals,undefined);
+function mealCurrent(){const value=current(),stop=value.snapshot.stops[0];stop.kind='break';stop.checkin=null;stop.checkout=null;stop.party=null;value.schedule.stops[0].breakMinutes=45;value.schedule.stops[0].nextDepartureLocal=null;value.journey.context.restSeconds=[{stopId:stop.id,seconds:2700}];value.snapshot.result.routes[0].durationSeconds=14400;value.snapshot.result.routes[0].legs=[{distanceMeters:100000,durationSeconds:10800},{distanceMeters:100000,durationSeconds:3600}];value.snapshot.meals={version:1,meals:[{stopId:stop.id,point:structuredClone(stop.point),intent:{meal:'lunch',localDate:'2026-10-02',timeZone:'Europe/Paris',start:'12:00',end:'14:00',minimumMinutes:30}}]};return value;}
+test('captured meal purpose stays immutable and reaches only the bound journey context',()=>{
+ const value=mealCurrent(),a=capture(value);assert.deepEqual(a.snapshot.meals,value.snapshot.meals);value.snapshot.meals.meals[0].intent.end='15:00';const b=capture(value,'other');assert.notEqual(itineraryIdentity(a),itineraryIdentity(b));assert.equal(a.snapshot.meals.meals[0].intent.end,'14:00');const body=itineraryComparisonRequest([a],{now});assert.deepEqual(body.candidates[0].journey.context.meals,a.snapshot.meals);assert.equal(body.candidates[0].meals,undefined);
 });
 test('capturing a prepared alternative prunes replaced meal points and rejects hidden sidecar fields',()=>{
  const value=mealCurrent();value.snapshot.meals.meals[0].point.coordinates[0]+=1;assert.deepEqual(capture(value).snapshot.meals,{version:1,meals:[]});
  const bad=mealCurrent();bad.snapshot.meals.meals[0].intent.quoteToken='private';assert.throws(()=>capture(bad));
+});
+
+ test('meal policy cannot disappear or change between compared candidates, while exact venues may differ',()=>{
+  const first=capture(mealCurrent()),secondValue=mealCurrent();secondValue.snapshot.stops[0].point={label:'TEST ONLY Other lunch',coordinates:[2.6,48.9]};secondValue.journey.energy.stops[0].point=secondValue.snapshot.stops[0].point;secondValue.snapshot.result.waypoints=[secondValue.snapshot.stops[0].point];secondValue.snapshot.meals.meals[0].point=secondValue.snapshot.stops[0].point;
+  assert.equal(itineraryComparisonRequest([first,capture(secondValue,'second')],{now}).candidates.length,2);
+  const dropped=mealCurrent();delete dropped.snapshot.meals;assert.throws(()=>itineraryComparisonRequest([first,capture(dropped,'dropped')],{now}),/mismatch/);
+  const changed=mealCurrent();changed.snapshot.meals.meals[0].intent.minimumMinutes=45;assert.throws(()=>itineraryComparisonRequest([first,capture(changed,'changed')],{now}),/mismatch/);
+ });
+ test('both projectors validate exact meal sidecars and preserve arrival-window and budget options',()=>{
+  const value=mealCurrent();value.journey.context.meals=value.snapshot.meals;assert.deepEqual(projectItineraryJourney(value.journey).context.meals,value.snapshot.meals);
+  const ordinary={road:{quoteToken:'r'.repeat(32),routeId:'road-one'},context:{departureDate:value.journey.context.departureDate,schedule:value.schedule,party:value.settings.party,stops:value.snapshot.stops,totalBudgetCents:100,meals:value.snapshot.meals}};
+  assert.deepEqual(projectRoadsStaysJourney(ordinary).context.meals,value.snapshot.meals);
+  for(const edit of [m=>m.meals[0].point.coordinates[0]++,m=>m.meals[0].intent.rating=5,m=>m.meals[0].stopId='other']){const bad=structuredClone(value.journey);edit(bad.context.meals);assert.throws(()=>projectItineraryJourney(bad));}
+ });
+
+function mealReply(plan){
+ const reply=response([plan]),context=reply.candidateContexts[0],row=reply.plans[0],meal=plan.snapshot.meals.meals[0],route=plan.snapshot.result.routes[0];
+ Object.assign(context,{meals:plan.snapshot.meals,mealWindowStatuses:[{stopId:meal.stopId,status:'known'}],roadDataMode:'provider-reference',roadFetchedAt:plan.snapshot.result.fetchedAt,roads:[{id:route.id,originLabel:plan.snapshot.origin.label,destinationLabel:plan.snapshot.destination.label,stopLabels:plan.snapshot.stops.map(stop=>stop.point.label),distanceMeters:route.distanceMeters,durationSeconds:route.durationSeconds}]});
+ row.actions=[];row.elapsedSeconds=17100;row.timingRows=[{stopId:meal.stopId,arrivalInstant:'2026-10-02T10:00:00.000Z',activityStartInstant:'2026-10-02T10:00:00.000Z',departureInstant:'2026-10-02T10:45:00.000Z',restSeconds:2700,purchaseSeconds:0,waitingSeconds:0,mealTiming:{status:'fits',startInstant:'2026-10-02T10:00:00.000Z',endInstant:'2026-10-02T10:45:00.000Z',timingOnly:true}},{stopId:null,arrivalInstant:'2026-10-02T11:45:00.000Z',activityStartInstant:'2026-10-02T11:45:00.000Z'}];return reply;
+}
+test('meal response guard replays source legs and rejects swapped requirements, purchase or fabricated clocks',()=>{
+ const plan=capture(mealCurrent()),valid=mealReply(plan);assert.equal(itineraryComparisonResponseCurrent(valid,[plan],{now}),true);
+ for(const edit of [r=>delete r.candidateContexts[0].meals,r=>r.candidateContexts[0].meals.meals[0].point.coordinates[0]++,r=>r.candidateContexts[0].mealWindowStatuses[0].status='unknown',r=>r.candidateContexts[0].roads[0].stopLabels=[],r=>r.plans[0].timingRows[0].mealTiming.endInstant='2026-10-02T10:30:00.000Z',r=>r.plans[0].timingRows[0].restSeconds=1800,r=>r.plans[0].timingRows[0].purchaseSeconds=600,r=>r.plans[0].timingRows[0].arrivalInstant='2026-10-02T10:15:00.000Z',r=>r.plans[0].elapsedSeconds++,r=>r.plans[0].timingRows.pop(),r=>r.plans[0].actions.push({stopId:'wrong'})]){const bad=structuredClone(valid);edit(bad);assert.equal(itineraryComparisonResponseCurrent(bad,[plan],{now}),false);}
+});
+test('meal response guard uses actual selected purchase and ignores presentation activity',()=>{
+ const value=mealCurrent();value.schedule.stops[0].activitySeconds=9999;const energy=value.journey.energy.stops[0];energy.elapsedSeconds=300;energy.energyRequired=true;energy.energyOffers=[{id:'selected',purchaseMilliUnits:1000,fromMilliUnits:null,durationSeconds:600,costCents:100,unknownComponents:[]}];const plan=capture(value),reply=mealReply(plan),row=reply.plans[0],timing=row.timingRows[0];
+ row.actions=[{stopId:energy.id,offerId:'selected',purchaseMilliUnits:1000,durationSeconds:600,startInstant:'2026-10-02T10:05:00.000Z',endInstant:'2026-10-02T10:15:00.000Z'}];row.elapsedSeconds+=900;timing.purchaseSeconds=600;timing.departureInstant='2026-10-02T11:00:00.000Z';timing.mealTiming.startInstant='2026-10-02T10:15:00.000Z';timing.mealTiming.endInstant='2026-10-02T11:00:00.000Z';row.timingRows[1].arrivalInstant='2026-10-02T12:00:00.000Z';row.timingRows[1].activityStartInstant=row.timingRows[1].arrivalInstant;
+ assert.equal(itineraryComparisonResponseCurrent(reply,[plan],{now}),true);row.actions[0].durationSeconds=300;assert.equal(itineraryComparisonResponseCurrent(reply,[plan],{now}),false);
+});
+test('advanced meal replay accepts the authoritative source rounding boundary but rejects larger drift',()=>{
+ const value=mealCurrent();value.snapshot.result.routes[0].distanceMeters+=3;value.snapshot.result.routes[0].durationSeconds+=3;const plan=capture(value),reply=mealReply(plan);assert.equal(itineraryComparisonResponseCurrent(reply,[plan],{now}),true);
+ const bad=mealCurrent();bad.snapshot.result.routes[0].durationSeconds+=4;const detached=capture(bad);assert.equal(itineraryComparisonResponseCurrent(mealReply(detached),[detached],{now}),false);
+});
+test('missing essential driving counters cannot grant required-meal Apply through forged ready rows',()=>{
+ for(const field of ['initialContinuousDrivingSeconds','initialDailyDrivingSeconds']){const value=mealCurrent();value.journey.context[field]=null;const plan=capture(value);assert.equal(itineraryComparisonResponseCurrent(mealReply(plan),[plan],{now}),false);}
 });

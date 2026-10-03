@@ -1,0 +1,4275 @@
+{
+  "fixtureOnly": true,
+  "checks": [
+    {
+      "name": "Served comparison shell has no automatic paid work",
+      "result": "pass",
+      "evidence": "The actual index/app modules mount a closed comparison panel; startup invokes no hotel, comparison or toll fixture adapter."
+    },
+    {
+      "name": "Exact rates and declared joint inputs are retained explicitly",
+      "result": "pass",
+      "evidence": "A manually selected provider address becomes a planned stay with exact dates and 3 adults/1 child/2 rooms. Explicit rate search supplies age7/FR, coherent whole-stay EUR fees and a private registry ticket. Finite energy, departure and overnight-rest inputs are completed before Keep; no comparison or toll runs automatically."
+    },
+    {
+      "name": "Alternative complete journeys preserve independent stops",
+      "result": "pass",
+      "evidence": "Editing the active trip from Garden to Riverside preserves the earlier captured source road, dates, energy and timing. Two explicitly kept alternatives have separate point/stop identities; no background comparison or quote occurs."
+    },
+    {
+      "name": "Three-plan cap and unknown tolls prevent a winner",
+      "result": "pass",
+      "evidence": "A third road version reaches the finite cap; removing it restores Keep without network work. Explicit comparison resolves both selected supplier totals10500/16500 cents, while unknown tolls remain null and prevent any best/full-trip price claim."
+    },
+    {
+      "name": "Toll requests are opt-in and bounded",
+      "result": "pass",
+      "evidence": "Exactly two sequential fixture toll requests occur only after opting in. Known initial-departure estimates retain the later-day tariff uncertainty on overnight journeys, so neither alternative becomes a whole-trip winner."
+    },
+    {
+      "name": "Actual app bilingual layouts keep readable explicit controls",
+      "result": "pass",
+      "evidence": "EN/FR320/390/1440 have no horizontal overflow, visible coordinates or internal supplier IDs; every visible comparison control is at least44px and quote selects have labels. Kept options survive translation and resize."
+    },
+    {
+      "name": "Edited and cancelled contexts suppress late responses",
+      "result": "pass",
+      "evidence": "Changing current guests aborts or suppresses a held comparison without losing either immutable kept plan. Explicit Cancel also prevents late prices/recommendations from repainting; neither action sends replacement comparisons."
+    },
+    {
+      "name": "Confirmed stay movement requires explicit acceptance",
+      "result": "pass",
+      "evidence": "A user-reported confirmed version is kept, then an explicit break changes its ordered position. Dismissing Apply preserves the moved confirmed stay and both stops; accepting restores its original index and confirmation without booking or cancelling anything."
+    },
+    {
+      "name": "Explicit Apply honors reported locks and strips prices from history",
+      "result": "pass",
+      "evidence": "Dismissed reservation replacement leaves Riverside confirmed. After explicit user unmarking, Apply restores the exact captured Garden planned stay, full dates/party, schedule and energy draft without provider or booking calls. Device history retains plan metadata but contains no rate tickets/offers/prices or comparison cache."
+    },
+    {
+      "name": "Supplier expiry revokes cached results and actions",
+      "result": "pass",
+      "evidence": "Advancing both isolated clocks past the ten-minute private rate lifetime clears prices/winners and disables Apply/Compare while retaining captured options. No rate refresh or replacement comparison runs automatically."
+    },
+    {
+      "name": "Complete selected day-road estimates yield a scoped recommendation",
+      "result": "pass",
+      "evidence": "Two no-stay source roads share identical declared vehicle, departure, guests and terminal valuation. Default unknown tolls have no winner; two explicit bounded fixture estimates permit one recommendation among selected roads. Explicit Apply selects that captured road and remains not booked, with no whole-trip payable price."
+    },
+    {
+      "name": "Incomplete supplier prices remain null rather than free",
+      "result": "pass",
+      "evidence": "Fresh production-shaped offers with unconfirmed complete prices still bind the exact point/dates/guests, but the private registry and served comparison retain null hotel amounts and unknown cash totals. Neither a zero stay price nor a cheapest plan is invented."
+    },
+    {
+      "name": "Two distinct nights retain independent source quote selectors",
+      "result": "pass",
+      "evidence": "Actual live hotel searches for two successive nights retain both fresh session tickets after the second search and a road change. Both explicit alternatives post both bound selectors; the private registry resolves Garden10500/Riverside16500 cents with exact independent dates. Unknown tolls still prevent a winner."
+    },
+    {
+      "name": "Reload and offline history never revive the comparison cache",
+      "result": "pass",
+      "evidence": "The real service worker reloads the shell offline; saved Garden stop metadata remains available, while every session-only alternative, hotel price and recommendation is absent. No supplier refresh occurs automatically."
+    },
+    {
+      "name": "Runtime, account and device boundaries",
+      "result": "pass",
+      "evidence": "All HTTP services are actual app routes backed by deterministic TEST ONLY adapters. No browser exceptions, booking endpoint, account provider or GPS invocation occurs."
+    }
+  ],
+  "errors": [],
+  "calls": {
+    "roads": [
+      {
+        "origin": {
+          "label": "TEST ONLY — Starting avenue, Paris",
+          "coordinates": [
+            2.3,
+            48.8
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Arrival square, Lyon",
+          "coordinates": [
+            4.8,
+            45.7
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Garden stay, 12 rue du Parc, Beaune",
+            "coordinates": [
+              3.1,
+              47.9
+            ]
+          }
+        ]
+      },
+      {
+        "origin": {
+          "label": "TEST ONLY — Starting avenue, Paris",
+          "coordinates": [
+            2.3,
+            48.8
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Arrival square, Lyon",
+          "coordinates": [
+            4.8,
+            45.7
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Riverside stay, 48 quai des Fleurs, Dijon",
+            "coordinates": [
+              3.2,
+              47.8
+            ]
+          }
+        ]
+      },
+      {
+        "origin": {
+          "label": "TEST ONLY — Starting avenue, Paris",
+          "coordinates": [
+            2.3,
+            48.8
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Arrival square, Lyon",
+          "coordinates": [
+            4.8,
+            45.7
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Starting avenue, Paris",
+            "coordinates": [
+              2.3,
+              48.8
+            ]
+          },
+          {
+            "label": "TEST ONLY — Riverside stay, 48 quai des Fleurs, Dijon",
+            "coordinates": [
+              3.2,
+              47.8
+            ]
+          }
+        ]
+      },
+      {
+        "origin": {
+          "label": "TEST ONLY — Starting avenue, Paris",
+          "coordinates": [
+            2.3,
+            48.8
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Arrival square, Lyon",
+          "coordinates": [
+            4.8,
+            45.7
+          ]
+        }
+      },
+      {
+        "origin": {
+          "label": "TEST ONLY — Starting avenue, Paris",
+          "coordinates": [
+            2.3,
+            48.8
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Arrival square, Lyon",
+          "coordinates": [
+            4.8,
+            45.7
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Garden stay, 12 rue du Parc, Beaune",
+            "coordinates": [
+              3.1,
+              47.9
+            ]
+          }
+        ]
+      },
+      {
+        "origin": {
+          "label": "TEST ONLY — Starting avenue, Paris",
+          "coordinates": [
+            2.3,
+            48.8
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Arrival square, Lyon",
+          "coordinates": [
+            4.8,
+            45.7
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Riverside stay, 48 quai des Fleurs, Dijon",
+            "coordinates": [
+              3.2,
+              47.8
+            ]
+          }
+        ]
+      },
+      {
+        "origin": {
+          "label": "TEST ONLY — Starting avenue, Paris",
+          "coordinates": [
+            2.3,
+            48.8
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Arrival square, Lyon",
+          "coordinates": [
+            4.8,
+            45.7
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Garden stay, 12 rue du Parc, Beaune",
+            "coordinates": [
+              3.1,
+              47.9
+            ]
+          },
+          {
+            "label": "TEST ONLY — Riverside stay, 48 quai des Fleurs, Dijon",
+            "coordinates": [
+              3.2,
+              47.8
+            ]
+          }
+        ]
+      }
+    ],
+    "hotels": [
+      {
+        "checkin": "2026-10-04",
+        "checkout": "2026-10-05",
+        "adults": 3,
+        "children": [
+          7
+        ],
+        "rooms": 2,
+        "guestNationality": "FR",
+        "coordinates": [
+          4.8,
+          45.7
+        ]
+      },
+      {
+        "checkin": "2026-10-04",
+        "checkout": "2026-10-05",
+        "adults": 3,
+        "children": [
+          7
+        ],
+        "rooms": 2,
+        "guestNationality": "FR",
+        "coordinates": [
+          4.8,
+          45.7
+        ]
+      },
+      {
+        "checkin": "2026-10-04",
+        "checkout": "2026-10-05",
+        "adults": 3,
+        "children": [
+          7
+        ],
+        "rooms": 2,
+        "guestNationality": "FR",
+        "coordinates": [
+          4.8,
+          45.7
+        ]
+      },
+      {
+        "checkin": "2026-10-04",
+        "checkout": "2026-10-05",
+        "adults": 3,
+        "children": [
+          7
+        ],
+        "rooms": 2,
+        "guestNationality": "FR",
+        "coordinates": [
+          4.8,
+          45.7
+        ]
+      },
+      {
+        "checkin": "2026-10-04",
+        "checkout": "2026-10-05",
+        "adults": 3,
+        "children": [
+          7
+        ],
+        "rooms": 2,
+        "guestNationality": "FR",
+        "coordinates": [
+          4.8,
+          45.7
+        ]
+      },
+      {
+        "checkin": "2026-10-05",
+        "checkout": "2026-10-06",
+        "adults": 3,
+        "children": [
+          7
+        ],
+        "rooms": 2,
+        "guestNationality": "FR",
+        "coordinates": [
+          4.8,
+          45.7
+        ]
+      }
+    ],
+    "details": [],
+    "comparisons": [
+      {
+        "candidates": [
+          {
+            "id": "plan-1",
+            "journey": {
+              "energy": {
+                "quoteToken": "FkP7h3Y7kOaD-dD2DFmLDmAV0zhy1RJI",
+                "routeIds": [
+                  "test-road-overnight-0-0"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 60000,
+                  "initialMilliUnits": 55000,
+                  "reserveMilliUnits": 5000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                    "elapsedSeconds": 0,
+                    "energyRequired": true,
+                    "point": {
+                      "label": "TEST ONLY — Garden stay, 12 rue du Parc, Beaune",
+                      "coordinates": [
+                        3.1,
+                        47.9
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": 0
+                      }
+                    ],
+                    "energyOffers": [
+                      {
+                        "id": "manual-1",
+                        "purchaseMilliUnits": 5000,
+                        "fromMilliUnits": null,
+                        "durationSeconds": 600,
+                        "costCents": 900,
+                        "unknownComponents": []
+                      }
+                    ]
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "explicit-inventory-value",
+                  "inventoryPriceMilliEurosPerUnit": 1800
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-04",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "08:00",
+                  "stops": [
+                    {
+                      "stopId": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                      "breakMinutes": null,
+                      "nextDepartureLocal": "2026-10-05T08:00",
+                      "activitySeconds": 600
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 3,
+                  "children": 1,
+                  "rooms": 2
+                },
+                "stops": [
+                  {
+                    "id": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                    "point": {
+                      "label": "TEST ONLY — Garden stay, 12 rue du Parc, Beaune",
+                      "coordinates": [
+                        3.1,
+                        47.9
+                      ]
+                    },
+                    "kind": "stay",
+                    "reservation": "planned",
+                    "checkin": "2026-10-04",
+                    "checkout": "2026-10-05",
+                    "phone": null,
+                    "sourceUrl": "https://routing.openstreetmap.de/about.html",
+                    "party": {
+                      "adults": 3,
+                      "children": 1,
+                      "rooms": 2
+                    }
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                    "seconds": 28800
+                  }
+                ],
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                      "required": true,
+                      "earliestLocal": "2026-10-04T09:00",
+                      "latestLocal": "2026-10-04T12:00",
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": true,
+                    "earliestLocal": "2026-10-05T09:00",
+                    "latestLocal": "2026-10-05T12:00",
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [
+              {
+                "stopId": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                "quote": {
+                  "quoteToken": "rwGVEUKUVCkUPv7byuJJ4W7NacGry7nX",
+                  "hotelId": "test-hotel-a",
+                  "offerId": "test-offer-a",
+                  "childAges": [
+                    7
+                  ],
+                  "guestNationality": "FR"
+                }
+              }
+            ],
+            "tolls": "unknown"
+          },
+          {
+            "id": "plan-2",
+            "journey": {
+              "energy": {
+                "quoteToken": "ygyedYMsf4uCnZ4Rfkng0c0GD7g_uysZ",
+                "routeIds": [
+                  "test-road-overnight-1-0"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 60000,
+                  "initialMilliUnits": 55000,
+                  "reserveMilliUnits": 5000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "c55b6397-739a-4129-a809-53a58073616e",
+                    "elapsedSeconds": 0,
+                    "energyRequired": true,
+                    "point": {
+                      "label": "TEST ONLY — Riverside stay, 48 quai des Fleurs, Dijon",
+                      "coordinates": [
+                        3.2,
+                        47.8
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": 0
+                      }
+                    ],
+                    "energyOffers": [
+                      {
+                        "id": "manual-2",
+                        "purchaseMilliUnits": 5000,
+                        "fromMilliUnits": null,
+                        "durationSeconds": 600,
+                        "costCents": 900,
+                        "unknownComponents": []
+                      }
+                    ]
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "explicit-inventory-value",
+                  "inventoryPriceMilliEurosPerUnit": 1800
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-04",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "08:00",
+                  "stops": [
+                    {
+                      "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                      "breakMinutes": null,
+                      "nextDepartureLocal": "2026-10-05T08:00",
+                      "activitySeconds": 600
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 3,
+                  "children": 1,
+                  "rooms": 2
+                },
+                "stops": [
+                  {
+                    "id": "c55b6397-739a-4129-a809-53a58073616e",
+                    "point": {
+                      "label": "TEST ONLY — Riverside stay, 48 quai des Fleurs, Dijon",
+                      "coordinates": [
+                        3.2,
+                        47.8
+                      ]
+                    },
+                    "kind": "stay",
+                    "reservation": "planned",
+                    "checkin": "2026-10-04",
+                    "checkout": "2026-10-05",
+                    "phone": null,
+                    "sourceUrl": "https://routing.openstreetmap.de/about.html",
+                    "party": {
+                      "adults": 3,
+                      "children": 1,
+                      "rooms": 2
+                    }
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                    "seconds": 28800
+                  }
+                ],
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                      "required": true,
+                      "earliestLocal": "2026-10-04T09:00",
+                      "latestLocal": "2026-10-04T12:00",
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": true,
+                    "earliestLocal": "2026-10-05T09:00",
+                    "latestLocal": "2026-10-05T12:00",
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [
+              {
+                "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                "quote": {
+                  "quoteToken": "rwGVEUKUVCkUPv7byuJJ4W7NacGry7nX",
+                  "hotelId": "test-hotel-b",
+                  "offerId": "test-offer-b",
+                  "childAges": [
+                    7
+                  ],
+                  "guestNationality": "FR"
+                }
+              }
+            ],
+            "tolls": "unknown"
+          },
+          {
+            "id": "plan-3",
+            "journey": {
+              "energy": {
+                "quoteToken": "ygyedYMsf4uCnZ4Rfkng0c0GD7g_uysZ",
+                "routeIds": [
+                  "test-road-overnight-1-1"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 60000,
+                  "initialMilliUnits": 55000,
+                  "reserveMilliUnits": 5000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "c55b6397-739a-4129-a809-53a58073616e",
+                    "elapsedSeconds": 0,
+                    "energyRequired": true,
+                    "point": {
+                      "label": "TEST ONLY — Riverside stay, 48 quai des Fleurs, Dijon",
+                      "coordinates": [
+                        3.2,
+                        47.8
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": 0
+                      }
+                    ],
+                    "energyOffers": [
+                      {
+                        "id": "manual-2",
+                        "purchaseMilliUnits": 5000,
+                        "fromMilliUnits": null,
+                        "durationSeconds": 600,
+                        "costCents": 900,
+                        "unknownComponents": []
+                      }
+                    ]
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "explicit-inventory-value",
+                  "inventoryPriceMilliEurosPerUnit": 1800
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-04",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "08:00",
+                  "stops": [
+                    {
+                      "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                      "breakMinutes": null,
+                      "nextDepartureLocal": "2026-10-05T08:00",
+                      "activitySeconds": 600
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 3,
+                  "children": 1,
+                  "rooms": 2
+                },
+                "stops": [
+                  {
+                    "id": "c55b6397-739a-4129-a809-53a58073616e",
+                    "point": {
+                      "label": "TEST ONLY — Riverside stay, 48 quai des Fleurs, Dijon",
+                      "coordinates": [
+                        3.2,
+                        47.8
+                      ]
+                    },
+                    "kind": "stay",
+                    "reservation": "planned",
+                    "checkin": "2026-10-04",
+                    "checkout": "2026-10-05",
+                    "phone": null,
+                    "sourceUrl": "https://routing.openstreetmap.de/about.html",
+                    "party": {
+                      "adults": 3,
+                      "children": 1,
+                      "rooms": 2
+                    }
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                    "seconds": 28800
+                  }
+                ],
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                      "required": true,
+                      "earliestLocal": "2026-10-04T09:00",
+                      "latestLocal": "2026-10-04T12:00",
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": true,
+                    "earliestLocal": "2026-10-05T09:00",
+                    "latestLocal": "2026-10-05T12:00",
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [
+              {
+                "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                "quote": null
+              }
+            ],
+            "tolls": "unknown"
+          }
+        ]
+      },
+      {
+        "candidates": [
+          {
+            "id": "plan-1",
+            "journey": {
+              "energy": {
+                "quoteToken": "FkP7h3Y7kOaD-dD2DFmLDmAV0zhy1RJI",
+                "routeIds": [
+                  "test-road-overnight-0-0"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 60000,
+                  "initialMilliUnits": 55000,
+                  "reserveMilliUnits": 5000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                    "elapsedSeconds": 0,
+                    "energyRequired": true,
+                    "point": {
+                      "label": "TEST ONLY — Garden stay, 12 rue du Parc, Beaune",
+                      "coordinates": [
+                        3.1,
+                        47.9
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": 0
+                      }
+                    ],
+                    "energyOffers": [
+                      {
+                        "id": "manual-1",
+                        "purchaseMilliUnits": 5000,
+                        "fromMilliUnits": null,
+                        "durationSeconds": 600,
+                        "costCents": 900,
+                        "unknownComponents": []
+                      }
+                    ]
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "explicit-inventory-value",
+                  "inventoryPriceMilliEurosPerUnit": 1800
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-04",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "08:00",
+                  "stops": [
+                    {
+                      "stopId": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                      "breakMinutes": null,
+                      "nextDepartureLocal": "2026-10-05T08:00",
+                      "activitySeconds": 600
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 3,
+                  "children": 1,
+                  "rooms": 2
+                },
+                "stops": [
+                  {
+                    "id": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                    "point": {
+                      "label": "TEST ONLY — Garden stay, 12 rue du Parc, Beaune",
+                      "coordinates": [
+                        3.1,
+                        47.9
+                      ]
+                    },
+                    "kind": "stay",
+                    "reservation": "planned",
+                    "checkin": "2026-10-04",
+                    "checkout": "2026-10-05",
+                    "phone": null,
+                    "sourceUrl": "https://routing.openstreetmap.de/about.html",
+                    "party": {
+                      "adults": 3,
+                      "children": 1,
+                      "rooms": 2
+                    }
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                    "seconds": 28800
+                  }
+                ],
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                      "required": true,
+                      "earliestLocal": "2026-10-04T09:00",
+                      "latestLocal": "2026-10-04T12:00",
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": true,
+                    "earliestLocal": "2026-10-05T09:00",
+                    "latestLocal": "2026-10-05T12:00",
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [
+              {
+                "stopId": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                "quote": {
+                  "quoteToken": "rwGVEUKUVCkUPv7byuJJ4W7NacGry7nX",
+                  "hotelId": "test-hotel-a",
+                  "offerId": "test-offer-a",
+                  "childAges": [
+                    7
+                  ],
+                  "guestNationality": "FR"
+                }
+              }
+            ],
+            "tolls": "unknown"
+          },
+          {
+            "id": "plan-2",
+            "journey": {
+              "energy": {
+                "quoteToken": "ygyedYMsf4uCnZ4Rfkng0c0GD7g_uysZ",
+                "routeIds": [
+                  "test-road-overnight-1-0"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 60000,
+                  "initialMilliUnits": 55000,
+                  "reserveMilliUnits": 5000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "c55b6397-739a-4129-a809-53a58073616e",
+                    "elapsedSeconds": 0,
+                    "energyRequired": true,
+                    "point": {
+                      "label": "TEST ONLY — Riverside stay, 48 quai des Fleurs, Dijon",
+                      "coordinates": [
+                        3.2,
+                        47.8
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": 0
+                      }
+                    ],
+                    "energyOffers": [
+                      {
+                        "id": "manual-2",
+                        "purchaseMilliUnits": 5000,
+                        "fromMilliUnits": null,
+                        "durationSeconds": 600,
+                        "costCents": 900,
+                        "unknownComponents": []
+                      }
+                    ]
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "explicit-inventory-value",
+                  "inventoryPriceMilliEurosPerUnit": 1800
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-04",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "08:00",
+                  "stops": [
+                    {
+                      "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                      "breakMinutes": null,
+                      "nextDepartureLocal": "2026-10-05T08:00",
+                      "activitySeconds": 600
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 3,
+                  "children": 1,
+                  "rooms": 2
+                },
+                "stops": [
+                  {
+                    "id": "c55b6397-739a-4129-a809-53a58073616e",
+                    "point": {
+                      "label": "TEST ONLY — Riverside stay, 48 quai des Fleurs, Dijon",
+                      "coordinates": [
+                        3.2,
+                        47.8
+                      ]
+                    },
+                    "kind": "stay",
+                    "reservation": "planned",
+                    "checkin": "2026-10-04",
+                    "checkout": "2026-10-05",
+                    "phone": null,
+                    "sourceUrl": "https://routing.openstreetmap.de/about.html",
+                    "party": {
+                      "adults": 3,
+                      "children": 1,
+                      "rooms": 2
+                    }
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                    "seconds": 28800
+                  }
+                ],
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                      "required": true,
+                      "earliestLocal": "2026-10-04T09:00",
+                      "latestLocal": "2026-10-04T12:00",
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": true,
+                    "earliestLocal": "2026-10-05T09:00",
+                    "latestLocal": "2026-10-05T12:00",
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [
+              {
+                "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                "quote": {
+                  "quoteToken": "rwGVEUKUVCkUPv7byuJJ4W7NacGry7nX",
+                  "hotelId": "test-hotel-b",
+                  "offerId": "test-offer-b",
+                  "childAges": [
+                    7
+                  ],
+                  "guestNationality": "FR"
+                }
+              }
+            ],
+            "tolls": "unknown"
+          }
+        ]
+      },
+      {
+        "candidates": [
+          {
+            "id": "plan-1",
+            "journey": {
+              "energy": {
+                "quoteToken": "FkP7h3Y7kOaD-dD2DFmLDmAV0zhy1RJI",
+                "routeIds": [
+                  "test-road-overnight-0-0"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 60000,
+                  "initialMilliUnits": 55000,
+                  "reserveMilliUnits": 5000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                    "elapsedSeconds": 0,
+                    "energyRequired": true,
+                    "point": {
+                      "label": "TEST ONLY — Garden stay, 12 rue du Parc, Beaune",
+                      "coordinates": [
+                        3.1,
+                        47.9
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": 0
+                      }
+                    ],
+                    "energyOffers": [
+                      {
+                        "id": "manual-1",
+                        "purchaseMilliUnits": 5000,
+                        "fromMilliUnits": null,
+                        "durationSeconds": 600,
+                        "costCents": 900,
+                        "unknownComponents": []
+                      }
+                    ]
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "explicit-inventory-value",
+                  "inventoryPriceMilliEurosPerUnit": 1800
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-04",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "08:00",
+                  "stops": [
+                    {
+                      "stopId": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                      "breakMinutes": null,
+                      "nextDepartureLocal": "2026-10-05T08:00",
+                      "activitySeconds": 600
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 3,
+                  "children": 1,
+                  "rooms": 2
+                },
+                "stops": [
+                  {
+                    "id": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                    "point": {
+                      "label": "TEST ONLY — Garden stay, 12 rue du Parc, Beaune",
+                      "coordinates": [
+                        3.1,
+                        47.9
+                      ]
+                    },
+                    "kind": "stay",
+                    "reservation": "planned",
+                    "checkin": "2026-10-04",
+                    "checkout": "2026-10-05",
+                    "phone": null,
+                    "sourceUrl": "https://routing.openstreetmap.de/about.html",
+                    "party": {
+                      "adults": 3,
+                      "children": 1,
+                      "rooms": 2
+                    }
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                    "seconds": 28800
+                  }
+                ],
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                      "required": true,
+                      "earliestLocal": "2026-10-04T09:00",
+                      "latestLocal": "2026-10-04T12:00",
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": true,
+                    "earliestLocal": "2026-10-05T09:00",
+                    "latestLocal": "2026-10-05T12:00",
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [
+              {
+                "stopId": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                "quote": {
+                  "quoteToken": "rwGVEUKUVCkUPv7byuJJ4W7NacGry7nX",
+                  "hotelId": "test-hotel-a",
+                  "offerId": "test-offer-a",
+                  "childAges": [
+                    7
+                  ],
+                  "guestNationality": "FR"
+                }
+              }
+            ],
+            "tolls": "request"
+          },
+          {
+            "id": "plan-2",
+            "journey": {
+              "energy": {
+                "quoteToken": "ygyedYMsf4uCnZ4Rfkng0c0GD7g_uysZ",
+                "routeIds": [
+                  "test-road-overnight-1-0"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 60000,
+                  "initialMilliUnits": 55000,
+                  "reserveMilliUnits": 5000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "c55b6397-739a-4129-a809-53a58073616e",
+                    "elapsedSeconds": 0,
+                    "energyRequired": true,
+                    "point": {
+                      "label": "TEST ONLY — Riverside stay, 48 quai des Fleurs, Dijon",
+                      "coordinates": [
+                        3.2,
+                        47.8
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": 0
+                      }
+                    ],
+                    "energyOffers": [
+                      {
+                        "id": "manual-2",
+                        "purchaseMilliUnits": 5000,
+                        "fromMilliUnits": null,
+                        "durationSeconds": 600,
+                        "costCents": 900,
+                        "unknownComponents": []
+                      }
+                    ]
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "explicit-inventory-value",
+                  "inventoryPriceMilliEurosPerUnit": 1800
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-04",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "08:00",
+                  "stops": [
+                    {
+                      "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                      "breakMinutes": null,
+                      "nextDepartureLocal": "2026-10-05T08:00",
+                      "activitySeconds": 600
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 3,
+                  "children": 1,
+                  "rooms": 2
+                },
+                "stops": [
+                  {
+                    "id": "c55b6397-739a-4129-a809-53a58073616e",
+                    "point": {
+                      "label": "TEST ONLY — Riverside stay, 48 quai des Fleurs, Dijon",
+                      "coordinates": [
+                        3.2,
+                        47.8
+                      ]
+                    },
+                    "kind": "stay",
+                    "reservation": "planned",
+                    "checkin": "2026-10-04",
+                    "checkout": "2026-10-05",
+                    "phone": null,
+                    "sourceUrl": "https://routing.openstreetmap.de/about.html",
+                    "party": {
+                      "adults": 3,
+                      "children": 1,
+                      "rooms": 2
+                    }
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                    "seconds": 28800
+                  }
+                ],
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                      "required": true,
+                      "earliestLocal": "2026-10-04T09:00",
+                      "latestLocal": "2026-10-04T12:00",
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": true,
+                    "earliestLocal": "2026-10-05T09:00",
+                    "latestLocal": "2026-10-05T12:00",
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [
+              {
+                "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                "quote": {
+                  "quoteToken": "rwGVEUKUVCkUPv7byuJJ4W7NacGry7nX",
+                  "hotelId": "test-hotel-b",
+                  "offerId": "test-offer-b",
+                  "childAges": [
+                    7
+                  ],
+                  "guestNationality": "FR"
+                }
+              }
+            ],
+            "tolls": "request"
+          }
+        ]
+      },
+      {
+        "candidates": [
+          {
+            "id": "plan-1",
+            "journey": {
+              "energy": {
+                "quoteToken": "FkP7h3Y7kOaD-dD2DFmLDmAV0zhy1RJI",
+                "routeIds": [
+                  "test-road-overnight-0-0"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 60000,
+                  "initialMilliUnits": 55000,
+                  "reserveMilliUnits": 5000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                    "elapsedSeconds": 0,
+                    "energyRequired": true,
+                    "point": {
+                      "label": "TEST ONLY — Garden stay, 12 rue du Parc, Beaune",
+                      "coordinates": [
+                        3.1,
+                        47.9
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": 0
+                      }
+                    ],
+                    "energyOffers": [
+                      {
+                        "id": "manual-1",
+                        "purchaseMilliUnits": 5000,
+                        "fromMilliUnits": null,
+                        "durationSeconds": 600,
+                        "costCents": 900,
+                        "unknownComponents": []
+                      }
+                    ]
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "explicit-inventory-value",
+                  "inventoryPriceMilliEurosPerUnit": 1800
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-04",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "08:00",
+                  "stops": [
+                    {
+                      "stopId": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                      "breakMinutes": null,
+                      "nextDepartureLocal": "2026-10-05T08:00",
+                      "activitySeconds": 600
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 3,
+                  "children": 1,
+                  "rooms": 2
+                },
+                "stops": [
+                  {
+                    "id": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                    "point": {
+                      "label": "TEST ONLY — Garden stay, 12 rue du Parc, Beaune",
+                      "coordinates": [
+                        3.1,
+                        47.9
+                      ]
+                    },
+                    "kind": "stay",
+                    "reservation": "planned",
+                    "checkin": "2026-10-04",
+                    "checkout": "2026-10-05",
+                    "phone": null,
+                    "sourceUrl": "https://routing.openstreetmap.de/about.html",
+                    "party": {
+                      "adults": 3,
+                      "children": 1,
+                      "rooms": 2
+                    }
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                    "seconds": 28800
+                  }
+                ],
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                      "required": true,
+                      "earliestLocal": "2026-10-04T09:00",
+                      "latestLocal": "2026-10-04T12:00",
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": true,
+                    "earliestLocal": "2026-10-05T09:00",
+                    "latestLocal": "2026-10-05T12:00",
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [
+              {
+                "stopId": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                "quote": {
+                  "quoteToken": "rwGVEUKUVCkUPv7byuJJ4W7NacGry7nX",
+                  "hotelId": "test-hotel-a",
+                  "offerId": "test-offer-a",
+                  "childAges": [
+                    7
+                  ],
+                  "guestNationality": "FR"
+                }
+              }
+            ],
+            "tolls": "unknown"
+          },
+          {
+            "id": "plan-2",
+            "journey": {
+              "energy": {
+                "quoteToken": "ygyedYMsf4uCnZ4Rfkng0c0GD7g_uysZ",
+                "routeIds": [
+                  "test-road-overnight-1-0"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 60000,
+                  "initialMilliUnits": 55000,
+                  "reserveMilliUnits": 5000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "c55b6397-739a-4129-a809-53a58073616e",
+                    "elapsedSeconds": 0,
+                    "energyRequired": true,
+                    "point": {
+                      "label": "TEST ONLY — Riverside stay, 48 quai des Fleurs, Dijon",
+                      "coordinates": [
+                        3.2,
+                        47.8
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": 0
+                      }
+                    ],
+                    "energyOffers": [
+                      {
+                        "id": "manual-2",
+                        "purchaseMilliUnits": 5000,
+                        "fromMilliUnits": null,
+                        "durationSeconds": 600,
+                        "costCents": 900,
+                        "unknownComponents": []
+                      }
+                    ]
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "explicit-inventory-value",
+                  "inventoryPriceMilliEurosPerUnit": 1800
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-04",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "08:00",
+                  "stops": [
+                    {
+                      "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                      "breakMinutes": null,
+                      "nextDepartureLocal": "2026-10-05T08:00",
+                      "activitySeconds": 600
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 3,
+                  "children": 1,
+                  "rooms": 2
+                },
+                "stops": [
+                  {
+                    "id": "c55b6397-739a-4129-a809-53a58073616e",
+                    "point": {
+                      "label": "TEST ONLY — Riverside stay, 48 quai des Fleurs, Dijon",
+                      "coordinates": [
+                        3.2,
+                        47.8
+                      ]
+                    },
+                    "kind": "stay",
+                    "reservation": "planned",
+                    "checkin": "2026-10-04",
+                    "checkout": "2026-10-05",
+                    "phone": null,
+                    "sourceUrl": "https://routing.openstreetmap.de/about.html",
+                    "party": {
+                      "adults": 3,
+                      "children": 1,
+                      "rooms": 2
+                    }
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                    "seconds": 28800
+                  }
+                ],
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                      "required": true,
+                      "earliestLocal": "2026-10-04T09:00",
+                      "latestLocal": "2026-10-04T12:00",
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": true,
+                    "earliestLocal": "2026-10-05T09:00",
+                    "latestLocal": "2026-10-05T12:00",
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [
+              {
+                "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                "quote": {
+                  "quoteToken": "rwGVEUKUVCkUPv7byuJJ4W7NacGry7nX",
+                  "hotelId": "test-hotel-b",
+                  "offerId": "test-offer-b",
+                  "childAges": [
+                    7
+                  ],
+                  "guestNationality": "FR"
+                }
+              }
+            ],
+            "tolls": "unknown"
+          }
+        ]
+      },
+      {
+        "candidates": [
+          {
+            "id": "plan-1",
+            "journey": {
+              "energy": {
+                "quoteToken": "FkP7h3Y7kOaD-dD2DFmLDmAV0zhy1RJI",
+                "routeIds": [
+                  "test-road-overnight-0-0"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 60000,
+                  "initialMilliUnits": 55000,
+                  "reserveMilliUnits": 5000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                    "elapsedSeconds": 0,
+                    "energyRequired": true,
+                    "point": {
+                      "label": "TEST ONLY — Garden stay, 12 rue du Parc, Beaune",
+                      "coordinates": [
+                        3.1,
+                        47.9
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": 0
+                      }
+                    ],
+                    "energyOffers": [
+                      {
+                        "id": "manual-1",
+                        "purchaseMilliUnits": 5000,
+                        "fromMilliUnits": null,
+                        "durationSeconds": 600,
+                        "costCents": 900,
+                        "unknownComponents": []
+                      }
+                    ]
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "explicit-inventory-value",
+                  "inventoryPriceMilliEurosPerUnit": 1800
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-04",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "08:00",
+                  "stops": [
+                    {
+                      "stopId": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                      "breakMinutes": null,
+                      "nextDepartureLocal": "2026-10-05T08:00",
+                      "activitySeconds": 600
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 3,
+                  "children": 1,
+                  "rooms": 2
+                },
+                "stops": [
+                  {
+                    "id": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                    "point": {
+                      "label": "TEST ONLY — Garden stay, 12 rue du Parc, Beaune",
+                      "coordinates": [
+                        3.1,
+                        47.9
+                      ]
+                    },
+                    "kind": "stay",
+                    "reservation": "planned",
+                    "checkin": "2026-10-04",
+                    "checkout": "2026-10-05",
+                    "phone": null,
+                    "sourceUrl": "https://routing.openstreetmap.de/about.html",
+                    "party": {
+                      "adults": 3,
+                      "children": 1,
+                      "rooms": 2
+                    }
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                    "seconds": 28800
+                  }
+                ],
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                      "required": true,
+                      "earliestLocal": "2026-10-04T09:00",
+                      "latestLocal": "2026-10-04T12:00",
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": true,
+                    "earliestLocal": "2026-10-05T09:00",
+                    "latestLocal": "2026-10-05T12:00",
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [
+              {
+                "stopId": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                "quote": {
+                  "quoteToken": "rwGVEUKUVCkUPv7byuJJ4W7NacGry7nX",
+                  "hotelId": "test-hotel-a",
+                  "offerId": "test-offer-a",
+                  "childAges": [
+                    7
+                  ],
+                  "guestNationality": "FR"
+                }
+              }
+            ],
+            "tolls": "unknown"
+          },
+          {
+            "id": "plan-2",
+            "journey": {
+              "energy": {
+                "quoteToken": "ygyedYMsf4uCnZ4Rfkng0c0GD7g_uysZ",
+                "routeIds": [
+                  "test-road-overnight-1-0"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 60000,
+                  "initialMilliUnits": 55000,
+                  "reserveMilliUnits": 5000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "c55b6397-739a-4129-a809-53a58073616e",
+                    "elapsedSeconds": 0,
+                    "energyRequired": true,
+                    "point": {
+                      "label": "TEST ONLY — Riverside stay, 48 quai des Fleurs, Dijon",
+                      "coordinates": [
+                        3.2,
+                        47.8
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": 0
+                      }
+                    ],
+                    "energyOffers": [
+                      {
+                        "id": "manual-2",
+                        "purchaseMilliUnits": 5000,
+                        "fromMilliUnits": null,
+                        "durationSeconds": 600,
+                        "costCents": 900,
+                        "unknownComponents": []
+                      }
+                    ]
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "explicit-inventory-value",
+                  "inventoryPriceMilliEurosPerUnit": 1800
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-04",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "08:00",
+                  "stops": [
+                    {
+                      "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                      "breakMinutes": null,
+                      "nextDepartureLocal": "2026-10-05T08:00",
+                      "activitySeconds": 600
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 3,
+                  "children": 1,
+                  "rooms": 2
+                },
+                "stops": [
+                  {
+                    "id": "c55b6397-739a-4129-a809-53a58073616e",
+                    "point": {
+                      "label": "TEST ONLY — Riverside stay, 48 quai des Fleurs, Dijon",
+                      "coordinates": [
+                        3.2,
+                        47.8
+                      ]
+                    },
+                    "kind": "stay",
+                    "reservation": "planned",
+                    "checkin": "2026-10-04",
+                    "checkout": "2026-10-05",
+                    "phone": null,
+                    "sourceUrl": "https://routing.openstreetmap.de/about.html",
+                    "party": {
+                      "adults": 3,
+                      "children": 1,
+                      "rooms": 2
+                    }
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                    "seconds": 28800
+                  }
+                ],
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                      "required": true,
+                      "earliestLocal": "2026-10-04T09:00",
+                      "latestLocal": "2026-10-04T12:00",
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": true,
+                    "earliestLocal": "2026-10-05T09:00",
+                    "latestLocal": "2026-10-05T12:00",
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [
+              {
+                "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                "quote": {
+                  "quoteToken": "rwGVEUKUVCkUPv7byuJJ4W7NacGry7nX",
+                  "hotelId": "test-hotel-b",
+                  "offerId": "test-offer-b",
+                  "childAges": [
+                    7
+                  ],
+                  "guestNationality": "FR"
+                }
+              }
+            ],
+            "tolls": "unknown"
+          }
+        ]
+      },
+      {
+        "candidates": [
+          {
+            "id": "plan-1",
+            "journey": {
+              "energy": {
+                "quoteToken": "FkP7h3Y7kOaD-dD2DFmLDmAV0zhy1RJI",
+                "routeIds": [
+                  "test-road-overnight-0-0"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 60000,
+                  "initialMilliUnits": 55000,
+                  "reserveMilliUnits": 5000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                    "elapsedSeconds": 0,
+                    "energyRequired": true,
+                    "point": {
+                      "label": "TEST ONLY — Garden stay, 12 rue du Parc, Beaune",
+                      "coordinates": [
+                        3.1,
+                        47.9
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": 0
+                      }
+                    ],
+                    "energyOffers": [
+                      {
+                        "id": "manual-1",
+                        "purchaseMilliUnits": 5000,
+                        "fromMilliUnits": null,
+                        "durationSeconds": 600,
+                        "costCents": 900,
+                        "unknownComponents": []
+                      }
+                    ]
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "explicit-inventory-value",
+                  "inventoryPriceMilliEurosPerUnit": 1800
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-04",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "08:00",
+                  "stops": [
+                    {
+                      "stopId": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                      "breakMinutes": null,
+                      "nextDepartureLocal": "2026-10-05T08:00",
+                      "activitySeconds": 600
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 3,
+                  "children": 1,
+                  "rooms": 2
+                },
+                "stops": [
+                  {
+                    "id": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                    "point": {
+                      "label": "TEST ONLY — Garden stay, 12 rue du Parc, Beaune",
+                      "coordinates": [
+                        3.1,
+                        47.9
+                      ]
+                    },
+                    "kind": "stay",
+                    "reservation": "planned",
+                    "checkin": "2026-10-04",
+                    "checkout": "2026-10-05",
+                    "phone": null,
+                    "sourceUrl": "https://routing.openstreetmap.de/about.html",
+                    "party": {
+                      "adults": 3,
+                      "children": 1,
+                      "rooms": 2
+                    }
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                    "seconds": 28800
+                  }
+                ],
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                      "required": true,
+                      "earliestLocal": "2026-10-04T09:00",
+                      "latestLocal": "2026-10-04T12:00",
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": true,
+                    "earliestLocal": "2026-10-05T09:00",
+                    "latestLocal": "2026-10-05T12:00",
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [
+              {
+                "stopId": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                "quote": {
+                  "quoteToken": "rwGVEUKUVCkUPv7byuJJ4W7NacGry7nX",
+                  "hotelId": "test-hotel-a",
+                  "offerId": "test-offer-a",
+                  "childAges": [
+                    7
+                  ],
+                  "guestNationality": "FR"
+                }
+              }
+            ],
+            "tolls": "unknown"
+          },
+          {
+            "id": "plan-2",
+            "journey": {
+              "energy": {
+                "quoteToken": "ygyedYMsf4uCnZ4Rfkng0c0GD7g_uysZ",
+                "routeIds": [
+                  "test-road-overnight-1-0"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 60000,
+                  "initialMilliUnits": 55000,
+                  "reserveMilliUnits": 5000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "c55b6397-739a-4129-a809-53a58073616e",
+                    "elapsedSeconds": 0,
+                    "energyRequired": true,
+                    "point": {
+                      "label": "TEST ONLY — Riverside stay, 48 quai des Fleurs, Dijon",
+                      "coordinates": [
+                        3.2,
+                        47.8
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": 0
+                      }
+                    ],
+                    "energyOffers": [
+                      {
+                        "id": "manual-2",
+                        "purchaseMilliUnits": 5000,
+                        "fromMilliUnits": null,
+                        "durationSeconds": 600,
+                        "costCents": 900,
+                        "unknownComponents": []
+                      }
+                    ]
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "explicit-inventory-value",
+                  "inventoryPriceMilliEurosPerUnit": 1800
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-04",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "08:00",
+                  "stops": [
+                    {
+                      "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                      "breakMinutes": null,
+                      "nextDepartureLocal": "2026-10-05T08:00",
+                      "activitySeconds": 600
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 3,
+                  "children": 1,
+                  "rooms": 2
+                },
+                "stops": [
+                  {
+                    "id": "c55b6397-739a-4129-a809-53a58073616e",
+                    "point": {
+                      "label": "TEST ONLY — Riverside stay, 48 quai des Fleurs, Dijon",
+                      "coordinates": [
+                        3.2,
+                        47.8
+                      ]
+                    },
+                    "kind": "stay",
+                    "reservation": "planned",
+                    "checkin": "2026-10-04",
+                    "checkout": "2026-10-05",
+                    "phone": null,
+                    "sourceUrl": "https://routing.openstreetmap.de/about.html",
+                    "party": {
+                      "adults": 3,
+                      "children": 1,
+                      "rooms": 2
+                    }
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                    "seconds": 28800
+                  }
+                ],
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                      "required": true,
+                      "earliestLocal": "2026-10-04T09:00",
+                      "latestLocal": "2026-10-04T12:00",
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": true,
+                    "earliestLocal": "2026-10-05T09:00",
+                    "latestLocal": "2026-10-05T12:00",
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [
+              {
+                "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                "quote": {
+                  "quoteToken": "rwGVEUKUVCkUPv7byuJJ4W7NacGry7nX",
+                  "hotelId": "test-hotel-b",
+                  "offerId": "test-offer-b",
+                  "childAges": [
+                    7
+                  ],
+                  "guestNationality": "FR"
+                }
+              }
+            ],
+            "tolls": "unknown"
+          }
+        ]
+      },
+      {
+        "candidates": [
+          {
+            "id": "plan-1",
+            "journey": {
+              "energy": {
+                "quoteToken": "FkP7h3Y7kOaD-dD2DFmLDmAV0zhy1RJI",
+                "routeIds": [
+                  "test-road-overnight-0-0"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 60000,
+                  "initialMilliUnits": 55000,
+                  "reserveMilliUnits": 5000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                    "elapsedSeconds": 0,
+                    "energyRequired": true,
+                    "point": {
+                      "label": "TEST ONLY — Garden stay, 12 rue du Parc, Beaune",
+                      "coordinates": [
+                        3.1,
+                        47.9
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": 0
+                      }
+                    ],
+                    "energyOffers": [
+                      {
+                        "id": "manual-1",
+                        "purchaseMilliUnits": 5000,
+                        "fromMilliUnits": null,
+                        "durationSeconds": 600,
+                        "costCents": 900,
+                        "unknownComponents": []
+                      }
+                    ]
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "explicit-inventory-value",
+                  "inventoryPriceMilliEurosPerUnit": 1800
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-04",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "08:00",
+                  "stops": [
+                    {
+                      "stopId": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                      "breakMinutes": null,
+                      "nextDepartureLocal": "2026-10-05T08:00",
+                      "activitySeconds": 600
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 3,
+                  "children": 1,
+                  "rooms": 2
+                },
+                "stops": [
+                  {
+                    "id": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                    "point": {
+                      "label": "TEST ONLY — Garden stay, 12 rue du Parc, Beaune",
+                      "coordinates": [
+                        3.1,
+                        47.9
+                      ]
+                    },
+                    "kind": "stay",
+                    "reservation": "planned",
+                    "checkin": "2026-10-04",
+                    "checkout": "2026-10-05",
+                    "phone": null,
+                    "sourceUrl": "https://routing.openstreetmap.de/about.html",
+                    "party": {
+                      "adults": 3,
+                      "children": 1,
+                      "rooms": 2
+                    }
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                    "seconds": 28800
+                  }
+                ],
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                      "required": true,
+                      "earliestLocal": "2026-10-04T09:00",
+                      "latestLocal": "2026-10-04T12:00",
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": true,
+                    "earliestLocal": "2026-10-05T09:00",
+                    "latestLocal": "2026-10-05T12:00",
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [
+              {
+                "stopId": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                "quote": {
+                  "quoteToken": "rwGVEUKUVCkUPv7byuJJ4W7NacGry7nX",
+                  "hotelId": "test-hotel-a",
+                  "offerId": "test-offer-a",
+                  "childAges": [
+                    7
+                  ],
+                  "guestNationality": "FR"
+                }
+              }
+            ],
+            "tolls": "unknown"
+          },
+          {
+            "id": "plan-2",
+            "journey": {
+              "energy": {
+                "quoteToken": "ygyedYMsf4uCnZ4Rfkng0c0GD7g_uysZ",
+                "routeIds": [
+                  "test-road-overnight-1-0"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 60000,
+                  "initialMilliUnits": 55000,
+                  "reserveMilliUnits": 5000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "c55b6397-739a-4129-a809-53a58073616e",
+                    "elapsedSeconds": 0,
+                    "energyRequired": true,
+                    "point": {
+                      "label": "TEST ONLY — Riverside stay, 48 quai des Fleurs, Dijon",
+                      "coordinates": [
+                        3.2,
+                        47.8
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": 0
+                      }
+                    ],
+                    "energyOffers": [
+                      {
+                        "id": "manual-2",
+                        "purchaseMilliUnits": 5000,
+                        "fromMilliUnits": null,
+                        "durationSeconds": 600,
+                        "costCents": 900,
+                        "unknownComponents": []
+                      }
+                    ]
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "explicit-inventory-value",
+                  "inventoryPriceMilliEurosPerUnit": 1800
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-04",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "08:00",
+                  "stops": [
+                    {
+                      "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                      "breakMinutes": null,
+                      "nextDepartureLocal": "2026-10-05T08:00",
+                      "activitySeconds": 600
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 3,
+                  "children": 1,
+                  "rooms": 2
+                },
+                "stops": [
+                  {
+                    "id": "c55b6397-739a-4129-a809-53a58073616e",
+                    "point": {
+                      "label": "TEST ONLY — Riverside stay, 48 quai des Fleurs, Dijon",
+                      "coordinates": [
+                        3.2,
+                        47.8
+                      ]
+                    },
+                    "kind": "stay",
+                    "reservation": "planned",
+                    "checkin": "2026-10-04",
+                    "checkout": "2026-10-05",
+                    "phone": null,
+                    "sourceUrl": "https://routing.openstreetmap.de/about.html",
+                    "party": {
+                      "adults": 3,
+                      "children": 1,
+                      "rooms": 2
+                    }
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                    "seconds": 28800
+                  }
+                ],
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                      "required": true,
+                      "earliestLocal": "2026-10-04T09:00",
+                      "latestLocal": "2026-10-04T12:00",
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": true,
+                    "earliestLocal": "2026-10-05T09:00",
+                    "latestLocal": "2026-10-05T12:00",
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [
+              {
+                "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                "quote": {
+                  "quoteToken": "rwGVEUKUVCkUPv7byuJJ4W7NacGry7nX",
+                  "hotelId": "test-hotel-b",
+                  "offerId": "test-offer-b",
+                  "childAges": [
+                    7
+                  ],
+                  "guestNationality": "FR"
+                }
+              }
+            ],
+            "tolls": "unknown"
+          }
+        ]
+      },
+      {
+        "candidates": [
+          {
+            "id": "plan-1",
+            "journey": {
+              "energy": {
+                "quoteToken": "FkP7h3Y7kOaD-dD2DFmLDmAV0zhy1RJI",
+                "routeIds": [
+                  "test-road-overnight-0-0"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 60000,
+                  "initialMilliUnits": 55000,
+                  "reserveMilliUnits": 5000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                    "elapsedSeconds": 0,
+                    "energyRequired": true,
+                    "point": {
+                      "label": "TEST ONLY — Garden stay, 12 rue du Parc, Beaune",
+                      "coordinates": [
+                        3.1,
+                        47.9
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": 0
+                      }
+                    ],
+                    "energyOffers": [
+                      {
+                        "id": "manual-1",
+                        "purchaseMilliUnits": 5000,
+                        "fromMilliUnits": null,
+                        "durationSeconds": 600,
+                        "costCents": 900,
+                        "unknownComponents": []
+                      }
+                    ]
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "explicit-inventory-value",
+                  "inventoryPriceMilliEurosPerUnit": 1800
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-04",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "08:00",
+                  "stops": [
+                    {
+                      "stopId": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                      "breakMinutes": null,
+                      "nextDepartureLocal": "2026-10-05T08:00",
+                      "activitySeconds": 600
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 3,
+                  "children": 1,
+                  "rooms": 2
+                },
+                "stops": [
+                  {
+                    "id": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                    "point": {
+                      "label": "TEST ONLY — Garden stay, 12 rue du Parc, Beaune",
+                      "coordinates": [
+                        3.1,
+                        47.9
+                      ]
+                    },
+                    "kind": "stay",
+                    "reservation": "planned",
+                    "checkin": "2026-10-04",
+                    "checkout": "2026-10-05",
+                    "phone": null,
+                    "sourceUrl": "https://routing.openstreetmap.de/about.html",
+                    "party": {
+                      "adults": 3,
+                      "children": 1,
+                      "rooms": 2
+                    }
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                    "seconds": 28800
+                  }
+                ],
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                      "required": true,
+                      "earliestLocal": "2026-10-04T09:00",
+                      "latestLocal": "2026-10-04T12:00",
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": true,
+                    "earliestLocal": "2026-10-05T09:00",
+                    "latestLocal": "2026-10-05T12:00",
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [
+              {
+                "stopId": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                "quote": {
+                  "quoteToken": "rwGVEUKUVCkUPv7byuJJ4W7NacGry7nX",
+                  "hotelId": "test-hotel-a",
+                  "offerId": "test-offer-a",
+                  "childAges": [
+                    7
+                  ],
+                  "guestNationality": "FR"
+                }
+              }
+            ],
+            "tolls": "unknown"
+          },
+          {
+            "id": "plan-2",
+            "journey": {
+              "energy": {
+                "quoteToken": "ygyedYMsf4uCnZ4Rfkng0c0GD7g_uysZ",
+                "routeIds": [
+                  "test-road-overnight-1-0"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 60000,
+                  "initialMilliUnits": 55000,
+                  "reserveMilliUnits": 5000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "c55b6397-739a-4129-a809-53a58073616e",
+                    "elapsedSeconds": 0,
+                    "energyRequired": true,
+                    "point": {
+                      "label": "TEST ONLY — Riverside stay, 48 quai des Fleurs, Dijon",
+                      "coordinates": [
+                        3.2,
+                        47.8
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": 0
+                      }
+                    ],
+                    "energyOffers": [
+                      {
+                        "id": "manual-2",
+                        "purchaseMilliUnits": 5000,
+                        "fromMilliUnits": null,
+                        "durationSeconds": 600,
+                        "costCents": 900,
+                        "unknownComponents": []
+                      }
+                    ]
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "explicit-inventory-value",
+                  "inventoryPriceMilliEurosPerUnit": 1800
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-04",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "08:00",
+                  "stops": [
+                    {
+                      "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                      "breakMinutes": null,
+                      "nextDepartureLocal": "2026-10-05T08:00",
+                      "activitySeconds": 600
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 3,
+                  "children": 1,
+                  "rooms": 2
+                },
+                "stops": [
+                  {
+                    "id": "c55b6397-739a-4129-a809-53a58073616e",
+                    "point": {
+                      "label": "TEST ONLY — Riverside stay, 48 quai des Fleurs, Dijon",
+                      "coordinates": [
+                        3.2,
+                        47.8
+                      ]
+                    },
+                    "kind": "stay",
+                    "reservation": "planned",
+                    "checkin": "2026-10-04",
+                    "checkout": "2026-10-05",
+                    "phone": null,
+                    "sourceUrl": "https://routing.openstreetmap.de/about.html",
+                    "party": {
+                      "adults": 3,
+                      "children": 1,
+                      "rooms": 2
+                    }
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                    "seconds": 28800
+                  }
+                ],
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                      "required": true,
+                      "earliestLocal": "2026-10-04T09:00",
+                      "latestLocal": "2026-10-04T12:00",
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": true,
+                    "earliestLocal": "2026-10-05T09:00",
+                    "latestLocal": "2026-10-05T12:00",
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [
+              {
+                "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                "quote": {
+                  "quoteToken": "rwGVEUKUVCkUPv7byuJJ4W7NacGry7nX",
+                  "hotelId": "test-hotel-b",
+                  "offerId": "test-offer-b",
+                  "childAges": [
+                    7
+                  ],
+                  "guestNationality": "FR"
+                }
+              }
+            ],
+            "tolls": "unknown"
+          }
+        ]
+      },
+      {
+        "candidates": [
+          {
+            "id": "plan-1",
+            "journey": {
+              "energy": {
+                "quoteToken": "FkP7h3Y7kOaD-dD2DFmLDmAV0zhy1RJI",
+                "routeIds": [
+                  "test-road-overnight-0-0"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 60000,
+                  "initialMilliUnits": 55000,
+                  "reserveMilliUnits": 5000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                    "elapsedSeconds": 0,
+                    "energyRequired": true,
+                    "point": {
+                      "label": "TEST ONLY — Garden stay, 12 rue du Parc, Beaune",
+                      "coordinates": [
+                        3.1,
+                        47.9
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": 0
+                      }
+                    ],
+                    "energyOffers": [
+                      {
+                        "id": "manual-1",
+                        "purchaseMilliUnits": 5000,
+                        "fromMilliUnits": null,
+                        "durationSeconds": 600,
+                        "costCents": 900,
+                        "unknownComponents": []
+                      }
+                    ]
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "explicit-inventory-value",
+                  "inventoryPriceMilliEurosPerUnit": 1800
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-04",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "08:00",
+                  "stops": [
+                    {
+                      "stopId": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                      "breakMinutes": null,
+                      "nextDepartureLocal": "2026-10-05T08:00",
+                      "activitySeconds": 600
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 3,
+                  "children": 1,
+                  "rooms": 2
+                },
+                "stops": [
+                  {
+                    "id": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                    "point": {
+                      "label": "TEST ONLY — Garden stay, 12 rue du Parc, Beaune",
+                      "coordinates": [
+                        3.1,
+                        47.9
+                      ]
+                    },
+                    "kind": "stay",
+                    "reservation": "planned",
+                    "checkin": "2026-10-04",
+                    "checkout": "2026-10-05",
+                    "phone": null,
+                    "sourceUrl": "https://routing.openstreetmap.de/about.html",
+                    "party": {
+                      "adults": 3,
+                      "children": 1,
+                      "rooms": 2
+                    }
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                    "seconds": 28800
+                  }
+                ],
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                      "required": true,
+                      "earliestLocal": "2026-10-04T09:00",
+                      "latestLocal": "2026-10-04T12:00",
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": true,
+                    "earliestLocal": "2026-10-05T09:00",
+                    "latestLocal": "2026-10-05T12:00",
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [
+              {
+                "stopId": "15537804-bd7a-4af3-a314-bbd285b6ef00",
+                "quote": {
+                  "quoteToken": "rwGVEUKUVCkUPv7byuJJ4W7NacGry7nX",
+                  "hotelId": "test-hotel-a",
+                  "offerId": "test-offer-a",
+                  "childAges": [
+                    7
+                  ],
+                  "guestNationality": "FR"
+                }
+              }
+            ],
+            "tolls": "unknown"
+          },
+          {
+            "id": "plan-2",
+            "journey": {
+              "energy": {
+                "quoteToken": "ygyedYMsf4uCnZ4Rfkng0c0GD7g_uysZ",
+                "routeIds": [
+                  "test-road-overnight-1-0"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 60000,
+                  "initialMilliUnits": 55000,
+                  "reserveMilliUnits": 5000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "c55b6397-739a-4129-a809-53a58073616e",
+                    "elapsedSeconds": 0,
+                    "energyRequired": true,
+                    "point": {
+                      "label": "TEST ONLY — Riverside stay, 48 quai des Fleurs, Dijon",
+                      "coordinates": [
+                        3.2,
+                        47.8
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": 0
+                      }
+                    ],
+                    "energyOffers": [
+                      {
+                        "id": "manual-2",
+                        "purchaseMilliUnits": 5000,
+                        "fromMilliUnits": null,
+                        "durationSeconds": 600,
+                        "costCents": 900,
+                        "unknownComponents": []
+                      }
+                    ]
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "explicit-inventory-value",
+                  "inventoryPriceMilliEurosPerUnit": 1800
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-04",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "08:00",
+                  "stops": [
+                    {
+                      "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                      "breakMinutes": null,
+                      "nextDepartureLocal": "2026-10-05T08:00",
+                      "activitySeconds": 600
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 3,
+                  "children": 1,
+                  "rooms": 2
+                },
+                "stops": [
+                  {
+                    "id": "c55b6397-739a-4129-a809-53a58073616e",
+                    "point": {
+                      "label": "TEST ONLY — Riverside stay, 48 quai des Fleurs, Dijon",
+                      "coordinates": [
+                        3.2,
+                        47.8
+                      ]
+                    },
+                    "kind": "stay",
+                    "reservation": "planned",
+                    "checkin": "2026-10-04",
+                    "checkout": "2026-10-05",
+                    "phone": null,
+                    "sourceUrl": "https://routing.openstreetmap.de/about.html",
+                    "party": {
+                      "adults": 3,
+                      "children": 1,
+                      "rooms": 2
+                    }
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                    "seconds": 28800
+                  }
+                ],
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                      "required": true,
+                      "earliestLocal": "2026-10-04T09:00",
+                      "latestLocal": "2026-10-04T12:00",
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": true,
+                    "earliestLocal": "2026-10-05T09:00",
+                    "latestLocal": "2026-10-05T12:00",
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [
+              {
+                "stopId": "c55b6397-739a-4129-a809-53a58073616e",
+                "quote": {
+                  "quoteToken": "rwGVEUKUVCkUPv7byuJJ4W7NacGry7nX",
+                  "hotelId": "test-hotel-b",
+                  "offerId": "test-offer-b",
+                  "childAges": [
+                    7
+                  ],
+                  "guestNationality": "FR"
+                }
+              }
+            ],
+            "tolls": "unknown"
+          }
+        ]
+      },
+      {
+        "candidates": [
+          {
+            "id": "plan-5",
+            "journey": {
+              "energy": {
+                "quoteToken": "DF9ufLBi4sRWL-Pwdz-QHwgLOKNxKfxS",
+                "routeIds": [
+                  "test-road-day-trip-0-0"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 60000,
+                  "initialMilliUnits": 55000,
+                  "reserveMilliUnits": 5000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "explicit-inventory-value",
+                  "inventoryPriceMilliEurosPerUnit": 1800
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-04",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "08:00",
+                  "stops": []
+                },
+                "party": {
+                  "adults": 3,
+                  "children": 1,
+                  "rooms": 2
+                },
+                "stops": [],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [],
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [],
+                  "destination": {
+                    "required": false,
+                    "earliestLocal": null,
+                    "latestLocal": null,
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [],
+            "tolls": "unknown"
+          },
+          {
+            "id": "plan-6",
+            "journey": {
+              "energy": {
+                "quoteToken": "DF9ufLBi4sRWL-Pwdz-QHwgLOKNxKfxS",
+                "routeIds": [
+                  "test-road-day-trip-0-1"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 60000,
+                  "initialMilliUnits": 55000,
+                  "reserveMilliUnits": 5000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "explicit-inventory-value",
+                  "inventoryPriceMilliEurosPerUnit": 1800
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-04",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "08:00",
+                  "stops": []
+                },
+                "party": {
+                  "adults": 3,
+                  "children": 1,
+                  "rooms": 2
+                },
+                "stops": [],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [],
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [],
+                  "destination": {
+                    "required": false,
+                    "earliestLocal": null,
+                    "latestLocal": null,
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [],
+            "tolls": "unknown"
+          }
+        ]
+      },
+      {
+        "candidates": [
+          {
+            "id": "plan-5",
+            "journey": {
+              "energy": {
+                "quoteToken": "DF9ufLBi4sRWL-Pwdz-QHwgLOKNxKfxS",
+                "routeIds": [
+                  "test-road-day-trip-0-0"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 60000,
+                  "initialMilliUnits": 55000,
+                  "reserveMilliUnits": 5000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "explicit-inventory-value",
+                  "inventoryPriceMilliEurosPerUnit": 1800
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-04",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "08:00",
+                  "stops": []
+                },
+                "party": {
+                  "adults": 3,
+                  "children": 1,
+                  "rooms": 2
+                },
+                "stops": [],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [],
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [],
+                  "destination": {
+                    "required": false,
+                    "earliestLocal": null,
+                    "latestLocal": null,
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [],
+            "tolls": "request"
+          },
+          {
+            "id": "plan-6",
+            "journey": {
+              "energy": {
+                "quoteToken": "DF9ufLBi4sRWL-Pwdz-QHwgLOKNxKfxS",
+                "routeIds": [
+                  "test-road-day-trip-0-1"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 60000,
+                  "initialMilliUnits": 55000,
+                  "reserveMilliUnits": 5000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "explicit-inventory-value",
+                  "inventoryPriceMilliEurosPerUnit": 1800
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-04",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "08:00",
+                  "stops": []
+                },
+                "party": {
+                  "adults": 3,
+                  "children": 1,
+                  "rooms": 2
+                },
+                "stops": [],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [],
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [],
+                  "destination": {
+                    "required": false,
+                    "earliestLocal": null,
+                    "latestLocal": null,
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [],
+            "tolls": "request"
+          }
+        ]
+      },
+      {
+        "candidates": [
+          {
+            "id": "plan-7",
+            "journey": {
+              "energy": {
+                "quoteToken": "0_W0Yblujusfr75CCHSOCc8wkZ8VLT-d",
+                "routeIds": [
+                  "test-road-overnight-0-0"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 60000,
+                  "initialMilliUnits": 55000,
+                  "reserveMilliUnits": 5000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "3e082009-e25b-423a-aad8-c4695b6f7b7a",
+                    "elapsedSeconds": 0,
+                    "energyRequired": true,
+                    "point": {
+                      "label": "TEST ONLY — Garden stay, 12 rue du Parc, Beaune",
+                      "coordinates": [
+                        3.1,
+                        47.9
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": 0
+                      }
+                    ],
+                    "energyOffers": [
+                      {
+                        "id": "manual-3",
+                        "purchaseMilliUnits": 5000,
+                        "fromMilliUnits": null,
+                        "durationSeconds": 600,
+                        "costCents": 900,
+                        "unknownComponents": []
+                      }
+                    ]
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "explicit-inventory-value",
+                  "inventoryPriceMilliEurosPerUnit": 1800
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-04",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "08:00",
+                  "stops": [
+                    {
+                      "stopId": "3e082009-e25b-423a-aad8-c4695b6f7b7a",
+                      "breakMinutes": null,
+                      "nextDepartureLocal": "2026-10-05T08:00",
+                      "activitySeconds": 600
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 3,
+                  "children": 1,
+                  "rooms": 2
+                },
+                "stops": [
+                  {
+                    "id": "3e082009-e25b-423a-aad8-c4695b6f7b7a",
+                    "point": {
+                      "label": "TEST ONLY — Garden stay, 12 rue du Parc, Beaune",
+                      "coordinates": [
+                        3.1,
+                        47.9
+                      ]
+                    },
+                    "kind": "stay",
+                    "reservation": "planned",
+                    "checkin": "2026-10-04",
+                    "checkout": "2026-10-05",
+                    "phone": null,
+                    "sourceUrl": "https://routing.openstreetmap.de/about.html",
+                    "party": {
+                      "adults": 3,
+                      "children": 1,
+                      "rooms": 2
+                    }
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "3e082009-e25b-423a-aad8-c4695b6f7b7a",
+                    "seconds": 28800
+                  }
+                ],
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "3e082009-e25b-423a-aad8-c4695b6f7b7a",
+                      "required": true,
+                      "earliestLocal": "2026-10-04T09:00",
+                      "latestLocal": "2026-10-04T12:00",
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": true,
+                    "earliestLocal": "2026-10-05T09:00",
+                    "latestLocal": "2026-10-05T12:00",
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [
+              {
+                "stopId": "3e082009-e25b-423a-aad8-c4695b6f7b7a",
+                "quote": {
+                  "quoteToken": "RfcrtSH8S8vHAJEuRpIWDCfHTHaQIlW1",
+                  "hotelId": "test-hotel-a",
+                  "offerId": "test-offer-a",
+                  "childAges": [
+                    7
+                  ],
+                  "guestNationality": "FR"
+                }
+              }
+            ],
+            "tolls": "unknown"
+          },
+          {
+            "id": "plan-8",
+            "journey": {
+              "energy": {
+                "quoteToken": "U4LkS1CQ8kAFV96KGHoUK_HLWR9gG7vH",
+                "routeIds": [
+                  "test-road-overnight-1-0"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 60000,
+                  "initialMilliUnits": 55000,
+                  "reserveMilliUnits": 5000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "fc474589-461b-461c-bcb0-8a1b9c7f9ebd",
+                    "elapsedSeconds": 0,
+                    "energyRequired": true,
+                    "point": {
+                      "label": "TEST ONLY — Riverside stay, 48 quai des Fleurs, Dijon",
+                      "coordinates": [
+                        3.2,
+                        47.8
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": 0
+                      }
+                    ],
+                    "energyOffers": [
+                      {
+                        "id": "manual-4",
+                        "purchaseMilliUnits": 5000,
+                        "fromMilliUnits": null,
+                        "durationSeconds": 600,
+                        "costCents": 900,
+                        "unknownComponents": []
+                      }
+                    ]
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "explicit-inventory-value",
+                  "inventoryPriceMilliEurosPerUnit": 1800
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-04",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "08:00",
+                  "stops": [
+                    {
+                      "stopId": "fc474589-461b-461c-bcb0-8a1b9c7f9ebd",
+                      "breakMinutes": null,
+                      "nextDepartureLocal": "2026-10-05T08:00",
+                      "activitySeconds": 600
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 3,
+                  "children": 1,
+                  "rooms": 2
+                },
+                "stops": [
+                  {
+                    "id": "fc474589-461b-461c-bcb0-8a1b9c7f9ebd",
+                    "point": {
+                      "label": "TEST ONLY — Riverside stay, 48 quai des Fleurs, Dijon",
+                      "coordinates": [
+                        3.2,
+                        47.8
+                      ]
+                    },
+                    "kind": "stay",
+                    "reservation": "planned",
+                    "checkin": "2026-10-04",
+                    "checkout": "2026-10-05",
+                    "phone": null,
+                    "sourceUrl": "https://routing.openstreetmap.de/about.html",
+                    "party": {
+                      "adults": 3,
+                      "children": 1,
+                      "rooms": 2
+                    }
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "fc474589-461b-461c-bcb0-8a1b9c7f9ebd",
+                    "seconds": 28800
+                  }
+                ],
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "fc474589-461b-461c-bcb0-8a1b9c7f9ebd",
+                      "required": true,
+                      "earliestLocal": "2026-10-04T09:00",
+                      "latestLocal": "2026-10-04T12:00",
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": true,
+                    "earliestLocal": "2026-10-05T09:00",
+                    "latestLocal": "2026-10-05T12:00",
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [
+              {
+                "stopId": "fc474589-461b-461c-bcb0-8a1b9c7f9ebd",
+                "quote": {
+                  "quoteToken": "RfcrtSH8S8vHAJEuRpIWDCfHTHaQIlW1",
+                  "hotelId": "test-hotel-b",
+                  "offerId": "test-offer-b",
+                  "childAges": [
+                    7
+                  ],
+                  "guestNationality": "FR"
+                }
+              }
+            ],
+            "tolls": "unknown"
+          }
+        ]
+      },
+      {
+        "candidates": [
+          {
+            "id": "plan-9",
+            "journey": {
+              "energy": {
+                "quoteToken": "AFPoK5LxZGK2iodoDhFaHqDUS2GWbATj",
+                "routeIds": [
+                  "test-road-overnight-1-0"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 60000,
+                  "initialMilliUnits": 55000,
+                  "reserveMilliUnits": 5000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "153ec86a-b1f6-45bd-b8ec-904dce49c56f",
+                    "elapsedSeconds": 0,
+                    "energyRequired": true,
+                    "point": {
+                      "label": "TEST ONLY — Garden stay, 12 rue du Parc, Beaune",
+                      "coordinates": [
+                        3.1,
+                        47.9
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": 0
+                      }
+                    ],
+                    "energyOffers": [
+                      {
+                        "id": "manual-5",
+                        "purchaseMilliUnits": 5000,
+                        "fromMilliUnits": null,
+                        "durationSeconds": 600,
+                        "costCents": 900,
+                        "unknownComponents": []
+                      }
+                    ]
+                  },
+                  {
+                    "id": "71358282-5454-445e-a2b5-dcb9280f4c21",
+                    "elapsedSeconds": 0,
+                    "energyRequired": false,
+                    "point": {
+                      "label": "TEST ONLY — Riverside stay, 48 quai des Fleurs, Dijon",
+                      "coordinates": [
+                        3.2,
+                        47.8
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": 0
+                      }
+                    ],
+                    "energyOffers": []
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "explicit-inventory-value",
+                  "inventoryPriceMilliEurosPerUnit": 1800
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-04",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "08:00",
+                  "stops": [
+                    {
+                      "stopId": "153ec86a-b1f6-45bd-b8ec-904dce49c56f",
+                      "breakMinutes": null,
+                      "nextDepartureLocal": "2026-10-05T08:00",
+                      "activitySeconds": 600
+                    },
+                    {
+                      "stopId": "71358282-5454-445e-a2b5-dcb9280f4c21",
+                      "breakMinutes": null,
+                      "nextDepartureLocal": "2026-10-06T08:00",
+                      "activitySeconds": 0
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 3,
+                  "children": 1,
+                  "rooms": 2
+                },
+                "stops": [
+                  {
+                    "id": "153ec86a-b1f6-45bd-b8ec-904dce49c56f",
+                    "point": {
+                      "label": "TEST ONLY — Garden stay, 12 rue du Parc, Beaune",
+                      "coordinates": [
+                        3.1,
+                        47.9
+                      ]
+                    },
+                    "kind": "stay",
+                    "reservation": "planned",
+                    "checkin": "2026-10-04",
+                    "checkout": "2026-10-05",
+                    "phone": null,
+                    "sourceUrl": "https://routing.openstreetmap.de/about.html",
+                    "party": {
+                      "adults": 3,
+                      "children": 1,
+                      "rooms": 2
+                    }
+                  },
+                  {
+                    "id": "71358282-5454-445e-a2b5-dcb9280f4c21",
+                    "point": {
+                      "label": "TEST ONLY — Riverside stay, 48 quai des Fleurs, Dijon",
+                      "coordinates": [
+                        3.2,
+                        47.8
+                      ]
+                    },
+                    "kind": "stay",
+                    "reservation": "planned",
+                    "checkin": "2026-10-05",
+                    "checkout": "2026-10-06",
+                    "phone": null,
+                    "sourceUrl": "https://routing.openstreetmap.de/about.html",
+                    "party": {
+                      "adults": 3,
+                      "children": 1,
+                      "rooms": 2
+                    }
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "153ec86a-b1f6-45bd-b8ec-904dce49c56f",
+                    "seconds": 28800
+                  },
+                  {
+                    "stopId": "71358282-5454-445e-a2b5-dcb9280f4c21",
+                    "seconds": 28800
+                  }
+                ],
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "153ec86a-b1f6-45bd-b8ec-904dce49c56f",
+                      "required": true,
+                      "earliestLocal": "2026-10-04T09:00",
+                      "latestLocal": "2026-10-04T12:00",
+                      "allowWait": false
+                    },
+                    {
+                      "stopId": "71358282-5454-445e-a2b5-dcb9280f4c21",
+                      "required": false,
+                      "earliestLocal": null,
+                      "latestLocal": null,
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": true,
+                    "earliestLocal": "2026-10-06T09:00",
+                    "latestLocal": "2026-10-06T12:00",
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [
+              {
+                "stopId": "153ec86a-b1f6-45bd-b8ec-904dce49c56f",
+                "quote": {
+                  "quoteToken": "K0Ik34M5jmGcjvwaJoB1vV_nZjGN8CXY",
+                  "hotelId": "test-hotel-a",
+                  "offerId": "test-offer-a",
+                  "childAges": [
+                    7
+                  ],
+                  "guestNationality": "FR"
+                }
+              },
+              {
+                "stopId": "71358282-5454-445e-a2b5-dcb9280f4c21",
+                "quote": {
+                  "quoteToken": "_hTZrlMEsg_b1R5accxhl514dViWIpU0",
+                  "hotelId": "test-hotel-b",
+                  "offerId": "test-offer-b",
+                  "childAges": [
+                    7
+                  ],
+                  "guestNationality": "FR"
+                }
+              }
+            ],
+            "tolls": "unknown"
+          },
+          {
+            "id": "plan-10",
+            "journey": {
+              "energy": {
+                "quoteToken": "AFPoK5LxZGK2iodoDhFaHqDUS2GWbATj",
+                "routeIds": [
+                  "test-road-overnight-1-1"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 60000,
+                  "initialMilliUnits": 55000,
+                  "reserveMilliUnits": 5000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "153ec86a-b1f6-45bd-b8ec-904dce49c56f",
+                    "elapsedSeconds": 0,
+                    "energyRequired": true,
+                    "point": {
+                      "label": "TEST ONLY — Garden stay, 12 rue du Parc, Beaune",
+                      "coordinates": [
+                        3.1,
+                        47.9
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": 0
+                      }
+                    ],
+                    "energyOffers": [
+                      {
+                        "id": "manual-5",
+                        "purchaseMilliUnits": 5000,
+                        "fromMilliUnits": null,
+                        "durationSeconds": 600,
+                        "costCents": 900,
+                        "unknownComponents": []
+                      }
+                    ]
+                  },
+                  {
+                    "id": "71358282-5454-445e-a2b5-dcb9280f4c21",
+                    "elapsedSeconds": 0,
+                    "energyRequired": false,
+                    "point": {
+                      "label": "TEST ONLY — Riverside stay, 48 quai des Fleurs, Dijon",
+                      "coordinates": [
+                        3.2,
+                        47.8
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": 0
+                      }
+                    ],
+                    "energyOffers": []
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "explicit-inventory-value",
+                  "inventoryPriceMilliEurosPerUnit": 1800
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-04",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "08:00",
+                  "stops": [
+                    {
+                      "stopId": "153ec86a-b1f6-45bd-b8ec-904dce49c56f",
+                      "breakMinutes": null,
+                      "nextDepartureLocal": "2026-10-05T08:00",
+                      "activitySeconds": 600
+                    },
+                    {
+                      "stopId": "71358282-5454-445e-a2b5-dcb9280f4c21",
+                      "breakMinutes": null,
+                      "nextDepartureLocal": "2026-10-06T08:00",
+                      "activitySeconds": 0
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 3,
+                  "children": 1,
+                  "rooms": 2
+                },
+                "stops": [
+                  {
+                    "id": "153ec86a-b1f6-45bd-b8ec-904dce49c56f",
+                    "point": {
+                      "label": "TEST ONLY — Garden stay, 12 rue du Parc, Beaune",
+                      "coordinates": [
+                        3.1,
+                        47.9
+                      ]
+                    },
+                    "kind": "stay",
+                    "reservation": "planned",
+                    "checkin": "2026-10-04",
+                    "checkout": "2026-10-05",
+                    "phone": null,
+                    "sourceUrl": "https://routing.openstreetmap.de/about.html",
+                    "party": {
+                      "adults": 3,
+                      "children": 1,
+                      "rooms": 2
+                    }
+                  },
+                  {
+                    "id": "71358282-5454-445e-a2b5-dcb9280f4c21",
+                    "point": {
+                      "label": "TEST ONLY — Riverside stay, 48 quai des Fleurs, Dijon",
+                      "coordinates": [
+                        3.2,
+                        47.8
+                      ]
+                    },
+                    "kind": "stay",
+                    "reservation": "planned",
+                    "checkin": "2026-10-05",
+                    "checkout": "2026-10-06",
+                    "phone": null,
+                    "sourceUrl": "https://routing.openstreetmap.de/about.html",
+                    "party": {
+                      "adults": 3,
+                      "children": 1,
+                      "rooms": 2
+                    }
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "153ec86a-b1f6-45bd-b8ec-904dce49c56f",
+                    "seconds": 28800
+                  },
+                  {
+                    "stopId": "71358282-5454-445e-a2b5-dcb9280f4c21",
+                    "seconds": 28800
+                  }
+                ],
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "153ec86a-b1f6-45bd-b8ec-904dce49c56f",
+                      "required": true,
+                      "earliestLocal": "2026-10-04T09:00",
+                      "latestLocal": "2026-10-04T12:00",
+                      "allowWait": false
+                    },
+                    {
+                      "stopId": "71358282-5454-445e-a2b5-dcb9280f4c21",
+                      "required": false,
+                      "earliestLocal": null,
+                      "latestLocal": null,
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": true,
+                    "earliestLocal": "2026-10-06T09:00",
+                    "latestLocal": "2026-10-06T12:00",
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [
+              {
+                "stopId": "153ec86a-b1f6-45bd-b8ec-904dce49c56f",
+                "quote": {
+                  "quoteToken": "K0Ik34M5jmGcjvwaJoB1vV_nZjGN8CXY",
+                  "hotelId": "test-hotel-a",
+                  "offerId": "test-offer-a",
+                  "childAges": [
+                    7
+                  ],
+                  "guestNationality": "FR"
+                }
+              },
+              {
+                "stopId": "71358282-5454-445e-a2b5-dcb9280f4c21",
+                "quote": {
+                  "quoteToken": "_hTZrlMEsg_b1R5accxhl514dViWIpU0",
+                  "hotelId": "test-hotel-b",
+                  "offerId": "test-offer-b",
+                  "childAges": [
+                    7
+                  ],
+                  "guestNationality": "FR"
+                }
+              }
+            ],
+            "tolls": "unknown"
+          }
+        ]
+      }
+    ],
+    "tolls": [
+      {
+        "route": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              2.3,
+              48.8
+            ],
+            [
+              3.1,
+              47.9
+            ],
+            [
+              4.8,
+              45.7
+            ]
+          ]
+        },
+        "departureAt": "2026-10-04T06:00:00.000Z",
+        "paymentMethod": "cash"
+      },
+      {
+        "route": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              2.3,
+              48.8
+            ],
+            [
+              3.2,
+              47.8
+            ],
+            [
+              4.8,
+              45.7
+            ]
+          ]
+        },
+        "departureAt": "2026-10-04T06:00:00.000Z",
+        "paymentMethod": "cash"
+      },
+      {
+        "route": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              2.3,
+              48.8
+            ],
+            [
+              4.8,
+              45.7
+            ]
+          ]
+        },
+        "departureAt": "2026-10-04T06:00:00.000Z",
+        "paymentMethod": "cash"
+      },
+      {
+        "route": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              2.3,
+              48.8
+            ],
+            [
+              4.8,
+              45.7
+            ]
+          ]
+        },
+        "departureAt": "2026-10-04T06:00:00.000Z",
+        "paymentMethod": "cash"
+      }
+    ],
+    "bookings": []
+  }
+}

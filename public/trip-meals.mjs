@@ -61,6 +61,10 @@ export function normalizeTripMeals(input,stops=[]){
  for(const row of result.meals){const stop=byId.get(row.stopId);if(!stop||stop.kind!=='break'||!samePoint(stop.point,row.point))throw new TypeError('Trip meal does not match its break point.');}
  return result;
 }
+/** Comparison requirements ignore venue identity, while retaining duplicate meal obligations. */
+export function tripMealPolicy(input,stops=[]){
+ return normalizeTripMeals(input??emptyTripMeals(),stops).meals.map(row=>row.intent).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));
+}
 /** Validate before pruning; ID reuse at another point never transfers a meal purpose. */
 export function mealsForStops(input,stops=[]){
  const normalized=normalizeTripStops(stops),result=rawMeals(input),byId=new Map(normalized.map(stop=>[stop.id,stop]));

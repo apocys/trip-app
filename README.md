@@ -45,6 +45,7 @@ Start with the [product specification](docs/PRODUCT.md), then the [architecture 
 | [Break reminders](docs/BREAK-REMINDERS.md) | Native interval picker, permission/cancellation handling and honest browser/OS acceptance scope. |
 | [Native map SDK roadmap](docs/NATIVE-MAP-ROADMAP.md) | Planned Android Google Maps/Yandex evaluation and iOS MapKit prototype, cost controls and physical-device acceptance. |
 | [Meal agenda](docs/MEAL-AGENDA.md) | Dated lunch/dinner windows, timing-fit pause alternatives, map actions and external Google restaurant searches; source and persistence limits. |
+| [Reviewed meal comparisons](docs/MEAL-ITINERARIES.md) | Required meal windows, actual selected energy timing and guarded plan Apply; costs and venue availability remain separate. |
 | [Experience roadmap](docs/EXPERIENCE-ROADMAP.md) | Meal-time restaurant discovery, Google venue ratings, Easy mode and profile-based one-click trip generation, with delivery gates and cost controls. |
 | [iOS container](docs/NATIVE.md) | Simulator-tested native shell, secure service configuration and release gates. |
 | [Low-cost providers](docs/PROVIDERS.md) | Verified provider pricing, account conditions and request economics. |

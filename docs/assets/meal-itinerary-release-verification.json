@@ -1,0 +1,63 @@
+{
+  "checkedAt": "2026-10-03T00:48:36.055Z",
+  "fixtureOnly": true,
+  "nodeTests": 1367,
+  "browserGroups": 77,
+  "reports": [
+    {
+      "file": "meal-itinerary-verification.json",
+      "groups": 19
+    },
+    {
+      "file": "meal-itinerary-trip-regression.json",
+      "groups": 14
+    },
+    {
+      "file": "meal-itinerary-advanced-regression.json",
+      "groups": 15
+    },
+    {
+      "file": "meal-itinerary-basic-regression.json",
+      "groups": 11
+    },
+    {
+      "file": "meal-itinerary-schedule-regression.json",
+      "groups": 18
+    }
+  ],
+  "typecheck": "passed",
+  "lintFiles": 308,
+  "build": "passed",
+  "diffCheck": "passed",
+  "sourceFreeze": {
+    "newAcceptanceFiles": 23,
+    "allRecordedHashesMatch": true
+  },
+  "preview": {
+    "shellVersion": 87,
+    "shellAssets": 127,
+    "servedFiles": 4,
+    "servedFilesMatch": true,
+    "distFilesMatch": true,
+    "privateModules": "404",
+    "productionReady": false
+  },
+  "productionPreflight": {
+    "upstreamHealth": "not-probed",
+    "restaurantsEnabled": false,
+    "productionReady": false
+  },
+  "physicalDevice": false,
+  "liveVenueAcceptance": false,
+  "googleDetailsEnabled": false,
+  "scope": "Meal constraints on actual chosen energy timing and explicit reviewed Apply, using source-bound fixtures. No production source, paid account, booking, Google content or GPS was invoked.",
+  "remaining": [
+    "per-venue meal cash",
+    "complete Easy/profile orchestration",
+    "atomic whole-plan energy action Apply",
+    "venue hours/entrances/availability",
+    "permitted Google details with accounts",
+    "durable production source operations",
+    "signed devices and hosting"
+  ]
+}

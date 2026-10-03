@@ -175,3 +175,32 @@ test('joint whole-trip cap retains feasibility evidence without a budget-qualifi
   }
   const current=fixture(),legacy=current.api.journeyTrip(current.input);current.input.energy.ranking.maxCashCostCents=null;assert.deepEqual(current.api.journeyTrip(current.input),legacy);
 });
+
+function withMeals(current,overrides={}) {
+ const stop=current.input.context.stops[0];
+ current.input.context.meals={version:1,meals:[{stopId:stop.id,point:structuredClone(stop.point),intent:{meal:'lunch',localDate:'2026-10-01',timeZone:'Europe/Paris',start:'09:10',end:'09:30',minimumMinutes:15,...overrides}}]};
+ return current.input.context.meals;
+}
+test('bound meal intent coexists with arrival windows and uses actual selected purchase clocks',()=>{
+ const current=fixture();withMeals(current);withArrivalWindows(current);
+ current.input.context.schedule.stops[0].activitySeconds=9000; // Presentation activity must not enter kernel clocks.
+ const result=current.api.journeyTrip(current.input);
+ assert.equal(result.status,'ready');assert.deepEqual(result.meals,current.input.context.meals);
+ assert.deepEqual(result.mealWindowStatuses,[{stopId:'stop-0',status:'known'}]);
+ assert.deepEqual(result.plans[0].timingRows[0].mealTiming,{status:'fits',startInstant:'2026-10-01T07:10:00.000Z',endInstant:'2026-10-01T07:25:00.000Z',timingOnly:true});
+ current.input.context.meals.meals[0].intent.end='09:20';assert.equal(current.api.journeyTrip(current.input).status,'no-feasible');
+});
+test('meal intent binds exact break ID and point before private source or supplier access',()=>{
+ for(const edit of [value=>{value.meals[0].stopId='wrong';},value=>{value.meals[0].point.coordinates[0]+=.01;},value=>{value.meals[0].point.label+=' wrong';},value=>{value.meals[0].intent.price=0;},value=>{delete value.meals[0];}]){
+  const current=fixture();edit(withMeals(current));invalid(()=>current.api.journeyTrip(current.input));assert.equal(current.lookups(),0);
+ }
+ const stay=fixture('stay');withMeals(stay);invalid(()=>stay.api.journeyTrip(stay.input));assert.equal(stay.lookups(),0);
+});
+test('meal boundaries resolve in their own zone and DST uncertainty stays incomplete',()=>{
+ const current=fixture();withMeals(current,{timeZone:'UTC',start:'07:10',end:'07:30'});
+ assert.equal(current.api.journeyTrip(current.input).status,'ready');
+ for(const [localDate,start,end] of [['2026-03-29','02:30','03:30'],['2026-10-25','02:30','03:30']]){
+  withMeals(current,{localDate,start,end});const result=current.api.journeyTrip(current.input);
+  assert.equal(result.status,'incomplete');assert.equal(result.recommendedPlanId,null);assert.deepEqual(result.mealWindowStatuses,[{stopId:'stop-0',status:'unknown'}]);assert.ok(result.contextIssues.some(row=>row.code==='meal-window-unknown'&&row.stopId==='stop-0'));
+ }
+});

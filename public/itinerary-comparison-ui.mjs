@@ -1,7 +1,7 @@
 import {icon} from './icons.mjs';
 import {normalizeTripStops,tripWaypointPoints} from './trip-stops.mjs';
-import {mealsForStops} from './trip-meals.mjs';
-import {normalizeTripSchedule} from './trip-schedule.mjs';
+import {mealsForStops,normalizeTripMeals,emptyTripMeals,tripMealPolicy,assessTripMeals} from './trip-meals.mjs';
+import {normalizeTripSchedule,resolveScheduleLocal} from './trip-schedule.mjs';
 import {normalizeTripExpenses,tripExpenseCosts,tripExpensesKnownSubtotal} from './trip-expenses.mjs';
 import {tripExpensesMessages} from './trip-expenses-i18n.mjs';
 import {itineraryComparisonMessages} from './itinerary-comparison-i18n.mjs';
@@ -151,6 +151,7 @@ export function projectRoadsStaysJourney(input){
  const departure=Date.parse(`${context.departureDate}T00:00:00Z`);
  if(context.departureDate!==null&&(!/^\d{4}-\d{2}-\d{2}$/.test(context.departureDate)||!Number.isFinite(departure)||new Date(departure).toISOString().slice(0,10)!==context.departureDate))throw new TypeError('invalid');
  context.stops=normalizeTripStops(context.stops);context.schedule=normalizeTripSchedule(context.schedule,context.stops);
+ if(Object.hasOwn(input.context,'meals'))context.meals=normalizeTripMeals(input.context.meals,context.stops);
  context.party=context.party===null?null:pick(context.party,['adults','children','rooms']);
  if(context.party&&(!Number.isInteger(context.party.adults)||context.party.adults<1||context.party.adults>6||!Number.isInteger(context.party.children)||context.party.children<0||context.party.children>4||!Number.isInteger(context.party.rooms)||context.party.rooms<1||context.party.rooms>3))throw new TypeError('invalid');
  return {road,context};
@@ -175,6 +176,7 @@ export function projectItineraryJourney(input){
  }
  const context=pick(input?.context,['departureDate','schedule','party','stops','rules','initialContinuousDrivingSeconds','initialDailyDrivingSeconds','restSeconds']);
  context.stops=normalizeTripStops(context.stops);context.schedule=normalizeTripSchedule(context.schedule,context.stops);
+ if(Object.hasOwn(input.context,'meals'))context.meals=normalizeTripMeals(input.context.meals,context.stops);
  context.rules=pick(context.rules,['maxContinuousDrivingSeconds','maxDailyDrivingSeconds','minimumBreakSeconds','minimumOvernightRestSeconds']);
  context.party=context.party===null?null:pick(context.party,['adults','children','rooms']);
  context.restSeconds=context.restSeconds.map(row=>pick(row,['stopId','seconds']));
@@ -227,10 +229,73 @@ export function itineraryCollectedHotelOptions(records,stops,{now=Date.now()}={}
 }
 
 export function itineraryCompatibilityKey(plan){
- const cap=validateBudgetBinding(plan),budget={...(cap===null?{}:{maxCashCostCents:cap}),...expensePolicy(plan)};
+ const cap=validateBudgetBinding(plan),mealPolicy=tripMealPolicy(planMeals(plan),plan.snapshot.stops),budget={mealPolicy,...(cap===null?{}:{maxCashCostCents:cap}),...expensePolicy(plan)};
  if(basic(plan))return JSON.stringify({...budget,mode:'roads-stays',origin:plan.snapshot.origin?.coordinates,destination:plan.snapshot.destination?.coordinates,party:plan.journey.context.party,departureDate:plan.journey.context.departureDate,departureTime:plan.journey.context.schedule.departureTime,timeZone:plan.journey.context.schedule.timeZone});
  const ranking=clone(plan.journey.energy.ranking);if(cap===null)delete ranking.maxCashCostCents;
- return JSON.stringify({...expensePolicy(plan),origin:plan.snapshot.origin?.coordinates,destination:plan.snapshot.destination?.coordinates,vehicle:plan.journey.energy.vehicle,party:plan.journey.context.party,ranking,terminal:plan.journey.energy.terminal,departureDate:plan.journey.context.departureDate,departureTime:plan.journey.context.schedule.departureTime,timeZone:plan.journey.context.schedule.timeZone,rules:plan.journey.context.rules,initialContinuousDrivingSeconds:plan.journey.context.initialContinuousDrivingSeconds,initialDailyDrivingSeconds:plan.journey.context.initialDailyDrivingSeconds});
+ return JSON.stringify({mealPolicy,...expensePolicy(plan),origin:plan.snapshot.origin?.coordinates,destination:plan.snapshot.destination?.coordinates,vehicle:plan.journey.energy.vehicle,party:plan.journey.context.party,ranking,terminal:plan.journey.energy.terminal,departureDate:plan.journey.context.departureDate,departureTime:plan.journey.context.schedule.departureTime,timeZone:plan.journey.context.schedule.timeZone,rules:plan.journey.context.rules,initialContinuousDrivingSeconds:plan.journey.context.initialContinuousDrivingSeconds,initialDailyDrivingSeconds:plan.journey.context.initialDailyDrivingSeconds});
+}
+function planMeals(plan){
+ const fromSnapshot=Object.hasOwn(plan.snapshot,'meals')?normalizeTripMeals(plan.snapshot.meals,plan.snapshot.stops):null,fromContext=Object.hasOwn(plan.journey.context,'meals')?normalizeTripMeals(plan.journey.context.meals,plan.snapshot.stops):null;
+ if(fromSnapshot&&fromContext&&!sameJson(fromSnapshot,fromContext))throw new TypeError('invalid');
+ return fromSnapshot??fromContext??emptyTripMeals();
+}
+function projectedPlanJourney(plan){
+ const meals=planMeals(plan),input={...plan.journey,context:{...plan.journey.context,...(meals.meals.length?{meals}:{})}};
+ return basic(plan)?projectRoadsStaysJourney(input):projectItineraryJourney(input);
+}
+function mealBounds(intent){
+ const from=resolveScheduleLocal(`${intent.localDate}T${intent.start}`,intent.timeZone),to=resolveScheduleLocal(`${intent.localDate}T${intent.end}`,intent.timeZone);
+ return from.status==='ready'&&to.status==='ready'&&from.instant<=to.instant?{start:instant(from.instant),end:instant(to.instant)}:null;
+}
+/** Replay source driving and the selected purchases; displayed schedule activity is not kernel activity. */
+function advancedMealClocksCurrent(plan,row,meals){
+ const context=plan.journey.context,route=plan.snapshot.result.routes.find(value=>value.id===plan.snapshot.selectedRouteId),legs=route.legs,start=resolveScheduleLocal(`${context.departureDate}T${context.schedule.departureTime}`,context.schedule.timeZone);
+ if(![context.initialContinuousDrivingSeconds,context.initialDailyDrivingSeconds].every(value=>Number.isSafeInteger(value)&&value>=0&&value<=31536000)||context.initialContinuousDrivingSeconds>context.initialDailyDrivingSeconds)return false;
+ // Match the source-bound energy service's leg rounding tolerance, not the presentation timetable's.
+ if(!Array.isArray(legs)||legs.length!==context.stops.length+1||Reflect.ownKeys(legs).length!==legs.length+1||!legs.every(leg=>Number.isSafeInteger(leg.distanceMeters)&&leg.distanceMeters>=0&&leg.distanceMeters<=50000000&&Number.isSafeInteger(leg.durationSeconds)&&leg.durationSeconds>=0&&leg.durationSeconds<=10000000)||Math.abs(legs.reduce((sum,leg)=>sum+leg.distanceMeters,0)-route.distanceMeters)>legs.length+1||Math.abs(legs.reduce((sum,leg)=>sum+leg.durationSeconds,0)-route.durationSeconds)>legs.length+1||start.status!=='ready'||!Array.isArray(row.timingRows)||row.timingRows.length!==context.stops.length+1||!Array.isArray(row.actions)||new Set(row.actions.map(action=>action.stopId)).size!==row.actions.length||row.actions.some(action=>!context.stops.some(stop=>stop.id===action.stopId)))return false;
+ let clock=instant(start.instant);
+ const enter=(window,arrival)=>{
+  if(!window?.required)return arrival;
+  const from=resolveScheduleLocal(window.earliestLocal,context.schedule.timeZone),to=resolveScheduleLocal(window.latestLocal,context.schedule.timeZone);
+  if(from.status!=='ready'||to.status!=='ready'||from.instant>to.instant||arrival>instant(to.instant)||arrival<instant(from.instant)&&!window.allowWait)throw new TypeError('invalid');
+  return Math.max(arrival,instant(from.instant));
+ };
+ for(let index=0;index<context.stops.length;index++){
+  const stop=context.stops[index],energy=plan.journey.energy.stops[index],timing=row.timingRows[index],rest=context.restSeconds[index]?.seconds,declared=context.schedule.stops[index],action=row.actions.find(value=>value.stopId===stop.id),offer=action?energy.energyOffers.find(value=>value.id===action.offerId):null;
+  if(timing.stopId!==stop.id||rest===null||!Number.isSafeInteger(rest)||rest<0||stop.kind==='break'&&rest!==declared.breakMinutes*60||action&&(!offer||action.durationSeconds!==offer.durationSeconds||action.purchaseMilliUnits!==offer.purchaseMilliUnits)||!action&&energy.energyRequired)return false;
+  clock+=legs[index].durationSeconds*1000;
+  const entered=enter(context.arrivalWindows?.stops[index],clock),purchase=entered+energy.elapsedSeconds*1000,seconds=offer?.durationSeconds??0,mealStart=purchase+seconds*1000,end=mealStart+rest*1000;
+  const next=stop.kind==='stay'?resolveScheduleLocal(declared.nextDepartureLocal,context.schedule.timeZone):null,departure=next?.status==='ready'?instant(next.instant):end;
+  if(stop.kind==='stay'&&(next?.status!=='ready'||departure<end)||timing.arrivalInstant!==new Date(clock).toISOString()||timing.activityStartInstant!==new Date(entered).toISOString()||timing.departureInstant!==new Date(departure).toISOString()||timing.restSeconds!==rest||timing.purchaseSeconds!==seconds||timing.waitingSeconds!==(entered-clock+departure-end)/1000||action&&(action.startInstant!==new Date(purchase).toISOString()||action.endInstant!==new Date(mealStart).toISOString()))return false;
+  const meal=meals.meals.find(value=>value.stopId===stop.id);
+  if(meal){const bounds=mealBounds(meal.intent);if(!bounds||rest<meal.intent.minimumMinutes*60||mealStart<bounds.start||end>bounds.end||!sameJson(timing.mealTiming,{status:'fits',startInstant:new Date(mealStart).toISOString(),endInstant:new Date(end).toISOString(),timingOnly:true}))return false;}
+  else if(Object.hasOwn(timing,'mealTiming'))return false;
+  clock=departure;
+ }
+ clock+=legs.at(-1).durationSeconds*1000;
+ const destination=row.timingRows.at(-1),arrived=enter(context.arrivalWindows?.destination,clock);
+ return destination.stopId===null&&destination.arrivalInstant===new Date(clock).toISOString()&&destination.activityStartInstant===new Date(arrived).toISOString()&&row.elapsedSeconds===(arrived-instant(start.instant))/1000;
+}
+function mealResponseCurrent(result,plans){
+ try{
+  for(const plan of plans){
+   const request=projectedPlanJourney(plan),expected=request.context.meals,context=result.candidateContexts.find(value=>value.candidateId===plan.id),rows=result.plans.filter(value=>value.candidateId===plan.id);
+   if(!expected){if(Object.hasOwn(context,'meals')||rows.some(row=>row.mealTiming||row.timingRows?.some(timing=>timing.mealTiming)))return false;continue;}
+   if(!sameJson(normalizeTripMeals(context.meals,plan.snapshot.stops),expected))return false;
+   if(basic(plan)){
+    const route=plan.snapshot.result.routes.find(value=>value.id===plan.snapshot.selectedRouteId),assessment=assessTripMeals(route,plan.snapshot.stops,plan.schedule,expected,{departureDate:plan.journey.context.departureDate});
+    if(rows.some(row=>!sameJson(row.mealTiming,assessment)||row.mealsEligible!==assessment.rows.every(meal=>meal.status==='fits')))return false;
+   }else{
+    const statuses=plan.snapshot.stops.filter(stop=>expected.meals.some(meal=>meal.stopId===stop.id)).map(stop=>({stopId:stop.id,status:mealBounds(expected.meals.find(meal=>meal.stopId===stop.id).intent)?'known':'unknown'}));
+    if(!sameJson(context.mealWindowStatuses,statuses))return false;
+    if(expected.meals.length){
+     const route=plan.snapshot.result.routes.find(value=>value.id===plan.snapshot.selectedRouteId),road=context.roads?.[0];
+     if(context.roadDataMode!=='provider-reference'||context.roadFetchedAt!==plan.snapshot.result.fetchedAt||context.roads?.length!==1||road.id!==route.id||road.distanceMeters!==route.distanceMeters||road.durationSeconds!==route.durationSeconds||road.originLabel!==plan.snapshot.origin.label||road.destinationLabel!==plan.snapshot.destination.label||!sameJson(road.stopLabels,plan.snapshot.stops.map(stop=>stop.point.label))||rows.some(row=>!advancedMealClocksCurrent(plan,row,expected)))return false;
+    }
+   }
+  }
+  return true;
+ }catch{return false;}
 }
 export function itineraryIdentity(plan){const cap=validateBudgetBinding(plan),journey=clone(plan.journey);if(basic(plan)){delete journey.road.quoteToken;if(cap===null)delete journey.context.totalBudgetCents;}else{delete journey.energy.quoteToken;if(cap===null)delete journey.energy.ranking.maxCashCostCents;}return JSON.stringify({...(basic(plan)?{mode:'roads-stays'}:{}),...(expensesOf(plan)?{expenses:expensesOf(plan)}:{}),journey,...(Object.hasOwn(plan.snapshot,'meals')?{meals:mealsForStops(plan.snapshot.meals,plan.snapshot.stops)}:{}),origin:plan.snapshot.origin.coordinates,destination:plan.snapshot.destination.coordinates,stays:plan.stays.map(row=>({...row,quote:row.quote===null?null:pick(row.quote,['hotelId','offerId','childAges','guestNationality'])}))});}
 
@@ -274,7 +339,7 @@ export function itineraryComparisonRequest(plans,{requestTolls=false,now=Date.no
  if(new Set(plans.map(planMode)).size!==1)throw new TypeError('mismatch');
  if(new Set(plans.map(itineraryCompatibilityKey)).size!==1)throw new TypeError('mismatch');
  const isBasic=basic(plans[0]);if(isBasic&&requestTolls)throw new TypeError('invalid');
- return {...(isBasic?{mode:'roads-stays'}:{}),candidates:plans.map(row=>({id:row.id,...(expensesOf(row)?{expenses:expensesOf(row)}:{}),journey:isBasic?projectRoadsStaysJourney(row.journey):projectItineraryJourney(row.journey),stays:row.stays.map(stay=>({stopId:stay.stopId,quote:stay.quote===null?null:pick(stay.quote,['quoteToken','hotelId','offerId','childAges','guestNationality'])})),tolls:requestTolls?'request':'unknown'}))};
+ return {...(isBasic?{mode:'roads-stays'}:{}),candidates:plans.map(row=>({id:row.id,...(expensesOf(row)?{expenses:expensesOf(row)}:{}),journey:projectedPlanJourney(row),stays:row.stays.map(stay=>({stopId:stay.stopId,quote:stay.quote===null?null:pick(stay.quote,['quoteToken','hotelId','offerId','childAges','guestNationality'])})),tolls:requestTolls?'request':'unknown'}))};
 }
 
 function roadsStaysResponseCurrent(result,plans,now){
@@ -300,7 +365,7 @@ function roadsStaysResponseCurrent(result,plans,now){
    if(row.knownSubtotalCents!==subtotal+(expensesOf(plan)?tripExpensesKnownSubtotal(plan.expenses):0)||planBudget(plan)!==null&&context.quotedStaysCents!==subtotal||expensesOf(plan)&&context.knownSubtotalCents!==row.knownSubtotalCents)return false;
    planIds.add(row.planId);candidateIds.add(row.candidateId);
   }
-  return (!plans.some(plan=>expensesOf(plan))||expenseResponseCurrent(result,plans,now))&&budgetResponseCurrent(result,plans,true);
+  return mealResponseCurrent(result,plans)&&(!plans.some(plan=>expensesOf(plan))||expenseResponseCurrent(result,plans,now))&&budgetResponseCurrent(result,plans,true);
  }catch{return false;}
 }
 
@@ -310,7 +375,7 @@ export function itineraryComparisonResponseCurrent(result,plans,{now=Date.now()}
  const expiry=instant(result.quoteExpiresAt);if(!Number.isFinite(expiry)||expiry<=now||expiry>Math.min(...plans.map(row=>row.expiry))||!Array.isArray(result.candidateContexts)||result.candidateContexts.length!==plans.length||new Set(result.candidateContexts.map(row=>row.candidateId)).size!==plans.length||result.candidateContexts.some(row=>!plans.some(plan=>plan.id===row.candidateId)))return false;
  const ids=new Set(plans.map(row=>row.id)),planIds=new Set();
  for(const row of result.plans){if(typeof row.planId!=='string'||!row.planId||planIds.has(row.planId)||!ids.has(row.candidateId)||!Number.isSafeInteger(row.knownSubtotalCents)||row.knownSubtotalCents<0||row.cashCostCents!==null&&(!Number.isSafeInteger(row.cashCostCents)||row.cashCostCents<0)||!Number.isSafeInteger(row.elapsedSeconds)||row.elapsedSeconds<0||!Array.isArray(row.unknownComponents)||row.unknownComponents.some(value=>typeof value!=='string'))return false;planIds.add(row.planId);}
- if(plans.some(plan=>expensesOf(plan))&&!expenseResponseCurrent(result,plans,now)||!budgetResponseCurrent(result,plans))return false;
+ if(!mealResponseCurrent(result,plans)||plans.some(plan=>expensesOf(plan))&&!expenseResponseCurrent(result,plans,now)||!budgetResponseCurrent(result,plans))return false;
  return result.recommendedPlanId===null||result.status==='ready'&&result.completeComparable===true&&result.plans.some(row=>row.planId===result.recommendedPlanId&&row.cashCostCents!==null&&row.unknownComponents.length===0&&row.eligible!==false&&row.constraintsComplete!==false);
 }
 
@@ -369,9 +434,15 @@ export function createItineraryComparison({container,getLanguage,getCurrentPlan,
   const labels=tripExpensesMessages[language()];
   return `<div class="itinerary-facts" data-itinerary-trip-expenses>${[['mealsCents','meals','food'],['parkingCents','parking','parking'],['otherCents','other','wallet']].map(([field,label,glyph])=>`<span data-itinerary-trip-expense="${field}">${icon(glyph)}${escape(labels[label])} <b>${escape(expenses[field]===null?t('unknownLabel'):money(expenses[field]))}</b></span>`).join('')}</div>`;
  }
+ function mealRows(plan,rows){return basic(plan)?rows[0]?.mealTiming?.rows??[]:planMeals(plan).meals.map(meal=>({stopId:meal.stopId,intent:meal.intent,...rows[0]?.timingRows?.find(row=>row.stopId===meal.stopId)?.mealTiming}));}
+ function mealsReady(plan,rows){const meals=planMeals(plan).meals;if(!meals.length)return true;const assessed=mealRows(plan,rows);return rows.length>0&&assessed.length===meals.length&&assessed.every(row=>row.status==='fits')&&(!basic(plan)||rows[0].mealsEligible===true);}
+ function mealMarkup(plan,rows){
+  const assessed=mealRows(plan,rows);
+  return planMeals(plan).meals.map(meal=>{const row=assessed.find(row=>row.stopId===meal.stopId),status=row?.status??'unknown',clock=value=>new Intl.DateTimeFormat(language(),{timeZone:meal.intent.timeZone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(value));return `<p class="${status==='fits'?'itinerary-note':'itinerary-warning'} itinerary-facts" data-itinerary-meal-stop="${escape(meal.stopId)}" data-itinerary-meal-status="${escape(status)}"><span>${icon('food')}<b>${escape(t(meal.intent.meal))}</b> · ${escape(t(status==='fits'?'mealFits':status==='too-short'?'mealShort':status==='outside-window'?'mealOutside':'mealUnknown'))}</span><span>${escape(meal.intent.localDate)} · ${escape(meal.intent.start)}–${escape(meal.intent.end)}</span>${row?.startInstant&&row?.endInstant?`<span>${escape(clock(row.startInstant))}–${escape(clock(row.endInstant))} · ${escape(t('mealTimingOnly'))}</span>`:''}</p>`;}).join('');
+ }
  function card(plan,index){
   const route=plan.snapshot.result.routes.find(row=>row.id===plan.snapshot.selectedRouteId),rows=(result?.plans??[]).filter(row=>row.candidateId===plan.id),expired=plan.expiry<=Date.now(),stayStops=plan.journey.context.stops.filter(row=>row.kind==='stay'),recommended=result?.status==='ready'&&result.completeComparable===true&&rows.some(row=>row.planId===result.recommendedPlanId);
-  return `<article class="itinerary-card ${recommended?'is-recommended':''}" data-itinerary-plan="${escape(plan.id)}"><div class="itinerary-head"><strong>${escape(t('option'))} ${index+1}</strong><button type="button" class="itinerary-button itinerary-remove" data-itinerary-remove="${escape(plan.id)}" data-itinerary-focus="remove-${escape(plan.id)}" aria-label="${escape(t('remove'))} ${escape(t('option'))} ${index+1}">${icon('close')}</button></div><p class="itinerary-place">${escape(human(plan.snapshot.origin.label))} → ${escape(human(plan.snapshot.destination.label))}</p><p class="itinerary-note">${escape(plan.journey.context.departureDate??t('datesUnknown'))} · ${escape(plan.journey.context.schedule.departureTime??t('unknownLabel'))}</p><div class="itinerary-facts"><span>${icon('route')}${escape(t('distance'))} <b>${Number.isFinite(route.distanceMeters)?escape(new Intl.NumberFormat(language(),{maximumFractionDigits:1}).format(route.distanceMeters/1000))+' km':escape(t('unknownLabel'))}</b></span><span>${icon('clock')}${escape(t('driving'))} <b>${Number.isFinite(route.durationSeconds)?escape(duration(route.durationSeconds)):escape(t('unknownLabel'))}</b></span></div>${expensesMarkup(plan)}${stayStops.length?`<ul class="itinerary-stays">${stayStops.map(stop=>`<li>${icon('bed')}<span>${escape(human(stop.point.label))}<small>${escape(stop.checkin??t('datesUnknown'))} → ${escape(stop.checkout??t('datesUnknown'))} · ${escape(t(plan.stays.find(row=>row.stopId===stop.id)?.quote?'quote':'noQuote'))}</small></span></li>`).join('')}</ul>`:''}${expired?`<p class="itinerary-warning">${escape(t('expiredCard'))}</p>`:`<p class="itinerary-note">${escape(t('freshUntil'))} ${escape(date(plan.expiry))}</p>`}${recommended?`<p class="itinerary-pick">${icon('check')}${escape(t('pick'))}</p>`:''}${rows.length?rows.map(row=>estimateMarkup(plan,row)).join(''):budgetMarkup(plan,null)}${ledgerMarkup(plan)}${result&&!rows.length?`<p class="itinerary-note">${escape(t('noResult'))}</p>`:''}<button type="button" class="itinerary-button" data-itinerary-apply="${escape(plan.id)}" data-itinerary-focus="apply-${escape(plan.id)}" ${expired||!online()||!canApply()?'disabled':''}>${icon('arrow')}${escape(t('apply'))}</button></article>`;
+  return `<article class="itinerary-card ${recommended?'is-recommended':''}" data-itinerary-plan="${escape(plan.id)}"><div class="itinerary-head"><strong>${escape(t('option'))} ${index+1}</strong><button type="button" class="itinerary-button itinerary-remove" data-itinerary-remove="${escape(plan.id)}" data-itinerary-focus="remove-${escape(plan.id)}" aria-label="${escape(t('remove'))} ${escape(t('option'))} ${index+1}">${icon('close')}</button></div><p class="itinerary-place">${escape(human(plan.snapshot.origin.label))} → ${escape(human(plan.snapshot.destination.label))}</p><p class="itinerary-note">${escape(plan.journey.context.departureDate??t('datesUnknown'))} · ${escape(plan.journey.context.schedule.departureTime??t('unknownLabel'))}</p><div class="itinerary-facts"><span>${icon('route')}${escape(t('distance'))} <b>${Number.isFinite(route.distanceMeters)?escape(new Intl.NumberFormat(language(),{maximumFractionDigits:1}).format(route.distanceMeters/1000))+' km':escape(t('unknownLabel'))}</b></span><span>${icon('clock')}${escape(t('driving'))} <b>${Number.isFinite(route.durationSeconds)?escape(duration(route.durationSeconds)):escape(t('unknownLabel'))}</b></span></div>${expensesMarkup(plan)}${mealMarkup(plan,rows)}${stayStops.length?`<ul class="itinerary-stays">${stayStops.map(stop=>`<li>${icon('bed')}<span>${escape(human(stop.point.label))}<small>${escape(stop.checkin??t('datesUnknown'))} → ${escape(stop.checkout??t('datesUnknown'))} · ${escape(t(plan.stays.find(row=>row.stopId===stop.id)?.quote?'quote':'noQuote'))}</small></span></li>`).join('')}</ul>`:''}${expired?`<p class="itinerary-warning">${escape(t('expiredCard'))}</p>`:`<p class="itinerary-note">${escape(t('freshUntil'))} ${escape(date(plan.expiry))}</p>`}${recommended?`<p class="itinerary-pick">${icon('check')}${escape(t('pick'))}</p>`:''}${rows.length?rows.map(row=>estimateMarkup(plan,row)).join(''):budgetMarkup(plan,null)}${ledgerMarkup(plan)}${result&&!rows.length?`<p class="itinerary-note">${escape(t('noResult'))}</p>`:''}<button type="button" class="itinerary-button" data-itinerary-apply="${escape(plan.id)}" data-itinerary-focus="apply-${escape(plan.id)}" ${expired||!online()||!canApply()||!mealsReady(plan,rows)?'disabled':''}>${icon('arrow')}${escape(t('apply'))}</button></article>`;
  }
  function render(){
   if(destroyed)return;container.hidden=!itineraryComparisonVisible(isVisible(),plans);checkCurrent();const focused=typeof document==='undefined'?null:document.activeElement,focusKey=focused instanceof HTMLElement&&container.contains(focused)?focused.getAttribute('data-itinerary-focus'):null,available=options();let draft,blocked='';try{draft=captureItineraryPlan(current(),selections,available);}catch(error){blocked=error.message==='expired'?'expired':error.message==='invalid'?'invalid':'need';}if(blocked==='need'&&basic(current()))blocked='basicNeed';if(!online())blocked='offline';
@@ -381,7 +452,7 @@ export function createItineraryComparison({container,getLanguage,getCurrentPlan,
   if(focusKey){const node=[...container.querySelectorAll('[data-itinerary-focus]')].find(node=>node.getAttribute('data-itinerary-focus')===focusKey);if(node instanceof HTMLElement)node.focus({preventScroll:true});}
  }
  async function compare(){checkCurrent();let body;try{const draft=captureItineraryPlan(current(),selections,options());if(plans.some(plan=>planMode(plan)!==planMode(draft)))throw new TypeError('modeMismatch');body=itineraryComparisonRequest(plans,{requestTolls:basic(draft)?false:tolls,online:online()});}catch(error){notify(error.message);render();return;}invalidate();const active=new AbortController(),version=generation,key=contextKey,captured=plans;controller=active;status='';render();try{const raw=await fetch('/api/itinerary-comparison',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:active.signal}),data=await raw.json();if(destroyed||active.signal.aborted||generation!==version||key!==currentKey()||!online())return;if(!raw.ok||!itineraryComparisonResponseCurrent(data,captured)){notify(raw.status===429?'retry':raw.status===400?'expired':'unavailable');return;}result=data;status=data.mode==='roads-stays'?'basicIncomplete':data.status==='ready'&&data.completeComparable?'':data.status==='no-feasible'?'noFeasible':data.status==='search-limit'?'searchLimit':'incomplete';}catch{if(!active.signal.aborted&&generation===version)notify('unavailable');}finally{if(controller===active){controller=null;render();}}}
- function click(event){const button=event.target instanceof Element?event.target.closest('button'):null;if(!(button instanceof HTMLButtonElement)||button.disabled)return;checkCurrent();if(button.hasAttribute('data-itinerary-keep')){try{const plan=captureItineraryPlan(current(),selections,options(),{id:`plan-${++sequence}`});if(plans.length>=3)notify('limit');else if(plans.some(row=>planMode(row)!==planMode(plan)))notify('modeMismatch');else if(plans.some(row=>itineraryIdentity(row)===itineraryIdentity(plan)))notify('duplicate');else{invalidate();plans=[...plans,plan];notify('kept');}}catch(error){notify(error.message);}render();}else if(button.dataset.itineraryRemove){invalidate();plans=plans.filter(row=>row.id!==button.dataset.itineraryRemove);status='';render();}else if(button.hasAttribute('data-itinerary-clear'))reset();else if(button.hasAttribute('data-itinerary-cancel')){invalidate();status='';render();}else if(button.hasAttribute('data-itinerary-compare'))void compare();else if(button.dataset.itineraryApply){const plan=plans.find(row=>row.id===button.dataset.itineraryApply);if(!plan||plan.expiry<=Date.now()||!online()||!canApply())return;let restored;try{restored=itineraryPlanSelections(plan,hotelQuotes);}catch(error){notify(error.message);render();return;}invalidate();if(onApplyPlan(clone(plan))!==false)selections=restored;render();}}
+ function click(event){const button=event.target instanceof Element?event.target.closest('button'):null;if(!(button instanceof HTMLButtonElement)||button.disabled)return;checkCurrent();if(button.hasAttribute('data-itinerary-keep')){try{const plan=captureItineraryPlan(current(),selections,options(),{id:`plan-${++sequence}`});if(plans.length>=3)notify('limit');else if(plans.some(row=>planMode(row)!==planMode(plan)))notify('modeMismatch');else if(plans.some(row=>itineraryIdentity(row)===itineraryIdentity(plan)))notify('duplicate');else{invalidate();plans=[...plans,plan];notify('kept');}}catch(error){notify(error.message);}render();}else if(button.dataset.itineraryRemove){invalidate();plans=plans.filter(row=>row.id!==button.dataset.itineraryRemove);status='';render();}else if(button.hasAttribute('data-itinerary-clear'))reset();else if(button.hasAttribute('data-itinerary-cancel')){invalidate();status='';render();}else if(button.hasAttribute('data-itinerary-compare'))void compare();else if(button.dataset.itineraryApply){const plan=plans.find(row=>row.id===button.dataset.itineraryApply);if(!plan||plan.expiry<=Date.now()||!online()||!canApply()||!mealsReady(plan,(result?.plans??[]).filter(row=>row.candidateId===plan.id)))return;let restored;try{restored=itineraryPlanSelections(plan,hotelQuotes);}catch(error){notify(error.message);render();return;}invalidate();if(onApplyPlan(clone(plan))!==false)selections=restored;render();}}
  function change(event){const input=event.target;if(!(input instanceof HTMLSelectElement||input instanceof HTMLInputElement))return;if(input.hasAttribute('data-itinerary-quote')){selections={...selections,[input.getAttribute('data-itinerary-quote')]:input.value};invalidate();render();}else if(input.hasAttribute('data-itinerary-tolls')){tolls=/** @type {HTMLInputElement} */(input).checked;invalidate();render();}}
  function toggle(event){if(event.target instanceof HTMLDetailsElement&&event.target.hasAttribute('data-itinerary-panel'))open=event.target.open;}
  function reset(){invalidate();plans=[];selections={};hotelQuotes=[];tolls=false;status='';render();}
