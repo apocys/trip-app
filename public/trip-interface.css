@@ -12,3 +12,13 @@ body[data-planning-mode="precise"] .journey-panel .panel-heading h1{position:abs
 body[data-planning-mode="precise"] #trip-interface{flex:1;min-width:0}
 body[data-planning-mode="precise"] .panel-heading #reset-form{width:44px;height:44px;min-width:44px;min-height:44px;flex-shrink:0}
 body[data-planning-mode="precise"][data-route-ready="true"][data-view="planner"] .journey-panel .panel-heading{display:flex}
+
+.guided-trip-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 14px}
+.guided-trip-controls[hidden],.guided-trip-status[hidden]{display:none}
+.guided-trip-controls label{display:grid;gap:5px;min-width:0;font-size:12px;color:var(--muted)}
+.guided-trip-controls input,.guided-trip-controls select{width:100%;min-width:0;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:inherit;font-size:16px}
+.guided-trip-date{grid-column:1/-1;display:flex;align-items:center;gap:8px;min-height:44px;padding:7px 10px;border:0;border-radius:10px;background:var(--green-soft);color:var(--green);font:inherit;font-size:13px;cursor:pointer}
+.guided-trip-date .icon{width:17px;height:17px}.guided-trip-date .icon:last-child{margin-left:auto}
+.guided-trip-status{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);margin:8px 0}
+.guided-trip-status .text-button{min-height:44px;flex-shrink:0;font-size:12px}
+.guided-trip-controls :is(input,select,button):focus-visible{outline:2px solid var(--green);outline-offset:2px}

@@ -1,6 +1,6 @@
 # Miloroute — blindspots and release risk register
 
-**Whole-project review, 3 October 2026:** [30 proposed findings](PROJECT-REVIEW-2026-10-03.md) extend this register with end-to-end simplicity, authentic pilot evidence, operations, economics and current-documentation risks. They are queued in the [experience roadmap](EXPERIENCE-ROADMAP.md) and await user review. Implementation remains paused. Existing entries below retain their historical scope and relevant-feature release gates.
+**Whole-project review approved, 3 October 2026:** [30 findings](PROJECT-REVIEW-2026-10-03.md) extend this register with simplicity, authentic pilot evidence, operations and economics. Implementation resumed; the [roadmap](EXPERIENCE-ROADMAP.md) tracks open acceptance. The [capability matrix](CAPABILITIES.md) separates current delivery from historical receipts. Existing entries below retain their historical scope and relevant-feature release gates.
 
 Automatic retained-source search now exhaustively enumerates a supported closed inventory, with a hard 24-candidate limit and no heuristic truncation. A complete universe still excludes uncollected suppliers, alternate night counts/corridors, arbitrary terminal surplus purchases, rest-only station visits without refilling, quantity-dependent dwell and EV/night combinations. All positive refill allocations use an exact declared final target; a zero-refill candidate keeps its real inventory. Unknown totals and unequal inventories must never acquire a whole-trip recommendation. [Current contract](AUTOMATIC-TRIPS.md).
 

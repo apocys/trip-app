@@ -1,6 +1,6 @@
 # Sequential charging in Easy trips
 
-The optional **Charging stops: Up to 2 / Arrêts recharge : Jusqu’à 2** keeps at most three reviewable drafts: the original no-charge trip, one single-station alternative and one alternative with both shortlisted stations. One remains the default. Choosing two deliberately enables up to nine private arrival forecasts and nine modeled-session requests; road and meal ceilings remain 15 and 14. No provider account is enabled by this option.
+The optional **Charging stops: Up to 2 / Arrêts recharge : Jusqu’à 2** keeps at most three reviewable drafts: the original no-charge trip, one single-station alternative and one alternative with both shortlisted stations. One remains the default. Choosing two deliberately enables up to nine private arrival forecasts and nine modeled-session requests; the road ceiling remains 15; current multi-day meal coverage permits 42 corridor queries (six unmet windows across the bounded compositions). No provider account is enabled by this option.
 
 ## Exact sequential planning
 
@@ -18,7 +18,7 @@ Private final assessment and exact controller recapture still govern Apply. Save
 
 Whole-session amounts are provider estimates, not guaranteed future tariffs or payable totals. Charging fees, availability, access, meals, tolls and other unknown costs remain explicit. The target battery is a declared common target, not an optimized continuous battery target. The pair covers two distinct shortlisted stations in one declared order; alternate order, repeated-station visits, three or more sessions and all hotel/station combinations remain open.
 
-New meal discovery retains its existing two-window limit per branch. Trips needing more dated meals require the separate multi-day meal milestone. No overlap between charging activity and rest is assumed. Legacy one-session generation and first-session forecast requests remain supported.
+New meal discovery now supports up to six unmet dated windows per composition. See [the delivered multi-day meal contract](MULTI-DAY-MEALS.md); venue hours/access and complete cost remain separate gates. No overlap between charging activity and rest is assumed. Legacy one-session generation and first-session forecast requests remain supported.
 
 ## Acceptance
 

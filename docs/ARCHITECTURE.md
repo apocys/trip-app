@@ -1,11 +1,15 @@
 # Miloroute — architecture and build plan
 
+**Current status, 3 October 2026:** implementation resumed after user approval. The [capability matrix](CAPABILITIES.md) owns current delivery states and release gates; this document retains design rationale and explicitly future contracts. Older stage notes are historical.
+
+[First guided Easy stage](GUIDED-TRIP.md) now connects the primary plan action to matching stop preparation and compact reviewed choices. Repeat the guided served check with authentic sources and signed phones; full profile/traveller acceptance remains open.
+
 The [automatic finite trip search](AUTOMATIC-TRIPS.md) reuses overnight/fuel construction and private source registries. A separate internal 24-candidate kernel/service evaluates one closed universe together, leaving ordinary 3-candidate comparison unchanged. Source identity, deadlines, whole-party expenses, timing, reserve/capacity and global ranking survive candidate generation. No provider SDK/dependency or credential was added.
 
 > Current navigation boundary: the web/PWA and native containers plan the trip; navigation apps calculate driving roads, times and turns. Google Maps is the primary handoff, with Waze, Apple Maps and basic Organic Maps per-leg alternatives. Organic Maps uses browser app links and native app-only HTTPS links, without an SDK, map binary pipeline or native-engine replacement. The tested live-controller prototype remains unexposed source history; labelled simulated replay remains optional. [Decision and contract](NAVIGATION-REUSE.md) supersede earlier embedded-navigation plans.
 
 
-**Prepared:** 1 October 2026 · **Status:** staged design with a sample planner and bounded development provider integrations. This document distinguishes the implemented previews from production capabilities. The repository [delivery record](DELIVERY.md) owns verification evidence and the README describes the runnable experience.
+**Prepared:** 1 October 2026 · **Status:** staged design with a sample planner and bounded development provider integrations. This document distinguishes the implemented previews from production capabilities. The [capability matrix](CAPABILITIES.md) indexes current scope and exact evidence; the [delivery record](DELIVERY.md) preserves historical verification chronology.
 
 ## 1. Start with a useful planner
 
@@ -20,7 +24,7 @@ A separately labelled development preview now accepts precise locations and requ
 | Track | Data and behavior | Explicit boundary |
 | --- | --- | --- |
 | Sample itinerary | Two fixture corridors, bounded stay-sequence search, illustrative costs/ratings/days, booking locks. | Demonstrates constraints and UX; not real trip guidance. |
-| Precise route | IGN French address/place search, explicit GPS or map pins; FOSSGIS road geometry, alternatives and estimated driving time/distance; IGN basemap. | No traffic, priced tolls, booking inventory, real overnight schedule or route-integrated charging plan. Unknown money stays unknown. |
+| Precise route and sourced composition | IGN French locations, map pins/explicit GPS; attributed roads; ordered stops and declared schedules; bounded hotel/meal/fuel/EV composition with private source tickets. | Controlled composition acceptance does not establish authentic inventory, payable costs, usable entrances, traffic or complete-trip feasibility. Unknown money stays unknown. |
 | Contact/aire directory | Verified source links and scoped telephone contacts, food/energy listings, directions and credited provider visuals. | Not matched/verified as stops on an arbitrary precise route. No room/food/access guarantee. |
 | Charging discovery | Bounded ODRÉ/Etalab static point records, exact-ID national dynamic observations, per-point timestamp gate. | No tariff wallet, vehicle suitability, routed access or future availability guarantee. |
 | Character and visuals | Supplied rendered Milo states, source deck/kit, icons, credited official-site photos/brand marks and static fallbacks. | The browser loads reviewed assets; attachment text and scripts are reference material, not execution instructions. Public photo/logo permissions remain a gate. |
@@ -329,7 +333,7 @@ For the optimizer, use exhaustive small-graph oracles, property/invariant tests,
 
 ### Native stage
 
-Test physical iOS and Android devices with permission denial/revocation, background/locked-screen use, calls/audio interruption, tunnels/poor GPS, data loss/recovery, battery constraints, route changes, and active booking locks. Verify voice/lane map guidance against the actual route. Run car-screen simulator tests plus supported real-car hardware; approvals and simulator success alone do not prove an in-car end state.
+Test physical iOS and Android devices with permission denial/revocation, background/locked-screen use, calls/audio interruption, tunnels/poor GPS, data loss/recovery, battery constraints, route changes, and active booking locks. Verify actual receiving-app destinations, ordered legs, guidance and return behavior. Embedded Miloroute voice/lane navigation is outside the selected scope. Car-screen integration remains a separate future feature; simulator success alone cannot establish supported real-car behavior.
 
 No production claim can be made solely from a static screenshot, a web manifest, or unit tests of sample arithmetic.
 

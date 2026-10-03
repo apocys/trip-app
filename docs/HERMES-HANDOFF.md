@@ -1,5 +1,9 @@
 # Hermes account and deployment handoff
 
+**Current handoff, 3 October 2026:** consult the [capability matrix](CAPABILITIES.md) before configuration or release decisions. User approval resumed implementation of the review backlog; authentic source, signed-device and production acceptance remain open. The earlier stage notes below preserve historical scopes/counts and do not supersede that matrix. No account activation or deployment is established by this update.
+
+[First guided Easy stage](GUIDED-TRIP.md) now connects the primary plan action to matching stop preparation and compact reviewed choices. Repeat the guided served check with authentic sources and signed phones; full profile/traveller acceptance remains open.
+
 Repeat `scripts/address-locality-browser-check.mjs` and the [precise address checks](ADDRESS-CHOICES.md) on approved staging and signed phones. Confirm same-name railway/metro/parking choices, postcode/town, exact entrance points, keyboard selection, saved qualified labels and receiving navigation. Never reattach a phone, offer or direction by name alone after a label changes.
 
 [Sequential Easy EV drafts](SEQUENTIAL-EV-DRAFTS.md) add an explicit up-to-two charging-stop choice. Both whole sessions use exact final-road arrival battery and time, with the first selected private session replayed before the second. The default remains one session; global station/order/target search, complete payable costs, authentic suppliers, signed devices and hosting remain open.
@@ -381,7 +385,7 @@ Read [Build sourced overnight trips](OVERNIGHT-JOURNEYS.md) and run `scripts/ove
 
 ## Saved profile stage — 2 October 2026
 
-The [device-local reusable-settings base](TRAVELLER-PROFILES.md) is implemented without accounts or provider spend. It preserves trip addresses/dates/stops and clears departure energy on explicit reuse. Connectors/models/charging limits, fuel-grade defaults, membership eligibility and meal-window preferences remain open; Easy mode and one-click complete-plan generation are not enabled. Validate signed phones and hosting-origin persistence separately. Do not treat a saved manual energy baseline or preserved reservation as verified compatibility, current inventory or guest coverage.
+The [device-local reusable-settings base](TRAVELLER-PROFILES.md) is implemented without accounts or provider spend. It preserves trip addresses/dates/stops and clears departure energy on explicit reuse. This base-stage checkpoint predates fuel/charging-filter and meal-window defaults, Easy/Customize and bounded draft generation, which are now implemented; see [current capabilities](CAPABILITIES.md). Vehicle-model calibration, membership eligibility and the complete one-click recommendation remain open. Validate signed phones and hosting-origin persistence separately. Do not treat a saved manual energy baseline or preserved reservation as verified compatibility, current inventory or guest coverage.
 
 
 ## Meal timing stage — 3 October 2026
@@ -453,7 +457,7 @@ Keep missing inputs, partial required meal pools, stays/multi-day clocks, incomp
 
 ## Scheduled Easy trip acceptance
 
-Easy generation now supports up to two already chosen stays with complete explicit departure timing and at most two unmet dated road meal windows. Run `scripts/scheduled-easy-trip-browser-check.mjs` with the existing Playwright runtime. Check retained hotel tickets, confirmed reservation preservation, lunch before and after the stay, per-option review, saved historical drafts and ordered map handoff. No fresh hotel search or default overnight time is introduced by generation. New hotel selection, integrated source-qualified energy, permitted Google details, device signing and hosting remain separate delivery gates.
+At this historical scheduled-draft checkpoint, Easy supported up to two already chosen stays and two unmet dated road-meal windows. [Current multi-day coverage](MULTI-DAY-MEALS.md) extends unmet windows to six, including fresh hotel/fuel/EV composition. Explicit departure timing remains required. Run `scripts/scheduled-easy-trip-browser-check.mjs` with the existing Playwright runtime. Check retained hotel tickets, confirmed reservation preservation, lunch before and after the stay, per-option review, saved historical drafts and ordered map handoff. No fresh hotel search or default overnight time is introduced by generation. New hotel selection, integrated source-qualified energy, permitted Google details, device signing and hosting remain separate delivery gates.
 
 ## Fresh hotel Easy acceptance — 3 October 2026
 

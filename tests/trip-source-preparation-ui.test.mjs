@@ -16,7 +16,7 @@ import {selectedItineraryFixture,SELECTED_ITINERARY_CLOCK as CLOCK} from './fixt
 const decodeHtml=value=>value.replace(/&(?:amp|lt|gt|quot|#39);/g,entity=>({'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&#39;':"'"}[entity]));
 const matches=(node,selector)=>selector==='button'?node.tag==='button':/^\[([^=\]]+)(?:="([^"]*)")?\]$/.test(selector)&&(()=>{const [,name,value]=/^\[([^=\]]+)(?:="([^"]*)")?\]$/.exec(selector);return node.hasAttribute(name)&&(value===undefined||node.getAttribute(name)===value);})();
 class Node {
- constructor(tag,attrs){this.tag=tag;this.attrs=attrs;this.value=attrs.value??'';this.checked=Object.hasOwn(attrs,'checked');this.disabled=Object.hasOwn(attrs,'disabled');this.isConnected=true;this.scrollTop=0;this.parentNode=null;this.children=[];}
+ constructor(tag,attrs){this.tag=tag;this.attrs=attrs;this.value=attrs.value??'';this.checked=Object.hasOwn(attrs,'checked');this.open=Object.hasOwn(attrs,'open');this.disabled=Object.hasOwn(attrs,'disabled');this.isConnected=true;this.scrollTop=0;this.parentNode=null;this.children=[];}
  getAttribute(name){return this.attrs[name]??null;}
  hasAttribute(name){return Object.hasOwn(this.attrs,name);}
  removeAttribute(name){delete this.attrs[name];}
@@ -31,7 +31,7 @@ class Surface {
   for(const match of value.matchAll(/<(\/?)([a-z][a-z0-9-]*)\b([^>]*)>/g)){
    const [,closing,tag,raw]=match;if(closing){const index=stack.findLastIndex(node=>node.tag===tag);if(index>=0)stack.splice(index);continue;}
    const attrs={};for(const item of raw.matchAll(/([^\s=]+)(?:="([^"]*)")?/g))attrs[item[1]]=decodeHtml(item[2]??'');
-   const node=new Node(tag,attrs);node.parentNode=stack.at(-1)??null;node.parentNode?.children.push(node);if(['input','button','a','div','li','small','article','span','select','option'].includes(tag))this.nodes.push(node);
+   const node=new Node(tag,attrs);node.parentNode=stack.at(-1)??null;node.parentNode?.children.push(node);if(['input','button','a','div','li','small','article','span','select','option','details','summary','p','dl','dt','dd','section'].includes(tag))this.nodes.push(node);
    if(!['input','img','br','hr','meta','link','area','base','col','embed','param','source','track','wbr'].includes(tag)&&!raw.endsWith('/'))stack.push(node);
   }
   for(const node of this.nodes.filter(node=>node.tag==='select'))node.value=node.children.find(child=>child.tag==='option'&&child.hasAttribute('selected'))?.value??node.children.find(child=>child.tag==='option')?.value??'';
@@ -382,4 +382,76 @@ for(const boundary of ['expired','offline','closed'])test(`Google details return
 });
 test('generated Google details action stays absent when no details callback is configured',async context=>{
  let bundle;const h=harness(context,{onGenerate:async(_prepared,captured)=>bundle=await venueJointBundle(captured),onApplyDraft:()=>true});groupedJointInput(h);await h.dialog.submit('[data-source-generate]');assert.ok(bundle);assert.equal(h.dialog.nodes.filter(node=>node.hasAttribute('data-easy-draft')).length,2);assert.equal(h.dialog.querySelector('[data-google-venue]'),null);assert.ok(h.dialog.querySelector('[data-easy-reviews]'),'ordinary Google review search remains available');
+});
+
+
+function outsideDetails(node){for(let parent=node?.parentNode;parent;parent=parent.parentNode)if(parent.tag==='details')return false;return Boolean(node);}
+test('collapsed draft exposes decision facts and safeguards while preserving exact stop contact details',async context=>{
+ const h=harness(context,{onGenerate:async(_prepared,captured)=>{const bundle=easyBundle(captured,{meals:true});bundle.assessment.plans[0].knownSubtotalCents=12345;return bundle;},onApplyDraft:()=>true});
+ h.dialog.querySelector('[data-source-field="energy"]').checked=false;await h.dialog.submit('[data-source-generate]');
+ const details=h.dialog.querySelector('[data-easy-details="TEST-ONLY-easy-1"]');assert.ok(details);assert.equal(details.open,false);
+ for(const selector of ['[data-easy-driving]','[data-easy-elapsed]','[data-easy-cash]','[data-easy-counts]','[data-easy-cost-status]','[data-easy-review]','[data-easy-apply]'])assert.ok(outsideDetails(h.dialog.querySelector(selector)),selector+' remains visible when collapsed');
+ assert.match(h.dialog.innerHTML,/€123.45/);assert.match(h.dialog.innerHTML,/With stops/);assert.match(h.dialog.innerHTML,/Unknown/);assert.match(h.dialog.innerHTML,/Full trip cost and budget remain unverified/);assert.match(h.dialog.innerHTML,/1.*Meals/);
+ for(const selector of ['[data-easy-source]','[data-easy-call]','[data-easy-reviews]'])assert.equal(h.dialog.querySelector(selector).closest('[data-easy-details]'),details);
+ assert.equal(h.dialog.querySelector('[data-easy-apply]').disabled,true);assert.equal(h.dialog.querySelector('[data-easy-recommended]'),null,'a single supplied draft is not presented as a comparison winner');
+});
+test('itinerary and source disclosures preserve expansion and summary focus across current language and review redraws',async context=>{
+ const h=harness(context,{onGenerate:async(_prepared,captured)=>easyBundle(captured,{meals:true}),onApplyDraft:()=>true});h.dialog.querySelector('[data-source-field="energy"]').checked=false;await h.dialog.submit('[data-source-generate]');
+ let details=h.dialog.querySelector('[data-easy-details]'),sources=h.dialog.querySelector('[data-source-disclosure]');assert.ok(details);assert.ok(sources);details.open=true;sources.open=true;
+ const summary=h.dialog.querySelector('[data-easy-details-summary]');summary.focus();h.setLanguage('fr');h.ui.render();
+ details=h.dialog.querySelector('[data-easy-details]');assert.equal(details.open,true);assert.equal(h.dialog.querySelector('[data-source-disclosure]').open,true);assert.equal(globalThis.document.activeElement.getAttribute('data-easy-details-summary'),'TEST-ONLY-easy-1');assert.match(h.dialog.innerHTML,/Itinéraire et détails/);
+ const ack=h.dialog.querySelector('[data-easy-review]');ack.checked=true;h.dialog.listeners.get('change')({target:ack});assert.equal(h.dialog.querySelector('[data-easy-details]').open,true);assert.equal(h.dialog.querySelector('[data-source-disclosure]').open,true);assert.equal(h.dialog.querySelector('[data-easy-apply]').disabled,false);
+ h.dialog.querySelector('[data-easy-details]').open=false;h.ui.render();assert.equal(h.dialog.querySelector('[data-easy-details]').open,false,'explicit collapse persists');
+});
+for(const [reason,change]of [['expiry',h=>h.setClock(CLOCK+300000)],['input',h=>{h.input.current.settings.party.adults=3;}],['guard',h=>h.setGuard('TEST ONLY changed guard')],['offline',()=>{globalThis.navigator.onLine=false;}]])test('disclosure expansion is revoked at '+reason+' without weakening Apply',async context=>{
+ const h=harness(context,{onGenerate:async(_prepared,captured)=>easyBundle(captured,{meals:true}),onApplyDraft:()=>true});h.dialog.querySelector('[data-source-field="energy"]').checked=false;await h.dialog.submit('[data-source-generate]');
+ h.dialog.querySelector('[data-easy-details]').open=true;h.dialog.querySelector('[data-source-disclosure]').open=true;change(h);h.ui.render();
+ assert.equal(h.dialog.querySelector('[data-easy-details]')?.open??false,false);assert.equal(h.dialog.querySelector('[data-source-disclosure]').open,false);assert.equal(h.dialog.querySelector('[data-easy-apply]')?.disabled??true,true);
+});
+test('cancel and replacement search cannot transfer expanded state to a reused draft id',async context=>{
+ const h=harness(context,{onGenerate:async(_prepared,captured)=>easyBundle(captured),onApplyDraft:()=>false});h.dialog.querySelector('[data-source-field="energy"]').checked=false;await h.dialog.submit('[data-source-generate]');h.dialog.querySelector('[data-easy-details]').open=true;h.dialog.querySelector('[data-source-disclosure]').open=true;
+ h.dialog.click('[data-source-close]');h.ui.open();assert.equal(h.dialog.querySelector('[data-source-disclosure]').open,false);h.dialog.querySelector('[data-source-field="energy"]').checked=false;await h.dialog.submit('[data-source-generate]');assert.equal(h.dialog.querySelector('[data-easy-details]').open,false);
+});
+test('purchase choice redraw preserves itinerary expansion but resets its explicit review',async context=>{
+ let bundle;const h=harness(context,{onGenerate:async(_prepared,captured)=>bundle=await venueJointBundle(captured,{multipleOptions:true}),onApplyDraft:()=>true});groupedJointInput(h);await h.dialog.submit('[data-source-generate]');
+ const details=h.dialog.querySelector('[data-easy-details="TEST-ONLY-grouped-0"]');assert.ok(details);details.open=true;const ack=h.dialog.querySelector('[data-easy-review="TEST-ONLY-grouped-0"]');ack.checked=true;h.dialog.listeners.get('change')({target:ack});
+ const variants=bundle.assessmentGroups[0].assessment.plans,field=h.dialog.querySelector('[data-easy-variant="TEST-ONLY-grouped-0"]');field.value=variants[1].planId;h.dialog.listeners.get('change')({target:field});
+ assert.equal(h.dialog.querySelector('[data-easy-details="TEST-ONLY-grouped-0"]').open,true);assert.equal(h.dialog.querySelector('[data-easy-review="TEST-ONLY-grouped-0"]').checked,false);assert.equal(h.dialog.querySelector('[data-easy-apply="TEST-ONLY-grouped-0"]').disabled,true);
+ assert.ok(outsideDetails(h.dialog.querySelector('[data-easy-variant]')),'purchase selection remains visible');assert.ok(outsideDetails(h.dialog.querySelector('[data-easy-cost-status]')),'full cost qualification remains visible');
+});
+test('exact search counters are disclosed while the no-booking search limit stays visible',context=>{
+ const h=harness(context),sources=h.dialog.querySelector('[data-source-disclosure]'),allowance=h.dialog.nodes.find(node=>node.getAttribute('class')==='source-allowance');assert.ok(sources);assert.ok(allowance);assert.equal(allowance.closest('[data-source-disclosure]'),sources);assert.equal(sources.open,false);assert.ok(outsideDetails(h.dialog.querySelector('[data-source-limits]')));assert.match(h.dialog.innerHTML,/Bounded search · no booking/);
+});
+
+test('the actual expiry callback closes source disclosure before rendering the expired stage',async context=>{
+ const h=harness(context,{onGenerate:async(_prepared,captured)=>easyBundle(captured),onApplyDraft:()=>true});h.dialog.querySelector('[data-source-field="energy"]').checked=false;await h.dialog.submit('[data-source-generate]');const oldDetails=h.dialog.querySelector('[data-easy-details]'),oldSources=h.dialog.querySelector('[data-source-disclosure]');oldDetails.open=true;oldSources.open=true;
+ const timer=[...h.timers.values()].at(-1);assert.ok(timer);h.setClock(CLOCK+300001);timer.callback();
+ assert.equal(oldDetails.open,false);assert.equal(oldSources.open,false);assert.equal(h.dialog.querySelector('[data-easy-details]'),null);assert.equal(h.dialog.querySelector('[data-source-disclosure]').open,false);assert.match(h.dialog.innerHTML,/Sources expired/);
+});
+test('native toggle events do not reopen stale or detached disclosures',async context=>{
+ const h=harness(context,{onGenerate:async(_prepared,captured)=>easyBundle(captured),onApplyDraft:()=>true});h.dialog.querySelector('[data-source-field="energy"]').checked=false;await h.dialog.submit('[data-source-generate]');const detached=h.dialog.querySelector('[data-easy-details]');detached.open=true;h.ui.render();assert.equal(detached.isConnected,false);h.dialog.listeners.get('toggle')({target:detached});assert.equal(h.dialog.querySelector('[data-easy-details]').open,true);
+ h.setClock(CLOCK+300000);const current=h.dialog.querySelector('[data-easy-details]');h.dialog.listeners.get('toggle')({target:current});assert.equal(current.open,false);h.ui.render();assert.equal(h.dialog.querySelector('[data-easy-details]').open,false);
+});
+test('shortest driving badge compares only feasible supplied roads and is removed when stale',async context=>{
+ const h=harness(context,{onGenerate:async(_prepared,captured)=>{const bundle=easyBundle(captured);const second=structuredClone(bundle.plans[0]);second.id='TEST-ONLY-easy-2';bundle.plans.push(second);bundle.assessment.plans.push({...bundle.assessment.plans[0],candidateId:second.id,planId:'TEST-ONLY-road-2',drivingSeconds:8000});return bundle;},onApplyDraft:()=>true});h.dialog.querySelector('[data-source-field="energy"]').checked=false;await h.dialog.submit('[data-source-generate]');
+ const badge=h.dialog.querySelector('[data-easy-recommended]');assert.ok(badge);assert.equal(badge.closest('[data-easy-draft]').getAttribute('data-easy-draft'),'TEST-ONLY-easy-1');assert.match(h.dialog.innerHTML,/Shortest driving.*road time only/);assert.doesNotMatch(h.dialog.innerHTML,/Cheapest|Best trip/);h.setClock(CLOCK+300000);h.ui.render();assert.equal(h.dialog.querySelector('[data-easy-recommended]'),null);
+});
+test('EV summary counts only the selected assessed purchases and distinguishes no selection from no charge',async context=>{
+ let bundle;const h=harness(context,{onGenerate:async(_prepared,captured)=>{
+  const plan=captureItineraryPlan(captured.current,{},[],{id:'TEST-ONLY-ev-summary',now:CLOCK}),service=createItineraryComparisonService({now:()=>CLOCK,getRouteEntry:()=>({request:{origin:plan.snapshot.origin,destination:plan.snapshot.destination,waypoints:plan.snapshot.stops.map(stop=>stop.point)},result:plan.snapshot.result,routes:plan.snapshot.result.routes,expiresAt:plan.expiry})});
+  const assessment=await service.compare(itineraryComparisonRequest([plan],{now:CLOCK}));assert.equal(itineraryComparisonResponseCurrent(assessment,[plan],{now:CLOCK}),true);return bundle={plans:[plan],assessment,assessmentMode:'joint',qualifiedEnergyScope:'retained-selected-offers',scope:'same-day-source-shortlist',expiry:Date.parse(assessment.quoteExpiresAt)};
+ },onApplyDraft:()=>true});h.dialog.click('[data-source-close]');const c=h.input.current;c.settings.vehicle.kind='ev';delete c.mode;c.energyDraft=structuredClone(selectedItineraryFixture({kind:'ev',optional:true}).draft);c.journey=journeyRequestFromDraft(c.snapshot,'ev',c.snapshot.stops,c.energyDraft,{...c.settings,schedule:c.schedule,stops:c.snapshot.stops},{now:CLOCK});c.journey.energy.routeIds=[c.snapshot.selectedRouteId];h.input.kind='ev';h.input.retainedEnergy=true;h.ui.open();await h.dialog.submit('[data-source-generate]');
+ const rows=bundle.assessment.plans,none=rows.find(row=>row.actions.length===0),charge=rows.find(row=>row.actions.length===1);assert.ok(none);assert.ok(charge);const field=h.dialog.querySelector('[data-easy-variant]');assert.ok(field);assert.match(h.dialog.innerHTML,/Unknown.*Charging stops/);
+ field.value=none.planId;h.dialog.listeners.get('change')({target:field});assert.match(h.dialog.innerHTML,/data-easy-ev-count[^>]*>.*<b>0<\/b> Charging stops/);
+ const next=h.dialog.querySelector('[data-easy-variant]');next.value=charge.planId;h.dialog.listeners.get('change')({target:next});assert.match(h.dialog.innerHTML,/data-easy-ev-count[^>]*>.*<b>1<\/b> Charging stops/);
+});
+
+test('generated choices lead the result view while preparation reviews remain in source disclosure',async context=>{
+ const h=harness(context,{onGenerate:async(_prepared,captured)=>easyBundle(captured,{meals:true}),onApplyDraft:()=>true});assert.match(h.dialog.innerHTML,/Find your stops/);h.dialog.querySelector('[data-source-field="energy"]').checked=false;await h.dialog.submit('[data-source-generate]');
+ assert.match(h.dialog.innerHTML,/Choose your trip/);assert.equal(h.dialog.nodes.some(node=>node.getAttribute('class')==='source-result-cards'&&node.closest('[data-source-disclosure]')===null),false);assert.equal(h.dialog.querySelector('[data-easy-draft-scope]').closest('[data-source-disclosure]'),h.dialog.querySelector('[data-source-disclosure]'));
+ const edit=h.dialog.querySelector('[data-source-review="inputs"]');assert.equal(edit.getAttribute('class'),'text-button');assert.ok(edit.hasAttribute('data-source-input-correction'));assert.match(h.dialog.innerHTML,/Edit trip inputs/);assert.equal(h.dialog.querySelector('[data-easy-cost-status]').closest('[data-source-disclosure]'),null);assert.equal(h.dialog.querySelector('[data-easy-review]').closest('[data-source-disclosure]'),null);
+ h.setLanguage('fr');h.ui.render();assert.match(h.dialog.innerHTML,/Choisir votre trajet/);assert.match(h.dialog.innerHTML,/Modifier les saisies/);assert.match(h.dialog.innerHTML,/Inconnu/);assert.doesNotMatch(h.dialog.innerHTML,/Non confirmé/);
+});
+test('manual prepared-source review still shows its original cards and primary input review',async context=>{
+ const h=harness(context);await h.dialog.submit('[data-source-search]');const cards=h.dialog.nodes.find(node=>node.getAttribute('class')==='source-result-cards');assert.ok(cards);assert.equal(cards.closest('[data-source-disclosure]'),null);assert.equal(h.dialog.querySelector('[data-source-review="inputs"]').getAttribute('class'),'primary-button');assert.equal(h.dialog.querySelector('[data-source-input-correction]'),null);assert.match(h.dialog.innerHTML,/Review choices and assumptions before trip assessment/);assert.match(h.dialog.innerHTML,/Find your stops/);
 });

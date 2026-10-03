@@ -1,11 +1,13 @@
 # Miloroute — product and delivery specification
 
+**Current status, 3 October 2026:** the user approved the whole-project review and resumed implementation. The [capability matrix](CAPABILITIES.md) owns present delivery/evidence boundaries; this specification describes the full target product. No production service has been deployed.
+
 Implemented automatic retained-source choice: Find trip options explores hotel offer combinations and optional 0–2 liquid-fuel stops, both orders and every supported gap, up to 24 whole candidates. It shows up to three review cards after one private global assessment. Unknown costs remain explicit and Apply remains deliberate. This is a finite retained-source search, not proof of the lowest payable journey across all suppliers. [Contract](AUTOMATIC-TRIPS.md).
 
 > Current navigation decision (1 October 2026): Miloroute plans trips, costs and stops, then delegates driving to Google Maps/Waze with Apple/Organic Maps alternatives. Basic Organic Maps support is per-leg installed-app links. Embedded navigation parity and an Organic Maps engine fork are outside the revised scope; optional road replay is visibly simulated. See [NAVIGATION-REUSE.md](NAVIGATION-REUSE.md).
 
 
-**Version:** 0.1 · **Prepared:** 1 October 2026 · **Status:** product specification, with an initial implementation in this repository. See [ARCHITECTURE.md](ARCHITECTURE.md) for implementation boundaries and [BLINDSPOTS.md](BLINDSPOTS.md) for release risks.
+**Version:** 0.1 · **Prepared:** 1 October 2026 · **Status:** product specification, with an initial implementation in this repository. See [CAPABILITIES.md](CAPABILITIES.md) for current delivery and [ARCHITECTURE.md](ARCHITECTURE.md) for implementation boundaries and [BLINDSPOTS.md](BLINDSPOTS.md) for release risks.
 
 **Miloroute** is a provisional working name. **Milo**, a small travelling bird, is the provisional mascot. Neither name has undergone trademark, domain, or app-store clearance. **France-first** is a proposed launch boundary, based on useful public fuel data and a manageable geographic scope; it is not a confirmed user requirement.
 
@@ -15,7 +17,7 @@ Implemented automatic retained-source choice: Find trip options explores hotel o
 
 Miloroute plans the whole journey: roads, tolls, energy, motorway stops, meals, and overnight stays. It presents several feasible alternatives, recommends one, explains the tradeoffs, and keeps the traveller in control.
 
-The [experience roadmap](EXPERIENCE-ROADMAP.md) adds timed lunch/dinner discovery, Google venue details where permitted, an Easy interface and profile-based one-click generation. These stages are planned, not current automatic restaurant recommendations or booking capability. Listed food outlets currently prepare a reviewed service-area break; actual restaurant entrance, hours, suitability and rating identity require additional evidence.
+The [experience roadmap](EXPERIENCE-ROADMAP.md) covers a guided Easy journey and complete recommendations. Easy/Customize, explicit local profiles, timed food discovery across up to six dated road-meal windows and bounded hotel/fuel/one-or-two-session EV drafts are implemented with controlled source acceptance. Optional exact-identity Google details remains disabled pending account/rights/device acceptance. Automatic booking, authentic full-trip cash, verified restaurant hours/access/suitability and recommendation quality remain open. See [current scope and evidence](CAPABILITIES.md).
 
 The defining experience is an itinerary built around the traveller's preferred pace. Driving guidance is delegated to the chosen map app. Miloroute preserves the ordered itinerary and provides its own planning, stop selection and explicit trip sharing. The platform has its own visual identity rather than copying Waze's artwork, sounds, map styling, or proprietary assets.
 

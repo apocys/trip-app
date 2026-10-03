@@ -1,0 +1,4 @@
+export const guidedTripMessages={
+ en:{plan:'Plan my trip',time:'Departure time',zone:'Time zone',date:'Departure date',routing:'Finding your road…',stops:'Finding places to pause…',inputs:'Add departure timing or review trip inputs.',changed:'Trip changed. Plan again when ready.',unavailable:'Stop planning unavailable. Your road stays available.',cancel:'Cancel planning',dateEdit:'Change departure date'},
+ fr:{plan:'Préparer mon trajet',time:'Heure de départ',zone:'Fuseau horaire',date:'Date de départ',routing:'Recherche de votre route…',stops:'Recherche des lieux de pause…',inputs:'Précisez le départ ou vérifiez les saisies.',changed:'Trajet modifié. Relancez quand vous êtes prêt.',unavailable:'Arrêts indisponibles. Votre route reste disponible.',cancel:'Annuler la préparation',dateEdit:'Modifier la date de départ'}
+};

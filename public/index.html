@@ -59,6 +59,12 @@
           <p id="sample-route-note" class="field-note" data-i18n="sampleRoutes">Sample corridors · more routes coming next</p></div>
           <div class="planning-modes" role="group" aria-label="Planning mode"><button type="button" data-planning-mode="precise" aria-pressed="true"><span data-icon="pin"></span><span data-i18n="preciseMode">Your locations</span></button><button type="button" data-planning-mode="sample" aria-pressed="false"><span data-icon="compass"></span><span data-i18n="sampleMode">Sample trips</span></button></div>
           <p id="precise-preferences-note" class="field-note" data-i18n="precisePreferences"></p></div></details>
+          <div id="guided-trip-controls" class="guided-trip-controls">
+            <button id="guided-trip-date" class="guided-trip-date" type="button"><span data-icon="clock"></span><span data-guided-date></span><span data-icon="chevron"></span></button>
+            <label><span data-guided-label="time">Departure time</span><input id="guided-trip-time" type="time" aria-label="Departure time"></label>
+            <label><span data-guided-label="zone">Time zone</span><select id="guided-trip-zone" aria-label="Time zone"><option value="Europe/Paris">Paris</option><option value="Europe/Madrid">Madrid</option><option value="Europe/London">London</option><option value="UTC">UTC</option></select></label>
+          </div>
+          <div id="guided-trip-status" class="guided-trip-status" hidden><span role="status" aria-live="polite" data-guided-status-text></span><button id="guided-trip-cancel" class="text-button" type="button" hidden>Cancel planning</button></div>
           <button class="primary-button plan-submit" type="submit"><span data-icon="route"></span><span id="submit-label" data-i18n="compareRoutes">Find routes</span><span data-icon="arrow"></span></button>
           <details class="source-details location-source"><summary><span data-icon="info"></span><span data-i18n="locationSources">Search sources</span></summary><p data-i18n="locationHelp"></p><p data-i18n="locationPrivacy"></p></details>
         </form>

@@ -1,6 +1,6 @@
 # Whole-project review — 3 October 2026
 
-**Decision for review: keep the product direction; shift the next delivery focus to a simple complete traveller journey, authentic data and a bounded real-world pilot. Implementation is paused pending the user's review.** These are proposed roadmap priorities, not authorization to activate accounts, deploy or implement the findings.
+**Approved decision, 3 October 2026:** keep the product direction; shift delivery focus to a simple complete traveller journey, authentic data and a bounded real-world pilot. The user approved this review and resumed implementation. The [capability matrix](CAPABILITIES.md) now records current scope and evidence. Approval does not establish live-provider, signed-release or production acceptance.
 
 Assessed source checkpoint: `8f7deb3be27afdb8e6a3a6aee3827e715e3712e6` on `main`. This is a product/UX/delivery assessment based on current source, retained verification receipts, a fresh current-preview desktop inspection and read-only checks. No new novice-user study, authentic paid-provider trial, physical-device journey, load test or deployment was performed. Priority and expected usability effects are judgments, not measured user outcomes.
 
@@ -47,13 +47,13 @@ Keep factual safeguards. Improve the way they are presented: one material-except
 
 ## 4. Detailed findings and acceptance backlog
 
-**P0** blocks the relevant live feature, recommendation or public release; it does not block clearly labelled local demonstrations. **P1** is the next review/pilot priority. **P2** is evidence-led expansion or commercial polish. All items below are **proposed / awaiting review**. Existing capability evidence remains valid within its stated boundary; these items do not relabel implemented work as absent.
+**P0** blocks the relevant live feature, recommendation or public release; it does not block clearly labelled local demonstrations. **P1** is the next review/pilot priority. **P2** is evidence-led expansion or commercial polish. The priorities below are **approved for implementation / acceptance open**. Existing capability evidence remains valid within its stated boundary; these items do not relabel implemented work as absent.
 
-Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/provider engineering for R04–11/R26; mobile for R16–18/R28; platform/operations for R19–23; product/commercial for R27/R29–30. R01 is shared delivery ownership. Actual people/account budgets remain to be assigned after review.
+Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/provider engineering for R04–11/R26; mobile for R16–18/R28; platform/operations for R19–23; product/commercial for R27/R29–30. R01 is shared delivery ownership. Actual people/account budgets remain to be assigned; role accountability is indexed in [current capabilities](CAPABILITIES.md).
 
 ### R01 — One current capability and evidence matrix
 
-- **Priority:** P1 · next. **Status:** proposed, awaiting review.
+- **Priority:** P1 · next. **Status:** documentation delivered; acceptance review. [Current matrix](CAPABILITIES.md) links source checkpoints, exact evidence levels, owner roles and remaining gates.
 - **Finding:** The documentation combines historical implementation notes with current claims. Some early paragraphs still describe meals or EV stages as future work, while later appendices record delivery. This makes handoff and release decisions harder than necessary.
 - **Proposed work:** Publish one dated matrix separating implemented, fixture-tested, public-reference-tested, physical debug-tested, signed-release-tested and production-accepted. Give every remaining gate an accountable owner role. Link historical receipts rather than making the reader reconstruct chronology.
 - **Acceptance:** README, product, roadmap, readiness and Hermes handoff agree on every launch capability; old stage descriptions are clearly historical. The matrix links the exact source revision and evidence.
@@ -61,7 +61,7 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 
 ### R02 — Make Easy a guided traveller journey
 
-- **Priority:** P1 · next. **Status:** proposed, awaiting review.
+- **Priority:** P1 · next. **Status:** [first guided stage delivered](GUIDED-TRIP.md); full journey and traveller acceptance open.
 - **Finding:** Easy currently hides specialist panels, but the underlying source and validation journey can still require several dialogs and advanced declarations. A simpler first screen does not establish a simple completed trip.
 - **Proposed work:** Use one guided flow: exact locations → departure/party/vehicle → plan → change a stop → save/navigate. Ask only necessary missing questions inline. Reuse confirmed preferences and derive source-backed values; expose editable assumptions and exceptions without pretending they are facts.
 - **Acceptance:** Fresh and returning users can generate an appropriately qualified plan without hunting through Customize. Errors focus the exact field and preserve the trip. Departure energy and actual driving history remain trip-specific.
@@ -69,7 +69,7 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 
 ### R03 — One primary action and compact plan comparison
 
-- **Priority:** P1 · next. **Status:** proposed, awaiting review.
+- **Priority:** P1 · next. **Status:** [first guided stage delivered](GUIDED-TRIP.md); full journey and traveller acceptance open.
 - **Finding:** Find routes, Find stops, Find options, Create trip drafts, Check inputs, Review and Apply expose internal phases. Current generated cards repeat long stop lists and evidence prose.
 - **Proposed work:** Proposed consumer actions: Plan my trip, Use this plan, Change, Start navigation. Present compact alternatives with arrival, elapsed time, daily driving, known cash/missing costs, nights and one reason. Expand the selected plan as a timeline. Keep full ledgers and source details accessible.
 - **Acceptance:** One obvious next action per stage; no silent application. A traveller can explain the difference between alternatives and the material uncertainty without opening every stop. A single supplied option stays one option.
@@ -77,7 +77,7 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 
 ### R04 — Earn the recommended/faster/cheaper labels
 
-- **Priority:** P0 · recommendation. **Status:** proposed, awaiting review.
+- **Priority:** P0 · recommendation. **Status:** approved; acceptance open.
 - **Finding:** A driving-only ordering or an incomplete cost ledger cannot establish the best whole trip. Finite exhaustive search also does not establish a global optimum over undiscovered suppliers and roads.
 - **Proposed work:** Define eligibility for each label: essential needs, comparable meal obligations and terminal energy, legal access, price scope and supported timing. Show money/time/day-balance deltas against an explicit baseline. If qualification is incomplete, show partial choices and their scope.
 - **Acceptance:** Reproducible examples establish every label and delta. Unknown mandatory charges never become zero, a verified budget or a cheapest-trip badge. No hidden conversion of time into money.
@@ -85,7 +85,7 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 
 ### R05 — Prove one complete authentic itinerary
 
-- **Priority:** P0 · live pilot. **Status:** proposed, awaiting review.
+- **Priority:** P0 · live pilot. **Status:** approved; acceptance open.
 - **Finding:** The project has extensive controlled regressions. Most supplier acceptance remains synthetic, and a public road response is not an authentic hotel, tariff or booking result.
 - **Proposed work:** Build a declared source-backed pilot journey with meal, energy stop, overnight, contact fallback, exact Apply, save/reopen and actual receiving-map launch/return. Use approved accounts, actual dates/party and exact identities. Retain unknowns and test missing rates, expired quotes and cancellation.
 - **Acceptance:** Retain dated, privacy-redacted evidence identifying authentic versus fixture sources, source rights, price completeness and device/signing scope. No remaining stage is declared delivered because credentials were merely supplied.
@@ -93,7 +93,7 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 
 ### R06 — Declare and enforce supported trip coverage
 
-- **Priority:** P0 · launch. **Status:** proposed, awaiting review.
+- **Priority:** P0 · launch. **Status:** approved; acceptance open.
 - **Finding:** France-first is a proposed initial focus, not a confirmed market decision. Limits on geography, vehicle classes, nights, meals, charging and total stops can make a plausible long trip unsupported.
 - **Proposed work:** Publish a launch coverage matrix and check it before expensive discovery. Show which day or essential service remains uncovered. Keep the original full vision as later scope rather than declaring a narrow pilot the completed product.
 - **Acceptance:** Unsupported country/vehicle/timezone and over-capacity journeys produce useful explicit results. A supported corridor, vehicle subset and pilot audience are chosen during review; cross-border coverage is not implied.
@@ -101,7 +101,7 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 
 ### R07 — Verify motorway access, entrances and hard needs
 
-- **Priority:** P0 · relevant live feature. **Status:** proposed, awaiting review.
+- **Priority:** P0 · relevant live feature. **Status:** approved; acceptance open.
 - **Finding:** A precise pin is not necessarily a legal entrance or reachable carriageway. A business name, logo or rating cannot establish wheelchair access, pet acceptance, allergen safety or a suitable family room.
 - **Proposed work:** Represent verified, needs confirmation and unavailable states per requirement. Validate exit/rejoin direction, parking/walking, actual outlet entrance, accommodation party capacity and critical needs. Keep sourced phone/official-site fallback and several genuine alternatives.
 - **Acceptance:** Pilot examples cover an opposite-carriageway aire, ambiguous entrance, wheelchair room, pet/child restriction and unsuitable outlet. Unresolved hard needs cannot appear as confirmed fit.
@@ -109,7 +109,7 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 
 ### R08 — Use venue-local dated hours and arrival rules
 
-- **Priority:** P0 · relevant live feature. **Status:** proposed, awaiting review.
+- **Priority:** P0 · relevant live feature. **Status:** approved; acceptance open.
 - **Finding:** Minute-of-day qualification in a declared trip zone cannot establish the station’s own tariff zone, date or future validity. Meal opening and hotel check-in have similar dated constraints.
 - **Proposed work:** Resolve venue-local clocks, DST, weekday/holiday hours, latest arrival and next departure separately. Preserve uncertain service/queue duration and explain its effect on later stops.
 - **Acceptance:** Wrong-zone/day tariff matches are rejected; midnight, DST, holiday closure, delayed check-in and unknown activity cases retain honest uncertainty. A matching clock never proves future price or availability.
@@ -117,7 +117,7 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 
 ### R09 — Complete the cash ledger and calibrate estimates
 
-- **Priority:** P0 · cost recommendation. **Status:** proposed, awaiting review.
+- **Priority:** P0 · cost recommendation. **Status:** approved; acceptance open.
 - **Finding:** Integer-cent accounting is valuable, but it is not a promise of the final bill to the cent. Tolls, meals, hotel extras, parking, charging session/idle fees and membership eligibility can change the payable amount.
 - **Proposed work:** Separate known cash, modelled estimates, missing categories and consumption value. Include date/route/party/payment scope and mandatory extras. Compare supported pilot estimates to permitted quotes and actual receipts; choose tolerances before acceptance.
 - **Acceptance:** No double-counted overnight charging or ignored conditional fees. Equal comparison obligations/inventory are explicit. Unknown costs prevent verified hard-budget and complete-cost claims; zero remains distinguishable from unknown.
@@ -125,7 +125,7 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 
 ### R10 — Validate vehicle energy, charging and reachable backup
 
-- **Priority:** P0 · EV pilot. **Status:** proposed, awaiting review.
+- **Priority:** P0 · EV pilot. **Status:** approved; acceptance open.
 - **Finding:** Declared consumption and infrastructure power do not fully describe real usable range or charging speed. Weather, payload, HVAC, losses, battery curve and the vehicle’s AC/DC limit matter.
 - **Proposed work:** Use qualified model/session data where available, otherwise labelled conservative assumptions. Stress-test energy/timing and require a reachable compatible backup for critical stops. Keep observed occupancy distinct from predicted arrival availability.
 - **Acceptance:** Cold/high-load trips, slower charging and unavailable primary stops remain feasible within the declared model or clearly unsupported. Connector and payment eligibility are verified; no station rating becomes plug reliability.
@@ -133,7 +133,7 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 
 ### R11 — Accept suppliers, Google identities and visual rights
 
-- **Priority:** P0 · provider activation. **Status:** proposed, awaiting review.
+- **Priority:** P0 · provider activation. **Status:** approved; acceptance open.
 - **Finding:** Adapters, allowlists and configuration attestations are scaffolding. They do not grant hotel search/booking rights, tariff retention rights, Google ranking rights or image/logo reproduction rights.
 - **Proposed work:** Record approved usage, coverage, restrictions, retention, quotas and real response acceptance for each provider. Review exact Google Place IDs, permitted attributed display and browser restrictions. Keep widget ratings out of our optimizer unless separate rights permit it.
 - **Acceptance:** Unmatched venues show no imported score. Hotel stars, guest ratings and station availability remain distinct. Every displayed photo/logo has a documented entitled source and fallback. The restricted public browser key works only for approved APIs/referrers, with effective account quotas; server credentials remain private. Signed WebView referrer behavior remains an acceptance gate.
@@ -141,7 +141,7 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 
 ### R12 — A visual day-by-day itinerary with obvious stop changes
 
-- **Priority:** P1 · experience. **Status:** proposed, awaiting review.
+- **Priority:** P1 · experience. **Status:** approved; acceptance open.
 - **Finding:** The experience differentiator can disappear behind independent meal, stay and energy tools. Long result cards make daily comfort and selected versus previewed stops difficult to scan.
 - **Proposed work:** Group the chosen journey by day with driving legs, arrival, pause, detour, energy and overnight departure. Synchronize selected card/pin. Give each stop one Change action and clear preview/in-trip states, with Remove/Undo where appropriate.
 - **Acceptance:** A user can change lunch, charger or hotel and see downstream timing/cost effects without losing reservations. The map stays discoverable on small screens; selected pin and exact stop agree.
@@ -149,7 +149,7 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 
 ### R13 — Simplify ratings, charger cards and trust status
 
-- **Priority:** P1 · experience. **Status:** proposed, awaiting review.
+- **Priority:** P1 · experience. **Status:** approved; acceptance open.
 - **Finding:** Google details, original Source and external Google review search can compete on each stop. Connector metadata and repeated uncertainty prose crowd the main choice.
 - **Proposed work:** Provide one Details entry containing contact, attribution and reviews. Use consistent compact states for quoted/modelled/missing price, reported/unknown availability, unchecked access and historical data. Summarize compatible reported power; expand raw metadata.
 - **Acceptance:** External review search is never styled as an exact matched rating. The plan action retains material exceptions and blockers. Ratings have their source/scale/count where permitted; missing ratings do not look like zero stars.
@@ -157,7 +157,7 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 
 ### R14 — Profile freshness, saved trips and one refresh action
 
-- **Priority:** P1 · continuity. **Status:** proposed, awaiting review.
+- **Priority:** P1 · continuity. **Status:** approved; acceptance open.
 - **Finding:** Reusable preferences help, but current energy, date, party and driving history can change. Quotes expire; private state can disappear on server restart. Saved historical plans are not current bookings.
 - **Proposed work:** Use a compact per-trip confirmation and editable saved-profile chips. Offer one explicit Recheck trip action that preserves user edits/reservations and explains material changes. Design recovery for weak signal, restart, app switching and unavailable storage.
 - **Acceptance:** Old SOC/history never silently become current. Changed vehicle clears incompatible assumptions. Expired evidence cannot Apply; refresh does not loop paid calls or replace locked reservations. Local deletion and unsaved-work recovery are understandable.
@@ -165,7 +165,7 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 
 ### R15 — A travel-day companion and explicit replanning
 
-- **Priority:** P1 · experience. **Status:** proposed, awaiting review.
+- **Priority:** P1 · experience. **Status:** approved; acceptance open.
 - **Finding:** A planned itinerary is not the whole travel experience. Delays, queues, closure, children needing an earlier pause and a failed charger require understandable recovery.
 - **Proposed work:** Show the next stop, useful contact/reservation status and an explicit Change remaining plan action. Recompute remaining meals, energy, check-in and budget without silently moving commitments. Design Need a break sooner with legal access and energy limits.
 - **Acceptance:** Delay/closure scenarios offer reachable alternatives or a clear limitation. Reserved stops remain locked unless deliberately changed. Relevant opted-in alerts replace repeated generic status messages; continuous tracking remains a separate design decision.
@@ -173,7 +173,7 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 
 ### R16 — Verify signed physical phones across lifecycle and fold states
 
-- **Priority:** P0 · mobile release. **Status:** proposed, awaiting review.
+- **Priority:** P0 · mobile release. **Status:** approved; acceptance open.
 - **Finding:** Outer-screen Z Fold debug keyboard evidence and simulator acceptance are useful but do not establish the signed release, inner display, physical iOS or real background behavior.
 - **Proposed work:** Define an Android/iOS device matrix: fold/unfold, rotation, IME/decimal, font scaling, denied/approximate GPS, process death/resume, notifications/Doze, share receipt, update and offline lifecycle on configured HTTPS.
 - **Acceptance:** Record exact signed artifact/source/origin and physical results. Validate GPS collection and permission recovery separately from map rendering. No emulator/browser pass is relabelled as physical store readiness.
@@ -181,7 +181,7 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 
 ### R17 — Navigate to the next stop and preserve trip continuity
 
-- **Priority:** P0 · handoff release. **Status:** proposed, awaiting review.
+- **Priority:** P0 · handoff release. **Status:** approved; acceptance open.
 - **Finding:** External navigation is the right scope, but receiving apps recalculate the road and may require multipart/per-leg handoffs. Our prices and road geometry do not transfer as a guarantee.
 - **Proposed work:** Remember an explicitly chosen app. Make Navigate to next stop primary and full-itinerary export secondary. Explain recalculation once, retain leg/day progress and handle installed/absent Organic Maps and other app fallbacks.
 - **Acceptance:** Signed physical tests verify exact destination, entrances, ordered multipart segments, return to the same trip and next stop. A successful link creation is not successful receiving-app acceptance.
@@ -189,7 +189,7 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 
 ### R18 — Distinguish an offline plan from offline navigation
 
-- **Priority:** P1 · departure readiness. **Status:** proposed, awaiting review.
+- **Priority:** P1 · departure readiness. **Status:** approved; acceptance open.
 - **Finding:** The cached shell and saved points do not provide live quotes or downloaded road tiles. Installed Organic Maps also needs the appropriate downloaded maps.
 - **Proposed work:** Before departure, summarize retained addresses/contacts, data needing refresh and external offline-map preparation. Preserve only legally retainable information; avoid bulk map caching without entitlement.
 - **Acceptance:** Airplane-mode tests show a useful saved itinerary and explicit stale states. Available shell never implies offline routing, live charger status or retained booking authority.
@@ -197,7 +197,7 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 
 ### R19 — Rehearse operations, outage and recovery
 
-- **Priority:** P0 · public hosting. **Status:** proposed, awaiting review.
+- **Priority:** P0 · public hosting. **Status:** approved; acceptance open.
 - **Finding:** No production service is deployed. Readiness flags cannot replace real upstream health, capacity, TLS, monitored quotas and a practiced rollback.
 - **Proposed work:** Create configured staging, cheap purposeful provider probes, outage alerts, backup/recovery, certificate/disk/budget monitoring and rollback. Assign correction/support ownership and add a simple Report wrong information path.
 - **Acceptance:** Provider outage never silently substitutes fictional data. Restore/rollback and exhausted-budget scenarios pass; support can identify wrong contacts/closures and correct them. Readiness, liveness and source health are distinct.
@@ -205,7 +205,7 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 
 ### R20 — Measure and bound supplier economics
 
-- **Priority:** P1 · public pilot. **Status:** proposed, awaiting review.
+- **Priority:** P1 · public pilot. **Status:** approved; acceptance open.
 - **Finding:** Bounded search helps, but per-plan reroutes, retries, failures and cancellations still consume provider resources. Restaurant quotas currently reset with process restart; paid-budget storage is single-host scoped.
 - **Proposed work:** Measure billable units and support effort per successful and failed plan. Persist relevant limits for hosting, define per-plan/anonymous-user allowances and operator alarms; design shared enforcement before multiple replicas.
 - **Acceptance:** Restart, exhausted quota, crashed lock and concurrent anonymous users are tested. Actual pilot spending is reported; free-tier assumptions do not become a business forecast. No paid activation is performed by this review.
@@ -213,7 +213,7 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 
 ### R21 — Benchmark latency, load and slower-phone responsiveness
 
-- **Priority:** P1 · public pilot. **Status:** proposed, awaiting review.
+- **Priority:** P1 · public pilot. **Status:** approved; acceptance open.
 - **Finding:** Finite searches run in request processing with substantial upper bounds. This is a credible risk, not a measured performance defect in this assessment.
 - **Proposed work:** Measure pathological supported trips, concurrent searches, cancellation, slow mobile rendering and peak memory. Set latency/resource targets from the pilot; choose isolation or adjusted bounds only after measurement.
 - **Acceptance:** Publish measured p50/p95, failure and memory outcomes for a declared load. Cancellation remains responsive and stale replies cannot apply. Truncation never masquerades as an exhaustive optimal result.
@@ -221,7 +221,7 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 
 ### R22 — Privacy, local persistence and deliberate sharing
 
-- **Priority:** P1 · pilot. **Status:** proposed, awaiting review.
+- **Priority:** P1 · pilot. **Status:** approved; acceptance open.
 - **Finding:** Exact journeys, provider requests, review widgets and third-party visuals disclose information even without an account. Local profiles are not encrypted cloud backups or cross-device sync.
 - **Proposed work:** Explain origin/device-local storage and deletion, external app/provider disclosure and minimal analytics. Review logging/retention and shared-phone/denied-storage cases. Keep accounts, cloud sync and share links optional future features with authorization/expiry/revoke designed first.
 - **Acceptance:** No secrets or private supplier authority enter saved trips. GPS is action-based and purpose clear. Logs and support evidence minimize exact travel data. No present promise of synchronization or background tracking.
@@ -229,7 +229,7 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 
 ### R23 — One reproducible release gate and current evidence index
 
-- **Priority:** P1 · next. **Status:** proposed, awaiting review.
+- **Priority:** P1 · next. **Status:** approved; acceptance open.
 - **Finding:** The strong test corpus has many stage receipts, but the repository has no checked-in GitHub CI workflow at this checkpoint. Typecheck relies on an available external compiler, and the delivery chronology exceeds a thousand lines.
 - **Proposed work:** Document a clean-environment gate for core contracts, critical served-browser journeys, build parity and required native checks, pin/record tool versions and add CI within the existing dependency policy. Retain historical evidence in an index.
 - **Acceptance:** A fresh checkout runs the stated automated gate reproducibly; critical browser failures block release. Required physical/live gates remain explicitly manual and do not disappear behind a green unit-test badge.
@@ -237,7 +237,7 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 
 ### R24 — Observe uncoached travellers and real decision value
 
-- **Priority:** P1 · validation. **Status:** proposed, awaiting review.
+- **Priority:** P1 · validation. **Status:** approved; acceptance open.
 - **Finding:** Automated focus/touch tests prove controls under scripted conditions. They do not prove intuition, useful recommendations, trust or willingness to switch/pay.
 - **Proposed work:** Run an early formative design round alongside R02–03 with explicitly sample-labelled plans/prototypes, before investing in the full guided implementation. Recruit a proposed first round of 5–8 target travellers across family overnight, budget combustion and EV journeys. Observe understanding, first plan and changing a stop. Then run authentic trip/save/reopen/navigation tasks after the relevant live and signed-device gates. Compare to current planning habits; record support needs and next-trip intent.
 - **Acceptance:** Set thresholds before testing. Suggested initial target: at least 80% independently complete the supported core tasks, with no material misunderstanding of booking, price or availability; treat this small sample as formative, not statistical market validation.
@@ -245,7 +245,7 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 
 ### R25 — Clear brand identity and strengthen visuals/accessibility
 
-- **Priority:** P1 · essential accessibility; P2 · brand/polish. **Status:** proposed, awaiting review.
+- **Priority:** P1 · essential accessibility; P2 · brand/polish. **Status:** approved; acceptance open.
 - **Finding:** Milo, forest green and warm cards give the platform a recognizable identity. The name is provisional; venue imagery, licensed logos, coherent status icons and inclusive rendering still need acceptance.
 - **Proposed work:** Clear name/domain/store identity and visual rights. Use consistent provider imagery with useful fallbacks, icon meanings and restrained selection/insertion/saved-state motion. Essential contrast, screen-reader, font enlargement and reduced-motion checks are P1 acceptance alongside R02–03/R16; brand expansion and optional dark-mode exploration remain P2.
 - **Acceptance:** Rights inventory covers every asset. Actual rendered accessibility checks include folded/unfolded phones and slower devices. Motion clarifies state without delaying results or distracting during driving. Search text describes traveller tasks; internal quota counters move to Details.
@@ -253,7 +253,7 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 
 ### R26 — Expand long-trip optimizer coverage deliberately
 
-- **Priority:** P2 · evidence-led expansion. **Status:** proposed, awaiting review.
+- **Priority:** P2 · evidence-led expansion. **Status:** approved; acceptance open.
 - **Finding:** Up to two nights, bounded two-charge drafts, six unmet meal windows and eight stops are current composition limits; retained-source fuel search and fresh Easy fuel generation have different bounds. These are not universal trip coverage.
 - **Proposed work:** Prioritize actual failed pilot cases: multiple fresh refills/charges, different night counts, broader corridors, battery targets and legitimate meal/charge/rest overlap. Preserve source rights, full obligations and request allowances.
 - **Acceptance:** Each expansion has a small exact oracle, retained locks and whole-plan feasibility checks. Consumers see specific uncovered days/services. No heuristic truncation or undiscovered supplier claim is presented as a global cheapest plan.
@@ -261,7 +261,7 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 
 ### R27 — Test acquisition, monetization and support economics
 
-- **Priority:** P1 · business validation. **Status:** proposed, awaiting review.
+- **Priority:** P1 · business validation. **Status:** approved; acceptance open.
 - **Finding:** Long road trips can be seasonal. Provider usage and assistance may cost more than affiliate income. Rising prices are the user’s opportunity hypothesis, not verified demand or a guarantee of adoption.
 - **Proposed work:** Test one focused audience/channel and compare planning usefulness with existing habits. Measure requests, handoff conversion where permitted, support effort and repeat-trip intent. Evaluate contact-first versus licensed offers; keep recommendation independent of commission.
 - **Acceptance:** A pilot report separates observed behavior and costs from forecasts. No unverified revenue/retention claim. Sponsorship/affiliate disclosure and correction responsibility are clear before commercial launch.
@@ -269,7 +269,7 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 
 ### R28 — Evaluate native map SDKs only against a concrete need
 
-- **Priority:** P2 · separate roadmap. **Status:** proposed, awaiting review.
+- **Priority:** P2 · separate roadmap. **Status:** approved; acceptance open.
 - **Finding:** The requested Google/Yandex Android and MapKit iOS evaluation belongs on the roadmap. It must not quietly restart a Waze competitor or add spend without improving planning.
 - **Proposed work:** Compare planning-map UX, accessibility, geographic coverage, native integration, licensing and total cost using bounded prototypes. Keep established apps responsible for traffic and driving; basic Organic Maps handoff stays supported.
 - **Acceptance:** Record a decision and measured benefit before adopting an SDK. No embedded turn-by-turn parity, traffic promise or Organic Maps fork is required for the current pilot.
@@ -277,7 +277,7 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 
 ### R29 — Make contact, selection and reservation status unmistakable
 
-- **Priority:** P1 · trust. **Status:** proposed, awaiting review.
+- **Priority:** P1 · trust. **Status:** approved; acceptance open.
 - **Finding:** Selecting a hotel, calling its number or following a booking link does not reserve it. Missing online inventory should still leave useful genuine options and contact paths.
 - **Proposed work:** Show selected, contact-only, user-confirmed and provider-confirmed states with their evidence. Provide sourced phone/official site and a concise call checklist: dates, full party, full price, late arrival and essential needs. Keep reservation locks and cancellation status.
 - **Acceptance:** A user cannot mistake Apply or a redirect for a booking. Phone sources/identity are checked. Absent price/availability remains explicit; several real options plus our qualified reason are offered when supply permits.
@@ -285,15 +285,15 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 
 ### R30 — Clarify passenger collaboration, social sharing and account scope
 
-- **Priority:** P2 · future, not pilot prerequisite. **Status:** proposed, awaiting review.
+- **Priority:** P2 · future, not pilot prerequisite. **Status:** approved; acceptance open.
 - **Finding:** The original vision includes social sharing. Current native/browser sharing and local saved plans do not establish collaborative itinerary editing, cloud sync or a live social community.
 - **Proposed work:** Stage passenger-readable itinerary sharing first; distinguish export from synchronized collaboration. If demand supports accounts/live links, define consent, permissions, version conflicts, expiry/revoke and retention before implementation. Community hazard reporting is a separate moderated service.
 - **Acceptance:** Current sharing is accurately described and tested for receipt. Future shared plans retain exact stops and booking privacy; collaboration and community traffic are never implied by a share button.
 - **Evidence:** [Sharing scope](MOBILE.md); [social/account vision](PRODUCT.md); [privacy risks](BLINDSPOTS.md).
 
-## 5. Recommended sequence after review
+## 5. Approved implementation sequence
 
-1. **Align the current story:** R01 capability matrix and R06 pilot coverage, then agree and observe the target guided flow/cards in R02–03/R24 using explicitly sample-labelled prototypes. Include R25 essential accessibility from the beginning. Preserve scope and historical evidence. This review is not a redesign implementation.
+1. **Align the current story:** R01 capability matrix and R06 pilot coverage, then agree and observe the target guided flow/cards in R02–03/R24 using explicitly sample-labelled prototypes. Include R25 essential accessibility from the beginning. Preserve scope and historical evidence. The review itself did not implement a redesign.
 2. **Prove decision quality:** R04–11 and R29 establish authentic source/access/price/energy/contact boundaries for the declared pilot. Put the results into the visual itinerary and trust hierarchy in R12–13. Keep a useful partial experience when supply is incomplete.
 3. **Validate actual travel:** R14–18 close save/refresh, next-stop navigation, signed physical devices and offline preparation. R19–23 provide measured, reproducible and supportable staging operations. Avoid enabling public paid fan-out before spending controls.
 4. **Run the authentic uncoached pilot:** following R24’s early design round, R24 and R27 measure live-trip ease, usefulness and economics. Revise based on observed friction rather than more speculative fields. The small formative round informs design; it does not establish market size.
@@ -301,12 +301,12 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 
 Dependencies can progress independently after review, but a green automated suite cannot replace authentic provider, user or signed-device acceptance. Do not announce a public complete-cost recommendation before its specific P0 gates close. Do not announce the full original product complete after a narrow pilot.
 
-## 6. Verification of this documentation change
+## 6. Original assessment verification — historical
 
 Only this review, the roadmap queue and links in README/risk register changed; application code is untouched. All local document links resolve, all 30 unique IDs appear in roadmap order, and diff hygiene passes. Rerun checks: **1,945 tests pass**, syntax/JSON/source hygiene passes for **397 files**, and typecheck passes using an existing external TypeScript compiler and type roots. The default typecheck initially lacked a compiler on PATH, reinforcing R23's reproducibility finding; no dependency was installed. Existing 21-group browser and physical-device receipts were reviewed, not rerun for this documentation-only change.
 
-## 7. Decisions for the user's review
+## 7. Approved direction and still-open choices
 
-The recommendation is to keep the experience-led stop planner and external navigation, prioritize the guided Easy journey/compact comparison, and choose a declared authentic pilot corridor/audience/vehicle subset before extending coverage. Review the order, pilot focus and acceptance thresholds; France-first remains a proposal. Keep ratings, photos, animations, SDK evaluation and social sharing in the roadmap with their rights/scope boundaries.
+The recommendation is to keep the experience-led stop planner and external navigation, prioritize the guided Easy journey/compact comparison, and choose a declared authentic pilot corridor/audience/vehicle subset before extending coverage. The implementation order is approved; the exact pilot focus and acceptance thresholds still need concrete evidence. France-first remains a proposal. Keep ratings, photos, animations, SDK evaluation and social sharing in the roadmap with their rights/scope boundaries.
 
-**Work stops here for review.** No findings are implemented, no supplier accounts activated and no service deployed by this assessment. The implementation goal remains paused. Once the user reviews, convert agreed items into bounded implementation tasks with owners and evidence; do not resume automatically.
+**Implementation resumed on user approval.** The assessment itself activated no suppliers and deployed no service. R01 now consolidates the documentation; the remaining approved findings require their own scoped implementation and acceptance evidence. Keep the full original objective intact and do not treat a narrow pilot as completion.

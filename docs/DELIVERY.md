@@ -1,3 +1,11 @@
+## Approved guided Easy planning — 3 October 2026
+
+The first resumed R02–R03 stage makes **Plan my trip** continue from exact road search to matching stop planning. Visible departure date/time/zone and compact alternatives reduce hidden controls and repeated source prose. Native details retain exact itineraries, Google/contact actions, acknowledged review and guarded Apply. Context changes and cancellation revoke continuation; invalid saved expense recovery focuses the real field. No new dependency was added.
+
+**1,976 Node tests and 101 scoped served browser groups pass**, with lint/typecheck, independent focused review, EN/FR320/390 visual93/pass, and isolated source/build/served parity (212 runtime files;158 v118 shell URLs). Installed-worker/offline/native back-forward checks use actual Chrome. A separate IGN/OSRM public Paris–Lyon UI check shows roads and two alternatives, then automatic stop-planning entry; future traffic, prices and access remain unknown. [Current contract and limits](GUIDED-TRIP.md), [release hashes](assets/guided-trip-release-verification.json), [public road](assets/guided-trip-public-road.jpg).
+
+Changed files cover the guided controller/copy, existing app/index/interface integration, summary-first source cards/styles, regression/browser harnesses and documentation alignment. Existing validators, source tickets, composer, integer accounting, map/navigation handoff and user preferences are reused. The complete one-click profile journey and uncoached traveller acceptance remain open; no authentic booking/paid-provider acceptance, signed phone test or production deployment is implied. ADB detected no device. The full production goal remains active.
+
 ## Fresh Easy charging alternatives — 3 October 2026
 
 ## Sequential Easy charging — 3 October 2026
