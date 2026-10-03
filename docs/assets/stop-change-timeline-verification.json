@@ -1,0 +1,69 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "name": "Actual reviewed private itinerary Apply displays chosen hotel, two dates, driving legs and next morning restart in Easy",
+      "result": "pass"
+    },
+    {
+      "name": "Timeline→map→exact stop details selection agrees and performs no supplier request or stop mutation",
+      "result": "pass"
+    },
+    {
+      "name": "Reported reservation badge is qualified; existing guarded Remove remains intact and declined removal preserves it",
+      "result": "pass"
+    },
+    {
+      "name": "EN/FR 320/390px full journey retains exact selection with 44px controls, visible map and no horizontal overflow",
+      "result": "pass"
+    },
+    {
+      "name": "Explicit full journey and Edit trip switch presentation without supplier work or changing addresses",
+      "result": "pass"
+    },
+    {
+      "name": "Existing Edit timing opens declared controls; missing overnight departure clears downstream clocks without changing the road",
+      "result": "pass"
+    },
+    {
+      "name": "Offline presentation keeps chosen human addresses while revoking projected clocks and driving metrics",
+      "result": "pass"
+    },
+    {
+      "name": "Reopened saved journey stays historical offline with the same exact stop and no authority revival",
+      "result": "pass"
+    },
+    {
+      "name": "Clock expiry cannot revive historical estimates; no automatic GPS, unexpected supplier or runtime error",
+      "result": "pass"
+    }
+  ],
+  "screenshots": [
+    "trip-timeline-en-320-700.png",
+    "trip-timeline-night-en-320-700.png",
+    "trip-timeline-en-320-844.png",
+    "trip-timeline-night-en-320-844.png",
+    "trip-timeline-en-390-844.png",
+    "trip-timeline-night-en-390-844.png",
+    "trip-timeline-fr-320-700.png",
+    "trip-timeline-night-fr-320-700.png",
+    "trip-timeline-fr-320-844.png",
+    "trip-timeline-night-fr-320-844.png",
+    "trip-timeline-fr-390-844.png",
+    "trip-timeline-night-fr-390-844.png"
+  ],
+  "sourceHashes": {
+    "public/app.js": "df6e7dbc6d99de708a9adeb7b6cc11300bb02a1d55614b6ce3e4c62da0336365",
+    "public/index.html": "2010ff1530d0e9df023af5e1694988644bda688a17f0b62ce730699e35341c1c",
+    "public/trip-timeline.mjs": "ad27e92249518520422313e675ed8ed2fa84028daaf72278a9200a1c9dfb8f76",
+    "public/trip-timeline-ui.mjs": "5eba5fa12908d6606a22c540d2f8f26cd13ce0afbe0e87f2284c5495a8b464c6",
+    "public/trip-timeline-i18n.mjs": "76b6739aeb8b23ed24c80a989111a685a661a3cadb0184710e78bb04d226e685",
+    "public/trip-timeline.css": "3f83550d41b5f7b57f77eccf9bed3f82781eed5dfa1b20011bb545e9443b3091",
+    "public/trip-schedule-ui.mjs": "c026bb1cf63882900dc392f9132774edb574f603354745702d601be087f6cdd5",
+    "public/sw.js": "3dbcbf3d884edff5969da9b097d71169c84e9f433adf5fe5951c38f12ce8921d",
+    "scripts/trip-timeline-browser-check.mjs": "00c19152a4ef6b81ebfbd034bb4636a22900b816722adab31967ba276fd7569e"
+  },
+  "gpsCalls": 0,
+  "runtimeErrors": [],
+  "scope": "TEST ONLY synthetic served app; actual private assessed Apply and canonical stop controls. No authentic supplier, booking, native device or production deployment."
+}

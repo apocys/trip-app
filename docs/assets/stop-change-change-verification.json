@@ -1,0 +1,69 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "name": "Exact address and attributed road preview is detached; Cancel keeps chosen stops and meal intent with no supplier call",
+      "result": "pass"
+    },
+    {
+      "name": "Phone change review keeps 44px controls, concise effects, explicit Apply and no horizontal overflow",
+      "result": "pass"
+    },
+    {
+      "name": "Reviewed Apply replaces exact meal place at its original position and retains meal policy and overnight commitment",
+      "result": "pass"
+    },
+    {
+      "name": "One-step Undo restores original places as history without source/timing revival or provider call",
+      "result": "pass"
+    },
+    {
+      "name": "Hotel address change retains exact nights, party, slot and other stops while withdrawing old contacts",
+      "result": "pass"
+    },
+    {
+      "name": "Intervening reservation edit revokes Undo; reported confirmed target opens existing reservation review without replacement work",
+      "result": "pass"
+    },
+    {
+      "name": "French change preview, explicit review and reservation state are localized",
+      "result": "pass"
+    },
+    {
+      "name": "Closed held road response cannot reopen a review or mutate chosen stops",
+      "result": "pass"
+    },
+    {
+      "name": "Actual declared EV stop change retains required charging, clears old offers and shows energy replanning with unknown downstream clocks",
+      "result": "pass"
+    },
+    {
+      "name": "No automatic GPS, unexpected suppliers, runtime errors or mid-run source edits",
+      "result": "pass"
+    }
+  ],
+  "screenshots": [
+    "stop-change-preview-320-700.png",
+    "stop-change-preview-390-844.png",
+    "stop-change-reserved-fr.png",
+    "stop-change-preview-fr-390.png"
+  ],
+  "sourceHashes": {
+    "public/app.js": "df6e7dbc6d99de708a9adeb7b6cc11300bb02a1d55614b6ce3e4c62da0336365",
+    "public/index.html": "2010ff1530d0e9df023af5e1694988644bda688a17f0b62ce730699e35341c1c",
+    "public/trip-timeline.mjs": "ad27e92249518520422313e675ed8ed2fa84028daaf72278a9200a1c9dfb8f76",
+    "public/trip-timeline-ui.mjs": "5eba5fa12908d6606a22c540d2f8f26cd13ce0afbe0e87f2284c5495a8b464c6",
+    "public/trip-timeline-i18n.mjs": "76b6739aeb8b23ed24c80a989111a685a661a3cadb0184710e78bb04d226e685",
+    "public/trip-timeline.css": "3f83550d41b5f7b57f77eccf9bed3f82781eed5dfa1b20011bb545e9443b3091",
+    "public/trip-schedule-ui.mjs": "c026bb1cf63882900dc392f9132774edb574f603354745702d601be087f6cdd5",
+    "public/sw.js": "3dbcbf3d884edff5969da9b097d71169c84e9f433adf5fe5951c38f12ce8921d",
+    "public/trip-stop-change.mjs": "c3f23656e5d39cc5ecc433f4a4015daf9917ec290ac425a1efc9351d8a36d8cf",
+    "public/trip-stop-change-ui.mjs": "66687479acb8477dfefe213224589b3dbe4791c8f1130382efd8a83bb7a8b4a0",
+    "public/trip-stop-change.css": "c0b79c3a3a78e7512759c5471bbc1f4ba2d13f919c4e8beaf559bd12899d09d8",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "0bc92c358ffed86243307551ada6d4a422864c39093380288390ccb61219d6b3",
+    "scripts/trip-stop-change-browser-check.mjs": "0f7b58de37cec9370b1088f7c42703f11023a5dd759d3b16f6817294c5170d42"
+  },
+  "gpsCalls": 0,
+  "runtimeErrors": [],
+  "scope": "TEST ONLY synthetic served web/PWA. Real reviewed chosen Apply, address-change preview/Apply/Undo and reservation guard. No authentic prices, live booking, native device or production acceptance."
+}

@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="/map.css">
   <link rel="stylesheet" href="/enhancements.css">
   <link rel="stylesheet" href="/app-shell.css">
-  <link rel="stylesheet" href="/live-planner.css"><link rel="stylesheet" href="/trip-stops.css"><link rel="stylesheet" href="/trip-timeline.css"><link rel="stylesheet" href="/meal-agenda.css"><link rel="stylesheet" href="/restaurant-search.css"><link rel="stylesheet" href="/trip-schedule.css"><link rel="stylesheet" href="/energy-plan.css"><link rel="stylesheet" href="/trip-expenses.css">
+  <link rel="stylesheet" href="/live-planner.css"><link rel="stylesheet" href="/trip-stops.css"><link rel="stylesheet" href="/trip-timeline.css"><link rel="stylesheet" href="/trip-stop-change.css"><link rel="stylesheet" href="/meal-agenda.css"><link rel="stylesheet" href="/restaurant-search.css"><link rel="stylesheet" href="/trip-schedule.css"><link rel="stylesheet" href="/energy-plan.css"><link rel="stylesheet" href="/trip-expenses.css">
   <link rel="stylesheet" href="/driving-map.css"><link rel="stylesheet" href="/driving.css">
   <link rel="stylesheet" href="/break-reminder.css">
   <link rel="stylesheet" href="/traveller-profile.css"><link rel="stylesheet" href="/trip-input-review.css"><link rel="stylesheet" href="/trip-source-preparation.css"><link rel="stylesheet" href="/trip-interface.css"><link rel="stylesheet" href="/google-venue-details.css">
@@ -97,5 +97,6 @@
   <dialog id="search-dialog" aria-labelledby="search-title"><div class="search-scene"><img data-milo src="/assets/mascot/idle.png" alt="Milo, your travelling companion" width="154" height="154"><div class="search-orbit" aria-hidden="true"></div></div><h2 id="search-title"></h2><p id="search-description"></p><progress aria-label="Searching" class="search-progress"></progress><p id="search-scope" class="field-note" data-i18n="sampleSearch">Comparing sample itineraries, not live room offers.</p><button id="cancel-search" class="text-button" type="button" data-i18n="cancelSearch">Cancel search</button></dialog>
   <dialog id="save-dialog" aria-labelledby="save-title"><h2 id="save-title" data-i18n="nameTrip">Give this trip a name</h2><form id="save-form"><label class="field-label" for="trip-name" data-i18n="tripName">Trip name</label><input type="text" id="trip-name" name="tripName" maxlength="70" required><div class="dialog-actions"><button class="text-button" type="button" id="cancel-save" data-i18n="cancel">Cancel</button><button class="primary-button" type="submit" data-i18n="saveTrip">Save trip</button></div></form></dialog>
   <div id="toast" class="toast" role="status" hidden><img id="toast-milo" data-milo src="/assets/mascot/idle.png" alt="" width="48" height="48"><span id="toast-text"></span></div>
+<dialog id="trip-stop-change-dialog" class="stop-change-dialog" aria-labelledby="stop-change-title"></dialog>
 </body>
 </html>

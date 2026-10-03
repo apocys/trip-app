@@ -1,0 +1,17 @@
+{
+  "checkedAt": "2026-10-03T23:35:34.577Z",
+  "scope": "Public station address/road preview and local Apply; no authenticated supplier prices, booking, GPS, native or production acceptance",
+  "before": "Gare de Dijon Ville · gare voyageurs et fret · 21000 Dijon",
+  "after": "Gare de Mâcon-Ville · gare voyageurs et fret · 71000 Mâcon",
+  "preview": "Change this stop\n\nGare de Dijon Ville · gare voyageurs et fret · 21000 Dijon\n\nFind another address\n\nGare de Mâcon-Ville · gare voyageurs et fret · 71000 Mâcon\nGare Routière de Macon · gare routière · 71000 Mâcon\nGare de Mâcon-Loché TGV · gare voyageurs uniquement · 71000 Mâcon\nGare de Fret de Mâcon-Port-Fluvial · gare fret uniquement · 71000 Mâcon\nFontaine Gard · lieu-dit habité · 71850 Charnay-lès-Mâcon\n\nIGN Géoplateforme · BAN / BD TOPO\n\nGare de Mâcon-Ville · gare voyageurs et fret · 71000 Mâcon\nDriving difference\n−21.8 min\nDistance difference\n−37.7 km\nEstimated arrival\n11 Oct, 13:30\nTrip prices need recheck\n\nAddress only · opening, access and suitability unconfirmed\n\nI have reviewed this change\nApply change\nCancel",
+  "sourceLinks": [
+    {
+      "name": "IGN Géoplateforme · BAN / BD TOPO",
+      "url": "https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/geocodage/"
+    }
+  ],
+  "appliedTimeline": "Your journey\nFull journey\n\nEstimated timing · no live traffic · Europe/Paris\n\nEdit trip\nEdit timing\nUndo last change\nSun 11 Oct\nStart · 08:00\nGare de Lyon · gare voyageurs uniquement · 75012 Paris 12e Arrondissement\n4h 11 · 394.8 km\nBreak\nGare de Mâcon-Ville · gare voyageurs et fret · 71000 Mâcon\nArrive 12:10\nLeave 12:30\nPause · 20 min\nShow on map\nStop details\nChange\n1h 01 · 75 km\nDestination · 13:30\nGare de la Part-Dieu · gare voyageurs et fret · 69003 Lyon\nTiming & sources",
+  "appliedRoad": "Your road, with room to pause\n\n1 minimum driving day · Driving time ÷ daily limit · stops unplanned\n\nroad distance\n469.8 km\nestimated driving\n5h 11m\nStays\nUnconfirmed\nTolls / Energy consumed\nUnconfirmed\n\n0 stay stops · 1 break stops\n\nThe road route joins nearby accessible road points. Check the start and destination entrance.\n\nProvider response: 2026-10-03T23:34:45.195Z · OSRM · FOSSGIS reference server ↗",
+  "selectedMapPlace": "Open stop 1 · Gare de Mâcon-Ville · gare voyageurs et fret · 71000 Mâcon",
+  "focusRecoveryEvidence": "Accessibility observation after Apply focused Change for the selected Mâcon stop; subsequent Full journey action focused its own button."
+}

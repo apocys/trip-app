@@ -1,6 +1,6 @@
 # Chosen visual itinerary
 
-This is the first implementation stage of approved **R12**. It presents the chosen trip, never a comparison preview. Full stop replacement, downstream price comparison, Undo, in-trip companion behaviour and traveller acceptance remain open.
+This is the first implementation stage of approved **R12**. It presents the chosen trip, never a comparison preview. Its evidence below is the historical v121 checkpoint. The subsequent [stop-change stage](STOP-CHANGES.md) adds exact-address Change, road effects and historical Undo. Source-backed replacement and downstream price comparison, broader Remove/Undo, in-trip companion behaviour and traveller acceptance remain open.
 
 ## Delivered behaviour
 
