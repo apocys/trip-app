@@ -1,0 +1,56 @@
+TAP version 13
+# Subtest: EV arrival HTTP uses genuine private road legs and timetable without pricing or publishing a session
+not ok 1 - EV arrival HTTP uses genuine private road legs and timetable without pricing or publishing a session
+  ---
+  duration_ms: 21.910542
+  type: 'test'
+  location: '[repo]/tests/ev-arrival-http.test.mjs:24:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    404 !== 200
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://[repo]/tests/ev-arrival-http.test.mjs:27:73)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: EV arrival endpoint preserves bounded body, malformed JSON and API rate controls
+not ok 2 - EV arrival endpoint preserves bounded body, malformed JSON and API rate controls
+  ---
+  duration_ms: 4.370167
+  type: 'test'
+  location: '[repo]/tests/ev-arrival-http.test.mjs:37:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    404 !== 413
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 413
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://[repo]/tests/ev-arrival-http.test.mjs:39:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 118.918834

@@ -1,0 +1,11 @@
+{
+  "score": 94,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "The charging sheet adds a clock action and compact dated-zone estimate while preserving the existing cream, green and white controls.",
+    "Fixture map tiles are blocked; the real selected road stroke and charging pin remain visible. Final captures wait until the transient toast has closed."
+  ],
+  "suggestions": [],
+  "reasoning": "EN/FR 320/390px screens preserve readable fields and measured 44px controls without horizontal overflow. The new estimate and separate price action fit the established mobile hierarchy."
+}

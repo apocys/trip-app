@@ -140,7 +140,8 @@ Next acceptance items:
 - **Delivered:** a genuine no-refill baseline and up to two privately sized single-refill alternatives; route-dependent meal obligations retain separate private assessments and group-local Apply. Unknown cash and unequal arrival inventory still suppress complete recommendations. [Current scope](EASY-FUEL-DRAFTS.md).
 - **P1:** multi-refill generation and complete station/order/night coverage before claiming complete automatic liquid-fuel planning.
 - **P2:** introduce a source-verifiable shared meal-preferences contract before ranking across routes with different meal obligations. Today those routes are explicitly assessed separately.
-- **P1:** qualify fresh EV sessions from actual arrival SOC/time, connector, vehicle limits, memberships and required charge, then repeat meal/stay/range checks.
+- **Delivered first step:** [private EV arrival forecast](EV-ARRIVAL-PREVIEW.md) and explicit session-input action for one selected charger. It derives exact Wh/SOC and dated local clock without calling a tariff provider.
+- **P1:** insert bounded fresh EV alternatives, request quotes from final-road arrival SOC/time, qualify whole sessions and stabilize charging duration with dated meal/stay roads. Verify connectors, vehicle limits, memberships and required charge before a complete assessment.
 - **P1:** verify motorway direction and entrance access, dated hours, stock/connector availability and overlapping meal/charge activity.
 - **P1:** complete whole-party cash coverage, including tolls, meal/parking and station fees; show unresolved obligations without a cheapest-trip claim.
 - **P2:** replace conservative meal-slot reservation with exact branch needs while retaining the eight-stop and provider-query ceilings.

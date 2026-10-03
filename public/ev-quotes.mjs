@@ -1,17 +1,25 @@
 import {icon} from './icons.mjs';
+import {captureEvArrival,validateEvArrival} from './ev-arrival-preview.mjs';
 const UUID=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
 const escape=value=>String(value??'').replace(/[&<>"']/g,character=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
 const safeUrl=value=>{try{const url=new URL(value);return url.protocol==='https:'&&!url.username&&!url.password&&url.href.length<=1000?url.href:null;}catch{return null;}};
 const numeric=(value,maximum)=>typeof value==='number'&&Number.isFinite(value)&&value>=0&&value<=maximum;
 
 /** Quotes are explicit, memory-only requests for the current discovered stations. */
-export function createEvQuotes({container,t,getLanguage,onData=data=>{},onBusy=value=>{}}) {
+export function createEvQuotes({container,t,getLanguage,onData=data=>{},onBusy=value=>{},getArrivalInput=()=>null}) {
  let stations=[],stationToken='',controller=null,generation=0,result=null,status='',busy=false,destroyed=false;
+ let arrivalController=null,arrivalGeneration=0,arrivalCapture=null,arrivalValues=null,arrivalStatus='',arrivalTimer=null;
  let vehicles=[],catalogStatus='idle',catalogAttempted=false,catalogController=null;
  let values={stationId:'',vehicleId:'',socStart:'20',socEnd:'80',startTime:'',tariffIds:'',maxMonthlyFees:'0'};
  const selected=key=>container.querySelector(`[data-ev-input="${key}"]`);
  function readInputs(){for(const key of Object.keys(values)){const input=selected(key);if(input)values[key]=input.value;}}
- function invalidate(){generation++;controller?.abort();controller=null;result=null;status='';if(busy){busy=false;onBusy(false);}}
+ function notifyBusy(){onBusy(busy||Boolean(arrivalController));}
+ function arrivalInput(){try{return getArrivalInput();}catch{return null;}}
+ function captureArrival(){const matches=stations.filter(station=>station.id===values.stationId);return matches.length===1?captureEvArrival(arrivalInput(),matches[0]):null;}
+ function arrivalIdentity(capture){return capture?JSON.stringify([capture.fingerprint,capture.stationFingerprint,values.stationId,values.vehicleId,stationToken]):'';}
+ function clearArrival({clearFields=false,preserveKey=''}={}){arrivalGeneration++;arrivalController?.abort();arrivalController=null;clearTimeout(arrivalTimer);arrivalTimer=null;if(clearFields&&arrivalValues){for(const key of ['socStart','startTime'])if(key!==preserveKey){values[key]='';const input=selected(key);if(input)input.value='';}}arrivalCapture=null;arrivalValues=null;arrivalStatus='';notifyBusy();}
+ function sync(){if(destroyed)return;readInputs();if(arrivalCapture){const next=captureArrival();if(!next||arrivalCapture.identity!==arrivalIdentity(next)||arrivalCapture.expiresAt<=Date.now()||arrivalValues?.expiresAt<=Date.now()){clearArrival({clearFields:true});invalidate();arrivalStatus='changed';renderResult();}}}
+ function invalidate(){generation++;controller?.abort();controller=null;result=null;status='';if(busy){busy=false;notifyBusy();}}
  const money=value=>Number.isInteger(value)&&value>=0?new Intl.NumberFormat(getLanguage()==='fr'?'fr-FR':'en-GB',{style:'currency',currency:'EUR'}).format(value/100):t('evQuoteUnknownValue');
  const number=value=>new Intl.NumberFormat(getLanguage()==='fr'?'fr-FR':'en-GB',{maximumFractionDigits:1}).format(value);
  function label(key,translation,type='text',attributes=''){
@@ -32,24 +40,45 @@ export function createEvQuotes({container,t,getLanguage,onData=data=>{},onBusy=v
   output.innerHTML=busy?`<p class="field-note">${escape(t('evQuoteLoading'))}</p>`:status&&status!=='ready'?`<p class="field-note">${escape(t(messages[status]??'evQuoteOffline'))}</p>`:'';
   if(result&&['ready','unknown'].includes(status)&&Array.isArray(result.offers))output.innerHTML+=result.offers.slice(0,40).map(offerMarkup).join('');
   if(result&&['ready','unknown'].includes(status))output.innerHTML+=`<p class="field-note">${escape(t('evQuoteDisclosure'))}</p>${typeof result.observedAt==='string'&&Number.isFinite(Date.parse(result.observedAt))?`<p class="source-link">${escape(t('evQuoteObserved'))}: ${escape(new Intl.DateTimeFormat(getLanguage()==='fr'?'fr-FR':'en-GB',{dateStyle:'short',timeStyle:'short'}).format(new Date(result.observedAt)))}</p>`:''}`;
-  const button=container.querySelector('[data-ev-submit]');if(button){button.disabled=busy||catalogStatus!=='ready'||!vehicles.length;button.setAttribute('aria-busy',String(busy));}
+  const arrivalButton=container.querySelector('[data-ev-arrival]');if(arrivalButton){arrivalButton.disabled=busy||Boolean(arrivalController);arrivalButton.setAttribute('aria-busy',String(Boolean(arrivalController)));}
+  const arrivalOutput=container.querySelector('[data-ev-arrival-status]');if(arrivalOutput)arrivalOutput.textContent=arrivalStatus?t(({loading:'evArrivalLoading',ready:'evArrivalReady',need:'evArrivalNeed',changed:'evArrivalChanged',unknown:'evArrivalUnknown',offline:'evArrivalOffline'})[arrivalStatus]??'evArrivalUnknown'):'';
+  const assumption=container.querySelector('[data-ev-assumption]');if(assumption)assumption.textContent=arrivalValues?`${t('evArrivalEstimate')} · ${arrivalValues.localDate} · ${arrivalValues.timeZone}`:t('evQuoteBatteryAssumption');
+  const button=container.querySelector('[data-ev-submit]');if(button){button.disabled=busy||Boolean(arrivalController)||catalogStatus!=='ready'||!vehicles.length;button.setAttribute('aria-busy',String(busy));}
+ }
+ async function useArrival(event){
+  event.preventDefault();readInputs();sync();invalidate();clearArrival({clearFields:true});
+  const capture=captureArrival();if(!capture){arrivalStatus='need';renderResult();return;}
+  const requestController=new AbortController(),requestGeneration=arrivalGeneration;arrivalController=requestController;arrivalCapture={...capture,identity:arrivalIdentity(capture)};arrivalStatus='loading';notifyBusy();renderResult();
+  try{
+   const response=await fetch('/api/ev/arrival-preview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(capture.request),signal:requestController.signal});
+   const data=await response.json();readInputs();const next=captureArrival();
+   if(destroyed||requestController.signal.aborted||arrivalGeneration!==requestGeneration)return;
+   if(!next||arrivalCapture.identity!==arrivalIdentity(next)){clearArrival({clearFields:true});arrivalStatus='changed';renderResult();return;}
+   const validated=response.ok?validateEvArrival(data,capture):null;
+   if(!validated){arrivalCapture=null;arrivalStatus=response.ok?'unknown':'offline';return;}
+   arrivalValues=validated;values.socStart=validated.socStart;values.startTime=validated.startTime;
+   for(const key of ['socStart','startTime']){const input=selected(key);if(input)input.value=values[key];}
+   arrivalStatus='ready';arrivalTimer=setTimeout(()=>sync(),Math.min(validated.expiresAt-Date.now()+5,2147483647));
+  }catch{if(!requestController.signal.aborted&&arrivalGeneration===requestGeneration){arrivalCapture=null;arrivalStatus='offline';}}
+  finally{if(!destroyed&&arrivalGeneration===requestGeneration&&arrivalController===requestController){arrivalController=null;notifyBusy();renderResult();}}
  }
  async function submit(event){
-  event.preventDefault();readInputs();invalidate();
+  event.preventDefault();readInputs();sync();if(arrivalController){clearArrival();arrivalStatus='changed';renderResult();return;}invalidate();
+  const quoteArrivalIdentity=arrivalCapture?.identity??null;
   const tariffIds=values.tariffIds.trim()?values.tariffIds.split(',').map(id=>id.trim()):[];
   const socStart=Number(values.socStart),socEnd=Number(values.socEnd),maxMonthlyFees=Number(values.maxMonthlyFees);
   const time=values.startTime.match(/^(\d{2}):(\d{2})$/);
   if(!stationToken||!stations.some(station=>station.id===values.stationId)||!vehicles.some(vehicle=>vehicle.id===values.vehicleId)||!values.socStart.trim()||!values.socEnd.trim()||!numeric(socStart,100)||!numeric(socEnd,100)||socStart>=socEnd||!time||Number(time[1])>23||Number(time[2])>59||!values.maxMonthlyFees.trim()||!numeric(maxMonthlyFees,1000)||tariffIds.length>20||new Set(tariffIds).size!==tariffIds.length||tariffIds.some(id=>!UUID.test(id))){status='invalid';renderResult();return;}
   const request={stationToken,stationId:values.stationId,vehicleId:values.vehicleId.trim(),socStart,socEnd,startTimeMinutes:Number(time[1])*60+Number(time[2]),tariffIds,maxMonthlyFees,language:getLanguage()==='fr'?'fr':'en'};
-  const requestController=new AbortController(),requestGeneration=generation;controller=requestController;busy=true;onBusy(true);renderResult();
+  const requestController=new AbortController(),requestGeneration=generation;controller=requestController;busy=true;notifyBusy();renderResult();
   try{
    const response=await fetch('/api/ev/session-estimates',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(request),signal:requestController.signal});
    const data=await response.json();
-   if(destroyed||requestController.signal.aborted||generation!==requestGeneration)return;
+   sync();if(destroyed||requestController.signal.aborted||generation!==requestGeneration||quoteArrivalIdentity!==(arrivalCapture?.identity??null))return;
    if(!response.ok){status=response.status===400||response.status===409?'station-expired':'unavailable';result=null;}
    else{result=data;status=typeof data?.status==='string'?data.status:'unavailable';if(status==='ready')onData(data);}
   }catch{if(!requestController.signal.aborted&&generation===requestGeneration){status='unavailable';result=null;}}
-  finally{if(!destroyed&&generation===requestGeneration&&controller===requestController){controller=null;busy=false;onBusy(false);renderResult();}}
+  finally{if(!destroyed&&generation===requestGeneration&&controller===requestController){controller=null;busy=false;notifyBusy();renderResult();}}
  }
  async function loadVehicles(){
   if(destroyed||catalogAttempted)return;
@@ -72,13 +101,15 @@ export function createEvQuotes({container,t,getLanguage,onData=data=>{},onBusy=v
  }
  function render(){
   if(destroyed)return;
-  readInputs();const open=container.querySelector('details')?.open??false,advanced=container.querySelector('[data-ev-advanced]')?.open??false;
-  generation++;controller?.abort();controller=null;busy=false;
-  container.innerHTML=`<details class="live-planner source-details ev-quote-widget" ${open?'open':''}><summary>${icon('bolt')}${escape(t('evQuoteTitle'))}</summary>${stations.length&&stationToken?`<p class="field-note">${escape(t('evQuoteNote'))}</p><form data-ev-form><label class="field-group"><span>${escape(t('evQuoteStation'))}</span><select data-ev-input="stationId" required><option value="">${escape(t('evQuoteChoose'))}</option>${stations.map(station=>`<option value="${escape(station.id)}" ${station.id===values.stationId?'selected':''}>${escape(station.name||t('evQuoteStation'))}</option>`).join('')}</select></label>${vehicleMarkup()}<div class="form-grid">${label('socStart','evQuoteBatteryStart','number','min="0" max="99" step="1" required')}${label('socEnd','evQuoteBatteryEnd','number','min="1" max="100" step="1" required')}</div><p class="field-note">${escape(t('evQuoteBatteryAssumption'))}</p>${label('startTime','evQuoteStartTime','time','required')}<details class="source-details" data-ev-advanced ${advanced?'open':''}><summary>${escape(t('evQuoteAdvanced'))}</summary>${label('tariffIds','evQuoteMemberships','text','maxlength="739" autocomplete="off" spellcheck="false"')}<p class="field-note">${escape(t('evQuoteMembershipsHelp'))}</p>${label('maxMonthlyFees','evQuoteMonthlyCap','number','min="0" max="1000" step="0.01" required')}<p class="field-note">${escape(t('evQuoteMonthlyHelp'))}</p></details><button class="secondary-button" type="submit" data-ev-submit>${icon('bolt')}${escape(t('evQuoteSubmit'))}</button><div data-ev-results aria-live="polite"></div></form>`:`<p class="field-note">${escape(t('evQuoteNoStations'))}</p>`}</details>`;
+  readInputs();sync();if(arrivalController){clearArrival();arrivalStatus='changed';}const open=container.querySelector('details')?.open??false,advanced=container.querySelector('[data-ev-advanced]')?.open??false;
+  generation++;controller?.abort();controller=null;busy=false;notifyBusy();
+  container.innerHTML=`<details class="live-planner source-details ev-quote-widget" ${open?'open':''}><summary>${icon('bolt')}${escape(t('evQuoteTitle'))}</summary>${stations.length&&stationToken?`<p class="field-note">${escape(t('evQuoteNote'))}</p><form data-ev-form><label class="field-group"><span>${escape(t('evQuoteStation'))}</span><select data-ev-input="stationId" required><option value="">${escape(t('evQuoteChoose'))}</option>${stations.map(station=>`<option value="${escape(station.id)}" ${station.id===values.stationId?'selected':''}>${escape(station.name||t('evQuoteStation'))}</option>`).join('')}</select></label>${vehicleMarkup()}<div class="form-grid">${label('socStart','evQuoteBatteryStart','number','min="0" max="100" step="any" required')}${label('socEnd','evQuoteBatteryEnd','number','min="1" max="100" step="1" required')}</div><p class="field-note" data-ev-assumption>${escape(t('evQuoteBatteryAssumption'))}</p>${label('startTime','evQuoteStartTime','time','required')}<button class="secondary-button" type="button" data-ev-arrival style="min-height:44px">${icon('clock')}${escape(t('evArrivalUse'))}</button><p class="field-note" data-ev-arrival-status role="status" aria-live="polite"></p><details class="source-details" data-ev-advanced ${advanced?'open':''}><summary>${escape(t('evQuoteAdvanced'))}</summary>${label('tariffIds','evQuoteMemberships','text','maxlength="739" autocomplete="off" spellcheck="false"')}<p class="field-note">${escape(t('evQuoteMembershipsHelp'))}</p>${label('maxMonthlyFees','evQuoteMonthlyCap','number','min="0" max="1000" step="0.01" required')}<p class="field-note">${escape(t('evQuoteMonthlyHelp'))}</p></details><button class="secondary-button" type="submit" data-ev-submit>${icon('bolt')}${escape(t('evQuoteSubmit'))}</button><div data-ev-results aria-live="polite"></div></form>`:`<p class="field-note">${escape(t('evQuoteNoStations'))}</p>`}</details>`;
   container.querySelector('.ev-quote-widget').addEventListener('toggle',event=>{if(event.target.open)void loadVehicles();});
   const form=container.querySelector('[data-ev-form]');
-  if(form){form.addEventListener('submit',submit);form.addEventListener('input',()=>{readInputs();invalidate();renderResult();});form.addEventListener('change',()=>{readInputs();invalidate();renderResult();});form.addEventListener('invalid',()=>{container.querySelector('[data-ev-advanced]').open=true;},true);}
+  if(form){container.querySelector('[data-ev-arrival]').addEventListener('click',useArrival);form.addEventListener('submit',submit);const edited=event=>{readInputs();const key=event.target?.getAttribute('data-ev-input');if(arrivalController)clearArrival();else if(['stationId','vehicleId','socStart','startTime'].includes(key))clearArrival({clearFields:true,preserveKey:key});invalidate();renderResult();};form.addEventListener('input',edited);form.addEventListener('change',edited);form.addEventListener('invalid',()=>{container.querySelector('[data-ev-advanced]').open=true;},true);}
   renderResult();
  }
- return {setStations(nextStations,token=''){readInputs();invalidate();stationToken=typeof token==='string'?token:'';stations=Array.isArray(nextStations)?nextStations.filter(station=>station&&typeof station.id==='string'&&typeof station.name==='string').slice(0,50):[];if(!stations.some(station=>station.id===values.stationId))values.stationId='';render();},render,destroy(){destroyed=true;catalogController?.abort();invalidate();container.replaceChildren();}};
+ const lostContext=()=>{clearArrival({clearFields:true});invalidate();arrivalStatus='changed';renderResult();};
+ globalThis.addEventListener?.('offline',lostContext);globalThis.addEventListener?.('pagehide',lostContext);
+ return {sync,setStations(nextStations,token=''){readInputs();clearArrival({clearFields:true});invalidate();stationToken=typeof token==='string'?token:'';stations=Array.isArray(nextStations)?nextStations.filter(station=>station&&typeof station.id==='string'&&typeof station.name==='string').slice(0,50):[];if(!stations.some(station=>station.id===values.stationId))values.stationId='';render();},render,destroy(){destroyed=true;catalogController?.abort();clearArrival();invalidate();globalThis.removeEventListener?.('offline',lostContext);globalThis.removeEventListener?.('pagehide',lostContext);container.replaceChildren();}};
 }

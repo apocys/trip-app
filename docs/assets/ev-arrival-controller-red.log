@@ -1,0 +1,158 @@
+TAP version 13
+# Subtest: only explicit arrival action forecasts and sets battery/time without pricing, changing model, memberships or target
+not ok 1 - only explicit arrival action forecasts and sets battery/time without pricing, changing model, memberships or target
+  ---
+  duration_ms: 2.2135
+  type: 'test'
+  location: '[repo]/work/ev-quotes-arrival-red.test.mjs:14:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'url')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    file://[repo]/work/ev-quotes-arrival-red.test.mjs:14:231
+    harness (file://[repo]/work/ev-quotes-arrival-red.test.mjs:12:1218)
+    TestContext.<anonymous> (file://[repo]/work/ev-quotes-arrival-red.test.mjs:14:128)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: nontrip station and required-purchase prerequisites have zero forecast or pricing calls
+not ok 2 - nontrip station and required-purchase prerequisites have zero forecast or pricing calls
+  ---
+  duration_ms: 0.516416
+  type: 'test'
+  location: '[repo]/work/ev-quotes-arrival-red.test.mjs:15:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /purchases optional/. Input:
+
+    ''
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: ''
+  operator: 'match'
+  stack: |-
+    file://[repo]/work/ev-quotes-arrival-red.test.mjs:15:227
+    async harness (file://[repo]/work/ev-quotes-arrival-red.test.mjs:12:1212)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: route changes, expiry and offline clear derived inputs and quote eligibility before reuse
+not ok 3 - route changes, expiry and offline clear derived inputs and quote eligibility before reuse
+  ---
+  duration_ms: 0.636583
+  type: 'test'
+  location: '[repo]/work/ev-quotes-arrival-red.test.mjs:16:1'
+  failureType: 'testCodeFailure'
+  error: 'resolve is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    Object.resolve (file://[repo]/work/ev-quotes-arrival-red.test.mjs:12:1288)
+    file://[repo]/work/ev-quotes-arrival-red.test.mjs:16:205
+    harness (file://[repo]/work/ev-quotes-arrival-red.test.mjs:12:1218)
+    TestContext.<anonymous> (file://[repo]/work/ev-quotes-arrival-red.test.mjs:16:161)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: edits, route changes, language redraw, offline and expired late responses cannot publish inputs
+not ok 4 - edits, route changes, language redraw, offline and expired late responses cannot publish inputs
+  ---
+  duration_ms: 0.24175
+  type: 'test'
+  location: '[repo]/work/ev-quotes-arrival-red.test.mjs:17:1'
+  failureType: 'testCodeFailure'
+  error: 'resolve is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    Object.resolve (file://[repo]/work/ev-quotes-arrival-red.test.mjs:12:1288)
+    file://[repo]/work/ev-quotes-arrival-red.test.mjs:17:508
+    async harness (file://[repo]/work/ev-quotes-arrival-red.test.mjs:12:1212)
+    async TestContext.<anonymous> (file://[repo]/work/ev-quotes-arrival-red.test.mjs:17:179)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: unknown and malformed arrival response leaves editable manual inputs and never submits session pricing
+not ok 5 - unknown and malformed arrival response leaves editable manual inputs and never submits session pricing
+  ---
+  duration_ms: 0.150834
+  type: 'test'
+  location: '[repo]/work/ev-quotes-arrival-red.test.mjs:18:1'
+  failureType: 'testCodeFailure'
+  error: 'resolve is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    Object.resolve (file://[repo]/work/ev-quotes-arrival-red.test.mjs:12:1288)
+    file://[repo]/work/ev-quotes-arrival-red.test.mjs:18:245
+    harness (file://[repo]/work/ev-quotes-arrival-red.test.mjs:12:1218)
+    TestContext.<anonymous> (file://[repo]/work/ev-quotes-arrival-red.test.mjs:18:201)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: editing a derived arrival value removes its paired assumption while keeping the new manual entry
+not ok 6 - editing a derived arrival value removes its paired assumption while keeping the new manual entry
+  ---
+  duration_ms: 0.224875
+  type: 'test'
+  location: '[repo]/work/ev-quotes-arrival-red.test.mjs:19:1'
+  failureType: 'testCodeFailure'
+  error: 'resolve is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    Object.resolve (file://[repo]/work/ev-quotes-arrival-red.test.mjs:12:1288)
+    file://[repo]/work/ev-quotes-arrival-red.test.mjs:19:153
+    harness (file://[repo]/work/ev-quotes-arrival-red.test.mjs:12:1218)
+    TestContext.<anonymous> (file://[repo]/work/ev-quotes-arrival-red.test.mjs:19:109)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: refreshing a successful arrival clears previous derived fields before unknown, cancellation and edited pending result
+not ok 7 - refreshing a successful arrival clears previous derived fields before unknown, cancellation and edited pending result
+  ---
+  duration_ms: 0.244292
+  type: 'test'
+  location: '[repo]/work/ev-quotes-arrival-red.test.mjs:21:1'
+  failureType: 'testCodeFailure'
+  error: 'resolve is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    Object.resolve (file://[repo]/work/ev-quotes-arrival-red.test.mjs:12:1288)
+    file://[repo]/work/ev-quotes-arrival-red.test.mjs:21:231
+    harness (file://[repo]/work/ev-quotes-arrival-red.test.mjs:12:1218)
+    TestContext.<anonymous> (file://[repo]/work/ev-quotes-arrival-red.test.mjs:21:189)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 0
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 47.372542

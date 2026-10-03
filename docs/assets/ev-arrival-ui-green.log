@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: capture uses the exact independently discovered break and detached original journey only
+ok 1 - capture uses the exact independently discovered break and detached original journey only
+  ---
+  duration_ms: 10.671166
+  type: 'test'
+  ...
+# Subtest: missing advanced EV road, duplicates, mismatched point and existing purchases do not construct requests
+ok 2 - missing advanced EV road, duplicates, mismatched point and existing purchases do not construct requests
+  ---
+  duration_ms: 1.107792
+  type: 'test'
+  ...
+# Subtest: validated result retains compact date and zone and exact Wh SOC with minute precision
+ok 3 - validated result retains compact date and zone and exact Wh SOC with minute precision
+  ---
+  duration_ms: 0.663166
+  type: 'test'
+  ...
+# Subtest: mismatched, expired, future, invalid clock, rounded SOC and unknown results cannot supply inputs
+ok 4 - mismatched, expired, future, invalid clock, rounded SOC and unknown results cannot supply inputs
+  ---
+  duration_ms: 0.684083
+  type: 'test'
+  ...
+# Subtest: only explicit arrival action forecasts and sets battery/time without pricing, changing model, memberships or target
+ok 5 - only explicit arrival action forecasts and sets battery/time without pricing, changing model, memberships or target
+  ---
+  duration_ms: 13.155334
+  type: 'test'
+  ...
+# Subtest: nontrip station and required-purchase prerequisites have zero forecast or pricing calls
+ok 6 - nontrip station and required-purchase prerequisites have zero forecast or pricing calls
+  ---
+  duration_ms: 0.260667
+  type: 'test'
+  ...
+# Subtest: route changes, expiry and offline clear derived inputs and quote eligibility before reuse
+ok 7 - route changes, expiry and offline clear derived inputs and quote eligibility before reuse
+  ---
+  duration_ms: 1.3845
+  type: 'test'
+  ...
+# Subtest: edits, route changes, language redraw, offline and expired late responses cannot publish inputs
+ok 8 - edits, route changes, language redraw, offline and expired late responses cannot publish inputs
+  ---
+  duration_ms: 1.600375
+  type: 'test'
+  ...
+# Subtest: unknown and malformed arrival response leaves editable manual inputs and never submits session pricing
+ok 9 - unknown and malformed arrival response leaves editable manual inputs and never submits session pricing
+  ---
+  duration_ms: 0.459417
+  type: 'test'
+  ...
+# Subtest: editing a derived arrival value removes its paired assumption while keeping the new manual entry
+ok 10 - editing a derived arrival value removes its paired assumption while keeping the new manual entry
+  ---
+  duration_ms: 0.285708
+  type: 'test'
+  ...
+# Subtest: refreshing a successful arrival clears previous derived fields before unknown, cancellation and edited pending result
+ok 11 - refreshing a successful arrival clears previous derived fields before unknown, cancellation and edited pending result
+  ---
+  duration_ms: 1.391666
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 60.379459

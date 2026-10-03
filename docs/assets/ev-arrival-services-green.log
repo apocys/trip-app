@@ -1,0 +1,142 @@
+TAP version 13
+# Subtest: energy HTTP binds fresh server-owned ordered roads, keeps scope explicit and calls no paid provider
+ok 1 - energy HTTP binds fresh server-owned ordered roads, keeps scope explicit and calls no paid provider
+  ---
+  duration_ms: 251.692084
+  type: 'test'
+  ...
+# Subtest: energy endpoint rejects oversize bodies and uses the existing API request limit
+ok 2 - energy endpoint rejects oversize bodies and uses the existing API request limit
+  ---
+  duration_ms: 33.701083
+  type: 'test'
+  ...
+# Subtest: EV arrival HTTP uses genuine private road legs and timetable without pricing or publishing a session
+ok 3 - EV arrival HTTP uses genuine private road legs and timetable without pricing or publishing a session
+  ---
+  duration_ms: 309.529625
+  type: 'test'
+  ...
+# Subtest: EV arrival endpoint preserves bounded body, malformed JSON and API rate controls
+ok 4 - EV arrival endpoint preserves bounded body, malformed JSON and API rate controls
+  ---
+  duration_ms: 50.657791
+  type: 'test'
+  ...
+# Subtest: private road arrival returns exact SOC and charging clock without target rest, destination or budget ranking
+ok 5 - private road arrival returns exact SOC and charging clock without target rest, destination or budget ranking
+  ---
+  duration_ms: 84.737625
+  type: 'test'
+  ...
+# Subtest: target window waiting and overhead advance charging start but never count target rest
+ok 6 - target window waiting and overhead advance charging start but never count target rest
+  ---
+  duration_ms: 104.057958
+  type: 'test'
+  ...
+# Subtest: per-leg ceil Wh and actual prior pause clocks are preserved
+ok 7 - per-leg ceil Wh and actual prior pause clocks are preserved
+  ---
+  duration_ms: 11.550209
+  type: 'test'
+  ...
+# Subtest: previous dated overnight and reviewed meal constraints remain in the prefix
+ok 8 - previous dated overnight and reviewed meal constraints remain in the prefix
+  ---
+  duration_ms: 191.882167
+  type: 'test'
+  ...
+# Subtest: reserve and driving limits fail closed before target rest can reset them
+ok 9 - reserve and driving limits fail closed before target rest can reset them
+  ---
+  duration_ms: 32.174084
+  type: 'test'
+  ...
+# Subtest: unknown departure, counters, prefix rests and DST clocks never receive defaults
+ok 10 - unknown departure, counters, prefix rests and DST clocks never receive defaults
+  ---
+  duration_ms: 103.401833
+  type: 'test'
+  ...
+# Subtest: nonterminating SOC stays incomplete while minute tariff input preserves the exact forecast clock
+ok 11 - nonterminating SOC stays incomplete while minute tariff input preserves the exact forecast clock
+  ---
+  duration_ms: 3.151583
+  type: 'test'
+  ...
+# Subtest: complete final road and structural request are validated before detaching prefix
+ok 12 - complete final road and structural request are validated before detaching prefix
+  ---
+  duration_ms: 2.905875
+  type: 'test'
+  ...
+# Subtest: valid posttarget unknown clocks and impossible destination constraints cannot rewrite prefix
+ok 13 - valid posttarget unknown clocks and impossible destination constraints cannot rewrite prefix
+  ---
+  duration_ms: 3.914458
+  type: 'test'
+  ...
+# Subtest: expired or inconsistent private road and clock expiry cannot become a forecast
+ok 14 - expired or inconsistent private road and clock expiry cannot become a forecast
+  ---
+  duration_ms: 4.125083
+  type: 'test'
+  ...
+# Subtest: SOC endpoints and exact finite decimal capacity ratios are conserved without rounding
+ok 15 - SOC endpoints and exact finite decimal capacity ratios are conserved without rounding
+  ---
+  duration_ms: 6.660459
+  type: 'test'
+  ...
+# Subtest: prefix unknown costs do not claim prices or make exact clocks unavailable
+ok 16 - prefix unknown costs do not claim prices or make exact clocks unavailable
+  ---
+  duration_ms: 1.326666
+  type: 'test'
+  ...
+# Subtest: midnight and daylight-saving transition clocks use the actual charging instant local date
+ok 17 - midnight and daylight-saving transition clocks use the actual charging instant local date
+  ---
+  duration_ms: 70.451708
+  type: 'test'
+  ...
+# Subtest: unknown previous stay booking or dates stay incomplete and conflicting party stays infeasible
+ok 18 - unknown previous stay booking or dates stay incomplete and conflicting party stays infeasible
+  ---
+  duration_ms: 8.505708
+  type: 'test'
+  ...
+# Subtest: full source expiry is retained even when shorter than route fetched lifetime
+ok 19 - full source expiry is retained even when shorter than route fetched lifetime
+  ---
+  duration_ms: 1.294708
+  type: 'test'
+  ...
+# Subtest: joint HTTP enforces timing and driving on server-owned roads without a paid request
+ok 20 - joint HTTP enforces timing and driving on server-owned roads without a paid request
+  ---
+  duration_ms: 393.297041
+  type: 'test'
+  ...
+# Subtest: joint endpoint keeps the existing body and rate limits
+ok 21 - joint endpoint keeps the existing body and rate limits
+  ---
+  duration_ms: 14.063333
+  type: 'test'
+  ...
+# Subtest: arrival windows constrain the actual HTTP joint search, including purchase time and uncredited waiting
+ok 22 - arrival windows constrain the actual HTTP joint search, including purchase time and uncredited waiting
+  ---
+  duration_ms: 318.612458
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1184.264584
