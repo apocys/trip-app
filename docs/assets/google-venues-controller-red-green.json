@@ -1,0 +1,49 @@
+{
+  "testOnly": true,
+  "scope": "Genuine failing assertions before boundary repairs, not fixture SDK or live Google evidence.",
+  "backend": {
+    "name": "Custom static roots must reject mappings inside served directories",
+    "redTests": 18,
+    "redPass": 17,
+    "redFail": 1,
+    "greenTests": 18,
+    "assertion": "unsafe private mapping in custom served public directory was accepted",
+    "redLogSha256": "1cf75603f0b5dba2a302d7f097a46b89d1e896308733efb94183e66d44bef89c",
+    "greenLogSha256": "f65ec0eb3cd516170739ad2ad95ff1abbc989e84a679c21dd786cb258e2e71ff"
+  },
+  "controller": [
+    {
+      "name": "Queued old dialog close must not clear a reopened view",
+      "red": "0/2 audit regressions pass before fix",
+      "green": "14/14 frontend tests pass",
+      "redLogSha256": "67452741fc3b342349ca1f363cdc5be833f019091469bb583fa436d6df4b407f",
+      "greenLogSha256": "a577041073febed3f618f2349edeaddd7adf3050955527696a5cdb01c38148bc"
+    },
+    {
+      "name": "Ready reply must match requested venue and expire within120seconds",
+      "red": "Wrong-source ready accepted; excessive expiry accepted",
+      "bindingRedLogSha256": "550ea903f5ff12f0819a86fabb6ffaebc84fda1675beebd64d01f5cc56bec8ac",
+      "auditRedLogSha256": "67452741fc3b342349ca1f363cdc5be833f019091469bb583fa436d6df4b407f",
+      "green": "14/14 frontend tests pass"
+    }
+  ],
+  "visual": {
+    "initial": 88,
+    "initialVerdict": "revise",
+    "finding": "Mobile sheet scrolling hid Close or left fallback below viewport",
+    "repair": "Separate header/footer and scrolling body, no provider overlay",
+    "final": 94,
+    "finalVerdict": "pass"
+  },
+  "http": {
+    "name": "Maximum canonical multilingual source names/addresses must fit the HTTP envelope",
+    "redTests": 6,
+    "redPass": 5,
+    "redFail": 1,
+    "redAssertion": "413 !==200 for valid UTF8 descriptor",
+    "repair": "Bounded4096bytes, unchanged exact field lengths; oversized5000byte input still413",
+    "greenTests": 6,
+    "redLogSha256": "559a967654d86267d8233a2b44574e660e6116245613ed30a7a72e4eaddc5ecb",
+    "greenLogSha256": "f994750d55504e87858f2bc5c196f7a1b0c0c71f679551d20e4f18b463055526"
+  }
+}

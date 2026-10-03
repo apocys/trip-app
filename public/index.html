@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="/live-planner.css"><link rel="stylesheet" href="/trip-stops.css"><link rel="stylesheet" href="/meal-agenda.css"><link rel="stylesheet" href="/restaurant-search.css"><link rel="stylesheet" href="/trip-schedule.css"><link rel="stylesheet" href="/energy-plan.css"><link rel="stylesheet" href="/trip-expenses.css">
   <link rel="stylesheet" href="/driving-map.css"><link rel="stylesheet" href="/driving.css">
   <link rel="stylesheet" href="/break-reminder.css">
-  <link rel="stylesheet" href="/traveller-profile.css"><link rel="stylesheet" href="/trip-input-review.css"><link rel="stylesheet" href="/trip-source-preparation.css"><link rel="stylesheet" href="/trip-interface.css">
+  <link rel="stylesheet" href="/traveller-profile.css"><link rel="stylesheet" href="/trip-input-review.css"><link rel="stylesheet" href="/trip-source-preparation.css"><link rel="stylesheet" href="/trip-interface.css"><link rel="stylesheet" href="/google-venue-details.css">
   <script type="module" src="/app.js"></script>
 </head>
 <body data-planning-mode="precise" data-view="planner">
@@ -80,6 +80,7 @@
     <section id="driving-ui" aria-label="Driving navigation" hidden></section>
   </main>
   <aside id="notifications-panel" class="notifications-panel" aria-label="Notifications" hidden><div class="panel-heading"><h2 data-i18n="notifications">Notifications</h2><button id="notifications-close" class="round-button" type="button" aria-label="Close notifications"><span data-icon="close"></span></button></div><div id="notification-items" aria-live="polite"></div><div class="notification-settings"><button id="enable-notifications" type="button" class="secondary-button"><span data-icon="bell"></span><span data-i18n="enableNotifications">Enable alerts</span></button><button id="native-reminder" type="button" class="secondary-button" hidden><span data-icon="clock"></span><span data-i18n="remindMe">Remind me</span></button><button id="native-clear-reminder" type="button" class="secondary-button" hidden><span data-icon="close"></span><span data-i18n="clearReminder">Clear reminder</span></button><button id="clear-notifications" class="text-button" type="button" data-i18n="clearNotifications">Clear</button></div></aside>
+  <dialog id="google-venue-dialog" aria-labelledby="google-venue-title"></dialog>
   <dialog id="trip-source-dialog" aria-labelledby="trip-source-title"></dialog>
   <dialog id="trip-input-review-dialog" aria-labelledby="trip-input-review-title"></dialog>
   <dialog id="traveller-profile-dialog" aria-labelledby="traveller-profile-title"></dialog>

@@ -1,0 +1,1974 @@
+{
+  "status": "pass",
+  "checkedAt": "2026-10-03T06:35:34.099Z",
+  "cache": "miloroute-shell-v99",
+  "shellAssetCount": 147,
+  "assets": [
+    {
+      "url": "/google-venue-link.mjs",
+      "sha256": "083be05c4ce95bb0e14f9af95ae3229631e7e59304ece3dbe04ff250c5b6d94d",
+      "bytes": 1318,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "083be05c4ce95bb0e14f9af95ae3229631e7e59304ece3dbe04ff250c5b6d94d"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "083be05c4ce95bb0e14f9af95ae3229631e7e59304ece3dbe04ff250c5b6d94d"
+      }
+    },
+    {
+      "url": "/google-venue-details-ui.mjs",
+      "sha256": "2d4b403c6ca462133da6f2241a116d72612a0977c34ea70e7fdb78ecd4c3ee75",
+      "bytes": 8464,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "2d4b403c6ca462133da6f2241a116d72612a0977c34ea70e7fdb78ecd4c3ee75"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "2d4b403c6ca462133da6f2241a116d72612a0977c34ea70e7fdb78ecd4c3ee75"
+      }
+    },
+    {
+      "url": "/google-venue-details-i18n.mjs",
+      "sha256": "d9ff2875d4985e152e441a492aea032c95fae8fb97818c19ed5483938fb44c24",
+      "bytes": 1952,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "d9ff2875d4985e152e441a492aea032c95fae8fb97818c19ed5483938fb44c24"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "d9ff2875d4985e152e441a492aea032c95fae8fb97818c19ed5483938fb44c24"
+      }
+    },
+    {
+      "url": "/google-venue-details.css",
+      "sha256": "99d23e38f2cecb433c159c2dfb54233637c963cec6a525672bb090c3571fda5a",
+      "bytes": 2897,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "99d23e38f2cecb433c159c2dfb54233637c963cec6a525672bb090c3571fda5a"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "99d23e38f2cecb433c159c2dfb54233637c963cec6a525672bb090c3571fda5a"
+      }
+    },
+    {
+      "url": "/google-venue-frame.js",
+      "sha256": "6908307f2d30f27847dca1aae0a525419016b1d6c3ac67301964c16705f9a61a",
+      "bytes": 4749,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "6908307f2d30f27847dca1aae0a525419016b1d6c3ac67301964c16705f9a61a"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "6908307f2d30f27847dca1aae0a525419016b1d6c3ac67301964c16705f9a61a"
+      }
+    },
+    {
+      "url": "/trip-interface-ui.mjs",
+      "sha256": "3db3e7b028cbf8c141713647330d6c270eed836fe9ba08f7c504a1b3f5585257",
+      "bytes": 2717,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "3db3e7b028cbf8c141713647330d6c270eed836fe9ba08f7c504a1b3f5585257"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "3db3e7b028cbf8c141713647330d6c270eed836fe9ba08f7c504a1b3f5585257"
+      }
+    },
+    {
+      "url": "/trip-interface-i18n.mjs",
+      "sha256": "0ccb2dc1d5317b41040b66bbcc94c13ff8b1ed38267162a8584cc294687c898a",
+      "bytes": 375,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "0ccb2dc1d5317b41040b66bbcc94c13ff8b1ed38267162a8584cc294687c898a"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "0ccb2dc1d5317b41040b66bbcc94c13ff8b1ed38267162a8584cc294687c898a"
+      }
+    },
+    {
+      "url": "/trip-interface.css",
+      "sha256": "37451a5aaead97ab8098bfc23ee1216da5b483e538f3cc29b8dcf245c71f67c6",
+      "bytes": 1744,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "37451a5aaead97ab8098bfc23ee1216da5b483e538f3cc29b8dcf245c71f67c6"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "37451a5aaead97ab8098bfc23ee1216da5b483e538f3cc29b8dcf245c71f67c6"
+      }
+    },
+    {
+      "url": "/easy-hotel-drafts.mjs",
+      "sha256": "8503660f3813862ec0f4b7b19971f187cd593db9d1fb2c23379b233b30f6ea91",
+      "bytes": 12148,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "8503660f3813862ec0f4b7b19971f187cd593db9d1fb2c23379b233b30f6ea91"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "8503660f3813862ec0f4b7b19971f187cd593db9d1fb2c23379b233b30f6ea91"
+      }
+    },
+    {
+      "url": "/easy-trip-drafts.mjs",
+      "sha256": "a46731300fc1679537a8b8510314311727d391939253c33bb36f5e5012e3bd0b",
+      "bytes": 23161,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "a46731300fc1679537a8b8510314311727d391939253c33bb36f5e5012e3bd0b"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "a46731300fc1679537a8b8510314311727d391939253c33bb36f5e5012e3bd0b"
+      }
+    },
+    {
+      "url": "/meal-source-preparation.mjs",
+      "sha256": "cee6e5305998fe8278c08b71332e8b2e75b51ccceca0fa24552fe3f22ed05f44",
+      "bytes": 10019,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "cee6e5305998fe8278c08b71332e8b2e75b51ccceca0fa24552fe3f22ed05f44"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "cee6e5305998fe8278c08b71332e8b2e75b51ccceca0fa24552fe3f22ed05f44"
+      }
+    },
+    {
+      "url": "/stay-source-preparation.mjs",
+      "sha256": "25b018ac801bdbe23f9b81d58e6e0011590ac30fa7c1a6a5a7f66bd90a49fb53",
+      "bytes": 11211,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "25b018ac801bdbe23f9b81d58e6e0011590ac30fa7c1a6a5a7f66bd90a49fb53"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "25b018ac801bdbe23f9b81d58e6e0011590ac30fa7c1a6a5a7f66bd90a49fb53"
+      }
+    },
+    {
+      "url": "/energy-source-preparation.mjs",
+      "sha256": "0a99f8f22aeec2ffb6cefd0e4b406d8ea44f7c6e89b532927c28faebb88963be",
+      "bytes": 9206,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "0a99f8f22aeec2ffb6cefd0e4b406d8ea44f7c6e89b532927c28faebb88963be"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "0a99f8f22aeec2ffb6cefd0e4b406d8ea44f7c6e89b532927c28faebb88963be"
+      }
+    },
+    {
+      "url": "/trip-source-preparation-ui.mjs",
+      "sha256": "89e87cd827dd0f772cf2ceb2fadf863725317763ec8aea2aa2773524656ebe76",
+      "bytes": 30763,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "89e87cd827dd0f772cf2ceb2fadf863725317763ec8aea2aa2773524656ebe76"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "89e87cd827dd0f772cf2ceb2fadf863725317763ec8aea2aa2773524656ebe76"
+      }
+    },
+    {
+      "url": "/trip-source-preparation-i18n.mjs",
+      "sha256": "c3c51f899f40a8931e65dc30dc015007036c42db5d339bcd8e575e7a49469b58",
+      "bytes": 9469,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "c3c51f899f40a8931e65dc30dc015007036c42db5d339bcd8e575e7a49469b58"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "c3c51f899f40a8931e65dc30dc015007036c42db5d339bcd8e575e7a49469b58"
+      }
+    },
+    {
+      "url": "/trip-source-preparation.css",
+      "sha256": "b8c2e2640ab0d7ea795b6cb2a5c6319b0cf8ee25d9fd5472d18f6390cfd6cd27",
+      "bytes": 4968,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "b8c2e2640ab0d7ea795b6cb2a5c6319b0cf8ee25d9fd5472d18f6390cfd6cd27"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "b8c2e2640ab0d7ea795b6cb2a5c6319b0cf8ee25d9fd5472d18f6390cfd6cd27"
+      }
+    },
+    {
+      "url": "/trip-input-review.mjs",
+      "sha256": "dea2f8f62fd59f7095da74a1ef4ba58e6c432aa61654a873cc472d773bb4ca06",
+      "bytes": 7888,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "dea2f8f62fd59f7095da74a1ef4ba58e6c432aa61654a873cc472d773bb4ca06"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "dea2f8f62fd59f7095da74a1ef4ba58e6c432aa61654a873cc472d773bb4ca06"
+      }
+    },
+    {
+      "url": "/trip-input-review-ui.mjs",
+      "sha256": "590b6d8de98a3b083caac415461f215a95df413e3a9da54e7415261c18d469f1",
+      "bytes": 11733,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "590b6d8de98a3b083caac415461f215a95df413e3a9da54e7415261c18d469f1"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "590b6d8de98a3b083caac415461f215a95df413e3a9da54e7415261c18d469f1"
+      }
+    },
+    {
+      "url": "/trip-input-review-i18n.mjs",
+      "sha256": "987e304843ada5841e7ad9bcbd6ac8219a0660881eea1ec73f7d2531c87c8001",
+      "bytes": 3714,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "987e304843ada5841e7ad9bcbd6ac8219a0660881eea1ec73f7d2531c87c8001"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "987e304843ada5841e7ad9bcbd6ac8219a0660881eea1ec73f7d2531c87c8001"
+      }
+    },
+    {
+      "url": "/trip-input-review.css",
+      "sha256": "d742136561b0f4adb1f53f8729ec66348b8e019d854b82e84bcbad5063597526",
+      "bytes": 4528,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "d742136561b0f4adb1f53f8729ec66348b8e019d854b82e84bcbad5063597526"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "d742136561b0f4adb1f53f8729ec66348b8e019d854b82e84bcbad5063597526"
+      }
+    },
+    {
+      "url": "/trip-meals.mjs",
+      "sha256": "d600ecf5482a73072e7fcda8e5a63884ed1ae7ff6e743eaa569d766f282caf6b",
+      "bytes": 8759,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "d600ecf5482a73072e7fcda8e5a63884ed1ae7ff6e743eaa569d766f282caf6b"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "d600ecf5482a73072e7fcda8e5a63884ed1ae7ff6e743eaa569d766f282caf6b"
+      }
+    },
+    {
+      "url": "/shared/road-sphere.mjs",
+      "sha256": "43639f14e2f0b34828e58bcbcd8854843a9db8a72f8fd0889c09dfd8b181fb68",
+      "bytes": 504,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "43639f14e2f0b34828e58bcbcd8854843a9db8a72f8fd0889c09dfd8b181fb68"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "43639f14e2f0b34828e58bcbcd8854843a9db8a72f8fd0889c09dfd8b181fb68"
+      }
+    },
+    {
+      "url": "/meal-road-position.mjs",
+      "sha256": "f5fa96ad96611273f6ffc8d0727ab6708031dcadf02f9cbc3f0e4a7739b590a8",
+      "bytes": 7234,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "f5fa96ad96611273f6ffc8d0727ab6708031dcadf02f9cbc3f0e4a7739b590a8"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "f5fa96ad96611273f6ffc8d0727ab6708031dcadf02f9cbc3f0e4a7739b590a8"
+      }
+    },
+    {
+      "url": "/shared/road-stops.mjs",
+      "sha256": "c217bc7057458aaecfa7b84483cc9eb02b9b5ae5bbbe4c2ec83955625fd0a9e1",
+      "bytes": 10632,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "c217bc7057458aaecfa7b84483cc9eb02b9b5ae5bbbe4c2ec83955625fd0a9e1"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "c217bc7057458aaecfa7b84483cc9eb02b9b5ae5bbbe4c2ec83955625fd0a9e1"
+      }
+    },
+    {
+      "url": "/restaurant-cards.mjs",
+      "sha256": "bb0fab7205fd8102a86a28cf2d61352dfb9394da7882b036a1cd7b40326938a4",
+      "bytes": 3570,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "bb0fab7205fd8102a86a28cf2d61352dfb9394da7882b036a1cd7b40326938a4"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "bb0fab7205fd8102a86a28cf2d61352dfb9394da7882b036a1cd7b40326938a4"
+      }
+    },
+    {
+      "url": "/meal-road-search.mjs",
+      "sha256": "ab79741b56c6768366e1b6ea4c8bb1fd2fc895499a0b760eb8ba5f97d28f0140",
+      "bytes": 6511,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "ab79741b56c6768366e1b6ea4c8bb1fd2fc895499a0b760eb8ba5f97d28f0140"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "ab79741b56c6768366e1b6ea4c8bb1fd2fc895499a0b760eb8ba5f97d28f0140"
+      }
+    },
+    {
+      "url": "/meal-road-search-ui.mjs",
+      "sha256": "588ff520b432b395b38277b22b6d2899fd30c6bda7b8efaa1916d4b518623cc3",
+      "bytes": 19726,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "588ff520b432b395b38277b22b6d2899fd30c6bda7b8efaa1916d4b518623cc3"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "588ff520b432b395b38277b22b6d2899fd30c6bda7b8efaa1916d4b518623cc3"
+      }
+    },
+    {
+      "url": "/meal-road-search-i18n.mjs",
+      "sha256": "5fcd60563758f564e71b30eb0716db54b8f0810182dffdb7c05f23c80040c836",
+      "bytes": 2796,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "5fcd60563758f564e71b30eb0716db54b8f0810182dffdb7c05f23c80040c836"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "5fcd60563758f564e71b30eb0716db54b8f0810182dffdb7c05f23c80040c836"
+      }
+    },
+    {
+      "url": "/restaurant-search.mjs",
+      "sha256": "a5b0ec0108fac860d4fd029facc407c3e6069395b89477869559d74fcf5a34a6",
+      "bytes": 5689,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "a5b0ec0108fac860d4fd029facc407c3e6069395b89477869559d74fcf5a34a6"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "a5b0ec0108fac860d4fd029facc407c3e6069395b89477869559d74fcf5a34a6"
+      }
+    },
+    {
+      "url": "/restaurant-search-ui.mjs",
+      "sha256": "cb47f827920ac88aaa4e2d1f7ef9b23f07479b939424732e47a80358e1bf6a64",
+      "bytes": 8669,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "cb47f827920ac88aaa4e2d1f7ef9b23f07479b939424732e47a80358e1bf6a64"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "cb47f827920ac88aaa4e2d1f7ef9b23f07479b939424732e47a80358e1bf6a64"
+      }
+    },
+    {
+      "url": "/restaurant-search-i18n.mjs",
+      "sha256": "c0147e5bab12b917769d886077578daa56699a75ca9554da63ef47ec97a27193",
+      "bytes": 3257,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "c0147e5bab12b917769d886077578daa56699a75ca9554da63ef47ec97a27193"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "c0147e5bab12b917769d886077578daa56699a75ca9554da63ef47ec97a27193"
+      }
+    },
+    {
+      "url": "/restaurant-search.css",
+      "sha256": "d53a206dffb643574592414709dbc4b73e874c8e7aaaf77c46a9e49ac87f736a",
+      "bytes": 6188,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "d53a206dffb643574592414709dbc4b73e874c8e7aaaf77c46a9e49ac87f736a"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "d53a206dffb643574592414709dbc4b73e874c8e7aaaf77c46a9e49ac87f736a"
+      }
+    },
+    {
+      "url": "/meal-agenda.mjs",
+      "sha256": "b02deff7f6e0c90daea889fb12a698265e30f66bfbe6594e64f55d0384627c9a",
+      "bytes": 7488,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "b02deff7f6e0c90daea889fb12a698265e30f66bfbe6594e64f55d0384627c9a"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "b02deff7f6e0c90daea889fb12a698265e30f66bfbe6594e64f55d0384627c9a"
+      }
+    },
+    {
+      "url": "/meal-agenda-ui.mjs",
+      "sha256": "a5adc99ec66f0ea7bbc7182f4085d789a49dc09e554cac310b6638bb57d9aca5",
+      "bytes": 15232,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "a5adc99ec66f0ea7bbc7182f4085d789a49dc09e554cac310b6638bb57d9aca5"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "a5adc99ec66f0ea7bbc7182f4085d789a49dc09e554cac310b6638bb57d9aca5"
+      }
+    },
+    {
+      "url": "/meal-agenda-i18n.mjs",
+      "sha256": "6398eb9de57ae275b4d18daed0c5ea5094500364bb966a81b4f7a31474c1777d",
+      "bytes": 3350,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "6398eb9de57ae275b4d18daed0c5ea5094500364bb966a81b4f7a31474c1777d"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "6398eb9de57ae275b4d18daed0c5ea5094500364bb966a81b4f7a31474c1777d"
+      }
+    },
+    {
+      "url": "/meal-agenda.css",
+      "sha256": "a36a02e804bc65c9f69906b79e1a2f93462787fe86ab450cfa4fe5bf7eb23a47",
+      "bytes": 4465,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "a36a02e804bc65c9f69906b79e1a2f93462787fe86ab450cfa4fe5bf7eb23a47"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "a36a02e804bc65c9f69906b79e1a2f93462787fe86ab450cfa4fe5bf7eb23a47"
+      }
+    },
+    {
+      "url": "/traveller-profiles.mjs",
+      "sha256": "d797cbb5a6cff01057b48857e77fa31bd311d502da9c744485e55808652bf302",
+      "bytes": 5822,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "d797cbb5a6cff01057b48857e77fa31bd311d502da9c744485e55808652bf302"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "d797cbb5a6cff01057b48857e77fa31bd311d502da9c744485e55808652bf302"
+      }
+    },
+    {
+      "url": "/traveller-profile-ui.mjs",
+      "sha256": "afcfb000c0fd1ff1e2293ea491435d9ae7825ee349fa1ba42a6116347ac69d2d",
+      "bytes": 15577,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "afcfb000c0fd1ff1e2293ea491435d9ae7825ee349fa1ba42a6116347ac69d2d"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "afcfb000c0fd1ff1e2293ea491435d9ae7825ee349fa1ba42a6116347ac69d2d"
+      }
+    },
+    {
+      "url": "/traveller-profile-i18n.mjs",
+      "sha256": "4897abdd6977d4f9a1d653617a73e0727bb100b2c244f547b70af9f625b88b7a",
+      "bytes": 5446,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "4897abdd6977d4f9a1d653617a73e0727bb100b2c244f547b70af9f625b88b7a"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "4897abdd6977d4f9a1d653617a73e0727bb100b2c244f547b70af9f625b88b7a"
+      }
+    },
+    {
+      "url": "/traveller-profile.css",
+      "sha256": "fefb08626410add4b8bdeed22690d920c6add1e77ca4b1e691cbdb3b4d326e4d",
+      "bytes": 5804,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "fefb08626410add4b8bdeed22690d920c6add1e77ca4b1e691cbdb3b4d326e4d"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "fefb08626410add4b8bdeed22690d920c6add1e77ca4b1e691cbdb3b4d326e4d"
+      }
+    },
+    {
+      "url": "/google-reviews.mjs",
+      "sha256": "47aaae848ce91f1ca9932f864fc978f7d0f9a82ff82ed1e7cdd6b647e40c299a",
+      "bytes": 1526,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "47aaae848ce91f1ca9932f864fc978f7d0f9a82ff82ed1e7cdd6b647e40c299a"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "47aaae848ce91f1ca9932f864fc978f7d0f9a82ff82ed1e7cdd6b647e40c299a"
+      }
+    },
+    {
+      "url": "/charging-journeys.mjs",
+      "sha256": "a2e9434792f8bb0bfdf19ef8ace278576b20e93d572487203a60009c5bce1d51",
+      "bytes": 10549,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "a2e9434792f8bb0bfdf19ef8ace278576b20e93d572487203a60009c5bce1d51"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "a2e9434792f8bb0bfdf19ef8ace278576b20e93d572487203a60009c5bce1d51"
+      }
+    },
+    {
+      "url": "/charging-journeys-ui.mjs",
+      "sha256": "11a13b28330fa6681899d244a0a4631c53ad9d6d107387438ff9ff6dafc1ed17",
+      "bytes": 14204,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "11a13b28330fa6681899d244a0a4631c53ad9d6d107387438ff9ff6dafc1ed17"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "11a13b28330fa6681899d244a0a4631c53ad9d6d107387438ff9ff6dafc1ed17"
+      }
+    },
+    {
+      "url": "/charging-journeys-i18n.mjs",
+      "sha256": "d63f1a2c11166af02202bc42eec03762dee1be941c3d318f3713deb57ac96dbe",
+      "bytes": 2706,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "d63f1a2c11166af02202bc42eec03762dee1be941c3d318f3713deb57ac96dbe"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "d63f1a2c11166af02202bc42eec03762dee1be941c3d318f3713deb57ac96dbe"
+      }
+    },
+    {
+      "url": "/automatic-trip-assessment.mjs",
+      "sha256": "decbe98eb6cd0c97c33dddd4e77310a069ab9b0eec1077d06f515129a49bc33f",
+      "bytes": 3374,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "decbe98eb6cd0c97c33dddd4e77310a069ab9b0eec1077d06f515129a49bc33f"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "decbe98eb6cd0c97c33dddd4e77310a069ab9b0eec1077d06f515129a49bc33f"
+      }
+    },
+    {
+      "url": "/automatic-trip-journeys.mjs",
+      "sha256": "adf0c57f4a4ffb6144800e523f8c14f124870c9fc882090af142ae3a1b348175",
+      "bytes": 21078,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "adf0c57f4a4ffb6144800e523f8c14f124870c9fc882090af142ae3a1b348175"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "adf0c57f4a4ffb6144800e523f8c14f124870c9fc882090af142ae3a1b348175"
+      }
+    },
+    {
+      "url": "/joint-trip-journeys.mjs",
+      "sha256": "0c3176c8ee00c2c597c095f6d2cb098edd66cd15c3e94cab55502787355f5a51",
+      "bytes": 10984,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "0c3176c8ee00c2c597c095f6d2cb098edd66cd15c3e94cab55502787355f5a51"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "0c3176c8ee00c2c597c095f6d2cb098edd66cd15c3e94cab55502787355f5a51"
+      }
+    },
+    {
+      "url": "/fuel-purchases.mjs",
+      "sha256": "d70cc549c55f5b274c17b807ad678193d0f98c4ca1b1128748d0253d2d42e005",
+      "bytes": 68,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "d70cc549c55f5b274c17b807ad678193d0f98c4ca1b1128748d0253d2d42e005"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "d70cc549c55f5b274c17b807ad678193d0f98c4ca1b1128748d0253d2d42e005"
+      }
+    },
+    {
+      "url": "/shared/fuel-purchases.mjs",
+      "sha256": "0436e8ee0ed4aa789e42dba23482de6398e1ec9f6450d665f6cee27621071a98",
+      "bytes": 7911,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "0436e8ee0ed4aa789e42dba23482de6398e1ec9f6450d665f6cee27621071a98"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "0436e8ee0ed4aa789e42dba23482de6398e1ec9f6450d665f6cee27621071a98"
+      }
+    },
+    {
+      "url": "/fuel-split.mjs",
+      "sha256": "cd0f6d39c0bb0690b74efe132c1359c40e1a35762eec6081e1524fb73790a74e",
+      "bytes": 151,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "cd0f6d39c0bb0690b74efe132c1359c40e1a35762eec6081e1524fb73790a74e"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "cd0f6d39c0bb0690b74efe132c1359c40e1a35762eec6081e1524fb73790a74e"
+      }
+    },
+    {
+      "url": "/shared/fuel-split.mjs",
+      "sha256": "f015eaa59d69ceaf4d14a168b68614daa60666b843723a257285e117faee2861",
+      "bytes": 3967,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "f015eaa59d69ceaf4d14a168b68614daa60666b843723a257285e117faee2861"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "f015eaa59d69ceaf4d14a168b68614daa60666b843723a257285e117faee2861"
+      }
+    },
+    {
+      "url": "/break-reminder-ui.mjs",
+      "sha256": "2eb08c0613373647297eea6717a4badf042bbbd8795697dc9948ba161f8a4069",
+      "bytes": 7115,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "2eb08c0613373647297eea6717a4badf042bbbd8795697dc9948ba161f8a4069"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "2eb08c0613373647297eea6717a4badf042bbbd8795697dc9948ba161f8a4069"
+      }
+    },
+    {
+      "url": "/break-reminder-i18n.mjs",
+      "sha256": "1852e31e3dca446f3faa2c5091855a3fb54d56f1aeb90305bb5a93e3d2d8eea6",
+      "bytes": 1093,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "1852e31e3dca446f3faa2c5091855a3fb54d56f1aeb90305bb5a93e3d2d8eea6"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "1852e31e3dca446f3faa2c5091855a3fb54d56f1aeb90305bb5a93e3d2d8eea6"
+      }
+    },
+    {
+      "url": "/break-reminder.css",
+      "sha256": "fe9242144adbfd5aa4d949ae5e4a91138d4c28aac5d35b29ff6f509af849e10d",
+      "bytes": 3478,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "fe9242144adbfd5aa4d949ae5e4a91138d4c28aac5d35b29ff6f509af849e10d"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "fe9242144adbfd5aa4d949ae5e4a91138d4c28aac5d35b29ff6f509af849e10d"
+      }
+    },
+    {
+      "url": "/trip-expenses.mjs",
+      "sha256": "0bee61e27d05dffebf65837e8010b12010b5a28cca96a916fd13d1301b9468c8",
+      "bytes": 1450,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "0bee61e27d05dffebf65837e8010b12010b5a28cca96a916fd13d1301b9468c8"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "0bee61e27d05dffebf65837e8010b12010b5a28cca96a916fd13d1301b9468c8"
+      }
+    },
+    {
+      "url": "/trip-expenses-ui.mjs",
+      "sha256": "2fc855f70a1be82f4504af1c16db684c4428cb594b34bc65c77cde1b980c1a20",
+      "bytes": 3975,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "2fc855f70a1be82f4504af1c16db684c4428cb594b34bc65c77cde1b980c1a20"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "2fc855f70a1be82f4504af1c16db684c4428cb594b34bc65c77cde1b980c1a20"
+      }
+    },
+    {
+      "url": "/trip-expenses-i18n.mjs",
+      "sha256": "cee7720108202742a508a2f52d59359696dba01c02b2d01a8c99b0ac6b145ff5",
+      "bytes": 674,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "cee7720108202742a508a2f52d59359696dba01c02b2d01a8c99b0ac6b145ff5"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "cee7720108202742a508a2f52d59359696dba01c02b2d01a8c99b0ac6b145ff5"
+      }
+    },
+    {
+      "url": "/trip-expenses.css",
+      "sha256": "1a8dd6c9bf8c48c304197a67e75272ebda2d5f240355b925c2ee98e190298c5c",
+      "bytes": 1916,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "1a8dd6c9bf8c48c304197a67e75272ebda2d5f240355b925c2ee98e190298c5c"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "1a8dd6c9bf8c48c304197a67e75272ebda2d5f240355b925c2ee98e190298c5c"
+      }
+    },
+    {
+      "url": "/fuel-journeys.mjs",
+      "sha256": "ef325f4618f56642f441c8f2783d60e1fd0b868732f29f3e6617ffdbae30d821",
+      "bytes": 20499,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "ef325f4618f56642f441c8f2783d60e1fd0b868732f29f3e6617ffdbae30d821"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "ef325f4618f56642f441c8f2783d60e1fd0b868732f29f3e6617ffdbae30d821"
+      }
+    },
+    {
+      "url": "/fuel-journeys-ui.mjs",
+      "sha256": "68f259e2d45fe8763d0123b127e14a1024ea59f69cb9f8aaaaca88657ded83f0",
+      "bytes": 20548,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "68f259e2d45fe8763d0123b127e14a1024ea59f69cb9f8aaaaca88657ded83f0"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "68f259e2d45fe8763d0123b127e14a1024ea59f69cb9f8aaaaca88657ded83f0"
+      }
+    },
+    {
+      "url": "/fuel-journeys-i18n.mjs",
+      "sha256": "3f76eedec1c02bae736ea3f8eb6a931a0355de4005da9feb0d99f97603de5c41",
+      "bytes": 4456,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "3f76eedec1c02bae736ea3f8eb6a931a0355de4005da9feb0d99f97603de5c41"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "3f76eedec1c02bae736ea3f8eb6a931a0355de4005da9feb0d99f97603de5c41"
+      }
+    },
+    {
+      "url": "/fuel-journeys.css",
+      "sha256": "3778dd8ae83e7722599af3a23e615dc1c01178157965052c7317a5f5a6d331b1",
+      "bytes": 4988,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "3778dd8ae83e7722599af3a23e615dc1c01178157965052c7317a5f5a6d331b1"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "3778dd8ae83e7722599af3a23e615dc1c01178157965052c7317a5f5a6d331b1"
+      }
+    },
+    {
+      "url": "/overnight-journeys.mjs",
+      "sha256": "5412364e07ef04f8635416db6d62cfec187300a63f5983ce04a1f708288d4c93",
+      "bytes": 18651,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "5412364e07ef04f8635416db6d62cfec187300a63f5983ce04a1f708288d4c93"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "5412364e07ef04f8635416db6d62cfec187300a63f5983ce04a1f708288d4c93"
+      }
+    },
+    {
+      "url": "/overnight-journeys-ui.mjs",
+      "sha256": "c1f5f46f29d8af0d1d471f1feba3a4a9964664ff9f7d44fd37f7a958b4424c93",
+      "bytes": 41112,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "c1f5f46f29d8af0d1d471f1feba3a4a9964664ff9f7d44fd37f7a958b4424c93"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "c1f5f46f29d8af0d1d471f1feba3a4a9964664ff9f7d44fd37f7a958b4424c93"
+      }
+    },
+    {
+      "url": "/overnight-journeys-i18n.mjs",
+      "sha256": "4c5458332064474bc7cf48d366202004713d85db64a502f2b5e2503de79d65a9",
+      "bytes": 7047,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "4c5458332064474bc7cf48d366202004713d85db64a502f2b5e2503de79d65a9"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "4c5458332064474bc7cf48d366202004713d85db64a502f2b5e2503de79d65a9"
+      }
+    },
+    {
+      "url": "/overnight-journeys.css",
+      "sha256": "a1efa60233dcb67cd2af4ba4547bf6e53db169c64b05951df4104edc19ea1f62",
+      "bytes": 3932,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "a1efa60233dcb67cd2af4ba4547bf6e53db169c64b05951df4104edc19ea1f62"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "a1efa60233dcb67cd2af4ba4547bf6e53db169c64b05951df4104edc19ea1f62"
+      }
+    },
+    {
+      "url": "/overnight-alternatives.mjs",
+      "sha256": "adc0f163ab48332a03025ad31a0150dcc44e77b083f0de86176f4590dde1e125",
+      "bytes": 15575,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "adc0f163ab48332a03025ad31a0150dcc44e77b083f0de86176f4590dde1e125"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "adc0f163ab48332a03025ad31a0150dcc44e77b083f0de86176f4590dde1e125"
+      }
+    },
+    {
+      "url": "/overnight-alternatives-ui.mjs",
+      "sha256": "fcefe05214ed5db56d25381bbcf4a4f167db57b2c5bea812092bd78f08be0b25",
+      "bytes": 16164,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "fcefe05214ed5db56d25381bbcf4a4f167db57b2c5bea812092bd78f08be0b25"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "fcefe05214ed5db56d25381bbcf4a4f167db57b2c5bea812092bd78f08be0b25"
+      }
+    },
+    {
+      "url": "/overnight-alternatives-i18n.mjs",
+      "sha256": "d1b2ca22f6635e252268551dbb761ccb76d8098a634f5c34425c672860eb4eca",
+      "bytes": 2998,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "d1b2ca22f6635e252268551dbb761ccb76d8098a634f5c34425c672860eb4eca"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "d1b2ca22f6635e252268551dbb761ccb76d8098a634f5c34425c672860eb4eca"
+      }
+    },
+    {
+      "url": "/overnight-alternatives.css",
+      "sha256": "3d37753b601ad48f1f5bc0e1f7d3846c5b8cc9998bb6f3b1754657adb2d02c2c",
+      "bytes": 3934,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "3d37753b601ad48f1f5bc0e1f7d3846c5b8cc9998bb6f3b1754657adb2d02c2c"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "3d37753b601ad48f1f5bc0e1f7d3846c5b8cc9998bb6f3b1754657adb2d02c2c"
+      }
+    },
+    {
+      "url": "/area-comparison-ui.mjs",
+      "sha256": "d27f81dcb953dfb3fb49c19f575f69e3fb6f742120a2d69878be28641e3dda4c",
+      "bytes": 1489,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "d27f81dcb953dfb3fb49c19f575f69e3fb6f742120a2d69878be28641e3dda4c"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "d27f81dcb953dfb3fb49c19f575f69e3fb6f742120a2d69878be28641e3dda4c"
+      }
+    },
+    {
+      "url": "/area-comparison-i18n.mjs",
+      "sha256": "3d49dcdd54a09d4ad2dd8163f0872a4c009dbc615784246f843ba66c8d12a587",
+      "bytes": 6067,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "3d49dcdd54a09d4ad2dd8163f0872a4c009dbc615784246f843ba66c8d12a587"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "3d49dcdd54a09d4ad2dd8163f0872a4c009dbc615784246f843ba66c8d12a587"
+      }
+    },
+    {
+      "url": "/road-search.mjs",
+      "sha256": "43012bb4189a4ba6bdbf398473eb328303a37e485d89dfd97a921bc5cd537877",
+      "bytes": 825,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "43012bb4189a4ba6bdbf398473eb328303a37e485d89dfd97a921bc5cd537877"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "43012bb4189a4ba6bdbf398473eb328303a37e485d89dfd97a921bc5cd537877"
+      }
+    },
+    {
+      "url": "/charging-comparison.css",
+      "sha256": "6465af374fc0e25fda65e778c1432c6f08019663871ccc90a2ca445996aaeea7",
+      "bytes": 347,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "6465af374fc0e25fda65e778c1432c6f08019663871ccc90a2ca445996aaeea7"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "6465af374fc0e25fda65e778c1432c6f08019663871ccc90a2ca445996aaeea7"
+      }
+    },
+    {
+      "url": "/charging-comparison-ui.mjs",
+      "sha256": "9309b7851c1ef33a103b3aadb444adc9d641dba4f9e7530b69e9df24d3f3d7c6",
+      "bytes": 20993,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "9309b7851c1ef33a103b3aadb444adc9d641dba4f9e7530b69e9df24d3f3d7c6"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "9309b7851c1ef33a103b3aadb444adc9d641dba4f9e7530b69e9df24d3f3d7c6"
+      }
+    },
+    {
+      "url": "/charging-comparison-i18n.mjs",
+      "sha256": "16771ef54902a5be38b0ae113c705239c004536c0888cc0ef2c0eaf375b611eb",
+      "bytes": 3434,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "16771ef54902a5be38b0ae113c705239c004536c0888cc0ef2c0eaf375b611eb"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "16771ef54902a5be38b0ae113c705239c004536c0888cc0ef2c0eaf375b611eb"
+      }
+    },
+    {
+      "url": "/ev-energy.mjs",
+      "sha256": "6bedb7459310cfe943ac998c240d090acf151ff6a6692f456b9666b30fe517e6",
+      "bytes": 7889,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "6bedb7459310cfe943ac998c240d090acf151ff6a6692f456b9666b30fe517e6"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "6bedb7459310cfe943ac998c240d090acf151ff6a6692f456b9666b30fe517e6"
+      }
+    },
+    {
+      "url": "/ev-energy-i18n.mjs",
+      "sha256": "eb0116f6c99a13ac83759e20b513e19419b6fa94536aca37032b0e626c8b2d49",
+      "bytes": 1970,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "eb0116f6c99a13ac83759e20b513e19419b6fa94536aca37032b0e626c8b2d49"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "eb0116f6c99a13ac83759e20b513e19419b6fa94536aca37032b0e626c8b2d49"
+      }
+    },
+    {
+      "url": "/fuel-energy.mjs",
+      "sha256": "1b35b05d266feae492d29e3d428c5c14e509c72472d6fa5056d8a07fedbec197",
+      "bytes": 5771,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "1b35b05d266feae492d29e3d428c5c14e509c72472d6fa5056d8a07fedbec197"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "1b35b05d266feae492d29e3d428c5c14e509c72472d6fa5056d8a07fedbec197"
+      }
+    },
+    {
+      "url": "/fuel-energy-i18n.mjs",
+      "sha256": "1be9d4dcfb5cf62f0ab4f328cb99daadfd7b17578487064f1d23cf4b2450df36",
+      "bytes": 2039,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "1be9d4dcfb5cf62f0ab4f328cb99daadfd7b17578487064f1d23cf4b2450df36"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "1be9d4dcfb5cf62f0ab4f328cb99daadfd7b17578487064f1d23cf4b2450df36"
+      }
+    },
+    {
+      "url": "/itinerary-comparison-ui.mjs",
+      "sha256": "148c41428626874a2a8b08e6cb954ced7965893f7b6d5019ec8f7f63599d3221",
+      "bytes": 79637,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "148c41428626874a2a8b08e6cb954ced7965893f7b6d5019ec8f7f63599d3221"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "148c41428626874a2a8b08e6cb954ced7965893f7b6d5019ec8f7f63599d3221"
+      }
+    },
+    {
+      "url": "/itinerary-comparison-i18n.mjs",
+      "sha256": "7cbb727e940e25f13b81b9cbda9be652997ee953d2f1e5efbf10f14ee378df80",
+      "bytes": 8896,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "7cbb727e940e25f13b81b9cbda9be652997ee953d2f1e5efbf10f14ee378df80"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "7cbb727e940e25f13b81b9cbda9be652997ee953d2f1e5efbf10f14ee378df80"
+      }
+    },
+    {
+      "url": "/itinerary-comparison.css",
+      "sha256": "318a0fded3a7963de7f571413f3f04bef4549da7aa5d408ecbedcdf67cff0885",
+      "bytes": 3558,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "318a0fded3a7963de7f571413f3f04bef4549da7aa5d408ecbedcdf67cff0885"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "318a0fded3a7963de7f571413f3f04bef4549da7aa5d408ecbedcdf67cff0885"
+      }
+    },
+    {
+      "url": "/stay-comparison-ui.mjs",
+      "sha256": "42baa4ec292445a478da0175edaea92d8ca08dee41dca3c6a08ddc81ddca579d",
+      "bytes": 31687,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "42baa4ec292445a478da0175edaea92d8ca08dee41dca3c6a08ddc81ddca579d"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "42baa4ec292445a478da0175edaea92d8ca08dee41dca3c6a08ddc81ddca579d"
+      }
+    },
+    {
+      "url": "/stay-comparison-i18n.mjs",
+      "sha256": "b402e263a0bc8e9023e65dcb0d145f5619df8e377173a1069a6fbda688c4bf11",
+      "bytes": 5221,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "b402e263a0bc8e9023e65dcb0d145f5619df8e377173a1069a6fbda688c4bf11"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "b402e263a0bc8e9023e65dcb0d145f5619df8e377173a1069a6fbda688c4bf11"
+      }
+    },
+    {
+      "url": "/stay-comparison.css",
+      "sha256": "3dfbf6752daccf2a6709b8e64331d4a9392a8bd9ca214654bf7aa93f458bc315",
+      "bytes": 4742,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "3dfbf6752daccf2a6709b8e64331d4a9392a8bd9ca214654bf7aa93f458bc315"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "3dfbf6752daccf2a6709b8e64331d4a9392a8bd9ca214654bf7aa93f458bc315"
+      }
+    },
+    {
+      "url": "/energy-plan-ui.mjs",
+      "sha256": "b77b8f77acce5ed9de5b5261610fdfeee321a8a6310cee2e9fb2d324d1fbf870",
+      "bytes": 56239,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "b77b8f77acce5ed9de5b5261610fdfeee321a8a6310cee2e9fb2d324d1fbf870"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "b77b8f77acce5ed9de5b5261610fdfeee321a8a6310cee2e9fb2d324d1fbf870"
+      }
+    },
+    {
+      "url": "/energy-plan-i18n.mjs",
+      "sha256": "ff1530f2ec9b442e6d6e1bfb4bc659dc3ab68db0f8b2b5f9dab28d15749b1393",
+      "bytes": 13815,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "ff1530f2ec9b442e6d6e1bfb4bc659dc3ab68db0f8b2b5f9dab28d15749b1393"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "ff1530f2ec9b442e6d6e1bfb4bc659dc3ab68db0f8b2b5f9dab28d15749b1393"
+      }
+    },
+    {
+      "url": "/energy-plan.css",
+      "sha256": "d1cc915019f0f13e88c26472b65fad433598b32f6d03a88499b67d05dde0fc3d",
+      "bytes": 6262,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "d1cc915019f0f13e88c26472b65fad433598b32f6d03a88499b67d05dde0fc3d"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "d1cc915019f0f13e88c26472b65fad433598b32f6d03a88499b67d05dde0fc3d"
+      }
+    },
+    {
+      "url": "/trip-schedule.mjs",
+      "sha256": "7f2db3ca27e1405a12a9ab85a69a646743c5d2b606cbf8bd14008e9d5761d1c7",
+      "bytes": 16764,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "7f2db3ca27e1405a12a9ab85a69a646743c5d2b606cbf8bd14008e9d5761d1c7"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "7f2db3ca27e1405a12a9ab85a69a646743c5d2b606cbf8bd14008e9d5761d1c7"
+      }
+    },
+    {
+      "url": "/trip-schedule-ui.mjs",
+      "sha256": "30fb67671fd861851d2a505003584bf40a90d440b249f2cad1ca785db6dc631c",
+      "bytes": 22321,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "30fb67671fd861851d2a505003584bf40a90d440b249f2cad1ca785db6dc631c"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "30fb67671fd861851d2a505003584bf40a90d440b249f2cad1ca785db6dc631c"
+      }
+    },
+    {
+      "url": "/trip-schedule-i18n.mjs",
+      "sha256": "73cbd85a079b99665e164aeb302bf474e44d3a79c39f0e872c8853aa6a5cc7f8",
+      "bytes": 3142,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "73cbd85a079b99665e164aeb302bf474e44d3a79c39f0e872c8853aa6a5cc7f8"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "73cbd85a079b99665e164aeb302bf474e44d3a79c39f0e872c8853aa6a5cc7f8"
+      }
+    },
+    {
+      "url": "/trip-schedule.css",
+      "sha256": "0133e21b42d53ffd04b83ab58f63701c373c6b591814259fbbfa71fc7756cad9",
+      "bytes": 3550,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "0133e21b42d53ffd04b83ab58f63701c373c6b591814259fbbfa71fc7756cad9"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "0133e21b42d53ffd04b83ab58f63701c373c6b591814259fbbfa71fc7756cad9"
+      }
+    },
+    {
+      "url": "/driving-stretches.mjs",
+      "sha256": "239734b7a29ea4749602a58280fa009d6783cff539767747bba3aca4d7b6128d",
+      "bytes": 3481,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "239734b7a29ea4749602a58280fa009d6783cff539767747bba3aca4d7b6128d"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "239734b7a29ea4749602a58280fa009d6783cff539767747bba3aca4d7b6128d"
+      }
+    },
+    {
+      "url": "/discovery-layout.mjs",
+      "sha256": "bad92a87005a2eb38b804f6379e3fbc5d47474b5e4833aa09676d9b20c2ca1a3",
+      "bytes": 4112,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "bad92a87005a2eb38b804f6379e3fbc5d47474b5e4833aa09676d9b20c2ca1a3"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "bad92a87005a2eb38b804f6379e3fbc5d47474b5e4833aa09676d9b20c2ca1a3"
+      }
+    },
+    {
+      "url": "/fuel-detour-ui.mjs",
+      "sha256": "7b938eb046225cfabf41e4b2feb001775cf377bbd70312ebbe6d4d854627f566",
+      "bytes": 16293,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "7b938eb046225cfabf41e4b2feb001775cf377bbd70312ebbe6d4d854627f566"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "7b938eb046225cfabf41e4b2feb001775cf377bbd70312ebbe6d4d854627f566"
+      }
+    },
+    {
+      "url": "/fuel-detour-i18n.mjs",
+      "sha256": "5a092483afdf29f3b57dff2eba624d7425a1388a85bcf202e9255a59472f4d83",
+      "bytes": 5168,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "5a092483afdf29f3b57dff2eba624d7425a1388a85bcf202e9255a59472f4d83"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "5a092483afdf29f3b57dff2eba624d7425a1388a85bcf202e9255a59472f4d83"
+      }
+    },
+    {
+      "url": "/fuel-detour.css",
+      "sha256": "c0e9b5053125c286bd519b604a0c0c4bb39e3bdab7871baead7ed3c08449f5c3",
+      "bytes": 5337,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "c0e9b5053125c286bd519b604a0c0c4bb39e3bdab7871baead7ed3c08449f5c3"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "c0e9b5053125c286bd519b604a0c0c4bb39e3bdab7871baead7ed3c08449f5c3"
+      }
+    },
+    {
+      "url": "/discovery-results.mjs",
+      "sha256": "9804504965c7aa8f0e50d5417e54fd6e0b56b9b51a6760c2301c67f7869e76c6",
+      "bytes": 2000,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "9804504965c7aa8f0e50d5417e54fd6e0b56b9b51a6760c2301c67f7869e76c6"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "9804504965c7aa8f0e50d5417e54fd6e0b56b9b51a6760c2301c67f7869e76c6"
+      }
+    },
+    {
+      "url": "/driving-engine.mjs",
+      "sha256": "a5b05aa1272c972d85026060cd49730e93e29c08bd8c97b1e1ee6a05dc8a8559",
+      "bytes": 14984,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "a5b05aa1272c972d85026060cd49730e93e29c08bd8c97b1e1ee6a05dc8a8559"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "a5b05aa1272c972d85026060cd49730e93e29c08bd8c97b1e1ee6a05dc8a8559"
+      }
+    },
+    {
+      "url": "/driving-ui.mjs",
+      "sha256": "5699aeac1308e989462a906de709107d7b45ea505f12e94e0c0f65e2c5979dea",
+      "bytes": 17973,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "5699aeac1308e989462a906de709107d7b45ea505f12e94e0c0f65e2c5979dea"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "5699aeac1308e989462a906de709107d7b45ea505f12e94e0c0f65e2c5979dea"
+      }
+    },
+    {
+      "url": "/driving-i18n.mjs",
+      "sha256": "db56e15ad88a46788e5f9a33e94f3271298da5a45e0f1429e682e6eace170dea",
+      "bytes": 5959,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "db56e15ad88a46788e5f9a33e94f3271298da5a45e0f1429e682e6eace170dea"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "db56e15ad88a46788e5f9a33e94f3271298da5a45e0f1429e682e6eace170dea"
+      }
+    },
+    {
+      "url": "/driving.css",
+      "sha256": "773f6ca0792010a79d5a533650b61a4a9ae14510dc96a7e604551e4679bcb997",
+      "bytes": 5120,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "773f6ca0792010a79d5a533650b61a4a9ae14510dc96a7e604551e4679bcb997"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "773f6ca0792010a79d5a533650b61a4a9ae14510dc96a7e604551e4679bcb997"
+      }
+    },
+    {
+      "url": "/driving-map.css",
+      "sha256": "f06773f09e056a9f21c6f16b5b74949b427221a7ea2e8dc1e173f1a78bd70b11",
+      "bytes": 1272,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "f06773f09e056a9f21c6f16b5b74949b427221a7ea2e8dc1e173f1a78bd70b11"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "f06773f09e056a9f21c6f16b5b74949b427221a7ea2e8dc1e173f1a78bd70b11"
+      }
+    },
+    {
+      "url": "/",
+      "sha256": "d8cf3931ffc2c487d71e6ddaf3c8ff4da9359f07064dac1364e7d0a127a82656",
+      "bytes": 24240,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "d8cf3931ffc2c487d71e6ddaf3c8ff4da9359f07064dac1364e7d0a127a82656"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "d8cf3931ffc2c487d71e6ddaf3c8ff4da9359f07064dac1364e7d0a127a82656"
+      }
+    },
+    {
+      "url": "/index.html",
+      "sha256": "d8cf3931ffc2c487d71e6ddaf3c8ff4da9359f07064dac1364e7d0a127a82656",
+      "bytes": 24240,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "d8cf3931ffc2c487d71e6ddaf3c8ff4da9359f07064dac1364e7d0a127a82656"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "d8cf3931ffc2c487d71e6ddaf3c8ff4da9359f07064dac1364e7d0a127a82656"
+      }
+    },
+    {
+      "url": "/styles.css",
+      "sha256": "789ff924d0db4a4763f8f48a76cb33f8f88381fbe21835a4f570df9f99cfdbc2",
+      "bytes": 20108,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "789ff924d0db4a4763f8f48a76cb33f8f88381fbe21835a4f570df9f99cfdbc2"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "789ff924d0db4a4763f8f48a76cb33f8f88381fbe21835a4f570df9f99cfdbc2"
+      }
+    },
+    {
+      "url": "/fuel.css",
+      "sha256": "221e1fc67c1b585db5352ffb2ebb6630252257ecddcd5e02d95d5bf77ce3c7c7",
+      "bytes": 2054,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "221e1fc67c1b585db5352ffb2ebb6630252257ecddcd5e02d95d5bf77ce3c7c7"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "221e1fc67c1b585db5352ffb2ebb6630252257ecddcd5e02d95d5bf77ce3c7c7"
+      }
+    },
+    {
+      "url": "/charging-planning.css",
+      "sha256": "278d7a89fdc1495efccc9f75ab9c5dd7adfdf384cbd60aaf0bb8798021230686",
+      "bytes": 2390,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "278d7a89fdc1495efccc9f75ab9c5dd7adfdf384cbd60aaf0bb8798021230686"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "278d7a89fdc1495efccc9f75ab9c5dd7adfdf384cbd60aaf0bb8798021230686"
+      }
+    },
+    {
+      "url": "/charging-search.mjs",
+      "sha256": "73bedd8daa154a8a91ad9d9c2b97569c77a2f163e2e823a3fa8082c611084d42",
+      "bytes": 6143,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "73bedd8daa154a8a91ad9d9c2b97569c77a2f163e2e823a3fa8082c611084d42"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "73bedd8daa154a8a91ad9d9c2b97569c77a2f163e2e823a3fa8082c611084d42"
+      }
+    },
+    {
+      "url": "/charging-planning-i18n.mjs",
+      "sha256": "73a07ed626d9fdb0638f8d8974be9fab7afe74f328af36a9bb529252f3a0e116",
+      "bytes": 3711,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "73a07ed626d9fdb0638f8d8974be9fab7afe74f328af36a9bb529252f3a0e116"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "73a07ed626d9fdb0638f8d8974be9fab7afe74f328af36a9bb529252f3a0e116"
+      }
+    },
+    {
+      "url": "/fuel-search.mjs",
+      "sha256": "d03c289d4be856e4c54e1e6ac42dc77786ffe5dd229d5c2c62cd77dfdd621dcf",
+      "bytes": 2711,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "d03c289d4be856e4c54e1e6ac42dc77786ffe5dd229d5c2c62cd77dfdd621dcf"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "d03c289d4be856e4c54e1e6ac42dc77786ffe5dd229d5c2c62cd77dfdd621dcf"
+      }
+    },
+    {
+      "url": "/fuel-ui.mjs",
+      "sha256": "5e7bda57ff96c94e82d49357ef9ecce350c1353cc65368725d2e4744263d68f7",
+      "bytes": 15007,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "5e7bda57ff96c94e82d49357ef9ecce350c1353cc65368725d2e4744263d68f7"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "5e7bda57ff96c94e82d49357ef9ecce350c1353cc65368725d2e4744263d68f7"
+      }
+    },
+    {
+      "url": "/fuel-i18n.mjs",
+      "sha256": "54d47cf394c042dfdb837edbb58bf0a486c7952904030be5fd8bbc8d1477790d",
+      "bytes": 3896,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "54d47cf394c042dfdb837edbb58bf0a486c7952904030be5fd8bbc8d1477790d"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "54d47cf394c042dfdb837edbb58bf0a486c7952904030be5fd8bbc8d1477790d"
+      }
+    },
+    {
+      "url": "/app-shell.css",
+      "sha256": "6d512ff09f1b7efa02b9aa4bf86255164edc855dbdd6d56b2db0dc49d6347cb6",
+      "bytes": 29049,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "6d512ff09f1b7efa02b9aa4bf86255164edc855dbdd6d56b2db0dc49d6347cb6"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "6d512ff09f1b7efa02b9aa4bf86255164edc855dbdd6d56b2db0dc49d6347cb6"
+      }
+    },
+    {
+      "url": "/trip-stops.css",
+      "sha256": "1abb2cd8671d35ae1f5726e712cac30c6931ac0a145eeb995dc5ca9fad9d3c01",
+      "bytes": 11904,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "1abb2cd8671d35ae1f5726e712cac30c6931ac0a145eeb995dc5ca9fad9d3c01"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "1abb2cd8671d35ae1f5726e712cac30c6931ac0a145eeb995dc5ca9fad9d3c01"
+      }
+    },
+    {
+      "url": "/trip-stops.mjs",
+      "sha256": "3847ea88ef2028b448de06f3094d16da1afa6e5d018cb3ffb1a23f101ef62c48",
+      "bytes": 10555,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "3847ea88ef2028b448de06f3094d16da1afa6e5d018cb3ffb1a23f101ef62c48"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "3847ea88ef2028b448de06f3094d16da1afa6e5d018cb3ffb1a23f101ef62c48"
+      }
+    },
+    {
+      "url": "/trip-stops-ui.mjs",
+      "sha256": "00ad9edaae8d8a1046900455accb7d30b636a122dfcaf5b53cd0896516ac4091",
+      "bytes": 29132,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "00ad9edaae8d8a1046900455accb7d30b636a122dfcaf5b53cd0896516ac4091"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "00ad9edaae8d8a1046900455accb7d30b636a122dfcaf5b53cd0896516ac4091"
+      }
+    },
+    {
+      "url": "/trip-stops-i18n.mjs",
+      "sha256": "65450712e4179ba5caa6fd79612f2c729878712ab462f3bbc6c3e21d66766da4",
+      "bytes": 7186,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "65450712e4179ba5caa6fd79612f2c729878712ab462f3bbc6c3e21d66766da4"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "65450712e4179ba5caa6fd79612f2c729878712ab462f3bbc6c3e21d66766da4"
+      }
+    },
+    {
+      "url": "/live-planner.css",
+      "sha256": "7a1e73d945ba6bfec8998c776e6115bdcf36d7461bcd12e9dd90411bea2327b6",
+      "bytes": 6917,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "7a1e73d945ba6bfec8998c776e6115bdcf36d7461bcd12e9dd90411bea2327b6"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "7a1e73d945ba6bfec8998c776e6115bdcf36d7461bcd12e9dd90411bea2327b6"
+      }
+    },
+    {
+      "url": "/live-planner.mjs",
+      "sha256": "6cb699ebc8959390a6767eba3bac8435e0ff1dc4e79b9de1cd4cc95325cc63ba",
+      "bytes": 41174,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "6cb699ebc8959390a6767eba3bac8435e0ff1dc4e79b9de1cd4cc95325cc63ba"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "6cb699ebc8959390a6767eba3bac8435e0ff1dc4e79b9de1cd4cc95325cc63ba"
+      }
+    },
+    {
+      "url": "/live-i18n.mjs",
+      "sha256": "00c52bb804d46bc77503a11672f5640003a219ffe3e5bf4ae941cc39809763ad",
+      "bytes": 6345,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "00c52bb804d46bc77503a11672f5640003a219ffe3e5bf4ae941cc39809763ad"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "00c52bb804d46bc77503a11672f5640003a219ffe3e5bf4ae941cc39809763ad"
+      }
+    },
+    {
+      "url": "/ev-quotes.mjs",
+      "sha256": "ff9995efdfc7f8c6098e750ee6a1a7d8f8f9fdd7129dde78e6ca79daad4b2779",
+      "bytes": 11961,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "ff9995efdfc7f8c6098e750ee6a1a7d8f8f9fdd7129dde78e6ca79daad4b2779"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "ff9995efdfc7f8c6098e750ee6a1a7d8f8f9fdd7129dde78e6ca79daad4b2779"
+      }
+    },
+    {
+      "url": "/ev-i18n.mjs",
+      "sha256": "eff815a7b31a16289e70c516399193997c9d8c4d7440373ab0dc59992496dc01",
+      "bytes": 5596,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "eff815a7b31a16289e70c516399193997c9d8c4d7440373ab0dc59992496dc01"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "eff815a7b31a16289e70c516399193997c9d8c4d7440373ab0dc59992496dc01"
+      }
+    },
+    {
+      "url": "/mobile.mjs",
+      "sha256": "760629cc93dbcc534c207331b402ff63cd6d83f1fe9d4eed09f640709d934ed5",
+      "bytes": 14108,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "760629cc93dbcc534c207331b402ff63cd6d83f1fe9d4eed09f640709d934ed5"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "760629cc93dbcc534c207331b402ff63cd6d83f1fe9d4eed09f640709d934ed5"
+      }
+    },
+    {
+      "url": "/mobile-i18n.mjs",
+      "sha256": "852d1f9fd71a980723b5665ea1a9fd45aa80edacbb038383f8bb06680666d0b3",
+      "bytes": 4217,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "852d1f9fd71a980723b5665ea1a9fd45aa80edacbb038383f8bb06680666d0b3"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "852d1f9fd71a980723b5665ea1a9fd45aa80edacbb038383f8bb06680666d0b3"
+      }
+    },
+    {
+      "url": "/shell-i18n.mjs",
+      "sha256": "7fed112ac03434ce09504073e17cc2fe424814b230b6b98f1d0f900537fcb05e",
+      "bytes": 8255,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "7fed112ac03434ce09504073e17cc2fe424814b230b6b98f1d0f900537fcb05e"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "7fed112ac03434ce09504073e17cc2fe424814b230b6b98f1d0f900537fcb05e"
+      }
+    },
+    {
+      "url": "/navigation.mjs",
+      "sha256": "672dea08fea78cac28fe14c12db43947a42654f61518d3b2208baad4b56b0e65",
+      "bytes": 4867,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "672dea08fea78cac28fe14c12db43947a42654f61518d3b2208baad4b56b0e65"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "672dea08fea78cac28fe14c12db43947a42654f61518d3b2208baad4b56b0e65"
+      }
+    },
+    {
+      "url": "/app.js",
+      "sha256": "4f82a9f16a8dec1925e614286eb78ecc63f628e2b838b0fc33e7c7a0b6e6bb9b",
+      "bytes": 119416,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "4f82a9f16a8dec1925e614286eb78ecc63f628e2b838b0fc33e7c7a0b6e6bb9b"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "4f82a9f16a8dec1925e614286eb78ecc63f628e2b838b0fc33e7c7a0b6e6bb9b"
+      }
+    },
+    {
+      "url": "/i18n.mjs",
+      "sha256": "16ae2ba9fab89e23e8d04c90d77553ac35981290f95c2eb297ec4440c8c5a8a4",
+      "bytes": 18883,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "16ae2ba9fab89e23e8d04c90d77553ac35981290f95c2eb297ec4440c8c5a8a4"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "16ae2ba9fab89e23e8d04c90d77553ac35981290f95c2eb297ec4440c8c5a8a4"
+      }
+    },
+    {
+      "url": "/places.mjs",
+      "sha256": "b216a98c2c6004318c8835aacf936217ac7cf81111a2baf41b053043d621da22",
+      "bytes": 7158,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "b216a98c2c6004318c8835aacf936217ac7cf81111a2baf41b053043d621da22"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "b216a98c2c6004318c8835aacf936217ac7cf81111a2baf41b053043d621da22"
+      }
+    },
+    {
+      "url": "/location-i18n.mjs",
+      "sha256": "51c210fe27216f7635a501c6b9ced256908efed70cfac41eda5a5327c722ecc1",
+      "bytes": 15658,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "51c210fe27216f7635a501c6b9ced256908efed70cfac41eda5a5327c722ecc1"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "51c210fe27216f7635a501c6b9ced256908efed70cfac41eda5a5327c722ecc1"
+      }
+    },
+    {
+      "url": "/locations.mjs",
+      "sha256": "f95870a09314da00ba67762c557a9b29244aec507b944ccf6b47d4f79c91b765",
+      "bytes": 19671,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "f95870a09314da00ba67762c557a9b29244aec507b944ccf6b47d4f79c91b765"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "f95870a09314da00ba67762c557a9b29244aec507b944ccf6b47d4f79c91b765"
+      }
+    },
+    {
+      "url": "/route-drafts.mjs",
+      "sha256": "fb5d420ac670723886d05ee8c4550603318491eaf00046d569a43d964e6ae377",
+      "bytes": 8538,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "fb5d420ac670723886d05ee8c4550603318491eaf00046d569a43d964e6ae377"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "fb5d420ac670723886d05ee8c4550603318491eaf00046d569a43d964e6ae377"
+      }
+    },
+    {
+      "url": "/icons.mjs",
+      "sha256": "9d7b5a63ae281b238393f084be41484b64bc2354f478ff46e0e3647ff68d6ac4",
+      "bytes": 3346,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "9d7b5a63ae281b238393f084be41484b64bc2354f478ff46e0e3647ff68d6ac4"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "9d7b5a63ae281b238393f084be41484b64bc2354f478ff46e0e3647ff68d6ac4"
+      }
+    },
+    {
+      "url": "/charging-status.mjs",
+      "sha256": "0c56495771f32cc2939ac03738fa4b24fe0f07912b4a59c9bf4a9bbbc40c67f8",
+      "bytes": 567,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "0c56495771f32cc2939ac03738fa4b24fe0f07912b4a59c9bf4a9bbbc40c67f8"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "0c56495771f32cc2939ac03738fa4b24fe0f07912b4a59c9bf4a9bbbc40c67f8"
+      }
+    },
+    {
+      "url": "/motion.mjs",
+      "sha256": "041904322d04f6c9403429a35b2211ce00c0b19f2d3f191112c812f4a56a1cde",
+      "bytes": 7681,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "041904322d04f6c9403429a35b2211ce00c0b19f2d3f191112c812f4a56a1cde"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "041904322d04f6c9403429a35b2211ce00c0b19f2d3f191112c812f4a56a1cde"
+      }
+    },
+    {
+      "url": "/provider-visuals.mjs",
+      "sha256": "e6dfd981ae63f44438143fedb89bb3cdae9d021f083ac43c9904fcb58c6b8248",
+      "bytes": 2385,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "e6dfd981ae63f44438143fedb89bb3cdae9d021f083ac43c9904fcb58c6b8248"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "e6dfd981ae63f44438143fedb89bb3cdae9d021f083ac43c9904fcb58c6b8248"
+      }
+    },
+    {
+      "url": "/map.mjs",
+      "sha256": "31a2ed360e63e203c56e4e607eaad341b8444227577184ab191417a0604da7ab",
+      "bytes": 59142,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "31a2ed360e63e203c56e4e607eaad341b8444227577184ab191417a0604da7ab"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "31a2ed360e63e203c56e4e607eaad341b8444227577184ab191417a0604da7ab"
+      }
+    },
+    {
+      "url": "/map.css",
+      "sha256": "bb79b541af93df163c85c35c7fed7fbee83b5431c9cc1485dcc95f448ce7783a",
+      "bytes": 8922,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "bb79b541af93df163c85c35c7fed7fbee83b5431c9cc1485dcc95f448ce7783a"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "bb79b541af93df163c85c35c7fed7fbee83b5431c9cc1485dcc95f448ce7783a"
+      }
+    },
+    {
+      "url": "/enhancements.css",
+      "sha256": "5a4518804afb8de20e820f26d53bb1719aa874b7947cb346a3bc64c1376e5629",
+      "bytes": 9700,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "5a4518804afb8de20e820f26d53bb1719aa874b7947cb346a3bc64c1376e5629"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "5a4518804afb8de20e820f26d53bb1719aa874b7947cb346a3bc64c1376e5629"
+      }
+    },
+    {
+      "url": "/assets/mascot/idle.png",
+      "sha256": "5f10233feff5702963d97d15a9b81ebed9acdff75c54e03d09a54f7bdb8d6363",
+      "bytes": 351190,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "5f10233feff5702963d97d15a9b81ebed9acdff75c54e03d09a54f7bdb8d6363"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "5f10233feff5702963d97d15a9b81ebed9acdff75c54e03d09a54f7bdb8d6363"
+      }
+    },
+    {
+      "url": "/manifest.webmanifest",
+      "sha256": "6e1cfa59338f5a0a95e0343bead7d9643fa024d3c2872bf263ce3f4f97b79314",
+      "bytes": 581,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "6e1cfa59338f5a0a95e0343bead7d9643fa024d3c2872bf263ce3f4f97b79314"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "6e1cfa59338f5a0a95e0343bead7d9643fa024d3c2872bf263ce3f4f97b79314"
+      }
+    },
+    {
+      "url": "/assets/mark.svg",
+      "sha256": "6b178fcef43a10dc8cdcbd8c353f781bc9f972387624580d307f3c34a9b07c12",
+      "bytes": 327,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "6b178fcef43a10dc8cdcbd8c353f781bc9f972387624580d307f3c34a9b07c12"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "6b178fcef43a10dc8cdcbd8c353f781bc9f972387624580d307f3c34a9b07c12"
+      }
+    },
+    {
+      "url": "/assets/milo.png",
+      "sha256": "5d622d203863a08a5cf28c91c74aa36a4f41c0698253ca8b3751600035f39cb0",
+      "bytes": 1227106,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "5d622d203863a08a5cf28c91c74aa36a4f41c0698253ca8b3751600035f39cb0"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "5d622d203863a08a5cf28c91c74aa36a4f41c0698253ca8b3751600035f39cb0"
+      }
+    },
+    {
+      "url": "/assets/icon-192.png",
+      "sha256": "8dbe342e0ce9a72769c0b415702b3654d161f3eabfeed8883385738ae0eabb97",
+      "bytes": 4157,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "8dbe342e0ce9a72769c0b415702b3654d161f3eabfeed8883385738ae0eabb97"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "8dbe342e0ce9a72769c0b415702b3654d161f3eabfeed8883385738ae0eabb97"
+      }
+    },
+    {
+      "url": "/assets/icon-512.png",
+      "sha256": "b31bb0b844aa125b051606156970d6c68f4dae1dde67ceba1614b14c2b861ac4",
+      "bytes": 12910,
+      "http://127.0.0.1:4173": {
+        "status": 200,
+        "sha256": "b31bb0b844aa125b051606156970d6c68f4dae1dde67ceba1614b14c2b861ac4"
+      },
+      "http://127.0.0.1:4290": {
+        "status": 200,
+        "sha256": "b31bb0b844aa125b051606156970d6c68f4dae1dde67ceba1614b14c2b861ac4"
+      }
+    }
+  ],
+  "boundaries": [
+    {
+      "base": "http://127.0.0.1:4173",
+      "url": "/server/app.mjs",
+      "status": 404
+    },
+    {
+      "base": "http://127.0.0.1:4173",
+      "url": "/tests/easy-trip-drafts.test.mjs",
+      "status": 404
+    },
+    {
+      "base": "http://127.0.0.1:4173",
+      "url": "/package.json",
+      "status": 404
+    },
+    {
+      "base": "http://127.0.0.1:4173",
+      "url": "/.env",
+      "status": 403
+    },
+    {
+      "base": "http://127.0.0.1:4173",
+      "url": "/api/readiness",
+      "status": 503,
+      "fullProductReady": false
+    },
+    {
+      "base": "http://127.0.0.1:4290",
+      "url": "/server/app.mjs",
+      "status": 404
+    },
+    {
+      "base": "http://127.0.0.1:4290",
+      "url": "/tests/easy-trip-drafts.test.mjs",
+      "status": 404
+    },
+    {
+      "base": "http://127.0.0.1:4290",
+      "url": "/package.json",
+      "status": 404
+    },
+    {
+      "base": "http://127.0.0.1:4290",
+      "url": "/.env",
+      "status": 403
+    },
+    {
+      "base": "http://127.0.0.1:4290",
+      "url": "/api/readiness",
+      "status": 503,
+      "fullProductReady": false
+    }
+  ],
+  "scope": "Exact source/dist/preserved preview/built-server shell bytes and HTTP boundaries. No provider request, deployment or device acceptance."
+}

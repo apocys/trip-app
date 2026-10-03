@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "venues": [
+    {
+      "namespace": "restaurant-osm",
+      "id": "TEST_ONLY_NOT_A_REAL_SOURCE_ID",
+      "name": "TEST ONLY · replace with an independently reviewed venue",
+      "address": "TEST ONLY · no genuine venue match",
+      "coordinates": [0, 0],
+      "placeId": "TEST_ONLY_NOT_A_GOOGLE_PLACE_ID",
+      "verifiedAt": "2000-01-01T00:00:00.000Z"
+    }
+  ]
+}

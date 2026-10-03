@@ -1,0 +1,8 @@
+{
+  "score": 94,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": ["The venue modal uses the same rounded panel, green heading, muted notes, spacing and44px close control as the existing trip-input review reference.", "At320px, longer French labels wrap cleanly; only middle venue content scrolls, while close and external fallback stay visible in separate non-overlapping rows.", "The provider region is an explicitly labelled intercepted SDK fixture; actual Google content, styling and attribution rendering are outside this visual verdict."],
+  "suggestions": ["Preserve the separate header/body/footer rows when extending venue content.", "Verify the actual Google SDK with staging key, referrer, CSP and opaque-frame settings before production acceptance."],
+  "reasoning": "All four final EN/FR320/390 screenshots preserve the app’s modal identity and readable mobile controls without overlapping the provider frame. The verdict covers the application sheet only and does not assert live Google integration."
+}

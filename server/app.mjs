@@ -1,3 +1,5 @@
+import {createGoogleVenues} from './google-venues.mjs';
+import {googleVenuePage} from './google-venue-page.mjs';
 import http from 'node:http';
 import { isIP } from 'node:net';
 import { readFile, realpath, stat } from 'node:fs/promises';
@@ -70,6 +72,7 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
   liveServices ??= createLiveTripServices({env,now,vehicleCatalog});
   geographyProvider ??= createGeographyProvider({env,now,budget:liveServices.budget});
   const clients = new Map();
+  const googleVenues=createGoogleVenues({env,now,publicDir});
   const production = env.NODE_ENV === 'production';
   const imageOrigins=approvedHotelImageOrigins(env);
   const publicBudget=async()=>{const state=await liveServices.budget.status();return {enabled:state.enabled,reason:state.reason,providers:Object.fromEntries(Object.entries(state.providers??{}).map(([name,value])=>[name,{enabled:value.enabled}]))};};
@@ -102,6 +105,20 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
         if (req.headers['sec-fetch-site'] === 'cross-site' || (origin && origin !== `http://${req.headers.host}` && origin !== `https://${req.headers.host}`)) return fail(res, 403, 'ORIGIN_NOT_ALLOWED', 'This origin cannot use the API.');
         if (!allowApi(req)) { res.setHeader('Retry-After', '60'); return fail(res, 429, 'RATE_LIMITED', 'Too many requests. Retry shortly.'); }
       }
+      if(url.pathname==='/api/google-venues/prepare'){
+        if(req.method!=='POST'||url.search)return fail(res,400,'INVALID_VENUE_REQUEST','Use POST without parameters for venue details.');
+        const result=await googleVenues.prepare(await body(req,4096));
+        if(result.status!=='ready')return json(res,200,{status:result.status});
+        return json(res,200,{status:'ready',frameUrl:`/google-venue.html?token=${result.frameToken}`,venue:result.venue,expiresAt:new Date(result.expiresAt).toISOString()});
+      }
+      if(url.pathname==='/google-venue.html'){
+        if(req.method!=='GET'||[...url.searchParams.keys()].some(key=>!['token','language'].includes(key))||url.searchParams.getAll('token').length!==1||url.searchParams.getAll('language').length>1||!['en','fr'].includes(url.searchParams.get('language')??'en'))return fail(res,400,'INVALID_VENUE_FRAME','This venue view is not available.');
+        if(req.headers['sec-fetch-site']==='cross-site')return fail(res,403,'ORIGIN_NOT_ALLOWED','This origin cannot open the venue view.');
+        const binding=await googleVenues.consume(url.searchParams.get('token'));
+        if(!binding)return fail(res,410,'VENUE_FRAME_EXPIRED','Reopen the venue details from Miloroute.');
+        const page=googleVenuePage(binding,url.searchParams.get('language')??'en');res.setHeader('Content-Security-Policy',page.csp);res.setHeader('X-Frame-Options','SAMEORIGIN');res.setHeader('Permissions-Policy','camera=(), microphone=(), geolocation=()');
+        res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Content-Length':Buffer.byteLength(page.html)});res.end(page.html);return;
+      }
       if (url.pathname === '/api/readiness') {
         if (req.method !== 'GET') return fail(res, 405, 'METHOD_NOT_ALLOWED', 'Use GET for readiness.');
         const report = await readiness(); return json(res, report.status === 'ready' ? 200 : 503, report);
@@ -112,7 +129,7 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
       }
       if (url.pathname === '/api/providers') {
         if(req.method!=='GET'||url.search)return fail(res,400,'INVALID_PROVIDER_REQUEST','Use GET without parameters for provider capabilities.');
-        return json(res,200,{...liveServices.capabilities(),routing:geographyProvider.capabilities?.(),budget:await publicBudget(),productionReady:false});
+        return json(res,200,{...liveServices.capabilities(),googleVenues:googleVenues.capabilities(),routing:geographyProvider.capabilities?.(),budget:await publicBudget(),productionReady:false});
       }
       if(url.pathname==='/api/ev/vehicles') {
         if(req.method!=='GET')return fail(res,405,'METHOD_NOT_ALLOWED','Use GET for the vehicle list.');

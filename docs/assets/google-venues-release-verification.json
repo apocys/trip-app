@@ -1,0 +1,166 @@
+{
+  "status": "pass",
+  "testOnly": true,
+  "checkedAt": "2026-10-03T06:37:11.857444+00:00",
+  "scope": "Optional Google UI Kit adapter plus retained selection, Easy/profile, dated hotels/meals and detailed petrol/EV regressions. Served controllers/private registries; suppliers synthetic and SDKintercepted. No liveGoogle/key/referrer/CORS/physical-device/production acceptance.",
+  "nodeTests": 1667,
+  "nodeFailures": 0,
+  "newNodeTests": 41,
+  "browserGroups": 175,
+  "newBrowserGroups": 10,
+  "browserReports": [
+    {
+      "report": "google-venues-fresh-regression.json",
+      "groups": 10,
+      "checkedAt": "2026-10-03T06:34:10.717Z",
+      "scope": "TEST ONLY fresh hotel alternatives with two dated lunches through actual served private registries/controllers and synthetic suppliers. No booking, live traffic, physical GPS or fullcostoptimum."
+    },
+    {
+      "report": "google-venues-scheduled-regression.json",
+      "groups": 9,
+      "checkedAt": "2026-10-03T06:34:20.668Z",
+      "scope": "TEST ONLY chosen scheduled hotel, two dated lunches through actual private registries/controllers with synthetic suppliers. No booking, live traffic, physical GPS or full cost optimum."
+    },
+    {
+      "report": "google-venues-day-regression.json",
+      "groups": 13,
+      "checkedAt": "2026-10-03T06:34:04.378Z",
+      "scope": "TEST ONLY synthetic suppliers through real served private routing, mealcorridors and basicassessment. Same-day source-shortlist drafts; no live booking, availability, traffic, physical GPS, native app reception or costoptimality proof."
+    },
+    {
+      "report": "google-venues-meal-regression.json",
+      "groups": 20,
+      "checkedAt": "2026-10-03T06:35:19.366Z",
+      "scope": "TEST ONLY faithful timed restaurant/hotel/fuel sources and actual served HTTP/private registry controllers. No live provider, traffic, physical GPS, native navigation, paid tariff/booking or full itinerary assessment proof."
+    },
+    {
+      "report": "google-venues-source-regression.json",
+      "groups": 22,
+      "checkedAt": "2026-10-03T06:34:41.051Z",
+      "scope": "TEST ONLY faithful hotel/fuel/EV supplier fixtures with real served orchestration/private source registries. No live supplier, automatic selection/assessment, booking, physical GPS or receiving navigation application proof."
+    },
+    {
+      "report": "google-venues-advanced-day-regression.json",
+      "groups": 21,
+      "checkedAt": "2026-10-03T06:34:02.684Z",
+      "scope": "TEST ONLY served application with synthetic supplier roads/fuel/EV and genuine private source registries/kernel. Retained-source options only; no fresh automatic discovery, hotels, physical GPS, booking, deployment or receiving-app acceptance."
+    },
+    {
+      "report": "google-venues-petrol-regression.json",
+      "groups": 11,
+      "checkedAt": "2026-10-03T06:35:31.154Z",
+      "scope": "TEST ONLY served app, synthetic providers, genuine private registries and whole-universe assessment. No live inventory, GPS, booking, production deployment or receiving-app acceptance."
+    },
+    {
+      "report": "google-venues-ev-regression.json",
+      "groups": 8,
+      "checkedAt": "2026-10-03T06:35:33.046Z",
+      "scope": "TEST ONLY providers; genuine served app/private registries/kernel. No live booking, physical GPS, paid queries or receiving-app acceptance."
+    },
+    {
+      "report": "google-venues-interface-regression.json",
+      "groups": 8,
+      "checkedAt": "2026-10-03T06:35:31.945Z",
+      "scope": "TEST ONLY Easy/Customize presentation and actual source/apply/save/navigation controllers with synthetic suppliers. No live ratings, booking, availability, traffic, GPS or native reception."
+    },
+    {
+      "report": "google-venues-inputs-regression.json",
+      "groups": 28,
+      "checkedAt": "2026-10-03T06:35:59.427Z",
+      "scope": "TEST ONLY served production declarations/automatic controls with synthetic suppliers and genuine private registry/kernel. No automatic fresh discovery, hotel search, booking, physical GPS or receiving-map app proof."
+    },
+    {
+      "report": "google-venues-profile-regression.json",
+      "groups": 8,
+      "checkedAt": "2026-10-03T06:35:50.858Z",
+      "scope": "TEST ONLY served local traveller/vehicle profile workflow; synthetic geography, no live provider/GPS/native-phone/booking proof"
+    },
+    {
+      "report": "google-venues-selection-regression.json",
+      "groups": 7,
+      "checkedAt": "2026-10-03T06:36:23.701Z",
+      "scope": "Served Chromium acceptance: real pilot directory text, synthetic road/address/station adapters, external imagery blocked. No Google API, booking, meal-window matching, profile presets or physical phone claim."
+    }
+  ],
+  "typecheck": "pass",
+  "lint": {
+    "status": "pass",
+    "files": 355
+  },
+  "build": "pass",
+  "diffCheck": "pass",
+  "cache": "miloroute-shell-v99",
+  "shellAssetCount": 147,
+  "distribution": "Exact source/dist/preserved4173/built4290 bytes for all147shellassets; private paths unavailable and readiness503/fullProductReadyfalse.",
+  "preservedPreview": {
+    "port": 4173,
+    "processPreserved": true,
+    "newGoogleApiLoaded": false,
+    "note": "Existing process serves current static files; new API verified in fresh fixture and built4290 only. No live Google content active on either preview."
+  },
+  "sourceHashes": {
+    "server/app.mjs": "543c0460209b87a859b21c46ab123b69334c8ac4e555e4e98c11218abcd86130",
+    "server/google-venues.mjs": "d94738bd53c3a3d5a468ef2d0e94289738fc6d632564df594e92cdfce210264d",
+    "server/google-venue-page.mjs": "a764f64785e2b0bb8c15b68fad1800a1cc512de7e10731cffbe9665603ffeb1d",
+    "public/google-venue-link.mjs": "083be05c4ce95bb0e14f9af95ae3229631e7e59304ece3dbe04ff250c5b6d94d",
+    "public/google-venue-details-ui.mjs": "2d4b403c6ca462133da6f2241a116d72612a0977c34ea70e7fdb78ecd4c3ee75",
+    "public/google-venue-details-i18n.mjs": "d9ff2875d4985e152e441a492aea032c95fae8fb97818c19ed5483938fb44c24",
+    "public/google-venue-details.css": "99d23e38f2cecb433c159c2dfb54233637c963cec6a525672bb090c3571fda5a",
+    "public/google-venue-frame.js": "6908307f2d30f27847dca1aae0a525419016b1d6c3ac67301964c16705f9a61a",
+    "public/app.js": "4f82a9f16a8dec1925e614286eb78ecc63f628e2b838b0fc33e7c7a0b6e6bb9b",
+    "public/index.html": "d8cf3931ffc2c487d71e6ddaf3c8ff4da9359f07064dac1364e7d0a127a82656",
+    "public/sw.js": "eb4a38892a16f057f7ef15ea1a083c2143d7b0e7503bfc6e02539199fc6a38a5",
+    "public/live-planner.mjs": "6cb699ebc8959390a6767eba3bac8435e0ff1dc4e79b9de1cd4cc95325cc63ba",
+    "public/restaurant-cards.mjs": "bb0fab7205fd8102a86a28cf2d61352dfb9394da7882b036a1cd7b40326938a4",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "cc1b0cebe533c434f51a5c44a3b38a433069ce576b5f215faec19ea9914ccb69",
+    "scripts/google-venues-browser-check.mjs": "3c12c16a5dd56c1ab685dcb54a51abf91bcc7f9fdbc33540f5c8517c8f0b3271",
+    "tests/google-venue-link.test.mjs": "bde608981be69e06b64ec821552654c6deca03bfc0cd5656c8ca65ee5a5a8e02",
+    "tests/google-venue-http.test.mjs": "dbb4b120adefdef2359d561fdde5eaf424a110f89e14a582d05c5c37cf31a8e9",
+    "tests/google-venue-details-ui.test.mjs": "0400959b8ff305484cabc16016957ad8969b9a832ad8f57b2cb064e5977d5022",
+    "tests/google-venues.test.mjs": "3465c4f456f04ba9aec72b76ec987e531924df644fcd4142ed0ce4a72dacb4f7",
+    ".env.example": "18f2fc5e25291066f3f4b761f8f3d1be5f05b983ce98324482d634f140db78e9",
+    "deployment/compose.yaml": "e726786632f4d4e523de1f03cf1de3f701b1761136014248711511f6dae289ea",
+    "deployment/compose.managed.yaml": "d4395ed1ea0da1223f66826c63e38cc3698548de74fbd13a72f369b1e317821c",
+    "fixtures/private-google-venues.example.json": "c173d38746cbfa7972f4b5d93152969d5abe4c7430bbfbf767a7d5cdf5fa891a"
+  },
+  "evidenceHashes": {
+    "docs/assets/google-venues-distribution-verification.json": "122372fa800f1930b43f25b75d0454cc5b15e97346beefef4eb675550393f5d6",
+    "docs/assets/google-venues-ev-regression.json": "892694ed6cdbbdc5d5102be968b33bcbb4c0d9c129b3867aeed4210ed5f3064f",
+    "docs/assets/google-venues-meal-regression.json": "0ff75273bdf27545cea3bc7e8c092d06d320c08361af5c76ca3feeb9b52fff52",
+    "docs/assets/google-venues-source-regression.json": "f2a063b8b3dfb0e89c1bef34d0a4e191030c97fb0237fb64f68d0c50dec39504",
+    "docs/assets/google-venues-advanced-day-regression.json": "652f707e88e8950498ece7eed273aaf7ca1038e47c866ac014acb9102cf4bc7c",
+    "docs/assets/google-venues-inputs-regression.json": "994afd97485cdde03db42a330ded826c553e8ce514acbc4f12d517d481a50e64",
+    "docs/assets/google-venues-petrol-regression.json": "3a8cf1e0d6b6c242cd3000370c02e261c0a6c14a012f31bb24f43391d428dd81",
+    "docs/assets/google-venues-day-regression.json": "3caf91402e49140008ae4a5a2ce927499383f6b293ff55d0154f01beb3c1e123",
+    "docs/assets/google-venues-interface-regression.json": "aaee642759c9586ec4e68171e8eaddb05adf99f42988bc5344f25d0df8603444",
+    "docs/assets/google-venues-selection-regression.json": "ce1f05245897bf317de75f7fb14fdbeabc5a2026cfabf17a4f290d25589820a2",
+    "docs/assets/google-venues-profile-regression.json": "2d796813c1b8a63f71a79513eaa7c35fcddc03a8612ad4cbdc56f0f982939634",
+    "docs/assets/google-venues-verification.json": "790380a86f84ed881bccaed1b35e788e4b3c9e9725af9e649cdb75c5800d16a2",
+    "docs/assets/google-venues-controller-red-green.json": "1e99f887481ec2825baffff459f930776ff0e003981adbb5144dfbe53dd70396",
+    "docs/assets/google-venues-fresh-regression.json": "9ffec62ecfe69f892c5768a6832f7c78a8754b97839805e31f65ace088d086f9",
+    "docs/assets/google-venues-scheduled-regression.json": "296d7040471a397d2de8ca54e009758a117aa149456130947f3b2dc7d08b56ad",
+    "docs/assets/google-venues-visual-verdict.json": "cbb506cd6e926be1171e9b005d70fe7067e0167041de601a0a39cf378a5d7d24"
+  },
+  "visual": {
+    "score": 94,
+    "verdict": "pass",
+    "scope": "Own sheet ENFR320/390; fixture provider content is TESTONLY",
+    "rerunScreenshots": "All four screenshots pixel-identical after HTTP-only repair"
+  },
+  "notTested": [
+    "authentic Google SDK under opaque iframe with restricted key/referrer/CORS",
+    "live ratings/identity/media/attribution/missing content",
+    "Google billing and quota enforcement",
+    "signed Android/iOS WebView/provider popups",
+    "full-trip payable cash and global energy/stay quality optimum",
+    "provider accounts/hosting/signing/production deployment"
+  ],
+  "freshDevelopmentPreview": {
+    "port": 4290,
+    "builtRevision": true,
+    "newGoogleApiLoaded": true,
+    "googleEnabled": false,
+    "existing4173Preserved": true,
+    "scope": "Fresh built development process started after production-mode asset/readiness verification; public reference routing, no Google credentials or production deployment."
+  }
+}
