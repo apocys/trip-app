@@ -1,0 +1,23 @@
+{
+  "error": "TimeoutError: page.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#guided-trip-vehicle')\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" id=\"guided-trip-vehicle\" class=\"guided-trip-vehicle\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    29 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+  "checks": [
+    {
+      "name": "Visible vehicle review opens in Easy without supplier work or silently enabling energy",
+      "result": "pass"
+    },
+    {
+      "name": "Invalid history keeps the local declaration uncommitted and focuses its exact visible field",
+      "result": "pass"
+    },
+    {
+      "name": "Valid explicit Save continues to fresh stop planning without retained-source prerequisites or new road work",
+      "result": "pass"
+    },
+    {
+      "name": "Visible declarations reach actual private energy/driving assessment and only the reviewed trip is applied",
+      "result": "pass"
+    }
+  ],
+  "errors": [],
+  "body": "Plan your journey\nmiloroute\n.\nFR\n1\nA\n1\nB\n1\n+\n⌖\n\nSome map tiles are unavailable. Pins and roads remain visible.\n\n© IGN / Géoplateforme · Routes © OpenStreetMap contributors\nYour trip\nYour road ahead\nSave trip\nNavigate\nShare\nSources & estimates\nRoad option 1\n5h 00m\n160 km · estimated driving\nFastest estimate\nCosts unconfirmed\nYour road, with room to pause\n\n1 minimum driving day · Driving time ÷ daily limit · stops unplanned\n\nroad distance\n160 km\nestimated driving\n5h 00m\nStays\nUnconfirmed\nTolls / Energy consumed\nUnconfirmed\n\n0 stay stops · 1 break stops\n\nProvider response: 2026-10-03T21:40:35.966Z · OSRM · FOSSGIS reference server ↗\n\nStops\n1/8\nFind stops for this trip\nStays, meals and energy in one search.\nTrip timing\nEstimated arrival · 5 Oct, 16:00\nMeals along the way\n1 · Europe/Paris\nMeal preferences\nLunch · 5 Oct 2026\nTEST ONLY — Sample 1 Restaurant · TEST ONLY — 20 food avenue\n12:00–14:00 · Europe/Paris\nFits your meal window\n5 Oct, 13:00 → 5 Oct, 13:30\nEdit pause duration\nShow stop\nFind alternatives\n\nTiming only · opening and meal cost unconfirmed.\n\nAll meal windows use\nEurope/Paris\n\nTiming fit only · food, access, hours and cost unconfirmed.\n\nExternal search · review the exact venue and dated opening hours.\n\nFood near your stops\nFood along your meal window\nSearch area\n0.5 km\n1 km\n2 km\nFind food options\nExplore meal window\n\nTiming or road changed · choose a meal window again\n\nPosition estimated from provider step times. Arrival, detour, opening, access, food and cost remain unconfirmed.\n\nMy trip\nExplore\nSaved"
+}

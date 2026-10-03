@@ -2,7 +2,7 @@
 
 **Approved roadmap — implementation resumed, 3 October 2026.** The [whole-project assessment](docs/PROJECT-REVIEW-2026-10-03.md) and [30-item roadmap](docs/EXPERIENCE-ROADMAP.md) guide the next work. Start with the [current capability and evidence matrix](docs/CAPABILITIES.md): implemented code, controlled tests, actual public sources and historical device checks have separate boundaries. No production service has been deployed.
 
-**First approved UX stage delivered:** [guided Easy planning](docs/GUIDED-TRIP.md) connects Plan my trip to matching stop planning and presents compact alternatives with accessible source details. R02–R03 remain open for the complete profile journey and traveller acceptance.
+**First approved UX stage delivered:** [guided Easy planning](docs/GUIDED-TRIP.md) connects Plan my trip to matching stop planning and presents compact alternatives with accessible source details. The [second R02 stage](docs/GUIDED-INPUTS.md) adds visible vehicle/departure declarations that continue into fresh planning without leaving Easy. R02–R03 remain open for the complete profile journey and traveller acceptance.
 
 **A good journey, at your pace.**
 

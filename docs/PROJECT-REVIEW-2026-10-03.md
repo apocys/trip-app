@@ -61,7 +61,7 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 
 ### R02 — Make Easy a guided traveller journey
 
-- **Priority:** P1 · next. **Status:** [first guided stage delivered](GUIDED-TRIP.md); full journey and traveller acceptance open.
+- **Priority:** P1 · next. **Status:** [first guided](GUIDED-TRIP.md) and [visible vehicle/departure](GUIDED-INPUTS.md) stages delivered; full journey and traveller acceptance open.
 - **Finding:** Easy currently hides specialist panels, but the underlying source and validation journey can still require several dialogs and advanced declarations. A simpler first screen does not establish a simple completed trip.
 - **Proposed work:** Use one guided flow: exact locations → departure/party/vehicle → plan → change a stop → save/navigate. Ask only necessary missing questions inline. Reuse confirmed preferences and derive source-backed values; expose editable assumptions and exceptions without pretending they are facts.
 - **Acceptance:** Fresh and returning users can generate an appropriately qualified plan without hunting through Customize. Errors focus the exact field and preserve the trip. Departure energy and actual driving history remain trip-specific.

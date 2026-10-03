@@ -1,3 +1,11 @@
+## Visible vehicle declarations in Easy — 4 October 2026
+
+The second R02 stage adds a compact Vehicle action beside departure date. Valid trip-specific energy/history declarations continue into fresh stop planning without finding fields in Customize or requiring retained supplier choices. Opening and saving local review make no supplier request. Source selection, assessment, review and Apply remain deliberate actions. Cancel/expiry/offline/input changes revoke continuation; held preparation disables entry and cannot stack a late dialog. Explicit energy-context refresh repairs a stale comparison after Save while preserving canonical Apply guards.
+
+**1,999 Node tests and 137 scoped served browser groups pass**, with lint/typecheck, independent 58-test focused review, EN/FR320/390 visual92/pass and isolated source/build/served parity (212 runtime files;158 v119 shell URLs). The new eight groups use visible declarations, actual private range/driving assessment, three alternatives and explicit Apply. Installed-worker/back-forward checks use actual Chrome. A separate public Paris–Lyon check displays two roads, opens fresh Vehicle review and cancels back to the unchanged road. [Contract and limits](GUIDED-INPUTS.md), [release hashes](assets/guided-inputs-release-verification.json), [public road](assets/guided-inputs-public-road.jpg).
+
+Changed files cover existing review/app/guided controls and copy/styles, regression/browser checks and documentation. Existing validators, energy controller, source preparation and guarded composer are reused; no dependency was added. Full profile-guided one-click acceptance, authentic supplier coverage, signed physical-phone acceptance and production deployment remain open. ADB detected no attached device. The full production goal remains active.
+
 ## Approved guided Easy planning — 3 October 2026
 
 The first resumed R02–R03 stage makes **Plan my trip** continue from exact road search to matching stop planning. Visible departure date/time/zone and compact alternatives reduce hidden controls and repeated source prose. Native details retain exact itineraries, Google/contact actions, acknowledged review and guarded Apply. Context changes and cancellation revoke continuation; invalid saved expense recovery focuses the real field. No new dependency was added.

@@ -1,7 +1,7 @@
 export const tripInputReviewMessages = {
  en: {
   title:'Check this trip',intro:'Your energy. Your timing.',entry:'Check energy & timing',entryNote:'Starting energy and driving history are trip-specific.',
-  close:'Close',cancel:'Cancel',continue:'Find trip options',saved:'Checks saved.',invalid:'Check the highlighted fields. Enter zero when that is your choice.',changed:'Trip changed. Reopen these checks.',
+  close:'Close',cancel:'Cancel',continue:'Find trip options',freshContinue:'Continue planning',saved:'Checks saved.',invalid:'Check the highlighted fields. Enter zero when that is your choice.',changed:'Trip changed. Reopen these checks.',
   source:'Refresh the road first.',offline:'Reconnect to check this trip.',scope:'Your declarations · full costs and availability remain unconfirmed',
   start:'For this departure',vehicle:'Vehicle & limits',departureTime:'Departure time',initial:'Starting energy',priorContinuous:'Since last break',priorDaily:'Since overnight rest',
   capacity:'Usable capacity',reserve:'Reserve at each stop',consumption:'Consumption / 100 km',minimum:'Minimum at destination',timeValue:'Your time · €/h',maxExtra:'Extra time · min',minimumBreak:'Qualifying break · min',minimumOvernight:'Qualifying overnight rest · min',
@@ -11,7 +11,7 @@ export const tripInputReviewMessages = {
  },
  fr: {
   title:'Vérifier ce trajet',intro:'Votre énergie. Vos horaires.',entry:'Vérifier énergie et horaires',entryNote:'Énergie au départ et conduite précédente propres à ce trajet.',
-  close:'Fermer',cancel:'Annuler',continue:'Trouver des trajets',saved:'Vérifications enregistrées.',invalid:'Vérifiez les champs signalés. Saisissez zéro quand c’est votre choix.',changed:'Trajet modifié. Rouvrez ces vérifications.',
+  close:'Fermer',cancel:'Annuler',continue:'Trouver des trajets',freshContinue:'Continuer le trajet',saved:'Vérifications enregistrées.',invalid:'Vérifiez les champs signalés. Saisissez zéro quand c’est votre choix.',changed:'Trajet modifié. Rouvrez ces vérifications.',
   source:'Actualisez d’abord la route.',offline:'Reconnectez-vous pour vérifier ce trajet.',scope:'Vos déclarations · coût complet et disponibilité non confirmés',
   start:'Pour ce départ',vehicle:'Véhicule et limites',departureTime:'Heure de départ',initial:'Énergie au départ',priorContinuous:'Depuis la dernière pause',priorDaily:'Depuis le repos nocturne',
   capacity:'Capacité utilisable',reserve:'Réserve à chaque arrêt',consumption:'Consommation / 100 km',minimum:'Minimum à destination',timeValue:'Votre temps · €/h',maxExtra:'Temps supplémentaire · min',minimumBreak:'Pause qualifiante · min',minimumOvernight:'Repos nocturne qualifiant · min',
