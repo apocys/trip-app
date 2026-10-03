@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {defaultMealPreferences} from '../public/meal-agenda.mjs';
+import {emptyTripMeals} from '../public/trip-meals.mjs';
 import {createTripSourcePreparation} from '../public/trip-source-preparation-ui.mjs';
 import {overnightJourneyContext} from '../public/overnight-journeys-ui.mjs';
 import {liveHotelRoadContext} from '../public/live-planner.mjs';
@@ -87,4 +89,12 @@ test('lost previous energy choices stay explicit and never advertise kept curren
 });
 test('closing expired sources restores an enabled route action when the original entry is disabled',context=>{
  const h=harness(context),fallback=new Node('button',{});globalThis.document.querySelector=()=>fallback;h.setClock(h.input.areas.expiry);h.ui.render();h.container.querySelector('[data-source-open]').disabled=true;h.dialog.click('[data-source-close]');assert.equal(globalThis.document.activeElement,fallback);assert.equal(h.dialog.open,false);
+});
+
+test('missing meal departure time opens actual timing review without any discovery request',context=>{
+ const h=harness(context);h.dialog.click('[data-source-close]');const current=h.input.current;h.input.mealInput={snapshot:current.snapshot,schedule:{...current.schedule,departureTime:null},departureDate:current.settings.departureDate,mealPreferences:defaultMealPreferences(),foodPreferences:[],meals:emptyTripMeals(),radiusMeters:1000};h.ui.open();
+ assert.equal(h.dialog.querySelector('[data-source-field="meals"]').disabled,true);assert.equal(h.dialog.querySelector('[data-source-field="meals"]').checked,false);assert.match(h.dialog.innerHTML,/Set departure timing/);h.dialog.click('[data-source-review="inputs"]');assert.deepEqual(h.reviews,['inputs']);assert.equal(h.requests.length,0);assert.equal(h.publications.length,0);
+});
+test('skip preferences do not offer or infer an unnecessary restaurant search',context=>{
+ const h=harness(context);h.dialog.click('[data-source-close]');const current=h.input.current,preferences=defaultMealPreferences();preferences.lunch.mode='skip';preferences.dinner.mode='skip';h.input.mealInput={snapshot:current.snapshot,schedule:current.schedule,departureDate:current.settings.departureDate,mealPreferences:preferences,foodPreferences:[],meals:emptyTripMeals(),radiusMeters:1000};h.ui.open();assert.equal(h.dialog.querySelector('[data-source-field="meals"]'),null);assert.equal(h.requests.length,0);
 });

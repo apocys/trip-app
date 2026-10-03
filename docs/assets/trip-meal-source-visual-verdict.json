@@ -1,0 +1,10 @@
+{
+  "score": 95,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "The source modal adds a full-width meal choice and the existing food panel adds dated lunch/dinner tabs."
+  ],
+  "suggestions": [],
+  "reasoning": "The source dialog retains the established green action hierarchy, readable route labels and compact footer. The food panel uses the existing restaurant palette; dated windows and estimated areas remain distinct, with44px controls and no horizontal overflow on tested EN/FR phone layouts."
+}

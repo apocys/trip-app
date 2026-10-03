@@ -1,0 +1,139 @@
+{
+  "checkedAt": "2026-10-03T03:49:53.006Z",
+  "fixtureOnly": true,
+  "scope": "Served production controllers and actual corridor orchestration with TEST ONLY timed road/address/restaurant adapters. Real paced serial starts, held cancellation and original source clocks. External pages and imagery blocked; no live venue, review score, opening, menu, cost, booking, device or navigation acceptance.",
+  "sourceHashes": {
+    "public/app.js": "debb0c092eb85bf234ac471d47d8f22478630f72edeb8573e699bee65bddb4b6",
+    "public/index.html": "cb3bd4452d14e05ee2d2b00bcb49ae80793d9ebd769df555379b5d37c375c600",
+    "public/sw.js": "707c0aca1913781f781f96aa58acec6274ae50581a1411cfc78695acdfa643d2",
+    "public/meal-road-position.mjs": "f5fa96ad96611273f6ffc8d0727ab6708031dcadf02f9cbc3f0e4a7739b590a8",
+    "public/meal-road-search.mjs": "ab79741b56c6768366e1b6ea4c8bb1fd2fc895499a0b760eb8ba5f97d28f0140",
+    "public/meal-road-search-ui.mjs": "588ff520b432b395b38277b22b6d2899fd30c6bda7b8efaa1916d4b518623cc3",
+    "public/meal-road-search-i18n.mjs": "5fcd60563758f564e71b30eb0716db54b8f0810182dffdb7c05f23c80040c836",
+    "public/meal-agenda-ui.mjs": "a5adc99ec66f0ea7bbc7182f4085d789a49dc09e554cac310b6638bb57d9aca5",
+    "public/meal-agenda-i18n.mjs": "6398eb9de57ae275b4d18daed0c5ea5094500364bb966a81b4f7a31474c1777d",
+    "public/meal-agenda.mjs": "b02deff7f6e0c90daea889fb12a698265e30f66bfbe6594e64f55d0384627c9a",
+    "public/trip-schedule.mjs": "7f2db3ca27e1405a12a9ab85a69a646743c5d2b606cbf8bd14008e9d5761d1c7",
+    "public/trip-schedule-ui.mjs": "30fb67671fd861851d2a505003584bf40a90d440b249f2cad1ca785db6dc631c",
+    "public/restaurant-search.mjs": "a5b0ec0108fac860d4fd029facc407c3e6069395b89477869559d74fcf5a34a6",
+    "public/restaurant-cards.mjs": "687a367ad49e33a2e705604b6940f39b737cc14806274cb2a6124b9e34e45214",
+    "public/restaurant-search.css": "d53a206dffb643574592414709dbc4b73e874c8e7aaaf77c46a9e49ac87f736a",
+    "public/map.mjs": "31a2ed360e63e203c56e4e607eaad341b8444227577184ab191417a0604da7ab",
+    "public/discovery-layout.mjs": "bad92a87005a2eb38b804f6379e3fbc5d47474b5e4833aa09676d9b20c2ca1a3",
+    "shared/road-stops.mjs": "c217bc7057458aaecfa7b84483cc9eb02b9b5ae5bbbe4c2ec83955625fd0a9e1",
+    "shared/road-sphere.mjs": "43639f14e2f0b34828e58bcbcd8854843a9db8a72f8fd0889c09dfd8b181fb68",
+    "server/app.mjs": "66a20cbecce93aba8e63ce3241bdee89b92a84593af068305810788390507dcf",
+    "server/live-trip.mjs": "4d562b3a97c077d24fd1116881db5976adb0b6eb0283706c8ba0e9482e47c537",
+    "server/meal-road-search.mjs": "677ed417890c3617e5c90ee331afab3c75976b2585a8d464d41d3030323fa9fa",
+    "server/meal-corridor.mjs": "e05bba345c519ddb1fe86c4b43b48b9edefff9337ce4c378df626ad233ec82c1",
+    "scripts/meal-corridor-browser-check.mjs": "e8d365848f5403dffa66d0c32e08446edb0b9bb60f86b5d2d1085955e8c31ccf"
+  },
+  "hashesMatch": true,
+  "checks": [
+    {
+      "name": "Direct dated meal exploration starts one bounded corridor call",
+      "result": "pass",
+      "evidence": "A declared timed road exposes the direct Explore meal window action. Its first click sends one corridor request and zero prerequisite single-area or restaurant requests; no manual stop is required."
+    },
+    {
+      "name": "Three bounded source areas use serial starts and truthful completion counts",
+      "result": "pass",
+      "evidence": "Middle, early and late provider-step positions are queried in that order with real starts at least two seconds apart. The empty middle area remains an empty choice; two distinct ready areas offer reported alternatives without a quality ranking or automatic stop."
+    },
+    {
+      "name": "Timing tabs isolate source cards and pins for the active area",
+      "result": "pass",
+      "evidence": "Selecting the empty sample removes all source pins/cards. The later tab displays only its own two source identities, bounded below twelve, with rating, food suitability, dated hours and legal entrance still unconfirmed."
+    },
+    {
+      "name": "Responsive corridor choices en/1440",
+      "result": "pass",
+      "evidence": "Timing tabs and venue actions fit without horizontal overflow, have 44px targets and retain source identity across language changes. Actual unobstructed map clicks return to the matching active-area venue. TEST ONLY screenshots show both groups and choices."
+    },
+    {
+      "name": "Responsive corridor choices fr/390",
+      "result": "pass",
+      "evidence": "Timing tabs and venue actions fit without horizontal overflow, have 44px targets and retain source identity across language changes. Actual unobstructed map clicks return to the matching active-area venue. TEST ONLY screenshots show both groups and choices."
+    },
+    {
+      "name": "Responsive corridor choices fr/320",
+      "result": "pass",
+      "evidence": "Timing tabs and venue actions fit without horizontal overflow, have 44px targets and retain source identity across language changes. Actual unobstructed map clicks return to the matching active-area venue. TEST ONLY screenshots show both groups and choices."
+    },
+    {
+      "name": "Single-area Find remains distinct from corridor exploration",
+      "result": "pass",
+      "evidence": "The original two-stage single-area action still returns two choices without timing tabs. The separate secondary Explore button explicitly restarts a bounded three-area search."
+    },
+    {
+      "name": "Repeated venue identity remains scoped between near-stop and timed finders",
+      "result": "pass",
+      "evidence": "An identical reported POI appears in both controllers with separate food: and meal-food: card/pin identities. Switching the timed tab restores only its current source markers; it does not select or insert the venue."
+    },
+    {
+      "name": "Partial source failure preserves usable alternatives with explicit missing coverage",
+      "result": "pass",
+      "evidence": "An unavailable early source does not become an empty successful area or stop later queries. Completion is two of three, unavailable tab contains no selectable place, and later reported alternatives remain usable."
+    },
+    {
+      "name": "Empty, disabled and budget states do not imply searched recommendations",
+      "result": "pass",
+      "evidence": "Three successful empty queries remain an explicit no-data result. Disabled or exhausted source stops after one query and marks both remaining areas not-searched, exposing no selectable group or place."
+    },
+    {
+      "name": "Cancelling a held source query prevents remaining corridor calls",
+      "result": "pass",
+      "evidence": "Cancellation aborts the actual HTTP response lifecycle. The server starts no second or third query after the pacing interval, and releasing its late first provider reply restores no tab or card."
+    },
+    {
+      "name": "Dated meal identity revokes the old window even for repeated source venues",
+      "result": "pass",
+      "evidence": "Changing trip date clears prior groups immediately. Explicitly choosing the new lunch binds all samples to the new dated window; repeated venue IDs cannot restore the old meal context."
+    },
+    {
+      "name": "Meal preferences and radius revoke prior corridor authority",
+      "result": "pass",
+      "evidence": "Packed mode removes the lunch discovery action and its group results. Radius edits clear cards and retain field focus; the next deliberate corridor call sends the selected bounded radius to all samples."
+    },
+    {
+      "name": "A preference edit during a held query discards the old corridor reply",
+      "result": "pass",
+      "evidence": "Changing food preferences revokes loading context, stops subsequent queries and prevents the held response restoring old groups. A fresh search still labels actual dietary suitability unknown."
+    },
+    {
+      "name": "An early source expiry stops the remaining paced queries",
+      "result": "pass",
+      "evidence": "The first original source observation has one second of validity. It expires before the second paced start; the server performs exactly one query, returns expired with no results, and no later group or pin becomes selectable."
+    },
+    {
+      "name": "Original earliest source expiry removes all group authority",
+      "result": "pass",
+      "evidence": "The first source observation has eight seconds remaining while the paced search consumes four. Real elapsed expiry clears timing tabs, selectable venues and pins instead of renewing its fetchedAt at completion."
+    },
+    {
+      "name": "A held first result cannot outlive its original parent road",
+      "result": "pass",
+      "evidence": "A four-second parent road expires during the held first provider result. Releasing it starts no remaining samples and restores no timing groups or place authority; a new explicit road/window is required."
+    },
+    {
+      "name": "Active-area choice requires access review, driving comparison and Add",
+      "result": "pass",
+      "evidence": "A timing tab is a search location, never a chosen stop. The exact venue proceeds through acknowledgement and actual HTTP driving-only detour comparison before one planned break is added; road recheck retains its precise reported coordinates. Dated opening, arrival fit and meal price remain unconfirmed."
+    }
+  ],
+  "counts": {
+    "groups": 18,
+    "restaurantQueries": 47,
+    "roadQueries": 5,
+    "httpRequests": 40,
+    "paidCalls": 0,
+    "gpsCalls": 0
+  },
+  "firstCorridorIntervalsMs": [
+    2001,
+    2001
+  ],
+  "externalBrowserResources": "blocked",
+  "physicalDevice": false,
+  "errors": []
+}

@@ -1,0 +1,95 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createMealRoadSearch} from '../public/meal-road-search-ui.mjs';
+import {mealRoadContext,mealCorridorReplyValid} from '../public/meal-road-search.mjs';
+import {createMealRoadSearchService} from '../server/meal-road-search.mjs';
+import {createMealCorridorService} from '../server/meal-corridor.mjs';
+import {createRestaurantProvider} from '../server/restaurants.mjs';
+import {ROUTE_SOURCE} from '../server/geography.mjs';
+import {emptyTripSchedule} from '../public/trip-schedule.mjs';
+import {defaultMealPreferences} from '../public/meal-agenda.mjs';
+import {mealRoadSearchMessages} from '../public/meal-road-search-i18n.mjs';
+
+const START=Date.parse('2026-10-03T08:00:00Z'),TOKEN='R'.repeat(32),date='2026-10-03',ids=[`${date}:lunch`,`${date}:dinner`];
+const clone=value=>structuredClone(value);
+async function fixture({spaced=true,radiusMeters=1000}={}){
+ let clock=START,wall=0,calls=0;
+ const origin={label:'TEST ONLY start street',coordinates:[2.3,48.85]},destination={label:'TEST ONLY end street',coordinates:[3,48.85]},points=[origin.coordinates,destination.coordinates],distanceMeters=52000,durationSeconds=36000;
+ const route={id:'meal-prepared-road',distanceMeters,durationSeconds,legs:[{distanceMeters,durationSeconds}],geometry:{type:'LineString',coordinates:points},guidance:{status:'ready',steps:[{legIndex:0,stepIndex:0,distanceMeters,durationSeconds,geometry:{type:'LineString',coordinates:points},maneuver:{type:'depart'}},{legIndex:0,stepIndex:1,distanceMeters:0,durationSeconds:0,geometry:{type:'LineString',coordinates:[destination.coordinates,destination.coordinates]},maneuver:{type:'arrive'}}]}};
+ const result={status:'ready',dataMode:'provider-reference',providerMode:'reference',origin:clone(origin),destination:clone(destination),waypoints:[],source:ROUTE_SOURCE,fetchedAt:new Date(START).toISOString(),routes:[route]},snapshot={origin:clone(origin),destination:clone(destination),stops:[],historical:false,selectedRouteId:route.id,result:{...result,quoteToken:TOKEN,quoteExpiresAt:new Date(START+900000).toISOString()}},schedule={...emptyTripSchedule([]),departureTime:'11:00'},mealPreferences=defaultMealPreferences(),foodPreferences=['vegan'];
+ const provider=createRestaurantProvider({env:{},lanes:{},now:()=>clock,fetchImpl:async(_url,init)=>{calls++;const query=new URLSearchParams(init.body).get('data'),match=/around:\d+,([^,]+),([^)]+)/.exec(query);return Response.json({elements:Array.from({length:12},(_,index)=>({type:'node',id:calls*100+index,lat:Number(match[1]),lon:Number(match[2]),tags:{amenity:'restaurant',name:`TEST ONLY restaurant ${calls}-${index}`}}))});}});
+ const source={capabilities:()=>provider.capabilities(),query:input=>provider.query(input)};
+ const service=createMealRoadSearchService({getRouteEntry:input=>{assert.equal(input.quoteToken,TOKEN);return {routes:[route],result,request:{origin,destination,waypoints:[]},expiresAt:START+900000};},provider:source,now:()=>clock});
+ const corridor=createMealCorridorService({mealService:service,provider:source,now:()=>clock,wallNow:()=>wall,wait:async ms=>{wall+=ms;clock+=ms;},lane:{active:false}});
+ const context=mealRoadContext(snapshot,{departureDate:date,schedule,mealPreferences,foodPreferences,now:clock}),observations=[];
+ for(const windowId of ids){if(observations.length&&spaced){wall+=2000;clock+=2000;}const request={...context.requestBase,windowId,radiusMeters},reply=await corridor.search(request);assert.ok(mealCorridorReplyValid(reply,context,windowId,radiusMeters,{now:clock}));observations.push({windowId,request,result:reply});}
+ return {snapshot,schedule,mealPreferences,foodPreferences,now:clock,calls:()=>calls,batch:{contextIdentity:context.identity,radiusMeters,expiry:START+900000,observations}};
+}
+class Node {
+ constructor(tag='div',attributes={}){this.tag=tag;this.attributes=attributes;this.dataset={};this.nodes=[];this.listeners=new Map();this.hidden=false;this.disabled=false;this.isConnected=true;this.open=true;this.value='';this.html='';for(const [key,value]of Object.entries(attributes))if(key.startsWith('data-'))this.dataset[key.slice(5).replace(/-([a-z])/g,(_,char)=>char.toUpperCase())]=value;}
+ get innerHTML(){return this.html;}
+ set innerHTML(value){this.html=value;this.nodes=[];for(const match of value.matchAll(/<(div|details|button|select|input|a)\b([^>]*)>/g)){const attrs={};for(const item of match[2].matchAll(/(data-[a-z-]+)(?:="([^"]*)")?/g))attrs[item[1]]=item[2]??'';if(Object.keys(attrs).length)this.nodes.push(new (match[1]==='select'?Select:Node)(match[1],attrs));}}
+ all(){return this.nodes.flatMap(node=>[node,...node.all()]);}
+ querySelector(selector){const match=/\[([^=\]]+)(?:="([^"]*)")?\]/.exec(selector);return match?this.all().find(node=>node.hasAttribute(match[1])&&(match[2]===undefined||node.getAttribute(match[1])===match[2]))??null:null;}
+ querySelectorAll(selector){if(selector==='[data-milo]')return [];return this.all().filter(node=>selector.split(',').some(part=>{const match=/\[([^=\]]+)\]/.exec(part);return match&&node.hasAttribute(match[1]);}));}
+ hasAttribute(name){return Object.hasOwn(this.attributes,name);}getAttribute(name){return this.attributes[name]??null;}setAttribute(name,value){this.attributes[name]=value;}contains(node){return this.all().includes(node);}closest(selector){return selector==='button,a'||selector==='.restaurant-card'?this:null;}focus(){globalThis.document.activeElement=this;}replaceChildren(){this.innerHTML='';}addEventListener(name,callback){this.listeners.set(name,callback);}removeEventListener(name){this.listeners.delete(name);}emit(name,target){this.listeners.get(name)?.({target,preventDefault(){}});}
+}
+class Select extends Node{}
+function harness(context,data){
+ context.mock.timers.enable({apis:['Date','setTimeout'],now:data.now});
+ const names=['document','navigator','HTMLElement','Element','HTMLSelectElement','HTMLDetailsElement','HTMLAnchorElement','CSS','fetch'],saved=new Map(names.map(name=>[name,Object.getOwnPropertyDescriptor(globalThis,name)])),container=new Node(),discoveries=[],chosen=[],requests=[],notifications=[],online={onLine:true};let language='en',held=null;
+ for(const [name,value]of Object.entries({document:{activeElement:null},navigator:online,HTMLElement:Node,Element:Node,HTMLSelectElement:Select,HTMLDetailsElement:Node,HTMLAnchorElement:class extends Node{},CSS:{escape:value=>value},fetch:async(path,options)=>{requests.push({path,options});return held?await held:{ok:true,json:async()=>clone(data.batch.observations[0].result)};}}))Object.defineProperty(globalThis,name,{configurable:true,writable:true,value});
+ const ui=createMealRoadSearch({container,getLanguage:()=>language,getSnapshot:()=>data.snapshot,getSchedule:()=>data.schedule,getDepartureDate:()=>date,getMealPreferences:()=>data.mealPreferences,getFoodPreferences:()=>data.foodPreferences,onChoose:value=>chosen.push(value),onDiscoveries:value=>discoveries.push(clone(value)),onPreparationChange:()=>notifications.push('changed')});
+ context.after(()=>{ui.destroy();for(const [name,descriptor]of saved)if(descriptor)Object.defineProperty(globalThis,name,descriptor);else delete globalThis[name];});
+ return {ui,container,discoveries,chosen,requests,notifications,online,setLanguage:value=>{language=value;},setHeld:value=>{held=value;},click:(name,value)=>container.emit('click',new Node('button',{[name]:value})),radius:value=>{const node=new Select('select',{'data-meal-road-radius':''});node.value=String(value);container.emit('change',node);},output:()=>container.querySelector('[data-meal-road-results]')?.innerHTML??'',groups:()=>container.querySelector('[data-meal-road-groups]')?.innerHTML??'',windows:()=>container.querySelector('[data-meal-road-windows]')?.innerHTML??''};
+}
+
+test('meal preflight is pure and publishes both full detached windows only on commit',async context=>{
+ const data=await fixture(),h=harness(context,data),before=clone({snapshot:data.snapshot,schedule:data.schedule}),guard=h.ui.getPreparationGuard(),state=h.ui.getPreparationState(),markup=h.container.innerHTML,published=h.discoveries.length,notified=h.notifications.length;
+ assert.equal(state.radiusMeters,1000);assert.equal(state.busy,false);assert.equal(state.context.identity,data.batch.contextIdentity);state.context.selected.geometry.coordinates[0][0]=0;assert.deepEqual(h.ui.getPreparationState().context.selected,data.snapshot.result.routes[0]);
+ const accept=h.ui.prepareSourceAcceptance(data.batch);assert.equal(typeof accept,'function');assert.deepEqual(h.ui.getPreparationGuard(),guard);assert.equal(h.container.innerHTML,markup);assert.equal(h.discoveries.length,published);assert.equal(h.notifications.length,notified);assert.equal(h.requests.length,0);assert.equal(h.chosen.length,0);
+ data.batch.observations[0].result.results[0].candidates[0].name='MUTATED caller';accept();assert.doesNotMatch(h.output(),/MUTATED/);assert.equal(h.discoveries.at(-1).length,12);assert.equal((h.output().match(/data-restaurant-choose=/g)??[]).length,12);const retained=h.ui.getPreparationGuard().preparedWindows;assert.equal(retained.length,2);assert.equal(retained.reduce((sum,row)=>sum+row.result.results.reduce((total,area)=>total+area.candidates.length,0),0),72);assert.equal(h.chosen.length,0);assert.equal(h.requests.length,0);assert.deepEqual(data.snapshot,before.snapshot);assert.deepEqual(data.schedule,before.schedule);
+});
+test('idle hidden sync and language changes preserve the source guard without publishing or notifying',async context=>{
+ const data=await fixture(),h=harness(context,data),before=h.ui.getPreparationGuard(),state=h.ui.getPreparationState();
+ h.ui.sync();h.ui.sync();h.setLanguage('fr');h.ui.sync();h.setLanguage('en');h.ui.sync();assert.deepEqual(h.ui.getPreparationGuard(),before);assert.deepEqual(h.ui.getPreparationState(),state);assert.equal(h.notifications.length,0);assert.equal(h.discoveries.length,0);assert.equal(h.requests.length,0);
+});
+test('dated lunch and dinner tabs switch all sampled areas without query or choice',async context=>{
+ const data=await fixture(),h=harness(context,data);h.ui.prepareSourceAcceptance(data.batch)();assert.match(h.windows(),/Lunch/);assert.match(h.windows(),/Dinner/);assert.match(h.windows(),/3 Oct 2026/);
+ for(const [index,windowId]of ids.entries()){h.click('data-meal-road-window-tab',String(index));assert.equal(h.ui.getPreparationGuard().windowId,windowId);for(let area=0;area<3;area++){h.click('data-meal-road-area-tab',String(area));assert.equal(h.discoveries.at(-1).length,12);assert.match(h.output(),new RegExp(data.batch.observations[index].result.results[area].candidates[0].name));}}
+ assert.equal(h.requests.length,0);assert.equal(h.chosen.length,0);h.setLanguage('fr');h.ui.sync();assert.match(h.windows(),/Déjeuner/);assert.match(h.windows(),/Dîner/);assert.equal(h.ui.getPreparationGuard().preparedWindows.length,2);
+});
+test('malformed, mismatched and expired batch preflights preserve an existing source pool atomically',async context=>{
+ const data=await fixture(),h=harness(context,data);h.ui.prepareSourceAcceptance(data.batch)();const before=h.ui.getPreparationGuard(),published=h.discoveries.length,output=h.output();
+ for(const mutate of [batch=>{batch.contextIdentity='other';},batch=>{batch.radiusMeters=2000;},batch=>{batch.expiry=Date.now();},batch=>{batch.expiry=START+900001;},batch=>{batch.observations.push(clone(batch.observations[0]));},batch=>{batch.observations[1].windowId=ids[0];},batch=>{batch.observations[0].request.coordinates=[0,0];},batch=>{batch.observations[0].request.radiusMeters=500;},batch=>{batch.observations[0].result.road.routeId='other';},batch=>{batch.observations[0].result.results[0].candidates[0].coordinates=[0,0];},batch=>{batch.observations[1].result.expiresAt=new Date(Date.now()).toISOString();}]){const bad=clone(data.batch);mutate(bad);assert.equal(h.ui.prepareSourceAcceptance(bad),null);assert.deepEqual(h.ui.getPreparationGuard(),before);assert.equal(h.discoveries.length,published);assert.equal(h.output(),output);}
+ assert.equal(h.requests.length,0);
+});
+test('current food preferences, radius and manual in-flight work guard shared delivery',async context=>{
+ const data=await fixture(),h=harness(context,data);data.foodPreferences.push('vegetarian');assert.equal(h.ui.prepareSourceAcceptance(data.batch),null);data.foodPreferences.pop();h.radius(2000);assert.equal(h.ui.prepareSourceAcceptance(data.batch),null);h.radius(1000);
+ let release;h.setHeld(new Promise(resolve=>{release=()=>resolve({ok:true,json:async()=>clone(data.batch.observations[0].result)});}));const pending=h.ui.searchCorridor(ids[0]);assert.equal(h.ui.getPreparationState().busy,true);assert.equal(h.ui.prepareSourceAcceptance(data.batch),null);h.ui.cancel();release();assert.equal(await pending,false);assert.equal(h.ui.getPreparationState().busy,false);assert.equal(h.ui.getPreparationGuard().preparedWindows.length,0);assert.equal(h.chosen.length,0);
+});
+test('earliest original deadline clears both windows even when another window is active',async context=>{
+ const data=await fixture(),h=harness(context,data);data.batch.expiry=Date.now()+1000;h.ui.prepareSourceAcceptance(data.batch)();h.click('data-meal-road-window-tab','1');context.mock.timers.tick(1001);assert.equal(h.ui.getPreparationGuard().preparedWindows.length,0);assert.equal(h.output(),'');assert.deepEqual(h.discoveries.at(-1),[]);assert.equal(h.chosen.length,0);assert.equal(h.requests.length,0);
+});
+test('only explicit restaurant choice forwards its own timed window and never changes trip stops',async context=>{
+ const data=await fixture(),h=harness(context,data),stops=clone(data.snapshot.stops);h.ui.prepareSourceAcceptance(data.batch)();h.click('data-meal-road-window-tab','1');h.click('data-meal-road-area-tab','2');const item=data.batch.observations[1].result.results[2].candidates[0];h.click('data-restaurant-choose',item.id);assert.equal(h.chosen.length,1);assert.equal(h.chosen[0].timedMeal.meal,'dinner');assert.equal(h.chosen[0].timedMeal.localDate,date);assert.deepEqual(h.chosen[0].point.coordinates,item.coordinates);assert.deepEqual(data.snapshot.stops,stops);assert.equal(h.requests.length,0);
+});
+test('offline or changed timing invalidates both retained windows without requery',async context=>{
+ const data=await fixture(),h=harness(context,data);h.ui.prepareSourceAcceptance(data.batch)();data.schedule.departureTime='10:00';h.ui.sync();assert.equal(h.ui.getPreparationGuard().preparedWindows.length,0);assert.deepEqual(h.discoveries.at(-1),[]);assert.equal(h.ui.prepareSourceAcceptance(data.batch),null);data.schedule.departureTime='11:00';h.ui.prepareSourceAcceptance(data.batch)();h.online.onLine=false;h.ui.sync();assert.equal(h.ui.getPreparationGuard().preparedWindows.length,0);assert.equal(h.ui.getPreparationState().context,null);assert.equal(h.requests.length,0);
+});
+for(const radiusMeters of [500,2000])test(`explicit ${radiusMeters}m source radius is preserved rather than defaulted`,async context=>{
+ const data=await fixture({radiusMeters}),h=harness(context,data);assert.equal(h.ui.prepareSourceAcceptance(data.batch),null);h.radius(radiusMeters);assert.equal(h.ui.getPreparationState().radiusMeters,radiusMeters);const accept=h.ui.prepareSourceAcceptance(data.batch);assert.equal(typeof accept,'function');accept();assert.equal(h.ui.getPreparationGuard().radiusMeters,radiusMeters);assert.ok(h.ui.getPreparationGuard().preparedWindows.every(row=>row.request.radiusMeters===radiusMeters&&row.result.radiusMeters===radiusMeters));assert.equal(h.requests.length,0);assert.equal(h.chosen.length,0);
+});
+test('a genuinely busy sampled area remains independent and cannot become a selectable place',async context=>{
+ const data=await fixture({spaced:false}),h=harness(context,data);assert.equal(data.batch.observations[1].result.status,'partial');assert.equal(data.batch.observations[1].result.results[0].status,'busy');h.ui.prepareSourceAcceptance(data.batch)();h.click('data-meal-road-window-tab','1');assert.match(h.groups(),/Some areas are unconfirmed/);h.click('data-meal-road-area-tab','0');assert.equal(h.output(),'');assert.deepEqual(h.discoveries.at(-1),[]);h.click('data-meal-road-area-tab','1');assert.equal(h.discoveries.at(-1).length,12);assert.equal(h.ui.getPreparationGuard().preparedWindows.reduce((total,row)=>total+row.result.results.reduce((sum,area)=>sum+area.candidates.length,0),0),60);assert.equal(h.requests.length,0);assert.equal(h.chosen.length,0);
+});
+test('manual searches and radius edits replace the prepared pool and notify source capture promptly',async context=>{
+ const data=await fixture(),h=harness(context,data);h.ui.prepareSourceAcceptance(data.batch)();let before=h.notifications.length;h.click('data-meal-road-window-tab','1');assert.ok(h.notifications.length>before);before=h.notifications.length;h.click('data-meal-road-area-tab','1');assert.ok(h.notifications.length>before);before=h.notifications.length;
+ let release;h.setHeld(new Promise(resolve=>{release=()=>resolve({ok:true,json:async()=>clone(data.batch.observations[0].result)});}));const pending=h.ui.searchCorridor(ids[0]);assert.equal(h.ui.getPreparationState().busy,true);assert.equal(h.ui.getPreparationGuard().preparedWindows.length,0);assert.ok(h.notifications.length>before);before=h.notifications.length;h.ui.cancel();assert.equal(h.ui.getPreparationState().busy,false);assert.ok(h.notifications.length>before);release();assert.equal(await pending,false);assert.equal(h.output(),'');
+ h.ui.prepareSourceAcceptance(data.batch)();before=h.notifications.length;h.radius(500);assert.equal(h.ui.getPreparationGuard().preparedWindows.length,0);assert.equal(h.output(),'');assert.ok(h.notifications.length>before);assert.equal(h.chosen.length,0);
+});
+test('empty observations are a pure no-op and public guards cannot mutate retained evidence',async context=>{
+ const data=await fixture(),h=harness(context,data);h.ui.prepareSourceAcceptance(data.batch)();const before=h.ui.getPreparationGuard(),published=h.discoveries.length,notifications=h.notifications.length;const accept=h.ui.prepareSourceAcceptance({...clone(data.batch),observations:[]});assert.equal(typeof accept,'function');accept();assert.deepEqual(h.ui.getPreparationGuard(),before);assert.equal(h.discoveries.length,published);assert.equal(h.notifications.length,notifications);
+ const detached=h.ui.getPreparationGuard();detached.preparedWindows[1].result.results[0].candidates[0].name='MUTATED guard';detached.corridor.areas[0].point.coordinates[0]=0;assert.deepEqual(h.ui.getPreparationGuard(),before);h.ui.destroy();assert.equal(h.ui.getPreparationState().context,null);assert.equal(h.ui.prepareSourceAcceptance(data.batch),null);const calls=h.requests.length;assert.equal(await h.ui.searchCorridor(ids[0]),false);assert.equal(h.requests.length,calls);
+});
+test('meal window labels remain paired across languages',()=>assert.deepEqual(Object.keys(mealRoadSearchMessages.en).sort(),Object.keys(mealRoadSearchMessages.fr).sort()));

@@ -1,0 +1,832 @@
+{
+  "status": "pass",
+  "checkedAt": "2026-10-03T03:56:14.872Z",
+  "scope": "Bounded source preparation adds current-timetable lunch/dinner discovery for review. TEST ONLY suppliers with real served source registries. No automatic selection/full Easy generation, live account/venue availability, imported Google stars, booking, physical GPS, receiving map application or production deployment proof.",
+  "nodeTests": 1507,
+  "browserGroups": 128,
+  "groupCounts": {
+    "meals": 20,
+    "preparation": 22,
+    "manualCorridor": 18,
+    "review": 28,
+    "sameDay": 21,
+    "petrol": 11,
+    "ev": 8
+  },
+  "typecheck": "pass",
+  "sourceHygiene": {
+    "status": "pass",
+    "files": 333
+  },
+  "build": "pass",
+  "diffCheck": "pass",
+  "visual": {
+    "score": 95,
+    "verdict": "pass",
+    "category_match": true,
+    "differences": [
+      "The source modal adds a full-width meal choice and the existing food panel adds dated lunch/dinner tabs."
+    ],
+    "suggestions": [],
+    "reasoning": "The source dialog retains the established green action hierarchy, readable route labels and compact footer. The food panel uses the existing restaurant palette; dated windows and estimated areas remain distinct, with44px controls and no horizontal overflow on tested EN/FR phone layouts."
+  },
+  "sourceHashes": {
+    "public/app.js": "debb0c092eb85bf234ac471d47d8f22478630f72edeb8573e699bee65bddb4b6",
+    "public/index.html": "cb3bd4452d14e05ee2d2b00bcb49ae80793d9ebd769df555379b5d37c375c600",
+    "public/sw.js": "707c0aca1913781f781f96aa58acec6274ae50581a1411cfc78695acdfa643d2",
+    "public/live-planner.mjs": "b2f0d867eb9703ead650baa5b3001c40dbf5fa9d477f62f1c5174a78aeaf8372",
+    "public/fuel-ui.mjs": "5e7bda57ff96c94e82d49357ef9ecce350c1353cc65368725d2e4744263d68f7",
+    "public/energy-source-preparation.mjs": "0a99f8f22aeec2ffb6cefd0e4b406d8ea44f7c6e89b532927c28faebb88963be",
+    "public/stay-source-preparation.mjs": "25b018ac801bdbe23f9b81d58e6e0011590ac30fa7c1a6a5a7f66bd90a49fb53",
+    "public/meal-source-preparation.mjs": "cee6e5305998fe8278c08b71332e8b2e75b51ccceca0fa24552fe3f22ed05f44",
+    "public/trip-source-preparation-ui.mjs": "074bfd990faf89463c3ad96592366c0813ae2f1e771adf4a9e2e8f305be41163",
+    "public/trip-source-preparation-i18n.mjs": "400296159a4d86101bef6d2059fe67b619f2918fba2988b14863c78016834426",
+    "public/trip-source-preparation.css": "29f7150b8cae18eb17bc707e41c704afd7482857bfbd2ccaa371eca77d907a5c",
+    "public/meal-road-search-ui.mjs": "588ff520b432b395b38277b22b6d2899fd30c6bda7b8efaa1916d4b518623cc3",
+    "public/meal-road-search.mjs": "ab79741b56c6768366e1b6ea4c8bb1fd2fc895499a0b760eb8ba5f97d28f0140",
+    "public/meal-road-search-i18n.mjs": "5fcd60563758f564e71b30eb0716db54b8f0810182dffdb7c05f23c80040c836",
+    "public/meal-road-position.mjs": "f5fa96ad96611273f6ffc8d0727ab6708031dcadf02f9cbc3f0e4a7739b590a8",
+    "public/meal-agenda.mjs": "b02deff7f6e0c90daea889fb12a698265e30f66bfbe6594e64f55d0384627c9a",
+    "public/meal-agenda-ui.mjs": "a5adc99ec66f0ea7bbc7182f4085d789a49dc09e554cac310b6638bb57d9aca5",
+    "public/trip-meals.mjs": "d600ecf5482a73072e7fcda8e5a63884ed1ae7ff6e743eaa569d766f282caf6b",
+    "public/trip-schedule.mjs": "7f2db3ca27e1405a12a9ab85a69a646743c5d2b606cbf8bd14008e9d5761d1c7",
+    "public/trip-schedule-ui.mjs": "30fb67671fd861851d2a505003584bf40a90d440b249f2cad1ca785db6dc631c",
+    "public/restaurant-cards.mjs": "687a367ad49e33a2e705604b6940f39b737cc14806274cb2a6124b9e34e45214",
+    "public/restaurant-search.mjs": "a5b0ec0108fac860d4fd029facc407c3e6069395b89477869559d74fcf5a34a6",
+    "public/restaurant-search.css": "d53a206dffb643574592414709dbc4b73e874c8e7aaaf77c46a9e49ac87f736a",
+    "public/route-drafts.mjs": "fb5d420ac670723886d05ee8c4550603318491eaf00046d569a43d964e6ae377",
+    "server/live-trip.mjs": "4d562b3a97c077d24fd1116881db5976adb0b6eb0283706c8ba0e9482e47c537",
+    "server/app.mjs": "66a20cbecce93aba8e63ce3241bdee89b92a84593af068305810788390507dcf",
+    "server/meal-road-search.mjs": "677ed417890c3617e5c90ee331afab3c75976b2585a8d464d41d3030323fa9fa",
+    "server/meal-corridor.mjs": "e05bba345c519ddb1fe86c4b43b48b9edefff9337ce4c378df626ad233ec82c1",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "225d5c42e4f4da4de7c806ff3617b090fc5f338034753542da0bf167b96fce7e",
+    "scripts/trip-meal-preparation-browser-check.mjs": "8a91e9f5203eff2dee65b2f8c3f86acdeb492af29413b26fe2ba76f9e4c4ab44",
+    "public/overnight-journeys-ui.mjs": "c1f5f46f29d8af0d1d471f1feba3a4a9964664ff9f7d44fd37f7a958b4424c93",
+    "public/fuel-journeys-ui.mjs": "68f259e2d45fe8763d0123b127e14a1024ea59f69cb9f8aaaaca88657ded83f0",
+    "public/charging-journeys-ui.mjs": "11a13b28330fa6681899d244a0a4631c53ad9d6d107387438ff9ff6dafc1ed17",
+    "public/charging-search.mjs": "73bedd8daa154a8a91ad9d9c2b97569c77a2f163e2e823a3fa8082c611084d42",
+    "public/fuel-energy.mjs": "1b35b05d266feae492d29e3d428c5c14e509c72472d6fa5056d8a07fedbec197",
+    "public/energy-plan-ui.mjs": "b77b8f77acce5ed9de5b5261610fdfeee321a8a6310cee2e9fb2d324d1fbf870",
+    "public/trip-input-review-ui.mjs": "590b6d8de98a3b083caac415461f215a95df413e3a9da54e7415261c18d469f1",
+    "public/trip-stops-ui.mjs": "00ad9edaae8d8a1046900455accb7d30b636a122dfcaf5b53cd0896516ac4091",
+    "public/map.mjs": "31a2ed360e63e203c56e4e607eaad341b8444227577184ab191417a0604da7ab",
+    "server/fuel-corridor.mjs": "2c6b33ad1ab2d81207d76cca331b6ffc88e053e6f2a9efe4245b6de8ba153b20",
+    "server/charging-corridor.mjs": "5bfca3301630f442d1f4b85cfebf373f2075172f426dde1d440c1aed0db34ea0",
+    "scripts/fixtures/trip-source-preparation-e2e.mjs": "6677badc44ed46aade2b7b17390512b94f4347bb23b54764bd3c5ab3125a6563",
+    "scripts/trip-source-preparation-browser-check.mjs": "1ca80a0c90aa9bb4f225069c0a1b032f2e768b17897180408b98402b951210f4",
+    "public/meal-agenda-i18n.mjs": "6398eb9de57ae275b4d18daed0c5ea5094500364bb966a81b4f7a31474c1777d",
+    "public/discovery-layout.mjs": "bad92a87005a2eb38b804f6379e3fbc5d47474b5e4833aa09676d9b20c2ca1a3",
+    "shared/road-stops.mjs": "c217bc7057458aaecfa7b84483cc9eb02b9b5ae5bbbe4c2ec83955625fd0a9e1",
+    "shared/road-sphere.mjs": "43639f14e2f0b34828e58bcbcd8854843a9db8a72f8fd0889c09dfd8b181fb68",
+    "scripts/meal-corridor-browser-check.mjs": "e8d365848f5403dffa66d0c32e08446edb0b9bb60f86b5d2d1085955e8c31ccf",
+    "public/trip-input-review.mjs": "dea2f8f62fd59f7095da74a1ef4ba58e6c432aa61654a873cc472d773bb4ca06",
+    "public/trip-input-review-i18n.mjs": "987e304843ada5841e7ad9bcbd6ac8219a0660881eea1ec73f7d2531c87c8001",
+    "public/trip-input-review.css": "d742136561b0f4adb1f53f8729ec66348b8e019d854b82e84bcbad5063597526",
+    "public/automatic-trip-journeys.mjs": "adf0c57f4a4ffb6144800e523f8c14f124870c9fc882090af142ae3a1b348175",
+    "public/automatic-trip-assessment.mjs": "decbe98eb6cd0c97c33dddd4e77310a069ab9b0eec1077d06f515129a49bc33f",
+    "public/traveller-profile-ui.mjs": "afcfb000c0fd1ff1e2293ea491435d9ae7825ee349fa1ba42a6116347ac69d2d",
+    "public/traveller-profiles.mjs": "d797cbb5a6cff01057b48857e77fa31bd311d502da9c744485e55808652bf302",
+    "public/ev-quotes.mjs": "ff9995efdfc7f8c6098e750ee6a1a7d8f8f9fdd7129dde78e6ca79daad4b2779",
+    "public/ev-energy.mjs": "6bedb7459310cfe943ac998c240d090acf151ff6a6692f456b9666b30fe517e6",
+    "public/navigation.mjs": "672dea08fea78cac28fe14c12db43947a42654f61518d3b2208baad4b56b0e65",
+    "server/itinerary-comparison.mjs": "98094e3ee1b8833b8de15ea7f960deba6005e12483ebe0439719583b45c38aa7",
+    "shared/journey-itinerary.mjs": "5375823f997ea11a771f58bc6844350b98b5314366833c53590e7c2a1e5b6db8",
+    "scripts/fixtures/fuel-journeys-trip-e2e.mjs": "6a1f7823cea34a433d2780838ba4347b319b922ec1d7636cbd7d92d14af5c880",
+    "scripts/trip-input-review-browser-check.mjs": "6748895497e008b6f031152034b25db9b8dd8b571e6ece0aabdca15735902fda",
+    "public/overnight-journeys-i18n.mjs": "4c5458332064474bc7cf48d366202004713d85db64a502f2b5e2503de79d65a9",
+    "public/overnight-journeys.css": "a1efa60233dcb67cd2af4ba4547bf6e53db169c64b05951df4104edc19ea1f62",
+    "public/fuel-journeys.mjs": "ef325f4618f56642f441c8f2783d60e1fd0b868732f29f3e6617ffdbae30d821",
+    "public/charging-journeys.mjs": "a2e9434792f8bb0bfdf19ef8ace278576b20e93d572487203a60009c5bce1d51",
+    "public/itinerary-comparison-ui.mjs": "a34e5736ab68a9df001a128a92633df02fc6cf4f208c8f79904815b0663e20b1",
+    "server/energy-trip.mjs": "4cd0fb3f1d3231a428f5a86d332c84f4ca19412c36fc4813d05fbdd04ab3b2bb",
+    "shared/fuel-purchases.mjs": "0436e8ee0ed4aa789e42dba23482de6398e1ec9f6450d665f6cee27621071a98",
+    "shared/energy-itinerary.mjs": "5ab7229196a3b9fd5d2857890b2727e671a3997e1cf5ba69fb367cb937618c58",
+    "scripts/same-day-trip-e2e.mjs": "e4306c382a2c0d8ab3c9e03656a30abe0f65195f89ec55d2187693369675d658",
+    "scripts/automatic-trip-e2e.mjs": "19b72aa439f19b068a2a2945aa4dbf20c30ef9d307b0004ff9647fdfc6926204",
+    "public/charging-journeys-i18n.mjs": "d63f1a2c11166af02202bc42eec03762dee1be941c3d318f3713deb57ac96dbe",
+    "server/ev-sessions.mjs": "76c3182f13e8ff9f3c1c6bc96eeb640ea2bae5b0ec0ab868fd45aad338021bd0",
+    "scripts/automatic-ev-trip-e2e.mjs": "6365ea86a386fd1c0ac71c82b816ea1161bc4d4f285a8b6a73ac794712843136"
+  },
+  "shellVersion": 93,
+  "shellAssets": 137,
+  "served": [
+    {
+      "asset": "/meal-source-preparation.mjs",
+      "file": "public/meal-source-preparation.mjs",
+      "sha256": "cee6e5305998fe8278c08b71332e8b2e75b51ccceca0fa24552fe3f22ed05f44"
+    },
+    {
+      "asset": "/stay-source-preparation.mjs",
+      "file": "public/stay-source-preparation.mjs",
+      "sha256": "25b018ac801bdbe23f9b81d58e6e0011590ac30fa7c1a6a5a7f66bd90a49fb53"
+    },
+    {
+      "asset": "/energy-source-preparation.mjs",
+      "file": "public/energy-source-preparation.mjs",
+      "sha256": "0a99f8f22aeec2ffb6cefd0e4b406d8ea44f7c6e89b532927c28faebb88963be"
+    },
+    {
+      "asset": "/trip-source-preparation-ui.mjs",
+      "file": "public/trip-source-preparation-ui.mjs",
+      "sha256": "074bfd990faf89463c3ad96592366c0813ae2f1e771adf4a9e2e8f305be41163"
+    },
+    {
+      "asset": "/trip-source-preparation-i18n.mjs",
+      "file": "public/trip-source-preparation-i18n.mjs",
+      "sha256": "400296159a4d86101bef6d2059fe67b619f2918fba2988b14863c78016834426"
+    },
+    {
+      "asset": "/trip-source-preparation.css",
+      "file": "public/trip-source-preparation.css",
+      "sha256": "29f7150b8cae18eb17bc707e41c704afd7482857bfbd2ccaa371eca77d907a5c"
+    },
+    {
+      "asset": "/trip-input-review.mjs",
+      "file": "public/trip-input-review.mjs",
+      "sha256": "dea2f8f62fd59f7095da74a1ef4ba58e6c432aa61654a873cc472d773bb4ca06"
+    },
+    {
+      "asset": "/trip-input-review-ui.mjs",
+      "file": "public/trip-input-review-ui.mjs",
+      "sha256": "590b6d8de98a3b083caac415461f215a95df413e3a9da54e7415261c18d469f1"
+    },
+    {
+      "asset": "/trip-input-review-i18n.mjs",
+      "file": "public/trip-input-review-i18n.mjs",
+      "sha256": "987e304843ada5841e7ad9bcbd6ac8219a0660881eea1ec73f7d2531c87c8001"
+    },
+    {
+      "asset": "/trip-input-review.css",
+      "file": "public/trip-input-review.css",
+      "sha256": "d742136561b0f4adb1f53f8729ec66348b8e019d854b82e84bcbad5063597526"
+    },
+    {
+      "asset": "/trip-meals.mjs",
+      "file": "public/trip-meals.mjs",
+      "sha256": "d600ecf5482a73072e7fcda8e5a63884ed1ae7ff6e743eaa569d766f282caf6b"
+    },
+    {
+      "asset": "/shared/road-sphere.mjs",
+      "file": "shared/road-sphere.mjs",
+      "sha256": "43639f14e2f0b34828e58bcbcd8854843a9db8a72f8fd0889c09dfd8b181fb68"
+    },
+    {
+      "asset": "/meal-road-position.mjs",
+      "file": "public/meal-road-position.mjs",
+      "sha256": "f5fa96ad96611273f6ffc8d0727ab6708031dcadf02f9cbc3f0e4a7739b590a8"
+    },
+    {
+      "asset": "/shared/road-stops.mjs",
+      "file": "shared/road-stops.mjs",
+      "sha256": "c217bc7057458aaecfa7b84483cc9eb02b9b5ae5bbbe4c2ec83955625fd0a9e1"
+    },
+    {
+      "asset": "/restaurant-cards.mjs",
+      "file": "public/restaurant-cards.mjs",
+      "sha256": "687a367ad49e33a2e705604b6940f39b737cc14806274cb2a6124b9e34e45214"
+    },
+    {
+      "asset": "/meal-road-search.mjs",
+      "file": "public/meal-road-search.mjs",
+      "sha256": "ab79741b56c6768366e1b6ea4c8bb1fd2fc895499a0b760eb8ba5f97d28f0140"
+    },
+    {
+      "asset": "/meal-road-search-ui.mjs",
+      "file": "public/meal-road-search-ui.mjs",
+      "sha256": "588ff520b432b395b38277b22b6d2899fd30c6bda7b8efaa1916d4b518623cc3"
+    },
+    {
+      "asset": "/meal-road-search-i18n.mjs",
+      "file": "public/meal-road-search-i18n.mjs",
+      "sha256": "5fcd60563758f564e71b30eb0716db54b8f0810182dffdb7c05f23c80040c836"
+    },
+    {
+      "asset": "/restaurant-search.mjs",
+      "file": "public/restaurant-search.mjs",
+      "sha256": "a5b0ec0108fac860d4fd029facc407c3e6069395b89477869559d74fcf5a34a6"
+    },
+    {
+      "asset": "/restaurant-search-ui.mjs",
+      "file": "public/restaurant-search-ui.mjs",
+      "sha256": "cb47f827920ac88aaa4e2d1f7ef9b23f07479b939424732e47a80358e1bf6a64"
+    },
+    {
+      "asset": "/restaurant-search-i18n.mjs",
+      "file": "public/restaurant-search-i18n.mjs",
+      "sha256": "c0147e5bab12b917769d886077578daa56699a75ca9554da63ef47ec97a27193"
+    },
+    {
+      "asset": "/restaurant-search.css",
+      "file": "public/restaurant-search.css",
+      "sha256": "d53a206dffb643574592414709dbc4b73e874c8e7aaaf77c46a9e49ac87f736a"
+    },
+    {
+      "asset": "/meal-agenda.mjs",
+      "file": "public/meal-agenda.mjs",
+      "sha256": "b02deff7f6e0c90daea889fb12a698265e30f66bfbe6594e64f55d0384627c9a"
+    },
+    {
+      "asset": "/meal-agenda-ui.mjs",
+      "file": "public/meal-agenda-ui.mjs",
+      "sha256": "a5adc99ec66f0ea7bbc7182f4085d789a49dc09e554cac310b6638bb57d9aca5"
+    },
+    {
+      "asset": "/meal-agenda-i18n.mjs",
+      "file": "public/meal-agenda-i18n.mjs",
+      "sha256": "6398eb9de57ae275b4d18daed0c5ea5094500364bb966a81b4f7a31474c1777d"
+    },
+    {
+      "asset": "/meal-agenda.css",
+      "file": "public/meal-agenda.css",
+      "sha256": "a36a02e804bc65c9f69906b79e1a2f93462787fe86ab450cfa4fe5bf7eb23a47"
+    },
+    {
+      "asset": "/traveller-profiles.mjs",
+      "file": "public/traveller-profiles.mjs",
+      "sha256": "d797cbb5a6cff01057b48857e77fa31bd311d502da9c744485e55808652bf302"
+    },
+    {
+      "asset": "/traveller-profile-ui.mjs",
+      "file": "public/traveller-profile-ui.mjs",
+      "sha256": "afcfb000c0fd1ff1e2293ea491435d9ae7825ee349fa1ba42a6116347ac69d2d"
+    },
+    {
+      "asset": "/traveller-profile-i18n.mjs",
+      "file": "public/traveller-profile-i18n.mjs",
+      "sha256": "4897abdd6977d4f9a1d653617a73e0727bb100b2c244f547b70af9f625b88b7a"
+    },
+    {
+      "asset": "/traveller-profile.css",
+      "file": "public/traveller-profile.css",
+      "sha256": "fefb08626410add4b8bdeed22690d920c6add1e77ca4b1e691cbdb3b4d326e4d"
+    },
+    {
+      "asset": "/google-reviews.mjs",
+      "file": "public/google-reviews.mjs",
+      "sha256": "47aaae848ce91f1ca9932f864fc978f7d0f9a82ff82ed1e7cdd6b647e40c299a"
+    },
+    {
+      "asset": "/charging-journeys.mjs",
+      "file": "public/charging-journeys.mjs",
+      "sha256": "a2e9434792f8bb0bfdf19ef8ace278576b20e93d572487203a60009c5bce1d51"
+    },
+    {
+      "asset": "/charging-journeys-ui.mjs",
+      "file": "public/charging-journeys-ui.mjs",
+      "sha256": "11a13b28330fa6681899d244a0a4631c53ad9d6d107387438ff9ff6dafc1ed17"
+    },
+    {
+      "asset": "/charging-journeys-i18n.mjs",
+      "file": "public/charging-journeys-i18n.mjs",
+      "sha256": "d63f1a2c11166af02202bc42eec03762dee1be941c3d318f3713deb57ac96dbe"
+    },
+    {
+      "asset": "/automatic-trip-assessment.mjs",
+      "file": "public/automatic-trip-assessment.mjs",
+      "sha256": "decbe98eb6cd0c97c33dddd4e77310a069ab9b0eec1077d06f515129a49bc33f"
+    },
+    {
+      "asset": "/automatic-trip-journeys.mjs",
+      "file": "public/automatic-trip-journeys.mjs",
+      "sha256": "adf0c57f4a4ffb6144800e523f8c14f124870c9fc882090af142ae3a1b348175"
+    },
+    {
+      "asset": "/joint-trip-journeys.mjs",
+      "file": "public/joint-trip-journeys.mjs",
+      "sha256": "0c3176c8ee00c2c597c095f6d2cb098edd66cd15c3e94cab55502787355f5a51"
+    },
+    {
+      "asset": "/fuel-purchases.mjs",
+      "file": "public/fuel-purchases.mjs",
+      "sha256": "d70cc549c55f5b274c17b807ad678193d0f98c4ca1b1128748d0253d2d42e005"
+    },
+    {
+      "asset": "/shared/fuel-purchases.mjs",
+      "file": "shared/fuel-purchases.mjs",
+      "sha256": "0436e8ee0ed4aa789e42dba23482de6398e1ec9f6450d665f6cee27621071a98"
+    },
+    {
+      "asset": "/fuel-split.mjs",
+      "file": "public/fuel-split.mjs",
+      "sha256": "cd0f6d39c0bb0690b74efe132c1359c40e1a35762eec6081e1524fb73790a74e"
+    },
+    {
+      "asset": "/shared/fuel-split.mjs",
+      "file": "shared/fuel-split.mjs",
+      "sha256": "f015eaa59d69ceaf4d14a168b68614daa60666b843723a257285e117faee2861"
+    },
+    {
+      "asset": "/break-reminder-ui.mjs",
+      "file": "public/break-reminder-ui.mjs",
+      "sha256": "2eb08c0613373647297eea6717a4badf042bbbd8795697dc9948ba161f8a4069"
+    },
+    {
+      "asset": "/break-reminder-i18n.mjs",
+      "file": "public/break-reminder-i18n.mjs",
+      "sha256": "1852e31e3dca446f3faa2c5091855a3fb54d56f1aeb90305bb5a93e3d2d8eea6"
+    },
+    {
+      "asset": "/break-reminder.css",
+      "file": "public/break-reminder.css",
+      "sha256": "fe9242144adbfd5aa4d949ae5e4a91138d4c28aac5d35b29ff6f509af849e10d"
+    },
+    {
+      "asset": "/trip-expenses.mjs",
+      "file": "public/trip-expenses.mjs",
+      "sha256": "0bee61e27d05dffebf65837e8010b12010b5a28cca96a916fd13d1301b9468c8"
+    },
+    {
+      "asset": "/trip-expenses-ui.mjs",
+      "file": "public/trip-expenses-ui.mjs",
+      "sha256": "2fc855f70a1be82f4504af1c16db684c4428cb594b34bc65c77cde1b980c1a20"
+    },
+    {
+      "asset": "/trip-expenses-i18n.mjs",
+      "file": "public/trip-expenses-i18n.mjs",
+      "sha256": "cee7720108202742a508a2f52d59359696dba01c02b2d01a8c99b0ac6b145ff5"
+    },
+    {
+      "asset": "/trip-expenses.css",
+      "file": "public/trip-expenses.css",
+      "sha256": "1a8dd6c9bf8c48c304197a67e75272ebda2d5f240355b925c2ee98e190298c5c"
+    },
+    {
+      "asset": "/fuel-journeys.mjs",
+      "file": "public/fuel-journeys.mjs",
+      "sha256": "ef325f4618f56642f441c8f2783d60e1fd0b868732f29f3e6617ffdbae30d821"
+    },
+    {
+      "asset": "/fuel-journeys-ui.mjs",
+      "file": "public/fuel-journeys-ui.mjs",
+      "sha256": "68f259e2d45fe8763d0123b127e14a1024ea59f69cb9f8aaaaca88657ded83f0"
+    },
+    {
+      "asset": "/fuel-journeys-i18n.mjs",
+      "file": "public/fuel-journeys-i18n.mjs",
+      "sha256": "3f76eedec1c02bae736ea3f8eb6a931a0355de4005da9feb0d99f97603de5c41"
+    },
+    {
+      "asset": "/fuel-journeys.css",
+      "file": "public/fuel-journeys.css",
+      "sha256": "3778dd8ae83e7722599af3a23e615dc1c01178157965052c7317a5f5a6d331b1"
+    },
+    {
+      "asset": "/overnight-journeys.mjs",
+      "file": "public/overnight-journeys.mjs",
+      "sha256": "89a287fffb9dd95a646e2307c130ceddfb6299a2d0c1115856f63ef8ac4e72df"
+    },
+    {
+      "asset": "/overnight-journeys-ui.mjs",
+      "file": "public/overnight-journeys-ui.mjs",
+      "sha256": "c1f5f46f29d8af0d1d471f1feba3a4a9964664ff9f7d44fd37f7a958b4424c93"
+    },
+    {
+      "asset": "/overnight-journeys-i18n.mjs",
+      "file": "public/overnight-journeys-i18n.mjs",
+      "sha256": "4c5458332064474bc7cf48d366202004713d85db64a502f2b5e2503de79d65a9"
+    },
+    {
+      "asset": "/overnight-journeys.css",
+      "file": "public/overnight-journeys.css",
+      "sha256": "a1efa60233dcb67cd2af4ba4547bf6e53db169c64b05951df4104edc19ea1f62"
+    },
+    {
+      "asset": "/overnight-alternatives.mjs",
+      "file": "public/overnight-alternatives.mjs",
+      "sha256": "adc0f163ab48332a03025ad31a0150dcc44e77b083f0de86176f4590dde1e125"
+    },
+    {
+      "asset": "/overnight-alternatives-ui.mjs",
+      "file": "public/overnight-alternatives-ui.mjs",
+      "sha256": "fcefe05214ed5db56d25381bbcf4a4f167db57b2c5bea812092bd78f08be0b25"
+    },
+    {
+      "asset": "/overnight-alternatives-i18n.mjs",
+      "file": "public/overnight-alternatives-i18n.mjs",
+      "sha256": "d1b2ca22f6635e252268551dbb761ccb76d8098a634f5c34425c672860eb4eca"
+    },
+    {
+      "asset": "/overnight-alternatives.css",
+      "file": "public/overnight-alternatives.css",
+      "sha256": "3d37753b601ad48f1f5bc0e1f7d3846c5b8cc9998bb6f3b1754657adb2d02c2c"
+    },
+    {
+      "asset": "/area-comparison-ui.mjs",
+      "file": "public/area-comparison-ui.mjs",
+      "sha256": "d27f81dcb953dfb3fb49c19f575f69e3fb6f742120a2d69878be28641e3dda4c"
+    },
+    {
+      "asset": "/area-comparison-i18n.mjs",
+      "file": "public/area-comparison-i18n.mjs",
+      "sha256": "3d49dcdd54a09d4ad2dd8163f0872a4c009dbc615784246f843ba66c8d12a587"
+    },
+    {
+      "asset": "/road-search.mjs",
+      "file": "public/road-search.mjs",
+      "sha256": "43012bb4189a4ba6bdbf398473eb328303a37e485d89dfd97a921bc5cd537877"
+    },
+    {
+      "asset": "/charging-comparison.css",
+      "file": "public/charging-comparison.css",
+      "sha256": "6465af374fc0e25fda65e778c1432c6f08019663871ccc90a2ca445996aaeea7"
+    },
+    {
+      "asset": "/charging-comparison-ui.mjs",
+      "file": "public/charging-comparison-ui.mjs",
+      "sha256": "9309b7851c1ef33a103b3aadb444adc9d641dba4f9e7530b69e9df24d3f3d7c6"
+    },
+    {
+      "asset": "/charging-comparison-i18n.mjs",
+      "file": "public/charging-comparison-i18n.mjs",
+      "sha256": "16771ef54902a5be38b0ae113c705239c004536c0888cc0ef2c0eaf375b611eb"
+    },
+    {
+      "asset": "/ev-energy.mjs",
+      "file": "public/ev-energy.mjs",
+      "sha256": "6bedb7459310cfe943ac998c240d090acf151ff6a6692f456b9666b30fe517e6"
+    },
+    {
+      "asset": "/ev-energy-i18n.mjs",
+      "file": "public/ev-energy-i18n.mjs",
+      "sha256": "eb0116f6c99a13ac83759e20b513e19419b6fa94536aca37032b0e626c8b2d49"
+    },
+    {
+      "asset": "/fuel-energy.mjs",
+      "file": "public/fuel-energy.mjs",
+      "sha256": "1b35b05d266feae492d29e3d428c5c14e509c72472d6fa5056d8a07fedbec197"
+    },
+    {
+      "asset": "/fuel-energy-i18n.mjs",
+      "file": "public/fuel-energy-i18n.mjs",
+      "sha256": "1be9d4dcfb5cf62f0ab4f328cb99daadfd7b17578487064f1d23cf4b2450df36"
+    },
+    {
+      "asset": "/itinerary-comparison-ui.mjs",
+      "file": "public/itinerary-comparison-ui.mjs",
+      "sha256": "a34e5736ab68a9df001a128a92633df02fc6cf4f208c8f79904815b0663e20b1"
+    },
+    {
+      "asset": "/itinerary-comparison-i18n.mjs",
+      "file": "public/itinerary-comparison-i18n.mjs",
+      "sha256": "7cbb727e940e25f13b81b9cbda9be652997ee953d2f1e5efbf10f14ee378df80"
+    },
+    {
+      "asset": "/itinerary-comparison.css",
+      "file": "public/itinerary-comparison.css",
+      "sha256": "318a0fded3a7963de7f571413f3f04bef4549da7aa5d408ecbedcdf67cff0885"
+    },
+    {
+      "asset": "/stay-comparison-ui.mjs",
+      "file": "public/stay-comparison-ui.mjs",
+      "sha256": "42baa4ec292445a478da0175edaea92d8ca08dee41dca3c6a08ddc81ddca579d"
+    },
+    {
+      "asset": "/stay-comparison-i18n.mjs",
+      "file": "public/stay-comparison-i18n.mjs",
+      "sha256": "b402e263a0bc8e9023e65dcb0d145f5619df8e377173a1069a6fbda688c4bf11"
+    },
+    {
+      "asset": "/stay-comparison.css",
+      "file": "public/stay-comparison.css",
+      "sha256": "3dfbf6752daccf2a6709b8e64331d4a9392a8bd9ca214654bf7aa93f458bc315"
+    },
+    {
+      "asset": "/energy-plan-ui.mjs",
+      "file": "public/energy-plan-ui.mjs",
+      "sha256": "b77b8f77acce5ed9de5b5261610fdfeee321a8a6310cee2e9fb2d324d1fbf870"
+    },
+    {
+      "asset": "/energy-plan-i18n.mjs",
+      "file": "public/energy-plan-i18n.mjs",
+      "sha256": "ff1530f2ec9b442e6d6e1bfb4bc659dc3ab68db0f8b2b5f9dab28d15749b1393"
+    },
+    {
+      "asset": "/energy-plan.css",
+      "file": "public/energy-plan.css",
+      "sha256": "d1cc915019f0f13e88c26472b65fad433598b32f6d03a88499b67d05dde0fc3d"
+    },
+    {
+      "asset": "/trip-schedule.mjs",
+      "file": "public/trip-schedule.mjs",
+      "sha256": "7f2db3ca27e1405a12a9ab85a69a646743c5d2b606cbf8bd14008e9d5761d1c7"
+    },
+    {
+      "asset": "/trip-schedule-ui.mjs",
+      "file": "public/trip-schedule-ui.mjs",
+      "sha256": "30fb67671fd861851d2a505003584bf40a90d440b249f2cad1ca785db6dc631c"
+    },
+    {
+      "asset": "/trip-schedule-i18n.mjs",
+      "file": "public/trip-schedule-i18n.mjs",
+      "sha256": "73cbd85a079b99665e164aeb302bf474e44d3a79c39f0e872c8853aa6a5cc7f8"
+    },
+    {
+      "asset": "/trip-schedule.css",
+      "file": "public/trip-schedule.css",
+      "sha256": "0133e21b42d53ffd04b83ab58f63701c373c6b591814259fbbfa71fc7756cad9"
+    },
+    {
+      "asset": "/driving-stretches.mjs",
+      "file": "public/driving-stretches.mjs",
+      "sha256": "239734b7a29ea4749602a58280fa009d6783cff539767747bba3aca4d7b6128d"
+    },
+    {
+      "asset": "/discovery-layout.mjs",
+      "file": "public/discovery-layout.mjs",
+      "sha256": "bad92a87005a2eb38b804f6379e3fbc5d47474b5e4833aa09676d9b20c2ca1a3"
+    },
+    {
+      "asset": "/fuel-detour-ui.mjs",
+      "file": "public/fuel-detour-ui.mjs",
+      "sha256": "7b938eb046225cfabf41e4b2feb001775cf377bbd70312ebbe6d4d854627f566"
+    },
+    {
+      "asset": "/fuel-detour-i18n.mjs",
+      "file": "public/fuel-detour-i18n.mjs",
+      "sha256": "5a092483afdf29f3b57dff2eba624d7425a1388a85bcf202e9255a59472f4d83"
+    },
+    {
+      "asset": "/fuel-detour.css",
+      "file": "public/fuel-detour.css",
+      "sha256": "c0e9b5053125c286bd519b604a0c0c4bb39e3bdab7871baead7ed3c08449f5c3"
+    },
+    {
+      "asset": "/discovery-results.mjs",
+      "file": "public/discovery-results.mjs",
+      "sha256": "9804504965c7aa8f0e50d5417e54fd6e0b56b9b51a6760c2301c67f7869e76c6"
+    },
+    {
+      "asset": "/driving-engine.mjs",
+      "file": "public/driving-engine.mjs",
+      "sha256": "a5b05aa1272c972d85026060cd49730e93e29c08bd8c97b1e1ee6a05dc8a8559"
+    },
+    {
+      "asset": "/driving-ui.mjs",
+      "file": "public/driving-ui.mjs",
+      "sha256": "5699aeac1308e989462a906de709107d7b45ea505f12e94e0c0f65e2c5979dea"
+    },
+    {
+      "asset": "/driving-i18n.mjs",
+      "file": "public/driving-i18n.mjs",
+      "sha256": "db56e15ad88a46788e5f9a33e94f3271298da5a45e0f1429e682e6eace170dea"
+    },
+    {
+      "asset": "/driving.css",
+      "file": "public/driving.css",
+      "sha256": "773f6ca0792010a79d5a533650b61a4a9ae14510dc96a7e604551e4679bcb997"
+    },
+    {
+      "asset": "/driving-map.css",
+      "file": "public/driving-map.css",
+      "sha256": "f06773f09e056a9f21c6f16b5b74949b427221a7ea2e8dc1e173f1a78bd70b11"
+    },
+    {
+      "asset": "/",
+      "file": "public/index.html",
+      "sha256": "cb3bd4452d14e05ee2d2b00bcb49ae80793d9ebd769df555379b5d37c375c600"
+    },
+    {
+      "asset": "/index.html",
+      "file": "public/index.html",
+      "sha256": "cb3bd4452d14e05ee2d2b00bcb49ae80793d9ebd769df555379b5d37c375c600"
+    },
+    {
+      "asset": "/styles.css",
+      "file": "public/styles.css",
+      "sha256": "789ff924d0db4a4763f8f48a76cb33f8f88381fbe21835a4f570df9f99cfdbc2"
+    },
+    {
+      "asset": "/fuel.css",
+      "file": "public/fuel.css",
+      "sha256": "221e1fc67c1b585db5352ffb2ebb6630252257ecddcd5e02d95d5bf77ce3c7c7"
+    },
+    {
+      "asset": "/charging-planning.css",
+      "file": "public/charging-planning.css",
+      "sha256": "278d7a89fdc1495efccc9f75ab9c5dd7adfdf384cbd60aaf0bb8798021230686"
+    },
+    {
+      "asset": "/charging-search.mjs",
+      "file": "public/charging-search.mjs",
+      "sha256": "73bedd8daa154a8a91ad9d9c2b97569c77a2f163e2e823a3fa8082c611084d42"
+    },
+    {
+      "asset": "/charging-planning-i18n.mjs",
+      "file": "public/charging-planning-i18n.mjs",
+      "sha256": "73a07ed626d9fdb0638f8d8974be9fab7afe74f328af36a9bb529252f3a0e116"
+    },
+    {
+      "asset": "/fuel-search.mjs",
+      "file": "public/fuel-search.mjs",
+      "sha256": "d03c289d4be856e4c54e1e6ac42dc77786ffe5dd229d5c2c62cd77dfdd621dcf"
+    },
+    {
+      "asset": "/fuel-ui.mjs",
+      "file": "public/fuel-ui.mjs",
+      "sha256": "5e7bda57ff96c94e82d49357ef9ecce350c1353cc65368725d2e4744263d68f7"
+    },
+    {
+      "asset": "/fuel-i18n.mjs",
+      "file": "public/fuel-i18n.mjs",
+      "sha256": "54d47cf394c042dfdb837edbb58bf0a486c7952904030be5fd8bbc8d1477790d"
+    },
+    {
+      "asset": "/app-shell.css",
+      "file": "public/app-shell.css",
+      "sha256": "6d512ff09f1b7efa02b9aa4bf86255164edc855dbdd6d56b2db0dc49d6347cb6"
+    },
+    {
+      "asset": "/trip-stops.css",
+      "file": "public/trip-stops.css",
+      "sha256": "1abb2cd8671d35ae1f5726e712cac30c6931ac0a145eeb995dc5ca9fad9d3c01"
+    },
+    {
+      "asset": "/trip-stops.mjs",
+      "file": "public/trip-stops.mjs",
+      "sha256": "3847ea88ef2028b448de06f3094d16da1afa6e5d018cb3ffb1a23f101ef62c48"
+    },
+    {
+      "asset": "/trip-stops-ui.mjs",
+      "file": "public/trip-stops-ui.mjs",
+      "sha256": "00ad9edaae8d8a1046900455accb7d30b636a122dfcaf5b53cd0896516ac4091"
+    },
+    {
+      "asset": "/trip-stops-i18n.mjs",
+      "file": "public/trip-stops-i18n.mjs",
+      "sha256": "65450712e4179ba5caa6fd79612f2c729878712ab462f3bbc6c3e21d66766da4"
+    },
+    {
+      "asset": "/live-planner.css",
+      "file": "public/live-planner.css",
+      "sha256": "7a1e73d945ba6bfec8998c776e6115bdcf36d7461bcd12e9dd90411bea2327b6"
+    },
+    {
+      "asset": "/live-planner.mjs",
+      "file": "public/live-planner.mjs",
+      "sha256": "b2f0d867eb9703ead650baa5b3001c40dbf5fa9d477f62f1c5174a78aeaf8372"
+    },
+    {
+      "asset": "/live-i18n.mjs",
+      "file": "public/live-i18n.mjs",
+      "sha256": "00c52bb804d46bc77503a11672f5640003a219ffe3e5bf4ae941cc39809763ad"
+    },
+    {
+      "asset": "/ev-quotes.mjs",
+      "file": "public/ev-quotes.mjs",
+      "sha256": "ff9995efdfc7f8c6098e750ee6a1a7d8f8f9fdd7129dde78e6ca79daad4b2779"
+    },
+    {
+      "asset": "/ev-i18n.mjs",
+      "file": "public/ev-i18n.mjs",
+      "sha256": "eff815a7b31a16289e70c516399193997c9d8c4d7440373ab0dc59992496dc01"
+    },
+    {
+      "asset": "/mobile.mjs",
+      "file": "public/mobile.mjs",
+      "sha256": "760629cc93dbcc534c207331b402ff63cd6d83f1fe9d4eed09f640709d934ed5"
+    },
+    {
+      "asset": "/mobile-i18n.mjs",
+      "file": "public/mobile-i18n.mjs",
+      "sha256": "852d1f9fd71a980723b5665ea1a9fd45aa80edacbb038383f8bb06680666d0b3"
+    },
+    {
+      "asset": "/shell-i18n.mjs",
+      "file": "public/shell-i18n.mjs",
+      "sha256": "7fed112ac03434ce09504073e17cc2fe424814b230b6b98f1d0f900537fcb05e"
+    },
+    {
+      "asset": "/navigation.mjs",
+      "file": "public/navigation.mjs",
+      "sha256": "672dea08fea78cac28fe14c12db43947a42654f61518d3b2208baad4b56b0e65"
+    },
+    {
+      "asset": "/app.js",
+      "file": "public/app.js",
+      "sha256": "debb0c092eb85bf234ac471d47d8f22478630f72edeb8573e699bee65bddb4b6"
+    },
+    {
+      "asset": "/i18n.mjs",
+      "file": "public/i18n.mjs",
+      "sha256": "16ae2ba9fab89e23e8d04c90d77553ac35981290f95c2eb297ec4440c8c5a8a4"
+    },
+    {
+      "asset": "/places.mjs",
+      "file": "public/places.mjs",
+      "sha256": "b216a98c2c6004318c8835aacf936217ac7cf81111a2baf41b053043d621da22"
+    },
+    {
+      "asset": "/location-i18n.mjs",
+      "file": "public/location-i18n.mjs",
+      "sha256": "51c210fe27216f7635a501c6b9ced256908efed70cfac41eda5a5327c722ecc1"
+    },
+    {
+      "asset": "/locations.mjs",
+      "file": "public/locations.mjs",
+      "sha256": "f95870a09314da00ba67762c557a9b29244aec507b944ccf6b47d4f79c91b765"
+    },
+    {
+      "asset": "/route-drafts.mjs",
+      "file": "public/route-drafts.mjs",
+      "sha256": "fb5d420ac670723886d05ee8c4550603318491eaf00046d569a43d964e6ae377"
+    },
+    {
+      "asset": "/icons.mjs",
+      "file": "public/icons.mjs",
+      "sha256": "9d7b5a63ae281b238393f084be41484b64bc2354f478ff46e0e3647ff68d6ac4"
+    },
+    {
+      "asset": "/charging-status.mjs",
+      "file": "public/charging-status.mjs",
+      "sha256": "0c56495771f32cc2939ac03738fa4b24fe0f07912b4a59c9bf4a9bbbc40c67f8"
+    },
+    {
+      "asset": "/motion.mjs",
+      "file": "public/motion.mjs",
+      "sha256": "041904322d04f6c9403429a35b2211ce00c0b19f2d3f191112c812f4a56a1cde"
+    },
+    {
+      "asset": "/provider-visuals.mjs",
+      "file": "public/provider-visuals.mjs",
+      "sha256": "e6dfd981ae63f44438143fedb89bb3cdae9d021f083ac43c9904fcb58c6b8248"
+    },
+    {
+      "asset": "/map.mjs",
+      "file": "public/map.mjs",
+      "sha256": "31a2ed360e63e203c56e4e607eaad341b8444227577184ab191417a0604da7ab"
+    },
+    {
+      "asset": "/map.css",
+      "file": "public/map.css",
+      "sha256": "bb79b541af93df163c85c35c7fed7fbee83b5431c9cc1485dcc95f448ce7783a"
+    },
+    {
+      "asset": "/enhancements.css",
+      "file": "public/enhancements.css",
+      "sha256": "5a4518804afb8de20e820f26d53bb1719aa874b7947cb346a3bc64c1376e5629"
+    },
+    {
+      "asset": "/assets/mascot/idle.png",
+      "file": "public/assets/mascot/idle.png",
+      "sha256": "5f10233feff5702963d97d15a9b81ebed9acdff75c54e03d09a54f7bdb8d6363"
+    },
+    {
+      "asset": "/manifest.webmanifest",
+      "file": "public/manifest.webmanifest",
+      "sha256": "6e1cfa59338f5a0a95e0343bead7d9643fa024d3c2872bf263ce3f4f97b79314"
+    },
+    {
+      "asset": "/assets/mark.svg",
+      "file": "public/assets/mark.svg",
+      "sha256": "6b178fcef43a10dc8cdcbd8c353f781bc9f972387624580d307f3c34a9b07c12"
+    },
+    {
+      "asset": "/assets/milo.png",
+      "file": "public/assets/milo.png",
+      "sha256": "5d622d203863a08a5cf28c91c74aa36a4f41c0698253ca8b3751600035f39cb0"
+    },
+    {
+      "asset": "/assets/icon-192.png",
+      "file": "public/assets/icon-192.png",
+      "sha256": "8dbe342e0ce9a72769c0b415702b3654d161f3eabfeed8883385738ae0eabb97"
+    },
+    {
+      "asset": "/assets/icon-512.png",
+      "file": "public/assets/icon-512.png",
+      "sha256": "b31bb0b844aa125b051606156970d6c68f4dae1dde67ceba1614b14c2b861ac4"
+    }
+  ],
+  "boundaries": [
+    {
+      "base": "http://127.0.0.1:4173",
+      "readiness": 503,
+      "fullProductReady": false,
+      "privateStatuses": {
+        "/server/app.mjs": 404,
+        "/tests/meal-source-preparation.test.mjs": 404,
+        "/.env": 403,
+        "/package.json": 404
+      }
+    },
+    {
+      "base": "http://127.0.0.1:4287",
+      "readiness": 503,
+      "fullProductReady": false,
+      "privateStatuses": {
+        "/server/app.mjs": 404,
+        "/tests/meal-source-preparation.test.mjs": 404,
+        "/.env": 403,
+        "/package.json": 404
+      }
+    }
+  ],
+  "reports": {
+    "meals": "work/qa-trip-meal-preparation-final/trip-meal-preparation-report.json",
+    "preparation": "work/meal-source-stop-regression/trip-source-preparation-report.json",
+    "manualCorridor": "work/meal-source-corridor-regression/verification.json",
+    "review": "work/meal-source-review-regression/trip-input-review-report.json",
+    "sameDay": "work/meal-source-same-day-regression/same-day-trip-report.json",
+    "petrol": "work/automatic-trip-e2e/automatic-trip-report.json",
+    "ev": "work/automatic-ev-trip-e2e/automatic-ev-trip-report.json"
+  }
+}
