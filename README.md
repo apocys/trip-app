@@ -19,7 +19,9 @@ A road-trip companion built around better driving days, worthwhile breaks and a 
 
 ![Miloroute map-led road preview — trip costs remain unconfirmed](docs/assets/preview.png)
 
-**Saved preferences:** keep party, food/stay needs, budgets and reusable vehicle-energy assumptions on this device. Reuse explicitly from the planner or Saved; check starting energy for every trip. [Scope and verification](docs/TRAVELLER-PROFILES.md). Guided departure checks are available; bounded stay/energy/meal source preparation is available. [Easy same-day drafts](docs/EASY-TRIP-DRAFTS.md) now generate up to three routed meal alternatives in one action without an advanced energy setup. Multi-day generation, assessed energy stops and complete-cost recommendations remain planned.
+**Easy / Customize:** precise planning now starts in Easy, with addresses, map, timetable, stops and trip generation visible. Customize opens the detailed tools without clearing your trip. [Interface and verification](docs/TRIP-INTERFACE.md).
+
+**Saved preferences:** keep party, food/stay needs, budgets and reusable vehicle-energy assumptions on this device. Reuse explicitly from the planner or Saved; check starting energy for every trip. [Scope and verification](docs/TRAVELLER-PROFILES.md). Guided departure checks are available; bounded stay/energy/meal source preparation is available. [Easy same-day drafts](docs/EASY-TRIP-DRAFTS.md) now generate up to three routed meal alternatives in one action without an advanced energy setup. Fresh hotel and dated multi-day meal alternatives are available; integrated assessed energy stops and complete-cost recommendations remain planned.
 
 **Meals:** dated lunch/dinner windows suggest existing pauses. Search food near a selected stop, inspect several reported places and Google review searches, then review access and compare the detour before adding. Hours, dietary suitability, meal prices and imported Google ratings remain unconfirmed. [Restaurant discovery](docs/RESTAURANT-DISCOVERY.md).
 

@@ -30,7 +30,7 @@ async function choose(which,point){await page.fill(`#location-${which}`,point.la
 
 async function fresh({kind='petrol',sources=0,fuelRemainingMs=null}={}){
  fixture.state.hours=2;fixture.state.roadAgeMs=0;fixture.state.fuelAgeMs=0;fixture.state.evAgeMs=0;fixture.state.refillDistances=null;fixture.state.evArrivalMismatch=false;
- await page.goto(fixture.base);await page.waitForFunction(()=>document.querySelector('#location-origin')&&!document.querySelector('#location-origin').hasAttribute('disabled'));
+ await page.goto(fixture.base);await page.waitForFunction(()=>document.querySelector('#location-origin')&&!document.querySelector('#location-origin').hasAttribute('disabled'));await page.click('[data-trip-interface-mode="customize"]');
  await page.evaluate(()=>{const banner=document.createElement('div');banner.textContent='TEST ONLY · synthetic roads, prices and charging · no hotels, GPS or booking';banner.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99999;background:#fff3d9;color:#593c18;font:11px system-ui;padding:4px;text-align:center;pointer-events:none';document.body.append(banner);});
  await open('#trip-preferences');await page.selectOption('#vehicle',kind);await page.fill('[name="departureDate"]',dates.departure);
  for(const [name,value]of Object.entries(party))await page.selectOption(`[name="${name}"]`,String(value));

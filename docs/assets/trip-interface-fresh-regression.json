@@ -1,0 +1,740 @@
+{
+  "status": "pass",
+  "checkedAt": "2026-10-03T05:56:38.682Z",
+  "scope": "TEST ONLY fresh hotel alternatives with two dated lunches through actual served private registries/controllers and synthetic suppliers. No booking, live traffic, physical GPS or fullcostoptimum.",
+  "checks": [
+    {
+      "name": "One new hotel needs an explicit next departure before supplier work",
+      "result": "pass",
+      "evidence": "No automatic08:00 clock, chosen hotel or advanced energy assumptions."
+    },
+    {
+      "name": "One action creates fresh hotel alternatives and discovers meals on each dated road",
+      "result": "pass",
+      "evidence": "One hotel search, two hotel roads, four mealcorridors with12 source samples, two final mealroads and one private comparison. Alternative hotel prices10000/13000 synthetic cents; fullcost/energy/tolls unknown. Original wrong-day meal road is never searched."
+    },
+    {
+      "name": "Fresh hotel drafts preserve phone layouts, dates and contact actions",
+      "result": "pass",
+      "evidence": "EN/FR320/390 measured44px targets, no horizontal overflow and no exposed private tokens/coordinates. Scoped quote prices and unknown trip costs remain distinct."
+    },
+    {
+      "name": "Reviewed Apply installs the new hotel selector and saves the complete itinerary",
+      "result": "pass",
+      "evidence": "Original plan stayed unchanged before review. New hotel quote selector, explicit departure, ordered lunch/hotel/lunch and map pins install with no extra providers. Historical save excludes private hotel authority."
+    },
+    {
+      "name": "Navigation handoff follows the fresh hotel and dated meals in order",
+      "result": "pass",
+      "evidence": "Actual wholetrip Googlewaypoints and four Waze/OrganicMaps legs; native reception and physical driving not tested."
+    },
+    {
+      "name": "Required stays cannot be unchecked for complete generation",
+      "result": "pass",
+      "evidence": "Manual source search stays optional; fresh hotel generation preserves the requested overnight requirement."
+    },
+    {
+      "name": "Two new nights form three bounded alternatives with explicit packed-meal preference",
+      "result": "pass",
+      "evidence": "Two hotel searches and three complete roads; both entered checkout-date clocks and source tickets retained. No forced restaurant, default stay time or automatic Apply even without meal stops."
+    },
+    {
+      "name": "Missing hotel inventory yields no invented trip",
+      "result": "pass",
+      "evidence": "No selected hotel, meal search or final road/comparison is produced from an unavailable source."
+    },
+    {
+      "name": "Incomplete detached meal coverage revokes all hotel drafts",
+      "result": "pass",
+      "evidence": "No partial alternative reaches Apply; successful original hotel options remain available for manual review."
+    },
+    {
+      "name": "Editing a disabled night clock revokes pending generation",
+      "result": "pass",
+      "evidence": "Forged local field changes during hotel retrieval cannot publish old departure times or start detached road/meal work."
+    }
+  ],
+  "screenshots": [
+    "fresh-hotel-easy-inputs-en-320.png",
+    "fresh-hotel-easy-inputs-en-390.png",
+    "fresh-hotel-easy-inputs-fr-320.png",
+    "fresh-hotel-easy-inputs-fr-390.png",
+    "fresh-hotel-easy-results-en-320.png",
+    "fresh-hotel-easy-results-en-390.png",
+    "fresh-hotel-easy-results-fr-320.png",
+    "fresh-hotel-easy-results-fr-390.png"
+  ],
+  "touchChecks": [
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 48
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 48
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 48
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 48
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 66.890625,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 66.890625,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 66.890625,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 66.890625,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 66.890625,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 66.890625,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 66.890625,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 66.890625,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 66.890625,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 66.890625,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 66.890625,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 66.890625,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 90.71875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 90.71875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 90.71875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 90.71875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 90.71875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 90.71875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 90.71875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 90.71875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 90.71875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 90.71875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 90.71875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 90.71875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    }
+  ],
+  "counts": {
+    "roads": 15,
+    "restaurants": 18,
+    "hotels": 6,
+    "comparison": 2,
+    "fuel": 0,
+    "charging": 0,
+    "evQuotes": 0,
+    "advanced": 0
+  },
+  "gps": 0,
+  "errors": [],
+  "sourceHashes": {
+    "public/app.js": "68fdd9e3e5e489831ceabfaa6d4fbf59b3e198cd53959a0714e56241f2da19da",
+    "public/sw.js": "b996d9771ea2a8080d6f059982b3c7ac09625f8f9043364f797a9ae4b43c5f16",
+    "public/easy-trip-drafts.mjs": "a46731300fc1679537a8b8510314311727d391939253c33bb36f5e5012e3bd0b",
+    "public/easy-hotel-drafts.mjs": "8503660f3813862ec0f4b7b19971f187cd593db9d1fb2c23379b233b30f6ea91",
+    "public/overnight-journeys.mjs": "5412364e07ef04f8635416db6d62cfec187300a63f5983ce04a1f708288d4c93",
+    "public/trip-source-preparation-ui.mjs": "89e87cd827dd0f772cf2ceb2fadf863725317763ec8aea2aa2773524656ebe76",
+    "public/trip-source-preparation-i18n.mjs": "c3c51f899f40a8931e65dc30dc015007036c42db5d339bcd8e575e7a49469b58",
+    "public/trip-source-preparation.css": "b8c2e2640ab0d7ea795b6cb2a5c6319b0cf8ee25d9fd5472d18f6390cfd6cd27",
+    "public/itinerary-comparison-ui.mjs": "148c41428626874a2a8b08e6cb954ced7965893f7b6d5019ec8f7f63599d3221",
+    "public/meal-source-preparation.mjs": "cee6e5305998fe8278c08b71332e8b2e75b51ccceca0fa24552fe3f22ed05f44",
+    "public/trip-schedule.mjs": "7f2db3ca27e1405a12a9ab85a69a646743c5d2b606cbf8bd14008e9d5761d1c7",
+    "server/itinerary-comparison.mjs": "98094e3ee1b8833b8de15ea7f960deba6005e12483ebe0439719583b45c38aa7",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "225d5c42e4f4da4de7c806ff3617b090fc5f338034753542da0bf167b96fce7e",
+    "scripts/fresh-hotel-easy-browser-check.mjs": "ba579c1594e88038cbcd53feee87546810794c300ee58af2320684a6edc540a1"
+  },
+  "verifiedSourceHashes": {
+    "public/app.js": "68fdd9e3e5e489831ceabfaa6d4fbf59b3e198cd53959a0714e56241f2da19da",
+    "public/sw.js": "b996d9771ea2a8080d6f059982b3c7ac09625f8f9043364f797a9ae4b43c5f16",
+    "public/easy-trip-drafts.mjs": "a46731300fc1679537a8b8510314311727d391939253c33bb36f5e5012e3bd0b",
+    "public/easy-hotel-drafts.mjs": "8503660f3813862ec0f4b7b19971f187cd593db9d1fb2c23379b233b30f6ea91",
+    "public/overnight-journeys.mjs": "5412364e07ef04f8635416db6d62cfec187300a63f5983ce04a1f708288d4c93",
+    "public/trip-source-preparation-ui.mjs": "89e87cd827dd0f772cf2ceb2fadf863725317763ec8aea2aa2773524656ebe76",
+    "public/trip-source-preparation-i18n.mjs": "c3c51f899f40a8931e65dc30dc015007036c42db5d339bcd8e575e7a49469b58",
+    "public/trip-source-preparation.css": "b8c2e2640ab0d7ea795b6cb2a5c6319b0cf8ee25d9fd5472d18f6390cfd6cd27",
+    "public/itinerary-comparison-ui.mjs": "148c41428626874a2a8b08e6cb954ced7965893f7b6d5019ec8f7f63599d3221",
+    "public/meal-source-preparation.mjs": "cee6e5305998fe8278c08b71332e8b2e75b51ccceca0fa24552fe3f22ed05f44",
+    "public/trip-schedule.mjs": "7f2db3ca27e1405a12a9ab85a69a646743c5d2b606cbf8bd14008e9d5761d1c7",
+    "server/itinerary-comparison.mjs": "98094e3ee1b8833b8de15ea7f960deba6005e12483ebe0439719583b45c38aa7",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "225d5c42e4f4da4de7c806ff3617b090fc5f338034753542da0bf167b96fce7e",
+    "scripts/fresh-hotel-easy-browser-check.mjs": "ba579c1594e88038cbcd53feee87546810794c300ee58af2320684a6edc540a1"
+  },
+  "externalResourcesBlocked": [
+    "data.geopf.fr"
+  ]
+}

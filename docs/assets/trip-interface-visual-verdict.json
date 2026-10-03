@@ -1,0 +1,11 @@
+{
+  "score": 95,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "The mode switch replaces the visible heading wording while retaining the accessible heading and44px reset control.",
+    "Route-ready screens show saved-road controls; the empty-trip reference instead shows the mascot and discovery chips."
+  ],
+  "suggestions": [],
+  "reasoning": "The compact switch preserves the original map-first card size, green palette, icons and bottom navigation. Actual ENFR320/390 entry and result screenshots plus measured actions show a fully visible Findroutes button, no horizontal overflow and native44px mode/reset targets."
+}

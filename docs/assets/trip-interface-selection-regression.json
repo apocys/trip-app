@@ -1,0 +1,64 @@
+{
+  "checkedAt": "2026-10-03T05:57:26.586Z",
+  "fixtureOnly": true,
+  "scope": "Served Chromium acceptance: real pilot directory text, synthetic road/address/station adapters, external imagery blocked. No Google API, booking, meal-window matching, profile presets or physical phone claim.",
+  "upstreamCalls": 0,
+  "googleApiCalls": 0,
+  "gpsCalls": 0,
+  "physicalDevice": false,
+  "hashesMatch": true,
+  "sourceHashes": {
+    "public/app.js": "68fdd9e3e5e489831ceabfaa6d4fbf59b3e198cd53959a0714e56241f2da19da",
+    "public/stay-comparison-ui.mjs": "42baa4ec292445a478da0175edaea92d8ca08dee41dca3c6a08ddc81ddca579d",
+    "public/area-comparison-ui.mjs": "d27f81dcb953dfb3fb49c19f575f69e3fb6f742120a2d69878be28641e3dda4c",
+    "public/area-comparison-i18n.mjs": "3d49dcdd54a09d4ad2dd8163f0872a4c009dbc615784246f843ba66c8d12a587",
+    "public/charging-comparison-ui.mjs": "9309b7851c1ef33a103b3aadb444adc9d641dba4f9e7530b69e9df24d3f3d7c6",
+    "public/google-reviews.mjs": "47aaae848ce91f1ca9932f864fc978f7d0f9a82ff82ed1e7cdd6b647e40c299a",
+    "scripts/stop-selection-browser-check.mjs": "d81d5562d432fe901a5747e651d37838f8321d8ebf77b006d91627510f6d50cf"
+  },
+  "checks": [
+    {
+      "name": "en/320 meal and charging complete selection",
+      "result": "pass",
+      "evidence": "Actual served modules: precise review/acknowledgment, no restaurant phone, assessed Add, twelve-card internal-sheet focus, explicit duplicate blocker, external food/hotel/charging review searches, no overflow and44px controls."
+    },
+    {
+      "name": "en/390 meal and charging complete selection",
+      "result": "pass",
+      "evidence": "Actual served modules: precise review/acknowledgment, no restaurant phone, assessed Add, twelve-card internal-sheet focus, explicit duplicate blocker, external food/hotel/charging review searches, no overflow and44px controls."
+    },
+    {
+      "name": "en/1440 meal and charging complete selection",
+      "result": "pass",
+      "evidence": "Actual served modules: precise review/acknowledgment, no restaurant phone, assessed Add, twelve-card internal-sheet focus, explicit duplicate blocker, external food/hotel/charging review searches, no overflow and44px controls."
+    },
+    {
+      "name": "fr/320 meal and charging complete selection",
+      "result": "pass",
+      "evidence": "Actual served modules: precise review/acknowledgment, no restaurant phone, assessed Add, twelve-card internal-sheet focus, explicit duplicate blocker, external food/hotel/charging review searches, no overflow and44px controls."
+    },
+    {
+      "name": "fr/390 meal and charging complete selection",
+      "result": "pass",
+      "evidence": "Actual served modules: precise review/acknowledgment, no restaurant phone, assessed Add, twelve-card internal-sheet focus, explicit duplicate blocker, external food/hotel/charging review searches, no overflow and44px controls."
+    },
+    {
+      "name": "fr/1440 meal and charging complete selection",
+      "result": "pass",
+      "evidence": "Actual served modules: precise review/acknowledgment, no restaurant phone, assessed Add, twelve-card internal-sheet focus, explicit duplicate blocker, external food/hotel/charging review searches, no overflow and44px controls."
+    },
+    {
+      "name": "Expired charging warning follows EN\u2192FR\u2192EN without restoring authority",
+      "result": "pass",
+      "evidence": "An original8-second source deadline revokes a successfully assessed station. Both language switches retain zero selections/Add actions and disabled Compare with no directory, road, paid or booking calls; choosing a different point clears the old warning. Fresh search clears the warning; two language switches preserve a held request loading/cancel controls and resume the original three-query search exactly once. Real elapsed time, no clock patch."
+    }
+  ],
+  "errors": [],
+  "calls": {
+    "roads": 32,
+    "charging": 42,
+    "comparisons": 7,
+    "paid": 0,
+    "bookings": 0
+  }
+}

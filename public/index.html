@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="/live-planner.css"><link rel="stylesheet" href="/trip-stops.css"><link rel="stylesheet" href="/meal-agenda.css"><link rel="stylesheet" href="/restaurant-search.css"><link rel="stylesheet" href="/trip-schedule.css"><link rel="stylesheet" href="/energy-plan.css"><link rel="stylesheet" href="/trip-expenses.css">
   <link rel="stylesheet" href="/driving-map.css"><link rel="stylesheet" href="/driving.css">
   <link rel="stylesheet" href="/break-reminder.css">
-  <link rel="stylesheet" href="/traveller-profile.css"><link rel="stylesheet" href="/trip-input-review.css"><link rel="stylesheet" href="/trip-source-preparation.css">
+  <link rel="stylesheet" href="/traveller-profile.css"><link rel="stylesheet" href="/trip-input-review.css"><link rel="stylesheet" href="/trip-source-preparation.css"><link rel="stylesheet" href="/trip-interface.css">
   <script type="module" src="/app.js"></script>
 </head>
 <body data-planning-mode="precise" data-view="planner">
@@ -39,7 +39,7 @@
     <section class="map-stage" aria-label="Trip map"><div id="road-map"></div><div class="map-category-bar" role="group" aria-label="Places"><button type="button" data-category="stays"><span data-icon="bed"></span><span data-i18n="categoryStays">Stays</span></button><button type="button" data-category="charging"><span data-icon="bolt"></span><span data-i18n="categoryCharging">Charging</span></button><button type="button" data-category="food"><span data-icon="food"></span><span data-i18n="categoryFood">Food</span></button><button type="button" data-category="fuel"><span data-icon="fuel"></span><span data-i18n="categoryFuel">Fuel</span></button></div><div class="map-milo"><img data-milo src="/assets/mascot/idle.png" alt="" width="52" height="52"><div><strong data-i18n="miloShort">A good place to pause.</strong><span data-i18n="miloMapNote">Your road. Your rhythm.</span></div></div><button id="map-locate" class="round-button map-locate" type="button" aria-label="Use my location"><span data-icon="locate"></span></button></section>
     <div class="journey-sidebar">
       <aside class="journey-panel">
-        <div class="panel-heading"><h1 data-i18n="whereTo">Where are we off to?</h1><button class="round-button" id="reset-form" type="button" aria-label="Reset journey"><span data-icon="close"></span></button></div>
+        <div class="panel-heading"><h1 data-i18n="whereTo">Where are we off to?</h1><div id="trip-interface"></div><button class="round-button" id="reset-form" type="button" aria-label="Reset journey"><span data-icon="close"></span></button></div>
         <form id="journey-form">
           <div id="precise-fields">
             <label class="sr-only" for="location-origin" data-i18n="preciseOrigin">Starting point</label><div class="address-line"><span class="address-dot"></span><input id="location-origin" name="locationOrigin" type="search" maxlength="240" autocomplete="off" enterkeyhint="search" placeholder="Starting point" aria-controls="origin-matches" aria-expanded="false"><button type="button" class="lookup-button" data-lookup-point="origin" aria-label="Find starting address"><span data-icon="search"></span></button><button id="use-location" class="lookup-button" type="button" aria-label="Use my location"><span data-icon="locate"></span></button></div><div id="origin-confirmed" class="point-confirmed" hidden></div><div id="origin-matches" class="location-matches" aria-live="polite" hidden></div>

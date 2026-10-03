@@ -1,0 +1,14 @@
+.trip-interface-switch{display:flex;gap:4px;padding:3px;margin:0;border:1px solid var(--line,#dce6df);border-radius:13px;background:var(--paper,#f7faf7)}
+.trip-interface-switch button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-width:44px;min-height:44px;padding:7px 6px;border:0;border-radius:10px;background:transparent;color:var(--muted,#5d7168);font:inherit;font-size:12px;cursor:pointer;transition:background .15s,color .15s}
+.trip-interface-switch button[aria-pressed="true"]{background:var(--green-soft,#edf6ee);color:var(--green,#236b52);font-weight:650}
+.trip-interface-switch button:focus-visible{outline:2px solid var(--green,#236b52);outline-offset:2px}
+.trip-interface-switch .icon{width:17px;height:17px;flex-shrink:0}
+body[data-planning-mode="precise"][data-trip-interface="easy"] :is(#trip-input-checks,#trip-expenses,#energy-planning,#itinerary-comparison,#live-planning,#overnight-alternatives,#overnight-journeys,#real-stays){display:none!important}
+body[data-planning-mode="sample"] #trip-interface{display:none}
+@media(prefers-reduced-motion:reduce){.trip-interface-switch button{transition:none}}
+
+body[data-planning-mode="precise"] .journey-panel .panel-heading{gap:8px}
+body[data-planning-mode="precise"] .journey-panel .panel-heading h1{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+body[data-planning-mode="precise"] #trip-interface{flex:1;min-width:0}
+body[data-planning-mode="precise"] .panel-heading #reset-form{width:44px;height:44px;min-width:44px;min-height:44px;flex-shrink:0}
+body[data-planning-mode="precise"][data-route-ready="true"][data-view="planner"] .journey-panel .panel-heading{display:flex}

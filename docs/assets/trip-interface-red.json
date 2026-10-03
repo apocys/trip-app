@@ -1,0 +1,49 @@
+{
+  "testOnly": true,
+  "scope": "Actual pre-repair failures and interface unit baseline; synthetic suppliers, no live/device acceptance.",
+  "cases": [
+    {
+      "name": "Absent interface module",
+      "resultBefore": "fail",
+      "evidence": "ERR_MODULE_NOT_FOUND public/trip-interface-ui.mjs; unit harness0/1 passing"
+    },
+    {
+      "name": "Separate mode row clips initial Findroutes",
+      "resultBefore": "fail",
+      "evidence": "Actual served profile browser AssertionError Initial Find routes must be fully visible at320x700",
+      "layout": {
+        ".journey-panel": {
+          "x": 8,
+          "y": 66,
+          "width": 304,
+          "height": 333.828125,
+          "scrollTop": 0
+        },
+        "#trip-sheet": {
+          "x": 0,
+          "y": 580,
+          "width": 320,
+          "height": 55,
+          "scrollTop": 0
+        },
+        "#traveller-profile-button": {
+          "x": 184.859375,
+          "y": 300,
+          "width": 44,
+          "height": 44,
+          "scrollTop": 0
+        }
+      }
+    },
+    {
+      "name": "Expense editor overrides invalid amount focus",
+      "resultBefore": "fail",
+      "evidence": "Actual served interface browser AssertionError Expense edit must focus the invalid amount, not enable checkbox; false !== true"
+    },
+    {
+      "name": "Compact header contract",
+      "resultBefore": "fail",
+      "evidence": "10/12 passing: host mount and accessible compact header assertions failed before markup/style repair"
+    }
+  ]
+}

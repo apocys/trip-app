@@ -7,7 +7,7 @@ import {createApp} from '../server/app.mjs';
 import {ROUTE_SOURCE} from '../server/geography.mjs';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright');
 const output=process.env.QA_OUTPUT_DIR??'work/traveller-profile';await mkdir(output,{recursive:true});
-const files=['public/map.mjs','public/locations.mjs','public/sw.js','public/app.js','public/index.html','public/energy-plan-ui.mjs','public/fuel-ui.mjs','public/meal-agenda-ui.mjs','public/trip-schedule-ui.mjs','public/traveller-profiles.mjs','public/traveller-profile-ui.mjs','public/traveller-profile-i18n.mjs','public/traveller-profile.css','scripts/traveller-profile-browser-check.mjs'];
+const files=['public/trip-interface-ui.mjs','public/trip-interface-i18n.mjs','public/trip-interface.css','public/map.mjs','public/locations.mjs','public/sw.js','public/app.js','public/index.html','public/energy-plan-ui.mjs','public/fuel-ui.mjs','public/meal-agenda-ui.mjs','public/trip-schedule-ui.mjs','public/traveller-profiles.mjs','public/traveller-profile-ui.mjs','public/traveller-profile-i18n.mjs','public/traveller-profile.css','scripts/traveller-profile-browser-check.mjs'];
 const hashes=async()=>Object.fromEntries(await Promise.all(files.map(async file=>[file,createHash('sha256').update(await readFile(file)).digest('hex')])));
 const sourceHashes=await hashes(),checks=[],errors=[],calls={roads:0,geocodes:0,localStopAssessments:0,localEnergyAssessments:0,unexpected:[]};
 const point=(label,coordinates)=>({label:'TEST ONLY '+label,coordinates,source:ROUTE_SOURCE});
@@ -20,7 +20,7 @@ async function capture(page,name){assert.ok(await page.evaluate(()=>document.doc
 async function options(page){await page.locator('#trip-preferences').evaluate(n=>n.open=true);await page.locator('.preferences-details').evaluate(n=>n.open=true);}
 async function pick(page,which,point){await page.fill(`#location-${which}`,point.label);await page.click(`[data-lookup-point="${which}"]`);await page.locator(`#${which}-matches .location-match`).click();}
 async function road(page){await pick(page,'origin',origin);await pick(page,'destination',destination);const done=page.waitForResponse(r=>new URL(r.url()).pathname==='/api/route');await page.click('.plan-submit');await done;await page.locator('[data-road-id]').first().waitFor();if(await page.locator('#trip-preferences').evaluate(n=>n.open))await page.locator('#trip-preferences>summary').click();}
-async function energy(page,values){await page.locator('[data-energy-panel]').evaluate(n=>n.open=true);for(const [key,value]of Object.entries(values))await page.locator(`[data-energy-path="${key}"]`).fill(value);}
+async function energy(page,values){await page.click('[data-trip-interface-mode="customize"]');await page.locator('[data-energy-panel]').evaluate(n=>n.open=true);for(const [key,value]of Object.entries(values))await page.locator(`[data-energy-path="${key}"]`).fill(value);}
 async function open(page){if(await page.locator('body').getAttribute('data-view')!=='saved')await page.click('[data-view="saved"]');if(await page.locator('#sheet-toggle').getAttribute('aria-expanded')==='false')await page.click('#sheet-toggle');await page.click('#saved-profile-button');await page.locator('#traveller-profile-dialog').waitFor({state:'visible'});}
 
 try{

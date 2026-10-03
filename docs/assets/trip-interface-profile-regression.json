@@ -1,0 +1,127 @@
+{
+  "status": "passed",
+  "checkedAt": "2026-10-03T05:55:15.613Z",
+  "scope": "TEST ONLY served local traveller/vehicle profile workflow; synthetic geography, no live provider/GPS/native-phone/booking proof",
+  "sourceHashes": {
+    "public/trip-interface-ui.mjs": "3db3e7b028cbf8c141713647330d6c270eed836fe9ba08f7c504a1b3f5585257",
+    "public/trip-interface-i18n.mjs": "0ccb2dc1d5317b41040b66bbcc94c13ff8b1ed38267162a8584cc294687c898a",
+    "public/trip-interface.css": "37451a5aaead97ab8098bfc23ee1216da5b483e538f3cc29b8dcf245c71f67c6",
+    "public/map.mjs": "31a2ed360e63e203c56e4e607eaad341b8444227577184ab191417a0604da7ab",
+    "public/locations.mjs": "f95870a09314da00ba67762c557a9b29244aec507b944ccf6b47d4f79c91b765",
+    "public/sw.js": "b996d9771ea2a8080d6f059982b3c7ac09625f8f9043364f797a9ae4b43c5f16",
+    "public/app.js": "68fdd9e3e5e489831ceabfaa6d4fbf59b3e198cd53959a0714e56241f2da19da",
+    "public/index.html": "2277b7bff03c2f33ad6d06975d5187367ac845bd8d63f06cbd0b59cba9b2a67c",
+    "public/energy-plan-ui.mjs": "b77b8f77acce5ed9de5b5261610fdfeee321a8a6310cee2e9fb2d324d1fbf870",
+    "public/fuel-ui.mjs": "5e7bda57ff96c94e82d49357ef9ecce350c1353cc65368725d2e4744263d68f7",
+    "public/meal-agenda-ui.mjs": "a5adc99ec66f0ea7bbc7182f4085d789a49dc09e554cac310b6638bb57d9aca5",
+    "public/trip-schedule-ui.mjs": "30fb67671fd861851d2a505003584bf40a90d440b249f2cad1ca785db6dc631c",
+    "public/traveller-profiles.mjs": "d797cbb5a6cff01057b48857e77fa31bd311d502da9c744485e55808652bf302",
+    "public/traveller-profile-ui.mjs": "afcfb000c0fd1ff1e2293ea491435d9ae7825ee349fa1ba42a6116347ac69d2d",
+    "public/traveller-profile-i18n.mjs": "4897abdd6977d4f9a1d653617a73e0727bb100b2c244f547b70af9f625b88b7a",
+    "public/traveller-profile.css": "fefb08626410add4b8bdeed22690d920c6add1e77ca4b1e691cbdb3b4d326e4d",
+    "scripts/traveller-profile-browser-check.mjs": "b12c4ec57aa2fe76d5be43d406cee9a7a99d1bc7cf126d46b846c65a3eccf3d5"
+  },
+  "checks": [
+    {
+      "name": "Explicit save, reload, apply, edit and deletion \u00b7 en 320px",
+      "result": "pass",
+      "evidence": {
+        "startingEnergyCleared": true,
+        "noAutoApply": true,
+        "tripDateAddressesAndConfirmedStayPreserved": true,
+        "providerCallsOnReuse": 0,
+        "mealWindowsChargingFiltersAndRestReused": true,
+        "lateEnergyRejected": false
+      }
+    },
+    {
+      "name": "Explicit save, reload, apply, edit and deletion \u00b7 en 390px",
+      "result": "pass",
+      "evidence": {
+        "startingEnergyCleared": true,
+        "noAutoApply": true,
+        "tripDateAddressesAndConfirmedStayPreserved": true,
+        "providerCallsOnReuse": 0,
+        "mealWindowsChargingFiltersAndRestReused": true,
+        "lateEnergyRejected": true
+      }
+    },
+    {
+      "name": "Explicit save, reload, apply, edit and deletion \u00b7 en 1440px",
+      "result": "pass",
+      "evidence": {
+        "startingEnergyCleared": true,
+        "noAutoApply": true,
+        "tripDateAddressesAndConfirmedStayPreserved": true,
+        "providerCallsOnReuse": 0,
+        "mealWindowsChargingFiltersAndRestReused": true,
+        "lateEnergyRejected": false
+      }
+    },
+    {
+      "name": "Explicit save, reload, apply, edit and deletion \u00b7 fr 320px",
+      "result": "pass",
+      "evidence": {
+        "startingEnergyCleared": true,
+        "noAutoApply": true,
+        "tripDateAddressesAndConfirmedStayPreserved": true,
+        "providerCallsOnReuse": 0,
+        "mealWindowsChargingFiltersAndRestReused": true,
+        "lateEnergyRejected": false
+      }
+    },
+    {
+      "name": "Explicit save, reload, apply, edit and deletion \u00b7 fr 390px",
+      "result": "pass",
+      "evidence": {
+        "startingEnergyCleared": true,
+        "noAutoApply": true,
+        "tripDateAddressesAndConfirmedStayPreserved": true,
+        "providerCallsOnReuse": 0,
+        "mealWindowsChargingFiltersAndRestReused": true,
+        "lateEnergyRejected": false
+      }
+    },
+    {
+      "name": "Explicit save, reload, apply, edit and deletion \u00b7 fr 1440px",
+      "result": "pass",
+      "evidence": {
+        "startingEnergyCleared": true,
+        "noAutoApply": true,
+        "tripDateAddressesAndConfirmedStayPreserved": true,
+        "providerCallsOnReuse": 0,
+        "mealWindowsChargingFiltersAndRestReused": true,
+        "lateEnergyRejected": false
+      }
+    },
+    {
+      "name": "Petrol fuel default, explicit unknown rest and omitted legacy fields",
+      "result": "pass",
+      "evidence": {
+        "fuelGradeReusedAndRecaptured": "E85",
+        "unknownRestNotZero": true,
+        "legacyDefaultsUnchanged": true,
+        "providerCalls": 0
+      }
+    },
+    {
+      "name": "Language switch, changed profile, invalid current trip, future version and denied storage",
+      "result": "pass",
+      "evidence": {
+        "unsavedFieldsPreserved": true,
+        "failedApplyUnchanged": true,
+        "failedSaveNotClaimed": true
+      }
+    }
+  ],
+  "errors": [],
+  "calls": {
+    "roads": 18,
+    "geocodes": 30,
+    "localStopAssessments": 24,
+    "localEnergyAssessments": 1,
+    "unexpected": []
+  },
+  "paidCalls": 0,
+  "bookingCalls": 0
+}
