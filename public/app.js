@@ -630,6 +630,9 @@ function initializePreciseExperience() {
     const drafts=await compose({current:input.current,mealInput:input.mealInput,areas:input.areas,hotelRecords:input.hotelRecords},prepared,{signal,isCurrent,onProgress,searchCorridor:async(body,options)=>{
       guard();const response=await fetch('/api/meal-corridor/search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal});guard();
       if(!response.ok)throw new TypeError('unavailable');const result=await response.json();guard();return result;
+    },planFuelPurchases:async(body,options)=>{
+      guard();const response=await fetch('/api/fuel-purchase-plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal});guard();
+      if(!response.ok)throw new TypeError('fuel-incomplete');const result=await response.json();guard();return result;
     },route:async(body,options)=>{
       guard();const response=await fetch('/api/route',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal});guard();
       if(!response.ok)throw new TypeError('unavailable');const result=await response.json();guard();return result;

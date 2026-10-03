@@ -1,0 +1,12 @@
+{
+  "score": 94,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "At320px review links stack and some trip details require body scrolling."
+  ],
+  "suggestions": [
+    "Keep the scroll body and44px controls; preserve the compact default opt-in state."
+  ],
+  "reasoning": "EN390 and FR320 preserve the established green map-planner identity, readable human addresses, fuel icon, reported unit price, explicit unknown fee and clear review/Apply states. Narrow-screen wrapping remains within the modal without horizontal overflow."
+}

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {defaultMealPreferences} from '../public/meal-agenda.mjs';
 import {emptyTripMeals} from '../public/trip-meals.mjs';
+import {journeyRequestFromDraft} from '../public/energy-plan-ui.mjs';
 import {createTripSourcePreparation} from '../public/trip-source-preparation-ui.mjs';
 import {overnightJourneyContext} from '../public/overnight-journeys-ui.mjs';
 import {liveHotelRoadContext} from '../public/live-planner.mjs';
@@ -57,6 +58,19 @@ function harness(context,{hold=false,noTicket=false,missingNights=0,guidance=mis
  return {ui,input,container,dialog,requests,publications,reviews,timers,held,get holding(){return holding;},get sourceCalls(){return sourceCalls;},get hotelCalls(){return hotelCalls;},setClock:value=>{clock=value;},setGuard:value=>{guard=value;},setLanguage:value=>{language=value;}};
 }
 async function awaitRequest(h){for(let i=0;i<100&&!h.holding;i++)await Promise.resolve();assert.equal(h.requests.length,1);assert.equal(h.sourceCalls,3,'real private corridor service must finish the sampled source pool');assert.equal(h.holding,true,'the validated private reply must remain held before publication');}
+
+function refillInput(h){h.input.mealInput??={snapshot:h.input.current.snapshot,schedule:h.input.current.schedule,departureDate:h.input.current.settings.departureDate,mealPreferences:{...defaultMealPreferences(),lunch:{...defaultMealPreferences().lunch,mode:'skip'},dinner:{...defaultMealPreferences().dinner,mode:'skip'}},foodPreferences:[],meals:emptyTripMeals(),radiusMeters:1000};h.dialog.click('[data-source-close]');delete h.input.current.mode;h.input.current.energyDraft.joint=true;h.input.current.energyDraft.mode='equal-inventory';for(const row of h.input.current.energyDraft.stops){row.offers=[];row.required=false;}const c=h.input.current;c.journey=journeyRequestFromDraft(c.snapshot,c.settings.vehicle.kind,c.snapshot.stops,c.energyDraft,{...c.settings,schedule:c.schedule,stops:c.snapshot.stops},{now:CLOCK});c.journey.energy.routeIds=[c.snapshot.selectedRouteId];h.ui.open();const toggle=h.dialog.querySelector('[data-source-field="fuelPlan"]');assert.ok(toggle);toggle.checked=true;h.dialog.listeners.get('change')({target:toggle});}
+for(const [name,value]of [['fuel-service',''],['fuel-service','61'],['fuel-break','1441'],['fuel-fee','not a price'],['fuel-compatible',false]])test(`fresh Easy refill ${name} ${value} blocks source work`,async context=>{
+ const generated=[],h=harness(context,{guidance:true,onGenerate:async(prepared)=>{generated.push(prepared);throw new TypeError('fuel-incomplete');}});refillInput(h);
+ for(const [field,value]of Object.entries({'fuel-service':'10','fuel-break':'15','fuel-fee':'','fuel-compatible':true})){const node=h.dialog.querySelector(`[data-source-field="${field}"]`);if(typeof value==='boolean')node.checked=value;else node.value=value;}
+ const field=h.dialog.querySelector(`[data-source-field="${name}"]`);if(typeof value==='boolean')field.checked=value;else field.value=value;await h.dialog.submit('[data-source-generate]');assert.equal(h.requests.length,0);assert.equal(generated.length,0);assert.equal(h.dialog.querySelector(`[data-source-field="${name}"]`).getAttribute('aria-invalid'),'true');
+});
+test('fresh Easy refill declaration is explicit while ordinary source search stays unchanged',async context=>{
+ const generated=[],h=harness(context,{guidance:true,onGenerate:async(prepared)=>{generated.push(prepared);throw new TypeError('fuel-incomplete');}});refillInput(h);
+ for(const [field,value]of Object.entries({'fuel-service':'0','fuel-break':'0','fuel-fee':'','fuel-compatible':true})){const node=h.dialog.querySelector(`[data-source-field="${field}"]`);if(typeof value==='boolean')node.checked=value;else node.value=value;}
+ await h.dialog.submit('[data-source-generate]');assert.equal(generated.length,1);assert.deepEqual(generated[0].fuelDeclaration,{fuelGrade:'E10',compatible:true,serviceMinutes:0,breakMinutes:0,extraCost:''});assert.equal(generated[0].meals,null);assert.equal(h.requests.length,1);assert.equal(h.dialog.querySelector('[data-easy-draft]'),null);
+ h.dialog.click('[data-source-close]');h.ui.open();assert.equal(h.dialog.querySelector('[data-source-field="fuelPlan"]').checked,false);await h.dialog.submit('[data-source-search]');assert.equal(Object.hasOwn(h.publications.at(-1).prepared,'fuelDeclaration'),false);
+});
 
 test('valid registered corridor prepares options without selecting or rewriting detailed trip declarations',async context=>{
  const h=harness(context),before=structuredClone(h.input);await h.dialog.submit();
@@ -263,4 +277,15 @@ test('forged unsupported manual meal selection with malformed preferences blocks
 });
 test('future-only meal inclusion cannot enable ordinary Find options without a current source query',context=>{
  const h=harness(context,{missingNights:1,onGenerate:async()=>null});h.dialog.click('[data-source-close]');h.input.current.schedule.departureTime='23:00';h.ui.open();assert.equal(h.dialog.querySelector('[data-source-field="meals"]').checked,true);for(const choice of ['stays','energy']){const node=h.dialog.querySelector('[data-source-field="'+choice+'"]');node.checked=false;h.dialog.listeners.get('change')({target:node});}assert.equal(h.dialog.querySelector('[data-source-search]').disabled,true);assert.equal(h.requests.length,0);
+});
+
+test('fresh refill requires future meal consent even when the original road misses lunch',async context=>{
+ const generated=[],h=harness(context,{guidance:true,onGenerate:async prepared=>{generated.push(prepared);throw new TypeError('fuel-incomplete');}});
+ h.input.current.schedule.departureTime='08:00';
+ h.input.mealInput={snapshot:h.input.current.snapshot,schedule:h.input.current.schedule,departureDate:h.input.current.settings.departureDate,mealPreferences:defaultMealPreferences(),foodPreferences:[],meals:emptyTripMeals(),radiusMeters:1000};
+ refillInput(h);
+ for(const [name,value]of Object.entries({'fuel-service':'60','fuel-break':'120','fuel-compatible':true})){const n=h.dialog.querySelector(`[data-source-field="${name}"]`);if(typeof value==='boolean')n.checked=value;else n.value=value;h.dialog.listeners.get('input')({target:n});}
+ const meals=h.dialog.querySelector('[data-source-field="meals"]');assert.ok(meals);assert.equal(meals.disabled,false,'a future fuel-road window needs explicit inclusion');assert.equal(meals.checked,false,'opting into fuel must not silently grant meal consent');
+ assert.equal(h.dialog.querySelector('[data-source-generate]').disabled,true);await h.dialog.submit('[data-source-generate]');assert.equal(h.requests.length,0);assert.equal(generated.length,0);
+ const included=h.dialog.querySelector('[data-source-field="meals"]');included.checked=true;h.dialog.listeners.get('change')({target:included});assert.equal(h.dialog.querySelector('[data-source-generate]').disabled,false);await h.dialog.submit('[data-source-generate]');assert.equal(generated.length,1);assert.equal(generated[0].meals,null,'meal discovery is deferred until the refill road exists');
 });

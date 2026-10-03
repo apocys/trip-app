@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: hotel then fresh fuel then final dated meals preserve private hotel quotes and explicit meal sidecars
+not ok 1 - hotel then fresh fuel then final dated meals preserve private hotel quotes and explicit meal sidecars
+  ---
+  duration_ms: 29.777917
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-fuel-drafts.test.mjs:88:1'
+  failureType: 'testCodeFailure'
+  error: 'expired'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    fail (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/fuel-journeys.mjs:12:25)
+    prepareFuelJourneys (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/fuel-journeys.mjs:92:225)
+    prepareEasyFuelBranch (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/easy-fuel-drafts.mjs:97:20)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-fuel-drafts.test.mjs:98:21)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 89.994625

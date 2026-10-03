@@ -1,0 +1,5272 @@
+{
+  "status": "pass",
+  "scope": "TEST ONLY synthetic suppliers through real private routes, fuel sizing and comparison; no booking or external app reception.",
+  "limitations": [
+    "One strictly positive generated refill; no zero-fill candidate or global optimum claim.",
+    "At most3 stable station alternatives; fresh hotels use balanced pairings rather than all hotel/pump combinations.",
+    "Unknown other-stop or extra fees remain unknown; reported prices do not establish stock, access, live traffic or booking.",
+    "External reviews are exact-point search links; no Google ratings are imported.",
+    "Navigation verifies complete handoff links, not native app reception or GPS."
+  ],
+  "checks": [
+    {
+      "name": "inputs EN/FR320/390 focus, overflow and44px targets",
+      "result": "pass"
+    },
+    {
+      "name": "Three actual private fuel quantities and dated meal alternatives precede joint assessment",
+      "result": "pass"
+    },
+    {
+      "name": "Actual final meal detour adds20km and at least1.2L versus registered fuel-only private sizing",
+      "result": "pass"
+    },
+    {
+      "name": "Generated fuel and meal reviews preserve exact points and checked draft through intercepted popup without supplier/GPS queries",
+      "result": "pass"
+    },
+    {
+      "name": "results EN/FR320/390 focus, overflow and44px targets",
+      "result": "pass"
+    },
+    {
+      "name": "same-day exact Apply, service, source, timetable, save, map and ordered navigation",
+      "result": "pass"
+    },
+    {
+      "name": "One new hotel precedes fuel sizing and two correctly dated meals in each balanced alternative",
+      "result": "pass"
+    },
+    {
+      "name": "hotel-results EN/FR320/390 focus, overflow and44px targets",
+      "result": "pass"
+    },
+    {
+      "name": "hotel-fuel exact Apply, service, source, timetable, save, map and ordered navigation",
+      "result": "pass"
+    },
+    {
+      "name": "Refill-shifted lunch requires explicit consent before any provider request then inserts dated meals",
+      "result": "pass"
+    },
+    {
+      "name": "Explicit 0 refill fee charged once against actual source price",
+      "result": "pass"
+    },
+    {
+      "name": "Explicit 2.50 refill fee charged once against actual source price",
+      "result": "pass"
+    },
+    {
+      "name": "One genuinely range-infeasible branch discards the earlier successful quantity and entire batch",
+      "result": "pass"
+    },
+    {
+      "name": "Genuine no-positive-purchase case revokes whole batch before assessment without publishing a seed",
+      "result": "pass"
+    },
+    {
+      "name": "EV profile exposes no liquid-fuel opt-in and makes no conversion or sizing request",
+      "result": "pass"
+    },
+    {
+      "name": "Blank, fractional, out-of-range and unconfirmed declarations block all provider requests",
+      "result": "pass"
+    },
+    {
+      "name": "Held source fee revokes whole fresh fuel batch",
+      "result": "pass"
+    },
+    {
+      "name": "Held source checkbox revokes whole fresh fuel batch",
+      "result": "pass"
+    },
+    {
+      "name": "Held source cancel revokes whole fresh fuel batch",
+      "result": "pass"
+    },
+    {
+      "name": "Held route service revokes whole fresh fuel batch",
+      "result": "pass"
+    },
+    {
+      "name": "Held route compatible revokes whole fresh fuel batch",
+      "result": "pass"
+    },
+    {
+      "name": "Held quantity profile revokes whole fresh fuel batch",
+      "result": "pass"
+    },
+    {
+      "name": "Held quantity offline revokes whole fresh fuel batch",
+      "result": "pass"
+    },
+    {
+      "name": "Held assessment rest revokes whole fresh fuel batch",
+      "result": "pass"
+    },
+    {
+      "name": "Held assessment cancel revokes whole fresh fuel batch",
+      "result": "pass"
+    },
+    {
+      "name": "Actual source expiry during held genuine sizing revokes batch before assessment",
+      "result": "pass"
+    },
+    {
+      "name": "Partial actual reported fuel source rejects complete batch before private sizing",
+      "result": "pass"
+    },
+    {
+      "name": "Expired actual source rejects complete batch before private sizing",
+      "result": "pass"
+    }
+  ],
+  "screenshots": [
+    "easy-fuel-input-en-390.png",
+    "easy-fuel-inputs-en-320.png",
+    "easy-fuel-inputs-en-390.png",
+    "easy-fuel-inputs-fr-320.png",
+    "easy-fuel-inputs-fr-390.png",
+    "easy-fuel-results-en.png",
+    "easy-fuel-results-en-320.png",
+    "easy-fuel-results-en-390.png",
+    "easy-fuel-results-fr-320.png",
+    "easy-fuel-results-fr-390.png",
+    "easy-fuel-same-day-applied-map.png",
+    "easy-fuel-same-day-navigation.png",
+    "easy-fuel-hotel-results-en-320.png",
+    "easy-fuel-hotel-results-en-390.png",
+    "easy-fuel-hotel-results-fr-320.png",
+    "easy-fuel-hotel-results-fr-390.png",
+    "easy-fuel-hotel-fuel-applied-map.png",
+    "easy-fuel-hotel-fuel-navigation.png",
+    "easy-fuel-loading-milo-en-390.png"
+  ],
+  "touchChecks": [
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 70
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 70
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 70
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 46
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 46
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 46
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 160,
+      "heightPx": 80
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 160,
+      "heightPx": 80
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 70
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 144,
+      "heightPx": 46
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 144,
+      "heightPx": 46
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 46
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 70
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 70
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 80
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 46
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 46
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 46
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 160,
+      "heightPx": 96.5
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 160,
+      "heightPx": 96.5
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 70
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 144,
+      "heightPx": 46
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 144,
+      "heightPx": 46
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 46
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 66.890625,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 164.453125,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 164.453125,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 66.890625,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 164.453125,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 164.453125,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 66.890625,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 164.453125,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 164.453125,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 66.890625,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 164.453125,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 164.453125,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 66.890625,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 164.453125,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 164.453125,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 66.890625,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 164.453125,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 164.453125,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 63
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 90.71875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 145.984375,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 145.984375,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 90.71875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 145.984375,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 145.984375,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 90.71875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 145.984375,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 145.984375,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 90.71875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 145.984375,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 145.984375,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 90.71875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 145.984375,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 145.984375,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 90.71875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 145.984375,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 145.984375,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 66.890625,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 164.453125,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 164.453125,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 66.890625,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 164.453125,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 66.890625,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 164.453125,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 66.890625,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 164.453125,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 164.453125,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 66.890625,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 164.453125,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 66.890625,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 164.453125,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 66.890625,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 164.453125,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 164.453125,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 66.890625,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 164.453125,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 66.890625,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 164.453125,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 66.890625,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 164.453125,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 164.453125,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 66.890625,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 164.453125,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 66.890625,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 164.453125,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 63
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 90.71875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 145.984375,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 145.984375,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 90.71875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 145.984375,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 90.71875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 145.984375,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 90.71875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 145.984375,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 145.984375,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 90.71875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 145.984375,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 90.71875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 145.984375,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 90.71875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 145.984375,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 145.984375,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 90.71875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 145.984375,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 90.71875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 145.984375,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 90.71875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 145.984375,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 145.984375,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 90.71875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 145.984375,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 84.046875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 90.71875,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 145.984375,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    }
+  ],
+  "baselineChecks": [
+    {
+      "stationId": "test-only-fuel-garden",
+      "baselineMilliUnits": 10201,
+      "finalMilliUnits": 11402,
+      "increaseMilliUnits": 1201,
+      "privateRegisteredRoad": true
+    },
+    {
+      "stationId": "test-only-fuel-hill",
+      "baselineMilliUnits": 10201,
+      "finalMilliUnits": 11401,
+      "increaseMilliUnits": 1200,
+      "privateRegisteredRoad": true
+    },
+    {
+      "stationId": "test-only-fuel-river",
+      "baselineMilliUnits": 10501,
+      "finalMilliUnits": 11701,
+      "increaseMilliUnits": 1200,
+      "privateRegisteredRoad": true
+    }
+  ],
+  "pacingChecks": [
+    {
+      "roadCalls": 6,
+      "mealCorridors": 3,
+      "roadSpacingMs": [
+        4203,
+        1008,
+        5013,
+        1007,
+        5018
+      ],
+      "mealSampleSpacingMs": [
+        2001,
+        2002,
+        2023,
+        2003,
+        2000,
+        2023,
+        2000,
+        2002
+      ]
+    },
+    {
+      "roadCalls": 6,
+      "mealCorridors": 4,
+      "roadSpacingMs": [
+        1008,
+        1008,
+        10292,
+        1009,
+        11062
+      ],
+      "mealSampleSpacingMs": [
+        2002,
+        2002,
+        2049,
+        2003,
+        2001,
+        2026,
+        2001,
+        2001,
+        2056,
+        2000,
+        2003
+      ]
+    },
+    {
+      "roadCalls": 6,
+      "mealCorridors": 3,
+      "roadSpacingMs": [
+        4146,
+        1008,
+        5021,
+        1006,
+        5011
+      ],
+      "mealSampleSpacingMs": [
+        2000,
+        2003,
+        2023,
+        2003,
+        2002,
+        2021,
+        2001,
+        2000
+      ]
+    },
+    {
+      "roadCalls": 3,
+      "mealCorridors": 0,
+      "roadSpacingMs": [
+        1008,
+        1008
+      ],
+      "mealSampleSpacingMs": []
+    },
+    {
+      "roadCalls": 3,
+      "mealCorridors": 0,
+      "roadSpacingMs": [
+        1013,
+        1003
+      ],
+      "mealSampleSpacingMs": []
+    },
+    {
+      "roadCalls": 6,
+      "mealCorridors": 3,
+      "roadSpacingMs": [
+        4143,
+        1007,
+        5021,
+        1009,
+        5017
+      ],
+      "mealSampleSpacingMs": [
+        2003,
+        2002,
+        2022,
+        2002,
+        2002,
+        2023,
+        2002,
+        2002
+      ]
+    },
+    {
+      "roadCalls": 3,
+      "mealCorridors": 0,
+      "roadSpacingMs": [
+        1010,
+        1008
+      ],
+      "mealSampleSpacingMs": []
+    },
+    {
+      "roadCalls": 0,
+      "mealCorridors": 0,
+      "roadSpacingMs": [],
+      "mealSampleSpacingMs": []
+    },
+    {
+      "roadCalls": 0,
+      "mealCorridors": 0,
+      "roadSpacingMs": [],
+      "mealSampleSpacingMs": []
+    }
+  ],
+  "counts": {
+    "roads": 78,
+    "food": 39,
+    "fuel": 53,
+    "charging": 0,
+    "quotes": 0,
+    "hotels": 1,
+    "comparison": 7
+  },
+  "privateCalls": {
+    "baselineSizing": 3,
+    "serverSizing": 29,
+    "sizing": 26,
+    "comparison": 7,
+    "reviewPopups": 1,
+    "googlePreparation": 0
+  },
+  "sizing": [
+    {
+      "request": {
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-9e16c42f-cf00-49e2-8958-48f3d92a6eca",
+            "offerId": "reported-fill",
+            "fuelToken": "lhAUC-8muRY2dGQHRhYLA3cZHYQ1Kijh",
+            "stationId": "test-only-fuel-garden",
+            "fuel": "E10",
+            "compatible": true,
+            "extraCostCents": null
+          }
+        ],
+        "quoteToken": "cAFp6CGUD5ZX9ORKJ4leVcr6Ae_QddWU",
+        "routeIds": [
+          "test-only-fuel-road-3"
+        ],
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "stops": [
+          {
+            "id": "easy-meal-4c5dce10-10d7-466e-9cdf-62eb294147fd",
+            "point": {
+              "label": "TEST ONLY — Sample 1 Restaurant · TEST ONLY — 20 food avenue",
+              "coordinates": [
+                4.818022869294291,
+                45.52133413681305
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": false,
+            "energyOffers": []
+          },
+          {
+            "id": "fuel-journey-9e16c42f-cf00-49e2-8958-48f3d92a6eca",
+            "point": {
+              "label": "TEST ONLY — Garden refill avenue, TEST ONLY fixture town",
+              "coordinates": [
+                4.813,
+                45.46
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": true,
+            "energyOffers": [
+              {
+                "id": "reported-fill",
+                "purchaseMilliUnits": 1,
+                "fromMilliUnits": null,
+                "durationSeconds": 300,
+                "costCents": null,
+                "unknownComponents": []
+              }
+            ]
+          }
+        ],
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "ranking": {
+          "valueOfTimeCentsPerHour": 1000,
+          "maxExtraSeconds": null,
+          "maxCashCostCents": 50000
+        }
+      },
+      "response": {
+        "status": "ready",
+        "pricingScope": "selected-one-stop-reported-pump-estimate",
+        "quoteToken": "cAFp6CGUD5ZX9ORKJ4leVcr6Ae_QddWU",
+        "routeId": "test-only-fuel-road-3",
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "quoteExpiresAt": "2026-10-03T09:52:01.217Z",
+        "assessedAt": "2026-10-03T09:42:17.751Z",
+        "purchases": [
+          {
+            "stopId": "fuel-journey-9e16c42f-cf00-49e2-8958-48f3d92a6eca",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-garden",
+            "fuel": "E10",
+            "purchaseMilliUnits": 11402,
+            "pumpCostCents": 1942
+          }
+        ],
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-9e16c42f-cf00-49e2-8958-48f3d92a6eca",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-garden",
+            "fuel": "E10",
+            "status": "estimated",
+            "priceMilliEurosPerLitre": 1703,
+            "purchaseMilliUnits": 11402,
+            "pumpCostCents": 1942,
+            "extraCostCents": null,
+            "costCents": 1942,
+            "unknownComponents": [
+              "extra-cost"
+            ],
+            "reason": null,
+            "observedAt": "2026-10-03T09:41:58.566Z",
+            "fetchedAt": "2026-10-03T09:42:01.217Z",
+            "quoteExpiresAt": "2026-10-03T09:52:01.217Z",
+            "source": {
+              "name": "French reported fuel prices",
+              "url": "https://www.prix-carburants.gouv.fr/rubrique/opendata/"
+            },
+            "compatibility": "user-confirmed",
+            "pricing": "reported-pump-estimate",
+            "payableQuote": false
+          }
+        ],
+        "totalPumpCostCents": 1942,
+        "terminalMilliUnits": 40000,
+        "search": {
+          "complete": true,
+          "evaluatedStates": 1,
+          "feasibleStates": 1,
+          "algorithm": "single-terminal-deficit"
+        },
+        "payableQuote": false,
+        "fullProductReady": false
+      }
+    },
+    {
+      "request": {
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-601f6fe0-63d1-4d32-bdfb-13294cdb80e6",
+            "offerId": "reported-fill",
+            "fuelToken": "lhAUC-8muRY2dGQHRhYLA3cZHYQ1Kijh",
+            "stationId": "test-only-fuel-hill",
+            "fuel": "E10",
+            "compatible": true,
+            "extraCostCents": null
+          }
+        ],
+        "quoteToken": "SJApjVuKnH8w6GTouNYj275oSBl8uU0O",
+        "routeIds": [
+          "test-only-fuel-road-5"
+        ],
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "stops": [
+          {
+            "id": "easy-meal-6ffd8ce1-7f1e-4f4e-bf7d-4d1065c8214b",
+            "point": {
+              "label": "TEST ONLY — Sample 4 Restaurant · TEST ONLY — 20 food avenue",
+              "coordinates": [
+                4.818022291919601,
+                45.5141351367914
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": false,
+            "energyOffers": []
+          },
+          {
+            "id": "fuel-journey-601f6fe0-63d1-4d32-bdfb-13294cdb80e6",
+            "point": {
+              "label": "TEST ONLY — Hill refill avenue, TEST ONLY fixture town",
+              "coordinates": [
+                4.813,
+                45.451
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": true,
+            "energyOffers": [
+              {
+                "id": "reported-fill",
+                "purchaseMilliUnits": 1,
+                "fromMilliUnits": null,
+                "durationSeconds": 300,
+                "costCents": null,
+                "unknownComponents": []
+              }
+            ]
+          }
+        ],
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "ranking": {
+          "valueOfTimeCentsPerHour": 1000,
+          "maxExtraSeconds": null,
+          "maxCashCostCents": 50000
+        }
+      },
+      "response": {
+        "status": "ready",
+        "pricingScope": "selected-one-stop-reported-pump-estimate",
+        "quoteToken": "SJApjVuKnH8w6GTouNYj275oSBl8uU0O",
+        "routeId": "test-only-fuel-road-5",
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "quoteExpiresAt": "2026-10-03T09:52:01.217Z",
+        "assessedAt": "2026-10-03T09:42:17.898Z",
+        "purchases": [
+          {
+            "stopId": "fuel-journey-601f6fe0-63d1-4d32-bdfb-13294cdb80e6",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-hill",
+            "fuel": "E10",
+            "purchaseMilliUnits": 11401,
+            "pumpCostCents": 1917
+          }
+        ],
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-601f6fe0-63d1-4d32-bdfb-13294cdb80e6",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-hill",
+            "fuel": "E10",
+            "status": "estimated",
+            "priceMilliEurosPerLitre": 1681,
+            "purchaseMilliUnits": 11401,
+            "pumpCostCents": 1917,
+            "extraCostCents": null,
+            "costCents": 1917,
+            "unknownComponents": [
+              "extra-cost"
+            ],
+            "reason": null,
+            "observedAt": "2026-10-03T09:41:58.566Z",
+            "fetchedAt": "2026-10-03T09:42:01.217Z",
+            "quoteExpiresAt": "2026-10-03T09:52:01.217Z",
+            "source": {
+              "name": "French reported fuel prices",
+              "url": "https://www.prix-carburants.gouv.fr/rubrique/opendata/"
+            },
+            "compatibility": "user-confirmed",
+            "pricing": "reported-pump-estimate",
+            "payableQuote": false
+          }
+        ],
+        "totalPumpCostCents": 1917,
+        "terminalMilliUnits": 40000,
+        "search": {
+          "complete": true,
+          "evaluatedStates": 1,
+          "feasibleStates": 1,
+          "algorithm": "single-terminal-deficit"
+        },
+        "payableQuote": false,
+        "fullProductReady": false
+      }
+    },
+    {
+      "request": {
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-b18c47fa-1b93-4266-93ec-6dcf42f8a406",
+            "offerId": "reported-fill",
+            "fuelToken": "lhAUC-8muRY2dGQHRhYLA3cZHYQ1Kijh",
+            "stationId": "test-only-fuel-river",
+            "fuel": "E10",
+            "compatible": true,
+            "extraCostCents": null
+          }
+        ],
+        "quoteToken": "JnIEy4hh7gTZF_a7MYINRaXdw_FU0Gwh",
+        "routeIds": [
+          "test-only-fuel-road-7"
+        ],
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "stops": [
+          {
+            "id": "easy-meal-57579450-8db3-4e2d-9d8c-55506b8d4b41",
+            "point": {
+              "label": "TEST ONLY — Sample 7 Restaurant · TEST ONLY — 20 food avenue",
+              "coordinates": [
+                4.818021586585412,
+                45.505336358987165
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": false,
+            "energyOffers": []
+          },
+          {
+            "id": "fuel-journey-b18c47fa-1b93-4266-93ec-6dcf42f8a406",
+            "point": {
+              "label": "TEST ONLY — River refill avenue, TEST ONLY fixture town",
+              "coordinates": [
+                4.813,
+                45.44
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": true,
+            "energyOffers": [
+              {
+                "id": "reported-fill",
+                "purchaseMilliUnits": 1,
+                "fromMilliUnits": null,
+                "durationSeconds": 300,
+                "costCents": null,
+                "unknownComponents": []
+              }
+            ]
+          }
+        ],
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "ranking": {
+          "valueOfTimeCentsPerHour": 1000,
+          "maxExtraSeconds": null,
+          "maxCashCostCents": 50000
+        }
+      },
+      "response": {
+        "status": "ready",
+        "pricingScope": "selected-one-stop-reported-pump-estimate",
+        "quoteToken": "JnIEy4hh7gTZF_a7MYINRaXdw_FU0Gwh",
+        "routeId": "test-only-fuel-road-7",
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "quoteExpiresAt": "2026-10-03T09:52:01.217Z",
+        "assessedAt": "2026-10-03T09:42:18.064Z",
+        "purchases": [
+          {
+            "stopId": "fuel-journey-b18c47fa-1b93-4266-93ec-6dcf42f8a406",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-river",
+            "fuel": "E10",
+            "purchaseMilliUnits": 11701,
+            "pumpCostCents": 1929
+          }
+        ],
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-b18c47fa-1b93-4266-93ec-6dcf42f8a406",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-river",
+            "fuel": "E10",
+            "status": "estimated",
+            "priceMilliEurosPerLitre": 1649,
+            "purchaseMilliUnits": 11701,
+            "pumpCostCents": 1929,
+            "extraCostCents": null,
+            "costCents": 1929,
+            "unknownComponents": [
+              "extra-cost"
+            ],
+            "reason": null,
+            "observedAt": "2026-10-03T09:41:58.566Z",
+            "fetchedAt": "2026-10-03T09:42:01.217Z",
+            "quoteExpiresAt": "2026-10-03T09:52:01.217Z",
+            "source": {
+              "name": "French reported fuel prices",
+              "url": "https://www.prix-carburants.gouv.fr/rubrique/opendata/"
+            },
+            "compatibility": "user-confirmed",
+            "pricing": "reported-pump-estimate",
+            "payableQuote": false
+          }
+        ],
+        "totalPumpCostCents": 1929,
+        "terminalMilliUnits": 40000,
+        "search": {
+          "complete": true,
+          "evaluatedStates": 1,
+          "feasibleStates": 1,
+          "algorithm": "single-terminal-deficit"
+        },
+        "payableQuote": false,
+        "fullProductReady": false
+      }
+    },
+    {
+      "request": {
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-36c296a0-8c29-4420-b6ad-1fce6bf46760",
+            "offerId": "reported-fill",
+            "fuelToken": "MuxRQpdahQ3BLheZ0J45oxQArrerMEZG",
+            "stationId": "test-only-fuel-garden",
+            "fuel": "E10",
+            "compatible": true,
+            "extraCostCents": null
+          }
+        ],
+        "quoteToken": "qHyuG5cVMvUv9vvoA_JEkfrWZoOANEC2",
+        "routeIds": [
+          "test-only-fuel-road-12"
+        ],
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "stops": [
+          {
+            "id": "easy-meal-64723136-99a0-4e2f-ab38-5a4ba00dbe68",
+            "point": {
+              "label": "TEST ONLY — Sample 10 Restaurant · TEST ONLY — 20 food avenue",
+              "coordinates": [
+                4.820850541198952,
+                45.559300492505066
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": false,
+            "energyOffers": []
+          },
+          {
+            "id": "fuel-journey-36c296a0-8c29-4420-b6ad-1fce6bf46760",
+            "point": {
+              "label": "TEST ONLY — Garden refill avenue, TEST ONLY fixture town",
+              "coordinates": [
+                4.813,
+                45.46
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": true,
+            "energyOffers": [
+              {
+                "id": "reported-fill",
+                "purchaseMilliUnits": 1,
+                "fromMilliUnits": null,
+                "durationSeconds": 300,
+                "costCents": null,
+                "unknownComponents": []
+              }
+            ]
+          },
+          {
+            "id": "journey-stay-18f665c4-2649-4f20-a8e4-f37c1a5eef21",
+            "point": {
+              "label": "TEST ONLY — Night 1 Garden",
+              "coordinates": [
+                4.86,
+                45.3
+              ]
+            },
+            "elapsedSeconds": 1800,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": false,
+            "energyOffers": []
+          },
+          {
+            "id": "easy-meal-23ed2f21-d7ea-46a8-875f-f1c1210bf141",
+            "point": {
+              "label": "TEST ONLY — Sample 13 Restaurant · TEST ONLY — 20 food avenue",
+              "coordinates": [
+                4.785939608957058,
+                44.800336546844726
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": false,
+            "energyOffers": []
+          }
+        ],
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "ranking": {
+          "valueOfTimeCentsPerHour": 1000,
+          "maxExtraSeconds": null,
+          "maxCashCostCents": 50000
+        }
+      },
+      "response": {
+        "status": "ready",
+        "pricingScope": "selected-one-stop-reported-pump-estimate",
+        "quoteToken": "qHyuG5cVMvUv9vvoA_JEkfrWZoOANEC2",
+        "routeId": "test-only-fuel-road-12",
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "quoteExpiresAt": "2026-10-03T09:52:23.277Z",
+        "assessedAt": "2026-10-03T09:42:47.989Z",
+        "purchases": [
+          {
+            "stopId": "fuel-journey-36c296a0-8c29-4420-b6ad-1fce6bf46760",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-garden",
+            "fuel": "E10",
+            "purchaseMilliUnits": 11403,
+            "pumpCostCents": 1942
+          }
+        ],
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-36c296a0-8c29-4420-b6ad-1fce6bf46760",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-garden",
+            "fuel": "E10",
+            "status": "estimated",
+            "priceMilliEurosPerLitre": 1703,
+            "purchaseMilliUnits": 11403,
+            "pumpCostCents": 1942,
+            "extraCostCents": null,
+            "costCents": 1942,
+            "unknownComponents": [
+              "extra-cost"
+            ],
+            "reason": null,
+            "observedAt": "2026-10-03T09:41:58.566Z",
+            "fetchedAt": "2026-10-03T09:42:23.277Z",
+            "quoteExpiresAt": "2026-10-03T09:52:23.277Z",
+            "source": {
+              "name": "French reported fuel prices",
+              "url": "https://www.prix-carburants.gouv.fr/rubrique/opendata/"
+            },
+            "compatibility": "user-confirmed",
+            "pricing": "reported-pump-estimate",
+            "payableQuote": false
+          }
+        ],
+        "totalPumpCostCents": 1942,
+        "terminalMilliUnits": 40000,
+        "search": {
+          "complete": true,
+          "evaluatedStates": 1,
+          "feasibleStates": 1,
+          "algorithm": "single-terminal-deficit"
+        },
+        "payableQuote": false,
+        "fullProductReady": false
+      }
+    },
+    {
+      "request": {
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-1e611e65-f334-4e90-8d5a-d1360ca5d5ce",
+            "offerId": "reported-fill",
+            "fuelToken": "MuxRQpdahQ3BLheZ0J45oxQArrerMEZG",
+            "stationId": "test-only-fuel-hill",
+            "fuel": "E10",
+            "compatible": true,
+            "extraCostCents": null
+          }
+        ],
+        "quoteToken": "Y5bV5uJfbznFG9Od_4-kTp-GOzXelAaH",
+        "routeIds": [
+          "test-only-fuel-road-14"
+        ],
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "stops": [
+          {
+            "id": "easy-meal-cc949156-3969-4682-b148-e8264a44a088",
+            "point": {
+              "label": "TEST ONLY — Sample 16 Restaurant · TEST ONLY — 20 food avenue",
+              "coordinates": [
+                4.820849748458241,
+                45.553225492488316
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": false,
+            "energyOffers": []
+          },
+          {
+            "id": "fuel-journey-1e611e65-f334-4e90-8d5a-d1360ca5d5ce",
+            "point": {
+              "label": "TEST ONLY — Hill refill avenue, TEST ONLY fixture town",
+              "coordinates": [
+                4.813,
+                45.451
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": true,
+            "energyOffers": [
+              {
+                "id": "reported-fill",
+                "purchaseMilliUnits": 1,
+                "fromMilliUnits": null,
+                "durationSeconds": 300,
+                "costCents": null,
+                "unknownComponents": []
+              }
+            ]
+          },
+          {
+            "id": "journey-stay-18f665c4-2649-4f20-a8e4-f37c1a5eef21",
+            "point": {
+              "label": "TEST ONLY — Night 1 Riverside",
+              "coordinates": [
+                4.862,
+                45.3
+              ]
+            },
+            "elapsedSeconds": 1800,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": false,
+            "energyOffers": []
+          },
+          {
+            "id": "easy-meal-b6319f07-34ed-4318-a6dc-c36f24e6a604",
+            "point": {
+              "label": "TEST ONLY — Sample 19 Restaurant · TEST ONLY — 20 food avenue",
+              "coordinates": [
+                4.786583965384188,
+                44.80033697054719
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": false,
+            "energyOffers": []
+          }
+        ],
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "ranking": {
+          "valueOfTimeCentsPerHour": 1000,
+          "maxExtraSeconds": null,
+          "maxCashCostCents": 50000
+        }
+      },
+      "response": {
+        "status": "ready",
+        "pricingScope": "selected-one-stop-reported-pump-estimate",
+        "quoteToken": "Y5bV5uJfbznFG9Od_4-kTp-GOzXelAaH",
+        "routeId": "test-only-fuel-road-14",
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "quoteExpiresAt": "2026-10-03T09:52:23.277Z",
+        "assessedAt": "2026-10-03T09:42:48.149Z",
+        "purchases": [
+          {
+            "stopId": "fuel-journey-1e611e65-f334-4e90-8d5a-d1360ca5d5ce",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-hill",
+            "fuel": "E10",
+            "purchaseMilliUnits": 11402,
+            "pumpCostCents": 1917
+          }
+        ],
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-1e611e65-f334-4e90-8d5a-d1360ca5d5ce",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-hill",
+            "fuel": "E10",
+            "status": "estimated",
+            "priceMilliEurosPerLitre": 1681,
+            "purchaseMilliUnits": 11402,
+            "pumpCostCents": 1917,
+            "extraCostCents": null,
+            "costCents": 1917,
+            "unknownComponents": [
+              "extra-cost"
+            ],
+            "reason": null,
+            "observedAt": "2026-10-03T09:41:58.566Z",
+            "fetchedAt": "2026-10-03T09:42:23.277Z",
+            "quoteExpiresAt": "2026-10-03T09:52:23.277Z",
+            "source": {
+              "name": "French reported fuel prices",
+              "url": "https://www.prix-carburants.gouv.fr/rubrique/opendata/"
+            },
+            "compatibility": "user-confirmed",
+            "pricing": "reported-pump-estimate",
+            "payableQuote": false
+          }
+        ],
+        "totalPumpCostCents": 1917,
+        "terminalMilliUnits": 40000,
+        "search": {
+          "complete": true,
+          "evaluatedStates": 1,
+          "feasibleStates": 1,
+          "algorithm": "single-terminal-deficit"
+        },
+        "payableQuote": false,
+        "fullProductReady": false
+      }
+    },
+    {
+      "request": {
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-285c6ac5-6646-4bda-88fc-30010d2de4e1",
+            "offerId": "reported-fill",
+            "fuelToken": "PHvq664SoS2gbm6UNOfoj9zoyXD5glKk",
+            "stationId": "test-only-fuel-garden",
+            "fuel": "E10",
+            "compatible": true,
+            "extraCostCents": null
+          }
+        ],
+        "quoteToken": "Xdk1QdaBShyFjt2KexrnPLXxNfVP96gG",
+        "routeIds": [
+          "test-only-fuel-road-17"
+        ],
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "stops": [
+          {
+            "id": "fuel-journey-285c6ac5-6646-4bda-88fc-30010d2de4e1",
+            "point": {
+              "label": "TEST ONLY — Garden refill avenue, TEST ONLY fixture town",
+              "coordinates": [
+                4.813,
+                45.46
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": true,
+            "energyOffers": [
+              {
+                "id": "reported-fill",
+                "purchaseMilliUnits": 1,
+                "fromMilliUnits": null,
+                "durationSeconds": 3600,
+                "costCents": null,
+                "unknownComponents": []
+              }
+            ]
+          },
+          {
+            "id": "easy-meal-65fb882a-7e3d-47fd-ab14-45fadd8c12d6",
+            "point": {
+              "label": "TEST ONLY — Sample 22 Restaurant · TEST ONLY — 20 food avenue",
+              "coordinates": [
+                4.781752237412585,
+                45.01000432923949
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": false,
+            "energyOffers": []
+          }
+        ],
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "ranking": {
+          "valueOfTimeCentsPerHour": 1000,
+          "maxExtraSeconds": null,
+          "maxCashCostCents": 50000
+        }
+      },
+      "response": {
+        "status": "ready",
+        "pricingScope": "selected-one-stop-reported-pump-estimate",
+        "quoteToken": "Xdk1QdaBShyFjt2KexrnPLXxNfVP96gG",
+        "routeId": "test-only-fuel-road-17",
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "quoteExpiresAt": "2026-10-03T09:52:52.946Z",
+        "assessedAt": "2026-10-03T09:43:09.400Z",
+        "purchases": [
+          {
+            "stopId": "fuel-journey-285c6ac5-6646-4bda-88fc-30010d2de4e1",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-garden",
+            "fuel": "E10",
+            "purchaseMilliUnits": 11401,
+            "pumpCostCents": 1942
+          }
+        ],
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-285c6ac5-6646-4bda-88fc-30010d2de4e1",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-garden",
+            "fuel": "E10",
+            "status": "estimated",
+            "priceMilliEurosPerLitre": 1703,
+            "purchaseMilliUnits": 11401,
+            "pumpCostCents": 1942,
+            "extraCostCents": null,
+            "costCents": 1942,
+            "unknownComponents": [
+              "extra-cost"
+            ],
+            "reason": null,
+            "observedAt": "2026-10-03T09:41:58.566Z",
+            "fetchedAt": "2026-10-03T09:42:52.946Z",
+            "quoteExpiresAt": "2026-10-03T09:52:52.946Z",
+            "source": {
+              "name": "French reported fuel prices",
+              "url": "https://www.prix-carburants.gouv.fr/rubrique/opendata/"
+            },
+            "compatibility": "user-confirmed",
+            "pricing": "reported-pump-estimate",
+            "payableQuote": false
+          }
+        ],
+        "totalPumpCostCents": 1942,
+        "terminalMilliUnits": 40000,
+        "search": {
+          "complete": true,
+          "evaluatedStates": 1,
+          "feasibleStates": 1,
+          "algorithm": "single-terminal-deficit"
+        },
+        "payableQuote": false,
+        "fullProductReady": false
+      }
+    },
+    {
+      "request": {
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-5778b199-140c-4a03-bf40-9e62c6d11fd0",
+            "offerId": "reported-fill",
+            "fuelToken": "PHvq664SoS2gbm6UNOfoj9zoyXD5glKk",
+            "stationId": "test-only-fuel-hill",
+            "fuel": "E10",
+            "compatible": true,
+            "extraCostCents": null
+          }
+        ],
+        "quoteToken": "Fjx3SwXEJlCLiY8jJJGBNUxCCwf0LZ6t",
+        "routeIds": [
+          "test-only-fuel-road-19"
+        ],
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "stops": [
+          {
+            "id": "fuel-journey-5778b199-140c-4a03-bf40-9e62c6d11fd0",
+            "point": {
+              "label": "TEST ONLY — Hill refill avenue, TEST ONLY fixture town",
+              "coordinates": [
+                4.813,
+                45.451
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": true,
+            "energyOffers": [
+              {
+                "id": "reported-fill",
+                "purchaseMilliUnits": 1,
+                "fromMilliUnits": null,
+                "durationSeconds": 3600,
+                "costCents": null,
+                "unknownComponents": []
+              }
+            ]
+          },
+          {
+            "id": "easy-meal-8b073b27-0fba-4a6f-975e-5dab4157d6b0",
+            "point": {
+              "label": "TEST ONLY — Sample 25 Restaurant · TEST ONLY — 20 food avenue",
+              "coordinates": [
+                4.7817547509157405,
+                45.00550432924509
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": false,
+            "energyOffers": []
+          }
+        ],
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "ranking": {
+          "valueOfTimeCentsPerHour": 1000,
+          "maxExtraSeconds": null,
+          "maxCashCostCents": 50000
+        }
+      },
+      "response": {
+        "status": "ready",
+        "pricingScope": "selected-one-stop-reported-pump-estimate",
+        "quoteToken": "Fjx3SwXEJlCLiY8jJJGBNUxCCwf0LZ6t",
+        "routeId": "test-only-fuel-road-19",
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "quoteExpiresAt": "2026-10-03T09:52:52.946Z",
+        "assessedAt": "2026-10-03T09:43:09.552Z",
+        "purchases": [
+          {
+            "stopId": "fuel-journey-5778b199-140c-4a03-bf40-9e62c6d11fd0",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-hill",
+            "fuel": "E10",
+            "purchaseMilliUnits": 11401,
+            "pumpCostCents": 1917
+          }
+        ],
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-5778b199-140c-4a03-bf40-9e62c6d11fd0",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-hill",
+            "fuel": "E10",
+            "status": "estimated",
+            "priceMilliEurosPerLitre": 1681,
+            "purchaseMilliUnits": 11401,
+            "pumpCostCents": 1917,
+            "extraCostCents": null,
+            "costCents": 1917,
+            "unknownComponents": [
+              "extra-cost"
+            ],
+            "reason": null,
+            "observedAt": "2026-10-03T09:41:58.566Z",
+            "fetchedAt": "2026-10-03T09:42:52.946Z",
+            "quoteExpiresAt": "2026-10-03T09:52:52.946Z",
+            "source": {
+              "name": "French reported fuel prices",
+              "url": "https://www.prix-carburants.gouv.fr/rubrique/opendata/"
+            },
+            "compatibility": "user-confirmed",
+            "pricing": "reported-pump-estimate",
+            "payableQuote": false
+          }
+        ],
+        "totalPumpCostCents": 1917,
+        "terminalMilliUnits": 40000,
+        "search": {
+          "complete": true,
+          "evaluatedStates": 1,
+          "feasibleStates": 1,
+          "algorithm": "single-terminal-deficit"
+        },
+        "payableQuote": false,
+        "fullProductReady": false
+      }
+    },
+    {
+      "request": {
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-ee236038-5f49-4c9d-a8a2-b10a0fe5801e",
+            "offerId": "reported-fill",
+            "fuelToken": "PHvq664SoS2gbm6UNOfoj9zoyXD5glKk",
+            "stationId": "test-only-fuel-river",
+            "fuel": "E10",
+            "compatible": true,
+            "extraCostCents": null
+          }
+        ],
+        "quoteToken": "pc2z0aONWmwJlLx9JsMva1i7LiDgw5Ai",
+        "routeIds": [
+          "test-only-fuel-road-21"
+        ],
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "stops": [
+          {
+            "id": "fuel-journey-ee236038-5f49-4c9d-a8a2-b10a0fe5801e",
+            "point": {
+              "label": "TEST ONLY — River refill avenue, TEST ONLY fixture town",
+              "coordinates": [
+                4.813,
+                45.44
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": true,
+            "energyOffers": [
+              {
+                "id": "reported-fill",
+                "purchaseMilliUnits": 1,
+                "fromMilliUnits": null,
+                "durationSeconds": 3600,
+                "costCents": null,
+                "unknownComponents": []
+              }
+            ]
+          },
+          {
+            "id": "easy-meal-f7f1c675-ca6b-4eb0-9e8b-9df46e43c90f",
+            "point": {
+              "label": "TEST ONLY — Sample 28 Restaurant · TEST ONLY — 20 food avenue",
+              "coordinates": [
+                4.7817578219070995,
+                45.00000432925169
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": false,
+            "energyOffers": []
+          }
+        ],
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "ranking": {
+          "valueOfTimeCentsPerHour": 1000,
+          "maxExtraSeconds": null,
+          "maxCashCostCents": 50000
+        }
+      },
+      "response": {
+        "status": "ready",
+        "pricingScope": "selected-one-stop-reported-pump-estimate",
+        "quoteToken": "pc2z0aONWmwJlLx9JsMva1i7LiDgw5Ai",
+        "routeId": "test-only-fuel-road-21",
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "quoteExpiresAt": "2026-10-03T09:52:52.946Z",
+        "assessedAt": "2026-10-03T09:43:09.699Z",
+        "purchases": [
+          {
+            "stopId": "fuel-journey-ee236038-5f49-4c9d-a8a2-b10a0fe5801e",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-river",
+            "fuel": "E10",
+            "purchaseMilliUnits": 11701,
+            "pumpCostCents": 1929
+          }
+        ],
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-ee236038-5f49-4c9d-a8a2-b10a0fe5801e",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-river",
+            "fuel": "E10",
+            "status": "estimated",
+            "priceMilliEurosPerLitre": 1649,
+            "purchaseMilliUnits": 11701,
+            "pumpCostCents": 1929,
+            "extraCostCents": null,
+            "costCents": 1929,
+            "unknownComponents": [
+              "extra-cost"
+            ],
+            "reason": null,
+            "observedAt": "2026-10-03T09:41:58.566Z",
+            "fetchedAt": "2026-10-03T09:42:52.946Z",
+            "quoteExpiresAt": "2026-10-03T09:52:52.946Z",
+            "source": {
+              "name": "French reported fuel prices",
+              "url": "https://www.prix-carburants.gouv.fr/rubrique/opendata/"
+            },
+            "compatibility": "user-confirmed",
+            "pricing": "reported-pump-estimate",
+            "payableQuote": false
+          }
+        ],
+        "totalPumpCostCents": 1929,
+        "terminalMilliUnits": 40000,
+        "search": {
+          "complete": true,
+          "evaluatedStates": 1,
+          "feasibleStates": 1,
+          "algorithm": "single-terminal-deficit"
+        },
+        "payableQuote": false,
+        "fullProductReady": false
+      }
+    },
+    {
+      "request": {
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-8c471eec-9e1b-4eb0-8e9b-00eb39747a53",
+            "offerId": "reported-fill",
+            "fuelToken": "olzIrzc72v1BoUo4jtxN0jIHrUIbYPMG",
+            "stationId": "test-only-fuel-garden",
+            "fuel": "E10",
+            "compatible": true,
+            "extraCostCents": 0
+          }
+        ],
+        "quoteToken": "5QHgMZTxSqToE0p2c7HmfoIql1mVQXAp",
+        "routeIds": [
+          "test-only-fuel-road-23"
+        ],
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "stops": [
+          {
+            "id": "fuel-journey-8c471eec-9e1b-4eb0-8e9b-00eb39747a53",
+            "point": {
+              "label": "TEST ONLY — Garden refill avenue, TEST ONLY fixture town",
+              "coordinates": [
+                4.813,
+                45.46
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": true,
+            "energyOffers": [
+              {
+                "id": "reported-fill",
+                "purchaseMilliUnits": 1,
+                "fromMilliUnits": null,
+                "durationSeconds": 300,
+                "costCents": null,
+                "unknownComponents": []
+              }
+            ]
+          }
+        ],
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "ranking": {
+          "valueOfTimeCentsPerHour": 1000,
+          "maxExtraSeconds": null,
+          "maxCashCostCents": 50000
+        }
+      },
+      "response": {
+        "status": "ready",
+        "pricingScope": "selected-one-stop-reported-pump-estimate",
+        "quoteToken": "5QHgMZTxSqToE0p2c7HmfoIql1mVQXAp",
+        "routeId": "test-only-fuel-road-23",
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "quoteExpiresAt": "2026-10-03T09:53:10.786Z",
+        "assessedAt": "2026-10-03T09:43:13.106Z",
+        "purchases": [
+          {
+            "stopId": "fuel-journey-8c471eec-9e1b-4eb0-8e9b-00eb39747a53",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-garden",
+            "fuel": "E10",
+            "purchaseMilliUnits": 10201,
+            "pumpCostCents": 1737
+          }
+        ],
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-8c471eec-9e1b-4eb0-8e9b-00eb39747a53",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-garden",
+            "fuel": "E10",
+            "status": "estimated",
+            "priceMilliEurosPerLitre": 1703,
+            "purchaseMilliUnits": 10201,
+            "pumpCostCents": 1737,
+            "extraCostCents": 0,
+            "costCents": 1737,
+            "unknownComponents": [],
+            "reason": null,
+            "observedAt": "2026-10-03T09:41:58.566Z",
+            "fetchedAt": "2026-10-03T09:43:10.786Z",
+            "quoteExpiresAt": "2026-10-03T09:53:10.786Z",
+            "source": {
+              "name": "French reported fuel prices",
+              "url": "https://www.prix-carburants.gouv.fr/rubrique/opendata/"
+            },
+            "compatibility": "user-confirmed",
+            "pricing": "reported-pump-estimate",
+            "payableQuote": false
+          }
+        ],
+        "totalPumpCostCents": 1737,
+        "terminalMilliUnits": 40000,
+        "search": {
+          "complete": true,
+          "evaluatedStates": 1,
+          "feasibleStates": 1,
+          "algorithm": "single-terminal-deficit"
+        },
+        "payableQuote": false,
+        "fullProductReady": false
+      }
+    },
+    {
+      "request": {
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-0912192e-df92-46a3-ad66-f71d6bc6c366",
+            "offerId": "reported-fill",
+            "fuelToken": "olzIrzc72v1BoUo4jtxN0jIHrUIbYPMG",
+            "stationId": "test-only-fuel-hill",
+            "fuel": "E10",
+            "compatible": true,
+            "extraCostCents": 0
+          }
+        ],
+        "quoteToken": "wN31MFaM34nE30N0TOjxrEKC4sEGFO11",
+        "routeIds": [
+          "test-only-fuel-road-24"
+        ],
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "stops": [
+          {
+            "id": "fuel-journey-0912192e-df92-46a3-ad66-f71d6bc6c366",
+            "point": {
+              "label": "TEST ONLY — Hill refill avenue, TEST ONLY fixture town",
+              "coordinates": [
+                4.813,
+                45.451
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": true,
+            "energyOffers": [
+              {
+                "id": "reported-fill",
+                "purchaseMilliUnits": 1,
+                "fromMilliUnits": null,
+                "durationSeconds": 300,
+                "costCents": null,
+                "unknownComponents": []
+              }
+            ]
+          }
+        ],
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "ranking": {
+          "valueOfTimeCentsPerHour": 1000,
+          "maxExtraSeconds": null,
+          "maxCashCostCents": 50000
+        }
+      },
+      "response": {
+        "status": "ready",
+        "pricingScope": "selected-one-stop-reported-pump-estimate",
+        "quoteToken": "wN31MFaM34nE30N0TOjxrEKC4sEGFO11",
+        "routeId": "test-only-fuel-road-24",
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "quoteExpiresAt": "2026-10-03T09:53:10.786Z",
+        "assessedAt": "2026-10-03T09:43:13.260Z",
+        "purchases": [
+          {
+            "stopId": "fuel-journey-0912192e-df92-46a3-ad66-f71d6bc6c366",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-hill",
+            "fuel": "E10",
+            "purchaseMilliUnits": 10201,
+            "pumpCostCents": 1715
+          }
+        ],
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-0912192e-df92-46a3-ad66-f71d6bc6c366",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-hill",
+            "fuel": "E10",
+            "status": "estimated",
+            "priceMilliEurosPerLitre": 1681,
+            "purchaseMilliUnits": 10201,
+            "pumpCostCents": 1715,
+            "extraCostCents": 0,
+            "costCents": 1715,
+            "unknownComponents": [],
+            "reason": null,
+            "observedAt": "2026-10-03T09:41:58.566Z",
+            "fetchedAt": "2026-10-03T09:43:10.786Z",
+            "quoteExpiresAt": "2026-10-03T09:53:10.786Z",
+            "source": {
+              "name": "French reported fuel prices",
+              "url": "https://www.prix-carburants.gouv.fr/rubrique/opendata/"
+            },
+            "compatibility": "user-confirmed",
+            "pricing": "reported-pump-estimate",
+            "payableQuote": false
+          }
+        ],
+        "totalPumpCostCents": 1715,
+        "terminalMilliUnits": 40000,
+        "search": {
+          "complete": true,
+          "evaluatedStates": 1,
+          "feasibleStates": 1,
+          "algorithm": "single-terminal-deficit"
+        },
+        "payableQuote": false,
+        "fullProductReady": false
+      }
+    },
+    {
+      "request": {
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-109fae40-20cf-45d6-b5ef-235ba8ab7a41",
+            "offerId": "reported-fill",
+            "fuelToken": "olzIrzc72v1BoUo4jtxN0jIHrUIbYPMG",
+            "stationId": "test-only-fuel-river",
+            "fuel": "E10",
+            "compatible": true,
+            "extraCostCents": 0
+          }
+        ],
+        "quoteToken": "uFlERiCKns5W1o1vT3IjKLXrmS0Qfk8u",
+        "routeIds": [
+          "test-only-fuel-road-25"
+        ],
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "stops": [
+          {
+            "id": "fuel-journey-109fae40-20cf-45d6-b5ef-235ba8ab7a41",
+            "point": {
+              "label": "TEST ONLY — River refill avenue, TEST ONLY fixture town",
+              "coordinates": [
+                4.813,
+                45.44
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": true,
+            "energyOffers": [
+              {
+                "id": "reported-fill",
+                "purchaseMilliUnits": 1,
+                "fromMilliUnits": null,
+                "durationSeconds": 300,
+                "costCents": null,
+                "unknownComponents": []
+              }
+            ]
+          }
+        ],
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "ranking": {
+          "valueOfTimeCentsPerHour": 1000,
+          "maxExtraSeconds": null,
+          "maxCashCostCents": 50000
+        }
+      },
+      "response": {
+        "status": "ready",
+        "pricingScope": "selected-one-stop-reported-pump-estimate",
+        "quoteToken": "uFlERiCKns5W1o1vT3IjKLXrmS0Qfk8u",
+        "routeId": "test-only-fuel-road-25",
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "quoteExpiresAt": "2026-10-03T09:53:10.786Z",
+        "assessedAt": "2026-10-03T09:43:13.410Z",
+        "purchases": [
+          {
+            "stopId": "fuel-journey-109fae40-20cf-45d6-b5ef-235ba8ab7a41",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-river",
+            "fuel": "E10",
+            "purchaseMilliUnits": 10501,
+            "pumpCostCents": 1732
+          }
+        ],
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-109fae40-20cf-45d6-b5ef-235ba8ab7a41",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-river",
+            "fuel": "E10",
+            "status": "estimated",
+            "priceMilliEurosPerLitre": 1649,
+            "purchaseMilliUnits": 10501,
+            "pumpCostCents": 1732,
+            "extraCostCents": 0,
+            "costCents": 1732,
+            "unknownComponents": [],
+            "reason": null,
+            "observedAt": "2026-10-03T09:41:58.566Z",
+            "fetchedAt": "2026-10-03T09:43:10.786Z",
+            "quoteExpiresAt": "2026-10-03T09:53:10.786Z",
+            "source": {
+              "name": "French reported fuel prices",
+              "url": "https://www.prix-carburants.gouv.fr/rubrique/opendata/"
+            },
+            "compatibility": "user-confirmed",
+            "pricing": "reported-pump-estimate",
+            "payableQuote": false
+          }
+        ],
+        "totalPumpCostCents": 1732,
+        "terminalMilliUnits": 40000,
+        "search": {
+          "complete": true,
+          "evaluatedStates": 1,
+          "feasibleStates": 1,
+          "algorithm": "single-terminal-deficit"
+        },
+        "payableQuote": false,
+        "fullProductReady": false
+      }
+    },
+    {
+      "request": {
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-bd804277-cf5d-47df-aae4-e9d22a1747bc",
+            "offerId": "reported-fill",
+            "fuelToken": "ZjvxiSkZnea8h5Wth-QyB-0kfRp9TCyD",
+            "stationId": "test-only-fuel-garden",
+            "fuel": "E10",
+            "compatible": true,
+            "extraCostCents": 250
+          }
+        ],
+        "quoteToken": "mFNOjsuWRQmGdm2Y-_hutDO_ze-xkrD0",
+        "routeIds": [
+          "test-only-fuel-road-27"
+        ],
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "stops": [
+          {
+            "id": "fuel-journey-bd804277-cf5d-47df-aae4-e9d22a1747bc",
+            "point": {
+              "label": "TEST ONLY — Garden refill avenue, TEST ONLY fixture town",
+              "coordinates": [
+                4.813,
+                45.46
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": true,
+            "energyOffers": [
+              {
+                "id": "reported-fill",
+                "purchaseMilliUnits": 1,
+                "fromMilliUnits": null,
+                "durationSeconds": 300,
+                "costCents": null,
+                "unknownComponents": []
+              }
+            ]
+          }
+        ],
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "ranking": {
+          "valueOfTimeCentsPerHour": 1000,
+          "maxExtraSeconds": null,
+          "maxCashCostCents": 50000
+        }
+      },
+      "response": {
+        "status": "ready",
+        "pricingScope": "selected-one-stop-reported-pump-estimate",
+        "quoteToken": "mFNOjsuWRQmGdm2Y-_hutDO_ze-xkrD0",
+        "routeId": "test-only-fuel-road-27",
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "quoteExpiresAt": "2026-10-03T09:53:14.519Z",
+        "assessedAt": "2026-10-03T09:43:16.845Z",
+        "purchases": [
+          {
+            "stopId": "fuel-journey-bd804277-cf5d-47df-aae4-e9d22a1747bc",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-garden",
+            "fuel": "E10",
+            "purchaseMilliUnits": 10201,
+            "pumpCostCents": 1737
+          }
+        ],
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-bd804277-cf5d-47df-aae4-e9d22a1747bc",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-garden",
+            "fuel": "E10",
+            "status": "estimated",
+            "priceMilliEurosPerLitre": 1703,
+            "purchaseMilliUnits": 10201,
+            "pumpCostCents": 1737,
+            "extraCostCents": 250,
+            "costCents": 1987,
+            "unknownComponents": [],
+            "reason": null,
+            "observedAt": "2026-10-03T09:41:58.566Z",
+            "fetchedAt": "2026-10-03T09:43:14.519Z",
+            "quoteExpiresAt": "2026-10-03T09:53:14.519Z",
+            "source": {
+              "name": "French reported fuel prices",
+              "url": "https://www.prix-carburants.gouv.fr/rubrique/opendata/"
+            },
+            "compatibility": "user-confirmed",
+            "pricing": "reported-pump-estimate",
+            "payableQuote": false
+          }
+        ],
+        "totalPumpCostCents": 1737,
+        "terminalMilliUnits": 40000,
+        "search": {
+          "complete": true,
+          "evaluatedStates": 1,
+          "feasibleStates": 1,
+          "algorithm": "single-terminal-deficit"
+        },
+        "payableQuote": false,
+        "fullProductReady": false
+      }
+    },
+    {
+      "request": {
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-2175c06e-cd68-4c28-9915-62718de0a7d3",
+            "offerId": "reported-fill",
+            "fuelToken": "ZjvxiSkZnea8h5Wth-QyB-0kfRp9TCyD",
+            "stationId": "test-only-fuel-hill",
+            "fuel": "E10",
+            "compatible": true,
+            "extraCostCents": 250
+          }
+        ],
+        "quoteToken": "_ySGt8gia4QJzg8aEs2GlgVcZgdUk2DJ",
+        "routeIds": [
+          "test-only-fuel-road-28"
+        ],
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "stops": [
+          {
+            "id": "fuel-journey-2175c06e-cd68-4c28-9915-62718de0a7d3",
+            "point": {
+              "label": "TEST ONLY — Hill refill avenue, TEST ONLY fixture town",
+              "coordinates": [
+                4.813,
+                45.451
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": true,
+            "energyOffers": [
+              {
+                "id": "reported-fill",
+                "purchaseMilliUnits": 1,
+                "fromMilliUnits": null,
+                "durationSeconds": 300,
+                "costCents": null,
+                "unknownComponents": []
+              }
+            ]
+          }
+        ],
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "ranking": {
+          "valueOfTimeCentsPerHour": 1000,
+          "maxExtraSeconds": null,
+          "maxCashCostCents": 50000
+        }
+      },
+      "response": {
+        "status": "ready",
+        "pricingScope": "selected-one-stop-reported-pump-estimate",
+        "quoteToken": "_ySGt8gia4QJzg8aEs2GlgVcZgdUk2DJ",
+        "routeId": "test-only-fuel-road-28",
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "quoteExpiresAt": "2026-10-03T09:53:14.519Z",
+        "assessedAt": "2026-10-03T09:43:16.995Z",
+        "purchases": [
+          {
+            "stopId": "fuel-journey-2175c06e-cd68-4c28-9915-62718de0a7d3",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-hill",
+            "fuel": "E10",
+            "purchaseMilliUnits": 10201,
+            "pumpCostCents": 1715
+          }
+        ],
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-2175c06e-cd68-4c28-9915-62718de0a7d3",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-hill",
+            "fuel": "E10",
+            "status": "estimated",
+            "priceMilliEurosPerLitre": 1681,
+            "purchaseMilliUnits": 10201,
+            "pumpCostCents": 1715,
+            "extraCostCents": 250,
+            "costCents": 1965,
+            "unknownComponents": [],
+            "reason": null,
+            "observedAt": "2026-10-03T09:41:58.566Z",
+            "fetchedAt": "2026-10-03T09:43:14.519Z",
+            "quoteExpiresAt": "2026-10-03T09:53:14.519Z",
+            "source": {
+              "name": "French reported fuel prices",
+              "url": "https://www.prix-carburants.gouv.fr/rubrique/opendata/"
+            },
+            "compatibility": "user-confirmed",
+            "pricing": "reported-pump-estimate",
+            "payableQuote": false
+          }
+        ],
+        "totalPumpCostCents": 1715,
+        "terminalMilliUnits": 40000,
+        "search": {
+          "complete": true,
+          "evaluatedStates": 1,
+          "feasibleStates": 1,
+          "algorithm": "single-terminal-deficit"
+        },
+        "payableQuote": false,
+        "fullProductReady": false
+      }
+    },
+    {
+      "request": {
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-f1952d33-86e1-4c77-99fb-f0e2b5b65c5a",
+            "offerId": "reported-fill",
+            "fuelToken": "ZjvxiSkZnea8h5Wth-QyB-0kfRp9TCyD",
+            "stationId": "test-only-fuel-river",
+            "fuel": "E10",
+            "compatible": true,
+            "extraCostCents": 250
+          }
+        ],
+        "quoteToken": "O6SWWAVetfA4nFdDvbHSzrYCRyXRRUPD",
+        "routeIds": [
+          "test-only-fuel-road-29"
+        ],
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "stops": [
+          {
+            "id": "fuel-journey-f1952d33-86e1-4c77-99fb-f0e2b5b65c5a",
+            "point": {
+              "label": "TEST ONLY — River refill avenue, TEST ONLY fixture town",
+              "coordinates": [
+                4.813,
+                45.44
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": true,
+            "energyOffers": [
+              {
+                "id": "reported-fill",
+                "purchaseMilliUnits": 1,
+                "fromMilliUnits": null,
+                "durationSeconds": 300,
+                "costCents": null,
+                "unknownComponents": []
+              }
+            ]
+          }
+        ],
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "ranking": {
+          "valueOfTimeCentsPerHour": 1000,
+          "maxExtraSeconds": null,
+          "maxCashCostCents": 50000
+        }
+      },
+      "response": {
+        "status": "ready",
+        "pricingScope": "selected-one-stop-reported-pump-estimate",
+        "quoteToken": "O6SWWAVetfA4nFdDvbHSzrYCRyXRRUPD",
+        "routeId": "test-only-fuel-road-29",
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "quoteExpiresAt": "2026-10-03T09:53:14.519Z",
+        "assessedAt": "2026-10-03T09:43:17.154Z",
+        "purchases": [
+          {
+            "stopId": "fuel-journey-f1952d33-86e1-4c77-99fb-f0e2b5b65c5a",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-river",
+            "fuel": "E10",
+            "purchaseMilliUnits": 10501,
+            "pumpCostCents": 1732
+          }
+        ],
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-f1952d33-86e1-4c77-99fb-f0e2b5b65c5a",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-river",
+            "fuel": "E10",
+            "status": "estimated",
+            "priceMilliEurosPerLitre": 1649,
+            "purchaseMilliUnits": 10501,
+            "pumpCostCents": 1732,
+            "extraCostCents": 250,
+            "costCents": 1982,
+            "unknownComponents": [],
+            "reason": null,
+            "observedAt": "2026-10-03T09:41:58.566Z",
+            "fetchedAt": "2026-10-03T09:43:14.519Z",
+            "quoteExpiresAt": "2026-10-03T09:53:14.519Z",
+            "source": {
+              "name": "French reported fuel prices",
+              "url": "https://www.prix-carburants.gouv.fr/rubrique/opendata/"
+            },
+            "compatibility": "user-confirmed",
+            "pricing": "reported-pump-estimate",
+            "payableQuote": false
+          }
+        ],
+        "totalPumpCostCents": 1732,
+        "terminalMilliUnits": 40000,
+        "search": {
+          "complete": true,
+          "evaluatedStates": 1,
+          "feasibleStates": 1,
+          "algorithm": "single-terminal-deficit"
+        },
+        "payableQuote": false,
+        "fullProductReady": false
+      }
+    },
+    {
+      "request": {
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-dd51362d-60eb-4ee4-80e6-8bae909e9899",
+            "offerId": "reported-fill",
+            "fuelToken": "swu4CxAhZ-fZezyP-COSGTqAIxPjYr5w",
+            "stationId": "test-only-fuel-garden",
+            "fuel": "E10",
+            "compatible": true,
+            "extraCostCents": null
+          }
+        ],
+        "quoteToken": "g-3e_3vEGbOyT3awMdsLzee-Qo9krsnN",
+        "routeIds": [
+          "test-only-fuel-road-32"
+        ],
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 36187,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "stops": [
+          {
+            "id": "easy-meal-d2256e1d-9b89-411e-84d2-a5068dc962b6",
+            "point": {
+              "label": "TEST ONLY — Sample 31 Restaurant · TEST ONLY — 20 food avenue",
+              "coordinates": [
+                4.818022869294291,
+                45.52133413681305
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": false,
+            "energyOffers": []
+          },
+          {
+            "id": "fuel-journey-dd51362d-60eb-4ee4-80e6-8bae909e9899",
+            "point": {
+              "label": "TEST ONLY — Garden refill avenue, TEST ONLY fixture town",
+              "coordinates": [
+                4.813,
+                45.46
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": true,
+            "energyOffers": [
+              {
+                "id": "reported-fill",
+                "purchaseMilliUnits": 1,
+                "fromMilliUnits": null,
+                "durationSeconds": 300,
+                "costCents": null,
+                "unknownComponents": []
+              }
+            ]
+          }
+        ],
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "ranking": {
+          "valueOfTimeCentsPerHour": 1000,
+          "maxExtraSeconds": null,
+          "maxCashCostCents": 50000
+        }
+      },
+      "response": {
+        "status": "ready",
+        "pricingScope": "selected-one-stop-reported-pump-estimate",
+        "quoteToken": "g-3e_3vEGbOyT3awMdsLzee-Qo9krsnN",
+        "routeId": "test-only-fuel-road-32",
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 36187,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "quoteExpiresAt": "2026-10-03T09:53:18.189Z",
+        "assessedAt": "2026-10-03T09:43:34.675Z",
+        "purchases": [
+          {
+            "stopId": "fuel-journey-dd51362d-60eb-4ee4-80e6-8bae909e9899",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-garden",
+            "fuel": "E10",
+            "purchaseMilliUnits": 11402,
+            "pumpCostCents": 1942
+          }
+        ],
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-dd51362d-60eb-4ee4-80e6-8bae909e9899",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-garden",
+            "fuel": "E10",
+            "status": "estimated",
+            "priceMilliEurosPerLitre": 1703,
+            "purchaseMilliUnits": 11402,
+            "pumpCostCents": 1942,
+            "extraCostCents": null,
+            "costCents": 1942,
+            "unknownComponents": [
+              "extra-cost"
+            ],
+            "reason": null,
+            "observedAt": "2026-10-03T09:41:58.566Z",
+            "fetchedAt": "2026-10-03T09:43:18.189Z",
+            "quoteExpiresAt": "2026-10-03T09:53:18.189Z",
+            "source": {
+              "name": "French reported fuel prices",
+              "url": "https://www.prix-carburants.gouv.fr/rubrique/opendata/"
+            },
+            "compatibility": "user-confirmed",
+            "pricing": "reported-pump-estimate",
+            "payableQuote": false
+          }
+        ],
+        "totalPumpCostCents": 1942,
+        "terminalMilliUnits": 40000,
+        "search": {
+          "complete": true,
+          "evaluatedStates": 1,
+          "feasibleStates": 1,
+          "algorithm": "single-terminal-deficit"
+        },
+        "payableQuote": false,
+        "fullProductReady": false
+      }
+    },
+    {
+      "request": {
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-99a0172c-7ab4-49d1-85e8-d2d9ce93d7e9",
+            "offerId": "reported-fill",
+            "fuelToken": "swu4CxAhZ-fZezyP-COSGTqAIxPjYr5w",
+            "stationId": "test-only-fuel-hill",
+            "fuel": "E10",
+            "compatible": true,
+            "extraCostCents": null
+          }
+        ],
+        "quoteToken": "c47CxyM-XffQNlaExwy_VVBacHN_q3lq",
+        "routeIds": [
+          "test-only-fuel-road-34"
+        ],
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 36187,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "stops": [
+          {
+            "id": "easy-meal-e5445f5f-aa16-4719-b1b1-496fe2e7014f",
+            "point": {
+              "label": "TEST ONLY — Sample 34 Restaurant · TEST ONLY — 20 food avenue",
+              "coordinates": [
+                4.818022291919601,
+                45.5141351367914
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": false,
+            "energyOffers": []
+          },
+          {
+            "id": "fuel-journey-99a0172c-7ab4-49d1-85e8-d2d9ce93d7e9",
+            "point": {
+              "label": "TEST ONLY — Hill refill avenue, TEST ONLY fixture town",
+              "coordinates": [
+                4.813,
+                45.451
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": true,
+            "energyOffers": [
+              {
+                "id": "reported-fill",
+                "purchaseMilliUnits": 1,
+                "fromMilliUnits": null,
+                "durationSeconds": 300,
+                "costCents": null,
+                "unknownComponents": []
+              }
+            ]
+          }
+        ],
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "ranking": {
+          "valueOfTimeCentsPerHour": 1000,
+          "maxExtraSeconds": null,
+          "maxCashCostCents": 50000
+        }
+      },
+      "response": {
+        "status": "unavailable",
+        "reason": "no-feasible-split",
+        "payableQuote": false,
+        "fullProductReady": false
+      }
+    },
+    {
+      "request": {
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-3adfd887-6991-482f-82ea-a90a1cd2e940",
+            "offerId": "reported-fill",
+            "fuelToken": "gDBkXIcsrg1xSAP_H6oiuTqc1AOB3PPn",
+            "stationId": "test-only-fuel-garden",
+            "fuel": "E10",
+            "compatible": true,
+            "extraCostCents": null
+          }
+        ],
+        "quoteToken": "ZJ0PC2pIbjR2gcS3gANHwLyfcXDVyM0m",
+        "routeIds": [
+          "test-only-fuel-road-38"
+        ],
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "stops": [
+          {
+            "id": "fuel-journey-3adfd887-6991-482f-82ea-a90a1cd2e940",
+            "point": {
+              "label": "TEST ONLY — Garden refill avenue, TEST ONLY fixture town",
+              "coordinates": [
+                4.813,
+                45.46
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": true,
+            "energyOffers": [
+              {
+                "id": "reported-fill",
+                "purchaseMilliUnits": 1,
+                "fromMilliUnits": null,
+                "durationSeconds": 300,
+                "costCents": null,
+                "unknownComponents": []
+              }
+            ]
+          }
+        ],
+        "terminal": {
+          "minimumMilliUnits": 5000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "ranking": {
+          "valueOfTimeCentsPerHour": 1000,
+          "maxExtraSeconds": null,
+          "maxCashCostCents": 50000
+        }
+      },
+      "response": {
+        "status": "unavailable",
+        "reason": "no-feasible-split",
+        "payableQuote": false,
+        "fullProductReady": false
+      }
+    },
+    {
+      "request": {
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-91a05d87-d68f-4767-b84e-c1010e2964e0",
+            "offerId": "reported-fill",
+            "fuelToken": "D3GXD2ypGr6c1vHOAKBp4EsGQy4AfHcg",
+            "stationId": "test-only-fuel-garden",
+            "fuel": "E10",
+            "compatible": true,
+            "extraCostCents": null
+          }
+        ],
+        "quoteToken": "KjOKeL-8r1y0dNxPjIx0sATQJ2Lqz1pT",
+        "routeIds": [
+          "test-only-fuel-road-66"
+        ],
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "stops": [
+          {
+            "id": "fuel-journey-91a05d87-d68f-4767-b84e-c1010e2964e0",
+            "point": {
+              "label": "TEST ONLY — Garden refill avenue, TEST ONLY fixture town",
+              "coordinates": [
+                4.813,
+                45.46
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": true,
+            "energyOffers": [
+              {
+                "id": "reported-fill",
+                "purchaseMilliUnits": 1,
+                "fromMilliUnits": null,
+                "durationSeconds": 300,
+                "costCents": null,
+                "unknownComponents": []
+              }
+            ]
+          }
+        ],
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "ranking": {
+          "valueOfTimeCentsPerHour": 1000,
+          "maxExtraSeconds": null,
+          "maxCashCostCents": 50000
+        }
+      },
+      "response": {
+        "status": "ready",
+        "pricingScope": "selected-one-stop-reported-pump-estimate",
+        "quoteToken": "KjOKeL-8r1y0dNxPjIx0sATQJ2Lqz1pT",
+        "routeId": "test-only-fuel-road-66",
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "quoteExpiresAt": "2026-10-03T09:53:59.656Z",
+        "assessedAt": "2026-10-03T09:44:01.970Z",
+        "purchases": [
+          {
+            "stopId": "fuel-journey-91a05d87-d68f-4767-b84e-c1010e2964e0",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-garden",
+            "fuel": "E10",
+            "purchaseMilliUnits": 10201,
+            "pumpCostCents": 1737
+          }
+        ],
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-91a05d87-d68f-4767-b84e-c1010e2964e0",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-garden",
+            "fuel": "E10",
+            "status": "estimated",
+            "priceMilliEurosPerLitre": 1703,
+            "purchaseMilliUnits": 10201,
+            "pumpCostCents": 1737,
+            "extraCostCents": null,
+            "costCents": 1737,
+            "unknownComponents": [
+              "extra-cost"
+            ],
+            "reason": null,
+            "observedAt": "2026-10-03T09:41:58.566Z",
+            "fetchedAt": "2026-10-03T09:43:59.656Z",
+            "quoteExpiresAt": "2026-10-03T09:53:59.656Z",
+            "source": {
+              "name": "French reported fuel prices",
+              "url": "https://www.prix-carburants.gouv.fr/rubrique/opendata/"
+            },
+            "compatibility": "user-confirmed",
+            "pricing": "reported-pump-estimate",
+            "payableQuote": false
+          }
+        ],
+        "totalPumpCostCents": 1737,
+        "terminalMilliUnits": 40000,
+        "search": {
+          "complete": true,
+          "evaluatedStates": 1,
+          "feasibleStates": 1,
+          "algorithm": "single-terminal-deficit"
+        },
+        "payableQuote": false,
+        "fullProductReady": false
+      }
+    },
+    {
+      "request": {
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-b8edceb4-1e21-4839-9adc-0938fd716767",
+            "offerId": "reported-fill",
+            "fuelToken": "D3GXD2ypGr6c1vHOAKBp4EsGQy4AfHcg",
+            "stationId": "test-only-fuel-hill",
+            "fuel": "E10",
+            "compatible": true,
+            "extraCostCents": null
+          }
+        ],
+        "quoteToken": "HGdoRPWGaqC6qeO1I6PqicJJ7LssrHq6",
+        "routeIds": [
+          "test-only-fuel-road-67"
+        ],
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "stops": [
+          {
+            "id": "fuel-journey-b8edceb4-1e21-4839-9adc-0938fd716767",
+            "point": {
+              "label": "TEST ONLY — Hill refill avenue, TEST ONLY fixture town",
+              "coordinates": [
+                4.813,
+                45.451
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": true,
+            "energyOffers": [
+              {
+                "id": "reported-fill",
+                "purchaseMilliUnits": 1,
+                "fromMilliUnits": null,
+                "durationSeconds": 300,
+                "costCents": null,
+                "unknownComponents": []
+              }
+            ]
+          }
+        ],
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "ranking": {
+          "valueOfTimeCentsPerHour": 1000,
+          "maxExtraSeconds": null,
+          "maxCashCostCents": 50000
+        }
+      },
+      "response": {
+        "status": "ready",
+        "pricingScope": "selected-one-stop-reported-pump-estimate",
+        "quoteToken": "HGdoRPWGaqC6qeO1I6PqicJJ7LssrHq6",
+        "routeId": "test-only-fuel-road-67",
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "quoteExpiresAt": "2026-10-03T09:53:59.656Z",
+        "assessedAt": "2026-10-03T09:44:02.115Z",
+        "purchases": [
+          {
+            "stopId": "fuel-journey-b8edceb4-1e21-4839-9adc-0938fd716767",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-hill",
+            "fuel": "E10",
+            "purchaseMilliUnits": 10201,
+            "pumpCostCents": 1715
+          }
+        ],
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-b8edceb4-1e21-4839-9adc-0938fd716767",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-hill",
+            "fuel": "E10",
+            "status": "estimated",
+            "priceMilliEurosPerLitre": 1681,
+            "purchaseMilliUnits": 10201,
+            "pumpCostCents": 1715,
+            "extraCostCents": null,
+            "costCents": 1715,
+            "unknownComponents": [
+              "extra-cost"
+            ],
+            "reason": null,
+            "observedAt": "2026-10-03T09:41:58.566Z",
+            "fetchedAt": "2026-10-03T09:43:59.656Z",
+            "quoteExpiresAt": "2026-10-03T09:53:59.656Z",
+            "source": {
+              "name": "French reported fuel prices",
+              "url": "https://www.prix-carburants.gouv.fr/rubrique/opendata/"
+            },
+            "compatibility": "user-confirmed",
+            "pricing": "reported-pump-estimate",
+            "payableQuote": false
+          }
+        ],
+        "totalPumpCostCents": 1715,
+        "terminalMilliUnits": 40000,
+        "search": {
+          "complete": true,
+          "evaluatedStates": 1,
+          "feasibleStates": 1,
+          "algorithm": "single-terminal-deficit"
+        },
+        "payableQuote": false,
+        "fullProductReady": false
+      }
+    },
+    {
+      "request": {
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-c43d8ee8-d55e-4391-a6f3-31d8d5bcc719",
+            "offerId": "reported-fill",
+            "fuelToken": "D3GXD2ypGr6c1vHOAKBp4EsGQy4AfHcg",
+            "stationId": "test-only-fuel-river",
+            "fuel": "E10",
+            "compatible": true,
+            "extraCostCents": null
+          }
+        ],
+        "quoteToken": "mI2RMOqzjHVQAUZvWbDF9TivopsWpHdT",
+        "routeIds": [
+          "test-only-fuel-road-68"
+        ],
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "stops": [
+          {
+            "id": "fuel-journey-c43d8ee8-d55e-4391-a6f3-31d8d5bcc719",
+            "point": {
+              "label": "TEST ONLY — River refill avenue, TEST ONLY fixture town",
+              "coordinates": [
+                4.813,
+                45.44
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": true,
+            "energyOffers": [
+              {
+                "id": "reported-fill",
+                "purchaseMilliUnits": 1,
+                "fromMilliUnits": null,
+                "durationSeconds": 300,
+                "costCents": null,
+                "unknownComponents": []
+              }
+            ]
+          }
+        ],
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "ranking": {
+          "valueOfTimeCentsPerHour": 1000,
+          "maxExtraSeconds": null,
+          "maxCashCostCents": 50000
+        }
+      },
+      "response": {
+        "status": "ready",
+        "pricingScope": "selected-one-stop-reported-pump-estimate",
+        "quoteToken": "mI2RMOqzjHVQAUZvWbDF9TivopsWpHdT",
+        "routeId": "test-only-fuel-road-68",
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "quoteExpiresAt": "2026-10-03T09:53:59.656Z",
+        "assessedAt": "2026-10-03T09:44:02.260Z",
+        "purchases": [
+          {
+            "stopId": "fuel-journey-c43d8ee8-d55e-4391-a6f3-31d8d5bcc719",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-river",
+            "fuel": "E10",
+            "purchaseMilliUnits": 10501,
+            "pumpCostCents": 1732
+          }
+        ],
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-c43d8ee8-d55e-4391-a6f3-31d8d5bcc719",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-river",
+            "fuel": "E10",
+            "status": "estimated",
+            "priceMilliEurosPerLitre": 1649,
+            "purchaseMilliUnits": 10501,
+            "pumpCostCents": 1732,
+            "extraCostCents": null,
+            "costCents": 1732,
+            "unknownComponents": [
+              "extra-cost"
+            ],
+            "reason": null,
+            "observedAt": "2026-10-03T09:41:58.566Z",
+            "fetchedAt": "2026-10-03T09:43:59.656Z",
+            "quoteExpiresAt": "2026-10-03T09:53:59.656Z",
+            "source": {
+              "name": "French reported fuel prices",
+              "url": "https://www.prix-carburants.gouv.fr/rubrique/opendata/"
+            },
+            "compatibility": "user-confirmed",
+            "pricing": "reported-pump-estimate",
+            "payableQuote": false
+          }
+        ],
+        "totalPumpCostCents": 1732,
+        "terminalMilliUnits": 40000,
+        "search": {
+          "complete": true,
+          "evaluatedStates": 1,
+          "feasibleStates": 1,
+          "algorithm": "single-terminal-deficit"
+        },
+        "payableQuote": false,
+        "fullProductReady": false
+      }
+    },
+    {
+      "request": {
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-cf6322bb-115f-4e83-8341-801864b8dd45",
+            "offerId": "reported-fill",
+            "fuelToken": "JJYTzU41JeefmM-mFTkvTlo0eHng5CBY",
+            "stationId": "test-only-fuel-garden",
+            "fuel": "E10",
+            "compatible": true,
+            "extraCostCents": null
+          }
+        ],
+        "quoteToken": "5vCwyQ_PswWCfIngvirZP-p2btJEtj4B",
+        "routeIds": [
+          "test-only-fuel-road-70"
+        ],
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "stops": [
+          {
+            "id": "fuel-journey-cf6322bb-115f-4e83-8341-801864b8dd45",
+            "point": {
+              "label": "TEST ONLY — Garden refill avenue, TEST ONLY fixture town",
+              "coordinates": [
+                4.813,
+                45.46
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": true,
+            "energyOffers": [
+              {
+                "id": "reported-fill",
+                "purchaseMilliUnits": 1,
+                "fromMilliUnits": null,
+                "durationSeconds": 300,
+                "costCents": null,
+                "unknownComponents": []
+              }
+            ]
+          }
+        ],
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "ranking": {
+          "valueOfTimeCentsPerHour": 1000,
+          "maxExtraSeconds": null,
+          "maxCashCostCents": 50000
+        }
+      },
+      "response": {
+        "status": "ready",
+        "pricingScope": "selected-one-stop-reported-pump-estimate",
+        "quoteToken": "5vCwyQ_PswWCfIngvirZP-p2btJEtj4B",
+        "routeId": "test-only-fuel-road-70",
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "quoteExpiresAt": "2026-10-03T09:54:03.598Z",
+        "assessedAt": "2026-10-03T09:44:05.911Z",
+        "purchases": [
+          {
+            "stopId": "fuel-journey-cf6322bb-115f-4e83-8341-801864b8dd45",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-garden",
+            "fuel": "E10",
+            "purchaseMilliUnits": 10201,
+            "pumpCostCents": 1737
+          }
+        ],
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-cf6322bb-115f-4e83-8341-801864b8dd45",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-garden",
+            "fuel": "E10",
+            "status": "estimated",
+            "priceMilliEurosPerLitre": 1703,
+            "purchaseMilliUnits": 10201,
+            "pumpCostCents": 1737,
+            "extraCostCents": null,
+            "costCents": 1737,
+            "unknownComponents": [
+              "extra-cost"
+            ],
+            "reason": null,
+            "observedAt": "2026-10-03T09:41:58.566Z",
+            "fetchedAt": "2026-10-03T09:44:03.598Z",
+            "quoteExpiresAt": "2026-10-03T09:54:03.598Z",
+            "source": {
+              "name": "French reported fuel prices",
+              "url": "https://www.prix-carburants.gouv.fr/rubrique/opendata/"
+            },
+            "compatibility": "user-confirmed",
+            "pricing": "reported-pump-estimate",
+            "payableQuote": false
+          }
+        ],
+        "totalPumpCostCents": 1737,
+        "terminalMilliUnits": 40000,
+        "search": {
+          "complete": true,
+          "evaluatedStates": 1,
+          "feasibleStates": 1,
+          "algorithm": "single-terminal-deficit"
+        },
+        "payableQuote": false,
+        "fullProductReady": false
+      }
+    },
+    {
+      "request": {
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-c3196d96-aee8-4c6a-b4e2-d5ae8f8efdd0",
+            "offerId": "reported-fill",
+            "fuelToken": "JJYTzU41JeefmM-mFTkvTlo0eHng5CBY",
+            "stationId": "test-only-fuel-hill",
+            "fuel": "E10",
+            "compatible": true,
+            "extraCostCents": null
+          }
+        ],
+        "quoteToken": "Thx9aM59tzt_CQi28USRcQ_KfAlOM9yD",
+        "routeIds": [
+          "test-only-fuel-road-71"
+        ],
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "stops": [
+          {
+            "id": "fuel-journey-c3196d96-aee8-4c6a-b4e2-d5ae8f8efdd0",
+            "point": {
+              "label": "TEST ONLY — Hill refill avenue, TEST ONLY fixture town",
+              "coordinates": [
+                4.813,
+                45.451
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": true,
+            "energyOffers": [
+              {
+                "id": "reported-fill",
+                "purchaseMilliUnits": 1,
+                "fromMilliUnits": null,
+                "durationSeconds": 300,
+                "costCents": null,
+                "unknownComponents": []
+              }
+            ]
+          }
+        ],
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "ranking": {
+          "valueOfTimeCentsPerHour": 1000,
+          "maxExtraSeconds": null,
+          "maxCashCostCents": 50000
+        }
+      },
+      "response": {
+        "status": "ready",
+        "pricingScope": "selected-one-stop-reported-pump-estimate",
+        "quoteToken": "Thx9aM59tzt_CQi28USRcQ_KfAlOM9yD",
+        "routeId": "test-only-fuel-road-71",
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "quoteExpiresAt": "2026-10-03T09:54:03.598Z",
+        "assessedAt": "2026-10-03T09:44:06.054Z",
+        "purchases": [
+          {
+            "stopId": "fuel-journey-c3196d96-aee8-4c6a-b4e2-d5ae8f8efdd0",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-hill",
+            "fuel": "E10",
+            "purchaseMilliUnits": 10201,
+            "pumpCostCents": 1715
+          }
+        ],
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-c3196d96-aee8-4c6a-b4e2-d5ae8f8efdd0",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-hill",
+            "fuel": "E10",
+            "status": "estimated",
+            "priceMilliEurosPerLitre": 1681,
+            "purchaseMilliUnits": 10201,
+            "pumpCostCents": 1715,
+            "extraCostCents": null,
+            "costCents": 1715,
+            "unknownComponents": [
+              "extra-cost"
+            ],
+            "reason": null,
+            "observedAt": "2026-10-03T09:41:58.566Z",
+            "fetchedAt": "2026-10-03T09:44:03.598Z",
+            "quoteExpiresAt": "2026-10-03T09:54:03.598Z",
+            "source": {
+              "name": "French reported fuel prices",
+              "url": "https://www.prix-carburants.gouv.fr/rubrique/opendata/"
+            },
+            "compatibility": "user-confirmed",
+            "pricing": "reported-pump-estimate",
+            "payableQuote": false
+          }
+        ],
+        "totalPumpCostCents": 1715,
+        "terminalMilliUnits": 40000,
+        "search": {
+          "complete": true,
+          "evaluatedStates": 1,
+          "feasibleStates": 1,
+          "algorithm": "single-terminal-deficit"
+        },
+        "payableQuote": false,
+        "fullProductReady": false
+      }
+    },
+    {
+      "request": {
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-e2f24fd9-34bc-4b5f-9aa4-2601d72ce796",
+            "offerId": "reported-fill",
+            "fuelToken": "JJYTzU41JeefmM-mFTkvTlo0eHng5CBY",
+            "stationId": "test-only-fuel-river",
+            "fuel": "E10",
+            "compatible": true,
+            "extraCostCents": null
+          }
+        ],
+        "quoteToken": "jxE7yzYeZGuAdagxIaxHE3pdLVcNx16n",
+        "routeIds": [
+          "test-only-fuel-road-72"
+        ],
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "stops": [
+          {
+            "id": "fuel-journey-e2f24fd9-34bc-4b5f-9aa4-2601d72ce796",
+            "point": {
+              "label": "TEST ONLY — River refill avenue, TEST ONLY fixture town",
+              "coordinates": [
+                4.813,
+                45.44
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": true,
+            "energyOffers": [
+              {
+                "id": "reported-fill",
+                "purchaseMilliUnits": 1,
+                "fromMilliUnits": null,
+                "durationSeconds": 300,
+                "costCents": null,
+                "unknownComponents": []
+              }
+            ]
+          }
+        ],
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "ranking": {
+          "valueOfTimeCentsPerHour": 1000,
+          "maxExtraSeconds": null,
+          "maxCashCostCents": 50000
+        }
+      },
+      "response": {
+        "status": "ready",
+        "pricingScope": "selected-one-stop-reported-pump-estimate",
+        "quoteToken": "jxE7yzYeZGuAdagxIaxHE3pdLVcNx16n",
+        "routeId": "test-only-fuel-road-72",
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "quoteExpiresAt": "2026-10-03T09:54:03.598Z",
+        "assessedAt": "2026-10-03T09:44:06.199Z",
+        "purchases": [
+          {
+            "stopId": "fuel-journey-e2f24fd9-34bc-4b5f-9aa4-2601d72ce796",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-river",
+            "fuel": "E10",
+            "purchaseMilliUnits": 10501,
+            "pumpCostCents": 1732
+          }
+        ],
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-e2f24fd9-34bc-4b5f-9aa4-2601d72ce796",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-river",
+            "fuel": "E10",
+            "status": "estimated",
+            "priceMilliEurosPerLitre": 1649,
+            "purchaseMilliUnits": 10501,
+            "pumpCostCents": 1732,
+            "extraCostCents": null,
+            "costCents": 1732,
+            "unknownComponents": [
+              "extra-cost"
+            ],
+            "reason": null,
+            "observedAt": "2026-10-03T09:41:58.566Z",
+            "fetchedAt": "2026-10-03T09:44:03.598Z",
+            "quoteExpiresAt": "2026-10-03T09:54:03.598Z",
+            "source": {
+              "name": "French reported fuel prices",
+              "url": "https://www.prix-carburants.gouv.fr/rubrique/opendata/"
+            },
+            "compatibility": "user-confirmed",
+            "pricing": "reported-pump-estimate",
+            "payableQuote": false
+          }
+        ],
+        "totalPumpCostCents": 1732,
+        "terminalMilliUnits": 40000,
+        "search": {
+          "complete": true,
+          "evaluatedStates": 1,
+          "feasibleStates": 1,
+          "algorithm": "single-terminal-deficit"
+        },
+        "payableQuote": false,
+        "fullProductReady": false
+      }
+    }
+  ],
+  "sourceHashes": {
+    "public/app.js": "51bf44d271d4301835179746d4c3f4f896257545d1ab0c86fbf7b1ccfc9f4a2a",
+    "public/google-reviews.mjs": "47aaae848ce91f1ca9932f864fc978f7d0f9a82ff82ed1e7cdd6b647e40c299a",
+    "public/easy-joint-drafts.mjs": "bd0c92bc4220eb1204f841fed6cba4570b19c98e5649912e00dd62a96f8adc68",
+    "public/trip-source-preparation-ui.mjs": "33f41b2033eb8822e60079eb6a50bb64cc2b45519618914ca13f1ecf99bdefae",
+    "public/trip-source-preparation-i18n.mjs": "3edc367a8410b6c1c0bd59e06bdfbe11b945b619960b2e22ed8d2c57df69c59f",
+    "public/trip-source-preparation.css": "106a1520e1821e648faa8bb2a13f314a185360098615addbca7693d09efce0c5",
+    "public/itinerary-comparison-ui.mjs": "3a1d931e891416ed4475f76859dd9d88ba960d5e1272a57d7fef39d8066cff37",
+    "public/energy-plan-ui.mjs": "b77b8f77acce5ed9de5b5261610fdfeee321a8a6310cee2e9fb2d324d1fbf870",
+    "public/trip-schedule-ui.mjs": "30fb67671fd861851d2a505003584bf40a90d440b249f2cad1ca785db6dc631c",
+    "public/sw.js": "89598c944dfa90d99957a146266a42c4633f0ad907e462c4e820ef2388e07995",
+    "scripts/easy-fuel-drafts-browser-check.mjs": "02658a83b548d9c4dbda35de87b56d80eed28c91522d2b0cd6594b291bd4449a",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "8e40fc1c3c72f1054a4a1503b9ce5a49baeee5576aaf7a94badaa79ae2f249aa",
+    "public/easy-fuel-drafts.mjs": "da358a9dde53b496be21bd71fa466915a55d1cdbc38b436d4d7bceb710a30d23",
+    "public/fuel-journeys.mjs": "7fd0df861b3b64bbb508fc9dcc9d334d57fa689204ac1bb03de9fd9efd448080",
+    "server/energy-trip.mjs": "4cd0fb3f1d3231a428f5a86d332c84f4ca19412c36fc4813d05fbdd04ab3b2bb",
+    "server/app.mjs": "543c0460209b87a859b21c46ab123b69334c8ac4e555e4e98c11218abcd86130",
+    "server/meal-corridor.mjs": "e786741b1fb060d7b589eaa2ee270843b29629117c9573ae7c0a73d2f67c27eb",
+    "shared/road-areas.mjs": "df0b3d0f5f9add858bc62b6101c5f28dd4d34dbc0c0ed76850be5e2a5ee016b3",
+    "shared/road-sphere.mjs": "a5df0969d651078017691d7b6122f1677e24001bcf7240ceb6dac1f9140a4eaf",
+    "public/fuel-energy.mjs": "1b35b05d266feae492d29e3d428c5c14e509c72472d6fa5056d8a07fedbec197",
+    "public/easy-hotel-drafts.mjs": "ef84678a62b281da26d24ef31e721c69261ac9073ae807479a3da1894026c26c",
+    "public/meal-source-preparation.mjs": "cee6e5305998fe8278c08b71332e8b2e75b51ccceca0fa24552fe3f22ed05f44",
+    "public/easy-trip-drafts.mjs": "a46731300fc1679537a8b8510314311727d391939253c33bb36f5e5012e3bd0b",
+    "public/energy-source-preparation.mjs": "0a99f8f22aeec2ffb6cefd0e4b406d8ea44f7c6e89b532927c28faebb88963be",
+    "public/stay-source-preparation.mjs": "25b018ac801bdbe23f9b81d58e6e0011590ac30fa7c1a6a5a7f66bd90a49fb53",
+    "server/live-trip.mjs": "fa77acd8e3e71802ca5cf70ce8e910780b50260f929a29c391295f0658550216",
+    "shared/fuel-split.mjs": "f015eaa59d69ceaf4d14a168b68614daa60666b843723a257285e117faee2861",
+    "shared/fuel-purchases.mjs": "0436e8ee0ed4aa789e42dba23482de6398e1ec9f6450d665f6cee27621071a98"
+  },
+  "verifiedSourceHashes": {
+    "public/app.js": "51bf44d271d4301835179746d4c3f4f896257545d1ab0c86fbf7b1ccfc9f4a2a",
+    "public/google-reviews.mjs": "47aaae848ce91f1ca9932f864fc978f7d0f9a82ff82ed1e7cdd6b647e40c299a",
+    "public/easy-joint-drafts.mjs": "bd0c92bc4220eb1204f841fed6cba4570b19c98e5649912e00dd62a96f8adc68",
+    "public/trip-source-preparation-ui.mjs": "33f41b2033eb8822e60079eb6a50bb64cc2b45519618914ca13f1ecf99bdefae",
+    "public/trip-source-preparation-i18n.mjs": "3edc367a8410b6c1c0bd59e06bdfbe11b945b619960b2e22ed8d2c57df69c59f",
+    "public/trip-source-preparation.css": "106a1520e1821e648faa8bb2a13f314a185360098615addbca7693d09efce0c5",
+    "public/itinerary-comparison-ui.mjs": "3a1d931e891416ed4475f76859dd9d88ba960d5e1272a57d7fef39d8066cff37",
+    "public/energy-plan-ui.mjs": "b77b8f77acce5ed9de5b5261610fdfeee321a8a6310cee2e9fb2d324d1fbf870",
+    "public/trip-schedule-ui.mjs": "30fb67671fd861851d2a505003584bf40a90d440b249f2cad1ca785db6dc631c",
+    "public/sw.js": "89598c944dfa90d99957a146266a42c4633f0ad907e462c4e820ef2388e07995",
+    "scripts/easy-fuel-drafts-browser-check.mjs": "02658a83b548d9c4dbda35de87b56d80eed28c91522d2b0cd6594b291bd4449a",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "8e40fc1c3c72f1054a4a1503b9ce5a49baeee5576aaf7a94badaa79ae2f249aa",
+    "public/easy-fuel-drafts.mjs": "da358a9dde53b496be21bd71fa466915a55d1cdbc38b436d4d7bceb710a30d23",
+    "public/fuel-journeys.mjs": "7fd0df861b3b64bbb508fc9dcc9d334d57fa689204ac1bb03de9fd9efd448080",
+    "server/energy-trip.mjs": "4cd0fb3f1d3231a428f5a86d332c84f4ca19412c36fc4813d05fbdd04ab3b2bb",
+    "server/app.mjs": "543c0460209b87a859b21c46ab123b69334c8ac4e555e4e98c11218abcd86130",
+    "server/meal-corridor.mjs": "e786741b1fb060d7b589eaa2ee270843b29629117c9573ae7c0a73d2f67c27eb",
+    "shared/road-areas.mjs": "df0b3d0f5f9add858bc62b6101c5f28dd4d34dbc0c0ed76850be5e2a5ee016b3",
+    "shared/road-sphere.mjs": "a5df0969d651078017691d7b6122f1677e24001bcf7240ceb6dac1f9140a4eaf",
+    "public/fuel-energy.mjs": "1b35b05d266feae492d29e3d428c5c14e509c72472d6fa5056d8a07fedbec197",
+    "public/easy-hotel-drafts.mjs": "ef84678a62b281da26d24ef31e721c69261ac9073ae807479a3da1894026c26c",
+    "public/meal-source-preparation.mjs": "cee6e5305998fe8278c08b71332e8b2e75b51ccceca0fa24552fe3f22ed05f44",
+    "public/easy-trip-drafts.mjs": "a46731300fc1679537a8b8510314311727d391939253c33bb36f5e5012e3bd0b",
+    "public/energy-source-preparation.mjs": "0a99f8f22aeec2ffb6cefd0e4b406d8ea44f7c6e89b532927c28faebb88963be",
+    "public/stay-source-preparation.mjs": "25b018ac801bdbe23f9b81d58e6e0011590ac30fa7c1a6a5a7f66bd90a49fb53",
+    "server/live-trip.mjs": "fa77acd8e3e71802ca5cf70ce8e910780b50260f929a29c391295f0658550216",
+    "shared/fuel-split.mjs": "f015eaa59d69ceaf4d14a168b68614daa60666b843723a257285e117faee2861",
+    "shared/fuel-purchases.mjs": "0436e8ee0ed4aa789e42dba23482de6398e1ec9f6450d665f6cee27621071a98"
+  },
+  "errors": [],
+  "gps": 0
+}

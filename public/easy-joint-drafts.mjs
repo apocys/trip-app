@@ -1,4 +1,8 @@
 import {prepareEasyTripDrafts} from './easy-trip-drafts.mjs';
+import {prepareEasyFuelSources,prepareEasyFuelBranch,finalizeEasyFuelBranch} from './easy-fuel-drafts.mjs';
+import {prepareMealSources,getMealPreparationContext} from './meal-source-preparation.mjs';
+import {liveHotelRoadContext} from './live-planner.mjs';
+import {emptyTripMeals} from './trip-meals.mjs';
 import {prepareEasyHotelDrafts} from './easy-hotel-drafts.mjs';
 import {overnightJourneyContext} from './overnight-journeys-ui.mjs';
 import {prepareStaySources} from './stay-source-preparation.mjs';
@@ -30,8 +34,9 @@ function sourceDeadlines(current,now){
  }
  return deadlines;
 }
-/** Compose only sourced meal locations on a detached basic clone, then restore
- * the original qualified joint declarations. Discovery never creates a purchase.
+/** Compose sourced stops on detached geometry clones, then restore qualified
+ * joint declarations. Explicit fresh refills are privately sized on the final
+ * meal road before any candidate is published or assessed.
  * @param {any} input @param {any} prepared @param {any} dependencies
  */
 export async function prepareEasyJointDrafts(input,prepared,dependencies={}){
@@ -63,6 +68,20 @@ export async function prepareEasyJointDrafts(input,prepared,dependencies={}){
  const basic=clone(current);basic.mode='roads-stays';basic.energyDraft.joint=false;basic.sourceExpiry=Math.min(...deadlines);
  basic.journey={road:{quoteToken:current.snapshot.result.quoteToken,routeId:current.snapshot.selectedRouteId},context:{departureDate:current.settings.departureDate,schedule:clone(current.schedule),party:clone(current.settings.party),stops:clone(current.snapshot.stops),...(current.settings.preferences.totalBudgetCents===null||current.settings.preferences.totalBudgetCents===undefined?{}:{totalBudgetCents:current.settings.preferences.totalBudgetCents}),...(Object.hasOwn(current.journey.context,'meals')?{meals:clone(current.journey.context.meals)}:{})}};
  const basicInput={...captured,current:basic};
+ const freshFuel=Object.hasOwn(batch,'fuelDeclaration'),fuelDescriptors=[];
+ let fuelPool=null;
+ if(freshFuel){
+  if(typeof rest.planFuelPurchases!=='function'||typeof rest.route!=='function')fail('unavailable');
+  const missing=captured.areas.anchors.filter(anchor=>!current.snapshot.stops.some(stop=>stop.kind==='stay'&&stop.checkin===anchor.checkin&&stop.checkout===anchor.checkout)).length;
+  const mealSlots=Object.values(captured.mealInput?.mealPreferences??{}).some(row=>row&&typeof row==='object'&&row.mode==='suggest')?2:0;
+  if(current.snapshot.stops.length+missing+1+mealSlots>8)fail('limit');
+  fuelPool=await prepareEasyFuelSources(input,prepared,{signal,now,isCurrent:()=>{guard();return true;}});guard();deadlines.push(fuelPool.expiry);
+ }
+ function asBasic(value){const result=clone(value);result.mode='roads-stays';result.energyDraft.joint=false;result.sourceExpiry=Math.min(result.expiry,...deadlines);result.fuelExpiry=result.sourceExpiry;result.journey={road:{quoteToken:result.snapshot.result.quoteToken,routeId:result.snapshot.selectedRouteId},context:{departureDate:result.settings.departureDate,schedule:clone(result.schedule),party:clone(result.settings.party),stops:clone(result.snapshot.stops),...(result.settings.preferences.totalBudgetCents==null?{}:{totalBudgetCents:result.settings.preferences.totalBudgetCents}),...(Object.hasOwn(result.journey.context,'meals')?{meals:clone(result.journey.context.meals)}:{})}};return result;}
+ async function transformBranch(value,options){
+  const advanced=clone(value);delete advanced.mode;advanced.energyDraft.joint=true;advanced.journey=projection(advanced,guard());
+  const descriptor=await prepareEasyFuelBranch(advanced,fuelPool,{...options,sourceIndex:options.index%fuelPool.sources.length,hotelOptions:itineraryCollectedHotelOptions(records,advanced.snapshot.stops,{now:guard()}),isCurrent:()=>{guard();return true;}});guard();fuelDescriptors.push(descriptor);deadlines.push(descriptor.plan.expiry);return asBasic(descriptor.plan);
+ }
  if(fresh){
   // The original collector binds quotes to the complete joint input. Validate
   // that authority before adapting its binding to the detached geometry clone.
@@ -73,18 +92,37 @@ export async function prepareEasyJointDrafts(input,prepared,dependencies={}){
   const binding=key({current:basic,roadIdentity:captured.areas.roadIdentity});
   batch.stays.records=batch.stays.records.map(record=>({...record,binding}));
  }
- const compose=fresh?prepareEasyHotelDrafts:prepareEasyTripDrafts;
- const composed=await compose(basicInput,batch,{...rest,signal,now,isCurrent:()=>{guard();return true;}});guard();deadlines.push(composed.expiry);
- const plans=composed.plans.map(plan=>{
-  guard();const candidate=clone(plan);delete candidate.mode;candidate.energyDraft.joint=true;candidate.journey=projection(candidate,guard());
+ let composed;
+ if(freshFuel&&!fresh){
+  let lastRouteStart=-Infinity,lastCorridorEnd=-Infinity,routedCount=0,mealQueryCount=0;
+  const wait=rest.wait??((milliseconds,abort)=>new Promise((resolve,reject)=>{if(abort?.aborted){reject(new TypeError('cancelled'));return;}const cancelled=()=>{clearTimeout(timer);reject(new TypeError('cancelled'));};const timer=setTimeout(()=>{abort?.removeEventListener('abort',cancelled);resolve();},milliseconds);abort?.addEventListener('abort',cancelled,{once:true});}));
+  async function pacedRoute(request,options){guard();if(routedCount>=9)fail('limit');const delay=Math.max(0,1000-(guard()-lastRouteStart));if(delay){await wait(delay,signal);guard();}lastRouteStart=guard();routedCount++;let result;try{result=await rest.route(clone(request),options);}catch(error){guard();throw error;}guard();deadlines.push(instant(result?.quoteExpiresAt),instant(result?.fetchedAt)+900000);guard();return result;}
+  async function pacedCorridor(request,options){guard();if(typeof rest.searchCorridor!=='function')fail('unavailable');if(mealQueryCount>=6)fail('limit');const delay=Math.max(0,2000-(guard()-lastCorridorEnd));if(delay){await wait(delay,signal);guard();}mealQueryCount++;let result;try{result=await rest.searchCorridor(clone(request),options);}catch(error){guard();throw error;}lastCorridorEnd=guard();return result;}
+  const plans=[],proposals=[],windows=[],exceptions=new Set();let first;
+  for(let index=0;index<fuelPool.sources.length;index++){
+   const branch=await transformBranch(basic,{index,route:pacedRoute,signal,now,wait}),branchInput={...clone(captured.mealInput),snapshot:branch.snapshot,schedule:branch.schedule,departureDate:branch.settings.departureDate,meals:branch.snapshot.meals??emptyTripMeals()};
+   const preview=getMealPreparationContext(branchInput,{now:guard()});if(branch.snapshot.stops.length+preview.queryCount>8||mealQueryCount+preview.queryCount>6)fail('limit');
+   const meals=await prepareMealSources(branchInput,{searchCorridor:pacedCorridor,signal,now,wait,isCurrent:()=>{guard();return true;}});guard();if(meals.status!=='ready')fail('meal-policy');deadlines.push(meals.expiry);
+   const fixedAreas={roadIdentity:liveHotelRoadContext(branch.snapshot,{now:guard()})?.identity,expiry:Math.min(...deadlines),anchors:[]};
+   const part=await prepareEasyTripDrafts({...basicInput,current:branch,mealInput:branchInput,areas:fixedAreas},{...batch,stays:null,meals,expiry:Math.min(...deadlines)},{...rest,route:pacedRoute,signal,now,wait,isCurrent:()=>{guard();return true;},proposalLimit:1});guard();if(part.plans.length!==1)fail('invalid');first??=part;deadlines.push(part.expiry);plans.push(part.plans[0]);proposals.push(...part.proposals);windows.push(...part.windows.map(row=>({...clone(row),planId:part.plans[0].id})));part.exceptions.forEach(code=>exceptions.add(code));
+  }
+  composed={...clone(first),plans,proposals,windows,proposalCount:plans.length,expiry:Math.min(...deadlines),routedCount,mealQueryCount,exceptions:[...exceptions]};
+ }else{
+  const compose=fresh?prepareEasyHotelDrafts:prepareEasyTripDrafts;
+  composed=await compose(basicInput,batch,{...rest,signal,now,isCurrent:()=>{guard();return true;},...(freshFuel?{transformBranch}:{})});guard();
+ }
+ deadlines.push(composed.expiry);const plans=[];
+ for(const [index,plan]of composed.plans.entries()){
+  guard();let candidate=clone(plan);delete candidate.mode;candidate.energyDraft.joint=true;candidate.journey=projection(candidate,guard());
+  if(freshFuel){candidate=clone(await finalizeEasyFuelBranch(candidate,fuelPool,fuelDescriptors[index],{planFuelPurchases:rest.planFuelPurchases,signal,now,isCurrent:()=>{guard();return true;}}));guard();}
   const available=itineraryCollectedHotelOptions(records,candidate.snapshot.stops,{now:guard()}),selectors=itineraryPlanSelections(candidate,records,{now:guard()});
   const energyDeadlines=sourceDeadlines(candidate,guard());deadlines.push(...energyDeadlines);
-  const expiry=Math.min(plan.expiry,...deadlines);
-  return captureItineraryPlan({...candidate,sourceExpiry:expiry,fuelExpiry:expiry,evExpiry:expiry},selectors,available,{id:plan.id,now:guard()});
- });
+  const expiry=Math.min(candidate.expiry??plan.expiry,...deadlines);
+  plans.push(captureItineraryPlan({...candidate,sourceExpiry:expiry,fuelExpiry:expiry,evExpiry:expiry},selectors,available,{id:plan.id,now:guard()}));
+ }
  guard();if(new Set(plans.map(itineraryCompatibilityKey)).size!==1)fail('changed');itineraryComparisonRequest(plans,{now:guard()});
  const expiry=Math.min(...deadlines,...plans.map(plan=>plan.expiry));
- return freeze({...clone(composed),plans:plans.map(plan=>({...clone(plan),expiry})),expiry,assessmentMode:'joint',qualifiedEnergyScope:'retained-selected-offers',exceptions:composed.exceptions.filter(code=>!['energy-unknown','driving-rules-not-assessed','prepared-energy-not-integrated'].includes(code)).concat(['energy-directory-not-integrated','selected-offers-only']),globalOptimum:false});
+ return freeze({...clone(composed),plans:plans.map(plan=>({...clone(plan),expiry})),expiry,assessmentMode:'joint',qualifiedEnergyScope:freshFuel?'fresh-reported-fuel-shortlist':'retained-selected-offers',...(freshFuel?{fuelSourceCount:fuelPool.sourceCount,fuelShortlistedCount:fuelPool.sources.length,fuelComparedSourceCount:new Set(fuelDescriptors.map(row=>row.sourceKey)).size,selectionPolicy:fresh?'balanced-hotel-and-stable-fuel-id-with-meal-distance-shortlist':'stable-fuel-id-with-meal-distance-shortlist',roadCallLimit:9,mealCallLimit:6}:{}),exceptions:composed.exceptions.filter(code=>!['energy-unknown','driving-rules-not-assessed','prepared-energy-not-integrated'].includes(code)).concat(freshFuel?['fuel-shortlist-limited','one-generated-refill-only','positive-purchase-required','fuel-access-unverified']:['energy-directory-not-integrated','selected-offers-only']),globalOptimum:false});
 }
 
 /** Validate the private issuer's genuine source lifetime before narrowing to
@@ -93,7 +131,7 @@ export async function prepareEasyJointDrafts(input,prepared,dependencies={}){
  * @param {any} raw @param {any} drafts
  */
 export function bindEasyJointAssessment(raw,drafts,{now=Date.now()}={}){
- if(!Number.isSafeInteger(now)||drafts?.assessmentMode!=='joint'||drafts?.qualifiedEnergyScope!=='retained-selected-offers'||!scopes.includes(drafts.scope)||!Array.isArray(drafts.plans)||drafts.plans.length<1||drafts.plans.length>3||!Number.isSafeInteger(drafts.expiry)||drafts.expiry<=now||drafts.plans.some(plan=>plan?.mode!==undefined||plan.energyDraft?.joint!==true||!Number.isSafeInteger(plan.expiry)||plan.expiry<=now))fail('unavailable');
+ if(!Number.isSafeInteger(now)||drafts?.assessmentMode!=='joint'||!['retained-selected-offers','fresh-reported-fuel-shortlist'].includes(drafts?.qualifiedEnergyScope)||!scopes.includes(drafts.scope)||!Array.isArray(drafts.plans)||drafts.plans.length<1||drafts.plans.length>3||!Number.isSafeInteger(drafts.expiry)||drafts.expiry<=now||drafts.plans.some(plan=>plan?.mode!==undefined||plan.energyDraft?.joint!==true||!Number.isSafeInteger(plan.expiry)||plan.expiry<=now))fail('unavailable');
  itineraryComparisonRequest(drafts.plans,{now});
  const privateExpiry=instant(raw?.quoteExpiresAt);
  if(typeof raw?.quoteExpiresAt!=='string'||!Number.isSafeInteger(privateExpiry)||privateExpiry<=now||new Date(privateExpiry).toISOString()!==raw.quoteExpiresAt)fail('expired');

@@ -10,3 +10,5 @@
 .easy-variant{display:grid;gap:6px;min-width:0;font-size:12px}.easy-variant select{width:100%;min-width:0;min-height:44px;border:1px solid #dce6df;border-radius:12px;padding:8px;font:inherit;color:inherit;background:#fff}.easy-checks{display:flex;flex-wrap:wrap;gap:6px}.easy-checks>span{display:inline-flex;align-items:center;gap:5px;padding:6px 8px;border-radius:9px;background:#f1f7f2;font-size:11px;line-height:1.4}.easy-variant select:focus-visible{outline:2px solid #236b52;outline-offset:2px}
 
 .source-night label:last-of-type,.source-night>.source-note{grid-column:1/-1}.source-night legend svg{width:16px;vertical-align:middle;margin-right:6px}
+
+.source-fuel>.source-fuel-toggle{display:flex;align-items:center;gap:10px;min-height:44px;grid-column:1/-1;cursor:pointer}.source-fuel .source-fuel-toggle input{width:20px;min-height:20px;height:20px;flex-shrink:0;accent-color:#236b52}.source-fuel>.source-note,.source-fuel label:has([data-source-field="fuel-fee"]){grid-column:1/-1}.source-fuel legend svg{width:16px;vertical-align:middle;margin-right:6px}

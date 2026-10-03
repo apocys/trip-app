@@ -1,0 +1,27 @@
+TAP version 13
+# Subtest: final provider roads may omit geocode decorations while retaining exact named routing endpoints
+not ok 1 - final provider roads may omit geocode decorations while retaining exact named routing endpoints
+  ---
+  duration_ms: 17.959916
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-fuel-drafts.test.mjs:116:1'
+  failureType: 'testCodeFailure'
+  error: 'changed'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    fail (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/easy-fuel-drafts.mjs:11:80)
+    finalizeEasyFuelBranch (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/easy-fuel-drafts.mjs:109:118)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-fuel-drafts.test.mjs:121:24)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 90.573708

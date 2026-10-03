@@ -5,6 +5,7 @@ import {selectedItineraryFixture,SELECTED_ITINERARY_CLOCK as CLOCK} from './fixt
 import {liveHotelRoadContext} from '../public/live-planner.mjs';
 import {defaultMealPreferences} from '../public/meal-agenda.mjs';
 import {prepareMealSources} from '../public/meal-source-preparation.mjs';
+import {prepareEnergySources} from '../public/energy-source-preparation.mjs';
 import {createMealRoadSearchService} from '../server/meal-road-search.mjs';
 import {createMealCorridorService} from '../server/meal-corridor.mjs';
 import {createRestaurantProvider} from '../server/restaurants.mjs';
@@ -220,4 +221,49 @@ test('fresh joint hotel authority cannot downgrade to unbound legacy records aft
   if(changed){const current=f.input.current;current.energyDraft.initial='49';current.journey=journeyRequestFromDraft(current.snapshot,'petrol',current.snapshot.stops,current.energyDraft,{...current.settings,schedule:current.schedule,stops:current.snapshot.stops},{now:f.clock});current.journey.energy.routeIds=[current.snapshot.selectedRouteId];}
   await assert.rejects(prepareEasyJointDrafts(f.input,f.prepared,f.deps),/changed/);assert.equal(f.routeCalls,0);assert.equal(f.queryCalls,0);
  }
+});
+
+async function addFreshFuel(f){
+ const current=f.input.current;current.energyDraft.initial='15';current.energyDraft.consumption='30';current.energyDraft.minimum='1';
+ current.journey=journeyRequestFromDraft(current.snapshot,'petrol',current.snapshot.stops,current.energyDraft,{...current.settings,schedule:current.schedule,stops:current.snapshot.stops},{now:f.clock});current.journey.energy.routeIds=[current.snapshot.selectedRouteId];
+ f.prepared.stays=await prepareStaySources({current,areas:f.input.areas,...f.prepared.guests},{searchHotels:q=>f.api.hotelSearch(q),now:()=>f.clock});
+ const sourceInput={snapshot:current.snapshot,kind:'petrol',fuelGrade:'E10'};let queries=0;
+ f.prepared.energy=await prepareEnergySources(sourceInput,{now:()=>f.clock,request:(_path,body)=>f.api.fuelCorridor(body,{queryFuel:async search=>({status:'ready',searchMode:'coordinates',coordinates:search.coordinates,radiusKm:10,reportedPricesOnly:true,sourceUrl:FUEL_ENERGY_SOURCE,fuel:'E10',fetchedAt:iso(f.clock),totalReportedMatches:1,truncated:false,stations:[{id:'fresh-pump-'+(++queries),address:'TEST ONLY Fuel street',city:'Test city',fuel:'E10',sourceUrl:FUEL_ENERGY_SOURCE,observedAt:iso(f.clock),fetchedAt:iso(f.clock),stockStatus:'unknown',priceMilliEurosPerLitre:1700+queries,coordinates:{lon:search.coordinates[0],lat:search.coordinates[1]}}]})})});
+ f.input.sourceInput=sourceInput;f.prepared.fuelDeclaration={fuelGrade:'E10',compatible:true,serviceMinutes:7,breakMinutes:20,extraCost:''};f.prepared.expiry=Math.min(f.prepared.stays.expiry,f.prepared.energy.expiry);f.deps.planFuelPurchases=request=>f.api.fuelPurchasePlan(request);return f;
+}
+test('fresh joint hotel and fuel pairs finalize private purchases before complete assessment',async t=>{
+ const f=await addFreshFuel(await freshJointFixture(t,{nights:1,mode:'packed'})),before=clone({input:f.input,prepared:f.prepared}),batch=await prepareEasyJointDrafts(f.input,f.prepared,f.deps);
+ assert.equal(batch.qualifiedEnergyScope,'fresh-reported-fuel-shortlist');assert.equal(batch.fuelSourceCount,3);assert.equal(batch.plans.length,3);assert.equal(batch.routedCount,6);assert.equal(batch.mealQueryCount,0);
+ for(const plan of batch.plans){const energy=plan.energyDraft.stops.find(row=>row.offers.length);assert.ok(energy);assert.notEqual(energy.offers[0].quantity,'0.001');assert.equal(energy.cost,'');assert.equal(energy.offers[0].extraCost,'');assert.equal(plan.schedule.stops.find(row=>row.stopId===energy.id).activitySeconds,420);assert.equal(plan.schedule.stops.find(row=>row.stopId===energy.id).breakMinutes,20);assert.equal(plan.snapshot.stops.filter(row=>row.kind==='stay').length,1);}
+ assert.deepEqual({input:f.input,prepared:f.prepared},before);const raw=await f.api.itineraryComparison(itineraryComparisonRequest(batch.plans,{now:f.clock}));assert.ok(bindEasyJointAssessment(raw,batch,{now:f.clock}));
+});
+
+test('three fresh fuel alternatives search meals on their declared service roads and cap all hotel calls at nine',async t=>{
+ const f=await addFreshFuel(await freshJointFixture(t,{nights:1})),seen=[];let sized=0;
+ const batch=await prepareEasyJointDrafts(f.input,f.prepared,{...f.deps,searchCorridor:async(request,options)=>{seen.push(clone(request));return f.deps.searchCorridor(request,options);},planFuelPurchases:async request=>{sized++;return f.deps.planFuelPurchases(request);}});
+ assert.equal(batch.routedCount,9);assert.equal(batch.mealQueryCount,6);assert.equal(batch.roadCallLimit,9);assert.equal(batch.mealCallLimit,6);assert.equal(f.routeCalls,9);assert.equal(sized,3);assert.equal(seen.length,6);assert.equal(batch.selectionPolicy,'balanced-hotel-and-stable-fuel-id-with-meal-distance-shortlist');
+ for(const plan of batch.plans){assert.equal(plan.snapshot.meals.meals.length,2);const offer=plan.energyDraft.stops.flatMap(row=>row.offers)[0],route=plan.snapshot.result.routes[0];const consumed=route.legs.reduce((sum,leg)=>sum+Math.ceil(leg.distanceMeters*30000/100000),0);assert.equal(Number(offer.quantity)*1000,1000+consumed-15000);assert.notEqual(offer.quantity,'0.001');}
+ assert.ok(seen.every(request=>request.quoteToken!==f.input.current.snapshot.result.quoteToken));for(let i=1;i<f.starts.length;i++)assert.ok(f.starts[i]-f.starts[i-1]>=1000);for(let i=1;i<f.corridorStarts.length;i++)assert.ok(f.corridorStarts[i]-f.corridorEnds[i-1]>=2000);
+});
+test('source-only fresh refill alternatives preserve legacy scope and avoid hotel source queries',async t=>{
+ const f=await addFreshFuel(await freshJointFixture(t,{nights:1,mode:'packed'}));f.input.areas.anchors=[];f.prepared.stays=null;delete f.prepared.nightDeclarations;delete f.prepared.nightDepartures;
+ const batch=await prepareEasyJointDrafts(f.input,f.prepared,f.deps);assert.equal(batch.scope,'same-day-source-shortlist');assert.equal(batch.plans.length,3);assert.equal(batch.routedCount,3);assert.equal(batch.mealQueryCount,0);assert.ok(batch.plans.every(plan=>plan.snapshot.stops.length===1&&plan.stays.length===0));
+ const raw=await f.api.itineraryComparison(itineraryComparisonRequest(batch.plans,{now:f.clock}));assert.ok(bindEasyJointAssessment(raw,batch,{now:f.clock}));
+});
+test('fresh fuel declaration, partial corridor and edited captured packet fail before any new road',async t=>{
+ for(const mutate of [f=>f.prepared.fuelDeclaration.compatible=false,f=>f.prepared.energy.status='partial',f=>f.prepared.energy.results.eligibleStationIds.push('forged'),f=>f.input.sourceInput.fuelGrade='SP98']){
+  const f=await addFreshFuel(await freshJointFixture(t,{nights:1,mode:'packed'}));mutate(f);await assert.rejects(prepareEasyJointDrafts(f.input,f.prepared,f.deps));assert.equal(f.routeCalls,0);assert.equal(f.queryCalls,0);
+ }
+});
+test('one failed fresh purchase, no positive purchase and late host edits revoke the whole balanced batch',async t=>{
+ for(const reason of ['failed','none','edit','cancel']){
+  const f=await addFreshFuel(await freshJointFixture(t,{nights:1,mode:'packed'})),controller=new AbortController();let calls=0;
+  if(reason==='none'){f.input.current.energyDraft.initial='50';f.input.current.journey=journeyRequestFromDraft(f.input.current.snapshot,'petrol',f.input.current.snapshot.stops,f.input.current.energyDraft,{...f.input.current.settings,schedule:f.input.current.schedule,stops:f.input.current.snapshot.stops},{now:f.clock});f.input.current.journey.energy.routeIds=[f.input.current.snapshot.selectedRouteId];f.prepared.stays=await prepareStaySources({current:f.input.current,areas:f.input.areas,...f.prepared.guests},{searchHotels:q=>f.api.hotelSearch(q),now:()=>f.clock});}
+  await assert.rejects(prepareEasyJointDrafts(f.input,f.prepared,{...f.deps,signal:controller.signal,planFuelPurchases:async request=>{calls++;if(reason==='failed'&&calls===2)throw new TypeError('noFeasible');const raw=await f.deps.planFuelPurchases(request);if(reason==='edit')f.input.current.energyDraft.initial='9';if(reason==='cancel')controller.abort();return raw;}}));assert.equal(calls,reason==='failed'?2:1);
+ }
+});
+test('fresh hotel plus fuel preserves a confirmed original stop and explicit zero fee',async t=>{
+ const f=await freshJointFixture(t,{mandatory:true,nights:1,mode:'packed'}),current=f.input.current;current.energyDraft.stops[0].offers=[];current.energyDraft.stops[0].required=false;current.schedule.stops[0].activitySeconds=0;delete current.fuelExpiry;await addFreshFuel(f);f.prepared.fuelDeclaration.extraCost='0';
+ const original=clone(current.snapshot.stops[0]),draft=clone(current.energyDraft.stops[0]),schedule=clone(current.schedule.stops[0]),batch=await prepareEasyJointDrafts(f.input,f.prepared,f.deps);
+ for(const plan of batch.plans){assert.deepEqual(plan.snapshot.stops.find(row=>row.id===original.id),original);assert.deepEqual(plan.energyDraft.stops.find(row=>row.id===original.id),draft);assert.deepEqual(plan.schedule.stops.find(row=>row.stopId===original.id),schedule);const added=plan.energyDraft.stops.find(row=>row.offers.length);assert.equal(added.offers[0].extraCost,'0');assert.equal(added.cost,'');}
 });

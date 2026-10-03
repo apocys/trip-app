@@ -1,0 +1,48 @@
+TAP version 13
+# Subtest: public spherical road geometry keeps exact segment lengths and nearest earlier-leg tie
+not ok 1 - public spherical road geometry keeps exact segment lengths and nearest earlier-leg tie
+  ---
+  duration_ms: 0.699
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/road-sphere.test.mjs:7:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'undefined'
+    - 'function'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'function'
+  actual: 'undefined'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/road-sphere.test.mjs:8:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: server road wrapper preserves RequestError messages, fields and code for unusable geometry
+ok 2 - server road wrapper preserves RequestError messages, fields and code for unusable geometry
+  ---
+  duration_ms: 0.33
+  type: 'test'
+  ...
+# Subtest: spherical extraction preserves existing quarter/half/three-quarter road search anchors
+ok 3 - spherical extraction preserves existing quarter/half/three-quarter road search anchors
+  ---
+  duration_ms: 0.418542
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 2
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 42.165625

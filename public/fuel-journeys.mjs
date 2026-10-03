@@ -46,7 +46,7 @@ export function minimumFuelPurchase({vehicle,terminal,legs,stationStopIndex}){
  * selectors. The shared integer solver independently checks its scoped optimum;
  * public card prices never become purchase authority.
  */
-function validatedFuelSplit(result,request,legs,indices,sources,deadline,now){
+export function validatedFuelSplit(result,request,legs,indices,sources,deadline,now){
  const fields=['status','pricingScope','quoteToken','routeId','vehicle','terminal','quoteExpiresAt','assessedAt','purchases','fuelPrices','totalPumpCostCents','terminalMilliUnits','search','payableQuote','fullProductReady'];
  const priceFields=['stopId','offerId','stationId','fuel','status','priceMilliEurosPerLitre','purchaseMilliUnits','pumpCostCents','extraCostCents','costCents','unknownComponents','reason','observedAt','fetchedAt','quoteExpiresAt','source','compatibility','pricing','payableQuote'];
  if(exact(result,['status','reason','payableQuote','fullProductReady'])&&result.status==='unavailable'&&result.reason==='search-limit'&&result.payableQuote===false&&result.fullProductReady===false)fail('searchLimit');
