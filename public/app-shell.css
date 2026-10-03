@@ -83,4 +83,6 @@ html,body{height:100%;overflow:hidden}body{background:#dfe8d9}button,input,selec
 @media(pointer:coarse) and (min-width:801px) and (max-height:430px){
  body:has(.journey-sidebar input:is([type=search],[type=text],[type=number]):focus) .site-header{display:none}
  body:has(.journey-sidebar input:is([type=search],[type=text],[type=number]):focus) .workspace{height:100dvh}
+ body:has(.journey-sidebar input:is([type=search],[type=text],[type=number]):focus) .bottom-nav{display:none}
+ body:has(.journey-sidebar input:is([type=search],[type=text],[type=number]):focus) .journey-sidebar{bottom:4px}
 }

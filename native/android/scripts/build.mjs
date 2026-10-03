@@ -7,11 +7,12 @@ import { createHash, X509Certificate } from 'node:crypto';
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const source = join(repo, 'native/android/app/src/main');
 const args = process.argv.slice(2);
-const options = { release: false, instrumentation: false, origin: process.env.MILOROUTE_APP_ORIGIN ?? '', host: process.env.MILOROUTE_APP_HOST ?? '', testCA: '', versionCode: '1', versionName: '0.1.0' };
+const options = { release: false, instrumentation: false, keyboardInstrumentation: false, origin: process.env.MILOROUTE_APP_ORIGIN ?? '', host: process.env.MILOROUTE_APP_HOST ?? '', testCA: '', versionCode: '1', versionName: '0.1.0' };
 for (let index = 0; index < args.length; index += 1) {
   const arg = args[index];
   if (arg === '--release') options.release = true;
   else if (arg === '--instrumentation') options.instrumentation = true;
+  else if (arg === '--keyboard-instrumentation') options.keyboardInstrumentation = true;
   else if (['--origin', '--host', '--fixture-ca', '--version-code', '--version-name'].includes(arg)) {
     const value = args[++index];
     if (!value || value.startsWith('--')) throw new Error(`Missing value for ${arg}`);
@@ -33,7 +34,8 @@ function configuredService(origin, host) {
   return { origin: url.origin, host: url.hostname };
 }
 const service = configuredService(options.origin, options.host);
-if (options.instrumentation && options.release) throw new Error('Runtime instrumentation is restricted to local debug builds');
+if (options.instrumentation && options.keyboardInstrumentation) throw new Error('Select only one debug runtime instrumentation');
+if ((options.instrumentation || options.keyboardInstrumentation) && options.release) throw new Error('Runtime instrumentation is restricted to local debug builds');
 if (options.testCA && (options.release || !service.origin)) throw new Error('A fixture CA requires an explicitly configured debug build');
 if (options.testCA && !options.testCA.startsWith('/')) throw new Error('Fixture CA path must be absolute');
 if (options.testCA) {
@@ -78,6 +80,7 @@ if (!manifest.includes('android:debuggable="false"') || manifest.includes('andro
 if (!manifest.includes('android:usesCleartextTraffic="false"')) throw new Error('Source manifest must prohibit cleartext traffic');
 manifest = manifest.replace('android:debuggable="false"', `android:debuggable="${!options.release}"`);
 if (options.instrumentation) manifest = manifest.replace('</manifest>', '<instrumentation android:name="app.miloroute.NativeRuntimeChecks" android:targetPackage="app.miloroute" android:label="Miloroute local runtime checks" /></manifest>');
+if (options.keyboardInstrumentation) manifest = manifest.replace('</manifest>', '<instrumentation android:name="app.miloroute.KeyboardRuntimeChecks" android:targetPackage="app.miloroute" android:label="Miloroute local keyboard checks" /></manifest>');
 if (options.testCA) {
   const res = join(output, 'fixture-res');
   mkdirSync(join(res, 'raw'), { recursive: true });
@@ -97,6 +100,7 @@ if (options.testCA) link.push(join(output, 'fixture-res.zip'));
 run(tool('aapt2'), link);
 const sources = [...files(join(source, 'java'), '.java'), ...files(join(output, 'generated'), '.java')];
 if (options.instrumentation) sources.push(join(repo, 'native/android/tests/NativeRuntimeChecks.java'));
+if (options.keyboardInstrumentation) sources.push(join(repo, 'native/android/tests/KeyboardRuntimeChecks.java'));
 if (!sources.some((name) => name.endsWith('/MainActivity.java'))) throw new Error('MainActivity.java has not been created yet');
 run(javaTool('javac'), ['-encoding', 'UTF-8', '--release', '8', '-classpath', androidJar, '-d', join(output, 'classes'), ...sources]);
 const classesJar = join(output, 'classes.jar');
@@ -119,7 +123,7 @@ if (!badging.includes(`versionCode='${options.versionCode}'`) || !badging.includ
 if (badging.includes('application-debuggable') === options.release) throw new Error('Packaged debuggability does not match the requested mode');
 const packagedManifest = run(tool('aapt2'), ['dump', 'xmltree', apk, '--file', 'AndroidManifest.xml'], repo, true);
 if (packagedManifest.includes('networkSecurityConfig') !== Boolean(options.testCA)
-    || packagedManifest.includes('E: instrumentation ') !== options.instrumentation) throw new Error('Packaged fixture trust or instrumentation does not match the requested mode');
-const summary = { apk, mode: options.release ? 'unsigned-release' : 'local-debug', productionSigned: false, serviceOrigin: service.origin || null, configured: Boolean(service.origin), fixtureCA: Boolean(options.testCA), instrumentation: options.instrumentation, minSdk: 26, targetSdk: 36, versionCode: Number(options.versionCode), versionName: options.versionName, sha256: createHash('sha256').update(readFileSync(apk)).digest('hex') };
+    || packagedManifest.includes('E: instrumentation ') !== (options.instrumentation || options.keyboardInstrumentation)) throw new Error('Packaged fixture trust or instrumentation does not match the requested mode');
+const summary = { apk, mode: options.release ? 'unsigned-release' : 'local-debug', productionSigned: false, serviceOrigin: service.origin || null, configured: Boolean(service.origin), fixtureCA: Boolean(options.testCA), instrumentation: options.instrumentation, keyboardInstrumentation: options.keyboardInstrumentation, minSdk: 26, targetSdk: 36, versionCode: Number(options.versionCode), versionName: options.versionName, sha256: createHash('sha256').update(readFileSync(apk)).digest('hex') };
 writeFileSync(join(output, 'build-summary.json'), `${JSON.stringify(summary, null, 2)}\n`);
 process.stdout.write(`${JSON.stringify(summary, null, 2)}\n`);

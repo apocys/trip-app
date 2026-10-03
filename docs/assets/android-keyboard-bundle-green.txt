@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: Unsigned bundles require an explicitly selected installed JAR, with the ordinary release defaults
+ok 1 - Unsigned bundles require an explicitly selected installed JAR, with the ordinary release defaults
+  ---
+  duration_ms: 1.374083
+  type: 'test'
+  ...
+# Subtest: Signing, QA, debug, unknown, missing and duplicate bundle flags fail before tool execution
+ok 2 - Signing, QA, debug, unknown, missing and duplicate bundle flags fail before tool execution
+  ---
+  duration_ms: 0.177667
+  type: 'test'
+  ...
+# Subtest: Version codes follow Play bounds and version names are short plain release labels
+ok 3 - Version codes follow Play bounds and version names are short plain release labels
+  ---
+  duration_ms: 0.278208
+  type: 'test'
+  ...
+# Subtest: Configured bundles keep the exact HTTPS origin and host checks of the APK pipeline
+ok 4 - Configured bundles keep the exact HTTPS origin and host checks of the APK pipeline
+  ---
+  duration_ms: 0.206
+  type: 'test'
+  ...
+# Subtest: Archive inspection reads stored and deflated payloads, not archive-controlled extraction paths
+ok 5 - Archive inspection reads stored and deflated payloads, not archive-controlled extraction paths
+  ---
+  duration_ms: 0.81175
+  type: 'test'
+  ...
+# Subtest: Archive inspection rejects traversal, absolute paths, duplicates, symlinks and special files
+ok 6 - Archive inspection rejects traversal, absolute paths, duplicates, symlinks and special files
+  ---
+  duration_ms: 0.310958
+  type: 'test'
+  ...
+# Subtest: Archive checks reject altered payloads, mismatching local names and truncated directories
+ok 7 - Archive checks reject altered payloads, mismatching local names and truncated directories
+  ---
+  duration_ms: 0.200833
+  type: 'test'
+  ...
+# Subtest: Base modules require protobuf resources and correctly placed manifest and DEX
+ok 8 - Base modules require protobuf resources and correctly placed manifest and DEX
+  ---
+  duration_ms: 0.428083
+  type: 'test'
+  ...
+# Subtest: Bundles accept exactly the base module and bundle configuration without signatures or test tools
+ok 9 - Bundles accept exactly the base module and bundle configuration without signatures or test tools
+  ---
+  duration_ms: 0.243
+  type: 'test'
+  ...
+# Subtest: Packaged DEX must contain the app and configured service, with no native runtime fixtures
+ok 10 - Packaged DEX must contain the app and configured service, with no native runtime fixtures
+  ---
+  duration_ms: 0.691
+  type: 'test'
+  ...
+# Subtest: Bundle manifest enforces release identity, versions, SDK bounds and four foreground permissions
+ok 11 - Bundle manifest enforces release identity, versions, SDK bounds and four foreground permissions
+  ---
+  duration_ms: 1.389875
+  type: 'test'
+  ...
+# Subtest: Release provenance requires exact fresh APK bytes, ordinary policy and selected service/version
+ok 12 - Release provenance requires exact fresh APK bytes, ordinary policy and selected service/version
+  ---
+  duration_ms: 0.454583
+  type: 'test'
+  ...
+# Subtest: Invalid CLI and missing tools neither execute a tool nor mutate existing build artifacts
+ok 13 - Invalid CLI and missing tools neither execute a tool nor mutate existing build artifacts
+  ---
+  duration_ms: 68.031709
+  type: 'test'
+  ...
+# Subtest: Invalid APK version flags fail before output deletion or any installed tool lookup
+ok 14 - Invalid APK version flags fail before output deletion or any installed tool lookup
+  ---
+  duration_ms: 149.249625
+  type: 'test'
+  ...
+# Subtest: After validated preflight, a failed fresh release build removes prior AAB and PASS only in the owned bundle directory
+ok 15 - After validated preflight, a failed fresh release build removes prior AAB and PASS only in the owned bundle directory
+  ---
+  duration_ms: 489.923958
+  type: 'test'
+  ...
+# Subtest: A symlinked output is rejected without clearing its external target
+ok 16 - A symlinked output is rejected without clearing its external target
+  ---
+  duration_ms: 487.613667
+  type: 'test'
+  ...
+# Subtest: Native source provenance records deterministic known public build inputs and rejects symlinked or unexpected content
+ok 17 - Native source provenance records deterministic known public build inputs and rejects symlinked or unexpected content
+  ---
+  duration_ms: 6.4665
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1251.425208

@@ -1,5 +1,7 @@
 # Miloroute
 
+**Z Fold keyboard checks:** rotation now preserves unsaved addresses and decimal budgets; focused landscape editing stays above the real keyboard. 177 physical native assertions pass on the outer display. [Evidence and remaining device scope](docs/ANDROID-KEYBOARD.md).
+
 **Phone feedback and updates:** Milo and Cancel stay visible while finding stops or creating drafts. Installed app updates wait until every Miloroute tab is closed, preserving the open trip. [Behavior and verification](docs/APP-UPDATES.md).
 
 **Easy trips:** reuse your saved preferences, set this trip's departure and starting energy, then **Create trip drafts**. Review timed meals and hotel alternatives before Apply. Reviewed petrol/diesel vehicles can opt into one privately sized fresh refill; [scope and remaining automatic coverage](docs/EASY-FUEL-DRAFTS.md). Generated stay, meal and qualified charging rows offer Google Maps review search; matched Google details on discovery cards require approved credentials. [Feedback, delivered behavior and next priorities](docs/EXPERIENCE-ROADMAP.md).

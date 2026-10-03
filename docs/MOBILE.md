@@ -1,6 +1,6 @@
 # Mobile delivery
 
-[Safe app updates](APP-UPDATES.md) preserve the running unsaved trip: a waiting release is indicated by a compact 44px header action and activates after every app tab/window closes. First installation stays quiet. Milo/progress/Cancel remain visible during source search and draft generation at EN/FR 320/390. Physical Android/iOS lifecycle and keyboard acceptance remain pending.
+[Safe app updates](APP-UPDATES.md) preserve the running unsaved trip: a waiting release is indicated by a compact 44px header action and activates after every app tab/window closes. First installation stays quiet. Milo/progress/Cancel remain visible during source search and draft generation at EN/FR 320/390. [Z Fold5 outer-display keyboard/rotation acceptance](ANDROID-KEYBOARD.md) now passes; inner-display/process-death and physical iOS acceptance remain open.
 
 Trip options includes a single optional EUR [trip budget](TRIP-BUDGET.md), with decimal keyboard and exact cents. Saved trips and explicit Apply restore it; old histories reopen without a limit. Budget edits invalidate results locally. Confirm the EN/FR field, validation focus, zero/blank semantics and budget badges on physical phones alongside navigation handoff acceptance.
 

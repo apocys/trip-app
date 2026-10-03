@@ -4,7 +4,7 @@ Touch-device address and preference fields keep 16px text across the desktop-wid
 
 The focused text or decimal field moves within its nearest overflowing panel on focus, viewport resize and rotation. The helper changes only that panel’s scroll position; it does not focus another field, edit text, pan the document, open disclosures, save private source authority or request GPS. Submitting the focused field’s own form dismisses its keyboard before planning. Cached-page restoration resumes this behavior; permanent page closure cleans up listeners.
 
-On a wide touch screen above 800px and at most 430px high, the planner gives focused search/text/number editing the header space. The header returns when editing ends. This is deliberate space for Safari’s field-navigation bar and keypad, rather than a smaller input target. Portrait and fine-pointer desktop presentation keep their existing header.
+On a wide touch screen above 800px and at most 430px high, the planner gives focused search/text/number editing the header and bottom-navigation space. Both return when editing ends. The sidebar uses the available height so a full 44px field remains visible even when the real Android keyboard leaves only 118px. Portrait and fine-pointer desktop presentation keep their existing header.
 
 Source searches and draft generation also retain Milo, one progress status and Cancel on short screens. Search actions share a row; declarations scroll inside the dialog. No source requirement, cancellation or consent field is hidden to make room.
 
@@ -20,4 +20,4 @@ Run `scripts/mobile-field-layout-browser-check.mjs` with the existing Playwright
 
 ## Remaining acceptance
 
-Physical Android/iOS keyboards, installed-app lifecycle and signed native WKWebView remain separate checks. This Safari simulator does not prove physical GPS, map-app launch, live traffic, booking, charger occupancy or provider pricing. Production accounts, trusted hosting and signed-phone acceptance remain on the roadmap. All source prices and availability retain their existing sample/reference/current-source labels.
+The [physical Android checkpoint](ANDROID-KEYBOARD.md) passes 177 assertions on a Z Fold5 outer display, with address and decimal input through both rotations and actual Samsung software IME telemetry. It repairs native page recreation and a separate landscape fixed-navigation overlap. Physical inner-display folding, process death, broader Android versions, physical iOS and signed native WKWebView remain separate checks. These keyboard fixtures do not prove GPS, map-app launch, live traffic, booking, charger occupancy or provider pricing. Production accounts, trusted hosting and signed-phone acceptance remain on the roadmap. All source prices and availability retain their existing sample/reference/current-source labels.

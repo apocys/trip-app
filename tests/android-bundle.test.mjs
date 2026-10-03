@@ -23,7 +23,7 @@ test('Unsigned bundles require an explicitly selected installed JAR, with the or
 });
 
 test('Signing, QA, debug, unknown, missing and duplicate bundle flags fail before tool execution', () => {
-  for (const flag of ['--debug', '--release', '--instrumentation', '--fixture-ca', '--ks', '--keystore', '--storepass', '--download', '--output']) {
+  for (const flag of ['--debug', '--release', '--instrumentation', '--keyboard-instrumentation', '--fixture-ca', '--ks', '--keystore', '--storepass', '--download', '--output']) {
     assert.throws(() => parseOptions(['--bundletool', installed, flag, 'value'], {}), /Unknown/);
   }
   assert.throws(() => parseOptions(['--bundletool'], {}), /Missing/);
@@ -126,7 +126,7 @@ test('Packaged DEX must contain the app and configured service, with no native r
   validateDex(dex(ordinaryStrings), '');
   const origin = 'https://service.example.test'; validateDex(dex([...ordinaryStrings, origin]), origin);
   assert.throws(() => validateDex(dex(ordinaryStrings), origin), /origin/);
-  for (const value of ['Lapp/miloroute/NativeRuntimeChecks;', 'TEST ONLY', 'fixture_ca', 'android-organic-v1', 'android-share-v1']) assert.throws(() => validateDex(dex([...ordinaryStrings, value]), ''), /test-only/);
+  for (const value of ['Lapp/miloroute/NativeRuntimeChecks;', 'Lapp/miloroute/KeyboardRuntimeChecks;', 'TEST ONLY', 'fixture_ca', 'android-organic-v1', 'android-share-v1']) assert.throws(() => validateDex(dex([...ordinaryStrings, value]), ''), /test-only/);
   assert.throws(() => validateDex(dex(['Lapp/other/MainActivity;']), ''), /missing/);
   const corrupt = dex(ordinaryStrings); corrupt.writeUInt32LE(0xffffffff, 60); assert.throws(() => dexStrings(corrupt), /table/);
 });
@@ -152,10 +152,10 @@ test('Bundle manifest enforces release identity, versions, SDK bounds and four f
 
 test('Release provenance requires exact fresh APK bytes, ordinary policy and selected service/version', () => {
   const bytes = Buffer.from('release bytes'), path = '/repo/work/android-build/release/miloroute-release-unsigned.apk';
-  const summary = { apk: path, mode: 'unsigned-release', productionSigned: false, fixtureCA: false, instrumentation: false, minSdk: 26, targetSdk: 36,
+  const summary = { apk: path, mode: 'unsigned-release', productionSigned: false, fixtureCA: false, instrumentation: false, keyboardInstrumentation: false, minSdk: 26, targetSdk: 36,
     configured: false, serviceOrigin: null, versionCode: 1, versionName: '0.1.0', sha256: createHash('sha256').update(bytes).digest('hex') };
   validateRelease(summary, bytes, path, options);
-  for (const invalid of [{ mode: 'local-debug' }, { fixtureCA: true }, { instrumentation: true }, { productionSigned: true }, { configured: true }, { targetSdk: 35 }, { versionCode: 2 }, { versionName: 'other' }, { sha256: '0'.repeat(64) }, { apk: '/other.apk' }]) {
+  for (const invalid of [{ mode: 'local-debug' }, { fixtureCA: true }, { instrumentation: true }, { keyboardInstrumentation: true }, { productionSigned: true }, { configured: true }, { targetSdk: 35 }, { versionCode: 2 }, { versionName: 'other' }, { sha256: '0'.repeat(64) }, { apk: '/other.apk' }]) {
     assert.throws(() => validateRelease({ ...summary, ...invalid }, bytes, path, options), /ordinary unsigned/);
   }
   assert.throws(() => validateRelease(summary, Buffer.from('changed bytes'), path, options), /hash-matched/);

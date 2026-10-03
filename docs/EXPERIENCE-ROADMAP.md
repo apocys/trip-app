@@ -4,6 +4,8 @@ Decision recorded **2 October 2026** from traveller feedback. This is a delivery
 
 ## Feedback follow-up — 3 October 2026
 
+[Physical Android editing](ANDROID-KEYBOARD.md) now passes on the Z Fold5 outer display, including address/budget entry, genuine software keyboards and retained values across rotation. Next device acceptance covers inner-display folding/density, process death/background restoration, other IMEs and signed physical iOS/WKWebView; production origin/signing and supplier gates remain separate.
+
 | Requested experience | Current implementation | Remaining acceptance |
 | --- | --- | --- |
 | Hotel, restaurant and charging ratings, with Google as the basis | Eligible discovery cards open **Google details** through the optional exact-identity adapter. Generated Easy stay/meal/qualified-EV rows now offer external Google Maps review search; it is a search, not a matched Google place. Property stars remain distinct from guest ratings. | Hermes must supply a restricted key and reviewed Place IDs, then verify real ratings, attribution and missing-rating behavior on hosted web and signed phones. Preserve original source descriptors before adding exact-identity Google details inside generated cards, and verify nested-dialog focus/return. Google widget scores do not yet rank trips. |

@@ -1,0 +1,3 @@
+NativeURLPolicy: 67 checks passed
+Android build configuration: 17 rejection checks passed
+Android manifest: 8 checks passed

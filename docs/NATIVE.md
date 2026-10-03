@@ -99,6 +99,8 @@ Implementation references: [WebKit app-bound domains](https://webkit.org/blog/10
 
 ## Android container — 1 October 2026
 
+The [3 October physical keyboard checkpoint](ANDROID-KEYBOARD.md) repairs Activity recreation on rotation and a separate fixed-navigation field overlap. Z Fold5 outer-display address and decimal entry pass 177 native assertions with genuine IME visibility and retained live-page values. Inner-display folding, process death and production-signed hosting remain open.
+
 `native/android/app` now supplies a dependency-free Java/platform-WebView container, package `app.miloroute`, minimum Android 8/API 26 and compile/target API 36. It uses the supplied Milo poster and app icon unchanged, cream/green loading, connection and retry states, English/French text, reduced animation when the system animation scale is zero, and system/keyboard insets. Google Maps/Waze remain the main driving handoffs. Organic Maps is a basic, independently installed per-leg alternative; canonical HTTPS `/route` intents try only `app.organicmaps`, then the official direct-download package `app.organicmaps.web`, with no browser fallback. The app does not embed Organic Maps, download regional maps or provide traffic.
 
 The [current Play target policy](https://support.google.com/googleplay/android-developer/answer/11926878), checked 1 October 2026, requires API 36 for new mobile apps and updates. Target compliance alone does not establish store acceptance. The source builds ordinary APKs and now a [validated unsigned App Bundle](ANDROID-BUNDLE.md) using installed tools. A production signing identity, account, configured HTTPS service and physical-phone/store acceptance remain open. No new dependencies or SDK downloads were introduced.

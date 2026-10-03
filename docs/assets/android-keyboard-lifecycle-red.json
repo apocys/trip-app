@@ -1,0 +1,27 @@
+{
+  "testOnly": true,
+  "result": "FAIL",
+  "phase": "red",
+  "checks": 24,
+  "failure": "java.lang.AssertionError: rotation retains the same live page and raw address",
+  "model": "SM-F946B",
+  "physical": true,
+  "actualSoftwareKeyboardObserved": true,
+  "fontPx": 16,
+  "touchTargetHeightCssPx": 44,
+  "rawAddressTyped": true,
+  "samePageAfterRotation": false,
+  "rawAddressRetainedAfterRotation": false,
+  "orientationSequence": [
+    "portrait",
+    "landscape"
+  ],
+  "sourcesDisabled": true,
+  "cleanup": {
+    "testOnly": true,
+    "temporaryAppRemoved": true,
+    "ownedReverseRemoved": true,
+    "locationUnchanged": true
+  },
+  "limits": "Physical Samsung software IME and own Activity rotation only. No permission, GPS, sensor, notifications, global keyboard/rotation/trust, external-provider, share or navigation action. No process-death claim."
+}

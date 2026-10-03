@@ -1,0 +1,142 @@
+TAP version 13
+# Subtest: Unsigned bundles require an explicitly selected installed JAR, with the ordinary release defaults
+ok 1 - Unsigned bundles require an explicitly selected installed JAR, with the ordinary release defaults
+  ---
+  duration_ms: 1.377167
+  type: 'test'
+  ...
+# Subtest: Signing, QA, debug, unknown, missing and duplicate bundle flags fail before tool execution
+ok 2 - Signing, QA, debug, unknown, missing and duplicate bundle flags fail before tool execution
+  ---
+  duration_ms: 0.189834
+  type: 'test'
+  ...
+# Subtest: Version codes follow Play bounds and version names are short plain release labels
+ok 3 - Version codes follow Play bounds and version names are short plain release labels
+  ---
+  duration_ms: 0.218917
+  type: 'test'
+  ...
+# Subtest: Configured bundles keep the exact HTTPS origin and host checks of the APK pipeline
+ok 4 - Configured bundles keep the exact HTTPS origin and host checks of the APK pipeline
+  ---
+  duration_ms: 0.197958
+  type: 'test'
+  ...
+# Subtest: Archive inspection reads stored and deflated payloads, not archive-controlled extraction paths
+ok 5 - Archive inspection reads stored and deflated payloads, not archive-controlled extraction paths
+  ---
+  duration_ms: 0.8045
+  type: 'test'
+  ...
+# Subtest: Archive inspection rejects traversal, absolute paths, duplicates, symlinks and special files
+ok 6 - Archive inspection rejects traversal, absolute paths, duplicates, symlinks and special files
+  ---
+  duration_ms: 0.301709
+  type: 'test'
+  ...
+# Subtest: Archive checks reject altered payloads, mismatching local names and truncated directories
+ok 7 - Archive checks reject altered payloads, mismatching local names and truncated directories
+  ---
+  duration_ms: 0.194542
+  type: 'test'
+  ...
+# Subtest: Base modules require protobuf resources and correctly placed manifest and DEX
+ok 8 - Base modules require protobuf resources and correctly placed manifest and DEX
+  ---
+  duration_ms: 0.427541
+  type: 'test'
+  ...
+# Subtest: Bundles accept exactly the base module and bundle configuration without signatures or test tools
+ok 9 - Bundles accept exactly the base module and bundle configuration without signatures or test tools
+  ---
+  duration_ms: 0.240667
+  type: 'test'
+  ...
+# Subtest: Packaged DEX must contain the app and configured service, with no native runtime fixtures
+not ok 10 - Packaged DEX must contain the app and configured service, with no native runtime fixtures
+  ---
+  duration_ms: 0.706792
+  type: 'test'
+  location: '[repo]/tests/android-bundle.test.mjs:125:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file://[repo]/tests/android-bundle.test.mjs:129:181)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Bundle manifest enforces release identity, versions, SDK bounds and four foreground permissions
+ok 11 - Bundle manifest enforces release identity, versions, SDK bounds and four foreground permissions
+  ---
+  duration_ms: 1.031125
+  type: 'test'
+  ...
+# Subtest: Release provenance requires exact fresh APK bytes, ordinary policy and selected service/version
+not ok 12 - Release provenance requires exact fresh APK bytes, ordinary policy and selected service/version
+  ---
+  duration_ms: 0.70525
+  type: 'test'
+  location: '[repo]/tests/android-bundle.test.mjs:153:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file://[repo]/tests/android-bundle.test.mjs:159:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Invalid CLI and missing tools neither execute a tool nor mutate existing build artifacts
+ok 13 - Invalid CLI and missing tools neither execute a tool nor mutate existing build artifacts
+  ---
+  duration_ms: 60.218708
+  type: 'test'
+  ...
+# Subtest: Invalid APK version flags fail before output deletion or any installed tool lookup
+ok 14 - Invalid APK version flags fail before output deletion or any installed tool lookup
+  ---
+  duration_ms: 137.647041
+  type: 'test'
+  ...
+# Subtest: After validated preflight, a failed fresh release build removes prior AAB and PASS only in the owned bundle directory
+ok 15 - After validated preflight, a failed fresh release build removes prior AAB and PASS only in the owned bundle directory
+  ---
+  duration_ms: 567.11875
+  type: 'test'
+  ...
+# Subtest: A symlinked output is rejected without clearing its external target
+ok 16 - A symlinked output is rejected without clearing its external target
+  ---
+  duration_ms: 486.439625
+  type: 'test'
+  ...
+# Subtest: Native source provenance records deterministic known public build inputs and rejects symlinked or unexpected content
+ok 17 - Native source provenance records deterministic known public build inputs and rejects symlinked or unexpected content
+  ---
+  duration_ms: 7.363042
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 15
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1309.438583

@@ -1,0 +1,106 @@
+{
+  "status": "pass",
+  "testOnly": true,
+  "productionDeployed": false,
+  "sourceHashes": {
+    "native/android/app/src/main/AndroidManifest.xml": "00f711587980fba4e41babd56495a26edb2c4bdba7eafc69abb21682fcb79475",
+    "native/android/app/src/main/java/app/miloroute/MainActivity.java": "96c62c077aaa10e4d6c2906b27db79147f92d81a3c8cce4f34096ee59c5c4686",
+    "native/android/scripts/build.mjs": "75d1a9df294af625d33094f242d3459c1b501c0df5abe075e7335b1f08a5ef72",
+    "native/android/scripts/bundle.mjs": "162797d584c442b2dd392a199abe809a527138e71ef957b5ef4dc391f0e98423",
+    "native/android/scripts/test.mjs": "1752f32e8dbd012878b43a6eeb8b4441807924e0bff2b6c3ba865221259ec789",
+    "native/android/scripts/keyboard-runtime.mjs": "13cf62a9a1c4a34141a1f01f9dab9d7f7c7a9be2c26b5490c02abd409f7c5989",
+    "native/android/tests/KeyboardRuntimeChecks.java": "4167f1426578a1e5e93ba9a2d958f36098e1bb6826b75fa5dd68a2ff2ad1b706",
+    "tests/android-bundle.test.mjs": "cd8e01a264e5dc6a3bfbdc4f37a8597067325652aaea2da4c584dd0206505214",
+    "tests/android-keyboard-runner.test.mjs": "69bc9713f145dce137775cca33c2dee6ad5e92bff4651f8d1f766405de2d65d7",
+    "public/app-shell.css": "a6728945e38ab59836e7c352b7a31c94d4c75eb4ab0d946c6a9ebfecd9a19cb7",
+    "public/sw.js": "f05c6801e40f0da5d8ba94f49f7f5fbc05abc9c0e108447ef765bb1406766577",
+    "scripts/mobile-field-layout-browser-check.mjs": "a07b04988137b5934310c7ff9ffe477833bdeac8ad39f9e104233074c631207c"
+  },
+  "nativeKeyboardAssertions": 177,
+  "nodeTests": 1758,
+  "servedBrowserGroups": 13,
+  "policyChecks": {
+    "nativeURL": 67,
+    "unsafeBuildRejections": 17,
+    "manifest": 8
+  },
+  "typecheck": "pass",
+  "hygiene": "pass",
+  "nativeScriptSyntax": "pass",
+  "builds": [
+    {
+      "apk": "miloroute-debug.apk",
+      "mode": "local-debug",
+      "productionSigned": false,
+      "serviceOrigin": null,
+      "configured": false,
+      "fixtureCA": false,
+      "instrumentation": false,
+      "keyboardInstrumentation": false,
+      "minSdk": 26,
+      "targetSdk": 36,
+      "versionCode": 1,
+      "versionName": "0.1.0",
+      "sha256": "0558aaca056f3be6ee0a2ff0eab3dcd3b233409e2f40ceadb83aeaa25540cd9a",
+      "qaClassesExcluded": true,
+      "fixtureTrustExcluded": true,
+      "packagedConfigurationMask": "0x5a0",
+      "packagedSoftInputMode": "adjustResize"
+    },
+    {
+      "apk": "miloroute-release-unsigned.apk",
+      "mode": "unsigned-release",
+      "productionSigned": false,
+      "serviceOrigin": null,
+      "configured": false,
+      "fixtureCA": false,
+      "instrumentation": false,
+      "keyboardInstrumentation": false,
+      "minSdk": 26,
+      "targetSdk": 36,
+      "versionCode": 1,
+      "versionName": "0.1.0",
+      "sha256": "75e350075c8fbeeba1472a4650c773cdfbda898bd03f603d7951895aa3ccd751",
+      "qaClassesExcluded": true,
+      "fixtureTrustExcluded": true,
+      "packagedConfigurationMask": "0x5a0",
+      "packagedSoftInputMode": "adjustResize"
+    }
+  ],
+  "cache": "miloroute-shell-v107",
+  "shellAssets": 151,
+  "distribution": [
+    {
+      "origin": "http://127.0.0.1:4173",
+      "shellAssets": 151,
+      "workerHash": "f05c6801e40f0da5d8ba94f49f7f5fbc05abc9c0e108447ef765bb1406766577",
+      "sourceBuildAndServedMatch": true
+    },
+    {
+      "origin": "http://127.0.0.1:4290",
+      "shellAssets": 151,
+      "workerHash": "f05c6801e40f0da5d8ba94f49f7f5fbc05abc9c0e108447ef765bb1406766577",
+      "sourceBuildAndServedMatch": true
+    },
+    {
+      "origin": "http://127.0.0.1:4293",
+      "shellAssets": 151,
+      "workerHash": "f05c6801e40f0da5d8ba94f49f7f5fbc05abc9c0e108447ef765bb1406766577",
+      "sourceBuildAndServedMatch": true
+    }
+  ],
+  "readiness": {
+    "httpStatus": 503,
+    "fullProductReady": false
+  },
+  "cleanup": {
+    "testOnly": true,
+    "temporaryAppRemoved": true,
+    "ownedReverseRemoved": true,
+    "locationUnchanged": true,
+    "fixtureKeyAndCertificateRemoved": true,
+    "noExistingPackageReplaced": true,
+    "errors": []
+  },
+  "scope": "Actual Z Fold5 outer-screen debug IME/Activity rotation; EN/FR resized layouts; isolated installed Chrome workers and native cache restoration. Previous iOS Safari acceptance is a separate prior-stage artifact. No physical fold, process-death, live supplier, signing or hosted production acceptance."
+}

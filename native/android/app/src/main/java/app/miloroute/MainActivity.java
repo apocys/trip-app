@@ -9,6 +9,7 @@ import android.app.NotificationManager;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.location.Location;
 import android.location.LocationListener;
@@ -106,6 +107,12 @@ public final class MainActivity extends Activity {
         if (origin == null) { showStatus(R.string.unconfigured_title, R.string.unconfigured_body, false, false); return; }
         createWebView();
         loadService();
+    }
+
+    @Override public void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        // Keep the live trip page while its responsive layout and IME insets resize.
+        if (root != null) root.requestApplyInsets();
     }
 
     private void createWebView() {

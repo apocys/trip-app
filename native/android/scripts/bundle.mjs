@@ -119,7 +119,7 @@ export function dexStrings(bytes) {
 export function validateDex(bytes, origin) {
   const strings = dexStrings(bytes);
   if (!strings.includes('Lapp/miloroute/MainActivity;') || !strings.includes('Lapp/miloroute/BuildConfig;')
-      || strings.some((value) => /NativeRuntimeChecks|TEST ONLY|fixture_ca|fixture_network_security|android-(?:share|organic)-v1/.test(value))) throw new Error('DEX is missing the app or includes test-only classes');
+      || strings.some((value) => /(?:Native|Keyboard)RuntimeChecks|TEST ONLY|fixture_ca|fixture_network_security|android-(?:share|organic)-v1/.test(value))) throw new Error('DEX is missing the app or includes test-only classes');
   if (origin && !strings.includes(origin)) throw new Error('Configured service origin is missing from packaged DEX');
 }
 
@@ -149,7 +149,7 @@ export function validateManifest(xml, versionCode = '1', versionName = '0.1.0') 
 
 export function validateRelease(summary, apk, apkPath, options) {
   if (summary.apk !== apkPath || summary.mode !== 'unsigned-release' || summary.productionSigned !== false
-      || summary.fixtureCA !== false || summary.instrumentation !== false || summary.minSdk !== 26 || summary.targetSdk !== 36
+      || summary.fixtureCA !== false || summary.instrumentation !== false || summary.keyboardInstrumentation !== false || summary.minSdk !== 26 || summary.targetSdk !== 36
       || summary.configured !== Boolean(options.origin) || summary.serviceOrigin !== (options.origin || null)
       || summary.versionCode !== Number(options.versionCode) || summary.versionName !== options.versionName
       || summary.sha256 !== sha256(apk)) throw new Error('A fresh hash-matched ordinary unsigned API36 release is required');

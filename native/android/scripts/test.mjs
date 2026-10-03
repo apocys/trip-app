@@ -32,6 +32,8 @@ const invalidConfigurations = [
   ['--origin', 'https://trip.example'],
   ['--release', '--fixture-ca', '/does/not/exist'],
   ['--release', '--instrumentation'],
+  ['--release', '--keyboard-instrumentation'],
+  ['--instrumentation', '--keyboard-instrumentation'],
   ['--fixture-ca', '/does/not/exist'],
   ['--origin', 'https://trip.example', '--host', 'trip.example', '--fixture-ca', 'relative.pem'],
   ['--origin', 'https://trip.example', '--host', 'trip.example', '--fixture-ca', invalidCertificate],
