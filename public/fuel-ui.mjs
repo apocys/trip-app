@@ -3,6 +3,7 @@ import {icon} from './icons.mjs';
 import {humanPlaceLabel} from './map.mjs';
 import {hydrateMilo,setMiloState,releaseMilo} from './motion.mjs';
 import {FUEL_GRADES,FUEL_SOURCE_URL,fuelSearchPoints,fuelSearchUrl,fuelStationPoint,canAddFuelStop,fuelCorridorRequest} from './fuel-search.mjs';
+import {retainFuelEnergyResults} from './fuel-energy.mjs';
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /** Explicit, cancellable reported-price lookup; no automatic paid routing or cost adoption. */
@@ -84,5 +85,11 @@ export function createFuelSearch({container,controls,button,t,getLanguage,getCon
     const next=value.fuelGrade;if(!compatibleGrade(getContext().vehicle,next))throw new TypeError('Fuel grade does not match the vehicle.');
     invalidate();refreshContext();grade=next;refreshContext();
   }
-  return {getProfileDefaults,applyProfileDefaults,refreshContext,ageMarkers:()=>{if(selected==='corridor'&&data&&!context().road){invalidate('fuelRoadExpired');refreshContext();}else onResults(data&&!controller?fuelDiscoveryMarkers(data.stations,{grade,sample:context().sample,language:getLanguage(),status:data.status}):[]);},cancel:()=>invalidate()};
+  function prepareResultAcceptance(value){
+    const current=context();if(controller||current.sample||!current.road||value?.routeId!==current.road.routeId||value?.fuel!==grade||value?.searchMode!=='corridor'||value?.scope!=='sampled-road-areas'||value.coverageComplete!==false||value.sourceUrl!==FUEL_SOURCE_URL||!['ready','partial','stale-cache','no-data'].includes(value.status)||!Array.isArray(value.stations)||value.stations.length>20)return null;
+    if(value.fuelToken&&!retainFuelEnergyResults([],value).length)return null;
+    const detached=structuredClone(value);return ()=>{refreshContext();cancel();selected='corridor';data=detached;status='';scheduleEvidenceExpiry();refreshContext();};
+  }
+
+  return {getPreparationState:()=>({busy:Boolean(controller),contextKey,selected,grade,revision:generation}),prepareResultAcceptance,getProfileDefaults,applyProfileDefaults,refreshContext,ageMarkers:()=>{if(selected==='corridor'&&data&&!context().road){invalidate('fuelRoadExpired');refreshContext();}else onResults(data&&!controller?fuelDiscoveryMarkers(data.stations,{grade,sample:context().sample,language:getLanguage(),status:data.status}):[]);},cancel:()=>invalidate()};
 }

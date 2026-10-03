@@ -35,14 +35,14 @@ class ContainerStub extends ElementStub {
   querySelectorAll(selector){if(selector==='[data-live-input]')return this.inputs;if(selector==='[data-live-hotel]'){const html=this.nodes.get('[data-live-hotel-results]')?.html??'';return [...html.matchAll(/data-live-hotel="([^"]+)"/g)].map(match=>{const article=new ElementStub();article.dataset.liveHotel=match[1];article.querySelector=()=>this.querySelector(`[data-live-detail="${match[1]}"]`);return article;});}return [];}
   querySelector(selector){if(selector==='img')return null;if(!this.nodes.has(selector))this.nodes.set(selector,new ElementStub());return this.nodes.get(selector);}
 }
-function harness(context,{road=snapshot(),online=true}={}){
+function harness(context,{road=snapshot(),online=true,onPreparationChange=(_planner)=>{}}={}){
   context.mock.timers.enable({apis:['Date','setTimeout'],now:START});
   const globals=['fetch','navigator','Element','HTMLInputElement','HTMLSelectElement','HTMLFormElement','HTMLButtonElement','addEventListener','removeEventListener'],original=new Map(globals.map(name=>[name,Object.getOwnPropertyDescriptor(globalThis,name)]));
   const events=new EventTarget(),navigator={onLine:online},container=new ContainerStub(),calls=[],quotes=[],feedback=[],actions=[];let collector=[];
   const replies={'/api/trip-stops':()=>({status:'ready',anchors:[anchor()]}),'/api/hotels/search':()=>rates(),'/api/hotels/detail':()=>({status:'ready',hotel:{id:'hotel-one',phone:'+33123456789'}})};
   const fetch=async(path,options)=>{const record={path,body:JSON.parse(options.body),signal:options.signal};calls.push(record);const data=await replies[path](record);return {ok:true,json:async()=>data};};
   for(const [name,value]of Object.entries({fetch,navigator,Element:ElementStub,HTMLInputElement:InputStub,HTMLSelectElement:SelectStub,HTMLFormElement:FormStub,HTMLButtonElement:ButtonStub,addEventListener:events.addEventListener.bind(events),removeEventListener:events.removeEventListener.bind(events)}))Object.defineProperty(globalThis,name,{configurable:true,writable:true,value});
-  const planner=createLivePlanner({container,t:key=>key,getLanguage:()=> 'en',getPreferences:()=>({departureDate:'2026-10-02',party:{adults:2,children:0,rooms:1},preferences:{maxDailyDrivingHours:6}}),getVehicleKind:()=> 'petrol',onFeedback:value=>feedback.push(value),onHotelQuotes:(data,query)=>{quotes.push({data,query});collector=retainItineraryHotelQuotes(collector,data,query);},onAddStay:value=>actions.push(value),onNavigateStop:value=>actions.push(value),onCompareStay:value=>actions.push(value)});
+  const planner=createLivePlanner({container,t:key=>key,getLanguage:()=> 'en',getPreferences:()=>({departureDate:'2026-10-02',party:{adults:2,children:0,rooms:1},preferences:{maxDailyDrivingHours:6}}),getVehicleKind:()=> 'petrol',onPreparationChange:()=>onPreparationChange(planner),onFeedback:value=>feedback.push(value),onHotelQuotes:(data,query)=>{quotes.push({data,query});collector=retainItineraryHotelQuotes(collector,data,query);},onAddStay:value=>actions.push(value),onNavigateStop:value=>actions.push(value),onCompareStay:value=>actions.push(value)});
   context.after(()=>{planner.destroy();for(const [name,descriptor]of original)if(descriptor)Object.defineProperty(globalThis,name,descriptor);else delete globalThis[name];});
   const field=(name,value)=>{const input=container.inputs.find(node=>node.dataset.liveInput===name);assert.ok(input,`field ${name} exists`);input.value=value;};
   const submit=()=>{field('checkin','2026-10-02');field('checkout','2026-10-03');field('adults','2');field('rooms','1');field('nationality','FR');const form=new FormStub();form.dataset.liveForm='hotels';container.emit('submit',form);};
@@ -162,4 +162,17 @@ test('phone-only refresh retains the first detail point and its original deadlin
  h.click('liveDetail');await settle();detailPoint=null;observed=START;h.click('liveDetail');await settle();h.click('liveCompareStay');assert.deepEqual(h.actions[0].point.coordinates,[3,47]);
  detailPoint=[3.5,47.5];h.click('liveDetail');await settle();h.click('liveCompareStay');assert.deepEqual(h.actions[1].point.coordinates,[3,47]);
  context.mock.timers.tick(200);const before=h.calls.length;h.click('liveCompareStay');assert.equal(h.actions[2].point,null);assert.equal(h.actions[2].phone,null);assert.equal(h.calls.length,before);assert.doesNotMatch(h.container.querySelector('[data-live-hotel-results]').html,/tel:\+33111111111/);
+});
+
+
+test('preparation readiness is notified after the existing area request releases busy state',async context=>{
+ const states=[],h=harness(context,{onPreparationChange:planner=>states.push(planner.getPreparationContext())});await settle();
+ assert.equal(states[0].busy,true);assert.equal(states.at(-1).busy,false);assert.equal(states.at(-1).areas.anchors.length,0);assert.equal(states.at(-1).areas.roadIdentity,liveHotelRoadContext(h.road,{now:START}).identity);assert.equal(h.calls.length,1);
+});
+test('stay publication can be fully preflighted without changing guest values or any collector',async context=>{
+ const h=harness(context);await settle();const area=h.planner.getPreparationContext().areas,query={anchorToken:anchor().anchorToken,checkin:'2026-10-02',checkout:'2026-10-03',adults:2,children:[],rooms:1,guestNationality:'FR'},batch={areas:area,expiry:START+10000,observations:[{result:rates(),query}]};
+ const before=h.quotes.length,calls=h.calls.length,prepare=h.planner.prepareStaySourceAcceptance(batch,{guestNationality:'FR',childAges:[]});
+ assert.equal(typeof prepare,'function');assert.equal(h.quotes.length,before);assert.equal(h.container.querySelector('#live-nationality').value,'');assert.equal(h.calls.length,calls);
+ batch.observations[0].result.hotels[0].name='MUTATED';prepare();assert.equal(h.quotes.length,before+1);assert.equal(h.container.querySelector('#live-nationality').value,'FR');assert.doesNotMatch(h.container.querySelector('[data-live-hotel-results]').html,/MUTATED/);assert.equal(h.calls.length,calls);
+ const expired={...batch,expiry:START};assert.equal(h.planner.prepareStaySourceAcceptance(expired,{guestNationality:'DE',childAges:[]}),null);assert.equal(h.container.querySelector('#live-nationality').value,'FR');assert.equal(h.quotes.length,before+1);
 });

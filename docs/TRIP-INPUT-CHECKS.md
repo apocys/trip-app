@@ -1,6 +1,6 @@
 # Guided trip input checks
 
-**Check energy & timing / Vérifier énergie et horaires** opens a compact local review on a precise source road. This is the input-review stage of Easy planning; fresh source preparation and a complete one-click trip remain on the [experience roadmap](EXPERIENCE-ROADMAP.md).
+**Check energy & timing / Vérifier énergie et horaires** opens a compact local review on a precise source road. This is the input-review stage of Easy planning; [bounded stay/energy source preparation](TRIP-SOURCE-PREPARATION.md) is now available; meal orchestration and a complete one-click trip remain on the [experience roadmap](EXPERIENCE-ROADMAP.md).
 
 For each departure, the traveller reviews the chosen date/timezone and party, departure time, starting energy, and driving since the last break and overnight rest. Blank driving history is not zero. Saved vehicle declarations remain editable in a disclosure; missing or invalid values expand it. Explicit profile reuse remains separate and clears starting energy/source confirmations as before. Trip checks never infer compatibility, alter a reservation or copy a source price into a manual offer.
 

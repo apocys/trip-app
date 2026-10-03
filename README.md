@@ -1,5 +1,7 @@
 # Miloroute
 
+**Find stops for this trip:** prepare fresh hotel and reported fuel/charging options in one bounded EN/FR search. Review every returned choice in the existing selectors; confirmed stays and chosen energy stops remain intact. No automatic selection, booking or complete-cost claim. [Contract and evidence](docs/TRIP-SOURCE-PREPARATION.md).
+
 **Guided trip checks:** review departure time, starting energy and driving history in a compact EN/FR dialog. Reuse saved vehicle declarations, correct missing fields in their existing controls, then start the retained-source assessment. Changes to source choices or the trip revoke the review; unknown costs stay explicit. [Scope and next stages](docs/TRIP-INPUT-CHECKS.md).
 
 Automatic trip options now support routes without a stay as well as new overnight stays, with retained fuel or whole EV session choices. Confirm vehicle, starting energy, timing, rest and fees, then compare the bounded complete candidate set. Session quantities stay fixed; exact arrival SOC and unknown charging fees/tariffs remain explicit. See [automatic trips](docs/AUTOMATIC-TRIPS.md).
@@ -17,7 +19,7 @@ A road-trip companion built around better driving days, worthwhile breaks and a 
 
 ![Miloroute map-led road preview — trip costs remain unconfirmed](docs/assets/preview.png)
 
-**Saved preferences:** keep party, food/stay needs, budgets and reusable vehicle-energy assumptions on this device. Reuse explicitly from the planner or Saved; check starting energy for every trip. [Scope and verification](docs/TRAVELLER-PROFILES.md). Guided departure checks are available; complete Easy source preparation and one-click recommendations remain planned.
+**Saved preferences:** keep party, food/stay needs, budgets and reusable vehicle-energy assumptions on this device. Reuse explicitly from the planner or Saved; check starting energy for every trip. [Scope and verification](docs/TRAVELLER-PROFILES.md). Guided departure checks are available; bounded stay/energy source preparation is available; meal orchestration and complete one-click recommendations remain planned.
 
 **Meals:** dated lunch/dinner windows suggest existing pauses. Search food near a selected stop, inspect several reported places and Google review searches, then review access and compare the detour before adding. Hours, dietary suitability, meal prices and imported Google ratings remain unconfirmed. [Restaurant discovery](docs/RESTAURANT-DISCOVERY.md).
 
@@ -48,6 +50,7 @@ Start with the [product specification](docs/PRODUCT.md), then the [architecture 
 | [Native map SDK roadmap](docs/NATIVE-MAP-ROADMAP.md) | Planned Android Google Maps/Yandex evaluation and iOS MapKit prototype, cost controls and physical-device acceptance. |
 | [Meal agenda](docs/MEAL-AGENDA.md) | Dated lunch/dinner windows, timing-fit pause alternatives, map actions and external Google restaurant searches; source and persistence limits. |
 | [Reviewed meal comparisons](docs/MEAL-ITINERARIES.md) | Required meal windows, actual selected energy timing and guarded plan Apply; costs and venue availability remain separate. |
+| [Fresh stop options](docs/TRIP-SOURCE-PREPARATION.md) | Bounded stay/fuel/charging preparation, original-source review, guest requirements and cancellation/expiry. |
 | [Guided trip checks](docs/TRIP-INPUT-CHECKS.md) | Compact departure declarations, exact missing-field recovery and retained-source assessment; complete Easy preparation remains planned. |
 | [Experience roadmap](docs/EXPERIENCE-ROADMAP.md) | Meal-time restaurant discovery, Google venue ratings, Easy mode and profile-based one-click trip generation, with delivery gates and cost controls. |
 | [iOS container](docs/NATIVE.md) | Simulator-tested native shell, secure service configuration and release gates. |

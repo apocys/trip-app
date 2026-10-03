@@ -1,0 +1,11 @@
+{
+  "score": 94,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Source search adds two compact allowance chips and a disclosure beneath the primary action.",
+    "The start screenshot follows focused guest entry, so the scrollable body shows the guest section."
+  ],
+  "suggestions": [],
+  "reasoning": "The rounded cards, green action hierarchy and readable phone fields match the established guided-review design. The close action is now44px and the compact sticky footer preserves access to search and cancellation."
+}
