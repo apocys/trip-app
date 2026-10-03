@@ -1,0 +1,164 @@
+{
+  "checkedAt": "2026-10-02T23:49:02.248Z",
+  "scope": "Single bounded actual development reference request per IGN address and OSRM road, then one bounded three-area meal-window action if guidance usable. Public landmarks only; no traffic, venue access/hours/rating/cost, booking, physical device or production acceptance.",
+  "calls": {
+    "geocode": 2,
+    "route": 1,
+    "food": 3,
+    "paid": 0
+  },
+  "originAddress": "Tour Eiffel",
+  "destinationAddress": "Place Bellecour 69002 Lyon",
+  "geocoding": [
+    "ready",
+    "ready"
+  ],
+  "routing": "ready",
+  "road": {
+    "source": {
+      "name": "OSRM · FOSSGIS reference server",
+      "url": "https://routing.openstreetmap.de/about.html",
+      "attribution": "© OpenStreetMap contributors · OSRM · FOSSGIS",
+      "fixMapUrl": "https://www.openstreetmap.org/fixthemap"
+    },
+    "providerMode": "reference",
+    "fetchedAt": "2026-10-02T23:49:03.090Z",
+    "distanceMeters": 463927,
+    "durationSeconds": 17895,
+    "geometryPointCount": 8606,
+    "guidance": "ready"
+  },
+  "status": "partial",
+  "coverage": "limited",
+  "completed": false,
+  "counts": {
+    "planned": 3,
+    "queried": 3,
+    "completed": 2
+  },
+  "expiresAt": "2026-10-03T00:04:03.090Z",
+  "areas": [
+    {
+      "id": "2026-10-03:lunch",
+      "meal": "lunch",
+      "localDate": "2026-10-03",
+      "timeZone": "Europe/Paris",
+      "windowStartInstant": "2026-10-03T10:00:00.000Z",
+      "windowEndInstant": "2026-10-03T12:00:00.000Z",
+      "searchInstant": "2026-10-03T10:45:00.000Z",
+      "minimumMinutes": 30,
+      "legIndex": 0,
+      "elapsedSeconds": 6300,
+      "planningBasis": "provider-step-time",
+      "approximate": true,
+      "entranceVerified": false,
+      "point": {
+        "label": "Lunch search area · 2026-10-03",
+        "coordinates": [
+          3.415068753091915,
+          47.88909077610338
+        ]
+      },
+      "sample": "middle",
+      "samples": [
+        "middle"
+      ]
+    },
+    {
+      "id": "2026-10-03:lunch",
+      "meal": "lunch",
+      "localDate": "2026-10-03",
+      "timeZone": "Europe/Paris",
+      "windowStartInstant": "2026-10-03T10:00:00.000Z",
+      "windowEndInstant": "2026-10-03T12:00:00.000Z",
+      "searchInstant": "2026-10-03T10:00:00.000Z",
+      "minimumMinutes": 30,
+      "legIndex": 0,
+      "elapsedSeconds": 3600,
+      "planningBasis": "provider-step-time",
+      "approximate": true,
+      "entranceVerified": false,
+      "point": {
+        "label": "Lunch search area · 2026-10-03",
+        "coordinates": [
+          2.6461169273188645,
+          48.31048301714781
+        ]
+      },
+      "sample": "early",
+      "samples": [
+        "early"
+      ]
+    },
+    {
+      "id": "2026-10-03:lunch",
+      "meal": "lunch",
+      "localDate": "2026-10-03",
+      "timeZone": "Europe/Paris",
+      "windowStartInstant": "2026-10-03T10:00:00.000Z",
+      "windowEndInstant": "2026-10-03T12:00:00.000Z",
+      "searchInstant": "2026-10-03T11:30:00.000Z",
+      "minimumMinutes": 30,
+      "legIndex": 0,
+      "elapsedSeconds": 9000,
+      "planningBasis": "provider-step-time",
+      "approximate": true,
+      "entranceVerified": false,
+      "point": {
+        "label": "Lunch search area · 2026-10-03",
+        "coordinates": [
+          4.1184716217638435,
+          47.49639653157221
+        ]
+      },
+      "sample": "late",
+      "samples": [
+        "late"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "sample": "middle",
+      "searchInstant": "2026-10-03T10:45:00.000Z",
+      "status": "unavailable",
+      "source": {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/copyright",
+        "attribution": "© OpenStreetMap contributors · ODbL"
+      },
+      "fetchedAt": null,
+      "expiresAt": null,
+      "candidateCount": 0,
+      "choices": []
+    },
+    {
+      "sample": "early",
+      "searchInstant": "2026-10-03T10:00:00.000Z",
+      "status": "no-data",
+      "source": {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/copyright",
+        "attribution": "© OpenStreetMap contributors · ODbL"
+      },
+      "fetchedAt": "2026-10-02T23:49:11.277Z",
+      "expiresAt": "2026-10-03T00:04:03.090Z",
+      "candidateCount": 0,
+      "choices": []
+    },
+    {
+      "sample": "late",
+      "searchInstant": "2026-10-03T11:30:00.000Z",
+      "status": "no-data",
+      "source": {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/copyright",
+        "attribution": "© OpenStreetMap contributors · ODbL"
+      },
+      "fetchedAt": "2026-10-02T23:49:14.444Z",
+      "expiresAt": "2026-10-03T00:04:03.090Z",
+      "candidateCount": 0,
+      "choices": []
+    }
+  ]
+}

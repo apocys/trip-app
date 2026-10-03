@@ -1,0 +1,97 @@
+{
+  "checkedAt": "2026-10-02T23:59:34.811Z",
+  "fixtureOnly": true,
+  "browserGroups": 95,
+  "reports": [
+    {
+      "path": "work/meal-corridor-browser/verification.json",
+      "checkedAt": "2026-10-02T23:56:27.765Z",
+      "groups": 18,
+      "counts": {
+        "groups": 18,
+        "restaurantQueries": 47,
+        "roadQueries": 5,
+        "httpRequests": 40,
+        "paidCalls": 0,
+        "gpsCalls": 0
+      },
+      "sourceHashesVerified": 24,
+      "scope": "Served production controllers and actual corridor orchestration with TEST ONLY timed road/address/restaurant adapters. Real paced serial starts, held cancellation and original source clocks. External pages and imagery blocked; no live venue, review score, opening, menu, cost, booking, device or navigation acceptance."
+    },
+    {
+      "path": "work/meal-corridor-road-regression/verification.json",
+      "checkedAt": "2026-10-02T23:53:37.154Z",
+      "groups": 18,
+      "counts": {
+        "groups": 18,
+        "restaurantQueries": 15,
+        "roadQueries": 7,
+        "httpRequests": 50,
+        "paidCalls": 0,
+        "gpsCalls": 0
+      },
+      "sourceHashesVerified": 22,
+      "scope": "Served production controllers with TEST ONLY source-timed step geometry, address and restaurant adapters. External imagery/pages blocked; no live venue, rating, opening, dietary, booking, device or navigation acceptance."
+    },
+    {
+      "path": "work/meal-corridor-restaurant-final/verification.json",
+      "checkedAt": "2026-10-02T23:56:54.407Z",
+      "groups": 18,
+      "counts": {
+        "groups": 18,
+        "restaurantQueries": 16,
+        "roadQueries": 5,
+        "httpRequests": 37,
+        "paidCalls": 0,
+        "gpsCalls": 0
+      },
+      "sourceHashesVerified": 18,
+      "scope": "Served production controllers with isolated TEST ONLY restaurant, address and road adapters. Google/contact links inspected without requesting external pages. No actual provider imagery, venue hours, Google ratings, booking, device or navigation acceptance."
+    },
+    {
+      "path": "work/meal-corridor-agenda-regression/verification.json",
+      "checkedAt": "2026-10-02T23:53:25.626Z",
+      "groups": 16,
+      "counts": null,
+      "sourceHashesVerified": 11,
+      "scope": "Production controllers with isolated TEST ONLY address/road fixtures; external search URLs verified without requesting Google content. No actual food, hours, Google ratings, booking or device acceptance."
+    },
+    {
+      "path": "work/meal-corridor-schedule-final/trip-schedule-browser-report.json",
+      "checkedAt": "2026-10-02T23:56:50.646Z",
+      "groups": 18,
+      "counts": null,
+      "sourceHashesVerified": 0,
+      "scope": "Isolated createApp TEST ONLY timetable/road/address fixtures; no physical device, traffic, live hotel access or booking"
+    },
+    {
+      "path": "work/meal-corridor-selection-final/stop-selection-report.json",
+      "checkedAt": "2026-10-02T23:57:24.871Z",
+      "groups": 7,
+      "counts": null,
+      "sourceHashesVerified": 7,
+      "scope": "Served Chromium acceptance: real pilot directory text, synthetic road/address/station adapters, external imagery blocked. No Google API, booking, meal-window matching, profile presets or physical phone claim."
+    }
+  ],
+  "nodeTests": 1315,
+  "lintFiles": 303,
+  "typecheck": "pass",
+  "build": "pass",
+  "diffCheck": "pass",
+  "preview": {
+    "shellVersion": 84,
+    "shellAssets": 126,
+    "servedFilesMatch": true,
+    "privateModules": "404",
+    "invalidCorridor": {
+      "status": 400,
+      "cacheControl": "no-store"
+    },
+    "productionReady": false
+  },
+  "productionPreflight": {
+    "upstreamHealth": "not-probed",
+    "restaurantEnabled": false,
+    "productionReady": false
+  }
+}

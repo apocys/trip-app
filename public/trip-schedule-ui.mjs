@@ -10,9 +10,9 @@ const issueKeys={'departure-missing':'scheduleDepartureMissing','local-time-inva
 /** Explicit device-local assumptions; this controller never requests a provider or device.
  * Activity sidecars update the read-only elapsed-time view. Absent entries preserve
  * saved assumptions; explicit unknown entries block later clock projections. */
-export function createTripSchedule({container,t,getLanguage,getStops,getDepartureDate,onDepartureDate,onChange=()=>{},getActivitySeconds=()=>[],mealContainer=null,getFoodPreferences=()=>[],onShowMealStop=()=>{},onFindRestaurants=_id=>{},onFindMealRoad=_id=>{},onMealPreferencesChange=()=>{},onBrowseFood=()=>{},onEditTiming=()=>{}}) {
+export function createTripSchedule({container,t,getLanguage,getStops,getDepartureDate,onDepartureDate,onChange=()=>{},getActivitySeconds=()=>[],mealContainer=null,getFoodPreferences=()=>[],onShowMealStop=()=>{},onFindRestaurants=_id=>{},onFindMealRoad=_id=>{},onFindMealCorridor=_id=>{},onMealPreferencesChange=()=>{},onBrowseFood=()=>{},onEditTiming=()=>{}}) {
  let snapshot=null,settings=emptyTripSchedule(),signature='',inputIssues=new Map(),changeIdentity='';
- const meals=mealContainer?createMealAgenda({container:mealContainer,getLanguage,getFoodPreferences,onShowMap:onShowMealStop,onFindRestaurants,onFindAlongRoad:onFindMealRoad,onPreferencesChange:onMealPreferencesChange,onBrowseFood,onEditTiming}):null;
+ const meals=mealContainer?createMealAgenda({container:mealContainer,getLanguage,getFoodPreferences,onShowMap:onShowMealStop,onFindRestaurants,onFindAlongRoad:onFindMealRoad,onExploreWindow:onFindMealCorridor,onPreferencesChange:onMealPreferencesChange,onBrowseFood,onEditTiming}):null;
  function notify(){const next=JSON.stringify([getDepartureDate(),current(),[...inputIssues]]);if(next!==changeIdentity){changeIdentity=next;onChange();}}
  const q=selector=>container.querySelector(selector);
  const stops=()=>normalizeTripStops(getStops());

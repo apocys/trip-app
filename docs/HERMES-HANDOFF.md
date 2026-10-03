@@ -376,3 +376,10 @@ The [meal agenda](MEAL-AGENDA.md) is implemented: dated lunch/dinner windows, al
 ### Timed meal areas — 3 October 2026
 
 [Timed discovery](TIMED-MEAL-DISCOVERY.md) is implemented for uninterrupted provider roads, with a private area token, original source clocks, multiple reported choices, separate pins and explicit review/Compare/Add. The restaurant endpoint/source configuration and shared budget lane are unchanged. No accounts are activated. The actual Paris → Lyon probe derived a lunch area but returned no food within 1 km: bounded meal-corridor coverage is still needed. Meal intent/duration/cash propagation, dated venue evidence, complete Easy/one-click orchestration, atomic Apply, signed phones and production hosting remain open.
+
+
+### Bounded meal corridor — 3 October 2026
+
+[Corridor discovery](MEAL-CORRIDOR.md) now provides direct agenda exploration of up to three source-timed areas, without a prerequisite single-area request. Run `scripts/meal-corridor-browser-check.mjs` with retained timed/nearby food, agenda, timetable and stop-selection suites. Check original listing expiry stops later starts, cancellation cannot restore choices, and each actual venue reaches explicit access review/Compare/Add. The existing restaurant configuration and shared process-local budgets remain unchanged.
+
+The actual three-area Paris → Lyon source check returned one unavailable and two empty groups. Select improved permitted source coverage and durable operations before pilot claims; credentials alone do not deliver venue hours/access/arrival/cash or full Easy/one-click orchestration. Google details, profile completion, atomic Apply, signed devices and hosting remain separate open stages. No account was activated.

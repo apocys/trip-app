@@ -1,0 +1,103 @@
+{
+  "checkedAt": "2026-10-02T23:53:25.626Z",
+  "sourceHashes": {
+    "public/app.js": "089cc02bf144f52616463c433d0e93646052df90539a57d31c1a234fe859dc5c",
+    "public/index.html": "8d6c56f19aa31eb265c315611df8a2874ec8ddb6d01984689803ed214961cc54",
+    "public/sw.js": "2fc06cb3dd42b81992d73c0725b15d6f7804ba7de578d9a15b86f44a8d02005c",
+    "public/trip-schedule-ui.mjs": "d0ccb3f8597bbe98eea60c38cf2bd0956de3fbc3e65af3943c1e0a6bccb2971c",
+    "public/meal-agenda.mjs": "f10eff89f2711ca3db2dc3c3cb0add87c2e6d96d187856cd8755335606162e0a",
+    "public/meal-agenda-ui.mjs": "6c65edd9f033621b1e185b842af573111393d2255a539015ceee3eb45d082cc3",
+    "public/meal-agenda-i18n.mjs": "b0b605b0eb80e89da33f2ba1fcce4f8bd6470fffdddd3f13f08479b7625a88c8",
+    "public/meal-agenda.css": "a36a02e804bc65c9f69906b79e1a2f93462787fe86ab450cfa4fe5bf7eb23a47",
+    "scripts/meal-agenda-browser-check.mjs": "126b030bd27cb5789579d13cabc0be08f96f79cfa784c3cfc02874750b8c1f03",
+    "scripts/trip-schedule-browser-check.mjs": "18c5ed48a009924ff64190a9bdd083100053f5fc3565eed9758fb8bf7701e53c",
+    "tests/meal-agenda.test.mjs": "6ddbb224b535f5105fcc06427792700d42909932639755b53c6776170b34d760"
+  },
+  "observations": [
+    {
+      "name": "Departure-based meal window and actionable food directory",
+      "result": "pass",
+      "evidence": "11:00 departure yields a dated lunch window; no restaurant or intermediate road location is invented. Browse opens and focuses the existing selectable food directory, without provider calls."
+    },
+    {
+      "name": "Existing pause recommendation and alternative",
+      "result": "pass",
+      "evidence": "Charlie offers 45 minutes in lunch, compared with 30 at Bravo. External Google restaurant searches use the selected point and have no claimed Place ID or imported rating."
+    },
+    {
+      "name": "Meal option opens the actual planned map point",
+      "result": "pass",
+      "evidence": "Show stop uses the existing stable stop identity and map marker."
+    },
+    {
+      "name": "Packed, skipped, insufficient and invalid meal windows",
+      "result": "pass",
+      "evidence": "Mode and minimum-duration edits recompute locally; insufficient pauses and invalid clocks never become recommended restaurant stops."
+    },
+    {
+      "name": "Missing timing and changed departure invalidate old choices",
+      "result": "pass",
+      "evidence": "Unknown break duration removes downstream meal options; changing the start time replaces lunch with dinner without retained old recommendations."
+    },
+    {
+      "name": "Bilingual responsive meal agenda en 320",
+      "result": "pass",
+      "evidence": "Two timing choices, readable date/time and 44px actions fit 320px without coordinate labels or horizontal overflow."
+    },
+    {
+      "name": "Bilingual responsive meal agenda en 390",
+      "result": "pass",
+      "evidence": "Two timing choices, readable date/time and 44px actions fit 390px without coordinate labels or horizontal overflow."
+    },
+    {
+      "name": "Bilingual responsive meal agenda en 1440",
+      "result": "pass",
+      "evidence": "Two timing choices, readable date/time and 44px actions fit 1440px without coordinate labels or horizontal overflow."
+    },
+    {
+      "name": "Bilingual responsive meal agenda fr 320",
+      "result": "pass",
+      "evidence": "Two timing choices, readable date/time and 44px actions fit 320px without coordinate labels or horizontal overflow."
+    },
+    {
+      "name": "Bilingual responsive meal agenda fr 390",
+      "result": "pass",
+      "evidence": "Two timing choices, readable date/time and 44px actions fit 390px without coordinate labels or horizontal overflow."
+    },
+    {
+      "name": "Bilingual responsive meal agenda fr 1440",
+      "result": "pass",
+      "evidence": "Two timing choices, readable date/time and 44px actions fit 1440px without coordinate labels or horizontal overflow."
+    },
+    {
+      "name": "Meal edits preserve focus and start no requests",
+      "result": "pass",
+      "evidence": "Window and meal-length edits issue no API calls and retain the focused input."
+    },
+    {
+      "name": "Expired search action is stopped before navigation",
+      "result": "pass",
+      "evidence": "Advancing the UI clock beyond the road deadline removes stale choices and prevents the existing Google search anchor from opening."
+    },
+    {
+      "name": "Short trip has no forced restaurant",
+      "result": "pass",
+      "evidence": "07:00 to 08:00 has no lunch/dinner window."
+    },
+    {
+      "name": "Empty DST-invalid agenda offers settings repair",
+      "result": "pass",
+      "evidence": "Ambiguous October meal time is reported instead of a misleading no-meals state, with focused meal-window repair."
+    },
+    {
+      "name": "Show more preserves keyboard position",
+      "result": "pass",
+      "evidence": "A TEST ONLY ten-day continuous source leg exercises pagination; revealing the next six meal windows focuses their first heading. This source fixture does not validate safe multi-day driving."
+    }
+  ],
+  "routeChecks": 5,
+  "accountCalls": 0,
+  "deviceCalls": 0,
+  "externalBrowserResources": "blocked",
+  "scope": "Production controllers with isolated TEST ONLY address/road fixtures; external search URLs verified without requesting Google content. No actual food, hours, Google ratings, booking or device acceptance."
+}

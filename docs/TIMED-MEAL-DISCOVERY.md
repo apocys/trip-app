@@ -46,3 +46,5 @@ PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node scripts/meal-road-
 The shell cache v83 includes the new UI and pure shared modules; APIs and source results remain excluded. No production service or booking was deployed.
 
 The [local served smoke check](assets/meal-road-local-smoke.json) verifies nine served files match source, all 126 shell assets resolve, both invalid endpoint bodies fail closed, private shared planner modules remain inaccessible and browser source reports still match. Configuration-only production preflight keeps the food source disabled and makes no upstream probe.
+
+The next [bounded meal-corridor stage](MEAL-CORRIDOR.md) now searches up to three timed areas in one deliberate action. The single-area contract and explicit detour review remain available.

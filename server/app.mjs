@@ -159,6 +159,15 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
         try{const result=await (url.pathname==='/api/itinerary-search'?liveServices.itinerarySearch:liveServices.itineraryComparison)(input,{signal:controller.signal});if(!controller.signal.aborted)return json(res,200,result);return;}
         finally{res.removeListener('close',cancelled);}
       }
+      if(url.pathname==='/api/meal-corridor/search'){
+        if(req.method!=='POST')return fail(res,405,'METHOD_NOT_ALLOWED','Use POST for a meal window search.');
+        if(url.search)return fail(res,400,'INVALID_PROVIDER_REQUEST','Meal window searches do not accept URL parameters.');
+        if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']??''))return fail(res,415,'JSON_REQUIRED','Send this request as application/json.');
+        const input=await body(req),controller=new AbortController(),cancelled=()=>{if(!res.writableEnded)controller.abort();};
+        res.once('close',cancelled);
+        try{const result=await liveServices.mealCorridor(input,{signal:controller.signal});if(!controller.signal.aborted)return json(res,200,result);return;}
+        finally{res.removeListener('close',cancelled);}
+      }
       if (['/api/restaurants/search','/api/meal-areas','/api/meal-restaurants/search'].includes(url.pathname)) {
         if(req.method!=='POST')return fail(res,405,'METHOD_NOT_ALLOWED','Use POST for restaurant discovery.');
         if(url.search)return fail(res,400,'INVALID_PROVIDER_REQUEST','Restaurant searches do not accept URL parameters.');

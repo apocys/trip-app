@@ -1,0 +1,15 @@
+{
+  "score": 94,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Fixture acceptance blocks remote imagery; map roads and interactive venue pins remain present."
+  ],
+  "suggestions": [],
+  "reasoning": "Chronological time tabs retain source identity, visibly mark the active area and localize the generated caption. Phone venue cards expose review/contact controls without overflow. Desktop preserves road and separate source pins. Actual responsive actions and callbacks passed.",
+  "threshold": 90,
+  "thresholdPassed": true,
+  "next_actions": [],
+  "reference": "docs/assets/meal-road-phone-fr.png",
+  "generated": "work/meal-corridor-browser/corridor-areas-fr-390.png"
+}

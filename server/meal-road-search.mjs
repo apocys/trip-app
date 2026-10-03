@@ -2,7 +2,7 @@ import {randomBytes} from 'node:crypto';
 import {RequestError} from '../shared/planner.mjs';
 import {validateRouteRequest} from './geography.mjs';
 import {validRoad,validRoadResult,orderedGeometry} from './fuel-detours.mjs';
-import {normalizeMealRoadContext,deriveMealRoadArea} from '../public/meal-road-position.mjs';
+import {normalizeMealRoadContext,deriveMealRoadArea,deriveMealRoadAreas} from '../public/meal-road-position.mjs';
 
 const fail=()=>{throw new RequestError('Choose a current road and meal window.',[],'INVALID_PROVIDER_REQUEST');};
 const exact=(value,keys)=>value&&typeof value==='object'&&!Array.isArray(value)&&[Object.prototype,null].includes(Object.getPrototypeOf(value))&&Reflect.ownKeys(value).length===keys.length&&Reflect.ownKeys(value).every(key=>typeof key==='string'&&keys.includes(key));
@@ -17,15 +17,27 @@ export function createMealRoadSearchService({getRouteEntry,provider,now=()=>Date
   const current=()=>Number.isFinite(expiry)&&expiry>now()&&validRoadResult(entry.result,request,now())&&selected&&validRoad(selected,count)&&orderedGeometry(selected.geometry.coordinates,request);
   if(!current())fail();return {entry,request,selected,expiry,current};
  }
- function area(raw){
+ function prepare(raw){
   if(!exact(raw,['quoteToken','routeId','windowId','context'])||typeof raw.windowId!=='string'||!/^20\d{2}-\d{2}-\d{2}:(?:lunch|dinner)$/.test(raw.windowId))fail();
   const bound=road(raw);let context;try{context=normalizeMealRoadContext(raw.context);}catch{fail();}
   if(context.stops.length!==(bound.request.waypoints?.length??0)||context.stops.some((stop,index)=>!samePoint(stop.point,bound.request.waypoints[index])))fail();
-  const derived=deriveMealRoadArea(bound.selected,context,raw.windowId),clock=now(),base={road:{quoteToken:raw.quoteToken,routeId:raw.routeId},context,source:structuredClone(bound.entry.result.source),fetchedAt:bound.entry.result.fetchedAt,expiresAt:new Date(bound.expiry).toISOString()};
+  const base={road:{quoteToken:raw.quoteToken,routeId:raw.routeId},context,source:structuredClone(bound.entry.result.source),fetchedAt:bound.entry.result.fetchedAt,expiresAt:new Date(bound.expiry).toISOString()};
+  return {bound,context,base};
+ }
+ function issue(base,position,expiry){
+  const clock=now();for(const [key,value] of areas)if(value.expiresAt<=clock)areas.delete(key);if(areas.size>=100)areas.delete(areas.keys().next().value);
+  const areaToken=randomBytes(24).toString('base64url'),value={...position,token:areaToken};
+  areas.set(areaToken,{...structuredClone(base),area:structuredClone(value),expiresAt:expiry});return value;
+ }
+ function area(raw){
+  const {bound,context,base}=prepare(raw),derived=deriveMealRoadArea(bound.selected,context,raw.windowId);
   if(derived.status!=='ready')return {...base,...derived};
-  for(const [key,value] of areas)if(value.expiresAt<=clock)areas.delete(key);if(areas.size>=100)areas.delete(areas.keys().next().value);
-  const areaToken=randomBytes(24).toString('base64url'),value={...derived.area,token:areaToken};
-  areas.set(areaToken,{...structuredClone(base),area:structuredClone(value),expiresAt:bound.expiry});return {...base,status:'ready',area:value};
+  return {...base,status:'ready',area:issue(base,derived.area,bound.expiry)};
+ }
+ /** Internal sampled-area issuance; coordinates remain private server choices. */
+ function corridorAreas(raw){
+  const {bound,context,base}=prepare(raw),derived=deriveMealRoadAreas(bound.selected,context,raw.windowId);
+  return {...base,...derived,areas:derived.status==='ready'?derived.areas.map(position=>issue(base,position,bound.expiry)):[]};
  }
  async function search(raw){
   if(!exact(raw,['mealAreaToken','radiusMeters'])||!token(raw.mealAreaToken)||![500,1000,2000].includes(raw.radiusMeters))fail();
@@ -36,5 +48,5 @@ export function createMealRoadSearchService({getRouteEntry,provider,now=()=>Date
   if(['ready','no-data'].includes(result.status)&&(!Number.isFinite(fetched)||fetched>now()||expiry<=now()))return {status:'expired',candidates:[],fetchedAt:null,expiresAt:null};
   return {...result,scope:'meal-road-area',radiusMeters:raw.radiusMeters,area:structuredClone(stored.area),road:structuredClone(stored.road),context:structuredClone(stored.context),expiresAt:['ready','no-data'].includes(result.status)?new Date(expiry).toISOString():null};
  }
- return {area,search};
+ return {area,search,corridorAreas};
 }
