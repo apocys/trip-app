@@ -163,6 +163,17 @@ test('chosen scheduled stay permits Easy generation and preserves reservation an
 test('chosen stay with no remaining source anchors still permits complete scheduled drafts',async context=>{
  const h=harness(context,{overnight:true,onGenerate:async(_prepared,captured)=>easyBundle(captured)});h.dialog.click('[data-source-close]');h.input.areas.anchors=[];h.ui.open();assert.equal(h.dialog.querySelector('[data-source-generate]').disabled,false);h.dialog.querySelector('[data-source-field="energy"]').checked=false;await h.dialog.submit('[data-source-generate]');assert.ok(h.dialog.querySelector('[data-easy-draft]'));assert.equal(h.requests.length,0);
 });
+test('Easy stay and meal reviews use their retained points without Google matching or supplier calls',async context=>{
+ let generated;const h=harness(context,{missingNights:1,onGenerate:async(prepared,captured)=>{const bundle=freshHotelBundle(prepared,captured);bundle.plans[0].snapshot.meals=easyBundle(captured,{meals:true}).plans[0].snapshot.meals;generated=bundle;return bundle;},onApplyDraft:()=>true});
+ setNightClocks(h);await h.dialog.submit('[data-source-generate]');const original=structuredClone(h.input),requests=h.requests.length;
+ for(const [language,label]of [['en','Google Maps reviews'],['fr','Avis Google Maps']]){
+  h.setLanguage(language);h.ui.render();const links=h.dialog.nodes.filter(node=>node.hasAttribute('data-easy-reviews'));
+  assert.equal(links.length,2,'both retained stay and meal must offer reviews');
+  const plan=generated.plans[0],stops=plan.snapshot.stops.filter(stop=>stop.kind==='stay'||plan.snapshot.meals.meals.some(meal=>meal.stopId===stop.id));
+  for(const [index,link]of links.entries()){const url=new URL(link.getAttribute('href').replaceAll('&amp;','&'));assert.equal(url.searchParams.get('query'),stops[index].point.label+', '+stops[index].point.coordinates.slice().reverse().join(','));assert.equal(url.origin,'https://www.google.com');assert.equal(url.pathname,'/maps/search/');assert.equal(url.searchParams.get('api'),'1');assert.equal(link.getAttribute('target'),'_blank');assert.equal(link.getAttribute('rel'),'noopener noreferrer');}
+  assert.match(h.dialog.innerHTML,new RegExp(label));assert.equal(h.dialog.querySelector('[data-google-venue]'),null,'no invented source-to-Google match');assert.equal(h.requests.length,requests);assert.deepEqual(h.input,original);assert.equal(h.dialog.querySelector('[data-easy-apply]').disabled,true);
+ }
+});
 for(const [name,change]of [['missing overnight departure',h=>{h.input.current.schedule.stops[0].nextDepartureLocal=null;}],['checkout conflict',h=>{h.input.current.schedule.stops[0].nextDepartureLocal='2026-10-05T08:00';}],['unknown break duration',h=>{h.input.current.schedule.stops[1].breakMinutes=null;}],['unknown departure',h=>{h.input.current.schedule.departureTime=null;}]])test(`${name} withholds Easy before providers even without meal preferences`,async context=>{
  const generated=[],h=harness(context,{overnight:true,onGenerate:async(_prepared,captured)=>{generated.push(captured);return easyBundle(captured);}});h.dialog.click('[data-source-close]');change(h);h.ui.open();assert.equal(h.dialog.querySelector('[data-source-generate]').disabled,true);await h.dialog.submit('[data-source-generate]');assert.equal(generated.length,0);assert.equal(h.requests.length,0);assert.equal(h.publications.length,0);h.dialog.click('[data-source-review="inputs"]');assert.deepEqual(h.reviews,['inputs']);assert.equal(h.dialog.open,false);
 });

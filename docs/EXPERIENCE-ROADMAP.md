@@ -2,6 +2,20 @@
 
 Decision recorded **2 October 2026** from traveller feedback. This is a delivery plan; planned features are not advertised as working. The current release still separates precise provider roads, reported infrastructure, source quotations, user assumptions and fictional sample itineraries. Driving stays with Google Maps/Waze, with Apple Maps and basic installed Organic Maps alternatives.
 
+## Feedback follow-up — 3 October 2026
+
+| Requested experience | Current implementation | Remaining acceptance |
+| --- | --- | --- |
+| Hotel, restaurant and charging ratings, with Google as the basis | Eligible discovery cards open **Google details** through the optional exact-identity adapter. Generated Easy stay/meal/qualified-EV rows now offer external Google Maps review search; it is a search, not a matched Google place. Property stars remain distinct from guest ratings. | Hermes must supply a restricted key and reviewed Place IDs, then verify real ratings, attribution and missing-rating behavior on hosted web and signed phones. Preserve original source descriptors before adding exact-identity Google details inside generated cards, and verify nested-dialog focus/return. Google widget scores do not yet rank trips. |
+| Select a restaurant or charging spot | Food cards retain the chosen outlet through area/address review; charging cards reveal their insertion and detour comparison controls. Actual served EN/FR selection and assessed Add flows are covered. | Independently verified restaurant entrances, motorway direction, connector compatibility, live occupancy and arrival tariffs remain separate checks. |
+| Suggest lunch and dinner along the trip | Editable dated meal windows drive bounded searches near the predicted road position. Easy drafts reroute and recheck meals after proposed stays; existing selected energy activity participates in the joint timetable. | Verify local venue hours/timezones, queues, walking access, dietary suitability and whole-party meal cost. Fresh energy can move later meal windows and needs full recomputation. |
+| Easy mode without specialist settings | **Easy** is the default; **Customize** retains detailed tools. **Create trip drafts** produces alternatives and a separate reviewed Apply action. | A complete recommendation needs all required energy, tolls and other payable costs. Missing data must remain visible in the simple interface. |
+| One-click trip from preferences and vehicle profile | Explicit local profile reuse restores food, meal windows, party, fuel/charging filters and vehicle/rest declarations. Reviewed joint drafts check range, driving and rest. | Starting fuel/SOC and driving history are trip-specific. Discover and qualify fresh refills/EV sessions automatically; then compare the complete bounded plans in one generation action. Booking and permission grants remain separate. |
+
+Prioritize the remaining work in this order: **fresh qualified energy before meal discovery → complete payable cost and feasibility → a supported recommendation with alternatives → live quality and access acceptance**. Combine a meal with charging only when exact access and overlapping activity are supported; otherwise count them sequentially. A station rating never proves a particular plug is available.
+
+Use the current built preview rather than interpreting an older open tab as the release. The selection, timed-meal, profile, Easy and Google adapter checks use synthetic suppliers; they do not establish live availability or authentic Google scores. [Feedback acceptance](assets/feedback-follow-up-verification.json).
+
 ## The experience to build
 
 Miloroute should answer **“Where should we pause, eat, recharge and sleep on this journey?”** A traveller sees a recommended complete plan and, whenever supply permits, two alternatives. Each explains added driving, expected arrival, total known cash, unresolved costs and why it fits the party and vehicle. A cheaper plan must not quietly remove a meal, required rest or destination energy reserve.
@@ -20,7 +34,7 @@ Three interfaces share one calculation and the same factual boundaries:
 
 | Priority | Work | Acceptance before calling it delivered |
 | --- | --- | --- |
-| P0 | Restaurant and charging selection | Food category reaches food options. Listed outlets have an explicit selection action. The chosen outlet remains attached to area review and the eventual stop. Charging selection visibly reveals its insertion/comparison controls. Disabled actions explain their prerequisite. Keyboard and EN/FR phone flows work. |
+| P0 · selection delivered | Restaurant and charging selection | Food category reaches food options. Listed outlets have an explicit selection action. The chosen outlet remains attached to area review and the eventual stop. Charging selection visibly reveals its insertion/comparison controls. Disabled actions explain their prerequisite. Keyboard and EN/FR phone flows work. |
 | P1 · timing and timed discovery delivered | Meal windows on the actual timetable | Detect lunch/dinner opportunities per travel day and local venue time. Discover a bounded set of exact restaurant candidates around the predicted road position, compare legal detours, and retain opening/access uncertainty. Offer alternatives and a reasoned recommendation. |
 | P1 · bounded discovery delivered | Meal corridor coverage | Search a bounded set of earlier/middle/later timed positions, preserve empty/partial coverage, then compare legal access and dated arrival. A sparse central motorway point must not produce invented food or unlimited retry requests. |
 | P1 · reviewed timing delivered | Meal-aware complete-plan comparison | Preserve the same required meal windows across alternatives. Check the full pause after the chosen energy activity before ranking; unknown/outside/short meal timings cannot authorize Apply. [Contract and evidence](MEAL-ITINERARIES.md). |
@@ -99,7 +113,8 @@ Automated contracts must cover these boundaries, and served EN/FR phone-size bro
 
 - Implemented: basic Easy generation around up to two already chosen, explicitly scheduled stays; at most two unmet road meal windows keep their real dates. Original hotel quote selection and reservation remain; final reroutes cannot silently introduce uncovered meals. Cards expose stay dates, next departure, dated meals and contact links.
 - Implemented next stage: fresh hotel alternatives before discovering each resulting day’s meals, with entered checkout clocks, per-plan review and exact quote selection on Apply. Two hotel searches, three hotel combinations, six dated meal corridors and six roads bound this action.
-- Next: compose qualified refills or EV sessions and assess the complete bounded alternatives. Saved vehicle preferences do not supply starting energy, driving history, availability or payable booking authority.
+- Implemented: new hotel alternatives also support reviewed joint vehicle, driving and rest assessment, with declared activity/rest/fees before dated meal discovery. [Joint contract](EASY-JOINT-DRAFTS.md).
+- Next: compose fresh qualified refills or EV sessions and assess the complete bounded alternatives. Saved vehicle preferences do not supply starting energy, driving history, availability or payable booking authority.
 
 ## Remaining blindspots from this feedback
 

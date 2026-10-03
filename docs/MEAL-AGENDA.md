@@ -2,7 +2,7 @@
 
 Delivered: an EN/FR meal agenda in the precise trip panel. It uses the chosen date, departure clock, road legs, explicit pauses and overnight departures. Each relevant travel day shows lunch/dinner windows. When declared pauses fit, it recommends the longest usable overlap and lists the other suitable pauses. Pin actions select the existing stop on the map; restaurant actions open an external Google Maps search near that selected point. Choose a food stop opens the existing selectable motorway-food directory.
 
-Lunch 12:00–14:00, dinner 19:00–21:00 and a 30-minute meal are editable product defaults. Each meal can instead use packed food or be skipped. The meal length accepts 15–180 whole minutes; windows stay within one calendar day. These preferences live only in the current page session: they are not yet saved in traveller profiles or road drafts. Clearing the whole trip resets them. Editing them does not start provider requests, insert stops or change reservations.
+Lunch 12:00–14:00, dinner 19:00–21:00 and a 30-minute meal are editable product defaults. Each meal can instead use packed food or be skipped. The meal length accepts 15–180 whole minutes; windows stay within one calendar day. Daily meal defaults can be explicitly saved and reused in a [traveller profile](TRAVELLER-PROFILES.md). Current trip edits remain in the page session unless saved to that profile; per-day overrides and persistence in saved road drafts remain open. Clearing the whole trip resets them. Editing them does not start provider requests, insert stops or change reservations.
 
 ## What the recommendation establishes
 
@@ -42,4 +42,4 @@ The timetable regression now chooses a future fixture year, avoiding the main fo
 
 ## Next release gates
 
-Verified independent restaurant identity and permitted ratings display; actual entrance/direction/detour/hour checks; contact fallback; hotel-arrival meals; per-day/venue-zone overrides; persisted meal/profile settings; bounded complete-plan orchestration and explicit whole-party meal-cost obligations. The agenda does not alter the complete-trip cash calculation or make Easy/one-click production ready. Provider accounts alone do not close these gaps. Signed phone acceptance and production hosting remain separate gates.
+Verified independent restaurant identity and permitted ratings display; actual entrance/direction/detour/hour checks; contact fallback; hotel-arrival meals; per-day/venue-zone overrides; per-day overrides and meal-preference persistence in saved road drafts; bounded complete-plan orchestration and explicit whole-party meal-cost obligations. The agenda does not alter the complete-trip cash calculation or make Easy/one-click production ready. Provider accounts alone do not close these gaps. Signed phone acceptance and production hosting remain separate gates.

@@ -1,5 +1,7 @@
 # Miloroute
 
+**Easy trips:** reuse your saved preferences, set this trip's departure and starting energy, then **Create trip drafts**. Review timed meals and hotel alternatives before Apply. Generated stay, meal and qualified charging rows offer Google Maps review search; matched Google details on discovery cards require approved credentials. [Feedback, delivered behavior and next priorities](docs/EXPERIENCE-ROADMAP.md).
+
 **Find stops for this trip:** prepare fresh hotel, timed restaurant and reported fuel/charging options in one bounded EN/FR search. Review every returned choice in the existing selectors; confirmed stays and chosen energy stops remain intact. No automatic selection, booking or complete-cost claim. [Contract and evidence](docs/TRIP-SOURCE-PREPARATION.md).
 
 **Guided trip checks:** review departure time, starting energy and driving history in a compact EN/FR dialog. Reuse saved vehicle declarations, correct missing fields in their existing controls, then start the retained-source assessment. Changes to source choices or the trip revoke the review; unknown costs stay explicit. [Scope and next stages](docs/TRIP-INPUT-CHECKS.md).

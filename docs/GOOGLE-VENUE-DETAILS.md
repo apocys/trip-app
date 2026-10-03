@@ -4,6 +4,8 @@ Hotels, reported restaurants and charging stations can open a separate **Google 
 
 The existing source cards keep their own facts. Hotel property classification is not a Google review score. Restaurant ratings stay unknown until a permitted Google view supplies them; a station review does not establish an individual connector's occupancy, access, compatibility or tariff. Address-only directory entries keep external Google search and contact links; they do not gain guessed coordinates or a matched Google identity.
 
+Generated Easy trip rows now retain an external Google Maps review-search action for stays, meals and qualified EV-session points, alongside source/contact links. These searches use the retained human label and point and do not import scores or establish a matched Google venue. Exact-identity UI Kit actions inside generated cards require preserving the original source descriptors and separate nested-dialog focus/return acceptance; they are not implemented by this fallback.
+
 ## Display and factual boundaries
 
 A deliberate button press submits only the independently sourced namespace, source ID, exact canonical name/address and reported point. The server matches these against an operator-reviewed private registry. It never searches for a nearby business, guesses a match or calls Google. A match yields a random, single-use frame token lasting two minutes. The bounded4KiB request envelope admits maximum canonical multilingual names/addresses. Consumption rechecks configuration, file safety, current mapping and expiry. Unmatched, disabled, unsafe, revoked or expired identity produces no SDK request.

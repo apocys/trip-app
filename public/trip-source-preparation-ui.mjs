@@ -1,4 +1,5 @@
 import {icon} from './icons.mjs';
+import {googleReviewSearchLink,googleReviewSearchMessages} from './google-reviews.mjs';
 import {itineraryComparisonResponseCurrent,itineraryPlanForApply} from './itinerary-comparison-ui.mjs';
 import {hydrateMilo,releaseMilo,setMiloState} from './motion.mjs';
 import {humanPlaceLabel} from './map.mjs';
@@ -46,8 +47,9 @@ export function createTripSourcePreparation({container,dialog,getInput,getGuard,
  const applicable=plan=>{const row=draftRow(plan);return !controller&&current()&&plan.expiry>Date.now()&&row&&(!jointMode()||assessedOption(plan,row))&&row.budgetStatus!=='exceeded'&&(!hasMeals(plan)||(jointMode()?assessedOption(plan,row):row.mealsEligible===true))&&(!hasMeals(plan)&&drafts.scope!=='fresh-hotel-source-shortlist'||reviewed.has(plan.id))&&typeof onApplyDraft==='function';};
  function mealLinks(place){
   let url=null;try{const parsed=new URL(place.sourceUrl);if(parsed.protocol==='https:'&&!parsed.username&&!parsed.password)url=parsed.href;}catch{}
-  const phone=typeof place.phone==='string'&&/^\+[1-9]\d{6,14}$/.test(place.phone)?place.phone:null;
-  return url||phone?`<span class="easy-meal-links">${url?`<a href="${escape(url)}" target="_blank" rel="noopener noreferrer" data-easy-source>${icon('external')}${escape(t('stopSource'))}</a>`:''}${phone?`<a href="tel:${escape(phone)}" data-easy-call>${icon('phone')}${escape(t('callStop'))}</a>`:''}</span>`:'';
+ const phone=typeof place.phone==='string'&&/^\+[1-9]\d{6,14}$/.test(place.phone)?place.phone:null;
+  const label=humanPlaceLabel(place.point?.label,''),reviews=googleReviewSearchLink({name:label,coords:place.point?.coordinates}),reviewText=googleReviewSearchMessages[getLanguage()==='fr'?'fr':'en'];
+  return url||phone||reviews?`<span class="easy-meal-links">${url?`<a href="${escape(url)}" target="_blank" rel="noopener noreferrer" data-easy-source>${icon('external')}${escape(t('stopSource'))}</a>`:''}${phone?`<a href="tel:${escape(phone)}" data-easy-call>${icon('phone')}${escape(t('callStop'))}</a>`:''}${reviews?`<a href="${escape(reviews)}" target="_blank" rel="noopener noreferrer" data-easy-reviews aria-label="${escape(reviewText.label)} · ${escape(label)}" title="${escape(reviewText.note)}">${icon('external')}${escape(t('reviews'))}</a>`:''}</span>`:'';
  }
  function draftBundleValid(bundle){
   if(bundle?.scope!==easyScope()||!Number.isSafeInteger(bundle.expiry)||bundle.expiry<=Date.now()||bundle.expiry>pendingExpiry||(jointMode()?bundle.assessmentMode!=='joint'||bundle.qualifiedEnergyScope!=='retained-selected-offers'||!itineraryComparisonResponseCurrent(bundle.assessment,bundle.plans):bundle.assessment?.mode!=='roads-stays')||!Array.isArray(bundle.plans)||bundle.plans.length<1||bundle.plans.length>3||new Set(bundle.plans.map(plan=>plan?.id)).size!==bundle.plans.length||!Array.isArray(bundle.assessment.plans)||!Number.isFinite(Date.parse(bundle.assessment.quoteExpiresAt))||Date.parse(bundle.assessment.quoteExpiresAt)<bundle.expiry)return false;
@@ -61,7 +63,7 @@ export function createTripSourcePreparation({container,dialog,getInput,getGuard,
   const stayDeclarations=stay&&jointMode()&&drafts.scope==='fresh-hotel-source-shortlist'?`<small data-easy-stay-declarations>${escape(t('activity'))} · ${escape(energy?.pause)} min · ${escape(t('rest'))} · ${escape(energy?.rest)} min</small>`:'';
   const stayDetails=stay?`<small data-easy-stay-dates>${escape(place.checkin)} → ${escape(place.checkout)}</small><small data-easy-stay-departure>${escape(t('nextDeparture'))} · ${escape(timing?.nextDepartureLocal?.replace('T',' · '))} · ${escape(plan.schedule?.timeZone)}</small><small data-easy-stay-price>${escape(t('hotelQuote'))} · ${escape(price)}</small>`:'';
   const mealDetails=meal&&drafts.scope!=='same-day-source-shortlist'?`<small data-easy-meal-window>${escape(t(intent.meal))} · ${escape(intent.localDate)} · ${escape(intent.start)}–${escape(intent.end)} · ${escape(intent.timeZone)}</small>`:'';
-  return `<li ${stay?'data-easy-stay':''}>${icon(stay?'bed':meal?'food':place.kind==='origin'?'car':place.kind==='destination'?'pin':energyIcon)}<span>${escape(humanPlaceLabel(place.point.label,''))}${Number.isFinite(timing?.breakMinutes)?`<small>${timing.breakMinutes} min</small>`:''}${stayDetails}${stayDeclarations}${mealDetails}${meal||stay?mealLinks(place):''}</span></li>`;
+  return `<li ${stay?'data-easy-stay':''}>${icon(stay?'bed':meal?'food':place.kind==='origin'?'car':place.kind==='destination'?'pin':energyIcon)}<span>${escape(humanPlaceLabel(place.point.label,''))}${Number.isFinite(timing?.breakMinutes)?`<small>${timing.breakMinutes} min</small>`:''}${stayDetails}${stayDeclarations}${mealDetails}${meal||stay||plan.settings.vehicle.kind==='ev'&&energy?.offers?.some(offer=>offer.sourceMode==='ev-session'&&offer.evSource?.stationId)?mealLinks(place):''}</span></li>`;
  }
  function draftCards(blocked){
   if(!drafts)return '';

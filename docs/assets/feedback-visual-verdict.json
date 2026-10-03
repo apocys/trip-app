@@ -1,0 +1,13 @@
+{
+  "score": 94,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Review search adds one wrapping44px action row to generated hotel, meal and qualified charger stops.",
+    "Narrow cards show fewer stops at once while retaining the existing scroll body and fixed footer."
+  ],
+  "suggestions": [
+    "Keep the shared wrapping contact row and44px targets for any further review actions."
+  ],
+  "reasoning": "EN/FR320/390 captures preserve the existing compact green card hierarchy, human addresses and dated details. Charger identity and review action are visible together; the fixed review/Apply flow remains accessible."
+}
