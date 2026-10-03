@@ -1,0 +1,121 @@
+{
+  "status": "pass",
+  "checkedAt": "2026-10-03T16:01:07.307Z",
+  "scope": "TEST ONLY actual served app and private route/arrival/session registries. Synthetic supplier, no actual tariff/availability/GPS/device/booking/deployment acceptance.",
+  "checks": [
+    {
+      "name": "Exact planned charger derives arrival SOC and local start from private road",
+      "result": "pass",
+      "evidence": "100km road split at50km: declared40kWh less10kWh gives60%; exact08:30 clock. One private preflight, no tariff, route, range assessment, booking or GPS action."
+    },
+    {
+      "name": "Separate deliberate pricing uses derived inputs and original private discovery",
+      "result": "pass",
+      "evidence": "Only Check session estimates requests a modeled session. Tariff/model and target remain traveller inputs; fees, availability and arrival tariff remain unknown."
+    },
+    {
+      "name": "ENFR320/390 arrival action, source clock and unchanged inputs",
+      "result": "pass",
+      "evidence": "44px icon control, compact date/zone, wrapped fields and no horizontal overflow; language changes retain exact forecast and quote inputs."
+    },
+    {
+      "name": "Editing vehicle energy clears derived inputs and old price",
+      "result": "pass",
+      "evidence": "Actual app profile callback invalidates forecast; oldSOC/start and quote cannot be submitted as if current. No new provider request."
+    },
+    {
+      "name": "Editing quote assumptions rejects held late arrival",
+      "result": "pass",
+      "evidence": "Target change aborts pending forecast without overwriting inputs or publishing a quote."
+    },
+    {
+      "name": "Offline state revokes derived values before pricing",
+      "result": "pass",
+      "evidence": "No automatic reconnect or provider query; pricing needs a fresh deliberate forecast or manual inputs."
+    },
+    {
+      "name": "Derived whole session passes private range/timetable and ordered map handoff",
+      "result": "pass",
+      "evidence": "Exact30kWh arrival and10kWh whole purchase, modeled06:30Z start, declared15min rest and unknown fees/tariff survive actual private assessment. Google waypoint and two Waze legs include exact planned station; receiving apps are not launched."
+    },
+    {
+      "name": "Original source expiry cannot silently renew forecast or pricing",
+      "result": "pass",
+      "evidence": "Original discovery clock and derived timer expire without new source or quote. Existing private quoted session remains bounded by its original deadline."
+    },
+    {
+      "name": "Exact fractional arrival above99% can deliberately price to100%",
+      "result": "pass",
+      "evidence": "Private prefix consumes two ceiling Wh;49998Wh of50kWh derives99.996%. Native input accepts it and the separate genuine estimate endpoint retains the exact2Wh purchase."
+    }
+  ],
+  "screenshots": [
+    "ev-arrival-en-320.png",
+    "ev-arrival-en-390.png",
+    "ev-arrival-fr-320.png",
+    "ev-arrival-fr-390.png"
+  ],
+  "touchChecks": [
+    {
+      "language": "en",
+      "width": 320,
+      "height": 44,
+      "widthPx": 145.578125
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "height": 44,
+      "widthPx": 145.578125
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "height": 44,
+      "widthPx": 200.78125
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "height": 44,
+      "widthPx": 200.78125
+    }
+  ],
+  "sourceHashes": {
+    "server/ev-arrival.mjs": "fb5d69fcfd4d6952f6986cdeeaf03c0aa80528871a64b357b09d2d3da7d3606e",
+    "server/app.mjs": "04e7da2c40a27e49fc5930a1bcd3aa1dabfb488ba62bbf194e7e0906218f0259",
+    "server/live-trip.mjs": "44f43bab7e5d1e281652b46c1a6b6cedee5ea6b41eacddc3b695cc9b17822436",
+    "shared/journey-itinerary.mjs": "5375823f997ea11a771f58bc6844350b98b5314366833c53590e7c2a1e5b6db8",
+    "public/ev-arrival-preview.mjs": "88cb555694b2be95b07f88b6d37df44c319d61967ce4baecbceca63d5d11139e",
+    "public/ev-quotes.mjs": "2c678239fb2094700b13495df1d88bc221e24e6b30c3e9910301075d7e672da8",
+    "public/ev-i18n.mjs": "a0737d13017efafe0de16fdbede9dc899085033e57a5ebdeaede8751acea8a92",
+    "public/app.js": "353e51ee0b3a8344a1c6911a27fed449527dc195d4b4b36be418a01b14413cf0",
+    "public/sw.js": "2c2dc79d2f2f5d52b7de56e0ce1c312d3c43247853bfbd3f7bad4c8498c7e16c",
+    "scripts/ev-arrival-browser-check.mjs": "51978980876e186fffeb280e449d26570018660a8d2fe522deacb88f08300dc1"
+  },
+  "verifiedSourceHashes": {
+    "server/ev-arrival.mjs": "fb5d69fcfd4d6952f6986cdeeaf03c0aa80528871a64b357b09d2d3da7d3606e",
+    "server/app.mjs": "04e7da2c40a27e49fc5930a1bcd3aa1dabfb488ba62bbf194e7e0906218f0259",
+    "server/live-trip.mjs": "44f43bab7e5d1e281652b46c1a6b6cedee5ea6b41eacddc3b695cc9b17822436",
+    "shared/journey-itinerary.mjs": "5375823f997ea11a771f58bc6844350b98b5314366833c53590e7c2a1e5b6db8",
+    "public/ev-arrival-preview.mjs": "88cb555694b2be95b07f88b6d37df44c319d61967ce4baecbceca63d5d11139e",
+    "public/ev-quotes.mjs": "2c678239fb2094700b13495df1d88bc221e24e6b30c3e9910301075d7e672da8",
+    "public/ev-i18n.mjs": "a0737d13017efafe0de16fdbede9dc899085033e57a5ebdeaede8751acea8a92",
+    "public/app.js": "353e51ee0b3a8344a1c6911a27fed449527dc195d4b4b36be418a01b14413cf0",
+    "public/sw.js": "2c2dc79d2f2f5d52b7de56e0ce1c312d3c43247853bfbd3f7bad4c8498c7e16c",
+    "scripts/ev-arrival-browser-check.mjs": "51978980876e186fffeb280e449d26570018660a8d2fe522deacb88f08300dc1"
+  },
+  "counts": {
+    "roads": 4,
+    "charging": 5,
+    "quotes": 3,
+    "energy": 0,
+    "joint": 1,
+    "itinerary": 0,
+    "paid": 0,
+    "bookings": 0,
+    "arrivals": 5
+  },
+  "errors": [],
+  "gps": 0
+}

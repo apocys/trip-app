@@ -1,0 +1,87 @@
+{
+  "status": "pass",
+  "cache": "miloroute-shell-v113",
+  "shellAssets": 155,
+  "distribution": [
+    {
+      "origin": "http://127.0.0.1:4298",
+      "shellAssets": 155,
+      "workerHash": "2c2dc79d2f2f5d52b7de56e0ce1c312d3c43247853bfbd3f7bad4c8498c7e16c",
+      "sourceBuildAndServedMatch": true
+    }
+  ],
+  "readiness": {
+    "httpStatus": 503,
+    "fullProductReady": false
+  },
+  "implementationHashes": {
+    "server/app.mjs": "04e7da2c40a27e49fc5930a1bcd3aa1dabfb488ba62bbf194e7e0906218f0259",
+    "server/break-detours.mjs": "314a7ff87d3d7099152b7f7e193acb1e827616b3d6d3c2e888b274d6e34748bc",
+    "server/charging-corridor.mjs": "5bfca3301630f442d1f4b85cfebf373f2075172f426dde1d440c1aed0db34ea0",
+    "server/charging-detours.mjs": "07c267ca3dae20816cfd53c2516ad93f5ffb1cae2d8dad71fa09070216e49562",
+    "server/charging.mjs": "61061291a24f4f27101e02c0a5aaf274afd79e20023e47952e18df0cce612c73",
+    "server/energy-trip.mjs": "4cd0fb3f1d3231a428f5a86d332c84f4ca19412c36fc4813d05fbdd04ab3b2bb",
+    "server/ev-arrival.mjs": "fb5d69fcfd4d6952f6986cdeeaf03c0aa80528871a64b357b09d2d3da7d3606e",
+    "server/ev-prices.mjs": "6fb1d4a92fb447513aa44e4c904bd69a630936834fb8d31f6b965af305b6bbc5",
+    "server/ev-sessions.mjs": "76c3182f13e8ff9f3c1c6bc96eeb640ea2bae5b0ec0ab868fd45aad338021bd0",
+    "server/ev-vehicles.mjs": "7b1ca33ee92fab03bd93d83fdc98dcb1d240389e1c3ad7b84f6768228869a935",
+    "server/fuel-corridor.mjs": "2c6b33ad1ab2d81207d76cca331b6ffc88e053e6f2a9efe4245b6de8ba153b20",
+    "server/fuel-detours.mjs": "e1497ff77ea62ce0ad59e4895f7461454d8a554871e8125b2c78a13ee1a92dfe",
+    "server/fuel.mjs": "bd3ea559206ace914bf874a8d067772556ee68102a88988bff2b9e1055fa13ad",
+    "server/geography.mjs": "ca36c3f4e00533de08398db29c65c6f46ecf59426c52423cac6fdd940c5f7355",
+    "server/google-venue-page.mjs": "a764f64785e2b0bb8c15b68fad1800a1cc512de7e10731cffbe9665603ffeb1d",
+    "server/google-venues.mjs": "d94738bd53c3a3d5a468ef2d0e94289738fc6d632564df594e92cdfce210264d",
+    "server/guidance.mjs": "029614db7f8fe895599241596c7210abbf0d1e71136cbc85d1a8df417fa1b112",
+    "server/hotels.mjs": "66ef1292f848ff05749c214e01f663e78d643f28cdbc753d3828539c3d64f370",
+    "server/index.mjs": "ec36e115f021ee168f6c23731722e45619d0d41703be14823eb178c66bd539ec",
+    "server/itinerary-comparison.mjs": "98094e3ee1b8833b8de15ea7f960deba6005e12483ebe0439719583b45c38aa7",
+    "server/journey-trip.mjs": "a50d433f5244483485233d8e5675bd7eac3b2fb08f7a47f2ccd51537165ce381",
+    "server/live-trip.mjs": "44f43bab7e5d1e281652b46c1a6b6cedee5ea6b41eacddc3b695cc9b17822436",
+    "server/meal-corridor.mjs": "e786741b1fb060d7b589eaa2ee270843b29629117c9573ae7c0a73d2f67c27eb",
+    "server/meal-road-search.mjs": "677ed417890c3617e5c90ee331afab3c75976b2585a8d464d41d3030323fa9fa",
+    "server/provider-budget.mjs": "bbdacfdd21cbfb58bd8d5e7e9cfcb63deb69da0b826a18c31b4f812159ba516c",
+    "server/restaurant-search.mjs": "37a8ff3f17f345bac2672c7a61616a990e5df70ecc7a45400e6a419df909bec3",
+    "server/restaurants.mjs": "379e851cde5f6b06db382b2c76e81be6be1bdfbbf1e4e83ea00f3695b89cd265",
+    "server/stay-detours.mjs": "853cc7a9e9e9c86f3f0b5a3d22a47f4508b521eab451ad426d8d34d83bf3b3eb",
+    "server/stay-quotes.mjs": "4c2e08b084fed0d0e5012079f490615c59b673cc039042826749503aca49eae0",
+    "server/tolls.mjs": "f33cf1f5bc04b73abd8fc9b7b908507ca1c987a5206122a6a50b1de8623291c6",
+    "shared/README.md": "e574d0901e54f3ddc335fb2eb7d68bfb1458e434a99c93d015af0694dd182558",
+    "shared/costs.mjs": "986d55a5ac48d4a585ced796dd04329ede1961083ac1c5cf5c205d370a7e3f51",
+    "shared/demo-data.mjs": "45f72e93b35c8e2fef3d62aaa1ef45cf25facaf8e770ec97ad9af1e421f0953f",
+    "shared/energy-itinerary.mjs": "5ab7229196a3b9fd5d2857890b2727e671a3997e1cf5ba69fb367cb937618c58",
+    "shared/fuel-detour.mjs": "c37c882fe691547661225eb02849c0963c2000717070f4239d593f4266bab433",
+    "shared/fuel-purchases.mjs": "0436e8ee0ed4aa789e42dba23482de6398e1ec9f6450d665f6cee27621071a98",
+    "shared/fuel-split.mjs": "f015eaa59d69ceaf4d14a168b68614daa60666b843723a257285e117faee2861",
+    "shared/journey-itinerary.mjs": "5375823f997ea11a771f58bc6844350b98b5314366833c53590e7c2a1e5b6db8",
+    "shared/planner.mjs": "557563dc1a80fde654f9630334a815f0dff1b3ab3b5080b35d9878e08ea7e5af",
+    "shared/road-areas.mjs": "df0b3d0f5f9add858bc62b6101c5f28dd4d34dbc0c0ed76850be5e2a5ee016b3",
+    "shared/road-sphere.mjs": "a5df0969d651078017691d7b6122f1677e24001bcf7240ceb6dac1f9140a4eaf",
+    "shared/road-stops.mjs": "c217bc7057458aaecfa7b84483cc9eb02b9b5ae5bbbe4c2ec83955625fd0a9e1"
+  },
+  "implementationFiles": 42,
+  "endpointInvalidRequest": {
+    "httpStatus": 400,
+    "noStore": true
+  },
+  "privatePaths404": [
+    "/server/ev-arrival.mjs",
+    "/tests/ev-arrival.test.mjs",
+    "/work/easy-ev-sequential-distribution.json",
+    "/docs/EV-ARRIVAL-PREVIEW.md"
+  ],
+  "existingTabsUntouched": true,
+  "builtRoot": "work/easy-ev-sequential-build-input/dist",
+  "existing4293Unmodified": true,
+  "existing4295Unmodified": true,
+  "existing4296Unmodified": true,
+  "existing4297Unmodified": true,
+  "last4297WorkerHash": "2d3edb3139f717e55bf1585021a1c229f9abc7edb29d1c115bb6852387971f9e",
+  "intermediate4296WorkerHash": "c2e57d95ce48dd579dad897c98a34cfcbe82f84f0f8dd1f51da6553dbefc96fb",
+  "previous4295WorkerHash": "0106a8b5115a4f00f6767124f01f6a50d86340c98daee7b43f6464bcd240d2b8",
+  "previousPreview": {
+    "origin": "http://127.0.0.1:4293",
+    "cache": "miloroute-shell-v109",
+    "workerHash": "ffefcb2d5d22904a75186d1c275866307b6fb8ffd6f42b63b96a9c14ceac1b9e"
+  },
+  "scope": "Static HTTP bytes verified; no existing tab reloaded or preview process restarted. No production deployment."
+}

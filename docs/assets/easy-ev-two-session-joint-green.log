@@ -1,0 +1,100 @@
+TAP version 13
+# Subtest: fresh modeled EV scope binds genuine private assessment without weakening issuer validation
+ok 1 - fresh modeled EV scope binds genuine private assessment without weakening issuer validation
+  ---
+  duration_ms: 69.288375
+  type: 'test'
+  ...
+# Subtest: fresh Easy retains no-charge baseline and two final-road privately qualified charging alternatives
+ok 2 - fresh Easy retains no-charge baseline and two final-road privately qualified charging alternatives
+  ---
+  duration_ms: 63.231125
+  type: 'test'
+  ...
+# Subtest: bounded changing session durations keep the baseline and withhold every unconverged charging alternative
+ok 3 - bounded changing session durations keep the baseline and withhold every unconverged charging alternative
+  ---
+  duration_ms: 46.967083
+  type: 'test'
+  ...
+# Subtest: private infeasible charging arrivals preserve original no-charge candidate without querying a session
+ok 4 - private infeasible charging arrivals preserve original no-charge candidate without querying a session
+  ---
+  duration_ms: 14.731417
+  type: 'test'
+  ...
+# Subtest: held charging forecast/session host edits cancellation expiry and malformed answers revoke entire unpublished batch
+ok 5 - held charging forecast/session host edits cancellation expiry and malformed answers revoke entire unpublished batch
+  ---
+  duration_ms: 66.696875
+  type: 'test'
+  ...
+# Subtest: real final restaurant detours change the forecast and every retained ticket belongs to its complete meal road
+ok 6 - real final restaurant detours change the forecast and every retained ticket belongs to its complete meal road
+  ---
+  duration_ms: 86.317583
+  type: 'test'
+  ...
+# Subtest: actual session time moves the later lunch search; generated meals are replaced until final clocks and road stabilize
+ok 7 - actual session time moves the later lunch search; generated meals are replaced until final clocks and road stabilize
+  ---
+  duration_ms: 60.891166
+  type: 'test'
+  ...
+# Subtest: separate meal-policy requests keep private group authority and Apply never manufactures a whole-batch winner
+ok 8 - separate meal-policy requests keep private group authority and Apply never manufactures a whole-batch winner
+  ---
+  duration_ms: 70.254084
+  type: 'test'
+  ...
+# Subtest: a discarded early session deadline narrows later tickets and every candidate without renewal
+ok 9 - a discarded early session deadline narrows later tickets and every candidate without renewal
+  ---
+  duration_ms: 32.386708
+  type: 'test'
+  ...
+# Subtest: fresh overnight hotel proposals pair baseline and charging branches while retaining private stay quotes and dated clocks
+ok 10 - fresh overnight hotel proposals pair baseline and charging branches while retaining private stay quotes and dated clocks
+  ---
+  duration_ms: 439.239625
+  type: 'test'
+  ...
+# Subtest: road pacing waits after completion so delayed transport cannot bunch provider requests below one second
+ok 11 - road pacing waits after completion so delayed transport cannot bunch provider requests below one second
+  ---
+  duration_ms: 29.3675
+  type: 'test'
+  ...
+# Subtest: explicit two-session Easy option qualifies the entire long trip and applies both whole private sessions
+ok 12 - explicit two-session Easy option qualifies the entire long trip and applies both whole private sessions
+  ---
+  duration_ms: 43.254125
+  type: 'test'
+  ...
+# Subtest: two-session duration stabilization respects nine exact quote pairs and withholds unconverged chains
+ok 13 - two-session duration stabilization respects nine exact quote pairs and withholds unconverged chains
+  ---
+  duration_ms: 52.387959
+  type: 'test'
+  ...
+# Subtest: cancellation edit expiry and malformed second-session answers revoke the unpublished paired batch
+ok 14 - cancellation edit expiry and malformed second-session answers revoke the unpublished paired batch
+  ---
+  duration_ms: 95.093584
+  type: 'test'
+  ...
+# Subtest: explicit two-session stop capacity is reserved before any generated road forecast or quote
+ok 15 - explicit two-session stop capacity is reserved before any generated road forecast or quote
+  ---
+  duration_ms: 1.640875
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1245.379042

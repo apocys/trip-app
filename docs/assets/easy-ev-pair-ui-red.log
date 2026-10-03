@@ -1,0 +1,217 @@
+TAP version 13
+# Subtest: charging stop count defaults to one and exposes an explicit localized two-stop choice
+not ok 1 - charging stop count defaults to one and exposes an explicit localized two-stop choice
+  ---
+  duration_ms: 32.99425
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-ev-source-ui.test.mjs:85:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+
+      assert.ok(field)
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-ev-source-ui.test.mjs:85:245)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: malformed charging stop count "" blocks source requests
+not ok 2 - malformed charging stop count "" blocks source requests
+  ---
+  duration_ms: 6.57475
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-ev-source-ui.test.mjs:86:48'
+  failureType: 'testCodeFailure'
+  error: 'ev-sessions'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    fill (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-ev-source-ui.test.mjs:65:209)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-ev-source-ui.test.mjs:86:291)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: malformed charging stop count "0" blocks source requests
+not ok 3 - malformed charging stop count "0" blocks source requests
+  ---
+  duration_ms: 5.289583
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-ev-source-ui.test.mjs:86:48'
+  failureType: 'testCodeFailure'
+  error: 'ev-sessions'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    fill (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-ev-source-ui.test.mjs:65:209)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-ev-source-ui.test.mjs:86:291)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: malformed charging stop count "3" blocks source requests
+not ok 4 - malformed charging stop count "3" blocks source requests
+  ---
+  duration_ms: 4.910958
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-ev-source-ui.test.mjs:86:48'
+  failureType: 'testCodeFailure'
+  error: 'ev-sessions'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    fill (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-ev-source-ui.test.mjs:65:209)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-ev-source-ui.test.mjs:86:291)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: malformed charging stop count "1.5" blocks source requests
+not ok 5 - malformed charging stop count "1.5" blocks source requests
+  ---
+  duration_ms: 4.90375
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-ev-source-ui.test.mjs:86:48'
+  failureType: 'testCodeFailure'
+  error: 'ev-sessions'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    fill (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-ev-source-ui.test.mjs:65:209)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-ev-source-ui.test.mjs:86:291)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: malformed charging stop count "01" blocks source requests
+not ok 6 - malformed charging stop count "01" blocks source requests
+  ---
+  duration_ms: 5.101416
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-ev-source-ui.test.mjs:86:48'
+  failureType: 'testCodeFailure'
+  error: 'ev-sessions'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    fill (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-ev-source-ui.test.mjs:65:209)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-ev-source-ui.test.mjs:86:291)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: two charging stops require explicit selection and transmit bounded pair declaration
+not ok 7 - two charging stops require explicit selection and transmit bounded pair declaration
+  ---
+  duration_ms: 4.6435
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-ev-source-ui.test.mjs:87:1'
+  failureType: 'testCodeFailure'
+  error: 'ev-sessions'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    fill (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-ev-source-ui.test.mjs:65:209)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-ev-source-ui.test.mjs:87:250)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: choosing two charging stops during held catalog loading preserves model request
+not ok 8 - choosing two charging stops during held catalog loading preserves model request
+  ---
+  duration_ms: 6.52325
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-ev-source-ui.test.mjs:88:1'
+  failureType: 'testCodeFailure'
+  error: 'ev-sessions'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    fill (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-ev-source-ui.test.mjs:65:209)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-ev-source-ui.test.mjs:88:272)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: changing charging stop count aborts unpublished trip drafts
+not ok 9 - changing charging stop count aborts unpublished trip drafts
+  ---
+  duration_ms: 14.261875
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-ev-source-ui.test.mjs:89:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+
+      assert.ok(count)
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-ev-source-ui.test.mjs:89:500)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 0
+# fail 9
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 147.820667

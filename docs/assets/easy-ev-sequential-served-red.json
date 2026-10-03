@@ -1,0 +1,7 @@
+{
+  "status": "failed-before-implementation",
+  "scope": "TEST ONLY source generation blocked while maxSessions2 helper support was missing. This is not accepted release evidence.",
+  "error": "AssertionError [ERR_ASSERTION]: Generation should reach genuine private comparison: Find your stops\nTEST ONLY \u2014 Place Bellecour, Lyon\nTEST ONLY \u2014 All\u00e9es proven\u00e7ales, Mont\u00e9limar\n\n2 \u00b7 2026-10-05\n\nCharging\n2 options \u00b7 Options ready to review\nReview energy options\n\nReview choices and assumptions before trip assessment.\n\nConfirm model, charging and rest.\n\nCheck trip inputs\nCancel\n\n\u2264 1\n\u2264 15\n\u2264 9\nBounded search \u00b7 no booking\n\nSources & limits",
+  "checksPassedBeforeFailure": 9,
+  "pageErrors": []
+}

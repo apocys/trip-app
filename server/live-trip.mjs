@@ -69,7 +69,7 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
   const resolveEvSession=evSessions.resolveEvSession;
   const energyTripService=createEnergyTripService({now,getRouteEntry:routeEntry,resolveFuelPrice,resolveEvSession});
   const journeyTripService=createJourneyTripService({now,getRouteEntry:routeEntry,resolveFuelPrice,resolveEvSession});
-  const evArrivalService=createEvArrivalService({now,getRouteEntry:routeEntry});
+  const evArrivalService=createEvArrivalService({now,getRouteEntry:routeEntry,resolveEvSession});
   const stayDetourService=createStayDetourService({now,getRouteEntry:routeEntry});
   const breakDetourService=createBreakDetourService({now,getRouteEntry:routeEntry});
   const chargingDetourService=createChargingDetourService({now,getRouteEntry:routeEntry,getChargingEntry:input=>stations.get(input.stationToken)});

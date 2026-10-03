@@ -1,0 +1,256 @@
+TAP version 13
+# Subtest: EV arrival HTTP uses genuine private road legs and timetable without pricing or publishing a session
+ok 1 - EV arrival HTTP uses genuine private road legs and timetable without pricing or publishing a session
+  ---
+  duration_ms: 71.17
+  type: 'test'
+  ...
+# Subtest: EV arrival endpoint preserves bounded body, malformed JSON and API rate controls
+ok 2 - EV arrival endpoint preserves bounded body, malformed JSON and API rate controls
+  ---
+  duration_ms: 5.977125
+  type: 'test'
+  ...
+# Subtest: selected expensive private whole session fixes prefix inventory and clock without price ranking or mutation
+ok 3 - selected expensive private whole session fixes prefix inventory and clock without price ranking or mutation
+  ---
+  duration_ms: 27.876917
+  type: 'test'
+  ...
+# Subtest: explicit skip stays skipped while required skip and malformed ordered paths fail
+ok 4 - explicit skip stays skipped while required skip and malformed ordered paths fail
+  ---
+  duration_ms: 5.521666
+  type: 'test'
+  ...
+# Subtest: selected action exact start and privately quoted local minute must match replay
+ok 5 - selected action exact start and privately quoted local minute must match replay
+  ---
+  duration_ms: 1.705792
+  type: 'test'
+  ...
+# Subtest: unknown private evidence and original or mid-assessment expiry cannot yield ready
+ok 6 - unknown private evidence and original or mid-assessment expiry cannot yield ready
+  ---
+  duration_ms: 2.102833
+  type: 'test'
+  ...
+# Subtest: selected evidence must exactly reconcile source SOC, quantity, duration, point and declarations
+ok 7 - selected evidence must exactly reconcile source SOC, quantity, duration, point and declarations
+  ---
+  duration_ms: 2.048333
+  type: 'test'
+  ...
+# Subtest: two selected earlier sessions accumulate exact inventory and timing while target and downstream are untouched
+ok 8 - two selected earlier sessions accumulate exact inventory and timing while target and downstream are untouched
+  ---
+  duration_ms: 1.386875
+  type: 'test'
+  ...
+# Subtest: earlier purchase duration remains subject to reviewed meal and dated stay constraints
+ok 9 - earlier purchase duration remains subject to reviewed meal and dated stay constraints
+  ---
+  duration_ms: 47.07375
+  type: 'test'
+  ...
+# Subtest: per-leg ceil Wh remains exact after selected sessions and an absent private resolver stays incomplete
+ok 10 - per-leg ceil Wh remains exact after selected sessions and an absent private resolver stays incomplete
+  ---
+  duration_ms: 0.935958
+  type: 'test'
+  ...
+# Subtest: all-null prior path without an EV sidecar preserves the private road deadline
+ok 11 - all-null prior path without an EV sidecar preserves the private road deadline
+  ---
+  duration_ms: 1.120167
+  type: 'test'
+  ...
+# Subtest: empty prior path at the first target needs no EV sidecar or session deadline
+ok 12 - empty prior path at the first target needs no EV sidecar or session deadline
+  ---
+  duration_ms: 0.662166
+  type: 'test'
+  ...
+# Subtest: private road arrival returns exact SOC and charging clock without target rest, destination or budget ranking
+ok 13 - private road arrival returns exact SOC and charging clock without target rest, destination or budget ranking
+  ---
+  duration_ms: 25.771958
+  type: 'test'
+  ...
+# Subtest: target window waiting and overhead advance charging start but never count target rest
+ok 14 - target window waiting and overhead advance charging start but never count target rest
+  ---
+  duration_ms: 19.807833
+  type: 'test'
+  ...
+# Subtest: per-leg ceil Wh and actual prior pause clocks are preserved
+ok 15 - per-leg ceil Wh and actual prior pause clocks are preserved
+  ---
+  duration_ms: 1.005084
+  type: 'test'
+  ...
+# Subtest: previous dated overnight and reviewed meal constraints remain in the prefix
+ok 16 - previous dated overnight and reviewed meal constraints remain in the prefix
+  ---
+  duration_ms: 37.357583
+  type: 'test'
+  ...
+# Subtest: reserve and driving limits fail closed before target rest can reset them
+ok 17 - reserve and driving limits fail closed before target rest can reset them
+  ---
+  duration_ms: 1.679917
+  type: 'test'
+  ...
+# Subtest: unknown departure, counters, prefix rests and DST clocks never receive defaults
+ok 18 - unknown departure, counters, prefix rests and DST clocks never receive defaults
+  ---
+  duration_ms: 24.566459
+  type: 'test'
+  ...
+# Subtest: nonterminating SOC stays incomplete while minute tariff input preserves the exact forecast clock
+ok 19 - nonterminating SOC stays incomplete while minute tariff input preserves the exact forecast clock
+  ---
+  duration_ms: 0.682167
+  type: 'test'
+  ...
+# Subtest: complete final road and structural request are validated before detaching prefix
+ok 20 - complete final road and structural request are validated before detaching prefix
+  ---
+  duration_ms: 1.127625
+  type: 'test'
+  ...
+# Subtest: valid posttarget unknown clocks and impossible destination constraints cannot rewrite prefix
+ok 21 - valid posttarget unknown clocks and impossible destination constraints cannot rewrite prefix
+  ---
+  duration_ms: 0.564375
+  type: 'test'
+  ...
+# Subtest: expired or inconsistent private road and clock expiry cannot become a forecast
+ok 22 - expired or inconsistent private road and clock expiry cannot become a forecast
+  ---
+  duration_ms: 0.704959
+  type: 'test'
+  ...
+# Subtest: SOC endpoints and exact finite decimal capacity ratios are conserved without rounding
+ok 23 - SOC endpoints and exact finite decimal capacity ratios are conserved without rounding
+  ---
+  duration_ms: 1.3195
+  type: 'test'
+  ...
+# Subtest: prefix unknown costs do not claim prices or make exact clocks unavailable
+ok 24 - prefix unknown costs do not claim prices or make exact clocks unavailable
+  ---
+  duration_ms: 0.380459
+  type: 'test'
+  ...
+# Subtest: midnight and daylight-saving transition clocks use the actual charging instant local date
+ok 25 - midnight and daylight-saving transition clocks use the actual charging instant local date
+  ---
+  duration_ms: 18.099625
+  type: 'test'
+  ...
+# Subtest: unknown previous stay booking or dates stay incomplete and conflicting party stays infeasible
+ok 26 - unknown previous stay booking or dates stay incomplete and conflicting party stays infeasible
+  ---
+  duration_ms: 0.829875
+  type: 'test'
+  ...
+# Subtest: full source expiry is retained even when shorter than route fetched lifetime
+ok 27 - full source expiry is retained even when shorter than route fetched lifetime
+  ---
+  duration_ms: 0.337458
+  type: 'test'
+  ...
+# Subtest: private modeled session binds original point/model/tariff/connector without label inference or mutation
+ok 28 - private modeled session binds original point/model/tariff/connector without label inference or mutation
+  ---
+  duration_ms: 2.613958
+  type: 'test'
+  ...
+# Subtest: retention approval and original cached observation bound ticket lifetime without price renewal
+ok 29 - retention approval and original cached observation bound ticket lifetime without price renewal
+  ---
+  duration_ms: 0.282708
+  type: 'test'
+  ...
+# Subtest: whole modeled energy/duration must represent exact integer milli-units and seconds without interpolation
+ok 30 - whole modeled energy/duration must represent exact integer milli-units and seconds without interpolation
+  ---
+  duration_ms: 0.15425
+  type: 'test'
+  ...
+# Subtest: EV purchases count whole session once and retain fees and arrival-tariff uncertainty even with entered zero extras
+ok 31 - EV purchases count whole session once and retain fees and arrival-tariff uncertainty even with entered zero extras
+  ---
+  duration_ms: 2.980208
+  type: 'test'
+  ...
+# Subtest: EV source bridge rejects monetary/shape spoofing and any change in declared SOC capacity or whole purchase
+ok 32 - EV source bridge rejects monetary/shape spoofing and any change in declared SOC capacity or whole purchase
+  ---
+  duration_ms: 1.919834
+  type: 'test'
+  ...
+# Subtest: expired/unmatched EV sessions never become manual prices in energy, journey or comparison
+ok 33 - expired/unmatched EV sessions never become manual prices in energy, journey or comparison
+  ---
+  duration_ms: 22.503666
+  type: 'test'
+  ...
+# Subtest: comparison re-resolves EV sessions after provider waits and rejects different model identities across alternatives
+ok 34 - comparison re-resolves EV sessions after provider waits and rejects different model identities across alternatives
+  ---
+  duration_ms: 1.828958
+  type: 'test'
+  ...
+# Subtest: expiry crossing synchronous energy and journey search rejects stale source evidence
+ok 35 - expiry crossing synchronous energy and journey search rejects stale source evidence
+  ---
+  duration_ms: 0.554125
+  type: 'test'
+  ...
+# Subtest: unknown source fee expansion accepts 64 slots exactly and rejects excess before assessment
+ok 36 - unknown source fee expansion accepts 64 slots exactly and rejects excess before assessment
+  ---
+  duration_ms: 1.849417
+  type: 'test'
+  ...
+# Subtest: trusted discovery coordinates reject a licensed mapping mismatch before budget or paid fetch
+ok 37 - trusted discovery coordinates reject a licensed mapping mismatch before budget or paid fetch
+  ---
+  duration_ms: 7.316625
+  type: 'test'
+  ...
+# Subtest: live EV registry requires both cache approvals and protects discovery/catalog expiry after awaits
+ok 38 - live EV registry requires both cache approvals and protects discovery/catalog expiry after awaits
+  ---
+  duration_ms: 4.912333
+  type: 'test'
+  ...
+# Subtest: same-origin HTTP energy/journey/comparison endpoints use licensed private EV evidence without extra provider requests
+ok 39 - same-origin HTTP energy/journey/comparison endpoints use licensed private EV evidence without extra provider requests
+  ---
+  duration_ms: 16.105209
+  type: 'test'
+  ...
+# Subtest: actual source projection accepts exact decimal SOC with no binary subtraction or energy-price scaling
+ok 40 - actual source projection accepts exact decimal SOC with no binary subtraction or energy-price scaling
+  ---
+  duration_ms: 0.381417
+  type: 'test'
+  ...
+# Subtest: bounded private registry eviction and revoked retention cannot restore an older source ticket
+ok 41 - bounded private registry eviction and revoked retention cannot restore an older source ticket
+  ---
+  duration_ms: 1.3075
+  type: 'test'
+  ...
+1..41
+# tests 41
+# suites 0
+# pass 41
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 186.611875

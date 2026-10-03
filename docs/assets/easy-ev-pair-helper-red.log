@@ -1,0 +1,130 @@
+TAP version 13
+# Subtest: stable bounded original stations and unpriced geometry seed retain declarations without price calls
+ok 1 - stable bounded original stations and unpriced geometry seed retain declarations without price calls
+  ---
+  duration_ms: 16.00075
+  type: 'test'
+  ...
+# Subtest: private arrival binds exact model whole session inventory clock and original station; refresh narrows expiry
+ok 2 - private arrival binds exact model whole session inventory clock and original station; refresh narrows expiry
+  ---
+  duration_ms: 27.314958
+  type: 'test'
+  ...
+# Subtest: final meal detour and rest before charger resize inventory and time without changing original declarations
+ok 3 - final meal detour and rest before charger resize inventory and time without changing original declarations
+  ---
+  duration_ms: 4.806458
+  type: 'test'
+  ...
+# Subtest: only valid private negative or reached target may remove a branch; malformed incomplete and transport fail atomically
+ok 4 - only valid private negative or reached target may remove a branch; malformed incomplete and transport fail atomically
+  ---
+  duration_ms: 12.449667
+  type: 'test'
+  ...
+# Subtest: membership customer-only wrong model rounded energy ambiguous tariffs and unsupported sessions never become offers
+ok 5 - membership customer-only wrong model rounded energy ambiguous tariffs and unsupported sessions never become offers
+  ---
+  duration_ms: 33.957875
+  type: 'test'
+  ...
+# Subtest: invalid declarations unsupported inventory and required purchases reject before routing
+ok 6 - invalid declarations unsupported inventory and required purchases reject before routing
+  ---
+  duration_ms: 4.094583
+  type: 'test'
+  ...
+# Subtest: opaque pool and descriptor ownership and generated row timing tampering fail before private requests
+ok 7 - opaque pool and descriptor ownership and generated row timing tampering fail before private requests
+  ---
+  duration_ms: 4.333667
+  type: 'test'
+  ...
+# Subtest: late road arrival quote cancellation host edits and original source expiry revoke all results
+ok 8 - late road arrival quote cancellation host edits and original source expiry revoke all results
+  ---
+  duration_ms: 16.796917
+  type: 'test'
+  ...
+# Subtest: stable cheapest exact direct whole session excludes membership even when its displayed amount is lower
+ok 9 - stable cheapest exact direct whole session excludes membership even when its displayed amount is lower
+  ---
+  duration_ms: 3.036042
+  type: 'test'
+  ...
+# Subtest: original confirmed waypoints declarations expenses and dated meal purpose survive charging insertion
+ok 10 - original confirmed waypoints declarations expenses and dated meal purpose survive charging insertion
+  ---
+  duration_ms: 3.501958
+  type: 'test'
+  ...
+# Subtest: discarded private infeasible forecasts still narrow the owned branch deadline and never query a tariff
+ok 11 - discarded private infeasible forecasts still narrow the owned branch deadline and never query a tariff
+  ---
+  duration_ms: 2.155625
+  type: 'test'
+  ...
+# Subtest: optional pair inserts in actual road order and second private forecast consumes first exact session and duration
+not ok 12 - optional pair inserts in actual road order and second private forecast consumes first exact session and duration
+  ---
+  duration_ms: 0.396208
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-ev-drafts.test.mjs:74:1'
+  failureType: 'testCodeFailure'
+  error: 'ev-declaration'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    fail (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/easy-ev-drafts.mjs:15:80)
+    declarationFor (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/easy-ev-drafts.mjs:54:868)
+    prepareEasyEvSources (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/easy-ev-drafts.mjs:62:102)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-ev-drafts.test.mjs:75:83)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: pair detour requotes both inventories clocks and sources, preserving first quote while calculating second
+not ok 13 - pair detour requotes both inventories clocks and sources, preserving first quote while calculating second
+  ---
+  duration_ms: 0.338875
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-ev-drafts.test.mjs:80:1'
+  failureType: 'testCodeFailure'
+  error: 'ev-declaration'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    fail (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/easy-ev-drafts.mjs:15:80)
+    declarationFor (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/easy-ev-drafts.mjs:54:868)
+    prepareEasyEvSources (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/easy-ev-drafts.mjs:62:102)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-ev-drafts.test.mjs:81:83)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: pair declarations ordering fixed stops ownership and late second response reject atomically
+not ok 14 - pair declarations ordering fixed stops ownership and late second response reject atomically
+  ---
+  duration_ms: 1.770875
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-ev-drafts.test.mjs:84:1'
+  failureType: 'testCodeFailure'
+  error: 'ev-declaration'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    fail (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/easy-ev-drafts.mjs:15:80)
+    declarationFor (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/easy-ev-drafts.mjs:54:868)
+    prepareEasyEvSources (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/easy-ev-drafts.mjs:62:102)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-ev-drafts.test.mjs:86:83)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 11
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 190.315375

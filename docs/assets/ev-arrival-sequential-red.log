@@ -1,0 +1,155 @@
+TAP version 13
+# Subtest: selected expensive private whole session fixes prefix inventory and clock without price ranking or mutation
+not ok 1 - selected expensive private whole session fixes prefix inventory and clock without price ranking or mutation
+  ---
+  duration_ms: 2.008458
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-arrival-sequential.test.mjs:33:1'
+  failureType: 'testCodeFailure'
+  error: 'Choose one existing charging break in a supported source-bound journey.'
+  code: 'INVALID_PROVIDER_REQUEST'
+  name: 'RequestError'
+  stack: |-
+    fail (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/server/ev-arrival.mjs:7:28)
+    Object.evArrival (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/server/ev-arrival.mjs:36:64)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-arrival-sequential.test.mjs:34:87)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: explicit skip stays skipped while required skip and malformed ordered paths fail
+not ok 2 - explicit skip stays skipped while required skip and malformed ordered paths fail
+  ---
+  duration_ms: 0.200959
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-arrival-sequential.test.mjs:39:1'
+  failureType: 'testCodeFailure'
+  error: 'Choose one existing charging break in a supported source-bound journey.'
+  code: 'INVALID_PROVIDER_REQUEST'
+  name: 'RequestError'
+  stack: |-
+    fail (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/server/ev-arrival.mjs:7:28)
+    Object.evArrival (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/server/ev-arrival.mjs:36:64)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-arrival-sequential.test.mjs:40:109)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: selected action exact start and privately quoted local minute must match replay
+not ok 3 - selected action exact start and privately quoted local minute must match replay
+  ---
+  duration_ms: 0.204625
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-arrival-sequential.test.mjs:45:1'
+  failureType: 'testCodeFailure'
+  error: 'Choose one existing charging break in a supported source-bound journey.'
+  code: 'INVALID_PROVIDER_REQUEST'
+  name: 'RequestError'
+  stack: |-
+    fail (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/server/ev-arrival.mjs:7:28)
+    Object.evArrival (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/server/ev-arrival.mjs:36:64)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-arrival-sequential.test.mjs:46:151)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: unknown private evidence and original or mid-assessment expiry cannot yield ready
+not ok 4 - unknown private evidence and original or mid-assessment expiry cannot yield ready
+  ---
+  duration_ms: 0.574708
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-arrival-sequential.test.mjs:50:1'
+  failureType: 'testCodeFailure'
+  error: 'Choose one existing charging break in a supported source-bound journey.'
+  code: 'INVALID_PROVIDER_REQUEST'
+  name: 'RequestError'
+  stack: |-
+    fail (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/server/ev-arrival.mjs:7:28)
+    Object.evArrival (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/server/ev-arrival.mjs:36:64)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-arrival-sequential.test.mjs:51:181)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: selected evidence must exactly reconcile source SOC, quantity, duration, point and declarations
+not ok 5 - selected evidence must exactly reconcile source SOC, quantity, duration, point and declarations
+  ---
+  duration_ms: 0.961667
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-arrival-sequential.test.mjs:56:1'
+  failureType: 'testCodeFailure'
+  error: 'Choose one existing charging break in a supported source-bound journey.'
+  code: 'INVALID_PROVIDER_REQUEST'
+  name: 'RequestError'
+  stack: |-
+    fail (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/server/ev-arrival.mjs:7:28)
+    Object.evArrival (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/server/ev-arrival.mjs:36:64)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-arrival-sequential.test.mjs:58:194)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: two selected earlier sessions accumulate exact inventory and timing while target and downstream are untouched
+not ok 6 - two selected earlier sessions accumulate exact inventory and timing while target and downstream are untouched
+  ---
+  duration_ms: 0.172459
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-arrival-sequential.test.mjs:61:1'
+  failureType: 'testCodeFailure'
+  error: 'Choose one existing charging break in a supported source-bound journey.'
+  code: 'INVALID_PROVIDER_REQUEST'
+  name: 'RequestError'
+  stack: |-
+    fail (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/server/ev-arrival.mjs:7:28)
+    Object.evArrival (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/server/ev-arrival.mjs:36:64)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-arrival-sequential.test.mjs:64:165)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: earlier purchase duration remains subject to reviewed meal and dated stay constraints
+not ok 7 - earlier purchase duration remains subject to reviewed meal and dated stay constraints
+  ---
+  duration_ms: 0.10575
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-arrival-sequential.test.mjs:67:1'
+  failureType: 'testCodeFailure'
+  error: 'Choose one existing charging break in a supported source-bound journey.'
+  code: 'INVALID_PROVIDER_REQUEST'
+  name: 'RequestError'
+  stack: |-
+    fail (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/server/ev-arrival.mjs:7:28)
+    Object.evArrival (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/server/ev-arrival.mjs:36:64)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-arrival-sequential.test.mjs:68:270)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 0
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 52.109959

@@ -1,0 +1,91 @@
+{
+  "error": "AssertionError [ERR_ASSERTION]: Native BFCache did not restore the document: [{\"stage\":\"history-return-before-update\",\"token\":0.7712262447060053,\"events\":[],\"notRestoredReasons\":\"{\\\"src\\\":null,\\\"id\\\":null,\\\"url\\\":\\\"http://127.0.0.1:50489/\\\",\\\"name\\\":null,\\\"reasons\\\":[{\\\"reason\\\":\\\"masked\\\"}],\\\"children\\\":[]}\",\"cdpNotRestored\":[{\"loaderId\":\"C070C5F18C0F1CC9CAB5D97117BE61F8\",\"frameId\":\"A37FB31B71F98D5FFB9E35F948437400\",\"notRestoredExplanations\":[{\"type\":\"Circumstantial\",\"reason\":\"BrowsingInstanceNotSwapped\"},{\"type\":\"Circumstantial\",\"reason\":\"BackForwardCacheDisabledForDelegate\"}],\"notRestoredExplanationsTree\":{\"url\":\"http://127.0.0.1:50489/\",\"explanations\":[{\"type\":\"Circumstantial\",\"reason\":\"BrowsingInstanceNotSwapped\"},{\"type\":\"Circumstantial\",\"reason\":\"BackForwardCacheDisabledForDelegate\"}],\"children\":[]}}]}]\n+ actual - expected\n\n+ 0.7712262447060053\n- 0.17345760395085896\n",
+  "checks": [
+    {
+      "name": "First installation stays quiet",
+      "result": "pass",
+      "evidence": "Actual first worker installs/activates and claims its first page without a false pending-update badge."
+    },
+    {
+      "name": "Installed update waits without reloading or changing an unsaved trip",
+      "result": "pass",
+      "evidence": "Only the temporary worker cache/version name changed. Raw precise input and vehicle/driving declarations, focus and navigation count remain unchanged."
+    },
+    {
+      "name": "Waiting banner EN/FR320/390 is touch-sized and keeps trip fields",
+      "result": "pass",
+      "evidence": "Four actual views fit the viewport with44px minimum target; clicking provides close-all-tabs instructions only."
+    },
+    {
+      "name": "Late second tab observes waiting and keeps the old worker active",
+      "result": "pass",
+      "evidence": "Closing one of two controlled app pages does not activate the update."
+    },
+    {
+      "name": "Closing every app tab activates the waiting release",
+      "result": "pass",
+      "evidence": "The new page uses the updated shell; old cache removal follows actual activation, with no pending badge."
+    },
+    {
+      "name": "Activated public shell and update observer work offline",
+      "result": "pass",
+      "evidence": "Actual CacheStorage includes the new module and excludes API/data responses; offline reload keeps a usable app."
+    },
+    {
+      "name": "A failed shell installation preserves the active client/cache",
+      "result": "pass",
+      "evidence": "A real missing shell-file404 makes cache.addAll fail and the installing worker redundant; the working release survives."
+    },
+    {
+      "name": "Unexpected external activation cannot trigger an automatic app reload",
+      "result": "pass",
+      "evidence": "TEST ONLY DevTools worker evaluation invokes skipWaiting; genuine controllerchange preserves unsaved fields and focus. Product code performs no such activation."
+    },
+    {
+      "name": "A running legacy app receives the current release without reloading",
+      "result": "pass",
+      "evidence": "Actual fc1d0d2 app/worker, including its live automatic-reload handler, preserves precise unsaved fields, declarations, focus and navigation while the current worker waits. Closing all legacy tabs activates current app.js with bytes equal to frozen source and the new observer available."
+    }
+  ],
+  "errors": [],
+  "restorationEvidence": [
+    {
+      "stage": "history-return-before-update",
+      "token": 0.7712262447060053,
+      "events": [],
+      "notRestoredReasons": "{\"src\":null,\"id\":null,\"url\":\"http://127.0.0.1:50489/\",\"name\":null,\"reasons\":[{\"reason\":\"masked\"}],\"children\":[]}",
+      "cdpNotRestored": [
+        {
+          "loaderId": "C070C5F18C0F1CC9CAB5D97117BE61F8",
+          "frameId": "A37FB31B71F98D5FFB9E35F948437400",
+          "notRestoredExplanations": [
+            {
+              "type": "Circumstantial",
+              "reason": "BrowsingInstanceNotSwapped"
+            },
+            {
+              "type": "Circumstantial",
+              "reason": "BackForwardCacheDisabledForDelegate"
+            }
+          ],
+          "notRestoredExplanationsTree": {
+            "url": "http://127.0.0.1:50489/",
+            "explanations": [
+              {
+                "type": "Circumstantial",
+                "reason": "BrowsingInstanceNotSwapped"
+              },
+              {
+                "type": "Circumstantial",
+                "reason": "BackForwardCacheDisabledForDelegate"
+              }
+            ],
+            "children": []
+          }
+        }
+      ]
+    }
+  ],
+  "status": "rejected-environment-attempt",
+  "scope": "Bundled browser disabled native BFCache for its delegate. No source code was changed; final lifecycle acceptance uses installed Chrome."
+}

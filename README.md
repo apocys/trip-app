@@ -1,6 +1,6 @@
 # Miloroute
 
-[Easy charging alternatives](docs/EASY-EV-DRAFTS.md) generate a no-charge baseline and up to two modeled first-session choices from reviewed vehicle/rest inputs. Final meal roads determine exact starting battery and charging clock; bounded duration checks precede private assessment and exact Apply. Multiple sessions, full payable costs, live availability and production deployment remain open.
+[Sequential Easy EV drafts](docs/SEQUENTIAL-EV-DRAFTS.md) add an explicit up-to-two charging-stop choice. Both whole sessions use exact final-road arrival battery and time, with the first selected private session replayed before the second. The default remains one session; global station/order/target search, complete payable costs, authentic suppliers, signed devices and hosting remain open.
 
 **Z Fold keyboard checks:** rotation now preserves unsaved addresses and decimal budgets; focused landscape editing stays above the real keyboard. 177 physical native assertions pass on the outer display. [Evidence and remaining device scope](docs/ANDROID-KEYBOARD.md).
 
@@ -8,7 +8,7 @@
 
 **Easy trips:** reuse your saved preferences, set this trip's departure and starting energy, then **Create trip drafts**. Review timed meals and hotel alternatives before Apply. Reviewed petrol/diesel vehicles can compare a no-refill baseline with up to two privately sized fresh-refill alternatives; [scope and remaining automatic coverage](docs/EASY-FUEL-DRAFTS.md). Generated stay, meal and qualified charging rows now offer optional exact-source Google details and external review search; live Google content requires approved credentials. [Feedback, delivered behavior and next priorities](docs/EXPERIENCE-ROADMAP.md).
 
-**EV arrival:** add the exact discovered charger as a break, recheck the road and review your energy/timetable. **Use trip arrival** derives the starting battery and dated local charging clock; **Check session estimates** remains a separate request. Fresh automatic EV generation is the next stage. [Scope and verification](docs/EV-ARRIVAL-PREVIEW.md).
+**EV arrival:** add the exact discovered charger as a break, recheck the road and review your energy/timetable. **Use trip arrival** derives the starting battery and dated local charging clock; **Check session estimates** remains a separate request. Bounded fresh automatic EV drafts now support one or an explicitly selected two-session branch. [Scope and verification](docs/EV-ARRIVAL-PREVIEW.md).
 
 **Find stops for this trip:** prepare fresh hotel, timed restaurant and reported fuel/charging options in one bounded EN/FR search. Review every returned choice in the existing selectors; confirmed stays and chosen energy stops remain intact. No automatic selection, booking or complete-cost claim. [Contract and evidence](docs/TRIP-SOURCE-PREPARATION.md).
 

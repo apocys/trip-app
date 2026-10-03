@@ -17,24 +17,25 @@ function signature(plan,proposal){
  */
 export async function stabilizeEasyEvBranch(current,pool,descriptor,{composeMeals,projectJoint,asBasic,evArrival,sessionEstimates,signal,now=Date.now,isCurrent=()=>true,onSourceDeadline=()=>{}}={}){
  if(![composeMeals,projectJoint,asBasic,now,isCurrent,onSourceDeadline].every(value=>typeof value==='function'))fail('invalid');
+ const stopIds=descriptor.stopIds??[descriptor.stopId];
  let seed=clone(current),previous=null;
  const check=()=>{if(signal?.aborted)fail('cancelled');if(!isCurrent())fail('changed');};
  for(let iteration=1;iteration<=3;iteration++){
   check();const part=await composeMeals(seed);check();if(part?.plans?.length!==1||part?.proposals?.length!==1)fail('invalid');onSourceDeadline(part.expiry);check();
-  const candidate=projectJoint(part.plans[0]),usedActivity=candidate.schedule.stops.find(row=>row.stopId===descriptor.stopId)?.activitySeconds;
+  const candidate=projectJoint(part.plans[0]),usedActivity=stopIds.map(id=>candidate.schedule.stops.find(row=>row.stopId===id)?.activitySeconds);
   const finalized=await finalizeEasyEvBranch(candidate,pool,descriptor,{evArrival,sessionEstimates,signal,now,isCurrent,onSourceDeadline,allowNoFeasible:true});check();
   if(finalized===null)return {part:null,reason:'infeasible',iterations:iteration};
   onSourceDeadline(finalized.expiry);check();
-  const activity=finalized.schedule.stops.find(row=>row.stopId===descriptor.stopId)?.activitySeconds,stable=signature(finalized,part.proposals[0]);
-  if(usedActivity===activity&&(previous===null||previous===stable))return {part:{...clone(part),plans:[asBasic(finalized)],expiry:Math.min(part.expiry,finalized.expiry)},reason:null,iterations:iteration};
+  const activity=stopIds.map(id=>finalized.schedule.stops.find(row=>row.stopId===id)?.activitySeconds),stable=signature(finalized,part.proposals[0]);
+  if(key(usedActivity)===key(activity)&&(previous===null||previous===stable))return {part:{...clone(part),plans:[asBasic(finalized)],expiry:Math.min(part.expiry,finalized.expiry)},reason:null,iterations:iteration};
   previous=stable;
   if(iteration===3)break;
   // Never carry a session from an earlier road into the published result. This
   // owned row supplies only the next iteration's declared activity; the helper
   // removes that transaction before forecasting and issues a new final ticket.
-  const draft=finalized.energyDraft.stops.find(row=>row.id===descriptor.stopId),timing=finalized.schedule.stops.find(row=>row.stopId===descriptor.stopId);
-  if(!draft||!timing)fail('invalid');
-  seed=clone(current);seed.energyDraft.stops=seed.energyDraft.stops.map(row=>row.id===descriptor.stopId?clone(draft):row);seed.schedule.stops=seed.schedule.stops.map(row=>row.stopId===descriptor.stopId?clone(timing):row);
+  const drafts=new Map(stopIds.map(id=>[id,finalized.energyDraft.stops.find(row=>row.id===id)])),timings=new Map(stopIds.map(id=>[id,finalized.schedule.stops.find(row=>row.stopId===id)]));
+  if([...drafts.values(),...timings.values()].some(row=>!row))fail('invalid');
+  seed=clone(current);seed.energyDraft.stops=seed.energyDraft.stops.map(row=>drafts.has(row.id)?clone(drafts.get(row.id)):row);seed.schedule.stops=seed.schedule.stops.map(row=>timings.has(row.stopId)?clone(timings.get(row.stopId)):row);
   seed.sourceExpiry=Math.min(seed.sourceExpiry,finalized.expiry,part.expiry);seed.expiry=seed.sourceExpiry;seed.evExpiry=seed.sourceExpiry;
   if(Object.hasOwn(seed.snapshot,'schedule'))seed.snapshot.schedule=clone(seed.schedule);
   seed=asBasic(projectJoint(seed));check();

@@ -1,5 +1,7 @@
 # Easy drafts with reviewed vehicle checks
 
+[Sequential Easy EV drafts](SEQUENTIAL-EV-DRAFTS.md) add an explicit up-to-two charging-stop choice. Both whole sessions use exact final-road arrival battery and time, with the first selected private session replayed before the second. The default remains one session; global station/order/target search, complete payable costs, authentic suppliers, signed devices and hosting remain open.
+
 [Fresh EV alternatives](EASY-EV-DRAFTS.md) now use one no-charge baseline plus up to two newly quoted first sessions, with exact final-road arrival inputs and bounded meal/duration stabilization. Existing chosen offers remain unchanged; opting into fresh EV requires a purchase-free starting trip. Multiple sessions and full payable costs remain open.
 
 Delivered 3 October 2026 as a bounded extension of [basic Easy drafts](EASY-TRIP-DRAFTS.md). Once the traveller has reviewed the joint vehicle profile and selected any qualified energy offers, **Create trip drafts** can insert fresh timed meal alternatives and assess range, driving, rest, arrival windows and the declared budget in the same action. Up to three complete roads are compared together. Ordinary basic drafts remain available without advanced vehicle declarations.

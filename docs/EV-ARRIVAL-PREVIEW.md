@@ -12,7 +12,7 @@ Each leg consumes the kernel's ceiling of declared consumption in whole Wh. Earl
 
 The original road deadline is retained. Results contain human stop labels, exact Wh, capacity, SOC and dated zoned clocks, without private tokens, coordinates, geometry, prices or a recommendation. Recurring SOC that cannot preserve the exact declared inventory remains incomplete; it is not rounded into a different purchase. Subminute forecast seconds remain intact. Chargeprice's documented input is [time of day in minutes](https://chargeprice.github.io/chargeprice-api-docs/api/v1/charge_prices/); the derived provider input explicitly uses minute precision. The selected trip clock zone must be checked against the station's actual zone. Matching the modeling minute does not verify a future dated tariff.
 
-The current preflight supports one selected road, a first charging session, no existing or required energy purchases and no meal bound to the target charging break. Earlier meal/rest/stay constraints are supported. Multi-session prefixes and explicitly supported charge/meal overlap remain later work.
+The current preflight supports one selected road, a first charging session, no existing or required energy purchases and no meal bound to the target charging break. Earlier meal/rest/stay constraints are supported. An optional private `priorPath` now replays explicitly selected earlier whole-session offers for [two-charge Easy drafts](SEQUENTIAL-EV-DRAFTS.md). The manual arrival action keeps its first-session scope; explicit charge/meal overlap remains later work.
 
 ## UI lifecycle
 
