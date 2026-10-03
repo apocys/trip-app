@@ -1,0 +1,20 @@
+{
+  "status":"pass",
+  "scope":"Observed final served app through native browser automation; live public IGN places and development OSRM/FOSSGIS reference road, not synthetic supplier inventory.",
+  "preview":"http://127.0.0.1:4304/?revision=address-locality#workspace",
+  "origin":"Gare de Lyon · gare voyageurs uniquement · 75012 Paris 12e Arrondissement",
+  "destination":"Gare de la Part-Dieu · gare voyageurs et fret · 69003 Lyon",
+  "railwayAndMetroChoicesDistinct":true,
+  "mapRoads":2,
+  "pins":["A","B"],
+  "routeOptions":[{"displayedDistance":"466.5 km","displayedDriving":"4h 57m"},{"displayedDistance":"480.3 km","displayedDriving":"5h 08m"}],
+  "routeSource":"OSRM · FOSSGIS reference server",
+  "providerResponseAt":"2026-10-03T18:00:37.367Z",
+  "navigationChooserOpened":true,
+  "providers":["Google Maps","Waze","Apple Maps","Organic Maps"],
+  "costs":"unconfirmed",
+  "receiverAppLaunched":false,
+  "physicalGPSUsed":false,
+  "productionDeployed":false,
+  "limitations":"Address categories/locality and road shape are reported reference data. No verified entrance, traffic, future arrival, toll, hotel, charging price, booking or physical guidance. Ordered-stop save/export acceptance uses the separately labelled synthetic browser suite."
+}

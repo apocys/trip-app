@@ -1,5 +1,7 @@
 # Production delivery gates
 
+[Precise address choices](ADDRESS-CHOICES.md) now have bounded named-place context, compact source attribution and served mobile/save/export acceptance. This changes address selection, not road access or supplier verification. Full-product readiness remains false.
+
 [Sequential Easy EV drafts](SEQUENTIAL-EV-DRAFTS.md) add an explicit up-to-two charging-stop choice. Both whole sessions use exact final-road arrival battery and time, with the first selected private session replayed before the second. The default remains one session; global station/order/target search, complete payable costs, authentic suppliers, signed devices and hosting remain open.
 
 [EV arrival forecast](EV-ARRIVAL-PREVIEW.md) now derives exact first-session starting battery and dated clock from a selected private road and reviewed vehicle/timetable. The explicit UI action makes no tariff or route request; pricing is separate. Bounded first-session insertion and final-road quote/meal stabilization now have local acceptance; broader station/order/target coverage, provider calibration/rights and full payable costs remain gates. Readiness remains HTTP503/fullProductReady false.

@@ -89,12 +89,17 @@ export function createPrecisePlanner({t,getLanguage,getPreferences,onBusy,onChan
       if(data.status!=='ready'){box.textContent=t(data.status==='busy'?'locationBusy':data.status==='disabled'?'locationDisabled':data.status==='no-results'?'locationNotFound':'locationUnavailable');return;}
       const candidates=(data.candidates??[]).filter(validPoint).slice(0,5);
       if(!candidates.length){box.textContent=t('locationNotFound');return;}
+      const source=candidates[0].source,sourceUrl=https(source?.url);
+      const sharedSource=sourceUrl&&source?.name&&candidates.every(candidate=>candidate.source?.name===source.name&&candidate.source?.url===source.url);
       box.innerHTML=`<p class="match-heading">${escaped(t('chooseLocation'))}</p>`;
       candidates.forEach(candidate=>{
         const button=document.createElement('button');button.type='button';button.className='location-match';
-        button.innerHTML=`${icon('pin')}<span>${escaped(humanPlaceLabel(candidate.label,t('mapPin')))}<small>${escaped(candidate.source?.name??'IGN')}</small></span>${icon('arrow')}`;
+        const name=typeof candidate.displayName==='string'&&candidate.displayName.trim()?candidate.displayName:candidate.label;
+        const context=typeof candidate.context==='string'?humanPlaceLabel(candidate.context,''):'';
+        button.innerHTML=`${icon('pin')}<span><strong class="location-match-name">${escaped(humanPlaceLabel(name,t('mapPin')))}</strong>${context?`<small class="location-match-context">${escaped(context)}</small>`:''}${sharedSource?'':`<small>${escaped(candidate.source?.name??'IGN')}</small>`}</span>${icon('arrow')}`;
         button.addEventListener('click',()=>setPoint(key,candidate));box.append(button);
       });
+      if(sharedSource){const link=document.createElement('a');link.className='location-match-source';link.href=sourceUrl;link.target='_blank';link.rel='noopener noreferrer';link.innerHTML=`${icon('info')}<span>${escaped(source.name)}</span>${icon('external')}`;box.append(link);}
     } catch {if(!lookupController.signal.aborted)box.textContent=t('locationUnavailable');}
     finally {if(lookups[key]===lookupController)lookups[key]=null;}
   }

@@ -1,5 +1,7 @@
 # Experience roadmap: meals, ratings and one-click trips
 
+[Precise address choices](ADDRESS-CHOICES.md) now distinguish reported categories and localities without coordinate text. Exact points and qualified labels survive stop insertion, save and navigation. Missing/identical descriptions still require entrance review; broader address coverage, supplier accounts, signed devices and hosted acceptance remain open.
+
 [Sequential Easy EV drafts](SEQUENTIAL-EV-DRAFTS.md) add an explicit up-to-two charging-stop choice. Both whole sessions use exact final-road arrival battery and time, with the first selected private session replayed before the second. The default remains one session; global station/order/target search, complete payable costs, authentic suppliers, signed devices and hosting remain open.
 
 Decision recorded **2 October 2026** from traveller feedback. This is a delivery plan; planned features are not advertised as working. The current release still separates precise provider roads, reported infrastructure, source quotations, user assumptions and fictional sample itineraries. Driving stays with Google Maps/Waze, with Apple Maps and basic installed Organic Maps alternatives.

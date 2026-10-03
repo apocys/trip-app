@@ -1,0 +1,178 @@
+TAP version 13
+# Subtest: precise points reject coerced, out-of-range and injected URL inputs
+ok 1 - precise points reject coerced, out-of-range and injected URL inputs
+  ---
+  duration_ms: 1.478
+  type: 'test'
+  ...
+# Subtest: IGN fixed-origin search maps valid candidates and caches successful responses
+ok 2 - IGN fixed-origin search maps valid candidates and caches successful responses
+  ---
+  duration_ms: 4.10225
+  type: 'test'
+  ...
+# Subtest: same-name IGN places retain reported locality and specific category for selection
+ok 3 - same-name IGN places retain reported locality and specific category for selection
+  ---
+  duration_ms: 0.58325
+  type: 'test'
+  ...
+# Subtest: IGN place context uses bounded reported text without coercion or invented locality
+ok 4 - IGN place context uses bounded reported text without coercion or invented locality
+  ---
+  duration_ms: 0.361
+  type: 'test'
+  ...
+# Subtest: complete IGN address labels and identity remain unchanged
+ok 5 - complete IGN address labels and identity remain unchanged
+  ---
+  duration_ms: 0.634792
+  type: 'test'
+  ...
+# Subtest: provider coordinate text never becomes a stop or stay label
+not ok 6 - provider coordinate text never becomes a stop or stay label
+  ---
+  duration_ms: 2.353625
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/geography.test.mjs:65:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'Rest area (48.844162, 2.374677) · parking (48.844162, 2.374677) · 75012 Paris (48.844162, 2.374677)'
+    - 'Rest area · parking · 75012 Paris'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Rest area · parking · 75012 Paris'
+  actual: 'Rest area (48.844162, 2.374677) · parking (48.844162, 2.374677) · 75012 Paris (48.844162, 2.374677)'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/geography.test.mjs:71:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: route preview preserves provider geometry and unknown money/traffic rather than demo prices
+ok 7 - route preview preserves provider geometry and unknown money/traffic rather than demo prices
+  ---
+  duration_ms: 0.5895
+  type: 'test'
+  ...
+# Subtest: coalesced searches do not duplicate upstream requests and all route instances share spacing lane
+ok 8 - coalesced searches do not duplicate upstream requests and all route instances share spacing lane
+  ---
+  duration_ms: 1.054084
+  type: 'test'
+  ...
+# Subtest: provider failure, malformed geometry, oversized stream, timeout and empty routes remain safe
+ok 9 - provider failure, malformed geometry, oversized stream, timeout and empty routes remain safe
+  ---
+  duration_ms: 8.107625
+  type: 'test'
+  ...
+# Subtest: disable switches never contact providers and stale route caches are not served on failure
+ok 10 - disable switches never contact providers and stale route caches are not served on failure
+  ---
+  duration_ms: 0.764375
+  type: 'test'
+  ...
+# Subtest: HTTP endpoints validate before invoking providers and reject cross-origin route submissions
+ok 11 - HTTP endpoints validate before invoking providers and reject cross-origin route submissions
+  ---
+  duration_ms: 33.830667
+  type: 'test'
+  ...
+# Subtest: saved road identity follows geometry when provider alternative order changes
+ok 12 - saved road identity follows geometry when provider alternative order changes
+  ---
+  duration_ms: 1.332542
+  type: 'test'
+  ...
+# Subtest: reverse lookup uses a fixed IGN address radius, caches by selected point and preserves nearest-address distinction
+ok 13 - reverse lookup uses a fixed IGN address radius, caches by selected point and preserves nearest-address distinction
+  ---
+  duration_ms: 0.479625
+  type: 'test'
+  ...
+# Subtest: HTTP reverse rejects unexpected, duplicate and coerced parameters without provider calls
+ok 14 - HTTP reverse rejects unexpected, duplicate and coerced parameters without provider calls
+  ---
+  duration_ms: 16.720958
+  type: 'test'
+  ...
+# Subtest: production routing permits configured operator HTTPS or explicitly private HTTP and excludes reference backends
+ok 15 - production routing permits configured operator HTTPS or explicitly private HTTP and excludes reference backends
+  ---
+  duration_ms: 0.850042
+  type: 'test'
+  ...
+# Subtest: TomTom routing requires operator flag, key and budget, with no automatic paid fallback
+ok 16 - TomTom routing requires operator flag, key and budget, with no automatic paid fallback
+  ---
+  duration_ms: 0.480833
+  type: 'test'
+  ...
+# Subtest: TomTom fixed-origin traffic-aware routes use server key and preserve geometry, times and unknown prices
+ok 17 - TomTom fixed-origin traffic-aware routes use server key and preserve geometry, times and unknown prices
+  ---
+  duration_ms: 0.693542
+  type: 'test'
+  ...
+# Subtest: TomTom coalescing and spacing reserve one request per attempt; exhausted budget never fetches
+ok 18 - TomTom coalescing and spacing reserve one request per attempt; exhausted budget never fetches
+  ---
+  duration_ms: 0.689583
+  type: 'test'
+  ...
+# Subtest: TomTom malformed/oversized/time-out responses leak no key, never invent prices and keep geometry identities
+ok 19 - TomTom malformed/oversized/time-out responses leak no key, never invent prices and keep geometry identities
+  ---
+  duration_ms: 7.739416
+  type: 'test'
+  ...
+# Subtest: optional ordered waypoints are bounded and validated like precise endpoints
+ok 20 - optional ordered waypoints are bounded and validated like precise endpoints
+  ---
+  duration_ms: 0.314583
+  type: 'test'
+  ...
+# Subtest: OSRM sends all stops in order and returns full geometry, per-leg metrics and all snapped road points
+ok 21 - OSRM sends all stops in order and returns full geometry, per-leg metrics and all snapped road points
+  ---
+  duration_ms: 0.301583
+  type: 'test'
+  ...
+# Subtest: waypoint cache keys distinguish order and coordinates, preserve current labels and reuse empty direct routes
+ok 22 - waypoint cache keys distinguish order and coordinates, preserve current labels and reuse empty direct routes
+  ---
+  duration_ms: 0.495041
+  type: 'test'
+  ...
+# Subtest: stop routes fail safely when provider legs or road snapping are missing, malformed or mismatched
+ok 23 - stop routes fail safely when provider legs or road snapping are missing, malformed or mismatched
+  ---
+  duration_ms: 0.723208
+  type: 'test'
+  ...
+# Subtest: TomTom ordered stops normalize leg summaries and use one budget reservation per provider attempt
+ok 24 - TomTom ordered stops normalize leg summaries and use one budget reservation per provider attempt
+  ---
+  duration_ms: 0.560084
+  type: 'test'
+  ...
+# Subtest: HTTP stop requests preserve ordered labels and reject invalid waypoints before invoking routing
+ok 25 - HTTP stop requests preserve ordered labels and reject invalid waypoints before invoking routing
+  ---
+  duration_ms: 10.794708
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 24
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 165.072167

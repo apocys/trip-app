@@ -13,8 +13,28 @@ export const GEOCODE_SOURCE = Object.freeze({ name: 'IGN Géoplateforme · BAN /
 export const ROUTE_SOURCE = Object.freeze({ name: 'OSRM · FOSSGIS reference server', url: 'https://routing.openstreetmap.de/about.html', attribution: '© OpenStreetMap contributors · OSRM · FOSSGIS', fixMapUrl: 'https://www.openstreetmap.org/fixthemap' });
 const sharedLanes = { geocode: { active: false, lastStart: -Infinity }, route: { active: false, lastStart: -Infinity } };
 const MAX_CACHE = 100;
-const cleanText = value => typeof value === 'string' ? value.replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 240) : '';
+const clipped=(value,max)=>value.slice(0,max).replace(/[\uD800-\uDBFF]$/,'');
+const cleanText = value => typeof value === 'string' ? clipped(value.replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g, '').trim(),240) : '';
 const idFor = value => createHash('sha256').update(value).digest('hex').slice(0, 20);
+function placeText(value) {
+  const text=cleanText(value);
+  if(/^[+-]?\d{1,3}(?:\.\d+)?\s*[,;]\s*[+-]?\d{1,3}(?:\.\d+)?$/.test(text))return '';
+  return text.replace(/\(?[+-]?\d{1,3}\.\d+\s*[,;]\s*[+-]?\d{1,3}\.\d+\)?/g,'').replace(/\s*[·,;]\s*$/,'').trim();
+}
+
+// IGN named places use arrays for locality and category; BAN addresses use
+// strings. Keep the most specific reported value, never the traveller's query.
+function namedPlace(properties) {
+  const first=value=>Array.isArray(value)?value.slice(0,5).map(placeText).find(Boolean)??'':placeText(value);
+  const name=placeText(properties?.toponym);
+  if(!name||properties?._type!=='poi'&&placeText(properties?.label))return null;
+  const displayName=clipped(name,100);
+  const category=clipped(first(properties?.category),60),city=first(properties?.city);
+  const postcode=first(properties?.postcode);
+  const locality=clipped([/^\d{5}$/.test(postcode)?postcode:'',city].filter(Boolean).join(' '),70);
+  const context=[category,locality].filter(Boolean).join(' · ');
+  return {label:[displayName,context].filter(Boolean).join(' · '),displayName,context};
+}
 
 export function validCoordinates(value) {
   return Array.isArray(value) && value.length === 2 && value.every(n => typeof n === 'number' && Number.isFinite(n)) && Math.abs(value[0]) <= 180 && Math.abs(value[1]) <= 90;
@@ -136,10 +156,11 @@ export function createGeographyProvider({ env=process.env, budget=/** @type {{re
       if (!payload || payload.type !== 'FeatureCollection' || !Array.isArray(payload.features)) throw new Error('provider-format');
       const candidates = payload.features.slice(0, 5).flatMap(feature => {
         const properties = feature?.properties;
-        const label = cleanText(properties?.label) || cleanText(properties?.toponym);
+        const place = namedPlace(properties);
+        const label = place?.label ?? placeText(properties?.label);
         const coordinates = feature?.geometry?.coordinates;
         if (!label || feature?.geometry?.type !== 'Point' || !validCoordinates(coordinates)) return [];
-        return [{ id: `ign-${idFor(`${label}:${coordinates.join(',')}`)}`, label, coordinates, source: GEOCODE_SOURCE,
+        return [{ id: `ign-${idFor(`${label}:${coordinates.join(',')}`)}`, label, ...(place??{}), coordinates, source: GEOCODE_SOURCE,
           precision: properties?.type === 'housenumber' ? 'address' : 'place', score: typeof properties?.score === 'number' && Number.isFinite(properties.score) ? Math.max(0, Math.min(1, properties.score)) : null }];
       });
       return { status: candidates.length ? 'ready' : 'no-results', candidates };
@@ -154,7 +175,7 @@ export function createGeographyProvider({ env=process.env, budget=/** @type {{re
     return lookup('geocode', `reverse:${coordinates.join(',')}`, { candidates: [], source: GEOCODE_SOURCE, coverage: 'France', disclosure: 'Nearest reported address within 200 metres, not a confirmed entrance. Selected coordinates are sent to IGN.' }, url.href, payload => {
       if (payload?.type !== 'FeatureCollection' || !Array.isArray(payload.features)) throw new Error('provider-format');
       const candidates = payload.features.slice(0, 1).flatMap(feature => {
-        const label = cleanText(feature?.properties?.label); const point = feature?.geometry?.coordinates;
+        const label = placeText(feature?.properties?.label); const point = feature?.geometry?.coordinates;
         if (!label || feature?.geometry?.type !== 'Point' || !validCoordinates(point)) return [];
         const distance = feature?.properties?.distance;
         return [{ id: `ign-${idFor(`${label}:${point.join(',')}`)}`, label, coordinates: point, source: GEOCODE_SOURCE, precision: feature.properties.type === 'housenumber' ? 'address' : 'place', distanceMeters: typeof distance === 'number' && Number.isFinite(distance) && distance >= 0 ? Math.round(distance) : null }];

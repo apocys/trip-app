@@ -1,0 +1,8 @@
+{
+  "score":93,
+  "verdict":"pass",
+  "category_match":true,
+  "differences":[],
+  "suggestions":[],
+  "reasoning":"Readable two-line choices and single source attribution fit the existing green map-led interface at EN320, FR390, foldable690 and desktop1440. Reported names/categories/localities distinguish the tested places without coordinate text; blocked-tile fixture captures do not establish basemap or physical-device acceptance."
+}

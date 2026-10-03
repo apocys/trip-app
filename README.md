@@ -2,6 +2,8 @@
 
 [Sequential Easy EV drafts](docs/SEQUENTIAL-EV-DRAFTS.md) add an explicit up-to-two charging-stop choice. Both whole sessions use exact final-road arrival battery and time, with the first selected private session replayed before the second. The default remains one session; global station/order/target search, complete payable costs, authentic suppliers, signed devices and hosting remain open.
 
+**Precise address choices:** category, town and postcode distinguish same-name stations, metro stops and parking. Compact choices preserve exact map points through save and navigation. [Evidence and limits](docs/ADDRESS-CHOICES.md).
+
 **Z Fold keyboard checks:** rotation now preserves unsaved addresses and decimal budgets; focused landscape editing stays above the real keyboard. 177 physical native assertions pass on the outer display. [Evidence and remaining device scope](docs/ANDROID-KEYBOARD.md).
 
 **Phone feedback and updates:** Milo and Cancel stay visible while finding stops or creating drafts. Installed app updates wait until every Miloroute tab is closed, preserving the open trip. [Behavior and verification](docs/APP-UPDATES.md).

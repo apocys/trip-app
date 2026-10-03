@@ -1,0 +1,516 @@
+TAP version 13
+# (node:45822) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: break projection strips dates, guests and offers while sanitizing sourced contacts
+ok 1 - break projection strips dates, guests and offers while sanitizing sourced contacts
+  ---
+  duration_ms: 2.407416
+  type: 'test'
+  ...
+# Subtest: meal intent retains only listed outlet and area provenance, with no invented restaurant location or rating
+ok 2 - meal intent retains only listed outlet and area provenance, with no invented restaurant location or rating
+  ---
+  duration_ms: 0.312417
+  type: 'test'
+  ...
+# Subtest: break request is the exact bounded stay request without contacts, dates or direction
+ok 3 - break request is the exact bounded stay request without contacts, dates or direction
+  ---
+  duration_ms: 0.470875
+  type: 'test'
+  ...
+# Subtest: break responses require generic stop fields, their own scope, ID bijection and fresh evidence
+ok 4 - break responses require generic stop fields, their own scope, ID bijection and fresh evidence
+  ---
+  duration_ms: 0.816375
+  type: 'test'
+  ...
+# Subtest: default stay responses and fields still work, and translations remain paired
+ok 5 - default stay responses and fields still work, and translations remain paired
+  ---
+  duration_ms: 0.141625
+  type: 'test'
+  ...
+# Subtest: listed meal choice survives exact-place review and explicit acknowledgment without a provider or phone claim
+ok 6 - listed meal choice survives exact-place review and explicit acknowledgment without a provider or phone claim
+  ---
+  duration_ms: 13.98675
+  type: 'test'
+  ...
+# Subtest: long reviewed addresses keep meal identity in the bounded planned stop while exact routing point remains unchanged
+ok 7 - long reviewed addresses keep meal identity in the bounded planned stop while exact routing point remains unchanged
+  ---
+  duration_ms: 1.509333
+  type: 'test'
+  ...
+# Subtest: break controller needs explicit place selection and identity acknowledgement before routing; add is date-free
+ok 8 - break controller needs explicit place selection and identity acknowledgement before routing; add is date-free
+  ---
+  duration_ms: 1.090916
+  type: 'test'
+  ...
+# Subtest: name-only source phone never follows a geocoder label; original civic address binds only unedited exact matches
+ok 9 - name-only source phone never follows a geocoder label; original civic address binds only unedited exact matches
+  ---
+  duration_ms: 2.535334
+  type: 'test'
+  ...
+# Subtest: wrong break scope, expired evidence and offline transitions cannot add a break
+ok 10 - wrong break scope, expired evidence and offline transitions cannot add a break
+  ---
+  duration_ms: 1.350458
+  type: 'test'
+  ...
+# Subtest: break controller cancels held replies and rejects same-ticket road-source mutation
+ok 11 - break controller cancels held replies and rejects same-ticket road-source mutation
+  ---
+  duration_ms: 0.631541
+  type: 'test'
+  ...
+# Subtest: break expiry timer clears results; clearing identity acknowledgement clears recommendations
+ok 12 - break expiry timer clears results; clearing identity acknowledgement clears recommendations
+  ---
+  duration_ms: 1.554917
+  type: 'test'
+  ...
+# Subtest: default stay controller keeps dates, guests and original stay endpoint without break acknowledgement
+ok 13 - default stay controller keeps dates, guests and original stay endpoint without break acknowledgement
+  ---
+  duration_ms: 3.385834
+  type: 'test'
+  ...
+# Subtest: stay BFCache hides results immediately, preserves shortlist and resumes freshness without requests
+ok 14 - stay BFCache hides results immediately, preserves shortlist and resumes freshness without requests
+  ---
+  duration_ms: 1.934958
+  type: 'test'
+  ...
+# Subtest: break BFCache hides results immediately, preserves shortlist and resumes freshness without requests
+ok 15 - break BFCache hides results immediately, preserves shortlist and resumes freshness without requests
+  ---
+  duration_ms: 1.033958
+  type: 'test'
+  ...
+# Subtest: explicit successful break comparison focuses preferred heading inside sheet with normal motion
+ok 16 - explicit successful break comparison focuses preferred heading inside sheet with normal motion
+  ---
+  duration_ms: 1.299584
+  type: 'test'
+  ...
+# Subtest: explicit successful break comparison focuses preferred heading inside sheet with reduced motion
+ok 17 - explicit successful break comparison focuses preferred heading inside sheet with reduced motion
+  ---
+  duration_ms: 0.9255
+  type: 'test'
+  ...
+# Subtest: stay pagehide cancels held comparison and no late reply returns on pageshow
+ok 18 - stay pagehide cancels held comparison and no late reply returns on pageshow
+  ---
+  duration_ms: 1.213875
+  type: 'test'
+  ...
+# Subtest: break pagehide cancels held comparison and no late reply returns on pageshow
+ok 19 - break pagehide cancels held comparison and no late reply returns on pageshow
+  ---
+  duration_ms: 0.582666
+  type: 'test'
+  ...
+# Subtest: desktop break result scrolls the actual sidebar rather than unbounded trip-sheet content
+ok 20 - desktop break result scrolls the actual sidebar rather than unbounded trip-sheet content
+  ---
+  duration_ms: 0.568959
+  type: 'test'
+  ...
+# Subtest: timed meal projection is strict and keeps exact POI contact separate from listed outlet intent
+ok 21 - timed meal projection is strict and keeps exact POI contact separate from listed outlet intent
+  ---
+  duration_ms: 0.241208
+  type: 'test'
+  ...
+# Subtest: exact timed restaurant transfers editable declared duration without changing the driving body
+ok 22 - exact timed restaurant transfers editable declared duration without changing the driving body
+  ---
+  duration_ms: 1.644583
+  type: 'test'
+  ...
+# Subtest: invalid meal duration disables and guards Add while preserving checked driving
+ok 23 - invalid meal duration disables and guards Add while preserving checked driving
+  ---
+  duration_ms: 3.550833
+  type: 'test'
+  ...
+# Subtest: timed intent cannot follow a name-only or different exact point geocoder match
+ok 24 - timed intent cannot follow a name-only or different exact point geocoder match
+  ---
+  duration_ms: 2.005125
+  type: 'test'
+  ...
+# Subtest: explicit unchanged civic address binds timed intent but an edited query clears it
+ok 25 - explicit unchanged civic address binds timed intent but an edited query clears it
+  ---
+  duration_ms: 1.562333
+  type: 'test'
+  ...
+# Subtest: duration input preserves its focus and selection without discarding road evidence
+ok 26 - duration input preserves its focus and selection without discarding road evidence
+  ---
+  duration_ms: 1.249
+  type: 'test'
+  ...
+# Subtest: timed intent does not attach to a different label at the same coordinates
+ok 27 - timed intent does not attach to a different label at the same coordinates
+  ---
+  duration_ms: 0.658
+  type: 'test'
+  ...
+# Subtest: edited civic query removes pending timed intent before a new lookup
+ok 28 - edited civic query removes pending timed intent before a new lookup
+  ---
+  duration_ms: 0.862875
+  type: 'test'
+  ...
+# Subtest: precise points reject coerced, out-of-range and injected URL inputs
+ok 29 - precise points reject coerced, out-of-range and injected URL inputs
+  ---
+  duration_ms: 1.46175
+  type: 'test'
+  ...
+# Subtest: IGN fixed-origin search maps valid candidates and caches successful responses
+ok 30 - IGN fixed-origin search maps valid candidates and caches successful responses
+  ---
+  duration_ms: 3.497875
+  type: 'test'
+  ...
+# Subtest: same-name IGN places retain reported locality and specific category for selection
+ok 31 - same-name IGN places retain reported locality and specific category for selection
+  ---
+  duration_ms: 0.621083
+  type: 'test'
+  ...
+# Subtest: IGN place context uses bounded reported text without coercion or invented locality
+ok 32 - IGN place context uses bounded reported text without coercion or invented locality
+  ---
+  duration_ms: 0.420167
+  type: 'test'
+  ...
+# Subtest: complete IGN address labels and identity remain unchanged
+ok 33 - complete IGN address labels and identity remain unchanged
+  ---
+  duration_ms: 0.70075
+  type: 'test'
+  ...
+# Subtest: provider coordinate text never becomes a stop or stay label
+ok 34 - provider coordinate text never becomes a stop or stay label
+  ---
+  duration_ms: 2.495792
+  type: 'test'
+  ...
+# Subtest: coordinate-only legacy labels fall back to the usable reported toponym
+ok 35 - coordinate-only legacy labels fall back to the usable reported toponym
+  ---
+  duration_ms: 0.381541
+  type: 'test'
+  ...
+# Subtest: ordinary and reverse labels never split a Unicode character at the boundary
+ok 36 - ordinary and reverse labels never split a Unicode character at the boundary
+  ---
+  duration_ms: 1.234
+  type: 'test'
+  ...
+# Subtest: route preview preserves provider geometry and unknown money/traffic rather than demo prices
+ok 37 - route preview preserves provider geometry and unknown money/traffic rather than demo prices
+  ---
+  duration_ms: 0.756708
+  type: 'test'
+  ...
+# Subtest: coalesced searches do not duplicate upstream requests and all route instances share spacing lane
+ok 38 - coalesced searches do not duplicate upstream requests and all route instances share spacing lane
+  ---
+  duration_ms: 0.568125
+  type: 'test'
+  ...
+# Subtest: provider failure, malformed geometry, oversized stream, timeout and empty routes remain safe
+ok 39 - provider failure, malformed geometry, oversized stream, timeout and empty routes remain safe
+  ---
+  duration_ms: 6.170416
+  type: 'test'
+  ...
+# Subtest: disable switches never contact providers and stale route caches are not served on failure
+ok 40 - disable switches never contact providers and stale route caches are not served on failure
+  ---
+  duration_ms: 0.43375
+  type: 'test'
+  ...
+# Subtest: HTTP endpoints validate before invoking providers and reject cross-origin route submissions
+ok 41 - HTTP endpoints validate before invoking providers and reject cross-origin route submissions
+  ---
+  duration_ms: 32.991292
+  type: 'test'
+  ...
+# Subtest: saved road identity follows geometry when provider alternative order changes
+ok 42 - saved road identity follows geometry when provider alternative order changes
+  ---
+  duration_ms: 0.479333
+  type: 'test'
+  ...
+# Subtest: reverse lookup uses a fixed IGN address radius, caches by selected point and preserves nearest-address distinction
+ok 43 - reverse lookup uses a fixed IGN address radius, caches by selected point and preserves nearest-address distinction
+  ---
+  duration_ms: 0.283667
+  type: 'test'
+  ...
+# Subtest: HTTP reverse rejects unexpected, duplicate and coerced parameters without provider calls
+ok 44 - HTTP reverse rejects unexpected, duplicate and coerced parameters without provider calls
+  ---
+  duration_ms: 16.602208
+  type: 'test'
+  ...
+# Subtest: production routing permits configured operator HTTPS or explicitly private HTTP and excludes reference backends
+ok 45 - production routing permits configured operator HTTPS or explicitly private HTTP and excludes reference backends
+  ---
+  duration_ms: 0.68975
+  type: 'test'
+  ...
+# Subtest: TomTom routing requires operator flag, key and budget, with no automatic paid fallback
+ok 46 - TomTom routing requires operator flag, key and budget, with no automatic paid fallback
+  ---
+  duration_ms: 0.3745
+  type: 'test'
+  ...
+# Subtest: TomTom fixed-origin traffic-aware routes use server key and preserve geometry, times and unknown prices
+ok 47 - TomTom fixed-origin traffic-aware routes use server key and preserve geometry, times and unknown prices
+  ---
+  duration_ms: 0.651833
+  type: 'test'
+  ...
+# Subtest: TomTom coalescing and spacing reserve one request per attempt; exhausted budget never fetches
+ok 48 - TomTom coalescing and spacing reserve one request per attempt; exhausted budget never fetches
+  ---
+  duration_ms: 1.07425
+  type: 'test'
+  ...
+# Subtest: TomTom malformed/oversized/time-out responses leak no key, never invent prices and keep geometry identities
+ok 49 - TomTom malformed/oversized/time-out responses leak no key, never invent prices and keep geometry identities
+  ---
+  duration_ms: 6.992
+  type: 'test'
+  ...
+# Subtest: optional ordered waypoints are bounded and validated like precise endpoints
+ok 50 - optional ordered waypoints are bounded and validated like precise endpoints
+  ---
+  duration_ms: 0.362333
+  type: 'test'
+  ...
+# Subtest: OSRM sends all stops in order and returns full geometry, per-leg metrics and all snapped road points
+ok 51 - OSRM sends all stops in order and returns full geometry, per-leg metrics and all snapped road points
+  ---
+  duration_ms: 0.37925
+  type: 'test'
+  ...
+# Subtest: waypoint cache keys distinguish order and coordinates, preserve current labels and reuse empty direct routes
+ok 52 - waypoint cache keys distinguish order and coordinates, preserve current labels and reuse empty direct routes
+  ---
+  duration_ms: 0.530333
+  type: 'test'
+  ...
+# Subtest: stop routes fail safely when provider legs or road snapping are missing, malformed or mismatched
+ok 53 - stop routes fail safely when provider legs or road snapping are missing, malformed or mismatched
+  ---
+  duration_ms: 0.987625
+  type: 'test'
+  ...
+# Subtest: TomTom ordered stops normalize leg summaries and use one budget reservation per provider attempt
+ok 54 - TomTom ordered stops normalize leg summaries and use one budget reservation per provider attempt
+  ---
+  duration_ms: 0.585708
+  type: 'test'
+  ...
+# Subtest: HTTP stop requests preserve ordered labels and reject invalid waypoints before invoking routing
+ok 55 - HTTP stop requests preserve ordered labels and reject invalid waypoints before invoking routing
+  ---
+  duration_ms: 8.98175
+  type: 'test'
+  ...
+# Subtest: human coordinate input keeps latitude/longitude order explicit and rejects invalid locations
+ok 56 - human coordinate input keeps latitude/longitude order explicit and rejects invalid locations
+  ---
+  duration_ms: 0.883083
+  type: 'test'
+  ...
+# Subtest: saved road drafts require real provider geometry and preserve the selected route
+ok 57 - saved road drafts require real provider geometry and preserve the selected route
+  ---
+  duration_ms: 2.047875
+  type: 'test'
+  ...
+# Subtest: map stop identity follows a reordered stop without leaking reservation metadata into points
+ok 58 - map stop identity follows a reordered stop without leaking reservation metadata into points
+  ---
+  duration_ms: 0.834875
+  type: 'test'
+  ...
+# Subtest: saved stop routes retain user reservation notes and road legs but strip provider tickets and quotes
+ok 59 - saved stop routes retain user reservation notes and road legs but strip provider tickets and quotes
+  ---
+  duration_ms: 0.960917
+  type: 'test'
+  ...
+# Subtest: direct saved routes reject unrecorded detours while legacy direct snapshots still reopen
+ok 60 - direct saved routes reject unrecorded detours while legacy direct snapshots still reopen
+  ---
+  duration_ms: 0.227208
+  type: 'test'
+  ...
+# Subtest: a full road history rejects oversized additions without losing existing drafts
+ok 61 - a full road history rejects oversized additions without losing existing drafts
+  ---
+  duration_ms: 83.215
+  type: 'test'
+  ...
+# Subtest: local history projects only public source links and known preference fields
+ok 62 - local history projects only public source links and known preference fields
+  ---
+  duration_ms: 0.544916
+  type: 'test'
+  ...
+# Subtest: corrupt saved preferences are excluded before the reopening handler can read them
+ok 63 - corrupt saved preferences are excluded before the reopening handler can read them
+  ---
+  duration_ms: 0.127083
+  type: 'test'
+  ...
+# Subtest: Escape cancels either endpoint picker without changing its ready road or requesting providers
+ok 64 - Escape cancels either endpoint picker without changing its ready road or requesting providers
+  ---
+  duration_ms: 10.742917
+  type: 'test'
+  ...
+# Subtest: Escape leaves an active picker intact while modal or alert dismissal owns the key
+ok 65 - Escape leaves an active picker intact while modal or alert dismissal owns the key
+  ---
+  duration_ms: 0.460958
+  type: 'test'
+  ...
+# Subtest: Escape uses the map viewport when the picker button has become hidden
+ok 66 - Escape uses the map viewport when the picker button has become hidden
+  ---
+  duration_ms: 0.360042
+  type: 'test'
+  ...
+# Subtest: precise stop edits invalidate old road replies and route only ordered public points
+ok 67 - precise stop edits invalidate old road replies and route only ordered public points
+  ---
+  duration_ms: 2.622959
+  type: 'test'
+  ...
+# Subtest: map pins retain exact coordinates through reverse lookup, ignore stale results and swap safely
+ok 68 - map pins retain exact coordinates through reverse lookup, ignore stale results and swap safely
+  ---
+  duration_ms: 8.5415
+  type: 'test'
+  ...
+# Subtest: animated mobile trip-sheet height changes refit both pins into the exposed map
+ok 69 - animated mobile trip-sheet height changes refit both pins into the exposed map
+  ---
+  duration_ms: 2.476
+  type: 'test'
+  ...
+# Subtest: only exact fresh session roads can retain current UI status after restoration
+ok 70 - only exact fresh session roads can retain current UI status after restoration
+  ---
+  duration_ms: 0.521292
+  type: 'test'
+  ...
+# Subtest: road history retains an exact optional cash ceiling without supplier prices
+ok 71 - road history retains an exact optional cash ceiling without supplier prices
+  ---
+  duration_ms: 0.326542
+  type: 'test'
+  ...
+# Subtest: malformed budget preferences never overwrite valid local road history
+ok 72 - malformed budget preferences never overwrite valid local road history
+  ---
+  duration_ms: 0.079583
+  type: 'test'
+  ...
+# Subtest: planned stay details update dates and guests without changing routing identity or contacts
+ok 73 - planned stay details update dates and guests without changing routing identity or contacts
+  ---
+  duration_ms: 2.994042
+  type: 'test'
+  ...
+# Subtest: stay detail updates reject confirmed stays, partial dates, invalid guests and extra fields
+ok 74 - stay detail updates reject confirmed stays, partial dates, invalid guests and extra fields
+  ---
+  duration_ms: 0.455458
+  type: 'test'
+  ...
+# Subtest: evaluated fuel insertion preserves existing stops and confirmed reservation metadata
+ok 75 - evaluated fuel insertion preserves existing stops and confirmed reservation metadata
+  ---
+  duration_ms: 0.234667
+  type: 'test'
+  ...
+# Subtest: normalization returns a safe independent clone with human labels and user-reported reservation metadata
+ok 76 - normalization returns a safe independent clone with human labels and user-reported reservation metadata
+  ---
+  duration_ms: 0.070583
+  type: 'test'
+  ...
+# Subtest: strict records reject extra offer, token, price and nested data rather than persisting partial records
+ok 77 - strict records reject extra offer, token, price and nested data rather than persisting partial records
+  ---
+  duration_ms: 0.19625
+  type: 'test'
+  ...
+# Subtest: labels, identifiers, coordinates, phone numbers and public sources retain strict safe bounds
+ok 78 - labels, identifiers, coordinates, phone numbers and public sources retain strict safe bounds
+  ---
+  duration_ms: 0.831042
+  type: 'test'
+  ...
+# Subtest: date and party validation requires complete real dates and bounded integers
+ok 79 - date and party validation requires complete real dates and bounded integers
+  ---
+  duration_ms: 0.177625
+  type: 'test'
+  ...
+# Subtest: ordered add, remove and move are pure, retain stable IDs, and reject duplicate/full trips
+ok 80 - ordered add, remove and move are pure, retain stable IDs, and reject duplicate/full trips
+  ---
+  duration_ms: 0.321125
+  type: 'test'
+  ...
+# Subtest: routing points and fingerprints depend on exact ordered points, not contacts or reservation state
+ok 81 - routing points and fingerprints depend on exact ordered points, not contacts or reservation state
+  ---
+  duration_ms: 0.4075
+  type: 'test'
+  ...
+# Subtest: driving estimates group consecutive legs across breaks and split only at overnight stays
+ok 82 - driving estimates group consecutive legs across breaks and split only at overnight stays
+  ---
+  duration_ms: 0.491416
+  type: 'test'
+  ...
+# Subtest: missing or malformed leg metrics stay unknown and are never assigned synthetic trip days
+ok 83 - missing or malformed leg metrics stay unknown and are never assigned synthetic trip days
+  ---
+  duration_ms: 0.26475
+  type: 'test'
+  ...
+# Subtest: date conflicts and changed confirmed reservation parties remain warnings without relaxing driving limits
+ok 84 - date conflicts and changed confirmed reservation parties remain warnings without relaxing driving limits
+  ---
+  duration_ms: 0.208291
+  type: 'test'
+  ...
+1..84
+# tests 84
+# suites 0
+# pass 84
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 164.588

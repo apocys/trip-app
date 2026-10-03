@@ -31,6 +31,61 @@ test('IGN fixed-origin search maps valid candidates and caches successful respon
   assert.equal((await geo.geocode('73 avenue de Paris')).fromCache, true); assert.equal(calls, 1);
 });
 
+test('same-name IGN places retain reported locality and specific category for selection', async () => {
+  const place=(coordinates,category,city)=>({type:'Feature',geometry:{type:'Point',coordinates},properties:{_type:'poi',toponym:'Gare de Lyon',category:[category,'transport'],postcode:['75012'],city:[city,'Paris']}});
+  const payload={type:'FeatureCollection',features:[place([2.372965,48.845654],'station de métro','Paris 12e Arrondissement'),place([2.374677,48.844162],'gare voyageurs uniquement','Paris 12e Arrondissement'),place([4.8,45.7],'gare voyageurs uniquement','Lyon')]};
+  let calls=0;
+  const geo=provider({fetchImpl:async()=>{calls++;return Response.json(payload);}});
+  const result=await geo.geocode('Gare de Lyon, Paris');
+  assert.equal(result.status,'ready');assert.equal(new Set(result.candidates.map(row=>row.label)).size,3);
+  assert.equal(result.candidates[0].displayName,'Gare de Lyon');
+  assert.equal(result.candidates[0].context,'station de métro · 75012 Paris 12e Arrondissement');
+  assert.equal(result.candidates[1].label,'Gare de Lyon · gare voyageurs uniquement · 75012 Paris 12e Arrondissement');
+  assert.deepEqual(result.candidates[1].coordinates,[2.374677,48.844162]);
+  assert.deepEqual((await geo.geocode('Gare de Lyon, Paris')).candidates,result.candidates);assert.equal(calls,1);
+});
+
+test('IGN place context uses bounded reported text without coercion or invented locality', async () => {
+  const properties=[{toponym:'Named place',city:'Saint-Mandé',postcode:'94160',category:'parking'},{toponym:'Name only',city:[null,{},''],postcode:12345,category:{}},{toponym:'N'.repeat(240),city:['Town'.repeat(40)],postcode:['75012'],category:['Type'.repeat(40)]},{toponym:'Safe\u0000 name',city:['Town\u202e spoof'],postcode:['not a postcode'],category:[null,'parking']}];
+  const geo=provider({fetchImpl:async()=>Response.json({type:'FeatureCollection',features:properties.map((p,i)=>({properties:p,geometry:{type:'Point',coordinates:[2+i*.01,48]}}))})});
+  const rows=(await geo.geocode('Entered query is not locality')).candidates;
+  assert.equal(rows[0].label,'Named place · parking · 94160 Saint-Mandé');
+  assert.equal(rows[1].label,'Name only');assert.equal(rows[1].context,'');
+  assert.ok(rows[2].label.length<=240);assert.match(rows[2].label,/75012 Town/);
+  assert.doesNotMatch(JSON.stringify(rows),/Entered query|\[object Object\]|not a postcode|\u0000|\u202e/);
+});
+
+test('complete IGN address labels and identity remain unchanged', async () => {
+  const enriched=structuredClone(geoPayload);Object.assign(enriched.features[0].properties,{city:'Saint-Mandé',postcode:'94160',category:['address']});
+  const original=(await provider({fetchImpl:async()=>Response.json(geoPayload)}).geocode('73 avenue de Paris')).candidates[0];
+  const row=(await provider({fetchImpl:async()=>Response.json(enriched)}).geocode('73 avenue de Paris')).candidates[0];
+  assert.deepEqual(row,original);assert.equal(row.label,geoPayload.features[0].properties.label);
+});
+
+test('provider coordinate text never becomes a stop or stay label', async () => {
+  const coordinates=[2.374677,48.844162];
+  const properties={_type:'poi',toponym:'Rest area (48.844162, 2.374677)',city:['Paris (48.844162, 2.374677)'],postcode:['75012'],category:['parking (48.844162, 2.374677)']};
+  const geo=provider({fetchImpl:async()=>Response.json({type:'FeatureCollection',features:[{properties,geometry:{type:'Point',coordinates}}]})});
+  const row=(await geo.geocode('Public place')).candidates[0];
+  const {stayCandidate}=await import('../public/stay-comparison-ui.mjs');
+  assert.equal(row.label,'Rest area · parking · 75012 Paris');
+  assert.equal(stayCandidate(row).point.label,row.label);assert.deepEqual(stayCandidate(row).point.coordinates,coordinates);
+  assert.doesNotMatch(row.displayName+row.context,/48\.844162|2\.374677/);
+});
+
+test('coordinate-only legacy labels fall back to the usable reported toponym', async () => {
+  const geo=provider({fetchImpl:async()=>Response.json({type:'FeatureCollection',features:[{properties:{label:'48.844162, 2.374677',toponym:'Useful named POI',city:['Paris']},geometry:{type:'Point',coordinates:[2.374677,48.844162]}}]})});
+  const result=await geo.geocode('Public named place');assert.equal(result.status,'ready');assert.equal(result.candidates[0].label,'Useful named POI · Paris');
+});
+
+test('ordinary and reverse labels never split a Unicode character at the boundary', async () => {
+  const payload=structuredClone(geoPayload);payload.features[0].properties.label='A'.repeat(239)+'🚗';
+  const make=()=>provider({fetchImpl:async()=>Response.json(payload)});
+  for(const result of [await make().geocode('Public long address'),await make().reverse([2,48])]){
+    assert.equal(result.status,'ready');assert.equal(result.candidates[0].label,'A'.repeat(239));assert.doesNotMatch(result.candidates[0].label,/[\uD800-\uDFFF]/u);
+  }
+});
+
 test('route preview preserves provider geometry and unknown money/traffic rather than demo prices', async () => {
   let upstream;
   const geo = provider({ fetchImpl: async url => { upstream = new URL(url); return Response.json(routePayload); } });

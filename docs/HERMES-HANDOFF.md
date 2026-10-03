@@ -1,5 +1,7 @@
 # Hermes account and deployment handoff
 
+Repeat `scripts/address-locality-browser-check.mjs` and the [precise address checks](ADDRESS-CHOICES.md) on approved staging and signed phones. Confirm same-name railway/metro/parking choices, postcode/town, exact entrance points, keyboard selection, saved qualified labels and receiving navigation. Never reattach a phone, offer or direction by name alone after a label changes.
+
 [Sequential Easy EV drafts](SEQUENTIAL-EV-DRAFTS.md) add an explicit up-to-two charging-stop choice. Both whole sessions use exact final-road arrival battery and time, with the first selected private session replayed before the second. The default remains one session; global station/order/target search, complete payable costs, authentic suppliers, signed devices and hosting remain open.
 
 Read [EV arrival forecast](EV-ARRIVAL-PREVIEW.md). Repeat `scripts/ev-arrival-browser-check.mjs` on approved staging and signed phones: exact planned station, private-road SOC/date/clock, separate price request, fractional arrival above99%, vehicle/timing edits, held cancellation, offline and original expiry. Confirm the trip clock zone matches the actual station, provider vehicle/capacity/loss semantics and supported tariff minute. Arrival tariff applicability and availability remain unknown. Fresh automatic insertion and bounded final-road/session/meal stabilization now have synthetic acceptance, including the optional two-session branch. Repeat with authentic approved providers and signed phones; credentials alone do not establish acceptance.
