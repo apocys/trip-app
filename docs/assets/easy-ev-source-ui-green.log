@@ -1,0 +1,784 @@
+TAP version 13
+# Subtest: EV alternatives expose human vehicle and compact EN/FR declarations only after opt in
+ok 1 - EV alternatives expose human vehicle and compact EN/FR declarations only after opt in
+  ---
+  duration_ms: 35.371666
+  type: 'test'
+  ...
+# Subtest: invalid charging declaration ev-target 0 blocks all source work
+ok 2 - invalid charging declaration ev-target 0 blocks all source work
+  ---
+  duration_ms: 9.5195
+  type: 'test'
+  ...
+# Subtest: invalid charging declaration ev-target 101 blocks all source work
+ok 3 - invalid charging declaration ev-target 101 blocks all source work
+  ---
+  duration_ms: 7.700709
+  type: 'test'
+  ...
+# Subtest: invalid charging declaration ev-service 61 blocks all source work
+ok 4 - invalid charging declaration ev-service 61 blocks all source work
+  ---
+  duration_ms: 7.073958
+  type: 'test'
+  ...
+# Subtest: invalid charging declaration ev-break  blocks all source work
+ok 5 - invalid charging declaration ev-break  blocks all source work
+  ---
+  duration_ms: 7.1595
+  type: 'test'
+  ...
+# Subtest: invalid charging declaration ev-break 1441 blocks all source work
+ok 6 - invalid charging declaration ev-break 1441 blocks all source work
+  ---
+  duration_ms: 7.042625
+  type: 'test'
+  ...
+# Subtest: invalid charging declaration ev-fee bad blocks all source work
+ok 7 - invalid charging declaration ev-fee bad blocks all source work
+  ---
+  duration_ms: 7.403666
+  type: 'test'
+  ...
+# Subtest: invalid charging declaration ev-compatible false blocks all source work
+ok 8 - invalid charging declaration ev-compatible false blocks all source work
+  ---
+  duration_ms: 6.513167
+  type: 'test'
+  ...
+# Subtest: invalid charging declaration ev-eligible false blocks all source work
+ok 9 - invalid charging declaration ev-eligible false blocks all source work
+  ---
+  duration_ms: 7.077167
+  type: 'test'
+  ...
+# Subtest: invalid charging declaration ev-connector any blocks all source work
+ok 10 - invalid charging declaration ev-connector any blocks all source work
+  ---
+  duration_ms: 6.74575
+  type: 'test'
+  ...
+# Subtest: invalid charging declaration ev-vehicle unknown blocks all source work
+ok 11 - invalid charging declaration ev-vehicle unknown blocks all source work
+  ---
+  duration_ms: 6.370292
+  type: 'test'
+  ...
+# Subtest: explicit EV generation emits direct payment declaration and does not edit trip inputs; manual search omits it
+ok 12 - explicit EV generation emits direct payment declaration and does not edit trip inputs; manual search omits it
+  ---
+  duration_ms: 17.921708
+  type: 'test'
+  ...
+# Subtest: EV alternative eligibility excludes required purchases and retained source choices
+ok 13 - EV alternative eligibility excludes required purchases and retained source choices
+  ---
+  duration_ms: 3.845834
+  type: 'test'
+  ...
+# Subtest: EV alternatives require meal consent even when initial timetable misses suggested meals
+ok 14 - EV alternatives require meal consent even when initial timetable misses suggested meals
+  ---
+  duration_ms: 80.68225
+  type: 'test'
+  ...
+# Subtest: late vehicle catalog after close cannot publish models
+ok 15 - late vehicle catalog after close cannot publish models
+  ---
+  duration_ms: 4.751
+  type: 'test'
+  ...
+# Subtest: late vehicle catalog after input cannot publish models
+ok 16 - late vehicle catalog after input cannot publish models
+  ---
+  duration_ms: 5.542542
+  type: 'test'
+  ...
+# Subtest: late vehicle catalog after offline cannot publish models
+ok 17 - late vehicle catalog after offline cannot publish models
+  ---
+  duration_ms: 5.32825
+  type: 'test'
+  ...
+# Subtest: late vehicle catalog after expiry cannot publish models
+ok 18 - late vehicle catalog after expiry cannot publish models
+  ---
+  duration_ms: 4.296541
+  type: 'test'
+  ...
+# Subtest: late vehicle catalog after toggle cannot publish models
+ok 19 - late vehicle catalog after toggle cannot publish models
+  ---
+  duration_ms: 5.044666
+  type: 'test'
+  ...
+# Subtest: catalog fetch remains explicit and human model selection enables declaration
+ok 20 - catalog fetch remains explicit and human model selection enables declaration
+  ---
+  duration_ms: 6.34375
+  type: 'test'
+  ...
+# Subtest: unpublished EV drafts are discarded after declaration
+ok 21 - unpublished EV drafts are discarded after declaration
+  ---
+  duration_ms: 11.086166
+  type: 'test'
+  ...
+# Subtest: unpublished EV drafts are discarded after trip
+ok 22 - unpublished EV drafts are discarded after trip
+  ---
+  duration_ms: 10.057584
+  type: 'test'
+  ...
+# Subtest: unpublished EV drafts are discarded after close
+ok 23 - unpublished EV drafts are discarded after close
+  ---
+  duration_ms: 9.540166
+  type: 'test'
+  ...
+# Subtest: unpublished EV drafts are discarded after offline
+ok 24 - unpublished EV drafts are discarded after offline
+  ---
+  duration_ms: 11.104125
+  type: 'test'
+  ...
+# Subtest: unpublished EV drafts are discarded after expiry
+ok 25 - unpublished EV drafts are discarded after expiry
+  ---
+  duration_ms: 9.433791
+  type: 'test'
+  ...
+# Subtest: malformed vehicle catalogs never present identifiers as vehicle names
+ok 26 - malformed vehicle catalogs never present identifiers as vehicle names
+  ---
+  duration_ms: 5.392875
+  type: 'test'
+  ...
+# Subtest: editing charging declarations during held catalog loading preserves the vehicle request
+ok 27 - editing charging declarations during held catalog loading preserves the vehicle request
+  ---
+  duration_ms: 8.123083
+  type: 'test'
+  ...
+# Subtest: fresh Easy refill fuel-service  blocks source work
+ok 28 - fresh Easy refill fuel-service  blocks source work
+  ---
+  duration_ms: 36.890667
+  type: 'test'
+  ...
+# Subtest: fresh Easy refill fuel-service 61 blocks source work
+ok 29 - fresh Easy refill fuel-service 61 blocks source work
+  ---
+  duration_ms: 8.344958
+  type: 'test'
+  ...
+# Subtest: fresh Easy refill fuel-break 1441 blocks source work
+ok 30 - fresh Easy refill fuel-break 1441 blocks source work
+  ---
+  duration_ms: 6.262416
+  type: 'test'
+  ...
+# Subtest: fresh Easy refill fuel-fee not a price blocks source work
+ok 31 - fresh Easy refill fuel-fee not a price blocks source work
+  ---
+  duration_ms: 6.154084
+  type: 'test'
+  ...
+# Subtest: fresh Easy refill fuel-compatible false blocks source work
+ok 32 - fresh Easy refill fuel-compatible false blocks source work
+  ---
+  duration_ms: 6.752042
+  type: 'test'
+  ...
+# Subtest: fresh Easy refill declaration is explicit while ordinary source search stays unchanged
+ok 33 - fresh Easy refill declaration is explicit while ordinary source search stays unchanged
+  ---
+  duration_ms: 22.595167
+  type: 'test'
+  ...
+# Subtest: valid registered corridor prepares options without selecting or rewriting detailed trip declarations
+ok 34 - valid registered corridor prepares options without selecting or rewriting detailed trip declarations
+  ---
+  duration_ms: 2.858292
+  type: 'test'
+  ...
+# Subtest: completed ticket expiry blocks review at its exact deadline without running expiry timers
+ok 35 - completed ticket expiry blocks review at its exact deadline without running expiry timers
+  ---
+  duration_ms: 2.423083
+  type: 'test'
+  ...
+# Subtest: trip input changed during a held request prevents publication
+ok 36 - trip input changed during a held request prevents publication
+  ---
+  duration_ms: 1.923333
+  type: 'test'
+  ...
+# Subtest: raw collector guard changed during a held request prevents publication
+ok 37 - raw collector guard changed during a held request prevents publication
+  ---
+  duration_ms: 1.594458
+  type: 'test'
+  ...
+# Subtest: cancel aborts held request and prevents any late publication or reopening
+ok 38 - cancel aborts held request and prevents any late publication or reopening
+  ---
+  duration_ms: 0.9055
+  type: 'test'
+  ...
+# Subtest: host preflight rejection never advertises a successful source batch
+ok 39 - host preflight rejection never advertises a successful source batch
+  ---
+  duration_ms: 1.575917
+  type: 'test'
+  ...
+# Subtest: deadline crossing during synchronous host publication cannot leave ready result cards
+ok 40 - deadline crossing during synchronous host publication cannot leave ready result cards
+  ---
+  duration_ms: 1.503458
+  type: 'test'
+  ...
+# Subtest: reported rows without price authority review read-only fuel discovery
+ok 41 - reported rows without price authority review read-only fuel discovery
+  ---
+  duration_ms: 1.43175
+  type: 'test'
+  ...
+# Subtest: unsupported declared fuel cannot trigger a source batch even if its disabled control is altered
+ok 42 - unsupported declared fuel cannot trigger a source batch even if its disabled control is altered
+  ---
+  duration_ms: 0.6865
+  type: 'test'
+  ...
+# Subtest: lost previous energy choices stay explicit and never advertise kept current sources
+ok 43 - lost previous energy choices stay explicit and never advertise kept current sources
+  ---
+  duration_ms: 0.598333
+  type: 'test'
+  ...
+# Subtest: closing expired sources restores an enabled route action when the original entry is disabled
+ok 44 - closing expired sources restores an enabled route action when the original entry is disabled
+  ---
+  duration_ms: 0.848875
+  type: 'test'
+  ...
+# Subtest: missing meal departure time opens actual timing review without any discovery request
+ok 45 - missing meal departure time opens actual timing review without any discovery request
+  ---
+  duration_ms: 1.071709
+  type: 'test'
+  ...
+# Subtest: skip preferences do not offer or infer an unnecessary restaurant search
+ok 46 - skip preferences do not offer or infer an unnecessary restaurant search
+  ---
+  duration_ms: 0.84975
+  type: 'test'
+  ...
+# Subtest: explicit same-day generation accepts unchanged draft without supplier requests or automatic Apply
+ok 47 - explicit same-day generation accepts unchanged draft without supplier requests or automatic Apply
+  ---
+  duration_ms: 3.726584
+  type: 'test'
+  ...
+# Subtest: meal draft Apply needs its own explicit location and opening-hours acknowledgement
+ok 48 - meal draft Apply needs its own explicit location and opening-hours acknowledgement
+  ---
+  duration_ms: 4.553375
+  type: 'test'
+  ...
+# Subtest: held draft generation cannot publish or Apply after close
+ok 49 - held draft generation cannot publish or Apply after close
+  ---
+  duration_ms: 2.853958
+  type: 'test'
+  ...
+# Subtest: held draft generation cannot publish or Apply after offline
+ok 50 - held draft generation cannot publish or Apply after offline
+  ---
+  duration_ms: 3.276792
+  type: 'test'
+  ...
+# Subtest: held draft generation cannot publish or Apply after trip changed
+ok 51 - held draft generation cannot publish or Apply after trip changed
+  ---
+  duration_ms: 2.951791
+  type: 'test'
+  ...
+# Subtest: held draft generation cannot publish or Apply after raw source changed
+ok 52 - held draft generation cannot publish or Apply after raw source changed
+  ---
+  duration_ms: 2.907417
+  type: 'test'
+  ...
+# Subtest: held draft generation cannot publish or Apply after source expired
+ok 53 - held draft generation cannot publish or Apply after source expired
+  ---
+  duration_ms: 2.98825
+  type: 'test'
+  ...
+# Subtest: source publication is rebased before generation and later source changes still revoke drafts
+ok 54 - source publication is rebased before generation and later source changes still revoke drafts
+  ---
+  duration_ms: 3.450166
+  type: 'test'
+  ...
+# Subtest: each candidate needs its own acknowledgement and changing a check preserves focus
+ok 55 - each candidate needs its own acknowledgement and changing a check preserves focus
+  ---
+  duration_ms: 3.916291
+  type: 'test'
+  ...
+# Subtest: draft acknowledgement and language redraw preserve review scroll but reopening starts at the top
+ok 56 - draft acknowledgement and language redraw preserve review scroll but reopening starts at the top
+  ---
+  duration_ms: 3.880542
+  type: 'test'
+  ...
+# Subtest: meal timing blocks Apply even after explicit review
+ok 57 - meal timing blocks Apply even after explicit review
+  ---
+  duration_ms: 3.321583
+  type: 'test'
+  ...
+# Subtest: exceeded budget blocks Apply even after explicit review
+ok 58 - exceeded budget blocks Apply even after explicit review
+  ---
+  duration_ms: 2.901167
+  type: 'test'
+  ...
+# Subtest: bundle expiry is checked on Apply without relying on timers
+ok 59 - bundle expiry is checked on Apply without relying on timers
+  ---
+  duration_ms: 3.302791
+  type: 'test'
+  ...
+# Subtest: refused Apply leaves reviewed choices open and does not report success
+ok 60 - refused Apply leaves reviewed choices open and does not report success
+  ---
+  duration_ms: 3.025667
+  type: 'test'
+  ...
+# Subtest: missing meal timing blocks forged Easy submit before source work
+ok 61 - missing meal timing blocks forged Easy submit before source work
+  ---
+  duration_ms: 2.160541
+  type: 'test'
+  ...
+# Subtest: unchecking an unmet suggested meal blocks generation before any source query
+ok 62 - unchecking an unmet suggested meal blocks generation before any source query
+  ---
+  duration_ms: 50.825792
+  type: 'test'
+  ...
+# Subtest: fulfilled mandatory meal remains intact and generates without a restaurant lookup
+ok 63 - fulfilled mandatory meal remains intact and generates without a restaurant lookup
+  ---
+  duration_ms: 8.201791
+  type: 'test'
+  ...
+# Subtest: advanced mode does not expose Easy generation
+ok 64 - advanced mode does not expose Easy generation
+  ---
+  duration_ms: 0.8985
+  type: 'test'
+  ...
+# Subtest: chosen scheduled stay permits Easy generation and preserves reservation and contacts on Apply
+ok 65 - chosen scheduled stay permits Easy generation and preserves reservation and contacts on Apply
+  ---
+  duration_ms: 15.532333
+  type: 'test'
+  ...
+# Subtest: chosen stay with no remaining source anchors still permits complete scheduled drafts
+ok 66 - chosen stay with no remaining source anchors still permits complete scheduled drafts
+  ---
+  duration_ms: 4.976208
+  type: 'test'
+  ...
+# Subtest: Easy stay and meal reviews use their retained points without Google matching or supplier calls
+ok 67 - Easy stay and meal reviews use their retained points without Google matching or supplier calls
+  ---
+  duration_ms: 23.687292
+  type: 'test'
+  ...
+# Subtest: missing overnight departure withholds Easy before providers even without meal preferences
+ok 68 - missing overnight departure withholds Easy before providers even without meal preferences
+  ---
+  duration_ms: 3.369958
+  type: 'test'
+  ...
+# Subtest: checkout conflict withholds Easy before providers even without meal preferences
+ok 69 - checkout conflict withholds Easy before providers even without meal preferences
+  ---
+  duration_ms: 11.695041
+  type: 'test'
+  ...
+# Subtest: unknown break duration withholds Easy before providers even without meal preferences
+ok 70 - unknown break duration withholds Easy before providers even without meal preferences
+  ---
+  duration_ms: 4.698166
+  type: 'test'
+  ...
+# Subtest: unknown departure withholds Easy before providers even without meal preferences
+ok 71 - unknown departure withholds Easy before providers even without meal preferences
+  ---
+  duration_ms: 3.198791
+  type: 'test'
+  ...
+# Subtest: invalid or ambiguous DST stay departure cannot consume source calls
+ok 72 - invalid or ambiguous DST stay departure cannot consume source calls
+  ---
+  duration_ms: 19.054583
+  type: 'test'
+  ...
+# Subtest: invalid or ambiguous DST stay departure cannot consume source calls
+ok 73 - invalid or ambiguous DST stay departure cannot consume source calls
+  ---
+  duration_ms: 15.094375
+  type: 'test'
+  ...
+# Subtest: more than two retained stays keeps Easy outside its bounded scope
+ok 74 - more than two retained stays keeps Easy outside its bounded scope
+  ---
+  duration_ms: 1.862416
+  type: 'test'
+  ...
+# Subtest: uncovered source night keeps manual hotel preparation while Easy requires explicit inputs
+ok 75 - uncovered source night keeps manual hotel preparation while Easy requires explicit inputs
+  ---
+  duration_ms: 1.524917
+  type: 'test'
+  ...
+# Subtest: scheduled meal draft shows its dated intent and scoped EN/FR labels
+ok 76 - scheduled meal draft shows its dated intent and scoped EN/FR labels
+  ---
+  duration_ms: 7.905125
+  type: 'test'
+  ...
+# Subtest: stay price uses only its matching assessment ready evidence
+ok 77 - stay price uses only its matching assessment ready evidence
+  ---
+  duration_ms: 9.243666
+  type: 'test'
+  ...
+# Subtest: stay price uses only its matching assessment unknown evidence
+ok 78 - stay price uses only its matching assessment unknown evidence
+  ---
+  duration_ms: 8.09825
+  type: 'test'
+  ...
+# Subtest: stay price uses only its matching assessment foreign candidate evidence
+ok 79 - stay price uses only its matching assessment foreign candidate evidence
+  ---
+  duration_ms: 7.068417
+  type: 'test'
+  ...
+# Subtest: bundle scope must match whether the captured trip has scheduled stays
+ok 80 - bundle scope must match whether the captured trip has scheduled stays
+  ---
+  duration_ms: 6.248333
+  type: 'test'
+  ...
+# Subtest: bundle scope must match whether the captured trip has scheduled stays
+ok 81 - bundle scope must match whether the captured trip has scheduled stays
+  ---
+  duration_ms: 3.546208
+  type: 'test'
+  ...
+# Subtest: invalid or unmatched bundle cannot render an applicable draft
+ok 82 - invalid or unmatched bundle cannot render an applicable draft
+  ---
+  duration_ms: 3.929375
+  type: 'test'
+  ...
+# Subtest: invalid or unmatched bundle cannot render an applicable draft
+ok 83 - invalid or unmatched bundle cannot render an applicable draft
+  ---
+  duration_ms: 2.473583
+  type: 'test'
+  ...
+# Subtest: invalid or unmatched bundle cannot render an applicable draft
+ok 84 - invalid or unmatched bundle cannot render an applicable draft
+  ---
+  duration_ms: 2.337709
+  type: 'test'
+  ...
+# Subtest: invalid or unmatched bundle cannot render an applicable draft
+ok 85 - invalid or unmatched bundle cannot render an applicable draft
+  ---
+  duration_ms: 2.36075
+  type: 'test'
+  ...
+# Subtest: fresh hotel 1 nights require explicit clocks and defer original meal searches
+ok 86 - fresh hotel 1 nights require explicit clocks and defer original meal searches
+  ---
+  duration_ms: 21.087083
+  type: 'test'
+  ...
+# Subtest: fresh hotel 2 nights require explicit clocks and defer original meal searches
+ok 87 - fresh hotel 2 nights require explicit clocks and defer original meal searches
+  ---
+  duration_ms: 28.553667
+  type: 'test'
+  ...
+# Subtest: fresh hotel stays inclusion is required before any supplier
+ok 88 - fresh hotel stays inclusion is required before any supplier
+  ---
+  duration_ms: 9.227875
+  type: 'test'
+  ...
+# Subtest: fresh hotel meals inclusion is required before any supplier
+ok 89 - fresh hotel meals inclusion is required before any supplier
+  ---
+  duration_ms: 8.232167
+  type: 'test'
+  ...
+# Subtest: ordinary hotel Find options does not require Easy next departure clocks or meal input
+ok 90 - ordinary hotel Find options does not require Easy next departure clocks or meal input
+  ---
+  duration_ms: 8.586667
+  type: 'test'
+  ...
+# Subtest: fresh hotel Generate with missing meal input cannot query hotels
+ok 91 - fresh hotel Generate with missing meal input cannot query hotels
+  ---
+  duration_ms: 4.750958
+  type: 'test'
+  ...
+# Subtest: editing a fresh hotel clock during its held supplier call discards all work
+ok 92 - editing a fresh hotel clock during its held supplier call discards all work
+  ---
+  duration_ms: 17.029125
+  type: 'test'
+  ...
+# Subtest: fresh hotel partial coverage remains explicit and cannot select or Apply automatically
+ok 93 - fresh hotel partial coverage remains explicit and cannot select or Apply automatically
+  ---
+  duration_ms: 20.301833
+  type: 'test'
+  ...
+# Subtest: fresh hotel original departure blocks supplier work
+ok 94 - fresh hotel original departure blocks supplier work
+  ---
+  duration_ms: 5.194833
+  type: 'test'
+  ...
+# Subtest: fresh hotel original break blocks supplier work
+ok 95 - fresh hotel original break blocks supplier work
+  ---
+  duration_ms: 5.172208
+  type: 'test'
+  ...
+# Subtest: fresh hotel invalid meal preferences blocks supplier work
+ok 96 - fresh hotel invalid meal preferences blocks supplier work
+  ---
+  duration_ms: 5.118792
+  type: 'test'
+  ...
+# Subtest: fresh hotel detached meal timetable blocks supplier work
+ok 97 - fresh hotel detached meal timetable blocks supplier work
+  ---
+  duration_ms: 10.282667
+  type: 'test'
+  ...
+# Subtest: fresh hotel invalid radius blocks supplier work
+ok 98 - fresh hotel invalid radius blocks supplier work
+  ---
+  duration_ms: 4.524459
+  type: 'test'
+  ...
+# Subtest: fresh hotel ambiguous or invalid DST departure cannot trigger suppliers
+ok 99 - fresh hotel ambiguous or invalid DST departure cannot trigger suppliers
+  ---
+  duration_ms: 40.025375
+  type: 'test'
+  ...
+# Subtest: fresh hotel ambiguous or invalid DST departure cannot trigger suppliers
+ok 100 - fresh hotel ambiguous or invalid DST departure cannot trigger suppliers
+  ---
+  duration_ms: 38.691709
+  type: 'test'
+  ...
+# Subtest: packed and skipped fresh hotel meals need no original meal query but still require hotel acknowledgement
+ok 101 - packed and skipped fresh hotel meals need no original meal query but still require hotel acknowledgement
+  ---
+  duration_ms: 14.309792
+  type: 'test'
+  ...
+# Subtest: raw disabled clock edits without DOM events are still rejected at supplier await boundary
+ok 102 - raw disabled clock edits without DOM events are still rejected at supplier await boundary
+  ---
+  duration_ms: 8.590083
+  type: 'test'
+  ...
+# Subtest: next departure edits during detached generation revoke already published sources and discard drafts
+ok 103 - next departure edits during detached generation revoke already published sources and discard drafts
+  ---
+  duration_ms: 14.78925
+  type: 'test'
+  ...
+# Subtest: fresh hotel bundle cannot claim the existing scheduled-stay or same-day scope
+ok 104 - fresh hotel bundle cannot claim the existing scheduled-stay or same-day scope
+  ---
+  duration_ms: 13.750625
+  type: 'test'
+  ...
+# Subtest: fresh hotel meal dates, stay contacts and explicit departures survive EN/FR review
+ok 105 - fresh hotel meal dates, stay contacts and explicit departures survive EN/FR review
+  ---
+  duration_ms: 14.903292
+  type: 'test'
+  ...
+# Subtest: manual fresh hotel search with missing departure keeps unsupported meals off and prepares only selected hotels and fuel
+ok 106 - manual fresh hotel search with missing departure keeps unsupported meals off and prepares only selected hotels and fuel
+  ---
+  duration_ms: 7.659542
+  type: 'test'
+  ...
+# Subtest: manual fresh hotel search with missing provider guidance keeps unsupported meals off and prepares only selected hotels and fuel
+ok 107 - manual fresh hotel search with missing provider guidance keeps unsupported meals off and prepares only selected hotels and fuel
+  ---
+  duration_ms: 11.800292
+  type: 'test'
+  ...
+# Subtest: manual Find options does not query future meals when timed original road has no current meal window
+ok 108 - manual Find options does not query future meals when timed original road has no current meal window
+  ---
+  duration_ms: 53.206625
+  type: 'test'
+  ...
+# Subtest: forged unsupported manual meal selection with malformed preferences blocks all supplier work
+ok 109 - forged unsupported manual meal selection with malformed preferences blocks all supplier work
+  ---
+  duration_ms: 4.752667
+  type: 'test'
+  ...
+# Subtest: future-only meal inclusion cannot enable ordinary Find options without a current source query
+ok 110 - future-only meal inclusion cannot enable ordinary Find options without a current source query
+  ---
+  duration_ms: 8.006375
+  type: 'test'
+  ...
+# Subtest: fresh refill requires future meal consent even when the original road misses lunch
+ok 111 - fresh refill requires future meal consent even when the original road misses lunch
+  ---
+  duration_ms: 16.244833
+  type: 'test'
+  ...
+# Subtest: single loading feedback lives with actions during held source en
+ok 112 - single loading feedback lives with actions during held source en
+  ---
+  duration_ms: 2.805042
+  type: 'test'
+  ...
+# Subtest: single loading feedback lives with actions during held generation en
+ok 113 - single loading feedback lives with actions during held generation en
+  ---
+  duration_ms: 2.802416
+  type: 'test'
+  ...
+# Subtest: single loading feedback lives with actions during held source fr
+ok 114 - single loading feedback lives with actions during held source fr
+  ---
+  duration_ms: 2.675042
+  type: 'test'
+  ...
+# Subtest: single loading feedback lives with actions during held generation fr
+ok 115 - single loading feedback lives with actions during held generation fr
+  ---
+  duration_ms: 3.0115
+  type: 'test'
+  ...
+# Subtest: mixed meal groups show separate genuine rows and Apply only the selected private group
+ok 116 - mixed meal groups show separate genuine rows and Apply only the selected private group
+  ---
+  duration_ms: 34.719291
+  type: 'test'
+  ...
+# Subtest: mixed meal bundle rejects duplicate candidate membership without rendering an applicable card
+ok 117 - mixed meal bundle rejects duplicate candidate membership without rendering an applicable card
+  ---
+  duration_ms: 10.099791
+  type: 'test'
+  ...
+# Subtest: mixed meal bundle rejects omitted candidate without rendering an applicable card
+ok 118 - mixed meal bundle rejects omitted candidate without rendering an applicable card
+  ---
+  duration_ms: 9.531458
+  type: 'test'
+  ...
+# Subtest: mixed meal bundle rejects detached candidate declaration without rendering an applicable card
+ok 119 - mixed meal bundle rejects detached candidate declaration without rendering an applicable card
+  ---
+  duration_ms: 9.180375
+  type: 'test'
+  ...
+# Subtest: mixed meal bundle rejects incompatible group without rendering an applicable card
+ok 120 - mixed meal bundle rejects incompatible group without rendering an applicable card
+  ---
+  duration_ms: 9.432458
+  type: 'test'
+  ...
+# Subtest: mixed meal bundle rejects expired group without rendering an applicable card
+ok 121 - mixed meal bundle rejects expired group without rendering an applicable card
+  ---
+  duration_ms: 8.168666
+  type: 'test'
+  ...
+# Subtest: mixed meal bundle rejects nonminimum global expiry without rendering an applicable card
+ok 122 - mixed meal bundle rejects nonminimum global expiry without rendering an applicable card
+  ---
+  duration_ms: 9.040167
+  type: 'test'
+  ...
+# Subtest: mixed meal bundle rejects foreign private response without rendering an applicable card
+ok 123 - mixed meal bundle rejects foreign private response without rendering an applicable card
+  ---
+  duration_ms: 8.559333
+  type: 'test'
+  ...
+# Subtest: generated Google details requires an explicit click and passes only the exact display source without changing review or purchase choices
+ok 124 - generated Google details requires an explicit click and passes only the exact display source without changing review or purchase choices
+  ---
+  duration_ms: 33.842083
+  type: 'test'
+  ...
+# Subtest: Google details return resolver finds the exact replacement trigger after EN/FR redraw when drafts share one venue
+ok 125 - Google details return resolver finds the exact replacement trigger after EN/FR redraw when drafts share one venue
+  ---
+  duration_ms: 17.943875
+  type: 'test'
+  ...
+# Subtest: Google details return resolver safely falls back after expired
+ok 126 - Google details return resolver safely falls back after expired
+  ---
+  duration_ms: 13.323334
+  type: 'test'
+  ...
+# Subtest: Google details return resolver safely falls back after offline
+ok 127 - Google details return resolver safely falls back after offline
+  ---
+  duration_ms: 13.004708
+  type: 'test'
+  ...
+# Subtest: Google details return resolver safely falls back after closed
+ok 128 - Google details return resolver safely falls back after closed
+  ---
+  duration_ms: 12.66275
+  type: 'test'
+  ...
+# Subtest: generated Google details action stays absent when no details callback is configured
+ok 129 - generated Google details action stays absent when no details callback is configured
+  ---
+  duration_ms: 12.340166
+  type: 'test'
+  ...
+1..129
+# tests 129
+# suites 0
+# pass 129
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1053.547125

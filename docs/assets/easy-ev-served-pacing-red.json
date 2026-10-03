@@ -1,0 +1,15 @@
+{
+  "testOnly": true,
+  "result": "fail",
+  "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(roadSpacing.every(ms=>ms>=990))\n",
+  "scope": "Existing served fuel regression measures supplier call spacing; no paid supplier or device action.",
+  "observedProviderResponseIntervalsMs": [
+    12505,
+    954,
+    5041,
+    1027,
+    5063
+  ],
+  "originalFailure": "roadSpacing.every(ms => ms >= 990)",
+  "fix": "Pace next route from the previous completed callback rather than its client start."
+}

@@ -1,0 +1,447 @@
+TAP version 13
+# Subtest: EV alternatives expose human vehicle and compact EN/FR declarations only after opt in
+not ok 1 - EV alternatives expose human vehicle and compact EN/FR declarations only after opt in
+  ---
+  duration_ms: 28.642792
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:66:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of null (reading 'checked')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:66:223)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: invalid charging declaration ev-target 0 blocks all source work
+not ok 2 - invalid charging declaration ev-target 0 blocks all source work
+  ---
+  duration_ms: 3.776333
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:67:233'
+  failureType: 'testCodeFailure'
+  error: 'explicit charging alternative toggle'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    enable (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:64:93)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:67:457)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: invalid charging declaration ev-target 101 blocks all source work
+not ok 3 - invalid charging declaration ev-target 101 blocks all source work
+  ---
+  duration_ms: 2.277959
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:67:233'
+  failureType: 'testCodeFailure'
+  error: 'explicit charging alternative toggle'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    enable (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:64:93)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:67:457)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: invalid charging declaration ev-service 61 blocks all source work
+not ok 4 - invalid charging declaration ev-service 61 blocks all source work
+  ---
+  duration_ms: 2.122375
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:67:233'
+  failureType: 'testCodeFailure'
+  error: 'explicit charging alternative toggle'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    enable (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:64:93)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:67:457)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: invalid charging declaration ev-break  blocks all source work
+not ok 5 - invalid charging declaration ev-break  blocks all source work
+  ---
+  duration_ms: 2.071459
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:67:233'
+  failureType: 'testCodeFailure'
+  error: 'explicit charging alternative toggle'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    enable (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:64:93)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:67:457)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: invalid charging declaration ev-break 1441 blocks all source work
+not ok 6 - invalid charging declaration ev-break 1441 blocks all source work
+  ---
+  duration_ms: 2.043667
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:67:233'
+  failureType: 'testCodeFailure'
+  error: 'explicit charging alternative toggle'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    enable (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:64:93)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:67:457)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: invalid charging declaration ev-fee bad blocks all source work
+not ok 7 - invalid charging declaration ev-fee bad blocks all source work
+  ---
+  duration_ms: 1.970291
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:67:233'
+  failureType: 'testCodeFailure'
+  error: 'explicit charging alternative toggle'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    enable (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:64:93)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:67:457)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: invalid charging declaration ev-compatible false blocks all source work
+not ok 8 - invalid charging declaration ev-compatible false blocks all source work
+  ---
+  duration_ms: 2.180167
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:67:233'
+  failureType: 'testCodeFailure'
+  error: 'explicit charging alternative toggle'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    enable (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:64:93)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:67:457)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: invalid charging declaration ev-eligible false blocks all source work
+not ok 9 - invalid charging declaration ev-eligible false blocks all source work
+  ---
+  duration_ms: 3.040875
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:67:233'
+  failureType: 'testCodeFailure'
+  error: 'explicit charging alternative toggle'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    enable (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:64:93)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:67:457)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: invalid charging declaration ev-connector any blocks all source work
+not ok 10 - invalid charging declaration ev-connector any blocks all source work
+  ---
+  duration_ms: 2.534
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:67:233'
+  failureType: 'testCodeFailure'
+  error: 'explicit charging alternative toggle'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    enable (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:64:93)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:67:457)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: invalid charging declaration ev-vehicle unknown blocks all source work
+not ok 11 - invalid charging declaration ev-vehicle unknown blocks all source work
+  ---
+  duration_ms: 2.178541
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:67:233'
+  failureType: 'testCodeFailure'
+  error: 'explicit charging alternative toggle'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    enable (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:64:93)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:67:457)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: explicit EV generation emits direct payment declaration and does not edit trip inputs; manual search omits it
+not ok 12 - explicit EV generation emits direct payment declaration and does not edit trip inputs; manual search omits it
+  ---
+  duration_ms: 2.002208
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:68:1'
+  failureType: 'testCodeFailure'
+  error: 'explicit charging alternative toggle'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    enable (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:64:93)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:68:298)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: EV alternative eligibility excludes required purchases and retained source choices
+ok 13 - EV alternative eligibility excludes required purchases and retained source choices
+  ---
+  duration_ms: 4.580958
+  type: 'test'
+  ...
+# Subtest: EV alternatives require meal consent even when initial timetable misses suggested meals
+not ok 14 - EV alternatives require meal consent even when initial timetable misses suggested meals
+  ---
+  duration_ms: 78.857625
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:70:1'
+  failureType: 'testCodeFailure'
+  error: 'explicit charging alternative toggle'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    enable (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:64:93)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:70:334)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: late vehicle catalog after close cannot publish models
+not ok 15 - late vehicle catalog after close cannot publish models
+  ---
+  duration_ms: 1.712083
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:71:69'
+  failureType: 'testCodeFailure'
+  error: 'explicit charging alternative toggle'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    enable (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:64:93)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:71:340)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: late vehicle catalog after input cannot publish models
+not ok 16 - late vehicle catalog after input cannot publish models
+  ---
+  duration_ms: 1.839417
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:71:69'
+  failureType: 'testCodeFailure'
+  error: 'explicit charging alternative toggle'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    enable (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:64:93)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:71:340)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: late vehicle catalog after offline cannot publish models
+not ok 17 - late vehicle catalog after offline cannot publish models
+  ---
+  duration_ms: 1.568333
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:71:69'
+  failureType: 'testCodeFailure'
+  error: 'explicit charging alternative toggle'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    enable (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:64:93)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:71:340)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: late vehicle catalog after expiry cannot publish models
+not ok 18 - late vehicle catalog after expiry cannot publish models
+  ---
+  duration_ms: 1.957291
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:71:69'
+  failureType: 'testCodeFailure'
+  error: 'explicit charging alternative toggle'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    enable (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:64:93)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:71:340)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: late vehicle catalog after toggle cannot publish models
+not ok 19 - late vehicle catalog after toggle cannot publish models
+  ---
+  duration_ms: 1.430792
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:71:69'
+  failureType: 'testCodeFailure'
+  error: 'explicit charging alternative toggle'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    enable (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:64:93)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:71:340)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: catalog fetch remains explicit and human model selection enables declaration
+not ok 20 - catalog fetch remains explicit and human model selection enables declaration
+  ---
+  duration_ms: 1.449833
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:72:1'
+  failureType: 'testCodeFailure'
+  error: 'explicit charging alternative toggle'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    enable (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:64:93)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ev-source-ui-red-only.test.mjs:72:321)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 1
+# fail 19
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 217.66775

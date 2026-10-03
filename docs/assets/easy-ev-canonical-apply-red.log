@@ -1,0 +1,1884 @@
+TAP version 13
+# Subtest: fresh modeled EV scope binds genuine private assessment without weakening issuer validation
+ok 1 - fresh modeled EV scope binds genuine private assessment without weakening issuer validation
+  ---
+  duration_ms: 65.883542
+  type: 'test'
+  ...
+# Subtest: fresh Easy retains no-charge baseline and two final-road privately qualified charging alternatives
+not ok 2 - fresh Easy retains no-charge baseline and two final-road privately qualified charging alternatives
+  ---
+  duration_ms: 56.627125
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-ev-joint-drafts.test.mjs:51:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    ... Skipped lines
+
+      [
+        {
+          energyDraft: {
+            capacity: '50',
+            consumption: '20',
+    ...
+          },
+    -     evGeneration: {
+    -       chargingStartInstant: '2026-10-03T08:50:00.000Z',
+    -       durationSeconds: 1800,
+    -       fromMilliUnits: 30000,
+    -       localDate: '2026-10-03',
+    -       localTime: '10:50',
+    -       purchaseMilliUnits: 10000,
+    -       startTimeMinutes: 650,
+    -       stationId: 'charging-1',
+    -       timeZone: 'Europe/Paris'
+    -     },
+          expiry: 1791007801000,
+          id: 'easy-c380a1fa-38d4-46aa-b671-3d62669cb7f5',
+          journey: {
+            context: {
+              arrivalWindows: {
+    ...
+          },
+    -     evGeneration: {
+    -       chargingStartInstant: '2026-10-03T08:50:00.000Z',
+    -       durationSeconds: 1800,
+    -       fromMilliUnits: 30000,
+    -       localDate: '2026-10-03',
+    -       localTime: '10:50',
+    -       purchaseMilliUnits: 10000,
+    -       startTimeMinutes: 650,
+    -       stationId: 'charging-2',
+    -       timeZone: 'Europe/Paris'
+    -     },
+          expiry: 1791007801000,
+          id: 'easy-ac5c7214-353e-4e8b-956c-90a3c308b739',
+          journey: {
+            context: {
+              arrivalWindows: {
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      id: 'easy-22ed14e8-9531-48ca-909c-a4b7e1faf785'
+      journey:
+        energy:
+          quoteToken: 'HjdbX_aQUBuueXxQRKSflWrNi_VUm6cL'
+          routeIds:
+            0: 'road-0'
+          vehicle:
+            kind: 'ev'
+            capacityMilliUnits: 50000
+            initialMilliUnits: 40000
+            reserveMilliUnits: 2000
+            consumptionMilliUnitsPer100Km: 20000
+          stops:
+          terminal:
+            minimumMilliUnits: 20000
+            comparisonMode: 'equal-inventory'
+            inventoryPriceMilliEurosPerUnit: ~
+          ranking:
+            valueOfTimeCentsPerHour: 1000
+            maxExtraSeconds: ~
+            maxCashCostCents: 10000
+        context:
+          departureDate: '2026-10-03'
+          schedule:
+            version: 1
+            timeZone: 'Europe/Paris'
+            departureTime: '10:30'
+            stops:
+          party:
+            adults: 2
+            children: 0
+            rooms: 1
+          stops:
+          rules:
+            maxContinuousDrivingSeconds: 7200
+            maxDailyDrivingSeconds: 21600
+            minimumBreakSeconds: 900
+            minimumOvernightRestSeconds: 28800
+          initialContinuousDrivingSeconds: 0
+          initialDailyDrivingSeconds: 0
+          restSeconds:
+          meals:
+            version: 1
+            meals:
+          arrivalWindows:
+            version: 1
+            stops:
+            destination:
+              required: false
+              earliestLocal: ~
+              latestLocal: ~
+              allowWait: false
+      snapshot:
+        historical: false
+        origin:
+          label: 'TEST ONLY origin'
+          coordinates:
+            0: 2
+            1: 48
+        destination:
+          label: 'TEST ONLY destination'
+          coordinates:
+            0: 3
+            1: 48
+        stops:
+        selectedRouteId: 'road-0'
+        result:
+          status: 'ready'
+          dataMode: 'provider-reference'
+          providerMode: 'reference'
+          source:
+            name: 'OSRM · FOSSGIS reference server'
+            url: 'https://routing.openstreetmap.de/about.html'
+            attribution: '© OpenStreetMap contributors · OSRM · FOSSGIS'
+            fixMapUrl: 'https://www.openstreetmap.org/fixthemap'
+          fetchedAt: '2026-10-03T06:00:00.000Z'
+          origin:
+            label: 'TEST ONLY origin'
+            coordinates:
+              0: 2
+              1: 48
+          destination:
+            label: 'TEST ONLY destination'
+            coordinates:
+              0: 3
+              1: 48
+          waypoints:
+          routes:
+            0:
+              id: 'road-0'
+              distanceMeters: 100000
+              durationSeconds: 900
+              legs:
+                0:
+                  distanceMeters: 100000
+                  durationSeconds: 900
+              geometry:
+                type: 'LineString'
+                coordinates:
+                  0: <Circular>
+                  1: <Circular>
+              guidance:
+                status: 'ready'
+                steps:
+                  0:
+                    legIndex: 0
+                    stepIndex: 0
+                    distanceMeters: 100000
+                    durationSeconds: 900
+                    geometry:
+                      type: 'LineString'
+                      coordinates:
+                        0: <Circular>
+                        1: <Circular>
+                    maneuver:
+                      type: 'depart'
+                  1:
+                    legIndex: 0
+                    stepIndex: 1
+                    distanceMeters: 0
+                    durationSeconds: 0
+                    geometry:
+                      type: 'LineString'
+                      coordinates:
+                        0: <Circular>
+                        1: <Circular>
+                    maneuver:
+                      type: 'arrive'
+          quoteToken: 'HjdbX_aQUBuueXxQRKSflWrNi_VUm6cL'
+          quoteExpiresAt: '2026-10-03T06:15:00.000Z'
+        meals:
+          version: 1
+          meals:
+      settings:
+        vehicle:
+          kind: 'ev'
+        party:
+          adults: 2
+          children: 0
+          rooms: 1
+        departureDate: '2026-10-03'
+        preferences:
+          foodPreferences:
+          maxDailyDrivingHours: 6
+          maxContinuousDrivingMinutes: 120
+          totalBudgetCents: 10000
+      schedule:
+        version: 1
+        timeZone: 'Europe/Paris'
+        departureTime: '10:30'
+        stops:
+      energyDraft:
+        joint: true
+        capacity: '50'
+        initial: '40'
+        reserve: '2'
+        consumption: '20'
+        minimum: '20'
+        timeValue: '10'
+        maxExtra: ''
+        inventoryPrice: ''
+        mode: 'equal-inventory'
+        priorContinuous: '0'
+        priorDaily: '0'
+        minimumBreak: '15'
+        minimumOvernight: '480'
+        destinationWindow:
+          required: false
+          earliest: ''
+          latest: ''
+          allowWait: false
+          open: false
+        stops:
+      stays:
+      expiry: 1791007801000
+    1:
+      id: 'easy-c380a1fa-38d4-46aa-b671-3d62669cb7f5'
+      journey:
+        energy:
+          quoteToken: 'sBZqGn0J_bOtqwFV0WU1uZ90Y8afbz84'
+          routeIds:
+            0: 'road-1'
+          vehicle:
+            kind: 'ev'
+            capacityMilliUnits: 50000
+            initialMilliUnits: 40000
+            reserveMilliUnits: 2000
+            consumptionMilliUnitsPer100Km: 20000
+          stops:
+            0:
+              id: 'easy-ev-56b4477d-17c1-4492-ac75-0be22bd3cd5a'
+              elapsedSeconds: 300
+              energyRequired: true
+              point:
+                label: 'TEST ONLY Charger 1 · 10 Test road · Test city'
+                coordinates:
+                  0: 2.249997371322245
+                  1: 48.00081364731402
+              costs:
+                0:
+                  id: 'other-stop'
+                  cents: 0
+              energyOffers:
+                0:
+                  id: 'easy-modeled-session'
+                  purchaseMilliUnits: 10000
+                  fromMilliUnits: 30000
+                  durationSeconds: 1800
+                  costCents: ~
+                  unknownComponents:
+          terminal:
+            minimumMilliUnits: 20000
+            comparisonMode: 'equal-inventory'
+            inventoryPriceMilliEurosPerUnit: ~
+          ranking:
+            valueOfTimeCentsPerHour: 1000
+            maxExtraSeconds: ~
+            maxCashCostCents: 10000
+          evSessions:
+            0:
+              stopId: 'easy-ev-56b4477d-17c1-4492-ac75-0be22bd3cd5a'
+              offerId: 'easy-modeled-session'
+              sessionToken: '2V770KxzBXHCsN0EUYgo0uMyO1EDqdGS'
+              tariffId: 'c6adf982-4e41-431b-833a-dfa89b484c75'
+              plug: 'ccs'
+              powerKw: 150
+              vehicleId: '46adf982-4e41-431b-833a-dfa89b484c71'
+              compatible: true
+              eligible: true
+              extraCostCents: ~
+        context:
+          departureDate: '2026-10-03'
+          schedule:
+            version: 1
+            timeZone: 'Europe/Paris'
+            departureTime: '10:30'
+            stops:
+              0:
+                stopId: 'easy-ev-56b4477d-17c1-4492-ac75-0be22bd3cd5a'
+                breakMinutes: 20
+                nextDepartureLocal: ~
+                activitySeconds: 2100
+          party:
+            adults: 2
+            children: 0
+            rooms: 1
+          stops:
+            0:
+              id: 'easy-ev-56b4477d-17c1-4492-ac75-0be22bd3cd5a'
+              point:
+                label: 'TEST ONLY Charger 1 · 10 Test road · Test city'
+                coordinates:
+                  0: 2.249997371322245
+                  1: 48.00081364731402
+              kind: 'break'
+              reservation: 'planned'
+              checkin: ~
+              checkout: ~
+              phone: ~
+              sourceUrl: 'https://odre.opendatasoft.com/explore/dataset/bornes-irve/'
+              party: ~
+          rules:
+            maxContinuousDrivingSeconds: 7200
+            maxDailyDrivingSeconds: 21600
+            minimumBreakSeconds: 900
+            minimumOvernightRestSeconds: 28800
+          initialContinuousDrivingSeconds: 0
+          initialDailyDrivingSeconds: 0
+          restSeconds:
+            0:
+              stopId: 'easy-ev-56b4477d-17c1-4492-ac75-0be22bd3cd5a'
+              seconds: 1200
+          meals:
+            version: 1
+            meals:
+          arrivalWindows:
+            version: 1
+            stops:
+              0:
+                stopId: 'easy-ev-56b4477d-17c1-4492-ac75-0be22bd3cd5a'
+                required: false
+                earliestLocal: ~
+                latestLocal: ~
+                allowWait: false
+            destination:
+              required: false
+              earliestLocal: ~
+              latestLocal: ~
+              allowWait: false
+      snapshot:
+        historical: false
+        origin:
+          label: 'TEST ONLY origin'
+          coordinates:
+            0: 2
+            1: 48
+        destination:
+          label: 'TEST ONLY destination'
+          coordinates:
+            0: 3
+            1: 48
+        stops:
+          0:
+            id: 'easy-ev-56b4477d-17c1-4492-ac75-0be22bd3cd5a'
+            point:
+              label: 'TEST ONLY Charger 1 · 10 Test road · Test city'
+              coordinates:
+                0: 2.249997371322245
+                1: 48.00081364731402
+            kind: 'break'
+            reservation: 'planned'
+            checkin: ~
+            checkout: ~
+            phone: ~
+            sourceUrl: 'https://odre.opendatasoft.com/explore/dataset/bornes-irve/'
+            party: ~
+        selectedRouteId: 'road-1'
+        result:
+          status: 'ready'
+          dataMode: 'provider-reference'
+          providerMode: 'reference'
+          source:
+            name: 'OSRM · FOSSGIS reference server'
+            url: 'https://routing.openstreetmap.de/about.html'
+            attribution: '© OpenStreetMap contributors · OSRM · FOSSGIS'
+            fixMapUrl: 'https://www.openstreetmap.org/fixthemap'
+          fetchedAt: '2026-10-03T06:00:03.000Z'
+          origin:
+            label: 'TEST ONLY origin'
+            coordinates:
+              0: 2
+              1: 48
+          destination:
+            label: 'TEST ONLY destination'
+            coordinates:
+              0: 3
+              1: 48
+          waypoints:
+            0:
+              label: 'TEST ONLY Charger 1 · 10 Test road · Test city'
+              coordinates:
+                0: 2.249997371322245
+                1: 48.00081364731402
+          routes:
+            0:
+              id: 'road-1'
+              distanceMeters: 120000
+              durationSeconds: 1800
+              legs:
+                0:
+                  distanceMeters: 50000
+                  durationSeconds: 900
+                1:
+                  distanceMeters: 70000
+                  durationSeconds: 900
+              geometry:
+                type: 'LineString'
+                coordinates:
+                  0:
+                    0: 2
+                    1: 48
+                  1:
+                    0: 2.249997371322245
+                    1: 48.00081364731402
+                  2:
+                    0: 3
+                    1: 48
+              guidance:
+                status: 'ready'
+                steps:
+                  0:
+                    legIndex: 0
+                    stepIndex: 0
+                    distanceMeters: 50000
+                    durationSeconds: 900
+                    geometry:
+                      type: 'LineString'
+                      coordinates:
+                        0: <Circular>
+                        1: <Circular>
+                    maneuver:
+                      type: 'depart'
+                  1:
+                    legIndex: 0
+                    stepIndex: 1
+                    distanceMeters: 0
+                    durationSeconds: 0
+                    geometry:
+                      type: 'LineString'
+                      coordinates:
+                        0: <Circular>
+                        1: <Circular>
+                    maneuver:
+                      type: 'arrive'
+                  2:
+                    legIndex: 1
+                    stepIndex: 0
+                    distanceMeters: 70000
+                    durationSeconds: 900
+                    geometry:
+                      type: 'LineString'
+                      coordinates:
+                        0: <Circular>
+                        1: <Circular>
+                    maneuver:
+                      type: 'depart'
+                  3:
+                    legIndex: 1
+                    stepIndex: 1
+                    distanceMeters: 0
+                    durationSeconds: 0
+                    geometry:
+                      type: 'LineString'
+                      coordinates:
+                        0: <Circular>
+                        1: <Circular>
+                    maneuver:
+                      type: 'arrive'
+          quoteToken: 'sBZqGn0J_bOtqwFV0WU1uZ90Y8afbz84'
+          quoteExpiresAt: '2026-10-03T06:15:03.000Z'
+        meals:
+          version: 1
+          meals:
+      settings:
+        vehicle:
+          kind: 'ev'
+        party:
+          adults: 2
+          children: 0
+          rooms: 1
+        departureDate: '2026-10-03'
+        preferences:
+          foodPreferences:
+          maxDailyDrivingHours: 6
+          maxContinuousDrivingMinutes: 120
+          totalBudgetCents: 10000
+      schedule:
+        version: 1
+        timeZone: 'Europe/Paris'
+        departureTime: '10:30'
+        stops:
+          0:
+            stopId: 'easy-ev-56b4477d-17c1-4492-ac75-0be22bd3cd5a'
+            breakMinutes: 20
+            nextDepartureLocal: ~
+            activitySeconds: 2100
+      energyDraft:
+        joint: true
+        capacity: '50'
+        initial: '40'
+        reserve: '2'
+        consumption: '20'
+        minimum: '20'
+        timeValue: '10'
+        maxExtra: ''
+        inventoryPrice: ''
+        mode: 'equal-inventory'
+        priorContinuous: '0'
+        priorDaily: '0'
+        minimumBreak: '15'
+        minimumOvernight: '480'
+        destinationWindow:
+          required: false
+          earliest: ''
+          latest: ''
+          allowWait: false
+          open: false
+        stops:
+          0:
+            id: 'easy-ev-56b4477d-17c1-4492-ac75-0be22bd3cd5a'
+            pause: '0'
+            service: '5'
+            rest: ''
+            cost: '0'
+            required: true
+            offers:
+              0:
+                id: 'easy-modeled-session'
+                quantity: '10'
+                from: '30'
+                duration: '30'
+                price: ''
+                sourceMode: 'ev-session'
+                evSource:
+                  sessionToken: '2V770KxzBXHCsN0EUYgo0uMyO1EDqdGS'
+                  stationId: 'charging-1'
+                  tariffId: 'c6adf982-4e41-431b-833a-dfa89b484c75'
+                  plug: 'ccs'
+                  powerKw: 150
+                  vehicleId: '46adf982-4e41-431b-833a-dfa89b484c71'
+                  vehicleLabel: 'TEST ONLY 50 kWh model'
+                  point:
+                    label: 'TEST ONLY Charger 1 · 10 Test road · Test city'
+                    coordinates:
+                      0: 2.249997371322245
+                      1: 48.00081364731402
+                  socStart: 60
+                  socEnd: 80
+                  startTimeMinutes: 650
+                  purchaseMilliUnits: 10000
+                  durationSeconds: 1800
+                  sessionCents: 1875
+                  observedAt: '2026-10-03T06:00:03.000Z'
+                  expiresAt: 1791007801000
+                  sourceUrl: 'https://chargeprice.github.io/chargeprice-api-docs/api/v1/charge_prices/'
+                  tariffLabel: 'TEST ONLY direct tariff'
+                  stopKind: 'break'
+                compatible: true
+                eligible: true
+                extraCost: ''
+            window:
+              required: false
+              earliest: ''
+              latest: ''
+              allowWait: false
+              open: false
+            pointIdentity: '{"label":"TEST ONLY Charger 1 · 10 Test road · Test city","coordinates":[2.249997371322245,48.00081364731402]}'
+            pointVersion: 1
+            stopKind: 'break'
+      stays:
+      expiry: 1791007801000
+      evGeneration:
+        fromMilliUnits: 30000
+        startTimeMinutes: 650
+        localDate: '2026-10-03'
+        localTime: '10:50'
+        timeZone: 'Europe/Paris'
+        chargingStartInstant: '2026-10-03T08:50:00.000Z'
+        purchaseMilliUnits: 10000
+        durationSeconds: 1800
+        stationId: 'charging-1'
+    2:
+      id: 'easy-ac5c7214-353e-4e8b-956c-90a3c308b739'
+      journey:
+        energy:
+          quoteToken: '5Az4ziO1w0jzV3yizf0L3E-ngyb9Ejk6'
+          routeIds:
+            0: 'road-2'
+          vehicle:
+            kind: 'ev'
+            capacityMilliUnits: 50000
+            initialMilliUnits: 40000
+            reserveMilliUnits: 2000
+            consumptionMilliUnitsPer100Km: 20000
+          stops:
+            0:
+              id: 'easy-ev-7c8d8a06-083f-4f82-8bc5-f08d9efb72bf'
+              elapsedSeconds: 300
+              energyRequired: true
+              point:
+                label: 'TEST ONLY Charger 2 · 10 Test road · Test city'
+                coordinates:
+                  0: 2.4999999999999996
+                  1: 48.001084866707764
+              costs:
+                0:
+                  id: 'other-stop'
+                  cents: 0
+              energyOffers:
+                0:
+                  id: 'easy-modeled-session'
+                  purchaseMilliUnits: 10000
+                  fromMilliUnits: 30000
+                  durationSeconds: 1800
+                  costCents: ~
+                  unknownComponents:
+          terminal:
+            minimumMilliUnits: 20000
+            comparisonMode: 'equal-inventory'
+            inventoryPriceMilliEurosPerUnit: ~
+          ranking:
+            valueOfTimeCentsPerHour: 1000
+            maxExtraSeconds: ~
+            maxCashCostCents: 10000
+          evSessions:
+            0:
+              stopId: 'easy-ev-7c8d8a06-083f-4f82-8bc5-f08d9efb72bf'
+              offerId: 'easy-modeled-session'
+              sessionToken: '24rmu-USZv-Y1xCbablJDAOvIC6No60D'
+              tariffId: 'c6adf982-4e41-431b-833a-dfa89b484c75'
+              plug: 'ccs'
+              powerKw: 150
+              vehicleId: '46adf982-4e41-431b-833a-dfa89b484c71'
+              compatible: true
+              eligible: true
+              extraCostCents: ~
+        context:
+          departureDate: '2026-10-03'
+          schedule:
+            version: 1
+            timeZone: 'Europe/Paris'
+            departureTime: '10:30'
+            stops:
+              0:
+                stopId: 'easy-ev-7c8d8a06-083f-4f82-8bc5-f08d9efb72bf'
+                breakMinutes: 20
+                nextDepartureLocal: ~
+                activitySeconds: 2100
+          party:
+            adults: 2
+            children: 0
+            rooms: 1
+          stops:
+            0:
+              id: 'easy-ev-7c8d8a06-083f-4f82-8bc5-f08d9efb72bf'
+              point:
+                label: 'TEST ONLY Charger 2 · 10 Test road · Test city'
+                coordinates:
+                  0: 2.4999999999999996
+                  1: 48.001084866707764
+              kind: 'break'
+              reservation: 'planned'
+              checkin: ~
+              checkout: ~
+              phone: ~
+              sourceUrl: 'https://odre.opendatasoft.com/explore/dataset/bornes-irve/'
+              party: ~
+          rules:
+            maxContinuousDrivingSeconds: 7200
+            maxDailyDrivingSeconds: 21600
+            minimumBreakSeconds: 900
+            minimumOvernightRestSeconds: 28800
+          initialContinuousDrivingSeconds: 0
+          initialDailyDrivingSeconds: 0
+          restSeconds:
+            0:
+              stopId: 'easy-ev-7c8d8a06-083f-4f82-8bc5-f08d9efb72bf'
+              seconds: 1200
+          meals:
+            version: 1
+            meals:
+          arrivalWindows:
+            version: 1
+            stops:
+              0:
+                stopId: 'easy-ev-7c8d8a06-083f-4f82-8bc5-f08d9efb72bf'
+                required: false
+                earliestLocal: ~
+                latestLocal: ~
+                allowWait: false
+            destination:
+              required: false
+              earliestLocal: ~
+              latestLocal: ~
+              allowWait: false
+      snapshot:
+        historical: false
+        origin:
+          label: 'TEST ONLY origin'
+          coordinates:
+            0: 2
+            1: 48
+        destination:
+          label: 'TEST ONLY destination'
+          coordinates:
+            0: 3
+            1: 48
+        stops:
+          0:
+            id: 'easy-ev-7c8d8a06-083f-4f82-8bc5-f08d9efb72bf'
+            point:
+              label: 'TEST ONLY Charger 2 · 10 Test road · Test city'
+              coordinates:
+                0: 2.4999999999999996
+                1: 48.001084866707764
+            kind: 'break'
+            reservation: 'planned'
+            checkin: ~
+            checkout: ~
+            phone: ~
+            sourceUrl: 'https://odre.opendatasoft.com/explore/dataset/bornes-irve/'
+            party: ~
+        selectedRouteId: 'road-2'
+        result:
+          status: 'ready'
+          dataMode: 'provider-reference'
+          providerMode: 'reference'
+          source:
+            name: 'OSRM · FOSSGIS reference server'
+            url: 'https://routing.openstreetmap.de/about.html'
+            attribution: '© OpenStreetMap contributors · OSRM · FOSSGIS'
+            fixMapUrl: 'https://www.openstreetmap.org/fixthemap'
+          fetchedAt: '2026-10-03T06:00:04.000Z'
+          origin:
+            label: 'TEST ONLY origin'
+            coordinates:
+              0: 2
+              1: 48
+          destination:
+            label: 'TEST ONLY destination'
+            coordinates:
+              0: 3
+              1: 48
+          waypoints:
+            0:
+              label: 'TEST ONLY Charger 2 · 10 Test road · Test city'
+              coordinates:
+                0: 2.4999999999999996
+                1: 48.001084866707764
+          routes:
+            0:
+              id: 'road-2'
+              distanceMeters: 120000
+              durationSeconds: 1800
+              legs:
+                0:
+                  distanceMeters: 50000
+                  durationSeconds: 900
+                1:
+                  distanceMeters: 70000
+                  durationSeconds: 900
+              geometry:
+                type: 'LineString'
+                coordinates:
+                  0:
+                    0: 2
+                    1: 48
+                  1:
+                    0: 2.4999999999999996
+                    1: 48.001084866707764
+                  2:
+                    0: 3
+                    1: 48
+              guidance:
+                status: 'ready'
+                steps:
+                  0:
+                    legIndex: 0
+                    stepIndex: 0
+                    distanceMeters: 50000
+                    durationSeconds: 900
+                    geometry:
+                      type: 'LineString'
+                      coordinates:
+                        0: <Circular>
+                        1: <Circular>
+                    maneuver:
+                      type: 'depart'
+                  1:
+                    legIndex: 0
+                    stepIndex: 1
+                    distanceMeters: 0
+                    durationSeconds: 0
+                    geometry:
+                      type: 'LineString'
+                      coordinates:
+                        0: <Circular>
+                        1: <Circular>
+                    maneuver:
+                      type: 'arrive'
+                  2:
+                    legIndex: 1
+                    stepIndex: 0
+                    distanceMeters: 70000
+                    durationSeconds: 900
+                    geometry:
+                      type: 'LineString'
+                      coordinates:
+                        0: <Circular>
+                        1: <Circular>
+                    maneuver:
+                      type: 'depart'
+                  3:
+                    legIndex: 1
+                    stepIndex: 1
+                    distanceMeters: 0
+                    durationSeconds: 0
+                    geometry:
+                      type: 'LineString'
+                      coordinates:
+                        0: <Circular>
+                        1: <Circular>
+                    maneuver:
+                      type: 'arrive'
+          quoteToken: '5Az4ziO1w0jzV3yizf0L3E-ngyb9Ejk6'
+          quoteExpiresAt: '2026-10-03T06:15:04.000Z'
+        meals:
+          version: 1
+          meals:
+      settings:
+        vehicle:
+          kind: 'ev'
+        party:
+          adults: 2
+          children: 0
+          rooms: 1
+        departureDate: '2026-10-03'
+        preferences:
+          foodPreferences:
+          maxDailyDrivingHours: 6
+          maxContinuousDrivingMinutes: 120
+          totalBudgetCents: 10000
+      schedule:
+        version: 1
+        timeZone: 'Europe/Paris'
+        departureTime: '10:30'
+        stops:
+          0:
+            stopId: 'easy-ev-7c8d8a06-083f-4f82-8bc5-f08d9efb72bf'
+            breakMinutes: 20
+            nextDepartureLocal: ~
+            activitySeconds: 2100
+      energyDraft:
+        joint: true
+        capacity: '50'
+        initial: '40'
+        reserve: '2'
+        consumption: '20'
+        minimum: '20'
+        timeValue: '10'
+        maxExtra: ''
+        inventoryPrice: ''
+        mode: 'equal-inventory'
+        priorContinuous: '0'
+        priorDaily: '0'
+        minimumBreak: '15'
+        minimumOvernight: '480'
+        destinationWindow:
+          required: false
+          earliest: ''
+          latest: ''
+          allowWait: false
+          open: false
+        stops:
+          0:
+            id: 'easy-ev-7c8d8a06-083f-4f82-8bc5-f08d9efb72bf'
+            pause: '0'
+            service: '5'
+            rest: ''
+            cost: '0'
+            required: true
+            offers:
+              0:
+                id: 'easy-modeled-session'
+                quantity: '10'
+                from: '30'
+                duration: '30'
+                price: ''
+                sourceMode: 'ev-session'
+                evSource:
+                  sessionToken: '24rmu-USZv-Y1xCbablJDAOvIC6No60D'
+                  stationId: 'charging-2'
+                  tariffId: 'c6adf982-4e41-431b-833a-dfa89b484c75'
+                  plug: 'ccs'
+                  powerKw: 150
+                  vehicleId: '46adf982-4e41-431b-833a-dfa89b484c71'
+                  vehicleLabel: 'TEST ONLY 50 kWh model'
+                  point:
+                    label: 'TEST ONLY Charger 2 · 10 Test road · Test city'
+                    coordinates:
+                      0: 2.4999999999999996
+                      1: 48.001084866707764
+                  socStart: 60
+                  socEnd: 80
+                  startTimeMinutes: 650
+                  purchaseMilliUnits: 10000
+                  durationSeconds: 1800
+                  sessionCents: 1875
+                  observedAt: '2026-10-03T06:00:04.000Z'
+                  expiresAt: 1791007801000
+                  sourceUrl: 'https://chargeprice.github.io/chargeprice-api-docs/api/v1/charge_prices/'
+                  tariffLabel: 'TEST ONLY direct tariff'
+                  stopKind: 'break'
+                compatible: true
+                eligible: true
+                extraCost: ''
+            window:
+              required: false
+              earliest: ''
+              latest: ''
+              allowWait: false
+              open: false
+            pointIdentity: '{"label":"TEST ONLY Charger 2 · 10 Test road · Test city","coordinates":[2.4999999999999996,48.001084866707764]}'
+            pointVersion: 1
+            stopKind: 'break'
+      stays:
+      expiry: 1791007801000
+      evGeneration:
+        fromMilliUnits: 30000
+        startTimeMinutes: 650
+        localDate: '2026-10-03'
+        localTime: '10:50'
+        timeZone: 'Europe/Paris'
+        chargingStartInstant: '2026-10-03T08:50:00.000Z'
+        purchaseMilliUnits: 10000
+        durationSeconds: 1800
+        stationId: 'charging-2'
+  actual:
+    0:
+      id: 'easy-22ed14e8-9531-48ca-909c-a4b7e1faf785'
+      journey:
+        energy:
+          quoteToken: 'HjdbX_aQUBuueXxQRKSflWrNi_VUm6cL'
+          routeIds:
+            0: 'road-0'
+          vehicle:
+            kind: 'ev'
+            capacityMilliUnits: 50000
+            initialMilliUnits: 40000
+            reserveMilliUnits: 2000
+            consumptionMilliUnitsPer100Km: 20000
+          stops:
+          terminal:
+            minimumMilliUnits: 20000
+            comparisonMode: 'equal-inventory'
+            inventoryPriceMilliEurosPerUnit: ~
+          ranking:
+            valueOfTimeCentsPerHour: 1000
+            maxExtraSeconds: ~
+            maxCashCostCents: 10000
+        context:
+          departureDate: '2026-10-03'
+          schedule:
+            version: 1
+            timeZone: 'Europe/Paris'
+            departureTime: '10:30'
+            stops:
+          party:
+            adults: 2
+            children: 0
+            rooms: 1
+          stops:
+          rules:
+            maxContinuousDrivingSeconds: 7200
+            maxDailyDrivingSeconds: 21600
+            minimumBreakSeconds: 900
+            minimumOvernightRestSeconds: 28800
+          initialContinuousDrivingSeconds: 0
+          initialDailyDrivingSeconds: 0
+          restSeconds:
+          meals:
+            version: 1
+            meals:
+          arrivalWindows:
+            version: 1
+            stops:
+            destination:
+              required: false
+              earliestLocal: ~
+              latestLocal: ~
+              allowWait: false
+      snapshot:
+        historical: false
+        origin:
+          label: 'TEST ONLY origin'
+          coordinates:
+            0: 2
+            1: 48
+        destination:
+          label: 'TEST ONLY destination'
+          coordinates:
+            0: 3
+            1: 48
+        stops:
+        selectedRouteId: 'road-0'
+        result:
+          status: 'ready'
+          dataMode: 'provider-reference'
+          providerMode: 'reference'
+          source:
+            name: 'OSRM · FOSSGIS reference server'
+            url: 'https://routing.openstreetmap.de/about.html'
+            attribution: '© OpenStreetMap contributors · OSRM · FOSSGIS'
+            fixMapUrl: 'https://www.openstreetmap.org/fixthemap'
+          fetchedAt: '2026-10-03T06:00:00.000Z'
+          origin:
+            label: 'TEST ONLY origin'
+            coordinates:
+              0: 2
+              1: 48
+          destination:
+            label: 'TEST ONLY destination'
+            coordinates:
+              0: 3
+              1: 48
+          waypoints:
+          routes:
+            0:
+              id: 'road-0'
+              distanceMeters: 100000
+              durationSeconds: 900
+              legs:
+                0:
+                  distanceMeters: 100000
+                  durationSeconds: 900
+              geometry:
+                type: 'LineString'
+                coordinates:
+                  0: <Circular>
+                  1: <Circular>
+              guidance:
+                status: 'ready'
+                steps:
+                  0:
+                    legIndex: 0
+                    stepIndex: 0
+                    distanceMeters: 100000
+                    durationSeconds: 900
+                    geometry:
+                      type: 'LineString'
+                      coordinates:
+                        0: <Circular>
+                        1: <Circular>
+                    maneuver:
+                      type: 'depart'
+                  1:
+                    legIndex: 0
+                    stepIndex: 1
+                    distanceMeters: 0
+                    durationSeconds: 0
+                    geometry:
+                      type: 'LineString'
+                      coordinates:
+                        0: <Circular>
+                        1: <Circular>
+                    maneuver:
+                      type: 'arrive'
+          quoteToken: 'HjdbX_aQUBuueXxQRKSflWrNi_VUm6cL'
+          quoteExpiresAt: '2026-10-03T06:15:00.000Z'
+        meals:
+          version: 1
+          meals:
+      settings:
+        vehicle:
+          kind: 'ev'
+        party:
+          adults: 2
+          children: 0
+          rooms: 1
+        departureDate: '2026-10-03'
+        preferences:
+          foodPreferences:
+          maxDailyDrivingHours: 6
+          maxContinuousDrivingMinutes: 120
+          totalBudgetCents: 10000
+      schedule:
+        version: 1
+        timeZone: 'Europe/Paris'
+        departureTime: '10:30'
+        stops:
+      energyDraft:
+        joint: true
+        capacity: '50'
+        initial: '40'
+        reserve: '2'
+        consumption: '20'
+        minimum: '20'
+        timeValue: '10'
+        maxExtra: ''
+        inventoryPrice: ''
+        mode: 'equal-inventory'
+        priorContinuous: '0'
+        priorDaily: '0'
+        minimumBreak: '15'
+        minimumOvernight: '480'
+        destinationWindow:
+          required: false
+          earliest: ''
+          latest: ''
+          allowWait: false
+          open: false
+        stops:
+      stays:
+      expiry: 1791007801000
+    1:
+      id: 'easy-c380a1fa-38d4-46aa-b671-3d62669cb7f5'
+      journey:
+        energy:
+          quoteToken: 'sBZqGn0J_bOtqwFV0WU1uZ90Y8afbz84'
+          routeIds:
+            0: 'road-1'
+          vehicle:
+            kind: 'ev'
+            capacityMilliUnits: 50000
+            initialMilliUnits: 40000
+            reserveMilliUnits: 2000
+            consumptionMilliUnitsPer100Km: 20000
+          stops:
+            0:
+              id: 'easy-ev-56b4477d-17c1-4492-ac75-0be22bd3cd5a'
+              elapsedSeconds: 300
+              energyRequired: true
+              point:
+                label: 'TEST ONLY Charger 1 · 10 Test road · Test city'
+                coordinates:
+                  0: 2.249997371322245
+                  1: 48.00081364731402
+              costs:
+                0:
+                  id: 'other-stop'
+                  cents: 0
+              energyOffers:
+                0:
+                  id: 'easy-modeled-session'
+                  purchaseMilliUnits: 10000
+                  fromMilliUnits: 30000
+                  durationSeconds: 1800
+                  costCents: ~
+                  unknownComponents:
+          terminal:
+            minimumMilliUnits: 20000
+            comparisonMode: 'equal-inventory'
+            inventoryPriceMilliEurosPerUnit: ~
+          ranking:
+            valueOfTimeCentsPerHour: 1000
+            maxExtraSeconds: ~
+            maxCashCostCents: 10000
+          evSessions:
+            0:
+              stopId: 'easy-ev-56b4477d-17c1-4492-ac75-0be22bd3cd5a'
+              offerId: 'easy-modeled-session'
+              sessionToken: '2V770KxzBXHCsN0EUYgo0uMyO1EDqdGS'
+              tariffId: 'c6adf982-4e41-431b-833a-dfa89b484c75'
+              plug: 'ccs'
+              powerKw: 150
+              vehicleId: '46adf982-4e41-431b-833a-dfa89b484c71'
+              compatible: true
+              eligible: true
+              extraCostCents: ~
+        context:
+          departureDate: '2026-10-03'
+          schedule:
+            version: 1
+            timeZone: 'Europe/Paris'
+            departureTime: '10:30'
+            stops:
+              0:
+                stopId: 'easy-ev-56b4477d-17c1-4492-ac75-0be22bd3cd5a'
+                breakMinutes: 20
+                nextDepartureLocal: ~
+                activitySeconds: 2100
+          party:
+            adults: 2
+            children: 0
+            rooms: 1
+          stops:
+            0:
+              id: 'easy-ev-56b4477d-17c1-4492-ac75-0be22bd3cd5a'
+              point:
+                label: 'TEST ONLY Charger 1 · 10 Test road · Test city'
+                coordinates:
+                  0: 2.249997371322245
+                  1: 48.00081364731402
+              kind: 'break'
+              reservation: 'planned'
+              checkin: ~
+              checkout: ~
+              phone: ~
+              sourceUrl: 'https://odre.opendatasoft.com/explore/dataset/bornes-irve/'
+              party: ~
+          rules:
+            maxContinuousDrivingSeconds: 7200
+            maxDailyDrivingSeconds: 21600
+            minimumBreakSeconds: 900
+            minimumOvernightRestSeconds: 28800
+          initialContinuousDrivingSeconds: 0
+          initialDailyDrivingSeconds: 0
+          restSeconds:
+            0:
+              stopId: 'easy-ev-56b4477d-17c1-4492-ac75-0be22bd3cd5a'
+              seconds: 1200
+          meals:
+            version: 1
+            meals:
+          arrivalWindows:
+            version: 1
+            stops:
+              0:
+                stopId: 'easy-ev-56b4477d-17c1-4492-ac75-0be22bd3cd5a'
+                required: false
+                earliestLocal: ~
+                latestLocal: ~
+                allowWait: false
+            destination:
+              required: false
+              earliestLocal: ~
+              latestLocal: ~
+              allowWait: false
+      snapshot:
+        historical: false
+        origin:
+          label: 'TEST ONLY origin'
+          coordinates:
+            0: 2
+            1: 48
+        destination:
+          label: 'TEST ONLY destination'
+          coordinates:
+            0: 3
+            1: 48
+        stops:
+          0:
+            id: 'easy-ev-56b4477d-17c1-4492-ac75-0be22bd3cd5a'
+            point:
+              label: 'TEST ONLY Charger 1 · 10 Test road · Test city'
+              coordinates:
+                0: 2.249997371322245
+                1: 48.00081364731402
+            kind: 'break'
+            reservation: 'planned'
+            checkin: ~
+            checkout: ~
+            phone: ~
+            sourceUrl: 'https://odre.opendatasoft.com/explore/dataset/bornes-irve/'
+            party: ~
+        selectedRouteId: 'road-1'
+        result:
+          status: 'ready'
+          dataMode: 'provider-reference'
+          providerMode: 'reference'
+          source:
+            name: 'OSRM · FOSSGIS reference server'
+            url: 'https://routing.openstreetmap.de/about.html'
+            attribution: '© OpenStreetMap contributors · OSRM · FOSSGIS'
+            fixMapUrl: 'https://www.openstreetmap.org/fixthemap'
+          fetchedAt: '2026-10-03T06:00:03.000Z'
+          origin:
+            label: 'TEST ONLY origin'
+            coordinates:
+              0: 2
+              1: 48
+          destination:
+            label: 'TEST ONLY destination'
+            coordinates:
+              0: 3
+              1: 48
+          waypoints:
+            0:
+              label: 'TEST ONLY Charger 1 · 10 Test road · Test city'
+              coordinates:
+                0: 2.249997371322245
+                1: 48.00081364731402
+          routes:
+            0:
+              id: 'road-1'
+              distanceMeters: 120000
+              durationSeconds: 1800
+              legs:
+                0:
+                  distanceMeters: 50000
+                  durationSeconds: 900
+                1:
+                  distanceMeters: 70000
+                  durationSeconds: 900
+              geometry:
+                type: 'LineString'
+                coordinates:
+                  0:
+                    0: 2
+                    1: 48
+                  1:
+                    0: 2.249997371322245
+                    1: 48.00081364731402
+                  2:
+                    0: 3
+                    1: 48
+              guidance:
+                status: 'ready'
+                steps:
+                  0:
+                    legIndex: 0
+                    stepIndex: 0
+                    distanceMeters: 50000
+                    durationSeconds: 900
+                    geometry:
+                      type: 'LineString'
+                      coordinates:
+                        0: <Circular>
+                        1: <Circular>
+                    maneuver:
+                      type: 'depart'
+                  1:
+                    legIndex: 0
+                    stepIndex: 1
+                    distanceMeters: 0
+                    durationSeconds: 0
+                    geometry:
+                      type: 'LineString'
+                      coordinates:
+                        0: <Circular>
+                        1: <Circular>
+                    maneuver:
+                      type: 'arrive'
+                  2:
+                    legIndex: 1
+                    stepIndex: 0
+                    distanceMeters: 70000
+                    durationSeconds: 900
+                    geometry:
+                      type: 'LineString'
+                      coordinates:
+                        0: <Circular>
+                        1: <Circular>
+                    maneuver:
+                      type: 'depart'
+                  3:
+                    legIndex: 1
+                    stepIndex: 1
+                    distanceMeters: 0
+                    durationSeconds: 0
+                    geometry:
+                      type: 'LineString'
+                      coordinates:
+                        0: <Circular>
+                        1: <Circular>
+                    maneuver:
+                      type: 'arrive'
+          quoteToken: 'sBZqGn0J_bOtqwFV0WU1uZ90Y8afbz84'
+          quoteExpiresAt: '2026-10-03T06:15:03.000Z'
+        meals:
+          version: 1
+          meals:
+      settings:
+        vehicle:
+          kind: 'ev'
+        party:
+          adults: 2
+          children: 0
+          rooms: 1
+        departureDate: '2026-10-03'
+        preferences:
+          foodPreferences:
+          maxDailyDrivingHours: 6
+          maxContinuousDrivingMinutes: 120
+          totalBudgetCents: 10000
+      schedule:
+        version: 1
+        timeZone: 'Europe/Paris'
+        departureTime: '10:30'
+        stops:
+          0:
+            stopId: 'easy-ev-56b4477d-17c1-4492-ac75-0be22bd3cd5a'
+            breakMinutes: 20
+            nextDepartureLocal: ~
+            activitySeconds: 2100
+      energyDraft:
+        joint: true
+        capacity: '50'
+        initial: '40'
+        reserve: '2'
+        consumption: '20'
+        minimum: '20'
+        timeValue: '10'
+        maxExtra: ''
+        inventoryPrice: ''
+        mode: 'equal-inventory'
+        priorContinuous: '0'
+        priorDaily: '0'
+        minimumBreak: '15'
+        minimumOvernight: '480'
+        destinationWindow:
+          required: false
+          earliest: ''
+          latest: ''
+          allowWait: false
+          open: false
+        stops:
+          0:
+            id: 'easy-ev-56b4477d-17c1-4492-ac75-0be22bd3cd5a'
+            pause: '0'
+            service: '5'
+            rest: ''
+            cost: '0'
+            required: true
+            offers:
+              0:
+                id: 'easy-modeled-session'
+                quantity: '10'
+                from: '30'
+                duration: '30'
+                price: ''
+                sourceMode: 'ev-session'
+                evSource:
+                  sessionToken: '2V770KxzBXHCsN0EUYgo0uMyO1EDqdGS'
+                  stationId: 'charging-1'
+                  tariffId: 'c6adf982-4e41-431b-833a-dfa89b484c75'
+                  plug: 'ccs'
+                  powerKw: 150
+                  vehicleId: '46adf982-4e41-431b-833a-dfa89b484c71'
+                  vehicleLabel: 'TEST ONLY 50 kWh model'
+                  point:
+                    label: 'TEST ONLY Charger 1 · 10 Test road · Test city'
+                    coordinates:
+                      0: 2.249997371322245
+                      1: 48.00081364731402
+                  socStart: 60
+                  socEnd: 80
+                  startTimeMinutes: 650
+                  purchaseMilliUnits: 10000
+                  durationSeconds: 1800
+                  sessionCents: 1875
+                  observedAt: '2026-10-03T06:00:03.000Z'
+                  expiresAt: 1791007801000
+                  sourceUrl: 'https://chargeprice.github.io/chargeprice-api-docs/api/v1/charge_prices/'
+                  tariffLabel: 'TEST ONLY direct tariff'
+                  stopKind: 'break'
+                compatible: true
+                eligible: true
+                extraCost: ''
+            window:
+              required: false
+              earliest: ''
+              latest: ''
+              allowWait: false
+              open: false
+            pointIdentity: '{"label":"TEST ONLY Charger 1 · 10 Test road · Test city","coordinates":[2.249997371322245,48.00081364731402]}'
+            pointVersion: 1
+            stopKind: 'break'
+      stays:
+      expiry: 1791007801000
+    2:
+      id: 'easy-ac5c7214-353e-4e8b-956c-90a3c308b739'
+      journey:
+        energy:
+          quoteToken: '5Az4ziO1w0jzV3yizf0L3E-ngyb9Ejk6'
+          routeIds:
+            0: 'road-2'
+          vehicle:
+            kind: 'ev'
+            capacityMilliUnits: 50000
+            initialMilliUnits: 40000
+            reserveMilliUnits: 2000
+            consumptionMilliUnitsPer100Km: 20000
+          stops:
+            0:
+              id: 'easy-ev-7c8d8a06-083f-4f82-8bc5-f08d9efb72bf'
+              elapsedSeconds: 300
+              energyRequired: true
+              point:
+                label: 'TEST ONLY Charger 2 · 10 Test road · Test city'
+                coordinates:
+                  0: 2.4999999999999996
+                  1: 48.001084866707764
+              costs:
+                0:
+                  id: 'other-stop'
+                  cents: 0
+              energyOffers:
+                0:
+                  id: 'easy-modeled-session'
+                  purchaseMilliUnits: 10000
+                  fromMilliUnits: 30000
+                  durationSeconds: 1800
+                  costCents: ~
+                  unknownComponents:
+          terminal:
+            minimumMilliUnits: 20000
+            comparisonMode: 'equal-inventory'
+            inventoryPriceMilliEurosPerUnit: ~
+          ranking:
+            valueOfTimeCentsPerHour: 1000
+            maxExtraSeconds: ~
+            maxCashCostCents: 10000
+          evSessions:
+            0:
+              stopId: 'easy-ev-7c8d8a06-083f-4f82-8bc5-f08d9efb72bf'
+              offerId: 'easy-modeled-session'
+              sessionToken: '24rmu-USZv-Y1xCbablJDAOvIC6No60D'
+              tariffId: 'c6adf982-4e41-431b-833a-dfa89b484c75'
+              plug: 'ccs'
+              powerKw: 150
+              vehicleId: '46adf982-4e41-431b-833a-dfa89b484c71'
+              compatible: true
+              eligible: true
+              extraCostCents: ~
+        context:
+          departureDate: '2026-10-03'
+          schedule:
+            version: 1
+            timeZone: 'Europe/Paris'
+            departureTime: '10:30'
+            stops:
+              0:
+                stopId: 'easy-ev-7c8d8a06-083f-4f82-8bc5-f08d9efb72bf'
+                breakMinutes: 20
+                nextDepartureLocal: ~
+                activitySeconds: 2100
+          party:
+            adults: 2
+            children: 0
+            rooms: 1
+          stops:
+            0:
+              id: 'easy-ev-7c8d8a06-083f-4f82-8bc5-f08d9efb72bf'
+              point:
+                label: 'TEST ONLY Charger 2 · 10 Test road · Test city'
+                coordinates:
+                  0: 2.4999999999999996
+                  1: 48.001084866707764
+              kind: 'break'
+              reservation: 'planned'
+              checkin: ~
+              checkout: ~
+              phone: ~
+              sourceUrl: 'https://odre.opendatasoft.com/explore/dataset/bornes-irve/'
+              party: ~
+          rules:
+            maxContinuousDrivingSeconds: 7200
+            maxDailyDrivingSeconds: 21600
+            minimumBreakSeconds: 900
+            minimumOvernightRestSeconds: 28800
+          initialContinuousDrivingSeconds: 0
+          initialDailyDrivingSeconds: 0
+          restSeconds:
+            0:
+              stopId: 'easy-ev-7c8d8a06-083f-4f82-8bc5-f08d9efb72bf'
+              seconds: 1200
+          meals:
+            version: 1
+            meals:
+          arrivalWindows:
+            version: 1
+            stops:
+              0:
+                stopId: 'easy-ev-7c8d8a06-083f-4f82-8bc5-f08d9efb72bf'
+                required: false
+                earliestLocal: ~
+                latestLocal: ~
+                allowWait: false
+            destination:
+              required: false
+              earliestLocal: ~
+              latestLocal: ~
+              allowWait: false
+      snapshot:
+        historical: false
+        origin:
+          label: 'TEST ONLY origin'
+          coordinates:
+            0: 2
+            1: 48
+        destination:
+          label: 'TEST ONLY destination'
+          coordinates:
+            0: 3
+            1: 48
+        stops:
+          0:
+            id: 'easy-ev-7c8d8a06-083f-4f82-8bc5-f08d9efb72bf'
+            point:
+              label: 'TEST ONLY Charger 2 · 10 Test road · Test city'
+              coordinates:
+                0: 2.4999999999999996
+                1: 48.001084866707764
+            kind: 'break'
+            reservation: 'planned'
+            checkin: ~
+            checkout: ~
+            phone: ~
+            sourceUrl: 'https://odre.opendatasoft.com/explore/dataset/bornes-irve/'
+            party: ~
+        selectedRouteId: 'road-2'
+        result:
+          status: 'ready'
+          dataMode: 'provider-reference'
+          providerMode: 'reference'
+          source:
+            name: 'OSRM · FOSSGIS reference server'
+            url: 'https://routing.openstreetmap.de/about.html'
+            attribution: '© OpenStreetMap contributors · OSRM · FOSSGIS'
+            fixMapUrl: 'https://www.openstreetmap.org/fixthemap'
+          fetchedAt: '2026-10-03T06:00:04.000Z'
+          origin:
+            label: 'TEST ONLY origin'
+            coordinates:
+              0: 2
+              1: 48
+          destination:
+            label: 'TEST ONLY destination'
+            coordinates:
+              0: 3
+              1: 48
+          waypoints:
+            0:
+              label: 'TEST ONLY Charger 2 · 10 Test road · Test city'
+              coordinates:
+                0: 2.4999999999999996
+                1: 48.001084866707764
+          routes:
+            0:
+              id: 'road-2'
+              distanceMeters: 120000
+              durationSeconds: 1800
+              legs:
+                0:
+                  distanceMeters: 50000
+                  durationSeconds: 900
+                1:
+                  distanceMeters: 70000
+                  durationSeconds: 900
+              geometry:
+                type: 'LineString'
+                coordinates:
+                  0:
+                    0: 2
+                    1: 48
+                  1:
+                    0: 2.4999999999999996
+                    1: 48.001084866707764
+                  2:
+                    0: 3
+                    1: 48
+              guidance:
+                status: 'ready'
+                steps:
+                  0:
+                    legIndex: 0
+                    stepIndex: 0
+                    distanceMeters: 50000
+                    durationSeconds: 900
+                    geometry:
+                      type: 'LineString'
+                      coordinates:
+                        0: <Circular>
+                        1: <Circular>
+                    maneuver:
+                      type: 'depart'
+                  1:
+                    legIndex: 0
+                    stepIndex: 1
+                    distanceMeters: 0
+                    durationSeconds: 0
+                    geometry:
+                      type: 'LineString'
+                      coordinates:
+                        0: <Circular>
+                        1: <Circular>
+                    maneuver:
+                      type: 'arrive'
+                  2:
+                    legIndex: 1
+                    stepIndex: 0
+                    distanceMeters: 70000
+                    durationSeconds: 900
+                    geometry:
+                      type: 'LineString'
+                      coordinates:
+                        0: <Circular>
+                        1: <Circular>
+                    maneuver:
+                      type: 'depart'
+                  3:
+                    legIndex: 1
+                    stepIndex: 1
+                    distanceMeters: 0
+                    durationSeconds: 0
+                    geometry:
+                      type: 'LineString'
+                      coordinates:
+                        0: <Circular>
+                        1: <Circular>
+                    maneuver:
+                      type: 'arrive'
+          quoteToken: '5Az4ziO1w0jzV3yizf0L3E-ngyb9Ejk6'
+          quoteExpiresAt: '2026-10-03T06:15:04.000Z'
+        meals:
+          version: 1
+          meals:
+      settings:
+        vehicle:
+          kind: 'ev'
+        party:
+          adults: 2
+          children: 0
+          rooms: 1
+        departureDate: '2026-10-03'
+        preferences:
+          foodPreferences:
+          maxDailyDrivingHours: 6
+          maxContinuousDrivingMinutes: 120
+          totalBudgetCents: 10000
+      schedule:
+        version: 1
+        timeZone: 'Europe/Paris'
+        departureTime: '10:30'
+        stops:
+          0:
+            stopId: 'easy-ev-7c8d8a06-083f-4f82-8bc5-f08d9efb72bf'
+            breakMinutes: 20
+            nextDepartureLocal: ~
+            activitySeconds: 2100
+      energyDraft:
+        joint: true
+        capacity: '50'
+        initial: '40'
+        reserve: '2'
+        consumption: '20'
+        minimum: '20'
+        timeValue: '10'
+        maxExtra: ''
+        inventoryPrice: ''
+        mode: 'equal-inventory'
+        priorContinuous: '0'
+        priorDaily: '0'
+        minimumBreak: '15'
+        minimumOvernight: '480'
+        destinationWindow:
+          required: false
+          earliest: ''
+          latest: ''
+          allowWait: false
+          open: false
+        stops:
+          0:
+            id: 'easy-ev-7c8d8a06-083f-4f82-8bc5-f08d9efb72bf'
+            pause: '0'
+            service: '5'
+            rest: ''
+            cost: '0'
+            required: true
+            offers:
+              0:
+                id: 'easy-modeled-session'
+                quantity: '10'
+                from: '30'
+                duration: '30'
+                price: ''
+                sourceMode: 'ev-session'
+                evSource:
+                  sessionToken: '24rmu-USZv-Y1xCbablJDAOvIC6No60D'
+                  stationId: 'charging-2'
+                  tariffId: 'c6adf982-4e41-431b-833a-dfa89b484c75'
+                  plug: 'ccs'
+                  powerKw: 150
+                  vehicleId: '46adf982-4e41-431b-833a-dfa89b484c71'
+                  vehicleLabel: 'TEST ONLY 50 kWh model'
+                  point:
+                    label: 'TEST ONLY Charger 2 · 10 Test road · Test city'
+                    coordinates:
+                      0: 2.4999999999999996
+                      1: 48.001084866707764
+                  socStart: 60
+                  socEnd: 80
+                  startTimeMinutes: 650
+                  purchaseMilliUnits: 10000
+                  durationSeconds: 1800
+                  sessionCents: 1875
+                  observedAt: '2026-10-03T06:00:04.000Z'
+                  expiresAt: 1791007801000
+                  sourceUrl: 'https://chargeprice.github.io/chargeprice-api-docs/api/v1/charge_prices/'
+                  tariffLabel: 'TEST ONLY direct tariff'
+                  stopKind: 'break'
+                compatible: true
+                eligible: true
+                extraCost: ''
+            window:
+              required: false
+              earliest: ''
+              latest: ''
+              allowWait: false
+              open: false
+            pointIdentity: '{"label":"TEST ONLY Charger 2 · 10 Test road · Test city","coordinates":[2.4999999999999996,48.001084866707764]}'
+            pointVersion: 1
+            stopKind: 'break'
+      stays:
+      expiry: 1791007801000
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-ev-joint-drafts.test.mjs:54:9)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: bounded changing session durations keep the baseline and withhold every unconverged charging alternative
+ok 3 - bounded changing session durations keep the baseline and withhold every unconverged charging alternative
+  ---
+  duration_ms: 45.573625
+  type: 'test'
+  ...
+# Subtest: private infeasible charging arrivals preserve original no-charge candidate without querying a session
+ok 4 - private infeasible charging arrivals preserve original no-charge candidate without querying a session
+  ---
+  duration_ms: 15.602042
+  type: 'test'
+  ...
+# Subtest: held charging forecast/session host edits cancellation expiry and malformed answers revoke entire unpublished batch
+ok 5 - held charging forecast/session host edits cancellation expiry and malformed answers revoke entire unpublished batch
+  ---
+  duration_ms: 64.81175
+  type: 'test'
+  ...
+# Subtest: real final restaurant detours change the forecast and every retained ticket belongs to its complete meal road
+ok 6 - real final restaurant detours change the forecast and every retained ticket belongs to its complete meal road
+  ---
+  duration_ms: 78.565375
+  type: 'test'
+  ...
+# Subtest: actual session time moves the later lunch search; generated meals are replaced until final clocks and road stabilize
+ok 7 - actual session time moves the later lunch search; generated meals are replaced until final clocks and road stabilize
+  ---
+  duration_ms: 64.378208
+  type: 'test'
+  ...
+# Subtest: separate meal-policy requests keep private group authority and Apply never manufactures a whole-batch winner
+ok 8 - separate meal-policy requests keep private group authority and Apply never manufactures a whole-batch winner
+  ---
+  duration_ms: 66.533458
+  type: 'test'
+  ...
+# Subtest: a discarded early session deadline narrows later tickets and every candidate without renewal
+ok 9 - a discarded early session deadline narrows later tickets and every candidate without renewal
+  ---
+  duration_ms: 30.395041
+  type: 'test'
+  ...
+# Subtest: fresh overnight hotel proposals pair baseline and charging branches while retaining private stay quotes and dated clocks
+ok 10 - fresh overnight hotel proposals pair baseline and charging branches while retaining private stay quotes and dated clocks
+  ---
+  duration_ms: 232.727916
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 9
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 797.35475

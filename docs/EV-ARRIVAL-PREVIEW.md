@@ -2,7 +2,7 @@
 
 **Use trip arrival / Utiliser l’arrivée du trajet** fills the charging estimate's starting battery and local clock from the selected precise trip. It uses the exact discovered station already added as one planned break, a reviewed EV energy/driving profile and explicit departure/timetable. The target battery, vehicle model and memberships remain editable. **Check session estimates** remains a separate deliberate provider request.
 
-This is the first-session calculation needed for fresh Easy charging alternatives. It does not yet generate automatic charging stops or a complete trip recommendation.
+This calculation now also powers [bounded fresh Easy charging alternatives](EASY-EV-DRAFTS.md). The explicit arrival action remains separate from automatic draft generation; neither implies a complete trip recommendation.
 
 ## Calculation and scope
 
@@ -20,9 +20,9 @@ The action makes no pricing, routing, booking, GPS or history request. It derive
 
 Changing the route, vehicle energy, timing or discovered station clears derived values and the displayed quote. Refreshing, offline state, source expiry, cancellation and a late response cannot restore stale derived inputs. Language redraw preserves a completed current forecast and its compact date/zone; pending work is cancelled. Derived values have both the original road and original station-discovery deadline. Normal manual session entry remains available.
 
-## Remaining automatic integration
+## Bounded automatic integration
 
-Fresh Easy charging generation still needs bounded station insertion and complete hotel/meal roads, quote requests using final-road arrival inputs, exact whole-session qualification, and a bounded stabilization loop. Earlier meal detours can change arrival SOC/time; charging duration can change later meal obligations. Publish only when final roads, arrival inputs, selected session duration and dated meals agree. Keep an actual no-charge baseline and reviewable alternatives; assess each compatible group privately and Apply only its exact result.
+[Fresh Easy charging alternatives](EASY-EV-DRAFTS.md) now insert up to two first-session branches alongside a genuine no-charge baseline. Complete hotel/meal roads determine arrival quotes; a three-check limit stabilizes charging duration and later meals before private assessment and exact Apply. Multiple sessions, broader station/night optimization and full payable costs remain open.
 
 Provider model/capacity and energy-loss semantics, compatibility/membership, fees, power/queue/occupancy, verified entrances, future tariffs and source rights remain unverified by this calculation. Account credentials, signed devices and trusted hosting remain production gates. No production provider was activated or service deployed.
 

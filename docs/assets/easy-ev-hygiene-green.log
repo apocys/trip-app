@@ -1,0 +1,5 @@
+
+> miloroute@0.1.0 lint
+> node scripts/check.mjs
+
+Syntax, JSON and source-hygiene checks passed for 388 files.

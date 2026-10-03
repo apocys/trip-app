@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: road pacing waits after completion so delayed transport cannot bunch provider requests below one second
+not ok 1 - road pacing waits after completion so delayed transport cannot bunch provider requests below one second
+  ---
+  duration_ms: 106.087083
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-ev-joint-drafts.test.mjs:110:1'
+  failureType: 'testCodeFailure'
+  error: 'Provider receipts were only 300ms apart'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-ev-joint-drafts.test.mjs:113:75)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 178.113459

@@ -1,0 +1,166 @@
+TAP version 13
+# Subtest: decimal inputs project exact milliunits and cents without exponent, rounding or silent zero
+ok 1 - decimal inputs project exact milliunits and cents without exponent, rounding or silent zero
+  ---
+  duration_ms: 0.594708
+  type: 'test'
+  ...
+# Subtest: manual transaction request preserves every source route and exact ordered human point
+ok 2 - manual transaction request preserves every source route and exact ordered human point
+  ---
+  duration_ms: 1.898
+  type: 'test'
+  ...
+# Subtest: blank required assumptions and fractional minutes remain missing rather than defaults
+ok 3 - blank required assumptions and fractional minutes remain missing rather than defaults
+  ---
+  duration_ms: 0.848584
+  type: 'test'
+  ...
+# Subtest: EV options require exact starting kWh and never reinterpret fuel transactions
+ok 4 - EV options require exact starting kWh and never reinterpret fuel transactions
+  ---
+  duration_ms: 0.228666
+  type: 'test'
+  ...
+# Subtest: inventory valuation is explicit and distinct from reserve and purchase amounts
+ok 5 - inventory valuation is explicit and distinct from reserve and purchase amounts
+  ---
+  duration_ms: 0.413208
+  type: 'test'
+  ...
+# Subtest: missing, historical, expired or mismatched source routes cannot be assessed
+ok 6 - missing, historical, expired or mismatched source routes cannot be assessed
+  ---
+  duration_ms: 0.120333
+  type: 'test'
+  ...
+# Subtest: joint request inherits timing and driving preferences without duplicating break activity or rest
+ok 7 - joint request inherits timing and driving preferences without duplicating break activity or rest
+  ---
+  duration_ms: 0.5805
+  type: 'test'
+  ...
+# Subtest: joint stay activity and explicit rest remain separate, and missing driving never becomes zero
+ok 8 - joint stay activity and explicit rest remain separate, and missing driving never becomes zero
+  ---
+  duration_ms: 0.715208
+  type: 'test'
+  ...
+# Subtest: joint projection rejects detached metadata and unsupported limits without modifying energy-only behavior
+ok 9 - joint projection rejects detached metadata and unsupported limits without modifying energy-only behavior
+  ---
+  duration_ms: 0.328917
+  type: 'test'
+  ...
+# Subtest: joint prior counters and qualification thresholds are bounded before a request
+ok 10 - joint prior counters and qualification thresholds are bounded before a request
+  ---
+  duration_ms: 0.320667
+  type: 'test'
+  ...
+# Subtest: optional arrival windows project exact ordered local sidecars and explicitly unknown required bounds
+ok 11 - optional arrival windows project exact ordered local sidecars and explicitly unknown required bounds
+  ---
+  duration_ms: 0.280084
+  type: 'test'
+  ...
+# Subtest: arrival-window projection rejects coerced flags and malformed local minutes but leaves DST resolution to the server
+ok 12 - arrival-window projection rejects coerced flags and malformed local minutes but leaves DST resolution to the server
+  ---
+  duration_ms: 0.211917
+  type: 'test'
+  ...
+# Subtest: cash cap projection preserves exact cents including zero and unlimited legacy requests
+ok 13 - cash cap projection preserves exact cents including zero and unlimited legacy requests
+  ---
+  duration_ms: 0.195417
+  type: 'test'
+  ...
+# Subtest: invalid caps cannot silently become unlimited or pass to an assessment
+ok 14 - invalid caps cannot silently become unlimited or pass to an assessment
+  ---
+  duration_ms: 0.275
+  type: 'test'
+  ...
+# Subtest: joint energy requests inherit the main cash cap without changing captured preferences
+ok 15 - joint energy requests inherit the main cash cap without changing captured preferences
+  ---
+  duration_ms: 0.143542
+  type: 'test'
+  ...
+# Subtest: whole trip cap guard accepts only lower-bound rejection or explicitly unverified results
+ok 16 - whole trip cap guard accepts only lower-bound rejection or explicitly unverified results
+  ---
+  duration_ms: 0.118875
+  type: 'test'
+  ...
+# Subtest: whole trip cap guard rejects stale limits, claimed winners and malformed subtotal evidence
+ok 17 - whole trip cap guard rejects stale limits, claimed winners and malformed subtotal evidence
+  ---
+  duration_ms: 0.161125
+  type: 'test'
+  ...
+# Subtest: search-limited over-budget witnesses cannot imply an exhaustive budget rejection
+ok 18 - search-limited over-budget witnesses cannot imply an exhaustive budget rejection
+  ---
+  duration_ms: 0.032167
+  type: 'test'
+  ...
+# Subtest: primary activity projection includes required purchase minutes without claiming fuel work is rest
+ok 19 - primary activity projection includes required purchase minutes without claiming fuel work is rest
+  ---
+  duration_ms: 0.141916
+  type: 'test'
+  ...
+# Subtest: stay activity is added once to a required purchase and stays separate from explicit overnight rest
+ok 20 - stay activity is added once to a required purchase and stays separate from explicit overnight rest
+  ---
+  duration_ms: 0.112875
+  type: 'test'
+  ...
+# Subtest: optional, multiple, missing and invalid purchase declarations leave primary activity unconfirmed
+ok 21 - optional, multiple, missing and invalid purchase declarations leave primary activity unconfirmed
+  ---
+  duration_ms: 0.169375
+  type: 'test'
+  ...
+# Subtest: activity projection binds every row to ordered current stop identity and kind
+ok 22 - activity projection binds every row to ordered current stop identity and kind
+  ---
+  duration_ms: 0.105792
+  type: 'test'
+  ...
+# Subtest: legacy energy-only drafts do not change primary timetable activity
+ok 23 - legacy energy-only drafts do not change primary timetable activity
+  ---
+  duration_ms: 0.033458
+  type: 'test'
+  ...
+# Subtest: combined declared stay and purchase activity obeys the primary schedule bound
+ok 24 - combined declared stay and purchase activity obeys the primary schedule bound
+  ---
+  duration_ms: 0.04325
+  type: 'test'
+  ...
+# Subtest: explicit charging setup precedes whole charging time without counting declared rest as activity
+ok 25 - explicit charging setup precedes whole charging time without counting declared rest as activity
+  ---
+  duration_ms: 1.4205
+  type: 'test'
+  ...
+# Subtest: missing preparation remains zero but malformed explicit preparation stays unknown
+ok 26 - missing preparation remains zero but malformed explicit preparation stays unknown
+  ---
+  duration_ms: 0.554542
+  type: 'test'
+  ...
+1..26
+# tests 26
+# suites 0
+# pass 26
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 51.757875

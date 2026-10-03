@@ -36,10 +36,12 @@ const sleep=(ms,signal)=>new Promise((resolve,reject)=>{
  * restaurant observations remain detached and are never published to collectors.
  * @param {{current:any,mealInput:any,areas:any,hotelRecords?:any[]}} input
  * @param {any} prepared
- * @param {{route?:(request:any,options:{signal?:AbortSignal})=>Promise<any>,searchCorridor?:(request:any,options:{signal?:AbortSignal})=>Promise<any>,signal?:AbortSignal,isCurrent?:()=>boolean,now?:()=>number,wait?:(milliseconds:number,signal?:AbortSignal)=>Promise<any>,onProgress?:(progress:{completed:number,total:number})=>void,transformBranch?:(plan:any,options:any)=>Promise<any>,selectHotelBranches?:(count:number)=>number[],allowMealTimingGroups?:boolean}} dependencies
+ * @param {{route?:(request:any,options:{signal?:AbortSignal})=>Promise<any>,searchCorridor?:(request:any,options:{signal?:AbortSignal})=>Promise<any>,signal?:AbortSignal,isCurrent?:()=>boolean,now?:()=>number,wait?:(milliseconds:number,signal?:AbortSignal)=>Promise<any>,onProgress?:(progress:{completed:number,total:number})=>void,transformBranch?:(plan:any,options:any)=>Promise<any>,selectHotelBranches?:(count:number)=>number[],allowMealTimingGroups?:boolean,composeMealBranch?:(plan:any,options:any)=>Promise<any>,roadCallLimit?:number,mealCallLimit?:number}} dependencies
  */
-export async function prepareEasyHotelDrafts(input,prepared,{route,searchCorridor,signal,isCurrent=()=>true,now=Date.now,wait=sleep,onProgress=()=>{},transformBranch,selectHotelBranches,allowMealTimingGroups=false}={}){
+export async function prepareEasyHotelDrafts(input,prepared,{route,searchCorridor,signal,isCurrent=()=>true,now=Date.now,wait=sleep,onProgress=()=>{},transformBranch,selectHotelBranches,allowMealTimingGroups=false,composeMealBranch,roadCallLimit=transformBranch?9:6,mealCallLimit=6}={}){
  if(transformBranch!==undefined&&typeof transformBranch!=='function')fail('invalid');
+ if(composeMealBranch!==undefined&&(typeof composeMealBranch!=='function'||!transformBranch||!selectHotelBranches||!allowMealTimingGroups))fail('invalid');
+ if(!Number.isSafeInteger(roadCallLimit)||roadCallLimit<1||roadCallLimit>(composeMealBranch?15:transformBranch?9:6)||!Number.isSafeInteger(mealCallLimit)||mealCallLimit<1||mealCallLimit>(composeMealBranch?14:6))fail('invalid');
  if(selectHotelBranches!==undefined&&(typeof selectHotelBranches!=='function'||typeof transformBranch!=='function'))fail('invalid');
  if(typeof allowMealTimingGroups!=='boolean'||allowMealTimingGroups&&(!transformBranch||!selectHotelBranches))fail('invalid');
  if(typeof route!=='function'||typeof now!=='function'||typeof wait!=='function'||typeof isCurrent!=='function'||typeof onProgress!=='function')fail('invalid');
@@ -93,14 +95,14 @@ export async function prepareEasyHotelDrafts(input,prepared,{route,searchCorrido
  function combine(index,rows){if(selections.length===3)return;if(index===pools.length){if(new Set(rows.map(row=>row.hotelId)).size===rows.length&&new Set(rows.map(row=>key(row.point.coordinates))).size===rows.length)selections.push(rows);return;}for(const choice of pools[index].choices){combine(index+1,[...rows,choice]);if(selections.length===3)break;}}
  combine(0,[]);if(!selections.length)fail('hotel-source');
  const proposals=selections.map(choices=>({nights:context.nights.map(row=>({anchorToken:row.anchor.anchorToken,choiceKey:row.stay?null:choices[missing.findIndex(night=>night.anchor.anchorToken===row.anchor.anchorToken)].key,beforeStopId:row.stay?null:placements.get(row.anchor.anchorToken)}))}));
- let lastRouteStart=-Infinity,lastCorridorEnd=-Infinity,routedCount=0,mealQueryCount=0;
+ let lastRouteEnd=-Infinity,lastCorridorEnd=-Infinity,routedCount=0,mealQueryCount=0;
  async function pacedRoute(request,options){
-  guard();if(routedCount>=(transformBranch?9:6))fail('limit');const delay=Math.max(0,1000-(guard()-lastRouteStart));if(delay){await wait(delay,signal);guard();}
-  lastRouteStart=guard();routedCount++;let result;try{result=await route(clone(request),options);}catch(error){guard();throw error;}guard();
+  guard();if(routedCount>=roadCallLimit)fail('limit');const delay=Math.max(0,1000-(guard()-lastRouteEnd));if(delay){await wait(delay,signal);guard();}
+  routedCount++;let result;try{result=await route(clone(request),options);}catch(error){guard();throw error;}lastRouteEnd=guard();
   deadlines.push(instant(result?.quoteExpiresAt),instant(result?.fetchedAt)+900000);guard();return result;
  }
  async function pacedCorridor(request,options){
-  guard();if(typeof searchCorridor!=='function')fail('unavailable');if(mealQueryCount>=6)fail('limit');
+  guard();if(typeof searchCorridor!=='function')fail('unavailable');if(mealQueryCount>=mealCallLimit)fail('limit');
   const delay=Math.max(0,2000-(guard()-lastCorridorEnd));if(delay){await wait(delay,signal);guard();}
   mealQueryCount++;let result;try{result=await searchCorridor(clone(request),options);}catch(error){guard();throw error;}lastCorridorEnd=guard();
   // The original per-area validators below decide whether this is usable. Any
@@ -133,12 +135,19 @@ export async function prepareEasyHotelDrafts(input,prepared,{route,searchCorrido
    if(branchCurrent?.mode!=='roads-stays'||branchCurrent.energyDraft?.joint!==false||branchCurrent.snapshot.stops.length>8)fail('invalid');
    deadlines.push(branchCurrent.expiry);guard();
   }
-  const branchInput={...clone(mealInput),snapshot:branchCurrent.snapshot,schedule:branchCurrent.schedule,departureDate:branchCurrent.settings.departureDate,meals:branchCurrent.snapshot.meals??emptyTripMeals()};
-  const preview=getMealPreparationContext(branchInput,{now:guard()});if(branchCurrent.snapshot.stops.length+preview.queryCount>8||mealQueryCount+preview.queryCount>6)fail('limit');
-  const meals=await prepareMealSources(branchInput,{searchCorridor:pacedCorridor,signal,now,wait,isCurrent:()=>{guard();return true;}});guard();
-  if(meals.status!=='ready')fail('meal-policy');deadlines.push(meals.expiry);guard();
-  const fixedAreas={roadIdentity:liveHotelRoadContext(branchCurrent.snapshot,{now:guard()})?.identity,expiry:Math.min(areas.expiry,hotelPlan.expiry),anchors:[]};
-  const composed=await prepareEasyTripDrafts({current:branchCurrent,mealInput:branchInput,areas:fixedAreas,hotelRecords:[...batch.stays.records,...(captured.hotelRecords??[])]},{stays:null,energy:batch.energy,meals,guests:batch.guests,expiry:Math.min(...deadlines)},{route:pacedRoute,signal,now,wait,isCurrent:()=>{guard();return true;},proposalLimit:1});guard();
+  async function composeMeals(value){
+   const branchInput={...clone(mealInput),snapshot:value.snapshot,schedule:value.schedule,departureDate:value.settings.departureDate,meals:value.snapshot.meals??emptyTripMeals()};
+   const preview=getMealPreparationContext(branchInput,{now:guard()});if(value.snapshot.stops.length+preview.queryCount>8||mealQueryCount+preview.queryCount>mealCallLimit)fail('limit');
+   const meals=await prepareMealSources(branchInput,{searchCorridor:pacedCorridor,signal,now,wait,isCurrent:()=>{guard();return true;}});guard();
+   if(meals.status!=='ready')fail('meal-policy');deadlines.push(meals.expiry);guard();
+   const fixedAreas={roadIdentity:liveHotelRoadContext(value.snapshot,{now:guard()})?.identity,expiry:Math.min(areas.expiry,hotelPlan.expiry,...deadlines),anchors:[]};
+   const part=await prepareEasyTripDrafts({current:value,mealInput:branchInput,areas:fixedAreas,hotelRecords:[...batch.stays.records,...(captured.hotelRecords??[])]},{stays:null,energy:batch.energy,meals,guests:batch.guests,expiry:Math.min(...deadlines)},{route:pacedRoute,signal,now,wait,isCurrent:()=>{guard();return true;},proposalLimit:1});guard();
+   if(part.plans.length!==1)fail('invalid');deadlines.push(part.expiry);guard();return part;
+  }
+  const composed=composeMealBranch?await composeMealBranch(branchCurrent,{index,composeMeals,retainDeadline:value=>{deadlines.push(value);guard();},signal,now,isCurrent:()=>{guard();return true;}}):await composeMeals(branchCurrent);guard();
+  // Only the explicit EV stabilization hook may withhold a valid infeasible or
+  // unconverged alternative. Baseline and every retained source stay intact.
+  if(composed===null){onProgress({completed:index+1,total:hotelIndices.length});guard();continue;}
   if(composed.plans.length!==1)fail('invalid');deadlines.push(composed.expiry);guard();const plan=composed.plans[0];
   const hotelChoices=selections[hotelIndex].map((choice,night)=>{
    const anchor=missing[night].anchor,stay=plan.snapshot.stops.find(stop=>stop.kind==='stay'&&stop.checkin===anchor.checkin&&stop.checkout===anchor.checkout);

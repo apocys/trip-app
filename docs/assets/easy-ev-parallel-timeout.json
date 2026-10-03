@@ -1,0 +1,54 @@
+{
+  "testOnly": true,
+  "result": "failed-attempt",
+  "error": "TimeoutError: locator.check: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-energy-path=\"joint\"]')\u001b[22m\n\u001b[2m    - locator resolved to <input type=\"checkbox\" data-energy-path=\"joint\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n",
+  "completedChecks": [
+    {
+      "name": "Explicit human vehicle, target, connector and directpayment controls ENFR320/390",
+      "result": "pass"
+    },
+    {
+      "name": "No-charge baseline and two fresh whole-session alternatives retain setup separately from rest in private assessment",
+      "result": "pass"
+    },
+    {
+      "name": "charged exact private Apply, saved addresses, road pins and ordered navigation",
+      "result": "pass"
+    },
+    {
+      "name": "Final meal roads recompute exact arrivalSOC and dated charging minute before publish",
+      "result": "pass"
+    },
+    {
+      "name": "with-meal exact private Apply, saved addresses, road pins and ordered navigation",
+      "result": "pass"
+    },
+    {
+      "name": "Final overnight meal timing failure cannot authorize Apply",
+      "result": "pass"
+    },
+    {
+      "name": "Dated hotel declarations and packed meal preferences participate in fresh charging alternatives",
+      "result": "pass"
+    },
+    {
+      "name": "overnight exact private Apply, saved addresses, road pins and ordered navigation",
+      "result": "pass"
+    },
+    {
+      "name": "no-charge exact private Apply, saved addresses, road pins and ordered navigation",
+      "result": "pass"
+    }
+  ],
+  "pageErrors": [],
+  "counts": {
+    "roads": 32,
+    "food": 39,
+    "fuel": 0,
+    "charging": 15,
+    "quotes": 18,
+    "hotels": 2,
+    "comparison": 6
+  },
+  "scope": "Parallel frozen-source browser attempt. Generic joint checkbox click timed out after successful overnight/no-charge Apply; this attempt is not counted as a pass. An unchanged isolated rerun is required."
+}

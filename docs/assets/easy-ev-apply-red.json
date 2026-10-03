@@ -1,0 +1,77 @@
+{
+  "testOnly": true,
+  "result": "fail",
+  "error": "TimeoutError: locator.waitFor: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#trip-source-dialog') to be hidden\u001b[22m\n\u001b[2m    44 \u00d7 locator resolved to visible <dialog open=\"\" id=\"trip-source-dialog\" aria-labelledby=\"trip-source-title\">\u2026</dialog>\u001b[22m\n",
+  "checks": [
+    {
+      "name": "Explicit human vehicle, target, connector and directpayment controls ENFR320/390",
+      "result": "pass"
+    },
+    {
+      "name": "No-charge baseline and two fresh whole-session alternatives reach private assessment",
+      "result": "pass"
+    }
+  ],
+  "counts": {
+    "roads": 3,
+    "food": 0,
+    "fuel": 0,
+    "charging": 3,
+    "quotes": 4,
+    "hotels": 0,
+    "comparison": 1
+  },
+  "pageErrors": [],
+  "originalFailure": "Actual Apply leaves source dialog open; appended internal evGeneration fails canonical controller recapture.",
+  "privateHttpStatuses": [
+    {
+      "path": "/api/route",
+      "status": 200
+    },
+    {
+      "path": "/api/route",
+      "status": 200
+    },
+    {
+      "path": "/api/ev/arrival-preview",
+      "status": 200
+    },
+    {
+      "path": "/api/ev/session-estimates",
+      "status": 200
+    },
+    {
+      "path": "/api/ev/arrival-preview",
+      "status": 200
+    },
+    {
+      "path": "/api/ev/session-estimates",
+      "status": 200
+    },
+    {
+      "path": "/api/route",
+      "status": 200
+    },
+    {
+      "path": "/api/ev/arrival-preview",
+      "status": 200
+    },
+    {
+      "path": "/api/ev/session-estimates",
+      "status": 200
+    },
+    {
+      "path": "/api/ev/arrival-preview",
+      "status": 200
+    },
+    {
+      "path": "/api/ev/session-estimates",
+      "status": 200
+    },
+    {
+      "path": "/api/itinerary-comparison",
+      "status": 200
+    }
+  ],
+  "scope": "Synthetic supplier-shaped data and genuine private app controller; raw source tickets omitted."
+}

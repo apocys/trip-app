@@ -1,0 +1,442 @@
+TAP version 13
+# Subtest: fresh modeled EV scope binds genuine private assessment without weakening issuer validation
+ok 1 - fresh modeled EV scope binds genuine private assessment without weakening issuer validation
+  ---
+  duration_ms: 67.630084
+  type: 'test'
+  ...
+# Subtest: fresh Easy retains no-charge baseline and two final-road privately qualified charging alternatives
+ok 2 - fresh Easy retains no-charge baseline and two final-road privately qualified charging alternatives
+  ---
+  duration_ms: 63.4455
+  type: 'test'
+  ...
+# Subtest: bounded changing session durations keep the baseline and withhold every unconverged charging alternative
+ok 3 - bounded changing session durations keep the baseline and withhold every unconverged charging alternative
+  ---
+  duration_ms: 51.429958
+  type: 'test'
+  ...
+# Subtest: private infeasible charging arrivals preserve original no-charge candidate without querying a session
+ok 4 - private infeasible charging arrivals preserve original no-charge candidate without querying a session
+  ---
+  duration_ms: 17.215667
+  type: 'test'
+  ...
+# Subtest: held charging forecast/session host edits cancellation expiry and malformed answers revoke entire unpublished batch
+ok 5 - held charging forecast/session host edits cancellation expiry and malformed answers revoke entire unpublished batch
+  ---
+  duration_ms: 72.699125
+  type: 'test'
+  ...
+# Subtest: real final restaurant detours change the forecast and every retained ticket belongs to its complete meal road
+ok 6 - real final restaurant detours change the forecast and every retained ticket belongs to its complete meal road
+  ---
+  duration_ms: 90.991625
+  type: 'test'
+  ...
+# Subtest: actual session time moves the later lunch search; generated meals are replaced until final clocks and road stabilize
+ok 7 - actual session time moves the later lunch search; generated meals are replaced until final clocks and road stabilize
+  ---
+  duration_ms: 71.0485
+  type: 'test'
+  ...
+# Subtest: separate meal-policy requests keep private group authority and Apply never manufactures a whole-batch winner
+ok 8 - separate meal-policy requests keep private group authority and Apply never manufactures a whole-batch winner
+  ---
+  duration_ms: 80.955333
+  type: 'test'
+  ...
+# Subtest: a discarded early session deadline narrows later tickets and every candidate without renewal
+ok 9 - a discarded early session deadline narrows later tickets and every candidate without renewal
+  ---
+  duration_ms: 38.180208
+  type: 'test'
+  ...
+# Subtest: fresh overnight hotel proposals pair baseline and charging branches while retaining private stay quotes and dated clocks
+ok 10 - fresh overnight hotel proposals pair baseline and charging branches while retaining private stay quotes and dated clocks
+  ---
+  duration_ms: 290.145833
+  type: 'test'
+  ...
+# Subtest: captured private fuel pool keeps three explicit alternatives and makes no further source query
+ok 11 - captured private fuel pool keeps three explicit alternatives and makes no further source query
+  ---
+  duration_ms: 20.798333
+  type: 'test'
+  ...
+# Subtest: actual final meal detour resizes only the generated purchase using genuine private integer quantities
+ok 12 - actual final meal detour resizes only the generated purchase using genuine private integer quantities
+  ---
+  duration_ms: 25.367167
+  type: 'test'
+  ...
+# Subtest: edited original vehicle inputs cannot reuse the retained pool to introduce a new fuel stop
+ok 13 - edited original vehicle inputs cannot reuse the retained pool to introduce a new fuel stop
+  ---
+  duration_ms: 1.725834
+  type: 'test'
+  ...
+# Subtest: invalid declarations, fixed offers, forged source packets and unsupported inventory modes reject before any route
+ok 14 - invalid declarations, fixed offers, forged source packets and unsupported inventory modes reject before any route
+  ---
+  duration_ms: 6.364917
+  type: 'test'
+  ...
+# Subtest: nearest provider leg inserts before the mandatory stop and preserves all original declarations
+ok 15 - nearest provider leg inserts before the mandatory stop and preserves all original declarations
+  ---
+  duration_ms: 3.693709
+  type: 'test'
+  ...
+# Subtest: missing or inconsistent provider leg guidance never invents an insertion gap
+ok 16 - missing or inconsistent provider leg guidance never invents an insertion gap
+  ---
+  duration_ms: 2.677709
+  type: 'test'
+  ...
+# Subtest: private returned quantities, cents, source clocks and deadlines must independently replay exactly
+ok 17 - private returned quantities, cents, source clocks and deadlines must independently replay exactly
+  ---
+  duration_ms: 22.485584
+  type: 'test'
+  ...
+# Subtest: no positive needed purchase and single-fill capacity failures stay explicit
+ok 18 - no positive needed purchase and single-fill capacity failures stay explicit
+  ---
+  duration_ms: 4.154167
+  type: 'test'
+  ...
+# Subtest: late road and private-assessment cancellation, source expiry and raw host edits revoke every result
+ok 19 - late road and private-assessment cancellation, source expiry and raw host edits revoke every result
+  ---
+  duration_ms: 11.3885
+  type: 'test'
+  ...
+# Subtest: tampered descriptors, extra fixed transactions and edited final clocks fail before private sizing
+ok 20 - tampered descriptors, extra fixed transactions and edited final clocks fail before private sizing
+  ---
+  duration_ms: 11.18825
+  type: 'test'
+  ...
+# Subtest: hotel then fresh fuel then final dated meals preserve private hotel quotes and explicit meal sidecars
+ok 21 - hotel then fresh fuel then final dated meals preserve private hotel quotes and explicit meal sidecars
+  ---
+  duration_ms: 62.00375
+  type: 'test'
+  ...
+# Subtest: finalization preserves captured cost and stay selectors and cannot renew a shortened local deadline
+ok 22 - finalization preserves captured cost and stay selectors and cannot renew a shortened local deadline
+  ---
+  duration_ms: 8.569917
+  type: 'test'
+  ...
+# Subtest: explicit meal sidecars cannot disappear or change their dated purpose at the final fuel-sizing stage
+ok 23 - explicit meal sidecars cannot disappear or change their dated purpose at the final fuel-sizing stage
+  ---
+  duration_ms: 3.344167
+  type: 'test'
+  ...
+# Subtest: final provider roads may omit geocode decorations while retaining exact named routing endpoints
+ok 24 - final provider roads may omit geocode decorations while retaining exact named routing endpoints
+  ---
+  duration_ms: 3.583167
+  type: 'test'
+  ...
+# Subtest: actual original hotel tickets and dated restaurant corridors form three bounded private-assessable trips
+ok 25 - actual original hotel tickets and dated restaurant corridors form three bounded private-assessable trips
+  ---
+  duration_ms: 207.2885
+  type: 'test'
+  ...
+# Subtest: packed road meals make only the three hotel routes and preserve mandatory reservations and declarations
+ok 26 - packed road meals make only the three hotel routes and preserve mandatory reservations and declarations
+  ---
+  duration_ms: 36.29925
+  type: 'test'
+  ...
+# Subtest: hotel choices come from original validated records rather than aggregate display candidates
+ok 27 - hotel choices come from original validated records rather than aggregate display candidates
+  ---
+  duration_ms: 25.5125
+  type: 'test'
+  ...
+# Subtest: wrong mode, source identity, guests, declarations and unsupported anchor clocks make no route or restaurant calls
+ok 28 - wrong mode, source identity, guests, declarations and unsupported anchor clocks make no route or restaurant calls
+  ---
+  duration_ms: 38.50125
+  type: 'test'
+  ...
+# Subtest: complete route timing is required even when meals are packed and no default departure is invented
+ok 29 - complete route timing is required even when meals are packed and no default departure is invented
+  ---
+  duration_ms: 3.46775
+  type: 'test'
+  ...
+# Subtest: cumulative per-day source driving targets place both nights against original legs with an exact tie before the checkpoint
+ok 30 - cumulative per-day source driving targets place both nights against original legs with an exact tie before the checkpoint
+  ---
+  duration_ms: 34.81175
+  type: 'test'
+  ...
+# Subtest: late cancellation, source expiry, input edits and host changes discard every prior branch at each asynchronous boundary
+ok 31 - late cancellation, source expiry, input edits and host changes discard every prior branch at each asynchronous boundary
+  ---
+  duration_ms: 138.884333
+  type: 'test'
+  ...
+# Subtest: a later provider failure or malformed road never publishes a smaller apparently complete batch
+ok 32 - a later provider failure or malformed road never publishes a smaller apparently complete batch
+  ---
+  duration_ms: 67.840917
+  type: 'test'
+  ...
+# Subtest: each original source deadline is independently binding and a ready energy pool cannot hide an expired authority
+ok 33 - each original source deadline is independently binding and a ready energy pool cannot hide an expired authority
+  ---
+  duration_ms: 118.944166
+  type: 'test'
+  ...
+# Subtest: three dated meal obligations exceed the supported two windows per hotel branch and cannot claim complete coverage
+ok 34 - three dated meal obligations exceed the supported two windows per hotel branch and cannot claim complete coverage
+  ---
+  duration_ms: 35.321625
+  type: 'test'
+  ...
+# Subtest: a short newly returned road cannot renew itself while waiting on later alternatives
+ok 35 - a short newly returned road cannot renew itself while waiting on later alternatives
+  ---
+  duration_ms: 7.061167
+  type: 'test'
+  ...
+# Subtest: different provider hotel IDs sharing one reported point do not consume complete road shortlist slots
+ok 36 - different provider hotel IDs sharing one reported point do not consume complete road shortlist slots
+  ---
+  duration_ms: 33.87475
+  type: 'test'
+  ...
+# Subtest: explicit optional night declarations enter every detached hotel timetable before restaurant searches
+ok 37 - explicit optional night declarations enter every detached hotel timetable before restaurant searches
+  ---
+  duration_ms: 84.759666
+  type: 'test'
+  ...
+# Subtest: explicit night declaration schema rejects missing, guessed or changed anchors before any route or meal provider
+ok 38 - explicit night declaration schema rejects missing, guessed or changed anchors before any route or meal provider
+  ---
+  duration_ms: 21.265709
+  type: 'test'
+  ...
+# Subtest: an explicit new hotel activity that crosses its fixed departure blocks restaurant discovery
+ok 39 - an explicit new hotel activity that crosses its fixed departure blocks restaurant discovery
+  ---
+  duration_ms: 12.029
+  type: 'test'
+  ...
+# Subtest: hotel branch reuse refuses sparse, out-of-range or dropped source selections before meal or transform work
+ok 40 - hotel branch reuse refuses sparse, out-of-range or dropped source selections before meal or transform work
+  ---
+  duration_ms: 67.035917
+  type: 'test'
+  ...
+# Subtest: hotel branch selections are detached before asynchronous transform work
+ok 41 - hotel branch selections are detached before asynchronous transform work
+  ---
+  duration_ms: 34.484083
+  type: 'test'
+  ...
+# Subtest: hotel branch selections reject sparse arrays padded by named properties
+ok 42 - hotel branch selections reject sparse arrays padded by named properties
+  ---
+  duration_ms: 13.841792
+  type: 'test'
+  ...
+# Subtest: retained required petrol and modeled EV transactions survive joint Easy composition and actual private assessment
+ok 43 - retained required petrol and modeled EV transactions survive joint Easy composition and actual private assessment
+  ---
+  duration_ms: 75.19625
+  type: 'test'
+  ...
+# Subtest: fully dated confirmed overnight stays and declared rest remain intact
+ok 44 - fully dated confirmed overnight stays and declared rest remain intact
+  ---
+  duration_ms: 48.421542
+  type: 'test'
+  ...
+# Subtest: unknown fees and whole-trip budget remain unknown rather than inferred cash
+ok 45 - unknown fees and whole-trip budget remain unknown rather than inferred cash
+  ---
+  duration_ms: 3.939334
+  type: 'test'
+  ...
+# Subtest: discovery pools constrain deadlines without promoting directory stations
+ok 46 - discovery pools constrain deadlines without promoting directory stations
+  ---
+  duration_ms: 3.325167
+  type: 'test'
+  ...
+# Subtest: malformed, expired or mismatched original joint declarations fail before route
+ok 47 - malformed, expired or mismatched original joint declarations fail before route
+  ---
+  duration_ms: 5.062125
+  type: 'test'
+  ...
+# Subtest: cancelled, offline host and changed input never publish a batch
+ok 48 - cancelled, offline host and changed input never publish a batch
+  ---
+  duration_ms: 1.407125
+  type: 'test'
+  ...
+# Subtest: joint binder cannot renew expired sources or launder a malicious issuer deadline
+ok 49 - joint binder cannot renew expired sources or launder a malicious issuer deadline
+  ---
+  duration_ms: 3.917375
+  type: 'test'
+  ...
+# Subtest: fresh source restaurants reroute all three joint alternatives while retaining qualified fuel and exact full meal clocks
+ok 50 - fresh source restaurants reroute all three joint alternatives while retaining qualified fuel and exact full meal clocks
+  ---
+  duration_ms: 50.913834
+  type: 'test'
+  ...
+# Subtest: held restaurant route cancellation, original ticket expiry and host edits revoke the entire joint batch
+ok 51 - held restaurant route cancellation, original ticket expiry and host edits revoke the entire joint batch
+  ---
+  duration_ms: 22.77325
+  type: 'test'
+  ...
+# Subtest: mixed fitting and incomplete meal response rows fail closed without filtering an invented winner
+ok 52 - mixed fitting and incomplete meal response rows fail closed without filtering an invented winner
+  ---
+  duration_ms: 19.895625
+  type: 'test'
+  ...
+# Subtest: client display pump-price changes cannot spoof private source pricing
+ok 53 - client display pump-price changes cannot spoof private source pricing
+  ---
+  duration_ms: 2.841292
+  type: 'test'
+  ...
+# Subtest: selected ordinary hotel ticket and original point deadline survive scheduled joint composition
+ok 54 - selected ordinary hotel ticket and original point deadline survive scheduled joint composition
+  ---
+  duration_ms: 6.234125
+  type: 'test'
+  ...
+# Subtest: declared arrival waiting remains in the privately selected timetable without changing canonical pause or rest
+ok 55 - declared arrival waiting remains in the privately selected timetable without changing canonical pause or rest
+  ---
+  duration_ms: 12.5035
+  type: 'test'
+  ...
+# Subtest: unresolved multiple or optional purchase activity is never replaced by ordinary timetable zero
+ok 56 - unresolved multiple or optional purchase activity is never replaced by ordinary timetable zero
+  ---
+  duration_ms: 2.34425
+  type: 'test'
+  ...
+# Subtest: fresh joint hotel quotes, declared stay activity and dated meals bind to actual retained fuel assessment
+ok 57 - fresh joint hotel quotes, declared stay activity and dated meals bind to actual retained fuel assessment
+  ---
+  duration_ms: 130.355041
+  type: 'test'
+  ...
+# Subtest: fresh joint declarations and original bound hotel quote changes fail before any provider
+ok 58 - fresh joint declarations and original bound hotel quote changes fail before any provider
+  ---
+  duration_ms: 12.30925
+  type: 'test'
+  ...
+# Subtest: held fresh joint hotel roads revoke all work on cancellation, quote expiry and source-context edits
+ok 59 - held fresh joint hotel roads revoke all work on cancellation, quote expiry and source-context edits
+  ---
+  duration_ms: 21.24725
+  type: 'test'
+  ...
+# Subtest: two declared new nights preserve dated quotes and meals without inventing feasibility for an uninterrupted final day
+ok 60 - two declared new nights preserve dated quotes and meals without inventing feasibility for an uninterrupted final day
+  ---
+  duration_ms: 143.012667
+  type: 'test'
+  ...
+# Subtest: fresh joint hotel authority cannot downgrade to unbound legacy records after vehicle edits
+ok 61 - fresh joint hotel authority cannot downgrade to unbound legacy records after vehicle edits
+  ---
+  duration_ms: 3.19525
+  type: 'test'
+  ...
+# Subtest: fresh joint hotel and fuel pairs finalize private purchases before complete assessment
+ok 62 - fresh joint hotel and fuel pairs finalize private purchases before complete assessment
+  ---
+  duration_ms: 70.910833
+  type: 'test'
+  ...
+# Subtest: three fresh fuel alternatives search meals on their declared service roads and cap all hotel calls at nine
+ok 63 - three fresh fuel alternatives search meals on their declared service roads and cap all hotel calls at nine
+  ---
+  duration_ms: 115.129708
+  type: 'test'
+  ...
+# Subtest: source-only fresh refill alternatives preserve legacy scope and avoid hotel source queries
+ok 64 - source-only fresh refill alternatives preserve legacy scope and avoid hotel source queries
+  ---
+  duration_ms: 23.921375
+  type: 'test'
+  ...
+# Subtest: fresh fuel declaration, partial corridor and edited captured packet fail before any new road
+ok 65 - fresh fuel declaration, partial corridor and edited captured packet fail before any new road
+  ---
+  duration_ms: 14.335042
+  type: 'test'
+  ...
+# Subtest: transport purchase failures and late host edits revoke the whole balanced batch
+ok 66 - transport purchase failures and late host edits revoke the whole balanced batch
+  ---
+  duration_ms: 183.882083
+  type: 'test'
+  ...
+# Subtest: fresh hotel plus fuel preserves a confirmed original stop and explicit zero fee
+ok 67 - fresh hotel plus fuel preserves a confirmed original stop and explicit zero fee
+  ---
+  duration_ms: 98.496666
+  type: 'test'
+  ...
+# Subtest: fresh fuel flow keeps a genuine no-refill hotel road when positive pump purchases are unnecessary
+ok 68 - fresh fuel flow keeps a genuine no-refill hotel road when positive pump purchases are unnecessary
+  ---
+  duration_ms: 144.750208
+  type: 'test'
+  ...
+# Subtest: a single hotel source still provides no-refill and privately sized refill variants
+ok 69 - a single hotel source still provides no-refill and privately sized refill variants
+  ---
+  duration_ms: 71.2425
+  type: 'test'
+  ...
+# Subtest: a false private no-feasible response cannot exclude a genuinely feasible positive purchase
+ok 70 - a false private no-feasible response cannot exclude a genuinely feasible positive purchase
+  ---
+  duration_ms: 66.824209
+  type: 'test'
+  ...
+# Subtest: malformed and search-limited pump replies remain atomic even when the no-refill road exists
+ok 71 - malformed and search-limited pump replies remain atomic even when the no-refill road exists
+  ---
+  duration_ms: 125.861584
+  type: 'test'
+  ...
+# Subtest: different meal obligations retain genuine separate assessments and group-local Apply authority
+ok 72 - different meal obligations retain genuine separate assessments and group-local Apply authority
+  ---
+  duration_ms: 35.563083
+  type: 'test'
+  ...
+1..72
+# tests 72
+# suites 0
+# pass 72
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1595.783834

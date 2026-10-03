@@ -1,0 +1,11 @@
+{
+  "score": 94,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Charging controls add a full-width vehicle model and a compact two-column declaration grid.",
+    "Charging cards add modeled kWh, duration and direct-payment information within the existing source/review action row."
+  ],
+  "suggestions": [],
+  "reasoning": "The final 390px vehicle label remains readable and the 320px card keeps the established rounded green-and-white mobile sheet, short copy, icons and fixed actions. No horizontal overflow or clipped control is visible."
+}
