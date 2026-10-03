@@ -1,0 +1,107 @@
+{
+  "checkedAt": "2026-10-03T00:18:13.623Z",
+  "fixtureOnly": true,
+  "scope": "Served production controllers with TEST ONLY addresses, restaurants and unequal source-timed road legs. Meal intent, explicit duration, independently rechecked timing, device-local persistence and historical revocation; no real provider, availability, rating, navigation, GPS or phone acceptance.",
+  "sourceHashes": {
+    "public/app.js": "b9ecfbb38edfa78e2529a8bdbb6c87de53e58330feccf482f03ac65b5528d733",
+    "public/sw.js": "06164fe3e997e5cfc6ee2b534f253195121cafa8a101f9c46139faae288be134",
+    "public/trip-meals.mjs": "4cb82a2d13b01ec3b4c8e00c35cc61055536ae0fd6c98349a8fd9ce986cfb119",
+    "public/trip-schedule.mjs": "3add66e254acf036a634e58e5bcb0e65f3843975bc9db7faa0b57a421cb29d9c",
+    "public/trip-schedule-ui.mjs": "52ce9420017f4b71891da2661430a8eb2e52cc2239c96dc3fad25ba4e90172b7",
+    "public/meal-agenda-ui.mjs": "6e58a02684290e1902b05d42621ab96a879930d9d8ce0c8b19a10cbafb6d582a",
+    "public/meal-agenda-i18n.mjs": "6398eb9de57ae275b4d18daed0c5ea5094500364bb966a81b4f7a31474c1777d",
+    "public/meal-agenda.css": "a36a02e804bc65c9f69906b79e1a2f93462787fe86ab450cfa4fe5bf7eb23a47",
+    "public/meal-road-search-ui.mjs": "2d1813e2a9c2319e7b203a3b0ac88bcc2313d76cb0f51268609d79bd345b53d3",
+    "public/area-comparison-ui.mjs": "d27f81dcb953dfb3fb49c19f575f69e3fb6f742120a2d69878be28641e3dda4c",
+    "public/stay-comparison-ui.mjs": "42baa4ec292445a478da0175edaea92d8ca08dee41dca3c6a08ddc81ddca579d",
+    "public/stay-comparison-i18n.mjs": "b402e263a0bc8e9023e65dcb0d145f5619df8e377173a1069a6fbda688c4bf11",
+    "public/stay-comparison.css": "3dfbf6752daccf2a6709b8e64331d4a9392a8bd9ca214654bf7aa93f458bc315",
+    "public/trip-stops-ui.mjs": "00ad9edaae8d8a1046900455accb7d30b636a122dfcaf5b53cd0896516ac4091",
+    "public/route-drafts.mjs": "fb5d420ac670723886d05ee8c4550603318491eaf00046d569a43d964e6ae377",
+    "scripts/trip-meals-browser-check.mjs": "ba12901035a6356569798ce52306cb519bab7631258425bbbd071999fb8610f6"
+  },
+  "hashesMatch": true,
+  "checks": [
+    {
+      "name": "Timed source choice retains purpose and phone through exact access review",
+      "result": "pass",
+      "evidence": "A dated lunch source choice remains a reviewed candidate until exact match, legal entrance acknowledgement and the real driving-only comparison HTTP controller. The public phone remains usable; no stop is inserted automatically."
+    },
+    {
+      "name": "Explicit meal duration edits preserve reviewed driving evidence",
+      "result": "pass",
+      "evidence": "Zero and blank duration disable Add, with invalid field feedback. Correcting to 45 minutes retains focus and the exact comparison result, without any new provider, detour or routing request."
+    },
+    {
+      "name": "Duration gestures and responsive review en/1440",
+      "result": "pass",
+      "evidence": "The 44px numeric-input field accepts real pointer/keyboard edits, retains focus and the reviewed comparison at desktop and both phone widths without horizontal overflow."
+    },
+    {
+      "name": "Duration gestures and responsive review fr/390",
+      "result": "pass",
+      "evidence": "The 44px numeric-input field accepts real pointer/keyboard edits, retains focus and the reviewed comparison at desktop and both phone widths without horizontal overflow."
+    },
+    {
+      "name": "Duration gestures and responsive review fr/320",
+      "result": "pass",
+      "evidence": "The 44px numeric-input field accepts real pointer/keyboard edits, retains focus and the reviewed comparison at desktop and both phone widths without horizontal overflow."
+    },
+    {
+      "name": "Adding a meal seeds exact duration and independently assesses the source road",
+      "result": "pass",
+      "evidence": "One reviewed meal creates one stable break at the exact source coordinates, with phone and 45 minutes, while explicit zero meal cash remains zero. Rechecking unequal 90 + 315 minute source legs yields 12:30–13:15, fully inside the original dated 12:00–14:00 purpose."
+    },
+    {
+      "name": "Changed actual timetable revokes meal fit without searching",
+      "result": "pass",
+      "evidence": "Late departure reports outside-window, a 15-minute pause reports too-short, and missing duration reports unknown. All are local projections of the reviewed intent; restoring 45 minutes restores fits without any new source query."
+    },
+    {
+      "name": "Unknown sequential energy activity blocks meal fit",
+      "result": "pass",
+      "evidence": "A required transaction without a declared duration marks actual meal timing unknown. Explicitly removing that required transaction restores the zero-activity estimate without a provider request."
+    },
+    {
+      "name": "Planned meal status and timing action en/1440",
+      "result": "pass",
+      "evidence": "A compact dated timing badge and 44px edit action fit desktop and phone widths. A real unobstructed click opens and focuses this exact stop duration, with no coordinate labels or provider requests."
+    },
+    {
+      "name": "Planned meal status and timing action fr/390",
+      "result": "pass",
+      "evidence": "A compact dated timing badge and 44px edit action fit desktop and phone widths. A real unobstructed click opens and focuses this exact stop duration, with no coordinate labels or provider requests."
+    },
+    {
+      "name": "Planned meal status and timing action fr/320",
+      "result": "pass",
+      "evidence": "A compact dated timing badge and 44px edit action fit desktop and phone widths. A real unobstructed click opens and focuses this exact stop duration, with no coordinate labels or provider requests."
+    },
+    {
+      "name": "Saved meal purpose, pause and cash survive fresh-road reopen",
+      "result": "pass",
+      "evidence": "Serialization retains only the stable stop, exact point, declared date/window/minimum and duration. Source tokens and projected meal clocks are excluded; explicit zero and unknown cash stay distinct. Reopening online rechecks the road before reporting fit."
+    },
+    {
+      "name": "Historical offline road retains intent without a current fit claim",
+      "result": "pass",
+      "evidence": "Saved declared duration/window and unknown cash restore offline, while the meal status remains unknown and the road carries historical scope. A historical source never grants a fits badge."
+    },
+    {
+      "name": "Removing the exact stop prunes meal purpose and timing together",
+      "result": "pass",
+      "evidence": "Stop removal clears the bound meal note and duration. A fresh recheck/save stores empty sidecars rather than transferring the meal purpose to another location."
+    }
+  ],
+  "counts": {
+    "groups": 14,
+    "restaurantQueries": 1,
+    "roadQueries": 5,
+    "httpRequests": 15,
+    "paidCalls": 0,
+    "gpsCalls": 0
+  },
+  "externalBrowserResources": "blocked",
+  "physicalDevice": false,
+  "errors": []
+}

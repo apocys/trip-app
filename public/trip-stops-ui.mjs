@@ -16,7 +16,7 @@ function stopIcon(stop){
   return 'coffee';
 }
 /** Address confirmation creates a planned stop only. Reservations are user-reported local records. */
-export function createTripStops({container,t,getLanguage,getParty,getDepartureDate,getDailyHours=()=>6,getContinuousMinutes=()=>120,onChange,onFeedback,onShowOnMap=(_id)=>{}}) {
+export function createTripStops({container,t,getLanguage,getParty,getDepartureDate,getDailyHours=()=>6,getContinuousMinutes=()=>120,onChange,onFeedback,onShowOnMap=(_id)=>{},onPrepareBreak=(_stop,_next,_meal)=>true}) {
   let stops=[],draft={query:'',kind:'break',checkin:'',checkout:''},selectedPoint=null,pendingStay=null,lookup=null,lookupGeneration=0,matches=[],lookupStatus='',route=null,routeFingerprint=null,routingDirty=false,pauseInsertionIndex=null,pauseRouteKey='';
   const q=selector=>container.querySelector(selector);
   let selectedStopId=null;
@@ -95,10 +95,16 @@ export function createTripStops({container,t,getLanguage,getParty,getDepartureDa
     try{const candidate=plannedStop(selectedPoint,{phone:pendingStay?.phone??null,sourceUrl:pendingStay?.sourceUrl??selectedPoint.sourceUrl??null,party:pendingStay?.party??null});const next=addTripStop(stops,candidate,index);pauseInsertionIndex=null;pauseRouteKey='';draft={query:'',kind:'break',checkin:'',checkout:''};selectedPoint=null;pendingStay=null;matches=[];lookupStatus='';cancelLookup();stops=next;routingDirty=true;render(false);expand();onChange(getStops());onFeedback(t('tripStopAdded'));return true;}
     catch{onFeedback(t('tripStopInvalid'));return false;}
   }
-  function addBreak(candidate,{index=stops.length}={}){
+  function addBreak(candidate,{index=stops.length,meal=undefined}={}){
     const point=confirmedPoint(candidate?.point);if(candidate?.sandbox===true||!point){onFeedback(t('tripStopInvalid'));return false;}
     if(stops.length>=MAX_TRIP_STOPS){onFeedback(t('tripStopMax'));return false;}
-    try{const next=addTripStop(stops,plannedStop(point,{kind:'break',phone:candidate?.phone??null,sourceUrl:candidate?.sourceUrl??null}),index);changed(next);expand();return true;}catch{onFeedback(t('tripStopInvalid'));return false;}
+    let issuedId=null;
+    try{const added=plannedStop(point,{kind:'break',phone:candidate?.phone??null,sourceUrl:candidate?.sourceUrl??null}),next=addTripStop(stops,added,index);issuedId=added.id;if(onPrepareBreak(added,next,meal)!==true)throw new TypeError('Invalid break assumptions.');changed(next);expand();return true;}catch{
+      // Host rendering/notification can fail after publication. The inserted
+      // break is committed; reporting rejection would permit duplicate retry.
+      if(issuedId&&stops.some(stop=>stop.id===issuedId))return true;
+      onFeedback(t('tripStopInvalid'));return false;
+    }
   }
   function addStay(candidate,{index=stops.length}={}){
     if(!Number.isInteger(index)||index<0||index>stops.length){onFeedback(t('tripStopInvalid'));return false;}

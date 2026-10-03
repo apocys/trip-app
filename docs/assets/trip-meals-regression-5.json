@@ -1,0 +1,98 @@
+{
+  "checkedAt": "2026-10-03T00:17:44.723Z",
+  "browser": "Chromium",
+  "integration": "Isolated createApp TEST ONLY timetable/road/address fixtures; no physical device, traffic, live hotel access or booking",
+  "observations": [
+    {
+      "name": "No invented departure",
+      "result": "pass",
+      "evidence": "A precise road exposes timetable inputs but leaves departure time blank and gives no arrival or elapsed clock until the user sets it."
+    },
+    {
+      "name": "Explicit direct road clocks",
+      "result": "pass",
+      "evidence": "08:00 on 2 October in Europe/Paris plus the reported 6h30 road yields 14:30 and 6h30 elapsed; the departure date stays synchronized with the main plan."
+    },
+    {
+      "name": "Local assumptions preserve focus and avoid provider fanout",
+      "result": "pass",
+      "evidence": "Time/date/zone changes update clocks locally and preserve the edited time input; no API starts occur."
+    },
+    {
+      "name": "All pilot clock zones are explicit",
+      "result": "pass",
+      "evidence": "Paris, Madrid, London and UTC each render a named clock context and the expected direct route clock."
+    },
+    {
+      "name": "DST gaps and overlaps never pick a clock silently",
+      "result": "pass",
+      "evidence": "Paris and London missing/duplicated spring/autumn wall clocks each suppress arrival and expose the correct invalid or ambiguous issue."
+    },
+    {
+      "name": "Missing break assumptions propagate through the final leg",
+      "result": "pass",
+      "evidence": "Two explicit break points retain blank durations. An unknown first break prevents all later clocks even if a later duration is supplied. Setting 20 and 30 minutes produces 16:50 and 8h50 elapsed."
+    },
+    {
+      "name": "Explicit zero and bounded whole-minute breaks",
+      "result": "pass",
+      "evidence": "Zero is an explicit zero-minute assumption. Values above 1440 or fractional minutes remain unknown; 1440 is accepted and correctly advances the calendar day."
+    },
+    {
+      "name": "Wheel and malformed duration input cannot change assumptions",
+      "result": "pass",
+      "evidence": "Scrolling over the focused numeric-keyboard text field retains 45 minutes. Non-digit, negative, exponent and blank values clear arrival estimates instead of becoming a numeric assumption; each affected row renders exactly one validation message."
+    },
+    {
+      "name": "Timing sidecar follows identities and clears obsolete roads",
+      "result": "pass",
+      "evidence": "Reordered same-ID stops retain their own durations, removed stops are pruned, and a newly added stop gets no old timing. Every route-changing edit hides prior timetable outputs until source recheck."
+    },
+    {
+      "name": "Stay departure remains an explicit next-day assumption",
+      "result": "pass",
+      "evidence": "The stay arrival is estimated, while next departure stays blank until entered. A next-day 08:00 start and 30-minute break produce 15:00 the next day and 31h elapsed, including the assumed overnight interval."
+    },
+    {
+      "name": "Stay date and departure ordering conflicts suppress later clocks",
+      "result": "pass",
+      "evidence": "A next departure before arrival, departure outside the saved checkout date, or arrival outside check-in date keeps destination clocks unknown and exposes the relevant conflict."
+    },
+    {
+      "name": "Out-of-horizon next departure is safely rejected",
+      "result": "pass",
+      "evidence": "User-entered 2019 and 2101 stay departures suppress the valid destination estimate, expose invalid clock input, and generate no browser exception; correcting the field restores the estimate."
+    },
+    {
+      "name": "Source uncertainty and address edits cannot retain stale arrival",
+      "result": "pass",
+      "evidence": "Unsupported per-leg fields expose source uncertainty with no arrival. Editing an unconfirmed origin hides the old assessment; explicit confirmation and recheck restore clocks using retained user assumptions."
+    },
+    {
+      "name": "English/French phone, desktop and landscape visual checks",
+      "result": "pass",
+      "evidence": "Ten screenshots cover 320/390/530/1440 widths and phone landscape with reduced motion. Every timetable input/clear action has a reachable 44px target; the page has no horizontal overflow."
+    },
+    {
+      "name": "Saved assumptions restore offline with historical road scope",
+      "result": "pass",
+      "evidence": "The schedule sidecar stores only explicit inputs; offline reopen restores them and labels the road clocks historical. The current shell caches all four schedule assets and excludes API/data responses."
+    },
+    {
+      "name": "Older saved trips have no invented timings",
+      "result": "pass",
+      "evidence": "A saved trip without a schedule sidecar reopens with empty departure/break/stay assumptions and no destination clock."
+    },
+    {
+      "name": "Clear and sample separation",
+      "result": "pass",
+      "evidence": "Clear removes all explicit timing assumptions, focuses departure time and preserves the itinerary; sample planning shows no precise timetable."
+    },
+    {
+      "name": "No device or paid provider assumptions",
+      "result": "pass",
+      "evidence": "All roads/addresses are labelled fixtures, with no GPS or hotel/EV account requests and no uncaught runtime errors."
+    }
+  ],
+  "routeChecks": 10
+}

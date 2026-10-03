@@ -1,5 +1,6 @@
 import {icon} from './icons.mjs';
 import {normalizeTripStops,tripWaypointPoints} from './trip-stops.mjs';
+import {mealsForStops} from './trip-meals.mjs';
 import {normalizeTripSchedule} from './trip-schedule.mjs';
 import {normalizeTripExpenses,tripExpenseCosts,tripExpensesKnownSubtotal} from './trip-expenses.mjs';
 import {tripExpensesMessages} from './trip-expenses-i18n.mjs';
@@ -231,7 +232,7 @@ export function itineraryCompatibilityKey(plan){
  const ranking=clone(plan.journey.energy.ranking);if(cap===null)delete ranking.maxCashCostCents;
  return JSON.stringify({...expensePolicy(plan),origin:plan.snapshot.origin?.coordinates,destination:plan.snapshot.destination?.coordinates,vehicle:plan.journey.energy.vehicle,party:plan.journey.context.party,ranking,terminal:plan.journey.energy.terminal,departureDate:plan.journey.context.departureDate,departureTime:plan.journey.context.schedule.departureTime,timeZone:plan.journey.context.schedule.timeZone,rules:plan.journey.context.rules,initialContinuousDrivingSeconds:plan.journey.context.initialContinuousDrivingSeconds,initialDailyDrivingSeconds:plan.journey.context.initialDailyDrivingSeconds});
 }
-export function itineraryIdentity(plan){const cap=validateBudgetBinding(plan),journey=clone(plan.journey);if(basic(plan)){delete journey.road.quoteToken;if(cap===null)delete journey.context.totalBudgetCents;}else{delete journey.energy.quoteToken;if(cap===null)delete journey.energy.ranking.maxCashCostCents;}return JSON.stringify({...(basic(plan)?{mode:'roads-stays'}:{}),...(expensesOf(plan)?{expenses:expensesOf(plan)}:{}),journey,origin:plan.snapshot.origin.coordinates,destination:plan.snapshot.destination.coordinates,stays:plan.stays.map(row=>({...row,quote:row.quote===null?null:pick(row.quote,['hotelId','offerId','childAges','guestNationality'])}))});}
+export function itineraryIdentity(plan){const cap=validateBudgetBinding(plan),journey=clone(plan.journey);if(basic(plan)){delete journey.road.quoteToken;if(cap===null)delete journey.context.totalBudgetCents;}else{delete journey.energy.quoteToken;if(cap===null)delete journey.energy.ranking.maxCashCostCents;}return JSON.stringify({...(basic(plan)?{mode:'roads-stays'}:{}),...(expensesOf(plan)?{expenses:expensesOf(plan)}:{}),journey,...(Object.hasOwn(plan.snapshot,'meals')?{meals:mealsForStops(plan.snapshot.meals,plan.snapshot.stops)}:{}),origin:plan.snapshot.origin.coordinates,destination:plan.snapshot.destination.coordinates,stays:plan.stays.map(row=>({...row,quote:row.quote===null?null:pick(row.quote,['hotelId','offerId','childAges','guestNationality'])}))});}
 
 /** Captures source snapshots and opaque selections only in this session's memory. */
 export function captureItineraryPlan(current,selections={},options=[],{id='plan-1',now=Date.now()}={}){
@@ -263,7 +264,7 @@ export function captureItineraryPlan(current,selections={},options=[],{id='plan-
   expiry=Math.min(expiry,option.expiry);
   return {stopId:stop.id,quote:pick(option.quote,['quoteToken','hotelId','offerId','childAges','guestNationality'])};
  });
- return freeze({...(isBasic?{mode:'roads-stays'}:{}),...(expenses?{expenses}:{}),id,journey,snapshot:clone({...snapshot,stops}),settings:clone(current.settings),schedule:clone(current.schedule),energyDraft:clone(current.energyDraft),stays,expiry});
+ return freeze({...(isBasic?{mode:'roads-stays'}:{}),...(expenses?{expenses}:{}),id,journey,snapshot:clone({...snapshot,stops,...(Object.hasOwn(snapshot,'meals')?{meals:mealsForStops(snapshot.meals,stops)}:{})}),settings:clone(current.settings),schedule:clone(current.schedule),energyDraft:clone(current.energyDraft),stays,expiry});
 }
 
 export function itineraryComparisonRequest(plans,{requestTolls=false,now=Date.now(),online=true}={}){

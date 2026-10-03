@@ -383,3 +383,10 @@ The [meal agenda](MEAL-AGENDA.md) is implemented: dated lunch/dinner windows, al
 [Corridor discovery](MEAL-CORRIDOR.md) now provides direct agenda exploration of up to three source-timed areas, without a prerequisite single-area request. Run `scripts/meal-corridor-browser-check.mjs` with retained timed/nearby food, agenda, timetable and stop-selection suites. Check original listing expiry stops later starts, cancellation cannot restore choices, and each actual venue reaches explicit access review/Compare/Add. The existing restaurant configuration and shared process-local budgets remain unchanged.
 
 The actual three-area Paris → Lyon source check returned one unavailable and two empty groups. Select improved permitted source coverage and durable operations before pilot claims; credentials alone do not deliver venue hours/access/arrival/cash or full Easy/one-click orchestration. Google details, profile completion, atomic Apply, signed devices and hosting remain separate open stages. No account was activated.
+
+
+### Reviewed meal pauses — 3 October 2026
+
+[Meal intent and duration](TRIP-MEALS.md) now follow the exact reviewed restaurant into Add, save/reopen and retained plan Apply. Run `scripts/trip-meals-browser-check.mjs` plus timed/corridor/nearby food, agenda, timetable, selection and ordinary road/stay suites. Verify actual dated arrival after rerouting, sequential activity, changed windows/minimums, unknown clocks, exact point/ID preservation and user cash zero versus unknown. Meal metadata stays outside provider requests and quote storage. No extra source account or dependency is needed.
+
+Restaurant Add leaves the whole-trip meal expense unchanged. Approved dated venue hours/entrances and meal cash integration, meal-aware Easy/one-click orchestration, atomic whole-plan Apply, production source operations, Google details, signed devices and hosting remain open. No account or service was activated.

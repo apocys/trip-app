@@ -1,0 +1,15 @@
+{
+  "score": 94,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Acceptance fixtures block remote imagery; interactive roads and ordered pins are visible."
+  ],
+  "suggestions": [],
+  "reasoning": "The selected meal appears once, with short timing status and duration/map/alternatives actions. The reviewed duration field and access/phone controls fit the320pxsheet. Responsive clicks, focus and preserved evidence pass.",
+  "threshold": 90,
+  "thresholdPassed": true,
+  "next_actions": [],
+  "reference": "docs/assets/meal-corridor-phone-fr.png",
+  "generated": "work/trip-meals-browser/meal-planned-fr-390.png"
+}

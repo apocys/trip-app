@@ -9,6 +9,7 @@ function snapshot(){return {historical:false,origin:point('Paris',[2.3,48.8]),de
 const candidate={id:'one',point:place,phone:'+33123456789',sourceUrl:'https://example.com/area',listedDirection:'Vers Lyon',checkin:'2026-10-02',checkout:'2026-10-03',party:{adults:2,children:0,rooms:1}};
 function response(candidates,{kind='break'}={}){return {status:'ready',quoteExpiresAt:iso(START+9000),comparison:{scope:kind==='break'?'selected-breaks-driving-only':'selected-stays-driving-only',leastAddedDrivingCandidateId:candidates[0].id},results:candidates.map(row=>({candidateId:row.id,status:'ready',extraDistanceMeters:1000,extraDrivingSeconds:60,distanceMeters:20000,durationSeconds:1200,[kind==='break'?'drivingBeforeStopSeconds':'drivingBeforeStaySeconds']:500,[kind==='break'?'drivingAfterStopSeconds':'drivingAfterStaySeconds']:700,withinTimeLimit:true,fetchedAt:iso(START),source:snapshot().result.source}))};}
 test('break projection strips dates, guests and offers while sanitizing sourced contacts',()=>{assert.deepEqual(areaCandidate({...candidate,offerId:'secret'}),{point:place,phone:candidate.phone,sourceUrl:candidate.sourceUrl,listedDirection:'Vers Lyon'});for(const sourceUrl of ['javascript:alert(1)','https://example.com/?token=private'])assert.equal(areaCandidate({...candidate,sourceUrl}).sourceUrl,null);assert.equal(areaCandidate({...candidate,phone:'01 23'}).phone,null);assert.equal(areaCandidate({...candidate,listedDirection:'2.3,48.8'}).listedDirection,null);});
+const timedMeal={meal:'lunch',localDate:'2026-10-03',timeZone:'Europe/Paris',start:'12:00',end:'14:00',minimumMinutes:45};
 const mealIntent={outlet:'TEST ONLY Listed café',areaName:'TEST ONLY Service area',listedDirection:'Vers Lyon',sourceUrl:'https://example.com/area'};
 test('meal intent retains only listed outlet and area provenance, with no invented restaurant location or rating',()=>{
  const value=areaCandidate({...candidate,mealIntent:{...mealIntent,coordinates:[9,9],rating:5,phone:'+33111111111'}});assert.deepEqual(value.mealIntent,mealIntent);assert.deepEqual(value.point,place);assert.equal(value.phone,null);assert.equal(areaCandidate({...candidate,mealIntent:{...mealIntent,sourceUrl:'javascript:alert(1)'}}).mealIntent.sourceUrl,null);
@@ -18,17 +19,20 @@ test('break responses require generic stop fields, their own scope, ID bijection
 test('default stay responses and fields still work, and translations remain paired',()=>{const data=response([candidate],{kind:'stay'});assert.equal(stayResponseCurrent(data,[candidate],snapshot(),{now:START}),true);assert.equal(stayResultReady(data.results[0]),true);assert.deepEqual(Object.keys(areaComparisonMessages.en).sort(),Object.keys(areaComparisonMessages.fr).sort());assert.match(areaComparisonMessages.en.scope,/Entrance and travel direction unverified/);assert.match(areaComparisonMessages.fr.scope,/non vérifiés/);});
 
 class NodeStub {
- dataset={};attrs=new Map();value='';open=false;checked=false;type='text';textContent='';listeners=new Map();classList={add(){}};html='';
+ dataset={};attrs=new Map();value='';selectionStart=0;selectionEnd=0;open=false;checked=false;type='text';textContent='';listeners=new Map();classList={add(){}};html='';
  get innerHTML(){return this.html;}set innerHTML(value){this.html=value;}
+ matches(selector){return selector.split(',').some(key=>this.hasAttribute(key.slice(1,-1)));}
  getAttribute(key){return this.attrs.get(key)??null;}hasAttribute(key){return this.attrs.has(key);}setAttribute(key,value){this.attrs.set(key,value);}
- querySelectorAll(){return [];}querySelector(){return null;}contains(){return false;}closest(){return this;}focus(){}setSelectionRange(){}replaceChildren(){this.html='';}
+ querySelectorAll(){return [];}querySelector(){return null;}contains(){return false;}closest(){return this;}focus(){if(globalThis.document)globalThis.document.activeElement=this;}setSelectionRange(start,end){this.selectionStart=start;this.selectionEnd=end;}replaceChildren(){this.html='';}
  addEventListener(name,handler){this.listeners.set(name,handler);}removeEventListener(name,handler){if(this.listeners.get(name)===handler)this.listeners.delete(name);}
  emit(name,target){this.listeners.get(name)?.({target,preventDefault(){}});}
 }
 class InputStub extends NodeStub{}class SelectStub extends NodeStub{}class ButtonStub extends NodeStub{}class FormStub extends NodeStub{}
 class ContainerStub extends NodeStub {
  id='test-areas';nodes=new Map();headingsFocused=[];scrolls=[];scrollTop=100;closestSelector='';closest(selector){this.closestSelector=selector;return this;}getBoundingClientRect(){return {top:50};}scrollTo(options){this.scrolls.push(options);}
- set innerHTML(value){this.html=value;this.nodes.clear();for(const tag of value.match(/<(?:input|select|details|div|h4)\b[^>]*>/g)??[]){const heading=/data-area-result-heading="([^"]+)"/.exec(tag)?.[1];if(heading){const node=new NodeStub();node.focus=options=>this.headingsFocused.push({id:heading,options});node.getBoundingClientRect=()=>({top:800});this.nodes.set(`[data-area-result-heading="${heading}"]`,node);continue;}const key=/\b(data-stay-(?:query|limit|insertion|panel|status))\b/.exec(tag)?.[1];if(!key)continue;const node=tag.startsWith('<input')?new InputStub():tag.startsWith('<select')?new SelectStub():new NodeStub();node.value=/value="([^"]*)"/.exec(tag)?.[1]??'0';node.open=/\sopen(?:\s|>)/.test(tag);this.nodes.set(`[${key}]`,node);}}
+ contains(node){return [...this.nodes.values()].includes(node);}
+ querySelectorAll(selector){return [...this.nodes.values()].filter(node=>selector==='[data-stay-focus]'?node.hasAttribute('data-stay-focus'):false);}
+ set innerHTML(value){this.html=value;this.nodes.clear();for(const tag of value.match(/<(?:input|select|details|div|h4)\b[^>]*>/g)??[]){const heading=/data-area-result-heading="([^"]+)"/.exec(tag)?.[1];if(heading){const node=new NodeStub();node.focus=options=>this.headingsFocused.push({id:heading,options});node.getBoundingClientRect=()=>({top:800});this.nodes.set(`[data-area-result-heading="${heading}"]`,node);continue;}const meal=/data-area-meal-minutes="([^"]+)"/.exec(tag)?.[1];if(meal){const node=new InputStub();node.dataset.areaMealMinutes=meal;node.value=/value="([^"]*)"/.exec(tag)?.[1]??'';node.setAttribute('data-stay-focus',`meal-${meal}`);this.nodes.set(`[data-area-meal-minutes="${meal}"]`,node);continue;}const key=/\b(data-stay-(?:query|limit|insertion|panel|status))\b/.exec(tag)?.[1];if(!key)continue;const node=tag.startsWith('<input')?new InputStub():tag.startsWith('<select')?new SelectStub():new NodeStub();node.value=/value="([^"]*)"/.exec(tag)?.[1]??'0';node.open=/\sopen(?:\s|>)/.test(tag);this.nodes.set(`[${key}]`,node);}}
  get innerHTML(){return this.html;}querySelector(selector){return this.nodes.get(selector)??null;}
 }
 const settle=async()=>{for(let n=0;n<12;n++)await Promise.resolve();};
@@ -67,4 +71,38 @@ for(const kind of ['stay','break'])test(`${kind} pagehide cancels held compariso
 
 test('desktop break result scrolls the actual sidebar rather than unbounded trip-sheet content',async context=>{
  const h=harness(context);h.events.innerWidth=1440;await selectPrepared(h);await h.submit('compare');assert.equal(h.container.closestSelector,'.journey-sidebar');assert.equal(h.container.scrolls.length,1);
+});
+
+test('timed meal projection is strict and keeps exact POI contact separate from listed outlet intent',()=>{
+ assert.deepEqual(areaCandidate({...candidate,timedMeal}).timedMeal,timedMeal);
+ assert.equal(areaCandidate({...candidate,timedMeal}).phone,candidate.phone);
+ for(const value of [{...timedMeal,minimumMinutes:0},{...timedMeal,extra:true},{...timedMeal,localDate:'2026-02-30'}])assert.equal(areaCandidate({...candidate,timedMeal:value}).timedMeal,undefined);
+});
+test('exact timed restaurant transfers editable declared duration without changing the driving body',async context=>{
+ const h=harness(context);await selectPrepared(h,{...candidate,timedMeal});assert.match(h.container.html,/data-area-meal-minutes=/);assert.match(h.container.html,/12:00.*14:00/);assert.match(h.container.html,/href="tel:\+33123456789"/);await h.submit('compare');
+ const body=JSON.parse(h.calls[0].options.body);assert.deepEqual(Object.keys(body).sort(),['candidates','insertionAfterStop','maxExtraMinutes','quoteToken','routeId']);assert.deepEqual(body.candidates,[{id:h.selectedId(),point:place}]);
+ const input=new InputStub();input.dataset.areaMealMinutes=h.selectedId();input.value='60';h.container.emit('input',input);assert.match(h.container.html,/data-stay-pick/);assert.equal(h.calls.length,1);h.click('stayAdd',h.selectedId());
+ assert.deepEqual(h.added[0],{value:{point:place,phone:candidate.phone,sourceUrl:candidate.sourceUrl},position:{index:0,meal:{intent:timedMeal,durationMinutes:60}}});
+});
+test('invalid meal duration disables and guards Add while preserving checked driving',async context=>{
+ const h=harness(context);await selectPrepared(h,{...candidate,timedMeal});await h.submit('compare');const id=h.selectedId();
+ for(const value of ['', '0','14','181','30.5','3e1',' 30','+30','NaN']){const input=new InputStub();input.dataset.areaMealMinutes=id;input.value=value;h.container.emit('input',input);assert.match(h.container.html,/data-stay-add="[^" ]+" disabled/);assert.match(h.container.html,/data-area-meal-invalid/);assert.match(h.container.html,/data-stay-pick/);h.click('stayAdd',id);assert.equal(h.added.length,0);assert.equal(h.calls.length,1);}
+ const input=new InputStub();input.dataset.areaMealMinutes=id;input.value='15';h.container.emit('input',input);h.click('stayAdd',id);assert.equal(h.added[0].position.meal.durationMinutes,15);
+});
+test('timed intent cannot follow a name-only or different exact point geocoder match',async context=>{
+ const h=harness(context);h.controller.prepareBreak({name:'Restaurant',query:place.label,phone:candidate.phone,timedMeal});h.setGeocodes([place]);await h.submit('search');h.click('stayMatch','0');h.acknowledge();await h.submit('compare');h.click('stayAdd',h.selectedId());assert.deepEqual(h.added[0].position,{index:0});
+ h.controller.prepareBreak({...candidate,timedMeal});h.setGeocodes([point('Other address',[4.81,47.02])]);await h.submit('search');h.click('stayMatch','0');h.acknowledge();await h.submit('compare');h.click('stayAdd',h.selectedId());assert.deepEqual(h.added[1].position,{index:0});
+});
+test('explicit unchanged civic address binds timed intent but an edited query clears it',async context=>{
+ const h=harness(context);h.controller.prepareBreak({address:place.label,phone:candidate.phone,timedMeal});h.setGeocodes([place]);await h.submit('search');h.click('stayMatch','0');h.acknowledge();await h.submit('compare');h.click('stayAdd',h.selectedId());assert.deepEqual(h.added[0].position.meal,{intent:timedMeal,durationMinutes:45});
+});
+
+test('duration input preserves its focus and selection without discarding road evidence',async context=>{
+ const h=harness(context);await selectPrepared(h,{...candidate,timedMeal});await h.submit('compare');const id=h.selectedId(),input=h.container.querySelector(`[data-area-meal-minutes="${id}"]`);input.focus();input.value='75';input.setSelectionRange(1,2);h.container.emit('input',input);const replacement=h.container.querySelector(`[data-area-meal-minutes="${id}"]`);assert.equal(document.activeElement,replacement);assert.equal(replacement.value,'75');assert.deepEqual([replacement.selectionStart,replacement.selectionEnd],[1,2]);assert.match(h.container.html,/data-stay-pick/);assert.equal(h.calls.length,1);
+});
+test('timed intent does not attach to a different label at the same coordinates',async context=>{
+ const h=harness(context);h.controller.prepareBreak({...candidate,timedMeal});h.setGeocodes([point('Different restaurant',place.coordinates)]);await h.submit('search');h.click('stayMatch','0');h.acknowledge();await h.submit('compare');h.click('stayAdd',h.selectedId());assert.deepEqual(h.added[0].position,{index:0});
+});
+test('edited civic query removes pending timed intent before a new lookup',async context=>{
+ const h=harness(context);h.controller.prepareBreak({address:place.label,timedMeal});const input=h.container.querySelector('[data-stay-query]');input.value='Different restaurant address';input.setAttribute('data-stay-query','');h.container.emit('input',input);h.setGeocodes([place]);await h.submit('search');h.click('stayMatch','0');h.acknowledge();await h.submit('compare');h.click('stayAdd',h.selectedId());assert.deepEqual(h.added[0].position,{index:0});
 });

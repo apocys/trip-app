@@ -25,3 +25,5 @@ A [single actual Paris → Lyon development probe](assets/meal-corridor-public-p
 ## Remaining stages
 
 Production restaurant discovery still defaults off and needs approved endpoint operations, rights/privacy review and durable distributed limits; see [Hermes](HERMES-HANDOFF.md). Broader permitted supply is needed for sparse motorway areas. Dated venue evidence, actual arrival fit, meal intent/duration/cash propagation, saved meal/vehicle profiles, full Easy/one-click discovery and assessment, and atomic reviewed Apply remain open. Google ratings follow the separate permitted-display path in [the experience roadmap](EXPERIENCE-ROADMAP.md). Signed phones and production hosting remain separate gates. No production service or paid account was activated.
+
+The [reviewed meal-pause stage](TRIP-MEALS.md) now preserves dated meal intent and the traveller’s reviewed duration through insertion and saved/retained plans, then checks timing from a freshly recalculated road. Venue hours/access/cost and complete orchestration remain open.

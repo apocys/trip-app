@@ -1,6 +1,7 @@
 import {icon} from './icons.mjs';
 import {restaurantCards} from './restaurant-cards.mjs';
 import {restaurantBreakCandidate} from './restaurant-search.mjs';
+import {mealIntentFromArea} from './trip-meals.mjs';
 import {mealRoadContext,mealAreaReplyValid,mealRestaurantsReplyValid,mealCorridorReplyValid} from './meal-road-search.mjs';
 import {mealRoadSearchMessages} from './meal-road-search-i18n.mjs';
 import {hydrateMilo,setMiloState,releaseMilo} from './motion.mjs';
@@ -86,7 +87,7 @@ export function createMealRoadSearch({container,getLanguage,getSnapshot,getSched
   if(target.hasAttribute('data-meal-road-cancel')){const corridorSearch=phase==='corridor';clear('cancelled');render();q(corridorSearch?'[data-meal-road-corridor]':'[data-meal-road-find]')?.focus();return;}
   if(target.closest('.restaurant-card')&&(target.dataset.restaurantChoose||target.dataset.restaurantMap||target instanceof HTMLAnchorElement)&&!valid()){event.preventDefault();clear('expired');render();return;}
   const item=activeResult()?.candidates.find(row=>row.id===(target.dataset.restaurantChoose??target.dataset.restaurantMap));if(!item||!valid())return;
-  if(target.dataset.restaurantChoose){const point=restaurantBreakCandidate(item);if(point&&(getSnapshot()?.stops?.length??0)<8){selectedId=item.id;onChoose(point);}}
+  if(target.dataset.restaurantChoose){const point=restaurantBreakCandidate(item);if(point&&(getSnapshot()?.stops?.length??0)<8){const area=corridor?corridor.areas[activeAreaIndex]:areaReply.area;let timedMeal;try{timedMeal=mealIntentFromArea(area);}catch{return;}selectedId=item.id;onChoose({...point,timedMeal});}}
   else if(target.dataset.restaurantMap){selectedId=item.id;onShowMap(`meal-food:${item.id}`);}
  });
  return {sync:render,searchWindow:search,searchCorridor,cancel(){clear('cancelled');render();},destroy(){clear();releaseMilo(container);}};

@@ -308,3 +308,13 @@ test('a held one-plan assessment aborts after profile edits or expiry and ignore
   assert.doesNotMatch(container.innerHTML,/data-itinerary-toll-status/);assert.doesNotMatch(container.innerHTML,/Compared cash estimate/);assert.deepEqual(ui.getPlans(),captured);assert.equal(state.calls.length,1);
  });
 });
+
+
+function mealCurrent(){const value=current(),stop=value.snapshot.stops[0];stop.kind='break';stop.checkin=null;stop.checkout=null;stop.party=null;value.schedule.stops[0].breakMinutes=45;value.schedule.stops[0].nextDepartureLocal=null;value.journey.context.restSeconds=[];value.snapshot.meals={version:1,meals:[{stopId:stop.id,point:structuredClone(stop.point),intent:{meal:'lunch',localDate:'2026-10-02',timeZone:'Europe/Paris',start:'12:00',end:'14:00',minimumMinutes:30}}]};return value;}
+test('captured meal purpose stays immutable, distinguishes plans and remains outside server requests',()=>{
+ const value=mealCurrent(),a=capture(value);assert.deepEqual(a.snapshot.meals,value.snapshot.meals);value.snapshot.meals.meals[0].intent.end='15:00';const b=capture(value,'other');assert.notEqual(itineraryIdentity(a),itineraryIdentity(b));assert.equal(a.snapshot.meals.meals[0].intent.end,'14:00');const body=itineraryComparisonRequest([a],{now});assert.equal(body.candidates[0].journey.context.meals,undefined);assert.equal(body.candidates[0].meals,undefined);
+});
+test('capturing a prepared alternative prunes replaced meal points and rejects hidden sidecar fields',()=>{
+ const value=mealCurrent();value.snapshot.meals.meals[0].point.coordinates[0]+=1;assert.deepEqual(capture(value).snapshot.meals,{version:1,meals:[]});
+ const bad=mealCurrent();bad.snapshot.meals.meals[0].intent.quoteToken='private';assert.throws(()=>capture(bad));
+});

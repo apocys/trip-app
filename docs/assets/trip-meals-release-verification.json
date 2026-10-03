@@ -1,0 +1,125 @@
+{
+  "checkedAt": "2026-10-03T00:21:30.474Z",
+  "fixtureOnly": true,
+  "nodeTests": 1346,
+  "browserGroups": 119,
+  "reports": [
+    {
+      "report": "docs/assets/trip-meals-verification.json",
+      "checkedAt": "2026-10-03T00:18:13.623Z",
+      "groups": 14,
+      "sourceHashesVerified": 16,
+      "scope": "Served production controllers with TEST ONLY addresses, restaurants and unequal source-timed road legs. Meal intent, explicit duration, independently rechecked timing, device-local persistence and historical revocation; no real provider, availability, rating, navigation, GPS or phone acceptance.",
+      "counts": {
+        "groups": 14,
+        "restaurantQueries": 1,
+        "roadQueries": 5,
+        "httpRequests": 15,
+        "paidCalls": 0,
+        "gpsCalls": 0
+      }
+    },
+    {
+      "report": "docs/assets/trip-meals-regression-1.json",
+      "checkedAt": "2026-10-03T00:19:56.984Z",
+      "groups": 18,
+      "sourceHashesVerified": 24,
+      "scope": "Served production controllers and actual corridor orchestration with TEST ONLY timed road/address/restaurant adapters. Real paced serial starts, held cancellation and original source clocks. External pages and imagery blocked; no live venue, review score, opening, menu, cost, booking, device or navigation acceptance.",
+      "counts": {
+        "groups": 18,
+        "restaurantQueries": 47,
+        "roadQueries": 5,
+        "httpRequests": 40,
+        "paidCalls": 0,
+        "gpsCalls": 0
+      }
+    },
+    {
+      "report": "docs/assets/trip-meals-regression-2.json",
+      "checkedAt": "2026-10-03T00:19:09.073Z",
+      "groups": 18,
+      "sourceHashesVerified": 22,
+      "scope": "Served production controllers with TEST ONLY source-timed step geometry, address and restaurant adapters. External imagery/pages blocked; no live venue, rating, opening, dietary, booking, device or navigation acceptance.",
+      "counts": {
+        "groups": 18,
+        "restaurantQueries": 15,
+        "roadQueries": 7,
+        "httpRequests": 50,
+        "paidCalls": 0,
+        "gpsCalls": 0
+      }
+    },
+    {
+      "report": "docs/assets/trip-meals-regression-3.json",
+      "checkedAt": "2026-10-03T00:17:46.112Z",
+      "groups": 18,
+      "sourceHashesVerified": 18,
+      "scope": "Served production controllers with isolated TEST ONLY restaurant, address and road adapters. Google/contact links inspected without requesting external pages. No actual provider imagery, venue hours, Google ratings, booking, device or navigation acceptance.",
+      "counts": {
+        "groups": 18,
+        "restaurantQueries": 16,
+        "roadQueries": 5,
+        "httpRequests": 37,
+        "paidCalls": 0,
+        "gpsCalls": 0
+      }
+    },
+    {
+      "report": "docs/assets/trip-meals-regression-4.json",
+      "checkedAt": "2026-10-03T00:18:57.480Z",
+      "groups": 16,
+      "sourceHashesVerified": 11,
+      "scope": "Production controllers with isolated TEST ONLY address/road fixtures; external search URLs verified without requesting Google content. No actual food, hours, Google ratings, booking or device acceptance."
+    },
+    {
+      "report": "docs/assets/trip-meals-regression-5.json",
+      "checkedAt": "2026-10-03T00:17:44.723Z",
+      "groups": 18,
+      "sourceHashesVerified": 0,
+      "scope": "Isolated createApp TEST ONLY timetable/road/address fixtures; no physical device, traffic, live hotel access or booking"
+    },
+    {
+      "report": "docs/assets/trip-meals-regression-6.json",
+      "checkedAt": "2026-10-03T00:18:18.519Z",
+      "groups": 7,
+      "sourceHashesVerified": 7,
+      "scope": "Served Chromium acceptance: real pilot directory text, synthetic road/address/station adapters, external imagery blocked. No Google API, booking, meal-window matching, profile presets or physical phone claim."
+    },
+    {
+      "report": "docs/assets/trip-meals-regression-7.json",
+      "groups": 10,
+      "sourceHashesVerified": 25,
+      "scope": "Unmodified actual createApp/index/app.js through ordinary no-energy UI; actual registry-backed roads-and-stays finite comparison with local synthetic suppliers; energy/cash/feasibility unknown and no winner",
+      "counts": {
+        "groups": 10,
+        "tollQueries": 0,
+        "evQueries": 0,
+        "hotelSupplierQueries": 1,
+        "geographyRoadQueries": 3,
+        "geocoderQueries": 5,
+        "itineraryComparisons": 2,
+        "hotelDetailQueries": 0,
+        "blockedExternalImageryRequests": 186,
+        "gpsRequests": 0
+      }
+    }
+  ],
+  "typecheck": "pass",
+  "lintFiles": 307,
+  "build": "pass",
+  "diffCheck": "pass",
+  "preview": {
+    "shellVersion": 85,
+    "shellAssets": 127,
+    "servedFilesMatch": true,
+    "privateModules": "404",
+    "productionReady": false
+  },
+  "productionPreflight": {
+    "upstreamHealth": "not-probed",
+    "restaurantsEnabled": false,
+    "productionReady": false
+  },
+  "physicalDevice": false,
+  "liveVenueAcceptance": false
+}

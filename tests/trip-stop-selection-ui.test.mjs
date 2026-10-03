@@ -15,12 +15,13 @@ function parse(html){const nodes=[];let card=null,editor=null;for(const match of
 class ContainerStub extends NodeStub {set innerHTML(value){this.html=value;this.children=parse(value);}get innerHTML(){return this.html;}}
 const stop=(id,label='12 rue des Voyageurs, Beaune')=>({id,point:{label,coordinates:[4.8,47.02]},kind:'break',reservation:'planned',checkin:null,checkout:null,phone:'+33123456789',sourceUrl:'https://example.com/area',party:null});
 const stay=()=>({...stop('night'),kind:'stay',checkin:'2026-10-02',checkout:'2026-10-03',party:{adults:2,children:0,rooms:1}});
-function harness(context,{callback=true,reduced=false}={}){
+function harness(context,{callback=true,reduced=false,onPrepareBreak=undefined,onChange=undefined}={}){
  const names=['Element','HTMLInputElement','HTMLSelectElement','HTMLButtonElement','HTMLFormElement','matchMedia','fetch','confirm'],original=new Map(names.map(name=>[name,Object.getOwnPropertyDescriptor(globalThis,name)])),calls=[],changes=[],feedback=[],container=new ContainerStub();let language='en';
  for(const [name,value]of Object.entries({Element:NodeStub,HTMLInputElement:InputStub,HTMLSelectElement:SelectStub,HTMLButtonElement:ButtonStub,HTMLFormElement:FormStub,matchMedia:()=>({matches:reduced}),fetch:()=>{throw new Error('Unexpected network access');},confirm:()=>{throw new Error('Unexpected reservation prompt');}}))Object.defineProperty(globalThis,name,{configurable:true,writable:true,value});
  context.after(()=>{for(const [name,descriptor]of original)if(descriptor)Object.defineProperty(globalThis,name,descriptor);else delete globalThis[name];});
  const options={container,t:key=>tripStopsMessages[language][key],getLanguage:()=>language,getParty:()=>({adults:2,children:0,rooms:1}),getDepartureDate:()=> '2026-10-02',onChange:value=>changes.push(value),onFeedback:value=>feedback.push(value)};
  if(callback)options.onShowOnMap=id=>calls.push(id);
+ if(onPrepareBreak)options.onPrepareBreak=onPrepareBreak;if(onChange)options.onChange=onChange;
  const ui=createTripStops(options),card=id=>container.querySelectorAll('[data-trip-stop-id]').find(node=>node.dataset.tripStopId===id),button=id=>container.querySelectorAll('[data-trip-stop-map]').find(node=>node.dataset.tripStopMap===id);
  return {ui,container,calls,changes,feedback,card,button,setLanguage:value=>{language=value;}};
 }
@@ -33,3 +34,22 @@ test('select, focus and clear leave all unsaved stop and stay inputs and editor 
 test('render retains stable selection and unsaved drafts across translation and reorder',context=>{const h=harness(context);h.ui.setStops([stay(),stop('break')]);h.ui.selectStop('night');h.container.querySelector('[data-trip-stop-query]').value='Unfinished search';const editor=h.container.querySelector('[data-trip-stay-details]');editor.open=true;editor.querySelector('[data-trip-stay-field="adults"]').value='4';h.setLanguage('fr');h.ui.render();assert.equal(h.card('night').getAttribute('data-selected'),'true');assert.equal(h.container.querySelector('[data-trip-stop-query]').value,'Unfinished search');assert.equal(h.container.querySelector('[data-trip-stay-details]').open,true);assert.equal(h.container.querySelector('[data-trip-stay-details]').querySelector('[data-trip-stay-field="adults"]').value,'4');const move=h.container.querySelectorAll('[data-trip-stop-move]').find(node=>node.dataset.tripStopMove==='night'&&node.dataset.direction==='1');h.container.emit('click',move);assert.deepEqual(h.ui.getStops().map(row=>row.id),['break','night']);assert.equal(h.card('night').getAttribute('data-selected'),'true');assert.equal(h.changes.length,1);assert.deepEqual(h.calls,[]);});
 test('stale removed buttons and unknown IDs cannot select, open, focus or invoke map',context=>{const h=harness(context);h.ui.setStops([stop('one'),stop('two')]);h.ui.selectStop('one');const stale=h.button('one');h.ui.setStops([stop('two')]);const panel=h.container.querySelector('[data-trip-stops-panel]');assert.equal(h.card('two').getAttribute('data-selected'),'false');for(const id of ['one','missing','',null,1]){assert.equal(h.ui.focusStop(id),false);assert.equal(h.ui.selectStop(id),false);}h.container.emit('click',stale);assert.equal(panel.open,false);assert.deepEqual(h.calls,[]);assertUnchanged(h,[stop('two')]);h.ui.selectStop('two');h.ui.setStops([]);h.ui.setStops([stop('two')]);assert.equal(h.card('two').getAttribute('data-selected'),'false');});
 test('stable IDs with quotes are matched as data values without selector interpolation',context=>{const h=harness(context),id='stop"[id=other]';h.ui.setStops([stop(id),stop('other')]);assert.equal(h.ui.focusStop(id),true);assert.equal(h.card(id).getAttribute('data-selected'),'true');h.container.emit('click',h.button(id));assert.deepEqual(h.calls,[id]);assertUnchanged(h,[stop(id),stop('other')]);});
+
+
+test('break preparation receives the exact new ID before publication and rejects without side effects',context=>{
+ const prepared=[],meal={intent:{meal:'lunch'},durationMinutes:45};let accepted=false;
+ const h=harness(context,{onPrepareBreak:(added,next,declaration)=>{assert.deepEqual(h.ui.getStops(),[]);prepared.push({added,next,declaration});return accepted;}});
+ const candidate={point:stop('source').point,phone:'+33123456789',sourceUrl:'https://example.com/area'};
+ assert.equal(h.ui.addBreak(candidate,{meal}),false);assert.deepEqual(h.ui.getStops(),[]);assert.equal(h.changes.length,0);assert.equal(prepared.length,1);assert.deepEqual(prepared[0].next[0],prepared[0].added);assert.deepEqual(prepared[0].declaration,meal);
+ accepted=true;assert.equal(h.ui.addBreak(candidate,{meal}),true);assert.equal(h.changes.length,1);assert.equal(h.ui.getStops()[0].id,prepared[1].added.id);assert.equal(h.ui.getStops()[0].phone,candidate.phone);assert.deepEqual(Object.keys(h.ui.getStops()[0]),['id','point','kind','reservation','checkin','checkout','phone','sourceUrl','party']);
+});
+test('invalid insertion and full capacity do not invoke break preparation',context=>{
+ let prepared=0;const h=harness(context,{onPrepareBreak:()=>{prepared++;return true;}}),candidate={point:stop('source').point};
+ assert.equal(h.ui.addBreak(candidate,{index:1}),false);assert.equal(prepared,0);
+ h.ui.setStops(Array.from({length:8},(_,index)=>stop('existing-'+index)));assert.equal(h.ui.addBreak(candidate),false);assert.equal(prepared,0);assert.equal(h.ui.getStops().length,8);assert.equal(h.changes.length,0);
+});
+
+test('a published break remains successful when host notification throws',context=>{
+ let preparedId=null;const h=harness(context,{onPrepareBreak:added=>{preparedId=added.id;return true;},onChange:()=>{throw new Error('TEST ONLY notification failure');}});
+ assert.equal(h.ui.addBreak({point:stop('source').point}),true);assert.equal(h.ui.getStops().length,1);assert.equal(h.ui.getStops()[0].id,preparedId);assert.deepEqual(h.feedback,[]);
+});
