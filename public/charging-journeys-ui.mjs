@@ -58,6 +58,7 @@ export function createChargingJourneys({container,t:translate=name=>'',getLangua
   onChange();
  }
  function getAutomaticSelection(){if(destroyed)return {status:'unavailable',reason:'changed'};capture();return result(check());}
+ function getReviewKey(){capture();check();return key({records,selected:[...selected],declarations,lost,busy,destroyed});}
  function setEvResult(data){if(destroyed)return;capture();check();const next=retainEvEnergyResults(records,data);records=next;if(data?.status==='ready'&&next.some(row=>row.sessionToken===data.sessionToken))busy=false;render();}
  function setBusy(value){if(destroyed||busy===Boolean(value))return;busy=Boolean(value);render();}
  function change(event){const node=event.target;if(!(node instanceof HTMLInputElement)||node.disabled||busy||!['source','compatible','eligible'].some(name=>node.hasAttribute('data-charging-journeys-'+name)))return;capture();const value=check();
@@ -70,5 +71,5 @@ export function createChargingJourneys({container,t:translate=name=>'',getLangua
  function toggle(event){if(event.target===container.querySelector('[data-charging-journeys-panel]'))open=event.target.open;}
  function clearAuthority(event){lost ||= selected.size>0;selected.clear();declarations={};records=[];status=event?.type==='offline'?'offline':'changed';render({captureInputs:false});}
  container.addEventListener('change',change);container.addEventListener('input',input);container.addEventListener('click',click);container.addEventListener('toggle',toggle,true);globalThis.addEventListener?.('offline',clearAuthority);globalThis.addEventListener?.('pagehide',clearAuthority);render();
- return {render,setEvResult,setBusy,getAutomaticSelection,refreshSelection:render,syncSelection:render,destroy(){destroyed=true;clearTimeout(expiryTimer);container.removeEventListener('change',change);container.removeEventListener('input',input);container.removeEventListener('click',click);container.removeEventListener('toggle',toggle,true);globalThis.removeEventListener?.('offline',clearAuthority);globalThis.removeEventListener?.('pagehide',clearAuthority);records=[];selected.clear();container.replaceChildren();}};
+ return {render,setEvResult,setBusy,getAutomaticSelection,getReviewKey,refreshSelection:render,syncSelection:render,destroy(){destroyed=true;clearTimeout(expiryTimer);container.removeEventListener('change',change);container.removeEventListener('input',input);container.removeEventListener('click',click);container.removeEventListener('toggle',toggle,true);globalThis.removeEventListener?.('offline',clearAuthority);globalThis.removeEventListener?.('pagehide',clearAuthority);records=[];selected.clear();container.replaceChildren();}};
 }

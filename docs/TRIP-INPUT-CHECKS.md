@@ -1,0 +1,25 @@
+# Guided trip input checks
+
+**Check energy & timing / Vérifier énergie et horaires** opens a compact local review on a precise source road. This is the input-review stage of Easy planning; fresh source preparation and a complete one-click trip remain on the [experience roadmap](EXPERIENCE-ROADMAP.md).
+
+For each departure, the traveller reviews the chosen date/timezone and party, departure time, starting energy, and driving since the last break and overnight rest. Blank driving history is not zero. Saved vehicle declarations remain editable in a disclosure; missing or invalid values expand it. Explicit profile reuse remains separate and clears starting energy/source confirmations as before. Trip checks never infer compatibility, alter a reservation or copy a source price into a manual offer.
+
+The deliberate **Find trip options** action validates detached energy and schedule declarations before updating either controller. If local inputs and the original automatic source/overnight prerequisites are ready, it starts the existing complete candidate assessment. Otherwise it saves valid global declarations and offers a targeted action for stop timing, purchases/windows, selected fuel/charging choices, stays or expenses. Existing detailed controls retain ownership of those assumptions. Results still require separate review and Apply; unknown full costs cannot become a complete-cost recommendation.
+
+## Authority and preservation
+
+`tripInputReview` reuses the source-road identity, independent energy and joint projectors, schedule normalization and local-time resolver. Independent diagnostics ensure a missing rest/history declaration cannot hide missing capacity or energy. Joint break activity uses the existing canonical zero base activity while rest remains in the schedule. It does not substitute invented valid values to reach another validator.
+
+`prepareTripInputReview` accepts only the whitelisted energy scalar strings and departure clock, sets joint planning explicitly, and rejects invalid globals or departure time. It preserves the original offers, quantities, compatibility/eligibility flags, stop IDs/points, meals, dates, party, prices, windows and source deadlines. Valid missing stop timings/source choices can remain for the detailed-control handoff. Source/global-clock checks use the same injected clock; neither helper makes requests or writes storage.
+
+The modal binds to the complete current input and exact raw fuel/EV source choices and declarations, normalized pools, plus the overnight-controller revision. Edits, late source choices, offline state or expiry prevent stale Save/Find. Raw collector fingerprints detect edits even when an incomplete profile produces the same unavailable normalized pool. A final input/source/deadline check follows synchronous validation immediately before Save. Cancel leaves the current declarations intact and returns keyboard focus to a connected entry control. Local values survive error/language rerender within the current review. Reopen is required after a changed trip; the dialog never silently rebases an edited draft onto new source evidence.
+
+**Inputs ready for assessment** means local declarations are usable. The private kernel still owns battery/reserve sufficiency, source quantities, inventory comparability, driving resets, dated arrivals, meal fit, check-in/rest feasibility and full cash coverage. Unknown finite purchase activity and ordinary timetable chronology remain diagnostics where the assessment can choose a purchase; the review must not reject a legitimate variant solely because a single pre-assessment clock is unknown.
+
+## Acceptance
+
+Current [release evidence](assets/trip-input-review-release-verification.json): 1,439 Node tests, 68 served browser groups, typecheck/source hygiene/build, 47 recorded source hashes and all 131 v91 shell assets pass. The new [28-group review proof](assets/trip-input-review-verification.json) includes actual assessment/Apply and source/meal/reservation preservation; final [visual verdict](assets/trip-input-review-visual-verdict.json) is94/pass.
+
+Run `node --test tests/trip-input-review.test.mjs tests/trip-input-review-ui.test.mjs tests/fuel-journeys-ui.test.mjs tests/charging-journeys-ui.test.mjs tests/overnight-journeys-ui.test.mjs` and `scripts/trip-input-review-browser-check.mjs` using the existing Playwright runtime. Retain zero-night and overnight fuel/EV regressions. Check empty versus explicit zero, numeric relationships, saved-profile reuse, DST gap/overlap, missing stop clocks, required windows, stale source guards, no-network editing, focus, EN/FR 320/390px and reduced motion.
+
+These fixtures establish application contracts, not supplier coverage, live charging/tariffs, venue access, physical GPS or receiving navigation acceptance. Fresh automatic source discovery, whole-trip cost/venue coverage, permitted Google details, durable operations, signed phones and hosting remain required. No account, booking or production service is activated by this stage.

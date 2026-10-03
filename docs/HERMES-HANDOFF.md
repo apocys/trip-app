@@ -414,3 +414,10 @@ The complete Easy/profile journey still needs bounded fresh source preparation, 
 ## Routes without a stay · 3 October 2026
 
 The [automatic trip flow](AUTOMATIC-TRIPS.md) now accepts an explicit zero-night batch. Run `scripts/same-day-trip-e2e.mjs` with the existing Playwright runtime, then retain the overnight petrol/EV regressions. Check empty and selected energy pools, exact inventory/session requirements, meal constraints, budget/profile edits, expiry and offline cancellation, direct Apply and the receiving app's ordered stops. The action must make no hotel discovery and must not turn missing costs into a complete recommendation. A fresh validated road/area pair is required; an existing stay cannot be bypassed by using a zero-night batch. Full Easy/source preparation, actual supplier/device acceptance and production operations remain open.
+
+
+## Guided departure review · 3 October 2026
+
+[Trip input checks](TRIP-INPUT-CHECKS.md) provide the compact Easy input-review stage with existing saved declarations. Review fresh starting energy, driving history and local departure time. Missing stop timing, required windows, budget and source/night choices open their exact existing controls. No account or new dependency is needed; no source is fetched while editing. Complete fresh hotel/fuel/charging/meal preparation and a complete one-click recommendation remain the next orchestration gates.
+
+Run `scripts/trip-input-review-browser-check.mjs` and retained zero-night/overnight petrol/EV suites. Check blank versus explicit zero, DST overlap/gap, exact field focus, preservation of reservations/meals/source offers, raw source-choice edits with incomplete vehicle profiles, offline/expiry and explicit assessment/Apply. The v91 shell includes only public modules/assets, with no supplier authority cached. Physical GPS, receiving navigation apps, supplier coverage/prices and signed hosting retain their independent acceptance gates.

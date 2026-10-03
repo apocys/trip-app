@@ -128,5 +128,6 @@ export function createFuelJourneys({container,getLanguage,getCurrentPlan,getSnap
  globalThis.addEventListener?.('offline',onOffline);globalThis.addEventListener?.('online',onOnline);globalThis.addEventListener?.('pagehide',onPageHide);
  function reset(){automaticSelectionLost=false;invalidate();clearTimeout(expiryTimer);record=null;selected.clear();compatible=false;draft=defaults();mode='one-stop';status='';baseKey='';contextKey='';render({captureInputs:false});}
  function destroy(){destroyed=true;invalidate();clearTimeout(expiryTimer);releaseMilo(container);container.removeEventListener('input',onInput);container.removeEventListener('change',onChange);container.removeEventListener('click',onClick);container.removeEventListener('toggle',onToggle,true);globalThis.removeEventListener?.('offline',onOffline);globalThis.removeEventListener?.('online',onOnline);globalThis.removeEventListener?.('pagehide',onPageHide);}
- render();return {render,sync:()=>render(),getSelection,getAutomaticSelection,setFuelResult,reset,destroy};
+ function getReviewKey(){capture();checkCurrent();return serialized({mode,record,selected:[...selected],draft,compatible,lost:automaticSelectionLost,busy:Boolean(controller),destroyed});}
+ render();return {render,sync:()=>render(),getSelection,getAutomaticSelection,getReviewKey,setFuelResult,reset,destroy};
 }

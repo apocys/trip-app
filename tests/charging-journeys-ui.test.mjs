@@ -76,3 +76,10 @@ test('provider busy notification during DOM replacement is queued, then rendered
  simulateReplacement(state.container,()=>{if(!once)return;once=false;state.ui.setBusy(true);});
  assert.doesNotThrow(()=>input(state.container,'rest',key,'20'));await new Promise(resolve=>setImmediate(resolve));assert.equal(state.ui.getAutomaticSelection().reason,'busy');assert.match(state.container.innerHTML,/value="20" required disabled/);state.ui.setBusy(false);assert.equal(state.ui.getAutomaticSelection().selection.selections[0].breakMinutes,20);assert.equal(state.ui.getAutomaticSelection().selection.selections[0].extraCostCents,250);
 }));
+
+test('review key binds raw EV declarations while incomplete profile masks normalized selection',async()=>harness(async state=>{
+ const id=choose(state);confirm(state,id);state.value={...state.value,energyDraft:{...state.value.energyDraft,joint:false}};
+ const unavailable=state.ui.getAutomaticSelection(),before=state.ui.getReviewKey();assert.equal(unavailable.status,'unavailable');assert.equal(state.ui.getReviewKey(),before);
+ change(state.container,'data-charging-journeys-compatible',id,false);assert.deepEqual(state.ui.getAutomaticSelection(),unavailable);assert.notEqual(state.ui.getReviewKey(),before);
+ const after=state.ui.getReviewKey();input(state.container,'fees',id,'0');assert.notEqual(state.ui.getReviewKey(),after);
+}));

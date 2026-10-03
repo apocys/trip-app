@@ -1,0 +1,11 @@
+{
+  "score": 94,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "The compact review keeps actions in a fixed footer while departure and vehicle fields scroll; the saved-profile reference scrolls as one form.",
+    "Native time display follows the browser locale, consistent with the existing profile controls; the selected trip timezone remains visible."
+  ],
+  "suggestions": [],
+  "reasoning": "The generated EN/FR 320/390px dialogs match the existing green palette, rounded fields and icon hierarchy. Readable 16px inputs, 44px controls and a reachable footer retain deliberate review and generation."
+}

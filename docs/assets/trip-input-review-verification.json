@@ -1,0 +1,424 @@
+{
+  "status": "pass",
+  "checkedAt": "2026-10-03T02:50:28.789Z",
+  "scope": "TEST ONLY served production declarations/automatic controls with synthetic suppliers and genuine private registry/kernel. No automatic fresh discovery, hotel search, booking, physical GPS or receiving-map app proof.",
+  "checks": [
+    {
+      "name": "Compact declarations remain readable and operable in both phone languages",
+      "result": "pass",
+      "evidence": "EN/FR 320/390: 44px unobstructed action/field targets, input font16px, modal/page without horizontal overflow; pointer/keyboard editing preserves focus and values."
+    },
+    {
+      "name": "Compact petrol review reaches assessment, reviewed Apply and navigation",
+      "result": "pass",
+      "evidence": "Basic current road becomes one complete base candidate only after valid explicit declarations; one global assessment, no fresh discovery. Unknown trip prices suppress recommendation. Exact road pins and ordered handoff links remain visible."
+    },
+    {
+      "name": "Compact ev review reaches assessment, reviewed Apply and navigation",
+      "result": "pass",
+      "evidence": "Basic current road becomes one complete base candidate only after valid explicit declarations; one global assessment, no fresh discovery. Unknown trip prices suppress recommendation. Exact road pins and ordered handoff links remain visible."
+    },
+    {
+      "name": "Missing history differs from explicit zero",
+      "result": "pass",
+      "evidence": "Invalid declarations remain in the modal, focus their actual field, and change neither underlying energy/timing nor supplier/assessment calls."
+    },
+    {
+      "name": "Missing starting energy is never treated as zero",
+      "result": "pass",
+      "evidence": "Invalid declarations remain in the modal, focus their actual field, and change neither underlying energy/timing nor supplier/assessment calls."
+    },
+    {
+      "name": "Explicit zero is assessed without inventing a feasible journey",
+      "result": "pass",
+      "evidence": "Zero departure inventory is a valid declaration, distinct from blank; the actual kernel rejects the energy-infeasible base road and exposes no Apply action."
+    },
+    {
+      "name": "Zero capacity is rejected atomically",
+      "result": "pass",
+      "evidence": "Invalid declarations remain in the modal, focus their actual field, and change neither underlying energy/timing nor supplier/assessment calls."
+    },
+    {
+      "name": "Impossible driving history is rejected atomically",
+      "result": "pass",
+      "evidence": "Invalid declarations remain in the modal, focus their actual field, and change neither underlying energy/timing nor supplier/assessment calls."
+    },
+    {
+      "name": "Malformed optional limits are rejected atomically",
+      "result": "pass",
+      "evidence": "Invalid declarations remain in the modal, focus their actual field, and change neither underlying energy/timing nor supplier/assessment calls."
+    },
+    {
+      "name": "Paris DST departure 2027-03-28 is refused locally",
+      "result": "pass",
+      "evidence": "The genuine date/time resolver rejects nonexistent or ambiguous02:30 before saving either declaration or requesting assessment."
+    },
+    {
+      "name": "Paris DST departure 2027-10-31 is refused locally",
+      "result": "pass",
+      "evidence": "The genuine date/time resolver rejects nonexistent or ambiguous02:30 before saving either declaration or requesting assessment."
+    },
+    {
+      "name": "Escape discards unsaved declarations and restores entry focus",
+      "result": "pass",
+      "evidence": "No partial energy/timing mutation, supplier query or assessment."
+    },
+    {
+      "name": "Saved profile leaves departure inventory unknown and history trip-specific",
+      "result": "pass",
+      "evidence": "Explicit saved-profile reuse clears starting energy, retains current7/12min driving counters, current date/addresses and reused meal preferences; no supplier/assessment request or silent inventory value."
+    },
+    {
+      "name": "Budget edit revokes an open review",
+      "result": "pass",
+      "evidence": "Real background edit or live boundary revokes the captured modal; even direct form submission changes no declarations, requests or option cards."
+    },
+    {
+      "name": "Vehicle edit revokes an open review",
+      "result": "pass",
+      "evidence": "Real background edit or live boundary revokes the captured modal; even direct form submission changes no declarations, requests or option cards."
+    },
+    {
+      "name": "Reservation edit revokes captured declarations",
+      "result": "pass",
+      "evidence": "Changing an existing confirmed stay is detected rather than restored from the old modal capture."
+    },
+    {
+      "name": "Fuel selection edit revokes an open review",
+      "result": "pass",
+      "evidence": "Real background edit or live boundary revokes the captured modal; even direct form submission changes no declarations, requests or option cards."
+    },
+    {
+      "name": "Fuel fee edit is guarded even while basic profile masks the pool",
+      "result": "pass",
+      "evidence": "Real background edit or live boundary revokes the captured modal; even direct form submission changes no declarations, requests or option cards."
+    },
+    {
+      "name": "EV quote choice edit revokes an open review",
+      "result": "pass",
+      "evidence": "Real background edit or live boundary revokes the captured modal; even direct form submission changes no declarations, requests or option cards."
+    },
+    {
+      "name": "EV confirmation edit is guarded even while basic profile masks the pool",
+      "result": "pass",
+      "evidence": "Real background edit or live boundary revokes the captured modal; even direct form submission changes no declarations, requests or option cards."
+    },
+    {
+      "name": "Offline revokes an open review",
+      "result": "pass",
+      "evidence": "Real background edit or live boundary revokes the captured modal; even direct form submission changes no declarations, requests or option cards."
+    },
+    {
+      "name": "Actual road freshness expiry revokes an open review",
+      "result": "pass",
+      "evidence": "Real background edit or live boundary revokes the captured modal; even direct form submission changes no declarations, requests or option cards."
+    },
+    {
+      "name": "Saving compact globals preserves meal purpose, reservation and exact source offer",
+      "result": "pass",
+      "evidence": "A genuine retained fuel ticket/3L/10min/€2.50 extra and compatibility, explicit stop extra, stable IDs, confirmed stay and dated TEST ONLY meal intent survive the modal save. Missing stay departure remains unknown and prevents automatic assessment."
+    },
+    {
+      "name": "Missing break recovery focuses its exact duration",
+      "result": "pass",
+      "evidence": "Saved globals leave the break unknown; the actual timing action opens and focuses this stop, with no invented duration or source request."
+    },
+    {
+      "name": "Missing overnight departure recovery focuses its exact local clock",
+      "result": "pass",
+      "evidence": "Existing reservation remains confirmed; no guessed morning departure or provider/assessment call."
+    },
+    {
+      "name": "Required arrival-window recovery opens and focuses the exact empty window",
+      "result": "pass",
+      "evidence": "The declared requirement remains enabled; both clocks stay unknown and no request or default window is introduced."
+    },
+    {
+      "name": "Invalid budget recovery focuses the actual budget",
+      "result": "pass",
+      "evidence": "The detailed trip action preserves the invalid user value for correction and issues no assessment or supplier call."
+    },
+    {
+      "name": "A real one-night road saves checks and opens its actual night editor",
+      "result": "pass",
+      "evidence": "One source-backed overnight anchor remains unresolved: no fabricated hotel/stay or quote, no automatic assessment, and the pending action opens the existing editor."
+    }
+  ],
+  "screenshots": [
+    "trip-review-start-en-320.png",
+    "trip-review-limits-en-320.png",
+    "trip-review-start-en-390.png",
+    "trip-review-limits-en-390.png",
+    "trip-review-start-fr-320.png",
+    "trip-review-limits-fr-320.png",
+    "trip-review-start-fr-390.png",
+    "trip-review-limits-fr-390.png",
+    "trip-review-petrol-applied-map.png",
+    "trip-review-petrol-navigation.png",
+    "trip-review-ev-applied-map.png",
+    "trip-review-ev-navigation.png",
+    "trip-review-one-night-next-step.png"
+  ],
+  "touchChecks": [
+    {
+      "selector": "[data-trip-review-field=\"departureTime\"]",
+      "language": "en",
+      "width": 320,
+      "widthPx": 266,
+      "heightPx": 48
+    },
+    {
+      "selector": "[data-trip-review-field=\"initial\"]",
+      "language": "en",
+      "width": 320,
+      "widthPx": 266,
+      "heightPx": 46
+    },
+    {
+      "selector": "[data-trip-review-field=\"priorContinuous\"]",
+      "language": "en",
+      "width": 320,
+      "widthPx": 266,
+      "heightPx": 46
+    },
+    {
+      "selector": "[data-trip-review-field=\"capacity\"]",
+      "language": "en",
+      "width": 320,
+      "widthPx": 240,
+      "heightPx": 46
+    },
+    {
+      "selector": "[data-trip-review-submit]",
+      "language": "en",
+      "width": 320,
+      "widthPx": 266,
+      "heightPx": 44
+    },
+    {
+      "selector": "[data-trip-review-close]",
+      "language": "en",
+      "width": 320,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "selector": "[data-trip-review-field=\"departureTime\"]",
+      "language": "en",
+      "width": 390,
+      "widthPx": 156,
+      "heightPx": 48
+    },
+    {
+      "selector": "[data-trip-review-field=\"initial\"]",
+      "language": "en",
+      "width": 390,
+      "widthPx": 156,
+      "heightPx": 47
+    },
+    {
+      "selector": "[data-trip-review-field=\"priorContinuous\"]",
+      "language": "en",
+      "width": 390,
+      "widthPx": 156,
+      "heightPx": 46
+    },
+    {
+      "selector": "[data-trip-review-field=\"capacity\"]",
+      "language": "en",
+      "width": 390,
+      "widthPx": 143,
+      "heightPx": 46
+    },
+    {
+      "selector": "[data-trip-review-submit]",
+      "language": "en",
+      "width": 390,
+      "widthPx": 324,
+      "heightPx": 44
+    },
+    {
+      "selector": "[data-trip-review-close]",
+      "language": "en",
+      "width": 390,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "selector": "[data-trip-review-field=\"departureTime\"]",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 266,
+      "heightPx": 48
+    },
+    {
+      "selector": "[data-trip-review-field=\"initial\"]",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 266,
+      "heightPx": 46
+    },
+    {
+      "selector": "[data-trip-review-field=\"priorContinuous\"]",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 266,
+      "heightPx": 46
+    },
+    {
+      "selector": "[data-trip-review-field=\"capacity\"]",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 240,
+      "heightPx": 46
+    },
+    {
+      "selector": "[data-trip-review-submit]",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 266,
+      "heightPx": 44
+    },
+    {
+      "selector": "[data-trip-review-close]",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "selector": "[data-trip-review-field=\"departureTime\"]",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 156,
+      "heightPx": 48
+    },
+    {
+      "selector": "[data-trip-review-field=\"initial\"]",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 156,
+      "heightPx": 47
+    },
+    {
+      "selector": "[data-trip-review-field=\"priorContinuous\"]",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 156,
+      "heightPx": 46
+    },
+    {
+      "selector": "[data-trip-review-field=\"capacity\"]",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 143,
+      "heightPx": 46
+    },
+    {
+      "selector": "[data-trip-review-submit]",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 324,
+      "heightPx": 44
+    },
+    {
+      "selector": "[data-trip-review-close]",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 44,
+      "heightPx": 44
+    }
+  ],
+  "counts": {
+    "roads": 32,
+    "fuel": 3,
+    "charging": 2,
+    "quotes": 2,
+    "hotels": 0,
+    "searches": 3
+  },
+  "gps": 0,
+  "errors": [],
+  "unexpectedSuppliers": 0,
+  "sourceHashes": {
+    "public/app.js": "ce2a78d762869f3e03c6eed4fc9805f5d585b992c0cfcca4faaa14a7af1106f2",
+    "public/index.html": "a280283f10fc3d7d44d6a8b52366f37af6d9e8eb284b74274b917afb99f3d010",
+    "public/sw.js": "8de641a37a1aaa89a1abb8ee98543b20b7e625c3fc3e91b66c92c6483f34430c",
+    "public/trip-input-review.mjs": "dea2f8f62fd59f7095da74a1ef4ba58e6c432aa61654a873cc472d773bb4ca06",
+    "public/trip-input-review-ui.mjs": "590b6d8de98a3b083caac415461f215a95df413e3a9da54e7415261c18d469f1",
+    "public/trip-input-review-i18n.mjs": "987e304843ada5841e7ad9bcbd6ac8219a0660881eea1ec73f7d2531c87c8001",
+    "public/trip-input-review.css": "d742136561b0f4adb1f53f8729ec66348b8e019d854b82e84bcbad5063597526",
+    "public/energy-plan-ui.mjs": "b77b8f77acce5ed9de5b5261610fdfeee321a8a6310cee2e9fb2d324d1fbf870",
+    "public/trip-schedule-ui.mjs": "30fb67671fd861851d2a505003584bf40a90d440b249f2cad1ca785db6dc631c",
+    "public/trip-schedule.mjs": "7f2db3ca27e1405a12a9ab85a69a646743c5d2b606cbf8bd14008e9d5761d1c7",
+    "public/trip-meals.mjs": "d600ecf5482a73072e7fcda8e5a63884ed1ae7ff6e743eaa569d766f282caf6b",
+    "public/meal-agenda-ui.mjs": "a5adc99ec66f0ea7bbc7182f4085d789a49dc09e554cac310b6638bb57d9aca5",
+    "public/meal-agenda.mjs": "b02deff7f6e0c90daea889fb12a698265e30f66bfbe6594e64f55d0384627c9a",
+    "public/overnight-journeys-ui.mjs": "b91e96ad814700f7813d707b8abee8a2fbb65fff7253b811425904c65dba5739",
+    "public/automatic-trip-journeys.mjs": "adf0c57f4a4ffb6144800e523f8c14f124870c9fc882090af142ae3a1b348175",
+    "public/automatic-trip-assessment.mjs": "decbe98eb6cd0c97c33dddd4e77310a069ab9b0eec1077d06f515129a49bc33f",
+    "public/traveller-profile-ui.mjs": "afcfb000c0fd1ff1e2293ea491435d9ae7825ee349fa1ba42a6116347ac69d2d",
+    "public/traveller-profiles.mjs": "d797cbb5a6cff01057b48857e77fa31bd311d502da9c744485e55808652bf302",
+    "public/fuel-journeys-ui.mjs": "68f259e2d45fe8763d0123b127e14a1024ea59f69cb9f8aaaaca88657ded83f0",
+    "public/fuel-ui.mjs": "1d0cf3b0ceb794d9987b983a97b7f6e0d464d2c35d80e542534dee32e009c964",
+    "public/fuel-energy.mjs": "1b35b05d266feae492d29e3d428c5c14e509c72472d6fa5056d8a07fedbec197",
+    "public/charging-journeys-ui.mjs": "11a13b28330fa6681899d244a0a4631c53ad9d6d107387438ff9ff6dafc1ed17",
+    "public/ev-quotes.mjs": "ff9995efdfc7f8c6098e750ee6a1a7d8f8f9fdd7129dde78e6ca79daad4b2779",
+    "public/ev-energy.mjs": "6bedb7459310cfe943ac998c240d090acf151ff6a6692f456b9666b30fe517e6",
+    "public/trip-stops-ui.mjs": "00ad9edaae8d8a1046900455accb7d30b636a122dfcaf5b53cd0896516ac4091",
+    "public/route-drafts.mjs": "fb5d420ac670723886d05ee8c4550603318491eaf00046d569a43d964e6ae377",
+    "public/navigation.mjs": "672dea08fea78cac28fe14c12db43947a42654f61518d3b2208baad4b56b0e65",
+    "public/map.mjs": "31a2ed360e63e203c56e4e607eaad341b8444227577184ab191417a0604da7ab",
+    "server/app.mjs": "66a20cbecce93aba8e63ce3241bdee89b92a84593af068305810788390507dcf",
+    "server/live-trip.mjs": "4d562b3a97c077d24fd1116881db5976adb0b6eb0283706c8ba0e9482e47c537",
+    "server/itinerary-comparison.mjs": "98094e3ee1b8833b8de15ea7f960deba6005e12483ebe0439719583b45c38aa7",
+    "shared/journey-itinerary.mjs": "5375823f997ea11a771f58bc6844350b98b5314366833c53590e7c2a1e5b6db8",
+    "scripts/fixtures/fuel-journeys-trip-e2e.mjs": "6a1f7823cea34a433d2780838ba4347b319b922ec1d7636cbd7d92d14af5c880",
+    "scripts/trip-input-review-browser-check.mjs": "6748895497e008b6f031152034b25db9b8dd8b571e6ece0aabdca15735902fda"
+  },
+  "verifiedSourceHashes": {
+    "public/app.js": "ce2a78d762869f3e03c6eed4fc9805f5d585b992c0cfcca4faaa14a7af1106f2",
+    "public/index.html": "a280283f10fc3d7d44d6a8b52366f37af6d9e8eb284b74274b917afb99f3d010",
+    "public/sw.js": "8de641a37a1aaa89a1abb8ee98543b20b7e625c3fc3e91b66c92c6483f34430c",
+    "public/trip-input-review.mjs": "dea2f8f62fd59f7095da74a1ef4ba58e6c432aa61654a873cc472d773bb4ca06",
+    "public/trip-input-review-ui.mjs": "590b6d8de98a3b083caac415461f215a95df413e3a9da54e7415261c18d469f1",
+    "public/trip-input-review-i18n.mjs": "987e304843ada5841e7ad9bcbd6ac8219a0660881eea1ec73f7d2531c87c8001",
+    "public/trip-input-review.css": "d742136561b0f4adb1f53f8729ec66348b8e019d854b82e84bcbad5063597526",
+    "public/energy-plan-ui.mjs": "b77b8f77acce5ed9de5b5261610fdfeee321a8a6310cee2e9fb2d324d1fbf870",
+    "public/trip-schedule-ui.mjs": "30fb67671fd861851d2a505003584bf40a90d440b249f2cad1ca785db6dc631c",
+    "public/trip-schedule.mjs": "7f2db3ca27e1405a12a9ab85a69a646743c5d2b606cbf8bd14008e9d5761d1c7",
+    "public/trip-meals.mjs": "d600ecf5482a73072e7fcda8e5a63884ed1ae7ff6e743eaa569d766f282caf6b",
+    "public/meal-agenda-ui.mjs": "a5adc99ec66f0ea7bbc7182f4085d789a49dc09e554cac310b6638bb57d9aca5",
+    "public/meal-agenda.mjs": "b02deff7f6e0c90daea889fb12a698265e30f66bfbe6594e64f55d0384627c9a",
+    "public/overnight-journeys-ui.mjs": "b91e96ad814700f7813d707b8abee8a2fbb65fff7253b811425904c65dba5739",
+    "public/automatic-trip-journeys.mjs": "adf0c57f4a4ffb6144800e523f8c14f124870c9fc882090af142ae3a1b348175",
+    "public/automatic-trip-assessment.mjs": "decbe98eb6cd0c97c33dddd4e77310a069ab9b0eec1077d06f515129a49bc33f",
+    "public/traveller-profile-ui.mjs": "afcfb000c0fd1ff1e2293ea491435d9ae7825ee349fa1ba42a6116347ac69d2d",
+    "public/traveller-profiles.mjs": "d797cbb5a6cff01057b48857e77fa31bd311d502da9c744485e55808652bf302",
+    "public/fuel-journeys-ui.mjs": "68f259e2d45fe8763d0123b127e14a1024ea59f69cb9f8aaaaca88657ded83f0",
+    "public/fuel-ui.mjs": "1d0cf3b0ceb794d9987b983a97b7f6e0d464d2c35d80e542534dee32e009c964",
+    "public/fuel-energy.mjs": "1b35b05d266feae492d29e3d428c5c14e509c72472d6fa5056d8a07fedbec197",
+    "public/charging-journeys-ui.mjs": "11a13b28330fa6681899d244a0a4631c53ad9d6d107387438ff9ff6dafc1ed17",
+    "public/ev-quotes.mjs": "ff9995efdfc7f8c6098e750ee6a1a7d8f8f9fdd7129dde78e6ca79daad4b2779",
+    "public/ev-energy.mjs": "6bedb7459310cfe943ac998c240d090acf151ff6a6692f456b9666b30fe517e6",
+    "public/trip-stops-ui.mjs": "00ad9edaae8d8a1046900455accb7d30b636a122dfcaf5b53cd0896516ac4091",
+    "public/route-drafts.mjs": "fb5d420ac670723886d05ee8c4550603318491eaf00046d569a43d964e6ae377",
+    "public/navigation.mjs": "672dea08fea78cac28fe14c12db43947a42654f61518d3b2208baad4b56b0e65",
+    "public/map.mjs": "31a2ed360e63e203c56e4e607eaad341b8444227577184ab191417a0604da7ab",
+    "server/app.mjs": "66a20cbecce93aba8e63ce3241bdee89b92a84593af068305810788390507dcf",
+    "server/live-trip.mjs": "4d562b3a97c077d24fd1116881db5976adb0b6eb0283706c8ba0e9482e47c537",
+    "server/itinerary-comparison.mjs": "98094e3ee1b8833b8de15ea7f960deba6005e12483ebe0439719583b45c38aa7",
+    "shared/journey-itinerary.mjs": "5375823f997ea11a771f58bc6844350b98b5314366833c53590e7c2a1e5b6db8",
+    "scripts/fixtures/fuel-journeys-trip-e2e.mjs": "6a1f7823cea34a433d2780838ba4347b319b922ec1d7636cbd7d92d14af5c880",
+    "scripts/trip-input-review-browser-check.mjs": "6748895497e008b6f031152034b25db9b8dd8b571e6ece0aabdca15735902fda"
+  },
+  "externalImageryBlocked": [
+    "data.geopf.fr",
+    "static.wixstatic.com",
+    "www.hotel-les-negociants.com",
+    "www.hotel-montpellier-eurociel.fr",
+    "www.autogrill.fr",
+    "cdn.prod.website-files.com",
+    "www.shell.com"
+  ]
+}

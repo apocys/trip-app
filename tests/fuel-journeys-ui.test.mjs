@@ -118,3 +118,11 @@ test('automatic fuel getter distinguishes zero, one, two and invalid chosen sour
 }));
 
 test('expired deliberately selected fuel never silently becomes a zero-pump automatic search',async()=>exercise(async s=>{ready(s);assert.equal(s.ui.getAutomaticSelection().status,'ready');s.clock=time+600000;assert.equal(s.ui.getAutomaticSelection().status,'unavailable');assert.equal(s.ui.getAutomaticSelection().status,'unavailable');assert.equal(s.calls,0);}));
+
+test('review key binds raw source choices even when an incomplete profile masks normalized selection',async()=>exercise(async s=>{
+ ready(s);s.value={...s.value,mode:'roads-stays'};
+ const unavailable=s.ui.getAutomaticSelection(),before=s.ui.getReviewKey();assert.equal(unavailable.status,'unavailable');assert.equal(s.ui.getReviewKey(),before);
+ const node=new FakeInput({'data-fuel-journeys-compatible':''});node.checked=false;s.container.listeners.get('change')({target:node});
+ assert.deepEqual(s.ui.getAutomaticSelection(),unavailable);assert.notEqual(s.ui.getReviewKey(),before);
+ const after=s.ui.getReviewKey();input(s.container,'breakMinutes','0');assert.notEqual(s.ui.getReviewKey(),after);assert.equal(s.calls,0);assert.equal(s.planningCalls,0);
+}));

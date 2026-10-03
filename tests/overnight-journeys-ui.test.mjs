@@ -260,3 +260,18 @@ test('automatic direct Apply and Keep materialize real chosen evidence with no e
 test('zero-night preparation errors point to vehicle and timing rather than hotel selection',async()=>controllerTest(async state=>{
  automaticSetup(state);const area=areas(state.value);area.anchors=[];state.ui.setStayAreas(area);state.automatic=async()=>{throw new TypeError('invalid');};press(state.container,'data-overnight-journeys-automatic');await flush();assert.match(state.container.innerHTML,/Check selected stops, vehicle and timing/);assert.doesNotMatch(state.container.innerHTML,/Choose every new night and its place/);assert.equal(state.published,0);assert.equal(state.applied.length,0);
 }));
+
+test('guided review reads original automatic prerequisites without queries or bypassing night/source choices',async()=>controllerTest(async state=>{
+ assert.equal(state.ui.getAutomaticState().ready,false);assert.equal(state.ui.getAutomaticState().reason,'road');state.ui.setStayAreas(areas(state.value));assert.equal(state.ui.getAutomaticState().reason,'inputs');
+ automaticSetup(state);const area=areas(state.value);area.anchors=[];state.ui.setStayAreas(area);assert.deepEqual(state.ui.getAutomaticState(),{ready:true,busy:false,reason:'ready'});
+ state.pool={status:'unavailable',reason:'expired'};assert.equal(state.ui.getAutomaticState().reason,'fuel');assert.equal(state.ui.getAutomaticState().ready,false);
+ state.pool={status:'ready',selection:null};state.ui.setStayAreas(areas(state.value));assert.equal(state.ui.getAutomaticState().ready,false);assert.equal(state.ui.getAutomaticState().reason,'nights');
+ assert.equal(state.calls,0);assert.equal(state.published,0);assert.equal(state.applied.length,0);
+}));
+
+test('programmatic guided generation cannot replace an in-flight automatic search',async()=>controllerTest(async state=>{
+ automaticSetup(state);const area=areas(state.value);area.anchors=[];state.ui.setStayAreas(area);let finish,calls=0,signal;
+ state.automatic=async(value,batch,options)=>{calls++;signal=options.signal;return new Promise(resolve=>{finish=resolve;});};
+ const pending=state.ui.findAutomatic();await flush();assert.deepEqual(state.ui.getAutomaticState(),{ready:false,busy:true,reason:'busy'});await state.ui.findAutomatic();assert.equal(calls,1);assert.equal(signal.aborted,false);
+ finish(automaticResult());await pending;assert.equal(calls,1);assert.equal(state.automaticResults.length,1);assert.equal(state.published,0);
+}));

@@ -21,18 +21,18 @@ export function parseEnergyDecimal(raw,places=3,max=1000000000){
  const [whole,fraction='']=value.replace(',','.').split('.'),scaled=BigInt(whole)*10n**BigInt(places)+BigInt(fraction.padEnd(places,'0')||'0');
  return scaled<=BigInt(max)?Number(scaled):null;
 }
-function sourceContext(snapshot,kind,stops){
+function sourceContext(snapshot,kind,stops,{now=Date.now()}={}){
  if(!snapshot||snapshot.historical||snapshot.result?.dataMode!=='provider-reference'||!['petrol','diesel','ev'].includes(kind))return null;
  let normalized;try{normalized=normalizeTripStops(stops);}catch{return null;}
  const result=snapshot.result,routes=result.routes;
  if(typeof result.quoteToken!=='string'||!result.quoteToken||result.quoteToken.length>1000||!Array.isArray(routes)||!routes.length||routes.length>3||routes.some(route=>typeof route.id!=='string'||!route.id||route.id.length>100)||new Set(routes.map(route=>route.id)).size!==routes.length||JSON.stringify(result.waypoints??[])!==JSON.stringify(tripWaypointPoints(normalized)))return null;
- const expiry=Date.parse(result.quoteExpiresAt??'');if(Number.isFinite(expiry)&&expiry<=Date.now())return null;
+ const expiry=Date.parse(result.quoteExpiresAt??'');if(Number.isFinite(expiry)&&expiry<=now)return null;
  return {quoteToken:result.quoteToken,routeIds:routes.map(route=>route.id),stops:normalized};
 }
 
 /** Pure request projection for the source-bound endpoint; all transactions are user declarations. */
 export function energyRequestFromDraft(snapshot,kind,stops,draft,{now=Date.now(),maxCashCostCents=undefined}={}){
- const context=sourceContext(snapshot,kind,stops);if(!context)throw Object.assign(new TypeError('source'),{fields:[]});
+ const context=sourceContext(snapshot,kind,stops,{now});if(!context)throw Object.assign(new TypeError('source'),{fields:[]});
  const errors=[],fuelPrices=[],evSessions=[],evVehicles=new Set();let invalidFuel=false,invalidEv=false;
  const cashCapActive=maxCashCostCents!==null&&maxCashCostCents!==undefined;
  if(cashCapActive&&(!Number.isSafeInteger(maxCashCostCents)||maxCashCostCents<0||maxCashCostCents>1000000000))errors.push('tripBudget');
@@ -126,8 +126,14 @@ export function declaredJourneyActivity(draft,stops){
  });
 }
 
+/** Joint break rest belongs to the schedule, so energy activity uses zero base
+ * pause for those breaks. This projection never changes the user's draft. */
+export function energyDraftForJourney(stops,draft){
+ return {...draft,stops:draft.stops.map(row=>({...row,pause:stops.find(stop=>stop.id===row.id)?.kind==='break'?'0':row.pause}))};
+}
+
 /** Joint projection shares the existing schedule; no pause, departure or quote is copied into a draft. */
-export function journeyRequestFromDraft(snapshot,kind,stops,draft,planningContext){
+export function journeyRequestFromDraft(snapshot,kind,stops,draft,planningContext,{now=Date.now()}={}){
  const list=normalizeTripStops(stops),errors=[];
  let contextStops,schedule;
  try{contextStops=normalizeTripStops(planningContext?.stops);schedule=normalizeTripSchedule(planningContext?.schedule,contextStops);}catch{throw Object.assign(new TypeError('timing'),{fields:[]});}
@@ -141,8 +147,8 @@ export function journeyRequestFromDraft(snapshot,kind,stops,draft,planningContex
  if(![90,120,150].includes(continuous)||!Number.isFinite(daily)||daily<4||daily>9||daily*2!==Math.round(daily*2))throw Object.assign(new TypeError('timing'),{fields:[]});
  const restSeconds=list.map((stop,index)=>({stopId:stop.id,seconds:stop.kind==='break'?(schedule.stops[index].breakMinutes===null?null:schedule.stops[index].breakMinutes*60):minutes(draft.stops.find(row=>row.id===stop.id)?.rest,`stop.${index}.rest`)}));
  if(errors.length)throw Object.assign(new TypeError('assumptions'),{fields:[...new Set(errors)]});
- const energyDraft={...draft,stops:draft.stops.map(row=>({...row,pause:list.find(stop=>stop.id===row.id)?.kind==='break'?'0':row.pause}))};
- const energy=energyRequestFromDraft(snapshot,kind,list,energyDraft,{maxCashCostCents:preferences.totalBudgetCents});
+ const energyDraft=energyDraftForJourney(list,draft);
+ const energy=energyRequestFromDraft(snapshot,kind,list,energyDraft,{now,maxCashCostCents:preferences.totalBudgetCents});
  return {energy,context:{departureDate:planningContext.departureDate||null,schedule,party:planningContext.party??null,stops:contextStops,rules:{maxContinuousDrivingSeconds:continuous*60,maxDailyDrivingSeconds:daily*3600,minimumBreakSeconds,minimumOvernightRestSeconds},initialContinuousDrivingSeconds,initialDailyDrivingSeconds,restSeconds,arrivalWindows:arrivalWindowsFromDraft(list,draft)}};
 }
 

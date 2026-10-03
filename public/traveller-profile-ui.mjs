@@ -81,5 +81,5 @@ export function createTravellerProfile({buttons,dialog,getLanguage,getCurrent,on
  }
  const change=event=>{if(event.target?.hasAttribute('data-profile-default-enabled')){capture();render();}};
  for(const button of buttons)button.addEventListener('click',open);dialog.addEventListener('change',change);dialog.addEventListener('submit',submit);dialog.addEventListener('click',click);render();
- return {render,destroy(){for(const button of buttons)button.removeEventListener('click',open);dialog.removeEventListener('change',change);dialog.removeEventListener('submit',submit);dialog.removeEventListener('click',click);dialog.close();}};
+ return {open,render,destroy(){for(const button of buttons)button.removeEventListener('click',open);dialog.removeEventListener('change',change);dialog.removeEventListener('submit',submit);dialog.removeEventListener('click',click);dialog.close();}};
 }

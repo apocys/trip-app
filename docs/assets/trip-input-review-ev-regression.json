@@ -1,0 +1,134 @@
+{
+  "status": "pass",
+  "checkedAt": "2026-10-03T02:50:59.243Z",
+  "scope": "TEST ONLY providers; genuine served app/private registries/kernel. No live booking, physical GPS, paid queries or receiving-app acceptance.",
+  "checks": [
+    {
+      "name": "Explicit source confirmations and exact declared battery",
+      "result": "pass",
+      "evidence": "Two deliberate whole-session quotes retained without coordinates/IDs. Unconfirmed connector or mismatched battery blocks automatic routing with no provider query."
+    },
+    {
+      "name": "One global22-road whole-session and hotel assessment",
+      "result": "pass",
+      "evidence": "All optional subsets, both station orders and gaps for two hotel choices reach the genuine private kernel. Fixed quoted energy/duration never resized; zero local fuel allocation or extra hotel/session queries. Unknown fees/tariff withdraw full price and recommendation."
+    },
+    {
+      "name": "EN/FR compact cards and44px phone controls",
+      "result": "pass",
+      "evidence": "Actual320/390px rendered source cards and whole-trip results show icons/addresses and no page overflow. Quotes retain whole quantities and separate declared rest."
+    },
+    {
+      "name": "Direct EV Use this trip performs no extra provider request",
+      "result": "pass",
+      "evidence": "One explicit automatic-option action restores source-backed whole charging sessions and overnight stops. It makes no new session, route, hotel or assessment query; one local stop-area derivation runs."
+    },
+    {
+      "name": "Separate Keep/Compare/Apply preserves ordered charging and night stops",
+      "result": "pass",
+      "evidence": "Actual map pins, whole EV source offers and rest schedule survive application; Google waypoints and Waze legs reflect the applied order. Receiving apps are not launched by browser fixture."
+    },
+    {
+      "name": "Held road cancellation discards all candidates",
+      "result": "pass",
+      "evidence": "Explicit Cancel aborts the first actual provider-backed request and publishes no partial option or global assessment."
+    },
+    {
+      "name": "New quote request aborts held automatic preparation",
+      "result": "pass",
+      "evidence": "Actual quote busy callback cancels the in-flight whole-trip preparation. No stale result, partial option or silent zero-source fallback reaches private assessment."
+    },
+    {
+      "name": "Quoted starting SOC mismatch never interpolates a charging session",
+      "result": "pass",
+      "evidence": "A real synthetic road arriving100Wh below quotedSOC leaves all22 road candidates available to private assessment; all energy paths are rejected and no card or winner is fabricated."
+    }
+  ],
+  "sourceHashes": {
+    "public/app.js": "ce2a78d762869f3e03c6eed4fc9805f5d585b992c0cfcca4faaa14a7af1106f2",
+    "public/ev-quotes.mjs": "ff9995efdfc7f8c6098e750ee6a1a7d8f8f9fdd7129dde78e6ca79daad4b2779",
+    "public/charging-journeys.mjs": "a2e9434792f8bb0bfdf19ef8ace278576b20e93d572487203a60009c5bce1d51",
+    "public/charging-journeys-ui.mjs": "11a13b28330fa6681899d244a0a4631c53ad9d6d107387438ff9ff6dafc1ed17",
+    "public/charging-journeys-i18n.mjs": "d63f1a2c11166af02202bc42eec03762dee1be941c3d318f3713deb57ac96dbe",
+    "public/automatic-trip-journeys.mjs": "adf0c57f4a4ffb6144800e523f8c14f124870c9fc882090af142ae3a1b348175",
+    "public/automatic-trip-assessment.mjs": "decbe98eb6cd0c97c33dddd4e77310a069ab9b0eec1077d06f515129a49bc33f",
+    "public/overnight-journeys-ui.mjs": "b91e96ad814700f7813d707b8abee8a2fbb65fff7253b811425904c65dba5739",
+    "public/overnight-journeys.css": "a1efa60233dcb67cd2af4ba4547bf6e53db169c64b05951df4104edc19ea1f62",
+    "public/sw.js": "8de641a37a1aaa89a1abb8ee98543b20b7e625c3fc3e91b66c92c6483f34430c",
+    "public/energy-plan-ui.mjs": "b77b8f77acce5ed9de5b5261610fdfeee321a8a6310cee2e9fb2d324d1fbf870",
+    "public/ev-energy.mjs": "6bedb7459310cfe943ac998c240d090acf151ff6a6692f456b9666b30fe517e6",
+    "public/itinerary-comparison-ui.mjs": "a34e5736ab68a9df001a128a92633df02fc6cf4f208c8f79904815b0663e20b1",
+    "public/trip-schedule-ui.mjs": "30fb67671fd861851d2a505003584bf40a90d440b249f2cad1ca785db6dc631c",
+    "public/trip-schedule.mjs": "7f2db3ca27e1405a12a9ab85a69a646743c5d2b606cbf8bd14008e9d5761d1c7",
+    "public/trip-meals.mjs": "d600ecf5482a73072e7fcda8e5a63884ed1ae7ff6e743eaa569d766f282caf6b",
+    "public/meal-agenda.mjs": "b02deff7f6e0c90daea889fb12a698265e30f66bfbe6594e64f55d0384627c9a",
+    "public/meal-agenda-ui.mjs": "a5adc99ec66f0ea7bbc7182f4085d789a49dc09e554cac310b6638bb57d9aca5",
+    "public/overnight-journeys-i18n.mjs": "4c5458332064474bc7cf48d366202004713d85db64a502f2b5e2503de79d65a9",
+    "server/ev-sessions.mjs": "76c3182f13e8ff9f3c1c6bc96eeb640ea2bae5b0ec0ab868fd45aad338021bd0",
+    "server/itinerary-comparison.mjs": "98094e3ee1b8833b8de15ea7f960deba6005e12483ebe0439719583b45c38aa7",
+    "shared/energy-itinerary.mjs": "5ab7229196a3b9fd5d2857890b2727e671a3997e1cf5ba69fb367cb937618c58",
+    "shared/journey-itinerary.mjs": "5375823f997ea11a771f58bc6844350b98b5314366833c53590e7c2a1e5b6db8",
+    "scripts/automatic-ev-trip-e2e.mjs": "6365ea86a386fd1c0ac71c82b816ea1161bc4d4f285a8b6a73ac794712843136",
+    "scripts/fixtures/fuel-journeys-trip-e2e.mjs": "6a1f7823cea34a433d2780838ba4347b319b922ec1d7636cbd7d92d14af5c880"
+  },
+  "verifiedSourceHashes": {
+    "public/app.js": "ce2a78d762869f3e03c6eed4fc9805f5d585b992c0cfcca4faaa14a7af1106f2",
+    "public/ev-quotes.mjs": "ff9995efdfc7f8c6098e750ee6a1a7d8f8f9fdd7129dde78e6ca79daad4b2779",
+    "public/charging-journeys.mjs": "a2e9434792f8bb0bfdf19ef8ace278576b20e93d572487203a60009c5bce1d51",
+    "public/charging-journeys-ui.mjs": "11a13b28330fa6681899d244a0a4631c53ad9d6d107387438ff9ff6dafc1ed17",
+    "public/charging-journeys-i18n.mjs": "d63f1a2c11166af02202bc42eec03762dee1be941c3d318f3713deb57ac96dbe",
+    "public/automatic-trip-journeys.mjs": "adf0c57f4a4ffb6144800e523f8c14f124870c9fc882090af142ae3a1b348175",
+    "public/automatic-trip-assessment.mjs": "decbe98eb6cd0c97c33dddd4e77310a069ab9b0eec1077d06f515129a49bc33f",
+    "public/overnight-journeys-ui.mjs": "b91e96ad814700f7813d707b8abee8a2fbb65fff7253b811425904c65dba5739",
+    "public/overnight-journeys.css": "a1efa60233dcb67cd2af4ba4547bf6e53db169c64b05951df4104edc19ea1f62",
+    "public/sw.js": "8de641a37a1aaa89a1abb8ee98543b20b7e625c3fc3e91b66c92c6483f34430c",
+    "public/energy-plan-ui.mjs": "b77b8f77acce5ed9de5b5261610fdfeee321a8a6310cee2e9fb2d324d1fbf870",
+    "public/ev-energy.mjs": "6bedb7459310cfe943ac998c240d090acf151ff6a6692f456b9666b30fe517e6",
+    "public/itinerary-comparison-ui.mjs": "a34e5736ab68a9df001a128a92633df02fc6cf4f208c8f79904815b0663e20b1",
+    "public/trip-schedule-ui.mjs": "30fb67671fd861851d2a505003584bf40a90d440b249f2cad1ca785db6dc631c",
+    "public/trip-schedule.mjs": "7f2db3ca27e1405a12a9ab85a69a646743c5d2b606cbf8bd14008e9d5761d1c7",
+    "public/trip-meals.mjs": "d600ecf5482a73072e7fcda8e5a63884ed1ae7ff6e743eaa569d766f282caf6b",
+    "public/meal-agenda.mjs": "b02deff7f6e0c90daea889fb12a698265e30f66bfbe6594e64f55d0384627c9a",
+    "public/meal-agenda-ui.mjs": "a5adc99ec66f0ea7bbc7182f4085d789a49dc09e554cac310b6638bb57d9aca5",
+    "public/overnight-journeys-i18n.mjs": "4c5458332064474bc7cf48d366202004713d85db64a502f2b5e2503de79d65a9",
+    "server/ev-sessions.mjs": "76c3182f13e8ff9f3c1c6bc96eeb640ea2bae5b0ec0ab868fd45aad338021bd0",
+    "server/itinerary-comparison.mjs": "98094e3ee1b8833b8de15ea7f960deba6005e12483ebe0439719583b45c38aa7",
+    "shared/energy-itinerary.mjs": "5ab7229196a3b9fd5d2857890b2727e671a3997e1cf5ba69fb367cb937618c58",
+    "shared/journey-itinerary.mjs": "5375823f997ea11a771f58bc6844350b98b5314366833c53590e7c2a1e5b6db8",
+    "scripts/automatic-ev-trip-e2e.mjs": "6365ea86a386fd1c0ac71c82b816ea1161bc4d4f285a8b6a73ac794712843136",
+    "scripts/fixtures/fuel-journeys-trip-e2e.mjs": "6a1f7823cea34a433d2780838ba4347b319b922ec1d7636cbd7d92d14af5c880"
+  },
+  "screenshots": [
+    "automatic-ev-loading.png",
+    "automatic-ev-results-en-320.png",
+    "automatic-ev-sources-en-320.png",
+    "automatic-ev-results-en-390.png",
+    "automatic-ev-sources-en-390.png",
+    "automatic-ev-results-fr-320.png",
+    "automatic-ev-sources-fr-320.png",
+    "automatic-ev-results-fr-390.png",
+    "automatic-ev-sources-fr-390.png",
+    "automatic-ev-applied-map.png",
+    "automatic-ev-loading.png"
+  ],
+  "counts": {
+    "roads": 51,
+    "quotes": 11,
+    "hotels": 5,
+    "searches": 2
+  },
+  "gps": 0,
+  "errors": [],
+  "unknownFees": true,
+  "apiPaths": [
+    "/api/geocode",
+    "/api/route",
+    "/api/trip-stops",
+    "/api/hotels/search",
+    "/api/charging",
+    "/api/ev/vehicles",
+    "/api/ev/session-estimates",
+    "/api/itinerary-search",
+    "/api/itinerary-comparison"
+  ]
+}

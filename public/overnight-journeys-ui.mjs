@@ -135,6 +135,12 @@ export function createOvernightJourneys({container,getLanguage,getCurrentPlan,ge
   const ready=({value,context,options,stops})=>(!advanced(value)||nightAssumptions(context)!==null)&&(!combined||advanced(value)&&typeof prepareCombined==='function'&&combinedPlacements(context,selectedFuel())!==null)&&!context.reason&&capacity()>=proposals.length&&proposals.length>0&&context.nights.every(({anchor,stay})=>stay||(!stops.length||Object.hasOwn(positions,anchor.anchorToken))&&proposals.every(row=>options[anchor.anchorToken]?.some(choice=>choice.key===row[anchor.anchorToken])));
   const nightsReady=({context,options,stops})=>(!context.reason||context.reason==='noNewNight')&&proposals.length>0&&context.nights.every(({anchor,stay})=>stay||(!stops.length||Object.hasOwn(positions,anchor.anchorToken))&&proposals.every(row=>options[anchor.anchorToken]?.some(choice=>choice.key===row[anchor.anchorToken])));
   const automaticReady=view=>online()&&advanced(view.value)&&typeof prepareAutomatic==='function'&&(view.dayTrip?(capacity()>0||typeof onApplyPlan==='function'):capacity()>0&&nightsReady(view)&&nightAssumptions(view.context)!==null)&&energyPool().status==='ready';
+  function getAutomaticState(){
+    if(destroyed)return {ready:false,busy:false,reason:'road'};
+    const view=checkCurrent(),pool=energyPool(),ready=automaticReady(view);
+    const reason=controller?'busy':!online()?'offline':!areas?'road':!advanced(view.value)?'inputs':view.context.reason&&!view.dayTrip&&view.context.reason!=='noNewNight'?'road':pool.status!=='ready'?(electric(view.value)?'charging':'fuel'):!capacity()&&!(view.dayTrip&&typeof onApplyPlan==='function')?'limit':!ready?'nights':'ready';
+    return {ready:ready&&!controller,busy:Boolean(controller),reason};
+  }
   function overnightBatch(view,kept){return {areas:clone(areas),hotelRecords:records.map(({expiry,query,result})=>clone({expiry,query,result})),proposals:proposals.map(proposal=>({nights:view.context.nights.map(({anchor,stay})=>({anchorToken:anchor.anchorToken,choiceKey:stay?null:proposal[anchor.anchorToken],beforeStopId:stay?null:view.stops.length?positions[anchor.anchorToken]:null}))})),existingPlans:kept,...(advanced(view.value)?{nightAssumptions:nightAssumptions(view.context)}:{})};}
   function automaticChoices(){
     if(!automaticResult)return [];const assessment=automaticResult.assessment,byId=new Map(automaticResult.plans.map(plan=>[plan.id,plan])),maximum=current()?.journey?.energy?.ranking?.maxExtraSeconds;
@@ -183,6 +189,7 @@ export function createOvernightJourneys({container,getLanguage,getCurrentPlan,ge
     finally{if(controller===active){controller=null;render();}}
   }
   async function findAutomatic(){
+    if(destroyed||controller)return;
     const view=checkCurrent(),pool=energyPool();if(!automaticReady(view)){notify(!online()?'offline':pool.status!=='ready'?poolReason(pool):view.dayTrip?advanced(view.value)?'dayInvalid':'dayNeed':'invalid');render();return;}
     invalidate();const active=new AbortController(),version=generation,identity=contextKey,areasIdentity=serialized(areas),recordIdentity=serialized(records),poolIdentity=serialized(pool),keptIdentity=serialized(existing());controller=active;activeKind='automatic';status='';
     const isCurrent=()=>!destroyed&&!active.signal.aborted&&version===generation&&identity===serialized(current())&&areasIdentity===serialized(areas)&&recordIdentity===serialized(records)&&poolIdentity===serialized(energyPool())&&keptIdentity===serialized(existing())&&online();
@@ -213,5 +220,5 @@ export function createOvernightJourneys({container,getLanguage,getCurrentPlan,ge
   function setStayAreas(value){if(destroyed)return;const next=serialized(value);if(next!==serialized(areas)){invalidate();areas=value?clone(value):null;records=[];clearSelection();status='';contextKey=serialized(current());}render();}
   function setHotelQuotes(value,query){if(destroyed)return;checkCurrent();const next=collectOvernightJourneyQuotes(records,value,query,areas,current());if(serialized(next)!==serialized(records)){invalidate();records=clone(next);status='';}render();}
   container.addEventListener('click',click);container.addEventListener('change',change);container.addEventListener('input',input);container.addEventListener('toggle',toggle,true);globalThis.addEventListener?.('offline',clearWork);globalThis.addEventListener?.('pagehide',clearWork);render();
-  return {setStayAreas,setHotelQuotes,clearGuestQuotes,syncFuelSelection:render,sync:render,render,reset,destroy(){destroyed=true;invalidate();clearTimeout(expiryTimer);releaseMilo(container);container.removeEventListener('click',click);container.removeEventListener('change',change);container.removeEventListener('input',input);container.removeEventListener('toggle',toggle,true);globalThis.removeEventListener?.('offline',clearWork);globalThis.removeEventListener?.('pagehide',clearWork);container.replaceChildren();}};
+  return {getAutomaticState,getAutomaticRevision(){checkCurrent();return generation;},findAutomatic,setStayAreas,setHotelQuotes,clearGuestQuotes,syncFuelSelection:render,sync:render,render,reset,destroy(){destroyed=true;invalidate();clearTimeout(expiryTimer);releaseMilo(container);container.removeEventListener('click',click);container.removeEventListener('change',change);container.removeEventListener('input',input);container.removeEventListener('toggle',toggle,true);globalThis.removeEventListener?.('offline',clearWork);globalThis.removeEventListener?.('pagehide',clearWork);container.replaceChildren();}};
 }
