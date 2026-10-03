@@ -20,9 +20,9 @@ not ok 3 - same-name IGN places retain reported locality and specific category f
   failureType: 'testCodeFailure'
   error: |-
     Expected values to be strictly equal:
-    
+
     1 !== 3
-    
+
   code: 'ERR_ASSERTION'
   name: 'AssertionError'
   expected: 3
@@ -43,11 +43,11 @@ not ok 4 - IGN place context uses bounded reported text without coercion or inve
   error: |-
     Expected values to be strictly equal:
     + actual - expected
-    
+
     + 'Named place'
     - 'Named place · parking · 94160 Saint-Mandé'
                   ^
-    
+
   code: 'ERR_ASSERTION'
   name: 'AssertionError'
   expected: 'Named place · parking · 94160 Saint-Mandé'

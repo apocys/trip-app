@@ -39,10 +39,10 @@ not ok 6 - provider coordinate text never becomes a stop or stay label
   error: |-
     Expected values to be strictly equal:
     + actual - expected
-    
+
     + 'Rest area (48.844162, 2.374677) · parking (48.844162, 2.374677) · 75012 Paris (48.844162, 2.374677)'
     - 'Rest area · parking · 75012 Paris'
-    
+
   code: 'ERR_ASSERTION'
   name: 'AssertionError'
   expected: 'Rest area · parking · 75012 Paris'
