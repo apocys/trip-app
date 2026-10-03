@@ -1,5 +1,5 @@
 import {normalizeTripStops} from './trip-stops.mjs';
-import {assessTripSchedule,normalizeTripSchedule,resolveScheduleLocal} from './trip-schedule.mjs';
+import {assessTripSchedule,normalizeTripSchedule,normalizeAssessedTripSchedule,resolveScheduleLocal} from './trip-schedule.mjs';
 
 const MEALS = ['lunch','dinner'];
 const DAY_LIMIT = 30;
@@ -51,13 +51,14 @@ const instant=value=>new Date(value).toISOString();
  * @param {any} route
  * @param {any} stops
  * @param {any} schedule
- * @param {{departureDate?:string|null,preferences?:any}} options
+ * @param {{departureDate?:string|null,preferences?:any,assessment?:any}} options
  */
-export function assessMealAgenda(route, stops, schedule, {departureDate,preferences=defaultMealPreferences()}={}) {
+export function assessMealAgenda(route, stops, schedule, {departureDate,preferences=defaultMealPreferences(),assessment=null}={}) {
   const base={status:'unknown',timeZone:null,timetableStatus:'unknown',timingOnly:true,issues:[],truncated:false,windows:[]};
   let prefs;
   try { prefs=normalizeMealPreferences(preferences); } catch { return {...base,status:'invalid-preferences',issues:['invalid-preferences']}; }
-  const timetable=assessTripSchedule(route,stops,schedule,{departureDate});
+  let timetable;
+  try{timetable=assessment===null?assessTripSchedule(route,stops,schedule,{departureDate}):normalizeAssessedTripSchedule(assessment,route,stops,schedule,{departureDate});}catch{return base;}
   const result={...base,timeZone:timetable.timeZone,timetableStatus:timetable.status,issues:[...timetable.issues]};
   if (!['estimated','partial'].includes(timetable.status) || timetable.departureInstant===null) return result;
   let normalized,timings;

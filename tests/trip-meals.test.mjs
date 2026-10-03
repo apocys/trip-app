@@ -9,6 +9,13 @@ const road=durations=>({distanceMeters:durations.length*100,durationSeconds:dura
 const settings=(stops=[],extra={})=>({...emptyTripSchedule(stops),departureTime:'11:00',...extra,stops:emptyTripSchedule(stops).stops.map(s=>({...s,breakMinutes:30}))});
 const assess=(r,s,p,m,date='2026-10-01')=>assessTripMeals(r,s,p,m,{departureDate:date});
 const area=(extra={})=>({id:'2026-10-01:lunch',meal:'lunch',localDate:'2026-10-01',timeZone:'Europe/Paris',windowStartInstant:'2026-10-01T10:00:00.000Z',windowEndInstant:'2026-10-01T12:00:00.000Z',minimumMinutes:30,...extra});
+test('transient assessed arrival waiting precedes chosen energy activity and the full meal interval',()=>{
+ const s=[stop('meal')],schedule=settings(s,{departureTime:'08:00'}),r=road([3600,3600]);schedule.stops[0].breakMinutes=45;schedule.stops[0].activitySeconds=600;
+ const assessment={status:'estimated',timeZone:'Europe/Paris',departureInstant:'2026-10-01T06:00:00.000Z',destinationInstant:'2026-10-01T11:55:00.000Z',drivingSeconds:7200,elapsedSeconds:21300,rows:[{stopId:'meal',arrivalInstant:'2026-10-01T07:00:00.000Z',activityStartInstant:'2026-10-01T10:00:00.000Z',departureInstant:'2026-10-01T10:55:00.000Z',waitingSeconds:10800,issues:[]},{stopId:null,arrivalInstant:'2026-10-01T11:55:00.000Z',activityStartInstant:'2026-10-01T11:55:00.000Z',departureInstant:null,waitingSeconds:0,issues:[]}],issues:[]};
+ const before=structuredClone([assessment,schedule]),result=assessTripMeals(r,s,schedule,meals(s),{departureDate:'2026-10-01',assessment});assert.equal(result.rows[0].status,'fits');assert.equal(result.rows[0].startInstant,'2026-10-01T10:10:00.000Z');assert.equal(result.rows[0].endInstant,'2026-10-01T10:55:00.000Z');assert.deepEqual([assessment,schedule],before);assert.equal(assess(r,s,schedule,meals(s)).rows[0].status,'outside-window');
+ for(const mutate of [a=>a.rows[0].waitingSeconds=0,a=>a.rows[0].departureInstant='2026-10-01T10:54:59.000Z',a=>a.rows[0].activityStartInstant=null,a=>a.timeZone='UTC',a=>a.extra=true]){const bad=structuredClone(assessment);mutate(bad);const unknown=assessTripMeals(r,s,schedule,meals(s),{departureDate:'2026-10-01',assessment:bad});assert.equal(unknown.rows[0].status,'unknown');assert.equal(unknown.rows[0].startInstant,null);}
+ const otherZone=meals(s,{timeZone:'UTC',start:'12:00',end:'14:00'});assert.equal(assessTripMeals(r,s,schedule,otherZone,{departureDate:'2026-10-01',assessment}).rows[0].status,'outside-window');
+});
 
 test('meal intent is exact, dated, bounded and independently cloned',()=>{
  assert.deepEqual(emptyTripMeals(),{version:1,meals:[]});assert.deepEqual(normalizeMealIntent(intent()),intent());

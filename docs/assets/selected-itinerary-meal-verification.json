@@ -1,0 +1,185 @@
+{
+  "checkedAt": "2026-10-03T01:29:33.340Z",
+  "fixtureOnly": true,
+  "scope": "Served production selected-purchase Apply, transient arrival waiting, meal and complete-plan controllers backed by TEST ONLY restaurants and roads. Exact meal intent, basic timetable and actual joint selected-purchase clocks, required-meal Apply gates, persistence, cancellation and basic/advanced response tampering; no actual availability, rating, routing provider, paid account, navigation or phone acceptance.",
+  "sourceHashes": {
+    "public/app.js": "ede67acba8e5d4c68d03ee42da051c98a06fb0ae82da297a9c16a3cafdfabacc",
+    "public/sw.js": "2339b7fab94e967d537e04d79334b3fdd2534e3f4e8cd0c0a6a3f85849155b5e",
+    "public/trip-meals.mjs": "d600ecf5482a73072e7fcda8e5a63884ed1ae7ff6e743eaa569d766f282caf6b",
+    "public/trip-schedule.mjs": "7f2db3ca27e1405a12a9ab85a69a646743c5d2b606cbf8bd14008e9d5761d1c7",
+    "public/trip-schedule-ui.mjs": "58f1c184880274571e5e4bfb16dabe6b13914fc17c937399d725f3ed547a5692",
+    "public/meal-agenda-ui.mjs": "0c90d6076662103236cb35dff282afc302df8bb34a8e1e4f719766c27e7f24f6",
+    "public/meal-agenda-i18n.mjs": "6398eb9de57ae275b4d18daed0c5ea5094500364bb966a81b4f7a31474c1777d",
+    "public/meal-agenda.css": "a36a02e804bc65c9f69906b79e1a2f93462787fe86ab450cfa4fe5bf7eb23a47",
+    "public/meal-road-search-ui.mjs": "2d1813e2a9c2319e7b203a3b0ac88bcc2313d76cb0f51268609d79bd345b53d3",
+    "public/area-comparison-ui.mjs": "d27f81dcb953dfb3fb49c19f575f69e3fb6f742120a2d69878be28641e3dda4c",
+    "public/stay-comparison-ui.mjs": "42baa4ec292445a478da0175edaea92d8ca08dee41dca3c6a08ddc81ddca579d",
+    "public/stay-comparison-i18n.mjs": "b402e263a0bc8e9023e65dcb0d145f5619df8e377173a1069a6fbda688c4bf11",
+    "public/stay-comparison.css": "3dfbf6752daccf2a6709b8e64331d4a9392a8bd9ca214654bf7aa93f458bc315",
+    "public/trip-stops-ui.mjs": "00ad9edaae8d8a1046900455accb7d30b636a122dfcaf5b53cd0896516ac4091",
+    "public/route-drafts.mjs": "fb5d420ac670723886d05ee8c4550603318491eaf00046d569a43d964e6ae377",
+    "scripts/meal-itinerary-browser-check.mjs": "62145e3126fc3b7eb1ff70efa30d5306aa5a5b01cac3a46a7f2fd50923ce186e",
+    "public/itinerary-comparison-ui.mjs": "a34e5736ab68a9df001a128a92633df02fc6cf4f208c8f79904815b0663e20b1",
+    "public/itinerary-comparison-i18n.mjs": "7cbb727e940e25f13b81b9cbda9be652997ee953d2f1e5efbf10f14ee378df80",
+    "public/itinerary-comparison.css": "318a0fded3a7963de7f571413f3f04bef4549da7aa5d408ecbedcdf67cff0885",
+    "server/journey-trip.mjs": "a50d433f5244483485233d8e5675bd7eac3b2fb08f7a47f2ccd51537165ce381",
+    "server/itinerary-comparison.mjs": "98094e3ee1b8833b8de15ea7f960deba6005e12483ebe0439719583b45c38aa7",
+    "shared/journey-itinerary.mjs": "5375823f997ea11a771f58bc6844350b98b5314366833c53590e7c2a1e5b6db8",
+    "public/energy-plan-ui.mjs": "3a96a9a627e93d097013f542fc70f1a25aa9245b1338eb6cffe7c0cda9e57586"
+  },
+  "hashesMatch": true,
+  "checks": [
+    {
+      "name": "A reviewed timed restaurant is kept without automatic comparison or Apply",
+      "result": "pass",
+      "evidence": "Exact restaurant access and a declared 45-minute lunch become an explicitly kept source road. Its required meal still needs assessment before Apply."
+    },
+    {
+      "name": "Actual complete-plan HTTP binds meal purpose and independently assesses full duration",
+      "result": "pass",
+      "evidence": "The request carries the exact stable point, date, window and minimum. Server clocks prove 12:30–13:15 local fit while energy remains unassessed and no full-trip winner is claimed."
+    },
+    {
+      "name": "Meal comparison layout en/1440",
+      "result": "pass",
+      "evidence": "The compact meal badge and declared scope fit the real kept-plan card without horizontal overflow; card actions have 44px targets."
+    },
+    {
+      "name": "Meal comparison layout en/390",
+      "result": "pass",
+      "evidence": "The compact meal badge and declared scope fit the real kept-plan card without horizontal overflow; card actions have 44px targets."
+    },
+    {
+      "name": "Meal comparison layout en/320",
+      "result": "pass",
+      "evidence": "The compact meal badge and declared scope fit the real kept-plan card without horizontal overflow; card actions have 44px targets."
+    },
+    {
+      "name": "Meal comparison layout fr/1440",
+      "result": "pass",
+      "evidence": "The compact meal badge and declared scope fit the real kept-plan card without horizontal overflow; card actions have 44px targets."
+    },
+    {
+      "name": "Meal comparison layout fr/390",
+      "result": "pass",
+      "evidence": "The compact meal badge and declared scope fit the real kept-plan card without horizontal overflow; card actions have 44px targets."
+    },
+    {
+      "name": "Meal comparison layout fr/320",
+      "result": "pass",
+      "evidence": "The compact meal badge and declared scope fit the real kept-plan card without horizontal overflow; card actions have 44px targets."
+    },
+    {
+      "name": "Explicit Apply restores declared intent, duration and cash without new provider work",
+      "result": "pass",
+      "evidence": "Apply retains the 45-minute stop, exact meal intent, explicit zero meal cash and unknown parking. Saved history excludes projected meal clocks and private source tickets."
+    },
+    {
+      "name": "A later departure cannot Apply an outside-window meal",
+      "result": "pass",
+      "evidence": "The same reviewed venue arrives after the declared lunch window; the real assessment marks outside-window and disables Apply."
+    },
+    {
+      "name": "A shorter pause fails the user-declared minimum",
+      "result": "pass",
+      "evidence": "A 15-minute stop retains the chosen 30-minute minimum and is assessed too-short rather than silently changing the meal requirement."
+    },
+    {
+      "name": "Missing duration remains unknown with no inferred completion, fit or Apply",
+      "result": "pass",
+      "evidence": "Blank duration is preserved as unknown. Source arrival remains known but meal completion stays null and the required-meal Apply gate stays closed."
+    },
+    {
+      "name": "Cancel prevents a late comparison from reopening Apply",
+      "result": "pass",
+      "evidence": "A held actual controller response is released after explicit Cancel; no stale meal badge, fit or automatic replacement request appears."
+    },
+    {
+      "name": "Forged meal clocks cannot grant a fit badge or Apply",
+      "result": "pass",
+      "evidence": "The acceptance fixture corrupts a server meal start while retaining source metadata. The served client rejects the inconsistent response."
+    },
+    {
+      "name": "Editing the active timing revokes a previously assessed meal",
+      "result": "pass",
+      "evidence": "A canonical timing change clears the held response and its Apply authorization without changing the immutable kept option or making a new comparison request."
+    },
+    {
+      "name": "Actual joint HTTP meal clocks include the selected purchase exactly once",
+      "result": "pass",
+      "evidence": "A fresh three-hour source road has 90-minute legs, a declared required ten-minute purchase and 45-minute meal rest. The request mirrors activity600 seconds for presentation, while the kernel and client guard agree on 12:40–13:25 without counting it twice. Unknown costs still prevent a full-trip winner."
+    },
+    {
+      "name": "The joint response guard rejects a forged meal interval",
+      "result": "pass",
+      "evidence": "A corrupted advanced timing-row start cannot satisfy the served client replay of actual source legs, required offer and canonical meal rest. No fit or Apply is granted."
+    },
+    {
+      "name": "The joint response guard rejects a forged chosen-purchase clock",
+      "result": "pass",
+      "evidence": "Even with the meal badge interval intact, an inconsistent selected-action end is rejected by the actual client guard and Apply stays closed."
+    },
+    {
+      "name": "Selected result phone layout en/320",
+      "result": "pass",
+      "evidence": "Native selected-result chooser retains the chosen plan ID, minimum44px target, readable address and quantity, and no page overflow."
+    },
+    {
+      "name": "Selected result phone layout en/390",
+      "result": "pass",
+      "evidence": "Native selected-result chooser retains the chosen plan ID, minimum44px target, readable address and quantity, and no page overflow."
+    },
+    {
+      "name": "Selected result phone layout fr/320",
+      "result": "pass",
+      "evidence": "Native selected-result chooser retains the chosen plan ID, minimum44px target, readable address and quantity, and no page overflow."
+    },
+    {
+      "name": "Selected result phone layout fr/390",
+      "result": "pass",
+      "evidence": "Native selected-result chooser retains the chosen plan ID, minimum44px target, readable address and quantity, and no page overflow."
+    },
+    {
+      "name": "Chosen purchase and actual arrival waiting survive Apply without a supplier request",
+      "result": "pass",
+      "evidence": "Two real private kernel alternatives are selectable. Choosing the five-minute purchase retains only that original offer, its amount and duration, and the five-minute arrival wait. The schedule and meal agenda retain the exact 12:40–13:25 meal with no supplier/comparison, paid or GPS calls; one local stop-area refresh runs."
+    },
+    {
+      "name": "History saves declarations and never the transient selected timetable",
+      "result": "pass",
+      "evidence": "Saved road history keeps the exact meal intent, 45-minute pause and selected activity duration; authoritative waiting and kernel timing rows do not enter local storage."
+    },
+    {
+      "name": "Editing a selected transaction revokes private waiting and meal clocks",
+      "result": "pass",
+      "evidence": "Changing purchase duration clears the source-bound assessed timetable and returns the meal agenda to the ordinary canonical schedule rather than preserving stale waiting."
+    },
+    {
+      "name": "Going offline revokes the transient assessed timetable",
+      "result": "pass",
+      "evidence": "After explicit re-Apply, loss of connectivity clears the selected waiting authority without a replacement request."
+    },
+    {
+      "name": "Vehicle rules, party and budget changes revoke selected clock authority",
+      "result": "pass",
+      "evidence": "Changes to the driving limit, traveller count and budget each clear the transient assessment through actual form events; stale source-backed timing cannot survive a profile or constraint edit."
+    },
+    {
+      "name": "A required long purchase is rejected inside the joint search before any meal winner",
+      "result": "pass",
+      "evidence": "Changing the only required transaction to 90 minutes pushes the full 45-minute meal beyond 14:00. The actual server returns no-feasible with meal-after-window; the client grants neither a fit badge nor Apply."
+    }
+  ],
+  "counts": {
+    "groups": 28,
+    "restaurantQueries": 1,
+    "roadQueries": 4,
+    "itineraryComparisons": 16,
+    "httpRequests": 36,
+    "paidCalls": 0,
+    "gpsCalls": 0
+  },
+  "externalBrowserResources": "blocked",
+  "physicalDevice": false,
+  "errors": []
+}

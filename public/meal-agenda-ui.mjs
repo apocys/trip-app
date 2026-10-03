@@ -15,7 +15,7 @@ export function createMealAgenda({container,getLanguage,getFoodPreferences=()=>[
  const t=key=>mealAgendaMessages[language()][key]??key;
  const query=selector=>container.querySelector(selector);
  const preferences=()=>({...draft,minimumMinutes:/^\d{1,3}$/.test(String(draft.minimumMinutes))?Number(draft.minimumMinutes):NaN});
- const fresh=()=>context&&freshMemoryRoad(context.snapshot,context.stops);
+ const fresh=()=>context&&(typeof navigator==='undefined'||navigator.onLine!==false)&&freshMemoryRoad(context.snapshot,context.stops);
  const clock=instant=>new Intl.DateTimeFormat(language()==='fr'?'fr-FR':'en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:context.settings.timeZone}).format(new Date(instant));
  const date=value=>new Intl.DateTimeFormat(language()==='fr'?'fr-FR':'en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(`${value}T12:00:00Z`));
  function searchLink(stop){
@@ -26,7 +26,7 @@ export function createMealAgenda({container,getLanguage,getFoodPreferences=()=>[
  function assessment(){
   if(!fresh())return null;
   const route=context.snapshot.result.routes.find(row=>row.id===context.snapshot.selectedRouteId);
-  return assessMealAgenda(route,context.stops,context.settings,{departureDate:context.departureDate,preferences:preferences()});
+  return assessMealAgenda(route,context.stops,context.settings,{departureDate:context.departureDate,preferences:preferences(),assessment:context.assessment??null});
  }
  function optionCard(option,recommended,packed){
   const stop=context.stops.find(row=>row.id===option.stopId);if(!stop)return '';
@@ -37,7 +37,7 @@ export function createMealAgenda({container,getLanguage,getFoodPreferences=()=>[
   let notes;try{notes=mealsForStops(context?.meals??emptyTripMeals(),context?.stops??[]);}catch{return {rows:[]};}
   if(!notes.meals.length)return {rows:[]};
   const route=fresh()?context.snapshot.result.routes.find(row=>row.id===context.snapshot.selectedRouteId):null;
-  return assessTripMeals(route,context.stops,context.settings,notes,{departureDate:context.departureDate});
+  return assessTripMeals(route,context.stops,context.settings,notes,{departureDate:context.departureDate,assessment:fresh()?context.assessment??null:null});
  }
  function plannedMarkup(rows,result){
   if(!rows.length)return '';

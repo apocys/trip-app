@@ -1,0 +1,12 @@
+{
+  "score": 95,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "New native result selector and separate waiting note extend the established card layout.",
+    "Automatic cards now stack Keep and Use this trip actions with the existing icon and button style.",
+    "External map imagery is blocked in these explicitly labelled fixtures."
+  ],
+  "suggestions": [],
+  "reasoning": "The selected address, quantity and duration use the established two-line stop pattern. EN/FR 320/390px controls and waiting clocks remain readable, with measured44px targets and no page overflow."
+}

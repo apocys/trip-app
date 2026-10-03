@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createItineraryComparison,projectRoadsStaysJourney,captureItineraryPlan,retainPreparedItineraries,itineraryPlanSelections,itineraryHotelOptions,itineraryComparisonRequest,itineraryIdentity,itineraryComparisonResponseCurrent,projectItineraryJourney,itineraryComparisonVisible,retainItineraryHotelQuotes,itineraryCollectedHotelOptions} from '../public/itinerary-comparison-ui.mjs';
+import {selectedItineraryFixture,SELECTED_ITINERARY_CLOCK} from './fixtures/selected-itinerary-fixture.mjs';
 import {itineraryComparisonMessages} from '../public/itinerary-comparison-i18n.mjs';
 const now=Date.parse('2026-10-02T08:00:00Z'),iso=offset=>new Date(now+offset).toISOString();
 const stay=()=>({id:'stay-one',point:{label:'TEST ONLY Hotel Rivage',coordinates:[2.4,48.8]},kind:'stay',reservation:'planned',checkin:'2026-10-02',checkout:'2026-10-03',phone:'+33123456789',sourceUrl:'https://example.com/hotel',party:{adults:2,children:1,rooms:1}});
@@ -164,11 +165,12 @@ test('a bounded or empty advanced search cannot establish all plans over the who
 });
 test('kept cap badges, local edit invalidation and explicit Apply restore the captured cap without fetching',async()=>{
  const names=['HTMLElement','Element','HTMLButtonElement','HTMLSelectElement','HTMLInputElement','HTMLDetailsElement','document','fetch'],saved=Object.fromEntries(names.map(key=>[key,{exists:Object.hasOwn(globalThis,key),value:globalThis[key]}]));
- class Node{};class Button extends Node{constructor(attrs={}){super();this.attrs=attrs;this.dataset={itineraryApply:attrs.apply};this.disabled=false;}closest(){return this;}hasAttribute(name){return Object.hasOwn(this.attrs,name);}}
+ class Node{};class Button extends Node{constructor(attrs={}){super();this.attrs=attrs;this.dataset={itineraryApply:attrs.apply,itineraryPlanResult:attrs.result};this.disabled=false;}closest(){return this;}hasAttribute(name){return Object.hasOwn(this.attrs,name);}getAttribute(name){return this.attrs[name]??null;}}
+ class Select extends Node{constructor(attrs,value){super();this.attrs=attrs;this.value=value;}hasAttribute(name){return Object.hasOwn(this.attrs,name);}getAttribute(name){return this.attrs[name]??null;}}
  const listeners=new Map(),container={hidden:false,innerHTML:'',classList:{add(){}},dataset:{},contains:()=>false,querySelector:()=>null,querySelectorAll:()=>[],addEventListener:(name,handler)=>listeners.set(name,handler),removeEventListener:name=>listeners.delete(name),replaceChildren(){this.innerHTML='';}};
  let ui,fetches=0,applied=null,language='en',value=budgetCurrent(12345);const at=Date.now();value.snapshot.result.fetchedAt=new Date(at-1000).toISOString();value.snapshot.result.quoteExpiresAt=new Date(at+900000).toISOString();value.sourceExpiry=value.snapshot.result.quoteExpiresAt;
  try{
-  Object.assign(globalThis,{HTMLElement:Node,Element:Node,HTMLButtonElement:Button,HTMLSelectElement:class extends Node{},HTMLInputElement:class extends Node{},HTMLDetailsElement:class extends Node{},document:{activeElement:null},fetch:async()=>{fetches++;const plans=ui.getPlans(),result=response(plans);result.quoteExpiresAt=new Date(at+600000).toISOString();result.status='incomplete';result.completeComparable=false;result.recommendedPlanId=null;result.cheapestPlanId=null;result.recommendationBasis='cash-budget-exceeded';result.budget={maxCashCostCents:12345,status:'exceeded',scope:'whole-trip-cash'};result.plans[0].budgetStatus='exceeded';result.plans[0].eligible=false;return {ok:true,json:async()=>result};}});
+  Object.assign(globalThis,{HTMLElement:Node,Element:Node,HTMLButtonElement:Button,HTMLSelectElement:Select,HTMLInputElement:class extends Node{},HTMLDetailsElement:class extends Node{},document:{activeElement:null},fetch:async()=>{fetches++;const plans=ui.getPlans(),result=response(plans);result.quoteExpiresAt=new Date(at+600000).toISOString();result.status='incomplete';result.completeComparable=false;result.recommendedPlanId=null;result.cheapestPlanId=null;result.recommendationBasis='cash-budget-exceeded';result.budget={maxCashCostCents:12345,status:'exceeded',scope:'whole-trip-cash'};result.plans[0].budgetStatus='exceeded';result.plans[0].eligible=false;return {ok:true,json:async()=>result};}});
   ui=createItineraryComparison({container,getLanguage:()=>language,getCurrentPlan:()=>value,onApplyPlan:plan=>{applied=plan;value=structuredClone(plan);}});
   const click=attrs=>listeners.get('click')({target:new Button(attrs)});click({'data-itinerary-keep':true});assert.match(container.innerHTML,/Budget unverified/);assert.match(container.innerHTML,/€123\.45/);assert.match(container.innerHTML,/Whole-trip expenses/);
   language='fr';ui.render();assert.match(container.innerHTML,/Budget à confirmer/);assert.match(container.innerHTML,/Dépenses du voyage complet/);language='en';
@@ -260,16 +262,17 @@ test('kept cards show their own expense declarations before comparison and after
 
 async function withSinglePlanAssessment(run){
  const names=['HTMLElement','Element','HTMLButtonElement','HTMLSelectElement','HTMLInputElement','HTMLDetailsElement','document','fetch','navigator'],saved=Object.fromEntries(names.map(key=>[key,Object.getOwnPropertyDescriptor(globalThis,key)])),oldNow=Date.now;
- class Node{};class Button extends Node{constructor(attrs){super();this.attrs=attrs;this.dataset={itineraryApply:attrs.apply};this.disabled=false;}closest(){return this;}hasAttribute(name){return Object.hasOwn(this.attrs,name);}}
+ class Node{};class Button extends Node{constructor(attrs){super();this.attrs=attrs;this.dataset={itineraryApply:attrs.apply,itineraryPlanResult:attrs.result};this.disabled=false;}closest(){return this;}hasAttribute(name){return Object.hasOwn(this.attrs,name);}getAttribute(name){return this.attrs[name]??null;}}
+ class Select extends Node{constructor(attrs,value){super();this.attrs=attrs;this.value=value;}hasAttribute(name){return Object.hasOwn(this.attrs,name);}getAttribute(name){return this.attrs[name]??null;}}
  const listeners=new Map(),container={hidden:false,innerHTML:'',classList:{add(){}},dataset:{},contains:()=>false,querySelector:()=>null,querySelectorAll:()=>[],addEventListener:(name,handler)=>listeners.set(name,handler),removeEventListener:name=>listeners.delete(name),replaceChildren(){this.innerHTML='';}};
  const state={value:current(),language:'en',at:now,online:true,calls:[],applied:null,respond:null};let ui;
  try{
   Date.now=()=>state.at;
-  Object.assign(globalThis,{HTMLElement:Node,Element:Node,HTMLButtonElement:Button,HTMLSelectElement:class extends Node{},HTMLInputElement:class extends Node{},HTMLDetailsElement:class extends Node{},document:{activeElement:null},fetch:async(url,options)=>{state.calls.push({url,options,body:JSON.parse(options.body)});return state.respond?state.respond():{ok:true,json:async()=>response(ui.getPlans())};}});
+  Object.assign(globalThis,{HTMLElement:Node,Element:Node,HTMLButtonElement:Button,HTMLSelectElement:Select,HTMLInputElement:class extends Node{},HTMLDetailsElement:class extends Node{},document:{activeElement:null},fetch:async(url,options)=>{state.calls.push({url,options,body:JSON.parse(options.body)});return state.respond?state.respond():{ok:true,json:async()=>response(ui.getPlans())};}});
   Object.defineProperty(globalThis,'navigator',{configurable:true,value:{get onLine(){return state.online;}}});
-  ui=createItineraryComparison({container,getLanguage:()=>state.language,getCurrentPlan:()=>state.value,onApplyPlan:plan=>{state.applied=plan;}});
+  ui=createItineraryComparison({container,getLanguage:()=>state.language,getCurrentPlan:()=>state.value,onApplyPlan:plan=>{state.applied=plan;return state.applyResult;}});
   const click=attrs=>listeners.get('click')({target:new Button(attrs)}),button=()=>container.innerHTML.match(/<button[^>]*data-itinerary-compare[^>]*>[\s\S]*?<\/button>/)?.[0];
-  await run({state,ui,container,click,button,settle:()=>new Promise(resolve=>setImmediate(resolve))});
+  await run({state,ui,container,click,button,select:(attrs,value)=>listeners.get('change')({target:new Select(attrs,value)}),settle:()=>new Promise(resolve=>setImmediate(resolve))});
  }finally{ui?.destroy();Date.now=oldNow;for(const key of names){if(saved[key])Object.defineProperty(globalThis,key,saved[key]);else delete globalThis[key];}}
 }
 test('one retained plan offers explicit bilingual assessment and sends one captured candidate to the comparison endpoint',async()=>{
@@ -281,7 +284,7 @@ test('one retained plan offers explicit bilingual assessment and sends one captu
   assert.equal(state.calls.length,1);assert.equal(state.calls[0].url,'/api/itinerary-comparison');assert.equal(state.calls[0].options.method,'POST');
   assert.equal(state.calls[0].body.candidates.length,1);assert.deepEqual(state.calls[0].body,itineraryComparisonRequest(ui.getPlans(),{now}));
   assert.match(container.innerHTML,/data-itinerary-toll-status/);assert.match(container.innerHTML,/Compared cash estimate/);
-  click({apply:ui.getPlans()[0].id});assert.equal(state.applied.id,'plan-one');assert.equal(state.calls.length,1);
+  assert.match(container.innerHTML,/<button[^>]*data-itinerary-apply[^>]*disabled/);click({apply:ui.getPlans()[0].id,result:'kernel-1'});assert.equal(state.applied,null);assert.equal(state.calls.length,1);
   const next=current();next.snapshot.selectedRouteId='road-two';next.snapshot.result.routes[0].id='road-two';next.journey.energy.routeIds=['road-two'];
   assert.equal(ui.retainPreparedPlans([capture(next,'second')]),true);assert.match(button(),/Compare selected plans/);assert.doesNotMatch(button(),/disabled/);
  });
@@ -352,4 +355,18 @@ test('advanced meal replay accepts the authoritative source rounding boundary bu
 });
 test('missing essential driving counters cannot grant required-meal Apply through forged ready rows',()=>{
  for(const field of ['initialContinuousDrivingSeconds','initialDailyDrivingSeconds']){const value=mealCurrent();value.journey.context[field]=null;const plan=capture(value);assert.equal(itineraryComparisonResponseCurrent(mealReply(plan),[plan],{now}),false);}
+});
+
+// Apply acceptance uses real private solver evidence, rather than display-only DTOs.
+test('assessed result selector applies only its chosen purchase without another request',async()=>{
+ await withSinglePlanAssessment(async({state,ui,container,click,select,settle})=>{
+  state.at=SELECTED_ITINERARY_CLOCK;const fixture=selectedItineraryFixture(),plan=fixture.capture();state.value=fixture.current;
+  const proof=await fixture.assess(plan);state.respond=()=>({ok:true,json:async()=>proof.result});
+  assert.equal(ui.retainPreparedPlans([plan]),true);click({'data-itinerary-compare':true});await settle();
+  assert.match(container.innerHTML,/data-itinerary-assessed/);const chosen=proof.result.plans.find(row=>row.actions.some(action=>action.offerId==='selected'));
+  select({'data-itinerary-assessed':plan.id},chosen.planId);assert.equal(state.calls.length,1);
+  assert.match(container.innerHTML,new RegExp(`data-itinerary-plan-result="${chosen.planId}"`));
+  state.applyResult=false;click({apply:plan.id,result:chosen.planId});assert.match(container.innerHTML,/data-itinerary-assessed/);assert.match(container.innerHTML,new RegExp(`data-itinerary-plan-result="${chosen.planId}"`));state.applyResult=true;click({apply:plan.id,result:chosen.planId});assert.equal(state.calls.length,1);assert.equal(state.applied.appliedJourney.planId,chosen.planId);
+  assert.deepEqual(state.applied.energyDraft.stops[0].offers.map(offer=>offer.id),['selected']);assert.equal(state.applied.schedule.stops[0].activitySeconds,600);
+ });
 });

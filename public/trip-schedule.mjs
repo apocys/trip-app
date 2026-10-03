@@ -160,3 +160,59 @@ export function assessTripSchedule(route, stops, settings, {departureDate} = {})
   if (result.destinationInstant!==null && start!==null) result.elapsedSeconds=(Date.parse(result.destinationInstant)-start)/1000;
   return result;
 }
+
+/** Validate an in-memory assessed clock against the exact road and canonical
+ * assumptions. The caller separately proves source freshness and identity.
+ * Arrival waiting is separate from energy activity, meal rest and driving.
+ * @param {any} input
+ * @param {any} route
+ * @param {any} stops
+ * @param {any} settings
+ * @param {{departureDate?:string|null}} options
+ */
+export function normalizeAssessedTripSchedule(input,route,stops,settings,{departureDate}={}) {
+  record(input,['status','timeZone','departureInstant','destinationInstant','drivingSeconds','elapsedSeconds','rows','issues']);
+  const normalized=normalizeTripStops(stops),schedule=normalizeTripSchedule(settings,normalized);
+  // The source-bound service admits one extra whole-unit rounding difference
+  // beyond the leg count. Replay the exact admitted legs, with detached summed
+  // totals, while leaving ordinary schedule assessment and the source untouched.
+  let replayRoute=route;
+  if(Array.isArray(route?.legs)&&route.legs.length===normalized.length+1&&Reflect.ownKeys(route.legs).length===route.legs.length+1){
+    const metric=value=>Number.isSafeInteger(value)&&value>=0;
+    if(!route.legs.every(leg=>leg&&Reflect.ownKeys(leg).length===2&&Object.hasOwn(leg,'distanceMeters')&&Object.hasOwn(leg,'durationSeconds')&&metric(leg.distanceMeters)&&metric(leg.durationSeconds))||!metric(route.distanceMeters)||!metric(route.durationSeconds))throw new TypeError('Use exact source-derived integer legs.');
+    const distanceMeters=route.legs.reduce((sum,leg)=>sum+leg.distanceMeters,0),durationSeconds=route.legs.reduce((sum,leg)=>sum+leg.durationSeconds,0);
+    if(!Number.isSafeInteger(distanceMeters)||!Number.isSafeInteger(durationSeconds)||Math.abs(distanceMeters-route.distanceMeters)>route.legs.length+1||Math.abs(durationSeconds-route.durationSeconds)>route.legs.length+1)throw new TypeError('Assessed source totals differ from its legs.');
+    replayRoute={...route,distanceMeters,durationSeconds};
+  }
+  const driving=assessDrivingStretches(replayRoute,normalized);
+  if(input.status!=='estimated'||input.timeZone!==schedule.timeZone||driving.status!=='estimated')throw new TypeError('Invalid assessed timetable scope.');
+  const epoch=value=>{
+    if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(value)||!Number.isFinite(Date.parse(value))||new Date(value).toISOString()!==value)throw new TypeError('Invalid assessed instant.');
+    return Date.parse(value);
+  };
+  const seconds=value=>{if(!Number.isSafeInteger(value)||value<0||value>HORIZON_SECONDS)throw new TypeError('Invalid assessed duration.');return value;};
+  const issues=value=>{if(!Array.isArray(value)||value.length!==0||Reflect.ownKeys(value).length!==1)throw new TypeError('Only complete assessed clocks can be retained.');return [];};
+  const departure=resolveScheduleLocal(`${departureDate}T${schedule.departureTime}`,schedule.timeZone),start=epoch(input.departureInstant),end=epoch(input.destinationInstant);
+  if(departure.status!=='ready'||departure.instant!==input.departureInstant||end<start||seconds(input.elapsedSeconds)!==(end-start)/1000||seconds(input.drivingSeconds)!==driving.stretches.reduce((sum,row)=>sum+row.durationSeconds,0))throw new TypeError('Assessed departure or totals differ.');
+  if(!Array.isArray(input.rows)||input.rows.length!==normalized.length+1||Reflect.ownKeys(input.rows).length!==input.rows.length+1)throw new TypeError('Assessed rows must match the ordered road.');
+  let current=start;
+  const rows=input.rows.map((row,index)=>{
+    record(row,['stopId','arrivalInstant','activityStartInstant','departureInstant','issues','waitingSeconds']);
+    const stop=normalized[index],timing=schedule.stops[index],arrival=epoch(row.arrivalInstant),activityStart=epoch(row.activityStartInstant),waitingSeconds=seconds(row.waitingSeconds);
+    if(row.stopId!==(stop?.id??null)||arrival!==current+driving.stretches[index].durationSeconds*1000||activityStart<arrival||waitingSeconds!==(activityStart-arrival)/1000)throw new TypeError('Assessed arrival or waiting differs.');
+    if(stop){
+      const activity=Object.hasOwn(timing,'activitySeconds')?timing.activitySeconds:0;
+      if(activity===null)throw new TypeError('Unknown activity cannot retain assessed clocks.');
+      const next=epoch(row.departureInstant);
+      if(stop.kind==='break'){
+        if(timing.breakMinutes===null||next!==activityStart+(activity+timing.breakMinutes*60)*1000)throw new TypeError('Assessed break completion differs.');
+      }else{
+        const fixed=resolveScheduleLocal(timing.nextDepartureLocal,schedule.timeZone);
+        if(fixed.status!=='ready'||fixed.instant!==row.departureInstant||next<activityStart+activity*1000)throw new TypeError('Assessed overnight departure differs.');
+      }
+      current=next;
+    }else if(row.departureInstant!==null||activityStart!==end)throw new TypeError('Assessed destination differs.');
+    return {stopId:row.stopId,arrivalInstant:row.arrivalInstant,activityStartInstant:row.activityStartInstant,departureInstant:row.departureInstant,issues:issues(row.issues),waitingSeconds};
+  });
+  return {status:'estimated',timeZone:input.timeZone,departureInstant:input.departureInstant,destinationInstant:input.destinationInstant,drivingSeconds:input.drivingSeconds,elapsedSeconds:input.elapsedSeconds,rows,issues:issues(input.issues)};
+}

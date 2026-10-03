@@ -18,11 +18,13 @@ All compared alternatives must preserve the same multiset of meal requirements: 
 
 The client verifies the returned sidecar and meal window states. For advanced returned plans it replays exact source legs, declared arrival windows, selected offer duration, canonical breaks and overnight departures; fabricated clocks or an unmatched purchase cannot grant Apply. Basic results must equal an independent local assessment. Cancellation, active edits, lost source authority and expiry clear the result. Saved history retains user intent and duration, never computed meal clocks, a comparison winner, source tokens or provider prices.
 
+The [selected Apply continuation](SELECTED-ITINERARY-APPLY.md) now preserves the actual chosen purchase and its transient arrival waiting through both detailed and direct automatic Apply. Computed clocks remain outside history.
+
 ## Costs and remaining work
 
 Meal timing does not change the whole-party additional meal expense. Explicit zero and unknown remain distinct. Per-venue menu costs and overlap with the existing trip declaration still need an explicit accounting contract. Complete Easy/profile generation, coordinated discovery, venue hours/entrances, permitted Google details, physical phones and production source/hosting acceptance remain open.
 
-No new dependency, paid request, account activation or deployment is introduced. Shell v87 caches public assets; API responses remain excluded.
+No new dependency, paid request, account activation or deployment is introduced. Shell v88 caches public assets; API responses remain excluded.
 
 ## Reproduce
 

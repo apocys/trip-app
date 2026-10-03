@@ -1,0 +1,171 @@
+{
+  "checkedAt": "2026-10-03T01:31:20.998947+00:00",
+  "fixtureOnly": true,
+  "nodeTests": 1390,
+  "browserGroups": 91,
+  "reports": [
+    {
+      "file": "selected-itinerary-meal-verification.json",
+      "groups": 28
+    },
+    {
+      "file": "selected-itinerary-petrol-verification.json",
+      "groups": 11
+    },
+    {
+      "file": "selected-itinerary-ev-verification.json",
+      "groups": 8
+    },
+    {
+      "file": "selected-itinerary-schedule-regression.json",
+      "groups": 18
+    },
+    {
+      "file": "selected-itinerary-advanced-regression.json",
+      "groups": 15
+    },
+    {
+      "file": "selected-itinerary-overnight-regression.json",
+      "groups": 11
+    }
+  ],
+  "typecheck": "passed",
+  "lintFiles": 310,
+  "build": "passed",
+  "diffCheck": "passed",
+  "sourceFreeze": {
+    "recordedFiles": 54,
+    "allRecordedHashesMatch": true,
+    "sourceHashes": {
+      "public/app.js": "ede67acba8e5d4c68d03ee42da051c98a06fb0ae82da297a9c16a3cafdfabacc",
+      "public/sw.js": "2339b7fab94e967d537e04d79334b3fdd2534e3f4e8cd0c0a6a3f85849155b5e",
+      "public/trip-meals.mjs": "d600ecf5482a73072e7fcda8e5a63884ed1ae7ff6e743eaa569d766f282caf6b",
+      "public/trip-schedule.mjs": "7f2db3ca27e1405a12a9ab85a69a646743c5d2b606cbf8bd14008e9d5761d1c7",
+      "public/trip-schedule-ui.mjs": "58f1c184880274571e5e4bfb16dabe6b13914fc17c937399d725f3ed547a5692",
+      "public/meal-agenda-ui.mjs": "0c90d6076662103236cb35dff282afc302df8bb34a8e1e4f719766c27e7f24f6",
+      "public/meal-agenda-i18n.mjs": "6398eb9de57ae275b4d18daed0c5ea5094500364bb966a81b4f7a31474c1777d",
+      "public/meal-agenda.css": "a36a02e804bc65c9f69906b79e1a2f93462787fe86ab450cfa4fe5bf7eb23a47",
+      "public/meal-road-search-ui.mjs": "2d1813e2a9c2319e7b203a3b0ac88bcc2313d76cb0f51268609d79bd345b53d3",
+      "public/area-comparison-ui.mjs": "d27f81dcb953dfb3fb49c19f575f69e3fb6f742120a2d69878be28641e3dda4c",
+      "public/stay-comparison-ui.mjs": "42baa4ec292445a478da0175edaea92d8ca08dee41dca3c6a08ddc81ddca579d",
+      "public/stay-comparison-i18n.mjs": "b402e263a0bc8e9023e65dcb0d145f5619df8e377173a1069a6fbda688c4bf11",
+      "public/stay-comparison.css": "3dfbf6752daccf2a6709b8e64331d4a9392a8bd9ca214654bf7aa93f458bc315",
+      "public/trip-stops-ui.mjs": "00ad9edaae8d8a1046900455accb7d30b636a122dfcaf5b53cd0896516ac4091",
+      "public/route-drafts.mjs": "fb5d420ac670723886d05ee8c4550603318491eaf00046d569a43d964e6ae377",
+      "scripts/meal-itinerary-browser-check.mjs": "62145e3126fc3b7eb1ff70efa30d5306aa5a5b01cac3a46a7f2fd50923ce186e",
+      "public/itinerary-comparison-ui.mjs": "a34e5736ab68a9df001a128a92633df02fc6cf4f208c8f79904815b0663e20b1",
+      "public/itinerary-comparison-i18n.mjs": "7cbb727e940e25f13b81b9cbda9be652997ee953d2f1e5efbf10f14ee378df80",
+      "public/itinerary-comparison.css": "318a0fded3a7963de7f571413f3f04bef4549da7aa5d408ecbedcdf67cff0885",
+      "server/journey-trip.mjs": "a50d433f5244483485233d8e5675bd7eac3b2fb08f7a47f2ccd51537165ce381",
+      "server/itinerary-comparison.mjs": "98094e3ee1b8833b8de15ea7f960deba6005e12483ebe0439719583b45c38aa7",
+      "shared/journey-itinerary.mjs": "5375823f997ea11a771f58bc6844350b98b5314366833c53590e7c2a1e5b6db8",
+      "public/energy-plan-ui.mjs": "3a96a9a627e93d097013f542fc70f1a25aa9245b1338eb6cffe7c0cda9e57586",
+      "public/automatic-trip-journeys.mjs": "93798afd01ce4012d907c6807914fa72eb402cbc39b27de80487c5e4883372ab",
+      "public/automatic-trip-assessment.mjs": "decbe98eb6cd0c97c33dddd4e77310a069ab9b0eec1077d06f515129a49bc33f",
+      "public/overnight-journeys-ui.mjs": "7ca7ab1e9dd937289f65ba44f6d25624f6acfb87edb8687dfc93be6c836fe22f",
+      "public/overnight-journeys-i18n.mjs": "4edebc60000306c0eaebc03efe70f8dee54b1021b6a305a135917702566b2dff",
+      "public/overnight-journeys.css": "a1efa60233dcb67cd2af4ba4547bf6e53db169c64b05951df4104edc19ea1f62",
+      "public/fuel-journeys-ui.mjs": "10846145adef17a0783c04c38925e64a5145a0c83b47ca9411b7d85fb6031a32",
+      "public/fuel-journeys.mjs": "ef325f4618f56642f441c8f2783d60e1fd0b868732f29f3e6617ffdbae30d821",
+      "public/meal-agenda.mjs": "b73ba91fdf3d858b128928585ef7d7adefd5e4257156fa5a39686741d93b289c",
+      "server/app.mjs": "66a20cbecce93aba8e63ce3241bdee89b92a84593af068305810788390507dcf",
+      "server/live-trip.mjs": "4d562b3a97c077d24fd1116881db5976adb0b6eb0283706c8ba0e9482e47c537",
+      "server/energy-trip.mjs": "4cd0fb3f1d3231a428f5a86d332c84f4ca19412c36fc4813d05fbdd04ab3b2bb",
+      "shared/fuel-purchases.mjs": "0436e8ee0ed4aa789e42dba23482de6398e1ec9f6450d665f6cee27621071a98",
+      "shared/energy-itinerary.mjs": "5ab7229196a3b9fd5d2857890b2727e671a3997e1cf5ba69fb367cb937618c58",
+      "scripts/fixtures/fuel-journeys-trip-e2e.mjs": "6a1f7823cea34a433d2780838ba4347b319b922ec1d7636cbd7d92d14af5c880",
+      "scripts/automatic-trip-e2e.mjs": "19b72aa439f19b068a2a2945aa4dbf20c30ef9d307b0004ff9647fdfc6926204",
+      "public/ev-quotes.mjs": "ff9995efdfc7f8c6098e750ee6a1a7d8f8f9fdd7129dde78e6ca79daad4b2779",
+      "public/charging-journeys.mjs": "a2e9434792f8bb0bfdf19ef8ace278576b20e93d572487203a60009c5bce1d51",
+      "public/charging-journeys-ui.mjs": "af28548eb6edf4abc69c3ac1912317b2caf6dd4d9ec7afc4b90877f8a403eedb",
+      "public/charging-journeys-i18n.mjs": "d63f1a2c11166af02202bc42eec03762dee1be941c3d318f3713deb57ac96dbe",
+      "public/ev-energy.mjs": "6bedb7459310cfe943ac998c240d090acf151ff6a6692f456b9666b30fe517e6",
+      "server/ev-sessions.mjs": "76c3182f13e8ff9f3c1c6bc96eeb640ea2bae5b0ec0ab868fd45aad338021bd0",
+      "scripts/automatic-ev-trip-e2e.mjs": "6365ea86a386fd1c0ac71c82b816ea1161bc4d4f285a8b6a73ac794712843136",
+      "public/overnight-alternatives.mjs": "adc0f163ab48332a03025ad31a0150dcc44e77b083f0de86176f4590dde1e125",
+      "public/overnight-alternatives-ui.mjs": "fcefe05214ed5db56d25381bbcf4a4f167db57b2c5bea812092bd78f08be0b25",
+      "public/overnight-alternatives-i18n.mjs": "d1b2ca22f6635e252268551dbb761ccb76d8098a634f5c34425c672860eb4eca",
+      "public/overnight-alternatives.css": "3d37753b601ad48f1f5bc0e1f7d3846c5b8cc9998bb6f3b1754657adb2d02c2c",
+      "public/index.html": "8d6c56f19aa31eb265c315611df8a2874ec8ddb6d01984689803ed214961cc54",
+      "server/stay-quotes.mjs": "4c2e08b084fed0d0e5012079f490615c59b673cc039042826749503aca49eae0",
+      "public/live-planner.mjs": "69a271080f8b86a5dbd7d5ae2a96fb653f9ec8e448c27e49cc07a73c1abcf5e7",
+      "scripts/fixtures/overnight-alternatives-browser.mjs": "d7d36fa106bd4fc25a74ab90417e3233238a3a1eaa944cb0897f5a4080381479",
+      "scripts/overnight-alternatives-browser-check.mjs": "69ca490839e8c91ae204b752c00f6f61d95e721263c21bbea05ceaaca75a7217"
+    }
+  },
+  "preview": {
+    "checkedAt": "2026-10-03T01:24:07.702Z",
+    "shellVersion": 88,
+    "shellAssets": 127,
+    "files": [
+      {
+        "file": "public/app.js",
+        "sha256": "ede67acba8e5d4c68d03ee42da051c98a06fb0ae82da297a9c16a3cafdfabacc"
+      },
+      {
+        "file": "public/itinerary-comparison-i18n.mjs",
+        "sha256": "7cbb727e940e25f13b81b9cbda9be652997ee953d2f1e5efbf10f14ee378df80"
+      },
+      {
+        "file": "public/itinerary-comparison-ui.mjs",
+        "sha256": "a34e5736ab68a9df001a128a92633df02fc6cf4f208c8f79904815b0663e20b1"
+      },
+      {
+        "file": "public/meal-agenda-ui.mjs",
+        "sha256": "0c90d6076662103236cb35dff282afc302df8bb34a8e1e4f719766c27e7f24f6"
+      },
+      {
+        "file": "public/meal-agenda.mjs",
+        "sha256": "b73ba91fdf3d858b128928585ef7d7adefd5e4257156fa5a39686741d93b289c"
+      },
+      {
+        "file": "public/overnight-journeys-i18n.mjs",
+        "sha256": "4edebc60000306c0eaebc03efe70f8dee54b1021b6a305a135917702566b2dff"
+      },
+      {
+        "file": "public/overnight-journeys-ui.mjs",
+        "sha256": "7ca7ab1e9dd937289f65ba44f6d25624f6acfb87edb8687dfc93be6c836fe22f"
+      },
+      {
+        "file": "public/sw.js",
+        "sha256": "2339b7fab94e967d537e04d79334b3fdd2534e3f4e8cd0c0a6a3f85849155b5e"
+      },
+      {
+        "file": "public/trip-meals.mjs",
+        "sha256": "d600ecf5482a73072e7fcda8e5a63884ed1ae7ff6e743eaa569d766f282caf6b"
+      },
+      {
+        "file": "public/trip-schedule-i18n.mjs",
+        "sha256": "73cbd85a079b99665e164aeb302bf474e44d3a79c39f0e872c8853aa6a5cc7f8"
+      },
+      {
+        "file": "public/trip-schedule-ui.mjs",
+        "sha256": "58f1c184880274571e5e4bfb16dabe6b13914fc17c937399d725f3ed547a5692"
+      },
+      {
+        "file": "public/trip-schedule.mjs",
+        "sha256": "7f2db3ca27e1405a12a9ab85a69a646743c5d2b606cbf8bd14008e9d5761d1c7"
+      }
+    ],
+    "servedFilesMatch": true,
+    "distFilesMatch": true,
+    "privateModules": "404",
+    "productionReady": false
+  },
+  "productionPreflight": {
+    "upstreamHealth": "not-probed",
+    "restaurantsEnabled": true,
+    "productionReady": false
+  },
+  "physicalDevice": false,
+  "googleDetailsEnabled": false,
+  "scope": "Exact selected energy actions, direct reviewed Apply and private arrival waiting. Actual served controllers, HTTP and source registries backed by TEST ONLY providers. No live availability, paid account, Google content, booking, native launch or deployment.",
+  "remaining": [
+    "complete Easy/profile orchestration",
+    "per-venue meal cash",
+    "dated venue/access/availability",
+    "permitted Google details with accounts",
+    "durable production source operations",
+    "signed devices and hosting"
+  ]
+}

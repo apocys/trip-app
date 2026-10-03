@@ -4,6 +4,7 @@ import {createLiveTripServices} from '../../server/live-trip.mjs';
 import {validateHotelQuery,HOTEL_SOURCE,HOTEL_DETAILS_SOURCE} from '../../server/hotels.mjs';
 import {ROUTE_SOURCE} from '../../server/geography.mjs';
 import {TOLL_SOURCE} from '../../server/tolls.mjs';
+import {journeyRequestFromDraft} from '../../public/energy-plan-ui.mjs';
 
 const day=offset=>{const date=new Date();date.setUTCDate(date.getUTCDate()+offset);return date.toISOString().slice(0,10);};
 export const dates={departure:day(2),checkin:day(2),checkout:day(3),fixedCheckout:day(4)};
@@ -23,13 +24,12 @@ export function baseStops(){return [
 ];}
 export function currentPlan(result){
  const stops=baseStops(),schedule={version:1,timeZone:'Europe/Paris',departureTime:'08:00',stops:[{stopId:'fuel-before',breakMinutes:20,nextDepartureLocal:null},{stopId:'stay-target',breakMinutes:null,nextDepartureLocal:dates.checkout+'T08:00'},{stopId:'stay-fixed',breakMinutes:null,nextDepartureLocal:dates.fixedCheckout+'T08:00'}]};
- const energy={quoteToken:result.quoteToken,routeIds:[result.routes[0].id],vehicle:{kind:'petrol',capacityMilliUnits:60000,initialMilliUnits:40000,reserveMilliUnits:5000,consumptionMilliUnitsPer100Km:6000},stops:stops.map((stop,index)=>({id:stop.id,point:stop.point,elapsedSeconds:0,costs:index===1?[]:[{id:'entered-stop-cost',cents:index===0?400:0}],energyRequired:index===0,energyOffers:index===0?[{id:'entered-fuel',purchaseMilliUnits:10000,fromMilliUnits:null,durationSeconds:600,costCents:1800,unknownComponents:[]}]:[]})),terminal:{minimumMilliUnits:5000,comparisonMode:'equal-inventory',inventoryPriceMilliEurosPerUnit:1800},ranking:{valueOfTimeCentsPerHour:1000,maxExtraSeconds:1800}};
- const window=()=>({required:false,earliestLocal:null,latestLocal:null,allowWait:false});
- const context={departureDate:dates.departure,schedule,party,stops,rules:{maxContinuousDrivingSeconds:7200,maxDailyDrivingSeconds:21600,minimumBreakSeconds:900,minimumOvernightRestSeconds:28800},initialContinuousDrivingSeconds:0,initialDailyDrivingSeconds:0,restSeconds:stops.map((stop,index)=>({stopId:stop.id,seconds:index===0?1200:28800})),arrivalWindows:{version:1,stops:stops.map(stop=>({stopId:stop.id,...window()})),destination:window()}};
  const draftWindow=()=>({required:false,earliest:'',latest:'',allowWait:false,open:false});
- const energyDraft={capacity:'60',initial:'40',reserve:'5',consumption:'6',minimum:'5',timeValue:'10',maxExtra:'30',inventoryPrice:'1.8',mode:'equal-inventory',joint:true,priorContinuous:'0',priorDaily:'0',minimumBreak:'15',minimumOvernight:'480',destinationWindow:draftWindow(),stops:stops.map((stop,index)=>({id:stop.id,pointVersion:index+1,pointIdentity:JSON.stringify(stop.point),stopKind:stop.kind,pause:index===0?'20':'0',rest:index===0?'20':'480',cost:index===0?'4':index===1?'':'0',required:index===0,window:draftWindow(),offers:index===0?[{id:'entered-fuel',type:'entered',quantity:'10',from:'',minutes:'10',price:'18',unknown:'',compatible:false,eligible:false}]:[]}))};
+ const energyDraft={capacity:'60',initial:'40',reserve:'5',consumption:'6',minimum:'5',timeValue:'10',maxExtra:'30',inventoryPrice:'1.8',mode:'equal-inventory',joint:true,priorContinuous:'0',priorDaily:'0',minimumBreak:'15',minimumOvernight:'480',destinationWindow:draftWindow(),stops:stops.map((stop,index)=>({id:stop.id,pointVersion:index+1,pointIdentity:JSON.stringify(stop.point),stopKind:stop.kind,pause:index===0?'20':'0',rest:index===0?'20':'480',cost:index===0?'4':index===1?'':'0',required:index===0,window:draftWindow(),offers:index===0?[{id:'entered-fuel',sourceMode:'manual',quantity:'10',from:'',duration:'10',price:'18',compatible:false,eligible:false}]:[]}))};
  const settings={departureDate:dates.departure,party,preferences:{maxDailyDrivingHours:6,maxContinuousDrivingMinutes:120},vehicle:{kind:'petrol'}};
- return {journey:{energy,context},snapshot:{historical:false,origin,destination,selectedRouteId:result.routes[0].id,stops,result},settings,schedule,energyDraft,sourceExpiry:new Date(Math.min(Date.parse(result.quoteExpiresAt),Date.parse(result.fetchedAt)+900000)).toISOString(),fuelExpiry:null,evExpiry:null};
+ const snapshot={historical:false,origin,destination,selectedRouteId:result.routes[0].id,stops,result},journey=journeyRequestFromDraft(snapshot,'petrol',stops,energyDraft,{...settings,schedule,stops});
+ journey.energy.routeIds=[result.routes[0].id];
+ return {journey,snapshot,settings,schedule,energyDraft,sourceExpiry:new Date(Math.min(Date.parse(result.quoteExpiresAt),Date.parse(result.fetchedAt)+900000)).toISOString(),fuelExpiry:null,evExpiry:null};
 }
 function road(input){
  const points=[input.origin,...(input.waypoints??[]),input.destination],index=venues.findIndex(venue=>(input.waypoints??[]).some(point=>JSON.stringify(point.coordinates)===JSON.stringify(venue.coordinates))),durationSeconds=7200+Math.max(0,index)*300,distanceMeters=200000+Math.max(0,index)*10000,count=points.length-1;

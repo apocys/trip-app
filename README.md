@@ -165,6 +165,8 @@ Charging stations can now form a three-option road shortlist with explicit inser
 Precise charging now also offers **Along this road**: bounded sampled directory areas, station pins, local same-point connector/power filters and explicit detour insertion. Coverage and arrival availability remain unconfirmed. Read [charging corridor contract and evidence](docs/CHARGING-CORRIDOR.md).
 
 
+[Selected itinerary Apply](docs/SELECTED-ITINERARY-APPLY.md) now preserves each chosen fuel/charging offer and source-bound arrival waiting. Automatic source-pool cards can apply their reviewed trip directly; complete Easy/profile orchestration remains open.
+
 Precise [overnight areas](docs/OVERNIGHT-AREAS.md) follow reported driving-time targets when complete source guidance is usable. Distance-only fallback keeps daily hours unknown; traffic, rest, hotel detours and arrivals still require separate checks.
 
 Fresh hotel results can prepare up to three full trip alternatives for the same planned night. Choose properties, prepare roads, compare and explicitly Apply; the active trip stays unchanged during preparation. [Overnight alternative flow and limits](docs/OVERNIGHT-ALTERNATIVES.md).

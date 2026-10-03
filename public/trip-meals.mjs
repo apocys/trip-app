@@ -1,5 +1,5 @@
 import {normalizeTripStops} from './trip-stops.mjs';
-import {SCHEDULE_TIME_ZONES,normalizeTripSchedule,assessTripSchedule,resolveScheduleLocal} from './trip-schedule.mjs';
+import {SCHEDULE_TIME_ZONES,normalizeTripSchedule,assessTripSchedule,normalizeAssessedTripSchedule,resolveScheduleLocal} from './trip-schedule.mjs';
 
 const CLOCK=/^(?:[01]\d|2[0-3]):[0-5]\d$/;
 function record(value,fields){
@@ -84,17 +84,19 @@ export function addTripMeal(input,stops,stopId,intent){
  * @param {any} stops
  * @param {any} schedule
  * @param {any} meals
- * @param {{departureDate?:string|null}} options
+ * @param {{departureDate?:string|null,assessment?:any}} options
  */
-export function assessTripMeals(route,stops,schedule,meals,{departureDate}={}){
- const normalized=normalizeTripStops(stops),bound=normalizeTripMeals(meals,normalized),timetable=assessTripSchedule(route,normalized,schedule,{departureDate});
+export function assessTripMeals(route,stops,schedule,meals,{departureDate,assessment=null}={}){
+ const normalized=normalizeTripStops(stops),bound=normalizeTripMeals(meals,normalized);
+ let timetable;
+ try{timetable=assessment===null?assessTripSchedule(route,normalized,schedule,{departureDate}):normalizeAssessedTripSchedule(assessment,route,normalized,schedule,{departureDate});}catch{timetable=assessTripSchedule(null,normalized,schedule,{departureDate});}
  let timings;
  try{timings=normalizeTripSchedule(schedule,normalized);}catch{timings=null;}
  const timingById=new Map((timings?.stops??[]).map(row=>[row.stopId,row])),clockById=new Map(timetable.rows.filter(row=>row.stopId!==null).map(row=>[row.stopId,row]));
  const rows=bound.meals.map(({stopId,intent})=>{
   const row={stopId,intent,status:'unknown',startInstant:null,endInstant:null,timingOnly:true},timing=timingById.get(stopId),clock=clockById.get(stopId);
   if(!['estimated','partial'].includes(timetable.status)||!timing||!clock?.arrivalInstant||Object.hasOwn(timing,'activitySeconds')&&timing.activitySeconds===null)return row;
-  const start=Date.parse(clock.arrivalInstant)+(timing.activitySeconds??0)*1000;
+  const start=Date.parse(clock.activityStartInstant??clock.arrivalInstant)+(timing.activitySeconds??0)*1000;
   if(!Number.isFinite(start))return row;
   row.startInstant=new Date(start).toISOString();
   if(timing.breakMinutes===null||clock.departureInstant===null)return row;

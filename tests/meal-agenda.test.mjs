@@ -7,6 +7,12 @@ const stop=(id,kind='break')=>({id,kind,point:{label:`TEST ONLY Address ${id}`,c
 const road=durations=>({distanceMeters:durations.length*100,durationSeconds:durations.reduce((sum,value)=>sum+value,0),legs:durations.map(durationSeconds=>({distanceMeters:100,durationSeconds}))});
 const timing=(stops=[],extra={})=>({...emptyTripSchedule(stops),departureTime:'11:00',timeZone:'UTC',...extra});
 const assess=(durations,stops=[],schedule=timing(stops),preferences=defaultMealPreferences(),departureDate='2026-10-03')=>assessMealAgenda(road(durations),stops,schedule,{departureDate,preferences});
+test('an assessed wait does not become road travel or available meal duration',()=>{
+ const s=[stop('meal')],schedule=timing(s,{departureTime:'08:00'});schedule.stops[0].breakMinutes=45;schedule.stops[0].activitySeconds=600;
+ const assessment={status:'estimated',timeZone:'UTC',departureInstant:'2026-10-03T08:00:00.000Z',destinationInstant:'2026-10-03T13:55:00.000Z',drivingSeconds:7200,elapsedSeconds:21300,rows:[{stopId:'meal',arrivalInstant:'2026-10-03T09:00:00.000Z',activityStartInstant:'2026-10-03T12:00:00.000Z',departureInstant:'2026-10-03T12:55:00.000Z',waitingSeconds:10800,issues:[]},{stopId:null,arrivalInstant:'2026-10-03T13:55:00.000Z',activityStartInstant:'2026-10-03T13:55:00.000Z',departureInstant:null,waitingSeconds:0,issues:[]}],issues:[]};
+ const result=assessMealAgenda(road([3600,3600]),s,schedule,{departureDate:'2026-10-03',assessment}),lunch=result.windows[0];assert.equal(result.status,'estimated');assert.deepEqual(lunch.roadLegIndices,[1]);assert.equal(lunch.stopOptions[0].startInstant,'2026-10-03T12:10:00.000Z');assert.equal(lunch.stopOptions[0].endInstant,'2026-10-03T12:55:00.000Z');assert.equal(lunch.stopOptions[0].overlapSeconds,2700);assert.equal(lunch.recommendationStopId,'meal');
+ const bad=structuredClone(assessment);bad.rows[0].waitingSeconds++;assert.equal(assessMealAgenda(road([3600,3600]),s,schedule,{departureDate:'2026-10-03',assessment:bad}).status,'unknown');assert.deepEqual(assessMealAgenda(road([3600,3600]),s,schedule,{departureDate:'2026-10-03',assessment:bad}).windows,[]);
+});
 
 test('meal preferences are detached exact daily assumptions with bounded same-day windows',()=>{
  const first=defaultMealPreferences(),second=defaultMealPreferences();first.lunch.start='11:30';assert.equal(second.lunch.start,'12:00');
