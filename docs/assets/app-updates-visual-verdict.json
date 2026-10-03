@@ -1,0 +1,11 @@
+{
+  "score": 94,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "The waiting-update row adds 44px only while an update is pending; it follows the existing green icon and compact typography.",
+    "French close-all-tabs feedback wraps more than English inside the existing temporary toast."
+  ],
+  "suggestions": [],
+  "reasoning": "The new action fits EN/FR320/390 without overlapping inputs or map controls. Milo and Cancel remain visible during both held search and generation, retaining the established identity."
+}

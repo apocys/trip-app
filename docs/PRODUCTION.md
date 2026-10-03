@@ -1,5 +1,7 @@
 # Production delivery gates
 
+The v105 PWA shell waits to activate an update until the final app tab/window closes. Open trips are never automatically reloaded; the update action only explains how to finish and reopen. [Installed-worker acceptance and limitations](APP-UPDATES.md). Physical installed Android/iOS lifecycle and restoration remain required before release.
+
 [Reviewed joint Easy drafts](EASY-JOINT-DRAFTS.md) now retain chosen qualified fuel/EV offers and assess vehicle range, driving, rest and meal timing, including bounded new hotel alternatives with explicit overnight declarations. Missing full cash, fresh qualified energy discovery, actual availability/access/hours, approved Google SDK, signed physical devices and hosting remain gates. Synthetic served acceptance and disabled providers do not close them.
 
 [Optional Google venue details](GOOGLE-VENUE-DETAILS.md) now has a disabled-by-default account-ready adapter. Exact reviewed identities open an attributed, isolated UI Kit view; no Google content is copied into ranking or history. Configure the private registry, restricted browser key and Google quotas, then verify genuine SDK/referrer/CORS and signed-phone behavior before activation. Current acceptance uses synthetic suppliers and an intercepted SDK; no live rating, paid activation or deployment is proven.

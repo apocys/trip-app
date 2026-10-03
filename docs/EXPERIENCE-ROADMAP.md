@@ -139,8 +139,7 @@ Next acceptance items:
 - **P1:** qualify fresh EV sessions from actual arrival SOC/time, connector, vehicle limits, memberships and required charge, then repeat meal/stay/range checks.
 - **P1:** verify motorway direction and entrance access, dated hours, stock/connector availability and overlapping meal/charge activity.
 - **P1:** complete whole-party cash coverage, including tolls, meal/parking and station fees; show unresolved obligations without a cheapest-trip claim.
-- **P1:** preserve an unsaved trip during PWA upgrades and test an already-installed cache receiving new code; update activation currently reloads controlled pages.
 - **P2:** replace conservative meal-slot reservation with exact branch needs while retaining the eight-stop and provider-query ceilings.
 - **P2:** expand shortlist coverage only within an explicit provider-cost allowance; distinguish sources discovered, shortlisted and actually compared.
 
-- **P2 · compact search feedback:** keep generation status and Milo visible while long declaration sheets scroll on small phones.
+[Safe app updates and compact search feedback](APP-UPDATES.md) now keep installed updates waiting while any Miloroute tab is open, preserve unsaved inputs without reloading, and keep Milo/progress/Cancel visible during searches and draft generation on small phones. Signed Android/iOS background, restoration and keyboard acceptance remain required.

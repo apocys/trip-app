@@ -1,0 +1,267 @@
+{
+  "error": "Error: locator.evaluateAll: Execution context was destroyed, most likely because of a navigation",
+  "checks": [
+    {
+      "name": "First installation stays quiet",
+      "result": "pass",
+      "evidence": "Actual first worker installs/activates and claims its first page without a false pending-update badge."
+    }
+  ],
+  "errors": [],
+  "sourceHashes": {
+    "public/app-updates.mjs": "c1f995839655ff9de594d583d003feff80e1764cf7d3cf7f0ba0ee97c132fd56",
+    "public/app.js": "5163d7243ce25c9ecad72a0ff2aa4fa86e0d64c2acbc90dcf655854c54255774",
+    "public/sw.js": "ddc6e5a6984aac95b8f0d1efd31eb135f8d0f63866465d86046dbb70001d8624",
+    "public/index.html": "e8c4a884a9ecd1b31374399591969ffae9930420445a75746b9ac63f71821754",
+    "public/app-shell.css": "01441e64245b1d71d3f77fc3944378eee3846013733352eab1b4870a4a97d1ac",
+    "public/shell-i18n.mjs": "c0b4ab235878c8d93c09aececd1d424d08773711cb1b95e97824fa7e7e5249cc",
+    "scripts/app-updates-browser-check.mjs": "ff3eccdd2b927dc2baa392baea545c00bd66f5b5ce38b35e7cdd0062246ae240",
+    "server/app.mjs": "543c0460209b87a859b21c46ab123b69334c8ac4e555e4e98c11218abcd86130"
+  },
+  "temporaryWorkerVersions": {
+    "initial": "miloroute-shell-qa-1791022745210-initial",
+    "waiting": "miloroute-shell-qa-1791022745210-waiting",
+    "failed": "miloroute-shell-qa-1791022745210-failed",
+    "forced": "miloroute-shell-qa-1791022745210-forced",
+    "legacyInitial": "miloroute-shell-qa-1791022745210-legacy-initial",
+    "legacyCurrent": "miloroute-shell-qa-1791022745210-legacy-current"
+  },
+  "baseline": "fc1d0d2",
+  "providerCalls": 3,
+  "unexpectedDeviceCalls": 0,
+  "navigationCounts": [
+    3
+  ],
+  "state": {
+    "waiting": null,
+    "active": "activated",
+    "controller": true,
+    "caches": [
+      "miloroute-shell-qa-1791022745210-waiting"
+    ]
+  },
+  "raw": [
+    [
+      "location-origin",
+      "locationOrigin",
+      null,
+      ""
+    ],
+    [
+      "location-destination",
+      "locationDestination",
+      null,
+      ""
+    ],
+    [
+      "departure-date",
+      "departureDate",
+      null,
+      "2026-10-10"
+    ],
+    [
+      "",
+      "adults",
+      null,
+      "2"
+    ],
+    [
+      "",
+      "children",
+      null,
+      "0"
+    ],
+    [
+      "",
+      "rooms",
+      null,
+      "1"
+    ],
+    [
+      "daily-hours",
+      "dailyHours",
+      null,
+      "6"
+    ],
+    [
+      "trip-budget",
+      "tripBudget",
+      null,
+      ""
+    ],
+    [
+      "night-budget",
+      "nightBudget",
+      null,
+      "140"
+    ],
+    [
+      "vehicle",
+      "vehicle",
+      null,
+      "petrol"
+    ],
+    [
+      "",
+      "continuousMinutes",
+      null,
+      "120"
+    ],
+    [
+      "",
+      "amenity",
+      null,
+      false
+    ],
+    [
+      "",
+      "amenity",
+      null,
+      false
+    ],
+    [
+      "",
+      "amenity",
+      null,
+      false
+    ],
+    [
+      "require-ev",
+      "requireEv",
+      null,
+      false
+    ],
+    [
+      "food-preference",
+      "food",
+      null,
+      ""
+    ],
+    [
+      "origin",
+      "origin",
+      null,
+      "Paris"
+    ],
+    [
+      "destination",
+      "destination",
+      null,
+      "Barcelona"
+    ],
+    [
+      "trip-stop-query",
+      null,
+      null,
+      ""
+    ],
+    [
+      "trip-stop-kind",
+      null,
+      null,
+      "break"
+    ],
+    [
+      "",
+      null,
+      null,
+      false
+    ],
+    [
+      "",
+      null,
+      null,
+      false
+    ],
+    [
+      "stay-comparison-query",
+      null,
+      null,
+      ""
+    ],
+    [
+      "stay-comparison-insertion",
+      null,
+      null,
+      "0"
+    ],
+    [
+      "stay-comparison-limit",
+      null,
+      null,
+      "30"
+    ],
+    [
+      "charging-location",
+      null,
+      null,
+      ""
+    ],
+    [
+      "charging-connector",
+      null,
+      null,
+      "any"
+    ],
+    [
+      "charging-power",
+      null,
+      null,
+      "0"
+    ],
+    [
+      "charging-comparison-insertion",
+      null,
+      null,
+      "0"
+    ],
+    [
+      "charging-comparison-limit",
+      null,
+      null,
+      "30"
+    ],
+    [
+      "area-comparison-query",
+      null,
+      null,
+      ""
+    ],
+    [
+      "area-comparison-insertion",
+      null,
+      null,
+      "0"
+    ],
+    [
+      "area-comparison-limit",
+      null,
+      null,
+      "30"
+    ],
+    [
+      "fuel-location",
+      null,
+      null,
+      ""
+    ],
+    [
+      "fuel-grade",
+      null,
+      null,
+      "E10"
+    ],
+    [
+      "break-reminder-minutes",
+      null,
+      null,
+      "30"
+    ],
+    [
+      "trip-name",
+      "tripName",
+      null,
+      ""
+    ]
+  ]
+}

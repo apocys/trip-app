@@ -1,0 +1,108 @@
+{
+  "status": "passed",
+  "baseline": null,
+  "checks": [
+    {
+      "name": "First installation stays quiet",
+      "result": "pass",
+      "evidence": "Actual first worker installs/activates and claims its first page without a false pending-update badge."
+    },
+    {
+      "name": "Installed update waits without reloading or changing an unsaved trip",
+      "result": "pass",
+      "evidence": "Only the temporary worker cache/version name changed. Raw precise input and vehicle/driving declarations, focus and navigation count remain unchanged."
+    },
+    {
+      "name": "Waiting banner EN/FR320/390 is touch-sized and keeps trip fields",
+      "result": "pass",
+      "evidence": "Four actual views fit the viewport with44px minimum target; clicking provides close-all-tabs instructions only."
+    },
+    {
+      "name": "Late second tab observes waiting and keeps the old worker active",
+      "result": "pass",
+      "evidence": "Closing one of two controlled app pages does not activate the update."
+    },
+    {
+      "name": "Closing every app tab activates the waiting release",
+      "result": "pass",
+      "evidence": "The new page uses the updated shell; old cache removal follows actual activation, with no pending badge."
+    },
+    {
+      "name": "Activated public shell and update observer work offline",
+      "result": "pass",
+      "evidence": "Actual CacheStorage includes the new module and excludes API/data responses; offline reload keeps a usable app."
+    },
+    {
+      "name": "A failed shell installation preserves the active client/cache",
+      "result": "pass",
+      "evidence": "A real missing shell-file404 makes cache.addAll fail and the installing worker redundant; the working release survives."
+    },
+    {
+      "name": "Unexpected external activation cannot trigger an automatic app reload",
+      "result": "pass",
+      "evidence": "TEST ONLY DevTools worker evaluation invokes skipWaiting; genuine controllerchange preserves unsaved fields and focus. Product code performs no such activation."
+    },
+    {
+      "name": "A running legacy app receives the current release without reloading",
+      "result": "pass",
+      "evidence": "Actual fc1d0d2 app/worker, including its live automatic-reload handler, preserves precise unsaved fields, declarations, focus and navigation while the current worker waits. Closing all legacy tabs activates current app.js with bytes equal to frozen source and the new observer available."
+    }
+  ],
+  "screenshots": [
+    "app-update-en-320.png",
+    "app-update-en-390.png",
+    "app-update-fr-320.png",
+    "app-update-fr-390.png"
+  ],
+  "touchChecks": [
+    {
+      "language": "en",
+      "viewportWidth": 320,
+      "width": 320,
+      "height": 44
+    },
+    {
+      "language": "en",
+      "viewportWidth": 390,
+      "width": 390,
+      "height": 44
+    },
+    {
+      "language": "fr",
+      "viewportWidth": 320,
+      "width": 320,
+      "height": 44
+    },
+    {
+      "language": "fr",
+      "viewportWidth": 390,
+      "width": 390,
+      "height": 44
+    }
+  ],
+  "sourceHashes": {
+    "public/app-updates.mjs": "c1f995839655ff9de594d583d003feff80e1764cf7d3cf7f0ba0ee97c132fd56",
+    "public/app.js": "5163d7243ce25c9ecad72a0ff2aa4fa86e0d64c2acbc90dcf655854c54255774",
+    "public/sw.js": "ddc6e5a6984aac95b8f0d1efd31eb135f8d0f63866465d86046dbb70001d8624",
+    "public/index.html": "e8c4a884a9ecd1b31374399591969ffae9930420445a75746b9ac63f71821754",
+    "public/app-shell.css": "01441e64245b1d71d3f77fc3944378eee3846013733352eab1b4870a4a97d1ac",
+    "public/shell-i18n.mjs": "c0b4ab235878c8d93c09aececd1d424d08773711cb1b95e97824fa7e7e5249cc",
+    "scripts/app-updates-browser-check.mjs": "ff3eccdd2b927dc2baa392baea545c00bd66f5b5ce38b35e7cdd0062246ae240",
+    "server/app.mjs": "543c0460209b87a859b21c46ab123b69334c8ac4e555e4e98c11218abcd86130"
+  },
+  "temporaryWorkerVersions": {
+    "initial": "miloroute-shell-qa-1791022713020-initial",
+    "waiting": "miloroute-shell-qa-1791022713020-waiting",
+    "failed": "miloroute-shell-qa-1791022713020-failed",
+    "forced": "miloroute-shell-qa-1791022713020-forced",
+    "legacyInitial": "miloroute-shell-qa-1791022713020-legacy-initial",
+    "legacyCurrent": "miloroute-shell-qa-1791022713020-legacy-current"
+  },
+  "realSourceCache": "miloroute-shell-v105",
+  "temporarySourceSwSha256": "ddc6e5a6984aac95b8f0d1efd31eb135f8d0f63866465d86046dbb70001d8624",
+  "providerCalls": 9,
+  "unexpectedDeviceCalls": 0,
+  "externalRequestsBlocked": 420,
+  "actualInstalledWorkers": true,
+  "productionDeployment": false
+}

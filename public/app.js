@@ -1,3 +1,4 @@
+import {observeAppUpdates} from './app-updates.mjs';
 import {googleVenueButton} from './google-venue-link.mjs';
 import {createGoogleVenueDetails} from './google-venue-details-ui.mjs';
 import {createMealRoadSearch} from './meal-road-search-ui.mjs';
@@ -757,7 +758,16 @@ window.addEventListener('offline',() => { feedback(t('offline')); });
 window.addEventListener('online',() => { feedback(''); });
 window.addEventListener('beforeinstallprompt',event => { event.preventDefault();installEvent = event;element('install-app').hidden = false; });
 element('install-app').addEventListener('click',async() => { if (installEvent) { await installEvent.prompt();installEvent = null;element('install-app').hidden = true; } else toast(t('installManual')); });
-if ('serviceWorker' in navigator) { const hadController=Boolean(navigator.serviceWorker.controller);let refreshed=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController&&!refreshed){refreshed=true;location.reload();}});navigator.serviceWorker.register('/sw.js').catch(() => {}); }
+element('app-update-ready').addEventListener('click',()=>toast(t('appUpdateHint')));
+if ('serviceWorker' in navigator) {
+  void navigator.serviceWorker.register('/sw.js').then(registration=>{
+    const updates=observeAppUpdates(registration,{onChange:({pending})=>{
+      element('app-update-ready').hidden=!pending;
+      if(pending)document.body.dataset.appUpdate='ready';else delete document.body.dataset.appUpdate;
+    }});
+    window.addEventListener('pagehide',()=>updates.destroy(),{once:true});
+  }).catch(()=>{});
+}
 control('departureDate').value = defaultDate();
 /** @type {HTMLInputElement} */ (control('departureDate')).min = new Date().toLocaleDateString('en-CA');
 updateRange(); renderSaved();

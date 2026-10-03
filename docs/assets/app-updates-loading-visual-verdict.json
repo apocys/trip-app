@@ -1,0 +1,11 @@
+{
+  "score": 95,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "The single Milo and progress row now occupies a compact tinted panel above the footer actions.",
+    "Search fields scroll independently while loading feedback and Cancel remain inside the viewport."
+  ],
+  "suggestions": [],
+  "reasoning": "The existing Miloroute identity and form hierarchy are preserved. Actual held source and generation screens keep the mascot, progress and44px cancellation visible in English and French at320 and390px without scrolling the body."
+}

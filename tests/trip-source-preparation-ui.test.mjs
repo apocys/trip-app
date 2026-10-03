@@ -289,3 +289,13 @@ test('fresh refill requires future meal consent even when the original road miss
  assert.equal(h.dialog.querySelector('[data-source-generate]').disabled,true);await h.dialog.submit('[data-source-generate]');assert.equal(h.requests.length,0);assert.equal(generated.length,0);
  const included=h.dialog.querySelector('[data-source-field="meals"]');included.checked=true;h.dialog.listeners.get('change')({target:included});assert.equal(h.dialog.querySelector('[data-source-generate]').disabled,false);await h.dialog.submit('[data-source-generate]');assert.equal(generated.length,1);assert.equal(generated[0].meals,null,'meal discovery is deferred until the refill road exists');
 });
+
+for(const language of ['en','fr'])for(const phase of ['source','generation'])test(`single loading feedback lives with actions during held ${phase} ${language}`,async context=>{
+ const held=deferred();let generating=false;const h=harness(context,{hold:phase==='source',onGenerate:async(_prepared,captured)=>{generating=true;await held.promise;return easyBundle(captured);}});h.setLanguage(language);h.ui.render();
+ if(phase==='generation')h.dialog.querySelector('[data-source-field="energy"]').checked=false;
+ const pending=h.dialog.submit(phase==='generation'?'[data-source-generate]':'[data-source-search]');
+ if(phase==='source')await awaitRequest(h);else{for(let i=0;i<100&&!generating;i++)await Promise.resolve();assert.equal(generating,true);}
+ const html=h.dialog.innerHTML;assert.equal((html.match(/class="source-loading"/g)??[]).length,1);assert.equal((html.match(/<img data-milo/g)??[]).length,1);assert.equal((html.match(/<progress /g)??[]).length,1);assert.ok(html.indexOf('class="source-loading"')>html.indexOf('<footer class="source-footer"'),'loading feedback must be in the action footer');assert.equal((html.match(/role="status"/g)??[]).length,1,'busy feedback has one live status');assert.ok(h.dialog.querySelector('[data-source-close]'));
+ const body=h.dialog.querySelector('.source-body');body.scrollTop=157;h.ui.render();assert.equal(h.dialog.querySelector('.source-body').scrollTop,157);
+ if(phase==='source')h.held.resolve();else held.resolve();await pending;assert.equal((h.dialog.innerHTML.match(/class="source-loading"/g)??[]).length,0);
+});

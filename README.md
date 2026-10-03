@@ -1,5 +1,7 @@
 # Miloroute
 
+**Phone feedback and updates:** Milo and Cancel stay visible while finding stops or creating drafts. Installed app updates wait until every Miloroute tab is closed, preserving the open trip. [Behavior and verification](docs/APP-UPDATES.md).
+
 **Easy trips:** reuse your saved preferences, set this trip's departure and starting energy, then **Create trip drafts**. Review timed meals and hotel alternatives before Apply. Reviewed petrol/diesel vehicles can opt into one privately sized fresh refill; [scope and remaining automatic coverage](docs/EASY-FUEL-DRAFTS.md). Generated stay, meal and qualified charging rows offer Google Maps review search; matched Google details on discovery cards require approved credentials. [Feedback, delivered behavior and next priorities](docs/EXPERIENCE-ROADMAP.md).
 
 **Find stops for this trip:** prepare fresh hotel, timed restaurant and reported fuel/charging options in one bounded EN/FR search. Review every returned choice in the existing selectors; confirmed stays and chosen energy stops remain intact. No automatic selection, booking or complete-cost claim. [Contract and evidence](docs/TRIP-SOURCE-PREPARATION.md).

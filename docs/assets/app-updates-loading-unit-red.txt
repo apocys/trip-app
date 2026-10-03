@@ -1,0 +1,478 @@
+raft without supplier requests or automatic Apply
+  ---
+  duration_ms: 2.646583
+  type: 'test'
+  ...
+# Subtest: meal draft Apply needs its own explicit location and opening-hours acknowledgement
+ok 21 - meal draft Apply needs its own explicit location and opening-hours acknowledgement
+  ---
+  duration_ms: 3.826791
+  type: 'test'
+  ...
+# Subtest: held draft generation cannot publish or Apply after close
+ok 22 - held draft generation cannot publish or Apply after close
+  ---
+  duration_ms: 2.410708
+  type: 'test'
+  ...
+# Subtest: held draft generation cannot publish or Apply after offline
+ok 23 - held draft generation cannot publish or Apply after offline
+  ---
+  duration_ms: 2.329709
+  type: 'test'
+  ...
+# Subtest: held draft generation cannot publish or Apply after trip changed
+ok 24 - held draft generation cannot publish or Apply after trip changed
+  ---
+  duration_ms: 2.806292
+  type: 'test'
+  ...
+# Subtest: held draft generation cannot publish or Apply after raw source changed
+ok 25 - held draft generation cannot publish or Apply after raw source changed
+  ---
+  duration_ms: 2.556417
+  type: 'test'
+  ...
+# Subtest: held draft generation cannot publish or Apply after source expired
+ok 26 - held draft generation cannot publish or Apply after source expired
+  ---
+  duration_ms: 1.999959
+  type: 'test'
+  ...
+# Subtest: source publication is rebased before generation and later source changes still revoke drafts
+ok 27 - source publication is rebased before generation and later source changes still revoke drafts
+  ---
+  duration_ms: 2.894458
+  type: 'test'
+  ...
+# Subtest: each candidate needs its own acknowledgement and changing a check preserves focus
+ok 28 - each candidate needs its own acknowledgement and changing a check preserves focus
+  ---
+  duration_ms: 3.731083
+  type: 'test'
+  ...
+# Subtest: draft acknowledgement and language redraw preserve review scroll but reopening starts at the top
+ok 29 - draft acknowledgement and language redraw preserve review scroll but reopening starts at the top
+  ---
+  duration_ms: 3.16825
+  type: 'test'
+  ...
+# Subtest: meal timing blocks Apply even after explicit review
+ok 30 - meal timing blocks Apply even after explicit review
+  ---
+  duration_ms: 2.402375
+  type: 'test'
+  ...
+# Subtest: exceeded budget blocks Apply even after explicit review
+ok 31 - exceeded budget blocks Apply even after explicit review
+  ---
+  duration_ms: 2.162
+  type: 'test'
+  ...
+# Subtest: bundle expiry is checked on Apply without relying on timers
+ok 32 - bundle expiry is checked on Apply without relying on timers
+  ---
+  duration_ms: 2.853416
+  type: 'test'
+  ...
+# Subtest: refused Apply leaves reviewed choices open and does not report success
+ok 33 - refused Apply leaves reviewed choices open and does not report success
+  ---
+  duration_ms: 2.472625
+  type: 'test'
+  ...
+# Subtest: missing meal timing blocks forged Easy submit before source work
+ok 34 - missing meal timing blocks forged Easy submit before source work
+  ---
+  duration_ms: 1.935416
+  type: 'test'
+  ...
+# Subtest: unchecking an unmet suggested meal blocks generation before any source query
+ok 35 - unchecking an unmet suggested meal blocks generation before any source query
+  ---
+  duration_ms: 51.981875
+  type: 'test'
+  ...
+# Subtest: fulfilled mandatory meal remains intact and generates without a restaurant lookup
+ok 36 - fulfilled mandatory meal remains intact and generates without a restaurant lookup
+  ---
+  duration_ms: 6.731708
+  type: 'test'
+  ...
+# Subtest: advanced mode does not expose Easy generation
+ok 37 - advanced mode does not expose Easy generation
+  ---
+  duration_ms: 0.736625
+  type: 'test'
+  ...
+# Subtest: chosen scheduled stay permits Easy generation and preserves reservation and contacts on Apply
+ok 38 - chosen scheduled stay permits Easy generation and preserves reservation and contacts on Apply
+  ---
+  duration_ms: 14.692791
+  type: 'test'
+  ...
+# Subtest: chosen stay with no remaining source anchors still permits complete scheduled drafts
+ok 39 - chosen stay with no remaining source anchors still permits complete scheduled drafts
+  ---
+  duration_ms: 4.071083
+  type: 'test'
+  ...
+# Subtest: Easy stay and meal reviews use their retained points without Google matching or supplier calls
+ok 40 - Easy stay and meal reviews use their retained points without Google matching or supplier calls
+  ---
+  duration_ms: 22.150708
+  type: 'test'
+  ...
+# Subtest: missing overnight departure withholds Easy before providers even without meal preferences
+ok 41 - missing overnight departure withholds Easy before providers even without meal preferences
+  ---
+  duration_ms: 2.64425
+  type: 'test'
+  ...
+# Subtest: checkout conflict withholds Easy before providers even without meal preferences
+ok 42 - checkout conflict withholds Easy before providers even without meal preferences
+  ---
+  duration_ms: 10.97875
+  type: 'test'
+  ...
+# Subtest: unknown break duration withholds Easy before providers even without meal preferences
+ok 43 - unknown break duration withholds Easy before providers even without meal preferences
+  ---
+  duration_ms: 2.903458
+  type: 'test'
+  ...
+# Subtest: unknown departure withholds Easy before providers even without meal preferences
+ok 44 - unknown departure withholds Easy before providers even without meal preferences
+  ---
+  duration_ms: 2.275084
+  type: 'test'
+  ...
+# Subtest: invalid or ambiguous DST stay departure cannot consume source calls
+ok 45 - invalid or ambiguous DST stay departure cannot consume source calls
+  ---
+  duration_ms: 18.230834
+  type: 'test'
+  ...
+# Subtest: invalid or ambiguous DST stay departure cannot consume source calls
+ok 46 - invalid or ambiguous DST stay departure cannot consume source calls
+  ---
+  duration_ms: 14.756084
+  type: 'test'
+  ...
+# Subtest: more than two retained stays keeps Easy outside its bounded scope
+ok 47 - more than two retained stays keeps Easy outside its bounded scope
+  ---
+  duration_ms: 1.356833
+  type: 'test'
+  ...
+# Subtest: uncovered source night keeps manual hotel preparation while Easy requires explicit inputs
+ok 48 - uncovered source night keeps manual hotel preparation while Easy requires explicit inputs
+  ---
+  duration_ms: 1.056084
+  type: 'test'
+  ...
+# Subtest: scheduled meal draft shows its dated intent and scoped EN/FR labels
+ok 49 - scheduled meal draft shows its dated intent and scoped EN/FR labels
+  ---
+  duration_ms: 5.402625
+  type: 'test'
+  ...
+# Subtest: stay price uses only its matching assessment ready evidence
+ok 50 - stay price uses only its matching assessment ready evidence
+  ---
+  duration_ms: 8.114958
+  type: 'test'
+  ...
+# Subtest: stay price uses only its matching assessment unknown evidence
+ok 51 - stay price uses only its matching assessment unknown evidence
+  ---
+  duration_ms: 5.71775
+  type: 'test'
+  ...
+# Subtest: stay price uses only its matching assessment foreign candidate evidence
+ok 52 - stay price uses only its matching assessment foreign candidate evidence
+  ---
+  duration_ms: 5.078916
+  type: 'test'
+  ...
+# Subtest: bundle scope must match whether the captured trip has scheduled stays
+ok 53 - bundle scope must match whether the captured trip has scheduled stays
+  ---
+  duration_ms: 5.332375
+  type: 'test'
+  ...
+# Subtest: bundle scope must match whether the captured trip has scheduled stays
+ok 54 - bundle scope must match whether the captured trip has scheduled stays
+  ---
+  duration_ms: 2.047166
+  type: 'test'
+  ...
+# Subtest: invalid or unmatched bundle cannot render an applicable draft
+ok 55 - invalid or unmatched bundle cannot render an applicable draft
+  ---
+  duration_ms: 1.96875
+  type: 'test'
+  ...
+# Subtest: invalid or unmatched bundle cannot render an applicable draft
+ok 56 - invalid or unmatched bundle cannot render an applicable draft
+  ---
+  duration_ms: 1.9085
+  type: 'test'
+  ...
+# Subtest: invalid or unmatched bundle cannot render an applicable draft
+ok 57 - invalid or unmatched bundle cannot render an applicable draft
+  ---
+  duration_ms: 1.927042
+  type: 'test'
+  ...
+# Subtest: invalid or unmatched bundle cannot render an applicable draft
+ok 58 - invalid or unmatched bundle cannot render an applicable draft
+  ---
+  duration_ms: 2.386041
+  type: 'test'
+  ...
+# Subtest: fresh hotel 1 nights require explicit clocks and defer original meal searches
+ok 59 - fresh hotel 1 nights require explicit clocks and defer original meal searches
+  ---
+  duration_ms: 20.841083
+  type: 'test'
+  ...
+# Subtest: fresh hotel 2 nights require explicit clocks and defer original meal searches
+ok 60 - fresh hotel 2 nights require explicit clocks and defer original meal searches
+  ---
+  duration_ms: 27.151
+  type: 'test'
+  ...
+# Subtest: fresh hotel stays inclusion is required before any supplier
+ok 61 - fresh hotel stays inclusion is required before any supplier
+  ---
+  duration_ms: 8.649792
+  type: 'test'
+  ...
+# Subtest: fresh hotel meals inclusion is required before any supplier
+ok 62 - fresh hotel meals inclusion is required before any supplier
+  ---
+  duration_ms: 8.593542
+  type: 'test'
+  ...
+# Subtest: ordinary hotel Find options does not require Easy next departure clocks or meal input
+ok 63 - ordinary hotel Find options does not require Easy next departure clocks or meal input
+  ---
+  duration_ms: 7.088125
+  type: 'test'
+  ...
+# Subtest: fresh hotel Generate with missing meal input cannot query hotels
+ok 64 - fresh hotel Generate with missing meal input cannot query hotels
+  ---
+  duration_ms: 4.190792
+  type: 'test'
+  ...
+# Subtest: editing a fresh hotel clock during its held supplier call discards all work
+ok 65 - editing a fresh hotel clock during its held supplier call discards all work
+  ---
+  duration_ms: 16.468917
+  type: 'test'
+  ...
+# Subtest: fresh hotel partial coverage remains explicit and cannot select or Apply automatically
+ok 66 - fresh hotel partial coverage remains explicit and cannot select or Apply automatically
+  ---
+  duration_ms: 21.760459
+  type: 'test'
+  ...
+# Subtest: fresh hotel original departure blocks supplier work
+ok 67 - fresh hotel original departure blocks supplier work
+  ---
+  duration_ms: 4.102791
+  type: 'test'
+  ...
+# Subtest: fresh hotel original break blocks supplier work
+ok 68 - fresh hotel original break blocks supplier work
+  ---
+  duration_ms: 4.907708
+  type: 'test'
+  ...
+# Subtest: fresh hotel invalid meal preferences blocks supplier work
+ok 69 - fresh hotel invalid meal preferences blocks supplier work
+  ---
+  duration_ms: 5.198583
+  type: 'test'
+  ...
+# Subtest: fresh hotel detached meal timetable blocks supplier work
+ok 70 - fresh hotel detached meal timetable blocks supplier work
+  ---
+  duration_ms: 11.052792
+  type: 'test'
+  ...
+# Subtest: fresh hotel invalid radius blocks supplier work
+ok 71 - fresh hotel invalid radius blocks supplier work
+  ---
+  duration_ms: 4.285791
+  type: 'test'
+  ...
+# Subtest: fresh hotel ambiguous or invalid DST departure cannot trigger suppliers
+ok 72 - fresh hotel ambiguous or invalid DST departure cannot trigger suppliers
+  ---
+  duration_ms: 42.4655
+  type: 'test'
+  ...
+# Subtest: fresh hotel ambiguous or invalid DST departure cannot trigger suppliers
+ok 73 - fresh hotel ambiguous or invalid DST departure cannot trigger suppliers
+  ---
+  duration_ms: 41.078333
+  type: 'test'
+  ...
+# Subtest: packed and skipped fresh hotel meals need no original meal query but still require hotel acknowledgement
+ok 74 - packed and skipped fresh hotel meals need no original meal query but still require hotel acknowledgement
+  ---
+  duration_ms: 14.293834
+  type: 'test'
+  ...
+# Subtest: raw disabled clock edits without DOM events are still rejected at supplier await boundary
+ok 75 - raw disabled clock edits without DOM events are still rejected at supplier await boundary
+  ---
+  duration_ms: 7.659834
+  type: 'test'
+  ...
+# Subtest: next departure edits during detached generation revoke already published sources and discard drafts
+ok 76 - next departure edits during detached generation revoke already published sources and discard drafts
+  ---
+  duration_ms: 14.043375
+  type: 'test'
+  ...
+# Subtest: fresh hotel bundle cannot claim the existing scheduled-stay or same-day scope
+ok 77 - fresh hotel bundle cannot claim the existing scheduled-stay or same-day scope
+  ---
+  duration_ms: 13.328375
+  type: 'test'
+  ...
+# Subtest: fresh hotel meal dates, stay contacts and explicit departures survive EN/FR review
+ok 78 - fresh hotel meal dates, stay contacts and explicit departures survive EN/FR review
+  ---
+  duration_ms: 15.832458
+  type: 'test'
+  ...
+# Subtest: manual fresh hotel search with missing departure keeps unsupported meals off and prepares only selected hotels and fuel
+ok 79 - manual fresh hotel search with missing departure keeps unsupported meals off and prepares only selected hotels and fuel
+  ---
+  duration_ms: 7.548291
+  type: 'test'
+  ...
+# Subtest: manual fresh hotel search with missing provider guidance keeps unsupported meals off and prepares only selected hotels and fuel
+ok 80 - manual fresh hotel search with missing provider guidance keeps unsupported meals off and prepares only selected hotels and fuel
+  ---
+  duration_ms: 12.977667
+  type: 'test'
+  ...
+# Subtest: manual Find options does not query future meals when timed original road has no current meal window
+ok 81 - manual Find options does not query future meals when timed original road has no current meal window
+  ---
+  duration_ms: 55.532583
+  type: 'test'
+  ...
+# Subtest: forged unsupported manual meal selection with malformed preferences blocks all supplier work
+ok 82 - forged unsupported manual meal selection with malformed preferences blocks all supplier work
+  ---
+  duration_ms: 5.258167
+  type: 'test'
+  ...
+# Subtest: future-only meal inclusion cannot enable ordinary Find options without a current source query
+ok 83 - future-only meal inclusion cannot enable ordinary Find options without a current source query
+  ---
+  duration_ms: 8.386084
+  type: 'test'
+  ...
+# Subtest: fresh refill requires future meal consent even when the original road misses lunch
+ok 84 - fresh refill requires future meal consent even when the original road misses lunch
+  ---
+  duration_ms: 16.903959
+  type: 'test'
+  ...
+# Subtest: single loading feedback lives with actions during held source en
+not ok 85 - single loading feedback lives with actions during held source en
+  ---
+  duration_ms: 1.712334
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:293:78'
+  failureType: 'testCodeFailure'
+  error: 'loading feedback must be in the action footer'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:298:220)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: single loading feedback lives with actions during held generation en
+not ok 86 - single loading feedback lives with actions during held generation en
+  ---
+  duration_ms: 1.866416
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:293:78'
+  failureType: 'testCodeFailure'
+  error: 'loading feedback must be in the action footer'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:298:220)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: single loading feedback lives with actions during held source fr
+not ok 87 - single loading feedback lives with actions during held source fr
+  ---
+  duration_ms: 1.2665
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:293:78'
+  failureType: 'testCodeFailure'
+  error: 'loading feedback must be in the action footer'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:298:220)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: single loading feedback lives with actions during held generation fr
+not ok 88 - single loading feedback lives with actions during held generation fr
+  ---
+  duration_ms: 2.623667
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:293:78'
+  failureType: 'testCodeFailure'
+  error: 'loading feedback must be in the action footer'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:298:220)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..88
+# tests 88
+# suites 0
+# pass 84
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 833.55425

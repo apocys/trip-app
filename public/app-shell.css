@@ -69,3 +69,7 @@ html,body{height:100%;overflow:hidden}body{background:#dfe8d9}button,input,selec
 }
 
 .header-actions .round-button{min-width:44px;min-height:44px}
+
+/* Waiting updates never cover an open trip or force it to reload. */
+.app-update-ready{position:absolute;top:100%;left:0;width:100%;min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--green-soft);color:var(--green);font-size:12px;font-weight:700;z-index:20}.app-update-ready .icon{width:18px;height:18px}.app-update-ready:hover{background:#e1ebdb}body[data-app-update=ready] .site-header{margin-bottom:44px}body[data-app-update=ready] .workspace{height:calc(100dvh - 112px)}
+@media(max-width:800px){body[data-app-update=ready] .workspace{height:calc(100dvh - 102px)}}

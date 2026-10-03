@@ -1,3 +1,15 @@
+## Safe PWA upgrades and visible phone searches — 3 October 2026
+
+Installed app upgrades now wait while any Miloroute client remains open. **Update ready / Mise à jour prête** is a compact 44px action below the header; it explains finishing the trip and closing all tabs before reopening. The app never forces activation or reloads an open trip. First installation stays quiet; failed installation preserves the current shell. The observer handles worker transitions without saving provider authority. [Contract and limitations](APP-UPDATES.md).
+
+The existing Milo/progress row now sits above source-dialog actions during both provider searches and draft generation. Longer declarations scroll independently; a single busy status, visible Cancel and reduced-motion behavior remain. This reuses the footer, supplied mascot, existing info icon, bilingual messages and toast without dependencies.
+
+**1,742 Node tests and 251 served browser groups pass**, including nine actual installed-worker cases and eight held EN/FR 320/390 loading layouts. The former v104 upgrade genuinely reproduced a reload and cleared unsaved address; migration from that running client to the current waiting worker preserves raw addresses, vehicle/driving declarations and focus. Cross-tab closure, current cached bytes, offline observer/shell, failed installation and unexpected activation are verified separately. Typecheck, 367-file source hygiene, build, whitespace and all 150 v105 shell bytes match source/build/preserved 4173/current 4290/temporary production-mode 4291. [Aggregate proof](assets/app-updates-release-verification.json), [installed-worker proof](assets/app-updates-verification.json), [loading proof](assets/app-updates-loading-verification.json), [genuine old upgrade RED](assets/app-updates-red.json) and [visual94/pass](assets/app-updates-visual-verdict.json).
+
+Changed files cover the observer/tests, app/SW/header/copy/CSS, source footer/UI regression and two served browser harnesses. Removed automatic activation/reload and duplicate busy announcements; no trip persistence or quote authority was added. [French update](assets/app-update-fr-320.png), [source search](assets/easy-fuel-loading-source-fr-320.png) and [draft generation](assets/easy-fuel-loading-generation-en-390.png) show the current phone states.
+
+No tool reloaded or restarted the original 4173 preview. Signed Android/iOS lifecycle, keyboard and restoration, authentic Google ratings and supplier credentials, fresh EV/full-cost planning, verified access/hours/availability, physical GPS/navigation and trusted hosting remain open. Readiness remains HTTP 503 / fullProductReady false; no paid activation, booking or production service has been deployed. The full production goal remains active.
+
 ## Feedback follow-up: reviews, selection and Easy trips — 3 October 2026
 
 ## Fresh refill inside Easy trip generation — 3 October 2026
