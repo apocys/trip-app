@@ -202,3 +202,7 @@ Fresh hotel results can prepare up to three full trip alternatives for the same 
 Easy planning also supports [already chosen, scheduled stays](docs/EASY-TRIP-DRAFTS.md): dated road meals around the hotel, retained reservation/quote selection, three reviewable alternatives and ordered map handoff. It also generates bounded fresh hotel alternatives before dated meal discovery, using entered checkout-day departures; applying a reviewed option installs its exact hotel quote selector. Integrated energy, full cost/constraint optimization and live supplier/device acceptance remain open.
 
 [Mobile editing and restoration](docs/MOBILE-EDITING.md) now preserves readable touch fields, typed values and update detection through rotation and cached-page restoration. Actual simulator Safari keyboard/accessory bounds and isolated Chrome history restoration are checked; physical signed-device acceptance remains open.
+
+## Multi-day meal coverage
+
+[Multi-day meals](docs/MULTI-DAY-MEALS.md) removes the two-window restaurant limit. Search uses actual dated driving windows after hotels and charging, preserves original commitments and packed/skip preferences, and retains explicit source/stop/request limits. Validate this stage with real supplier access and signed devices before production acceptance. Full-price optimization, live availability, provider credentials, visual rights, hosted operations and signed native acceptance remain open.

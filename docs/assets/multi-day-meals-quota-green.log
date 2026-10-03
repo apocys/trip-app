@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: actual daily restaurant request exhaustion makes the six-window collector incomplete and prevents drafts/Apply
+ok 1 - actual daily restaurant request exhaustion makes the six-window collector incomplete and prevents drafts/Apply
+  ---
+  duration_ms: 175.167042
+  type: 'test'
+  ...
+# Subtest: actual daily response-byte reservation exhaustion also forbids a partial recommendation
+ok 2 - actual daily response-byte reservation exhaustion also forbids a partial recommendation
+  ---
+  duration_ms: 17.353959
+  type: 'test'
+  ...
+# Subtest: exact cached private areas survive exhaustion without renewing source life; rerouted areas do not assume a cache hit
+ok 3 - exact cached private areas survive exhaustion without renewing source life; rerouted areas do not assume a cache hit
+  ---
+  duration_ms: 27.970667
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 279.613125

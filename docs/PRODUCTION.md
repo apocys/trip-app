@@ -198,3 +198,7 @@ This advances selected-refill quantity planning. Automatic corridor/station/orde
 [Joint Easy drafts](EASY-JOINT-DRAFTS.md) assess fresh meal roads with selected qualified energy and existing dated stays. Replay the served fixture suite on approved accounts and signed phones before release. Optional/multiple or missing original energy activity stays unknown and blocks the meal bridge; no directory station becomes a tariff offer. Selected source deadlines, exact quantities/rest/waits, unknown fees, hard-budget scope and atomic assessed Apply remain mandatory. Fresh complete discovery, new joint nights, actual opening/access/availability, full payable costs and HTTPS operations remain production gates. No production deployment was performed.
 
 [Mobile editing/restoration evidence](MOBILE-EDITING.md) is local acceptance, including genuine simulator Safari keyboards and Chrome back/forward cache. It does not satisfy signed physical-device, hosted-provider or production readiness gates; readiness remains503/fullProductReady false.
+
+## Multi-day meal coverage
+
+[Multi-day meals](MULTI-DAY-MEALS.md) removes the two-window restaurant limit. Search uses actual dated driving windows after hotels and charging, preserves original commitments and packed/skip preferences, and retains explicit source/stop/request limits. Validate this stage with real supplier access and signed devices before production acceptance. Full-price optimization, live availability, provider credentials, visual rights, hosted operations and signed native acceptance remain open.

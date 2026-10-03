@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: side-effect-free preview enumerates actual two windows and preserves explicit2km radius and food identity
+ok 1 - side-effect-free preview enumerates actual two windows and preserves explicit2km radius and food identity
+  ---
+  duration_ms: 58.82625
+  type: 'test'
+  ...
+# Subtest: two sequential private meal corridors retain every source group and duplicate venue candidate without selection
+ok 2 - two sequential private meal corridors retain every source group and duplicate venue candidate without selection
+  ---
+  duration_ms: 15.065917
+  type: 'test'
+  ...
+# Subtest: packed and skipped modes and trips outside meal windows make no restaurant requests
+ok 3 - packed and skipped modes and trips outside meal windows make no restaurant requests
+  ---
+  duration_ms: 10.910083
+  type: 'test'
+  ...
+# Subtest: unknown or invalid clocks, preferences and guidance remain explicit without inventing future positions
+ok 4 - unknown or invalid clocks, preferences and guidance remain explicit without inventing future positions
+  ---
+  duration_ms: 6.780334
+  type: 'test'
+  ...
+# Subtest: exact selected confirmed meal intent suppresses discovery even outside or shorter than its window
+ok 5 - exact selected confirmed meal intent suppresses discovery even outside or shorter than its window
+  ---
+  duration_ms: 42.935041
+  type: 'test'
+  ...
+# Subtest: excess supported windows remain unsearched and force incomplete bounded coverage
+ok 6 - excess supported windows remain unsearched and force incomplete bounded coverage
+  ---
+  duration_ms: 112.326917
+  type: 'test'
+  ...
+# Subtest: partial and empty provider sources preserve exact evidence with explicit unknown coverage
+ok 7 - partial and empty provider sources preserve exact evidence with explicit unknown coverage
+  ---
+  duration_ms: 4.332209
+  type: 'test'
+  ...
+# Subtest: raw input or host guard changes, abort and any source expiry revoke prior observations
+ok 8 - raw input or host guard changes, abort and any source expiry revoke prior observations
+  ---
+  duration_ms: 8.237166
+  type: 'test'
+  ...
+# Subtest: forged corridor source clocks completeness and candidate facts are never published as valid observations
+ok 9 - forged corridor source clocks completeness and candidate facts are never published as valid observations
+  ---
+  duration_ms: 7.871083
+  type: 'test'
+  ...
+# Subtest: between-corridor pacing guards expiry, cancellation and changes before publishing prior work
+ok 10 - between-corridor pacing guards expiry, cancellation and changes before publishing prior work
+  ---
+  duration_ms: 9.791417
+  type: 'test'
+  ...
+# Subtest: shortest accepted restaurant source expires during pacing and revokes the complete batch
+ok 11 - shortest accepted restaurant source expires during pacing and revokes the complete batch
+  ---
+  duration_ms: 1.530417
+  type: 'test'
+  ...
+# Subtest: source-blocked and invalid explicit search inputs cannot produce readiness or provider requests
+ok 12 - source-blocked and invalid explicit search inputs cannot produce readiness or provider requests
+  ---
+  duration_ms: 0.435542
+  type: 'test'
+  ...
+# Subtest: failed sources remain explicit incomplete and never supply invented observations or candidate facts
+ok 13 - failed sources remain explicit incomplete and never supply invented observations or candidate facts
+  ---
+  duration_ms: 3.264125
+  type: 'test'
+  ...
+# Subtest: actual three-day private road with dated overnight departures searches six real windows sequentially
+ok 14 - actual three-day private road with dated overnight departures searches six real windows sequentially
+  ---
+  duration_ms: 16.592792
+  type: 'test'
+  ...
+# Subtest: seventh dated suggest window remains explicitly unsearched after six private corridors
+ok 15 - seventh dated suggest window remains explicitly unsearched after six private corridors
+  ---
+  duration_ms: 23.909
+  type: 'test'
+  ...
+# Subtest: packed and existing dated meals do not consume the six-source allowance or change preserved intent
+ok 16 - packed and existing dated meals do not consume the six-source allowance or change preserved intent
+  ---
+  duration_ms: 31.68775
+  type: 'test'
+  ...
+# Subtest: later provider budget failures retain honest bounded evidence without changing six-window request quota
+ok 17 - later provider budget failures retain honest bounded evidence without changing six-window request quota
+  ---
+  duration_ms: 9.130292
+  type: 'test'
+  ...
+# Subtest: fifth-window cancellation edits and earliest source expiry revoke earlier multi-day observations
+ok 18 - fifth-window cancellation edits and earliest source expiry revoke earlier multi-day observations
+  ---
+  duration_ms: 33.606875
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 445.080667

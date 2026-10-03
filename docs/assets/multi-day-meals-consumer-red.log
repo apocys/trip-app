@@ -1,0 +1,183 @@
+TAP version 13
+# (node:89138) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: meal preflight is pure and publishes both full detached windows only on commit
+ok 1 - meal preflight is pure and publishes both full detached windows only on commit
+  ---
+  duration_ms: 80.238584
+  type: 'test'
+  ...
+# Subtest: idle hidden sync and language changes preserve the source guard without publishing or notifying
+ok 2 - idle hidden sync and language changes preserve the source guard without publishing or notifying
+  ---
+  duration_ms: 4.656542
+  type: 'test'
+  ...
+# Subtest: dated lunch and dinner tabs switch all sampled areas without query or choice
+ok 3 - dated lunch and dinner tabs switch all sampled areas without query or choice
+  ---
+  duration_ms: 37.608125
+  type: 'test'
+  ...
+# Subtest: malformed, mismatched and expired batch preflights preserve an existing source pool atomically
+ok 4 - malformed, mismatched and expired batch preflights preserve an existing source pool atomically
+  ---
+  duration_ms: 13.123959
+  type: 'test'
+  ...
+# Subtest: current food preferences, radius and manual in-flight work guard shared delivery
+ok 5 - current food preferences, radius and manual in-flight work guard shared delivery
+  ---
+  duration_ms: 3.141042
+  type: 'test'
+  ...
+# Subtest: earliest original deadline clears both windows even when another window is active
+ok 6 - earliest original deadline clears both windows even when another window is active
+  ---
+  duration_ms: 9.722792
+  type: 'test'
+  ...
+# Subtest: only explicit restaurant choice forwards its own timed window and never changes trip stops
+ok 7 - only explicit restaurant choice forwards its own timed window and never changes trip stops
+  ---
+  duration_ms: 15.288708
+  type: 'test'
+  ...
+# Subtest: offline or changed timing invalidates both retained windows without requery
+ok 8 - offline or changed timing invalidates both retained windows without requery
+  ---
+  duration_ms: 9.025292
+  type: 'test'
+  ...
+# Subtest: explicit 500m source radius is preserved rather than defaulted
+ok 9 - explicit 500m source radius is preserved rather than defaulted
+  ---
+  duration_ms: 6.242167
+  type: 'test'
+  ...
+# Subtest: explicit 2000m source radius is preserved rather than defaulted
+ok 10 - explicit 2000m source radius is preserved rather than defaulted
+  ---
+  duration_ms: 5.545875
+  type: 'test'
+  ...
+# Subtest: a genuinely busy sampled area remains independent and cannot become a selectable place
+ok 11 - a genuinely busy sampled area remains independent and cannot become a selectable place
+  ---
+  duration_ms: 14.313458
+  type: 'test'
+  ...
+# Subtest: manual searches and radius edits replace the prepared pool and notify source capture promptly
+ok 12 - manual searches and radius edits replace the prepared pool and notify source capture promptly
+  ---
+  duration_ms: 14.791167
+  type: 'test'
+  ...
+# Subtest: empty observations are a pure no-op and public guards cannot mutate retained evidence
+ok 13 - empty observations are a pure no-op and public guards cannot mutate retained evidence
+  ---
+  duration_ms: 6.116708
+  type: 'test'
+  ...
+# Subtest: meal window labels remain paired across languages
+ok 14 - meal window labels remain paired across languages
+  ---
+  duration_ms: 0.035583
+  type: 'test'
+  ...
+# Subtest: actual multi-day 3-window batch preflight is pure, commits dated tabs and keeps every source choice without fetching
+not ok 15 - actual multi-day 3-window batch preflight is pure, commits dated tabs and keeps every source choice without fetching
+  ---
+  duration_ms: 90.676542
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/meal-road-prepared.test.mjs:98:32'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + 'object'
+    - 'function'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'function'
+  actual: 'object'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/meal-road-prepared.test.mjs:100:63)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: actual multi-day 6-window batch preflight is pure, commits dated tabs and keeps every source choice without fetching
+not ok 16 - actual multi-day 6-window batch preflight is pure, commits dated tabs and keeps every source choice without fetching
+  ---
+  duration_ms: 10.605958
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/meal-road-prepared.test.mjs:98:32'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + 'object'
+    - 'function'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'function'
+  actual: 'object'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/meal-road-prepared.test.mjs:100:63)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: genuine seventh dated corridor and malformed six-window batches preserve previous pool atomically
+not ok 17 - genuine seventh dated corridor and malformed six-window batches preserve previous pool atomically
+  ---
+  duration_ms: 53.254083
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/meal-road-prepared.test.mjs:104:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + 'object'
+    - 'function'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'function'
+  actual: 'object'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/meal-road-prepared.test.mjs:105:243)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: earliest original deadline or changed food identity invalidates every multi-day tab without fetching
+not ok 18 - earliest original deadline or changed food identity invalidates every multi-day tab without fetching
+  ---
+  duration_ms: 11.071834
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/meal-road-prepared.test.mjs:108:1'
+  failureType: 'testCodeFailure'
+  error: 'h.ui.prepareSourceAcceptance(...) is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/meal-road-prepared.test.mjs:109:135)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 14
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 436.439459

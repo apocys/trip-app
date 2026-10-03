@@ -43,3 +43,7 @@ Run `npm test`, `npm run typecheck`, `npm run lint`, `npm run build`, then `scri
 [Fresh no-refill alternatives](EASY-FUEL-DRAFTS.md) now retain a genuine baseline plus up to two privately sized refill variants. Different route-dependent meal obligations use separate genuine comparisons and exact group-local Apply; they never manufacture a cross-group winner.
 
 Remaining full-product work includes complete station/order/night and multiple-refill coverage and fresh arrival-specific EV session discovery inside joint generation, actual dated opening/access/dietary evidence, live availability and payable costs, permitted credentialed Google details, receiving apps and signed physical phones, trusted HTTPS hosting and operations. No paid account, booking or production deployment is activated. Readiness stays incomplete and the full production goal remains active.
+
+## Multi-day road meals
+
+Dated source coverage now supports up to six unmet road meal windows per composition. Shared budgets are eighteen meal corridors for hotel/fuel generation and forty-two for EV timing convergence; each corridor samples at most three reported areas. The existing eight-stop capacity, exact declared meal policy, provider quotas, cancellation and original source deadlines remain binding. See [multi-day meal acceptance](MULTI-DAY-MEALS.md).

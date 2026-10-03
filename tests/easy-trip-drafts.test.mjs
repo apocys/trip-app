@@ -193,11 +193,11 @@ test('same ticket from both original collectors deduplicates conservatively and 
   const state=await fixture({stayCount:1,selectedStay:true,hours:8});state.prepared.stays={status:'ready',areas:clone(state.input.areas),records:clone(state.input.hotelRecords),expiry:CLOCK+350000};mutate(state);await assert.rejects(prepareEasyTripDrafts(state.input,state.prepared,state.deps));assert.equal(state.calls,0);
  }
 });
-test('undeclared stay departures, missing/changed quote authority, excess nights and extra unmet windows reject before routing',async()=>{
+test('undeclared stay departures, missing/changed quote authority, excess nights reject before routing',async()=>{
  for(const mutate of [v=>v.input.current.schedule.stops[0].nextDepartureLocal=null,v=>v.input.current.schedule.stops[0].nextDepartureLocal='2026-10-04T25:00',v=>v.input.current.schedule.stops[0].nextDepartureLocal='2026-10-05T11:00',v=>v.input.hotelRecords=[],v=>v.input.current.staySelections['locked-stay-0']='forged',v=>v.input.hotelRecords[0].result.hotels[0].pointExpiresAt=iso(CLOCK),v=>v.input.hotelRecords[0].result.detailExpiresAt=iso(CLOCK),v=>v.input.hotelRecords[0].query.children=[7]]){
   const value=await fixture({stayCount:1,selectedStay:true,hours:8});mutate(value);await assert.rejects(prepareEasyTripDrafts(value.input,value.prepared,value.deps));assert.equal(value.calls,0);
  }
- for(const config of [{stayCount:3,hours:12,mode:'packed'},{stayCount:2,hours:9}]){const value=await fixture(config);await assert.rejects(prepareEasyTripDrafts(value.input,value.prepared,value.deps));assert.equal(value.calls,0);}
+ for(const config of [{stayCount:3,hours:12,mode:'packed'}]){const value=await fixture(config);await assert.rejects(prepareEasyTripDrafts(value.input,value.prepared,value.deps));assert.equal(value.calls,0);}
  const missing=await fixture({stayCount:1,hours:8,mode:'packed'});missing.input.areas.anchors=[{kind:'overnight-anchor',day:1,checkin:'2026-10-03',checkout:'2026-10-04',anchorToken:'a'.repeat(32),anchorExpiresAt:iso(CLOCK+400000)},{kind:'overnight-anchor',day:2,checkin:'2026-10-04',checkout:'2026-10-05',anchorToken:'b'.repeat(32),anchorExpiresAt:iso(CLOCK+400000)}];await assert.rejects(prepareEasyTripDrafts(missing.input,missing.prepared,missing.deps),/missing-stays/);assert.equal(missing.calls,0);
 });
 test('later reroute acquisition of an unfilled meal window rejects the whole batch while fit failures stay assessable',async()=>{
@@ -231,4 +231,11 @@ test('explicit proposalLimit bounds complete meal alternatives without weakening
  for(const limit of [1,2,3]){const value=await fixture({hours:4}),drafts=await prepareEasyTripDrafts(value.input,value.prepared,{...value.deps,proposalLimit:limit});assert.equal(drafts.plans.length,limit);assert.equal(value.calls,limit);assert.ok(drafts.proposals.every(row=>row.mealChoices.length===1));}
  for(const limit of [0,4,1.5,'1',null]){const value=await fixture({hours:4});await assert.rejects(prepareEasyTripDrafts(value.input,value.prepared,{...value.deps,proposalLimit:limit}),/invalid/);assert.equal(value.calls,0);}
  const tampered=await fixture({hours:4});tampered.prepared.meals.observations[0].result.context.departureDate='2026-10-04';await assert.rejects(prepareEasyTripDrafts(tampered.input,tampered.prepared,{...tampered.deps,proposalLimit:1}));assert.equal(tampered.calls,0);
+});
+
+test('two retained stays allow all three actual dated lunches without silently omitting the final day',async()=>{
+ const value=await fixture({stayCount:2,hours:9}),before=clone(value.input),drafts=await prepareEasyTripDrafts(value.input,value.prepared,value.deps);
+ assert.equal(value.prepared.meals.queryCount,3);assert.equal(value.calls,3);assert.equal(drafts.plans.length,3);
+ for(const plan of drafts.plans){assert.equal(plan.snapshot.stops.length,5);assert.deepEqual(plan.snapshot.stops.filter(stop=>stop.kind==='stay'),before.current.snapshot.stops);assert.deepEqual(plan.snapshot.meals.meals.map(row=>row.intent.localDate),['2026-10-03','2026-10-04','2026-10-05']);}
+ assert.deepEqual(value.input,before);assert.equal(drafts.globalOptimum,false);
 });

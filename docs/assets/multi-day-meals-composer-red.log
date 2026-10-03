@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: three dated meal obligations remain complete across every hotel branch and actual private assessment
+not ok 1 - three dated meal obligations remain complete across every hotel branch and actual private assessment
+  ---
+  duration_ms: 167.945
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-hotel-drafts.test.mjs:101:1'
+  failureType: 'testCodeFailure'
+  error: 'limit'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    fail (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/easy-hotel-drafts.mjs:12:108)
+    composeMeals (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/easy-hotel-drafts.mjs:140:172)
+    prepareEasyHotelDrafts (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/easy-hotel-drafts.mjs:147:205)
+    async TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-hotel-drafts.test.mjs:103:73)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 241.671583

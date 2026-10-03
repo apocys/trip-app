@@ -25,7 +25,7 @@ A refill can extend a trip into lunch while the no-refill road ends earlier. The
 
 Equal-inventory ranking still requires equal arrival inventory across alternatives. Extra fuel remaining on a no-refill route is not free cash or an invented credit; unequal inventory suppresses a complete recommendation. Unknown fees, meals and tolls remain unknown.
 
-Shared ceilings are nine road requests and six dated meal-corridor searches, plus at most two hotel queries and one fuel corridor with at most three sampled areas. Road and restaurant calls retain the existing pacing, cancellation and expiry guards. The eight-stop limit is preflighted, including conservative space for up to two suggested meals.
+Shared ceilings are nine road requests and eighteen dated meal-corridor searches, plus at most two hotel queries and one fuel corridor with at most three sampled areas. Road and restaurant calls retain the existing pacing, cancellation and expiry guards. The eight-stop limit is preflighted, against every actual dated meal window on each resulting road.
 
 Edited inputs, cancellation, offline state, expired/partial sources, failed routing, invalid quantity or failed private assessment revoke the batch. Late responses cannot add a stop or restore Apply. No source search establishes fuel stock, opening hours, correct motorway access or a guaranteed payable price.
 

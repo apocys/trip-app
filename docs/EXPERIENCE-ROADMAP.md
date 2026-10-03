@@ -157,4 +157,8 @@ Mobile editing/restoration stage: [simulator Safari and Chrome cache acceptance]
 
 ## Sequential energy follow-up
 
-The explicit two-charge Easy shortlist now supports genuine sequential private sessions. Extend beyond two sessions, evaluate alternative station orders and battery targets, and combine the finite energy search with broader overnight alternatives. Keep original source lifetimes and exact selected purchases. Multi-day meal discovery beyond two new windows per branch, authentic access/availability and full payable costs remain separate acceptance gates.
+The explicit two-charge Easy shortlist now supports genuine sequential private sessions. Extend beyond two sessions, evaluate alternative station orders and battery targets, and combine the finite energy search with broader overnight alternatives. Keep original source lifetimes and exact selected purchases. Multi-day meal discovery now covers up to six unmet windows per composition, as described below. Broader rest/stop capacity, authentic access/availability and full payable costs remain separate acceptance gates.
+
+## Multi-day meal coverage
+
+[Multi-day meals](MULTI-DAY-MEALS.md) removes the two-window restaurant limit. Search uses actual dated driving windows after hotels and charging, preserves original commitments and packed/skip preferences, and retains explicit source/stop/request limits. Validate this stage with real supplier access and signed devices before production acceptance. Full-price optimization, live availability, provider credentials, visual rights, hosted operations and signed native acceptance remain open.

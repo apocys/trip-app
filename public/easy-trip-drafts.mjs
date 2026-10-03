@@ -1,4 +1,4 @@
-import {getMealPreparationContext} from './meal-source-preparation.mjs';
+import {getMealPreparationContext,MAX_MEAL_SOURCE_WINDOWS} from './meal-source-preparation.mjs';
 import {mealRoadContext,mealCorridorReplyValid} from './meal-road-search.mjs';
 import {restaurantBreakCandidate} from './restaurant-search.mjs';
 import {liveHotelRoadContext} from './live-planner.mjs';
@@ -179,7 +179,7 @@ export async function prepareEasyTripDrafts(input,prepared,{route,signal,isCurre
  }
  guard();if(new Set(plans.map(itineraryCompatibilityKey)).size!==1)fail('invalid');
  expiry=Math.min(...deadlines,...plans.map(plan=>plan.expiry));
- return freeze({plans:plans.map(plan=>({...clone(plan),expiry:Math.min(plan.expiry,expiry)})),proposals,windows,scope,selectionPolicy:'meal-reported-distance-shortlist',coverage:'limited',expiry,proposalCount:plans.length,shortlistCombinationCount:combinations.length,excludedCombinationCount:combinations.length-plans.length,exceptions:['energy-unknown','tolls-unknown','food-cost-unknown','ratings-unknown','availability-unverified','dietary-suitability-unverified','reported-location-review-required','driving-rules-not-assessed',...(batch.energy?['prepared-energy-not-integrated']:[])],assessmentRequired:true,globalOptimum:false});
+ return freeze({plans:plans.map(plan=>({...clone(plan),expiry:Math.min(plan.expiry,expiry)})),proposals,windows,scope,selectionPolicy:'meal-reported-distance-shortlist',coverage:'limited',expiry,proposalCount:plans.length,mealWindowLimit:MAX_MEAL_SOURCE_WINDOWS,shortlistCombinationCount:combinations.length,excludedCombinationCount:combinations.length-plans.length,exceptions:['energy-unknown','tolls-unknown','food-cost-unknown','ratings-unknown','availability-unverified','dietary-suitability-unverified','reported-location-review-required','driving-rules-not-assessed',...(batch.energy?['prepared-energy-not-integrated']:[])],assessmentRequired:true,globalOptimum:false});
 }
 
 /** The basic server assessment knows routed roads and meal intent, while source

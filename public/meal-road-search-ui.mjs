@@ -3,6 +3,7 @@ import {restaurantCards} from './restaurant-cards.mjs';
 import {restaurantBreakCandidate} from './restaurant-search.mjs';
 import {mealIntentFromArea} from './trip-meals.mjs';
 import {mealRoadContext,mealAreaReplyValid,mealRestaurantsReplyValid,mealCorridorReplyValid} from './meal-road-search.mjs';
+import {MAX_MEAL_SOURCE_WINDOWS} from './meal-source-preparation.mjs';
 import {mealRoadSearchMessages} from './meal-road-search-i18n.mjs';
 import {hydrateMilo,setMiloState,releaseMilo} from './motion.mjs';
 
@@ -91,10 +92,12 @@ export function createMealRoadSearch({container,getLanguage,getSnapshot,getSched
  }
  function getPreparationState(){const context=destroyed?null:current();return {context:context?structuredClone(context):null,radiusMeters,busy:Boolean(controller)};}
  function getPreparationGuard(){return structuredClone({generation,contextIdentity:destroyed?null:current()?.identity??null,radiusMeters,windowId,activeAreaIndex,selectedId,preparedWindows,preparedExpiry,areaReply,result,corridor});}
- /** Pure consumer preflight. The caller must recheck its complete transaction before invoking the synchronous commit. */
+ /** Pure preflight for at most six actual dated source windows. Requests, source
+  * clocks and original deadlines remain exact. The caller must recheck its
+  * complete transaction before invoking the synchronous commit. */
  function prepareSourceAcceptance(batch){
   const context=current(),time=Date.now();
-  if(destroyed||controller||!context||!batch||batch.contextIdentity!==context.identity||batch.radiusMeters!==radiusMeters||![500,1000,2000].includes(batch.radiusMeters)||!Number.isSafeInteger(batch.expiry)||batch.expiry<=time||batch.expiry>context.expiry||!Array.isArray(batch.observations)||batch.observations.length>2||Reflect.ownKeys(batch.observations).length!==batch.observations.length+1)return null;
+  if(destroyed||controller||!context||!batch||batch.contextIdentity!==context.identity||batch.radiusMeters!==radiusMeters||![500,1000,2000].includes(batch.radiusMeters)||!Number.isSafeInteger(batch.expiry)||batch.expiry<=time||batch.expiry>context.expiry||!Array.isArray(batch.observations)||batch.observations.length>MAX_MEAL_SOURCE_WINDOWS||Reflect.ownKeys(batch.observations).length!==batch.observations.length+1)return null;
   const ids=new Set();let expiry=context.expiry;
   for(const row of batch.observations){
    const request=row?.request;

@@ -141,7 +141,14 @@ test('cancellation edit expiry and malformed second-session answers revoke the u
   assert.equal(reached,true,'Must reach the second session before '+reason);
  }
 });
-test('explicit two-session stop capacity is reserved before any generated road forecast or quote',async t=>{
- const stops=[2.12,2.32,2.52,2.72,2.92].map((x,index)=>({id:'kept-break-'+index,point:point('Kept break '+index,x),kind:'break',reservation:'confirmed',checkin:null,checkout:null,party:null,phone:null,sourceUrl:null})),f=await evFixture(t,{stops,meal:'suggest'});f.prepared.evDeclaration.maxSessions=2;
+test('actual committed stops plus two sessions exceeding capacity reject before any generated road forecast or quote',async t=>{
+ const stops=[2.12,2.22,2.32,2.52,2.62,2.72,2.92].map((x,index)=>({id:'kept-break-'+index,point:point('Kept break '+index,x),kind:'break',reservation:'confirmed',checkin:null,checkout:null,party:null,phone:null,sourceUrl:null})),f=await evFixture(t,{stops,meal:'suggest'});f.prepared.evDeclaration.maxSessions=2;
  await assert.rejects(prepareEasyJointDrafts(f.input,f.prepared,f.deps),/limit/);assert.equal(f.roads,0);assert.equal(f.arrivals,0);assert.equal(f.quotes,0);
+});
+
+test('two-session meal capacity uses the actual dated agenda instead of reserving two guessed meals',async t=>{
+ const stops=[2.12,2.32,2.52,2.72,2.92].map((x,index)=>({id:'kept-break-'+index,point:point('Kept break '+index,x),kind:'break',reservation:'confirmed',checkin:null,checkout:null,party:null,phone:null,sourceUrl:null})),f=await evFixture(t,{stops,meal:'suggest'});f.prepared.evDeclaration.maxSessions=2;
+ const before=clone(f.input),batch=await prepareEasyJointDrafts(f.input,f.prepared,f.deps);assert.ok(batch.plans.length);assert.equal(batch.mealCallLimit,42);assert.ok(batch.plans.every(plan=>plan.snapshot.stops.length<=8));
+ for(const plan of batch.plans){assert.deepEqual(plan.snapshot.stops.filter(stop=>stop.id.startsWith('kept-break-')),before.current.snapshot.stops);assert.equal(plan.snapshot.meals.meals.length,1);assert.equal(plan.snapshot.meals.meals[0].intent.localDate,'2026-10-03');}
+ assert.deepEqual(f.input,before);
 });

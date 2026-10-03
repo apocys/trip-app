@@ -5,6 +5,11 @@ import {normalizeMealRoadContext,deriveMealRoadAreas} from './meal-road-position
 import {assessMealAgenda} from './meal-agenda.mjs';
 import {emptyTripMeals,normalizeTripMeals,assessTripMeals} from './trip-meals.mjs';
 
+// Per complete dated agenda and per bounded Easy candidate composition.
+export const MAX_MEAL_SOURCE_WINDOWS=6;
+export const EASY_MEAL_CORRIDOR_LIMIT=MAX_MEAL_SOURCE_WINDOWS*3;
+export const EASY_EV_MEAL_CORRIDOR_LIMIT=MAX_MEAL_SOURCE_WINDOWS*7;
+
 const clone=structuredClone,key=value=>JSON.stringify(value),fail=code=>{throw new TypeError(code);};
 const same=(a,b)=>key(a)===key(b);
 /** @param {number} milliseconds @param {AbortSignal} [signal] */
@@ -54,7 +59,7 @@ export function getMealPreparationContext(input,{now=Date.now(),online=true}={})
    else{
     const derived=deriveMealRoadAreas(bound.selected,context,window.id);row.derivedStatus=derived.status;
     if(derived.status!=='ready'){row.status='unknown';row.issues.push(derived.status);}
-    else if(queries===2){row.status='not-searched';row.issues.push('window-limit');}
+    else if(queries>=MAX_MEAL_SOURCE_WINDOWS){row.status='not-searched';row.issues.push('window-limit');}
     else{row.status='supported';row.willQuery=true;queries++;}
    }
   }
@@ -69,8 +74,11 @@ export function getMealPreparationContext(input,{now=Date.now(),online=true}={})
  return clone({...result,status,reason,agendaStatus:agenda.status,timingIssues,windows,queryCount:queries,existingMeals:existing,existingNeedsReview,meals,contextIdentity:bound.identity});
 }
 
-/** At most two sequential corridor requests (each already bounded to three
- * source areas). No ranking, venue selection, booking or route assessment.
+/** At most six actual dated, unfulfilled suggest windows produce sequential
+ * corridor requests (each already bounded to three
+ * source areas). Packed/existing meals consume no query slots. Excess supported
+ * windows remain explicitly not-searched and make the batch incomplete.
+ * No ranking, venue selection, booking or route assessment.
  * @param {any} input
  * @param {{searchCorridor?:(request:any,options:{signal?:AbortSignal})=>Promise<any>,signal?:AbortSignal,isCurrent?:()=>boolean,now?:()=>number,onProgress?:(progress:{completed:number,total:number})=>void,wait?:(milliseconds:number,signal?:AbortSignal)=>Promise<void>}} dependencies
  */

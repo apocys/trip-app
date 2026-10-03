@@ -19,7 +19,7 @@ import {createLiveTripServices} from '../server/live-trip.mjs';
 import {ROUTE_SOURCE} from '../server/geography.mjs';
 import {angle,vector,R} from '../shared/road-sphere.mjs';
 import {retainFuelEnergyResults,fuelEnergyOptions,selectFuelEnergySource} from '../public/fuel-energy.mjs';
-import {itineraryCollectedHotelOptions,itineraryComparisonRequest,itineraryComparisonResponseCurrent,itineraryPlanForApply} from '../public/itinerary-comparison-ui.mjs';
+import {itineraryCollectedHotelOptions,itineraryComparisonRequest,itineraryComparisonResponseCurrent,itineraryPlanForApply,retainPreparedItineraries,createItineraryComparison} from '../public/itinerary-comparison-ui.mjs';
 const clone=structuredClone,iso=value=>new Date(value).toISOString();
 function fixture(t,options={}){
  let clock=CLOCK;t.mock.method(Date,'now',()=>clock);const privateFixture=selectedItineraryFixture(options),current=clone(privateFixture.capture());
@@ -241,7 +241,7 @@ test('fresh joint hotel and fuel pairs finalize private purchases before complet
 test('three fresh fuel alternatives search meals on their declared service roads and cap all hotel calls at nine',async t=>{
  const f=await addFreshFuel(await freshJointFixture(t,{nights:1})),seen=[];let sized=0;
  const batch=await prepareEasyJointDrafts(f.input,f.prepared,{...f.deps,searchCorridor:async(request,options)=>{seen.push(clone(request));return f.deps.searchCorridor(request,options);},planFuelPurchases:async request=>{sized++;return f.deps.planFuelPurchases(request);}});
- assert.equal(batch.routedCount,8);assert.equal(batch.mealQueryCount,6);assert.equal(batch.roadCallLimit,9);assert.equal(batch.mealCallLimit,6);assert.equal(f.routeCalls,8);assert.equal(sized,2);assert.equal(seen.length,6);assert.equal(batch.selectionPolicy,'balanced-hotel-and-stable-fuel-id-with-meal-distance-shortlist');
+ assert.equal(batch.routedCount,8);assert.equal(batch.mealQueryCount,6);assert.equal(batch.roadCallLimit,9);assert.equal(batch.mealCallLimit,18);assert.equal(f.routeCalls,8);assert.equal(sized,2);assert.equal(seen.length,6);assert.equal(batch.selectionPolicy,'balanced-hotel-and-stable-fuel-id-with-meal-distance-shortlist');
  assert.equal(batch.plans[0].snapshot.meals.meals.length,2);for(const plan of batch.plans.slice(1)){assert.equal(plan.snapshot.meals.meals.length,2);const offer=plan.energyDraft.stops.flatMap(row=>row.offers)[0],route=plan.snapshot.result.routes[0];const consumed=route.legs.reduce((sum,leg)=>sum+Math.ceil(leg.distanceMeters*30000/100000),0);assert.equal(Number(offer.quantity)*1000,1000+consumed-15000);assert.notEqual(offer.quantity,'0.001');}
  assert.ok(seen.every(request=>request.quoteToken!==f.input.current.snapshot.result.quoteToken));for(let i=1;i<f.starts.length;i++)assert.ok(f.starts[i]-f.starts[i-1]>=1000);for(let i=1;i<f.corridorStarts.length;i++)assert.ok(f.corridorStarts[i]-f.corridorEnds[i-1]>=2000);
 });
@@ -326,4 +326,13 @@ test('different meal obligations retain genuine separate assessments and group-l
  const expired=clone(raw);expired[1].quoteExpiresAt=iso(f.clockNow());assert.throws(()=>bindEasyJointAssessments(expired,drafts,{now:f.clockNow()}));
  const changed=clone(drafts);changed.plans[1].journey.energy.vehicle.initialMilliUnits++;assert.throws(()=>easyJointComparisonGroups(changed,{now:f.clockNow()}),/changed/);
  assert.throws(()=>easyJointComparisonGroups({...drafts,comparisonGroups:groups.toReversed().map(group=>group.map(plan=>plan.id))},{now:f.clockNow()}),/changed/);
+});
+
+test('three dated lunches with two new private stays receive full joint assessment and controller Apply',async t=>{
+ const f=await freshJointFixture(t);f.prepared.nightDepartures[1].nextDepartureTime='10:45';const before=clone({input:f.input,prepared:f.prepared}),batch=await prepareEasyJointDrafts(f.input,f.prepared,f.deps);
+ assert.equal(batch.plans.length,3);assert.equal(batch.mealQueryCount,9);assert.equal(batch.mealCallLimit,18);assert.equal(batch.mealWindowLimit,6);assert.deepEqual({input:f.input,prepared:f.prepared},before);assert.deepEqual(retainPreparedItineraries([],batch.plans,{hotelRecords:f.prepared.stays.records,now:f.clock}),batch.plans);
+ for(const plan of batch.plans){assert.equal(plan.snapshot.stops.length,5);assert.deepEqual(plan.snapshot.meals.meals.map(row=>row.intent.localDate),['2026-10-03','2026-10-04','2026-10-05']);}
+ const raw=await f.api.itineraryComparison(itineraryComparisonRequest(batch.plans,{now:f.clock})),bound=bindEasyJointAssessment(raw,batch,{now:f.clock});assert.equal(raw.plans.length,3);assert.ok(raw.plans.every(row=>row.constraintsComplete&&row.timingRows.filter(timing=>timing.mealTiming).length===3));assert.ok(raw.candidateContexts.every(row=>row.stayQuotes.length===2&&row.stayQuotes.every(stay=>stay.status==='ready')));assert.equal(raw.recommendedPlanId,null);
+ const saved=Object.getOwnPropertyDescriptor(globalThis,'HTMLElement');globalThis.HTMLElement=class{};const container={hidden:false,innerHTML:'',classList:{add(){}},dataset:{},contains:()=>false,querySelector:()=>null,querySelectorAll:()=>[],addEventListener(){},removeEventListener(){},replaceChildren(){}};let live=f.input.current,controller;
+ try{controller=createItineraryComparison({container,getLanguage:()=> 'en',getCurrentPlan:()=>live,onApplyPlan:plan=>{live=clone(plan);return true;}});for(const record of f.prepared.stays.records)controller.setHotelQuotes(record.result,record.query);const plan=batch.plans[0],row=raw.plans.find(row=>row.candidateId===plan.id);assert.equal(controller.applyAssessedPreparedPlan(plan,bound.assessment,batch.plans,{planId:row.planId}),true);assert.deepEqual(live.snapshot.stops,plan.snapshot.stops);assert.equal(live.snapshot.meals.meals.length,3);assert.equal(live.appliedJourney.timingRows.filter(row=>row.mealTiming).length,3);}finally{controller?.destroy();if(saved)Object.defineProperty(globalThis,'HTMLElement',saved);else delete globalThis.HTMLElement;}
 });

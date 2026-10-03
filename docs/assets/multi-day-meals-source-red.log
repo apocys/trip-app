@@ -1,0 +1,223 @@
+TAP version 13
+# Subtest: side-effect-free preview enumerates actual two windows and preserves explicit2km radius and food identity
+ok 1 - side-effect-free preview enumerates actual two windows and preserves explicit2km radius and food identity
+  ---
+  duration_ms: 57.976917
+  type: 'test'
+  ...
+# Subtest: two sequential private meal corridors retain every source group and duplicate venue candidate without selection
+ok 2 - two sequential private meal corridors retain every source group and duplicate venue candidate without selection
+  ---
+  duration_ms: 15.461084
+  type: 'test'
+  ...
+# Subtest: packed and skipped modes and trips outside meal windows make no restaurant requests
+ok 3 - packed and skipped modes and trips outside meal windows make no restaurant requests
+  ---
+  duration_ms: 9.792583
+  type: 'test'
+  ...
+# Subtest: unknown or invalid clocks, preferences and guidance remain explicit without inventing future positions
+ok 4 - unknown or invalid clocks, preferences and guidance remain explicit without inventing future positions
+  ---
+  duration_ms: 6.331416
+  type: 'test'
+  ...
+# Subtest: exact selected confirmed meal intent suppresses discovery even outside or shorter than its window
+ok 5 - exact selected confirmed meal intent suppresses discovery even outside or shorter than its window
+  ---
+  duration_ms: 41.656167
+  type: 'test'
+  ...
+# Subtest: excess supported windows remain unsearched and force incomplete bounded coverage
+not ok 6 - excess supported windows remain unsearched and force incomplete bounded coverage
+  ---
+  duration_ms: 90.100167
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/meal-source-preparation.test.mjs:57:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    2 !== 6
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 6
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/meal-source-preparation.test.mjs:58:96)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: partial and empty provider sources preserve exact evidence with explicit unknown coverage
+ok 7 - partial and empty provider sources preserve exact evidence with explicit unknown coverage
+  ---
+  duration_ms: 5.125125
+  type: 'test'
+  ...
+# Subtest: raw input or host guard changes, abort and any source expiry revoke prior observations
+ok 8 - raw input or host guard changes, abort and any source expiry revoke prior observations
+  ---
+  duration_ms: 9.224917
+  type: 'test'
+  ...
+# Subtest: forged corridor source clocks completeness and candidate facts are never published as valid observations
+ok 9 - forged corridor source clocks completeness and candidate facts are never published as valid observations
+  ---
+  duration_ms: 8.13025
+  type: 'test'
+  ...
+# Subtest: between-corridor pacing guards expiry, cancellation and changes before publishing prior work
+ok 10 - between-corridor pacing guards expiry, cancellation and changes before publishing prior work
+  ---
+  duration_ms: 9.893583
+  type: 'test'
+  ...
+# Subtest: shortest accepted restaurant source expires during pacing and revokes the complete batch
+ok 11 - shortest accepted restaurant source expires during pacing and revokes the complete batch
+  ---
+  duration_ms: 1.972792
+  type: 'test'
+  ...
+# Subtest: source-blocked and invalid explicit search inputs cannot produce readiness or provider requests
+ok 12 - source-blocked and invalid explicit search inputs cannot produce readiness or provider requests
+  ---
+  duration_ms: 0.57675
+  type: 'test'
+  ...
+# Subtest: failed sources remain explicit incomplete and never supply invented observations or candidate facts
+ok 13 - failed sources remain explicit incomplete and never supply invented observations or candidate facts
+  ---
+  duration_ms: 4.682459
+  type: 'test'
+  ...
+# Subtest: actual three-day private road with dated overnight departures searches six real windows sequentially
+not ok 14 - actual three-day private road with dated overnight departures searches six real windows sequentially
+  ---
+  duration_ms: 3.977917
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/meal-source-preparation.test.mjs:120:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    2 !== 6
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 6
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/meal-source-preparation.test.mjs:121:297)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: seventh dated suggest window remains explicitly unsearched after six private corridors
+not ok 15 - seventh dated suggest window remains explicitly unsearched after six private corridors
+  ---
+  duration_ms: 7.036333
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/meal-source-preparation.test.mjs:124:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    2 !== 6
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 6
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/meal-source-preparation.test.mjs:125:96)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: packed and existing dated meals do not consume the six-source allowance or change preserved intent
+not ok 16 - packed and existing dated meals do not consume the six-source allowance or change preserved intent
+  ---
+  duration_ms: 6.745833
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/meal-source-preparation.test.mjs:128:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    2 !== 6
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 6
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/meal-source-preparation.test.mjs:129:190)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: later provider budget failures retain honest bounded evidence without changing six-window request quota
+not ok 17 - later provider budget failures retain honest bounded evidence without changing six-window request quota
+  ---
+  duration_ms: 8.551042
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/meal-source-preparation.test.mjs:132:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    2 !== 6
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 6
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/meal-source-preparation.test.mjs:133:288)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: fifth-window cancellation edits and earliest source expiry revoke earlier multi-day observations
+not ok 18 - fifth-window cancellation edits and earliest source expiry revoke earlier multi-day observations
+  ---
+  duration_ms: 8.63725
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/meal-source-preparation.test.mjs:135:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    async TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/meal-source-preparation.test.mjs:136:132)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 12
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 346.253041

@@ -20,7 +20,7 @@ Opaque pool/branch ownership binds the generated source to its original input. F
 
 ## Bounded requests and presentation
 
-At most **15 road requests, 14 meal corridor requests, six private arrival forecasts and six whole-session requests in the default mode, or nine of each with **Up to 2**** are allowed for a generation. Each existing meal corridor supports at most three nearby feeds. Road and meal pacing is shared with the hotel/meal composers. These are application ceilings, not a promise of free provider usage; operator quotas remain mandatory.
+At most **15 road requests, 42 meal corridor requests, six private arrival forecasts and six whole-session requests in the default mode, or nine of each with **Up to 2**** are allowed for a generation. Each existing meal corridor supports at most three nearby feeds. Road and meal pacing is shared with the hotel/meal composers. These are application ceilings, not a promise of free provider usage; operator quotas remain mandatory.
 
 Cards show human addresses, reported source/contact/review actions and compact modeled kWh/minutes with direct-payment disclosure. Existing exact-identity Google details remain optional and account-disabled. No raw station/model IDs, coordinates or private tokens appear as traveller copy. The vehicle catalog remains usable while editing setup, rest, target or fees; host-trip changes, closing and expiry still invalidate it.
 

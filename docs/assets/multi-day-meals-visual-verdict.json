@@ -1,0 +1,10 @@
+{
+  "score": 94,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Longer itineraries add dated meal rows and existing Google detail actions inside the scrolling results body."
+  ],
+  "suggestions": [],
+  "reasoning": "The current 320px English and 390px French captures preserve the established rounded cards, green action hierarchy and visible footer. Dates and contact icons remain readable; served checks measure 44px targets and no horizontal overflow."
+}

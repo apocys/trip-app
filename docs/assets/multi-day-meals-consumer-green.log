@@ -1,0 +1,120 @@
+TAP version 13
+# (node:89304) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: meal preflight is pure and publishes both full detached windows only on commit
+ok 1 - meal preflight is pure and publishes both full detached windows only on commit
+  ---
+  duration_ms: 78.877708
+  type: 'test'
+  ...
+# Subtest: idle hidden sync and language changes preserve the source guard without publishing or notifying
+ok 2 - idle hidden sync and language changes preserve the source guard without publishing or notifying
+  ---
+  duration_ms: 4.985
+  type: 'test'
+  ...
+# Subtest: dated lunch and dinner tabs switch all sampled areas without query or choice
+ok 3 - dated lunch and dinner tabs switch all sampled areas without query or choice
+  ---
+  duration_ms: 41.480042
+  type: 'test'
+  ...
+# Subtest: malformed, mismatched and expired batch preflights preserve an existing source pool atomically
+ok 4 - malformed, mismatched and expired batch preflights preserve an existing source pool atomically
+  ---
+  duration_ms: 14.180375
+  type: 'test'
+  ...
+# Subtest: current food preferences, radius and manual in-flight work guard shared delivery
+ok 5 - current food preferences, radius and manual in-flight work guard shared delivery
+  ---
+  duration_ms: 3.172334
+  type: 'test'
+  ...
+# Subtest: earliest original deadline clears both windows even when another window is active
+ok 6 - earliest original deadline clears both windows even when another window is active
+  ---
+  duration_ms: 10.122042
+  type: 'test'
+  ...
+# Subtest: only explicit restaurant choice forwards its own timed window and never changes trip stops
+ok 7 - only explicit restaurant choice forwards its own timed window and never changes trip stops
+  ---
+  duration_ms: 14.16075
+  type: 'test'
+  ...
+# Subtest: offline or changed timing invalidates both retained windows without requery
+ok 8 - offline or changed timing invalidates both retained windows without requery
+  ---
+  duration_ms: 8.9435
+  type: 'test'
+  ...
+# Subtest: explicit 500m source radius is preserved rather than defaulted
+ok 9 - explicit 500m source radius is preserved rather than defaulted
+  ---
+  duration_ms: 6.142792
+  type: 'test'
+  ...
+# Subtest: explicit 2000m source radius is preserved rather than defaulted
+ok 10 - explicit 2000m source radius is preserved rather than defaulted
+  ---
+  duration_ms: 5.482292
+  type: 'test'
+  ...
+# Subtest: a genuinely busy sampled area remains independent and cannot become a selectable place
+ok 11 - a genuinely busy sampled area remains independent and cannot become a selectable place
+  ---
+  duration_ms: 14.407459
+  type: 'test'
+  ...
+# Subtest: manual searches and radius edits replace the prepared pool and notify source capture promptly
+ok 12 - manual searches and radius edits replace the prepared pool and notify source capture promptly
+  ---
+  duration_ms: 14.813584
+  type: 'test'
+  ...
+# Subtest: empty observations are a pure no-op and public guards cannot mutate retained evidence
+ok 13 - empty observations are a pure no-op and public guards cannot mutate retained evidence
+  ---
+  duration_ms: 6.928667
+  type: 'test'
+  ...
+# Subtest: meal window labels remain paired across languages
+ok 14 - meal window labels remain paired across languages
+  ---
+  duration_ms: 0.044667
+  type: 'test'
+  ...
+# Subtest: actual multi-day 3-window batch preflight is pure, commits dated tabs and keeps every source choice without fetching
+ok 15 - actual multi-day 3-window batch preflight is pure, commits dated tabs and keeps every source choice without fetching
+  ---
+  duration_ms: 276.036
+  type: 'test'
+  ...
+# Subtest: actual multi-day 6-window batch preflight is pure, commits dated tabs and keeps every source choice without fetching
+ok 16 - actual multi-day 6-window batch preflight is pure, commits dated tabs and keeps every source choice without fetching
+  ---
+  duration_ms: 545.743208
+  type: 'test'
+  ...
+# Subtest: genuine seventh dated corridor and malformed six-window batches preserve previous pool atomically
+ok 17 - genuine seventh dated corridor and malformed six-window batches preserve previous pool atomically
+  ---
+  duration_ms: 98.367083
+  type: 'test'
+  ...
+# Subtest: earliest original deadline or changed food identity invalidates every multi-day tab without fetching
+ok 18 - earliest original deadline or changed food identity invalidates every multi-day tab without fetching
+  ---
+  duration_ms: 68.305625
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1269.218416
