@@ -141,10 +141,11 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 
 ### R12 — A visual day-by-day itinerary with obvious stop changes
 
-- **Priority:** P1 · experience. **Status:** approved; acceptance open.
+- **Priority:** P1 · experience. **Status:** first visual stage implemented; full acceptance open.
 - **Finding:** The experience differentiator can disappear behind independent meal, stay and energy tools. Long result cards make daily comfort and selected versus previewed stops difficult to scan.
 - **Proposed work:** Group the chosen journey by day with driving legs, arrival, pause, detour, energy and overnight departure. Synchronize selected card/pin. Give each stop one Change action and clear preview/in-trip states, with Remove/Undo where appropriate.
 - **Acceptance:** A user can change lunch, charger or hotel and see downstream timing/cost effects without losing reservations. The map stays discoverable on small screens; selected pin and exact stop agree.
+- **Delivered first stage:** [Chosen visual itinerary](VISUAL-ITINERARY.md): ordered days/legs/stops, exact pin selection, declared/admitted timing, historical/offline withdrawal and explicit phone Full journey/Edit trip. Details and timing reuse existing guarded controls. Actual replacement, price effects, Remove/Undo experience and traveller acceptance remain open.
 - **Evidence:** [Current selection model](SERVICE-AREA-PLANNING.md); [multi-day meals](MULTI-DAY-MEALS.md); public/trip-source-preparation-ui.mjs:94–114; public/index.html:69.
 
 ### R13 — Simplify ratings, charger cards and trust status

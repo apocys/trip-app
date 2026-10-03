@@ -1,0 +1,10 @@
+{
+  "checkedAt": "2026-10-03T23:06:28.670Z",
+  "scope": "Visible public station and road reference; no supplier drafts, GPS, booking or receiving navigation app launch",
+  "origin": "Gare de Lyon · gare voyageurs uniquement · 75012 Paris 12e Arrondissement",
+  "timeline": "Your journey\nFull journey\n\nEstimated timing · no live traffic · Europe/Paris\n\nEdit trip\nEdit timing\nSun 11 Oct\nStart · 08:00\nGare de Lyon · gare voyageurs uniquement · 75012 Paris 12e Arrondissement\n4h 57 · 466.5 km\nDestination · 12:56\nGare de la Part-Dieu · gare voyageurs et fret · 69003 Lyon\nTiming & sources",
+  "road": "Your road, with room to pause\n\n1 minimum driving day · Driving time ÷ daily limit · stops unplanned\n\nroad distance\n466.5 km\nestimated driving\n4h 57m\nStays\nUnconfirmed\nTolls / Energy consumed\nUnconfirmed\n\nNo stays or energy stops scheduled yet.\n\nThe road route joins nearby accessible road points. Check the start and destination entrance.\n\nProvider response: 2026-10-03T23:02:24.457Z · OSRM · FOSSGIS reference server ↗",
+  "destination": "Gare de la Part-Dieu · gare voyageurs et fret · 69003 Lyon",
+  "roadAlternatives": 2,
+  "roadAlternativesEvidence": "Accessibility state displayed Road option 1 4h 57m 466.5 km selected and Road option 2 5h 08m 480.3 km"
+}

@@ -56,7 +56,7 @@ export function prepareAssessedJourney(plan,{now=Date.now(),online=true}={}) {
 /** Explicit device-local assumptions; this controller never requests a provider or device.
  * Activity sidecars update the read-only elapsed-time view. Absent entries preserve
  * saved assumptions; explicit unknown entries block later clock projections. */
-export function createTripSchedule({container,t,getLanguage,getStops,getDepartureDate,onDepartureDate,onChange=()=>{},getActivitySeconds=()=>[],mealContainer=null,getFoodPreferences=()=>[],onShowMealStop=()=>{},onFindRestaurants=_id=>{},onFindMealRoad=_id=>{},onFindMealCorridor=_id=>{},onMealPreferencesChange=()=>{},onBrowseFood=()=>{},onEditTiming=()=>{}}) {
+export function createTripSchedule({container,t,getLanguage,getStops,getDepartureDate,onDepartureDate,onChange=()=>{},getActivitySeconds=()=>[],mealContainer=null,getFoodPreferences=()=>[],onShowMealStop=()=>{},onFindRestaurants=_id=>{},onFindMealRoad=_id=>{},onFindMealCorridor=_id=>{},onMealPreferencesChange=()=>{},onBrowseFood=()=>{},onEditTiming=()=>{},onAssessmentChange=()=>{}}) {
  let snapshot=null,settings=emptyTripSchedule(),mealNotes=emptyTripMeals(),signature='',inputIssues=new Map(),changeIdentity='',assessedJourney=null,assessedTimer=null;
  const meals=mealContainer?createMealAgenda({container:mealContainer,getLanguage,getFoodPreferences,onShowMap:onShowMealStop,onFindRestaurants,onFindAlongRoad:onFindMealRoad,onExploreWindow:onFindMealCorridor,onPreferencesChange:()=>{clearAssessedJourney();renderResult();notify();onMealPreferencesChange();},onBrowseFood,onEditTiming,onEditMealStop:id=>{const index=stops().findIndex(stop=>stop.id===id);const panel=q('[data-schedule-panel]');if(panel)panel.open=true;const field=q(`[data-schedule-break="${index}"]`);field?.scrollIntoView({block:'center',behavior:'auto'});field?.focus({preventScroll:true});}}):null;
  function notify(){const next=JSON.stringify([getDepartureDate(),current(),[...inputIssues],meals?.getPreferences()??null]);if(next!==changeIdentity){changeIdentity=next;onChange();}}
@@ -113,7 +113,7 @@ export function createTripSchedule({container,t,getLanguage,getStops,getDepartur
  function warning(code){return `<span class="schedule-warning" data-schedule-issue="${escape(code)}">${icon('info')}${escape(t(issueKeys[code]??'scheduleUnknown'))}</span>`;}
  function renderResult(){
   const result=assessment(),output=q('[data-schedule-results]');
-  meals?.setContext(snapshot?{snapshot,stops:stops(),settings:current(),meals:mealNotes,departureDate:getDepartureDate(),assessment:assessedTimetable()}:null);if(!output)return;
+  meals?.setContext(snapshot?{snapshot,stops:stops(),settings:current(),meals:mealNotes,departureDate:getDepartureDate(),assessment:assessedTimetable()}:null);onAssessmentChange();if(!output)return;
   const date=q('[data-schedule-date]');if(date&&date!==document.activeElement)date.value=getDepartureDate();
   const summary=q('[data-schedule-summary]');if(summary)summary.textContent=result?.status==='estimated'?`${t('scheduleArrival')} · ${timeLabel(result.destinationInstant)}`:t(result?.status==='conflict'?'scheduleConflict':result?.departureInstant?'scheduleMissing':'scheduleSet');
   output.innerHTML=`${snapshot?.historical?`<p class="schedule-history" data-schedule-history>${icon('info')}${escape(t('scheduleHistory'))}</p>`:''}<p class="schedule-clock">${escape(t('scheduleZoneScope'))} <b>${escape(t(zoneKeys[settings.timeZone]))}</b> · ${escape(settings.timeZone)}</p><div class="schedule-totals">${result?.status==='estimated'?`<span>${icon('pin')}<span>${escape(t('scheduleArrival'))}<strong data-schedule-arrival>${escape(timeLabel(result.destinationInstant))}</strong></span></span><span>${icon('clock')}<span>${escape(t('scheduleElapsed'))}<strong data-schedule-elapsed>${escape(duration(result.elapsedSeconds))}</strong></span></span>`:''}${result?.drivingSeconds!==null&&result?.drivingSeconds!==undefined?`<span>${icon('car')}<span>${escape(t('scheduleDriving'))}<strong>${escape(duration(result.drivingSeconds))}</strong></span></span>`:''}</div>${(result?.issues??['source-unknown']).filter(code=>!result?.rows.some(row=>row.issues.includes(code))).map(warning).join('')}<p class="schedule-scope">${escape(t('scheduleScope'))}</p>`;
@@ -125,7 +125,7 @@ export function createTripSchedule({container,t,getLanguage,getStops,getDepartur
   }
  }
  function render(){
-  current();container.hidden=!snapshot;if(!snapshot){meals?.setContext(null);return;}
+  current();container.hidden=!snapshot;if(!snapshot){meals?.setContext(null);onAssessmentChange();return;}
   const list=stops();for(const id of inputIssues.keys())if(!list.some(stop=>stop.id===id))inputIssues.delete(id);const nextSignature=JSON.stringify([getLanguage(),list.map(stop=>[stop.id,stop.kind,stop.point.label])]);
   if(signature!==nextSignature||!q('[data-schedule-panel]')){
    const open=q('[data-schedule-panel]')?.open??false;signature=nextSignature;
@@ -156,6 +156,12 @@ export function createTripSchedule({container,t,getLanguage,getStops,getDepartur
  container.addEventListener('click',event=>{const button=event.target instanceof Element?event.target.closest('[data-schedule-clear]'):null;if(!button)return;settings=emptyTripSchedule(stops());inputIssues.clear();signature='';render();notify();q('[data-schedule-time]')?.focus();});
  return {
   prepareAssessedJourney:prepareJourney,installPreparedJourney,setAssessedJourney,clearAssessedJourney,
+  /** Detached presentation only; historical/offline roads never regain current clocks. */
+  getTimelineAssessment(){
+   if(!online()||!freshMemoryRoad(snapshot,stops()))return null;
+   const retained=assessedTimetable();
+   return {timetable:structuredClone(retained??assessment()),provenance:retained?'assessed':'declared',expiresAt:retained?assessedJourney.expiry:Math.min(Date.parse(snapshot.result.quoteExpiresAt),Date.parse(snapshot.result.fetchedAt)+900000)};
+  },
   getMeals(){current();return structuredClone(mealNotes);},
   setMeals(value){try{mealNotes=value===undefined?emptyTripMeals():normalizeTripMeals(value,stops());}catch{mealNotes=emptyTripMeals();}render();},
   /** Called before the stop controller publishes this exact new break. Validate

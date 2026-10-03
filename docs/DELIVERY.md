@@ -1129,3 +1129,9 @@ Changed files cover the native manifest/Activity, debug selector/runner/instrume
 ## Multi-day meal coverage
 
 [Multi-day meals](MULTI-DAY-MEALS.md) removes the two-window restaurant limit. Search uses actual dated driving windows after hotels and charging, preserves original commitments and packed/skip preferences, and retains explicit source/stop/request limits. Validate this stage with real supplier access and signed devices before production acceptance. Full-price optimization, live availability, provider credentials, visual rights, hosted operations and signed native acceptance remain open.
+
+## Chosen visual itinerary · 4 October 2026
+
+The [first R12 stage](VISUAL-ITINERARY.md) puts the selected trip into ordered local days: road legs, meals, energy declarations, stays, arrival/departure and next-morning restart. Full journey gives phones a readable itinerary while preserving a visible map; Edit trip restores addresses. Exact map/card selection and existing guarded stop/timing tools are reused. Expired/historical/offline roads withdraw clocks; admitted waits and source rounding remain scoped to the retained memory proof. No new dependencies, accounts, booking, paid activation or deployment.
+
+**2,028 Node tests and 58 scoped served browser groups pass**, with lint/typecheck, installed-worker/cache restoration and 162 shell URLs matching source/build/served content. The [receipt](assets/visual-itinerary-release-verification.json) retains report hashes and 216 matching runtime files. A separate public station-road check shows two Paris–Lyon alternatives and the final map/timeline. Earlier broad matrices remain historical. Complete replacements with price effects, Undo, traveller simplicity, authentic supply and signed native/production acceptance stay open; R12 is advanced, not closed. The full production goal remains active.

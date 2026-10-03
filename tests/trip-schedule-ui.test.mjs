@@ -128,3 +128,18 @@ test('actual candidate preflight is independent of the current route and install
   f.setActivities([{stopId:prepared.snapshot.stops[0].id,seconds:601}]);f.controller.render();assert.doesNotMatch(f.elements.get('[data-schedule-stop-time="0"]').innerHTML,/data-schedule-wait/);f.controller.destroy();
  }finally{globalThis.document=oldDocument;}
 });
+
+test('timeline reads detached admitted clocks and revokes them on binding change or historical road',()=>{
+ const oldDocument=globalThis.document;globalThis.document={activeElement:null};
+ try{
+  const f=assessedFixture();assert.equal(f.controller.getTimelineAssessment().provenance,'declared');assert.equal(f.controller.setAssessedJourney(f.plan),true);
+  const read=f.controller.getTimelineAssessment();assert.equal(read.provenance,'assessed');assert.equal(read.timetable.rows[0].waitingSeconds,3600);read.timetable.rows[0].waitingSeconds=1;assert.equal(f.controller.getTimelineAssessment().timetable.rows[0].waitingSeconds,3600);
+  f.setDate('2026-10-02');assert.equal(f.controller.getTimelineAssessment().provenance,'declared');assert.equal(f.controller.getTimelineAssessment().timetable.rows[0].waitingSeconds,undefined);
+  f.controller.setSnapshot({...f.source,historical:true});assert.equal(f.controller.getTimelineAssessment(),null);
+ }finally{globalThis.document=oldDocument;}
+});
+test('assessment presentation notification runs for ordinary timing changes and hidden-road rendering without another planning mutation',()=>{
+ const oldDocument=globalThis.document;globalThis.document={activeElement:null};let updates=0,changes=0;
+ try{const container={hidden:false,innerHTML:'',querySelector:()=>null,addEventListener:()=>{}};const controller=createTripSchedule({container,t:key=>key,getLanguage:()=> 'en',getStops:()=>[],getDepartureDate:()=> '2026-10-01',onDepartureDate:()=>{},onAssessmentChange:()=>updates++,onChange:()=>changes++});controller.render();assert.equal(updates,1);assert.equal(changes,0);controller.setSettings({version:1,timeZone:'Europe/Paris',departureTime:'08:00',stops:[]});assert.equal(updates,2);assert.equal(changes,1);controller.setSnapshot(null);assert.equal(updates,3);assert.equal(changes,1);controller.destroy();}
+ finally{globalThis.document=oldDocument;}
+});
