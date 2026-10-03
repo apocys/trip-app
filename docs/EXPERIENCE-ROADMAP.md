@@ -1,5 +1,46 @@
 # Experience roadmap: meals, ratings and one-click trips
 
+## Whole-project review — 3 October 2026 · awaiting user review
+
+**Implementation is paused.** The [detailed whole-project assessment](PROJECT-REVIEW-2026-10-03.md) recommends keeping the experience-led stop planner and external driving apps, then proving a simpler complete journey with authentic sources. Initial address/map UX is promising; novice end-to-end simplicity, real provider completeness and signed release acceptance remain unproven. No recommendations below are implemented or activated by this review.
+
+This table is the proposed next-work priority overlay. Earlier sections record delivery stages and can retain historical wording; consult the review's dated delivery matrix and linked contracts for current evidence boundaries. R01 explicitly addresses that documentation drift. P0 blocks the relevant live feature/launch, not labelled local demonstrations. The detailed report gives the finding, proposed change, acceptance, evidence and dependency sequence for **every** item.
+
+| ID | Priority / gate | Roadmap addition | Status |
+| --- | --- | --- | --- |
+| R01 | P1 · next | [One current capability and evidence matrix](PROJECT-REVIEW-2026-10-03.md) | Awaiting review |
+| R02 | P1 · next | [Make Easy a guided traveller journey](PROJECT-REVIEW-2026-10-03.md) | Awaiting review |
+| R03 | P1 · next | [One primary action and compact plan comparison](PROJECT-REVIEW-2026-10-03.md) | Awaiting review |
+| R04 | P0 · recommendation | [Earn the recommended/faster/cheaper labels](PROJECT-REVIEW-2026-10-03.md) | Awaiting review |
+| R05 | P0 · live pilot | [Prove one complete authentic itinerary](PROJECT-REVIEW-2026-10-03.md) | Awaiting review |
+| R06 | P0 · launch | [Declare and enforce supported trip coverage](PROJECT-REVIEW-2026-10-03.md) | Awaiting review |
+| R07 | P0 · relevant live feature | [Verify motorway access, entrances and hard needs](PROJECT-REVIEW-2026-10-03.md) | Awaiting review |
+| R08 | P0 · relevant live feature | [Use venue-local dated hours and arrival rules](PROJECT-REVIEW-2026-10-03.md) | Awaiting review |
+| R09 | P0 · cost recommendation | [Complete the cash ledger and calibrate estimates](PROJECT-REVIEW-2026-10-03.md) | Awaiting review |
+| R10 | P0 · EV pilot | [Validate vehicle energy, charging and reachable backup](PROJECT-REVIEW-2026-10-03.md) | Awaiting review |
+| R11 | P0 · provider activation | [Accept suppliers, Google identities and visual rights](PROJECT-REVIEW-2026-10-03.md) | Awaiting review |
+| R12 | P1 · experience | [A visual day-by-day itinerary with obvious stop changes](PROJECT-REVIEW-2026-10-03.md) | Awaiting review |
+| R13 | P1 · experience | [Simplify ratings, charger cards and trust status](PROJECT-REVIEW-2026-10-03.md) | Awaiting review |
+| R14 | P1 · continuity | [Profile freshness, saved trips and one refresh action](PROJECT-REVIEW-2026-10-03.md) | Awaiting review |
+| R15 | P1 · experience | [A travel-day companion and explicit replanning](PROJECT-REVIEW-2026-10-03.md) | Awaiting review |
+| R16 | P0 · mobile release | [Verify signed physical phones across lifecycle and fold states](PROJECT-REVIEW-2026-10-03.md) | Awaiting review |
+| R17 | P0 · handoff release | [Navigate to the next stop and preserve trip continuity](PROJECT-REVIEW-2026-10-03.md) | Awaiting review |
+| R18 | P1 · departure readiness | [Distinguish an offline plan from offline navigation](PROJECT-REVIEW-2026-10-03.md) | Awaiting review |
+| R19 | P0 · public hosting | [Rehearse operations, outage and recovery](PROJECT-REVIEW-2026-10-03.md) | Awaiting review |
+| R20 | P1 · public pilot | [Measure and bound supplier economics](PROJECT-REVIEW-2026-10-03.md) | Awaiting review |
+| R21 | P1 · public pilot | [Benchmark latency, load and slower-phone responsiveness](PROJECT-REVIEW-2026-10-03.md) | Awaiting review |
+| R22 | P1 · pilot | [Privacy, local persistence and deliberate sharing](PROJECT-REVIEW-2026-10-03.md) | Awaiting review |
+| R23 | P1 · next | [One reproducible release gate and current evidence index](PROJECT-REVIEW-2026-10-03.md) | Awaiting review |
+| R24 | P1 · validation | [Observe uncoached travellers and real decision value](PROJECT-REVIEW-2026-10-03.md) | Awaiting review |
+| R25 | P1 accessibility / P2 brand | [Clear brand identity and strengthen visuals/accessibility](PROJECT-REVIEW-2026-10-03.md) | Awaiting review |
+| R26 | P2 · evidence-led expansion | [Expand long-trip optimizer coverage deliberately](PROJECT-REVIEW-2026-10-03.md) | Awaiting review |
+| R27 | P1 · business validation | [Test acquisition, monetization and support economics](PROJECT-REVIEW-2026-10-03.md) | Awaiting review |
+| R28 | P2 · separate roadmap | [Evaluate native map SDKs only against a concrete need](PROJECT-REVIEW-2026-10-03.md) | Awaiting review |
+| R29 | P1 · trust | [Make contact, selection and reservation status unmistakable](PROJECT-REVIEW-2026-10-03.md) | Awaiting review |
+| R30 | P2 · future, not pilot prerequisite | [Clarify passenger collaboration, social sharing and account scope](PROJECT-REVIEW-2026-10-03.md) | Awaiting review |
+
+Proposed order: current capability/coverage + Easy flow + early sample-labelled usability/accessibility → qualified recommendation and authentic source-backed pilot → signed-device/navigation/operations acceptance → authentic traveller/economics validation → evidence-led expansion. Review the full report before restarting implementation.
+
 [Precise address choices](ADDRESS-CHOICES.md) now distinguish reported categories and localities without coordinate text. Exact points and qualified labels survive stop insertion, save and navigation. Missing/identical descriptions still require entrance review; broader address coverage, supplier accounts, signed devices and hosted acceptance remain open.
 
 [Sequential Easy EV drafts](SEQUENTIAL-EV-DRAFTS.md) add an explicit up-to-two charging-stop choice. Both whole sessions use exact final-road arrival battery and time, with the first selected private session replayed before the second. The default remains one session; global station/order/target search, complete payable costs, authentic suppliers, signed devices and hosting remain open.

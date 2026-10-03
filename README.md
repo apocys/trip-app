@@ -1,5 +1,7 @@
 # Miloroute
 
+**Project review — implementation paused:** the [3 October whole-project assessment](docs/PROJECT-REVIEW-2026-10-03.md) covers delivered scope, UX complexity, live-data/device gaps and 30 proposed priorities. All points are in the [roadmap review queue](docs/EXPERIENCE-ROADMAP.md). Awaiting user review; no production deployment.
+
 [Sequential Easy EV drafts](docs/SEQUENTIAL-EV-DRAFTS.md) add an explicit up-to-two charging-stop choice. Both whole sessions use exact final-road arrival battery and time, with the first selected private session replayed before the second. The default remains one session; global station/order/target search, complete payable costs, authentic suppliers, signed devices and hosting remain open.
 
 **Precise address choices:** category, town and postcode distinguish same-name stations, metro stops and parking. Compact choices preserve exact map points through save and navigation. [Evidence and limits](docs/ADDRESS-CHOICES.md).
