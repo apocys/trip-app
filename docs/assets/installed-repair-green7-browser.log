@@ -1,0 +1,38 @@
+PASS Actual installed A controls the trip
+PASS Unchanged update cannot repair a missing module
+PASS Missing module reaches worker-owned recovery
+PASS en recovery fits 390px and keyboard
+PASS fr recovery fits 320px and keyboard
+PASS Explicit repair and reopen restore matching A
+PASS Missing document repairs without booting app
+PASS Missing all repairs without booting app
+PASS asset 404 fails closed and Retry works
+PASS asset MIME fails closed and Retry works
+PASS asset redirect fails closed and Retry works
+PASS asset byte drift fails closed and Retry works
+PASS manifest 404 fails closed and Retry works
+PASS manifest MIME fails closed and Retry works
+PASS manifest redirect fails closed and Retry works
+PASS manifest byte drift fails closed and Retry works
+PASS Offline repair remains readable and explicitly retryable
+PASS Server B cannot repair active A with mixed bytes
+PASS Actual active-cache write failure cannot claim completion
+PASS Repair neither installs a new worker nor leaves staging cache
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(repairRequests.some(item=>item.method==='POST'))
+
+    at file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/installed-repair-browser-check.mjs:46:87 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.1

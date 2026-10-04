@@ -1,0 +1,18 @@
+PASS Actual installed A controls the trip
+PASS Unchanged update cannot repair a missing module
+PASS Missing module reaches worker-owned recovery
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Custom recovery focus contrast must be at least3:1
+    at file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/installed-repair/focus-red-mirror/scripts/installed-repair-browser-check.mjs:38:1276 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.1

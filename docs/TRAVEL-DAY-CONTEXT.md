@@ -1,5 +1,7 @@
 # Useful next-stop context and deliberate saved routing
 
+**Later delivery — 4 October 2026:** [Installed app repair](INSTALLED-APP-REPAIR.md) advances A41 to controlled same-release recovery; A16 ordinary guidance uses addresses/pins. The [current roadmap](EXPERIENCE-ROADMAP.md) tracks 33 open, A08 partial and 13 controlled scopes. This document retains its historical observations and receipt scope; signed/hosted/authentic/traveller acceptance remains open.
+
 The selected trip now shows a compact next-place card and navigation chooser with human addresses, planned arrival/date in the declared trip timezone, stay dates/nights, and an explicitly traveller-reported reservation state. Independent Call and public Source actions use validated stored contacts. Neither contact is invented; missing contacts open the existing exact Stop details. The destination receives no made-up contact or reservation.
 
 Planned arrival is not a live ETA. Canonical timetable projection supplies the clock; historical, offline, expired or detached roads show Unknown. Arrival is not rebased to now after Reached. Original road/timing expiry rerenders the card and open chooser without supplier requests, even after an expired assessment falls back to declared timing. Contacts and reservation metadata do not reset manual progress. Main-card Undo keeps keyboard focus, falling back to Navigate when Undo disappears.

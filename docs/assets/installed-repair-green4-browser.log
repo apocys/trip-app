@@ -1,0 +1,24 @@
+PASS Actual installed A controls the trip
+PASS Unchanged update cannot repair a missing module
+PASS Missing module reaches worker-owned recovery
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.screenshot: Timeout 10000ms exceeded.
+Call log:
+[2m  - taking page screenshot[22m
+[2m  - waiting for fonts to load...[22m
+[2m  - fonts loaded[22m
+
+    at shot (/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/installed-repair-browser-check.mjs:28:42)
+    at /Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/installed-repair-browser-check.mjs:46:53 {
+  log: [
+    '  - taking page screenshot',
+    '  - waiting for fonts to load...',
+    '  - fonts loaded'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.23.1

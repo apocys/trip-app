@@ -1,0 +1,298 @@
+TAP version 13
+# Subtest: missing installed startup module offers embedded recovery without fetching or touching unrelated caches
+ok 1 - missing installed startup module offers embedded recovery without fetching or touching unrelated caches
+  ---
+  duration_ms: 13.046584
+  type: 'test'
+  ...
+# Subtest: missing /index.html gets standalone recovery
+ok 2 - missing /index.html gets standalone recovery
+  ---
+  duration_ms: 1.499709
+  type: 'test'
+  ...
+# Subtest: missing whole gets standalone recovery
+ok 3 - missing whole gets standalone recovery
+  ---
+  duration_ms: 1.556542
+  type: 'test'
+  ...
+# Subtest: healthy navigation remains exact active document without repair traffic
+ok 4 - healthy navigation remains exact active document without repair traffic
+  ---
+  duration_ms: 1.022625
+  type: 'test'
+  ...
+# Subtest: deliberate repair stages verified bytes, preserves unrelated data and requires explicit reopen
+ok 5 - deliberate repair stages verified bytes, preserves unrelated data and requires explicit reopen
+  ---
+  duration_ms: 3.828417
+  type: 'test'
+  ...
+# Subtest: repair rejects offline, keeps existing bytes, and succeeds on deliberate retry
+ok 6 - repair rejects offline, keeps existing bytes, and succeeds on deliberate retry
+  ---
+  duration_ms: 1.894458
+  type: 'test'
+  ...
+# Subtest: repair rejects manifest, keeps existing bytes, and succeeds on deliberate retry
+ok 7 - repair rejects manifest, keeps existing bytes, and succeeds on deliberate retry
+  ---
+  duration_ms: 2.633458
+  type: 'test'
+  ...
+# Subtest: repair rejects manifest-mime, keeps existing bytes, and succeeds on deliberate retry
+ok 8 - repair rejects manifest-mime, keeps existing bytes, and succeeds on deliberate retry
+  ---
+  duration_ms: 1.458209
+  type: 'test'
+  ...
+# Subtest: repair rejects hash, keeps existing bytes, and succeeds on deliberate retry
+ok 9 - repair rejects hash, keeps existing bytes, and succeeds on deliberate retry
+  ---
+  duration_ms: 2.264333
+  type: 'test'
+  ...
+# Subtest: repair rejects mime, keeps existing bytes, and succeeds on deliberate retry
+ok 10 - repair rejects mime, keeps existing bytes, and succeeds on deliberate retry
+  ---
+  duration_ms: 1.510958
+  type: 'test'
+  ...
+# Subtest: repair rejects missing, keeps existing bytes, and succeeds on deliberate retry
+ok 11 - repair rejects missing, keeps existing bytes, and succeeds on deliberate retry
+  ---
+  duration_ms: 1.279208
+  type: 'test'
+  ...
+# Subtest: repair rejects redirect, keeps existing bytes, and succeeds on deliberate retry
+ok 12 - repair rejects redirect, keeps existing bytes, and succeeds on deliberate retry
+  ---
+  duration_ms: 1.325875
+  type: 'test'
+  ...
+# Subtest: repair rejects size, keeps existing bytes, and succeeds on deliberate retry
+ok 13 - repair rejects size, keeps existing bytes, and succeeds on deliberate retry
+  ---
+  duration_ms: 1.979209
+  type: 'test'
+  ...
+# Subtest: partial merge failure never claims success or deletes active entries; retry completes same-release bytes
+ok 14 - partial merge failure never claims success or deletes active entries; retry completes same-release bytes
+  ---
+  duration_ms: 1.538417
+  type: 'test'
+  ...
+# Subtest: repair refuses unauthorized or malformed form {"clientId":""}
+ok 15 - repair refuses unauthorized or malformed form {"clientId":""}
+  ---
+  duration_ms: 0.51775
+  type: 'test'
+  ...
+# Subtest: repair refuses unauthorized or malformed form {"clientId":"foreign"}
+ok 16 - repair refuses unauthorized or malformed form {"clientId":"foreign"}
+  ---
+  duration_ms: 0.424042
+  type: 'test'
+  ...
+# Subtest: repair refuses unauthorized or malformed form {"requestOrigin":"https://foreign.test"}
+ok 17 - repair refuses unauthorized or malformed form {"requestOrigin":"https://foreign.test"}
+  ---
+  duration_ms: 0.495084
+  type: 'test'
+  ...
+# Subtest: repair refuses unauthorized or malformed form {"contentType":"text/plain"}
+ok 18 - repair refuses unauthorized or malformed form {"contentType":"text/plain"}
+  ---
+  duration_ms: 0.919625
+  type: 'test'
+  ...
+# Subtest: repair refuses unauthorized or malformed form {"body":"lang=en&url=https%3A%2F%2Fforeign.test"}
+ok 19 - repair refuses unauthorized or malformed form {"body":"lang=en&url=https%3A%2F%2Fforeign.test"}
+  ---
+  duration_ms: 0.431584
+  type: 'test'
+  ...
+# Subtest: repair refuses unauthorized or malformed form {"body":"lang=xx"}
+ok 20 - repair refuses unauthorized or malformed form {"body":"lang=xx"}
+  ---
+  duration_ms: 0.399333
+  type: 'test'
+  ...
+# Subtest: repair refuses unauthorized or malformed form {"body":"lang=en&lang=fr"}
+ok 21 - repair refuses unauthorized or malformed form {"body":"lang=en&lang=fr"}
+  ---
+  duration_ms: 0.384667
+  type: 'test'
+  ...
+# Subtest: repair refuses unauthorized or malformed form {"body":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+ok 22 - repair refuses unauthorized or malformed form {"body":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+  ---
+  duration_ms: 0.397791
+  type: 'test'
+  ...
+# Subtest: repair refuses unauthorized or malformed form {"mode":"same-origin"}
+ok 23 - repair refuses unauthorized or malformed form {"mode":"same-origin"}
+  ---
+  duration_ms: 0.351333
+  type: 'test'
+  ...
+# Subtest: concurrent deliberate forms coalesce into one verified repair, with each language preserved
+ok 24 - concurrent deliberate forms coalesce into one verified repair, with each language preserved
+  ---
+  duration_ms: 0.910208
+  type: 'test'
+  ...
+# Subtest: total deadline bounds fetch-stall without false completion
+ok 25 - total deadline bounds fetch-stall without false completion
+  ---
+  duration_ms: 28.384084
+  type: 'test'
+  ...
+# Subtest: total deadline bounds stream-stall without false completion
+ok 26 - total deadline bounds stream-stall without false completion
+  ---
+  duration_ms: 27.510625
+  type: 'test'
+  ...
+# Subtest: stream without Content-Length remains byte-bounded before active merge
+ok 27 - stream without Content-Length remains byte-bounded before active merge
+  ---
+  duration_ms: 1.060167
+  type: 'test'
+  ...
+# Subtest: a stalled staging cleanup cannot hold the repair response forever
+ok 28 - a stalled staging cleanup cannot hold the repair response forever
+  ---
+  duration_ms: 1002.327666
+  type: 'test'
+  ...
+# Subtest: repair bounds manifest-size before active writes
+ok 29 - repair bounds manifest-size before active writes
+  ---
+  duration_ms: 0.899083
+  type: 'test'
+  ...
+# Subtest: repair bounds aggregate-size before active writes
+ok 30 - repair bounds aggregate-size before active writes
+  ---
+  duration_ms: 1.912958
+  type: 'test'
+  ...
+# Subtest: late non-abortable staging open is cleaned without completing a timed-out repair
+ok 31 - late non-abortable staging open is cleaned without completing a timed-out repair
+  ---
+  duration_ms: 124.770583
+  type: 'test'
+  ...
+# Subtest: a stalled active-cache write returns bounded failure without deleting existing files
+ok 32 - a stalled active-cache write returns bounded failure without deleting existing files
+  ---
+  duration_ms: 22.830375
+  type: 'test'
+  ...
+# Subtest: new deployment manifest gives unavailable-version copy without ineffective reload or close-tab advice
+ok 33 - new deployment manifest gives unavailable-version copy without ineffective reload or close-tab advice
+  ---
+  duration_ms: 1.889416
+  type: 'test'
+  ...
+# Subtest: controlled app navigations keep the active document even when a newer deployment is online
+ok 34 - controlled app navigations keep the active document even when a newer deployment is online
+  ---
+  duration_ms: 10.394333
+  type: 'test'
+  ...
+# Subtest: module queries use only the active named shell cache
+ok 35 - module queries use only the active named shell cache
+  ---
+  duration_ms: 0.462375
+  type: 'test'
+  ...
+# Subtest: missing active modules reject candidate and network fallbacks
+ok 36 - missing active modules reject candidate and network fallbacks
+  ---
+  duration_ms: 0.532833
+  type: 'test'
+  ...
+# Subtest: activation preserves unrelated caches and never claims an already loaded document
+ok 37 - activation preserves unrelated caches and never claims an already loaded document
+  ---
+  duration_ms: 0.675916
+  type: 'test'
+  ...
+# Subtest: other documents, API, data and external-frame requests remain outside the shell
+ok 38 - other documents, API, data and external-frame requests remain outside the shell
+  ---
+  duration_ms: 0.317291
+  type: 'test'
+  ...
+# Subtest: installer accepts only a whole hash-bound document/module candidate and bypasses HTTP cache
+ok 39 - installer accepts only a whole hash-bound document/module candidate and bypasses HTTP cache
+  ---
+  duration_ms: 4.978791
+  type: 'test'
+  ...
+# Subtest: installer rejects manifest without leaving a candidate cache
+ok 40 - installer rejects manifest without leaving a candidate cache
+  ---
+  duration_ms: 0.907083
+  type: 'test'
+  ...
+# Subtest: installer rejects bytes without leaving a candidate cache
+ok 41 - installer rejects bytes without leaving a candidate cache
+  ---
+  duration_ms: 1.140583
+  type: 'test'
+  ...
+# Subtest: installer rejects mime without leaving a candidate cache
+ok 42 - installer rejects mime without leaving a candidate cache
+  ---
+  duration_ms: 1.690833
+  type: 'test'
+  ...
+# Subtest: installer rejects missing without leaving a candidate cache
+ok 43 - installer rejects missing without leaving a candidate cache
+  ---
+  duration_ms: 1.017917
+  type: 'test'
+  ...
+# Subtest: installer rejects network without leaving a candidate cache
+ok 44 - installer rejects network without leaving a candidate cache
+  ---
+  duration_ms: 0.907167
+  type: 'test'
+  ...
+# Subtest: installer rejects redirect without leaving a candidate cache
+ok 45 - installer rejects redirect without leaving a candidate cache
+  ---
+  duration_ms: 0.920083
+  type: 'test'
+  ...
+# Subtest: failed same-release reinstall never removes the existing active cache
+ok 46 - failed same-release reinstall never removes the existing active cache
+  ---
+  duration_ms: 1.196958
+  type: 'test'
+  ...
+# Subtest: literal executable imports and document links cannot silently escape the listed shell
+ok 47 - literal executable imports and document links cannot silently escape the listed shell
+  ---
+  duration_ms: 0.580708
+  type: 'test'
+  ...
+# Subtest: refresh binds cache identity to asset bytes and verification rejects a stale deployment manifest
+ok 48 - refresh binds cache identity to asset bytes and verification rejects a stale deployment manifest
+  ---
+  duration_ms: 5.998125
+  type: 'test'
+  ...
+1..48
+# tests 48
+# suites 0
+# pass 48
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1290.773083

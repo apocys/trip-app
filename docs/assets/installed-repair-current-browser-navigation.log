@@ -1,0 +1,10 @@
+PASS Public addresses retain a chosen stop in the real planner
+PASS Short roads show bilingual day-trip choices without inventing hotel needs
+PASS Preferred Waze app and exact next destination; launch and return never declare arrival
+PASS Unavailable and late Organic native responses retain the trip and actionable fallback
+PASS Arrival needs explicit confirmation; saved road retains only bounded manual progress
+PASS Reload/Open, Undo and final destination retain the exact saved trip and preferred app
+PASS Same-address road refresh preserves progress; changed departure date resets only the new journey
+PASS Default Easy and Customize retain reachable navigation on short phones
+PASS EN/FR compact phone/foldable views have human addresses, large controls and Escape focus recovery
+PASS Source stability and scope

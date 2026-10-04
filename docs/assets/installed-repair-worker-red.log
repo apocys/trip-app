@@ -1,0 +1,367 @@
+TAP version 13
+# Subtest: missing installed startup module offers embedded recovery without fetching or touching unrelated caches
+not ok 1 - missing installed startup module offers embedded recovery without fetching or touching unrelated caches
+  ---
+  duration_ms: 12.833083
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:39:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    200 !== 503
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 503
+  actual: 200
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:40:66)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: missing /index.html gets standalone recovery
+not ok 2 - missing /index.html gets standalone recovery
+  ---
+  duration_ms: 1.767958
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:42:46'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Réparer/. Input:
+    
+    'This app release is incomplete. Close all Miloroute tabs and reconnect to try again.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'This app release is incomplete. Close all Miloroute tabs and reconnect to try again.'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:43:42)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: missing whole gets standalone recovery
+not ok 3 - missing whole gets standalone recovery
+  ---
+  duration_ms: 1.3935
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:42:46'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Réparer/. Input:
+    
+    'This app release is incomplete. Close all Miloroute tabs and reconnect to try again.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'This app release is incomplete. Close all Miloroute tabs and reconnect to try again.'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:43:42)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: healthy navigation remains exact active document without repair traffic
+ok 4 - healthy navigation remains exact active document without repair traffic
+  ---
+  duration_ms: 1.599458
+  type: 'test'
+  ...
+# Subtest: deliberate repair stages verified bytes, preserves unrelated data and requires explicit reopen
+not ok 5 - deliberate repair stages verified bytes, preserves unrelated data and requires explicit reopen
+  ---
+  duration_ms: 0.744125
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:48:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of null (reading 'status')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:49:115)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: repair rejects offline, keeps existing bytes, and succeeds on deliberate retry
+not ok 6 - repair rejects offline, keeps existing bytes, and succeeds on deliberate retry
+  ---
+  duration_ms: 0.755792
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:51:101'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of null (reading 'status')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:52:90)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: repair rejects manifest, keeps existing bytes, and succeeds on deliberate retry
+not ok 7 - repair rejects manifest, keeps existing bytes, and succeeds on deliberate retry
+  ---
+  duration_ms: 0.681042
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:51:101'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of null (reading 'status')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:52:90)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: repair rejects manifest-mime, keeps existing bytes, and succeeds on deliberate retry
+not ok 8 - repair rejects manifest-mime, keeps existing bytes, and succeeds on deliberate retry
+  ---
+  duration_ms: 0.599792
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:51:101'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of null (reading 'status')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:52:90)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: repair rejects hash, keeps existing bytes, and succeeds on deliberate retry
+not ok 9 - repair rejects hash, keeps existing bytes, and succeeds on deliberate retry
+  ---
+  duration_ms: 1.01925
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:51:101'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of null (reading 'status')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:52:90)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: repair rejects mime, keeps existing bytes, and succeeds on deliberate retry
+not ok 10 - repair rejects mime, keeps existing bytes, and succeeds on deliberate retry
+  ---
+  duration_ms: 1.15225
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:51:101'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of null (reading 'status')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:52:90)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: repair rejects missing, keeps existing bytes, and succeeds on deliberate retry
+not ok 11 - repair rejects missing, keeps existing bytes, and succeeds on deliberate retry
+  ---
+  duration_ms: 0.598917
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:51:101'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of null (reading 'status')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:52:90)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: repair rejects redirect, keeps existing bytes, and succeeds on deliberate retry
+not ok 12 - repair rejects redirect, keeps existing bytes, and succeeds on deliberate retry
+  ---
+  duration_ms: 0.527167
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:51:101'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of null (reading 'status')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:52:90)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: repair rejects size, keeps existing bytes, and succeeds on deliberate retry
+not ok 13 - repair rejects size, keeps existing bytes, and succeeds on deliberate retry
+  ---
+  duration_ms: 0.542459
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:51:101'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of null (reading 'status')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:52:90)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: partial merge failure never claims success or deletes active entries; retry completes same-release bytes
+not ok 14 - partial merge failure never claims success or deletes active entries; retry completes same-release bytes
+  ---
+  duration_ms: 0.56775
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:54:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of null (reading 'status')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:55:98)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: repair refuses unauthorized or malformed form {"clientId":""}
+not ok 15 - repair refuses unauthorized or malformed form {"clientId":""}
+  ---
+  duration_ms: 0.513208
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:57:259'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of null (reading 'status')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:58:116)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: repair refuses unauthorized or malformed form {"clientId":"foreign"}
+not ok 16 - repair refuses unauthorized or malformed form {"clientId":"foreign"}
+  ---
+  duration_ms: 0.517833
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:57:259'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of null (reading 'status')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:58:116)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: repair refuses unauthorized or malformed form {"requestOrigin":"https://foreign.test"}
+not ok 17 - repair refuses unauthorized or malformed form {"requestOrigin":"https://foreign.test"}
+  ---
+  duration_ms: 0.864458
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:57:259'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of null (reading 'status')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:58:116)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: repair refuses unauthorized or malformed form {"contentType":"text/plain"}
+not ok 18 - repair refuses unauthorized or malformed form {"contentType":"text/plain"}
+  ---
+  duration_ms: 0.606833
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:57:259'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of null (reading 'status')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:58:116)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: repair refuses unauthorized or malformed form {"body":"lang=en&url=https%3A%2F%2Fforeign.test"}
+not ok 19 - repair refuses unauthorized or malformed form {"body":"lang=en&url=https%3A%2F%2Fforeign.test"}
+  ---
+  duration_ms: 0.582583
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:57:259'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of null (reading 'status')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:58:116)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: repair refuses unauthorized or malformed form {"body":"lang=xx"}
+not ok 20 - repair refuses unauthorized or malformed form {"body":"lang=xx"}
+  ---
+  duration_ms: 0.44225
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:57:259'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of null (reading 'status')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:58:116)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: repair refuses unauthorized or malformed form {"body":"lang=en&lang=fr"}
+not ok 21 - repair refuses unauthorized or malformed form {"body":"lang=en&lang=fr"}
+  ---
+  duration_ms: 0.537166
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:57:259'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of null (reading 'status')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:58:116)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: repair refuses unauthorized or malformed form {"body":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+not ok 22 - repair refuses unauthorized or malformed form {"body":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+  ---
+  duration_ms: 0.564291
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:57:259'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of null (reading 'status')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:58:116)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: repair refuses unauthorized or malformed form {"mode":"same-origin"}
+not ok 23 - repair refuses unauthorized or malformed form {"mode":"same-origin"}
+  ---
+  duration_ms: 0.552042
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:57:259'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of null (reading 'status')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/installed-shell-repair.test.mjs:58:116)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 1
+# fail 22
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 70.973833

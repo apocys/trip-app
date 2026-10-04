@@ -1,0 +1,44 @@
+PASS inputs EN/FR320/390 focus, overflow and44px targets
+PASS A no-refill baseline and two actual private fuel quantities with dated meals precede joint assessment
+PASS Actual final meal detour adds20km and at least1.2L versus registered fuel-only private sizing
+PASS Generated fuel and meal reviews preserve exact points and checked draft through intercepted popup without supplier/GPS queries
+PASS results EN/FR320/390 focus, overflow and44px targets
+PASS same-day exact Apply, service and source, timetable, save, map and ordered navigation
+PASS One new hotel precedes baseline and fuel variants with two correctly dated meals in each bounded alternative
+PASS hotel-results EN/FR320/390 focus, overflow and44px targets
+PASS hotel-fuel exact Apply, service and source, timetable, save, map and ordered navigation
+PASS mixed-groups-baseline EN/FR320/390 focus, overflow and44px targets
+PASS mixed-lunch-baseline exact Apply, zero energy offers, timetable, save, map and ordered navigation
+PASS Refill-shifted lunch preserves genuine separate zero-meal and lunch private groups without a cross-policy winner; exact baseline group Apply/save/navigation
+PASS mixed-groups-refill EN/FR320/390 focus, overflow and44px targets
+PASS mixed-lunch-refill exact Apply, service and source, timetable, save, map and ordered navigation
+PASS Refill-shifted lunch preserves genuine separate zero-meal and lunch private groups without a cross-policy winner; exact refill group Apply/save/navigation
+PASS Explicit 0 refill fee charged once against actual source price
+PASS Explicit 2.50 refill fee charged once against actual source price
+PASS A genuinely range-infeasible station is excluded while the baseline and independently successful station reach private assessment
+PASS no-refill-results EN/FR320/390 focus, overflow and44px targets
+PASS no-refill exact Apply, zero energy offers, timetable, save, map and ordered navigation
+PASS Enough initial fuel retains a genuinely privately assessed zero-offer direct road and exact Apply/save/map/navigation after excluded station purchases
+PASS no-refill-meal-results EN/FR320/390 focus, overflow and44px targets
+PASS no-refill-meals exact Apply, zero energy offers, timetable, save, map and ordered navigation
+PASS Enough initial fuel retains a genuinely privately assessed zero-offer dated meal road and exact Apply/save/map/navigation after excluded station purchases
+PASS Real private no-refill and refill terminal inventories differ and no cross-inventory price or time winner is published
+PASS Original no-refill road fits reserve but genuine final meal-detour road fails range and remains unavailable to Apply while refill alternatives survive
+PASS EV profile exposes no liquid-fuel opt-in and makes no conversion or sizing request
+PASS Blank, fractional, out-of-range and unconfirmed declarations block all provider requests
+PASS source held loading EN/FR portrait, landscape and short screen preserves declarations/focus/authority without requests
+PASS Held source fee revokes whole fresh fuel batch
+PASS Held source checkbox revokes whole fresh fuel batch
+PASS Held source cancel revokes whole fresh fuel batch
+PASS generation held loading EN/FR portrait, landscape and short screen preserves declarations/focus/authority without requests
+PASS Held route service revokes whole fresh fuel batch
+PASS Held route compatible revokes whole fresh fuel batch
+PASS Held quantity profile revokes whole fresh fuel batch
+PASS Held quantity offline revokes whole fresh fuel batch
+PASS Held assessment rest revokes whole fresh fuel batch
+PASS Held assessment cancel revokes whole fresh fuel batch
+PASS Actual source expiry during held genuine sizing revokes batch before assessment
+PASS Partial actual reported fuel source rejects complete batch before private sizing
+PASS Expired actual source rejects complete batch before private sizing
+PASS Numeric field remains focused and reachable after EN/FR landscape and short portrait resizing; metadata stays available
+43 fresh fuel browser groups passed.

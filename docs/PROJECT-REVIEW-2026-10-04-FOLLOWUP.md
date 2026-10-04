@@ -1,5 +1,7 @@
 # Miloroute delivery review — current follow-up, 4 October 2026
 
+**Later delivery — 4 October 2026:** [Installed app repair](INSTALLED-APP-REPAIR.md) advances A41 to controlled same-release recovery; A16 ordinary guidance uses addresses/pins. The [current roadmap](EXPERIENCE-ROADMAP.md) tracks 33 open, A08 partial and 13 controlled scopes. This document retains its historical observations and receipt scope; signed/hosted/authentic/traveller acceptance remains open.
+
 **Direction: keep the experience-led stop planner and delegate driving to established map apps. The foundation is useful; Easy is still too demanding, and the live product is not ready for release.** Prioritize reliable planning, clear scope and genuinely different alternatives over more SDKs, settings or cosmetic features.
 
 Reviewed application: [`6532435`](https://github.com/apocys/trip-app/tree/65324357c95c1e9271023474460a130fc10a34cc). This follow-up reviews the two delivered storage/update fixes after the [original 39-finding audit](PROJECT-REVIEW-2026-10-04.md). It retains those IDs, adds **A40–A42**, and updates the [roadmap](EXPERIENCE-ROADMAP.md). It changes documentation/evidence only: no product fix, provider activation, booking, device operation or deployment.

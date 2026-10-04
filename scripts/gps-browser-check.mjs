@@ -6,7 +6,7 @@ import path from 'node:path';
 import {createApp} from '../server/app.mjs';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright');
 const output=process.env.QA_OUTPUT_DIR??'work/gps-browser';await mkdir(output,{recursive:true});
-const files=['public/app.js','public/mobile.mjs','public/mobile-i18n.mjs','scripts/gps-browser-check.mjs','native/ios/Miloroute/TripWebView.swift','native/ios/Miloroute/LocationRequestGate.swift','native/ios/Miloroute.xcodeproj/project.pbxproj','tests/mobile-ios-gps.test.mjs'];
+const files=['public/app.js','public/mobile.mjs','public/mobile-i18n.mjs','public/location-i18n.mjs','public/shell-i18n.mjs','public/locations.mjs','public/index.html','scripts/gps-browser-check.mjs','native/ios/Miloroute/TripWebView.swift','native/ios/Miloroute/LocationRequestGate.swift','native/ios/Miloroute.xcodeproj/project.pbxproj','tests/mobile-ios-gps.test.mjs'];
 const hashes=async()=>Object.fromEntries(await Promise.all(files.map(async file=>[file,createHash('sha256').update(await readFile(file)).digest('hex')])));
 const startHashes=await hashes(),checks=[],errors=[],reverseRequests=[],unexpected=[];let reverseMode='unavailable';
 const pass=(name,evidence)=>checks.push({name,result:'pass',evidence});
@@ -42,6 +42,24 @@ try{
  }
  {
   const {context,page}=await setup('ios');const previous=reverseRequests.length;assert.equal((await fixture(page)).calls,0);await page.click('#use-location');await page.clock.fastForward(25000);assert.equal(await page.locator('#use-location').isDisabled(),true);assert.equal((await fixture(page)).cancels,0);await fix(page);await idle(page);assert.equal(await page.locator('.route-map__gps').count(),1);assert.equal(await page.locator('#location-origin').inputValue(),'My location');assert.equal(reverseRequests.length,previous+1);await page.screenshot({path:path.join(output,'ios-delayed-consent-test-only.png')});pass('iOS delayed app consent preserves a valid selectable fix','Actual served app using an explicitly TEST ONLY iOS native bridge and clock: a25-second consent wait stays pending, then a valid fixture fix selects My location. This does not exercise iOS permission UI or physical GPS.');await context.close();
+ }
+ {
+  for(const language of ['en','fr']){
+   const {context,page}=await setup();await page.setViewportSize({width:320,height:740});if(language==='fr')await page.click('#language-switch');
+   const previous=reverseRequests.length;assert.equal((await fixture(page)).calls,0);
+   const defaultCopy=await page.evaluate(()=>({
+    inputs:['location-origin','location-destination'].map(id=>({placeholder:document.getElementById(id).getAttribute('placeholder'),value:(/** @type {HTMLInputElement} */(document.getElementById(id))).value})),
+    guidance:Array.from(document.querySelectorAll('[data-i18n="locationHelp"], [data-i18n="heroCtaNote"]'),node=>node.textContent)
+   }));
+   assert.equal(defaultCopy.inputs.length,2);assert.ok(defaultCopy.inputs.every(input=>input.placeholder&&input.value===''));
+   assert.ok(defaultCopy.guidance.length>0);for(const text of [...defaultCopy.inputs.map(input=>input.placeholder),...defaultCopy.guidance])assert.doesNotMatch(text,/\b(?:coordinates?|latitude|longitude|GPS)\b|coordonn[eé]es/i);
+   assert.equal(reverseRequests.length,previous);await page.screenshot({path:path.join(output,`human-inputs-${language}-320.png`)});
+   await page.click('#use-location');assert.equal((await fixture(page)).calls,1);await fix(page);await idle(page);
+   assert.equal(await page.locator('.route-map__gps').count(),1);assert.equal(await page.locator('#location-origin').inputValue(),language==='fr'?'Ma position':'My location');
+   assert.equal(reverseRequests.length,previous+1);assert.doesNotMatch(await page.locator('#origin-confirmed').innerText(),/48\.85|2\.35|latitude|longitude/i);
+   await page.screenshot({path:path.join(output,`human-location-pin-${language}-320.png`)});await context.close();
+  }
+  pass('EN and FR narrow-phone inputs guide addresses and pins','Actual served default placeholders and source guidance avoid coordinate-entry prompts at320px. Fresh pages make zero implicit GPS or reverse calls; a deliberate TEST ONLY native fix produces one map pin and localized My location / Ma position, without displaying numbers. Optional hero copy is checked when present; current shell has no hero. Privacy transmission disclosure is intentionally excluded.');
  }
  assert.deepEqual(errors,[]);assert.deepEqual(unexpected,[]);const endHashes=await hashes();assert.deepEqual(endHashes,startHashes);await writeFile(path.join(output,'gps-browser-report.json'),JSON.stringify({status:'pass',testOnly:true,verifiedAt:new Date().toISOString(),scope:'Actual app; explicit native/clock fixtures. No physical fix or OS permission proof.',checks,errors,providerQueries:unexpected.length,reverseRequests:reverseRequests.length,startHashes,endHashes},null,2)+'\n');console.log(`${checks.length} GPS browser groups passed; no runtime errors; ${files.length} unchanged hashes.`);
 }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}

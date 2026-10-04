@@ -1,0 +1,566 @@
+{
+  "schemaVersion": 1,
+  "sourceRevision": "240c3e9b336f21df43ab28ea606f72668e728619",
+  "dirty": true,
+  "scope": "Controlled installed same-release repair and A16 default wording. Original failed products and harness diagnostics retain separate labels. No clean-revision rerun or production acceptance is implied.",
+  "artifacts": [
+    {
+      "artifact": "docs/assets/installed-repair-release-verification.json",
+      "source": "work/release-gates/full-aBtXit/release-verification.json",
+      "sha256": "d8d34987ed5d6fc4e8c0fd816eaf3a404a647699b3feda2cc88ff39e643b02b9",
+      "scope": "Exact original full dirty-source receipt; manual gates remain unaccepted"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-guided-browser.json",
+      "source": "work/release-gates/full-aBtXit/browser-guided/guided-trip-report.json",
+      "sha256": "ba911a0c6a951277285d2f779c674a85ba9a6398f8380444cfd8207247855dcf",
+      "scope": "Fresh complete gate browser receipt; final executable source"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-profile-browser.json",
+      "source": "work/release-gates/full-aBtXit/browser-profile/guided-profile-report.json",
+      "sha256": "172194282d1f225b70c76cbd8a2e75bd93dbb38e225530f2242991b4ed136206",
+      "scope": "Fresh complete gate browser receipt; final executable source"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-sources-browser.json",
+      "source": "work/release-gates/full-aBtXit/browser-sources/trip-source-preparation-report.json",
+      "sha256": "036824885c58285de5a275972261e87d46baebf7d9f9763183a6b8eab56e223c",
+      "scope": "Fresh complete gate browser receipt; final executable source"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-joint-browser.json",
+      "source": "work/release-gates/full-aBtXit/browser-joint/easy-joint-report.json",
+      "sha256": "9f542f5c5654e056cad035d02e9d6008abf0eed645db24fdfd1705a02fc7a379",
+      "scope": "Fresh complete gate browser receipt; final executable source"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-fuel-browser.json",
+      "source": "work/release-gates/full-aBtXit/browser-fuel/easy-fuel-report.json",
+      "sha256": "3e3096328d7a4a87273131835b9159778078ccfdafff58af788b21db81e1974d",
+      "scope": "Fresh complete gate browser receipt; final executable source"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-ev-browser.json",
+      "source": "work/release-gates/full-aBtXit/browser-ev/easy-ev-report.json",
+      "sha256": "c58028726efae5bd09fec4b18108bfc8991133430327b7541302d073389cbe48",
+      "scope": "Fresh complete gate browser receipt; final executable source"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-google-browser.json",
+      "source": "work/release-gates/full-aBtXit/browser-google/google-venues-report.json",
+      "sha256": "4b674ce063c6264f37fb61b69421261912867e8cada208d99c2a005fc4f51488",
+      "scope": "Fresh complete gate browser receipt; final executable source"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-change-browser.json",
+      "source": "work/release-gates/full-aBtXit/browser-change/trip-stop-change-verification.json",
+      "sha256": "3cebd6513aecfda5d8b5acffdeac905e08a3ee04c6afa1e020cc140ce49dbd68",
+      "scope": "Fresh complete gate browser receipt; final executable source"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-recheck-browser.json",
+      "source": "work/release-gates/full-aBtXit/browser-recheck/trip-recheck-verification.json",
+      "sha256": "277e727c77a1076dcb645c9e4bc76d98b56e39fd1a576476c0691d66d3dcb301",
+      "scope": "Fresh complete gate browser receipt; final executable source"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-timeline-browser.json",
+      "source": "work/release-gates/full-aBtXit/browser-timeline/trip-timeline-verification.json",
+      "sha256": "2e34cf1713ad93ce16b8aa4141da2e2d84312444e243c217af351b7070507e5b",
+      "scope": "Fresh complete gate browser receipt; final executable source"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-interface-browser.json",
+      "source": "work/release-gates/full-aBtXit/browser-interface/trip-interface-report.json",
+      "sha256": "6aedb0970ce81b6fa3e0ca583b1edd1dbc82b32ac635bab5178258b93cc75eff",
+      "scope": "Fresh complete gate browser receipt; final executable source"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-navigation-browser.json",
+      "source": "work/release-gates/full-aBtXit/browser-navigation/navigation-phone-browser-report.json",
+      "sha256": "ec6a22f2614360b039c796173535109071ae8ef92ee3df8b893d75e2c5e6e97a",
+      "scope": "Fresh complete gate browser receipt; final executable source"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-navigation-accessibility-browser.json",
+      "source": "work/release-gates/full-aBtXit/browser-navigation-accessibility/navigation-accessibility-report.json",
+      "sha256": "d701b5bd1b9226b9caf7b749bf9aa7586215105a6c30c29b556b1f50410ba4a7",
+      "scope": "Fresh complete gate browser receipt; final executable source"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-gps-browser.json",
+      "source": "work/release-gates/full-aBtXit/browser-gps/gps-browser-report.json",
+      "sha256": "c4af33e671b7e0cec830d9e9dcb05be1864ea937d8b0c260048c44c1b16d8597",
+      "scope": "Fresh complete gate browser receipt; final executable source"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-updates-browser.json",
+      "source": "work/release-gates/full-aBtXit/browser-updates/app-updates-verification.json",
+      "sha256": "b5f6bc30f47463b943354f7ea691a2c287b0ad1ecf4f3dc27244520c9a5aaa52",
+      "scope": "Fresh complete gate browser receipt; final executable source"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-storage-access-browser.json",
+      "source": "work/release-gates/full-aBtXit/browser-storage-access/storage-access-browser-report.json",
+      "sha256": "7669e3d6612f5b12b17dc9db1169ed6162e6e524170c797e3c81fe572d7344a7",
+      "scope": "Fresh complete gate browser receipt; final executable source"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-shell-coherence-browser.json",
+      "source": "work/release-gates/full-aBtXit/browser-shell-coherence/shell-coherence-browser-report.json",
+      "sha256": "dddb13bae22f30645e2ababe3fdc13a2dc3947e322edf364fdd712f4f4d1b01e",
+      "scope": "Fresh complete gate browser receipt; final executable source"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-sample-history-browser.json",
+      "source": "work/release-gates/full-aBtXit/browser-sample-history/sample-storage-browser-report.json",
+      "sha256": "511560a42dddff37683786dec0dfadb3f42ad186d258beaf4a99c50d3fa056d3",
+      "scope": "Fresh complete gate browser receipt; final executable source"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-saved-meal-policy-browser.json",
+      "source": "work/release-gates/full-aBtXit/browser-saved-meal-policy/saved-meal-policy-report.json",
+      "sha256": "e68bf0b0a4f005847167cf5399a14285a374b682dab607e4ca9221b0d9273b1c",
+      "scope": "Fresh complete gate browser receipt; final executable source"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-road-history-integrity-browser.json",
+      "source": "work/release-gates/full-aBtXit/browser-road-history-integrity/road-history-integrity-browser-report.json",
+      "sha256": "b43cb1777b5c6447aed8553a958b27e91273db995bc67fee9a90466dd44993a8",
+      "scope": "Fresh complete gate browser receipt; final executable source"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-planner-capacity-browser.json",
+      "source": "work/release-gates/full-aBtXit/browser-planner-capacity/planner-capacity-report.json",
+      "sha256": "634124e8b5c5066018d874f4aff2686dee8cab44d502526a4dda542b1c705f34",
+      "scope": "Fresh complete gate browser receipt; final executable source"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-next-stop-context-browser.json",
+      "source": "work/release-gates/full-aBtXit/browser-next-stop-context/next-stop-context-browser-report.json",
+      "sha256": "8be60a91cfb622a7778904f3bf4c0f6a52894542f664404692e1d7fada975e91",
+      "scope": "Fresh complete gate browser receipt; final executable source"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-installed-repair-browser.json",
+      "source": "work/release-gates/full-aBtXit/browser-installed-repair/installed-repair-browser-report.json",
+      "sha256": "795a6be10a73637296750f08d0161130e208e438a519c754e9e2be225027530a",
+      "scope": "Fresh complete gate browser receipt; final executable source"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-interrupted-full-receipt.json",
+      "source": "work/release-gates/full-npHUmx/release-verification.json",
+      "sha256": "ccfbf50f6c69bc619c4e3f9be7663f60826637aa40933d2ea6cd0c6b08131f50",
+      "scope": "Original first full run deliberately interrupted at navigation-accessibility for verified focuscontrast defect; not accepted"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-interrupted-browser.log",
+      "source": "work/release-gates/full-npHUmx/browser-navigation-accessibility.log",
+      "sha256": "2cd60f49ea7dc2e088f53d00fc983bfde762705e2d1a110580416f50c7642b6f",
+      "scope": "Raw interrupted current child log; later fresh full supersedes"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-focus-red-browser.json",
+      "source": "work/installed-repair/focus-contrast-red/installed-repair-failure.json",
+      "sha256": "f5f8480569285a5e4b956262d1951fa86b0cfa3a3646dcf94d5f48aa2b105aad",
+      "scope": "Actual installed old-focus2.596contrast rejected by new computedbrowser threshold"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-focus-red.log",
+      "source": "work/installed-repair/focus-contrast-red.log",
+      "sha256": "e02c5ab36cacc65fc526f519f242101c9b48c4ab68dc84f83f459ce7b34d193a",
+      "scope": "Actual installed contrastRED terminal1 in ownedoldcolor mirror"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-focus-green-browser.json",
+      "source": "work/installed-repair/focus-contrast-final/installed-repair-browser-report.json",
+      "sha256": "ccef35ccaefb180da60a235fa15cfed5ca4bc2651d833a6608853a0c115484eb",
+      "scope": "Actual22-group contrastGREEN before fresh finalfull"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-focus-green.log",
+      "source": "work/installed-repair/focus-contrast-final.log",
+      "sha256": "7a3fbd966e87b565c9f64b4d1a386a235221dbc21a4d569e15a76d1c647f6ee0",
+      "scope": "Actual22-group contrastGREEN terminal0"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-focus-revise-verdict.json",
+      "source": ".omx/state/installed-repair/iteration-two-focus-verdict.json",
+      "sha256": "1b24e8489f0665f1d7ecdba3a8264fe3bcf8ea87a128ac473901dde46e239462",
+      "scope": "Visualrevise89 for2.596contrast before darkerring"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-node-tests.log",
+      "source": "work/release-gates/full-aBtXit/node-tests.log",
+      "sha256": "1feca5610c7671b1400d743d72d6a1fe6859a9abfbebe961517cffb403a9bfbd",
+      "scope": "Original terminal full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-lint.log",
+      "source": "work/release-gates/full-aBtXit/lint.log",
+      "sha256": "9047daa3beea81ddcff2bf2cd043e43b08dfd92f0c5b0054b7eb36b939542f55",
+      "scope": "Original terminal full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-typecheck.log",
+      "source": "work/release-gates/full-aBtXit/typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scope": "Original terminal full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-build.log",
+      "source": "work/release-gates/full-aBtXit/build.log",
+      "sha256": "de3fe5ab1dab2c3d2d8c4719ef777276482105f4ebbb1ecd8149dad98872e4f5",
+      "scope": "Original terminal full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-browser-guided.log",
+      "source": "work/release-gates/full-aBtXit/browser-guided.log",
+      "sha256": "86f95b79526a01dab80e7e16d5f7ae4395db8260268e8f51a950a172c60e8550",
+      "scope": "Original terminal full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-browser-profile.log",
+      "source": "work/release-gates/full-aBtXit/browser-profile.log",
+      "sha256": "129a17bf3594d210d2ad2aadb5074b4422d830c2af72fe17612dd37d93016b6e",
+      "scope": "Original terminal full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-browser-sources.log",
+      "source": "work/release-gates/full-aBtXit/browser-sources.log",
+      "sha256": "6fdb0cf5d405d55e01497e147ef04043e9aa57faab2a76319f3f75f0677338a2",
+      "scope": "Original terminal full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-browser-joint.log",
+      "source": "work/release-gates/full-aBtXit/browser-joint.log",
+      "sha256": "9d872b4082024b3458a579441944f6946efa154de668baeab294a754143907ae",
+      "scope": "Original terminal full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-browser-fuel.log",
+      "source": "work/release-gates/full-aBtXit/browser-fuel.log",
+      "sha256": "5a42236588968ad664ab7b6dd7543ab22185df27f6565f8c7e06a95ae1af0747",
+      "scope": "Original terminal full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-browser-ev.log",
+      "source": "work/release-gates/full-aBtXit/browser-ev.log",
+      "sha256": "397de84737afaea94e0c0b81f3ce57918efc44d0bbf901d956b6895883761820",
+      "scope": "Original terminal full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-browser-google.log",
+      "source": "work/release-gates/full-aBtXit/browser-google.log",
+      "sha256": "310224860190d4cb0d8ef4e21ef7cda3d6c35d6fa479f549fa0c5d32364b1c38",
+      "scope": "Original terminal full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-browser-change.log",
+      "source": "work/release-gates/full-aBtXit/browser-change.log",
+      "sha256": "8b44769ec5631b6e9a6930f399c5bbab373af8d6fe62db9e6ec77b60558f4ef4",
+      "scope": "Original terminal full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-browser-recheck.log",
+      "source": "work/release-gates/full-aBtXit/browser-recheck.log",
+      "sha256": "3e5243aaf6b0455871492db28ee705b8e3d6a4305eba8634bfb105bf26056fbb",
+      "scope": "Original terminal full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-browser-timeline.log",
+      "source": "work/release-gates/full-aBtXit/browser-timeline.log",
+      "sha256": "cebdb7b6d2d9c57a8f9353110f73a013c24f7514bb388dbb8d5c0decab6d4886",
+      "scope": "Original terminal full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-browser-interface.log",
+      "source": "work/release-gates/full-aBtXit/browser-interface.log",
+      "sha256": "16ec956edca183ecad6dec252448f948df873059c2d6ab185d465caff31a2c40",
+      "scope": "Original terminal full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-browser-navigation.log",
+      "source": "work/release-gates/full-aBtXit/browser-navigation.log",
+      "sha256": "12dccbd4965aea2d6b165f02d4e728597f733e020571523ac7c04ea3b5ea877f",
+      "scope": "Original terminal full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-browser-navigation-accessibility.log",
+      "source": "work/release-gates/full-aBtXit/browser-navigation-accessibility.log",
+      "sha256": "8bd3f11e683685cd96b81b6abda9f67eab63d6df831c6ce8b82d0ba661c0ee30",
+      "scope": "Original terminal full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-browser-gps.log",
+      "source": "work/release-gates/full-aBtXit/browser-gps.log",
+      "sha256": "127e7e158a45e53755263b76924f4b0ea7440e2ad4dfd6c32a872849e5b6f895",
+      "scope": "Original terminal full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-browser-updates.log",
+      "source": "work/release-gates/full-aBtXit/browser-updates.log",
+      "sha256": "565279417630068d0c37911f5d89e136ab4e0085eca10855c30c25afe32db0b8",
+      "scope": "Original terminal full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-browser-storage-access.log",
+      "source": "work/release-gates/full-aBtXit/browser-storage-access.log",
+      "sha256": "79cd6b17f8c244ae966bb04f0668d53530f881988ba5bf4b9362a7adeaf0a0bc",
+      "scope": "Original terminal full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-browser-shell-coherence.log",
+      "source": "work/release-gates/full-aBtXit/browser-shell-coherence.log",
+      "sha256": "8103078c9077a61e73cca424593dfd63303205ff55818cd3b92c2b3442939457",
+      "scope": "Original terminal full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-browser-sample-history.log",
+      "source": "work/release-gates/full-aBtXit/browser-sample-history.log",
+      "sha256": "e0f5520662ab153c53dccb683e736b46c6b39c15ef7e5c17d388eb577ad802f1",
+      "scope": "Original terminal full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-browser-saved-meal-policy.log",
+      "source": "work/release-gates/full-aBtXit/browser-saved-meal-policy.log",
+      "sha256": "c0a49fd595fcf71e3efdcdd62297694d8ef8747c5f0247e9a87b48f534061a02",
+      "scope": "Original terminal full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-browser-road-history-integrity.log",
+      "source": "work/release-gates/full-aBtXit/browser-road-history-integrity.log",
+      "sha256": "e008816e4704f30626bdf18ad5a73df2cc83bc7b04387abcd8c151ed11d52cc1",
+      "scope": "Original terminal full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-browser-planner-capacity.log",
+      "source": "work/release-gates/full-aBtXit/browser-planner-capacity.log",
+      "sha256": "4690b9869bfb3aafc296f7992e6e3a5edbc8d26a85a61f20fea8a56557c8af16",
+      "scope": "Original terminal full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-browser-next-stop-context.log",
+      "source": "work/release-gates/full-aBtXit/browser-next-stop-context.log",
+      "sha256": "d51396043ec7d2bb30115224ed0482057ef868a21818db10d44288f70b870a59",
+      "scope": "Original terminal full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-browser-installed-repair.log",
+      "source": "work/release-gates/full-aBtXit/browser-installed-repair.log",
+      "sha256": "7a3fbd966e87b565c9f64b4d1a386a235221dbc21a4d569e15a76d1c647f6ee0",
+      "scope": "Original terminal full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-red-browser-failure.json",
+      "source": "work/qa-installed-repair-red/installed-repair-failure.json",
+      "sha256": "c9f4cdae09e0a4c37effe2f1d4a1fb7bc77e1fccba740a906a9173767afa9f18",
+      "scope": "baseline missing startup recovery product RED"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-red-browser.log",
+      "source": "work/qa-installed-repair-red.log",
+      "sha256": "38f24175867c08a5cd9b807cb82a31646c44835dc3e345b99751ba51f7a2b40d",
+      "scope": "baseline missing startup recovery product RED"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-green-browser-failure.json",
+      "source": "work/qa-installed-repair-green/installed-repair-failure.json",
+      "sha256": "399edc9cac1c62334155c5011082fcf907334212c337172fa0daec8fe84acabf",
+      "scope": "actual sample Save hid input; harness diagnostic"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-green-browser.log",
+      "source": "work/qa-installed-repair-green.log",
+      "sha256": "ae1455f716dbb1cd574b27546b51258796410d441ae6578dd5503759d9402c2c",
+      "scope": "actual sample Save hid input; harness diagnostic"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-green2-browser-failure.json",
+      "source": "work/qa-installed-repair-green2/installed-repair-failure.json",
+      "sha256": "7c38b8c2ce65e6efd7d56425739da189905aa75e16c1784b85feb88c4a5d7b2c",
+      "scope": "native form POST403 product regression"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-green2-browser.log",
+      "source": "work/qa-installed-repair-green2.log",
+      "sha256": "bee3adb152ad80ecb365f5edc20670fada7e09108e73b3d39ac5c57005287dde",
+      "scope": "native form POST403 product regression"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-green3-browser-failure.json",
+      "source": "work/qa-installed-repair-green3/installed-repair-failure.json",
+      "sha256": "491b26b3cb0e2e2bf28c070546771d997b2ab71526536c501e17c5c0c0ac64b1",
+      "scope": "native form diagnostics; repeated product regression"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-green3-browser.log",
+      "source": "work/qa-installed-repair-green3.log",
+      "sha256": "bee3adb152ad80ecb365f5edc20670fada7e09108e73b3d39ac5c57005287dde",
+      "scope": "native form diagnostics; repeated product regression"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-green4-browser.log",
+      "source": "work/qa-installed-repair-green4.log",
+      "sha256": "e4f96625ba8a5fe41b5a5761e72365f104a62fdb157805d359a2ded0201125a8",
+      "scope": "diagnostic future-client/screenshot wait; harness observation"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-green5-browser-failure.json",
+      "source": "work/qa-installed-repair-green5/installed-repair-failure.json",
+      "sha256": "db817f0349f4ac950b5a2e6fac502971fd267753c3e004425f3f93698121068b",
+      "scope": "same-URL navigation did not reload; harness diagnostic"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-green5-browser.log",
+      "source": "work/qa-installed-repair-green5.log",
+      "sha256": "de853cd39d0ef2b64a3d9c53952ef5db8cb8a9a7438a12d22f642c80781a1159",
+      "scope": "same-URL navigation did not reload; harness diagnostic"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-green6-browser-failure.json",
+      "source": "work/qa-installed-repair-green6/installed-repair-failure.json",
+      "sha256": "1b6844eb4e82f2809a6ecfe4df857f5061f12dd4deaf1e296a4c98e801bee294",
+      "scope": "legitimate alerts appended; preservation assertion harness diagnostic"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-green6-browser.log",
+      "source": "work/qa-installed-repair-green6.log",
+      "sha256": "641d99d93eec93393d98ff47f9b41c876e31bf22d7d189afd7876a1fd6b45d64",
+      "scope": "legitimate alerts appended; preservation assertion harness diagnostic"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-green7-browser-failure.json",
+      "source": "work/qa-installed-repair-green7/installed-repair-failure.json",
+      "sha256": "f8e4c9fd80366b00ac36b70f0576bb3dfa2eb20f327cfe58703420d63939a860",
+      "scope": "worker intercepted POST absent from HTTP server; harness diagnostic"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-green7-browser.log",
+      "source": "work/qa-installed-repair-green7.log",
+      "sha256": "f0863954ccecb9cd6f8adafa6cc307b09166288bfdd8e8182e6bb1df1b8ef5ef",
+      "scope": "worker intercepted POST absent from HTTP server; harness diagnostic"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-worker-red.log",
+      "source": "/tmp/a41-repair-red.log",
+      "sha256": "28187d393d5d47378f06808d7147cb93d735a446b50060d75530786a70d35b46",
+      "scope": "Original baseline worker RED:23 tests,1pass22fail"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-worker-green.log",
+      "source": "/tmp/a41-repair-green.log",
+      "sha256": "6e697e04e6b0400aa1f52335a55c66440798a3a4a16cb3684567af0146c8bbdc",
+      "scope": "Targeted final48 worker/shell tests GREEN before manifest refresh"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-targeted-typecheck.log",
+      "source": "/tmp/a41-repair-typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scope": "Targeted both-project typecheck"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-location-red.log",
+      "source": "/tmp/a16-location-copy-red.log",
+      "sha256": "b74141fa281541912455b352e7ba3a8a5326b4658d28c484e44ac88313d35e4b",
+      "scope": "Original human guidance catalog RED"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-location-green.log",
+      "source": "/tmp/a16-location-copy-green.log",
+      "sha256": "7382f1d66fa3f1c951ce0eebd6a2ab9bbfe4c872c9c39d1879d54662ed53c6e6",
+      "scope": "Targeted27 copy/location tests GREEN"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-targeted-gps.log",
+      "source": "/tmp/a16-gps-browser-green.log",
+      "sha256": "127e7e158a45e53755263b76924f4b0ea7440e2ad4dfd6c32a872849e5b6f895",
+      "scope": "Targeted eight-group GPS/input GREEN"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-targeted-gps-browser.json",
+      "source": "work/qa-human-location-inputs/gps-browser-report.json",
+      "sha256": "e142da9bf25767a97291d51edafd0f50c551ef8db4f89c0d7586636df4494a68",
+      "scope": "Targeted pre-refresh source scope"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-targeted-browser.json",
+      "source": "work/qa-installed-repair-final-v2/installed-repair-browser-report.json",
+      "sha256": "103285fbfd8da0644ec0cab618d05b85d3be8713240cca9cabf5079703b3ee4f",
+      "scope": "Targeted pre-refresh21-group installed repair scope"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-targeted-browser.log",
+      "source": "work/qa-installed-repair-final-v2.log",
+      "sha256": "cce555a96770e719da649e47ad7ce984d5b911d6cba7d78983710300e679decb",
+      "scope": "Targeted final terminal browser log"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-first-visual-verdict.json",
+      "source": ".omx/state/installed-repair/iteration-one-verdict.json",
+      "sha256": "2724df197a67326472070a09f02e4ce1435ad2e60106a0b4dc880576e9b57f8f",
+      "scope": "First actual visual96pass before app-specific success wording/text scaling"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-visual-verdict.json",
+      "source": ".omx/state/installed-repair/ralph-progress.json",
+      "sha256": "4605b7fc5a44f2be17af615136a48d7bd4672f5cb7a6fadd53bd19926a3d19e6",
+      "scope": "Final actual repair97pass including computedfocus contrast"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-location-visual-verdict.json",
+      "source": ".omx/state/human-location-inputs/ralph-progress.json",
+      "sha256": "f3fa11010d2cf28c00d2c90182d083ea3864114f2a7e0facb5efdf06028091a9",
+      "scope": "Actual human inputs95pass"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-installed-repair-en-390.png",
+      "source": "work/release-gates/full-aBtXit/browser-installed-repair/installed-repair-en-390.png",
+      "sha256": "8bc7a9832f04ed50d85ed1d4ad9f02a81ab6bacc620a443f3194fe69feaaaf24",
+      "scope": "Fresh full-gate actual browser capture; sensors/provider tiles remain fixture-scoped"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-installed-repair-fr-320.png",
+      "source": "work/release-gates/full-aBtXit/browser-installed-repair/installed-repair-fr-320.png",
+      "sha256": "7c30f1a8852979d812356b77c0bd40da5b9cd2056a0d4cbd1746aba6f1d10263",
+      "scope": "Fresh full-gate actual browser capture; sensors/provider tiles remain fixture-scoped"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-installed-repair-success-en390.png",
+      "source": "work/release-gates/full-aBtXit/browser-installed-repair/installed-repair-success-en390.png",
+      "sha256": "0e02625dce9cd03f70ac112af93ae3f496cab6a98a63a073f358b1e727979cf9",
+      "scope": "Fresh full-gate actual browser capture; sensors/provider tiles remain fixture-scoped"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-installed-repair-retry-fr320-large.png",
+      "source": "work/release-gates/full-aBtXit/browser-installed-repair/installed-repair-retry-fr320-large.png",
+      "sha256": "e5318105abf463255e2126beaa80d17306e10f47a80621ab3049e7e0eb11263a",
+      "scope": "Fresh full-gate actual browser capture; sensors/provider tiles remain fixture-scoped"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-human-inputs-en-320.png",
+      "source": "work/release-gates/full-aBtXit/browser-gps/human-inputs-en-320.png",
+      "sha256": "c166b9a9322fc6c5b6f46703d9a248ba4b0b37a81f5fd1808de8ec00b1e70eb9",
+      "scope": "Fresh full-gate actual browser capture; sensors/provider tiles remain fixture-scoped"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-human-inputs-fr-320.png",
+      "source": "work/release-gates/full-aBtXit/browser-gps/human-inputs-fr-320.png",
+      "sha256": "b24e4103d9deb40ff615e909edadda37d39999d82660bfc62cda11e885b4c8fc",
+      "scope": "Fresh full-gate actual browser capture; sensors/provider tiles remain fixture-scoped"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-human-location-pin-en-320.png",
+      "source": "work/release-gates/full-aBtXit/browser-gps/human-location-pin-en-320.png",
+      "sha256": "5326b917b82f2b12ebc974f7286f94c001e233569e419d7824686d9c049323a6",
+      "scope": "Fresh full-gate actual browser capture; sensors/provider tiles remain fixture-scoped"
+    },
+    {
+      "artifact": "docs/assets/installed-repair-current-human-location-pin-fr-320.png",
+      "source": "work/release-gates/full-aBtXit/browser-gps/human-location-pin-fr-320.png",
+      "sha256": "7d6fee1e742bc70dead9c415c8e3257bfd55677c3fbacdab9888a5a901349340",
+      "scope": "Fresh full-gate actual browser capture; sensors/provider tiles remain fixture-scoped"
+    }
+  ]
+}

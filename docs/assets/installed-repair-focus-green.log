@@ -1,0 +1,22 @@
+PASS Actual installed A controls the trip
+PASS Unchanged update cannot repair a missing module
+PASS Missing module reaches worker-owned recovery
+PASS en recovery fits 390px and keyboard
+PASS fr recovery fits 320px and keyboard
+PASS Computed custom keyboard focus contrast meets3:1 in ENFR
+PASS Explicit repair and reopen restore matching A
+PASS Missing document repairs without booting app
+PASS Missing all repairs without booting app
+PASS asset 404 fails closed and Retry works
+PASS asset MIME fails closed and Retry works
+PASS asset redirect fails closed and Retry works
+PASS asset byte drift fails closed and Retry works
+PASS manifest 404 fails closed and Retry works
+PASS manifest MIME fails closed and Retry works
+PASS manifest redirect fails closed and Retry works
+PASS manifest byte drift fails closed and Retry works
+PASS Offline repair remains readable and explicitly retryable
+PASS Server B cannot repair active A with mixed bytes
+PASS Actual active-cache write failure cannot claim completion
+PASS Repair neither installs a new worker nor leaves staging cache
+PASS No GPS, supplier searches, page errors or source drift

@@ -1,0 +1,12 @@
+{
+  "score": 89,
+  "verdict": "revise",
+  "category_match": true,
+  "differences": [
+    "Recovery stays self-contained when the complete shell is absent; 200% French text uses vertical scrolling on the short320px screen."
+  ],
+  "suggestions": [
+    "Darken custom focus ring and verify computed contrast >=3 against adjacent card background."
+  ],
+  "reasoning": "The compact layout matches, but the current custom gold focus indicator has only2.596:1 contrast against white, below the3:1 target. Full verification was deliberately interrupted before source edits."
+}

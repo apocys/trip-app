@@ -90,7 +90,7 @@
       "name": "gps",
       "script": "gps",
       "report": "gps-browser-report.json",
-      "minimumChecks": 7
+      "minimumChecks": 8
     },
     {
       "name": "updates",
@@ -139,6 +139,12 @@
       "script": "next-stop-context",
       "report": "next-stop-context-browser-report.json",
       "minimumChecks": 21
+    },
+    {
+      "name": "installed-repair",
+      "script": "installed-repair",
+      "report": "installed-repair-browser-report.json",
+      "minimumChecks": 22
     }
   ],
   "manualGates": [

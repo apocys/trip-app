@@ -8,11 +8,11 @@ function fixture({missing=false}={}){
  const current=new Map([['/index.html',new Response('A document')],['/app.js',new Response('A module')]]);
  if(missing)current.delete('/app.js');
  const cache={match:async request=>current.get(typeof request==='string'?new URL(request,'https://trip.test').pathname:new URL(request.url).pathname)?.clone()};
- const caches={open:async name=>{calls.push(['open',name]);return cache;},match:async()=>new Response('B foreign-cache module'),keys:async()=>['unrelated-sentinel','miloroute-shell-v1'],delete:async name=>{deleted.push(name);return true;}};
+ const caches={open:async name=>{calls.push(['open',name]);return cache;},match:async()=>new Response('B foreign-cache module'),keys:async()=>['unrelated-sentinel','miloroute-shell-v1',source.match(/const CACHE = '([^']+)'/)[1]],delete:async name=>{deleted.push(name);return true;}};
  const self={location:{origin:'https://trip.test'},clients:{claim:()=>{claimed++;},matchAll:async()=>[]},addEventListener:(name,handler)=>handlers[name]=handler};
- vm.runInNewContext(source,{self,caches,fetch:async()=>{calls.push(['network']);return new Response('B network document/module');},URL,Response,Request,crypto:globalThis.crypto});
+ vm.runInNewContext(source.replace(/const SHELL = \[.*?\];/,"const SHELL = ['/index.html','/app.js'];"),{self,caches,fetch:async()=>{calls.push(['network']);return new Response('B network document/module');},URL,Response,Request,crypto:globalThis.crypto});
  return {calls,deleted,get claimed(){return claimed;},async fetch(path,mode='same-origin'){
-  let result;handlers.fetch({request:{method:'GET',url:'https://trip.test'+path,mode},respondWith:value=>result=value});return result?await result:null;
+  let result;handlers.fetch({request:{method:'GET',url:'https://trip.test'+path,mode,headers:new Headers()},respondWith:value=>result=value});return result?await result:null;
  },async activate(){let promise;handlers.activate({waitUntil:value=>promise=value});await promise;}};
 }
 test('controlled app navigations keep the active document even when a newer deployment is online',async()=>{

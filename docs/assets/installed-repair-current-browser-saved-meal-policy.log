@@ -1,0 +1,24 @@
+PASS Save persists the exact bounded trip policy without provider or departure energy authority
+PASS A to B to Open A restores custom daily windows and duration without supplier discovery
+PASS New application session restores A policy instead of default meal preferences
+PASS Detached Recheck preserves reopened meal policy
+PASS New private generation uses restored suggested lunch and keeps packed dinner declarations
+PASS Ordinary invalid meal settings focus the actual editable field rather than hidden legacy confirmation
+PASS Saved packed meal mode restores its custom windows and minimum duration
+PASS Saved skip meal mode restores its custom windows and minimum duration
+PASS missing policy en resets to reviewed defaults and gates discovery until explicit confirmation
+PASS missing policy fr resets to reviewed defaults and gates discovery until explicit confirmation
+PASS malformed policy en resets to reviewed defaults and gates discovery until explicit confirmation
+PASS malformed policy fr resets to reviewed defaults and gates discovery until explicit confirmation
+PASS easy en 320px source explanation and fully visible focused review above navigation and feedback
+PASS easy en 390px source explanation and fully visible focused review above navigation and feedback
+PASS easy fr 320px source explanation and fully visible focused review above navigation and feedback
+PASS easy fr 390px source explanation and fully visible focused review above navigation and feedback
+PASS customize en 320px source explanation and fully visible focused review above navigation and feedback
+PASS customize en 390px source explanation and fully visible focused review above navigation and feedback
+PASS customize fr 320px source explanation and fully visible focused review above navigation and feedback
+PASS customize fr 390px source explanation and fully visible focused review above navigation and feedback
+PASS Denied read preserves saved policy, current trip and name
+PASS Denied write preserves saved policy, current trip and name
+PASS Offline saved Open restores retained policy and contacts with zero road or discovery requests
+PASS Online saved Open discloses routing before dispatch, sends exact saved points once and does not refresh other suppliers

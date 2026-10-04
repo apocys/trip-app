@@ -1,0 +1,28 @@
+PASS fr customize 320×730 full navigation target
+PASS fr customize 390×730 full navigation target
+PASS fr easy 320×730 full navigation target
+PASS fr easy 390×730 full navigation target
+PASS en customize 320×730 full navigation target
+PASS en customize 390×730 full navigation target
+PASS en easy 320×730 full navigation target
+PASS en easy 390×730 full navigation target
+PASS fr customize 320×730 175% browser text, full actions, Cancel/Undo/Escape and readable unread bell
+PASS fr easy 320×730 175% browser text, full actions, Cancel/Undo/Escape and readable unread bell
+PASS fr customize 390×730 175% browser text, full actions, Cancel/Undo/Escape and readable unread bell
+PASS fr easy 390×730 175% browser text, full actions, Cancel/Undo/Escape and readable unread bell
+PASS en customize 320×730 175% browser text, full actions, Cancel/Undo/Escape and readable unread bell
+PASS en easy 320×730 175% browser text, full actions, Cancel/Undo/Escape and readable unread bell
+PASS en customize 390×730 175% browser text, full actions, Cancel/Undo/Escape and readable unread bell
+PASS en easy 390×730 175% browser text, full actions, Cancel/Undo/Escape and readable unread bell
+PASS fr customize 320×730 200% browser text, full actions, Cancel/Undo/Escape and readable unread bell
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.screenshot: Target page, context or browser has been closed
+    at shot (/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/navigation-accessibility-browser-check.mjs:26:36)
+    at /Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/navigation-accessibility-browser-check.mjs:238:21 {
+  log: []
+}
+
+Node.js v22.23.1

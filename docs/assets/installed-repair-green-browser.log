@@ -1,0 +1,46 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.fill: Timeout 10000ms exceeded.
+Call log:
+[2m  - waiting for locator('#location-origin')[22m
+[2m    - locator resolved to <input type="search" maxlength="240" autocorrect="off" autocomplete="off" spellcheck="false" id="location-origin" name="locationOrigin" autocapitalize="none" enterkeyhint="search" aria-expanded="false" placeholder="Starting point" aria-controls="origin-matches"/>[22m
+[2m    - fill("TEST ONLY unsaved address")[22m
+[2m  - attempting fill action[22m
+[2m    2 × waiting for element to be visible, enabled and editable[22m
+[2m      - element is not visible[22m
+[2m    - retrying fill action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and editable[22m
+[2m      - element is not visible[22m
+[2m    - retrying fill action[22m
+[2m      - waiting 100ms[22m
+[2m    20 × waiting for element to be visible, enabled and editable[22m
+[2m       - element is not visible[22m
+[2m     - retrying fill action[22m
+[2m       - waiting 500ms[22m
+
+    at /Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/installed-repair-browser-check.mjs:32:1169 {
+  log: [
+    "  - waiting for locator('#location-origin')",
+    '    - locator resolved to <input type="search" maxlength="240" autocorrect="off" autocomplete="off" spellcheck="false" id="location-origin" name="locationOrigin" autocapitalize="none" enterkeyhint="search" aria-expanded="false" placeholder="Starting point" aria-controls="origin-matches"/>',
+    '    - fill("TEST ONLY unsaved address")',
+    '  - attempting fill action',
+    '    2 × waiting for element to be visible, enabled and editable',
+    '      - element is not visible',
+    '    - retrying fill action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and editable',
+    '      - element is not visible',
+    '    - retrying fill action',
+    '      - waiting 100ms',
+    '    20 × waiting for element to be visible, enabled and editable',
+    '       - element is not visible',
+    '     - retrying fill action',
+    '       - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.23.1

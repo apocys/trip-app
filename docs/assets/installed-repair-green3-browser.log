@@ -1,0 +1,17 @@
+PASS Actual installed A controls the trip
+PASS Unchanged update cannot repair a missing module
+PASS Missing module reaches worker-owned recovery
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 10000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-shell-reopen]') to be visible[22m
+
+    at /Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/installed-repair-browser-check.mjs:36:950 {
+  log: [ "  - waiting for locator('[data-shell-reopen]') to be visible" ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.23.1

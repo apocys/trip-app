@@ -1,0 +1,12 @@
+{
+  "score": 96,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Recovery deliberately uses one self-contained icon/card instead of the full map shell, so it remains usable with all cached assets missing."
+  ],
+  "suggestions": [
+    "Use an app-repair-specific success heading so repaired files are not confused with trip departure readiness."
+  ],
+  "reasoning": "The first actual installed-browser390px screen retains Miloroute green, rounded card/button hierarchy and visible keyboard focus. Missing-state copy is compact and action targets are generous."
+}

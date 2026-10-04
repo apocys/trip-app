@@ -1,0 +1,77 @@
+{
+  "error": "AssertionError [ERR_ASSERTION]: Custom recovery focus contrast must be at least3:1",
+  "baseline": false,
+  "checks": [
+    {
+      "name": "Actual installed A controls the trip",
+      "result": "pass",
+      "evidence": "Real service worker installation, controlled reload, private saved bytes, unrelated cache and unsaved healthy tab."
+    },
+    {
+      "name": "Unchanged update cannot repair a missing module",
+      "result": "pass",
+      "evidence": "Actual registration.update() creates no replacement worker and leaves the active app.js absent."
+    },
+    {
+      "name": "Missing module reaches worker-owned recovery",
+      "result": "pass",
+      "evidence": "Damaged application is never executed; embedded HTML has no scripts."
+    }
+  ],
+  "errors": [],
+  "consoleErrors": [
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: the server responded with a status of 503 ()",
+    "Failed to load resource: the server responded with a status of 503 ()"
+  ],
+  "gpsRequests": 0,
+  "screenshots": [
+    "installed-repair-failure.png"
+  ],
+  "sourceHashes": {
+    "public/sw.js": "1a8cd98f58310da66a6503b8c42534933c5da5d78975494d97595c21363fe742",
+    "public/index.html": "ffca8743befa9a8b0638c0478f44d7c660230a9a0dc03d7281387a521032030b",
+    "public/app.js": "3979b4f72e7225c570e06e291da221d9e4bb91ed74c6488131d43042ae671f4c",
+    "public/shell-manifest.json": "511756c8af6cfadfab12f286b9d5d9499527a0ce669883461031cd0d606e05af",
+    "scripts/shell-release-lib.mjs": "99c10a2069ea9033e457f8610f7c3f620cbe9480ee491552490e4dbab34ecd25",
+    "scripts/installed-repair-browser-check.mjs": "aece19dbbb29cc02c4721a6b37e4b1320ef342989414eba358f861d2e403fe35"
+  },
+  "versions": {
+    "A": "miloroute-shell-v133-5ba5df259ffdbedae6defd8df053407a861a306cfef37102c23aa9ae5bbae1f8"
+  }
+}

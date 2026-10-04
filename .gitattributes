@@ -24,3 +24,6 @@ docs/assets/continuity-validation-all-node-diagnostic.log whitespace=-blank-at-e
 # Preserve these byte-exact TAP regression failures only.
 docs/assets/travel-day-timeline-expiry-red.log whitespace=-blank-at-eol
 docs/assets/travel-day-ui-red.log whitespace=-blank-at-eol
+
+# Preserve this exact baseline TAP failure capture only.
+docs/assets/installed-repair-worker-red.log whitespace=-blank-at-eol

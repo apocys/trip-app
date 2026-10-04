@@ -1,0 +1,10 @@
+{
+  "score": 97,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Recovery stays self-contained when the complete shell is absent; 200% French text uses vertical scrolling on the short320px screen."
+  ],
+  "suggestions": [],
+  "reasoning": "The darker focus ring retains the gold/green design and now passes computed3:1 contrast on actual English/French recovery controls. Compact success/Retry views and 200% French text preserve large targets and vertical scrolling without horizontal clipping."
+}

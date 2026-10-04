@@ -1,0 +1,10 @@
+{
+  "score": 95,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Existing short phone panel scroll and tile-unavailable fixture notice remain; layout and pin identity are unchanged."
+  ],
+  "suggestions": [],
+  "reasoning": "Actual EN/FR320px screens retain the compact map-led hierarchy, rounded fields and icon controls; displayed location labels are human-readable. The fixture intentionally blocks map tiles and does not establish live maps or physical GPS."
+}

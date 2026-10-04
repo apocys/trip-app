@@ -1,0 +1,172 @@
+TAP version 13
+# Subtest: en default location guidance uses addresses and map pins rather than coordinate entry
+ok 1 - en default location guidance uses addresses and map pins rather than coordinate entry
+  ---
+  duration_ms: 0.996833
+  type: 'test'
+  ...
+# Subtest: en base privacy notice still describes provider location disclosure
+ok 2 - en base privacy notice still describes provider location disclosure
+  ---
+  duration_ms: 0.079084
+  type: 'test'
+  ...
+# Subtest: fr default location guidance uses addresses and map pins rather than coordinate entry
+ok 3 - fr default location guidance uses addresses and map pins rather than coordinate entry
+  ---
+  duration_ms: 0.1855
+  type: 'test'
+  ...
+# Subtest: fr base privacy notice still describes provider location disclosure
+ok 4 - fr base privacy notice still describes provider location disclosure
+  ---
+  duration_ms: 0.060334
+  type: 'test'
+  ...
+# Subtest: human coordinate input keeps latitude/longitude order explicit and rejects invalid locations
+ok 5 - human coordinate input keeps latitude/longitude order explicit and rejects invalid locations
+  ---
+  duration_ms: 0.809083
+  type: 'test'
+  ...
+# Subtest: saved road drafts require real provider geometry and preserve the selected route
+ok 6 - saved road drafts require real provider geometry and preserve the selected route
+  ---
+  duration_ms: 2.452959
+  type: 'test'
+  ...
+# Subtest: map stop identity follows a reordered stop without leaking reservation metadata into points
+ok 7 - map stop identity follows a reordered stop without leaking reservation metadata into points
+  ---
+  duration_ms: 0.709458
+  type: 'test'
+  ...
+# Subtest: saved stop routes retain user reservation notes and road legs but strip provider tickets and quotes
+ok 8 - saved stop routes retain user reservation notes and road legs but strip provider tickets and quotes
+  ---
+  duration_ms: 1.264209
+  type: 'test'
+  ...
+# Subtest: direct saved routes reject unrecorded detours while legacy direct snapshots still reopen
+ok 9 - direct saved routes reject unrecorded detours while legacy direct snapshots still reopen
+  ---
+  duration_ms: 0.183875
+  type: 'test'
+  ...
+# Subtest: a full road history rejects oversized additions without losing existing drafts
+ok 10 - a full road history rejects oversized additions without losing existing drafts
+  ---
+  duration_ms: 69.659667
+  type: 'test'
+  ...
+# Subtest: local history projects only public source links and known preference fields
+ok 11 - local history projects only public source links and known preference fields
+  ---
+  duration_ms: 0.471
+  type: 'test'
+  ...
+# Subtest: corrupt saved preferences are excluded before the reopening handler can read them
+ok 12 - corrupt saved preferences are excluded before the reopening handler can read them
+  ---
+  duration_ms: 0.108542
+  type: 'test'
+  ...
+# Subtest: Escape cancels either endpoint picker without changing its ready road or requesting providers
+ok 13 - Escape cancels either endpoint picker without changing its ready road or requesting providers
+  ---
+  duration_ms: 9.407708
+  type: 'test'
+  ...
+# Subtest: Escape leaves an active picker intact while modal or alert dismissal owns the key
+ok 14 - Escape leaves an active picker intact while modal or alert dismissal owns the key
+  ---
+  duration_ms: 0.360458
+  type: 'test'
+  ...
+# Subtest: Escape uses the map viewport when the picker button has become hidden
+ok 15 - Escape uses the map viewport when the picker button has become hidden
+  ---
+  duration_ms: 0.289
+  type: 'test'
+  ...
+# Subtest: precise stop edits invalidate old road replies and route only ordered public points
+ok 16 - precise stop edits invalidate old road replies and route only ordered public points
+  ---
+  duration_ms: 2.136
+  type: 'test'
+  ...
+# Subtest: map pins retain exact coordinates through reverse lookup, ignore stale results and swap safely
+ok 17 - map pins retain exact coordinates through reverse lookup, ignore stale results and swap safely
+  ---
+  duration_ms: 4.729791
+  type: 'test'
+  ...
+# Subtest: animated mobile trip-sheet height changes refit both pins into the exposed map
+ok 18 - animated mobile trip-sheet height changes refit both pins into the exposed map
+  ---
+  duration_ms: 1.997875
+  type: 'test'
+  ...
+# Subtest: only exact fresh session roads can retain current UI status after restoration
+ok 19 - only exact fresh session roads can retain current UI status after restoration
+  ---
+  duration_ms: 0.442625
+  type: 'test'
+  ...
+# Subtest: road history retains an exact optional cash ceiling without supplier prices
+ok 20 - road history retains an exact optional cash ceiling without supplier prices
+  ---
+  duration_ms: 1.429292
+  type: 'test'
+  ...
+# Subtest: malformed budget preferences never overwrite valid local road history
+ok 21 - malformed budget preferences never overwrite valid local road history
+  ---
+  duration_ms: 0.087708
+  type: 'test'
+  ...
+# Subtest: denied default storage never interrupts road history or navigation progress
+ok 22 - denied default storage never interrupts road history or navigation progress
+  ---
+  duration_ms: 0.098625
+  type: 'test'
+  ...
+# Subtest: explicit road storage works without touching a denied global getter
+ok 23 - explicit road storage works without touching a denied global getter
+  ---
+  duration_ms: 0.193125
+  type: 'test'
+  ...
+# Subtest: a failed history read cannot overwrite saved trips during save, delete or progress
+ok 24 - a failed history read cannot overwrite saved trips during save, delete or progress
+  ---
+  duration_ms: 0.150959
+  type: 'test'
+  ...
+# Subtest: failed writes and removals report failure without losing the existing road history
+ok 25 - failed writes and removals report failure without losing the existing road history
+  ---
+  duration_ms: 0.173333
+  type: 'test'
+  ...
+# Subtest: undecodable or non-array history stays intact until explicitly cleared
+ok 26 - undecodable or non-array history stays intact until explicitly cleared
+  ---
+  duration_ms: 0.276208
+  type: 'test'
+  ...
+# Subtest: oversized unreadable history cannot be replaced by save or delete
+ok 27 - oversized unreadable history cannot be replaced by save or delete
+  ---
+  duration_ms: 0.068542
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 141.316208
