@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: six required dated windows preserve eighteen samples under default twelve-attempt family; warm repetition spends nothing
+ok 1 - six required dated windows preserve eighteen samples under default twelve-attempt family; warm repetition spends nothing
+  ---
+  duration_ms: 180.379209
+  type: 'test'
+  ...
+# Subtest: required windows beyond six and known stop overflow reject before supplier work
+ok 2 - required windows beyond six and known stop overflow reject before supplier work
+  ---
+  duration_ms: 54.032208
+  type: 'test'
+  ...
+# Subtest: complete cold work cannot start with exhausted conserved family, while warm all-area reuse can
+ok 3 - complete cold work cannot start with exhausted conserved family, while warm all-area reuse can
+  ---
+  duration_ms: 23.164875
+  type: 'test'
+  ...
+# Subtest: meal area publication is all-or-nothing when complete manifest exceeds ticket capacity
+ok 4 - meal area publication is all-or-nothing when complete manifest exceeds ticket capacity
+  ---
+  duration_ms: 55.126792
+  type: 'test'
+  ...
+# Subtest: batch rejects foreign input fields, reordered context stops and cancelled authority without queries
+ok 5 - batch rejects foreign input fields, reordered context stops and cancelled authority without queries
+  ---
+  duration_ms: 0.258583
+  type: 'test'
+  ...
+# Subtest: held uncooperative batch cannot keep logical search alive after deadline or cancellation
+ok 6 - held uncooperative batch cannot keep logical search alive after deadline or cancellation
+  ---
+  duration_ms: 46.730709
+  type: 'test'
+  ...
+# Subtest: all discovered choices remain visible while only exact chosen source points gain family authority
+ok 7 - all discovered choices remain visible while only exact chosen source points gain family authority
+  ---
+  duration_ms: 11.805584
+  type: 'test'
+  ...
+# Subtest: actual HTTP requires captured operation and meal declarations; returns all six current windows in one adapter attempt
+ok 8 - actual HTTP requires captured operation and meal declarations; returns all six current windows in one adapter attempt
+  ---
+  duration_ms: 40.947875
+  type: 'test'
+  ...
+# Subtest: 144 untruncated choices fit discovery without consuming128 point slots; foreign caller and rejected route cannot promote them
+ok 9 - 144 untruncated choices fit discovery without consuming128 point slots; foreign caller and rejected route cannot promote them
+  ---
+  duration_ms: 10.8955
+  type: 'test'
+  ...
+# Subtest: warm private selection proof keeps its original shorter listing deadline
+ok 10 - warm private selection proof keeps its original shorter listing deadline
+  ---
+  duration_ms: 14.023708
+  type: 'test'
+  ...
+# Subtest: repeated owned meal manifests reuse exact authority and leave capacity for another principal
+ok 11 - repeated owned meal manifests reuse exact authority and leave capacity for another principal
+  ---
+  duration_ms: 28.805583
+  type: 'test'
+  ...
+# Subtest: reused meal authority keeps original clocks and distinguishes radius and normalized context
+ok 12 - reused meal authority keeps original clocks and distinguishes radius and normalized context
+  ---
+  duration_ms: 44.054917
+  type: 'test'
+  ...
+# Subtest: owned warm batches preserve first source proof and other travellers after repeated Generate
+ok 13 - owned warm batches preserve first source proof and other travellers after repeated Generate
+  ---
+  duration_ms: 107.787292
+  type: 'test'
+  ...
+# Subtest: changed same-token road clocks cannot renew previously issued owned meal authority
+ok 14 - changed same-token road clocks cannot renew previously issued owned meal authority
+  ---
+  duration_ms: 16.383042
+  type: 'test'
+  ...
+# Subtest: owned reuse succeeds at full registry capacity without evicting a live traveller
+ok 15 - owned reuse succeeds at full registry capacity without evicting a live traveller
+  ---
+  duration_ms: 82.610875
+  type: 'test'
+  ...
+# Subtest: retired search nonce reuses owned evidence without restoring original spend or lifetime
+ok 16 - retired search nonce reuses owned evidence without restoring original spend or lifetime
+  ---
+  duration_ms: 15.687041
+  type: 'test'
+  ...
+# Subtest: mixed reusable and new owned areas fit atomically or leave every remaining slot untouched
+ok 17 - mixed reusable and new owned areas fit atomically or leave every remaining slot untouched
+  ---
+  duration_ms: 110.295625
+  type: 'test'
+  ...
+# Subtest: failed actual adapter work reuses issued areas without inventing a venue proof or refunding spend
+ok 18 - failed actual adapter work reuses issued areas without inventing a venue proof or refunding spend
+  ---
+  duration_ms: 14.615833
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 924.116208

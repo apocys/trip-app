@@ -1,0 +1,5659 @@
+{
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n3 !== 0\n",
+  "checks": [
+    {
+      "name": "Exact reviewed restaurant opens one opaque attributed component",
+      "result": "pass",
+      "evidence": "Actual sourcecard, private mapping, one-useframe and officialDOMtags. TESTONLY intercepted SDK, zeroactualGooglecalls; parentstorage/DOMinaccessible and trip declarations/suppliers unchanged."
+    },
+    {
+      "name": "ENFR320/390 provider view preserves its instance and250px minimum",
+      "result": "pass",
+      "evidence": "All measured own actions meet44px; language redraw does not remount/refetch SDK or component. Addresses visible; no rawcoordinate/token/key display in planner."
+    },
+    {
+      "name": "Closing returns focus and removes provider content",
+      "result": "pass",
+      "evidence": "A deliberate reopen creates one new component; no content enters trip/model/storage."
+    },
+    {
+      "name": "Unmatched venue retains external search without querying Google",
+      "result": "pass",
+      "evidence": "No guessednearestbusiness, inventedstar or providercomponent."
+    },
+    {
+      "name": "Blocked SDK leaves a scoped unavailable state and fallback",
+      "result": "pass",
+      "evidence": "Actualscriptabort shows nofakeproviderdata; GoogleCSP isolated to transientframe."
+    },
+    {
+      "name": "Four component session allowance prevents further automatic SDK work",
+      "result": "pass",
+      "evidence": "A softclientsessionallowance, not an enforceableGooglebillingcap; operatorGooglequotas stillrequired."
+    },
+    {
+      "name": "Cancel held identity request cannot publish a late provider frame",
+      "result": "pass",
+      "evidence": "Actualservedresponse held afterlookup; closing keeps no iframe and initiates no SDK."
+    },
+    {
+      "name": "Hotel quote card opens its own matched Google view without selecting a stay",
+      "result": "pass",
+      "evidence": "Actual non-sandbox supplier fixture card retains quoted offer and property classification; Google details cannot book, select or change its price."
+    },
+    {
+      "name": "Charging directory card opens station details without a tariff or connector selection",
+      "result": "pass",
+      "evidence": "Actual station identity uses independent charging namespace; view does not assert connector occupancy, compatible access, pricing or add a break."
+    },
+    {
+      "name": "Disabled optional provider retains usable external search",
+      "result": "pass",
+      "evidence": "Configuration revocation yields no component or SDK request; existing station actions remain available."
+    },
+    {
+      "name": "Generated restaurant source view preserves exact focus, review and private Apply",
+      "result": "pass",
+      "evidence": "Real generated source metadata +0600 operator mapping; SDK intercepted; view causes no supplier/assessment/GPS/history mutations. ENFR320/390 own controls44px."
+    },
+    {
+      "name": "Generated hotel source view preserves exact focus, review and private Apply",
+      "result": "pass",
+      "evidence": "Real generated source metadata +0600 operator mapping; SDK intercepted; view causes no supplier/assessment/GPS/history mutations. ENFR320/390 own controls44px."
+    },
+    {
+      "name": "Generated ev source view preserves exact focus, review and private Apply",
+      "result": "pass",
+      "evidence": "Real generated source metadata +0600 operator mapping; SDK intercepted; view causes no supplier/assessment/GPS/history mutations. ENFR320/390 own controls44px."
+    },
+    {
+      "name": "Generated source offline revokes parent Apply with safe focus fallback",
+      "result": "pass",
+      "evidence": "Actual parent lifecycle invalidation while nested component is open; no route/tariff/assessment changes or stale Apply."
+    },
+    {
+      "name": "Generated source expiry revokes parent Apply with safe focus fallback",
+      "result": "pass",
+      "evidence": "Actual parent lifecycle invalidation while nested component is open; no route/tariff/assessment changes or stale Apply."
+    }
+  ],
+  "errors": [],
+  "sourceHashes": {
+    "server/google-venues.mjs": "4531a72d80ce241729801858324abd5a0823c667923cb42b99057363c66f6db3",
+    "server/google-venue-page.mjs": "a764f64785e2b0bb8c15b68fad1800a1cc512de7e10731cffbe9665603ffeb1d",
+    "server/app.mjs": "03ee0ddc0185651a448d42c93c9b80833a2a635a2e69fb3f1ac62d9ec412aad2",
+    "public/google-venue-link.mjs": "94ce3cb70a6b8f9d62fc9f7de052d6e96c4809283d2bf8b4d0f2dfa2ee26be15",
+    "public/easy-venue-sources.mjs": "b76fe3a1b741ef49eb15fb00c1de7614f713abed81685b5cdc35de0e81b8b940",
+    "public/easy-joint-drafts.mjs": "caec1e0059df36c8a6776eeb6e8b8ad6d1d52629e8fcc5bce735f71ce23f0cb1",
+    "public/easy-hotel-drafts.mjs": "5de4448642b426d6b640aa21d0bb42f9365265f2ed20cf0d0c5511a74355228c",
+    "public/charging-search.mjs": "73bedd8daa154a8a91ad9d9c2b97569c77a2f163e2e823a3fa8082c611084d42",
+    "public/ev-energy.mjs": "6bedb7459310cfe943ac998c240d090acf151ff6a6692f456b9666b30fe517e6",
+    "public/google-venue-details-ui.mjs": "aeecbd947a72ded27b5b891f3db5d0b2b3ca02349786ac7cf8311ea6b3e9dde2",
+    "public/google-venue-details-i18n.mjs": "d9ff2875d4985e152e441a492aea032c95fae8fb97818c19ed5483938fb44c24",
+    "public/google-venue-details.css": "99d23e38f2cecb433c159c2dfb54233637c963cec6a525672bb090c3571fda5a",
+    "public/google-venue-frame.js": "6908307f2d30f27847dca1aae0a525419016b1d6c3ac67301964c16705f9a61a",
+    "public/restaurant-cards.mjs": "bb0fab7205fd8102a86a28cf2d61352dfb9394da7882b036a1cd7b40326938a4",
+    "public/live-planner.mjs": "cc16054eb6494ff508574741dbb70ce5bbd8ac4f742723c081b0b489e60c506f",
+    "public/index.html": "ffca8743befa9a8b0638c0478f44d7c660230a9a0dc03d7281387a521032030b",
+    "public/trip-interface-ui.mjs": "3db3e7b028cbf8c141713647330d6c270eed836fe9ba08f7c504a1b3f5585257",
+    "public/trip-interface-i18n.mjs": "0ccb2dc1d5317b41040b66bbcc94c13ff8b1ed38267162a8584cc294687c898a",
+    "public/trip-interface.css": "073779b6738a21ab15b943f50ac03820b1cfc3dbb3f7a35ee9f81acbb744d175",
+    "public/app.js": "9a83762426575c19d8c80e46e6dfbfa1f54a2bdbdfc2a44812a8b446a9bd7c03",
+    "public/sw.js": "4f3891121a0ccc85223cecbc4424e9be130804a80fac7e288b8f2594506b5597",
+    "public/easy-trip-drafts.mjs": "300cb288494cf7b5aec80b413df019187a3c597eadbc9e286684f7a1de6d7804",
+    "public/trip-source-preparation-ui.mjs": "8e49fefadd14496dfe0f2c27eb67033626070c5962eebdf034a4e5cc3e694272",
+    "public/trip-source-preparation-i18n.mjs": "4a514872c0bc7706eb66417220d59dbdb638f330f5b3f72e2504450e4d46ec3b",
+    "public/trip-source-preparation.css": "c78f012ff279a2db5a95a1766c64a3da3cfb7c9a59c3008912a1f4de9b502795",
+    "public/meal-source-preparation.mjs": "57da8bbb7766ef77d10fc99577ef75923e33580bd16c1a72425977a182b1b2e9",
+    "public/meal-road-search.mjs": "ab79741b56c6768366e1b6ea4c8bb1fd2fc895499a0b760eb8ba5f97d28f0140",
+    "public/trip-meals.mjs": "d600ecf5482a73072e7fcda8e5a63884ed1ae7ff6e743eaa569d766f282caf6b",
+    "public/trip-schedule.mjs": "7f2db3ca27e1405a12a9ab85a69a646743c5d2b606cbf8bd14008e9d5761d1c7",
+    "public/itinerary-comparison-ui.mjs": "2772b696e0b489683458d41d30a2f82df20894964776278b627d361d8de77058",
+    "server/itinerary-comparison.mjs": "3bdc0e801948093f63965c6568066e2730a3940f53213bd657483ee02a93b0fe",
+    "server/meal-corridor.mjs": "e424bd945c49be714ecaf30088e95481e8b63b6350d298a2dcf896a471ba939b",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "0bc92c358ffed86243307551ada6d4a422864c39093380288390ccb61219d6b3",
+    "scripts/google-venues-browser-check.mjs": "f599b3c1cb546c172b0a6773fb4b16b2097ed77aea35c7d07ab27abf4318515c"
+  },
+  "requests": [
+    {
+      "path": "/api/geocode",
+      "body": null
+    },
+    {
+      "path": "/api/geocode",
+      "body": null
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        }
+      }
+    },
+    {
+      "path": "/api/trip-stops",
+      "body": {
+        "quoteToken": "6OGIfad2fpflIBJUzovTXDN9hdo6C7S9",
+        "routeId": "test-only-fuel-road-1",
+        "maxDailyDrivingHours": 6,
+        "departureDate": "2026-10-06"
+      }
+    },
+    {
+      "path": "/api/planning-operations",
+      "body": {
+        "root": {
+          "quoteToken": "6OGIfad2fpflIBJUzovTXDN9hdo6C7S9",
+          "routeId": "test-only-fuel-road-1"
+        },
+        "binding": {
+          "settings": {
+            "routeId": "paris-barcelona",
+            "origin": "Paris",
+            "destination": "Barcelona",
+            "departureDate": "2026-10-06",
+            "dataMode": "demo",
+            "party": {
+              "adults": 2,
+              "children": 0,
+              "rooms": 1
+            },
+            "vehicle": {
+              "kind": "petrol",
+              "consumptionPer100": 6.5,
+              "fuelPriceCentsPerUnit": 190,
+              "startingEnergyPercent": 80
+            },
+            "preferences": {
+              "totalBudgetCents": 50000,
+              "maxDailyDrivingHours": 6,
+              "maxContinuousDrivingMinutes": 150,
+              "overnightBudgetCents": 14000,
+              "foodPreferences": [],
+              "requiredAmenities": [],
+              "requireEvCharging": false
+            },
+            "selectedStays": []
+          },
+          "schedule": {
+            "version": 1,
+            "timeZone": "Europe/Paris",
+            "departureTime": "10:30",
+            "stops": []
+          },
+          "energyDraft": {
+            "capacity": "",
+            "initial": "",
+            "reserve": "",
+            "consumption": "",
+            "minimum": "",
+            "timeValue": "",
+            "maxExtra": "",
+            "inventoryPrice": "",
+            "mode": "equal-inventory",
+            "joint": false,
+            "priorContinuous": "",
+            "priorDaily": "",
+            "minimumBreak": "15",
+            "minimumOvernight": "480",
+            "destinationWindow": {
+              "required": false,
+              "earliest": "",
+              "latest": "",
+              "allowWait": false,
+              "open": false
+            },
+            "stops": []
+          },
+          "mealsPolicy": {
+            "version": 1,
+            "minimumMinutes": 30,
+            "lunch": {
+              "mode": "suggest",
+              "start": "12:00",
+              "end": "14:00"
+            },
+            "dinner": {
+              "mode": "suggest",
+              "start": "19:00",
+              "end": "21:00"
+            }
+          },
+          "guestNationality": "",
+          "childAges": [],
+          "nightDepartures": null,
+          "options": {
+            "tripMeals": {
+              "version": 1,
+              "meals": []
+            },
+            "generate": true,
+            "stays": false,
+            "energy": false,
+            "meals": true,
+            "fuelPlan": false,
+            "evPlan": false,
+            "fuelGrade": "E10",
+            "chargingFilters": {
+              "connector": "any",
+              "minPowerKw": 0
+            },
+            "fuelDeclaration": null,
+            "evDeclaration": null,
+            "nightDeclarations": null
+          }
+        },
+        "attemptId": "JhuDNhgmlQZlCdMvR7SMqW5oUkfJMG7a"
+      }
+    },
+    {
+      "path": "/api/meal-corridor/batch",
+      "body": {
+        "quoteToken": "6OGIfad2fpflIBJUzovTXDN9hdo6C7S9",
+        "routeId": "test-only-fuel-road-1",
+        "context": {
+          "departureDate": "2026-10-06",
+          "schedule": {
+            "version": 1,
+            "timeZone": "Europe/Paris",
+            "departureTime": "10:30",
+            "stops": []
+          },
+          "stops": [],
+          "mealPreferences": {
+            "version": 1,
+            "minimumMinutes": 30,
+            "lunch": {
+              "mode": "suggest",
+              "start": "12:00",
+              "end": "14:00"
+            },
+            "dinner": {
+              "mode": "suggest",
+              "start": "19:00",
+              "end": "21:00"
+            }
+          }
+        },
+        "meals": {
+          "version": 1,
+          "meals": []
+        },
+        "radiusMeters": 1000
+      }
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Sample 1 Restaurant · TEST ONLY — 20 food avenue",
+            "coordinates": [
+              4.79718574236338,
+              45.2222579416328
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Sample 2 Restaurant · TEST ONLY — 20 food avenue",
+            "coordinates": [
+              4.810107196435925,
+              45.40300676692671
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Sample 3 Restaurant · TEST ONLY — 20 food avenue",
+            "coordinates": [
+              4.784346187690465,
+              45.041507668581765
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/itinerary-comparison",
+      "body": {
+        "mode": "roads-stays",
+        "candidates": [
+          {
+            "id": "easy-79aae089-90cd-4e68-829e-e286403c6291",
+            "journey": {
+              "road": {
+                "quoteToken": "IU-0eGMYJGq4CF656emiYEZR2ItcBbQN",
+                "routeId": "test-only-fuel-road-2"
+              },
+              "context": {
+                "departureDate": "2026-10-06",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "10:30",
+                  "stops": [
+                    {
+                      "stopId": "easy-meal-03b4a5e1-b3d8-4c3d-8e3a-3a32a89c33b7",
+                      "breakMinutes": 30,
+                      "nextDepartureLocal": null
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 2,
+                  "children": 0,
+                  "rooms": 1
+                },
+                "stops": [
+                  {
+                    "id": "easy-meal-03b4a5e1-b3d8-4c3d-8e3a-3a32a89c33b7",
+                    "point": {
+                      "label": "TEST ONLY — Sample 1 Restaurant · TEST ONLY — 20 food avenue",
+                      "coordinates": [
+                        4.79718574236338,
+                        45.2222579416328
+                      ]
+                    },
+                    "kind": "break",
+                    "reservation": "planned",
+                    "checkin": null,
+                    "checkout": null,
+                    "phone": "+33400000003",
+                    "sourceUrl": "https://www.openstreetmap.org/node/7010",
+                    "party": null
+                  }
+                ],
+                "totalBudgetCents": 50000,
+                "meals": {
+                  "version": 1,
+                  "meals": [
+                    {
+                      "stopId": "easy-meal-03b4a5e1-b3d8-4c3d-8e3a-3a32a89c33b7",
+                      "point": {
+                        "label": "TEST ONLY — Sample 1 Restaurant · TEST ONLY — 20 food avenue",
+                        "coordinates": [
+                          4.79718574236338,
+                          45.2222579416328
+                        ]
+                      },
+                      "intent": {
+                        "meal": "lunch",
+                        "localDate": "2026-10-06",
+                        "timeZone": "Europe/Paris",
+                        "start": "12:00",
+                        "end": "14:00",
+                        "minimumMinutes": 30
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "stays": [],
+            "tolls": "unknown"
+          },
+          {
+            "id": "easy-9f692238-0901-482e-b632-405216cd620e",
+            "journey": {
+              "road": {
+                "quoteToken": "T6ZsS3b5h7JCqPfKXsLw-Zp4nH1e4L4b",
+                "routeId": "test-only-fuel-road-3"
+              },
+              "context": {
+                "departureDate": "2026-10-06",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "10:30",
+                  "stops": [
+                    {
+                      "stopId": "easy-meal-03b4a5e1-b3d8-4c3d-8e3a-3a32a89c33b7",
+                      "breakMinutes": 30,
+                      "nextDepartureLocal": null
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 2,
+                  "children": 0,
+                  "rooms": 1
+                },
+                "stops": [
+                  {
+                    "id": "easy-meal-03b4a5e1-b3d8-4c3d-8e3a-3a32a89c33b7",
+                    "point": {
+                      "label": "TEST ONLY — Sample 2 Restaurant · TEST ONLY — 20 food avenue",
+                      "coordinates": [
+                        4.810107196435925,
+                        45.40300676692671
+                      ]
+                    },
+                    "kind": "break",
+                    "reservation": "planned",
+                    "checkin": null,
+                    "checkout": null,
+                    "phone": "+33400000003",
+                    "sourceUrl": "https://www.openstreetmap.org/node/7020",
+                    "party": null
+                  }
+                ],
+                "totalBudgetCents": 50000,
+                "meals": {
+                  "version": 1,
+                  "meals": [
+                    {
+                      "stopId": "easy-meal-03b4a5e1-b3d8-4c3d-8e3a-3a32a89c33b7",
+                      "point": {
+                        "label": "TEST ONLY — Sample 2 Restaurant · TEST ONLY — 20 food avenue",
+                        "coordinates": [
+                          4.810107196435925,
+                          45.40300676692671
+                        ]
+                      },
+                      "intent": {
+                        "meal": "lunch",
+                        "localDate": "2026-10-06",
+                        "timeZone": "Europe/Paris",
+                        "start": "12:00",
+                        "end": "14:00",
+                        "minimumMinutes": 30
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "stays": [],
+            "tolls": "unknown"
+          },
+          {
+            "id": "easy-eab25a23-62fa-4cce-ace6-ae7e3bc4f5e7",
+            "journey": {
+              "road": {
+                "quoteToken": "4NqWVzVe_n2lYeSh5t4AcIDTFgXULlPS",
+                "routeId": "test-only-fuel-road-4"
+              },
+              "context": {
+                "departureDate": "2026-10-06",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "10:30",
+                  "stops": [
+                    {
+                      "stopId": "easy-meal-03b4a5e1-b3d8-4c3d-8e3a-3a32a89c33b7",
+                      "breakMinutes": 30,
+                      "nextDepartureLocal": null
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 2,
+                  "children": 0,
+                  "rooms": 1
+                },
+                "stops": [
+                  {
+                    "id": "easy-meal-03b4a5e1-b3d8-4c3d-8e3a-3a32a89c33b7",
+                    "point": {
+                      "label": "TEST ONLY — Sample 3 Restaurant · TEST ONLY — 20 food avenue",
+                      "coordinates": [
+                        4.784346187690465,
+                        45.041507668581765
+                      ]
+                    },
+                    "kind": "break",
+                    "reservation": "planned",
+                    "checkin": null,
+                    "checkout": null,
+                    "phone": "+33400000003",
+                    "sourceUrl": "https://www.openstreetmap.org/node/7030",
+                    "party": null
+                  }
+                ],
+                "totalBudgetCents": 50000,
+                "meals": {
+                  "version": 1,
+                  "meals": [
+                    {
+                      "stopId": "easy-meal-03b4a5e1-b3d8-4c3d-8e3a-3a32a89c33b7",
+                      "point": {
+                        "label": "TEST ONLY — Sample 3 Restaurant · TEST ONLY — 20 food avenue",
+                        "coordinates": [
+                          4.784346187690465,
+                          45.041507668581765
+                        ]
+                      },
+                      "intent": {
+                        "meal": "lunch",
+                        "localDate": "2026-10-06",
+                        "timeZone": "Europe/Paris",
+                        "start": "12:00",
+                        "end": "14:00",
+                        "minimumMinutes": 30
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "stays": [],
+            "tolls": "unknown"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/planning-operations/retire",
+      "body": {}
+    },
+    {
+      "path": "/api/google-venues/prepare",
+      "body": {
+        "namespace": "restaurant-osm",
+        "id": "osm-node-7010",
+        "name": "TEST ONLY — Sample 1 Restaurant",
+        "address": "TEST ONLY — 20 food avenue",
+        "coordinates": [
+          4.79718574236338,
+          45.2222579416328
+        ]
+      }
+    },
+    {
+      "path": "/api/google-venues/prepare",
+      "body": {
+        "namespace": "restaurant-osm",
+        "id": "osm-node-7010",
+        "name": "TEST ONLY — Sample 1 Restaurant",
+        "address": "TEST ONLY — 20 food avenue",
+        "coordinates": [
+          4.79718574236338,
+          45.2222579416328
+        ]
+      }
+    },
+    {
+      "path": "/api/google-venues/prepare",
+      "body": {
+        "namespace": "restaurant-osm",
+        "id": "osm-node-7010",
+        "name": "TEST ONLY — Sample 1 Restaurant",
+        "address": "TEST ONLY — 20 food avenue",
+        "coordinates": [
+          4.79718574236338,
+          45.2222579416328
+        ]
+      }
+    },
+    {
+      "path": "/api/google-venues/prepare",
+      "body": {
+        "namespace": "restaurant-osm",
+        "id": "osm-node-7010",
+        "name": "TEST ONLY — Sample 1 Restaurant",
+        "address": "TEST ONLY — 20 food avenue",
+        "coordinates": [
+          4.79718574236338,
+          45.2222579416328
+        ]
+      }
+    },
+    {
+      "path": "/api/google-venues/prepare",
+      "body": {
+        "namespace": "restaurant-osm",
+        "id": "osm-node-7010",
+        "name": "TEST ONLY — Sample 1 Restaurant",
+        "address": "TEST ONLY — 20 food avenue",
+        "coordinates": [
+          4.79718574236338,
+          45.2222579416328
+        ]
+      }
+    },
+    {
+      "path": "/api/geocode",
+      "body": null
+    },
+    {
+      "path": "/api/geocode",
+      "body": null
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        }
+      }
+    },
+    {
+      "path": "/api/trip-stops",
+      "body": {
+        "quoteToken": "2hYhmqqi95qD5GEs9gXMtpNwOQbIzmfH",
+        "routeId": "test-only-fuel-road-5",
+        "maxDailyDrivingHours": 6,
+        "departureDate": "2026-10-06"
+      }
+    },
+    {
+      "path": "/api/planning-operations",
+      "body": {
+        "root": {
+          "quoteToken": "2hYhmqqi95qD5GEs9gXMtpNwOQbIzmfH",
+          "routeId": "test-only-fuel-road-5"
+        },
+        "binding": {
+          "settings": {
+            "routeId": "paris-barcelona",
+            "origin": "Paris",
+            "destination": "Barcelona",
+            "departureDate": "2026-10-06",
+            "dataMode": "demo",
+            "party": {
+              "adults": 2,
+              "children": 0,
+              "rooms": 1
+            },
+            "vehicle": {
+              "kind": "petrol",
+              "consumptionPer100": 6.5,
+              "fuelPriceCentsPerUnit": 190,
+              "startingEnergyPercent": 80
+            },
+            "preferences": {
+              "totalBudgetCents": 50000,
+              "maxDailyDrivingHours": 6,
+              "maxContinuousDrivingMinutes": 150,
+              "overnightBudgetCents": 14000,
+              "foodPreferences": [],
+              "requiredAmenities": [],
+              "requireEvCharging": false
+            },
+            "selectedStays": []
+          },
+          "schedule": {
+            "version": 1,
+            "timeZone": "Europe/Paris",
+            "departureTime": "10:30",
+            "stops": []
+          },
+          "energyDraft": {
+            "capacity": "",
+            "initial": "",
+            "reserve": "",
+            "consumption": "",
+            "minimum": "",
+            "timeValue": "",
+            "maxExtra": "",
+            "inventoryPrice": "",
+            "mode": "equal-inventory",
+            "joint": false,
+            "priorContinuous": "",
+            "priorDaily": "",
+            "minimumBreak": "15",
+            "minimumOvernight": "480",
+            "destinationWindow": {
+              "required": false,
+              "earliest": "",
+              "latest": "",
+              "allowWait": false,
+              "open": false
+            },
+            "stops": []
+          },
+          "mealsPolicy": {
+            "version": 1,
+            "minimumMinutes": 30,
+            "lunch": {
+              "mode": "suggest",
+              "start": "12:00",
+              "end": "14:00"
+            },
+            "dinner": {
+              "mode": "suggest",
+              "start": "19:00",
+              "end": "21:00"
+            }
+          },
+          "guestNationality": "",
+          "childAges": [],
+          "nightDepartures": null,
+          "options": {
+            "tripMeals": {
+              "version": 1,
+              "meals": []
+            },
+            "generate": true,
+            "stays": false,
+            "energy": false,
+            "meals": true,
+            "fuelPlan": false,
+            "evPlan": false,
+            "fuelGrade": "E10",
+            "chargingFilters": {
+              "connector": "any",
+              "minPowerKw": 0
+            },
+            "fuelDeclaration": null,
+            "evDeclaration": null,
+            "nightDeclarations": null
+          }
+        },
+        "attemptId": "RnuXe1MpejxCzRyOBXNk3UNxs2poiLLe"
+      }
+    },
+    {
+      "path": "/api/meal-corridor/batch",
+      "body": {
+        "quoteToken": "2hYhmqqi95qD5GEs9gXMtpNwOQbIzmfH",
+        "routeId": "test-only-fuel-road-5",
+        "context": {
+          "departureDate": "2026-10-06",
+          "schedule": {
+            "version": 1,
+            "timeZone": "Europe/Paris",
+            "departureTime": "10:30",
+            "stops": []
+          },
+          "stops": [],
+          "mealPreferences": {
+            "version": 1,
+            "minimumMinutes": 30,
+            "lunch": {
+              "mode": "suggest",
+              "start": "12:00",
+              "end": "14:00"
+            },
+            "dinner": {
+              "mode": "suggest",
+              "start": "19:00",
+              "end": "21:00"
+            }
+          }
+        },
+        "meals": {
+          "version": 1,
+          "meals": []
+        },
+        "radiusMeters": 1000
+      }
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Sample 4 Restaurant · TEST ONLY — 20 food avenue",
+            "coordinates": [
+              4.79718574236338,
+              45.2222579416328
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Sample 5 Restaurant · TEST ONLY — 20 food avenue",
+            "coordinates": [
+              4.810107196435925,
+              45.40300676692671
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Sample 6 Restaurant · TEST ONLY — 20 food avenue",
+            "coordinates": [
+              4.784346187690465,
+              45.041507668581765
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/itinerary-comparison",
+      "body": {
+        "mode": "roads-stays",
+        "candidates": [
+          {
+            "id": "easy-3ca3f4d8-6560-4dcd-969f-255a6030e607",
+            "journey": {
+              "road": {
+                "quoteToken": "aHyLE9aVxSYvaiZ25UGbYn4I-PPISZ5R",
+                "routeId": "test-only-fuel-road-6"
+              },
+              "context": {
+                "departureDate": "2026-10-06",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "10:30",
+                  "stops": [
+                    {
+                      "stopId": "easy-meal-c91a56a0-53d1-4015-826a-3c3f268ff7ab",
+                      "breakMinutes": 30,
+                      "nextDepartureLocal": null
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 2,
+                  "children": 0,
+                  "rooms": 1
+                },
+                "stops": [
+                  {
+                    "id": "easy-meal-c91a56a0-53d1-4015-826a-3c3f268ff7ab",
+                    "point": {
+                      "label": "TEST ONLY — Sample 4 Restaurant · TEST ONLY — 20 food avenue",
+                      "coordinates": [
+                        4.79718574236338,
+                        45.2222579416328
+                      ]
+                    },
+                    "kind": "break",
+                    "reservation": "planned",
+                    "checkin": null,
+                    "checkout": null,
+                    "phone": "+33400000003",
+                    "sourceUrl": "https://www.openstreetmap.org/node/7040",
+                    "party": null
+                  }
+                ],
+                "totalBudgetCents": 50000,
+                "meals": {
+                  "version": 1,
+                  "meals": [
+                    {
+                      "stopId": "easy-meal-c91a56a0-53d1-4015-826a-3c3f268ff7ab",
+                      "point": {
+                        "label": "TEST ONLY — Sample 4 Restaurant · TEST ONLY — 20 food avenue",
+                        "coordinates": [
+                          4.79718574236338,
+                          45.2222579416328
+                        ]
+                      },
+                      "intent": {
+                        "meal": "lunch",
+                        "localDate": "2026-10-06",
+                        "timeZone": "Europe/Paris",
+                        "start": "12:00",
+                        "end": "14:00",
+                        "minimumMinutes": 30
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "stays": [],
+            "tolls": "unknown"
+          },
+          {
+            "id": "easy-e16ceadc-2c85-41c3-a87c-9cfb2d6b2b7d",
+            "journey": {
+              "road": {
+                "quoteToken": "ORzDrHF5XwkcNl9rAVxGu-rl3C88Zksl",
+                "routeId": "test-only-fuel-road-7"
+              },
+              "context": {
+                "departureDate": "2026-10-06",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "10:30",
+                  "stops": [
+                    {
+                      "stopId": "easy-meal-c91a56a0-53d1-4015-826a-3c3f268ff7ab",
+                      "breakMinutes": 30,
+                      "nextDepartureLocal": null
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 2,
+                  "children": 0,
+                  "rooms": 1
+                },
+                "stops": [
+                  {
+                    "id": "easy-meal-c91a56a0-53d1-4015-826a-3c3f268ff7ab",
+                    "point": {
+                      "label": "TEST ONLY — Sample 5 Restaurant · TEST ONLY — 20 food avenue",
+                      "coordinates": [
+                        4.810107196435925,
+                        45.40300676692671
+                      ]
+                    },
+                    "kind": "break",
+                    "reservation": "planned",
+                    "checkin": null,
+                    "checkout": null,
+                    "phone": "+33400000003",
+                    "sourceUrl": "https://www.openstreetmap.org/node/7050",
+                    "party": null
+                  }
+                ],
+                "totalBudgetCents": 50000,
+                "meals": {
+                  "version": 1,
+                  "meals": [
+                    {
+                      "stopId": "easy-meal-c91a56a0-53d1-4015-826a-3c3f268ff7ab",
+                      "point": {
+                        "label": "TEST ONLY — Sample 5 Restaurant · TEST ONLY — 20 food avenue",
+                        "coordinates": [
+                          4.810107196435925,
+                          45.40300676692671
+                        ]
+                      },
+                      "intent": {
+                        "meal": "lunch",
+                        "localDate": "2026-10-06",
+                        "timeZone": "Europe/Paris",
+                        "start": "12:00",
+                        "end": "14:00",
+                        "minimumMinutes": 30
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "stays": [],
+            "tolls": "unknown"
+          },
+          {
+            "id": "easy-49343251-4706-4883-906d-3515ccb1eac4",
+            "journey": {
+              "road": {
+                "quoteToken": "iMuYXBKfF3q21z64gdLSyGMhIBw_f9Lk",
+                "routeId": "test-only-fuel-road-8"
+              },
+              "context": {
+                "departureDate": "2026-10-06",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "10:30",
+                  "stops": [
+                    {
+                      "stopId": "easy-meal-c91a56a0-53d1-4015-826a-3c3f268ff7ab",
+                      "breakMinutes": 30,
+                      "nextDepartureLocal": null
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 2,
+                  "children": 0,
+                  "rooms": 1
+                },
+                "stops": [
+                  {
+                    "id": "easy-meal-c91a56a0-53d1-4015-826a-3c3f268ff7ab",
+                    "point": {
+                      "label": "TEST ONLY — Sample 6 Restaurant · TEST ONLY — 20 food avenue",
+                      "coordinates": [
+                        4.784346187690465,
+                        45.041507668581765
+                      ]
+                    },
+                    "kind": "break",
+                    "reservation": "planned",
+                    "checkin": null,
+                    "checkout": null,
+                    "phone": "+33400000003",
+                    "sourceUrl": "https://www.openstreetmap.org/node/7060",
+                    "party": null
+                  }
+                ],
+                "totalBudgetCents": 50000,
+                "meals": {
+                  "version": 1,
+                  "meals": [
+                    {
+                      "stopId": "easy-meal-c91a56a0-53d1-4015-826a-3c3f268ff7ab",
+                      "point": {
+                        "label": "TEST ONLY — Sample 6 Restaurant · TEST ONLY — 20 food avenue",
+                        "coordinates": [
+                          4.784346187690465,
+                          45.041507668581765
+                        ]
+                      },
+                      "intent": {
+                        "meal": "lunch",
+                        "localDate": "2026-10-06",
+                        "timeZone": "Europe/Paris",
+                        "start": "12:00",
+                        "end": "14:00",
+                        "minimumMinutes": 30
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "stays": [],
+            "tolls": "unknown"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/planning-operations/retire",
+      "body": {}
+    },
+    {
+      "path": "/api/google-venues/prepare",
+      "body": {
+        "namespace": "restaurant-osm",
+        "id": "osm-node-7040",
+        "name": "TEST ONLY — Sample 4 Restaurant",
+        "address": "TEST ONLY — 20 food avenue",
+        "coordinates": [
+          4.79718574236338,
+          45.2222579416328
+        ]
+      }
+    },
+    {
+      "path": "/api/geocode",
+      "body": null
+    },
+    {
+      "path": "/api/geocode",
+      "body": null
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        }
+      }
+    },
+    {
+      "path": "/api/trip-stops",
+      "body": {
+        "quoteToken": "M_pfV3A3x-tRton6b6t29UJq2QsBVcLP",
+        "routeId": "test-only-fuel-road-9",
+        "maxDailyDrivingHours": 6,
+        "departureDate": "2026-10-06"
+      }
+    },
+    {
+      "path": "/api/hotels/search",
+      "body": {
+        "anchorToken": "uQH9SKoguLHmkkD_DDv6Fxqt9n7eHJiw",
+        "checkin": "2026-10-06",
+        "checkout": "2026-10-07",
+        "adults": 2,
+        "children": [],
+        "rooms": 1,
+        "guestNationality": "FR"
+      }
+    },
+    {
+      "path": "/api/google-venues/prepare",
+      "body": {
+        "namespace": "hotel-liteapi",
+        "id": "test-only-joint-night-0-hotel-0",
+        "name": "TEST ONLY — Night 1 Garden",
+        "address": "TEST ONLY — 10 overnight avenue, area 1",
+        "coordinates": [
+          4.86,
+          45.3
+        ]
+      }
+    },
+    {
+      "path": "/api/geocode",
+      "body": null
+    },
+    {
+      "path": "/api/geocode",
+      "body": null
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        }
+      }
+    },
+    {
+      "path": "/api/trip-stops",
+      "body": {
+        "quoteToken": "OzzN8sPHctk_PHgw2yftwklT59Hxl57q",
+        "routeId": "test-only-fuel-road-10",
+        "maxDailyDrivingHours": 6,
+        "departureDate": "2026-10-06"
+      }
+    },
+    {
+      "path": "/api/charging",
+      "body": null
+    },
+    {
+      "path": "/api/google-venues/prepare",
+      "body": {
+        "namespace": "charging-irve",
+        "id": "test-only-charging-0",
+        "name": "TEST ONLY — Charging garden",
+        "address": "TEST ONLY — 1 charging avenue",
+        "coordinates": [
+          4.813,
+          45.46
+        ]
+      }
+    },
+    {
+      "path": "/api/google-venues/prepare",
+      "body": {
+        "namespace": "charging-irve",
+        "id": "test-only-charging-0",
+        "name": "TEST ONLY — Charging garden",
+        "address": "TEST ONLY — 1 charging avenue",
+        "coordinates": [
+          4.813,
+          45.46
+        ]
+      }
+    },
+    {
+      "path": "/api/geocode",
+      "body": null
+    },
+    {
+      "path": "/api/geocode",
+      "body": null
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        }
+      }
+    },
+    {
+      "path": "/api/trip-stops",
+      "body": {
+        "quoteToken": "ZCNOYIJuLes6bB6d5tyGS-gX71vZa4HM",
+        "routeId": "test-only-fuel-road-11",
+        "maxDailyDrivingHours": 6,
+        "departureDate": "2026-10-06"
+      }
+    },
+    {
+      "path": "/api/planning-operations",
+      "body": {
+        "root": {
+          "quoteToken": "ZCNOYIJuLes6bB6d5tyGS-gX71vZa4HM",
+          "routeId": "test-only-fuel-road-11"
+        },
+        "binding": {
+          "settings": {
+            "routeId": "paris-barcelona",
+            "origin": "Paris",
+            "destination": "Barcelona",
+            "departureDate": "2026-10-06",
+            "dataMode": "demo",
+            "party": {
+              "adults": 2,
+              "children": 0,
+              "rooms": 1
+            },
+            "vehicle": {
+              "kind": "petrol",
+              "consumptionPer100": 6.5,
+              "fuelPriceCentsPerUnit": 190,
+              "startingEnergyPercent": 80
+            },
+            "preferences": {
+              "totalBudgetCents": 50000,
+              "maxDailyDrivingHours": 6,
+              "maxContinuousDrivingMinutes": 150,
+              "overnightBudgetCents": 14000,
+              "foodPreferences": [],
+              "requiredAmenities": [],
+              "requireEvCharging": false
+            },
+            "selectedStays": []
+          },
+          "schedule": {
+            "version": 1,
+            "timeZone": "Europe/Paris",
+            "departureTime": "10:30",
+            "stops": []
+          },
+          "energyDraft": {
+            "capacity": "100",
+            "initial": "80",
+            "reserve": "1",
+            "consumption": "6",
+            "minimum": "5",
+            "timeValue": "10",
+            "maxExtra": "",
+            "inventoryPrice": "",
+            "mode": "equal-inventory",
+            "joint": true,
+            "priorContinuous": "0",
+            "priorDaily": "0",
+            "minimumBreak": "15",
+            "minimumOvernight": "480",
+            "destinationWindow": {
+              "required": false,
+              "earliest": "",
+              "latest": "",
+              "allowWait": false,
+              "open": false
+            },
+            "stops": []
+          },
+          "mealsPolicy": {
+            "version": 1,
+            "minimumMinutes": 30,
+            "lunch": {
+              "mode": "suggest",
+              "start": "12:00",
+              "end": "14:00"
+            },
+            "dinner": {
+              "mode": "suggest",
+              "start": "19:00",
+              "end": "21:00"
+            }
+          },
+          "guestNationality": "",
+          "childAges": [],
+          "nightDepartures": null,
+          "options": {
+            "tripMeals": {
+              "version": 1,
+              "meals": []
+            },
+            "generate": true,
+            "stays": false,
+            "energy": false,
+            "meals": true,
+            "fuelPlan": false,
+            "evPlan": false,
+            "fuelGrade": "E10",
+            "chargingFilters": {
+              "connector": "any",
+              "minPowerKw": 0
+            },
+            "fuelDeclaration": null,
+            "evDeclaration": null,
+            "nightDeclarations": null
+          }
+        },
+        "attemptId": "-na6Edixidy9em0kQKXpAXJDhkkATniT"
+      }
+    },
+    {
+      "path": "/api/meal-corridor/batch",
+      "body": {
+        "quoteToken": "ZCNOYIJuLes6bB6d5tyGS-gX71vZa4HM",
+        "routeId": "test-only-fuel-road-11",
+        "context": {
+          "departureDate": "2026-10-06",
+          "schedule": {
+            "version": 1,
+            "timeZone": "Europe/Paris",
+            "departureTime": "10:30",
+            "stops": []
+          },
+          "stops": [],
+          "mealPreferences": {
+            "version": 1,
+            "minimumMinutes": 30,
+            "lunch": {
+              "mode": "suggest",
+              "start": "12:00",
+              "end": "14:00"
+            },
+            "dinner": {
+              "mode": "suggest",
+              "start": "19:00",
+              "end": "21:00"
+            }
+          }
+        },
+        "meals": {
+          "version": 1,
+          "meals": []
+        },
+        "radiusMeters": 1000
+      }
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Sample 7 Restaurant · TEST ONLY — 20 food avenue",
+            "coordinates": [
+              4.79718574236338,
+              45.2222579416328
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Sample 8 Restaurant · TEST ONLY — 20 food avenue",
+            "coordinates": [
+              4.810107196435925,
+              45.40300676692671
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Sample 9 Restaurant · TEST ONLY — 20 food avenue",
+            "coordinates": [
+              4.784346187690465,
+              45.041507668581765
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/itinerary-comparison",
+      "body": {
+        "candidates": [
+          {
+            "id": "easy-7da810a9-fb28-4241-ae99-c962fecf947d",
+            "journey": {
+              "energy": {
+                "quoteToken": "QKCiadVhwRlv8Hf7YAM-KDI6ZQVjXIe9",
+                "routeIds": [
+                  "test-only-fuel-road-12"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 100000,
+                  "initialMilliUnits": 80000,
+                  "reserveMilliUnits": 1000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "easy-meal-912c2f77-75ed-43fc-976f-9704051e87ea",
+                    "elapsedSeconds": 0,
+                    "energyRequired": false,
+                    "point": {
+                      "label": "TEST ONLY — Sample 7 Restaurant · TEST ONLY — 20 food avenue",
+                      "coordinates": [
+                        4.79718574236338,
+                        45.2222579416328
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": null
+                      }
+                    ],
+                    "energyOffers": []
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "equal-inventory",
+                  "inventoryPriceMilliEurosPerUnit": null
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null,
+                  "maxCashCostCents": 50000
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-06",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "10:30",
+                  "stops": [
+                    {
+                      "stopId": "easy-meal-912c2f77-75ed-43fc-976f-9704051e87ea",
+                      "breakMinutes": 30,
+                      "nextDepartureLocal": null
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 2,
+                  "children": 0,
+                  "rooms": 1
+                },
+                "stops": [
+                  {
+                    "id": "easy-meal-912c2f77-75ed-43fc-976f-9704051e87ea",
+                    "point": {
+                      "label": "TEST ONLY — Sample 7 Restaurant · TEST ONLY — 20 food avenue",
+                      "coordinates": [
+                        4.79718574236338,
+                        45.2222579416328
+                      ]
+                    },
+                    "kind": "break",
+                    "reservation": "planned",
+                    "checkin": null,
+                    "checkout": null,
+                    "phone": "+33400000003",
+                    "sourceUrl": "https://www.openstreetmap.org/node/7070",
+                    "party": null
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "easy-meal-912c2f77-75ed-43fc-976f-9704051e87ea",
+                    "seconds": 1800
+                  }
+                ],
+                "meals": {
+                  "version": 1,
+                  "meals": [
+                    {
+                      "stopId": "easy-meal-912c2f77-75ed-43fc-976f-9704051e87ea",
+                      "point": {
+                        "label": "TEST ONLY — Sample 7 Restaurant · TEST ONLY — 20 food avenue",
+                        "coordinates": [
+                          4.79718574236338,
+                          45.2222579416328
+                        ]
+                      },
+                      "intent": {
+                        "meal": "lunch",
+                        "localDate": "2026-10-06",
+                        "timeZone": "Europe/Paris",
+                        "start": "12:00",
+                        "end": "14:00",
+                        "minimumMinutes": 30
+                      }
+                    }
+                  ]
+                },
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "easy-meal-912c2f77-75ed-43fc-976f-9704051e87ea",
+                      "required": false,
+                      "earliestLocal": null,
+                      "latestLocal": null,
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": false,
+                    "earliestLocal": null,
+                    "latestLocal": null,
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [],
+            "tolls": "unknown"
+          },
+          {
+            "id": "easy-82685765-3077-47e3-995b-a4764e749be6",
+            "journey": {
+              "energy": {
+                "quoteToken": "1bDaFTs68Y39TQCA_ti8tmSclFEZqlxw",
+                "routeIds": [
+                  "test-only-fuel-road-13"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 100000,
+                  "initialMilliUnits": 80000,
+                  "reserveMilliUnits": 1000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "easy-meal-912c2f77-75ed-43fc-976f-9704051e87ea",
+                    "elapsedSeconds": 0,
+                    "energyRequired": false,
+                    "point": {
+                      "label": "TEST ONLY — Sample 8 Restaurant · TEST ONLY — 20 food avenue",
+                      "coordinates": [
+                        4.810107196435925,
+                        45.40300676692671
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": null
+                      }
+                    ],
+                    "energyOffers": []
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "equal-inventory",
+                  "inventoryPriceMilliEurosPerUnit": null
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null,
+                  "maxCashCostCents": 50000
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-06",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "10:30",
+                  "stops": [
+                    {
+                      "stopId": "easy-meal-912c2f77-75ed-43fc-976f-9704051e87ea",
+                      "breakMinutes": 30,
+                      "nextDepartureLocal": null
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 2,
+                  "children": 0,
+                  "rooms": 1
+                },
+                "stops": [
+                  {
+                    "id": "easy-meal-912c2f77-75ed-43fc-976f-9704051e87ea",
+                    "point": {
+                      "label": "TEST ONLY — Sample 8 Restaurant · TEST ONLY — 20 food avenue",
+                      "coordinates": [
+                        4.810107196435925,
+                        45.40300676692671
+                      ]
+                    },
+                    "kind": "break",
+                    "reservation": "planned",
+                    "checkin": null,
+                    "checkout": null,
+                    "phone": "+33400000003",
+                    "sourceUrl": "https://www.openstreetmap.org/node/7080",
+                    "party": null
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "easy-meal-912c2f77-75ed-43fc-976f-9704051e87ea",
+                    "seconds": 1800
+                  }
+                ],
+                "meals": {
+                  "version": 1,
+                  "meals": [
+                    {
+                      "stopId": "easy-meal-912c2f77-75ed-43fc-976f-9704051e87ea",
+                      "point": {
+                        "label": "TEST ONLY — Sample 8 Restaurant · TEST ONLY — 20 food avenue",
+                        "coordinates": [
+                          4.810107196435925,
+                          45.40300676692671
+                        ]
+                      },
+                      "intent": {
+                        "meal": "lunch",
+                        "localDate": "2026-10-06",
+                        "timeZone": "Europe/Paris",
+                        "start": "12:00",
+                        "end": "14:00",
+                        "minimumMinutes": 30
+                      }
+                    }
+                  ]
+                },
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "easy-meal-912c2f77-75ed-43fc-976f-9704051e87ea",
+                      "required": false,
+                      "earliestLocal": null,
+                      "latestLocal": null,
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": false,
+                    "earliestLocal": null,
+                    "latestLocal": null,
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [],
+            "tolls": "unknown"
+          },
+          {
+            "id": "easy-1d1a7926-6522-469e-8e70-7cbe70c7a800",
+            "journey": {
+              "energy": {
+                "quoteToken": "p1qLb8MqR6bj2sYi2SWDnG5qmefxC-Qp",
+                "routeIds": [
+                  "test-only-fuel-road-14"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 100000,
+                  "initialMilliUnits": 80000,
+                  "reserveMilliUnits": 1000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "easy-meal-912c2f77-75ed-43fc-976f-9704051e87ea",
+                    "elapsedSeconds": 0,
+                    "energyRequired": false,
+                    "point": {
+                      "label": "TEST ONLY — Sample 9 Restaurant · TEST ONLY — 20 food avenue",
+                      "coordinates": [
+                        4.784346187690465,
+                        45.041507668581765
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": null
+                      }
+                    ],
+                    "energyOffers": []
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "equal-inventory",
+                  "inventoryPriceMilliEurosPerUnit": null
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null,
+                  "maxCashCostCents": 50000
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-06",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "10:30",
+                  "stops": [
+                    {
+                      "stopId": "easy-meal-912c2f77-75ed-43fc-976f-9704051e87ea",
+                      "breakMinutes": 30,
+                      "nextDepartureLocal": null
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 2,
+                  "children": 0,
+                  "rooms": 1
+                },
+                "stops": [
+                  {
+                    "id": "easy-meal-912c2f77-75ed-43fc-976f-9704051e87ea",
+                    "point": {
+                      "label": "TEST ONLY — Sample 9 Restaurant · TEST ONLY — 20 food avenue",
+                      "coordinates": [
+                        4.784346187690465,
+                        45.041507668581765
+                      ]
+                    },
+                    "kind": "break",
+                    "reservation": "planned",
+                    "checkin": null,
+                    "checkout": null,
+                    "phone": "+33400000003",
+                    "sourceUrl": "https://www.openstreetmap.org/node/7090",
+                    "party": null
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "easy-meal-912c2f77-75ed-43fc-976f-9704051e87ea",
+                    "seconds": 1800
+                  }
+                ],
+                "meals": {
+                  "version": 1,
+                  "meals": [
+                    {
+                      "stopId": "easy-meal-912c2f77-75ed-43fc-976f-9704051e87ea",
+                      "point": {
+                        "label": "TEST ONLY — Sample 9 Restaurant · TEST ONLY — 20 food avenue",
+                        "coordinates": [
+                          4.784346187690465,
+                          45.041507668581765
+                        ]
+                      },
+                      "intent": {
+                        "meal": "lunch",
+                        "localDate": "2026-10-06",
+                        "timeZone": "Europe/Paris",
+                        "start": "12:00",
+                        "end": "14:00",
+                        "minimumMinutes": 30
+                      }
+                    }
+                  ]
+                },
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "easy-meal-912c2f77-75ed-43fc-976f-9704051e87ea",
+                      "required": false,
+                      "earliestLocal": null,
+                      "latestLocal": null,
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": false,
+                    "earliestLocal": null,
+                    "latestLocal": null,
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [],
+            "tolls": "unknown"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/planning-operations/retire",
+      "body": {}
+    },
+    {
+      "path": "/api/google-venues/prepare",
+      "body": {
+        "namespace": "restaurant-osm",
+        "id": "osm-node-7070",
+        "name": "TEST ONLY — Sample 7 Restaurant",
+        "address": "TEST ONLY — 20 food avenue",
+        "coordinates": [
+          4.79718574236338,
+          45.2222579416328
+        ]
+      }
+    },
+    {
+      "path": "/api/trip-stops",
+      "body": {
+        "quoteToken": "QKCiadVhwRlv8Hf7YAM-KDI6ZQVjXIe9",
+        "routeId": "test-only-fuel-road-12",
+        "maxDailyDrivingHours": 6,
+        "departureDate": "2026-10-06"
+      }
+    },
+    {
+      "path": "/api/geocode",
+      "body": null
+    },
+    {
+      "path": "/api/geocode",
+      "body": null
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        }
+      }
+    },
+    {
+      "path": "/api/trip-stops",
+      "body": {
+        "quoteToken": "6cF-ZD5sTjbR39Mc-YkUa0EqCJbySIbU",
+        "routeId": "test-only-fuel-road-15",
+        "maxDailyDrivingHours": 6,
+        "departureDate": "2026-10-06"
+      }
+    },
+    {
+      "path": "/api/planning-operations",
+      "body": {
+        "root": {
+          "quoteToken": "6cF-ZD5sTjbR39Mc-YkUa0EqCJbySIbU",
+          "routeId": "test-only-fuel-road-15"
+        },
+        "binding": {
+          "settings": {
+            "routeId": "paris-barcelona",
+            "origin": "Paris",
+            "destination": "Barcelona",
+            "departureDate": "2026-10-06",
+            "dataMode": "demo",
+            "party": {
+              "adults": 2,
+              "children": 0,
+              "rooms": 1
+            },
+            "vehicle": {
+              "kind": "petrol",
+              "consumptionPer100": 6.5,
+              "fuelPriceCentsPerUnit": 190,
+              "startingEnergyPercent": 80
+            },
+            "preferences": {
+              "totalBudgetCents": 50000,
+              "maxDailyDrivingHours": 6,
+              "maxContinuousDrivingMinutes": 150,
+              "overnightBudgetCents": 14000,
+              "foodPreferences": [],
+              "requiredAmenities": [],
+              "requireEvCharging": false
+            },
+            "selectedStays": []
+          },
+          "schedule": {
+            "version": 1,
+            "timeZone": "Europe/Paris",
+            "departureTime": "10:30",
+            "stops": []
+          },
+          "energyDraft": {
+            "capacity": "100",
+            "initial": "80",
+            "reserve": "1",
+            "consumption": "6",
+            "minimum": "5",
+            "timeValue": "10",
+            "maxExtra": "",
+            "inventoryPrice": "",
+            "mode": "equal-inventory",
+            "joint": true,
+            "priorContinuous": "0",
+            "priorDaily": "0",
+            "minimumBreak": "15",
+            "minimumOvernight": "480",
+            "destinationWindow": {
+              "required": false,
+              "earliest": "",
+              "latest": "",
+              "allowWait": false,
+              "open": false
+            },
+            "stops": []
+          },
+          "mealsPolicy": {
+            "version": 1,
+            "minimumMinutes": 30,
+            "lunch": {
+              "mode": "suggest",
+              "start": "12:00",
+              "end": "14:00"
+            },
+            "dinner": {
+              "mode": "suggest",
+              "start": "19:00",
+              "end": "21:00"
+            }
+          },
+          "guestNationality": "FR",
+          "childAges": [],
+          "nightDepartures": [
+            {
+              "anchorToken": "dxGMqfgiOehuOw78TM5uKRJ7250uP486",
+              "nextDepartureTime": "10:30"
+            }
+          ],
+          "options": {
+            "tripMeals": {
+              "version": 1,
+              "meals": []
+            },
+            "generate": true,
+            "stays": true,
+            "energy": false,
+            "meals": true,
+            "fuelPlan": false,
+            "evPlan": false,
+            "fuelGrade": "E10",
+            "chargingFilters": {
+              "connector": "any",
+              "minPowerKw": 0
+            },
+            "fuelDeclaration": null,
+            "evDeclaration": null,
+            "nightDeclarations": [
+              {
+                "anchorToken": "dxGMqfgiOehuOw78TM5uKRJ7250uP486",
+                "activityMinutes": 30,
+                "restMinutes": 480,
+                "extraCost": ""
+              }
+            ]
+          }
+        },
+        "attemptId": "2Cl2yLpVyp0d_nVg-6O64lNLHfo_QCrf"
+      }
+    },
+    {
+      "path": "/api/hotels/search",
+      "body": {
+        "anchorToken": "dxGMqfgiOehuOw78TM5uKRJ7250uP486",
+        "checkin": "2026-10-06",
+        "checkout": "2026-10-07",
+        "adults": 2,
+        "rooms": 1,
+        "children": [],
+        "guestNationality": "FR"
+      }
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Night 1 Garden",
+            "coordinates": [
+              4.86,
+              45.3
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Night 1 Riverside",
+            "coordinates": [
+              4.862,
+              45.3
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/meal-corridor/batch",
+      "body": {
+        "quoteToken": "QPMat5T2-0DuUGrX8am8DhpgLAdLs5wB",
+        "routeId": "test-only-fuel-road-16",
+        "context": {
+          "departureDate": "2026-10-06",
+          "schedule": {
+            "version": 1,
+            "timeZone": "Europe/Paris",
+            "departureTime": "10:30",
+            "stops": [
+              {
+                "stopId": "journey-stay-4075741c-4a8f-4145-ad22-0f1d4db1620b",
+                "breakMinutes": null,
+                "nextDepartureLocal": "2026-10-07T10:30",
+                "activitySeconds": 1800
+              }
+            ]
+          },
+          "stops": [
+            {
+              "id": "journey-stay-4075741c-4a8f-4145-ad22-0f1d4db1620b",
+              "point": {
+                "label": "TEST ONLY — Night 1 Garden",
+                "coordinates": [
+                  4.86,
+                  45.3
+                ]
+              },
+              "kind": "stay",
+              "reservation": "planned",
+              "checkin": "2026-10-06",
+              "checkout": "2026-10-07",
+              "phone": "+33123456780",
+              "sourceUrl": "https://docs.liteapi.travel/reference/get_data-hotel",
+              "party": {
+                "adults": 2,
+                "children": 0,
+                "rooms": 1
+              }
+            }
+          ],
+          "mealPreferences": {
+            "version": 1,
+            "minimumMinutes": 30,
+            "lunch": {
+              "mode": "suggest",
+              "start": "12:00",
+              "end": "14:00"
+            },
+            "dinner": {
+              "mode": "suggest",
+              "start": "19:00",
+              "end": "21:00"
+            }
+          }
+        },
+        "meals": {
+          "version": 1,
+          "meals": []
+        },
+        "radiusMeters": 1000
+      }
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Sample 10 Restaurant · TEST ONLY — 20 food avenue",
+            "coordinates": [
+              4.847184645662831,
+              45.555700637910284
+            ]
+          },
+          {
+            "label": "TEST ONLY — Night 1 Garden",
+            "coordinates": [
+              4.86,
+              45.3
+            ]
+          },
+          {
+            "label": "TEST ONLY — Sample 13 Restaurant · TEST ONLY — 20 food avenue",
+            "coordinates": [
+              4.810648460621276,
+              44.9670630777417
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/meal-corridor/batch",
+      "body": {
+        "quoteToken": "Rsm6_2Saml-4eMN4RyxuGKE4PZ7kpXG3",
+        "routeId": "test-only-fuel-road-17",
+        "context": {
+          "departureDate": "2026-10-06",
+          "schedule": {
+            "version": 1,
+            "timeZone": "Europe/Paris",
+            "departureTime": "10:30",
+            "stops": [
+              {
+                "stopId": "journey-stay-4075741c-4a8f-4145-ad22-0f1d4db1620b",
+                "breakMinutes": null,
+                "nextDepartureLocal": "2026-10-07T10:30",
+                "activitySeconds": 1800
+              }
+            ]
+          },
+          "stops": [
+            {
+              "id": "journey-stay-4075741c-4a8f-4145-ad22-0f1d4db1620b",
+              "point": {
+                "label": "TEST ONLY — Night 1 Riverside",
+                "coordinates": [
+                  4.862,
+                  45.3
+                ]
+              },
+              "kind": "stay",
+              "reservation": "planned",
+              "checkin": "2026-10-06",
+              "checkout": "2026-10-07",
+              "phone": "+33123456781",
+              "sourceUrl": "https://docs.liteapi.travel/reference/get_data-hotel",
+              "party": {
+                "adults": 2,
+                "children": 0,
+                "rooms": 1
+              }
+            }
+          ],
+          "mealPreferences": {
+            "version": 1,
+            "minimumMinutes": 30,
+            "lunch": {
+              "mode": "suggest",
+              "start": "12:00",
+              "end": "14:00"
+            },
+            "dinner": {
+              "mode": "suggest",
+              "start": "19:00",
+              "end": "21:00"
+            }
+          }
+        },
+        "meals": {
+          "version": 1,
+          "meals": []
+        },
+        "radiusMeters": 1000
+      }
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Sample 16 Restaurant · TEST ONLY — 20 food avenue",
+            "coordinates": [
+              4.848088731724047,
+              45.55570074723731
+            ]
+          },
+          {
+            "label": "TEST ONLY — Night 1 Riverside",
+            "coordinates": [
+              4.862,
+              45.3
+            ]
+          },
+          {
+            "label": "TEST ONLY — Sample 19 Restaurant · TEST ONLY — 20 food avenue",
+            "coordinates": [
+              4.811742069023417,
+              44.967063557619234
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/itinerary-comparison",
+      "body": {
+        "candidates": [
+          {
+            "id": "easy-2594f2c8-ac03-45ea-a94b-f33767b0d7c7",
+            "journey": {
+              "energy": {
+                "quoteToken": "gPVp77ZjrMrJs7kWEWo54gHr5OptOk7t",
+                "routeIds": [
+                  "test-only-fuel-road-18"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 100000,
+                  "initialMilliUnits": 80000,
+                  "reserveMilliUnits": 1000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "easy-meal-4e626e94-ea09-4d46-8a9a-3a15df9d3d95",
+                    "elapsedSeconds": 0,
+                    "energyRequired": false,
+                    "point": {
+                      "label": "TEST ONLY — Sample 10 Restaurant · TEST ONLY — 20 food avenue",
+                      "coordinates": [
+                        4.847184645662831,
+                        45.555700637910284
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": null
+                      }
+                    ],
+                    "energyOffers": []
+                  },
+                  {
+                    "id": "journey-stay-4075741c-4a8f-4145-ad22-0f1d4db1620b",
+                    "elapsedSeconds": 1800,
+                    "energyRequired": false,
+                    "point": {
+                      "label": "TEST ONLY — Night 1 Garden",
+                      "coordinates": [
+                        4.86,
+                        45.3
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": null
+                      }
+                    ],
+                    "energyOffers": []
+                  },
+                  {
+                    "id": "easy-meal-f1b68484-828a-4a35-bd7e-6f7c042c4ab1",
+                    "elapsedSeconds": 0,
+                    "energyRequired": false,
+                    "point": {
+                      "label": "TEST ONLY — Sample 13 Restaurant · TEST ONLY — 20 food avenue",
+                      "coordinates": [
+                        4.810648460621276,
+                        44.9670630777417
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": null
+                      }
+                    ],
+                    "energyOffers": []
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "equal-inventory",
+                  "inventoryPriceMilliEurosPerUnit": null
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null,
+                  "maxCashCostCents": 50000
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-06",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "10:30",
+                  "stops": [
+                    {
+                      "stopId": "easy-meal-4e626e94-ea09-4d46-8a9a-3a15df9d3d95",
+                      "breakMinutes": 30,
+                      "nextDepartureLocal": null
+                    },
+                    {
+                      "stopId": "journey-stay-4075741c-4a8f-4145-ad22-0f1d4db1620b",
+                      "breakMinutes": null,
+                      "nextDepartureLocal": "2026-10-07T10:30",
+                      "activitySeconds": 1800
+                    },
+                    {
+                      "stopId": "easy-meal-f1b68484-828a-4a35-bd7e-6f7c042c4ab1",
+                      "breakMinutes": 30,
+                      "nextDepartureLocal": null
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 2,
+                  "children": 0,
+                  "rooms": 1
+                },
+                "stops": [
+                  {
+                    "id": "easy-meal-4e626e94-ea09-4d46-8a9a-3a15df9d3d95",
+                    "point": {
+                      "label": "TEST ONLY — Sample 10 Restaurant · TEST ONLY — 20 food avenue",
+                      "coordinates": [
+                        4.847184645662831,
+                        45.555700637910284
+                      ]
+                    },
+                    "kind": "break",
+                    "reservation": "planned",
+                    "checkin": null,
+                    "checkout": null,
+                    "phone": "+33400000003",
+                    "sourceUrl": "https://www.openstreetmap.org/node/7100",
+                    "party": null
+                  },
+                  {
+                    "id": "journey-stay-4075741c-4a8f-4145-ad22-0f1d4db1620b",
+                    "point": {
+                      "label": "TEST ONLY — Night 1 Garden",
+                      "coordinates": [
+                        4.86,
+                        45.3
+                      ]
+                    },
+                    "kind": "stay",
+                    "reservation": "planned",
+                    "checkin": "2026-10-06",
+                    "checkout": "2026-10-07",
+                    "phone": "+33123456780",
+                    "sourceUrl": "https://docs.liteapi.travel/reference/get_data-hotel",
+                    "party": {
+                      "adults": 2,
+                      "children": 0,
+                      "rooms": 1
+                    }
+                  },
+                  {
+                    "id": "easy-meal-f1b68484-828a-4a35-bd7e-6f7c042c4ab1",
+                    "point": {
+                      "label": "TEST ONLY — Sample 13 Restaurant · TEST ONLY — 20 food avenue",
+                      "coordinates": [
+                        4.810648460621276,
+                        44.9670630777417
+                      ]
+                    },
+                    "kind": "break",
+                    "reservation": "planned",
+                    "checkin": null,
+                    "checkout": null,
+                    "phone": "+33400000003",
+                    "sourceUrl": "https://www.openstreetmap.org/node/7130",
+                    "party": null
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "easy-meal-4e626e94-ea09-4d46-8a9a-3a15df9d3d95",
+                    "seconds": 1800
+                  },
+                  {
+                    "stopId": "journey-stay-4075741c-4a8f-4145-ad22-0f1d4db1620b",
+                    "seconds": 28800
+                  },
+                  {
+                    "stopId": "easy-meal-f1b68484-828a-4a35-bd7e-6f7c042c4ab1",
+                    "seconds": 1800
+                  }
+                ],
+                "meals": {
+                  "version": 1,
+                  "meals": [
+                    {
+                      "stopId": "easy-meal-4e626e94-ea09-4d46-8a9a-3a15df9d3d95",
+                      "point": {
+                        "label": "TEST ONLY — Sample 10 Restaurant · TEST ONLY — 20 food avenue",
+                        "coordinates": [
+                          4.847184645662831,
+                          45.555700637910284
+                        ]
+                      },
+                      "intent": {
+                        "meal": "lunch",
+                        "localDate": "2026-10-06",
+                        "timeZone": "Europe/Paris",
+                        "start": "12:00",
+                        "end": "14:00",
+                        "minimumMinutes": 30
+                      }
+                    },
+                    {
+                      "stopId": "easy-meal-f1b68484-828a-4a35-bd7e-6f7c042c4ab1",
+                      "point": {
+                        "label": "TEST ONLY — Sample 13 Restaurant · TEST ONLY — 20 food avenue",
+                        "coordinates": [
+                          4.810648460621276,
+                          44.9670630777417
+                        ]
+                      },
+                      "intent": {
+                        "meal": "lunch",
+                        "localDate": "2026-10-07",
+                        "timeZone": "Europe/Paris",
+                        "start": "12:00",
+                        "end": "14:00",
+                        "minimumMinutes": 30
+                      }
+                    }
+                  ]
+                },
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "easy-meal-4e626e94-ea09-4d46-8a9a-3a15df9d3d95",
+                      "required": false,
+                      "earliestLocal": null,
+                      "latestLocal": null,
+                      "allowWait": false
+                    },
+                    {
+                      "stopId": "journey-stay-4075741c-4a8f-4145-ad22-0f1d4db1620b",
+                      "required": false,
+                      "earliestLocal": null,
+                      "latestLocal": null,
+                      "allowWait": false
+                    },
+                    {
+                      "stopId": "easy-meal-f1b68484-828a-4a35-bd7e-6f7c042c4ab1",
+                      "required": false,
+                      "earliestLocal": null,
+                      "latestLocal": null,
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": false,
+                    "earliestLocal": null,
+                    "latestLocal": null,
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [
+              {
+                "stopId": "journey-stay-4075741c-4a8f-4145-ad22-0f1d4db1620b",
+                "quote": {
+                  "quoteToken": "zJcKUyNegB4oeT_E89E31z1mDB7dF2Vt",
+                  "hotelId": "test-only-joint-night-0-hotel-0",
+                  "offerId": "test-only-joint-offer-0-0",
+                  "childAges": [],
+                  "guestNationality": "FR"
+                }
+              }
+            ],
+            "tolls": "unknown"
+          },
+          {
+            "id": "easy-adb108d9-302a-4e70-a782-782d6579204f",
+            "journey": {
+              "energy": {
+                "quoteToken": "rvAeHn0-rGWqDxJjh4Asn31hvYtGNbgF",
+                "routeIds": [
+                  "test-only-fuel-road-19"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 100000,
+                  "initialMilliUnits": 80000,
+                  "reserveMilliUnits": 1000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "easy-meal-54358478-94b5-4edf-b88e-46f312127781",
+                    "elapsedSeconds": 0,
+                    "energyRequired": false,
+                    "point": {
+                      "label": "TEST ONLY — Sample 16 Restaurant · TEST ONLY — 20 food avenue",
+                      "coordinates": [
+                        4.848088731724047,
+                        45.55570074723731
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": null
+                      }
+                    ],
+                    "energyOffers": []
+                  },
+                  {
+                    "id": "journey-stay-4075741c-4a8f-4145-ad22-0f1d4db1620b",
+                    "elapsedSeconds": 1800,
+                    "energyRequired": false,
+                    "point": {
+                      "label": "TEST ONLY — Night 1 Riverside",
+                      "coordinates": [
+                        4.862,
+                        45.3
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": null
+                      }
+                    ],
+                    "energyOffers": []
+                  },
+                  {
+                    "id": "easy-meal-6866022d-24cf-4d94-b837-56986bf339bd",
+                    "elapsedSeconds": 0,
+                    "energyRequired": false,
+                    "point": {
+                      "label": "TEST ONLY — Sample 19 Restaurant · TEST ONLY — 20 food avenue",
+                      "coordinates": [
+                        4.811742069023417,
+                        44.967063557619234
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": null
+                      }
+                    ],
+                    "energyOffers": []
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "equal-inventory",
+                  "inventoryPriceMilliEurosPerUnit": null
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null,
+                  "maxCashCostCents": 50000
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-06",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "10:30",
+                  "stops": [
+                    {
+                      "stopId": "easy-meal-54358478-94b5-4edf-b88e-46f312127781",
+                      "breakMinutes": 30,
+                      "nextDepartureLocal": null
+                    },
+                    {
+                      "stopId": "journey-stay-4075741c-4a8f-4145-ad22-0f1d4db1620b",
+                      "breakMinutes": null,
+                      "nextDepartureLocal": "2026-10-07T10:30",
+                      "activitySeconds": 1800
+                    },
+                    {
+                      "stopId": "easy-meal-6866022d-24cf-4d94-b837-56986bf339bd",
+                      "breakMinutes": 30,
+                      "nextDepartureLocal": null
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 2,
+                  "children": 0,
+                  "rooms": 1
+                },
+                "stops": [
+                  {
+                    "id": "easy-meal-54358478-94b5-4edf-b88e-46f312127781",
+                    "point": {
+                      "label": "TEST ONLY — Sample 16 Restaurant · TEST ONLY — 20 food avenue",
+                      "coordinates": [
+                        4.848088731724047,
+                        45.55570074723731
+                      ]
+                    },
+                    "kind": "break",
+                    "reservation": "planned",
+                    "checkin": null,
+                    "checkout": null,
+                    "phone": "+33400000003",
+                    "sourceUrl": "https://www.openstreetmap.org/node/7160",
+                    "party": null
+                  },
+                  {
+                    "id": "journey-stay-4075741c-4a8f-4145-ad22-0f1d4db1620b",
+                    "point": {
+                      "label": "TEST ONLY — Night 1 Riverside",
+                      "coordinates": [
+                        4.862,
+                        45.3
+                      ]
+                    },
+                    "kind": "stay",
+                    "reservation": "planned",
+                    "checkin": "2026-10-06",
+                    "checkout": "2026-10-07",
+                    "phone": "+33123456781",
+                    "sourceUrl": "https://docs.liteapi.travel/reference/get_data-hotel",
+                    "party": {
+                      "adults": 2,
+                      "children": 0,
+                      "rooms": 1
+                    }
+                  },
+                  {
+                    "id": "easy-meal-6866022d-24cf-4d94-b837-56986bf339bd",
+                    "point": {
+                      "label": "TEST ONLY — Sample 19 Restaurant · TEST ONLY — 20 food avenue",
+                      "coordinates": [
+                        4.811742069023417,
+                        44.967063557619234
+                      ]
+                    },
+                    "kind": "break",
+                    "reservation": "planned",
+                    "checkin": null,
+                    "checkout": null,
+                    "phone": "+33400000003",
+                    "sourceUrl": "https://www.openstreetmap.org/node/7190",
+                    "party": null
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "easy-meal-54358478-94b5-4edf-b88e-46f312127781",
+                    "seconds": 1800
+                  },
+                  {
+                    "stopId": "journey-stay-4075741c-4a8f-4145-ad22-0f1d4db1620b",
+                    "seconds": 28800
+                  },
+                  {
+                    "stopId": "easy-meal-6866022d-24cf-4d94-b837-56986bf339bd",
+                    "seconds": 1800
+                  }
+                ],
+                "meals": {
+                  "version": 1,
+                  "meals": [
+                    {
+                      "stopId": "easy-meal-54358478-94b5-4edf-b88e-46f312127781",
+                      "point": {
+                        "label": "TEST ONLY — Sample 16 Restaurant · TEST ONLY — 20 food avenue",
+                        "coordinates": [
+                          4.848088731724047,
+                          45.55570074723731
+                        ]
+                      },
+                      "intent": {
+                        "meal": "lunch",
+                        "localDate": "2026-10-06",
+                        "timeZone": "Europe/Paris",
+                        "start": "12:00",
+                        "end": "14:00",
+                        "minimumMinutes": 30
+                      }
+                    },
+                    {
+                      "stopId": "easy-meal-6866022d-24cf-4d94-b837-56986bf339bd",
+                      "point": {
+                        "label": "TEST ONLY — Sample 19 Restaurant · TEST ONLY — 20 food avenue",
+                        "coordinates": [
+                          4.811742069023417,
+                          44.967063557619234
+                        ]
+                      },
+                      "intent": {
+                        "meal": "lunch",
+                        "localDate": "2026-10-07",
+                        "timeZone": "Europe/Paris",
+                        "start": "12:00",
+                        "end": "14:00",
+                        "minimumMinutes": 30
+                      }
+                    }
+                  ]
+                },
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "easy-meal-54358478-94b5-4edf-b88e-46f312127781",
+                      "required": false,
+                      "earliestLocal": null,
+                      "latestLocal": null,
+                      "allowWait": false
+                    },
+                    {
+                      "stopId": "journey-stay-4075741c-4a8f-4145-ad22-0f1d4db1620b",
+                      "required": false,
+                      "earliestLocal": null,
+                      "latestLocal": null,
+                      "allowWait": false
+                    },
+                    {
+                      "stopId": "easy-meal-6866022d-24cf-4d94-b837-56986bf339bd",
+                      "required": false,
+                      "earliestLocal": null,
+                      "latestLocal": null,
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": false,
+                    "earliestLocal": null,
+                    "latestLocal": null,
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [
+              {
+                "stopId": "journey-stay-4075741c-4a8f-4145-ad22-0f1d4db1620b",
+                "quote": {
+                  "quoteToken": "zJcKUyNegB4oeT_E89E31z1mDB7dF2Vt",
+                  "hotelId": "test-only-joint-night-0-hotel-1",
+                  "offerId": "test-only-joint-offer-0-1",
+                  "childAges": [],
+                  "guestNationality": "FR"
+                }
+              }
+            ],
+            "tolls": "unknown"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/planning-operations/retire",
+      "body": {}
+    },
+    {
+      "path": "/api/google-venues/prepare",
+      "body": {
+        "namespace": "hotel-liteapi",
+        "id": "test-only-joint-night-0-hotel-0",
+        "name": "TEST ONLY — Night 1 Garden",
+        "address": "TEST ONLY — 10 overnight avenue, area 1",
+        "coordinates": [
+          4.86,
+          45.3
+        ]
+      }
+    },
+    {
+      "path": "/api/trip-stops",
+      "body": {
+        "quoteToken": "gPVp77ZjrMrJs7kWEWo54gHr5OptOk7t",
+        "routeId": "test-only-fuel-road-18",
+        "maxDailyDrivingHours": 6,
+        "departureDate": "2026-10-06"
+      }
+    },
+    {
+      "path": "/api/geocode",
+      "body": null
+    },
+    {
+      "path": "/api/geocode",
+      "body": null
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        }
+      }
+    },
+    {
+      "path": "/api/trip-stops",
+      "body": {
+        "quoteToken": "ldWrg-q7PdWz6inL5TCfjWJbCMIq_5it",
+        "routeId": "test-only-fuel-road-20",
+        "maxDailyDrivingHours": 6,
+        "departureDate": "2026-10-06"
+      }
+    },
+    {
+      "path": "/api/charging",
+      "body": null
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Charging garden · TEST ONLY — 1 charging avenue · Fixture town",
+            "coordinates": [
+              4.813,
+              45.46
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/trip-stops",
+      "body": {
+        "quoteToken": "xF3TtLb7NhN1ANlsJ7hRTFBVrhIgyXH_",
+        "routeId": "test-only-fuel-road-21",
+        "maxDailyDrivingHours": 6,
+        "departureDate": "2026-10-06"
+      }
+    },
+    {
+      "path": "/api/charging",
+      "body": null
+    },
+    {
+      "path": "/api/ev/vehicles",
+      "body": null
+    },
+    {
+      "path": "/api/ev/session-estimates",
+      "body": {
+        "stationToken": "lApbcOHz7egQvqD7wlAzj9hiEFg9CR2_",
+        "stationId": "test-only-charging-0",
+        "vehicleId": "46adf982-4e41-431b-833a-dfa89b484c71",
+        "socStart": 20,
+        "socEnd": 80,
+        "startTimeMinutes": 540,
+        "tariffIds": [],
+        "maxMonthlyFees": 0,
+        "language": "en"
+      }
+    },
+    {
+      "path": "/api/planning-operations",
+      "body": {
+        "root": {
+          "quoteToken": "xF3TtLb7NhN1ANlsJ7hRTFBVrhIgyXH_",
+          "routeId": "test-only-fuel-road-21"
+        },
+        "binding": {
+          "settings": {
+            "routeId": "paris-barcelona",
+            "origin": "Paris",
+            "destination": "Barcelona",
+            "departureDate": "2026-10-06",
+            "dataMode": "demo",
+            "party": {
+              "adults": 2,
+              "children": 0,
+              "rooms": 1
+            },
+            "vehicle": {
+              "kind": "ev",
+              "consumptionPer100": 18,
+              "fuelPriceCentsPerUnit": 58,
+              "startingEnergyPercent": 80
+            },
+            "preferences": {
+              "totalBudgetCents": 50000,
+              "maxDailyDrivingHours": 6,
+              "maxContinuousDrivingMinutes": 150,
+              "overnightBudgetCents": 14000,
+              "foodPreferences": [],
+              "requiredAmenities": [],
+              "requireEvCharging": false
+            },
+            "selectedStays": []
+          },
+          "schedule": {
+            "version": 1,
+            "timeZone": "Europe/Paris",
+            "departureTime": "08:00",
+            "stops": [
+              {
+                "stopId": "fcdb2ac1-ae52-4403-8560-765c48454beb",
+                "breakMinutes": 15,
+                "nextDepartureLocal": null,
+                "activitySeconds": 1800
+              }
+            ]
+          },
+          "energyDraft": {
+            "capacity": "50",
+            "initial": "20",
+            "reserve": "3",
+            "consumption": "10",
+            "minimum": "5",
+            "timeValue": "10",
+            "maxExtra": "",
+            "inventoryPrice": "",
+            "mode": "equal-inventory",
+            "joint": true,
+            "priorContinuous": "0",
+            "priorDaily": "0",
+            "minimumBreak": "15",
+            "minimumOvernight": "480",
+            "destinationWindow": {
+              "required": false,
+              "earliest": "",
+              "latest": "",
+              "allowWait": false,
+              "open": false
+            },
+            "stops": [
+              {
+                "id": "fcdb2ac1-ae52-4403-8560-765c48454beb",
+                "pause": "",
+                "rest": "",
+                "cost": "1.25",
+                "required": true,
+                "window": {
+                  "required": false,
+                  "earliest": "",
+                  "latest": "",
+                  "allowWait": false,
+                  "open": false
+                },
+                "pointIdentity": "{\"label\":\"TEST ONLY — Charging garden · TEST ONLY — 1 charging avenue · Fixture town\",\"coordinates\":[4.813,45.46]}",
+                "pointVersion": 1,
+                "stopKind": "break"
+              }
+            ]
+          },
+          "mealsPolicy": {
+            "version": 1,
+            "minimumMinutes": 30,
+            "lunch": {
+              "mode": "suggest",
+              "start": "12:00",
+              "end": "14:00"
+            },
+            "dinner": {
+              "mode": "suggest",
+              "start": "19:00",
+              "end": "21:00"
+            }
+          },
+          "guestNationality": "",
+          "childAges": [],
+          "nightDepartures": null,
+          "options": {
+            "tripMeals": {
+              "version": 1,
+              "meals": []
+            },
+            "generate": true,
+            "stays": false,
+            "energy": false,
+            "meals": false,
+            "fuelPlan": false,
+            "evPlan": false,
+            "fuelGrade": null,
+            "chargingFilters": {
+              "connector": "any",
+              "minPowerKw": 0
+            },
+            "fuelDeclaration": null,
+            "evDeclaration": null,
+            "nightDeclarations": null
+          }
+        },
+        "attemptId": "EnDTSp_iObiViQY5O8I5DE6j7lOrmEn3"
+      }
+    },
+    {
+      "path": "/api/itinerary-comparison",
+      "body": {
+        "candidates": [
+          {
+            "id": "easy-c7b31744-02b8-4b76-afd9-1eaeec1a9f66",
+            "journey": {
+              "energy": {
+                "quoteToken": "xF3TtLb7NhN1ANlsJ7hRTFBVrhIgyXH_",
+                "routeIds": [
+                  "test-only-fuel-road-21"
+                ],
+                "vehicle": {
+                  "kind": "ev",
+                  "capacityMilliUnits": 50000,
+                  "initialMilliUnits": 20000,
+                  "reserveMilliUnits": 3000,
+                  "consumptionMilliUnitsPer100Km": 10000
+                },
+                "stops": [
+                  {
+                    "id": "fcdb2ac1-ae52-4403-8560-765c48454beb",
+                    "elapsedSeconds": 0,
+                    "energyRequired": true,
+                    "point": {
+                      "label": "TEST ONLY — Charging garden · TEST ONLY — 1 charging avenue · Fixture town",
+                      "coordinates": [
+                        4.813,
+                        45.46
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": 125
+                      }
+                    ],
+                    "energyOffers": [
+                      {
+                        "id": "manual-1",
+                        "purchaseMilliUnits": 30000,
+                        "fromMilliUnits": 10000,
+                        "durationSeconds": 1800,
+                        "costCents": null,
+                        "unknownComponents": []
+                      }
+                    ]
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "equal-inventory",
+                  "inventoryPriceMilliEurosPerUnit": null
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null,
+                  "maxCashCostCents": 50000
+                },
+                "evSessions": [
+                  {
+                    "stopId": "fcdb2ac1-ae52-4403-8560-765c48454beb",
+                    "offerId": "manual-1",
+                    "sessionToken": "pQV8wBJ7svRygNL8BmEY6saCBpsuhcMf",
+                    "tariffId": "c6adf982-4e41-431b-833a-dfa89b484c71",
+                    "plug": "ccs",
+                    "powerKw": 150,
+                    "vehicleId": "46adf982-4e41-431b-833a-dfa89b484c71",
+                    "compatible": true,
+                    "eligible": true,
+                    "extraCostCents": 250
+                  }
+                ]
+              },
+              "context": {
+                "departureDate": "2026-10-06",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "08:00",
+                  "stops": [
+                    {
+                      "stopId": "fcdb2ac1-ae52-4403-8560-765c48454beb",
+                      "breakMinutes": 15,
+                      "nextDepartureLocal": null,
+                      "activitySeconds": 1800
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 2,
+                  "children": 0,
+                  "rooms": 1
+                },
+                "stops": [
+                  {
+                    "id": "fcdb2ac1-ae52-4403-8560-765c48454beb",
+                    "point": {
+                      "label": "TEST ONLY — Charging garden · TEST ONLY — 1 charging avenue · Fixture town",
+                      "coordinates": [
+                        4.813,
+                        45.46
+                      ]
+                    },
+                    "kind": "break",
+                    "reservation": "planned",
+                    "checkin": null,
+                    "checkout": null,
+                    "phone": null,
+                    "sourceUrl": "https://odre.opendatasoft.com/explore/dataset/bornes-irve/",
+                    "party": null
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "fcdb2ac1-ae52-4403-8560-765c48454beb",
+                    "seconds": 900
+                  }
+                ],
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "fcdb2ac1-ae52-4403-8560-765c48454beb",
+                      "required": false,
+                      "earliestLocal": null,
+                      "latestLocal": null,
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": false,
+                    "earliestLocal": null,
+                    "latestLocal": null,
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [],
+            "tolls": "unknown"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/planning-operations/retire",
+      "body": {}
+    },
+    {
+      "path": "/api/google-venues/prepare",
+      "body": {
+        "namespace": "charging-irve",
+        "id": "test-only-charging-0",
+        "name": "TEST ONLY — Charging garden",
+        "address": "TEST ONLY — 1 charging avenue",
+        "coordinates": [
+          4.813,
+          45.46
+        ]
+      }
+    },
+    {
+      "path": "/api/trip-stops",
+      "body": {
+        "quoteToken": "xF3TtLb7NhN1ANlsJ7hRTFBVrhIgyXH_",
+        "routeId": "test-only-fuel-road-21",
+        "maxDailyDrivingHours": 6,
+        "departureDate": "2026-10-06"
+      }
+    },
+    {
+      "path": "/api/geocode",
+      "body": null
+    },
+    {
+      "path": "/api/geocode",
+      "body": null
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        }
+      }
+    },
+    {
+      "path": "/api/trip-stops",
+      "body": {
+        "quoteToken": "j0971RZHKfR8v7pF6fPyLa_3ogJZJLiy",
+        "routeId": "test-only-fuel-road-22",
+        "maxDailyDrivingHours": 6,
+        "departureDate": "2026-10-06"
+      }
+    },
+    {
+      "path": "/api/planning-operations",
+      "body": {
+        "root": {
+          "quoteToken": "j0971RZHKfR8v7pF6fPyLa_3ogJZJLiy",
+          "routeId": "test-only-fuel-road-22"
+        },
+        "binding": {
+          "settings": {
+            "routeId": "paris-barcelona",
+            "origin": "Paris",
+            "destination": "Barcelona",
+            "departureDate": "2026-10-06",
+            "dataMode": "demo",
+            "party": {
+              "adults": 2,
+              "children": 0,
+              "rooms": 1
+            },
+            "vehicle": {
+              "kind": "petrol",
+              "consumptionPer100": 6.5,
+              "fuelPriceCentsPerUnit": 190,
+              "startingEnergyPercent": 80
+            },
+            "preferences": {
+              "totalBudgetCents": 50000,
+              "maxDailyDrivingHours": 6,
+              "maxContinuousDrivingMinutes": 150,
+              "overnightBudgetCents": 14000,
+              "foodPreferences": [],
+              "requiredAmenities": [],
+              "requireEvCharging": false
+            },
+            "selectedStays": []
+          },
+          "schedule": {
+            "version": 1,
+            "timeZone": "Europe/Paris",
+            "departureTime": "10:30",
+            "stops": []
+          },
+          "energyDraft": {
+            "capacity": "100",
+            "initial": "80",
+            "reserve": "1",
+            "consumption": "6",
+            "minimum": "5",
+            "timeValue": "10",
+            "maxExtra": "",
+            "inventoryPrice": "",
+            "mode": "equal-inventory",
+            "joint": true,
+            "priorContinuous": "0",
+            "priorDaily": "0",
+            "minimumBreak": "15",
+            "minimumOvernight": "480",
+            "destinationWindow": {
+              "required": false,
+              "earliest": "",
+              "latest": "",
+              "allowWait": false,
+              "open": false
+            },
+            "stops": []
+          },
+          "mealsPolicy": {
+            "version": 1,
+            "minimumMinutes": 30,
+            "lunch": {
+              "mode": "suggest",
+              "start": "12:00",
+              "end": "14:00"
+            },
+            "dinner": {
+              "mode": "suggest",
+              "start": "19:00",
+              "end": "21:00"
+            }
+          },
+          "guestNationality": "",
+          "childAges": [],
+          "nightDepartures": null,
+          "options": {
+            "tripMeals": {
+              "version": 1,
+              "meals": []
+            },
+            "generate": true,
+            "stays": false,
+            "energy": false,
+            "meals": true,
+            "fuelPlan": false,
+            "evPlan": false,
+            "fuelGrade": "E10",
+            "chargingFilters": {
+              "connector": "any",
+              "minPowerKw": 0
+            },
+            "fuelDeclaration": null,
+            "evDeclaration": null,
+            "nightDeclarations": null
+          }
+        },
+        "attemptId": "r2YgI1iA08XbJgi63bqgCaM4JdzZLJac"
+      }
+    },
+    {
+      "path": "/api/meal-corridor/batch",
+      "body": {
+        "quoteToken": "j0971RZHKfR8v7pF6fPyLa_3ogJZJLiy",
+        "routeId": "test-only-fuel-road-22",
+        "context": {
+          "departureDate": "2026-10-06",
+          "schedule": {
+            "version": 1,
+            "timeZone": "Europe/Paris",
+            "departureTime": "10:30",
+            "stops": []
+          },
+          "stops": [],
+          "mealPreferences": {
+            "version": 1,
+            "minimumMinutes": 30,
+            "lunch": {
+              "mode": "suggest",
+              "start": "12:00",
+              "end": "14:00"
+            },
+            "dinner": {
+              "mode": "suggest",
+              "start": "19:00",
+              "end": "21:00"
+            }
+          }
+        },
+        "meals": {
+          "version": 1,
+          "meals": []
+        },
+        "radiusMeters": 1000
+      }
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Sample 22 Restaurant · TEST ONLY — 20 food avenue",
+            "coordinates": [
+              4.79718574236338,
+              45.2222579416328
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Sample 23 Restaurant · TEST ONLY — 20 food avenue",
+            "coordinates": [
+              4.810107196435925,
+              45.40300676692671
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Sample 24 Restaurant · TEST ONLY — 20 food avenue",
+            "coordinates": [
+              4.784346187690465,
+              45.041507668581765
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/itinerary-comparison",
+      "body": {
+        "candidates": [
+          {
+            "id": "easy-d71a6369-f8cb-4ef8-a915-f773c49b7a67",
+            "journey": {
+              "energy": {
+                "quoteToken": "Apnw-i0-KmvL68_Huy3yT_7JmJ8Dfw5H",
+                "routeIds": [
+                  "test-only-fuel-road-23"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 100000,
+                  "initialMilliUnits": 80000,
+                  "reserveMilliUnits": 1000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "easy-meal-34090e59-ebbf-4aff-9fd2-88281df5c979",
+                    "elapsedSeconds": 0,
+                    "energyRequired": false,
+                    "point": {
+                      "label": "TEST ONLY — Sample 22 Restaurant · TEST ONLY — 20 food avenue",
+                      "coordinates": [
+                        4.79718574236338,
+                        45.2222579416328
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": null
+                      }
+                    ],
+                    "energyOffers": []
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "equal-inventory",
+                  "inventoryPriceMilliEurosPerUnit": null
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null,
+                  "maxCashCostCents": 50000
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-06",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "10:30",
+                  "stops": [
+                    {
+                      "stopId": "easy-meal-34090e59-ebbf-4aff-9fd2-88281df5c979",
+                      "breakMinutes": 30,
+                      "nextDepartureLocal": null
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 2,
+                  "children": 0,
+                  "rooms": 1
+                },
+                "stops": [
+                  {
+                    "id": "easy-meal-34090e59-ebbf-4aff-9fd2-88281df5c979",
+                    "point": {
+                      "label": "TEST ONLY — Sample 22 Restaurant · TEST ONLY — 20 food avenue",
+                      "coordinates": [
+                        4.79718574236338,
+                        45.2222579416328
+                      ]
+                    },
+                    "kind": "break",
+                    "reservation": "planned",
+                    "checkin": null,
+                    "checkout": null,
+                    "phone": "+33400000003",
+                    "sourceUrl": "https://www.openstreetmap.org/node/7220",
+                    "party": null
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "easy-meal-34090e59-ebbf-4aff-9fd2-88281df5c979",
+                    "seconds": 1800
+                  }
+                ],
+                "meals": {
+                  "version": 1,
+                  "meals": [
+                    {
+                      "stopId": "easy-meal-34090e59-ebbf-4aff-9fd2-88281df5c979",
+                      "point": {
+                        "label": "TEST ONLY — Sample 22 Restaurant · TEST ONLY — 20 food avenue",
+                        "coordinates": [
+                          4.79718574236338,
+                          45.2222579416328
+                        ]
+                      },
+                      "intent": {
+                        "meal": "lunch",
+                        "localDate": "2026-10-06",
+                        "timeZone": "Europe/Paris",
+                        "start": "12:00",
+                        "end": "14:00",
+                        "minimumMinutes": 30
+                      }
+                    }
+                  ]
+                },
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "easy-meal-34090e59-ebbf-4aff-9fd2-88281df5c979",
+                      "required": false,
+                      "earliestLocal": null,
+                      "latestLocal": null,
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": false,
+                    "earliestLocal": null,
+                    "latestLocal": null,
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [],
+            "tolls": "unknown"
+          },
+          {
+            "id": "easy-3606f2fb-d670-49b2-a709-06d77441b113",
+            "journey": {
+              "energy": {
+                "quoteToken": "VxMRurwCWV9o_aV7F282tO7fT_h7KMql",
+                "routeIds": [
+                  "test-only-fuel-road-24"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 100000,
+                  "initialMilliUnits": 80000,
+                  "reserveMilliUnits": 1000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "easy-meal-34090e59-ebbf-4aff-9fd2-88281df5c979",
+                    "elapsedSeconds": 0,
+                    "energyRequired": false,
+                    "point": {
+                      "label": "TEST ONLY — Sample 23 Restaurant · TEST ONLY — 20 food avenue",
+                      "coordinates": [
+                        4.810107196435925,
+                        45.40300676692671
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": null
+                      }
+                    ],
+                    "energyOffers": []
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "equal-inventory",
+                  "inventoryPriceMilliEurosPerUnit": null
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null,
+                  "maxCashCostCents": 50000
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-06",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "10:30",
+                  "stops": [
+                    {
+                      "stopId": "easy-meal-34090e59-ebbf-4aff-9fd2-88281df5c979",
+                      "breakMinutes": 30,
+                      "nextDepartureLocal": null
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 2,
+                  "children": 0,
+                  "rooms": 1
+                },
+                "stops": [
+                  {
+                    "id": "easy-meal-34090e59-ebbf-4aff-9fd2-88281df5c979",
+                    "point": {
+                      "label": "TEST ONLY — Sample 23 Restaurant · TEST ONLY — 20 food avenue",
+                      "coordinates": [
+                        4.810107196435925,
+                        45.40300676692671
+                      ]
+                    },
+                    "kind": "break",
+                    "reservation": "planned",
+                    "checkin": null,
+                    "checkout": null,
+                    "phone": "+33400000003",
+                    "sourceUrl": "https://www.openstreetmap.org/node/7230",
+                    "party": null
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "easy-meal-34090e59-ebbf-4aff-9fd2-88281df5c979",
+                    "seconds": 1800
+                  }
+                ],
+                "meals": {
+                  "version": 1,
+                  "meals": [
+                    {
+                      "stopId": "easy-meal-34090e59-ebbf-4aff-9fd2-88281df5c979",
+                      "point": {
+                        "label": "TEST ONLY — Sample 23 Restaurant · TEST ONLY — 20 food avenue",
+                        "coordinates": [
+                          4.810107196435925,
+                          45.40300676692671
+                        ]
+                      },
+                      "intent": {
+                        "meal": "lunch",
+                        "localDate": "2026-10-06",
+                        "timeZone": "Europe/Paris",
+                        "start": "12:00",
+                        "end": "14:00",
+                        "minimumMinutes": 30
+                      }
+                    }
+                  ]
+                },
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "easy-meal-34090e59-ebbf-4aff-9fd2-88281df5c979",
+                      "required": false,
+                      "earliestLocal": null,
+                      "latestLocal": null,
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": false,
+                    "earliestLocal": null,
+                    "latestLocal": null,
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [],
+            "tolls": "unknown"
+          },
+          {
+            "id": "easy-e5a52217-2ca7-4fb4-9ff5-b16c02bdcb6d",
+            "journey": {
+              "energy": {
+                "quoteToken": "F91uYYh2GUrujgUsLGQTuI6gNZjT9Yej",
+                "routeIds": [
+                  "test-only-fuel-road-25"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 100000,
+                  "initialMilliUnits": 80000,
+                  "reserveMilliUnits": 1000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "easy-meal-34090e59-ebbf-4aff-9fd2-88281df5c979",
+                    "elapsedSeconds": 0,
+                    "energyRequired": false,
+                    "point": {
+                      "label": "TEST ONLY — Sample 24 Restaurant · TEST ONLY — 20 food avenue",
+                      "coordinates": [
+                        4.784346187690465,
+                        45.041507668581765
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": null
+                      }
+                    ],
+                    "energyOffers": []
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "equal-inventory",
+                  "inventoryPriceMilliEurosPerUnit": null
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null,
+                  "maxCashCostCents": 50000
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-06",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "10:30",
+                  "stops": [
+                    {
+                      "stopId": "easy-meal-34090e59-ebbf-4aff-9fd2-88281df5c979",
+                      "breakMinutes": 30,
+                      "nextDepartureLocal": null
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 2,
+                  "children": 0,
+                  "rooms": 1
+                },
+                "stops": [
+                  {
+                    "id": "easy-meal-34090e59-ebbf-4aff-9fd2-88281df5c979",
+                    "point": {
+                      "label": "TEST ONLY — Sample 24 Restaurant · TEST ONLY — 20 food avenue",
+                      "coordinates": [
+                        4.784346187690465,
+                        45.041507668581765
+                      ]
+                    },
+                    "kind": "break",
+                    "reservation": "planned",
+                    "checkin": null,
+                    "checkout": null,
+                    "phone": "+33400000003",
+                    "sourceUrl": "https://www.openstreetmap.org/node/7240",
+                    "party": null
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "easy-meal-34090e59-ebbf-4aff-9fd2-88281df5c979",
+                    "seconds": 1800
+                  }
+                ],
+                "meals": {
+                  "version": 1,
+                  "meals": [
+                    {
+                      "stopId": "easy-meal-34090e59-ebbf-4aff-9fd2-88281df5c979",
+                      "point": {
+                        "label": "TEST ONLY — Sample 24 Restaurant · TEST ONLY — 20 food avenue",
+                        "coordinates": [
+                          4.784346187690465,
+                          45.041507668581765
+                        ]
+                      },
+                      "intent": {
+                        "meal": "lunch",
+                        "localDate": "2026-10-06",
+                        "timeZone": "Europe/Paris",
+                        "start": "12:00",
+                        "end": "14:00",
+                        "minimumMinutes": 30
+                      }
+                    }
+                  ]
+                },
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "easy-meal-34090e59-ebbf-4aff-9fd2-88281df5c979",
+                      "required": false,
+                      "earliestLocal": null,
+                      "latestLocal": null,
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": false,
+                    "earliestLocal": null,
+                    "latestLocal": null,
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [],
+            "tolls": "unknown"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/planning-operations/retire",
+      "body": {}
+    },
+    {
+      "path": "/api/google-venues/prepare",
+      "body": {
+        "namespace": "restaurant-osm",
+        "id": "osm-node-7220",
+        "name": "TEST ONLY — Sample 22 Restaurant",
+        "address": "TEST ONLY — 20 food avenue",
+        "coordinates": [
+          4.79718574236338,
+          45.2222579416328
+        ]
+      }
+    },
+    {
+      "path": "/api/trip-stops",
+      "body": {
+        "quoteToken": "j0971RZHKfR8v7pF6fPyLa_3ogJZJLiy",
+        "routeId": "test-only-fuel-road-22",
+        "maxDailyDrivingHours": 6,
+        "departureDate": "2026-10-06"
+      }
+    },
+    {
+      "path": "/api/geocode",
+      "body": null
+    },
+    {
+      "path": "/api/geocode",
+      "body": null
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        }
+      }
+    },
+    {
+      "path": "/api/trip-stops",
+      "body": {
+        "quoteToken": "PWJa1K6ItETmfX2YVpHA6czaQ5g9Inya",
+        "routeId": "test-only-fuel-road-26",
+        "maxDailyDrivingHours": 6,
+        "departureDate": "2026-10-06"
+      }
+    },
+    {
+      "path": "/api/planning-operations",
+      "body": {
+        "root": {
+          "quoteToken": "PWJa1K6ItETmfX2YVpHA6czaQ5g9Inya",
+          "routeId": "test-only-fuel-road-26"
+        },
+        "binding": {
+          "settings": {
+            "routeId": "paris-barcelona",
+            "origin": "Paris",
+            "destination": "Barcelona",
+            "departureDate": "2026-10-06",
+            "dataMode": "demo",
+            "party": {
+              "adults": 2,
+              "children": 0,
+              "rooms": 1
+            },
+            "vehicle": {
+              "kind": "petrol",
+              "consumptionPer100": 6.5,
+              "fuelPriceCentsPerUnit": 190,
+              "startingEnergyPercent": 80
+            },
+            "preferences": {
+              "totalBudgetCents": 50000,
+              "maxDailyDrivingHours": 6,
+              "maxContinuousDrivingMinutes": 150,
+              "overnightBudgetCents": 14000,
+              "foodPreferences": [],
+              "requiredAmenities": [],
+              "requireEvCharging": false
+            },
+            "selectedStays": []
+          },
+          "schedule": {
+            "version": 1,
+            "timeZone": "Europe/Paris",
+            "departureTime": "10:30",
+            "stops": []
+          },
+          "energyDraft": {
+            "capacity": "100",
+            "initial": "80",
+            "reserve": "1",
+            "consumption": "6",
+            "minimum": "5",
+            "timeValue": "10",
+            "maxExtra": "",
+            "inventoryPrice": "",
+            "mode": "equal-inventory",
+            "joint": true,
+            "priorContinuous": "0",
+            "priorDaily": "0",
+            "minimumBreak": "15",
+            "minimumOvernight": "480",
+            "destinationWindow": {
+              "required": false,
+              "earliest": "",
+              "latest": "",
+              "allowWait": false,
+              "open": false
+            },
+            "stops": []
+          },
+          "mealsPolicy": {
+            "version": 1,
+            "minimumMinutes": 30,
+            "lunch": {
+              "mode": "suggest",
+              "start": "12:00",
+              "end": "14:00"
+            },
+            "dinner": {
+              "mode": "suggest",
+              "start": "19:00",
+              "end": "21:00"
+            }
+          },
+          "guestNationality": "",
+          "childAges": [],
+          "nightDepartures": null,
+          "options": {
+            "tripMeals": {
+              "version": 1,
+              "meals": []
+            },
+            "generate": true,
+            "stays": false,
+            "energy": false,
+            "meals": true,
+            "fuelPlan": false,
+            "evPlan": false,
+            "fuelGrade": "E10",
+            "chargingFilters": {
+              "connector": "any",
+              "minPowerKw": 0
+            },
+            "fuelDeclaration": null,
+            "evDeclaration": null,
+            "nightDeclarations": null
+          }
+        },
+        "attemptId": "2oNLoPTrJ4nyYNQGXkuQM9yJCpkWIH31"
+      }
+    },
+    {
+      "path": "/api/meal-corridor/batch",
+      "body": {
+        "quoteToken": "PWJa1K6ItETmfX2YVpHA6czaQ5g9Inya",
+        "routeId": "test-only-fuel-road-26",
+        "context": {
+          "departureDate": "2026-10-06",
+          "schedule": {
+            "version": 1,
+            "timeZone": "Europe/Paris",
+            "departureTime": "10:30",
+            "stops": []
+          },
+          "stops": [],
+          "mealPreferences": {
+            "version": 1,
+            "minimumMinutes": 30,
+            "lunch": {
+              "mode": "suggest",
+              "start": "12:00",
+              "end": "14:00"
+            },
+            "dinner": {
+              "mode": "suggest",
+              "start": "19:00",
+              "end": "21:00"
+            }
+          }
+        },
+        "meals": {
+          "version": 1,
+          "meals": []
+        },
+        "radiusMeters": 1000
+      }
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Sample 25 Restaurant · TEST ONLY — 20 food avenue",
+            "coordinates": [
+              4.79718574236338,
+              45.2222579416328
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Sample 26 Restaurant · TEST ONLY — 20 food avenue",
+            "coordinates": [
+              4.810107196435925,
+              45.40300676692671
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Sample 27 Restaurant · TEST ONLY — 20 food avenue",
+            "coordinates": [
+              4.784346187690465,
+              45.041507668581765
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/itinerary-comparison",
+      "body": {
+        "candidates": [
+          {
+            "id": "easy-07f7bbf2-7ad9-47d6-8048-bc935e4dba1a",
+            "journey": {
+              "energy": {
+                "quoteToken": "AnIHTzJJuHgw6Yw6Ie96BD9OedvWXnGf",
+                "routeIds": [
+                  "test-only-fuel-road-27"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 100000,
+                  "initialMilliUnits": 80000,
+                  "reserveMilliUnits": 1000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "easy-meal-71e070e1-8c1d-45d2-b364-37b3ac7e5991",
+                    "elapsedSeconds": 0,
+                    "energyRequired": false,
+                    "point": {
+                      "label": "TEST ONLY — Sample 25 Restaurant · TEST ONLY — 20 food avenue",
+                      "coordinates": [
+                        4.79718574236338,
+                        45.2222579416328
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": null
+                      }
+                    ],
+                    "energyOffers": []
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "equal-inventory",
+                  "inventoryPriceMilliEurosPerUnit": null
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null,
+                  "maxCashCostCents": 50000
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-06",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "10:30",
+                  "stops": [
+                    {
+                      "stopId": "easy-meal-71e070e1-8c1d-45d2-b364-37b3ac7e5991",
+                      "breakMinutes": 30,
+                      "nextDepartureLocal": null
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 2,
+                  "children": 0,
+                  "rooms": 1
+                },
+                "stops": [
+                  {
+                    "id": "easy-meal-71e070e1-8c1d-45d2-b364-37b3ac7e5991",
+                    "point": {
+                      "label": "TEST ONLY — Sample 25 Restaurant · TEST ONLY — 20 food avenue",
+                      "coordinates": [
+                        4.79718574236338,
+                        45.2222579416328
+                      ]
+                    },
+                    "kind": "break",
+                    "reservation": "planned",
+                    "checkin": null,
+                    "checkout": null,
+                    "phone": "+33400000003",
+                    "sourceUrl": "https://www.openstreetmap.org/node/7250",
+                    "party": null
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "easy-meal-71e070e1-8c1d-45d2-b364-37b3ac7e5991",
+                    "seconds": 1800
+                  }
+                ],
+                "meals": {
+                  "version": 1,
+                  "meals": [
+                    {
+                      "stopId": "easy-meal-71e070e1-8c1d-45d2-b364-37b3ac7e5991",
+                      "point": {
+                        "label": "TEST ONLY — Sample 25 Restaurant · TEST ONLY — 20 food avenue",
+                        "coordinates": [
+                          4.79718574236338,
+                          45.2222579416328
+                        ]
+                      },
+                      "intent": {
+                        "meal": "lunch",
+                        "localDate": "2026-10-06",
+                        "timeZone": "Europe/Paris",
+                        "start": "12:00",
+                        "end": "14:00",
+                        "minimumMinutes": 30
+                      }
+                    }
+                  ]
+                },
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "easy-meal-71e070e1-8c1d-45d2-b364-37b3ac7e5991",
+                      "required": false,
+                      "earliestLocal": null,
+                      "latestLocal": null,
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": false,
+                    "earliestLocal": null,
+                    "latestLocal": null,
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [],
+            "tolls": "unknown"
+          },
+          {
+            "id": "easy-4f928706-b94a-4b0c-b9e5-588b719b9e15",
+            "journey": {
+              "energy": {
+                "quoteToken": "TIVP80gb_W2dmaR3ntLXOx8Wjj1Jg01M",
+                "routeIds": [
+                  "test-only-fuel-road-28"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 100000,
+                  "initialMilliUnits": 80000,
+                  "reserveMilliUnits": 1000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "easy-meal-71e070e1-8c1d-45d2-b364-37b3ac7e5991",
+                    "elapsedSeconds": 0,
+                    "energyRequired": false,
+                    "point": {
+                      "label": "TEST ONLY — Sample 26 Restaurant · TEST ONLY — 20 food avenue",
+                      "coordinates": [
+                        4.810107196435925,
+                        45.40300676692671
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": null
+                      }
+                    ],
+                    "energyOffers": []
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "equal-inventory",
+                  "inventoryPriceMilliEurosPerUnit": null
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null,
+                  "maxCashCostCents": 50000
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-06",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "10:30",
+                  "stops": [
+                    {
+                      "stopId": "easy-meal-71e070e1-8c1d-45d2-b364-37b3ac7e5991",
+                      "breakMinutes": 30,
+                      "nextDepartureLocal": null
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 2,
+                  "children": 0,
+                  "rooms": 1
+                },
+                "stops": [
+                  {
+                    "id": "easy-meal-71e070e1-8c1d-45d2-b364-37b3ac7e5991",
+                    "point": {
+                      "label": "TEST ONLY — Sample 26 Restaurant · TEST ONLY — 20 food avenue",
+                      "coordinates": [
+                        4.810107196435925,
+                        45.40300676692671
+                      ]
+                    },
+                    "kind": "break",
+                    "reservation": "planned",
+                    "checkin": null,
+                    "checkout": null,
+                    "phone": "+33400000003",
+                    "sourceUrl": "https://www.openstreetmap.org/node/7260",
+                    "party": null
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "easy-meal-71e070e1-8c1d-45d2-b364-37b3ac7e5991",
+                    "seconds": 1800
+                  }
+                ],
+                "meals": {
+                  "version": 1,
+                  "meals": [
+                    {
+                      "stopId": "easy-meal-71e070e1-8c1d-45d2-b364-37b3ac7e5991",
+                      "point": {
+                        "label": "TEST ONLY — Sample 26 Restaurant · TEST ONLY — 20 food avenue",
+                        "coordinates": [
+                          4.810107196435925,
+                          45.40300676692671
+                        ]
+                      },
+                      "intent": {
+                        "meal": "lunch",
+                        "localDate": "2026-10-06",
+                        "timeZone": "Europe/Paris",
+                        "start": "12:00",
+                        "end": "14:00",
+                        "minimumMinutes": 30
+                      }
+                    }
+                  ]
+                },
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "easy-meal-71e070e1-8c1d-45d2-b364-37b3ac7e5991",
+                      "required": false,
+                      "earliestLocal": null,
+                      "latestLocal": null,
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": false,
+                    "earliestLocal": null,
+                    "latestLocal": null,
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [],
+            "tolls": "unknown"
+          },
+          {
+            "id": "easy-4260e0a1-4d01-4baf-b68f-08a776182291",
+            "journey": {
+              "energy": {
+                "quoteToken": "Oufxauunx8YCei2HnmWxC9KeBGKCuJ0d",
+                "routeIds": [
+                  "test-only-fuel-road-29"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 100000,
+                  "initialMilliUnits": 80000,
+                  "reserveMilliUnits": 1000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "easy-meal-71e070e1-8c1d-45d2-b364-37b3ac7e5991",
+                    "elapsedSeconds": 0,
+                    "energyRequired": false,
+                    "point": {
+                      "label": "TEST ONLY — Sample 27 Restaurant · TEST ONLY — 20 food avenue",
+                      "coordinates": [
+                        4.784346187690465,
+                        45.041507668581765
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": null
+                      }
+                    ],
+                    "energyOffers": []
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "equal-inventory",
+                  "inventoryPriceMilliEurosPerUnit": null
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null,
+                  "maxCashCostCents": 50000
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-06",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "10:30",
+                  "stops": [
+                    {
+                      "stopId": "easy-meal-71e070e1-8c1d-45d2-b364-37b3ac7e5991",
+                      "breakMinutes": 30,
+                      "nextDepartureLocal": null
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 2,
+                  "children": 0,
+                  "rooms": 1
+                },
+                "stops": [
+                  {
+                    "id": "easy-meal-71e070e1-8c1d-45d2-b364-37b3ac7e5991",
+                    "point": {
+                      "label": "TEST ONLY — Sample 27 Restaurant · TEST ONLY — 20 food avenue",
+                      "coordinates": [
+                        4.784346187690465,
+                        45.041507668581765
+                      ]
+                    },
+                    "kind": "break",
+                    "reservation": "planned",
+                    "checkin": null,
+                    "checkout": null,
+                    "phone": "+33400000003",
+                    "sourceUrl": "https://www.openstreetmap.org/node/7270",
+                    "party": null
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "easy-meal-71e070e1-8c1d-45d2-b364-37b3ac7e5991",
+                    "seconds": 1800
+                  }
+                ],
+                "meals": {
+                  "version": 1,
+                  "meals": [
+                    {
+                      "stopId": "easy-meal-71e070e1-8c1d-45d2-b364-37b3ac7e5991",
+                      "point": {
+                        "label": "TEST ONLY — Sample 27 Restaurant · TEST ONLY — 20 food avenue",
+                        "coordinates": [
+                          4.784346187690465,
+                          45.041507668581765
+                        ]
+                      },
+                      "intent": {
+                        "meal": "lunch",
+                        "localDate": "2026-10-06",
+                        "timeZone": "Europe/Paris",
+                        "start": "12:00",
+                        "end": "14:00",
+                        "minimumMinutes": 30
+                      }
+                    }
+                  ]
+                },
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "easy-meal-71e070e1-8c1d-45d2-b364-37b3ac7e5991",
+                      "required": false,
+                      "earliestLocal": null,
+                      "latestLocal": null,
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": false,
+                    "earliestLocal": null,
+                    "latestLocal": null,
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [],
+            "tolls": "unknown"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/planning-operations/retire",
+      "body": {}
+    },
+    {
+      "path": "/api/google-venues/prepare",
+      "body": {
+        "namespace": "restaurant-osm",
+        "id": "osm-node-7250",
+        "name": "TEST ONLY — Sample 25 Restaurant",
+        "address": "TEST ONLY — 20 food avenue",
+        "coordinates": [
+          4.79718574236338,
+          45.2222579416328
+        ]
+      }
+    },
+    {
+      "path": "/api/geocode",
+      "body": null
+    },
+    {
+      "path": "/api/geocode",
+      "body": null
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        }
+      }
+    },
+    {
+      "path": "/api/trip-stops",
+      "body": {
+        "quoteToken": "u8BUBqjnIykPFoV_N4vT5EtCGgaiTvJZ",
+        "routeId": "test-only-fuel-road-30",
+        "maxDailyDrivingHours": 6,
+        "departureDate": "2026-10-06"
+      }
+    },
+    {
+      "path": "/api/planning-operations",
+      "body": {
+        "root": {
+          "quoteToken": "u8BUBqjnIykPFoV_N4vT5EtCGgaiTvJZ",
+          "routeId": "test-only-fuel-road-30"
+        },
+        "binding": {
+          "settings": {
+            "routeId": "paris-barcelona",
+            "origin": "Paris",
+            "destination": "Barcelona",
+            "departureDate": "2026-10-06",
+            "dataMode": "demo",
+            "party": {
+              "adults": 2,
+              "children": 0,
+              "rooms": 1
+            },
+            "vehicle": {
+              "kind": "petrol",
+              "consumptionPer100": 6.5,
+              "fuelPriceCentsPerUnit": 190,
+              "startingEnergyPercent": 80
+            },
+            "preferences": {
+              "totalBudgetCents": 50000,
+              "maxDailyDrivingHours": 6,
+              "maxContinuousDrivingMinutes": 150,
+              "overnightBudgetCents": 14000,
+              "foodPreferences": [],
+              "requiredAmenities": [],
+              "requireEvCharging": false
+            },
+            "selectedStays": []
+          },
+          "schedule": {
+            "version": 1,
+            "timeZone": "Europe/Paris",
+            "departureTime": "10:30",
+            "stops": []
+          },
+          "energyDraft": {
+            "capacity": "100",
+            "initial": "80",
+            "reserve": "1",
+            "consumption": "6",
+            "minimum": "5",
+            "timeValue": "10",
+            "maxExtra": "",
+            "inventoryPrice": "",
+            "mode": "equal-inventory",
+            "joint": true,
+            "priorContinuous": "0",
+            "priorDaily": "0",
+            "minimumBreak": "15",
+            "minimumOvernight": "480",
+            "destinationWindow": {
+              "required": false,
+              "earliest": "",
+              "latest": "",
+              "allowWait": false,
+              "open": false
+            },
+            "stops": []
+          },
+          "mealsPolicy": {
+            "version": 1,
+            "minimumMinutes": 30,
+            "lunch": {
+              "mode": "suggest",
+              "start": "12:00",
+              "end": "14:00"
+            },
+            "dinner": {
+              "mode": "suggest",
+              "start": "19:00",
+              "end": "21:00"
+            }
+          },
+          "guestNationality": "",
+          "childAges": [],
+          "nightDepartures": null,
+          "options": {
+            "tripMeals": {
+              "version": 1,
+              "meals": []
+            },
+            "generate": true,
+            "stays": false,
+            "energy": false,
+            "meals": true,
+            "fuelPlan": false,
+            "evPlan": false,
+            "fuelGrade": "E10",
+            "chargingFilters": {
+              "connector": "any",
+              "minPowerKw": 0
+            },
+            "fuelDeclaration": null,
+            "evDeclaration": null,
+            "nightDeclarations": null
+          }
+        },
+        "attemptId": "-DJ7HcnCKSpK5qCyeAWgtQr62f8Y01ck"
+      }
+    },
+    {
+      "path": "/api/meal-corridor/batch",
+      "body": {
+        "quoteToken": "u8BUBqjnIykPFoV_N4vT5EtCGgaiTvJZ",
+        "routeId": "test-only-fuel-road-30",
+        "context": {
+          "departureDate": "2026-10-06",
+          "schedule": {
+            "version": 1,
+            "timeZone": "Europe/Paris",
+            "departureTime": "10:30",
+            "stops": []
+          },
+          "stops": [],
+          "mealPreferences": {
+            "version": 1,
+            "minimumMinutes": 30,
+            "lunch": {
+              "mode": "suggest",
+              "start": "12:00",
+              "end": "14:00"
+            },
+            "dinner": {
+              "mode": "suggest",
+              "start": "19:00",
+              "end": "21:00"
+            }
+          }
+        },
+        "meals": {
+          "version": 1,
+          "meals": []
+        },
+        "radiusMeters": 1000
+      }
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Sample 28 Restaurant · TEST ONLY — 20 food avenue",
+            "coordinates": [
+              4.79718574236338,
+              45.2222579416328
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Sample 29 Restaurant · TEST ONLY — 20 food avenue",
+            "coordinates": [
+              4.810107196435925,
+              45.40300676692671
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Sample 30 Restaurant · TEST ONLY — 20 food avenue",
+            "coordinates": [
+              4.784346187690465,
+              45.041507668581765
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/itinerary-comparison",
+      "body": {
+        "candidates": [
+          {
+            "id": "easy-a1d6dd29-c2d9-437e-820c-1db9f92532e3",
+            "journey": {
+              "energy": {
+                "quoteToken": "qDbeBkdQpvTgyc9fSdZkthPIVz4djKEf",
+                "routeIds": [
+                  "test-only-fuel-road-31"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 100000,
+                  "initialMilliUnits": 80000,
+                  "reserveMilliUnits": 1000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "easy-meal-9d3754d5-4398-48de-ac0f-aa67d640a2f8",
+                    "elapsedSeconds": 0,
+                    "energyRequired": false,
+                    "point": {
+                      "label": "TEST ONLY — Sample 28 Restaurant · TEST ONLY — 20 food avenue",
+                      "coordinates": [
+                        4.79718574236338,
+                        45.2222579416328
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": null
+                      }
+                    ],
+                    "energyOffers": []
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "equal-inventory",
+                  "inventoryPriceMilliEurosPerUnit": null
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null,
+                  "maxCashCostCents": 50000
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-06",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "10:30",
+                  "stops": [
+                    {
+                      "stopId": "easy-meal-9d3754d5-4398-48de-ac0f-aa67d640a2f8",
+                      "breakMinutes": 30,
+                      "nextDepartureLocal": null
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 2,
+                  "children": 0,
+                  "rooms": 1
+                },
+                "stops": [
+                  {
+                    "id": "easy-meal-9d3754d5-4398-48de-ac0f-aa67d640a2f8",
+                    "point": {
+                      "label": "TEST ONLY — Sample 28 Restaurant · TEST ONLY — 20 food avenue",
+                      "coordinates": [
+                        4.79718574236338,
+                        45.2222579416328
+                      ]
+                    },
+                    "kind": "break",
+                    "reservation": "planned",
+                    "checkin": null,
+                    "checkout": null,
+                    "phone": "+33400000003",
+                    "sourceUrl": "https://www.openstreetmap.org/node/7280",
+                    "party": null
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "easy-meal-9d3754d5-4398-48de-ac0f-aa67d640a2f8",
+                    "seconds": 1800
+                  }
+                ],
+                "meals": {
+                  "version": 1,
+                  "meals": [
+                    {
+                      "stopId": "easy-meal-9d3754d5-4398-48de-ac0f-aa67d640a2f8",
+                      "point": {
+                        "label": "TEST ONLY — Sample 28 Restaurant · TEST ONLY — 20 food avenue",
+                        "coordinates": [
+                          4.79718574236338,
+                          45.2222579416328
+                        ]
+                      },
+                      "intent": {
+                        "meal": "lunch",
+                        "localDate": "2026-10-06",
+                        "timeZone": "Europe/Paris",
+                        "start": "12:00",
+                        "end": "14:00",
+                        "minimumMinutes": 30
+                      }
+                    }
+                  ]
+                },
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "easy-meal-9d3754d5-4398-48de-ac0f-aa67d640a2f8",
+                      "required": false,
+                      "earliestLocal": null,
+                      "latestLocal": null,
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": false,
+                    "earliestLocal": null,
+                    "latestLocal": null,
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [],
+            "tolls": "unknown"
+          },
+          {
+            "id": "easy-961d9e33-45a4-45e3-b1b7-befc98ea55bb",
+            "journey": {
+              "energy": {
+                "quoteToken": "zskH88WvHOcib-5T5JtVeK90aHMhskC1",
+                "routeIds": [
+                  "test-only-fuel-road-32"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 100000,
+                  "initialMilliUnits": 80000,
+                  "reserveMilliUnits": 1000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "easy-meal-9d3754d5-4398-48de-ac0f-aa67d640a2f8",
+                    "elapsedSeconds": 0,
+                    "energyRequired": false,
+                    "point": {
+                      "label": "TEST ONLY — Sample 29 Restaurant · TEST ONLY — 20 food avenue",
+                      "coordinates": [
+                        4.810107196435925,
+                        45.40300676692671
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": null
+                      }
+                    ],
+                    "energyOffers": []
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "equal-inventory",
+                  "inventoryPriceMilliEurosPerUnit": null
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null,
+                  "maxCashCostCents": 50000
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-06",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "10:30",
+                  "stops": [
+                    {
+                      "stopId": "easy-meal-9d3754d5-4398-48de-ac0f-aa67d640a2f8",
+                      "breakMinutes": 30,
+                      "nextDepartureLocal": null
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 2,
+                  "children": 0,
+                  "rooms": 1
+                },
+                "stops": [
+                  {
+                    "id": "easy-meal-9d3754d5-4398-48de-ac0f-aa67d640a2f8",
+                    "point": {
+                      "label": "TEST ONLY — Sample 29 Restaurant · TEST ONLY — 20 food avenue",
+                      "coordinates": [
+                        4.810107196435925,
+                        45.40300676692671
+                      ]
+                    },
+                    "kind": "break",
+                    "reservation": "planned",
+                    "checkin": null,
+                    "checkout": null,
+                    "phone": "+33400000003",
+                    "sourceUrl": "https://www.openstreetmap.org/node/7290",
+                    "party": null
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "easy-meal-9d3754d5-4398-48de-ac0f-aa67d640a2f8",
+                    "seconds": 1800
+                  }
+                ],
+                "meals": {
+                  "version": 1,
+                  "meals": [
+                    {
+                      "stopId": "easy-meal-9d3754d5-4398-48de-ac0f-aa67d640a2f8",
+                      "point": {
+                        "label": "TEST ONLY — Sample 29 Restaurant · TEST ONLY — 20 food avenue",
+                        "coordinates": [
+                          4.810107196435925,
+                          45.40300676692671
+                        ]
+                      },
+                      "intent": {
+                        "meal": "lunch",
+                        "localDate": "2026-10-06",
+                        "timeZone": "Europe/Paris",
+                        "start": "12:00",
+                        "end": "14:00",
+                        "minimumMinutes": 30
+                      }
+                    }
+                  ]
+                },
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "easy-meal-9d3754d5-4398-48de-ac0f-aa67d640a2f8",
+                      "required": false,
+                      "earliestLocal": null,
+                      "latestLocal": null,
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": false,
+                    "earliestLocal": null,
+                    "latestLocal": null,
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [],
+            "tolls": "unknown"
+          },
+          {
+            "id": "easy-f1dc9137-8abe-4efb-a430-35324b0c55c3",
+            "journey": {
+              "energy": {
+                "quoteToken": "ZZdN4coTNV60JdHvDrnLYDqwT4lP9J40",
+                "routeIds": [
+                  "test-only-fuel-road-33"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 100000,
+                  "initialMilliUnits": 80000,
+                  "reserveMilliUnits": 1000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "easy-meal-9d3754d5-4398-48de-ac0f-aa67d640a2f8",
+                    "elapsedSeconds": 0,
+                    "energyRequired": false,
+                    "point": {
+                      "label": "TEST ONLY — Sample 30 Restaurant · TEST ONLY — 20 food avenue",
+                      "coordinates": [
+                        4.784346187690465,
+                        45.041507668581765
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": null
+                      }
+                    ],
+                    "energyOffers": []
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "equal-inventory",
+                  "inventoryPriceMilliEurosPerUnit": null
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null,
+                  "maxCashCostCents": 50000
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-06",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "10:30",
+                  "stops": [
+                    {
+                      "stopId": "easy-meal-9d3754d5-4398-48de-ac0f-aa67d640a2f8",
+                      "breakMinutes": 30,
+                      "nextDepartureLocal": null
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 2,
+                  "children": 0,
+                  "rooms": 1
+                },
+                "stops": [
+                  {
+                    "id": "easy-meal-9d3754d5-4398-48de-ac0f-aa67d640a2f8",
+                    "point": {
+                      "label": "TEST ONLY — Sample 30 Restaurant · TEST ONLY — 20 food avenue",
+                      "coordinates": [
+                        4.784346187690465,
+                        45.041507668581765
+                      ]
+                    },
+                    "kind": "break",
+                    "reservation": "planned",
+                    "checkin": null,
+                    "checkout": null,
+                    "phone": "+33400000003",
+                    "sourceUrl": "https://www.openstreetmap.org/node/7300",
+                    "party": null
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 21600,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "easy-meal-9d3754d5-4398-48de-ac0f-aa67d640a2f8",
+                    "seconds": 1800
+                  }
+                ],
+                "meals": {
+                  "version": 1,
+                  "meals": [
+                    {
+                      "stopId": "easy-meal-9d3754d5-4398-48de-ac0f-aa67d640a2f8",
+                      "point": {
+                        "label": "TEST ONLY — Sample 30 Restaurant · TEST ONLY — 20 food avenue",
+                        "coordinates": [
+                          4.784346187690465,
+                          45.041507668581765
+                        ]
+                      },
+                      "intent": {
+                        "meal": "lunch",
+                        "localDate": "2026-10-06",
+                        "timeZone": "Europe/Paris",
+                        "start": "12:00",
+                        "end": "14:00",
+                        "minimumMinutes": 30
+                      }
+                    }
+                  ]
+                },
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "easy-meal-9d3754d5-4398-48de-ac0f-aa67d640a2f8",
+                      "required": false,
+                      "earliestLocal": null,
+                      "latestLocal": null,
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": false,
+                    "earliestLocal": null,
+                    "latestLocal": null,
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [],
+            "tolls": "unknown"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/planning-operations/retire",
+      "body": {}
+    }
+  ],
+  "activeElement": "<summary data-easy-details-summary=\"easy-f1dc9137-8abe-4efb-a430-35324b0c55c3\"><svg class=\"icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"5\" cy=\"5\" r=\"2\"></circle><circle cx=\"19\" cy=\"19\" r=\"2\"></circle><path d=\"M7 5h8a4 4 0 0 1 0 8H9a4 4 0 0 0 0 8h8\"></path></svg><span>Itinerary &amp; details</span><svg class=\"icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"></path></svg></summary>",
+  "body": "Plan your journey\nmiloroute\n.\nEnjoy the in-between.\nFR\n14\nA\nB\n+\n−\n⌖\n\nSome map tiles are unavailable. Pins and roads remain visible.\n\n© IGN / Géoplateforme · Routes © OpenStreetMap contributors\nStays\nCharging\nFood\nFuel\nA good place to pause.\nYour road. Your rhythm.\nWhere are we off to?\nEasy\nCustomize\nStarting point\nTEST ONLY — Place Bellecour, Lyon\nDestination\nTEST ONLY — Allées provençales, Montélimar\nStart pin\nEnd pin\nTrip options\n6 h/day · Petrol\nFind routes\nSearch & privacy\nYour trip\nYour road ahead\nSave trip\nDestination\nTEST ONLY — Allées provençales, Montélimar\n\nPlanned arrival · 6 Oct 2026, 15:30\nNot a live ETA · trip time zone · Europe/Paris\n\n0 / 1 reached\nNavigate to next stop\nReached this stop\nWhole itinerary & road preview\nSources & estimates\nRoad option 1\n5h 00m\n160 km · estimated driving\nFastest estimate\nCosts unconfirmed\nYour road, with room to pause\n\n1 minimum driving day · Driving time ÷ daily limit · stops unplanned\n\nroad distance\n160 km\nestimated driving\n5h 00m\nStays\nUnconfirmed\nTolls / Energy consumed\nUnconfirmed\n\nNo stays or energy stops scheduled yet.\n\nProvider response: 2026-10-04T21:03:01.189Z · OSRM · FOSSGIS reference server ↗\n\nYour journey\nFull journey\n\nEstimated timing · no live traffic · Europe/Paris\n\nRecheck trip\nEdit trip\nEdit timing\nTue 6 Oct\nStart · 10:30\nTEST ONLY — Place Bellecour, Lyon\n5h 00 · 160 km\nDestination · 15:30\nTEST ONLY — Allées provençales, Montélimar\nTiming & sources\nStops\n1 pause to plan\n0/8\nCheck energy & timing\nStarting energy and driving history are trip-specific.\nFind stops for this trip\nStays, meals and energy in one search.\nTrip timing\nEstimated arrival · 6 Oct, 15:30\nDeparture\nStart time\nClock time zone\nParis · Europe/Paris\nMadrid · Europe/Madrid\nLondon · Europe/London\nUTC · UTC\n\nAll times use Paris · Europe/Paris\n\nEstimated arrival\n6 Oct, 15:30\nTotal elapsed\n5h 00\nDriving\n5h 00\n\nYour timings + road estimates · traffic, access and opening hours unconfirmed.\n\nClear timings\nMeals along the way\n1 · Europe/Paris\nMeal preferences\n\nAll meal windows use\nEurope/Paris\n\nLunch\n6 Oct 2026 · 12:00–14:00\n\nA food stop is still needed\n\nFind food along this leg\nExplore meal window\nChoose a food stop\n\nTiming fit only · food, access, hours and cost unconfirmed.\n\nFood near your stops\nFood along your meal window\nLunch · 6 Oct 2026\n12:00 · 2\n12:45 · 2\n13:30 · 2\n\n2 · Reported food places\n\nUp to three estimated areas · limited coverage\n\nLunch · 6 Oct 2026\n12:00–14:00 · Europe/Paris\n\nEstimated search area · 12:45\n\nApproximate search area\n\nMeal time · 30 min · Approximate position · entrance unverified\n\nSearch area\n0.5 km\n1 km\n2 km\nFind food options\nExplore meal window\n\nReported food places\n\nTEST ONLY — Sample 28 Restaurant\nRestaurant · 0.1 km · Straight-line distance\n\nTEST ONLY — 20 food avenue\n\nMapped point · entrance unverified\n\nDietary suitability unconfirmed · Rating unconfirmed\n\nHours unconfirmed\nGoogle details\nShow place\nCall\nGoogle reviews\nReview & compare detourOpenStreetMap source ↗\nTEST ONLY — Sample 28 Cafe\nCafé · 0.1 km · Straight-line distance\n\nTEST ONLY — 21 food avenue\n\nBuilding/area centre · entrance unverified\n\nDietary suitability unconfirmed · Rating unconfirmed\n\nHours unconfirmed\nGoogle details\nShow place\nGoogle reviews\nReview & compare detourOpenStreetMap source ↗\n\nLimited coverage · other places may exist\n\nExternal search · check the exact venue\n\n© OpenStreetMap contributors · ODbL\n\nPosition estimated from provider step times. Arrival, detour, opening, access, food and cost remain unconfirmed.\n\nAdd trip expenses\nWhole party · whole trip\n\nAdditional to fuel, stays, tolls and stop extras.\n\nEnergy & range\nYour tank, your assumptions\nCompare plans\n0/3\nDriving costs\nEUR\nConsumption\nL/100km\nEnergy price\n€/L\nValue of time\n€/h\nExtra minutes\nmin\nToll departure time · local\nToll payment\nCard / cash\nToll tag\n\nEditable consumption assumption and your energy price. Times come from the road preview.\n\nEstimate\nStay options\n—\nDay trip options\nKeep your stops. Compare energy choices.\nFind trip options\n\nTrip changed. Choose again.\n\nSelected energy choices · no hotel search\n\nStay a little longer\nConfirm directly\n\nPilot listings · route access and prices unconfirmed.\n\nCompare stays on this road\nStay shortlist · 0/3\nProperty photo unavailable\nProperty image · Hôtel Le Clos ↗\nHôtel Le Clos\n\nMontagny-lès-Beaune\n\nPrice & room availability unconfirmed\nCharging listed · confirm access\nDetails\nCompare this stay\nCall\nWebsite\nFind reviews on Google Maps\n\nRating unavailable · External search · check the exact venue. Ratings are not imported.\n\nProperty photo unavailable\nProperty image · Les Négociants ↗\nLes Négociants\n\nValence\n\nPrice & room availability unconfirmed\nDetails\nCompare this stay\nCall\nWebsite\nFind reviews on Google Maps\n\nRating unavailable · External search · check the exact venue. Ratings are not imported.\n\nProperty photo unavailable\nProperty image · Privilège Hôtel Eurociel ↗\nPrivilège Hôtel Eurociel\n\nMontpellier\n\nPrivilège Hôtel Eurociel\nPrice & room availability unconfirmed\nCharging listed · confirm access\nDetails\nCompare this stay\nCall\nWebsite\nFind reviews on Google Maps\n\nRating unavailable · External search · check the exact venue. Ratings are not imported.\n\nProperty photo unavailable\nHôtel La Résidence\n\nNarbonne\n\nPrice & room availability unconfirmed\nDetails\nCompare this stay\nCall\nWebsite\nFind reviews on Google Maps\n\nRating unavailable · External search · check the exact venue. Ratings are not imported.\n\nMy trip\nExplore\nSaved\nChoose your trip\nTEST ONLY — Place Bellecour, Lyon\nTEST ONLY — Allées provençales, Montélimar\n\n2 · 2026-10-06\n\nDraft 1\nDriving estimate\n5 h 00\nWith stops\n5 h 30\nKnown subtotal\n€0.00 + ?\n1\nStops\n0\nNights\n1\nMeals\n\nUnpriced meals, tolls and fees keep the full cost unconfirmed.\n\nReviewed vehicle · chosen energy offers kept.\n\nRange & driving checked\nItinerary & details\nTEST ONLY — Place Bellecour, Lyon\nTEST ONLY — Sample 28 Restaurant · TEST ONLY — 20 food avenue\n30 min\nGoogle details\nSource\nCall\nGoogle Maps reviews\nTEST ONLY — Allées provençales, Montélimar\nI checked these stop locations and opening hours\nApply this draft\nDraft 2\nDriving estimate\n5 h 00\nWith stops\n5 h 30\nKnown subtotal\n€0.00 + ?\n1\nStops\n0\nNights\n1\nMeals\n\nUnpriced meals, tolls and fees keep the full cost unconfirmed.\n\nReviewed vehicle · chosen energy offers kept.\n\nRange & driving checked\nItinerary & details\nTEST ONLY — Place Bellecour, Lyon\nTEST ONLY — Sample 29 Restaurant · TEST ONLY — 20 food avenue\n30 min\nGoogle details\nSource\nCall\nGoogle Maps reviews\nTEST ONLY — Allées provençales, Montélimar\nI checked these stop locations and opening hours\nApply this draft\nDraft 3\nDriving estimate\n5 h 00\nWith stops\n5 h 30\nKnown subtotal\n€0.00 + ?\n1\nStops\n0\nNights\n1\nMeals\n\nUnpriced meals, tolls and fees keep the full cost unconfirmed.\n\nReviewed vehicle · chosen energy offers kept.\n\nRange & driving checked\nItinerary & details\nTEST ONLY — Place Bellecour, Lyon\nTEST ONLY — Sample 30 Restaurant · TEST ONLY — 20 food avenue\n30 min\nGoogle details\nSource\nCall\nGoogle Maps reviews\nTEST ONLY — Allées provençales, Montélimar\nI checked these stop locations and opening hours\nApply this draft\n\nTrip drafts ready for your review\n\nEdit trip inputs\nCancel\n\nBounded search · no booking\n\nSources & limits\nTEST ONLY · synthetic suppliers · no booking/GPS"
+}

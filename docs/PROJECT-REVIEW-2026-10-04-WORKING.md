@@ -1,5 +1,7 @@
 # Miloroute review — delivered app and current working candidate
 
+**Historical snapshot:** the [current review](PROJECT-REVIEW.md) revalidates later candidate repairs and owns the current ordered queue. Failed receipts and source snapshots below remain unchanged.
+
 4 October 2026 · delivered base `e39e53b`; current uncommitted meal-batching candidate reviewed separately.
 
 **The direction is right. Keep the core as a road-trip and stop-planning companion, with established apps handling driving. The app has a substantial local foundation, but Easy is not yet proven simple for first-time travellers and the whole-trip cost/experience promise is not yet accepted. No production service has been deployed.**

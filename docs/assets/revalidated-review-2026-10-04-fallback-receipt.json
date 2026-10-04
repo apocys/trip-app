@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "createdAt": "2026-10-04T20:41:38.965302+00:00",
+  "scope": "bounded shared query-only meal fallback pacing",
+  "head": "070622be890d6d9938f2124044f9710aabc98036",
+  "sourceHashes": {
+    "server/meal-timetable.mjs": "acfe28ef2e568cd3028557ac6b1789c9134dabeff98adf0cd72a3b5b0b7ecd21",
+    "server/meal-corridor.mjs": "e424bd945c49be714ecaf30088e95481e8b63b6350d298a2dcf896a471ba939b",
+    "tests/meal-fallback-pacing.test.mjs": "6c86c12e8384fcc0ebc16a73330d8f6d95732607cc2f3888c8b2250694a74d74",
+    "tests/meal-work-hints.test.mjs": "25b7e0025fd9327dbaf8a195be5a12fe873661dd067f74a203c504d5c00a3fa6",
+    "tests/meal-road-prepared.test.mjs": "d22fc13bba82dd47db36ef768fb1933b44b4061ce23113cd9e3fb557df52920c"
+  },
+  "changes": [
+    "One existing lane stores finite source end timestamp and at most one physically pending unknown source promise; cancellation releases logical active but not unknown physical occupancy.",
+    "Unknown wrappers preserve conservative two-second spacing after physical completion across batches and single corridors; initial cooldown participates in unchanged cap and remaining-lifetime preflight.",
+    "Known cache/join/cold hints continue their authoritative provider pacing and bypass fallback padding; nonfinite declared spacing falls back to2000ms.",
+    "Existing batch options propagated into private corridor issuance; same authority validation preserved.",
+    "Legacy repeated warm-wrapper assertion adds the cross-call wait; prepared UI test now induces actual held physical provider busy rather than deliberately violating spacing."
+  ],
+  "verification": {
+    "initialRed": {
+      "command": "node --test tests/meal-fallback-pacing.test.mjs",
+      "exitCode": 1,
+      "tests": 6,
+      "pass": 1,
+      "fail": 5,
+      "note": "before source correction; the final held-source expectation was subsequently corrected to expect AbortError and one failure-cooldown regression added"
+    },
+    "finalComparatorRed": {
+      "command": "python3 work/meal-batch/fallback/replay-local-pacing-control.py && node --test work/meal-batch/fallback/local-pacing-control/tests/meal-fallback-pacing.test.mjs",
+      "exitCode": 1,
+      "tests": 7,
+      "pass": 1,
+      "fail": 6,
+      "note": "Exact final tests against explicit ignored control restoring prior per-call cooldown and logical-only lane; not claimed as exact historical HEAD"
+    },
+    "focusedGreen": {
+      "command": "node --test tests/meal-fallback-pacing.test.mjs",
+      "exitCode": 0,
+      "tests": 7
+    },
+    "relatedGreen": {
+      "command": "node --test tests/meal-fallback-pacing.test.mjs tests/meal-timetable.test.mjs tests/meal-corridor.test.mjs tests/meal-work-hints.test.mjs tests/restaurant-batch.test.mjs tests/meal-road-prepared.test.mjs",
+      "exitCode": 0,
+      "tests": 96
+    },
+    "preparedGreen": {
+      "command": "node --test tests/meal-road-prepared.test.mjs",
+      "exitCode": 0
+    },
+    "typecheckInitial": {
+      "command": "TYPECHECK_TSC=/opt/homebrew/lib/node_modules/openclaw/node_modules/typescript/lib/tsc.js TYPECHECK_TYPE_ROOTS=/opt/homebrew/lib/node_modules/openclaw/node_modules/@types /Users/apocys/.SentinelOS/node/bin/node scripts/typecheck.mjs",
+      "exitCode": 0
+    },
+    "typecheckFinal": {
+      "exitCode": 2,
+      "limitation": "Only independently added scripts/meal-failure-recovery-browser-check.mjs errors; no owned-file diagnostic. Retained full log."
+    },
+    "lint": {
+      "command": "node scripts/check.mjs",
+      "exitCode": 1,
+      "limitation": "Public shell drift during concurrent frontend work; parent owns refresh, none performed by this agent."
+    },
+    "diffCheck": {
+      "command": "git diff --check",
+      "exitCode": 0
+    }
+  },
+  "observedQueriesMs": {
+    "queryOnlyAcrossBatchBatchSingle": [
+      0,
+      2000,
+      4000,
+      6000,
+      8000,
+      10000,
+      12000,
+      14000,
+      16000
+    ],
+    "unknownHeldPhysicalEnd3000Next": [
+      0,
+      5000,
+      7000,
+      9000
+    ],
+    "knownWarmJoinAddedWaits": 0
+  },
+  "notTested": [
+    "No full gate/browser rerun in this lane",
+    "No live provider/network call, deployment or physical device",
+    "Other owners must resolve final compiler and public-shell integration before final gate"
+  ],
+  "evidenceHashes": {
+    "work/meal-batch/fallback/diff-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/meal-batch/fallback/green.log": "1721570c59905770080cfa79fef5ad06f1985eab08a5079258238956f08c8de2",
+    "work/meal-batch/fallback/lint.log": "ff001f2f5699924102782ff08098ab6643839be323979a34b376bc252085aab9",
+    "work/meal-batch/fallback/local-pacing-control-red.log": "36394b9c65f1f675aaeb482ba19e5124472c45074c4e5243c8ba4d5aa2516da7",
+    "work/meal-batch/fallback/prepared-green.log": "4296968e89a7d239caddb1c664400b2925c2c9ee020f069932ca9d8a9eccc9f6",
+    "work/meal-batch/fallback/prepared-integration-red.log": "32760b0455ca9e465932e8e004f42beb3a650e22cf5609230cc71e81a32ddce2",
+    "work/meal-batch/fallback/red.log": "e504d5d8890cb21a4e0925af168272dce2894f552769f0a12008909f86beca13",
+    "work/meal-batch/fallback/related-green-final.log": "77c7400b57f756bd2e4718f92a6d4aa8a1a773dbdbbaa7910f69c8acf5103e5c",
+    "work/meal-batch/fallback/related-green.log": "d58b541adfd9a6d03a31c88af7f929473b23c4168d3524b1a6533adef459c017",
+    "work/meal-batch/fallback/typecheck-final.log": "71816ccd18e6ec651b26c93b0377e08950f9f41e7b7f3bf74326c91b5d696341",
+    "work/meal-batch/fallback/typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

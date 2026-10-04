@@ -1,0 +1,17 @@
+No materially new issue ID is needed. Current technical gaps fit the existing register:
+
+1. **P1 · A13 — Planning-family binding remains incomplete beyond meals.** `server/live-trip.mjs:221–226` binds EV road/model only; `228–235` binds comparison roads, dated context and vehicle kind; `239–247` primarily binds fuel/arrival road identity. Later energy declarations/options are not fully compared with captured originals. This is source-backed; no new exploit or supplier dispatch was reproduced.
+
+2. **P1 · A23 — Whole-composition capacity is still checked incrementally.** `server/meal-road-search.mjs:79` preflights one batch’s eight-stop requirement. Global meal capacity remains100 entries/512KiB (`server/ticket-capacity.mjs:13`), while `public/meal-source-preparation.mjs:13` allows42 logical EV meal windows and `public/easy-ev-trip-drafts.mjs:23` performs up to three rounds per branch. Changed road/context proofs cannot reuse identical authority. The worst supported expansion is not admitted before earlier routing/discovery work. Existing valid proofs are now preserved rather than evicted.
+
+3. **P1 · A14 — Candidate-local failures still discard completed alternatives.** `public/easy-hotel-drafts.mjs:124–162` builds alternatives sequentially, but meal/timing/limit failures throw from `136/145–152`; the previously accumulated plans never return. `public/easy-joint-drafts.mjs:123–135` has the equivalent behavior. Shared integrity/expiry rejection remains necessary; distinguish independently recoverable failures.
+
+4. **P0 gate · A06 — Shutdown does not await physical supplier/ledger drain.** `server/index.mjs:12–14` exits on HTTP-close completion or its10-second deadline. It does not explicitly await the provider drain tracked elsewhere. This remains an operations risk, not a reproduced lost-counter incident.
+
+Three WORKING-review statements need updating to **scoped candidate repairs, pending the full gate**:
+
+- Cause-only failures now have independent validation and truthful `meal-source-*` propagation (`public/meal-source-preparation.mjs:25–52,159–160`).
+- Query-only fallback pacing is shared across batches/corridors (`server/meal-timetable.mjs:6–12,36,59–62`).
+- Repeated identical owned manifests reuse tokens (`server/meal-road-search.mjs:40–59`); tests `meal-timetable.test.mjs:98–134` explicitly preserve another principal’s capacity and original proof clocks.
+
+No source changes, full-suite rerun or device operations performed. Existing A09/A10/A43/A45 fixes should remain controlled deliveries rather than being reopened without contrary evidence.
