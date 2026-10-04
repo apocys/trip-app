@@ -40,10 +40,21 @@ export function createMealRoadSearchService({getRouteEntry,provider,now=()=>Date
   const {bound,context,base}=prepare(raw),derived=deriveMealRoadAreas(bound.selected,context,raw.windowId);
   return {...base,...derived,areas:derived.status==='ready'?issue(base,derived.areas,bound.expiry):[]};
  }
- async function search(raw,options={}){
-  checkRequest(options);
+ function storedArea(raw){
   if(!exact(raw,['mealAreaToken','radiusMeters'])||!token(raw.mealAreaToken)||![500,1000,2000].includes(raw.radiusMeters))fail();
   const stored=areas.get(raw.mealAreaToken);if(!stored||stored.expiresAt<=now())fail();const bound=road(stored.road);
+  return {stored,bound};
+ }
+ function areaWorkHint(raw){
+  const {stored,bound}=storedArea(raw);
+  if(typeof provider.queryWorkHint!=='function')return null;
+  const hint=provider.queryWorkHint({coordinates:stored.area.point.coordinates.slice(),radiusMeters:raw.radiusMeters});
+  const expiry=Math.min(stored.expiresAt,bound.expiry);
+  return {...hint,expiresAt:hint.expiresAt===null?null:new Date(Math.min(expiry,Date.parse(hint.expiresAt))).toISOString(),roadExpiresAt:new Date(expiry).toISOString()};
+ }
+ async function search(raw,options={}){
+  checkRequest(options);
+  const {stored,bound}=storedArea(raw);
   const checkpoint=()=>{checkRequest(options);if(!bound.current()||stored.expiresAt<=now())throw new RequestError('The road preview expired during the meal search.',[],'INVALID_PROVIDER_REQUEST');};
   let result;try{result=await provider.query({coordinates:stored.area.point.coordinates.slice(),radiusMeters:raw.radiusMeters},{...options,signal:options.signal,check:checkpoint});}catch(error){if(error instanceof PlanningLimitError)throw error;checkRequest(options);if(bound.current()&&stored.expiresAt>now())throw error;result={};}
   checkRequest(options);
@@ -52,5 +63,5 @@ export function createMealRoadSearchService({getRouteEntry,provider,now=()=>Date
   if(['ready','no-data'].includes(result.status)&&(!Number.isFinite(fetched)||fetched>now()||expiry<=now()))return {status:'expired',candidates:[],fetchedAt:null,expiresAt:null};
   return {...result,scope:'meal-road-area',radiusMeters:raw.radiusMeters,area:structuredClone(stored.area),road:structuredClone(stored.road),context:structuredClone(stored.context),expiresAt:['ready','no-data'].includes(result.status)?new Date(expiry).toISOString():null};
  }
- return {area,search,corridorAreas};
+ return {area,search,corridorAreas,areaWorkHint};
 }

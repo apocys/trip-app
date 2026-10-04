@@ -27,12 +27,20 @@ export function createMealCorridorService({mealService,provider,now=()=>Date.now
   const stopped=area=>({scope:'meal-road-area',radiusMeters,road:structuredClone(base.road),context:structuredClone(base.context),area:structuredClone(area),status:'not-searched',candidates:[],fetchedAt:null,expiresAt:null});
   async function query(area){
    if(!current())return null;
-   while(lastQueryEnd!==null&&wallNow()-lastQueryEnd<spacing&&current())await wait(spacing-(wallNow()-lastQueryEnd),workSignal);
+   const selector={mealAreaToken:area.token,radiusMeters};
+   const hint=()=>typeof mealService.areaWorkHint==='function'?mealService.areaWorkHint(selector):null;
+   while(current()){
+    const work=hint(),known=work&&['cache','join','cold','disabled','busy'].includes(work.kind);
+    // Cached rows and existing shared work need no supplier padding. A busy
+    // physical drainer has no promised start time and remains provider-guarded.
+    const delay=known?['cold','busy'].includes(work.kind)&&Number.isFinite(work.nextAdmissionDelayMs)?work.nextAdmissionDelayMs:0:lastQueryEnd===null?0:spacing-(wallNow()-lastQueryEnd);
+    if(delay<=0)break;await wait(delay,workSignal);
+   }
    if(!current())return null;
    queries++;
    const checkpoint=()=>{checkRequest({...options,signal:workSignal,check});if(!current())throw new RequestError('The meal search expired.',[],'INVALID_PROVIDER_REQUEST');};
    checkpoint();
-   const promise=mealService.search({mealAreaToken:area.token,radiusMeters},{...options,signal:workSignal,check:checkpoint});
+   const promise=mealService.search(selector,{...options,signal:workSignal,check:checkpoint});
    let aborted;const stop=new Promise(resolve=>{aborted=()=>resolve(null);workSignal.addEventListener('abort',aborted,{once:true});if(workSignal.aborted)aborted();});
    try{return await Promise.race([promise,stop]);}finally{lastQueryEnd=wallNow();workSignal.removeEventListener('abort',aborted);}
   }

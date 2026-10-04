@@ -114,6 +114,7 @@ export function createRestaurantProvider({ env = process.env, fetchImpl = global
   lanes.active ??= false; lanes.lastStart ??= -Infinity;
   lanes.day ??= ''; lanes.requests ??= 0; lanes.bytes ??= 0;
   const requests = createRequestCoalescer({pending: lanes.pending, maxPending: 1, clone: structuredClone});
+  const queryKey = request => `${config.endpoint}:${request.radiusMeters}:${request.coordinates.join(',')}`;
   function capabilities() {
     return { enabled, mode: config.mode, source: RESTAURANT_SOURCE, dataMode: 'reported-places', coverage: 'limited',
       processLocalLimits: true, persistentBudgetRequired: production, persistentBudgetControlled: production && budgetReady,
@@ -121,13 +122,25 @@ export function createRestaurantProvider({ env = process.env, fetchImpl = global
       maxDailyRequests: maxRequests, maxDailyResponseBytes: maxBytes, maxResponseBytes: LIMITS.responseBytes,
       maxCandidates: 12, radiusOptions: [500, 1000, 2000], ratings: false, prices: false, availability: false, entrancesVerified: false };
   }
+  /** Read-only work observation. Dispatch admission and source freshness remain authoritative. */
+  function queryWorkHint(input) {
+    const request=validateRestaurantQuery(input),base={expiresAt:null,nextAdmissionDelayMs:0};
+    if(!enabled)return {kind:'disabled',...base};
+    const key=queryKey(request),clock=now(),cached=lanes.cache.get(key);
+    if(cached&&clock-cached.at>=0&&clock-cached.at<LIMITS.cacheMs)return {kind:'cache',expiresAt:new Date(Math.min(cached.at,Date.parse(cached.data.fetchedAt))+LIMITS.cacheMs).toISOString(),nextAdmissionDelayMs:0};
+    const pending=lanes.pending.get(key);
+    if(pending)return {kind:pending.controller.signal.aborted||pending.finished?'busy':'join',expiresAt:null,nextAdmissionDelayMs:pending.controller.signal.aborted||pending.finished?null:0};
+    if(lanes.active||lanes.pending.size)return {kind:'busy',expiresAt:null,nextAdmissionDelayMs:null};
+    const delay=spacing-(clock-lanes.lastStart);
+    return delay>0?{kind:'busy',expiresAt:null,nextAdmissionDelayMs:Math.max(100,delay)}:{kind:'cold',...base};
+  }
   async function query(input, /** @type {import('./request-lifetime.mjs').RequestOptions} */ options = {}) {
     checkRequest(options);
     const request = validateRestaurantQuery(input);
     const base = { candidates: [], dataMode: 'reported-places', source: RESTAURANT_SOURCE, coverage: 'limited', truncated: false,
       fetchedAt: null, osmBaseAt: null, fromCache: false };
     if (!enabled) return { ...base, status: 'disabled' };
-    const key = `${config.endpoint}:${request.radiusMeters}:${request.coordinates.join(',')}`;
+    const key = queryKey(request);
     const cached = lanes.cache.get(key);
     if (cached && now() - cached.at >= 0 && now() - cached.at < LIMITS.cacheMs) return structuredClone({ ...base, ...cached.data, fromCache: true });
     if (cached) lanes.cache.delete(key);
@@ -165,5 +178,5 @@ export function createRestaurantProvider({ env = process.env, fetchImpl = global
       } catch (error) { if(error instanceof PlanningLimitError)throw error; lifetime.check(); return { ...base, status: 'unavailable' }; }
     }, { ...base, status: 'busy', retryAfterMs: Math.max(100, spacing - (now() - lanes.lastStart)) }, {onDrain: () => {lanes.active = false;}});
   }
-  return { query, capabilities, clear: () => { lanes.cache.clear(); } };
+  return /** @type {{query:typeof query,capabilities:typeof capabilities,queryWorkHint?:typeof queryWorkHint,clear:()=>void}} */({ query, capabilities, queryWorkHint, clear: () => { lanes.cache.clear(); } });
 }
