@@ -1,0 +1,133 @@
+1: import {checkRequest,PlanningLimitError} from './request-lifetime.mjs';
+2: import {RequestError} from '../shared/planner.mjs';
+3: import {pause} from './fuel-detours.mjs';
+4: 
+5: const good=row=>['ready','no-data'].includes(row?.status);
+6: export const mealLaneBusy=lane=>Boolean(lane.active||lane.fallbackDrain);
+7: export const mealFallbackDelay=(lane,clock,spacing)=>Number.isFinite(lane.fallbackLastEnd)?Math.max(0,spacing-(clock-lane.fallbackLastEnd)):0;
+8: /** One bounded physical fallback owner per existing lane; logical cancellation never implies drain. */
+9: export function trackMealQuery(lane,promise,wallNow,unknown){
+10:  const actual=Promise.resolve(promise);if(unknown)lane.fallbackDrain=actual;
+11:  const completed=()=>{const end=wallNow();if(Number.isFinite(end))lane.fallbackLastEnd=end;if(lane.fallbackDrain===actual)lane.fallbackDrain=null;};
+12:  void actual.then(completed,completed);return actual;
+13: }
+14: const exact=(value,keys)=>value&&typeof value==='object'&&!Array.isArray(value)&&[Object.prototype,null].includes(Object.getPrototypeOf(value))&&Reflect.ownKeys(value).length===keys.length&&Reflect.ownKeys(value).every(key=>typeof key==='string'&&keys.includes(key));
+15: const dense=value=>Array.isArray(value)&&Reflect.ownKeys(value).length===value.length+1&&Array.from({length:value.length},(_row,index)=>Object.hasOwn(value,index)).every(Boolean);
+16: const busy=()=>{throw new RequestError('The planner is busy. Try again shortly; your current trip is kept.',[],'PLANNER_CAPACITY');};
+17: /** No tokens, supplier calls, spend reservations or live registry/cache pruning.
+18:  * Physical attempts model successful earlier work; later failures, cache eviction,
+19:  * source bytes and concurrent admission still require the existing actual guards. */
+20: export function createMealCompositionAdmission({mealService,provider,now=Date.now,wallNow=Date.now,lane,timeoutMs=25000}){
+21:  return function admit(raw,options={}){
+22:   checkRequest(options);
+23:   if(!options.allowance)throw new PlanningLimitError('PLANNING_OPERATION',400,'Start a current trip search before checking meal composition.');
+24:   if(!exact(raw,['branches'])||!dense(raw.branches)||raw.branches.length<1||raw.branches.length>3)throw new RequestError('Provide every meal composition branch.',[],'INVALID_PROVIDER_REQUEST');
+25:   if(raw.branches.some(branch=>Buffer.byteLength(JSON.stringify(branch),'utf8')>16384)||Buffer.byteLength(JSON.stringify(raw),'utf8')>3*16384+64)throw new RequestError('Request is too large.',[],'BODY_TOO_LARGE');
+26:   // Derive every dense agenda first: a later invalid branch cannot observe capacity.
+27:   const prepared=raw.branches.map(branch=>mealService.prepareCorridors(branch));
+28:   if(mealLaneBusy(lane))busy();
+29:   const counts=mealService.admitCorridors(prepared,options),batched=typeof provider.queryMany==='function';
+30:   const reportedSpacing=provider.capabilities?.().minimumIntervalMs,spacing=Number.isFinite(reportedSpacing)?Math.max(2000,reportedSpacing):2000;
+31:   const projected=new Map(),remaining=options.allowance.snapshotAllowance?.().restaurants?.remaining;let physicalAttempts=0,elapsed=0,lastProjectedStart=-Infinity;
+32:   const needsCold=(hint,clock)=>{
+33:    if(!hint)return true;
+34:    if(hint.kind==='cache')return !Number.isFinite(Date.parse(hint.expiresAt))||Date.parse(hint.expiresAt)<=clock;
+35:    return !['join','disabled'].includes(hint.kind);
+36:   };
+37:   for(const branch of prepared){
+38:    const inputs=branch.windows.flatMap(row=>row.areas).map(area=>({coordinates:area.point.coordinates.slice(),radiusMeters:branch.radiusMeters}));
+39:    if(!inputs.length)continue;
+40:    const hint=batched&&typeof provider.queryManyWorkHint==='function'?provider.queryManyWorkHint(inputs):null;
+41:    const hints=inputs.map(input=>typeof provider.queryWorkHint==='function'?provider.queryWorkHint(input):null);
+42:    if(hint?.kind==='busy'&&hint.nextAdmissionDelayMs===null||hints.some(row=>row?.kind==='busy'&&row.nextAdmissionDelayMs===null))busy();
+43:    const forecast=now()+elapsed;
+44:    const novel=new Set(inputs.filter((input,index)=>(projected.get(JSON.stringify(input))??-Infinity)<=forecast&&needsCold(hints[index],forecast)).map(input=>JSON.stringify(input)));
+45:    const cold=batched?needsCold(hint,forecast)&&novel.size?1:0:novel.size;
+46:    if(Number.isFinite(remaining)&&physicalAttempts+cold>remaining)throw new PlanningLimitError('PLANNING_ALLOWANCE',429,'The complete meal composition exceeds this trip search allowance.');
+47:    const initial=batched?hint:hints[0];
+48:    const delay=cold?initial&&['cold','busy'].includes(initial.kind)&&Number.isFinite(initial.nextAdmissionDelayMs)?Math.max(0,initial.nextAdmissionDelayMs):initial?0:mealFallbackDelay(lane,wallNow(),spacing):0;
+49:    // Keep the same prospective single-batch timeout and minimum legacy pacing;
+50:    // cumulative branches consume one family lifetime, never fresh ninety seconds.
+51:    const duration=cold?(batched?7000:Math.max(0,cold-1)*spacing):0;
+52:    const previousElapsed=elapsed,start=cold?Math.max(elapsed,delay,lastProjectedStart+spacing):elapsed;
+53:    elapsed=start+duration;if(cold)lastProjectedStart=batched?start:start+duration;
+54:    const cap=Number.isFinite(timeoutMs)?Math.max(1,Math.min(25000,timeoutMs)):25000;
+55:    if(elapsed-previousElapsed>=cap||elapsed>=Math.min(branch.bound.expiry-now(),options.allowance.remainingMs?.()??Infinity))throw new PlanningLimitError('PLANNING_DEADLINE',504,'The complete meal composition cannot fit the remaining search lifetime.');
+56:    physicalAttempts+=cold;inputs.forEach((input,index)=>{const key=JSON.stringify(input),existing=projected.get(key)??-Infinity;if(existing>forecast)return;const work=hints[index];projected.set(key,needsCold(work,forecast)||work?.kind!=='cache'?Infinity:Date.parse(work.expiresAt));});
+57:   }
+58:   checkRequest(options);if(prepared.some(branch=>!branch.bound.current()))throw new RequestError('The meal composition expired.',[],'INVALID_PROVIDER_REQUEST');
+59:   const branches=prepared.map(branch=>({road:structuredClone(branch.base.road),context:structuredClone(branch.base.context),radiusMeters:branch.radiusMeters,windowIds:branch.windows.map(row=>row.windowId),areaCount:branch.windows.reduce((sum,row)=>sum+row.areas.length,0),expiresAt:new Date(branch.bound.expiry).toISOString()}));
+60:   return {status:'admitted',scope:'meal-composition-admission',branches,expiresAt:new Date(Math.min(...prepared.map(branch=>branch.bound.expiry))).toISOString(),counts:{...counts,physicalAttempts}};
+61:  };
+62: }
+63: /** Complete dated meal discovery. All geographic positions remain server-owned. */
+64: export function createMealTimetableSearch({mealService,provider,now=Date.now,wallNow=Date.now,wait=pause,lane,timeoutMs=25000}){
+65:  return async function batch(raw,options={}){
+66:   const {signal}=options;
+67:   if(signal?.aborted){if(signal.reason instanceof PlanningLimitError)throw signal.reason;return {status:'cancelled',results:[]};}
+68:   checkRequest(options);
+69:   const prepared=mealService.prepareCorridors(raw),positions=prepared.windows.flatMap(row=>row.areas),inputs=positions.map(area=>({coordinates:area.point.coordinates.slice(),radiusMeters:prepared.radiusMeters}));
+70:   const expiry=prepared.bound.expiry,windowIds=prepared.windows.map(row=>row.windowId);
+71:   const envelope={scope:'meal-timetable-corridors',road:structuredClone(prepared.base.road),context:structuredClone(prepared.base.context),radiusMeters:prepared.radiusMeters,windowIds,results:[],expiresAt:new Date(expiry).toISOString(),counts:{windows:windowIds.length,areas:positions.length,supplierAttempts:0,cacheHits:0},completed:false};
+72:   if(!positions.length)return {...envelope,status:'no-data',completed:true};
+73:   if(mealLaneBusy(lane))return {...envelope,status:'busy'};
+74:   const batched=typeof provider.queryMany==='function';
+75:   const hint=batched&&typeof provider.queryManyWorkHint==='function'?provider.queryManyWorkHint(inputs):null;
+76:   const individual=batched?[]:inputs.map(input=>typeof provider.queryWorkHint==='function'?provider.queryWorkHint(input):null);
+77:   const needsCold=work=>!work||!['cache','join','disabled'].includes(work.kind);
+78:   const cold=batched?(needsCold(hint)?1:0):new Set(inputs.filter((_row,index)=>needsCold(individual[index])).map(row=>JSON.stringify(row))).size;
+79:   const allowance=options.allowance?.snapshotAllowance?.().restaurants;
+80:   if(allowance&&cold>allowance.remaining)throw new PlanningLimitError('PLANNING_ALLOWANCE',429,'The complete meal search exceeds this trip search allowance.');
+81:   const reportedSpacing=provider.capabilities?.().minimumIntervalMs,spacing=Number.isFinite(reportedSpacing)?Math.max(2000,reportedSpacing):2000;
+82:   const knownBatch=hint&&['cache','join','cold','disabled','busy'].includes(hint.kind);
+83:   const firstWork=individual[0],knownFirst=firstWork&&['cache','join','cold','disabled','busy'].includes(firstWork.kind);
+84:   const initial=batched?hint:firstWork,knownInitial=batched?knownBatch:knownFirst;
+85:   const delay=knownInitial?['cold','busy'].includes(initial.kind)&&Number.isFinite(initial.nextAdmissionDelayMs)?initial.nextAdmissionDelayMs:0:mealFallbackDelay(lane,wallNow(),spacing);
+86:   const cap=Number.isFinite(timeoutMs)?Math.max(1,Math.min(25000,timeoutMs)):25000;
+87:   const available=Math.min(cap,expiry-now(),options.allowance?.remainingMs?.()??Infinity);
+88:   // Reserve the bounded single-batch provider timeout; legacy work is admitted
+89:   // only when its known minimum pacing can fit. Actual deadlines stay final.
+90:   if(delay+(batched&&cold?7000:Math.max(0,cold-1)*spacing)>=available)throw new PlanningLimitError('PLANNING_DEADLINE',504,'The complete meal search cannot fit the remaining search lifetime.');
+91:   if(hint?.kind==='busy'&&hint.nextAdmissionDelayMs===null)return {...envelope,status:'busy'};
+92:   const active=new AbortController(),workSignal=signal?AbortSignal.any([signal,active.signal]):active.signal,hardDeadline=wallNow()+cap;
+93:   const timer=setTimeout(()=>active.abort(),Math.max(1,Math.min(cap,expiry-now())));lane.active=true;
+94:   const checkpoint=()=>{checkRequest({...options,signal:workSignal});if(!prepared.bound.current()||expiry<=now()||wallNow()>=hardDeadline)throw new RequestError('The meal timetable expired.',[],'INVALID_PROVIDER_REQUEST');};
+95:   async function awaitWork(promise){
+96:    let abort;const stopped=new Promise(resolve=>{abort=()=>resolve(null);workSignal.addEventListener('abort',abort,{once:true});if(workSignal.aborted)abort();});
+97:    try{const result=await Promise.race([promise,stopped]);checkpoint();return result;}finally{workSignal.removeEventListener('abort',abort);}
+98:   }
+99:   try{
+100:    if(delay>0)await wait(delay,workSignal);checkpoint();
+101:    const windows=mealService.issueCorridors(prepared,options),areas=windows.flatMap(row=>row.areas),selectors=areas.map(area=>({mealAreaToken:area.token,radiusMeters:prepared.radiusMeters}));
+102:    let rows,supplierAttempts=0,cacheHits=0;
+103:    if(batched){
+104:     const result=await awaitWork(trackMealQuery(lane,mealService.searchMany(selectors,{...options,signal:workSignal,check:()=>{checkRequest(options);checkpoint();}}),wallNow,!knownBatch));checkpoint();rows=result.results;supplierAttempts=result.supplierAttempts;cacheHits=result.cacheHits;
+105:    }else{
+106:     rows=[];
+107:     for(const selector of selectors){
+108:      checkpoint();const work=mealService.areaWorkHint(selector),known=work&&['cache','join','cold','disabled','busy'].includes(work.kind);
+109:      const padding=known?['cold','busy'].includes(work.kind)&&Number.isFinite(work.nextAdmissionDelayMs)?work.nextAdmissionDelayMs:0:mealFallbackDelay(lane,wallNow(),spacing);
+110:      if(padding>0)await wait(padding,workSignal);checkpoint();
+111:      const row=await awaitWork(trackMealQuery(lane,mealService.search(selector,{...options,signal:workSignal,check:()=>{checkRequest(options);checkpoint();}}),wallNow,!known));checkpoint();rows.push(row);if(row.fromCache===true)cacheHits++;else if(good(row))supplierAttempts++;
+112:     }
+113:    }
+114:    checkpoint();if(rows.some(row=>row.status==='expired'))return {...envelope,status:'expired'};
+115:    if(!batched)mealService.rememberSources(selectors,rows,options);
+116:    let offset=0;const results=windows.map(window=>{
+117:     const sources=rows.slice(offset,offset+window.areas.length);offset+=window.areas.length;
+118:     const completed=sources.filter(good).length,choices=sources.some(row=>good(row)&&row.candidates.length),all=completed===window.areas.length;
+119:     const deadline=Math.min(expiry,...sources.filter(good).map(row=>Date.parse(row.expiresAt)));
+120:     return {...window,status:all?(choices?'ready':'no-data'):completed?'partial':sources[0]?.status??'unavailable',scope:'meal-window-corridor',radiusMeters:prepared.radiusMeters,results:sources,counts:{planned:window.areas.length,queried:sources.filter(row=>row.status!=='not-searched').length,completed},completed:all,expiresAt:new Date(deadline).toISOString()};
+121:    });
+122:    const deadline=Math.min(expiry,...results.map(row=>Date.parse(row.expiresAt)));checkpoint();if(!Number.isFinite(deadline)||deadline<=now())return {...envelope,status:'expired'};
+123:    const completed=results.every(row=>row.completed),truncated=rows.some(row=>row.truncated===true),choices=rows.some(row=>good(row)&&row.candidates.length);
+124:    const status=completed?(truncated?'partial':choices?'ready':'no-data'):rows.some(good)?'partial':rows[0]?.status??'unavailable';
+125:    return {...envelope,status,results,expiresAt:new Date(deadline).toISOString(),counts:{windows:results.length,areas:areas.length,supplierAttempts,cacheHits},completed};
+126:   }catch(error){
+127:    if(error instanceof PlanningLimitError)throw error;
+128:    if(workSignal.aborted)return {...envelope,status:signal?.aborted?'cancelled':expiry<=now()?'expired':'deadline'};
+129:    checkRequest(options);if(expiry<=now())return {...envelope,status:'expired'};
+130:    throw error;
+131:   }finally{clearTimeout(timer);lane.active=false;}
+132:  };
+133: }

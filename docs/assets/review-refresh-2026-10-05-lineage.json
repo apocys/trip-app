@@ -1,0 +1,23 @@
+{
+  "scope": "read-only current candidate review",
+  "baseCommit": "811722b5e82b1a8b04c50766ad393a26b52f12fa",
+  "runtimeDirtyAtReview": true,
+  "sourceBeforeEqualsAfter": true,
+  "verification": "review-refresh-2026-10-05-verification.json",
+  "artifacts": {
+    "docs/assets/review-refresh-2026-10-05-verification.json": "782c1222212ffd0f9405346cd4a76d313db9d9c9bf31edcd45540c6985cb36bc",
+    "docs/assets/review-refresh-2026-10-05-retry-failure.json": "16910058694574c45a014a8c9723665f33abe81bb3ba28b3a3d5050036814eb9",
+    "docs/assets/review-refresh-2026-10-05-served-failure.log": "e36de3ad98a0f62770414ae2b14589762e3d85060ff383e7dcd2c1396e1ad8e8",
+    "docs/assets/review-refresh-2026-10-05-focused-tests.log": "7cc94d1d3ce1a02c9e87aaa8369c5593c55e972f6e227756f602081a41a922b4",
+    "docs/assets/review-refresh-2026-10-05-lint.log": "d24e13dad8ea10f42e0910d4f837e57dfbec4d6cccc6d50a9254ab996fb4614e",
+    "docs/assets/review-refresh-2026-10-05-typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/assets/review-refresh-2026-10-05-pending-runtime.diff": "f6b49082155c1c45cfaadd83ab01aef3412167c9729724f558b83f6b8e9ce673",
+    "docs/assets/review-refresh-2026-10-05-source-easy-hotel-drafts.txt": "9e3141cbbd62a12e31766f1df4bbf17acd5042237ea6e61b92a98741efe41c32",
+    "docs/assets/review-refresh-2026-10-05-source-stay-source-preparation.txt": "010a5e0b8098140f12f04f0480d3d9b024d6a7bbb0e532026a1ba202596db8b8",
+    "docs/assets/review-refresh-2026-10-05-source-trip-source-preparation-ui.txt": "cf9cdd776ac9bc631bd22904352aa85cc73b713d07887c16ce1cf7d164e6986c",
+    "docs/assets/review-refresh-2026-10-05-source-meal-timetable.txt": "5ba67b77b3a22a6bf079f1045b924087a24b10887ab9252668aca39f5a6c5fdd",
+    "docs/assets/review-refresh-2026-10-05-busy-fr-320.png": "61414f5dbf79c267daf67b5d0a5df1002569ea59a118d3f6dd35ad466cbb432f",
+    "docs/assets/review-refresh-2026-10-05-retry-failure.png": "7918fda26a758962ec605f8d2c586e7e045f28bc71a855856cfc05c9b4772c0a"
+  },
+  "notAReleaseGate": true
+}

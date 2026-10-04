@@ -46,3 +46,11 @@ docs/assets/planning-limits-fuel-schema-red.log whitespace=-blank-at-eol
 # Preserve exact raw meal-pacing diagnostic captures.
 docs/assets/meal-pacing-targeted-red-final.log whitespace=-blank-at-eol
 docs/assets/meal-pacing-targeted-red-expiry.log whitespace=-blank-at-eol
+
+# Keep blank context and numbered blank lines in these exact review captures.
+# Executable/source whitespace checks remain unchanged.
+docs/assets/review-refresh-2026-10-05-pending-runtime.diff whitespace=-blank-at-eol
+docs/assets/review-refresh-2026-10-05-source-easy-hotel-drafts.txt whitespace=-blank-at-eol
+docs/assets/review-refresh-2026-10-05-source-meal-timetable.txt whitespace=-blank-at-eol
+docs/assets/review-refresh-2026-10-05-source-stay-source-preparation.txt whitespace=-blank-at-eol
+docs/assets/review-refresh-2026-10-05-source-trip-source-preparation-ui.txt whitespace=-blank-at-eol

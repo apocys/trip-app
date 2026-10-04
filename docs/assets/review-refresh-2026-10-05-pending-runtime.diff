@@ -1,0 +1,680 @@
+diff --git a/public/app.js b/public/app.js
+index e8503e7..8fee836 100644
+--- a/public/app.js
++++ b/public/app.js
+@@ -721,6 +721,7 @@ function initializePreciseExperience() {
+     const drafts=await compose({current:input.current,mealInput:input.mealInput,areas:input.areas,hotelRecords:input.hotelRecords},prepared,{signal,isCurrent,onProgress,
+       searchCorridor:(body,options)=>dispatch('/api/meal-corridor/search',body,options,'source','meals'),
+       searchBatch:(body,options)=>dispatch('/api/meal-corridor/batch',body,options,'source','meals'),
++      admitBranches:(body,options)=>dispatch('/api/meal-corridor/admit',body,options,'source','meals'),
+       evArrival:(body,options)=>dispatch('/api/ev/arrival-preview',body,options,'ev-incomplete','energy'),
+       sessionEstimates:(body,options)=>dispatch('/api/ev/session-estimates',body,options,'ev-incomplete','energy'),
+       planFuelPurchases:(body,options)=>dispatch('/api/fuel-purchase-plan',body,options,'fuel-incomplete','energy'),
+diff --git a/public/easy-hotel-drafts.mjs b/public/easy-hotel-drafts.mjs
+index 39db6e5..df41e80 100644
+--- a/public/easy-hotel-drafts.mjs
++++ b/public/easy-hotel-drafts.mjs
+@@ -1,7 +1,7 @@
+ import {prepareOvernightJourneys} from './overnight-journeys.mjs';
+ import {overnightJourneyContext} from './overnight-journeys-ui.mjs';
+ import {prepareStaySources} from './stay-source-preparation.mjs';
+-import {prepareMealSources,getMealPreparationContext,MAX_MEAL_SOURCE_WINDOWS,EASY_MEAL_CORRIDOR_LIMIT,EASY_EV_MEAL_CORRIDOR_LIMIT} from './meal-source-preparation.mjs';
++import {prepareMealSources,admitMealSourceBranches,getMealPreparationContext,MAX_MEAL_SOURCE_WINDOWS,EASY_MEAL_CORRIDOR_LIMIT,EASY_EV_MEAL_CORRIDOR_LIMIT} from './meal-source-preparation.mjs';
+ import {prepareEasyTripDrafts} from './easy-trip-drafts.mjs';
+ import {liveHotelRoadContext} from './live-planner.mjs';
+ import {itineraryCompatibilityKey} from './itinerary-comparison-ui.mjs';
+@@ -36,10 +36,10 @@ const sleep=(ms,signal)=>new Promise((resolve,reject)=>{
+  * restaurant observations remain detached and are never published to collectors.
+  * @param {{current:any,mealInput:any,areas:any,hotelRecords?:any[]}} input
+  * @param {any} prepared
+- * @param {{route?:(request:any,options:{signal?:AbortSignal})=>Promise<any>,searchCorridor?:(request:any,options:{signal?:AbortSignal})=>Promise<any>,searchBatch?:(request:any,options:{signal?:AbortSignal})=>Promise<any>,signal?:AbortSignal,isCurrent?:()=>boolean,now?:()=>number,wait?:(milliseconds:number,signal?:AbortSignal)=>Promise<any>,onProgress?:(progress:{completed:number,total:number})=>void,transformBranch?:(plan:any,options:any)=>Promise<any>,selectHotelBranches?:(count:number)=>number[],allowMealTimingGroups?:boolean,composeMealBranch?:(plan:any,options:any)=>Promise<any>,roadCallLimit?:number,mealCallLimit?:number}} dependencies
++ * @param {{route?:(request:any,options:{signal?:AbortSignal})=>Promise<any>,searchCorridor?:(request:any,options:{signal?:AbortSignal})=>Promise<any>,searchBatch?:(request:any,options:{signal?:AbortSignal})=>Promise<any>,admitBranches?:(request:any,options:{signal?:AbortSignal})=>Promise<any>,signal?:AbortSignal,isCurrent?:()=>boolean,now?:()=>number,wait?:(milliseconds:number,signal?:AbortSignal)=>Promise<any>,onProgress?:(progress:{completed:number,total:number})=>void,transformBranch?:(plan:any,options:any)=>Promise<any>,selectHotelBranches?:(count:number)=>number[],allowMealTimingGroups?:boolean,composeMealBranch?:(plan:any,options:any)=>Promise<any>,roadCallLimit?:number,mealCallLimit?:number}} dependencies
+  */
+-export async function prepareEasyHotelDrafts(input,prepared,{route,searchCorridor,searchBatch,signal,isCurrent=()=>true,now=Date.now,wait=sleep,onProgress=()=>{},transformBranch,selectHotelBranches,allowMealTimingGroups=false,composeMealBranch,roadCallLimit=transformBranch?9:6,mealCallLimit=EASY_MEAL_CORRIDOR_LIMIT}={}){
+- if(transformBranch!==undefined&&typeof transformBranch!=='function')fail('invalid');
++export async function prepareEasyHotelDrafts(input,prepared,{route,searchCorridor,searchBatch,admitBranches,signal,isCurrent=()=>true,now=Date.now,wait=sleep,onProgress=()=>{},transformBranch,selectHotelBranches,allowMealTimingGroups=false,composeMealBranch,roadCallLimit=transformBranch?9:6,mealCallLimit=EASY_MEAL_CORRIDOR_LIMIT}={}){
++ if(transformBranch!==undefined&&typeof transformBranch!=='function'||admitBranches!==undefined&&typeof admitBranches!=='function')fail('invalid');
+  if(composeMealBranch!==undefined&&(typeof composeMealBranch!=='function'||!transformBranch||!selectHotelBranches||!allowMealTimingGroups))fail('invalid');
+  if(!Number.isSafeInteger(roadCallLimit)||roadCallLimit<1||roadCallLimit>(composeMealBranch?15:transformBranch?9:6)||!Number.isSafeInteger(mealCallLimit)||mealCallLimit<1||mealCallLimit>(composeMealBranch?EASY_EV_MEAL_CORRIDOR_LIMIT:EASY_MEAL_CORRIDOR_LIMIT))fail('invalid');
+  if(selectHotelBranches!==undefined&&(typeof selectHotelBranches!=='function'||typeof transformBranch!=='function'))fail('invalid');
+@@ -120,7 +120,7 @@ export async function prepareEasyHotelDrafts(input,prepared,{route,searchCorrido
+  if(!Array.isArray(selectedIndices))fail('invalid');
+  const hotelIndices=clone(selectedIndices);
+  if(!Array.isArray(hotelIndices)||hotelIndices.length<1||hotelIndices.length>3||Reflect.ownKeys(hotelIndices).length!==hotelIndices.length+1||Array.from({length:hotelIndices.length},(_,index)=>index).some(index=>!Object.hasOwn(hotelIndices,index))||hotelIndices.some(index=>!Number.isSafeInteger(index)||index<0||index>=hotelPlans.length)||hotelPlans.some((_,index)=>!hotelIndices.includes(index)))fail('invalid');
+- const plans=[],finalProposals=[],windows=[],exceptions=new Set();
++ const seeds=[];
+  for(const [index,hotelIndex] of hotelIndices.entries()){
+   const hotelPlan=hotelPlans[hotelIndex];
+   let branchCurrent={...clone(hotelPlan),sourceExpiry:Math.min(...deadlines)};
+@@ -140,9 +140,24 @@ export async function prepareEasyHotelDrafts(input,prepared,{route,searchCorrido
+    if(branchCurrent?.mode!=='roads-stays'||branchCurrent.energyDraft?.joint!==false||branchCurrent.snapshot.stops.length>8)fail('invalid');
+    deadlines.push(branchCurrent.expiry);guard();
+   }
++  seeds.push(branchCurrent);
++ }
++ function mealBranch(value){
++  const branchInput={...clone(mealInput),snapshot:value.snapshot,schedule:value.schedule,departureDate:value.settings.departureDate,meals:value.snapshot.meals??emptyTripMeals()};
++  const preview=getMealPreparationContext(branchInput,{now:guard()});if(!['supported','fulfilled','no-meals'].includes(preview.status)||preview.existingNeedsReview||preview.timingIssues.length||preview.windows.some(row=>row.issues.length||row.status==='unknown'||row.status==='not-searched'))fail('meal-policy');if(value.snapshot.stops.length+preview.queryCount>8||mealQueryCount+preview.queryCount>mealCallLimit)fail('limit');
++  return {branchInput,preview};
++ }
++ // Gather the real transformed roads first. A later impossible seed must not
++ // spend restaurant discovery on an earlier alternative.
++ const initial=seeds.map(mealBranch);if(initial.reduce((sum,row)=>sum+row.preview.queryCount,0)>mealCallLimit)fail('limit');
++ await admitMealSourceBranches(initial.map(row=>row.branchInput),{admitBranches,signal,now,isCurrent:()=>{guard();return true;}});guard();
++ const plans=[],finalProposals=[],windows=[],exceptions=new Set();
++ for(const [index,hotelIndex] of hotelIndices.entries()){
++  const hotelPlan=hotelPlans[hotelIndex],branchCurrent=seeds[index];
+   async function composeMeals(value){
+-   const branchInput={...clone(mealInput),snapshot:value.snapshot,schedule:value.schedule,departureDate:value.settings.departureDate,meals:value.snapshot.meals??emptyTripMeals()};
+-   const preview=getMealPreparationContext(branchInput,{now:guard()});if(!['supported','fulfilled','no-meals'].includes(preview.status)||preview.existingNeedsReview||preview.timingIssues.length||preview.windows.some(row=>row.issues.length||row.status==='unknown'||row.status==='not-searched'))fail('meal-policy');if(value.snapshot.stops.length+preview.queryCount>8||mealQueryCount+preview.queryCount>mealCallLimit)fail('limit');
++   const {branchInput,preview}=mealBranch(value);
++   // EV stabilization invokes this again with its actual revised clock seed.
++   await admitMealSourceBranches([branchInput],{admitBranches,signal,now,isCurrent:()=>{guard();return true;}});guard();
+    const meals=await prepareMealSources(branchInput,{searchCorridor:pacedCorridor,...(typeof searchBatch==='function'?{searchBatch:(request,options)=>completeBatch(request,options,preview.queryCount)}:{}),signal,now,wait,isCurrent:()=>{guard();return true;}});guard();
+    if(meals.status!=='ready')fail('meal-policy');deadlines.push(meals.expiry);guard();
+    const fixedAreas={roadIdentity:liveHotelRoadContext(value.snapshot,{now:guard()})?.identity,expiry:Math.min(areas.expiry,hotelPlan.expiry,...deadlines),anchors:[]};
+diff --git a/public/easy-joint-drafts.mjs b/public/easy-joint-drafts.mjs
+index 93d78c2..6bd9ff9 100644
+--- a/public/easy-joint-drafts.mjs
++++ b/public/easy-joint-drafts.mjs
+@@ -2,7 +2,7 @@ import {prepareEasyTripDrafts} from './easy-trip-drafts.mjs';
+ import {prepareEasyFuelSources,prepareEasyFuelBranch,finalizeEasyFuelBranch} from './easy-fuel-drafts.mjs';
+ import {prepareEasyEvSources,prepareEasyEvBranch} from './easy-ev-drafts.mjs';
+ import {stabilizeEasyEvBranch} from './easy-ev-trip-drafts.mjs';
+-import {prepareMealSources,getMealPreparationContext,MAX_MEAL_SOURCE_WINDOWS,EASY_MEAL_CORRIDOR_LIMIT,EASY_EV_MEAL_CORRIDOR_LIMIT} from './meal-source-preparation.mjs';
++import {prepareMealSources,admitMealSourceBranches,getMealPreparationContext,MAX_MEAL_SOURCE_WINDOWS,EASY_MEAL_CORRIDOR_LIMIT,EASY_EV_MEAL_CORRIDOR_LIMIT} from './meal-source-preparation.mjs';
+ import {liveHotelRoadContext} from './live-planner.mjs';
+ import {emptyTripMeals} from './trip-meals.mjs';
+ import {prepareEasyHotelDrafts} from './easy-hotel-drafts.mjs';
+@@ -119,12 +119,22 @@ export async function prepareEasyJointDrafts(input,prepared,dependencies={}){
+   async function pacedRoute(request,options){guard();if(routedCount>=(freshEv?15:9))fail('limit');const delay=Math.max(0,1000-(guard()-lastRouteEnd));if(delay){await wait(delay,signal);guard();}routedCount++;let result;try{result=await rest.route(clone(request),options);}catch(error){guard();throw error;}lastRouteEnd=guard();deadlines.push(instant(result?.quoteExpiresAt),instant(result?.fetchedAt)+900000);guard();return result;}
+   async function pacedCorridor(request,options){guard();if(typeof rest.searchCorridor!=='function')fail('unavailable');if(mealQueryCount>=(freshEv?EASY_EV_MEAL_CORRIDOR_LIMIT:EASY_MEAL_CORRIDOR_LIMIT))fail('limit');const delay=Math.max(0,2000-(guard()-lastCorridorEnd));if(delay){await wait(delay,signal);guard();}mealQueryCount++;let result;try{result=await rest.searchCorridor(clone(request),options);}catch(error){guard();throw error;}lastCorridorEnd=guard();if(result?.expiresAt!==undefined)retainDeadline(result.expiresAt);return result;}
+   async function completeBatch(request,options,count){guard();if(typeof rest.searchBatch!=='function')fail('unavailable');if(!Number.isSafeInteger(count)||count<1||count>MAX_MEAL_SOURCE_WINDOWS||mealQueryCount+count>(freshEv?EASY_EV_MEAL_CORRIDOR_LIMIT:EASY_MEAL_CORRIDOR_LIMIT))fail('limit');mealQueryCount+=count;let result;try{result=await rest.searchBatch(clone(request),options);}catch(error){guard();throw error;}if(result?.expiresAt!==undefined)retainDeadline(result.expiresAt);guard();return result;}
+-  const plans=[],proposals=[],windows=[],exceptions=new Set();let first;
++  const seeds=[],mealCallLimit=freshEv?EASY_EV_MEAL_CORRIDOR_LIMIT:EASY_MEAL_CORRIDOR_LIMIT;
+   for(let index=0;index<Math.min(3,(freshEv?evPool:fuelPool).sources.length+1);index++){
+-   const branch=await transformBranch(basic,{index,route:pacedRoute,signal,now,wait});
++   seeds.push(await transformBranch(basic,{index,route:pacedRoute,signal,now,wait}));guard();
++  }
++  function mealBranch(value){
++   const branchInput={...clone(captured.mealInput),snapshot:value.snapshot,schedule:value.schedule,departureDate:value.settings.departureDate,meals:value.snapshot.meals??emptyTripMeals()};
++   const preview=getMealPreparationContext(branchInput,{now:guard()});if(!['supported','fulfilled','no-meals'].includes(preview.status)||preview.existingNeedsReview||preview.timingIssues.length||preview.windows.some(row=>row.issues.length||row.status==='unknown'||row.status==='not-searched'))fail('meal-policy');if(value.snapshot.stops.length+preview.queryCount>8||mealQueryCount+preview.queryCount>mealCallLimit)fail('limit');
++   return {branchInput,preview};
++  }
++  const initial=seeds.map(mealBranch);if(initial.reduce((sum,row)=>sum+row.preview.queryCount,0)>mealCallLimit)fail('limit');
++  await admitMealSourceBranches(initial.map(row=>row.branchInput),{admitBranches:rest.admitBranches,signal,now,isCurrent:()=>{guard();return true;}});guard();
++  const plans=[],proposals=[],windows=[],exceptions=new Set();let first;
++  for(const [index,branch] of seeds.entries()){
+    async function composeMeals(value){
+-    const branchInput={...clone(captured.mealInput),snapshot:value.snapshot,schedule:value.schedule,departureDate:value.settings.departureDate,meals:value.snapshot.meals??emptyTripMeals()};
+-    const preview=getMealPreparationContext(branchInput,{now:guard()});if(!['supported','fulfilled','no-meals'].includes(preview.status)||preview.existingNeedsReview||preview.timingIssues.length||preview.windows.some(row=>row.issues.length||row.status==='unknown'||row.status==='not-searched'))fail('meal-policy');if(value.snapshot.stops.length+preview.queryCount>8||mealQueryCount+preview.queryCount>(freshEv?EASY_EV_MEAL_CORRIDOR_LIMIT:EASY_MEAL_CORRIDOR_LIMIT))fail('limit');
++    const {branchInput,preview}=mealBranch(value);
++    await admitMealSourceBranches([branchInput],{admitBranches:rest.admitBranches,signal,now,isCurrent:()=>{guard();return true;}});guard();
+     const meals=await prepareMealSources(branchInput,{searchCorridor:pacedCorridor,...(typeof rest.searchBatch==='function'?{searchBatch:(request,options)=>completeBatch(request,options,preview.queryCount)}:{}),signal,now,wait,isCurrent:()=>{guard();return true;}});guard();if(meals.status!=='ready')fail('meal-policy');deadlines.push(meals.expiry);guard();
+     const fixedAreas={roadIdentity:liveHotelRoadContext(value.snapshot,{now:guard()})?.identity,expiry:Math.min(...deadlines),anchors:[]};
+     const part=await prepareEasyTripDrafts({...basicInput,current:value,mealInput:branchInput,areas:fixedAreas},{...batch,stays:null,meals,expiry:Math.min(...deadlines)},{...rest,route:pacedRoute,signal,now,wait,isCurrent:()=>{guard();return true;},proposalLimit:1});guard();if(part.plans.length!==1)fail('invalid');retainDeadline(part.expiry);return part;
+diff --git a/public/meal-source-preparation.mjs b/public/meal-source-preparation.mjs
+index 1900370..84a4260 100644
+--- a/public/meal-source-preparation.mjs
++++ b/public/meal-source-preparation.mjs
+@@ -125,6 +125,40 @@ export function getMealPreparationContext(input,{now=Date.now(),online=true}={})
+  return clone({...result,status,reason,agendaStatus:agenda.status,timingIssues,windows,queryCount:queries,existingMeals:existing,existingNeedsReview,meals,contextIdentity:bound.identity});
+ }
+ 
++/** Check every actual initial/revised branch before meal discovery. This is
++ * a read-only snapshot, never a reservation, source proof or new family clock.
++ * @param {any[]} inputs
++ * @param {{admitBranches?:(request:any,options:{signal?:AbortSignal})=>Promise<any>,signal?:AbortSignal,isCurrent?:()=>boolean,now?:()=>number}} dependencies
++ */
++export async function admitMealSourceBranches(inputs,{admitBranches,signal,isCurrent=()=>true,now=Date.now}={}){
++ if(typeof now!=='function'||typeof isCurrent!=='function'||admitBranches!==undefined&&typeof admitBranches!=='function'||!Array.isArray(inputs)||inputs.length<1||inputs.length>3||Reflect.ownKeys(inputs).length!==inputs.length+1||Array.from({length:inputs.length},(_,index)=>Object.hasOwn(inputs,index)).some(value=>!value))fail('invalid');
++ let captured,identity;try{captured=clone(inputs);identity=key(inputs);}catch{fail('invalid');}
++ const start=now(),deadlines=[];
++ function guard(){
++  if(signal?.aborted)fail('cancelled');if(!isCurrent()||key(inputs)!==identity)fail('changed');
++  const time=now();if(!Number.isSafeInteger(time)||time<start||deadlines.some(expiry=>!Number.isSafeInteger(expiry)||expiry<=time))fail('expired');return time;
++ }
++ guard();const previews=[],requests=[],expected=[];
++ for(const input of captured){
++  const time=guard(),preview=getMealPreparationContext(input,{now:time});
++  if(!['supported','fulfilled','no-meals'].includes(preview.status)||preview.existingNeedsReview||preview.timingIssues.length||preview.windows.some(row=>row.issues.length||row.status==='unknown'||row.status==='not-searched'))fail('meal-policy');
++  if(input.snapshot.stops.length+preview.queryCount>8)fail('limit');
++  deadlines.push(preview.expiry);guard();
++  const context=mealRoadContext(input.snapshot,{departureDate:input.departureDate,schedule:input.schedule,mealPreferences:input.mealPreferences,foodPreferences:input.foodPreferences,now:time});if(!context)fail('source');
++  const windowIds=preview.windows.filter(row=>row.willQuery).map(row=>row.window.id),derived=windowIds.map(windowId=>deriveMealRoadAreas(context.selected,context.requestBase.context,windowId));if(derived.some(row=>row.status!=='ready'))fail('meal-policy');
++  requests.push({...clone(context.requestBase),meals:clone(preview.meals),radiusMeters:input.radiusMeters});previews.push(preview);
++  expected.push({road:{quoteToken:context.requestBase.quoteToken,routeId:context.requestBase.routeId},context:clone(context.requestBase.context),radiusMeters:input.radiusMeters,windowIds,areaCount:derived.reduce((sum,row)=>sum+row.areas.length,0),expiresAt:new Date(preview.expiry).toISOString()});
++ }
++ guard();const expiry=Math.min(...deadlines),areas=expected.reduce((sum,row)=>sum+row.areaCount,0);
++ // Legacy injected callers retain pure obligation checks. Actual app transport
++ // supplies admission; packed/fulfilled meals need no registry or supplier work.
++ if(admitBranches&&areas){
++  let reply;try{reply=await admitBranches({branches:clone(requests)},{signal});}catch(error){guard();throw error;}guard();
++  if(!exact(reply,['status','scope','branches','expiresAt','counts'])||reply.status!=='admitted'||reply.scope!=='meal-composition-admission'||!Array.isArray(reply.branches)||Reflect.ownKeys(reply.branches).length!==reply.branches.length+1||reply.branches.length!==expected.length||!same(reply.branches,expected)||reply.expiresAt!==new Date(expiry).toISOString()||!exact(reply.counts,['areas','newAreas','reusedAreas','physicalAttempts'])||reply.counts.areas!==areas||!['newAreas','reusedAreas','physicalAttempts'].every(name=>Number.isSafeInteger(reply.counts[name])&&reply.counts[name]>=0&&reply.counts[name]<=areas)||reply.counts.newAreas+reply.counts.reusedAreas!==areas)fail('source');
++ }
++ guard();return clone({previews,expiry});
++}
++
+ /** At most six actual dated, unfulfilled suggest windows use one captured
+  * timetable batch, or sequential corridors for legacy injected callers (each
+  * already bounded to three source areas). Packed/existing meals consume no query slots. Excess supported
+diff --git a/public/planning-operation-request.mjs b/public/planning-operation-request.mjs
+index fc15133..bba0afb 100644
+--- a/public/planning-operation-request.mjs
++++ b/public/planning-operation-request.mjs
+@@ -1,6 +1,6 @@
+ import {readPlannerResponse,planningOperationError,PLANNING_FAILURE_CODES} from './planner-response.mjs';
+ const OPERATION_MS=90000,HTTP_MS=28000;
+-const endpoints=new Set(['/api/hotels/search','/api/fuel-corridor','/api/charging-corridor','/api/meal-corridor/search','/api/meal-corridor/batch','/api/route','/api/fuel-purchase-plan','/api/ev/arrival-preview','/api/ev/session-estimates','/api/itinerary-comparison']);
++const endpoints=new Set(['/api/hotels/search','/api/fuel-corridor','/api/charging-corridor','/api/meal-corridor/search','/api/meal-corridor/batch','/api/meal-corridor/admit','/api/route','/api/fuel-purchase-plan','/api/ev/arrival-preview','/api/ev/session-estimates','/api/itinerary-comparison']);
+ const plain=value=>Boolean(value&&typeof value==='object'&&!Array.isArray(value)&&[Object.prototype,null].includes(Object.getPrototypeOf(value)));
+ const exact=(value,fields)=>plain(value)&&Reflect.ownKeys(value).length===fields.length&&fields.every(key=>Object.hasOwn(value,key));
+ const cancelled=()=>new TypeError('cancelled');
+diff --git a/public/shell-manifest.json b/public/shell-manifest.json
+index d25eacf..af4e651 100644
+--- a/public/shell-manifest.json
++++ b/public/shell-manifest.json
+@@ -1,7 +1,7 @@
+ {
+   "schemaVersion": 1,
+   "assets": {
+-    "/planning-operation-request.mjs": "1de7a1d3fd2658d7801a0bb8ae9ec451f0c675cd4d21415cec5e06ff9d60fde8",
++    "/planning-operation-request.mjs": "d4a2bcb537237b2e695d9a4b396957cadc9df1a2cf4dc3991e5cf2a488143161",
+     "/planner-response.mjs": "910b6ec6425243f41c4ae96f29effe5da55fff24bfb9446a4b78597149ae443e",
+     "/navigation-stop-context.mjs": "6e7bc2b3e78c864460b840d64c3939b5215cc55509232a885a45a4ca35b1a10b",
+     "/sample-drafts.mjs": "afab7d1a342d53355d7757c610919329c3c3831da170c536e72a9ac6dc26e860",
+@@ -26,7 +26,7 @@
+     "/easy-fuel-drafts.mjs": "335555eafc7fdc424dd6eec2e9060d800b1cd4568ff3eca02c77365d2b7bd561",
+     "/easy-ev-drafts.mjs": "a1f71b356320067d01b30172f9ada5db670f3b392813861e6d4ca43be3b0e4d5",
+     "/easy-ev-trip-drafts.mjs": "cae69be60a430239963f755a7e3c5c42c8903cceb35a27344a7bf524f2c19cdb",
+-    "/easy-joint-drafts.mjs": "caec1e0059df36c8a6776eeb6e8b8ad6d1d52629e8fcc5bce735f71ce23f0cb1",
++    "/easy-joint-drafts.mjs": "1898156dfa85c39741507907b8fc553f09e46283a2b372654a5298f95f48b2ff",
+     "/easy-venue-sources.mjs": "b76fe3a1b741ef49eb15fb00c1de7614f713abed81685b5cdc35de0e81b8b940",
+     "/google-venue-link.mjs": "94ce3cb70a6b8f9d62fc9f7de052d6e96c4809283d2bf8b4d0f2dfa2ee26be15",
+     "/google-venue-details-ui.mjs": "aeecbd947a72ded27b5b891f3db5d0b2b3ca02349786ac7cf8311ea6b3e9dde2",
+@@ -36,9 +36,9 @@
+     "/trip-interface-ui.mjs": "3db3e7b028cbf8c141713647330d6c270eed836fe9ba08f7c504a1b3f5585257",
+     "/trip-interface-i18n.mjs": "0ccb2dc1d5317b41040b66bbcc94c13ff8b1ed38267162a8584cc294687c898a",
+     "/trip-interface.css": "073779b6738a21ab15b943f50ac03820b1cfc3dbb3f7a35ee9f81acbb744d175",
+-    "/easy-hotel-drafts.mjs": "5de4448642b426d6b640aa21d0bb42f9365265f2ed20cf0d0c5511a74355228c",
++    "/easy-hotel-drafts.mjs": "a81aaf5d382126b7ad0688ed64e1b51fbd4a5874d740e924beddef86dabc28fc",
+     "/easy-trip-drafts.mjs": "300cb288494cf7b5aec80b413df019187a3c597eadbc9e286684f7a1de6d7804",
+-    "/meal-source-preparation.mjs": "57da8bbb7766ef77d10fc99577ef75923e33580bd16c1a72425977a182b1b2e9",
++    "/meal-source-preparation.mjs": "3e0a2d41016b183ea9b6eb754f7466e4e436dcdf739e3544a4a395cbb065dff0",
+     "/stay-source-preparation.mjs": "e5b941bd8a510615e0d750b966955113cab2e4d7ff2121972277d3a91a018be6",
+     "/energy-source-preparation.mjs": "0a99f8f22aeec2ffb6cefd0e4b406d8ea44f7c6e89b532927c28faebb88963be",
+     "/trip-source-preparation-ui.mjs": "2e19c9f4ff3d526ff42cf1979e3a81d80c827c1faa1fa2783abc273bad2bb2cf",
+@@ -156,7 +156,7 @@
+     "/mobile-i18n.mjs": "852d1f9fd71a980723b5665ea1a9fd45aa80edacbb038383f8bb06680666d0b3",
+     "/shell-i18n.mjs": "ca9d209d5378bc4122d5e1032b385cb09cbbcb6a3f923d06c0f59b69a280fe21",
+     "/navigation.mjs": "672dea08fea78cac28fe14c12db43947a42654f61518d3b2208baad4b56b0e65",
+-    "/app.js": "5121f0dc5394f9dce72dae52d8dbe0e79e1b6a9083c15940bc9e43fa627fc607",
++    "/app.js": "3626ceec66ed4d77c70d8672506c43b0f70f8acd246c7bb78565e8152c1fa60e",
+     "/i18n.mjs": "139bfdf9b238c0f68d5fdd96b73902bc107f684842c90aca38b91b703f6227f7",
+     "/places.mjs": "b216a98c2c6004318c8835aacf936217ac7cf81111a2baf41b053043d621da22",
+     "/location-i18n.mjs": "52efe5c61ac075c1ee4a559539d0fc77f52bbb8434f1a0a9e4c6a16d633d2ead",
+diff --git a/public/sw.js b/public/sw.js
+index 45885d6..5e6de37 100644
+--- a/public/sw.js
++++ b/public/sw.js
+@@ -1,7 +1,7 @@
+ /** @type {ServiceWorkerGlobalScope} */
+ const worker = /** @type {ServiceWorkerGlobalScope} */ (/** @type {unknown} */ (self));
+-const CACHE = 'miloroute-shell-v134-b866b1cda08fe97dfaf1758747bda531250192e36cf11d3554f3949d8069f8b7';
+-const RELEASE = 'b866b1cda08fe97dfaf1758747bda531250192e36cf11d3554f3949d8069f8b7';
++const CACHE = 'miloroute-shell-v134-ba83fbec0c1041de6ef6f222f5cd550e843d10cd4f6228f5a67b146856a99da4';
++const RELEASE = 'ba83fbec0c1041de6ef6f222f5cd550e843d10cd4f6228f5a67b146856a99da4';
+ const SHELL = ['/planning-operation-request.mjs','/planner-response.mjs', '/navigation-stop-context.mjs','/sample-drafts.mjs','/navigation-progress.mjs','/navigation-journey-ui.mjs','/navigation-journey.css','/trip-stop-change.mjs','/trip-stop-change-ui.mjs', '/trip-recheck.mjs', '/trip-recheck-ui.mjs','/trip-stop-change.css','/trip-timeline.mjs','/trip-timeline-ui.mjs','/trip-timeline-i18n.mjs','/trip-timeline.css','/guided-trip-flow.mjs','/guided-trip-i18n.mjs','/ev-session-clock.mjs','/ev-arrival-preview.mjs','/mobile-field-focus.mjs','/app-updates.mjs','/easy-fuel-drafts.mjs', '/easy-ev-drafts.mjs', '/easy-ev-trip-drafts.mjs','/easy-joint-drafts.mjs', '/easy-venue-sources.mjs','/google-venue-link.mjs','/google-venue-details-ui.mjs','/google-venue-details-i18n.mjs','/google-venue-details.css','/google-venue-frame.js','/trip-interface-ui.mjs','/trip-interface-i18n.mjs','/trip-interface.css','/easy-hotel-drafts.mjs','/easy-trip-drafts.mjs','/meal-source-preparation.mjs','/stay-source-preparation.mjs','/energy-source-preparation.mjs','/trip-source-preparation-ui.mjs','/trip-source-preparation-i18n.mjs','/trip-source-preparation.css','/trip-input-review.mjs','/trip-input-review-ui.mjs','/trip-input-review-i18n.mjs','/trip-input-review.css','/trip-meals.mjs','/shared/road-sphere.mjs','/meal-road-position.mjs','/shared/road-stops.mjs','/restaurant-cards.mjs','/meal-road-search.mjs','/meal-road-search-ui.mjs','/meal-road-search-i18n.mjs','/restaurant-search.mjs','/restaurant-search-ui.mjs','/restaurant-search-i18n.mjs','/restaurant-search.css','/meal-agenda.mjs','/meal-agenda-ui.mjs','/meal-agenda-i18n.mjs','/meal-agenda.css','/traveller-profiles.mjs','/traveller-profile-ui.mjs','/traveller-profile-i18n.mjs','/traveller-profile.css','/google-reviews.mjs','/charging-journeys.mjs','/charging-journeys-ui.mjs','/charging-journeys-i18n.mjs','/automatic-trip-assessment.mjs','/automatic-trip-journeys.mjs','/joint-trip-journeys.mjs','/fuel-purchases.mjs','/shared/fuel-purchases.mjs','/fuel-split.mjs','/shared/fuel-split.mjs','/break-reminder-ui.mjs','/break-reminder-i18n.mjs','/break-reminder.css','/trip-expenses.mjs','/trip-expenses-ui.mjs','/trip-expenses-i18n.mjs','/trip-expenses.css','/fuel-journeys.mjs','/fuel-journeys-ui.mjs','/fuel-journeys-i18n.mjs','/fuel-journeys.css','/overnight-journeys.mjs','/overnight-journeys-ui.mjs','/overnight-journeys-i18n.mjs','/overnight-journeys.css','/overnight-alternatives.mjs','/overnight-alternatives-ui.mjs','/overnight-alternatives-i18n.mjs','/overnight-alternatives.css','/area-comparison-ui.mjs','/area-comparison-i18n.mjs','/road-search.mjs','/charging-comparison.css','/charging-comparison-ui.mjs','/charging-comparison-i18n.mjs','/ev-energy.mjs','/ev-energy-i18n.mjs','/fuel-energy.mjs','/fuel-energy-i18n.mjs','/itinerary-comparison-ui.mjs','/itinerary-comparison-i18n.mjs','/itinerary-comparison.css','/stay-comparison-ui.mjs','/stay-comparison-i18n.mjs','/stay-comparison.css','/energy-plan-ui.mjs','/energy-plan-i18n.mjs','/energy-plan.css','/trip-schedule.mjs','/trip-schedule-ui.mjs','/trip-schedule-i18n.mjs','/trip-schedule.css','/driving-stretches.mjs','/discovery-layout.mjs','/fuel-detour-ui.mjs','/fuel-detour-i18n.mjs','/fuel-detour.css','/discovery-results.mjs','/driving-engine.mjs','/driving-ui.mjs','/driving-i18n.mjs','/driving.css','/driving-map.css','/', '/index.html', '/styles.css', '/fuel.css', '/charging-planning.css', '/charging-search.mjs', '/charging-planning-i18n.mjs', '/fuel-search.mjs', '/fuel-ui.mjs', '/fuel-i18n.mjs', '/app-shell.css', '/trip-stops.css', '/trip-stops.mjs', '/trip-stops-ui.mjs', '/trip-stops-i18n.mjs', '/live-planner.css', '/live-planner.mjs', '/live-i18n.mjs', '/ev-quotes.mjs', '/ev-i18n.mjs', '/mobile.mjs', '/mobile-i18n.mjs', '/shell-i18n.mjs', '/navigation.mjs', '/app.js', '/i18n.mjs', '/places.mjs', '/location-i18n.mjs', '/locations.mjs', '/route-drafts.mjs', '/icons.mjs', '/charging-status.mjs', '/motion.mjs', '/provider-visuals.mjs', '/map.mjs', '/map.css', '/enhancements.css', '/assets/mascot/idle.png', '/manifest.webmanifest', '/assets/mark.svg', '/assets/milo.png', '/assets/icon-192.png', '/assets/icon-512.png'];
+ // Natural activation only: product code never skips waiting, claims clients or reloads tabs.
+ /** @param {ArrayBuffer} bytes */
+diff --git a/scripts/meal-batch-browser-check.mjs b/scripts/meal-batch-browser-check.mjs
+index 9d25d59..a63eb0f 100644
+--- a/scripts/meal-batch-browser-check.mjs
++++ b/scripts/meal-batch-browser-check.mjs
+@@ -10,12 +10,12 @@ const files=['scripts/meal-batch-browser-check.mjs','scripts/fixtures/trip-sourc
+ const hashes=async()=>Object.fromEntries(await Promise.all(files.map(async file=>[file,createHash('sha256').update(await readFile(file)).digest('hex')]))),sourceHashes=await hashes();
+ const fixture=await startTripSourceFixture({withHotels:true,withMeals:true,mealDayHours:9});fixture.state.hours=27;
+ const browser=await chromium.launch({headless:true}),context=await browser.newContext({viewport:{width:1440,height:1100},hasTouch:true,reducedMotion:'reduce',serviceWorkers:'block'}),page=await context.newPage();page.setDefaultTimeout(15000);
+-const checks=[],errors=[],requests=[],batches=[],assessments=[],screenshots=[],external=[],pending=new Set();let gps=0;
++const checks=[],errors=[],requests=[],batches=[],admissions=[],assessments=[],screenshots=[],external=[],pending=new Set();let gps=0;
+ const pass=(name,evidence)=>{checks.push({name,result:'pass',evidence});console.log('PASS '+name);};
+ await context.exposeBinding('testOnlyMealBatchGps',()=>gps++);await context.addInitScript(()=>{localStorage.removeItem('miloroute.road-drafts.v1');localStorage.removeItem('miloroute.traveller-profile.v1');Object.defineProperty(navigator,'geolocation',{configurable:true,value:{getCurrentPosition(){void window['testOnlyMealBatchGps']();},watchPosition(){void window['testOnlyMealBatchGps']();return 1;},clearWatch(){}}});});
+ await context.route('**/*',route=>new URL(route.request().url()).origin===fixture.base?route.continue():(external.push(new URL(route.request().url()).hostname),route.abort()));
+ page.on('pageerror',error=>errors.push(error.stack??error.message));page.on('request',request=>{const url=new URL(request.url());if(url.origin===fixture.base&&url.pathname.startsWith('/api/'))requests.push({path:url.pathname,body:request.method()==='POST'?request.postDataJSON():null,operation:request.headers()['x-miloroute-planning-operation']??null});});
+-page.on('response',response=>{const target=new URL(response.url()).pathname==='/api/meal-corridor/batch'?batches:new URL(response.url()).pathname==='/api/itinerary-comparison'?assessments:null;if(!target)return;const task=response.json().then(body=>target.push(body)).catch(()=>{}).finally(()=>pending.delete(task));pending.add(task);});
++page.on('response',response=>{const target=new URL(response.url()).pathname==='/api/meal-corridor/admit'?admissions:new URL(response.url()).pathname==='/api/meal-corridor/batch'?batches:new URL(response.url()).pathname==='/api/itinerary-comparison'?assessments:null;if(!target)return;const task=response.json().then(body=>target.push(body)).catch(()=>{}).finally(()=>pending.delete(task));pending.add(task);});
+ const dialog=page.locator('#trip-source-dialog'),open=selector=>page.locator(selector).evaluate(node=>node.open=true);
+ async function choose(which,point){await page.fill(`#location-${which}`,point.label);await page.click(`[data-lookup-point="${which}"]`);await page.locator(`#${which}-matches .location-match`).first().click();}
+ async function generated(){await dialog.locator('[data-source-generate]').click();await page.waitForFunction(()=>!document.querySelector('#trip-source-dialog .source-loading'),{},{timeout:30000});await Promise.all([...pending]);}
+@@ -26,15 +26,23 @@ try{
+  await open('[data-schedule-panel]');await page.fill('#schedule-time','10:30');await page.selectOption('#schedule-zone','Europe/Paris');await open('[data-meal-panel]');await open('[data-meal-settings]');await page.fill('[data-meal-config="lunch.start"]','13:00');await page.fill('[data-meal-config="lunch.end"]','15:00');await page.selectOption('[data-meal-config="dinner.mode"]','suggest');await page.fill('[data-meal-config="dinner.start"]','16:00');await page.fill('[data-meal-config="dinner.end"]','18:30');await page.fill('[data-meal-config="minimumMinutes"]','45');
+  await page.click('[data-source-open]');await page.locator('#trip-source-dialog[open]').waitFor();await dialog.locator('[data-source-field="energy"]').uncheck();await dialog.locator('[data-source-field="nationality"]').fill('FR');assert.equal(await dialog.locator('[data-source-field^="night-"]').count(),2);for(const field of await dialog.locator('[data-source-field^="night-"]').all())await field.fill('10:30');assert.equal(await dialog.locator('[data-source-generate]').isDisabled(),false);
+  pass('Actual two-night intake has six dated meal obligations','27-hour synthetic road, three nine-hour driving days, explicit dated departures and lunch+dinner; ordinary basic planner, no energy session invented.');
+- await generated();assert.equal(await dialog.locator('[data-easy-draft]').count(),1);assert.equal(batches.length,1);const batch=batches[0];assert.equal(batch.scope,'meal-timetable-corridors');assert.equal(batch.status,'ready');assert.equal(batch.completed,true);assert.equal(batch.windowIds.length,6);assert.equal(new Set(batch.windowIds).size,6);assert.deepEqual(batch.counts,{windows:6,areas:18,supplierAttempts:1,cacheHits:0});assert.ok(batch.results.every(row=>row.areas.length===3&&row.results.length===3&&row.status==='ready'));assert.equal(fixture.calls.restaurants.length,1);assert.equal(fixture.calls.restaurantQueries.length,18);assert.equal(requests.filter(row=>row.path==='/api/meal-corridor/search').length,0);
+- const begin=requests.find(row=>row.path==='/api/planning-operations'),batchRequest=requests.find(row=>row.path==='/api/meal-corridor/batch');assert.deepEqual(begin.body.binding.options.tripMeals,{version:1,meals:[]});assert.deepEqual(Object.keys(batchRequest.body).sort(),['quoteToken','routeId','context','meals','radiusMeters'].sort());assert.match(batchRequest.operation,/^[A-Za-z0-9_-]{32}$/);assert.equal(batchRequest.body.windowIds,undefined);
++ const entered=await dialog.locator('[data-source-field]').evaluateAll(nodes=>nodes.map(node=>({name:node.getAttribute('data-source-field'),value:node.value,checked:node.checked})));let intercepted=0;
++ await page.route('**/api/meal-corridor/admit',async route=>{intercepted++;assert.equal(route.request().postDataJSON().branches.length,1);await route.fulfill({status:429,contentType:'application/json',body:JSON.stringify({error:{code:'PLANNER_CAPACITY',message:'TEST ONLY complete branch registry is busy.'}})});});
++ await generated();assert.equal(intercepted,1);assert.equal(batches.length,0);assert.equal(fixture.calls.restaurants.length,0);assert.equal(await dialog.locator('[data-easy-draft]').count(),0);assert.equal(await dialog.locator('[data-source-status]').innerText(),'Planning is busy. Try again shortly.');assert.deepEqual(await dialog.locator('[data-source-field]').evaluateAll(nodes=>nodes.map(node=>({name:node.getAttribute('data-source-field'),value:node.value,checked:node.checked}))),entered);assert.equal(await page.locator('[data-trip-stop-id]').count(),0);await page.unroute('**/api/meal-corridor/admit');
++ for(const [language,width]of [['en',390],['fr',320]]){if(await page.locator('html').getAttribute('lang')!==language)await page.locator('#language-switch').evaluate(node=>node.click());await page.setViewportSize({width,height:844});assert.equal(await dialog.locator('[data-source-status]').innerText(),language==='en'?'Planning is busy. Try again shortly.':'Planification occupée. Réessayez dans un instant.');const fix=dialog.locator('[data-source-fix]');await fix.scrollIntoViewIfNeeded();assert.equal(await fix.isEnabled(),true);const box=await fix.boundingBox();assert.ok(box.width>=44&&box.height>=44);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);assert.equal(await dialog.evaluate(node=>node.scrollWidth<=node.clientWidth),true);const name=`meal-composition-busy-${language}-${width}.png`;await page.screenshot({path:path.join(output,name)});screenshots.push(name);}
++ if(await page.locator('html').getAttribute('lang')!=='en')await page.locator('#language-switch').evaluate(node=>node.click());await page.setViewportSize({width:1440,height:1100});
++ pass('Actual Generate stops at composition admission denial before any meal request','One intercepted actual admission request, zero meal batches/physical restaurant attempts/drafts/added stops; declared nights and meal choices stay available for explicit retry.');
++ const successStart=requests.length;await generated();assert.equal(await dialog.locator('[data-easy-draft]').count(),1);assert.equal(batches.length,1);const batch=batches[0];assert.equal(batch.scope,'meal-timetable-corridors');assert.equal(batch.status,'ready');assert.equal(batch.completed,true);assert.equal(batch.windowIds.length,6);assert.equal(new Set(batch.windowIds).size,6);assert.deepEqual(batch.counts,{windows:6,areas:18,supplierAttempts:1,cacheHits:0});assert.ok(batch.results.every(row=>row.areas.length===3&&row.results.length===3&&row.status==='ready'));assert.equal(fixture.calls.restaurants.length,1);assert.equal(fixture.calls.restaurantQueries.length,18);assert.equal(requests.filter(row=>row.path==='/api/meal-corridor/search').length,0);
++ const begin=requests.slice(successStart).find(row=>row.path==='/api/planning-operations'),batchRequest=requests.slice(successStart).find(row=>row.path==='/api/meal-corridor/batch');assert.deepEqual(begin.body.binding.options.tripMeals,{version:1,meals:[]});assert.deepEqual(Object.keys(batchRequest.body).sort(),['quoteToken','routeId','context','meals','radiusMeters'].sort());assert.match(batchRequest.operation,/^[A-Za-z0-9_-]{32}$/);assert.equal(batchRequest.body.windowIds,undefined);
++ const accepted=admissions.filter(reply=>reply.status==='admitted'),admitRequests=requests.slice(successStart).filter(row=>row.path==='/api/meal-corridor/admit');assert.equal(accepted.length,2);assert.equal(admitRequests.length,2);for(const [index,reply]of accepted.entries()){assert.equal(reply.scope,'meal-composition-admission');assert.equal(reply.branches.length,1);assert.deepEqual(reply.counts,{areas:18,newAreas:18,reusedAreas:0,physicalAttempts:1});assert.deepEqual(reply.branches[0].windowIds,batch.windowIds);assert.equal(reply.branches[0].areaCount,18);assert.equal(reply.expiresAt,reply.branches[0].expiresAt);assert.deepEqual(Object.keys(reply).sort(),['status','scope','branches','expiresAt','counts'].sort());assert.equal(admitRequests[index].operation,batchRequest.operation);}assert.ok(requests.slice(successStart).findIndex(row=>row.path==='/api/meal-corridor/admit')<requests.slice(successStart).findIndex(row=>row.path==='/api/meal-corridor/batch'));
++ pass('Complete original-road admission is pure and precedes actual meal work','Initial and immediate pre-discovery snapshots each retain all six windows/eighteen samples/original road expiry, return no authority or reservation, and share the actual family operation.');
+  pass('One actual adapter fetch covers all six windows and eighteen samples','Real restaurant queryMany parses eighteen count-framed groups; complete private window/area DTOs remain intact, no per-window HTTP fallback or source omission.');
+- assert.equal(assessments.length,1);assert.ok(assessments[0].plans.every(row=>row.mealsEligible&&row.mealTiming.rows.length===6));const candidate=fixture.calls.comparisons[0].candidates[0];assert.equal(candidate.journey.context.stops.length,8);assert.equal(candidate.journey.context.meals.meals.length,6);assert.deepEqual(candidate.journey.context.stops.map(row=>row.kind),['break','break','stay','break','break','stay','break','break']);assert.ok(requests.filter(row=>['/api/route','/api/itinerary-comparison'].includes(row.path)&&row.operation).every(row=>row.operation===batchRequest.operation));
++ assert.equal(assessments.length,1);assert.ok(assessments[0].plans.every(row=>row.mealsEligible&&row.mealTiming.rows.length===6));const candidate=fixture.calls.comparisons[0].candidates[0];assert.equal(candidate.journey.context.stops.length,8);assert.equal(candidate.journey.context.meals.meals.length,6);assert.deepEqual(candidate.journey.context.stops.map(row=>row.kind),['break','break','stay','break','break','stay','break','break']);assert.ok(requests.slice(successStart).filter(row=>['/api/route','/api/itinerary-comparison'].includes(row.path)&&row.operation).every(row=>row.operation===batchRequest.operation));
+  assert.equal(await dialog.locator('[data-easy-apply]').isDisabled(),true);await dialog.locator('[data-easy-review]').check();assert.equal(await dialog.locator('[data-easy-apply]').isDisabled(),false);
+  for(const [language,width]of [['en',390],['fr',320]]){if(await page.locator('html').getAttribute('lang')!==language)await page.locator('#language-switch').evaluate(node=>node.click());await page.setViewportSize({width,height:844});await dialog.locator('[data-easy-details-summary]').first().click().catch(()=>{});await dialog.locator('[data-easy-apply]').scrollIntoViewIfNeeded();assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);const name=`meal-batch-six-window-${language}-${width}.png`;await page.screenshot({path:path.join(output,name)});screenshots.push(name);}
+  pass('Strict assessment retains all eight stops before deliberate Apply','Six planned meal intents and two sourced stays retain order, source clocks and explicit location review; all meals qualify before application.');
+  await dialog.locator('[data-easy-apply]').click();assert.equal(await dialog.evaluate(node=>node.open),false);assert.equal(await page.locator('[data-trip-stop-id]').count(),8);assert.equal(await page.locator('[data-trip-stop-id]').evaluateAll(nodes=>new Set(nodes.map(node=>node.getAttribute('data-trip-stop-id'))).size),8);
+  await page.click('#save-road');await page.fill('#trip-name','TEST ONLY complete six-window meals');await page.click('#save-form button[type="submit"]');await page.locator('#save-dialog').waitFor({state:'hidden'});const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('miloroute.road-drafts.v1')));assert.equal(saved.length,1);assert.equal(saved[0].snapshot.stops.length,8);assert.equal(saved[0].snapshot.meals.meals.length,6);assert.equal(JSON.stringify(saved).includes(begin.body.attemptId),false);assert.equal(JSON.stringify(saved).includes(batchRequest.operation),false);
+  pass('Actual Apply and Save preserve complete meals without transport authority','Eight unique ordered stops and six dated meal intents survive the real collectors and local Save; no attempt nonce or operation token persisted.');
+- assert.deepEqual(errors,[]);assert.equal(gps,0);assert.equal(fixture.calls.unexpected,0);const verifiedSourceHashes=await hashes();assert.deepEqual(verifiedSourceHashes,sourceHashes);await writeFile(path.join(output,'meal-batch-browser-report.json'),JSON.stringify({status:'pass',scope:'TEST ONLY actual served six-window basic Apply/Save with synthetic suppliers, real Overpass adapter and private registries; no providers/GPS/booking/native/deployment',checks,screenshots,gps,errors,counts:batch.counts,upstreamAttempts:fixture.calls.restaurants.length,requests,sourceHashes,verifiedSourceHashes,externalResourcesBlocked:[...new Set(external)]},null,2)+'\n');console.log(`${checks.length} complete meal batch groups passed. ${output}`);
+-}catch(error){await page.screenshot({path:path.join(output,'meal-batch-failure.png')});await writeFile(path.join(output,'meal-batch-failure.json'),JSON.stringify({error:String(error),checks,errors,requests,batches,assessments,providerCalls:fixture.calls.restaurants,dialog:await dialog.innerText().catch(()=>''),body:(await page.locator('body').innerText()).slice(-10000)},null,2)+'\n');throw error;}finally{await browser.close();await fixture.close();}
++ assert.deepEqual(errors,[]);assert.equal(gps,0);assert.equal(fixture.calls.unexpected,0);const verifiedSourceHashes=await hashes();assert.deepEqual(verifiedSourceHashes,sourceHashes);await writeFile(path.join(output,'meal-batch-browser-report.json'),JSON.stringify({status:'pass',scope:'TEST ONLY actual served six-window basic Apply/Save with synthetic suppliers, real Overpass adapter and private registries; no providers/GPS/booking/native/deployment',checks,screenshots,gps,errors,counts:batch.counts,upstreamAttempts:fixture.calls.restaurants.length,requests,admissions,sourceHashes,verifiedSourceHashes,externalResourcesBlocked:[...new Set(external)]},null,2)+'\n');console.log(`${checks.length} complete meal batch groups passed. ${output}`);
++}catch(error){await page.screenshot({path:path.join(output,'meal-batch-failure.png')});await writeFile(path.join(output,'meal-batch-failure.json'),JSON.stringify({error:String(error),checks,errors,requests,batches,admissions,assessments,providerCalls:fixture.calls.restaurants,dialog:await dialog.innerText().catch(()=>''),body:(await page.locator('body').innerText()).slice(-10000)},null,2)+'\n');throw error;}finally{await browser.close();await fixture.close();}
+diff --git a/scripts/release-gate.json b/scripts/release-gate.json
+index cbc644a..f27d7ba 100644
+--- a/scripts/release-gate.json
++++ b/scripts/release-gate.json
+@@ -156,7 +156,7 @@
+       "name": "meal-batch",
+       "script": "meal-batch",
+       "report": "meal-batch-browser-report.json",
+-      "minimumChecks": 4
++      "minimumChecks": 6
+     },
+     {
+       "name": "meal-recovery",
+diff --git a/server/app.mjs b/server/app.mjs
+index 0b0162a..d50d082 100644
+--- a/server/app.mjs
++++ b/server/app.mjs
+@@ -68,7 +68,7 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider
+   liveServices ??= createLiveTripServices({env,now,vehicleCatalog});
+   geographyProvider ??= createGeographyProvider({env,now,budget:liveServices.budget});
+   const operations=createPlanningOperations({now,timeoutMs:planningDeadlineMs});
+-  const planningPaths=new Set(['/api/hotels/search','/api/fuel-corridor','/api/charging-corridor','/api/meal-corridor/search','/api/meal-corridor/batch','/api/route','/api/fuel-purchase-plan','/api/ev/arrival-preview','/api/ev/session-estimates','/api/itinerary-comparison']);
++  const planningPaths=new Set(['/api/hotels/search','/api/fuel-corridor','/api/charging-corridor','/api/meal-corridor/search','/api/meal-corridor/batch','/api/meal-corridor/admit','/api/route','/api/fuel-purchase-plan','/api/ev/arrival-preview','/api/ev/session-estimates','/api/itinerary-comparison']);
+   const principalFor=req=>{const forwarded=req.headers['x-miloroute-client-ip'];return env.TRIP_TRUST_PROXY==='true'&&typeof forwarded==='string'&&isIP(forwarded)?forwarded:req.socket.remoteAddress??'unknown';};
+   const clients = new Map();
+   const googleVenues=createGoogleVenues({env,now,publicDir});
+@@ -190,6 +190,14 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider
+         const input=bind(url.pathname,await body(req,url.pathname==='/api/itinerary-search'?262144:65536,options));
+         const result=await (url.pathname==='/api/itinerary-search'?liveServices.itinerarySearch:liveServices.itineraryComparison)(input,options);return json(res,200,observe(result));
+       }
++      if(url.pathname==='/api/meal-corridor/admit'){
++        if(req.method!=='POST')return fail(res,405,'METHOD_NOT_ALLOWED','Use POST to check complete meal composition.');
++        if(url.search)return fail(res,400,'INVALID_PROVIDER_REQUEST','Meal admission does not accept URL parameters.');
++        if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']??''))return fail(res,415,'JSON_REQUIRED','Send this request as application/json.');
++        if(!operation)throw new PlanningLimitError('PLANNING_OPERATION',400,'Start a current trip search before checking meal composition.');
++        const input=bind(url.pathname,await body(req,3*BODY_LIMIT+64,options));
++        return json(res,200,observe(liveServices.mealCorridorAdmit(input,options)));
++      }
+       if(url.pathname==='/api/meal-corridor/batch'){
+         if(req.method!=='POST')return fail(res,405,'METHOD_NOT_ALLOWED','Use POST for complete dated meal discovery.');
+         if(url.search)return fail(res,400,'INVALID_PROVIDER_REQUEST','Meal discovery does not accept URL parameters.');
+diff --git a/server/live-trip.mjs b/server/live-trip.mjs
+index 98f73ce..fbc0872 100644
+--- a/server/live-trip.mjs
++++ b/server/live-trip.mjs
+@@ -209,6 +209,10 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
+       checkField(context?.schedule?.timeZone,binding.schedule?.timeZone);
+       if(context?.party!==undefined)checkField(context.party,binding.settings?.party);
+     };
++    if(pathname==='/api/meal-corridor/admit'){
++      if(!input||Object.keys(input).length!==1||!Array.isArray(input.branches)||input.branches.length<1||input.branches.length>3||Reflect.ownKeys(input.branches).length!==input.branches.length+1)deny();
++      for(const branch of input.branches)assertPlanningRequest(handle,'/api/meal-corridor/batch',branch);return;
++    }
+     if(pathname==='/api/route'){handle.authorizeRoute(input,mealRoadService.resolvePoints(handle,input?.waypoints??[]));return;}
+     if(pathname==='/api/hotels/search'){
+       const anchor=anchors.get(input?.anchorToken);currentStayArea(anchor);road(anchor.roadToken,anchor.routeId);
+@@ -246,5 +250,5 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
+     }
+     if(input?.context?.departureDate!==undefined)dated(input.context);
+   }
+-  return {budget,planningRoot,assertPlanningRequest,assertRouteAdmission:()=>checkTicketCapacity(routes,TICKET_LIMITS.routes,now()),assertChargingAdmission:()=>checkTicketCapacity(stations,TICKET_LIMITS.charging,now()),assertFuelAdmission:fuelDetourService.checkCapacity,register,mealCorridor:mealCorridorService.search,mealCorridorBatch:mealCorridorService.batch,mealAreas:mealRoadService.area,mealRestaurantSearch:mealRoadService.search,restaurantSearch:restaurantSearchService.search,itineraryComparison:itineraryService.compare,itinerarySearch:itinerarySearchService.compare,energyTrip:energyTripService.energyTrip,fuelPurchasePlan:energyTripService.fuelPurchasePlan,journeyTrip:journeyTripService.journeyTrip,evArrival:evArrivalService.evArrival,stayDetours:stayDetourService.stayDetours,breakDetours:breakDetourService.breakDetours,chargingDetours:chargingDetourService.chargingDetours,fuelCorridor:fuelCorridorService.fuelCorridor,chargingCorridor:chargingCorridorService.chargingCorridor,registerFuel:fuelDetourService.registerFuel,fuelDetours:fuelDetourService.fuelDetours,registerCharging,evEstimate,estimate,stops,hotelSearch,hotelDetail,hotels,capabilities:()=>({restaurants:restaurants.capabilities(),hotels:hotels.capabilities(),tolls:tolls.capabilities(),evTariffs:evPrices.capabilities(),booking:'contact-handoff',energyPlanning:'finite-user-assumptions',journeyPlanning:'finite-declared-timing-and-driving-constraints',itineraryComparison:'selected-source-quotes-and-declared-assumptions'})};
++  return {budget,planningRoot,assertPlanningRequest,assertRouteAdmission:()=>checkTicketCapacity(routes,TICKET_LIMITS.routes,now()),assertChargingAdmission:()=>checkTicketCapacity(stations,TICKET_LIMITS.charging,now()),assertFuelAdmission:fuelDetourService.checkCapacity,register,mealCorridor:mealCorridorService.search,mealCorridorBatch:mealCorridorService.batch,mealCorridorAdmit:mealCorridorService.admit,mealAreas:mealRoadService.area,mealRestaurantSearch:mealRoadService.search,restaurantSearch:restaurantSearchService.search,itineraryComparison:itineraryService.compare,itinerarySearch:itinerarySearchService.compare,energyTrip:energyTripService.energyTrip,fuelPurchasePlan:energyTripService.fuelPurchasePlan,journeyTrip:journeyTripService.journeyTrip,evArrival:evArrivalService.evArrival,stayDetours:stayDetourService.stayDetours,breakDetours:breakDetourService.breakDetours,chargingDetours:chargingDetourService.chargingDetours,fuelCorridor:fuelCorridorService.fuelCorridor,chargingCorridor:chargingCorridorService.chargingCorridor,registerFuel:fuelDetourService.registerFuel,fuelDetours:fuelDetourService.fuelDetours,registerCharging,evEstimate,estimate,stops,hotelSearch,hotelDetail,hotels,capabilities:()=>({restaurants:restaurants.capabilities(),hotels:hotels.capabilities(),tolls:tolls.capabilities(),evTariffs:evPrices.capabilities(),booking:'contact-handoff',energyPlanning:'finite-user-assumptions',journeyPlanning:'finite-declared-timing-and-driving-constraints',itineraryComparison:'selected-source-quotes-and-declared-assumptions'})};
+ }
+diff --git a/server/meal-corridor.mjs b/server/meal-corridor.mjs
+index 6ea424e..a62bbf4 100644
+--- a/server/meal-corridor.mjs
++++ b/server/meal-corridor.mjs
+@@ -1,7 +1,7 @@
+ import {checkRequest,PlanningLimitError} from './request-lifetime.mjs';
+ import {RequestError} from '../shared/planner.mjs';
+ import {pause} from './fuel-detours.mjs';
+-import {createMealTimetableSearch,mealLaneBusy,mealFallbackDelay,trackMealQuery} from './meal-timetable.mjs';
++import {createMealTimetableSearch,createMealCompositionAdmission,mealLaneBusy,mealFallbackDelay,trackMealQuery} from './meal-timetable.mjs';
+ 
+ const sharedLane={active:false};
+ const exact=(value,keys)=>value&&typeof value==='object'&&!Array.isArray(value)&&[Object.prototype,null].includes(Object.getPrototypeOf(value))&&Reflect.ownKeys(value).length===keys.length&&Reflect.ownKeys(value).every(key=>typeof key==='string'&&keys.includes(key));
+@@ -64,5 +64,5 @@ export function createMealCorridorService({mealService,provider,now=()=>Date.now
+    return {...base,status,results,expiresAt:new Date(sourceExpiry).toISOString(),counts:{planned:base.areas.length,queried:queries,completed},completed:all};
+   }finally{clearTimeout(timer);signal?.removeEventListener('abort',cancel);lane.active=false;}
+  }
+- return {search,batch:createMealTimetableSearch({mealService,provider,now,wallNow,wait,lane,timeoutMs})};
++ return {search,admit:createMealCompositionAdmission({mealService,provider,now,wallNow,lane,timeoutMs}),batch:createMealTimetableSearch({mealService,provider,now,wallNow,wait,lane,timeoutMs})};
+ }
+diff --git a/server/meal-road-search.mjs b/server/meal-road-search.mjs
+index 9d039bb..20a15ea 100644
+--- a/server/meal-road-search.mjs
++++ b/server/meal-road-search.mjs
+@@ -37,28 +37,44 @@ export function createMealRoadSearchService({getRouteEntry,provider,now=()=>Date
+  function assertIssuedAccess(stored,raw,options){
+   if(stored.issuedFor&&!same(stored.issuedFor,issuer(options,raw.radiusMeters)))fail();
+  }
+- function issue(base,positions,expiry,issuedFor=null,options={}){
+-  checkRequest(options);const clock=now(),rows=[],values=[];
+-  if(issuedFor)for(const stored of areas.values())if(stored.expiresAt>clock&&stored.issuedFor?.principal===issuedFor.principal&&same(stored.issuedFor.root,issuedFor.root)&&same(stored.road,base.road)){
+-   // One road ticket is immutable: never turn a changed supplier stamp into
+-   // renewed authority merely because an exact reuse lookup no longer matches.
++ /** Shared exact allocation logic: inspection never publishes or renews records. */
++ function allocation(store,base,positions,expiry,issuedFor,clock,makeToken){
++  const rows=[],values=[];
++  if(issuedFor)for(const stored of store.values())if(stored.expiresAt>clock&&stored.issuedFor?.principal===issuedFor.principal&&same(stored.issuedFor.root,issuedFor.root)&&same(stored.road,base.road)){
+    if(stored.expiresAt!==expiry||stored.fetchedAt!==base.fetchedAt||!same(stored.source,base.source))fail();
+   }
+   for(const position of positions){
+    let prior;
+-   if(issuedFor)for(const stored of areas.values()){
++   if(issuedFor)for(const stored of [...store.values(),...rows.map(([_key,value])=>value)]){
+     if(stored.expiresAt<=clock||!same(stored.issuedFor,issuedFor)||!same(stored.road,base.road)||!same(stored.context,base.context))continue;
+     const {token:ignored,...derived}=stored.area;if(same(derived,position)){prior=stored;break;}
+    }
+    if(prior){values.push(structuredClone(prior.area));continue;}
+-   const value={...structuredClone(position),token:randomBytes(24).toString('base64url')};values.push(value);
++   const value={...structuredClone(position),token:makeToken()};values.push(value);
+    rows.push([value.token,{...structuredClone(base),area:structuredClone(value),expiresAt:expiry,...(issuedFor?{issuedFor:structuredClone(issuedFor)}:{})}]);
+   }
+-  // Reuse does not rewrite live records. Every genuinely new row fits before
+-  // any insertion, and no other traveller's authority is evicted for space.
++  return {rows,values};
++ }
++ function issue(base,positions,expiry,issuedFor=null,options={}){
++  checkRequest(options);const clock=now(),{rows,values}=allocation(areas,base,positions,expiry,issuedFor,clock,()=>randomBytes(24).toString('base64url'));
+   checkTicketPublication(areas,rows,TICKET_LIMITS.meals,clock);checkRequest(options);
+   for(const [key,value]of rows)areas.set(key,value);return values;
+  }
++ /** Simulate all branches on one private copy, including existing listings. */
++ function admitCorridors(prepared,options={}){
++  checkRequest(options);const clock=now(),snapshot=structuredClone(areas);let sequence=0,total=0,newAreas=0;
++  const makeToken=()=>{let value;do{value='admission'+String(sequence++).padStart(23,'0');}while(snapshot.has(value));return value;};
++  for(const branch of prepared){
++   if(!branch.bound.current())fail();
++   const positions=branch.windows.flatMap(row=>row.areas),issuedFor=issuer(options,branch.radiusMeters);
++   if(!issuedFor)throw new PlanningLimitError('PLANNING_OPERATION',400,'Start a current trip search before checking meal composition.');
++   const {rows}=allocation(snapshot,branch.base,positions,branch.bound.expiry,issuedFor,clock,makeToken);
++   checkTicketPublication(snapshot,rows,TICKET_LIMITS.meals,clock);
++   for(const [key,value]of rows)snapshot.set(key,value);
++   total+=positions.length;newAreas+=rows.length;
++  }
++  checkRequest(options);return {areas:total,newAreas,reusedAreas:total-newAreas};
++ }
+  function area(raw){
+   const {bound,context,base}=prepare(raw),derived=deriveMealRoadArea(bound.selected,context,raw.windowId);
+   if(derived.status!=='ready')return {...base,...derived};
+@@ -147,5 +163,5 @@ export function createMealRoadSearchService({getRouteEntry,provider,now=()=>Date
+   checkRequest(options);
+   return sourceResult(raw,stored,bound,result);
+  }
+- return {area,search,corridorAreas,areaWorkHint,prepareCorridors,issueCorridors,searchMany,rememberSources,resolvePoints};
++ return {area,search,corridorAreas,areaWorkHint,prepareCorridors,admitCorridors,issueCorridors,searchMany,rememberSources,resolvePoints};
+ }
+diff --git a/server/meal-timetable.mjs b/server/meal-timetable.mjs
+index 819e619..720bcda 100644
+--- a/server/meal-timetable.mjs
++++ b/server/meal-timetable.mjs
+@@ -11,6 +11,55 @@ export function trackMealQuery(lane,promise,wallNow,unknown){
+  const completed=()=>{const end=wallNow();if(Number.isFinite(end))lane.fallbackLastEnd=end;if(lane.fallbackDrain===actual)lane.fallbackDrain=null;};
+  void actual.then(completed,completed);return actual;
+ }
++const exact=(value,keys)=>value&&typeof value==='object'&&!Array.isArray(value)&&[Object.prototype,null].includes(Object.getPrototypeOf(value))&&Reflect.ownKeys(value).length===keys.length&&Reflect.ownKeys(value).every(key=>typeof key==='string'&&keys.includes(key));
++const dense=value=>Array.isArray(value)&&Reflect.ownKeys(value).length===value.length+1&&Array.from({length:value.length},(_row,index)=>Object.hasOwn(value,index)).every(Boolean);
++const busy=()=>{throw new RequestError('The planner is busy. Try again shortly; your current trip is kept.',[],'PLANNER_CAPACITY');};
++/** No tokens, supplier calls, spend reservations or live registry/cache pruning.
++ * Physical attempts model successful earlier work; later failures, cache eviction,
++ * source bytes and concurrent admission still require the existing actual guards. */
++export function createMealCompositionAdmission({mealService,provider,now=Date.now,wallNow=Date.now,lane,timeoutMs=25000}){
++ return function admit(raw,options={}){
++  checkRequest(options);
++  if(!options.allowance)throw new PlanningLimitError('PLANNING_OPERATION',400,'Start a current trip search before checking meal composition.');
++  if(!exact(raw,['branches'])||!dense(raw.branches)||raw.branches.length<1||raw.branches.length>3)throw new RequestError('Provide every meal composition branch.',[],'INVALID_PROVIDER_REQUEST');
++  if(raw.branches.some(branch=>Buffer.byteLength(JSON.stringify(branch),'utf8')>16384)||Buffer.byteLength(JSON.stringify(raw),'utf8')>3*16384+64)throw new RequestError('Request is too large.',[],'BODY_TOO_LARGE');
++  // Derive every dense agenda first: a later invalid branch cannot observe capacity.
++  const prepared=raw.branches.map(branch=>mealService.prepareCorridors(branch));
++  if(mealLaneBusy(lane))busy();
++  const counts=mealService.admitCorridors(prepared,options),batched=typeof provider.queryMany==='function';
++  const reportedSpacing=provider.capabilities?.().minimumIntervalMs,spacing=Number.isFinite(reportedSpacing)?Math.max(2000,reportedSpacing):2000;
++  const projected=new Map(),remaining=options.allowance.snapshotAllowance?.().restaurants?.remaining;let physicalAttempts=0,elapsed=0,lastProjectedStart=-Infinity;
++  const needsCold=(hint,clock)=>{
++   if(!hint)return true;
++   if(hint.kind==='cache')return !Number.isFinite(Date.parse(hint.expiresAt))||Date.parse(hint.expiresAt)<=clock;
++   return !['join','disabled'].includes(hint.kind);
++  };
++  for(const branch of prepared){
++   const inputs=branch.windows.flatMap(row=>row.areas).map(area=>({coordinates:area.point.coordinates.slice(),radiusMeters:branch.radiusMeters}));
++   if(!inputs.length)continue;
++   const hint=batched&&typeof provider.queryManyWorkHint==='function'?provider.queryManyWorkHint(inputs):null;
++   const hints=inputs.map(input=>typeof provider.queryWorkHint==='function'?provider.queryWorkHint(input):null);
++   if(hint?.kind==='busy'&&hint.nextAdmissionDelayMs===null||hints.some(row=>row?.kind==='busy'&&row.nextAdmissionDelayMs===null))busy();
++   const forecast=now()+elapsed;
++   const novel=new Set(inputs.filter((input,index)=>(projected.get(JSON.stringify(input))??-Infinity)<=forecast&&needsCold(hints[index],forecast)).map(input=>JSON.stringify(input)));
++   const cold=batched?needsCold(hint,forecast)&&novel.size?1:0:novel.size;
++   if(Number.isFinite(remaining)&&physicalAttempts+cold>remaining)throw new PlanningLimitError('PLANNING_ALLOWANCE',429,'The complete meal composition exceeds this trip search allowance.');
++   const initial=batched?hint:hints[0];
++   const delay=cold?initial&&['cold','busy'].includes(initial.kind)&&Number.isFinite(initial.nextAdmissionDelayMs)?Math.max(0,initial.nextAdmissionDelayMs):initial?0:mealFallbackDelay(lane,wallNow(),spacing):0;
++   // Keep the same prospective single-batch timeout and minimum legacy pacing;
++   // cumulative branches consume one family lifetime, never fresh ninety seconds.
++   const duration=cold?(batched?7000:Math.max(0,cold-1)*spacing):0;
++   const previousElapsed=elapsed,start=cold?Math.max(elapsed,delay,lastProjectedStart+spacing):elapsed;
++   elapsed=start+duration;if(cold)lastProjectedStart=batched?start:start+duration;
++   const cap=Number.isFinite(timeoutMs)?Math.max(1,Math.min(25000,timeoutMs)):25000;
++   if(elapsed-previousElapsed>=cap||elapsed>=Math.min(branch.bound.expiry-now(),options.allowance.remainingMs?.()??Infinity))throw new PlanningLimitError('PLANNING_DEADLINE',504,'The complete meal composition cannot fit the remaining search lifetime.');
++   physicalAttempts+=cold;inputs.forEach((input,index)=>{const key=JSON.stringify(input),existing=projected.get(key)??-Infinity;if(existing>forecast)return;const work=hints[index];projected.set(key,needsCold(work,forecast)||work?.kind!=='cache'?Infinity:Date.parse(work.expiresAt));});
++  }
++  checkRequest(options);if(prepared.some(branch=>!branch.bound.current()))throw new RequestError('The meal composition expired.',[],'INVALID_PROVIDER_REQUEST');
++  const branches=prepared.map(branch=>({road:structuredClone(branch.base.road),context:structuredClone(branch.base.context),radiusMeters:branch.radiusMeters,windowIds:branch.windows.map(row=>row.windowId),areaCount:branch.windows.reduce((sum,row)=>sum+row.areas.length,0),expiresAt:new Date(branch.bound.expiry).toISOString()}));
++  return {status:'admitted',scope:'meal-composition-admission',branches,expiresAt:new Date(Math.min(...prepared.map(branch=>branch.bound.expiry))).toISOString(),counts:{...counts,physicalAttempts}};
++ };
++}
+ /** Complete dated meal discovery. All geographic positions remain server-owned. */
+ export function createMealTimetableSearch({mealService,provider,now=Date.now,wallNow=Date.now,wait=pause,lane,timeoutMs=25000}){
+  return async function batch(raw,options={}){
+diff --git a/tests/easy-ev-joint-drafts.test.mjs b/tests/easy-ev-joint-drafts.test.mjs
+index b7df360..a8afac6 100644
+--- a/tests/easy-ev-joint-drafts.test.mjs
++++ b/tests/easy-ev-joint-drafts.test.mjs
+@@ -4,7 +4,8 @@ import {prepareEasyJointDrafts,bindEasyJointAssessment,easyJointComparisonGroups
+ import {selectedItineraryFixture,SELECTED_ITINERARY_CLOCK as CLOCK} from './fixtures/selected-itinerary-fixture.mjs';
+ import {journeyRequestFromDraft,declaredJourneyActivity} from '../public/energy-plan-ui.mjs';
+ import {liveHotelRoadContext} from '../public/live-planner.mjs';
+-import {defaultMealPreferences} from '../public/meal-agenda.mjs';
++import {defaultMealPreferences,assessMealAgenda} from '../public/meal-agenda.mjs';
++import {deriveMealRoadAreas} from '../public/meal-road-position.mjs';
+ import {emptyTripMeals} from '../public/trip-meals.mjs';
+ const clone=structuredClone;
+ test('fresh modeled EV scope binds genuine private assessment without weakening issuer validation',async t=>{
+@@ -46,7 +47,7 @@ async function evFixture(t,{stops=[],duration=()=>30,meal='packed',roadSeconds=9
+  const deps={now:()=>clock,wait:async ms=>{clock+=ms;},route:async request=>{roads++;starts.push(clock);requests.push(clone(request));return road(request,request.waypoints.length===1?[50000,70000]:request.waypoints.map(()=>30000).concat(70000));},evArrival:async request=>{arrivals++;forecasts.push(clone(request));return api.evArrival(request);},sessionEstimates:async request=>{quotes++;return api.evEstimate(request);}};
+  const provider=createRestaurantProvider({env:{},lanes:{},now:()=>clock,fetchImpl:async(_url,init)=>{const match=/around:\d+,([^,]+),([^)]+)/.exec(new URLSearchParams(init.body).get('data'));return Response.json({elements:[{type:'node',id:Math.round(Number(match[2])*100000),lat:Number(match[1])+.00001,lon:Number(match[2]),tags:{amenity:'restaurant',name:'TEST ONLY lunch cafe','addr:street':'Lunch street','addr:housenumber':'12'}}]});}}),service=createMealRoadSearchService({provider,now:()=>clock,getRouteEntry:input=>entries.get(input.quoteToken)}),corridor=createMealCorridorService({mealService:service,provider,now:()=>clock,wallNow:()=>clock,lane:{active:false},wait:async ms=>{clock+=ms;}});
+  deps.searchCorridor=async(request,options)=>{mealCalls.push(clone(request));return corridor.search(request,options);};
+- return {input,prepared,deps,api,project,road,requests,forecasts,starts,mealCalls,get clock(){return clock;},set clock(value){clock=value;},get roads(){return roads;},get sourceCalls(){return sourceCalls;},get arrivals(){return arrivals;},get quotes(){return quotes;}};
++ return {input,prepared,deps,api,entries,project,road,requests,forecasts,starts,mealCalls,get clock(){return clock;},set clock(value){clock=value;},get roads(){return roads;},get sourceCalls(){return sourceCalls;},get arrivals(){return arrivals;},get quotes(){return quotes;}};
+ }
+ test('fresh Easy retains no-charge baseline and two final-road privately qualified charging alternatives',async t=>{
+  const f=await evFixture(t),before=clone({input:f.input,prepared:f.prepared}),batch=await prepareEasyJointDrafts(f.input,f.prepared,f.deps);
+@@ -152,3 +153,32 @@ test('two-session meal capacity uses the actual dated agenda instead of reservin
+  for(const plan of batch.plans){assert.deepEqual(plan.snapshot.stops.filter(stop=>stop.id.startsWith('kept-break-')),before.current.snapshot.stops);assert.equal(plan.snapshot.meals.meals.length,1);assert.equal(plan.snapshot.meals.meals[0].intent.localDate,'2026-10-03');}
+  assert.deepEqual(f.input,before);
+ });
++
++test('all actual initial EV roads are admitted together before first meal discovery and final forecasting',async t=>{
++ const f=await evFixture(t,{meal:'suggest',roadSeconds:7200}),admissions=[];
++ const batch=await prepareEasyJointDrafts(f.input,f.prepared,{...f.deps,admitBranches:async request=>{admissions.push(clone(request));if(admissions.length===1){assert.equal(request.branches.length,3);assert.equal(new Set(request.branches.map(row=>row.quoteToken)).size,3);assert.equal(f.roads,2);assert.equal(f.mealCalls.length,0);assert.equal(f.arrivals,0);assert.equal(f.quotes,0);}return admissionReply(request,f.entries);},searchCorridor:async(request,options)=>{assert.ok(f.roads>=2);const admitted=admissions.at(-1).branches;assert.equal(admitted.length,1);assert.equal(admitted[0].quoteToken,request.quoteToken);assert.deepEqual(admitted[0].context,request.context);return f.deps.searchCorridor(request,options);}});
++ assert.equal(batch.plans.length,3);assert.ok(admissions.length>=4);assert.equal(batch.mealQueryCount,f.mealCalls.length);
++});
++test('a revised EV meal seed is re-admitted before discovery and rejection spends no next-round source query',async t=>{
++ const f=await evFixture(t,{meal:'suggest',roadSeconds:1200}),before=clone({input:f.input,prepared:f.prepared});let admissions=0,initialActivity=null,mealsAtDenial=null;
++ await assert.rejects(prepareEasyJointDrafts(f.input,f.prepared,{...f.deps,admitBranches:async request=>{admissions++;if(request.branches.length>1){assert.equal(request.branches.length,3);assert.equal(f.mealCalls.length,0);return admissionReply(request,f.entries);}const stop=request.branches[0].context.stops.find(row=>row.id.startsWith('easy-ev-')),activity=request.branches[0].context.schedule.stops.find(row=>row.stopId===stop?.id)?.activitySeconds;if(initialActivity===null)initialActivity=activity;else if(activity!==initialActivity){assert.ok(f.quotes>0);mealsAtDenial=f.mealCalls.length;throw new TypeError('limit');}return admissionReply(request,f.entries);}}),/limit/);
++ assert.ok(admissions>=3);assert.ok(Number.isSafeInteger(mealsAtDenial));assert.equal(f.mealCalls.length,mealsAtDenial);assert.deepEqual({input:f.input,prepared:f.prepared},before);
++});
++
++// TEST ONLY admission envelope from the fixture's actual registered roads;
++// it supplies no source observation or selected venue authority.
++function admissionReply(request,entries){
++ const branches=request.branches.map(raw=>{
++  const entry=entries.get(raw.quoteToken),selected=entry.routes.find(row=>row.id===raw.routeId),agenda=assessMealAgenda(selected,raw.context.stops,raw.context.schedule,{departureDate:raw.context.departureDate,preferences:raw.context.mealPreferences}),windowIds=agenda.windows.filter(row=>row.mode==='suggest').map(row=>row.id);
++  return {road:{quoteToken:raw.quoteToken,routeId:raw.routeId},context:clone(raw.context),radiusMeters:raw.radiusMeters,windowIds,areaCount:windowIds.reduce((sum,id)=>sum+deriveMealRoadAreas(selected,raw.context,id).areas.length,0),expiresAt:iso(entry.expiresAt)};
++ }),areas=branches.reduce((sum,row)=>sum+row.areaCount,0),expiry=Math.min(...branches.map(row=>Date.parse(row.expiresAt)));
++ return {status:'admitted',scope:'meal-composition-admission',branches,expiresAt:iso(expiry),counts:{areas,newAreas:areas,reusedAreas:0,physicalAttempts:Math.min(areas,branches.length)}};
++}
++
++test('source-only EV preflight cancellation, captured edits and original expiry stop discovery and forecasting',async t=>{
++ for(const reason of ['cancel','edit','expiry']){
++  const f=await evFixture(t,{meal:'suggest',roadSeconds:7200}),controller=new AbortController();let admissions=0;
++  await assert.rejects(prepareEasyJointDrafts(f.input,f.prepared,{...f.deps,signal:controller.signal,admitBranches:async request=>{admissions++;const reply=admissionReply(request,f.entries);if(reason==='cancel')controller.abort();if(reason==='edit')f.input.current.energyDraft.initial='39';if(reason==='expiry')f.clock=f.prepared.expiry;return reply;}}),new RegExp(reason==='cancel'?'cancelled':reason==='edit'?'changed':'expired'));
++  assert.equal(admissions,1);assert.equal(f.roads,2);assert.equal(f.mealCalls.length,0);assert.equal(f.arrivals,0);assert.equal(f.quotes,0);
++ }
++});
+diff --git a/tests/easy-hotel-drafts.test.mjs b/tests/easy-hotel-drafts.test.mjs
+index df7d234..999b4f4 100644
+--- a/tests/easy-hotel-drafts.test.mjs
++++ b/tests/easy-hotel-drafts.test.mjs
+@@ -176,3 +176,28 @@ test('complete six-window batch retains all eighteen samples across three hotel
+  const drafts=await prepareEasyHotelDrafts(f.input,f.prepared,{...f.deps,searchBatch:async(request,options)=>{const reply=await f.corridor.batch(request,options);manifests.push(reply);return reply;},searchCorridor:async()=>{throw new Error('legacy transport must not run');}});assert.equal(drafts.plans.length,3);assert.equal(drafts.mealQueryCount,18);assert.equal(manifests.length,3);assert.ok(manifests.every(reply=>reply.windowIds.length===6&&reply.results.every(row=>row.areas.length===3&&row.results.length===3)));assert.ok(drafts.plans.every(plan=>plan.snapshot.stops.length===8&&plan.snapshot.meals.meals.length===6));assert.ok(f.waits.every(ms=>ms<=1000),'client route pacing remains; no two-second per-window meal padding');assert.deepEqual({input:f.input,prepared:f.prepared},before);
+  const raw=await f.api.itineraryComparison(itineraryComparisonRequest(drafts.plans,{now:f.clock}));assert.ok(raw.plans.every(row=>row.mealsEligible&&row.mealTiming.rows.length===6));assert.ok(bindEasyTripAssessment(raw,drafts,{now:f.clock}));assert.ok(f.providerLanes.requests<=3,'at most one physical cold fetch per complete branch');
+ });
++
++test('all detached hotel seeds are transformed before the first restaurant discovery',async()=>{
++ const f=await fixture(),transformed=[];
++ const drafts=await prepareEasyHotelDrafts(f.input,f.prepared,{...f.deps,transformBranch:async(plan,{index})=>{transformed.push(index);return plan;},searchCorridor:async(request,options)=>{assert.deepEqual(transformed,[0,1,2]);return f.deps.searchCorridor(request,options);}});
++ assert.equal(drafts.plans.length,3);assert.equal(f.queryCalls,6);
++});
++test('a later invalid hotel seed and the aggregate logical allowance reject before any restaurant discovery',async()=>{
++ for(const cause of ['later-timing','aggregate-limit']){
++  const f=await fixture();let transformed=0;
++  await assert.rejects(prepareEasyHotelDrafts(f.input,f.prepared,{...f.deps,...(cause==='aggregate-limit'?{mealCallLimit:5}:{}),transformBranch:async(plan,{index})=>{transformed++;if(cause==='later-timing'&&index===2)plan.schedule.departureTime=null;return plan;}}),new RegExp(cause==='aggregate-limit'?'limit':'meal-policy'));
++  assert.equal(transformed,3);assert.equal(f.queryCalls,0);
++ }
++});
++test('complete initial hotel admission is explicit and a rejection spends no restaurant request',async()=>{
++ const f=await fixture();let admissions=0;
++ await assert.rejects(prepareEasyHotelDrafts(f.input,f.prepared,{...f.deps,admitBranches:async request=>{admissions++;assert.equal(request.branches.length,3);assert.equal(new Set(request.branches.map(row=>row.quoteToken)).size,3);assert.ok(request.branches.every(row=>!Object.hasOwn(row,'windowIds')));throw new TypeError('limit');}}),/limit/);
++ assert.equal(admissions,1);assert.equal(f.queryCalls,0);assert.equal(f.routeCalls,3);
++});
++test('hotel admission guards cancellation, captured edits, host changes and original expiry',async()=>{
++ for(const reason of ['cancel','edit','host','expiry']){
++  const f=await fixture(),controller=new AbortController();let current=true,admissions=0;
++  await assert.rejects(prepareEasyHotelDrafts(f.input,f.prepared,{...f.deps,signal:controller.signal,isCurrent:()=>current,admitBranches:async()=>{admissions++;if(reason==='cancel')controller.abort();if(reason==='edit')f.input.current.settings.preferences.foodPreferences=['halal'];if(reason==='host')current=false;if(reason==='expiry')f.clock=CLOCK+500000;}}),new RegExp(reason==='cancel'?'cancelled':reason==='expiry'?'expired':'changed'));
++  assert.equal(admissions,1);assert.equal(f.queryCalls,0);
++ }
++});
+diff --git a/tests/easy-joint-drafts.test.mjs b/tests/easy-joint-drafts.test.mjs
+index 7279f5b..5a5ed20 100644
+--- a/tests/easy-joint-drafts.test.mjs
++++ b/tests/easy-joint-drafts.test.mjs
+@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
+ import {prepareEasyJointDrafts,bindEasyJointAssessment,easyJointComparisonGroups,bindEasyJointAssessments} from '../public/easy-joint-drafts.mjs';
+ import {selectedItineraryFixture,SELECTED_ITINERARY_CLOCK as CLOCK} from './fixtures/selected-itinerary-fixture.mjs';
+ import {liveHotelRoadContext} from '../public/live-planner.mjs';
+-import {defaultMealPreferences} from '../public/meal-agenda.mjs';
++import {defaultMealPreferences,assessMealAgenda} from '../public/meal-agenda.mjs';
++import {deriveMealRoadAreas} from '../public/meal-road-position.mjs';
+ import {prepareMealSources} from '../public/meal-source-preparation.mjs';
+ import {prepareEnergySources} from '../public/energy-source-preparation.mjs';
+ import {createMealRoadSearchService} from '../server/meal-road-search.mjs';
+@@ -169,7 +170,7 @@ async function freshJointFixture(t,{mode='suggest',mandatory=false,nights=2}={})
+  const input={current,mealInput,areas,hotelRecords:[]},prepared={stays,energy:null,meals:null,guests,expiry:stays.expiry,nightDepartures:anchors.map((anchor,index)=>({anchorToken:anchor.anchorToken,nextDepartureTime:index===0?'10:45':'07:00'}))};
+  prepared.nightDeclarations=anchors.map(anchor=>({anchorToken:anchor.anchorToken,activityMinutes:15,restMinutes:480,extraCost:''}));
+  const deps={now:()=>clock,wait:async ms=>{waits.push(ms);clock+=ms;wall+=ms;},route:async request=>{starts.push(clock);requests.push(clone(request));return register(request,++routeCalls);},searchCorridor:async(request,options)=>{queryCalls++;corridorStarts.push(clock);const result=await corridor.search(request,options);corridorEnds.push(clock);return result;}};
+- return {input,prepared,deps,api,starts,corridorStarts,corridorEnds,waits,requests,get clock(){return clock;},set clock(value){clock=value;},get routeCalls(){return routeCalls;},get queryCalls(){return queryCalls;}};
++ return {input,prepared,deps,api,entries,starts,corridorStarts,corridorEnds,waits,requests,get clock(){return clock;},set clock(value){clock=value;},get routeCalls(){return routeCalls;},get queryCalls(){return queryCalls;}};
+ }
+ 
+ test('fresh joint hotel quotes, declared stay activity and dated meals bind to actual retained fuel assessment',async t=>{
+@@ -341,3 +342,24 @@ test('fresh source-only fuel meal stabilization dispatches the supplied complete
+  const f=await addFreshFuel(await freshJointFixture(t,{nights:1}));f.input.areas.anchors=[];f.prepared.stays=null;delete f.prepared.nightDeclarations;delete f.prepared.nightDepartures;let batchCalls=0,corridorCalls=0;
+  await assert.rejects(prepareEasyJointDrafts(f.input,f.prepared,{...f.deps,searchBatch:async request=>{batchCalls++;assert.deepEqual(Object.keys(request).sort(),['quoteToken','routeId','context','meals','radiusMeters'].sort());assert.equal(Object.hasOwn(request,'windowIds'),false);throw Object.assign(new Error('TEST ONLY batch reached'),{code:'PLANNING_OPERATION'});},searchCorridor:async()=>{corridorCalls++;throw new Error('legacy corridor must not run');}}),/TEST ONLY batch reached/);assert.equal(batchCalls,1);assert.equal(corridorCalls,0);
+ });
++
++test('source-only fuel gathers both real refill roads before any meal discovery or final purchase sizing',async t=>{
++ const f=await addFreshFuel(await freshJointFixture(t,{nights:1}));f.input.areas.anchors=[];f.prepared.stays=null;delete f.prepared.nightDeclarations;delete f.prepared.nightDepartures;let meals=0,sized=0,admissions=0;
++ const batch=await prepareEasyJointDrafts(f.input,f.prepared,{...f.deps,admitBranches:async request=>{admissions++;if(admissions===1){assert.equal(request.branches.length,3);assert.equal(new Set(request.branches.map(row=>row.quoteToken)).size,3);assert.equal(f.routeCalls,2);assert.equal(meals,0);assert.equal(sized,0);}return admissionReply(request,f.entries);},searchCorridor:async(request,options)=>{meals++;assert.ok(f.routeCalls>=2);return f.deps.searchCorridor(request,options);},planFuelPurchases:async request=>{sized++;assert.ok(meals>0);return f.deps.planFuelPurchases(request);}});
++ assert.equal(batch.plans.length,3);assert.equal(sized,2);assert.equal(admissions,4);assert.equal(meals,batch.mealQueryCount);
++});
++test('source-only fuel admission denial keeps all original declarations and spends no meal or purchase query',async t=>{
++ const f=await addFreshFuel(await freshJointFixture(t,{nights:1}));f.input.areas.anchors=[];f.prepared.stays=null;delete f.prepared.nightDeclarations;delete f.prepared.nightDepartures;const before=clone({input:f.input,prepared:f.prepared});let sized=0,admissions=0;
++ await assert.rejects(prepareEasyJointDrafts(f.input,f.prepared,{...f.deps,admitBranches:async request=>{admissions++;assert.equal(request.branches.length,3);throw new TypeError('limit');},planFuelPurchases:async()=>{sized++;}}),/limit/);
++ assert.equal(admissions,1);assert.equal(f.routeCalls,2);assert.equal(f.queryCalls,0);assert.equal(sized,0);assert.deepEqual({input:f.input,prepared:f.prepared},before);
++});
++
++// TEST ONLY admission envelope from the fixture's actual registered roads;
++// it supplies no source observation or selected venue authority.
++function admissionReply(request,entries){
++ const branches=request.branches.map(raw=>{
++  const entry=entries.get(raw.quoteToken),selected=entry.routes.find(row=>row.id===raw.routeId),agenda=assessMealAgenda(selected,raw.context.stops,raw.context.schedule,{departureDate:raw.context.departureDate,preferences:raw.context.mealPreferences}),windowIds=agenda.windows.filter(row=>row.mode==='suggest').map(row=>row.id);
++  return {road:{quoteToken:raw.quoteToken,routeId:raw.routeId},context:clone(raw.context),radiusMeters:raw.radiusMeters,windowIds,areaCount:windowIds.reduce((sum,id)=>sum+deriveMealRoadAreas(selected,raw.context,id).areas.length,0),expiresAt:iso(entry.expiresAt)};
++ }),areas=branches.reduce((sum,row)=>sum+row.areaCount,0),expiry=Math.min(...branches.map(row=>Date.parse(row.expiresAt)));
++ return {status:'admitted',scope:'meal-composition-admission',branches,expiresAt:iso(expiry),counts:{areas,newAreas:areas,reusedAreas:0,physicalAttempts:Math.min(areas,branches.length)}};
++}
+diff --git a/tests/meal-batch-preparation.test.mjs b/tests/meal-batch-preparation.test.mjs
+index 0b1f1f2..01c2ef9 100644
+--- a/tests/meal-batch-preparation.test.mjs
++++ b/tests/meal-batch-preparation.test.mjs
+@@ -1,6 +1,7 @@
+ import test from 'node:test';
+ import assert from 'node:assert/strict';
+ import {prepareMealSources,getMealPreparationContext} from '../public/meal-source-preparation.mjs';
++import * as mealSources from '../public/meal-source-preparation.mjs';
+ import {mealRoadContext} from '../public/meal-road-search.mjs';
+ import {defaultMealPreferences} from '../public/meal-agenda.mjs';
+ import {emptyTripMeals} from '../public/trip-meals.mjs';
+@@ -187,3 +188,32 @@ test('legacy injected callers keep six sequential requests, pauses and original
+  const state=await fixture(),requests=[],waits=[],progress=[];const prepared=await prepareMealSources(state.input,{now:()=>state.clock,searchCorridor:async request=>{requests.push(clone(request));return clone(state.reply.results[requests.length-1]);},wait:async milliseconds=>waits.push(milliseconds),onProgress:value=>progress.push(value)});
+  assert.equal(prepared.status,'ready');assert.equal(requests.length,6);assert.deepEqual(waits,Array(5).fill(2000));assert.deepEqual(prepared.observations,state.reply.results.map((result,index)=>({windowId:state.reply.windowIds[index],request:requests[index],result})));assert.equal(progress.length,6);
+ });
++
++function admittedReply(request,clock){
++ const branches=request.branches.map(raw=>({road:{quoteToken:raw.quoteToken,routeId:raw.routeId},context:clone(raw.context),radiusMeters:raw.radiusMeters,windowIds:raw.context.stops.length===2?['2026-10-05:lunch','2026-10-05:dinner','2026-10-06:lunch','2026-10-06:dinner','2026-10-07:lunch','2026-10-07:dinner']:[],areaCount:18,expiresAt:iso(START+900000)}));
++ return {status:'admitted',scope:'meal-composition-admission',branches,expiresAt:iso(START+900000),counts:{areas:18*branches.length,newAreas:18,reusedAreas:18*(branches.length-1),physicalAttempts:1}};
++}
++test('whole-branch admission validates every obligation before one side-effect-free transport request',async()=>{
++ const f=await fixture(),before=clone(f.input),received=[];
++ await mealSources.admitMealSourceBranches([f.input,clone(f.input),clone(f.input)],{now:()=>f.clock,admitBranches:async request=>{received.push(clone(request));return admittedReply(request,f.clock);}});
++ assert.equal(received.length,1);assert.equal(received[0].branches.length,3);assert.deepEqual(Object.keys(received[0]),['branches']);assert.deepEqual(received[0].branches[0],{...clone(f.context.requestBase),meals:clone(f.preview.meals),radiusMeters:2000});assert.deepEqual(f.input,before);
++});
++test('a later required energy/meal overflow prevents all composition admission work',async()=>{
++ const f=await fixture(),overflow=await fixture({existingMeal:true});overflow.input.meals=emptyTripMeals();assert.equal(getMealPreparationContext(overflow.input,{now:overflow.clock}).queryCount,6);let calls=0;
++ await assert.rejects(mealSources.admitMealSourceBranches([f.input,overflow.input],{now:()=>Math.max(f.clock,overflow.clock),admitBranches:async()=>{calls++;}}),{message:'limit'});assert.equal(calls,0);
++});
++for(const [name,mutate]of Object.entries({
++ missing:reply=>reply.branches.pop(),reordered:reply=>reply.branches.reverse(),renewed:reply=>reply.expiresAt=iso(START+900001),extra:reply=>reply.token='invented',inconsistent:reply=>reply.counts.newAreas++,forgedRoad:reply=>reply.branches[0].road.quoteToken='x'.repeat(32),forgedWindow:reply=>reply.branches[0].windowIds.pop(),authority:reply=>reply.branches[0].areas=[]
++}))test('composition admission rejects '+name+' without any usable authority',async()=>{
++ const f=await fixture(),second=clone(f.input);second.radiusMeters=1000;let calls=0;
++ await assert.rejects(mealSources.admitMealSourceBranches([f.input,second],{now:()=>f.clock,admitBranches:async request=>{calls++;const reply=admittedReply(request,f.clock);mutate(reply);return reply;}}),{message:'source'});assert.equal(calls,1);
++});
++for(const reason of ['cancelled','changed','expired'])test('composition admission checks '+reason+' after transport returns',async()=>{
++ const f=await fixture(),controller=new AbortController();let calls=0;
++ await assert.rejects(mealSources.admitMealSourceBranches([f.input],{now:()=>f.clock,signal:controller.signal,admitBranches:async request=>{calls++;const reply=admittedReply(request,f.clock);if(reason==='cancelled')controller.abort();if(reason==='changed')f.input.radiusMeters=1000;if(reason==='expired')f.clock=START+900000;return reply;}}),{message:reason});assert.equal(calls,1);
++});
++test('composition admission propagates conserved allowance errors and rejects sparse/oversize branch declarations',async()=>{
++ const f=await fixture(),error=new PlanningLimitError('PLANNING_ALLOWANCE',429,'TEST ONLY exhausted family');
++ await assert.rejects(mealSources.admitMealSourceBranches([f.input],{now:()=>f.clock,admitBranches:async()=>{throw error;}}),value=>value===error);
++ let calls=0;for(const inputs of [[f.input,f.input,f.input,f.input],Object.assign([f.input,f.input],{other:true}),[f.input,,f.input]])await assert.rejects(mealSources.admitMealSourceBranches(inputs,{now:()=>f.clock,admitBranches:async()=>{calls++;}}),{message:'invalid'});assert.equal(calls,0);
++});
+diff --git a/tests/planning-operation-request.test.mjs b/tests/planning-operation-request.test.mjs
+index 05d28fb..86190dc 100644
+--- a/tests/planning-operation-request.test.mjs
++++ b/tests/planning-operation-request.test.mjs
+@@ -14,7 +14,7 @@ const reply=(res,status,value)=>{res.writeHead(status,{'content-type':'applicati
+ const started=(res,remainingMs=90000)=>reply(res,200,{token:opaque,remainingMs,expiresAt:new Date(Date.now()+remainingMs).toISOString(),limits:{roads:15,restaurants:24}});
+ test('one opaque header binds every initial source, generated road, energy and comparison POST without leaking into payload or result',async context=>{
+  const h=await serverHarness(context,(row,_req,res)=>row.path==='/api/planning-operations'?started(res):reply(res,200,{status:'ready',phase:row.path})),input=body(),before=structuredClone(input),op=await beginPlanningOperation(input,{fetchImpl:h.fetchImpl});context.after(()=>op.dispose());
+- const paths=['/api/hotels/search','/api/fuel-corridor','/api/charging-corridor','/api/meal-corridor/search','/api/meal-corridor/batch','/api/route','/api/fuel-purchase-plan','/api/ev/arrival-preview','/api/ev/session-estimates','/api/itinerary-comparison'];
++ const paths=['/api/hotels/search','/api/fuel-corridor','/api/charging-corridor','/api/meal-corridor/search','/api/meal-corridor/batch','/api/meal-corridor/admit','/api/route','/api/fuel-purchase-plan','/api/ev/arrival-preview','/api/ev/session-estimates','/api/itinerary-comparison'];
+  for(const path of paths){const payload={phase:path,root:input.root};const result=await op.request(path,payload);assert.equal(result.phase,path);assert.doesNotMatch(JSON.stringify(result),new RegExp(opaque));}
+  assert.equal(h.calls.length,paths.length+1);assert.equal(h.calls[0].headers['x-miloroute-planning-operation'],undefined);const {attemptId,...startup}=h.calls[0].body;assert.match(attemptId,/^[A-Za-z0-9_-]{32}$/);assert.deepEqual(startup,input);
+  for(const row of h.calls.slice(1)){assert.equal(row.headers['x-miloroute-planning-operation'],opaque);assert.doesNotMatch(JSON.stringify(row.body),new RegExp(opaque));assert.equal(row.headers['content-type'],'application/json');}

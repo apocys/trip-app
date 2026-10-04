@@ -1,0 +1,133 @@
+1: import {PLANNING_FAILURE_CODES} from './planner-response.mjs';
+2: import {liveHotelRoadContext,liveHotelQuoteExpiry} from './live-planner.mjs';
+3: import {freshMemoryRoad} from './locations.mjs';
+4: import {overnightJourneyContext,collectOvernightJourneyQuotes} from './overnight-journeys-ui.mjs';
+5: import {overnightHotelChoices} from './overnight-alternatives.mjs';
+6: import {retainItineraryHotelQuotes} from './itinerary-comparison-ui.mjs';
+7: 
+8: const clone=structuredClone,serialized=value=>JSON.stringify(value);
+9: const instant=value=>typeof value==='number'?value:Date.parse(value??'');
+10: const fail=code=>{throw new TypeError(code);};
+11: const token=value=>typeof value==='string'&&/^[A-Za-z0-9_-]{32}$/.test(value);
+12: const dense=(value,max)=>Array.isArray(value)&&value.length<=max&&Reflect.ownKeys(value).length===value.length+1&&Array.from({length:value.length},(_,index)=>Object.hasOwn(value,index)).every(Boolean);
+13: const same=(a,b)=>serialized(a)===serialized(b);
+14: const coordinate=value=>dense(value,2)&&value.length===2&&value.every(Number.isFinite)&&Math.abs(value[0])<=180&&Math.abs(value[1])<=90;
+15: function occupancies(query){
+16:  const rows=Array.from({length:query.rooms},(_,index)=>({adults:Math.floor(query.adults/query.rooms)+(index<query.adults%query.rooms?1:0),children:[]}));
+17:  query.children.forEach((age,index)=>rows[index%rows.length].children.push(age));return rows;
+18: }
+19: function responseBound(result,query,anchor){
+20:  return result?.status==='ready'&&result.environment==='production'&&result.sandbox===false&&token(result.quoteToken)&&result.sourceUrl==='https://docs.liteapi.travel/reference/post_hotels-rates'
+21:   &&result.checkin===query.checkin&&result.checkout===query.checkout&&result.nights===1&&result.currency==='EUR'&&result.guestNationality===query.guestNationality
+22:   &&same(result.coordinates,anchor.coordinates)&&Number.isFinite(result.radiusKm)&&result.radiusKm>=1&&result.radiusKm<=25
+23:   &&same(result.occupancies,occupancies(query))&&dense(result.hotels,12)&&result.hotels.every(hotel=>dense(hotel?.offers,3)&&hotel.offers.every(offer=>offer?.occupancyConfirmed!==true||offer.checkin===query.checkin&&offer.checkout===query.checkout&&offer.nights===1&&same(offer.occupancies,result.occupancies)));
+24: }
+25: function choicesFor(record,now){
+26:  const result=clone(record.result);
+27:  for(const hotel of result.hotels??[])for(const offer of hotel.offers??[]){const price=record.displayPrices?.[serialized([hotel.id,offer.id])];if(price!==undefined)offer.price=clone(price);}
+28:  return overnightHotelChoices(result,record.query,{now}).map(choice=>({...choice,anchorToken:record.query.anchorToken}));
+29: }
+30: /** Source discovery only: no hotel ranking, insertion, night assumptions, details,
+31:  * booking or provider refresh. A stale/cancelled batch never returns observations.
+32:  * @param {any} input
+33:  * @param {{searchHotels?:(query:any,options:{signal?:AbortSignal})=>Promise<any>,signal?:AbortSignal,isCurrent?:()=>boolean,now?:()=>number,onProgress?:(progress:{completed:number,total:number})=>void}} dependencies
+34:  */
+35: export async function prepareStaySources(input,{searchHotels,signal,isCurrent=()=>true,now=Date.now,onProgress=()=>{}}={}){
+36:  if(typeof now!=='function'||typeof isCurrent!=='function'||typeof onProgress!=='function')fail('invalid');
+37:  let captured,identity;
+38:  try{identity=serialized(input);captured=clone(input);}catch{fail('invalid');}
+39:  const {current,areas,guestNationality,childAges,retainedRecords=[]}=captured??{};
+40:  if(!areas||!dense(areas.anchors,14)||areas.anchors.some(anchor=>anchor?.kind!=='overnight-anchor')||!dense(retainedRecords,24))fail('invalid');
+41:  if(areas.anchors.length>2)fail('unsupported');
+42:  const start=now(),road=liveHotelRoadContext(current?.snapshot,{now:start});
+43:  if(!road||!freshMemoryRoad(current?.snapshot,current?.snapshot?.stops,{now:start}))fail('source');
+44:  const context=overnightJourneyContext(current,areas,{now:start});
+45:  if(!['','noOvernight','noNewNight'].includes(context.reason))fail(context.reason);
+46:  if(!context.nights.length&&((current.snapshot.stops??[]).some(stop=>stop.kind==='stay')||(current.stays??[]).length||Object.keys(current.staySelections??{}).length))fail('mismatch');
+47:  const party=current.settings?.party;
+48:  if(!party||!Number.isInteger(party.adults)||party.adults<1||party.adults>6||!Number.isInteger(party.children)||party.children<0||party.children>4||!Number.isInteger(party.rooms)||party.rooms<1||party.rooms>3||party.adults<party.rooms)fail('guests');
+49:  const deadlines=[road.expiry,areas.expiry,instant(current.sourceExpiry),...areas.anchors.map(anchor=>instant(anchor.anchorExpiresAt))];
+50:  let records=clone(retainedRecords);
+51:  if(new Set(records.map(record=>record?.result?.quoteToken)).size!==records.length)fail('invalid');
+52:  const binding=serialized({current,roadIdentity:areas.roadIdentity});
+53:  for(const record of records){
+54:   if(record?.binding!==undefined&&record.binding!==binding)fail('changed');
+55:   const query=record?.query,anchor=areas.anchors.find(anchor=>anchor.anchorToken===query?.anchorToken);
+56:   if(!anchor||query.checkin!==anchor.checkin||query.checkout!==anchor.checkout||query.adults!==party.adults||query.rooms!==party.rooms||!dense(query.children,4)||query.children.length!==party.children||query.children.some(age=>!Number.isInteger(age)||age<0||age>17)||!/^[A-Z]{2}$/.test(query.guestNationality??''))fail('invalid');
+57:   if(!dense(record.result?.hotels,12)||record.result.hotels.some(hotel=>!dense(hotel?.offers,3)))fail('source');
+58:   deadlines.push(instant(record.expiry),instant(record.result?.quoteExpiresAt),instant(record.result?.fetchedAt)+600000,...['roadExpiresAt','detailExpiresAt'].filter(field=>record.result?.[field]!==undefined).map(field=>instant(record.result[field])));
+59:   for(const hotel of record.result.hotels)if(coordinate(hotel.coordinates)&&hotel.pointExpiresAt!==undefined)deadlines.push(instant(hotel.pointExpiresAt));
+60:  }
+61:  function guard(){
+62:   if(signal?.aborted)fail('cancelled');
+63:   if(!isCurrent()||serialized(input)!==identity)fail('changed');
+64:   const time=now();
+65:   if(!Number.isSafeInteger(time)||time<start||deadlines.some(deadline=>!Number.isFinite(deadline)||deadline<=time))fail('expired');
+66:   const currentRoad=liveHotelRoadContext(current.snapshot,{now:time});if(!currentRoad||currentRoad.identity!==road.identity)fail('source');
+67:   return time;
+68:  }
+69:  guard();
+70:  for(const record of records){
+71:   if(!retainItineraryHotelQuotes([],record.result,record.query,{now:guard()}).some(row=>row.result.quoteToken===record.result.quoteToken))fail('source');
+72:  }
+73:  /** @type {Array<{anchor:any,existingStay:any,choices:any[],issues:string[]}>} */
+74:  const nights=context.nights.map(({anchor,stay})=>({anchor:clone(anchor),existingStay:stay?clone(stay):null,choices:[],issues:[]}));
+75:  const observations=[];
+76:  function populate(row){
+77:   if(row.existingStay)return;
+78:   const found=records.filter(record=>record.query.anchorToken===row.anchor.anchorToken);
+79:   row.choices=found.flatMap(record=>choicesFor(record,guard())).filter((choice,index,all)=>all.findIndex(other=>other.key===choice.key)===index);
+80:   deadlines.push(...row.choices.map(choice=>choice.expiry));
+81:   if(found.some(record=>(record.result.hotels??[]).some(hotel=>!coordinate(hotel.coordinates))))row.issues.push('missing-point');
+82:   if(found.length&&(!row.choices.length||found.reduce((count,record)=>count+(record.result.hotels??[]).reduce((sum,hotel)=>sum+(hotel.offers??[]).length,0),0)>row.choices.length))row.issues.push('unusable');
+83:   if(found.some(record=>record.result.truncated===true))row.issues.push('truncated');
+84:  }
+85:  nights.forEach(populate);
+86:  for(const row of nights)if(!row.existingStay&&retainedRecords.some(record=>record.query.anchorToken===row.anchor.anchorToken))row.issues.push('retained-coverage-unknown');
+87:  const pending=nights.filter(row=>!row.existingStay&&!records.some(record=>record.query.anchorToken===row.anchor.anchorToken));
+88:  const finish=reason=>{
+89:   guard();for(const row of nights){row.issues=[...new Set(row.issues)];for(const choice of row.choices)deadlines.push(choice.expiry);}guard();
+90:   const incomplete=Boolean(reason)||nights.some(row=>!row.existingStay&&(!row.choices.length||row.issues.length));
+91:   return clone({status:incomplete?'incomplete':'ready',reason:reason||(incomplete?observations.length?'partial':nights.find(row=>row.issues.length)?.issues[0]??'unusable':'ready'),areas,records,nights,observations,expiry:Math.min(...deadlines)});
+92:  };
+93:  const missing=nights.filter(row=>!row.existingStay);
+94:  if(missing.length){
+95:   if(!/^[A-Z]{2}$/.test(guestNationality??'')||!dense(childAges,4)||childAges.length!==party.children||childAges.some(age=>!Number.isInteger(age)||age<0||age>17)){
+96:    missing.forEach(row=>row.issues.push('guests'));return finish('guests');
+97:   }
+98:   if(records.some(record=>record.query.guestNationality!==guestNationality||!same(record.query.children,childAges)))fail('changed');
+99:  }
+100:  if(!pending.length)return finish('');
+101:  if(records.length+pending.length>24){pending.forEach(row=>row.issues.push('record-limit'));return finish('record-limit');}
+102:  if(typeof searchHotels!=='function'){pending.forEach(row=>row.issues.push('unavailable'));return finish('unavailable');}
+103:  let completed=0;
+104:  for(const row of pending){
+105:   guard();
+106:   const query={anchorToken:row.anchor.anchorToken,checkin:row.anchor.checkin,checkout:row.anchor.checkout,adults:party.adults,rooms:party.rooms,children:clone(childAges),guestNationality};
+107:   let result;
+108:   try{result=await searchHotels(clone(query),{signal});}catch(error){if(PLANNING_FAILURE_CODES.includes(error?.code))throw error;guard();if(['PLANNER_CAPACITY','RATE_LIMITED'].includes(error?.code))throw error;row.issues.push('unavailable');completed++;onProgress({completed,total:pending.length});guard();continue;}
+109:   const time=guard();
+110:   if(result?.status!=='ready'){
+111:    row.issues.push(['no-data','disabled','not-approved','budget-exhausted','busy','unavailable'].includes(result?.status)?result.status:'unavailable');
+112:   }else{
+113:    for(const field of ['quoteExpiresAt','roadExpiresAt','detailExpiresAt'])if(result[field]!==undefined&&Number.isFinite(instant(result[field]))&&instant(result[field])<=time)fail('expired');
+114:    if(Number.isFinite(instant(result.fetchedAt))&&instant(result.fetchedAt)+600000<=time)fail('expired');
+115:    for(const hotel of Array.isArray(result.hotels)?result.hotels:[])if(coordinate(hotel?.coordinates)&&hotel.pointExpiresAt!==undefined&&Number.isFinite(instant(hotel.pointExpiresAt))&&instant(hotel.pointExpiresAt)<=time)fail('expired');
+116:    if(!responseBound(result,query,row.anchor)||liveHotelQuoteExpiry(result,road,{now:time})===null){row.issues.push('source');}
+117:    else{
+118:     // Validate the observation independently. Original retained records may be
+119:     // legacy engine DTOs without the collector's private binding; keep them
+120:     // unchanged instead of letting a new search prune or rewrite them.
+121:     const next=collectOvernightJourneyQuotes([],result,query,areas,current,{now:time});
+122:     const added=next.find(record=>record.query.anchorToken===query.anchorToken&&record.result.quoteToken===result.quoteToken);
+123:     if(!added||records.some(record=>record.result.quoteToken===result.quoteToken))row.issues.push('source');
+124:     else{
+125:      records.push(clone(added));deadlines.push(added.expiry);observations.push({result:clone(result),query:clone(query)});populate(row);
+126:      if(result.truncated===true)row.issues.push('truncated');
+127:     }
+128:    }
+129:   }
+130:   completed++;onProgress({completed,total:pending.length});guard();
+131:  }
+132:  return finish('');
+133: }

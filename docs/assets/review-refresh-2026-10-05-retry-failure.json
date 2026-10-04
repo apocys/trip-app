@@ -1,0 +1,75 @@
+{
+  "scope": "current-source retained-stay explicit retry after composition denial",
+  "result": "FAIL",
+  "testOnly": true,
+  "originalArtifactSha256": "881274eb4338415199f2649098e0b1b428d886b50948d8c528159417d27d3b02",
+  "checks": [
+    {
+      "name": "Actual two-night intake has six dated meal obligations",
+      "result": "pass",
+      "evidence": "27-hour synthetic road, three nine-hour driving days, explicit dated departures and lunch+dinner; ordinary basic planner, no energy session invented."
+    },
+    {
+      "name": "Actual Generate stops at composition admission denial before any meal request",
+      "result": "pass",
+      "evidence": "One intercepted actual admission request, zero meal batches/physical restaurant attempts/drafts/added stops; declared nights and meal choices stay available for explicit retry."
+    }
+  ],
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n",
+  "browserErrors": [],
+  "requests": [
+    {
+      "path": "/api/geocode",
+      "operation": null
+    },
+    {
+      "path": "/api/geocode",
+      "operation": null
+    },
+    {
+      "path": "/api/route",
+      "operation": null
+    },
+    {
+      "path": "/api/trip-stops",
+      "operation": null
+    },
+    {
+      "path": "/api/planning-operations",
+      "operation": null
+    },
+    {
+      "path": "/api/hotels/search",
+      "operation": "attempt-1"
+    },
+    {
+      "path": "/api/hotels/search",
+      "operation": "attempt-1"
+    },
+    {
+      "path": "/api/route",
+      "operation": "attempt-1"
+    },
+    {
+      "path": "/api/meal-corridor/admit",
+      "operation": "attempt-1"
+    },
+    {
+      "path": "/api/planning-operations/retire",
+      "operation": "attempt-1"
+    },
+    {
+      "path": "/api/planning-operations",
+      "operation": null
+    },
+    {
+      "path": "/api/planning-operations/retire",
+      "operation": "attempt-2"
+    }
+  ],
+  "mealBatches": 0,
+  "restaurantProviderAttempts": 0,
+  "dialog": "Find your stops\nTEST ONLY \u2014 Place Bellecour, Lyon\nTEST ONLY \u2014 All\u00e9es proven\u00e7ales, Mont\u00e9limar\n\n2 \u00b7 2026-10-06\n\nStays\n2 options \u00b7 Some options still need a check\nReview stay options\nMeals\nAfter revised routes are prepared\nReview food options\n\nReview choices and assumptions before trip assessment.\n\nSource unavailable\n\nCheck trip inputs\nCancel\n\nBounded search \u00b7 no booking\n\nSources & limits",
+  "sourceHashScope": "public/server/shared/scripts/tests, all regular files",
+  "sourceUnchanged": true
+}

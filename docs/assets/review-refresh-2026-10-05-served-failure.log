@@ -1,0 +1,20 @@
+PASS Actual two-night intake has six dated meal obligations
+PASS Actual Generate stops at composition admission denial before any meal request
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 1
+
+    at file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/meal-batch-browser-check.mjs:35:62 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.1
