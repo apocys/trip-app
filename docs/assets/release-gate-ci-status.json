@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-10-04T01:07:12.135979+00:00",
+  "sourceRevision": "6003dde8a5d199d1fc7c654b98da6f47ec526912",
+  "repository": "apocys/trip-app",
+  "repositoryActionsEnabled": true,
+  "workflow": {
+    "id": 374284233,
+    "path": ".github/workflows/core-contracts.yml",
+    "state": "active"
+  },
+  "dispatch": {
+    "httpStatus": 422,
+    "message": "Actions has been disabled for this user."
+  },
+  "workflowRunsObserved": 0,
+  "remoteCIPassed": false,
+  "remoteCIStatus": "blocked-account-actions-disabled",
+  "freshCloneCore": {
+    "receipt": "release-gate-clean-core-verification.json",
+    "sha256": "e5d2577f23289ab8cecd883d4139b342da3fa43f68b48c7602f49f317d18975b",
+    "platform": "darwin",
+    "status": "pass",
+    "dirty": false
+  },
+  "productionReady": false,
+  "productionDeployed": false
+}

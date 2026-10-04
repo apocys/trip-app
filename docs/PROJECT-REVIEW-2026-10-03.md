@@ -231,11 +231,11 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 
 ### R23 — One reproducible release gate and current evidence index
 
-- **Priority:** P1 · next. **Status:** [single automated command and core CI](RELEASE-GATE.md) implemented; remote run, full hosted toolchain and manual release acceptance open.
+- **Priority:** P1 · next. **Status:** [single automated command and core CI](RELEASE-GATE.md) implemented and clean local clone passed; remote run blocked by account Actions restriction, full hosted toolchain and manual release acceptance open.
 - **Finding:** The strong test corpus has many stage receipts, but the repository has no checked-in GitHub CI workflow at this checkpoint. Typecheck relies on an available external compiler, and the delivery chronology exceeds a thousand lines.
 - **Proposed work:** Document a clean-environment gate for core contracts, critical served-browser journeys, build parity and required native checks, pin/record tool versions and add CI within the existing dependency policy. Retain historical evidence in an index.
 - **Acceptance:** A fresh checkout runs the stated automated gate reproducibly; critical browser failures block release. Required physical/live gates remain explicitly manual and do not disappear behind a green unit-test badge.
-- **Delivered stage:** Unique core/full runs bind current source, subprocess results, browser reports and isolated build/served bytes. Full mode fails on missing external tools; core CI cannot certify the full gate. Actual remote execution and clean-checkout acceptance must be recorded before this item closes.
+- **Delivered stage:** Unique core/full runs bind current source, subprocess results, browser reports and isolated build/served bytes. Full mode fails on missing external tools; core CI cannot certify the full gate. Clean macOS clone acceptance is [recorded](assets/release-gate-clean-core-verification.json). GitHub accepted the workflow but rejected dispatch with HTTP422 “Actions has been disabled for this user.” [Remote execution](assets/release-gate-ci-status.json), full hosted execution and manual acceptance remain open before this item closes.
 - **Evidence:** [Scripts](../package.json); [typecheck runner](../scripts/typecheck.mjs); [release receipt](assets/address-locality-release-verification.json); [delivery history](DELIVERY.md).
 
 ### R24 — Observe uncoached travellers and real decision value
