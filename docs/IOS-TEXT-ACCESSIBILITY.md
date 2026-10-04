@@ -30,3 +30,7 @@ JavaScript regression checks are in `tests/ios-text-accessibility.test.mjs`. The
 ## API basis
 
 Apple documents [preferred semantic fonts](https://developer.apple.com/documentation/uikit/uifont/preferredfont(fortextstyle:compatiblewith:)), the [content-size change notification](https://developer.apple.com/documentation/uikit/uicontentsizecategory/didchangenotification), [structured asynchronous JavaScript arguments and the main-frame target](https://developer.apple.com/documentation/webkit/wkwebview/callasyncjavascript(_:arguments:in:in:completionhandler:)), and [pageZoom as a content scale](https://developer.apple.com/documentation/webkit/wkwebview/pagezoom). The [CSS size-adjust editor's draft](https://drafts.csswg.org/css-size-adjust-1/) describes explicit percentages replacing automatic adjustment; it remains a work in progress. Acceptance relies on measured WebKit behavior rather than assuming that every browser implements the draft identically.
+
+## Actual planner follow-up — 4 October 2026
+
+The [genuine Easy planner check](IOS-PLANNER-TEXT.md) now passes native exact-address selection, Plan, selected-road/input continuity and actual keyboard geometry through default/largest/restored categories. It separately exercises touch scroll, Fit and navigation-app selection/Close at largest text. The real native screenshot exposed a shifted SVG pin baseline, now repaired and checked against actually served v131 code. The isolated fixture above remains historical evidence; signed physical and broader accessibility acceptance remain open.

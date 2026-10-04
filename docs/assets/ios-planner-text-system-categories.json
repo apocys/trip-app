@@ -1,0 +1,560 @@
+{
+  "testOnly": true,
+  "device": "6E65383B-C8FB-44A3-92F3-2F3232DD9DFF",
+  "baseline": {
+    "testOnly": true,
+    "runId": "3baa50a6-9c7c-45b5-9a05-2514f6237f97",
+    "instance": "65c9bcf0-44db-4a48-ae3b-b69469493463",
+    "time": 1791088061170,
+    "timeOrigin": 1791088041022,
+    "worker": {
+      "controller": "https://127.0.0.1:4460/sw.js",
+      "active": "https://127.0.0.1:4460/sw.js",
+      "waiting": false,
+      "cacheKeys": [
+        "miloroute-shell-v131"
+      ],
+      "updateReady": false
+    },
+    "percentage": 100,
+    "ready": true,
+    "active": "location-origin",
+    "value": "TEST ONLY · Tour Eiffel, Paris",
+    "field": {
+      "left": 53,
+      "top": 78,
+      "right": 272,
+      "bottom": 122,
+      "width": 219,
+      "height": 44
+    },
+    "fieldVisibility": {
+      "left": 13,
+      "top": 71,
+      "right": 389,
+      "bottom": 240,
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "glyph": {
+      "left": 70,
+      "top": 198.5,
+      "right": 141.7340087890625,
+      "bottom": 216.5,
+      "width": 71.7340087890625,
+      "height": 18
+    },
+    "viewport": {
+      "width": 402,
+      "height": 778,
+      "scale": 1,
+      "visualHeight": 436,
+      "visualTop": 0
+    },
+    "map": {
+      "left": 0,
+      "top": 58,
+      "right": 402,
+      "bottom": 778,
+      "width": 402,
+      "height": 720
+    },
+    "roadId": "test-only-public-landmarks-1",
+    "selectedRoad": true,
+    "roadCount": 3,
+    "pins": [
+      {
+        "name": "A",
+        "dy": "4.2",
+        "textAdjustment": "100%",
+        "left": 76,
+        "top": 369,
+        "right": 104,
+        "bottom": 397,
+        "width": 28,
+        "height": 28,
+        "circle": {
+          "left": 76,
+          "top": 369,
+          "right": 104,
+          "bottom": 397,
+          "width": 28,
+          "height": 28
+        },
+        "label": {
+          "left": 85.71875,
+          "top": 375.53125,
+          "right": 94.28125,
+          "bottom": 390.203125,
+          "width": 8.5625,
+          "height": 14.671875
+        },
+        "centerGap": {
+          "x": 0,
+          "y": -0.1328125
+        }
+      },
+      {
+        "name": "B",
+        "dy": "4.2",
+        "textAdjustment": "100%",
+        "left": 295.2659912109375,
+        "top": 354.5197448730469,
+        "right": 323.2659912109375,
+        "bottom": 382.5197448730469,
+        "width": 28,
+        "height": 28,
+        "circle": {
+          "left": 295.2659912109375,
+          "top": 354.5197448730469,
+          "right": 323.2659912109375,
+          "bottom": 382.5197448730469,
+          "width": 28,
+          "height": 28
+        },
+        "label": {
+          "left": 305.3284912109375,
+          "top": 361.0509948730469,
+          "right": 313.2034912109375,
+          "bottom": 375.7228698730469,
+          "width": 7.875,
+          "height": 14.671875
+        },
+        "centerGap": {
+          "x": 0,
+          "y": -0.1328125
+        }
+      }
+    ],
+    "action": {
+      "left": 32,
+      "top": 637,
+      "right": 370,
+      "bottom": 681,
+      "width": 338,
+      "height": 44
+    }
+  },
+  "enlarged": {
+    "testOnly": true,
+    "runId": "3baa50a6-9c7c-45b5-9a05-2514f6237f97",
+    "instance": "65c9bcf0-44db-4a48-ae3b-b69469493463",
+    "time": 1791088064823,
+    "timeOrigin": 1791088041022,
+    "worker": {
+      "controller": "https://127.0.0.1:4460/sw.js",
+      "active": "https://127.0.0.1:4460/sw.js",
+      "waiting": false,
+      "cacheKeys": [
+        "miloroute-shell-v131"
+      ],
+      "updateReady": false
+    },
+    "percentage": 311.764706,
+    "ready": true,
+    "active": "location-origin",
+    "value": "TEST ONLY · Tour Eiffel, Paris",
+    "field": {
+      "left": 53,
+      "top": 203,
+      "right": 272,
+      "bottom": 293.8125,
+      "width": 219,
+      "height": 90.8125
+    },
+    "fieldVisibility": {
+      "left": 0,
+      "top": 0,
+      "right": 402,
+      "bottom": 436,
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "glyph": {
+      "left": 70,
+      "top": 369,
+      "right": 293.64129638671875,
+      "bottom": 425,
+      "width": 223.64129638671875,
+      "height": 56
+    },
+    "viewport": {
+      "width": 402,
+      "height": 436,
+      "scale": 1,
+      "visualHeight": 436,
+      "visualTop": 342
+    },
+    "map": {
+      "left": 0,
+      "top": -486,
+      "right": 402,
+      "bottom": 12,
+      "width": 402,
+      "height": 498
+    },
+    "roadId": "test-only-public-landmarks-1",
+    "selectedRoad": true,
+    "roadCount": 1,
+    "pins": [
+      {
+        "name": "A",
+        "dy": "4.2",
+        "textAdjustment": "311.764709%",
+        "left": 64.95740509033203,
+        "top": -224.26010131835938,
+        "right": 92.95740509033203,
+        "bottom": -196.26010131835938,
+        "width": 28,
+        "height": 28,
+        "circle": {
+          "left": 64.95740509033203,
+          "top": -224.26010131835938,
+          "right": 92.95740509033203,
+          "bottom": -196.26010131835938,
+          "width": 28,
+          "height": 28
+        },
+        "label": {
+          "left": 74.67615509033203,
+          "top": -217.72885131835938,
+          "right": 83.23865509033203,
+          "bottom": -203.05697631835938,
+          "width": 8.5625,
+          "height": 14.671875
+        },
+        "centerGap": {
+          "x": 0,
+          "y": -0.1328125
+        }
+      },
+      {
+        "name": "B",
+        "dy": "4.2",
+        "textAdjustment": "311.764709%",
+        "left": 309.0426025390625,
+        "top": -243.73989868164062,
+        "right": 337.0426025390625,
+        "bottom": -215.73989868164062,
+        "width": 28,
+        "height": 28,
+        "circle": {
+          "left": 309.0426025390625,
+          "top": -243.73989868164062,
+          "right": 337.0426025390625,
+          "bottom": -215.73989868164062,
+          "width": 28,
+          "height": 28
+        },
+        "label": {
+          "left": 319.1051025390625,
+          "top": -237.20864868164062,
+          "right": 326.9801025390625,
+          "bottom": -222.53677368164062,
+          "width": 7.875,
+          "height": 14.671875
+        },
+        "centerGap": {
+          "x": 0,
+          "y": -0.1328125
+        }
+      }
+    ],
+    "action": {
+      "left": 44,
+      "top": 2078.625,
+      "right": 358,
+      "bottom": 2222.625,
+      "width": 314,
+      "height": 144
+    }
+  },
+  "restored": {
+    "testOnly": true,
+    "runId": "3baa50a6-9c7c-45b5-9a05-2514f6237f97",
+    "instance": "65c9bcf0-44db-4a48-ae3b-b69469493463",
+    "time": 1791088067282,
+    "timeOrigin": 1791088041022,
+    "worker": {
+      "controller": "https://127.0.0.1:4460/sw.js",
+      "active": "https://127.0.0.1:4460/sw.js",
+      "waiting": false,
+      "cacheKeys": [
+        "miloroute-shell-v131"
+      ],
+      "updateReady": false
+    },
+    "percentage": 100,
+    "ready": true,
+    "active": "location-origin",
+    "value": "TEST ONLY · Tour Eiffel, Paris",
+    "field": {
+      "left": 53,
+      "top": 78,
+      "right": 272,
+      "bottom": 122,
+      "width": 219,
+      "height": 44
+    },
+    "fieldVisibility": {
+      "left": 13,
+      "top": 71,
+      "right": 389,
+      "bottom": 240,
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "glyph": {
+      "left": 70,
+      "top": 198.5,
+      "right": 141.7340087890625,
+      "bottom": 216.5,
+      "width": 71.7340087890625,
+      "height": 18
+    },
+    "viewport": {
+      "width": 402,
+      "height": 778,
+      "scale": 1,
+      "visualHeight": 436,
+      "visualTop": 0
+    },
+    "map": {
+      "left": 0,
+      "top": 58,
+      "right": 402,
+      "bottom": 778,
+      "width": 402,
+      "height": 720
+    },
+    "roadId": "test-only-public-landmarks-1",
+    "selectedRoad": true,
+    "roadCount": 3,
+    "pins": [
+      {
+        "name": "A",
+        "dy": "4.2",
+        "textAdjustment": "100%",
+        "left": 76,
+        "top": 367.13671875,
+        "right": 104,
+        "bottom": 395.13671875,
+        "width": 28,
+        "height": 28,
+        "circle": {
+          "left": 76,
+          "top": 367.13671875,
+          "right": 104,
+          "bottom": 395.13671875,
+          "width": 28,
+          "height": 28
+        },
+        "label": {
+          "left": 85.71875,
+          "top": 373.66796875,
+          "right": 94.28125,
+          "bottom": 388.33984375,
+          "width": 8.5625,
+          "height": 14.671875
+        },
+        "centerGap": {
+          "x": 0,
+          "y": -0.1328125
+        }
+      },
+      {
+        "name": "B",
+        "dy": "4.2",
+        "textAdjustment": "100%",
+        "left": 295.2659912109375,
+        "top": 352.1213073730469,
+        "right": 323.2659912109375,
+        "bottom": 380.1213073730469,
+        "width": 28,
+        "height": 28,
+        "circle": {
+          "left": 295.2659912109375,
+          "top": 352.1213073730469,
+          "right": 323.2659912109375,
+          "bottom": 380.1213073730469,
+          "width": 28,
+          "height": 28
+        },
+        "label": {
+          "left": 305.3284912109375,
+          "top": 358.6525573730469,
+          "right": 313.2034912109375,
+          "bottom": 373.3244323730469,
+          "width": 7.875,
+          "height": 14.671875
+        },
+        "centerGap": {
+          "x": 0,
+          "y": -0.1328125
+        }
+      }
+    ],
+    "action": {
+      "left": 32,
+      "top": 634.515625,
+      "right": 370,
+      "bottom": 678.515625,
+      "width": 338,
+      "height": 44
+    }
+  },
+  "mapEnlarged": {
+    "testOnly": true,
+    "runId": "3baa50a6-9c7c-45b5-9a05-2514f6237f97",
+    "instance": "65c9bcf0-44db-4a48-ae3b-b69469493463",
+    "time": 1791088071598,
+    "timeOrigin": 1791088041022,
+    "worker": {
+      "controller": "https://127.0.0.1:4460/sw.js",
+      "active": "https://127.0.0.1:4460/sw.js",
+      "waiting": false,
+      "cacheKeys": [
+        "miloroute-shell-v131"
+      ],
+      "updateReady": false
+    },
+    "percentage": 311.764706,
+    "ready": true,
+    "active": "",
+    "value": "TEST ONLY · Tour Eiffel, Paris",
+    "field": {
+      "left": 53,
+      "top": 767,
+      "right": 272,
+      "bottom": 857.8125,
+      "width": 219,
+      "height": 90.8125
+    },
+    "fieldVisibility": {
+      "left": 0,
+      "top": 78,
+      "right": 402,
+      "bottom": 778,
+      "hits": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "glyph": {
+      "left": 70,
+      "top": 779,
+      "right": 293.64129638671875,
+      "bottom": 835,
+      "width": 223.64129638671875,
+      "height": 56
+    },
+    "viewport": {
+      "width": 402,
+      "height": 778,
+      "scale": 1,
+      "visualHeight": 778,
+      "visualTop": 0
+    },
+    "map": {
+      "left": 0,
+      "top": 78,
+      "right": 402,
+      "bottom": 576,
+      "width": 402,
+      "height": 498
+    },
+    "roadId": "test-only-public-landmarks-1",
+    "selectedRoad": true,
+    "roadCount": 1,
+    "pins": [
+      {
+        "name": "A",
+        "dy": "4.2",
+        "textAdjustment": "311.764709%",
+        "left": 64.95740509033203,
+        "top": 339.7398986816406,
+        "right": 92.95740509033203,
+        "bottom": 367.7398986816406,
+        "width": 28,
+        "height": 28,
+        "circle": {
+          "left": 64.95740509033203,
+          "top": 339.7398986816406,
+          "right": 92.95740509033203,
+          "bottom": 367.7398986816406,
+          "width": 28,
+          "height": 28
+        },
+        "label": {
+          "left": 74.67615509033203,
+          "top": 346.2711486816406,
+          "right": 83.23865509033203,
+          "bottom": 360.9430236816406,
+          "width": 8.5625,
+          "height": 14.671875
+        },
+        "centerGap": {
+          "x": 0,
+          "y": -0.1328125
+        }
+      },
+      {
+        "name": "B",
+        "dy": "4.2",
+        "textAdjustment": "311.764709%",
+        "left": 309.0426025390625,
+        "top": 320.2601013183594,
+        "right": 337.0426025390625,
+        "bottom": 348.2601013183594,
+        "width": 28,
+        "height": 28,
+        "circle": {
+          "left": 309.0426025390625,
+          "top": 320.2601013183594,
+          "right": 337.0426025390625,
+          "bottom": 348.2601013183594,
+          "width": 28,
+          "height": 28
+        },
+        "label": {
+          "left": 319.1051025390625,
+          "top": 326.7913513183594,
+          "right": 326.9801025390625,
+          "bottom": 341.4632263183594,
+          "width": 7.875,
+          "height": 14.671875
+        },
+        "centerGap": {
+          "x": 0,
+          "y": -0.1328125
+        }
+      }
+    ],
+    "action": {
+      "left": 44,
+      "top": 2642.625,
+      "right": 358,
+      "bottom": 2786.625,
+      "width": 314,
+      "height": 144
+    }
+  }
+}

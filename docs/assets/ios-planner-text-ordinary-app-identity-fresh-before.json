@@ -1,0 +1,37 @@
+{
+  "testOnly": true,
+  "bundleId": "com.apocys.miloroute",
+  "qaApp": false,
+  "device": "6E65383B-C8FB-44A3-92F3-2F3232DD9DFF",
+  "built": "work/ios-planner-text/ordinary-derived/Build/Products/Debug-iphonesimulator/Miloroute.app",
+  "installed": "/Users/apocys/Library/Developer/CoreSimulator/Devices/6E65383B-C8FB-44A3-92F3-2F3232DD9DFF/data/Containers/Bundle/Application/F368A0D1-66B4-4192-B2B4-CBF6657F6B16/Miloroute.app",
+  "freshAppStorage": true,
+  "builtFiles": {
+    "AppIcon60x60@2x.png": "31fae4a3af50453bcf9d38d42f663d3ca0011649bb772b88024b2452aa09a682",
+    "AppIcon76x76@2x~ipad.png": "f6767e158e0df6881582272a212c3462358ef817fbe00a1ad4019a2d60c77b8d",
+    "Assets.car": "6c0641b21d4d84df45e22e268f59a85d0d22812af2cd9f74ec69c83d0e0c9676",
+    "Info.plist": "9daeb12e9f5ce1cd25d913c3aed31be5b6ac4db726f0a4e1be7a68d43f48149e",
+    "Miloroute": "af4e992e2f4303dc9f039282b97ee6a3dc32de3b40b9969776d19d70cf072b2a",
+    "Miloroute.debug.dylib": "81476b2884b0d2dd946e6e529a10909de844b4b21a43c9c9d0a0ff12d705481c",
+    "PkgInfo": "82502191c9484b04d685374f9879a0066069c49b8acae7a04b01d38d07e8eca0",
+    "__preview.dylib": "01ed0d8e94a5265b9405ed874b09a258a302a1d0ee55d44255117bff14874cce",
+    "en.lproj/InfoPlist.strings": "952d2dbeae85ce9a512f6601bf731b36ec37c81c3e105323416b6db1f4a875d7",
+    "en.lproj/Localizable.strings": "3dd3623ef4e694efd35903fd689298821a694db3ea339cfaae3d107addf6e861",
+    "fr.lproj/InfoPlist.strings": "01999f1c2007ee28c59c0807073d4d9880e348a42409f8bc6ac9f08b1009d8a3",
+    "fr.lproj/Localizable.strings": "dc170200e9242a782ca787972220584469103ca0fc7442846cc4f034e294e780"
+  },
+  "installedFiles": {
+    "AppIcon60x60@2x.png": "31fae4a3af50453bcf9d38d42f663d3ca0011649bb772b88024b2452aa09a682",
+    "AppIcon76x76@2x~ipad.png": "f6767e158e0df6881582272a212c3462358ef817fbe00a1ad4019a2d60c77b8d",
+    "Assets.car": "6c0641b21d4d84df45e22e268f59a85d0d22812af2cd9f74ec69c83d0e0c9676",
+    "Info.plist": "9daeb12e9f5ce1cd25d913c3aed31be5b6ac4db726f0a4e1be7a68d43f48149e",
+    "Miloroute": "af4e992e2f4303dc9f039282b97ee6a3dc32de3b40b9969776d19d70cf072b2a",
+    "Miloroute.debug.dylib": "81476b2884b0d2dd946e6e529a10909de844b4b21a43c9c9d0a0ff12d705481c",
+    "PkgInfo": "82502191c9484b04d685374f9879a0066069c49b8acae7a04b01d38d07e8eca0",
+    "__preview.dylib": "01ed0d8e94a5265b9405ed874b09a258a302a1d0ee55d44255117bff14874cce",
+    "en.lproj/InfoPlist.strings": "952d2dbeae85ce9a512f6601bf731b36ec37c81c3e105323416b6db1f4a875d7",
+    "en.lproj/Localizable.strings": "3dd3623ef4e694efd35903fd689298821a694db3ea339cfaae3d107addf6e861",
+    "fr.lproj/InfoPlist.strings": "01999f1c2007ee28c59c0807073d4d9880e348a42409f8bc6ac9f08b1009d8a3",
+    "fr.lproj/Localizable.strings": "dc170200e9242a782ca787972220584469103ca0fc7442846cc4f034e294e780"
+  }
+}

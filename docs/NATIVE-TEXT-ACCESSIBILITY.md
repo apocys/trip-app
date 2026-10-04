@@ -28,7 +28,9 @@ Ordinary Android debug/unsigned-release APKs and ordinary iOS Debug/Release simu
 
 The Android RED concerns real page loss. An intermediate Android GREEN candidate failed because the harness waited for background Activity resources before bringing the app forward; that observation order was corrected. An iOS repeat was rejected because a still-open earlier fixture posted to a reused loopback port; per-run token isolation fixed the harness. These rejected candidates are not accepted product evidence.
 
-Remaining R16/R25 acceptance includes selected-road/stop flows in native Android and the actual planner in native WKWebView, signed physical Android/iOS artifacts and trusted service origin, rapid/smaller/per-app text categories, screen-reader order, broader keyboard/system-bar visibility, fold/density changes and process-death restoration. The current Android check covers initial live editing and a background return, not restoration after process termination. Provider accounts, booking, authentic price/availability acceptance and hosting remain separate production gates.
+A later [Android selected-road check](ANDROID-PLANNER-TEXT.md) passes 83 native assertions plus 25 initial regression assertions, and the [real iOS Easy planner](IOS-PLANNER-TEXT.md) passes one native UI test through actual default/largest/restored settings, with unchanged selected road and focused input above the real IME. Native map Fit now verifies centered A/B labels after repairing their SVG baseline. These bounded flows extend the historical initial/fixture evidence above.
+
+Remaining R16/R25 acceptance includes broader selected-stop/supplier/profile flows, signed physical Android/iOS artifacts and trusted service origin, rapid/smaller/per-app text categories, screen-reader order, broader keyboard/system-bar visibility, fold/density changes and process-death restoration. The current Android check covers initial live editing and a background return, not restoration after process termination. Provider accounts, booking, authentic price/availability acceptance and hosting remain separate production gates.
 
 ## Platform basis
 

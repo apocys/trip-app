@@ -1,0 +1,18 @@
+{
+  "testOnly": true,
+  "scope": "Configured ordinary simulator artifact, no QA app/fixture bridge in production binary",
+  "files": {
+    "Info.plist": "9daeb12e9f5ce1cd25d913c3aed31be5b6ac4db726f0a4e1be7a68d43f48149e",
+    "Miloroute": "af4e992e2f4303dc9f039282b97ee6a3dc32de3b40b9969776d19d70cf072b2a",
+    "Miloroute.debug.dylib": "81476b2884b0d2dd946e6e529a10909de844b4b21a43c9c9d0a0ff12d705481c",
+    "__preview.dylib": "01ed0d8e94a5265b9405ed874b09a258a302a1d0ee55d44255117bff14874cce"
+  },
+  "forbiddenStrings": [
+    "PlannerTextAccessibilityUITests",
+    "__qa/native-checkpoint",
+    "__qa/observer.mjs",
+    "ReminderQAObserver",
+    "qaInspectReminder"
+  ],
+  "matches": []
+}

@@ -1,0 +1,175 @@
+INSTRUMENTATION_STATUS: check=explicit isolated emulator scenario
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=exact debug-only local fixture selected
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=real UI target fully visible: [data-trip-interface-mode=customize] {"width":412,"height":839.2380981445312,"rect":{"left":182.09524536132812,"top":86.52381134033203,"right":329.6666717529297,"bottom":130.52381134033203,"width":147.57142639160156,"height":44},"hit":true}
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=native input targets only own visible foreground app; window=true, root=app.miloroute
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=real UI target fully visible: #location-origin {"width":412,"height":839.2380981445312,"rect":{"left":52.52381134033203,"top":142.04762268066406,"right":282.6666793823242,"bottom":186.04762268066406,"width":230.1428680419922,"height":44},"hit":true}
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=native input targets only own visible foreground app; window=true, root=app.miloroute
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=native input targets only own visible foreground app; window=true, root=app.miloroute
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=native input targets only own visible foreground app; window=true, root=app.miloroute
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=real UI target fully visible: [data-lookup-point=origin] {"width":412,"height":839.2380981445312,"rect":{"left":286.66668701171875,"top":142.04762268066406,"right":330.66668701171875,"bottom":186.04762268066406,"width":44,"height":44},"hit":true}
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=native input targets only own visible foreground app; window=true, root=app.miloroute
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=real UI target fully visible: #origin-matches .location-match {"width":412,"height":839.2380981445312,"rect":{"left":33.52381134033203,"top":221.07142639160156,"right":378.66666412353516,"bottom":269.07142639160156,"width":345.1428527832031,"height":48},"hit":true}
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=native input targets only own visible foreground app; window=true, root=app.miloroute
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=real UI target fully visible: #location-destination {"width":412,"height":839.2380981445312,"rect":{"left":52.52381134033203,"top":196.57142639160156,"right":282.6666793823242,"bottom":240.57142639160156,"width":230.1428680419922,"height":44},"hit":true}
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=native input targets only own visible foreground app; window=true, root=app.miloroute
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=native input targets only own visible foreground app; window=true, root=app.miloroute
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=native input targets only own visible foreground app; window=true, root=app.miloroute
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=real UI target fully visible: [data-lookup-point=destination] {"width":412,"height":839.2380981445312,"rect":{"left":286.66668701171875,"top":196.57142639160156,"right":330.66668701171875,"bottom":240.57142639160156,"width":44,"height":44},"hit":true}
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=native input targets only own visible foreground app; window=true, root=app.miloroute
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=real UI target fully visible: #destination-matches .location-match {"width":412,"height":839.2380981445312,"rect":{"left":33.52381134033203,"top":275.5952453613281,"right":378.66666412353516,"bottom":323.5952453613281,"width":345.1428527832031,"height":48},"hit":true}
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=native input targets only own visible foreground app; window=true, root=app.miloroute
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=real UI target fully visible: .plan-submit {"width":412,"height":839.2380981445312,"rect":{"left":26.761905670166016,"top":346.3333435058594,"right":385.42859268188477,"bottom":386.3333435058594,"width":358.66668701171875,"height":40},"hit":true}
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=native input targets only own visible foreground app; window=true, root=app.miloroute
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=normal native address choices and Plan generate selected road
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=selected departure retains exact human address
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=real UI target fully visible: #location-origin {"width":412,"height":839.2380981445312,"rect":{"left":52.52381134033203,"top":142.04762268066406,"right":282.6666793823242,"bottom":186.04762268066406,"width":230.1428680419922,"height":44},"hit":true}
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=native input targets only own visible foreground app; window=true, root=app.miloroute
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=actual software keyboard remains visible during foreground text change
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=focused input full rectangle clears visible viewport and DOM overlays
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=focused native input clears actual software keyboard
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=same selected road and exact address pins survive baseline
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=selected route identity and real SVG line survive baseline
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=native input targets only own visible foreground app; window=true, root=app.miloroute
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=owned emulator screenshot captured
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=owned native screenshot saved
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: phase=font-large
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=font change retains Activity instance
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=font change retains WebView instance
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=font change never reloads page
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=exact input survives font change
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=actual software keyboard remains visible during foreground text change
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=focused input full rectangle clears visible viewport and DOM overlays
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=focused native input clears actual software keyboard
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=actual native WebView glyph enlarges
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=foreground font change retains web input focus
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=same selected road and exact address pins survive large
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=selected route identity and real SVG line survive large
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=native input targets only own visible foreground app; window=true, root=app.miloroute
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=owned emulator screenshot captured
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=owned native screenshot saved
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=native input targets only own visible foreground app; window=true, root=app.miloroute
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=real Back dismisses keyboard before map inspection
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=native input targets only own visible foreground app; window=true, root=app.miloroute
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=real UI target fully visible: [data-map=fit] {"width":412,"height":839.2380981445312,"rect":{"left":356.19049072265625,"top":177,"right":400.19049072265625,"bottom":221,"width":44,"height":44},"hit":true}
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=native input targets only own visible foreground app; window=true, root=app.miloroute
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=native downward swipe reaches enlarged planner map
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=native map reserves readable road space between enlarged source text
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=native Fit keeps complete endpoint pin inside map
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=native pin glyph stays centered within fixed circle
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=native Fit keeps complete endpoint pin inside map
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=native pin glyph stays centered within fixed circle
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=native input targets only own visible foreground app; window=true, root=app.miloroute
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=owned emulator screenshot captured
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=owned native screenshot saved
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=real UI target fully visible: #location-origin {"width":412,"height":839.2380981445312,"rect":{"left":52.52381134033203,"top":468.5476379394531,"right":282.6666793823242,"bottom":526.5476379394531,"width":230.1428680419922,"height":58},"hit":true}
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=native input targets only own visible foreground app; window=true, root=app.miloroute
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=actual software keyboard remains visible during foreground text change
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=focused input full rectangle clears visible viewport and DOM overlays
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=focused native input clears actual software keyboard
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=same selected road and exact address pins survive large-map-return
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=selected route identity and real SVG line survive large-map-return
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: phase=font-normal-background
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=real font setting changes while app is backgrounded
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=font change retains Activity instance
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=font change retains WebView instance
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=font change never reloads page
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=exact input survives font change
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=focused input full rectangle clears visible viewport and DOM overlays
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=focused native input clears actual software keyboard
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=return restores baseline glyph size without compounding
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=return restores baseline native text zoom
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=same selected road and exact address pins survive normal-return
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=selected route identity and real SVG line survive normal-return
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=native input targets only own visible foreground app; window=true, root=app.miloroute
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=owned emulator screenshot captured
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=owned native screenshot saved
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: checks=83
+INSTRUMENTATION_RESULT: result=PASS
+INSTRUMENTATION_RESULT: samples=[{"phase":"baseline","sample":{"native":{"activity":220360589,"webView":86363262,"fontScale":1,"textZoom":100,"webY":136,"webWidth":1080,"webHeight":1381,"decorBottom":2400,"imeVisible":true,"imeBottom":883},"page":{"origin":"https:\/\/127.0.0.1:4446","instance":1.7910877238459E12,"value":"TEST ONLY · Tour Eiffel, Paris","active":"location-origin","inputFont":16,"width":412,"height":527,"viewportHeight":527.2380981445312,"rect":{"left":52.52381134033203,"top":78.04762268066406,"right":282.6666793823242,"bottom":122.04762268066406,"width":230.1428680419922,"height":44},"fullHeightVisible":true,"glyph":14.095237731933594}}},{"phase":"baseline-road","page":{"ready":true,"pins":["A","B"],"road":"test-only-public-landmarks-1","path":"M84.0,270.8 L328.0,251.3","large":"false","departure":"TEST ONLY · Tour Eiffel, Paris","destination":"TEST ONLY · Musée du Louvre, Paris"}},{"phase":"large","sample":{"native":{"activity":220360589,"webView":86363262,"fontScale":2,"textZoom":175,"webY":136,"webWidth":1080,"webHeight":1381,"decorBottom":2400,"imeVisible":true,"imeBottom":883},"page":{"origin":"https:\/\/127.0.0.1:4446","instance":1.7910877238459E12,"value":"TEST ONLY · Tour Eiffel, Paris","active":"location-origin","inputFont":28,"width":412,"height":527,"viewportHeight":527.2380981445312,"rect":{"left":52.52381134033203,"top":66.26190948486328,"right":282.6666793823242,"bottom":124.26190948486328,"width":230.1428680419922,"height":58},"fullHeightVisible":true,"glyph":24.380950927734375}}},{"phase":"large-road","page":{"ready":true,"pins":["A","B"],"road":"test-only-public-landmarks-1","path":"M84.0,171.3 L328.0,151.8","large":"true","departure":"TEST ONLY · Tour Eiffel, Paris","destination":"TEST ONLY · Musée du Louvre, Paris"}},{"phase":"large-map-native-touch","page":{"large":"true","scroll":0,"map":{"left":0,"top":58,"right":412.19049072265625,"bottom":383},"status":{"left":12,"top":72,"right":347.19049072265625,"bottom":108.02381134033203},"credits":{"left":12,"top":331,"right":347.19049072265625,"bottom":375},"pins":[{"left":70.05265808105469,"top":215.25181579589844,"right":98.05265808105469,"bottom":243.25181579589844,"circle":{"left":70.05265808105469,"top":215.25181579589844,"right":98.05265808105469,"bottom":243.25181579589844},"glyph":{"left":79.99312591552734,"top":222.40420532226562,"right":88.37407875061035,"bottom":236.49944400787354}},{"left":314.13787841796875,"top":195.77200317382812,"right":342.13787841796875,"bottom":223.77200317382812,"circle":{"left":314.13787841796875,"top":195.77200317382812,"right":342.13787841796875,"bottom":223.77200317382812},"glyph":{"left":324.28369140625,"top":202.9243621826172,"right":331.9920015335083,"bottom":217.0196237564087}}]}},{"phase":"large-map-return-road","page":{"ready":true,"pins":["A","B"],"road":"test-only-public-landmarks-1","path":"M84.0,171.3 L328.0,151.8","large":"true","departure":"TEST ONLY · Tour Eiffel, Paris","destination":"TEST ONLY · Musée du Louvre, Paris"}},{"phase":"normal-return","sample":{"native":{"activity":220360589,"webView":86363262,"fontScale":1,"textZoom":100,"webY":136,"webWidth":1080,"webHeight":1381,"decorBottom":2400,"imeVisible":true,"imeBottom":883},"page":{"origin":"https:\/\/127.0.0.1:4446","instance":1.7910877238459E12,"value":"TEST ONLY · Tour Eiffel, Paris","active":"location-origin","inputFont":16,"width":412,"height":527,"viewportHeight":527.2380981445312,"rect":{"left":52.52381134033203,"top":76.52381134033203,"right":282.6666793823242,"bottom":120.52381134033203,"width":230.1428680419922,"height":44},"fullHeightVisible":true,"glyph":14.095237731933594}}},{"phase":"normal-return-road","page":{"ready":true,"pins":["A","B"],"road":"test-only-public-landmarks-1","path":"M84.0,270.8 L328.0,251.3","large":"false","departure":"TEST ONLY · Tour Eiffel, Paris","destination":"TEST ONLY · Musée du Louvre, Paris"}}]
+INSTRUMENTATION_RESULT: screenshots=["planned-default.png","planned-large-focused.png","planned-large-map.png","planned-restored.png"]
+INSTRUMENTATION_CODE: -1

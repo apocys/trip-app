@@ -1,0 +1,24 @@
+{
+  "productionAccepted": false,
+  "retainedUnchanged": [
+    {
+      "original": "work/native-pin-browser-stable/navigation-accessibility-report.json",
+      "retained": "docs/assets/native-planner-browser-stage-verification.json",
+      "sha256": "442f4bd729c2b00554ab77cddd210f68f44d0b4d066111edc9013ca76828f209",
+      "scope": "35 constrained browser groups with passive scroll settling; source still unchanged when full gate begins"
+    },
+    {
+      "original": "work/native-pin-browser-settled/navigation-accessibility-failure.json",
+      "retained": "docs/assets/native-planner-browser-inertia-red.json",
+      "sha256": "683281e060a04e7aaf5b798595bd72ed9a0802ecd852fe2dbe9cefe82c747540",
+      "scope": "Earlier two-frame harness candidate:32 groups pass before unsettled swipe/field geometry failure; not accepted"
+    },
+    {
+      "original": "work/native-pin-browser-settled/navigation-accessibility-failure.png",
+      "retained": "docs/assets/native-planner-browser-inertia-red.png",
+      "sha256": "c45696547ade73d1690d16154f5dc4e5245700ea9420195fcb5d24ffbb5951f2",
+      "scope": "Original earlier failed geometry screenshot; no real supplier or physical-device acceptance"
+    }
+  ],
+  "scope": "Browser run230sec; full rectangle/five hit assertions preserved. Native font proof is separate."
+}

@@ -1,0 +1,11 @@
+{
+  "score": 94,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Largest-text labels now remain centered inside the same fixed A/B circles; the reference showed their baseline shifted toward the lower circle edge.",
+    "Map tiles are intentionally blocked in this controlled native run; the synthetic selected path and clear road band remain visible."
+  ],
+  "suggestions": [],
+  "reasoning": "The real largest-category native screenshot resolves the pin clipping shown by the RED reference while preserving enlarged source text, complete attribution, controls and bottom navigation. This verdict covers the native map/pin layout only, not authentic tiles or route correctness."
+}

@@ -1,0 +1,83 @@
+Attributes: Application, 0x10aa18f00, pid: 17667, label: 'Miloroute'
+Element subtree:
+ →Application, 0x10aa18f00, pid: 17667, label: 'Miloroute'
+    Window (Main), 0x10aa19400, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10aa192c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10aa18c80, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x10aa18640, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10aa18b40, {{0.0, 0.0}, {402.0, 874.0}}
+              WebView, 0x10aa18780, {{0.0, 62.0}, {402.0, 812.0}}
+                WebView, 0x10aa18a00, {{0.0, 62.0}, {402.0, 812.0}}
+                  WebView, 0x10aa188c0, {{0.0, 62.0}, {402.0, 812.0}}
+                    Other, 0x10a81fc00, {{0.0, 0.0}, {402.0, 812.0}}
+                      Other, 0x10cc3e6c0, {{0.0, 0.0}, {402.0, 812.0}}
+                        Other, 0x10a83ef80, {{0.0, 62.0}, {402.0, 812.0}}
+                          Other, 0x10a83f0c0, {{0.0, 62.0}, {402.0, 778.0}}, label: 'Miloroute · A good journey, at your pace'
+                            Other, 0x10a83f200, {{0.0, 0.0}, {0.0, 0.0}}, Disabled
+                            Other, 0x10a83ed00, {{0.0, 0.0}, {0.0, 0.0}}, Disabled
+                            Other, 0x10a83ee40, {{0.0, 0.0}, {0.0, 0.0}}, Disabled
+                            Other, 0x10a83ea80, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x10a83ebc0, {{0.0, 0.0}, {0.0, 0.0}}, Disabled
+                            Other, 0x10a83e800, {{0.0, 0.0}, {0.0, 0.0}}, Disabled
+                            Other, 0x10a83e940, {{0.0, 0.0}, {0.0, 0.0}}, Disabled
+                            Other, 0x10a83e580, {{0.0, 0.0}, {0.0, 0.0}}, Disabled
+                            Other, 0x10a83e6c0, {{0.0, 0.0}, {0.0, 0.0}}, Disabled
+                            Other, 0x10a83e300, {{0.0, 0.0}, {0.0, 0.0}}, Disabled
+                            Other, 0x10a83e440, {{0.0, 0.0}, {0.0, 0.0}}, Disabled
+                            Other, 0x10a83de00, {{0.0, 0.0}, {0.0, 0.0}}, Disabled
+                            Other, 0x10a83e1c0, {{0.0, 0.0}, {0.0, 0.0}}, Disabled
+                            Other, 0x10a83e080, {{0.0, 0.0}, {0.0, 0.0}}, Disabled
+                            Other, 0x10a83df40, {{18.0, 108.0}, {366.0, 686.0}}, label: 'Choose your navigation app, boîte de dialogue web', Focused
+                              Other, 0x10a83d7c0, {{0.0, 139.0}, {344.0, 318.0}}, label: 'Choose your navigation app', value: 2, Focused
+                                StaticText, 0x10a83dcc0, {{0.0, 139.0}, {344.0, 318.0}}, label: 'Choose your navigation app', value: Choose your naviga..., Focused
+                              Button, 0x10a83db80, {{339.0, 276.0}, {45.0, 45.0}}, label: 'Close', Focused
+                              StaticText, 0x10a83d900, {{34.0, 470.0}, {247.0, 49.0}}, label: 'Next stop · 0 / 1', value: Next stop · 0 / 1, Focused
+                              Other, 0x10a83da40, {{34.0, 524.0}, {270.0, 190.0}}, Focused
+                                StaticText, 0x10a83c780, {{34.0, 525.0}, {268.0, 187.0}}, label: 'TEST ONLY · Musée du Louvre, Paris', value: TEST ONLY · Musée ..., Focused
+                              Other, 0x10a83d2c0, {{0.0, 729.0}, {318.0, 457.0}}, label: 'Navigation app', Focused
+                                Other, 0x10a83d680, {{0.0, 729.0}, {280.0, 57.0}}, Focused
+                                  StaticText, 0x10a83d400, {{0.0, 731.0}, {280.0, 53.0}}, label: 'Navigation app', value: Navigation app, Focused
+                                Other, 0x10a83d540, {{0.0, 793.0}, {318.0, 79.0}}, Focused
+                                  Other, 0x10a83cc80, {{0.0, 793.0}, {318.0, 79.0}}, label: 'Google Maps', value: 0, Focused
+                                  StaticText, 0x10a83d180, {{55.0, 806.0}, {233.0, 53.0}}, label: 'Google Maps', value: Google Maps, Focused
+                                Other, 0x10a83d040, {{0.0, 879.0}, {318.0, 79.0}}, Focused
+                                  Other, 0x10a83cdc0, {{0.0, 879.0}, {318.0, 79.0}}, label: 'Waze', value: 0, Focused
+                                  StaticText, 0x10a83cf00, {{55.0, 892.0}, {93.0, 53.0}}, label: 'Waze', value: Waze, Focused
+                                Other, 0x10a83c8c0, {{0.0, 965.0}, {318.0, 79.0}}, Focused
+                                  Other, 0x10a83cb40, {{0.0, 965.0}, {318.0, 79.0}}, label: 'Apple Maps', value: 1, Focused
+                                  StaticText, 0x10a83ca00, {{55.0, 978.0}, {208.0, 53.0}}, label: 'Apple Maps', value: Apple Maps, Focused
+                                Other, 0x10a83c140, {{0.0, 1051.0}, {318.0, 135.0}}, Focused
+                                  Other, 0x10a83c640, {{0.0, 1051.0}, {318.0, 135.0}}, label: 'Organic Maps', value: 0, Focused
+                                  StaticText, 0x10a83c280, {{55.0, 1064.0}, {139.0, 109.0}}, label: 'Organic Maps', value: Organic Maps, Focused
+                              Other, 0x10a83c500, {{0.0, 1191.0}, {318.0, 109.0}}, Focused
+                                StaticText, 0x10a83c3c0, {{0.0, 1194.0}, {276.0, 103.0}}, label: 'Chosen app stays on this device.', value: Chosen app stays o..., Focused
+                              Other, 0x10a83c000, {{0.0, 1299.0}, {318.0, 163.0}}, Focused
+                                StaticText, 0x10a938640, {{0.0, 1302.0}, {281.0, 157.0}}, label: 'Starts in your map app · check its route.', value: Starts in your map..., Focused
+                              Link, 0x10a938140, {{33.0, 1475.0}, {123.0, 191.0}}, label: 'Open Apple Maps', Focused
+                                StaticText, 0x10a938a00, {{33.0, 1475.0}, {123.0, 191.0}}, label: 'Open Apple Maps', value: Open Apple Maps, Focused
+                              Other, 0x10a939680, {{0.0, 1680.0}, {318.0, 217.0}}, Focused
+                                StaticText, 0x10a93ae40, {{0.0, 1683.0}, {310.0, 211.0}}, label: 'Return here to mark the stop reached. Opening Maps never marks arrival.', value: Return here to mar..., Focused
+                              Button, 0x10a9392c0, {{0.0, 1906.0}, {318.0, 137.0}}, label: 'Reached this stop', Focused
+                              Other, 0x10a938f00, {{0.0, 2052.0}, {318.0, 103.0}}, Focused
+                                Button, 0x10a9397c0, {{0.0, 2052.0}, {318.0, 103.0}}, label: 'Whole itinerary & road preview', Focused
+                                  Button, 0x10a939040, {{9.0, 2053.0}, {271.0, 100.0}}, label: 'Whole itinerary & road preview', value: Whole itinerary & ..., Focused
+                              Other, 0x10a938280, {{0.0, 1223.0}, {318.0, 271.0}}, Focused
+                                StaticText, 0x10a9383c0, {{0.0, 1226.0}, {312.0, 265.0}}, label: 'Maps recalculate roads and times. Waze starts from your location. Prices are not transferred.', value: Maps recalculate r..., Focused
+                  Other, 0x10a938000, {{369.0, 90.0}, {30.0, 722.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                    Other, 0x10a939b80, {{396.0, 93.0}, {3.0, 716.0}}
+                  Other, 0x10a939400, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                    Other, 0x10a938c80, {{65.0, 868.0}, {272.0, 3.0}}
+                  Other, 0x10a939540, {{369.0, 90.0}, {30.0, 722.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                    Other, 0x10a938b40, {{396.0, 93.0}, {3.0, 716.0}}
+                  Other, 0x10a938780, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                    Other, 0x10a9388c0, {{65.0, 868.0}, {272.0, 3.0}}
+    Window, 0x10a938500, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10a939a40, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10a942940, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x10aa18f00, pid: 17667, label: 'Miloroute'
+Query chain:
+ →Find: Application 'com.apocys.miloroute'
+  Output: {
+    Application, 0x10a940140, pid: 17667, label: 'Miloroute'
+  }

@@ -1,0 +1,13 @@
+{
+  "score": 93,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "The final browser map retains the earlier large-text wrapped shell while centering A/B labels inside fixed circles.",
+    "Tiles are intentionally blocked; the synthetic line and readable source warning remain distinct from authentic routing/availability evidence."
+  ],
+  "suggestions": [
+    "Keep physical, screen-reader and broad supplier/profile usability acceptance separate."
+  ],
+  "reasoning": "The final frozen-source image preserves readable French source text, separated map furniture, unclipped endpoint symbols and wrapped touch navigation. This is scoped large-text layout acceptance, not a claim of whole-product or real-route readiness."
+}

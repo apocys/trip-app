@@ -1,0 +1,13 @@
+{
+  "score": 93,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "The final enlarged map retains fixed, centered A/B labels, public tiles, full source attribution and a visible road band.",
+    "The straight line and TEST ONLY address fields remain synthetic; this visual comparison does not establish routed roads or venue entrances."
+  ],
+  "suggestions": [
+    "Keep signed-device, broader supplier/profile, screen-reader and exact receiving-map acceptance separate."
+  ],
+  "reasoning": "The final native map preserves the same readable layout as the prior Android reference while validating the fixed SVG pin baseline. The scoped geometry and native tests separately establish field/IME continuity."
+}

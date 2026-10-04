@@ -1,0 +1,3 @@
+# XCTest accessibility text values include meaningful trailing spaces.
+# Preserve byte-exact raw captures without relaxing executable/source checks.
+docs/assets/ios-planner-text-*-tree.txt whitespace=-blank-at-eol

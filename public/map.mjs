@@ -629,7 +629,8 @@ export function createRouteMap(container, options = {}) {
       group.setAttribute('transform',`translate(${x} ${y})${rotation?` rotate(${rotation})`:''}`);group.setAttribute('data-marker',name);
       group.setAttribute('data-anchor-x',String(marker.anchor[0]));group.setAttribute('data-anchor-y',String(marker.anchor[1]));
       const circle=document.createElementNS('http://www.w3.org/2000/svg','circle');circle.setAttribute('r','14');circle.setAttribute('class','route-map__pin');
-      const text=document.createElementNS('http://www.w3.org/2000/svg','text');text.setAttribute('class','route-map__pin-label');text.setAttribute('dy','.35em');text.textContent=String(name);
+      // Fixed graphic baseline: native WebKit scales em offsets during text enlargement.
+      const text=document.createElementNS('http://www.w3.org/2000/svg','text');text.setAttribute('class','route-map__pin-label');text.setAttribute('dy','4.2');text.textContent=String(name);
       group.append(circle,text);svg.append(group);
     });
     if(driving.active&&validCoordinates(driving.coordinates)){

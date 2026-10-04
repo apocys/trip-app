@@ -1,0 +1,9 @@
+{
+  "testOnly": true,
+  "status": "confirmed-visual-defect",
+  "scope": "Genuine ordinary WKWebView largest system category; A/B text is visibly shifted to circle bottom",
+  "originalScreenshot": "work/ios-planner-text/attachments8/57E151E9-0D35-494F-AE36-C2F692376ED2.png",
+  "screenshotSha256": "97dc7eebde2cbeb3b864f1540dd64663b39704648b4675381ae3416f54bbfff9",
+  "sourceReceipt": "ios-planner-text-before-pin-repair-verification.json",
+  "sourceReceiptSha256": "6b677bc5ab62527640d1dbce2fc0cf34b00005a7a2f6415c8acf965a015a95f8"
+}

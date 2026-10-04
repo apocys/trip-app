@@ -1,0 +1,69 @@
+{
+  "testOnly": true,
+  "ownedDevice": "6E65383B-C8FB-44A3-92F3-2F3232DD9DFF",
+  "ownedName": "Miloroute Planner Text QA",
+  "categoryRestoredBeforeShutdown": true,
+  "ownedSimulatorDeleted": true,
+  "privateKeyAbsent": true,
+  "certificateAbsent": true,
+  "otherSimulatorsPreserved": [
+    {
+      "udid": "497240E0-8480-4193-A7F3-29D237D2021D",
+      "name": "iPhone 17 Pro",
+      "state": "Shutdown"
+    },
+    {
+      "udid": "121738ED-D3BA-47B3-BEAB-900D20BF2DE0",
+      "name": "iPhone 17 Pro Max",
+      "state": "Shutdown"
+    },
+    {
+      "udid": "FFCD17EA-704B-43CA-8025-686C7DB9E02B",
+      "name": "iPhone 17e",
+      "state": "Shutdown"
+    },
+    {
+      "udid": "D54A741C-CB75-4CC5-A712-1057EBC17BC4",
+      "name": "iPhone Air",
+      "state": "Shutdown"
+    },
+    {
+      "udid": "40B9F7AD-32AB-43F2-8097-F90978B2BC87",
+      "name": "iPhone 17",
+      "state": "Booted"
+    },
+    {
+      "udid": "388FC342-6EAB-4834-89FC-76E762DBF235",
+      "name": "iPad Pro 13-inch (M5)",
+      "state": "Shutdown"
+    },
+    {
+      "udid": "C0BDF2A6-823D-4B01-BF1F-6608C3C5ABA6",
+      "name": "iPad Pro 11-inch (M5)",
+      "state": "Shutdown"
+    },
+    {
+      "udid": "86F7DB40-FC3C-4FCE-870C-5731D75692C9",
+      "name": "iPad mini (A17 Pro)",
+      "state": "Shutdown"
+    },
+    {
+      "udid": "88CE2DEC-0027-4E73-BD6B-15BE61630A25",
+      "name": "iPad Air 13-inch (M4)",
+      "state": "Shutdown"
+    },
+    {
+      "udid": "274FBA6F-F743-4E38-863F-0D6FABF10A8A",
+      "name": "iPad Air 11-inch (M4)",
+      "state": "Shutdown"
+    },
+    {
+      "udid": "B2BEF080-C3E7-4B56-B35C-5EBD7ADE0155",
+      "name": "iPad (A16)",
+      "state": "Shutdown"
+    }
+  ],
+  "ownedFixturePort": 4460,
+  "ownedFixtureExitCode": 0,
+  "fixtureStopped": true
+}

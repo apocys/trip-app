@@ -7,9 +7,10 @@ import {spawn,spawnSync} from 'node:child_process';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createApp} from '../../../server/app.mjs';
+import {navigationPhoneProvider} from '../../../scripts/fixtures/navigation-phone.mjs';
 
 const repo=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../..');
-const phase=process.argv[2];assert.ok(['red','green'].includes(phase)&&process.argv.length===3,'Use text-runtime.mjs red|green');
+const phase=process.argv[2];assert.ok(['red','green','planned'].includes(phase)&&process.argv.length===3,'Use text-runtime.mjs red|green|planned');
 const serial=process.env.ANDROID_SERIAL;assert.equal(serial,'emulator-5560','Exact owned emulator serial required');
 const adb='/opt/homebrew/share/android-commandlinetools/platform-tools/adb';
 function run(binary,args,timeout=60000){const result=spawnSync(binary,args,{cwd:repo,encoding:'utf8',timeout,maxBuffer:16*1024*1024});if(result.error||result.status!==0)throw new Error(`${binary}: ${result.error??result.stderr}`);return result.stdout;}
@@ -23,10 +24,11 @@ assert.equal(command(['reverse','--list']).includes('tcp:4446'),false,'Preserve 
 const oldScale=command(['shell','settings','get','system','font_scale']).trim();assert.ok(['null','1','1.0'].includes(oldScale),'Owned emulator starts at default font size');
 const directory=path.join(repo,'work/android-text-scale',phase+'-'+new Date().toISOString().replace(/[:.]/g,'-'));await mkdir(directory,{recursive:true});
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
-async function sources(){const map={};async function tree(dir){for(const entry of await readdir(path.join(repo,dir),{withFileTypes:true})){const file=path.join(dir,entry.name);if(entry.isDirectory())await tree(file);else map[file]=sha(await readFile(path.join(repo,file)));}}for(const dir of ['public','shared','native/android/app/src/main'])await tree(dir);for(const file of ['native/android/scripts/build.mjs','native/android/tests/TextScaleRuntimeChecks.java','native/android/scripts/text-runtime.mjs'])map[file]=sha(await readFile(path.join(repo,file)));return map;}
+async function sources(){const map={};async function tree(dir){for(const entry of await readdir(path.join(repo,dir),{withFileTypes:true})){const file=path.join(dir,entry.name);if(entry.isDirectory())await tree(file);else map[file]=sha(await readFile(path.join(repo,file)));}}for(const dir of ['public','shared','native/android/app/src/main'])await tree(dir);for(const file of ['native/android/scripts/build.mjs','native/android/tests/TextScaleRuntimeChecks.java','native/android/scripts/text-runtime.mjs','scripts/fixtures/navigation-phone.mjs'])map[file]=sha(await readFile(path.join(repo,file)));return map;}
 const sourceHashes=await sources(),requests=[];
 const noData=async()=>({status:'unavailable',stations:[]});
-const app=createApp({env:{},fuelProvider:{query:noData},chargingProvider:{query:noData},placesProvider:async()=>[],geographyProvider:{geocode:async()=>({status:'no-results',candidates:[]}),reverse:async()=>({status:'no-results',candidates:[]}),route:async()=>({status:'unavailable',routes:[]}),capabilities:()=>({geocoding:'test-only',routing:'test-only'})}});
+const navigation=phase==='planned'?navigationPhoneProvider():null;
+const app=createApp({env:{},fuelProvider:{query:noData},chargingProvider:{query:noData},placesProvider:async()=>[],geographyProvider:navigation?.geographyProvider??{geocode:async()=>({status:'no-results',candidates:[]}),reverse:async()=>({status:'no-results',candidates:[]}),route:async()=>({status:'unavailable',routes:[]}),capabilities:()=>({geocoding:'test-only',routing:'test-only'})}});
 const key=path.join(directory,'key.pem'),cert=path.join(directory,'cert.pem');let server,installed=false,reversed=false,failure,result;
 try{
  run('openssl',['req','-x509','-newkey','rsa:2048','-nodes','-days','1','-keyout',key,'-out',cert,'-subj','/CN=Miloroute TEST ONLY','-addext','subjectAltName=IP:127.0.0.1','-addext','basicConstraints=critical,CA:TRUE']);
@@ -37,8 +39,8 @@ try{
  command(['reverse','tcp:4446','tcp:4446']);reversed=true;assert.match(command(['install',build.apk]),/Success/);installed=true;
  const log=await new Promise((resolve,reject)=>{
   let log='',large=false,normal=false;
-  const child=spawn(adb,['-s',serial,'shell','am','instrument','-w','-e','scenario','text-size','-e','emulator_serial',serial,'app.miloroute/app.miloroute.TextScaleRuntimeChecks'],{cwd:repo});
-  const timer=setTimeout(()=>{child.kill('SIGTERM');reject(new Error('Bounded text instrumentation timed out'));},80000);
+  const child=spawn(adb,['-s',serial,'shell','am','instrument','-w','-e','scenario',phase==='planned'?'planned-text-size':'text-size','-e','emulator_serial',serial,'app.miloroute/app.miloroute.TextScaleRuntimeChecks'],{cwd:repo});
+  const timer=setTimeout(()=>{child.kill('SIGTERM');reject(new Error('Bounded text instrumentation timed out'));},120000);
   const consume=chunk=>{log+=chunk.toString();if(log.length>8*1024*1024){child.kill('SIGTERM');reject(new Error('Instrumentation output bound exceeded'));return;}
    try{if(!large&&/^INSTRUMENTATION_STATUS: phase=font-large$/m.test(log)){large=true;command(['shell','settings','put','system','font_scale','2.0']);}
     if(!normal&&/^INSTRUMENTATION_STATUS: phase=font-normal-background$/m.test(log)){normal=true;command(['shell','settings','put','system','font_scale','1.0']);}}
@@ -49,9 +51,16 @@ try{
  await writeFile(path.join(directory,'instrumentation.log'),log);
  const status=/^INSTRUMENTATION_RESULT: result=(PASS|FAIL)$/m.exec(log)?.[1];assert.ok(status);
  const samples=JSON.parse(/^INSTRUMENTATION_RESULT: samples=(.*)$/m.exec(log)?.[1]??'null');assert.ok(Array.isArray(samples));
+ const screenshots=JSON.parse(/^INSTRUMENTATION_RESULT: screenshots=(.*)$/m.exec(log)?.[1]??'[]');
+ for(const name of screenshots){
+  assert.ok(['planned-default.png','planned-large-focused.png','planned-restored.png','planned-large-map.png'].includes(name));
+  const captured=spawnSync(adb,['-s',serial,'exec-out','run-as','app.miloroute','cat','/data/user/0/app.miloroute/cache/'+name],{timeout:15000,maxBuffer:16*1024*1024});
+  assert.equal(captured.status,0);assert.ok(captured.stdout.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])));await writeFile(path.join(directory,name),captured.stdout);
+ }
  const verifiedSourceHashes=await sources();assert.deepEqual(verifiedSourceHashes,sourceHashes);
- assert.ok(requests.every(url=>!url.startsWith('/api/geocod')&&!url.startsWith('/api/roads')&&!url.startsWith('/api/location')),'No supplier/position requests');
- result={status,phase,testOnly:true,checkedAt:new Date().toISOString(),checks:Number(/^INSTRUMENTATION_RESULT: checks=(\d+)$/m.exec(log)?.[1]),failure:/^INSTRUMENTATION_RESULT: failure=(.*)$/m.exec(log)?.[1]??null,samples,apkSha256:build.sha256,sourceHashes,verifiedSourceHashes,requests,scope:'Actual API36 emulator system-font change in the initial served planner with providers disabled and no generated road; native WebView glyph growth, same unsaved Activity/WebView/page/input, foreground keyboard visibility, full focused-field geometry above actual native IME and background return. No selected-road native layout, physical device, sensor, supplier, production release or process-death acceptance.'};
+ if(navigation&&status==='PASS')assert.deepEqual(navigation.calls,{geocode:2,roads:1,reverse:0},'Real UI must select both fixture addresses and one road without GPS');
+ else if(!navigation)assert.ok(requests.every(url=>!url.startsWith('/api/geocod')&&!url.startsWith('/api/roads')&&!url.startsWith('/api/location')),'No supplier/position requests');
+ result={status,phase,testOnly:true,checkedAt:new Date().toISOString(),checks:Number(/^INSTRUMENTATION_RESULT: checks=(\d+)$/m.exec(log)?.[1]),screenshots,fixtureCalls:navigation?.calls??null,failure:/^INSTRUMENTATION_RESULT: failure=(.*)$/m.exec(log)?.[1]??null,samples,apkSha256:build.sha256,sourceHashes,verifiedSourceHashes,requests,scope:phase==='planned'?'Actual API36 native taps and typed exact address choices generate synthetic selected road in real served planner; genuine OS font changes and background return preserve focused selected departure, page, route/pins and field rectangle above real IME. Controlled local providers, no live service, physical phone, process death or signed release.':'Actual API36 emulator system-font change in the initial served planner with providers disabled and no generated road; native WebView glyph growth, same unsaved Activity/WebView/page/input, foreground keyboard visibility, full focused-field geometry above actual native IME and background return. No selected-road native layout, physical device, sensor, supplier, production release or process-death acceptance.'};
 }catch(error){failure=error;}
 finally{
  const errors=[];const attempt=(name,fn)=>{try{fn();}catch(error){errors.push({name,error:String(error)});}};

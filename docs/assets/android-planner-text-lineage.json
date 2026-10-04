@@ -1,0 +1,43 @@
+{
+  "sourceRevision": "650111566d863debd8236f417416087108d8aec6",
+  "dirty": true,
+  "productionAccepted": false,
+  "retainedUnchanged": [
+    {
+      "original": "work/android-text-scale/planned-2026-10-04T04-02-20-137Z/verification.json",
+      "retained": "docs/assets/android-planner-text-verification.json",
+      "sha256": "debcdbea201cc0979c5866b424aca834cc94273414aa31fede60200fa5cfa4a9"
+    },
+    {
+      "original": "work/android-text-scale/planned-2026-10-04T04-02-20-137Z/instrumentation.log",
+      "retained": "docs/assets/android-planner-text-instrumentation.log",
+      "sha256": "5c9126a1ad3c8ec13d99ce6ad317361c79653e65f6eb4c31388691e5419124b3"
+    },
+    {
+      "original": "work/android-text-scale/planned-2026-10-04T04-02-20-137Z/cleanup.json",
+      "retained": "docs/assets/android-planner-text-cleanup.json",
+      "sha256": "e68a3a448b2c40d03190556cd289142ff069e06dd949bbe9fcc7a41db8e892b5"
+    },
+    {
+      "original": "work/android-text-scale/planned-2026-10-04T04-02-20-137Z/planned-default.png",
+      "retained": "docs/assets/android-planner-text-planned-default.png",
+      "sha256": "3cd946271e69466e70d1d9e53e1ab446908a8d1357ac8ea10e57b1770b23c0ca"
+    },
+    {
+      "original": "work/android-text-scale/planned-2026-10-04T04-02-20-137Z/planned-large-focused.png",
+      "retained": "docs/assets/android-planner-text-planned-large-focused.png",
+      "sha256": "1dc068160c5672e0fd037191497dd0ecdd4b9991d7523989b41ac38e75f2f19a"
+    },
+    {
+      "original": "work/android-text-scale/planned-2026-10-04T04-02-20-137Z/planned-large-map.png",
+      "retained": "docs/assets/android-planner-text-planned-large-map.png",
+      "sha256": "3d787d733bedac41c260bf6a04ce5f7d1a573449866584b31433b963e149f506"
+    },
+    {
+      "original": "work/android-text-scale/planned-2026-10-04T04-02-20-137Z/planned-restored.png",
+      "retained": "docs/assets/android-planner-text-planned-restored.png",
+      "sha256": "5fb67886eaec0af28cf7dafe0a3d164e7378980bccd9b15bd15d9af7d707ab5b"
+    }
+  ],
+  "scope": "Synthetic chosen road, native font/keyboard/map touch, actual public tiles visible; no real routing or physical/signed acceptance"
+}

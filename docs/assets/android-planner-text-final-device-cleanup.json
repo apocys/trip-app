@@ -1,0 +1,14 @@
+{
+  "checkedAt": "2026-10-04T04:39:25.933293+00:00",
+  "scope": "Only exact owned emulator5560 and miloroute_text_20261004 AVD used for finalv131 planned and initial native tests",
+  "fontRestored": true,
+  "appAbsent": true,
+  "reverseAbsent": true,
+  "ownedEmulatorStopped": true,
+  "ownedAVDDeleted": true,
+  "otherAVDRegistrationsUnchanged": [
+    "/Users/apocys/.android/avd/remember_review_20260930.ini",
+    "/Users/apocys/.android/avd/signal.ini"
+  ],
+  "existingDevicesAfter": "List of devices attached\n\n"
+}

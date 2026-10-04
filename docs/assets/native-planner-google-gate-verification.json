@@ -1,0 +1,576 @@
+{
+  "status": "pass",
+  "checkedAt": "2026-10-04T05:20:52.777Z",
+  "scope": "TEST ONLY actual source UI, private mappings, ephemeral serverframe and sandbox adapter. SDKintercepted, all realexternalrequests blocked; no liveGoogle/availability/booking/GPS/native/device/deployment acceptance.",
+  "checks": [
+    {
+      "name": "Exact reviewed restaurant opens one opaque attributed component",
+      "result": "pass",
+      "evidence": "Actual sourcecard, private mapping, one-useframe and officialDOMtags. TESTONLY intercepted SDK, zeroactualGooglecalls; parentstorage/DOMinaccessible and trip declarations/suppliers unchanged."
+    },
+    {
+      "name": "ENFR320/390 provider view preserves its instance and250px minimum",
+      "result": "pass",
+      "evidence": "All measured own actions meet44px; language redraw does not remount/refetch SDK or component. Addresses visible; no rawcoordinate/token/key display in planner."
+    },
+    {
+      "name": "Closing returns focus and removes provider content",
+      "result": "pass",
+      "evidence": "A deliberate reopen creates one new component; no content enters trip/model/storage."
+    },
+    {
+      "name": "Unmatched venue retains external search without querying Google",
+      "result": "pass",
+      "evidence": "No guessednearestbusiness, inventedstar or providercomponent."
+    },
+    {
+      "name": "Blocked SDK leaves a scoped unavailable state and fallback",
+      "result": "pass",
+      "evidence": "Actualscriptabort shows nofakeproviderdata; GoogleCSP isolated to transientframe."
+    },
+    {
+      "name": "Four component session allowance prevents further automatic SDK work",
+      "result": "pass",
+      "evidence": "A softclientsessionallowance, not an enforceableGooglebillingcap; operatorGooglequotas stillrequired."
+    },
+    {
+      "name": "Cancel held identity request cannot publish a late provider frame",
+      "result": "pass",
+      "evidence": "Actualservedresponse held afterlookup; closing keeps no iframe and initiates no SDK."
+    },
+    {
+      "name": "Hotel quote card opens its own matched Google view without selecting a stay",
+      "result": "pass",
+      "evidence": "Actual non-sandbox supplier fixture card retains quoted offer and property classification; Google details cannot book, select or change its price."
+    },
+    {
+      "name": "Charging directory card opens station details without a tariff or connector selection",
+      "result": "pass",
+      "evidence": "Actual station identity uses independent charging namespace; view does not assert connector occupancy, compatible access, pricing or add a break."
+    },
+    {
+      "name": "Disabled optional provider retains usable external search",
+      "result": "pass",
+      "evidence": "Configuration revocation yields no component or SDK request; existing station actions remain available."
+    },
+    {
+      "name": "Generated restaurant source view preserves exact focus, review and private Apply",
+      "result": "pass",
+      "evidence": "Real generated source metadata +0600 operator mapping; SDK intercepted; view causes no supplier/assessment/GPS/history mutations. ENFR320/390 own controls44px."
+    },
+    {
+      "name": "Generated hotel source view preserves exact focus, review and private Apply",
+      "result": "pass",
+      "evidence": "Real generated source metadata +0600 operator mapping; SDK intercepted; view causes no supplier/assessment/GPS/history mutations. ENFR320/390 own controls44px."
+    },
+    {
+      "name": "Generated ev source view preserves exact focus, review and private Apply",
+      "result": "pass",
+      "evidence": "Real generated source metadata +0600 operator mapping; SDK intercepted; view causes no supplier/assessment/GPS/history mutations. ENFR320/390 own controls44px."
+    },
+    {
+      "name": "Generated source offline revokes parent Apply with safe focus fallback",
+      "result": "pass",
+      "evidence": "Actual parent lifecycle invalidation while nested component is open; no route/tariff/assessment changes or stale Apply."
+    },
+    {
+      "name": "Generated source expiry revokes parent Apply with safe focus fallback",
+      "result": "pass",
+      "evidence": "Actual parent lifecycle invalidation while nested component is open; no route/tariff/assessment changes or stale Apply."
+    },
+    {
+      "name": "Missing generated source address retains external search without a guessed Google identity",
+      "result": "pass",
+      "evidence": "Adversarial incomplete source fixture, actual routes and private assessment still produce drafts; no Google details action or preparation."
+    },
+    {
+      "name": "Conflicting original charging catalogue suppresses generated Google identity",
+      "result": "pass",
+      "evidence": "Actual source-backed EV session/private assessment remain available; contradictory display identities are not guessed or queried."
+    }
+  ],
+  "generatedChecks": [
+    {
+      "scope": "restaurant",
+      "namespace": "restaurant-osm",
+      "sourceMatched": true,
+      "noAutomaticPrepare": true,
+      "opaqueAttributedFrame": true,
+      "exactFocusAfterRedraw": true,
+      "reviewVariantApplyPreserved": true,
+      "ownPrivateAssessmentApplied": true,
+      "noSupplierQueriesFromView": true,
+      "noHistoryWritesFromView": true
+    },
+    {
+      "scope": "hotel",
+      "namespace": "hotel-liteapi",
+      "sourceMatched": true,
+      "noAutomaticPrepare": true,
+      "opaqueAttributedFrame": true,
+      "exactFocusAfterRedraw": true,
+      "reviewVariantApplyPreserved": true,
+      "ownPrivateAssessmentApplied": true,
+      "noSupplierQueriesFromView": true,
+      "noHistoryWritesFromView": true
+    },
+    {
+      "scope": "ev",
+      "namespace": "charging-irve",
+      "sourceMatched": true,
+      "noAutomaticPrepare": true,
+      "opaqueAttributedFrame": true,
+      "exactFocusAfterRedraw": true,
+      "reviewVariantApplyPreserved": true,
+      "ownPrivateAssessmentApplied": true,
+      "noSupplierQueriesFromView": true,
+      "noHistoryWritesFromView": true
+    },
+    {
+      "cause": "offline",
+      "parentApplyRevoked": true,
+      "liveCloseFocusFallback": true,
+      "noSupplierQueries": true
+    },
+    {
+      "cause": "expiry",
+      "parentApplyRevoked": true,
+      "liveCloseFocusFallback": true,
+      "noSupplierQueries": true
+    },
+    {
+      "scope": "missing-restaurant-address",
+      "negativeFixture": "Actual private corridor response address made null; remaining transport/source points unchanged.",
+      "noGeneratedGoogleAction": true,
+      "externalSearchPreserved": true,
+      "noAutomaticPrepare": true
+    },
+    {
+      "scope": "conflicting-charging-catalogue",
+      "negativeFixture": "Duplicate exact station ID/coordinates with conflicting original name/address in actual directory transport.",
+      "noGeneratedGoogleAction": true,
+      "externalSearchPreserved": true,
+      "noAutomaticPrepare": true
+    }
+  ],
+  "screenshots": [
+    "google-venue-ready-en-320.png",
+    "google-venue-ready-en-390.png",
+    "google-venue-ready-fr-320.png",
+    "google-venue-ready-fr-390.png",
+    "easy-google-restaurant-en-320.png",
+    "easy-google-restaurant-en-390.png",
+    "easy-google-restaurant-fr-320.png",
+    "easy-google-restaurant-fr-390.png",
+    "easy-google-restaurant-trigger-fr-320.png",
+    "easy-google-restaurant-trigger-en-390.png",
+    "easy-google-hotel-en-320.png",
+    "easy-google-hotel-en-390.png",
+    "easy-google-hotel-fr-320.png",
+    "easy-google-hotel-fr-390.png",
+    "easy-google-hotel-trigger-fr-320.png",
+    "easy-google-hotel-trigger-en-390.png",
+    "easy-google-ev-en-320.png",
+    "easy-google-ev-en-390.png",
+    "easy-google-ev-fr-320.png",
+    "easy-google-ev-fr-390.png",
+    "easy-google-ev-trigger-fr-320.png",
+    "easy-google-ev-trigger-en-390.png"
+  ],
+  "touchChecks": [
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 266,
+      "heightPx": 45.59375
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 324,
+      "heightPx": 45.59375
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 266,
+      "heightPx": 45.59375
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 324,
+      "heightPx": 45.59375
+    },
+    {
+      "scope": "restaurant",
+      "language": "en",
+      "width": 320,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "scope": "restaurant",
+      "language": "en",
+      "width": 320,
+      "widthPx": 266,
+      "heightPx": 45.59375
+    },
+    {
+      "scope": "restaurant",
+      "language": "en",
+      "width": 390,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "scope": "restaurant",
+      "language": "en",
+      "width": 390,
+      "widthPx": 324,
+      "heightPx": 45.59375
+    },
+    {
+      "scope": "restaurant",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "scope": "restaurant",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 266,
+      "heightPx": 45.59375
+    },
+    {
+      "scope": "restaurant",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "scope": "restaurant",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 324,
+      "heightPx": 45.59375
+    },
+    {
+      "scope": "restaurant",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 117.515625,
+      "heightPx": 44,
+      "control": "generated-Google-trigger"
+    },
+    {
+      "scope": "restaurant",
+      "language": "en",
+      "width": 390,
+      "widthPx": 127.546875,
+      "heightPx": 44,
+      "control": "generated-Google-trigger"
+    },
+    {
+      "scope": "hotel",
+      "language": "en",
+      "width": 320,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "scope": "hotel",
+      "language": "en",
+      "width": 320,
+      "widthPx": 266,
+      "heightPx": 45.59375
+    },
+    {
+      "scope": "hotel",
+      "language": "en",
+      "width": 390,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "scope": "hotel",
+      "language": "en",
+      "width": 390,
+      "widthPx": 324,
+      "heightPx": 45.59375
+    },
+    {
+      "scope": "hotel",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "scope": "hotel",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 266,
+      "heightPx": 45.59375
+    },
+    {
+      "scope": "hotel",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "scope": "hotel",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 324,
+      "heightPx": 45.59375
+    },
+    {
+      "scope": "hotel",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 117.515625,
+      "heightPx": 44,
+      "control": "generated-Google-trigger"
+    },
+    {
+      "scope": "hotel",
+      "language": "en",
+      "width": 390,
+      "widthPx": 127.546875,
+      "heightPx": 44,
+      "control": "generated-Google-trigger"
+    },
+    {
+      "scope": "ev",
+      "language": "en",
+      "width": 320,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "scope": "ev",
+      "language": "en",
+      "width": 320,
+      "widthPx": 266,
+      "heightPx": 45.59375
+    },
+    {
+      "scope": "ev",
+      "language": "en",
+      "width": 390,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "scope": "ev",
+      "language": "en",
+      "width": 390,
+      "widthPx": 324,
+      "heightPx": 45.59375
+    },
+    {
+      "scope": "ev",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "scope": "ev",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 266,
+      "heightPx": 45.59375
+    },
+    {
+      "scope": "ev",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "scope": "ev",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 324,
+      "heightPx": 45.59375
+    },
+    {
+      "scope": "ev",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 117.515625,
+      "heightPx": 44,
+      "control": "generated-Google-trigger"
+    },
+    {
+      "scope": "ev",
+      "language": "en",
+      "width": 390,
+      "widthPx": 127.546875,
+      "heightPx": 44,
+      "control": "generated-Google-trigger"
+    }
+  ],
+  "sourceHashes": {
+    "server/google-venues.mjs": "d94738bd53c3a3d5a468ef2d0e94289738fc6d632564df594e92cdfce210264d",
+    "server/google-venue-page.mjs": "a764f64785e2b0bb8c15b68fad1800a1cc512de7e10731cffbe9665603ffeb1d",
+    "server/app.mjs": "04e7da2c40a27e49fc5930a1bcd3aa1dabfb488ba62bbf194e7e0906218f0259",
+    "public/google-venue-link.mjs": "94ce3cb70a6b8f9d62fc9f7de052d6e96c4809283d2bf8b4d0f2dfa2ee26be15",
+    "public/easy-venue-sources.mjs": "b76fe3a1b741ef49eb15fb00c1de7614f713abed81685b5cdc35de0e81b8b940",
+    "public/easy-joint-drafts.mjs": "c9eef8e33190be6eaf85ab5ce84bcd78c6a58c0812947e234dfd410de936a853",
+    "public/easy-hotel-drafts.mjs": "a4531e3346028de1fd06c256bed7de739fc3e1fdfb72c6318dcd75540dd8c1f5",
+    "public/charging-search.mjs": "73bedd8daa154a8a91ad9d9c2b97569c77a2f163e2e823a3fa8082c611084d42",
+    "public/ev-energy.mjs": "6bedb7459310cfe943ac998c240d090acf151ff6a6692f456b9666b30fe517e6",
+    "public/google-venue-details-ui.mjs": "aeecbd947a72ded27b5b891f3db5d0b2b3ca02349786ac7cf8311ea6b3e9dde2",
+    "public/google-venue-details-i18n.mjs": "d9ff2875d4985e152e441a492aea032c95fae8fb97818c19ed5483938fb44c24",
+    "public/google-venue-details.css": "99d23e38f2cecb433c159c2dfb54233637c963cec6a525672bb090c3571fda5a",
+    "public/google-venue-frame.js": "6908307f2d30f27847dca1aae0a525419016b1d6c3ac67301964c16705f9a61a",
+    "public/restaurant-cards.mjs": "bb0fab7205fd8102a86a28cf2d61352dfb9394da7882b036a1cd7b40326938a4",
+    "public/live-planner.mjs": "6cb699ebc8959390a6767eba3bac8435e0ff1dc4e79b9de1cd4cc95325cc63ba",
+    "public/index.html": "4388b595d34105f0ad943e64a5d884ad73226fff1f0dc312403edf60961a591c",
+    "public/trip-interface-ui.mjs": "3db3e7b028cbf8c141713647330d6c270eed836fe9ba08f7c504a1b3f5585257",
+    "public/trip-interface-i18n.mjs": "0ccb2dc1d5317b41040b66bbcc94c13ff8b1ed38267162a8584cc294687c898a",
+    "public/trip-interface.css": "073779b6738a21ab15b943f50ac03820b1cfc3dbb3f7a35ee9f81acbb744d175",
+    "public/app.js": "c14d35f65efd9ec42fa085c538f4aab8774b41b60732f176535e9ee9f80bd0cd",
+    "public/sw.js": "409b3187501c43ca50829c8b7507e48354cea2551088906d24b713ae4cf2583f",
+    "public/easy-trip-drafts.mjs": "300cb288494cf7b5aec80b413df019187a3c597eadbc9e286684f7a1de6d7804",
+    "public/trip-source-preparation-ui.mjs": "87147e367613813d0508a65cc79b34b8435a5d3f4549f5b08a22452b7a438760",
+    "public/trip-source-preparation-i18n.mjs": "9832ea7137b3c3f3ca6fe9e0a40df66211de9d1457e54444601a59260b75cdf0",
+    "public/trip-source-preparation.css": "c78f012ff279a2db5a95a1766c64a3da3cfb7c9a59c3008912a1f4de9b502795",
+    "public/meal-source-preparation.mjs": "e6bd5e73704b711fff584a93943ed9cd201a191c8a848f29e9123dc77709e49e",
+    "public/meal-road-search.mjs": "ab79741b56c6768366e1b6ea4c8bb1fd2fc895499a0b760eb8ba5f97d28f0140",
+    "public/trip-meals.mjs": "d600ecf5482a73072e7fcda8e5a63884ed1ae7ff6e743eaa569d766f282caf6b",
+    "public/trip-schedule.mjs": "7f2db3ca27e1405a12a9ab85a69a646743c5d2b606cbf8bd14008e9d5761d1c7",
+    "public/itinerary-comparison-ui.mjs": "2772b696e0b489683458d41d30a2f82df20894964776278b627d361d8de77058",
+    "server/itinerary-comparison.mjs": "367311c6fdf607facbb805f133c9ae6c65574632dc690452bd5ce8776b093c0d",
+    "server/meal-corridor.mjs": "e786741b1fb060d7b589eaa2ee270843b29629117c9573ae7c0a73d2f67c27eb",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "0bc92c358ffed86243307551ada6d4a422864c39093380288390ccb61219d6b3",
+    "scripts/google-venues-browser-check.mjs": "f599b3c1cb546c172b0a6773fb4b16b2097ed77aea35c7d07ab27abf4318515c"
+  },
+  "verifiedSourceHashes": {
+    "server/google-venues.mjs": "d94738bd53c3a3d5a468ef2d0e94289738fc6d632564df594e92cdfce210264d",
+    "server/google-venue-page.mjs": "a764f64785e2b0bb8c15b68fad1800a1cc512de7e10731cffbe9665603ffeb1d",
+    "server/app.mjs": "04e7da2c40a27e49fc5930a1bcd3aa1dabfb488ba62bbf194e7e0906218f0259",
+    "public/google-venue-link.mjs": "94ce3cb70a6b8f9d62fc9f7de052d6e96c4809283d2bf8b4d0f2dfa2ee26be15",
+    "public/easy-venue-sources.mjs": "b76fe3a1b741ef49eb15fb00c1de7614f713abed81685b5cdc35de0e81b8b940",
+    "public/easy-joint-drafts.mjs": "c9eef8e33190be6eaf85ab5ce84bcd78c6a58c0812947e234dfd410de936a853",
+    "public/easy-hotel-drafts.mjs": "a4531e3346028de1fd06c256bed7de739fc3e1fdfb72c6318dcd75540dd8c1f5",
+    "public/charging-search.mjs": "73bedd8daa154a8a91ad9d9c2b97569c77a2f163e2e823a3fa8082c611084d42",
+    "public/ev-energy.mjs": "6bedb7459310cfe943ac998c240d090acf151ff6a6692f456b9666b30fe517e6",
+    "public/google-venue-details-ui.mjs": "aeecbd947a72ded27b5b891f3db5d0b2b3ca02349786ac7cf8311ea6b3e9dde2",
+    "public/google-venue-details-i18n.mjs": "d9ff2875d4985e152e441a492aea032c95fae8fb97818c19ed5483938fb44c24",
+    "public/google-venue-details.css": "99d23e38f2cecb433c159c2dfb54233637c963cec6a525672bb090c3571fda5a",
+    "public/google-venue-frame.js": "6908307f2d30f27847dca1aae0a525419016b1d6c3ac67301964c16705f9a61a",
+    "public/restaurant-cards.mjs": "bb0fab7205fd8102a86a28cf2d61352dfb9394da7882b036a1cd7b40326938a4",
+    "public/live-planner.mjs": "6cb699ebc8959390a6767eba3bac8435e0ff1dc4e79b9de1cd4cc95325cc63ba",
+    "public/index.html": "4388b595d34105f0ad943e64a5d884ad73226fff1f0dc312403edf60961a591c",
+    "public/trip-interface-ui.mjs": "3db3e7b028cbf8c141713647330d6c270eed836fe9ba08f7c504a1b3f5585257",
+    "public/trip-interface-i18n.mjs": "0ccb2dc1d5317b41040b66bbcc94c13ff8b1ed38267162a8584cc294687c898a",
+    "public/trip-interface.css": "073779b6738a21ab15b943f50ac03820b1cfc3dbb3f7a35ee9f81acbb744d175",
+    "public/app.js": "c14d35f65efd9ec42fa085c538f4aab8774b41b60732f176535e9ee9f80bd0cd",
+    "public/sw.js": "409b3187501c43ca50829c8b7507e48354cea2551088906d24b713ae4cf2583f",
+    "public/easy-trip-drafts.mjs": "300cb288494cf7b5aec80b413df019187a3c597eadbc9e286684f7a1de6d7804",
+    "public/trip-source-preparation-ui.mjs": "87147e367613813d0508a65cc79b34b8435a5d3f4549f5b08a22452b7a438760",
+    "public/trip-source-preparation-i18n.mjs": "9832ea7137b3c3f3ca6fe9e0a40df66211de9d1457e54444601a59260b75cdf0",
+    "public/trip-source-preparation.css": "c78f012ff279a2db5a95a1766c64a3da3cfb7c9a59c3008912a1f4de9b502795",
+    "public/meal-source-preparation.mjs": "e6bd5e73704b711fff584a93943ed9cd201a191c8a848f29e9123dc77709e49e",
+    "public/meal-road-search.mjs": "ab79741b56c6768366e1b6ea4c8bb1fd2fc895499a0b760eb8ba5f97d28f0140",
+    "public/trip-meals.mjs": "d600ecf5482a73072e7fcda8e5a63884ed1ae7ff6e743eaa569d766f282caf6b",
+    "public/trip-schedule.mjs": "7f2db3ca27e1405a12a9ab85a69a646743c5d2b606cbf8bd14008e9d5761d1c7",
+    "public/itinerary-comparison-ui.mjs": "2772b696e0b489683458d41d30a2f82df20894964776278b627d361d8de77058",
+    "server/itinerary-comparison.mjs": "367311c6fdf607facbb805f133c9ae6c65574632dc690452bd5ce8776b093c0d",
+    "server/meal-corridor.mjs": "e786741b1fb060d7b589eaa2ee270843b29629117c9573ae7c0a73d2f67c27eb",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "0bc92c358ffed86243307551ada6d4a422864c39093380288390ccb61219d6b3",
+    "scripts/google-venues-browser-check.mjs": "f599b3c1cb546c172b0a6773fb4b16b2097ed77aea35c7d07ab27abf4318515c"
+  },
+  "errors": [],
+  "gps": 0,
+  "sdkCalls": [
+    {
+      "host": "maps.googleapis.com",
+      "language": "en"
+    },
+    {
+      "host": "maps.googleapis.com",
+      "language": "en"
+    },
+    {
+      "host": "maps.googleapis.com",
+      "language": "en"
+    },
+    {
+      "host": "maps.googleapis.com",
+      "language": "en"
+    },
+    {
+      "host": "maps.googleapis.com",
+      "language": "en"
+    },
+    {
+      "host": "maps.googleapis.com",
+      "language": "en"
+    },
+    {
+      "host": "maps.googleapis.com",
+      "language": "en"
+    },
+    {
+      "host": "maps.googleapis.com",
+      "language": "en"
+    },
+    {
+      "host": "maps.googleapis.com",
+      "language": "en"
+    },
+    {
+      "host": "maps.googleapis.com",
+      "language": "en"
+    },
+    {
+      "host": "maps.googleapis.com",
+      "language": "en"
+    }
+  ],
+  "counts": {
+    "roads": 35,
+    "restaurants": 30,
+    "fuel": 0,
+    "hotels": 2,
+    "charging": 5,
+    "evQuotes": 2,
+    "comparison": 9,
+    "advanced": 0
+  }
+}

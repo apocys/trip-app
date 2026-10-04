@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-10-04T05:11:41.651318+00:00",
+  "reviewer": "/root/browser_scroll_review",
+  "result": "No confirmed blocker in final field-centered paced gesture and measured boundary assertion",
+  "sourceHashes": {
+    "scripts/navigation-accessibility-browser-check.mjs": "47838af6d826188318bfcaeca7d22e95c8699ca65619ebfa66c59e414b602caa"
+  },
+  "findings": [
+    "Distance stays within the visible gesture band and moves toward the field center.",
+    "A successful16th swipe requires measured full field visibility before helper scrolling.",
+    "Full rectangle, five hit probes and passive focused-font-transition assertions preserved."
+  ],
+  "standalonePass": {
+    "groups": 35,
+    "durationSeconds": 236.13,
+    "remainingBelowReleaseTimeoutSeconds": 63.87
+  },
+  "productionAccepted": false
+}

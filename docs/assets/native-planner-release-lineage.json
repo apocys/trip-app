@@ -1,0 +1,115 @@
+{
+  "productionAccepted": false,
+  "sourceRevision": "650111566d863debd8236f417416087108d8aec6",
+  "dirty": true,
+  "retainedUnchanged": [
+    {
+      "original": "work/release-gates/full-ZzSPMh/release-verification.json",
+      "retained": "docs/assets/native-planner-release-raw-verification.json",
+      "sha256": "00b06cbb49f7aab836bfc6f3d13fd334110c45a3b98e78a18041a2584ed85eb2",
+      "scope": "Unchanged original final full release receipt"
+    },
+    {
+      "original": "work/release-gates/full-ZzSPMh/browser-guided/guided-trip-report.json",
+      "retained": "docs/assets/native-planner-guided-gate-verification.json",
+      "sha256": "1765c70c3fe7e6b1d34c2b421a34422f52c3d732266b3d897bc702a8accd895d",
+      "scope": "Controlled served browser regression"
+    },
+    {
+      "original": "work/release-gates/full-ZzSPMh/browser-profile/guided-profile-report.json",
+      "retained": "docs/assets/native-planner-profile-gate-verification.json",
+      "sha256": "db5c2bc20a260ae53e4fa1d1caff5aa2c1dac59e478085c81d78ef0c6603945c",
+      "scope": "TEST ONLY local profile, visible declarations and actual private assessment; no authentic prices, GPS, booking or navigation app"
+    },
+    {
+      "original": "work/release-gates/full-ZzSPMh/browser-sources/trip-source-preparation-report.json",
+      "retained": "docs/assets/native-planner-sources-gate-verification.json",
+      "sha256": "9d7657a5ee31955994b6d31a6a2d4f36b0bbf9d78a260ed347577bfb6855ce02",
+      "scope": "TEST ONLY faithful hotel/fuel/EV supplier fixtures with real served orchestration/private source registries. No live supplier, automatic selection/assessment, booking, physical GPS or receiving navigation application proof."
+    },
+    {
+      "original": "work/release-gates/full-ZzSPMh/browser-joint/easy-joint-report.json",
+      "retained": "docs/assets/native-planner-joint-gate-verification.json",
+      "sha256": "89c1b13827cc012b39cb07071f282dc2c549ee94c6e782a72cf4c11af25cfb77",
+      "scope": "TEST ONLY synthetic suppliers through actual served source preparation, private joint assessment and Apply. No live tariffs/availability, booking, traffic, GPS or external app reception."
+    },
+    {
+      "original": "work/release-gates/full-ZzSPMh/browser-fuel/easy-fuel-report.json",
+      "retained": "docs/assets/native-planner-fuel-gate-verification.json",
+      "sha256": "8715c4e834f66697d84d09a13cea9ee7c947fe06004dbdd3c19b99c66e0f7cac",
+      "scope": "TEST ONLY synthetic suppliers through real private routes, fuel sizing and comparison; no booking or external app reception."
+    },
+    {
+      "original": "work/release-gates/full-ZzSPMh/browser-ev/easy-ev-report.json",
+      "retained": "docs/assets/native-planner-ev-gate-verification.json",
+      "sha256": "3c12a22c119f763c0e9644065e601ab26e5a880e6fe39b9e5584aaeedb07b639",
+      "scope": "TEST ONLY actual app/private road, forecast, session and assessment registries. Synthetic suppliers; no authentic tariff/availability, GPS, physical phone, receiving-map-app or production acceptance."
+    },
+    {
+      "original": "work/release-gates/full-ZzSPMh/browser-google/google-venues-report.json",
+      "retained": "docs/assets/native-planner-google-gate-verification.json",
+      "sha256": "b4882f778c04c1039fe677497dfcaa9245ce425abb69181f2538d12d1f423ebe",
+      "scope": "TEST ONLY actual source UI, private mappings, ephemeral serverframe and sandbox adapter. SDKintercepted, all realexternalrequests blocked; no liveGoogle/availability/booking/GPS/native/device/deployment acceptance."
+    },
+    {
+      "original": "work/release-gates/full-ZzSPMh/browser-change/trip-stop-change-verification.json",
+      "retained": "docs/assets/native-planner-change-gate-verification.json",
+      "sha256": "dc199317fea7000f5cbb58595d39d85e9ed5ea02b9eccfaf52d7dadf9020daff",
+      "scope": "TEST ONLY synthetic served web/PWA. Real reviewed chosen Apply, address-change preview/Apply/Undo and reservation guard. No authentic prices, live booking, native device or production acceptance."
+    },
+    {
+      "original": "work/release-gates/full-ZzSPMh/browser-recheck/trip-recheck-verification.json",
+      "retained": "docs/assets/native-planner-recheck-gate-verification.json",
+      "sha256": "66d57be8919f5249c308f036de849660db9d99a35a8e96a35863491178937c82",
+      "scope": "TEST ONLY served web/PWA. Detached road refresh, reviewed Apply, retained declarations/reservations and historical recovery; no authentic supplier prices, booking, native or production acceptance."
+    },
+    {
+      "original": "work/release-gates/full-ZzSPMh/browser-timeline/trip-timeline-verification.json",
+      "retained": "docs/assets/native-planner-timeline-gate-verification.json",
+      "sha256": "321862e9ffca5a5fd61ed6f6bb5ed6b29b019d11a93bcbcf6225257f5133a0c3",
+      "scope": "TEST ONLY synthetic served app; actual private assessed Apply and canonical stop controls. No authentic supplier, booking, native device or production deployment."
+    },
+    {
+      "original": "work/release-gates/full-ZzSPMh/browser-interface/trip-interface-report.json",
+      "retained": "docs/assets/native-planner-interface-gate-verification.json",
+      "sha256": "910c84c83c2d422ad7266ce035e95b7ef487f47d78655ff3b790075245587aec",
+      "scope": "TEST ONLY Easy/Customize presentation and actual source/apply/save/navigation controllers with synthetic suppliers. No live ratings, booking, availability, traffic, GPS or native reception."
+    },
+    {
+      "original": "work/release-gates/full-ZzSPMh/browser-navigation/navigation-phone-browser-report.json",
+      "retained": "docs/assets/native-planner-navigation-gate-verification.json",
+      "sha256": "d8fd603f49a09546d7ded4082a1905d0203959a5ceb9c4bd61a7d31302662603",
+      "scope": "TEST ONLY served next-stop progression, saved Open and app preference; synthetic local road and native bridge, blocked external requests, no GPS. Physical receiving-app evidence is separate."
+    },
+    {
+      "original": "work/release-gates/full-ZzSPMh/browser-navigation-accessibility/navigation-accessibility-report.json",
+      "retained": "docs/assets/native-planner-navigation-accessibility-gate-verification.json",
+      "sha256": "8e569a509ead693f0ec8d1efd74ca3751351763a71a564d15aea46b563b805e4",
+      "scope": "Served public-address planner with synthetic route, all external requests blocked; full header/footer/actions, non-overlapping map text, 196px road band and pins after normal Fit, real touch scrolling to the editor, collapsed/restored layout and short-height focused address, five hit points, measured 175%, 200% and 311.764706% CSS browser text growth. No physical system-font, real supplier, GPS or receiving-map acceptance."
+    },
+    {
+      "original": "work/release-gates/full-ZzSPMh/browser-gps/gps-browser-report.json",
+      "retained": "docs/assets/native-planner-gps-gate-verification.json",
+      "sha256": "815c0c68f20efa8f2c1d5f93845a78a0ada8bd9ce609b2dc7ab94e3b5bcb5ac7",
+      "scope": "Actual app; explicit native/clock fixtures. No physical fix or OS permission proof."
+    },
+    {
+      "original": "work/release-gates/full-ZzSPMh/browser-updates/app-updates-verification.json",
+      "retained": "docs/assets/native-planner-updates-gate-verification.json",
+      "sha256": "df485be199a00bbb86eb75e0911d6374165d553474648a90dff8a3e3a1cb085c",
+      "scope": "Controlled served browser regression"
+    },
+    {
+      "original": "work/release-gates/full-ZzSPMh/browser-navigation-accessibility/navigation-accessibility-fr-customize-320-311.764706-chrome.png",
+      "retained": "docs/assets/native-planner-browser-final-map-fr.png",
+      "sha256": "c6d70f7dbacf1ae3c558215c072b4c690bd4ba977f4b8c6180bdb8b60af25639",
+      "scope": "Final full-run browser-only glyph/pin/field screenshot"
+    },
+    {
+      "original": "work/release-gates/full-ZzSPMh/browser-navigation-accessibility/navigation-accessibility-en-312-focused-transition.png",
+      "retained": "docs/assets/native-planner-browser-final-focused-transition.png",
+      "sha256": "737ccbf5e21201dd1597322d1c582e3f4a2ed9a7d380fa9d494dac1dd93beef3",
+      "scope": "Final full-run browser-only glyph/pin/field screenshot"
+    }
+  ]
+}

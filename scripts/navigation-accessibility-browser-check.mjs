@@ -26,10 +26,29 @@ page.on('pageerror',error=>errors.push(String(error)));
 const shot=async name=>{await page.screenshot({path:path.join(output,name)});screenshots.push(name);};
 const pass=(name,evidence)=>{checks.push({name,result:'pass',evidence});console.log('PASS '+name);};
 const expand=async()=>{if(await page.locator('#sheet-toggle').getAttribute('aria-expanded')!=='true')await page.click('#sheet-toggle');};
+// Observe natural layout/scroll settling, including touch inertia. Do not move,
+// refocus or edit anything while waiting; an unreachable control still fails.
+async function settled(control){
+ await control.evaluate(node=>new Promise((resolve,reject)=>{
+  const started=performance.now();let previous='',stableSince=started;
+  function sample(){
+   const boxes=[];
+   for(let parent=node;parent;parent=parent.parentElement){const r=parent.getBoundingClientRect();boxes.push([r.left,r.top,r.width,r.height,parent.scrollTop,parent.scrollLeft]);}
+   const current=JSON.stringify(boxes),now=performance.now();
+   if(current!==previous){previous=current;stableSince=now;}
+   if(now-stableSince>=80)return resolve(undefined);
+   if(now-started>5000)return reject(Error('Control layout/scroll did not settle'));
+   requestAnimationFrame(sample);
+  }
+  requestAnimationFrame(sample);
+ }));
+}
 async function wholeControl(selector,{editableTextScroll=false}={}){
  const control=page.locator(selector);
  if(await control.evaluate(node=>Boolean(node.closest('#trip-sheet'))))await page.locator('#toast').waitFor({state:'hidden'});
+ await settled(control);
  await control.evaluate(node=>node.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
+ await settled(control);
  const geometry=await control.evaluate((node,editableTextScroll)=>{
   const rect=node.getBoundingClientRect();
   let left=0,top=0,right=innerWidth,bottom=innerHeight;
@@ -92,12 +111,13 @@ try{
   await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
   const chrome=await page.evaluate(()=>{
    const box=selector=>{const r=document.querySelector(selector).getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height};};
-   return {header:box('.site-header'),nav:box('.bottom-nav'),map:box('.map-stage'),status:box('.route-map__status'),attribution:box('.route-map__attribution'),pins:[...document.querySelectorAll('[data-marker]')].map(node=>{const r=node.getBoundingClientRect();return {name:node.getAttribute('data-marker'),left:r.left,top:r.top,right:r.right,bottom:r.bottom};}),controls:box('.route-map__controls'),locate:box('.map-locate'),headerMeasured:parseFloat(document.documentElement.style.getPropertyValue('--app-header-height')),navMeasured:parseFloat(document.documentElement.style.getPropertyValue('--app-nav-height'))};
+   return {header:box('.site-header'),nav:box('.bottom-nav'),map:box('.map-stage'),status:box('.route-map__status'),attribution:box('.route-map__attribution'),pins:[...document.querySelectorAll('[data-marker]')].map(node=>{const r=node.getBoundingClientRect();const c=node.querySelector('circle').getBoundingClientRect(),t=node.querySelector('text').getBoundingClientRect();return {name:node.getAttribute('data-marker'),left:r.left,top:r.top,right:r.right,bottom:r.bottom,circle:{left:c.left,top:c.top,right:c.right,bottom:c.bottom},glyph:{left:t.left,top:t.top,right:t.right,bottom:t.bottom}};}),controls:box('.route-map__controls'),locate:box('.map-locate'),headerMeasured:parseFloat(document.documentElement.style.getPropertyValue('--app-header-height')),navMeasured:parseFloat(document.documentElement.style.getPropertyValue('--app-nav-height'))};
   });
   assert.ok(Math.abs(chrome.header.height-chrome.headerMeasured)<=1&&Math.abs(chrome.nav.height-chrome.navMeasured)<=1,'Natural chrome dimensions must match reserved heights');
   assert.ok(chrome.status.bottom+196<=chrome.attribution.top,`Readable road band must remain between map text: ${JSON.stringify(chrome)}`);
   assert.deepEqual(chrome.pins.map(pin=>pin.name),['A','B']);
   for(const pin of chrome.pins){
+   assert.ok(pin.glyph.left>=pin.circle.left&&pin.glyph.right<=pin.circle.right&&pin.glyph.top>=pin.circle.top&&pin.glyph.bottom<=pin.circle.bottom&&Math.abs((pin.glyph.top+pin.glyph.bottom-pin.circle.top-pin.circle.bottom)/2)<=2,`Pin graphic text stays centered inside its fixed circle: ${JSON.stringify(pin)}`);
    assert.ok(pin.left>=chrome.map.left&&pin.right<=chrome.map.right&&pin.top>=chrome.map.top&&pin.bottom<=chrome.map.bottom,`Full pin inside actual map: ${JSON.stringify(pin)}`);
    for(const obstacle of [chrome.status,chrome.attribution,chrome.controls,chrome.locate])assert.ok(pin.right<=obstacle.left||pin.left>=obstacle.right||pin.bottom<=obstacle.top||pin.top>=obstacle.bottom,`Pin clear of measured map furniture: ${JSON.stringify({pin,obstacle})}`);
   }
@@ -158,20 +178,29 @@ try{
   await page.locator('#toast').waitFor({state:'hidden'});
   const touch=await context.newCDPSession(page);
   const beforeScroll=await page.locator('#workspace').evaluate(node=>node.scrollTop);
-  let swipes=0;
+  let swipes=0;const gestures=[];
   for(;swipes<16;swipes++){
    const positions=await page.evaluate(()=>{const header=document.querySelector('.site-header').getBoundingClientRect(),nav=document.querySelector('.bottom-nav').getBoundingClientRect(),input=document.querySelector('#location-origin').getBoundingClientRect();return {top:header.bottom,bottom:nav.top,inputTop:input.top,inputBottom:input.bottom};});
    if(positions.inputTop>=positions.top&&positions.inputBottom<=positions.bottom)break;
    const direction=positions.inputTop<positions.top?1:-1;
-   const start=direction<0?positions.bottom-18:positions.top+18,end=direction<0?positions.top+18:positions.bottom-18;
-   assert.ok(Math.abs(end-start)>=40,'Enough visible surface for a natural swipe');
+   const distance=Math.min(positions.bottom-positions.top-36,Math.abs((positions.inputTop+positions.inputBottom-positions.top-positions.bottom)/2));
+   const start=direction<0?positions.bottom-18:positions.top+18,end=start+direction*distance;
+   assert.ok(distance>=12,'Enough visible surface for a natural swipe');
    await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:160,y:start}]});
-   for(let step=1;step<=8;step++)await touch.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:160,y:start+(end-start)*step/8}]});
+   // Model a slow finger drag and rest before lifting, rather than an
+   // instantaneous high-velocity fling that can skip the entire field.
+   for(let step=1;step<=8;step++){
+    await page.waitForTimeout(60);
+    await touch.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:160,y:start+(end-start)*step/8}]});
+   }
+   await page.waitForTimeout(120);
    await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-   await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+   await settled(page.locator('#location-origin'));
+   gestures.push({before:positions,distance,start,end,after:await page.locator('#location-origin').evaluate(node=>{const r=node.getBoundingClientRect();return {top:r.top,bottom:r.bottom};})});
   }
   const afterScroll=await page.locator('#workspace').evaluate(node=>node.scrollTop);
-  assert.ok(afterScroll>beforeScroll+40&&swipes<16,'Real touch swipes reach the editor from the large map');
+  const reached=await page.evaluate(()=>{const r=document.querySelector('#location-origin').getBoundingClientRect(),header=document.querySelector('.site-header').getBoundingClientRect(),nav=document.querySelector('.bottom-nav').getBoundingClientRect();return {top:r.top,bottom:r.bottom,visibleTop:header.bottom,visibleBottom:nav.top};});
+  assert.ok(afterScroll>beforeScroll+40&&swipes<=16&&reached.top>=reached.visibleTop&&reached.bottom<=reached.visibleBottom,`Real touch swipes reach the editor from the large map: ${JSON.stringify({beforeScroll,afterScroll,swipes,gestures,reached})}`);
   await touch.detach();
   await wholeControl('#location-origin',{editableTextScroll:true});await page.locator('#location-origin').tap();
   await page.setViewportSize({width:320,height:390});
@@ -201,7 +230,7 @@ try{
   assert.equal(transition.value,'TEST ONLY · Tour Eiffel, Paris');
   await shot(`navigation-accessibility-${locale}-312-focused-transition.png`);
   await page.locator('#location-origin').press('Tab');await page.setViewportSize({width:320,height:730});
-  pass(`${locale} largest-text real touch, short focused input, collapsed/restored map and focused planned-route reflow`,{input,restored,touch:{beforeScroll,afterScroll,swipes},transition});
+  pass(`${locale} largest-text real touch, short focused input, collapsed/restored map and focused planned-route reflow`,{input,restored,touch:{beforeScroll,afterScroll,swipes,gestures,reached},transition});
  }
  assert.deepEqual(errors,[]);assert.equal(calls.reverse,0);assert.deepEqual(await hashes(),sourceHashes);
  pass('Stable source and constrained fixture',{errors,calls});

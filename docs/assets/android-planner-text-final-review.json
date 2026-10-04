@@ -1,0 +1,35 @@
+{
+  "checkedAt": "2026-10-04T04:40:30.006641+00:00",
+  "scope": "Root current-source native receipt and byte-lineage validation; independent read-only Android reviewer found no confirmed blocker. No physical/signed/provider acceptance.",
+  "checks": [
+    {
+      "receipt": "docs/assets/android-planner-text-final-verification.json",
+      "sha256": "e30ea94e7552f84071137dbea69b9acecd78cc84cd031d5329c8d7dc35058960",
+      "nativeAssertions": 83,
+      "sourceFiles": 207,
+      "beforeAfterCurrentMatch": true
+    },
+    {
+      "receipt": "docs/assets/android-planner-text-final-initial-regression.json",
+      "sha256": "6d2214c9a93c80f94adea5d125c358a18188f9f91d9c5274da4984ec2e1316de",
+      "nativeAssertions": 25,
+      "sourceFiles": 207,
+      "beforeAfterCurrentMatch": true
+    }
+  ],
+  "retainedUnchangedArtifacts": 8,
+  "pinBaseline": "4.2 user units preserves former .35em default at12px; native fixed-circle centering checked in83-assertion acceptance",
+  "productionAccepted": false,
+  "successfulRawLogAssertions": 83,
+  "selectedRoadSamples": 4,
+  "exactRoadPinAddressSamplesVerified": true,
+  "largeMapPinCenterGaps": [
+    0.20000886917114258,
+    0.19998979568481445
+  ],
+  "fixtureCalls": {
+    "geocode": 2,
+    "roads": 1,
+    "reverse": 0
+  }
+}

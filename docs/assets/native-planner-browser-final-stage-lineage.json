@@ -1,0 +1,7 @@
+{
+  "original": "work/native-pin-browser-final/navigation-accessibility-report.json",
+  "retained": "docs/assets/native-planner-browser-final-stage-verification.json",
+  "sha256": "7f9910c9b48a12ee9abbd87b214f81ab4afea9c890ff7507ab21fb110f192e66",
+  "scope": "Final paced real-touch candidate, all35 groups passing; independent frozen full run still required.",
+  "productionAccepted": false
+}

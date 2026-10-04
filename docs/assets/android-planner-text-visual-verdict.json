@@ -1,0 +1,13 @@
+{
+  "score": 93,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Enlarged labels use the adaptive scrolling planner and compact home glyph; default text retains overlays.",
+    "The public map tiles are real; the selected line and exact test-labelled addresses are synthetic fixture inputs."
+  ],
+  "suggestions": [
+    "Keep broad supplier/detail screens, screen-reader, signed-fold and actual receiving-app acceptance separate."
+  ],
+  "reasoning": "The enlarged Android field clears the actual IME with readable text and intact icons; the keyboard-dismissed map keeps both pins clear between source status and credits. This is a bounded field/map comparison, not whole-product accessibility acceptance."
+}

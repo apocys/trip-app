@@ -1,0 +1,210 @@
+Attributes: Application, 0x10aa18f00, pid: 17667, label: 'Miloroute'
+Element subtree:
+ →Application, 0x10aa18f00, pid: 17667, label: 'Miloroute'
+    Window (Main), 0x10aa19040, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10aa19180, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10aa192c0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x10aa19400, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10aa19540, {{0.0, 0.0}, {402.0, 874.0}}
+              WebView, 0x10aa19680, {{0.0, 62.0}, {402.0, 812.0}}
+                WebView, 0x10aa197c0, {{0.0, 62.0}, {402.0, 812.0}}
+                  WebView, 0x10aa19900, {{0.0, 62.0}, {402.0, 812.0}}
+                    Other, 0x10aa19a40, {{0.0, 0.0}, {402.0, 812.0}}
+                      Other, 0x10aa19b80, {{0.0, 0.0}, {402.0, 812.0}}
+                        Other, 0x10aa19cc0, {{0.0, 62.0}, {402.0, 812.0}}
+                          Other, 0x10aa19e00, {{0.0, 62.0}, {402.0, 778.0}}, label: 'Miloroute · A good journey, at your pace'
+                            Link, 0x10aa19f40, {{32.0, 29.0}, {112.0, 20.0}}, label: 'Plan your journey'
+                              StaticText, 0x10aa1a080, {{32.0, 29.0}, {112.0, 20.0}}, label: 'Plan your journey', value: Plan your journey
+                            Other, 0x10aa1a1c0, {{0.0, 62.0}, {402.0, 58.0}}, label: 'bannière'
+                              Link, 0x10aa1a300, {{15.0, 69.0}, {155.0, 44.0}}, label: 'Miloroute home'
+                              Button, 0x10aa1a440, {{249.0, 69.0}, {44.0, 44.0}}, label: 'Passer en français'
+                              Switch, 0x10aa1a580, {{296.0, 69.0}, {44.0, 44.0}}, label: 'Pause mascot motion', value: 0
+                              Button, 0x10aa1a6c0, {{343.0, 69.0}, {44.0, 44.0}}, label: 'Alerts'
+                            Other, 0x10aa1a800, {{0.0, 120.0}, {402.0, 720.0}}, label: 'Journey planner, principal'
+                              Other, 0x10aa1a940, {{0.0, 120.0}, {402.0, 720.0}}, label: 'Trip map, région'
+                                Other, 0x10aa1aa80, {{0.0, 120.0}, {402.0, 720.0}}, label: 'Provider road map Use arrow keys to pan. Use + and − to zoom. A · TEST ONLY · Tour Eiffel, Paris → B · TEST ONLY · Musée du Louvre, Paris'
+                                  Other, 0x10aa1abc0, {{0.0, 120.0}, {402.0, 720.0}}, label: 'Reported places'
+                                  Other, 0x10aa1ad00, {{0.0, 120.0}, {402.0, 720.0}}, label: 'Planned stops'
+                                Button, 0x10aa1ae40, {{343.0, 385.0}, {44.0, 44.0}}, label: 'Zoom in'
+                                Button, 0x10aa1af80, {{343.0, 434.0}, {44.0, 44.0}}, label: 'Fit route'
+                                Other, 0x10aa1b0c0, {{12.0, 380.0}, {302.0, 27.0}}
+                                  StaticText, 0x10aa1b200, {{22.0, 386.0}, {282.0, 15.0}}, label: 'Some map tiles are unavailable. Pins and roads remain visible.', value: Some map tiles are...
+                                Other, 0x10aa1b340, {{12.0, 313.0}, {325.0, 14.0}}
+                                  Link, 0x10aa1b480, {{99.0, 314.0}, {87.0, 11.0}}, label: '© IGN / Géoplateforme'
+                                    StaticText, 0x10aa1b5c0, {{99.0, 314.0}, {87.0, 11.0}}, label: '© IGN / Géoplateforme', value: © IGN / Géoplatefo...
+                                  StaticText, 0x10aa1b700, {{185.0, 314.0}, {7.0, 11.0}}, label: '·', value:  · 
+                                  Link, 0x10aa1b840, {{191.0, 314.0}, {141.0, 11.0}}, label: 'Routes © OpenStreetMap contributors'
+                                    StaticText, 0x10aa1b980, {{191.0, 314.0}, {141.0, 11.0}}, label: 'Routes © OpenStreetMap contributors', value: Routes © OpenStree...
+                                Button, 0x10aa1bac0, {{343.0, 341.0}, {44.0, 44.0}}, label: 'Center on my location'
+                              Other, 0x10aa1bc00, {{12.0, 132.0}, {378.0, 2054.0}}
+                                Other, 0x10aa1bd40, {{12.0, 132.0}, {378.0, 171.0}}, label: 'complémentaire'
+                                  Other, 0x10aa1be80, {{26.0, 50.0}, {1.0, 2.0}}, label: 'Where are we off to?', value: 1
+                                    StaticText, 0x10a938500, {{26.0, 50.0}, {173.0, 25.0}}, label: 'Where are we off to?', value: Where are we off to?
+                                  Other, 0x10a8457c0, {{27.0, 25.0}, {296.0, 52.0}}, label: 'Trip planning interface'
+                                    Switch, 0x10a845e00, {{31.0, 29.0}, {142.0, 44.0}}, label: 'Easy trip planning', value: 1
+                                    Switch, 0x10a845f40, {{177.0, 29.0}, {142.0, 44.0}}, label: 'Customize trip planning', value: 0
+                                  Button, 0x10a845b80, {{331.0, 29.0}, {44.0, 44.0}}, label: 'Reset journey'
+                                  Other, 0x10a845cc0, {{27.0, 82.0}, {348.0, 422.0}}, label: 'formulaire'
+                                    Other, 0x10a845900, {{26.0, 81.0}, {1.0, 1.0}}, label: 'Starting point'
+                                      StaticText, 0x10a845a40, {{26.0, 81.0}, {87.0, 20.0}}, label: 'Starting point', value: Starting point
+                                    SearchField, 0x10a845680, {{53.0, 85.0}, {219.0, 44.0}}, label: 'Starting point', placeholderValue: 'Starting point', value: TEST ONLY · Tour E...
+                                      StaticText, 0x10a845540, {{55.0, 96.0}, {208.0, 22.0}}, label: 'TEST ONLY · Tour Eiffel, Paris', value: TEST ONLY · Tour E...
+                                      Button, 0x10a845400, {{55.0, 93.0}, {215.0, 10.0}}
+                                    Button, 0x10a8452c0, {{276.0, 85.0}, {44.0, 44.0}}, label: 'Find address · Starting point'
+                                    Button, 0x10a845180, {{324.0, 85.0}, {44.0, 44.0}}, label: 'My location'
+                                    Other, 0x10a845040, {{26.0, 136.0}, {1.0, 1.0}}, label: 'Destination'
+                                      StaticText, 0x10a844f00, {{26.0, 136.0}, {73.0, 20.0}}, label: 'Destination', value: Destination
+                                    SearchField, 0x10a844dc0, {{53.0, 140.0}, {219.0, 44.0}}, label: 'Destination', placeholderValue: 'Destination', value: TEST ONLY · Musée ...
+                                      StaticText, 0x10a844c80, {{55.0, 151.0}, {262.0, 22.0}}, label: 'TEST ONLY · Musée du Louvre, Paris', value: TEST ONLY · Musée ...
+                                      Button, 0x10a844b40, {{55.0, 148.0}, {215.0, 10.0}}
+                                    Button, 0x10a844a00, {{276.0, 140.0}, {44.0, 44.0}}, label: 'Find address · Destination'
+                                    Button, 0x10a8448c0, {{324.0, 140.0}, {44.0, 44.0}}, label: 'Swap start and destination'
+                                    Switch, 0x10a844780, {{27.0, 194.0}, {81.0, 44.0}}, label: 'Start pin', value: 0
+                                    Switch, 0x10a844640, {{113.0, 194.0}, {80.0, 44.0}}, label: 'End pin', value: 0
+                                    Other, 0x10a844500, {{198.0, 194.0}, {45.0, 44.0}}, label: 'Save my preferences'
+                                    Other, 0x10a8443c0, {{27.0, 242.0}, {348.0, 44.0}}
+                                      Button, 0x10a844280, {{27.0, 242.0}, {177.0, 44.0}}, label: 'Trip options 6 h/day · Petrol'
+                                        Button, 0x10a844140, {{48.0, 256.0}, {60.0, 16.0}}, label: 'Trip options', value: Trip options
+                                        Button, 0x10a844000, {{114.0, 256.0}, {69.0, 15.0}}, label: '6 h/day · Petrol', value: 6 h/day · Petrol
+                                      Other, 0x10a7cb0c0, {{0.0, 0.0}, {0.0, 0.0}}, Disabled
+                                      Other, 0x10a7cb200, {{0.0, 0.0}, {0.0, 0.0}}, Disabled
+                                      Other, 0x10a7cb340, {{0.0, 0.0}, {0.0, 0.0}}, Disabled
+                                      Other, 0x10a7cb480, {{203.0, 180.0}, {1.0, 0.0}}
+                                      Other, 0x10a7cb5c0, {{0.0, 0.0}, {0.0, 0.0}}, Disabled
+                                      Other, 0x10a7cb700, {{0.0, 0.0}, {0.0, 0.0}}, Disabled
+                                      Other, 0x10a7cb840, {{0.0, 0.0}, {0.0, 0.0}}, Disabled
+                                    Button, 0x10a7cb980, {{27.0, 296.0}, {169.0, 44.0}}, label: 'Change departure date · 2026-10-11'
+                                    Other, 0x10a7cbac0, {{27.0, 350.0}, {191.0, 70.0}}
+                                      StaticText, 0x10a7cbc00, {{27.0, 350.0}, {84.0, 17.0}}, label: 'Departure time', value: Departure time
+                                      Other, 0x10a7cbd40, {{27.0, 373.0}, {191.0, 47.0}}, label: 'Departure time', Focused
+                                    Other, 0x10a7cbe80, {{206.0, 350.0}, {169.0, 70.0}}
+                                      StaticText, 0x10a7c7c00, {{206.0, 350.0}, {57.0, 17.0}}, label: 'Time zone', value: Time zone
+                                      Other, 0x10a81c000, {{206.0, 376.0}, {169.0, 45.0}}, label: 'Time zone', value: Paris
+                                    Button, 0x10a81c140, {{206.0, 296.0}, {169.0, 44.0}}, label: 'Vehicle & timing'
+                                    Other, 0x10a81c280, {{27.0, 434.0}, {234.0, 18.0}}, label: 'état de l’application'
+                                      StaticText, 0x10a81c3c0, {{27.0, 434.0}, {234.0, 17.0}}, label: 'Add departure timing or review trip inputs.', value: Add departure timi...
+                                    Button, 0x10a81c500, {{27.0, 250.0}, {348.0, 40.0}}, label: 'Plan my trip'
+                                Button, 0x10a81c640, {{17.0, 521.0}, {368.0, 39.0}}, label: 'Collapse trip panel'
+                                Other, 0x10a81c780, {{17.0, 567.0}, {124.0, 26.0}}, label: 'Your road ahead', value: 2
+                                  StaticText, 0x10a81c8c0, {{17.0, 567.0}, {124.0, 25.0}}, label: 'Your road ahead', value: Your road ahead
+                                Button, 0x10a81ca00, {{306.0, 562.0}, {79.0, 36.0}}, label: 'Save trip'
+                                Other, 0x10a81cb40, {{17.0, 608.0}, {368.0, 255.0}}, label: 'Next stop, région'
+                                  StaticText, 0x10a81cc80, {{80.0, 623.0}, {58.0, 16.0}}, label: 'Destination', value: Destination
+                                  Other, 0x10a81cdc0, {{80.0, 643.0}, {290.0, 20.0}}
+                                    StaticText, 0x10a81cf00, {{80.0, 643.0}, {242.0, 20.0}}, label: 'TEST ONLY · Musée du Louvre, Paris', value: TEST ONLY · Musée ...
+                                  Other, 0x10a81d040, {{32.0, 673.0}, {338.0, 16.0}}, label: 'état de l’application'
+                                    StaticText, 0x10a81d180, {{54.0, 673.0}, {67.0, 16.0}}, label: '0 / 1 reached', value: 0 / 1 reached
+                                  Button, 0x10a81d2c0, {{32.0, 699.0}, {338.0, 44.0}}, label: 'Navigate to next stop'
+                                  Button, 0x10a81d400, {{32.0, 750.0}, {338.0, 44.0}}, label: 'Reached this stop'
+                                  Other, 0x10a81d540, {{32.0, 804.0}, {338.0, 44.0}}
+                                    Button, 0x10a81d680, {{32.0, 804.0}, {338.0, 44.0}}, label: 'Whole itinerary & road preview'
+                                      Button, 0x10a81d7c0, {{55.0, 818.0}, {156.0, 16.0}}, label: 'Whole itinerary & road preview', value: Whole itinerary & ...
+                                Other, 0x10a81d900, {{17.0, 874.0}, {368.0, 30.0}}
+                                  Button, 0x10a81da40, {{17.0, 874.0}, {368.0, 30.0}}, label: 'Sources & estimates ⌄'
+                                    Button, 0x10a81db80, {{35.0, 881.0}, {92.0, 15.0}}, label: 'Sources & estimates', value: Sources & estimates
+                                    Button, 0x10a81dcc0, {{378.0, 881.0}, {7.0, 15.0}}, label: '⌄'
+                                Other, 0x10a81de00, {{17.0, 904.0}, {368.0, 107.0}}, label: 'article'
+                                  Switch, 0x10a81df40, {{18.0, 905.0}, {366.0, 79.0}}, label: 'Road option 1 0h 15m 5 km · estimated driving Fastest estimate', value: 1
+                                  StaticText, 0x10a81e080, {{48.0, 990.0}, {87.0, 14.0}}, label: 'Costs unconfirmed', value: Costs unconfirmed
+                                Other, 0x10a81e1c0, {{71.0, 1034.0}, {303.0, 18.0}}
+                                  StaticText, 0x10a81e300, {{71.0, 1034.0}, {176.0, 17.0}}, label: 'Your road, with room to pause', value: Your road, with ro...
+                                Other, 0x10a81e440, {{71.0, 1055.0}, {303.0, 32.0}}
+                                  StaticText, 0x10a81e580, {{71.0, 1055.0}, {282.0, 32.0}}, label: '1 minimum driving day · Driving time ÷ daily limit · stops unplanned', value: 1 minimum driving ...
+                                StaticText, 0x10a81e6c0, {{44.0, 1116.0}, {63.0, 14.0}}, label: 'road distance', value: road distance
+                                Other, 0x10a81e800, {{44.0, 1131.0}, {62.0, 19.0}}
+                                  StaticText, 0x10a81e940, {{44.0, 1131.0}, {30.0, 18.0}}, label: '5 km', value: 5 km
+                                StaticText, 0x10a81ea80, {{233.0, 1116.0}, {80.0, 14.0}}, label: 'estimated driving', value: estimated driving
+                                Other, 0x10a81ebc0, {{233.0, 1131.0}, {80.0, 19.0}}
+                                  StaticText, 0x10a81ed00, {{233.0, 1131.0}, {47.0, 18.0}}, label: '0h 15m', value: 0h 15m
+                                StaticText, 0x10a81ee40, {{44.0, 1160.0}, {24.0, 14.0}}, label: 'Stays', value: Stays
+                                Other, 0x10a81ef80, {{44.0, 1175.0}, {79.0, 19.0}}
+                                  StaticText, 0x10a81f0c0, {{44.0, 1175.0}, {79.0, 18.0}}, label: 'Unconfirmed', value: Unconfirmed
+                                StaticText, 0x10a81f200, {{233.0, 1160.0}, {112.0, 14.0}}, label: 'Tolls / Energy consumed', value: Tolls / Energy con...
+                                Other, 0x10a81f340, {{233.0, 1175.0}, {112.0, 19.0}}
+                                  StaticText, 0x10a81f480, {{233.0, 1175.0}, {79.0, 18.0}}, label: 'Unconfirmed', value: Unconfirmed
+                                Other, 0x10a81f5c0, {{17.0, 1200.0}, {368.0, 17.0}}
+                                  StaticText, 0x10a81f700, {{17.0, 1200.0}, {200.0, 16.0}}, label: 'No stays or energy stops scheduled yet.', value: No stays or energy...
+                                Other, 0x10a81f840, {{17.0, 1227.0}, {368.0, 13.0}}
+                                  StaticText, 0x10a81f980, {{17.0, 1227.0}, {199.0, 13.0}}, label: 'Provider response: 2026-10-04T04:27:36.010Z ·', value: Provider response:...
+                                  Link, 0x10a81fac0, {{215.0, 1227.0}, {151.0, 13.0}}, label: 'OSRM · FOSSGIS reference server ↗'
+                                    StaticText, 0x10a81fc00, {{215.0, 1227.0}, {151.0, 13.0}}, label: 'OSRM · FOSSGIS reference server ↗', value: OSRM · FOSSGIS ref...
+                                Other, 0x10a81fd40, {{34.0, 1271.0}, {334.0, 44.0}}, label: 'en-tête de section'
+                                  Other, 0x10a81fe80, {{34.0, 1280.0}, {127.0, 26.0}}, label: 'Your journey', value: 3
+                                    StaticText, 0x10a824000, {{62.0, 1280.0}, {100.0, 25.0}}, label: 'Your journey', value: Your journey
+                                  Button, 0x10a824140, {{256.0, 1271.0}, {113.0, 44.0}}, label: 'Full journey'
+                                Other, 0x10a824280, {{34.0, 1323.0}, {334.0, 16.0}}, label: 'état de l’application'
+                                  StaticText, 0x10a8243c0, {{34.0, 1323.0}, {229.0, 16.0}}, label: 'Estimated timing · no live traffic · Europe/Paris', value: Estimated timing ·...
+                                Button, 0x10a824500, {{34.0, 1355.0}, {116.0, 44.0}}, label: 'Recheck trip'
+                                Button, 0x10a824640, {{157.0, 1355.0}, {92.0, 44.0}}, label: 'Edit trip'
+                                Button, 0x10a824780, {{256.0, 1355.0}, {109.0, 44.0}}, label: 'Edit timing'
+                                Other, 0x10a8248c0, {{34.0, 1415.0}, {334.0, 18.0}}, label: 'Timing to complete', value: 4
+                                  StaticText, 0x10a824a00, {{34.0, 1415.0}, {114.0, 17.0}}, label: 'Timing to complete', value: Timing to complete
+                                Other, 0x10a824b40, {{34.0, 1441.0}, {334.0, 162.0}}
+                                  Other, 0x10a824c80, {{34.0, 1441.0}, {334.0, 62.0}}
+                                    StaticText, 0x10a824dc0, {{84.0, 1453.0}, {114.0, 16.0}}, label: 'Start · Time unknown', value: Start · Time unknown
+                                    Other, 0x10a824f00, {{84.0, 1472.0}, {180.0, 19.0}}
+                                      StaticText, 0x10a825040, {{84.0, 1472.0}, {180.0, 18.0}}, label: 'TEST ONLY · Tour Eiffel, Paris', value: TEST ONLY · Tour E...
+                                  Other, 0x10a825180, {{57.0, 1503.0}, {311.0, 38.0}}
+                                    StaticText, 0x10a8252c0, {{110.0, 1513.0}, {74.0, 17.0}}, label: '15 min · 5 km', value: 15 min · 5 km
+                                  Other, 0x10a825400, {{34.0, 1541.0}, {334.0, 62.0}}
+                                    StaticText, 0x10a825540, {{84.0, 1553.0}, {150.0, 16.0}}, label: 'Destination · Time unknown', value: Destination · Time...
+                                    Other, 0x10a825680, {{84.0, 1572.0}, {225.0, 19.0}}
+                                      StaticText, 0x10a8257c0, {{84.0, 1572.0}, {225.0, 18.0}}, label: 'TEST ONLY · Musée du Louvre, Paris', value: TEST ONLY · Musée ...
+                                Other, 0x10a825900, {{34.0, 1617.0}, {334.0, 44.0}}
+                                  Button, 0x10a825a40, {{34.0, 1617.0}, {334.0, 44.0}}, label: 'Timing & sources'
+                                    Button, 0x10a825b80, {{56.0, 1631.0}, {87.0, 16.0}}, label: 'Timing & sources', value: Timing & sources
+                                Other, 0x10a825cc0, {{17.0, 1692.0}, {368.0, 54.0}}
+                                  Button, 0x10a825e00, {{18.0, 1693.0}, {366.0, 52.0}}, label: 'Stops 0/8'
+                                    Button, 0x10a825f40, {{62.0, 1708.0}, {41.0, 21.0}}, label: 'Stops', value: Stops
+                                    Button, 0x10a826080, {{311.0, 1711.0}, {21.0, 16.0}}, label: '0/8', value: 0/8
+                                  Other, 0x10a8261c0, {{0.0, 0.0}, {0.0, 0.0}}, Disabled
+                                Button, 0x10a826300, {{17.0, 1756.0}, {368.0, 65.0}}, label: 'Find stops for this trip Stays, meals and energy in one search.'
+                                Other, 0x10a826440, {{17.0, 1835.0}, {368.0, 65.0}}
+                                  Button, 0x10a826580, {{18.0, 1836.0}, {366.0, 63.0}}, label: 'Trip timing Set your times'
+                                    Button, 0x10a8266c0, {{58.0, 1849.0}, {74.0, 18.0}}, label: 'Trip timing', value: Trip timing
+                                    Button, 0x10a826800, {{58.0, 1872.0}, {66.0, 14.0}}, label: 'Set your times', value: Set your times
+                                  Other, 0x10a826940, {{0.0, 0.0}, {0.0, 0.0}}, Disabled
+                                Other, 0x10a826a80, {{17.0, 1914.0}, {368.0, 202.0}}
+                                  Button, 0x10a826bc0, {{18.0, 1915.0}, {367.0, 61.0}}, label: 'Meals along the way Set the missing trip timings'
+                                    Button, 0x10a826d00, {{58.0, 1928.0}, {132.0, 17.0}}, label: 'Meals along the way', value: Meals along the way
+                                    Button, 0x10a826e40, {{58.0, 1949.0}, {136.0, 13.0}}, label: 'Set the missing trip timings', value: Set the missing tr...
+                                  Other, 0x10a826f80, {{31.0, 1976.0}, {340.0, 46.0}}
+                                    Button, 0x10a8270c0, {{32.0, 1977.0}, {338.0, 44.0}}, label: 'Meal preferences'
+                                      Button, 0x10a827200, {{64.0, 1991.0}, {104.0, 16.0}}, label: 'Meal preferences', value: Meal preferences
+                                    Other, 0x10a827340, {{0.0, 0.0}, {0.0, 0.0}}, Disabled
+                                    Other, 0x10a827480, {{0.0, 0.0}, {0.0, 0.0}}, Disabled
+                                  Other, 0x10a8275c0, {{31.0, 2034.0}, {340.0, 68.0}}
+                                    Other, 0x10a827700, {{31.0, 2034.0}, {340.0, 16.0}}, label: 'état de l’application'
+                                      StaticText, 0x10a827840, {{51.0, 2035.0}, {144.0, 14.0}}, label: 'Set the missing trip timings', value: Set the missing tr...
+                                    Button, 0x10a827980, {{31.0, 2058.0}, {121.0, 44.0}}, label: 'Set trip timing'
+                                Other, 0x10a827ac0, {{17.0, 2130.0}, {368.0, 56.0}}
+                                  Button, 0x10a827c00, {{18.0, 2131.0}, {366.0, 54.0}}, label: 'Food near your stops'
+                                    Button, 0x10a827d40, {{58.0, 2149.0}, {138.0, 18.0}}, label: 'Food near your stops', value: Food near your stops
+                                  Other, 0x10a827e80, {{0.0, 0.0}, {0.0, 0.0}}, Disabled
+                                  Other, 0x10a83c000, {{0.0, 0.0}, {0.0, 0.0}}, Disabled
+                              Other, 0x10a83c140, {{0.0, 741.0}, {402.0, 99.0}}, label: 'Main navigation, navigation'
+                                Button, 0x10a83c280, {{14.0, 746.0}, {125.0, 56.0}}, label: 'My trip'
+                                Button, 0x10a83c3c0, {{138.0, 746.0}, {126.0, 56.0}}, label: 'Explore'
+                                Button, 0x10a83c500, {{263.0, 746.0}, {125.0, 56.0}}, label: 'Saved'
+                            Other, 0x10a83c640, {{105.0, 677.0}, {192.0, 54.0}}, label: 'état de l’application'
+                              StaticText, 0x10a83c780, {{168.0, 695.0}, {113.0, 17.0}}, label: 'Route preview ready', value: Route preview ready
+                            Other, 0x10a83c8c0, {{0.0, 62.0}, {402.0, 13.0}}
+                              StaticText, 0x10a83ca00, {{71.0, 62.0}, {260.0, 13.0}}, label: 'TEST ONLY · synthetic road · planner text acceptance', value: TEST ONLY · synthe...
+                  Other, 0x10a83cb40, {{369.0, 90.0}, {30.0, 722.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                    Other, 0x10a83cc80, {{396.0, 93.0}, {3.0, 716.0}}
+                  Other, 0x10a83cdc0, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                    Other, 0x10a83cf00, {{65.0, 868.0}, {272.0, 3.0}}
+                  Other, 0x10a83d040, {{369.0, 90.0}, {30.0, 722.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                    Other, 0x10a83d180, {{396.0, 93.0}, {3.0, 716.0}}
+                  Other, 0x10a83d2c0, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                    Other, 0x10a83d400, {{65.0, 868.0}, {272.0, 3.0}}
+    Window, 0x10a83d540, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10a83d680, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10a83d7c0, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x10aa18f00, pid: 17667, label: 'Miloroute'
+Query chain:
+ →Find: Application 'com.apocys.miloroute'
+  Output: {
+    Application, 0x10a83d900, pid: 17667, label: 'Miloroute'
+  }

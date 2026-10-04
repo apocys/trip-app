@@ -1,0 +1,7 @@
+{
+  "original": "work/native-pin-browser-paced/navigation-accessibility-failure.json",
+  "retained": "docs/assets/native-planner-paced-boundary-red.json",
+  "sha256": "4fcd720635c9639e956007e8855e55a2b3a13e656af3e655d105cadc473b0b1c",
+  "scope": "Paced candidate reached full field bounds on16th permitted gesture but old counter rejected swipes==16. Corrected success requires actual full field bounds and at most16 gestures.",
+  "productionAccepted": false
+}

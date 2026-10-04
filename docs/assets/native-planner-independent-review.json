@@ -1,0 +1,30 @@
+{
+  "checkedAt": "2026-10-04T04:47:58.462888+00:00",
+  "mode": "independent read-only native/browser acceptance review",
+  "reviewer": "/root/planned_android_qa_review",
+  "result": "No confirmed safety or claim blocker",
+  "sourceHashes": {
+    "public/map.mjs": "2b4b32c2f374a9f40ebda4ac06dbe5de7b32def8f48051f4b3f65775f9fe6a04",
+    "public/sw.js": "409b3187501c43ca50829c8b7507e48354cea2551088906d24b713ae4cf2583f",
+    "scripts/navigation-accessibility-browser-check.mjs": "755232ea454d857c619e158778c513837a6b8e480b5d4d9141e4e11d19587a24",
+    "native/android/scripts/text-runtime.mjs": "baedd0439dcd8b9ad7a7fcf829528d8c5af7e59a40d39a70d7b462fcfc432847",
+    "native/android/tests/TextScaleRuntimeChecks.java": "55f034939f893c4a64316146e4d084b4fb4b409ad57473f24e8b02e8b14337a9",
+    "native/ios/Tests/TextAccessibilityUITests.swift": "9ad3a53900d4a7967a4bf389fed18fecd1f387f761bbce7b7f308b1121a13cc9",
+    "native/ios/Tests/planner-text-fixture.mjs": "298b955a914fee069d37fbd92d5cb431b89aaf117e83ee8122c19117569ee1ee",
+    "native/ios/Tests/planner-text-category-feed.mjs": "6e831dd60d788c7f6f0283bc674e78352765b12ef1107efa5d13cbe0949878c4",
+    "native/ios/Tests/check-planner-text-runtime.mjs": "7f30b2f8e08f8f7e1908013f95098d345f926bd6ef9e44f08d1ce0b13a0a48a2"
+  },
+  "findings": [
+    "Passive bounded scroll settling preserves the original single scroll, full control bounds and five hit probes.",
+    "Fixed SVG baseline and v131 remain narrow production changes.",
+    "Genuine native iOS input/IME/category sequence agrees with served Map and current cache identity.",
+    "All23 iOS original/retained lineage hashes, terminal telemetry and current source hashes match."
+  ],
+  "targetedTestsPassed": 21,
+  "diffCheck": "pass",
+  "noEditsOrDeviceAccess": true,
+  "productionAccepted": false,
+  "limits": "Synthetic roads, local emulators/simulator and constrained served browsers. Physical signed devices, authentic suppliers and hosted operations remain unaccepted.",
+  "scope": "Independent native acceptance/source review before the paced browser-gesture follow-up; the final shared browser hash/review is retained separately.",
+  "finalBrowserReview": "docs/assets/native-planner-final-browser-review.json"
+}

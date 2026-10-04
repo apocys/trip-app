@@ -1,0 +1,48 @@
+{
+  "sourceRevision": "650111566d863debd8236f417416087108d8aec6",
+  "dirty": true,
+  "productionAccepted": false,
+  "retainedUnchanged": [
+    {
+      "original": "work/android-text-scale/planned-2026-10-04T04-21-55-302Z/verification.json",
+      "retained": "docs/assets/android-planner-text-final-verification.json",
+      "sha256": "e30ea94e7552f84071137dbea69b9acecd78cc84cd031d5329c8d7dc35058960"
+    },
+    {
+      "original": "work/android-text-scale/planned-2026-10-04T04-21-55-302Z/instrumentation.log",
+      "retained": "docs/assets/android-planner-text-final-instrumentation.log",
+      "sha256": "2dacd9b10cb0912d9740d93d754642e79c3f41037d0b700535ba5b83593af69e"
+    },
+    {
+      "original": "work/android-text-scale/planned-2026-10-04T04-21-55-302Z/cleanup.json",
+      "retained": "docs/assets/android-planner-text-final-cleanup.json",
+      "sha256": "e68a3a448b2c40d03190556cd289142ff069e06dd949bbe9fcc7a41db8e892b5"
+    },
+    {
+      "original": "work/android-text-scale/planned-2026-10-04T04-21-55-302Z/planned-default.png",
+      "retained": "docs/assets/android-planner-text-final-planned-default.png",
+      "sha256": "6a4414e230515e1ce88ddf03a4bb20af2e1b02393ba06ba990970c2d0fe9a409"
+    },
+    {
+      "original": "work/android-text-scale/planned-2026-10-04T04-21-55-302Z/planned-large-focused.png",
+      "retained": "docs/assets/android-planner-text-final-planned-large-focused.png",
+      "sha256": "775add4132b729c1ccf05722e0ea894f2e42c281dc2c90909575a70b81100be5"
+    },
+    {
+      "original": "work/android-text-scale/planned-2026-10-04T04-21-55-302Z/planned-large-map.png",
+      "retained": "docs/assets/android-planner-text-final-planned-large-map.png",
+      "sha256": "fa9fc6bc4a9fab05efe9ef07abb9c538ed4f4e5714e579aac4914f59ea682b74"
+    },
+    {
+      "original": "work/android-text-scale/planned-2026-10-04T04-21-55-302Z/planned-restored.png",
+      "retained": "docs/assets/android-planner-text-final-planned-restored.png",
+      "sha256": "d7177f6ee722d8c27b808040d351528058ea6c3b28a14bff9dcbf90631e0fbcc"
+    },
+    {
+      "original": "work/android-text-scale/green-2026-10-04T04-23-25-542Z/verification.json",
+      "retained": "docs/assets/android-planner-text-final-initial-regression.json",
+      "sha256": "6d2214c9a93c80f94adea5d125c358a18188f9f91d9c5274da4984ec2e1316de"
+    }
+  ],
+  "scope": "v131 fixed pin baseline; genuine Android83 planned assertions plus25 initial regression. Synthetic route, actual public map tiles; no signed/physical/provider acceptance"
+}

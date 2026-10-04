@@ -1,0 +1,17 @@
+{
+  "field" : {
+    "bottom" : 184,
+    "height" : 44,
+    "width" : 219,
+    "x" : 53,
+    "y" : 140
+  },
+  "keyboard" : {
+    "height" : 233,
+    "width" : 402,
+    "x" : 0,
+    "y" : 583
+  },
+  "testOnly" : true,
+  "visibleBottom" : 508
+}

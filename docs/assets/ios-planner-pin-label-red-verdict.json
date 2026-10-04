@@ -1,0 +1,15 @@
+{
+  "score": 84,
+  "verdict": "revise",
+  "category_match": true,
+  "differences": [
+    "Native WKWebView at311.764706% shifts A/B SVG glyphs to the bottom of their fixed pin circles; their baseline clips against the border."
+  ],
+  "suggestions": [
+    "Resolve the pin baseline in fixed SVG user units and verify actual glyph/circle bounds in the genuine native map at largest/default text."
+  ],
+  "reasoning": "The real planner retains its map, route, scrolling and readable enlarged source text, but pin symbol alignment fails the native visual requirement.",
+  "original": "work/ios-planner-text/attachments8/57E151E9-0D35-494F-AE36-C2F692376ED2.png",
+  "retained": "docs/assets/ios-planner-pin-label-red.png",
+  "sha256": "97dc7eebde2cbeb3b864f1540dd64663b39704648b4675381ae3416f54bbfff9"
+}

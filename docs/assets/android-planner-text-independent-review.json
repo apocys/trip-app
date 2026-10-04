@@ -1,0 +1,17 @@
+{
+  "reviewType": "independent read-only Android planned QA",
+  "productionAccepted": false,
+  "confirmedBlockers": [],
+  "checks": [
+    "Two Node device/argument guards PASS",
+    "Every before/after Android/public/shared source hash matches current files",
+    "Seven retained artifacts preserve original bytes",
+    "81 successful instrumented check lines and PASS",
+    "Native input and passive telemetry; no injected state/values/focus/scroll",
+    "Post-run integration checks: four road samples all have exact A/B names, exact Eiffel/Louvre labels, selected test-only-public-landmarks-1 and nonempty SVG path"
+  ],
+  "limits": [
+    "Server dependencies are outside Android harness source map; unchanged server hashes in earlier full gate plus fresh core receipt supply separate binding",
+    "Not physical/signed/live routing or provider acceptance"
+  ]
+}

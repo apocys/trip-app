@@ -1,0 +1,186 @@
+{
+  "testOnly": true,
+  "productionAccepted": false,
+  "localRun": "work/ios-planner-text/fresh",
+  "xcresult": "work/ios-planner-text/fresh.xcresult",
+  "lineage": [
+    {
+      "original": "work/ios-planner-text/fresh/runtime-verification.json",
+      "retained": "ios-planner-text-verification.json",
+      "sha256": "b2ff9418b3250f7551f655d630cae06d0ddc61da4105c2d7532c10b49e67600f"
+    },
+    {
+      "original": "work/ios-planner-text/fresh/xcresult-summary.json",
+      "retained": "ios-planner-text-xctest.json",
+      "sha256": "38acc191aa720dc0c385514099549c0e9db5f3f5d2b7dfcff7cd59201f6581f8"
+    },
+    {
+      "original": "work/ios-planner-text/fresh/system-category-feed.json",
+      "retained": "ios-planner-text-system-categories.json",
+      "sha256": "b6c38b4b117bb0f01b08467257ea600ab5672ce37eca76483b52c8b8cecbe694"
+    },
+    {
+      "original": "work/ios-planner-text/fresh/served-assets.json",
+      "retained": "ios-planner-text-served-assets.json",
+      "sha256": "866fc9381208fbeab283b1d7fb11c3a4f2aaca53640e07a39f58d8d5ee12735a"
+    },
+    {
+      "original": "work/ios-planner-text/fresh/accepted-telemetry-snapshot.json",
+      "retained": "ios-planner-text-telemetry.json",
+      "sha256": "778f45408e14c5b0c6766ac7ec56fb926a69a67403c9607d31a3c56ed7673670",
+      "originalRole": "Immutable accepted telemetry snapshot preserved from the existing retained bytes",
+      "originalFixtureStream": "work/ios-planner-text/fresh/telemetry.json",
+      "snapshotNote": "Fixture continued appending passive records after retention and before owned-server cleanup. The retained accepted bytes and their original SHA are unchanged; no old stream bytes were fabricated.",
+      "snapshotRecordCount": 585,
+      "snapshotLastTelemetryTime": 1791088219084
+    },
+    {
+      "original": "work/ios-planner-text/ordinary-app-identity-fresh-before.json",
+      "retained": "ios-planner-text-ordinary-app-identity-fresh-before.json",
+      "sha256": "7e6d6dc69a746a1764e8c658be995864bdd253b4ee879a7ff0cdd69a3106a8b1"
+    },
+    {
+      "original": "work/ios-planner-text/ordinary-app-identity-fresh-after.json",
+      "retained": "ios-planner-text-ordinary-app-identity-fresh-after.json",
+      "sha256": "7e6d6dc69a746a1764e8c658be995864bdd253b4ee879a7ff0cdd69a3106a8b1"
+    },
+    {
+      "original": "work/ios-planner-text/ordinary-app-qa-scan.json",
+      "retained": "ios-planner-text-ordinary-app-qa-scan.json",
+      "sha256": "8d5c30758a07176a28caf021053d53e6b3b3add8e42add9a176488b29cfa0e3b"
+    },
+    {
+      "original": "work/ios-planner-text/fresh/attachments/4EB500C7-D90A-4D13-98A6-CAF4B4D46C42.png",
+      "retained": "ios-planner-text-selected-road.png",
+      "sha256": "185496226917ad4bb02abf12cadf49c37470618a3553a368c99ba1f646037120",
+      "device": "6E65383B-C8FB-44A3-92F3-2F3232DD9DFF",
+      "timestamp": 1791088057.403,
+      "suggestedHumanReadableName": "ios-planner-text-selected-road_0_FB893F8A-898C-45F1-893C-4903A6FD3A7E.png"
+    },
+    {
+      "original": "work/ios-planner-text/fresh/attachments/2622E463-781C-450C-9446-99CA3CD48164.txt",
+      "retained": "ios-planner-text-selected-road-tree.txt",
+      "sha256": "a18f27aa12249cde423ef2c4d773156161800f5135cbda2004c3c7300d8708aa",
+      "device": "6E65383B-C8FB-44A3-92F3-2F3232DD9DFF",
+      "timestamp": 1791088057.963,
+      "suggestedHumanReadableName": "ios-planner-text-selected-road-tree_0_48D46DF3-5C19-485A-8020-70E65B6C4390.txt"
+    },
+    {
+      "original": "work/ios-planner-text/fresh/attachments/D800D513-C9F9-42DD-B83C-2E9DCD1BEC04.png",
+      "retained": "ios-planner-text-default-focused.png",
+      "sha256": "f45f6768462940d5e58566d3c8d89dbd2ff03b714846ccc9e8e0e52a3f4fd9f7",
+      "device": "6E65383B-C8FB-44A3-92F3-2F3232DD9DFF",
+      "timestamp": 1791088062.866,
+      "suggestedHumanReadableName": "ios-planner-text-default-focused_0_FA754778-1840-4161-861C-63BC1D780B62.png"
+    },
+    {
+      "original": "work/ios-planner-text/fresh/attachments/E9152465-AC4A-4CF6-A901-BBCB00BD4DD6.json",
+      "retained": "ios-planner-text-default-focused-geometry.json",
+      "sha256": "f1ec02f92c00e669344555e1ecce1f3f214f336b3404f2fabcd719dd00c6ee76",
+      "device": "6E65383B-C8FB-44A3-92F3-2F3232DD9DFF",
+      "timestamp": 1791088062.768,
+      "suggestedHumanReadableName": "ios-planner-text-default-focused-geometry_0_B489B5C3-11D9-4343-96CD-B18E44E05F3B.json"
+    },
+    {
+      "original": "work/ios-planner-text/fresh/attachments/BE9F1F67-6597-4A6E-9C5B-5F3191E2C8E9.txt",
+      "retained": "ios-planner-text-default-focused-tree.txt",
+      "sha256": "52fb67665071aa261949cac594abcdc6a12ac04396474a2dba3e2471bf13f80b",
+      "device": "6E65383B-C8FB-44A3-92F3-2F3232DD9DFF",
+      "timestamp": 1791088063.502,
+      "suggestedHumanReadableName": "ios-planner-text-default-focused-tree_0_D0DDF9FD-E58E-40FF-807D-1780D54267E0.txt"
+    },
+    {
+      "original": "work/ios-planner-text/fresh/attachments/8105612A-3D36-4F9C-A28B-BA05017083FB.png",
+      "retained": "ios-planner-text-largest-focused.png",
+      "sha256": "cfdfd5922d61406aeeb7f8fe05a8ca85a8646001fb1cbe3b7f2398361e9e8dca",
+      "device": "6E65383B-C8FB-44A3-92F3-2F3232DD9DFF",
+      "timestamp": 1791088065.768,
+      "suggestedHumanReadableName": "ios-planner-text-largest-focused_0_B7225FB6-9B41-44A4-A223-02C710DB69BF.png"
+    },
+    {
+      "original": "work/ios-planner-text/fresh/attachments/106D2877-0847-4A24-9129-51EED94F6344.json",
+      "retained": "ios-planner-text-largest-focused-geometry.json",
+      "sha256": "c5235999d49aaa56cd2056abc5fca25804fa8d70aea970ecc5f1599caf0ad382",
+      "device": "6E65383B-C8FB-44A3-92F3-2F3232DD9DFF",
+      "timestamp": 1791088065.672,
+      "suggestedHumanReadableName": "ios-planner-text-largest-focused-geometry_0_6767AA07-D3E3-4896-AB23-7A91FE648176.json"
+    },
+    {
+      "original": "work/ios-planner-text/fresh/attachments/E32277C0-76C1-4D04-B9D6-8676EDCEBC58.txt",
+      "retained": "ios-planner-text-largest-focused-tree.txt",
+      "sha256": "5f14aa4125084e324dd4425305d3ab7a1da5e530f49a08b5cb8117585ee23e26",
+      "device": "6E65383B-C8FB-44A3-92F3-2F3232DD9DFF",
+      "timestamp": 1791088066.334,
+      "suggestedHumanReadableName": "ios-planner-text-largest-focused-tree_0_961AC64C-2A36-43F7-8132-6FC7383A12C7.txt"
+    },
+    {
+      "original": "work/ios-planner-text/fresh/attachments/60E63C7C-A802-4481-8D12-03EAF7F17AED.png",
+      "retained": "ios-planner-text-restored-focused.png",
+      "sha256": "648575cf9d1b9a690cfbba437d44ec5e063e3b13c34291fe039c7bdd1503dd8a",
+      "device": "6E65383B-C8FB-44A3-92F3-2F3232DD9DFF",
+      "timestamp": 1791088068.524,
+      "suggestedHumanReadableName": "ios-planner-text-restored-focused_0_C4589539-21BF-4BF7-B2AD-E3F4C0416186.png"
+    },
+    {
+      "original": "work/ios-planner-text/fresh/attachments/488FD67C-0B90-46C4-A37E-944A49D08BFE.json",
+      "retained": "ios-planner-text-restored-focused-geometry.json",
+      "sha256": "f1ec02f92c00e669344555e1ecce1f3f214f336b3404f2fabcd719dd00c6ee76",
+      "device": "6E65383B-C8FB-44A3-92F3-2F3232DD9DFF",
+      "timestamp": 1791088068.425,
+      "suggestedHumanReadableName": "ios-planner-text-restored-focused-geometry_0_F4E933B0-0559-47B0-A321-C4F284700527.json"
+    },
+    {
+      "original": "work/ios-planner-text/fresh/attachments/ED758093-68CF-43E0-9967-DF275B0DC444.txt",
+      "retained": "ios-planner-text-restored-focused-tree.txt",
+      "sha256": "1943992637d9b720f22a3ad9a4378e1d340a173929f45180a5fab65a8129af4f",
+      "device": "6E65383B-C8FB-44A3-92F3-2F3232DD9DFF",
+      "timestamp": 1791088069.204,
+      "suggestedHumanReadableName": "ios-planner-text-restored-focused-tree_0_E28AC8EF-EDA6-408E-A424-F8019D81EF32.txt"
+    },
+    {
+      "original": "work/ios-planner-text/fresh/attachments/AD160E40-D0C4-4538-9902-6DAD9538F07F.png",
+      "retained": "ios-planner-text-largest-map-fit.png",
+      "sha256": "bca3cf724d06957091032f6aa26d054f06f530f769c9dc0e289ced561680fdce",
+      "device": "6E65383B-C8FB-44A3-92F3-2F3232DD9DFF",
+      "timestamp": 1791088079.634,
+      "suggestedHumanReadableName": "ios-planner-text-largest-map-fit_0_E4BAB06B-4892-4B60-9735-3960501971E5.png"
+    },
+    {
+      "original": "work/ios-planner-text/fresh/attachments/8004ABE9-D993-4863-9D9A-6CBBAAA29F62.txt",
+      "retained": "ios-planner-text-largest-map-fit-tree.txt",
+      "sha256": "58e6cbad0fb0d3f01bbaa450c37ed4a2d7d73e5c696ccf399f42e20842d53be7",
+      "device": "6E65383B-C8FB-44A3-92F3-2F3232DD9DFF",
+      "timestamp": 1791088080.215,
+      "suggestedHumanReadableName": "ios-planner-text-largest-map-fit-tree_0_D1FD45F5-2B6C-43D3-9C4D-CFB6F5EA6C07.txt"
+    },
+    {
+      "original": "work/ios-planner-text/fresh/attachments/0F6090AE-4F57-4C91-A68F-E24B0DF5F9EB.png",
+      "retained": "ios-planner-text-largest-navigation-chooser.png",
+      "sha256": "ce9db377d03b7ec760342ca4e62d333987d7e31d55678b750b99b1ad34a01ef8",
+      "device": "6E65383B-C8FB-44A3-92F3-2F3232DD9DFF",
+      "timestamp": 1791088101.557,
+      "suggestedHumanReadableName": "ios-planner-text-largest-navigation-chooser_0_6E726460-400F-4CD5-8B33-FB802AAB122B.png"
+    },
+    {
+      "original": "work/ios-planner-text/fresh/attachments/7C405B68-0C1F-4701-9F88-769EB0B1EF4E.txt",
+      "retained": "ios-planner-text-largest-navigation-chooser-tree.txt",
+      "sha256": "9c91535ddc67c685d46d999617009e0b2cc20664042718814d816517ea5c6e76",
+      "device": "6E65383B-C8FB-44A3-92F3-2F3232DD9DFF",
+      "timestamp": 1791088101.739,
+      "suggestedHumanReadableName": "ios-planner-text-largest-navigation-chooser-tree_0_0BC260E7-9438-4FA3-9483-56EA0B376EB9.txt"
+    }
+  ],
+  "ordinaryBuildUnchanged": true,
+  "installedMatchesBuilt": true,
+  "cacheReset": "Only owned simulator ordinary app uninstalled/reinstalled before final source-fidelity run",
+  "terminalTelemetry": {
+    "original": "work/ios-planner-text/fresh/telemetry.json",
+    "retained": "ios-planner-text-terminal-telemetry.json",
+    "sha256": "8213167ca3369997c21a4c8c5e0ade85a7b61d5c821dad46eaeefb91af0567b4",
+    "recordCount": 586,
+    "lastTelemetryTime": 1791088219387,
+    "acceptedSnapshotIsExactPrefix": true,
+    "additionalPassiveRecords": 1,
+    "scope": "Terminal stream after fixture shutdown, including passive observations appended after acceptance retention; accepted source-bound verification and samples are unchanged."
+  }
+}

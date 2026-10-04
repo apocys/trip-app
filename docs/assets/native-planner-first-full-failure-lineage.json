@@ -1,0 +1,21 @@
+{
+  "productionAccepted": false,
+  "scope": "Failed frozen release run:32 browser groups before unpaced touch gesture repeatedly overshot; no passed release claim. Native source/code unchanged.",
+  "retainedUnchanged": [
+    {
+      "original": "work/release-gates/full-iNYpWy/release-verification.json",
+      "retained": "docs/assets/native-planner-first-full-failure.json",
+      "sha256": "934ae116b0548861cabed7462b3d32bbc486d63da5c3407f87d0612ef92528cb"
+    },
+    {
+      "original": "work/release-gates/full-iNYpWy/browser-navigation-accessibility/navigation-accessibility-failure.json",
+      "retained": "docs/assets/native-planner-browser-overshoot-red.json",
+      "sha256": "93254d8336cd5aa3a591c99b22c3144103f114ad9f0f7d794d4b09e98bc8b00f"
+    },
+    {
+      "original": "work/release-gates/full-iNYpWy/browser-navigation-accessibility/navigation-accessibility-failure.png",
+      "retained": "docs/assets/native-planner-browser-overshoot-red.png",
+      "sha256": "be965b3f274eb6e9594916865f97dbea5a9a20bc3900df7775bedd80acc15c04"
+    }
+  ]
+}

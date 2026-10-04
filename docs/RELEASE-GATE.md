@@ -61,3 +61,12 @@ The receipt was captured from a dirty implementation checkout and binds its exac
 ## Native text checkpoint — 4 October 2026
 
 The [v130 source-bound full receipt](assets/native-text-release-verification.json) passes **2,076 Node tests, 243 groups across 15 mandatory browser suites, lint on 427 files, typecheck, 224 matching runtime files and 170 matching served shell URLs**. All executable source hashes remained unchanged. Fifteen original browser reports and selected screenshots are retained unchanged; the aggregate records its original receipt hash, dirty checkout and starting revision `98ba853`. [Native runtime and extra-browser evidence](NATIVE-TEXT-ACCESSIBILITY.md) have separate scopes. Manual gates remain `not-accepted`; this local result does not establish remote CI, a signed store release or live-provider/production acceptance.
+
+
+## Selected native planner checkpoint — 4 October 2026
+
+The [v131 complete receipt](assets/native-planner-release-verification.json) passes **2,078 Node tests, 243 groups across 15 browser suites, lint on 428 files, typecheck, 224 runtime files and 170 shell URLs**. All 553 executable files remain frozen, with exact source/build/served parity, unconfigured readiness HTTP503 and all manual gates `not-accepted`. The [original raw receipt](assets/native-planner-release-raw-verification.json), all 15 unchanged browser reports and two representative screenshots have [byte lineage](assets/native-planner-release-lineage.json). Starting revision `6501115` and dirty state are preserved; this is a source-bound local result, not hosted CI or production acceptance.
+
+[Android Customize selected-road acceptance](ANDROID-PLANNER-TEXT.md) passes 83 native assertions and 25 initial regressions; [iOS Easy](IOS-PLANNER-TEXT.md) passes one genuine planner UI test with actual keyboard/default-largest-restored categories. The selected address/document/road remain intact, and a fixed SVG baseline repairs native pin-label clipping. Ordinary packaged artifacts exclude QA code/trust.
+
+The [first complete attempt](assets/native-planner-first-full-failure-lineage.json) failed its touch reachability gate and is not rescued by earlier standalone evidence. A paced, center-directed gesture plus actual field-bounds assertion replaces the unpaced fling/counter candidate. The fresh complete run independently repeats every mandatory suite on the final source. Signed physical devices, real suppliers, receiving destinations and operations remain separate gates.

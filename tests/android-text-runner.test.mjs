@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 
 test('System-font runtime requires the exact disposable emulator before contacting a device',()=>{
- for(const serial of ['', 'a-phone', 'emulator-5554','emulator-5560;anything']){
-  const result=spawnSync(process.execPath,['native/android/scripts/text-runtime.mjs','green'],{encoding:'utf8',env:{...process.env,ANDROID_SERIAL:serial}});
+ for(const phase of ['green','planned'])for(const serial of ['', 'a-phone', 'emulator-5554','emulator-5560;anything']){
+  const result=spawnSync(process.execPath,['native/android/scripts/text-runtime.mjs',phase],{encoding:'utf8',env:{...process.env,ANDROID_SERIAL:serial}});
   assert.notEqual(result.status,0);assert.match(result.stderr,/Exact owned emulator serial required/);
  }
 });
