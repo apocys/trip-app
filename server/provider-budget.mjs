@@ -3,7 +3,9 @@ import { access, lstat, mkdir, open, rename, rmdir, unlink } from 'node:fs/promi
 import path from 'node:path';
 import { randomBytes } from 'node:crypto';
 
-const PROVIDERS = Object.freeze(['hotels', 'tolls', 'ev', 'routing']);
+const PROVIDERS = Object.freeze(['hotels', 'tolls', 'ev', 'routing', 'restaurants']);
+// Restaurant discovery reserves a full 128 KiB response against its 5 MB daily allowance.
+const RESTAURANT_DAILY_MAXIMUM = Math.floor(5000000 / 131072);
 const MAX_LEDGER_BYTES = 16384;
 const LOCK_WAIT_MS = 1500;
 const MAX_LIMIT = 1000000;
@@ -152,7 +154,8 @@ export function createProviderBudget({ env = process.env, now = () => Date.now()
   const filename = typeof configuredPath === 'string' && path.isAbsolute(configuredPath) && !configuredPath.includes('\0') ? path.normalize(configuredPath) : null;
   const limits = Object.fromEntries(PROVIDERS.map(provider => {
     const prefix = `TRIP_${provider.toUpperCase()}`;
-    return [provider, { dailyLimit: parseLimit(env[`${prefix}_DAILY_LIMIT`]), monthlyLimit: parseLimit(env[`${prefix}_MONTHLY_LIMIT`]) }];
+    const dailyLimit = parseLimit(env[`${prefix}_DAILY_LIMIT`]);
+    return [provider, { dailyLimit: provider === 'restaurants' && dailyLimit !== null ? Math.min(dailyLimit, RESTAURANT_DAILY_MAXIMUM) : dailyLimit, monthlyLimit: parseLimit(env[`${prefix}_MONTHLY_LIMIT`]) }];
   }));
   const configured = provider => limits[provider].dailyLimit > 0 && limits[provider].monthlyLimit > 0;
   async function reserve(provider) {

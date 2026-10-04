@@ -212,11 +212,12 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 
 ### R20 — Measure and bound supplier economics
 
-- **Priority:** P1 · public pilot. **Status:** approved; acceptance open.
-- **Finding:** Bounded search helps, but per-plan reroutes, retries, failures and cancellations still consume provider resources. Restaurant quotas currently reset with process restart; paid-budget storage is single-host scoped.
+- **Priority:** P1 · public pilot. **Status:** [persistent restaurant attempt guard](RESTAURANT-BUDGET.md) implemented; full economics acceptance open.
+- **Finding:** Bounded search helps, but per-plan reroutes, retries, failures and cancellations still consume provider resources. At the original review, restaurant quotas reset with process restart. Restaurant and paid-provider attempt quotas now persist on one host; distributed enforcement and actual billing/support measurements remain open.
 - **Proposed work:** Measure billable units and support effort per successful and failed plan. Persist relevant limits for hosting, define per-plan/anonymous-user allowances and operator alarms; design shared enforcement before multiple replicas.
 - **Acceptance:** Restart, exhausted quota, crashed lock and concurrent anonymous users are tested. Actual pilot spending is reported; free-tier assumptions do not become a business forecast. No paid activation is performed by this review.
 - **Evidence:** server/provider-budget.mjs:77–108,144–188; server/restaurants.mjs:7–8,101–115,129–133; [cost controls](PROVIDERS.md).
+- **Delivered stage:** Production discovery requires the existing private ledger and positive caps; up to 38 daily conservative response reservations, operator monthly caps and failed-attempt counts survive restart/local processes. Tests cover crashed locks, concurrency, cache/coalescing, clock reversal and delayed reservation pacing. [Verification and rollout limits](RESTAURANT-BUDGET.md). No actual spending or distributed/hosted acceptance is claimed.
 
 ### R21 — Benchmark latency, load and slower-phone responsiveness
 

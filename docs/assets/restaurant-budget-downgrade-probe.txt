@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict';
+import {mkdtemp, readFile, writeFile, rm} from 'node:fs/promises';
+import path from 'node:path';
+import {tmpdir} from 'node:os';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {pathToFileURL} from 'node:url';
+import {createProviderBudget, initializeProviderBudget} from '../server/provider-budget.mjs';
+
+const revision = '90b1dd6556b2954b7590f67eb65c8bb1da686ad6';
+const directory = await mkdtemp(path.join(tmpdir(), 'miloroute-downgrade-test-'));
+const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+try {
+  const filename = path.join(directory, 'budget.json');
+  const oldFile = path.join(directory, 'old-provider-budget.mjs');
+  const oldBytes = execFileSync('git', ['show', `${revision}:server/provider-budget.mjs`]);
+  await writeFile(oldFile, oldBytes);
+  const old = await import(pathToFileURL(oldFile).href);
+  const env = {TRIP_PROVIDER_BUDGET_FILE: filename, TRIP_RESTAURANTS_DAILY_LIMIT: '1', TRIP_RESTAURANTS_MONTHLY_LIMIT: '1', TRIP_HOTELS_DAILY_LIMIT: '1', TRIP_HOTELS_MONTHLY_LIMIT: '1'};
+  const now = () => Date.parse('2026-10-04T12:00:00Z');
+  assert.equal(await initializeProviderBudget(filename), true);
+  const current = createProviderBudget({env, now});
+  assert.equal(await current.reserve('restaurants'), true);
+  const before = await readFile(filename);
+  const previous = old.createProviderBudget({env, now});
+  const status = await previous.status();
+  assert.equal(status.enabled, false); assert.equal(status.reason, 'state-invalid');
+  assert.equal(await previous.reserve('hotels'), false);
+  const afterOld = await readFile(filename); assert.deepEqual(before, afterOld);
+  assert.equal(await current.reserve('hotels'), true);
+  const final = JSON.parse(await readFile(filename, 'utf8'));
+  assert.equal(final.providers.restaurants.dailyUsed, 1); assert.equal(final.providers.restaurants.monthlyUsed, 1);
+  assert.equal(final.providers.hotels.dailyUsed, 1);
+  const receipt = {schemaVersion: 1, status: 'PASS', checkedAt: new Date().toISOString(), scope: 'Local private-ledger compatibility probe; no container/image deployment, provider call or hosted rollback', oldRevision: revision, oldModuleSha256: hash(oldBytes), currentModuleSha256: hash(await readFile('server/provider-budget.mjs')), oldStatus: status.reason, oldHotelReservation: false, ledgerBeforeSha256: hash(before), ledgerAfterOldSha256: hash(afterOld), oldBinaryPreservedLedger: true, currentHotelReservation: true, restaurantUsagePreserved: true, productionAccepted: false};
+  await writeFile('work/restaurant-budget-downgrade-verification.json', JSON.stringify(receipt, null, 2) + '\n');
+  console.log(JSON.stringify(receipt));
+} finally {await rm(directory, {recursive: true, force: true});}

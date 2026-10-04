@@ -198,6 +198,17 @@ sudo -u '#1000' node scripts/init-provider-budget.mjs "$PWD/deployment/state/bud
 
 The CLI requires an absolute path and refuses to overwrite an existing file. If UID 1000 has no suitable local account, run initialization under the equivalent application identity; do not initialize as root and leave a root-owned ledger. Docker's mounted path remains `/state/budget.json`, distinct from the host path above.
 
+For the private-OSRM recipe, licensed files retain the read-only `deployment/provider-state` mount; the restaurant ledger uses a separate writable `deployment/budget-state` directory mounted at `/budget`. Initialize that directory once instead, under the same stopped-process and ownership requirements:
+
+```sh
+sudo install -d -m 0700 -o 1000 -g 1000 deployment/budget-state
+sudo -u '#1000' node scripts/init-provider-budget.mjs "$PWD/deployment/budget-state/budget.json"
+```
+
+Restaurant production now additionally requires positive `TRIP_RESTAURANTS_DAILY_LIMIT` and `TRIP_RESTAURANTS_MONTHLY_LIMIT`, sharing this ledger. The effective daily cap never exceeds 38 attempts; fresh cache hits/coalesced queries do not reserve again. Missing/exhausted state fails preflight without upstream probing. [Contract and verification](RESTAURANT-BUDGET.md).
+
+After a restaurant row is written, **pre-change binaries reject the whole ledger**, disabling all its paid lanes. Choose a compatible rollback artifact and preserve the latest counters; deleting the new row or restoring a lower-usage file is not an acceptable downgrade workaround. Live rollback rehearsal remains open.
+
 A crash can leave `budget.json.lock`. Stop all application processes before inspecting a stale lock; preserve counters, verify no holder remains, then remove only the stale lock directory as the ledger owner. Do not delete the ledger. Restore/rollback must not restore lower spent counters; keep the latest ledger rather than roll it back with the application image.
 
 ### Licensed EV mapping and quote inputs
@@ -398,7 +409,7 @@ The [meal agenda](MEAL-AGENDA.md) is implemented: dated lunch/dinner windows, al
 
 ## Restaurant discovery — bounded development source
 
-[Restaurant discovery](RESTAURANT-DISCOVERY.md) uses OpenStreetMap/Overpass listings near a server-owned point on a fresh selected road. It has no paid account integration. Production defaults off; Hermes must select an owned/commercial HTTPS Overpass endpoint and explicitly set `TRIP_RESTAURANTS_ENABLED=true`, `TRIP_RESTAURANT_SOURCE_APPROVED=true`, `TRIP_RESTAURANT_ENDPOINT=https://…/interpreter`. Shared public hosts are rejected in production. These switches are operator attestations, not proof of rights or live acceptance. Add durable distributed limits, monitoring and privacy/source review before hosting; current budgets are process-local. Google venue ratings remain on the separate [experience roadmap](EXPERIENCE-ROADMAP.md#google-ratings-preferred-display-path).
+[Restaurant discovery](RESTAURANT-DISCOVERY.md) uses OpenStreetMap/Overpass listings near a server-owned point on a fresh selected road. It has no paid account integration. Production defaults off; Hermes must select an owned/commercial HTTPS Overpass endpoint and explicitly set `TRIP_RESTAURANTS_ENABLED=true`, `TRIP_RESTAURANT_SOURCE_APPROVED=true`, `TRIP_RESTAURANT_ENDPOINT=https://…/interpreter`, positive `TRIP_RESTAURANTS_DAILY_LIMIT` / `TRIP_RESTAURANTS_MONTHLY_LIMIT` and an initialized private ledger. Shared public hosts are rejected in production. These switches are operator attestations, not proof of rights or live acceptance. [Persistent restaurant quotas](RESTAURANT-BUDGET.md) now bound attempts across restart/local processes; distributed enforcement, monitoring and privacy/source review remain open. Google venue ratings remain on the separate [experience roadmap](EXPERIENCE-ROADMAP.md#google-ratings-preferred-display-path).
 
 
 ### Timed meal areas — 3 October 2026
@@ -408,7 +419,7 @@ The [meal agenda](MEAL-AGENDA.md) is implemented: dated lunch/dinner windows, al
 
 ### Bounded meal corridor — 3 October 2026
 
-[Corridor discovery](MEAL-CORRIDOR.md) now provides direct agenda exploration of up to three source-timed areas, without a prerequisite single-area request. Run `scripts/meal-corridor-browser-check.mjs` with retained timed/nearby food, agenda, timetable and stop-selection suites. Check original listing expiry stops later starts, cancellation cannot restore choices, and each actual venue reaches explicit access review/Compare/Add. The existing restaurant configuration and shared process-local budgets remain unchanged.
+[Corridor discovery](MEAL-CORRIDOR.md) now provides direct agenda exploration of up to three source-timed areas, without a prerequisite single-area request. Run `scripts/meal-corridor-browser-check.mjs` with retained timed/nearby food, agenda, timetable and stop-selection suites. Check original listing expiry stops later starts, cancellation cannot restore choices, and each actual venue reaches explicit access review/Compare/Add. Production searches now also share the [persistent restaurant attempt guard](RESTAURANT-BUDGET.md); development reference pacing/cache remain process-local.
 
 The actual three-area Paris → Lyon source check returned one unavailable and two empty groups. Select improved permitted source coverage and durable operations before pilot claims; credentials alone do not deliver venue hours/access/arrival/cash or full Easy/one-click orchestration. Google details, profile completion, atomic Apply, signed devices and hosting remain separate open stages. No account was activated.
 

@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { spawn } from 'node:child_process';
 import { createProviderBudget, initializeProviderBudget } from '../server/provider-budget.mjs';
 
-const providers = ['hotels', 'tolls', 'ev', 'routing'];
+const providers = ['hotels', 'tolls', 'ev', 'routing', 'restaurants'];
 async function fixture(t, { daily = '3', monthly = '5', initialize = true } = {}) {
   const directory = await mkdtemp(path.join(tmpdir(), 'miloroute-budget-'));
   const filename = path.join(directory, 'budget.json');
@@ -112,10 +112,10 @@ test('concurrent independent provider-budget instances never overspend or lose c
   assert.deepEqual(await readdir(directory), ['budget.json']); assert.equal((await lstat(filename)).mode & 0o777, 0o600);
 });
 
-function childReservation(env) {
-  const source = "import {createProviderBudget} from './server/provider-budget.mjs'; const result=await createProviderBudget({now:()=>Date.parse('2026-10-01T08:00:00Z')}).reserve('routing'); console.log(JSON.stringify(result));";
+function childReservation(env, provider = 'routing') {
+  const source = "import {createProviderBudget} from './server/provider-budget.mjs'; const result=await createProviderBudget({now:()=>Date.parse('2026-10-01T08:00:00Z')}).reserve(process.env.TEST_ONLY_PROVIDER); console.log(JSON.stringify(result));";
   return new Promise((resolve, reject) => {
-    const child = spawn(process.execPath, ['--input-type=module', '-e', source], { cwd: path.resolve(import.meta.dirname, '..'), env: { ...process.env, ...env }, stdio: ['ignore', 'pipe', 'pipe'] });
+    const child = spawn(process.execPath, ['--input-type=module', '-e', source], { cwd: path.resolve(import.meta.dirname, '..'), env: { ...process.env, ...env, TEST_ONLY_PROVIDER: provider }, stdio: ['ignore', 'pipe', 'pipe'] });
     let output = ''; let errors = '';
     child.stdout.on('data', value => { output += value; }); child.stderr.on('data', value => { errors += value; }); child.on('error', reject);
     child.on('close', code => { if (code) reject(new Error(errors)); else { try { resolve(JSON.parse(output)); } catch (error) { reject(error); } } });
@@ -128,4 +128,12 @@ test('separate Node processes serialize durable ledger writes on one host', asyn
   assert.equal(result.filter(Boolean).length, 4);
   const ledger = JSON.parse(await readFile(filename, 'utf8')); assert.equal(ledger.providers.routing.dailyUsed, 4); assert.equal(ledger.providers.routing.monthlyUsed, 4);
   assert.equal((await createProviderBudget({ env, now }).status()).providers.routing.monthlyUsed, 4);
+});
+
+test('restaurant allowance is shared across separate Node processes on one host', async t => {
+  const {filename, env} = await fixture(t, {daily: '3', monthly: '3'});
+  const result = await Promise.all(Array.from({length: 12}, () => childReservation(env, 'restaurants')));
+  assert.equal(result.filter(Boolean).length, 3);
+  const ledger = JSON.parse(await readFile(filename, 'utf8'));
+  assert.equal(ledger.providers.restaurants.dailyUsed, 3); assert.equal(ledger.providers.restaurants.monthlyUsed, 3);
 });

@@ -1,0 +1,202 @@
+TAP version 13
+# Subtest: paid providers default to zero; positive caps require an explicitly initialized private ledger
+ok 1 - paid providers default to zero; positive caps require an explicitly initialized private ledger
+  ---
+  duration_ms: 30.667583
+  type: 'test'
+  ...
+# Subtest: attempt reservations survive restart, enforce independent caps and store no request or credential data
+ok 2 - attempt reservations survive restart, enforce independent caps and store no request or credential data
+  ---
+  duration_ms: 101.440417
+  type: 'test'
+  ...
+# Subtest: UTC rollover resets only the right period; clock rollback cannot restore spent budget
+ok 3 - UTC rollover resets only the right period; clock rollback cannot restore spent budget
+  ---
+  duration_ms: 109.122959
+  type: 'test'
+  ...
+# Subtest: invalid caps and clocks fail closed without modifying valid state
+ok 4 - invalid caps and clocks fail closed without modifying valid state
+  ---
+  duration_ms: 39.858
+  type: 'test'
+  ...
+# Subtest: corrupt, oversized, nonprivate, unwritable, linked and unsupported ledgers deny all reservations
+ok 5 - corrupt, oversized, nonprivate, unwritable, linked and unsupported ledgers deny all reservations
+  ---
+  duration_ms: 49.190667
+  type: 'test'
+  ...
+# Subtest: an existing active or stale lock is never reclaimed, and waiting is bounded
+ok 6 - an existing active or stale lock is never reclaimed, and waiting is bounded
+  ---
+  duration_ms: 1525.193208
+  type: 'test'
+  ...
+# Subtest: concurrent independent provider-budget instances never overspend or lose committed reservations
+ok 7 - concurrent independent provider-budget instances never overspend or lose committed reservations
+  ---
+  duration_ms: 190.785
+  type: 'test'
+  ...
+# Subtest: separate Node processes serialize durable ledger writes on one host
+ok 8 - separate Node processes serialize durable ledger writes on one host
+  ---
+  duration_ms: 159.092583
+  type: 'test'
+  ...
+# Subtest: restaurant allowance is shared across separate Node processes on one host
+ok 9 - restaurant allowance is shared across separate Node processes on one host
+  ---
+  duration_ms: 155.219542
+  type: 'test'
+  ...
+# Subtest: production restaurant attempts are synced before fetch and remain spent after failures and restart
+ok 10 - production restaurant attempts are synced before fetch and remain spent after failures and restart
+  ---
+  duration_ms: 138.399958
+  type: 'test'
+  ...
+# Subtest: restaurant restart cannot bypass the conservative daily maximum or independent provider usage
+ok 11 - restaurant restart cannot bypass the conservative daily maximum or independent provider usage
+  ---
+  duration_ms: 632.763708
+  type: 'test'
+  ...
+# Subtest: production restaurant discovery blocks missing budgets, zero caps, corrupt state and crashed locks
+ok 12 - production restaurant discovery blocks missing budgets, zero caps, corrupt state and crashed locks
+  ---
+  duration_ms: 1527.935167
+  type: 'test'
+  ...
+# Subtest: production restaurant cache and same-key coalescing consume only one durable reservation
+ok 13 - production restaurant cache and same-key coalescing consume only one durable reservation
+  ---
+  duration_ms: 23.542291
+  type: 'test'
+  ...
+# Subtest: concurrent independent production restaurant lanes share one persistent allowance
+ok 14 - concurrent independent production restaurant lanes share one persistent allowance
+  ---
+  duration_ms: 88.390833
+  type: 'test'
+  ...
+# Subtest: default live-trip restaurant provider receives the shared guard before any upstream call
+ok 15 - default live-trip restaurant provider receives the shared guard before any upstream call
+  ---
+  duration_ms: 1.711375
+  type: 'test'
+  ...
+# Subtest: configuration preflight rejects enabled production restaurants with missing or exhausted quota
+ok 16 - configuration preflight rejects enabled production restaurants with missing or exhausted quota
+  ---
+  duration_ms: 217.198292
+  type: 'test'
+  ...
+# Subtest: production restaurant timeout and oversized response still consume durable attempts
+ok 17 - production restaurant timeout and oversized response still consume durable attempts
+  ---
+  duration_ms: 35.613542
+  type: 'test'
+  ...
+# Subtest: public provider diagnostics expose restaurant budget usability without private state or counters
+ok 18 - public provider diagnostics expose restaurant budget usability without private state or counters
+  ---
+  duration_ms: 36.013167
+  type: 'test'
+  ...
+# Subtest: delayed durable reservation preserves coalescing and two-second spacing between actual upstream starts
+ok 19 - delayed durable reservation preserves coalescing and two-second spacing between actual upstream starts
+  ---
+  duration_ms: 1.478292
+  type: 'test'
+  ...
+# Subtest: restaurant requests strictly whitelist finite points and fixed radii
+ok 20 - restaurant requests strictly whitelist finite points and fixed radii
+  ---
+  duration_ms: 0.882333
+  type: 'test'
+  ...
+# Subtest: development default and explicitly approved production source have separate guards
+ok 21 - development default and explicitly approved production source have separate guards
+  ---
+  duration_ms: 3.241584
+  type: 'test'
+  ...
+# Subtest: operator endpoint rejects credentials, parameters, private/IP-looking hosts and HTTP
+ok 22 - operator endpoint rejects credentials, parameters, private/IP-looking hosts and HTTP
+  ---
+  duration_ms: 0.132333
+  type: 'test'
+  ...
+# Subtest: bounded fixed Overpass POST preserves mapped points and explicit unknowns
+ok 23 - bounded fixed Overpass POST preserves mapped points and explicit unknowns
+  ---
+  duration_ms: 10.88575
+  type: 'test'
+  ...
+# Subtest: source data sanitization never converts hours/cuisine/diet tags to verified claims
+ok 24 - source data sanitization never converts hours/cuisine/diet tags to verified claims
+  ---
+  duration_ms: 1.197417
+  type: 'test'
+  ...
+# Subtest: invalid identities/geometry/outside-radius/unnamed data are omitted, duplicate source IDs once
+ok 25 - invalid identities/geometry/outside-radius/unnamed data are omitted, duplicate source IDs once
+  ---
+  duration_ms: 0.55425
+  type: 'test'
+  ...
+# Subtest: source caps parse eighty elements, return twelve and mark finite coverage
+ok 26 - source caps parse eighty elements, return twelve and mark finite coverage
+  ---
+  duration_ms: 8.324375
+  type: 'test'
+  ...
+# Subtest: same-key queries deduplicate across instances and distinct queries cannot run concurrently
+ok 27 - same-key queries deduplicate across instances and distinct queries cannot run concurrently
+  ---
+  duration_ms: 0.3825
+  type: 'test'
+  ...
+# Subtest: cached source timestamps stay original and callers cannot mutate retained candidates
+ok 28 - cached source timestamps stay original and callers cannot mutate retained candidates
+  ---
+  duration_ms: 0.357834
+  type: 'test'
+  ...
+# Subtest: daily request and conservative response reservations aggregate process lane and reset next UTC day
+ok 29 - daily request and conservative response reservations aggregate process lane and reset next UTC day
+  ---
+  duration_ms: 0.429417
+  type: 'test'
+  ...
+# Subtest: disabled, HTTP/format/remark failures, oversized headers/streams and timeouts expose no source details
+ok 30 - disabled, HTTP/format/remark failures, oversized headers/streams and timeouts expose no source details
+  ---
+  duration_ms: 12.1875
+  type: 'test'
+  ...
+# Subtest: expired cache never supplies stale data after provider failure
+ok 31 - expired cache never supplies stale data after provider failure
+  ---
+  duration_ms: 0.36725
+  type: 'test'
+  ...
+# Subtest: shared cache remains bounded across many distinct requested points
+ok 32 - shared cache remains bounded across many distinct requested points
+  ---
+  duration_ms: 4.490083
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2788.257542

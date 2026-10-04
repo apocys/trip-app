@@ -21,8 +21,11 @@ services:
       TRIP_RESTAURANTS_ENABLED: ${TRIP_RESTAURANTS_ENABLED:-false}
       TRIP_RESTAURANT_SOURCE_APPROVED: ${TRIP_RESTAURANT_SOURCE_APPROVED:-false}
       TRIP_RESTAURANT_ENDPOINT: ${TRIP_RESTAURANT_ENDPOINT:-}
+      TRIP_PROVIDER_BUDGET_FILE: /budget/budget.json
+      TRIP_RESTAURANTS_DAILY_LIMIT: ${TRIP_RESTAURANTS_DAILY_LIMIT:-0}
+      TRIP_RESTAURANTS_MONTHLY_LIMIT: ${TRIP_RESTAURANTS_MONTHLY_LIMIT:-0}
       TRIP_PRIVACY_APPROVED: ${TRIP_PRIVACY_APPROVED:-false}
-    volumes: ['./provider-state:/state:ro']
+    volumes: ['./provider-state:/state:ro', './budget-state:/budget']
     read_only: true
     tmpfs: [/tmp]
     cap_drop: [ALL]

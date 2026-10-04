@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "checkedAt": "2026-10-04T07:18:34.223Z",
+  "sourceRevision": "90b1dd6556b2954b7590f67eb65c8bb1da686ad6",
+  "dirty": true,
+  "sourceHashes": {
+    "server/provider-budget.mjs": "b02ce85bc6fa8404dbd26f3960e590d739fdcc3d78cf64fb6217bcb83583a82d",
+    "server/restaurants.mjs": "aee307124c298b00ca4eb8ed7a23dc2ef2f6cc57253366f1cc6c5933486f4625",
+    "server/live-trip.mjs": "0bc1f0c29c6828acdbaefe9f3e6bc3f44995613b7f24fe48ff64f8991bbf05af",
+    "scripts/provider-preflight.mjs": "cb0579118453479d2893d1a0a7a5384e75fd31ef132d5d0e6594f48b63419b7c",
+    "tests/provider-budget.test.mjs": "97a654c742434312daab72d0a364b1ebf2c12c116699b9d3c7b443f2a03994a3",
+    "tests/restaurant-budget.test.mjs": "af737e07e5c3b1ea9efd896421f58b6ad5993f18023a4b6f9b668f178517188d",
+    "deployment/compose.yaml": "56759b66048b0fa7acdcc04599cd258b96b311d89644351ac1f8140aca33a8eb",
+    "deployment/compose.managed.yaml": "1871be51a6345d418ad163c1d91c863c12189b30f32829f8180838f9b62d72cd",
+    "deployment/.env.example": "c9eddce9e08510843161d9af48a8a0b965ff78340df9d12671dc0cbf870a8652",
+    "deployment/.gitignore": "db3135ddcbcea33dce6820929aa7848678e0f89d70fb9e872b9001bd943cb0e9",
+    ".gitattributes": "cce07e1ee722aea2e2c2755e8e48e616e59ea0a16060717c97c9d65b4c133bb7"
+  },
+  "scope": "Synthetic restaurant upstreams, real local private filesystem locking/reservations, subprocess preflight and local HTTP diagnostics. No licensed provider account or deployed service.",
+  "targetedTests": {
+    "tests": 32,
+    "pass": 32,
+    "fail": 0,
+    "skipped": 0
+  },
+  "fullRelease": {
+    "receipt": "docs/assets/restaurant-budget-release-verification.json",
+    "sha256": "b5cbf9ae8c711fbef1c6297ad532f49bd89ad945e618dd9f490f71020e9c3f3d",
+    "nodeTests": {
+      "tests": 2089,
+      "pass": 2089,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "browserGroups": 243,
+    "browserSuites": 15,
+    "sourceFiles": 554,
+    "lint": "Syntax, JSON and source-hygiene checks passed for 429 files.",
+    "typecheck": "pass",
+    "runtimeFiles": 224,
+    "shellAssets": 170,
+    "cache": "miloroute-shell-v131",
+    "sourceBuildServedMatch": true
+  },
+  "configurationChecks": [
+    {
+      "recipe": "deployment/compose.yaml",
+      "command": [
+        "docker",
+        "compose",
+        "--env-file",
+        "deployment/.env.example",
+        "-f",
+        "deployment/compose.yaml",
+        "config",
+        "--format",
+        "json"
+      ],
+      "exitCode": 0,
+      "budgetMount": "/budget",
+      "defaultRestaurantCaps": 0,
+      "runtimeStarted": false
+    },
+    {
+      "recipe": "deployment/compose.managed.yaml",
+      "command": [
+        "docker",
+        "compose",
+        "--env-file",
+        "deployment/.env.example",
+        "-f",
+        "deployment/compose.managed.yaml",
+        "config",
+        "--format",
+        "json"
+      ],
+      "exitCode": 0,
+      "budgetMount": "/state",
+      "defaultRestaurantCaps": 0,
+      "runtimeStarted": false
+    }
+  ],
+  "composeVersion": "5.2.0",
+  "independentReview": "Read-only review found delayed reservation pacing; regression RED then GREEN and final review found no remaining concrete blocker.",
+  "productionReady": false,
+  "productionDeployed": false,
+  "actualProviderSpendingVerified": false,
+  "limits": [
+    "Single local host/filesystem only",
+    "Per-process pacing/cache",
+    "Attempt counts are not billed units or invoice caps",
+    "Pre-change binaries reject a ledger containing restaurants; preserve counters and use compatible rollback",
+    "Monitoring, per-plan/traveller limits, authentic supplier acceptance and hosted drills remain open"
+  ],
+  "retainedUnchanged": [
+    {
+      "original": "work/release-gates/full-GKvkBW/release-verification.json",
+      "retained": "docs/assets/restaurant-budget-release-verification.json",
+      "sha256": "b5cbf9ae8c711fbef1c6297ad532f49bd89ad945e618dd9f490f71020e9c3f3d",
+      "scope": "Unchanged final full automated release receipt"
+    },
+    {
+      "original": "work/release-gates/full-GKvkBW/browser-guided/guided-trip-report.json",
+      "retained": "docs/assets/restaurant-budget-guided-gate-verification.json",
+      "sha256": "def0ece815d51ff5fc9ffb1527ead61e2ace23c40c4a83417dd3b02d713ff3cc",
+      "scope": "Controlled served browser regression"
+    },
+    {
+      "original": "work/release-gates/full-GKvkBW/browser-profile/guided-profile-report.json",
+      "retained": "docs/assets/restaurant-budget-profile-gate-verification.json",
+      "sha256": "52099ee17370101b5de687e868bead37ade538f01c06efb915ecb9ece12399f5",
+      "scope": "TEST ONLY local profile, visible declarations and actual private assessment; no authentic prices, GPS, booking or navigation app"
+    },
+    {
+      "original": "work/release-gates/full-GKvkBW/browser-sources/trip-source-preparation-report.json",
+      "retained": "docs/assets/restaurant-budget-sources-gate-verification.json",
+      "sha256": "faaf15addc00f26534b83bbdfadf1e7098b8764e273578529c30512a29a5ac67",
+      "scope": "TEST ONLY faithful hotel/fuel/EV supplier fixtures with real served orchestration/private source registries. No live supplier, automatic selection/assessment, booking, physical GPS or receiving navigation application proof."
+    },
+    {
+      "original": "work/release-gates/full-GKvkBW/browser-joint/easy-joint-report.json",
+      "retained": "docs/assets/restaurant-budget-joint-gate-verification.json",
+      "sha256": "96fd35324a02d01374a0f8f11aa88b05f4999c5514e7e01c74f81202f2d00ff5",
+      "scope": "TEST ONLY synthetic suppliers through actual served source preparation, private joint assessment and Apply. No live tariffs/availability, booking, traffic, GPS or external app reception."
+    },
+    {
+      "original": "work/release-gates/full-GKvkBW/browser-fuel/easy-fuel-report.json",
+      "retained": "docs/assets/restaurant-budget-fuel-gate-verification.json",
+      "sha256": "11683676fd4191987c5ea3f3775e9821236a1c10477fa3406547ea6adb23eff4",
+      "scope": "TEST ONLY synthetic suppliers through real private routes, fuel sizing and comparison; no booking or external app reception."
+    },
+    {
+      "original": "work/release-gates/full-GKvkBW/browser-ev/easy-ev-report.json",
+      "retained": "docs/assets/restaurant-budget-ev-gate-verification.json",
+      "sha256": "e1f89b9399b66fce24d355d585c4e296991835013dedaaddd972c3d565dd7947",
+      "scope": "TEST ONLY actual app/private road, forecast, session and assessment registries. Synthetic suppliers; no authentic tariff/availability, GPS, physical phone, receiving-map-app or production acceptance."
+    },
+    {
+      "original": "work/release-gates/full-GKvkBW/browser-google/google-venues-report.json",
+      "retained": "docs/assets/restaurant-budget-google-gate-verification.json",
+      "sha256": "8d2a9bb77d925204e751104508ff86bddb1fd3c261f68484df7b9f1e8c89ed45",
+      "scope": "TEST ONLY actual source UI, private mappings, ephemeral serverframe and sandbox adapter. SDKintercepted, all realexternalrequests blocked; no liveGoogle/availability/booking/GPS/native/device/deployment acceptance."
+    },
+    {
+      "original": "work/release-gates/full-GKvkBW/browser-change/trip-stop-change-verification.json",
+      "retained": "docs/assets/restaurant-budget-change-gate-verification.json",
+      "sha256": "dc199317fea7000f5cbb58595d39d85e9ed5ea02b9eccfaf52d7dadf9020daff",
+      "scope": "TEST ONLY synthetic served web/PWA. Real reviewed chosen Apply, address-change preview/Apply/Undo and reservation guard. No authentic prices, live booking, native device or production acceptance."
+    },
+    {
+      "original": "work/release-gates/full-GKvkBW/browser-recheck/trip-recheck-verification.json",
+      "retained": "docs/assets/restaurant-budget-recheck-gate-verification.json",
+      "sha256": "66d57be8919f5249c308f036de849660db9d99a35a8e96a35863491178937c82",
+      "scope": "TEST ONLY served web/PWA. Detached road refresh, reviewed Apply, retained declarations/reservations and historical recovery; no authentic supplier prices, booking, native or production acceptance."
+    },
+    {
+      "original": "work/release-gates/full-GKvkBW/browser-timeline/trip-timeline-verification.json",
+      "retained": "docs/assets/restaurant-budget-timeline-gate-verification.json",
+      "sha256": "321862e9ffca5a5fd61ed6f6bb5ed6b29b019d11a93bcbcf6225257f5133a0c3",
+      "scope": "TEST ONLY synthetic served app; actual private assessed Apply and canonical stop controls. No authentic supplier, booking, native device or production deployment."
+    },
+    {
+      "original": "work/release-gates/full-GKvkBW/browser-interface/trip-interface-report.json",
+      "retained": "docs/assets/restaurant-budget-interface-gate-verification.json",
+      "sha256": "c375fb5eb6d9ca09d715fcef1f35639664c68b2ab90fb8b0b276c99b9ade4093",
+      "scope": "TEST ONLY Easy/Customize presentation and actual source/apply/save/navigation controllers with synthetic suppliers. No live ratings, booking, availability, traffic, GPS or native reception."
+    },
+    {
+      "original": "work/release-gates/full-GKvkBW/browser-navigation/navigation-phone-browser-report.json",
+      "retained": "docs/assets/restaurant-budget-navigation-gate-verification.json",
+      "sha256": "c71b913fd8c2dfcf93eb3901b169961c0d4b49ab392efe0ef18592d4f22bd816",
+      "scope": "TEST ONLY served next-stop progression, saved Open and app preference; synthetic local road and native bridge, blocked external requests, no GPS. Physical receiving-app evidence is separate."
+    },
+    {
+      "original": "work/release-gates/full-GKvkBW/browser-navigation-accessibility/navigation-accessibility-report.json",
+      "retained": "docs/assets/restaurant-budget-navigation-accessibility-gate-verification.json",
+      "sha256": "7d927910b32d83aea33109baeb6c301c82ca270864f53b8228310ab77200b46d",
+      "scope": "Served public-address planner with synthetic route, all external requests blocked; full header/footer/actions, non-overlapping map text, 196px road band and pins after normal Fit, real touch scrolling to the editor, collapsed/restored layout and short-height focused address, five hit points, measured 175%, 200% and 311.764706% CSS browser text growth. No physical system-font, real supplier, GPS or receiving-map acceptance."
+    },
+    {
+      "original": "work/release-gates/full-GKvkBW/browser-gps/gps-browser-report.json",
+      "retained": "docs/assets/restaurant-budget-gps-gate-verification.json",
+      "sha256": "6c72e1dc4aa3d4d9a8ba7a783930f3783df3c11c13ff304bfdad8cd100cf2862",
+      "scope": "Actual app; explicit native/clock fixtures. No physical fix or OS permission proof."
+    },
+    {
+      "original": "work/release-gates/full-GKvkBW/browser-updates/app-updates-verification.json",
+      "retained": "docs/assets/restaurant-budget-updates-gate-verification.json",
+      "sha256": "c5254de18832895e59371b9131de1d64d2052e4a187002fed692705dbb9db267",
+      "scope": "Controlled served browser regression"
+    },
+    {
+      "original": "/tmp/restaurant-budget-red.log",
+      "retained": "docs/assets/restaurant-budget-initial-red.log",
+      "sha256": "6171d0633aeaeba47f15209d4ce9e909723b885c6913222d0f3ae34dd00478fd",
+      "scope": "Seven initial regression failures before the guard existed"
+    },
+    {
+      "original": "/tmp/restaurant-budget-pacing-red.log",
+      "retained": "docs/assets/restaurant-budget-pacing-red.log",
+      "sha256": "0d0550ce078cfc444bd70934d9f7918861920ee79b1a1316737147f2059e7382",
+      "scope": "Delayed-reservation spacing regression before the dispatch timestamp repair"
+    },
+    {
+      "original": "/tmp/restaurant-budget-final-targeted.log",
+      "retained": "docs/assets/restaurant-budget-targeted-green.log",
+      "sha256": "23f84288b968e09e2afc7f65b45eb69b55159d734d805f314f72aeed1b038ea6",
+      "scope": "32 targeted passing tests on final code"
+    },
+    {
+      "original": "work/restaurant-budget-downgrade-verification.json",
+      "retained": "docs/assets/restaurant-budget-downgrade-verification.json",
+      "sha256": "26ad52c8b3cc869828c9830c14894fc09ed7579cf88f1d1e6c60693b1fd437a4",
+      "scope": "Actual pre-change ledger-module downgrade refusal and byte-preserved forward recovery; not a hosted rollback drill"
+    },
+    {
+      "original": "work/restaurant-budget-downgrade.mjs",
+      "retained": "docs/assets/restaurant-budget-downgrade-probe.txt",
+      "sha256": "e582ab6ffde73f37bd1fb542a8c984a2d6bc966cda674e8bf3efe2f0e4e2ae1a",
+      "scope": "Unchanged source of the local compatibility probe, originally executed under work/"
+    },
+    {
+      "original": "work/release-gates/full-wqPxga/release-verification.json",
+      "retained": "docs/assets/restaurant-budget-interrupted-release-verification.json",
+      "sha256": "baf6f4c47cc10490d4dcecd4e6258e8f20fc038175bf1a8ec3152fb14b529e45",
+      "scope": "Earlier full run intentionally interrupted before pacing repair; not acceptance"
+    }
+  ]
+}

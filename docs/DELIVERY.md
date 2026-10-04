@@ -1,3 +1,13 @@
+## Keep restaurant quotas spent across restart — 4 October 2026
+
+Production restaurant discovery now shares the existing private attempt ledger. Positive daily/monthly caps and usable state are required before dispatch; failure, timeout and oversized replies stay counted. The effective daily ceiling is 38 conservative response reservations. Development discovery keeps its existing process-local reference behavior. Cache/coalescing, source timestamps and empty unavailable results remain intact; no dependency or account activation is added.
+
+An independent review exposed async ledger delay shortening source pacing. The delayed-reservation regression failed before the repair and now verifies the two-second interval between actual upstream starts. [Stage contract/evidence](RESTAURANT-BUDGET.md) records restart, local-process concurrency, exhausted/corrupt/crashed-lock state, no-probe preflight and public diagnostics. Both Compose recipes parse, expose zero caps and document private initialization; the OSRM recipe separates writable budget state from read-only licensed files.
+
+R20 remains open for distributed/per-plan limits, monitoring and actual supplier/support economics. Older binaries reject a ledger containing the new restaurant row; preserve counters and use a compatible rollback build. Supplier rights, hosted operations and signed physical acceptance remain open.
+
+Final verification: **32 targeted tests; 2,089 Node tests and 243 groups across all 15 mandatory browser suites**, lint on 429 files, typecheck, 224 matching runtime files and 170 served shell URLs. All 554 executable sources were frozen. Original raw receipts/reports, initial quota/pacing failures, final targeted log and local downgrade probe are retained with [byte lineage](assets/restaurant-budget-verification.json). No production service or provider account was activated.
+
 ## Returning traveller stays in Easy — 4 October 2026
 
 Vehicle → Saved preferences → explicit Use returns to fresh departure checks after profile closure. Same-kind reuse clears starting energy and preserves committed current history; petrol→EV uses existing incompatible-state reset. Changed party/vehicle/driving limits wait for the private road/stop refresh, with visible progress and Cancel. Input/view/interface changes, another profile opening, offline/pagehide, competing dialogs and expired/aborted road contexts revoke return. Save/Delete/Close/Escape/failed Apply never inherit it. Compact Easy keeps Plan visible on short phones; advanced editing is unchanged.

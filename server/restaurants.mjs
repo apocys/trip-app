@@ -98,10 +98,13 @@ function parsePlaces(payload, request) {
     truncated: payload.elements.length >= 80 || candidates.length > 12 };
 }
 
-/** One process-wide upstream lane, no queue/retries, ephemeral source results only. Limits are not a persistent production quota. */
+/** Process-local pacing/cache plus a required persistent attempt budget in production. No queue/retries. */
 export function createRestaurantProvider({ env = process.env, fetchImpl = globalThis.fetch, now = () => Date.now(), timeoutMs = LIMITS.timeoutMs,
-  intervalMs = LIMITS.intervalMs, lanes = sharedLane, dailyRequestLimit = LIMITS.dailyRequests, dailyByteLimit = LIMITS.dailyBytes } = {}) {
+  intervalMs = LIMITS.intervalMs, lanes = sharedLane, dailyRequestLimit = LIMITS.dailyRequests, dailyByteLimit = LIMITS.dailyBytes, budget = null } = {}) {
   const config = restaurantConfiguration(env);
+  const production = env.NODE_ENV === 'production';
+  const budgetReady = typeof budget?.reserve === 'function';
+  const enabled = config.enabled && (!production || budgetReady);
   const timeout = Number.isFinite(timeoutMs) ? Math.max(1, Math.min(LIMITS.timeoutMs, timeoutMs)) : LIMITS.timeoutMs;
   const spacing = Number.isFinite(intervalMs) ? Math.max(LIMITS.intervalMs, intervalMs) : LIMITS.intervalMs;
   const maxRequests = Number.isFinite(dailyRequestLimit) ? Math.max(0, Math.min(LIMITS.dailyRequests, Math.floor(dailyRequestLimit))) : LIMITS.dailyRequests;
@@ -110,8 +113,9 @@ export function createRestaurantProvider({ env = process.env, fetchImpl = global
   lanes.active ??= false; lanes.lastStart ??= -Infinity;
   lanes.day ??= ''; lanes.requests ??= 0; lanes.bytes ??= 0;
   function capabilities() {
-    return { enabled: config.enabled, mode: config.mode, source: RESTAURANT_SOURCE, dataMode: 'reported-places', coverage: 'limited',
-      processLocalLimits: true, limitScope: 'process-local; not a persistent production quota', minimumIntervalMs: spacing,
+    return { enabled, mode: config.mode, source: RESTAURANT_SOURCE, dataMode: 'reported-places', coverage: 'limited',
+      processLocalLimits: true, persistentBudgetRequired: production, persistentBudgetControlled: production && budgetReady,
+      limitScope: production ? 'single-host persistent attempts; process-local pacing and response limits' : 'process-local development reference limits', minimumIntervalMs: spacing,
       maxDailyRequests: maxRequests, maxDailyResponseBytes: maxBytes, maxResponseBytes: LIMITS.responseBytes,
       maxCandidates: 12, radiusOptions: [500, 1000, 2000], ratings: false, prices: false, availability: false, entrancesVerified: false };
   }
@@ -119,7 +123,7 @@ export function createRestaurantProvider({ env = process.env, fetchImpl = global
     const request = validateRestaurantQuery(input);
     const base = { candidates: [], dataMode: 'reported-places', source: RESTAURANT_SOURCE, coverage: 'limited', truncated: false,
       fetchedAt: null, osmBaseAt: null, fromCache: false };
-    if (!config.enabled) return { ...base, status: 'disabled' };
+    if (!enabled) return { ...base, status: 'disabled' };
     const key = `${config.endpoint}:${request.radiusMeters}:${request.coordinates.join(',')}`;
     const cached = lanes.cache.get(key);
     if (cached && now() - cached.at >= 0 && now() - cached.at < LIMITS.cacheMs) return structuredClone({ ...base, ...cached.data, fromCache: true });
@@ -135,10 +139,13 @@ export function createRestaurantProvider({ env = process.env, fetchImpl = global
     const controller = new AbortController(); let timer;
     const task = Promise.resolve().then(async () => {
       try {
+        // Reserve inside the shared lane before dispatch; no timeout can launch a late unbudgeted fetch.
+        if (production && await budget.reserve('restaurants') !== true) return { ...base, status: 'budget-exhausted' };
         const work = async () => {
           const [lon, lat] = request.coordinates;
           // `out tags` omits node coordinates. Body retains mapped nodes; center supplies only unverified way/relation bounding-box centers.
           const queryText = `[out:json][timeout:5];nwr["amenity"~"^(restaurant|fast_food|cafe)$"](around:${request.radiusMeters},${lat},${lon});out body center 80;`;
+          lanes.lastStart = now();
           const response = await fetchImpl(config.endpoint, { method: 'POST', redirect: 'error', signal: controller.signal,
             headers: { accept: 'application/json', 'content-type': 'application/x-www-form-urlencoded', 'user-agent': 'Miloroute-Restaurant-Preview/0.1 (+https://github.com/apocys/trip-app)' },
             body: new URLSearchParams({ data: queryText }).toString() });

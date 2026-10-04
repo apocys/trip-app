@@ -11,4 +11,4 @@ const selected=[['hotels',process.env.TRIP_HOTELS_ENABLED==='true',capabilities.
 if(selected.some(([name,enabled,configured])=>enabled&&(!configured||!budget.providers[String(name)]?.enabled)))process.exitCode=1;
 if(process.env.TRIP_EV_PRICES_ENABLED==='true'&&catalog.status!=='ready')process.exitCode=1;
 
-if(process.env.TRIP_RESTAURANTS_ENABLED==='true'&&!capabilities.restaurants.enabled)process.exitCode=1;
+if(process.env.TRIP_RESTAURANTS_ENABLED==='true'&&(!capabilities.restaurants.enabled||process.env.NODE_ENV==='production'&&!budget.providers.restaurants?.enabled))process.exitCode=1;

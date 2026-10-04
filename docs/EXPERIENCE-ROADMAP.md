@@ -27,7 +27,7 @@ This table is the approved next-work priority overlay. Earlier sections record h
 | R17 | P0 · handoff release | [Navigate to the next stop and preserve trip continuity](PROJECT-REVIEW-2026-10-03.md) | Approved · open |
 | R18 | P1 · departure readiness | [Distinguish an offline plan from offline navigation](PROJECT-REVIEW-2026-10-03.md) | Approved · open |
 | R19 | P0 · public hosting | [Rehearse operations, outage and recovery](PROJECT-REVIEW-2026-10-03.md) | Approved · open |
-| R20 | P1 · public pilot | [Measure and bound supplier economics](PROJECT-REVIEW-2026-10-03.md) | Approved · open |
+| R20 | P1 · public pilot | [Measure and bound supplier economics](PROJECT-REVIEW-2026-10-03.md) | [Persistent restaurant quotas implemented](RESTAURANT-BUDGET.md) · distributed limits/pilot economics open |
 | R21 | P1 · public pilot | [Benchmark latency, load and slower-phone responsiveness](PROJECT-REVIEW-2026-10-03.md) | Approved · open |
 | R22 | P1 · pilot | [Privacy, local persistence and deliberate sharing](PROJECT-REVIEW-2026-10-03.md) | Approved · open |
 | R23 | P1 · next | [One reproducible release gate and current evidence index](PROJECT-REVIEW-2026-10-03.md) | Approved · open |

@@ -45,6 +45,8 @@ Use `deployment/compose.managed.yaml` for the app and Caddy with optional manage
 
 `GET /api/providers` reports sanitized provider configuration and budget usability without external or paid probes. Managed routing readiness also requires an enabled routing budget: missing state or exhausted caps stays 503. `node scripts/provider-preflight.mjs` performs a configuration-only check and exposes detailed local counters without credentials. Each provider defaults off; positive quotas require a writable private state directory and an explicitly initialized ledger. Never mount that state under `public/` or reset it to restore quota.
 
+[Production restaurant discovery](RESTAURANT-BUDGET.md) now shares that ledger, with positive daily/monthly caps and a maximum of 38 daily attempts. The managed recipe retains `/state/budget.json`; private-OSRM Compose uses the separate writable `/budget/budget.json` mount alongside its read-only licensed state. Follow [both initialization paths](HERMES-HANDOFF.md#private-state-and-spend-guard), including owner-only permissions, stopped processes and the pre-change-binary rollback limitation. These are single-host request caps; distributed enforcement, upstream health, invoice reconciliation and hosted recovery remain unaccepted.
+
 ## Runtime and operator configuration
 
 Before staging, run the [actual reverse-proxy boundary acceptance](PROXY-ACCEPTANCE.md) using explicitly cached local images. Both Compose recipes share the Caddyfile: the exact itinerary-comparison path accepts 65,536 bytes; ordinary requests retain 16,384 bytes. Local fixture acceptance does not establish public TLS, credentials or supplier availability.

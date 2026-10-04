@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "checkedAt": "2026-10-04T07:08:54.394Z",
+  "scope": "Local private-ledger compatibility probe; no container/image deployment, provider call or hosted rollback",
+  "oldRevision": "90b1dd6556b2954b7590f67eb65c8bb1da686ad6",
+  "oldModuleSha256": "bbdacfdd21cbfb58bd8d5e7e9cfcb63deb69da0b826a18c31b4f812159ba516c",
+  "currentModuleSha256": "b02ce85bc6fa8404dbd26f3960e590d739fdcc3d78cf64fb6217bcb83583a82d",
+  "oldStatus": "state-invalid",
+  "oldHotelReservation": false,
+  "ledgerBeforeSha256": "08088f7bfc5c632b2fcc5c5ea4c4865a41ce8acea6e1ce742eff862ba1a95b17",
+  "ledgerAfterOldSha256": "08088f7bfc5c632b2fcc5c5ea4c4865a41ce8acea6e1ce742eff862ba1a95b17",
+  "oldBinaryPreservedLedger": true,
+  "currentHotelReservation": true,
+  "restaurantUsagePreserved": true,
+  "productionAccepted": false
+}
