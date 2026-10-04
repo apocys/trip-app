@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "status": "THREE_ISSUES_REPRODUCED",
+  "sourceRevision": "ae2dc42c5f815a730ca684a43d495ae4e8a6d4a9",
+  "startedAt": "2026-10-04T07:32:06.517Z",
+  "completedAt": "2026-10-04T07:32:06.556Z",
+  "scope": {
+    "kind": "Read-only dependency-free synthetic source review",
+    "realProviderCalls": 0,
+    "realNetworkCalls": 0,
+    "deviceInteractions": 0,
+    "productionEdits": false,
+    "productionDeployment": false,
+    "limitations": "Node source probes only. No served-browser incompatibility reproduction, physical-phone result, authentic GPS fix or production acceptance is claimed."
+  },
+  "toolchain": {
+    "node": "v22.23.1"
+  },
+  "sourceHashesBefore": {
+    "public/route-drafts.mjs": "8a68c63ef6daf54e1ff47853a02dbf83b83fa6c5ce0a554dbb17773598f7c505",
+    "public/sw.js": "409b3187501c43ca50829c8b7507e48354cea2551088906d24b713ae4cf2583f",
+    "public/app.js": "c14d35f65efd9ec42fa085c538f4aab8774b41b60732f176535e9ee9f80bd0cd",
+    "public/locations.mjs": "44d971c0639af88f366a526cf2e570439e2b207768249426ca59547805eee09b",
+    "public/mobile.mjs": "760629cc93dbcc534c207331b402ff63cd6d83f1fe9d4eed09f640709d934ed5",
+    "public/navigation-journey-ui.mjs": "9913c54b15a78b6017c4073bac565732d3f0f1bb8398f7ef3e7835d7c4607527",
+    "scripts/app-updates-browser-check.mjs": "733da3dfd9ecfa68bcdad36c900f5172fab993eea25865681a350f899ea151ae"
+  },
+  "sourceHashesAfter": {
+    "public/route-drafts.mjs": "8a68c63ef6daf54e1ff47853a02dbf83b83fa6c5ce0a554dbb17773598f7c505",
+    "public/sw.js": "409b3187501c43ca50829c8b7507e48354cea2551088906d24b713ae4cf2583f",
+    "public/app.js": "c14d35f65efd9ec42fa085c538f4aab8774b41b60732f176535e9ee9f80bd0cd",
+    "public/locations.mjs": "44d971c0639af88f366a526cf2e570439e2b207768249426ca59547805eee09b",
+    "public/mobile.mjs": "760629cc93dbcc534c207331b402ff63cd6d83f1fe9d4eed09f640709d934ed5",
+    "public/navigation-journey-ui.mjs": "9913c54b15a78b6017c4073bac565732d3f0f1bb8398f7ef3e7835d7c4607527",
+    "scripts/app-updates-browser-check.mjs": "733da3dfd9ecfa68bcdad36c900f5172fab993eea25865681a350f899ea151ae"
+  },
+  "productionSourceUnchanged": true,
+  "probes": [
+    {
+      "id": "denied-storage-getter",
+      "status": "REPRODUCED",
+      "evidence": [
+        "public/route-drafts.mjs:65",
+        "public/route-drafts.mjs:71",
+        "public/route-drafts.mjs:75",
+        "public/route-drafts.mjs:78",
+        "public/app.js:340",
+        "public/app.js:856"
+      ],
+      "trigger": "Call road-draft default-storage APIs while the global localStorage getter throws SecurityError.",
+      "expected": "Storage access is guarded; reads return an empty list and mutations fail safely without throwing.",
+      "actual": [
+        {
+          "api": "readRoadDrafts",
+          "expected": {
+            "threw": false,
+            "returned": []
+          },
+          "actual": {
+            "threw": true,
+            "name": "SecurityError",
+            "message": "Synthetic storage access denied"
+          }
+        },
+        {
+          "api": "saveRoadDraft",
+          "expected": {
+            "threw": false,
+            "returned": false
+          },
+          "actual": {
+            "threw": true,
+            "name": "SecurityError",
+            "message": "Synthetic storage access denied"
+          }
+        },
+        {
+          "api": "deleteRoadDraft",
+          "expected": {
+            "threw": false,
+            "returned": false
+          },
+          "actual": {
+            "threw": true,
+            "name": "SecurityError",
+            "message": "Synthetic storage access denied"
+          }
+        },
+        {
+          "api": "clearRoadDrafts",
+          "expected": {
+            "threw": false,
+            "returned": false
+          },
+          "actual": {
+            "threw": true,
+            "name": "SecurityError",
+            "message": "Synthetic storage access denied"
+          }
+        },
+        {
+          "api": "updateRoadDraftProgress",
+          "expected": {
+            "threw": false,
+            "returned": false
+          },
+          "actual": {
+            "threw": true,
+            "name": "SecurityError",
+            "message": "Synthetic storage access denied"
+          }
+        }
+      ],
+      "globalRestored": true
+    },
+    {
+      "id": "mixed-shell-release",
+      "status": "REPRODUCED",
+      "evidence": [
+        "public/sw.js:11",
+        "public/sw.js:15",
+        "scripts/app-updates-browser-check.mjs:18"
+      ],
+      "trigger": "Dispatch navigation and app.js fetches to the actual active-worker handler with old cached shell bytes and new mock server bytes.",
+      "expected": "HTML and executable shell assets belong to one coherent release while a new worker waits.",
+      "actual": {
+        "navigationHtml": "NEW RELEASE HTML",
+        "appModule": "OLD RELEASE JS"
+      },
+      "mockIo": [
+        {
+          "operation": "mock-fetch",
+          "url": "https://synthetic.invalid/",
+          "mode": "navigate"
+        },
+        {
+          "operation": "mock-cache-match",
+          "url": "https://synthetic.invalid/app.js"
+        }
+      ],
+      "qualification": "Confirms release mixing in source dispatch. A rendered incompatibility between two genuinely different HTML/module releases remains a required acceptance test."
+    },
+    {
+      "id": "saved-approximate-origin",
+      "status": "REPRODUCED",
+      "evidence": [
+        "public/mobile.mjs:47",
+        "public/locations.mjs:64",
+        "public/route-drafts.mjs:41"
+      ],
+      "trigger": "Serialize a valid road whose origin was acquired with declared 1,500-metre GPS uncertainty.",
+      "expected": {
+        "approximate": true,
+        "accuracyMeters": 1500,
+        "meaning": "Retained uncertainty remains explicitly historical; exact routing authority is not inferred."
+      },
+      "actual": {
+        "inputOrigin": {
+          "label": "My location",
+          "coordinates": [
+            2.2945,
+            48.8584
+          ],
+          "approximate": true,
+          "accuracyMeters": 1500
+        },
+        "savedOrigin": {
+          "label": "My location",
+          "coordinates": [
+            2.2945,
+            48.8584
+          ]
+        },
+        "approximateRetained": false,
+        "accuracyRetained": false
+      },
+      "qualification": "Confirms metadata loss. Native/browser visible warning and corrected-pin flows were inspected in source, not exercised here."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "sourceRevision": "ae2dc42c5f815a730ca684a43d495ae4e8a6d4a9",
+  "recordedAt": "2026-10-04T07:38:46.950Z",
+  "scope": "Owned loopback test-only fixture, actual in-app browser. Synthetic roads/stays/energy/meals. Public landmark inputs; no booking, account activation, GPS acquisition or external navigation.",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "dialogText": "Choose your trip\nTEST ONLY — Place Bellecour, Lyon\nTEST ONLY — Allées provençales, Montélimar\n\n2 · 2026-10-11\n\nDraft 1\nDriving estimate\n10 h 00\nWith stops\nUnknown\nKnown subtotal\n€100.00 + ?\n3\nStops\n1\nNights\n2\nMeals\n\nFull trip cost and budget remain unverified.\n\nFuel and charging are not planned.\n\nMeal timing needs a check before Apply.\n\nItinerary & details\nI checked these stop locations and opening hours\nApply this draft\nDraft 2\nDriving estimate\n10 h 00\nWith stops\nUnknown\nKnown subtotal\n€130.00 + ?\n3\nStops\n1\nNights\n2\nMeals\n\nFull trip cost and budget remain unverified.\n\nFuel and charging are not planned.\n\nMeal timing needs a check before Apply.\n\nItinerary & details\nI checked these stop locations and opening hours\nApply this draft\n\nTrip drafts ready for your review\n\nEdit trip inputs\nCancel\n\nBounded search · no booking\n\nSources & limits",
+  "observations": [
+    "Desktop Easy with no departure time first creates a road and then asks for timing; destination navigation is visible while stops remain unplanned.",
+    "Hotel preparation asks for Guest nationality · 2 letters and next-day departure.",
+    "Fuel discovery selected in roads/stays mode does not include a fuel purchase in generated plans; result explicitly labels fuel and charging not planned.",
+    "Phone choice dialog shows one long draft at a time; second draft requires scrolling.",
+    "No complete-cost recommendation is claimed: known subtotal plus unknown costs, elapsed with stops unknown."
+  ],
+  "screenshots": [
+    "review-oct4-easy-missing-inputs.png",
+    "review-oct4-phone-result-final.png"
+  ],
+  "excludedScreenshot": "review-oct4-phone-result.png captured before viewport settled; excluded from evidence"
+}

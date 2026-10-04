@@ -1,0 +1,74 @@
+/** Read-only synthetic review probes. Injected suppliers only; owned loopback servers. */
+import assert from 'node:assert/strict';
+import http from 'node:http';
+import {createHash} from 'node:crypto';
+import {readFile, writeFile} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+import {createLiveTripServices} from '../../server/live-trip.mjs';
+import {createApp} from '../../server/app.mjs';
+
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
+const expectedRevision='ae2dc42c5f815a730ca684a43d495ae4e8a6d4a9';
+const revision=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
+assert.equal(revision,expectedRevision,'These review probes require their reviewed revision');
+const sourceFiles=['server/app.mjs','server/live-trip.mjs','server/provider-budget.mjs','server/restaurants.mjs','server/tolls.mjs','work/review-oct4-platform/probe.mjs'];
+const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+const sourceHashes=async()=>Object.fromEntries(await Promise.all(sourceFiles.map(async file=>[file,hash(await readFile(path.join(root,file)))])));
+const before=await sourceHashes();
+const initial=Date.parse('2026-10-04T08:00:00Z');let clock=initial;
+const routes=Array.from({length:3},(_,i)=>({id:'TEST-ONLY-review-road-'+i,distanceMeters:10000+i,durationSeconds:1000+i,geometry:{type:'LineString',coordinates:[[2,48],[3+i*.01,47]]}}));
+const profile={kind:'petrol',consumptionPer100:6.5,priceMilliEurosPerUnit:1900};
+const disabledToll=()=>({status:'disabled',currency:null,tollCents:null});
+const services=options=>createLiveTripServices({env:{TRIP_RESTAURANTS_ENABLED:'false'},now:()=>clock,tolls:{capabilities:()=>({configured:false}),query:async()=>disabledToll()},...options});
+const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function until(predicate,label,timeoutMs=2000){const start=performance.now();while(!predicate()){if(performance.now()-start>timeoutMs)throw Error('Timed out: '+label);await delay(5);}}
+async function start(server){await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});return `http://127.0.0.1:${server.address().port}`;}
+async function close(server){server.closeAllConnections();await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Owned server did not close')),2000);server.close(error=>{clearTimeout(timer);error?reject(error):resolve();});});assert.equal(server.listening,false);}
+const checks=[];
+
+// First establish that the original current ticket works, then churn only unrelated registrations.
+const evict=services();const original=evict.register({status:'ready',routes,fetchedAt:new Date(clock).toISOString()});
+assert.equal((await evict.estimate({quoteToken:original.quoteToken,profile})).status,'ready');
+for(let i=0;i<100;i++)evict.register({status:'ready',routes,fetchedAt:new Date(clock).toISOString()});
+let evictionError;try{await evict.estimate({quoteToken:original.quoteToken,profile});}catch(error){evictionError={code:error.code,message:error.message};}
+assert.equal(evictionError?.code,'INVALID_PROVIDER_REQUEST');assert.equal(clock,initial);
+checks.push({id:'unrelated-route-ticket-eviction',evidence:'verified synthetic defect',expected:{ticketUsableThroughPromisedExpiry:true},actual:{ticketRejected:true,elapsedMs:0,unrelatedRegistrations:100,quoteExpiresAt:original.quoteExpiresAt,error:evictionError},defectReproduced:true});
+
+// A supplier await moves only the injected clock; no real waiting or supplier request occurs.
+const expiry=services({tolls:{capabilities:()=>({configured:false}),query:async()=>{clock=initial+900001;return disabledToll();}}});
+clock=initial;const expiring=expiry.register({status:'ready',routes,fetchedAt:new Date(clock).toISOString()});
+const stale=await expiry.estimate({quoteToken:expiring.quoteToken,profile});assert.equal(stale.status,'ready');assert.equal(stale.routes.length,3);
+checks.push({id:'trip-estimates-road-expiry-after-await',evidence:'verified synthetic defect',expected:{currentReadyEstimateAfterExpiry:false},actual:{status:stale.status,returnedRoutes:stale.routes.length,expiredByMs:clock-Date.parse(expiring.quoteExpiresAt)},defectReproduced:true});
+
+// Ensure both client and server observe the disconnect before releasing the first injected supplier.
+clock=initial;let calls=0,release,clientClosed=false,serverObservedDisconnect=false;
+const cancellation=services({tolls:{capabilities:()=>({configured:false}),query:async()=>{calls++;if(calls===1)await new Promise(resolve=>release=resolve);return disabledToll();}}});
+const ticket=cancellation.register({status:'ready',routes,fetchedAt:new Date(clock).toISOString()});
+const cancelServer=createApp({env:{},liveServices:cancellation,geographyProvider:{geocode:async()=>({status:'disabled'}),route:async()=>({status:'disabled'})}});
+cancelServer.on('request',(req,res)=>{if(req.url==='/api/trip-estimates')res.once('close',()=>{if(!res.writableEnded)serverObservedDisconnect=true;});});
+const cancelBase=await start(cancelServer);let request;
+try{
+ request=http.request(cancelBase+'/api/trip-estimates',{method:'POST',headers:{'content-type':'application/json'}},()=>{});
+ request.on('error',()=>{});request.once('close',()=>clientClosed=true);request.end(JSON.stringify({quoteToken:ticket.quoteToken,profile}));
+ await until(()=>typeof release==='function','first supplier call');request.destroy();
+ await until(()=>clientClosed&&serverObservedDisconnect,'client and server disconnect');assert.equal(calls,1);
+ release();await until(()=>calls===3,'later supplier dispatches');await delay(20);assert.equal(calls,3);
+ checks.push({id:'trip-estimates-continues-after-disconnect',evidence:'verified owned-loopback defect',expected:{additionalSupplierDispatchesAfterObservedDisconnect:0},actual:{clientClosed,serverObservedDisconnect,callsAtDisconnect:1,totalSupplierDispatches:calls,additionalSupplierDispatchesAfterObservedDisconnect:calls-1},defectReproduced:true});
+}finally{request?.destroy();release?.();await close(cancelServer);}
+
+// Public health is allowed repeatedly despite a one-request ordinary API allowance.
+let budgetReads=0;
+const healthServer=createApp({env:{TRIP_RESTAURANTS_ENABLED:'false'},apiLimit:1,liveServices:{budget:{status:async()=>{budgetReads++;return{enabled:false,providers:{}};}},capabilities:()=>({})},geographyProvider:{capabilities:()=>({}),geocode:async()=>({status:'disabled'}),route:async()=>({status:'disabled'})}});
+const healthBase=await start(healthServer);
+try{
+ const statuses=[];for(let i=0;i<5;i++)statuses.push((await fetch(healthBase+'/api/health',{signal:AbortSignal.timeout(2000)})).status);
+ const healthBudgetReads=budgetReads;assert.deepEqual(statuses,[200,200,200,200,200]);assert.equal(healthBudgetReads,5);
+ const first=(await fetch(healthBase+'/api/providers',{signal:AbortSignal.timeout(2000)})).status;
+ const second=(await fetch(healthBase+'/api/providers',{signal:AbortSignal.timeout(2000)})).status;assert.equal(first,200);assert.equal(second,429);
+ checks.push({id:'health-uncapped-budget-status-path',evidence:'verified bypass and per-call status invocation; contention impact unmeasured',expected:{publicLivenessIndependentOfReservationLedger:true},actual:{ordinaryApiLimit:1,healthStatuses:statuses,healthBudgetStatusReads:healthBudgetReads,ordinaryApiStatuses:[first,second]},defectReproduced:true});
+}finally{await close(healthServer);}
+const after=await sourceHashes();assert.deepEqual(after,before);
+const report={schemaVersion:1,status:'PASS-defects-reproduced',sourceRevision:revision,expectedRevision,checkedAt:new Date().toISOString(),scope:'Four read-only platform review probes. Suppliers are injected; HTTP servers bind owned ephemeral loopback ports. No external provider calls, paid activation, deployment, filesystem budget writes or production fixes. PASS means reported defects reproduced, not application acceptance.',productionReady:false,productionDeployed:false,externalProviderCalls:0,sourceHashesBefore:before,sourceHashesAfter:after,sourceUnchanged:true,checks,cleanup:{ownedLoopbackServersClosed:true,ownedChildProcessesStarted:0}};
+const output=path.join(root,'work/review-oct4-platform/verification.json');await writeFile(output,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({status:report.status,checks:checks.length,output,sourceRevision:revision,cleanup:report.cleanup}));

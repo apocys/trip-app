@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "sourceRevision": "ae2dc42c5f815a730ca684a43d495ae4e8a6d4a9",
+  "recordedAt": "2026-10-04T07:31:51.225878+00:00",
+  "scope": "Read-only domain audit; no production changes, authentic supplier calls, device testing or full suite",
+  "status": "REVIEW_EVIDENCE_RETAINED",
+  "sourceFingerprints": {
+    "public/easy-fuel-drafts.mjs": "335555eafc7fdc424dd6eec2e9060d800b1cd4568ff3eca02c77365d2b7bd561",
+    "public/easy-ev-drafts.mjs": "a1f71b356320067d01b30172f9ada5db670f3b392813861e6d4ca43be3b0e4d5",
+    "public/easy-joint-drafts.mjs": "c9eef8e33190be6eaf85ab5ce84bcd78c6a58c0812947e234dfd410de936a853",
+    "public/easy-hotel-drafts.mjs": "a4531e3346028de1fd06c256bed7de739fc3e1fdfb72c6318dcd75540dd8c1f5",
+    "public/easy-trip-drafts.mjs": "300cb288494cf7b5aec80b413df019187a3c597eadbc9e286684f7a1de6d7804",
+    "shared/energy-itinerary.mjs": "5ab7229196a3b9fd5d2857890b2727e671a3997e1cf5ba69fb367cb937618c58",
+    "shared/journey-itinerary.mjs": "6fb0e033f379edee7ff60eddd41ec984fc6ad15ec41d5a1ef4ec40d51b3f8147",
+    "tests/easy-trip-drafts.test.mjs": "1c490c373b78244fa1cba9a7277d9610191ea47edc38b3bd614ae199915fc182",
+    "docs/SEQUENTIAL-EV-DRAFTS.md": "a3beb1e9c9da81f0e66fd3b27125e61aa61595755051903428d05ad6053c3bcb"
+  },
+  "findings": [
+    {
+      "id": "DOMAIN-01",
+      "title": "Candidate-local coverage failure discards earlier usable alternatives",
+      "evidenceLevel": "targeted-existing-regression-confirmed",
+      "priority": "P1",
+      "roadmap": [
+        "R02",
+        "R04",
+        "R12",
+        "R26"
+      ],
+      "sources": [
+        {
+          "path": "public/easy-trip-drafts.mjs",
+          "lines": [
+            155,
+            178
+          ],
+          "sourceSha256": "300cb288494cf7b5aec80b413df019187a3c597eadbc9e286684f7a1de6d7804",
+          "excerpt": " for(const selections of shortlist){\n  const additions=selections.map((row,index)=>{const place=restaurantBreakCandidate(row.candidate);if(!place)fail('meal-source');return {row,stop:{id:stopIds[index],point:clone(place.point),kind:'break',reservation:'planned',checkin:null,checkout:null,party:null,phone:place.phone,sourceUrl:place.sourceUrl},beforeStopId:base.snapshot.stops[row.area.legIndex]?.id??null};});\n  additions.sort((a,b)=>a.row.area.legIndex-b.row.area.legIndex||a.row.area.elapsedSeconds-b.row.area.elapsedSeconds||a.row.area.searchInstant.localeCompare(b.row.area.searchInstant));\n  const ordered=[];for(const stop of base.snapshot.stops){ordered.push(...additions.filter(row=>row.beforeStopId===stop.id).map(row=>row.stop),clone(stop));}ordered.push(...additions.filter(row=>row.beforeStopId===null).map(row=>row.stop));\n  const stops=normalizeTripStops(ordered),schedule=scheduleForStops(base.schedule,stops),meals=normalizeTripMeals(base.snapshot.meals??emptyTripMeals(),base.snapshot.stops),energyDraft=clone(base.energyDraft);\n  for(const addition of additions){\n   const intent=mealIntentFromArea(addition.row.area);schedule.stops.find(row=>row.stopId===addition.stop.id).breakMinutes=intent.minimumMinutes;meals.meals.push({stopId:addition.stop.id,point:clone(addition.stop.point),intent});\n   if(addition.row.area.legIndex<0||addition.row.area.legIndex>base.snapshot.stops.length)fail('meal-source');\n   if(!required.some(row=>row.window.id===addition.row.area.id))fail('meal-source');\n  }\n  energyDraft.stops=stops.map(stop=>clone(base.energyDraft.stops.find(row=>row.id===stop.id)??blankDraft(stop,version+stopIds.indexOf(stop.id))));\n  let snapshot=clone(base.snapshot);\n  if(additions.length){\n   const request={origin:routePoint(base.snapshot.origin),destination:routePoint(base.snapshot.destination),waypoints:tripWaypointPoints(stops)};\n   if(lastStart!==-Infinity){guard();await wait(Math.max(0,1000-(guard()-lastStart)),signal);guard();}\n   guard();lastStart=now();let result;try{result=await route(clone(request),{signal});}catch(error){guard();throw error;}guard();\n   const fresh=validateOvernightRoad(result,request,base.snapshot.result,stops,guard());if(!fresh)fail('unavailable');deadlines.push(instant(result.quoteExpiresAt),instant(result.fetchedAt)+900000);guard();snapshot={...snapshot,...fresh,meals:normalizeTripMeals(meals,stops)};\n   const finalTimetable=timetableFor(snapshot,schedule,base.settings.departureDate);if(finalTimetable.departureInstant!==originalTimetable.departureInstant||dateAt(finalTimetable.destinationInstant,schedule.timeZone)!==destinationDate)fail('trip-date-changed');\n   const finalPreview=getMealPreparationContext({...clone(mealInput),snapshot,schedule,meals:snapshot.meals},{now:guard()});if(!coveredMeals(finalPreview))fail('meal-coverage');\n  }\n  const journey=projectRoadsStaysJourney(base.journey);journey.road={quoteToken:snapshot.result.quoteToken,routeId:snapshot.selectedRouteId};journey.context.stops=clone(stops);journey.context.schedule=clone(schedule);if(Object.hasOwn(journey.context,'meals'))journey.context.meals=clone(snapshot.meals??meals);\n  expiry=Math.min(...deadlines);\n  const plan=captureItineraryPlan({...clone(current),snapshot,journey,schedule,energyDraft,sourceExpiry:expiry},staySelections,options,{id:`easy-${globalThis.crypto.randomUUID()}`,now:guard()});\n  plans.push(plan);proposals.push({planId:plan.id,mealChoices:additions.map(addition=>({stopId:addition.stop.id,windowId:addition.row.area.id,venueId:addition.row.candidate.id,venueSource:{namespace:'restaurant-osm',id:addition.row.candidate.id,name:addition.row.candidate.name,address:addition.row.candidate.address,coordinates:clone(addition.row.candidate.coordinates)},providerIdentity:addition.row.identity,point:clone(addition.stop.point),area:clone(addition.row.area),reportedDistanceMeters:addition.row.distanceMeters,locationAcknowledgementRequired:true,entranceVerified:false})),assessmentRequired:true});onProgress({completed:plans.length,total:shortlist.length});guard();"
+        },
+        {
+          "path": "tests/easy-trip-drafts.test.mjs",
+          "lines": [
+            203,
+            205
+          ],
+          "sourceSha256": "1c490c373b78244fa1cba9a7277d9610191ea47edc38b3bd614ae199915fc182",
+          "excerpt": "test('later reroute acquisition of an unfilled meal window rejects the whole batch while fit failures stay assessable',async()=>{\n const extra=await fixture({hours:4});await assert.rejects(prepareEasyTripDrafts(extra.input,extra.prepared,{...extra.deps,route:async(request,options)=>{const result=await extra.deps.route(request,options);return extra.calls===2?road(request,extra.clock,extra.calls,8):result;}}),/meal-coverage/);assert.equal(extra.calls,2);\n const outside=await fixture({hours:4}),drafts=await prepareEasyTripDrafts(outside.input,outside.prepared,{...outside.deps,route:async(request,options)=>{await outside.deps.route(request,options);return road(request,outside.clock,outside.calls,6);}});"
+        }
+      ],
+      "observed": "Existing regression obtains first candidate then later reroute acquires an unfilled meal window; the whole batch rejects with meal-coverage. Malformed source, shared expiry, cancellation and input-change rejection remain intentional integrity guards.",
+      "scope": "No real supplier failure or browser usability measurement was performed."
+    },
+    {
+      "id": "DOMAIN-02",
+      "title": "Easy bounded branching omits retained fuel and EV single-stop alternatives",
+      "evidenceLevel": "source-backed-policy-limitation",
+      "priority": "P1",
+      "roadmap": [
+        "R04",
+        "R10",
+        "R26"
+      ],
+      "sources": [
+        {
+          "path": "public/easy-fuel-drafts.mjs",
+          "lines": [
+            67,
+            69
+          ],
+          "sourceSha256": "335555eafc7fdc424dd6eec2e9060d800b1cd4568ff3eca02c77365d2b7bd561",
+          "excerpt": " for(const source of [...record.sources].sort((a,b)=>a.stationId.localeCompare(b.stationId)||fuelEnergySourceKey(a).localeCompare(fuelEnergySourceKey(b))))if(!fixed.has(key(source.point.coordinates))&&!sources.some(row=>key(row.point.coordinates)===key(source.point.coordinates)))sources.push(clone(source));\n if(!sources.length)fail('fuel-source');\n const pool=freeze({record:clone(record),sources:sources.slice(0,3),expiry:Math.min(...deadlines),declaration,sourceCount:record.sources.length,scope:'reported-source-shortlist',coverage:'limited'});pools.set(pool,{guard,current:clone(current)});guard();return pool;"
+        },
+        {
+          "path": "public/easy-ev-drafts.mjs",
+          "lines": [
+            71,
+            74
+          ],
+          "sourceSha256": "a1f71b356320067d01b30172f9ada5db670f3b392813861e6d4ca43be3b0e4d5",
+          "excerpt": " const fixed=new Set([current.snapshot.origin,...current.snapshot.stops.map(stop=>stop.point),current.snapshot.destination].map(point=>key(point.coordinates))),sources=[];\n for(const station of [...checked.results.stations].sort((a,b)=>a.id.localeCompare(b.id))){const point=chargingStationPoint(station);if(!point||!chargingPointsMatching(station,chargingFilters).length||fixed.has(key(point.coordinates))||sources.some(row=>same(row.point.coordinates,point.coordinates)))continue;sources.push({stationId:station.id,point,station:clone(station)});}\n if(!sources.length)fail('ev-source');\n const pool=freeze({sources:sources.slice(0,2),expiry:Math.min(...deadlines),declaration,sourceCount:sources.length,scope:'reported-source-shortlist',coverage:'limited'});pools.set(pool,{guard,current:clone(current),stationToken:checked.results.stationToken});guard();return pool;"
+        },
+        {
+          "path": "public/easy-joint-drafts.mjs",
+          "lines": [
+            94,
+            96
+          ],
+          "sourceSha256": "c9eef8e33190be6eaf85ab5ce84bcd78c6a58c0812947e234dfd410de936a853",
+          "excerpt": "  if(options.index===0){fuelDescriptors.push(null);evDescriptors.push(null);return asBasic(advanced);}\n  if(freshEv){const selection=evMaxSessions===2&&evPool.sources.length===2&&options.index===2?{sourceIndices:[0,1]}:{sourceIndex:(options.index-1)%evPool.sources.length};const descriptor=await prepareEasyEvBranch(advanced,evPool,{...options,...selection,hotelOptions:itineraryCollectedHotelOptions(records,advanced.snapshot.stops,{now:guard()}),isCurrent:()=>{guard();return true;}});guard();evDescriptors.push(descriptor);retainDeadline(descriptor.plan.expiry);return asBasic(descriptor.plan);}\n  const descriptor=await prepareEasyFuelBranch(advanced,fuelPool,{...options,sourceIndex:(options.index-1)%fuelPool.sources.length,hotelOptions:itineraryCollectedHotelOptions(records,advanced.snapshot.stops,{now:guard()}),isCurrent:()=>{guard();return true;}});guard();fuelDescriptors.push(descriptor);deadlines.push(descriptor.plan.expiry);return asBasic(descriptor.plan);"
+        },
+        {
+          "path": "public/easy-joint-drafts.mjs",
+          "lines": [
+            122,
+            123
+          ],
+          "sourceSha256": "c9eef8e33190be6eaf85ab5ce84bcd78c6a58c0812947e234dfd410de936a853",
+          "excerpt": "  for(let index=0;index<Math.min(3,(freshEv?evPool:fuelPool).sources.length+1);index++){\n   const branch=await transformBranch(basic,{index,route:pacedRoute,signal,now,wait});"
+        }
+      ],
+      "observed": "Fuel keeps three lexical sources but at most three total branches reserve index0 for no-refill, leaving only sources0/1 generated. EV two-session mode with two sources produces no-charge, source0, pair[0,1], excluding source1 alone.",
+      "scope": "Code-backed coverage limitation; not a demonstrated authentic-price loss and not a false global optimum claim."
+    },
+    {
+      "id": "DOMAIN-03",
+      "title": "Lexical two-night hotel enumeration lacks first-night diversity",
+      "evidenceLevel": "source-backed-policy-limitation",
+      "priority": "P1",
+      "roadmap": [
+        "R04",
+        "R12",
+        "R26"
+      ],
+      "sources": [
+        {
+          "path": "public/easy-hotel-drafts.mjs",
+          "lines": [
+            90,
+            96
+          ],
+          "sourceSha256": "a4531e3346028de1fd06c256bed7de739fc3e1fdfb72c6318dcd75540dd8c1f5",
+          "excerpt": "  const ordered=[...choices].sort((a,b)=>a.hotelId.localeCompare(b.hotelId)||a.offerId.localeCompare(b.offerId)||a.key.localeCompare(b.key)),distinct=[];\n  for(const choice of ordered)if(!fixedPoints.has(key(choice.point.coordinates))&&!distinct.some(other=>other.hotelId===choice.hotelId||same(other.point.coordinates,choice.point.coordinates)))distinct.push(choice);\n  return {anchor:row.anchor,choices:distinct,poolCount:choices.length};\n });\n const selections=[];\n function combine(index,rows){if(selections.length===3)return;if(index===pools.length){if(new Set(rows.map(row=>row.hotelId)).size===rows.length&&new Set(rows.map(row=>key(row.point.coordinates))).size===rows.length)selections.push(rows);return;}for(const choice of pools[index].choices){combine(index+1,[...rows,choice]);if(selections.length===3)break;}}\n combine(0,[]);if(!selections.length)fail('hotel-source');"
+        }
+      ],
+      "observed": "Each pool orders by provider hotel/offer identity; nested enumeration stops at three selections. With three second-night choices, all first three combinations use first first-night choice.",
+      "scope": "Source-derived enumeration consequence, not an end-to-end provider or economic ranking test."
+    },
+    {
+      "id": "DOMAIN-04",
+      "title": "Six meals plus two nights plus two EV sessions exceeds combined stop capacity",
+      "evidenceLevel": "source-backed-model-limitation",
+      "priority": "P1",
+      "roadmap": [
+        "R06",
+        "R20",
+        "R21",
+        "R26"
+      ],
+      "sources": [
+        {
+          "path": "shared/energy-itinerary.mjs",
+          "lines": [
+            69,
+            69
+          ],
+          "sourceSha256": "5ab7229196a3b9fd5d2857890b2727e671a3997e1cf5ba69fb367cb937618c58",
+          "excerpt": "    const stops=array(candidate.stops,8).map(stop=>{"
+        },
+        {
+          "path": "shared/journey-itinerary.mjs",
+          "lines": [
+            63,
+            63
+          ],
+          "sourceSha256": "6fb0e033f379edee7ff60eddd41ec984fc6ad15ec41d5a1ef4ec40d51b3f8147",
+          "excerpt": "  const rows=dense(raw.stops,8).map(row=>{"
+        },
+        {
+          "path": "public/easy-joint-drafts.mjs",
+          "lines": [
+            80,
+            88
+          ],
+          "sourceSha256": "c9eef8e33190be6eaf85ab5ce84bcd78c6a58c0812947e234dfd410de936a853",
+          "excerpt": "  const missing=captured.areas.anchors.filter(anchor=>!current.snapshot.stops.some(stop=>stop.kind==='stay'&&stop.checkin===anchor.checkin&&stop.checkout===anchor.checkout)).length;\n  if(current.snapshot.stops.length+missing+evMaxSessions>8)fail('limit');\n  evPool=await prepareEasyEvSources(input,prepared,{signal,now,isCurrent:()=>{guard();return true;}});guard();retainDeadline(evPool.expiry);\n }\n let fuelPool=null;\n if(freshFuel){\n  if(typeof rest.planFuelPurchases!=='function'||typeof rest.route!=='function')fail('unavailable');\n  const missing=captured.areas.anchors.filter(anchor=>!current.snapshot.stops.some(stop=>stop.kind==='stay'&&stop.checkin===anchor.checkin&&stop.checkout===anchor.checkout)).length;\n  if(current.snapshot.stops.length+missing+1>8)fail('limit');"
+        },
+        {
+          "path": "public/easy-joint-drafts.mjs",
+          "lines": [
+            126,
+            126
+          ],
+          "sourceSha256": "c9eef8e33190be6eaf85ab5ce84bcd78c6a58c0812947e234dfd410de936a853",
+          "excerpt": "    const preview=getMealPreparationContext(branchInput,{now:guard()});if(!['supported','fulfilled','no-meals'].includes(preview.status)||preview.existingNeedsReview||preview.timingIssues.length||preview.windows.some(row=>row.issues.length||row.status==='unknown'||row.status==='not-searched'))fail('meal-policy');if(value.snapshot.stops.length+preview.queryCount>8||mealQueryCount+preview.queryCount>(freshEv?EASY_EV_MEAL_CORRIDOR_LIMIT:EASY_MEAL_CORRIDOR_LIMIT))fail('limit');"
+        }
+      ],
+      "observed": "Combined requested stops10 exceeds model maximum8. Joint initial preflight accounts nights plus energy; complete meal count is checked later during branch preparation.",
+      "scope": "Unsupported combined capacity, not failure of every supported multi-day trip."
+    },
+    {
+      "id": "DOMAIN-05",
+      "title": "Charging and meal/rest activities remain sequential",
+      "evidenceLevel": "source-backed-model-limitation",
+      "priority": "P1",
+      "roadmap": [
+        "R08",
+        "R10",
+        "R12",
+        "R26"
+      ],
+      "sources": [
+        {
+          "path": "shared/journey-itinerary.mjs",
+          "lines": [
+            270,
+            278
+          ],
+          "sourceSha256": "6fb0e033f379edee7ff60eddd41ec984fc6ad15ec41d5a1ef4ec40d51b3f8147",
+          "excerpt": "              const purchaseStart=entered.instant+stop.elapsedSeconds*1000,purchaseSeconds=offer?.durationSeconds??0,completion=purchaseStart+(purchaseSeconds+row.restSeconds)*1000;\n              if(!withinHorizon(completion,candidate.id,stop.id,index))continue;\n              // Meal clocks follow the chosen purchase, never a baseline offer.\n              // Reject before state merging or terminal dominance can lose an option.\n              const mealStart=purchaseStart+purchaseSeconds*1000;\n              if(row.mealWindow) {\n                if(row.restSeconds<row.mealWindow.minimumSeconds){reject('meal-too-short',candidate.id,stop.id,index);continue;}\n                if(mealStart<Date.parse(row.mealWindow.earliestInstant)){reject('meal-before-window',candidate.id,stop.id,index);continue;}\n                if(completion>Date.parse(row.mealWindow.latestInstant)){reject('meal-after-window',candidate.id,stop.id,index);continue;}"
+        },
+        {
+          "path": "public/easy-trip-drafts.mjs",
+          "lines": [
+            129,
+            141
+          ],
+          "sourceSha256": "300cb288494cf7b5aec80b413df019187a3c597eadbc9e286684f7a1de6d7804",
+          "excerpt": " }else if(batch.meals&&(!['ready'].includes(batch.meals.status)||batch.meals.contextIdentity!==context.identity||batch.meals.radiusMeters!==mealInput.radiusMeters||!Array.isArray(batch.meals.observations)||batch.meals.observations.length))fail('meal-coverage');\n const fixed=new Set([base.snapshot.origin,...base.snapshot.stops.map(stop=>stop.point),base.snapshot.destination].map(point=>key(point.coordinates)));\n for(const requiredWindow of required){\n  const matches=batch.meals.observations.filter(row=>row.windowId===requiredWindow.window.id);if(matches.length!==1)fail('meal-coverage');\n  const observation=matches[0],request={...clone(context.requestBase),windowId:requiredWindow.window.id,radiusMeters:mealInput.radiusMeters};\n  if(!same(observation.request,request)||!mealCorridorReplyValid(observation.result,context,requiredWindow.window.id,mealInput.radiusMeters,{now:start})||observation.result.status!=='ready'||observation.result.results.some(row=>!['ready','no-data'].includes(row.status)||row.truncated))fail('meal-source');\n  deadlines.push(instant(observation.result.expiresAt),...observation.result.results.map(row=>instant(row.expiresAt)));\n  const candidates=observation.result.results.flatMap(source=>source.candidates.map(candidate=>({candidate:clone(candidate),area:clone(source.area),identity:key([candidate.osm.type,candidate.osm.id]),distanceMeters:candidate.distanceMeters}))),distinct=new Map();\n  // Dedupe only provider identity, retaining the nearest actual reported source\n  // area and stable chronological tie-break. Never infer a vehicle entrance.\n  candidates.sort((a,b)=>a.distanceMeters-b.distanceMeters||a.identity.localeCompare(b.identity)||a.area.searchInstant.localeCompare(b.area.searchInstant));\n  for(const row of candidates)if(!distinct.has(row.identity))distinct.set(row.identity,row);\n  const unique=[...distinct.values()],eligible=unique.filter(row=>!fixed.has(key(row.candidate.coordinates))),shortlist=eligible.slice(0,3);"
+        },
+        {
+          "path": "docs/SEQUENTIAL-EV-DRAFTS.md",
+          "lines": [
+            21,
+            21
+          ],
+          "sourceSha256": "a3beb1e9c9da81f0e66fd3b27125e61aa61595755051903428d05ad6053c3bcb",
+          "excerpt": "New meal discovery now supports up to six unmet dated windows per composition. See [the delivered multi-day meal contract](MULTI-DAY-MEALS.md); venue hours/access and complete cost remain separate gates. No overlap between charging activity and rest is assumed. Legacy one-session generation and first-session forecast requests remain supported."
+        }
+      ],
+      "observed": "Completion adds whole purchase duration plus whole rest; meal starts after purchase; meal eligible pool excludes fixed energy coordinates. No qualified overlap is assumed.",
+      "scope": "Deliberately conservative existing model, not an arithmetic defect or evidence that charging always qualifies as rest."
+    }
+  ],
+  "targetedRegression": {
+    "command": "node --test --test-name-pattern='later reroute acquisition|one required dated window|malformed later road' tests/easy-trip-drafts.test.mjs",
+    "workingDirectory": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app",
+    "exitCode": 0,
+    "tests": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "log": "targeted-regressions.log",
+    "logSha256": "22606050911c38b6ea86ad866f181c2199018bdc5217af1bae28e6441f0f7d95"
+  },
+  "manualAcceptance": false,
+  "productionAccepted": false,
+  "policyWitness": "No independent reimplementation witness was used; branching findings derive from retained exact production-source excerpts."
+}

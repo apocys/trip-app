@@ -1,5 +1,7 @@
 # Miloroute
 
+**Latest review — 4 October 2026:** [full ordered assessment of 39 UI/UX and technical findings](docs/PROJECT-REVIEW-2026-10-04.md), with evidence and acceptance, is now in the [ranked roadmap](docs/EXPERIENCE-ROADMAP.md). Direction retained: experience-led planning with external driving apps. Reliability, Easy comprehension and authentic/signed release gates remain open; this review changes documentation only.
+
 **Approved roadmap — implementation resumed, 3 October 2026.** The [whole-project assessment](docs/PROJECT-REVIEW-2026-10-03.md) and [30-item roadmap](docs/EXPERIENCE-ROADMAP.md) guide the next work. Start with the [current capability and evidence matrix](docs/CAPABILITIES.md): implemented code, controlled tests, actual public sources and historical device checks have separate boundaries. No production service has been deployed.
 
 **First approved UX stage delivered:** [guided Easy planning](docs/GUIDED-TRIP.md) connects Plan my trip to matching stop planning and presents compact alternatives with accessible source details. The [second R02 stage](docs/GUIDED-INPUTS.md) adds visible vehicle/departure declarations that continue into fresh planning without leaving Easy. The [returning-profile stage](docs/GUIDED-PROFILE.md) returns explicit reuse to today’s trip check and waits for profile-triggered road context refresh. R02–R03 remain open for the complete profile journey and traveller acceptance.

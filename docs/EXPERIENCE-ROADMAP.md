@@ -1,5 +1,53 @@
 # Experience roadmap: meals, ratings and one-click trips
 
+## Current ranked action queue — 4 October 2026 review
+
+The [new whole-project review](PROJECT-REVIEW-2026-10-04.md) audits application `ae2dc42` after the delivered guided, visual itinerary, Recheck, next-stop, accessibility and persistent-quota stages. It records **39 ordered findings** with evidence, consequence, owner and acceptance. P0 rows are relevant live-release gates; P1 contains newly reproduced reliability defects and product gaps. **This is review backlog, not delivered fixes or additional user approval.** Existing R01–R30 IDs remain the parent roadmap; A IDs identify this review’s specific acceptance work. Historical stage descriptions below retain their scope.
+
+| Order | Priority | Required work | Parent IDs | Status |
+| --- | --- | --- | --- | --- |
+| A01 | P0 | [Prove a complete authentic itinerary and payable cost](PROJECT-REVIEW-2026-10-04.md#a01) | R04 R05 R09 | Open · Live gate |
+| A02 | P0 | [Enforce coverage, legal entrances, dated hours and hard needs](PROJECT-REVIEW-2026-10-04.md#a02) | R06 R07 R08 | Open · Live gate |
+| A03 | P0 | [Validate EV energy and a reachable charging backup](PROJECT-REVIEW-2026-10-04.md#a03) | R10 | Open · Live gate |
+| A04 | P0 | [Accept the exact signed phone release and receiving navigation app](PROJECT-REVIEW-2026-10-04.md#a04) | R16 R17 | Open · Device gate |
+| A05 | P0 | [Accept supplier rights, exact Google identities and visual licenses](PROJECT-REVIEW-2026-10-04.md#a05) | R11 R13 R25 | Open · Provider gate |
+| A06 | P0 | [Rehearse hosted failure, privacy, restore and compatible rollback](PROJECT-REVIEW-2026-10-04.md#a06) | R19 R20 R22 | Open · Operations gate |
+| A07 | P1 | [Denied storage can interrupt planner startup](PROJECT-REVIEW-2026-10-04.md#a07) | R14 R22 | Open · Reproduced |
+| A08 | P1 | [A waiting app update can mix HTML and executable releases](PROJECT-REVIEW-2026-10-04.md#a08) | R14 R16 R23 | Open · Reproduced |
+| A09 | P1 | [Trip estimates can publish ready after the road ticket expires](PROJECT-REVIEW-2026-10-04.md#a09) | R08 R19 | Open · Reproduced |
+| A10 | P1 | [Disconnected requests continue dispatching provider work](PROJECT-REVIEW-2026-10-04.md#a10) | R20 R21 | Open · Reproduced |
+| A11 | P1 | [Unrelated traffic invalidates valid trip tickets](PROJECT-REVIEW-2026-10-04.md#a11) | R14 R19 R21 | Open · Reproduced |
+| A12 | P1 | [Search work can outlive the reverse-proxy deadline](PROJECT-REVIEW-2026-10-04.md#a12) | R19 R21 | Open · Code-backed |
+| A13 | P1 | [A single Easy plan can exceed the global restaurant allowance](PROJECT-REVIEW-2026-10-04.md#a13) | R15 R20 R21 | Open · Code-backed |
+| A14 | P1 | [One candidate failure discards otherwise useful alternatives](PROJECT-REVIEW-2026-10-04.md#a14) | R02 R04 R12 R26 | Open · Verified policy |
+| A15 | P1 | [Selecting fuel discovery does not mean fuel is included in the trip](PROJECT-REVIEW-2026-10-04.md#a15) | R02 R06 R10 | Open · Observed UI + code |
+| A16 | P1 | [Easy intake exposes provider codes and unclear prerequisites](PROJECT-REVIEW-2026-10-04.md#a16) | R02 R03 | Open · Observed UI |
+| A17 | P1 | [The interface blurs a road preview and a ready travel plan](PROJECT-REVIEW-2026-10-04.md#a17) | R02 R03 R15 R17 | Open · Observed UI |
+| A18 | P1 | [Phone alternatives are difficult to compare at a glance](PROJECT-REVIEW-2026-10-04.md#a18) | R03 R12 R13 | Open · Observed UI |
+| A19 | P1 | [Fuel and EV shortlists omit useful branches](PROJECT-REVIEW-2026-10-04.md#a19) | R04 R10 R26 | Open · Code-backed |
+| A20 | P1 | [Two-night hotel alternatives can all share the same first stay](PROJECT-REVIEW-2026-10-04.md#a20) | R04 R12 R26 | Open · Code-backed |
+| A21 | P1 | [Preference fit does not yet drive the experience recommendation](PROJECT-REVIEW-2026-10-04.md#a21) | R04 R07 R11 R13 R24 | Open · Code-backed scope |
+| A22 | P1 | [Lunch, rest and charging cannot yet share a qualified pause](PROJECT-REVIEW-2026-10-04.md#a22) | R08 R10 R12 R26 | Open · Code-backed scope |
+| A23 | P1 | [Long-trip stop capacity is checked too late](PROJECT-REVIEW-2026-10-04.md#a23) | R06 R20 R21 R26 | Open · Code-backed |
+| A24 | P1 | [Toll assumptions do not cover vehicle class or payment profile](PROJECT-REVIEW-2026-10-04.md#a24) | R06 R09 R11 | Open · Code-backed scope |
+| A25 | P1 | [Saving a GPS origin loses its uncertainty](PROJECT-REVIEW-2026-10-04.md#a25) | R07 R14 R16 | Open · Reproduced |
+| A26 | P1 | [Native process loss can discard the active unsaved trip](PROJECT-REVIEW-2026-10-04.md#a26) | R14 R16 R17 | Open · Code-backed recovery gap |
+| A27 | P1 | [Offline saved planning is not offline departure readiness](PROJECT-REVIEW-2026-10-04.md#a27) | R14 R18 | Open · Code-backed readiness gap |
+| A28 | P1 | [Native error screens need large-text and short-screen acceptance](PROJECT-REVIEW-2026-10-04.md#a28) | R16 R25 | Open · Layout risk; device test pending |
+| A29 | P1 | [Prove simplicity with uncoached travellers](PROJECT-REVIEW-2026-10-04.md#a29) | R02 R03 R24 | Open · Evidence gap |
+| A30 | P1 | [Validate economic value and support cost before expansion](PROJECT-REVIEW-2026-10-04.md#a30) | R20 R27 | Open · Evidence gap |
+| A31 | P1 | [Deployment configuration is outside the release fingerprint](PROJECT-REVIEW-2026-10-04.md#a31) | R19 R23 | Open · Code-backed assurance gap |
+| A32 | P1 | [Local data controls need one understandable inventory](PROJECT-REVIEW-2026-10-04.md#a32) | R14 R22 | Open · Code-backed UX gap |
+| A33 | P2 | [Public liveness repeatedly touches the quota ledger](PROJECT-REVIEW-2026-10-04.md#a33) | R19 R20 R21 | Open · Reproduced bypass; impact unmeasured |
+| A34 | P2 | [Restart and replica routing lose in-memory source authority](PROJECT-REVIEW-2026-10-04.md#a34) | R14 R19 R20 | Open · Code-backed scaling gap |
+| A35 | P2 | [Contacts and reservation context are not prominent at the next stop](PROJECT-REVIEW-2026-10-04.md#a35) | R07 R13 R15 R17 R29 | Open · Code-backed UX gap |
+| A36 | P2 | [Reminder status does not show the current due time and trip association](PROJECT-REVIEW-2026-10-04.md#a36) | R15 R16 R18 | Open · Code-backed UX gap |
+| A37 | P2 | [Share full itinerary currently exports directions rather than a passenger plan](PROJECT-REVIEW-2026-10-04.md#a37) | R22 R30 | Open · Code-backed scope |
+| A38 | P2 | [First-trip status uses stale workflow language and implicit defaults](PROJECT-REVIEW-2026-10-04.md#a38) | R02 R03 R06 | Open · Observed copy + code |
+| A39 | P2 | [Clear the provisional identity and test all motion/state visuals](PROJECT-REVIEW-2026-10-04.md#a39) | R25 R28 | Open · Brand/accessibility gate |
+
+Delivery sequence: reliability and release binding → clear Easy intake/readiness and useful bounded alternatives → one authentic complete supported itinerary → signed-device/hosted acceptance → traveller/economics validation. The detailed review specifies tests and dependencies; production acceptance remains open.
+
 ## Whole-project review — 3 October 2026 · approved, implementation resumed
 
 **The user approved the review and resumed implementation.** The [detailed whole-project assessment](PROJECT-REVIEW-2026-10-03.md) recommends keeping the experience-led stop planner and external driving apps, then proving a simpler complete journey with authentic sources. Initial address/map UX is promising; novice end-to-end simplicity, real provider completeness and signed release acceptance remain unproven. The review itself changed documentation only. R01 now provides the [current capability matrix](CAPABILITIES.md). The [first guided Easy stage](GUIDED-TRIP.md) advances R02–R03 with verified road-to-stop continuation and compact choices; their full journey and traveller acceptance remain open. The [second R02 stage](GUIDED-INPUTS.md) adds visible vehicle/departure declarations continuing into fresh planning. The [returning-profile stage](GUIDED-PROFILE.md) advances R02/R14 local confirmation. Other items stay open until their acceptance evidence is recorded.
@@ -19,18 +67,18 @@ This table is the approved next-work priority overlay. Earlier sections record h
 | R09 | P0 · cost recommendation | [Complete the cash ledger and calibrate estimates](PROJECT-REVIEW-2026-10-03.md) | Approved · open |
 | R10 | P0 · EV pilot | [Validate vehicle energy, charging and reachable backup](PROJECT-REVIEW-2026-10-03.md) | Approved · open |
 | R11 | P0 · provider activation | [Accept suppliers, Google identities and visual rights](PROJECT-REVIEW-2026-10-03.md) | Approved · open |
-| R12 | P1 · experience | [A visual day-by-day itinerary with obvious stop changes](PROJECT-REVIEW-2026-10-03.md) | Approved · open |
+| R12 | P1 · experience | [A visual day-by-day itinerary with obvious stop changes](PROJECT-REVIEW-2026-10-03.md) | [Visual itinerary](VISUAL-ITINERARY.md) and [Change/Undo](STOP-CHANGES.md) implemented · full acceptance open |
 | R13 | P1 · experience | [Simplify ratings, charger cards and trust status](PROJECT-REVIEW-2026-10-03.md) | Approved · open |
-| R14 | P1 · continuity | [Profile freshness, saved trips and one refresh action](PROJECT-REVIEW-2026-10-03.md) | [Local profile confirmation stage delivered](GUIDED-PROFILE.md) · refresh/full acceptance open |
+| R14 | P1 · continuity | [Profile freshness, saved trips and one refresh action](PROJECT-REVIEW-2026-10-03.md) | [Profile return](GUIDED-PROFILE.md) and [detached road Recheck](TRIP-RECHECK.md) implemented · recovery/privacy acceptance open |
 | R15 | P1 · experience | [A travel-day companion and explicit replanning](PROJECT-REVIEW-2026-10-03.md) | Approved · open |
-| R16 | P0 · mobile release | [Verify signed physical phones across lifecycle and fold states](PROJECT-REVIEW-2026-10-03.md) | Approved · open |
-| R17 | P0 · handoff release | [Navigate to the next stop and preserve trip continuity](PROJECT-REVIEW-2026-10-03.md) | Approved · open |
+| R16 | P0 · mobile release | [Verify signed physical phones across lifecycle and fold states](PROJECT-REVIEW-2026-10-03.md) | [Adaptive shell](LARGE-TEXT-SHELL.md) and selected [Android](ANDROID-PLANNER-TEXT.md)/[iOS](IOS-PLANNER-TEXT.md) checks implemented · signed physical release open |
+| R17 | P0 · handoff release | [Navigate to the next stop and preserve trip continuity](PROJECT-REVIEW-2026-10-03.md) | [Next-stop navigation and saved progress](NEXT-STOP-NAVIGATION.md) implemented · signed receiving-app/continuity acceptance open |
 | R18 | P1 · departure readiness | [Distinguish an offline plan from offline navigation](PROJECT-REVIEW-2026-10-03.md) | Approved · open |
 | R19 | P0 · public hosting | [Rehearse operations, outage and recovery](PROJECT-REVIEW-2026-10-03.md) | Approved · open |
 | R20 | P1 · public pilot | [Measure and bound supplier economics](PROJECT-REVIEW-2026-10-03.md) | [Persistent restaurant quotas implemented](RESTAURANT-BUDGET.md) · distributed limits/pilot economics open |
 | R21 | P1 · public pilot | [Benchmark latency, load and slower-phone responsiveness](PROJECT-REVIEW-2026-10-03.md) | Approved · open |
 | R22 | P1 · pilot | [Privacy, local persistence and deliberate sharing](PROJECT-REVIEW-2026-10-03.md) | Approved · open |
-| R23 | P1 · next | [One reproducible release gate and current evidence index](PROJECT-REVIEW-2026-10-03.md) | Approved · open |
+| R23 | P1 · next | [One reproducible release gate and current evidence index](PROJECT-REVIEW-2026-10-03.md) | [Reproducible local full/core gate and CI](RELEASE-GATE.md) implemented · deployment binding/hosted/manual acceptance open |
 | R24 | P1 · validation | [Observe uncoached travellers and real decision value](PROJECT-REVIEW-2026-10-03.md) | Approved · open |
 | R25 | P1 accessibility / P2 brand | [Clear brand identity and strengthen visuals/accessibility](PROJECT-REVIEW-2026-10-03.md) | Approved · open |
 | R26 | P2 · evidence-led expansion | [Expand long-trip optimizer coverage deliberately](PROJECT-REVIEW-2026-10-03.md) | Approved · open |

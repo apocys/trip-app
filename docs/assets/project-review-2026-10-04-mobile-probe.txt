@@ -1,0 +1,123 @@
+#!/usr/bin/env node
+// Read-only production-source probes. Writes only a new sibling evidence file.
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const startedAt = new Date().toISOString();
+const repository = execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim();
+const sourceRevision = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: repository, encoding: 'utf8' }).trim();
+assert.equal(sourceRevision, 'ae2dc42c5f815a730ca684a43d495ae4e8a6d4a9', 'This review receipt is scoped to ae2dc42.');
+const sources = ['public/route-drafts.mjs', 'public/sw.js', 'public/app.js', 'public/locations.mjs', 'public/mobile.mjs', 'public/navigation-journey-ui.mjs', 'scripts/app-updates-browser-check.mjs'];
+async function fingerprints() {
+  const result = {};
+  for (const source of sources) result[source] = createHash('sha256').update(await readFile(path.join(repository, source))).digest('hex');
+  return result;
+}
+const sourceHashesBefore = await fingerprints();
+const drafts = await import(pathToFileURL(path.join(repository, 'public/route-drafts.mjs')).href);
+
+// Model a browser that denies access to the storage getter itself, not only methods.
+const originalStorage = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+const storageActual = [];
+try {
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, get() { throw new DOMException('Synthetic storage access denied', 'SecurityError'); } });
+  const calls = [
+    ['readRoadDrafts', () => drafts.readRoadDrafts(), []],
+    ['saveRoadDraft', () => drafts.saveRoadDraft({}), false],
+    ['deleteRoadDraft', () => drafts.deleteRoadDraft('synthetic'), false],
+    ['clearRoadDrafts', () => drafts.clearRoadDrafts(), false],
+    ['updateRoadDraftProgress', () => drafts.updateRoadDraftProgress('synthetic', {}, {}, ''), false]
+  ];
+  for (const [api, invoke, expectedReturn] of calls) {
+    let actual;
+    try { actual = { returned: invoke(), threw: false }; }
+    catch (error) { actual = { threw: true, name: error.name, message: error.message }; }
+    storageActual.push({ api, expected: { threw: false, returned: expectedReturn }, actual });
+  }
+} finally {
+  if (originalStorage) Object.defineProperty(globalThis, 'localStorage', originalStorage);
+  else delete globalThis.localStorage;
+}
+assert.ok(storageActual.every(item => item.actual.threw && item.actual.name === 'SecurityError'));
+assert.deepEqual(Object.getOwnPropertyDescriptor(globalThis, 'localStorage'), originalStorage, 'Storage getter must be restored.');
+
+// Execute the actual service-worker fetch handlers with isolated synthetic IO.
+// An old active worker has its old HTML and modules cached, while a server has
+// published a new release and another client keeps the next worker waiting.
+const handlers = {}, calls = [];
+const oldCache = new Map([
+  ['https://synthetic.invalid/index.html', 'OLD RELEASE HTML'],
+  ['https://synthetic.invalid/app.js', 'OLD RELEASE JS']
+]);
+const sandbox = {
+  self: { location: { origin: 'https://synthetic.invalid' }, addEventListener(type, handler) { handlers[type] = handler; } },
+  URL, Response,
+  fetch: async request => {
+    calls.push({ operation: 'mock-fetch', url: request.url, mode: request.mode });
+    return new Response(request.mode === 'navigate' ? 'NEW RELEASE HTML' : 'NEW RELEASE JS');
+  },
+  caches: { match: async request => {
+    const url = typeof request === 'string' ? new URL(request, 'https://synthetic.invalid').href : request.url;
+    calls.push({ operation: 'mock-cache-match', url });
+    return oldCache.has(url) ? new Response(oldCache.get(url)) : undefined;
+  } }
+};
+vm.runInNewContext(await readFile(path.join(repository, 'public/sw.js'), 'utf8'), sandbox, { filename: 'public/sw.js' });
+const workerActual = {};
+for (const [kind, request] of [
+  ['navigationHtml', { method: 'GET', url: 'https://synthetic.invalid/', mode: 'navigate' }],
+  ['appModule', { method: 'GET', url: 'https://synthetic.invalid/app.js', mode: 'cors' }]
+]) {
+  let response;
+  handlers.fetch({ request, respondWith(value) { response = value; } });
+  workerActual[kind] = await (await response).text();
+}
+assert.deepEqual(workerActual, { navigationHtml: 'NEW RELEASE HTML', appModule: 'OLD RELEASE JS' });
+
+// All labels, locations and geometry below are synthetic public-landmark inputs.
+const snapshot = {
+  origin: { label: 'My location', coordinates: [2.2945, 48.8584], approximate: true, accuracyMeters: 1500 },
+  destination: { label: 'Synthetic destination', coordinates: [2.3364, 48.8606] },
+  stops: [], selectedRouteId: 'synthetic-road',
+  result: { dataMode: 'provider-reference', routes: [{ id: 'synthetic-road', distanceMeters: 1000, durationSeconds: 600,
+    geometry: { type: 'LineString', coordinates: [[2.2945, 48.8584], [2.3364, 48.8606]] } }] }
+};
+const savedOrigin = drafts.roadSnapshotForStorage(snapshot).origin;
+assert.deepEqual(savedOrigin, { label: 'My location', coordinates: [2.2945, 48.8584] });
+const sourceHashesAfter = await fingerprints();
+assert.deepEqual(sourceHashesAfter, sourceHashesBefore, 'Production sources must remain unchanged.');
+
+const report = {
+  schemaVersion: 1, status: 'THREE_ISSUES_REPRODUCED', sourceRevision, startedAt, completedAt: new Date().toISOString(),
+  scope: {
+    kind: 'Read-only dependency-free synthetic source review',
+    realProviderCalls: 0, realNetworkCalls: 0, deviceInteractions: 0,
+    productionEdits: false, productionDeployment: false,
+    limitations: 'Node source probes only. No served-browser incompatibility reproduction, physical-phone result, authentic GPS fix or production acceptance is claimed.'
+  },
+  toolchain: { node: process.version }, sourceHashesBefore, sourceHashesAfter, productionSourceUnchanged: true,
+  probes: [
+    { id: 'denied-storage-getter', status: 'REPRODUCED', evidence: ['public/route-drafts.mjs:65', 'public/route-drafts.mjs:71', 'public/route-drafts.mjs:75', 'public/route-drafts.mjs:78', 'public/app.js:340', 'public/app.js:856'],
+      trigger: 'Call road-draft default-storage APIs while the global localStorage getter throws SecurityError.',
+      expected: 'Storage access is guarded; reads return an empty list and mutations fail safely without throwing.',
+      actual: storageActual, globalRestored: true },
+    { id: 'mixed-shell-release', status: 'REPRODUCED', evidence: ['public/sw.js:11', 'public/sw.js:15', 'scripts/app-updates-browser-check.mjs:18'],
+      trigger: 'Dispatch navigation and app.js fetches to the actual active-worker handler with old cached shell bytes and new mock server bytes.',
+      expected: 'HTML and executable shell assets belong to one coherent release while a new worker waits.',
+      actual: workerActual, mockIo: calls,
+      qualification: 'Confirms release mixing in source dispatch. A rendered incompatibility between two genuinely different HTML/module releases remains a required acceptance test.' },
+    { id: 'saved-approximate-origin', status: 'REPRODUCED', evidence: ['public/mobile.mjs:47', 'public/locations.mjs:64', 'public/route-drafts.mjs:41'],
+      trigger: 'Serialize a valid road whose origin was acquired with declared 1,500-metre GPS uncertainty.',
+      expected: { approximate: true, accuracyMeters: 1500, meaning: 'Retained uncertainty remains explicitly historical; exact routing authority is not inferred.' },
+      actual: { inputOrigin: snapshot.origin, savedOrigin, approximateRetained: Object.hasOwn(savedOrigin, 'approximate'), accuracyRetained: Object.hasOwn(savedOrigin, 'accuracyMeters') },
+      qualification: 'Confirms metadata loss. Native/browser visible warning and corrected-pin flows were inspected in source, not exercised here.' }
+  ]
+};
+const output = path.join(path.dirname(fileURLToPath(import.meta.url)), 'mobile-review-reproduction.json');
+await writeFile(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
+console.log(JSON.stringify({ status: report.status, sourceRevision, output, productionSourceUnchanged: true, probes: report.probes.map(probe => ({ id: probe.id, status: probe.status })) }, null, 2));

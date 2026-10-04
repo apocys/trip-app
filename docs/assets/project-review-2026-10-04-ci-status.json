@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "sourceRevision": "ae2dc42c5f815a730ca684a43d495ae4e8a6d4a9",
+  "checkedAt": "2026-10-04T07:51:09.266428+00:00",
+  "command": "gh api 'repos/apocys/trip-app/actions/runs?per_page=3' --jq '{total_count, runs: [.workflow_runs[] | {id, head_sha, status, conclusion, created_at, html_url}]}'",
+  "exitCode": 0,
+  "result": {
+    "runs": [],
+    "total_count": 0
+  },
+  "scope": "Read-only workflow-run listing; no dispatch, account change, provider activation or deployment. No hosted CI run is established. Historical HTTP422 dispatch cause was not retested."
+}

@@ -1,0 +1,1 @@
+node --test --test-name-pattern='later reroute acquisition|one required dated window|malformed later road' tests/easy-trip-drafts.test.mjs

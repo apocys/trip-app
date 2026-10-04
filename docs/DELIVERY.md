@@ -1,3 +1,9 @@
+## Whole-project UI/UX and technical review — 4 October 2026
+
+Audited committed application `ae2dc42` and added a [full ordered 39-finding report](PROJECT-REVIEW-2026-10-04.md) plus the current [roadmap action queue](EXPERIENCE-ROADMAP.md). Existing R01–R30 IDs remain intact. R12/R14/R16/R17/R23 statuses now acknowledge delivered stages while retaining their unaccepted scope. README, capabilities, blindspots and the historical review link to the new assessment.
+
+Evidence: four platform source/loopback cases, three mobile/storage/update source reproductions, three passing targeted domain regressions, and an actual browser walkthrough of desktop/390×844 Easy using labelled synthetic suppliers. No current physical phone, authentic provider, live booking or deployment acceptance is claimed. All 554 executable fingerprints from the preceding 2,089-test/243-browser-group receipt match the audited committed source; the full gate was not rerun for this documentation-only change. Fresh lint (429 files), both TypeScript projects and document/evidence checks pass. Read-only GitHub listing returns zero workflow runs; no hosted pass is inferred. [Retained byte lineage](assets/project-review-2026-10-04-lineage.json). Owned tab/server closed and viewport restored. No implementation changes, dependencies, accounts or production writes.
+
 ## Keep restaurant quotas spent across restart — 4 October 2026
 
 Production restaurant discovery now shares the existing private attempt ledger. Positive daily/monthly caps and usable state are required before dispatch; failure, timeout and oversized replies stay counted. The effective daily ceiling is 38 conservative response reservations. Development discovery keeps its existing process-local reference behavior. Cache/coalescing, source timestamps and empty unavailable results remain intact; no dependency or account activation is added.

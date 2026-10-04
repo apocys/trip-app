@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "sourceRevision": "ae2dc42c5f815a730ca684a43d495ae4e8a6d4a9",
+  "recordedAt": "2026-10-04T07:46:06.955787+00:00",
+  "scope": "Documentation-only independent review; retained exact evidence, no production fixes or deployment.",
+  "findingCount": 39,
+  "productionAccepted": false,
+  "fullReleaseRerun": false,
+  "precedingRelease": {
+    "receipt": "docs/assets/restaurant-budget-release-verification.json",
+    "recordedRevision": "90b1dd6556b2954b7590f67eb65c8bb1da686ad6",
+    "recordedDirty": true,
+    "all554RecordedExecutableFingerprintsMatchReviewedRevision": true
+  },
+  "artifacts": [
+    {
+      "originalPath": "work/review-oct4-platform/verification.json",
+      "retainedPath": "docs/assets/project-review-2026-10-04-platform.json",
+      "sha256": "594c1201e01ab5c9948005a0971755e75f8d0b0e6067298621ba043c564f3f43",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/review-oct4-platform/probe.mjs",
+      "retainedPath": "docs/assets/project-review-2026-10-04-platform-probe.txt",
+      "sha256": "15dae22750888ad2ad56cc7a26ad9ec5218ba510e898dcd8696d5ec2475024f8",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/review-oct4-mobile/mobile-review-reproduction.json",
+      "retainedPath": "docs/assets/project-review-2026-10-04-mobile.json",
+      "sha256": "08bb3872337c1e2b64c4a352a1663479db33ddb8dd9f22f12b9617aea777056f",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/review-oct4-mobile/probe.mjs",
+      "retainedPath": "docs/assets/project-review-2026-10-04-mobile-probe.txt",
+      "sha256": "4c1c25ed577dc506df0a7c761252511b191b53cac62ed6b37359dcbe39efe221",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/review-oct4-domain/domain-review-evidence.json",
+      "retainedPath": "docs/assets/project-review-2026-10-04-domain.json",
+      "sha256": "a00d50d8c7e5aa05ec444beff0888f82e5c1fe7f5fde89ce8e3d68e717df6483",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/review-oct4-domain/targeted-regressions.log",
+      "retainedPath": "docs/assets/project-review-2026-10-04-domain-regressions.log",
+      "sha256": "22606050911c38b6ea86ad866f181c2199018bdc5217af1bae28e6441f0f7d95",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/review-oct4-domain/targeted-regressions-command.txt",
+      "retainedPath": "docs/assets/project-review-2026-10-04-domain-command.txt",
+      "sha256": "5f05bdec293b1d50bc71ae1751d5641393197901f31bc561bd8ca97c2b6e9e42",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/review-oct4-ui.json",
+      "retainedPath": "docs/assets/project-review-2026-10-04-ui.json",
+      "sha256": "03e11784926c051183f50fa1a0fbf07122b2e72c54485b1ac4d4c22d4c50f4ba",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/review-oct4-easy-missing-inputs.png",
+      "retainedPath": "docs/assets/project-review-2026-10-04-easy-inputs.png",
+      "sha256": "0865dc8cbf612c88017f7fc7463b72e474aed377e5af777f24545a789b30a731",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/review-oct4-phone-result-final.png",
+      "retainedPath": "docs/assets/project-review-2026-10-04-phone-choices.png",
+      "sha256": "86fabd328b457b0989a5d88ac6753da2008542395a8c475e8cf420a491484e52",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/review-oct4-ci-status.json",
+      "retainedPath": "docs/assets/project-review-2026-10-04-ci-status.json",
+      "sha256": "dd3e2dc1467180b976921d0174c75c46f0ed2916c9c22b24e393f77c79f88236",
+      "byteExact": true
+    }
+  ],
+  "excluded": [
+    "work/review-oct4-phone-result.png: viewport had not settled"
+  ],
+  "cleanup": {
+    "ownedBrowserTabClosed": true,
+    "viewportOverrideReset": true,
+    "ownedFixtureServerStopped": true
+  },
+  "documentationChecks": {
+    "lint": {
+      "status": "pass",
+      "files": 429
+    },
+    "typecheck": {
+      "status": "pass",
+      "projects": [
+        "jsconfig.json",
+        "jsconfig.sw.json"
+      ],
+      "typescript": "6.0.3",
+      "nodeTypes": "26.4.1",
+      "compilerSha256": "2cffde0b8c6760dfb0b5b0382bbb7e00ba6a8b2d981b9205b256a700a481d983",
+      "initialInvocation": "Missing environment pointers; resolved using existing compiler/types, no installation"
+    },
+    "localLinksAndJson": "pass",
+    "queueAndAnchors": "39 findings, ordered identically, 30 parent IDs preserved",
+    "retainedArtifactHashes": "11 byte-exact files",
+    "unchangedExecutableFingerprints": 554
+  }
+}

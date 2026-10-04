@@ -1,5 +1,7 @@
 # Whole-project review — 3 October 2026
 
+**Historical assessment:** subsequent guided, itinerary, Recheck, next-stop, native text and persistent-quota stages are audited in the [4 October review](PROJECT-REVIEW-2026-10-04.md). Its ranked queue is current. Original evidence counts and absence-of-implementation findings below describe the earlier checkpoint; notably the reproducible gate and CI workflow now exist.
+
 **Approved decision, 3 October 2026:** keep the product direction; shift delivery focus to a simple complete traveller journey, authentic data and a bounded real-world pilot. The user approved this review and resumed implementation. The [capability matrix](CAPABILITIES.md) now records current scope and evidence. Approval does not establish live-provider, signed-release or production acceptance.
 
 Assessed source checkpoint: `8f7deb3be27afdb8e6a3a6aee3827e715e3712e6` on `main`. This is a product/UX/delivery assessment based on current source, retained verification receipts, a fresh current-preview desktop inspection and read-only checks. No new novice-user study, authentic paid-provider trial, physical-device journey, load test or deployment was performed. Priority and expected usability effects are judgments, not measured user outcomes.
