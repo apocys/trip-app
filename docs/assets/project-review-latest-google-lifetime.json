@@ -1,0 +1,42 @@
+{
+  "testOnly": true,
+  "noExternalCalls": true,
+  "cases": [
+    {
+      "operation": "prepare",
+      "timing": "pre-abort",
+      "signalAborted": true,
+      "resultStatus": "ready",
+      "frameIssued": true,
+      "bindingIssued": false,
+      "error": null
+    },
+    {
+      "operation": "prepare",
+      "timing": "after-file-read",
+      "signalAborted": true,
+      "resultStatus": "ready",
+      "frameIssued": true,
+      "bindingIssued": false,
+      "error": null
+    },
+    {
+      "operation": "consume",
+      "timing": "pre-abort",
+      "signalAborted": true,
+      "resultStatus": null,
+      "frameIssued": false,
+      "bindingIssued": true,
+      "error": null
+    },
+    {
+      "operation": "consume",
+      "timing": "after-file-read",
+      "signalAborted": true,
+      "resultStatus": null,
+      "frameIssued": false,
+      "bindingIssued": true,
+      "error": null
+    }
+  ]
+}

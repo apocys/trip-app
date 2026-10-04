@@ -1,0 +1,26 @@
+{
+  "charging": {
+    "calls": 1,
+    "fromCache": true,
+    "coordinates": [
+      9,
+      45.764
+    ],
+    "connectors": [
+      "ccs",
+      "type2"
+    ]
+  },
+  "fuel": {
+    "calls": 1,
+    "fromCache": true,
+    "coordinates": {
+      "lat": 45.764,
+      "lon": 9
+    },
+    "services": [
+      "Toilets",
+      "Invented"
+    ]
+  }
+}

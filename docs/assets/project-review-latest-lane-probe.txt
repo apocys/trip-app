@@ -1,0 +1,9 @@
+import {createGeographyProvider} from '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/server/geography.mjs';
+const lanes={geocode:{active:false,lastStart:-Infinity},route:{active:false,lastStart:-Infinity}};
+let checks=0,fetches=0,time=5000;
+const provider=createGeographyProvider({env:{},lanes,now:()=>time,fetchImpl:async()=>{fetches++;return Response.json({type:'FeatureCollection',features:[]});}});
+const observations=[];
+try{await provider.geocode('Lyon centre',{check:()=>{checks++;if(checks===3)throw new Error('source expired at dispatch boundary');}});}catch(error){observations.push({event:'expired',error:error.message,checks,lane:structuredClone(lanes.geocode),fetches});}
+time=10000;
+const retry=await provider.geocode('Paris centre');observations.push({event:'fresh unrelated retry',status:retry.status,lane:structuredClone(lanes.geocode),fetches});
+console.log(JSON.stringify({observations},null,2));

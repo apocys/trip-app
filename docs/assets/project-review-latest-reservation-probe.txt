@@ -1,0 +1,34 @@
+/** TEST ONLY: owned loopback/headless, synthetic stay, no upstream/device/booking calls. */
+import {createServer} from 'node:http';
+import {readFile,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+const repository='/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app';
+const {createApp}=await import(pathToFileURL(path.join(repository,'server/app.mjs')).href);
+const {chromium}=await import('/Users/apocys/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs');
+const root=path.join(repository,'public'),outputs={scope:'Isolated actual served trip-stops-ui module at 390px; full-planner acceptance remains open; no live supplier, GPS, device or booking acceptance',checkedAt:new Date().toISOString(),cases:[],errors:[],calls:[],externalRequestsBlocked:0};
+outputs.sourceHashes=Object.fromEntries(await Promise.all(['public/trip-stops-ui.mjs','public/trip-stops.mjs','public/trip-stops-i18n.mjs','public/app.js'].map(async file=>[file,createHash('sha256').update(await readFile(path.join(repository,file))).digest('hex')])));
+const isolated=createServer(async(req,res)=>{try{const pathname=new URL(req.url,'http://owned').pathname;if(pathname==='/'){res.setHeader('content-type','text/html');res.end('<div id="stops"></div>');return;}const file=path.resolve(root,'.'+pathname);if(!file.startsWith(root+'/'))throw Error();res.setHeader('content-type',file.endsWith('.mjs')?'text/javascript':'text/plain');res.end(await readFile(file));}catch{res.writeHead(404);res.end();}});
+const browser=await chromium.launch({headless:true});
+async function listen(server){await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));return `http://127.0.0.1:${server.address().port}`;}
+async function capture(page,prefix){return {fields:await page.locator('[data-trip-stay-field]').evaluateAll(nodes=>nodes.map(n=>[n.dataset.tripStayField,n.value])),editorExists:await page.locator('[data-trip-stay-details]').count(),cardText:await page.locator('[data-trip-stop-id="hotel"],.trip-stop-card').first().textContent(),focus:await page.evaluate(()=>document.activeElement.tagName),screenshot:prefix};}
+async function editAndConfirm(page,scope){
+ await page.locator('[data-trip-stay-details]').evaluate(n=>n.open=true);
+ await page.locator('[data-trip-stay-field="checkin"]').fill('2026-10-08');await page.locator('[data-trip-stay-field="checkout"]').fill('2026-10-09');await page.locator('[data-trip-stay-field="adults"]').selectOption('3');
+ const before=await capture(page,`/tmp/trip-review-reservation-${scope}-before.png`);await page.screenshot({path:before.screenshot});
+ await page.locator('[data-trip-stop-reservation]').check();
+ const confirmed=await capture(page,`/tmp/trip-review-reservation-${scope}-confirmed.png`);await page.screenshot({path:confirmed.screenshot});
+ const model=scope==='isolated'?await page.evaluate(()=>globalThis.testStops.getStops()[0]):null;
+ page.on('dialog',dialog=>dialog.accept());await page.locator('[data-trip-stop-reservation]').uncheck();
+ await page.locator('[data-trip-stay-details]').evaluate(n=>n.open=true);
+ const reopened=await capture(page,`/tmp/trip-review-reservation-${scope}-reopened.png`);await page.screenshot({path:reopened.screenshot});
+ outputs.cases.push({scope,before,confirmed,model,reopened});
+}
+try{
+ const base=await listen(isolated),page=await browser.newPage({viewport:{width:390,height:844}});page.on('pageerror',error=>outputs.errors.push(error.message));await page.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());await page.goto(base);
+ await page.evaluate(async()=>{const {createTripStops}=await import('/trip-stops-ui.mjs');const {tripStopsMessages}=await import('/trip-stops-i18n.mjs');globalThis.testStops=createTripStops({container:document.querySelector('#stops'),t:key=>tripStopsMessages.en[key]??key,getLanguage:()=> 'en',getParty:()=>({adults:2,children:0,rooms:1}),getDepartureDate:()=> '2026-10-06',onChange:()=>{},onFeedback:()=>{}});globalThis.testStops.setStops([{id:'hotel',point:{label:'TEST ONLY hotel entrance',coordinates:[2.35,48.85]},kind:'stay',reservation:'planned',checkin:'2026-10-06',checkout:'2026-10-07',party:{adults:2,children:0,rooms:1},phone:'+33123456789',sourceUrl:null}]);document.querySelector('[data-trip-stops-panel]').open=true;});
+ await editAndConfirm(page,'isolated');
+ outputs.contactCases={phoneOnlyVisible:await page.locator('a[href^="tel:"]').count()};await page.evaluate(()=>{const stop=globalThis.testStops.getStops()[0];globalThis.testStops.setStops([{...stop,phone:null,sourceUrl:'https://example.com/test-only-hotel'}]);});outputs.contactCases.sourceOnlyVisible=await page.locator('a[href="https://example.com/test-only-hotel"]').count();await page.close();
+ outputs.status='reproduced';
+}catch(error){outputs.status='probe-failed';outputs.error=String(error);process.exitCode=1;}finally{await browser.close();for(const server of [isolated]){server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}await writeFile('/tmp/trip-review-reservation-probe.json',JSON.stringify(outputs,null,2)+'\n');console.log(JSON.stringify(outputs,null,2));}

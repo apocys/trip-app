@@ -1,0 +1,22 @@
+import {mkdtemp,chmod,writeFile,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+const {createGoogleVenues}=await import(pathToFileURL(path.join(process.argv[2],'server/google-venues.mjs')));
+const at=Date.parse('2026-10-04T12:00:00.000Z');
+const venue={namespace:'restaurant-osm',id:'TEST_ONLY_review',name:'TEST ONLY Restaurant',address:'TEST ONLY street',coordinates:[2.35,48.85]};
+const directory=await mkdtemp(path.join(tmpdir(),'trip-review-google-'));await chmod(directory,0o700);
+const filename=path.join(directory,'venues.json');await writeFile(filename,JSON.stringify({version:1,venues:[{...venue,placeId:'TEST_ONLY_place',verifiedAt:new Date(at).toISOString()}]}),{mode:0o600});
+const env={TRIP_GOOGLE_VENUES_ENABLED:'true',TRIP_GOOGLE_VENUES_APPROVED:'true',TRIP_GOOGLE_BROWSER_KEY:'AIza'+'A'.repeat(35),TRIP_GOOGLE_VENUE_MAPPINGS_FILE:filename};
+const cases=[];
+try {
+ for(const operation of ['prepare','consume'])for(const timing of ['pre-abort','after-file-read']){
+  const controller=new AbortController();let calls=0,armed=false;
+  const provider=createGoogleVenues({env,now:()=>{if(armed&&++calls===2&&timing==='after-file-read')controller.abort();return at;}});
+  const token=operation==='consume'?(await provider.prepare(venue)).frameToken:null;
+  armed=true;if(timing==='pre-abort')controller.abort();
+  let result,error=null;try{result=await(operation==='prepare'?provider.prepare(venue,{signal:controller.signal}):provider.consume(token,{signal:controller.signal}));}catch(e){error=e.name;}
+  cases.push({operation,timing,signalAborted:controller.signal.aborted,resultStatus:result?.status??null,frameIssued:Boolean(result?.frameToken),bindingIssued:Boolean(result?.placeId),error});
+ }
+ console.log(JSON.stringify({testOnly:true,noExternalCalls:true,cases},null,2));
+}finally{await rm(directory,{recursive:true,force:true});}

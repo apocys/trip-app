@@ -1,0 +1,2115 @@
+diff --git a/server/app.mjs b/server/app.mjs
+index b48b75e..2b40fe7 100644
+--- a/server/app.mjs
++++ b/server/app.mjs
+@@ -1,3 +1,4 @@
++import {checkRequest} from './request-lifetime.mjs';
+ import {createGoogleVenues} from './google-venues.mjs';
+ import {googleVenuePage} from './google-venue-page.mjs';
+ import http from 'node:http';
+@@ -68,7 +69,7 @@ async function loadPlaces(routeId) {
+   return Array.isArray(places) ? places.filter(place => !place.routeIds || place.routeIds.includes(routeId)) : [];
+ }
+ 
+-export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider = createFuelProvider(), placesProvider = loadPlaces, geographyProvider = /** @type {{geocode:(value:any)=>Promise<any>, route:(value:any)=>Promise<any>, reverse?:(value:any)=>Promise<any>, capabilities?:()=>any}|null} */ (null), chargingProvider = createChargingProvider(), env = process.env, now = () => Date.now(), apiLimit = env.NODE_ENV === 'production' ? 60 : 240, liveServices = /** @type {ReturnType<typeof createLiveTripServices>|null} */ (null),vehicleCatalog=createEvVehicleCatalog({env,now}) } = {}) {
++export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider = createFuelProvider(), placesProvider = loadPlaces, geographyProvider = /** @type {{geocode:(value:any,options?:any)=>Promise<any>, route:(value:any,options?:any)=>Promise<any>, reverse?:(value:any,options?:any)=>Promise<any>, capabilities?:()=>any}|null} */ (null), chargingProvider = createChargingProvider(), env = process.env, now = () => Date.now(), apiLimit = env.NODE_ENV === 'production' ? 60 : 240, liveServices = /** @type {ReturnType<typeof createLiveTripServices>|null} */ (null),vehicleCatalog=createEvVehicleCatalog({env,now}) } = {}) {
+   liveServices ??= createLiveTripServices({env,now,vehicleCatalog});
+   geographyProvider ??= createGeographyProvider({env,now,budget:liveServices.budget});
+   const clients = new Map();
+@@ -91,7 +92,12 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider
+   };
+   const server = http.createServer(async (req, res) => {
+     securityHeaders(res, production, imageOrigins);
++    const lifetime=new AbortController(),options={signal:lifetime.signal};
++    const disconnected=()=>{if(!res.writableEnded)lifetime.abort();};
++    res.once('close',disconnected);req.once('aborted',disconnected);
++    if(res.destroyed||req.aborted)lifetime.abort();
+     try {
++      checkRequest(options);
+       if (!req.url || req.url.length > 2048) return fail(res, 414, 'URL_TOO_LONG', 'The request URL is too long.');
+       let rawPath;
+       try { rawPath = decodeURIComponent(req.url.split('?')[0]); }
+@@ -134,15 +140,15 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider
+       if(url.pathname==='/api/ev/vehicles') {
+         if(req.method!=='GET')return fail(res,405,'METHOD_NOT_ALLOWED','Use GET for the vehicle list.');
+         if(url.search)return fail(res,400,'INVALID_PROVIDER_REQUEST','The vehicle list does not accept parameters.');
+-        return json(res,200,await vehicleCatalog.query());
++        const result=await vehicleCatalog.query(options);checkRequest(options);return json(res,200,result);
+       }
+       if(url.pathname==='/api/fuel-corridor') {
+         if(req.method!=='POST')return fail(res,405,'METHOD_NOT_ALLOWED','Use POST for a road fuel search.');
+         if(url.search)return fail(res,400,'INVALID_PROVIDER_REQUEST','Road fuel searches do not accept URL parameters.');
+         if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']??''))return fail(res,415,'JSON_REQUIRED','Send this request as application/json.');
+         const input=await body(req),controller=new AbortController(),cancelled=()=>{if(!res.writableEnded)controller.abort();};
+-        res.once('close',cancelled);
+-        try{const result=await liveServices.fuelCorridor(input,{queryFuel:(search,fuel)=>fuelProvider.query(search,fuel),signal:controller.signal});if(!controller.signal.aborted)return json(res,200,result);return;}
++        res.once('close',cancelled);if(res.destroyed||req.aborted)controller.abort();
++        try{const result=await liveServices.fuelCorridor(input,{queryFuel:(search,fuel,queryOptions)=>fuelProvider.query(search,fuel,queryOptions),signal:controller.signal});if(!controller.signal.aborted)return json(res,200,result);return;}
+         finally{res.removeListener('close',cancelled);}
+       }
+       if(url.pathname==='/api/charging-corridor') {
+@@ -150,8 +156,8 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider
+         if(url.search)return fail(res,400,'INVALID_PROVIDER_REQUEST','Road charging searches do not accept URL parameters.');
+         if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']??''))return fail(res,415,'JSON_REQUIRED','Send this request as application/json.');
+         const input=await body(req),controller=new AbortController(),cancelled=()=>{if(!res.writableEnded)controller.abort();};
+-        res.once('close',cancelled);
+-        try{const result=await liveServices.chargingCorridor(input,{queryCharging:search=>chargingProvider.query(search),signal:controller.signal});if(!controller.signal.aborted)return json(res,200,result);return;}
++        res.once('close',cancelled);if(res.destroyed||req.aborted)controller.abort();
++        try{const result=await liveServices.chargingCorridor(input,{queryCharging:(search,queryOptions)=>chargingProvider.query(search,queryOptions),signal:controller.signal});if(!controller.signal.aborted)return json(res,200,result);return;}
+         finally{res.removeListener('close',cancelled);}
+       }
+       if(['/api/fuel-detours','/api/stay-detours','/api/break-detours','/api/charging-detours'].includes(url.pathname)) {
+@@ -160,9 +166,9 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider
+         if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']??''))return fail(res,415,'JSON_REQUIRED','Send this request as application/json.');
+         const input=await body(req),controller=new AbortController();
+         const cancelled=()=>{if(!res.writableEnded)controller.abort();};
+-        res.once('close',cancelled);
++        res.once('close',cancelled);if(res.destroyed||req.aborted)controller.abort();
+         try {
+-          const result=await (url.pathname==='/api/charging-detours'?liveServices.chargingDetours:url.pathname==='/api/stay-detours'?liveServices.stayDetours:url.pathname==='/api/break-detours'?liveServices.breakDetours:liveServices.fuelDetours)(input,{route:value=>geographyProvider.route(value),signal:controller.signal});
++          const result=await (url.pathname==='/api/charging-detours'?liveServices.chargingDetours:url.pathname==='/api/stay-detours'?liveServices.stayDetours:url.pathname==='/api/break-detours'?liveServices.breakDetours:liveServices.fuelDetours)(input,{route:(value,queryOptions)=>geographyProvider.route(value,queryOptions),signal:controller.signal});
+           if(!controller.signal.aborted)return json(res,200,result);
+           return;
+         } finally {res.removeListener('close',cancelled);}
+@@ -172,7 +178,7 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider
+         if(url.search)return fail(res,400,'INVALID_PROVIDER_REQUEST','Comparison requests do not accept URL parameters.');
+         if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']??''))return fail(res,415,'JSON_REQUIRED','Send this request as application/json.');
+         const input=await body(req,url.pathname==='/api/itinerary-search'?262144:65536),controller=new AbortController(),cancelled=()=>{if(!res.writableEnded)controller.abort();};
+-        res.once('close',cancelled);
++        res.once('close',cancelled);if(res.destroyed||req.aborted)controller.abort();
+         try{const result=await (url.pathname==='/api/itinerary-search'?liveServices.itinerarySearch:liveServices.itineraryComparison)(input,{signal:controller.signal});if(!controller.signal.aborted)return json(res,200,result);return;}
+         finally{res.removeListener('close',cancelled);}
+       }
+@@ -181,7 +187,7 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider
+         if(url.search)return fail(res,400,'INVALID_PROVIDER_REQUEST','Meal window searches do not accept URL parameters.');
+         if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']??''))return fail(res,415,'JSON_REQUIRED','Send this request as application/json.');
+         const input=await body(req),controller=new AbortController(),cancelled=()=>{if(!res.writableEnded)controller.abort();};
+-        res.once('close',cancelled);
++        res.once('close',cancelled);if(res.destroyed||req.aborted)controller.abort();
+         try{const result=await liveServices.mealCorridor(input,{signal:controller.signal});if(!controller.signal.aborted)return json(res,200,result);return;}
+         finally{res.removeListener('close',cancelled);}
+       }
+@@ -192,8 +198,8 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider
+         const origin=req.headers.origin;
+         if(origin&&origin!==`http://${req.headers.host}`&&origin!==`https://${req.headers.host}`)return fail(res,403,'ORIGIN_NOT_ALLOWED','This origin cannot search trip points.');
+         const input=await body(req);
+-        const result=await (url.pathname==='/api/meal-areas'?liveServices.mealAreas:url.pathname==='/api/meal-restaurants/search'?liveServices.mealRestaurantSearch:liveServices.restaurantSearch)(input);
+-        return json(res,200,result);
++        const result=await (url.pathname==='/api/meal-areas'?liveServices.mealAreas:url.pathname==='/api/meal-restaurants/search'?liveServices.mealRestaurantSearch:liveServices.restaurantSearch)(input,options);
++        checkRequest(options);return json(res,200,result);
+       }
+       if (['/api/hotels/search','/api/hotels/detail','/api/trip-estimates','/api/trip-stops','/api/ev/session-estimates','/api/ev/arrival-preview','/api/energy-trip','/api/journey-trip','/api/fuel-purchase-plan'].includes(url.pathname)) {
+         if(req.method!=='POST')return fail(res,405,'METHOD_NOT_ALLOWED','Use POST for this provider request.');
+@@ -201,9 +207,10 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider
+         if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']??''))return fail(res,415,'JSON_REQUIRED','Send this request as application/json.');
+         const input=await body(req);
+         try {
+-          const result=url.pathname==='/api/ev/arrival-preview'?liveServices.evArrival(input):url.pathname==='/api/fuel-purchase-plan'?liveServices.fuelPurchasePlan(input):url.pathname==='/api/journey-trip'?liveServices.journeyTrip(input):url.pathname==='/api/energy-trip'?liveServices.energyTrip(input):url.pathname==='/api/trip-estimates'?await liveServices.estimate(input):url.pathname==='/api/trip-stops'?liveServices.stops(input):url.pathname==='/api/ev/session-estimates'?await liveServices.evEstimate(input):url.pathname==='/api/hotels/detail'?await liveServices.hotelDetail(input):await liveServices.hotelSearch(input);
+-          return json(res,200,result);
++          const result=url.pathname==='/api/ev/arrival-preview'?liveServices.evArrival(input):url.pathname==='/api/fuel-purchase-plan'?liveServices.fuelPurchasePlan(input):url.pathname==='/api/journey-trip'?liveServices.journeyTrip(input):url.pathname==='/api/energy-trip'?liveServices.energyTrip(input):url.pathname==='/api/trip-estimates'?await liveServices.estimate(input,options):url.pathname==='/api/trip-stops'?liveServices.stops(input):url.pathname==='/api/ev/session-estimates'?await liveServices.evEstimate(input,options):url.pathname==='/api/hotels/detail'?await liveServices.hotelDetail(input,options):await liveServices.hotelSearch(input,options);
++          checkRequest(options);return json(res,200,result);
+         } catch(error) {
++          if(options.signal.aborted)return;
+           if(error instanceof RequestError)throw error;
+           return fail(res,400,'INVALID_PROVIDER_REQUEST','Check the dates, party, location and estimate inputs.');
+         }
+@@ -220,7 +227,8 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider
+         if (req.method !== 'GET') return fail(res, 405, 'METHOD_NOT_ALLOWED', 'Use GET to search for a location.');
+         if ([...url.searchParams.keys()].some(key => key !== 'q') || url.searchParams.getAll('q').length !== 1) return fail(res, 400, 'INVALID_QUERY', 'Send one address or place query using q.');
+         const query = validateGeocodeQuery(url.searchParams.get('q'));
+-        const result = await geographyProvider.geocode(query);
++        const result = await geographyProvider.geocode(query,options);
++        checkRequest(options);
+         if (result.status === 'busy') res.setHeader('Retry-After', '1');
+         return json(res, 200, result);
+       }
+@@ -228,7 +236,8 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider
+         if (req.method !== 'GET') return fail(res, 405, 'METHOD_NOT_ALLOWED', 'Use GET to identify a map point.');
+         if ([...url.searchParams.keys()].some(key => !['lon', 'lat'].includes(key)) || ['lon', 'lat'].some(key => url.searchParams.getAll(key).length !== 1)) return fail(res, 400, 'INVALID_QUERY', 'Send one longitude and latitude.');
+         const coordinates = validateReverseQuery(url.searchParams.get('lon'), url.searchParams.get('lat'));
+-        const result = await geographyProvider.reverse(coordinates);
++        const result = await geographyProvider.reverse(coordinates,options);
++        checkRequest(options);
+         if (result.status === 'busy') res.setHeader('Retry-After', '1');
+         return json(res, 200, result);
+       }
+@@ -239,7 +248,8 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider
+         const origin = req.headers.origin;
+         if (origin && origin !== `http://${req.headers.host}` && origin !== `https://${req.headers.host}`) return fail(res, 403, 'ORIGIN_NOT_ALLOWED', 'This origin cannot submit a route.');
+         const input = validateRouteRequest(await body(req));
+-        const result = await geographyProvider.route(input);
++        const result = await geographyProvider.route(input,options);
++        checkRequest(options);
+         if (result.status === 'busy') res.setHeader('Retry-After', '1');
+         return json(res, 200, liveServices.register(result,input));
+       }
+@@ -249,7 +259,8 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider
+         const numeric=value=>typeof value==='string' && /^[+-]?\d{1,3}(?:\.\d{1,12})?$/.test(value);
+         const lon=url.searchParams.get('lon'),lat=url.searchParams.get('lat'),radius=url.searchParams.get('radiusKm')??'10';
+         if(![lon,lat,radius].every(numeric)||Math.abs(Number(lon))>180||Math.abs(Number(lat))>90||Number(radius)<1||Number(radius)>25)return fail(res,400,'INVALID_QUERY','Use valid coordinates and radiusKm from 1 to 25.');
+-        const result=await chargingProvider.query({coordinates:[Number(lon),Number(lat)],radiusKm:Number(radius)});
++        const result=await chargingProvider.query({coordinates:[Number(lon),Number(lat)],radiusKm:Number(radius)},options);
++        checkRequest(options);
+         if(result.status==='busy')res.setHeader('Retry-After','1');
+         return json(res,200,liveServices.registerCharging(result));
+       }
+@@ -258,7 +269,8 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider
+         let input;
+         try { input = parseFuelSearch(url.searchParams); }
+         catch { return fail(res, 400, 'INVALID_QUERY', 'Choose a supported city or one longitude, latitude and optional radiusKm from 1 to 25, with a supported fuel grade.'); }
+-        return json(res, 200, liveServices.registerFuel(await fuelProvider.query(input.search,input.fuel),input.search));
++        const result=await fuelProvider.query(input.search,input.fuel,options);checkRequest(options);
++        return json(res,200,liveServices.registerFuel(result,input.search));
+       }
+       if (url.pathname === '/api/places') {
+         if (req.method !== 'GET') return fail(res, 405, 'METHOD_NOT_ALLOWED', 'Use GET for the contact directory.');
+@@ -287,11 +299,11 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider
+       res.writeHead(200, { 'Content-Type': mime, 'Cache-Control': 'no-cache', 'Content-Length': file.length });
+       res.end(req.method === 'HEAD' ? undefined : file);
+     } catch (error) {
+-      if (res.writableEnded) return;
++      if (res.writableEnded||res.destroyed||options.signal.aborted) return;
+       if (error instanceof RequestError) return fail(res, error.code === 'BODY_TOO_LARGE' ? 413 : 400, error.code, error.message, error.fields);
+       // Do not leak filesystem paths, tokens, provider responses, or stack traces.
+       return fail(res, 500, 'REQUEST_FAILED', 'This request could not be completed. Try again.');
+-    }
++    } finally {res.removeListener('close',disconnected);req.removeListener('aborted',disconnected);}
+   });
+   server.maxHeadersCount = 60;
+   server.keepAliveTimeout = 5000;
+diff --git a/server/break-detours.mjs b/server/break-detours.mjs
+index 1423f0f..bdb3e4f 100644
+--- a/server/break-detours.mjs
++++ b/server/break-detours.mjs
+@@ -6,8 +6,8 @@ export const validateBreakDetourInput=validateStayDetourInput;
+ /** Compares caller-confirmed break addresses without assigning services or entrance access. */
+ export function createBreakDetourService({now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null)}={}) {
+   const roads=createStayDetourService({now,getRouteEntry});
+-  async function breakDetours(input,{route=/** @type {((input:any)=>Promise<any>)|null} */(null),signal=/** @type {AbortSignal|null} */(null)}={}) {
+-    const result=await roads.stayDetours(input,{route,signal});
++  async function breakDetours(input,{route=/** @type {((input:any,options?:any)=>Promise<any>)|null} */(null),signal=/** @type {AbortSignal|null} */(null),check=/** @type {(()=>void)|null} */(null)}={}) {
++    const result=await roads.stayDetours(input,{route,signal,check});
+     return {...result,results:result.results.map(row=>{
+       if(row.status!=='ready')return row;
+       const {drivingBeforeStaySeconds,drivingAfterStaySeconds,...rest}=row;
+diff --git a/server/charging-corridor.mjs b/server/charging-corridor.mjs
+index 81e41f7..e3731a1 100644
+--- a/server/charging-corridor.mjs
++++ b/server/charging-corridor.mjs
+@@ -1,3 +1,4 @@
++import {checkRequest} from './request-lifetime.mjs';
+ import {RequestError} from '../shared/planner.mjs';
+ import {geometry,anchors,nearest,vector,angle,R} from '../shared/road-areas.mjs';
+ import {CHARGING_SOURCE,DYNAMIC_CHARGING_SOURCE} from './charging.mjs';
+@@ -45,12 +46,13 @@ export function createChargingCorridorService({now=()=>Date.now(),getRouteEntry,
+       lastStart=wallNow();return true;
+     }finally{release();}
+   }
+-  async function chargingCorridor(input,{queryCharging=/** @type {((search:any)=>Promise<any>)|null} */(null),signal=/** @type {AbortSignal|null} */(null)}={}) {
++  async function chargingCorridor(input,{queryCharging=/** @type {((search:any,options?:any)=>Promise<any>)|null} */(null),signal=/** @type {AbortSignal|null} */(null),check=/** @type {(()=>void)|null} */(null)}={}) {
+     if(!input||typeof input!=='object'||Array.isArray(input)||![Object.prototype,null].includes(Object.getPrototypeOf(input))||Reflect.ownKeys(input).length!==2||Reflect.ownKeys(input).some(key=>!['quoteToken','routeId'].includes(String(key)))||!token(input.quoteToken)||typeof input.routeId!=='string'||input.routeId.length<3||input.routeId.length>100)fail('Choose a current road before searching for charging along it.');
+-    const entry=getRouteEntry(input),route=entry?.routes?.find(value=>value?.id===input.routeId);
++    const entry=structuredClone(getRouteEntry(input)),route=entry?.routes?.find(value=>value?.id===input.routeId);
+     const current=()=>Number.isFinite(now())&&entry?.expiresAt>now()&&validRoadResult(entry.result,entry.request,now());
+     if(!entry?.request||!current()||!validRoad(route,2+(entry.request.waypoints??[]).length)||Array.from(route.geometry.coordinates).some(point=>!validCoordinates(point))||!orderedGeometry(route.geometry.coordinates,entry.request))fail('Recheck a precise source-backed road before searching along it.');
+     if(typeof queryCharging!=='function')fail('Connect the reported charging directory before searching along the road.');
++    const checkpoint=()=>{checkRequest({signal,check});if(!current())fail('The road preview expired during the charging search.');};
+     const road=geometry(route.geometry.coordinates),samples=anchors(road);
+     const base={searchMode:'corridor',scope:'sampled-road-areas',sortScope:'route-progress',coverageComplete:false,sourceUrl:CHARGING_SOURCE,routeId:input.routeId,routeReachability:'unknown',stationAccess:'unverified',maxStations:12,stations:[],queryCount:0,sampledAreas:[],fetchedAt:null,truncated:null,disclosure:'Three sampled road areas at most. Approximate road proximity only; coverage, legal station access, arrival occupancy, compatibility, charging duration and whole-trip savings are unverified.'};
+     if(active>=2)return {...base,status:'unavailable',reason:'busy'};
+@@ -59,13 +61,13 @@ export function createChargingCorridorService({now=()=>Date.now(),getRouteEntry,
+       const rows=new Map(),seen=new Map(),pointSeen=new Map(),conflicts=new Set(),areas=[],fetches=[];let failed=false,stale=false,truncated=false,unknownTruncation=false,noCoverage=0,queryCount=0;
+       for(const sample of samples){
+         if(signal?.aborted)return {...base,status:'cancelled',queryCount,sampledAreas:areas};
+-        if(!current())fail('The road preview expired during the charging search.');
++        if(!current())fail('The road preview expired during the charging search.');checkRequest({signal,check});
+         if(!await pace(signal))return {...base,status:'cancelled',queryCount,sampledAreas:areas};
+-        if(!current())fail('The road preview expired during the charging search.');
++        if(!current())fail('The road preview expired during the charging search.');checkRequest({signal,check});
+         queryCount++;let response;
+-        try{response=await queryCharging({coordinates:sample.coordinates.slice(),radiusKm:10});}catch{response=null;}
++        try{response=await queryCharging({coordinates:sample.coordinates.slice(),radiusKm:10},{signal,check:checkpoint});}catch{response=null;}
+         if(signal?.aborted)return {...base,status:'cancelled',queryCount,sampledAreas:areas};
+-        if(!current())fail('The road preview expired during the charging search.');
++        if(!current())fail('The road preview expired during the charging search.');checkRequest({signal,check});
+         const scoped=response?.sourceUrl===CHARGING_SOURCE&&response.radiusKm===10&&validCoordinates(response.coordinates)&&response.coordinates.every((value,index)=>Math.abs(value-sample.coordinates[index])<1e-9)&&Array.isArray(response.stations)&&response.stations.length<=12;
+         const outside=scoped&&response.status==='no-coverage'&&response.stations.length===0;
+         const usable=scoped&&['ready','no-data','stale-cache'].includes(response.status)&&dated(response.fetchedAt,now());
+@@ -97,7 +99,7 @@ export function createChargingCorridorService({now=()=>Date.now(),getRouteEntry,
+           rows.set(row.id,{...previous,fetchedAt:oldest(previous.fetchedAt,row.fetchedAt),staticFetchedAt:oldest(previous.staticFetchedAt,row.staticFetchedAt),points:[...merged.values()]});
+         }
+       }
+-      if(!current())fail('The road preview expired during the charging search.');
++      if(!current())fail('The road preview expired during the charging search.');checkRequest({signal,check});
+       const time=now(),candidates=[...rows.values()].map(row=>({...row,points:row.points.map(point=>fresh(point.availabilityObservedAt,time,DYNAMIC_TTL)&&point.availabilityFreshness==='fresh'?point:{...point,availability:'unknown',availabilityFreshness:point.availabilityFreshness==='fresh'?'stale':point.availabilityFreshness,connectorStates:{}})})).sort((a,b)=>a.distanceAlongRouteMeters-b.distanceAlongRouteMeters||a.distanceFromRouteMeters-b.distanceFromRouteMeters||a.id.localeCompare(b.id));
+       stale ||= fetches.some(value=>!fresh(value,time))||candidates.some(row=>!fresh(row.fetchedAt,time));
+       const incomplete=failed||noCoverage>0&&noCoverage<samples.length;
+diff --git a/server/charging-detours.mjs b/server/charging-detours.mjs
+index 6a59009..681db78 100644
+--- a/server/charging-detours.mjs
++++ b/server/charging-detours.mjs
+@@ -1,3 +1,4 @@
++import {checkRequest} from './request-lifetime.mjs';
+ import {createHash} from 'node:crypto';
+ import {RequestError} from '../shared/planner.mjs';
+ import {createStayDetourService} from './stay-detours.mjs';
+@@ -39,7 +40,7 @@ function selectedEvidence(entry,input,clock) {
+ /** Explicit source-selected roads only; reuse the existing ordered, paced routing comparison. */
+ export function createChargingDetourService({now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null),getChargingEntry=/** @type {((input:any)=>any)|null} */(null)}={}) {
+   const kernel=createStayDetourService({now,getRouteEntry});
+-  async function chargingDetours(raw,{route=/** @type {((input:any)=>Promise<any>)|null} */(null),signal=/** @type {AbortSignal|null} */(null)}={}) {
++  async function chargingDetours(raw,{route=/** @type {((input:any,options?:any)=>Promise<any>)|null} */(null),signal=/** @type {AbortSignal|null} */(null),check=/** @type {(()=>void)|null} */(null)}={}) {
+     const input=validateChargingDetourInput(raw);
+     if(typeof getChargingEntry!=='function')fail('Recheck the charging directory before comparing roads.');
+     const evidence=selectedEvidence(structuredClone(getChargingEntry(input)),input,now());
+@@ -51,11 +52,13 @@ export function createChargingDetourService({now=()=>Date.now(),getRouteEntry=/*
+     };
+     const candidates=evidence.selected.map(station=>({id:internalId(station.id),point:station.point}));
+     const ids=new Map(candidates.map((candidate,index)=>[candidate.id,evidence.selected[index].id]));
+-    const comparison=await kernel.stayDetours({quoteToken:input.quoteToken,routeId:input.routeId,candidates,insertionAfterStop:input.insertionAfterStop,maxExtraMinutes:input.maxExtraMinutes},{signal,route:typeof route!=='function'?null:async request=>{
++    const comparison=await kernel.stayDetours({quoteToken:input.quoteToken,routeId:input.routeId,candidates,insertionAfterStop:input.insertionAfterStop,maxExtraMinutes:input.maxExtraMinutes},{signal,check,route:typeof route!=='function'?null:async (request,options)=>{
+       if(!current())return {status:'unavailable'};
+-      const response=await route(request);
++      const checkpoint=()=>{checkRequest(options);if(!current())fail('The charging evidence expired during the detour search.');};
++      const response=await route(request,{signal:options.signal,check:checkpoint});
+       return current()?response:{status:'unavailable'};
+     }});
++    if(!signal?.aborted)checkRequest({signal,check});
+     const sourceCurrent=current(),results=comparison.results.map(row=>{
+       const id=ids.get(row.candidateId);
+       if(signal?.aborted)return unknown(id,'cancelled');
+diff --git a/server/charging.mjs b/server/charging.mjs
+index a888c0c..c598128 100644
+--- a/server/charging.mjs
++++ b/server/charging.mjs
+@@ -1,3 +1,4 @@
++import {checkRequest, createRequestCoalescer} from './request-lifetime.mjs';
+ /** Static IRVE discovery with exact-ID, freshness-gated PAN occupancy reports. */
+ export const CHARGING_ENDPOINT = 'https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/bornes-irve/records';
+ export const CHARGING_SOURCE = 'https://odre.opendatasoft.com/explore/dataset/bornes-irve/';
+@@ -21,16 +22,6 @@ function distance(a, b) {
+   const h = Math.sin(dlat / 2) ** 2 + Math.cos(a[1] * rad) * Math.cos(b[1] * rad) * Math.sin(dlon / 2) ** 2;
+   return 6371 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(Math.max(0, 1 - h)));
+ }
+-async function boundedText(response, maxBytes) {
+-  if (!response.ok || Number(response.headers.get('content-length')) > maxBytes || !response.body) throw new Error('provider-response');
+-  const reader = response.body.getReader(); const chunks = []; let size = 0;
+-  try {
+-    while (true) { const { done, value } = await reader.read(); if (done) break; size += value.byteLength; if (size > maxBytes) throw new Error('provider-size'); chunks.push(value); }
+-  } catch (error) { await reader.cancel().catch(() => {}); throw error; }
+-  const bytes = new Uint8Array(size); let offset = 0;
+-  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+-  return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+-}
+ 
+ function* csvRows(csv) {
+   let field = ''; let row = []; let quoted = false; let closed = false; let count = 0;
+@@ -76,24 +67,30 @@ function parseDynamic(csv) {
+ 
+ /** One process-local national feed cache, shared by every query of its parent adapter. */
+ export function createDynamicChargingProvider({ fetchImpl = globalThis.fetch, now = () => Date.now(), timeoutMs = 7000, cacheMs = 300000, retentionMs = 900000, enabled = process.env.TRIP_DYNAMIC_CHARGING_ENABLED !== 'false' } = {}) {
+-  let cached = null; let pending = null; let lastAttempt = -Infinity;
+-  async function query() {
++  let cached = null; const pending = new Map(); let lastAttempt = -Infinity;
++  // This internal national index was already shared; avoid duplicating a 16 MiB feed for each corridor consumer.
++  const requests = createRequestCoalescer({pending, maxPending: 1, clone: value => value});
++  /** @param {import('./request-lifetime.mjs').RequestOptions} options */
++  async function query(options = {}) {
++    checkRequest(options);
+     if (!enabled) return { status: 'disabled', index: null, fetchedAt: null };
+     if (cached && now() - cached.at > retentionMs) cached = null;
+     if (cached && now() - cached.at < cacheMs) return { status: 'cached', index: cached.index, fetchedAt: cached.fetchedAt };
+-    if (pending) return pending;
+-    if (now() - lastAttempt < cacheMs) return { status: 'unavailable', index: null, fetchedAt: cached?.fetchedAt ?? null };
+-    lastAttempt = now();
+-    pending = Promise.resolve().then(async () => {
++    const unavailable = { status: 'unavailable', index: null, fetchedAt: cached?.fetchedAt ?? null };
++    if (!pending.has('national') && now() - lastAttempt < cacheMs) return unavailable;
++    return requests.run('national', options, async lifetime => {
++      lifetime.check(); lastAttempt = now();
+       try {
+-        const response = await fetchImpl(DYNAMIC_CHARGING_ENDPOINT, { signal: AbortSignal.timeout(timeoutMs), redirect: 'error', headers: { accept: 'text/csv' } });
+-        const index = parseDynamic(await boundedText(response, 16 * 1024 * 1024));
++        const index = await lifetime.timeout(timeoutMs, async attempt => {
++          attempt.check();
++          const response = await attempt.wait(fetchImpl(DYNAMIC_CHARGING_ENDPOINT, {signal: attempt.signal, redirect: 'error', headers: {accept: 'text/csv'}}));
++          return parseDynamic(await attempt.readText(response, 16 * 1024 * 1024));
++        });
++        lifetime.check();
+         cached = { index, at: now(), fetchedAt: new Date(now()).toISOString() };
+         return { status: 'ready', index, fetchedAt: cached.fetchedAt };
+-      } catch { return { status: 'unavailable', index: null, fetchedAt: cached?.fetchedAt ?? null }; }
+-      finally { pending = null; }
+-    });
+-    return pending;
++      } catch { lifetime.check(); return { status: 'unavailable', index: null, fetchedAt: cached?.fetchedAt ?? null }; }
++    }, unavailable);
+   }
+   function clear() { cached = null; lastAttempt = -Infinity; }
+   return { query, clear };
+@@ -109,8 +106,10 @@ function pointObservation(pointId, feed, now) {
+ 
+ export function createChargingProvider({ fetchImpl = globalThis.fetch, now = () => Date.now(), timeoutMs = 5000, cacheMs = 900000, staleMs = 86400000, minimumIntervalMs = 1000, dynamicEnabled = process.env.TRIP_DYNAMIC_CHARGING_ENABLED !== 'false', dynamicProvider = createDynamicChargingProvider({ fetchImpl, now, enabled: dynamicEnabled }) } = {}) {
+   const cache = new Map(); const pending = new Map(); let lastRequest = -Infinity;
++  const requests = createRequestCoalescer({pending, maxPending: 3});
+   /** @param {{coordinates: number[], radiusKm?: number}} request */
+-  async function staticQuery({ coordinates, radiusKm = 10 }) {
++  async function staticQuery({ coordinates, radiusKm = 10 }, /** @type {import('./request-lifetime.mjs').RequestOptions} */ options = {}) {
++    checkRequest(options);
+     if (!Array.isArray(coordinates) || coordinates.length !== 2 || !coordinates.every(Number.isFinite) || Math.abs(coordinates[0]) > 180 || Math.abs(coordinates[1]) > 90 || !Number.isFinite(radiusKm) || radiusKm < 1 || radiusKm > 25) throw new Error('invalid-charging-query');
+     const [lon, lat] = coordinates;
+     const key = `${lon}:${lat}:${radiusKm}`;
+@@ -120,16 +119,24 @@ export function createChargingProvider({ fetchImpl = globalThis.fetch, now = ()
+     if (lon < -5.5 || lon > 10 || lat < 41 || lat > 51.6) return { ...base, status: 'no-coverage', fetchedAt: null, fromCache: false, truncated: false };
+     const cached = cache.get(key);
+     if (cached && now() - cached.at < cacheMs) return { ...cached.data, fromCache: true };
+-    if (pending.has(key)) return pending.get(key);
+-    if (pending.size >= 3 || now() - lastRequest < minimumIntervalMs) return { ...base, status: 'busy', fetchedAt: null, fromCache: false, truncated: false };
+-    lastRequest = now();
+-    const task = Promise.resolve().then(async () => {
++    const busy = { ...base, status: 'busy', fetchedAt: null, fromCache: false, truncated: false };
++    if (!pending.has(key)) {
++      if (pending.size >= 3 || now() - lastRequest < minimumIntervalMs) return busy;
++      // Reserve pacing synchronously so concurrent callers cannot all observe the same idle interval.
++      lastRequest = now();
++    }
++    return requests.run(key, options, async lifetime => {
++      lifetime.check();
+       try {
+         const url = new URL(CHARGING_ENDPOINT); const latDelta = radiusKm / 111; const lonDelta = radiusKm / (111 * Math.cos(lat * Math.PI / 180));
+         url.searchParams.set('where', `consolidated_latitude >= ${lat - latDelta} and consolidated_latitude <= ${lat + latDelta} and consolidated_longitude >= ${lon - lonDelta} and consolidated_longitude <= ${lon + lonDelta}`);
+         url.searchParams.set('limit', '100');
+-        const response = await fetchImpl(url.href, { signal: AbortSignal.timeout(timeoutMs), redirect: 'error', headers: { accept: 'application/json' } });
+-        const payload = JSON.parse(await boundedText(response, MAX_BYTES));
++        const payload = await lifetime.timeout(timeoutMs, async attempt => {
++          attempt.check();
++          const response = await attempt.wait(fetchImpl(url.href, {signal: attempt.signal, redirect: 'error', headers: {accept: 'application/json'}}));
++          return attempt.readJson(response, MAX_BYTES);
++        });
++        lifetime.check();
+         if (!Array.isArray(payload.results) || payload.results.length > 100) throw new Error('provider-format');
+         const fetchedAt = new Date(now()).toISOString(); const stations = new Map(); const seenPoints = new Set();
+         for (const row of payload.results) {
+@@ -158,19 +165,24 @@ export function createChargingProvider({ fetchImpl = globalThis.fetch, now = ()
+         const total = typeof payload.total_count === 'number' && Number.isSafeInteger(payload.total_count) && payload.total_count >= 0 ? payload.total_count : null;
+         const data = { ...base, status: all.length ? 'ready' : 'no-data', stations: all.slice(0, 12), fetchedAt, fromCache: false,
+           totalReportedRowsInBoundingBox: total, returnedReportedRows: payload.results.length, truncated: total === null || total > payload.results.length || all.length > 12 };
++        lifetime.check();
+         if (cache.size >= 32) cache.delete(cache.keys().next().value);
+         cache.set(key, { at: now(), data }); return data;
+       } catch {
++        lifetime.check();
+         if (cached && now() - cached.at <= staleMs) return { ...cached.data, status: 'stale-cache', fromCache: true };
+         return { ...base, status: 'unavailable', fetchedAt: null, fromCache: false, truncated: false };
+-      } finally { pending.delete(key); }
+-    });
+-    pending.set(key, task); return task;
++      }
++    }, busy);
+   }
+-  async function query(request) {
+-    const data = await staticQuery(request);
++  async function query(request, /** @type {import('./request-lifetime.mjs').RequestOptions} */ options = {}) {
++    checkRequest(options);
++    const data = await staticQuery(request, options);
++    checkRequest(options);
+     if (!data.stations.length) return data;
+-    const feed = await dynamicProvider.query(); const connected = Boolean(feed.index);
++    const feed = await dynamicProvider.query(options);
++    checkRequest(options);
++    const connected = Boolean(feed.index);
+     return { ...data, staticDataOnly: !connected, availabilityConnected: connected, dynamicStatus: feed.status, dynamicFetchedAt: feed.fetchedAt, dynamicSourceUrl: DYNAMIC_CHARGING_SOURCE,
+       disclosure: `${data.disclosure} Point occupancy is shown only for exact-ID PAN reports no older than three minutes; a retrieved feed does not guarantee fresh station reports.`,
+       stations: data.stations.map(station => ({ ...station, points: station.points.map(point => ({ ...point, ...pointObservation(point.id, feed, now()) })) })) };
+diff --git a/server/ev-prices.mjs b/server/ev-prices.mjs
+index 7032edc..c5c6bf3 100644
+--- a/server/ev-prices.mjs
++++ b/server/ev-prices.mjs
+@@ -1,4 +1,5 @@
+ import { createHash } from 'node:crypto';
++import { checkRequest, createRequestCoalescer } from './request-lifetime.mjs';
+ import { open } from 'node:fs/promises';
+ import path from 'node:path';
+ 
+@@ -35,14 +36,6 @@ async function readMapping(filename) {
+     return payload.stations;
+   } finally { await file.close(); }
+ }
+-async function boundedJson(response) {
+-  if (!response.ok || !response.body || Number(response.headers.get('content-length')) > 1048576) throw new Error('provider-response');
+-  const reader = response.body.getReader(); const chunks = []; let size = 0;
+-  try { while (true) { const { done, value } = await reader.read(); if (done) break; size += value.byteLength; if (size > 1048576) throw new Error('provider-size'); chunks.push(value); } }
+-  catch (error) { await reader.cancel().catch(() => {}); throw error; }
+-  const buffer = new Uint8Array(size); let offset = 0; for (const chunk of chunks) { buffer.set(chunk, offset); offset += chunk.byteLength; }
+-  return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(buffer));
+-}
+ function validMapping(mapping, now) {
+   if (!mapping || typeof mapping !== 'object' || !validPoint(mapping.coordinates) || typeof mapping.network !== 'string' || !UUID.test(mapping.network) || typeof mapping.country !== 'string' || !/^[A-Z]{2}$/.test(mapping.country) || !safeUrl(mapping.sourceUrl) || !validDate(mapping.verifiedAt, now) || !Array.isArray(mapping.chargePoints) || mapping.chargePoints.length < 1 || mapping.chargePoints.length > 20) return false;
+   return mapping.chargePoints.every(point => point && PLUGS.includes(point.plug) && number(point.powerKw, 1500) !== null);
+@@ -88,7 +81,7 @@ export function createEvPriceProvider({ env = process.env, fetchImpl = globalThi
+   const enabled = env.TRIP_EV_PRICES_ENABLED === 'true'; const commercialApproved = env.TRIP_CHARGEPRICE_COMMERCIAL_APPROVED === 'true';
+   const mappingApproved = env.TRIP_CHARGEPRICE_MAPPING_APPROVED === 'true'; const cacheApproved = env.TRIP_CHARGEPRICE_CACHE_APPROVED === 'true';
+   const mapPath = typeof env.TRIP_CHARGEPRICE_STATION_MAP_FILE === 'string' && path.isAbsolute(env.TRIP_CHARGEPRICE_STATION_MAP_FILE) ? env.TRIP_CHARGEPRICE_STATION_MAP_FILE : null;
+-  const budgetReady = Boolean(budget && typeof budget.reserve === 'function'); const cache = new Map(); const pending = new Map();
++  const budgetReady = Boolean(budget && typeof budget.reserve === 'function'); const cache = new Map(); const pending = new Map(); const requests = createRequestCoalescer({ pending });
+   let mappingCache = null; let mappingPending = null;
+   function capabilities() { return { provider: 'chargeprice', enabled, commercialApproved, mappingApproved, cacheApproved, credentialConfigured: Boolean(key), mappingConfigured: Boolean(mapPath), budgetControlled: budgetReady,
+     configured: Boolean(enabled && commercialApproved && mappingApproved && key && mapPath && budgetReady), quoteKind: 'provider-session-estimate', sourceUrl: EV_PRICE_SOURCE }; }
+@@ -102,7 +95,8 @@ export function createEvPriceProvider({ env = process.env, fetchImpl = globalThi
+       finally { mappingPending = null; }
+     }); return mappingPending;
+   }
+-  async function query(input, expectedCoordinates=undefined) {
++  async function query(input, expectedCoordinates=undefined, /** @type {import('./request-lifetime.mjs').RequestOptions} */ options={}) {
++    checkRequest(options);
+     const request = validateRequest(input);
+     const base = { provider: 'chargeprice', quoteKind: 'provider-session-estimate', offers: [], sourceUrl: EV_PRICE_SOURCE, observedAt: null, fromCache: false, estimateComplete: false,
+       disclosure: 'Estimated charging-session prices for a verified mapped station, specified vehicle, battery range and local start time. Tariff eligibility, subscription/minimum-spend fees, parking, idle fees and final billing require confirmation. No automatic cheapest tariff is chosen.' };
+@@ -112,28 +106,34 @@ export function createEvPriceProvider({ env = process.env, fetchImpl = globalThi
+     if (!mappingApproved) return { ...base, status: 'mapping-approval-required', configured: false };
+     if (!key) return { ...base, status: 'not-configured', configured: false };
+     const mapping = (await mappings())?.[request.stationId];
++    checkRequest(options);
+     if (!validMapping(mapping, now()) || expectedCoordinates !== undefined && (!validPoint(expectedCoordinates) || !mapping.coordinates.every((value,index) => value === expectedCoordinates[index]))) return { ...base, status: 'unmapped', configured: capabilities().configured, stationId: request.stationId };
+     const cacheKey = createHash('sha256').update(JSON.stringify({ request, mapping })).digest('hex'); const cached = cache.get(cacheKey);
+-    if (cacheApproved && cached && now() - cached.at < Math.min(Math.max(cacheMs, 300000), 900000)) return { ...cached.data, fromCache: true };
+-    if (pending.has(cacheKey)) return pending.get(cacheKey);
+-    if (pending.size >= 2) return { ...base, status: 'busy', configured: true };
+-    const task = Promise.resolve().then(async () => {
++    if (cacheApproved && cached && now() - cached.at < Math.min(Math.max(cacheMs, 300000), 900000)) return structuredClone({ ...cached.data, fromCache: true });
++    return requests.run(cacheKey, options, async lifetime => {
+       try {
+-        if (await budget.reserve('ev') !== true) return { ...base, status: 'budget-exhausted', configured: true };
++        lifetime.check();
++        const allowed = await budget.reserve('ev'); lifetime.check();
++        if (allowed !== true) return { ...base, status: 'budget-exhausted', configured: true };
+         const body = { data: { type: 'charge_price_request', attributes: { data_adapter: 'chargeprice', station: { longitude: mapping.coordinates[0], latitude: mapping.coordinates[1], country: mapping.country, network: mapping.network,
+           charge_points: mapping.chargePoints.map(point => ({ plug: point.plug, power: point.powerKw })) }, options: { battery_range: [request.socStart, request.socEnd], currency: 'EUR', start_time: request.startTimeMinutes,
+           max_monthly_fees: request.maxMonthlyFees, provider_customer_tariffs: false, foreign_tariffs: false, show_price_unavailable: true, show_all_brand_restricted_tariffs: false, average_prices: false } }, relationships: { vehicle: { data: { id: request.vehicleId, type: 'car' } },
+           ...(request.tariffIds.length ? { tariffs: { data: request.tariffIds.map(id => ({ id, type: 'tariff' })), meta: { include: 'filter' } } } : {}) } } };
+-        const response = await fetchImpl(EV_PRICE_ENDPOINT, { method: 'POST', redirect: 'error', signal: AbortSignal.timeout(timeoutMs), headers: { 'API-Key': key, 'content-type': 'application/json', accept: 'application/json', 'Accept-Language': request.language }, body: JSON.stringify(body) });
+-        const payload = await boundedJson(response); const observedAt = new Date(now()).toISOString();
++        const payload = await lifetime.timeout(timeoutMs, async active => {
++          active.check();
++          const response = await active.wait(fetchImpl(EV_PRICE_ENDPOINT, { method: 'POST', redirect: 'error', signal: active.signal, headers: { 'API-Key': key, 'content-type': 'application/json', accept: 'application/json', 'Accept-Language': request.language }, body: JSON.stringify(body) }));
++          return active.readJson(response, 1048576);
++        });
++        lifetime.check();
++        const observedAt = new Date(now()).toISOString();
+         const offers = normalizeOffers(payload, mapping, request, observedAt);
+         const data = { ...base, status: offers.length ? offers.some(offer => offer.pointEstimates.some(point => point.sessionCents !== null)) ? 'ready' : 'unknown' : 'no-data', configured: true, offers, observedAt,
+           stationId: request.stationId, stationMappingSourceUrl: mapping.sourceUrl, stationMappingVerifiedAt: mapping.verifiedAt, vehicleId: request.vehicleId, socStart: request.socStart, socEnd: request.socEnd, startTimeMinutes: request.startTimeMinutes,
+           truncated: payload.data.length > offers.length };
++        lifetime.check();
+         if (cacheApproved) { if (cache.size >= 32) cache.delete(cache.keys().next().value); cache.set(cacheKey, { at: now(), data }); } return data;
+       } catch { return { ...base, status: 'unavailable', configured: true }; }
+-      finally { pending.delete(cacheKey); }
+-    }); pending.set(cacheKey, task); return task;
++    }, { ...base, status: 'busy', configured: true });
+   }
+   return { query, capabilities };
+ }
+diff --git a/server/ev-vehicles.mjs b/server/ev-vehicles.mjs
+index f1b22ed..87a4330 100644
+--- a/server/ev-vehicles.mjs
++++ b/server/ev-vehicles.mjs
+@@ -1,6 +1,7 @@
+ import { constants } from 'node:fs';
+ import { open } from 'node:fs/promises';
+ import path from 'node:path';
++import { checkRequest } from './request-lifetime.mjs';
+ 
+ const MAX_BYTES = 512 * 1024;
+ const MAX_VEHICLES = 5000;
+@@ -46,12 +47,14 @@ async function readCatalog(filename) {
+  * contractual permission to persist and display the imported official vehicle records.
+  */
+ export function createEvVehicleCatalog({ env = process.env, now = () => Date.now() } = {}) {
+-  async function query() {
++  async function query(/** @type {import('./request-lifetime.mjs').RequestOptions} */ options = {}) {
++    checkRequest(options);
+     if (env.TRIP_CHARGEPRICE_COMMERCIAL_APPROVED !== 'true' || env.TRIP_CHARGEPRICE_VEHICLES_APPROVED !== 'true') return unavailable('disabled');
+     const filename = env.TRIP_CHARGEPRICE_VEHICLE_CATALOG_FILE;
+     if (typeof filename !== 'string' || !path.isAbsolute(filename) || filename.includes('\0')) return unavailable('unavailable');
+     try {
+       const catalog = await readCatalog(filename);
++      checkRequest(options);
+       if (!catalog || typeof catalog !== 'object' || Array.isArray(catalog) || catalog.version !== 1 || Object.keys(catalog).some(key => !['version', 'verifiedAt', 'sourceUrl', 'vehicles'].includes(key)) || !Array.isArray(catalog.vehicles) || catalog.vehicles.length > MAX_VEHICLES) throw new Error('invalid-catalog');
+       const source = sourceUrl(catalog.sourceUrl); const observed = observation(catalog.verifiedAt, now());
+       if (!observed.fresh) return unavailable('stale');
+@@ -66,7 +69,7 @@ export function createEvVehicleCatalog({ env = process.env, now = () => Date.now
+         return { id, label };
+       });
+       return { status: 'ready', vehicles, sourceUrl: source, observedAt: observed.value };
+-    } catch { return unavailable('unavailable'); }
++    } catch { checkRequest(options); return unavailable('unavailable'); }
+   }
+   return { query };
+ }
+diff --git a/server/fuel-corridor.mjs b/server/fuel-corridor.mjs
+index 81e98c8..932c5a7 100644
+--- a/server/fuel-corridor.mjs
++++ b/server/fuel-corridor.mjs
+@@ -1,3 +1,4 @@
++import {checkRequest} from './request-lifetime.mjs';
+ import {RequestError} from '../shared/planner.mjs';
+ import {geometry,anchors,nearest,vector,angle,R} from '../shared/road-areas.mjs';
+ import {FUEL_SOURCE,FUEL_TYPES} from './fuel.mjs';
+@@ -22,12 +23,13 @@ const fingerprint=row=>JSON.stringify([row.coordinates?.lon,row.coordinates?.lat
+ /** Explicitly samples three bounded source areas. It never claims complete road coverage or legal access. */
+ export function createFuelCorridorService({now=()=>Date.now(),getRouteEntry,registerCorridor}) {
+   let active=0;
+-  async function fuelCorridor(input,{queryFuel=/** @type {((search:any,fuel:string)=>Promise<any>)|null} */(null),signal=/** @type {AbortSignal|null} */(null)}={}) {
++  async function fuelCorridor(input,{queryFuel=/** @type {((search:any,fuel:string,options?:any)=>Promise<any>)|null} */(null),signal=/** @type {AbortSignal|null} */(null),check=/** @type {(()=>void)|null} */(null)}={}) {
+     if(!input||typeof input!=='object'||Array.isArray(input)||![Object.prototype,null].includes(Object.getPrototypeOf(input))||Reflect.ownKeys(input).length!==3||Reflect.ownKeys(input).some(key=>!['quoteToken','routeId','fuel'].includes(String(key)))||!token(input.quoteToken)||typeof input.routeId!=='string'||input.routeId.length<3||input.routeId.length>240||!Object.hasOwn(FUEL_TYPES,input.fuel))fail('Choose a current road and a supported fuel grade.');
+-    const entry=getRouteEntry(input),time=now(),route=entry?.routes?.find(value=>value?.id===input.routeId);
++    const entry=structuredClone(getRouteEntry(input)),time=now(),route=entry?.routes?.find(value=>value?.id===input.routeId);
+     const current=()=>Number.isFinite(now())&&entry?.expiresAt>now()&&validRoadResult(entry.result,entry.request,now());
+     if(!entry?.request||!Number.isFinite(time)||!current()||!validRoad(route,2+(entry.request.waypoints??[]).length)||Array.from(route.geometry.coordinates).some(point=>!validCoordinates(point))||!orderedGeometry(route.geometry.coordinates,entry.request))fail('Recheck a precise source-backed road before searching along it.');
+     if(typeof queryFuel!=='function')fail('Connect the reported-price source before searching along the road.');
++    const checkpoint=()=>{checkRequest({signal,check});if(!current())fail('The road preview expired during the fuel search.');};
+     const road=geometry(route.geometry.coordinates),samples=anchors(road);
+     const base={searchMode:'corridor',scope:'sampled-road-areas',sortScope:'route-progress',coverageComplete:false,sourceUrl:FUEL_SOURCE,reportedPricesOnly:true,routeId:input.routeId,fuel:input.fuel,routeReachability:'unknown',stationAccess:'unverified',maxStations:20,stations:[],queryCount:0,sampledAreas:[],fetchedAt:null,truncated:null,disclosure:'Three sampled road areas at most. Approximate distance to the road only; coverage, legal station access, arrival stock, opening and whole-trip savings are unverified.'};
+     if(active>=2)return {...base,status:'unavailable',reason:'busy'};
+@@ -36,11 +38,11 @@ export function createFuelCorridorService({now=()=>Date.now(),getRouteEntry,regi
+       const rows=new Map(),seen=new Map(),conflicts=new Set(),areas=[],fetches=[];let failed=false,stale=false,truncated=false,unknownTruncation=false,queryCount=0;
+       for(const sample of samples){
+         if(signal?.aborted)return {...base,status:'cancelled',queryCount,sampledAreas:areas};
+-        if(!current())fail('The road preview expired during the fuel search.');
++        if(!current())fail('The road preview expired during the fuel search.');checkRequest({signal,check});
+         queryCount++;let response;
+-        try{response=await queryFuel({coordinates:sample.coordinates.slice(),radiusKm:10},input.fuel);}catch{response=null;}
++        try{response=await queryFuel({coordinates:sample.coordinates.slice(),radiusKm:10},input.fuel,{signal,check:checkpoint});}catch{response=null;}
+         if(signal?.aborted)return {...base,status:'cancelled',queryCount,sampledAreas:areas};
+-        if(!current())fail('The road preview expired during the fuel search.');
++        if(!current())fail('The road preview expired during the fuel search.');checkRequest({signal,check});
+         const scoped=response?.searchMode==='coordinates'&&response.reportedPricesOnly===true&&response.sourceUrl===FUEL_SOURCE&&response.fuel===input.fuel&&response.radiusKm===10&&validCoordinates(response.coordinates)&&response.coordinates.every((value,index)=>Math.abs(value-sample.coordinates[index])<1e-9)&&Array.isArray(response.stations)&&response.stations.length<=20;
+         const usable=scoped&&['ready','no-data','stale-cache'].includes(response.status)&&typeof response.fetchedAt==='string'&&Number.isFinite(Date.parse(response.fetchedAt))&&Date.parse(response.fetchedAt)<=now();
+         const status=usable?(response.status==='stale-cache'||!fresh(response.fetchedAt,now(),FUEL_TTL)?'stale-cache':response.status):'unavailable';
+@@ -62,7 +64,7 @@ export function createFuelCorridorService({now=()=>Date.now(),getRouteEntry,regi
+           else rows.set(row.id,row);
+         }
+       }
+-      if(!current())fail('The road preview expired during the fuel search.');
++      if(!current())fail('The road preview expired during the fuel search.');checkRequest({signal,check});
+       const responseTime=now(),candidates=[...rows.values()].map(row=>({...row,freshness:fresh(row.observedAt,responseTime,PRICE_TTL)?'reported-within-24h':row.freshness==='reported-within-24h'?'older-than-24h':row.freshness})).sort((a,b)=>a.distanceAlongRouteMeters-b.distanceAlongRouteMeters||a.distanceFromRouteMeters-b.distanceFromRouteMeters||a.id.localeCompare(b.id));
+       // A later sample may outlive earlier source evidence; never issue a fresh ticket then.
+       stale ||= fetches.some(value=>!fresh(value,responseTime,FUEL_TTL))||candidates.some(row=>!fresh(row.fetchedAt,responseTime,FUEL_TTL));
+diff --git a/server/fuel-detours.mjs b/server/fuel-detours.mjs
+index aa819f9..d3411e2 100644
+--- a/server/fuel-detours.mjs
++++ b/server/fuel-detours.mjs
+@@ -1,3 +1,4 @@
++import {checkRequest} from './request-lifetime.mjs';
+ import {randomBytes} from 'node:crypto';
+ import {RequestError} from '../shared/planner.mjs';
+ import {assessFuelDetour,rankFuelDetours} from '../shared/fuel-detour.mjs';
+@@ -104,10 +105,10 @@ export function createFuelDetourService({now=()=>Date.now(),getRouteEntry=/** @t
+     searches.set(fuelToken,{stations:structuredClone(rows),fuel:result.fuel,expiresAt,fetchedAt:result.fetchedAt,quoteToken:binding.quoteToken,routeId:binding.routeId,routeExpiresAt:binding.expiresAt});
+     return {...result,fuelToken,fuelExpiresAt:new Date(expiresAt).toISOString(),eligibleStationIds:[...ids]};
+   }
+-  async function fuelDetours(raw,{route=/** @type {((input:any)=>Promise<any>)|null} */(null),signal=/** @type {AbortSignal|null} */(null)}={}) {
++  async function fuelDetours(raw,{route=/** @type {((input:any,options?:any)=>Promise<any>)|null} */(null),signal=/** @type {AbortSignal|null} */(null),check=/** @type {(()=>void)|null} */(null)}={}) {
+     const input=validateFuelDetourInput(raw),clock=now();
+     if(typeof getRouteEntry!=='function')fail('Recheck a precise road before comparing fuel detours.');
+-    const entry=getRouteEntry(input),search=searches.get(input.fuelToken);
++    const entry=structuredClone(getRouteEntry(input)),search=structuredClone(searches.get(input.fuelToken));
+     if(!entry?.request||entry.expiresAt<=clock||!validRoadResult(entry.result,entry.request,clock))fail('Recheck a precise road before comparing fuel detours.');
+     if(!search||search.expiresAt<=clock||!fresh(search.fetchedAt,clock,FUEL_TTL))fail('Recheck reported fuel prices before comparing detours.');
+     if(search.quoteToken&&(search.quoteToken!==input.quoteToken||search.routeId!==input.routeId))fail('Recheck corridor fuel prices for this exact road.');
+@@ -133,7 +134,9 @@ export function createFuelDetourService({now=()=>Date.now(),getRouteEntry=/** @t
+       const request={...original,waypoints:[...stops.slice(0,input.insertionAfterStop),stationPoint,...stops.slice(input.insertionAfterStop)]};
+       let response;
+       lastStart=Date.now();
+-      try { response=await route(request); } catch { results.push(unknown('routing-unavailable'));continue; }
++      const checkpoint=()=>{checkRequest({signal,check});if(entry.expiresAt<=now()||search.expiresAt<=now()||!fresh(entry.result.fetchedAt,now(),ROAD_TTL)||!validStation(station,search.fuel,now()))fail('The road or fuel evidence expired during the detour search.');};
++      try { checkpoint();response=await route(request,{signal,check:checkpoint}); } catch {if(signal?.aborted){results.push(unknown('cancelled'));continue;}if(entry.expiresAt<=now()||search.expiresAt<=now()||!fresh(entry.result.fetchedAt,now(),ROAD_TTL)||!validStation(station,search.fuel,now())){results.push(unknown('expired'));continue;}checkRequest({signal,check});results.push(unknown('routing-unavailable'));continue;}
++      if(!signal?.aborted)checkRequest({signal,check});
+       if(signal?.aborted){results.push(unknown('cancelled'));continue;}
+       if(entry.expiresAt<=now()||search.expiresAt<=now()||!fresh(entry.result.fetchedAt,now(),ROAD_TTL)||!validStation(station,search.fuel,now())){results.push(unknown('expired'));continue;}
+       if(!validRoadResult(response,request,now())||response.source.url!==entry.result.source.url){results.push(unknown('routing-unavailable'));continue;}
+diff --git a/server/fuel.mjs b/server/fuel.mjs
+index 070928e..a16959c 100644
+--- a/server/fuel.mjs
++++ b/server/fuel.mjs
+@@ -1,3 +1,4 @@
++import {checkRequest, createRequestCoalescer} from './request-lifetime.mjs';
+ /** A bounded proxy for France's official reported-price feed, never a route quote. */
+ export const FUEL_ENDPOINT = 'https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/prix-des-carburants-en-france-flux-instantane-v2/records';
+ export const FUEL_SOURCE = 'https://www.prix-carburants.gouv.fr/rubrique/opendata/';
+@@ -32,38 +33,6 @@ export function parseFuelSearch(params) {
+   return { search: { coordinates: [Number(lon), Number(lat)], radiusKm: Number(radius) }, fuel };
+ }
+ 
+-async function boundedJson(fetchImpl, url, timeoutMs) {
+-  const controller = new AbortController();
+-  let timer, reader;
+-  const cancel = () => { controller.abort(); if (reader) void reader.cancel().catch(() => {}); };
+-  const work = async () => {
+-    const response = await fetchImpl(url, { signal: controller.signal, redirect: 'error', headers: { accept: 'application/json' } });
+-    if (controller.signal.aborted) {
+-      if (response.body) void response.body.cancel().catch(() => {});
+-      throw new Error('provider-timeout');
+-    }
+-    if (!response.ok || !response.body || Number(response.headers.get('content-length')) > 262144) {
+-      if (response.body) void response.body.cancel().catch(() => {});
+-      throw new Error('provider-response');
+-    }
+-    reader = response.body.getReader(); const chunks = []; let bytes = 0;
+-    try {
+-      while (true) {
+-        const { done, value } = await reader.read();
+-        if (controller.signal.aborted) throw new Error('provider-timeout');
+-        if (done) break;
+-        bytes += value.byteLength;
+-        if (bytes > 262144) { cancel(); throw new Error('provider-size'); }
+-        chunks.push(value);
+-      }
+-      return JSON.parse(Buffer.concat(chunks).toString('utf8'));
+-    } finally { reader.releaseLock(); reader = null; }
+-  };
+-  try {
+-    return await Promise.race([work(), new Promise((_, reject) => { timer = setTimeout(() => { cancel(); reject(new Error('provider-timeout')); }, timeoutMs); })]);
+-  } finally { clearTimeout(timer); cancel(); }
+-}
+-
+ const freshness = (observedAt, clock) => {
+   const age = observedAt ? clock - Date.parse(observedAt) : null;
+   return age === null ? 'unknown' : age < 0 ? 'future-timestamp' : age > 24 * 3600000 ? 'older-than-24h' : 'reported-within-24h';
+@@ -72,8 +41,10 @@ const cachedResult = (data, clock) => ({ ...data, fromCache: true, stations: dat
+ 
+ export function createFuelProvider({ fetchImpl = globalThis.fetch, now = () => Date.now(), timeoutMs = 5000, cacheMs = 300000, cacheLimit = 100 } = {}) {
+   const cache = new Map(); const pending = new Map();
++  const requests = createRequestCoalescer({pending, maxPending: 3});
+   const limit = Number.isInteger(cacheLimit) && cacheLimit >= 1 && cacheLimit <= 100 ? cacheLimit : 100;
+-  async function query(search, fuel) {
++  async function query(search, fuel, /** @type {import('./request-lifetime.mjs').RequestOptions} */ options = {}) {
++    checkRequest(options);
+     const city = typeof search === 'string' && Object.hasOwn(FUEL_CITIES, search) ? search : null;
+     if (!Object.hasOwn(FUEL_TYPES, fuel) || (!city && (!search || typeof search !== 'object' || Array.isArray(search) || Object.keys(search).some(key => !['coordinates', 'radiusKm'].includes(key)) || !validCoordinates(search.coordinates) || typeof search.radiusKm !== 'number' || !Number.isFinite(search.radiusKm) || search.radiusKm < 1 || search.radiusKm > 25))) throw new Error('invalid-fuel-search');
+     const coordinates = city ? [FUEL_CITIES[city].lon, FUEL_CITIES[city].lat] : search.coordinates.slice();
+@@ -81,21 +52,25 @@ export function createFuelProvider({ fetchImpl = globalThis.fetch, now = () => D
+     const key = JSON.stringify([city, coordinates, radiusKm, fuel]);
+     const cached = cache.get(key);
+     if (cached && now() - cached.at < cacheMs) { cache.delete(key); cache.set(key, cached); return cachedResult(cached.data, now()); }
+-    if (pending.has(key)) return pending.get(key);
+     const base = { city: city ? FUEL_CITIES[city].name : null, searchMode: city ? 'city' : 'coordinates', coordinates, fuel, radiusKm, sourceUrl: FUEL_SOURCE,
+       reportedPricesOnly: true, routeReachability: 'unknown',
+       scope: 'selected-radius', sortScope: 'returned-stations-only', maxStations: 20,
+       disclosure: 'Reported pump prices, not a guarantee of price, stock, opening, or legal route access. Sorted only within this bounded feed result.',
+       stations: [] };
+-    if (pending.size >= 3) return { ...base, status: 'unavailable', message: 'Price lookup is busy. Try again shortly.', fetchedAt: null };
+-    const task = Promise.resolve().then(async () => {
++    return requests.run(key, options, async lifetime => {
++      lifetime.check();
+       try {
+         const field = FUEL_TYPES[fuel];
+         const url = new URL(FUEL_ENDPOINT);
+         url.searchParams.set('where', `within_distance(geom, geom'POINT(${coordinates[0]} ${coordinates[1]})', ${radiusKm}km) and ${field}_prix is not null`);
+         url.searchParams.set('limit', '20');
+         url.searchParams.set('order_by', `${field}_prix ASC`);
+-        const payload = await boundedJson(fetchImpl, url.href, timeoutMs);
++        const payload = await lifetime.timeout(timeoutMs, async attempt => {
++          attempt.check();
++          const response = await attempt.wait(fetchImpl(url.href, {signal: attempt.signal, redirect: 'error', headers: {accept: 'application/json'}}));
++          return attempt.readJson(response, 262144);
++        });
++        lifetime.check();
+         if (!payload || !Array.isArray(payload.results)) throw new Error('provider-format');
+         const fetchedAt = new Date(now()).toISOString();
+         const stations = payload.results.slice(0, 20).filter(record => record && typeof record === 'object' && !Array.isArray(record)).map(record => {
+@@ -119,18 +94,16 @@ export function createFuelProvider({ fetchImpl = globalThis.fetch, now = () => D
+           fetchedAt, fromCache: false, totalReportedMatches,
+           truncated: payload.results.length > 20 ? true : totalReportedMatches === null ? null : totalReportedMatches > stations.length,
+           message: stations.length ? null : 'No reported prices returned in this search area.' };
++        lifetime.check();
+         cache.delete(key); cache.set(key, { at: now(), data });
+         while (cache.size > limit) cache.delete(cache.keys().next().value);
+         return data;
+       } catch {
++        lifetime.check();
+         if (cached) return { ...cachedResult(cached.data, now()), status: 'stale-cache', message: 'The provider is unavailable. These cached reported prices may be outdated.' };
+         return { ...base, status: 'unavailable', fetchedAt: null, message: 'Reported fuel prices could not be retrieved. Try again later.' };
+-      } finally {
+-        pending.delete(key);
+       }
+-    });
+-    pending.set(key, task);
+-    return task;
++    }, { ...base, status: 'unavailable', message: 'Price lookup is busy. Try again shortly.', fetchedAt: null });
+   }
+   return { query };
+ }
+diff --git a/server/geography.mjs b/server/geography.mjs
+index e60b449..720c158 100644
+--- a/server/geography.mjs
++++ b/server/geography.mjs
+@@ -1,4 +1,5 @@
+ import { createHash } from 'node:crypto';
++import { checkRequest, createRequestCoalescer } from './request-lifetime.mjs';
+ import { isIP } from 'node:net';
+ import { RequestError } from '../shared/planner.mjs';
+ import { normalizeOsrmGuidance, normalizeTomtomGuidance } from './guidance.mjs';
+@@ -97,58 +98,46 @@ export function validateRouteRequest(input) {
+   return {origin,destination};
+ }
+ 
+-async function boundedJson(fetchImpl, url, timeoutMs, byteLimit) {
+-  const controller = new AbortController();
+-  let timer;
+-  const work = async () => {
+-    const response = await fetchImpl(url, { signal: controller.signal, redirect: 'error', headers: { accept: 'application/json', 'user-agent': 'Miloroute-local-preview/0.1 (+https://github.com/apocys/trip-app)' } });
+-    if (!response.ok || !response.body || Number(response.headers.get('content-length')) > byteLimit) throw new Error('provider-response');
+-    const reader = response.body.getReader(); const chunks = []; let bytes = 0;
+-    try {
+-      while (true) {
+-        const { done, value } = await reader.read();
+-        if (done) break;
+-        bytes += value.byteLength;
+-        if (bytes > byteLimit) { void reader.cancel().catch(() => {}); throw new Error('provider-size'); }
+-        chunks.push(value);
+-      }
+-    } finally { reader.releaseLock(); }
+-    return JSON.parse(Buffer.concat(chunks).toString('utf8'));
+-  };
+-  try {
+-    return await Promise.race([work(), new Promise((_, reject) => { timer = setTimeout(() => { controller.abort(); reject(new Error('provider-timeout')); }, timeoutMs); })]);
+-  } finally { clearTimeout(timer); controller.abort(); }
++async function boundedJson(fetchImpl, url, timeoutMs, byteLimit, lifetime) {
++  return lifetime.timeout(timeoutMs, async active => {
++    active.check();
++    const response = await active.wait(fetchImpl(url, { signal: active.signal, redirect: 'error', headers: { accept: 'application/json', 'user-agent': 'Miloroute-local-preview/0.1 (+https://github.com/apocys/trip-app)' } }));
++    return active.readJson(response, byteLimit);
++  });
+ }
+ 
+ /** Ephemeral caches only. Production uses an operator-configured road service; public reference routes remain development-only. */
+ export function createGeographyProvider({ env=process.env, budget=/** @type {{reserve:(provider:string)=>Promise<boolean>}|null} */(null), fetchImpl = globalThis.fetch, now = () => Date.now(), timeoutMs = 7000, cacheMs = 300000,
+   enabled = env.TRIP_GEOGRAPHY_ENABLED !== 'false' && (env.NODE_ENV !== 'production' || env.TRIP_IGN_USAGE_APPROVED === 'true'),
+   routing = routingConfiguration(env), routingEnabled = routing.enabled, lanes = sharedLanes } = {}) {
+-  const cache = new Map(); const pending = new Map();
+-  async function lookup(kind, key, base, url, transform, allowed, reserveProvider=null) {
++  const cache = new Map(); const pending = new Map(); const requests = createRequestCoalescer({ pending });
++  async function lookup(kind, key, base, url, transform, allowed, reserveProvider=null, /** @type {import('./request-lifetime.mjs').RequestOptions} */ options={}) {
++    checkRequest(options);
+     if (!allowed) return { ...base, status: 'disabled', message: 'This provider is not enabled for this deployment.', fetchedAt: null, fromCache: false };
+     const cached = cache.get(key);
+-    if (cached && now() - cached.at < cacheMs) return { ...base, ...cached.data, fromCache: true };
+-    if (pending.has(key)) return { ...base, ...await pending.get(key) };
++    if (cached && now() - cached.at < cacheMs) return structuredClone({ ...base, ...cached.data, fromCache: true });
+     const lane = lanes[kind]; const spacing = kind === 'route' ? 1000 : 100;
+-    if (lane.active || now() - lane.lastStart < spacing) return { ...base, status: 'busy', message: 'Location lookup is busy. Retry shortly.', retryAfterMs: Math.max(100, spacing - (now() - lane.lastStart)), fetchedAt: null, fromCache: false };
+-    lane.active = true; lane.lastStart = now();
+-    const task = Promise.resolve().then(async () => {
++    if (!pending.has(key) && (lane.active || now() - lane.lastStart < spacing)) return { ...base, status: 'busy', message: 'Location lookup is busy. Retry shortly.', retryAfterMs: Math.max(100, spacing - (now() - lane.lastStart)), fetchedAt: null, fromCache: false };
++    if (!pending.has(key)) { lane.active = true; lane.lastStart = now(); }
++    return { ...base, ...await requests.run(key, options, async lifetime => {
+       try {
+-        if(reserveProvider && !(await budget.reserve(reserveProvider)))return {status:'disabled',message:'The routing request budget is exhausted or unavailable.',fetchedAt:null,fromCache:false};
+-        const payload = await boundedJson(fetchImpl, url, timeoutMs, kind === 'route' ? 8388608 : 262144);
++        lifetime.check();
++        const allowed = !reserveProvider || await budget.reserve(reserveProvider); lifetime.check();
++        if(!allowed)return {status:'disabled',message:'The routing request budget is exhausted or unavailable.',fetchedAt:null,fromCache:false};
++        const payload = await boundedJson(fetchImpl, url, timeoutMs, kind === 'route' ? 8388608 : 262144, lifetime);
++        lifetime.check();
+         const data = { ...transform(payload), fetchedAt: new Date(now()).toISOString(), fromCache: false };
++        lifetime.check();
+         if (cache.size >= MAX_CACHE) cache.delete(cache.keys().next().value);
+         cache.set(key, { at: now(), data });
+         return data;
+       } catch {
+         return { status: 'unavailable', message: 'The provider could not return a valid result. Try again later.', fetchedAt: null, fromCache: false };
+-      } finally { pending.delete(key); lane.active = false; }
+-    });
+-    pending.set(key, task);
+-    return { ...base, ...await task };
++      }
++    }, {status:'busy',message:'Location lookup is busy. Retry shortly.',retryAfterMs:100,fetchedAt:null,fromCache:false}, {onDrain:()=>{lane.active=false;}}) };
+   }
+-  async function geocode(value) {
++  async function geocode(value, /** @type {import('./request-lifetime.mjs').RequestOptions} */ options = {}) {
++    checkRequest(options);
+     const query = validateGeocodeQuery(value);
+     const url = new URL(GEOCODE_ENDPOINT);
+     url.searchParams.set('q', query); url.searchParams.set('index', 'address,poi'); url.searchParams.set('limit', '5'); url.searchParams.set('autocomplete', '0');
+@@ -164,9 +153,10 @@ export function createGeographyProvider({ env=process.env, budget=/** @type {{re
+           precision: properties?.type === 'housenumber' ? 'address' : 'place', score: typeof properties?.score === 'number' && Number.isFinite(properties.score) ? Math.max(0, Math.min(1, properties.score)) : null }];
+       });
+       return { status: candidates.length ? 'ready' : 'no-results', candidates };
+-    }, enabled);
++    }, enabled, null, options);
+   }
+-  async function reverse(coordinates) {
++  async function reverse(coordinates, /** @type {import('./request-lifetime.mjs').RequestOptions} */ options = {}) {
++    checkRequest(options);
+     if (!validCoordinates(coordinates)) throw new RequestError('Use valid longitude and latitude.', ['lon', 'lat'], 'INVALID_REVERSE_QUERY');
+     const url = new URL(REVERSE_ENDPOINT);
+     url.searchParams.set('lon', String(coordinates[0])); url.searchParams.set('lat', String(coordinates[1]));
+@@ -181,11 +171,12 @@ export function createGeographyProvider({ env=process.env, budget=/** @type {{re
+         return [{ id: `ign-${idFor(`${label}:${point.join(',')}`)}`, label, coordinates: point, source: GEOCODE_SOURCE, precision: feature.properties.type === 'housenumber' ? 'address' : 'place', distanceMeters: typeof distance === 'number' && Number.isFinite(distance) && distance >= 0 ? Math.round(distance) : null }];
+       });
+       return { status: candidates.length ? 'ready' : 'no-results', candidates };
+-    }, enabled);
++    }, enabled, null, options);
+   }
+-  async function route(value) {
++  async function route(value, /** @type {import('./request-lifetime.mjs').RequestOptions} */ options = {}) {
++    checkRequest(options);
+     const { origin, destination, waypoints=[] } = validateRouteRequest(value);
+-    if(routing.provider==='tomtom')return tomtomRoute(origin,destination,waypoints);
++    if(routing.provider==='tomtom')return tomtomRoute(origin,destination,waypoints,options);
+     const points=[origin,...waypoints,destination];
+     const pair=points.map(point=>point.coordinates.join(',')).join(';');
+     const url = new URL(`${routing.endpoint}${pair}`);
+@@ -209,9 +200,9 @@ export function createGeographyProvider({ env=process.env, budget=/** @type {{re
+       if(waypoints.length&&(!Array.isArray(payload.waypoints)||payload.waypoints.length!==points.length||!payload.waypoints.every(point=>validCoordinates(point?.location))))throw new Error('provider-waypoint-format');
+       const snappedPoints = Array.isArray(payload.waypoints) && payload.waypoints.length === points.length ? payload.waypoints.map(point => validCoordinates(point?.location) ? { coordinates: point.location, distanceMeters: typeof point.distance === 'number' && Number.isFinite(point.distance) && point.distance >= 0 ? Math.round(point.distance) : null } : null) : [];
+       return { status: routes.length ? 'ready' : 'no-route', routes, snappedPoints };
+-    }, enabled && routingEnabled);
++    }, enabled && routingEnabled, null, options);
+   }
+-  async function tomtomRoute(origin,destination,waypoints=[]) {
++  async function tomtomRoute(origin,destination,waypoints=[],/** @type {import('./request-lifetime.mjs').RequestOptions} */ options={}) {
+     const points=[origin,...waypoints,destination].map(point=>point.coordinates);
+     const pair=points.map(point=>`${point[1]},${point[0]}`).join(':');
+     const url=new URL(`${TOMTOM_ROUTE_ENDPOINT}${pair}/json`);
+@@ -249,7 +240,7 @@ export function createGeographyProvider({ env=process.env, budget=/** @type {{re
+           departureTime:optionalTime(summary.departureTime),arrivalTime:optionalTime(summary.arrivalTime),tolls:{status:'unknown',costCents:null},fuelCostCents:null,chargingCostCents:null};
+       });
+       return {status:routes.length?'ready':'no-route',routes,snappedPoints:[]};
+-    },allowed,'routing');
++    },allowed,'routing',options);
+   }
+   return { geocode, reverse, route, capabilities: () => ({ geocoding: enabled ? 'enabled' : 'disabled', reverseGeocoding: enabled ? 'enabled' : 'disabled', routing: enabled && routingEnabled && (routing.provider!=='tomtom'||routing.enabled&&Boolean(budget)) ? routing.mode : 'disabled', routingProvider:routing.provider??'osrm', traffic:routing.provider==='tomtom'&&enabled&&routing.enabled&&routingEnabled&&Boolean(budget)?'provider-estimate':'unavailable', tollPrices: 'unconfigured', hotelInventory: 'unconfigured', navigation: 'external-app-handoff-and-labelled-road-replay' }) };
+ }
+diff --git a/server/hotels.mjs b/server/hotels.mjs
+index 853596a..ef0cb5b 100644
+--- a/server/hotels.mjs
++++ b/server/hotels.mjs
+@@ -1,4 +1,5 @@
+ import { isIP } from 'node:net';
++import { checkRequest, createRequestCoalescer } from './request-lifetime.mjs';
+ import { RequestError } from '../shared/planner.mjs';
+ import { validCoordinates } from './geography.mjs';
+ 
+@@ -118,16 +119,6 @@ function recommendation(hotels) {
+   return { ...best, currency: 'EUR', comparisonScope: 'returned-fully-priced-options-for-same-dates-and-room-occupancy', reason: 'Lowest complete public quote including disclosed mandatory fees among returned options for these dates and rooms. Amenities and cancellation terms may differ.' };
+ }
+ 
+-async function boundedJson(response, maxBytes) {
+-  if (!response.ok || response.status >= 300 || response.redirected || Number(response.headers.get('content-length')) > maxBytes || !response.body || !/^application\/json(?:\s*;|$)/i.test(response.headers.get('content-type') ?? '')) throw new Error('hotel-provider-response');
+-  const reader = response.body.getReader(); const chunks = []; let size = 0;
+-  try { while (true) { const { done, value } = await reader.read(); if (done) break; size += value.byteLength; if (size > maxBytes) throw new Error('hotel-provider-size'); chunks.push(value); } }
+-  catch (error) { await reader.cancel().catch(() => {}); throw error; }
+-  const bytes = new Uint8Array(size); let offset = 0;
+-  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+-  return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+-}
+-
+ /** Read-only provider. Search and details never call prebook, payments or booking endpoints. */
+ export function createHotelProvider({ env = process.env, fetchImpl = globalThis.fetch, now = Date.now, budget = null, timeoutMs = 8000, cacheMs = 30000, maxBytes = 1048576 } = {}) {
+   const environment = ['sandbox', 'production'].includes(env.TRIP_LITEAPI_ENV) ? env.TRIP_LITEAPI_ENV : null;
+@@ -138,44 +129,45 @@ export function createHotelProvider({ env = process.env, fetchImpl = globalThis.
+   const approvalConfigured = env.TRIP_LITEAPI_READ_ONLY_APPROVED === 'true';
+   const enabled = configurationReady && (environment === 'sandbox' || approvalConfigured);
+   const disabledStatus = configurationReady && environment === 'production' && !approvalConfigured ? 'not-approved' : 'disabled';
+-  const cache = new Map(); const pending = new Map();
++  const cache = new Map(); const pending = new Map(); const requests = createRequestCoalescer({ pending });
+   const base = () => ({ provider: 'Nuitee Connect / LiteAPI', environment, sandbox: environment === 'sandbox', sourceUrl: HOTEL_SOURCE, bookable: false, bookingStatus: 'not-booked', fromCache: false, fetchedAt: null });
+   function capabilities() { return { configured: enabled, approvalConfigured, hotelSearch: enabled ? 'configured' : 'disabled', hotelDetails: enabled ? 'configured' : 'disabled', hotelBooking: 'disabled', environment, sandbox: environment === 'sandbox', upstreamHealth: 'not-probed' }; }
+-  async function requestJson(url, options) {
+-    if (!await budget.reserve('hotels')) throw new Error('hotel-budget-exhausted');
+-    const controller = new AbortController(); let timer;
+-    try {
+-      const deadline = new Promise((_, reject) => { timer = setTimeout(() => { controller.abort(); reject(new Error('hotel-timeout')); }, Math.max(1, Math.min(timeoutMs, 10000))); });
+-      return await Promise.race([Promise.resolve().then(async () => {
+-        const response = await fetchImpl(url, { ...options, signal: controller.signal, redirect: 'error', headers: { accept: 'application/json', 'X-API-Key': key, ...(options.method === 'POST' ? { 'content-type': 'application/json' } : {}) } });
+-        if (response.status === 204) return { data: [], hotels: [], sandbox: environment === 'sandbox' };
+-        return boundedJson(response, Math.max(1024, Math.min(maxBytes, 1048576)));
+-      }), deadline]);
+-    } finally { clearTimeout(timer); }
++  async function requestJson(url, options, lifetime) {
++    lifetime.check();
++    const allowed = await budget.reserve('hotels'); lifetime.check();
++    if (!allowed) throw new Error('hotel-budget-exhausted');
++    return lifetime.timeout(Math.max(1, Math.min(timeoutMs, 10000)), async active => {
++      active.check();
++      const response = await active.wait(fetchImpl(url, { ...options, signal: active.signal, redirect: 'error', headers: { accept: 'application/json', 'X-API-Key': key, ...(options.method === 'POST' ? { 'content-type': 'application/json' } : {}) } }));
++      if (response.status === 204) return { data: [], hotels: [], sandbox: environment === 'sandbox' };
++      if (response.redirected || !/^application\/json(?:\s*;|$)/i.test(response.headers.get('content-type') ?? '')) {
++        if(response.body)void active.track(response.body.cancel()).catch(()=>{});
++        throw new Error('hotel-provider-response');
++      }
++      return active.readJson(response, Math.max(1024, Math.min(maxBytes, 1048576)));
++    });
+   }
+-  async function cachedCall(cacheKey, ttl, fallback, run) {
++  async function cachedCall(cacheKey, ttl, fallback, run, options) {
++    checkRequest(options);
+     const cached = cache.get(cacheKey);
+     if (cached && now() - cached.at < ttl) return structuredClone({ ...cached.data, fromCache: true });
+-    if (pending.has(cacheKey)) return structuredClone(await pending.get(cacheKey));
+-    if (pending.size >= 2) return { ...fallback, status: 'busy' };
+-    const task = Promise.resolve().then(async () => {
++    return requests.run(cacheKey, options, async lifetime => {
+       try {
+-        const data = await run();
++        const data = await run(lifetime); lifetime.check();
+         if (cache.size >= 64) cache.delete(cache.keys().next().value);
+         cache.set(cacheKey, { at: now(), data }); return data;
+       } catch (error) { return { ...fallback, status: error?.message === 'hotel-budget-exhausted' ? 'budget-exhausted' : 'unavailable' }; }
+-      finally { pending.delete(cacheKey); }
+-    });
+-    pending.set(cacheKey, task); return structuredClone(await task);
++    }, { ...fallback, status: 'busy' });
+   }
+-  async function query(input) {
++  async function query(input, /** @type {import('./request-lifetime.mjs').RequestOptions} */ options = {}) {
++    checkRequest(options);
+     const request = validateHotelQuery(input, now());
+     const fallback = { ...base(), ...request, hotels: [], recommendation: null, truncated: false, disclosure: 'Read-only hotel quotes for the exact dates and distributed room occupancies. Rates may change; no reservation is held. Public price uses supplier suggested selling price and disclosed excluded fees. Results are a bounded subset, not an exhaustive cheapest-hotel search.' };
+     if (environment === 'sandbox') fallback.disclosure = `Sandbox test inventory and prices; unavailable for real booking. ${fallback.disclosure}`;
+     if (!enabled) return { ...fallback, status: disabledStatus };
+-    return cachedCall(`rates:${JSON.stringify(request)}`, Math.max(0, Math.min(cacheMs, 60000)), fallback, async () => {
++    return cachedCall(`rates:${JSON.stringify(request)}`, Math.max(0, Math.min(cacheMs, 60000)), fallback, async lifetime => {
+       const payload = await requestJson(HOTEL_RATES_ENDPOINT, { method: 'POST', body: JSON.stringify({ latitude: request.coordinates[1], longitude: request.coordinates[0], radius: Math.round(request.radiusKm * 1000),
+-        checkin: request.checkin, checkout: request.checkout, currency: 'EUR', guestNationality: request.guestNationality, occupancies: request.occupancies, limit: MAX_HOTELS, maxRatesPerHotel: MAX_OFFERS, includeHotelData: true, timeout: 6 }) });
++        checkin: request.checkin, checkout: request.checkout, currency: 'EUR', guestNationality: request.guestNationality, occupancies: request.occupancies, limit: MAX_HOTELS, maxRatesPerHotel: MAX_OFFERS, includeHotelData: true, timeout: 6 }) }, lifetime);
+       if (!ownObject(payload) || !Array.isArray(payload.data) || payload.data.length > 100 || payload.hotels !== undefined && !Array.isArray(payload.hotels) || environment === 'production' && payload.sandbox === true || environment === 'sandbox' && payload.sandbox === false) throw new Error('hotel-provider-format');
+       const metadata = new Map((payload.hotels ?? []).slice(0, 100).filter(item => ownObject(item) && id(item.id)).map(item => [item.id, item]));
+       const hotels = []; const seen = new Set(); let truncated = payload.data.length > MAX_HOTELS;
+@@ -189,21 +181,23 @@ export function createHotelProvider({ env = process.env, fetchImpl = globalThis.
+         if (hotels.length === MAX_HOTELS) break;
+       }
+       return { ...fallback, status: hotels.length ? 'ready' : 'no-data', hotels, recommendation: recommendation(hotels), fetchedAt: new Date(now()).toISOString(), truncated };
+-    });
++    }, options);
+   }
+-  async function detail(input) {
++  async function detail(input, /** @type {import('./request-lifetime.mjs').RequestOptions} */ options = {}) {
++    checkRequest(options);
+     if (!ownObject(input) || Object.keys(input).some(key => key !== 'hotelId') || !id(input.hotelId)) invalid(['hotelId'], 'Provide a valid provider hotel ID.');
++    input=structuredClone(input);
+     const fallback = { ...base(), sourceUrl: HOTEL_DETAILS_SOURCE, hotel: null, disclosure: 'Supplier-reported hotel metadata. Contact availability and image rights must be verified; no booking is created.' };
+     if (!enabled) return { ...fallback, status: disabledStatus };
+-    return cachedCall(`detail:${input.hotelId}`, 600000, fallback, async () => {
++    return cachedCall(`detail:${input.hotelId}`, 600000, fallback, async lifetime => {
+       const url = new URL(HOTEL_DETAILS_ENDPOINT); url.searchParams.set('hotelId', input.hotelId); url.searchParams.set('timeout', '4');
+-      const payload = await requestJson(url.href, { method: 'GET' });
++      const payload = await requestJson(url.href, { method: 'GET' }, lifetime);
+       if (!ownObject(payload?.data) || payload.data.id !== input.hotelId) throw new Error('hotel-details-format');
+       const hotel = hotelMetadata(payload.data, input.hotelId);
+       const suppliedPhone = text(payload.data.phone); const phone = suppliedPhone.replace(/[\s().-]/g, '');
+       if (/^\+[1-9]\d{6,14}$/.test(phone)) { hotel.phone = phone; hotel.phoneSource = { url: HOTEL_DETAILS_SOURCE, verifiedAt: new Date(now()).toISOString().slice(0, 10), provider: 'Nuitee Connect hotel metadata', verification: 'provider-reported' }; }
+       return { ...fallback, status: 'ready', hotel, fetchedAt: new Date(now()).toISOString() };
+-    });
++    }, options);
+   }
+   return { query, detail, capabilities };
+ }
+diff --git a/server/itinerary-comparison.mjs b/server/itinerary-comparison.mjs
+index 9008a89..94253a4 100644
+--- a/server/itinerary-comparison.mjs
++++ b/server/itinerary-comparison.mjs
+@@ -1,3 +1,4 @@
++import {checkRequest} from './request-lifetime.mjs';
+ import {createEvSessionClockQualifier,evSessionClockUnknownSlots} from './ev-session-clock.mjs';
+ import {RequestError} from '../shared/planner.mjs';
+ import {normalizeJourneyItinerary,optimizeJourneyItinerary,normalizeJourneySearchItinerary,optimizeJourneySearchItinerary} from '../shared/journey-itinerary.mjs';
+@@ -125,9 +126,9 @@ function roadsStaysInput(raw) {
+   return structuredClone({mode:raw.mode,candidates:normalizedCandidates});
+ }
+ 
+-async function compareRoadsStays(raw,{now,getRouteEntry,resolveStayQuote,signal}) {
++async function compareRoadsStays(raw,{now,getRouteEntry,resolveStayQuote,signal,check}) {
+   // Never retain or mutate the caller's context or private stored road entry.
+-  const input=roadsStaysInput(raw);cancelled(signal);
++  const input=roadsStaysInput(raw);cancelled(signal);checkRequest({signal,check});
+   const rows=input.candidates.map(candidate=>{
+     const {road,context}=candidate.journey;
+     const prepared=prepareSourceBoundRoad({quoteToken:road.quoteToken,routeIds:[road.routeId],stops:context.stops.map(stop=>({id:stop.id,point:stop.point}))},{now,getRouteEntry});
+@@ -136,7 +137,7 @@ async function compareRoadsStays(raw,{now,getRouteEntry,resolveStayQuote,signal}
+   });
+   const common=row=>({origin:row.prepared.request.origin,destination:row.prepared.request.destination,source:row.prepared.metadata.routeSource.url,party:row.context.party,departureDate:row.context.departureDate,departureTime:row.context.schedule.departureTime,timeZone:row.context.schedule.timeZone,totalBudgetCents:row.context.totalBudgetCents??null,meals:tripMealPolicy(row.context.meals,row.context.stops)});
+   if(rows.some(row=>!same(common(row),common(rows[0]))))fail('Compare the same endpoints, source, guests, departure date, timetable and cash budget.');
+-  const checkRoads=()=>{cancelled(signal);for(const row of rows){row.prepared.checkFresh();if(timestamp(row.prepared.entry.result.fetchedAt)+ROAD_TTL<=now())fail('The source road expired while comparing itineraries.');}};
++  const checkRoads=()=>{cancelled(signal);checkRequest({signal,check});for(const row of rows){row.prepared.checkFresh();if(timestamp(row.prepared.entry.result.fetchedAt)+ROAD_TTL<=now())fail('The source road expired while comparing itineraries.');}};
+   const resolveStays=async row=>{
+     const evidence=[];
+     for(const [index,selector] of row.input.stays.entries()) {
+@@ -147,7 +148,7 @@ async function compareRoadsStays(raw,{now,getRouteEntry,resolveStayQuote,signal}
+         else if(typeof resolveStayQuote!=='function')value=unknownStay('quote-registry-unavailable');
+         else {
+           const selection={...selector.quote,point:structuredClone(stop.point),checkin:stop.checkin,checkout:stop.checkout,party:party(stop.party)};
+-          let source;try{source=await resolveStayQuote(selection);}catch{source=null;}
++          let source;try{source=await resolveStayQuote(selection,{signal,check:checkRoads});}catch{source=null;}
+           checkRoads();value=safeStayEvidence(source,selection,now());
+         }
+       }
+@@ -173,7 +174,7 @@ async function compareRoadsStays(raw,{now,getRouteEntry,resolveStayQuote,signal}
+ }
+ 
+ /** One source-bound, finite global comparison; prices are selected evidence, never booking authority. */
+-export function createItineraryComparisonService({now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null),resolveStayQuote=/** @type {((input:any)=>any)|null} */(null),quoteTolls=/** @type {((input:any)=>Promise<any>)|null} */(null),resolveFuelPrice=/** @type {((input:any)=>any)|null} */(null),resolveEvSession=/** @type {((input:any)=>any)|null} */(null)}={}) {
++export function createItineraryComparisonService({now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null),resolveStayQuote=/** @type {((input:any,options?:any)=>any)|null} */(null),quoteTolls=/** @type {((input:any,options?:any)=>Promise<any>)|null} */(null),resolveFuelPrice=/** @type {((input:any)=>any)|null} */(null),resolveEvSession=/** @type {((input:any)=>any)|null} */(null)}={}) {
+   return createComparison({now,getRouteEntry,resolveStayQuote,quoteTolls,resolveFuelPrice,resolveEvSession},3);
+ }
+ /** Internal automatic-search assessment only. The public comparison factory
+@@ -182,11 +183,11 @@ export function createItineraryComparisonService({now=()=>Date.now(),getRouteEnt
+ export function createItinerarySearchService(options={}) {
+   return createComparison(options,24);
+ }
+-function createComparison({now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null),resolveStayQuote=/** @type {((input:any)=>any)|null} */(null),quoteTolls=/** @type {((input:any)=>Promise<any>)|null} */(null),resolveFuelPrice=/** @type {((input:any)=>any)|null} */(null),resolveEvSession=/** @type {((input:any)=>any)|null} */(null)}={},candidateLimit=3) {
++function createComparison({now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null),resolveStayQuote=/** @type {((input:any,options?:any)=>any)|null} */(null),quoteTolls=/** @type {((input:any,options?:any)=>Promise<any>)|null} */(null),resolveFuelPrice=/** @type {((input:any)=>any)|null} */(null),resolveEvSession=/** @type {((input:any)=>any)|null} */(null)}={},candidateLimit=3) {
+   const unknownLimit=candidateLimit===24?512:64,normalize=candidateLimit===24?normalizeJourneySearchItinerary:normalizeJourneyItinerary,optimize=candidateLimit===24?optimizeJourneySearchItinerary:optimizeJourneyItinerary;
+-  async function compare(raw,{signal=/** @type {AbortSignal|null} */(null)}={}) {
+-    if(raw&&Object.hasOwn(raw,'mode')){if(candidateLimit!==3)fail('Internal search requires complete declared energy journeys.');return compareRoadsStays(raw,{now,getRouteEntry,resolveStayQuote,signal});}
+-    const input=validateInput(raw,candidateLimit,unknownLimit);cancelled(signal);
++  async function compare(raw,{signal=/** @type {AbortSignal|null} */(null),check=/** @type {(()=>void)|null} */(null)}={}) {
++    if(raw&&Object.hasOwn(raw,'mode')){if(candidateLimit!==3)fail('Internal search requires complete declared energy journeys.');return compareRoadsStays(raw,{now,getRouteEntry,resolveStayQuote,signal,check});}
++    const input=validateInput(raw,candidateLimit,unknownLimit);cancelled(signal);checkRequest({signal,check});
+     const rows=input.candidates.map(candidate=>{
+       if(!dense(candidate.journey?.energy?.routeIds,1,1))fail('Each itinerary must select exactly one current source road.');
+       let entry;
+@@ -208,21 +209,22 @@ function createComparison({now=()=>Date.now(),getRouteEntry=/** @type {((input:a
+     const minimumUnknownSlots=rows.reduce((sum,row)=>sum+evSessionClockUnknownSlots(row.prepared.energy.candidates[0],row.prepared.metadata.evSessions??[])+row.input.stays.filter(stay=>stay.quote===null).length+(row.input.tolls==='unknown'||row.stayStops.length?1:0)+(Object.hasOwn(row.input,'expenses')?tripExpenseCosts(row.input.expenses).filter(cost=>cost.cents===null).length:0),0);
+     if(minimumUnknownSlots>unknownLimit)fail(`Use at most ${unknownLimit} unknown obligations across all selected itineraries.`);
+     const checkRoads=()=>{
++      cancelled(signal);checkRequest({signal,check});
+       for(const row of rows){row.prepared.checkFresh();if(timestamp(row.entry.result.fetchedAt)+ROAD_TTL<=now())fail('The source road expired while comparing itineraries.');}
+     };
+     const resolveStays=async row=>{
+       const evidence=[];
+       for(const [index,selector] of row.input.stays.entries()){
+-        cancelled(signal);const stop=row.stayStops[index];
++        checkRoads();const stop=row.stayStops[index];
+         let value;
+         if(selector.quote===null)value=unknownStay('quote-not-selected');
+         else if(!stop.party||!stop.checkin||!stop.checkout)value=unknownStay('stay-context-missing');
+         else if(typeof resolveStayQuote!=='function')value=unknownStay('quote-registry-unavailable');
+         else {
+           const selection={...selector.quote,point:structuredClone(stop.point),checkin:stop.checkin,checkout:stop.checkout,party:party(stop.party)};
+-          value=safeStayEvidence(await resolveStayQuote(selection),selection,now());
++          value=safeStayEvidence(await resolveStayQuote(selection,{signal,check:checkRoads}),selection,now());
+         }
+-        cancelled(signal);
++        checkRoads();
+         // A supplier price for a different party cannot establish this itinerary's price.
+         if(common.party===null)value=unknownStay('current-party-missing');
+         else if(stop.party&&!same(party(stop.party),common.party))value=unknownStay('current-party-mismatch');
+@@ -238,7 +240,7 @@ function createComparison({now=()=>Date.now(),getRouteEntry=/** @type {((input:a
+       if(row.prepared.timing.departureInstant===null){row.toll=unknownToll('departure-unknown');continue;}
+       if(typeof quoteTolls!=='function'){row.toll=unknownToll('provider-unconfigured');continue;}
+       const route=row.entry.routes.find(route=>route.id===row.input.journey.energy.routeIds[0]);
+-      let result;try{result=await quoteTolls({route:structuredClone(route.geometry),departureAt:row.prepared.timing.departureInstant,paymentMethod:'cash'});}catch{row.toll=unknownToll('provider-unavailable');}
++      let result;try{result=await quoteTolls({route:structuredClone(route.geometry),departureAt:row.prepared.timing.departureInstant,paymentMethod:'cash'},{signal,check:checkRoads});}catch{row.toll=unknownToll('provider-unavailable');}
+       cancelled(signal);checkRoads();
+       if(result)row.toll=safeTollEvidence(result,row.prepared.timing.departureInstant,now());
+     }
+diff --git a/server/live-trip.mjs b/server/live-trip.mjs
+index b4c728f..bf48564 100644
+--- a/server/live-trip.mjs
++++ b/server/live-trip.mjs
+@@ -1,3 +1,4 @@
++import {checkRequest} from './request-lifetime.mjs';
+ import {createRestaurantProvider} from './restaurants.mjs';
+ import {createMealCorridorService} from './meal-corridor.mjs';
+ import {createMealRoadSearchService} from './meal-road-search.mjs';
+@@ -73,8 +74,8 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
+   const stayDetourService=createStayDetourService({now,getRouteEntry:routeEntry});
+   const breakDetourService=createBreakDetourService({now,getRouteEntry:routeEntry});
+   const chargingDetourService=createChargingDetourService({now,getRouteEntry:routeEntry,getChargingEntry:input=>stations.get(input.stationToken)});
+-  const itineraryService=createItineraryComparisonService({now,getRouteEntry:routeEntry,resolveFuelPrice,resolveEvSession,resolveStayQuote:selection=>stayQuotes.resolve(selection),quoteTolls:input=>tolls.query(input)});
+-  const itinerarySearchService=createItinerarySearchService({now,getRouteEntry:routeEntry,resolveFuelPrice,resolveEvSession,resolveStayQuote:selection=>stayQuotes.resolve(selection),quoteTolls:input=>tolls.query(input)});
++  const itineraryService=createItineraryComparisonService({now,getRouteEntry:routeEntry,resolveFuelPrice,resolveEvSession,resolveStayQuote:selection=>stayQuotes.resolve(selection),quoteTolls:(input,options)=>tolls.query(input,options)});
++  const itinerarySearchService=createItinerarySearchService({now,getRouteEntry:routeEntry,resolveFuelPrice,resolveEvSession,resolveStayQuote:selection=>stayQuotes.resolve(selection),quoteTolls:(input,options)=>tolls.query(input,options)});
+   function stayRoadDeadline(entry) {
+     const time=now(),observed=Date.parse(entry?.result?.fetchedAt??'');
+     if(!entry||!Number.isFinite(time)||!Number.isFinite(entry.expiresAt)
+@@ -97,11 +98,14 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
+     let suggestions;try{suggestions=suggestedRoadStops(route,{maxDailyDrivingHours:input.maxDailyDrivingHours,departureDate:input.departureDate});}catch{error('Choose a valid driving day and departure date.');}
+     return {status:'ready',anchors:suggestions.map(anchor=>({...anchor,anchorToken:put(anchors,{coordinates:anchor.coordinates,roadToken:input.quoteToken,routeId:input.routeId},deadline),anchorExpiresAt:new Date(deadline).toISOString()})),disclosure:suggestions.some(anchor=>anchor.planningBasis==='provider-step-time')?'Approximate areas balanced by reported step driving time. Within-step times are interpolated; traffic, hotel detours, rest stops and arrival hours are not verified.':suggestions.length===1?'Destination area with reported total driving time. Traffic, hotel detours, rest stops and arrival hours are not verified.':'Approximate areas spaced by distance. Daily driving times are unknown; traffic, hotel detours, rest stops and arrival hours are not verified.'};
+   }
+-  async function hotelSearch(input) {
++  async function hotelSearch(input,options={}) {
++    checkRequest(options);
+     exactKeys(input,['anchorToken','checkin','checkout','adults','children','rooms','guestNationality','radiusKm']);
+-    const anchor=anchors.get(input.anchorToken);currentStayArea(anchor);
+-    const {anchorToken,...query}=input;
+-    const result=await hotels.query({...query,coordinates:anchor.coordinates});
++    const anchor=structuredClone(anchors.get(input.anchorToken));currentStayArea(anchor);
++    const lifetime={signal:options.signal,check:()=>{checkRequest(options);currentStayArea(anchor);}};
++    const {anchorToken,...query}=structuredClone(input);
++    const result=await hotels.query({...query,coordinates:anchor.coordinates},lifetime);
++    checkRequest(lifetime);
+     const deadline=currentStayArea(anchor);
+     if(result.status!=='ready')return result;
+     const observed=Date.parse(result.fetchedAt??'');
+@@ -112,11 +116,13 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
+     const detailToken=put(hotelSearches,{ids:(result.hotels??[]).map(hotel=>hotel.id),quoteToken:quote?.quoteToken??null,roadToken:anchor.roadToken,routeId:anchor.routeId},detailDeadline);
+     return {...result,...(quote??{}),hotels:result.hotels.map(approvePhotos),detailToken,detailExpiresAt:new Date(detailDeadline).toISOString(),roadExpiresAt:new Date(deadline).toISOString(),detourStatus:'unverified'};
+   }
+-  async function hotelDetail(input) {
+-    exactKeys(input,['detailToken','hotelId']);const search=hotelSearches.get(input.detailToken);
++  async function hotelDetail(input,options={}) {
++    checkRequest(options);
++    exactKeys(input,['detailToken','hotelId']);input=structuredClone(input);const search=structuredClone(hotelSearches.get(input.detailToken));
+     if(!search||search.expiresAt<=now()||!search.ids.includes(input.hotelId))error('Choose a stay from a current search.');
+     currentStayArea(search);
+-    const result=await hotels.detail({hotelId:input.hotelId});currentStayArea(search);
++    const lifetime={signal:options.signal,check:()=>{checkRequest(options);currentStayArea(search);}};
++    const result=await hotels.detail({hotelId:input.hotelId},lifetime);checkRequest(lifetime);
+     if(search.quoteToken)stayQuotes.registerDetails({quoteToken:search.quoteToken,hotelId:input.hotelId,result});return result.hotel?{...result,hotel:approvePhotos(result.hotel)}:result;
+   }
+   function registerCharging(result) {
+@@ -130,34 +136,42 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
+     const expiresAt=Math.min(road.expiresAt,...dates.map(value=>value+EV_SESSION_TTL));
+     return {...result,stationToken:put(stations,{ids:result.stations.map(station=>station.id),stations:structuredClone(result.stations),status:result.status,fetchedAt:result.fetchedAt,corridorRoad:{quoteToken:road.quoteToken,routeId:road.routeId}},expiresAt),stationExpiresAt:new Date(expiresAt).toISOString()};
+   }
+-  async function evEstimate(input) {
++  async function evEstimate(input,options={}) {
++    checkRequest(options);
+     exactKeys(input,['stationToken','stationId','vehicleId','socStart','socEnd','startTimeMinutes','tariffIds','maxMonthlyFees','language']);
+-    const found=stations.get(input.stationToken);
++    input=structuredClone(input);const found=structuredClone(stations.get(input.stationToken));
+     if(!found||found.expiresAt<=now()||!found.ids.includes(input.stationId))error('Recheck nearby charging before requesting a session price.');
+     const station=found.stations.find(station=>station.id===input.stationId),point=evDiscoveryPoint(station),fetched=Date.parse(station?.fetchedAt??found.fetchedAt);
+     if(!point||!Number.isFinite(fetched)||fetched>now()||fetched+EV_SESSION_TTL<=now())error('Recheck a fresh charging point before requesting a session price.');
+     const discoveryExpiresAt=Math.min(found.expiresAt,fetched+EV_SESSION_TTL);
+-    const catalog=await vehicleCatalog.query();
++    const lifetime={signal:options.signal,check:()=>{checkRequest(options);if(discoveryExpiresAt<=now())error('The charging search expired before requesting a session price.');}};
++    const catalog=await vehicleCatalog.query(lifetime);checkRequest(lifetime);
+     if(catalog.status!=='ready'||!catalog.vehicles.some(vehicle=>vehicle.id===input.vehicleId))error('Choose a vehicle from the current connected model list.');
+     if(discoveryExpiresAt<=now())error('The charging search expired before requesting a session price.');
+-    const {stationToken,...query}=input,result=await evPrices.query(query,point.coordinates.slice());
+-    const currentCatalog=await vehicleCatalog.query(),vehicle=currentCatalog.vehicles?.find(vehicle=>vehicle.id===input.vehicleId);
++    const {stationToken,...query}=input,result=await evPrices.query(query,point.coordinates.slice(),lifetime);
++    checkRequest(lifetime);
++    const currentCatalog=await vehicleCatalog.query(lifetime);checkRequest(lifetime);const vehicle=currentCatalog.vehicles?.find(vehicle=>vehicle.id===input.vehicleId);
+     if(discoveryExpiresAt<=now()||currentCatalog.status!=='ready'||!vehicle)error('The charging point or vehicle list expired during the session request.');
+     return evSessions.register({result,request:query,point,vehicleLabel:vehicle.label,discoveryExpiresAt});
+   }
+-  async function estimate(input) {
++  async function estimate(input,options={}) {
++    checkRequest(options);
+     exactKeys(input,['quoteToken','profile','departureAt','paymentMethod','valueOfTimeCentsPerHour','maxExtraMinutes']);
+-    const saved=getRoutes(input);if(!validateCostProfile(input.profile))error('Choose valid energy consumption and prices.');const profile=input.profile;
++    const entry=structuredClone(routeEntry(input)),saved=entry.routes;input=structuredClone(input);if(!validateCostProfile(input.profile))error('Choose valid energy consumption and prices.');const profile=input.profile;
+     if(input.departureAt!==undefined&&(typeof input.departureAt!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(input.departureAt)||!Number.isFinite(Date.parse(input.departureAt))))error('Choose a valid departure time.');
+     if(input.paymentMethod!==undefined&&!['cash','tag'].includes(input.paymentMethod))error('Choose cash or tag toll payment.');
+     for(const [key,max] of [['valueOfTimeCentsPerHour',100000],['maxExtraMinutes',1440]])if(input[key]!==undefined&&(!Number.isSafeInteger(input[key])||input[key]<0||input[key]>max))error('Choose a valid time preference.');
++    const lifetime={signal:options.signal,check:()=>{checkRequest(options);if(!Number.isFinite(now())||!Number.isFinite(entry.expiresAt)||entry.expiresAt<=now())error('The road preview expired. Recheck it before requesting estimates.');}};
+     // Sequential requests keep concurrency, retries and invoice exposure bounded.
+     const estimates=[];
+     for(const route of saved.slice(0,3)) {
+-      const toll=await tolls.query({route:route.geometry,departureAt:input.departureAt,paymentMethod:input.paymentMethod??'cash'});
++      checkRequest(lifetime);
++      const toll=await tolls.query({route:structuredClone(route.geometry),departureAt:input.departureAt,paymentMethod:input.paymentMethod??'cash'},lifetime);
++      checkRequest(lifetime);
+       const withToll={...route,tolls:{status:toll.status==='ready'?'estimated':'unknown',costCents:toll.tollCents??toll.costCents??null,currency:toll.currency}};
+       estimates.push({...withToll,tollSource:toll,cost:calculateRouteCost(withToll,profile)});
+     }
++    checkRequest(lifetime);
+     const comparison=rankRouteCosts(estimates,profile,{valueOfTimeCentsPerHour:input.valueOfTimeCentsPerHour,maxExtraMinutes:input.maxExtraMinutes});
+     return {status:'ready',routes:estimates.map(route=>({id:route.id,distanceMeters:route.distanceMeters,durationSeconds:route.durationSeconds,tollSource:route.tollSource,cost:route.cost})),comparison,fetchedAt:new Date(now()).toISOString(),disclosure:'Road and energy estimates only. Hotels, parking, detours, meals and actual charging sessions are excluded. Unknown components prevent a cheapest-total claim.'};
+   }
+diff --git a/server/meal-corridor.mjs b/server/meal-corridor.mjs
+index 54968fd..eb5c42e 100644
+--- a/server/meal-corridor.mjs
++++ b/server/meal-corridor.mjs
+@@ -1,3 +1,4 @@
++import {checkRequest} from './request-lifetime.mjs';
+ import {RequestError} from '../shared/planner.mjs';
+ import {pause} from './fuel-detours.mjs';
+ 
+@@ -6,9 +7,9 @@ const exact=(value,keys)=>value&&typeof value==='object'&&!Array.isArray(value)&
+ const good=row=>['ready','no-data'].includes(row.status);
+ /** One explicit bounded search; provider concurrency/cache/daily quotas stay shared. */
+ export function createMealCorridorService({mealService,provider,now=()=>Date.now(),wallNow=()=>Date.now(),wait=pause,lane=sharedLane,timeoutMs=25000}){
+- async function search(raw,{signal=/** @type {AbortSignal|null} */(null)}={}){
++ async function search(raw,{signal=/** @type {AbortSignal|null} */(null),check=/** @type {(()=>void)|null} */(null)}={}){
+   if(!exact(raw,['quoteToken','routeId','windowId','context','radiusMeters'])||![500,1000,2000].includes(raw.radiusMeters))throw new RequestError('Choose a current dated meal window and search radius.',[],'INVALID_PROVIDER_REQUEST');
+-  if(signal?.aborted)return {status:'cancelled',results:[],areas:[]};
++  if(signal?.aborted)return {status:'cancelled',results:[],areas:[]};checkRequest({signal,check});
+   if(lane.active)return {status:'busy',results:[],areas:[]};
+   const {radiusMeters,...input}=raw,derived=mealService.corridorAreas(input),{status:areaStatus,...bound}=derived;
+   const reportedSpacing=provider.capabilities?.().minimumIntervalMs,spacing=Number.isFinite(reportedSpacing)?Math.max(2000,reportedSpacing):2000;
+@@ -28,7 +29,9 @@ export function createMealCorridorService({mealService,provider,now=()=>Date.now
+    while(lastQueryEnd!==null&&wallNow()-lastQueryEnd<spacing&&current())await wait(spacing-(wallNow()-lastQueryEnd),active.signal);
+    if(!current())return null;
+    queries++;
+-   const promise=mealService.search({mealAreaToken:area.token,radiusMeters});
++   const checkpoint=()=>{checkRequest({signal:active.signal,check});if(!current())throw new RequestError('The meal search expired.',[],'INVALID_PROVIDER_REQUEST');};
++   checkpoint();
++   const promise=mealService.search({mealAreaToken:area.token,radiusMeters},{signal:active.signal,check:checkpoint});
+    let aborted;const stop=new Promise(resolve=>{aborted=()=>resolve(null);active.signal.addEventListener('abort',aborted,{once:true});if(active.signal.aborted)aborted();});
+    try{return await Promise.race([promise,stop]);}finally{lastQueryEnd=wallNow();active.signal.removeEventListener('abort',aborted);}
+   }
+@@ -37,12 +40,12 @@ export function createMealCorridorService({mealService,provider,now=()=>Date.now
+    for(const area of base.areas){
+     if(!current())return terminal();
+     if(stop){results.push(stopped(area));continue;}
+-    let row;try{row=await query(area);}catch{if(!current())return terminal();row={...stopped(area),status:'unavailable'};}
++    let row;try{row=await query(area);}catch{if(!current())return terminal();checkRequest({signal:active.signal,check});row={...stopped(area),status:'unavailable'};}
+     if(!row||!current()||row.status==='expired')return terminal();
+     results.push(row);if(good(row)){expiry=Math.min(expiry,Date.parse(row.expiresAt));if(!Number.isFinite(expiry)||!current())return terminal();arm();}
+     if(['disabled','budget-exhausted'].includes(row.status))stop=true;
+    }
+-   if(!current())return terminal();
++   if(!current())return terminal();checkRequest({signal:active.signal,check});
+    const completed=results.filter(good).length,hasChoices=results.some(row=>good(row)&&row.candidates.length),all=completed===base.areas.length;
+    const sourceExpiry=Math.min(expiry,...results.filter(good).map(row=>Date.parse(row.expiresAt)));
+    if(!Number.isFinite(sourceExpiry)||sourceExpiry<=now())return terminal();
+diff --git a/server/meal-road-search.mjs b/server/meal-road-search.mjs
+index af21e17..6f41965 100644
+--- a/server/meal-road-search.mjs
++++ b/server/meal-road-search.mjs
+@@ -1,3 +1,4 @@
++import {checkRequest} from './request-lifetime.mjs';
+ import {randomBytes} from 'node:crypto';
+ import {RequestError} from '../shared/planner.mjs';
+ import {validateRouteRequest} from './geography.mjs';
+@@ -12,7 +13,7 @@ export function createMealRoadSearchService({getRouteEntry,provider,now=()=>Date
+  const areas=new Map();
+  function road(input){
+   if(!token(input.quoteToken)||typeof input.routeId!=='string'||!/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$/.test(input.routeId))fail();
+-  const entry=getRouteEntry(input);let request;try{request=validateRouteRequest(entry?.request);}catch{fail();}
++  const entry=structuredClone(getRouteEntry(input));let request;try{request=validateRouteRequest(entry?.request);}catch{fail();}
+   const selected=entry.routes?.find(row=>row.id===input.routeId),count=(request.waypoints?.length??0)+2,expiry=Math.min(entry.expiresAt,Date.parse(entry.result?.fetchedAt??'')+900000);
+   const current=()=>Number.isFinite(expiry)&&expiry>now()&&validRoadResult(entry.result,request,now())&&selected&&validRoad(selected,count)&&orderedGeometry(selected.geometry.coordinates,request);
+   if(!current())fail();return {entry,request,selected,expiry,current};
+@@ -39,10 +40,13 @@ export function createMealRoadSearchService({getRouteEntry,provider,now=()=>Date
+   const {bound,context,base}=prepare(raw),derived=deriveMealRoadAreas(bound.selected,context,raw.windowId);
+   return {...base,...derived,areas:derived.status==='ready'?derived.areas.map(position=>issue(base,position,bound.expiry)):[]};
+  }
+- async function search(raw){
++ async function search(raw,options={}){
++  checkRequest(options);
+   if(!exact(raw,['mealAreaToken','radiusMeters'])||!token(raw.mealAreaToken)||![500,1000,2000].includes(raw.radiusMeters))fail();
+   const stored=areas.get(raw.mealAreaToken);if(!stored||stored.expiresAt<=now())fail();const bound=road(stored.road);
+-  const result=await provider.query({coordinates:stored.area.point.coordinates.slice(),radiusMeters:raw.radiusMeters});
++  const checkpoint=()=>{checkRequest(options);if(!bound.current()||stored.expiresAt<=now())throw new RequestError('The road preview expired during the meal search.',[],'INVALID_PROVIDER_REQUEST');};
++  let result;try{result=await provider.query({coordinates:stored.area.point.coordinates.slice(),radiusMeters:raw.radiusMeters},{signal:options.signal,check:checkpoint});}catch(error){checkRequest(options);if(bound.current()&&stored.expiresAt>now())throw error;result={};}
++  checkRequest(options);
+   if(!bound.current()||stored.expiresAt<=now())return {status:'expired',candidates:[],fetchedAt:null,expiresAt:null};
+   const fetched=Date.parse(result.fetchedAt??''),expiry=Math.min(stored.expiresAt,bound.expiry,fetched+900000);
+   if(['ready','no-data'].includes(result.status)&&(!Number.isFinite(fetched)||fetched>now()||expiry<=now()))return {status:'expired',candidates:[],fetchedAt:null,expiresAt:null};
+diff --git a/server/restaurant-search.mjs b/server/restaurant-search.mjs
+index 7b9fba9..20101fa 100644
+--- a/server/restaurant-search.mjs
++++ b/server/restaurant-search.mjs
+@@ -1,3 +1,4 @@
++import {checkRequest} from './request-lifetime.mjs';
+ import {RequestError} from '../shared/planner.mjs';
+ import {validateRouteRequest} from './geography.mjs';
+ import {validRoad,validRoadResult,orderedGeometry} from './fuel-detours.mjs';
+@@ -10,15 +11,18 @@ export function validateRestaurantSearch(input){
+ }
+ /** The caller selects a stored road point, never an arbitrary public-query location. */
+ export function createRestaurantSearchService({getRouteEntry,provider,now=()=>Date.now()}){
+- async function search(raw){
+-  const input=validateRestaurantSearch(raw),entry=getRouteEntry(input);let request;
++ async function search(raw,options={}){
++  checkRequest(options);
++  const input=validateRestaurantSearch(raw),entry=structuredClone(getRouteEntry(input));let request;
+   try{request=validateRouteRequest(entry?.request);}catch{fail();}
+   const points=[request.origin,...(request.waypoints??[]),request.destination],route=entry.routes?.find(row=>row.id===input.routeId);
+   const expiry=Math.min(entry.expiresAt,Date.parse(entry.result?.fetchedAt??'')+900000);
+   const current=()=>expiry>now()&&validRoadResult(entry.result,request,now())&&route&&validRoad(route,points.length)&&orderedGeometry(route.geometry.coordinates,request);
+   if(!current())fail();
+   const point=input.at==='origin'?request.origin:input.at==='destination'?request.destination:request.waypoints?.[input.index];if(!point)fail();
+-  const result=await provider.query({coordinates:point.coordinates.slice(),radiusMeters:input.radiusMeters});
++  const checkpoint=()=>{checkRequest(options);if(!current())throw new RequestError('The road preview expired during the restaurant search.',[],'INVALID_PROVIDER_REQUEST');};
++  let result;try{result=await provider.query({coordinates:point.coordinates.slice(),radiusMeters:input.radiusMeters},{signal:options.signal,check:checkpoint});}catch(error){checkRequest(options);if(current())throw error;result={};}
++  checkRequest(options);
+   if(!current())return {status:'expired',candidates:[],source:result.source,fetchedAt:null,expiresAt:null};
+   const fetched=Date.parse(result.fetchedAt??''),sourceExpiry=Math.min(expiry,fetched+900000);
+   if(['ready','no-data'].includes(result.status)&&(!Number.isFinite(fetched)||fetched>now()||sourceExpiry<=now()))return {status:'expired',candidates:[],source:result.source,fetchedAt:null,expiresAt:null};
+diff --git a/server/restaurants.mjs b/server/restaurants.mjs
+index b99db85..75d189f 100644
+--- a/server/restaurants.mjs
++++ b/server/restaurants.mjs
+@@ -1,3 +1,4 @@
++import {checkRequest, createRequestCoalescer} from './request-lifetime.mjs';
+ import { isIP } from 'node:net';
+ import { RequestError } from '../shared/planner.mjs';
+ import { validCoordinates } from './geography.mjs';
+@@ -112,6 +113,7 @@ export function createRestaurantProvider({ env = process.env, fetchImpl = global
+   lanes.cache ??= new Map(); lanes.pending ??= new Map();
+   lanes.active ??= false; lanes.lastStart ??= -Infinity;
+   lanes.day ??= ''; lanes.requests ??= 0; lanes.bytes ??= 0;
++  const requests = createRequestCoalescer({pending: lanes.pending, maxPending: 1, clone: structuredClone});
+   function capabilities() {
+     return { enabled, mode: config.mode, source: RESTAURANT_SOURCE, dataMode: 'reported-places', coverage: 'limited',
+       processLocalLimits: true, persistentBudgetRequired: production, persistentBudgetControlled: production && budgetReady,
+@@ -119,7 +121,8 @@ export function createRestaurantProvider({ env = process.env, fetchImpl = global
+       maxDailyRequests: maxRequests, maxDailyResponseBytes: maxBytes, maxResponseBytes: LIMITS.responseBytes,
+       maxCandidates: 12, radiusOptions: [500, 1000, 2000], ratings: false, prices: false, availability: false, entrancesVerified: false };
+   }
+-  async function query(input) {
++  async function query(input, /** @type {import('./request-lifetime.mjs').RequestOptions} */ options = {}) {
++    checkRequest(options);
+     const request = validateRestaurantQuery(input);
+     const base = { candidates: [], dataMode: 'reported-places', source: RESTAURANT_SOURCE, coverage: 'limited', truncated: false,
+       fetchedAt: null, osmBaseAt: null, fromCache: false };
+@@ -128,54 +131,39 @@ export function createRestaurantProvider({ env = process.env, fetchImpl = global
+     const cached = lanes.cache.get(key);
+     if (cached && now() - cached.at >= 0 && now() - cached.at < LIMITS.cacheMs) return structuredClone({ ...base, ...cached.data, fromCache: true });
+     if (cached) lanes.cache.delete(key);
+-    if (lanes.pending.has(key)) return structuredClone(await lanes.pending.get(key));
+-    if (lanes.active || now() - lanes.lastStart < spacing) return { ...base, status: 'busy', retryAfterMs: Math.max(100, spacing - (now() - lanes.lastStart)) };
+-    const day = new Date(now()).toISOString().slice(0, 10);
+-    if (lanes.day !== day) { lanes.day = day; lanes.requests = 0; lanes.bytes = 0; }
+-    // Reserve the maximum response before dispatch. Failed and oversized responses consume the reservation too.
+-    if (lanes.requests >= maxRequests || lanes.bytes + LIMITS.responseBytes > maxBytes) return { ...base, status: 'budget-exhausted' };
+-    lanes.requests++; lanes.bytes += LIMITS.responseBytes;
+-    lanes.active = true; lanes.lastStart = now();
+-    const controller = new AbortController(); let timer;
+-    const task = Promise.resolve().then(async () => {
++    if (!lanes.pending.has(key) && (lanes.active || now() - lanes.lastStart < spacing)) return { ...base, status: 'busy', retryAfterMs: Math.max(100, spacing - (now() - lanes.lastStart)) };
++    return requests.run(key, options, async lifetime => {
++      lifetime.check();
++      const day = new Date(now()).toISOString().slice(0, 10);
++      if (lanes.day !== day) { lanes.day = day; lanes.requests = 0; lanes.bytes = 0; }
++      // Reserve the maximum response before dispatch. Failed/cancelled attempts remain spent.
++      if (lanes.requests >= maxRequests || lanes.bytes + LIMITS.responseBytes > maxBytes) return { ...base, status: 'budget-exhausted' };
++      lanes.requests++; lanes.bytes += LIMITS.responseBytes;
++      lanes.active = true; lanes.lastStart = now();
+       try {
+         // Reserve inside the shared lane before dispatch; no timeout can launch a late unbudgeted fetch.
+-        if (production && await budget.reserve('restaurants') !== true) return { ...base, status: 'budget-exhausted' };
+-        const work = async () => {
++        if (production && await lifetime.wait(budget.reserve('restaurants')) !== true) return { ...base, status: 'budget-exhausted' };
++        lifetime.check();
++        const result = await lifetime.timeout(timeout, async attempt => {
+           const [lon, lat] = request.coordinates;
+           // `out tags` omits node coordinates. Body retains mapped nodes; center supplies only unverified way/relation bounding-box centers.
+           const queryText = `[out:json][timeout:5];nwr["amenity"~"^(restaurant|fast_food|cafe)$"](around:${request.radiusMeters},${lat},${lon});out body center 80;`;
+           lanes.lastStart = now();
+-          const response = await fetchImpl(config.endpoint, { method: 'POST', redirect: 'error', signal: controller.signal,
++          attempt.check();
++          const response = await attempt.wait(fetchImpl(config.endpoint, { method: 'POST', redirect: 'error', signal: attempt.signal,
+             headers: { accept: 'application/json', 'content-type': 'application/x-www-form-urlencoded', 'user-agent': 'Miloroute-Restaurant-Preview/0.1 (+https://github.com/apocys/trip-app)' },
+-            body: new URLSearchParams({ data: queryText }).toString() });
+-          if (!response.ok || !response.body || Number(response.headers.get('content-length')) > LIMITS.responseBytes) throw new Error('restaurant-response');
+-          const reader = response.body.getReader(); const chunks = []; let bytes = 0;
+-          const cancel = () => { void reader.cancel().catch(() => {}); };
+-          controller.signal.addEventListener('abort', cancel, { once: true });
+-          if (controller.signal.aborted) cancel();
+-          try {
+-            while (true) {
+-              const { done, value } = await reader.read();
+-              if (done) break;
+-              bytes += value.byteLength;
+-              if (bytes > LIMITS.responseBytes) { void reader.cancel().catch(() => {}); throw new Error('restaurant-response-size'); }
+-              chunks.push(value);
+-            }
+-          } finally { controller.signal.removeEventListener('abort', cancel); reader.releaseLock(); }
+-          return parsePlaces(JSON.parse(Buffer.concat(chunks).toString('utf8')), request);
+-        };
+-        const result = await Promise.race([work(), new Promise((_, reject) => { timer = setTimeout(() => { controller.abort(); reject(new Error('restaurant-timeout')); }, timeout); })]);
++            body: new URLSearchParams({ data: queryText }).toString() }));
++          return parsePlaces(await attempt.readJson(response, LIMITS.responseBytes), request);
++        });
++        lifetime.check();
+         const fetchedAt = new Date(now()).toISOString();
+         const data = { ...base, ...result, fetchedAt, osmBaseAt: result.osmBaseAt && Date.parse(result.osmBaseAt) <= Date.parse(fetchedAt) ? result.osmBaseAt : null };
++        lifetime.check();
+         if (lanes.cache.size >= LIMITS.cacheEntries) lanes.cache.delete(lanes.cache.keys().next().value);
+         lanes.cache.set(key, { at: now(), data: structuredClone(data) });
+         return data;
+-      } catch { return { ...base, status: 'unavailable' }; }
+-      finally { clearTimeout(timer); controller.abort(); lanes.active = false; lanes.pending.delete(key); }
+-    });
+-    lanes.pending.set(key, task);
+-    return structuredClone(await task);
++      } catch { lifetime.check(); return { ...base, status: 'unavailable' }; }
++    }, { ...base, status: 'busy', retryAfterMs: Math.max(100, spacing - (now() - lanes.lastStart)) }, {onDrain: () => {lanes.active = false;}});
+   }
+   return { query, capabilities, clear: () => { lanes.cache.clear(); } };
+ }
+diff --git a/server/stay-detours.mjs b/server/stay-detours.mjs
+index 40b03b9..d011d5c 100644
+--- a/server/stay-detours.mjs
++++ b/server/stay-detours.mjs
+@@ -1,3 +1,4 @@
++import {checkRequest} from './request-lifetime.mjs';
+ import {RequestError} from '../shared/planner.mjs';
+ import {validateRouteRequest} from './geography.mjs';
+ import {orderedGeometry,validRoad,validRoadResult,pause} from './fuel-detours.mjs';
+@@ -26,8 +27,8 @@ export function validateStayDetourInput(input) {
+ 
+ /** Compares caller-confirmed addresses against an immutable, short-lived road ticket. */
+ export function createStayDetourService({now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null)}={}) {
+-  async function stayDetours(raw,{route=/** @type {((input:any)=>Promise<any>)|null} */(null),signal=/** @type {AbortSignal|null} */(null)}={}) {
+-    const input=validateStayDetourInput(raw),clock=now();
++  async function stayDetours(raw,{route=/** @type {((input:any,options?:any)=>Promise<any>)|null} */(null),signal=/** @type {AbortSignal|null} */(null),check=/** @type {(()=>void)|null} */(null)}={}) {
++    const input=validateStayDetourInput(raw),clock=now();if(!signal?.aborted)checkRequest({signal,check});
+     if(typeof getRouteEntry!=='function'||typeof route!=='function')fail('Recheck a precise road before comparing stays.');
+     const entry=structuredClone(getRouteEntry(input));
+     if(!entry?.request||!integer(entry.expiresAt,0,Number.MAX_SAFE_INTEGER)||entry.expiresAt<=clock||!validRoadResult(entry.result,entry.request,clock)||!fresh(entry.result.fetchedAt,clock)||!sourceSafe(entry.result.source)||!Array.isArray(entry.routes))fail('Recheck a current source-bound road before comparing stays.');
+@@ -47,7 +48,9 @@ export function createStayDetourService({now=()=>Date.now(),getRouteEntry=/** @t
+       if(!current()){results.push(unknown(candidate.id,'expired'));continue;}
+       const request={...original,waypoints:[...stops.slice(0,input.insertionAfterStop),candidate.point,...stops.slice(input.insertionAfterStop)]};
+       let response;lastStart=Date.now();
+-      try{response=await route(structuredClone(request));}catch{results.push(unknown(candidate.id,'routing-unavailable'));continue;}
++      const checkpoint=()=>{checkRequest({signal,check});if(!current())fail('The road preview expired during the detour search.');};
++      try{checkpoint();response=await route(structuredClone(request),{signal,check:checkpoint});}catch{if(signal?.aborted){results.push(unknown(candidate.id,'cancelled'));continue;}if(!current()){results.push(unknown(candidate.id,'expired'));continue;}checkRequest({signal,check});results.push(unknown(candidate.id,'routing-unavailable'));continue;}
++      if(!signal?.aborted)checkRequest({signal,check});
+       if(signal?.aborted){results.push(unknown(candidate.id,'cancelled'));continue;}
+       if(!current()){results.push(unknown(candidate.id,'expired'));continue;}
+       if(!validRoadResult(response,request,now())||response.source.url!==entry.result.source.url||response.providerMode!==entry.result.providerMode||!sourceSafe(response.source)||!Array.isArray(response.routes)){results.push(unknown(candidate.id,'routing-unavailable'));continue;}
+diff --git a/server/tolls.mjs b/server/tolls.mjs
+index 03b82d9..69fc4cf 100644
+--- a/server/tolls.mjs
++++ b/server/tolls.mjs
+@@ -1,4 +1,5 @@
+ import { createHash } from 'node:crypto';
++import { checkRequest, createRequestCoalescer } from './request-lifetime.mjs';
+ 
+ export const TOLL_ENDPOINT = 'https://apis.tollguru.com/toll/v2/complete-polyline-from-mapping-service';
+ export const TOLL_SOURCE = 'https://tollguru.com/toll-api-docs';
+@@ -18,7 +19,7 @@ function normalizeRequest(input, now) {
+     if (typeof input.departureAt !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2})$/.test(input.departureAt) || !Number.isFinite(Date.parse(input.departureAt)) || Number(input.departureAt.slice(11, 13)) > 23 || Number(input.departureAt.slice(14, 16)) > 59 || Number(input.departureAt.slice(17, 19)) > 59 || new Date(Date.parse(input.departureAt.slice(0, 10))).toISOString().slice(0, 10) !== input.departureAt.slice(0, 10)) throw new Error('invalid-toll-departure');
+     departureAt = new Date(Date.parse(input.departureAt)).toISOString();
+   } else departureAt = new Date(Math.floor(now / 300000) * 300000).toISOString();
+-  return { route, departureAt, paymentMethod };
++  return { route: structuredClone(route), departureAt, paymentMethod };
+ }
+ 
+ /** Google precision-5 encoding: GeoJSON is longitude/latitude; deltas encode latitude first. */
+@@ -28,14 +29,6 @@ export function encodeTollPolyline(coordinates) {
+   for (const [lon, lat] of coordinates) { const latitude = Math.round(lat * 100000); const longitude = Math.round(lon * 100000); result += encode(latitude - previousLat) + encode(longitude - previousLon); previousLat = latitude; previousLon = longitude; }
+   return result;
+ }
+-async function responseJson(response) {
+-  if (!response.ok || !response.body || Number(response.headers.get('content-length')) > MAX_RESPONSE_BYTES) throw new Error('toll-provider-response');
+-  const reader = response.body.getReader(); const chunks = []; let size = 0;
+-  try { while (true) { const { done, value } = await reader.read(); if (done) break; size += value.byteLength; if (size > MAX_RESPONSE_BYTES) throw new Error('toll-provider-size'); chunks.push(value); } }
+-  catch (error) { await reader.cancel().catch(() => {}); throw error; }
+-  const bytes = new Uint8Array(size); let offset = 0; for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+-  return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+-}
+ 
+ /**
+  * Billable calls are off unless credentials, explicit enablement and a budget guard exist.
+@@ -48,10 +41,11 @@ export function createTollProvider({ env = process.env, fetchImpl = globalThis.f
+   const rawKey = env.TRIP_TOLLGURU_KEY;
+   const key = typeof rawKey === 'string' && /^[\x21-\x7e]{8,2048}$/.test(rawKey) ? rawKey : null;
+   const enabled = env.TRIP_TOLLS_ENABLED === 'true'; const budgetReady = Boolean(budget && typeof budget.reserve === 'function');
+-  const cache = new Map(); const pending = new Map();
++  const cache = new Map(); const pending = new Map(); const requests = createRequestCoalescer({ pending });
+   function capabilities() { return { provider: 'tollguru', configured: Boolean(enabled && key && budgetReady), enabled, credentialConfigured: Boolean(key), budgetControlled: budgetReady,
+     vehicleType: VEHICLE, paymentMethods: ['cash', 'tag'], quoteKind: 'provider-estimate', billing: 'custom-polyline-pricing', sourceUrl: TOLL_SOURCE }; }
+-  async function query(input) {
++  async function query(input, /** @type {import('./request-lifetime.mjs').RequestOptions} */ options = {}) {
++    checkRequest(options);
+     const request = normalizeRequest(input, now());
+     const base = { provider: 'tollguru', quoteKind: 'provider-estimate', vehicleType: VEHICLE, paymentMethod: request.paymentMethod, departureAt: request.departureAt,
+       currency: null, tollCents: null, hasTolls: null, fuelCents: null, observedAt: null, fromCache: false, sourceUrl: TOLL_SOURCE, disclosure: DISCLOSURE };
+@@ -59,17 +53,21 @@ export function createTollProvider({ env = process.env, fetchImpl = globalThis.f
+     if (!key) return { ...base, status: 'not-configured', configured: false };
+     const cacheKey = createHash('sha256').update(JSON.stringify({ coordinates: request.route.coordinates, vehicle: VEHICLE, departureAt: request.departureAt, paymentMethod: request.paymentMethod })).digest('hex');
+     const cached = cache.get(cacheKey);
+-    if (cached && now() - cached.at < Math.min(Math.max(cacheMs, 300000), 900000)) return { ...cached.data, fromCache: true };
+-    if (pending.has(cacheKey)) return pending.get(cacheKey);
+-    if (pending.size >= 2) return { ...base, status: 'busy', configured: true };
+-    const task = Promise.resolve().then(async () => {
++    if (cached && now() - cached.at < Math.min(Math.max(cacheMs, 300000), 900000)) return structuredClone({ ...cached.data, fromCache: true });
++    return requests.run(cacheKey, options, async lifetime => {
+       try {
+-        if (await budget.reserve('tolls') !== true) return { ...base, status: 'budget-exhausted', configured: true };
++        lifetime.check();
++        const allowed = await budget.reserve('tolls'); lifetime.check();
++        if (allowed !== true) return { ...base, status: 'budget-exhausted', configured: true };
+         const polyline = encodeTollPolyline(request.route.coordinates);
+         const body = JSON.stringify({ mapProvider: 'osm', polyline, vehicle: { type: VEHICLE }, departureTime: request.departureAt, includeParkingFee: false });
+         if (Buffer.byteLength(body) > 524288) return { ...base, status: 'invalid-route-size', configured: true };
+-        const response = await fetchImpl(TOLL_ENDPOINT, { method: 'POST', redirect: 'error', signal: AbortSignal.timeout(timeoutMs), headers: { 'content-type': 'application/json', accept: 'application/json', 'x-api-key': key }, body });
+-        const payload = await responseJson(response);
++        const payload = await lifetime.timeout(timeoutMs, async active => {
++          active.check();
++          const response = await active.wait(fetchImpl(TOLL_ENDPOINT, { method: 'POST', redirect: 'error', signal: active.signal, headers: { 'content-type': 'application/json', accept: 'application/json', 'x-api-key': key }, body }));
++          return active.readJson(response, MAX_RESPONSE_BYTES);
++        });
++        lifetime.check();
+         if (!payload || payload.status !== 'ok' || !payload.route || typeof payload.route !== 'object' || Array.isArray(payload.route) || payload.routes !== undefined) throw new Error('toll-provider-schema');
+         const observedAt = new Date(now()).toISOString();
+         if (payload.route.polyline !== undefined && payload.route.polyline !== polyline) return { ...base, status: 'unmatched-route', configured: true, observedAt };
+@@ -80,12 +78,11 @@ export function createTollProvider({ env = process.env, fetchImpl = globalThis.f
+         const tollCents = typeof price === 'number' && Number.isFinite(price) && price >= 0 && price <= 100000 && !(payload.route.hasTolls === false && price > 0) ? Math.round((price + Number.EPSILON * Math.max(1, Math.abs(price))) * 100) : null;
+         const data = { ...base, status: tollCents === null ? 'unknown' : 'ready', configured: true, currency: 'EUR', tollCents,
+           hasTolls: typeof payload.route.hasTolls === 'boolean' ? payload.route.hasTolls : null, observedAt };
++        lifetime.check();
+         if (cache.size >= 32) cache.delete(cache.keys().next().value);
+         cache.set(cacheKey, { at: now(), data }); return data;
+       } catch { return { ...base, status: 'unavailable', configured: true }; }
+-      finally { pending.delete(cacheKey); }
+-    });
+-    pending.set(cacheKey, task); return task;
++    }, { ...base, status: 'busy', configured: true });
+   }
+   return { query, capabilities };
+ }
+diff --git a/tests/fuel.test.mjs b/tests/fuel.test.mjs
+index 3f021f0..93a8d6f 100644
+--- a/tests/fuel.test.mjs
++++ b/tests/fuel.test.mjs
+@@ -81,13 +81,16 @@ test('fuel streamed byte cap stops oversized UTF-8 bodies without waiting for re
+   assert.equal(result.status, 'unavailable'); assert.equal(cancelled, true); assert.ok(chunks <= 3, `bounded chunks: ${chunks}`); assert.deepEqual(result.stations, []);
+ });
+ 
+-test('fuel total timeout cancels a stalled body and frees its pending slot even if fetch ignores abort', async () => {
++test('fuel total timeout cancels a stalled body and frees its slot only after the reader drains', async () => {
+   let cancelled = 0, signal;
+   const provider = createFuelProvider({ timeoutMs: 15, fetchImpl: async (_url, options) => {
+     signal = options.signal;
+     return new Response(new ReadableStream({ start() {}, cancel() { cancelled++; } }));
+   } });
+   const result = await provider.query(point(), 'E10'); assert.equal(result.status, 'unavailable'); assert.equal(signal.aborted, true); assert.equal(cancelled, 1);
++  const draining = await provider.query(point(), 'E10'); assert.equal(draining.status, 'unavailable'); assert.match(draining.message, /busy/); assert.equal(cancelled, 1);
++  // Reader cancellation settles its outstanding read asynchronously; capacity stays occupied until then.
++  await new Promise(resolve => setImmediate(resolve));
+   const retry = await provider.query(point(), 'E10'); assert.equal(retry.status, 'unavailable'); assert.equal(cancelled, 2);
+ });
+ 
+diff --git a/tests/hotels.test.mjs b/tests/hotels.test.mjs
+index 6da932f..8c9a4e5 100644
+--- a/tests/hotels.test.mjs
++++ b/tests/hotels.test.mjs
+@@ -147,9 +147,14 @@ test('concurrent identical searches coalesce without extra budget use; stale pri
+   const result = await failed; assert.equal(result.status, 'unavailable'); assert.deepEqual(result.hotels, []); assert.equal(result.fromCache, false); assert.equal(reserves, 2);
+ });
+ 
+-test('hotel timeout bounds a fetch that ignores abort and clears pending work', async () => {
+-  const p = provider({ timeoutMs: 5, fetchImpl: async () => new Promise(() => {}) });
+-  const result = await p.query(input); assert.equal(result.status, 'unavailable'); assert.equal((await p.query(input)).status, 'unavailable');
++test('hotel timeout stays bounded while ignored-abort supplier retains its pending slot until drain', async () => {
++  let release; let calls=0;
++  const p = provider({ timeoutMs: 5, fetchImpl: async () => {calls++;return new Promise(resolve=>{release=resolve;});} });
++  assert.equal((await p.query(input)).status, 'unavailable');
++  assert.equal((await p.query(input)).status, 'busy'); assert.equal(calls,1);
++  release(json(payload())); await new Promise(resolve=>setImmediate(resolve));
++  const retry=p.query(input); await new Promise(resolve=>setImmediate(resolve)); release(json(payload()));
++  assert.equal((await retry).status,'ready'); assert.equal(calls,2);
+ });
+ 
+ test('explicit detail refresh recovers after the ten-minute source lifetime without renewing cache age',async()=>{
+diff --git a/server/request-lifetime.mjs b/server/request-lifetime.mjs
+new file mode 100644
+index 0000000..3936085
+--- /dev/null
++++ b/server/request-lifetime.mjs
+@@ -0,0 +1,110 @@
++/** @typedef {{signal?: AbortSignal, check?: ()=>void}} RequestOptions */
++
++/** Per-caller authority is separate from a coalesced supplier operation. */
++export function checkRequest(/** @type {RequestOptions} */ options = {}) {
++  if (options.signal?.aborted) throw new DOMException('Request cancelled.', 'AbortError');
++  options.check?.();
++}
++
++function abortError() { return new DOMException('Request cancelled.', 'AbortError'); }
++
++export function createRequestCoalescer({ pending = new Map(), maxPending = 2, clone = value => structuredClone(value) } = {}) {
++  function run(key, /** @type {RequestOptions} */ options = {}, task, busyValue, /** @type {{onDrain?:()=>void}} */ { onDrain } = {}) {
++    checkRequest(options);
++    let entry = pending.get(key);
++    if (entry && (entry.controller.signal.aborted || entry.finished)) return Promise.resolve(clone(busyValue));
++    if (!entry) {
++      if (pending.size >= maxPending) return Promise.resolve(clone(busyValue));
++      entry = { controller: new AbortController(), subscribers: new Set(), outstanding: new Set(), finished: false };
++      pending.set(key, entry);
++      const owned = entry;
++      const prune = () => {
++        for (const subscriber of owned.subscribers) {
++          try { checkRequest(subscriber.options); }
++          catch (error) { subscriber.settle(false, error); }
++        }
++        if (!owned.subscribers.size) owned.controller.abort();
++        if (owned.controller.signal.aborted) throw abortError();
++      };
++      const track = promise => {
++        const tracked = Promise.resolve(promise);
++        owned.outstanding.add(tracked);
++        void tracked.then(() => owned.outstanding.delete(tracked), () => owned.outstanding.delete(tracked));
++        return tracked;
++      };
++      const scoped = signal => {
++        const check = () => { prune(); if (signal.aborted) throw signal.reason ?? abortError(); };
++        const wait = async promise => {
++          const actual = track(Promise.resolve(promise).then(async value => {
++            if (signal.aborted && typeof value?.body?.cancel === 'function') await value.body.cancel().catch(() => {});
++            return value;
++          })); let listener;
++          let value;
++          try {
++            check();
++            const cancelled = new Promise((_, reject) => { listener = () => reject(signal.reason ?? abortError()); signal.addEventListener('abort', listener, { once: true }); });
++            value = await Promise.race([actual, cancelled]); check(); return value;
++          } catch (error) {
++            if (typeof value?.body?.cancel === 'function') void track(value.body.cancel()).catch(() => {});
++            throw error;
++          } finally { if (listener) signal.removeEventListener('abort', listener); }
++        };
++        const readText = async (response, maxBytes) => {
++          check();
++          if (!response.ok || !response.body || Number(response.headers.get('content-length')) > maxBytes) {
++            if (response.body) void track(response.body.cancel()).catch(() => {});
++            throw new Error('provider-response');
++          }
++          const reader = response.body.getReader(); const chunks = []; let bytes = 0;
++          let cancellation;
++          const cancel = () => { cancellation ??= track(reader.cancel()); void cancellation.catch(() => {}); };
++          signal.addEventListener('abort', cancel, { once: true });
++          try {
++            while (true) {
++              const { done, value } = await wait(reader.read()); if (done) break;
++              bytes += value.byteLength; if (bytes > maxBytes) throw new Error('provider-size'); chunks.push(value);
++            }
++            check(); return new TextDecoder('utf-8', { fatal: true }).decode(Buffer.concat(chunks));
++          } catch (error) { cancel(); throw error; }
++          finally { signal.removeEventListener('abort', cancel); try { reader.releaseLock(); } catch {} }
++        };
++        return { signal, check, wait, track, readText, readJson: async (response, maxBytes) => JSON.parse(await readText(response, maxBytes)) };
++      };
++      const lifetime = { ...scoped(owned.controller.signal), timeout: async (milliseconds, work) => {
++        const timeout = new AbortController();
++        const timer = setTimeout(() => timeout.abort(new Error('provider-timeout')), Math.max(1, milliseconds));
++        const signal = AbortSignal.any([owned.controller.signal, timeout.signal]);
++        try { const active = scoped(signal); active.check(); return await active.wait(work(active)); }
++        finally { clearTimeout(timer); }
++      } };
++      let drained = false;
++      const release = () => { if (drained) return; drained = true; if (pending.get(key) === owned) pending.delete(key); onDrain?.(); };
++      void Promise.resolve().then(async () => {
++        try {
++          prune(); const result = await task(lifetime); prune();
++          owned.finished = true; if (!owned.outstanding.size) release();
++          for (const subscriber of [...owned.subscribers]) subscriber.settle(true, clone(result));
++        } catch (error) { owned.finished = true; if (!owned.outstanding.size) release(); for (const subscriber of [...owned.subscribers]) subscriber.settle(false, error); }
++        finally {
++          owned.finished = true;
++          // Keep capacity occupied while a supplier ignoring AbortSignal is draining.
++          while (owned.outstanding.size) await Promise.allSettled([...owned.outstanding]);
++          release();
++        }
++      });
++    }
++    const subscribed = entry;
++    return new Promise((resolve, reject) => {
++      const subscriber = { options, settle(success, value) {
++        if (!subscribed.subscribers.delete(subscriber)) return;
++        options.signal?.removeEventListener('abort', cancel);
++        if (success) resolve(value); else reject(value);
++      } };
++      const cancel = () => { subscriber.settle(false, abortError()); if (!subscribed.subscribers.size) subscribed.controller.abort(); };
++      subscribed.subscribers.add(subscriber);
++      options.signal?.addEventListener('abort', cancel, { once: true });
++      if (options.signal?.aborted) cancel();
++    });
++  }
++  return { run };
++}
+diff --git a/tests/discovery-request-lifetime.test.mjs b/tests/discovery-request-lifetime.test.mjs
+new file mode 100644
+index 0000000..f2b6c14
+--- /dev/null
++++ b/tests/discovery-request-lifetime.test.mjs
+@@ -0,0 +1,106 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {createFuelProvider} from '../server/fuel.mjs';
++import {createChargingProvider, createDynamicChargingProvider} from '../server/charging.mjs';
++import {createRestaurantProvider} from '../server/restaurants.mjs';
++
++const coordinates = [2.35, 48.85];
++const tick = () => new Promise(resolve => setImmediate(resolve));
++const deferred = () => {let resolve; const promise = new Promise(done => {resolve = done;}); return {promise, resolve};};
++const cancelled = promise => assert.rejects(promise, {name: 'AbortError'});
++const adapters = [
++  ['fuel', fetchImpl => {const provider = createFuelProvider({fetchImpl}); return options => provider.query({coordinates, radiusKm: 5}, 'E10', options);}, () => Response.json({results: []})],
++  ['charging', fetchImpl => {const provider = createChargingProvider({fetchImpl, minimumIntervalMs: 0, dynamicEnabled: false}); return options => provider.query({coordinates}, options);}, () => Response.json({results: []})],
++  ['restaurant', fetchImpl => {const provider = createRestaurantProvider({env: {}, fetchImpl, lanes: {}}); return options => provider.query({coordinates}, options);}, () => Response.json({elements: []})],
++];
++for (const [name, create, response] of adapters) {
++  test(`${name}: pre-aborted or invalid evidence cannot dispatch discovery`, async () => {
++    let calls = 0; const query = create(async () => {calls++; return response();});
++    const controller = new AbortController(); controller.abort();
++    await cancelled(query({signal: controller.signal}));
++    const invalid = new Error('Expired TEST ONLY authority');
++    await assert.rejects(query({check: () => {throw invalid;}}), error => error === invalid);
++    assert.equal(calls, 0);
++  });
++  test(`${name}: cancelling one coalesced consumer preserves the active consumer`, async () => {
++    const held = deferred(); let signal, calls = 0;
++    const query = create(async (_url, init) => {calls++; signal = init.signal; return held.promise;});
++    const controller = new AbortController(); const first = query({signal: controller.signal}), rejection = cancelled(first);
++    const other = query(); await tick(); controller.abort(); await rejection;
++    assert.equal(signal.aborted, false); held.resolve(response());
++    assert.ok(['no-data', 'ready'].includes((await other).status)); assert.equal(calls, 1);
++    assert.equal((await query()).fromCache, true);
++  });
++  test(`${name}: all-cancelled late supplier responses are drained without cache publication`, async () => {
++    const held = deferred(); let signal, calls = 0;
++    const query = create(async (_url, init) => {calls++; signal = init.signal; return calls === 1 ? held.promise : response();});
++    const controller = new AbortController(); const result = query({signal: controller.signal}), rejection = cancelled(result);
++    await tick(); controller.abort(); await rejection; assert.equal(signal.aborted, true);
++    assert.ok(['busy', 'unavailable'].includes((await query()).status)); assert.equal(calls, 1);
++    held.resolve(response()); await tick(); await tick();
++    // Pacing remains conservative after cancellation; the cancelled reply itself cannot enter cache.
++    const next = await query(); assert.notEqual(next.fromCache, true);
++  });
++}
++
++test('restaurant: cancellation during persistent reservation spends it but cannot start fetch', async () => {
++  const held = deferred(); let reservations = 0, calls = 0;
++  const lanes = {};
++  const provider = createRestaurantProvider({env: {NODE_ENV: 'production', TRIP_RESTAURANT_ENDPOINT: 'https://test-only.example/interpreter', TRIP_RESTAURANTS_ENABLED: 'true', TRIP_RESTAURANT_SOURCE_APPROVED: 'true'},
++    lanes, budget: {reserve: async () => {reservations++; return held.promise;}}, fetchImpl: async () => {calls++; return Response.json({elements: []});}});
++  const controller = new AbortController(); const result = provider.query({coordinates}, {signal: controller.signal}), rejection = cancelled(result);
++  await tick(); controller.abort(); await rejection;
++  assert.equal(lanes.active, true); held.resolve(true); await tick(); await tick();
++  assert.equal(lanes.active, false); assert.equal(reservations, 1); assert.equal(lanes.requests, 1); assert.equal(calls, 0);
++});
++
++test('dynamic charging: independent searches share a national feed while one cancels', async () => {
++  const held = deferred(); let signal, calls = 0;
++  const provider = createDynamicChargingProvider({fetchImpl: async (_url, init) => {calls++; signal = init.signal; return held.promise;}});
++  const controller = new AbortController(); const first = provider.query({signal: controller.signal}), rejection = cancelled(first);
++  const other = provider.query(); await tick(); controller.abort(); await rejection; assert.equal(signal.aborted, false);
++  held.resolve(new Response('id_pdc_itinerance,etat_pdc,occupation_pdc,horodatage\nFRTEST01,en_service,libre,2026-10-04T12:00:00Z\n'));
++  assert.equal((await other).status, 'ready'); assert.equal(calls, 1); assert.equal((await provider.query()).status, 'cached');
++});
++
++for (const [name, create, response] of adapters) {
++  test(`${name}: a supplier reply rechecks each consumer's evidence without poisoning other consumers`, async () => {
++    const held = deferred(); let valid = true, signal;
++    const query = create(async (_url, init) => {signal = init.signal; return held.promise;});
++    const invalid = new Error('Expired TEST ONLY evidence');
++    const first = query({check: () => {if (!valid) throw invalid;}});
++    const rejection = assert.rejects(first, error => error === invalid);
++    const other = query(); await tick(); valid = false; held.resolve(response());
++    await rejection; assert.equal(signal.aborted, false); assert.equal((await other).status, 'no-data');
++    assert.equal((await query()).fromCache, true);
++  });
++  test(`${name}: cancellation interrupts a stalled response body and cannot cache its fragments`, async () => {
++    let bodyCancelled = false, dispatched = false;
++    const query = create(async () => {dispatched = true; return new Response(new ReadableStream({start() {}, cancel() {bodyCancelled = true;}}));});
++    const controller = new AbortController(); const first = query({signal: controller.signal}), rejection = cancelled(first);
++    await tick(); assert.equal(dispatched, true); controller.abort(); await rejection;
++    await tick(); assert.equal(bodyCancelled, true); await cancelled(query({signal: AbortSignal.abort()}));
++  });
++}
++
++test('dynamic charging: abandoning the last consumer cancels a late CSV and cannot refill national cache', async () => {
++  const held = deferred(); let signal, bodyCancelled = false, calls = 0, clock = 0;
++  const provider = createDynamicChargingProvider({now: () => clock, fetchImpl: async (_url, init) => {calls++; signal = init.signal; return calls === 1 ? held.promise : new Response('id_pdc_itinerance,etat_pdc,occupation_pdc,horodatage\nFRTEST01,en_service,libre,2026-10-04T12:00:00Z\n');}});
++  const controller = new AbortController(); const result = provider.query({signal: controller.signal}), rejection = cancelled(result);
++  await tick(); controller.abort(); await rejection; assert.equal(signal.aborted, true);
++  assert.equal((await provider.query()).status, 'unavailable'); assert.equal(calls, 1);
++  held.resolve(new Response(new ReadableStream({start() {}, cancel() {bodyCancelled = true;}})));
++  await tick(); await tick(); assert.equal(bodyCancelled, true);
++  assert.equal((await provider.query()).status, 'unavailable'); clock = 300000;
++  // After cooldown a new lookup is allowed; the abandoned reply never became cached evidence.
++  assert.equal((await provider.query()).status, 'ready'); assert.equal(calls, 2);
++});
++
++test('charging: same-turn distinct searches cannot bypass supplier pacing', async () => {
++  const held = deferred(); let calls = 0;
++  const provider = createChargingProvider({now: () => 10000, dynamicEnabled: false, fetchImpl: async () => {calls++; return held.promise;}});
++  const first = provider.query({coordinates});
++  const second = provider.query({coordinates: [2.36, 48.85]});
++  await tick(); assert.equal(calls, 1); assert.equal((await second).status, 'busy');
++  held.resolve(Response.json({results: []})); assert.equal((await first).status, 'no-data');
++});
+diff --git a/tests/live-trip-lifetime.test.mjs b/tests/live-trip-lifetime.test.mjs
+new file mode 100644
+index 0000000..2a73c1a
+--- /dev/null
++++ b/tests/live-trip-lifetime.test.mjs
+@@ -0,0 +1,84 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import http from 'node:http';
++import {setImmediate as tick} from 'node:timers/promises';
++import {createLiveTripServices} from '../server/live-trip.mjs';
++import {createTollProvider} from '../server/tolls.mjs';
++import {createApp} from '../server/app.mjs';
++
++const START=Date.parse('2026-10-04T08:00:00Z');
++const roads=Array.from({length:3},(_,i)=>({id:'test-road-'+i,distanceMeters:100000+i,durationSeconds:3600+i,geometry:{type:'LineString',coordinates:[[2,48],[3+i*.01,47]]}}));
++const profile={kind:'petrol',consumptionPer100:6.5,priceMilliEurosPerUnit:1900};
++const unavailable=()=>({status:'disabled',currency:null,tollCents:null});
++const aborted=error=>error?.name==='AbortError';
++const expired=error=>error?.code==='INVALID_PROVIDER_REQUEST'&&/expired/.test(error.message);
++function setup(query){let time=START;const api=createLiveTripServices({env:{},now:()=>time,tolls:{capabilities:()=>({}),query:(input,options)=>query(input,options,()=>time,value=>{time=value;})}});const ticket=api.register({status:'ready',routes:structuredClone(roads),fetchedAt:new Date(START).toISOString()});return {api,ticket};}
++for(const at of [1,2,3])test(`Estimate expiry during supplier await ${at} stops publication and later dispatch`,async()=>{
++ let calls=0;const {api,ticket}=setup(async(_input,_options,_now,setTime)=>{if(++calls===at)setTime(START+900000);return unavailable();});
++ await assert.rejects(api.estimate({quoteToken:ticket.quoteToken,profile}),expired);assert.equal(calls,at);
++});
++for(const at of [1,2,3])test(`Estimate cancellation during supplier await ${at} stops later dispatch`,async()=>{
++ const controller=new AbortController();let calls=0;const {api,ticket}=setup(async()=>{if(++calls===at)controller.abort();return unavailable();});
++ await assert.rejects(api.estimate({quoteToken:ticket.quoteToken,profile},{signal:controller.signal}),aborted);assert.equal(calls,at);
++});
++test('An already cancelled estimate makes no supplier call',async()=>{
++ let calls=0;const {api,ticket}=setup(async()=>{calls++;return unavailable();});const controller=new AbortController();controller.abort();
++ await assert.rejects(api.estimate({quoteToken:ticket.quoteToken,profile},{signal:controller.signal}),aborted);assert.equal(calls,0);
++});
++test('Estimate captures caller assumptions and isolates provider geometry before awaits',async()=>{
++ const input={profile:structuredClone(profile),paymentMethod:'cash',valueOfTimeCentsPerHour:0};let calls=0;
++ const {api,ticket}=setup(async request=>{calls++;if(calls===1){input.profile.priceMilliEurosPerUnit=9900;input.paymentMethod='tag';input.valueOfTimeCentsPerHour=100000;request.route.coordinates[0][0]=100;}else assert.equal(request.paymentMethod,'cash');return unavailable();});input.quoteToken=ticket.quoteToken;
++ const actual=await api.estimate(input);
++ const baseline=setup(async()=>unavailable());const expected=await baseline.api.estimate({quoteToken:baseline.ticket.quoteToken,profile,paymentMethod:'cash',valueOfTimeCentsPerHour:0});
++ assert.deepEqual(actual.routes,expected.routes);assert.deepEqual(actual.comparison,expected.comparison);
++});
++test('Road expiry during durable reservation keeps attempt spent but skips actual toll fetch',async()=>{
++ let time=START,spent=0,fetches=0;const tolls=createTollProvider({env:{TRIP_TOLLGURU_KEY:'TEST-ONLY-private',TRIP_TOLLS_ENABLED:'true'},now:()=>time,budget:{reserve:async()=>{spent++;time=START+900000;return true;}},fetchImpl:async()=>{fetches++;return Response.json({status:'ok'});}});
++ const api=createLiveTripServices({env:{},now:()=>time,tolls});const ticket=api.register({status:'ready',routes:structuredClone(roads),fetchedAt:new Date(START).toISOString()});
++ await assert.rejects(api.estimate({quoteToken:ticket.quoteToken,profile}),expired);assert.equal(spent,1);assert.equal(fetches,0);
++});
++test('Fresh estimate passes its captured original expiry check through every supplier dispatch',async()=>{
++ const optionsSeen=[];const {api,ticket}=setup(async(_input,options)=>{optionsSeen.push(options);options.check();return unavailable();});
++ const result=await api.estimate({quoteToken:ticket.quoteToken,profile});assert.equal(result.status,'ready');assert.equal(result.routes.length,3);assert.equal(optionsSeen.length,3);
++});
++async function listen(server){await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));return server.address().port;}
++async function close(server){server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
++async function disconnect(server,{path,method='POST',input={},started,release}){
++ const port=await listen(server);let observerResolve;const observed=new Promise(resolve=>{observerResolve=resolve;});
++ server.on('request',(_req,res)=>res.once('close',()=>{if(!res.writableEnded)observerResolve();}));
++ let published=false;const request=http.request({hostname:'127.0.0.1',port,path,method,headers:{'content-type':'application/json'}},res=>{published=true;res.resume();});request.on('error',()=>{});request.end(method==='POST'?JSON.stringify(input):undefined);
++ let timer;const bounded=promise=>Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Owned HTTP probe timed out')),2000);})]).finally(()=>clearTimeout(timer));
++ try{await bounded(started);request.destroy();await bounded(observed);await tick();release();await tick();await tick();assert.equal(published,false);}finally{request.destroy();release?.();await close(server);}
++}
++test('Observed HTTP estimate disconnect revokes supplier lifetime and prevents calls 2 and 3',async()=>{
++ let calls=0,options,release,startedResolve;const started=new Promise(resolve=>{startedResolve=resolve;});
++ const {api,ticket}=setup(async(_input,opts)=>{calls++;options=opts;if(calls===1){startedResolve();await new Promise(resolve=>{release=resolve;});}return unavailable();});
++ const server=createApp({env:{},liveServices:api,geographyProvider:{geocode:async()=>({status:'disabled'}),route:async()=>({status:'disabled'})}});
++ await disconnect(server,{path:'/api/trip-estimates',input:{quoteToken:ticket.quoteToken,profile},started,release:()=>release()});assert.equal(calls,1);assert.equal(options?.signal?.aborted,true);
++});
++const directPaths=[['/api/geocode?q=TEST%20ONLY%20address','GET','geocode'],['/api/reverse?lon=2&lat=48','GET','reverse'],['/api/route','POST','route'],['/api/charging?lon=2&lat=48','GET','charging'],['/api/fuel?city=lyon&fuel=E10','GET','fuel'],['/api/ev/vehicles','GET','vehicles'],['/api/hotels/search','POST','hotelSearch'],['/api/hotels/detail','POST','hotelDetail'],['/api/ev/session-estimates','POST','evEstimate'],['/api/restaurants/search','POST','restaurantSearch'],['/api/meal-restaurants/search','POST','mealRestaurantSearch']];
++for(const [path,method,name]of directPaths)test(`HTTP ${name} cancels provider subscription and prevents late registration`,{timeout:5000},async()=>{
++ let options,release,startedResolve,registered=0;const started=new Promise(resolve=>{startedResolve=resolve;});
++ const query=async(...args)=>{options=args.at(-1);startedResolve();await new Promise(resolve=>{release=resolve;});return {status:'ready',stations:[],candidates:[],routes:[],vehicles:[]};};
++ const register=value=>{registered++;return value;};
++ const liveServices={register,registerCharging:register,registerFuel:register,hotelSearch:query,hotelDetail:query,evEstimate:query,restaurantSearch:query,mealRestaurantSearch:query};
++ const server=createApp({env:{},liveServices,geographyProvider:{geocode:query,reverse:query,route:query},fuelProvider:{query},chargingProvider:{query},vehicleCatalog:{query}});
++ await disconnect(server,{path,method,input:{origin:{label:'TEST ONLY origin',coordinates:[2,48]},destination:{label:'TEST ONLY destination',coordinates:[3,47]}},started,release:()=>release()});
++ assert.equal(options?.signal?.aborted,true);assert.equal(registered,0);
++});
++
++for(const operation of ['hotelSearch','hotelDetail'])test(`${operation} cancellation cannot publish fresh quote or detail authority`,async()=>{
++ const controller=new AbortController();let calls=0;
++ const api=createLiveTripServices({env:{},now:()=>START,hotels:{capabilities:()=>({}),query:async(_input,opts)=>{if(operation==='hotelSearch'){calls++;assert.equal(opts.signal,controller.signal);controller.abort();}return {status:'ready',fetchedAt:new Date(START).toISOString(),hotels:[{id:'test-hotel',offers:[]}]};},detail:async(_input,opts)=>{calls++;assert.equal(opts.signal,controller.signal);controller.abort();return {status:'ready',hotel:{id:'test-hotel'}};}}});
++ const ticket=api.register({status:'ready',fetchedAt:new Date(START).toISOString(),routes:structuredClone(roads)}),anchor=api.stops({quoteToken:ticket.quoteToken,routeId:roads[0].id,maxDailyDrivingHours:6,departureDate:'2026-10-04'}).anchors[0];
++ const query={anchorToken:anchor.anchorToken,checkin:'2026-10-04',checkout:'2026-10-05',adults:2,children:[],rooms:1,guestNationality:'FR'};
++ const input=operation==='hotelSearch'?query:{detailToken:(await api.hotelSearch(query)).detailToken,hotelId:'test-hotel'};
++ await assert.rejects(api[operation](input,{signal:controller.signal}),aborted);assert.equal(calls,1);
++});
++for(const cancelAt of ['catalog-before','tariff','catalog-after'])test(`EV cancellation at ${cancelAt} stops the next phase and private session publication`,async()=>{
++ const controller=new AbortController();let catalogCalls=0,tariffCalls=0;
++ const api=createLiveTripServices({env:{},now:()=>START,vehicleCatalog:{query:async opts=>{catalogCalls++;assert.equal(opts.signal,controller.signal);if(cancelAt==='catalog-before'&&catalogCalls===1||cancelAt==='catalog-after'&&catalogCalls===2)controller.abort();return {status:'ready',vehicles:[{id:'test-car',label:'TEST ONLY car'}]};}},evPrices:{capabilities:()=>({}),query:async(_input,coordinates,opts)=>{assert.deepEqual(coordinates,[2,48]);assert.equal(opts.signal,controller.signal);tariffCalls++;if(cancelAt==='tariff')controller.abort();return {status:'ready',offers:[]};}}});
++ const discovery=api.registerCharging({status:'ready',fetchedAt:new Date(START).toISOString(),stations:[{id:'test-station',name:'TEST ONLY station',coordinates:[2,48]}]});
++ await assert.rejects(api.evEstimate({stationToken:discovery.stationToken,stationId:'test-station',vehicleId:'test-car',socStart:20,socEnd:80,startTimeMinutes:720},{signal:controller.signal}),aborted);
++ assert.equal(tariffCalls,cancelAt==='catalog-before'?0:1);assert.equal(catalogCalls,cancelAt==='catalog-after'?2:1);
++});
+diff --git a/tests/orchestration-request-lifetime.test.mjs b/tests/orchestration-request-lifetime.test.mjs
+new file mode 100644
+index 0000000..3bcfc3e
+--- /dev/null
++++ b/tests/orchestration-request-lifetime.test.mjs
+@@ -0,0 +1,84 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {createRestaurantSearchService} from '../server/restaurant-search.mjs';
++import {createFuelCorridorService} from '../server/fuel-corridor.mjs';
++import {createChargingCorridorService} from '../server/charging-corridor.mjs';
++import {createStayDetourService} from '../server/stay-detours.mjs';
++import {createBreakDetourService} from '../server/break-detours.mjs';
++import {createMealCorridorService} from '../server/meal-corridor.mjs';
++import {createItineraryComparisonService} from '../server/itinerary-comparison.mjs';
++import {ROUTE_SOURCE} from '../server/geography.mjs';
++import {createMealRoadSearchService} from '../server/meal-road-search.mjs';
++import {createFuelDetourService} from '../server/fuel-detours.mjs';
++import {createChargingDetourService} from '../server/charging-detours.mjs';
++import {FUEL_SOURCE} from '../server/fuel.mjs';
++import {CHARGING_DIRECTORY_SOURCE} from '../public/charging-search.mjs';
++import {defaultMealPreferences} from '../public/meal-agenda.mjs';
++import {emptyTripSchedule} from '../public/trip-schedule.mjs';
++import {angle,vector,R} from '../shared/road-sphere.mjs';
++
++// TEST ONLY source roads and controlled waits. No external account or paid request.
++const START=Date.parse('2026-10-03T08:00:00Z'),TOKEN='a'.repeat(32);
++const origin={label:'TEST ONLY Origin street',coordinates:[2.3,48.85]},destination={label:'TEST ONLY Destination street',coordinates:[3,48.85]},point={label:'TEST ONLY Pause street',coordinates:[2.6,48.85]};
++function fixture(waypoints=[]){let clock=START;const request={origin,destination,waypoints},points=[origin,...waypoints,destination],legs=points.slice(1).map(()=>({distanceMeters:20000,durationSeconds:600})),road={id:'test-road',distanceMeters:legs.length*20000,durationSeconds:legs.length*600,legs,geometry:{type:'LineString',coordinates:points.map(p=>p.coordinates)}},result={status:'ready',dataMode:'provider-reference',providerMode:'reference',...request,routes:[road],source:ROUTE_SOURCE,fetchedAt:new Date(START).toISOString()},entry={request,result,routes:[road],expiresAt:START+900000};return {now:()=>clock,expire:()=>{clock=START+900000;},getRouteEntry:()=>entry,entry};}
++const selectors={quoteToken:TOKEN,routeId:'test-road'};
++for(const kind of ['restaurant','fuel','charging']){
++ test(`${kind} source receives cancellation and captured road checkpoint`,async()=>{
++  const item=fixture(),controller=new AbortController();let calls=0,checks=0;
++  const dispatch=async(_input,...args)=>{calls++;const options=args.at(-1);assert.equal(options.signal,controller.signal);assert.equal(typeof options.check,'function');item.expire();assert.throws(()=>options.check(),/expired/);return {status:'unavailable'};};
++  let operation;
++  if(kind==='restaurant')operation=createRestaurantSearchService({...item,provider:{query:dispatch}}).search({...selectors,at:'origin',index:0,radiusMeters:1000},{signal:controller.signal,check:()=>{checks++;}});
++  else if(kind==='fuel')operation=createFuelCorridorService({...item,registerCorridor:()=>assert.fail('expired evidence cannot register')}).fuelCorridor({...selectors,fuel:'E10'},{signal:controller.signal,check:()=>{checks++;},queryFuel:dispatch});
++  else operation=createChargingCorridorService({...item,registerCorridor:()=>assert.fail('expired evidence cannot register')}).chargingCorridor(selectors,{signal:controller.signal,check:()=>{checks++;},queryCharging:dispatch});
++  if(kind==='restaurant')assert.equal((await operation).status,'expired');else await assert.rejects(()=>operation,/expired/);
++  assert.equal(calls,1);assert.ok(checks>0);
++ });
++ test(`${kind} pre-abort consumes no source request`,async()=>{
++  const item=fixture(),controller=new AbortController();controller.abort();let calls=0;const dispatch=async()=>{calls++;return {status:'unavailable'};};
++  if(kind==='restaurant')await assert.rejects(()=>createRestaurantSearchService({...item,provider:{query:dispatch}}).search({...selectors,at:'origin',index:0,radiusMeters:1000},{signal:controller.signal}),error=>error.name==='AbortError');
++  else {const service=kind==='fuel'?createFuelCorridorService({...item,registerCorridor:()=>{}}):createChargingCorridorService({...item,registerCorridor:()=>{}});const result=kind==='fuel'?await service.fuelCorridor({...selectors,fuel:'E10'},{signal:controller.signal,queryFuel:dispatch}):await service.chargingCorridor(selectors,{signal:controller.signal,queryCharging:dispatch});assert.equal(result.status,'cancelled');}
++  assert.equal(calls,0);
++ });
++}
++for(const kind of ['stay','break'])test(`${kind} rerouting passes lifetime and classifies expired dispatch without another source call`,async()=>{
++ const item=fixture(),controller=new AbortController();let calls=0;const service=kind==='stay'?createStayDetourService(item):createBreakDetourService(item),input={...selectors,candidates:[{id:'first',point},{id:'second',point:{label:'TEST ONLY Other street',coordinates:[2.7,48.85]}}],insertionAfterStop:0,maxExtraMinutes:30};
++ const options={signal:controller.signal,route:async(_input,options)=>{calls++;assert.equal(options.signal,controller.signal);item.expire();options.check();assert.fail('expired guard must prevent upstream work');}};
++ const result=kind==='stay'?await service.stayDetours(input,options):await service.breakDetours(input,options);assert.equal(calls,1);assert.deepEqual(result.results.map(row=>row.reason),['expired','expired']);
++});
++test('meal corridor abort reaches the held underlying search and releases the lane without another dispatch',async()=>{
++ const controller=new AbortController(),lane={active:false};let calls=0,supplierAborted=false;
++ const service=createMealCorridorService({lane,now:()=>START,wallNow:()=>0,provider:{capabilities:()=>({minimumIntervalMs:2000})},mealService:{corridorAreas:()=>({status:'ready',areas:[{token:TOKEN},{token:'b'.repeat(32)}],road:selectors,context:{},expiresAt:new Date(START+900000).toISOString()}),search:(_input,options)=>{calls++;assert.ok(options?.signal);assert.equal(typeof options.check,'function');return new Promise((resolve,reject)=>options.signal.addEventListener('abort',()=>{supplierAborted=true;reject(Object.assign(new Error('Cancelled'),{name:'AbortError'}));},{once:true}));}}});
++ const pending=service.search({...selectors,windowId:'2026-10-03:lunch',context:{},radiusMeters:1000},{signal:controller.signal});controller.abort();const result=await pending;assert.equal(result.status,'cancelled');assert.equal(supplierAborted,true);assert.equal(calls,1);assert.equal(lane.active,false);
++});
++function itineraryFixture(){const item=fixture([point]),stop={id:'pause',kind:'break',point,reservation:'planned',checkin:null,checkout:null,phone:null,sourceUrl:null,party:null},energy={quoteToken:TOKEN,routeIds:['test-road'],vehicle:{kind:'petrol',capacityMilliUnits:10000,initialMilliUnits:5000,reserveMilliUnits:1000,consumptionMilliUnitsPer100Km:1000},stops:[{id:'pause',point,elapsedSeconds:900,costs:[],energyRequired:false,energyOffers:[]}],terminal:{minimumMilliUnits:1000,comparisonMode:'equal-inventory',inventoryPriceMilliEurosPerUnit:null},ranking:{valueOfTimeCentsPerHour:1000,maxExtraSeconds:null}},context={departureDate:'2026-10-03',schedule:{version:1,timeZone:'Europe/Paris',departureTime:'08:00',stops:[{stopId:'pause',breakMinutes:15,nextDepartureLocal:null}]},party:null,stops:[stop],rules:{maxContinuousDrivingSeconds:16200,maxDailyDrivingSeconds:21600,minimumBreakSeconds:900,minimumOvernightRestSeconds:28800},initialContinuousDrivingSeconds:0,initialDailyDrivingSeconds:0,restSeconds:[{stopId:'pause',seconds:900}]};return {...item,input:{candidates:[{id:'first',journey:{energy,context},stays:[],tolls:'request'}]}};}
++test('itinerary paid toll adapter receives the lifetime checkpoint and expiry is not degraded to unknown',async()=>{
++ const item=itineraryFixture(),controller=new AbortController();let calls=0;const service=createItineraryComparisonService({...item,quoteTolls:async(_input,options)=>{calls++;assert.equal(options.signal,controller.signal);item.expire();options.check();assert.fail('expired checkpoint must reject');}});
++ await assert.rejects(()=>service.compare(item.input,{signal:controller.signal}),/expired/);assert.equal(calls,1);
++});
++for(const kind of ['restaurant','fuel','charging'])test(`${kind} abort while awaiting provider reaches upstream and prevents later samples`,async()=>{
++ const item=fixture(),controller=new AbortController();let calls=0,observedAbort=false;
++ const dispatch=(_input,...args)=>{calls++;const options=args.at(-1);return new Promise((resolve,reject)=>{options.signal.addEventListener('abort',()=>{observedAbort=true;reject(Object.assign(new Error('Cancelled'),{name:'AbortError'}));},{once:true});});};
++ let operation;
++ if(kind==='restaurant')operation=createRestaurantSearchService({...item,provider:{query:dispatch}}).search({...selectors,at:'origin',index:0,radiusMeters:1000},{signal:controller.signal});
++ else if(kind==='fuel')operation=createFuelCorridorService({...item,registerCorridor:()=>assert.fail('cancelled registration')}).fuelCorridor({...selectors,fuel:'E10'},{signal:controller.signal,queryFuel:dispatch});
++ else operation=createChargingCorridorService({...item,registerCorridor:()=>assert.fail('cancelled registration')}).chargingCorridor(selectors,{signal:controller.signal,queryCharging:dispatch});
++ await new Promise(resolve=>setImmediate(resolve));assert.equal(calls,1);controller.abort();
++ if(kind==='restaurant')await assert.rejects(()=>operation,error=>error.name==='AbortError');else assert.equal((await operation).status,'cancelled');assert.equal(observedAbort,true);assert.equal(calls,1);
++});
++
++test('private meal-area source propagates signal and expiry checkpoint without publishing expired candidates',async()=>{
++ const item=fixture(),road=item.entry.routes[0],coords=road.geometry.coordinates,distance=Math.round(angle(vector(coords[0]),vector(coords[1]))*R),controller=new AbortController();let calls=0;
++ road.distanceMeters=distance;road.durationSeconds=14400;road.legs=[{distanceMeters:distance,durationSeconds:14400}];road.guidance={status:'ready',steps:[{legIndex:0,stepIndex:0,distanceMeters:distance,durationSeconds:14400,geometry:{type:'LineString',coordinates:coords},maneuver:{type:'depart'}},{legIndex:0,stepIndex:1,distanceMeters:0,durationSeconds:0,geometry:{type:'LineString',coordinates:[coords[1],coords[1]]},maneuver:{type:'arrive'}}]};
++ const service=createMealRoadSearchService({...item,provider:{query:async(_input,options)=>{calls++;assert.equal(options.signal,controller.signal);item.expire();options.check();assert.fail('expired meal source guard must reject');}}}),area=service.area({...selectors,windowId:'2026-10-03:lunch',context:{departureDate:'2026-10-03',stops:[],schedule:{...emptyTripSchedule([]),departureTime:'11:00'},mealPreferences:defaultMealPreferences()}});assert.equal(area.status,'ready');
++ const reply=await service.search({mealAreaToken:area.area.token,radiusMeters:1000},{signal:controller.signal});assert.equal(reply.status,'expired');assert.deepEqual(reply.candidates,[]);assert.equal(calls,1);
++ controller.abort();await assert.rejects(()=>service.search({mealAreaToken:area.area.token,radiusMeters:1000},{signal:controller.signal}),error=>error.name==='AbortError');assert.equal(calls,1);
++});
++test('fuel detour forwards lifetime into rerouting and classifies aborted provider work as cancelled',async()=>{
++ const item=fixture(),controller=new AbortController(),service=createFuelDetourService(item),stamp=new Date(START).toISOString(),station={id:'test-fuel',address:point.label,city:'Test city',fuel:'E10',sourceUrl:FUEL_SOURCE,observedAt:stamp,fetchedAt:stamp,freshness:'reported-within-24h',stockStatus:'unknown',priceMilliEurosPerLitre:1700,coordinates:{lon:point.coordinates[0],lat:point.coordinates[1]}};
++ const listing=service.registerCorridor({status:'ready',searchMode:'corridor',scope:'sampled-road-areas',sortScope:'route-progress',coverageComplete:false,reportedPricesOnly:true,sourceUrl:FUEL_SOURCE,fuel:'E10',routeId:selectors.routeId,fetchedAt:stamp,stations:[{...station,distanceFromRouteMeters:0,distanceAlongRouteMeters:20000}]},{...selectors,expiresAt:START+900000});assert.ok(listing.fuelToken);
++ let calls=0;const result=await service.fuelDetours({...selectors,fuelToken:listing.fuelToken,stationIds:[station.id],insertionAfterStop:0,kind:'petrol',litres:40,baselinePriceMilliEurosPerLitre:1900,consumptionPer100:6,valueOfTimeCentsPerHour:1000,maxExtraMinutes:30,serviceMinutes:5},{signal:controller.signal,route:async(_input,options)=>{calls++;assert.equal(options.signal,controller.signal);assert.equal(typeof options.check,'function');controller.abort();options.check();}});assert.equal(result.status,'cancelled');assert.equal(result.results[0].reason,'cancelled');assert.equal(calls,1);
++});
++test('charging detour wrapper preserves both the road and station evidence checkpoints',async()=>{
++ const item=fixture(),controller=new AbortController(),stamp=new Date(START).toISOString(),directory={status:'ready',fetchedAt:stamp,expiresAt:START+600000,stations:[{id:'test-station',name:'TEST ONLY Charging',address:point.label,city:'Test city',coordinates:point.coordinates,sourceUrl:CHARGING_DIRECTORY_SOURCE,fetchedAt:stamp,points:[{id:'test-ccs',connectors:['ccs'],powerKw:150}]}]},service=createChargingDetourService({...item,getChargingEntry:()=>directory});let calls=0;
++ const result=await service.chargingDetours({...selectors,stationToken:TOKEN,stationIds:['test-station'],insertionAfterStop:0,maxExtraMinutes:30,connector:'ccs',minPowerKw:150},{signal:controller.signal,route:async(_input,options)=>{calls++;assert.equal(options.signal,controller.signal);directory.expiresAt=START;assert.throws(()=>options.check(),/expired/);throw new Error('TEST ONLY source expired');}});assert.equal(calls,1);assert.equal(result.results[0].reason,'expired');assert.equal(result.comparison.leastAddedDrivingStationId,null);
++});
+diff --git a/tests/provider-request-lifetime.test.mjs b/tests/provider-request-lifetime.test.mjs
+new file mode 100644
+index 0000000..be6e76a
+--- /dev/null
++++ b/tests/provider-request-lifetime.test.mjs
+@@ -0,0 +1,104 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { createTollProvider } from '../server/tolls.mjs';
++const input={route:{type:'LineString',coordinates:[[4,45],[5,46]]},departureAt:'2026-10-04T12:00:00Z'};
++const env={TRIP_TOLLS_ENABLED:'true',TRIP_TOLLGURU_KEY:'test-private-key'};
++const deferred=()=>{let resolve;const promise=new Promise(r=>{resolve=r;});return {promise,resolve};};
++const tick=()=>new Promise(resolve=>setImmediate(resolve));
++const response=()=>new Response(JSON.stringify({status:'ok',summary:{currency:'EUR'},route:{costs:{cash:1},hasTolls:true}}));
++test('pre-aborted toll subscriber spends no attempt',async()=>{let calls=0;const controller=new AbortController();controller.abort();const provider=createTollProvider({env,budget:{reserve:async()=>{calls++;return true;}}});await assert.rejects(provider.query(input,{signal:controller.signal}),{name:'AbortError'});assert.equal(calls,0);});
++test('one toll subscriber cancels without aborting a surviving subscriber',async()=>{const hold=deferred();let calls=0;let upstream;const provider=createTollProvider({env,budget:{reserve:async()=>true},fetchImpl:async(_url,options)=>{calls++;upstream=options.signal;return hold.promise;}});const controller=new AbortController();const cancelled=provider.query(input,{signal:controller.signal});const valid=provider.query(input);await tick();controller.abort();await assert.rejects(cancelled,{name:'AbortError'});assert.equal(upstream.aborted,false);hold.resolve(response());assert.equal((await valid).status,'ready');assert.equal(calls,1);});
++test('expiry during a spent reservation skips fetch and preserves caller error',async()=>{const hold=deferred();let reserved=0;let fetches=0;let valid=true;const expired=new Error('expired-authority');const provider=createTollProvider({env,budget:{reserve:async()=>{reserved++;await hold.promise;return true;}},fetchImpl:async()=>{fetches++;return response();}});const result=provider.query(input,{check:()=>{if(!valid)throw expired;}});await tick();valid=false;hold.resolve();await assert.rejects(result,error=>error===expired);assert.equal(reserved,1);assert.equal(fetches,0);});
++test('all callers abandon held fetch; draining capacity prevents replacement and late data never caches',async()=>{const holds=[deferred(),deferred()];let fetches=0;const signals=[];const provider=createTollProvider({env,budget:{reserve:async()=>true},fetchImpl:async(_url,options)=>{signals.push(options.signal);const hold=holds[fetches++];return hold?hold.promise:response();}});const a=new AbortController(),b=new AbortController();const first=provider.query(input,{signal:a.signal});const second=provider.query({...input,paymentMethod:'tag'},{signal:b.signal});await tick();a.abort();b.abort();await Promise.all([assert.rejects(first,{name:'AbortError'}),assert.rejects(second,{name:'AbortError'})]);assert.ok(signals.every(signal=>signal.aborted));assert.equal((await provider.query(input)).status,'busy');assert.equal(fetches,2);holds.forEach(hold=>hold.resolve(response()));await tick();await tick();const fresh=await provider.query(input);assert.equal(fresh.status,'ready');assert.equal(fresh.fromCache,false);assert.equal(fetches,3);});
++
++import { createHotelProvider } from '../server/hotels.mjs';
++import { createGeographyProvider } from '../server/geography.mjs';
++import { createEvPriceProvider } from '../server/ev-prices.mjs';
++import { createEvVehicleCatalog } from '../server/ev-vehicles.mjs';
++import { mkdtemp, writeFile, rm } from 'node:fs/promises';
++import { tmpdir } from 'node:os';
++import path from 'node:path';
++const now=Date.parse('2026-10-04T12:00:00Z');
++const geoRequest={origin:{label:'Lyon',coordinates:[4,45]},destination:{label:'Paris',coordinates:[5,46]}};
++async function adapters(t){
++ const folder=await mkdtemp(path.join(tmpdir(),'provider-lifetime-'));t.after(()=>rm(folder,{recursive:true,force:true}));
++ const mapFile=path.join(folder,'mapping.json');
++ const vehicleId='46adf982-4e41-431b-833a-dfa89b484c71';
++ await writeFile(mapFile,JSON.stringify({version:1,stations:{station:{network:'6e62cd2d-f29d-4107-b087-6d4f75261cce',coordinates:[4,45],country:'FR',chargePoints:[{plug:'ccs',powerKw:150}],sourceUrl:'https://chargeprice.app/station',verifiedAt:'2026-10-04'}}}));
++ const hotelEnv={TRIP_HOTELS_ENABLED:'true',TRIP_LITEAPI_ENV:'sandbox',TRIP_LITEAPI_KEY:'sand_test-only-no-real-credential'};
++ const hotelInput={coordinates:[4,45],checkin:'2026-10-05',checkout:'2026-10-06',adults:2,children:[],rooms:1,guestNationality:'FR'};
++ const lanes=()=>({geocode:{active:false,lastStart:-Infinity},route:{active:false,lastStart:-Infinity}});
++ const geoPayload={type:'FeatureCollection',features:[],code:'Ok',routes:[{distance:1000,duration:100,geometry:input.route}],waypoints:[]};
++ const tomtomPayload={routes:[{summary:{lengthInMeters:1000,travelTimeInSeconds:100},legs:[{points:[{longitude:4,latitude:45},{longitude:5,latitude:46}]}]}]};
++ const evEnv={TRIP_EV_PRICES_ENABLED:'true',TRIP_CHARGEPRICE_COMMERCIAL_APPROVED:'true',TRIP_CHARGEPRICE_MAPPING_APPROVED:'true',TRIP_CHARGEPRICE_CACHE_APPROVED:'true',TRIP_CHARGEPRICE_KEY:'test-private-key',TRIP_CHARGEPRICE_STATION_MAP_FILE:mapFile};
++ const evInput={stationId:'station',vehicleId,socStart:20,socEnd:80,startTimeMinutes:720};
++ return [
++  {name:'hotel rates',make:opts=>{const p=createHotelProvider({env:hotelEnv,now:()=>now,...opts});return options=>p.query(hotelInput,options);},payload:{sandbox:true,data:[],hotels:[]}},
++  {name:'hotel details',make:opts=>{const p=createHotelProvider({env:hotelEnv,now:()=>now,...opts});return options=>p.detail({hotelId:'hotel'},options);},payload:{data:{id:'hotel',name:'Hotel'}}},
++  {name:'IGN geocode',make:opts=>{const p=createGeographyProvider({env:{},now:()=>now,lanes:lanes(),...opts});return options=>p.geocode('Lyon centre',options);},payload:geoPayload,unpaid:true},
++  {name:'IGN reverse',make:opts=>{const p=createGeographyProvider({env:{},now:()=>now,lanes:lanes(),...opts});return options=>p.reverse([4,45],options);},payload:geoPayload,unpaid:true},
++  {name:'OSRM route',make:opts=>{const p=createGeographyProvider({env:{},now:()=>now,lanes:lanes(),...opts});return options=>p.route(geoRequest,options);},payload:geoPayload,unpaid:true},
++  {name:'TomTom route',make:opts=>{const p=createGeographyProvider({env:{TRIP_ROUTING_PROVIDER:'tomtom',TRIP_TOMTOM_KEY:'test-private-key',TRIP_TOMTOM_ROUTING_ENABLED:'true'},now:()=>now,lanes:lanes(),...opts});return options=>p.route(geoRequest,options);},payload:tomtomPayload},
++  {name:'EV prices',make:opts=>{const p=createEvPriceProvider({env:evEnv,now:()=>now,...opts});return options=>p.query(evInput,[4,45],options);},payload:{data:[]}}
++ ];
++}
++test('every provider path checks cancelled and expired authority before any supplier work',async t=>{
++ for(const adapter of await adapters(t))await t.test(adapter.name,async()=>{
++  let reservations=0,fetches=0;const query=adapter.make({budget:{reserve:async()=>{reservations++;return true;}},fetchImpl:async()=>{fetches++;return Response.json(adapter.payload);}});
++  const controller=new AbortController();controller.abort();await assert.rejects(query({signal:controller.signal}),{name:'AbortError'});
++  const expired=new Error('expired');await assert.rejects(query({check:()=>{throw expired;}}),error=>error===expired);
++  assert.equal(reservations,0);assert.equal(fetches,0);
++ });
++ const controller=new AbortController();controller.abort();await assert.rejects(createEvVehicleCatalog().query({signal:controller.signal}),{name:'AbortError'});
++});
++test('all paid paths prune caller authority after ledger reservation without refund or dispatch',async t=>{
++ for(const adapter of (await adapters(t)).filter(item=>!item.unpaid))await t.test(adapter.name,async()=>{
++  const hold=deferred();let reservations=0,fetches=0,valid=true;
++  const query=adapter.make({budget:{reserve:async()=>{reservations++;await hold.promise;return true;}},fetchImpl:async()=>{fetches++;return Response.json(adapter.payload);}});
++  const expired=new Error('expired');const pending=query({check:()=>{if(!valid)throw expired;}});
++  // EV mapping reads a bounded file before entering its ledger.
++  while(!reservations)await tick();valid=false;hold.resolve();
++  await assert.rejects(pending,error=>error===expired);assert.equal(reservations,1);assert.equal(fetches,0);
++ });
++});
++test('each supplier path coalesces, survives one cancelled caller, and returns isolated results',async t=>{
++ for(const adapter of await adapters(t))await t.test(adapter.name,async()=>{
++  const hold=deferred();let fetches=0;let signal;const query=adapter.make({budget:{reserve:async()=>true},fetchImpl:async(_url,options)=>{fetches++;signal=options.signal;return hold.promise;}});
++  const controller=new AbortController();const first=query({signal:controller.signal});const second=query();
++  while(!fetches)await tick();controller.abort();await assert.rejects(first,{name:'AbortError'});assert.equal(signal.aborted,false);
++  hold.resolve(Response.json(adapter.payload));const valid=await second;assert.notEqual(valid.status,'unavailable');assert.equal(fetches,1);
++ });
++});
++test('every supplier response body is cancelled when all subscribers disconnect; cancelled bytes never cache',async t=>{
++ for(const adapter of await adapters(t))await t.test(adapter.name,async()=>{
++  let cancelled=0,fetches=0;let bodyStarted=false;
++  const query=adapter.make({budget:{reserve:async()=>true},fetchImpl:async()=>{fetches++;return fetches===1?new Response(new ReadableStream({start(){bodyStarted=true;},cancel(){cancelled++;}}),{headers:{'content-type':'application/json'}}):Response.json(adapter.payload);}});
++  const controller=new AbortController();const pending=query({signal:controller.signal});while(!bodyStarted)await tick();await tick();controller.abort();await assert.rejects(pending,{name:'AbortError'});await tick();assert.equal(cancelled,1);
++  // Geographic spacing is intentionally retained after an attempted dispatch.
++  if(!adapter.name.includes('IGN')&&!adapter.name.includes('route')){const fresh=await query();assert.notEqual(fresh.status,'busy');assert.equal(fresh.fromCache,false);assert.equal(fetches,2);}
++ });
++});
++
++test('authority expiry at supplier completion prunes only expired subscriber and preserves isolated live result',async()=>{
++ const hold=deferred();let valid=true;let fetches=0;let cancellations=0;
++ const expired=new Error('expired-authority');
++ const provider=createTollProvider({env,budget:{reserve:async()=>true},fetchImpl:async()=>{fetches++;return hold.promise;}});
++ const stale=provider.query(input,{check:()=>{if(!valid)throw expired;}});const live=provider.query(input);
++ await tick();valid=false;hold.resolve(response());await assert.rejects(stale,error=>error===expired);const result=await live;assert.equal(result.status,'ready');assert.equal(fetches,1);
++ result.tollCents=999;assert.equal((await provider.query(input)).tollCents,100);
++ const second=createTollProvider({env,budget:{reserve:async()=>true},fetchImpl:async()=>new Response(new ReadableStream({start(controller){controller.enqueue(new TextEncoder().encode('{}'));},cancel(){cancellations++;}}))});
++ const controller=new AbortController();const pending=second.query(input,{signal:controller.signal});await tick();controller.abort();await assert.rejects(pending,{name:'AbortError'});await tick();assert.equal(cancellations,1);
++});
++
++import { createRequestCoalescer } from '../server/request-lifetime.mjs';
++test('physical reader cancellation retains capacity until supplier cancellation settles',async()=>{
++ const held=deferred();const pending=new Map();let started=false;let calls=0;
++ const requests=createRequestCoalescer({pending,maxPending:1});
++ const controller=new AbortController();
++ const result=requests.run('first',{signal:controller.signal},async lifetime=>{
++  calls++;return lifetime.readText(new Response(new ReadableStream({cancel(){started=true;return held.promise;}})),1024);
++ },'busy');
++ await tick();controller.abort();await assert.rejects(result,{name:'AbortError'});await tick();assert.equal(started,true);assert.equal(pending.size,1);
++ assert.equal(await requests.run('second',{},async()=>{calls++;return 'ready';},'busy'),'busy');assert.equal(calls,1);
++ held.resolve();await tick();assert.equal(pending.size,0);assert.equal(await requests.run('second',{},async()=>{calls++;return 'ready';},'busy'),'ready');assert.equal(calls,2);
++});

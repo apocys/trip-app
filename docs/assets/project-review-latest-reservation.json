@@ -1,0 +1,107 @@
+{
+  "scope": "Isolated actual served trip-stops-ui module at 390px; full-planner acceptance remains open; no live supplier, GPS, device or booking acceptance",
+  "checkedAt": "2026-10-04T10:24:45.789Z",
+  "cases": [
+    {
+      "scope": "isolated",
+      "before": {
+        "fields": [
+          [
+            "checkin",
+            "2026-10-08"
+          ],
+          [
+            "checkout",
+            "2026-10-09"
+          ],
+          [
+            "adults",
+            "3"
+          ],
+          [
+            "children",
+            "0"
+          ],
+          [
+            "rooms",
+            "1"
+          ]
+        ],
+        "editorExists": 1,
+        "cardText": "1TEST ONLY hotel entranceOvernight stayPlanned6 Oct → 7 OctI have a reservation2 adults · 0 children · 1 roomStay detailsCheck-inCheck-outAdults123456Children01234Rooms123Your plan · both dates or neither. No booking made.Save details",
+        "focus": "INPUT",
+        "screenshot": "/tmp/trip-review-reservation-isolated-before.png"
+      },
+      "confirmed": {
+        "fields": [],
+        "editorExists": 0,
+        "cardText": "1TEST ONLY hotel entranceOvernight stayReservation · you reported6 Oct → 7 OctI have a reservation2 adults · 0 children · 1 room",
+        "focus": "BODY",
+        "screenshot": "/tmp/trip-review-reservation-isolated-confirmed.png"
+      },
+      "model": {
+        "id": "hotel",
+        "point": {
+          "label": "TEST ONLY hotel entrance",
+          "coordinates": [
+            2.35,
+            48.85
+          ]
+        },
+        "kind": "stay",
+        "reservation": "confirmed",
+        "checkin": "2026-10-06",
+        "checkout": "2026-10-07",
+        "phone": "+33123456789",
+        "sourceUrl": null,
+        "party": {
+          "adults": 2,
+          "children": 0,
+          "rooms": 1
+        }
+      },
+      "reopened": {
+        "fields": [
+          [
+            "checkin",
+            "2026-10-06"
+          ],
+          [
+            "checkout",
+            "2026-10-07"
+          ],
+          [
+            "adults",
+            "2"
+          ],
+          [
+            "children",
+            "0"
+          ],
+          [
+            "rooms",
+            "1"
+          ]
+        ],
+        "editorExists": 1,
+        "cardText": "1TEST ONLY hotel entranceOvernight stayPlanned6 Oct → 7 OctI have a reservation2 adults · 0 children · 1 roomStay detailsCheck-inCheck-outAdults123456Children01234Rooms123Your plan · both dates or neither. No booking made.Save details",
+        "focus": "BODY",
+        "screenshot": "/tmp/trip-review-reservation-isolated-reopened.png"
+      }
+    }
+  ],
+  "errors": [],
+  "calls": [],
+  "externalRequestsBlocked": 0,
+  "sourceHashes": {
+    "public/trip-stops-ui.mjs": "00ad9edaae8d8a1046900455accb7d30b636a122dfcaf5b53cd0896516ac4091",
+    "public/trip-stops.mjs": "3847ea88ef2028b448de06f3094d16da1afa6e5d018cb3ffb1a23f101ef62c48",
+    "public/trip-stops-i18n.mjs": "65450712e4179ba5caa6fd79612f2c729878712ab462f3bbc6c3e21d66766da4",
+    "public/app.js": "c8fe49f30182b7f0231e907fea9976d29fb8289f6231e0a4058d4d9c95df6fae"
+  },
+  "contactCases": {
+    "phoneOnlyVisible": 0,
+    "sourceOnlyVisible": 0
+  },
+  "status": "reproduced"
+}

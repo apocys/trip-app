@@ -1,0 +1,23 @@
+{
+  "observations": [
+    {
+      "event": "expired",
+      "error": "source expired at dispatch boundary",
+      "checks": 3,
+      "lane": {
+        "active": true,
+        "lastStart": 5000
+      },
+      "fetches": 0
+    },
+    {
+      "event": "fresh unrelated retry",
+      "status": "busy",
+      "lane": {
+        "active": true,
+        "lastStart": 5000
+      },
+      "fetches": 0
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+import {createChargingProvider} from '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/server/charging.mjs';
+import {createFuelProvider} from '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/server/fuel.mjs';
+const now=Date.parse('2026-10-04T12:00:00Z');let chargingCalls=0,fuelCalls=0;
+const row={id_station_itinerance:'FRABC001',id_pdc_itinerance:'FRABC00101',nom_station:'Lyon central',adresse_station:'1 rue du Centre',consolidated_commune:'Lyon',consolidated_longitude:4.8357,consolidated_latitude:45.764,consolidated_is_lon_lat_correct:'True',puissance_nominale:150,prise_type_combo_ccs:'true'};
+const charging=createChargingProvider({dynamicEnabled:false,now:()=>now,fetchImpl:async()=>{chargingCalls++;return Response.json({results:[row],total_count:1});}});
+const chargingRequest={coordinates:[4.8357,45.764],radiusKm:10};await charging.query(chargingRequest);
+const cachedCharging=await charging.query(chargingRequest);cachedCharging.stations[0].coordinates[0]=9;cachedCharging.stations[0].points[0].connectors.push('type2');
+const laterCharging=await charging.query(chargingRequest);
+const fuel=createFuelProvider({now:()=>now,fetchImpl:async()=>{fuelCalls++;return Response.json({results:[{id:1,geom:{lon:4.8357,lat:45.764},e10_prix:2,e10_maj:'2026-10-04T11:00:00Z',services_service:['Toilets']}],total_count:1});}});
+const fuelRequest={coordinates:[4.8357,45.764],radiusKm:10};await fuel.query(fuelRequest,'E10');const cachedFuel=await fuel.query(fuelRequest,'E10');cachedFuel.stations[0].coordinates.lon=9;cachedFuel.stations[0].services.push('Invented');const laterFuel=await fuel.query(fuelRequest,'E10');
+console.log(JSON.stringify({charging:{calls:chargingCalls,fromCache:laterCharging.fromCache,coordinates:laterCharging.stations[0].coordinates,connectors:laterCharging.stations[0].points[0].connectors},fuel:{calls:fuelCalls,fromCache:laterFuel.fromCache,coordinates:laterFuel.stations[0].coordinates,services:laterFuel.stations[0].services}},null,2));

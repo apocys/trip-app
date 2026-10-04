@@ -1,3 +1,9 @@
+## Working-tree review and ranked blindspots — 4 October 2026
+
+The [latest full ordered review](PROJECT-REVIEW-2026-10-04-LATEST.md) and [roadmap](EXPERIENCE-ROADMAP.md) track 45 findings: 43 open, A08 partial and A07 scoped delivery. It assesses base `98804be` plus 27 unfinished server/test files; their exact source patch/fingerprints are retained. A09/A10 have locally passing lifetime tests but remain open. New A43 can strand the geography lane after expiry; A44 loses unsaved stay dates/party on reservation confirmation; A45 exposes nested cache references to in-process consumers (current HTTP callers protected). Google local token lifetime remains an A10 gap.
+
+Fresh review checks: 2,207 Node tests (including 97 targeted lifetime tests), lint on 440 files, both typecheck projects and 11 guided served-browser groups pass. The full release/build/parity/17-suite gate was not rerun on the unfinished source; no earlier receipt supplies that acceptance. [Current evidence and byte lineage](assets/project-review-latest-verification.json). Review changed only documentation/evidence and preserved the implementation. No dependency, provider activation, device operation, production service or deployment was added.
+
 ## Current delivery review and remaining blindspots — 4 October 2026
 
 [Full ordered follow-up](PROJECT-REVIEW-2026-10-04-FOLLOWUP.md) reviews application `6532435` and updates the [roadmap](EXPERIENCE-ROADMAP.md) to 42 findings: 40 open, A08 partial and A07 road-history delivery. New A40–A42 cover sample-history overwrite, missing installed-shell recovery and next-stop Undo focus; existing Easy comparison/profile/accessibility findings gain specific acceptance.
