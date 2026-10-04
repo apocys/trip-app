@@ -1,0 +1,19 @@
+import {mkdir,writeFile,readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {startTripSourceFixture,origin,destination,dates} from '../../scripts/fixtures/trip-source-preparation-e2e.mjs';
+const {chromium}=await import('/Users/apocys/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs');
+const out='work/current-review';await mkdir(out,{recursive:true});
+const fixture=await startTripSourceFixture({withHotels:true,withEV:true});
+const browser=await chromium.launch({headless:true});const context=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block',reducedMotion:'reduce'});const page=await context.newPage();page.setDefaultTimeout(15000);
+const observations=[],errors=[];let external=0;
+await context.route('**/*',r=>new URL(r.request().url()).origin===fixture.base?r.continue():(external++,r.abort()));page.on('pageerror',e=>errors.push(e.message));
+async function capture(name){await page.screenshot({path:`${out}/${name}.png`}); observations.push({name,viewport:page.viewportSize(),text:await page.locator('body').innerText(),dialog:await page.locator('#trip-source-dialog').evaluate(n=>({open:n.open,text:n.innerText,buttons:[...n.querySelectorAll('button')].map(b=>({text:b.innerText,disabled:b.disabled})),fields:[...n.querySelectorAll('[data-source-field]')].map(f=>({name:f.getAttribute('data-source-field'),value:f.value}))})),overflow:await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)});}
+try{
+ await page.goto(fixture.base);await page.waitForFunction(()=>!document.querySelector('#location-origin').disabled);await capture('initial-easy-en-390');
+ await page.click('[data-trip-interface-mode="customize"]');await page.locator('#trip-preferences').evaluate(n=>n.open=true);await page.fill('[name="departureDate"]',dates.departure);await page.selectOption('#vehicle','petrol');await page.fill('[name="tripBudget"]','500');await page.locator('[name="dailyHours"]').evaluate(n=>{n.value='6';n.dispatchEvent(new Event('input',{bubbles:true}));n.dispatchEvent(new Event('change',{bubbles:true}));});await page.locator('#trip-preferences').evaluate(n=>n.open=false);
+ for(const [which,point]of [['origin',origin],['destination',destination]]){await page.fill(`#location-${which}`,point.label);await page.click(`[data-lookup-point="${which}"]`);await page.locator(`#${which}-matches .location-match`).first().click();}
+ fixture.state.hours=7;await page.click('.plan-submit');await page.locator('[data-source-open]').waitFor();await page.click('[data-trip-interface-mode="easy"]');await page.click('[data-source-open]');await page.locator('#trip-source-dialog[open]').waitFor();await capture('long-trip-intake-en-390');
+ await page.setViewportSize({width:320,height:700});await page.locator('#language-switch').evaluate(n=>n.click());await capture('long-trip-intake-fr-320');
+ await page.locator('#trip-source-dialog [data-source-field="nationality"]').fill('FR');await page.locator('#trip-source-dialog [data-source-search]').click();await page.waitForFunction(()=>!document.querySelector('#trip-source-dialog .source-loading'));await capture('source-options-fr-320');
+ await writeFile(`${out}/ui-observations.json`,JSON.stringify({sourceRevision:'02709a734ad1dbc3985bd81647b4b4e0e7a0449f + frozen working candidate',scope:'Owned loopback synthetic supplier fixture, headless phone-sized browser, blocked external requests, no sensors/navigation/booking/device acceptance',observations,errors,externalRequestsBlocked:external,calls:Object.fromEntries(Object.entries(fixture.calls).map(([k,v])=>[k,Array.isArray(v)?v.length:v]))},null,2)+'\n');console.log(JSON.stringify({states:observations.length,errors,overflows:observations.filter(x=>x.overflow).map(x=>x.name)}));
+}finally{await context.close();await browser.close();await fixture.close();}

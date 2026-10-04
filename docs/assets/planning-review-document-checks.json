@@ -1,0 +1,18 @@
+{
+  "candidateReplayPatchCheck": "pass",
+  "baseRevision": "02709a734ad1dbc3985bd81647b4b4e0e7a0449f",
+  "isolatedExport": "work/current-review/replay-vthukznd",
+  "changedApplicationHashes": "43 match frozen snapshot",
+  "documentationLinks": "pass",
+  "orderedUniqueFindings": 47,
+  "statusCounts": {
+    "open": 33,
+    "partial": 1,
+    "priorControlled": 13
+  },
+  "priorityCounts": {
+    "P0": 6,
+    "P1": 33,
+    "P2": 8
+  }
+}

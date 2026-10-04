@@ -27,3 +27,6 @@ docs/assets/travel-day-ui-red.log whitespace=-blank-at-eol
 
 # Preserve this exact baseline TAP failure capture only.
 docs/assets/installed-repair-worker-red.log whitespace=-blank-at-eol
+
+# Preserve blank context in this exact planning-review replay patch.
+docs/assets/planning-review-candidate.patch whitespace=-blank-at-eol

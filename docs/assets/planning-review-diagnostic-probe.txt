@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import {readFile,writeFile} from 'node:fs/promises';
+import {createPlanningOperations} from '../../server/planning-operations.mjs';
+import {createLiveTripServices} from '../../server/live-trip.mjs';
+const failure=JSON.parse(await readFile('work/current-review/easy-browser/easy-drafts-failure.json','utf8'));
+const startup=failure.requests.find(row=>row.path==='/api/planning-operations').body;
+const query=failure.requests.find(row=>row.path==='/api/meal-corridor/search').body;
+const request=failure.requests.find(row=>row.path==='/api/route').body;
+const now=Date.parse('2026-10-04T15:00:00Z'),operations=createPlanningOperations({now:()=>now,monotonicNow:()=>0});
+try{
+ const meta=operations.begin(startup,'test-only-principal',{request,expiresAt:now+600000}),handle=operations.acquire(meta.token,'test-only-principal');
+ const services=createLiveTripServices({env:{},now:()=>now});let caught;
+ try{services.assertPlanningRequest(handle,'/api/meal-corridor/search',query);}catch(error){caught={code:error.code,status:error.status};}
+ assert.deepEqual(caught,{code:'PLANNING_OPERATION',status:400});
+ const reordered=structuredClone(query);reordered.context.mealPreferences=handle.binding.mealsPolicy;
+ assert.deepEqual(query.context.mealPreferences,reordered.context.mealPreferences);
+ services.assertPlanningRequest(handle,'/api/meal-corridor/search',reordered);
+ const ledger=n=>({version:2,providers:{hotels:{day:'2026-10-04',month:'2026-10',dailyUsed:n,monthlyUsed:n}},fairness:{salt:'a'.repeat(64),day:'2026-10-04',principals:Object.fromEntries(Array.from({length:n},(_,i)=>[i.toString(16).padStart(64,'0'),{hotels:1}]))}});
+ const byteSize=n=>Buffer.byteLength(JSON.stringify(ledger(n)));let max=0;for(let n=1;n<=256;n++){if(byteSize(n)<=16384)max=n;}
+ const report={scope:'Read-only semantic guard replay from actual served failure; synthetic serialization, no provider/network/storage mutation',rawMealKeys:Object.keys(query.context.mealPreferences),storedMealKeys:Object.keys(handle.binding.mealsPolicy),rawResult:caught,reorderedIdenticalValues:'accepted',upstreamCalls:0,ledger:{maxBytes:16384,nominalPrincipals:256,bytesAt256:byteSize(256),maxFittingHotelOnlyPrincipals:max,bytesAtMax:byteSize(max),bytesAtNext:byteSize(max+1),interpretation:'Serialization capacity bound only; no live traffic incident or status behavior reproduction'}};
+ await writeFile('work/current-review/diagnostic.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));
+}finally{operations.dispose();}

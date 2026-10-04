@@ -1,6 +1,6 @@
 # Current capability and evidence matrix
 
-**Latest delivery review:** [Complete ordered findings](PROJECT-REVIEW-2026-10-04-CHECKPOINT.md) at `6c32fc4`. Existing IDs/statuses are retained; new UI, timing, deadline/fairness and shutdown observations strengthen acceptance. Implementation is paused for this review.
+**Latest delivery review:** [Full ordered UI/UX and technical findings](PROJECT-REVIEW-2026-10-04-PLANNING.md) covers `02709a7` plus the frozen local planning candidate. 47 stable findings; current served flows and shell lint fail despite targeted tests/typecheck passing. Feature work is frozen for review; no production release is claimed.
 
 **Current review and delivery:** [47-item audit](PROJECT-REVIEW-2026-10-04-AUDIT.md) and [ranked roadmap](EXPERIENCE-ROADMAP.md) track **33 open, A08 partial and 13 controlled scopes**. [Installed app repair](INSTALLED-APP-REPAIR.md) adds compact EN/FR recovery without app scripts, verified same-release downloads and explicit Reopen. Default location wording uses addresses and pins; broader A16 stays open. [Current full gate](assets/installed-repair-release-verification.json): **2,404 tests, 412 browser groups/23 suites**, lint/typecheck/build/parity and 587 unchanged fingerprints. [Travel-day context](TRAVEL-DAY-CONTEXT.md) and [continuity](TRIP-CONTINUITY.md) retain earlier scopes. Deadlines/fair allowances, remaining Easy clarity and authentic/signed/hosted/traveller acceptance remain open. Earlier counts below are historical; no production deployment.
 

@@ -1,0 +1,88 @@
+{
+  "scope": "Review only: synthetic owned loopback fixtures, blocked external requests, no sensors/provider accounts/booking/deployment or physical devices",
+  "baseRevision": "02709a734ad1dbc3985bd81647b4b4e0e7a0449f",
+  "candidateSource": "planning-review-candidate-source.json",
+  "verification": {
+    "targetedNode": {
+      "passed": 91,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "log": "planning-review-planning-tests.log"
+    },
+    "typecheck": {
+      "projects": [
+        "jsconfig.json",
+        "jsconfig.sw.json"
+      ],
+      "exitCode": 0,
+      "compiler": "6.0.3",
+      "nodeTypes": "26.4.1",
+      "command": "TYPECHECK_TSC=/opt/homebrew/lib/node_modules/openclaw/node_modules/typescript/lib/tsc.js TYPECHECK_TYPE_ROOTS=/opt/homebrew/lib/node_modules/openclaw/node_modules/@types /Users/apocys/.SentinelOS/node/bin/node scripts/typecheck.mjs"
+    },
+    "lint": {
+      "exitCode": 1,
+      "cause": "Unlisted shell dependency: /trip-source-preparation-ui.mjs -> ./planning-operation-request.mjs"
+    },
+    "sourceBrowser": {
+      "exitCode": 1,
+      "groupsPassedBeforeFailure": 6,
+      "expectedNewHotelCalls": 2,
+      "actualNewHotelCalls": 0
+    },
+    "easyBrowser": {
+      "exitCode": 1,
+      "groupsPassedBeforeFailure": 1,
+      "expectedDrafts": 3,
+      "actualDrafts": 0
+    },
+    "uiProbe": {
+      "exitCode": 0,
+      "states": 4,
+      "pageErrors": 0,
+      "horizontalOverflows": 0
+    },
+    "loadingProbe": {
+      "exitCode": 0,
+      "heldHotelStates": [
+        "fr320",
+        "en390"
+      ],
+      "visibleStageText": "empty"
+    },
+    "fullGate": "not run; known lint and served failures",
+    "productionReady": false,
+    "semanticReplay": {
+      "exitCode": 0,
+      "rawDeclarationStatus": 400,
+      "onlyReorderedEquivalentDeclaration": "accepted",
+      "upstreamCalls": 0
+    }
+  },
+  "artifacts": {
+    "planning-review-candidate.patch": "5c61b2e09a7c88f3214e7bec21eaa744b8611f52c8185900524d84ae140e40cf",
+    "planning-review-candidate-source.json": "337b4cc98c947bfa8fa9e6acc0188fb810343772bd8ed288950edbccd5c0da4d",
+    "planning-review-planning-tests.log": "9e3a71b2f9abb53347b606c8f9a67dd4724f3827f158a79f42dde9b01b25365b",
+    "planning-review-lint.log": "a65e4cd979bdd7d4b712150b0819736a45db0a0c35b8f8391ff8c9bdee7de3a6",
+    "planning-review-source-browser.log": "e956dc4fd442fa2881ea0cc6e5be1343c94e58a7b0ef0f09ecb2a685a5c00393",
+    "planning-review-easy-browser.log": "5ee2a3d66a92064675fdef51e464bce49b7aca5025d2f44a42117d983565e873",
+    "planning-review-source-failure.json": "328f945cf5e8d503b64eea1d12d594e4281ab19ac60a2ebb4f6992ba4bbe4ebf",
+    "planning-review-easy-failure.json": "0212c4b555e32970da36a8ca164ab106b9ff84091d70e531964bbc653d1c7d4d",
+    "planning-review-source-failure.png": "2a2caaeb98d8bd8f62736bf627e5a1da934126c6104625afa5a4ca40be136c60",
+    "planning-review-easy-failure.png": "3c0ee03fa72d0541a73e563ebff5a996517f04908857345791b7348949bbab7d",
+    "planning-review-ui-observations.json": "740880ccf54bd222a4982f5f65469502433b4180edda512486f90935d054a51d",
+    "planning-review-ui-probe.txt": "531190ce16ec334a59d24112741f90ebb03871812d31e0c0d7ee5c400960aa6f",
+    "planning-review-loading-observations.json": "ebddcbddcb162eccfaf97a2795852d2500785a975e79b57d45b062ed721e7b07",
+    "planning-review-loading-probe.txt": "077dcef2c8b9395dd09c01b40959381a116048887f152b98382a568f4be44858",
+    "planning-review-intake-en-390.png": "878260a96aab6dbd1e85039176b59e3b703af82508ada9bc99987a6be6885bc8",
+    "planning-review-intake-fr-320.png": "04de2fd66c7e313a1052668f31c732135aaff3edc6e243755c218fe0bf90c62e",
+    "planning-review-sources-fr-320.png": "b42a2cab05c2dcb6084eb5bb47f10d00d26fd719ca8ce5e29939bd661558de32",
+    "planning-review-loading-en-390.png": "20a446fcdd36c60b73e6f47237b0e9296380eafc6205d4233baecc1c7bdad506",
+    "planning-review-loading-fr-320.png": "b99c59e81a9443bb2662a2ed81d326ac9b9b29a142857933d8248c4da0931cf6",
+    "planning-review-diagnostic.json": "07f7787f2a248404640c5f1b11b981307084a9efda47644c95efc820e7ef8513",
+    "planning-review-diagnostic.log": "9db24599024bce99c6bb005f1e62fe21bddbeeefe1a637d01a289b7c2ac48d27",
+    "planning-review-diagnostic-probe.txt": "1b1c39f64837c9f49f181570c1169deecc2994ba21a5a9167f5dd6e0fe8a0e2b",
+    "planning-review-document-checks.json": "821e791a7347569b8909f41a02d6d60f8903b66f0f9f9cbe8a8cc61c17411bb2"
+  }
+}

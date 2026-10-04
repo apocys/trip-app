@@ -1,0 +1,48 @@
+{
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 2\n",
+  "checks": [
+    {
+      "name": "start phone layouts EN/FR320/390",
+      "result": "pass",
+      "evidence": "Page/dialog fit the viewport, guest fields16px, actual pointer targets44px, keyboard focus preserved, no opaque source tokens or raw coordinates in the user flow."
+    },
+    {
+      "name": "results phone layouts EN/FR320/390",
+      "result": "pass",
+      "evidence": "Page/dialog fit the viewport, guest fields16px, actual pointer targets44px, keyboard focus preserved, no opaque source tokens or raw coordinates in the user flow."
+    },
+    {
+      "name": "One-night source action returns current hotel and fuel choices",
+      "result": "pass",
+      "evidence": "One hotel request and one sampled fuel corridor (three source areas), exact child age/nationality, original undeclared energy/timing untouched, no automatic choice, quote, route detour or assessment."
+    },
+    {
+      "name": "Fuel review opens existing unconfirmed source collector",
+      "result": "pass",
+      "evidence": "All reported pool rows are available without choosing a station, asserting compatibility, filling fees or adding stops."
+    },
+    {
+      "name": "Prepared hotel records are reused and reviewed in original night selector",
+      "result": "pass",
+      "evidence": "All two hotel offers remain reviewable, none selected, no second provider search to reopen retained quotes."
+    },
+    {
+      "name": "Same-day energy preparation needs no hotel guest declarations",
+      "result": "pass",
+      "evidence": "A genuine zero-night road remains eligible for one fuel pool request, then opens the actual trip-input review without assessment."
+    }
+  ],
+  "errors": [],
+  "counts": {
+    "roads": 3,
+    "fuel": 6,
+    "charging": 0,
+    "quotes": 0,
+    "hotels": 1,
+    "assessments": 0,
+    "fuelCorridor": 2,
+    "chargingCorridor": 0
+  },
+  "dialog": "Find your stops\nTEST ONLY — Place Bellecour, Lyon\nTEST ONLY — Allées provençales, Montélimar\n\n2 · 2026-10-06\n\nStays\n2\nFuel\nE10\nMeals\nSet departure timing\nCheck timing\nTravellers\nGuest nationality · 2 letters\nDepartures after each new stay\nNext departure · 2026-10-07\nNext departure · 2026-10-08\n\nSearch allowance reached. Try later.\n\nCreate trip drafts\nFind options\nCancel\n\nBounded search · no booking\n\nSources & limits",
+  "body": "Plan your journey\nmiloroute\n.\nEnjoy the in-between.\nFR\n3\nA\nB\n+\n−\n⌖\n\nSome map tiles are unavailable. Pins and roads remain visible.\n\n© IGN / Géoplateforme · Routes © OpenStreetMap contributors\nStays\nCharging\nFood\nFuel\nA good place to pause.\nYour road. Your rhythm.\nWhere are we off to?\nEasy\nCustomize\nStarting point\nTEST ONLY — Place Bellecour, Lyon\nDestination\nTEST ONLY — Allées provençales, Montélimar\nStart pin\nEnd pin\nTrip options\n6 h/day · Petrol\nFind routes\nSearch & privacy\nYour trip\nYour road ahead\nSave trip\nDestination\nTEST ONLY — Allées provençales, Montélimar\n\nPlanned arrival · Unknown\n\n0 / 1 reached\nNavigate to next stop\nReached this stop\nWhole itinerary & road preview\nSources & estimates\nRoad option 1\n13h 00m\n160 km · estimated driving\nFastest estimate\nCosts unconfirmed\nYour road, with room to pause\n\n3 minimum driving days · Driving time ÷ daily limit · stops unplanned\n\nroad distance\n160 km\nestimated driving\n13h 00m\nStays\nUnconfirmed\nTolls / Energy consumed\nUnconfirmed\n\nNo stays or energy stops scheduled yet.\n\nProvider response: 2026-10-04T15:44:55.145Z · OSRM · FOSSGIS reference server ↗\n\nYour journey\nFull journey\n\nEstimated timing · no live traffic · Europe/Paris\n\nRecheck trip\nEdit trip\nEdit timing\nTiming to complete\nStart · Time unknown\nTEST ONLY — Place Bellecour, Lyon\n13h 00 · 160 km\nDestination · Time unknown\nTEST ONLY — Allées provençales, Montélimar\nTiming & sources\nStops\n5 pauses to plan\n0/8\nCheck energy & timing\nStarting energy and driving history are trip-specific.\nFind stops for this trip\nStays, meals and energy in one search.\nTrip timing\nSet your times\nMeals along the way\nSet the missing trip timings\nMeal preferences\n\nSet the missing trip timings\n\nSet trip timing\nFood near your stops\nAdd trip expenses\nWhole party · whole trip\n\nAdditional to fuel, stays, tolls and stop extras.\n\nEnergy & range\nYour tank, your assumptions\nCompare roads & stays\n0/3\nDriving costs\nEUR\nConsumption\nL/100km\nEnergy price\n€/L\nValue of time\n€/h\nExtra minutes\nmin\nToll departure time · local\nToll payment\nCard / cash\nToll tag\n\nEditable consumption assumption and your energy price. Times come from the road preview.\n\nEstimate\nStay options\n—\nBuild overnight trips\nChoose every night. Compare the roads.\nTrip options\n1\n2\n3\nOption 1\nNight 1 · 6 Oct – 7 Oct\nChoose a hotel\n\nSearch this night in Stay options first.\n\nNight 2 · 7 Oct – 8 Oct\nChoose a hotel\n\nSearch this night in Stay options first.\n\nBuild trips\n\nSelected combinations · full costs unconfirmed\n\nStay a little longer\nConfirm directly\n\nPilot listings · route access and prices unconfirmed.\n\nCompare stays on this road\nStay shortlist · 0/3\nProperty photo unavailable\nProperty image · Hôtel Le Clos ↗\nHôtel Le Clos\n\nMontagny-lès-Beaune\n\nPrice & room availability unconfirmed\nCharging listed · confirm access\nDetails\nCompare this stay\nCall\nWebsite\nFind reviews on Google Maps\n\nRating unavailable · External search · check the exact venue. Ratings are not imported.\n\nProperty photo unavailable\nProperty image · Les Négociants ↗\nLes Négociants\n\nValence\n\nPrice & room availability unconfirmed\nDetails\nCompare this stay\nCall\nWebsite\nFind reviews on Google Maps\n\nRating unavailable · External search · check the exact venue. Ratings are not imported.\n\nProperty photo unavailable\nProperty image · Privilège Hôtel Eurociel ↗\nPrivilège Hôtel Eurociel\n\nMontpellier\n\nPrivilège Hôtel Eurociel\nPrice & room availability unconfirmed\nCharging listed · confirm access\nDetails\nCompare this stay\nCall\nWebsite\nFind reviews on Google Maps\n\nRating unavailable · External search · check the exact venue. Ratings are not imported.\n\nProperty photo unavailable\nHôtel La Résidence\n\nNarbonne\n\nPrice & room availability unconfirmed\nDetails\nCompare this stay\nCall\nWebsite\nFind reviews on Google Maps\n\nRating unavailable · External search · check the exact venue. Ratings are not imported.\n\nMy trip\nExplore\nSaved\nFind your stops\nTEST ONLY — Place Bellecour, Lyon\nTEST ONLY — Allées provençales, Montélimar\n\n2 · 2026-10-06\n\nStays\n2\nFuel\nE10\nMeals\nSet departure timing\nCheck timing\nTravellers\nGuest nationality · 2 letters\nDepartures after each new stay\nNext departure · 2026-10-07\nNext departure · 2026-10-08\n\nSearch allowance reached. Try later.\n\nCreate trip drafts\nFind options\nCancel\n\nBounded search · no booking\n\nSources & limits\nRoute preview ready\nTEST ONLY · synthetic suppliers + real private registries · no booking, GPS or automatic selection"
+}

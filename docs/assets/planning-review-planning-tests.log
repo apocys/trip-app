@@ -1,0 +1,557 @@
+TAP version 13
+# Subtest: HTTP planning begin binds a real private root and returns an opaque finite operation
+ok 1 - HTTP planning begin binds a real private root and returns an opaque finite operation
+  ---
+  duration_ms: 19.065792
+  type: 'test'
+  ...
+# Subtest: HTTP body trickle expires before JSON completion and cannot dispatch later
+ok 2 - HTTP body trickle expires before JSON completion and cannot dispatch later
+  ---
+  duration_ms: 74.333041
+  type: 'test'
+  ...
+# Subtest: HTTP hung route returns deadline before fixture release and never publishes a late ticket
+ok 3 - HTTP hung route returns deadline before fixture release and never publishes a late ticket
+  ---
+  duration_ms: 129.83575
+  type: 'test'
+  ...
+# Subtest: HTTP multiphase search keeps its original monotonic deadline rather than resetting per request
+ok 4 - HTTP multiphase search keeps its original monotonic deadline rather than resetting per request
+  ---
+  duration_ms: 244.601958
+  type: 'test'
+  ...
+# Subtest: HTTP unknown random and wrong-principal operation authority rejects before upstream dispatch
+ok 5 - HTTP unknown random and wrong-principal operation authority rejects before upstream dispatch
+  ---
+  duration_ms: 9.735042
+  type: 'test'
+  ...
+# Subtest: HTTP source-selected inserted point shares original family but arbitrary client point cannot route
+ok 6 - HTTP source-selected inserted point shares original family but arbitrary client point cannot route
+  ---
+  duration_ms: 24.7385
+  type: 'test'
+  ...
+# Subtest: HTTP foreign road family and changed declared party reject before hotel upstream work
+ok 7 - HTTP foreign road family and changed declared party reject before hotel upstream work
+  ---
+  duration_ms: 10.705333
+  type: 'test'
+  ...
+# Subtest: HTTP compared journey binds the original departure date party and schedule
+ok 8 - HTTP compared journey binds the original departure date party and schedule
+  ---
+  duration_ms: 11.31475
+  type: 'test'
+  ...
+# Subtest: HTTP operation issuance refuses unknown roots route aliases and unbound registry roads
+ok 9 - HTTP operation issuance refuses unknown roots route aliases and unbound registry roads
+  ---
+  duration_ms: 4.720208
+  type: 'test'
+  ...
+# Subtest: one opaque header binds every initial source, generated road, energy and comparison POST without leaking into payload or result
+ok 10 - one opaque header binds every initial source, generated road, energy and comparison POST without leaking into payload or result
+  ---
+  duration_ms: 37.024792
+  type: 'test'
+  ...
+# Subtest: an unsupported or external URL never receives the private operation token
+ok 11 - an unsupported or external URL never receives the private operation token
+  ---
+  duration_ms: 4.887
+  type: 'test'
+  ...
+# Subtest: operation startup errors fail closed before any source request and typed error codes do not invent cooldowns
+ok 12 - operation startup errors fail closed before any source request and typed error codes do not invent cooldowns
+  ---
+  duration_ms: 5.548375
+  type: 'test'
+  ...
+# Subtest: malformed operation authority or road geometry in startup body cannot start discovery
+ok 13 - malformed operation authority or road geometry in startup body cannot start discovery
+  ---
+  duration_ms: 6.064167
+  type: 'test'
+  ...
+# Subtest: one monotonic deadline survives wall-clock changes and later responses cannot extend it
+ok 14 - one monotonic deadline survives wall-clock changes and later responses cannot extend it
+  ---
+  duration_ms: 2.692125
+  type: 'test'
+  ...
+# Subtest: abort during body reading stops the operation and no later source work can dispatch
+ok 15 - abort during body reading stops the operation and no later source work can dispatch
+  ---
+  duration_ms: 2.188125
+  type: 'test'
+  ...
+# Subtest: the HTTP cap includes a stalled response body and terminates the whole operation without automatic retry
+ok 16 - the HTTP cap includes a stalled response body and terminates the whole operation without automatic retry
+  ---
+  duration_ms: 1.978542
+  type: 'test'
+  ...
+# Subtest: the operation cap interrupts an ignored abort while keeping disposal and future calls bounded
+ok 17 - the operation cap interrupts an ignored abort while keeping disposal and future calls bounded
+  ---
+  duration_ms: 0.366625
+  type: 'test'
+  ...
+# Subtest: disposing a successfully completed operation removes its authority and prevents reuse
+ok 18 - disposing a successfully completed operation removes its authority and prevents reuse
+  ---
+  duration_ms: 1.994375
+  type: 'test'
+  ...
+# Subtest: operation identity projects declared energy only and excludes nested supplier offers and clocks
+ok 19 - operation identity projects declared energy only and excludes nested supplier offers and clocks
+  ---
+  duration_ms: 0.340917
+  type: 'test'
+  ...
+# Subtest: same active binding returns the original opaque context and spent allowance across phases
+ok 20 - same active binding returns the original opaque context and spent allowance across phases
+  ---
+  duration_ms: 2.68425
+  type: 'test'
+  ...
+# Subtest: immutable detached inputs and returned snapshots cannot alter bindings or limits
+ok 21 - immutable detached inputs and returned snapshots cannot alter bindings or limits
+  ---
+  duration_ms: 1.570667
+  type: 'test'
+  ...
+# Subtest: fixed monotonic deadline survives new phases and backward UTC movement
+ok 22 - fixed monotonic deadline survives new phases and backward UTC movement
+  ---
+  duration_ms: 0.231167
+  type: 'test'
+  ...
+# Subtest: original UTC source expiry cannot be renewed by a new begin or descendant
+ok 23 - original UTC source expiry cannot be renewed by a new begin or descendant
+  ---
+  duration_ms: 0.14625
+  type: 'test'
+  ...
+# Subtest: unknown, malformed, duplicate-root and wrong-principal authority fail closed
+ok 24 - unknown, malformed, duplicate-root and wrong-principal authority fail closed
+  ---
+  duration_ms: 0.205041
+  type: 'test'
+  ...
+# Subtest: concurrent pending permits cannot oversubscribe, failed uncommitted admission releases, committed spend never refunds
+ok 25 - concurrent pending permits cannot oversubscribe, failed uncommitted admission releases, committed spend never refunds
+  ---
+  duration_ms: 0.250792
+  type: 'test'
+  ...
+# Subtest: durable reservation committed during expiry stays spent and cannot refund its permit
+ok 26 - durable reservation committed during expiry stays spent and cannot refund its permit
+  ---
+  duration_ms: 0.246875
+  type: 'test'
+  ...
+# Subtest: undeclared provider names and client-supplied limits cannot acquire allowances
+ok 27 - undeclared provider names and client-supplied limits cannot acquire allowances
+  ---
+  duration_ms: 0.260917
+  type: 'test'
+  ...
+# Subtest: trusted observed points authorize inserted roads while endpoints and original waypoint order stay bound
+ok 28 - trusted observed points authorize inserted roads while endpoints and original waypoint order stay bound
+  ---
+  duration_ms: 1.054542
+  type: 'test'
+  ...
+# Subtest: observations never trust echoed request/context/source geometry or unavailable rows
+ok 29 - observations never trust echoed request/context/source geometry or unavailable rows
+  ---
+  duration_ms: 0.443333
+  type: 'test'
+  ...
+# Subtest: fuel lon/lat and charging coordinates are admitted only from explicit station response rows
+ok 30 - fuel lon/lat and charging coordinates are admitted only from explicit station response rows
+  ---
+  duration_ms: 0.262875
+  type: 'test'
+  ...
+# Subtest: root and authorized descendants share one bounded family, no returned copy can widen it
+ok 31 - root and authorized descendants share one bounded family, no returned copy can widen it
+  ---
+  duration_ms: 0.855042
+  type: 'test'
+  ...
+# Subtest: binding checks compare canonical partial fields and reject changed declarations
+ok 32 - binding checks compare canonical partial fields and reject changed declarations
+  ---
+  duration_ms: 0.124541
+  type: 'test'
+  ...
+# Subtest: active capacity never evicts existing authority and changed bindings cannot reset one context
+ok 33 - active capacity never evicts existing authority and changed bindings cannot reset one context
+  ---
+  duration_ms: 0.169084
+  type: 'test'
+  ...
+# Subtest: bounded bindings reject deep, oversized, sparse and non-JSON authority before issuance
+ok 34 - bounded bindings reject deep, oversized, sparse and non-JSON authority before issuance
+  ---
+  duration_ms: 0.14575
+  type: 'test'
+  ...
+# Subtest: real idle expiry aborts the shared operation signal without requiring another request
+ok 35 - real idle expiry aborts the shared operation signal without requiring another request
+  ---
+  duration_ms: 52.556709
+  type: 'test'
+  ...
+# Subtest: explicit partial corridor rows and partial energy station rows authorize only successful observed points
+ok 36 - explicit partial corridor rows and partial energy station rows authorize only successful observed points
+  ---
+  duration_ms: 0.440708
+  type: 'test'
+  ...
+# Subtest: observed point expiry cannot be renewed through a later observation or child road
+ok 37 - observed point expiry cannot be renewed through a later observation or child road
+  ---
+  duration_ms: 0.204083
+  type: 'test'
+  ...
+# Subtest: original ordered waypoints cannot be rearranged even after observation registers those coordinates
+ok 38 - original ordered waypoints cannot be rearranged even after observation registers those coordinates
+  ---
+  duration_ms: 0.261
+  type: 'test'
+  ...
+# Subtest: observation capacity rejects the entire new batch and retains earlier trusted points
+ok 39 - observation capacity rejects the entire new batch and retains earlier trusted points
+  ---
+  duration_ms: 0.711333
+  type: 'test'
+  ...
+# Subtest: a backward monotonic clock invalidates rather than extends an operation
+ok 40 - a backward monotonic clock invalidates rather than extends an operation
+  ---
+  duration_ms: 0.141042
+  type: 'test'
+  ...
+# Subtest: registry disposal aborts signals without refunding a committed permit
+ok 41 - registry disposal aborts signals without refunding a committed permit
+  ---
+  duration_ms: 0.152167
+  type: 'test'
+  ...
+# Subtest: cold provider attempts enforce planning admission; permitted cache hits need no fresh attempt
+    # Subtest: fuel
+    ok 1 - fuel
+      ---
+      duration_ms: 11.603125
+      type: 'test'
+      ...
+    # Subtest: charging
+    ok 2 - charging
+      ---
+      duration_ms: 0.928291
+      type: 'test'
+      ...
+    # Subtest: restaurants
+    ok 3 - restaurants
+      ---
+      duration_ms: 3.75375
+      type: 'test'
+      ...
+    # Subtest: geocoding
+    ok 4 - geocoding
+      ---
+      duration_ms: 0.860041
+      type: 'test'
+      ...
+    # Subtest: OSRM routing
+    ok 5 - OSRM routing
+      ---
+      duration_ms: 0.714041
+      type: 'test'
+      ...
+    # Subtest: tolls
+    ok 6 - tolls
+      ---
+      duration_ms: 0.850542
+      type: 'test'
+      ...
+    # Subtest: hotels
+    ok 7 - hotels
+      ---
+      duration_ms: 9.994792
+      type: 'test'
+      ...
+    1..7
+ok 42 - cold provider attempts enforce planning admission; permitted cache hits need no fresh attempt
+  ---
+  duration_ms: 29.308166
+  type: 'test'
+  ...
+# Subtest: an exhausted subscriber cannot poison an eligible shared cold toll request
+ok 43 - an exhausted subscriber cannot poison an eligible shared cold toll request
+  ---
+  duration_ms: 0.58675
+  type: 'test'
+  ...
+# Subtest: failed cold reference fetch remains spent and does not publish a cache hit
+ok 44 - failed cold reference fetch remains spent and does not publish a cache hit
+  ---
+  duration_ms: 0.893792
+  type: 'test'
+  ...
+# Subtest: denied restaurant admission preserves the source attempt allowance for eligible work
+ok 45 - denied restaurant admission preserves the source attempt allowance for eligible work
+  ---
+  duration_ms: 0.746417
+  type: 'test'
+  ...
+# Subtest: national charging feed enforces its own cold admission and preserves a typed refusal
+ok 46 - national charging feed enforces its own cold admission and preserves a typed refusal
+  ---
+  duration_ms: 0.592875
+  type: 'test'
+  ...
+# Subtest: charging discovery cannot hide national-feed allowance exhaustion as an availability outage
+ok 47 - charging discovery cannot hide national-feed allowance exhaustion as an availability outage
+  ---
+  duration_ms: 0.403584
+  type: 'test'
+  ...
+# Subtest: restaurant orchestration retains allowance and principal and cannot downgrade typed supplier limits
+ok 48 - restaurant orchestration retains allowance and principal and cannot downgrade typed supplier limits
+  ---
+  duration_ms: 0.708125
+  type: 'test'
+  ...
+# Subtest: fuel orchestration retains allowance and principal and cannot downgrade typed supplier limits
+ok 49 - fuel orchestration retains allowance and principal and cannot downgrade typed supplier limits
+  ---
+  duration_ms: 0.499541
+  type: 'test'
+  ...
+# Subtest: charging orchestration retains allowance and principal and cannot downgrade typed supplier limits
+ok 50 - charging orchestration retains allowance and principal and cannot downgrade typed supplier limits
+  ---
+  duration_ms: 0.435625
+  type: 'test'
+  ...
+# Subtest: stay orchestration retains allowance and principal and cannot downgrade typed supplier limits
+ok 51 - stay orchestration retains allowance and principal and cannot downgrade typed supplier limits
+  ---
+  duration_ms: 0.473
+  type: 'test'
+  ...
+# Subtest: break orchestration retains allowance and principal and cannot downgrade typed supplier limits
+ok 52 - break orchestration retains allowance and principal and cannot downgrade typed supplier limits
+  ---
+  duration_ms: 0.14975
+  type: 'test'
+  ...
+# Subtest: meal orchestration retains allowance and principal and cannot downgrade typed supplier limits
+ok 53 - meal orchestration retains allowance and principal and cannot downgrade typed supplier limits
+  ---
+  duration_ms: 0.303042
+  type: 'test'
+  ...
+# Subtest: meal corridor retains the incoming typed deadline through its local cancellation signal
+ok 54 - meal corridor retains the incoming typed deadline through its local cancellation signal
+  ---
+  duration_ms: 0.253583
+  type: 'test'
+  ...
+# Subtest: explicit fairness setup creates private version2 with random persistent salt, while legacy initializer remains version1
+ok 55 - explicit fairness setup creates private version2 with random persistent salt, while legacy initializer remains version1
+  ---
+  duration_ms: 45.063375
+  type: 'test'
+  ...
+# Subtest: one caller cannot exhaust the 38 restaurant attempts; second caller gets its allowance and restart retains first usage
+ok 56 - one caller cannot exhaust the 38 restaurant attempts; second caller gets its allowance and restart retains first usage
+  ---
+  duration_ms: 594.11775
+  type: 'test'
+  ...
+# Subtest: provider-specific caller limits stay underneath durable global caps
+ok 57 - provider-specific caller limits stay underneath durable global caps
+  ---
+  duration_ms: 985.664583
+  type: 'test'
+  ...
+# Subtest: production cannot bypass fairness through absent principal, version1 or malformed version2
+ok 58 - production cannot bypass fairness through absent principal, version1 or malformed version2
+  ---
+  duration_ms: 11.794208
+  type: 'test'
+  ...
+# Subtest: supplying a principal requires valid version2 outside production too
+ok 59 - supplying a principal requires valid version2 outside production too
+  ---
+  duration_ms: 18.256041
+  type: 'test'
+  ...
+# Subtest: private HMAC counters and status expose no raw caller, salt or digests
+ok 60 - private HMAC counters and status expose no raw caller, salt or digests
+  ---
+  duration_ms: 17.676625
+  type: 'test'
+  ...
+# Subtest: UTC-day rollover resets caller counts, while clock rollback cannot restore spent or erase later counters
+ok 61 - UTC-day rollover resets caller counts, while clock rollback cannot restore spent or erase later counters
+  ---
+  duration_ms: 114.058333
+  type: 'test'
+  ...
+# Subtest: explicit stopped-operator migration preserves all usage, initializes fairness and cannot reset version2
+ok 62 - explicit stopped-operator migration preserves all usage, initializes fairness and cannot reset version2
+  ---
+  duration_ms: 56.221416
+  type: 'test'
+  ...
+# Subtest: principal map growth and serialized ledger size fail closed without losing committed entries
+ok 63 - principal map growth and serialized ledger size fail closed without losing committed entries
+  ---
+  duration_ms: 2558.806166
+  type: 'test'
+  ...
+# Subtest: aborted admission and expired checks spend nothing or acquire a lock
+ok 64 - aborted admission and expired checks spend nothing or acquire a lock
+  ---
+  duration_ms: 10.8735
+  type: 'test'
+  ...
+# Subtest: abort cancels held-lock wait promptly without reclaiming the other holder or spending
+ok 65 - abort cancels held-lock wait promptly without reclaiming the other holder or spending
+  ---
+  duration_ms: 33.489875
+  type: 'test'
+  ...
+# Subtest: once a real persistence file is created, cancellation drains durable commit and releases only its own lock
+ok 66 - once a real persistence file is created, cancellation drains durable commit and releases only its own lock
+  ---
+  duration_ms: 33.360334
+  type: 'test'
+  ...
+# Subtest: separate Node restart retains caller allowance without persisting raw caller identity
+ok 67 - separate Node restart retains caller allowance without persisting raw caller identity
+  ---
+  duration_ms: 459.391333
+  type: 'test'
+  ...
+# Subtest: operator CLI initializes fairness and requires stopped-instance acknowledgement for preserving migration
+ok 68 - operator CLI initializes fairness and requires stopped-instance acknowledgement for preserving migration
+  ---
+  duration_ms: 149.542708
+  type: 'test'
+  ...
+# Subtest: typed planning reasons survive signal cancellation and allowance authority is checked
+ok 69 - typed planning reasons survive signal cancellation and allowance authority is checked
+  ---
+  duration_ms: 1.362541
+  type: 'test'
+  ...
+# Subtest: owned monotonic deadline expires without relying on wall clock and preserves physical drain
+ok 70 - owned monotonic deadline expires without relying on wall clock and preserves physical drain
+  ---
+  duration_ms: 3.0235
+  type: 'test'
+  ...
+# Subtest: real deadline bounds a never-cooperative promise and dispose keeps an external typed reason
+ok 71 - real deadline bounds a never-cooperative promise and dispose keeps an external typed reason
+  ---
+  duration_ms: 21.24275
+  type: 'test'
+  ...
+# Subtest: short deadline subscriber expires without cancelling surviving shared supplier or double charging
+ok 72 - short deadline subscriber expires without cancelling surviving shared supplier or double charging
+  ---
+  duration_ms: 22.294167
+  type: 'test'
+  ...
+# Subtest: exhausted first subscriber settles alone while eligible survivor owns one permit and budget principal
+ok 73 - exhausted first subscriber settles alone while eligible survivor owns one permit and budget principal
+  ---
+  duration_ms: 0.333292
+  type: 'test'
+  ...
+# Subtest: global denial releases plan permit with no plan charge and no phantom fetch
+ok 74 - global denial releases plan permit with no plan charge and no phantom fetch
+  ---
+  duration_ms: 0.11775
+  type: 'test'
+  ...
+# Subtest: reservation finishing after all deadlines remains charged and occupies capacity until physically drained
+ok 75 - reservation finishing after all deadlines remains charged and occupies capacity until physically drained
+  ---
+  duration_ms: 22.100167
+  type: 'test'
+  ...
+# Subtest: paid captured owner expiry during reservation does not couple a live shared subscriber or charge twice
+ok 76 - paid captured owner expiry during reservation does not couple a live shared subscriber or charge twice
+  ---
+  duration_ms: 21.02275
+  type: 'test'
+  ...
+# Subtest: every exhausted subscriber receives typed allowance and no global reservation starts
+ok 77 - every exhausted subscriber receives typed allowance and no global reservation starts
+  ---
+  duration_ms: 0.370417
+  type: 'test'
+  ...
+# Subtest: legacy caller without allowance still uses admission and exactly one cold reservation
+ok 78 - legacy caller without allowance still uses admission and exactly one cold reservation
+  ---
+  duration_ms: 0.313125
+  type: 'test'
+  ...
+# Subtest: pre-aborted and invalid deadline lifetimes retain typed status without supplier work
+ok 79 - pre-aborted and invalid deadline lifetimes retain typed status without supplier work
+  ---
+  duration_ms: 0.220583
+  type: 'test'
+  ...
+# Subtest: lost monotonic authority fails closed instead of extending a planning deadline
+ok 80 - lost monotonic authority fails closed instead of extending a planning deadline
+  ---
+  duration_ms: 0.074708
+  type: 'test'
+  ...
+# Subtest: synchronous or asynchronous budget errors release an unspent permit
+ok 81 - synchronous or asynchronous budget errors release an unspent permit
+  ---
+  duration_ms: 0.263583
+  type: 'test'
+  ...
+# Subtest: all callers expire while a reservation declines later: pending capacity drains without spend
+ok 82 - all callers expire while a reservation declines later: pending capacity drains without spend
+  ---
+  duration_ms: 21.980459
+  type: 'test'
+  ...
+# Subtest: request-owned late response cancellation itself remains physically draining
+ok 83 - request-owned late response cancellation itself remains physically draining
+  ---
+  duration_ms: 31.006833
+  type: 'test'
+  ...
+# Subtest: typed authority lost just before cold admission settles only that owner
+ok 84 - typed authority lost just before cold admission settles only that owner
+  ---
+  duration_ms: 0.189875
+  type: 'test'
+  ...
+1..84
+# tests 91
+# suites 0
+# pass 91
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5129.850417

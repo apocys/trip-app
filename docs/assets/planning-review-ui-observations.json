@@ -1,0 +1,188 @@
+{
+  "sourceRevision": "02709a734ad1dbc3985bd81647b4b4e0e7a0449f + frozen working candidate",
+  "scope": "Owned loopback synthetic supplier fixture, headless phone-sized browser, blocked external requests, no sensors/navigation/booking/device acceptance",
+  "observations": [
+    {
+      "name": "initial-easy-en-390",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "text": "Plan your journey\nmiloroute\n.\nFR\n+\n⌖\n\nSome map tiles are unavailable. Pins and roads remain visible.\n\n© IGN / Géoplateforme · Routes © OpenStreetMap contributors\nStays\nCharging\nFood\nFuel\nA good place to pause.\nYour road. Your rhythm.\nWhere are we off to?\nEasy\nCustomize\nStarting point\nDestination\nStart pin\nEnd pin\nTrip options\n6 h/day · Petrol\n11 Oct 2026\nDeparture time\nTime zone\nParis\nMadrid\nLondon\nUTC\nPlan my trip\nSearch & privacy\nYour trip\nMy trip\nExplore\nSaved",
+      "dialog": {
+        "open": false,
+        "text": "",
+        "buttons": [],
+        "fields": []
+      },
+      "overflow": false
+    },
+    {
+      "name": "long-trip-intake-en-390",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "text": "Plan your journey\nmiloroute\n.\nFR\n1\nA\nB\n+\n⌖\n\nSome map tiles are unavailable. Pins and roads remain visible.\n\n© IGN / Géoplateforme · Routes © OpenStreetMap contributors\nWhere are we off to?\nEasy\nCustomize\nStarting point\nDestination\nStart pin\nEnd pin\nTrip options\n6 h/day · Petrol\n6 Oct 2026\nDeparture time\nTime zone\nParis\nMadrid\nLondon\nUTC\nVehicle\nPlan my trip\nYour trip\nYour road ahead\nSave trip\nDestination\nTEST ONLY — Allées provençales, Montélimar\n\nPlanned arrival · Unknown\n\n0 / 1 reached\nNavigate to next stop\nReached this stop\nWhole itinerary & road preview\nSources & estimates\nRoad option 1\n7h 00m\n160 km · estimated driving\nFastest estimate\nCosts unconfirmed\nYour road, with room to pause\n\n2 minimum driving days · Driving time ÷ daily limit · stops unplanned\n\nroad distance\n160 km\nestimated driving\n7h 00m\nStays\nUnconfirmed\nTolls / Energy consumed\nUnconfirmed\n\nNo stays or energy stops scheduled yet.\n\nProvider response: 2026-10-04T15:44:23.807Z · OSRM · FOSSGIS reference server ↗\n\nYour journey\nFull journey\n\nEstimated timing · no live traffic · Europe/Paris\n\nRecheck trip\nEdit trip\nEdit timing\nTiming to complete\nStart · Time unknown\nTEST ONLY — Place Bellecour, Lyon\n7h 00 · 160 km\nDestination · Time unknown\nTEST ONLY — Allées provençales, Montélimar\nTiming & sources\nStops\n3 pauses to plan\n0/8\nFind stops for this trip\nStays, meals and energy in one search.\nTrip timing\nSet your times\nMeals along the way\nSet the missing trip timings\nMeal preferences\n\nSet the missing trip timings\n\nSet trip timing\nFood near your stops\nMy trip\nExplore\nSaved\nFind your stops\nTEST ONLY — Place Bellecour, Lyon\nTEST ONLY — Allées provençales, Montélimar\n\n2 · 2026-10-06\n\nStays\n1\nFuel\nE10\nMeals\nSet departure timing\nCheck timing\nTravellers\nGuest nationality · 2 letters\nDepartures after each new stay\nNext departure · 2026-10-07\n\nCreate trip drafts\nFind options\nCancel\n\nBounded search · no booking\n\nSources & limits\nRoute preview ready",
+      "dialog": {
+        "open": true,
+        "text": "Find your stops\nTEST ONLY — Place Bellecour, Lyon\nTEST ONLY — Allées provençales, Montélimar\n\n2 · 2026-10-06\n\nStays\n1\nFuel\nE10\nMeals\nSet departure timing\nCheck timing\nTravellers\nGuest nationality · 2 letters\nDepartures after each new stay\nNext departure · 2026-10-07\n\nCreate trip drafts\nFind options\nCancel\n\nBounded search · no booking\n\nSources & limits",
+        "buttons": [
+          {
+            "text": "",
+            "disabled": false
+          },
+          {
+            "text": "Check timing",
+            "disabled": false
+          },
+          {
+            "text": "Create trip drafts",
+            "disabled": true
+          },
+          {
+            "text": "Find options",
+            "disabled": false
+          },
+          {
+            "text": "Cancel",
+            "disabled": false
+          }
+        ],
+        "fields": [
+          {
+            "name": "stays",
+            "value": "on"
+          },
+          {
+            "name": "energy",
+            "value": "on"
+          },
+          {
+            "name": "meals",
+            "value": "on"
+          },
+          {
+            "name": "nationality",
+            "value": ""
+          },
+          {
+            "name": "night-LfkXxUj4cG4p1M62aOm4ozYLKhH8JTgz",
+            "value": ""
+          }
+        ]
+      },
+      "overflow": false
+    },
+    {
+      "name": "long-trip-intake-fr-320",
+      "viewport": {
+        "width": 320,
+        "height": 700
+      },
+      "text": "Plan your journey\nmiloroute\n.\nEN\n1\nA\nB\n\nCertaines tuiles sont indisponibles. Repères et tracé restent visibles.\n\n© IGN / Géoplateforme · Routes © OpenStreetMap contributors\nOn part où ?\nSimple\nPersonnaliser\nPoint de départ\nDestination\nRepère départ\nRepère arrivée\nOptions du voyage\n6 h/jour · Essence\n6 oct. 2026\nHeure de départ\nFuseau horaire\nParis\nMadrid\nLondon\nUTC\nVéhicule\nPréparer mon trajet\nVotre voyage\nVotre route\nEnregistrer\nArrivée\nTEST ONLY — Allées provençales, Montélimar\n\nArrivée prévue · Inconnue\n\n0 / 1 atteints\nNaviguer vers le prochain arrêt\nArrêt atteint\nVoyage complet et aperçu routier\nSources et estimations\nOption routière 1\n7h 00m\n160 km · de conduite estimée\nEstimation la plus rapide\nCoûts non confirmés\nVotre route, avec le temps de faire une pause\n\n2 jours de conduite au minimum · Conduite ÷ limite quotidienne · étapes à prévoir\n\ndistance routière\n160 km\nde conduite estimée\n7h 00m\nSéjours\nÀ confirmer\nPéages / Énergie consommée\nÀ confirmer\n\nAucun séjour ni arrêt énergie programmé.\n\nRéponse fournisseur: 2026-10-04T15:44:23.807Z · OSRM · FOSSGIS reference server ↗\n\nVotre voyage\nVoir le voyage\n\nHoraires estimés · trafic non pris en compte · Europe/Paris\n\nRevérifier le voyage\nModifier le trajet\nModifier les horaires\nHoraires à compléter\nDépart · Horaire inconnu\nTEST ONLY — Place Bellecour, Lyon\n7h 00 · 160 km\nDestination · Horaire inconnu\nTEST ONLY — Allées provençales, Montélimar\nHoraires et sources\nÉtapes\n3 pauses à prévoir\n0/8\nTrouver les arrêts du trajet\nSéjours, repas et énergie en une recherche.\nHoraires du trajet\nChoisir vos horaires\nRepas en chemin\nCompléter les horaires du trajet\nPréférences repas\n\nCompléter les horaires du trajet\n\nChoisir les horaires\nManger près de vos pauses\nMon voyage\nExplorer\nEnregistrés\nTrouver vos arrêts\nTEST ONLY — Place Bellecour, Lyon\nTEST ONLY — Allées provençales, Montélimar\n\n2 · 2026-10-06\n\nSéjours\n1\nCarburant\nE10\nRepas\nPréciser les horaires du départ\nVérifier les horaires\nVoyageurs\nNationalité des voyageurs · 2 lettres\nDéparts après chaque nouveau séjour\nDépart suivant · 2026-10-07\n\nCréer des idées de trajet\nTrouver des options\nAnnuler\n\nRecherche limitée · sans réservation\n\nSources et limites\nRoute preview ready",
+      "dialog": {
+        "open": true,
+        "text": "Trouver vos arrêts\nTEST ONLY — Place Bellecour, Lyon\nTEST ONLY — Allées provençales, Montélimar\n\n2 · 2026-10-06\n\nSéjours\n1\nCarburant\nE10\nRepas\nPréciser les horaires du départ\nVérifier les horaires\nVoyageurs\nNationalité des voyageurs · 2 lettres\nDéparts après chaque nouveau séjour\nDépart suivant · 2026-10-07\n\nCréer des idées de trajet\nTrouver des options\nAnnuler\n\nRecherche limitée · sans réservation\n\nSources et limites",
+        "buttons": [
+          {
+            "text": "",
+            "disabled": false
+          },
+          {
+            "text": "Vérifier les horaires",
+            "disabled": false
+          },
+          {
+            "text": "Créer des idées de trajet",
+            "disabled": true
+          },
+          {
+            "text": "Trouver des options",
+            "disabled": false
+          },
+          {
+            "text": "Annuler",
+            "disabled": false
+          }
+        ],
+        "fields": [
+          {
+            "name": "stays",
+            "value": "on"
+          },
+          {
+            "name": "energy",
+            "value": "on"
+          },
+          {
+            "name": "meals",
+            "value": "on"
+          },
+          {
+            "name": "nationality",
+            "value": ""
+          },
+          {
+            "name": "night-LfkXxUj4cG4p1M62aOm4ozYLKhH8JTgz",
+            "value": ""
+          }
+        ]
+      },
+      "overflow": false
+    },
+    {
+      "name": "source-options-fr-320",
+      "viewport": {
+        "width": 320,
+        "height": 700
+      },
+      "text": "Plan your journey\nmiloroute\n.\nEN\n1\nA\nB\n\nCertaines tuiles sont indisponibles. Repères et tracé restent visibles.\n\n© IGN / Géoplateforme · Routes © OpenStreetMap contributors\nOn part où ?\nSimple\nPersonnaliser\nPoint de départ\nDestination\nRepère départ\nRepère arrivée\nOptions du voyage\n6 h/jour · Essence\n6 oct. 2026\nHeure de départ\nFuseau horaire\nParis\nMadrid\nLondon\nUTC\nVéhicule\nPréparer mon trajet\nVotre voyage\nVotre route\nEnregistrer\nArrivée\nTEST ONLY — Allées provençales, Montélimar\n\nArrivée prévue · Inconnue\n\n0 / 1 atteints\nNaviguer vers le prochain arrêt\nArrêt atteint\nVoyage complet et aperçu routier\nSources et estimations\nOption routière 1\n7h 00m\n160 km · de conduite estimée\nEstimation la plus rapide\nCoûts non confirmés\nVotre route, avec le temps de faire une pause\n\n2 jours de conduite au minimum · Conduite ÷ limite quotidienne · étapes à prévoir\n\ndistance routière\n160 km\nde conduite estimée\n7h 00m\nSéjours\nÀ confirmer\nPéages / Énergie consommée\nÀ confirmer\n\nAucun séjour ni arrêt énergie programmé.\n\nRéponse fournisseur: 2026-10-04T15:44:23.807Z · OSRM · FOSSGIS reference server ↗\n\nVotre voyage\nVoir le voyage\n\nHoraires estimés · trafic non pris en compte · Europe/Paris\n\nRevérifier le voyage\nModifier le trajet\nModifier les horaires\nHoraires à compléter\nDépart · Horaire inconnu\nTEST ONLY — Place Bellecour, Lyon\n7h 00 · 160 km\nDestination · Horaire inconnu\nTEST ONLY — Allées provençales, Montélimar\nHoraires et sources\nÉtapes\n3 pauses à prévoir\n0/8\nTrouver les arrêts du trajet\nSéjours, repas et énergie en une recherche.\nHoraires du trajet\nChoisir vos horaires\nRepas en chemin\nCompléter les horaires du trajet\nPréférences repas\n\nCompléter les horaires du trajet\n\nChoisir les horaires\nManger près de vos pauses\nMon voyage\nExplorer\nEnregistrés\nTrouver vos arrêts\nTEST ONLY — Place Bellecour, Lyon\nTEST ONLY — Allées provençales, Montélimar\n\n2 · 2026-10-06\n\nSéjours\n2 options · Options prêtes à vérifier\nVérifier les séjours\nRepas\nPréciser les horaires du départ\nVérifier les horaires\nCarburant\n3 options · Options prêtes à vérifier\nVérifier les options d’énergie\n\nVérifiez choix et hypothèses avant l’évaluation du trajet.\n\nCertaines options restent à vérifier\n\nVérifier les saisies du trajet\nAnnuler\n\nRecherche limitée · sans réservation\n\nSources et limites\nRoute preview ready",
+      "dialog": {
+        "open": true,
+        "text": "Trouver vos arrêts\nTEST ONLY — Place Bellecour, Lyon\nTEST ONLY — Allées provençales, Montélimar\n\n2 · 2026-10-06\n\nSéjours\n2 options · Options prêtes à vérifier\nVérifier les séjours\nRepas\nPréciser les horaires du départ\nVérifier les horaires\nCarburant\n3 options · Options prêtes à vérifier\nVérifier les options d’énergie\n\nVérifiez choix et hypothèses avant l’évaluation du trajet.\n\nCertaines options restent à vérifier\n\nVérifier les saisies du trajet\nAnnuler\n\nRecherche limitée · sans réservation\n\nSources et limites",
+        "buttons": [
+          {
+            "text": "",
+            "disabled": false
+          },
+          {
+            "text": "Vérifier les séjours",
+            "disabled": false
+          },
+          {
+            "text": "Vérifier les horaires",
+            "disabled": false
+          },
+          {
+            "text": "Vérifier les options d’énergie",
+            "disabled": false
+          },
+          {
+            "text": "Vérifier les saisies du trajet",
+            "disabled": false
+          },
+          {
+            "text": "Annuler",
+            "disabled": false
+          }
+        ],
+        "fields": []
+      },
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "externalRequestsBlocked": 107,
+  "calls": {
+    "roads": 1,
+    "roadTimes": 1,
+    "fuel": 3,
+    "hotels": 1,
+    "comparisons": 0,
+    "requests": 7,
+    "charging": 0,
+    "evQuotes": 0,
+    "unexpected": 0
+  }
+}

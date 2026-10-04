@@ -1,0 +1,19 @@
+PASS start EN/FR320/390 layouts
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 3
+
+    at file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/easy-trip-drafts-browser-check.mjs:39:283 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 3,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.1
