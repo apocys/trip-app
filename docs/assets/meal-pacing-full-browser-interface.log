@@ -1,0 +1,9 @@
+PASS Default Easy keeps core trip tools visible
+PASS Switching presentation preserves inputs and the map without source work
+PASS EN and FR Easy and Customize fit 320 and 390 pixel screens
+PASS Keyboard activation uses native buttons
+PASS Easy timing recovery opens and focuses the actual departure clock
+PASS Default Easy generates meal alternatives and applies only the reviewed draft
+PASS Easy plan saves and hands off the actual ordered stop
+PASS Hidden ledger errors and explicit Stays handoff reveal Customize safely
+8 trip interface browser groups passed. /Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-8VMHWO/browser-interface

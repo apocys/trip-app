@@ -1,0 +1,54 @@
+{
+  "head": "d080e115873498f2dd1da542d471957d971433a3",
+  "checks": {
+    "redInitial": {
+      "exit": 1,
+      "tests": 7,
+      "pass": 2,
+      "fail": 5
+    },
+    "redFinalHeadBaseline": {
+      "exit": 1,
+      "tests": 10,
+      "pass": 2,
+      "fail": 8
+    },
+    "green": {
+      "exit": 0,
+      "tests": 10,
+      "pass": 10,
+      "fail": 0
+    },
+    "relatedIntegration": {
+      "exit": 0,
+      "tests": 88,
+      "pass": 88,
+      "fail": 0
+    },
+    "projectTypecheck": {
+      "exit": 0
+    },
+    "scopedDiffCheck": {
+      "exit": 0
+    }
+  },
+  "hashes": {
+    "server/restaurants.mjs": "8619481d99bdb1e632ffe44991c81461bfd315dfc5c6321236c600daec8b03f6",
+    "server/meal-road-search.mjs": "ba4e927c33ac46e8da9d3a7f99d4a9e3c3256f7531a937972829347575d89f88",
+    "server/meal-corridor.mjs": "d7ab9be47bf3796bdeb2c066d50c1c1cfe16d1340bec0e43db2cbf2cf31e4288",
+    "tests/meal-work-hints.test.mjs": "621b6a469727ec50b7db4fbb4d19e8845e57bda71a26e9f301db233cd60ac055",
+    "work/meal-work-hints/red.log": "d4b99a89b4e36994af929b2513019877930e8b10ddda9ab30ff97c0df96fa525",
+    "work/meal-work-hints/red-final.log": "2f942d60566edb2a09a771db1ae6ee4fddd414044120b5310145c1ca9037c455",
+    "work/meal-work-hints/green.log": "e4d7968f198c120cd89e322efa0b155c68048a12d1fa0be2224a15fb7c50fb25",
+    "work/meal-work-hints/integration.log": "155eab9b94660dd95cb632f6a1ebf37c82084563359321c35c59fcc110bebf8b",
+    "work/meal-work-hints/typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "baseline": "Ignored server directory containing HEAD-owned modules and symlinked unchanged dependencies; exact final test copy. No tracked source reverted.",
+  "boundaries": [
+    "Synthetic providers only; no external requests, production deployment, physical device, or full gate.",
+    "Injected clock tests plus one real wall-clock supplier-start/cache timing test.",
+    "No sampling/preflight/cap/deadline/cache-expiry changes. A23 remains open.",
+    "Hints are read-only observations. Actual admission/authority checks remain authoritative.",
+    "Legacy injected providers without queryWorkHint retain end-of-response spacing."
+  ]
+}

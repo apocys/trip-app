@@ -1,0 +1,41 @@
+{
+  "head": "d080e115873498f2dd1da542d471957d971433a3",
+  "checks": {
+    "redAdvancingClock": {
+      "exit": 1,
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "actualExpiry": "2026-10-05T08:15:00.006Z",
+      "expectedExpiry": "2026-10-05T08:15:00.005Z"
+    },
+    "green": {
+      "exit": 0,
+      "tests": 11,
+      "pass": 11,
+      "fail": 0
+    },
+    "projectTypecheck": {
+      "exit": 0
+    },
+    "scopedDiffCheck": {
+      "exit": 0
+    }
+  },
+  "hashes": {
+    "server/restaurants.mjs": "383b0ed600e10ec2bdaae5e86f820e53ab07f8937caa2a14e75661fb07d8d250",
+    "server/meal-road-search.mjs": "ba4e927c33ac46e8da9d3a7f99d4a9e3c3256f7531a937972829347575d89f88",
+    "server/meal-corridor.mjs": "d7ab9be47bf3796bdeb2c066d50c1c1cfe16d1340bec0e43db2cbf2cf31e4288",
+    "tests/meal-work-hints.test.mjs": "1d81d2082720dc3d9ea7b81eca2b7ae26788f7f78c2e1c884677fa61782b80d1",
+    "work/meal-work-hints/red-expiry.log": "e4c377a5f3127c4d0f5dd9be744ce97753dc1e849eca66b985f517a2ef5ef6eb",
+    "work/meal-work-hints/green-expiry.log": "3f8d19e4dc5c2ca9989a939548ae06284af383c5f3e986e973b001d6428f0f9a",
+    "work/meal-work-hints/typecheck-expiry.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/meal-work-hints/receipt.json": "4fcbdf951e9dae56664ed7e3201414bf40d8921f8c68204ab22dee952ce481b5"
+  },
+  "boundaries": [
+    "Only provider hint expiry and one regression changed after prior receipt.",
+    "Actual cache query eligibility, cap, authority, pacing, and source expiry checks unchanged.",
+    "Earlier integration 88/88 predates this final hint-only correction. Parent owns final full gate and proxy acceptance.",
+    "No live provider, production deployment, device, or full gate claims."
+  ]
+}

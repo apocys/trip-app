@@ -1,0 +1,491 @@
+{
+  "schemaVersion": 1,
+  "stage": "Cache-aware restaurant corridor pacing",
+  "sourceRevision": "d080e115873498f2dd1da542d471957d971433a3",
+  "dirty": true,
+  "nodeTests": {
+    "tests": 2551,
+    "pass": 2551,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "browserGroups": 425,
+  "browserSuites": 24,
+  "sourceFiles": 600,
+  "runtimeFiles": 232,
+  "shellAssets": 174,
+  "actualProxyMatchesFinalRuntime": true,
+  "manualGates": [
+    {
+      "id": "authentic-trip",
+      "roadmap": [
+        "R05",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11"
+      ],
+      "requirement": "Licensed authentic meal, stay, energy and toll evidence for a complete reviewed itinerary, including contact fallback and missing/expired rates.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "signed-phones",
+      "roadmap": [
+        "R16",
+        "R17",
+        "R18"
+      ],
+      "requirement": "Exact signed Android/iOS artifact and HTTPS origin: physical GPS/consent, notifications, fold/IME/lifecycle, offline scope and receiving-map destination/order/return.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "operations",
+      "roadmap": [
+        "R19",
+        "R20",
+        "R21",
+        "R22"
+      ],
+      "requirement": "Approved hosting, TLS, privacy, measured budgets/load, provider outage, restore and rollback acceptance.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "traveller",
+      "roadmap": [
+        "R02",
+        "R03",
+        "R24",
+        "R25"
+      ],
+      "requirement": "Uncoached supported-trip completion, correct understanding of price/booking uncertainty, accessibility and visual rights.",
+      "status": "not-accepted"
+    }
+  ],
+  "productionReady": false,
+  "productionDeployed": false,
+  "artifacts": [
+    {
+      "artifact": "docs/assets/meal-pacing-release-verification.json",
+      "source": "work/release-gates/full-8VMHWO/release-verification.json",
+      "sha256": "7d2cff930ee7bb5a5e4c028d6252b316778cb90e5a66d0f17ffc420cdc4d3cea",
+      "scope": "Original terminal frozen full acceptance; all manual gates remain unaccepted"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-full-node-tests.log",
+      "source": "work/release-gates/full-8VMHWO/node-tests.log",
+      "sha256": "f2f183795d6f5772dfaa8e315004c3627ebcf048a6a1662262d41c97f2428f0f",
+      "scope": "Original final full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-full-lint.log",
+      "source": "work/release-gates/full-8VMHWO/lint.log",
+      "sha256": "9eb04efd9c0e2589fe07ad57fa76247bad7ff6fc3f178664c454cefaa330fc90",
+      "scope": "Original final full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-full-typecheck.log",
+      "source": "work/release-gates/full-8VMHWO/typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scope": "Original final full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-full-build.log",
+      "source": "work/release-gates/full-8VMHWO/build.log",
+      "sha256": "de3fe5ab1dab2c3d2d8c4719ef777276482105f4ebbb1ecd8149dad98872e4f5",
+      "scope": "Original final full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-full-browser-guided.log",
+      "source": "work/release-gates/full-8VMHWO/browser-guided.log",
+      "sha256": "3347b58e6f1d7f54f28c9d1e44759f35cab589e33623b7459febc2f77a4ce74a",
+      "scope": "Original final full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-full-browser-profile.log",
+      "source": "work/release-gates/full-8VMHWO/browser-profile.log",
+      "sha256": "129a17bf3594d210d2ad2aadb5074b4422d830c2af72fe17612dd37d93016b6e",
+      "scope": "Original final full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-full-browser-sources.log",
+      "source": "work/release-gates/full-8VMHWO/browser-sources.log",
+      "sha256": "b3d8c27d6b94dfaad6f33c7641f597cdd58c38da3ac6630471fc0e935debffbe",
+      "scope": "Original final full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-full-browser-easy-basic.log",
+      "source": "work/release-gates/full-8VMHWO/browser-easy-basic.log",
+      "sha256": "733268d75ef4708122d54113119592f8a8dc8b7daf30e5f6b7cc8b6419a06d89",
+      "scope": "Original final full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-full-browser-joint.log",
+      "source": "work/release-gates/full-8VMHWO/browser-joint.log",
+      "sha256": "9d872b4082024b3458a579441944f6946efa154de668baeab294a754143907ae",
+      "scope": "Original final full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-full-browser-fuel.log",
+      "source": "work/release-gates/full-8VMHWO/browser-fuel.log",
+      "sha256": "5a42236588968ad664ab7b6dd7543ab22185df27f6565f8c7e06a95ae1af0747",
+      "scope": "Original final full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-full-browser-ev.log",
+      "source": "work/release-gates/full-8VMHWO/browser-ev.log",
+      "sha256": "397de84737afaea94e0c0b81f3ce57918efc44d0bbf901d956b6895883761820",
+      "scope": "Original final full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-full-browser-google.log",
+      "source": "work/release-gates/full-8VMHWO/browser-google.log",
+      "sha256": "98e8cce6bc65bed454823980282d241bcae8742c5e3756c55aaca72a58270c2c",
+      "scope": "Original final full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-full-browser-change.log",
+      "source": "work/release-gates/full-8VMHWO/browser-change.log",
+      "sha256": "8b44769ec5631b6e9a6930f399c5bbab373af8d6fe62db9e6ec77b60558f4ef4",
+      "scope": "Original final full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-full-browser-recheck.log",
+      "source": "work/release-gates/full-8VMHWO/browser-recheck.log",
+      "sha256": "3e5243aaf6b0455871492db28ee705b8e3d6a4305eba8634bfb105bf26056fbb",
+      "scope": "Original final full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-full-browser-timeline.log",
+      "source": "work/release-gates/full-8VMHWO/browser-timeline.log",
+      "sha256": "cebdb7b6d2d9c57a8f9353110f73a013c24f7514bb388dbb8d5c0decab6d4886",
+      "scope": "Original final full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-full-browser-interface.log",
+      "source": "work/release-gates/full-8VMHWO/browser-interface.log",
+      "sha256": "ddfe966d21ba71127901c2179b077101c6bec3fa6145ae59ae9d0f0305ee5a80",
+      "scope": "Original final full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-full-browser-navigation.log",
+      "source": "work/release-gates/full-8VMHWO/browser-navigation.log",
+      "sha256": "12dccbd4965aea2d6b165f02d4e728597f733e020571523ac7c04ea3b5ea877f",
+      "scope": "Original final full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-full-browser-navigation-accessibility.log",
+      "source": "work/release-gates/full-8VMHWO/browser-navigation-accessibility.log",
+      "sha256": "8bd3f11e683685cd96b81b6abda9f67eab63d6df831c6ce8b82d0ba661c0ee30",
+      "scope": "Original final full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-full-browser-gps.log",
+      "source": "work/release-gates/full-8VMHWO/browser-gps.log",
+      "sha256": "127e7e158a45e53755263b76924f4b0ea7440e2ad4dfd6c32a872849e5b6f895",
+      "scope": "Original final full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-full-browser-updates.log",
+      "source": "work/release-gates/full-8VMHWO/browser-updates.log",
+      "sha256": "565279417630068d0c37911f5d89e136ab4e0085eca10855c30c25afe32db0b8",
+      "scope": "Original final full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-full-browser-storage-access.log",
+      "source": "work/release-gates/full-8VMHWO/browser-storage-access.log",
+      "sha256": "79cd6b17f8c244ae966bb04f0668d53530f881988ba5bf4b9362a7adeaf0a0bc",
+      "scope": "Original final full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-full-browser-shell-coherence.log",
+      "source": "work/release-gates/full-8VMHWO/browser-shell-coherence.log",
+      "sha256": "8103078c9077a61e73cca424593dfd63303205ff55818cd3b92c2b3442939457",
+      "scope": "Original final full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-full-browser-sample-history.log",
+      "source": "work/release-gates/full-8VMHWO/browser-sample-history.log",
+      "sha256": "e0f5520662ab153c53dccb683e736b46c6b39c15ef7e5c17d388eb577ad802f1",
+      "scope": "Original final full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-full-browser-saved-meal-policy.log",
+      "source": "work/release-gates/full-8VMHWO/browser-saved-meal-policy.log",
+      "sha256": "c0a49fd595fcf71e3efdcdd62297694d8ef8747c5f0247e9a87b48f534061a02",
+      "scope": "Original final full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-full-browser-road-history-integrity.log",
+      "source": "work/release-gates/full-8VMHWO/browser-road-history-integrity.log",
+      "sha256": "e008816e4704f30626bdf18ad5a73df2cc83bc7b04387abcd8c151ed11d52cc1",
+      "scope": "Original final full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-full-browser-planner-capacity.log",
+      "source": "work/release-gates/full-8VMHWO/browser-planner-capacity.log",
+      "sha256": "4690b9869bfb3aafc296f7992e6e3a5edbc8d26a85a61f20fea8a56557c8af16",
+      "scope": "Original final full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-full-browser-next-stop-context.log",
+      "source": "work/release-gates/full-8VMHWO/browser-next-stop-context.log",
+      "sha256": "d51396043ec7d2bb30115224ed0482057ef868a21818db10d44288f70b870a59",
+      "scope": "Original final full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-full-browser-installed-repair.log",
+      "source": "work/release-gates/full-8VMHWO/browser-installed-repair.log",
+      "sha256": "7a3fbd966e87b565c9f64b4d1a386a235221dbc21a4d569e15a76d1c647f6ee0",
+      "scope": "Original final full-gate command log"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-browser-guided.json",
+      "source": "work/release-gates/full-8VMHWO/browser-guided/guided-trip-report.json",
+      "sha256": "bd2c38825782f4604ba84528094056de6674f75b8af7adb646754e45d6ca55c3",
+      "scope": "Original controlled served browser acceptance; no authentic suppliers or signed devices"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-browser-profile.json",
+      "source": "work/release-gates/full-8VMHWO/browser-profile/guided-profile-report.json",
+      "sha256": "fb1e5f7905ba0ed884cc697110085e6ce8eb752b187fd5f9b6aa8d4198b13970",
+      "scope": "Original controlled served browser acceptance; no authentic suppliers or signed devices"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-browser-sources.json",
+      "source": "work/release-gates/full-8VMHWO/browser-sources/trip-source-preparation-report.json",
+      "sha256": "cfa47f5aea209ae583b2bdac7ec96ce41afc5d94f518c6603298caceee7933af",
+      "scope": "Original controlled served browser acceptance; no authentic suppliers or signed devices"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-browser-easy-basic.json",
+      "source": "work/release-gates/full-8VMHWO/browser-easy-basic/easy-trip-drafts-report.json",
+      "sha256": "d00b164009c3afca20751d5e582c8e053cd3920394feef500d21da9402bb7490",
+      "scope": "Original controlled served browser acceptance; no authentic suppliers or signed devices"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-browser-joint.json",
+      "source": "work/release-gates/full-8VMHWO/browser-joint/easy-joint-report.json",
+      "sha256": "e5edf3949a4c777271861cf019e87d5d18cb3d8a48c5a50da0356ccfece1733b",
+      "scope": "Original controlled served browser acceptance; no authentic suppliers or signed devices"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-browser-fuel.json",
+      "source": "work/release-gates/full-8VMHWO/browser-fuel/easy-fuel-report.json",
+      "sha256": "1422be99d2624bf7eb9f8a8f048aa28968844912f7738cfc30e88b0797ea1602",
+      "scope": "Original controlled served browser acceptance; no authentic suppliers or signed devices"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-browser-ev.json",
+      "source": "work/release-gates/full-8VMHWO/browser-ev/easy-ev-report.json",
+      "sha256": "dbfb5d4dc5e756072445d629bf2cbd6bd1ce7fdea2e616938d9b7a80e60d5d65",
+      "scope": "Original controlled served browser acceptance; no authentic suppliers or signed devices"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-browser-google.json",
+      "source": "work/release-gates/full-8VMHWO/browser-google/google-venues-report.json",
+      "sha256": "105b268335b1d4d783cb78323b052272ecca6299a9f7e6827ffb1b500519ad0c",
+      "scope": "Original controlled served browser acceptance; no authentic suppliers or signed devices"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-browser-change.json",
+      "source": "work/release-gates/full-8VMHWO/browser-change/trip-stop-change-verification.json",
+      "sha256": "dcebff9d6ae29c80663f52316fc1b339fbd92d0f6951e7f7ba481ba3adb543fd",
+      "scope": "Original controlled served browser acceptance; no authentic suppliers or signed devices"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-browser-recheck.json",
+      "source": "work/release-gates/full-8VMHWO/browser-recheck/trip-recheck-verification.json",
+      "sha256": "2a396b08add39a4361d8bccaa2669a6aa3f01989df9af64f5478dc9b88561e2e",
+      "scope": "Original controlled served browser acceptance; no authentic suppliers or signed devices"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-browser-timeline.json",
+      "source": "work/release-gates/full-8VMHWO/browser-timeline/trip-timeline-verification.json",
+      "sha256": "8bc1380294cf3a83bfe605ab7f79285bc00b28af0fe1302110edb570a22ae714",
+      "scope": "Original controlled served browser acceptance; no authentic suppliers or signed devices"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-browser-interface.json",
+      "source": "work/release-gates/full-8VMHWO/browser-interface/trip-interface-report.json",
+      "sha256": "a10036c22fb7980013f49968b50d45ddc48e2b2ad162335392dd933d6e62f8ab",
+      "scope": "Original controlled served browser acceptance; no authentic suppliers or signed devices"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-browser-navigation.json",
+      "source": "work/release-gates/full-8VMHWO/browser-navigation/navigation-phone-browser-report.json",
+      "sha256": "8a19fbd2e1d85b65a7a3a626366f76d11431b74825a63f6890a6267fd8e8e796",
+      "scope": "Original controlled served browser acceptance; no authentic suppliers or signed devices"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-browser-navigation-accessibility.json",
+      "source": "work/release-gates/full-8VMHWO/browser-navigation-accessibility/navigation-accessibility-report.json",
+      "sha256": "7b21f7c208606c5b72cb32e3823a276de96ef026e8452de8a6f62093d79a4fed",
+      "scope": "Original controlled served browser acceptance; no authentic suppliers or signed devices"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-browser-gps.json",
+      "source": "work/release-gates/full-8VMHWO/browser-gps/gps-browser-report.json",
+      "sha256": "74c1c75f73d8cfe07d98b1d3f297e1137a69ac201d800adf22aeca7991da059b",
+      "scope": "Original controlled served browser acceptance; no authentic suppliers or signed devices"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-browser-updates.json",
+      "source": "work/release-gates/full-8VMHWO/browser-updates/app-updates-verification.json",
+      "sha256": "659ae09823e7f922486b178c936aa0e17f55ca1deeaa9b28410a140f8bc863b7",
+      "scope": "Original controlled served browser acceptance; no authentic suppliers or signed devices"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-browser-storage-access.json",
+      "source": "work/release-gates/full-8VMHWO/browser-storage-access/storage-access-browser-report.json",
+      "sha256": "43f789115ef29a77cde8c0d54034f89b23550543cca572cc2dd3a3eae12fb4f3",
+      "scope": "Original controlled served browser acceptance; no authentic suppliers or signed devices"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-browser-shell-coherence.json",
+      "source": "work/release-gates/full-8VMHWO/browser-shell-coherence/shell-coherence-browser-report.json",
+      "sha256": "fa8f48345d3e149b4165006754e372a7a04d83237adf248ee4ca0b274aea6493",
+      "scope": "Original controlled served browser acceptance; no authentic suppliers or signed devices"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-browser-sample-history.json",
+      "source": "work/release-gates/full-8VMHWO/browser-sample-history/sample-storage-browser-report.json",
+      "sha256": "f52ae9d97300eae1d9dfa67180e92731b87ee516682b9abc1957e629bec8a76b",
+      "scope": "Original controlled served browser acceptance; no authentic suppliers or signed devices"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-browser-saved-meal-policy.json",
+      "source": "work/release-gates/full-8VMHWO/browser-saved-meal-policy/saved-meal-policy-report.json",
+      "sha256": "f97c71e68913e49ab010a7399d0d2e5a1bd27d09d5cd262ea1599c9416fc4fc2",
+      "scope": "Original controlled served browser acceptance; no authentic suppliers or signed devices"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-browser-road-history-integrity.json",
+      "source": "work/release-gates/full-8VMHWO/browser-road-history-integrity/road-history-integrity-browser-report.json",
+      "sha256": "699965ba797c537f361d321db05097fb343818b890c51318299a622bc28e0a5b",
+      "scope": "Original controlled served browser acceptance; no authentic suppliers or signed devices"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-browser-planner-capacity.json",
+      "source": "work/release-gates/full-8VMHWO/browser-planner-capacity/planner-capacity-report.json",
+      "sha256": "01c344e33589fb7ec1b3e34154a43f93a591b1b0d07f31085cf76d417ec09e96",
+      "scope": "Original controlled served browser acceptance; no authentic suppliers or signed devices"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-browser-next-stop-context.json",
+      "source": "work/release-gates/full-8VMHWO/browser-next-stop-context/next-stop-context-browser-report.json",
+      "sha256": "6693448fd877eab123cc75a7b1dfb9be2f7b73a55c3dc88c34b3d4113c93f5be",
+      "scope": "Original controlled served browser acceptance; no authentic suppliers or signed devices"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-browser-installed-repair.json",
+      "source": "work/release-gates/full-8VMHWO/browser-installed-repair/installed-repair-browser-report.json",
+      "sha256": "42741d818f882141e350c1ca7ad59f9c10055ca9113b2bee1b6feb83dfee7045",
+      "scope": "Original controlled served browser acceptance; no authentic suppliers or signed devices"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-proxy-verification.json",
+      "source": "work/planning-proxy/verification.json",
+      "sha256": "3f2140e0f4da6041da042b78ff783ac22f7e6f7c243474a9cd7065af7c496ce3",
+      "scope": "Matching runtime actual local Caddy check; no TLS or hosted acceptance"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-proxy-deadline-response.json",
+      "source": "work/planning-proxy/deadline-response.json",
+      "sha256": "047e842f5c54e387b406b396655c948d58eb5990893736c7a1e2bd16d0ceee1e",
+      "scope": "Matching runtime actual local Caddy check; no TLS or hosted acceptance"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-proxy-late-fixture-report.json",
+      "source": "work/planning-proxy/late-fixture-report.json",
+      "sha256": "9544f0060fe87b5076bfcc11cd15b95da662510fec5c0c04d7f034d987bab1de",
+      "scope": "Matching runtime actual local Caddy check; no TLS or hosted acceptance"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-proxy-app.log",
+      "source": "work/planning-proxy/app.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scope": "Matching runtime actual local Caddy check; no TLS or hosted acceptance"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-proxy-caddy.log",
+      "source": "work/planning-proxy/caddy.log",
+      "sha256": "0c27f46ac8e30eecfb64feb455b263cfcb8fd15f46fc36461b0a202d4622fdd1",
+      "scope": "Matching runtime actual local Caddy check; no TLS or hosted acceptance"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-targeted-receipt.json",
+      "source": "work/meal-work-hints/receipt.json",
+      "sha256": "4fcbdf951e9dae56664ed7e3201414bf40d8921f8c68204ab22dee952ce481b5",
+      "scope": "Initial ten-case scoped evidence before precise hint-expiry correction; preserved original hashes"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-targeted-red-final.log",
+      "source": "work/meal-work-hints/red-final.log",
+      "sha256": "2f942d60566edb2a09a771db1ae6ee4fddd414044120b5310145c1ca9037c455",
+      "scope": "Initial ten-case scoped evidence before precise hint-expiry correction; preserved original hashes"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-targeted-green.log",
+      "source": "work/meal-work-hints/green.log",
+      "sha256": "e4d7968f198c120cd89e322efa0b155c68048a12d1fa0be2224a15fb7c50fb25",
+      "scope": "Initial ten-case scoped evidence before precise hint-expiry correction; preserved original hashes"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-targeted-integration.log",
+      "source": "work/meal-work-hints/integration.log",
+      "sha256": "155eab9b94660dd95cb632f6a1ebf37c82084563359321c35c59fcc110bebf8b",
+      "scope": "Initial ten-case scoped evidence before precise hint-expiry correction; preserved original hashes"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-targeted-typecheck.log",
+      "source": "work/meal-work-hints/typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scope": "Initial ten-case scoped evidence before precise hint-expiry correction; preserved original hashes"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-targeted-final-expiry-receipt.json",
+      "source": "work/meal-work-hints/final-expiry-receipt.json",
+      "sha256": "ee06b84ac31586cbc2db7257a8413183154239eb1b8e48bc4b6f75d73c279ba3",
+      "scope": "Final original-expiry correction and eleven-case GREEN; no renewal of cache/source authority"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-targeted-red-expiry.log",
+      "source": "work/meal-work-hints/red-expiry.log",
+      "sha256": "e4c377a5f3127c4d0f5dd9be744ce97753dc1e849eca66b985f517a2ef5ef6eb",
+      "scope": "Final original-expiry correction and eleven-case GREEN; no renewal of cache/source authority"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-targeted-green-expiry.log",
+      "source": "work/meal-work-hints/green-expiry.log",
+      "sha256": "3f8d19e4dc5c2ca9989a939548ae06284af383c5f3e986e973b001d6428f0f9a",
+      "scope": "Final original-expiry correction and eleven-case GREEN; no renewal of cache/source authority"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-targeted-typecheck-expiry.log",
+      "source": "work/meal-work-hints/typecheck-expiry.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scope": "Final original-expiry correction and eleven-case GREEN; no renewal of cache/source authority"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-pre-expiry-interrupted-receipt.json",
+      "source": "work/release-gates/full-bVx9WB/release-verification.json",
+      "sha256": "c42c691bab58751eb55b53b3a036d6eda081ca277f43ef4569ba7ca473eee62d",
+      "scope": "Earlier full attempt deliberately interrupted for precise hint metadata correction; never counted as final acceptance"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-pre-expiry-interrupted-updates.log",
+      "source": "work/release-gates/full-bVx9WB/browser-updates.log",
+      "sha256": "b3342fc91be52b8fc0bf01239d1942f4fa7f3d2c4669c509546dc29c6db5a106",
+      "scope": "Original terminal child log from interrupted run; not accepted final evidence"
+    },
+    {
+      "artifact": "docs/assets/meal-pacing-pre-expiry-proxy-verification.json",
+      "source": "work/meal-work-hints/pre-expiry-planning-proxy/verification.json",
+      "sha256": "c7cd7c61f9ed55d5681b61cacba0d15f7c9072ddcf9c265d3142703da3752378",
+      "scope": "Earlier local proxy proof before hint-expiry correction; final source-matching proxy retained separately"
+    }
+  ]
+}

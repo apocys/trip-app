@@ -42,3 +42,7 @@ docs/assets/planning-limits-retirement-replay-red.log whitespace=-blank-at-eol
 docs/assets/planning-limits-drain-red.log whitespace=-blank-at-eol
 docs/assets/planning-limits-dispatch-counter-red.log whitespace=-blank-at-eol
 docs/assets/planning-limits-fuel-schema-red.log whitespace=-blank-at-eol
+
+# Preserve exact raw meal-pacing diagnostic captures.
+docs/assets/meal-pacing-targeted-red-final.log whitespace=-blank-at-eol
+docs/assets/meal-pacing-targeted-red-expiry.log whitespace=-blank-at-eol

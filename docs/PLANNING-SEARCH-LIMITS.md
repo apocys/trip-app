@@ -2,6 +2,8 @@
 
 4 October 2026 · A12/A13/A08/A31/A39 scoped implementation. The ordered [47-item review](PROJECT-REVIEW-2026-10-04-PLANNING.md) remains the backlog. These repairs advance the local planner; authentic trips, signed phones, hosting and traveller acceptance remain open.
 
+**Subsequent A23 delivery:** [cache-aware meal pacing](MEAL-SEARCH-PACING.md) preserves this stage's limits and source contracts. It removes warm-source padding; complete stop/query/time preflight remains open. The original integrated revision and receipt below are historical evidence.
+
 ## Behaviour
 
 One deliberate Find options / Create trip drafts owns a transport-only operation through hotel, fuel/charging and meal discovery, generated roads, fuel sizing, EV arrival/session estimates and private comparison. The server retains the original road authority, declared inputs and one fixed **90-second** source-family lifetime. Each HTTP request, including its body, has **28 seconds**; a new stage or retry cannot renew the family clock. Original source expiry remains binding. Startup transport/body latency conservatively consumes returned remaining time; receiving the response cannot extend a resumed family deadline. Typed EN/FR outcomes distinguish time, allowance and invalid-operation failures, with existing itinerary/declarations preserved. A deadline ends logical delivery; a stubborn supplier can still physically drain.

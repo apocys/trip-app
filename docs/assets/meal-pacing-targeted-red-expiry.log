@@ -1,0 +1,44 @@
+TAP version 13
+# Subtest: an advancing clock keeps hint expiry on the original observation while cache eligibility stays unchanged
+not ok 1 - an advancing clock keeps hint expiry on the original observation while cache eligibility stays unchanged
+  ---
+  duration_ms: 12.371583
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/meal-work-hints.test.mjs:43:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+    +   expiresAt: '2026-10-05T08:15:00.006Z',
+    -   expiresAt: '2026-10-05T08:15:00.005Z',
+        kind: 'cache',
+        nextAdmissionDelayMs: 0
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    kind: 'cache'
+    expiresAt: '2026-10-05T08:15:00.005Z'
+    nextAdmissionDelayMs: 0
+  actual:
+    kind: 'cache'
+    expiresAt: '2026-10-05T08:15:00.006Z'
+    nextAdmissionDelayMs: 0
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/meal-work-hints.test.mjs:46:25)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 59.1745

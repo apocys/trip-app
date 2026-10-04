@@ -1,18 +1,19 @@
 # Hermes account and deployment handoff
 
-**Planning-controls handoff, 4 October 2026:** use [current search-controls scope and migration](PLANNING-SEARCH-LIMITS.md), [frozen receipt](assets/planning-limits-release-verification.json) and [ranked roadmap](EXPERIENCE-ROADMAP.md). Existing ledger v1 requires every instance stopped, a preserved private copy and deliberate `node scripts/init-provider-budget.mjs --migrate /absolute/private-state/budget.json --instances-stopped`. New state initializes v2. Preserve latest counters through rollback with a v2-compatible binary; old v1-only code fails closed. Do not reset ledger usage to make readiness pass. Match reviewed shell/runtime bytes, rerun full acceptance and rehearse hosted shutdown/drain/restore/rollback. Legacy per-plan scope, long-trip query/time feasibility, authentic suppliers and signed phones remain open; local packaging/proxy checks are not production deployment.
+**Current cache-pacing and planning-controls handoff, 4 October 2026:** use [cache-pacing scope](MEAL-SEARCH-PACING.md), [search-controls migration](PLANNING-SEARCH-LIMITS.md), [current frozen receipt](assets/meal-pacing-release-verification.json) and [ranked roadmap](EXPERIENCE-ROADMAP.md). Existing ledger v1 requires every instance stopped, a preserved private copy and deliberate `node scripts/init-provider-budget.mjs --migrate /absolute/private-state/budget.json --instances-stopped`. New state initializes v2. Preserve latest counters through rollback with a v2-compatible binary; old v1-only code fails closed. Do not reset ledger usage to make readiness pass. Match reviewed shell/runtime bytes, rerun full acceptance and rehearse hosted shutdown/drain/restore/rollback. Legacy per-plan scope, long-trip query/time feasibility, authentic suppliers and signed phones remain open; local packaging/proxy checks are not production deployment.
 
 Copy-paste follow-up for Hermes:
 
 ```text
 Work in /Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app,
-branch main. Integrated executable commit: 9c208a9e1eb6e08795fc1c1c835fb68362392b50.
-Read docs/PLANNING-SEARCH-LIMITS.md, docs/CAPABILITIES.md and the current
+branch main. Integrated executable commit: 85c78948666208664e760807aff9da5f405adb55.
+Read docs/MEAL-SEARCH-PACING.md, docs/PLANNING-SEARCH-LIMITS.md,
+docs/CAPABILITIES.md and the current
 47-item docs/EXPERIENCE-ROADMAP.md before enabling services.
-Evidence: docs/assets/planning-limits-release-verification.json
-SHA256 5ff37f77e13b02627c7550fd9bada51a1f7e4f377037601cf96c41ab1a8484f4.
-Byte lineage: docs/assets/planning-limits-lineage.json.
-Actual local Caddy: docs/assets/planning-limits-proxy-verification.json.
+Evidence: docs/assets/meal-pacing-release-verification.json
+SHA256 7d2cff930ee7bb5a5e4c028d6252b316778cb90e5a66d0f17ffc420cdc4d3cea.
+Byte lineage: docs/assets/meal-pacing-lineage.json.
+Actual local Caddy: docs/assets/meal-pacing-proxy-verification.json.
 Use approved provider accounts/restricted credentials in private configuration.
 Stop all instances before deliberate v1-to-v2 budget migration; preserve latest
 counters and use a v2-compatible rollback. Never reset usage to pass readiness.

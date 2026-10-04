@@ -1,0 +1,539 @@
+TAP version 13
+# Subtest: bounded meal corridor uses three private timed samples with two-second query spacing
+ok 1 - bounded meal corridor uses three private timed samples with two-second query spacing
+  ---
+  duration_ms: 66.564625
+  type: 'test'
+  ...
+# Subtest: private area issuance is detached from returned coordinates and context and never calls providers
+ok 2 - private area issuance is detached from returned coordinates and context and never calls providers
+  ---
+  duration_ms: 2.762208
+  type: 'test'
+  ...
+# Subtest: strict meal corridor input rejects free queries and forged source context before provider calls
+ok 3 - strict meal corridor input rejects free queries and forged source context before provider calls
+  ---
+  duration_ms: 0.73625
+  type: 'test'
+  ...
+# Subtest: unavailable guidance and expired road cannot consume restaurant queries
+ok 4 - unavailable guidance and expired road cannot consume restaurant queries
+  ---
+  duration_ms: 0.576542
+  type: 'test'
+  ...
+# Subtest: partial failures preserve independent source groups and never retry a busy or unavailable sample
+ok 5 - partial failures preserve independent source groups and never retry a busy or unavailable sample
+  ---
+  duration_ms: 6.62225
+  type: 'test'
+  ...
+# Subtest: disabled or exhausted source stops later samples instead of searching or retrying them
+ok 6 - disabled or exhausted source stops later samples instead of searching or retrying them
+  ---
+  duration_ms: 3.263125
+  type: 'test'
+  ...
+# Subtest: all searched empty areas report no-data with limited coverage rather than a complete venue universe
+ok 7 - all searched empty areas report no-data with limited coverage rather than a complete venue universe
+  ---
+  duration_ms: 1.354375
+  type: 'test'
+  ...
+# Subtest: original road and listing deadlines are retained across sampled queries
+ok 8 - original road and listing deadlines are retained across sampled queries
+  ---
+  duration_ms: 1.088292
+  type: 'test'
+  ...
+# Subtest: abort during a held source returns promptly and prevents every later query
+ok 9 - abort during a held source returns promptly and prevents every later query
+  ---
+  duration_ms: 3.839083
+  type: 'test'
+  ...
+# Subtest: a road expiring during a held source discards prior results and stops future queries
+ok 10 - a road expiring during a held source discards prior results and stops future queries
+  ---
+  duration_ms: 0.705541
+  type: 'test'
+  ...
+# Subtest: cancelling the spacing wait prevents dispatch of the next planned sample
+ok 11 - cancelling the spacing wait prevents dispatch of the next planned sample
+  ---
+  duration_ms: 0.705166
+  type: 'test'
+  ...
+# Subtest: the bounded deadline releases a held search and never continues later samples
+ok 12 - the bounded deadline releases a held search and never continues later samples
+  ---
+  duration_ms: 18.167666
+  type: 'test'
+  ...
+# Subtest: a successful source row cannot renew the original wall-clock hard deadline
+ok 13 - a successful source row cannot renew the original wall-clock hard deadline
+  ---
+  duration_ms: 1.166291
+  type: 'test'
+  ...
+# Subtest: independent service factories share an active lane and return busy without queueing
+ok 14 - independent service factories share an active lane and return busy without queueing
+  ---
+  duration_ms: 0.894875
+  type: 'test'
+  ...
+# Subtest: client sampled reply guard rejects altered timing source area tokens counts and completeness claims
+ok 15 - client sampled reply guard rejects altered timing source area tokens counts and completeness claims
+  ---
+  duration_ms: 4.086167
+  type: 'test'
+  ...
+# Subtest: partial client evidence cannot be promoted to complete or used with altered failed-group provenance
+ok 16 - partial client evidence cannot be promoted to complete or used with altered failed-group provenance
+  ---
+  duration_ms: 2.139084
+  type: 'test'
+  ...
+# Subtest: HTTP sampled meal endpoint validates scope and spaces actual source queries by at least two seconds
+ok 17 - HTTP sampled meal endpoint validates scope and spaces actual source queries by at least two seconds
+  ---
+  duration_ms: 4038.115209
+  type: 'test'
+  ...
+# Subtest: meal corridor spaces source calls after asynchronous validation overhead
+ok 18 - meal corridor spaces source calls after asynchronous validation overhead
+  ---
+  duration_ms: 4.043958
+  type: 'test'
+  ...
+# Subtest: meal road area follows step speeds inside the dated lunch window without inserting a venue
+ok 19 - meal road area follows step speeds inside the dated lunch window without inserting a venue
+  ---
+  duration_ms: 57.42425
+  type: 'test'
+  ...
+# Subtest: meal context is exact, detached and rejects impossible dates and hidden fields
+ok 20 - meal context is exact, detached and rejects impossible dates and hidden fields
+  ---
+  duration_ms: 0.389125
+  type: 'test'
+  ...
+# Subtest: meal positions use explicit DST dates and reject ambiguous or nonexistent departure time
+ok 21 - meal positions use explicit DST dates and reject ambiguous or nonexistent departure time
+  ---
+  duration_ms: 95.053166
+  type: 'test'
+  ...
+# Subtest: timed meal area accounts for a declared waypoint break and rejects a forged source waypoint
+ok 22 - timed meal area accounts for a declared waypoint break and rejects a forged source waypoint
+  ---
+  duration_ms: 4.447584
+  type: 'test'
+  ...
+# Subtest: missing or malformed timing cannot create a provider-search position or distance fallback
+ok 23 - missing or malformed timing cannot create a provider-search position or distance fallback
+  ---
+  duration_ms: 3.145375
+  type: 'test'
+  ...
+# Subtest: meal area service authorizes only exact current road context and source-selected meal window
+ok 24 - meal area service authorizes only exact current road context and source-selected meal window
+  ---
+  duration_ms: 0.554083
+  type: 'test'
+  ...
+# Subtest: meal restaurant query uses a private immutable area rather than client location or context
+ok 25 - meal restaurant query uses a private immutable area rather than client location or context
+  ---
+  duration_ms: 3.616458
+  type: 'test'
+  ...
+# Subtest: meal restaurant search rejects free coordinates, foreign tickets, URLs and extra context before source calls
+ok 26 - meal restaurant search rejects free coordinates, foreign tickets, URLs and extra context before source calls
+  ---
+  duration_ms: 0.633125
+  type: 'test'
+  ...
+# Subtest: original road source clock limits derived area lifetime instead of refreshing on token issuance
+ok 27 - original road source clock limits derived area lifetime instead of refreshing on token issuance
+  ---
+  duration_ms: 0.678292
+  type: 'test'
+  ...
+# Subtest: source search held across road expiry discards every candidate and clock
+ok 28 - source search held across road expiry discards every candidate and clock
+  ---
+  duration_ms: 0.558834
+  type: 'test'
+  ...
+# Subtest: restaurant evidence retains its original age and never gains a new source lifetime
+ok 29 - restaurant evidence retains its original age and never gains a new source lifetime
+  ---
+  duration_ms: 1.774458
+  type: 'test'
+  ...
+# Subtest: client meal context binds fresh ordered roads and revokes timing and food-profile identity
+ok 30 - client meal context binds fresh ordered roads and revokes timing and food-profile identity
+  ---
+  duration_ms: 0.975083
+  type: 'test'
+  ...
+# Subtest: client area guard recomputes source position and rejects altered clocks, timing, context or source
+ok 31 - client area guard recomputes source position and rejects altered clocks, timing, context or source
+  ---
+  duration_ms: 2.835375
+  type: 'test'
+  ...
+# Subtest: client area recomputation tolerates browser floating-point drift only within five millimetres
+ok 32 - client area recomputation tolerates browser floating-point drift only within five millimetres
+  ---
+  duration_ms: 2.21575
+  type: 'test'
+  ...
+# Subtest: restaurant recomputation accepts tiny source-area drift while captured area and token stay exact
+ok 33 - restaurant recomputation accepts tiny source-area drift while captured area and token stay exact
+  ---
+  duration_ms: 2.495542
+  type: 'test'
+  ...
+# Subtest: client restaurant guard binds exact timed area and rejects unsupported availability, cost or ratings claims
+ok 34 - client restaurant guard binds exact timed area and rejects unsupported availability, cost or ratings claims
+  ---
+  duration_ms: 3.568709
+  type: 'test'
+  ...
+# Subtest: HTTP meal endpoints enforce JSON, method, origin and private source scope
+ok 35 - HTTP meal endpoints enforce JSON, method, origin and private source scope
+  ---
+  duration_ms: 51.141625
+  type: 'test'
+  ...
+# Subtest: restaurant work hints validate exact queries and observe cache expiry without calls or mutations
+ok 36 - restaurant work hints validate exact queries and observe cache expiry without calls or mutations
+  ---
+  duration_ms: 15.395375
+  type: 'test'
+  ...
+# Subtest: live same-key work is joinable but an aborted physical drainer remains busy until drained
+ok 37 - live same-key work is joinable but an aborted physical drainer remains busy until drained
+  ---
+  duration_ms: 1.11675
+  type: 'test'
+  ...
+# Subtest: private meal area work hints validate road authority and retain original source expiry
+ok 38 - private meal area work hints validate road authority and retain original source expiry
+  ---
+  duration_ms: 58.837833
+  type: 'test'
+  ...
+# Subtest: actual cold meal starts stay paced while valid cached corridor rows add no padding or expiry
+ok 39 - actual cold meal starts stay paced while valid cached corridor rows add no padding or expiry
+  ---
+  duration_ms: 4.79475
+  type: 'test'
+  ...
+# Subtest: mixed cached and cold meal areas wait only for the next supplier admission
+ok 40 - mixed cached and cold meal areas wait only for the next supplier admission
+  ---
+  duration_ms: 3.180333
+  type: 'test'
+  ...
+# Subtest: slow source responses consume start spacing without extending the original twenty-five second corridor cap
+ok 41 - slow source responses consume start spacing without extending the original twenty-five second corridor cap
+  ---
+  duration_ms: 3.339875
+  type: 'test'
+  ...
+# Subtest: pure work hints and a warm query never reserve a supplier attempt or an exhausted allowance
+ok 42 - pure work hints and a warm query never reserve a supplier attempt or an exhausted allowance
+  ---
+  duration_ms: 0.619375
+  type: 'test'
+  ...
+# Subtest: legacy providers retain the existing spacing fallback even when their returned rows are cached
+ok 43 - legacy providers retain the existing spacing fallback even when their returned rows are cached
+  ---
+  duration_ms: 1.953583
+  type: 'test'
+  ...
+# Subtest: work hints cannot bypass the shared corridor lane or typed cancellation and late-cache guards
+ok 44 - work hints cannot bypass the shared corridor lane or typed cancellation and late-cache guards
+  ---
+  duration_ms: 0.880542
+  type: 'test'
+  ...
+# Subtest: real runtime keeps cold supplier starts two seconds apart and repeated cache rows finish without padding
+ok 45 - real runtime keeps cold supplier starts two seconds apart and repeated cache rows finish without padding
+  ---
+  duration_ms: 4008.884875
+  type: 'test'
+  ...
+# Subtest: cold provider attempts enforce planning admission; permitted cache hits need no fresh attempt
+    # Subtest: fuel
+    ok 1 - fuel
+      ---
+      duration_ms: 14.676125
+      type: 'test'
+      ...
+    # Subtest: charging
+    ok 2 - charging
+      ---
+      duration_ms: 1.062334
+      type: 'test'
+      ...
+    # Subtest: restaurants
+    ok 3 - restaurants
+      ---
+      duration_ms: 4.213709
+      type: 'test'
+      ...
+    # Subtest: geocoding
+    ok 4 - geocoding
+      ---
+      duration_ms: 0.942167
+      type: 'test'
+      ...
+    # Subtest: OSRM routing
+    ok 5 - OSRM routing
+      ---
+      duration_ms: 1.398667
+      type: 'test'
+      ...
+    # Subtest: tolls
+    ok 6 - tolls
+      ---
+      duration_ms: 1.277375
+      type: 'test'
+      ...
+    # Subtest: hotels
+    ok 7 - hotels
+      ---
+      duration_ms: 10.3295
+      type: 'test'
+      ...
+    1..7
+ok 46 - cold provider attempts enforce planning admission; permitted cache hits need no fresh attempt
+  ---
+  duration_ms: 34.747625
+  type: 'test'
+  ...
+# Subtest: an exhausted subscriber cannot poison an eligible shared cold toll request
+ok 47 - an exhausted subscriber cannot poison an eligible shared cold toll request
+  ---
+  duration_ms: 0.741917
+  type: 'test'
+  ...
+# Subtest: failed cold reference fetch remains spent and does not publish a cache hit
+ok 48 - failed cold reference fetch remains spent and does not publish a cache hit
+  ---
+  duration_ms: 0.653084
+  type: 'test'
+  ...
+# Subtest: denied restaurant admission preserves the source attempt allowance for eligible work
+ok 49 - denied restaurant admission preserves the source attempt allowance for eligible work
+  ---
+  duration_ms: 0.81825
+  type: 'test'
+  ...
+# Subtest: national charging feed enforces its own cold admission and preserves a typed refusal
+ok 50 - national charging feed enforces its own cold admission and preserves a typed refusal
+  ---
+  duration_ms: 0.657875
+  type: 'test'
+  ...
+# Subtest: charging discovery cannot hide national-feed allowance exhaustion as an availability outage
+ok 51 - charging discovery cannot hide national-feed allowance exhaustion as an availability outage
+  ---
+  duration_ms: 0.389334
+  type: 'test'
+  ...
+# Subtest: restaurant orchestration retains allowance and principal and cannot downgrade typed supplier limits
+ok 52 - restaurant orchestration retains allowance and principal and cannot downgrade typed supplier limits
+  ---
+  duration_ms: 0.5305
+  type: 'test'
+  ...
+# Subtest: fuel orchestration retains allowance and principal and cannot downgrade typed supplier limits
+ok 53 - fuel orchestration retains allowance and principal and cannot downgrade typed supplier limits
+  ---
+  duration_ms: 0.460375
+  type: 'test'
+  ...
+# Subtest: charging orchestration retains allowance and principal and cannot downgrade typed supplier limits
+ok 54 - charging orchestration retains allowance and principal and cannot downgrade typed supplier limits
+  ---
+  duration_ms: 0.404125
+  type: 'test'
+  ...
+# Subtest: stay orchestration retains allowance and principal and cannot downgrade typed supplier limits
+ok 55 - stay orchestration retains allowance and principal and cannot downgrade typed supplier limits
+  ---
+  duration_ms: 0.445292
+  type: 'test'
+  ...
+# Subtest: break orchestration retains allowance and principal and cannot downgrade typed supplier limits
+ok 56 - break orchestration retains allowance and principal and cannot downgrade typed supplier limits
+  ---
+  duration_ms: 0.151167
+  type: 'test'
+  ...
+# Subtest: meal orchestration retains allowance and principal and cannot downgrade typed supplier limits
+ok 57 - meal orchestration retains allowance and principal and cannot downgrade typed supplier limits
+  ---
+  duration_ms: 0.301334
+  type: 'test'
+  ...
+# Subtest: meal corridor retains the incoming typed deadline through its local cancellation signal
+ok 58 - meal corridor retains the incoming typed deadline through its local cancellation signal
+  ---
+  duration_ms: 0.233875
+  type: 'test'
+  ...
+# Subtest: production restaurant attempts are synced before fetch and remain spent after failures and restart
+ok 59 - production restaurant attempts are synced before fetch and remain spent after failures and restart
+  ---
+  duration_ms: 77.723875
+  type: 'test'
+  ...
+# Subtest: restaurant restart cannot bypass the conservative daily maximum or independent provider usage
+ok 60 - restaurant restart cannot bypass the conservative daily maximum or independent provider usage
+  ---
+  duration_ms: 543.792542
+  type: 'test'
+  ...
+# Subtest: production restaurant discovery blocks missing budgets, zero caps, corrupt state and crashed locks
+ok 61 - production restaurant discovery blocks missing budgets, zero caps, corrupt state and crashed locks
+  ---
+  duration_ms: 1524.401083
+  type: 'test'
+  ...
+# Subtest: production restaurant cache and same-key coalescing consume only one durable reservation
+ok 62 - production restaurant cache and same-key coalescing consume only one durable reservation
+  ---
+  duration_ms: 27.214541
+  type: 'test'
+  ...
+# Subtest: concurrent independent production restaurant lanes share one persistent allowance
+ok 63 - concurrent independent production restaurant lanes share one persistent allowance
+  ---
+  duration_ms: 94.024833
+  type: 'test'
+  ...
+# Subtest: default live-trip restaurant provider receives the shared guard before any upstream call
+ok 64 - default live-trip restaurant provider receives the shared guard before any upstream call
+  ---
+  duration_ms: 2.24375
+  type: 'test'
+  ...
+# Subtest: configuration preflight rejects enabled production restaurants with missing or exhausted quota
+ok 65 - configuration preflight rejects enabled production restaurants with missing or exhausted quota
+  ---
+  duration_ms: 249.132625
+  type: 'test'
+  ...
+# Subtest: production restaurant timeout and oversized response still consume durable attempts
+ok 66 - production restaurant timeout and oversized response still consume durable attempts
+  ---
+  duration_ms: 40.870583
+  type: 'test'
+  ...
+# Subtest: public provider diagnostics expose restaurant budget usability without private state or counters
+ok 67 - public provider diagnostics expose restaurant budget usability without private state or counters
+  ---
+  duration_ms: 35.708167
+  type: 'test'
+  ...
+# Subtest: delayed durable reservation preserves coalescing and two-second spacing between actual upstream starts
+ok 68 - delayed durable reservation preserves coalescing and two-second spacing between actual upstream starts
+  ---
+  duration_ms: 1.349125
+  type: 'test'
+  ...
+# Subtest: restaurant requests strictly whitelist finite points and fixed radii
+ok 69 - restaurant requests strictly whitelist finite points and fixed radii
+  ---
+  duration_ms: 0.878083
+  type: 'test'
+  ...
+# Subtest: development default and explicitly approved production source have separate guards
+ok 70 - development default and explicitly approved production source have separate guards
+  ---
+  duration_ms: 3.334625
+  type: 'test'
+  ...
+# Subtest: operator endpoint rejects credentials, parameters, private/IP-looking hosts and HTTP
+ok 71 - operator endpoint rejects credentials, parameters, private/IP-looking hosts and HTTP
+  ---
+  duration_ms: 0.131166
+  type: 'test'
+  ...
+# Subtest: bounded fixed Overpass POST preserves mapped points and explicit unknowns
+ok 72 - bounded fixed Overpass POST preserves mapped points and explicit unknowns
+  ---
+  duration_ms: 14.566125
+  type: 'test'
+  ...
+# Subtest: source data sanitization never converts hours/cuisine/diet tags to verified claims
+ok 73 - source data sanitization never converts hours/cuisine/diet tags to verified claims
+  ---
+  duration_ms: 1.678375
+  type: 'test'
+  ...
+# Subtest: invalid identities/geometry/outside-radius/unnamed data are omitted, duplicate source IDs once
+ok 74 - invalid identities/geometry/outside-radius/unnamed data are omitted, duplicate source IDs once
+  ---
+  duration_ms: 1.623083
+  type: 'test'
+  ...
+# Subtest: source caps parse eighty elements, return twelve and mark finite coverage
+ok 75 - source caps parse eighty elements, return twelve and mark finite coverage
+  ---
+  duration_ms: 9.439833
+  type: 'test'
+  ...
+# Subtest: same-key queries deduplicate across instances and distinct queries cannot run concurrently
+ok 76 - same-key queries deduplicate across instances and distinct queries cannot run concurrently
+  ---
+  duration_ms: 0.85825
+  type: 'test'
+  ...
+# Subtest: cached source timestamps stay original and callers cannot mutate retained candidates
+ok 77 - cached source timestamps stay original and callers cannot mutate retained candidates
+  ---
+  duration_ms: 0.891708
+  type: 'test'
+  ...
+# Subtest: daily request and conservative response reservations aggregate process lane and reset next UTC day
+ok 78 - daily request and conservative response reservations aggregate process lane and reset next UTC day
+  ---
+  duration_ms: 0.598833
+  type: 'test'
+  ...
+# Subtest: disabled, HTTP/format/remark failures, oversized headers/streams and timeouts expose no source details
+ok 79 - disabled, HTTP/format/remark failures, oversized headers/streams and timeouts expose no source details
+  ---
+  duration_ms: 14.47575
+  type: 'test'
+  ...
+# Subtest: expired cache never supplies stale data after provider failure
+ok 80 - expired cache never supplies stale data after provider failure
+  ---
+  duration_ms: 0.451375
+  type: 'test'
+  ...
+# Subtest: shared cache remains bounded across many distinct requested points
+ok 81 - shared cache remains bounded across many distinct requested points
+  ---
+  duration_ms: 8.37275
+  type: 'test'
+  ...
+1..81
+# tests 88
+# suites 0
+# pass 88
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4235.824916
