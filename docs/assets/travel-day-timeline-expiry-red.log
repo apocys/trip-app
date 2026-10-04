@@ -1,0 +1,105 @@
+TAP version 13
+# Subtest: chosen multiday trip preserves exact ordered legs/stops with next morning restart and distinct local dates
+ok 1 - chosen multiday trip preserves exact ordered legs/stops with next morning restart and distinct local dates
+  ---
+  duration_ms: 651.334
+  type: 'test'
+  ...
+# Subtest: missing earlier pause blocks later dates/clocks even with a declared next morning hotel departure
+ok 2 - missing earlier pause blocks later dates/clocks even with a declared next morning hotel departure
+  ---
+  duration_ms: 11.427917
+  type: 'test'
+  ...
+# Subtest: expired, historical, offline, future source, changed points/order and selected road cannot publish clocks or leg metrics
+ok 3 - expired, historical, offline, future source, changed points/order and selected road cannot publish clocks or leg metrics
+  ---
+  duration_ms: 36.624
+  type: 'test'
+  ...
+# Subtest: meal/energy annotations bind exact stop, kind and one required offer without implying price or availability
+ok 4 - meal/energy annotations bind exact stop, kind and one required offer without implying price or availability
+  ---
+  duration_ms: 82.768542
+  type: 'test'
+  ...
+# Subtest: admitted waiting is preserved only for a matching unexpired normalized timetable; drift falls back to declared time
+ok 5 - admitted waiting is preserved only for a matching unexpired normalized timetable; drift falls back to declared time
+  ---
+  duration_ms: 169.013917
+  type: 'test'
+  ...
+# Subtest: local midnight/DST arithmetic uses the declared zone and ambiguous departure produces undated rows
+ok 6 - local midnight/DST arithmetic uses the declared zone and ambiguous departure produces undated rows
+  ---
+  duration_ms: 93.181209
+  type: 'test'
+  ...
+# Subtest: timeline actions recheck current exact ID, delegate only, and detached or removed controls cannot change a trip
+ok 7 - timeline actions recheck current exact ID, delegate only, and detached or removed controls cannot change a trip
+  ---
+  duration_ms: 2.287458
+  type: 'test'
+  ...
+# Subtest: direct roads reuse admitted total metrics when the provider omits individual legs, and malformed totals never publish them
+ok 8 - direct roads reuse admitted total metrics when the provider omits individual legs, and malformed totals never publish them
+  ---
+  duration_ms: 216.592042
+  type: 'test'
+  ...
+# Subtest: a hotel with a single required declared charge shows both purposes without a price or availability claim
+ok 9 - a hotel with a single required declared charge shows both purposes without a price or availability claim
+  ---
+  duration_ms: 0.529291
+  type: 'test'
+  ...
+# Subtest: a retained assessed timetable keeps its admitted exact driving legs at the extra-unit source rounding boundary
+ok 10 - a retained assessed timetable keeps its admitted exact driving legs at the extra-unit source rounding boundary
+  ---
+  duration_ms: 8.4775
+  type: 'test'
+  ...
+# Subtest: timeline rerender retains the exact focused toolbar action instead of redirecting it to timing
+ok 11 - timeline rerender retains the exact focused toolbar action instead of redirecting it to timing
+  ---
+  duration_ms: 0.709541
+  type: 'test'
+  ...
+# Subtest: expired assessed timing falls back to declarations and retains the next live road expiry
+not ok 12 - expired assessed timing falls back to declarations and retains the next live road expiry
+  ---
+  duration_ms: 1.1555
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-timeline.test.mjs:77:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 1791115199999
+    - 1791115260000
+             ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1791115260000
+  actual: 1791115199999
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-timeline.test.mjs:81:94)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 11
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2286.96125

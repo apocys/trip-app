@@ -1,0 +1,117 @@
+TAP version 13
+# Subtest: canonical next stop publishes declared estimated arrival and independent public contacts without mutation or coordinates
+ok 1 - canonical next stop publishes declared estimated arrival and independent public contacts without mutation or coordinates
+  ---
+  duration_ms: 28.398625
+  type: 'test'
+  ...
+# Subtest: next-day resume and destination keep planned chronology rather than rebasing to reached time
+ok 2 - next-day resume and destination keep planned chronology rather than rebasing to reached time
+  ---
+  duration_ms: 7.044167
+  type: 'test'
+  ...
+# Subtest: retained/offline/expired/unknown and mismatched context never borrow a planned clock
+ok 3 - retained/offline/expired/unknown and mismatched context never borrow a planned clock
+  ---
+  duration_ms: 4.957042
+  type: 'test'
+  ...
+# Subtest: partial earlier declarations never infer downstream arrival, but an admitted first arrival can remain
+ok 4 - partial earlier declarations never infer downstream arrival, but an admitted first arrival can remain
+  ---
+  duration_ms: 0.95025
+  type: 'test'
+  ...
+# Subtest: contact and user-reported reservation changes preserve progress identity and are presented independently of clocks
+ok 5 - contact and user-reported reservation changes preserve progress identity and are presented independently of clocks
+  ---
+  duration_ms: 1.784875
+  type: 'test'
+  ...
+# Subtest: unsafe contacts cannot be rendered and detached or malformed navigation contexts fail safely
+ok 6 - unsafe contacts cannot be rendered and detached or malformed navigation contexts fail safely
+  ---
+  duration_ms: 0.697333
+  type: 'test'
+  ...
+# Subtest: EN/FR compact context distinguishes declared zone, user-reported reservations and safe independent links
+not ok 7 - EN/FR compact context distinguishes declared zone, user-reported reservations and safe independent links
+  ---
+  duration_ms: 1.014584
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/navigation-stop-context.test.mjs:50:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /data-next-arrival/. Input:
+    
+    '<section class="navigation-next" aria-label="Next stop"><div class="navigation-next-heading"><span class="navigation-next-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V8m18 10V8M3 15h18M5 15V9h14v6M8 9V6h8v3M3 18v3m18-3v3"/></svg></span><div><small>Next stop</small><strong>TEST ONLY hotel address</strong></div><button type="button" class="round-button" data-next-map aria-label="Next stop"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></button></div><div class="navigation-next-progress" role="status"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 5h8a4 4 0 0 1 0 8H9a4 4 0 0 0 0 8h8"/></svg><span>1 / 4 reached</span></div><div class="navigation-button-row"><button class="primary-button" id="navigate-route" type="button" data-next-open><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 5h8a4 4 0 0 1 0 8H9a4 4 0 0 0 0 8h8"/></svg>Navigate to next stop</button><button class="secondary-button" type="button" data-next-reached><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Reached this stop</button><button class="secondary-button" type="button" data-next-undo><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>Undo last reached stop</button></div><details class="navigation-export"><summary><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-4 4 4-4 4 4M7 10H4v11h16V10h-3"/></svg>Whole itinerary &amp; road preview</summary><div class="navigation-button-row"><button type="button" class="secondary-button" data-next-full><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16m6-14v16"/></svg>Whole itinerary &amp; road preview</button><button class="secondary-button" id="share-route" type="button" data-next-share><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-4 4 4-4 4 4M7 10H4v11h16V10h-3"/></svg>Share full itinerary</button><button class="round-button" id="copy-route" type="button" data-next-copy aria-label="Copy full itinerary"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg></button></div><p class="field-note">Maps recalculate roads, traffic and times. Prices and reservation notes do not transfer. Reached stops are your declarations. Save trip to retain progress; Reached and Undo update the opened saved trip.</p></details></section>'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: '<section class="navigation-next" aria-label="Next stop"><div class="navigation-next-heading"><span class="navigation-next-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V8m18 10V8M3 15h18M5 15V9h14v6M8 9V6h8v3M3 18v3m18-3v3"/></svg></span><div><small>Next stop</small><strong>TEST ONLY hotel address</strong></div><button type="button" class="round-button" data-next-map aria-label="Next stop"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></button></div><div class="navigation-next-progress" role="status"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 5h8a4 4 0 0 1 0 8H9a4 4 0 0 0 0 8h8"/></svg><span>1 / 4 reached</span></div><div class="navigation-button-row"><button class="primary-button" id="navigate-route" type="button" data-next-open><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 5h8a4 4 0 0 1 0 8H9a4 4 0 0 0 0 8h8"/></svg>Navigate to next stop</button><button class="secondary-button" type="button" data-next-reached><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Reached this stop</button><button class="secondary-button" type="button" data-next-undo><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>Undo last reached stop</button></div><details class="navigation-export"><summary><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-4 4 4-4 4 4M7 10H4v11h16V10h-3"/></svg>Whole itinerary &amp; road preview</summary><div class="navigation-button-row"><button type="button" class="secondary-button" data-next-full><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16m6-14v16"/></svg>Whole itinerary &amp; road preview</button><button class="secondary-button" id="share-route" type="button" data-next-share><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-4 4 4-4 4 4M7 10H4v11h16V10h-3"/></svg>Share full itinerary</button><button class="round-button" id="copy-route" type="button" data-next-copy aria-label="Copy full itinerary"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg></button></div><p class="field-note">Maps recalculate roads, traffic and times. Prices and reservation notes do not transfer. Reached stops are your declarations. Save trip to retain progress; Reached and Undo update the opened saved trip.</p></details></section>'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/navigation-stop-context.test.mjs:52:154)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: main card Undo retains keyboard focus and falls back to Navigate when Undo disappears
+not ok 8 - main card Undo retains keyboard focus and falls back to Navigate when Undo disappears
+  ---
+  duration_ms: 2.745708
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/navigation-stop-context.test.mjs:54:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(focused.includes('undo'))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/navigation-stop-context.test.mjs:57:148)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: arrival expiry refreshes an open card/dialog without calls, coordinates, progress changes or abandoned timers
+not ok 9 - arrival expiry refreshes an open card/dialog without calls, coordinates, progress changes or abandoned timers
+  ---
+  duration_ms: 0.349875
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/navigation-stop-context.test.mjs:59:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of null (reading 'delay')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/navigation-stop-context.test.mjs:62:48)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 6
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 89.640125

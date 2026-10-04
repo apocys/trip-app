@@ -1,0 +1,286 @@
+TAP version 13
+# Subtest: next navigation visits every ordered stop then destination only after explicit progress
+ok 1 - next navigation visits every ordered stop then destination only after explicit progress
+  ---
+  duration_ms: 4.473292
+  type: 'test'
+  ...
+# Subtest: navigation delegates the start to Google Apple and Waze, while Organic retains the exact planned pair
+ok 2 - navigation delegates the start to Google Apple and Waze, while Organic retains the exact planned pair
+  ---
+  duration_ms: 0.464209
+  type: 'test'
+  ...
+# Subtest: progress survives road refresh and reservation edits but never follows replaced ordered identities or dates
+ok 3 - progress survives road refresh and reservation edits but never follows replaced ordered identities or dates
+  ---
+  duration_ms: 0.878166
+  type: 'test'
+  ...
+# Subtest: malformed progress and private authority cannot become a reached stop
+ok 4 - malformed progress and private authority cannot become a reached stop
+  ---
+  duration_ms: 1.271667
+  type: 'test'
+  ...
+# Subtest: no-stop and label-only navigation retain useful supported links without inventing an Organic start
+ok 5 - no-stop and label-only navigation retain useful supported links without inventing an Organic start
+  ---
+  duration_ms: 0.185083
+  type: 'test'
+  ...
+# Subtest: preferred app accepts only fixed values and fails safely on denied storage
+ok 6 - preferred app accepts only fixed values and fails safely on denied storage
+  ---
+  duration_ms: 0.100166
+  type: 'test'
+  ...
+# Subtest: saved road progress is sanitized and restored only for the same exact trip date
+ok 7 - saved road progress is sanitized and restored only for the same exact trip date
+  ---
+  duration_ms: 2.21
+  type: 'test'
+  ...
+# Subtest: explicit saved progress updates reject another trip, date, missing ID and denied storage without destroying history
+ok 8 - explicit saved progress updates reject another trip, date, missing ID and denied storage without destroying history
+  ---
+  duration_ms: 1.684333
+  type: 'test'
+  ...
+# Subtest: canonical next stop publishes declared estimated arrival and independent public contacts without mutation or coordinates
+ok 9 - canonical next stop publishes declared estimated arrival and independent public contacts without mutation or coordinates
+  ---
+  duration_ms: 31.768458
+  type: 'test'
+  ...
+# Subtest: next-day resume and destination keep planned chronology rather than rebasing to reached time
+ok 10 - next-day resume and destination keep planned chronology rather than rebasing to reached time
+  ---
+  duration_ms: 7.64325
+  type: 'test'
+  ...
+# Subtest: retained/offline/expired/unknown and mismatched context never borrow a planned clock
+ok 11 - retained/offline/expired/unknown and mismatched context never borrow a planned clock
+  ---
+  duration_ms: 5.958833
+  type: 'test'
+  ...
+# Subtest: partial earlier declarations never infer downstream arrival, but an admitted first arrival can remain
+ok 12 - partial earlier declarations never infer downstream arrival, but an admitted first arrival can remain
+  ---
+  duration_ms: 1.262083
+  type: 'test'
+  ...
+# Subtest: contact and user-reported reservation changes preserve progress identity and are presented independently of clocks
+ok 13 - contact and user-reported reservation changes preserve progress identity and are presented independently of clocks
+  ---
+  duration_ms: 2.311458
+  type: 'test'
+  ...
+# Subtest: unsafe contacts cannot be rendered and detached or malformed navigation contexts fail safely
+ok 14 - unsafe contacts cannot be rendered and detached or malformed navigation contexts fail safely
+  ---
+  duration_ms: 0.821208
+  type: 'test'
+  ...
+# Subtest: EN/FR compact context distinguishes declared zone, user-reported reservations and safe independent links
+ok 15 - EN/FR compact context distinguishes declared zone, user-reported reservations and safe independent links
+  ---
+  duration_ms: 8.021042
+  type: 'test'
+  ...
+# Subtest: main card Undo retains keyboard focus and falls back to Navigate when Undo disappears
+ok 16 - main card Undo retains keyboard focus and falls back to Navigate when Undo disappears
+  ---
+  duration_ms: 2.498208
+  type: 'test'
+  ...
+# Subtest: arrival expiry refreshes an open card/dialog without calls, coordinates, progress changes or abandoned timers
+ok 17 - arrival expiry refreshes an open card/dialog without calls, coordinates, progress changes or abandoned timers
+  ---
+  duration_ms: 2.728833
+  type: 'test'
+  ...
+# Subtest: saved trip policy roundtrips all supported meal modes and remains detached
+ok 18 - saved trip policy roundtrips all supported meal modes and remains detached
+  ---
+  duration_ms: 10.918333
+  type: 'test'
+  ...
+# Subtest: meal policy survives unrelated history deletion and stores no extra provider metadata
+ok 19 - meal policy survives unrelated history deletion and stores no extra provider metadata
+  ---
+  duration_ms: 0.526375
+  type: 'test'
+  ...
+# Subtest: invalid explicit policies fail Save before any history write
+ok 20 - invalid explicit policies fail Save before any history write
+  ---
+  duration_ms: 0.21675
+  type: 'test'
+  ...
+# Subtest: legacy and malformed read policies retain the road and yield an absent policy for explicit review
+ok 21 - legacy and malformed read policies retain the road and yield an absent policy for explicit review
+  ---
+  duration_ms: 0.530792
+  type: 'test'
+  ...
+# Subtest: dated meal notes and confirmed stay declarations remain unchanged by policy projection
+ok 22 - dated meal notes and confirmed stay declarations remain unchanged by policy projection
+  ---
+  duration_ms: 0.887666
+  type: 'test'
+  ...
+# Subtest: policy Save respects denied read and write without replacing original history
+ok 23 - policy Save respects denied read and write without replacing original history
+  ---
+  duration_ms: 0.217584
+  type: 'test'
+  ...
+# Subtest: restoring A after B restores its actual fresh meal obligations rather than the session policy
+ok 24 - restoring A after B restores its actual fresh meal obligations rather than the session policy
+  ---
+  duration_ms: 52.700166
+  type: 'test'
+  ...
+# Subtest: missing or malformed restore resets inherited policy to defaults and requires explicit review
+ok 25 - missing or malformed restore resets inherited policy to defaults and requires explicit review
+  ---
+  duration_ms: 0.392333
+  type: 'test'
+  ...
+# Subtest: explicit meal confirmation clears review once without changing declarations
+ok 26 - explicit meal confirmation clears review once without changing declarations
+  ---
+  duration_ms: 0.816208
+  type: 'test'
+  ...
+# Subtest: meal review labels exist in both languages without additional schema keys
+ok 27 - meal review labels exist in both languages without additional schema keys
+  ---
+  duration_ms: 0.232875
+  type: 'test'
+  ...
+# Subtest: accepting unchanged restored defaults notifies preparation observers
+ok 28 - accepting unchanged restored defaults notifies preparation observers
+  ---
+  duration_ms: 0.110792
+  type: 'test'
+  ...
+# Subtest: saved-point route recheck with zero paid caps never dispatches or changes the private ledger
+ok 29 - saved-point route recheck with zero paid caps never dispatches or changes the private ledger
+  ---
+  duration_ms: 26.308708
+  type: 'test'
+  ...
+# Subtest: saved-point route recheck cannot create a missing production budget ledger or dispatch
+ok 30 - saved-point route recheck cannot create a missing production budget ledger or dispatch
+  ---
+  duration_ms: 5.011792
+  type: 'test'
+  ...
+# Subtest: one fresh saved-point recheck durably spends before dispatch; cached same points do not spend again
+ok 31 - one fresh saved-point recheck durably spends before dispatch; cached same points do not spend again
+  ---
+  duration_ms: 34.545875
+  type: 'test'
+  ...
+# Subtest: expired saved-route cache cannot bypass spent caps; a new provider instance keeps the durable cap
+ok 32 - expired saved-route cache cannot bypass spent caps; a new provider instance keeps the durable cap
+  ---
+  duration_ms: 30.088208
+  type: 'test'
+  ...
+# Subtest: failed saved-route supplier attempt remains charged and later recheck cannot dispatch at the cap
+ok 33 - failed saved-route supplier attempt remains charged and later recheck cannot dispatch at the cap
+  ---
+  duration_ms: 30.053666
+  type: 'test'
+  ...
+# Subtest: real saved-route dispatch records only UTC counters, without private places, coordinates or supplier key
+ok 34 - real saved-route dispatch records only UTC counters, without private places, coordinates or supplier key
+  ---
+  duration_ms: 24.593917
+  type: 'test'
+  ...
+# Subtest: configured OSRM saved-route recheck still dispatches with zero paid caps; it is outside the paid catalog ledger
+ok 35 - configured OSRM saved-route recheck still dispatches with zero paid caps; it is outside the paid catalog ledger
+  ---
+  duration_ms: 13.211333
+  type: 'test'
+  ...
+# Subtest: chosen multiday trip preserves exact ordered legs/stops with next morning restart and distinct local dates
+ok 36 - chosen multiday trip preserves exact ordered legs/stops with next morning restart and distinct local dates
+  ---
+  duration_ms: 30.677292
+  type: 'test'
+  ...
+# Subtest: missing earlier pause blocks later dates/clocks even with a declared next morning hotel departure
+ok 37 - missing earlier pause blocks later dates/clocks even with a declared next morning hotel departure
+  ---
+  duration_ms: 0.889959
+  type: 'test'
+  ...
+# Subtest: expired, historical, offline, future source, changed points/order and selected road cannot publish clocks or leg metrics
+ok 38 - expired, historical, offline, future source, changed points/order and selected road cannot publish clocks or leg metrics
+  ---
+  duration_ms: 1.240041
+  type: 'test'
+  ...
+# Subtest: meal/energy annotations bind exact stop, kind and one required offer without implying price or availability
+ok 39 - meal/energy annotations bind exact stop, kind and one required offer without implying price or availability
+  ---
+  duration_ms: 4.320708
+  type: 'test'
+  ...
+# Subtest: admitted waiting is preserved only for a matching unexpired normalized timetable; drift falls back to declared time
+ok 40 - admitted waiting is preserved only for a matching unexpired normalized timetable; drift falls back to declared time
+  ---
+  duration_ms: 12.564791
+  type: 'test'
+  ...
+# Subtest: local midnight/DST arithmetic uses the declared zone and ambiguous departure produces undated rows
+ok 41 - local midnight/DST arithmetic uses the declared zone and ambiguous departure produces undated rows
+  ---
+  duration_ms: 4.911917
+  type: 'test'
+  ...
+# Subtest: timeline actions recheck current exact ID, delegate only, and detached or removed controls cannot change a trip
+ok 42 - timeline actions recheck current exact ID, delegate only, and detached or removed controls cannot change a trip
+  ---
+  duration_ms: 0.878583
+  type: 'test'
+  ...
+# Subtest: direct roads reuse admitted total metrics when the provider omits individual legs, and malformed totals never publish them
+ok 43 - direct roads reuse admitted total metrics when the provider omits individual legs, and malformed totals never publish them
+  ---
+  duration_ms: 8.913958
+  type: 'test'
+  ...
+# Subtest: a hotel with a single required declared charge shows both purposes without a price or availability claim
+ok 44 - a hotel with a single required declared charge shows both purposes without a price or availability claim
+  ---
+  duration_ms: 0.471292
+  type: 'test'
+  ...
+# Subtest: a retained assessed timetable keeps its admitted exact driving legs at the extra-unit source rounding boundary
+ok 45 - a retained assessed timetable keeps its admitted exact driving legs at the extra-unit source rounding boundary
+  ---
+  duration_ms: 1.36875
+  type: 'test'
+  ...
+# Subtest: timeline rerender retains the exact focused toolbar action instead of redirecting it to timing
+ok 46 - timeline rerender retains the exact focused toolbar action instead of redirecting it to timing
+  ---
+  duration_ms: 0.506209
+  type: 'test'
+  ...
+1..46
+# tests 46
+# suites 0
+# pass 46
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 222.276041

@@ -1,0 +1,241 @@
+{
+  "scope": "Exact raw regression and targeted own-source evidence plus the current frozen full gate: 2367 tests, 389 browser groups/22 suites, 584 executable fingerprints. Dirty base406848b retained; manual gates not-accepted. Targeted receipts bind their own pre-shell sources. Harness expectation mistakes are not product RED; overwritten blanket qualifier failure capture is unavailable. OSRM is outside the paid routing ledger, not zero dispatch or proven zero operating cost.",
+  "artifacts": [
+    {
+      "original": "/tmp/a35-context-red.log",
+      "retained": "docs/assets/travel-day-context-red.log",
+      "sha256": "978832477e8b4a17cafaec8d697b76cd2e8649b7665826919dadfd0c8f1fa025"
+    },
+    {
+      "original": "/tmp/a35-ui-red.log",
+      "retained": "docs/assets/travel-day-ui-red.log",
+      "sha256": "1cc8addace222fcf0d3bd16e20b33e74c897f71bf4b726e4040bff9cbccf51d4"
+    },
+    {
+      "original": "/tmp/a35-context-ui-green.log",
+      "retained": "docs/assets/travel-day-targeted-green.log",
+      "sha256": "5fce50c394f281037e7b34e3d9f69b0707d49620fb20f4a3586eb6448bb2d0a6"
+    },
+    {
+      "original": "/tmp/a35-typecheck.log",
+      "retained": "docs/assets/travel-day-targeted-typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original": "work/next-stop/timeline-expiry-red.log",
+      "retained": "docs/assets/travel-day-timeline-expiry-red.log",
+      "sha256": "52b821e54c81ea93493b4a8c8600c972b942de7ed54f9fa6be8148b91a4290af"
+    },
+    {
+      "original": "work/next-stop/timeline-expiry-green.log",
+      "retained": "docs/assets/travel-day-timeline-expiry-green.log",
+      "sha256": "4372186f40dc20252b8ddb3447fe9522bd235754526e645bb19eef244d2b5b2b"
+    },
+    {
+      "original": "work/next-stop/saved-open-red.log",
+      "retained": "docs/assets/travel-day-saved-open-red.log",
+      "sha256": "44b90ccad705883ac647da321971a20c268431026978c4403262ec56194af76d"
+    },
+    {
+      "original": "work/next-stop/integrated-targeted-green.log",
+      "retained": "docs/assets/travel-day-parent-targeted-green.log",
+      "sha256": "2bcb6af4a041a4d6af285484356337648a70143f43443d7424eb4283254ce23f"
+    },
+    {
+      "original": "/tmp/saved-route-budget-integrated-final.log",
+      "retained": "docs/assets/travel-day-routing-budget-green.log",
+      "sha256": "967cee59d55515840ee78aba8c1a71d4a87307e7caa04addb230549c61b71789"
+    },
+    {
+      "original": "work/qa-next-stop-context-final/next-stop-context-browser-report.json",
+      "retained": "docs/assets/travel-day-targeted-next-stop-browser.json",
+      "sha256": "edadcb1be839f0f756fdca739960765df1c4dfc4628be385c01cc532c4ccdd05"
+    },
+    {
+      "original": "work/qa-next-stop-context-final.log",
+      "retained": "docs/assets/travel-day-targeted-next-stop-browser.log",
+      "sha256": "d51396043ec7d2bb30115224ed0482057ef868a21818db10d44288f70b870a59"
+    },
+    {
+      "original": "work/qa-saved-open-green/saved-meal-policy-report.json",
+      "retained": "docs/assets/travel-day-targeted-saved-open-browser.json",
+      "sha256": "63344493cf08ff9629eed14203ce26c0745cf6885a3a91b301e3ed22c0a1716f"
+    },
+    {
+      "original": ".omx/state/next-stop-context/ralph-progress.json",
+      "retained": "docs/assets/travel-day-next-stop-visual.json",
+      "sha256": "64b33f3bf1647def8330926b6e85fd5f2492cd941eb86a16c317f4ebda61fd27"
+    },
+    {
+      "original": ".omx/state/next-stop-context/iteration-one-verdict.json",
+      "retained": "docs/assets/travel-day-next-stop-first-visual.json",
+      "sha256": "8e0cc9d5fb64a7f4356231901474a4c38e0f877ef6cbfa188174f7876d7b0aee"
+    },
+    {
+      "original": "work/qa-next-stop-context-final/next-stop-en-390-700-16.png",
+      "retained": "docs/assets/travel-day-next-stop-en390.png",
+      "sha256": "1609ee37ce673c0d95ed66b3a052733766ad75a8336db97467f023b30bea39b0"
+    },
+    {
+      "original": "work/qa-next-stop-context-final/next-stop-fr-320-620-20.png",
+      "retained": "docs/assets/travel-day-next-stop-fr320-large.png",
+      "sha256": "e5eedba17d0c25e6e32e6fd71bda29d9ec8b1a96cd607a5bc0a010e9c9685a11"
+    },
+    {
+      "original": ".omx/state/saved-open-disclosure/ralph-progress.json",
+      "retained": "docs/assets/travel-day-saved-open-visual.json",
+      "sha256": "537b021f4fed27fda5c1b39dc82f5d31a371258a9191169b25d53e25ebe9813d"
+    },
+    {
+      "original": "work/release-gates/full-k4YTWL/release-verification.json",
+      "retained": "docs/assets/travel-day-release-verification.json",
+      "sha256": "59d7dbd597b1bfe485a15d63c7d4af48a763128746c1bcb3cac0c521250eb869"
+    },
+    {
+      "original": "work/release-gates/full-k4YTWL/browser-guided/guided-trip-report.json",
+      "retained": "docs/assets/travel-day-current-guided-browser.json",
+      "sha256": "b3fed648e61c39c09e1d95dd6a0f782db46614ac5ccdf1a7fcf071349e0986ce"
+    },
+    {
+      "original": "work/release-gates/full-k4YTWL/browser-profile/guided-profile-report.json",
+      "retained": "docs/assets/travel-day-current-profile-browser.json",
+      "sha256": "cb3789991b7f8d476bd6b20873596da811026577a315ad1eda6ab7ebde05c3e1"
+    },
+    {
+      "original": "work/release-gates/full-k4YTWL/browser-sources/trip-source-preparation-report.json",
+      "retained": "docs/assets/travel-day-current-sources-browser.json",
+      "sha256": "577d19bec3c85906628f6b1b7c7e4e3755dd92bb325b7f8a1a321071f933a2d1"
+    },
+    {
+      "original": "work/release-gates/full-k4YTWL/browser-joint/easy-joint-report.json",
+      "retained": "docs/assets/travel-day-current-joint-browser.json",
+      "sha256": "fe249fa022b4dfa128ee3f3ede6d1010875e44154c29e88e63a878fea735ceec"
+    },
+    {
+      "original": "work/release-gates/full-k4YTWL/browser-fuel/easy-fuel-report.json",
+      "retained": "docs/assets/travel-day-current-fuel-browser.json",
+      "sha256": "c29d5a2a497f3b72e26c6140ababc4e7e603ffd84b825b413c8c94b8268dcfd8"
+    },
+    {
+      "original": "work/release-gates/full-k4YTWL/browser-ev/easy-ev-report.json",
+      "retained": "docs/assets/travel-day-current-ev-browser.json",
+      "sha256": "3efdc583e2859da019685f5ce74ac3993505733a21f1cb0e90f71e5fc481df46"
+    },
+    {
+      "original": "work/release-gates/full-k4YTWL/browser-google/google-venues-report.json",
+      "retained": "docs/assets/travel-day-current-google-browser.json",
+      "sha256": "4f36540e6c764e76e24613575532df2bff8b9541850871835748e9de6bb2e95d"
+    },
+    {
+      "original": "work/release-gates/full-k4YTWL/browser-change/trip-stop-change-verification.json",
+      "retained": "docs/assets/travel-day-current-change-browser.json",
+      "sha256": "57192a3c6946b101348536a50fd5c4f24661bde78f8b86ad5d1b4bc7a1af039f"
+    },
+    {
+      "original": "work/release-gates/full-k4YTWL/browser-recheck/trip-recheck-verification.json",
+      "retained": "docs/assets/travel-day-current-recheck-browser.json",
+      "sha256": "59baa2c6357cf8640af886dd40f09f38764e0a03e36763557ddee87a582ee7a5"
+    },
+    {
+      "original": "work/release-gates/full-k4YTWL/browser-timeline/trip-timeline-verification.json",
+      "retained": "docs/assets/travel-day-current-timeline-browser.json",
+      "sha256": "58bd70175bced8200a1ee9721b3fe0f5a255f78bea266d36108983e73f4a6988"
+    },
+    {
+      "original": "work/release-gates/full-k4YTWL/browser-interface/trip-interface-report.json",
+      "retained": "docs/assets/travel-day-current-interface-browser.json",
+      "sha256": "71d0450140be41323d53a4887e533dd93f626d4884a413601cb7a57028b1d3a9"
+    },
+    {
+      "original": "work/release-gates/full-k4YTWL/browser-navigation/navigation-phone-browser-report.json",
+      "retained": "docs/assets/travel-day-current-navigation-browser.json",
+      "sha256": "a3e9a30ecae80868e3a2eae3d3db2d434d00af45bf39765410ab2d6ad0754b08"
+    },
+    {
+      "original": "work/release-gates/full-k4YTWL/browser-navigation-accessibility/navigation-accessibility-report.json",
+      "retained": "docs/assets/travel-day-current-navigation-accessibility-browser.json",
+      "sha256": "90a682691e14bca1d5c14cc862d2f8ffce0cee5d1f235536a4d26678eef4f957"
+    },
+    {
+      "original": "work/release-gates/full-k4YTWL/browser-gps/gps-browser-report.json",
+      "retained": "docs/assets/travel-day-current-gps-browser.json",
+      "sha256": "613bed99569a362004233b6b348451214660814f850d62546e74c85a42b703bc"
+    },
+    {
+      "original": "work/release-gates/full-k4YTWL/browser-updates/app-updates-verification.json",
+      "retained": "docs/assets/travel-day-current-updates-browser.json",
+      "sha256": "91fb71f6e1f1d265bcade70c8de6747c4622a8ff319bbb9ed0c7f186e56585d0"
+    },
+    {
+      "original": "work/release-gates/full-k4YTWL/browser-storage-access/storage-access-browser-report.json",
+      "retained": "docs/assets/travel-day-current-storage-access-browser.json",
+      "sha256": "8712e2aaf22d115f4c06e6b701c8b76db0991862883c7d32e1ec82fa65982891"
+    },
+    {
+      "original": "work/release-gates/full-k4YTWL/browser-shell-coherence/shell-coherence-browser-report.json",
+      "retained": "docs/assets/travel-day-current-shell-coherence-browser.json",
+      "sha256": "b3382ca44a0cef079fc3a120b6c3b5dfbfef6f12b3fa9e77a762f0140f880a7c"
+    },
+    {
+      "original": "work/release-gates/full-k4YTWL/browser-sample-history/sample-storage-browser-report.json",
+      "retained": "docs/assets/travel-day-current-sample-history-browser.json",
+      "sha256": "be90d89d3dacf01eecd6d0d97b1cdd0a648830fae31c2c382b9f4d090d0351b0"
+    },
+    {
+      "original": "work/release-gates/full-k4YTWL/browser-saved-meal-policy/saved-meal-policy-report.json",
+      "retained": "docs/assets/travel-day-current-saved-meal-policy-browser.json",
+      "sha256": "fe3440656f7d2fda5e9c9ce7872b7208a9c45d5e180aa819aabd8f2d7c5fad28"
+    },
+    {
+      "original": "work/release-gates/full-k4YTWL/browser-road-history-integrity/road-history-integrity-browser-report.json",
+      "retained": "docs/assets/travel-day-current-road-history-integrity-browser.json",
+      "sha256": "812db40decc36688c90d37bbd39dc9c53f07e2271018a7613c1db498c6644716"
+    },
+    {
+      "original": "work/release-gates/full-k4YTWL/browser-planner-capacity/planner-capacity-report.json",
+      "retained": "docs/assets/travel-day-current-planner-capacity-browser.json",
+      "sha256": "228b13b375c9b41690090bcc52ca495791e9b8de2f316073c46e21a8301885ab"
+    },
+    {
+      "original": "work/release-gates/full-k4YTWL/browser-next-stop-context/next-stop-context-browser-report.json",
+      "retained": "docs/assets/travel-day-current-next-stop-context-browser.json",
+      "sha256": "0e611149385925f09c0427b38265db30b7958dbd7e8198b51871f29ffe1f65d2"
+    },
+    {
+      "original": "work/release-gates/full-k4YTWL/node-tests.log",
+      "retained": "docs/assets/travel-day-current-node-tests.log",
+      "sha256": "d25b9501a2bb2c3af93b66eb3019a383dbe3cadc0b118e6fde6eaacd1ffb8334"
+    },
+    {
+      "original": "work/release-gates/full-k4YTWL/lint.log",
+      "retained": "docs/assets/travel-day-current-lint.log",
+      "sha256": "db8082febd45c6ebc224a7bc6ccaa27dc5606c056f45d393a4796d9918972a16"
+    },
+    {
+      "original": "work/release-gates/full-k4YTWL/typecheck.log",
+      "retained": "docs/assets/travel-day-current-typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original": "work/release-gates/full-k4YTWL/build.log",
+      "retained": "docs/assets/travel-day-current-build.log",
+      "sha256": "de3fe5ab1dab2c3d2d8c4719ef777276482105f4ebbb1ecd8149dad98872e4f5"
+    },
+    {
+      "original": "work/release-gates/full-k4YTWL/browser-next-stop-context/next-stop-en-390-700-16.png",
+      "retained": "docs/assets/travel-day-current-next-stop-en390.png",
+      "sha256": "1609ee37ce673c0d95ed66b3a052733766ad75a8336db97467f023b30bea39b0"
+    },
+    {
+      "original": "work/release-gates/full-k4YTWL/browser-next-stop-context/next-stop-fr-320-620-20.png",
+      "retained": "docs/assets/travel-day-current-next-stop-fr320-large.png",
+      "sha256": "e5eedba17d0c25e6e32e6fd71bda29d9ec8b1a96cd607a5bc0a010e9c9685a11"
+    },
+    {
+      "original": "work/release-gates/full-k4YTWL/browser-saved-meal-policy/saved-open-routing-disclosure-en-390.png",
+      "retained": "docs/assets/travel-day-current-saved-open-en390.png",
+      "sha256": "259ea11fc9017cd9b65b8905c3bc9ead06e202f2da6b1b385548276fac9952ed"
+    }
+  ],
+  "currentReleaseReceipt": "docs/assets/travel-day-release-verification.json"
+}

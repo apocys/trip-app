@@ -20,3 +20,7 @@ docs/assets/continuity-road-unit-red.log whitespace=-blank-at-eol
 docs/assets/continuity-sample-unit-red.log whitespace=-blank-at-eol
 docs/assets/continuity-ticket-input-admission-red.log whitespace=-blank-at-eol
 docs/assets/continuity-validation-all-node-diagnostic.log whitespace=-blank-at-eol
+
+# Preserve these byte-exact TAP regression failures only.
+docs/assets/travel-day-timeline-expiry-red.log whitespace=-blank-at-eol
+docs/assets/travel-day-ui-red.log whitespace=-blank-at-eol

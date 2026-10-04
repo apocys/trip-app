@@ -1,0 +1,268 @@
+TAP version 13
+# Subtest: precise points reject coerced, out-of-range and injected URL inputs
+ok 1 - precise points reject coerced, out-of-range and injected URL inputs
+  ---
+  duration_ms: 1.114209
+  type: 'test'
+  ...
+# Subtest: IGN fixed-origin search maps valid candidates and caches successful responses
+ok 2 - IGN fixed-origin search maps valid candidates and caches successful responses
+  ---
+  duration_ms: 3.707791
+  type: 'test'
+  ...
+# Subtest: same-name IGN places retain reported locality and specific category for selection
+ok 3 - same-name IGN places retain reported locality and specific category for selection
+  ---
+  duration_ms: 0.681458
+  type: 'test'
+  ...
+# Subtest: IGN place context uses bounded reported text without coercion or invented locality
+ok 4 - IGN place context uses bounded reported text without coercion or invented locality
+  ---
+  duration_ms: 0.520459
+  type: 'test'
+  ...
+# Subtest: complete IGN address labels and identity remain unchanged
+ok 5 - complete IGN address labels and identity remain unchanged
+  ---
+  duration_ms: 0.665291
+  type: 'test'
+  ...
+# Subtest: provider coordinate text never becomes a stop or stay label
+ok 6 - provider coordinate text never becomes a stop or stay label
+  ---
+  duration_ms: 2.13275
+  type: 'test'
+  ...
+# Subtest: coordinate-only legacy labels fall back to the usable reported toponym
+ok 7 - coordinate-only legacy labels fall back to the usable reported toponym
+  ---
+  duration_ms: 0.344583
+  type: 'test'
+  ...
+# Subtest: ordinary and reverse labels never split a Unicode character at the boundary
+ok 8 - ordinary and reverse labels never split a Unicode character at the boundary
+  ---
+  duration_ms: 1.625542
+  type: 'test'
+  ...
+# Subtest: route preview preserves provider geometry and unknown money/traffic rather than demo prices
+ok 9 - route preview preserves provider geometry and unknown money/traffic rather than demo prices
+  ---
+  duration_ms: 0.73675
+  type: 'test'
+  ...
+# Subtest: coalesced searches do not duplicate upstream requests and all route instances share spacing lane
+ok 10 - coalesced searches do not duplicate upstream requests and all route instances share spacing lane
+  ---
+  duration_ms: 0.670708
+  type: 'test'
+  ...
+# Subtest: provider failure, malformed geometry, oversized stream, timeout and empty routes remain safe
+ok 11 - provider failure, malformed geometry, oversized stream, timeout and empty routes remain safe
+  ---
+  duration_ms: 6.693834
+  type: 'test'
+  ...
+# Subtest: disable switches never contact providers and stale route caches are not served on failure
+ok 12 - disable switches never contact providers and stale route caches are not served on failure
+  ---
+  duration_ms: 0.4985
+  type: 'test'
+  ...
+# Subtest: HTTP endpoints validate before invoking providers and reject cross-origin route submissions
+ok 13 - HTTP endpoints validate before invoking providers and reject cross-origin route submissions
+  ---
+  duration_ms: 30.601542
+  type: 'test'
+  ...
+# Subtest: saved road identity follows geometry when provider alternative order changes
+ok 14 - saved road identity follows geometry when provider alternative order changes
+  ---
+  duration_ms: 0.522166
+  type: 'test'
+  ...
+# Subtest: reverse lookup uses a fixed IGN address radius, caches by selected point and preserves nearest-address distinction
+ok 15 - reverse lookup uses a fixed IGN address radius, caches by selected point and preserves nearest-address distinction
+  ---
+  duration_ms: 0.289958
+  type: 'test'
+  ...
+# Subtest: HTTP reverse rejects unexpected, duplicate and coerced parameters without provider calls
+ok 16 - HTTP reverse rejects unexpected, duplicate and coerced parameters without provider calls
+  ---
+  duration_ms: 17.582292
+  type: 'test'
+  ...
+# Subtest: production routing permits configured operator HTTPS or explicitly private HTTP and excludes reference backends
+ok 17 - production routing permits configured operator HTTPS or explicitly private HTTP and excludes reference backends
+  ---
+  duration_ms: 0.6995
+  type: 'test'
+  ...
+# Subtest: TomTom routing requires operator flag, key and budget, with no automatic paid fallback
+ok 18 - TomTom routing requires operator flag, key and budget, with no automatic paid fallback
+  ---
+  duration_ms: 0.415625
+  type: 'test'
+  ...
+# Subtest: TomTom fixed-origin traffic-aware routes use server key and preserve geometry, times and unknown prices
+ok 19 - TomTom fixed-origin traffic-aware routes use server key and preserve geometry, times and unknown prices
+  ---
+  duration_ms: 0.67725
+  type: 'test'
+  ...
+# Subtest: TomTom coalescing and spacing reserve one request per attempt; exhausted budget never fetches
+ok 20 - TomTom coalescing and spacing reserve one request per attempt; exhausted budget never fetches
+  ---
+  duration_ms: 0.691167
+  type: 'test'
+  ...
+# Subtest: TomTom malformed/oversized/time-out responses leak no key, never invent prices and keep geometry identities
+ok 21 - TomTom malformed/oversized/time-out responses leak no key, never invent prices and keep geometry identities
+  ---
+  duration_ms: 8.690959
+  type: 'test'
+  ...
+# Subtest: optional ordered waypoints are bounded and validated like precise endpoints
+ok 22 - optional ordered waypoints are bounded and validated like precise endpoints
+  ---
+  duration_ms: 0.362209
+  type: 'test'
+  ...
+# Subtest: OSRM sends all stops in order and returns full geometry, per-leg metrics and all snapped road points
+ok 23 - OSRM sends all stops in order and returns full geometry, per-leg metrics and all snapped road points
+  ---
+  duration_ms: 0.368459
+  type: 'test'
+  ...
+# Subtest: waypoint cache keys distinguish order and coordinates, preserve current labels and reuse empty direct routes
+ok 24 - waypoint cache keys distinguish order and coordinates, preserve current labels and reuse empty direct routes
+  ---
+  duration_ms: 0.6725
+  type: 'test'
+  ...
+# Subtest: stop routes fail safely when provider legs or road snapping are missing, malformed or mismatched
+ok 25 - stop routes fail safely when provider legs or road snapping are missing, malformed or mismatched
+  ---
+  duration_ms: 2.345292
+  type: 'test'
+  ...
+# Subtest: TomTom ordered stops normalize leg summaries and use one budget reservation per provider attempt
+ok 26 - TomTom ordered stops normalize leg summaries and use one budget reservation per provider attempt
+  ---
+  duration_ms: 1.997167
+  type: 'test'
+  ...
+# Subtest: HTTP stop requests preserve ordered labels and reject invalid waypoints before invoking routing
+ok 27 - HTTP stop requests preserve ordered labels and reject invalid waypoints before invoking routing
+  ---
+  duration_ms: 8.920292
+  type: 'test'
+  ...
+# Subtest: paid providers default to zero; positive caps require an explicitly initialized private ledger
+ok 28 - paid providers default to zero; positive caps require an explicitly initialized private ledger
+  ---
+  duration_ms: 30.6915
+  type: 'test'
+  ...
+# Subtest: attempt reservations survive restart, enforce independent caps and store no request or credential data
+ok 29 - attempt reservations survive restart, enforce independent caps and store no request or credential data
+  ---
+  duration_ms: 86.449834
+  type: 'test'
+  ...
+# Subtest: UTC rollover resets only the right period; clock rollback cannot restore spent budget
+ok 30 - UTC rollover resets only the right period; clock rollback cannot restore spent budget
+  ---
+  duration_ms: 79.685291
+  type: 'test'
+  ...
+# Subtest: invalid caps and clocks fail closed without modifying valid state
+ok 31 - invalid caps and clocks fail closed without modifying valid state
+  ---
+  duration_ms: 46.196625
+  type: 'test'
+  ...
+# Subtest: corrupt, oversized, nonprivate, unwritable, linked and unsupported ledgers deny all reservations
+ok 32 - corrupt, oversized, nonprivate, unwritable, linked and unsupported ledgers deny all reservations
+  ---
+  duration_ms: 26.732833
+  type: 'test'
+  ...
+# Subtest: an existing active or stale lock is never reclaimed, and waiting is bounded
+ok 33 - an existing active or stale lock is never reclaimed, and waiting is bounded
+  ---
+  duration_ms: 1513.185917
+  type: 'test'
+  ...
+# Subtest: concurrent independent provider-budget instances never overspend or lose committed reservations
+ok 34 - concurrent independent provider-budget instances never overspend or lose committed reservations
+  ---
+  duration_ms: 195.291
+  type: 'test'
+  ...
+# Subtest: separate Node processes serialize durable ledger writes on one host
+ok 35 - separate Node processes serialize durable ledger writes on one host
+  ---
+  duration_ms: 147.112041
+  type: 'test'
+  ...
+# Subtest: restaurant allowance is shared across separate Node processes on one host
+ok 36 - restaurant allowance is shared across separate Node processes on one host
+  ---
+  duration_ms: 119.189125
+  type: 'test'
+  ...
+# Subtest: saved-point route recheck with zero paid caps never dispatches or changes the private ledger
+ok 37 - saved-point route recheck with zero paid caps never dispatches or changes the private ledger
+  ---
+  duration_ms: 37.54075
+  type: 'test'
+  ...
+# Subtest: saved-point route recheck cannot create a missing production budget ledger or dispatch
+ok 38 - saved-point route recheck cannot create a missing production budget ledger or dispatch
+  ---
+  duration_ms: 11.67525
+  type: 'test'
+  ...
+# Subtest: one fresh saved-point recheck durably spends before dispatch; cached same points do not spend again
+ok 39 - one fresh saved-point recheck durably spends before dispatch; cached same points do not spend again
+  ---
+  duration_ms: 46.054042
+  type: 'test'
+  ...
+# Subtest: expired saved-route cache cannot bypass spent caps; a new provider instance keeps the durable cap
+ok 40 - expired saved-route cache cannot bypass spent caps; a new provider instance keeps the durable cap
+  ---
+  duration_ms: 56.762875
+  type: 'test'
+  ...
+# Subtest: failed saved-route supplier attempt remains charged and later recheck cannot dispatch at the cap
+ok 41 - failed saved-route supplier attempt remains charged and later recheck cannot dispatch at the cap
+  ---
+  duration_ms: 42.767875
+  type: 'test'
+  ...
+# Subtest: real saved-route dispatch records only UTC counters, without private places, coordinates or supplier key
+ok 42 - real saved-route dispatch records only UTC counters, without private places, coordinates or supplier key
+  ---
+  duration_ms: 27.729167
+  type: 'test'
+  ...
+# Subtest: configured OSRM saved-route recheck still dispatches with zero paid caps; it is outside the paid catalog ledger
+ok 43 - configured OSRM saved-route recheck still dispatches with zero paid caps; it is outside the paid catalog ledger
+  ---
+  duration_ms: 20.521042
+  type: 'test'
+  ...
+1..43
+# tests 43
+# suites 0
+# pass 43
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2283.665291

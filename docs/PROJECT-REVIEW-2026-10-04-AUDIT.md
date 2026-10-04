@@ -1,6 +1,6 @@
 # Miloroute project audit — 4 October 2026, refreshed checkpoint
 
-**Subsequent continuity delivery:** [implementation and current acceptance](TRIP-CONTINUITY.md) supersede the unresolved A11/A40/A47 implementation observations below; A46 is now partial. The [current roadmap](EXPERIENCE-ROADMAP.md) tracks 35 open, three partial and nine controlled scopes. The [full frozen gate](assets/continuity-release-verification.json) passes 2,348 tests and 366 groups/21 suites. This review and its raw source snapshot remain historical and unchanged in scope. All manual release gates remain open.
+**Subsequent controlled delivery:** [Continuity](TRIP-CONTINUITY.md) and [travel-day context](TRAVEL-DAY-CONTEXT.md) supersede the unresolved A11/A35/A40/A42/A46/A47 implementation observations below. The [current roadmap](EXPERIENCE-ROADMAP.md) tracks 34 open, A08 partial and 12 controlled scopes. [The current frozen gate](assets/travel-day-release-verification.json) passes 2,367 tests and 389 groups/22 suites. This review and raw snapshot remain historical; all manual release gates remain open.
 
 **The direction is right: help travellers choose useful pauses, meals, energy stops and stays, then hand driving to established navigation apps. The product is not yet proven simple enough or ready for a public trip recommendation.** The strongest next investment is reliable continuity and a clear complete journey, followed by authentic supply. More map SDKs, badges or animations will not close those gaps.
 

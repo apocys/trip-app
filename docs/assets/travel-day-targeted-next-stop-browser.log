@@ -1,0 +1,21 @@
+PASS Actual assessed Apply shows the chosen stay, declared night, independent contacts and exact planned arrival
+PASS Reached confirmation, Cancel and Undo keep keyboard focus and fixed planned clocks
+PASS Main-card keyboard Undo returns focus to Navigate when its action disappears
+PASS Reservation metadata edits preserve the exact journey and manual progress
+PASS Incomplete declared departure revokes arrival instead of borrowing the previous assessment
+PASS en 320×700 font 16: compact address/context and reachable independent contacts
+PASS en 390×700 font 16: compact address/context and reachable independent contacts
+PASS en 320×620 font 20: compact address/context and reachable independent contacts
+PASS fr 320×700 font 16: compact address/context and reachable independent contacts
+PASS fr 390×700 font 16: compact address/context and reachable independent contacts
+PASS fr 320×620 font 20: compact address/context and reachable independent contacts
+PASS Expiry while the navigation modal is open revokes clocks without hiding selected contacts
+PASS Offline saved Open en both preserves independent contact availability and unknown timing
+PASS Offline saved Open en phone preserves independent contact availability and unknown timing
+PASS Offline saved Open en source preserves independent contact availability and unknown timing
+PASS Offline saved Open en neither preserves independent contact availability and unknown timing
+PASS Offline saved Open fr both preserves independent contact availability and unknown timing
+PASS Offline saved Open fr phone preserves independent contact availability and unknown timing
+PASS Offline saved Open fr source preserves independent contact availability and unknown timing
+PASS Offline saved Open fr neither preserves independent contact availability and unknown timing
+PASS Frozen source, no automatic GPS or unexpected suppliers

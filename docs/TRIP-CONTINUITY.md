@@ -1,5 +1,7 @@
 # Trip continuity: safe history, local meal policy and honest retries
 
+**Later controlled delivery:** [Travel-day context and current source-bound acceptance](TRAVEL-DAY-CONTEXT.md) add planned arrival, stay/contact context, safe keyboard progress and disclosed saved routing. The [current roadmap](EXPERIENCE-ROADMAP.md) owns current status; original receipts below keep their scopes. Signed receiving-app and production acceptance remain open.
+
 This stage keeps a traveller's current trip and declarations usable when storage or searches fail. It adds no booking authority, traffic feed, live availability or production deployment.
 
 ## Visible behavior

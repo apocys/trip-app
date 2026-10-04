@@ -1,0 +1,148 @@
+TAP version 13
+# Subtest: canonical next stop publishes declared estimated arrival and independent public contacts without mutation or coordinates
+ok 1 - canonical next stop publishes declared estimated arrival and independent public contacts without mutation or coordinates
+  ---
+  duration_ms: 31.29225
+  type: 'test'
+  ...
+# Subtest: next-day resume and destination keep planned chronology rather than rebasing to reached time
+ok 2 - next-day resume and destination keep planned chronology rather than rebasing to reached time
+  ---
+  duration_ms: 8.276458
+  type: 'test'
+  ...
+# Subtest: retained/offline/expired/unknown and mismatched context never borrow a planned clock
+ok 3 - retained/offline/expired/unknown and mismatched context never borrow a planned clock
+  ---
+  duration_ms: 5.730084
+  type: 'test'
+  ...
+# Subtest: partial earlier declarations never infer downstream arrival, but an admitted first arrival can remain
+ok 4 - partial earlier declarations never infer downstream arrival, but an admitted first arrival can remain
+  ---
+  duration_ms: 1.196792
+  type: 'test'
+  ...
+# Subtest: contact and user-reported reservation changes preserve progress identity and are presented independently of clocks
+ok 5 - contact and user-reported reservation changes preserve progress identity and are presented independently of clocks
+  ---
+  duration_ms: 2.139208
+  type: 'test'
+  ...
+# Subtest: unsafe contacts cannot be rendered and detached or malformed navigation contexts fail safely
+ok 6 - unsafe contacts cannot be rendered and detached or malformed navigation contexts fail safely
+  ---
+  duration_ms: 0.764417
+  type: 'test'
+  ...
+# Subtest: EN/FR compact context distinguishes declared zone, user-reported reservations and safe independent links
+ok 7 - EN/FR compact context distinguishes declared zone, user-reported reservations and safe independent links
+  ---
+  duration_ms: 8.0215
+  type: 'test'
+  ...
+# Subtest: main card Undo retains keyboard focus and falls back to Navigate when Undo disappears
+ok 8 - main card Undo retains keyboard focus and falls back to Navigate when Undo disappears
+  ---
+  duration_ms: 2.530542
+  type: 'test'
+  ...
+# Subtest: arrival expiry refreshes an open card/dialog without calls, coordinates, progress changes or abandoned timers
+ok 9 - arrival expiry refreshes an open card/dialog without calls, coordinates, progress changes or abandoned timers
+  ---
+  duration_ms: 2.721
+  type: 'test'
+  ...
+# Subtest: ambiguous DST departure, detached road result and unknown overnight dates never invent arrival or nights
+ok 10 - ambiguous DST departure, detached road result and unknown overnight dates never invent arrival or nights
+  ---
+  duration_ms: 6.529167
+  type: 'test'
+  ...
+# Subtest: a retained old contact action cannot launch the previous place after the current itinerary changes
+ok 11 - a retained old contact action cannot launch the previous place after the current itinerary changes
+  ---
+  duration_ms: 1.170208
+  type: 'test'
+  ...
+# Subtest: chosen multiday trip preserves exact ordered legs/stops with next morning restart and distinct local dates
+ok 12 - chosen multiday trip preserves exact ordered legs/stops with next morning restart and distinct local dates
+  ---
+  duration_ms: 30.247084
+  type: 'test'
+  ...
+# Subtest: missing earlier pause blocks later dates/clocks even with a declared next morning hotel departure
+ok 13 - missing earlier pause blocks later dates/clocks even with a declared next morning hotel departure
+  ---
+  duration_ms: 0.840334
+  type: 'test'
+  ...
+# Subtest: expired, historical, offline, future source, changed points/order and selected road cannot publish clocks or leg metrics
+ok 14 - expired, historical, offline, future source, changed points/order and selected road cannot publish clocks or leg metrics
+  ---
+  duration_ms: 1.395834
+  type: 'test'
+  ...
+# Subtest: meal/energy annotations bind exact stop, kind and one required offer without implying price or availability
+ok 15 - meal/energy annotations bind exact stop, kind and one required offer without implying price or availability
+  ---
+  duration_ms: 4.773583
+  type: 'test'
+  ...
+# Subtest: admitted waiting is preserved only for a matching unexpired normalized timetable; drift falls back to declared time
+ok 16 - admitted waiting is preserved only for a matching unexpired normalized timetable; drift falls back to declared time
+  ---
+  duration_ms: 12.541
+  type: 'test'
+  ...
+# Subtest: local midnight/DST arithmetic uses the declared zone and ambiguous departure produces undated rows
+ok 17 - local midnight/DST arithmetic uses the declared zone and ambiguous departure produces undated rows
+  ---
+  duration_ms: 4.823292
+  type: 'test'
+  ...
+# Subtest: timeline actions recheck current exact ID, delegate only, and detached or removed controls cannot change a trip
+ok 18 - timeline actions recheck current exact ID, delegate only, and detached or removed controls cannot change a trip
+  ---
+  duration_ms: 1.132667
+  type: 'test'
+  ...
+# Subtest: direct roads reuse admitted total metrics when the provider omits individual legs, and malformed totals never publish them
+ok 19 - direct roads reuse admitted total metrics when the provider omits individual legs, and malformed totals never publish them
+  ---
+  duration_ms: 8.894792
+  type: 'test'
+  ...
+# Subtest: a hotel with a single required declared charge shows both purposes without a price or availability claim
+ok 20 - a hotel with a single required declared charge shows both purposes without a price or availability claim
+  ---
+  duration_ms: 0.517125
+  type: 'test'
+  ...
+# Subtest: a retained assessed timetable keeps its admitted exact driving legs at the extra-unit source rounding boundary
+ok 21 - a retained assessed timetable keeps its admitted exact driving legs at the extra-unit source rounding boundary
+  ---
+  duration_ms: 1.283917
+  type: 'test'
+  ...
+# Subtest: timeline rerender retains the exact focused toolbar action instead of redirecting it to timing
+ok 22 - timeline rerender retains the exact focused toolbar action instead of redirecting it to timing
+  ---
+  duration_ms: 0.491958
+  type: 'test'
+  ...
+# Subtest: expired assessed timing falls back to declarations and retains the next live road expiry
+ok 23 - expired assessed timing falls back to declarations and retains the next live road expiry
+  ---
+  duration_ms: 0.698792
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 121.622583

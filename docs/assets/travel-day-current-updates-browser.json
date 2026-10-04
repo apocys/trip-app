@@ -1,0 +1,218 @@
+{
+  "status": "passed",
+  "baseline": null,
+  "checks": [
+    {
+      "name": "First installation stays quiet",
+      "result": "pass",
+      "evidence": "Actual first worker installs/activates without claiming or reloading the network document; the next explicit reload adopts the coherent shell."
+    },
+    {
+      "name": "Installed update waits without reloading or changing an unsaved trip",
+      "result": "pass",
+      "evidence": "Only the temporary worker cache/version name changed. Raw precise input and vehicle/driving declarations, focus and navigation count remain unchanged."
+    },
+    {
+      "name": "Waiting banner EN/FR320/390 is touch-sized and keeps trip fields",
+      "result": "pass",
+      "evidence": "Four actual views fit the viewport with44px minimum target; clicking provides close-all-tabs instructions only."
+    },
+    {
+      "name": "Late second tab observes waiting and keeps the old worker active",
+      "result": "pass",
+      "evidence": "Closing one of two controlled app pages does not activate the update."
+    },
+    {
+      "name": "Closing every app tab activates the waiting release",
+      "result": "pass",
+      "evidence": "The new page uses the updated shell; old cache removal follows actual activation, with no pending badge."
+    },
+    {
+      "name": "Activated public shell and update observer work offline",
+      "result": "pass",
+      "evidence": "Actual CacheStorage includes the new module and excludes API/data responses; offline reload keeps a usable app."
+    },
+    {
+      "name": "A failed shell installation preserves the active client/cache",
+      "result": "pass",
+      "evidence": "A real worker/manifest path-count mismatch rejects the candidate before caching; the installing worker becomes redundant and the working release survives."
+    },
+    {
+      "name": "Unexpected external activation cannot trigger an automatic app reload",
+      "result": "pass",
+      "evidence": "TEST ONLY DevTools worker evaluation invokes skipWaiting; genuine controllerchange preserves unsaved fields and focus. Browser skipWaiting can replace an existing controller even without claim; product code performs no such activation."
+    },
+    {
+      "name": "A running legacy app receives the current release without reloading",
+      "result": "pass",
+      "evidence": "Actual fc1d0d2 app/worker, including its live automatic-reload handler, preserves precise unsaved fields, declarations, focus and navigation while the current worker waits. Closing all legacy tabs activates current app.js with bytes equal to frozen source and the new observer available."
+    },
+    {
+      "name": "Native back/forward restoration resynchronizes a waiting update",
+      "result": "pass",
+      "evidence": "Native hidden freeze/resume and two genuine persisted pageshow restorations retain the same document, precise unsaved trip fields and focus. A worker installed while the app was cached remains waiting; the restored observer reports it without activation or extra navigation."
+    }
+  ],
+  "screenshots": [
+    "app-update-en-320.png",
+    "app-update-en-390.png",
+    "app-update-fr-320.png",
+    "app-update-fr-390.png"
+  ],
+  "touchChecks": [
+    {
+      "language": "en",
+      "viewportWidth": 320,
+      "width": 320,
+      "height": 44
+    },
+    {
+      "language": "en",
+      "viewportWidth": 390,
+      "width": 390,
+      "height": 44
+    },
+    {
+      "language": "fr",
+      "viewportWidth": 320,
+      "width": 320,
+      "height": 44
+    },
+    {
+      "language": "fr",
+      "viewportWidth": 390,
+      "width": 390,
+      "height": 44
+    }
+  ],
+  "restorationEvidence": [
+    {
+      "stage": "history-return-before-update",
+      "token": 0.3983688695703329,
+      "events": [
+        {
+          "name": "pageshow",
+          "persisted": false
+        },
+        {
+          "name": "pagehide",
+          "persisted": true
+        },
+        {
+          "name": "visibilitychange",
+          "hidden": true
+        },
+        {
+          "name": "freeze",
+          "hidden": true
+        },
+        {
+          "name": "resume",
+          "hidden": true
+        },
+        {
+          "name": "visibilitychange",
+          "hidden": false
+        },
+        {
+          "name": "pageshow",
+          "persisted": true
+        }
+      ],
+      "notRestoredReasons": "null",
+      "cdpNotRestored": []
+    },
+    {
+      "stage": "history-return-with-waiting-update",
+      "token": 0.3983688695703329,
+      "events": [
+        {
+          "name": "pageshow",
+          "persisted": false
+        },
+        {
+          "name": "pagehide",
+          "persisted": true
+        },
+        {
+          "name": "visibilitychange",
+          "hidden": true
+        },
+        {
+          "name": "freeze",
+          "hidden": true
+        },
+        {
+          "name": "resume",
+          "hidden": true
+        },
+        {
+          "name": "visibilitychange",
+          "hidden": false
+        },
+        {
+          "name": "pageshow",
+          "persisted": true
+        },
+        {
+          "name": "pagehide",
+          "persisted": true
+        },
+        {
+          "name": "visibilitychange",
+          "hidden": true
+        },
+        {
+          "name": "freeze",
+          "hidden": true
+        },
+        {
+          "name": "resume",
+          "hidden": true
+        },
+        {
+          "name": "visibilitychange",
+          "hidden": false
+        },
+        {
+          "name": "pageshow",
+          "persisted": true
+        }
+      ],
+      "notRestoredReasons": "null",
+      "cdpNotRestored": []
+    }
+  ],
+  "sourceHashes": {
+    "public/app-updates.mjs": "db8a5eb80a34859e9a98e4024128dd844a06b46011792616ddd434c8da52a966",
+    "public/app.js": "3979b4f72e7225c570e06e291da221d9e4bb91ed74c6488131d43042ae671f4c",
+    "public/sw.js": "2583ecbf608889508be4f714430fdf4e2596dbc2c383206ade221426ece298eb",
+    "public/index.html": "ffca8743befa9a8b0638c0478f44d7c660230a9a0dc03d7281387a521032030b",
+    "public/app-shell.css": "158e4329219ce94e1b27d7a451469687491a1bff426484b088b3391b2844fb97",
+    "public/shell-i18n.mjs": "ca9d209d5378bc4122d5e1032b385cb09cbbcb6a3f923d06c0f59b69a280fe21",
+    "scripts/app-updates-browser-check.mjs": "75c452bfbb5591c2e7c700a6ba21d3f0e5219562eb196920587ad8daa9172c68",
+    "server/app.mjs": "3093e75ee25195a06aac0ac22574c828982af4e4ef8cdb238f670f76f7d7e0b3",
+    "public/shell-manifest.json": "2a224b85dbb28f57c0d67131bf07a2bd4248168f306735ae62ac22b5bfe93f34",
+    "scripts/shell-release-lib.mjs": "99c10a2069ea9033e457f8610f7c3f620cbe9480ee491552490e4dbab34ecd25"
+  },
+  "temporaryWorkerVersions": {
+    "initial": "miloroute-shell-qa-1791120935760-initial",
+    "waiting": "miloroute-shell-qa-1791120935760-waiting",
+    "failed": "miloroute-shell-qa-1791120935760-failed",
+    "forced": "miloroute-shell-qa-1791120935760-forced",
+    "legacyInitial": "miloroute-shell-qa-1791120935760-legacy-initial",
+    "legacyCurrent": "miloroute-shell-qa-1791120935760-legacy-current",
+    "restored": "miloroute-shell-qa-1791120935760-restored"
+  },
+  "realSourceCache": "miloroute-shell-v133-2a224b85dbb28f57c0d67131bf07a2bd4248168f306735ae62ac22b5bfe93f34",
+  "temporarySourceSwSha256": "2583ecbf608889508be4f714430fdf4e2596dbc2c383206ade221426ece298eb",
+  "providerCalls": 12,
+  "unexpectedDeviceCalls": 0,
+  "externalRequestsBlocked": 540,
+  "actualInstalledWorkers": true,
+  "nativeLifecycleBrowser": {
+    "version": "154.0.8037.95",
+    "executable": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+  },
+  "productionDeployment": false
+}

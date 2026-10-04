@@ -1,5 +1,7 @@
 # Navigate one stop at a time
 
+**Later controlled delivery:** [Travel-day context and current source-bound acceptance](TRAVEL-DAY-CONTEXT.md) add planned arrival, stay/contact context, safe keyboard progress and disclosed saved routing. The [current roadmap](EXPERIENCE-ROADMAP.md) owns current status; original receipts below keep their scopes. Signed receiving-app and production acceptance remain open.
+
 This R17 stage makes the **next stop** the primary navigation action. Miloroute keeps the itinerary and delegates driving to the chosen map app. Live traffic, receiving-app acceptance and signed physical releases remain separate gates.
 
 ## Traveller flow

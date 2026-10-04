@@ -73,3 +73,11 @@ test('timeline rerender retains the exact focused toolbar action instead of redi
  }
  globalThis.document=oldDocument;
 });
+
+test('expired assessed timing falls back to declarations and retains the next live road expiry',()=>{
+ const input=fixture(),roadExpiry=Date.parse(input.snapshot.result.quoteExpiresAt);
+ input.assessment={provenance:'assessed',expiresAt:now-1,timetable:assessTripSchedule(input.snapshot.result.routes[0],input.stops,input.schedule,{departureDate:input.departureDate})};
+ const model=projectTripTimeline(input);
+ assert.equal(model.source,'estimated');assert.ok(rows(model).some(row=>row.instant));assert.equal(model.expiresAt,roadExpiry);
+ input.now=roadExpiry;const expired=projectTripTimeline(input);assert.equal(expired.expiresAt,null);assert.ok(rows(expired).every(row=>row.instant===null));
+});

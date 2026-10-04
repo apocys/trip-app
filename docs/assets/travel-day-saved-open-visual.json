@@ -1,0 +1,18 @@
+{
+  "score": 96,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "One short routing disclosure sits above the existing compact Open action.",
+    "The final capture waits for transient feedback to finish; Open is fully visible and unobstructed."
+  ],
+  "suggestions": [],
+  "reasoning": "The actual 390px served Saved screen retains the established green map-and-sheet design and readable human place labels. The suite confirms a 44px Open target and a successful center hit probe.",
+  "reference_images": [
+    "docs/assets/storage-resilience-storage-getter-en.png"
+  ],
+  "generated_screenshot": "work/release-gates/full-k4YTWL/browser-saved-meal-policy/saved-open-routing-disclosure-en-390.png",
+  "threshold": 90,
+  "threshold_pass": true,
+  "next_actions": []
+}

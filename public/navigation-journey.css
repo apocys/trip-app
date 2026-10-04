@@ -22,3 +22,7 @@
  html[data-large-text=true] .navigation-next .navigation-button-row>.secondary-button{flex-basis:100%}
  html[data-large-text=true] .navigation-next-dialog{max-height:calc(100dvh - 24px);overflow-y:auto;scroll-padding:16px;overflow-wrap:anywhere}
 }
+.navigation-stop-context{margin:10px 0;color:var(--ink)}
+.navigation-context-row{display:flex;align-items:flex-start;gap:7px;margin:7px 0;font-size:12px;line-height:1.5;overflow-wrap:anywhere}.navigation-context-row>svg{width:17px;height:17px;flex-shrink:0;margin-top:1px;color:var(--green)}.navigation-context-row span{min-width:0}.navigation-context-row small{display:block;color:var(--muted);font-size:11px;line-height:1.5}
+.navigation-contact-row{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}.navigation-contact-row .secondary-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;font-size:12px;text-decoration:none}.navigation-contact-row svg{width:16px;height:16px;flex-shrink:0}
+@media(max-width:800px){html[data-large-text=true] .navigation-contact-row>*{flex:1 0 100%;width:100%}}

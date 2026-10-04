@@ -1,0 +1,450 @@
+{
+  "status": "pass",
+  "checkedAt": "2026-10-04T13:17:48.522Z",
+  "testOnly": true,
+  "scope": "Actual served private assessed Apply, Stop details reservation declaration, manual navigation progression, EN/FR phone/large-text modal, timer expiry and canonical offline saved contact variants. Synthetic suppliers; no authentic booking, GPS, signed device, receiving map application or production acceptance.",
+  "checks": [
+    {
+      "name": "Actual assessed Apply shows the chosen stay, declared night, independent contacts and exact planned arrival",
+      "result": "pass",
+      "evidence": "Actual private itinerary generation/review/Apply; visible arrival agrees with the independent trip timeline and retains Europe/Paris and no-live-traffic qualification. Exact canonical Google destination, no supplier work on opening."
+    },
+    {
+      "name": "Reached confirmation, Cancel and Undo keep keyboard focus and fixed planned clocks",
+      "result": "pass",
+      "evidence": "No inferred arrival or rebase to current time; only explicit confirmation advances one place. Cancel returns focus to Reached, confirmed/undone transitions focus the actual launch action."
+    },
+    {
+      "name": "Main-card keyboard Undo returns focus to Navigate when its action disappears",
+      "result": "pass",
+      "evidence": "Actual main-card Undo keyboard activation after explicit reached declaration; human next stay and planned clock survive, no supplier or inferred location."
+    },
+    {
+      "name": "Reservation metadata edits preserve the exact journey and manual progress",
+      "result": "pass",
+      "evidence": "Actual Stop details reservation checkbox reports the traveller declaration, does not certify booking, reroute, rebase clocks or reset already-reached count. Undo restores that same stay."
+    },
+    {
+      "name": "Incomplete declared departure revokes arrival instead of borrowing the previous assessment",
+      "result": "pass",
+      "evidence": "Actual timing field cleared/restored; unknown context matches the timetable declaration boundary and no automatic route, discovery or live ETA is invented."
+    },
+    {
+      "name": "en 320×700 font 16: compact address/context and reachable independent contacts",
+      "result": "pass",
+      "evidence": "Actual full-app modal, human address and declared stay state; 44px controls, contact hit probe, internal vertical scrolling and no horizontal document overflow."
+    },
+    {
+      "name": "en 390×700 font 16: compact address/context and reachable independent contacts",
+      "result": "pass",
+      "evidence": "Actual full-app modal, human address and declared stay state; 44px controls, contact hit probe, internal vertical scrolling and no horizontal document overflow."
+    },
+    {
+      "name": "en 320×620 font 20: compact address/context and reachable independent contacts",
+      "result": "pass",
+      "evidence": "Actual full-app modal, human address and declared stay state; 44px controls, contact hit probe, internal vertical scrolling and no horizontal document overflow."
+    },
+    {
+      "name": "fr 320×700 font 16: compact address/context and reachable independent contacts",
+      "result": "pass",
+      "evidence": "Actual full-app modal, human address and declared stay state; 44px controls, contact hit probe, internal vertical scrolling and no horizontal document overflow."
+    },
+    {
+      "name": "fr 390×700 font 16: compact address/context and reachable independent contacts",
+      "result": "pass",
+      "evidence": "Actual full-app modal, human address and declared stay state; 44px controls, contact hit probe, internal vertical scrolling and no horizontal document overflow."
+    },
+    {
+      "name": "fr 320×620 font 20: compact address/context and reachable independent contacts",
+      "result": "pass",
+      "evidence": "Actual full-app modal, human address and declared stay state; 44px controls, contact hit probe, internal vertical scrolling and no horizontal document overflow."
+    },
+    {
+      "name": "Expiry while the navigation modal is open revokes clocks without hiding selected contacts",
+      "result": "pass",
+      "evidence": "Browser clock advances past the actual assessment/road deadline; existing expiry timer rerenders unknown instead of retaining a stale planned arrival. No automatic supplier request."
+    },
+    {
+      "name": "Offline saved Open en both preserves independent contact availability and unknown timing",
+      "result": "pass",
+      "evidence": "Derived TEST ONLY persisted snapshot changes only contact fields, opens through the actual Saved UI; no in-memory application state injection, road/discovery call or fabricated contact. Missing both contacts opens exact existing Stop details."
+    },
+    {
+      "name": "Offline saved Open en phone preserves independent contact availability and unknown timing",
+      "result": "pass",
+      "evidence": "Derived TEST ONLY persisted snapshot changes only contact fields, opens through the actual Saved UI; no in-memory application state injection, road/discovery call or fabricated contact. Missing both contacts opens exact existing Stop details."
+    },
+    {
+      "name": "Offline saved Open en source preserves independent contact availability and unknown timing",
+      "result": "pass",
+      "evidence": "Derived TEST ONLY persisted snapshot changes only contact fields, opens through the actual Saved UI; no in-memory application state injection, road/discovery call or fabricated contact. Missing both contacts opens exact existing Stop details."
+    },
+    {
+      "name": "Offline saved Open en neither preserves independent contact availability and unknown timing",
+      "result": "pass",
+      "evidence": "Derived TEST ONLY persisted snapshot changes only contact fields, opens through the actual Saved UI; no in-memory application state injection, road/discovery call or fabricated contact. Missing both contacts opens exact existing Stop details."
+    },
+    {
+      "name": "Offline saved Open fr both preserves independent contact availability and unknown timing",
+      "result": "pass",
+      "evidence": "Derived TEST ONLY persisted snapshot changes only contact fields, opens through the actual Saved UI; no in-memory application state injection, road/discovery call or fabricated contact. Missing both contacts opens exact existing Stop details."
+    },
+    {
+      "name": "Offline saved Open fr phone preserves independent contact availability and unknown timing",
+      "result": "pass",
+      "evidence": "Derived TEST ONLY persisted snapshot changes only contact fields, opens through the actual Saved UI; no in-memory application state injection, road/discovery call or fabricated contact. Missing both contacts opens exact existing Stop details."
+    },
+    {
+      "name": "Offline saved Open fr source preserves independent contact availability and unknown timing",
+      "result": "pass",
+      "evidence": "Derived TEST ONLY persisted snapshot changes only contact fields, opens through the actual Saved UI; no in-memory application state injection, road/discovery call or fabricated contact. Missing both contacts opens exact existing Stop details."
+    },
+    {
+      "name": "Offline saved Open fr neither preserves independent contact availability and unknown timing",
+      "result": "pass",
+      "evidence": "Derived TEST ONLY persisted snapshot changes only contact fields, opens through the actual Saved UI; no in-memory application state injection, road/discovery call or fabricated contact. Missing both contacts opens exact existing Stop details."
+    },
+    {
+      "name": "Frozen source, no automatic GPS or unexpected suppliers",
+      "result": "pass",
+      "evidence": "Source hashes before/after agree; all synthetic provider calls are recorded, external requests blocked and no receiving app launched."
+    }
+  ],
+  "screenshots": [
+    "next-stop-en-320-700-16.png",
+    "next-stop-en-390-700-16.png",
+    "next-stop-en-320-620-20.png",
+    "next-stop-fr-320-700-16.png",
+    "next-stop-fr-390-700-16.png",
+    "next-stop-fr-320-620-20.png",
+    "next-stop-saved-en-both.png",
+    "next-stop-saved-en-phone.png",
+    "next-stop-saved-en-source.png",
+    "next-stop-saved-en-neither.png",
+    "next-stop-saved-fr-both.png",
+    "next-stop-saved-fr-phone.png",
+    "next-stop-saved-fr-source.png",
+    "next-stop-saved-fr-neither.png"
+  ],
+  "mobileVisibility": [
+    {
+      "language": "en",
+      "width": 320,
+      "height": 700,
+      "fontSize": 16,
+      "sizes": [
+        {
+          "width": 79.171875,
+          "height": 44
+        },
+        {
+          "width": 118.09375,
+          "height": 44
+        },
+        {
+          "width": 114,
+          "height": 51
+        },
+        {
+          "width": 114,
+          "height": 51
+        },
+        {
+          "width": 114,
+          "height": 51
+        },
+        {
+          "width": 114,
+          "height": 51
+        },
+        {
+          "width": 236,
+          "height": 48
+        },
+        {
+          "width": 114.5,
+          "height": 96
+        }
+      ],
+      "contact": {
+        "top": 271.84375,
+        "bottom": 315.84375,
+        "height": 44,
+        "visible": true
+      }
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "height": 700,
+      "fontSize": 16,
+      "sizes": [
+        {
+          "width": 79.171875,
+          "height": 44
+        },
+        {
+          "width": 118.09375,
+          "height": 44
+        },
+        {
+          "width": 149,
+          "height": 48
+        },
+        {
+          "width": 149,
+          "height": 48
+        },
+        {
+          "width": 149,
+          "height": 48
+        },
+        {
+          "width": 149,
+          "height": 48
+        },
+        {
+          "width": 306,
+          "height": 48
+        },
+        {
+          "width": 149.5,
+          "height": 60
+        }
+      ],
+      "contact": {
+        "top": 256.796875,
+        "bottom": 300.796875,
+        "height": 44,
+        "visible": true
+      }
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "height": 620,
+      "fontSize": 20,
+      "sizes": [
+        {
+          "width": 79.171875,
+          "height": 44
+        },
+        {
+          "width": 118.09375,
+          "height": 44
+        },
+        {
+          "width": 114,
+          "height": 51
+        },
+        {
+          "width": 114,
+          "height": 51
+        },
+        {
+          "width": 114,
+          "height": 51
+        },
+        {
+          "width": 114,
+          "height": 51
+        },
+        {
+          "width": 236,
+          "height": 48
+        },
+        {
+          "width": 114.5,
+          "height": 96
+        }
+      ],
+      "contact": {
+        "top": 275.84375,
+        "bottom": 319.84375,
+        "height": 44,
+        "visible": true
+      }
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "height": 700,
+      "fontSize": 16,
+      "sizes": [
+        {
+          "width": 103.03125,
+          "height": 44
+        },
+        {
+          "width": 118.09375,
+          "height": 44
+        },
+        {
+          "width": 114,
+          "height": 51
+        },
+        {
+          "width": 114,
+          "height": 51
+        },
+        {
+          "width": 114,
+          "height": 51
+        },
+        {
+          "width": 114,
+          "height": 51
+        },
+        {
+          "width": 236,
+          "height": 48
+        },
+        {
+          "width": 114.5,
+          "height": 114
+        }
+      ],
+      "contact": {
+        "top": 271.84375,
+        "bottom": 315.84375,
+        "height": 44,
+        "visible": true
+      }
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "height": 700,
+      "fontSize": 16,
+      "sizes": [
+        {
+          "width": 103.03125,
+          "height": 44
+        },
+        {
+          "width": 118.09375,
+          "height": 44
+        },
+        {
+          "width": 149,
+          "height": 48
+        },
+        {
+          "width": 149,
+          "height": 48
+        },
+        {
+          "width": 149,
+          "height": 48
+        },
+        {
+          "width": 149,
+          "height": 48
+        },
+        {
+          "width": 306,
+          "height": 48
+        },
+        {
+          "width": 149.5,
+          "height": 78
+        }
+      ],
+      "contact": {
+        "top": 273.296875,
+        "bottom": 317.296875,
+        "height": 44,
+        "visible": true
+      }
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "height": 620,
+      "fontSize": 20,
+      "sizes": [
+        {
+          "width": 103.03125,
+          "height": 44
+        },
+        {
+          "width": 118.09375,
+          "height": 44
+        },
+        {
+          "width": 114,
+          "height": 51
+        },
+        {
+          "width": 114,
+          "height": 51
+        },
+        {
+          "width": 114,
+          "height": 51
+        },
+        {
+          "width": 114,
+          "height": 51
+        },
+        {
+          "width": 236,
+          "height": 48
+        },
+        {
+          "width": 114.5,
+          "height": 114
+        }
+      ],
+      "contact": {
+        "top": 275.84375,
+        "bottom": 319.84375,
+        "height": 44,
+        "visible": true
+      }
+    }
+  ],
+  "sourceHashes": {
+    "public/app.js": "3979b4f72e7225c570e06e291da221d9e4bb91ed74c6488131d43042ae671f4c",
+    "public/index.html": "ffca8743befa9a8b0638c0478f44d7c660230a9a0dc03d7281387a521032030b",
+    "public/navigation-stop-context.mjs": "6e7bc2b3e78c864460b840d64c3939b5215cc55509232a885a45a4ca35b1a10b",
+    "public/navigation-journey-ui.mjs": "e2ff2f736b2872a299067ec79162572c8fbd5671d0e2788053488bd40b476bd9",
+    "public/navigation-journey.css": "bd0637cda1f25e0dabe7b506bb8e57751d6871b4ef2b2687fc90d2942bdef8b7",
+    "public/navigation-progress.mjs": "a88c578f86c4f3a5cfb5cdc553b21531e0bd283873ae07a38dd2dd3067ab571b",
+    "public/trip-timeline.mjs": "79e4c0f8c8fc9b3fbbb6ccc2fab4cc7327716c9cbe6dff1dca5265442634d5fe",
+    "public/trip-timeline-ui.mjs": "e73897d89feedf6df0e46b7d534fc6163610e683beecf271d8b7538aa1167a14",
+    "public/trip-stops-ui.mjs": "c875fcb048bc87ddfded03c98c1e3cf9ea8504a394a67594804a9e9517db13f2",
+    "public/route-drafts.mjs": "12d556163ca925bd6fcd3e5b5a9478d04af925439bf28477cbcc7a1ae213e93a",
+    "public/sw.js": "42932d4db10b9ce06102064449b49f1b5d2c6f459a990380407a9ab3ce792fb0",
+    "public/shell-manifest.json": "a67b4b46963337a40d94dffc11efc7db6484577d40ee30fbaceed68002b9796b",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "0bc92c358ffed86243307551ada6d4a422864c39093380288390ccb61219d6b3",
+    "scripts/next-stop-context-browser-check.mjs": "3f2cfc43a4a2c5ab56ec3758c9104bff68c6ecaaa9635c2fd91fcd936685d737"
+  },
+  "verifiedSourceHashes": {
+    "public/app.js": "3979b4f72e7225c570e06e291da221d9e4bb91ed74c6488131d43042ae671f4c",
+    "public/index.html": "ffca8743befa9a8b0638c0478f44d7c660230a9a0dc03d7281387a521032030b",
+    "public/navigation-stop-context.mjs": "6e7bc2b3e78c864460b840d64c3939b5215cc55509232a885a45a4ca35b1a10b",
+    "public/navigation-journey-ui.mjs": "e2ff2f736b2872a299067ec79162572c8fbd5671d0e2788053488bd40b476bd9",
+    "public/navigation-journey.css": "bd0637cda1f25e0dabe7b506bb8e57751d6871b4ef2b2687fc90d2942bdef8b7",
+    "public/navigation-progress.mjs": "a88c578f86c4f3a5cfb5cdc553b21531e0bd283873ae07a38dd2dd3067ab571b",
+    "public/trip-timeline.mjs": "79e4c0f8c8fc9b3fbbb6ccc2fab4cc7327716c9cbe6dff1dca5265442634d5fe",
+    "public/trip-timeline-ui.mjs": "e73897d89feedf6df0e46b7d534fc6163610e683beecf271d8b7538aa1167a14",
+    "public/trip-stops-ui.mjs": "c875fcb048bc87ddfded03c98c1e3cf9ea8504a394a67594804a9e9517db13f2",
+    "public/route-drafts.mjs": "12d556163ca925bd6fcd3e5b5a9478d04af925439bf28477cbcc7a1ae213e93a",
+    "public/sw.js": "42932d4db10b9ce06102064449b49f1b5d2c6f459a990380407a9ab3ce792fb0",
+    "public/shell-manifest.json": "a67b4b46963337a40d94dffc11efc7db6484577d40ee30fbaceed68002b9796b",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "0bc92c358ffed86243307551ada6d4a422864c39093380288390ccb61219d6b3",
+    "scripts/next-stop-context-browser-check.mjs": "3f2cfc43a4a2c5ab56ec3758c9104bff68c6ecaaa9635c2fd91fcd936685d737"
+  },
+  "gps": 0,
+  "errors": [],
+  "calls": {
+    "roads": 5,
+    "restaurants": 6,
+    "hotels": 1,
+    "fuel": 0,
+    "charging": 0,
+    "evQuotes": 0,
+    "comparisons": 1
+  }
+}
