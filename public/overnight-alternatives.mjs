@@ -102,7 +102,12 @@ function orderedRoad(coordinates,request) {
   }catch{return false;}
 }
 function freshRoute(result,request,previous,stops,now) {
-  if(!result||result.sandbox===true||!sourceSame(result,previous)||key(result.origin)!==key(request.origin)||key(result.destination)!==key(request.destination)||key(result.waypoints??[])!==key(request.waypoints)||!Array.isArray(result.routes)||result.routes.length<1||result.routes.length>3)return null;
+  if(!result||!sourceSame(result,previous))return null;
+  return validateFreshRoad(result,request,stops,now);
+}
+/** Validate a current routing response without borrowing provider authority from saved history. */
+export function validateFreshRoad(result,request,stops,now) {
+  if(!result||result.sandbox===true||key(result.origin)!==key(request.origin)||key(result.destination)!==key(request.destination)||key(result.waypoints??[])!==key(request.waypoints)||!Array.isArray(result.routes)||result.routes.length<1||result.routes.length>3)return null;
   const routes=result.routes.filter(route=>{
     const snapshot={origin:request.origin,destination:request.destination,stops,selectedRouteId:route?.id,result:{...result,routes:[route]}};
     if(!validRoadSnapshot(snapshot)||!orderedRoad(route.geometry.coordinates,request)||route.distanceMeters>50000000||route.durationSeconds>10000000||!Array.isArray(route.legs)||route.legs.length!==stops.length+1||route.legs.some(leg=>leg.distanceMeters>50000000||leg.durationSeconds>10000000))return false;

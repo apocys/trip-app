@@ -158,10 +158,11 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 
 ### R14 — Profile freshness, saved trips and one refresh action
 
-- **Priority:** P1 · continuity. **Status:** [local profile confirmation stage delivered](GUIDED-PROFILE.md); Recheck trip and full continuity acceptance open.
+- **Priority:** P1 · continuity. **Status:** [local profile confirmation](GUIDED-PROFILE.md) and [explicit road recheck](TRIP-RECHECK.md) delivered; complete supplier refresh and continuity acceptance open.
 - **Finding:** Reusable preferences help, but current energy, date, party and driving history can change. Quotes expire; private state can disappear on server restart. Saved historical plans are not current bookings.
 - **Proposed work:** Use a compact per-trip confirmation and editable saved-profile chips. Offer one explicit Recheck trip action that preserves user edits/reservations and explains material changes. Design recovery for weak signal, restart, app switching and unavailable storage.
 - **Acceptance:** Old SOC/history never silently become current. Changed vehicle clears incompatible assumptions. Expired evidence cannot Apply; refresh does not loop paid calls or replace locked reservations. Local deletion and unsaved-work recovery are understandable.
+- **Delivered road stage:** One detached Recheck preview and reviewed Apply preserves exact chosen stops/reservations and withdraws stale energy authority. Starting energy/driving history requires fresh confirmation; saved-road Open clears the preceding trip’s energy/session draft. Road, price, energy, arrival and reservation review remain distinct. Authentic full reprice, complete local continuity and traveller/native acceptance stay open.
 - **Evidence:** [Profiles](TRAVELLER-PROFILES.md); [safe updates](APP-UPDATES.md); [editing/restoration](MOBILE-EDITING.md); [provider state lifetime](PROVIDERS.md).
 
 ### R15 — A travel-day companion and explicit replanning

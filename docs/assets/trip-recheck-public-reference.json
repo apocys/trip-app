@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-10-04T00:18:13.658Z",
+  "revision": "v125",
+  "url": "http://127.0.0.1:4314/?revision=v125#workspace",
+  "scope": "Actual IGN station-address and OSRM road preview, explicit local Recheck Apply; no prices, booking, GPS or production acceptance",
+  "origin": "Gare de Lyon · gare voyageurs uniquement · 75012 Paris 12e Arrondissement",
+  "destination": "Gare de la Part-Dieu · gare voyageurs et fret · 69003 Lyon",
+  "date": "2026-10-11",
+  "departure": "08:00",
+  "party": 2,
+  "previewText": "Recheck trip\nGare de Lyon · gare voyageurs uniquement · 75012 Paris 12e Arrondissement\nGare de la Part-Dieu · gare voyageurs et fret · 69003 Lyon\n\n2026-10-11 · 2\n\nDriving difference\n0 min\nDistance difference\n0 km\nEstimated arrival\n11 Oct, 12:56\nTrip prices need review\n\nOSRM · FOSSGIS reference server · 2026-10-04T00:17:41.034Z\n\nKeep these stops and review remaining checks\nUse refreshed road\n\nOne road request · no traffic or booking check\n\nRefresh road\nCancel",
+  "appliedText": "Your journey\nFull journey\n\nEstimated timing · no live traffic · Europe/Paris\n\nRecheck trip\nEdit trip\nEdit timing\nSun 11 Oct\nStart · 08:00\nGare de Lyon · gare voyageurs uniquement · 75012 Paris 12e Arrondissement\n4h 57 · 466.5 km\nDestination · 12:56\nGare de la Part-Dieu · gare voyageurs et fret · 69003 Lyon\nTiming & sources",
+  "roadText": "Your road, with room to pause\n\n1 minimum driving day · Driving time ÷ daily limit · stops unplanned\n\nroad distance\n466.5 km\nestimated driving\n4h 57m\nStays\nUnconfirmed\nTolls / Energy consumed\nUnconfirmed\n\nNo stays or energy stops scheduled yet.\n\nThe road route joins nearby accessible road points. Check the start and destination entrance.\n\nProvider response: 2026-10-04T00:17:41.034Z · OSRM · FOSSGIS reference server ↗",
+  "alternativeCount": 2,
+  "dialogClosed": true,
+  "focusRestored": true,
+  "applyObservation": "Click transport timed out; fresh accessibility state confirmed applied road, closed dialog and restored Recheck focus. No second Apply issued.",
+  "roadOptionsText": "Road option 1\n4h 57m\n466.5 km · estimated driving\nFastest estimate\nCosts unconfirmed\nRoad option 2\n5h 08m\n480.3 km · estimated driving\nChoose this journey\nCosts unconfirmed"
+}
