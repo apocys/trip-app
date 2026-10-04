@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "toolchain": {"node": "22.23.1", "typescript": "6.0.3", "nodeTypes": "26.4.1", "playwright": "1.62.1", "fullChrome": "154.0.8037.95"},
+  "browserSuites": [
+    {"name":"guided", "script":"guided-trip", "report":"guided-trip-report.json", "minimumChecks":11},
+    {"name":"profile", "script":"guided-profile", "report":"guided-profile-report.json", "minimumChecks":20},
+    {"name":"sources", "script":"trip-source-preparation", "report":"trip-source-preparation-report.json", "minimumChecks":22},
+    {"name":"joint", "script":"easy-joint-drafts", "report":"easy-joint-report.json", "minimumChecks":16},
+    {"name":"fuel", "script":"easy-fuel-drafts", "report":"easy-fuel-report.json", "minimumChecks":43},
+    {"name":"ev", "script":"easy-ev-drafts", "report":"easy-ev-report.json", "minimumChecks":13},
+    {"name":"google", "script":"google-venues", "report":"google-venues-report.json", "minimumChecks":17},
+    {"name":"change", "script":"trip-stop-change", "report":"trip-stop-change-verification.json", "minimumChecks":10},
+    {"name":"recheck", "script":"trip-recheck", "report":"trip-recheck-verification.json", "minimumChecks":12},
+    {"name":"timeline", "script":"trip-timeline", "report":"trip-timeline-verification.json", "minimumChecks":9},
+    {"name":"interface", "script":"trip-interface", "report":"trip-interface-report.json", "minimumChecks":8},
+    {"name":"navigation", "script":"navigation-phone", "report":"navigation-phone-browser-report.json", "minimumChecks":3},
+    {"name":"gps", "script":"gps", "report":"gps-browser-report.json", "minimumChecks":7},
+    {"name":"updates", "script":"app-updates", "report":"app-updates-verification.json", "minimumChecks":10}
+  ],
+  "manualGates": [
+    {"id":"authentic-trip", "roadmap":["R05","R07","R08","R09","R10","R11"], "requirement":"Licensed authentic meal, stay, energy and toll evidence for a complete reviewed itinerary, including contact fallback and missing/expired rates."},
+    {"id":"signed-phones", "roadmap":["R16","R17","R18"], "requirement":"Exact signed Android/iOS artifact and HTTPS origin: physical GPS/consent, notifications, fold/IME/lifecycle, offline scope and receiving-map destination/order/return."},
+    {"id":"operations", "roadmap":["R19","R20","R21","R22"], "requirement":"Approved hosting, TLS, privacy, measured budgets/load, provider outage, restore and rollback acceptance."},
+    {"id":"traveller", "roadmap":["R02","R03","R24","R25"], "requirement":"Uncoached supported-trip completion, correct understanding of price/booking uncertainty, accessibility and visual rights."}
+  ]
+}

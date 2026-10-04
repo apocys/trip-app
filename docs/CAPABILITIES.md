@@ -29,6 +29,8 @@ Historical application evidence: [v122 stop-change receipt](assets/stop-change-r
 
 Current application evidence: [v125 road recheck receipt](assets/trip-recheck-release-verification.json) records **2,054 Node tests, 71 scoped served browser groups, 221 matching runtime files and 167 source/build/served shell URLs**. It verifies explicit detached road refresh, reviewed Apply, reservation/selection/focus preservation, historical recovery and saved-road starting-state isolation. The separate public IGN/OSRM road observation retains current scope; supplier refresh, full continuity, traveller/signed-phone/production acceptance remain open.
 
+Current automated release evidence: [R23 local full gate](assets/release-gate-local-verification.json) records **2,064 Node tests, 201 selected served-browser groups, lint/typecheck, 221 matching runtime files and 167 served shell URLs**. [One command and core CI](RELEASE-GATE.md) now create fresh source-bound evidence, with mandatory full-tool preflight and explicit manual gates. This does not establish authentic suppliers, signed physical phones, traveller or production acceptance.
+
 ## Delivered scope and remaining gates
 
 Owner roles identify responsibility; assigning an actual person and recording acceptance remains a delivery task. Every row still has open signed-release and production acceptance where applicable.

@@ -1,5 +1,7 @@
 # Production delivery gates
 
+Run the [single automated release command](RELEASE-GATE.md) before a release decision. GitHub core CI covers dependency-free contracts, lint and isolated build/served parity; full mode additionally requires the provisioned compiler and critical browser journeys. Their green results do not approve authentic suppliers, signed phones or hosted operations.
+
 **Current handoff, 3 October 2026:** consult the [capability matrix](CAPABILITIES.md) before configuration or release decisions. User approval resumed implementation of the review backlog; authentic source, signed-device and production acceptance remain open. The earlier stage notes below preserve historical scopes/counts and do not supersede that matrix. No account activation or deployment is established by this update.
 
 [Precise address choices](ADDRESS-CHOICES.md) now have bounded named-place context, compact source attribution and served mobile/save/export acceptance. This changes address selection, not road access or supplier verification. Full-product readiness remains false.

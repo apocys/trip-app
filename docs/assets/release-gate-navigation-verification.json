@@ -1,0 +1,53 @@
+{
+  "status": "pass",
+  "checkedAt": "2026-10-04T00:57:50.410Z",
+  "testOnly": true,
+  "scope": "Actual served planner; synthetic local road, public landmark points, blocked external imagery. Physical Google evidence is separate.",
+  "checks": [
+    {
+      "name": "Public addresses retain a chosen stop in the real planner",
+      "result": "pass",
+      "evidence": "Normal address selection, Add break and explicit road recheck produce three map pins and exact ordered public Google parameters; Waze/Organic remain two distinct legs. No app state is injected or receiving app launched."
+    },
+    {
+      "name": "Short roads show bilingual day-trip choices without inventing hotel needs",
+      "result": "pass",
+      "evidence": "EN390, FR320 and foldable690 Customize layouts expose the actual day-trip vehicle/timing review. Hotel Build is absent, automatic comparison stays disabled before required declarations, and the selected break is unchanged."
+    },
+    {
+      "name": "Source stability and scope",
+      "result": "pass",
+      "evidence": "No reverse/GPS input, external supplier, booking or receiving map launch; final source hashes match."
+    }
+  ],
+  "screenshots": [
+    "navigation-phone-handoffs-en-390.png",
+    "navigation-short-road-en-390.png",
+    "navigation-short-road-fr-320.png",
+    "navigation-short-road-en-690.png"
+  ],
+  "sourceHashes": {
+    "public/app.js": "84f209e9e230765cb1144d5116fc5d2513922c12253954a9594859783b934331",
+    "public/navigation.mjs": "672dea08fea78cac28fe14c12db43947a42654f61518d3b2208baad4b56b0e65",
+    "public/overnight-journeys-ui.mjs": "c1f5f46f29d8af0d1d471f1feba3a4a9964664ff9f7d44fd37f7a958b4424c93",
+    "public/overnight-journeys-i18n.mjs": "4c5458332064474bc7cf48d366202004713d85db64a502f2b5e2503de79d65a9",
+    "public/sw.js": "35bcd71f51f0ecd964d11030321046a51c1d74720c0764c62c338db099022d26",
+    "scripts/fixtures/navigation-phone.mjs": "f5275a001da4d0fbc40e0b90cbf56577e79a19db4e41b06baaf5a6d3bf2d1448",
+    "scripts/navigation-phone-browser-check.mjs": "368b5aabed8f060e189a81a50ddf69ff42c1a42974f516afcd3c2d85cf22c40a"
+  },
+  "verifiedSourceHashes": {
+    "public/app.js": "84f209e9e230765cb1144d5116fc5d2513922c12253954a9594859783b934331",
+    "public/navigation.mjs": "672dea08fea78cac28fe14c12db43947a42654f61518d3b2208baad4b56b0e65",
+    "public/overnight-journeys-ui.mjs": "c1f5f46f29d8af0d1d471f1feba3a4a9964664ff9f7d44fd37f7a958b4424c93",
+    "public/overnight-journeys-i18n.mjs": "4c5458332064474bc7cf48d366202004713d85db64a502f2b5e2503de79d65a9",
+    "public/sw.js": "35bcd71f51f0ecd964d11030321046a51c1d74720c0764c62c338db099022d26",
+    "scripts/fixtures/navigation-phone.mjs": "f5275a001da4d0fbc40e0b90cbf56577e79a19db4e41b06baaf5a6d3bf2d1448",
+    "scripts/navigation-phone-browser-check.mjs": "368b5aabed8f060e189a81a50ddf69ff42c1a42974f516afcd3c2d85cf22c40a"
+  },
+  "errors": [],
+  "calls": {
+    "geocode": 3,
+    "roads": 2,
+    "reverse": 0
+  }
+}

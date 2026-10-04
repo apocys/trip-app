@@ -55,6 +55,7 @@ Start with the [current capability matrix](docs/CAPABILITIES.md), then the [prod
 | [Low-cost providers](docs/PROVIDERS.md) | Verified provider pricing, account conditions and request economics. |
 | [Hermes handoff](docs/HERMES-HANDOFF.md) | Account setup, private state, credentials, activation and deployment steps. |
 | [Production delivery](docs/PRODUCTION.md) | HTTPS/private routing recipe, readiness, operational configuration and remaining full-product gates. |
+| [Automated release checks](docs/RELEASE-GATE.md) | One core/full verification command, fresh evidence and CI; live and signed-phone gates remain separate. |
 | [Delivery and verification](docs/DELIVERY.md) | What works today, evidence, limitations and next implementation milestones. |
 | [API contract](shared/README.md) | Actual endpoints, supported inputs, response fields, booking locks and provider behavior. |
 

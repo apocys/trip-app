@@ -1,0 +1,57 @@
+# Reproducible automated checks
+
+This R23 stage gives repository verification one entry point and fresh, source-bound receipts. **A passing automated gate is not production acceptance.** Authentic suppliers, supported coverage, signed physical phones, traveller testing and hosted operations remain open in the [approved roadmap](PROJECT-REVIEW-2026-10-03.md) and [capability matrix](CAPABILITIES.md).
+
+## Commands and toolchain
+
+The dependency-free application still has no package install step. [The manifest](../scripts/release-gate.json) records the reviewed external tool versions and mandatory browser suites. Use Node **22.23.1** for these release commands. Ordinary application startup retains its Node 22-or-newer requirement.
+
+```sh
+npm run release:core
+```
+
+Core runs every root Node test, syntax/JSON/source-hygiene lint, an isolated build, exact runtime file/byte parity and every served service-worker shell URL. It asserts liveness HTTP200 and unconfigured production readiness HTTP503 without requesting upstream services. It leaves typecheck and browser acceptance explicitly **not run**; `automatedGatePassed` stays false.
+
+```sh
+# Set these to already provisioned tools; the runner never installs packages.
+export TYPECHECK_TSC=/absolute/path/to/typescript/lib/tsc.js
+export TYPECHECK_TYPE_ROOTS=/absolute/path/to/node_modules/@types
+export PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs
+export QA_CHROMIUM_EXECUTABLE_PATH=/absolute/path/to/full/chrome
+npm run release:check
+```
+
+Full mode requires the recorded TypeScript, Node types, Playwright and full Chrome versions. It verifies that both the bundled Chromium and full Chrome launch before starting the checks. The existing suites use bundled Chromium; the installed-worker/BFCache scenario additionally uses full Chrome. Record the actual versions in each receipt. Missing tools or mismatched reviewed versions fail preflight; no typecheck/browser stage is silently skipped. Full Git history must contain `fc1d0d2:public/app.js`, used by the legacy-worker upgrade regression.
+
+Full mode adds typecheck and these served scenarios, sequentially: guided planning, returning profile, stop source preparation, joint trip drafts, fresh fuel, sequential EV, Google detail isolation, chosen stop Change/Undo, road Recheck, timeline, interface, ordered navigation links, deliberate GPS bridge behavior and installed-worker updates. Suppliers and sensors in these scenarios are **TEST ONLY**; receiving navigation apps and physical permissions are separate acceptance.
+
+## Evidence and failures
+
+Each invocation creates a new `work/release-gates/core-*` or `full-*` directory. `release-verification.json` retains source revision/dirty state, relevant application/native/test/tool/workflow/configuration hashes, actual tools, child exit/signal/timeout, log hashes, browser receipt hashes, current runtime/served hashes and outstanding manual gates. Documentation and retained historical receipts are outside the executable source fingerprint. The copy/build workspace stays inside that owned directory, so the developer's `dist/` and running preview remain untouched.
+
+A failed or timed-out child fails the gate before its receipt is read. An old successful report cannot rescue it. Missing/malformed/empty reports, insufficient declared check counts, failed individual checks, runtime errors and stale/unknown source hashes fail. All supplied hash-map variants are checked. Repository source is recaptured at the end; concurrent edits invalidate the run. The worker suite temporarily changes its owned worker fixture and restores the exact bytes before the final comparison.
+
+Every command has a five-minute timeout; timeout or Ctrl-C/SIGTERM terminates its owned POSIX process group, then force-kills it even if the parent exits before an ignoring descendant. Logs remain available on failure. Built-server requests, listen and close are bounded separately. Operator/provider credentials are excluded from subprocess environments. Built-server probes stay on loopback and do not establish traffic, prices, booking, GPS or upstream health.
+
+## GitHub and release decision
+
+[Core contracts](../.github/workflows/core-contracts.yml) runs the same core command on pushes to main, pull requests and manual dispatch, using an exact Node version and commit-pinned official actions. It has read-only repository permission, no deployment step and no package installation. Fresh logs/receipts are retained for 14 days even when a check fails. These settings follow [GitHub workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) and [Node setup](https://docs.github.com/en/actions/tutorials/build-and-test-code/nodejs).
+
+The hosted job is named **Core contracts (not release acceptance)**. Complete hosted typecheck/browser execution requires a separately provisioned reviewed toolchain; no additional packages or self-hosted-runner access were authorized by this stage. The full local command is mandatory before release, alongside these independent gates:
+
+| Gate | Required current evidence |
+| --- | --- |
+| Authentic itinerary and coverage | Licensed dates/party-specific meals, stays, energy/tolls, legal access, payable scope, contact fallback and missing/expired source behavior. |
+| Signed phones and handoff | Exact signed artifact/source/HTTPS origin; physical Android/iOS GPS, consent, notifications, fold/IME/process lifecycle; exact receiving destination/order and return. |
+| Operations | Approved hosting/TLS/privacy, measured capacity and budgets, supplier outage, backup/restore and rollback. |
+| Traveller and visuals | Uncoached supported tasks, correct understanding of uncertainty, accessibility and licensed identity/provider assets. |
+
+Manual gates are always retained as `not-accepted`; this runner has no flag that self-approves them. `/api/readiness` and current product readiness semantics remain unchanged. See [production](PRODUCTION.md) and [Hermes handoff](HERMES-HANDOFF.md) for operator/account decisions.
+
+## Recorded local acceptance — 4 October 2026
+
+The [local receipt](assets/release-gate-local-verification.json) records **2,064 passing Node tests, 201 groups across all 14 declared browser suites, lint on 420 files, typecheck, 221 matching runtime files and 167 matching served shell URLs**. Sources were frozen before/after the run. Child-command time totals about 710 seconds on the recorded local machine; this is test execution time, not a production latency benchmark.
+
+The runner's failure regressions include real failing/signalled/missing subprocesses, timeout descendants, interrupted commands/final scan, invalid receipts, changed sources and missing/extra/changed build assets. An actual missing-tool invocation emitted a failed receipt before any checks. The first broader run also exposed stale fuel/navigation harness expectations; the tests now open current Details and Customize controls, preserve exact reviewed Apply/popup/request-count checks, and assert the actual day-trip state. No product UI behavior was changed by those repairs.
+
+The receipt was captured from a dirty implementation checkout and binds its exact file hashes. Clean remote core acceptance is separate and must identify the resulting commit/run; complete hosted browser/typecheck provisioning, authentic suppliers and manual release acceptance remain open.
