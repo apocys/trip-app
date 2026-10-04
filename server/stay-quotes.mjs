@@ -1,3 +1,4 @@
+import {TICKET_LIMITS,checkTicketCapacity,checkTicketPublication,checkTicketReplacement,publishTickets} from './ticket-capacity.mjs';
 import {randomBytes} from 'node:crypto';
 import {RequestError} from '../shared/planner.mjs';
 import {validateHotelQuery,HOTEL_SOURCE,HOTEL_DETAILS_SOURCE} from './hotels.mjs';
@@ -64,7 +65,8 @@ export function createStayQuoteRegistry({now=Date.now,maxEntries=200}={}){
   if(typeof now!=='function'||!integer(maxEntries,1,200))throw new RangeError('Use one to 200 in-memory stay quote entries.');
   const entries=new Map();
   function prune(clock){for(const [key,entry] of entries)if(clock<entry.fetchedAtMs||clock>=entry.expiresAt)entries.delete(key);}
-  function register({result,request}){
+  const limits={...TICKET_LIMITS.stayQuotes,maxEntries};
+  function prepare({result,request}){
     const clock=now(),query=normalizedQuery(request,clock),at=fresh(result?.fetchedAt,clock);
     if(!query||at===null||result?.status!=='ready'||result.environment!=='production'||result.sandbox!==false||result.sourceUrl!==HOTEL_SOURCE||!['coordinates','radiusKm','checkin','checkout','nights','currency','guestNationality','occupancies'].every(key=>same(result[key],query[key]))||!dense(result.hotels)||result.hotels.length<1||result.hotels.length>12)return null;
     const hotels=new Map();
@@ -74,16 +76,19 @@ export function createStayQuoteRegistry({now=Date.now,maxEntries=200}={}){
       for(const offer of hotel.offers){const safe=normalizedOffer(offer,query);if(!safe||offers.has(safe.id))return null;offers.set(safe.id,safe);}
       hotels.set(hotel.id,{coordinates:hotel.coordinates?[...hotel.coordinates]:null,pointFromDetails:false,pointExpiresAt:at+TTL,offers});
     }
-    prune(clock);while(entries.size>=maxEntries)entries.delete(entries.keys().next().value);
+    prune(clock);
     let quoteToken;do{quoteToken=randomBytes(24).toString('base64url');}while(entries.has(quoteToken));
-    entries.set(quoteToken,{query:structuredClone(query),childAges:[...request.children],party:{adults:request.adults,children:request.children.length,rooms:request.rooms},hotels,fetchedAt:result.fetchedAt,fetchedAtMs:at,expiresAt:at+TTL});
-    return {quoteToken,quoteExpiresAt:new Date(at+TTL).toISOString()};
+    const value={query:structuredClone(query),childAges:[...request.children],party:{adults:request.adults,children:request.children.length,rooms:request.rooms},hotels,fetchedAt:result.fetchedAt,fetchedAtMs:at,expiresAt:at+TTL},rows=[[quoteToken,value]];
+    checkTicketPublication(entries,rows,limits,clock);
+    return {ticket:{quoteToken,quoteExpiresAt:new Date(at+TTL).toISOString()},commit(){publishTickets(entries,rows,limits,now());}};
   }
+  function register(input){const prepared=prepare(input);if(!prepared)return null;prepared.commit();return prepared.ticket;}
   function registerDetails({quoteToken,hotelId,result}){
     const clock=now();prune(clock);const entry=entries.get(quoteToken),hotel=entry?.hotels.get(hotelId),at=fresh(result?.fetchedAt,clock);
     if(!token(quoteToken)||!id(hotelId)||!hotel||at===null||result?.status!=='ready'||result.environment!=='production'||result.sandbox!==false||result.sourceUrl!==HOTEL_DETAILS_SOURCE||result.hotel?.id!==hotelId||result.hotel.sourceUrl!==HOTEL_DETAILS_SOURCE||!pointCoordinates(result.hotel.coordinates))return false;
     if(hotel.coordinates){if(!same(hotel.coordinates,result.hotel.coordinates))return false;if(hotel.pointFromDetails)hotel.pointExpiresAt=Math.min(entry.expiresAt,at+TTL);return true;}
-    hotel.coordinates=[...result.hotel.coordinates];hotel.pointFromDetails=true;hotel.pointExpiresAt=Math.min(entry.expiresAt,at+TTL);return true;
+    const updated=structuredClone(entry),point=updated.hotels.get(hotelId);point.coordinates=[...result.hotel.coordinates];point.pointFromDetails=true;point.pointExpiresAt=Math.min(entry.expiresAt,at+TTL);
+    checkTicketReplacement(entries,quoteToken,updated,limits,clock);entries.set(quoteToken,updated);return true;
   }
   function resolve(selection){
     if(!validSelector(selection))fail();
@@ -99,5 +104,5 @@ export function createStayQuoteRegistry({now=Date.now,maxEntries=200}={}){
     if(offer.reasons.length)return {...evidence,reasons:[...offer.reasons]};
     return {...evidence,status:'ready',priceCents:offer.priceCents};
   }
-  return {register,registerDetails,resolve,revoke(quoteToken){return token(quoteToken)&&entries.delete(quoteToken);}};
+  return {register,prepare,checkCapacity(){const clock=now();prune(clock);checkTicketCapacity(entries,limits,clock);},registerDetails,resolve,revoke(quoteToken){return token(quoteToken)&&entries.delete(quoteToken);}};
 }

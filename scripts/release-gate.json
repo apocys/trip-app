@@ -18,7 +18,11 @@
     {"name":"gps", "script":"gps", "report":"gps-browser-report.json", "minimumChecks":7},
     {"name":"updates", "script":"app-updates", "report":"app-updates-verification.json", "minimumChecks":10},
     {"name": "storage-access", "script": "storage-access", "report": "storage-access-browser-report.json", "minimumChecks": 13} ,
-    {"name":"shell-coherence","script":"shell-coherence","report":"shell-coherence-browser-report.json","minimumChecks":12}
+    {"name":"shell-coherence","script":"shell-coherence","report":"shell-coherence-browser-report.json","minimumChecks":12},
+    {"name":"sample-history","script":"sample-storage","report":"sample-storage-browser-report.json","minimumChecks":21},
+    {"name":"saved-meal-policy","script":"saved-meal-policy","report":"saved-meal-policy-report.json","minimumChecks":22},
+    {"name":"road-history-integrity","script":"road-history-integrity","report":"road-history-integrity-browser-report.json","minimumChecks":19},
+    {"name":"planner-capacity","script":"planner-capacity","report":"planner-capacity-report.json","minimumChecks":34}
   ],
   "manualGates": [
     {"id":"authentic-trip", "roadmap":["R05","R07","R08","R09","R10","R11"], "requirement":"Licensed authentic meal, stay, energy and toll evidence for a complete reviewed itinerary, including contact fallback and missing/expired rates."},

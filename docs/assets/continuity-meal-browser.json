@@ -1,0 +1,617 @@
+{
+  "status": "pass",
+  "checkedAt": "2026-10-04T11:50:19.200Z",
+  "scope": "TEST ONLY actual served Save/Open/Recheck/private generation; no authentic suppliers, device, GPS or booking",
+  "checks": [
+    {
+      "name": "Save persists the exact bounded trip policy without provider or departure energy authority",
+      "result": "pass"
+    },
+    {
+      "name": "A to B to Open A restores custom daily windows and duration without supplier discovery",
+      "result": "pass"
+    },
+    {
+      "name": "New application session restores A policy instead of default meal preferences",
+      "result": "pass"
+    },
+    {
+      "name": "Detached Recheck preserves reopened meal policy",
+      "result": "pass"
+    },
+    {
+      "name": "New private generation uses restored suggested lunch and keeps packed dinner declarations",
+      "result": "pass"
+    },
+    {
+      "name": "Ordinary invalid meal settings focus the actual editable field rather than hidden legacy confirmation",
+      "result": "pass"
+    },
+    {
+      "name": "Saved packed meal mode restores its custom windows and minimum duration",
+      "result": "pass"
+    },
+    {
+      "name": "Saved skip meal mode restores its custom windows and minimum duration",
+      "result": "pass"
+    },
+    {
+      "name": "missing policy en resets to reviewed defaults and gates discovery until explicit confirmation",
+      "result": "pass"
+    },
+    {
+      "name": "missing policy fr resets to reviewed defaults and gates discovery until explicit confirmation",
+      "result": "pass"
+    },
+    {
+      "name": "malformed policy en resets to reviewed defaults and gates discovery until explicit confirmation",
+      "result": "pass"
+    },
+    {
+      "name": "malformed policy fr resets to reviewed defaults and gates discovery until explicit confirmation",
+      "result": "pass"
+    },
+    {
+      "name": "easy en 320px source explanation and fully visible focused review above navigation and feedback",
+      "result": "pass"
+    },
+    {
+      "name": "easy en 390px source explanation and fully visible focused review above navigation and feedback",
+      "result": "pass"
+    },
+    {
+      "name": "easy fr 320px source explanation and fully visible focused review above navigation and feedback",
+      "result": "pass"
+    },
+    {
+      "name": "easy fr 390px source explanation and fully visible focused review above navigation and feedback",
+      "result": "pass"
+    },
+    {
+      "name": "customize en 320px source explanation and fully visible focused review above navigation and feedback",
+      "result": "pass"
+    },
+    {
+      "name": "customize en 390px source explanation and fully visible focused review above navigation and feedback",
+      "result": "pass"
+    },
+    {
+      "name": "customize fr 320px source explanation and fully visible focused review above navigation and feedback",
+      "result": "pass"
+    },
+    {
+      "name": "customize fr 390px source explanation and fully visible focused review above navigation and feedback",
+      "result": "pass"
+    },
+    {
+      "name": "Denied read preserves saved policy, current trip and name",
+      "result": "pass"
+    },
+    {
+      "name": "Denied write preserves saved policy, current trip and name",
+      "result": "pass"
+    }
+  ],
+  "screenshots": [
+    "saved-meal-policy-easy-en-320.png",
+    "saved-meal-policy-easy-en-390.png",
+    "saved-meal-policy-easy-fr-320.png",
+    "saved-meal-policy-easy-fr-390.png",
+    "saved-meal-policy-customize-en-320.png",
+    "saved-meal-policy-customize-en-390.png",
+    "saved-meal-policy-customize-fr-320.png",
+    "saved-meal-policy-customize-fr-390.png"
+  ],
+  "mobileVisibility": [
+    {
+      "mode": "easy",
+      "language": "en",
+      "width": 320,
+      "focused": true,
+      "button": {
+        "left": 31,
+        "top": 368.25,
+        "right": 205.734375,
+        "bottom": 412.25,
+        "width": 174.734375,
+        "height": 44
+      },
+      "notice": {
+        "left": 31,
+        "top": 327.25,
+        "right": 289,
+        "bottom": 360.25,
+        "width": 258,
+        "height": 33
+      },
+      "sheet": {
+        "left": 0,
+        "top": 275.96875,
+        "right": 320,
+        "bottom": 779,
+        "width": 320,
+        "height": 503.03125
+      },
+      "handle": {
+        "left": 17,
+        "top": 276.96875,
+        "right": 303,
+        "bottom": 315.96875,
+        "width": 286,
+        "height": 39
+      },
+      "nav": {
+        "left": 0,
+        "top": 779,
+        "right": 320,
+        "bottom": 844,
+        "width": 320,
+        "height": 65
+      },
+      "toastHidden": true,
+      "buttonProbes": [
+        true,
+        true,
+        true
+      ],
+      "noticeProbes": [
+        true,
+        true,
+        true
+      ],
+      "scrollWidth": 320,
+      "viewport": 320
+    },
+    {
+      "mode": "easy",
+      "language": "en",
+      "width": 390,
+      "focused": true,
+      "button": {
+        "left": 31,
+        "top": 351.65625,
+        "right": 205.734375,
+        "bottom": 395.65625,
+        "width": 174.734375,
+        "height": 44
+      },
+      "notice": {
+        "left": 31,
+        "top": 327.15625,
+        "right": 359,
+        "bottom": 343.65625,
+        "width": 328,
+        "height": 16.5
+      },
+      "sheet": {
+        "left": 0,
+        "top": 275.96875,
+        "right": 390,
+        "bottom": 779,
+        "width": 390,
+        "height": 503.03125
+      },
+      "handle": {
+        "left": 17,
+        "top": 276.96875,
+        "right": 373,
+        "bottom": 315.96875,
+        "width": 356,
+        "height": 39
+      },
+      "nav": {
+        "left": 0,
+        "top": 779,
+        "right": 390,
+        "bottom": 844,
+        "width": 390,
+        "height": 65
+      },
+      "toastHidden": true,
+      "buttonProbes": [
+        true,
+        true,
+        true
+      ],
+      "noticeProbes": [
+        true,
+        true,
+        true
+      ],
+      "scrollWidth": 390,
+      "viewport": 390
+    },
+    {
+      "mode": "easy",
+      "language": "fr",
+      "width": 320,
+      "focused": true,
+      "button": {
+        "left": 31,
+        "top": 368.25,
+        "right": 220.171875,
+        "bottom": 412.25,
+        "width": 189.171875,
+        "height": 44
+      },
+      "notice": {
+        "left": 31,
+        "top": 327.25,
+        "right": 289,
+        "bottom": 360.25,
+        "width": 258,
+        "height": 33
+      },
+      "sheet": {
+        "left": 0,
+        "top": 275.96875,
+        "right": 320,
+        "bottom": 779,
+        "width": 320,
+        "height": 503.03125
+      },
+      "handle": {
+        "left": 17,
+        "top": 276.96875,
+        "right": 303,
+        "bottom": 315.96875,
+        "width": 286,
+        "height": 39
+      },
+      "nav": {
+        "left": 0,
+        "top": 779,
+        "right": 320,
+        "bottom": 844,
+        "width": 320,
+        "height": 65
+      },
+      "toastHidden": true,
+      "buttonProbes": [
+        true,
+        true,
+        true
+      ],
+      "noticeProbes": [
+        true,
+        true,
+        true
+      ],
+      "scrollWidth": 320,
+      "viewport": 320
+    },
+    {
+      "mode": "easy",
+      "language": "fr",
+      "width": 390,
+      "focused": true,
+      "button": {
+        "left": 31,
+        "top": 351.15625,
+        "right": 220.171875,
+        "bottom": 395.15625,
+        "width": 189.171875,
+        "height": 44
+      },
+      "notice": {
+        "left": 31,
+        "top": 326.65625,
+        "right": 359,
+        "bottom": 343.15625,
+        "width": 328,
+        "height": 16.5
+      },
+      "sheet": {
+        "left": 0,
+        "top": 275.96875,
+        "right": 390,
+        "bottom": 779,
+        "width": 390,
+        "height": 503.03125
+      },
+      "handle": {
+        "left": 17,
+        "top": 276.96875,
+        "right": 373,
+        "bottom": 315.96875,
+        "width": 356,
+        "height": 39
+      },
+      "nav": {
+        "left": 0,
+        "top": 779,
+        "right": 390,
+        "bottom": 844,
+        "width": 390,
+        "height": 65
+      },
+      "toastHidden": true,
+      "buttonProbes": [
+        true,
+        true,
+        true
+      ],
+      "noticeProbes": [
+        true,
+        true,
+        true
+      ],
+      "scrollWidth": 390,
+      "viewport": 390
+    },
+    {
+      "mode": "customize",
+      "language": "en",
+      "width": 320,
+      "focused": true,
+      "button": {
+        "left": 31,
+        "top": 367.75,
+        "right": 205.734375,
+        "bottom": 411.75,
+        "width": 174.734375,
+        "height": 44
+      },
+      "notice": {
+        "left": 31,
+        "top": 326.75,
+        "right": 289,
+        "bottom": 359.75,
+        "width": 258,
+        "height": 33
+      },
+      "sheet": {
+        "left": 0,
+        "top": 275.96875,
+        "right": 320,
+        "bottom": 779,
+        "width": 320,
+        "height": 503.03125
+      },
+      "handle": {
+        "left": 17,
+        "top": 276.96875,
+        "right": 303,
+        "bottom": 315.96875,
+        "width": 286,
+        "height": 39
+      },
+      "nav": {
+        "left": 0,
+        "top": 779,
+        "right": 320,
+        "bottom": 844,
+        "width": 320,
+        "height": 65
+      },
+      "toastHidden": true,
+      "buttonProbes": [
+        true,
+        true,
+        true
+      ],
+      "noticeProbes": [
+        true,
+        true,
+        true
+      ],
+      "scrollWidth": 320,
+      "viewport": 320
+    },
+    {
+      "mode": "customize",
+      "language": "en",
+      "width": 390,
+      "focused": true,
+      "button": {
+        "left": 31,
+        "top": 351.65625,
+        "right": 205.734375,
+        "bottom": 395.65625,
+        "width": 174.734375,
+        "height": 44
+      },
+      "notice": {
+        "left": 31,
+        "top": 327.15625,
+        "right": 359,
+        "bottom": 343.65625,
+        "width": 328,
+        "height": 16.5
+      },
+      "sheet": {
+        "left": 0,
+        "top": 275.96875,
+        "right": 390,
+        "bottom": 779,
+        "width": 390,
+        "height": 503.03125
+      },
+      "handle": {
+        "left": 17,
+        "top": 276.96875,
+        "right": 373,
+        "bottom": 315.96875,
+        "width": 356,
+        "height": 39
+      },
+      "nav": {
+        "left": 0,
+        "top": 779,
+        "right": 390,
+        "bottom": 844,
+        "width": 390,
+        "height": 65
+      },
+      "toastHidden": true,
+      "buttonProbes": [
+        true,
+        true,
+        true
+      ],
+      "noticeProbes": [
+        true,
+        true,
+        true
+      ],
+      "scrollWidth": 390,
+      "viewport": 390
+    },
+    {
+      "mode": "customize",
+      "language": "fr",
+      "width": 320,
+      "focused": true,
+      "button": {
+        "left": 31,
+        "top": 367.75,
+        "right": 220.171875,
+        "bottom": 411.75,
+        "width": 189.171875,
+        "height": 44
+      },
+      "notice": {
+        "left": 31,
+        "top": 326.75,
+        "right": 289,
+        "bottom": 359.75,
+        "width": 258,
+        "height": 33
+      },
+      "sheet": {
+        "left": 0,
+        "top": 275.96875,
+        "right": 320,
+        "bottom": 779,
+        "width": 320,
+        "height": 503.03125
+      },
+      "handle": {
+        "left": 17,
+        "top": 276.96875,
+        "right": 303,
+        "bottom": 315.96875,
+        "width": 286,
+        "height": 39
+      },
+      "nav": {
+        "left": 0,
+        "top": 779,
+        "right": 320,
+        "bottom": 844,
+        "width": 320,
+        "height": 65
+      },
+      "toastHidden": true,
+      "buttonProbes": [
+        true,
+        true,
+        true
+      ],
+      "noticeProbes": [
+        true,
+        true,
+        true
+      ],
+      "scrollWidth": 320,
+      "viewport": 320
+    },
+    {
+      "mode": "customize",
+      "language": "fr",
+      "width": 390,
+      "focused": true,
+      "button": {
+        "left": 31,
+        "top": 351.65625,
+        "right": 220.171875,
+        "bottom": 395.65625,
+        "width": 189.171875,
+        "height": 44
+      },
+      "notice": {
+        "left": 31,
+        "top": 327.15625,
+        "right": 359,
+        "bottom": 343.65625,
+        "width": 328,
+        "height": 16.5
+      },
+      "sheet": {
+        "left": 0,
+        "top": 275.96875,
+        "right": 390,
+        "bottom": 779,
+        "width": 390,
+        "height": 503.03125
+      },
+      "handle": {
+        "left": 17,
+        "top": 276.96875,
+        "right": 373,
+        "bottom": 315.96875,
+        "width": 356,
+        "height": 39
+      },
+      "nav": {
+        "left": 0,
+        "top": 779,
+        "right": 390,
+        "bottom": 844,
+        "width": 390,
+        "height": 65
+      },
+      "toastHidden": true,
+      "buttonProbes": [
+        true,
+        true,
+        true
+      ],
+      "noticeProbes": [
+        true,
+        true,
+        true
+      ],
+      "scrollWidth": 390,
+      "viewport": 390
+    }
+  ],
+  "sourceHashes": {
+    "public/app.js": "7fdef6c5afec49735429cff7b44e16fd6b4b5de1de54777851ad09a25c8acab6",
+    "public/planner-response.mjs": "58bca882008ec4178e00433da0b2037837d5b240b76d4c9ba8bab0db6179736d",
+    "public/route-drafts.mjs": "8efe0d51a59cc6d81d50347c95e4df7c6bd2fccf01c17cfe2238c01ddc4e80ed",
+    "public/trip-schedule-ui.mjs": "6388fc038cbfa0334c821fdadf6e9d1256f87720d7a8efb07dcf8e2eadd2a98a",
+    "public/meal-agenda-ui.mjs": "289cad76481bc422f603348e4d470effc134e395bb8bd3a32485543947edc6d2",
+    "public/meal-agenda-i18n.mjs": "2931c7ee1084c5c824764442b17436973da23aa1997119bc6e0e11576143abfe",
+    "public/meal-agenda.mjs": "b02deff7f6e0c90daea889fb12a698265e30f66bfbe6594e64f55d0384627c9a",
+    "public/sw.js": "2d16edbaaa2b3aec06dd6a6975256d93cbc2135873ae8cb118a1f1ddf0b60f73",
+    "public/app-shell.css": "158e4329219ce94e1b27d7a451469687491a1bff426484b088b3391b2844fb97",
+    "public/trip-timeline.css": "3f83550d41b5f7b57f77eccf9bed3f82781eed5dfa1b20011bb545e9443b3091",
+    "public/meal-agenda.css": "a36a02e804bc65c9f69906b79e1a2f93462787fe86ab450cfa4fe5bf7eb23a47",
+    "public/trip-interface.css": "073779b6738a21ab15b943f50ac03820b1cfc3dbb3f7a35ee9f81acbb744d175",
+    "public/trip-interface-ui.mjs": "3db3e7b028cbf8c141713647330d6c270eed836fe9ba08f7c504a1b3f5585257",
+    "public/trip-source-preparation-ui.mjs": "9188bf15d7fce8c3f34590ec8500e61ee3ef1452c01362a3f9f3b127f1e1a207",
+    "public/trip-source-preparation-i18n.mjs": "87fc9aee8300759e8da3ea0b94d15502bcb7c1afc1e93935c7386800d6107349",
+    "scripts/saved-meal-policy-browser-check.mjs": "5e981c83a111fa54269ad1a1ee052805ad7a7f3fe21c591e04c938e2b0426007"
+  },
+  "verifiedSourceHashes": {
+    "public/app.js": "7fdef6c5afec49735429cff7b44e16fd6b4b5de1de54777851ad09a25c8acab6",
+    "public/planner-response.mjs": "58bca882008ec4178e00433da0b2037837d5b240b76d4c9ba8bab0db6179736d",
+    "public/route-drafts.mjs": "8efe0d51a59cc6d81d50347c95e4df7c6bd2fccf01c17cfe2238c01ddc4e80ed",
+    "public/trip-schedule-ui.mjs": "6388fc038cbfa0334c821fdadf6e9d1256f87720d7a8efb07dcf8e2eadd2a98a",
+    "public/meal-agenda-ui.mjs": "289cad76481bc422f603348e4d470effc134e395bb8bd3a32485543947edc6d2",
+    "public/meal-agenda-i18n.mjs": "2931c7ee1084c5c824764442b17436973da23aa1997119bc6e0e11576143abfe",
+    "public/meal-agenda.mjs": "b02deff7f6e0c90daea889fb12a698265e30f66bfbe6594e64f55d0384627c9a",
+    "public/sw.js": "2d16edbaaa2b3aec06dd6a6975256d93cbc2135873ae8cb118a1f1ddf0b60f73",
+    "public/app-shell.css": "158e4329219ce94e1b27d7a451469687491a1bff426484b088b3391b2844fb97",
+    "public/trip-timeline.css": "3f83550d41b5f7b57f77eccf9bed3f82781eed5dfa1b20011bb545e9443b3091",
+    "public/meal-agenda.css": "a36a02e804bc65c9f69906b79e1a2f93462787fe86ab450cfa4fe5bf7eb23a47",
+    "public/trip-interface.css": "073779b6738a21ab15b943f50ac03820b1cfc3dbb3f7a35ee9f81acbb744d175",
+    "public/trip-interface-ui.mjs": "3db3e7b028cbf8c141713647330d6c270eed836fe9ba08f7c504a1b3f5585257",
+    "public/trip-source-preparation-ui.mjs": "9188bf15d7fce8c3f34590ec8500e61ee3ef1452c01362a3f9f3b127f1e1a207",
+    "public/trip-source-preparation-i18n.mjs": "87fc9aee8300759e8da3ea0b94d15502bcb7c1afc1e93935c7386800d6107349",
+    "scripts/saved-meal-policy-browser-check.mjs": "5e981c83a111fa54269ad1a1ee052805ad7a7f3fe21c591e04c938e2b0426007"
+  },
+  "gps": 0,
+  "errors": []
+}

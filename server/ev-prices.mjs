@@ -14,7 +14,7 @@ const boolean = value => typeof value === 'boolean' ? value : null;
 function safeUrl(value) { try { const url = new URL(value); return url.protocol === 'https:' && !url.username && !url.password && url.href.length <= 1000 ? url.href : null; } catch { return null; } }
 function validPoint(value) { return Array.isArray(value) && value.length === 2 && value.every(Number.isFinite) && Math.abs(value[0]) <= 180 && Math.abs(value[1]) <= 90 && !(value[0] === 0 && value[1] === 0); }
 function validDate(value, now) { return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(Date.parse(value)).toISOString().slice(0, 10) === value && Date.parse(value) <= now; }
-function validateRequest(input) {
+export function validateEvPriceQuery(input) {
   if (!input || typeof input !== 'object' || Array.isArray(input) || Object.keys(input).some(key => !['stationId', 'vehicleId', 'socStart', 'socEnd', 'startTimeMinutes', 'tariffIds', 'maxMonthlyFees', 'language'].includes(key))) throw new Error('invalid-ev-price-query');
   const missing = ['stationId', 'vehicleId', 'socStart', 'socEnd', 'startTimeMinutes'].filter(key => input[key] === undefined || input[key] === null || input[key] === '');
   if (missing.length) return { missing };
@@ -97,7 +97,7 @@ export function createEvPriceProvider({ env = process.env, fetchImpl = globalThi
   }
   async function query(input, expectedCoordinates=undefined, /** @type {import('./request-lifetime.mjs').RequestOptions} */ options={}) {
     checkRequest(options);
-    const request = validateRequest(input);
+    const request = validateEvPriceQuery(input);
     const base = { provider: 'chargeprice', quoteKind: 'provider-session-estimate', offers: [], sourceUrl: EV_PRICE_SOURCE, observedAt: null, fromCache: false, estimateComplete: false,
       disclosure: 'Estimated charging-session prices for a verified mapped station, specified vehicle, battery range and local start time. Tariff eligibility, subscription/minimum-spend fees, parking, idle fees and final billing require confirmation. No automatic cheapest tariff is chosen.' };
     if ('missing' in request) return { ...base, status: 'needs-input', missingFields: request.missing, configured: capabilities().configured };

@@ -1,0 +1,261 @@
+{
+  "scope": "Exact raw RED/GREEN and historical candidate evidence, plus the current complete frozen full gate. Current receipt passes 2348 Node tests and 366 browser groups across 21 suites, binds 580 source hashes and preserves dirty base dd42945. All manual gates remain not-accepted. Older browser receipts bind their own sources. Concurrent-development all-Node diagnostic is not current acceptance; its isolated budget pass does not establish the cause.",
+  "artifacts": [
+    {
+      "original": "/tmp/trip-a40-whole-history-keyboard-final/sample-storage-browser-report.json",
+      "retained": "docs/assets/continuity-sample-browser.json",
+      "sha256": "6ce09bea2b4cda6e64b1b64882febeb6fdc5256b3632614662a5e888eddda35b"
+    },
+    {
+      "original": "/tmp/trip-a40-whole-history-unit-red.log",
+      "retained": "docs/assets/continuity-sample-unit-red.log",
+      "sha256": "3e2b814fcbf1c56c6f359132f7d49499e848595ad6a4c4a13d2416328542cedd"
+    },
+    {
+      "original": "/tmp/trip-a40-whole-history-unit-final.log",
+      "retained": "docs/assets/continuity-sample-unit-green.log",
+      "sha256": "37a0c8edbad81c86056313abb8f4a14031807305817886e0efefca992130151d"
+    },
+    {
+      "original": "/tmp/trip-a47-served-green/road-history-integrity-browser-report.json",
+      "retained": "docs/assets/continuity-road-browser.json",
+      "sha256": "23fe246a2c5c00936c46a5e2b5573c882451ffbeaa4642d1d8187a065a653a7b"
+    },
+    {
+      "original": "/tmp/trip-a47-unit-red.log",
+      "retained": "docs/assets/continuity-road-unit-red.log",
+      "sha256": "779cf6fa4f669080e85338e0437cf7a732322e08ef4d1544bdb2b68a4fa901bb"
+    },
+    {
+      "original": "/tmp/trip-a47-unit-green.log",
+      "retained": "docs/assets/continuity-road-unit-green.log",
+      "sha256": "ba79936a9509e86026ed5f0c668510bd2a0074f54ee661c70ea17cf241c257ae"
+    },
+    {
+      "original": "/tmp/trip-a47-before-route-drafts.mjs",
+      "retained": "docs/assets/continuity-road-before.mjs.txt",
+      "sha256": "8efe0d51a59cc6d81d50347c95e4df7c6bd2fccf01c17cfe2238c01ddc4e80ed"
+    },
+    {
+      "original": "/tmp/trip-a47-served-green/road-unavailable-mixed-en.png",
+      "retained": "docs/assets/continuity-road-unavailable-en390.png",
+      "sha256": "742261a47fdfdc801a050533bdeee4ea8fcc46367fe52901d8cccce24fd70568"
+    },
+    {
+      "original": "/tmp/trip-a47-served-green/road-recovered-empty-fr.png",
+      "retained": "docs/assets/continuity-road-recovered-empty-fr320.png",
+      "sha256": "640a9a735219df3a128d47c3e778ee98924c2462a9310de739a009744cdc93d7"
+    },
+    {
+      "original": ".omx/state/road-history/ralph-progress.json",
+      "retained": "docs/assets/continuity-road-visual.json",
+      "sha256": "5cbc89e2c30bf41651d0dc72d6d92b1ed93b662800b1c1ecafcde70026a9ca10"
+    },
+    {
+      "original": "work/qa-saved-meal-policy-mobile/saved-meal-policy-report.json",
+      "retained": "docs/assets/continuity-meal-browser.json",
+      "sha256": "e50e7c392b0cc40ff7280d73b43778703b5c58bfe12dd2cdd902354147c48bc9"
+    },
+    {
+      "original": ".omx/state/a46-mobile-review/ralph-progress.json",
+      "retained": "docs/assets/continuity-meal-visual.json",
+      "sha256": "989de72bfd8853a8c7e77587a8eb2283b62a4ac13785935b545ad4c0699fa8d4"
+    },
+    {
+      "original": "work/qa-saved-meal-policy-mobile/saved-meal-policy-easy-en-320.png",
+      "retained": "docs/assets/continuity-meal-en320.png",
+      "sha256": "9ea2549844928f1a046c78fb684806840809cab691d02f8fcaee2b46da5fbae9"
+    },
+    {
+      "original": "work/qa-planner-capacity-rate-final/planner-capacity-report.json",
+      "retained": "docs/assets/continuity-capacity-rate-browser.json",
+      "sha256": "3f83ac4ceea896109e92ac979570da247e7e05088042a687626d40cbe0dfd98f"
+    },
+    {
+      "original": "work/qa-planner-capacity-rate-final.log",
+      "retained": "docs/assets/continuity-capacity-rate-browser.log",
+      "sha256": "4690b9869bfb3aafc296f7992e6e3a5edbc8d26a85a61f20fea8a56557c8af16"
+    },
+    {
+      "original": "work/continuity/rate-cooldown-red.log",
+      "retained": "docs/assets/continuity-rate-cooldown-red.log",
+      "sha256": "03f9548084e13811288f92033cc7be44bbf9f7d60de3d6db343479fc785608e7"
+    },
+    {
+      "original": "work/continuity/rate-parent-green.log",
+      "retained": "docs/assets/continuity-parent-targeted-green.log",
+      "sha256": "9c20da2ece0b72d6bc31416dc9f9d5fa05b3fe275e831bde4703156b9f423e5f"
+    },
+    {
+      "original": "work/continuity/capacity-declarations-red.log",
+      "retained": "docs/assets/continuity-capacity-declarations-red.log",
+      "sha256": "db7828289b86804e7ba0246e6f586705f01639194bddc706239264ed01ce36a7"
+    },
+    {
+      "original": "/tmp/corridor-capacity-red.log",
+      "retained": "docs/assets/continuity-corridor-red.log",
+      "sha256": "6366d0d3a3b2f74f2e9ea690250954d202407af2a54b921736921870c345fff6"
+    },
+    {
+      "original": "/tmp/corridor-capacity-green.log",
+      "retained": "docs/assets/continuity-corridor-green.log",
+      "sha256": "b413d215738b069356e7914524fbcfa0febc787dd1db42aa58486e8551050629"
+    },
+    {
+      "original": "/tmp/ticket-input-admission-all-node.log",
+      "retained": "docs/assets/continuity-validation-all-node-diagnostic.log",
+      "sha256": "db600ff67145ee8678cb680e40cc9c9ea500c0a70e1d7fd11e615aa44b39c1d4"
+    },
+    {
+      "original": "/tmp/ticket-input-budget-isolated.log",
+      "retained": "docs/assets/continuity-budget-isolated.log",
+      "sha256": "7e36f913ef5841ff48426f149f7ecee84f8bf90b5825deeeb1eb2184a01b75c8"
+    },
+    {
+      "original": "work/continuity/integrated-lint.log",
+      "retained": "docs/assets/continuity-lint.log",
+      "sha256": "d7656df2684350c21cafc0cf80d893e4283df732f414d16bc1021a46112cb984"
+    },
+    {
+      "original": "/tmp/ticket-input-admission-green.log",
+      "retained": "docs/assets/continuity-ticket-input-admission-green.log",
+      "sha256": "6445823e2a266462028a82582cac885f282257ad82df41391e12de6047f2ef27"
+    },
+    {
+      "original": "/tmp/ticket-input-admission-red.log",
+      "retained": "docs/assets/continuity-ticket-input-admission-red.log",
+      "sha256": "b7c040c1d70f356374f670db9aba5283ebe501f2882262e2b0f4917e3ad34753"
+    },
+    {
+      "original": "work/release-gates/full-NCBleM/release-verification.json",
+      "retained": "docs/assets/continuity-release-verification.json",
+      "sha256": "bbf9569e91129f37e679449cc23a29c3057fb105db2f46fec634b1a7d96a5525"
+    },
+    {
+      "original": "work/release-gates/full-NCBleM/browser-guided/guided-trip-report.json",
+      "retained": "docs/assets/continuity-current-guided-browser.json",
+      "sha256": "21c43a03eec0a6446326ffc1298111a5874e51432b400edbd2eed46b01a23afb"
+    },
+    {
+      "original": "work/release-gates/full-NCBleM/browser-profile/guided-profile-report.json",
+      "retained": "docs/assets/continuity-current-profile-browser.json",
+      "sha256": "b95ebe4f1170ccb68bec52d3cac18a96b92e8bda8c0ce9344943128abcdb00c8"
+    },
+    {
+      "original": "work/release-gates/full-NCBleM/browser-sources/trip-source-preparation-report.json",
+      "retained": "docs/assets/continuity-current-sources-browser.json",
+      "sha256": "eaa43e615105d853d93320d3d76ad08a65e1c732f265163796fc3f1b733b0dc2"
+    },
+    {
+      "original": "work/release-gates/full-NCBleM/browser-joint/easy-joint-report.json",
+      "retained": "docs/assets/continuity-current-joint-browser.json",
+      "sha256": "d0cb26063d462361ee237fcc45135bdf986d9a727c062e4e5e14e88b0d1b7fe4"
+    },
+    {
+      "original": "work/release-gates/full-NCBleM/browser-fuel/easy-fuel-report.json",
+      "retained": "docs/assets/continuity-current-fuel-browser.json",
+      "sha256": "2742408fa95ade163f8354b425920254a15c22236c18f57056e7cfe237681b27"
+    },
+    {
+      "original": "work/release-gates/full-NCBleM/browser-ev/easy-ev-report.json",
+      "retained": "docs/assets/continuity-current-ev-browser.json",
+      "sha256": "6d27867eeceba4fea394e711d2f0ebd252199a9ea2bdedd38b60e11b5a25354e"
+    },
+    {
+      "original": "work/release-gates/full-NCBleM/browser-google/google-venues-report.json",
+      "retained": "docs/assets/continuity-current-google-browser.json",
+      "sha256": "872dc7804f954f4d14a32e660ad0e5d9c9520d8e75d8d2a9e8d36b7c07970381"
+    },
+    {
+      "original": "work/release-gates/full-NCBleM/browser-change/trip-stop-change-verification.json",
+      "retained": "docs/assets/continuity-current-change-browser.json",
+      "sha256": "a40ed0f95dc55b218d27cc6b42d0ac7bad92040813336b402db2b641a27d050d"
+    },
+    {
+      "original": "work/release-gates/full-NCBleM/browser-recheck/trip-recheck-verification.json",
+      "retained": "docs/assets/continuity-current-recheck-browser.json",
+      "sha256": "d0077c7173786f815ab580e5220e3b70cda44d74bbcec06f3ef1ded62715c77a"
+    },
+    {
+      "original": "work/release-gates/full-NCBleM/browser-timeline/trip-timeline-verification.json",
+      "retained": "docs/assets/continuity-current-timeline-browser.json",
+      "sha256": "218af344646dffb6866ddd1867228eb55c7a6b0e2cf6c3b0d24faae51b1d9893"
+    },
+    {
+      "original": "work/release-gates/full-NCBleM/browser-interface/trip-interface-report.json",
+      "retained": "docs/assets/continuity-current-interface-browser.json",
+      "sha256": "6934ebc745013b64de6f23df65e855a14e3922ad026db4c07d4074ec867c823c"
+    },
+    {
+      "original": "work/release-gates/full-NCBleM/browser-navigation/navigation-phone-browser-report.json",
+      "retained": "docs/assets/continuity-current-navigation-browser.json",
+      "sha256": "884a510ed905a128579d4350442ac6bfe0d03868d73b4874a6439826b7b39c64"
+    },
+    {
+      "original": "work/release-gates/full-NCBleM/browser-navigation-accessibility/navigation-accessibility-report.json",
+      "retained": "docs/assets/continuity-current-navigation-accessibility-browser.json",
+      "sha256": "84d55d9adff9b3e97c34a3c7bcb9454e44f4ebe35db51818393fdd1b4ba17947"
+    },
+    {
+      "original": "work/release-gates/full-NCBleM/browser-gps/gps-browser-report.json",
+      "retained": "docs/assets/continuity-current-gps-browser.json",
+      "sha256": "c5f5e0f6e11478108c27281ed4b60f5011525831ab708af8c16141774ebbad1c"
+    },
+    {
+      "original": "work/release-gates/full-NCBleM/browser-updates/app-updates-verification.json",
+      "retained": "docs/assets/continuity-current-updates-browser.json",
+      "sha256": "d2475edf51e5f1e7ff7478db849ef35391d574477ebc10d9a6bcb17a405bf8a7"
+    },
+    {
+      "original": "work/release-gates/full-NCBleM/browser-storage-access/storage-access-browser-report.json",
+      "retained": "docs/assets/continuity-current-storage-access-browser.json",
+      "sha256": "3e720f5f976e26acc64c3374d389e17944e7559732937daf1436a90ebc25c73e"
+    },
+    {
+      "original": "work/release-gates/full-NCBleM/browser-shell-coherence/shell-coherence-browser-report.json",
+      "retained": "docs/assets/continuity-current-shell-coherence-browser.json",
+      "sha256": "547453112ceb8727784d47d2a5efd3c7a7c9eb25bf736def578f56c7655eedbb"
+    },
+    {
+      "original": "work/release-gates/full-NCBleM/browser-sample-history/sample-storage-browser-report.json",
+      "retained": "docs/assets/continuity-current-sample-history-browser.json",
+      "sha256": "5b262e3209614c84ee2587e3c91fd1304e47cbe2e7a21dae3673e40bb64c9893"
+    },
+    {
+      "original": "work/release-gates/full-NCBleM/browser-saved-meal-policy/saved-meal-policy-report.json",
+      "retained": "docs/assets/continuity-current-saved-meal-policy-browser.json",
+      "sha256": "e9adc8b384d99612d37e040d2728cae52ab9c09acbaa56d08da3fc3407933bb1"
+    },
+    {
+      "original": "work/release-gates/full-NCBleM/browser-road-history-integrity/road-history-integrity-browser-report.json",
+      "retained": "docs/assets/continuity-current-road-history-integrity-browser.json",
+      "sha256": "befcb86e6bd74bb9b0342604c0d8b860be4035be18c01c9fb1149fbbf99b25cf"
+    },
+    {
+      "original": "work/release-gates/full-NCBleM/browser-planner-capacity/planner-capacity-report.json",
+      "retained": "docs/assets/continuity-current-planner-capacity-browser.json",
+      "sha256": "90db47d75adc61210365f78328a7114d6425fa37dc6616db899441835b2ee802"
+    },
+    {
+      "original": "work/release-gates/full-NCBleM/node-tests.log",
+      "retained": "docs/assets/continuity-current-node-tests.log",
+      "sha256": "b1441a15a87aef076c15ec2d6e0c33f54c739fdb38f12ab7c60076560bb945ed"
+    },
+    {
+      "original": "work/release-gates/full-NCBleM/lint.log",
+      "retained": "docs/assets/continuity-current-lint.log",
+      "sha256": "d7656df2684350c21cafc0cf80d893e4283df732f414d16bc1021a46112cb984"
+    },
+    {
+      "original": "work/release-gates/full-NCBleM/typecheck.log",
+      "retained": "docs/assets/continuity-current-typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original": "work/release-gates/full-NCBleM/build.log",
+      "retained": "docs/assets/continuity-current-build.log",
+      "sha256": "de3fe5ab1dab2c3d2d8c4719ef777276482105f4ebbb1ecd8149dad98872e4f5"
+    }
+  ],
+  "currentReleaseReceipt": "docs/assets/continuity-release-verification.json"
+}

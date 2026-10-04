@@ -1,0 +1,27 @@
+{
+  "scope": "road-history",
+  "active": false,
+  "threshold": 90,
+  "threshold_pass": true,
+  "next_actions": [],
+  "reference_images": [
+    "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/docs/assets/storage-resilience-storage-getter-en.png"
+  ],
+  "generated_screenshots": [
+    "/tmp/trip-a47-served-green/road-save-mixed-fr.png",
+    "/tmp/trip-a47-served-green/road-unavailable-mixed-fr.png",
+    "/tmp/trip-a47-served-green/road-recovered-mixed-en.png",
+    "/tmp/trip-a47-served-green/road-recovered-empty-fr.png"
+  ],
+  "visual_verdict": {
+    "score": 96,
+    "verdict": "pass",
+    "category_match": true,
+    "differences": [
+      "French phone layout wraps the longer save title and error message cleanly within the established modal.",
+      "Unavailable history replaces the empty-state card with a short inline status and Retry control; recovered history and empty-history Clear focus use the existing orange focus outline."
+    ],
+    "suggestions": [],
+    "reasoning": "The 320px French and 390px English views preserve the established modal, saved-card hierarchy, spacing and controls. Save failure retains the typed name, while Retry and empty recovery show visible keyboard focus without clipping."
+  }
+}

@@ -36,12 +36,12 @@ export function createEvQuotes({container,t,getLanguage,onData=data=>{},onBusy=v
  }
  function renderResult(){
   const output=container.querySelector('[data-ev-results]');if(!output)return;
-  const messages={disabled:'evQuoteDisabled','not-configured':'evQuoteDisabled','commercial-approval-required':'evQuoteDisabled','mapping-approval-required':'evQuoteUnmapped',unmapped:'evQuoteUnmapped',unavailable:'evQuoteOffline',busy:'evQuoteBusy','budget-exhausted':'evQuoteBudget','needs-input':'evQuoteInvalid','no-data':'evQuoteEmpty',unknown:'evQuoteUnknown','station-expired':'evQuoteRefresh','invalid':'evQuoteInvalid'};
+  const messages={capacity:'planningBusy','rate-limit':'planningRateLimited',disabled:'evQuoteDisabled','not-configured':'evQuoteDisabled','commercial-approval-required':'evQuoteDisabled','mapping-approval-required':'evQuoteUnmapped',unmapped:'evQuoteUnmapped',unavailable:'evQuoteOffline',busy:'evQuoteBusy','budget-exhausted':'evQuoteBudget','needs-input':'evQuoteInvalid','no-data':'evQuoteEmpty',unknown:'evQuoteUnknown','station-expired':'evQuoteRefresh','invalid':'evQuoteInvalid'};
   output.innerHTML=busy?`<p class="field-note">${escape(t('evQuoteLoading'))}</p>`:status&&status!=='ready'?`<p class="field-note">${escape(t(messages[status]??'evQuoteOffline'))}</p>`:'';
   if(result&&['ready','unknown'].includes(status)&&Array.isArray(result.offers))output.innerHTML+=result.offers.slice(0,40).map(offerMarkup).join('');
   if(result&&['ready','unknown'].includes(status))output.innerHTML+=`<p class="field-note">${escape(t('evQuoteDisclosure'))}</p>${typeof result.observedAt==='string'&&Number.isFinite(Date.parse(result.observedAt))?`<p class="source-link">${escape(t('evQuoteObserved'))}: ${escape(new Intl.DateTimeFormat(getLanguage()==='fr'?'fr-FR':'en-GB',{dateStyle:'short',timeStyle:'short'}).format(new Date(result.observedAt)))}</p>`:''}`;
   const arrivalButton=container.querySelector('[data-ev-arrival]');if(arrivalButton){arrivalButton.disabled=busy||Boolean(arrivalController);arrivalButton.setAttribute('aria-busy',String(Boolean(arrivalController)));}
-  const arrivalOutput=container.querySelector('[data-ev-arrival-status]');if(arrivalOutput)arrivalOutput.textContent=arrivalStatus?t(({loading:'evArrivalLoading',ready:'evArrivalReady',need:'evArrivalNeed',changed:'evArrivalChanged',unknown:'evArrivalUnknown',offline:'evArrivalOffline'})[arrivalStatus]??'evArrivalUnknown'):'';
+  const arrivalOutput=container.querySelector('[data-ev-arrival-status]');if(arrivalOutput)arrivalOutput.textContent=arrivalStatus?t(({capacity:'planningBusy','rate-limit':'planningRateLimited',loading:'evArrivalLoading',ready:'evArrivalReady',need:'evArrivalNeed',changed:'evArrivalChanged',unknown:'evArrivalUnknown',offline:'evArrivalOffline'})[arrivalStatus]??'evArrivalUnknown'):'';
   const assumption=container.querySelector('[data-ev-assumption]');if(assumption)assumption.textContent=arrivalValues?`${t('evArrivalEstimate')} · ${arrivalValues.localDate} · ${arrivalValues.timeZone}`:t('evQuoteBatteryAssumption');
   const button=container.querySelector('[data-ev-submit]');if(button){button.disabled=busy||Boolean(arrivalController)||catalogStatus!=='ready'||!vehicles.length;button.setAttribute('aria-busy',String(busy));}
  }
@@ -54,6 +54,7 @@ export function createEvQuotes({container,t,getLanguage,onData=data=>{},onBusy=v
    const data=await response.json();readInputs();const next=captureArrival();
    if(destroyed||requestController.signal.aborted||arrivalGeneration!==requestGeneration)return;
    if(!next||arrivalCapture.identity!==arrivalIdentity(next)){clearArrival({clearFields:true});arrivalStatus='changed';renderResult();return;}
+   if(response.status===429&&['PLANNER_CAPACITY','RATE_LIMITED'].includes(data?.error?.code)){arrivalCapture=null;arrivalStatus=data.error.code==='PLANNER_CAPACITY'?'capacity':'rate-limit';return;}
    const validated=response.ok?validateEvArrival(data,capture):null;
    if(!validated){arrivalCapture=null;arrivalStatus=response.ok?'unknown':'offline';return;}
    arrivalValues=validated;values.socStart=validated.socStart;values.startTime=validated.startTime;
@@ -75,7 +76,7 @@ export function createEvQuotes({container,t,getLanguage,onData=data=>{},onBusy=v
    const response=await fetch('/api/ev/session-estimates',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(request),signal:requestController.signal});
    const data=await response.json();
    sync();if(destroyed||requestController.signal.aborted||generation!==requestGeneration||quoteArrivalIdentity!==(arrivalCapture?.identity??null))return;
-   if(!response.ok){status=response.status===400||response.status===409?'station-expired':'unavailable';result=null;}
+   if(!response.ok){status=response.status===429&&data?.error?.code==='PLANNER_CAPACITY'?'capacity':response.status===429&&data?.error?.code==='RATE_LIMITED'?'rate-limit':response.status===400||response.status===409?'station-expired':'unavailable';result=null;}
    else{result=data;status=typeof data?.status==='string'?data.status:'unavailable';if(status==='ready')onData(data);}
   }catch{if(!requestController.signal.aborted&&generation===requestGeneration){status='unavailable';result=null;}}
   finally{if(!destroyed&&generation===requestGeneration&&controller===requestController){controller=null;busy=false;notifyBusy();renderResult();}}

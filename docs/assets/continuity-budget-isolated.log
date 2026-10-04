@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: production restaurant attempts are synced before fetch and remain spent after failures and restart
+ok 1 - production restaurant attempts are synced before fetch and remain spent after failures and restart
+  ---
+  duration_ms: 89.13125
+  type: 'test'
+  ...
+# Subtest: restaurant restart cannot bypass the conservative daily maximum or independent provider usage
+ok 2 - restaurant restart cannot bypass the conservative daily maximum or independent provider usage
+  ---
+  duration_ms: 532.254042
+  type: 'test'
+  ...
+# Subtest: production restaurant discovery blocks missing budgets, zero caps, corrupt state and crashed locks
+ok 3 - production restaurant discovery blocks missing budgets, zero caps, corrupt state and crashed locks
+  ---
+  duration_ms: 1530.779625
+  type: 'test'
+  ...
+# Subtest: production restaurant cache and same-key coalescing consume only one durable reservation
+ok 4 - production restaurant cache and same-key coalescing consume only one durable reservation
+  ---
+  duration_ms: 33.219709
+  type: 'test'
+  ...
+# Subtest: concurrent independent production restaurant lanes share one persistent allowance
+ok 5 - concurrent independent production restaurant lanes share one persistent allowance
+  ---
+  duration_ms: 114.025041
+  type: 'test'
+  ...
+# Subtest: default live-trip restaurant provider receives the shared guard before any upstream call
+ok 6 - default live-trip restaurant provider receives the shared guard before any upstream call
+  ---
+  duration_ms: 3.175166
+  type: 'test'
+  ...
+# Subtest: configuration preflight rejects enabled production restaurants with missing or exhausted quota
+ok 7 - configuration preflight rejects enabled production restaurants with missing or exhausted quota
+  ---
+  duration_ms: 212.965084
+  type: 'test'
+  ...
+# Subtest: production restaurant timeout and oversized response still consume durable attempts
+ok 8 - production restaurant timeout and oversized response still consume durable attempts
+  ---
+  duration_ms: 33.785542
+  type: 'test'
+  ...
+# Subtest: public provider diagnostics expose restaurant budget usability without private state or counters
+ok 9 - public provider diagnostics expose restaurant budget usability without private state or counters
+  ---
+  duration_ms: 27.645875
+  type: 'test'
+  ...
+# Subtest: delayed durable reservation preserves coalescing and two-second spacing between actual upstream starts
+ok 10 - delayed durable reservation preserves coalescing and two-second spacing between actual upstream starts
+  ---
+  duration_ms: 1.023334
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2670.048416

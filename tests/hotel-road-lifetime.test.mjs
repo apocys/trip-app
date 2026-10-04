@@ -62,11 +62,12 @@ test('A delayed hotel contact response crossing the road deadline is rejected af
  assert.equal(f.calls.detail,1);
 });
 
-test('An evicted parent road invalidates its otherwise fresh search area before provider billing',async()=>{
+test('Unrelated road capacity cannot revoke a live parent road or its fresh hotel area',async()=>{
  const f=fixture();const area=f.api.stops(areaQuery(f.result.quoteToken)).anchors[0];
- for(let i=0;i<100;i++)f.api.register({status:'ready',fetchedAt:new Date(START).toISOString(),routes:[structuredClone(road)]});
- await assert.rejects(()=>f.api.hotelSearch(hotelQuery(area.anchorToken)));
- assert.equal(f.calls.search,0);
+ for(let i=1;i<100;i++)f.api.register({status:'ready',fetchedAt:new Date(START).toISOString(),routes:[structuredClone(road)]});
+ assert.throws(()=>f.api.register({status:'ready',fetchedAt:new Date(START).toISOString(),routes:[structuredClone(road)]}),error=>error.code==='PLANNER_CAPACITY');
+ assert.equal((await f.api.hotelSearch(hotelQuery(area.anchorToken))).status,'ready');
+ assert.equal(f.calls.search,1);
 });
 
 test('Future or invalid provided road observation times cannot authorize stay areas',()=>{

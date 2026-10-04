@@ -1,0 +1,27 @@
+{
+  "score": 96,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [],
+  "suggestions": [],
+  "reasoning": "All eight Easy/Customize EN/FR 320/390 cases show the full persistent legacy notice and focused44px confirmation inside the expanded trip sheet, above navigation and without transient feedback. Interior hit probes and full clipping bounds agree with inspected screenshots.",
+  "threshold": 90,
+  "threshold_pass": true,
+  "reference_images": [
+    "work/qa-saved-meal-policy/saved-meal-policy-en-390.png",
+    "work/qa-saved-meal-policy/saved-meal-policy-fr-320.png"
+  ],
+  "generated_screenshot": "work/qa-saved-meal-policy-mobile/saved-meal-policy-customize-fr-320.png",
+  "next_actions": [],
+  "screenshots": [
+    "work/qa-saved-meal-policy-mobile/saved-meal-policy-easy-en-320.png",
+    "work/qa-saved-meal-policy-mobile/saved-meal-policy-easy-en-390.png",
+    "work/qa-saved-meal-policy-mobile/saved-meal-policy-easy-fr-320.png",
+    "work/qa-saved-meal-policy-mobile/saved-meal-policy-easy-fr-390.png",
+    "work/qa-saved-meal-policy-mobile/saved-meal-policy-customize-en-320.png",
+    "work/qa-saved-meal-policy-mobile/saved-meal-policy-customize-en-390.png",
+    "work/qa-saved-meal-policy-mobile/saved-meal-policy-customize-fr-320.png",
+    "work/qa-saved-meal-policy-mobile/saved-meal-policy-customize-fr-390.png"
+  ],
+  "completed_at": "2026-10-04T11:51:40.180641+00:00"
+}

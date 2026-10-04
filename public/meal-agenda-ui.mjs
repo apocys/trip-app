@@ -10,7 +10,7 @@ const escape=value=>String(value??'').replace(/[&<>"']/g,character=>({'&':'&amp;
 const modes=['suggest','packed','skip'];
 /** Local timing suggestions, never restaurant inventory or concurrent charging/rest. */
 export function createMealAgenda({container,getLanguage,getFoodPreferences=()=>[],onShowMap=_id=>{},onFindRestaurants=_id=>{},onFindAlongRoad=_id=>{},onExploreWindow=_id=>{},onPreferencesChange=()=>{},onBrowseFood=()=>{},onEditTiming=()=>{},onEditMealStop=_id=>{}}) {
- let context=null,draft=defaultMealPreferences(),signature='',expiryTimer=null,visibleCount=6;
+ let context=null,draft=defaultMealPreferences(),signature='',expiryTimer=null,visibleCount=6,needsReview=false;
  const language=()=>getLanguage()==='fr'?'fr':'en';
  const t=key=>mealAgendaMessages[language()][key]??key;
  const query=selector=>container.querySelector(selector);
@@ -48,6 +48,8 @@ export function createMealAgenda({container,getLanguage,getFoodPreferences=()=>[
   }).join('')}</div>`;
  }
  function renderResults(){
+  const notice=query('[data-meal-review]');if(notice)notice.hidden=!needsReview;
+  const confirmation=query('[data-meal-review-confirm]');if(confirmation){try{normalizeMealPreferences(preferences());confirmation.disabled=false;}catch{confirmation.disabled=true;}}
   const output=query('[data-meal-results]');if(!output)return;
   const result=assessment(),summary=query('[data-meal-summary]'),selected=plannedAssessment(),rows=selected?.rows??[],planned=plannedMarkup(rows,result);
   const fulfilled=window=>window.mode==='suggest'&&rows.some(row=>row.status==='fits'&&row.intent.localDate===window.localDate&&row.intent.meal===window.meal&&row.intent.timeZone===result.timeZone&&row.intent.start===draft[window.meal].start&&row.intent.end===draft[window.meal].end&&window.stopOptions.some(option=>option.stopId===row.stopId&&option.meetsMinimum));
@@ -63,7 +65,7 @@ export function createMealAgenda({container,getLanguage,getFoodPreferences=()=>[
   container.hidden=!context?.snapshot;if(container.hidden)return;
   if(signature!==language()||!query('[data-meal-panel]')){
    const open=query('[data-meal-panel]')?.open??true,settingsOpen=query('[data-meal-settings]')?.open??false;signature=language();
-   container.innerHTML=`<details class="meal-agenda" data-meal-panel ${open?'open':''}><summary>${icon('food')}<span>${escape(t('title'))}<small data-meal-summary></small></span>${icon('chevron')}</summary><div class="meal-body"><details class="meal-settings" data-meal-settings ${settingsOpen?'open':''}><summary>${icon('settings')}${escape(t('settings'))}${icon('chevron')}</summary><div class="meal-settings-body">${['lunch','dinner'].map(meal=>`<fieldset><legend>${icon('food')}${escape(t(meal))}</legend><label class="meal-mode"><span>${escape(t(meal))}</span><select aria-label="${escape(t(meal))}" data-meal-config="${meal}.mode">${modes.map(mode=>`<option value="${mode}" ${draft[meal].mode===mode?'selected':''}>${escape(t(mode))}</option>`).join('')}</select></label><div class="meal-times">${['start','end'].map((field,index)=>`<label>${escape(t(index?'until':'from'))}<input type="time" step="60" data-meal-config="${meal}.${field}" value="${escape(draft[meal][field])}"></label>`).join('')}</div></fieldset>`).join('')}<label>${escape(t('minutes'))}<input type="text" inputmode="numeric" maxlength="3" pattern="[0-9]{2,3}" data-meal-config="minimumMinutes" value="${escape(draft.minimumMinutes)}"></label></div></details><div data-meal-results aria-live="polite"></div></div></details>`;
+   container.innerHTML=`<details class="meal-agenda" data-meal-panel ${open?'open':''}><summary>${icon('food')}<span>${escape(t('title'))}<small data-meal-summary></small></span>${icon('chevron')}</summary><div class="meal-body"><div data-meal-review ${needsReview?'':'hidden'}><p class="meal-note" role="status">${icon('info')}${escape(t('savedDefaultsReview'))}</p><button type="button" class="meal-timing-button" data-meal-review-confirm>${icon('check')}${escape(t('confirmSettings'))}</button></div><details class="meal-settings" data-meal-settings ${settingsOpen?'open':''}><summary>${icon('settings')}${escape(t('settings'))}${icon('chevron')}</summary><div class="meal-settings-body">${['lunch','dinner'].map(meal=>`<fieldset><legend>${icon('food')}${escape(t(meal))}</legend><label class="meal-mode"><span>${escape(t(meal))}</span><select aria-label="${escape(t(meal))}" data-meal-config="${meal}.mode">${modes.map(mode=>`<option value="${mode}" ${draft[meal].mode===mode?'selected':''}>${escape(t(mode))}</option>`).join('')}</select></label><div class="meal-times">${['start','end'].map((field,index)=>`<label>${escape(t(index?'until':'from'))}<input type="time" step="60" data-meal-config="${meal}.${field}" value="${escape(draft[meal][field])}"></label>`).join('')}</div></fieldset>`).join('')}<label>${escape(t('minutes'))}<input type="text" inputmode="numeric" maxlength="3" pattern="[0-9]{2,3}" data-meal-config="minimumMinutes" value="${escape(draft.minimumMinutes)}"></label></div></details><div data-meal-results aria-live="polite"></div></div></details>`;
   }
   renderResults();
  }
@@ -72,11 +74,13 @@ export function createMealAgenda({container,getLanguage,getFoodPreferences=()=>[
   const key=target.dataset.mealConfig;if(!key)return;
   if(key==='minimumMinutes')draft.minimumMinutes=/** @type {any} */(target.value);
   else {const [meal,field]=key.split('.');if(['lunch','dinner'].includes(meal)&&['mode','start','end'].includes(field))draft[meal][field]=target.value;else return;}
+  try{normalizeMealPreferences(preferences());needsReview=false;}catch{/* Keep default-policy review while edits are invalid. */}
   visibleCount=6;renderResults();onPreferencesChange();
  });
  container.addEventListener('click',event=>{
-  const target=event.target instanceof Element?event.target.closest('[data-meal-edit-stop],[data-meal-map],[data-meal-search],[data-meal-find],[data-meal-road],[data-meal-explore],[data-meal-browse],[data-meal-timing],[data-meal-edit],[data-meal-more]'):null;if(!(target instanceof HTMLElement))return;
+  const target=event.target instanceof Element?event.target.closest('[data-meal-review-confirm],[data-meal-edit-stop],[data-meal-map],[data-meal-search],[data-meal-find],[data-meal-road],[data-meal-explore],[data-meal-browse],[data-meal-timing],[data-meal-edit],[data-meal-more]'):null;if(!(target instanceof HTMLElement))return;
   if(target.dataset.mealEditStop){if(context?.stops.some(stop=>stop.id===target.dataset.mealEditStop&&stop.kind==='break'))onEditMealStop(target.dataset.mealEditStop);return;}
+  if(target.hasAttribute('data-meal-review-confirm')){try{normalizeMealPreferences(preferences());}catch{return;}needsReview=false;renderResults();onPreferencesChange();return;}
   if(target.hasAttribute('data-meal-timing')){onEditTiming();return;}
   if(target.hasAttribute('data-meal-edit')){const settings=query('[data-meal-settings]');if(settings)settings.open=true;query('[data-meal-config="lunch.start"]')?.focus();return;}
   if(!fresh()){event.preventDefault();renderResults();return;}
@@ -90,9 +94,11 @@ export function createMealAgenda({container,getLanguage,getFoodPreferences=()=>[
  });
  return {
   getPreferences(){return structuredClone(preferences());},
-  setPreferences(value){const next=normalizeMealPreferences(value);draft=next;signature='';visibleCount=6;render();onPreferencesChange();},
+  setPreferences(value){const next=normalizeMealPreferences(value);draft=next;needsReview=false;signature='';visibleCount=6;render();onPreferencesChange();},
+  restorePreferences(value){let next;try{next=normalizeMealPreferences(value);needsReview=false;}catch{next=defaultMealPreferences();needsReview=true;}draft=next;signature='';visibleCount=6;render();onPreferencesChange();return {status:needsReview?'review':'restored',preferences:structuredClone(next)};},
+  requiresReview(){return needsReview;},
   setContext(value){context=value;clearTimeout(expiryTimer);render();if(context?.snapshot){const result=context.snapshot.result,expires=Math.min(Date.parse(result?.quoteExpiresAt??''),Date.parse(result?.fetchedAt??'')+900000);if(Number.isFinite(expires)&&expires>Date.now())expiryTimer=setTimeout(renderResults,Math.min(2147483647,expires-Date.now()+1));}},
-  reset(){draft=defaultMealPreferences();signature='';visibleCount=6;render();onPreferencesChange();},
+  reset(){draft=defaultMealPreferences();needsReview=false;signature='';visibleCount=6;render();onPreferencesChange();},
   destroy(){clearTimeout(expiryTimer);},
  };
 }

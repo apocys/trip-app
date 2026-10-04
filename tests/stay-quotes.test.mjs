@@ -63,8 +63,8 @@ test('bound detail evidence expiry is conservative and cannot prolong a cached r
  assert.equal(registry.resolve(selector(token)).quoteExpiresAt,new Date(START+10000).toISOString());setClock(START+10000);assert.equal(registry.resolve(selector(token)).priceCents,null);
 });
 
-test('bounded registry evicts oldest tokens and supports explicit revocation',()=>{
- const {registry,register}=setup({maxEntries:2}),first=register(),second=register(),third=register();assert.equal(registry.resolve(selector(first.quoteToken)).status,'unknown');assert.equal(registry.resolve(selector(second.quoteToken)).status,'ready');assert.equal(registry.revoke(third.quoteToken),true);assert.equal(registry.resolve(selector(third.quoteToken)).priceCents,null);assert.equal(registry.revoke(third.quoteToken),false);assert.throws(()=>createStayQuoteRegistry({maxEntries:201}));
+test('bounded registry rejects admission while live quotes remain and supports explicit revocation',()=>{
+ const {registry,register}=setup({maxEntries:2}),first=register(),second=register();assert.throws(register,error=>error.code==='PLANNER_CAPACITY');assert.equal(registry.resolve(selector(first.quoteToken)).status,'ready');assert.equal(registry.resolve(selector(second.quoteToken)).status,'ready');assert.equal(registry.revoke(second.quoteToken),true);assert.equal(registry.resolve(selector(second.quoteToken)).priceCents,null);const third=register();assert.equal(registry.resolve(selector(third.quoteToken)).status,'ready');assert.equal(registry.revoke(second.quoteToken),false);assert.throws(()=>createStayQuoteRegistry({maxEntries:201}));
 });
 
 

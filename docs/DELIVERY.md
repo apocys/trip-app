@@ -1,6 +1,6 @@
 ## Working-tree review and ranked blindspots — 4 October 2026
 
-**Current review checkpoint:** [full ordered 47-item audit](PROJECT-REVIEW-2026-10-04-AUDIT.md) and [roadmap](EXPERIENCE-ROADMAP.md) track 39 open, two partial and six controlled delivered scopes. The uncommitted continuity candidate improves sample-history and mobile meal recovery; ordinary rate feedback, hotel validation/admission precedence and new A47 road-history loss remain open. Fresh 218 targeted tests and typecheck pass; lint fails coherent-shell integration. Earlier delivery counts below retain their historical scope. No production acceptance is added.
+**Current review and delivery:** [full ordered 47-item audit](PROJECT-REVIEW-2026-10-04-AUDIT.md) and [roadmap](EXPERIENCE-ROADMAP.md) track **35 open, three partial and nine controlled delivered scopes**. [Continuity](TRIP-CONTINUITY.md) delivers whole sample/road-history protection and honest capacity/rate recovery, and advances saved meal-policy/mobile correction. [The current full gate](assets/continuity-release-verification.json) passes **2,348 tests and 366 browser groups/21 suites**, lint/typecheck/build/parity with 580 unchanged source fingerprints. A46 automatic saved-Open routing disclosure/budget, next-stop context and installed repair remain open. Earlier counts below are historical. Authentic, signed, hosted and traveller acceptance remain unaccepted; no production service has been deployed.
 
 ## Preserve request authority and edited reservations — 4 October 2026
 

@@ -35,7 +35,7 @@ function mergePoint(previous,next) {
   return merged;
 }
 /** Bounded sampled road areas, never continuous coverage or an arrival occupancy promise. */
-export function createChargingCorridorService({now=()=>Date.now(),getRouteEntry,registerCorridor,wait=pause,wallNow=()=>Date.now()}) {
+export function createChargingCorridorService({now=()=>Date.now(),getRouteEntry,registerCorridor,assertAdmission=()=>{},wait=pause,wallNow=()=>Date.now()}) {
   let active=0,lastStart=null,queue=Promise.resolve();
   async function pace(signal) {
     let release=()=>{};const previous=queue;queue=new Promise(resolve=>{release=resolve;});await previous;
@@ -56,6 +56,7 @@ export function createChargingCorridorService({now=()=>Date.now(),getRouteEntry,
     const road=geometry(route.geometry.coordinates),samples=anchors(road);
     const base={searchMode:'corridor',scope:'sampled-road-areas',sortScope:'route-progress',coverageComplete:false,sourceUrl:CHARGING_SOURCE,routeId:input.routeId,routeReachability:'unknown',stationAccess:'unverified',maxStations:12,stations:[],queryCount:0,sampledAreas:[],fetchedAt:null,truncated:null,disclosure:'Three sampled road areas at most. Approximate road proximity only; coverage, legal station access, arrival occupancy, compatibility, charging duration and whole-trip savings are unverified.'};
     if(active>=2)return {...base,status:'unavailable',reason:'busy'};
+    if(!signal?.aborted){checkpoint();assertAdmission();checkpoint();}
     active++;
     try {
       const rows=new Map(),seen=new Map(),pointSeen=new Map(),conflicts=new Set(),areas=[],fetches=[];let failed=false,stale=false,truncated=false,unknownTruncation=false,noCoverage=0,queryCount=0;

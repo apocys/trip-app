@@ -248,6 +248,7 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
         const origin = req.headers.origin;
         if (origin && origin !== `http://${req.headers.host}` && origin !== `https://${req.headers.host}`) return fail(res, 403, 'ORIGIN_NOT_ALLOWED', 'This origin cannot submit a route.');
         const input = validateRouteRequest(await body(req));
+        liveServices.assertRouteAdmission();
         const result = await geographyProvider.route(input,options);
         checkRequest(options);
         if (result.status === 'busy') res.setHeader('Retry-After', '1');
@@ -259,6 +260,7 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
         const numeric=value=>typeof value==='string' && /^[+-]?\d{1,3}(?:\.\d{1,12})?$/.test(value);
         const lon=url.searchParams.get('lon'),lat=url.searchParams.get('lat'),radius=url.searchParams.get('radiusKm')??'10';
         if(![lon,lat,radius].every(numeric)||Math.abs(Number(lon))>180||Math.abs(Number(lat))>90||Number(radius)<1||Number(radius)>25)return fail(res,400,'INVALID_QUERY','Use valid coordinates and radiusKm from 1 to 25.');
+        liveServices.assertChargingAdmission();
         const result=await chargingProvider.query({coordinates:[Number(lon),Number(lat)],radiusKm:Number(radius)},options);
         checkRequest(options);
         if(result.status==='busy')res.setHeader('Retry-After','1');
@@ -269,6 +271,7 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
         let input;
         try { input = parseFuelSearch(url.searchParams); }
         catch { return fail(res, 400, 'INVALID_QUERY', 'Choose a supported city or one longitude, latitude and optional radiusKm from 1 to 25, with a supported fuel grade.'); }
+        liveServices.assertFuelAdmission();
         const result=await fuelProvider.query(input.search,input.fuel,options);checkRequest(options);
         return json(res,200,liveServices.registerFuel(result,input.search));
       }
@@ -300,7 +303,7 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
       res.end(req.method === 'HEAD' ? undefined : file);
     } catch (error) {
       if (res.writableEnded||res.destroyed||options.signal.aborted) return;
-      if (error instanceof RequestError) return fail(res, error.code === 'BODY_TOO_LARGE' ? 413 : 400, error.code, error.message, error.fields);
+      if (error instanceof RequestError) return fail(res, error.code === 'BODY_TOO_LARGE' ? 413 : error.code==='PLANNER_CAPACITY'?429:400, error.code, error.message, error.fields);
       // Do not leak filesystem paths, tokens, provider responses, or stack traces.
       return fail(res, 500, 'REQUEST_FAILED', 'This request could not be completed. Try again.');
     } finally {res.removeListener('close',disconnected);req.removeListener('aborted',disconnected);}

@@ -1,0 +1,93 @@
+{
+  "status": "pass",
+  "checkedAt": "2026-10-04T12:50:09.456Z",
+  "checks": [
+    {
+      "name": "First document remains uncontrolled",
+      "result": "pass",
+      "evidence": "Installed worker neither claims nor reloads the network document."
+    },
+    {
+      "name": "Incompatible B waits without touching A",
+      "result": "pass",
+      "evidence": "B changes a startup-required DOM ID and matching app references. A retains its document, unsaved input and timeOrigin."
+    },
+    {
+      "name": "Mismatch witness is genuinely incompatible",
+      "result": "pass",
+      "evidence": "B HTML with A-required module references produces a startup error; this is not only a release marker."
+    },
+    {
+      "name": "Reload and query URLs stay A/A",
+      "result": "pass",
+      "evidence": "Network deployment B never supplies the document or queried module under active A."
+    },
+    {
+      "name": "Second tab holds A active",
+      "result": "pass",
+      "evidence": "Closing one controlled tab leaves the incompatible candidate waiting."
+    },
+    {
+      "name": "Offline waiting restart remains A/A",
+      "result": "pass",
+      "evidence": "Document and required app module load from the same active cache."
+    },
+    {
+      "name": "Natural activation starts B/B and preserves unrelated cache",
+      "result": "pass",
+      "evidence": "After all A documents close, a new navigation adopts B and retires only owned obsolete caches."
+    },
+    {
+      "name": "Offline activated restart remains B/B",
+      "result": "pass",
+      "evidence": "The incompatible new document has its matching module without network."
+    },
+    {
+      "name": "Install-time asset drift fails closed",
+      "result": "pass",
+      "evidence": "C manifest is authentic for its intended bytes, but changed app bytes reject candidate installation; B remains complete and candidate cache is removed."
+    },
+    {
+      "name": "Manifest drift fails closed",
+      "result": "pass",
+      "evidence": "Changed manifest bytes cannot install the candidate; active B remains usable."
+    },
+    {
+      "name": "Bound missing asset rejects installation",
+      "result": "pass",
+      "evidence": "A matching manifest and worker reach the app.js HTTP404; active B is preserved and the incomplete candidate cache is removed."
+    },
+    {
+      "name": "Missing active asset never substitutes D",
+      "result": "pass",
+      "evidence": "An incomplete active shell responds503 instead of another release’s executable."
+    }
+  ],
+  "sourceHashes": {
+    "public/sw.js": "42932d4db10b9ce06102064449b49f1b5d2c6f459a990380407a9ab3ce792fb0",
+    "public/index.html": "ffca8743befa9a8b0638c0478f44d7c660230a9a0dc03d7281387a521032030b",
+    "public/app.js": "2615e3d31105b39225ae08e070d05a4572dd5f7d18b5e0076ceb923b1485da00",
+    "public/shell-manifest.json": "a67b4b46963337a40d94dffc11efc7db6484577d40ee30fbaceed68002b9796b",
+    "scripts/shell-release-lib.mjs": "99c10a2069ea9033e457f8610f7c3f620cbe9480ee491552490e4dbab34ecd25",
+    "scripts/shell-coherence-browser-check.mjs": "ba770604085e2f15c94a893ff82b8621dfb3a5faf35062ed27b6ae42e2b2d15b"
+  },
+  "verifiedSourceHashes": {
+    "public/sw.js": "42932d4db10b9ce06102064449b49f1b5d2c6f459a990380407a9ab3ce792fb0",
+    "public/index.html": "ffca8743befa9a8b0638c0478f44d7c660230a9a0dc03d7281387a521032030b",
+    "public/app.js": "2615e3d31105b39225ae08e070d05a4572dd5f7d18b5e0076ceb923b1485da00",
+    "public/shell-manifest.json": "a67b4b46963337a40d94dffc11efc7db6484577d40ee30fbaceed68002b9796b",
+    "scripts/shell-release-lib.mjs": "99c10a2069ea9033e457f8610f7c3f620cbe9480ee491552490e4dbab34ecd25",
+    "scripts/shell-coherence-browser-check.mjs": "ba770604085e2f15c94a893ff82b8621dfb3a5faf35062ed27b6ae42e2b2d15b"
+  },
+  "errors": [],
+  "versions": {
+    "A": "miloroute-shell-v133-67fbf368dd62bf5bc4c73244756c18b5694f1446bfbd13b71dfef8d9b65f6da7",
+    "B": "miloroute-shell-v133-8183a8024cbc2c98ccb42571e7f15f9d83f34ab9663fae823d96a92b5b7adbf2",
+    "C": "miloroute-shell-v133-cec28747e75481c0067e9594d2c83de1503663179881341219c2abe266f040ff",
+    "D": "miloroute-shell-v133-ac5bb2425b59fecedb962e53906e3f60d1aecbd8c47defedc9a8078be41c9304",
+    "E": "miloroute-shell-v133-f104108f3b5bf4109acd69a94d01a5b0234d8f0e991b586092880d647e2caf32"
+  },
+  "actualInstalledWorkers": true,
+  "testOnly": true,
+  "scope": "Owned mirror: startup-required DOM/module incompatibility, waiting/multiple tabs/query URLs, natural activation, offline restart and candidate byte drift. Legacy compatibility bridge and signed/hosted acceptance remain separate."
+}

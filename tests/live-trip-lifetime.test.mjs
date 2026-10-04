@@ -61,7 +61,7 @@ for(const [path,method,name]of directPaths)test(`HTTP ${name} cancels provider s
  let options,release,startedResolve,registered=0;const started=new Promise(resolve=>{startedResolve=resolve;});
  const query=async(...args)=>{options=args.at(-1);startedResolve();await new Promise(resolve=>{release=resolve;});return {status:'ready',stations:[],candidates:[],routes:[],vehicles:[]};};
  const register=value=>{registered++;return value;};
- const liveServices={register,registerCharging:register,registerFuel:register,hotelSearch:query,hotelDetail:query,evEstimate:query,restaurantSearch:query,mealRestaurantSearch:query};
+ const liveServices={assertRouteAdmission:()=>{},assertChargingAdmission:()=>{},assertFuelAdmission:()=>{},register,registerCharging:register,registerFuel:register,hotelSearch:query,hotelDetail:query,evEstimate:query,restaurantSearch:query,mealRestaurantSearch:query};
  const server=createApp({env:{},liveServices,geographyProvider:{geocode:query,reverse:query,route:query},fuelProvider:{query},chargingProvider:{query},vehicleCatalog:{query}});
  await disconnect(server,{path,method,input:{origin:{label:'TEST ONLY origin',coordinates:[2,48]},destination:{label:'TEST ONLY destination',coordinates:[3,47]}},started,release:()=>release()});
  assert.equal(options?.signal?.aborted,true);assert.equal(registered,0);
@@ -77,9 +77,9 @@ for(const operation of ['hotelSearch','hotelDetail'])test(`${operation} cancella
 });
 for(const cancelAt of ['catalog-before','tariff','catalog-after'])test(`EV cancellation at ${cancelAt} stops the next phase and private session publication`,async()=>{
  const controller=new AbortController();let catalogCalls=0,tariffCalls=0;
- const api=createLiveTripServices({env:{},now:()=>START,vehicleCatalog:{query:async opts=>{catalogCalls++;assert.equal(opts.signal,controller.signal);if(cancelAt==='catalog-before'&&catalogCalls===1||cancelAt==='catalog-after'&&catalogCalls===2)controller.abort();return {status:'ready',vehicles:[{id:'test-car',label:'TEST ONLY car'}]};}},evPrices:{capabilities:()=>({}),query:async(_input,coordinates,opts)=>{assert.deepEqual(coordinates,[2,48]);assert.equal(opts.signal,controller.signal);tariffCalls++;if(cancelAt==='tariff')controller.abort();return {status:'ready',offers:[]};}}});
+ const api=createLiveTripServices({env:{},now:()=>START,vehicleCatalog:{query:async opts=>{catalogCalls++;assert.equal(opts.signal,controller.signal);if(cancelAt==='catalog-before'&&catalogCalls===1||cancelAt==='catalog-after'&&catalogCalls===2)controller.abort();return {status:'ready',vehicles:[{id:'46adf982-4e41-431b-833a-dfa89b484c71',label:'TEST ONLY car'}]};}},evPrices:{capabilities:()=>({}),query:async(_input,coordinates,opts)=>{assert.deepEqual(coordinates,[2,48]);assert.equal(opts.signal,controller.signal);tariffCalls++;if(cancelAt==='tariff')controller.abort();return {status:'ready',offers:[]};}}});
  const discovery=api.registerCharging({status:'ready',fetchedAt:new Date(START).toISOString(),stations:[{id:'test-station',name:'TEST ONLY station',coordinates:[2,48]}]});
- await assert.rejects(api.evEstimate({stationToken:discovery.stationToken,stationId:'test-station',vehicleId:'test-car',socStart:20,socEnd:80,startTimeMinutes:720},{signal:controller.signal}),aborted);
+ await assert.rejects(api.evEstimate({stationToken:discovery.stationToken,stationId:'test-station',vehicleId:'46adf982-4e41-431b-833a-dfa89b484c71',socStart:20,socEnd:80,startTimeMinutes:720},{signal:controller.signal}),aborted);
  assert.equal(tariffCalls,cancelAt==='catalog-before'?0:1);assert.equal(catalogCalls,cancelAt==='catalog-after'?2:1);
 });
 

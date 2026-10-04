@@ -1,5 +1,6 @@
 import { createRouteMap, humanPlaceLabel } from './map.mjs';
 import { icon } from './icons.mjs';
+import {plannerResponseError} from './planner-response.mjs';
 import {normalizeTripStops,tripWaypointPoints,tripStopsFingerprint} from './trip-stops.mjs';
 
 /** @typedef {{label:string,coordinates:[number,number],source?:{name:string,url:string}}} Point */
@@ -34,7 +35,7 @@ export function createPrecisePlanner({t,getLanguage,getPreferences,onBusy,onChan
   /** @type {{origin:Point|null,destination:Point|null}} */
   const points={origin:null,destination:null};
   const lookups={origin:null,destination:null};
-  let generation=0,controller=null,result=null,selectedId='',pickTarget=null,restoredUnverified=false;
+  let generation=0,controller=null,result=null,selectedId='',pickTarget=null,restoredUnverified=false,retryUntil=0,retryTimer=null;
   const map=createRouteMap(document.getElementById('road-map'),{getLabel:t,onDrivingFollowChanged,onDiscoverySelected,onStopSelected,onPointSelected:point=>{
     if(!pickTarget)return;
     const key=pickTarget;
@@ -138,6 +139,7 @@ export function createPrecisePlanner({t,getLanguage,getPreferences,onBusy,onChan
   }
   output.addEventListener('click',event=>{const button=event.target instanceof Element?event.target.closest('[data-road-id]'):null;if(button instanceof HTMLButtonElement){selectedId=button.dataset.roadId;render();onReady('choice');}});
   async function plan({preferredId=''}={}) {
+    if(retryUntil>Date.now()){onFeedback(t('planningRateLimited'));return 'failed';}
     if(!validPoint(points.origin)||!validPoint(points.destination)){onFeedback(t('locationMissing'));return 'failed';}
     controller?.abort();const requestController=new AbortController();controller=requestController;const requestGeneration=++generation;
     onFeedback('');onBusy(true,points.destination.label);
@@ -147,6 +149,7 @@ export function createPrecisePlanner({t,getLanguage,getPreferences,onBusy,onChan
       const response=await fetch('/api/route',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({origin:{label:points.origin.label,coordinates:points.origin.coordinates},destination:{label:points.destination.label,coordinates:points.destination.coordinates},...(waypoints.length?{waypoints}:{})}),signal:requestController.signal});
       const data=await response.json();
       if(requestGeneration!==generation||requestController.signal.aborted)return 'cancelled';
+      if(response.status===429&&['PLANNER_CAPACITY','RATE_LIMITED'].includes(data?.error?.code)){const error=plannerResponseError(response,data);onFeedback(t(error.code==='PLANNER_CAPACITY'?'planningBusy':'planningRateLimited'));if(error.code==='RATE_LIMITED'){retryUntil=Date.now()+error.retryAfterSeconds*1000;clearTimeout(retryTimer);retryTimer=setTimeout(()=>{retryTimer=null;if(!controller){onBusy(false,'');if(generation===requestGeneration)onFeedback(t('planningRetryReady'));}},Math.max(1,retryUntil-Date.now()+1));}return 'failed';}
       if(!response.ok||!['ready','no-route','busy','unavailable','disabled'].includes(data.status))throw new Error('route');
       if(data.status!=='ready'){onFeedback(t(data.status==='no-route'?'routeNoRoute':data.status==='busy'?'locationBusy':data.status==='disabled'?'locationDisabled':'routeUnavailable'));return 'failed';}
       if(!Array.isArray(data.routes)||!data.routes.length||data.routes.length>3||data.routes.some(route=>typeof route.id!=='string'||!Number.isFinite(route.distanceMeters)||!Number.isFinite(route.durationSeconds)||route.geometry?.type!=='LineString'||!Array.isArray(route.geometry.coordinates)||route.geometry.coordinates.length<2||route.geometry.coordinates.length>20000||!route.geometry.coordinates.every(coordinates=>validPoint({label:'route',coordinates}))))throw new Error('route-format');
@@ -166,5 +169,5 @@ export function createPrecisePlanner({t,getLanguage,getPreferences,onBusy,onChan
     for(const key of ['origin','destination']){inputs[key].value=points[key]?.label??'';lists[key].replaceChildren();lists[key].hidden=true;renderPoint(key);}
     invalidate();map.setPoints(points.origin,points.destination);onFeedback('');
   }
-  return {focusStop:(id,options={})=>map.focusStop(id,options),clearStopSelection:()=>map.clearStopSelection(),setDiscoveries:(items,options)=>map.setDiscoveries(items,options),focusDiscovery:(id,options={})=>map.focusDiscovery(id,options),setDrivingState:value=>map.setDrivingState(value),focusDriving:()=>map.focusDriving(),setDrivingRoute:route=>{map.setRoutes(route?[route]:result?.routes??[],route?.id??selectedId);},refreshStops:({invalidateRoad=true}={})=>{if(invalidateRoad)invalidate();map.setStops(plannedStopMapPoints(getStops()));if(!invalidateRoad)render();},setActive:active=>{if(!active)stopPicking();map.setActive(active);},swap,focusUserLocation:(point,accuracyMeters)=>map.focusUserLocation(point,accuracyMeters),setUserLocation:(point,accuracyMeters)=>map.setUserLocation(point,accuracyMeters),plan,render,snapshot,restore,getPoint:key=>points[key]?structuredClone(points[key]):null,setPoint,refresh:({fit=true}={})=>{renderPoint('origin');renderPoint('destination');render();map.refreshLabels();if(fit)map.fit();},cancel:()=>{generation++;controller?.abort();},reset:()=>{stopPicking();map.setUserLocation(null);for(const key of ['origin','destination']){lookups[key]?.abort();points[key]=null;/** @type {HTMLInputElement} */(inputs[key]).value='';lists[key].hidden=true;renderPoint(key);}invalidate();map.setPoints(null,null);},fit:()=>map.fit()};
+  return {isRateLimited:()=>retryUntil>Date.now(),focusStop:(id,options={})=>map.focusStop(id,options),clearStopSelection:()=>map.clearStopSelection(),setDiscoveries:(items,options)=>map.setDiscoveries(items,options),focusDiscovery:(id,options={})=>map.focusDiscovery(id,options),setDrivingState:value=>map.setDrivingState(value),focusDriving:()=>map.focusDriving(),setDrivingRoute:route=>{map.setRoutes(route?[route]:result?.routes??[],route?.id??selectedId);},refreshStops:({invalidateRoad=true}={})=>{if(invalidateRoad)invalidate();map.setStops(plannedStopMapPoints(getStops()));if(!invalidateRoad)render();},setActive:active=>{if(!active)stopPicking();map.setActive(active);},swap,focusUserLocation:(point,accuracyMeters)=>map.focusUserLocation(point,accuracyMeters),setUserLocation:(point,accuracyMeters)=>map.setUserLocation(point,accuracyMeters),plan,render,snapshot,restore,getPoint:key=>points[key]?structuredClone(points[key]):null,setPoint,refresh:({fit=true}={})=>{renderPoint('origin');renderPoint('destination');render();map.refreshLabels();if(fit)map.fit();},cancel:()=>{generation++;controller?.abort();},reset:()=>{stopPicking();map.setUserLocation(null);for(const key of ['origin','destination']){lookups[key]?.abort();points[key]=null;/** @type {HTMLInputElement} */(inputs[key]).value='';lists[key].hidden=true;renderPoint(key);}invalidate();map.setPoints(null,null);},fit:()=>map.fit()};
 }

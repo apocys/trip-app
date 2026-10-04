@@ -1,3 +1,4 @@
+import {TICKET_LIMITS,checkTicketCapacity,publishTickets} from './ticket-capacity.mjs';
 import {randomBytes} from 'node:crypto';
 import {EV_PRICE_SOURCE} from './ev-prices.mjs';
 
@@ -54,10 +55,9 @@ export function createEvSessionRegistry({now=()=>Date.now(),retentionApproved=()
   const clock=now(),observed=Date.parse(result?.observedAt),expiry=Math.min(clock+EV_SESSION_TTL,observed+EV_SESSION_TTL,discoveryExpiresAt);
   if(!retentionApproved()||result?.status!=='ready'||!validPoint(point)||!text(vehicleLabel)||!Number.isFinite(observed)||observed>clock||!Number.isFinite(expiry)||expiry<=clock||result.stationId!==request.stationId||result.vehicleId!==request.vehicleId||result.socStart!==request.socStart||result.socEnd!==request.socEnd||result.startTimeMinutes!==request.startTimeMinutes||!Array.isArray(result.offers))return result;
   if(!result.offers.some(offer=>offer.currency==='EUR'&&offer.pointEstimates?.some(value=>integer(value.sessionCents,0,1000000000)&&value.isAveragePrice===false&&exactEvSessionUnits(value))))return result;
-  for(const [key,value]of sessions)if(value.expiresAt<=clock)sessions.delete(key);
-  if(sessions.size>=100)sessions.delete(sessions.keys().next().value);
+
   const token=randomBytes(24).toString('base64url');
-  sessions.set(token,{result:structuredClone(result),request:structuredClone(request),point:structuredClone(point),vehicleLabel,expiresAt:expiry});
+  publishTickets(sessions,[[token,{result:structuredClone(result),request:structuredClone(request),point:structuredClone(point),vehicleLabel,expiresAt:expiry}]],TICKET_LIMITS.evSessions,clock);
   return {...result,sessionToken:token,sessionExpiresAt:new Date(expiry).toISOString(),sessionPoint:structuredClone(point),sessionVehicleLabel:vehicleLabel};
  }
  function resolveEvSession(input){
@@ -70,5 +70,5 @@ export function createEvSessionRegistry({now=()=>Date.now(),retentionApproved=()
   if(!offer||offer.currency!=='EUR'||offer.startTimeMinutes!==row.request.startTimeMinutes||!point||!units||point.isAveragePrice!==false||point.noPriceReason||!integer(point.sessionCents,0,1000000000)||!UUID.test(input.vehicleId)||!UUID.test(input.tariffId)||!EV_SESSION_PLUGS.includes(input.plug))return unknown('session-price-unavailable-or-unmatched');
   return {status:'ready',stationId:row.request.stationId,vehicleId:row.request.vehicleId,vehicleLabel:row.vehicleLabel,tariffId:offer.tariffId,plug:point.plug,powerKw:point.powerKw,...units,sessionCents:point.sessionCents,socStart:row.request.socStart,socEnd:row.request.socEnd,startTimeMinutes:row.request.startTimeMinutes,observedAt:row.result.observedAt,quoteExpiresAt:new Date(row.expiresAt).toISOString(),source:{name:'Chargeprice modeled session',url:EV_PRICE_SOURCE},monthlyFeeCents:offer.monthlyFeeCents,monthlyMinSpendCents:offer.monthlyMinSpendCents,blockingFeeStartMinutes:point.blockingFeeStartMinutes,eligibility:offer.eligibility,feesComplete:false,arrivalTariffVerified:false};
  }
- return {register,resolveEvSession};
+ return {register,resolveEvSession,checkCapacity(){if(retentionApproved())checkTicketCapacity(sessions,TICKET_LIMITS.evSessions,now());}};
 }

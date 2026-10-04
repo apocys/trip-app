@@ -1,0 +1,2386 @@
+TAP version 13
+# Subtest: mixed readable: save fails before writes and retains exact original history
+not ok 1 - mixed readable: save fails before writes and retains exact original history
+  ---
+  duration_ms: 2.637917
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/road-history-integrity.test.mjs:14:51'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/road-history-integrity.test.mjs:14:179)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: mixed readable: delete fails before writes and retains exact original history
+not ok 2 - mixed readable: delete fails before writes and retains exact original history
+  ---
+  duration_ms: 0.198625
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/road-history-integrity.test.mjs:14:51'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/road-history-integrity.test.mjs:14:179)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: mixed readable: absent-ID delete fails before writes and retains exact original history
+not ok 3 - mixed readable: absent-ID delete fails before writes and retains exact original history
+  ---
+  duration_ms: 0.143417
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/road-history-integrity.test.mjs:14:51'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/road-history-integrity.test.mjs:14:179)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: mixed readable: progress fails before writes and retains exact original history
+not ok 4 - mixed readable: progress fails before writes and retains exact original history
+  ---
+  duration_ms: 0.432625
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/road-history-integrity.test.mjs:14:51'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/road-history-integrity.test.mjs:14:179)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: mixed readable: compatible read stays [] while status reports unavailable
+not ok 5 - mixed readable: compatible read stays [] while status reports unavailable
+  ---
+  duration_ms: 1.440958
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/road-history-integrity.test.mjs:15:2'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   {
+    +     id: 'retained',
+    +     name: 'TEST ONLY road',
+    +     preferences: {
+    +       departureDate: '2026-10-08',
+    +       destination: 'Barcelona',
+    +       party: {
+    +         adults: 2,
+    +         children: 0,
+    +         rooms: 1
+    +       },
+    +       preferences: {
+    +         foodPreferences: [],
+    +         maxContinuousDrivingMinutes: 120,
+    +         maxDailyDrivingHours: 6,
+    +         overnightBudgetCents: 14000,
+    +         requireEvCharging: false,
+    +         requiredAmenities: []
+    +       },
+    +       vehicle: {
+    +         kind: 'ev'
+    +       }
+    +     },
+    +     savedAt: '2026-10-04T10:00:00.000Z',
+    +     snapshot: {
+    +       destination: {
+    +         coordinates: [
+    +           4,
+    +           45
+    +         ],
+    +         label: 'TEST ONLY End'
+    +       },
+    +       mealPreferences: {
+    +         dinner: {
+    +           end: '21:00',
+    +           mode: 'suggest',
+    +           start: '19:00'
+    +         },
+    +         lunch: {
+    +           end: '14:00',
+    +           mode: 'suggest',
+    +           start: '12:00'
+    +         },
+    +         minimumMinutes: 30,
+    +         version: 1
+    +       },
+    +       origin: {
+    +         coordinates: [
+    +           2,
+    +           48
+    +         ],
+    +         label: 'TEST ONLY Start'
+    +       },
+    +       result: {
+    +         dataMode: 'provider-reference',
+    +         disclosure: '',
+    +         fetchedAt: null,
+    +         routes: [
+    +           {
+    +             chargingCostCents: null,
+    +             distanceMeters: 450000,
+    +             durationSeconds: 18000,
+    +             fuelCostCents: null,
+    +             geometry: {
+    +               coordinates: [
+    +                 [
+    +                   2,
+    +                   48
+    +                 ],
+    +                 [
+    +                   4,
+    +                   45
+    +                 ]
+    +               ],
+    +               type: 'LineString'
+    +             },
+    +             id: 'road-1',
+    +             tolls: {
+    +               costCents: null,
+    +               status: 'unknown'
+    +             }
+    +           }
+    +         ],
+    +         snappedPoints: [],
+    +         source: {},
+    +         status: 'ready',
+    +         waypoints: []
+    +       },
+    +       selectedRouteId: 'road-1',
+    +       stops: []
+    +     }
+    +   }
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0:
+      id: 'retained'
+      name: 'TEST ONLY road'
+      savedAt: '2026-10-04T10:00:00.000Z'
+      snapshot:
+        origin:
+          label: 'TEST ONLY Start'
+          coordinates:
+            0: 2
+            1: 48
+        destination:
+          label: 'TEST ONLY End'
+          coordinates:
+            0: 4
+            1: 45
+        stops:
+        mealPreferences:
+          version: 1
+          minimumMinutes: 30
+          lunch:
+            mode: 'suggest'
+            start: '12:00'
+            end: '14:00'
+          dinner:
+            mode: 'suggest'
+            start: '19:00'
+            end: '21:00'
+        selectedRouteId: 'road-1'
+        result:
+          status: 'ready'
+          dataMode: 'provider-reference'
+          waypoints:
+          routes:
+            0:
+              id: 'road-1'
+              distanceMeters: 450000
+              durationSeconds: 18000
+              geometry:
+                type: 'LineString'
+                coordinates:
+                  0:
+                    0: 2
+                    1: 48
+                  1:
+                    0: 4
+                    1: 45
+              tolls:
+                status: 'unknown'
+                costCents: ~
+              fuelCostCents: ~
+              chargingCostCents: ~
+          source:
+          fetchedAt: ~
+          disclosure: ''
+          snappedPoints:
+      preferences:
+        destination: 'Barcelona'
+        departureDate: '2026-10-08'
+        party:
+          adults: 2
+          children: 0
+          rooms: 1
+        vehicle:
+          kind: 'ev'
+        preferences:
+          maxDailyDrivingHours: 6
+          maxContinuousDrivingMinutes: 120
+          overnightBudgetCents: 14000
+          foodPreferences:
+          requiredAmenities:
+          requireEvCharging: false
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/road-history-integrity.test.mjs:15:123)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: mixed readable: deliberate Clear can erase unreadable history
+ok 6 - mixed readable: deliberate Clear can erase unreadable history
+  ---
+  duration_ms: 0.272833
+  type: 'test'
+  ...
+# Subtest: over-limit: save fails before writes and retains exact original history
+not ok 7 - over-limit: save fails before writes and retains exact original history
+  ---
+  duration_ms: 1.16675
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/road-history-integrity.test.mjs:14:51'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/road-history-integrity.test.mjs:14:179)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: over-limit: delete fails before writes and retains exact original history
+not ok 8 - over-limit: delete fails before writes and retains exact original history
+  ---
+  duration_ms: 0.784375
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/road-history-integrity.test.mjs:14:51'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/road-history-integrity.test.mjs:14:179)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: over-limit: absent-ID delete fails before writes and retains exact original history
+not ok 9 - over-limit: absent-ID delete fails before writes and retains exact original history
+  ---
+  duration_ms: 2.916458
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/road-history-integrity.test.mjs:14:51'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/road-history-integrity.test.mjs:14:179)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: over-limit: progress fails before writes and retains exact original history
+not ok 10 - over-limit: progress fails before writes and retains exact original history
+  ---
+  duration_ms: 2.80575
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/road-history-integrity.test.mjs:14:51'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/road-history-integrity.test.mjs:14:179)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: over-limit: compatible read stays [] while status reports unavailable
+not ok 11 - over-limit: compatible read stays [] while status reports unavailable
+  ---
+  duration_ms: 6.921334
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/road-history-integrity.test.mjs:15:2'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   {
+    +     id: 'retained',
+    +     name: 'TEST ONLY road',
+    +     preferences: {
+    +       departureDate: '2026-10-08',
+    +       destination: 'Barcelona',
+    +       party: {
+    +         adults: 2,
+    +         children: 0,
+    +         rooms: 1
+    +       },
+    +       preferences: {
+    +         foodPreferences: [],
+    +         maxContinuousDrivingMinutes: 120,
+    +         maxDailyDrivingHours: 6,
+    +         overnightBudgetCents: 14000,
+    +         requireEvCharging: false,
+    +         requiredAmenities: []
+    +       },
+    +       vehicle: {
+    +         kind: 'ev'
+    +       }
+    +     },
+    +     savedAt: '2026-10-04T10:00:00.000Z',
+    +     snapshot: {
+    +       destination: {
+    +         coordinates: [
+    +           4,
+    +           45
+    +         ],
+    +         label: 'TEST ONLY End'
+    +       },
+    +       mealPreferences: {
+    +         dinner: {
+    +           end: '21:00',
+    +           mode: 'suggest',
+    +           start: '19:00'
+    +         },
+    +         lunch: {
+    +           end: '14:00',
+    +           mode: 'suggest',
+    +           start: '12:00'
+    +         },
+    +         minimumMinutes: 30,
+    +         version: 1
+    +       },
+    +       origin: {
+    +         coordinates: [
+    +           2,
+    +           48
+    +         ],
+    +         label: 'TEST ONLY Start'
+    +       },
+    +       result: {
+    +         dataMode: 'provider-reference',
+    +         disclosure: '',
+    +         fetchedAt: null,
+    +         routes: [
+    +           {
+    +             chargingCostCents: null,
+    +             distanceMeters: 450000,
+    +             durationSeconds: 18000,
+    +             fuelCostCents: null,
+    +             geometry: {
+    +               coordinates: [
+    +                 [
+    +                   2,
+    +                   48
+    +                 ],
+    +                 [
+    +                   4,
+    +                   45
+    +                 ]
+    +               ],
+    +               type: 'LineString'
+    +             },
+    +             id: 'road-1',
+    +             tolls: {
+    +               costCents: null,
+    +               status: 'unknown'
+    +             }
+    +           }
+    +         ],
+    +         snappedPoints: [],
+    +         source: {},
+    +         status: 'ready',
+    +         waypoints: []
+    +       },
+    +       selectedRouteId: 'road-1',
+    +       stops: []
+    +     }
+    +   },
+    +   {
+    +     id: 'record-1',
+    +     name: 'TEST ONLY road',
+    +     preferences: {
+    +       departureDate: '2026-10-08',
+    +       destination: 'Barcelona',
+    +       party: {
+    +         adults: 2,
+    +         children: 0,
+    +         rooms: 1
+    +       },
+    +       preferences: {
+    +         foodPreferences: [],
+    +         maxContinuousDrivingMinutes: 120,
+    +         maxDailyDrivingHours: 6,
+    +         overnightBudgetCents: 14000,
+    +         requireEvCharging: false,
+    +         requiredAmenities: []
+    +       },
+    +       vehicle: {
+    +         kind: 'ev'
+    +       }
+    +     },
+    +     savedAt: '2026-10-04T10:00:00.000Z',
+    +     snapshot: {
+    +       destination: {
+    +         coordinates: [
+    +           4,
+    +           45
+    +         ],
+    +         label: 'TEST ONLY End'
+    +       },
+    +       mealPreferences: {
+    +         dinner: {
+    +           end: '21:00',
+    +           mode: 'suggest',
+    +           start: '19:00'
+    +         },
+    +         lunch: {
+    +           end: '14:00',
+    +           mode: 'suggest',
+    +           start: '12:00'
+    +         },
+    +         minimumMinutes: 30,
+    +         version: 1
+    +       },
+    +       origin: {
+    +         coordinates: [
+    +           2,
+    +           48
+    +         ],
+    +         label: 'TEST ONLY Start'
+    +       },
+    +       result: {
+    +         dataMode: 'provider-reference',
+    +         disclosure: '',
+    +         fetchedAt: null,
+    +         routes: [
+    +           {
+    +             chargingCostCents: null,
+    +             distanceMeters: 450000,
+    +             durationSeconds: 18000,
+    +             fuelCostCents: null,
+    +             geometry: {
+    +               coordinates: [
+    +                 [
+    +                   2,
+    +                   48
+    +                 ],
+    +                 [
+    +                   4,
+    +                   45
+    +                 ]
+    +               ],
+    +               type: 'LineString'
+    +             },
+    +             id: 'road-1',
+    +             tolls: {
+    +               costCents: null,
+    +               status: 'unknown'
+    +             }
+    +           }
+    +         ],
+    +         snappedPoints: [],
+    +         source: {},
+    +         status: 'ready',
+    +         waypoints: []
+    +       },
+    +       selectedRouteId: 'road-1',
+    +       stops: []
+    +     }
+    +   },
+    +   {
+    +     id: 'record-2',
+    +     name: 'TEST ONLY road',
+    +     preferences: {
+    +       departureDate: '2026-10-08',
+    +       destination: 'Barcelona',
+    +       party: {
+    +         adults: 2,
+    +         children: 0,
+    +         rooms: 1
+    +       },
+    +       preferences: {
+    +         foodPreferences: [],
+    +         maxContinuousDrivingMinutes: 120,
+    +         maxDailyDrivingHours: 6,
+    +         overnightBudgetCents: 14000,
+    +         requireEvCharging: false,
+    +         requiredAmenities: []
+    +       },
+    +       vehicle: {
+    +         kind: 'ev'
+    +       }
+    +     },
+    +     savedAt: '2026-10-04T10:00:00.000Z',
+    +     snapshot: {
+    +       destination: {
+    +         coordinates: [
+    +           4,
+    +           45
+    +         ],
+    +         label: 'TEST ONLY End'
+    +       },
+    +       mealPreferences: {
+    +         dinner: {
+    +           end: '21:00',
+    +           mode: 'suggest',
+    +           start: '19:00'
+    +         },
+    +         lunch: {
+    +           end: '14:00',
+    +           mode: 'suggest',
+    +           start: '12:00'
+    +         },
+    +         minimumMinutes: 30,
+    +         version: 1
+    +       },
+    +       origin: {
+    +         coordinates: [
+    +           2,
+    +           48
+    +         ],
+    +         label: 'TEST ONLY Start'
+    +       },
+    +       result: {
+    +         dataMode: 'provider-reference',
+    +         disclosure: '',
+    +         fetchedAt: null,
+    +         routes: [
+    +           {
+    +             chargingCostCents: null,
+    +             distanceMeters: 450000,
+    +             durationSeconds: 18000,
+    +             fuelCostCents: null,
+    +             geometry: {
+    +               coordinates: [
+    +                 [
+    +                   2,
+    +                   48
+    +                 ],
+    +                 [
+    +                   4,
+    +                   45
+    +                 ]
+    +               ],
+    +               type: 'LineString'
+    +             },
+    +             id: 'road-1',
+    +             tolls: {
+    +               costCents: null,
+    +               status: 'unknown'
+    +             }
+    +           }
+    +         ],
+    +         snappedPoints: [],
+    +         source: {},
+    +         status: 'ready',
+    +         waypoints: []
+    +       },
+    +       selectedRouteId: 'road-1',
+    +       stops: []
+    +     }
+    +   },
+    +   {
+    +     id: 'record-3',
+    +     name: 'TEST ONLY road',
+    +     preferences: {
+    +       departureDate: '2026-10-08',
+    +       destination: 'Barcelona',
+    +       party: {
+    +         adults: 2,
+    +         children: 0,
+    +         rooms: 1
+    +       },
+    +       preferences: {
+    +         foodPreferences: [],
+    +         maxContinuousDrivingMinutes: 120,
+    +         maxDailyDrivingHours: 6,
+    +         overnightBudgetCents: 14000,
+    +         requireEvCharging: false,
+    +         requiredAmenities: []
+    +       },
+    +       vehicle: {
+    +         kind: 'ev'
+    +       }
+    +     },
+    +     savedAt: '2026-10-04T10:00:00.000Z',
+    +     snapshot: {
+    +       destination: {
+    +         coordinates: [
+    +           4,
+    +           45
+    +         ],
+    +         label: 'TEST ONLY End'
+    +       },
+    +       mealPreferences: {
+    +         dinner: {
+    +           end: '21:00',
+    +           mode: 'suggest',
+    +           start: '19:00'
+    +         },
+    +         lunch: {
+    +           end: '14:00',
+    +           mode: 'suggest',
+    +           start: '12:00'
+    +         },
+    +         minimumMinutes: 30,
+    +         version: 1
+    +       },
+    +       origin: {
+    +         coordinates: [
+    +           2,
+    +           48
+    +         ],
+    +         label: 'TEST ONLY Start'
+    +       },
+    +       result: {
+    +         dataMode: 'provider-reference',
+    +         disclosure: '',
+    +         fetchedAt: null,
+    +         routes: [
+    +           {
+    +             chargingCostCents: null,
+    +             distanceMeters: 450000,
+    +             durationSeconds: 18000,
+    +             fuelCostCents: null,
+    +             geometry: {
+    +               coordinates: [
+    +                 [
+    +                   2,
+    +                   48
+    +                 ],
+    +                 [
+    +                   4,
+    +                   45
+    +                 ]
+    +               ],
+    +               type: 'LineString'
+    +             },
+    +             id: 'road-1',
+    +             tolls: {
+    +               costCents: null,
+    +               status: 'unknown'
+    +             }
+    +           }
+    +         ],
+    +         snappedPoints: [],
+    +         source: {},
+    +         status: 'ready',
+    +         waypoints: []
+    +       },
+    +       selectedRouteId: 'road-1',
+    +       stops: []
+    +     }
+    +   },
+    +   {
+    +     id: 'record-4',
+    +     name: 'TEST ONLY road',
+    +     preferences: {
+    +       departureDate: '2026-10-08',
+    +       destination: 'Barcelona',
+    +       party: {
+    +         adults: 2,
+    +         children: 0,
+    +         rooms: 1
+    +       },
+    +       preferences: {
+    +         foodPreferences: [],
+    +         maxContinuousDrivingMinutes: 120,
+    +         maxDailyDrivingHours: 6,
+    +         overnightBudgetCents: 14000,
+    +         requireEvCharging: false,
+    +         requiredAmenities: []
+    +       },
+    +       vehicle: {
+    +         kind: 'ev'
+    +       }
+    +     },
+    +     savedAt: '2026-10-04T10:00:00.000Z',
+    +     snapshot: {
+    +       destination: {
+    +         coordinates: [
+    +           4,
+    +           45
+    +         ],
+    +         label: 'TEST ONLY End'
+    +       },
+    +       mealPreferences: {
+    +         dinner: {
+    +           end: '21:00',
+    +           mode: 'suggest',
+    +           start: '19:00'
+    +         },
+    +         lunch: {
+    +           end: '14:00',
+    +           mode: 'suggest',
+    +           start: '12:00'
+    +         },
+    +         minimumMinutes: 30,
+    +         version: 1
+    +       },
+    +       origin: {
+    +         coordinates: [
+    +           2,
+    +           48
+    +         ],
+    +         label: 'TEST ONLY Start'
+    +       },
+    +       result: {
+    +         dataMode: 'provider-reference',
+    +         disclosure: '',
+    +         fetchedAt: null,
+    +         routes: [
+    +           {
+    +             chargingCostCents: null,
+    +             distanceMeters: 450000,
+    +             durationSeconds: 18000,
+    +             fuelCostCents: null,
+    +             geometry: {
+    +               coordinates: [
+    +                 [
+    +                   2,
+    +                   48
+    +                 ],
+    +                 [
+    +                   4,
+    +                   45
+    +                 ]
+    +               ],
+    +               type: 'LineString'
+    +             },
+    +             id: 'road-1',
+    +             tolls: {
+    +               costCents: null,
+    +               status: 'unknown'
+    +             }
+    +           }
+    +         ],
+    +         snappedPoints: [],
+    +         source: {},
+    +         status: 'ready',
+    +         waypoints: []
+    +       },
+    +       selectedRouteId: 'road-1',
+    +       stops: []
+    +     }
+    +   },
+    +   {
+    +     id: 'record-5',
+    +     name: 'TEST ONLY road',
+    +     preferences: {
+    +       departureDate: '2026-10-08',
+    +       destination: 'Barcelona',
+    +       party: {
+    +         adults: 2,
+    +         children: 0,
+    +         rooms: 1
+    +       },
+    +       preferences: {
+    +         foodPreferences: [],
+    +         maxContinuousDrivingMinutes: 120,
+    +         maxDailyDrivingHours: 6,
+    +         overnightBudgetCents: 14000,
+    +         requireEvCharging: false,
+    +         requiredAmenities: []
+    +       },
+    +       vehicle: {
+    +         kind: 'ev'
+    +       }
+    +     },
+    +     savedAt: '2026-10-04T10:00:00.000Z',
+    +     snapshot: {
+    +       destination: {
+    +         coordinates: [
+    +           4,
+    +           45
+    +         ],
+    +         label: 'TEST ONLY End'
+    +       },
+    +       mealPreferences: {
+    +         dinner: {
+    +           end: '21:00',
+    +           mode: 'suggest',
+    +           start: '19:00'
+    +         },
+    +         lunch: {
+    +           end: '14:00',
+    +           mode: 'suggest',
+    +           start: '12:00'
+    +         },
+    +         minimumMinutes: 30,
+    +         version: 1
+    +       },
+    +       origin: {
+    +         coordinates: [
+    +           2,
+    +           48
+    +         ],
+    +         label: 'TEST ONLY Start'
+    +       },
+    +       result: {
+    +         dataMode: 'provider-reference',
+    +         disclosure: '',
+    +         fetchedAt: null,
+    +         routes: [
+    +           {
+    +             chargingCostCents: null,
+    +             distanceMeters: 450000,
+    +             durationSeconds: 18000,
+    +             fuelCostCents: null,
+    +             geometry: {
+    +               coordinates: [
+    +                 [
+    +                   2,
+    +                   48
+    +                 ],
+    +                 [
+    +                   4,
+    +                   45
+    +                 ]
+    +               ],
+    +               type: 'LineString'
+    +             },
+    +             id: 'road-1',
+    +             tolls: {
+    +               costCents: null,
+    +               status: 'unknown'
+    +             }
+    +           }
+    +         ],
+    +         snappedPoints: [],
+    +         source: {},
+    +         status: 'ready',
+    +         waypoints: []
+    +       },
+    +       selectedRouteId: 'road-1',
+    +       stops: []
+    +     }
+    +   },
+    +   {
+    +     id: 'record-6',
+    +     name: 'TEST ONLY road',
+    +     preferences: {
+    +       departureDate: '2026-10-08',
+    +       destination: 'Barcelona',
+    +       party: {
+    +         adults: 2,
+    +         children: 0,
+    +         rooms: 1
+    +       },
+    +       preferences: {
+    +         foodPreferences: [],
+    +         maxContinuousDrivingMinutes: 120,
+    +         maxDailyDrivingHours: 6,
+    +         overnightBudgetCents: 14000,
+    +         requireEvCharging: false,
+    +         requiredAmenities: []
+    +       },
+    +       vehicle: {
+    +         kind: 'ev'
+    +       }
+    +     },
+    +     savedAt: '2026-10-04T10:00:00.000Z',
+    +     snapshot: {
+    +       destination: {
+    +         coordinates: [
+    +           4,
+    +           45
+    +         ],
+    +         label: 'TEST ONLY End'
+    +       },
+    +       mealPreferences: {
+    +         dinner: {
+    +           end: '21:00',
+    +           mode: 'suggest',
+    +           start: '19:00'
+    +         },
+    +         lunch: {
+    +           end: '14:00',
+    +           mode: 'suggest',
+    +           start: '12:00'
+    +         },
+    +         minimumMinutes: 30,
+    +         version: 1
+    +       },
+    +       origin: {
+    +         coordinates: [
+    +           2,
+    +           48
+    +         ],
+    +         label: 'TEST ONLY Start'
+    +       },
+    +       result: {
+    +         dataMode: 'provider-reference',
+    +         disclosure: '',
+    +         fetchedAt: null,
+    +         routes: [
+    +           {
+    +             chargingCostCents: null,
+    +             distanceMeters: 450000,
+    +             durationSeconds: 18000,
+    +             fuelCostCents: null,
+    +             geometry: {
+    +               coordinates: [
+    +                 [
+    +                   2,
+    +                   48
+    +                 ],
+    +                 [
+    +                   4,
+    +                   45
+    +                 ]
+    +               ],
+    +               type: 'LineString'
+    +             },
+    +             id: 'road-1',
+    +             tolls: {
+    +               costCents: null,
+    +               status: 'unknown'
+    +             }
+    +           }
+    +         ],
+    +         snappedPoints: [],
+    +         source: {},
+    +         status: 'ready',
+    +         waypoints: []
+    +       },
+    +       selectedRouteId: 'road-1',
+    +       stops: []
+    +     }
+    +   },
+    +   {
+    +     id: 'record-7',
+    +     name: 'TEST ONLY road',
+    +     preferences: {
+    +       departureDate: '2026-10-08',
+    +       destination: 'Barcelona',
+    +       party: {
+    +         adults: 2,
+    +         children: 0,
+    +         rooms: 1
+    +       },
+    +       preferences: {
+    +         foodPreferences: [],
+    +         maxContinuousDrivingMinutes: 120,
+    +         maxDailyDrivingHours: 6,
+    +         overnightBudgetCents: 14000,
+    +         requireEvCharging: false,
+    +         requiredAmenities: []
+    +       },
+    +       vehicle: {
+    +         kind: 'ev'
+    +       }
+    +     },
+    +     savedAt: '2026-10-04T10:00:00.000Z',
+    +     snapshot: {
+    +       destination: {
+    +         coordinates: [
+    +           4,
+    +           45
+    +         ],
+    +         label: 'TEST ONLY End'
+    +       },
+    +       mealPreferences: {
+    +         dinner: {
+    +           end: '21:00',
+    +           mode: 'suggest',
+    +           start: '19:00'
+    +         },
+    +         lunch: {
+    +           end: '14:00',
+    +           mode: 'suggest',
+    +           start: '12:00'
+    +         },
+    +         minimumMinutes: 30,
+    +         version: 1
+    +       },
+    +       origin: {
+    +         coordinates: [
+    +           2,
+    +           48
+    +         ],
+    +         label: 'TEST ONLY Start'
+    +       },
+    +       result: {
+    +         dataMode: 'provider-reference',
+    +         disclosure: '',
+    +         fetchedAt: null,
+    +         routes: [
+    +           {
+    +             chargingCostCents: null,
+    +             distanceMeters: 450000,
+    +             durationSeconds: 18000,
+    +             fuelCostCents: null,
+    +             geometry: {
+    +               coordinates: [
+    +                 [
+    +                   2,
+    +                   48
+    +                 ],
+    +                 [
+    +                   4,
+    +                   45
+    +                 ]
+    +               ],
+    +               type: 'LineString'
+    +             },
+    +             id: 'road-1',
+    +             tolls: {
+    +               costCents: null,
+    +               status: 'unknown'
+    +             }
+    +           }
+    +         ],
+    +         snappedPoints: [],
+    +         source: {},
+    +         status: 'ready',
+    +         waypoints: []
+    +       },
+    +       selectedRouteId: 'road-1',
+    +       stops: []
+    +     }
+    +   },
+    +   {
+    +     id: 'record-8',
+    +     name: 'TEST ONLY road',
+    +     preferences: {
+    +       departureDate: '2026-10-08',
+    +       destination: 'Barcelona',
+    +       party: {
+    +         adults: 2,
+    +         children: 0,
+    +         rooms: 1
+    +       },
+    +       preferences: {
+    +         foodPreferences: [],
+    +         maxContinuousDrivingMinutes: 120,
+    +         maxDailyDrivingHours: 6,
+    +         overnightBudgetCents: 14000,
+    +         requireEvCharging: false,
+    +         requiredAmenities: []
+    +       },
+    +       vehicle: {
+    +         kind: 'ev'
+    +       }
+    +     },
+    +     savedAt: '2026-10-04T10:00:00.000Z',
+    +     snapshot: {
+    +       destination: {
+    +         coordinates: [
+    +           4,
+    +           45
+    +         ],
+    +         label: 'TEST ONLY End'
+    +       },
+    +       mealPreferences: {
+    +         dinner: {
+    +           end: '21:00',
+    +           mode: 'suggest',
+    +           start: '19:00'
+    +         },
+    +         lunch: {
+    +           end: '14:00',
+    +           mode: 'suggest',
+    +           start: '12:00'
+    +         },
+    +         minimumMinutes: 30,
+    +         version: 1
+    +       },
+    +       origin: {
+    +         coordinates: [
+    +           2,
+    +           48
+    +         ],
+    +         label: 'TEST ONLY Start'
+    +       },
+    +       result: {
+    +         dataMode: 'provider-reference',
+    +         disclosure: '',
+    +         fetchedAt: null,
+    +         routes: [
+    +           {
+    +             chargingCostCents: null,
+    +             distanceMeters: 450000,
+    +             durationSeconds: 18000,
+    +             fuelCostCents: null,
+    +             geometry: {
+    +               coordinates: [
+    +                 [
+    +                   2,
+    +                   48
+    +                 ],
+    +                 [
+    +                   4,
+    +                   45
+    +                 ]
+    +               ],
+    +               type: 'LineString'
+    +             },
+    +             id: 'road-1',
+    +             tolls: {
+    +               costCents: null,
+    +               status: 'unknown'
+    +             }
+    +           }
+    +         ],
+    +         snappedPoints: [],
+    +         source: {},
+    +         status: 'ready',
+    +         waypoints: []
+    +       },
+    +       selectedRouteId: 'road-1',
+    +       stops: []
+    +     }
+    +   },
+    +   {
+    +     id: 'record-9',
+    +     name: 'TEST ONLY road',
+    +     preferences: {
+    +       departureDate: '2026-10-08',
+    +       destination: 'Barcelona',
+    +       party: {
+    +         adults: 2,
+    +         children: 0,
+    +         rooms: 1
+    +       },
+    +       preferences: {
+    +         foodPreferences: [],
+    +         maxContinuousDrivingMinutes: 120,
+    +         maxDailyDrivingHours: 6,
+    +         overnightBudgetCents: 14000,
+    +         requireEvCharging: false,
+    +         requiredAmenities: []
+    +       },
+    +       vehicle: {
+    +         kind: 'ev'
+    +       }
+    +     },
+    +     savedAt: '2026-10-04T10:00:00.000Z',
+    +     snapshot: {
+    +       destination: {
+    +         coordinates: [
+    +           4,
+    +           45
+    +         ],
+    +         label: 'TEST ONLY End'
+    +       },
+    +       mealPreferences: {
+    +         dinner: {
+    +           end: '21:00',
+    +           mode: 'suggest',
+    +           start: '19:00'
+    +         },
+    +         lunch: {
+    +           end: '14:00',
+    +           mode: 'suggest',
+    +           start: '12:00'
+    +         },
+    +         minimumMinutes: 30,
+    +         version: 1
+    +       },
+    +       origin: {
+    +         coordinates: [
+    +           2,
+    +           48
+    +         ],
+    +         label: 'TEST ONLY Start'
+    +       },
+    +       result: {
+    +         dataMode: 'provider-reference',
+    +         disclosure: '',
+    +         fetchedAt: null,
+    +         routes: [
+    +           {
+    +             chargingCostCents: null,
+    +             distanceMeters: 450000,
+    +             durationSeconds: 18000,
+    +             fuelCostCents: null,
+    +             geometry: {
+    +               coordinates: [
+    +                 [
+    +                   2,
+    +                   48
+    +                 ],
+    +                 [
+    +                   4,
+    +                   45
+    +                 ]
+    +               ],
+    +               type: 'LineString'
+    +             },
+    +             id: 'road-1',
+    +             tolls: {
+    +               costCents: null,
+    +               status: 'unknown'
+    +             }
+    +           }
+    +         ],
+    +         snappedPoints: [],
+    +         source: {},
+    +         status: 'ready',
+    +         waypoints: []
+    +       },
+    +       selectedRouteId: 'road-1',
+    +       stops: []
+    +     }
+    +   }
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0:
+      id: 'retained'
+      name: 'TEST ONLY road'
+      savedAt: '2026-10-04T10:00:00.000Z'
+      snapshot:
+        origin:
+          label: 'TEST ONLY Start'
+          coordinates:
+            0: 2
+            1: 48
+        destination:
+          label: 'TEST ONLY End'
+          coordinates:
+            0: 4
+            1: 45
+        stops:
+        mealPreferences:
+          version: 1
+          minimumMinutes: 30
+          lunch:
+            mode: 'suggest'
+            start: '12:00'
+            end: '14:00'
+          dinner:
+            mode: 'suggest'
+            start: '19:00'
+            end: '21:00'
+        selectedRouteId: 'road-1'
+        result:
+          status: 'ready'
+          dataMode: 'provider-reference'
+          waypoints:
+          routes:
+            0:
+              id: 'road-1'
+              distanceMeters: 450000
+              durationSeconds: 18000
+              geometry:
+                type: 'LineString'
+                coordinates:
+                  0:
+                    0: 2
+                    1: 48
+                  1:
+                    0: 4
+                    1: 45
+              tolls:
+                status: 'unknown'
+                costCents: ~
+              fuelCostCents: ~
+              chargingCostCents: ~
+          source:
+          fetchedAt: ~
+          disclosure: ''
+          snappedPoints:
+      preferences:
+        destination: 'Barcelona'
+        departureDate: '2026-10-08'
+        party:
+          adults: 2
+          children: 0
+          rooms: 1
+        vehicle:
+          kind: 'ev'
+        preferences:
+          maxDailyDrivingHours: 6
+          maxContinuousDrivingMinutes: 120
+          overnightBudgetCents: 14000
+          foodPreferences:
+          requiredAmenities:
+          requireEvCharging: false
+    1:
+      id: 'record-1'
+      name: 'TEST ONLY road'
+      savedAt: '2026-10-04T10:00:00.000Z'
+      snapshot:
+        origin:
+          label: 'TEST ONLY Start'
+          coordinates:
+            0: 2
+            1: 48
+        destination:
+          label: 'TEST ONLY End'
+          coordinates:
+            0: 4
+            1: 45
+        stops:
+        mealPreferences:
+          version: 1
+          minimumMinutes: 30
+          lunch:
+            mode: 'suggest'
+            start: '12:00'
+            end: '14:00'
+          dinner:
+            mode: 'suggest'
+            start: '19:00'
+            end: '21:00'
+        selectedRouteId: 'road-1'
+        result:
+          status: 'ready'
+          dataMode: 'provider-reference'
+          waypoints:
+          routes:
+            0:
+              id: 'road-1'
+              distanceMeters: 450000
+              durationSeconds: 18000
+              geometry:
+                type: 'LineString'
+                coordinates:
+                  0:
+                    0: 2
+                    1: 48
+                  1:
+                    0: 4
+                    1: 45
+              tolls:
+                status: 'unknown'
+                costCents: ~
+              fuelCostCents: ~
+              chargingCostCents: ~
+          source:
+          fetchedAt: ~
+          disclosure: ''
+          snappedPoints:
+      preferences:
+        destination: 'Barcelona'
+        departureDate: '2026-10-08'
+        party:
+          adults: 2
+          children: 0
+          rooms: 1
+        vehicle:
+          kind: 'ev'
+        preferences:
+          maxDailyDrivingHours: 6
+          maxContinuousDrivingMinutes: 120
+          overnightBudgetCents: 14000
+          foodPreferences:
+          requiredAmenities:
+          requireEvCharging: false
+    2:
+      id: 'record-2'
+      name: 'TEST ONLY road'
+      savedAt: '2026-10-04T10:00:00.000Z'
+      snapshot:
+        origin:
+          label: 'TEST ONLY Start'
+          coordinates:
+            0: 2
+            1: 48
+        destination:
+          label: 'TEST ONLY End'
+          coordinates:
+            0: 4
+            1: 45
+        stops:
+        mealPreferences:
+          version: 1
+          minimumMinutes: 30
+          lunch:
+            mode: 'suggest'
+            start: '12:00'
+            end: '14:00'
+          dinner:
+            mode: 'suggest'
+            start: '19:00'
+            end: '21:00'
+        selectedRouteId: 'road-1'
+        result:
+          status: 'ready'
+          dataMode: 'provider-reference'
+          waypoints:
+          routes:
+            0:
+              id: 'road-1'
+              distanceMeters: 450000
+              durationSeconds: 18000
+              geometry:
+                type: 'LineString'
+                coordinates:
+                  0:
+                    0: 2
+                    1: 48
+                  1:
+                    0: 4
+                    1: 45
+              tolls:
+                status: 'unknown'
+                costCents: ~
+              fuelCostCents: ~
+              chargingCostCents: ~
+          source:
+          fetchedAt: ~
+          disclosure: ''
+          snappedPoints:
+      preferences:
+        destination: 'Barcelona'
+        departureDate: '2026-10-08'
+        party:
+          adults: 2
+          children: 0
+          rooms: 1
+        vehicle:
+          kind: 'ev'
+        preferences:
+          maxDailyDrivingHours: 6
+          maxContinuousDrivingMinutes: 120
+          overnightBudgetCents: 14000
+          foodPreferences:
+          requiredAmenities:
+          requireEvCharging: false
+    3:
+      id: 'record-3'
+      name: 'TEST ONLY road'
+      savedAt: '2026-10-04T10:00:00.000Z'
+      snapshot:
+        origin:
+          label: 'TEST ONLY Start'
+          coordinates:
+            0: 2
+            1: 48
+        destination:
+          label: 'TEST ONLY End'
+          coordinates:
+            0: 4
+            1: 45
+        stops:
+        mealPreferences:
+          version: 1
+          minimumMinutes: 30
+          lunch:
+            mode: 'suggest'
+            start: '12:00'
+            end: '14:00'
+          dinner:
+            mode: 'suggest'
+            start: '19:00'
+            end: '21:00'
+        selectedRouteId: 'road-1'
+        result:
+          status: 'ready'
+          dataMode: 'provider-reference'
+          waypoints:
+          routes:
+            0:
+              id: 'road-1'
+              distanceMeters: 450000
+              durationSeconds: 18000
+              geometry:
+                type: 'LineString'
+                coordinates:
+                  0:
+                    0: 2
+                    1: 48
+                  1:
+                    0: 4
+                    1: 45
+              tolls:
+                status: 'unknown'
+                costCents: ~
+              fuelCostCents: ~
+              chargingCostCents: ~
+          source:
+          fetchedAt: ~
+          disclosure: ''
+          snappedPoints:
+      preferences:
+        destination: 'Barcelona'
+        departureDate: '2026-10-08'
+        party:
+          adults: 2
+          children: 0
+          rooms: 1
+        vehicle:
+          kind: 'ev'
+        preferences:
+          maxDailyDrivingHours: 6
+          maxContinuousDrivingMinutes: 120
+          overnightBudgetCents: 14000
+          foodPreferences:
+          requiredAmenities:
+          requireEvCharging: false
+    4:
+      id: 'record-4'
+      name: 'TEST ONLY road'
+      savedAt: '2026-10-04T10:00:00.000Z'
+      snapshot:
+        origin:
+          label: 'TEST ONLY Start'
+          coordinates:
+            0: 2
+            1: 48
+        destination:
+          label: 'TEST ONLY End'
+          coordinates:
+            0: 4
+            1: 45
+        stops:
+        mealPreferences:
+          version: 1
+          minimumMinutes: 30
+          lunch:
+            mode: 'suggest'
+            start: '12:00'
+            end: '14:00'
+          dinner:
+            mode: 'suggest'
+            start: '19:00'
+            end: '21:00'
+        selectedRouteId: 'road-1'
+        result:
+          status: 'ready'
+          dataMode: 'provider-reference'
+          waypoints:
+          routes:
+            0:
+              id: 'road-1'
+              distanceMeters: 450000
+              durationSeconds: 18000
+              geometry:
+                type: 'LineString'
+                coordinates:
+                  0:
+                    0: 2
+                    1: 48
+                  1:
+                    0: 4
+                    1: 45
+              tolls:
+                status: 'unknown'
+                costCents: ~
+              fuelCostCents: ~
+              chargingCostCents: ~
+          source:
+          fetchedAt: ~
+          disclosure: ''
+          snappedPoints:
+      preferences:
+        destination: 'Barcelona'
+        departureDate: '2026-10-08'
+        party:
+          adults: 2
+          children: 0
+          rooms: 1
+        vehicle:
+          kind: 'ev'
+        preferences:
+          maxDailyDrivingHours: 6
+          maxContinuousDrivingMinutes: 120
+          overnightBudgetCents: 14000
+          foodPreferences:
+          requiredAmenities:
+          requireEvCharging: false
+    5:
+      id: 'record-5'
+      name: 'TEST ONLY road'
+      savedAt: '2026-10-04T10:00:00.000Z'
+      snapshot:
+        origin:
+          label: 'TEST ONLY Start'
+          coordinates:
+            0: 2
+            1: 48
+        destination:
+          label: 'TEST ONLY End'
+          coordinates:
+            0: 4
+            1: 45
+        stops:
+        mealPreferences:
+          version: 1
+          minimumMinutes: 30
+          lunch:
+            mode: 'suggest'
+            start: '12:00'
+            end: '14:00'
+          dinner:
+            mode: 'suggest'
+            start: '19:00'
+            end: '21:00'
+        selectedRouteId: 'road-1'
+        result:
+          status: 'ready'
+          dataMode: 'provider-reference'
+          waypoints:
+          routes:
+            0:
+              id: 'road-1'
+              distanceMeters: 450000
+              durationSeconds: 18000
+              geometry:
+                type: 'LineString'
+                coordinates:
+                  0:
+                    0: 2
+                    1: 48
+                  1:
+                    0: 4
+                    1: 45
+              tolls:
+                status: 'unknown'
+                costCents: ~
+              fuelCostCents: ~
+              chargingCostCents: ~
+          source:
+          fetchedAt: ~
+          disclosure: ''
+          snappedPoints:
+      preferences:
+        destination: 'Barcelona'
+        departureDate: '2026-10-08'
+        party:
+          adults: 2
+          children: 0
+          rooms: 1
+        vehicle:
+          kind: 'ev'
+        preferences:
+          maxDailyDrivingHours: 6
+          maxContinuousDrivingMinutes: 120
+          overnightBudgetCents: 14000
+          foodPreferences:
+          requiredAmenities:
+          requireEvCharging: false
+    6:
+      id: 'record-6'
+      name: 'TEST ONLY road'
+      savedAt: '2026-10-04T10:00:00.000Z'
+      snapshot:
+        origin:
+          label: 'TEST ONLY Start'
+          coordinates:
+            0: 2
+            1: 48
+        destination:
+          label: 'TEST ONLY End'
+          coordinates:
+            0: 4
+            1: 45
+        stops:
+        mealPreferences:
+          version: 1
+          minimumMinutes: 30
+          lunch:
+            mode: 'suggest'
+            start: '12:00'
+            end: '14:00'
+          dinner:
+            mode: 'suggest'
+            start: '19:00'
+            end: '21:00'
+        selectedRouteId: 'road-1'
+        result:
+          status: 'ready'
+          dataMode: 'provider-reference'
+          waypoints:
+          routes:
+            0:
+              id: 'road-1'
+              distanceMeters: 450000
+              durationSeconds: 18000
+              geometry:
+                type: 'LineString'
+                coordinates:
+                  0:
+                    0: 2
+                    1: 48
+                  1:
+                    0: 4
+                    1: 45
+              tolls:
+                status: 'unknown'
+                costCents: ~
+              fuelCostCents: ~
+              chargingCostCents: ~
+          source:
+          fetchedAt: ~
+          disclosure: ''
+          snappedPoints:
+      preferences:
+        destination: 'Barcelona'
+        departureDate: '2026-10-08'
+        party:
+          adults: 2
+          children: 0
+          rooms: 1
+        vehicle:
+          kind: 'ev'
+        preferences:
+          maxDailyDrivingHours: 6
+          maxContinuousDrivingMinutes: 120
+          overnightBudgetCents: 14000
+          foodPreferences:
+          requiredAmenities:
+          requireEvCharging: false
+    7:
+      id: 'record-7'
+      name: 'TEST ONLY road'
+      savedAt: '2026-10-04T10:00:00.000Z'
+      snapshot:
+        origin:
+          label: 'TEST ONLY Start'
+          coordinates:
+            0: 2
+            1: 48
+        destination:
+          label: 'TEST ONLY End'
+          coordinates:
+            0: 4
+            1: 45
+        stops:
+        mealPreferences:
+          version: 1
+          minimumMinutes: 30
+          lunch:
+            mode: 'suggest'
+            start: '12:00'
+            end: '14:00'
+          dinner:
+            mode: 'suggest'
+            start: '19:00'
+            end: '21:00'
+        selectedRouteId: 'road-1'
+        result:
+          status: 'ready'
+          dataMode: 'provider-reference'
+          waypoints:
+          routes:
+            0:
+              id: 'road-1'
+              distanceMeters: 450000
+              durationSeconds: 18000
+              geometry:
+                type: 'LineString'
+                coordinates:
+                  0:
+                    0: 2
+                    1: 48
+                  1:
+                    0: 4
+                    1: 45
+              tolls:
+                status: 'unknown'
+                costCents: ~
+              fuelCostCents: ~
+              chargingCostCents: ~
+          source:
+          fetchedAt: ~
+          disclosure: ''
+          snappedPoints:
+      preferences:
+        destination: 'Barcelona'
+        departureDate: '2026-10-08'
+        party:
+          adults: 2
+          children: 0
+          rooms: 1
+        vehicle:
+          kind: 'ev'
+        preferences:
+          maxDailyDrivingHours: 6
+          maxContinuousDrivingMinutes: 120
+          overnightBudgetCents: 14000
+          foodPreferences:
+          requiredAmenities:
+          requireEvCharging: false
+    8:
+      id: 'record-8'
+      name: 'TEST ONLY road'
+      savedAt: '2026-10-04T10:00:00.000Z'
+      snapshot:
+        origin:
+          label: 'TEST ONLY Start'
+          coordinates:
+            0: 2
+            1: 48
+        destination:
+          label: 'TEST ONLY End'
+          coordinates:
+            0: 4
+            1: 45
+        stops:
+        mealPreferences:
+          version: 1
+          minimumMinutes: 30
+          lunch:
+            mode: 'suggest'
+            start: '12:00'
+            end: '14:00'
+          dinner:
+            mode: 'suggest'
+            start: '19:00'
+            end: '21:00'
+        selectedRouteId: 'road-1'
+        result:
+          status: 'ready'
+          dataMode: 'provider-reference'
+          waypoints:
+          routes:
+            0:
+              id: 'road-1'
+              distanceMeters: 450000
+              durationSeconds: 18000
+              geometry:
+                type: 'LineString'
+                coordinates:
+                  0:
+                    0: 2
+                    1: 48
+                  1:
+                    0: 4
+                    1: 45
+              tolls:
+                status: 'unknown'
+                costCents: ~
+              fuelCostCents: ~
+              chargingCostCents: ~
+          source:
+          fetchedAt: ~
+          disclosure: ''
+          snappedPoints:
+      preferences:
+        destination: 'Barcelona'
+        departureDate: '2026-10-08'
+        party:
+          adults: 2
+          children: 0
+          rooms: 1
+        vehicle:
+          kind: 'ev'
+        preferences:
+          maxDailyDrivingHours: 6
+          maxContinuousDrivingMinutes: 120
+          overnightBudgetCents: 14000
+          foodPreferences:
+          requiredAmenities:
+          requireEvCharging: false
+    9:
+      id: 'record-9'
+      name: 'TEST ONLY road'
+      savedAt: '2026-10-04T10:00:00.000Z'
+      snapshot:
+        origin:
+          label: 'TEST ONLY Start'
+          coordinates:
+            0: 2
+            1: 48
+        destination:
+          label: 'TEST ONLY End'
+          coordinates:
+            0: 4
+            1: 45
+        stops:
+        mealPreferences:
+          version: 1
+          minimumMinutes: 30
+          lunch:
+            mode: 'suggest'
+            start: '12:00'
+            end: '14:00'
+          dinner:
+            mode: 'suggest'
+            start: '19:00'
+            end: '21:00'
+        selectedRouteId: 'road-1'
+        result:
+          status: 'ready'
+          dataMode: 'provider-reference'
+          waypoints:
+          routes:
+            0:
+              id: 'road-1'
+              distanceMeters: 450000
+              durationSeconds: 18000
+              geometry:
+                type: 'LineString'
+                coordinates:
+                  0:
+                    0: 2
+                    1: 48
+                  1:
+                    0: 4
+                    1: 45
+              tolls:
+                status: 'unknown'
+                costCents: ~
+              fuelCostCents: ~
+              chargingCostCents: ~
+          source:
+          fetchedAt: ~
+          disclosure: ''
+          snappedPoints:
+      preferences:
+        destination: 'Barcelona'
+        departureDate: '2026-10-08'
+        party:
+          adults: 2
+          children: 0
+          rooms: 1
+        vehicle:
+          kind: 'ev'
+        preferences:
+          maxDailyDrivingHours: 6
+          maxContinuousDrivingMinutes: 120
+          overnightBudgetCents: 14000
+          foodPreferences:
+          requiredAmenities:
+          requireEvCharging: false
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/road-history-integrity.test.mjs:15:123)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: over-limit: deliberate Clear can erase unreadable history
+ok 12 - over-limit: deliberate Clear can erase unreadable history
+  ---
+  duration_ms: 0.091416
+  type: 'test'
+  ...
+# Subtest: denied read: save fails before writes and retains exact original history
+ok 13 - denied read: save fails before writes and retains exact original history
+  ---
+  duration_ms: 0.231375
+  type: 'test'
+  ...
+# Subtest: denied read: delete fails before writes and retains exact original history
+ok 14 - denied read: delete fails before writes and retains exact original history
+  ---
+  duration_ms: 0.039041
+  type: 'test'
+  ...
+# Subtest: denied read: absent-ID delete fails before writes and retains exact original history
+ok 15 - denied read: absent-ID delete fails before writes and retains exact original history
+  ---
+  duration_ms: 0.036
+  type: 'test'
+  ...
+# Subtest: denied read: progress fails before writes and retains exact original history
+ok 16 - denied read: progress fails before writes and retains exact original history
+  ---
+  duration_ms: 0.259292
+  type: 'test'
+  ...
+# Subtest: denied read: compatible read stays [] while status reports unavailable
+not ok 17 - denied read: compatible read stays [] while status reports unavailable
+  ---
+  duration_ms: 0.208958
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/road-history-integrity.test.mjs:15:2'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'undefined'
+    - 'function'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'function'
+  actual: 'undefined'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/road-history-integrity.test.mjs:15:172)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: denied read: deliberate Clear can erase unreadable history
+ok 18 - denied read: deliberate Clear can erase unreadable history
+  ---
+  duration_ms: 0.034084
+  type: 'test'
+  ...
+# Subtest: corrupt JSON: save fails before writes and retains exact original history
+ok 19 - corrupt JSON: save fails before writes and retains exact original history
+  ---
+  duration_ms: 0.176334
+  type: 'test'
+  ...
+# Subtest: corrupt JSON: delete fails before writes and retains exact original history
+ok 20 - corrupt JSON: delete fails before writes and retains exact original history
+  ---
+  duration_ms: 0.04125
+  type: 'test'
+  ...
+# Subtest: corrupt JSON: absent-ID delete fails before writes and retains exact original history
+ok 21 - corrupt JSON: absent-ID delete fails before writes and retains exact original history
+  ---
+  duration_ms: 0.043084
+  type: 'test'
+  ...
+# Subtest: corrupt JSON: progress fails before writes and retains exact original history
+ok 22 - corrupt JSON: progress fails before writes and retains exact original history
+  ---
+  duration_ms: 0.123292
+  type: 'test'
+  ...
+# Subtest: corrupt JSON: compatible read stays [] while status reports unavailable
+not ok 23 - corrupt JSON: compatible read stays [] while status reports unavailable
+  ---
+  duration_ms: 0.070792
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/road-history-integrity.test.mjs:15:2'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'undefined'
+    - 'function'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'function'
+  actual: 'undefined'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/road-history-integrity.test.mjs:15:172)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: corrupt JSON: deliberate Clear can erase unreadable history
+ok 24 - corrupt JSON: deliberate Clear can erase unreadable history
+  ---
+  duration_ms: 0.039625
+  type: 'test'
+  ...
+# Subtest: non-array: save fails before writes and retains exact original history
+ok 25 - non-array: save fails before writes and retains exact original history
+  ---
+  duration_ms: 0.090917
+  type: 'test'
+  ...
+# Subtest: non-array: delete fails before writes and retains exact original history
+ok 26 - non-array: delete fails before writes and retains exact original history
+  ---
+  duration_ms: 0.088084
+  type: 'test'
+  ...
+# Subtest: non-array: absent-ID delete fails before writes and retains exact original history
+ok 27 - non-array: absent-ID delete fails before writes and retains exact original history
+  ---
+  duration_ms: 0.039709
+  type: 'test'
+  ...
+# Subtest: non-array: progress fails before writes and retains exact original history
+ok 28 - non-array: progress fails before writes and retains exact original history
+  ---
+  duration_ms: 0.13875
+  type: 'test'
+  ...
+# Subtest: non-array: compatible read stays [] while status reports unavailable
+not ok 29 - non-array: compatible read stays [] while status reports unavailable
+  ---
+  duration_ms: 0.062208
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/road-history-integrity.test.mjs:15:2'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'undefined'
+    - 'function'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'function'
+  actual: 'undefined'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/road-history-integrity.test.mjs:15:172)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: non-array: deliberate Clear can erase unreadable history
+ok 30 - non-array: deliberate Clear can erase unreadable history
+  ---
+  duration_ms: 0.027
+  type: 'test'
+  ...
+# Subtest: oversize valid JSON: save fails before writes and retains exact original history
+ok 31 - oversize valid JSON: save fails before writes and retains exact original history
+  ---
+  duration_ms: 0.085167
+  type: 'test'
+  ...
+# Subtest: oversize valid JSON: delete fails before writes and retains exact original history
+ok 32 - oversize valid JSON: delete fails before writes and retains exact original history
+  ---
+  duration_ms: 0.029459
+  type: 'test'
+  ...
+# Subtest: oversize valid JSON: absent-ID delete fails before writes and retains exact original history
+ok 33 - oversize valid JSON: absent-ID delete fails before writes and retains exact original history
+  ---
+  duration_ms: 0.028792
+  type: 'test'
+  ...
+# Subtest: oversize valid JSON: progress fails before writes and retains exact original history
+ok 34 - oversize valid JSON: progress fails before writes and retains exact original history
+  ---
+  duration_ms: 0.185334
+  type: 'test'
+  ...
+# Subtest: oversize valid JSON: compatible read stays [] while status reports unavailable
+not ok 35 - oversize valid JSON: compatible read stays [] while status reports unavailable
+  ---
+  duration_ms: 0.178834
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/road-history-integrity.test.mjs:15:2'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'undefined'
+    - 'function'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'function'
+  actual: 'undefined'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/road-history-integrity.test.mjs:15:172)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: oversize valid JSON: deliberate Clear can erase unreadable history
+ok 36 - oversize valid JSON: deliberate Clear can erase unreadable history
+  ---
+  duration_ms: 0.048167
+  type: 'test'
+  ...
+# Subtest: Empty and absent history remain ready, distinct from unavailable
+not ok 37 - Empty and absent history remain ready, distinct from unavailable
+  ---
+  duration_ms: 0.099625
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/road-history-integrity.test.mjs:18:1'
+  failureType: 'testCodeFailure'
+  error: 'roads.readRoadHistory is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/road-history-integrity.test.mjs:18:132)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Normal Save/Delete/progress retain A46 meal-policy storage and detach returned objects
+ok 38 - Normal Save/Delete/progress retain A46 meal-policy storage and detach returned objects
+  ---
+  duration_ms: 1.064375
+  type: 'test'
+  ...
+# Subtest: Valid full ten-record Save keeps explicit newest-ten retention; reads never truncate
+ok 39 - Valid full ten-record Save keeps explicit newest-ten retention; reads never truncate
+  ---
+  duration_ms: 2.251708
+  type: 'test'
+  ...
+# Subtest: Valid legacy optional policy remains recoverable rather than invalidating the core road
+not ok 40 - Valid legacy optional policy remains recoverable rather than invalidating the core road
+  ---
+  duration_ms: 0.183208
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/road-history-integrity.test.mjs:21:1'
+  failureType: 'testCodeFailure'
+  error: 'roads.readRoadHistory is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/road-history-integrity.test.mjs:21:296)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Denied global getter is caught in status, compatible read and all mutations
+not ok 41 - Denied global getter is caught in status, compatible read and all mutations
+  ---
+  duration_ms: 0.120916
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/road-history-integrity.test.mjs:22:1'
+  failureType: 'testCodeFailure'
+  error: 'roads.readRoadHistory is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/road-history-integrity.test.mjs:22:339)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Failed write/removal leaves a normal road intact
+ok 42 - Failed write/removal leaves a normal road intact
+  ---
+  duration_ms: 0.534666
+  type: 'test'
+  ...
+1..42
+# tests 42
+# suites 0
+# pass 25
+# fail 17
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 115.81325

@@ -1,6 +1,6 @@
 # Reproducible automated checks
 
-**Current integrated-stage evidence:** [full source-bound receipt](assets/project-reassessment-release-verification.json) passes 2,225 Node tests and 270 groups across all 17 mandatory suites. The stay-confirmation cases raise stop-change minimum checks to 12. All 567 executable fingerprints were rechecked before integrating the unchanged candidate; the receipt's original dirty revision is preserved. All four manual gate families remain unaccepted.
+**Current integrated-stage evidence:** [full source-bound continuity receipt](assets/continuity-release-verification.json) passes **2,348 Node tests and 366 groups across all 21 mandatory suites**, lint on 455 files, both typecheck projects, 229 runtime files and 172 served shell assets. All 580 executable fingerprints match after the run. The original dirty base `dd42945` is preserved; integration of identical bytes does not imply a clean-revision rerun. [Scope and remaining issues](TRIP-CONTINUITY.md), [raw report/log lineage](assets/continuity-lineage.json). All four manual gate families remain unaccepted. Earlier receipts below retain their dated scopes.
 
 
 This R23 stage gives repository verification one entry point and fresh, source-bound receipts. **A passing automated gate is not production acceptance.** Authentic suppliers, supported coverage, signed physical phones, traveller testing and hosted operations remain open in the [approved roadmap](PROJECT-REVIEW-2026-10-03.md) and [capability matrix](CAPABILITIES.md).
@@ -26,7 +26,7 @@ npm run release:check
 
 Full mode requires the recorded TypeScript, Node types, Playwright and full Chrome versions. It verifies that both the bundled Chromium and full Chrome launch before starting the checks. The existing suites use bundled Chromium; the installed-worker/BFCache scenario additionally uses full Chrome. Record the actual versions in each receipt. Missing tools or mismatched reviewed versions fail preflight; no typecheck/browser stage is silently skipped. Full Git history must contain `fc1d0d2:public/app.js`, used by the legacy-worker upgrade regression.
 
-Full mode adds typecheck and these served scenarios, sequentially: guided planning, returning profile, stop source preparation, joint trip drafts, fresh fuel, sequential EV, Google detail isolation, chosen stop Change/Undo, road Recheck, timeline, interface, ordered navigation links, full navigation targets with measured browser text enlargement, deliberate GPS bridge behavior and installed-worker updates. Suppliers and sensors in these scenarios are **TEST ONLY**; receiving navigation apps and physical permissions are separate acceptance.
+Full mode adds typecheck and these served scenarios, sequentially: guided planning, returning profile, stop source preparation, joint trip drafts, fresh fuel, sequential EV, Google detail isolation, chosen stop Change/Undo, road Recheck, timeline, interface, ordered navigation links, full navigation targets with measured browser text enlargement, deliberate GPS bridge behavior and installed-worker updates, storage access, coherent shell, sample history, saved meal policy, road-history integrity and planner capacity/rate recovery. Suppliers and sensors in these scenarios are **TEST ONLY**; receiving navigation apps and physical permissions are separate acceptance.
 
 ## Evidence and failures
 

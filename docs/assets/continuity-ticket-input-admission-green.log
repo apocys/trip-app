@@ -1,0 +1,970 @@
+TAP version 13
+# Subtest: charging samples unchanged spherical road lengths, starts globally paced, and returns only route progress order
+ok 1 - charging samples unchanged spherical road lengths, starts globally paced, and returns only route progress order
+  ---
+  duration_ms: 217.264125
+  type: 'test'
+  ...
+# Subtest: forged, unbound, expired and non-source roads and caller geometry reject before zero source calls
+ok 2 - forged, unbound, expired and non-source roads and caller geometry reject before zero source calls
+  ---
+  duration_ms: 29.635625
+  type: 'test'
+  ...
+# Subtest: dense geometry checks, loops and date wrapping reuse the fuel geometry without extra area probes
+ok 3 - dense geometry checks, loops and date wrapping reuse the fuel geometry without extra area probes
+  ---
+  duration_ms: 26.915792
+  type: 'test'
+  ...
+# Subtest: off-road, foreign and outside sampled-area rows do not extend provider scope
+ok 4 - off-road, foreign and outside sampled-area rows do not extend provider scope
+  ---
+  duration_ms: 34.329333
+  type: 'test'
+  ...
+# Subtest: static location and repeated point connector/power conflict drops the whole station even outside a later area
+ok 5 - static location and repeated point connector/power conflict drops the whole station even outside a later area
+  ---
+  duration_ms: 50.583625
+  type: 'test'
+  ...
+# Subtest: consistent point subsets merge while fresher occupancy changes independently of static directory identity
+ok 6 - consistent point subsets merge while fresher occupancy changes independently of static directory identity
+  ---
+  duration_ms: 2.095625
+  type: 'test'
+  ...
+# Subtest: same-time occupancy conflicts, old, future and foreign dynamic reports are unknown; time passing revokes earlier fresh observations
+ok 7 - same-time occupancy conflicts, old, future and foreign dynamic reports are unknown; time passing revokes earlier fresh observations
+  ---
+  duration_ms: 111.055583
+  type: 'test'
+  ...
+# Subtest: partial, stale, no coverage, no data and echoed area mismatches issue no charging ticket
+ok 8 - partial, stale, no coverage, no data and echoed area mismatches issue no charging ticket
+  ---
+  duration_ms: 64.374625
+  type: 'test'
+  ...
+# Subtest: union cap and truncation preserve bounded-subset scope and known upstream counts
+ok 9 - union cap and truncation preserve bounded-subset scope and known upstream counts
+  ---
+  duration_ms: 26.772083
+  type: 'test'
+  ...
+# Subtest: two operation limit and global pacing survive busy and cancellation without retries
+ok 10 - two operation limit and global pacing survive busy and cancellation without retries
+  ---
+  duration_ms: 61.612083
+  type: 'test'
+  ...
+# Subtest: cancellation and expiry after provider await stop future probes and revoke tickets; final static TTL audit is conservative
+ok 11 - cancellation and expiry after provider await stop future probes and revoke tickets; final static TTL audit is conservative
+  ---
+  duration_ms: 4.97925
+  type: 'test'
+  ...
+# Subtest: real private corridor registry grants only ready fresh tickets, caps source age, and binds detours to the original road
+ok 12 - real private corridor registry grants only ready fresh tickets, caps source age, and binds detours to the original road
+  ---
+  duration_ms: 2082.972167
+  type: 'test'
+  ...
+# Subtest: cancelling a throttle wait releases the lane and never starts the second source area
+ok 13 - cancelling a throttle wait releases the lane and never starts the second source area
+  ---
+  duration_ms: 0.589375
+  type: 'test'
+  ...
+# Subtest: a road expiring while paced cannot start another directory query
+ok 14 - a road expiring while paced cannot start another directory query
+  ---
+  duration_ms: 3.65225
+  type: 'test'
+  ...
+# Subtest: future or expired station source fetch prevents a fresh private ticket without provider-account requests
+ok 15 - future or expired station source fetch prevents a fresh private ticket without provider-account requests
+  ---
+  duration_ms: 1.045416
+  type: 'test'
+  ...
+# Subtest: unequal dense vertex spacing samples travelled road length rather than vertex positions
+ok 16 - unequal dense vertex spacing samples travelled road length rather than vertex positions
+  ---
+  duration_ms: 6.046125
+  type: 'test'
+  ...
+# Subtest: an aged road caps the private charging ticket at original source expiry and prevents tariff calls across vehicle lookup
+ok 17 - an aged road caps the private charging ticket at original source expiry and prevents tariff calls across vehicle lookup
+  ---
+  duration_ms: 2024.533583
+  type: 'test'
+  ...
+# Subtest: EV estimates require commercial and mapping permission, own key, enablement and a budget
+ok 18 - EV estimates require commercial and mapping permission, own key, enablement and a budget
+  ---
+  duration_ms: 433.462666
+  type: 'test'
+  ...
+# Subtest: EV missing inputs and unverified static-station mappings never invent a CPO join or call the provider
+ok 19 - EV missing inputs and unverified static-station mappings never invent a CPO join or call the provider
+  ---
+  duration_ms: 145.302667
+  type: 'test'
+  ...
+# Subtest: EV API uses exact server-mapped station and official vehicle relationship, preserves fee dimensions and uncertain invoice completeness
+ok 20 - EV API uses exact server-mapped station and official vehicle relationship, preserves fee dimensions and uncertain invoice completeness
+  ---
+  duration_ms: 346.322041
+  type: 'test'
+  ...
+# Subtest: EV monthly/membership costs remain separate and selected tariffs never become an automatic cheapest recommendation
+ok 21 - EV monthly/membership costs remain separate and selected tariffs never become an automatic cheapest recommendation
+  ---
+  duration_ms: 87.9855
+  type: 'test'
+  ...
+# Subtest: EV average/non-EUR/unmatched-time/missing-session prices remain unknown, without coercing unavailable prices to zero
+ok 22 - EV average/non-EUR/unmatched-time/missing-session prices remain unknown, without coercing unavailable prices to zero
+  ---
+  duration_ms: 458.574833
+  type: 'test'
+  ...
+# Subtest: EV default never caches returned prices; inflight calls coalesce and an explicit licensed cache exception is scoped by all inputs
+ok 23 - EV default never caches returned prices; inflight calls coalesce and an explicit licensed cache exception is scoped by all inputs
+  ---
+  duration_ms: 14.88225
+  type: 'test'
+  ...
+# Subtest: EV invalid client geometry/operator overrides, state of charge and IDs fail before budget or network
+ok 24 - EV invalid client geometry/operator overrides, state of charge and IDs fail before budget or network
+  ---
+  duration_ms: 15.041292
+  type: 'test'
+  ...
+# Subtest: EV budget denial and malformed/oversized/provider errors remain safe
+ok 25 - EV budget denial and malformed/oversized/provider errors remain safe
+  ---
+  duration_ms: 46.260542
+  type: 'test'
+  ...
+# Subtest: EV abort timeout preserves unknown quotes and releases its pending request
+ok 26 - EV abort timeout preserves unknown quotes and releases its pending request
+  ---
+  duration_ms: 35.599708
+  type: 'test'
+  ...
+# Subtest: private modeled session binds original point/model/tariff/connector without label inference or mutation
+ok 27 - private modeled session binds original point/model/tariff/connector without label inference or mutation
+  ---
+  duration_ms: 42.217625
+  type: 'test'
+  ...
+# Subtest: retention approval and original cached observation bound ticket lifetime without price renewal
+ok 28 - retention approval and original cached observation bound ticket lifetime without price renewal
+  ---
+  duration_ms: 0.77025
+  type: 'test'
+  ...
+# Subtest: whole modeled energy/duration must represent exact integer milli-units and seconds without interpolation
+ok 29 - whole modeled energy/duration must represent exact integer milli-units and seconds without interpolation
+  ---
+  duration_ms: 0.346959
+  type: 'test'
+  ...
+# Subtest: EV purchases count whole session once and retain fees and arrival-tariff uncertainty even with entered zero extras
+ok 30 - EV purchases count whole session once and retain fees and arrival-tariff uncertainty even with entered zero extras
+  ---
+  duration_ms: 33.64575
+  type: 'test'
+  ...
+# Subtest: EV source bridge rejects monetary/shape spoofing and any change in declared SOC capacity or whole purchase
+ok 31 - EV source bridge rejects monetary/shape spoofing and any change in declared SOC capacity or whole purchase
+  ---
+  duration_ms: 53.362042
+  type: 'test'
+  ...
+# Subtest: expired/unmatched EV sessions never become manual prices in energy, journey or comparison
+ok 32 - expired/unmatched EV sessions never become manual prices in energy, journey or comparison
+  ---
+  duration_ms: 133.123084
+  type: 'test'
+  ...
+# Subtest: comparison re-resolves EV sessions after provider waits and rejects different model identities across alternatives
+ok 33 - comparison re-resolves EV sessions after provider waits and rejects different model identities across alternatives
+  ---
+  duration_ms: 24.80125
+  type: 'test'
+  ...
+# Subtest: expiry crossing synchronous energy and journey search rejects stale source evidence
+ok 34 - expiry crossing synchronous energy and journey search rejects stale source evidence
+  ---
+  duration_ms: 1.828625
+  type: 'test'
+  ...
+# Subtest: unknown source fee expansion accepts 64 slots exactly and rejects excess before assessment
+ok 35 - unknown source fee expansion accepts 64 slots exactly and rejects excess before assessment
+  ---
+  duration_ms: 10.075667
+  type: 'test'
+  ...
+# Subtest: trusted discovery coordinates reject a licensed mapping mismatch before budget or paid fetch
+ok 36 - trusted discovery coordinates reject a licensed mapping mismatch before budget or paid fetch
+  ---
+  duration_ms: 131.616917
+  type: 'test'
+  ...
+# Subtest: live EV registry requires both cache approvals and protects discovery/catalog expiry after awaits
+ok 37 - live EV registry requires both cache approvals and protects discovery/catalog expiry after awaits
+  ---
+  duration_ms: 34.273792
+  type: 'test'
+  ...
+# Subtest: same-origin HTTP energy/journey/comparison endpoints use licensed private EV evidence without extra provider requests
+ok 38 - same-origin HTTP energy/journey/comparison endpoints use licensed private EV evidence without extra provider requests
+  ---
+  duration_ms: 105.416792
+  type: 'test'
+  ...
+# Subtest: actual source projection accepts exact decimal SOC with no binary subtraction or energy-price scaling
+ok 39 - actual source projection accepts exact decimal SOC with no binary subtraction or energy-price scaling
+  ---
+  duration_ms: 1.672542
+  type: 'test'
+  ...
+# Subtest: bounded private registry rejects new admission and revoked retention withholds live source tickets
+ok 40 - bounded private registry rejects new admission and revoked retention withholds live source tickets
+  ---
+  duration_ms: 60.103959
+  type: 'test'
+  ...
+# Subtest: Stay areas issued late cannot renew the parent road deadline or reach a hotel provider after it
+ok 41 - Stay areas issued late cannot renew the parent road deadline or reach a hotel provider after it
+  ---
+  duration_ms: 123.939666
+  type: 'test'
+  ...
+# Subtest: Cached source age, rather than fresh ticket issuance, bounds stay area searches
+ok 42 - Cached source age, rather than fresh ticket issuance, bounds stay area searches
+  ---
+  duration_ms: 5.4505
+  type: 'test'
+  ...
+# Subtest: A ready hotel reply crossing road expiry cannot publish new quote/detail tickets
+ok 43 - A ready hotel reply crossing road expiry cannot publish new quote/detail tickets
+  ---
+  duration_ms: 121.300375
+  type: 'test'
+  ...
+# Subtest: A unavailable hotel reply crossing road expiry cannot publish new quote/detail tickets
+ok 44 - A unavailable hotel reply crossing road expiry cannot publish new quote/detail tickets
+  ---
+  duration_ms: 0.95975
+  type: 'test'
+  ...
+# Subtest: Fresh returned contacts keep exact identity but their detail access cannot outlive the parent road
+ok 45 - Fresh returned contacts keep exact identity but their detail access cannot outlive the parent road
+  ---
+  duration_ms: 8.60025
+  type: 'test'
+  ...
+# Subtest: A delayed hotel contact response crossing the road deadline is rejected after its one explicit call
+ok 46 - A delayed hotel contact response crossing the road deadline is rejected after its one explicit call
+  ---
+  duration_ms: 1.144542
+  type: 'test'
+  ...
+# Subtest: Unrelated road capacity cannot revoke a live parent road or its fresh hotel area
+ok 47 - Unrelated road capacity cannot revoke a live parent road or its fresh hotel area
+  ---
+  duration_ms: 165.157833
+  type: 'test'
+  ...
+# Subtest: Future or invalid provided road observation times cannot authorize stay areas
+ok 48 - Future or invalid provided road observation times cannot authorize stay areas
+  ---
+  duration_ms: 5.663583
+  type: 'test'
+  ...
+# Subtest: Contact deadlines use original hotel observation age without renewing cached quotes
+ok 49 - Contact deadlines use original hotel observation age without renewing cached quotes
+  ---
+  duration_ms: 11.610292
+  type: 'test'
+  ...
+# Subtest: Expired road-area HTTP requests return no-store 400 without reaching hotel search
+ok 50 - Expired road-area HTTP requests return no-store 400 without reaching hotel search
+  ---
+  duration_ms: 78.134042
+  type: 'test'
+  ...
+# Subtest: hotels sends only bounded fixed HTTPS rate search with exact room occupancies and server credentials
+ok 51 - hotels sends only bounded fixed HTTPS rate search with exact room occupancies and server credentials
+  ---
+  duration_ms: 565.502917
+  type: 'test'
+  ...
+# Subtest: hotel provider remains disabled without explicit enablement, matching environment key and budget
+ok 52 - hotel provider remains disabled without explicit enablement, matching environment key and budget
+  ---
+  duration_ms: 18.250625
+  type: 'test'
+  ...
+# Subtest: production read-only searches require explicit account commercial approval before any outbound request or budget use
+ok 53 - production read-only searches require explicit account commercial approval before any outbound request or budget use
+  ---
+  duration_ms: 71.661792
+  type: 'test'
+  ...
+# Subtest: strict hotel query validates location, real future dates, explicit child ages/nationality, EUR and bounded party
+ok 54 - strict hotel query validates location, real future dates, explicit child ages/nationality, EUR and bounded party
+  ---
+  duration_ms: 51.608625
+  type: 'test'
+  ...
+# Subtest: whole-stay multi-room price includes public selling price and explicitly excluded taxes exactly once
+ok 55 - whole-stay multi-room price includes public selling price and explicitly excluded taxes exactly once
+  ---
+  duration_ms: 1.687209
+  type: 'test'
+  ...
+# Subtest: missing rooms and mismatched adults or children cannot produce a complete whole-party stay total
+ok 56 - missing rooms and mismatched adults or children cannot produce a complete whole-party stay total
+  ---
+  duration_ms: 66.458875
+  type: 'test'
+  ...
+# Subtest: malformed/missing/foreign money and ambiguous fees never become a complete price
+ok 57 - malformed/missing/foreign money and ambiguous fees never become a complete price
+  ---
+  duration_ms: 67.526416
+  type: 'test'
+  ...
+# Subtest: recommendation is explainable cheapest complete comparable quote across multiple returned hotels
+ok 58 - recommendation is explainable cheapest complete comparable quote across multiple returned hotels
+  ---
+  duration_ms: 0.825875
+  type: 'test'
+  ...
+# Subtest: search caps twelve hotels and three distinct offers and avoids duplicate provider IDs
+ok 59 - search caps twelve hotels and three distinct offers and avoids duplicate provider IDs
+  ---
+  duration_ms: 34.9025
+  type: 'test'
+  ...
+# Subtest: selected-hotel details use separate budgeted fixed GET, metadata and E164-only phone fallback
+ok 60 - selected-hotel details use separate budgeted fixed GET, metadata and E164-only phone fallback
+  ---
+  duration_ms: 14.79075
+  type: 'test'
+  ...
+# Subtest: budget denied, malformed, redirected, oversized and sandbox-mismatch responses fail closed
+ok 61 - budget denied, malformed, redirected, oversized and sandbox-mismatch responses fail closed
+  ---
+  duration_ms: 15.691875
+  type: 'test'
+  ...
+# Subtest: concurrent identical searches coalesce without extra budget use; stale prices are never reused on outage
+ok 62 - concurrent identical searches coalesce without extra budget use; stale prices are never reused on outage
+  ---
+  duration_ms: 46.661083
+  type: 'test'
+  ...
+# Subtest: hotel timeout stays bounded while ignored-abort supplier retains its pending slot until drain
+ok 63 - hotel timeout stays bounded while ignored-abort supplier retains its pending slot until drain
+  ---
+  duration_ms: 15.980958
+  type: 'test'
+  ...
+# Subtest: explicit detail refresh recovers after the ten-minute source lifetime without renewing cache age
+ok 64 - explicit detail refresh recovers after the ten-minute source lifetime without renewing cache age
+  ---
+  duration_ms: 1.209084
+  type: 'test'
+  ...
+# Subtest: Estimate expiry during supplier await 1 stops publication and later dispatch
+ok 65 - Estimate expiry during supplier await 1 stops publication and later dispatch
+  ---
+  duration_ms: 159.080208
+  type: 'test'
+  ...
+# Subtest: Estimate expiry during supplier await 2 stops publication and later dispatch
+ok 66 - Estimate expiry during supplier await 2 stops publication and later dispatch
+  ---
+  duration_ms: 116.554208
+  type: 'test'
+  ...
+# Subtest: Estimate expiry during supplier await 3 stops publication and later dispatch
+ok 67 - Estimate expiry during supplier await 3 stops publication and later dispatch
+  ---
+  duration_ms: 0.71775
+  type: 'test'
+  ...
+# Subtest: Estimate cancellation during supplier await 1 stops later dispatch
+ok 68 - Estimate cancellation during supplier await 1 stops later dispatch
+  ---
+  duration_ms: 6.26475
+  type: 'test'
+  ...
+# Subtest: Estimate cancellation during supplier await 2 stops later dispatch
+ok 69 - Estimate cancellation during supplier await 2 stops later dispatch
+  ---
+  duration_ms: 1.306875
+  type: 'test'
+  ...
+# Subtest: Estimate cancellation during supplier await 3 stops later dispatch
+ok 70 - Estimate cancellation during supplier await 3 stops later dispatch
+  ---
+  duration_ms: 1.331708
+  type: 'test'
+  ...
+# Subtest: An already cancelled estimate makes no supplier call
+ok 71 - An already cancelled estimate makes no supplier call
+  ---
+  duration_ms: 0.749208
+  type: 'test'
+  ...
+# Subtest: Estimate captures caller assumptions and isolates provider geometry before awaits
+ok 72 - Estimate captures caller assumptions and isolates provider geometry before awaits
+  ---
+  duration_ms: 38.695
+  type: 'test'
+  ...
+# Subtest: Road expiry during durable reservation keeps attempt spent but skips actual toll fetch
+ok 73 - Road expiry during durable reservation keeps attempt spent but skips actual toll fetch
+  ---
+  duration_ms: 6.537417
+  type: 'test'
+  ...
+# Subtest: Fresh estimate passes its captured original expiry check through every supplier dispatch
+ok 74 - Fresh estimate passes its captured original expiry check through every supplier dispatch
+  ---
+  duration_ms: 1.644541
+  type: 'test'
+  ...
+# Subtest: Observed HTTP estimate disconnect revokes supplier lifetime and prevents calls 2 and 3
+ok 75 - Observed HTTP estimate disconnect revokes supplier lifetime and prevents calls 2 and 3
+  ---
+  duration_ms: 98.735416
+  type: 'test'
+  ...
+# Subtest: HTTP geocode cancels provider subscription and prevents late registration
+ok 76 - HTTP geocode cancels provider subscription and prevents late registration
+  ---
+  duration_ms: 11.446375
+  type: 'test'
+  ...
+# Subtest: HTTP reverse cancels provider subscription and prevents late registration
+ok 77 - HTTP reverse cancels provider subscription and prevents late registration
+  ---
+  duration_ms: 15.078
+  type: 'test'
+  ...
+# Subtest: HTTP route cancels provider subscription and prevents late registration
+ok 78 - HTTP route cancels provider subscription and prevents late registration
+  ---
+  duration_ms: 26.425084
+  type: 'test'
+  ...
+# Subtest: HTTP charging cancels provider subscription and prevents late registration
+ok 79 - HTTP charging cancels provider subscription and prevents late registration
+  ---
+  duration_ms: 7.575417
+  type: 'test'
+  ...
+# Subtest: HTTP fuel cancels provider subscription and prevents late registration
+ok 80 - HTTP fuel cancels provider subscription and prevents late registration
+  ---
+  duration_ms: 20.315625
+  type: 'test'
+  ...
+# Subtest: HTTP vehicles cancels provider subscription and prevents late registration
+ok 81 - HTTP vehicles cancels provider subscription and prevents late registration
+  ---
+  duration_ms: 7.193792
+  type: 'test'
+  ...
+# Subtest: HTTP hotelSearch cancels provider subscription and prevents late registration
+ok 82 - HTTP hotelSearch cancels provider subscription and prevents late registration
+  ---
+  duration_ms: 14.17625
+  type: 'test'
+  ...
+# Subtest: HTTP hotelDetail cancels provider subscription and prevents late registration
+ok 83 - HTTP hotelDetail cancels provider subscription and prevents late registration
+  ---
+  duration_ms: 43.819875
+  type: 'test'
+  ...
+# Subtest: HTTP evEstimate cancels provider subscription and prevents late registration
+ok 84 - HTTP evEstimate cancels provider subscription and prevents late registration
+  ---
+  duration_ms: 22.791666
+  type: 'test'
+  ...
+# Subtest: HTTP restaurantSearch cancels provider subscription and prevents late registration
+ok 85 - HTTP restaurantSearch cancels provider subscription and prevents late registration
+  ---
+  duration_ms: 18.877708
+  type: 'test'
+  ...
+# Subtest: HTTP mealRestaurantSearch cancels provider subscription and prevents late registration
+ok 86 - HTTP mealRestaurantSearch cancels provider subscription and prevents late registration
+  ---
+  duration_ms: 10.771
+  type: 'test'
+  ...
+# Subtest: hotelSearch cancellation cannot publish fresh quote or detail authority
+ok 87 - hotelSearch cancellation cannot publish fresh quote or detail authority
+  ---
+  duration_ms: 57.873959
+  type: 'test'
+  ...
+# Subtest: hotelDetail cancellation cannot publish fresh quote or detail authority
+ok 88 - hotelDetail cancellation cannot publish fresh quote or detail authority
+  ---
+  duration_ms: 5.372041
+  type: 'test'
+  ...
+# Subtest: EV cancellation at catalog-before stops the next phase and private session publication
+ok 89 - EV cancellation at catalog-before stops the next phase and private session publication
+  ---
+  duration_ms: 7.807125
+  type: 'test'
+  ...
+# Subtest: EV cancellation at tariff stops the next phase and private session publication
+ok 90 - EV cancellation at tariff stops the next phase and private session publication
+  ---
+  duration_ms: 0.601166
+  type: 'test'
+  ...
+# Subtest: EV cancellation at catalog-after stops the next phase and private session publication
+ok 91 - EV cancellation at catalog-after stops the next phase and private session publication
+  ---
+  duration_ms: 0.353666
+  type: 'test'
+  ...
+# Subtest: Observed HTTP disconnect preserves a second subscriber through the real shared toll provider
+ok 92 - Observed HTTP disconnect preserves a second subscriber through the real shared toll provider
+  ---
+  duration_ms: 37.340583
+  type: 'test'
+  ...
+# Subtest: cost tickets use server-owned full geometry and do not claim a cheapest total with unknown tolls
+ok 93 - cost tickets use server-owned full geometry and do not claim a cheapest total with unknown tolls
+  ---
+  duration_ms: 325.363708
+  type: 'test'
+  ...
+# Subtest: hotel search and contact details require expiring server-issued anchors and returned hotel identity
+ok 94 - hotel search and contact details require expiring server-issued anchors and returned hotel identity
+  ---
+  duration_ms: 109.649209
+  type: 'test'
+  ...
+# Subtest: HTTP live endpoints enforce JSON, same origin, expired tickets, and no booking endpoint
+ok 95 - HTTP live endpoints enforce JSON, same origin, expired tickets, and no booking endpoint
+  ---
+  duration_ms: 179.071208
+  type: 'test'
+  ...
+# Subtest: charging tickets bind discovered station identities and expire before a provider call
+ok 96 - charging tickets bind discovered station identities and expire before a provider call
+  ---
+  duration_ms: 4.076708
+  type: 'test'
+  ...
+# Subtest: hotel photo display needs exact approved origins and cannot trust provider display flags
+ok 97 - hotel photo display needs exact approved origins and cannot trust provider display flags
+  ---
+  duration_ms: 9.2665
+  type: 'test'
+  ...
+# Subtest: managed routing readiness stays closed without a usable request budget and catalogs reject query overrides
+ok 98 - managed routing readiness stays closed without a usable request budget and catalogs reject query overrides
+  ---
+  duration_ms: 47.804375
+  type: 'test'
+  ...
+# Subtest: provider road quote issuance cannot extend original observation lifetime by even one millisecond
+ok 99 - provider road quote issuance cannot extend original observation lifetime by even one millisecond
+  ---
+  duration_ms: 1.683958
+  type: 'test'
+  ...
+# Subtest: reissuing a cached road preserves its original deadline and expired observations cannot reach paid estimates
+ok 100 - reissuing a cached road preserves its original deadline and expired observations cannot reach paid estimates
+  ---
+  duration_ms: 1.575375
+  type: 'test'
+  ...
+# Subtest: route issuance is still bounded by the current issuance clock and legacy previews retain their old lifetime
+ok 101 - route issuance is still bounded by the current issuance clock and legacy previews retain their old lifetime
+  ---
+  duration_ms: 9.920583
+  type: 'test'
+  ...
+# Subtest: restaurant source receives cancellation and captured road checkpoint
+ok 102 - restaurant source receives cancellation and captured road checkpoint
+  ---
+  duration_ms: 20.451875
+  type: 'test'
+  ...
+# Subtest: restaurant pre-abort consumes no source request
+ok 103 - restaurant pre-abort consumes no source request
+  ---
+  duration_ms: 0.460166
+  type: 'test'
+  ...
+# Subtest: fuel source receives cancellation and captured road checkpoint
+ok 104 - fuel source receives cancellation and captured road checkpoint
+  ---
+  duration_ms: 1.736834
+  type: 'test'
+  ...
+# Subtest: fuel pre-abort consumes no source request
+ok 105 - fuel pre-abort consumes no source request
+  ---
+  duration_ms: 0.456334
+  type: 'test'
+  ...
+# Subtest: charging source receives cancellation and captured road checkpoint
+ok 106 - charging source receives cancellation and captured road checkpoint
+  ---
+  duration_ms: 1.346667
+  type: 'test'
+  ...
+# Subtest: charging pre-abort consumes no source request
+ok 107 - charging pre-abort consumes no source request
+  ---
+  duration_ms: 0.631667
+  type: 'test'
+  ...
+# Subtest: stay rerouting passes lifetime and classifies expired dispatch without another source call
+ok 108 - stay rerouting passes lifetime and classifies expired dispatch without another source call
+  ---
+  duration_ms: 1043.857166
+  type: 'test'
+  ...
+# Subtest: break rerouting passes lifetime and classifies expired dispatch without another source call
+ok 109 - break rerouting passes lifetime and classifies expired dispatch without another source call
+  ---
+  duration_ms: 1006.531666
+  type: 'test'
+  ...
+# Subtest: meal corridor abort reaches the held underlying search and releases the lane without another dispatch
+ok 110 - meal corridor abort reaches the held underlying search and releases the lane without another dispatch
+  ---
+  duration_ms: 22.436459
+  type: 'test'
+  ...
+# Subtest: itinerary paid toll adapter receives the lifetime checkpoint and expiry is not degraded to unknown
+ok 111 - itinerary paid toll adapter receives the lifetime checkpoint and expiry is not degraded to unknown
+  ---
+  duration_ms: 380.596583
+  type: 'test'
+  ...
+# Subtest: restaurant abort while awaiting provider reaches upstream and prevents later samples
+ok 112 - restaurant abort while awaiting provider reaches upstream and prevents later samples
+  ---
+  duration_ms: 2.420875
+  type: 'test'
+  ...
+# Subtest: fuel abort while awaiting provider reaches upstream and prevents later samples
+ok 113 - fuel abort while awaiting provider reaches upstream and prevents later samples
+  ---
+  duration_ms: 20.97925
+  type: 'test'
+  ...
+# Subtest: charging abort while awaiting provider reaches upstream and prevents later samples
+ok 114 - charging abort while awaiting provider reaches upstream and prevents later samples
+  ---
+  duration_ms: 3.665834
+  type: 'test'
+  ...
+# Subtest: private meal-area source propagates signal and expiry checkpoint without publishing expired candidates
+ok 115 - private meal-area source propagates signal and expiry checkpoint without publishing expired candidates
+  ---
+  duration_ms: 411.407125
+  type: 'test'
+  ...
+# Subtest: fuel detour forwards lifetime into rerouting and classifies aborted provider work as cancelled
+ok 116 - fuel detour forwards lifetime into rerouting and classifies aborted provider work as cancelled
+  ---
+  duration_ms: 3.68125
+  type: 'test'
+  ...
+# Subtest: charging detour wrapper preserves both the road and station evidence checkpoints
+ok 117 - charging detour wrapper preserves both the road and station evidence checkpoints
+  ---
+  duration_ms: 14.380833
+  type: 'test'
+  ...
+# Subtest: HTTP route: full valid registry rejects before supplier dispatch and preserves old authority
+ok 118 - HTTP route: full valid registry rejects before supplier dispatch and preserves old authority
+  ---
+  duration_ms: 744.433333
+  type: 'test'
+  ...
+# Subtest: HTTP route: declared expiration frees capacity and permits exactly one fresh supplier request
+ok 119 - HTTP route: declared expiration frees capacity and permits exactly one fresh supplier request
+  ---
+  duration_ms: 282.031209
+  type: 'test'
+  ...
+# Subtest: HTTP route: concurrent supplier replies publish only remaining capacity and preserve earlier tickets
+ok 120 - HTTP route: concurrent supplier replies publish only remaining capacity and preserve earlier tickets
+  ---
+  duration_ms: 336.832542
+  type: 'test'
+  ...
+# Subtest: HTTP charging: full valid registry rejects before supplier dispatch and preserves old authority
+ok 121 - HTTP charging: full valid registry rejects before supplier dispatch and preserves old authority
+  ---
+  duration_ms: 167.078333
+  type: 'test'
+  ...
+# Subtest: HTTP charging: declared expiration frees capacity and permits exactly one fresh supplier request
+ok 122 - HTTP charging: declared expiration frees capacity and permits exactly one fresh supplier request
+  ---
+  duration_ms: 157.34375
+  type: 'test'
+  ...
+# Subtest: HTTP charging: concurrent supplier replies publish only remaining capacity and preserve earlier tickets
+ok 123 - HTTP charging: concurrent supplier replies publish only remaining capacity and preserve earlier tickets
+  ---
+  duration_ms: 245.601417
+  type: 'test'
+  ...
+# Subtest: HTTP fuel: full valid registry rejects before supplier dispatch and preserves old authority
+ok 124 - HTTP fuel: full valid registry rejects before supplier dispatch and preserves old authority
+  ---
+  duration_ms: 150.148
+  type: 'test'
+  ...
+# Subtest: HTTP fuel: declared expiration frees capacity and permits exactly one fresh supplier request
+ok 125 - HTTP fuel: declared expiration frees capacity and permits exactly one fresh supplier request
+  ---
+  duration_ms: 164.713625
+  type: 'test'
+  ...
+# Subtest: HTTP fuel: concurrent supplier replies publish only remaining capacity and preserve earlier tickets
+ok 126 - HTTP fuel: concurrent supplier replies publish only remaining capacity and preserve earlier tickets
+  ---
+  duration_ms: 210.804792
+  type: 'test'
+  ...
+# Subtest: HTTP malformed requests retain validation errors before capacity admission and never dispatch suppliers
+ok 127 - HTTP malformed requests retain validation errors before capacity admission and never dispatch suppliers
+  ---
+  duration_ms: 855.467417
+  type: 'test'
+  ...
+# Subtest: HTTP capacity refusal is distinct from per-client rate limiting and does not label valid roads expired
+ok 128 - HTTP capacity refusal is distinct from per-client rate limiting and does not label valid roads expired
+  ---
+  duration_ms: 255.642417
+  type: 'test'
+  ...
+# Subtest: HTTP full fuel corridor: invalid source keeps validation before admission
+ok 129 - HTTP full fuel corridor: invalid source keeps validation before admission
+  ---
+  duration_ms: 62.510291
+  type: 'test'
+  ...
+# Subtest: HTTP full fuel corridor: forged source keeps validation before admission
+ok 130 - HTTP full fuel corridor: forged source keeps validation before admission
+  ---
+  duration_ms: 53.471542
+  type: 'test'
+  ...
+# Subtest: HTTP full fuel corridor: expired source keeps validation before admission
+ok 131 - HTTP full fuel corridor: expired source keeps validation before admission
+  ---
+  duration_ms: 57.654334
+  type: 'test'
+  ...
+# Subtest: HTTP full fuel corridor: valid source keeps validation before admission
+ok 132 - HTTP full fuel corridor: valid source keeps validation before admission
+  ---
+  duration_ms: 48.956042
+  type: 'test'
+  ...
+# Subtest: Full fuel corridor preserves the existing preaborted cancellation response without suppliers
+ok 133 - Full fuel corridor preserves the existing preaborted cancellation response without suppliers
+  ---
+  duration_ms: 31.592083
+  type: 'test'
+  ...
+# Subtest: HTTP full charging corridor: invalid source keeps validation before admission
+ok 134 - HTTP full charging corridor: invalid source keeps validation before admission
+  ---
+  duration_ms: 154.043667
+  type: 'test'
+  ...
+# Subtest: HTTP full charging corridor: forged source keeps validation before admission
+ok 135 - HTTP full charging corridor: forged source keeps validation before admission
+  ---
+  duration_ms: 115.915583
+  type: 'test'
+  ...
+# Subtest: HTTP full charging corridor: expired source keeps validation before admission
+ok 136 - HTTP full charging corridor: expired source keeps validation before admission
+  ---
+  duration_ms: 213.412833
+  type: 'test'
+  ...
+# Subtest: HTTP full charging corridor: valid source keeps validation before admission
+ok 137 - HTTP full charging corridor: valid source keeps validation before admission
+  ---
+  duration_ms: 178.451166
+  type: 'test'
+  ...
+# Subtest: Full charging corridor preserves the existing preaborted cancellation response without suppliers
+ok 138 - Full charging corridor preserves the existing preaborted cancellation response without suppliers
+  ---
+  duration_ms: 217.341625
+  type: 'test'
+  ...
+# Subtest: route count capacity rejects new authority and preserves the first traveller at unchanged time
+ok 139 - route count capacity rejects new authority and preserves the first traveller at unchanged time
+  ---
+  duration_ms: 390.463583
+  type: 'test'
+  ...
+# Subtest: candidate search cannot silently self-evict its earlier route tickets
+ok 140 - candidate search cannot silently self-evict its earlier route tickets
+  ---
+  duration_ms: 252.81675
+  type: 'test'
+  ...
+# Subtest: expired route pruning admits a new observed road without renewing an old ticket
+ok 141 - expired route pruning admits a new observed road without renewing an old ticket
+  ---
+  duration_ms: 258.706417
+  type: 'test'
+  ...
+# Subtest: anchor overflow preserves the first anchor and multi-anchor failure publishes none
+ok 142 - anchor overflow preserves the first anchor and multi-anchor failure publishes none
+  ---
+  duration_ms: 187.140625
+  type: 'test'
+  ...
+# Subtest: hotel detail ticket admission rejects before another supplier call and keeps the old detail usable
+ok 143 - hotel detail ticket admission rejects before another supplier call and keeps the old detail usable
+  ---
+  duration_ms: 405.752708
+  type: 'test'
+  ...
+# Subtest: whole-stay quotes reject new admission rather than erase still-live supplier prices
+ok 144 - whole-stay quotes reject new admission rather than erase still-live supplier prices
+  ---
+  duration_ms: 3.410084
+  type: 'test'
+  ...
+# Subtest: charging discovery overflow preserves previous station authority
+ok 145 - charging discovery overflow preserves previous station authority
+  ---
+  duration_ms: 166.600125
+  type: 'test'
+  ...
+# Subtest: fuel search admission preserves the original price selector
+ok 146 - fuel search admission preserves the original price selector
+  ---
+  duration_ms: 135.077833
+  type: 'test'
+  ...
+# Subtest: EV session admission preserves the original modeled evidence
+ok 147 - EV session admission preserves the original modeled evidence
+  ---
+  duration_ms: 238.917875
+  type: 'test'
+  ...
+# Subtest: meal corridor batches do not partially register or erase earlier meal-area authority
+ok 148 - meal corridor batches do not partially register or erase earlier meal-area authority
+  ---
+  duration_ms: 934.479083
+  type: 'test'
+  ...
+# Subtest: byte admission counts nested Map and UTF-8 evidence and rejects a whole oversized batch
+ok 149 - byte admission counts nested Map and UTF-8 evidence and rejects a whole oversized batch
+  ---
+  duration_ms: 8.994542
+  type: 'test'
+  ...
+# Subtest: byte budget is reclaimed only by expiration and mutable replacement cannot erase authority
+ok 150 - byte budget is reclaimed only by expiration and mutable replacement cannot erase authority
+  ---
+  duration_ms: 0.31125
+  type: 'test'
+  ...
+# Subtest: duplicate or existing keys cannot replace still-valid ticket authority during batch publication
+ok 151 - duplicate or existing keys cannot replace still-valid ticket authority during batch publication
+  ---
+  duration_ms: 0.16975
+  type: 'test'
+  ...
+# Subtest: route byte admission refuses an oversized snapshot while the old trip remains usable
+ok 152 - route byte admission refuses an oversized snapshot while the old trip remains usable
+  ---
+  duration_ms: 317.518708
+  type: 'test'
+  ...
+# Subtest: concurrent hotel searches recheck admission after their awaits and preserve both older authority and the admitted result
+ok 153 - concurrent hotel searches recheck admission after their awaits and preserve both older authority and the admitted result
+  ---
+  duration_ms: 533.437583
+  type: 'test'
+  ...
+# Subtest: public discovery preflight rejects full registries before callers dispatch another supplier request
+ok 154 - public discovery preflight rejects full registries before callers dispatch another supplier request
+  ---
+  duration_ms: 644.93725
+  type: 'test'
+  ...
+# Subtest: hotel empty authority: invalid field values reject before admission and every supplier dispatch
+ok 155 - hotel empty authority: invalid field values reject before admission and every supplier dispatch
+  ---
+  duration_ms: 371.266792
+  type: 'test'
+  ...
+# Subtest: hotel full authority: invalid field values reject before admission and every supplier dispatch
+ok 156 - hotel full authority: invalid field values reject before admission and every supplier dispatch
+  ---
+  duration_ms: 435.391041
+  type: 'test'
+  ...
+# Subtest: ev empty authority: invalid field values reject before admission and every supplier dispatch
+ok 157 - ev empty authority: invalid field values reject before admission and every supplier dispatch
+  ---
+  duration_ms: 132.405791
+  type: 'test'
+  ...
+# Subtest: ev full authority: invalid field values reject before admission and every supplier dispatch
+ok 158 - ev full authority: invalid field values reject before admission and every supplier dispatch
+  ---
+  duration_ms: 419.103834
+  type: 'test'
+  ...
+# Subtest: hotel full authority: source identity, original expiry and cancellation take precedence over values and capacity
+ok 159 - hotel full authority: source identity, original expiry and cancellation take precedence over values and capacity
+  ---
+  duration_ms: 970.26625
+  type: 'test'
+  ...
+# Subtest: ev full authority: source identity, original expiry and cancellation take precedence over values and capacity
+ok 160 - ev full authority: source identity, original expiry and cancellation take precedence over values and capacity
+  ---
+  duration_ms: 287.905291
+  type: 'test'
+  ...
+1..160
+# tests 160
+# suites 0
+# pass 160
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5864.988875

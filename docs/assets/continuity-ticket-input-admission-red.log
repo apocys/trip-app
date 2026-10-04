@@ -1,0 +1,109 @@
+TAP version 13
+# Subtest: hotel empty authority: invalid field values reject before admission and every supplier dispatch
+ok 1 - hotel empty authority: invalid field values reject before admission and every supplier dispatch
+  ---
+  duration_ms: 54.308542
+  type: 'test'
+  ...
+# Subtest: hotel full authority: invalid field values reject before admission and every supplier dispatch
+not ok 2 - hotel full authority: invalid field values reject before admission and every supplier dispatch
+  ---
+  duration_ms: 54.502375
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ticket-input-admission.test.mjs:23:65'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"checkin":"garbage"}
+    
+    429 !== 400
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 400
+  actual: 429
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ticket-input-admission.test.mjs:25:122)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: ev empty authority: invalid field values reject before admission and every supplier dispatch
+not ok 3 - ev empty authority: invalid field values reject before admission and every supplier dispatch
+  ---
+  duration_ms: 2.524875
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ticket-input-admission.test.mjs:23:65'
+  failureType: 'testCodeFailure'
+  error: |-
+    invalid values must not call hotel, vehicle or tariff suppliers
+    + actual - expected
+    
+      {
+    +   catalog: 1,
+    -   catalog: 0,
+        hotels: 0,
+        tariff: 0
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    hotels: 0
+    catalog: 0
+    tariff: 0
+  actual:
+    hotels: 0
+    catalog: 1
+    tariff: 0
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ticket-input-admission.test.mjs:25:291)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: ev full authority: invalid field values reject before admission and every supplier dispatch
+not ok 4 - ev full authority: invalid field values reject before admission and every supplier dispatch
+  ---
+  duration_ms: 28.118333
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ticket-input-admission.test.mjs:23:65'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"socStart":-1}
+    
+    429 !== 400
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 400
+  actual: 429
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ticket-input-admission.test.mjs:25:122)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: hotel full authority: source identity, original expiry and cancellation take precedence over values and capacity
+ok 5 - hotel full authority: source identity, original expiry and cancellation take precedence over values and capacity
+  ---
+  duration_ms: 53.424834
+  type: 'test'
+  ...
+# Subtest: ev full authority: source identity, original expiry and cancellation take precedence over values and capacity
+ok 6 - ev full authority: source identity, original expiry and cancellation take precedence over values and capacity
+  ---
+  duration_ms: 33.384667
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 3
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 290.173833

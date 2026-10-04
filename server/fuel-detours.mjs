@@ -1,3 +1,4 @@
+import {TICKET_LIMITS,checkTicketCapacity,publishTickets} from './ticket-capacity.mjs';
 import {checkRequest} from './request-lifetime.mjs';
 import {randomBytes} from 'node:crypto';
 import {RequestError} from '../shared/planner.mjs';
@@ -86,10 +87,8 @@ export function createFuelDetourService({now=()=>Date.now(),getRouteEntry=/** @t
     const rows=result.stations.filter(station=>validStation(station,result.fuel,clock));
     const ids=new Set(rows.map(station=>station.id));
     if(!rows.length||ids.size!==rows.length)return result;
-    for(const [key,value]of searches)if(value.expiresAt<=clock)searches.delete(key);
-    if(searches.size>=100)searches.delete(searches.keys().next().value);
     const fuelToken=randomBytes(24).toString('base64url'),expiresAt=clock+FUEL_TTL;
-    searches.set(fuelToken,{stations:structuredClone(rows),fuel:result.fuel,expiresAt,fetchedAt:result.fetchedAt});
+    publishTickets(searches,[[fuelToken,{stations:structuredClone(rows),fuel:result.fuel,expiresAt,fetchedAt:result.fetchedAt}]],TICKET_LIMITS.fuel,clock);
     return {...result,fuelToken,fuelExpiresAt:new Date(expiresAt).toISOString(),eligibleStationIds:[...ids]};
   }
   // Internal only: source-backed corridor geometry is derived and checked by the corridor service.
@@ -99,10 +98,8 @@ export function createFuelDetourService({now=()=>Date.now(),getRouteEntry=/** @t
     if(result?.status!=='ready'||result.searchMode!=='corridor'||result.scope!=='sampled-road-areas'||result.sortScope!=='route-progress'||result.coverageComplete!==false||result.reportedPricesOnly!==true||result.sourceUrl!==FUEL_SOURCE||!['E10','SP95','SP98','E85','Gazole'].includes(result.fuel)||!token(binding?.quoteToken)||binding?.routeId!==result.routeId||!Number.isFinite(binding.expiresAt)||binding.expiresAt<=clock||!fresh(result.fetchedAt,clock,FUEL_TTL)||!Array.isArray(result.stations)||result.stations.length>20)return result;
     const rows=result.stations.filter(station=>validStation(station,result.fuel,clock)&&Number.isSafeInteger(station.distanceFromRouteMeters)&&station.distanceFromRouteMeters>=0&&station.distanceFromRouteMeters<=3000&&Number.isSafeInteger(station.distanceAlongRouteMeters)&&station.distanceAlongRouteMeters>=0);
     const ids=new Set(rows.map(station=>station.id));if(!rows.length||ids.size!==rows.length)return result;
-    for(const [key,value]of searches)if(value.expiresAt<=clock)searches.delete(key);
-    if(searches.size>=100)searches.delete(searches.keys().next().value);
     const fuelToken=randomBytes(24).toString('base64url'),expiresAt=Math.min(clock+FUEL_TTL,binding.expiresAt,Date.parse(result.fetchedAt)+FUEL_TTL);
-    searches.set(fuelToken,{stations:structuredClone(rows),fuel:result.fuel,expiresAt,fetchedAt:result.fetchedAt,quoteToken:binding.quoteToken,routeId:binding.routeId,routeExpiresAt:binding.expiresAt});
+    publishTickets(searches,[[fuelToken,{stations:structuredClone(rows),fuel:result.fuel,expiresAt,fetchedAt:result.fetchedAt,quoteToken:binding.quoteToken,routeId:binding.routeId,routeExpiresAt:binding.expiresAt}]],TICKET_LIMITS.fuel,clock);
     return {...result,fuelToken,fuelExpiresAt:new Date(expiresAt).toISOString(),eligibleStationIds:[...ids]};
   }
   async function fuelDetours(raw,{route=/** @type {((input:any,options?:any)=>Promise<any>)|null} */(null),signal=/** @type {AbortSignal|null} */(null),check=/** @type {(()=>void)|null} */(null)}={}) {
@@ -157,5 +154,5 @@ export function createFuelDetourService({now=()=>Date.now(),getRouteEntry=/** @t
     });
     return {status:signal?.aborted?'cancelled':'ready',results:audited,comparison:rankFuelDetours(audited),fetchedAt:new Date(responseTime).toISOString(),scope:'selected-stations-fuel-and-time-only',stationAccess:'unverified',reachability:'unverified',totalTripCostCents:null,disclosure:'Reported prices and routed detours to the reported station vicinity only. Legal entrances and last-mile station access are unverified. Unknown toll changes, tank range, fuel compatibility beyond vehicle kind, opening, stock and whole-trip costs are not verified.'};
   }
-  return {registerFuel,registerCorridor,fuelDetours,resolveFuelPrice};
+  return {checkCapacity(){checkTicketCapacity(searches,TICKET_LIMITS.fuel,now());},registerFuel,registerCorridor,fuelDetours,resolveFuelPrice};
 }

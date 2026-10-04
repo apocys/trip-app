@@ -1,0 +1,700 @@
+TAP version 13
+# Subtest: charging samples unchanged spherical road lengths, starts globally paced, and returns only route progress order
+ok 1 - charging samples unchanged spherical road lengths, starts globally paced, and returns only route progress order
+  ---
+  duration_ms: 3.912875
+  type: 'test'
+  ...
+# Subtest: forged, unbound, expired and non-source roads and caller geometry reject before zero source calls
+ok 2 - forged, unbound, expired and non-source roads and caller geometry reject before zero source calls
+  ---
+  duration_ms: 3.969958
+  type: 'test'
+  ...
+# Subtest: dense geometry checks, loops and date wrapping reuse the fuel geometry without extra area probes
+ok 3 - dense geometry checks, loops and date wrapping reuse the fuel geometry without extra area probes
+  ---
+  duration_ms: 2.006
+  type: 'test'
+  ...
+# Subtest: off-road, foreign and outside sampled-area rows do not extend provider scope
+ok 4 - off-road, foreign and outside sampled-area rows do not extend provider scope
+  ---
+  duration_ms: 0.5845
+  type: 'test'
+  ...
+# Subtest: static location and repeated point connector/power conflict drops the whole station even outside a later area
+ok 5 - static location and repeated point connector/power conflict drops the whole station even outside a later area
+  ---
+  duration_ms: 1.360792
+  type: 'test'
+  ...
+# Subtest: consistent point subsets merge while fresher occupancy changes independently of static directory identity
+ok 6 - consistent point subsets merge while fresher occupancy changes independently of static directory identity
+  ---
+  duration_ms: 0.342375
+  type: 'test'
+  ...
+# Subtest: same-time occupancy conflicts, old, future and foreign dynamic reports are unknown; time passing revokes earlier fresh observations
+ok 7 - same-time occupancy conflicts, old, future and foreign dynamic reports are unknown; time passing revokes earlier fresh observations
+  ---
+  duration_ms: 1.111958
+  type: 'test'
+  ...
+# Subtest: partial, stale, no coverage, no data and echoed area mismatches issue no charging ticket
+ok 8 - partial, stale, no coverage, no data and echoed area mismatches issue no charging ticket
+  ---
+  duration_ms: 2.468625
+  type: 'test'
+  ...
+# Subtest: union cap and truncation preserve bounded-subset scope and known upstream counts
+ok 9 - union cap and truncation preserve bounded-subset scope and known upstream counts
+  ---
+  duration_ms: 6.690042
+  type: 'test'
+  ...
+# Subtest: two operation limit and global pacing survive busy and cancellation without retries
+ok 10 - two operation limit and global pacing survive busy and cancellation without retries
+  ---
+  duration_ms: 3.262084
+  type: 'test'
+  ...
+# Subtest: cancellation and expiry after provider await stop future probes and revoke tickets; final static TTL audit is conservative
+ok 11 - cancellation and expiry after provider await stop future probes and revoke tickets; final static TTL audit is conservative
+  ---
+  duration_ms: 0.637834
+  type: 'test'
+  ...
+# Subtest: real private corridor registry grants only ready fresh tickets, caps source age, and binds detours to the original road
+ok 12 - real private corridor registry grants only ready fresh tickets, caps source age, and binds detours to the original road
+  ---
+  duration_ms: 2008.482875
+  type: 'test'
+  ...
+# Subtest: cancelling a throttle wait releases the lane and never starts the second source area
+ok 13 - cancelling a throttle wait releases the lane and never starts the second source area
+  ---
+  duration_ms: 0.406042
+  type: 'test'
+  ...
+# Subtest: a road expiring while paced cannot start another directory query
+ok 14 - a road expiring while paced cannot start another directory query
+  ---
+  duration_ms: 0.354375
+  type: 'test'
+  ...
+# Subtest: future or expired station source fetch prevents a fresh private ticket without provider-account requests
+ok 15 - future or expired station source fetch prevents a fresh private ticket without provider-account requests
+  ---
+  duration_ms: 0.578334
+  type: 'test'
+  ...
+# Subtest: unequal dense vertex spacing samples travelled road length rather than vertex positions
+ok 16 - unequal dense vertex spacing samples travelled road length rather than vertex positions
+  ---
+  duration_ms: 0.424792
+  type: 'test'
+  ...
+# Subtest: an aged road caps the private charging ticket at original source expiry and prevents tariff calls across vehicle lookup
+ok 17 - an aged road caps the private charging ticket at original source expiry and prevents tariff calls across vehicle lookup
+  ---
+  duration_ms: 2002.74775
+  type: 'test'
+  ...
+# Subtest: corridor derives three sequential road-length anchors, no caller geometry, and orders by route progress rather than price
+ok 18 - corridor derives three sequential road-length anchors, no caller geometry, and orders by route progress rather than price
+  ---
+  duration_ms: 6.31075
+  type: 'test'
+  ...
+# Subtest: invalid, mismatched, expired and unbound road tickets cannot query the fuel provider
+ok 19 - invalid, mismatched, expired and unbound road tickets cannot query the fuel provider
+  ---
+  duration_ms: 2.588834
+  type: 'test'
+  ...
+# Subtest: degenerate, invalid, antipodal and excessive geometry reject before any source calls
+ok 20 - degenerate, invalid, antipodal and excessive geometry reject before any source calls
+  ---
+  duration_ms: 8.431083
+  type: 'test'
+  ...
+# Subtest: loops retain real road progress and coincident sample anchors are queried only once
+ok 21 - loops retain real road progress and coincident sample anchors are queried only once
+  ---
+  duration_ms: 0.5885
+  type: 'test'
+  ...
+# Subtest: off-road, outside sampled radius, foreign-source and wrong-grade rows cannot become candidates
+ok 22 - off-road, outside sampled radius, foreign-source and wrong-grade rows cannot become candidates
+  ---
+  duration_ms: 0.49425
+  type: 'test'
+  ...
+# Subtest: same station IDs deduplicate conservatively; conflicting source prices remove the ID and disable all cost tickets
+ok 23 - same station IDs deduplicate conservatively; conflicting source prices remove the ID and disable all cost tickets
+  ---
+  duration_ms: 0.312375
+  type: 'test'
+  ...
+# Subtest: partial failure, stale cache, wrong echoed area and no data remain honest and issue no price ticket
+ok 24 - partial failure, stale cache, wrong echoed area and no data remain honest and issue no price ticket
+  ---
+  duration_ms: 1.285958
+  type: 'test'
+  ...
+# Subtest: old price, reported shortage and future price are visible but never eligible for a ready cost ticket
+ok 25 - old price, reported shortage and future price are visible but never eligible for a ready cost ticket
+  ---
+  duration_ms: 6.21225
+  type: 'test'
+  ...
+# Subtest: union caps at twenty route-ordered rows and preserves uncertain and upstream truncation
+ok 26 - union caps at twenty route-ordered rows and preserves uncertain and upstream truncation
+  ---
+  duration_ms: 2.699083
+  type: 'test'
+  ...
+# Subtest: oldest source fetch controls expiry and a later request cannot keep an earlier expired fetch ready
+ok 27 - oldest source fetch controls expiry and a later request cannot keep an earlier expired fetch ready
+  ---
+  duration_ms: 0.674875
+  type: 'test'
+  ...
+# Subtest: two operations may run, a third returns busy without probing, and failures release the concurrency lane
+ok 28 - two operations may run, a third returns busy without probing, and failures release the concurrency lane
+  ---
+  duration_ms: 0.312792
+  type: 'test'
+  ...
+# Subtest: cancellation and road expiry after an await stop remaining source calls and cannot issue a ticket
+ok 29 - cancellation and road expiry after an await stop remaining source calls and cannot issue a ticket
+  ---
+  duration_ms: 0.311125
+  type: 'test'
+  ...
+# Subtest: ready internal corridor ticket powers exact source-price resolution and stays bound to its original road for detours
+ok 30 - ready internal corridor ticket powers exact source-price resolution and stays bound to its original road for detours
+  ---
+  duration_ms: 0.743459
+  type: 'test'
+  ...
+# Subtest: sparse geometry fails closed and spherical sampling handles the dateline without crossing the world
+ok 31 - sparse geometry fails closed and spherical sampling handles the dateline without crossing the world
+  ---
+  duration_ms: 0.298292
+  type: 'test'
+  ...
+# Subtest: a repeated station moved outside the sampled road cannot retain its earlier ticket
+ok 32 - a repeated station moved outside the sampled road cannot retain its earlier ticket
+  ---
+  duration_ms: 0.190125
+  type: 'test'
+  ...
+# Subtest: all feed grades support discovery while GPL remains outside petrol/diesel cost tickets
+ok 33 - all feed grades support discovery while GPL remains outside petrol/diesel cost tickets
+  ---
+  duration_ms: 0.947459
+  type: 'test'
+  ...
+# Subtest: a public corridor ticket permits one explicitly selected source-backed detour and keeps station access unverified
+ok 34 - a public corridor ticket permits one explicitly selected source-backed detour and keeps station access unverified
+  ---
+  duration_ms: 0.573167
+  type: 'test'
+  ...
+# Subtest: Estimate expiry during supplier await 1 stops publication and later dispatch
+ok 35 - Estimate expiry during supplier await 1 stops publication and later dispatch
+  ---
+  duration_ms: 5.666
+  type: 'test'
+  ...
+# Subtest: Estimate expiry during supplier await 2 stops publication and later dispatch
+ok 36 - Estimate expiry during supplier await 2 stops publication and later dispatch
+  ---
+  duration_ms: 1.496708
+  type: 'test'
+  ...
+# Subtest: Estimate expiry during supplier await 3 stops publication and later dispatch
+ok 37 - Estimate expiry during supplier await 3 stops publication and later dispatch
+  ---
+  duration_ms: 0.313042
+  type: 'test'
+  ...
+# Subtest: Estimate cancellation during supplier await 1 stops later dispatch
+ok 38 - Estimate cancellation during supplier await 1 stops later dispatch
+  ---
+  duration_ms: 0.267625
+  type: 'test'
+  ...
+# Subtest: Estimate cancellation during supplier await 2 stops later dispatch
+ok 39 - Estimate cancellation during supplier await 2 stops later dispatch
+  ---
+  duration_ms: 0.340417
+  type: 'test'
+  ...
+# Subtest: Estimate cancellation during supplier await 3 stops later dispatch
+ok 40 - Estimate cancellation during supplier await 3 stops later dispatch
+  ---
+  duration_ms: 0.296333
+  type: 'test'
+  ...
+# Subtest: An already cancelled estimate makes no supplier call
+ok 41 - An already cancelled estimate makes no supplier call
+  ---
+  duration_ms: 0.220292
+  type: 'test'
+  ...
+# Subtest: Estimate captures caller assumptions and isolates provider geometry before awaits
+ok 42 - Estimate captures caller assumptions and isolates provider geometry before awaits
+  ---
+  duration_ms: 1.536
+  type: 'test'
+  ...
+# Subtest: Road expiry during durable reservation keeps attempt spent but skips actual toll fetch
+ok 43 - Road expiry during durable reservation keeps attempt spent but skips actual toll fetch
+  ---
+  duration_ms: 0.998041
+  type: 'test'
+  ...
+# Subtest: Fresh estimate passes its captured original expiry check through every supplier dispatch
+ok 44 - Fresh estimate passes its captured original expiry check through every supplier dispatch
+  ---
+  duration_ms: 0.421667
+  type: 'test'
+  ...
+# Subtest: Observed HTTP estimate disconnect revokes supplier lifetime and prevents calls 2 and 3
+ok 45 - Observed HTTP estimate disconnect revokes supplier lifetime and prevents calls 2 and 3
+  ---
+  duration_ms: 9.826625
+  type: 'test'
+  ...
+# Subtest: HTTP geocode cancels provider subscription and prevents late registration
+ok 46 - HTTP geocode cancels provider subscription and prevents late registration
+  ---
+  duration_ms: 2.146833
+  type: 'test'
+  ...
+# Subtest: HTTP reverse cancels provider subscription and prevents late registration
+ok 47 - HTTP reverse cancels provider subscription and prevents late registration
+  ---
+  duration_ms: 1.4225
+  type: 'test'
+  ...
+# Subtest: HTTP route cancels provider subscription and prevents late registration
+ok 48 - HTTP route cancels provider subscription and prevents late registration
+  ---
+  duration_ms: 1.14275
+  type: 'test'
+  ...
+# Subtest: HTTP charging cancels provider subscription and prevents late registration
+ok 49 - HTTP charging cancels provider subscription and prevents late registration
+  ---
+  duration_ms: 1.048541
+  type: 'test'
+  ...
+# Subtest: HTTP fuel cancels provider subscription and prevents late registration
+ok 50 - HTTP fuel cancels provider subscription and prevents late registration
+  ---
+  duration_ms: 0.937375
+  type: 'test'
+  ...
+# Subtest: HTTP vehicles cancels provider subscription and prevents late registration
+ok 51 - HTTP vehicles cancels provider subscription and prevents late registration
+  ---
+  duration_ms: 0.5675
+  type: 'test'
+  ...
+# Subtest: HTTP hotelSearch cancels provider subscription and prevents late registration
+ok 52 - HTTP hotelSearch cancels provider subscription and prevents late registration
+  ---
+  duration_ms: 0.74125
+  type: 'test'
+  ...
+# Subtest: HTTP hotelDetail cancels provider subscription and prevents late registration
+ok 53 - HTTP hotelDetail cancels provider subscription and prevents late registration
+  ---
+  duration_ms: 2.100167
+  type: 'test'
+  ...
+# Subtest: HTTP evEstimate cancels provider subscription and prevents late registration
+ok 54 - HTTP evEstimate cancels provider subscription and prevents late registration
+  ---
+  duration_ms: 1.143708
+  type: 'test'
+  ...
+# Subtest: HTTP restaurantSearch cancels provider subscription and prevents late registration
+ok 55 - HTTP restaurantSearch cancels provider subscription and prevents late registration
+  ---
+  duration_ms: 0.659708
+  type: 'test'
+  ...
+# Subtest: HTTP mealRestaurantSearch cancels provider subscription and prevents late registration
+ok 56 - HTTP mealRestaurantSearch cancels provider subscription and prevents late registration
+  ---
+  duration_ms: 0.600709
+  type: 'test'
+  ...
+# Subtest: hotelSearch cancellation cannot publish fresh quote or detail authority
+ok 57 - hotelSearch cancellation cannot publish fresh quote or detail authority
+  ---
+  duration_ms: 0.780167
+  type: 'test'
+  ...
+# Subtest: hotelDetail cancellation cannot publish fresh quote or detail authority
+ok 58 - hotelDetail cancellation cannot publish fresh quote or detail authority
+  ---
+  duration_ms: 9.615792
+  type: 'test'
+  ...
+# Subtest: EV cancellation at catalog-before stops the next phase and private session publication
+ok 59 - EV cancellation at catalog-before stops the next phase and private session publication
+  ---
+  duration_ms: 0.410334
+  type: 'test'
+  ...
+# Subtest: EV cancellation at tariff stops the next phase and private session publication
+ok 60 - EV cancellation at tariff stops the next phase and private session publication
+  ---
+  duration_ms: 0.169458
+  type: 'test'
+  ...
+# Subtest: EV cancellation at catalog-after stops the next phase and private session publication
+ok 61 - EV cancellation at catalog-after stops the next phase and private session publication
+  ---
+  duration_ms: 0.092666
+  type: 'test'
+  ...
+# Subtest: Observed HTTP disconnect preserves a second subscriber through the real shared toll provider
+ok 62 - Observed HTTP disconnect preserves a second subscriber through the real shared toll provider
+  ---
+  duration_ms: 6.629334
+  type: 'test'
+  ...
+# Subtest: restaurant source receives cancellation and captured road checkpoint
+ok 63 - restaurant source receives cancellation and captured road checkpoint
+  ---
+  duration_ms: 1.772458
+  type: 'test'
+  ...
+# Subtest: restaurant pre-abort consumes no source request
+ok 64 - restaurant pre-abort consumes no source request
+  ---
+  duration_ms: 0.204208
+  type: 'test'
+  ...
+# Subtest: fuel source receives cancellation and captured road checkpoint
+ok 65 - fuel source receives cancellation and captured road checkpoint
+  ---
+  duration_ms: 0.539334
+  type: 'test'
+  ...
+# Subtest: fuel pre-abort consumes no source request
+ok 66 - fuel pre-abort consumes no source request
+  ---
+  duration_ms: 0.172042
+  type: 'test'
+  ...
+# Subtest: charging source receives cancellation and captured road checkpoint
+ok 67 - charging source receives cancellation and captured road checkpoint
+  ---
+  duration_ms: 0.461333
+  type: 'test'
+  ...
+# Subtest: charging pre-abort consumes no source request
+ok 68 - charging pre-abort consumes no source request
+  ---
+  duration_ms: 0.204625
+  type: 'test'
+  ...
+# Subtest: stay rerouting passes lifetime and classifies expired dispatch without another source call
+ok 69 - stay rerouting passes lifetime and classifies expired dispatch without another source call
+  ---
+  duration_ms: 1003.072625
+  type: 'test'
+  ...
+# Subtest: break rerouting passes lifetime and classifies expired dispatch without another source call
+ok 70 - break rerouting passes lifetime and classifies expired dispatch without another source call
+  ---
+  duration_ms: 1002.633125
+  type: 'test'
+  ...
+# Subtest: meal corridor abort reaches the held underlying search and releases the lane without another dispatch
+ok 71 - meal corridor abort reaches the held underlying search and releases the lane without another dispatch
+  ---
+  duration_ms: 1.664667
+  type: 'test'
+  ...
+# Subtest: itinerary paid toll adapter receives the lifetime checkpoint and expiry is not degraded to unknown
+ok 72 - itinerary paid toll adapter receives the lifetime checkpoint and expiry is not degraded to unknown
+  ---
+  duration_ms: 34.527834
+  type: 'test'
+  ...
+# Subtest: restaurant abort while awaiting provider reaches upstream and prevents later samples
+ok 73 - restaurant abort while awaiting provider reaches upstream and prevents later samples
+  ---
+  duration_ms: 0.941959
+  type: 'test'
+  ...
+# Subtest: fuel abort while awaiting provider reaches upstream and prevents later samples
+ok 74 - fuel abort while awaiting provider reaches upstream and prevents later samples
+  ---
+  duration_ms: 0.434209
+  type: 'test'
+  ...
+# Subtest: charging abort while awaiting provider reaches upstream and prevents later samples
+ok 75 - charging abort while awaiting provider reaches upstream and prevents later samples
+  ---
+  duration_ms: 0.278542
+  type: 'test'
+  ...
+# Subtest: private meal-area source propagates signal and expiry checkpoint without publishing expired candidates
+ok 76 - private meal-area source propagates signal and expiry checkpoint without publishing expired candidates
+  ---
+  duration_ms: 53.900875
+  type: 'test'
+  ...
+# Subtest: fuel detour forwards lifetime into rerouting and classifies aborted provider work as cancelled
+ok 77 - fuel detour forwards lifetime into rerouting and classifies aborted provider work as cancelled
+  ---
+  duration_ms: 0.595166
+  type: 'test'
+  ...
+# Subtest: charging detour wrapper preserves both the road and station evidence checkpoints
+ok 78 - charging detour wrapper preserves both the road and station evidence checkpoints
+  ---
+  duration_ms: 1.07775
+  type: 'test'
+  ...
+# Subtest: HTTP route: full valid registry rejects before supplier dispatch and preserves old authority
+ok 79 - HTTP route: full valid registry rejects before supplier dispatch and preserves old authority
+  ---
+  duration_ms: 67.902708
+  type: 'test'
+  ...
+# Subtest: HTTP route: declared expiration frees capacity and permits exactly one fresh supplier request
+ok 80 - HTTP route: declared expiration frees capacity and permits exactly one fresh supplier request
+  ---
+  duration_ms: 49.457417
+  type: 'test'
+  ...
+# Subtest: HTTP route: concurrent supplier replies publish only remaining capacity and preserve earlier tickets
+ok 81 - HTTP route: concurrent supplier replies publish only remaining capacity and preserve earlier tickets
+  ---
+  duration_ms: 55.717875
+  type: 'test'
+  ...
+# Subtest: HTTP charging: full valid registry rejects before supplier dispatch and preserves old authority
+ok 82 - HTTP charging: full valid registry rejects before supplier dispatch and preserves old authority
+  ---
+  duration_ms: 24.987792
+  type: 'test'
+  ...
+# Subtest: HTTP charging: declared expiration frees capacity and permits exactly one fresh supplier request
+ok 83 - HTTP charging: declared expiration frees capacity and permits exactly one fresh supplier request
+  ---
+  duration_ms: 23.202125
+  type: 'test'
+  ...
+# Subtest: HTTP charging: concurrent supplier replies publish only remaining capacity and preserve earlier tickets
+ok 84 - HTTP charging: concurrent supplier replies publish only remaining capacity and preserve earlier tickets
+  ---
+  duration_ms: 29.535125
+  type: 'test'
+  ...
+# Subtest: HTTP fuel: full valid registry rejects before supplier dispatch and preserves old authority
+ok 85 - HTTP fuel: full valid registry rejects before supplier dispatch and preserves old authority
+  ---
+  duration_ms: 11.780333
+  type: 'test'
+  ...
+# Subtest: HTTP fuel: declared expiration frees capacity and permits exactly one fresh supplier request
+ok 86 - HTTP fuel: declared expiration frees capacity and permits exactly one fresh supplier request
+  ---
+  duration_ms: 9.829834
+  type: 'test'
+  ...
+# Subtest: HTTP fuel: concurrent supplier replies publish only remaining capacity and preserve earlier tickets
+ok 87 - HTTP fuel: concurrent supplier replies publish only remaining capacity and preserve earlier tickets
+  ---
+  duration_ms: 17.122208
+  type: 'test'
+  ...
+# Subtest: HTTP malformed requests retain validation errors before capacity admission and never dispatch suppliers
+ok 88 - HTTP malformed requests retain validation errors before capacity admission and never dispatch suppliers
+  ---
+  duration_ms: 78.235542
+  type: 'test'
+  ...
+# Subtest: HTTP capacity refusal is distinct from per-client rate limiting and does not label valid roads expired
+ok 89 - HTTP capacity refusal is distinct from per-client rate limiting and does not label valid roads expired
+  ---
+  duration_ms: 46.7015
+  type: 'test'
+  ...
+# Subtest: HTTP full fuel corridor: invalid source keeps validation before admission
+ok 90 - HTTP full fuel corridor: invalid source keeps validation before admission
+  ---
+  duration_ms: 9.070916
+  type: 'test'
+  ...
+# Subtest: HTTP full fuel corridor: forged source keeps validation before admission
+ok 91 - HTTP full fuel corridor: forged source keeps validation before admission
+  ---
+  duration_ms: 8.176833
+  type: 'test'
+  ...
+# Subtest: HTTP full fuel corridor: expired source keeps validation before admission
+ok 92 - HTTP full fuel corridor: expired source keeps validation before admission
+  ---
+  duration_ms: 8.594334
+  type: 'test'
+  ...
+# Subtest: HTTP full fuel corridor: valid source keeps validation before admission
+ok 93 - HTTP full fuel corridor: valid source keeps validation before admission
+  ---
+  duration_ms: 8.48425
+  type: 'test'
+  ...
+# Subtest: Full fuel corridor preserves the existing preaborted cancellation response without suppliers
+ok 94 - Full fuel corridor preserves the existing preaborted cancellation response without suppliers
+  ---
+  duration_ms: 7.55525
+  type: 'test'
+  ...
+# Subtest: HTTP full charging corridor: invalid source keeps validation before admission
+ok 95 - HTTP full charging corridor: invalid source keeps validation before admission
+  ---
+  duration_ms: 20.455709
+  type: 'test'
+  ...
+# Subtest: HTTP full charging corridor: forged source keeps validation before admission
+ok 96 - HTTP full charging corridor: forged source keeps validation before admission
+  ---
+  duration_ms: 19.909167
+  type: 'test'
+  ...
+# Subtest: HTTP full charging corridor: expired source keeps validation before admission
+ok 97 - HTTP full charging corridor: expired source keeps validation before admission
+  ---
+  duration_ms: 20.757625
+  type: 'test'
+  ...
+# Subtest: HTTP full charging corridor: valid source keeps validation before admission
+ok 98 - HTTP full charging corridor: valid source keeps validation before admission
+  ---
+  duration_ms: 21.098459
+  type: 'test'
+  ...
+# Subtest: Full charging corridor preserves the existing preaborted cancellation response without suppliers
+ok 99 - Full charging corridor preserves the existing preaborted cancellation response without suppliers
+  ---
+  duration_ms: 19.193834
+  type: 'test'
+  ...
+# Subtest: route count capacity rejects new authority and preserves the first traveller at unchanged time
+ok 100 - route count capacity rejects new authority and preserves the first traveller at unchanged time
+  ---
+  duration_ms: 50.990417
+  type: 'test'
+  ...
+# Subtest: candidate search cannot silently self-evict its earlier route tickets
+ok 101 - candidate search cannot silently self-evict its earlier route tickets
+  ---
+  duration_ms: 44.197166
+  type: 'test'
+  ...
+# Subtest: expired route pruning admits a new observed road without renewing an old ticket
+ok 102 - expired route pruning admits a new observed road without renewing an old ticket
+  ---
+  duration_ms: 42.215041
+  type: 'test'
+  ...
+# Subtest: anchor overflow preserves the first anchor and multi-anchor failure publishes none
+ok 103 - anchor overflow preserves the first anchor and multi-anchor failure publishes none
+  ---
+  duration_ms: 24.819458
+  type: 'test'
+  ...
+# Subtest: hotel detail ticket admission rejects before another supplier call and keeps the old detail usable
+ok 104 - hotel detail ticket admission rejects before another supplier call and keeps the old detail usable
+  ---
+  duration_ms: 43.503084
+  type: 'test'
+  ...
+# Subtest: whole-stay quotes reject new admission rather than erase still-live supplier prices
+ok 105 - whole-stay quotes reject new admission rather than erase still-live supplier prices
+  ---
+  duration_ms: 1.116625
+  type: 'test'
+  ...
+# Subtest: charging discovery overflow preserves previous station authority
+ok 106 - charging discovery overflow preserves previous station authority
+  ---
+  duration_ms: 20.078125
+  type: 'test'
+  ...
+# Subtest: fuel search admission preserves the original price selector
+ok 107 - fuel search admission preserves the original price selector
+  ---
+  duration_ms: 7.350084
+  type: 'test'
+  ...
+# Subtest: EV session admission preserves the original modeled evidence
+ok 108 - EV session admission preserves the original modeled evidence
+  ---
+  duration_ms: 12.967041
+  type: 'test'
+  ...
+# Subtest: meal corridor batches do not partially register or erase earlier meal-area authority
+ok 109 - meal corridor batches do not partially register or erase earlier meal-area authority
+  ---
+  duration_ms: 73.758
+  type: 'test'
+  ...
+# Subtest: byte admission counts nested Map and UTF-8 evidence and rejects a whole oversized batch
+ok 110 - byte admission counts nested Map and UTF-8 evidence and rejects a whole oversized batch
+  ---
+  duration_ms: 0.454542
+  type: 'test'
+  ...
+# Subtest: byte budget is reclaimed only by expiration and mutable replacement cannot erase authority
+ok 111 - byte budget is reclaimed only by expiration and mutable replacement cannot erase authority
+  ---
+  duration_ms: 0.132833
+  type: 'test'
+  ...
+# Subtest: duplicate or existing keys cannot replace still-valid ticket authority during batch publication
+ok 112 - duplicate or existing keys cannot replace still-valid ticket authority during batch publication
+  ---
+  duration_ms: 0.070167
+  type: 'test'
+  ...
+# Subtest: route byte admission refuses an oversized snapshot while the old trip remains usable
+ok 113 - route byte admission refuses an oversized snapshot while the old trip remains usable
+  ---
+  duration_ms: 80.710166
+  type: 'test'
+  ...
+# Subtest: concurrent hotel searches recheck admission after their awaits and preserve both older authority and the admitted result
+ok 114 - concurrent hotel searches recheck admission after their awaits and preserve both older authority and the admitted result
+  ---
+  duration_ms: 45.324625
+  type: 'test'
+  ...
+# Subtest: public discovery preflight rejects full registries before callers dispatch another supplier request
+ok 115 - public discovery preflight rejects full registries before callers dispatch another supplier request
+  ---
+  duration_ms: 68.4025
+  type: 'test'
+  ...
+1..115
+# tests 115
+# suites 0
+# pass 115
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4097.793292

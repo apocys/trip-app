@@ -21,7 +21,7 @@ function stationRow(row,fuel,time,road,area) {
 }
 const fingerprint=row=>JSON.stringify([row.coordinates?.lon,row.coordinates?.lat,row.address,row.city,row.fuel,row.priceMilliEurosPerLitre,row.observedAt,row.stockStatus]);
 /** Explicitly samples three bounded source areas. It never claims complete road coverage or legal access. */
-export function createFuelCorridorService({now=()=>Date.now(),getRouteEntry,registerCorridor}) {
+export function createFuelCorridorService({now=()=>Date.now(),getRouteEntry,registerCorridor,assertAdmission=()=>{}}) {
   let active=0;
   async function fuelCorridor(input,{queryFuel=/** @type {((search:any,fuel:string,options?:any)=>Promise<any>)|null} */(null),signal=/** @type {AbortSignal|null} */(null),check=/** @type {(()=>void)|null} */(null)}={}) {
     if(!input||typeof input!=='object'||Array.isArray(input)||![Object.prototype,null].includes(Object.getPrototypeOf(input))||Reflect.ownKeys(input).length!==3||Reflect.ownKeys(input).some(key=>!['quoteToken','routeId','fuel'].includes(String(key)))||!token(input.quoteToken)||typeof input.routeId!=='string'||input.routeId.length<3||input.routeId.length>240||!Object.hasOwn(FUEL_TYPES,input.fuel))fail('Choose a current road and a supported fuel grade.');
@@ -33,6 +33,7 @@ export function createFuelCorridorService({now=()=>Date.now(),getRouteEntry,regi
     const road=geometry(route.geometry.coordinates),samples=anchors(road);
     const base={searchMode:'corridor',scope:'sampled-road-areas',sortScope:'route-progress',coverageComplete:false,sourceUrl:FUEL_SOURCE,reportedPricesOnly:true,routeId:input.routeId,fuel:input.fuel,routeReachability:'unknown',stationAccess:'unverified',maxStations:20,stations:[],queryCount:0,sampledAreas:[],fetchedAt:null,truncated:null,disclosure:'Three sampled road areas at most. Approximate distance to the road only; coverage, legal station access, arrival stock, opening and whole-trip savings are unverified.'};
     if(active>=2)return {...base,status:'unavailable',reason:'busy'};
+    if(!signal?.aborted){checkpoint();assertAdmission();checkpoint();}
     active++;
     try {
       const rows=new Map(),seen=new Map(),conflicts=new Set(),areas=[],fetches=[];let failed=false,stale=false,truncated=false,unknownTruncation=false,queryCount=0;

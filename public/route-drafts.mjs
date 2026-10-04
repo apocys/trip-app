@@ -4,7 +4,8 @@ import {normalizeTripSchedule} from './trip-schedule.mjs';
 import {normalizeTripExpenses} from './trip-expenses.mjs';
 import {normalizeTripMeals} from './trip-meals.mjs';
 import {normalizeNavigationProgress} from './navigation-progress.mjs';
-const key='miloroute.road-drafts.v1';
+import {normalizeMealPreferences} from './meal-agenda.mjs';
+const key='miloroute.road-drafts.v1',MAX_ROAD_DRAFTS=10,MAX_HISTORY_CHARS=4500000;
 export function validRoadSnapshot(snapshot) {
   try {
     const stops=normalizeTripStops(snapshot?.stops??[]),waypoints=tripWaypointPoints(stops);
@@ -34,6 +35,9 @@ function expensesForStorage(snapshot) {
 function mealsForStorage(snapshot,stops) {
   try{return Object.hasOwn(snapshot,'meals')?{meals:normalizeTripMeals(snapshot.meals,stops)}:{};}catch{return {};}
 }
+function mealPreferencesForStorage(snapshot) {
+  try{return Object.hasOwn(snapshot,'mealPreferences')?{mealPreferences:normalizeMealPreferences(snapshot.mealPreferences)}:{};}catch{return {};}
+}
 /** Explicit device-local history stores roads and user notes, never provider quotes, tickets or calculated arrival times. */
 /** @param {any} snapshot @param {{departureDate?:string}} options */
 export function roadSnapshotForStorage(snapshot,{departureDate}={}) {
@@ -44,7 +48,7 @@ export function roadSnapshotForStorage(snapshot,{departureDate}={}) {
   const source={};
   for(const key of ['name','attribution'])if(typeof result.source?.[key]==='string'&&result.source[key].length<=1000)source[key]=result.source[key];
   for(const key of ['url','fixMapUrl','termsUrl']){const url=publicSourceUrl(result.source?.[key]);if(url)source[key]=url;}
-  return {origin:point(snapshot.origin),destination:point(snapshot.destination),stops,...(navigationProgress?{navigationProgress}:{}),...scheduleForStorage(snapshot,stops),...mealsForStorage(snapshot,stops),...expensesForStorage(snapshot),selectedRouteId:snapshot.selectedRouteId,result:{status:'ready',dataMode:'provider-reference',waypoints:tripWaypointPoints(stops),routes:result.routes.map(route=>({id:route.id,distanceMeters:route.distanceMeters,durationSeconds:route.durationSeconds,geometry:{type:'LineString',coordinates:route.geometry.coordinates.map(coordinates=>[...coordinates])},...(Array.isArray(route.legs)?{legs:route.legs.map(leg=>({distanceMeters:leg.distanceMeters,durationSeconds:leg.durationSeconds}))}:{}),tolls:{status:'unknown',costCents:null},fuelCostCents:null,chargingCostCents:null})),source,fetchedAt:typeof result.fetchedAt==='string'?result.fetchedAt:null,disclosure:typeof result.disclosure==='string'?result.disclosure.slice(0,2000):'',snappedPoints:Array.isArray(result.snappedPoints)?result.snappedPoints.slice(0,10).map(value=>value&&validPoint({label:'point',coordinates:value.coordinates})?{coordinates:[...value.coordinates],distanceMeters:Number.isFinite(value.distanceMeters)&&value.distanceMeters>=0?value.distanceMeters:null}:null):[]}};
+  return {origin:point(snapshot.origin),destination:point(snapshot.destination),stops,...(navigationProgress?{navigationProgress}:{}),...scheduleForStorage(snapshot,stops),...mealsForStorage(snapshot,stops),...mealPreferencesForStorage(snapshot),...expensesForStorage(snapshot),selectedRouteId:snapshot.selectedRouteId,result:{status:'ready',dataMode:'provider-reference',waypoints:tripWaypointPoints(stops),routes:result.routes.map(route=>({id:route.id,distanceMeters:route.distanceMeters,durationSeconds:route.durationSeconds,geometry:{type:'LineString',coordinates:route.geometry.coordinates.map(coordinates=>[...coordinates])},...(Array.isArray(route.legs)?{legs:route.legs.map(leg=>({distanceMeters:leg.distanceMeters,durationSeconds:leg.durationSeconds}))}:{}),tolls:{status:'unknown',costCents:null},fuelCostCents:null,chargingCostCents:null})),source,fetchedAt:typeof result.fetchedAt==='string'?result.fetchedAt:null,disclosure:typeof result.disclosure==='string'?result.disclosure.slice(0,2000):'',snappedPoints:Array.isArray(result.snappedPoints)?result.snappedPoints.slice(0,10).map(value=>value&&validPoint({label:'point',coordinates:value.coordinates})?{coordinates:[...value.coordinates],distanceMeters:Number.isFinite(value.distanceMeters)&&value.distanceMeters>=0?value.distanceMeters:null}:null):[]}};
 }
 export function validRoadPreferences(request) {
   const party=request?.party,vehicle=request?.vehicle,prefs=request?.preferences;
@@ -64,16 +68,20 @@ export function validRoadPreferences(request) {
 }
 /** Read failures must propagate inside mutations so an unreadable history cannot be overwritten. */
 function storedRoadDrafts(storage) {
-  const source=storage.getItem(key)??'[]';if(source.length>4500000)throw new TypeError('Road history is too large.');
-  const data=JSON.parse(source);if(!Array.isArray(data))throw new TypeError('Invalid road history.');return data.filter(draft=>draft && typeof draft.id==='string' && typeof draft.name==='string' && draft.name.length>0 && draft.name.length<=70 && typeof draft.savedAt==='string' && validRoadSnapshot(draft.snapshot) && validRoadPreferences(draft.preferences)).slice(0,10).map(draft=>({id:draft.id,name:draft.name,savedAt:draft.savedAt,snapshot:roadSnapshotForStorage(draft.snapshot,{departureDate:draft.preferences.departureDate}),preferences:preferencesForStorage(draft.preferences)}));
+  const source=storage.getItem(key)??'[]';if(typeof source!=='string'||source.length>MAX_HISTORY_CHARS)throw new TypeError('Road history is too large.');
+  const data=JSON.parse(source);if(!Array.isArray(data)||data.length>MAX_ROAD_DRAFTS||!data.every(draft=>draft && typeof draft.id==='string' && typeof draft.name==='string' && draft.name.length>0 && draft.name.length<=70 && typeof draft.savedAt==='string' && validRoadSnapshot(draft.snapshot) && validRoadPreferences(draft.preferences)))throw new TypeError('Invalid road history.');return data.map(draft=>({id:draft.id,name:draft.name,savedAt:draft.savedAt,snapshot:roadSnapshotForStorage(draft.snapshot,{departureDate:draft.preferences.departureDate}),preferences:preferencesForStorage(draft.preferences)}));
 }
 /** Browsers may deny the storage getter itself; resolve it only inside the guard. */
-export function readRoadDrafts(storage=undefined) {
-  try {return storedRoadDrafts(storage===undefined?globalThis.localStorage:storage);}catch{return [];}
+/** @returns {{status:'ready'|'unavailable',drafts:ReturnType<typeof storedRoadDrafts>}} */
+export function readRoadHistory(storage=undefined) {
+  try {return {status:'ready',drafts:storedRoadDrafts(storage===undefined?globalThis.localStorage:storage)};}catch{return {status:'unavailable',drafts:[]};}
 }
+/** Preserve the existing array API for planning and navigation callers. */
+export function readRoadDrafts(storage=undefined) {return readRoadHistory(storage).drafts;}
+/** Valid full history retains the established newest-ten Save policy; reads never truncate. */
 export function saveRoadDraft({name,snapshot,preferences},storage=undefined) {
   if(typeof name!=='string'||!name.trim()||name.length>70||!validRoadSnapshot(snapshot)||!validRoadPreferences(preferences))return false;
-  try {const target=storage===undefined?globalThis.localStorage:storage;const record={id:globalThis.crypto.randomUUID(),name:name.trim(),snapshot:roadSnapshotForStorage(snapshot,{departureDate:preferences.departureDate}),preferences:preferencesForStorage(preferences),savedAt:new Date().toISOString()};const serialized=JSON.stringify([record,...storedRoadDrafts(target)].slice(0,10));if(serialized.length>4500000)return false;target.setItem(key,serialized);return true;}catch{return false;}
+  try {if(Object.hasOwn(snapshot,'mealPreferences'))normalizeMealPreferences(snapshot.mealPreferences);const target=storage===undefined?globalThis.localStorage:storage;const record={id:globalThis.crypto.randomUUID(),name:name.trim(),snapshot:roadSnapshotForStorage(snapshot,{departureDate:preferences.departureDate}),preferences:preferencesForStorage(preferences),savedAt:new Date().toISOString()};const serialized=JSON.stringify([record,...storedRoadDrafts(target)].slice(0,MAX_ROAD_DRAFTS));if(serialized.length>MAX_HISTORY_CHARS)return false;target.setItem(key,serialized);return true;}catch{return false;}
 }
 export function deleteRoadDraft(id,storage=undefined) {try{const target=storage===undefined?globalThis.localStorage:storage;target.setItem(key,JSON.stringify(storedRoadDrafts(target).filter(draft=>draft.id!==id)));return true;}catch{return false;}}
 export function clearRoadDrafts(storage=undefined) {try{const target=storage===undefined?globalThis.localStorage:storage;target.removeItem(key);return true;}catch{return false;}}

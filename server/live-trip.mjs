@@ -1,3 +1,4 @@
+import {TICKET_LIMITS,checkTicketCapacity,checkTicketPublication,publishTickets} from './ticket-capacity.mjs';
 import {checkRequest} from './request-lifetime.mjs';
 import {createRestaurantProvider} from './restaurants.mjs';
 import {createMealCorridorService} from './meal-corridor.mjs';
@@ -7,11 +8,11 @@ import {randomBytes} from 'node:crypto';
 import {RequestError} from '../shared/planner.mjs';
 import {calculateRouteCost,rankRouteCosts,validateCostProfile} from '../shared/costs.mjs';
 import {createProviderBudget} from './provider-budget.mjs';
-import {createHotelProvider} from './hotels.mjs';
+import {createHotelProvider,validateHotelQuery} from './hotels.mjs';
 import {createTollProvider} from './tolls.mjs';
 import {suggestedRoadStops} from '../shared/road-stops.mjs';
 import {createEvSessionRegistry,evDiscoveryPoint,EV_SESSION_TTL} from './ev-sessions.mjs';
-import {createEvPriceProvider} from './ev-prices.mjs';
+import {createEvPriceProvider,validateEvPriceQuery} from './ev-prices.mjs';
 import {createEvVehicleCatalog} from './ev-vehicles.mjs';
 import {validateRouteRequest} from './geography.mjs';
 import {createFuelDetourService} from './fuel-detours.mjs';
@@ -38,18 +39,17 @@ export function approvedHotelImageOrigins(env=process.env) {
 }
 export function createLiveTripServices({env=process.env,now=()=>Date.now(),budget=createProviderBudget({env,now}),hotels=createHotelProvider({env,now,budget}),tolls=createTollProvider({env,now,budget}),evPrices=createEvPriceProvider({env,now,budget}),vehicleCatalog=createEvVehicleCatalog({env,now}),restaurants=createRestaurantProvider({env,now,budget})}={}) {
   const routes=new Map(),anchors=new Map(),hotelSearches=new Map(),stations=new Map(),stayQuotes=createStayQuoteRegistry({now});
-  const put=(store,value,expiresAt)=>{for(const [key,row]of store)if(row.expiresAt<=now())store.delete(key);if(store.size>=200)store.delete(store.keys().next().value);const token=randomBytes(24).toString('base64url');store.set(token,{...value,expiresAt});return token;};
+  const put=(store,value,expiresAt,limits)=>{const token=randomBytes(24).toString('base64url');publishTickets(store,[[token,{...value,expiresAt}]],limits,now());return token;};
   const imageOrigins=approvedHotelImageOrigins(env);
   const approvePhotos=hotel=>({...hotel,photos:(hotel.photos??[]).slice(0,10).map(photo=>{let displayApproved=false;try{const url=new URL(photo.url);displayApproved=!url.username&&!url.password&&imageOrigins.includes(url.origin);}catch{}return {...photo,displayApproved};})});
   function register(result,routeRequest=undefined) {
     if(result.status!=='ready'||!Array.isArray(result.routes)||!result.routes.length)return result;
-    const time=now();for(const [key,value] of routes)if(value.expiresAt<=time)routes.delete(key);
-    if(routes.size>=100)routes.delete(routes.keys().next().value);
+    const time=now();checkTicketCapacity(routes,TICKET_LIMITS.routes,time);
     // A new ticket may reference a cached observation, but cannot renew it.
     const observed=Date.parse(result.fetchedAt??''),token=randomBytes(24).toString('base64url'),expiresAt=Math.min(time+900000,Number.isFinite(observed)?observed+900000:time+900000);
     let request;try{if(routeRequest)request=validateRouteRequest(routeRequest);}catch{}
     const storedResult=structuredClone(result);
-    routes.set(token,{routes:storedResult.routes,result:storedResult,request,expiresAt});
+    publishTickets(routes,[[token,{routes:storedResult.routes,result:storedResult,request,expiresAt}]],TICKET_LIMITS.routes,time);
     return {...result,quoteToken:token,quoteExpiresAt:new Date(expiresAt).toISOString()};
   }
   function getRoutes(input) {
@@ -63,8 +63,8 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
   const mealRoadService=createMealRoadSearchService({now,getRouteEntry:routeEntry,provider:restaurants});
   const mealCorridorService=createMealCorridorService({mealService:mealRoadService,provider:restaurants,now});
   const restaurantSearchService=createRestaurantSearchService({now,getRouteEntry:routeEntry,provider:restaurants});
-  const fuelCorridorService=createFuelCorridorService({now,getRouteEntry:routeEntry,registerCorridor:fuelDetourService.registerCorridor});
-  const chargingCorridorService=createChargingCorridorService({now,getRouteEntry:routeEntry,registerCorridor:registerChargingCorridor});
+  const fuelCorridorService=createFuelCorridorService({now,getRouteEntry:routeEntry,registerCorridor:fuelDetourService.registerCorridor,assertAdmission:fuelDetourService.checkCapacity});
+  const chargingCorridorService=createChargingCorridorService({now,getRouteEntry:routeEntry,registerCorridor:registerChargingCorridor,assertAdmission:()=>checkTicketCapacity(stations,TICKET_LIMITS.charging,now())});
   const resolveFuelPrice=fuelDetourService.resolveFuelPrice;
   const evSessions=createEvSessionRegistry({now,retentionApproved:()=>env.TRIP_CHARGEPRICE_CACHE_APPROVED==='true'&&evPrices.capabilities().cacheApproved===true});
   const resolveEvSession=evSessions.resolveEvSession;
@@ -96,15 +96,19 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
     if(!route)error('Choose a road from the current preview.');
     const deadline=stayRoadDeadline(routes.get(input.quoteToken));
     let suggestions;try{suggestions=suggestedRoadStops(route,{maxDailyDrivingHours:input.maxDailyDrivingHours,departureDate:input.departureDate});}catch{error('Choose a valid driving day and departure date.');}
-    return {status:'ready',anchors:suggestions.map(anchor=>({...anchor,anchorToken:put(anchors,{coordinates:anchor.coordinates,roadToken:input.quoteToken,routeId:input.routeId},deadline),anchorExpiresAt:new Date(deadline).toISOString()})),disclosure:suggestions.some(anchor=>anchor.planningBasis==='provider-step-time')?'Approximate areas balanced by reported step driving time. Within-step times are interpolated; traffic, hotel detours, rest stops and arrival hours are not verified.':suggestions.length===1?'Destination area with reported total driving time. Traffic, hotel detours, rest stops and arrival hours are not verified.':'Approximate areas spaced by distance. Daily driving times are unknown; traffic, hotel detours, rest stops and arrival hours are not verified.'};
+    const issued=suggestions.map(anchor=>({...anchor,anchorToken:randomBytes(24).toString('base64url'),anchorExpiresAt:new Date(deadline).toISOString()}));
+    publishTickets(anchors,issued.map(anchor=>[anchor.anchorToken,{coordinates:anchor.coordinates,roadToken:input.quoteToken,routeId:input.routeId,expiresAt:deadline}]),TICKET_LIMITS.anchors,now());
+    return {status:'ready',anchors:issued,disclosure:suggestions.some(anchor=>anchor.planningBasis==='provider-step-time')?'Approximate areas balanced by reported step driving time. Within-step times are interpolated; traffic, hotel detours, rest stops and arrival hours are not verified.':suggestions.length===1?'Destination area with reported total driving time. Traffic, hotel detours, rest stops and arrival hours are not verified.':'Approximate areas spaced by distance. Daily driving times are unknown; traffic, hotel detours, rest stops and arrival hours are not verified.'};
   }
   async function hotelSearch(input,options={}) {
     checkRequest(options);
     exactKeys(input,['anchorToken','checkin','checkout','adults','children','rooms','guestNationality','radiusKm']);
     const anchor=structuredClone(anchors.get(input.anchorToken));currentStayArea(anchor);
     const lifetime={signal:options.signal,check:()=>{checkRequest(options);currentStayArea(anchor);}};
-    const {anchorToken,...query}=structuredClone(input);
-    const result=await hotels.query({...query,coordinates:anchor.coordinates},lifetime);
+    const {anchorToken,...query}=structuredClone(input),hotelQuery={...query,coordinates:anchor.coordinates};
+    validateHotelQuery(hotelQuery,now());checkRequest(lifetime);
+    checkTicketCapacity(hotelSearches,TICKET_LIMITS.hotelDetails,now());stayQuotes.checkCapacity();
+    const result=await hotels.query(hotelQuery,lifetime);
     checkRequest(lifetime);
     const deadline=currentStayArea(anchor);
     if(result.status!=='ready')return result;
@@ -112,9 +116,18 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
     if(Number.isFinite(observed)&&observed>now())error('Refresh the hotel search before requesting details.');
     const detailDeadline=Math.min(deadline,now()+600000,Number.isFinite(observed)?observed+600000:deadline);
     if(detailDeadline<=now())error('Refresh the hotel search before requesting details.');
-    const quote=stayQuotes.register({result,request:{...query,coordinates:anchor.coordinates}});
-    const detailToken=put(hotelSearches,{ids:(result.hotels??[]).map(hotel=>hotel.id),quoteToken:quote?.quoteToken??null,roadToken:anchor.roadToken,routeId:anchor.routeId},detailDeadline);
-    return {...result,...(quote??{}),hotels:result.hotels.map(approvePhotos),detailToken,detailExpiresAt:new Date(detailDeadline).toISOString(),roadExpiresAt:new Date(deadline).toISOString(),detourStatus:'unverified'};
+    const detailValue={ids:(result.hotels??[]).map(hotel=>hotel.id),roadToken:anchor.roadToken,routeId:anchor.routeId,expiresAt:detailDeadline};
+    // Check both stores before issuing either token. Synchronous commit cannot
+    // interleave another request; exact admission succeeds in both stores first.
+    checkTicketCapacity(hotelSearches,TICKET_LIMITS.hotelDetails,now());
+    const detailToken=randomBytes(24).toString('base64url');
+    const quote=stayQuotes.prepare({result,request:{...query,coordinates:anchor.coordinates}});
+    const detailRow={...detailValue,quoteToken:quote?.ticket.quoteToken??null};
+    // Preflight the exact detail envelope before committing the supplier quote.
+    checkTicketPublication(hotelSearches,[[detailToken,detailRow]],TICKET_LIMITS.hotelDetails,now());
+    quote?.commit();
+    hotelSearches.set(detailToken,detailRow);
+    return {...result,...(quote?.ticket??{}),hotels:result.hotels.map(approvePhotos),detailToken,detailExpiresAt:new Date(detailDeadline).toISOString(),roadExpiresAt:new Date(deadline).toISOString(),detourStatus:'unverified'};
   }
   async function hotelDetail(input,options={}) {
     checkRequest(options);
@@ -127,14 +140,14 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
   }
   function registerCharging(result) {
     if(!['ready','stale-cache'].includes(result.status)||!Array.isArray(result.stations)||!result.stations.length)return result;
-    return {...result,stationToken:put(stations,{ids:result.stations.map(station=>station.id),stations:structuredClone(result.stations),status:result.status,fetchedAt:result.fetchedAt},now()+EV_SESSION_TTL)};
+    return {...result,stationToken:put(stations,{ids:result.stations.map(station=>station.id),stations:structuredClone(result.stations),status:result.status,fetchedAt:result.fetchedAt},now()+EV_SESSION_TTL,TICKET_LIMITS.charging)};
   }
   function registerChargingCorridor(result,road) {
     if(result.status!=='ready'||!Array.isArray(result.stations)||!result.stations.length)return result;
     const time=now(),dates=[result.fetchedAt,...result.stations.map(station=>station.fetchedAt)].map(value=>Date.parse(value));
     if(!Number.isFinite(time)||dates.some(value=>!Number.isFinite(value)||value>time||value+EV_SESSION_TTL<=time)||!Number.isFinite(road.expiresAt)||road.expiresAt<=time)return result;
     const expiresAt=Math.min(road.expiresAt,...dates.map(value=>value+EV_SESSION_TTL));
-    return {...result,stationToken:put(stations,{ids:result.stations.map(station=>station.id),stations:structuredClone(result.stations),status:result.status,fetchedAt:result.fetchedAt,corridorRoad:{quoteToken:road.quoteToken,routeId:road.routeId}},expiresAt),stationExpiresAt:new Date(expiresAt).toISOString()};
+    return {...result,stationToken:put(stations,{ids:result.stations.map(station=>station.id),stations:structuredClone(result.stations),status:result.status,fetchedAt:result.fetchedAt,corridorRoad:{quoteToken:road.quoteToken,routeId:road.routeId}},expiresAt,TICKET_LIMITS.charging),stationExpiresAt:new Date(expiresAt).toISOString()};
   }
   async function evEstimate(input,options={}) {
     checkRequest(options);
@@ -145,10 +158,13 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
     if(!point||!Number.isFinite(fetched)||fetched>now()||fetched+EV_SESSION_TTL<=now())error('Recheck a fresh charging point before requesting a session price.');
     const discoveryExpiresAt=Math.min(found.expiresAt,fetched+EV_SESSION_TTL);
     const lifetime={signal:options.signal,check:()=>{checkRequest(options);if(discoveryExpiresAt<=now())error('The charging search expired before requesting a session price.');}};
+    const {stationToken,...query}=input;
+    try{if('missing' in validateEvPriceQuery(query))error('Provide a complete charging session request.');}catch{error('Choose valid charging session values and options.');}
+    checkRequest(lifetime);evSessions.checkCapacity();
     const catalog=await vehicleCatalog.query(lifetime);checkRequest(lifetime);
     if(catalog.status!=='ready'||!catalog.vehicles.some(vehicle=>vehicle.id===input.vehicleId))error('Choose a vehicle from the current connected model list.');
     if(discoveryExpiresAt<=now())error('The charging search expired before requesting a session price.');
-    const {stationToken,...query}=input,result=await evPrices.query(query,point.coordinates.slice(),lifetime);
+    const result=await evPrices.query(query,point.coordinates.slice(),lifetime);
     checkRequest(lifetime);
     const currentCatalog=await vehicleCatalog.query(lifetime);checkRequest(lifetime);const vehicle=currentCatalog.vehicles?.find(vehicle=>vehicle.id===input.vehicleId);
     if(discoveryExpiresAt<=now()||currentCatalog.status!=='ready'||!vehicle)error('The charging point or vehicle list expired during the session request.');
@@ -175,5 +191,5 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
     const comparison=rankRouteCosts(estimates,profile,{valueOfTimeCentsPerHour:input.valueOfTimeCentsPerHour,maxExtraMinutes:input.maxExtraMinutes});
     return {status:'ready',routes:estimates.map(route=>({id:route.id,distanceMeters:route.distanceMeters,durationSeconds:route.durationSeconds,tollSource:route.tollSource,cost:route.cost})),comparison,fetchedAt:new Date(now()).toISOString(),disclosure:'Road and energy estimates only. Hotels, parking, detours, meals and actual charging sessions are excluded. Unknown components prevent a cheapest-total claim.'};
   }
-  return {budget,register,mealCorridor:mealCorridorService.search,mealAreas:mealRoadService.area,mealRestaurantSearch:mealRoadService.search,restaurantSearch:restaurantSearchService.search,itineraryComparison:itineraryService.compare,itinerarySearch:itinerarySearchService.compare,energyTrip:energyTripService.energyTrip,fuelPurchasePlan:energyTripService.fuelPurchasePlan,journeyTrip:journeyTripService.journeyTrip,evArrival:evArrivalService.evArrival,stayDetours:stayDetourService.stayDetours,breakDetours:breakDetourService.breakDetours,chargingDetours:chargingDetourService.chargingDetours,fuelCorridor:fuelCorridorService.fuelCorridor,chargingCorridor:chargingCorridorService.chargingCorridor,registerFuel:fuelDetourService.registerFuel,fuelDetours:fuelDetourService.fuelDetours,registerCharging,evEstimate,estimate,stops,hotelSearch,hotelDetail,hotels,capabilities:()=>({restaurants:restaurants.capabilities(),hotels:hotels.capabilities(),tolls:tolls.capabilities(),evTariffs:evPrices.capabilities(),booking:'contact-handoff',energyPlanning:'finite-user-assumptions',journeyPlanning:'finite-declared-timing-and-driving-constraints',itineraryComparison:'selected-source-quotes-and-declared-assumptions'})};
+  return {budget,assertRouteAdmission:()=>checkTicketCapacity(routes,TICKET_LIMITS.routes,now()),assertChargingAdmission:()=>checkTicketCapacity(stations,TICKET_LIMITS.charging,now()),assertFuelAdmission:fuelDetourService.checkCapacity,register,mealCorridor:mealCorridorService.search,mealAreas:mealRoadService.area,mealRestaurantSearch:mealRoadService.search,restaurantSearch:restaurantSearchService.search,itineraryComparison:itineraryService.compare,itinerarySearch:itinerarySearchService.compare,energyTrip:energyTripService.energyTrip,fuelPurchasePlan:energyTripService.fuelPurchasePlan,journeyTrip:journeyTripService.journeyTrip,evArrival:evArrivalService.evArrival,stayDetours:stayDetourService.stayDetours,breakDetours:breakDetourService.breakDetours,chargingDetours:chargingDetourService.chargingDetours,fuelCorridor:fuelCorridorService.fuelCorridor,chargingCorridor:chargingCorridorService.chargingCorridor,registerFuel:fuelDetourService.registerFuel,fuelDetours:fuelDetourService.fuelDetours,registerCharging,evEstimate,estimate,stops,hotelSearch,hotelDetail,hotels,capabilities:()=>({restaurants:restaurants.capabilities(),hotels:hotels.capabilities(),tolls:tolls.capabilities(),evTariffs:evPrices.capabilities(),booking:'contact-handoff',energyPlanning:'finite-user-assumptions',journeyPlanning:'finite-declared-timing-and-driving-constraints',itineraryComparison:'selected-source-quotes-and-declared-assumptions'})};
 }

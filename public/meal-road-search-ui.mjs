@@ -1,3 +1,4 @@
+import {readPlannerResponse,plannerResponseError} from './planner-response.mjs';
 import {icon} from './icons.mjs';
 import {restaurantCards} from './restaurant-cards.mjs';
 import {restaurantBreakCandidate} from './restaurant-search.mjs';
@@ -62,7 +63,7 @@ export function createMealRoadSearch({container,getLanguage,getSnapshot,getSched
   const context=current();if(!context){clear('recheck');render();return false;}if(typeof id!=='string'||!id)return false;
   clear();windowId=id;open=true;captured=context;const token=++generation,active=new AbortController();controller=active;phase='area';deadline(new Date(context.expiry).toISOString(),token);render();onPreparationChange();
   const matches=()=>!active.signal.aborted&&token===generation&&current()?.identity===context.identity;
-  const post=async(path,body)=>{const response=await fetch(path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:active.signal});const reply=await response.json();if(!response.ok)throw new Error('source');return reply;};
+  const post=async(path,body)=>{const response=await fetch(path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:active.signal});return readPlannerResponse(response,'source');};
   try{
    const first=await post('/api/meal-areas',{...context.requestBase,windowId});if(!matches())return false;
    if(first.status!=='ready'){status=first.status==='position-unknown'?'unknown':first.status==='window-unavailable'?'window':sourceStatus(first);return false;}
@@ -70,7 +71,7 @@ export function createMealRoadSearch({container,getLanguage,getSnapshot,getSched
    const reply=await post('/api/meal-restaurants/search',{mealAreaToken:first.area.token,radiusMeters});if(!matches()||!freshArea())return false;
    if(['ready','no-data'].includes(reply.status)){if(!mealRestaurantsReplyValid(reply,current(),first.area,radiusMeters))throw new Error('source');result=reply;status=reply.status==='ready'?'options':'empty';deadline(reply.expiresAt,token);}else status=sourceStatus(reply);
    return Boolean(result);
-  }catch{if(token===generation&&!active.signal.aborted)status='unavailable';return false;}
+  }catch(error){if(token===generation&&!active.signal.aborted)status=error.code==='PLANNER_CAPACITY'?'capacity':error.code==='RATE_LIMITED'?'rateLimited':'unavailable';return false;}
   finally{if(token===generation){controller=null;phase='';render();publish();onPreparationChange();}}
  }
  async function searchCorridor(id=windowId){
@@ -79,7 +80,7 @@ export function createMealRoadSearch({container,getLanguage,getSnapshot,getSched
   try{
    const response=await fetch('/api/meal-corridor/search',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...context.requestBase,windowId,radiusMeters}),signal:active.signal}),reply=await response.json();
    if(active.signal.aborted||token!==generation||current()?.identity!==context.identity)return false;
-   if(!response.ok)throw new Error('source');
+   if(!response.ok)throw plannerResponseError(response,reply,'source');
    if(['ready','no-data','partial'].includes(reply.status)){
     if(!mealCorridorReplyValid(reply,current(),windowId,radiusMeters))throw new Error('source');
     corridor=reply;activeAreaIndex=reply.results.findIndex(row=>row.status==='ready'&&row.candidates.length>0);
@@ -87,7 +88,7 @@ export function createMealRoadSearch({container,getLanguage,getSnapshot,getSched
     status=reply.status==='partial'?'partial':reply.status==='no-data'?'empty':'options';deadline(reply.expiresAt,token);
    }else status=reply.status==='position-unknown'?'unknown':reply.status==='window-unavailable'?'window':reply.status==='cancelled'?'cancelled':['expired','deadline'].includes(reply.status)?'expired':sourceStatus(reply);
    return Boolean(corridor);
-  }catch{if(token===generation&&!active.signal.aborted)status='unavailable';return false;}
+  }catch(error){if(token===generation&&!active.signal.aborted)status=error.code==='PLANNER_CAPACITY'?'capacity':error.code==='RATE_LIMITED'?'rateLimited':'unavailable';return false;}
   finally{if(token===generation){controller=null;phase='';render();publish();onPreparationChange();}}
  }
  function getPreparationState(){const context=destroyed?null:current();return {context:context?structuredClone(context):null,radiusMeters,busy:Boolean(controller)};}

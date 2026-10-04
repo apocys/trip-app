@@ -42,9 +42,9 @@ test('HTTP live endpoints enforce JSON, same origin, expired tickets, and no boo
 });
 test('charging tickets bind discovered station identities and expire before a provider call',async()=>{
   let time=Date.parse('2026-10-01T12:00:00Z');const calls=[];
-  let catalogReady=true;const api=createLiveTripServices({env:{},now:()=>time,vehicleCatalog:{query:async()=>({status:catalogReady?'ready':'unavailable',vehicles:[{id:'official-car',label:'Fixture car'}]})},evPrices:{capabilities:()=>({configured:false}),query:async input=>{calls.push(input);return {status:'ready'};}}});
+  let catalogReady=true;const api=createLiveTripServices({env:{},now:()=>time,vehicleCatalog:{query:async()=>({status:catalogReady?'ready':'unavailable',vehicles:[{id:'46adf982-4e41-431b-833a-dfa89b484c71',label:'Fixture car'}]})},evPrices:{capabilities:()=>({configured:false}),query:async input=>{calls.push(input);return {status:'ready'};}}});
   const discovery=api.registerCharging({status:'ready',fetchedAt:new Date(time).toISOString(),stations:[{id:'station-one',name:'TEST ONLY charging station',coordinates:[2.3,48.87]}]});
-  const input={stationToken:discovery.stationToken,stationId:'station-one',vehicleId:'official-car',socStart:20,socEnd:80,startTimeMinutes:720};
+  const input={stationToken:discovery.stationToken,stationId:'station-one',vehicleId:'46adf982-4e41-431b-833a-dfa89b484c71',socStart:20,socEnd:80,startTimeMinutes:720};
   await api.evEstimate(input);assert.equal(calls.length,1);assert.equal(calls[0].stationToken,undefined);
   await assert.rejects(()=>api.evEstimate({...input,stationId:'unseen'}));
   await assert.rejects(()=>api.evEstimate({...input,coordinates:[0,0]}));
@@ -55,9 +55,9 @@ test('charging tickets bind discovered station identities and expire before a pr
 test('hotel photo display needs exact approved origins and cannot trust provider display flags',async()=>{
   assert.deepEqual(approvedHotelImageOrigins({TRIP_HOTEL_IMAGE_HOSTS:'images.example.com'}),[]);
   for(const host of ['*.example.com','127.0.0.1','images.local','images.example.com/path','images.example.com:443'])assert.deepEqual(approvedHotelImageOrigins({TRIP_VISUAL_RIGHTS_APPROVED:'true',TRIP_HOTEL_IMAGE_HOSTS:host}),[]);
-  const api=createLiveTripServices({env:{TRIP_VISUAL_RIGHTS_APPROVED:'true',TRIP_HOTEL_IMAGE_HOSTS:'images.example.com'},hotels:{query:async()=>({status:'ready',hotels:[{id:'one',photos:[{url:'https://images.example.com/a.jpg'},{url:'https://other.example.com/a.jpg',displayApproved:true},{url:'https://user:secret@images.example.com/a.jpg'},{url:'http://images.example.com/a.jpg'}]}]}),capabilities:()=>({configured:true})}});
+  const api=createLiveTripServices({now:()=>Date.parse('2026-10-01T12:00:00Z'),env:{TRIP_VISUAL_RIGHTS_APPROVED:'true',TRIP_HOTEL_IMAGE_HOSTS:'images.example.com'},hotels:{query:async()=>({status:'ready',hotels:[{id:'one',photos:[{url:'https://images.example.com/a.jpg'},{url:'https://other.example.com/a.jpg',displayApproved:true},{url:'https://user:secret@images.example.com/a.jpg'},{url:'http://images.example.com/a.jpg'}]}]}),capabilities:()=>({configured:true})}});
   const road=api.register({status:'ready',routes});const stop=api.stops({quoteToken:road.quoteToken,routeId:'fast',departureDate:'2026-10-02',maxDailyDrivingHours:6}).anchors[0];
-  const result=await api.hotelSearch({anchorToken:stop.anchorToken});assert.deepEqual(result.hotels[0].photos.map(photo=>photo.displayApproved),[true,false,false,false]);
+  const result=await api.hotelSearch({anchorToken:stop.anchorToken,checkin:'2026-10-02',checkout:'2026-10-03',adults:1,children:[],rooms:1,guestNationality:'FR'});assert.deepEqual(result.hotels[0].photos.map(photo=>photo.displayApproved),[true,false,false,false]);
 });
 test('managed routing readiness stays closed without a usable request budget and catalogs reject query overrides',async()=>{
   const api=services();const server=createApp({env:{NODE_ENV:'production',TRIP_VISUAL_RIGHTS_APPROVED:'true',TRIP_PRIVACY_APPROVED:'true',TRIP_IGN_USAGE_APPROVED:'true'},liveServices:api,geographyProvider:{capabilities:()=>({routing:'configured',routingProvider:'tomtom',geocoding:'enabled'}),geocode:async()=>({status:'disabled'}),route:async()=>({status:'disabled'})},vehicleCatalog:{query:async()=>({status:'disabled',vehicles:[]})}});

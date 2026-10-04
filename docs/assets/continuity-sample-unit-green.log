@@ -1,0 +1,148 @@
+TAP version 13
+# Subtest: read denial: Save/Delete fail before any write and retain exact original bytes
+ok 1 - read denial: Save/Delete fail before any write and retain exact original bytes
+  ---
+  duration_ms: 0.864666
+  type: 'test'
+  ...
+# Subtest: read denial: deliberate Clear succeeds without reading
+ok 2 - read denial: deliberate Clear succeeds without reading
+  ---
+  duration_ms: 0.192583
+  type: 'test'
+  ...
+# Subtest: corrupt JSON: Save/Delete fail before any write and retain exact original bytes
+ok 3 - corrupt JSON: Save/Delete fail before any write and retain exact original bytes
+  ---
+  duration_ms: 0.087084
+  type: 'test'
+  ...
+# Subtest: corrupt JSON: deliberate Clear succeeds without reading
+ok 4 - corrupt JSON: deliberate Clear succeeds without reading
+  ---
+  duration_ms: 0.04225
+  type: 'test'
+  ...
+# Subtest: non-array: Save/Delete fail before any write and retain exact original bytes
+ok 5 - non-array: Save/Delete fail before any write and retain exact original bytes
+  ---
+  duration_ms: 0.106084
+  type: 'test'
+  ...
+# Subtest: non-array: deliberate Clear succeeds without reading
+ok 6 - non-array: deliberate Clear succeeds without reading
+  ---
+  duration_ms: 0.039917
+  type: 'test'
+  ...
+# Subtest: oversize: Save/Delete fail before any write and retain exact original bytes
+ok 7 - oversize: Save/Delete fail before any write and retain exact original bytes
+  ---
+  duration_ms: 0.090292
+  type: 'test'
+  ...
+# Subtest: oversize: deliberate Clear succeeds without reading
+ok 8 - oversize: deliberate Clear succeeds without reading
+  ---
+  duration_ms: 0.035541
+  type: 'test'
+  ...
+# Subtest: mixed damaged array: Save/Delete fail before any write and retain exact original bytes
+ok 9 - mixed damaged array: Save/Delete fail before any write and retain exact original bytes
+  ---
+  duration_ms: 0.2585
+  type: 'test'
+  ...
+# Subtest: mixed damaged array: deliberate Clear succeeds without reading
+ok 10 - mixed damaged array: deliberate Clear succeeds without reading
+  ---
+  duration_ms: 0.256958
+  type: 'test'
+  ...
+# Subtest: damaged array: Save/Delete fail before any write and retain exact original bytes
+ok 11 - damaged array: Save/Delete fail before any write and retain exact original bytes
+  ---
+  duration_ms: 0.104917
+  type: 'test'
+  ...
+# Subtest: damaged array: deliberate Clear succeeds without reading
+ok 12 - damaged array: deliberate Clear succeeds without reading
+  ---
+  duration_ms: 0.031208
+  type: 'test'
+  ...
+# Subtest: over-limit array: Save/Delete fail before any write and retain exact original bytes
+ok 13 - over-limit array: Save/Delete fail before any write and retain exact original bytes
+  ---
+  duration_ms: 0.543667
+  type: 'test'
+  ...
+# Subtest: over-limit array: deliberate Clear succeeds without reading
+ok 14 - over-limit array: deliberate Clear succeeds without reading
+  ---
+  duration_ms: 0.034333
+  type: 'test'
+  ...
+# Subtest: Denied browser getter is caught by every public operation
+ok 15 - Denied browser getter is caught by every public operation
+  ---
+  duration_ms: 0.084208
+  type: 'test'
+  ...
+# Subtest: Absent and valid empty history is ready, distinct from unavailable
+ok 16 - Absent and valid empty history is ready, distinct from unavailable
+  ---
+  duration_ms: 0.032791
+  type: 'test'
+  ...
+# Subtest: Valid legacy Save/Delete retain existing record data and do not mutate the supplied record
+ok 17 - Valid legacy Save/Delete retain existing record data and do not mutate the supplied record
+  ---
+  duration_ms: 0.176291
+  type: 'test'
+  ...
+# Subtest: Write denial preserves bytes for Save, Delete and explicit Clear
+ok 18 - Write denial preserves bytes for Save, Delete and explicit Clear
+  ---
+  duration_ms: 0.057417
+  type: 'test'
+  ...
+# Subtest: Save remains bounded at twenty compatible sample records
+ok 19 - Save remains bounded at twenty compatible sample records
+  ---
+  duration_ms: 0.08375
+  type: 'test'
+  ...
+# Subtest: Oversize resulting record and circular data cannot write valid existing history
+ok 20 - Oversize resulting record and circular data cannot write valid existing history
+  ---
+  duration_ms: 9.704208
+  type: 'test'
+  ...
+# Subtest: Legacy predicate stays compatible without requiring a response schema
+ok 21 - Legacy predicate stays compatible without requiring a response schema
+  ---
+  duration_ms: 0.07975
+  type: 'test'
+  ...
+# Subtest: Mixed readable history: save cannot silently erase the damaged record
+ok 22 - Mixed readable history: save cannot silently erase the damaged record
+  ---
+  duration_ms: 0.050917
+  type: 'test'
+  ...
+# Subtest: Mixed readable history: delete cannot silently erase the damaged record
+ok 23 - Mixed readable history: delete cannot silently erase the damaged record
+  ---
+  duration_ms: 0.026791
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 65.084041

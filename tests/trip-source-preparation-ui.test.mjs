@@ -74,6 +74,29 @@ function harness(context,{hold=false,noTicket=false,missingNights=0,guidance=mis
 async function awaitRequest(h){for(let i=0;i<100&&!h.holding;i++)await Promise.resolve();assert.equal(h.requests.length,1);assert.equal(h.sourceCalls,3,'real private corridor service must finish the sampled source pool');assert.equal(h.holding,true,'the validated private reply must remain held before publication');}
 
 function refillInput(h){h.input.mealInput??={snapshot:h.input.current.snapshot,schedule:h.input.current.schedule,departureDate:h.input.current.settings.departureDate,mealPreferences:{...defaultMealPreferences(),lunch:{...defaultMealPreferences().lunch,mode:'skip'},dinner:{...defaultMealPreferences().dinner,mode:'skip'}},foodPreferences:[],meals:emptyTripMeals(),radiusMeters:1000};h.dialog.click('[data-source-close]');delete h.input.current.mode;h.input.current.energyDraft.joint=true;h.input.current.energyDraft.mode='equal-inventory';for(const row of h.input.current.energyDraft.stops){row.offers=[];row.required=false;}const c=h.input.current;c.journey=journeyRequestFromDraft(c.snapshot,c.settings.vehicle.kind,c.snapshot.stops,c.energyDraft,{...c.settings,schedule:c.schedule,stops:c.snapshot.stops},{now:CLOCK});c.journey.energy.routeIds=[c.snapshot.selectedRouteId];h.ui.open();const toggle=h.dialog.querySelector('[data-source-field="fuelPlan"]');assert.ok(toggle);toggle.checked=true;h.dialog.listeners.get('change')({target:toggle});}
+for(const language of ['en','fr'])test(`generation capacity retains editable refill declarations for explicit retry · ${language}`,async context=>{
+ const generated=[],h=harness(context,{guidance:true,onGenerate:async prepared=>{generated.push(prepared);throw Object.assign(new TypeError('capacity'),{code:'PLANNER_CAPACITY'});}});refillInput(h);h.setLanguage(language);h.ui.render();
+ const declared={'fuel-service':'5','fuel-break':'15','fuel-fee':'1.25','fuel-compatible':true};
+ for(const [name,value]of Object.entries(declared)){const field=h.dialog.querySelector(`[data-source-field="${name}"]`);if(typeof value==='boolean')field.checked=value;else field.value=value;}
+ const original=structuredClone(h.input.current);await h.dialog.submit('[data-source-generate]');
+ assert.equal(h.dialog.open,true);assert.match(h.dialog.innerHTML,language==='en'?/Planning is busy/:/Planification occupée/);assert.doesNotMatch(h.dialog.innerHTML,/Sources expired|Sources expirées/);assert.deepEqual(h.input.current,original);
+ for(const [name,value]of Object.entries(declared)){const field=h.dialog.querySelector(`[data-source-field="${name}"]`);assert.ok(field,`Editable declaration remains visible: ${name}`);assert.equal(typeof value==='boolean'?field.checked:field.value,value);}
+ assert.equal(h.dialog.querySelector('[data-source-generate]').disabled,false);assert.equal(generated.length,1);
+ await h.dialog.submit('[data-source-generate]');assert.equal(generated.length,2);assert.deepEqual(generated[1].fuelDeclaration,generated[0].fuelDeclaration);assert.equal(h.dialog.querySelector('[data-easy-apply]'),null);
+});
+for(const language of ['en','fr'])test(`rate cooldown retains refill declarations and permits only deliberate retry · ${language}`,async context=>{
+ const generated=[],h=harness(context,{guidance:true,onGenerate:async prepared=>{generated.push(prepared);throw Object.assign(new TypeError('rate-limit'),{code:'RATE_LIMITED',retryAfterSeconds:2});}});refillInput(h);h.setLanguage(language);h.ui.render();
+ const declared={'fuel-service':'5','fuel-break':'15','fuel-fee':'1.25','fuel-compatible':true};
+ for(const [name,value]of Object.entries(declared)){const field=h.dialog.querySelector(`[data-source-field="${name}"]`);if(typeof value==='boolean')field.checked=value;else field.value=value;}
+ const original=structuredClone(h.input.current);await h.dialog.submit('[data-source-generate]');
+ assert.match(h.dialog.innerHTML,language==='en'?/Too many searches/:/Trop de recherches/);assert.deepEqual(h.input.current,original);
+ for(const [name,value]of Object.entries(declared)){const field=h.dialog.querySelector(`[data-source-field="${name}"]`);assert.ok(field);assert.equal(typeof value==='boolean'?field.checked:field.value,value);}
+ assert.equal(h.dialog.querySelector('[data-source-generate]').disabled,true);const requests=h.requests.length;
+ await h.dialog.submit('[data-source-generate]');assert.equal(generated.length,1);assert.equal(h.requests.length,requests,'cooldown must not dispatch another source search');
+ const timer=[...h.timers.values()].find(row=>row.delay===2001);assert.ok(timer,'known cooldown has a bounded UI timer');h.setClock(CLOCK+2001);timer.callback();
+ assert.equal(h.dialog.querySelector('[data-source-generate]').disabled,false);assert.equal(generated.length,1,'elapsed cooldown must not retry automatically');
+ await h.dialog.submit('[data-source-generate]');assert.equal(generated.length,2);assert.deepEqual(generated[1].fuelDeclaration,generated[0].fuelDeclaration);
+});
 for(const [name,value]of [['fuel-service',''],['fuel-service','61'],['fuel-break','1441'],['fuel-fee','not a price'],['fuel-compatible',false]])test(`fresh Easy refill ${name} ${value} blocks source work`,async context=>{
  const generated=[],h=harness(context,{guidance:true,onGenerate:async(prepared)=>{generated.push(prepared);throw new TypeError('fuel-incomplete');}});refillInput(h);
  for(const [field,value]of Object.entries({'fuel-service':'10','fuel-break':'15','fuel-fee':'','fuel-compatible':true})){const node=h.dialog.querySelector(`[data-source-field="${field}"]`);if(typeof value==='boolean')node.checked=value;else node.value=value;}

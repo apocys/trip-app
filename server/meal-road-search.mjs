@@ -1,3 +1,4 @@
+import {TICKET_LIMITS,publishTickets} from './ticket-capacity.mjs';
 import {checkRequest} from './request-lifetime.mjs';
 import {randomBytes} from 'node:crypto';
 import {RequestError} from '../shared/planner.mjs';
@@ -25,20 +26,19 @@ export function createMealRoadSearchService({getRouteEntry,provider,now=()=>Date
   const base={road:{quoteToken:raw.quoteToken,routeId:raw.routeId},context,source:structuredClone(bound.entry.result.source),fetchedAt:bound.entry.result.fetchedAt,expiresAt:new Date(bound.expiry).toISOString()};
   return {bound,context,base};
  }
- function issue(base,position,expiry){
-  const clock=now();for(const [key,value] of areas)if(value.expiresAt<=clock)areas.delete(key);if(areas.size>=100)areas.delete(areas.keys().next().value);
-  const areaToken=randomBytes(24).toString('base64url'),value={...position,token:areaToken};
-  areas.set(areaToken,{...structuredClone(base),area:structuredClone(value),expiresAt:expiry});return value;
+ function issue(base,positions,expiry){
+  const values=positions.map(position=>({...position,token:randomBytes(24).toString('base64url')}));
+  publishTickets(areas,values.map(value=>[value.token,{...structuredClone(base),area:structuredClone(value),expiresAt:expiry}]),TICKET_LIMITS.meals,now());return values;
  }
  function area(raw){
   const {bound,context,base}=prepare(raw),derived=deriveMealRoadArea(bound.selected,context,raw.windowId);
   if(derived.status!=='ready')return {...base,...derived};
-  return {...base,status:'ready',area:issue(base,derived.area,bound.expiry)};
+  return {...base,status:'ready',area:issue(base,[derived.area],bound.expiry)[0]};
  }
  /** Internal sampled-area issuance; coordinates remain private server choices. */
  function corridorAreas(raw){
   const {bound,context,base}=prepare(raw),derived=deriveMealRoadAreas(bound.selected,context,raw.windowId);
-  return {...base,...derived,areas:derived.status==='ready'?derived.areas.map(position=>issue(base,position,bound.expiry)):[]};
+  return {...base,...derived,areas:derived.status==='ready'?issue(base,derived.areas,bound.expiry):[]};
  }
  async function search(raw,options={}){
   checkRequest(options);

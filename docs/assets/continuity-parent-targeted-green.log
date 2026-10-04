@@ -1,0 +1,1192 @@
+TAP version 13
+# Subtest: mixed readable: save fails before writes and retains exact original history
+ok 1 - mixed readable: save fails before writes and retains exact original history
+  ---
+  duration_ms: 11.647792
+  type: 'test'
+  ...
+# Subtest: mixed readable: delete fails before writes and retains exact original history
+ok 2 - mixed readable: delete fails before writes and retains exact original history
+  ---
+  duration_ms: 0.313417
+  type: 'test'
+  ...
+# Subtest: mixed readable: absent-ID delete fails before writes and retains exact original history
+ok 3 - mixed readable: absent-ID delete fails before writes and retains exact original history
+  ---
+  duration_ms: 0.130959
+  type: 'test'
+  ...
+# Subtest: mixed readable: progress fails before writes and retains exact original history
+ok 4 - mixed readable: progress fails before writes and retains exact original history
+  ---
+  duration_ms: 0.511083
+  type: 'test'
+  ...
+# Subtest: mixed readable: compatible read stays [] while status reports unavailable
+ok 5 - mixed readable: compatible read stays [] while status reports unavailable
+  ---
+  duration_ms: 0.3705
+  type: 'test'
+  ...
+# Subtest: mixed readable: deliberate Clear can erase unreadable history
+ok 6 - mixed readable: deliberate Clear can erase unreadable history
+  ---
+  duration_ms: 0.125208
+  type: 'test'
+  ...
+# Subtest: over-limit: save fails before writes and retains exact original history
+ok 7 - over-limit: save fails before writes and retains exact original history
+  ---
+  duration_ms: 0.358166
+  type: 'test'
+  ...
+# Subtest: over-limit: delete fails before writes and retains exact original history
+ok 8 - over-limit: delete fails before writes and retains exact original history
+  ---
+  duration_ms: 0.259375
+  type: 'test'
+  ...
+# Subtest: over-limit: absent-ID delete fails before writes and retains exact original history
+ok 9 - over-limit: absent-ID delete fails before writes and retains exact original history
+  ---
+  duration_ms: 0.52775
+  type: 'test'
+  ...
+# Subtest: over-limit: progress fails before writes and retains exact original history
+ok 10 - over-limit: progress fails before writes and retains exact original history
+  ---
+  duration_ms: 0.8615
+  type: 'test'
+  ...
+# Subtest: over-limit: compatible read stays [] while status reports unavailable
+ok 11 - over-limit: compatible read stays [] while status reports unavailable
+  ---
+  duration_ms: 0.334958
+  type: 'test'
+  ...
+# Subtest: over-limit: deliberate Clear can erase unreadable history
+ok 12 - over-limit: deliberate Clear can erase unreadable history
+  ---
+  duration_ms: 0.064833
+  type: 'test'
+  ...
+# Subtest: denied read: save fails before writes and retains exact original history
+ok 13 - denied read: save fails before writes and retains exact original history
+  ---
+  duration_ms: 0.19475
+  type: 'test'
+  ...
+# Subtest: denied read: delete fails before writes and retains exact original history
+ok 14 - denied read: delete fails before writes and retains exact original history
+  ---
+  duration_ms: 0.059417
+  type: 'test'
+  ...
+# Subtest: denied read: absent-ID delete fails before writes and retains exact original history
+ok 15 - denied read: absent-ID delete fails before writes and retains exact original history
+  ---
+  duration_ms: 0.054125
+  type: 'test'
+  ...
+# Subtest: denied read: progress fails before writes and retains exact original history
+ok 16 - denied read: progress fails before writes and retains exact original history
+  ---
+  duration_ms: 0.353833
+  type: 'test'
+  ...
+# Subtest: denied read: compatible read stays [] while status reports unavailable
+ok 17 - denied read: compatible read stays [] while status reports unavailable
+  ---
+  duration_ms: 0.069917
+  type: 'test'
+  ...
+# Subtest: denied read: deliberate Clear can erase unreadable history
+ok 18 - denied read: deliberate Clear can erase unreadable history
+  ---
+  duration_ms: 0.045708
+  type: 'test'
+  ...
+# Subtest: corrupt JSON: save fails before writes and retains exact original history
+ok 19 - corrupt JSON: save fails before writes and retains exact original history
+  ---
+  duration_ms: 0.185417
+  type: 'test'
+  ...
+# Subtest: corrupt JSON: delete fails before writes and retains exact original history
+ok 20 - corrupt JSON: delete fails before writes and retains exact original history
+  ---
+  duration_ms: 0.056459
+  type: 'test'
+  ...
+# Subtest: corrupt JSON: absent-ID delete fails before writes and retains exact original history
+ok 21 - corrupt JSON: absent-ID delete fails before writes and retains exact original history
+  ---
+  duration_ms: 0.053042
+  type: 'test'
+  ...
+# Subtest: corrupt JSON: progress fails before writes and retains exact original history
+ok 22 - corrupt JSON: progress fails before writes and retains exact original history
+  ---
+  duration_ms: 0.294417
+  type: 'test'
+  ...
+# Subtest: corrupt JSON: compatible read stays [] while status reports unavailable
+ok 23 - corrupt JSON: compatible read stays [] while status reports unavailable
+  ---
+  duration_ms: 0.076167
+  type: 'test'
+  ...
+# Subtest: corrupt JSON: deliberate Clear can erase unreadable history
+ok 24 - corrupt JSON: deliberate Clear can erase unreadable history
+  ---
+  duration_ms: 0.046583
+  type: 'test'
+  ...
+# Subtest: non-array: save fails before writes and retains exact original history
+ok 25 - non-array: save fails before writes and retains exact original history
+  ---
+  duration_ms: 7.110291
+  type: 'test'
+  ...
+# Subtest: non-array: delete fails before writes and retains exact original history
+ok 26 - non-array: delete fails before writes and retains exact original history
+  ---
+  duration_ms: 0.108625
+  type: 'test'
+  ...
+# Subtest: non-array: absent-ID delete fails before writes and retains exact original history
+ok 27 - non-array: absent-ID delete fails before writes and retains exact original history
+  ---
+  duration_ms: 0.074041
+  type: 'test'
+  ...
+# Subtest: non-array: progress fails before writes and retains exact original history
+ok 28 - non-array: progress fails before writes and retains exact original history
+  ---
+  duration_ms: 0.304834
+  type: 'test'
+  ...
+# Subtest: non-array: compatible read stays [] while status reports unavailable
+ok 29 - non-array: compatible read stays [] while status reports unavailable
+  ---
+  duration_ms: 0.189625
+  type: 'test'
+  ...
+# Subtest: non-array: deliberate Clear can erase unreadable history
+ok 30 - non-array: deliberate Clear can erase unreadable history
+  ---
+  duration_ms: 0.053291
+  type: 'test'
+  ...
+# Subtest: oversize valid JSON: save fails before writes and retains exact original history
+ok 31 - oversize valid JSON: save fails before writes and retains exact original history
+  ---
+  duration_ms: 0.344459
+  type: 'test'
+  ...
+# Subtest: oversize valid JSON: delete fails before writes and retains exact original history
+ok 32 - oversize valid JSON: delete fails before writes and retains exact original history
+  ---
+  duration_ms: 0.06825
+  type: 'test'
+  ...
+# Subtest: oversize valid JSON: absent-ID delete fails before writes and retains exact original history
+ok 33 - oversize valid JSON: absent-ID delete fails before writes and retains exact original history
+  ---
+  duration_ms: 0.054958
+  type: 'test'
+  ...
+# Subtest: oversize valid JSON: progress fails before writes and retains exact original history
+ok 34 - oversize valid JSON: progress fails before writes and retains exact original history
+  ---
+  duration_ms: 6.380041
+  type: 'test'
+  ...
+# Subtest: oversize valid JSON: compatible read stays [] while status reports unavailable
+ok 35 - oversize valid JSON: compatible read stays [] while status reports unavailable
+  ---
+  duration_ms: 0.151041
+  type: 'test'
+  ...
+# Subtest: oversize valid JSON: deliberate Clear can erase unreadable history
+ok 36 - oversize valid JSON: deliberate Clear can erase unreadable history
+  ---
+  duration_ms: 0.065
+  type: 'test'
+  ...
+# Subtest: Empty and absent history remain ready, distinct from unavailable
+ok 37 - Empty and absent history remain ready, distinct from unavailable
+  ---
+  duration_ms: 0.1385
+  type: 'test'
+  ...
+# Subtest: Normal Save/Delete/progress retain A46 meal-policy storage and detach returned objects
+ok 38 - Normal Save/Delete/progress retain A46 meal-policy storage and detach returned objects
+  ---
+  duration_ms: 1.851625
+  type: 'test'
+  ...
+# Subtest: Valid full ten-record Save keeps explicit newest-ten retention; reads never truncate
+ok 39 - Valid full ten-record Save keeps explicit newest-ten retention; reads never truncate
+  ---
+  duration_ms: 2.751208
+  type: 'test'
+  ...
+# Subtest: Valid legacy optional policy remains recoverable rather than invalidating the core road
+ok 40 - Valid legacy optional policy remains recoverable rather than invalidating the core road
+  ---
+  duration_ms: 0.646
+  type: 'test'
+  ...
+# Subtest: Denied global getter is caught in status, compatible read and all mutations
+ok 41 - Denied global getter is caught in status, compatible read and all mutations
+  ---
+  duration_ms: 0.3985
+  type: 'test'
+  ...
+# Subtest: Failed write/removal leaves a normal road intact
+ok 42 - Failed write/removal leaves a normal road intact
+  ---
+  duration_ms: 1.340584
+  type: 'test'
+  ...
+# Subtest: read denial: Save/Delete fail before any write and retain exact original bytes
+ok 43 - read denial: Save/Delete fail before any write and retain exact original bytes
+  ---
+  duration_ms: 1.56375
+  type: 'test'
+  ...
+# Subtest: read denial: deliberate Clear succeeds without reading
+ok 44 - read denial: deliberate Clear succeeds without reading
+  ---
+  duration_ms: 0.2775
+  type: 'test'
+  ...
+# Subtest: corrupt JSON: Save/Delete fail before any write and retain exact original bytes
+ok 45 - corrupt JSON: Save/Delete fail before any write and retain exact original bytes
+  ---
+  duration_ms: 0.149458
+  type: 'test'
+  ...
+# Subtest: corrupt JSON: deliberate Clear succeeds without reading
+ok 46 - corrupt JSON: deliberate Clear succeeds without reading
+  ---
+  duration_ms: 0.080584
+  type: 'test'
+  ...
+# Subtest: non-array: Save/Delete fail before any write and retain exact original bytes
+ok 47 - non-array: Save/Delete fail before any write and retain exact original bytes
+  ---
+  duration_ms: 0.188125
+  type: 'test'
+  ...
+# Subtest: non-array: deliberate Clear succeeds without reading
+ok 48 - non-array: deliberate Clear succeeds without reading
+  ---
+  duration_ms: 0.072959
+  type: 'test'
+  ...
+# Subtest: oversize: Save/Delete fail before any write and retain exact original bytes
+ok 49 - oversize: Save/Delete fail before any write and retain exact original bytes
+  ---
+  duration_ms: 0.18275
+  type: 'test'
+  ...
+# Subtest: oversize: deliberate Clear succeeds without reading
+ok 50 - oversize: deliberate Clear succeeds without reading
+  ---
+  duration_ms: 0.071542
+  type: 'test'
+  ...
+# Subtest: mixed damaged array: Save/Delete fail before any write and retain exact original bytes
+ok 51 - mixed damaged array: Save/Delete fail before any write and retain exact original bytes
+  ---
+  duration_ms: 15.307708
+  type: 'test'
+  ...
+# Subtest: mixed damaged array: deliberate Clear succeeds without reading
+ok 52 - mixed damaged array: deliberate Clear succeeds without reading
+  ---
+  duration_ms: 0.614541
+  type: 'test'
+  ...
+# Subtest: damaged array: Save/Delete fail before any write and retain exact original bytes
+ok 53 - damaged array: Save/Delete fail before any write and retain exact original bytes
+  ---
+  duration_ms: 0.251959
+  type: 'test'
+  ...
+# Subtest: damaged array: deliberate Clear succeeds without reading
+ok 54 - damaged array: deliberate Clear succeeds without reading
+  ---
+  duration_ms: 0.072625
+  type: 'test'
+  ...
+# Subtest: over-limit array: Save/Delete fail before any write and retain exact original bytes
+ok 55 - over-limit array: Save/Delete fail before any write and retain exact original bytes
+  ---
+  duration_ms: 0.168333
+  type: 'test'
+  ...
+# Subtest: over-limit array: deliberate Clear succeeds without reading
+ok 56 - over-limit array: deliberate Clear succeeds without reading
+  ---
+  duration_ms: 0.044834
+  type: 'test'
+  ...
+# Subtest: Denied browser getter is caught by every public operation
+ok 57 - Denied browser getter is caught by every public operation
+  ---
+  duration_ms: 0.218667
+  type: 'test'
+  ...
+# Subtest: Absent and valid empty history is ready, distinct from unavailable
+ok 58 - Absent and valid empty history is ready, distinct from unavailable
+  ---
+  duration_ms: 0.072042
+  type: 'test'
+  ...
+# Subtest: Valid legacy Save/Delete retain existing record data and do not mutate the supplied record
+ok 59 - Valid legacy Save/Delete retain existing record data and do not mutate the supplied record
+  ---
+  duration_ms: 0.346916
+  type: 'test'
+  ...
+# Subtest: Write denial preserves bytes for Save, Delete and explicit Clear
+ok 60 - Write denial preserves bytes for Save, Delete and explicit Clear
+  ---
+  duration_ms: 0.125917
+  type: 'test'
+  ...
+# Subtest: Save remains bounded at twenty compatible sample records
+ok 61 - Save remains bounded at twenty compatible sample records
+  ---
+  duration_ms: 0.18475
+  type: 'test'
+  ...
+# Subtest: Oversize resulting record and circular data cannot write valid existing history
+ok 62 - Oversize resulting record and circular data cannot write valid existing history
+  ---
+  duration_ms: 57.030209
+  type: 'test'
+  ...
+# Subtest: Legacy predicate stays compatible without requiring a response schema
+ok 63 - Legacy predicate stays compatible without requiring a response schema
+  ---
+  duration_ms: 0.207333
+  type: 'test'
+  ...
+# Subtest: Mixed readable history: save cannot silently erase the damaged record
+ok 64 - Mixed readable history: save cannot silently erase the damaged record
+  ---
+  duration_ms: 0.133958
+  type: 'test'
+  ...
+# Subtest: Mixed readable history: delete cannot silently erase the damaged record
+ok 65 - Mixed readable history: delete cannot silently erase the damaged record
+  ---
+  duration_ms: 0.324333
+  type: 'test'
+  ...
+# Subtest: saved trip policy roundtrips all supported meal modes and remains detached
+ok 66 - saved trip policy roundtrips all supported meal modes and remains detached
+  ---
+  duration_ms: 118.471875
+  type: 'test'
+  ...
+# Subtest: meal policy survives unrelated history deletion and stores no extra provider metadata
+ok 67 - meal policy survives unrelated history deletion and stores no extra provider metadata
+  ---
+  duration_ms: 1.074292
+  type: 'test'
+  ...
+# Subtest: invalid explicit policies fail Save before any history write
+ok 68 - invalid explicit policies fail Save before any history write
+  ---
+  duration_ms: 0.666333
+  type: 'test'
+  ...
+# Subtest: legacy and malformed read policies retain the road and yield an absent policy for explicit review
+ok 69 - legacy and malformed read policies retain the road and yield an absent policy for explicit review
+  ---
+  duration_ms: 1.104791
+  type: 'test'
+  ...
+# Subtest: dated meal notes and confirmed stay declarations remain unchanged by policy projection
+ok 70 - dated meal notes and confirmed stay declarations remain unchanged by policy projection
+  ---
+  duration_ms: 1.9095
+  type: 'test'
+  ...
+# Subtest: policy Save respects denied read and write without replacing original history
+ok 71 - policy Save respects denied read and write without replacing original history
+  ---
+  duration_ms: 0.451
+  type: 'test'
+  ...
+# Subtest: restoring A after B restores its actual fresh meal obligations rather than the session policy
+ok 72 - restoring A after B restores its actual fresh meal obligations rather than the session policy
+  ---
+  duration_ms: 201.104708
+  type: 'test'
+  ...
+# Subtest: missing or malformed restore resets inherited policy to defaults and requires explicit review
+ok 73 - missing or malformed restore resets inherited policy to defaults and requires explicit review
+  ---
+  duration_ms: 0.860125
+  type: 'test'
+  ...
+# Subtest: explicit meal confirmation clears review once without changing declarations
+ok 74 - explicit meal confirmation clears review once without changing declarations
+  ---
+  duration_ms: 1.725041
+  type: 'test'
+  ...
+# Subtest: meal review labels exist in both languages without additional schema keys
+ok 75 - meal review labels exist in both languages without additional schema keys
+  ---
+  duration_ms: 0.424542
+  type: 'test'
+  ...
+# Subtest: accepting unchanged restored defaults notifies preparation observers
+ok 76 - accepting unchanged restored defaults notifies preparation observers
+  ---
+  duration_ms: 0.22925
+  type: 'test'
+  ...
+# Subtest: generation capacity retains editable refill declarations for explicit retry · en
+ok 77 - generation capacity retains editable refill declarations for explicit retry · en
+  ---
+  duration_ms: 256.075125
+  type: 'test'
+  ...
+# Subtest: generation capacity retains editable refill declarations for explicit retry · fr
+ok 78 - generation capacity retains editable refill declarations for explicit retry · fr
+  ---
+  duration_ms: 78.090959
+  type: 'test'
+  ...
+# Subtest: rate cooldown retains refill declarations and permits only deliberate retry · en
+ok 79 - rate cooldown retains refill declarations and permits only deliberate retry · en
+  ---
+  duration_ms: 94.556041
+  type: 'test'
+  ...
+# Subtest: rate cooldown retains refill declarations and permits only deliberate retry · fr
+ok 80 - rate cooldown retains refill declarations and permits only deliberate retry · fr
+  ---
+  duration_ms: 77.904584
+  type: 'test'
+  ...
+# Subtest: fresh Easy refill fuel-service  blocks source work
+ok 81 - fresh Easy refill fuel-service  blocks source work
+  ---
+  duration_ms: 19.606875
+  type: 'test'
+  ...
+# Subtest: fresh Easy refill fuel-service 61 blocks source work
+ok 82 - fresh Easy refill fuel-service 61 blocks source work
+  ---
+  duration_ms: 24.795625
+  type: 'test'
+  ...
+# Subtest: fresh Easy refill fuel-break 1441 blocks source work
+ok 83 - fresh Easy refill fuel-break 1441 blocks source work
+  ---
+  duration_ms: 24.580417
+  type: 'test'
+  ...
+# Subtest: fresh Easy refill fuel-fee not a price blocks source work
+ok 84 - fresh Easy refill fuel-fee not a price blocks source work
+  ---
+  duration_ms: 10.981833
+  type: 'test'
+  ...
+# Subtest: fresh Easy refill fuel-compatible false blocks source work
+ok 85 - fresh Easy refill fuel-compatible false blocks source work
+  ---
+  duration_ms: 13.111709
+  type: 'test'
+  ...
+# Subtest: fresh Easy refill declaration is explicit while ordinary source search stays unchanged
+ok 86 - fresh Easy refill declaration is explicit while ordinary source search stays unchanged
+  ---
+  duration_ms: 56.3055
+  type: 'test'
+  ...
+# Subtest: valid registered corridor prepares options without selecting or rewriting detailed trip declarations
+ok 87 - valid registered corridor prepares options without selecting or rewriting detailed trip declarations
+  ---
+  duration_ms: 10.081333
+  type: 'test'
+  ...
+# Subtest: completed ticket expiry blocks review at its exact deadline without running expiry timers
+ok 88 - completed ticket expiry blocks review at its exact deadline without running expiry timers
+  ---
+  duration_ms: 10.99525
+  type: 'test'
+  ...
+# Subtest: trip input changed during a held request prevents publication
+ok 89 - trip input changed during a held request prevents publication
+  ---
+  duration_ms: 6.503583
+  type: 'test'
+  ...
+# Subtest: raw collector guard changed during a held request prevents publication
+ok 90 - raw collector guard changed during a held request prevents publication
+  ---
+  duration_ms: 2.634916
+  type: 'test'
+  ...
+# Subtest: cancel aborts held request and prevents any late publication or reopening
+ok 91 - cancel aborts held request and prevents any late publication or reopening
+  ---
+  duration_ms: 2.042834
+  type: 'test'
+  ...
+# Subtest: host preflight rejection never advertises a successful source batch
+ok 92 - host preflight rejection never advertises a successful source batch
+  ---
+  duration_ms: 4.868458
+  type: 'test'
+  ...
+# Subtest: deadline crossing during synchronous host publication cannot leave ready result cards
+ok 93 - deadline crossing during synchronous host publication cannot leave ready result cards
+  ---
+  duration_ms: 14.644042
+  type: 'test'
+  ...
+# Subtest: reported rows without price authority review read-only fuel discovery
+ok 94 - reported rows without price authority review read-only fuel discovery
+  ---
+  duration_ms: 5.331958
+  type: 'test'
+  ...
+# Subtest: unsupported declared fuel cannot trigger a source batch even if its disabled control is altered
+ok 95 - unsupported declared fuel cannot trigger a source batch even if its disabled control is altered
+  ---
+  duration_ms: 1.724583
+  type: 'test'
+  ...
+# Subtest: lost previous energy choices stay explicit and never advertise kept current sources
+ok 96 - lost previous energy choices stay explicit and never advertise kept current sources
+  ---
+  duration_ms: 1.315542
+  type: 'test'
+  ...
+# Subtest: closing expired sources restores an enabled route action when the original entry is disabled
+ok 97 - closing expired sources restores an enabled route action when the original entry is disabled
+  ---
+  duration_ms: 1.066542
+  type: 'test'
+  ...
+# Subtest: missing meal departure time opens actual timing review without any discovery request
+ok 98 - missing meal departure time opens actual timing review without any discovery request
+  ---
+  duration_ms: 2.648959
+  type: 'test'
+  ...
+# Subtest: skip preferences do not offer or infer an unnecessary restaurant search
+ok 99 - skip preferences do not offer or infer an unnecessary restaurant search
+  ---
+  duration_ms: 4.219583
+  type: 'test'
+  ...
+# Subtest: explicit same-day generation accepts unchanged draft without supplier requests or automatic Apply
+ok 100 - explicit same-day generation accepts unchanged draft without supplier requests or automatic Apply
+  ---
+  duration_ms: 24.96725
+  type: 'test'
+  ...
+# Subtest: meal draft Apply needs its own explicit location and opening-hours acknowledgement
+ok 101 - meal draft Apply needs its own explicit location and opening-hours acknowledgement
+  ---
+  duration_ms: 18.200208
+  type: 'test'
+  ...
+# Subtest: held draft generation cannot publish or Apply after close
+ok 102 - held draft generation cannot publish or Apply after close
+  ---
+  duration_ms: 6.2815
+  type: 'test'
+  ...
+# Subtest: held draft generation cannot publish or Apply after offline
+ok 103 - held draft generation cannot publish or Apply after offline
+  ---
+  duration_ms: 16.933917
+  type: 'test'
+  ...
+# Subtest: held draft generation cannot publish or Apply after trip changed
+ok 104 - held draft generation cannot publish or Apply after trip changed
+  ---
+  duration_ms: 10.696
+  type: 'test'
+  ...
+# Subtest: held draft generation cannot publish or Apply after raw source changed
+ok 105 - held draft generation cannot publish or Apply after raw source changed
+  ---
+  duration_ms: 10.441458
+  type: 'test'
+  ...
+# Subtest: held draft generation cannot publish or Apply after source expired
+ok 106 - held draft generation cannot publish or Apply after source expired
+  ---
+  duration_ms: 23.890208
+  type: 'test'
+  ...
+# Subtest: source publication is rebased before generation and later source changes still revoke drafts
+ok 107 - source publication is rebased before generation and later source changes still revoke drafts
+  ---
+  duration_ms: 23.414042
+  type: 'test'
+  ...
+# Subtest: each candidate needs its own acknowledgement and changing a check preserves focus
+ok 108 - each candidate needs its own acknowledgement and changing a check preserves focus
+  ---
+  duration_ms: 15.370875
+  type: 'test'
+  ...
+# Subtest: draft acknowledgement and language redraw preserve review scroll but reopening starts at the top
+ok 109 - draft acknowledgement and language redraw preserve review scroll but reopening starts at the top
+  ---
+  duration_ms: 17.412583
+  type: 'test'
+  ...
+# Subtest: meal timing blocks Apply even after explicit review
+ok 110 - meal timing blocks Apply even after explicit review
+  ---
+  duration_ms: 7.391
+  type: 'test'
+  ...
+# Subtest: exceeded budget blocks Apply even after explicit review
+ok 111 - exceeded budget blocks Apply even after explicit review
+  ---
+  duration_ms: 9.306833
+  type: 'test'
+  ...
+# Subtest: bundle expiry is checked on Apply without relying on timers
+ok 112 - bundle expiry is checked on Apply without relying on timers
+  ---
+  duration_ms: 8.743042
+  type: 'test'
+  ...
+# Subtest: refused Apply leaves reviewed choices open and does not report success
+ok 113 - refused Apply leaves reviewed choices open and does not report success
+  ---
+  duration_ms: 11.395459
+  type: 'test'
+  ...
+# Subtest: missing meal timing blocks forged Easy submit before source work
+ok 114 - missing meal timing blocks forged Easy submit before source work
+  ---
+  duration_ms: 5.70025
+  type: 'test'
+  ...
+# Subtest: unchecking an unmet suggested meal blocks generation before any source query
+ok 115 - unchecking an unmet suggested meal blocks generation before any source query
+  ---
+  duration_ms: 164.49275
+  type: 'test'
+  ...
+# Subtest: fulfilled mandatory meal remains intact and generates without a restaurant lookup
+ok 116 - fulfilled mandatory meal remains intact and generates without a restaurant lookup
+  ---
+  duration_ms: 26.840208
+  type: 'test'
+  ...
+# Subtest: advanced mode does not expose Easy generation
+ok 117 - advanced mode does not expose Easy generation
+  ---
+  duration_ms: 2.777333
+  type: 'test'
+  ...
+# Subtest: chosen scheduled stay permits Easy generation and preserves reservation and contacts on Apply
+ok 118 - chosen scheduled stay permits Easy generation and preserves reservation and contacts on Apply
+  ---
+  duration_ms: 51.266333
+  type: 'test'
+  ...
+# Subtest: chosen stay with no remaining source anchors still permits complete scheduled drafts
+ok 119 - chosen stay with no remaining source anchors still permits complete scheduled drafts
+  ---
+  duration_ms: 17.503208
+  type: 'test'
+  ...
+# Subtest: Easy stay and meal reviews use their retained points without Google matching or supplier calls
+ok 120 - Easy stay and meal reviews use their retained points without Google matching or supplier calls
+  ---
+  duration_ms: 59.186417
+  type: 'test'
+  ...
+# Subtest: missing overnight departure withholds Easy before providers even without meal preferences
+ok 121 - missing overnight departure withholds Easy before providers even without meal preferences
+  ---
+  duration_ms: 21.104542
+  type: 'test'
+  ...
+# Subtest: checkout conflict withholds Easy before providers even without meal preferences
+ok 122 - checkout conflict withholds Easy before providers even without meal preferences
+  ---
+  duration_ms: 43.765167
+  type: 'test'
+  ...
+# Subtest: unknown break duration withholds Easy before providers even without meal preferences
+ok 123 - unknown break duration withholds Easy before providers even without meal preferences
+  ---
+  duration_ms: 18.133042
+  type: 'test'
+  ...
+# Subtest: unknown departure withholds Easy before providers even without meal preferences
+ok 124 - unknown departure withholds Easy before providers even without meal preferences
+  ---
+  duration_ms: 20.667833
+  type: 'test'
+  ...
+# Subtest: invalid or ambiguous DST stay departure cannot consume source calls
+ok 125 - invalid or ambiguous DST stay departure cannot consume source calls
+  ---
+  duration_ms: 45.40775
+  type: 'test'
+  ...
+# Subtest: invalid or ambiguous DST stay departure cannot consume source calls
+ok 126 - invalid or ambiguous DST stay departure cannot consume source calls
+  ---
+  duration_ms: 36.388209
+  type: 'test'
+  ...
+# Subtest: more than two retained stays keeps Easy outside its bounded scope
+ok 127 - more than two retained stays keeps Easy outside its bounded scope
+  ---
+  duration_ms: 6.169
+  type: 'test'
+  ...
+# Subtest: uncovered source night keeps manual hotel preparation while Easy requires explicit inputs
+ok 128 - uncovered source night keeps manual hotel preparation while Easy requires explicit inputs
+  ---
+  duration_ms: 3.293125
+  type: 'test'
+  ...
+# Subtest: scheduled meal draft shows its dated intent and scoped EN/FR labels
+ok 129 - scheduled meal draft shows its dated intent and scoped EN/FR labels
+  ---
+  duration_ms: 15.94325
+  type: 'test'
+  ...
+# Subtest: stay price uses only its matching assessment ready evidence
+ok 130 - stay price uses only its matching assessment ready evidence
+  ---
+  duration_ms: 60.516334
+  type: 'test'
+  ...
+# Subtest: stay price uses only its matching assessment unknown evidence
+ok 131 - stay price uses only its matching assessment unknown evidence
+  ---
+  duration_ms: 43.642
+  type: 'test'
+  ...
+# Subtest: stay price uses only its matching assessment foreign candidate evidence
+ok 132 - stay price uses only its matching assessment foreign candidate evidence
+  ---
+  duration_ms: 20.681542
+  type: 'test'
+  ...
+# Subtest: bundle scope must match whether the captured trip has scheduled stays
+ok 133 - bundle scope must match whether the captured trip has scheduled stays
+  ---
+  duration_ms: 12.653125
+  type: 'test'
+  ...
+# Subtest: bundle scope must match whether the captured trip has scheduled stays
+ok 134 - bundle scope must match whether the captured trip has scheduled stays
+  ---
+  duration_ms: 5.543416
+  type: 'test'
+  ...
+# Subtest: invalid or unmatched bundle cannot render an applicable draft
+ok 135 - invalid or unmatched bundle cannot render an applicable draft
+  ---
+  duration_ms: 5.502917
+  type: 'test'
+  ...
+# Subtest: invalid or unmatched bundle cannot render an applicable draft
+ok 136 - invalid or unmatched bundle cannot render an applicable draft
+  ---
+  duration_ms: 19.385958
+  type: 'test'
+  ...
+# Subtest: invalid or unmatched bundle cannot render an applicable draft
+ok 137 - invalid or unmatched bundle cannot render an applicable draft
+  ---
+  duration_ms: 5.780708
+  type: 'test'
+  ...
+# Subtest: invalid or unmatched bundle cannot render an applicable draft
+ok 138 - invalid or unmatched bundle cannot render an applicable draft
+  ---
+  duration_ms: 12.567375
+  type: 'test'
+  ...
+# Subtest: fresh hotel 1 nights require explicit clocks and defer original meal searches
+ok 139 - fresh hotel 1 nights require explicit clocks and defer original meal searches
+  ---
+  duration_ms: 91.090208
+  type: 'test'
+  ...
+# Subtest: fresh hotel 2 nights require explicit clocks and defer original meal searches
+ok 140 - fresh hotel 2 nights require explicit clocks and defer original meal searches
+  ---
+  duration_ms: 110.8005
+  type: 'test'
+  ...
+# Subtest: fresh hotel stays inclusion is required before any supplier
+ok 141 - fresh hotel stays inclusion is required before any supplier
+  ---
+  duration_ms: 28.56125
+  type: 'test'
+  ...
+# Subtest: fresh hotel meals inclusion is required before any supplier
+ok 142 - fresh hotel meals inclusion is required before any supplier
+  ---
+  duration_ms: 21.436709
+  type: 'test'
+  ...
+# Subtest: ordinary hotel Find options does not require Easy next departure clocks or meal input
+ok 143 - ordinary hotel Find options does not require Easy next departure clocks or meal input
+  ---
+  duration_ms: 45.934625
+  type: 'test'
+  ...
+# Subtest: fresh hotel Generate with missing meal input cannot query hotels
+ok 144 - fresh hotel Generate with missing meal input cannot query hotels
+  ---
+  duration_ms: 20.216959
+  type: 'test'
+  ...
+# Subtest: editing a fresh hotel clock during its held supplier call discards all work
+ok 145 - editing a fresh hotel clock during its held supplier call discards all work
+  ---
+  duration_ms: 46.125042
+  type: 'test'
+  ...
+# Subtest: fresh hotel partial coverage remains explicit and cannot select or Apply automatically
+ok 146 - fresh hotel partial coverage remains explicit and cannot select or Apply automatically
+  ---
+  duration_ms: 64.049625
+  type: 'test'
+  ...
+# Subtest: fresh hotel original departure blocks supplier work
+ok 147 - fresh hotel original departure blocks supplier work
+  ---
+  duration_ms: 18.959209
+  type: 'test'
+  ...
+# Subtest: fresh hotel original break blocks supplier work
+ok 148 - fresh hotel original break blocks supplier work
+  ---
+  duration_ms: 17.988167
+  type: 'test'
+  ...
+# Subtest: fresh hotel invalid meal preferences blocks supplier work
+ok 149 - fresh hotel invalid meal preferences blocks supplier work
+  ---
+  duration_ms: 18.408708
+  type: 'test'
+  ...
+# Subtest: fresh hotel detached meal timetable blocks supplier work
+ok 150 - fresh hotel detached meal timetable blocks supplier work
+  ---
+  duration_ms: 22.134292
+  type: 'test'
+  ...
+# Subtest: fresh hotel invalid radius blocks supplier work
+ok 151 - fresh hotel invalid radius blocks supplier work
+  ---
+  duration_ms: 27.100125
+  type: 'test'
+  ...
+# Subtest: fresh hotel ambiguous or invalid DST departure cannot trigger suppliers
+ok 152 - fresh hotel ambiguous or invalid DST departure cannot trigger suppliers
+  ---
+  duration_ms: 115.292542
+  type: 'test'
+  ...
+# Subtest: fresh hotel ambiguous or invalid DST departure cannot trigger suppliers
+ok 153 - fresh hotel ambiguous or invalid DST departure cannot trigger suppliers
+  ---
+  duration_ms: 130.971917
+  type: 'test'
+  ...
+# Subtest: packed and skipped fresh hotel meals need no original meal query but still require hotel acknowledgement
+ok 154 - packed and skipped fresh hotel meals need no original meal query but still require hotel acknowledgement
+  ---
+  duration_ms: 46.1225
+  type: 'test'
+  ...
+# Subtest: raw disabled clock edits without DOM events are still rejected at supplier await boundary
+ok 155 - raw disabled clock edits without DOM events are still rejected at supplier await boundary
+  ---
+  duration_ms: 40.555333
+  type: 'test'
+  ...
+# Subtest: next departure edits during detached generation revoke already published sources and discard drafts
+ok 156 - next departure edits during detached generation revoke already published sources and discard drafts
+  ---
+  duration_ms: 57.12475
+  type: 'test'
+  ...
+# Subtest: fresh hotel bundle cannot claim the existing scheduled-stay or same-day scope
+ok 157 - fresh hotel bundle cannot claim the existing scheduled-stay or same-day scope
+  ---
+  duration_ms: 37.272666
+  type: 'test'
+  ...
+# Subtest: fresh hotel meal dates, stay contacts and explicit departures survive EN/FR review
+ok 158 - fresh hotel meal dates, stay contacts and explicit departures survive EN/FR review
+  ---
+  duration_ms: 35.170625
+  type: 'test'
+  ...
+# Subtest: manual fresh hotel search with missing departure keeps unsupported meals off and prepares only selected hotels and fuel
+ok 159 - manual fresh hotel search with missing departure keeps unsupported meals off and prepares only selected hotels and fuel
+  ---
+  duration_ms: 17.095333
+  type: 'test'
+  ...
+# Subtest: manual fresh hotel search with missing provider guidance keeps unsupported meals off and prepares only selected hotels and fuel
+ok 160 - manual fresh hotel search with missing provider guidance keeps unsupported meals off and prepares only selected hotels and fuel
+  ---
+  duration_ms: 42.483
+  type: 'test'
+  ...
+# Subtest: manual Find options does not query future meals when timed original road has no current meal window
+ok 161 - manual Find options does not query future meals when timed original road has no current meal window
+  ---
+  duration_ms: 174.333917
+  type: 'test'
+  ...
+# Subtest: forged unsupported manual meal selection with malformed preferences blocks all supplier work
+ok 162 - forged unsupported manual meal selection with malformed preferences blocks all supplier work
+  ---
+  duration_ms: 10.799125
+  type: 'test'
+  ...
+# Subtest: future-only meal inclusion cannot enable ordinary Find options without a current source query
+ok 163 - future-only meal inclusion cannot enable ordinary Find options without a current source query
+  ---
+  duration_ms: 18.788833
+  type: 'test'
+  ...
+# Subtest: fresh refill requires future meal consent even when the original road misses lunch
+ok 164 - fresh refill requires future meal consent even when the original road misses lunch
+  ---
+  duration_ms: 76.830416
+  type: 'test'
+  ...
+# Subtest: single loading feedback lives with actions during held source en
+ok 165 - single loading feedback lives with actions during held source en
+  ---
+  duration_ms: 7.022875
+  type: 'test'
+  ...
+# Subtest: single loading feedback lives with actions during held generation en
+ok 166 - single loading feedback lives with actions during held generation en
+  ---
+  duration_ms: 10.529
+  type: 'test'
+  ...
+# Subtest: single loading feedback lives with actions during held source fr
+ok 167 - single loading feedback lives with actions during held source fr
+  ---
+  duration_ms: 20.825458
+  type: 'test'
+  ...
+# Subtest: single loading feedback lives with actions during held generation fr
+ok 168 - single loading feedback lives with actions during held generation fr
+  ---
+  duration_ms: 8.286917
+  type: 'test'
+  ...
+# Subtest: mixed meal groups show separate genuine rows and Apply only the selected private group
+ok 169 - mixed meal groups show separate genuine rows and Apply only the selected private group
+  ---
+  duration_ms: 149.604041
+  type: 'test'
+  ...
+# Subtest: mixed meal bundle rejects duplicate candidate membership without rendering an applicable card
+ok 170 - mixed meal bundle rejects duplicate candidate membership without rendering an applicable card
+  ---
+  duration_ms: 56.80525
+  type: 'test'
+  ...
+# Subtest: mixed meal bundle rejects omitted candidate without rendering an applicable card
+ok 171 - mixed meal bundle rejects omitted candidate without rendering an applicable card
+  ---
+  duration_ms: 33.9295
+  type: 'test'
+  ...
+# Subtest: mixed meal bundle rejects detached candidate declaration without rendering an applicable card
+ok 172 - mixed meal bundle rejects detached candidate declaration without rendering an applicable card
+  ---
+  duration_ms: 29.939959
+  type: 'test'
+  ...
+# Subtest: mixed meal bundle rejects incompatible group without rendering an applicable card
+ok 173 - mixed meal bundle rejects incompatible group without rendering an applicable card
+  ---
+  duration_ms: 40.773875
+  type: 'test'
+  ...
+# Subtest: mixed meal bundle rejects expired group without rendering an applicable card
+ok 174 - mixed meal bundle rejects expired group without rendering an applicable card
+  ---
+  duration_ms: 36.389083
+  type: 'test'
+  ...
+# Subtest: mixed meal bundle rejects nonminimum global expiry without rendering an applicable card
+ok 175 - mixed meal bundle rejects nonminimum global expiry without rendering an applicable card
+  ---
+  duration_ms: 25.619
+  type: 'test'
+  ...
+# Subtest: mixed meal bundle rejects foreign private response without rendering an applicable card
+ok 176 - mixed meal bundle rejects foreign private response without rendering an applicable card
+  ---
+  duration_ms: 25.667459
+  type: 'test'
+  ...
+# Subtest: generated Google details requires an explicit click and passes only the exact display source without changing review or purchase choices
+ok 177 - generated Google details requires an explicit click and passes only the exact display source without changing review or purchase choices
+  ---
+  duration_ms: 151.548083
+  type: 'test'
+  ...
+# Subtest: Google details return resolver finds the exact replacement trigger after EN/FR redraw when drafts share one venue
+ok 178 - Google details return resolver finds the exact replacement trigger after EN/FR redraw when drafts share one venue
+  ---
+  duration_ms: 112.733042
+  type: 'test'
+  ...
+# Subtest: Google details return resolver safely falls back after expired
+ok 179 - Google details return resolver safely falls back after expired
+  ---
+  duration_ms: 43.905041
+  type: 'test'
+  ...
+# Subtest: Google details return resolver safely falls back after offline
+ok 180 - Google details return resolver safely falls back after offline
+  ---
+  duration_ms: 33.960042
+  type: 'test'
+  ...
+# Subtest: Google details return resolver safely falls back after closed
+ok 181 - Google details return resolver safely falls back after closed
+  ---
+  duration_ms: 33.729208
+  type: 'test'
+  ...
+# Subtest: generated Google details action stays absent when no details callback is configured
+ok 182 - generated Google details action stays absent when no details callback is configured
+  ---
+  duration_ms: 78.469875
+  type: 'test'
+  ...
+# Subtest: collapsed draft exposes decision facts and safeguards while preserving exact stop contact details
+ok 183 - collapsed draft exposes decision facts and safeguards while preserving exact stop contact details
+  ---
+  duration_ms: 14.428209
+  type: 'test'
+  ...
+# Subtest: itinerary and source disclosures preserve expansion and summary focus across current language and review redraws
+ok 184 - itinerary and source disclosures preserve expansion and summary focus across current language and review redraws
+  ---
+  duration_ms: 11.339708
+  type: 'test'
+  ...
+# Subtest: disclosure expansion is revoked at expiry without weakening Apply
+ok 185 - disclosure expansion is revoked at expiry without weakening Apply
+  ---
+  duration_ms: 6.513709
+  type: 'test'
+  ...
+# Subtest: disclosure expansion is revoked at input without weakening Apply
+ok 186 - disclosure expansion is revoked at input without weakening Apply
+  ---
+  duration_ms: 17.109333
+  type: 'test'
+  ...
+# Subtest: disclosure expansion is revoked at guard without weakening Apply
+ok 187 - disclosure expansion is revoked at guard without weakening Apply
+  ---
+  duration_ms: 10.236625
+  type: 'test'
+  ...
+# Subtest: disclosure expansion is revoked at offline without weakening Apply
+ok 188 - disclosure expansion is revoked at offline without weakening Apply
+  ---
+  duration_ms: 6.461625
+  type: 'test'
+  ...
+# Subtest: cancel and replacement search cannot transfer expanded state to a reused draft id
+ok 189 - cancel and replacement search cannot transfer expanded state to a reused draft id
+  ---
+  duration_ms: 14.370667
+  type: 'test'
+  ...
+# Subtest: purchase choice redraw preserves itinerary expansion but resets its explicit review
+ok 190 - purchase choice redraw preserves itinerary expansion but resets its explicit review
+  ---
+  duration_ms: 87.164042
+  type: 'test'
+  ...
+# Subtest: exact search counters are disclosed while the no-booking search limit stays visible
+ok 191 - exact search counters are disclosed while the no-booking search limit stays visible
+  ---
+  duration_ms: 1.12025
+  type: 'test'
+  ...
+# Subtest: the actual expiry callback closes source disclosure before rendering the expired stage
+ok 192 - the actual expiry callback closes source disclosure before rendering the expired stage
+  ---
+  duration_ms: 8.182959
+  type: 'test'
+  ...
+# Subtest: native toggle events do not reopen stale or detached disclosures
+ok 193 - native toggle events do not reopen stale or detached disclosures
+  ---
+  duration_ms: 13.944583
+  type: 'test'
+  ...
+# Subtest: shortest driving badge compares only feasible supplied roads and is removed when stale
+ok 194 - shortest driving badge compares only feasible supplied roads and is removed when stale
+  ---
+  duration_ms: 8.163791
+  type: 'test'
+  ...
+# Subtest: EV summary counts only the selected assessed purchases and distinguishes no selection from no charge
+ok 195 - EV summary counts only the selected assessed purchases and distinguishes no selection from no charge
+  ---
+  duration_ms: 35.69025
+  type: 'test'
+  ...
+# Subtest: generated choices lead the result view while preparation reviews remain in source disclosure
+ok 196 - generated choices lead the result view while preparation reviews remain in source disclosure
+  ---
+  duration_ms: 8.981625
+  type: 'test'
+  ...
+# Subtest: manual prepared-source review still shows its original cards and primary input review
+ok 197 - manual prepared-source review still shows its original cards and primary input review
+  ---
+  duration_ms: 3.242625
+  type: 'test'
+  ...
+1..197
+# tests 197
+# suites 0
+# pass 197
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4535.967416

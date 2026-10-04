@@ -60,6 +60,7 @@ export function createFuelSearch({container,controls,button,t,getLanguage,getCon
       const response=request?await fetch('/api/fuel-corridor',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(request),signal:active.signal}):await fetch(fuelSearchUrl(point,grade,{sample:current.sample}),{signal:active.signal});
       const result=await response.json();
       if(active.signal.aborted||version!==generation||key!==contextKey)return;
+      if(response.status===429&&['PLANNER_CAPACITY','RATE_LIMITED'].includes(result?.error?.code)){status=result.error.code==='PLANNER_CAPACITY'?'planningBusy':'planningRateLimited';return;}
       if(request){const live=fuelCorridorRequest(getContext().snapshot,grade);if(!live){status='fuelRoadExpired';return;}if(JSON.stringify(live)!==JSON.stringify(request)){status='fuelPointChanged';return;}}
       if(!response.ok||!(request?['ready','no-data','partial','stale-cache']:['ready','no-data','stale-cache']).includes(result.status))throw new Error('fuel-response');
       if(request&&(result.searchMode!=='corridor'||result.scope!=='sampled-road-areas'||result.coverageComplete!==false||result.routeId!==request.routeId||result.fuel!==grade||result.sourceUrl!==FUEL_SOURCE_URL||result.reportedPricesOnly!==true||!Array.isArray(result.stations)||result.stations.length>20))throw new Error('corridor-response');
