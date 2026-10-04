@@ -1,0 +1,39 @@
+{
+  "scope": "trip-correction",
+  "active": false,
+  "completed_at": "2026-10-04",
+  "reference_images": [
+    "docs/assets/revalidated-review-2026-10-04-disabled-fr-320.png",
+    "docs/assets/revalidated-review-2026-10-04-deadline-en-390.png"
+  ],
+  "generated_screenshots": [
+    "work/meal-batch/correction/served/meal-recovery-disabled-fr-320.png",
+    "work/meal-batch/correction/served/meal-recovery-deadline-en-390.png",
+    "work/meal-batch/correction/served/source-fix-timing-en-390.png",
+    "work/meal-batch/correction/served/source-fix-timing-fr-320.png"
+  ],
+  "threshold": 90,
+  "threshold_pass": true,
+  "verdict": {
+    "score": 93,
+    "verdict": "pass",
+    "category_match": true,
+    "differences": [
+      "The additional icon-led Review row increases footer height compared with the disabled-source and deadline references.",
+      "The missing-timing view retains the existing body Check timing action alongside the footer Review action."
+    ],
+    "suggestions": [
+      "Consider consolidating the two timing entry points in a later navigation simplification pass."
+    ],
+    "reasoning": "The inspected EN390/FR320 views preserve the established rounded dialog, forest-green identity, icon hierarchy and readable existing actions; precise departure feedback and reachable Review fit without clipping. These screenshots cover synthetic local cases at 844 px height, not device keyboards or smaller-height visual acceptance."
+  },
+  "next_actions": [
+    "Freeze source and proceed to parent frozen release acceptance."
+  ],
+  "acceptance_limits": [
+    "Visual verdict uses only the four actual generated screenshots and two actual immutable references inspected.",
+    "No authentic supplier, GPS, device keyboard or production claim."
+  ],
+  "served_receipt": "work/meal-batch/correction/served/meal-failure-recovery-report.json",
+  "served_groups": 16
+}

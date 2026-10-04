@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: correction proposal joint night activity rest and fee retain only dated compatible declarations
+ok 1 - correction proposal joint night activity rest and fee retain only dated compatible declarations
+  ---
+  duration_ms: 266.936791
+  type: 'test'
+  ...
+# Subtest: correction proposal changed grade clears incompatible scope without starting sources
+ok 2 - correction proposal changed grade clears incompatible scope without starting sources
+  ---
+  duration_ms: 72.911375
+  type: 'test'
+  ...
+# Subtest: correction proposal changed vehicle clears incompatible scope without starting sources
+ok 3 - correction proposal changed vehicle clears incompatible scope without starting sources
+  ---
+  duration_ms: 92.014167
+  type: 'test'
+  ...
+# Subtest: correction proposal changed connector clears incompatible scope without starting sources
+ok 4 - correction proposal changed connector clears incompatible scope without starting sources
+  ---
+  duration_ms: 82.291291
+  type: 'test'
+  ...
+# Subtest: correction proposal changed time-zone clears incompatible scope without starting sources
+ok 5 - correction proposal changed time-zone clears incompatible scope without starting sources
+  ---
+  duration_ms: 204.03925
+  type: 'test'
+  ...
+# Subtest: correction proposal changed history clears incompatible scope without starting sources
+ok 6 - correction proposal changed history clears incompatible scope without starting sources
+  ---
+  duration_ms: 86.427667
+  type: 'test'
+  ...
+# Subtest: correction proposal draft review carries no result quote acknowledgement or Apply authority
+ok 7 - correction proposal draft review carries no result quote acknowledgement or Apply authority
+  ---
+  duration_ms: 204.162834
+  type: 'test'
+  ...
+# Subtest: correction proposal retained invalid values revalidate and first Fix updates in place during typing
+not ok 8 - correction proposal retained invalid values revalidate and first Fix updates in place during typing
+  ---
+  duration_ms: 73.664291
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:585:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:586:798)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: correction proposal numeric initial child age 7 is safely normalized and revalidated
+ok 9 - correction proposal numeric initial child age 7 is safely normalized and revalidated
+  ---
+  duration_ms: 48.820834
+  type: 'test'
+  ...
+# Subtest: correction proposal numeric initial child age 20 is safely normalized and revalidated
+ok 10 - correction proposal numeric initial child age 20 is safely normalized and revalidated
+  ---
+  duration_ms: 73.612
+  type: 'test'
+  ...
+# Subtest: correction proposal oversized raw values refuse detached retention rather than truncate into validity
+not ok 11 - correction proposal oversized raw values refuse detached retention rather than truncate into validity
+  ---
+  duration_ms: 38.532625
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:591:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + '08:00                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        invalid'
+    - ''
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: ''
+  actual: '08:00                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        invalid'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:592:262)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 9
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1468.76975

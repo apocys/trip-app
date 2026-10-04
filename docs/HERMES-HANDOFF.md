@@ -1,26 +1,26 @@
 # Hermes account and deployment handoff
 
-**Current cache-pacing and planning-controls handoff, 4 October 2026:** use [cache-pacing scope](MEAL-SEARCH-PACING.md), [search-controls migration](PLANNING-SEARCH-LIMITS.md), [current frozen receipt](assets/meal-pacing-release-verification.json) and [ranked roadmap](EXPERIENCE-ROADMAP.md). Existing ledger v1 requires every instance stopped, a preserved private copy and deliberate `node scripts/init-provider-budget.mjs --migrate /absolute/private-state/budget.json --instances-stopped`. New state initializes v2. Preserve latest counters through rollback with a v2-compatible binary; old v1-only code fails closed. Do not reset ledger usage to make readiness pass. Match reviewed shell/runtime bytes, rerun full acceptance and rehearse hosted shutdown/drain/restore/rollback. Legacy per-plan scope, long-trip query/time feasibility, authentic suppliers and signed phones remain open; local packaging/proxy checks are not production deployment.
+**Current meal-timetable/correction handoff, 5 October 2026:** use [delivery scope](MEAL-TIMETABLE-RECOVERY.md), [search-controls migration](PLANNING-SEARCH-LIMITS.md), [frozen receipt](assets/meal-timetable-correction-release-verification.json) and [ranked roadmap](EXPERIENCE-ROADMAP.md). All 26 local suites pass on exact committed executable bytes. Whole-composition admission, broader input binding, authentic suppliers, signed phones and hosted rollout remain open. Preserve original deadlines/spend; provider credentials alone do not establish production readiness.
 
 Copy-paste follow-up for Hermes:
 
 ```text
 Work in /Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app,
-branch main. Integrated executable commit: 85c78948666208664e760807aff9da5f405adb55.
-Read docs/MEAL-SEARCH-PACING.md, docs/PLANNING-SEARCH-LIMITS.md,
-docs/CAPABILITIES.md and the current
-47-item docs/EXPERIENCE-ROADMAP.md before enabling services.
-Evidence: docs/assets/meal-pacing-release-verification.json
-SHA256 7d2cff930ee7bb5a5e4c028d6252b316778cb90e5a66d0f17ffc420cdc4d3cea.
-Byte lineage: docs/assets/meal-pacing-lineage.json.
-Actual local Caddy: docs/assets/meal-pacing-proxy-verification.json.
+branch main. Integrated executable commit: 48497692b4e32c0541ed3c39be4fc55d508f32dc.
+Read docs/MEAL-TIMETABLE-RECOVERY.md, docs/PLANNING-SEARCH-LIMITS.md,
+docs/CAPABILITIES.md and the current 47-item docs/EXPERIENCE-ROADMAP.md.
+Evidence: docs/assets/meal-timetable-correction-release-verification.json
+SHA256 1470dee41ed7076d7edb0d11170bda4a0fd18a78e0a48c9e81b366e32090f91f.
+Byte lineage: docs/assets/meal-timetable-correction-lineage.json.
+Actual local Caddy: docs/assets/meal-timetable-correction-proxy-verification.json.
 Use approved provider accounts/restricted credentials in private configuration.
-Stop all instances before deliberate v1-to-v2 budget migration; preserve latest
-counters and use a v2-compatible rollback. Never reset usage to pass readiness.
-Repeat the frozen full gate on the exact proposed staging/release bytes.
-Accept authentic petrol and EV cases, exact entrances/times/whole-party cash,
-contact fallback, charging backup, signed phones/receiving navigation and
-hosted shutdown/drain/privacy/restore/rollback before a production claim.
+Stop all instances before deliberate v1-to-v2 budget migration; preserve the
+latest counters and use a v2-compatible rollback. Never reset spent usage.
+Repeat the frozen full gate on exact proposed staging/release bytes.
+Accept authentic petrol/EV party costs, directed entrances/dated hours,
+contact fallback/charging backup, exact signed phones/receiving navigation,
+initial installed migration and hosted shutdown/drain/privacy/restore/rollback.
+Keep unresolved composition/binding/UX/traveller gates explicit.
 Report exact commit/artifacts, commands and PASS/FAIL evidence, spend,
 remaining blockers and whether anything was actually deployed.
 ```

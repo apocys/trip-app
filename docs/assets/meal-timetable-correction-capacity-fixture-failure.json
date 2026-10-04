@@ -1,0 +1,607 @@
+{
+  "error": "AssertionError [ERR_ASSERTION]: Capacity must be distinct from expired/incomplete: Options ready to review\n+ actual - expected\n\n+ 'Options ready to review'\n- 'Planning is busy. Try again shortly.'\n",
+  "checks": [
+    {
+      "name": "Road rate limit en preserves selected road and inputs without retry fanout",
+      "result": "pass",
+      "evidence": "Injected ordinary429 with Retry-After:2 shows localized rate-limit feedback distinct from capacity and expiry, disables submit during cooldown, then permits actual explicit retry without automatic dispatch; current road remains savable."
+    },
+    {
+      "name": "Preparation rate limit en preserves private declarations and explicit retry",
+      "result": "pass",
+      "evidence": "Ordinary429 preserves exact source fields, disables submit during Retry-After:2, reveals retry after cooldown without automatic dispatch, and explicit retry obtains one synthetic hotel source without applying it."
+    },
+    {
+      "name": "Road rate limit fr preserves selected road and inputs without retry fanout",
+      "result": "pass",
+      "evidence": "Injected ordinary429 with Retry-After:2 shows localized rate-limit feedback distinct from capacity and expiry, disables submit during cooldown, then permits actual explicit retry without automatic dispatch; current road remains savable."
+    },
+    {
+      "name": "Preparation rate limit fr preserves private declarations and explicit retry",
+      "result": "pass",
+      "evidence": "Ordinary429 preserves exact source fields, disables submit during Retry-After:2, reveals retry after cooldown without automatic dispatch, and explicit retry obtains one synthetic hotel source without applying it."
+    },
+    {
+      "name": "Road capacity en 320px preserves selected road and exact inputs",
+      "result": "pass",
+      "evidence": "Injected429, no owned route provider call, existing road stays selectable/savable."
+    },
+    {
+      "name": "Preparation capacity en 320px preserves trip and retries successfully",
+      "result": "pass",
+      "evidence": "Busy status is localized, readable, distinct from expired; retry performs one synthetic hotel search without applying a stop."
+    },
+    {
+      "name": "Live hotel capacity en 320px keeps dates, guests and road available for retry",
+      "result": "pass",
+      "evidence": "Actual live hotel form retains editable declarations and a subsequent supplier response renders."
+    },
+    {
+      "name": "Easy generation route capacity en 320px preserves the original itinerary",
+      "result": "pass",
+      "evidence": "Capacity preserves the original trip and source selection; explicit same-dialog retry reaches genuine private comparison without applying a candidate."
+    },
+    {
+      "name": "Road capacity en 390px preserves selected road and exact inputs",
+      "result": "pass",
+      "evidence": "Injected429, no owned route provider call, existing road stays selectable/savable."
+    },
+    {
+      "name": "Preparation capacity en 390px preserves trip and retries successfully",
+      "result": "pass",
+      "evidence": "Busy status is localized, readable, distinct from expired; retry performs one synthetic hotel search without applying a stop."
+    },
+    {
+      "name": "Live hotel capacity en 390px keeps dates, guests and road available for retry",
+      "result": "pass",
+      "evidence": "Actual live hotel form retains editable declarations and a subsequent supplier response renders."
+    },
+    {
+      "name": "Easy generation route capacity en 390px preserves the original itinerary",
+      "result": "pass",
+      "evidence": "Capacity preserves the original trip and source selection; explicit same-dialog retry reaches genuine private comparison without applying a candidate."
+    },
+    {
+      "name": "Road capacity fr 320px preserves selected road and exact inputs",
+      "result": "pass",
+      "evidence": "Injected429, no owned route provider call, existing road stays selectable/savable."
+    },
+    {
+      "name": "Preparation capacity fr 320px preserves trip and retries successfully",
+      "result": "pass",
+      "evidence": "Busy status is localized, readable, distinct from expired; retry performs one synthetic hotel search without applying a stop."
+    },
+    {
+      "name": "Live hotel capacity fr 320px keeps dates, guests and road available for retry",
+      "result": "pass",
+      "evidence": "Actual live hotel form retains editable declarations and a subsequent supplier response renders."
+    },
+    {
+      "name": "Easy generation route capacity fr 320px preserves the original itinerary",
+      "result": "pass",
+      "evidence": "Capacity preserves the original trip and source selection; explicit same-dialog retry reaches genuine private comparison without applying a candidate."
+    },
+    {
+      "name": "Road capacity fr 390px preserves selected road and exact inputs",
+      "result": "pass",
+      "evidence": "Injected429, no owned route provider call, existing road stays selectable/savable."
+    },
+    {
+      "name": "Preparation capacity fr 390px preserves trip and retries successfully",
+      "result": "pass",
+      "evidence": "Busy status is localized, readable, distinct from expired; retry performs one synthetic hotel search without applying a stop."
+    },
+    {
+      "name": "Live hotel capacity fr 390px keeps dates, guests and road available for retry",
+      "result": "pass",
+      "evidence": "Actual live hotel form retains editable declarations and a subsequent supplier response renders."
+    },
+    {
+      "name": "Easy generation route capacity fr 390px preserves the original itinerary",
+      "result": "pass",
+      "evidence": "Capacity preserves the original trip and source selection; explicit same-dialog retry reaches genuine private comparison without applying a candidate."
+    },
+    {
+      "name": "Preparation fuel capacity en has honest busy feedback and usable retry",
+      "result": "pass",
+      "evidence": "Source failure stops fanout; no typed source is fabricated and current trip declarations remain."
+    },
+    {
+      "name": "Preparation charging capacity en has honest busy feedback and usable retry",
+      "result": "pass",
+      "evidence": "Source failure stops fanout; no typed source is fabricated and current trip declarations remain."
+    }
+  ],
+  "errors": [],
+  "injections": [
+    {
+      "code": "RATE_LIMITED",
+      "retryAfter": "2",
+      "path": "/api/route",
+      "method": "POST",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        }
+      },
+      "language": "en"
+    },
+    {
+      "code": "RATE_LIMITED",
+      "retryAfter": "2",
+      "path": "/api/hotels/search",
+      "method": "POST",
+      "body": {
+        "anchorToken": "eS3Ti69NPfM7yeE5vqrtIx5ebfdOGWPy",
+        "checkin": "2026-10-06",
+        "checkout": "2026-10-07",
+        "adults": 2,
+        "rooms": 1,
+        "children": [],
+        "guestNationality": "FR"
+      },
+      "language": "en"
+    },
+    {
+      "code": "RATE_LIMITED",
+      "retryAfter": "2",
+      "path": "/api/route",
+      "method": "POST",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        }
+      },
+      "language": "fr"
+    },
+    {
+      "code": "RATE_LIMITED",
+      "retryAfter": "2",
+      "path": "/api/hotels/search",
+      "method": "POST",
+      "body": {
+        "anchorToken": "LSzsR5Y4U4o8Y_njBCcE2rIWgqpxA0zd",
+        "checkin": "2026-10-06",
+        "checkout": "2026-10-07",
+        "adults": 2,
+        "rooms": 1,
+        "children": [],
+        "guestNationality": "FR"
+      },
+      "language": "fr"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/route",
+      "method": "POST",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        }
+      },
+      "language": "en"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/hotels/search",
+      "method": "POST",
+      "body": {
+        "anchorToken": "C7MkK_fGsW839bo2gL1hqh3WcFfjmkfc",
+        "checkin": "2026-10-06",
+        "checkout": "2026-10-07",
+        "adults": 2,
+        "rooms": 1,
+        "children": [],
+        "guestNationality": "FR"
+      },
+      "language": "en"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/hotels/search",
+      "method": "POST",
+      "body": {
+        "anchorToken": "C7MkK_fGsW839bo2gL1hqh3WcFfjmkfc",
+        "checkin": "2026-10-06",
+        "checkout": "2026-10-07",
+        "adults": 2,
+        "children": [],
+        "rooms": 1,
+        "guestNationality": "FR"
+      },
+      "language": "en"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/route",
+      "method": "POST",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Sample 1 Restaurant · TEST ONLY — 20 food avenue",
+            "coordinates": [
+              4.79718574236338,
+              45.2222579416328
+            ]
+          }
+        ]
+      },
+      "language": "en"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/route",
+      "method": "POST",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        }
+      },
+      "language": "en"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/hotels/search",
+      "method": "POST",
+      "body": {
+        "anchorToken": "HX64vQsiemQpt08UICg7C68WRHFzAYcZ",
+        "checkin": "2026-10-06",
+        "checkout": "2026-10-07",
+        "adults": 2,
+        "rooms": 1,
+        "children": [],
+        "guestNationality": "FR"
+      },
+      "language": "en"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/hotels/search",
+      "method": "POST",
+      "body": {
+        "anchorToken": "HX64vQsiemQpt08UICg7C68WRHFzAYcZ",
+        "checkin": "2026-10-06",
+        "checkout": "2026-10-07",
+        "adults": 2,
+        "children": [],
+        "rooms": 1,
+        "guestNationality": "FR"
+      },
+      "language": "en"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/route",
+      "method": "POST",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Sample 1 Restaurant · TEST ONLY — 20 food avenue",
+            "coordinates": [
+              4.79718574236338,
+              45.2222579416328
+            ]
+          }
+        ]
+      },
+      "language": "en"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/route",
+      "method": "POST",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        }
+      },
+      "language": "fr"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/hotels/search",
+      "method": "POST",
+      "body": {
+        "anchorToken": "ZytflpYjZ7hEDRPKjOrGQT7gcyoXl-_W",
+        "checkin": "2026-10-06",
+        "checkout": "2026-10-07",
+        "adults": 2,
+        "rooms": 1,
+        "children": [],
+        "guestNationality": "FR"
+      },
+      "language": "fr"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/hotels/search",
+      "method": "POST",
+      "body": {
+        "anchorToken": "ZytflpYjZ7hEDRPKjOrGQT7gcyoXl-_W",
+        "checkin": "2026-10-06",
+        "checkout": "2026-10-07",
+        "adults": 2,
+        "children": [],
+        "rooms": 1,
+        "guestNationality": "FR"
+      },
+      "language": "fr"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/route",
+      "method": "POST",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Sample 1 Restaurant · TEST ONLY — 20 food avenue",
+            "coordinates": [
+              4.79718574236338,
+              45.2222579416328
+            ]
+          }
+        ]
+      },
+      "language": "fr"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/route",
+      "method": "POST",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        }
+      },
+      "language": "fr"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/hotels/search",
+      "method": "POST",
+      "body": {
+        "anchorToken": "jSCMBeLh2ujBvNGdN1Iv8eKC08WSiCxO",
+        "checkin": "2026-10-06",
+        "checkout": "2026-10-07",
+        "adults": 2,
+        "rooms": 1,
+        "children": [],
+        "guestNationality": "FR"
+      },
+      "language": "fr"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/hotels/search",
+      "method": "POST",
+      "body": {
+        "anchorToken": "jSCMBeLh2ujBvNGdN1Iv8eKC08WSiCxO",
+        "checkin": "2026-10-06",
+        "checkout": "2026-10-07",
+        "adults": 2,
+        "children": [],
+        "rooms": 1,
+        "guestNationality": "FR"
+      },
+      "language": "fr"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/route",
+      "method": "POST",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Sample 1 Restaurant · TEST ONLY — 20 food avenue",
+            "coordinates": [
+              4.79718574236338,
+              45.2222579416328
+            ]
+          }
+        ]
+      },
+      "language": "fr"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/fuel-corridor",
+      "method": "POST",
+      "body": {
+        "quoteToken": "izLQ9bGN9MHlDi20mg8aQLmL5cpMjp8P",
+        "routeId": "test-only-fuel-road-1",
+        "fuel": "E10"
+      },
+      "language": "en"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/charging-corridor",
+      "method": "POST",
+      "body": {
+        "quoteToken": "1mSevumyNlSq_kSfwcg_QJLd7ya4JY9q",
+        "routeId": "test-only-fuel-road-1"
+      },
+      "language": "en"
+    }
+  ],
+  "sourceHashes": {
+    "public/app.js": "5121f0dc5394f9dce72dae52d8dbe0e79e1b6a9083c15940bc9e43fa627fc607",
+    "public/i18n.mjs": "139bfdf9b238c0f68d5fdd96b73902bc107f684842c90aca38b91b703f6227f7",
+    "public/locations.mjs": "a38c217641dfe75d1821b2b93a6d44971fe23912f282bb5d0eafd3c2f80f97c5",
+    "public/live-planner.mjs": "cc16054eb6494ff508574741dbb70ce5bbd8ac4f742723c081b0b489e60c506f",
+    "public/trip-source-preparation-ui.mjs": "2e19c9f4ff3d526ff42cf1979e3a81d80c827c1faa1fa2783abc273bad2bb2cf",
+    "public/trip-source-preparation-i18n.mjs": "0f0f15b8f4b584e7b0d11ad5c24609117963f7c10956eebeab035e181ddac54b",
+    "public/live-i18n.mjs": "1a34d18fd0ea045f2bd2e61d915d3d64e22efb9981ee6c1af5576c621d9209ec",
+    "public/planner-response.mjs": "910b6ec6425243f41c4ae96f29effe5da55fff24bfb9446a4b78597149ae443e",
+    "public/stay-source-preparation.mjs": "e5b941bd8a510615e0d750b966955113cab2e4d7ff2121972277d3a91a018be6",
+    "public/meal-source-preparation.mjs": "57da8bbb7766ef77d10fc99577ef75923e33580bd16c1a72425977a182b1b2e9",
+    "public/energy-source-preparation.mjs": "0a99f8f22aeec2ffb6cefd0e4b406d8ea44f7c6e89b532927c28faebb88963be",
+    "public/easy-fuel-drafts.mjs": "335555eafc7fdc424dd6eec2e9060d800b1cd4568ff3eca02c77365d2b7bd561",
+    "public/easy-ev-drafts.mjs": "a1f71b356320067d01b30172f9ada5db670f3b392813861e6d4ca43be3b0e4d5",
+    "public/easy-joint-drafts.mjs": "caec1e0059df36c8a6776eeb6e8b8ad6d1d52629e8fcc5bce735f71ce23f0cb1",
+    "public/sw.js": "51e90d1090983b8a24658559be1fe8e88c40f3221dd6aa3af6be60c2d23e0414",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "0bc92c358ffed86243307551ada6d4a422864c39093380288390ccb61219d6b3",
+    "scripts/planner-capacity-browser-check.mjs": "081ea6134d820eb10a27aa1c4ba33c0cd05df18ade8ecd25797eacb478d060ce"
+  },
+  "currentSourceHashes": {
+    "public/app.js": "5121f0dc5394f9dce72dae52d8dbe0e79e1b6a9083c15940bc9e43fa627fc607",
+    "public/i18n.mjs": "139bfdf9b238c0f68d5fdd96b73902bc107f684842c90aca38b91b703f6227f7",
+    "public/locations.mjs": "a38c217641dfe75d1821b2b93a6d44971fe23912f282bb5d0eafd3c2f80f97c5",
+    "public/live-planner.mjs": "cc16054eb6494ff508574741dbb70ce5bbd8ac4f742723c081b0b489e60c506f",
+    "public/trip-source-preparation-ui.mjs": "2e19c9f4ff3d526ff42cf1979e3a81d80c827c1faa1fa2783abc273bad2bb2cf",
+    "public/trip-source-preparation-i18n.mjs": "0f0f15b8f4b584e7b0d11ad5c24609117963f7c10956eebeab035e181ddac54b",
+    "public/live-i18n.mjs": "1a34d18fd0ea045f2bd2e61d915d3d64e22efb9981ee6c1af5576c621d9209ec",
+    "public/planner-response.mjs": "910b6ec6425243f41c4ae96f29effe5da55fff24bfb9446a4b78597149ae443e",
+    "public/stay-source-preparation.mjs": "e5b941bd8a510615e0d750b966955113cab2e4d7ff2121972277d3a91a018be6",
+    "public/meal-source-preparation.mjs": "57da8bbb7766ef77d10fc99577ef75923e33580bd16c1a72425977a182b1b2e9",
+    "public/energy-source-preparation.mjs": "0a99f8f22aeec2ffb6cefd0e4b406d8ea44f7c6e89b532927c28faebb88963be",
+    "public/easy-fuel-drafts.mjs": "335555eafc7fdc424dd6eec2e9060d800b1cd4568ff3eca02c77365d2b7bd561",
+    "public/easy-ev-drafts.mjs": "a1f71b356320067d01b30172f9ada5db670f3b392813861e6d4ca43be3b0e4d5",
+    "public/easy-joint-drafts.mjs": "caec1e0059df36c8a6776eeb6e8b8ad6d1d52629e8fcc5bce735f71ce23f0cb1",
+    "public/sw.js": "51e90d1090983b8a24658559be1fe8e88c40f3221dd6aa3af6be60c2d23e0414",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "0bc92c358ffed86243307551ada6d4a422864c39093380288390ccb61219d6b3",
+    "scripts/planner-capacity-browser-check.mjs": "081ea6134d820eb10a27aa1c4ba33c0cd05df18ade8ecd25797eacb478d060ce"
+  },
+  "statusText": "Options ready to review",
+  "body": "Plan your journey\nmiloroute\n.\nFR\n1\nA\nB\n+\n⌖\n\nSome map tiles are unavailable. Pins and roads remain visible.\n\n© IGN / Géoplateforme · Routes © OpenStreetMap contributors\nYour trip\nYour road ahead\nSave trip\nDestination\nTEST ONLY — Allées provençales, Montélimar\n\nPlanned arrival · 6 Oct 2026, 15:30\nNot a live ETA · trip time zone · Europe/Paris\n\n0 / 1 reached\nNavigate to next stop\nReached this stop\nWhole itinerary & road preview\nSources & estimates\nRoad option 1\n5h 00m\n160 km · estimated driving\nFastest estimate\nCosts unconfirmed\nYour road, with room to pause\n\n1 minimum driving day · Driving time ÷ daily limit · stops unplanned\n\nroad distance\n160 km\nestimated driving\n5h 00m\nStays\nUnconfirmed\nTolls / Energy consumed\nUnconfirmed\n\nNo stays or energy stops scheduled yet.\n\nProvider response: 2026-10-04T22:02:26.374Z · OSRM · FOSSGIS reference server ↗\n\nYour journey\nFull journey\n\nEstimated timing · no live traffic · Europe/Paris\n\nRecheck trip\nEdit trip\nEdit timing\nTue 6 Oct\nStart · 10:30\nTEST ONLY — Place Bellecour, Lyon\n5h 00 · 160 km\nDestination · 15:30\nTEST ONLY — Allées provençales, Montélimar\nTiming & sources\nStops\n1 pause to plan\n0/8\nCheck energy & timing\nStarting energy and driving history are trip-specific.\nFind stops for this trip\nStays, meals and energy in one search.\nTrip timing\nEstimated arrival · 6 Oct, 15:30\nMeals along the way\n1 · Europe/Paris\nMeal preferences\n\nAll meal windows use\nEurope/Paris\n\nLunch\n6 Oct 2026 · 12:00–14:00\n\nA food stop is still needed\n\nFind food along this leg\nExplore meal window\nChoose a food stop\n\nTiming fit only · food, access, hours and cost unconfirmed.\n\nFood near your stops\nFood along your meal window\nLunch · 6 Oct 2026\n12:00 · 2\n12:45 · 2\n13:30 · 2\n\n2 · Reported food places\n\nUp to three estimated areas · limited coverage\n\nLunch · 6 Oct 2026\n12:00–14:00 · Europe/Paris\n\nEstimated search area · 12:45\n\nApproximate search area\n\nMeal time · 30 min · Approximate position · entrance unverified\n\nSearch area\n0.5 km\n1 km\n2 km\nFind food options\nExplore meal window\n\nReported food places\n\nTEST ONLY — Sample 1 Restaurant\nRestaurant · 0.1 km · Straight-line distance\n\nTEST ONLY — 20 food avenue\n\nMapped point · entrance unverified\n\nDietary suitability unconfirmed · Rating unconfirmed\n\nHours unconfirmed\nGoogle details\nShow place\nCall\nGoogle reviews\nReview & compare detourOpenStreetMap source ↗\nTEST ONLY — Sample 1 Cafe\nCafé · 0.1 km · Straight-line distance\n\nTEST ONLY — 21 food avenue\n\nBuilding/area centre · entrance unverified\n\nDietary suitability unconfirmed · Rating unconfirmed\n\nHours unconfirmed\nGoogle details\nShow place\nGoogle reviews\nReview & compare detourOpenStreetMap source ↗\n\nLimited coverage · other places may exist\n\nExternal search · check the exact venue\n\n© OpenStreetMap contributors · ODbL\n\nPosition estimated from provider step times. Arrival, detour, opening, access, food and cost remain unconfirmed.\n\nAdd trip expenses\nWhole party · whole trip\n\nAdditional to fuel, stays, tolls and stop extras.\n\nEnergy & range\nYour tank, your assumptions\nCompare roads & stays\n0/3\nDriving costs\nEUR\nConsumption\nL/100km\nEnergy price\n€/L\nValue of time\n€/h\nExtra minutes\nmin\nToll departure time · local\nToll payment\nCard / cash\nToll tag\n\nEditable consumption assumption and your energy price. Times come from the road preview.\n\nEstimate\nStay options\n—\nDay trip options\nKeep your stops. Compare energy choices.\n\nCheck vehicle and departure energy, driving history and timing first.\n\nCheck vehicle & timing\nFind trip options\n\nTrip changed. Choose again.\n\nSelected energy choices · no hotel search\n\nStay a little longer\nConfirm directly\n\nPilot listings · route access and prices unconfirmed.\n\nCompare stays on this road\nStay shortlist · 0/3\nProperty photo unavailable\nProperty image · Hôtel Le Clos ↗\nHôtel Le Clos\n\nMontagny-lès-Beaune\n\nPrice & room availability unconfirmed\nCharging listed · confirm access\nDetails\nCompare this stay\nCall\nWebsite\nFind reviews on Google Maps\n\nRating unavailable · External search · check the exact venue. Ratings are not imported.\n\nProperty photo unavailable\nProperty image · Les Négociants ↗\nLes Négociants\n\nValence\n\nPrice & room availability unconfirmed\nDetails\nCompare this stay\nCall\nWebsite\nFind reviews on Google Maps\n\nRating unavailable · External search · check the exact venue. Ratings are not imported.\n\nProperty photo unavailable\nProperty image · Privilège Hôtel Eurociel ↗\nPrivilège Hôtel Eurociel\n\nMontpellier\n\nPrivilège Hôtel Eurociel\nPrice & room availability unconfirmed\nCharging listed · confirm access\nDetails\nCompare this stay\nCall\nWebsite\nFind reviews on Google Maps\n\nRating unavailable · External search · check the exact venue. Ratings are not imported.\n\nProperty photo unavailable\nHôtel La Résidence\n\nNarbonne\n\nPrice & room availability unconfirmed\nDetails\nCompare this stay\nCall\nWebsite\nFind reviews on Google Maps\n\nRating unavailable · External search · check the exact venue. Ratings are not imported.\n\nMy trip\nExplore\nSaved\nFind your stops\nTEST ONLY — Place Bellecour, Lyon\nTEST ONLY — Allées provençales, Montélimar\n\n2 · 2026-10-06\n\nMeals\n6 options · Options ready to review\nReview food options\n\nReview choices and assumptions before trip assessment.\n\nOptions ready to review\n\nCheck trip inputs\nCancel\n\nBounded search · no booking\n\nSources & limits"
+}

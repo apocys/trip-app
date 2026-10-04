@@ -1,0 +1,847 @@
+{
+  "status": "pass",
+  "scope": "TEST ONLY actual served six-window basic Apply/Save with synthetic suppliers, real Overpass adapter and private registries; no providers/GPS/booking/native/deployment",
+  "checks": [
+    {
+      "name": "Actual two-night intake has six dated meal obligations",
+      "result": "pass",
+      "evidence": "27-hour synthetic road, three nine-hour driving days, explicit dated departures and lunch+dinner; ordinary basic planner, no energy session invented."
+    },
+    {
+      "name": "One actual adapter fetch covers all six windows and eighteen samples",
+      "result": "pass",
+      "evidence": "Real restaurant queryMany parses eighteen count-framed groups; complete private window/area DTOs remain intact, no per-window HTTP fallback or source omission."
+    },
+    {
+      "name": "Strict assessment retains all eight stops before deliberate Apply",
+      "result": "pass",
+      "evidence": "Six planned meal intents and two sourced stays retain order, source clocks and explicit location review; all meals qualify before application."
+    },
+    {
+      "name": "Actual Apply and Save preserve complete meals without transport authority",
+      "result": "pass",
+      "evidence": "Eight unique ordered stops and six dated meal intents survive the real collectors and local Save; no attempt nonce or operation token persisted."
+    }
+  ],
+  "screenshots": [
+    "meal-batch-six-window-en-390.png",
+    "meal-batch-six-window-fr-320.png"
+  ],
+  "gps": 0,
+  "errors": [],
+  "counts": {
+    "windows": 6,
+    "areas": 18,
+    "supplierAttempts": 1,
+    "cacheHits": 0
+  },
+  "upstreamAttempts": 1,
+  "requests": [
+    {
+      "path": "/api/geocode",
+      "body": null,
+      "operation": null
+    },
+    {
+      "path": "/api/geocode",
+      "body": null,
+      "operation": null
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        }
+      },
+      "operation": null
+    },
+    {
+      "path": "/api/trip-stops",
+      "body": {
+        "quoteToken": "7cILZq21CpyD9SDaf9YI7uU642nGeAwz",
+        "routeId": "test-only-fuel-road-1",
+        "maxDailyDrivingHours": 9,
+        "departureDate": "2026-10-06"
+      },
+      "operation": null
+    },
+    {
+      "path": "/api/planning-operations",
+      "body": {
+        "root": {
+          "quoteToken": "7cILZq21CpyD9SDaf9YI7uU642nGeAwz",
+          "routeId": "test-only-fuel-road-1"
+        },
+        "binding": {
+          "settings": {
+            "routeId": "paris-barcelona",
+            "origin": "Paris",
+            "destination": "Barcelona",
+            "departureDate": "2026-10-06",
+            "dataMode": "demo",
+            "party": {
+              "adults": 2,
+              "children": 0,
+              "rooms": 1
+            },
+            "vehicle": {
+              "kind": "petrol",
+              "consumptionPer100": 6.5,
+              "fuelPriceCentsPerUnit": 190,
+              "startingEnergyPercent": 80
+            },
+            "preferences": {
+              "totalBudgetCents": 50000,
+              "maxDailyDrivingHours": 9,
+              "maxContinuousDrivingMinutes": 120,
+              "overnightBudgetCents": 14000,
+              "foodPreferences": [],
+              "requiredAmenities": [],
+              "requireEvCharging": false
+            },
+            "selectedStays": []
+          },
+          "schedule": {
+            "version": 1,
+            "timeZone": "Europe/Paris",
+            "departureTime": "10:30",
+            "stops": []
+          },
+          "energyDraft": {
+            "capacity": "",
+            "initial": "",
+            "reserve": "",
+            "consumption": "",
+            "minimum": "",
+            "timeValue": "",
+            "maxExtra": "",
+            "inventoryPrice": "",
+            "mode": "equal-inventory",
+            "joint": false,
+            "priorContinuous": "",
+            "priorDaily": "",
+            "minimumBreak": "15",
+            "minimumOvernight": "480",
+            "destinationWindow": {
+              "required": false,
+              "earliest": "",
+              "latest": "",
+              "allowWait": false,
+              "open": false
+            },
+            "stops": []
+          },
+          "mealsPolicy": {
+            "version": 1,
+            "minimumMinutes": 45,
+            "lunch": {
+              "mode": "suggest",
+              "start": "13:00",
+              "end": "15:00"
+            },
+            "dinner": {
+              "mode": "suggest",
+              "start": "16:00",
+              "end": "18:30"
+            }
+          },
+          "guestNationality": "FR",
+          "childAges": [],
+          "nightDepartures": [
+            {
+              "anchorToken": "CCsp4jS4awh37zCoByUV8q7-9P2R7QZc",
+              "nextDepartureTime": "10:30"
+            },
+            {
+              "anchorToken": "bnvh9uKEmAmy_UTyYal9Q8WMFF7CUdlv",
+              "nextDepartureTime": "10:30"
+            }
+          ],
+          "options": {
+            "tripMeals": {
+              "version": 1,
+              "meals": []
+            },
+            "generate": true,
+            "stays": true,
+            "energy": false,
+            "meals": true,
+            "fuelPlan": false,
+            "evPlan": false,
+            "fuelGrade": "E10",
+            "chargingFilters": {
+              "connector": "any",
+              "minPowerKw": 0
+            },
+            "fuelDeclaration": null,
+            "evDeclaration": null,
+            "nightDeclarations": null
+          }
+        },
+        "attemptId": "9gS5NLA4Dumz7Xq4Fbwt95yXOFC42fiY"
+      },
+      "operation": null
+    },
+    {
+      "path": "/api/hotels/search",
+      "body": {
+        "anchorToken": "CCsp4jS4awh37zCoByUV8q7-9P2R7QZc",
+        "checkin": "2026-10-06",
+        "checkout": "2026-10-07",
+        "adults": 2,
+        "rooms": 1,
+        "children": [],
+        "guestNationality": "FR"
+      },
+      "operation": "ddDCdUATF633upOS9C5z-AFxXH7l82am"
+    },
+    {
+      "path": "/api/hotels/search",
+      "body": {
+        "anchorToken": "bnvh9uKEmAmy_UTyYal9Q8WMFF7CUdlv",
+        "checkin": "2026-10-07",
+        "checkout": "2026-10-08",
+        "adults": 2,
+        "rooms": 1,
+        "children": [],
+        "guestNationality": "FR"
+      },
+      "operation": "ddDCdUATF633upOS9C5z-AFxXH7l82am"
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Night 1 Garden",
+            "coordinates": [
+              4.86,
+              45.3
+            ]
+          },
+          {
+            "label": "TEST ONLY — Night 2 Garden",
+            "coordinates": [
+              4.86,
+              44.9
+            ]
+          }
+        ]
+      },
+      "operation": "ddDCdUATF633upOS9C5z-AFxXH7l82am"
+    },
+    {
+      "path": "/api/meal-corridor/batch",
+      "body": {
+        "quoteToken": "g7hrHt2rJXkoReYjOQ4Aw0GuyzFx8x6x",
+        "routeId": "test-only-fuel-road-2",
+        "context": {
+          "departureDate": "2026-10-06",
+          "schedule": {
+            "version": 1,
+            "timeZone": "Europe/Paris",
+            "departureTime": "10:30",
+            "stops": [
+              {
+                "stopId": "journey-stay-99f7e1cc-6ef2-4048-a087-382112e2889f",
+                "breakMinutes": null,
+                "nextDepartureLocal": "2026-10-07T10:30"
+              },
+              {
+                "stopId": "journey-stay-032fdd79-daf0-4103-94b8-fba3e698f234",
+                "breakMinutes": null,
+                "nextDepartureLocal": "2026-10-08T10:30"
+              }
+            ]
+          },
+          "stops": [
+            {
+              "id": "journey-stay-99f7e1cc-6ef2-4048-a087-382112e2889f",
+              "point": {
+                "label": "TEST ONLY — Night 1 Garden",
+                "coordinates": [
+                  4.86,
+                  45.3
+                ]
+              },
+              "kind": "stay",
+              "reservation": "planned",
+              "checkin": "2026-10-06",
+              "checkout": "2026-10-07",
+              "phone": "+33123456780",
+              "sourceUrl": "https://docs.liteapi.travel/reference/get_data-hotel",
+              "party": {
+                "adults": 2,
+                "children": 0,
+                "rooms": 1
+              }
+            },
+            {
+              "id": "journey-stay-032fdd79-daf0-4103-94b8-fba3e698f234",
+              "point": {
+                "label": "TEST ONLY — Night 2 Garden",
+                "coordinates": [
+                  4.86,
+                  44.9
+                ]
+              },
+              "kind": "stay",
+              "reservation": "planned",
+              "checkin": "2026-10-07",
+              "checkout": "2026-10-08",
+              "phone": "+33123456782",
+              "sourceUrl": "https://docs.liteapi.travel/reference/get_data-hotel",
+              "party": {
+                "adults": 2,
+                "children": 0,
+                "rooms": 1
+              }
+            }
+          ],
+          "mealPreferences": {
+            "version": 1,
+            "minimumMinutes": 45,
+            "lunch": {
+              "mode": "suggest",
+              "start": "13:00",
+              "end": "15:00"
+            },
+            "dinner": {
+              "mode": "suggest",
+              "start": "16:00",
+              "end": "18:30"
+            }
+          }
+        },
+        "meals": {
+          "version": 1,
+          "meals": []
+        },
+        "radiusMeters": 1000
+      },
+      "operation": "ddDCdUATF633upOS9C5z-AFxXH7l82am"
+    },
+    {
+      "path": "/api/route",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Sample Cafe 184843090-1 · 1 Sample food street",
+            "coordinates": [
+              4.842490317213237,
+              45.63512162915801
+            ]
+          },
+          {
+            "label": "TEST ONLY — Sample Cafe 184851500-1 · 1 Sample food street",
+            "coordinates": [
+              4.850597587144532,
+              45.48045505590391
+            ]
+          },
+          {
+            "label": "TEST ONLY — Night 1 Garden",
+            "coordinates": [
+              4.86,
+              45.3
+            ]
+          },
+          {
+            "label": "TEST ONLY — Sample Cafe 184861500-1 · 1 Sample food street",
+            "coordinates": [
+              4.859999999999999,
+              45.13334333333333
+            ]
+          },
+          {
+            "label": "TEST ONLY — Sample Cafe 184861200-1 · 1 Sample food street",
+            "coordinates": [
+              4.859999999999999,
+              44.97778777777777
+            ]
+          },
+          {
+            "label": "TEST ONLY — Night 2 Garden",
+            "coordinates": [
+              4.86,
+              44.9
+            ]
+          },
+          {
+            "label": "TEST ONLY — Sample Cafe 184814310-1 · 1 Sample food street",
+            "coordinates": [
+              4.814008937205109,
+              44.757939506848146
+            ]
+          },
+          {
+            "label": "TEST ONLY — Sample Cafe 184771290-1 · 1 Sample food street",
+            "coordinates": [
+              4.771287548462092,
+              44.62532380498052
+            ]
+          }
+        ]
+      },
+      "operation": "ddDCdUATF633upOS9C5z-AFxXH7l82am"
+    },
+    {
+      "path": "/api/itinerary-comparison",
+      "body": {
+        "mode": "roads-stays",
+        "candidates": [
+          {
+            "id": "easy-3850742e-0140-4aae-bed0-971f915bbe87",
+            "journey": {
+              "road": {
+                "quoteToken": "Lr242P-MUXDaKYtpOLPZlELl2YUQC27Y",
+                "routeId": "test-only-fuel-road-3"
+              },
+              "context": {
+                "departureDate": "2026-10-06",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "10:30",
+                  "stops": [
+                    {
+                      "stopId": "easy-meal-b97288f1-1fcb-4e9e-bc1c-17056db65d79",
+                      "breakMinutes": 45,
+                      "nextDepartureLocal": null
+                    },
+                    {
+                      "stopId": "easy-meal-2f42f2f4-c806-40ed-a2f6-d928bffa9668",
+                      "breakMinutes": 45,
+                      "nextDepartureLocal": null
+                    },
+                    {
+                      "stopId": "journey-stay-99f7e1cc-6ef2-4048-a087-382112e2889f",
+                      "breakMinutes": null,
+                      "nextDepartureLocal": "2026-10-07T10:30"
+                    },
+                    {
+                      "stopId": "easy-meal-f986ba0c-e86f-4ced-884e-1e09ebb73e6a",
+                      "breakMinutes": 45,
+                      "nextDepartureLocal": null
+                    },
+                    {
+                      "stopId": "easy-meal-eafc5773-d74b-4532-853c-400a2f12a4b2",
+                      "breakMinutes": 45,
+                      "nextDepartureLocal": null
+                    },
+                    {
+                      "stopId": "journey-stay-032fdd79-daf0-4103-94b8-fba3e698f234",
+                      "breakMinutes": null,
+                      "nextDepartureLocal": "2026-10-08T10:30"
+                    },
+                    {
+                      "stopId": "easy-meal-2b00e33c-be2d-4776-b079-927004c74d22",
+                      "breakMinutes": 45,
+                      "nextDepartureLocal": null
+                    },
+                    {
+                      "stopId": "easy-meal-53160ee1-d7c9-4deb-98d5-49be78c2a79d",
+                      "breakMinutes": 45,
+                      "nextDepartureLocal": null
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 2,
+                  "children": 0,
+                  "rooms": 1
+                },
+                "stops": [
+                  {
+                    "id": "easy-meal-b97288f1-1fcb-4e9e-bc1c-17056db65d79",
+                    "point": {
+                      "label": "TEST ONLY — Sample Cafe 184843090-1 · 1 Sample food street",
+                      "coordinates": [
+                        4.842490317213237,
+                        45.63512162915801
+                      ]
+                    },
+                    "kind": "break",
+                    "reservation": "planned",
+                    "checkin": null,
+                    "checkout": null,
+                    "phone": "+33123456789",
+                    "sourceUrl": "https://www.openstreetmap.org/node/184843091",
+                    "party": null
+                  },
+                  {
+                    "id": "easy-meal-2f42f2f4-c806-40ed-a2f6-d928bffa9668",
+                    "point": {
+                      "label": "TEST ONLY — Sample Cafe 184851500-1 · 1 Sample food street",
+                      "coordinates": [
+                        4.850597587144532,
+                        45.48045505590391
+                      ]
+                    },
+                    "kind": "break",
+                    "reservation": "planned",
+                    "checkin": null,
+                    "checkout": null,
+                    "phone": "+33123456789",
+                    "sourceUrl": "https://www.openstreetmap.org/node/184851501",
+                    "party": null
+                  },
+                  {
+                    "id": "journey-stay-99f7e1cc-6ef2-4048-a087-382112e2889f",
+                    "point": {
+                      "label": "TEST ONLY — Night 1 Garden",
+                      "coordinates": [
+                        4.86,
+                        45.3
+                      ]
+                    },
+                    "kind": "stay",
+                    "reservation": "planned",
+                    "checkin": "2026-10-06",
+                    "checkout": "2026-10-07",
+                    "phone": "+33123456780",
+                    "sourceUrl": "https://docs.liteapi.travel/reference/get_data-hotel",
+                    "party": {
+                      "adults": 2,
+                      "children": 0,
+                      "rooms": 1
+                    }
+                  },
+                  {
+                    "id": "easy-meal-f986ba0c-e86f-4ced-884e-1e09ebb73e6a",
+                    "point": {
+                      "label": "TEST ONLY — Sample Cafe 184861500-1 · 1 Sample food street",
+                      "coordinates": [
+                        4.859999999999999,
+                        45.13334333333333
+                      ]
+                    },
+                    "kind": "break",
+                    "reservation": "planned",
+                    "checkin": null,
+                    "checkout": null,
+                    "phone": "+33123456789",
+                    "sourceUrl": "https://www.openstreetmap.org/node/184861501",
+                    "party": null
+                  },
+                  {
+                    "id": "easy-meal-eafc5773-d74b-4532-853c-400a2f12a4b2",
+                    "point": {
+                      "label": "TEST ONLY — Sample Cafe 184861200-1 · 1 Sample food street",
+                      "coordinates": [
+                        4.859999999999999,
+                        44.97778777777777
+                      ]
+                    },
+                    "kind": "break",
+                    "reservation": "planned",
+                    "checkin": null,
+                    "checkout": null,
+                    "phone": "+33123456789",
+                    "sourceUrl": "https://www.openstreetmap.org/node/184861201",
+                    "party": null
+                  },
+                  {
+                    "id": "journey-stay-032fdd79-daf0-4103-94b8-fba3e698f234",
+                    "point": {
+                      "label": "TEST ONLY — Night 2 Garden",
+                      "coordinates": [
+                        4.86,
+                        44.9
+                      ]
+                    },
+                    "kind": "stay",
+                    "reservation": "planned",
+                    "checkin": "2026-10-07",
+                    "checkout": "2026-10-08",
+                    "phone": "+33123456782",
+                    "sourceUrl": "https://docs.liteapi.travel/reference/get_data-hotel",
+                    "party": {
+                      "adults": 2,
+                      "children": 0,
+                      "rooms": 1
+                    }
+                  },
+                  {
+                    "id": "easy-meal-2b00e33c-be2d-4776-b079-927004c74d22",
+                    "point": {
+                      "label": "TEST ONLY — Sample Cafe 184814310-1 · 1 Sample food street",
+                      "coordinates": [
+                        4.814008937205109,
+                        44.757939506848146
+                      ]
+                    },
+                    "kind": "break",
+                    "reservation": "planned",
+                    "checkin": null,
+                    "checkout": null,
+                    "phone": "+33123456789",
+                    "sourceUrl": "https://www.openstreetmap.org/node/184814311",
+                    "party": null
+                  },
+                  {
+                    "id": "easy-meal-53160ee1-d7c9-4deb-98d5-49be78c2a79d",
+                    "point": {
+                      "label": "TEST ONLY — Sample Cafe 184771290-1 · 1 Sample food street",
+                      "coordinates": [
+                        4.771287548462092,
+                        44.62532380498052
+                      ]
+                    },
+                    "kind": "break",
+                    "reservation": "planned",
+                    "checkin": null,
+                    "checkout": null,
+                    "phone": "+33123456789",
+                    "sourceUrl": "https://www.openstreetmap.org/node/184771291",
+                    "party": null
+                  }
+                ],
+                "totalBudgetCents": 50000,
+                "meals": {
+                  "version": 1,
+                  "meals": [
+                    {
+                      "stopId": "easy-meal-b97288f1-1fcb-4e9e-bc1c-17056db65d79",
+                      "point": {
+                        "label": "TEST ONLY — Sample Cafe 184843090-1 · 1 Sample food street",
+                        "coordinates": [
+                          4.842490317213237,
+                          45.63512162915801
+                        ]
+                      },
+                      "intent": {
+                        "meal": "lunch",
+                        "localDate": "2026-10-06",
+                        "timeZone": "Europe/Paris",
+                        "start": "13:00",
+                        "end": "15:00",
+                        "minimumMinutes": 45
+                      }
+                    },
+                    {
+                      "stopId": "easy-meal-2f42f2f4-c806-40ed-a2f6-d928bffa9668",
+                      "point": {
+                        "label": "TEST ONLY — Sample Cafe 184851500-1 · 1 Sample food street",
+                        "coordinates": [
+                          4.850597587144532,
+                          45.48045505590391
+                        ]
+                      },
+                      "intent": {
+                        "meal": "dinner",
+                        "localDate": "2026-10-06",
+                        "timeZone": "Europe/Paris",
+                        "start": "16:00",
+                        "end": "18:30",
+                        "minimumMinutes": 45
+                      }
+                    },
+                    {
+                      "stopId": "easy-meal-f986ba0c-e86f-4ced-884e-1e09ebb73e6a",
+                      "point": {
+                        "label": "TEST ONLY — Sample Cafe 184861500-1 · 1 Sample food street",
+                        "coordinates": [
+                          4.859999999999999,
+                          45.13334333333333
+                        ]
+                      },
+                      "intent": {
+                        "meal": "lunch",
+                        "localDate": "2026-10-07",
+                        "timeZone": "Europe/Paris",
+                        "start": "13:00",
+                        "end": "15:00",
+                        "minimumMinutes": 45
+                      }
+                    },
+                    {
+                      "stopId": "easy-meal-eafc5773-d74b-4532-853c-400a2f12a4b2",
+                      "point": {
+                        "label": "TEST ONLY — Sample Cafe 184861200-1 · 1 Sample food street",
+                        "coordinates": [
+                          4.859999999999999,
+                          44.97778777777777
+                        ]
+                      },
+                      "intent": {
+                        "meal": "dinner",
+                        "localDate": "2026-10-07",
+                        "timeZone": "Europe/Paris",
+                        "start": "16:00",
+                        "end": "18:30",
+                        "minimumMinutes": 45
+                      }
+                    },
+                    {
+                      "stopId": "easy-meal-2b00e33c-be2d-4776-b079-927004c74d22",
+                      "point": {
+                        "label": "TEST ONLY — Sample Cafe 184814310-1 · 1 Sample food street",
+                        "coordinates": [
+                          4.814008937205109,
+                          44.757939506848146
+                        ]
+                      },
+                      "intent": {
+                        "meal": "lunch",
+                        "localDate": "2026-10-08",
+                        "timeZone": "Europe/Paris",
+                        "start": "13:00",
+                        "end": "15:00",
+                        "minimumMinutes": 45
+                      }
+                    },
+                    {
+                      "stopId": "easy-meal-53160ee1-d7c9-4deb-98d5-49be78c2a79d",
+                      "point": {
+                        "label": "TEST ONLY — Sample Cafe 184771290-1 · 1 Sample food street",
+                        "coordinates": [
+                          4.771287548462092,
+                          44.62532380498052
+                        ]
+                      },
+                      "intent": {
+                        "meal": "dinner",
+                        "localDate": "2026-10-08",
+                        "timeZone": "Europe/Paris",
+                        "start": "16:00",
+                        "end": "18:30",
+                        "minimumMinutes": 45
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "stays": [
+              {
+                "stopId": "journey-stay-99f7e1cc-6ef2-4048-a087-382112e2889f",
+                "quote": {
+                  "quoteToken": "pg1kNvwddGR-aESOOZrDPpzyTawEvb5d",
+                  "hotelId": "test-only-joint-night-0-hotel-0",
+                  "offerId": "test-only-joint-offer-0-0",
+                  "childAges": [],
+                  "guestNationality": "FR"
+                }
+              },
+              {
+                "stopId": "journey-stay-032fdd79-daf0-4103-94b8-fba3e698f234",
+                "quote": {
+                  "quoteToken": "oinSy09Vilt9ceibBGtpCPAwnbxUPox3",
+                  "hotelId": "test-only-joint-night-1-hotel-0",
+                  "offerId": "test-only-joint-offer-1-0",
+                  "childAges": [],
+                  "guestNationality": "FR"
+                }
+              }
+            ],
+            "tolls": "unknown"
+          }
+        ]
+      },
+      "operation": "ddDCdUATF633upOS9C5z-AFxXH7l82am"
+    },
+    {
+      "path": "/api/planning-operations/retire",
+      "body": {},
+      "operation": "ddDCdUATF633upOS9C5z-AFxXH7l82am"
+    },
+    {
+      "path": "/api/trip-stops",
+      "body": {
+        "quoteToken": "Lr242P-MUXDaKYtpOLPZlELl2YUQC27Y",
+        "routeId": "test-only-fuel-road-3",
+        "maxDailyDrivingHours": 9,
+        "departureDate": "2026-10-06"
+      },
+      "operation": null
+    }
+  ],
+  "sourceHashes": {
+    "scripts/meal-batch-browser-check.mjs": "6ba145b54bba1b6f3409b962b4926c941304afc45d97c8434df0b26db964b451",
+    "scripts/fixtures/trip-source-preparation-e2e.mjs": "a4f1d437631808f9e9074dd303934bc80bb2a1047e6cf716a6571e7f9b246292",
+    "public/app.js": "5121f0dc5394f9dce72dae52d8dbe0e79e1b6a9083c15940bc9e43fa627fc607",
+    "public/sw.js": "51e90d1090983b8a24658559be1fe8e88c40f3221dd6aa3af6be60c2d23e0414",
+    "public/easy-trip-drafts.mjs": "300cb288494cf7b5aec80b413df019187a3c597eadbc9e286684f7a1de6d7804",
+    "public/easy-hotel-drafts.mjs": "5de4448642b426d6b640aa21d0bb42f9365265f2ed20cf0d0c5511a74355228c",
+    "public/easy-joint-drafts.mjs": "caec1e0059df36c8a6776eeb6e8b8ad6d1d52629e8fcc5bce735f71ce23f0cb1",
+    "public/trip-source-preparation-ui.mjs": "2e19c9f4ff3d526ff42cf1979e3a81d80c827c1faa1fa2783abc273bad2bb2cf",
+    "public/planning-operation-request.mjs": "1de7a1d3fd2658d7801a0bb8ae9ec451f0c675cd4d21415cec5e06ff9d60fde8",
+    "public/meal-source-preparation.mjs": "57da8bbb7766ef77d10fc99577ef75923e33580bd16c1a72425977a182b1b2e9",
+    "public/trip-meals.mjs": "d600ecf5482a73072e7fcda8e5a63884ed1ae7ff6e743eaa569d766f282caf6b",
+    "server/app.mjs": "03ee0ddc0185651a448d42c93c9b80833a2a635a2e69fb3f1ac62d9ec412aad2",
+    "server/planning-operations.mjs": "9345c0aadcd4f85860d04c494c8ad8813e2769b4e2e2a6285a9aa3a9d27d5ee8",
+    "server/live-trip.mjs": "847660c62770f4997e9eaf216a433e07c2a0904df4f61bdd69a2f47aefa4e60e",
+    "server/meal-corridor.mjs": "e424bd945c49be714ecaf30088e95481e8b63b6350d298a2dcf896a471ba939b",
+    "server/meal-timetable.mjs": "acfe28ef2e568cd3028557ac6b1789c9134dabeff98adf0cd72a3b5b0b7ecd21",
+    "server/meal-road-search.mjs": "3eb02593e0c542b95029361bf2d830caad082c714dcd12186e7d01cf9ac22140",
+    "server/restaurants.mjs": "372e45e208f7e72c8468b75d723f3a2e39203518cd624c1671171a1d34f1abb1",
+    "server/provider-budget.mjs": "0a5a26b22247c365a7b74ef95632f61ef2d7ddb567d46a280cf58f6573fc46ae",
+    "server/itinerary-comparison.mjs": "3bdc0e801948093f63965c6568066e2730a3940f53213bd657483ee02a93b0fe"
+  },
+  "verifiedSourceHashes": {
+    "scripts/meal-batch-browser-check.mjs": "6ba145b54bba1b6f3409b962b4926c941304afc45d97c8434df0b26db964b451",
+    "scripts/fixtures/trip-source-preparation-e2e.mjs": "a4f1d437631808f9e9074dd303934bc80bb2a1047e6cf716a6571e7f9b246292",
+    "public/app.js": "5121f0dc5394f9dce72dae52d8dbe0e79e1b6a9083c15940bc9e43fa627fc607",
+    "public/sw.js": "51e90d1090983b8a24658559be1fe8e88c40f3221dd6aa3af6be60c2d23e0414",
+    "public/easy-trip-drafts.mjs": "300cb288494cf7b5aec80b413df019187a3c597eadbc9e286684f7a1de6d7804",
+    "public/easy-hotel-drafts.mjs": "5de4448642b426d6b640aa21d0bb42f9365265f2ed20cf0d0c5511a74355228c",
+    "public/easy-joint-drafts.mjs": "caec1e0059df36c8a6776eeb6e8b8ad6d1d52629e8fcc5bce735f71ce23f0cb1",
+    "public/trip-source-preparation-ui.mjs": "2e19c9f4ff3d526ff42cf1979e3a81d80c827c1faa1fa2783abc273bad2bb2cf",
+    "public/planning-operation-request.mjs": "1de7a1d3fd2658d7801a0bb8ae9ec451f0c675cd4d21415cec5e06ff9d60fde8",
+    "public/meal-source-preparation.mjs": "57da8bbb7766ef77d10fc99577ef75923e33580bd16c1a72425977a182b1b2e9",
+    "public/trip-meals.mjs": "d600ecf5482a73072e7fcda8e5a63884ed1ae7ff6e743eaa569d766f282caf6b",
+    "server/app.mjs": "03ee0ddc0185651a448d42c93c9b80833a2a635a2e69fb3f1ac62d9ec412aad2",
+    "server/planning-operations.mjs": "9345c0aadcd4f85860d04c494c8ad8813e2769b4e2e2a6285a9aa3a9d27d5ee8",
+    "server/live-trip.mjs": "847660c62770f4997e9eaf216a433e07c2a0904df4f61bdd69a2f47aefa4e60e",
+    "server/meal-corridor.mjs": "e424bd945c49be714ecaf30088e95481e8b63b6350d298a2dcf896a471ba939b",
+    "server/meal-timetable.mjs": "acfe28ef2e568cd3028557ac6b1789c9134dabeff98adf0cd72a3b5b0b7ecd21",
+    "server/meal-road-search.mjs": "3eb02593e0c542b95029361bf2d830caad082c714dcd12186e7d01cf9ac22140",
+    "server/restaurants.mjs": "372e45e208f7e72c8468b75d723f3a2e39203518cd624c1671171a1d34f1abb1",
+    "server/provider-budget.mjs": "0a5a26b22247c365a7b74ef95632f61ef2d7ddb567d46a280cf58f6573fc46ae",
+    "server/itinerary-comparison.mjs": "3bdc0e801948093f63965c6568066e2730a3940f53213bd657483ee02a93b0fe"
+  },
+  "externalResourcesBlocked": [
+    "data.geopf.fr"
+  ]
+}

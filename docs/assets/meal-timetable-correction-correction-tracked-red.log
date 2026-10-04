@@ -1,0 +1,262 @@
+TAP version 13
+# Subtest: correction proposal first missing Generate prerequisite is persistent and Fix is reachable · en
+not ok 1 - correction proposal first missing Generate prerequisite is persistent and Fix is reachable · en
+  ---
+  duration_ms: 73.849458
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:538:35'
+  failureType: 'testCodeFailure'
+  error: 'a disabled Generate explains the first missing declaration before submission'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:539:225)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: correction proposal first missing Generate prerequisite is persistent and Fix is reachable · fr
+not ok 2 - correction proposal first missing Generate prerequisite is persistent and Fix is reachable · fr
+  ---
+  duration_ms: 9.328959
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:538:35'
+  failureType: 'testCodeFailure'
+  error: 'a disabled Generate explains the first missing declaration before submission'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:539:225)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: correction proposal Review/reopen preserves raw night and nationality while destroying authority
+not ok 3 - correction proposal Review/reopen preserves raw night and nationality while destroying authority
+  ---
+  duration_ms: 18.705416
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:541:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'FR' !== 'BE'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'BE'
+  actual: 'FR'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:543:120)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: correction proposal incompatible cancel never restores declarations
+ok 4 - correction proposal incompatible cancel never restores declarations
+  ---
+  duration_ms: 9.65725
+  type: 'test'
+  ...
+# Subtest: correction proposal incompatible other-trip never restores declarations
+ok 5 - correction proposal incompatible other-trip never restores declarations
+  ---
+  duration_ms: 6.645417
+  type: 'test'
+  ...
+# Subtest: correction proposal incompatible changed-night never restores declarations
+ok 6 - correction proposal incompatible changed-night never restores declarations
+  ---
+  duration_ms: 7.153958
+  type: 'test'
+  ...
+# Subtest: correction proposal incompatible changed-party never restores declarations
+ok 7 - correction proposal incompatible changed-party never restores declarations
+  ---
+  duration_ms: 9.593083
+  type: 'test'
+  ...
+# Subtest: correction proposal compatible refill declarations survive Review/reopen
+not ok 8 - correction proposal compatible refill declarations survive Review/reopen
+  ---
+  duration_ms: 9.778041
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:552:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:554:116)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: correction proposal first timing blocker directs the exact schedule correction without source work
+not ok 9 - correction proposal first timing blocker directs the exact schedule correction without source work
+  ---
+  duration_ms: 14.595708
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:556:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(h.dialog.querySelector('[data-source-blocker]'))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:557:100)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: correction proposal EV declaration continuation honors changed profile false
+not ok 10 - correction proposal EV declaration continuation honors changed profile false
+  ---
+  duration_ms: 4.955542
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:563:35'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:564:573)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: correction proposal EV declaration continuation honors changed profile true
+ok 11 - correction proposal EV declaration continuation honors changed profile true
+  ---
+  duration_ms: 4.466708
+  type: 'test'
+  ...
+# Subtest: correction proposal detached state is consumed once; subsequent Cancel clears it
+not ok 12 - correction proposal detached state is consumed once; subsequent Cancel clears it
+  ---
+  duration_ms: 8.334
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:566:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'FR' !== 'BE'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'BE'
+  actual: 'FR'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:567:227)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: correction proposal pure review remains reachable for offline and restores no expired authority
+not ok 13 - correction proposal pure review remains reachable for offline and restores no expired authority
+  ---
+  duration_ms: 25.354166
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:569:45'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(h.dialog.querySelector('[data-source-review="inputs"]'))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:570:160)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: correction proposal pure review remains reachable for expired and restores no expired authority
+not ok 14 - correction proposal pure review remains reachable for expired and restores no expired authority
+  ---
+  duration_ms: 21.349583
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:569:45'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(h.dialog.querySelector('[data-source-review="inputs"]'))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:570:160)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: correction proposal Escape discards detached declarations exactly like Cancel
+ok 15 - correction proposal Escape discards detached declarations exactly like Cancel
+  ---
+  duration_ms: 6.459041
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 6
+# fail 9
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 321.652458

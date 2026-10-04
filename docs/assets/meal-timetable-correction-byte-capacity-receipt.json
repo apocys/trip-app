@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "createdAt": "2026-10-04T21:24:35.383482+00:00",
+  "scope": "actual restaurant adapter and private meal registry byte-boundary acceptance only",
+  "head": "4672476a6f32bcaefedf45415fdade770c6dce4d",
+  "ownedFile": "tests/meal-timetable.test.mjs",
+  "ownedFileHash": "94c865da43ed83dc9b608f23377cd7f9bc520548e2043cdb998f9aabeecea35a",
+  "caps": {
+    "mealEntries": 100,
+    "mealBytes": 524288,
+    "supplierResponseBytes": 131072,
+    "unchanged": true
+  },
+  "fixture": {
+    "validThreeDayContext": true,
+    "windows": 6,
+    "areasPerOwner": 18,
+    "venuesPerArea": 8,
+    "venuesPerPublishedOwner": 144,
+    "provider": "actual createRestaurantProvider with synthetic bounded Overpass JSON and count delimiters",
+    "privateRows": "Only actual issueCorridors/searchMany output; no fabricated or directly inserted private row",
+    "clock": "Injected original provider and family clocks; elapsed11seconds conserves79second original family remaining"
+  },
+  "observed": {
+    "publishedOwners": 2,
+    "issuedAreas": 54,
+    "supplierBodyBytes": [
+      99645,
+      96442,
+      96444,
+      22159,
+      22140
+    ],
+    "physicalAttempts": 5,
+    "deniedFamilySpent": 2,
+    "remainingMs": 79000,
+    "originalExpiry": "2026-10-03T08:15:00.000Z"
+  },
+  "verified": [
+    "Two144-venue manifests publish; third owner base18areas issue, its full listing replacement rejects PLANNER_CAPACITY at54entries before100-entry cap.",
+    "All18representative points per successful owner retain original selection-proof expiry and foreign ownership isolation after both failed full listing publications.",
+    "Warm rejected publication spends zero; genuine bounded providerLRU eviction causes mixed warm/cold query and completed fetch remains spent when listing publication is denied.",
+    "Denied new-radius area issuance rejects before supplier work, preserving the existing issued selector tokens.",
+    "A smaller one-area source publication succeeds after rejection; subsequent denied full publication preserves that proof and publishes none of the other17representative points.",
+    "Total5physical supplier attempts stay counted; original owner spent1, second owner0, denied owner2; persistent-cap behavior outside this real family fixture not claimed."
+  ],
+  "verification": {
+    "related": {
+      "command": "node --test tests/meal-timetable.test.mjs tests/meal-fallback-pacing.test.mjs tests/meal-corridor.test.mjs tests/meal-work-hints.test.mjs tests/restaurant-batch.test.mjs tests/ticket-capacity.test.mjs",
+      "exitCode": 0,
+      "tests": 99,
+      "timetableTests": 19,
+      "existingTimetableTestsPreserved": 18
+    },
+    "typecheck": {
+      "command": "TYPECHECK_TSC=/opt/homebrew/lib/node_modules/openclaw/node_modules/typescript/lib/tsc.js TYPECHECK_TYPE_ROOTS=/opt/homebrew/lib/node_modules/openclaw/node_modules/@types /Users/apocys/.SentinelOS/node/bin/node scripts/typecheck.mjs",
+      "exitCode": 0
+    },
+    "negativeControl": {
+      "command": "python3 work/meal-batch/byte-capacity/replay-no-byte-admission-control.py; node --test --test-name-pattern=private512KiB work/meal-batch/byte-capacity/no-byte-admission-control/tests/meal-timetable.test.mjs",
+      "exitCode": 1,
+      "pass": 0,
+      "fail": 1,
+      "mutation": "ignored copied ticket-capacity.mjs bypasses only byte publication gate, preserving declared512KiB and100entry cap",
+      "observedFailure": "four ready owners incorrectly publish despite byte boundary",
+      "historicalRedClaim": false
+    },
+    "lint": {
+      "command": "node scripts/check.mjs",
+      "exitCode": 1,
+      "limitation": "Shared frontend shell drift; no shell refresh within this test-only scope"
+    },
+    "diffCheck": {
+      "command": "git diff --check",
+      "exitCode": 0
+    }
+  },
+  "evidenceHashes": {
+    "work/meal-batch/byte-capacity/diff-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/meal-batch/byte-capacity/fifth.log": "919ca63e58a5b0af533f28ebb433cb66b7c7417425ec84e4c83386efb5df4574",
+    "work/meal-batch/byte-capacity/first.log": "f1c81d7e6739b9d288a3f521801ab0fb57ff56b1dbd90ef9a2899c0471288441",
+    "work/meal-batch/byte-capacity/fourth.log": "79f4813fc5387f61bf5b5d97112a315282f0fbaca17a550d709388f07a1323d6",
+    "work/meal-batch/byte-capacity/green-final.log": "17a1a2fcf5bf88057ad369da0b9f0113305c5510a58aaab4cd0b97e699d73a3d",
+    "work/meal-batch/byte-capacity/green.log": "ab8faa2ed5948941735cda7cf3ef4559caf02d3e5a594a190f0083e77035ecfd",
+    "work/meal-batch/byte-capacity/lint.log": "ff001f2f5699924102782ff08098ab6643839be323979a34b376bc252085aab9",
+    "work/meal-batch/byte-capacity/no-byte-admission-control-red-final.log": "8ac6c5c7ee124ddbd2b28cb20d7d566c61ba9ed317a13a7035a383ca5cf6abca",
+    "work/meal-batch/byte-capacity/no-byte-admission-control-red.log": "c64d3841c5ab371858c05b1c9e10a20672848da4d2b79e935b31e3865d7e5683",
+    "work/meal-batch/byte-capacity/related-green-final.log": "8a2327ef75acb329d1d45e0a0125ca5c70982dc7c64c5e1a4d8ac9f4b0a1a855",
+    "work/meal-batch/byte-capacity/related-green.log": "01e6362efff8ad1263b85b357731d26187ee6fae3e4bffd9600b3fc8d9ff8537",
+    "work/meal-batch/byte-capacity/second.log": "663ac16dfdd9d74cc726abee43318e7da85423dd27fbef5ffff6d3756b3a5958",
+    "work/meal-batch/byte-capacity/third.log": "089a3dbb4d67ec0b0b31d7481d2927b0c57094cacbfba2314b7dc11c2d5379d4",
+    "work/meal-batch/byte-capacity/typecheck-final.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/meal-batch/byte-capacity/typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "sourceSnapshotHashes": {
+    "work/meal-batch/byte-capacity/meal-road-search-final.mjs": "3eb02593e0c542b95029361bf2d830caad082c714dcd12186e7d01cf9ac22140",
+    "work/meal-batch/byte-capacity/meal-timetable.test-final.mjs": "94c865da43ed83dc9b608f23377cd7f9bc520548e2043cdb998f9aabeecea35a",
+    "work/meal-batch/byte-capacity/restaurants-final.mjs": "372e45e208f7e72c8468b75d723f3a2e39203518cd624c1671171a1d34f1abb1",
+    "work/meal-batch/byte-capacity/ticket-capacity-final.mjs": "6f816e159c0152d6edaa38e96c054153f68cd63493af529dddeb4e4995d8ffce"
+  },
+  "notClaimed": [
+    "No new runtime fix",
+    "No live provider,device,productionor full composition acceptance",
+    "No fresh full release gate in this lane",
+    "Not a measured V8heap bound"
+  ]
+}

@@ -1,0 +1,606 @@
+TAP version 13
+# Subtest: bounded meal corridor uses three private timed samples with two-second query spacing
+ok 1 - bounded meal corridor uses three private timed samples with two-second query spacing
+  ---
+  duration_ms: 70.07675
+  type: 'test'
+  ...
+# Subtest: private area issuance is detached from returned coordinates and context and never calls providers
+ok 2 - private area issuance is detached from returned coordinates and context and never calls providers
+  ---
+  duration_ms: 2.408334
+  type: 'test'
+  ...
+# Subtest: strict meal corridor input rejects free queries and forged source context before provider calls
+ok 3 - strict meal corridor input rejects free queries and forged source context before provider calls
+  ---
+  duration_ms: 0.623584
+  type: 'test'
+  ...
+# Subtest: unavailable guidance and expired road cannot consume restaurant queries
+ok 4 - unavailable guidance and expired road cannot consume restaurant queries
+  ---
+  duration_ms: 0.483583
+  type: 'test'
+  ...
+# Subtest: partial failures preserve independent source groups and never retry a busy or unavailable sample
+ok 5 - partial failures preserve independent source groups and never retry a busy or unavailable sample
+  ---
+  duration_ms: 6.735458
+  type: 'test'
+  ...
+# Subtest: disabled or exhausted source stops later samples instead of searching or retrying them
+ok 6 - disabled or exhausted source stops later samples instead of searching or retrying them
+  ---
+  duration_ms: 2.895292
+  type: 'test'
+  ...
+# Subtest: all searched empty areas report no-data with limited coverage rather than a complete venue universe
+ok 7 - all searched empty areas report no-data with limited coverage rather than a complete venue universe
+  ---
+  duration_ms: 1.344583
+  type: 'test'
+  ...
+# Subtest: original road and listing deadlines are retained across sampled queries
+ok 8 - original road and listing deadlines are retained across sampled queries
+  ---
+  duration_ms: 1.863375
+  type: 'test'
+  ...
+# Subtest: abort during a held source returns promptly and prevents every later query
+ok 9 - abort during a held source returns promptly and prevents every later query
+  ---
+  duration_ms: 3.791833
+  type: 'test'
+  ...
+# Subtest: a road expiring during a held source discards prior results and stops future queries
+ok 10 - a road expiring during a held source discards prior results and stops future queries
+  ---
+  duration_ms: 0.942583
+  type: 'test'
+  ...
+# Subtest: cancelling the spacing wait prevents dispatch of the next planned sample
+ok 11 - cancelling the spacing wait prevents dispatch of the next planned sample
+  ---
+  duration_ms: 0.795125
+  type: 'test'
+  ...
+# Subtest: the bounded deadline releases a held search and never continues later samples
+ok 12 - the bounded deadline releases a held search and never continues later samples
+  ---
+  duration_ms: 17.245875
+  type: 'test'
+  ...
+# Subtest: a successful source row cannot renew the original wall-clock hard deadline
+ok 13 - a successful source row cannot renew the original wall-clock hard deadline
+  ---
+  duration_ms: 1.337042
+  type: 'test'
+  ...
+# Subtest: independent service factories share an active lane and return busy without queueing
+ok 14 - independent service factories share an active lane and return busy without queueing
+  ---
+  duration_ms: 0.800541
+  type: 'test'
+  ...
+# Subtest: client sampled reply guard rejects altered timing source area tokens counts and completeness claims
+ok 15 - client sampled reply guard rejects altered timing source area tokens counts and completeness claims
+  ---
+  duration_ms: 4.518916
+  type: 'test'
+  ...
+# Subtest: partial client evidence cannot be promoted to complete or used with altered failed-group provenance
+ok 16 - partial client evidence cannot be promoted to complete or used with altered failed-group provenance
+  ---
+  duration_ms: 2.040375
+  type: 'test'
+  ...
+# Subtest: HTTP sampled meal endpoint validates scope and spaces actual source queries by at least two seconds
+ok 17 - HTTP sampled meal endpoint validates scope and spaces actual source queries by at least two seconds
+  ---
+  duration_ms: 4037.356041
+  type: 'test'
+  ...
+# Subtest: meal corridor spaces source calls after asynchronous validation overhead
+ok 18 - meal corridor spaces source calls after asynchronous validation overhead
+  ---
+  duration_ms: 1.426125
+  type: 'test'
+  ...
+# Subtest: query-only batch and single calls preserve two-second cold admission across one shared lane
+ok 19 - query-only batch and single calls preserve two-second cold admission across one shared lane
+  ---
+  duration_ms: 89.675666
+  type: 'test'
+  ...
+# Subtest: unknown capability intervals remain finite and conservatively at least two seconds
+ok 20 - unknown capability intervals remain finite and conservatively at least two seconds
+  ---
+  duration_ms: 12.395791
+  type: 'test'
+  ...
+# Subtest: shared initial fallback cooldown counts toward remaining-lifetime preflight before supplier dispatch
+ok 21 - shared initial fallback cooldown counts toward remaining-lifetime preflight before supplier dispatch
+  ---
+  duration_ms: 2.851667
+  type: 'test'
+  ...
+# Subtest: failed dispatched fallback work releases physical occupancy but preserves its conservative end cooldown
+ok 22 - failed dispatched fallback work releases physical occupancy but preserves its conservative end cooldown
+  ---
+  duration_ms: 1.510792
+  type: 'test'
+  ...
+# Subtest: cancellation before dispatch or during shared cooldown cannot send a new query or move its end time
+ok 23 - cancellation before dispatch or during shared cooldown cannot send a new query or move its end time
+  ---
+  duration_ms: 3.228
+  type: 'test'
+  ...
+# Subtest: unknown held work remains physically busy after logical cancellation and cooldown begins on physical completion
+ok 24 - unknown held work remains physically busy after logical cancellation and cooldown begins on physical completion
+  ---
+  duration_ms: 5.696917
+  type: 'test'
+  ...
+# Subtest: actual hinted cache and join paths stay fast despite conservative fallback history
+ok 25 - actual hinted cache and join paths stay fast despite conservative fallback history
+  ---
+  duration_ms: 5.190208
+  type: 'test'
+  ...
+# Subtest: six required dated windows preserve eighteen samples under default twelve-attempt family; warm repetition spends nothing
+ok 26 - six required dated windows preserve eighteen samples under default twelve-attempt family; warm repetition spends nothing
+  ---
+  duration_ms: 208.569041
+  type: 'test'
+  ...
+# Subtest: required windows beyond six and known stop overflow reject before supplier work
+ok 27 - required windows beyond six and known stop overflow reject before supplier work
+  ---
+  duration_ms: 62.984917
+  type: 'test'
+  ...
+# Subtest: complete cold work cannot start with exhausted conserved family, while warm all-area reuse can
+ok 28 - complete cold work cannot start with exhausted conserved family, while warm all-area reuse can
+  ---
+  duration_ms: 28.696458
+  type: 'test'
+  ...
+# Subtest: meal area publication is all-or-nothing when complete manifest exceeds ticket capacity
+ok 29 - meal area publication is all-or-nothing when complete manifest exceeds ticket capacity
+  ---
+  duration_ms: 68.592542
+  type: 'test'
+  ...
+# Subtest: batch rejects foreign input fields, reordered context stops and cancelled authority without queries
+ok 30 - batch rejects foreign input fields, reordered context stops and cancelled authority without queries
+  ---
+  duration_ms: 0.366708
+  type: 'test'
+  ...
+# Subtest: held uncooperative batch cannot keep logical search alive after deadline or cancellation
+ok 31 - held uncooperative batch cannot keep logical search alive after deadline or cancellation
+  ---
+  duration_ms: 53.323459
+  type: 'test'
+  ...
+# Subtest: all discovered choices remain visible while only exact chosen source points gain family authority
+ok 32 - all discovered choices remain visible while only exact chosen source points gain family authority
+  ---
+  duration_ms: 13.077583
+  type: 'test'
+  ...
+# Subtest: actual HTTP requires captured operation and meal declarations; returns all six current windows in one adapter attempt
+ok 33 - actual HTTP requires captured operation and meal declarations; returns all six current windows in one adapter attempt
+  ---
+  duration_ms: 59.0125
+  type: 'test'
+  ...
+# Subtest: 144 untruncated choices fit discovery without consuming128 point slots; foreign caller and rejected route cannot promote them
+ok 34 - 144 untruncated choices fit discovery without consuming128 point slots; foreign caller and rejected route cannot promote them
+  ---
+  duration_ms: 13.861167
+  type: 'test'
+  ...
+# Subtest: warm private selection proof keeps its original shorter listing deadline
+ok 35 - warm private selection proof keeps its original shorter listing deadline
+  ---
+  duration_ms: 14.564125
+  type: 'test'
+  ...
+# Subtest: repeated owned meal manifests reuse exact authority and leave capacity for another principal
+ok 36 - repeated owned meal manifests reuse exact authority and leave capacity for another principal
+  ---
+  duration_ms: 36.976291
+  type: 'test'
+  ...
+# Subtest: reused meal authority keeps original clocks and distinguishes radius and normalized context
+ok 37 - reused meal authority keeps original clocks and distinguishes radius and normalized context
+  ---
+  duration_ms: 42.774875
+  type: 'test'
+  ...
+# Subtest: owned warm batches preserve first source proof and other travellers after repeated Generate
+ok 38 - owned warm batches preserve first source proof and other travellers after repeated Generate
+  ---
+  duration_ms: 111.250833
+  type: 'test'
+  ...
+# Subtest: changed same-token road clocks cannot renew previously issued owned meal authority
+ok 39 - changed same-token road clocks cannot renew previously issued owned meal authority
+  ---
+  duration_ms: 17.74225
+  type: 'test'
+  ...
+# Subtest: owned reuse succeeds at full registry capacity without evicting a live traveller
+ok 40 - owned reuse succeeds at full registry capacity without evicting a live traveller
+  ---
+  duration_ms: 89.685417
+  type: 'test'
+  ...
+# Subtest: retired search nonce reuses owned evidence without restoring original spend or lifetime
+ok 41 - retired search nonce reuses owned evidence without restoring original spend or lifetime
+  ---
+  duration_ms: 15.788916
+  type: 'test'
+  ...
+# Subtest: mixed reusable and new owned areas fit atomically or leave every remaining slot untouched
+ok 42 - mixed reusable and new owned areas fit atomically or leave every remaining slot untouched
+  ---
+  duration_ms: 122.581666
+  type: 'test'
+  ...
+# Subtest: failed actual adapter work reuses issued areas without inventing a venue proof or refunding spend
+ok 43 - failed actual adapter work reuses issued areas without inventing a venue proof or refunding spend
+  ---
+  duration_ms: 17.255125
+  type: 'test'
+  ...
+# Subtest: valid bounded supplier listings hit the private512KiB byte limit atomically while previous source proofs and committed spend survive
+ok 44 - valid bounded supplier listings hit the private512KiB byte limit atomically while previous source proofs and committed spend survive
+  ---
+  duration_ms: 116.764
+  type: 'test'
+  ...
+# {"publishedOwners":2,"issuedAreas":54,"supplierBodyBytes":[99645,96442,96444,22159,22140],"physicalAttempts":5,"deniedFamilySpent":2,"remainingMs":79000,"originalExpiry":"2026-10-03T08:15:00.000Z"}
+# Subtest: restaurant work hints validate exact queries and observe cache expiry without calls or mutations
+ok 45 - restaurant work hints validate exact queries and observe cache expiry without calls or mutations
+  ---
+  duration_ms: 17.109208
+  type: 'test'
+  ...
+# Subtest: an advancing clock keeps hint expiry on the original observation while cache eligibility stays unchanged
+ok 46 - an advancing clock keeps hint expiry on the original observation while cache eligibility stays unchanged
+  ---
+  duration_ms: 0.665333
+  type: 'test'
+  ...
+# Subtest: live same-key work is joinable but an aborted physical drainer remains busy until drained
+ok 47 - live same-key work is joinable but an aborted physical drainer remains busy until drained
+  ---
+  duration_ms: 0.76125
+  type: 'test'
+  ...
+# Subtest: private meal area work hints validate road authority and retain original source expiry
+ok 48 - private meal area work hints validate road authority and retain original source expiry
+  ---
+  duration_ms: 61.953584
+  type: 'test'
+  ...
+# Subtest: actual cold meal starts stay paced while valid cached corridor rows add no padding or expiry
+ok 49 - actual cold meal starts stay paced while valid cached corridor rows add no padding or expiry
+  ---
+  duration_ms: 3.96775
+  type: 'test'
+  ...
+# Subtest: mixed cached and cold meal areas wait only for the next supplier admission
+ok 50 - mixed cached and cold meal areas wait only for the next supplier admission
+  ---
+  duration_ms: 3.341917
+  type: 'test'
+  ...
+# Subtest: slow source responses consume start spacing without extending the original twenty-five second corridor cap
+ok 51 - slow source responses consume start spacing without extending the original twenty-five second corridor cap
+  ---
+  duration_ms: 2.401084
+  type: 'test'
+  ...
+# Subtest: pure work hints and a warm query never reserve a supplier attempt or an exhausted allowance
+ok 52 - pure work hints and a warm query never reserve a supplier attempt or an exhausted allowance
+  ---
+  duration_ms: 0.462417
+  type: 'test'
+  ...
+# Subtest: legacy providers retain the existing spacing fallback even when their returned rows are cached
+ok 53 - legacy providers retain the existing spacing fallback even when their returned rows are cached
+  ---
+  duration_ms: 2.008459
+  type: 'test'
+  ...
+# Subtest: work hints cannot bypass the shared corridor lane or typed cancellation and late-cache guards
+ok 54 - work hints cannot bypass the shared corridor lane or typed cancellation and late-cache guards
+  ---
+  duration_ms: 1.293958
+  type: 'test'
+  ...
+# Subtest: real runtime keeps cold supplier starts two seconds apart and repeated cache rows finish without padding
+ok 55 - real runtime keeps cold supplier starts two seconds apart and repeated cache rows finish without padding
+  ---
+  duration_ms: 4006.262708
+  type: 'test'
+  ...
+# Subtest: eighteen cold areas form one bounded named-set/count request with per-input original data
+ok 56 - eighteen cold areas form one bounded named-set/count request with per-input original data
+  ---
+  duration_ms: 23.088417
+  type: 'test'
+  ...
+# Subtest: exact duplicate keys deduplicate cold work, preserve caller order and detach duplicated cache records
+ok 57 - exact duplicate keys deduplicate cold work, preserve caller order and detach duplicated cache records
+  ---
+  duration_ms: 2.916916
+  type: 'test'
+  ...
+# Subtest: mixed warm and cold areas query only cold keys without renewing warm observations
+ok 58 - mixed warm and cold areas query only cold keys without renewing warm observations
+  ---
+  duration_ms: 1.042875
+  type: 'test'
+  ...
+# Subtest: batch hints are pure, exact, bounded and preserve original source expiry
+ok 59 - batch hints are pure, exact, bounded and preserve original source expiry
+  ---
+  duration_ms: 0.496291
+  type: 'test'
+  ...
+# Subtest: batch validation rejects sparse, extra, overflow and malformed inputs before all effects
+ok 60 - batch validation rejects sparse, extra, overflow and malformed inputs before all effects
+  ---
+  duration_ms: 0.576958
+  type: 'test'
+  ...
+# Subtest: framed per-area dense counts expose truncation and prevent one dense area hiding another
+ok 61 - framed per-area dense counts expose truncation and prevent one dense area hiding another
+  ---
+  duration_ms: 3.506792
+  type: 'test'
+  ...
+# Subtest: Overpass optional zero-area counts and mixed node/way/relation groups retain real identities
+ok 62 - Overpass optional zero-area counts and mixed node/way/relation groups retain real identities
+  ---
+  duration_ms: 1.3935
+  type: 'test'
+  ...
+# Subtest: duplicate OSM identities within a frame reject publication while overlap across frames remains valid
+ok 63 - duplicate OSM identities within a frame reject publication while overlap across frames remains valid
+  ---
+  duration_ms: 0.580209
+  type: 'test'
+  ...
+# Subtest: malformed group counts, missing delimiters, partial/trailing frames and remarks publish no cold caches
+    # Subtest: invalid framing 0
+    ok 1 - invalid framing 0
+      ---
+      duration_ms: 0.349667
+      type: 'test'
+      ...
+    # Subtest: invalid framing 1
+    ok 2 - invalid framing 1
+      ---
+      duration_ms: 0.285958
+      type: 'test'
+      ...
+    # Subtest: invalid framing 2
+    ok 3 - invalid framing 2
+      ---
+      duration_ms: 0.208583
+      type: 'test'
+      ...
+    # Subtest: invalid framing 3
+    ok 4 - invalid framing 3
+      ---
+      duration_ms: 0.185208
+      type: 'test'
+      ...
+    # Subtest: invalid framing 4
+    ok 5 - invalid framing 4
+      ---
+      duration_ms: 0.181667
+      type: 'test'
+      ...
+    # Subtest: invalid framing 5
+    ok 6 - invalid framing 5
+      ---
+      duration_ms: 0.205125
+      type: 'test'
+      ...
+    # Subtest: invalid framing 6
+    ok 7 - invalid framing 6
+      ---
+      duration_ms: 0.189125
+      type: 'test'
+      ...
+    # Subtest: invalid framing 7
+    ok 8 - invalid framing 7
+      ---
+      duration_ms: 0.722625
+      type: 'test'
+      ...
+    # Subtest: invalid framing 8
+    ok 9 - invalid framing 8
+      ---
+      duration_ms: 0.28925
+      type: 'test'
+      ...
+    # Subtest: invalid framing 9
+    ok 10 - invalid framing 9
+      ---
+      duration_ms: 0.246958
+      type: 'test'
+      ...
+    # Subtest: invalid framing 10
+    ok 11 - invalid framing 10
+      ---
+      duration_ms: 0.183709
+      type: 'test'
+      ...
+    # Subtest: invalid framing 11
+    ok 12 - invalid framing 11
+      ---
+      duration_ms: 0.176042
+      type: 'test'
+      ...
+    # Subtest: invalid framing 12
+    ok 13 - invalid framing 12
+      ---
+      duration_ms: 0.166167
+      type: 'test'
+      ...
+    1..13
+ok 64 - malformed group counts, missing delimiters, partial/trailing frames and remarks publish no cold caches
+  ---
+  duration_ms: 4.062666
+  type: 'test'
+  ...
+# Subtest: byte ceiling and local attempt exhaustion retain spent attempts and avoid partial cache publication
+ok 65 - byte ceiling and local attempt exhaustion retain spent attempts and avoid partial cache publication
+  ---
+  duration_ms: 0.645042
+  type: 'test'
+  ...
+# Subtest: same canonical cold batch coalesces across input order and independently cancelled subscribers
+ok 66 - same canonical cold batch coalesces across input order and independently cancelled subscribers
+  ---
+  duration_ms: 0.682834
+  type: 'test'
+  ...
+# Subtest: cancelled stubborn batch remains busy until physical drain and never publishes its late response
+ok 67 - cancelled stubborn batch remains busy until physical drain and never publishes its late response
+  ---
+  duration_ms: 0.404417
+  type: 'test'
+  ...
+# Subtest: warm snapshots expire while waiting for cold batch and cannot be returned as fresh
+ok 68 - warm snapshots expire while waiting for cold batch and cannot be returned as fresh
+  ---
+  duration_ms: 0.662375
+  type: 'test'
+  ...
+# Subtest: one actual family permit and durable production reservation cover eighteen areas; warm reuse spends zero
+ok 69 - one actual family permit and durable production reservation cover eighteen areas; warm reuse spends zero
+  ---
+  duration_ms: 50.382833
+  type: 'test'
+  ...
+# Subtest: disabled batch emits per-input disabled rows without supplier or admission activity
+ok 70 - disabled batch emits per-input disabled rows without supplier or admission activity
+  ---
+  duration_ms: 0.213791
+  type: 'test'
+  ...
+# Subtest: route count capacity rejects new authority and preserves the first traveller at unchanged time
+ok 71 - route count capacity rejects new authority and preserves the first traveller at unchanged time
+  ---
+  duration_ms: 52.386792
+  type: 'test'
+  ...
+# Subtest: candidate search cannot silently self-evict its earlier route tickets
+ok 72 - candidate search cannot silently self-evict its earlier route tickets
+  ---
+  duration_ms: 46.916875
+  type: 'test'
+  ...
+# Subtest: expired route pruning admits a new observed road without renewing an old ticket
+ok 73 - expired route pruning admits a new observed road without renewing an old ticket
+  ---
+  duration_ms: 46.156625
+  type: 'test'
+  ...
+# Subtest: anchor overflow preserves the first anchor and multi-anchor failure publishes none
+ok 74 - anchor overflow preserves the first anchor and multi-anchor failure publishes none
+  ---
+  duration_ms: 28.155084
+  type: 'test'
+  ...
+# Subtest: hotel detail ticket admission rejects before another supplier call and keeps the old detail usable
+ok 75 - hotel detail ticket admission rejects before another supplier call and keeps the old detail usable
+  ---
+  duration_ms: 51.673084
+  type: 'test'
+  ...
+# Subtest: whole-stay quotes reject new admission rather than erase still-live supplier prices
+ok 76 - whole-stay quotes reject new admission rather than erase still-live supplier prices
+  ---
+  duration_ms: 0.954417
+  type: 'test'
+  ...
+# Subtest: charging discovery overflow preserves previous station authority
+ok 77 - charging discovery overflow preserves previous station authority
+  ---
+  duration_ms: 20.982
+  type: 'test'
+  ...
+# Subtest: fuel search admission preserves the original price selector
+ok 78 - fuel search admission preserves the original price selector
+  ---
+  duration_ms: 8.1305
+  type: 'test'
+  ...
+# Subtest: EV session admission preserves the original modeled evidence
+ok 79 - EV session admission preserves the original modeled evidence
+  ---
+  duration_ms: 14.324375
+  type: 'test'
+  ...
+# Subtest: meal corridor batches do not partially register or erase earlier meal-area authority
+ok 80 - meal corridor batches do not partially register or erase earlier meal-area authority
+  ---
+  duration_ms: 76.151917
+  type: 'test'
+  ...
+# Subtest: byte admission counts nested Map and UTF-8 evidence and rejects a whole oversized batch
+ok 81 - byte admission counts nested Map and UTF-8 evidence and rejects a whole oversized batch
+  ---
+  duration_ms: 0.50975
+  type: 'test'
+  ...
+# Subtest: byte budget is reclaimed only by expiration and mutable replacement cannot erase authority
+ok 82 - byte budget is reclaimed only by expiration and mutable replacement cannot erase authority
+  ---
+  duration_ms: 0.136292
+  type: 'test'
+  ...
+# Subtest: duplicate or existing keys cannot replace still-valid ticket authority during batch publication
+ok 83 - duplicate or existing keys cannot replace still-valid ticket authority during batch publication
+  ---
+  duration_ms: 0.076917
+  type: 'test'
+  ...
+# Subtest: route byte admission refuses an oversized snapshot while the old trip remains usable
+ok 84 - route byte admission refuses an oversized snapshot while the old trip remains usable
+  ---
+  duration_ms: 96.996208
+  type: 'test'
+  ...
+# Subtest: concurrent hotel searches recheck admission after their awaits and preserve both older authority and the admitted result
+ok 85 - concurrent hotel searches recheck admission after their awaits and preserve both older authority and the admitted result
+  ---
+  duration_ms: 63.473166
+  type: 'test'
+  ...
+# Subtest: public discovery preflight rejects full registries before callers dispatch another supplier request
+ok 86 - public discovery preflight rejects full registries before callers dispatch another supplier request
+  ---
+  duration_ms: 77.492292
+  type: 'test'
+  ...
+1..86
+# tests 99
+# suites 0
+# pass 99
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4241.701917

@@ -1,0 +1,23 @@
+PASS start phone layouts EN/FR320/390
+PASS results phone layouts EN/FR320/390
+PASS One-night source action returns current hotel and fuel choices
+PASS Fuel review opens existing unconfirmed source collector
+PASS Prepared hotel records are reused and reviewed in original night selector
+PASS Same-day energy preparation needs no hotel guest declarations
+PASS Two missing nights prepare both complete finite source pools
+PASS Child age remains required and bounded before any source call
+PASS Guest nationality is explicit even without children
+PASS EV directory sources do not invent arrival SOC, tariffs or compatible sessions
+PASS Confirmed stay survives preparation and only missing night is searched
+PASS Chosen energy source is never refreshed behind the user
+PASS Partial corridor remains explicit without a current planning ticket
+PASS Disabled stay provider does not conceal successful fuel preparation
+PASS Unsupported optimizer grade permits only explicit hotel preparation
+PASS Forged unsupported energy selection blocks every paid source stage
+PASS Cancel during a real hotel request revokes all later delivery
+PASS Budget edit during a real hotel request prevents late delivery
+PASS Offline during a real hotel request prevents late delivery
+PASS Original road deadline expires during a real hotel request
+PASS Cancel during real charging discovery revokes late delivery
+PASS Original hotel quote expiry during energy work revokes whole batch
+22 source preparation groups passed. /Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-S4AQq3/browser-sources

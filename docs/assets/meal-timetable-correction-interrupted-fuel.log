@@ -1,0 +1,28 @@
+PASS inputs EN/FR320/390 focus, overflow and44px targets
+PASS A no-refill baseline and two actual private fuel quantities with dated meals precede joint assessment
+PASS Actual final meal detour adds20km and at least1.2L versus registered fuel-only private sizing
+PASS Generated fuel and meal reviews preserve exact points and checked draft through intercepted popup without supplier/GPS queries
+PASS results EN/FR320/390 focus, overflow and44px targets
+PASS same-day exact Apply, service and source, timetable, save, map and ordered navigation
+PASS One new hotel precedes baseline and fuel variants with two correctly dated meals in each bounded alternative
+PASS hotel-results EN/FR320/390 focus, overflow and44px targets
+PASS hotel-fuel exact Apply, service and source, timetable, save, map and ordered navigation
+PASS mixed-groups-baseline EN/FR320/390 focus, overflow and44px targets
+PASS mixed-lunch-baseline exact Apply, zero energy offers, timetable, save, map and ordered navigation
+PASS Refill-shifted lunch preserves genuine separate zero-meal and lunch private groups without a cross-policy winner; exact baseline group Apply/save/navigation
+PASS mixed-groups-refill EN/FR320/390 focus, overflow and44px targets
+PASS mixed-lunch-refill exact Apply, service and source, timetable, save, map and ordered navigation
+PASS Refill-shifted lunch preserves genuine separate zero-meal and lunch private groups without a cross-policy winner; exact refill group Apply/save/navigation
+PASS Explicit 0 refill fee charged once against actual source price
+PASS Explicit 2.50 refill fee charged once against actual source price
+PASS A genuinely range-infeasible station is excluded while the baseline and independently successful station reach private assessment
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.screenshot: Target page, context or browser has been closed
+    at /Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/easy-fuel-drafts-browser-check.mjs:116:22 {
+  log: []
+}
+
+Node.js v22.23.1

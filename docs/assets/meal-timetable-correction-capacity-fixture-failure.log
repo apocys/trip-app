@@ -1,0 +1,44 @@
+PASS Road rate limit en preserves selected road and inputs without retry fanout
+PASS Preparation rate limit en preserves private declarations and explicit retry
+PASS Road rate limit fr preserves selected road and inputs without retry fanout
+PASS Preparation rate limit fr preserves private declarations and explicit retry
+PASS Road capacity en 320px preserves selected road and exact inputs
+PASS Preparation capacity en 320px preserves trip and retries successfully
+PASS Live hotel capacity en 320px keeps dates, guests and road available for retry
+PASS Easy generation route capacity en 320px preserves the original itinerary
+PASS Road capacity en 390px preserves selected road and exact inputs
+PASS Preparation capacity en 390px preserves trip and retries successfully
+PASS Live hotel capacity en 390px keeps dates, guests and road available for retry
+PASS Easy generation route capacity en 390px preserves the original itinerary
+PASS Road capacity fr 320px preserves selected road and exact inputs
+PASS Preparation capacity fr 320px preserves trip and retries successfully
+PASS Live hotel capacity fr 320px keeps dates, guests and road available for retry
+PASS Easy generation route capacity fr 320px preserves the original itinerary
+PASS Road capacity fr 390px preserves selected road and exact inputs
+PASS Preparation capacity fr 390px preserves trip and retries successfully
+PASS Live hotel capacity fr 390px keeps dates, guests and road available for retry
+PASS Easy generation route capacity fr 390px preserves the original itinerary
+PASS Preparation fuel capacity en has honest busy feedback and usable retry
+PASS Preparation charging capacity en has honest busy feedback and usable retry
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Capacity must be distinct from expired/incomplete: Options ready to review
++ actual - expected
+
++ 'Options ready to review'
+- 'Planning is busy. Try again shortly.'
+
+    at busy (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/planner-capacity-browser-check.mjs:29:120)
+    at async visibleStatus (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/planner-capacity-browser-check.mjs:36:40)
+    at async file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/planner-capacity-browser-check.mjs:52:309 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'Options ready to review',
+  expected: 'Planning is busy. Try again shortly.',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.1
