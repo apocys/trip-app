@@ -1,0 +1,90 @@
+{
+  "head": "e39e53ba422d2479748b67ae7ce7e6cba6db0a08",
+  "scope": [
+    "server/restaurants.mjs",
+    "tests/restaurant-batch.test.mjs"
+  ],
+  "supersedes": "receipt-before-duplicate.json preserves the prior 27-case source and evidence",
+  "checks": {
+    "initialMissingMethodsRed": {
+      "exit": 1,
+      "tests": 24,
+      "pass": 0,
+      "fail": 24
+    },
+    "preDuplicateFinalHeadBaselineRed": {
+      "exit": 1,
+      "tests": 27,
+      "pass": 0,
+      "fail": 27
+    },
+    "exactFinalDuplicateRegressionRed": {
+      "exit": 1,
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "expected": "unavailable",
+      "actual": "ready",
+      "baseline": "baseline-duplicate contains preserved pre-duplicate provider and exact current final tests"
+    },
+    "green": {
+      "exit": 0,
+      "tests": 28,
+      "pass": 28,
+      "fail": 0
+    },
+    "relatedIntegration": {
+      "exit": 0,
+      "tests": 82,
+      "pass": 82,
+      "fail": 0
+    },
+    "typecheck": {
+      "exit": 0
+    },
+    "lint": {
+      "exit": 0
+    },
+    "diffCheck": {
+      "exit": 0
+    }
+  },
+  "hashes": {
+    "server/restaurants.mjs": "372e45e208f7e72c8468b75d723f3a2e39203518cd624c1671171a1d34f1abb1",
+    "tests/restaurant-batch.test.mjs": "f8f3bf8a83afac586395e92d97194808ea5a6436501656b633bfb9d039d0df72",
+    "work/meal-batch/provider/receipt-before-duplicate.json": "4961a34b75e962154ca4791483ee079288a061f1bb8615278878c314db83f219",
+    "work/meal-batch/provider/typecheck-before-duplicate.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/meal-batch/provider/restaurant-batch-final.test.mjs": "f8f3bf8a83afac586395e92d97194808ea5a6436501656b633bfb9d039d0df72",
+    "work/meal-batch/provider/observed-request.json": "b0ec8422a48bdf59ff975f0a3e2eb14b6aecced9a54cc4ec44b56feaffa57502",
+    "work/meal-batch/provider/red.log": "dac14447c3e83d852d6834961ea541f7764a4f118027e9f83585705110fd4ae1",
+    "work/meal-batch/provider/lint.log": "077aefbe219837103a9d86c7f40d7336fe0d3ccc246d65a30201a3fb3dfeabe8",
+    "work/meal-batch/provider/red-duplicate.log": "00491e266dcdb6b9be1a3cd479268d48fa68a05021df2880e130bdfaa0a94618",
+    "work/meal-batch/provider/observation.json": "4a2152d04a3a5bce704923d0339a62897b347da8f9551b01bbf0b0620bd78f97",
+    "work/meal-batch/provider/red-duplicate-initial.log": "02107cbe020b1b7da29e7d311236325060ed4805a144f7a4c50c65f4bdac441f",
+    "work/meal-batch/provider/green-before-duplicate.log": "11a8abc32b75bf6e04248d1e27e1a983bd23b2caf6adedccefb76adea1d8ac1c",
+    "work/meal-batch/provider/green.log": "e909103e79cda5424e0ada5d215edd7476b575d8b3fff1eaf1fa2d58f4d1a338",
+    "work/meal-batch/provider/integration-before-duplicate.log": "4506eff2f95941584d887ffc3ddc109ba25c08f53b134da17f2639d1d944799b",
+    "work/meal-batch/provider/typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/meal-batch/provider/restaurants-final.mjs": "372e45e208f7e72c8468b75d723f3a2e39203518cd624c1671171a1d34f1abb1",
+    "work/meal-batch/provider/integration.log": "98a141cd405bb00765053e40439f92bfdb162e537be6c264b78654bc9961941f",
+    "work/meal-batch/provider/observation.mjs": "cc661d93c1d824951f09a1e5ea52dbb67a64baa19ff0209258317fa85dfa669a",
+    "work/meal-batch/provider/restaurant-batch-before-duplicate.test.mjs": "3cae15f2e2a3b7af49e94949f72116a939fc4f7f59742a400bc3c114dfcb13a0",
+    "work/meal-batch/provider/red-final.log": "5a6b87bd5b6a2e7cc71e2f78975e6ff7d42309970721d9736adf030fa6e84b62",
+    "work/meal-batch/provider/lint-command-missing-script.log": "9e5caac59324328125f6f1854a6968ae7e1b4b37642a2d9dba4c6dff0c02a99c",
+    "work/meal-batch/provider/observation.raw.log": "4a2152d04a3a5bce704923d0339a62897b347da8f9551b01bbf0b0620bd78f97",
+    "work/meal-batch/provider/red-optional-areas.log": "e01c3ffd059a4e631ed61b5744e59ad623998da3fe9dd4b0ca6a29d0fc3a8c22",
+    "work/meal-batch/provider/lint-before-duplicate.log": "ff001f2f5699924102782ff08098ab6643839be323979a34b376bc252085aab9",
+    "work/meal-batch/provider/restaurants-before-duplicate.mjs": "9a725dd8946952005da02a7ad8f4dc5651b66656bfa8e590cc43b44b1f448361",
+    "work/meal-batch/provider/observed-response.json": "14aa2879554aaa984a31387285b9e11b055acf47c00eae879bbf0e35da1a0804"
+  },
+  "referenceUrls": [
+    "https://wiki.openstreetmap.org/wiki/Overpass_API/Overpass_QL#out",
+    "https://github.com/drolbr/Overpass-API/blob/master/src/overpass_api/statements/print.cc#L702"
+  ],
+  "boundaries": [
+    "Duplicate type/id within each raw group now rejects the whole cold batch before publication. The same exact source row across two overlapping groups remains valid.",
+    "Synthetic suppliers with actual coalescer/planning allowance/private durable budget only; no live provider calls.",
+    "Supplier attempts mean logical shared participation; actual reservation owner remains authoritative.",
+    "No cap/deadline/cache-identity/source-freshness changes; parent owns orchestration and full/proxy acceptance."
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "checkedAt": "2026-10-04T20:18:45.735724+00:00",
+  "reviewScope": "Read-only working candidate review; documentation only. No authentic supplier, GPS, device or deployment acceptance.",
+  "baseRevision": "e39e53ba422d2479748b67ae7ce7e6cba6db0a08",
+  "candidateDirty": true,
+  "candidateGate": "fail",
+  "nodeTests": {
+    "tests": 2633,
+    "pass": 2633,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "passedBrowserSuites": 5,
+  "passedBrowserGroups": 82,
+  "mandatoryBrowserSuites": 25,
+  "matchedCandidateHashes": 605,
+  "candidateMismatches": [],
+  "matchedScopedHashes": 20,
+  "scopedMismatches": [],
+  "artifactLineage": [
+    {
+      "source": "work/release-gates/full-m74LAZ/release-verification.json",
+      "artifact": "docs/assets/working-review-2026-10-04-candidate-release-verification.json",
+      "sha256": "3b0d6805169137dd3fa6b13093a2fb77d4e61c5e448618927734015abc848a13",
+      "byteExact": true
+    },
+    {
+      "source": "work/release-gates/full-m74LAZ/browser-fuel.log",
+      "artifact": "docs/assets/working-review-2026-10-04-fuel-browser-failure.log",
+      "sha256": "fa7db749253d6eb9c47aa22ad46113548f68b5221536b74c24c2824e57cf022d",
+      "byteExact": true
+    },
+    {
+      "source": "work/meal-batch/wiring/served-final/meal-batch-browser-report.json",
+      "artifact": "docs/assets/working-review-2026-10-04-meal-batch-browser-report.json",
+      "sha256": "e350c20eeb95fb4a8ebaa247faec2879668a7e3ad977081595af1f93ecfc2ba9",
+      "byteExact": true
+    },
+    {
+      "source": "work/planning-proxy/verification.json",
+      "artifact": "docs/assets/working-review-2026-10-04-proxy-verification.json",
+      "sha256": "10e84e0e7d70be47a8a8893d87029b1b68a07ce57efca427024760db9317ecbb",
+      "byteExact": true
+    },
+    {
+      "source": "work/meal-batch/provider/receipt.json",
+      "artifact": "docs/assets/working-review-2026-10-04-provider-receipt.json",
+      "sha256": "16277d49f9d72c4f69735a50f13167ada4f5aed7b57622f265cdc410020532c9",
+      "byteExact": true
+    },
+    {
+      "source": "work/meal-batch/server/green.log",
+      "artifact": "docs/assets/working-review-2026-10-04-meal-timetable-tests.log",
+      "sha256": "2277da3befce346857a515aac2f62fee0af6c7068ac9155edbe5f82b0192306d",
+      "byteExact": true
+    },
+    {
+      "source": "work/meal-batch/wiring/served-final/meal-batch-six-window-en-390.png",
+      "artifact": "docs/assets/working-review-2026-10-04-meal-batch-en-390.png",
+      "sha256": "29bf908ed3c380fbea1a661d2619823d5f0fa8bdc7a90a9e728a4d6aad9b0aa8",
+      "byteExact": true
+    },
+    {
+      "source": "work/meal-batch/wiring/served-final/meal-batch-six-window-fr-320.png",
+      "artifact": "docs/assets/working-review-2026-10-04-meal-batch-fr-320.png",
+      "sha256": "9a6762edbe47318bd5dfea5c05abc5e59174bd7bc433ffc546c84b070eff1b25",
+      "byteExact": true
+    },
+    {
+      "source": "work/meal-batch/technical-current-review.md",
+      "artifact": "docs/assets/working-review-2026-10-04-technical-findings.txt",
+      "sha256": "1a43f93c786e957759febb580bffae03574e27b6cd1b0d65ee417f556afcbe55",
+      "byteExact": true
+    },
+    {
+      "source": "work/meal-batch/ux-current-review.md",
+      "artifact": "docs/assets/working-review-2026-10-04-ux-findings.txt",
+      "sha256": "bfedc028aaa73f7c14998da1b927a391920ec392122077da1253bbdbfdfde7b5",
+      "byteExact": true
+    },
+    {
+      "source": "work/meal-batch/review-focused.log",
+      "artifact": "docs/assets/working-review-2026-10-04-focused-tests.log",
+      "sha256": "0b0838394d505ec6fdefacd8753989ec88b509ea2b800d891f37872f1d07bc2d",
+      "byteExact": true
+    },
+    {
+      "source": "public/meal-source-preparation.mjs",
+      "artifact": "docs/assets/working-review-2026-10-04-source-public-meal-source-preparation.mjs.txt",
+      "sha256": "c5591076a8a64da54eb892f298c1d210552282315dafd851a57acab99ab9187e",
+      "byteExact": true
+    },
+    {
+      "source": "public/trip-source-preparation-ui.mjs",
+      "artifact": "docs/assets/working-review-2026-10-04-source-public-trip-source-preparation-ui.mjs.txt",
+      "sha256": "07411f6aff9d5813b5bbc5be65307d45f025c69f816a5230da8d55a7aa020384",
+      "byteExact": true
+    },
+    {
+      "source": "scripts/fixtures/trip-meal-preparation-e2e.mjs",
+      "artifact": "docs/assets/working-review-2026-10-04-source-scripts-fixtures-trip-meal-preparation-e2e.mjs.txt",
+      "sha256": "0bc92c358ffed86243307551ada6d4a422864c39093380288390ccb61219d6b3",
+      "byteExact": true
+    },
+    {
+      "source": "server/geography.mjs",
+      "artifact": "docs/assets/working-review-2026-10-04-source-server-geography.mjs.txt",
+      "sha256": "0241b34d62366b6b2ff8b403aecd7203397d6e2f025221c21cafc442872818d8",
+      "byteExact": true
+    },
+    {
+      "source": "server/index.mjs",
+      "artifact": "docs/assets/working-review-2026-10-04-source-server-index.mjs.txt",
+      "sha256": "ec36e115f021ee168f6c23731722e45619d0d41703be14823eb178c66bd539ec",
+      "byteExact": true
+    },
+    {
+      "source": "server/meal-timetable.mjs",
+      "artifact": "docs/assets/working-review-2026-10-04-source-server-meal-timetable.mjs.txt",
+      "sha256": "016b54d103eec6bb033e912686afc60eb26fc3d249534d3d96978e6f70d44edd",
+      "byteExact": true
+    },
+    {
+      "source": "server/restaurants.mjs",
+      "artifact": "docs/assets/working-review-2026-10-04-source-server-restaurants.mjs.txt",
+      "sha256": "372e45e208f7e72c8468b75d723f3a2e39203518cd624c1671171a1d34f1abb1",
+      "byteExact": true
+    },
+    {
+      "source": "tests/meal-timetable.test.mjs",
+      "artifact": "docs/assets/working-review-2026-10-04-source-tests-meal-timetable.test.mjs.txt",
+      "sha256": "3f421bbcfd6dbc55ad240a333ab918d1c11592ecc7e80d94ba4ad8c04c9c223d",
+      "byteExact": true
+    }
+  ],
+  "runtimeEditedByReview": false,
+  "freshFocusedTests": {
+    "tests": 3,
+    "pass": 3,
+    "fail": 0,
+    "scope": "Existing tests of inconsistent terminal manifests,144 choices/atomic selected-point authority,and original proof expiry; not full UI recovery acceptance."
+  },
+  "reviewChecks": {
+    "lint": {
+      "command": "node scripts/check.mjs",
+      "exitCode": 0,
+      "files": 480
+    },
+    "typecheck": {
+      "command": "node scripts/typecheck.mjs",
+      "projects": 2,
+      "exitCode": 0
+    },
+    "localLinks": 414,
+    "brokenLinks": 0,
+    "registerRows": 47,
+    "reportRoadmapTableParity": true,
+    "runtimeSourceSnapshots": 8
+  }
+}

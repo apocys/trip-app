@@ -1,0 +1,113 @@
+# Current candidate UI/UX review — 4 October 2026
+
+Read-only review of working candidate over HEAD `e39e53ba422d2479748b67ae7ce7e6cba6db0a08`. Only this findings file was written. Existing A01–A47 remain the issue registry; the rows below strengthen existing findings, not create extra IDs. No supplier accounts, GPS, phone, booking, hosting or production acceptance was exercised.
+
+## Evidence and assessment
+
+I inspected current source, current roadmap and the actual final served English390/French320 screenshots in `work/meal-batch/wiring/served-final`. That controlled case passed Generate → strict assessment → deliberate review → Apply → real local Save with two stays, six dated meals and eight ordered stops. It preserved all eighteen sampled areas in one actual `queryMany` adapter fetch; twenty source fingerprints were unchanged. These are synthetic suppliers through real app/private-registry paths, not uncoached traveller or authentic itinerary acceptance. The original exploratory Save failure was a script omission (Save dialog was opened but not submitted); the corrected final test submits the actual form.
+
+The direction remains sound: experience-led trip planning with external navigation. Compact counts, expandable stop details, honest cost uncertainty and explicit review are real improvements. “One click” is still a target outcome for a reviewed profile, rather than the current new-trip experience. The system asks users to provide operational declarations and then independently verify every selected venue.
+
+## Ordered actionable findings
+
+### 1. P1 · A23/A13 — complete-feasibility and fallback pacing acceptance remain open
+
+**Current finding:** The default batch adapter now supports the six-window/eighteen-area case in one upstream attempt, so the roadmap must stop presenting eighteen physical requests as an unavoidable default. Eight-stop capacity still constrains two stays plus six meals before an energy stop. The exact eight-stop guard executes after hotel routing and possibly energy branch transformation, rather than as a complete intake feasibility check.
+
+**Evidence:** [public/easy-hotel-drafts.mjs:117](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/easy-hotel-drafts.mjs:117), [public/easy-hotel-drafts.mjs:139](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/easy-hotel-drafts.mjs:139), [public/easy-hotel-drafts.mjs:145](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/easy-hotel-drafts.mjs:145); source-only energy branch [public/easy-joint-drafts.mjs:124](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/easy-joint-drafts.mjs:124) and [public/easy-joint-drafts.mjs:127](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/easy-joint-drafts.mjs:127). Query-only legacy suppliers have a separate pacing issue described below; the current complete release gate stopped there.
+
+**Traveller impact:** A plausible long trip can consume hotel/route discovery and then end with a generic search-limit message; the traveller cannot tell whether the limiting resource is stop slots, dated meal windows, physical supplier calls, or remaining time.
+
+**Acceptance:** Keep all required meals/samples and existing caps. Explain the specific limit and a deliberate valid correction before avoidable discovery when bounds are provable. Accept complete basic/fuel/EV shapes, cache/cold/duplicate batches, and legacy query-only admission/pacing across calls. Update A23 wording to distinguish logical areas/windows from physical attempts; retain the new six-window case as a controlled delivered sub-scope.
+
+### 2. P1 · A16/R02 — Easy intake needs one coherent next-step explanation
+
+**Current finding:** `easyReady()` still silently combines base timing, overnight departures, activity/rest and fuel/EV declarations into a disabled Generate action. Its explanations mostly live in submission branches that a disabled button cannot reach. The basic and joint paths require materially different inputs, and selecting Fuel/Charging discovery alone does not include purchases. Guest nationality is a two-letter free-text field, validated separately on submit.
+
+**Evidence:** [public/trip-source-preparation-ui.mjs:53](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/trip-source-preparation-ui.mjs:53), [public/trip-source-preparation-ui.mjs:65](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/trip-source-preparation-ui.mjs:65), [public/trip-source-preparation-ui.mjs:152](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/trip-source-preparation-ui.mjs:152), [public/trip-source-preparation-ui.mjs:153](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/trip-source-preparation-ui.mjs:153), [public/trip-source-preparation-ui.mjs:155](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/trip-source-preparation-ui.mjs:155), [public/trip-source-preparation-ui.mjs:168](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/trip-source-preparation-ui.mjs:168). Default new search starts fuelPlan/evPlan false: [public/trip-source-preparation-ui.mjs:166](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/trip-source-preparation-ui.mjs:166). Existing A15 remains the discovery-versus-purchase owner.
+
+**Traveller impact:** A new traveller may interpret a disabled primary action as an app fault, overlook the second energy inclusion switch, or mistake a source-only draft for a complete vehicle plan.
+
+**Acceptance:** An enabled, adjacent correction tells the user the next blocker and reveals/focuses that field while preserving work. Show the resulting included-energy scope before searching; use a country-name chooser. Reuse explicitly reviewed profile defaults where valid, without inventing current battery/fuel/history/overnight assumptions. Verify an uncoached basic and joint trip in EN/FR.
+
+### 3. P1 · A16/A12 — correcting timing can discard source-dialog declarations
+
+**Current finding:** `data-source-review` closes the source dialog before opening the requested correction. `close()` clears `captured` and `values`; reopening reconstructs all overnight clocks as blank, fuel service/rest blank, EV rest blank, and inclusion switches false. Nationality entered before source acceptance is not copied to the host by the correction action. This is distinct from keeping the applied itinerary intact.
+
+**Evidence:** [public/trip-source-preparation-ui.mjs:165](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/trip-source-preparation-ui.mjs:165), [public/trip-source-preparation-ui.mjs:166](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/trip-source-preparation-ui.mjs:166), [public/trip-source-preparation-ui.mjs:227](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/trip-source-preparation-ui.mjs:227). Host correction route: [public/app.js:544](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/app.js:544); guest publication occurs only after successful preparation: [public/app.js:701](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/app.js:701).
+
+**Traveller impact:** After entering two departure times and fuel/EV declarations, a traveller who follows “Check timing” can be made to type them again. This compounds the verification burden and weakens the one-click return experience.
+
+**Acceptance:** Keep detached non-authoritative declarations across deliberate correction/return for the same trip identity. Revalidate changed dates/vehicle/policy and invalidate stale source authority, rather than erase unrelated typed values. Explicit Cancel may discard the form. Add correction→return acceptance for nationality, both overnight times and fuel/EV declarations, with no background supplier calls.
+
+### 4. P1 · A12/A13 — deadline/allowance recovery suggests a retry that may not succeed
+
+**Current finding:** EN/FR copy says “Search time reached. Try again” and “This search ended. Start again.” Server operation families retain deadlines/spend for the same principal/root, so simply repeating unchanged input may immediately hit the same bound. The existing expired message says refresh the road but supplies no dedicated refresh action in this dialog.
+
+**Evidence:** [public/trip-source-preparation-i18n.mjs:2](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/trip-source-preparation-i18n.mjs:2), [public/trip-source-preparation-i18n.mjs:3](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/trip-source-preparation-i18n.mjs:3), [public/trip-source-preparation-ui.mjs:220](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/trip-source-preparation-ui.mjs:220), [public/trip-source-preparation-ui.mjs:160](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/trip-source-preparation-ui.mjs:160); fixed deadline/retirement are delivered in [public/planning-operation-request.mjs:1](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/planning-operation-request.mjs:1) and server family policy in `server/planning-operations.mjs`.
+
+**Traveller impact:** Repeating an unchanged expensive search can feel like a broken primary action; “later” gives no actionable reason or scope. A fresh nonce is not a fresh allowance.
+
+**Acceptance:** Explain whether the road/source must be refreshed, the declared trip made feasible, the provider unavailable, or a quota must genuinely wait. Provide an explicit eligible recovery action, preserve the current applied trip and typed declarations, retain spend, and avoid automatic retry or invented reset times.
+
+### 5. P1 · A18/A17 — incomplete cost and elapsed time still do not support the primary trip decision
+
+**Observed current screen:** The final FR320 summary shows `27 h 00`, “Avec arrêts: Inconnu”, `220,00 € + ?`, eight stops/two nights/six meals, and a clear warning that cost/budget remain unverified. This is honest and visually coherent, but the user still cannot decide total time versus total cash. The metric title “Known subtotal” is more prominent than the explanation of which costs are missing.
+
+**Evidence:** [public/trip-source-preparation-ui.mjs:123](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/trip-source-preparation-ui.mjs:123), [public/trip-source-preparation-ui.mjs:128](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/trip-source-preparation-ui.mjs:128), [public/trip-source-preparation-ui.mjs:130](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/trip-source-preparation-ui.mjs:130), [public/trip-source-preparation-ui.mjs:131](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/trip-source-preparation-ui.mjs:131). Viewed final FR screenshot: `work/meal-batch/wiring/served-final/meal-batch-six-window-fr-320.png`.
+
+**Traveller impact:** A partial hotel subtotal can anchor a user's budget judgement despite the warning. They must infer missing meals, tolls, energy, fees and elapsed time from several locations.
+
+**Acceptance:** Lead with “Cost incomplete”, explain priced/unpriced components for the whole party, show declared planned elapsed time separately from unavailable vehicle-qualified timing, and state changed stops/detour/extra time per alternative. Incomplete costs cannot earn “cheapest” or imply a feasible budget. Distinguish reviewed partial draft from departure readiness.
+
+### 6. P1 · A18/A19/A21 — generated drafts lack a simple one-stop alternative action
+
+**Current finding:** The Easy result renders source/contact/Google links per place and applies a complete draft. It does not expose a restaurant/hotel/charging replacement selector for a single stop while retaining the rest. The visible purchase-variant selector is an energy purchase variant, not a venue alternative. Fresh hotel branches call meal composition with `proposalLimit:1`; general meal ranking takes the nearest three source-area candidates and ranks combinations by reported distance.
+
+**Evidence:** [public/trip-source-preparation-ui.mjs:74](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/trip-source-preparation-ui.mjs:74), [public/trip-source-preparation-ui.mjs:131](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/trip-source-preparation-ui.mjs:131), [public/trip-source-preparation-ui.mjs:133](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/trip-source-preparation-ui.mjs:133), [public/easy-hotel-drafts.mjs:149](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/easy-hotel-drafts.mjs:149), [public/easy-trip-drafts.mjs:136](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/easy-trip-drafts.mjs:136), [public/easy-trip-drafts.mjs:149](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/easy-trip-drafts.mjs:149).
+
+**Traveller impact:** “I like this trip but prefer another lunch” is a common experience decision. Whole-draft replacement or leaving the result to find a manual tool makes this harder than the trip-count badge implies. This does not mean manual restaurant/charging selection is broken; those tools exist.
+
+**Acceptance:** Expose meaningful alternatives for the affected stop, preserve unaffected dates/profile/stays, re-route and re-assess affected windows/energy/cost under the same bounded authority, and explain the recommendation using evidenced preferences. Reveal omitted shortlist combinations; never imply global optimization or inferred dietary/access compatibility.
+
+### 7. P0 live qualification / P1 presentation · A02/A21/A29 — verification checkbox transfers substantial work to the traveller
+
+**Observed current screen:** Apply requires “I checked these stop locations and opening hours” for the complete generated draft. The six-meal case has eight stops, while per-stop result details primarily show address/time/source/contact. The source shortlist explicitly carries unverified entrances and can have unknown hours/dietary fit. The checkbox represents a user declaration, not verified provider availability.
+
+**Evidence:** [public/trip-source-preparation-ui.mjs:134](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/trip-source-preparation-ui.mjs:134), [public/trip-source-preparation-ui.mjs:73](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/trip-source-preparation-ui.mjs:73), [public/easy-trip-drafts.mjs:178](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/easy-trip-drafts.mjs:178); actual query-only fixture's unknown hours/entrances: [scripts/fixtures/trip-meal-preparation-e2e.mjs:39](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/fixtures/trip-meal-preparation-e2e.mjs:39). Production source distinction: [public/google-venue-link.mjs:5](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/google-venue-link.mjs:5) and [public/google-venue-link.mjs:12](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/google-venue-link.mjs:12).
+
+**Traveller impact:** The promised effortless experience currently requires users to research several opening times and access points outside the app. A blanket acknowledgement makes it hard to see which individual hard needs remain unresolved.
+
+**Acceptance:** Show each stop's dated-hours/access/hard-need state and exact public contact options, use qualified provider facts where permitted, and retain unknowns explicitly. Separate suggested/not-contacted/contacted/user-reservation states. Do not equate Google review links or a checkbox with verified hours, a matched rating, inventory, or booking. Test whether travellers understand the remaining work before calling the experience one-click.
+
+### 8. P2 · A39/A16 — keyboard cancellation needs phase-transition acceptance
+
+**Current source-backed risk:** Every stage/progress update calls render and rebuilds `dialog.innerHTML`. Focus restoration records disclosure summaries only. Cancel remains enabled, but its focused DOM node can be replaced on a phase transition. Existing stage regression asserts translated text, enabled Cancel and preserved scroll; it does not establish focus continuity across real source→route→comparison transitions.
+
+**Evidence:** [public/trip-source-preparation-ui.mjs:146](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/trip-source-preparation-ui.mjs:146), [public/trip-source-preparation-ui.mjs:160](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/trip-source-preparation-ui.mjs:160), [public/trip-source-preparation-ui.mjs:161](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/trip-source-preparation-ui.mjs:161), [public/trip-source-preparation-ui.mjs:185](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/trip-source-preparation-ui.mjs:185), [tests/trip-source-preparation-ui.test.mjs:342](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:342).
+
+**Traveller impact:** A keyboard or assistive-technology user may lose the action they are ready to activate while a long search updates. Enabled/visible controls alone do not prove usable cancellation.
+
+**Acceptance:** Hold sequential real phases, focus footer Cancel before each transition/progress redraw, and verify its replacement remains focused and Enter cancels without later publication. EN/FR, short screens, reduced motion and screen-reader announcements remain separate acceptance; preserve the restored icons/stage copy.
+
+### 9. P1 validation / P2 roadmap presentation · A29/R02–R03 — prioritise one traveller outcome over forty-seven apparent next tasks
+
+The roadmap correctly keeps stable IDs and live/device/provider gates. Its leading47-row table intermixes open work and controlled historical deliveries, followed by R01–R30 and extensive stage history. This is useful engineering traceability but a poor everyday product decision surface. Keep the registry; add a short current view of (1) complete supported trip feasibility/recovery, (2) understandable setup/cost/one-stop choices, (3) authentic and uncoached acceptance. The new controlled batch case must not be described as traveller simplicity or complete A23 closure. Observe travellers choosing and explaining a trip, modifying one meal, recovering a failed search and launching the next-stop handoff without coaching.
+
+## Fuel gate failure: what it actually proves
+
+`work/release-gates/full-m74LAZ/browser-fuel.log` failed at `assert.ok(mealSpacing.every(ms=>ms>=1990))`, [scripts/easy-fuel-drafts-browser-check.mjs:37](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/easy-fuel-drafts-browser-check.mjs:37). The same failure artifact has zero browser errors, three meal-batch HTTP requests, zero legacy-corridor HTTP requests, one strict assessment and three rendered fuel drafts. Therefore this is a gate failure at a pacing assertion after generation, not evidence of a crashed app or absent draft composition. It stops the mandatory suite; later acceptance cannot be claimed from this run.
+
+This suite imports `trip-meal-preparation-e2e.mjs`, not the new actual-adapter fixture used by the six-window test. Its supplier implements **query only**, records `startedAt` for every invocation and reports `fromCache:false`: [scripts/fixtures/trip-meal-preparation-e2e.mjs:33](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/fixtures/trip-meal-preparation-e2e.mjs:33)–41. Those timestamps are supplier invocations with valid cold semantics, not physical multi-group fetch timestamps.
+
+The new server batch fallback sets `lastEnd=null` for each batch and pads between selectors only inside that batch: [server/meal-timetable.mjs:45](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/server/meal-timetable.mjs:45)–50. Client `completeBatch` intentionally has no extra per-window padding: [public/easy-joint-drafts.mjs:121](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/public/easy-joint-drafts.mjs:121). Shared lane exclusivity prevents concurrent batches but does not itself retain a last fallback supplier dispatch across successive batches. The observed failure is consistent with a short interval at an inter-batch boundary; the saved failure JSON omits raw supplier timestamps, so the exact offending pair is not established by the retained artifact alone.
+
+The default production adapter separately enforces physical admission against its shared `lanes.lastStart`: [server/restaurants.mjs:179](/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/server/restaurants.mjs:179)–180, with a minimum2sec interval. One queryMany fetch may legitimately contain eighteen logical groups; per-group invocation spacing is not that physical-fetch contract. Consequently, do **not** weaken the query-only assertion globally as “batching makes it obsolete,” and do **not** claim the default adapter's physical pacing is broken from this fixture. Establish and accept both contracts, retain no-retry/conserved-spend behavior, and rerun the complete mandatory suite against frozen bytes before declaring the candidate release gate green.
+
+## Controlled improvements that should not be reopened
+
+- Compact counts/details, independent Call/Source and clear “ready for review” copy are visible current improvements; neither unknown totals nor booking inventory are fabricated.
+- Next-stop A35 context retains planned arrival/date/timezone, user-reported reservation and contacts; A42 focus/Undo fixes are present. `navigation-stop-context.mjs` uses the canonical next stop and original timeline, not a rebased live ETA. Native receiving-app/GPS/offline readiness remain existing A04/A27 gates, not a reason to rebuild Google/Waze navigation.
+- The final controlled meal-batch case is real app/HTTP/adapter/private-registry acceptance for that synthetic scenario, with all required windows/areas kept. It is not a signed-phone, authentic opening-hours, real booking, production or general-user acceptance claim.
+
+No runtime, tests, roadmap or release evidence were changed by this review.

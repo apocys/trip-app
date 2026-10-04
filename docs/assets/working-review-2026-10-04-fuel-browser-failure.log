@@ -1,0 +1,20 @@
+PASS inputs EN/FR320/390 focus, overflow and44px targets
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(mealSpacing.every(ms=>ms>=1990))
+
+    at generate (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/easy-fuel-drafts-browser-check.mjs:37:716)
+    at async file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/easy-fuel-drafts-browser-check.mjs:100:15 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.1

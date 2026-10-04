@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: six required dated windows preserve eighteen samples under default twelve-attempt family; warm repetition spends nothing
+ok 1 - six required dated windows preserve eighteen samples under default twelve-attempt family; warm repetition spends nothing
+  ---
+  duration_ms: 177.047625
+  type: 'test'
+  ...
+# Subtest: required windows beyond six and known stop overflow reject before supplier work
+ok 2 - required windows beyond six and known stop overflow reject before supplier work
+  ---
+  duration_ms: 53.342709
+  type: 'test'
+  ...
+# Subtest: complete cold work cannot start with exhausted conserved family, while warm all-area reuse can
+ok 3 - complete cold work cannot start with exhausted conserved family, while warm all-area reuse can
+  ---
+  duration_ms: 23.230958
+  type: 'test'
+  ...
+# Subtest: meal area publication is all-or-nothing when complete manifest exceeds ticket capacity
+ok 4 - meal area publication is all-or-nothing when complete manifest exceeds ticket capacity
+  ---
+  duration_ms: 50.831625
+  type: 'test'
+  ...
+# Subtest: batch rejects foreign input fields, reordered context stops and cancelled authority without queries
+ok 5 - batch rejects foreign input fields, reordered context stops and cancelled authority without queries
+  ---
+  duration_ms: 0.339917
+  type: 'test'
+  ...
+# Subtest: held uncooperative batch cannot keep logical search alive after deadline or cancellation
+ok 6 - held uncooperative batch cannot keep logical search alive after deadline or cancellation
+  ---
+  duration_ms: 46.857583
+  type: 'test'
+  ...
+# Subtest: all discovered choices remain visible while only exact chosen source points gain family authority
+ok 7 - all discovered choices remain visible while only exact chosen source points gain family authority
+  ---
+  duration_ms: 10.571416
+  type: 'test'
+  ...
+# Subtest: actual HTTP requires captured operation and meal declarations; returns all six current windows in one adapter attempt
+ok 8 - actual HTTP requires captured operation and meal declarations; returns all six current windows in one adapter attempt
+  ---
+  duration_ms: 39.6345
+  type: 'test'
+  ...
+# Subtest: 144 untruncated choices fit discovery without consuming128 point slots; foreign caller and rejected route cannot promote them
+ok 9 - 144 untruncated choices fit discovery without consuming128 point slots; foreign caller and rejected route cannot promote them
+  ---
+  duration_ms: 10.82575
+  type: 'test'
+  ...
+# Subtest: warm private selection proof keeps its original shorter listing deadline
+ok 10 - warm private selection proof keeps its original shorter listing deadline
+  ---
+  duration_ms: 12.871833
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 496.003917
