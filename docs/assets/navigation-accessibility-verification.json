@@ -1,0 +1,541 @@
+{
+  "status": "pass",
+  "checkedAt": "2026-10-04T02:19:04.442Z",
+  "testOnly": true,
+  "scope": "Served public-address planner with synthetic route, all external requests blocked; full visible rectangles, five hit points, measured 200% CSS browser text growth. No physical system-font, real supplier, GPS or receiving-map acceptance.",
+  "checks": [
+    {
+      "name": "fr customize 320×730 full navigation target",
+      "result": "pass",
+      "evidence": {
+        "rect": {
+          "left": 30,
+          "top": 562.6875,
+          "right": 290,
+          "bottom": 606.6875,
+          "width": 260,
+          "height": 44
+        },
+        "visible": {
+          "left": 1,
+          "top": 505,
+          "right": 319,
+          "bottom": 665
+        },
+        "hits": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "unclippedText": true
+      }
+    },
+    {
+      "name": "fr customize 390×730 full navigation target",
+      "result": "pass",
+      "evidence": {
+        "rect": {
+          "left": 32,
+          "top": 564.296875,
+          "right": 358,
+          "bottom": 608.296875,
+          "width": 326,
+          "height": 44
+        },
+        "visible": {
+          "left": 1,
+          "top": 509,
+          "right": 389,
+          "bottom": 665
+        },
+        "hits": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "unclippedText": true
+      }
+    },
+    {
+      "name": "fr easy 320×730 full navigation target",
+      "result": "pass",
+      "evidence": {
+        "rect": {
+          "left": 30,
+          "top": 562.6875,
+          "right": 290,
+          "bottom": 606.6875,
+          "width": 260,
+          "height": 44
+        },
+        "visible": {
+          "left": 1,
+          "top": 505,
+          "right": 319,
+          "bottom": 665
+        },
+        "hits": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "unclippedText": true
+      }
+    },
+    {
+      "name": "fr easy 390×730 full navigation target",
+      "result": "pass",
+      "evidence": {
+        "rect": {
+          "left": 32,
+          "top": 564.296875,
+          "right": 358,
+          "bottom": 608.296875,
+          "width": 326,
+          "height": 44
+        },
+        "visible": {
+          "left": 1,
+          "top": 509,
+          "right": 389,
+          "bottom": 665
+        },
+        "hits": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "unclippedText": true
+      }
+    },
+    {
+      "name": "en customize 320×730 full navigation target",
+      "result": "pass",
+      "evidence": {
+        "rect": {
+          "left": 30,
+          "top": 562.6875,
+          "right": 290,
+          "bottom": 606.6875,
+          "width": 260,
+          "height": 44
+        },
+        "visible": {
+          "left": 1,
+          "top": 505,
+          "right": 319,
+          "bottom": 665
+        },
+        "hits": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "unclippedText": true
+      }
+    },
+    {
+      "name": "en customize 390×730 full navigation target",
+      "result": "pass",
+      "evidence": {
+        "rect": {
+          "left": 32,
+          "top": 564.296875,
+          "right": 358,
+          "bottom": 608.296875,
+          "width": 326,
+          "height": 44
+        },
+        "visible": {
+          "left": 1,
+          "top": 509,
+          "right": 389,
+          "bottom": 665
+        },
+        "hits": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "unclippedText": true
+      }
+    },
+    {
+      "name": "en easy 320×730 full navigation target",
+      "result": "pass",
+      "evidence": {
+        "rect": {
+          "left": 30,
+          "top": 562.6875,
+          "right": 290,
+          "bottom": 606.6875,
+          "width": 260,
+          "height": 44
+        },
+        "visible": {
+          "left": 1,
+          "top": 505,
+          "right": 319,
+          "bottom": 665
+        },
+        "hits": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "unclippedText": true
+      }
+    },
+    {
+      "name": "en easy 390×730 full navigation target",
+      "result": "pass",
+      "evidence": {
+        "rect": {
+          "left": 32,
+          "top": 564.296875,
+          "right": 358,
+          "bottom": 608.296875,
+          "width": 326,
+          "height": 44
+        },
+        "visible": {
+          "left": 1,
+          "top": 509,
+          "right": 389,
+          "bottom": 665
+        },
+        "hits": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "unclippedText": true
+      }
+    },
+    {
+      "name": "fr customize 320×730 200% browser text, full actions, Cancel/Undo/Escape",
+      "result": "pass",
+      "evidence": {
+        "before": 18,
+        "after": 36,
+        "geometry": {
+          "rect": {
+            "left": 30,
+            "top": 533.0625,
+            "right": 290,
+            "bottom": 635.0625,
+            "width": 260,
+            "height": 102
+          },
+          "visible": {
+            "left": 1,
+            "top": 524,
+            "right": 319,
+            "bottom": 665
+          },
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "unclippedText": true
+        }
+      }
+    },
+    {
+      "name": "fr easy 320×730 200% browser text, full actions, Cancel/Undo/Escape",
+      "result": "pass",
+      "evidence": {
+        "before": 18,
+        "after": 36,
+        "geometry": {
+          "rect": {
+            "left": 30,
+            "top": 533.0625,
+            "right": 290,
+            "bottom": 635.0625,
+            "width": 260,
+            "height": 102
+          },
+          "visible": {
+            "left": 1,
+            "top": 524,
+            "right": 319,
+            "bottom": 665
+          },
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "unclippedText": true
+        }
+      }
+    },
+    {
+      "name": "fr customize 390×730 200% browser text, full actions, Cancel/Undo/Escape",
+      "result": "pass",
+      "evidence": {
+        "before": 18,
+        "after": 36,
+        "geometry": {
+          "rect": {
+            "left": 32,
+            "top": 535.1875,
+            "right": 358,
+            "bottom": 637.1875,
+            "width": 326,
+            "height": 102
+          },
+          "visible": {
+            "left": 1,
+            "top": 528,
+            "right": 389,
+            "bottom": 665
+          },
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "unclippedText": true
+        }
+      }
+    },
+    {
+      "name": "fr easy 390×730 200% browser text, full actions, Cancel/Undo/Escape",
+      "result": "pass",
+      "evidence": {
+        "before": 18,
+        "after": 36,
+        "geometry": {
+          "rect": {
+            "left": 32,
+            "top": 535.1875,
+            "right": 358,
+            "bottom": 637.1875,
+            "width": 326,
+            "height": 102
+          },
+          "visible": {
+            "left": 1,
+            "top": 528,
+            "right": 389,
+            "bottom": 665
+          },
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "unclippedText": true
+        }
+      }
+    },
+    {
+      "name": "en customize 320×730 200% browser text, full actions, Cancel/Undo/Escape",
+      "result": "pass",
+      "evidence": {
+        "before": 18,
+        "after": 36,
+        "geometry": {
+          "rect": {
+            "left": 30,
+            "top": 533.0625,
+            "right": 290,
+            "bottom": 635.0625,
+            "width": 260,
+            "height": 102
+          },
+          "visible": {
+            "left": 1,
+            "top": 524,
+            "right": 319,
+            "bottom": 665
+          },
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "unclippedText": true
+        }
+      }
+    },
+    {
+      "name": "en easy 320×730 200% browser text, full actions, Cancel/Undo/Escape",
+      "result": "pass",
+      "evidence": {
+        "before": 18,
+        "after": 36,
+        "geometry": {
+          "rect": {
+            "left": 30,
+            "top": 533.0625,
+            "right": 290,
+            "bottom": 635.0625,
+            "width": 260,
+            "height": 102
+          },
+          "visible": {
+            "left": 1,
+            "top": 524,
+            "right": 319,
+            "bottom": 665
+          },
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "unclippedText": true
+        }
+      }
+    },
+    {
+      "name": "en customize 390×730 200% browser text, full actions, Cancel/Undo/Escape",
+      "result": "pass",
+      "evidence": {
+        "before": 18,
+        "after": 36,
+        "geometry": {
+          "rect": {
+            "left": 32,
+            "top": 555.1875,
+            "right": 358,
+            "bottom": 618.1875,
+            "width": 326,
+            "height": 63
+          },
+          "visible": {
+            "left": 1,
+            "top": 528,
+            "right": 389,
+            "bottom": 665
+          },
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "unclippedText": true
+        }
+      }
+    },
+    {
+      "name": "en easy 390×730 200% browser text, full actions, Cancel/Undo/Escape",
+      "result": "pass",
+      "evidence": {
+        "before": 18,
+        "after": 36,
+        "geometry": {
+          "rect": {
+            "left": 32,
+            "top": 555.1875,
+            "right": 358,
+            "bottom": 618.1875,
+            "width": 326,
+            "height": 63
+          },
+          "visible": {
+            "left": 1,
+            "top": 528,
+            "right": 389,
+            "bottom": 665
+          },
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "unclippedText": true
+        }
+      }
+    },
+    {
+      "name": "Stable source and constrained fixture",
+      "result": "pass",
+      "evidence": {
+        "errors": [],
+        "calls": {
+          "geocode": 2,
+          "roads": 1,
+          "reverse": 0
+        }
+      }
+    }
+  ],
+  "screenshots": [
+    "navigation-accessibility-fr-customize-320.png",
+    "navigation-accessibility-fr-customize-390.png",
+    "navigation-accessibility-fr-easy-320.png",
+    "navigation-accessibility-fr-easy-390.png",
+    "navigation-accessibility-en-customize-320.png",
+    "navigation-accessibility-en-customize-390.png",
+    "navigation-accessibility-en-easy-320.png",
+    "navigation-accessibility-en-easy-390.png",
+    "navigation-accessibility-fr-customize-320-200-confirm.png",
+    "navigation-accessibility-fr-easy-320-200-confirm.png",
+    "navigation-accessibility-fr-customize-390-200-confirm.png",
+    "navigation-accessibility-fr-easy-390-200-confirm.png",
+    "navigation-accessibility-en-customize-320-200-confirm.png",
+    "navigation-accessibility-en-easy-320-200-confirm.png",
+    "navigation-accessibility-en-customize-390-200-confirm.png",
+    "navigation-accessibility-en-easy-390-200-confirm.png"
+  ],
+  "sourceHashes": {
+    "public/navigation-journey.css": "1404dde8bfd48c71bb5ec657fc6d05f6d7410b1c3cf8a3a3fe9d64d15a63ec0c",
+    "public/navigation-journey-ui.mjs": "9913c54b15a78b6017c4073bac565732d3f0f1bb8398f7ef3e7835d7c4607527",
+    "public/app-shell.css": "b878dc304ca057bb5f0d6d72ace7f4af11c421247f4f6f4b9b038c5a46f9ba96",
+    "public/trip-interface.css": "073779b6738a21ab15b943f50ac03820b1cfc3dbb3f7a35ee9f81acbb744d175",
+    "public/app.js": "c14d35f65efd9ec42fa085c538f4aab8774b41b60732f176535e9ee9f80bd0cd",
+    "public/index.html": "4388b595d34105f0ad943e64a5d884ad73226fff1f0dc312403edf60961a591c",
+    "public/sw.js": "b151570f6b046b8f405606f0aa91b54beec3d504ee6bafd9187d878d86e0203e",
+    "scripts/fixtures/navigation-phone.mjs": "f5275a001da4d0fbc40e0b90cbf56577e79a19db4e41b06baaf5a6d3bf2d1448",
+    "scripts/navigation-accessibility-browser-check.mjs": "f1df38b0fac6afd58cbc2e61e76e9014dd79e2c5820b8212117fde7c7afc81b2"
+  },
+  "verifiedSourceHashes": {
+    "public/navigation-journey.css": "1404dde8bfd48c71bb5ec657fc6d05f6d7410b1c3cf8a3a3fe9d64d15a63ec0c",
+    "public/navigation-journey-ui.mjs": "9913c54b15a78b6017c4073bac565732d3f0f1bb8398f7ef3e7835d7c4607527",
+    "public/app-shell.css": "b878dc304ca057bb5f0d6d72ace7f4af11c421247f4f6f4b9b038c5a46f9ba96",
+    "public/trip-interface.css": "073779b6738a21ab15b943f50ac03820b1cfc3dbb3f7a35ee9f81acbb744d175",
+    "public/app.js": "c14d35f65efd9ec42fa085c538f4aab8774b41b60732f176535e9ee9f80bd0cd",
+    "public/index.html": "4388b595d34105f0ad943e64a5d884ad73226fff1f0dc312403edf60961a591c",
+    "public/sw.js": "b151570f6b046b8f405606f0aa91b54beec3d504ee6bafd9187d878d86e0203e",
+    "scripts/fixtures/navigation-phone.mjs": "f5275a001da4d0fbc40e0b90cbf56577e79a19db4e41b06baaf5a6d3bf2d1448",
+    "scripts/navigation-accessibility-browser-check.mjs": "f1df38b0fac6afd58cbc2e61e76e9014dd79e2c5820b8212117fde7c7afc81b2"
+  },
+  "errors": []
+}

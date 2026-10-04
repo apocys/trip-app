@@ -12,6 +12,8 @@ A road-trip companion built around better driving days, worthwhile breaks and a 
 
 Google Maps/Waze handle driving, with Apple Maps and basic Organic Maps alternatives. Android/iOS containers add deliberate foreground location, sharing, haptics and local reminders. Earlier physical Android debug and iOS simulator receipts do not prove a current signed release. See [delivered scope and remaining gates](docs/CAPABILITIES.md). Miloroute/Milo are provisional names pending clearance.
 
+[Short-phone navigation](docs/NAVIGATION-ACCESSIBILITY.md) now keeps the full next-stop button visible, with measured 200% browser-text coverage in English and French. Native system-font and signed-device accessibility acceptance remain open.
+
 ![Miloroute map-led road preview — trip costs remain unconfirmed](docs/assets/preview.png)
 
 **Easy / Customize:** precise planning now starts in Easy, with addresses, map, timetable, stops and trip generation visible. Customize opens the detailed tools without clearing your trip. [Interface and verification](docs/TRIP-INTERFACE.md).

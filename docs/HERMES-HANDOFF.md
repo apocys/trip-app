@@ -2,6 +2,8 @@
 
 Before staging acceptance, run [the full automated release gate](RELEASE-GATE.md) with its recorded external toolchain. It installs no packages and strips provider credentials from fixture subprocesses. Keep authentic account/price, signed physical phone and operational evidence separate; core CI alone cannot approve release.
 
+[Short-phone navigation accessibility](NAVIGATION-ACCESSIBILITY.md) adds mandatory full-rectangle and measured 200% browser-text checks in EN/FR Easy/Customize at 320/390×730, with all four selected map apps. Native system text scaling and same-trip preservation remain R16/R25 work: verify WebView defaults, Android font-change recreation and iOS Dynamic Type policy on exact signed artifacts. Browser text stress is not physical-device acceptance.
+
 **Current handoff, 3 October 2026:** consult the [capability matrix](CAPABILITIES.md) before configuration or release decisions. User approval resumed implementation of the review backlog; authentic source, signed-device and production acceptance remain open. The earlier stage notes below preserve historical scopes/counts and do not supersede that matrix. No account activation or deployment is established by this update.
 
 [First guided Easy stage](GUIDED-TRIP.md) now connects the primary plan action to matching stop preparation and compact reviewed choices. Repeat the guided served check with authentic sources and signed phones; full profile/traveller acceptance remains open.

@@ -1,0 +1,26 @@
+{
+  "score": 93,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Navigate has a full row and complete visible label",
+    "Short-screen editor scrolls independently above the map",
+    "Mode-switch labels wrap within their own buttons",
+    "Enlarged arrival confirmation remains scrollable"
+  ],
+  "suggestions": [],
+  "reasoning": "The green map-led navigation identity is preserved with clear action hierarchy and full touch rectangles. This verdict covers the navigation views; native system-font, screen-reader and whole-product accessibility remain open.",
+  "threshold": 90,
+  "thresholdPassed": true,
+  "reference_images": [
+    "docs/assets/navigation-next-stage-navigation-next-customize-320-short.png"
+  ],
+  "generated_screenshot": "docs/assets/navigation-accessibility-stage-fr-320.png",
+  "additional_screenshots": [
+    "docs/assets/navigation-accessibility-stage-fr-320-200-confirm.png"
+  ],
+  "next_actions": [
+    "Verify native system text policy and state continuity",
+    "Retain signed-device and whole-product accessibility acceptance"
+  ]
+}

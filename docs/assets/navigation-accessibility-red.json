@@ -1,0 +1,5 @@
+{
+  "error": "AssertionError [ERR_ASSERTION]: #navigate-route: full rectangle {\"rect\":{\"left\":30,\"top\":570.6875,\"right\":156.5,\"bottom\":672.6875,\"width\":126.5,\"height\":102},\"visible\":{\"left\":1,\"top\":580,\"right\":319,\"bottom\":665},\"hits\":[false,false,false,false,true],\"unclippedText\":true}",
+  "checks": [],
+  "errors": []
+}

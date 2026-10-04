@@ -23,7 +23,7 @@ npm run release:check
 
 Full mode requires the recorded TypeScript, Node types, Playwright and full Chrome versions. It verifies that both the bundled Chromium and full Chrome launch before starting the checks. The existing suites use bundled Chromium; the installed-worker/BFCache scenario additionally uses full Chrome. Record the actual versions in each receipt. Missing tools or mismatched reviewed versions fail preflight; no typecheck/browser stage is silently skipped. Full Git history must contain `fc1d0d2:public/app.js`, used by the legacy-worker upgrade regression.
 
-Full mode adds typecheck and these served scenarios, sequentially: guided planning, returning profile, stop source preparation, joint trip drafts, fresh fuel, sequential EV, Google detail isolation, chosen stop Change/Undo, road Recheck, timeline, interface, ordered navigation links, deliberate GPS bridge behavior and installed-worker updates. Suppliers and sensors in these scenarios are **TEST ONLY**; receiving navigation apps and physical permissions are separate acceptance.
+Full mode adds typecheck and these served scenarios, sequentially: guided planning, returning profile, stop source preparation, joint trip drafts, fresh fuel, sequential EV, Google detail isolation, chosen stop Change/Undo, road Recheck, timeline, interface, ordered navigation links, full navigation targets with measured browser text enlargement, deliberate GPS bridge behavior and installed-worker updates. Suppliers and sensors in these scenarios are **TEST ONLY**; receiving navigation apps and physical permissions are separate acceptance.
 
 ## Evidence and failures
 
