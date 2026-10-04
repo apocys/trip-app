@@ -1,5 +1,7 @@
 # Miloroute — blindspots and release risk register
 
+**Current review checkpoint:** [full ordered 46-item delivery review](PROJECT-REVIEW-2026-10-04-CURRENT.md) and [roadmap](EXPERIENCE-ROADMAP.md) distinguish integrated `c216ab1` from unfinished A11/A40/A46 candidates. Fresh focused tests pass, but candidate lint fails coherent-shell integration; capacity HTTP/feedback, damaged-history recovery and mobile meal-review visibility remain open. Earlier receipts below keep their historical source scope. No production acceptance is added.
+
 **Current ranked assessment:** [46-finding reassessment](PROJECT-REVIEW-2026-10-04-REASSESSMENT.md) and [roadmap](EXPERIENCE-ROADMAP.md) own current order/status. Saved-trip meal policy (A46), sample-history overwrite (A40), installed-cache repair (A41) and valid-ticket admission (A11) remain continuity priorities. Expiry/cancellation, geography admission, cache isolation and stay-confirmation are controlled delivered with the unchanged full-gate source. A35 remains partial for travel-day context; the roadmap tracks 38 open, two partial and six delivered scopes. The original register below records broader product risks; P0 release gates remain unaccepted.
 
 **Installed-shell bridge:** [one coherent installed release](SHELL-COHERENCE.md) verifies candidate hashes and pins controlled documents/modules to one active cache. Initial network loading, legacy migration, signed phones and hosted acceptance remain open.

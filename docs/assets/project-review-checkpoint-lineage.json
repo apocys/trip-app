@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-10-04T11:27:24.841644+00:00",
+  "baseRevision": "c216ab148030e61f085993b2c7d2b22b493e8d0f",
+  "scope": "Review evidence and documentation only. Existing incomplete uncommitted source preserved; no deployment/device/provider acceptance.",
+  "verification": {
+    "focusedNode": {
+      "tests": 42,
+      "pass": 42,
+      "exitCode": 0
+    },
+    "browser": {
+      "sample": {
+        "checks": 17,
+        "status": "pass",
+        "currentSourceHashMismatches": []
+      },
+      "meal": {
+        "checks": 17,
+        "status": "pass",
+        "currentSourceHashMismatches": []
+      }
+    },
+    "typecheck": {
+      "exitCode": 0,
+      "projects": [
+        "jsconfig.json",
+        "jsconfig.sw.json"
+      ]
+    },
+    "lint": {
+      "exitCode": 1,
+      "reason": "Unlisted shell dependency: /app.js -> ./sample-drafts.mjs"
+    },
+    "currentFullGate": "Not run; previous complete receipt belongs to integrated c216ab1 executable bytes"
+  },
+  "captures": [
+    {
+      "path": "docs/assets/project-review-current-node.log",
+      "sha256": "153a2b4831f6e938cfa09a88f9f7e3cfd2c577c356ba74fd83d2f4dbbe7b0a24",
+      "origin": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/review-current/node.log"
+    },
+    {
+      "path": "docs/assets/project-review-current-lint.log",
+      "sha256": "da05af234138c90d2efdb66a0e015570050ac061725363daae0fff90fcf40b80",
+      "origin": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/review-current/lint.log"
+    },
+    {
+      "path": "docs/assets/project-review-current-typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/review-current/typecheck.log"
+    },
+    {
+      "path": "docs/assets/project-review-current-probe.txt",
+      "sha256": "d9c399762b4c1f3227550919f8d8cb6f288b6a4f137c829a37edb532a4f7151e",
+      "origin": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/review-current/probe.mjs"
+    },
+    {
+      "path": "docs/assets/project-review-current-probe.log",
+      "sha256": "274cf6eddc06ac10bdc8ba9c933b774f26254fea6cf369a3008195a3fb16d68e",
+      "origin": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/review-current/probe.log"
+    },
+    {
+      "path": "docs/assets/project-review-current-observations.json",
+      "sha256": "3517e5e0cc4e4ee95b8c29c1ddfebd96d6fd642543d56607123f35deaf127373",
+      "origin": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/review-current/observations.json"
+    },
+    {
+      "path": "docs/assets/project-review-current-sample-browser.json",
+      "sha256": "628aa2b59e95cf8896f6cb39b7ad7cd91a6afb1ec65dc2d81feea68b51072f16",
+      "origin": "/tmp/trip-a40-green-final/sample-storage-browser-report.json"
+    },
+    {
+      "path": "docs/assets/project-review-current-meal-browser.json",
+      "sha256": "ddf58ef730f0d6b0bb4c6273ae4460accf44ac3f063e02df29305611f03b17ce",
+      "origin": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/qa-saved-meal-policy/saved-meal-policy-report.json"
+    },
+    {
+      "path": "docs/assets/project-review-current-meal-en-390.png",
+      "sha256": "37f48b53d9e012300670e6a29cd427a36636bd41e3b842ac5427315f7ed510a9",
+      "origin": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/qa-saved-meal-policy/saved-meal-policy-en-390.png"
+    },
+    {
+      "path": "docs/assets/project-review-current-meal-fr-320.png",
+      "sha256": "4bfa6b69f08fc935ad2c66a27a29a10552457ff5ec1587635e23ce890fa3b0bd",
+      "origin": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/qa-saved-meal-policy/saved-meal-policy-fr-320.png"
+    },
+    {
+      "path": "docs/assets/project-review-current-candidate.patch",
+      "sha256": "2eae447ff084fbbe80f8f7659d9c60d63d7194c76706864b2993be61b5332322",
+      "origin": "git diff HEAD plus untracked executable paths; unchanged candidate"
+    },
+    {
+      "path": "docs/assets/project-review-current-source.json",
+      "sha256": "87e2ae918769dc11e52be2afee330932e8bfde67cb3eb57c23e3f71fabc3c9a5"
+    }
+  ]
+}

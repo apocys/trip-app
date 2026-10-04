@@ -1,5 +1,7 @@
 # Miloroute reassessment — UI, UX and technical delivery, 4 October 2026
 
+**Superseded current checkpoint:** [4 October delivery review](PROJECT-REVIEW-2026-10-04-CURRENT.md) covers integrated `c216ab1` and unfinished continuity work. The assessment below retains its original source/evidence scope.
+
 **Delivery follow-up:** The unchanged tested candidate is now integrated; A09/A10/A43/A44/A45 are controlled delivered, A35 remains partial. [Current roadmap](EXPERIENCE-ROADMAP.md), [request lifetime](REQUEST-LIFETIME.md), [stay confirmation](STAY-CONFIRMATION.md). Counts and uncommitted-candidate statements below preserve the original assessment at `aa53624`; they are historical, not the current delivery status.
 
 **Keep the product direction. Miloroute should help travellers choose where to pause, eat, refuel, charge and sleep, then hand driving to established navigation apps. The foundation is substantial, but a complete, intuitive, live road-trip recommendation is still unaccepted.** The next work should protect saved plans and make one supported journey clear and dependable.

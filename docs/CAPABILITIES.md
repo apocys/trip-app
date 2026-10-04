@@ -1,5 +1,7 @@
 # Current capability and evidence matrix
 
+**Current review checkpoint:** [full ordered 46-item delivery review](PROJECT-REVIEW-2026-10-04-CURRENT.md) and [roadmap](EXPERIENCE-ROADMAP.md) distinguish integrated `c216ab1` from unfinished A11/A40/A46 candidates. Fresh focused tests pass, but candidate lint fails coherent-shell integration; capacity HTTP/feedback, damaged-history recovery and mobile meal-review visibility remain open. Earlier receipts below keep their historical source scope. No production acceptance is added.
+
 **Installed-shell bridge:** [one coherent installed release](SHELL-COHERENCE.md) verifies candidate hashes and pins controlled documents/modules to one active cache. Initial network loading, legacy migration, signed phones and hosted acceptance remain open.
 
 **Latest controlled release:** [request lifetime](REQUEST-LIFETIME.md) protects original source expiry, subscriber cancellation, spent attempts, physical drain and supplier cache isolation; [stay confirmation](STAY-CONFIRMATION.md) protects typed dates/party and renders phone/source contacts independently. The [full receipt](assets/project-reassessment-release-verification.json) records **2,225 Node tests, 270 groups across 17 mandatory browser suites**, lint/typecheck/build/served parity and 567 source fingerprints, checked unchanged before integration. It was captured on dirty base `3195fb7`, whose executable bytes are the integrated stage; no clean-revision rerun is implied. Suppliers remain test-only and all four manual gate families stay unaccepted.

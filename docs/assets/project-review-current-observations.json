@@ -1,0 +1,18 @@
+{
+  "testOnly": true,
+  "status": "reproduced",
+  "checkedAt": "2026-10-04T11:25:28.227Z",
+  "route": {
+    "capacity": 100,
+    "status": 429,
+    "errorCode": "PLANNER_CAPACITY",
+    "upstreamCallsAfterStoreAlreadyFull": 1,
+    "previousAuthorityStillReady": true
+  },
+  "history": {
+    "readableMixedArray": true,
+    "saveSucceeded": true,
+    "previousDamagedEntryRetained": false
+  },
+  "scope": "Owned loopback HTTP and synthetic local storage; no actual paid dispatch, user history, devices or deployment."
+}

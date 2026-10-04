@@ -1,0 +1,262 @@
+TAP version 13
+# Subtest: read denial: Save/Delete fail before any write and retain exact original bytes
+ok 1 - read denial: Save/Delete fail before any write and retain exact original bytes
+  ---
+  duration_ms: 0.798375
+  type: 'test'
+  ...
+# Subtest: read denial: deliberate Clear succeeds without reading
+ok 2 - read denial: deliberate Clear succeeds without reading
+  ---
+  duration_ms: 0.128
+  type: 'test'
+  ...
+# Subtest: corrupt JSON: Save/Delete fail before any write and retain exact original bytes
+ok 3 - corrupt JSON: Save/Delete fail before any write and retain exact original bytes
+  ---
+  duration_ms: 0.072708
+  type: 'test'
+  ...
+# Subtest: corrupt JSON: deliberate Clear succeeds without reading
+ok 4 - corrupt JSON: deliberate Clear succeeds without reading
+  ---
+  duration_ms: 0.054334
+  type: 'test'
+  ...
+# Subtest: non-array: Save/Delete fail before any write and retain exact original bytes
+ok 5 - non-array: Save/Delete fail before any write and retain exact original bytes
+  ---
+  duration_ms: 0.09825
+  type: 'test'
+  ...
+# Subtest: non-array: deliberate Clear succeeds without reading
+ok 6 - non-array: deliberate Clear succeeds without reading
+  ---
+  duration_ms: 0.039041
+  type: 'test'
+  ...
+# Subtest: oversize: Save/Delete fail before any write and retain exact original bytes
+ok 7 - oversize: Save/Delete fail before any write and retain exact original bytes
+  ---
+  duration_ms: 0.086417
+  type: 'test'
+  ...
+# Subtest: oversize: deliberate Clear succeeds without reading
+ok 8 - oversize: deliberate Clear succeeds without reading
+  ---
+  duration_ms: 0.033333
+  type: 'test'
+  ...
+# Subtest: Denied browser getter is caught by every public operation
+ok 9 - Denied browser getter is caught by every public operation
+  ---
+  duration_ms: 0.239333
+  type: 'test'
+  ...
+# Subtest: Absent and valid empty history is ready, distinct from unavailable
+ok 10 - Absent and valid empty history is ready, distinct from unavailable
+  ---
+  duration_ms: 0.257583
+  type: 'test'
+  ...
+# Subtest: Valid legacy Save/Delete retain existing record data and do not mutate the supplied record
+ok 11 - Valid legacy Save/Delete retain existing record data and do not mutate the supplied record
+  ---
+  duration_ms: 0.13
+  type: 'test'
+  ...
+# Subtest: Write denial preserves bytes for Save, Delete and explicit Clear
+ok 12 - Write denial preserves bytes for Save, Delete and explicit Clear
+  ---
+  duration_ms: 0.063375
+  type: 'test'
+  ...
+# Subtest: Save remains bounded at twenty compatible sample records
+ok 13 - Save remains bounded at twenty compatible sample records
+  ---
+  duration_ms: 0.099708
+  type: 'test'
+  ...
+# Subtest: Oversize resulting record and circular data cannot write valid existing history
+ok 14 - Oversize resulting record and circular data cannot write valid existing history
+  ---
+  duration_ms: 10.117208
+  type: 'test'
+  ...
+# Subtest: Legacy read predicate remains compatible and excludes unrelated objects
+ok 15 - Legacy read predicate remains compatible and excludes unrelated objects
+  ---
+  duration_ms: 0.16175
+  type: 'test'
+  ...
+# Subtest: saved trip policy roundtrips all supported meal modes and remains detached
+ok 16 - saved trip policy roundtrips all supported meal modes and remains detached
+  ---
+  duration_ms: 11.185833
+  type: 'test'
+  ...
+# Subtest: meal policy survives unrelated history deletion and stores no extra provider metadata
+ok 17 - meal policy survives unrelated history deletion and stores no extra provider metadata
+  ---
+  duration_ms: 0.491334
+  type: 'test'
+  ...
+# Subtest: invalid explicit policies fail Save before any history write
+ok 18 - invalid explicit policies fail Save before any history write
+  ---
+  duration_ms: 0.230791
+  type: 'test'
+  ...
+# Subtest: legacy and malformed read policies retain the road and yield an absent policy for explicit review
+ok 19 - legacy and malformed read policies retain the road and yield an absent policy for explicit review
+  ---
+  duration_ms: 0.587583
+  type: 'test'
+  ...
+# Subtest: dated meal notes and confirmed stay declarations remain unchanged by policy projection
+ok 20 - dated meal notes and confirmed stay declarations remain unchanged by policy projection
+  ---
+  duration_ms: 0.8595
+  type: 'test'
+  ...
+# Subtest: policy Save respects denied read and write without replacing original history
+ok 21 - policy Save respects denied read and write without replacing original history
+  ---
+  duration_ms: 0.216334
+  type: 'test'
+  ...
+# Subtest: restoring A after B restores its actual fresh meal obligations rather than the session policy
+ok 22 - restoring A after B restores its actual fresh meal obligations rather than the session policy
+  ---
+  duration_ms: 50.849167
+  type: 'test'
+  ...
+# Subtest: missing or malformed restore resets inherited policy to defaults and requires explicit review
+ok 23 - missing or malformed restore resets inherited policy to defaults and requires explicit review
+  ---
+  duration_ms: 0.386667
+  type: 'test'
+  ...
+# Subtest: explicit meal confirmation clears review once without changing declarations
+ok 24 - explicit meal confirmation clears review once without changing declarations
+  ---
+  duration_ms: 0.82775
+  type: 'test'
+  ...
+# Subtest: meal review labels exist in both languages without additional schema keys
+ok 25 - meal review labels exist in both languages without additional schema keys
+  ---
+  duration_ms: 0.197666
+  type: 'test'
+  ...
+# Subtest: accepting unchanged restored defaults notifies preparation observers
+ok 26 - accepting unchanged restored defaults notifies preparation observers
+  ---
+  duration_ms: 0.109125
+  type: 'test'
+  ...
+# Subtest: route count capacity rejects new authority and preserves the first traveller at unchanged time
+ok 27 - route count capacity rejects new authority and preserves the first traveller at unchanged time
+  ---
+  duration_ms: 46.81525
+  type: 'test'
+  ...
+# Subtest: candidate search cannot silently self-evict its earlier route tickets
+ok 28 - candidate search cannot silently self-evict its earlier route tickets
+  ---
+  duration_ms: 41.902792
+  type: 'test'
+  ...
+# Subtest: expired route pruning admits a new observed road without renewing an old ticket
+ok 29 - expired route pruning admits a new observed road without renewing an old ticket
+  ---
+  duration_ms: 40.001084
+  type: 'test'
+  ...
+# Subtest: anchor overflow preserves the first anchor and multi-anchor failure publishes none
+ok 30 - anchor overflow preserves the first anchor and multi-anchor failure publishes none
+  ---
+  duration_ms: 22.560541
+  type: 'test'
+  ...
+# Subtest: hotel detail ticket admission rejects before another supplier call and keeps the old detail usable
+ok 31 - hotel detail ticket admission rejects before another supplier call and keeps the old detail usable
+  ---
+  duration_ms: 39.407
+  type: 'test'
+  ...
+# Subtest: whole-stay quotes reject new admission rather than erase still-live supplier prices
+ok 32 - whole-stay quotes reject new admission rather than erase still-live supplier prices
+  ---
+  duration_ms: 0.770875
+  type: 'test'
+  ...
+# Subtest: charging discovery overflow preserves previous station authority
+ok 33 - charging discovery overflow preserves previous station authority
+  ---
+  duration_ms: 18.3355
+  type: 'test'
+  ...
+# Subtest: fuel search admission preserves the original price selector
+ok 34 - fuel search admission preserves the original price selector
+  ---
+  duration_ms: 6.88275
+  type: 'test'
+  ...
+# Subtest: EV session admission preserves the original modeled evidence
+ok 35 - EV session admission preserves the original modeled evidence
+  ---
+  duration_ms: 11.86625
+  type: 'test'
+  ...
+# Subtest: meal corridor batches do not partially register or erase earlier meal-area authority
+ok 36 - meal corridor batches do not partially register or erase earlier meal-area authority
+  ---
+  duration_ms: 67.050375
+  type: 'test'
+  ...
+# Subtest: byte admission counts nested Map and UTF-8 evidence and rejects a whole oversized batch
+ok 37 - byte admission counts nested Map and UTF-8 evidence and rejects a whole oversized batch
+  ---
+  duration_ms: 0.398542
+  type: 'test'
+  ...
+# Subtest: byte budget is reclaimed only by expiration and mutable replacement cannot erase authority
+ok 38 - byte budget is reclaimed only by expiration and mutable replacement cannot erase authority
+  ---
+  duration_ms: 0.104708
+  type: 'test'
+  ...
+# Subtest: duplicate or existing keys cannot replace still-valid ticket authority during batch publication
+ok 39 - duplicate or existing keys cannot replace still-valid ticket authority during batch publication
+  ---
+  duration_ms: 0.06
+  type: 'test'
+  ...
+# Subtest: route byte admission refuses an oversized snapshot while the old trip remains usable
+ok 40 - route byte admission refuses an oversized snapshot while the old trip remains usable
+  ---
+  duration_ms: 69.838042
+  type: 'test'
+  ...
+# Subtest: concurrent hotel searches recheck admission after their awaits and preserve both older authority and the admitted result
+ok 41 - concurrent hotel searches recheck admission after their awaits and preserve both older authority and the admitted result
+  ---
+  duration_ms: 41.722958
+  type: 'test'
+  ...
+# Subtest: public discovery preflight rejects full registries before callers dispatch another supplier request
+ok 42 - public discovery preflight rejects full registries before callers dispatch another supplier request
+  ---
+  duration_ms: 63.406667
+  type: 'test'
+  ...
+1..42
+# tests 42
+# suites 0
+# pass 42
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 530.132667

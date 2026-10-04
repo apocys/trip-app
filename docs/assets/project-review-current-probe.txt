@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import {writeFile} from 'node:fs/promises';
+import {createApp} from '../../server/app.mjs';
+import {createLiveTripServices} from '../../server/live-trip.mjs';
+import {ROUTE_SOURCE} from '../../server/geography.mjs';
+import {saveSampleDraft} from '../../public/sample-drafts.mjs';
+const now=()=>Date.parse('2026-10-04T08:00:00Z');
+const input={origin:{label:'TEST ONLY Lyon',coordinates:[4.8,45.7]},destination:{label:'TEST ONLY Paris',coordinates:[2.3,48.8]},waypoints:[]};
+const result={status:'ready',...input,routes:[{id:'test-road',distanceMeters:100000,durationSeconds:3600,legs:[{distanceMeters:100000,durationSeconds:3600}],geometry:{type:'LineString',coordinates:[input.origin.coordinates,input.destination.coordinates]}}],source:ROUTE_SOURCE,dataMode:'provider-reference',providerMode:'reference',fetchedAt:new Date(now()).toISOString()};
+const services=createLiveTripServices({env:{},now,tolls:{query:async()=>({status:'disabled'}),capabilities:()=>({})}});
+const first=services.register(result,input);for(let i=1;i<100;i++)services.register(result,input);
+let routeCalls=0;
+const app=createApp({env:{},now,liveServices:services,geographyProvider:{route:async()=>{routeCalls++;return structuredClone(result);},geocode:async()=>({status:'unavailable'})}});
+await new Promise(resolve=>app.listen(0,'127.0.0.1',resolve));
+let observation;
+try{
+ const response=await fetch(`http://127.0.0.1:${app.address().port}/api/route`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input)});
+ const body=await response.json();assert.equal(response.status,429);assert.equal(body.error.code,'PLANNER_CAPACITY');assert.equal(routeCalls,1);
+ const old=await services.estimate({quoteToken:first.quoteToken,profile:{kind:'petrol',consumptionPer100:6.5,priceMilliEurosPerUnit:1900}});assert.equal(old.status,'ready');
+ const record={id:'test-existing',name:'TEST ONLY existing',savedAt:'2026-10-04',request:{routeId:'paris-nice'},response:{},selectedPlanId:'test-plan'};
+ const damaged={id:'test-damaged',name:'TEST ONLY damaged',savedAt:'2026-10-04',request:{routeId:'unsupported'}};
+ let bytes=JSON.stringify([record,damaged]);const storage={getItem:()=>bytes,setItem:(_key,value)=>{bytes=value;}};
+ assert.equal(saveSampleDraft({...record,id:'test-new',name:'TEST ONLY new'},storage),true);
+ assert.equal(JSON.parse(bytes).some(row=>row.id===damaged.id),false);
+ observation={testOnly:true,status:'reproduced',checkedAt:new Date().toISOString(),route:{capacity:100,status:response.status,errorCode:body.error.code,upstreamCallsAfterStoreAlreadyFull:routeCalls,previousAuthorityStillReady:old.status==='ready'},history:{readableMixedArray:true,saveSucceeded:true,previousDamagedEntryRetained:false},scope:'Owned loopback HTTP and synthetic local storage; no actual paid dispatch, user history, devices or deployment.'};
+ console.log(JSON.stringify(observation));await writeFile(new URL('./observations.json',import.meta.url),JSON.stringify(observation,null,2)+'\n');
+}finally{app.closeAllConnections();await new Promise(resolve=>app.close(resolve));}

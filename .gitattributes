@@ -5,3 +5,5 @@ docs/assets/ios-planner-text-*-tree.txt whitespace=-blank-at-eol
 # Keep these two failure captures byte-exact; source whitespace rules stay intact.
 docs/assets/restaurant-budget-initial-red.log whitespace=-blank-at-eol
 docs/assets/restaurant-budget-pacing-red.log whitespace=-blank-at-eol
+# Preserve blank context lines in this byte-exact review replay patch.
+docs/assets/project-review-current-candidate.patch whitespace=-blank-at-eol

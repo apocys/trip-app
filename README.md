@@ -1,5 +1,7 @@
 # Miloroute
 
+**Current review checkpoint:** [full ordered 46-item delivery review](docs/PROJECT-REVIEW-2026-10-04-CURRENT.md) and [roadmap](docs/EXPERIENCE-ROADMAP.md) distinguish integrated `c216ab1` from unfinished A11/A40/A46 candidates. Fresh focused tests pass, but candidate lint fails coherent-shell integration; capacity HTTP/feedback, damaged-history recovery and mobile meal-review visibility remain open. Earlier receipts below keep their historical source scope. No production acceptance is added.
+
 **Installed-shell bridge:** [one coherent installed release](docs/SHELL-COHERENCE.md) verifies candidate hashes and pins controlled documents/modules to one active cache. Initial network loading, legacy migration, signed phones and hosted acceptance remain open.
 
 **Reliability stage delivered:** [storage resilience](docs/STORAGE-RESILIENCE.md) keeps the map/address planner usable when storage is denied and protects saved trips from replacement after failed reads. Partial deletion gives concise EN/FR feedback; other review findings and live-release gates remain open.

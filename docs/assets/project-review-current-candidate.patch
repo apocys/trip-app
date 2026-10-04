@@ -1,0 +1,1014 @@
+diff --git a/public/app.js b/public/app.js
+index 8785b18..2f9a0db 100644
+--- a/public/app.js
++++ b/public/app.js
+@@ -64,6 +64,7 @@ import {icon,hydrateIcons} from './icons.mjs';
+ import {hydrateMilo,setMiloState,resetMilo,playMiloWelcome,setMiloPaused,releaseMilo} from './motion.mjs';
+ import {propertyPhoto,providerBrands,watchVisualFallbacks} from './provider-visuals.mjs';
+ import {readRoadDrafts,saveRoadDraft,deleteRoadDraft,clearRoadDrafts,updateRoadDraftProgress} from './route-drafts.mjs';
++import {readSampleDrafts,saveSampleDraft,deleteSampleDraft,clearSampleDrafts} from './sample-drafts.mjs';
+ import {createTravellerProfile} from './traveller-profile-ui.mjs';
+ import {normalizeTravellerProfile} from './traveller-profiles.mjs';
+ 
+@@ -143,6 +144,7 @@ function findRestaurantsAtStop(id){
+ }
+ function findMealArea(windowId,{corridor=false}={}){
+   if(planningMode!=='precise')return;
++  if(tripSchedule.requiresMealPreferencesReview()){reviewMealPreferences();return;}
+   showView('planner');setSheetExpanded(true);if(corridor)void mealRoadSearch?.searchCorridor(windowId);else void mealRoadSearch?.searchWindow(windowId);
+   const target=element('meal-road-search').querySelector('summary'),sheet=window.innerWidth>800?element('meal-road-search').closest('.journey-sidebar'):element('trip-sheet');
+   if(target instanceof HTMLElement&&sheet instanceof HTMLElement){target.focus({preventScroll:true});sheet.scrollTo({top:Math.max(0,sheet.scrollTop+target.getBoundingClientRect().top-sheet.getBoundingClientRect().top-70),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+@@ -157,7 +159,6 @@ function showPlannedStopOnMap(id){
+   tripStops.selectStop(id);tripTimeline?.selectStop(id);setSheetExpanded(false);
+   precisePlanner.focusStop(id,{focusButton:true});
+ }
+-const storageKey = 'miloroute.saved-trips.v1';
+ 
+ function t(key) { return (['areaPlanBreak','mealPlan','mealDirectoryNote','mealTimingNote'].includes(key)?areaComparisonMessages[language][key]:key==='stayCompareProperty'?stayComparisonMessages[language][key]:undefined) ?? energyPlanMessages[language][key] ?? scheduleMessages[language][key] ?? drivingMessages[language][key] ?? chargingPlanningMessages[language][key] ?? fuelMessages[language][key] ?? tripStopMessages[language][key] ?? liveMessages[language][key] ?? evMessages[language][key] ?? shellMessages[language][key] ?? mobileMessages[language][key] ?? locationMessages[language][key] ?? messages[language][key] ?? key; }
+ function escapeHtml(value) { return String(value ?? '').replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character])); }
+@@ -318,14 +319,6 @@ async function loadPlaces() {
+   } catch { element('contact-options').textContent = t('contactFailed'); }
+ }
+ 
+-/** @returns {SavedTrip[]} */
+-function savedTrips() {
+-  try {
+-    const data = JSON.parse(localStorage.getItem(storageKey) ?? '[]');
+-    if (!Array.isArray(data)) return [];
+-    return data.filter(item => item && typeof item.id === 'string' && typeof item.name === 'string' && item.name.length <= 70 && typeof item.savedAt === 'string' && item.request && typeof item.request === 'object' && ['paris-barcelona','paris-nice'].includes(item.request.routeId)).slice(0,20);
+-  } catch { return []; }
+-}
+ async function openSavedTrip(trip) {
+   setPlanningMode('sample',false);
+   fillForm(trip.request);
+@@ -334,12 +327,11 @@ async function openSavedTrip(trip) {
+     response=trip.response;selectedPlanId=trip.selectedPlanId;renderResults();showView('planner');feedback(t('savedUnverified'));
+   }
+ }
+-function storeTrips(trips,toastOnFailure=true) { try { localStorage.setItem(storageKey,JSON.stringify(trips)); return true; } catch { if(toastOnFailure)toast(t('storageUnavailable')); return false; } }
+ function renderSaved() {
+-  const trips = savedTrips();
++  const sampleHistory=readSampleDrafts(),trips=sampleHistory.drafts;
+   const roadDrafts = readRoadDrafts();
+   element('road-saved-options').innerHTML = roadDrafts.map(draft=>`<article class="saved-card"><div><h3>${escapeHtml(humanPlaceLabel(draft.name,t('yourTrip')))}</h3><p>${escapeHtml(humanPlaceLabel(draft.snapshot.origin.label,t('mapPin')))} → ${escapeHtml(humanPlaceLabel(draft.snapshot.destination.label,t('mapPin')))}</p><span class="draft-label">${escapeHtml(t('routeSaved'))}</span></div><div class="saved-actions"><button class="secondary-button" type="button" data-open-road="${escapeHtml(draft.id)}">${icon('route')}${escapeHtml(t('openTrip'))}</button><button class="text-button" type="button" data-delete-road="${escapeHtml(draft.id)}">${escapeHtml(t('deleteTrip'))}</button></div></article>`).join('');
+-  element('saved-options').innerHTML = trips.length ? trips.map(trip => `<article class="saved-card"><div><h3>${escapeHtml(trip.name)}</h3><p>${escapeHtml(trip.request.origin ?? 'Paris')} → ${escapeHtml(trip.request.destination ?? '')} · ${escapeHtml(trip.request.departureDate ?? '')}</p><span class="draft-label">${escapeHtml(t('savedDraft'))}</span></div><div class="saved-actions"><button class="secondary-button" type="button" data-open-trip="${escapeHtml(trip.id)}">${escapeHtml(t('openTrip'))}</button><button class="text-button" type="button" data-delete-trip="${escapeHtml(trip.id)}">${escapeHtml(t('deleteTrip'))}</button></div></article>`).join('') : roadDrafts.length ? '' : `<div class="empty-state"><span class="empty-symbol">↝</span><p>${escapeHtml(t('noSaved'))}</p></div>`;
++  element('saved-options').innerHTML = sampleHistory.status==='unavailable'?`<p class="inline-notice" role="status">${escapeHtml(t('storageUnavailable'))}</p>`:trips.length ? trips.map(trip => `<article class="saved-card"><div><h3>${escapeHtml(trip.name)}</h3><p>${escapeHtml(trip.request.origin ?? 'Paris')} → ${escapeHtml(trip.request.destination ?? '')} · ${escapeHtml(trip.request.departureDate ?? '')}</p><span class="draft-label">${escapeHtml(t('savedDraft'))}</span></div><div class="saved-actions"><button class="secondary-button" type="button" data-open-trip="${escapeHtml(trip.id)}">${escapeHtml(t('openTrip'))}</button><button class="text-button" type="button" data-delete-trip="${escapeHtml(trip.id)}">${escapeHtml(t('deleteTrip'))}</button></div></article>`).join('') : roadDrafts.length ? '' : `<div class="empty-state"><span class="empty-symbol">↝</span><p>${escapeHtml(t('noSaved'))}</p></div>`;
+ }
+ function showView(view) {
+   if(view!==currentView)cancelProfileReviewReturn('changed');
+@@ -525,7 +517,7 @@ function tripReviewInput() {
+ }
+ function tripSourceGuard(){return {nightRevision:overnightJourneys?.getAutomaticRevision(),fuel:fuelJourneys?.getReviewKey(),charging:chargingJourneys?.getReviewKey(),discovery:chargingGeneration,meals:mealRoadSearch?.getPreparationGuard()};}
+ function tripSourceInput(){
+-  if(planningMode!=='precise')return null;
++  if(planningMode!=='precise'||tripSchedule.requiresMealPreferencesReview())return null;
+   const current=currentItineraryPlan();if(!current)return null;
+   const stay=livePlanner.getPreparationContext(),collector=JSON.parse((value('vehicle')==='ev'?chargingJourneys:fuelJourneys)?.getReviewKey()??'{}');
+   const retainedEnergy=Boolean(collector.selected?.length||collector.lost||current.energyDraft.stops.some(row=>row.offers?.some(offer=>['reported','ev-session'].includes(offer.sourceMode))));
+@@ -533,7 +525,14 @@ function tripSourceInput(){
+   return {current,...stay,mealInput,hotelRecords:itineraryComparison?.getHotelRecords()??[],chargingVenueSources:chargingData?.status==='ready'?(chargingData.stations??[]).slice(0,200).map(station=>Object.fromEntries(['id','name','address','coordinates','fetchedAt','sourceUrl'].filter(field=>station[field]!==undefined).map(field=>[field,structuredClone(station[field])]))):[],fuelSearchState:fuelSearch?.getPreparationState(),sourceBusy:stay.busy||Boolean(mealState?.busy)||Boolean(collector.busy)||Boolean(chargingController)||Boolean(fuelSearch?.getPreparationState().busy),kind:value('vehicle'),fuelGrade:fuelSearch?.getProfileDefaults().fuelGrade??null,chargingFilters:chargingFilters(),...(value('vehicle')==='ev'?{evOptions:evQuotes?.getVehicleOptions()??{vehicleId:'',vehicles:[]}}:{}),retainedEnergy,energyChoicesLost:Boolean(collector.lost),retainedRecords:overnightJourneys.getSourceRecords()};
+ }
+ function revealTripTool(id) {tripInterface?.reveal(id);return element(id);}
++function reviewMealPreferences(){
++  showView('planner');setSheetExpanded(true);const target=element('meal-agenda');
++  for(const details of target.querySelectorAll('details'))details.open=true;
++  target.scrollIntoView({block:'start',behavior:'auto'});
++  /** @type {HTMLElement|null} */(target.querySelector('[data-meal-review-confirm]')??target.querySelector('[data-meal-config="minimumMinutes"]'))?.focus({preventScroll:true});
++}
+ function reviewSourceInputs({vehicle=false}={}) {
++  if(tripSchedule.requiresMealPreferencesReview()){reviewMealPreferences();return;}
+   if(['routing','stops'].includes(guidedTripState)||livePlanner.getPreparationContext().busy)return;
+   guidedTripFlow?.cancel();
+   showView('planner');setSheetExpanded(true);
+@@ -573,12 +572,14 @@ function openTripReviewProfile({purpose}){
+   }});
+ }
+ function freshTripReviewState(){
++  if(tripSchedule.requiresMealPreferencesReview())return {ready:false,reason:'meal-settings'};
+   if(planningMode!=='precise'||tripInterface?.getMode()!=='easy'||currentView!=='planner'||navigator.onLine===false)return {ready:false,reason:'inputs'};
+   let input;try{tripExpenses.getExpenses();input=tripSourceInput();}catch{return {ready:false,reason:'inputs'};}
+   if(!input?.areas||!Number.isFinite(input.areas.expiry)||input.areas.expiry<=Date.now())return {ready:false,reason:'road'};
+   return {ready:!input.sourceBusy,busy:Boolean(input.sourceBusy),reason:input.sourceBusy?'busy':'ready'};
+ }
+ function editTripReview(panel,path=null) {
++  if(panel==='meal-settings'){reviewMealPreferences();return;}
+   showView('planner');setSheetExpanded(true);
+   if(panel==='timing'){
+     editTripTiming();const match=/^stop\.(\d+)\.(breakMinutes|nextDepartureLocal)$/.exec(path??'');
+@@ -662,7 +663,7 @@ function initializePreciseExperience() {
+   tripStopChange=createTripStopChange({dialog:element('trip-stop-change-dialog'),getLanguage:()=>language,getState:()=>{if(planningMode!=='precise')return null;const snapshot=precisePlanner.snapshot();if(!snapshot)return null;return {snapshot,settings:formRequest(),schedule:tripSchedule.getSettings(),meals:tripSchedule.getMeals(),energyDraft:energyPlanner.snapshotDraft(),expenses:tripExpenses.getExpenses()};},onApply:state=>{const applied=applyItineraryOption({...state,snapshot:{...state.snapshot,meals:state.meals}});if(applied){document.body.dataset.journeyFocus='true';tripTimeline.render();element('trip-timeline').scrollIntoView({block:'start',behavior:'auto'});}return applied;},onDetails:openPlannedStopCard,onFeedback:toast,onUndoChange:()=>tripTimeline.render(),onReturnFocus:id=>{precisePlanner.focusStop(id);tripStops.selectStop(id);tripTimeline.selectStop(id);const action=[...element('trip-timeline').querySelectorAll('[data-timeline-change]')].find(button=>button.getAttribute('data-timeline-id')===id);action?.scrollIntoView({block:'center',behavior:'auto'});/** @type {HTMLElement|null} */(action)?.focus({preventScroll:true});}});
+   tripRecheck=createTripRecheck({dialog:element('trip-recheck-dialog'),getLanguage:()=>language,getState:()=>{if(planningMode!=='precise')return null;const snapshot=precisePlanner.snapshot();if(!snapshot)return null;return {snapshot,settings:formRequest(),schedule:tripSchedule.getSettings(),meals:tripSchedule.getMeals(),energyDraft:energyPlanner.snapshotDraft(),expenses:tripExpenses.getExpenses()};},onApply:state=>{const selected=tripTimeline.getSelectedStop();const applied=applyItineraryOption({...state,snapshot:{...state.snapshot,meals:state.meals}});if(applied){document.body.dataset.journeyFocus='true';tripTimeline.render();if(selected){precisePlanner.focusStop(selected);tripStops.selectStop(selected);tripTimeline.selectStop(selected);}}return applied;},onFeedback:toast,onReturnFocus:()=>{const action=element('trip-timeline').querySelector('[data-timeline-recheck]');action?.scrollIntoView({block:'center',behavior:'auto'});/** @type {HTMLElement|null} */(action)?.focus({preventScroll:true});}});
+   restaurantSearch=createRestaurantSearch({container:element('restaurant-search'),getLanguage:()=>language,getSnapshot:()=>planningMode==='precise'?precisePlanner.snapshot():null,getFoodPreferences:()=>formRequest().preferences.foodPreferences,onShowMap:showDiscoveryOnMap,onDiscoveries:items=>{updateDiscoveryMap('food',items);if(items.length)activateDiscoveryMap('food');},onChoose:prepareRestaurantBreak});restaurantSearch.sync();
+-  mealRoadSearch=createMealRoadSearch({onPreparationChange:()=>tripSourcePreparation?.render(),container:element('meal-road-search'),getLanguage:()=>language,getSnapshot:()=>planningMode==='precise'?precisePlanner.snapshot():null,getSchedule:()=>tripSchedule.getSettings(),getDepartureDate:()=>value('departureDate'),getMealPreferences:()=>tripSchedule.getMealPreferences(),getFoodPreferences:()=>formRequest().preferences.foodPreferences,onShowMap:showDiscoveryOnMap,onDiscoveries:items=>{updateDiscoveryMap('meal-food',items);if(items.length)activateDiscoveryMap('meal-food');},onChoose:prepareRestaurantBreak});mealRoadSearch.sync();
++  mealRoadSearch=createMealRoadSearch({onPreparationChange:()=>tripSourcePreparation?.render(),container:element('meal-road-search'),getLanguage:()=>language,getSnapshot:()=>planningMode==='precise'?precisePlanner.snapshot():null,getSchedule:()=>tripSchedule.getSettings(),getDepartureDate:()=>value('departureDate'),getMealPreferences:()=>tripSchedule.requiresMealPreferencesReview()?null:tripSchedule.getMealPreferences(),getFoodPreferences:()=>formRequest().preferences.foodPreferences,onShowMap:showDiscoveryOnMap,onDiscoveries:items=>{updateDiscoveryMap('meal-food',items);if(items.length)activateDiscoveryMap('meal-food');},onChoose:prepareRestaurantBreak});mealRoadSearch.sync();
+   stayComparison=createStayComparison({container:element('stay-comparison'),getLanguage:()=>language,getSnapshot:()=>{const snapshot=planningMode==='precise'?precisePlanner.snapshot():null;return snapshot?{...snapshot,planningContext:formRequest()}:null;},onFeedback:toast,onAddStay:(candidate,options)=>{const added=tripStops.addStay(candidate,options);if(added){showView('planner');setSheetExpanded(true);element('trip-stops').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}return added;}});
+   itineraryComparison=createItineraryComparison({container:element('itinerary-comparison'),getLanguage:()=>language,isVisible:()=>planningMode==='precise'&&Boolean(precisePlanner.snapshot()),canApplyPlan:()=>planningMode==='precise'&&Boolean(precisePlanner.snapshot()),getCurrentPlan:currentItineraryPlan,onFeedback:toast,onApplyPlan:applyItineraryOption});
+   overnightAlternatives=createOvernightAlternatives({container:element('overnight-alternatives'),getLanguage:()=>language,getCurrentPlan:currentItineraryPlan,getExistingPlans:()=>itineraryComparison.getPlans(),onFeedback:toast,onPreparedPlans:plans=>{
+@@ -744,11 +745,11 @@ function initializePreciseExperience() {
+   element('contact-options').addEventListener('click',event=>{const button=event.target instanceof Element?event.target.closest('[data-compare-property]'):null;if(!(button instanceof HTMLButtonElement))return;const place=places?.overnightProperties.find(place=>place.id===button.dataset.compareProperty);if(!place)return;const contact=getReservationContact(place);tripInterface?.reveal('real-stays');stayComparison.prepareStay({name:place.name,address:place.address,phone:contact?.href?.slice(4)??null,sourceUrl:safeLink(place.sources[0])});showView('planner');setSheetExpanded(true);element('stay-comparison').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+   fuelSearch=createFuelSearch({container:element('fuel-options'),controls:element('fuel-controls'),button:element('refresh-fuel'),onResults:items=>updateDiscoveryMap('fuel',items),onData:data=>{fuelDetours.setFuelResult(data);energyPlanner.setFuelResult(data);fuelJourneys.setFuelResult(data);},onSearch:()=>activateDiscoveryMap('fuel'),onCompareStation:id=>fuelDetours.chooseStation(id),onShowMap:showDiscoveryOnMap,t,getLanguage:()=>language,getContext:()=>({origin:precisePlanner.getPoint('origin'),destination:precisePlanner.getPoint('destination'),stops:tripStops.getStops(),vehicle:value('vehicle'),sample:planningMode==='sample',snapshot:planningMode==='precise'?precisePlanner.snapshot():null}),onAddBreak:candidate=>{const added=tripStops.addBreak(candidate);if(added){showView('planner');element('trip-stops').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}return added;},onFeedback:toast});
+   document.querySelectorAll('button[data-planning-mode]').forEach(button=>button.addEventListener('click',()=>setPlanningMode(/** @type {HTMLElement} */(button).dataset.planningMode)));
+-  element('save-road').addEventListener('click',()=>{if(!validateTripExpenses())return;if(!validateTripBudget()){/** @type {HTMLDetailsElement} */(element('trip-preferences')).open=true;control('tripBudget').focus();return;}const snapshot=precisePlanner.snapshot();if(!snapshot)return;/** @type {HTMLInputElement} */(element('trip-name')).value=`${snapshot.origin.label} → ${snapshot.destination.label}`.slice(0,70);saveDialog.showModal();});
++  element('save-road').addEventListener('click',()=>{if(tripSchedule.requiresMealPreferencesReview()){reviewMealPreferences();return;}if(!validateTripExpenses())return;if(!validateTripBudget()){/** @type {HTMLDetailsElement} */(element('trip-preferences')).open=true;control('tripBudget').focus();return;}const snapshot=precisePlanner.snapshot();if(!snapshot)return;/** @type {HTMLInputElement} */(element('trip-name')).value=`${snapshot.origin.label} → ${snapshot.destination.label}`.slice(0,70);saveDialog.showModal();});
+   element('road-saved-options').addEventListener('click',async event=>{
+     const button=event.target instanceof Element?event.target.closest('button'):null;if(!(button instanceof HTMLButtonElement))return;
+     if(button.dataset.deleteRoad&&confirm(t('confirmDelete'))){if(deleteRoadDraft(button.dataset.deleteRoad)){if(navigationRoadId===button.dataset.deleteRoad)navigationRoadId=null;renderSaved();toast(t('deleted'));}else toast(t('storageUnavailable'));}
+-    if(button.dataset.openRoad){try{const draft=readRoadDrafts().find(item=>item.id===button.dataset.openRoad);if(!draft)return;navigationRoadId=null;navigationJourney?.reset();setPlanningMode('precise');energyPlanner.reset();fillForm(draft.preferences);tripStops.setStops(draft.snapshot.stops??[]);tripSchedule.setSettings(draft.snapshot.schedule);tripSchedule.setMeals(draft.snapshot.meals);tripExpenses.setExpenses(draft.snapshot.expenses);stopsFingerprint=tripStopsFingerprint(tripStops.getStops());precisePlanner.refreshStops();precisePlanner.restore(draft.snapshot);navigationJourney?.restore(draft.snapshot.navigationProgress);navigationRoadId=draft.id;showView('planner');const status=navigator.onLine?await precisePlanner.plan({preferredId:draft.snapshot.selectedRouteId}):'failed';if(status!=='success'&&planningMode==='precise'&&precisePlanner.snapshot())feedback(t('routeRecheckFailed'));}catch{feedback(t('savedRoadInvalid'));showView('planner');}}
++    if(button.dataset.openRoad){try{const draft=readRoadDrafts().find(item=>item.id===button.dataset.openRoad);if(!draft)return;navigationRoadId=null;navigationJourney?.reset();setPlanningMode('precise');energyPlanner.reset();fillForm(draft.preferences);tripStops.setStops(draft.snapshot.stops??[]);tripSchedule.restoreMealPreferences(draft.snapshot.mealPreferences);tripSchedule.setSettings(draft.snapshot.schedule);tripSchedule.setMeals(draft.snapshot.meals);tripExpenses.setExpenses(draft.snapshot.expenses);stopsFingerprint=tripStopsFingerprint(tripStops.getStops());precisePlanner.refreshStops();precisePlanner.restore(draft.snapshot);navigationJourney?.restore(draft.snapshot.navigationProgress);navigationRoadId=draft.id;showView('planner');const status=navigator.onLine?await precisePlanner.plan({preferredId:draft.snapshot.selectedRouteId}):'failed';if(status!=='success'&&planningMode==='precise'&&precisePlanner.snapshot())feedback(t('routeRecheckFailed'));}catch{feedback(t('savedRoadInvalid'));showView('planner');}}
+   });
+   element('find-charging').addEventListener('click',()=>{void loadCharging();});element('charging-location').addEventListener('change',()=>{clearCharging();refreshChargingContext();});
+   for(const id of ['charging-connector','charging-power'])element(id).addEventListener('change',()=>{if(chargingController&&chargingIsCorridor())clearCharging();renderCharging();updateChargingQuoteStations();});
+@@ -826,24 +827,23 @@ element('save-form').addEventListener('submit',event => {
+   event.preventDefault();
+   const name = /** @type {HTMLInputElement} */ (element('trip-name')).value.trim(); if (!name) return;
+   resetSaveFailure();
+-  if(planningMode === 'precise'){if(!validateTripExpenses()){saveDialog.close();return;}const snapshot=precisePlanner.snapshot(),expenses=tripExpenses.getExpenses(),savedSnapshot=snapshot?{...snapshot,schedule:tripSchedule.getSettings(),meals:tripSchedule.getMeals()}:null;if(savedSnapshot){savedSnapshot.navigationProgress=navigationJourney?.getProgress();delete savedSnapshot.expenses;if(expenses!==undefined)savedSnapshot.expenses=expenses;}if(snapshot && saveRoadDraft({name,snapshot:savedSnapshot,preferences:formRequest()})){navigationRoadId=readRoadDrafts()[0]?.id??null;saveDialog.close();toast(t('saved'),true);tripAlert({title:t('savedTripAlert'),body:t('savedTripBody'),kind:'success'});renderSaved();}else showSaveFailure();return;}
++  if(planningMode === 'precise'){if(!validateTripExpenses()){saveDialog.close();return;}const snapshot=precisePlanner.snapshot(),expenses=tripExpenses.getExpenses(),savedSnapshot=snapshot?{...snapshot,schedule:tripSchedule.getSettings(),meals:tripSchedule.getMeals(),mealPreferences:tripSchedule.getMealPreferences()}:null;if(savedSnapshot){savedSnapshot.navigationProgress=navigationJourney?.getProgress();delete savedSnapshot.expenses;if(expenses!==undefined)savedSnapshot.expenses=expenses;}if(snapshot && saveRoadDraft({name,snapshot:savedSnapshot,preferences:formRequest()})){navigationRoadId=readRoadDrafts()[0]?.id??null;saveDialog.close();toast(t('saved'),true);tripAlert({title:t('savedTripAlert'),body:t('savedTripBody'),kind:'success'});renderSaved();}else showSaveFailure();return;}
+   if (!response || !chosenPlan()) return;
+-  const trips = savedTrips();
+   const record = {id:crypto.randomUUID(),name,request:response.request,response,selectedPlanId,savedAt:new Date().toISOString()};
+-  if (storeTrips([record,...trips].slice(0,20),false)) { saveDialog.close(); toast(t('saved'),true); renderSaved(); }else showSaveFailure();
++  if (saveSampleDraft(record)) { saveDialog.close(); toast(t('saved'),true); renderSaved(); }else showSaveFailure();
+ });
+ element('saved-options').addEventListener('click',event => {
+   const button = event.target instanceof Element ? event.target.closest('button') : null;
+   if (!(button instanceof HTMLButtonElement)) return;
+-  if (button.dataset.deleteTrip && confirm(t('confirmDelete'))) { if (storeTrips(savedTrips().filter(trip => trip.id !== button.dataset.deleteTrip))) {renderSaved();toast(t('deleted'));} }
++  if (button.dataset.deleteTrip && confirm(t('confirmDelete'))) { const deleted=deleteSampleDraft(button.dataset.deleteTrip);renderSaved();toast(t(deleted?'deleted':'storageUnavailable')); }
+   if (button.dataset.openTrip) {
+-    const trip = savedTrips().find(item => item.id === button.dataset.openTrip);
++    const trip = readSampleDrafts().drafts.find(item => item.id === button.dataset.openTrip);
+     if (trip) void openSavedTrip(trip).catch(()=>feedback(t('planFailed')));
+   }
+ });
+ element('clear-trips').addEventListener('click',() => {
+   if(!confirm(t('confirmClear')))return;
+-  const sampleCleared=storeTrips([]),roadsCleared=clearRoadDrafts();
++  const sampleCleared=clearSampleDrafts(),roadsCleared=clearRoadDrafts();
+   if(roadsCleared)navigationRoadId=null;
+   renderSaved();toast(t(sampleCleared&&roadsCleared?'cleared':'clearTripsFailed'));
+ });
+@@ -870,11 +870,12 @@ guidedTripFlow=createGuidedTripFlow({getContext:()=>{
+   if(planningMode!=='precise'||tripInterface.getMode()!=='easy'||currentView!=='planner'||navigator.onLine===false)return null;
+   return {settings:formRequest(),origin:precisePlanner.getPoint('origin'),destination:precisePlanner.getPoint('destination'),labels:[value('locationOrigin'),value('locationDestination')],stops:tripStops.getStops(),schedule:tripSchedule.getSettings(),energy:energyPlanner.snapshotDraft(),expenses:tripExpenses.getExpenses()};
+ },getSources:()=>{try{const input=tripSourceInput();if(input)return input;}catch{}return livePlanner.getPreparationContext().busy?{sourceBusy:true}:null;},planRoad:()=>precisePlanner.plan(),onContinue:()=>{
++  if(tripSchedule.requiresMealPreferencesReview()){reviewMealPreferences();return false;}
+   if(/** @type {HTMLDialogElement} */(element('trip-input-review-dialog')).open)return false;
+   if(tripSchedule.getSettings().departureTime===null){element('guided-trip-time').focus({preventScroll:true});return false;}
+   if(!tripSourceInput())return false;
+   tripSourcePreparation.open();return /** @type {HTMLDialogElement} */(element('trip-source-dialog')).open;
+-},onState:state=>{guidedTripState=state;renderGuidedTripControls();if(state==='inputs'){if(!validateTripExpenses())return;if(tripSchedule.getSettings().departureTime===null)element('guided-trip-time').focus({preventScroll:true});else if(energyPlanner.snapshotDraft().joint)reviewSourceInputs();}}});
++},onState:state=>{guidedTripState=state;renderGuidedTripControls();if(state==='inputs'){if(tripSchedule.requiresMealPreferencesReview()){reviewMealPreferences();return;}if(!validateTripExpenses())return;if(tripSchedule.getSettings().departureTime===null)element('guided-trip-time').focus({preventScroll:true});else if(energyPlanner.snapshotDraft().joint)reviewSourceInputs();}}});
+ element('guided-trip-date').addEventListener('click',()=>editTripReview('trip','departureDate'));
+ element('guided-trip-vehicle').addEventListener('click',()=>reviewSourceInputs({vehicle:true}));
+ for(const id of ['guided-trip-time','guided-trip-zone'])element(id).addEventListener('change',()=>{
+diff --git a/public/meal-agenda-i18n.mjs b/public/meal-agenda-i18n.mjs
+index 53ee73c..4fdd2d6 100644
+--- a/public/meal-agenda-i18n.mjs
++++ b/public/meal-agenda-i18n.mjs
+@@ -1,8 +1,8 @@
+ export const mealAgendaMessages = {
+- en: {mealAlternatives:'Find alternatives', selectedUnknown:'Timing unknown', 'selected-fits':'Fits your meal window', 'selected-outside-window':'Outside your meal window', 'selected-too-short':'Pause too short', 'selected-unknown':'Set the missing timings', editPause:'Edit pause duration', selectedScope:'Timing only · opening and meal cost unconfirmed.', exploreWindow:'Explore meal window',
++ en: {savedDefaultsReview:'Saved meal settings unavailable. Review these defaults.',confirmSettings:'Use these meal settings',mealAlternatives:'Find alternatives', selectedUnknown:'Timing unknown', 'selected-fits':'Fits your meal window', 'selected-outside-window':'Outside your meal window', 'selected-too-short':'Pause too short', 'selected-unknown':'Set the missing timings', editPause:'Edit pause duration', selectedScope:'Timing only · opening and meal cost unconfirmed.', exploreWindow:'Explore meal window',
+  title:'Meals along the way',find:'Find food near stop',findRoad:'Find food along this leg',settings:'Meal preferences',lunch:'Lunch',dinner:'Dinner',suggest:'Find a restaurant',packed:'Packed food',skip:'No meal stop',from:'From',until:'Until',minutes:'Meal time · min',pause:'Best timing fit',alternatives:'Other pauses',browse:'Choose a food stop',reviews:'Restaurants on Google Maps',map:'Show stop',editTiming:'Set trip timing',none:'No meal window during this drive',unknown:'Set the missing trip timings',stale:'Recheck your road first',partial:'Later meals need confirmed timings',invalid:'Use a same-day window and 15–180 whole minutes',invalidWindow:'This meal clock is ambiguous or does not exist',truncated:'First 30 travel days shown',needsStop:'A food stop is still needed',packedNote:'Plan where to eat your packed food',packedFit:'Pause fits your meal time',scope:'Timing fit only · food, access, hours and cost unconfirmed.',external:'External search · review the exact venue and dated opening hours.',zone:'All meal windows use',driving:'Driving leg',available:'Available pause',history:'Saved road estimates · recheck',
+  },
+- fr: {mealAlternatives:'Chercher des alternatives', selectedUnknown:'Horaire inconnu', 'selected-fits':'Dans votre créneau repas', 'selected-outside-window':'Hors de votre créneau repas', 'selected-too-short':'Pause trop courte', 'selected-unknown':'Compléter les horaires', editPause:'Modifier la durée', selectedScope:'Horaire uniquement · ouverture et prix du repas à confirmer.', exploreWindow:'Explorer le créneau repas',
++ fr: {savedDefaultsReview:'Préférences repas absentes. Vérifiez ces réglages.',confirmSettings:'Utiliser ces réglages repas',mealAlternatives:'Chercher des alternatives', selectedUnknown:'Horaire inconnu', 'selected-fits':'Dans votre créneau repas', 'selected-outside-window':'Hors de votre créneau repas', 'selected-too-short':'Pause trop courte', 'selected-unknown':'Compléter les horaires', editPause:'Modifier la durée', selectedScope:'Horaire uniquement · ouverture et prix du repas à confirmer.', exploreWindow:'Explorer le créneau repas',
+  title:'Repas en chemin',find:'Manger près de cette pause',findRoad:'Chercher un repas sur cette étape',settings:'Préférences repas',lunch:'Déjeuner',dinner:'Dîner',suggest:'Trouver un restaurant',packed:'Repas emporté',skip:'Pas de pause repas',from:'De',until:'À',minutes:'Durée du repas · min',pause:'Meilleur créneau',alternatives:'Autres pauses',browse:'Choisir une pause repas',reviews:'Restaurants sur Google Maps',map:'Voir la pause',editTiming:'Choisir les horaires',none:'Aucun créneau repas pendant ce trajet',unknown:'Compléter les horaires du trajet',stale:'Revérifier le trajet d’abord',partial:'Les repas suivants attendent les horaires',invalid:'Choisir un créneau dans la journée et 15–180 minutes entières',invalidWindow:'Cette heure de repas est ambiguë ou inexistante',truncated:'Les 30 premiers jours de route sont affichés',needsStop:'Une pause repas reste à choisir',packedNote:'Prévoir où manger votre repas emporté',packedFit:'La pause convient à votre repas',scope:'Créneau uniquement · repas, accès, ouverture et coût à confirmer.',external:'Recherche externe · vérifier le lieu exact et l’ouverture à la date prévue.',zone:'Les créneaux repas utilisent',driving:'Étape de conduite',available:'Pause disponible',history:'Conduite enregistrée · revérifier',
+  },
+ };
+diff --git a/public/meal-agenda-ui.mjs b/public/meal-agenda-ui.mjs
+index dc0b2d8..8f427fe 100644
+--- a/public/meal-agenda-ui.mjs
++++ b/public/meal-agenda-ui.mjs
+@@ -10,7 +10,7 @@ const escape=value=>String(value??'').replace(/[&<>"']/g,character=>({'&':'&amp;
+ const modes=['suggest','packed','skip'];
+ /** Local timing suggestions, never restaurant inventory or concurrent charging/rest. */
+ export function createMealAgenda({container,getLanguage,getFoodPreferences=()=>[],onShowMap=_id=>{},onFindRestaurants=_id=>{},onFindAlongRoad=_id=>{},onExploreWindow=_id=>{},onPreferencesChange=()=>{},onBrowseFood=()=>{},onEditTiming=()=>{},onEditMealStop=_id=>{}}) {
+- let context=null,draft=defaultMealPreferences(),signature='',expiryTimer=null,visibleCount=6;
++ let context=null,draft=defaultMealPreferences(),signature='',expiryTimer=null,visibleCount=6,needsReview=false;
+  const language=()=>getLanguage()==='fr'?'fr':'en';
+  const t=key=>mealAgendaMessages[language()][key]??key;
+  const query=selector=>container.querySelector(selector);
+@@ -48,6 +48,8 @@ export function createMealAgenda({container,getLanguage,getFoodPreferences=()=>[
+   }).join('')}</div>`;
+  }
+  function renderResults(){
++  const notice=query('[data-meal-review]');if(notice)notice.hidden=!needsReview;
++  const confirmation=query('[data-meal-review-confirm]');if(confirmation){try{normalizeMealPreferences(preferences());confirmation.disabled=false;}catch{confirmation.disabled=true;}}
+   const output=query('[data-meal-results]');if(!output)return;
+   const result=assessment(),summary=query('[data-meal-summary]'),selected=plannedAssessment(),rows=selected?.rows??[],planned=plannedMarkup(rows,result);
+   const fulfilled=window=>window.mode==='suggest'&&rows.some(row=>row.status==='fits'&&row.intent.localDate===window.localDate&&row.intent.meal===window.meal&&row.intent.timeZone===result.timeZone&&row.intent.start===draft[window.meal].start&&row.intent.end===draft[window.meal].end&&window.stopOptions.some(option=>option.stopId===row.stopId&&option.meetsMinimum));
+@@ -63,7 +65,7 @@ export function createMealAgenda({container,getLanguage,getFoodPreferences=()=>[
+   container.hidden=!context?.snapshot;if(container.hidden)return;
+   if(signature!==language()||!query('[data-meal-panel]')){
+    const open=query('[data-meal-panel]')?.open??true,settingsOpen=query('[data-meal-settings]')?.open??false;signature=language();
+-   container.innerHTML=`<details class="meal-agenda" data-meal-panel ${open?'open':''}><summary>${icon('food')}<span>${escape(t('title'))}<small data-meal-summary></small></span>${icon('chevron')}</summary><div class="meal-body"><details class="meal-settings" data-meal-settings ${settingsOpen?'open':''}><summary>${icon('settings')}${escape(t('settings'))}${icon('chevron')}</summary><div class="meal-settings-body">${['lunch','dinner'].map(meal=>`<fieldset><legend>${icon('food')}${escape(t(meal))}</legend><label class="meal-mode"><span>${escape(t(meal))}</span><select aria-label="${escape(t(meal))}" data-meal-config="${meal}.mode">${modes.map(mode=>`<option value="${mode}" ${draft[meal].mode===mode?'selected':''}>${escape(t(mode))}</option>`).join('')}</select></label><div class="meal-times">${['start','end'].map((field,index)=>`<label>${escape(t(index?'until':'from'))}<input type="time" step="60" data-meal-config="${meal}.${field}" value="${escape(draft[meal][field])}"></label>`).join('')}</div></fieldset>`).join('')}<label>${escape(t('minutes'))}<input type="text" inputmode="numeric" maxlength="3" pattern="[0-9]{2,3}" data-meal-config="minimumMinutes" value="${escape(draft.minimumMinutes)}"></label></div></details><div data-meal-results aria-live="polite"></div></div></details>`;
++   container.innerHTML=`<details class="meal-agenda" data-meal-panel ${open?'open':''}><summary>${icon('food')}<span>${escape(t('title'))}<small data-meal-summary></small></span>${icon('chevron')}</summary><div class="meal-body"><div data-meal-review ${needsReview?'':'hidden'}><p class="meal-note" role="status">${icon('info')}${escape(t('savedDefaultsReview'))}</p><button type="button" class="meal-timing-button" data-meal-review-confirm>${icon('check')}${escape(t('confirmSettings'))}</button></div><details class="meal-settings" data-meal-settings ${settingsOpen?'open':''}><summary>${icon('settings')}${escape(t('settings'))}${icon('chevron')}</summary><div class="meal-settings-body">${['lunch','dinner'].map(meal=>`<fieldset><legend>${icon('food')}${escape(t(meal))}</legend><label class="meal-mode"><span>${escape(t(meal))}</span><select aria-label="${escape(t(meal))}" data-meal-config="${meal}.mode">${modes.map(mode=>`<option value="${mode}" ${draft[meal].mode===mode?'selected':''}>${escape(t(mode))}</option>`).join('')}</select></label><div class="meal-times">${['start','end'].map((field,index)=>`<label>${escape(t(index?'until':'from'))}<input type="time" step="60" data-meal-config="${meal}.${field}" value="${escape(draft[meal][field])}"></label>`).join('')}</div></fieldset>`).join('')}<label>${escape(t('minutes'))}<input type="text" inputmode="numeric" maxlength="3" pattern="[0-9]{2,3}" data-meal-config="minimumMinutes" value="${escape(draft.minimumMinutes)}"></label></div></details><div data-meal-results aria-live="polite"></div></div></details>`;
+   }
+   renderResults();
+  }
+@@ -72,11 +74,13 @@ export function createMealAgenda({container,getLanguage,getFoodPreferences=()=>[
+   const key=target.dataset.mealConfig;if(!key)return;
+   if(key==='minimumMinutes')draft.minimumMinutes=/** @type {any} */(target.value);
+   else {const [meal,field]=key.split('.');if(['lunch','dinner'].includes(meal)&&['mode','start','end'].includes(field))draft[meal][field]=target.value;else return;}
++  try{normalizeMealPreferences(preferences());needsReview=false;}catch{/* Keep default-policy review while edits are invalid. */}
+   visibleCount=6;renderResults();onPreferencesChange();
+  });
+  container.addEventListener('click',event=>{
+-  const target=event.target instanceof Element?event.target.closest('[data-meal-edit-stop],[data-meal-map],[data-meal-search],[data-meal-find],[data-meal-road],[data-meal-explore],[data-meal-browse],[data-meal-timing],[data-meal-edit],[data-meal-more]'):null;if(!(target instanceof HTMLElement))return;
++  const target=event.target instanceof Element?event.target.closest('[data-meal-review-confirm],[data-meal-edit-stop],[data-meal-map],[data-meal-search],[data-meal-find],[data-meal-road],[data-meal-explore],[data-meal-browse],[data-meal-timing],[data-meal-edit],[data-meal-more]'):null;if(!(target instanceof HTMLElement))return;
+   if(target.dataset.mealEditStop){if(context?.stops.some(stop=>stop.id===target.dataset.mealEditStop&&stop.kind==='break'))onEditMealStop(target.dataset.mealEditStop);return;}
++  if(target.hasAttribute('data-meal-review-confirm')){try{normalizeMealPreferences(preferences());}catch{return;}needsReview=false;renderResults();onPreferencesChange();return;}
+   if(target.hasAttribute('data-meal-timing')){onEditTiming();return;}
+   if(target.hasAttribute('data-meal-edit')){const settings=query('[data-meal-settings]');if(settings)settings.open=true;query('[data-meal-config="lunch.start"]')?.focus();return;}
+   if(!fresh()){event.preventDefault();renderResults();return;}
+@@ -90,9 +94,11 @@ export function createMealAgenda({container,getLanguage,getFoodPreferences=()=>[
+  });
+  return {
+   getPreferences(){return structuredClone(preferences());},
+-  setPreferences(value){const next=normalizeMealPreferences(value);draft=next;signature='';visibleCount=6;render();onPreferencesChange();},
++  setPreferences(value){const next=normalizeMealPreferences(value);draft=next;needsReview=false;signature='';visibleCount=6;render();onPreferencesChange();},
++  restorePreferences(value){let next;try{next=normalizeMealPreferences(value);needsReview=false;}catch{next=defaultMealPreferences();needsReview=true;}draft=next;signature='';visibleCount=6;render();onPreferencesChange();return {status:needsReview?'review':'restored',preferences:structuredClone(next)};},
++  requiresReview(){return needsReview;},
+   setContext(value){context=value;clearTimeout(expiryTimer);render();if(context?.snapshot){const result=context.snapshot.result,expires=Math.min(Date.parse(result?.quoteExpiresAt??''),Date.parse(result?.fetchedAt??'')+900000);if(Number.isFinite(expires)&&expires>Date.now())expiryTimer=setTimeout(renderResults,Math.min(2147483647,expires-Date.now()+1));}},
+-  reset(){draft=defaultMealPreferences();signature='';visibleCount=6;render();onPreferencesChange();},
++  reset(){draft=defaultMealPreferences();needsReview=false;signature='';visibleCount=6;render();onPreferencesChange();},
+   destroy(){clearTimeout(expiryTimer);},
+  };
+ }
+diff --git a/public/route-drafts.mjs b/public/route-drafts.mjs
+index e73ed9c..b750d94 100644
+--- a/public/route-drafts.mjs
++++ b/public/route-drafts.mjs
+@@ -4,6 +4,7 @@ import {normalizeTripSchedule} from './trip-schedule.mjs';
+ import {normalizeTripExpenses} from './trip-expenses.mjs';
+ import {normalizeTripMeals} from './trip-meals.mjs';
+ import {normalizeNavigationProgress} from './navigation-progress.mjs';
++import {normalizeMealPreferences} from './meal-agenda.mjs';
+ const key='miloroute.road-drafts.v1';
+ export function validRoadSnapshot(snapshot) {
+   try {
+@@ -34,6 +35,9 @@ function expensesForStorage(snapshot) {
+ function mealsForStorage(snapshot,stops) {
+   try{return Object.hasOwn(snapshot,'meals')?{meals:normalizeTripMeals(snapshot.meals,stops)}:{};}catch{return {};}
+ }
++function mealPreferencesForStorage(snapshot) {
++  try{return Object.hasOwn(snapshot,'mealPreferences')?{mealPreferences:normalizeMealPreferences(snapshot.mealPreferences)}:{};}catch{return {};}
++}
+ /** Explicit device-local history stores roads and user notes, never provider quotes, tickets or calculated arrival times. */
+ /** @param {any} snapshot @param {{departureDate?:string}} options */
+ export function roadSnapshotForStorage(snapshot,{departureDate}={}) {
+@@ -44,7 +48,7 @@ export function roadSnapshotForStorage(snapshot,{departureDate}={}) {
+   const source={};
+   for(const key of ['name','attribution'])if(typeof result.source?.[key]==='string'&&result.source[key].length<=1000)source[key]=result.source[key];
+   for(const key of ['url','fixMapUrl','termsUrl']){const url=publicSourceUrl(result.source?.[key]);if(url)source[key]=url;}
+-  return {origin:point(snapshot.origin),destination:point(snapshot.destination),stops,...(navigationProgress?{navigationProgress}:{}),...scheduleForStorage(snapshot,stops),...mealsForStorage(snapshot,stops),...expensesForStorage(snapshot),selectedRouteId:snapshot.selectedRouteId,result:{status:'ready',dataMode:'provider-reference',waypoints:tripWaypointPoints(stops),routes:result.routes.map(route=>({id:route.id,distanceMeters:route.distanceMeters,durationSeconds:route.durationSeconds,geometry:{type:'LineString',coordinates:route.geometry.coordinates.map(coordinates=>[...coordinates])},...(Array.isArray(route.legs)?{legs:route.legs.map(leg=>({distanceMeters:leg.distanceMeters,durationSeconds:leg.durationSeconds}))}:{}),tolls:{status:'unknown',costCents:null},fuelCostCents:null,chargingCostCents:null})),source,fetchedAt:typeof result.fetchedAt==='string'?result.fetchedAt:null,disclosure:typeof result.disclosure==='string'?result.disclosure.slice(0,2000):'',snappedPoints:Array.isArray(result.snappedPoints)?result.snappedPoints.slice(0,10).map(value=>value&&validPoint({label:'point',coordinates:value.coordinates})?{coordinates:[...value.coordinates],distanceMeters:Number.isFinite(value.distanceMeters)&&value.distanceMeters>=0?value.distanceMeters:null}:null):[]}};
++  return {origin:point(snapshot.origin),destination:point(snapshot.destination),stops,...(navigationProgress?{navigationProgress}:{}),...scheduleForStorage(snapshot,stops),...mealsForStorage(snapshot,stops),...mealPreferencesForStorage(snapshot),...expensesForStorage(snapshot),selectedRouteId:snapshot.selectedRouteId,result:{status:'ready',dataMode:'provider-reference',waypoints:tripWaypointPoints(stops),routes:result.routes.map(route=>({id:route.id,distanceMeters:route.distanceMeters,durationSeconds:route.durationSeconds,geometry:{type:'LineString',coordinates:route.geometry.coordinates.map(coordinates=>[...coordinates])},...(Array.isArray(route.legs)?{legs:route.legs.map(leg=>({distanceMeters:leg.distanceMeters,durationSeconds:leg.durationSeconds}))}:{}),tolls:{status:'unknown',costCents:null},fuelCostCents:null,chargingCostCents:null})),source,fetchedAt:typeof result.fetchedAt==='string'?result.fetchedAt:null,disclosure:typeof result.disclosure==='string'?result.disclosure.slice(0,2000):'',snappedPoints:Array.isArray(result.snappedPoints)?result.snappedPoints.slice(0,10).map(value=>value&&validPoint({label:'point',coordinates:value.coordinates})?{coordinates:[...value.coordinates],distanceMeters:Number.isFinite(value.distanceMeters)&&value.distanceMeters>=0?value.distanceMeters:null}:null):[]}};
+ }
+ export function validRoadPreferences(request) {
+   const party=request?.party,vehicle=request?.vehicle,prefs=request?.preferences;
+@@ -73,7 +77,7 @@ export function readRoadDrafts(storage=undefined) {
+ }
+ export function saveRoadDraft({name,snapshot,preferences},storage=undefined) {
+   if(typeof name!=='string'||!name.trim()||name.length>70||!validRoadSnapshot(snapshot)||!validRoadPreferences(preferences))return false;
+-  try {const target=storage===undefined?globalThis.localStorage:storage;const record={id:globalThis.crypto.randomUUID(),name:name.trim(),snapshot:roadSnapshotForStorage(snapshot,{departureDate:preferences.departureDate}),preferences:preferencesForStorage(preferences),savedAt:new Date().toISOString()};const serialized=JSON.stringify([record,...storedRoadDrafts(target)].slice(0,10));if(serialized.length>4500000)return false;target.setItem(key,serialized);return true;}catch{return false;}
++  try {if(Object.hasOwn(snapshot,'mealPreferences'))normalizeMealPreferences(snapshot.mealPreferences);const target=storage===undefined?globalThis.localStorage:storage;const record={id:globalThis.crypto.randomUUID(),name:name.trim(),snapshot:roadSnapshotForStorage(snapshot,{departureDate:preferences.departureDate}),preferences:preferencesForStorage(preferences),savedAt:new Date().toISOString()};const serialized=JSON.stringify([record,...storedRoadDrafts(target)].slice(0,10));if(serialized.length>4500000)return false;target.setItem(key,serialized);return true;}catch{return false;}
+ }
+ export function deleteRoadDraft(id,storage=undefined) {try{const target=storage===undefined?globalThis.localStorage:storage;target.setItem(key,JSON.stringify(storedRoadDrafts(target).filter(draft=>draft.id!==id)));return true;}catch{return false;}}
+ export function clearRoadDrafts(storage=undefined) {try{const target=storage===undefined?globalThis.localStorage:storage;target.removeItem(key);return true;}catch{return false;}}
+diff --git a/public/trip-input-review-i18n.mjs b/public/trip-input-review-i18n.mjs
+index e17e829..941df1d 100644
+--- a/public/trip-input-review-i18n.mjs
++++ b/public/trip-input-review-i18n.mjs
+@@ -6,7 +6,7 @@ export const tripInputReviewMessages = {
+   start:'For this departure',vehicle:'Vehicle & limits',departureTime:'Departure time',initial:'Starting energy',priorContinuous:'Since last break',priorDaily:'Since overnight rest',
+   capacity:'Usable capacity',reserve:'Reserve at each stop',consumption:'Consumption / 100 km',minimum:'Minimum at destination',timeValue:'Your time · €/h',maxExtra:'Extra time · min',minimumBreak:'Qualifying break · min',minimumOvernight:'Qualifying overnight rest · min',
+   minutes:'min',litres:'L',kwh:'kWh',optional:'Optional',trip:'Date & travellers',customize:'Customize',ready:'Inputs ready for assessment',remaining:'One more check',
+-  timing:'Check stop timing',energy:'Check purchases or arrival windows',nights:'Choose stays and overnight timing',fuel:'Check selected fuel choices',charging:'Check selected charging sessions',road:'Check fresh road and stay areas',limit:'Remove a saved comparison first',expenses:'Check declared trip expenses',busy:'A search is already running',inputs:'Check vehicle and timing',
++  'meal-settings':'Review meal settings',timing:'Check stop timing',energy:'Check purchases or arrival windows',nights:'Choose stays and overnight timing',fuel:'Check selected fuel choices',charging:'Check selected charging sessions',road:'Check fresh road and stay areas',limit:'Remove a saved comparison first',expenses:'Check declared trip expenses',busy:'A search is already running',inputs:'Check vehicle and timing',
+   noSearch:'Opening and editing these checks makes no supplier request.',useProfile:'Saved preferences',profileNote:'Reuse your saved profile, then check this departure.'
+  },
+  fr: {
+@@ -16,7 +16,7 @@ export const tripInputReviewMessages = {
+   start:'Pour ce départ',vehicle:'Véhicule et limites',departureTime:'Heure de départ',initial:'Énergie au départ',priorContinuous:'Depuis la dernière pause',priorDaily:'Depuis le repos nocturne',
+   capacity:'Capacité utilisable',reserve:'Réserve à chaque arrêt',consumption:'Consommation / 100 km',minimum:'Minimum à destination',timeValue:'Votre temps · €/h',maxExtra:'Temps supplémentaire · min',minimumBreak:'Pause qualifiante · min',minimumOvernight:'Repos nocturne qualifiant · min',
+   minutes:'min',litres:'L',kwh:'kWh',optional:'Facultatif',trip:'Date et voyageurs',customize:'Personnaliser',ready:'Saisies prêtes pour l’évaluation',remaining:'Encore une vérification',
+-  timing:'Vérifier les horaires des arrêts',energy:'Vérifier achats et créneaux d’arrivée',nights:'Choisir séjours et horaires nocturnes',fuel:'Vérifier les carburants choisis',charging:'Vérifier les sessions de recharge',road:'Vérifier route et étapes récentes',limit:'Retirer d’abord une comparaison conservée',expenses:'Vérifier les frais du trajet',busy:'Une recherche est déjà en cours',inputs:'Vérifier véhicule et horaires',
++  'meal-settings':'Vérifier les repas',timing:'Vérifier les horaires des arrêts',energy:'Vérifier achats et créneaux d’arrivée',nights:'Choisir séjours et horaires nocturnes',fuel:'Vérifier les carburants choisis',charging:'Vérifier les sessions de recharge',road:'Vérifier route et étapes récentes',limit:'Retirer d’abord une comparaison conservée',expenses:'Vérifier les frais du trajet',busy:'Une recherche est déjà en cours',inputs:'Vérifier véhicule et horaires',
+   noSearch:'Ouvrir et modifier ces vérifications ne consulte aucun fournisseur.',useProfile:'Préférences enregistrées',profileNote:'Réutilisez votre profil, puis vérifiez ce départ.'
+  }
+ };
+diff --git a/public/trip-schedule-ui.mjs b/public/trip-schedule-ui.mjs
+index 6c9f1cb..5951375 100644
+--- a/public/trip-schedule-ui.mjs
++++ b/public/trip-schedule-ui.mjs
+@@ -59,7 +59,7 @@ export function prepareAssessedJourney(plan,{now=Date.now(),online=true}={}) {
+ export function createTripSchedule({container,t,getLanguage,getStops,getDepartureDate,onDepartureDate,onChange=()=>{},getActivitySeconds=()=>[],mealContainer=null,getFoodPreferences=()=>[],onShowMealStop=()=>{},onFindRestaurants=_id=>{},onFindMealRoad=_id=>{},onFindMealCorridor=_id=>{},onMealPreferencesChange=()=>{},onBrowseFood=()=>{},onEditTiming=()=>{},onAssessmentChange=()=>{}}) {
+  let snapshot=null,settings=emptyTripSchedule(),mealNotes=emptyTripMeals(),signature='',inputIssues=new Map(),changeIdentity='',assessedJourney=null,assessedTimer=null;
+  const meals=mealContainer?createMealAgenda({container:mealContainer,getLanguage,getFoodPreferences,onShowMap:onShowMealStop,onFindRestaurants,onFindAlongRoad:onFindMealRoad,onExploreWindow:onFindMealCorridor,onPreferencesChange:()=>{clearAssessedJourney();renderResult();notify();onMealPreferencesChange();},onBrowseFood,onEditTiming,onEditMealStop:id=>{const index=stops().findIndex(stop=>stop.id===id);const panel=q('[data-schedule-panel]');if(panel)panel.open=true;const field=q(`[data-schedule-break="${index}"]`);field?.scrollIntoView({block:'center',behavior:'auto'});field?.focus({preventScroll:true});}}):null;
+- function notify(){const next=JSON.stringify([getDepartureDate(),current(),[...inputIssues],meals?.getPreferences()??null]);if(next!==changeIdentity){changeIdentity=next;onChange();}}
++ function notify(){const next=JSON.stringify([getDepartureDate(),current(),[...inputIssues],meals?.getPreferences()??null,meals?.requiresReview()??false]);if(next!==changeIdentity){changeIdentity=next;onChange();}}
+  const q=selector=>container.querySelector(selector);
+  const stops=()=>normalizeTripStops(getStops());
+  function current(){
+@@ -175,6 +175,8 @@ export function createTripSchedule({container,t,getLanguage,getStops,getDepartur
+   },
+   getMealPreferences(){return meals?.getPreferences()??null;},
+   setMealPreferences(value){const normalized=normalizeMealPreferences(value);meals?.setPreferences(normalized);},
++  restoreMealPreferences(value){return meals?.restorePreferences(value)??{status:'review',preferences:null};},
++  requiresMealPreferencesReview(){return meals?.requiresReview()??false;},
+   getSettings(){return structuredClone(current());},
+   setSettings(value){inputIssues.clear();try{settings=normalizeTripSchedule(value,stops());}catch{settings=emptyTripSchedule(stops());}signature='';render();notify();},
+   setSnapshot(value){snapshot=value;render();},render,
+diff --git a/server/app.mjs b/server/app.mjs
+index ca6addf..b1d5829 100644
+--- a/server/app.mjs
++++ b/server/app.mjs
+@@ -300,7 +300,7 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider
+       res.end(req.method === 'HEAD' ? undefined : file);
+     } catch (error) {
+       if (res.writableEnded||res.destroyed||options.signal.aborted) return;
+-      if (error instanceof RequestError) return fail(res, error.code === 'BODY_TOO_LARGE' ? 413 : 400, error.code, error.message, error.fields);
++      if (error instanceof RequestError) return fail(res, error.code === 'BODY_TOO_LARGE' ? 413 : error.code==='PLANNER_CAPACITY'?429:400, error.code, error.message, error.fields);
+       // Do not leak filesystem paths, tokens, provider responses, or stack traces.
+       return fail(res, 500, 'REQUEST_FAILED', 'This request could not be completed. Try again.');
+     } finally {res.removeListener('close',disconnected);req.removeListener('aborted',disconnected);}
+diff --git a/server/ev-sessions.mjs b/server/ev-sessions.mjs
+index 7bb88d5..9b603fc 100644
+--- a/server/ev-sessions.mjs
++++ b/server/ev-sessions.mjs
+@@ -1,3 +1,4 @@
++import {TICKET_LIMITS,checkTicketCapacity,publishTickets} from './ticket-capacity.mjs';
+ import {randomBytes} from 'node:crypto';
+ import {EV_PRICE_SOURCE} from './ev-prices.mjs';
+ 
+@@ -54,10 +55,9 @@ export function createEvSessionRegistry({now=()=>Date.now(),retentionApproved=()
+   const clock=now(),observed=Date.parse(result?.observedAt),expiry=Math.min(clock+EV_SESSION_TTL,observed+EV_SESSION_TTL,discoveryExpiresAt);
+   if(!retentionApproved()||result?.status!=='ready'||!validPoint(point)||!text(vehicleLabel)||!Number.isFinite(observed)||observed>clock||!Number.isFinite(expiry)||expiry<=clock||result.stationId!==request.stationId||result.vehicleId!==request.vehicleId||result.socStart!==request.socStart||result.socEnd!==request.socEnd||result.startTimeMinutes!==request.startTimeMinutes||!Array.isArray(result.offers))return result;
+   if(!result.offers.some(offer=>offer.currency==='EUR'&&offer.pointEstimates?.some(value=>integer(value.sessionCents,0,1000000000)&&value.isAveragePrice===false&&exactEvSessionUnits(value))))return result;
+-  for(const [key,value]of sessions)if(value.expiresAt<=clock)sessions.delete(key);
+-  if(sessions.size>=100)sessions.delete(sessions.keys().next().value);
++
+   const token=randomBytes(24).toString('base64url');
+-  sessions.set(token,{result:structuredClone(result),request:structuredClone(request),point:structuredClone(point),vehicleLabel,expiresAt:expiry});
++  publishTickets(sessions,[[token,{result:structuredClone(result),request:structuredClone(request),point:structuredClone(point),vehicleLabel,expiresAt:expiry}]],TICKET_LIMITS.evSessions,clock);
+   return {...result,sessionToken:token,sessionExpiresAt:new Date(expiry).toISOString(),sessionPoint:structuredClone(point),sessionVehicleLabel:vehicleLabel};
+  }
+  function resolveEvSession(input){
+@@ -70,5 +70,5 @@ export function createEvSessionRegistry({now=()=>Date.now(),retentionApproved=()
+   if(!offer||offer.currency!=='EUR'||offer.startTimeMinutes!==row.request.startTimeMinutes||!point||!units||point.isAveragePrice!==false||point.noPriceReason||!integer(point.sessionCents,0,1000000000)||!UUID.test(input.vehicleId)||!UUID.test(input.tariffId)||!EV_SESSION_PLUGS.includes(input.plug))return unknown('session-price-unavailable-or-unmatched');
+   return {status:'ready',stationId:row.request.stationId,vehicleId:row.request.vehicleId,vehicleLabel:row.vehicleLabel,tariffId:offer.tariffId,plug:point.plug,powerKw:point.powerKw,...units,sessionCents:point.sessionCents,socStart:row.request.socStart,socEnd:row.request.socEnd,startTimeMinutes:row.request.startTimeMinutes,observedAt:row.result.observedAt,quoteExpiresAt:new Date(row.expiresAt).toISOString(),source:{name:'Chargeprice modeled session',url:EV_PRICE_SOURCE},monthlyFeeCents:offer.monthlyFeeCents,monthlyMinSpendCents:offer.monthlyMinSpendCents,blockingFeeStartMinutes:point.blockingFeeStartMinutes,eligibility:offer.eligibility,feesComplete:false,arrivalTariffVerified:false};
+  }
+- return {register,resolveEvSession};
++ return {register,resolveEvSession,checkCapacity(){if(retentionApproved())checkTicketCapacity(sessions,TICKET_LIMITS.evSessions,now());}};
+ }
+diff --git a/server/fuel-detours.mjs b/server/fuel-detours.mjs
+index d3411e2..5c0b832 100644
+--- a/server/fuel-detours.mjs
++++ b/server/fuel-detours.mjs
+@@ -1,3 +1,4 @@
++import {TICKET_LIMITS,checkTicketCapacity,publishTickets} from './ticket-capacity.mjs';
+ import {checkRequest} from './request-lifetime.mjs';
+ import {randomBytes} from 'node:crypto';
+ import {RequestError} from '../shared/planner.mjs';
+@@ -86,10 +87,8 @@ export function createFuelDetourService({now=()=>Date.now(),getRouteEntry=/** @t
+     const rows=result.stations.filter(station=>validStation(station,result.fuel,clock));
+     const ids=new Set(rows.map(station=>station.id));
+     if(!rows.length||ids.size!==rows.length)return result;
+-    for(const [key,value]of searches)if(value.expiresAt<=clock)searches.delete(key);
+-    if(searches.size>=100)searches.delete(searches.keys().next().value);
+     const fuelToken=randomBytes(24).toString('base64url'),expiresAt=clock+FUEL_TTL;
+-    searches.set(fuelToken,{stations:structuredClone(rows),fuel:result.fuel,expiresAt,fetchedAt:result.fetchedAt});
++    publishTickets(searches,[[fuelToken,{stations:structuredClone(rows),fuel:result.fuel,expiresAt,fetchedAt:result.fetchedAt}]],TICKET_LIMITS.fuel,clock);
+     return {...result,fuelToken,fuelExpiresAt:new Date(expiresAt).toISOString(),eligibleStationIds:[...ids]};
+   }
+   // Internal only: source-backed corridor geometry is derived and checked by the corridor service.
+@@ -99,10 +98,8 @@ export function createFuelDetourService({now=()=>Date.now(),getRouteEntry=/** @t
+     if(result?.status!=='ready'||result.searchMode!=='corridor'||result.scope!=='sampled-road-areas'||result.sortScope!=='route-progress'||result.coverageComplete!==false||result.reportedPricesOnly!==true||result.sourceUrl!==FUEL_SOURCE||!['E10','SP95','SP98','E85','Gazole'].includes(result.fuel)||!token(binding?.quoteToken)||binding?.routeId!==result.routeId||!Number.isFinite(binding.expiresAt)||binding.expiresAt<=clock||!fresh(result.fetchedAt,clock,FUEL_TTL)||!Array.isArray(result.stations)||result.stations.length>20)return result;
+     const rows=result.stations.filter(station=>validStation(station,result.fuel,clock)&&Number.isSafeInteger(station.distanceFromRouteMeters)&&station.distanceFromRouteMeters>=0&&station.distanceFromRouteMeters<=3000&&Number.isSafeInteger(station.distanceAlongRouteMeters)&&station.distanceAlongRouteMeters>=0);
+     const ids=new Set(rows.map(station=>station.id));if(!rows.length||ids.size!==rows.length)return result;
+-    for(const [key,value]of searches)if(value.expiresAt<=clock)searches.delete(key);
+-    if(searches.size>=100)searches.delete(searches.keys().next().value);
+     const fuelToken=randomBytes(24).toString('base64url'),expiresAt=Math.min(clock+FUEL_TTL,binding.expiresAt,Date.parse(result.fetchedAt)+FUEL_TTL);
+-    searches.set(fuelToken,{stations:structuredClone(rows),fuel:result.fuel,expiresAt,fetchedAt:result.fetchedAt,quoteToken:binding.quoteToken,routeId:binding.routeId,routeExpiresAt:binding.expiresAt});
++    publishTickets(searches,[[fuelToken,{stations:structuredClone(rows),fuel:result.fuel,expiresAt,fetchedAt:result.fetchedAt,quoteToken:binding.quoteToken,routeId:binding.routeId,routeExpiresAt:binding.expiresAt}]],TICKET_LIMITS.fuel,clock);
+     return {...result,fuelToken,fuelExpiresAt:new Date(expiresAt).toISOString(),eligibleStationIds:[...ids]};
+   }
+   async function fuelDetours(raw,{route=/** @type {((input:any,options?:any)=>Promise<any>)|null} */(null),signal=/** @type {AbortSignal|null} */(null),check=/** @type {(()=>void)|null} */(null)}={}) {
+@@ -157,5 +154,5 @@ export function createFuelDetourService({now=()=>Date.now(),getRouteEntry=/** @t
+     });
+     return {status:signal?.aborted?'cancelled':'ready',results:audited,comparison:rankFuelDetours(audited),fetchedAt:new Date(responseTime).toISOString(),scope:'selected-stations-fuel-and-time-only',stationAccess:'unverified',reachability:'unverified',totalTripCostCents:null,disclosure:'Reported prices and routed detours to the reported station vicinity only. Legal entrances and last-mile station access are unverified. Unknown toll changes, tank range, fuel compatibility beyond vehicle kind, opening, stock and whole-trip costs are not verified.'};
+   }
+-  return {registerFuel,registerCorridor,fuelDetours,resolveFuelPrice};
++  return {checkCapacity(){checkTicketCapacity(searches,TICKET_LIMITS.fuel,now());},registerFuel,registerCorridor,fuelDetours,resolveFuelPrice};
+ }
+diff --git a/server/live-trip.mjs b/server/live-trip.mjs
+index bf48564..7e1fe26 100644
+--- a/server/live-trip.mjs
++++ b/server/live-trip.mjs
+@@ -1,3 +1,4 @@
++import {TICKET_LIMITS,checkTicketCapacity,checkTicketPublication,publishTickets} from './ticket-capacity.mjs';
+ import {checkRequest} from './request-lifetime.mjs';
+ import {createRestaurantProvider} from './restaurants.mjs';
+ import {createMealCorridorService} from './meal-corridor.mjs';
+@@ -38,18 +39,17 @@ export function approvedHotelImageOrigins(env=process.env) {
+ }
+ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budget=createProviderBudget({env,now}),hotels=createHotelProvider({env,now,budget}),tolls=createTollProvider({env,now,budget}),evPrices=createEvPriceProvider({env,now,budget}),vehicleCatalog=createEvVehicleCatalog({env,now}),restaurants=createRestaurantProvider({env,now,budget})}={}) {
+   const routes=new Map(),anchors=new Map(),hotelSearches=new Map(),stations=new Map(),stayQuotes=createStayQuoteRegistry({now});
+-  const put=(store,value,expiresAt)=>{for(const [key,row]of store)if(row.expiresAt<=now())store.delete(key);if(store.size>=200)store.delete(store.keys().next().value);const token=randomBytes(24).toString('base64url');store.set(token,{...value,expiresAt});return token;};
++  const put=(store,value,expiresAt,limits)=>{const token=randomBytes(24).toString('base64url');publishTickets(store,[[token,{...value,expiresAt}]],limits,now());return token;};
+   const imageOrigins=approvedHotelImageOrigins(env);
+   const approvePhotos=hotel=>({...hotel,photos:(hotel.photos??[]).slice(0,10).map(photo=>{let displayApproved=false;try{const url=new URL(photo.url);displayApproved=!url.username&&!url.password&&imageOrigins.includes(url.origin);}catch{}return {...photo,displayApproved};})});
+   function register(result,routeRequest=undefined) {
+     if(result.status!=='ready'||!Array.isArray(result.routes)||!result.routes.length)return result;
+-    const time=now();for(const [key,value] of routes)if(value.expiresAt<=time)routes.delete(key);
+-    if(routes.size>=100)routes.delete(routes.keys().next().value);
++    const time=now();checkTicketCapacity(routes,TICKET_LIMITS.routes,time);
+     // A new ticket may reference a cached observation, but cannot renew it.
+     const observed=Date.parse(result.fetchedAt??''),token=randomBytes(24).toString('base64url'),expiresAt=Math.min(time+900000,Number.isFinite(observed)?observed+900000:time+900000);
+     let request;try{if(routeRequest)request=validateRouteRequest(routeRequest);}catch{}
+     const storedResult=structuredClone(result);
+-    routes.set(token,{routes:storedResult.routes,result:storedResult,request,expiresAt});
++    publishTickets(routes,[[token,{routes:storedResult.routes,result:storedResult,request,expiresAt}]],TICKET_LIMITS.routes,time);
+     return {...result,quoteToken:token,quoteExpiresAt:new Date(expiresAt).toISOString()};
+   }
+   function getRoutes(input) {
+@@ -96,7 +96,9 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
+     if(!route)error('Choose a road from the current preview.');
+     const deadline=stayRoadDeadline(routes.get(input.quoteToken));
+     let suggestions;try{suggestions=suggestedRoadStops(route,{maxDailyDrivingHours:input.maxDailyDrivingHours,departureDate:input.departureDate});}catch{error('Choose a valid driving day and departure date.');}
+-    return {status:'ready',anchors:suggestions.map(anchor=>({...anchor,anchorToken:put(anchors,{coordinates:anchor.coordinates,roadToken:input.quoteToken,routeId:input.routeId},deadline),anchorExpiresAt:new Date(deadline).toISOString()})),disclosure:suggestions.some(anchor=>anchor.planningBasis==='provider-step-time')?'Approximate areas balanced by reported step driving time. Within-step times are interpolated; traffic, hotel detours, rest stops and arrival hours are not verified.':suggestions.length===1?'Destination area with reported total driving time. Traffic, hotel detours, rest stops and arrival hours are not verified.':'Approximate areas spaced by distance. Daily driving times are unknown; traffic, hotel detours, rest stops and arrival hours are not verified.'};
++    const issued=suggestions.map(anchor=>({...anchor,anchorToken:randomBytes(24).toString('base64url'),anchorExpiresAt:new Date(deadline).toISOString()}));
++    publishTickets(anchors,issued.map(anchor=>[anchor.anchorToken,{coordinates:anchor.coordinates,roadToken:input.quoteToken,routeId:input.routeId,expiresAt:deadline}]),TICKET_LIMITS.anchors,now());
++    return {status:'ready',anchors:issued,disclosure:suggestions.some(anchor=>anchor.planningBasis==='provider-step-time')?'Approximate areas balanced by reported step driving time. Within-step times are interpolated; traffic, hotel detours, rest stops and arrival hours are not verified.':suggestions.length===1?'Destination area with reported total driving time. Traffic, hotel detours, rest stops and arrival hours are not verified.':'Approximate areas spaced by distance. Daily driving times are unknown; traffic, hotel detours, rest stops and arrival hours are not verified.'};
+   }
+   async function hotelSearch(input,options={}) {
+     checkRequest(options);
+@@ -104,6 +106,7 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
+     const anchor=structuredClone(anchors.get(input.anchorToken));currentStayArea(anchor);
+     const lifetime={signal:options.signal,check:()=>{checkRequest(options);currentStayArea(anchor);}};
+     const {anchorToken,...query}=structuredClone(input);
++    checkTicketCapacity(hotelSearches,TICKET_LIMITS.hotelDetails,now());stayQuotes.checkCapacity();
+     const result=await hotels.query({...query,coordinates:anchor.coordinates},lifetime);
+     checkRequest(lifetime);
+     const deadline=currentStayArea(anchor);
+@@ -112,9 +115,18 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
+     if(Number.isFinite(observed)&&observed>now())error('Refresh the hotel search before requesting details.');
+     const detailDeadline=Math.min(deadline,now()+600000,Number.isFinite(observed)?observed+600000:deadline);
+     if(detailDeadline<=now())error('Refresh the hotel search before requesting details.');
+-    const quote=stayQuotes.register({result,request:{...query,coordinates:anchor.coordinates}});
+-    const detailToken=put(hotelSearches,{ids:(result.hotels??[]).map(hotel=>hotel.id),quoteToken:quote?.quoteToken??null,roadToken:anchor.roadToken,routeId:anchor.routeId},detailDeadline);
+-    return {...result,...(quote??{}),hotels:result.hotels.map(approvePhotos),detailToken,detailExpiresAt:new Date(detailDeadline).toISOString(),roadExpiresAt:new Date(deadline).toISOString(),detourStatus:'unverified'};
++    const detailValue={ids:(result.hotels??[]).map(hotel=>hotel.id),roadToken:anchor.roadToken,routeId:anchor.routeId,expiresAt:detailDeadline};
++    // Check both stores before issuing either token. Synchronous commit cannot
++    // interleave another request; exact admission succeeds in both stores first.
++    checkTicketCapacity(hotelSearches,TICKET_LIMITS.hotelDetails,now());
++    const detailToken=randomBytes(24).toString('base64url');
++    const quote=stayQuotes.prepare({result,request:{...query,coordinates:anchor.coordinates}});
++    const detailRow={...detailValue,quoteToken:quote?.ticket.quoteToken??null};
++    // Preflight the exact detail envelope before committing the supplier quote.
++    checkTicketPublication(hotelSearches,[[detailToken,detailRow]],TICKET_LIMITS.hotelDetails,now());
++    quote?.commit();
++    hotelSearches.set(detailToken,detailRow);
++    return {...result,...(quote?.ticket??{}),hotels:result.hotels.map(approvePhotos),detailToken,detailExpiresAt:new Date(detailDeadline).toISOString(),roadExpiresAt:new Date(deadline).toISOString(),detourStatus:'unverified'};
+   }
+   async function hotelDetail(input,options={}) {
+     checkRequest(options);
+@@ -127,14 +139,14 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
+   }
+   function registerCharging(result) {
+     if(!['ready','stale-cache'].includes(result.status)||!Array.isArray(result.stations)||!result.stations.length)return result;
+-    return {...result,stationToken:put(stations,{ids:result.stations.map(station=>station.id),stations:structuredClone(result.stations),status:result.status,fetchedAt:result.fetchedAt},now()+EV_SESSION_TTL)};
++    return {...result,stationToken:put(stations,{ids:result.stations.map(station=>station.id),stations:structuredClone(result.stations),status:result.status,fetchedAt:result.fetchedAt},now()+EV_SESSION_TTL,TICKET_LIMITS.charging)};
+   }
+   function registerChargingCorridor(result,road) {
+     if(result.status!=='ready'||!Array.isArray(result.stations)||!result.stations.length)return result;
+     const time=now(),dates=[result.fetchedAt,...result.stations.map(station=>station.fetchedAt)].map(value=>Date.parse(value));
+     if(!Number.isFinite(time)||dates.some(value=>!Number.isFinite(value)||value>time||value+EV_SESSION_TTL<=time)||!Number.isFinite(road.expiresAt)||road.expiresAt<=time)return result;
+     const expiresAt=Math.min(road.expiresAt,...dates.map(value=>value+EV_SESSION_TTL));
+-    return {...result,stationToken:put(stations,{ids:result.stations.map(station=>station.id),stations:structuredClone(result.stations),status:result.status,fetchedAt:result.fetchedAt,corridorRoad:{quoteToken:road.quoteToken,routeId:road.routeId}},expiresAt),stationExpiresAt:new Date(expiresAt).toISOString()};
++    return {...result,stationToken:put(stations,{ids:result.stations.map(station=>station.id),stations:structuredClone(result.stations),status:result.status,fetchedAt:result.fetchedAt,corridorRoad:{quoteToken:road.quoteToken,routeId:road.routeId}},expiresAt,TICKET_LIMITS.charging),stationExpiresAt:new Date(expiresAt).toISOString()};
+   }
+   async function evEstimate(input,options={}) {
+     checkRequest(options);
+@@ -145,6 +157,7 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
+     if(!point||!Number.isFinite(fetched)||fetched>now()||fetched+EV_SESSION_TTL<=now())error('Recheck a fresh charging point before requesting a session price.');
+     const discoveryExpiresAt=Math.min(found.expiresAt,fetched+EV_SESSION_TTL);
+     const lifetime={signal:options.signal,check:()=>{checkRequest(options);if(discoveryExpiresAt<=now())error('The charging search expired before requesting a session price.');}};
++    evSessions.checkCapacity();
+     const catalog=await vehicleCatalog.query(lifetime);checkRequest(lifetime);
+     if(catalog.status!=='ready'||!catalog.vehicles.some(vehicle=>vehicle.id===input.vehicleId))error('Choose a vehicle from the current connected model list.');
+     if(discoveryExpiresAt<=now())error('The charging search expired before requesting a session price.');
+@@ -175,5 +188,5 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
+     const comparison=rankRouteCosts(estimates,profile,{valueOfTimeCentsPerHour:input.valueOfTimeCentsPerHour,maxExtraMinutes:input.maxExtraMinutes});
+     return {status:'ready',routes:estimates.map(route=>({id:route.id,distanceMeters:route.distanceMeters,durationSeconds:route.durationSeconds,tollSource:route.tollSource,cost:route.cost})),comparison,fetchedAt:new Date(now()).toISOString(),disclosure:'Road and energy estimates only. Hotels, parking, detours, meals and actual charging sessions are excluded. Unknown components prevent a cheapest-total claim.'};
+   }
+-  return {budget,register,mealCorridor:mealCorridorService.search,mealAreas:mealRoadService.area,mealRestaurantSearch:mealRoadService.search,restaurantSearch:restaurantSearchService.search,itineraryComparison:itineraryService.compare,itinerarySearch:itinerarySearchService.compare,energyTrip:energyTripService.energyTrip,fuelPurchasePlan:energyTripService.fuelPurchasePlan,journeyTrip:journeyTripService.journeyTrip,evArrival:evArrivalService.evArrival,stayDetours:stayDetourService.stayDetours,breakDetours:breakDetourService.breakDetours,chargingDetours:chargingDetourService.chargingDetours,fuelCorridor:fuelCorridorService.fuelCorridor,chargingCorridor:chargingCorridorService.chargingCorridor,registerFuel:fuelDetourService.registerFuel,fuelDetours:fuelDetourService.fuelDetours,registerCharging,evEstimate,estimate,stops,hotelSearch,hotelDetail,hotels,capabilities:()=>({restaurants:restaurants.capabilities(),hotels:hotels.capabilities(),tolls:tolls.capabilities(),evTariffs:evPrices.capabilities(),booking:'contact-handoff',energyPlanning:'finite-user-assumptions',journeyPlanning:'finite-declared-timing-and-driving-constraints',itineraryComparison:'selected-source-quotes-and-declared-assumptions'})};
++  return {budget,assertRouteAdmission:()=>checkTicketCapacity(routes,TICKET_LIMITS.routes,now()),assertChargingAdmission:()=>checkTicketCapacity(stations,TICKET_LIMITS.charging,now()),assertFuelAdmission:fuelDetourService.checkCapacity,register,mealCorridor:mealCorridorService.search,mealAreas:mealRoadService.area,mealRestaurantSearch:mealRoadService.search,restaurantSearch:restaurantSearchService.search,itineraryComparison:itineraryService.compare,itinerarySearch:itinerarySearchService.compare,energyTrip:energyTripService.energyTrip,fuelPurchasePlan:energyTripService.fuelPurchasePlan,journeyTrip:journeyTripService.journeyTrip,evArrival:evArrivalService.evArrival,stayDetours:stayDetourService.stayDetours,breakDetours:breakDetourService.breakDetours,chargingDetours:chargingDetourService.chargingDetours,fuelCorridor:(input,options={})=>{if(!options.signal?.aborted)fuelDetourService.checkCapacity();return fuelCorridorService.fuelCorridor(input,options);},chargingCorridor:(input,options={})=>{if(!options.signal?.aborted)checkTicketCapacity(stations,TICKET_LIMITS.charging,now());return chargingCorridorService.chargingCorridor(input,options);},registerFuel:fuelDetourService.registerFuel,fuelDetours:fuelDetourService.fuelDetours,registerCharging,evEstimate,estimate,stops,hotelSearch,hotelDetail,hotels,capabilities:()=>({restaurants:restaurants.capabilities(),hotels:hotels.capabilities(),tolls:tolls.capabilities(),evTariffs:evPrices.capabilities(),booking:'contact-handoff',energyPlanning:'finite-user-assumptions',journeyPlanning:'finite-declared-timing-and-driving-constraints',itineraryComparison:'selected-source-quotes-and-declared-assumptions'})};
+ }
+diff --git a/server/meal-road-search.mjs b/server/meal-road-search.mjs
+index 6f41965..1ea689f 100644
+--- a/server/meal-road-search.mjs
++++ b/server/meal-road-search.mjs
+@@ -1,3 +1,4 @@
++import {TICKET_LIMITS,publishTickets} from './ticket-capacity.mjs';
+ import {checkRequest} from './request-lifetime.mjs';
+ import {randomBytes} from 'node:crypto';
+ import {RequestError} from '../shared/planner.mjs';
+@@ -25,20 +26,19 @@ export function createMealRoadSearchService({getRouteEntry,provider,now=()=>Date
+   const base={road:{quoteToken:raw.quoteToken,routeId:raw.routeId},context,source:structuredClone(bound.entry.result.source),fetchedAt:bound.entry.result.fetchedAt,expiresAt:new Date(bound.expiry).toISOString()};
+   return {bound,context,base};
+  }
+- function issue(base,position,expiry){
+-  const clock=now();for(const [key,value] of areas)if(value.expiresAt<=clock)areas.delete(key);if(areas.size>=100)areas.delete(areas.keys().next().value);
+-  const areaToken=randomBytes(24).toString('base64url'),value={...position,token:areaToken};
+-  areas.set(areaToken,{...structuredClone(base),area:structuredClone(value),expiresAt:expiry});return value;
++ function issue(base,positions,expiry){
++  const values=positions.map(position=>({...position,token:randomBytes(24).toString('base64url')}));
++  publishTickets(areas,values.map(value=>[value.token,{...structuredClone(base),area:structuredClone(value),expiresAt:expiry}]),TICKET_LIMITS.meals,now());return values;
+  }
+  function area(raw){
+   const {bound,context,base}=prepare(raw),derived=deriveMealRoadArea(bound.selected,context,raw.windowId);
+   if(derived.status!=='ready')return {...base,...derived};
+-  return {...base,status:'ready',area:issue(base,derived.area,bound.expiry)};
++  return {...base,status:'ready',area:issue(base,[derived.area],bound.expiry)[0]};
+  }
+  /** Internal sampled-area issuance; coordinates remain private server choices. */
+  function corridorAreas(raw){
+   const {bound,context,base}=prepare(raw),derived=deriveMealRoadAreas(bound.selected,context,raw.windowId);
+-  return {...base,...derived,areas:derived.status==='ready'?derived.areas.map(position=>issue(base,position,bound.expiry)):[]};
++  return {...base,...derived,areas:derived.status==='ready'?issue(base,derived.areas,bound.expiry):[]};
+  }
+  async function search(raw,options={}){
+   checkRequest(options);
+diff --git a/server/stay-quotes.mjs b/server/stay-quotes.mjs
+index 51a442f..ecbc303 100644
+--- a/server/stay-quotes.mjs
++++ b/server/stay-quotes.mjs
+@@ -1,3 +1,4 @@
++import {TICKET_LIMITS,checkTicketCapacity,checkTicketPublication,checkTicketReplacement,publishTickets} from './ticket-capacity.mjs';
+ import {randomBytes} from 'node:crypto';
+ import {RequestError} from '../shared/planner.mjs';
+ import {validateHotelQuery,HOTEL_SOURCE,HOTEL_DETAILS_SOURCE} from './hotels.mjs';
+@@ -64,7 +65,8 @@ export function createStayQuoteRegistry({now=Date.now,maxEntries=200}={}){
+   if(typeof now!=='function'||!integer(maxEntries,1,200))throw new RangeError('Use one to 200 in-memory stay quote entries.');
+   const entries=new Map();
+   function prune(clock){for(const [key,entry] of entries)if(clock<entry.fetchedAtMs||clock>=entry.expiresAt)entries.delete(key);}
+-  function register({result,request}){
++  const limits={...TICKET_LIMITS.stayQuotes,maxEntries};
++  function prepare({result,request}){
+     const clock=now(),query=normalizedQuery(request,clock),at=fresh(result?.fetchedAt,clock);
+     if(!query||at===null||result?.status!=='ready'||result.environment!=='production'||result.sandbox!==false||result.sourceUrl!==HOTEL_SOURCE||!['coordinates','radiusKm','checkin','checkout','nights','currency','guestNationality','occupancies'].every(key=>same(result[key],query[key]))||!dense(result.hotels)||result.hotels.length<1||result.hotels.length>12)return null;
+     const hotels=new Map();
+@@ -74,16 +76,19 @@ export function createStayQuoteRegistry({now=Date.now,maxEntries=200}={}){
+       for(const offer of hotel.offers){const safe=normalizedOffer(offer,query);if(!safe||offers.has(safe.id))return null;offers.set(safe.id,safe);}
+       hotels.set(hotel.id,{coordinates:hotel.coordinates?[...hotel.coordinates]:null,pointFromDetails:false,pointExpiresAt:at+TTL,offers});
+     }
+-    prune(clock);while(entries.size>=maxEntries)entries.delete(entries.keys().next().value);
++    prune(clock);
+     let quoteToken;do{quoteToken=randomBytes(24).toString('base64url');}while(entries.has(quoteToken));
+-    entries.set(quoteToken,{query:structuredClone(query),childAges:[...request.children],party:{adults:request.adults,children:request.children.length,rooms:request.rooms},hotels,fetchedAt:result.fetchedAt,fetchedAtMs:at,expiresAt:at+TTL});
+-    return {quoteToken,quoteExpiresAt:new Date(at+TTL).toISOString()};
++    const value={query:structuredClone(query),childAges:[...request.children],party:{adults:request.adults,children:request.children.length,rooms:request.rooms},hotels,fetchedAt:result.fetchedAt,fetchedAtMs:at,expiresAt:at+TTL},rows=[[quoteToken,value]];
++    checkTicketPublication(entries,rows,limits,clock);
++    return {ticket:{quoteToken,quoteExpiresAt:new Date(at+TTL).toISOString()},commit(){publishTickets(entries,rows,limits,now());}};
+   }
++  function register(input){const prepared=prepare(input);if(!prepared)return null;prepared.commit();return prepared.ticket;}
+   function registerDetails({quoteToken,hotelId,result}){
+     const clock=now();prune(clock);const entry=entries.get(quoteToken),hotel=entry?.hotels.get(hotelId),at=fresh(result?.fetchedAt,clock);
+     if(!token(quoteToken)||!id(hotelId)||!hotel||at===null||result?.status!=='ready'||result.environment!=='production'||result.sandbox!==false||result.sourceUrl!==HOTEL_DETAILS_SOURCE||result.hotel?.id!==hotelId||result.hotel.sourceUrl!==HOTEL_DETAILS_SOURCE||!pointCoordinates(result.hotel.coordinates))return false;
+     if(hotel.coordinates){if(!same(hotel.coordinates,result.hotel.coordinates))return false;if(hotel.pointFromDetails)hotel.pointExpiresAt=Math.min(entry.expiresAt,at+TTL);return true;}
+-    hotel.coordinates=[...result.hotel.coordinates];hotel.pointFromDetails=true;hotel.pointExpiresAt=Math.min(entry.expiresAt,at+TTL);return true;
++    const updated=structuredClone(entry),point=updated.hotels.get(hotelId);point.coordinates=[...result.hotel.coordinates];point.pointFromDetails=true;point.pointExpiresAt=Math.min(entry.expiresAt,at+TTL);
++    checkTicketReplacement(entries,quoteToken,updated,limits,clock);entries.set(quoteToken,updated);return true;
+   }
+   function resolve(selection){
+     if(!validSelector(selection))fail();
+@@ -99,5 +104,5 @@ export function createStayQuoteRegistry({now=Date.now,maxEntries=200}={}){
+     if(offer.reasons.length)return {...evidence,reasons:[...offer.reasons]};
+     return {...evidence,status:'ready',priceCents:offer.priceCents};
+   }
+-  return {register,registerDetails,resolve,revoke(quoteToken){return token(quoteToken)&&entries.delete(quoteToken);}};
++  return {register,prepare,checkCapacity(){const clock=now();prune(clock);checkTicketCapacity(entries,limits,clock);},registerDetails,resolve,revoke(quoteToken){return token(quoteToken)&&entries.delete(quoteToken);}};
+ }
+diff --git a/tests/ev-sessions.test.mjs b/tests/ev-sessions.test.mjs
+index 0f6b83d..6f87930 100644
+--- a/tests/ev-sessions.test.mjs
++++ b/tests/ev-sessions.test.mjs
+@@ -95,6 +95,6 @@ test('same-origin HTTP energy/journey/comparison endpoints use licensed private
+ test('actual source projection accepts exact decimal SOC with no binary subtraction or energy-price scaling',()=>{
+  const f=fixture({socStart:20.1,socEnd:80.1}),r=createEnergyTripService(f.options).energyTrip(f.energy);assert.equal(r.evSessions[0].status,'estimated');assert.equal(r.plans[0].knownSubtotalCents,1875);assert.equal(r.plans[0].actions[0].fromMilliUnits,10050);assert.equal(r.plans[0].actions[0].purchaseMilliUnits,30000);assert.equal(r.plans[0].terminalMilliUnits,39050);
+ });
+-test('bounded private registry eviction and revoked retention cannot restore an older source ticket',()=>{
+- const f=fixture();let approved=true;const registry=createEvSessionRegistry({now:f.clock,retentionApproved:()=>approved});const input={result:f.result,request:f.request,point:f.point,vehicleLabel:'TEST ONLY vehicle',discoveryExpiresAt:CLOCK+600000},first=registry.register(input);for(let i=0;i<100;i++)registry.register(input);assert.equal(registry.resolveEvSession({...f.selector,sessionToken:first.sessionToken,point:f.point}).status,'unknown');const recent=registry.register(input);assert.equal(registry.resolveEvSession({...f.selector,sessionToken:recent.sessionToken,point:f.point}).status,'ready');approved=false;assert.equal(registry.resolveEvSession({...f.selector,sessionToken:recent.sessionToken,point:f.point}).status,'unknown');assert.equal(registry.register(input).sessionToken,undefined);
++test('bounded private registry rejects new admission and revoked retention withholds live source tickets',()=>{
++ const f=fixture();let approved=true;const registry=createEvSessionRegistry({now:f.clock,retentionApproved:()=>approved});const input={result:f.result,request:f.request,point:f.point,vehicleLabel:'TEST ONLY vehicle',discoveryExpiresAt:CLOCK+600000},first=registry.register(input);let recent;for(let i=1;i<100;i++)recent=registry.register(input);assert.throws(()=>registry.register(input),error=>error.code==='PLANNER_CAPACITY');assert.equal(registry.resolveEvSession({...f.selector,sessionToken:first.sessionToken,point:f.point}).status,'ready');assert.equal(registry.resolveEvSession({...f.selector,sessionToken:recent.sessionToken,point:f.point}).status,'ready');approved=false;assert.equal(registry.resolveEvSession({...f.selector,sessionToken:recent.sessionToken,point:f.point}).status,'unknown');assert.equal(registry.register(input).sessionToken,undefined);
+ });
+diff --git a/tests/hotel-road-lifetime.test.mjs b/tests/hotel-road-lifetime.test.mjs
+index 8ded225..afc6453 100644
+--- a/tests/hotel-road-lifetime.test.mjs
++++ b/tests/hotel-road-lifetime.test.mjs
+@@ -62,11 +62,12 @@ test('A delayed hotel contact response crossing the road deadline is rejected af
+  assert.equal(f.calls.detail,1);
+ });
+ 
+-test('An evicted parent road invalidates its otherwise fresh search area before provider billing',async()=>{
++test('Unrelated road capacity cannot revoke a live parent road or its fresh hotel area',async()=>{
+  const f=fixture();const area=f.api.stops(areaQuery(f.result.quoteToken)).anchors[0];
+- for(let i=0;i<100;i++)f.api.register({status:'ready',fetchedAt:new Date(START).toISOString(),routes:[structuredClone(road)]});
+- await assert.rejects(()=>f.api.hotelSearch(hotelQuery(area.anchorToken)));
+- assert.equal(f.calls.search,0);
++ for(let i=1;i<100;i++)f.api.register({status:'ready',fetchedAt:new Date(START).toISOString(),routes:[structuredClone(road)]});
++ assert.throws(()=>f.api.register({status:'ready',fetchedAt:new Date(START).toISOString(),routes:[structuredClone(road)]}),error=>error.code==='PLANNER_CAPACITY');
++ assert.equal((await f.api.hotelSearch(hotelQuery(area.anchorToken))).status,'ready');
++ assert.equal(f.calls.search,1);
+ });
+ 
+ test('Future or invalid provided road observation times cannot authorize stay areas',()=>{
+diff --git a/tests/stay-quotes.test.mjs b/tests/stay-quotes.test.mjs
+index 547d9c5..c690b40 100644
+--- a/tests/stay-quotes.test.mjs
++++ b/tests/stay-quotes.test.mjs
+@@ -63,8 +63,8 @@ test('bound detail evidence expiry is conservative and cannot prolong a cached r
+  assert.equal(registry.resolve(selector(token)).quoteExpiresAt,new Date(START+10000).toISOString());setClock(START+10000);assert.equal(registry.resolve(selector(token)).priceCents,null);
+ });
+ 
+-test('bounded registry evicts oldest tokens and supports explicit revocation',()=>{
+- const {registry,register}=setup({maxEntries:2}),first=register(),second=register(),third=register();assert.equal(registry.resolve(selector(first.quoteToken)).status,'unknown');assert.equal(registry.resolve(selector(second.quoteToken)).status,'ready');assert.equal(registry.revoke(third.quoteToken),true);assert.equal(registry.resolve(selector(third.quoteToken)).priceCents,null);assert.equal(registry.revoke(third.quoteToken),false);assert.throws(()=>createStayQuoteRegistry({maxEntries:201}));
++test('bounded registry rejects admission while live quotes remain and supports explicit revocation',()=>{
++ const {registry,register}=setup({maxEntries:2}),first=register(),second=register();assert.throws(register,error=>error.code==='PLANNER_CAPACITY');assert.equal(registry.resolve(selector(first.quoteToken)).status,'ready');assert.equal(registry.resolve(selector(second.quoteToken)).status,'ready');assert.equal(registry.revoke(second.quoteToken),true);assert.equal(registry.resolve(selector(second.quoteToken)).priceCents,null);const third=register();assert.equal(registry.resolve(selector(third.quoteToken)).status,'ready');assert.equal(registry.revoke(second.quoteToken),false);assert.throws(()=>createStayQuoteRegistry({maxEntries:201}));
+ });
+ 
+ 
+diff --git a/public/sample-drafts.mjs b/public/sample-drafts.mjs
+new file mode 100644
+index 0000000..713504a
+--- /dev/null
++++ b/public/sample-drafts.mjs
+@@ -0,0 +1,21 @@
++/** Device-local sample history. Unreadable history never authorizes Save/Delete. */
++/** @typedef {ReturnType<typeof import('../shared/planner.mjs').planTrip>} PlanResponse */
++/** @typedef {{id:string,name:string,request:PlanResponse['request'],response:PlanResponse,selectedPlanId:string,savedAt:string}} SavedTrip */
++/** @typedef {Pick<Storage,'getItem'|'setItem'>} SampleStorage */
++export const SAMPLE_DRAFTS_KEY='miloroute.saved-trips.v1';
++const MAX_HISTORY_CHARS=4500000,MAX_TRIPS=20;
++/** Preserve the existing legacy sample-record predicate. */
++function validRecord(item){return Boolean(item&&typeof item.id==='string'&&typeof item.name==='string'&&item.name.length<=70&&typeof item.savedAt==='string'&&item.request&&typeof item.request==='object'&&['paris-barcelona','paris-nice'].includes(item.request.routeId));}
++/** Resolve the browser getter inside the public guards, never in default arguments. */
++function targetStorage(storage){return storage===undefined?globalThis.localStorage:storage;}
++function storedDrafts(storage){const source=storage.getItem(SAMPLE_DRAFTS_KEY)??'[]';if(typeof source!=='string'||source.length>MAX_HISTORY_CHARS)throw new TypeError('Sample history is too large.');const data=JSON.parse(source);if(!Array.isArray(data))throw new TypeError('Invalid sample history.');return data.filter(validRecord).slice(0,MAX_TRIPS);}
++function writeDrafts(storage,drafts){const source=JSON.stringify(drafts);if(source.length>MAX_HISTORY_CHARS)return false;storage.setItem(SAMPLE_DRAFTS_KEY,source);return true;}
++/** @param {SampleStorage} [storage] @returns {{status:'ready'|'unavailable',drafts:SavedTrip[]}} */
++export function readSampleDrafts(storage=undefined){try{return {status:'ready',drafts:storedDrafts(targetStorage(storage))};}catch{return {status:'unavailable',drafts:[]};}}
++/** @param {SavedTrip} record @param {SampleStorage} [storage] */
++export function saveSampleDraft(record,storage=undefined){if(!validRecord(record)||!record.name.trim())return false;try{const target=targetStorage(storage),drafts=storedDrafts(target);return writeDrafts(target,[{...record,name:record.name.trim()},...drafts].slice(0,MAX_TRIPS));}catch{return false;}}
++/** @param {string} id @param {SampleStorage} [storage] */
++export function deleteSampleDraft(id,storage=undefined){if(typeof id!=='string'||!id)return false;try{const target=targetStorage(storage),drafts=storedDrafts(target);return writeDrafts(target,drafts.filter(draft=>draft.id!==id));}catch{return false;}}
++/** Explicit Clear may discard unreadable history; it does not consult a failed read. */
++/** @param {SampleStorage} [storage] */
++export function clearSampleDrafts(storage=undefined){try{return writeDrafts(targetStorage(storage),[]);}catch{return false;}}
+diff --git a/scripts/sample-storage-browser-check.mjs b/scripts/sample-storage-browser-check.mjs
+new file mode 100644
+index 0000000..b9f7930
+--- /dev/null
++++ b/scripts/sample-storage-browser-check.mjs
+@@ -0,0 +1,61 @@
++/** TEST ONLY: actual sample planner Save/Delete/Clear with synthetic storage faults. */
++import assert from 'node:assert/strict';
++import {mkdir,readFile,writeFile,cp} from 'node:fs/promises';
++import {execFileSync} from 'node:child_process';
++import {createHash} from 'node:crypto';
++import path from 'node:path';
++import {createApp} from '../server/app.mjs';
++import {navigationPhoneProvider} from './fixtures/navigation-phone.mjs';
++import {messages} from '../public/i18n.mjs';
++const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright');
++const output=path.resolve(process.env.QA_OUTPUT_DIR??'work/sample-storage-browser');await mkdir(output,{recursive:true});
++const files=['public/app.js','public/index.html','public/i18n.mjs','scripts/sample-storage-browser-check.mjs','scripts/fixtures/navigation-phone.mjs','server/app.mjs'];
++try{await readFile('public/sample-drafts.mjs');files.push('public/sample-drafts.mjs');}catch{}
++const hash=value=>createHash('sha256').update(value).digest('hex');
++const hashes=async()=>Object.fromEntries(await Promise.all(files.map(async file=>[file,hash(await readFile(file))]))),sourceHashes=await hashes();
++let publicDir=path.resolve('public'),baselineAppSha256=null;if(process.env.QA_SAMPLE_BASELINE_REV){publicDir=path.join(output,'baseline/public');await cp('public',publicDir,{recursive:true});await cp('shared',path.join(output,'baseline/shared'),{recursive:true});const baselineApp=execFileSync('git',['show',process.env.QA_SAMPLE_BASELINE_REV+':public/app.js']);baselineAppSha256=hash(baselineApp);await writeFile(path.join(publicDir,'app.js'),baselineApp);}
++const {geographyProvider,calls}=navigationPhoneProvider(),app=createApp({publicDir,env:{},apiLimit:1000,geographyProvider,placesProvider:async()=>[],fuelProvider:{query:async()=>({status:'unavailable',stations:[]})},chargingProvider:{query:async()=>({status:'unavailable',stations:[]})}});
++await new Promise(resolve=>app.listen(0,'127.0.0.1',()=>resolve(undefined)));
++const base=`http://127.0.0.1:${(/** @type {import('node:net').AddressInfo} */(app.address())).port}`,browser=await chromium.launch({headless:true});
++const checks=[],errors=[],screenshots=[],observations=[];let page=null,sampleSeed=null;
++const pass=(name,evidence)=>{checks.push({name,result:'pass',evidence});console.log('PASS '+name);};
++const state=()=>page.evaluate(()=>{const qa=(/** @type {any} */(window)).__sampleStorageQA;return {bytes:qa.get('miloroute.saved-trips.v1'),attempts:qa.attempts,writes:qa.writes,gps:qa.gps};});
++const shot=async name=>{await page.screenshot({path:path.join(output,name)});screenshots.push(name);};
++try{
++ for(const mode of ['getItem','corrupt','non-array','oversize','getter','setItem','normal'])for(const language of ['en','fr']){
++  const context=await browser.newContext({viewport:{width:language==='fr'?320:390,height:844},serviceWorkers:'block',reducedMotion:'reduce'});
++  try{
++   await context.route('**/*',route=>new URL(route.request().url()).origin===base?route.continue():route.abort());
++   await context.addInitScript(()=>{const storage=window.localStorage,get=Storage.prototype.getItem.bind(storage),set=Storage.prototype.setItem.bind(storage);const qa={get,set,attempts:0,writes:0,gps:0};(/** @type {any} */(window)).__sampleStorageQA=qa;Object.defineProperty(navigator,'geolocation',{value:{getCurrentPosition(){qa.gps++;}}});});
++   page=await context.newPage();page.setDefaultTimeout(10000);page.on('pageerror',error=>errors.push(error.message));page.on('dialog',async dialog=>dialog.accept());
++   await page.goto(base);await page.locator('#traveller-profile-button svg').waitFor();if(language==='fr')await page.click('#language-switch');
++   await page.click('[data-trip-interface-mode="customize"]');await page.locator('#trip-preferences > summary').click();await page.locator('[data-planning-mode="sample"]').focus();await page.locator('[data-planning-mode="sample"]').press('Enter');await page.locator('[data-plan]').first().waitFor();await page.locator('#search-dialog').waitFor({state:'hidden'});if(await page.locator('#trip-preferences').evaluate(node=>node.open))await page.locator('#trip-preferences > summary').click();assert.equal(await page.locator('#save-trip').isEnabled(),true);
++   const currentPlan={selected:await page.locator('[data-plan][aria-pressed="true"]').getAttribute('data-plan'),detail:await page.locator('#plan-detail').innerText()};
++   await page.click('#save-trip');await page.fill('#trip-name',`TEST ONLY retained sample ${language}`);await page.click('#save-form button[type="submit"]');await page.locator('#save-dialog').waitFor({state:'hidden'});
++   await page.click('button[data-view="saved"]');const row=page.locator('[data-delete-trip]').first();await row.waitFor();const retainedId=await row.getAttribute('data-delete-trip');
++   await page.evaluate(mode=>{const key='miloroute.saved-trips.v1',qa=(/** @type {any} */(window)).__sampleStorageQA;if(mode==='corrupt')qa.set(key,'[{"id":"retained"');if(mode==='non-array')qa.set(key,' {"retained":"do not erase"} ');if(mode==='oversize'){const records=JSON.parse(qa.get(key));records[0].testOnlyPayload='x'.repeat(4500001);qa.set(key,JSON.stringify(records));}const get=Storage.prototype.getItem,set=Storage.prototype.setItem;if(mode==='getItem')Storage.prototype.getItem=function(key){if(key==='miloroute.saved-trips.v1')throw new DOMException('TEST ONLY denied sample read','SecurityError');return get.call(this,key);};Storage.prototype.setItem=function(key,value){if(key==='miloroute.saved-trips.v1'){qa.attempts++;if(mode==='setItem')throw new DOMException('TEST ONLY denied sample write','QuotaExceededError');qa.writes++;}return set.call(this,key,value);};if(mode==='getter')Object.defineProperty(window,'localStorage',{configurable:true,get(){throw new DOMException('TEST ONLY denied storage getter','SecurityError');}});},mode);
++   const original=await state();sampleSeed??=original.bytes;if(process.env.QA_SAMPLE_RED_ACTION!=='save')await row.click();const afterDelete=await state();observations.push({mode,language,action:'delete',skipped:process.env.QA_SAMPLE_RED_ACTION==='save',retainedId,originalLength:original.bytes.length,originalHash:hash(original.bytes),afterHash:hash(afterDelete.bytes),writeAttempts:afterDelete.attempts,writes:afterDelete.writes});
++   if(process.env.QA_SAMPLE_RED_ACTION==='save'){}else if(mode==='normal'){assert.equal(JSON.parse(afterDelete.bytes).length,0);assert.equal(afterDelete.writes,1);}else{assert.ok(afterDelete.bytes===original.bytes,'Failed sample Delete must retain exact original bytes');assert.equal(afterDelete.writes,0);await page.waitForFunction(expected=>document.querySelector('#toast')?.textContent===expected,messages[language].storageUnavailable);if(mode==='setItem')assert.equal(await page.locator(`[data-delete-trip="${retainedId}"]`).count(),1);else assert.ok((await page.locator('#saved-options').innerText()).includes(messages[language].storageUnavailable));}
++   await page.click('button[data-view="planner"]');assert.equal(await page.locator('[data-plan][aria-pressed="true"]').getAttribute('data-plan'),currentPlan.selected);assert.equal(await page.locator('#plan-detail').innerText(),currentPlan.detail);
++   await page.click('#save-trip');const name=`TEST ONLY keep my name ${mode} ${language}`;await page.fill('#trip-name',name);await page.click('#save-form button[type="submit"]');
++   const afterSave=await state();observations.push({mode,language,action:'save',originalLength:original.bytes.length,originalHash:hash(original.bytes),afterHash:hash(afterSave.bytes),writeAttempts:afterSave.attempts,writes:afterSave.writes});
++   if(mode==='normal'){await page.locator('#save-dialog').waitFor({state:'hidden'});const saved=JSON.parse(afterSave.bytes);assert.equal(saved.length,1);assert.equal(saved[0].name,name);assert.equal(saved[0].selectedPlanId,currentPlan.selected);}else{assert.ok(afterSave.bytes===original.bytes,'Failed sample Save must retain exact original bytes');await page.locator('#save-status').waitFor({state:'visible'});assert.equal(await page.locator('#save-status').innerText(),messages[language].saveFailed);assert.equal(await page.locator('#save-status').getAttribute('role'),'alert');assert.equal(await page.locator('#trip-name').inputValue(),name);assert.equal(await page.locator('#trip-name').getAttribute('aria-describedby'),'save-status');assert.ok(afterSave.bytes===original.bytes,'Failed sample Save must retain exact original bytes');assert.equal(afterSave.writes,0);await shot(`sample-save-${mode}-${language}.png`);await page.keyboard.press('Escape');}
++   assert.equal(await page.locator('[data-plan][aria-pressed="true"]').getAttribute('data-plan'),currentPlan.selected);assert.equal(await page.locator('#plan-detail').innerText(),currentPlan.detail);
++   await page.click('button[data-view="saved"]');if(!['normal','setItem'].includes(mode)){assert.ok((await page.locator('#saved-options').innerText()).includes(messages[language].storageUnavailable));assert.ok(!(await page.locator('#saved-options').innerText()).includes(messages[language].noSaved));if(mode==='getItem'){await page.locator('#toast').waitFor({state:'hidden'});await shot(`sample-unavailable-${mode}-${language}.png`);}}
++   const beforeClear=await state();await page.click('#clear-trips');const cleared=await state();if(['getter','setItem'].includes(mode)){assert.equal(cleared.bytes,beforeClear.bytes);await page.waitForFunction(expected=>document.querySelector('#toast')?.textContent===expected,messages[language].clearTripsFailed);}else{assert.equal(cleared.bytes,'[]','Intentional Clear writes an empty history without needing a readable old list');await page.waitForFunction(expected=>document.querySelector('#toast')?.textContent===expected,messages[language].cleared);}
++   assert.equal(cleared.gps,0);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(errors,[]);pass(`${mode} · ${language} actual sample Save/Delete/Clear`,mode==='normal'?'Valid user Save/Delete and deliberate Clear succeed; selected plan retained.':'Failed mutations preserve exact bytes, name and selected plan; unavailable differs from empty, and explicit Clear has truthful success/failure.');
++  }catch(error){await shot('sample-storage-failure.png');throw error;}finally{await context.close();}
++ }
++ for(const language of ['en','fr']){
++  const context=await browser.newContext({viewport:{width:language==='fr'?320:390,height:844},serviceWorkers:'block',reducedMotion:'reduce'});
++  try{
++   await context.route('**/*',route=>new URL(route.request().url()).origin===base?route.continue():route.abort());
++   await context.addInitScript(seed=>{const storage=window.localStorage,get=Storage.prototype.getItem.bind(storage),set=Storage.prototype.setItem.bind(storage);set('miloroute.saved-trips.v1',seed);(/** @type {any} */(window)).__sampleStorageQA={get,set,attempts:0,writes:0,gps:0};Object.defineProperty(navigator,'geolocation',{value:{getCurrentPosition(){(/** @type {any} */(window)).__sampleStorageQA.gps++;}}});Object.defineProperty(window,'localStorage',{configurable:true,get(){throw new DOMException('TEST ONLY startup getter denial','SecurityError');}});},sampleSeed);
++   page=await context.newPage();page.setDefaultTimeout(10000);page.on('pageerror',error=>errors.push(error.message));page.on('dialog',async dialog=>dialog.accept());await page.goto(base);await page.locator('#traveller-profile-button svg').waitFor();if(language==='fr')await page.click('#language-switch');await page.click('[data-trip-interface-mode="customize"]');await page.locator('#trip-preferences > summary').click();await page.locator('[data-planning-mode="sample"]').focus();await page.locator('[data-planning-mode="sample"]').press('Enter');await page.locator('[data-plan]').first().waitFor();await page.locator('#search-dialog').waitFor({state:'hidden'});await page.locator('#trip-preferences > summary').click();
++   await page.click('#save-trip');const name='TEST ONLY startup denial';await page.fill('#trip-name',name);await page.click('#save-form button[type="submit"]');await page.locator('#save-status').waitFor({state:'visible'});assert.equal(await page.locator('#trip-name').inputValue(),name);assert.equal(await page.locator('#save-status').innerText(),messages[language].saveFailed);await page.keyboard.press('Escape');await page.click('button[data-view="saved"]');assert.ok((await page.locator('#saved-options').innerText()).includes(messages[language].storageUnavailable));assert.ok(!(await page.locator('#saved-options').innerText()).includes(messages[language].noSaved));await page.click('#clear-trips');await page.waitForFunction(expected=>document.querySelector('#toast')?.textContent===expected,messages[language].clearTripsFailed);const result=await state();assert.equal(result.bytes,sampleSeed);assert.equal(result.gps,0);assert.deepEqual(errors,[]);pass(`Startup getter denial · ${language}`,'Sample planning remains usable; failed Save keeps its name, Saved reports unavailable, and failed Clear preserves original synthetic history.');
++  }catch(error){await shot('sample-storage-failure.png');throw error;}finally{await context.close();}
++ }
++ assert.deepEqual(await hashes(),sourceHashes);assert.equal(calls.reverse,0);pass('Scope and source stability','Actual user controls, isolated browser, same-origin synthetic sample providers; no GPS, booking, native device or live supplier acceptance.');
++ await writeFile(path.join(output,'sample-storage-browser-report.json'),JSON.stringify({status:'pass',checkedAt:new Date().toISOString(),testOnly:true,scope:'Actual served EN/FR sample planner; 320/390px; workers blocked, storage failures synthetic.',baselineAppSha256,checks,observations,screenshots,sourceHashes,verifiedSourceHashes:await hashes(),errors,calls},null,2)+'\n');
++}catch(error){if(page&&!page.isClosed())await shot('sample-storage-failure.png');await writeFile(path.join(output,'sample-storage-failure.json'),JSON.stringify({error:String(error),baselineAppSha256,checks,observations,errors,calls,sourceHashes},null,2)+'\n');throw error;}
++finally{await browser.close();app.closeAllConnections();await new Promise(resolve=>app.close(()=>resolve(undefined)));}
+diff --git a/scripts/saved-meal-policy-browser-check.mjs b/scripts/saved-meal-policy-browser-check.mjs
+new file mode 100644
+index 0000000..fc5f384
+--- /dev/null
++++ b/scripts/saved-meal-policy-browser-check.mjs
+@@ -0,0 +1,40 @@
++/** TEST ONLY actual Save/Open and private planning; synthetic suppliers, no booking/GPS. */
++import assert from 'node:assert/strict';
++import {mkdir,readFile,writeFile} from 'node:fs/promises';
++import {createHash} from 'node:crypto';
++import path from 'node:path';
++import {startTripMealFixture,dates,origin,destination} from './fixtures/trip-meal-preparation-e2e.mjs';
++const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright');
++const output=path.resolve(process.env.QA_OUTPUT_DIR??'work/qa-saved-meal-policy');await mkdir(output,{recursive:true});
++const files=['public/app.js','public/route-drafts.mjs','public/trip-schedule-ui.mjs','public/meal-agenda-ui.mjs','public/meal-agenda-i18n.mjs','public/meal-agenda.mjs','public/sw.js','scripts/saved-meal-policy-browser-check.mjs'];
++const hashes=async()=>Object.fromEntries(await Promise.all(files.map(async file=>[file,createHash('sha256').update(await readFile(file)).digest('hex')]))),sourceHashes=await hashes();
++const fixture=await startTripMealFixture(),browser=await chromium.launch({headless:true}),context=await browser.newContext({viewport:{width:1440,height:1100},reducedMotion:'reduce'}),page=await context.newPage();page.setDefaultTimeout(15000);
++const checks=[],screenshots=[],errors=[];let gps=0;const pass=(name,evidence)=>{checks.push({name,result:'pass',evidence});console.log('PASS '+name);};
++page.on('pageerror',error=>errors.push(error.message));await context.route('**/*',r=>new URL(r.request().url()).origin===fixture.base?r.continue():r.abort());await context.exposeBinding('testOnlyMealPolicyGps',()=>gps++);await context.addInitScript(()=>Object.defineProperty(navigator,'geolocation',{configurable:true,value:{getCurrentPosition(){window['testOnlyMealPolicyGps']();},watchPosition(){window['testOnlyMealPolicyGps']();return 1;},clearWatch(){}}}));
++const key='miloroute.road-drafts.v1',meal=page.locator('#meal-agenda'),source=page.locator('#trip-source-dialog');
++const a={version:1,minimumMinutes:45,lunch:{mode:'suggest',start:'12:30',end:'14:30'},dinner:{mode:'packed',start:'19:30',end:'21:30'}},b={version:1,minimumMinutes:30,lunch:{mode:'skip',start:'12:00',end:'14:00'},dinner:{mode:'skip',start:'19:00',end:'21:00'}};
++const counts=()=>Object.fromEntries(['restaurants','hotels','fuel','charging','comparisons'].map(k=>[k,fixture.calls[k].length]));
++const field=p=>meal.locator(`[data-meal-config="${p}"]`);
++async function visibleMeals(){if(!await meal.locator('[data-meal-panel]').evaluate(n=>n.open))await meal.locator('[data-meal-panel] > summary').click();if(!await meal.locator('[data-meal-settings]').evaluate(n=>n.open))await meal.locator('[data-meal-settings] > summary').click();}
++async function setPolicy(policy){await visibleMeals();for(const m of ['lunch','dinner']){await field(`${m}.mode`).selectOption(policy[m].mode);await field(`${m}.start`).fill(policy[m].start);await field(`${m}.end`).fill(policy[m].end);}await field('minimumMinutes').fill(String(policy.minimumMinutes));}
++async function currentPolicy(){return {version:1,minimumMinutes:Number(await field('minimumMinutes').inputValue()),...Object.fromEntries(await Promise.all(['lunch','dinner'].map(async m=>[m,Object.fromEntries(await Promise.all(['mode','start','end'].map(async k=>[k,await field(`${m}.${k}`).inputValue()])))])))};}
++async function choose(k,x){await page.fill(`#location-${k}`,x.label);await page.click(`[data-lookup-point="${k}"]`);await page.locator(`#${k}-matches .location-match`).first().click();}
++async function fresh(){fixture.state.hours=5;fixture.state.mealGuidance=true;await page.goto(fixture.base);await page.locator('#traveller-profile-button svg').waitFor();await page.evaluate(k=>localStorage.removeItem(k),key);if(await page.locator('html').getAttribute('lang')!=='en')await page.click('#language-switch');await page.click('[data-trip-interface-mode="customize"]');await page.locator('#trip-preferences').evaluate(n=>n.open=true);await page.fill('#departure-date',dates.departure);await page.selectOption('[name="continuousMinutes"]','150');await page.locator('#trip-preferences > summary').click();await choose('origin',origin);await choose('destination',destination);await page.click('.plan-submit');await page.locator('[data-source-open]:not([disabled])').waitFor();await page.locator('[data-schedule-panel]').evaluate(n=>n.open=true);await page.fill('#schedule-time','10:30');await page.selectOption('#schedule-zone','Europe/Paris');await visibleMeals();}
++async function save(name){await page.click('#save-road');await page.fill('#trip-name',name);await page.locator('#save-form button[type="submit"]').click();await page.locator('#save-dialog').waitFor({state:'hidden'});return page.evaluate(k=>JSON.parse(localStorage.getItem(k))[0],key);}
++async function reopen(id){await page.click('button[data-view="saved"]');const refreshed=page.waitForResponse(r=>new URL(r.url()).pathname==='/api/route');await page.locator(`[data-open-road="${id}"]`).click();await refreshed;await page.locator('#save-road:not([disabled])').waitFor();await visibleMeals();}
++async function generate(){await page.locator('[data-source-open]').click();await source.locator('[data-source-generate]').waitFor();if(await source.locator('[data-source-field="energy"]').count())await source.locator('[data-source-field="energy"]').uncheck();await source.locator('[data-source-generate]').click();await source.locator('[data-easy-draft]').first().waitFor();}
++try{
++ await fresh();await setPolicy(a);const saved=await save('TEST ONLY trip A');assert.deepEqual(saved.snapshot.mealPreferences,a);assert.doesNotMatch(JSON.stringify(saved),/quoteToken|sessionToken|initialMilliUnits/);pass('Save persists the exact bounded trip policy without provider or departure energy authority');
++ await setPolicy(b);const before=counts();await reopen(saved.id);assert.deepEqual(await currentPolicy(),a);assert.deepEqual(counts(),before);assert.equal(await meal.locator('[data-meal-review]').isVisible(),false);pass('A to B to Open A restores custom daily windows and duration without supplier discovery');
++ await page.reload();await page.locator('#traveller-profile-button svg').waitFor();await reopen(saved.id);assert.deepEqual(await currentPolicy(),a);pass('New application session restores A policy instead of default meal preferences');
++ const recheck=page.locator('#trip-recheck-dialog');await page.locator('[data-timeline-recheck]').click();await recheck.locator('[data-recheck-refresh]').click();await recheck.locator('[data-recheck-reviewed]').check();await recheck.locator('[data-recheck-apply]').click();assert.deepEqual(await currentPolicy(),a);pass('Detached Recheck preserves reopened meal policy');
++ await generate();assert.equal(await source.locator('[data-easy-draft]').count(),3);assert.ok(fixture.calls.restaurants.length>before.restaurants);await source.locator('[data-source-close]').first().click();assert.deepEqual(await currentPolicy(),a);pass('New private generation uses restored suggested lunch and keeps packed dinner declarations');
++ for(const [name,policy]of [['packed',{...a,lunch:{...a.lunch,mode:'packed'}}],['skip',{...a,lunch:{...a.lunch,mode:'skip'},dinner:{...a.dinner,mode:'skip'}}]]){await setPolicy(policy);const record=await save(`TEST ONLY ${name}`);await setPolicy(b);await reopen(record.id);assert.deepEqual(await currentPolicy(),policy);pass(`Saved ${name} meal mode restores its custom windows and minimum duration`);}
++ for(const legacy of ['missing','malformed'])for(const language of ['en','fr']){
++  await fresh();await setPolicy(a);const record=await save(`TEST ONLY ${legacy}`);await setPolicy(b);await page.evaluate(({key,id,legacy})=>{const data=JSON.parse(localStorage.getItem(key)),r=data.find(x=>x.id===id);if(legacy==='missing')delete r.snapshot.mealPreferences;else r.snapshot.mealPreferences={version:2};localStorage.setItem(key,JSON.stringify(data));},{key,id:record.id,legacy});if(language==='fr')await page.click('#language-switch');const prior=counts();await reopen(record.id);assert.equal(await field('lunch.mode').inputValue(),'suggest');assert.equal(await field('lunch.start').inputValue(),'12:00');assert.equal(await field('minimumMinutes').inputValue(),'30');assert.equal(await meal.locator('[data-meal-review]').isVisible(),true);assert.deepEqual(counts(),prior);
++  assert.equal(await page.locator('#trip-source-preparation').isVisible(),false);await page.click('#save-road');assert.equal(await page.locator('#save-dialog').evaluate(n=>n.open),false);assert.equal(await source.evaluate(n=>n.open),false);assert.deepEqual(counts(),prior);assert.equal(await meal.locator('[data-meal-review-confirm]').evaluate(n=>n===document.activeElement),true);await meal.locator('[data-meal-review-confirm]').click();assert.equal(await meal.locator('[data-meal-review]').isVisible(),false);await generate();await source.locator('[data-source-close]').first().click();pass(`${legacy} policy ${language} resets to reviewed defaults and gates discovery until explicit confirmation`);
++ }
++ for(const language of ['en','fr'])for(const width of [320,390]){await fresh();const record=await save('TEST ONLY legacy phone');await page.evaluate(({key,id})=>{const rows=JSON.parse(localStorage.getItem(key));delete rows.find(x=>x.id===id).snapshot.mealPreferences;localStorage.setItem(key,JSON.stringify(rows));},{key,id:record.id});if(language==='fr')await page.click('#language-switch');await page.setViewportSize({width,height:844});await reopen(record.id);await page.click('#save-road');await page.evaluate(()=>{const n=document.createElement('div');n.textContent='TEST ONLY · synthetic saved trip';n.style.cssText='position:fixed;top:0;left:0;z-index:99999;background:#fff3d9;font:11px system-ui;padding:4px;pointer-events:none';document.body.append(n);});const shot=`saved-meal-policy-${language}-${width}.png`;await page.screenshot({path:path.join(output,shot)});screenshots.push(shot);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));const box=await meal.locator('[data-meal-review-confirm]').boundingBox();assert.ok(box.height>=44);await field('minimumMinutes').fill('14');assert.equal(await meal.locator('[data-meal-review-confirm]').isDisabled(),true);await field('minimumMinutes').fill('45');assert.equal(await meal.locator('[data-meal-review]').isVisible(),false);pass(`${language} ${width}px localized default review, focused correction and valid-edit acceptance`);await page.setViewportSize({width:1440,height:1100});}
++ await fresh();await setPolicy(a);const record=await save('TEST ONLY protected policy'),original=await page.evaluate(k=>localStorage.getItem(k),key);for(const fault of ['read','write']){await page.evaluate(({key,fault})=>{const get=Storage.prototype.getItem,set=Storage.prototype.setItem;window['restoreMealPolicyStorage']=()=>{Storage.prototype.getItem=get;Storage.prototype.setItem=set;};if(fault==='read')Storage.prototype.getItem=function(k){if(k===key)throw new Error('TEST ONLY denied');return get.call(this,k);};else Storage.prototype.setItem=function(k,v){if(k===key)throw new Error('TEST ONLY quota');return set.call(this,k,v);};},{key,fault});const prior=counts();await page.click('#save-road');await page.fill('#trip-name','TEST ONLY unsaved name');await page.locator('#save-form button[type="submit"]').click();assert.equal(await page.locator('#save-dialog').evaluate(n=>n.open),true);assert.equal(await page.locator('#trip-name').inputValue(),'TEST ONLY unsaved name');assert.equal(await page.locator('#save-status').isVisible(),true);await page.evaluate(()=>window['restoreMealPolicyStorage']());assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),original);assert.deepEqual(counts(),prior);await page.locator('#cancel-save').click();pass(`Denied ${fault} preserves saved policy, current trip and name`);}await reopen(record.id);assert.deepEqual(await currentPolicy(),a);
++ assert.deepEqual(errors,[]);assert.equal(gps,0);assert.equal(fixture.calls.unexpected,0);const verifiedSourceHashes=await hashes();assert.deepEqual(verifiedSourceHashes,sourceHashes);await writeFile(path.join(output,'saved-meal-policy-report.json'),JSON.stringify({status:'pass',checkedAt:new Date().toISOString(),scope:'TEST ONLY actual served Save/Open/Recheck/private generation; no authentic suppliers, device, GPS or booking',checks,screenshots,sourceHashes,verifiedSourceHashes,gps,errors},null,2)+'\n');
++}catch(error){await page.screenshot({path:path.join(output,'saved-meal-policy-failure.png')});await writeFile(path.join(output,'saved-meal-policy-failure.json'),JSON.stringify({error:String(error),checks,errors,body:(await page.locator('body').innerText()).slice(-10000)},null,2));throw error;}finally{await browser.close();await fixture.close();}
+diff --git a/server/ticket-capacity.mjs b/server/ticket-capacity.mjs
+new file mode 100644
+index 0000000..eb60d2d
+--- /dev/null
++++ b/server/ticket-capacity.mjs
+@@ -0,0 +1,46 @@
++import {RequestError} from '../shared/planner.mjs';
++
++const MIB=1024*1024;
++// Serialized evidence envelopes, including Map contents and 256 bytes of
++// per-record/key overhead. These are admission budgets, not measured V8 heap.
++export const TICKET_LIMITS=Object.freeze({
++ routes:Object.freeze({maxEntries:100,maxBytes:32*MIB}),
++ anchors:Object.freeze({maxEntries:200,maxBytes:256*1024}),
++ hotelDetails:Object.freeze({maxEntries:200,maxBytes:2*MIB}),
++ charging:Object.freeze({maxEntries:200,maxBytes:8*MIB}),
++ stayQuotes:Object.freeze({maxEntries:200,maxBytes:4*MIB}),
++ fuel:Object.freeze({maxEntries:100,maxBytes:2*MIB}),
++ meals:Object.freeze({maxEntries:100,maxBytes:512*1024}),
++ evSessions:Object.freeze({maxEntries:100,maxBytes:4*MIB}),
++});
++const busy=()=>{throw new RequestError('The planner is busy. Try again shortly; your current trip is kept.',[],'PLANNER_CAPACITY');};
++export function pruneTickets(store,clock){
++ if(!Number.isFinite(clock))busy();
++ for(const [key,value]of store)if(value.expiresAt<=clock)store.delete(key);
++}
++function bytes(value){
++ try{const encoded=JSON.stringify(value,(_key,item)=>item instanceof Map?[...item]:item);if(typeof encoded!=='string')busy();return 256+Buffer.byteLength(encoded,'utf8');}catch{busy();}
++}
++function usedBytes(store){let used=0;for(const value of store.values())used+=bytes(value);return used;}
++/** Cheap preflight before supplier work. Exact payload admission is still required afterwards. */
++export function checkTicketCapacity(store,limits,clock,count=1){
++ pruneTickets(store,clock);
++ if(!Number.isSafeInteger(count)||count<0||store.size+count>limits.maxEntries||usedBytes(store)+256*count>limits.maxBytes)busy();
++}
++/** All rows are checked before any new authority is inserted; live records never make room. */
++export function checkTicketPublication(store,rows,limits,clock){
++ pruneTickets(store,clock);
++ if(!Array.isArray(rows)||new Set(rows.map(row=>row[0])).size!==rows.length||rows.some(([key])=>store.has(key))||store.size+rows.length>limits.maxEntries)busy();
++ if(usedBytes(store)+rows.reduce((sum,[_key,value])=>sum+bytes(value),0)>limits.maxBytes)busy();
++}
++export function publishTickets(store,rows,limits,clock){
++ checkTicketPublication(store,rows,limits,clock);
++ for(const [key,value]of rows)store.set(key,value);
++}
++/** Replacing mutable evidence must fit without removing any other live record. */
++export function checkTicketReplacement(store,key,value,limits,clock){
++ pruneTickets(store,clock);
++ if(!store.has(key))busy();
++ let total=bytes(value);for(const [other,entry]of store)if(other!==key)total+=bytes(entry);
++ if(total>limits.maxBytes)busy();
++}
+diff --git a/tests/sample-drafts.test.mjs b/tests/sample-drafts.test.mjs
+new file mode 100644
+index 0000000..4f15c15
+--- /dev/null
++++ b/tests/sample-drafts.test.mjs
+@@ -0,0 +1,16 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {readSampleDrafts,saveSampleDraft,deleteSampleDraft,clearSampleDrafts,SAMPLE_DRAFTS_KEY} from '../public/sample-drafts.mjs';
++const record=(id='retained')=>({id,name:'Original sample',savedAt:'2026-10-04T10:00:00.000Z',request:{routeId:'paris-nice'},response:{dataMode:'demo'},selectedPlanId:'sample-selected',legacyNote:'keep me'});
++function store(bytes=null,{readDenied=false,writeDenied=false}={}){const writes=[];return {getItem(key){assert.equal(key,SAMPLE_DRAFTS_KEY);if(readDenied)throw new Error('read denied');return bytes;},setItem(key,value){assert.equal(key,SAMPLE_DRAFTS_KEY);if(writeDenied)throw new Error('write denied');writes.push(value);bytes=value;},get bytes(){return bytes;},writes};}
++for(const [name,bytes,options]of [['read denial',JSON.stringify([record()]),{readDenied:true}],['corrupt JSON','[{"id":"retained"',{}],['non-array',' {"retain":"original"} ',{}],['oversize',JSON.stringify([{...record(),testOnlyPayload:'x'.repeat(4500001)}]),{}]]){
++ test(`${name}: Save/Delete fail before any write and retain exact original bytes`,()=>{const storage=store(bytes,options);assert.deepEqual(readSampleDrafts(storage),{status:'unavailable',drafts:[]});assert.equal(saveSampleDraft(record('new'),storage),false);assert.equal(deleteSampleDraft('retained',storage),false);assert.equal(storage.bytes,bytes);assert.deepEqual(storage.writes,[]);});
++ test(`${name}: deliberate Clear succeeds without reading`,()=>{const storage=store(bytes,options);assert.equal(clearSampleDrafts(storage),true);assert.equal(storage.bytes,'[]');assert.deepEqual(storage.writes,['[]']);});
++}
++test('Denied browser getter is caught by every public operation',()=>{const old=Object.getOwnPropertyDescriptor(globalThis,'localStorage');Object.defineProperty(globalThis,'localStorage',{configurable:true,get(){throw new Error('getter denied');}});try{assert.deepEqual(readSampleDrafts(),{status:'unavailable',drafts:[]});assert.equal(saveSampleDraft(record()),false);assert.equal(deleteSampleDraft('retained'),false);assert.equal(clearSampleDrafts(),false);}finally{if(old)Object.defineProperty(globalThis,'localStorage',old);else delete globalThis.localStorage;}});
++test('Absent and valid empty history is ready, distinct from unavailable',()=>{assert.deepEqual(readSampleDrafts(store()),{status:'ready',drafts:[]});assert.deepEqual(readSampleDrafts(store('[]')),{status:'ready',drafts:[]});});
++test('Valid legacy Save/Delete retain existing record data and do not mutate the supplied record',()=>{const retained=record(),storage=store(JSON.stringify([retained])),added={...record('new'),name:'  Exact reviewed trip  '};assert.equal(saveSampleDraft(added,storage),true);assert.equal(added.name,'  Exact reviewed trip  ');assert.deepEqual(readSampleDrafts(storage).drafts,[{...added,name:'Exact reviewed trip'},retained]);assert.equal(deleteSampleDraft('new',storage),true);assert.deepEqual(JSON.parse(storage.bytes),[retained]);assert.equal(clearSampleDrafts(storage),true);assert.equal(storage.bytes,'[]');});
++test('Write denial preserves bytes for Save, Delete and explicit Clear',()=>{const bytes=JSON.stringify([record()]),storage=store(bytes,{writeDenied:true});assert.equal(saveSampleDraft(record('new'),storage),false);assert.equal(deleteSampleDraft('retained',storage),false);assert.equal(clearSampleDrafts(storage),false);assert.equal(storage.bytes,bytes);});
++test('Save remains bounded at twenty compatible sample records',()=>{const previous=Array.from({length:20},(_,i)=>record(String(i))),storage=store(JSON.stringify(previous));assert.equal(saveSampleDraft(record('new'),storage),true);assert.deepEqual(readSampleDrafts(storage).drafts.map(item=>item.id),['new',...previous.slice(0,19).map(item=>item.id)]);});
++test('Oversize resulting record and circular data cannot write valid existing history',()=>{const bytes=JSON.stringify([record()]),storage=store(bytes),large={...record('new'),payload:'x'.repeat(4500001)},circular=record('loop');circular.self=circular;assert.equal(saveSampleDraft(large,storage),false);assert.equal(saveSampleDraft(circular,storage),false);assert.equal(storage.bytes,bytes);assert.deepEqual(storage.writes,[]);});
++test('Legacy read predicate remains compatible and excludes unrelated objects',()=>{const valid=record(),storage=store(JSON.stringify([null,{...record('bad'),request:{routeId:'unknown'}},valid]));assert.deepEqual(readSampleDrafts(storage),{status:'ready',drafts:[valid]});});
+diff --git a/tests/saved-meal-policy.test.mjs b/tests/saved-meal-policy.test.mjs
+new file mode 100644
+index 0000000..55105cd
+--- /dev/null
++++ b/tests/saved-meal-policy.test.mjs
+@@ -0,0 +1,47 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {saveRoadDraft,readRoadDrafts,roadSnapshotForStorage,deleteRoadDraft} from '../public/route-drafts.mjs';
++import {defaultMealPreferences,assessMealAgenda} from '../public/meal-agenda.mjs';
++import {createTripSchedule} from '../public/trip-schedule-ui.mjs';
++import {createMealAgenda} from '../public/meal-agenda-ui.mjs';
++import {mealAgendaMessages} from '../public/meal-agenda-i18n.mjs';
++const key='miloroute.road-drafts.v1',date='2026-10-10';
++const policy=()=>({version:1,minimumMinutes:45,lunch:{mode:'suggest',start:'12:30',end:'14:30'},dinner:{mode:'packed',start:'19:30',end:'21:30'}});
++const settings=()=>({destination:'Nice',departureDate:date,party:{adults:2,children:0,rooms:1},vehicle:{kind:'petrol'},preferences:{maxDailyDrivingHours:6,maxContinuousDrivingMinutes:150,overnightBudgetCents:14000,foodPreferences:[],requiredAmenities:[],requireEvCharging:false}});
++const road=()=>({origin:{label:'TEST ONLY Start',coordinates:[2,48]},destination:{label:'TEST ONLY End',coordinates:[4,45]},stops:[],selectedRouteId:'road',mealPreferences:policy(),schedule:{version:1,timeZone:'UTC',departureTime:'11:00',stops:[]},meals:{version:1,meals:[]},result:{dataMode:'provider-reference',quoteToken:'a'.repeat(32),routes:[{id:'road',distanceMeters:400000,durationSeconds:18000,legs:[{distanceMeters:400000,durationSeconds:18000}],geometry:{type:'LineString',coordinates:[[2,48],[4,45]]}}]}});
++const storage=()=>{const values=new Map();return {values,getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v),removeItem:k=>values.delete(k)};};
++const surface=()=>({querySelector:()=>null,querySelectorAll:()=>[],addEventListener(){},removeEventListener(){},replaceChildren(){},hidden:true});
++test('saved trip policy roundtrips all supported meal modes and remains detached',()=>{
++ const store=storage();for(const lunch of ['suggest','packed','skip'])for(const dinner of ['suggest','packed','skip']){const input=road();input.mealPreferences.lunch.mode=lunch;input.mealPreferences.dinner.mode=dinner;assert.equal(saveRoadDraft({name:'TEST ONLY modes',snapshot:input,preferences:settings()},store),true);const saved=readRoadDrafts(store)[0];assert.deepEqual(saved.snapshot.mealPreferences,input.mealPreferences);saved.snapshot.mealPreferences.lunch.start='10:00';assert.equal(readRoadDrafts(store)[0].snapshot.mealPreferences.lunch.start,'12:30');input.mealPreferences.minimumMinutes=15;assert.equal(readRoadDrafts(store)[0].snapshot.mealPreferences.minimumMinutes,45);}
++});
++test('meal policy survives unrelated history deletion and stores no extra provider metadata',()=>{
++ const store=storage();assert.equal(saveRoadDraft({name:'A',snapshot:road(),preferences:settings()},store),true);const a=readRoadDrafts(store)[0];assert.equal(saveRoadDraft({name:'B',snapshot:road(),preferences:settings()},store),true);assert.equal(deleteRoadDraft(readRoadDrafts(store)[0].id,store),true);assert.deepEqual(readRoadDrafts(store)[0].snapshot.mealPreferences,policy());assert.equal(readRoadDrafts(store)[0].id,a.id);assert.doesNotMatch(store.values.get(key),/quoteToken|initialMilliUnits|startingEnergy|sessionToken/);
++});
++test('invalid explicit policies fail Save before any history write',()=>{
++ const store=storage();assert.equal(saveRoadDraft({name:'A',snapshot:road(),preferences:settings()},store),true);const before=store.values.get(key);
++ for(const bad of [null,undefined,{}, {...policy(),version:2},{...policy(),minimumMinutes:14},{...policy(),minimumMinutes:'45'},{...policy(),quoteToken:'private'},{...policy(),lunch:{...policy().lunch,start:'24:00'}},{...policy(),lunch:{...policy().lunch,mode:'automatic'}}]){const input=road();input.mealPreferences=bad;assert.equal(saveRoadDraft({name:'bad',snapshot:input,preferences:settings()},store),false);assert.equal(store.values.get(key),before);}
++});
++test('legacy and malformed read policies retain the road and yield an absent policy for explicit review',()=>{
++ const store=storage();assert.equal(saveRoadDraft({name:'A',snapshot:road(),preferences:settings()},store),true);const record=JSON.parse(store.values.get(key))[0];
++ for(const bad of [undefined,null,{}, {...policy(),version:2},{...policy(),coordinates:[2,48]}]){const candidate=structuredClone(record);if(bad===undefined)delete candidate.snapshot.mealPreferences;else candidate.snapshot.mealPreferences=bad;store.values.set(key,JSON.stringify([candidate]));const [saved]=readRoadDrafts(store);assert.ok(saved);assert.equal(Object.hasOwn(saved.snapshot,'mealPreferences'),false);assert.deepEqual(saved.snapshot.schedule,record.snapshot.schedule);assert.deepEqual(saved.snapshot.meals,record.snapshot.meals);}
++});
++test('dated meal notes and confirmed stay declarations remain unchanged by policy projection',()=>{
++ const input=road(),stay={id:'stay',kind:'stay',point:{label:'TEST ONLY Stay',coordinates:[3,47]},reservation:'confirmed',checkin:date,checkout:'2026-10-11',phone:null,sourceUrl:null,party:{adults:2,children:0,rooms:1}};const pause={id:'lunch',kind:'break',point:{label:'TEST ONLY Meal',coordinates:[2.5,47.5]},reservation:'planned',checkin:null,checkout:null,phone:null,sourceUrl:null,party:null};input.stops=[pause,stay];input.result.waypoints=[pause.point,stay.point];input.result.routes[0].legs=[{distanceMeters:100000,durationSeconds:4500},{distanceMeters:100000,durationSeconds:4500},{distanceMeters:200000,durationSeconds:9000}];input.schedule.stops=[{stopId:'lunch',breakMinutes:45,nextDepartureLocal:null},{stopId:'stay',breakMinutes:null,nextDepartureLocal:'2026-10-11T08:00'}];input.meals={version:1,meals:[{stopId:'lunch',point:structuredClone(pause.point),intent:{meal:'lunch',localDate:date,timeZone:'UTC',start:'12:30',end:'14:30',minimumMinutes:45}}]};const before=structuredClone(input),stored=roadSnapshotForStorage(input);assert.deepEqual(stored.stops,input.stops);assert.deepEqual(stored.meals,input.meals);assert.deepEqual(input,before);stored.mealPreferences.lunch.mode='skip';assert.equal(input.mealPreferences.lunch.mode,'suggest');
++});
++test('policy Save respects denied read and write without replacing original history',()=>{
++ const store=storage();assert.equal(saveRoadDraft({name:'A',snapshot:road(),preferences:settings()},store),true);const before=store.values.get(key);let writes=0;assert.equal(saveRoadDraft({name:'B',snapshot:road(),preferences:settings()},{getItem(){throw new Error('denied');},setItem(){writes++;}}),false);assert.equal(writes,0);assert.equal(saveRoadDraft({name:'B',snapshot:road(),preferences:settings()},{getItem:store.getItem,setItem(){throw new Error('quota');}}),false);assert.equal(store.values.get(key),before);
++});
++test('restoring A after B restores its actual fresh meal obligations rather than the session policy',()=>{
++ const controller=createTripSchedule({container:surface(),mealContainer:surface(),t:k=>k,getLanguage:()=> 'en',getStops:()=>[],getDepartureDate:()=>date,onDepartureDate(){}}),input=road(),store=storage();assert.equal(saveRoadDraft({name:'A',snapshot:input,preferences:settings()},store),true);const b=policy();b.lunch.mode='skip';b.dinner.mode='skip';controller.setMealPreferences(b);const saved=readRoadDrafts(store)[0];controller.setSettings(saved.snapshot.schedule);controller.setMeals(saved.snapshot.meals);assert.equal(controller.restoreMealPreferences(saved.snapshot.mealPreferences).status,'restored');assert.equal(controller.requiresMealPreferencesReview(),false);assert.deepEqual(controller.getMealPreferences(),policy());const result=assessMealAgenda(saved.snapshot.result.routes[0],[],saved.snapshot.schedule,{departureDate:date,preferences:controller.getMealPreferences()});assert.equal(result.windows.length,1);assert.equal(result.windows[0].startInstant,`${date}T12:30:00.000Z`);controller.destroy();
++});
++test('missing or malformed restore resets inherited policy to defaults and requires explicit review',()=>{
++ const controller=createTripSchedule({container:surface(),mealContainer:surface(),t:k=>k,getLanguage:()=> 'en',getStops:()=>[],getDepartureDate:()=>date,onDepartureDate(){}});for(const bad of [undefined,null,{}, {...policy(),version:2}]){controller.setMealPreferences(policy());assert.equal(controller.restoreMealPreferences(bad).status,'review');assert.deepEqual(controller.getMealPreferences(),defaultMealPreferences());assert.equal(controller.requiresMealPreferencesReview(),true);}controller.setMealPreferences(policy());assert.equal(controller.requiresMealPreferencesReview(),false);controller.destroy();
++});
++test('explicit meal confirmation clears review once without changing declarations',t=>{
++ const originals=new Map(['Element','HTMLElement'].map(k=>[k,Object.getOwnPropertyDescriptor(globalThis,k)]));class Node{constructor(attr){this.attr=attr;this.dataset={};}closest(){return this;}hasAttribute(k){return k===this.attr;}}for(const k of originals.keys())Object.defineProperty(globalThis,k,{configurable:true,value:Node});t.after(()=>{for(const[k,v]of originals)v?Object.defineProperty(globalThis,k,v):delete globalThis[k];});const handlers=new Map(),container={...surface(),addEventListener:(k,v)=>handlers.set(k,v)};let changes=0;const agenda=createMealAgenda({container,getLanguage:()=> 'en',onPreferencesChange:()=>changes++});agenda.restorePreferences(undefined);assert.equal(agenda.requiresReview(),true);handlers.get('click')({target:new Node('data-meal-review-confirm')});assert.equal(agenda.requiresReview(),false);assert.deepEqual(agenda.getPreferences(),defaultMealPreferences());assert.equal(changes,2);agenda.destroy();
++});
++test('meal review labels exist in both languages without additional schema keys',()=>{assert.deepEqual(Object.keys(mealAgendaMessages.en).sort(),Object.keys(mealAgendaMessages.fr).sort());for(const locale of ['en','fr'])for(const key of ['savedDefaultsReview','confirmSettings'])assert.ok(mealAgendaMessages[locale][key].length);});
++
++test('accepting unchanged restored defaults notifies preparation observers',()=>{
++ let changes=0;const controller=createTripSchedule({container:surface(),mealContainer:surface(),t:k=>k,getLanguage:()=> 'en',getStops:()=>[],getDepartureDate:()=>date,onDepartureDate(){},onChange:()=>changes++});controller.restoreMealPreferences(undefined);const before=changes;controller.setMealPreferences(defaultMealPreferences());assert.equal(controller.requiresMealPreferencesReview(),false);assert.equal(changes,before+1);controller.destroy();
++});
+diff --git a/tests/ticket-capacity.test.mjs b/tests/ticket-capacity.test.mjs
+new file mode 100644
+index 0000000..fef3305
+--- /dev/null
++++ b/tests/ticket-capacity.test.mjs
+@@ -0,0 +1,98 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {createLiveTripServices} from '../server/live-trip.mjs';
++import {createStayQuoteRegistry} from '../server/stay-quotes.mjs';
++import {createFuelDetourService} from '../server/fuel-detours.mjs';
++import {createMealRoadSearchService} from '../server/meal-road-search.mjs';
++import {createEvSessionRegistry} from '../server/ev-sessions.mjs';
++import {validateHotelQuery,HOTEL_SOURCE,HOTEL_DETAILS_SOURCE} from '../server/hotels.mjs';
++import {ROUTE_SOURCE} from '../server/geography.mjs';
++import {FUEL_SOURCE} from '../server/fuel.mjs';
++import {EV_PRICE_SOURCE} from '../server/ev-prices.mjs';
++import {defaultMealPreferences} from '../public/meal-agenda.mjs';
++import {emptyTripSchedule} from '../public/trip-schedule.mjs';
++import {angle,vector,R} from '../shared/road-sphere.mjs';
++// TEST ONLY immutable reported evidence and an unchanged clock. No live requests.
++const START=Date.parse('2026-10-04T08:00:00Z'),iso=value=>new Date(value).toISOString(),TOKEN='a'.repeat(32),VEHICLE='46adf982-4e41-431b-833a-dfa89b484c71',TARIFF='c6adf982-4e41-431b-833a-dfa89b484c75';
++const request={origin:{label:'TEST ONLY Lyon street',coordinates:[4.8,45.7]},destination:{label:'TEST ONLY Paris street',coordinates:[2.3,48.8]},waypoints:[]};
++const road=(durationSeconds=3600)=>({id:'test-road',distanceMeters:100000,durationSeconds,legs:[{distanceMeters:100000,durationSeconds}],geometry:{type:'LineString',coordinates:[request.origin.coordinates,request.destination.coordinates]}});
++const preview=(duration=3600,time=START)=>({status:'ready',...structuredClone(request),routes:[road(duration)],source:ROUTE_SOURCE,dataMode:'provider-reference',providerMode:'reference',fetchedAt:iso(time)});
++const capacity=error=>error?.code==='PLANNER_CAPACITY'&&!/expir/i.test(error.message);
++const profile={kind:'petrol',consumptionPer100:6.5,priceMilliEurosPerUnit:1900};
++function services(extra={}){let clock=START,calls=0;const api=createLiveTripServices({env:{},now:()=>clock,tolls:{query:async()=>({status:'disabled'}),capabilities:()=>({})},hotels:{query:async()=>{calls++;return {status:'ready',hotels:[{id:'test-hotel',offers:[]}]};},detail:async()=>({status:'ready',hotel:{id:'test-hotel'}}),capabilities:()=>({})},...extra});return {api,clock:()=>clock,advance:ms=>{clock+=ms;},calls:()=>calls};}
++test('route count capacity rejects new authority and preserves the first traveller at unchanged time',async()=>{
++ const f=services(),first=f.api.register(preview(),request);for(let i=1;i<100;i++)f.api.register(preview(),request);
++ assert.throws(()=>f.api.register(preview(),request),capacity);assert.equal((await f.api.estimate({quoteToken:first.quoteToken,profile})).status,'ready');assert.equal(first.quoteExpiresAt,iso(START+900000));
++});
++test('candidate search cannot silently self-evict its earlier route tickets',async()=>{
++ const f=services(),first=f.api.register(preview(),request);let refused=0;for(let i=0;i<130;i++){try{f.api.register(preview(),request);}catch(error){assert.ok(capacity(error));refused++;}}
++ assert.ok(refused>0);assert.equal((await f.api.estimate({quoteToken:first.quoteToken,profile})).status,'ready');
++});
++test('expired route pruning admits a new observed road without renewing an old ticket',async()=>{
++ const f=services(),first=f.api.register(preview(),request);for(let i=1;i<100;i++)f.api.register(preview(),request);f.advance(900000);const fresh=f.api.register(preview(3600,f.clock()),request);assert.equal(fresh.quoteExpiresAt,iso(START+1800000));await assert.rejects(()=>f.api.estimate({quoteToken:first.quoteToken,profile}),/expired/);assert.equal((await f.api.estimate({quoteToken:fresh.quoteToken,profile})).status,'ready');
++});
++const stopInput=token=>({quoteToken:token,routeId:'test-road',maxDailyDrivingHours:6,departureDate:'2026-10-05'});
++test('anchor overflow preserves the first anchor and multi-anchor failure publishes none',async()=>{
++ const f=services(),short=f.api.register(preview(),request),long=f.api.register(preview(25000),request),first=f.api.stops(stopInput(short.quoteToken)).anchors[0];for(let i=1;i<199;i++)f.api.stops(stopInput(short.quoteToken));
++ assert.throws(()=>f.api.stops(stopInput(long.quoteToken)),capacity);assert.equal(f.api.stops(stopInput(short.quoteToken)).anchors.length,1);assert.throws(()=>f.api.stops(stopInput(short.quoteToken)),capacity);
++ const reply=await f.api.hotelSearch({anchorToken:first.anchorToken,checkin:'2026-10-05',checkout:'2026-10-06',adults:1,children:[],rooms:1,guestNationality:'FR'});assert.equal(reply.status,'ready');assert.equal(f.calls(),1);
++});
++test('hotel detail ticket admission rejects before another supplier call and keeps the old detail usable',async()=>{
++ const f=services(),source=f.api.register(preview(),request),anchor=f.api.stops(stopInput(source.quoteToken)).anchors[0],input={anchorToken:anchor.anchorToken,checkin:'2026-10-05',checkout:'2026-10-06',adults:1,children:[],rooms:1,guestNationality:'FR'},first=await f.api.hotelSearch(input);for(let i=1;i<200;i++)await f.api.hotelSearch(input);
++ await assert.rejects(()=>f.api.hotelSearch(input),capacity);assert.equal(f.calls(),200);assert.equal((await f.api.hotelDetail({detailToken:first.detailToken,hotelId:'test-hotel'})).status,'ready');
++});
++function quoteFixture(){const q={coordinates:[4.84,47.02],radiusKm:10,checkin:'2026-10-05',checkout:'2026-10-06',adults:1,children:[],rooms:1,guestNationality:'FR',currency:'EUR'},normalized=validateHotelQuery(q,START),result={...normalized,status:'ready',environment:'production',sandbox:false,sourceUrl:HOTEL_SOURCE,fetchedAt:iso(START),hotels:[{id:'test-hotel',coordinates:[4.85,47.01],sourceUrl:HOTEL_DETAILS_SOURCE,sandbox:false,offers:[{id:'test-offer',checkin:normalized.checkin,checkout:normalized.checkout,nights:1,occupancies:normalized.occupancies,occupancyConfirmed:true,sandbox:false,price:{currency:'EUR',totalCents:1000,retailTotalCents:1000,publicPriceCents:1000,providerPublicSubtotalCents:1000,excludedTaxesAndFeesCents:0,taxesAndFees:[],basis:'whole-stay-all-requested-rooms',status:'complete-provider-quote',complete:true}}]}]},selector=token=>({quoteToken:token,hotelId:'test-hotel',offerId:'test-offer',point:{label:'TEST ONLY hotel address',coordinates:[4.85,47.01]},checkin:q.checkin,checkout:q.checkout,party:{adults:1,children:0,rooms:1},childAges:[],guestNationality:'FR'});return {q,result,selector};}
++test('whole-stay quotes reject new admission rather than erase still-live supplier prices',()=>{
++ const f=quoteFixture(),registry=createStayQuoteRegistry({now:()=>START,maxEntries:2}),first=registry.register({result:f.result,request:f.q});registry.register({result:f.result,request:f.q});assert.throws(()=>registry.register({result:f.result,request:f.q}),capacity);assert.equal(registry.resolve(f.selector(first.quoteToken)).priceCents,1000);assert.equal(registry.resolve(f.selector(first.quoteToken)).quoteExpiresAt,iso(START+600000));
++});
++test('charging discovery overflow preserves previous station authority',async()=>{
++ const f=services({vehicleCatalog:{query:async()=>({status:'ready',vehicles:[{id:VEHICLE,label:'TEST ONLY vehicle'}]})},evPrices:{capabilities:()=>({cacheApproved:false}),query:async()=>({status:'ready'})}}),value={status:'ready',fetchedAt:iso(START),stations:[{id:'test-station',name:'TEST ONLY station',coordinates:[2.3,48.87]}]},first=f.api.registerCharging(value);for(let i=1;i<200;i++)f.api.registerCharging(value);assert.throws(()=>f.api.registerCharging(value),capacity);assert.equal((await f.api.evEstimate({stationToken:first.stationToken,stationId:'test-station',vehicleId:VEHICLE,socStart:20,socEnd:80,startTimeMinutes:720})).status,'ready');
++});
++function fuelFixture(){const point={label:'TEST ONLY fuel address',coordinates:[2.3,48.87]},row={id:'test-fuel',address:point.label,city:'Test city',fuel:'E10',sourceUrl:FUEL_SOURCE,observedAt:iso(START),fetchedAt:iso(START),freshness:'reported-within-24h',stockStatus:'unknown',priceMilliEurosPerLitre:1700,coordinates:{lon:2.3,lat:48.87}},result={status:'ready',searchMode:'coordinates',coordinates:point.coordinates,reportedPricesOnly:true,sourceUrl:FUEL_SOURCE,fuel:'E10',fetchedAt:iso(START),stations:[row]};return {point,result,search:{coordinates:point.coordinates,radiusKm:10}};}
++test('fuel search admission preserves the original price selector',()=>{
++ const f=fuelFixture(),registry=createFuelDetourService({now:()=>START}),first=registry.registerFuel(f.result,f.search);for(let i=1;i<100;i++)registry.registerFuel(f.result,f.search);assert.throws(()=>registry.registerFuel(f.result,f.search),capacity);assert.equal(registry.resolveFuelPrice({fuelToken:first.fuelToken,stationId:'test-fuel',fuel:'E10',point:f.point,kind:'petrol',compatible:true}).priceMilliEurosPerLitre,1700);
++});
++test('EV session admission preserves the original modeled evidence',()=>{
++ const point={label:'TEST ONLY station address',coordinates:[2.3,48.87]},request={stationId:'test-station',vehicleId:VEHICLE,socStart:20,socEnd:80,startTimeMinutes:720},result={status:'ready',...request,observedAt:iso(START),sourceUrl:EV_PRICE_SOURCE,offers:[{tariffId:TARIFF,currency:'EUR',startTimeMinutes:720,monthlyFeeCents:0,monthlyMinSpendCents:0,eligibility:'unknown',pointEstimates:[{plug:'ccs',powerKw:150,sessionCents:1800,energyKwh:30,durationMinutes:30,isAveragePrice:false,noPriceReason:null}]}]},registry=createEvSessionRegistry({now:()=>START,retentionApproved:()=>true}),register=()=>registry.register({result,request,point,vehicleLabel:'TEST ONLY EV',discoveryExpiresAt:START+600000}),first=register();for(let i=1;i<100;i++)register();assert.throws(register,capacity);assert.equal(registry.resolveEvSession({sessionToken:first.sessionToken,point,vehicleId:VEHICLE,compatible:true,eligible:true,tariffId:TARIFF,plug:'ccs',powerKw:150}).sessionCents,1800);
++});
++function mealFixture(){const points=[request.origin.coordinates,request.destination.coordinates],distanceMeters=Math.round(angle(vector(points[0]),vector(points[1]))*R),timed={...road(14400),distanceMeters,legs:[{distanceMeters,durationSeconds:14400}],guidance:{status:'ready',steps:[{legIndex:0,stepIndex:0,distanceMeters,durationSeconds:14400,geometry:{type:'LineString',coordinates:points},maneuver:{type:'depart'}},{legIndex:0,stepIndex:1,distanceMeters:0,durationSeconds:0,geometry:{type:'LineString',coordinates:[points[1],points[1]]},maneuver:{type:'arrive'}}]}},entry={request,result:{...preview(),routes:[timed]},routes:[timed],expiresAt:START+900000},input={quoteToken:TOKEN,routeId:'test-road',windowId:'2026-10-05:lunch',context:{departureDate:'2026-10-05',stops:[],schedule:{...emptyTripSchedule([]),departureTime:'11:00'},mealPreferences:defaultMealPreferences()}};return {entry,input};}
++test('meal corridor batches do not partially register or erase earlier meal-area authority',async()=>{
++ const f=mealFixture(),service=createMealRoadSearchService({now:()=>START,getRouteEntry:()=>f.entry,provider:{query:async()=>({status:'no-data',candidates:[],fetchedAt:iso(START)})}}),first=service.area(f.input);assert.equal(first.status,'ready');for(let i=1;i<99;i++)service.area(f.input);
++ assert.throws(()=>service.corridorAreas(f.input),capacity);assert.equal(service.area(f.input).status,'ready');assert.throws(()=>service.area(f.input),capacity);assert.equal((await service.search({mealAreaToken:first.area.token,radiusMeters:1000})).status,'no-data');
++});
++
++// Byte limits count serialized Map evidence, UTF-8 and fixed per-record overhead.
++const {publishTickets,checkTicketCapacity,checkTicketReplacement,TICKET_LIMITS}=await import('../server/ticket-capacity.mjs');
++test('byte admission counts nested Map and UTF-8 evidence and rejects a whole oversized batch',()=>{
++ const store=new Map(),row={expiresAt:START+1000,data:new Map([['hotel',new Map([['offer','é'.repeat(100)]])]])},size=256+Buffer.byteLength(JSON.stringify(row,(_key,item)=>item instanceof Map?[...item]:item)),limits={maxEntries:10,maxBytes:size+300};
++ publishTickets(store,[['first',row]],limits,START);
++ assert.throws(()=>publishTickets(store,[['second',{expiresAt:START+1000}],['third',{expiresAt:START+1000}]],limits,START),capacity);
++ assert.deepEqual([...store.keys()],['first']);assert.equal(store.get('first'),row);
++ assert.throws(()=>publishTickets(new Map(),[['huge',row]],{maxEntries:10,maxBytes:size-1},START),capacity);
++});
++test('byte budget is reclaimed only by expiration and mutable replacement cannot erase authority',()=>{
++ const store=new Map(),first={expiresAt:START+1000,data:'small'},limits={maxEntries:2,maxBytes:600};publishTickets(store,[['first',first]],limits,START);
++ assert.throws(()=>checkTicketReplacement(store,'first',{...first,data:'x'.repeat(1000)},limits,START),capacity);assert.equal(store.get('first'),first);
++ assert.throws(()=>publishTickets(store,[['second',{expiresAt:START+2000,data:'x'.repeat(200)}]],limits,START),capacity);assert.equal(store.size,1);
++ publishTickets(store,[['second',{expiresAt:START+2000,data:'x'.repeat(200)}]],limits,START+1000);assert.deepEqual([...store.keys()],['second']);
++ assert.throws(()=>checkTicketCapacity(store,limits,NaN),capacity);assert.equal(store.size,1);
++});
++test('duplicate or existing keys cannot replace still-valid ticket authority during batch publication',()=>{
++ const store=new Map(),limits={maxEntries:10,maxBytes:10000},row={expiresAt:START+1000};publishTickets(store,[['first',row]],limits,START);
++ for(const rows of [[['first',{...row,data:'overwrite'}]],[['second',row],['second',row]]])assert.throws(()=>publishTickets(store,rows,limits,START),capacity);
++ assert.deepEqual([...store.entries()],[['first',row]]);
++});
++test('route byte admission refuses an oversized snapshot while the old trip remains usable',async()=>{
++ const f=services(),first=f.api.register(preview(),request),large=preview();large.routes[0].providerPadding='x'.repeat(TICKET_LIMITS.routes.maxBytes/2);
++ assert.throws(()=>f.api.register(large,request),capacity);assert.equal((await f.api.estimate({quoteToken:first.quoteToken,profile})).status,'ready');f.api.assertRouteAdmission();
++});
++test('concurrent hotel searches recheck admission after their awaits and preserve both older authority and the admitted result',async()=>{
++ let held=false,calls=0;const pending=[],f=services({hotels:{query:async()=>{calls++;if(held)await new Promise(resolve=>pending.push(resolve));return {status:'ready',hotels:[{id:'test-hotel',offers:[]}]};},detail:async()=>({status:'ready',hotel:{id:'test-hotel'}}),capabilities:()=>({})}}),source=f.api.register(preview(),request),anchor=f.api.stops(stopInput(source.quoteToken)).anchors[0],input={anchorToken:anchor.anchorToken,checkin:'2026-10-05',checkout:'2026-10-06',adults:1,children:[],rooms:1,guestNationality:'FR'},first=await f.api.hotelSearch(input);
++ for(let i=1;i<199;i++)await f.api.hotelSearch(input);held=true;
++ const a=f.api.hotelSearch(input),b=f.api.hotelSearch(input);assert.equal(pending.length,2);pending[0]();const admitted=await a;const rejected=assert.rejects(b,capacity);pending[1]();await rejected;
++ assert.equal(calls,201);assert.equal((await f.api.hotelDetail({detailToken:first.detailToken,hotelId:'test-hotel'})).status,'ready');assert.equal((await f.api.hotelDetail({detailToken:admitted.detailToken,hotelId:'test-hotel'})).status,'ready');await assert.rejects(()=>f.api.hotelSearch(input),capacity);assert.equal(calls,201);
++});
++test('public discovery preflight rejects full registries before callers dispatch another supplier request',()=>{
++ const f=services(),value={status:'ready',fetchedAt:iso(START),stations:[{id:'test-station',name:'TEST ONLY station',coordinates:[2.3,48.87]}]},fuel=fuelFixture();for(let i=0;i<100;i++){f.api.register(preview(),request);f.api.registerFuel(fuel.result,fuel.search);}for(let i=0;i<200;i++)f.api.registerCharging(value);
++ assert.throws(f.api.assertRouteAdmission,capacity);assert.throws(f.api.assertChargingAdmission,capacity);assert.throws(f.api.assertFuelAdmission,capacity);
++});

@@ -1,0 +1,15 @@
+
+> miloroute@0.1.0 lint
+> node scripts/check.mjs
+
+file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/shell-release-lib.mjs:17
+ for(const spec of specs){const dependency=new URL(spec,'https://shell.test'+url);if(dependency.origin!=='https://shell.test'||!paths.includes(dependency.pathname))throw Error(`Unlisted shell dependency: ${url} -> ${spec}`);}
+                                                                                                                                                                          ^
+
+Error: Unlisted shell dependency: /app.js -> ./sample-drafts.mjs
+    at verifyLiteralDependencies (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/shell-release-lib.mjs:17:171)
+    at shellManifest (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/shell-release-lib.mjs:22:149)
+    at async verifyShell (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/shell-release-lib.mjs:34:17)
+    at async file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/check.mjs:2:1
+
+Node.js v22.23.1

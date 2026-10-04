@@ -1,0 +1,444 @@
+{
+  "status": "pass",
+  "checkedAt": "2026-10-04T11:21:59.149Z",
+  "testOnly": true,
+  "scope": "Actual served EN/FR sample planner; 320/390px; workers blocked, storage failures synthetic.",
+  "baselineAppSha256": null,
+  "checks": [
+    {
+      "name": "getItem · en actual sample Save/Delete/Clear",
+      "result": "pass",
+      "evidence": "Failed mutations preserve exact bytes, name and selected plan; unavailable differs from empty, and explicit Clear has truthful success/failure."
+    },
+    {
+      "name": "getItem · fr actual sample Save/Delete/Clear",
+      "result": "pass",
+      "evidence": "Failed mutations preserve exact bytes, name and selected plan; unavailable differs from empty, and explicit Clear has truthful success/failure."
+    },
+    {
+      "name": "corrupt · en actual sample Save/Delete/Clear",
+      "result": "pass",
+      "evidence": "Failed mutations preserve exact bytes, name and selected plan; unavailable differs from empty, and explicit Clear has truthful success/failure."
+    },
+    {
+      "name": "corrupt · fr actual sample Save/Delete/Clear",
+      "result": "pass",
+      "evidence": "Failed mutations preserve exact bytes, name and selected plan; unavailable differs from empty, and explicit Clear has truthful success/failure."
+    },
+    {
+      "name": "non-array · en actual sample Save/Delete/Clear",
+      "result": "pass",
+      "evidence": "Failed mutations preserve exact bytes, name and selected plan; unavailable differs from empty, and explicit Clear has truthful success/failure."
+    },
+    {
+      "name": "non-array · fr actual sample Save/Delete/Clear",
+      "result": "pass",
+      "evidence": "Failed mutations preserve exact bytes, name and selected plan; unavailable differs from empty, and explicit Clear has truthful success/failure."
+    },
+    {
+      "name": "oversize · en actual sample Save/Delete/Clear",
+      "result": "pass",
+      "evidence": "Failed mutations preserve exact bytes, name and selected plan; unavailable differs from empty, and explicit Clear has truthful success/failure."
+    },
+    {
+      "name": "oversize · fr actual sample Save/Delete/Clear",
+      "result": "pass",
+      "evidence": "Failed mutations preserve exact bytes, name and selected plan; unavailable differs from empty, and explicit Clear has truthful success/failure."
+    },
+    {
+      "name": "getter · en actual sample Save/Delete/Clear",
+      "result": "pass",
+      "evidence": "Failed mutations preserve exact bytes, name and selected plan; unavailable differs from empty, and explicit Clear has truthful success/failure."
+    },
+    {
+      "name": "getter · fr actual sample Save/Delete/Clear",
+      "result": "pass",
+      "evidence": "Failed mutations preserve exact bytes, name and selected plan; unavailable differs from empty, and explicit Clear has truthful success/failure."
+    },
+    {
+      "name": "setItem · en actual sample Save/Delete/Clear",
+      "result": "pass",
+      "evidence": "Failed mutations preserve exact bytes, name and selected plan; unavailable differs from empty, and explicit Clear has truthful success/failure."
+    },
+    {
+      "name": "setItem · fr actual sample Save/Delete/Clear",
+      "result": "pass",
+      "evidence": "Failed mutations preserve exact bytes, name and selected plan; unavailable differs from empty, and explicit Clear has truthful success/failure."
+    },
+    {
+      "name": "normal · en actual sample Save/Delete/Clear",
+      "result": "pass",
+      "evidence": "Valid user Save/Delete and deliberate Clear succeed; selected plan retained."
+    },
+    {
+      "name": "normal · fr actual sample Save/Delete/Clear",
+      "result": "pass",
+      "evidence": "Valid user Save/Delete and deliberate Clear succeed; selected plan retained."
+    },
+    {
+      "name": "Startup getter denial · en",
+      "result": "pass",
+      "evidence": "Sample planning remains usable; failed Save keeps its name, Saved reports unavailable, and failed Clear preserves original synthetic history."
+    },
+    {
+      "name": "Startup getter denial · fr",
+      "result": "pass",
+      "evidence": "Sample planning remains usable; failed Save keeps its name, Saved reports unavailable, and failed Clear preserves original synthetic history."
+    },
+    {
+      "name": "Scope and source stability",
+      "result": "pass",
+      "evidence": "Actual user controls, isolated browser, same-origin synthetic sample providers; no GPS, booking, native device or live supplier acceptance."
+    }
+  ],
+  "observations": [
+    {
+      "mode": "getItem",
+      "language": "en",
+      "action": "delete",
+      "skipped": false,
+      "retainedId": "13335964-07c7-40ba-b551-c270578bbae4",
+      "originalLength": 57201,
+      "originalHash": "96795cd772a17376f4a86e8690eca6f627fd463da2076e5313fe6313c9173fed",
+      "afterHash": "96795cd772a17376f4a86e8690eca6f627fd463da2076e5313fe6313c9173fed",
+      "writeAttempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "getItem",
+      "language": "en",
+      "action": "save",
+      "originalLength": 57201,
+      "originalHash": "96795cd772a17376f4a86e8690eca6f627fd463da2076e5313fe6313c9173fed",
+      "afterHash": "96795cd772a17376f4a86e8690eca6f627fd463da2076e5313fe6313c9173fed",
+      "writeAttempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "getItem",
+      "language": "fr",
+      "action": "delete",
+      "skipped": false,
+      "retainedId": "8fee8fe5-f331-49c3-8aaa-aa6073023ea2",
+      "originalLength": 57201,
+      "originalHash": "58ba9cd12a56a33a4a6a1b08a3fcebe6018ba2f906d5e384a85f9413dd2053a2",
+      "afterHash": "58ba9cd12a56a33a4a6a1b08a3fcebe6018ba2f906d5e384a85f9413dd2053a2",
+      "writeAttempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "getItem",
+      "language": "fr",
+      "action": "save",
+      "originalLength": 57201,
+      "originalHash": "58ba9cd12a56a33a4a6a1b08a3fcebe6018ba2f906d5e384a85f9413dd2053a2",
+      "afterHash": "58ba9cd12a56a33a4a6a1b08a3fcebe6018ba2f906d5e384a85f9413dd2053a2",
+      "writeAttempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "corrupt",
+      "language": "en",
+      "action": "delete",
+      "skipped": false,
+      "retainedId": "bfb86d96-a298-48bd-9091-b3931e51b24d",
+      "originalLength": 17,
+      "originalHash": "3f4e6fa317e138cac867c7923e7f5765d339df5345310cfe5e18b0a33c5c6187",
+      "afterHash": "3f4e6fa317e138cac867c7923e7f5765d339df5345310cfe5e18b0a33c5c6187",
+      "writeAttempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "corrupt",
+      "language": "en",
+      "action": "save",
+      "originalLength": 17,
+      "originalHash": "3f4e6fa317e138cac867c7923e7f5765d339df5345310cfe5e18b0a33c5c6187",
+      "afterHash": "3f4e6fa317e138cac867c7923e7f5765d339df5345310cfe5e18b0a33c5c6187",
+      "writeAttempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "corrupt",
+      "language": "fr",
+      "action": "delete",
+      "skipped": false,
+      "retainedId": "ea43a991-361b-43d8-b324-ec27546fb950",
+      "originalLength": 17,
+      "originalHash": "3f4e6fa317e138cac867c7923e7f5765d339df5345310cfe5e18b0a33c5c6187",
+      "afterHash": "3f4e6fa317e138cac867c7923e7f5765d339df5345310cfe5e18b0a33c5c6187",
+      "writeAttempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "corrupt",
+      "language": "fr",
+      "action": "save",
+      "originalLength": 17,
+      "originalHash": "3f4e6fa317e138cac867c7923e7f5765d339df5345310cfe5e18b0a33c5c6187",
+      "afterHash": "3f4e6fa317e138cac867c7923e7f5765d339df5345310cfe5e18b0a33c5c6187",
+      "writeAttempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "non-array",
+      "language": "en",
+      "action": "delete",
+      "skipped": false,
+      "retainedId": "052924b6-8b5c-46d8-968a-196ff312222e",
+      "originalLength": 29,
+      "originalHash": "bea9b2bb6dc14989e4cac3ae491bc16d0408affd62897e0a9f53751ffe756df6",
+      "afterHash": "bea9b2bb6dc14989e4cac3ae491bc16d0408affd62897e0a9f53751ffe756df6",
+      "writeAttempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "non-array",
+      "language": "en",
+      "action": "save",
+      "originalLength": 29,
+      "originalHash": "bea9b2bb6dc14989e4cac3ae491bc16d0408affd62897e0a9f53751ffe756df6",
+      "afterHash": "bea9b2bb6dc14989e4cac3ae491bc16d0408affd62897e0a9f53751ffe756df6",
+      "writeAttempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "non-array",
+      "language": "fr",
+      "action": "delete",
+      "skipped": false,
+      "retainedId": "dabc79d3-dd5a-4ee8-a3fb-52b27025cd82",
+      "originalLength": 29,
+      "originalHash": "bea9b2bb6dc14989e4cac3ae491bc16d0408affd62897e0a9f53751ffe756df6",
+      "afterHash": "bea9b2bb6dc14989e4cac3ae491bc16d0408affd62897e0a9f53751ffe756df6",
+      "writeAttempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "non-array",
+      "language": "fr",
+      "action": "save",
+      "originalLength": 29,
+      "originalHash": "bea9b2bb6dc14989e4cac3ae491bc16d0408affd62897e0a9f53751ffe756df6",
+      "afterHash": "bea9b2bb6dc14989e4cac3ae491bc16d0408affd62897e0a9f53751ffe756df6",
+      "writeAttempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "oversize",
+      "language": "en",
+      "action": "delete",
+      "skipped": false,
+      "retainedId": "d374297d-d546-41ae-888c-e8c95200453d",
+      "originalLength": 4557223,
+      "originalHash": "1b49ee26fd7946a78f56a8d9a2a89aa284729f33d94059b8df488bbf5ee345ec",
+      "afterHash": "1b49ee26fd7946a78f56a8d9a2a89aa284729f33d94059b8df488bbf5ee345ec",
+      "writeAttempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "oversize",
+      "language": "en",
+      "action": "save",
+      "originalLength": 4557223,
+      "originalHash": "1b49ee26fd7946a78f56a8d9a2a89aa284729f33d94059b8df488bbf5ee345ec",
+      "afterHash": "1b49ee26fd7946a78f56a8d9a2a89aa284729f33d94059b8df488bbf5ee345ec",
+      "writeAttempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "oversize",
+      "language": "fr",
+      "action": "delete",
+      "skipped": false,
+      "retainedId": "9c9447ef-cb42-42a6-834d-6076de56740e",
+      "originalLength": 4557223,
+      "originalHash": "8560e3993b756bb0edf590cf84b4e6e7a43128531e5c91dfaa91701a026a43b9",
+      "afterHash": "8560e3993b756bb0edf590cf84b4e6e7a43128531e5c91dfaa91701a026a43b9",
+      "writeAttempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "oversize",
+      "language": "fr",
+      "action": "save",
+      "originalLength": 4557223,
+      "originalHash": "8560e3993b756bb0edf590cf84b4e6e7a43128531e5c91dfaa91701a026a43b9",
+      "afterHash": "8560e3993b756bb0edf590cf84b4e6e7a43128531e5c91dfaa91701a026a43b9",
+      "writeAttempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "getter",
+      "language": "en",
+      "action": "delete",
+      "skipped": false,
+      "retainedId": "0a8fddd3-3e28-41cd-bc13-280d83786648",
+      "originalLength": 57201,
+      "originalHash": "506b1f8dc11b9c0c1857b3ccba046232d98487e05e74f85915a22bde51059ace",
+      "afterHash": "506b1f8dc11b9c0c1857b3ccba046232d98487e05e74f85915a22bde51059ace",
+      "writeAttempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "getter",
+      "language": "en",
+      "action": "save",
+      "originalLength": 57201,
+      "originalHash": "506b1f8dc11b9c0c1857b3ccba046232d98487e05e74f85915a22bde51059ace",
+      "afterHash": "506b1f8dc11b9c0c1857b3ccba046232d98487e05e74f85915a22bde51059ace",
+      "writeAttempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "getter",
+      "language": "fr",
+      "action": "delete",
+      "skipped": false,
+      "retainedId": "68e1f915-77be-4b5d-848a-d78b7622d9fe",
+      "originalLength": 57201,
+      "originalHash": "7b89a6552cfd06554305e664448da532bf65812e8176a3c2df6c509fc3b0f9a3",
+      "afterHash": "7b89a6552cfd06554305e664448da532bf65812e8176a3c2df6c509fc3b0f9a3",
+      "writeAttempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "getter",
+      "language": "fr",
+      "action": "save",
+      "originalLength": 57201,
+      "originalHash": "7b89a6552cfd06554305e664448da532bf65812e8176a3c2df6c509fc3b0f9a3",
+      "afterHash": "7b89a6552cfd06554305e664448da532bf65812e8176a3c2df6c509fc3b0f9a3",
+      "writeAttempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "setItem",
+      "language": "en",
+      "action": "delete",
+      "skipped": false,
+      "retainedId": "6ebc7153-e1b3-4af4-9b9c-2d7a2f8cde5c",
+      "originalLength": 57201,
+      "originalHash": "4415e46b566a85a4678cdf4787a378c6fd69b0b9522c909afd321067f0cc0924",
+      "afterHash": "4415e46b566a85a4678cdf4787a378c6fd69b0b9522c909afd321067f0cc0924",
+      "writeAttempts": 1,
+      "writes": 0
+    },
+    {
+      "mode": "setItem",
+      "language": "en",
+      "action": "save",
+      "originalLength": 57201,
+      "originalHash": "4415e46b566a85a4678cdf4787a378c6fd69b0b9522c909afd321067f0cc0924",
+      "afterHash": "4415e46b566a85a4678cdf4787a378c6fd69b0b9522c909afd321067f0cc0924",
+      "writeAttempts": 2,
+      "writes": 0
+    },
+    {
+      "mode": "setItem",
+      "language": "fr",
+      "action": "delete",
+      "skipped": false,
+      "retainedId": "96a3f898-b71d-4eaa-87db-34ccfa3f418a",
+      "originalLength": 57201,
+      "originalHash": "1c0d77ad93db852e160e9c749c4e4ced81e478ebbef9c9db3e98c7a9e3cc67b8",
+      "afterHash": "1c0d77ad93db852e160e9c749c4e4ced81e478ebbef9c9db3e98c7a9e3cc67b8",
+      "writeAttempts": 1,
+      "writes": 0
+    },
+    {
+      "mode": "setItem",
+      "language": "fr",
+      "action": "save",
+      "originalLength": 57201,
+      "originalHash": "1c0d77ad93db852e160e9c749c4e4ced81e478ebbef9c9db3e98c7a9e3cc67b8",
+      "afterHash": "1c0d77ad93db852e160e9c749c4e4ced81e478ebbef9c9db3e98c7a9e3cc67b8",
+      "writeAttempts": 2,
+      "writes": 0
+    },
+    {
+      "mode": "normal",
+      "language": "en",
+      "action": "delete",
+      "skipped": false,
+      "retainedId": "9f1be2aa-ae72-4a1e-8316-f8ae8c94b657",
+      "originalLength": 57201,
+      "originalHash": "d8b02e2a752503f54665b515b22d720a1c8b4b75382be61cdff02de896df227c",
+      "afterHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "writeAttempts": 1,
+      "writes": 1
+    },
+    {
+      "mode": "normal",
+      "language": "en",
+      "action": "save",
+      "originalLength": 57201,
+      "originalHash": "d8b02e2a752503f54665b515b22d720a1c8b4b75382be61cdff02de896df227c",
+      "afterHash": "ba1e0628fef8ae5c5a61ec7d2ac04e526b45d22afa036067a2c5582d58bf836e",
+      "writeAttempts": 2,
+      "writes": 2
+    },
+    {
+      "mode": "normal",
+      "language": "fr",
+      "action": "delete",
+      "skipped": false,
+      "retainedId": "75bfa68c-51ff-454d-958d-b808dfe39a8b",
+      "originalLength": 57201,
+      "originalHash": "4da28ac6fd8dc9f7388562d03aa2747d161cda1dd7863f2e675c0a498e2f34f8",
+      "afterHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "writeAttempts": 1,
+      "writes": 1
+    },
+    {
+      "mode": "normal",
+      "language": "fr",
+      "action": "save",
+      "originalLength": 57201,
+      "originalHash": "4da28ac6fd8dc9f7388562d03aa2747d161cda1dd7863f2e675c0a498e2f34f8",
+      "afterHash": "2a509ebf29b80b69d5bad42a174a7072e5d738739bf4723ac40de5a7aa64837d",
+      "writeAttempts": 2,
+      "writes": 2
+    }
+  ],
+  "screenshots": [
+    "sample-save-getItem-en.png",
+    "sample-unavailable-getItem-en.png",
+    "sample-save-getItem-fr.png",
+    "sample-unavailable-getItem-fr.png",
+    "sample-save-corrupt-en.png",
+    "sample-save-corrupt-fr.png",
+    "sample-save-non-array-en.png",
+    "sample-save-non-array-fr.png",
+    "sample-save-oversize-en.png",
+    "sample-save-oversize-fr.png",
+    "sample-save-getter-en.png",
+    "sample-save-getter-fr.png",
+    "sample-save-setItem-en.png",
+    "sample-save-setItem-fr.png"
+  ],
+  "sourceHashes": {
+    "public/app.js": "fdf4a723761562ea9644b7b5f666c570f0d22977aeb5dd163279fbc8e5526391",
+    "public/index.html": "ffca8743befa9a8b0638c0478f44d7c660230a9a0dc03d7281387a521032030b",
+    "public/i18n.mjs": "aa38f7023bff08882a3c912121588502565b76ebd796bc667b87a28db0e5e043",
+    "scripts/sample-storage-browser-check.mjs": "74e570b47078a1c0d8a56a2c87ad8249ba5e7c4f9f4f68e27c5e9fe30d085295",
+    "scripts/fixtures/navigation-phone.mjs": "f5275a001da4d0fbc40e0b90cbf56577e79a19db4e41b06baaf5a6d3bf2d1448",
+    "server/app.mjs": "bddb8647c1679e7836d4b078c16c5ec8d292cd8dc169b3d0686294b112b6fc8e",
+    "public/sample-drafts.mjs": "d47c36e11e7d592ef0aa2c5b68da70dc11630bded74d6cf600816be194fec993"
+  },
+  "verifiedSourceHashes": {
+    "public/app.js": "fdf4a723761562ea9644b7b5f666c570f0d22977aeb5dd163279fbc8e5526391",
+    "public/index.html": "ffca8743befa9a8b0638c0478f44d7c660230a9a0dc03d7281387a521032030b",
+    "public/i18n.mjs": "aa38f7023bff08882a3c912121588502565b76ebd796bc667b87a28db0e5e043",
+    "scripts/sample-storage-browser-check.mjs": "74e570b47078a1c0d8a56a2c87ad8249ba5e7c4f9f4f68e27c5e9fe30d085295",
+    "scripts/fixtures/navigation-phone.mjs": "f5275a001da4d0fbc40e0b90cbf56577e79a19db4e41b06baaf5a6d3bf2d1448",
+    "server/app.mjs": "bddb8647c1679e7836d4b078c16c5ec8d292cd8dc169b3d0686294b112b6fc8e",
+    "public/sample-drafts.mjs": "d47c36e11e7d592ef0aa2c5b68da70dc11630bded74d6cf600816be194fec993"
+  },
+  "errors": [],
+  "calls": {
+    "geocode": 0,
+    "roads": 0,
+    "reverse": 0
+  }
+}
