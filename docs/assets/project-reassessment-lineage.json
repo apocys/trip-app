@@ -1,0 +1,397 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-10-04T11:04:45.990920+00:00",
+  "scope": "Read-only current-candidate reassessment; documentation/evidence changes only. Existing product changes remain uncommitted. Synthetic local tests do not accept manual release gates.",
+  "sourceRevision": "3195fb7ede39c222bda61a0fbea1d440bdd8bd30",
+  "dirty": true,
+  "sourceReplay": "docs/assets/project-reassessment-source-replay.json",
+  "sourceFiles": 567,
+  "sourceReplayMatchesFullGate": true,
+  "frozenSourcesStillMatch": true,
+  "checks": {
+    "nodeTests": {
+      "tests": 2225,
+      "pass": 2225,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "browserGroups": 270,
+    "browserSuites": 17,
+    "lintFiles": 442,
+    "typecheck": "pass",
+    "sourceBuildServedMatch": true
+  },
+  "findings": {
+    "tracked": 46,
+    "open": 38,
+    "partial": [
+      "A08",
+      "A35"
+    ],
+    "testedUncommittedCandidates": [
+      "A09",
+      "A10",
+      "A43",
+      "A44",
+      "A45"
+    ],
+    "controlledDelivered": [
+      "A07"
+    ],
+    "newlyRanked": [
+      "A46"
+    ],
+    "p0": 6,
+    "p1": 32,
+    "p2": 8
+  },
+  "manualGates": [
+    {
+      "id": "authentic-trip",
+      "roadmap": [
+        "R05",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11"
+      ],
+      "requirement": "Licensed authentic meal, stay, energy and toll evidence for a complete reviewed itinerary, including contact fallback and missing/expired rates.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "signed-phones",
+      "roadmap": [
+        "R16",
+        "R17",
+        "R18"
+      ],
+      "requirement": "Exact signed Android/iOS artifact and HTTPS origin: physical GPS/consent, notifications, fold/IME/lifecycle, offline scope and receiving-map destination/order/return.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "operations",
+      "roadmap": [
+        "R19",
+        "R20",
+        "R21",
+        "R22"
+      ],
+      "requirement": "Approved hosting, TLS, privacy, measured budgets/load, provider outage, restore and rollback acceptance.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "traveller",
+      "roadmap": [
+        "R02",
+        "R03",
+        "R24",
+        "R25"
+      ],
+      "requirement": "Uncoached supported-trip completion, correct understanding of price/booking uncertainty, accessibility and visual rights.",
+      "status": "not-accepted"
+    }
+  ],
+  "productionReady": false,
+  "productionDeployed": false,
+  "entries": [
+    {
+      "original": "/tmp/trip-meal-policy-audit.mjs",
+      "retained": "docs/assets/project-reassessment-meal-policy-probe.txt",
+      "sha256": "513c5af11c67dab4c53b6b1d657c653fc7892fd4b88fc99f300958ae0b611318",
+      "bytes": 4856
+    },
+    {
+      "original": "/tmp/trip-meal-policy-audit.json",
+      "retained": "docs/assets/project-reassessment-meal-policy.json",
+      "sha256": "d8ee7b118b8b9555c072d936daa4ccb01d34e42d04f3f3bbe5f5c2a2770fb55a",
+      "bytes": 3337
+    },
+    {
+      "original": "/tmp/trip-meal-policy-audit.log",
+      "retained": "docs/assets/project-reassessment-meal-policy.log",
+      "sha256": "d8ee7b118b8b9555c072d936daa4ccb01d34e42d04f3f3bbe5f5c2a2770fb55a",
+      "bytes": 3337
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/review-reassessment-technical/probe.mjs",
+      "retained": "docs/assets/project-reassessment-recovery-probe.txt",
+      "sha256": "0ff588cb64dadd7cd52f03b3887c4e4336203b663085bde4ba48e47d866c3b18",
+      "bytes": 4571
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/review-reassessment-technical/report.json",
+      "retained": "docs/assets/project-reassessment-recovery.json",
+      "sha256": "b62d0d4e6c6ed704bdee447e78adb97ab8edad097e5bb774008551a5e1bac661",
+      "bytes": 2422
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/review-reassessment-technical/probe.log",
+      "retained": "docs/assets/project-reassessment-recovery.log",
+      "sha256": "b62d0d4e6c6ed704bdee447e78adb97ab8edad097e5bb774008551a5e1bac661",
+      "bytes": 2422
+    },
+    {
+      "original": "git diff HEAD plus untracked executable source",
+      "retained": "docs/assets/project-reassessment-candidate-source.patch",
+      "sha256": "a871791b9de78911d8824a4a9c57ee9eb9caab6750268380f88e4885fdfa7bec",
+      "bytes": 281926
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-roRrAF/release-verification.json",
+      "retained": "docs/assets/project-reassessment-release-verification.json",
+      "sha256": "32d38c42344a2250dac68814d3369d666fc09e87cf7e22b4acc7c88da34ea866",
+      "bytes": 128814
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-roRrAF/node-tests.log",
+      "retained": "docs/assets/project-reassessment-release-node-tests.log",
+      "sha256": "7536d14b64e6af5d49fbe1bb285e36d168fff6f70d7ceb441f5837b70d1499b7",
+      "bytes": 543507
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-roRrAF/lint.log",
+      "retained": "docs/assets/project-reassessment-release-lint.log",
+      "sha256": "234760e06d674c70fa07e865ac786f754f208bcf7f81849691b87b316879fe58",
+      "bytes": 61
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-roRrAF/typecheck.log",
+      "retained": "docs/assets/project-reassessment-release-typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-roRrAF/build.log",
+      "retained": "docs/assets/project-reassessment-release-build.log",
+      "sha256": "de3fe5ab1dab2c3d2d8c4719ef777276482105f4ebbb1ecd8149dad98872e4f5",
+      "bytes": 76
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-roRrAF/browser-guided.log",
+      "retained": "docs/assets/project-reassessment-release-browser-guided.log",
+      "sha256": "7cb0dbdc10785e42b6829de898fb736a77f5ceb8d491ca23453076cdc9087e9b",
+      "bytes": 1036
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-roRrAF/browser-profile.log",
+      "retained": "docs/assets/project-reassessment-release-browser-profile.log",
+      "sha256": "129a17bf3594d210d2ad2aadb5074b4422d830c2af72fe17612dd37d93016b6e",
+      "bytes": 1927
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-roRrAF/browser-sources.log",
+      "retained": "docs/assets/project-reassessment-release-browser-sources.log",
+      "sha256": "69fd40642aecb3c8c6bd8bd4600c7a1dd12fd2c699770f44118934299120a6d4",
+      "bytes": 1596
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-roRrAF/browser-joint.log",
+      "retained": "docs/assets/project-reassessment-release-browser-joint.log",
+      "sha256": "9d872b4082024b3458a579441944f6946efa154de668baeab294a754143907ae",
+      "bytes": 1301
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-roRrAF/browser-fuel.log",
+      "retained": "docs/assets/project-reassessment-release-browser-fuel.log",
+      "sha256": "5a42236588968ad664ab7b6dd7543ab22185df27f6565f8c7e06a95ae1af0747",
+      "bytes": 4032
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-roRrAF/browser-ev.log",
+      "retained": "docs/assets/project-reassessment-release-browser-ev.log",
+      "sha256": "397de84737afaea94e0c0b81f3ce57918efc44d0bbf901d956b6895883761820",
+      "bytes": 1387
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-roRrAF/browser-google.log",
+      "retained": "docs/assets/project-reassessment-release-browser-google.log",
+      "sha256": "2ad3e59d0c5f1f5a2ce82b0d54b51e26d03f38f36bfb3a7a7c2abb47cbd92173",
+      "bytes": 1425
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-roRrAF/browser-change.log",
+      "retained": "docs/assets/project-reassessment-release-browser-change.log",
+      "sha256": "8b44769ec5631b6e9a6930f399c5bbab373af8d6fe62db9e6ec77b60558f4ef4",
+      "bytes": 1372
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-roRrAF/browser-recheck.log",
+      "retained": "docs/assets/project-reassessment-release-browser-recheck.log",
+      "sha256": "3e5243aaf6b0455871492db28ee705b8e3d6a4305eba8634bfb105bf26056fbb",
+      "bytes": 1401
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-roRrAF/browser-timeline.log",
+      "retained": "docs/assets/project-reassessment-release-browser-timeline.log",
+      "sha256": "cebdb7b6d2d9c57a8f9353110f73a013c24f7514bb388dbb8d5c0decab6d4886",
+      "bytes": 1023
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-roRrAF/browser-interface.log",
+      "retained": "docs/assets/project-reassessment-release-browser-interface.log",
+      "sha256": "e5c6670baa888c734abacc2d08df9d0cd2fc9ab0c27c96d29104ebd1e5a76606",
+      "bytes": 669
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-roRrAF/browser-navigation.log",
+      "retained": "docs/assets/project-reassessment-release-browser-navigation.log",
+      "sha256": "12dccbd4965aea2d6b165f02d4e728597f733e020571523ac7c04ea3b5ea877f",
+      "bytes": 819
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-roRrAF/browser-navigation-accessibility.log",
+      "retained": "docs/assets/project-reassessment-release-browser-navigation-accessibility.log",
+      "sha256": "8bd3f11e683685cd96b81b6abda9f67eab63d6df831c6ce8b82d0ba661c0ee30",
+      "bytes": 3135
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-roRrAF/browser-gps.log",
+      "retained": "docs/assets/project-reassessment-release-browser-gps.log",
+      "sha256": "60a35402a7fd98302446939abe6a16c8a4e8d8940292a54ee5497b003de9f77b",
+      "bytes": 68
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-roRrAF/browser-updates.log",
+      "retained": "docs/assets/project-reassessment-release-browser-updates.log",
+      "sha256": "565279417630068d0c37911f5d89e136ab4e0085eca10855c30c25afe32db0b8",
+      "bytes": 652
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-roRrAF/browser-storage-access.log",
+      "retained": "docs/assets/project-reassessment-release-browser-storage-access.log",
+      "sha256": "79cd6b17f8c244ae966bb04f0668d53530f881988ba5bf4b9362a7adeaf0a0bc",
+      "bytes": 414
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-roRrAF/browser-shell-coherence.log",
+      "retained": "docs/assets/project-reassessment-release-browser-shell-coherence.log",
+      "sha256": "8103078c9077a61e73cca424593dfd63303205ff55818cd3b92c2b3442939457",
+      "bytes": 518
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-roRrAF/browser-guided/guided-trip-report.json",
+      "retained": "docs/assets/project-reassessment-browser-guided.json",
+      "sha256": "b3e2b85bf79df83b2a9be9c08f5f10db4efad53842830ec144a2b3e9d6023fb8",
+      "bytes": 4553
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-roRrAF/browser-profile/guided-profile-report.json",
+      "retained": "docs/assets/project-reassessment-browser-profile.json",
+      "sha256": "ad4df1f54bd65538be22e43a7faae0b65bdfc55d09557dc676a10cdb02fc837a",
+      "bytes": 5435
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-roRrAF/browser-sources/trip-source-preparation-report.json",
+      "retained": "docs/assets/project-reassessment-browser-sources.json",
+      "sha256": "3c60cf9b9379e478da90b22d43dc19d094f146e813f73b82c75971432efc75da",
+      "bytes": 20878
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-roRrAF/browser-joint/easy-joint-report.json",
+      "retained": "docs/assets/project-reassessment-browser-joint.json",
+      "sha256": "a517fc26c97604b6a01e97c198808aa403ecdd1f313273dcc639419c1e9f6557",
+      "bytes": 19857
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-roRrAF/browser-fuel/easy-fuel-report.json",
+      "retained": "docs/assets/project-reassessment-browser-fuel.json",
+      "sha256": "f6c2c9f9f001fb3b1bdb978e0bd70cdcae6cb08cb425aad7b842245521b9614e",
+      "bytes": 242369
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-roRrAF/browser-ev/easy-ev-report.json",
+      "retained": "docs/assets/project-reassessment-browser-ev.json",
+      "sha256": "f62b4c4851fc54e1ab0b4155d0a6dffa555eb1aacb96d4620f9380db45a8ab25",
+      "bytes": 38292
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-roRrAF/browser-google/google-venues-report.json",
+      "retained": "docs/assets/project-reassessment-browser-google.json",
+      "sha256": "522fc35da878729752d5423951f0430c34f492e5f51202967597cbbfb3ae87a5",
+      "bytes": 20936
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-roRrAF/browser-change/trip-stop-change-verification.json",
+      "retained": "docs/assets/project-reassessment-browser-change.json",
+      "sha256": "a653afe26b694118521a2787078a90a24b27449839469aa535b6d53a2b6dbea6",
+      "bytes": 4195
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-roRrAF/browser-recheck/trip-recheck-verification.json",
+      "retained": "docs/assets/project-reassessment-browser-recheck.json",
+      "sha256": "e0a96d28572c5cd17ebaefc68f404989cf003c6cf2972d6841e4397a90bad690",
+      "bytes": 4076
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-roRrAF/browser-timeline/trip-timeline-verification.json",
+      "retained": "docs/assets/project-reassessment-browser-timeline.json",
+      "sha256": "a9b4523b781b5c6cecad11633d9985475851c5e9db412a22795b2f574b5fe93c",
+      "bytes": 3126
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-roRrAF/browser-interface/trip-interface-report.json",
+      "retained": "docs/assets/project-reassessment-browser-interface.json",
+      "sha256": "99942ea58d0d024c6beff9b9b57a46af655be70e783f4494bbffefffe89ebd1e",
+      "bytes": 9678
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-roRrAF/browser-navigation/navigation-phone-browser-report.json",
+      "retained": "docs/assets/project-reassessment-browser-navigation.json",
+      "sha256": "3bb11c468e3e2122d0008c0aecc57586de1d33d9a6b4b1e8c35d29813c054e52",
+      "bytes": 6987
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-roRrAF/browser-navigation-accessibility/navigation-accessibility-report.json",
+      "retained": "docs/assets/project-reassessment-browser-navigation-accessibility.json",
+      "sha256": "471f65dab9ae21df5a4ea628359b1a68ebab02d6683897a57b089977fdec163c",
+      "bytes": 136286
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-roRrAF/browser-gps/gps-browser-report.json",
+      "retained": "docs/assets/project-reassessment-browser-gps.json",
+      "sha256": "09c478b82643dcd1dbe98d4e07991b11ddcf1519d00a5de6b67dbd5d3cb19820",
+      "bytes": 3919
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-roRrAF/browser-updates/app-updates-verification.json",
+      "retained": "docs/assets/project-reassessment-browser-updates.json",
+      "sha256": "5a90d29883031933dc96603502ac03fbae63f15a75c27d9ee56f7367b71618a5",
+      "bytes": 7597
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-roRrAF/browser-storage-access/storage-access-browser-report.json",
+      "retained": "docs/assets/project-reassessment-browser-storage-access.json",
+      "sha256": "6162affd3dd5396941acb7bec804aebd0d2460239c4a19e5437b1cf7e35ab5c2",
+      "bytes": 5413
+    },
+    {
+      "original": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-roRrAF/browser-shell-coherence/shell-coherence-browser-report.json",
+      "retained": "docs/assets/project-reassessment-browser-shell-coherence.json",
+      "sha256": "b0e4b9349f531e1e349304594cbc7413f91758af8e60e1c0110b520a7e986e78",
+      "bytes": 4607
+    },
+    {
+      "original": "review replay or current full-gate browser-change capture",
+      "retained": "docs/assets/project-reassessment-source-replay.json",
+      "sha256": "80b53b59024477e77e6f2ea0b56c9833ed078c924fa832ea9ade2869009ec857",
+      "bytes": 61613
+    },
+    {
+      "original": "review replay or current full-gate browser-change capture",
+      "retained": "docs/assets/project-reassessment-stay-confirm-fr-320.png",
+      "sha256": "98092812552fd87a0d6a83df2b98474a70c198a8b72db46583cd561bb9722db7",
+      "bytes": 57750
+    },
+    {
+      "original": "review replay or current full-gate browser-change capture",
+      "retained": "docs/assets/project-reassessment-stay-confirm-en-390.png",
+      "sha256": "4302c71e6c13837856c70bdd441f398bd80cfcf7967e302e3d843c1af623c4a3",
+      "bytes": 56897
+    }
+  ],
+  "rawEvidencePolicy": "Raw logs and replayable source patch are byte-preserved, including indentation/trailing whitespace. Diff whitespace checks apply to authored documentation; any exception is only these exact retained raw artifacts.",
+  "replayInstructions": "Extract executable paths of base3195fb7 into an owned scratch directory outside the existing Git checkout, apply project-reassessment-candidate-source.patch, and verify all567 source hashes in source-replay.json. Use the exact toolchain in release-verification.json. Adapt separate probe copies for runtime paths and preserve original captures."
+}

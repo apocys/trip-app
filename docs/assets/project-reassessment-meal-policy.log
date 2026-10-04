@@ -1,0 +1,117 @@
+{
+  "scope": "Actual source modules and Save/Open projections, synthetic local storage and road; no served/full-planner/device claim",
+  "checkedAt": "2026-10-04T10:54:48.889Z",
+  "sourceHashes": {
+    "public/app.js": "c8fe49f30182b7f0231e907fea9976d29fb8289f6231e0a4058d4d9c95df6fae",
+    "public/route-drafts.mjs": "6cac240bfcec1c77f1c47af839244008e28036fd9c1fc2d85e0b0ffded0f34b5",
+    "public/trip-schedule-ui.mjs": "c026bb1cf63882900dc392f9132774edb574f603354745702d601be087f6cdd5",
+    "public/meal-agenda-ui.mjs": "a5adc99ec66f0ea7bbc7182f4085d789a49dc09e554cac310b6638bb57d9aca5",
+    "public/meal-agenda.mjs": "b02deff7f6e0c90daea889fb12a698265e30f66bfbe6594e64f55d0384627c9a"
+  },
+  "verifiedSourceHashes": {
+    "public/app.js": "c8fe49f30182b7f0231e907fea9976d29fb8289f6231e0a4058d4d9c95df6fae",
+    "public/route-drafts.mjs": "6cac240bfcec1c77f1c47af839244008e28036fd9c1fc2d85e0b0ffded0f34b5",
+    "public/trip-schedule-ui.mjs": "c026bb1cf63882900dc392f9132774edb574f603354745702d601be087f6cdd5",
+    "public/meal-agenda-ui.mjs": "a5adc99ec66f0ea7bbc7182f4085d789a49dc09e554cac310b6638bb57d9aca5",
+    "public/meal-agenda.mjs": "b02deff7f6e0c90daea889fb12a698265e30f66bfbe6594e64f55d0384627c9a"
+  },
+  "savedSnapshotKeys": [
+    "origin",
+    "destination",
+    "stops",
+    "schedule",
+    "meals",
+    "selectedRouteId",
+    "result"
+  ],
+  "tripAPreferences": {
+    "version": 1,
+    "minimumMinutes": 45,
+    "lunch": {
+      "mode": "suggest",
+      "start": "12:30",
+      "end": "14:30"
+    },
+    "dinner": {
+      "mode": "skip",
+      "start": "19:00",
+      "end": "21:00"
+    }
+  },
+  "tripBPreferences": {
+    "version": 1,
+    "minimumMinutes": 30,
+    "lunch": {
+      "mode": "skip",
+      "start": "12:00",
+      "end": "14:00"
+    },
+    "dinner": {
+      "mode": "skip",
+      "start": "19:00",
+      "end": "21:00"
+    }
+  },
+  "sameSessionReopenedPreferences": {
+    "version": 1,
+    "minimumMinutes": 30,
+    "lunch": {
+      "mode": "skip",
+      "start": "12:00",
+      "end": "14:00"
+    },
+    "dinner": {
+      "mode": "skip",
+      "start": "19:00",
+      "end": "21:00"
+    }
+  },
+  "newSessionReopenedPreferences": {
+    "version": 1,
+    "minimumMinutes": 30,
+    "lunch": {
+      "mode": "suggest",
+      "start": "12:00",
+      "end": "14:00"
+    },
+    "dinner": {
+      "mode": "suggest",
+      "start": "19:00",
+      "end": "21:00"
+    }
+  },
+  "expectedFreshPlanning": {
+    "status": "estimated",
+    "windows": [
+      {
+        "id": "2026-10-10:lunch",
+        "mode": "suggest",
+        "start": "2026-10-10T12:30:00.000Z",
+        "end": "2026-10-10T14:30:00.000Z"
+      }
+    ]
+  },
+  "actualSameSessionFreshPlanning": {
+    "status": "estimated",
+    "windows": []
+  },
+  "newSessionFreshPlanning": {
+    "status": "estimated",
+    "windows": [
+      {
+        "id": "2026-10-10:lunch",
+        "mode": "suggest",
+        "start": "2026-10-10T12:00:00.000Z",
+        "end": "2026-10-10T14:00:00.000Z"
+      }
+    ]
+  },
+  "checks": [
+    "storage save succeeded",
+    "saved sidecars preserve schedule/meals but omit mealPreferences",
+    "same-session Open inherits trip B skip policy",
+    "expected fresh plan requires lunch window; actual fresh plan has zero windows",
+    "new-session Open inherits default policy instead of saved A",
+    "source hashes unchanged"
+  ]
+}

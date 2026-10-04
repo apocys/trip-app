@@ -1,0 +1,42 @@
+import {createServer} from 'node:http';
+import {readFile,mkdir,writeFile} from 'node:fs/promises';
+import path from 'node:path';
+import vm from 'node:vm';
+import {createHash} from 'node:crypto';
+const root=process.cwd(),out=path.join(root,'work/review-reassessment-technical');
+const {chromium}=await import('/Users/apocys/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs');
+const types={'.html':'text/html','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.png':'image/png','.svg':'image/svg+xml','.json':'application/json','.webmanifest':'application/manifest+json'};
+const server=createServer(async(req,res)=>{try{
+ const url=new URL(req.url,'http://localhost');
+ if(url.pathname==='/probe.html'){res.writeHead(200,{'Content-Type':'text/html','Cache-Control':'no-cache'});res.end('<!doctype html><html><body>Owned shell recovery probe</body></html>');return;}
+ const file=url.pathname.startsWith('/shared/')?path.join(root,url.pathname):path.join(root,'public',url.pathname==='/'?'index.html':url.pathname);
+ const bytes=await readFile(file);res.writeHead(200,{'Content-Type':types[path.extname(file)]??'text/plain','Cache-Control':'no-cache'});res.end(bytes);
+ }catch{res.writeHead(404);res.end('missing');}});
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+const origin='http://127.0.0.1:'+server.address().port;
+const browser=await chromium.launch({headless:true});
+try{
+ const context=await browser.newContext();let page=await context.newPage();
+ await page.goto(origin+'/probe.html');
+ await page.evaluate(async()=>{await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;});
+ await page.reload();await page.waitForFunction(()=>navigator.serviceWorker.controller);
+ const before=await page.evaluate(async()=>{const r=await fetch('/app.js');return {status:r.status,length:(await r.text()).length};});
+ const key=await page.evaluate(async()=>{const k=(await caches.keys()).find(k=>k.startsWith('miloroute-shell-'));await(await caches.open(k)).delete('/app.js');return k;});
+ const lost=await page.evaluate(async()=>{const r=await fetch('/app.js');return{status:r.status,message:await r.text()};});
+ const updated=await page.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update();return{active:r.active.state,waiting:!!r.waiting,installing:!!r.installing};});
+ await page.close();page=await context.newPage();await page.goto(origin+'/probe.html');await page.waitForFunction(()=>navigator.serviceWorker.controller);
+ const reopened=await page.evaluate(async()=>{const r=await fetch('/app.js');return{status:r.status,message:await r.text()};});
+ const source=await readFile(path.join(root,'public/app.js'),'utf8');
+ const selected=source.slice(source.indexOf('function savedTrips()'),source.indexOf('async function openSavedTrip'))+source.slice(source.indexOf('function storeTrips('),source.indexOf('function renderSaved'));
+ const sample=[];
+ for(const mode of ['read-denied','invalid-json','non-array-root']){
+  const original=mode==='invalid-json'?'[{"id":"retained"':mode==='non-array-root'?' {"retained":"do not erase"} ':'[{"id":"retained","name":"Old sample","savedAt":"2026-10-04T10:00:00.000Z","request":{"routeId":"paris-nice"}}]';
+  let bytes=original;const writes=[];
+  const sandbox={storageKey:'miloroute.saved-trips.v1',toast:()=>{},t:x=>x,localStorage:{getItem(){if(mode==='read-denied')throw new DOMException('denied','SecurityError');return bytes;},setItem(k,v){bytes=v;writes.push({key:k,written:v});}}};vm.createContext(sandbox);vm.runInContext(selected+';storeTrips([{id:"new-trip"},...savedTrips()],false);',sandbox);
+  sample.push({mode,originalBytes:original,afterBytes:bytes,writes});
+ }
+ const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+ const bindings=[];for(const file of ['public/app.js','public/sw.js','public/shell-manifest.json','public/route-drafts.mjs','scripts/shell-release-lib.mjs'])bindings.push({path:file,sha256:hash(await readFile(path.join(root,file)))});
+ const report={sourceRevision:'3195fb7ede39c222bda61a0fbea1d440bdd8bd30',dirty:true,probeSha256:hash(await readFile(new URL(import.meta.url))),browserVersion:browser.version(),before,key,lost,updated,reopened,sampleReadFailureMutations:sample,sourceBindings:bindings};
+ await writeFile(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));await context.close();
+}finally{await browser.close();await new Promise(resolve=>server.close(resolve));}

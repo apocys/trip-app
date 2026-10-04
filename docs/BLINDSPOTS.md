@@ -1,6 +1,6 @@
 # Miloroute — blindspots and release risk register
 
-**Current ranked assessment:** [42-finding delivery follow-up](PROJECT-REVIEW-2026-10-04-FOLLOWUP.md) and [roadmap](EXPERIENCE-ROADMAP.md). Road-history storage is controlled-delivered; installed-shell coherence is partial. Fresh A40 sample-history overwrite, A41 failed cached-shell recovery and A42 keyboard Undo focus join the remaining planning, live-source and release gates. Older matrices below retain their scope.
+**Current ranked assessment:** [46-finding reassessment](PROJECT-REVIEW-2026-10-04-REASSESSMENT.md) and [roadmap](EXPERIENCE-ROADMAP.md) own current order/status. Saved-trip meal policy (A46), sample-history overwrite (A40), installed-cache repair (A41) and valid-ticket admission (A11) remain continuity priorities. Expiry/cancellation, geography admission, cache isolation and stay-confirmation improvements are tested local candidates, awaiting integration. The original register below records broader product risks; P0 release gates remain unaccepted.
 
 **Installed-shell bridge:** [one coherent installed release](SHELL-COHERENCE.md) verifies candidate hashes and pins controlled documents/modules to one active cache. Initial network loading, legacy migration, signed phones and hosted acceptance remain open.
 

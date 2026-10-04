@@ -1,0 +1,81 @@
+{
+  "sourceRevision": "3195fb7ede39c222bda61a0fbea1d440bdd8bd30",
+  "dirty": true,
+  "probeSha256": "0ff588cb64dadd7cd52f03b3887c4e4336203b663085bde4ba48e47d866c3b18",
+  "browserVersion": "151.0.7922.34",
+  "before": {
+    "status": 200,
+    "length": 135424
+  },
+  "key": "miloroute-shell-v133-716da518a4a5ba5fceba0eaec7466739cf9e34922ea7ae784203d2bbd03607dd",
+  "lost": {
+    "status": 503,
+    "message": "This app release is incomplete. Close all Miloroute tabs and reconnect to try again."
+  },
+  "updated": {
+    "active": "activated",
+    "waiting": false,
+    "installing": false
+  },
+  "reopened": {
+    "status": 503,
+    "message": "This app release is incomplete. Close all Miloroute tabs and reconnect to try again."
+  },
+  "sampleReadFailureMutations": [
+    {
+      "mode": "read-denied",
+      "originalBytes": "[{\"id\":\"retained\",\"name\":\"Old sample\",\"savedAt\":\"2026-10-04T10:00:00.000Z\",\"request\":{\"routeId\":\"paris-nice\"}}]",
+      "afterBytes": "[{\"id\":\"new-trip\"}]",
+      "writes": [
+        {
+          "key": "miloroute.saved-trips.v1",
+          "written": "[{\"id\":\"new-trip\"}]"
+        }
+      ]
+    },
+    {
+      "mode": "invalid-json",
+      "originalBytes": "[{\"id\":\"retained\"",
+      "afterBytes": "[{\"id\":\"new-trip\"}]",
+      "writes": [
+        {
+          "key": "miloroute.saved-trips.v1",
+          "written": "[{\"id\":\"new-trip\"}]"
+        }
+      ]
+    },
+    {
+      "mode": "non-array-root",
+      "originalBytes": " {\"retained\":\"do not erase\"} ",
+      "afterBytes": "[{\"id\":\"new-trip\"}]",
+      "writes": [
+        {
+          "key": "miloroute.saved-trips.v1",
+          "written": "[{\"id\":\"new-trip\"}]"
+        }
+      ]
+    }
+  ],
+  "sourceBindings": [
+    {
+      "path": "public/app.js",
+      "sha256": "c8fe49f30182b7f0231e907fea9976d29fb8289f6231e0a4058d4d9c95df6fae"
+    },
+    {
+      "path": "public/sw.js",
+      "sha256": "2d16edbaaa2b3aec06dd6a6975256d93cbc2135873ae8cb118a1f1ddf0b60f73"
+    },
+    {
+      "path": "public/shell-manifest.json",
+      "sha256": "716da518a4a5ba5fceba0eaec7466739cf9e34922ea7ae784203d2bbd03607dd"
+    },
+    {
+      "path": "public/route-drafts.mjs",
+      "sha256": "6cac240bfcec1c77f1c47af839244008e28036fd9c1fc2d85e0b0ffded0f34b5"
+    },
+    {
+      "path": "scripts/shell-release-lib.mjs",
+      "sha256": "99c10a2069ea9033e457f8610f7c3f620cbe9480ee491552490e4dbab34ecd25"
+    }
+  ]
+}

@@ -1,58 +1,61 @@
 # Experience roadmap: meals, ratings and one-click trips
 
-## Current ranked action queue — 4 October 2026 working-tree review
+## Current ranked action queue — 4 October 2026 reassessment
 
-The [latest detailed review](PROJECT-REVIEW-2026-10-04-LATEST.md) covers base `98804be` plus 27 unfinished server/test files, with a retained source patch and fingerprints. **45 ranked findings: 43 open, A08 partial, A07 controlled road-history delivery.** A09/A10 have 97 passing targeted tests but remain open pending integration/full-gate acceptance. New A43 is a stuck location/routing lane after expiry; A44 is discarded unsaved stay details during reservation confirmation; A45 is mutable nested supplier cache results (current HTTP callers protected). Google local token cancellation extends A10; A35 moves to P1 because phone-only/source-only chosen stops hide their available contacts. The [42-finding review](PROJECT-REVIEW-2026-10-04-FOLLOWUP.md) and [original audit](PROJECT-REVIEW-2026-10-04.md) retain historical scope/evidence. R01–R30 and A IDs remain stable; numeric rank below owns current order. P0 rows are live/release gates, not newly discovered critical vulnerabilities.
+The [current full assessment](PROJECT-REVIEW-2026-10-04-REASSESSMENT.md) reviews committed `3195fb7` plus the retained uncommitted candidate. **46 tracked findings: 38 open, A08/A35 partial, five locally tested candidates awaiting integration, A07 controlled road-history delivery.** A46 records wrong-trip meal policy on saved-route restoration. Fresh probes reconfirm A40 sample-history overwrite and A41 installed recovery failure. A09/A10/A43/A44/A45 now pass targeted checks; source-only/phone-only chosen-stop contacts improve A35, whose next-stop context remains open. The full automated gate passes 2,225 Node tests / 270 browser groups across 17 suites, lint/typecheck/build/parity on all567 stable source fingerprints; [receipt](assets/project-reassessment-release-verification.json). It is a dirty-source candidate, not a deployed release.
 
-| Rank | ID | Priority | Required work / detailed acceptance | Parent IDs | Status |
+The [preceding 45-finding review](PROJECT-REVIEW-2026-10-04-LATEST.md), [42-finding follow-up](PROJECT-REVIEW-2026-10-04-FOLLOWUP.md) and [original audit](PROJECT-REVIEW-2026-10-04.md) retain their dated source/evidence. The table below owns current order and status; all A/R IDs stay stable. P0 rows are capability/release gates, not newly discovered critical vulnerabilities. Tested uncommitted candidates are listed after remaining work and must not be mistaken for deployed capabilities.
+
+| Rank | ID | Priority | Issue and detailed evidence | Acceptance / next action | Status |
 | --- | --- | --- | --- | --- | --- |
-| 1 | A01 | P0 | [Prove a complete authentic itinerary and payable cost](PROJECT-REVIEW-2026-10-04.md#a01) | R04 R05 R09 | Open · Live gate |
-| 2 | A02 | P0 | [Enforce coverage, legal entrances, dated hours and hard needs](PROJECT-REVIEW-2026-10-04.md#a02) | R06 R07 R08 | Open · Live gate |
-| 3 | A03 | P0 | [Validate EV energy and a reachable charging backup](PROJECT-REVIEW-2026-10-04.md#a03) | R10 | Open · Live gate |
-| 4 | A04 | P0 | [Accept the exact signed phone release and receiving navigation app](PROJECT-REVIEW-2026-10-04.md#a04) | R16 R17 | Open · Device gate |
-| 5 | A05 | P0 | [Accept supplier rights, exact Google identities and visual licenses](PROJECT-REVIEW-2026-10-04.md#a05) | R11 R13 R25 | Open · Provider gate |
-| 6 | A06 | P0 | [Rehearse hosted failure, privacy, restore and compatible rollback](PROJECT-REVIEW-2026-10-04.md#a06) | R19 R20 R22 | Open · Operations gate |
-| 7 | A43 | P1 | [Expiry can leave the location/routing lane permanently busy](PROJECT-REVIEW-2026-10-04-LATEST.md#a43) | R19 R21 R23 | Open · Reproduced in uncommitted code |
-| 8 | A09 | P1 | [Trip estimates can publish ready after the road ticket expires](PROJECT-REVIEW-2026-10-04.md#a09) | R08 R19 | Open · local implementation; full gate pending |
-| 9 | A10 | P1 | [Disconnected requests continue dispatching provider work](PROJECT-REVIEW-2026-10-04.md#a10) | R20 R21 | Open · local implementation; gaps reproduced |
-| 10 | A08 | P1 | [A waiting app update can mix HTML and executable releases](PROJECT-REVIEW-2026-10-04.md#a08) | R14 R16 R23 | Partial · installed bridge |
-| 11 | A11 | P1 | [Unrelated traffic invalidates valid trip tickets](PROJECT-REVIEW-2026-10-04.md#a11) | R14 R19 R21 | Open · Reproduced |
-| 12 | A40 | P1 | [Sample-trip mutations can erase unreadable history](PROJECT-REVIEW-2026-10-04-FOLLOWUP.md#a40) | R14 R22 | Open · Reproduced |
-| 13 | A44 | P1 | [Confirming a stay discards unsaved dates and guest edits](PROJECT-REVIEW-2026-10-04-LATEST.md#a44) | R12 R14 R25 R29 | Open · Actual-module browser reproduction |
-| 14 | A35 | P1 | [Available phone/source contacts can disappear from the chosen stop](PROJECT-REVIEW-2026-10-04-LATEST.md#a35-extension) | R07 R13 R15 R17 R29 | Open · Actual-module contact suppression reproduced |
-| 15 | A41 | P1 | [Missing installed assets have no working same-release recovery](PROJECT-REVIEW-2026-10-04-FOLLOWUP.md#a41) | R14 R16 R18 R23 | Open · Reproduced in installed browser |
-| 16 | A12 | P1 | [Search work can outlive the reverse-proxy deadline](PROJECT-REVIEW-2026-10-04.md#a12) | R19 R21 | Open · Code-backed |
-| 17 | A13 | P1 | [A single Easy plan can exceed the global restaurant allowance](PROJECT-REVIEW-2026-10-04.md#a13) | R15 R20 R21 | Open · Code-backed |
-| 18 | A14 | P1 | [One candidate failure discards otherwise useful alternatives](PROJECT-REVIEW-2026-10-04.md#a14) | R02 R04 R12 R26 | Open · Verified policy |
-| 19 | A15 | P1 | [Selecting fuel discovery does not mean fuel is included in the trip](PROJECT-REVIEW-2026-10-04.md#a15) | R02 R06 R10 | Open · Observed UI + code |
-| 20 | A16 | P1 | [Easy intake exposes provider codes and unclear prerequisites](PROJECT-REVIEW-2026-10-04.md#a16) | R02 R03 | Open · Observed UI |
-| 21 | A17 | P1 | [The interface blurs a road preview and a ready travel plan](PROJECT-REVIEW-2026-10-04.md#a17) | R02 R03 R15 R17 | Open · Observed UI |
-| 22 | A18 | P1 | [Phone alternatives are difficult to compare at a glance](PROJECT-REVIEW-2026-10-04.md#a18) | R03 R12 R13 | Open · Observed UI |
-| 23 | A19 | P1 | [Fuel and EV shortlists omit useful branches](PROJECT-REVIEW-2026-10-04.md#a19) | R04 R10 R26 | Open · Code-backed |
-| 24 | A20 | P1 | [Two-night hotel alternatives can all share the same first stay](PROJECT-REVIEW-2026-10-04.md#a20) | R04 R12 R26 | Open · Code-backed |
-| 25 | A21 | P1 | [Preference fit does not yet drive the experience recommendation](PROJECT-REVIEW-2026-10-04.md#a21) | R04 R07 R11 R13 R24 | Open · Code-backed scope |
-| 26 | A22 | P1 | [Lunch, rest and charging cannot yet share a qualified pause](PROJECT-REVIEW-2026-10-04.md#a22) | R08 R10 R12 R26 | Open · Code-backed scope |
-| 27 | A23 | P1 | [Long-trip stop capacity is checked too late](PROJECT-REVIEW-2026-10-04.md#a23) | R06 R20 R21 R26 | Open · Code-backed |
-| 28 | A24 | P1 | [Toll assumptions do not cover vehicle class or payment profile](PROJECT-REVIEW-2026-10-04.md#a24) | R06 R09 R11 | Open · Code-backed scope |
-| 29 | A25 | P1 | [Saving a GPS origin loses its uncertainty](PROJECT-REVIEW-2026-10-04.md#a25) | R07 R14 R16 | Open · Reproduced |
-| 30 | A26 | P1 | [Native process loss can discard the active unsaved trip](PROJECT-REVIEW-2026-10-04.md#a26) | R14 R16 R17 | Open · Code-backed recovery gap |
-| 31 | A27 | P1 | [Offline saved planning is not offline departure readiness](PROJECT-REVIEW-2026-10-04.md#a27) | R14 R18 | Open · Code-backed readiness gap |
-| 32 | A28 | P1 | [Native error screens need large-text and short-screen acceptance](PROJECT-REVIEW-2026-10-04.md#a28) | R16 R25 | Open · Layout risk; device test pending |
-| 33 | A29 | P1 | [Prove simplicity with uncoached travellers](PROJECT-REVIEW-2026-10-04.md#a29) | R02 R03 R24 | Open · Evidence gap |
-| 34 | A30 | P1 | [Validate economic value and support cost before expansion](PROJECT-REVIEW-2026-10-04.md#a30) | R20 R27 | Open · Evidence gap |
-| 35 | A31 | P1 | [Deployment configuration is outside the release fingerprint](PROJECT-REVIEW-2026-10-04.md#a31) | R19 R23 | Open · Code-backed assurance gap |
-| 36 | A32 | P1 | [Local data controls need one understandable inventory](PROJECT-REVIEW-2026-10-04.md#a32) | R14 R22 | Open · Code-backed UX gap |
-| 37 | A33 | P2 | [Public liveness repeatedly touches the quota ledger](PROJECT-REVIEW-2026-10-04.md#a33) | R19 R20 R21 | Open · Reproduced bypass; impact unmeasured |
-| 38 | A34 | P2 | [Restart and replica routing lose in-memory source authority](PROJECT-REVIEW-2026-10-04.md#a34) | R14 R19 R20 | Open · Code-backed scaling gap |
-| 39 | A45 | P2 | [Fuel/charging cache hits expose nested mutable records](PROJECT-REVIEW-2026-10-04-LATEST.md#a45) | R19 R21 R23 | Open · Reproduced; current HTTP callers protected |
-| 40 | A36 | P2 | [Reminder status does not show the current due time and trip association](PROJECT-REVIEW-2026-10-04.md#a36) | R15 R16 R18 | Open · Code-backed UX gap |
-| 41 | A42 | P2 | [Next-stop Undo loses keyboard focus](PROJECT-REVIEW-2026-10-04-FOLLOWUP.md#a42) | R15 R17 R25 | Open · Observed in served browser |
-| 42 | A37 | P2 | [Share full itinerary currently exports directions rather than a passenger plan](PROJECT-REVIEW-2026-10-04.md#a37) | R22 R30 | Open · Code-backed scope |
-| 43 | A38 | P2 | [First-trip status uses stale workflow language and implicit defaults](PROJECT-REVIEW-2026-10-04.md#a38) | R02 R03 R06 | Open · Observed copy + code |
-| 44 | A39 | P2 | [Clear the provisional identity and test all motion/state visuals](PROJECT-REVIEW-2026-10-04.md#a39) | R25 R28 | Open · Brand/accessibility gate |
-| 45 | A07 | P1 | [Denied storage can interrupt planner startup](PROJECT-REVIEW-2026-10-04.md#a07) | R14 R22 | Controlled road-history delivery |
+| 1 | A01 | P0 | [Prove a complete authentic itinerary and payable cost](PROJECT-REVIEW-2026-10-04.md#a01) | Prove one authentic petrol and EV itinerary with complete party cash and calibrated time. | Open · Live gate |
+| 2 | A02 | P0 | [Enforce coverage, legal entrances, dated hours and hard needs](PROJECT-REVIEW-2026-10-04.md#a02) | Reject unsupported coverage early; verify directed entrances, dated hours and essential needs. | Open · Live gate |
+| 3 | A03 | P0 | [Validate EV energy and a reachable charging backup](PROJECT-REVIEW-2026-10-04.md#a03) | Validate energy/charging assumptions and require a reserve-reachable backup. | Open · Live gate |
+| 4 | A04 | P0 | [Accept the exact signed phone release and receiving navigation app](PROJECT-REVIEW-2026-10-04.md#a04) | Accept exact signed phones and actual receiving-app destinations/lifecycle. | Open · Device gate |
+| 5 | A05 | P0 | [Accept supplier rights, exact Google identities and visual licenses](PROJECT-REVIEW-2026-10-04.md#a05) | Approve supplier/display rights, exact Google identities, keys and visual licenses. | Open · Provider gate |
+| 6 | A06 | P0 | [Rehearse hosted failure, privacy, restore and compatible rollback](PROJECT-REVIEW-2026-10-04.md#a06) | Rehearse credentialed hosting, privacy, outages, restore and compatible rollback. | Open · Operations gate |
+| 7 | A11 | P1 | [Unrelated traffic invalidates valid trip tickets](PROJECT-REVIEW-2026-10-04.md#a11) | Isolate plan authority and define capacity admission without misleading expiry. | Open · Reproduced |
+| 8 | A40 | P1 | [Sample-trip mutations can erase unreadable history](PROJECT-REVIEW-2026-10-04-FOLLOWUP.md#a40) | Fail closed on sample-history reads before Save/Delete; only deliberate Clear erases. | Open · Reproduced |
+| 9 | A46 | P1 | [Saved trips inherit another trip’s meal policy](PROJECT-REVIEW-2026-10-04-REASSESSMENT.md#a46) | Restore validated trip-local meal preferences; make legacy defaults explicit. | Open · Actual-module reproduction |
+| 10 | A08 | P1 | [A waiting app update can mix HTML and executable releases](PROJECT-REVIEW-2026-10-04.md#a08) | Retain verified installed bridge; accept initial load, legacy migration and backend rollout. | Partial · installed bridge |
+| 11 | A41 | P1 | [Missing installed assets have no working same-release recovery](PROJECT-REVIEW-2026-10-04-FOLLOWUP.md#a41) | Provide a localized integrity-checked repair path without mixing releases or deleting trips. | Open · Reproduced in installed browser |
+| 12 | A35 | P1 | [Available phone/source contacts can disappear from the chosen stop](PROJECT-REVIEW-2026-10-04-LATEST.md#a35-extension) | Render available phone/source links independently and show next-stop reservation context. | Partial candidate · chosen links tested; travel-day context open |
+| 13 | A12 | P1 | [Search work can outlive the reverse-proxy deadline](PROJECT-REVIEW-2026-10-04.md#a12) | Apply one end-to-end deadline and benchmark the real proxy with slow suppliers. | Open · Code-backed |
+| 14 | A13 | P1 | [A single Easy plan can exceed the global restaurant allowance](PROJECT-REVIEW-2026-10-04.md#a13) | Set per-plan supplier allowances, deduplicate and preserve fair service for the next user. | Open · Code-backed |
+| 15 | A14 | P1 | [One candidate failure discards otherwise useful alternatives](PROJECT-REVIEW-2026-10-04.md#a14) | Retain valid candidate-local alternatives; reject shared-authority/integrity failures. | Open · Verified policy |
+| 16 | A15 | P1 | [Selecting fuel discovery does not mean fuel is included in the trip](PROJECT-REVIEW-2026-10-04.md#a15) | Make energy discovery versus an included purchase explicit before searching. | Open · Observed UI + code |
+| 17 | A16 | P1 | [Easy intake exposes provider codes and unclear prerequisites](PROJECT-REVIEW-2026-10-04.md#a16) | Guide missing declarations, translate provider codes and focus precise invalid profile fields. | Open · Observed UI |
+| 18 | A17 | P1 | [The interface blurs a road preview and a ready travel plan](PROJECT-REVIEW-2026-10-04.md#a17) | Separate road preview, reviewed partial draft and departure-ready trip. | Open · Observed UI |
+| 19 | A18 | P1 | [Phone alternatives are difficult to compare at a glance](PROJECT-REVIEW-2026-10-04.md#a18) | Put alternative differences side by side; avoid €0 anchoring when cash is unknown. | Open · Observed UI |
+| 20 | A19 | P1 | [Fuel and EV shortlists omit useful branches](PROJECT-REVIEW-2026-10-04.md#a19) | Improve fuel/EV branch coverage within explicit bounds and disclose omitted branches. | Open · Code-backed |
+| 21 | A20 | P1 | [Two-night hotel alternatives can all share the same first stay](PROJECT-REVIEW-2026-10-04.md#a20) | Vary both nights meaningfully instead of only later hotels. | Open · Code-backed |
+| 22 | A21 | P1 | [Preference fit does not yet drive the experience recommendation](PROJECT-REVIEW-2026-10-04.md#a21) | Use verified preference fit in recommendations, with permitted quality evidence. | Open · Code-backed scope |
+| 23 | A22 | P1 | [Lunch, rest and charging cannot yet share a qualified pause](PROJECT-REVIEW-2026-10-04.md#a22) | Combine meal/rest/charging only with qualified access and overlapping timing. | Open · Code-backed scope |
+| 24 | A23 | P1 | [Long-trip stop capacity is checked too late](PROJECT-REVIEW-2026-10-04.md#a23) | Reject infeasible stop capacity before expensive discovery. | Open · Code-backed |
+| 25 | A24 | P1 | [Toll assumptions do not cover vehicle class or payment profile](PROJECT-REVIEW-2026-10-04.md#a24) | Represent vehicle class, toll eligibility and actual payment assumptions. | Open · Code-backed scope |
+| 26 | A25 | P1 | [Saving a GPS origin loses its uncertainty](PROJECT-REVIEW-2026-10-04.md#a25) | Retain historical GPS accuracy/provenance and an explicit correction flow. | Open · Reproduced |
+| 27 | A26 | P1 | [Native process loss can discard the active unsaved trip](PROJECT-REVIEW-2026-10-04.md#a26) | Restore active unsaved native trips after process loss without restoring fresh quotes. | Open · Code-backed recovery gap |
+| 28 | A27 | P1 | [Offline saved planning is not offline departure readiness](PROJECT-REVIEW-2026-10-04.md#a27) | Provide a departure checklist for offline maps, saved contacts and handoff readiness. | Open · Code-backed readiness gap |
+| 29 | A28 | P1 | [Native error screens need large-text and short-screen acceptance](PROJECT-REVIEW-2026-10-04.md#a28) | Test error screens, screen readers and text/fold/keyboard states on signed devices. | Open · Layout risk; device test pending |
+| 30 | A29 | P1 | [Prove simplicity with uncoached travellers](PROJECT-REVIEW-2026-10-04.md#a29) | Observe uncoached travellers completing and explaining one supported trip. | Open · Evidence gap |
+| 31 | A30 | P1 | [Validate economic value and support cost before expansion](PROJECT-REVIEW-2026-10-04.md#a30) | Measure actual savings, conversion, query/support cost and price accuracy. | Open · Evidence gap |
+| 32 | A31 | P1 | [Deployment configuration is outside the release fingerprint](PROJECT-REVIEW-2026-10-04.md#a31) | Bind deployment/static/API configuration and toolchain to release acceptance. | Open · Code-backed assurance gap |
+| 33 | A32 | P1 | [Local data controls need one understandable inventory](PROJECT-REVIEW-2026-10-04.md#a32) | Explain saved/failed/unavailable local data and all deliberate deletion controls. | Open · Code-backed UX gap |
+| 34 | A33 | P2 | [Public liveness repeatedly touches the quota ledger](PROJECT-REVIEW-2026-10-04.md#a33) | Separate cheap liveness from quota-ledger readiness; measure contention. | Open · Reproduced bypass; impact unmeasured |
+| 35 | A34 | P2 | [Restart and replica routing lose in-memory source authority](PROJECT-REVIEW-2026-10-04.md#a34) | Define restart/replica authority and bounded recovery before scaling. | Open · Code-backed scaling gap |
+| 36 | A36 | P2 | [Reminder status does not show the current due time and trip association](PROJECT-REVIEW-2026-10-04.md#a36) | Show reminder due time, associated trip and cancellation state. | Open · Code-backed UX gap |
+| 37 | A42 | P2 | [Next-stop Undo loses keyboard focus](PROJECT-REVIEW-2026-10-04-FOLLOWUP.md#a42) | Restore focus to the surviving next-stop control and announce changed progress. | Open · Observed in served browser |
+| 38 | A37 | P2 | [Share full itinerary currently exports directions rather than a passenger plan](PROJECT-REVIEW-2026-10-04.md#a37) | Offer a passenger itinerary with dated stops and uncertainty, beyond directions. | Open · Code-backed scope |
+| 39 | A38 | P2 | [First-trip status uses stale workflow language and implicit defaults](PROJECT-REVIEW-2026-10-04.md#a38) | Remove stale first-trip language and make important defaults visible. | Open · Observed copy + code |
+| 40 | A39 | P2 | [Clear the provisional identity and test all motion/state visuals](PROJECT-REVIEW-2026-10-04.md#a39) | Approve identity/visual rights and finish motion and EN/FR accessibility-state coverage. | Open · Brand/accessibility gate |
+| 41 | A09 | P1 | [Trip estimates can publish ready after the road ticket expires](PROJECT-REVIEW-2026-10-04.md#a09) | Check original road expiry around every await and before publication. | Full automated gate passed · uncommitted candidate |
+| 42 | A10 | P1 | [Disconnected requests continue dispatching provider work](PROJECT-REVIEW-2026-10-04.md#a10) | Carry subscriber-aware cancellation through providers; preserve spent attempts. | Full automated gate passed · uncommitted candidate |
+| 43 | A43 | P1 | [Expiry can leave the location/routing lane permanently busy](PROJECT-REVIEW-2026-10-04-LATEST.md#a43) | Release lane ownership when the pre-dispatch authority check fails. | Full automated gate passed · uncommitted candidate |
+| 44 | A44 | P1 | [Confirming a stay discards unsaved dates and guest edits](PROJECT-REVIEW-2026-10-04-LATEST.md#a44) | Review/save or explicitly discard edited stay details before changing reservation state. | Full automated gate passed · uncommitted candidate |
+| 45 | A45 | P2 | [Fuel/charging cache hits expose nested mutable records](PROJECT-REVIEW-2026-10-04-LATEST.md#a45) | Detach public supplier result records consistently; retain internal national-feed sharing. | Full automated gate passed · uncommitted candidate |
+| 46 | A07 | P1 | [Denied storage can interrupt planner startup](PROJECT-REVIEW-2026-10-04.md#a07) | Delivered for road-history startup/mutations; retain regression coverage. Sample mutations are A40. | Controlled road-history delivery |
 
-Delivery sequence: repair A43 and finish request expiry/cancellation acceptance → preserve plan/history/unsaved stays and repair installed shell → bounded deadlines and fair provider allowances → simple Easy intake/readiness and useful alternatives → one authentic complete supported itinerary → signed-device/hosted acceptance → traveller/economics validation. The latest review gives impact, reproductions, acceptance and ownership. New review checks pass 2,207 Node tests, lint (440 files), typecheck and 11 guided browser groups; **the full release gate was not rerun on the unfinished source**. Production acceptance remains open.
+Delivery sequence: preserve valid plan/history/meal policy and repair the installed shell → bounded deadlines/fair provider allowances → simpler Easy intake/readiness and useful alternatives → one authentic complete supported itinerary → signed-device/hosted/traveller/economics acceptance. Review changes documentation/evidence only; product implementation remains intact and on hold. No production service has been deployed.
 
 ## Whole-project review — 3 October 2026 · approved, implementation resumed
 

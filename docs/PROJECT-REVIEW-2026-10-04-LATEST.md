@@ -1,5 +1,7 @@
 # Miloroute review — current implementation and experience, 4 October 2026
 
+**Historical 45-finding snapshot.** The [current 46-finding reassessment](PROJECT-REVIEW-2026-10-04-REASSESSMENT.md) supersedes status/order below. A09/A10/A43/A44/A45 have advanced in a tested local candidate, A35 has a chosen-contact improvement, and A46 records saved-trip meal-policy inheritance. Original source captures and the conclusions at the time of this review remain unchanged.
+
 **Keep the direction: an experience-led road-trip planner that hands driving to Google Maps/Waze, with Apple Maps and basic Organic Maps alternatives. It has a substantial controlled foundation, but Easy is not yet simple enough and complete live recommendations are not ready.** The next investment should make one supported journey dependable and understandable, rather than expanding SDKs or the feature surface.
 
 This review covers base commit `98804be3ce23fd16417703da112ffefaac58f0ce` **plus 27 unfinished server/test files**, retained in a [source patch](assets/project-review-latest-source.patch) and [564-file fingerprint/evidence receipt](assets/project-review-latest-verification.json). The preceding [42-finding review](PROJECT-REVIEW-2026-10-04-FOLLOWUP.md) remains the evidence for unchanged findings, not a fresh proof of this working tree. Stable A01–A42 IDs are preserved; A43–A45 are added. The [roadmap](EXPERIENCE-ROADMAP.md) contains the same ordered queue.

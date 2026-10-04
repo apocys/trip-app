@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import {readFile,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+const root='/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app';
+const {createTripSchedule}=await import(`${root}/public/trip-schedule-ui.mjs`);
+const {defaultMealPreferences,assessMealAgenda}=await import(`${root}/public/meal-agenda.mjs`);
+const {saveRoadDraft,readRoadDrafts}=await import(`${root}/public/route-drafts.mjs`);
+const files=['public/app.js','public/route-drafts.mjs','public/trip-schedule-ui.mjs','public/meal-agenda-ui.mjs','public/meal-agenda.mjs'];
+const hashes=async()=>Object.fromEntries(await Promise.all(files.map(async file=>[file,createHash('sha256').update(await readFile(`${root}/${file}`)).digest('hex')])));
+const beforeHashes=await hashes();globalThis.document={activeElement:null};
+const surface=()=>({hidden:true,innerHTML:'',querySelector:()=>null,querySelectorAll:()=>[],addEventListener(){},removeEventListener(){},replaceChildren(){}});
+const controller=()=>createTripSchedule({container:surface(),mealContainer:surface(),t:k=>k,getLanguage:()=> 'en',getStops:()=>[],getDepartureDate:()=> '2026-10-10',onDepartureDate(){}});
+const schedule={version:1,timeZone:'UTC',departureTime:'11:00',stops:[]};
+const route={id:'audit-road',distanceMeters:400000,durationSeconds:18000,legs:[{distanceMeters:400000,durationSeconds:18000}],geometry:{type:'LineString',coordinates:[[2,48],[4,45]]}};
+const now=Date.now(),road={origin:{label:'TEST ONLY Paris',coordinates:[2,48]},destination:{label:'TEST ONLY Lyon',coordinates:[4,45]},stops:[],selectedRouteId:route.id,result:{status:'ready',dataMode:'provider-reference',quoteToken:'a'.repeat(32),quoteExpiresAt:new Date(now+900000).toISOString(),fetchedAt:new Date(now).toISOString(),source:{name:'TEST ONLY source',url:'https://example.com'},waypoints:[],routes:[route]}};
+const settings={destination:'Nice',departureDate:'2026-10-10',party:{adults:2,children:0,rooms:1},vehicle:{kind:'petrol'},preferences:{maxDailyDrivingHours:6,maxContinuousDrivingMinutes:150,overnightBudgetCents:14000,foodPreferences:[],requiredAmenities:[],requireEvCharging:false}};
+const values=new Map(),storage={getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v)};
+const a=defaultMealPreferences();a.lunch.start='12:30';a.lunch.end='14:30';a.minimumMinutes=45;a.dinner.mode='skip';
+const b=defaultMealPreferences();b.lunch.mode='skip';b.dinner.mode='skip';
+const c=controller();c.setMealPreferences(a);c.setSettings(schedule);
+const snapshot={...road,schedule:c.getSettings(),meals:c.getMeals()}; // app.js Save projection
+assert.equal(saveRoadDraft({name:'TEST ONLY trip A',snapshot,preferences:settings},storage),true);
+const saved=readRoadDrafts(storage)[0];assert.equal(Object.hasOwn(saved.snapshot,'mealPreferences'),false);
+c.setMealPreferences(b); // later trip/profile B in same session
+c.setSettings(saved.snapshot.schedule);c.setMeals(saved.snapshot.meals); // app.js Open projection
+const afterSameSession=c.getMealPreferences();assert.deepEqual(afterSameSession,b);
+const freshAssessment=p=>assessMealAgenda(route,[],saved.snapshot.schedule,{departureDate:saved.preferences.departureDate,preferences:p});
+const expected=freshAssessment(a),actual=freshAssessment(afterSameSession);
+assert.equal(expected.windows.length,1);assert.equal(actual.windows.length,0);
+const reloaded=controller();reloaded.setSettings(saved.snapshot.schedule);reloaded.setMeals(saved.snapshot.meals);
+const afterReload=reloaded.getMealPreferences();assert.notDeepEqual(afterReload,a);
+const projection=x=>({status:x.status,windows:x.windows.map(w=>({id:w.id,mode:w.mode,start:w.startInstant,end:w.endInstant,minimumMinutes:w.minimumMinutes}))});
+const afterHashes=await hashes();assert.deepEqual(beforeHashes,afterHashes);
+const result={scope:'Actual source modules and Save/Open projections, synthetic local storage and road; no served/full-planner/device claim',checkedAt:new Date().toISOString(),sourceHashes:beforeHashes,verifiedSourceHashes:afterHashes,savedSnapshotKeys:Object.keys(saved.snapshot),tripAPreferences:a,tripBPreferences:b,sameSessionReopenedPreferences:afterSameSession,newSessionReopenedPreferences:afterReload,expectedFreshPlanning:projection(expected),actualSameSessionFreshPlanning:projection(actual),newSessionFreshPlanning:projection(freshAssessment(afterReload)),checks:['storage save succeeded','saved sidecars preserve schedule/meals but omit mealPreferences','same-session Open inherits trip B skip policy','expected fresh plan requires lunch window; actual fresh plan has zero windows','new-session Open inherits default policy instead of saved A','source hashes unchanged']};
+await writeFile('/tmp/trip-meal-policy-audit.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result,null,2));c.destroy();reloaded.destroy();
