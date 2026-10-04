@@ -478,3 +478,10 @@ The [Z Fold5 keyboard checkpoint](ANDROID-KEYBOARD.md) now passes 177 genuine na
 ## Charging estimate clock qualification
 
 [Per-plan charging clocks](EV-SESSION-CLOCK.md) now qualify source session prices during finite search and reconcile selected cash ledgers. Repeat matching/mismatched timing, waits, setup, overnight departures and DST with approved provider data. Matching a time of day does not close future tariffs, fee completeness, receipts, availability, signed-device or hosting acceptance.
+
+
+## Next-stop navigation — 4 October 2026
+
+Read [next-stop navigation](NEXT-STOP-NAVIGATION.md) before signed-phone acceptance. Repeat the current `scripts/navigation-phone-browser-check.mjs` and physical Google/Waze/Apple/Organic exact destination, return and absent-app checks on the approved HTTPS origin. Verify manual confirmation/Undo, saved Open and date/order changes. Google/Apple next-stop links let the receiving app choose the start; Organic displays its required previous planned place. Opening or returning never confirms arrival, rest, charging or booking. The current served fixtures block receiving requests and collect no GPS fix; they do not close R16–18. No Android phone was connected during this stage.
+
+The public station handoff opened Google Maps but the point was labelled Maison Pradier near Lyon Part-Dieu. Verify the intended station entrance and receiving business identity before native acceptance; the retained point alone does not prove them. Repeat enlarged French text in the narrow Customize sheet: ordinary taps are tested, but full labels/control rectangles at every font setting remain R25 acceptance.

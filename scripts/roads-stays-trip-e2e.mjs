@@ -1,3 +1,4 @@
+import {showWholeItinerary} from './browser-navigation.mjs';
 /** TEST ONLY full actual app flow. UI interactions only; no app-state injection, account or clock replacement. */
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -7,7 +8,7 @@ import {startOvernightTripFixture,dates,party,origin,destination,venues,fuel,ori
 
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright');
 const output=path.resolve(process.env.QA_OUTPUT_DIR??'work/roads-stays-trip-e2e');
-const files=['public/app.js','public/index.html','public/sw.js','public/overnight-alternatives.mjs','public/overnight-alternatives-ui.mjs','public/overnight-alternatives.css','public/overnight-alternatives-i18n.mjs','public/itinerary-comparison-ui.mjs','public/itinerary-comparison.css','public/itinerary-comparison-i18n.mjs','public/locations.mjs','public/trip-stops-ui.mjs','public/trip-schedule-ui.mjs','public/energy-plan-ui.mjs','public/live-planner.mjs','public/map.mjs','public/navigation.mjs','public/route-drafts.mjs','server/app.mjs','server/live-trip.mjs','server/itinerary-comparison.mjs','server/stay-quotes.mjs','scripts/roads-stays-trip-e2e.mjs','scripts/fixtures/overnight-trip-e2e.mjs','scripts/fixtures/overnight-alternatives-browser.mjs'];
+const files=['scripts/browser-navigation.mjs','public/app.js','public/index.html','public/sw.js','public/overnight-alternatives.mjs','public/overnight-alternatives-ui.mjs','public/overnight-alternatives.css','public/overnight-alternatives-i18n.mjs','public/itinerary-comparison-ui.mjs','public/itinerary-comparison.css','public/itinerary-comparison-i18n.mjs','public/locations.mjs','public/trip-stops-ui.mjs','public/trip-schedule-ui.mjs','public/energy-plan-ui.mjs','public/live-planner.mjs','public/map.mjs','public/navigation.mjs','public/route-drafts.mjs','server/app.mjs','server/live-trip.mjs','server/itinerary-comparison.mjs','server/stay-quotes.mjs','scripts/roads-stays-trip-e2e.mjs','scripts/fixtures/overnight-trip-e2e.mjs','scripts/fixtures/overnight-alternatives-browser.mjs'];
 const hashes=async()=>Object.fromEntries(await Promise.all(files.map(async file=>[file,createHash('sha256').update(await readFile(file)).digest('hex')])));
 const initialHashes=await hashes(),fixture=await startOvernightTripFixture();
 await mkdir(output,{recursive:true});
@@ -95,7 +96,7 @@ async function captureAppliedMap(){
  if(await page.locator('#sheet-toggle').getAttribute('aria-expanded')==='false')await page.click('#sheet-toggle');
 }
 async function checkNavigation(stage){
- await page.click('#navigate-route');await page.locator('#navigation-dialog[open]').waitFor();
+ await page.click('#navigate-route');await showWholeItinerary(page);await page.locator('#navigation-dialog[open]').waitFor();
  const points=[origin,fuel,{...venues[1],label:venues[1].name},fixed,destination];
  const location=point=>`${point.coordinates[1]},${point.coordinates[0]}`;
  const google=new URL(await page.locator('#navigation-links .navigation-provider').first().getAttribute('href'));

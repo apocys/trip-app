@@ -4,7 +4,9 @@ Updated 2 October 2026 after the user's direction: **Miloroute plans the trip; G
 
 ## Delivered handoff
 
-Google Maps is the primary action. Ordered stops are retained, with multiple numbered parts when needed. Waze appears first in each leg's alternatives and navigates from the device's current position. Apple Maps remains available.
+[Next-stop navigation](NEXT-STOP-NAVIGATION.md) is now primary: one human address, explicit preferred app, manual Reached/Undo and matching saved-trip continuity. Whole-itinerary export remains secondary. Google/Apple next-stop links delegate the start to the receiving app; Organic explicitly uses the previous planned point. No launch or return declares arrival.
+
+For whole-itinerary export, Google Maps is the primary action. Ordered stops are retained, with multiple numbered parts when needed. Waze appears first in each leg's alternatives and navigates from the device's current position. Apple Maps remains available.
 
 Organic Maps receives one installed-app route link for each ordered leg, using its app scheme in the browser and app-only HTTPS links in the native shells. The confirmed start/stop/destination pairs stay visible, so an overnight or charging stop is not silently omitted. Install the app and download the needed maps before departure. Get Organic Maps opens its official download page.
 

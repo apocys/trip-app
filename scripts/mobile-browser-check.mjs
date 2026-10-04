@@ -1,8 +1,13 @@
+import {showWholeItinerary,showItineraryExport} from './browser-navigation.mjs';
 /** Isolated mobile-shell regression checks. GPS and APIs are TEST ONLY fixtures. */
 import assert from 'node:assert/strict';
-import {mkdir,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {createApp} from '../server/app.mjs';
+const evidenceFiles=['public/app.js','public/app-shell.css','public/trip-interface.css','public/navigation-journey.css','public/navigation-journey-ui.mjs','public/navigation-progress.mjs','public/route-drafts.mjs','public/sw.js',import.meta.filename.slice(process.cwd().length+1)];
+const currentSourceHashes=async()=>Object.fromEntries(await Promise.all(evidenceFiles.map(async file=>[file,createHash('sha256').update(await readFile(file)).digest('hex')])));
+const sourceHashes=await currentSourceHashes();
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright');
 const outputDir=process.env.QA_OUTPUT_DIR??'work/qa-mobile';await mkdir(outputDir,{recursive:true});
 const observations=[],reverseRequests=[],routeRequests=[];
@@ -59,13 +64,13 @@ try {
  await page.fill('#location-destination','Place Bellecour, Lyon');await page.click('[data-lookup-point="destination"]');await page.locator('#destination-matches .location-match').click();
  await compare();assert.deepEqual(routeRequests[0].origin.coordinates,[2.3522,48.8566]);
  pass('Explicit GPS and address label','Tapping My location uses a mocked device fix, labels it with a reverse address and shows a GPS dot. Routing retains the exact fix rather than the geocoder entrance.');
- await page.click('#navigate-route');await page.locator('#navigation-dialog[open]').waitFor();
+ await page.click('#navigate-route');await showWholeItinerary(page);await page.locator('#navigation-dialog[open]').waitFor();
  const google=new URL(await page.locator('#navigation-links a').first().getAttribute('href'));
  assert.equal(google.hostname,'www.google.com');assert.equal(google.searchParams.get('origin'),'48.8566,2.3522');assert.equal(google.searchParams.get('destination'),'45.757,4.832');
  assert.equal(await page.locator('#navigation-links a[href^="https://maps.apple.com/"]').count(),1);
  assert.equal(await page.locator('#navigation-links a[href^="https://waze.com/ul"]').count(),1);
  assert.match(await page.locator('#navigation-dialog').innerText(),/recalculate.*Waze starts/i);
- await page.click('#navigation-close');await page.click('#share-route');
+ await page.click('#navigation-close');await showItineraryExport(page);await page.click('#share-route');
  await page.waitForFunction(()=>/** @type {any} */(window).__mobileQA.copied.length===1);
  assert.equal(await page.evaluate(()=>/** @type {any} */(window).__mobileQA.copied[0]),google.href);
  pass('Navigation providers and clipboard fallback','Confirmed points appear in Google, Apple and Waze handoffs; recalculation and Waze current-location behavior are disclosed. Share falls back to copying the generated Google link.');
@@ -77,7 +82,7 @@ try {
  await page.click('#map-locate');await page.evaluate(()=>{/** @type {any} */(window).__mobileQA.pending.shift()({coords:{longitude:2.4,latitude:48.9,accuracy:12},timestamp:Date.now()});});
  await page.waitForFunction(()=>document.querySelector('#map-locate').getAttribute('aria-busy')==='false');
  assert.equal(await page.locator('#location-origin').inputValue(),plannedOrigin);assert.equal(routeRequests.length,plannedRequests);assert.equal(await page.locator('[data-road-id]').count(),1);
- await page.click('#navigate-route');assert.equal(new URL(await page.locator('#navigation-links a').first().getAttribute('href')).searchParams.get('origin'),'48.8566,2.3522');await page.click('#navigation-close');
+ await page.click('#navigate-route');await showWholeItinerary(page);assert.equal(new URL(await page.locator('#navigation-links a').first().getAttribute('href')).searchParams.get('origin'),'48.8566,2.3522');await page.click('#navigation-close');
  await page.click('[data-map="fit"]');await pinsClearOfPanels();
  pass('Map GPS preserves the plan','Centering a second mocked device fix leaves the planned start, provider route and exported origin unchanged; Fit returns both route pins to the visible map.');
  assert.equal(await page.evaluate(()=>/** @type {any} */(window).__mobileQA.systemAlerts.length),0);
@@ -112,13 +117,13 @@ try {
  await page.evaluate(()=>{/** @type {any} */(window).__mobileQA.pending.shift()({coords:{longitude:2.5,latitude:49,accuracy:10},timestamp:Date.now()});});
  await page.waitForTimeout(100);assert.equal(await page.locator('#location-origin').inputValue(),selectedAddress);assert.equal(reverseRequests.length,2);
  pass('Candidate selection cancels GPS','Selecting a confirmed address while GPS is pending supersedes the location request, including its late callback.');
- await page.click('[data-category="charging"]');assert.equal(await page.locator('body').getAttribute('data-view'),'breaks');assert.equal(await page.locator('.charging-section').isVisible(),true);
+ await page.click('.bottom-nav [data-view="breaks"]');await page.click('[data-category="charging"]');assert.equal(await page.locator('body').getAttribute('data-view'),'breaks');assert.equal(await page.locator('.charging-section').isVisible(),true);
  await page.click('[data-category="stays"]');assert.equal(await page.locator('body').getAttribute('data-view'),'planner');
  await page.click('#sheet-toggle');assert.equal(await page.locator('#sheet-toggle').getAttribute('aria-expanded'),'false');await page.click('#sheet-toggle');assert.equal(await page.locator('#sheet-toggle').getAttribute('aria-expanded'),'true');
  for(const width of [320,390,530]){await page.setViewportSize({width,height:844});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);const nav=await page.locator('.bottom-nav').boundingBox();assert.ok(nav.y+nav.height<=845);}
  await page.setViewportSize({width:390,height:844});await page.screenshot({path:path.join(outputDir,'mobile-shell.png')});
  pass('Mobile taps and compact panels','Charging and stay category taps open their content, the sheet collapses/expands, and bottom navigation remains inside 320–530 pixel viewports.');
  assert.deepEqual(pageErrors,[]);pass('Runtime JavaScript','No uncaught browser exceptions.');
- await writeFile(path.join(outputDir,'mobile-browser-report.json'),JSON.stringify({checkedAt:new Date().toISOString(),browser:'Chromium touch emulation',integration:'Deterministic API and device fixtures; no physical device or native bridge claim',observations},null,2));
+ assert.deepEqual(await currentSourceHashes(),sourceHashes,'Acceptance source changed during the browser run');await writeFile(path.join(outputDir,'mobile-browser-report.json'),JSON.stringify({sourceHashes,checkedAt:new Date().toISOString(),browser:'Chromium touch emulation',integration:'Deterministic API and device fixtures; no physical device or native bridge claim',observations},null,2));
  console.log(`${observations.length} mobile browser checks passed. Report: ${outputDir}`);
 } catch(error){console.error(JSON.stringify({url:page.url(),pageErrors,observations,routeRequests,reverseRequests},null,2));await page.screenshot({path:path.join(outputDir,'mobile-failure.png')});throw error;}finally{await browser.close();await new Promise(resolve=>server.close(resolve));}

@@ -1,3 +1,4 @@
+import {showWholeItinerary} from './browser-navigation.mjs';
 /** TEST ONLY upstream IGN shapes and synthetic roads; actual served planner. */
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -7,7 +8,7 @@ import {createApp} from '../server/app.mjs';
 import {createGeographyProvider,GEOCODE_SOURCE,ROUTE_SOURCE} from '../server/geography.mjs';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright');
 const output=path.resolve(process.env.QA_OUTPUT_DIR??'work/address-locality-browser');await mkdir(output,{recursive:true});
-const files=['server/geography.mjs','scripts/address-locality-browser-check.mjs'];
+const files=['scripts/browser-navigation.mjs','server/geography.mjs','scripts/address-locality-browser-check.mjs'];
 async function collect(dir){for(const entry of await readdir(dir,{withFileTypes:true})){const file=path.join(dir,entry.name);if(entry.isDirectory())await collect(file);else files.push(file);}}await collect('public');
 const hashes=async()=>Object.fromEntries(await Promise.all(files.map(async file=>[file,createHash('sha256').update(await readFile(file)).digest('hex')]))),sourceHashes=await hashes();
 const place=(name,coordinates,category,city,postcode)=>({geometry:{type:'Point',coordinates},properties:{_type:'poi',toponym:name,category:[category,'transport'],city:[city],postcode:[postcode]}});
@@ -53,7 +54,7 @@ try{
   await page.locator('[data-trip-stops-panel]>summary').click();await page.fill('#trip-stop-query','Gare de Lyon');await page.click('[data-trip-stop-search]');await page.locator('[data-trip-stop-match]').first().waitFor();assert.match(await page.locator('[data-trip-stop-match]').first().innerText(),/station de métro.*75012 Paris/);
   await page.locator('[data-trip-stop-match]').filter({hasText:'gare voyageurs uniquement · 69003 Lyon'}).click();await page.click('[data-trip-stop-form] button[type="submit"]');await page.click('.plan-submit');await page.locator('#navigate-route').waitFor();
   assert.deepEqual(calls.roads.at(-1).waypoints,[{label:'Gare de Lyon · gare voyageurs uniquement · 69003 Lyon',coordinates:[4.8,45.7]}]);await page.waitForFunction(()=>document.querySelectorAll('.route-map__pin-label').length===3);assert.deepEqual(await page.locator('.route-map__pin-label').allTextContents(),['A','1','B']);
-  await page.click('#navigate-route');await page.locator('#navigation-dialog[open]').waitFor();const google=new URL(await page.locator('#navigation-links .navigation-provider').getAttribute('href'));assert.equal(google.searchParams.get('origin'),'48.844162,2.374677');assert.equal(google.searchParams.get('waypoints'),'45.7,4.8');assert.equal(google.searchParams.get('destination'),'48.8606,2.3364');assert.doesNotMatch(await page.locator('#navigation-dialog').innerText(),/48\.844162|2\.374677|45\.7,4\.8/);await page.click('#navigation-close');
+  await page.click('#navigate-route');await showWholeItinerary(page);await page.locator('#navigation-dialog[open]').waitFor();const google=new URL(await page.locator('#navigation-links .navigation-provider').getAttribute('href'));assert.equal(google.searchParams.get('origin'),'48.844162,2.374677');assert.equal(google.searchParams.get('waypoints'),'45.7,4.8');assert.equal(google.searchParams.get('destination'),'48.8606,2.3364');assert.doesNotMatch(await page.locator('#navigation-dialog').innerText(),/48\.844162|2\.374677|45\.7,4\.8/);await page.click('#navigation-close');
   await page.click('#save-road');await page.fill('#trip-name','TEST ONLY address identity');await page.locator('#save-form button[type="submit"]').click();await page.locator('[data-view="saved"]').click();await page.locator('[data-open-road]').waitFor();const saved=await page.locator('#road-saved-options').innerText();assert.match(saved,/gare voyageurs uniquement.*75012 Paris/);await page.locator('[data-open-road]').click();assert.match(await page.inputValue('#location-origin'),/75012 Paris/);assert.match(await page.locator('#trip-stops').innerText(),/69003 Lyon/);
   calls.gps+=await page.evaluate(()=>window['testGpsCalls']??0);await context.close();pass(language+' '+width+' exact choice, stop, save and navigation','Distinct provider locality/category, single source attribution, >=44px targets, readable names/context, exact selected points, strict point DTO, three map pins, ordered Google export and historical saved labels. No receiving app launch.');
  }

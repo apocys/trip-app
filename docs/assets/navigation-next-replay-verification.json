@@ -1,0 +1,78 @@
+{
+  "sourceHashes": {
+    "public/app.js": "c14d35f65efd9ec42fa085c538f4aab8774b41b60732f176535e9ee9f80bd0cd",
+    "public/app-shell.css": "b878dc304ca057bb5f0d6d72ace7f4af11c421247f4f6f4b9b038c5a46f9ba96",
+    "public/trip-interface.css": "9a26ce5cb4e6c1c47b80611e9e59bdaa47e38c30b5511ea8058500e65cc1f2a3",
+    "public/navigation-journey.css": "1f0d534130cf74a05d37fa697bade0399c0ed57d1ca73cae8cb783723424ff56",
+    "public/navigation-journey-ui.mjs": "9913c54b15a78b6017c4073bac565732d3f0f1bb8398f7ef3e7835d7c4607527",
+    "public/navigation-progress.mjs": "a88c578f86c4f3a5cfb5cdc553b21531e0bd283873ae07a38dd2dd3067ab571b",
+    "public/route-drafts.mjs": "8a68c63ef6daf54e1ff47853a02dbf83b83fa6c5ce0a554dbb17773598f7c505",
+    "public/sw.js": "d20e61cc821f579de632971c19061a5b980ecd2f8ab327d394d9ce970795783e",
+    "scripts/driving-browser-check.mjs": "a84e82075cbf3be1873927122e597b9b82d64b4c64c267fc8c1e4cc1f2c95025"
+  },
+  "checkedAt": "2026-10-04T01:47:24.477Z",
+  "browser": "Chromium",
+  "integration": "Primary external map links and optional simulated road replay, using isolated TEST ONLY road/device/voice fixtures; no actual GPS, paid requests or completed external app launch",
+  "observations": [
+    {
+      "name": "Google and ordered external app navigation first",
+      "result": "pass",
+      "evidence": "Google Maps is the primary action with the complete ordered waypoint. Each leg has HTTPS Waze/Apple links and installed-app Organic Maps URI plus safe native HTTPS payload preserving exact point order; labels show addresses. No in-app live Drive action is exposed. Opening the modal requests no GPS, wake or voice, and replay stays folded after external apps."
+    },
+    {
+      "name": "Organic Maps requires actual map points",
+      "result": "pass",
+      "evidence": "The browser imports the production handoff builder: address-only and mixed address/map-point legs expose no Organic URL, while Google/Waze address links remain usable. No zero or fabricated coordinate route is generated."
+    },
+    {
+      "name": "Absent Organic app cannot send driver to a wrong web location",
+      "result": "pass",
+      "evidence": "A stubbed native app-open returns false. Organic tap submits only the ordered HTTPS universal payload to the native bridge, makes no browser navigation/GPS request and shows a visible install-first alert inside the open modal and retains the explicit Get Organic Maps link. The UI exposes no clickable HTTPS /route fallback. No real OS app launch is claimed."
+    },
+    {
+      "name": "Optional simulated provider road replay",
+      "result": "pass",
+      "evidence": "Only explicit secondary Preview launches the clearly labelled 6x replay, with a moving car, selected provider line, three ordered map pins, supplied turn name and reported valid lane. Device GPS, wake locks and voice remain off."
+    },
+    {
+      "name": "Replay controls, local voice and ordered waypoint gate",
+      "result": "pass",
+      "evidence": "Voice is opt-in; old cancellation cannot mute a newer prompt, and genuine current error or absent local voice returns to muted. Focus survives fixes. Perspective, pan/recenter and pause work. A stop holds until Continue, then final arrival ends replay."
+    },
+    {
+      "name": "Background replay pauses",
+      "result": "pass",
+      "evidence": "Backgrounding pauses the optional replay and requires an explicit Resume on return. No GPS or wake-lock request occurs."
+    },
+    {
+      "name": "English/French app selection and replay layouts",
+      "result": "pass",
+      "evidence": "Primary map apps and folded preview have no horizontal overflow at 320/390/530/1440. Replay controls are at least 44px, inside the viewport and unobscured; English/French local speech and reduced-motion controls work. Screenshots record external navigation and optional replay."
+    },
+    {
+      "name": "Short portrait navigation remains reachable in both modes",
+      "result": "pass",
+      "evidence": "Normal Navigate opens without sticky-handle interception in Easy and Customize at 390×730 and 320×730; source-bound screenshots retain the results layout."
+    },
+    {
+      "name": "Preview invalidation and missing maneuvers",
+      "result": "pass",
+      "evidence": "An explicitly dispatched point edit clears optional replay/car/old road. Missing maneuvers disable Preview while preserving the primary external app links. Pagehide tears down replay."
+    },
+    {
+      "name": "Old-preview guard keeps map apps usable",
+      "result": "pass",
+      "evidence": "After fifteen minutes the secondary Preview requires road recheck and cannot start. Primary external map navigation remains available."
+    },
+    {
+      "name": "Offline shell restores no replay or device tracking",
+      "result": "pass",
+      "evidence": "The current source-declared shell caches app-selection/replay UI and styles while excluding APIs/data. Offline reload starts no car, route replay, GPS watch or wake lock."
+    },
+    {
+      "name": "Runtime and device isolation",
+      "result": "pass",
+      "evidence": "No uncaught browser exceptions. All road/voice/device responses are deterministic TEST ONLY fixtures; no physical driving, external app launch completion, paid service or live in-app navigation is claimed."
+    }
+  ]
+}

@@ -65,6 +65,7 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 - **Finding:** Easy currently hides specialist panels, but the underlying source and validation journey can still require several dialogs and advanced declarations. A simpler first screen does not establish a simple completed trip.
 - **Proposed work:** Use one guided flow: exact locations → departure/party/vehicle → plan → change a stop → save/navigate. Ask only necessary missing questions inline. Reuse confirmed preferences and derive source-backed values; expose editable assumptions and exceptions without pretending they are facts.
 - **Acceptance:** Fresh and returning users can generate an appropriately qualified plan without hunting through Customize. Errors focus the exact field and preserve the trip. Departure energy and actual driving history remain trip-specific.
+- **Current follow-up:** The next-stop stage repairs the short-phone results obstruction in Easy and Customize. Keep font enlargement, active keyboard, inner-fold and uncoached whole-trip completion in R16/R24/R25 acceptance; passing ordinary taps alone does not close simplicity.
 - **Evidence:** [Easy contract](TRIP-INTERFACE.md); public/trip-interface-ui.mjs:4–36; public/trip-input-review-ui.mjs:27–54; public/trip-source-preparation-ui.mjs:127–130.
 
 ### R03 — One primary action and compact plan comparison
@@ -105,6 +106,7 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 - **Finding:** A precise pin is not necessarily a legal entrance or reachable carriageway. A business name, logo or rating cannot establish wheelchair access, pet acceptance, allergen safety or a suitable family room.
 - **Proposed work:** Represent verified, needs confirmation and unavailable states per requirement. Validate exit/rejoin direction, parking/walking, actual outlet entrance, accommodation party capacity and critical needs. Keep sourced phone/official-site fallback and several genuine alternatives.
 - **Acceptance:** Pilot examples cover an opposite-carriageway aire, ambiguous entrance, wheelchair room, pet/child restriction and unsuitable outlet. Unresolved hard needs cannot appear as confirmed fit.
+- **Observed follow-up:** A public Paris–Lyon station handoff retained its point in Google Maps but was labelled as nearby Maison Pradier. Include station access/entrance and receiving-app business identity in pilot cases; never treat a matching point as venue acceptance. [Observation](assets/navigation-next-public-reference.json).
 - **Evidence:** [Service-area planning](SERVICE-AREA-PLANNING.md); [address limits](ADDRESS-CHOICES.md); [risk matrix](BLINDSPOTS.md); [hotel/aire requirements](PRODUCT.md).
 
 ### R08 — Use venue-local dated hours and arrival rules
@@ -183,7 +185,7 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 
 ### R17 — Navigate to the next stop and preserve trip continuity
 
-- **Priority:** P0 · handoff release. **Status:** approved; acceptance open.
+- **Priority:** P0 · handoff release. **Status:** [next-stop/app preference/manual saved progress implemented](NEXT-STOP-NAVIGATION.md); signed receiving-app and physical continuity acceptance open.
 - **Finding:** External navigation is the right scope, but receiving apps recalculate the road and may require multipart/per-leg handoffs. Our prices and road geometry do not transfer as a guarantee.
 - **Proposed work:** Remember an explicitly chosen app. Make Navigate to next stop primary and full-itinerary export secondary. Explain recalculation once, retain leg/day progress and handle installed/absent Organic Maps and other app fallbacks.
 - **Acceptance:** Signed physical tests verify exact destination, entrances, ordered multipart segments, return to the same trip and next stop. A successful link creation is not successful receiving-app acceptance.
@@ -253,6 +255,8 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 - **Proposed work:** Clear name/domain/store identity and visual rights. Use consistent provider imagery with useful fallbacks, icon meanings and restrained selection/insertion/saved-state motion. Essential contrast, screen-reader, font enlargement and reduced-motion checks are P1 acceptance alongside R02–03/R16; brand expansion and optional dark-mode exploration remain P2.
 - **Acceptance:** Rights inventory covers every asset. Actual rendered accessibility checks include folded/unfolded phones and slower devices. Motion clarifies state without delaying results or distracting during driving. Search text describes traveller tasks; internal quota counters move to Details.
 - **Evidence:** [Brand and rights](BRAND.md); [search motion/update behavior](APP-UPDATES.md); public/trip-source-preparation-ui.mjs:134; [mobile editing](MOBILE-EDITING.md).
+
+- **Navigation follow-up:** Verify EN/FR actions with enlarged system text and browser zoom, including 320×730. Require complete labels and a visible 44px touch area above the sticky handle and bottom navigation, with reachable scrolling in Easy and Customize. Current ordinary centre-tap checks do not establish that broader acceptance.
 
 ### R26 — Expand long-trip optimizer coverage deliberately
 

@@ -1,0 +1,12 @@
+{
+  "score": 93,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "The next-stop chooser has one destination, an explicit selected map app and a clear full-width launch.",
+    "The701\u2013800px portrait search cap preserves an independently scrolling editor; smaller keyboard layouts retain their prior sizing.",
+    "Narrow French Customize can clip the lower action edge in the sheet; full-control and enlarged-text acceptance remains in R25."
+  ],
+  "suggestions": [],
+  "reasoning": "Final EN/FR chooser screenshots retain the rounded forest-green reference style, readable human addresses and large controls. Ordinary Easy/Customize taps and returning-profile Plan transitions pass; this visual verdict does not certify all font/device configurations."
+}

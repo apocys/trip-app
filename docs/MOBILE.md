@@ -26,6 +26,8 @@ The live foreground GPS/controller and native-watch implementation remain protot
 
 ## Navigation handoff
 
+[The next-stop card](NEXT-STOP-NAVIGATION.md) makes one destination primary, remembers a deliberately chosen app and retains explicit progress with saved roads. Reached requires confirmation; launch/return/GPS never declares arrival. Google/Apple next-stop links omit the start; the full-itinerary links below keep the original ordered pairs. Organic continues to require both planned map points.
+
 `buildNavigationHandoffs({origin,destination,stops=[]})` in `public/navigation.mjs` returns:
 
 - `google`: ordered chunks with `{url,origin,destination,stops}`.

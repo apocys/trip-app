@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-10-04T01:33:21.133455+00:00",
+  "status": "observed",
+  "scope": "Live public IGN station choices and OSRM road estimates in the local preview; actual Google Maps browser launch. This is a UI observation, not signed physical or full supplier acceptance.",
+  "originLabel": "Gare de Lyon \u00b7 gare voyageurs uniquement \u00b7 75012 Paris 12e Arrondissement",
+  "destinationLabel": "Gare de la Part-Dieu \u00b7 gare voyageurs et fret \u00b7 69003 Lyon",
+  "roadAlternatives": [
+    {
+      "drivingMinutes": 297,
+      "distanceKm": 466.5
+    },
+    {
+      "drivingMinutes": 308,
+      "distanceKm": 480.3
+    }
+  ],
+  "prices": "unconfirmed",
+  "traffic": "unavailable-in-miloroute",
+  "nextGoogleLink": "https://www.google.com/maps/dir/?api=1&destination=45.760504%2C4.860403&travelmode=driving&dir_action=navigate",
+  "externalBrowserLaunchObserved": true,
+  "receivingDestinationLabel": "Maison Pradier, Pl. Charles B\u00e9raudier, 69003 Lyon, France",
+  "receivingPointMatchesLink": true,
+  "exactVenueEntranceAccepted": false,
+  "finding": "Google retained the outbound destination point but labelled it as a nearby business. The receiving app used its own starting point and recalculated a different route; entrance/identity and exact device navigation acceptance remain open.",
+  "reachedCountAfterReturn": 0,
+  "nativeNavigationAccepted": false,
+  "milorouteGpsRequested": false,
+  "productionDeployed": false,
+  "savedReopenObservation": {
+    "previewUrl": "http://127.0.0.1:4315/?revision=v128#workspace",
+    "savedLabel": "Public reference \u00b7 Paris\u2013Lyon \u00b7 costs unconfirmed",
+    "update": "The locally saved road survived closing the sole4315 preview tab and reopening after Update ready. Open trip refreshed OSRM roads, retained exact station labels and0/1manual progress.",
+    "refreshedSourceAt": "2026-10-04T01:49:46.328Z",
+    "roadAlternativesUnchanged": true,
+    "receivingMapRelaunched": false,
+    "gpsCollected": false
+  }
+}

@@ -1,3 +1,4 @@
+import {showWholeItinerary} from './browser-navigation.mjs';
 /** TEST ONLY actual unmodified app. Normal address, hotel-card and map interactions; no app-state injection. */
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -8,7 +9,7 @@ import {startPlannedStopMapFixture,dates,party,origin,destination,venues,pause} 
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright');
 const output=path.resolve(process.env.QA_OUTPUT_DIR??'work/planned-stop-map-e2e');
 await mkdir(output,{recursive:true});await unlink(path.join(output,'planned-stop-map-verification.json')).catch(error=>{if(error.code!=='ENOENT')throw error;});
-const files=['public/app.js','public/index.html','public/app-shell.css','public/locations.mjs','public/location-i18n.mjs','public/map.mjs','public/map.css','public/trip-stops.mjs','public/trip-stops-ui.mjs','public/trip-stops.css','public/trip-stops-i18n.mjs','public/navigation.mjs','public/route-drafts.mjs','public/trip-schedule.mjs','public/trip-schedule-ui.mjs','public/live-planner.mjs','public/sw.js','server/app.mjs','server/live-trip.mjs','server/geography.mjs','server/hotels.mjs','shared/road-stops.mjs','scripts/planned-stop-map-e2e.mjs','scripts/fixtures/planned-stop-map-e2e.mjs'];
+const files=['scripts/browser-navigation.mjs','public/app.js','public/index.html','public/app-shell.css','public/locations.mjs','public/location-i18n.mjs','public/map.mjs','public/map.css','public/trip-stops.mjs','public/trip-stops-ui.mjs','public/trip-stops.css','public/trip-stops-i18n.mjs','public/navigation.mjs','public/route-drafts.mjs','public/trip-schedule.mjs','public/trip-schedule-ui.mjs','public/live-planner.mjs','public/sw.js','server/app.mjs','server/live-trip.mjs','server/geography.mjs','server/hotels.mjs','shared/road-stops.mjs','scripts/planned-stop-map-e2e.mjs','scripts/fixtures/planned-stop-map-e2e.mjs'];
 const hashes=async()=>Object.fromEntries(await Promise.all(files.map(async file=>[file,createHash('sha256').update(await readFile(file)).digest('hex')])));
 const sourceHashes=await hashes(),fixture=await startPlannedStopMapFixture();
 const browser=await chromium.launch({headless:true}),context=await browser.newContext({viewport:{width:1440,height:1100},reducedMotion:'reduce'}),page=await context.newPage();
@@ -62,7 +63,7 @@ async function selectRoundTrip(id,point,key=null){
  const returnToMap=card.locator(`[data-trip-stop-map="${id}"]`);await returnToMap.evaluate(node=>node.scrollIntoView({block:'center',behavior:'instant'}));await hitTarget(returnToMap,'selected-card-to-map');
 }
 async function navigation(points,from=origin,to=destination){
- await expand();await page.click('#navigate-route');await page.locator('#navigation-dialog[open]').waitFor();const ordered=[from,...points,to],loc=point=>`${point.coordinates[1]},${point.coordinates[0]}`;const googleLinks=page.locator('#navigation-links .navigation-provider');assert.equal(await googleLinks.count(),Math.ceil((ordered.length-1)/4));
+ await expand();await page.click('#navigate-route');await showWholeItinerary(page);await page.locator('#navigation-dialog[open]').waitFor();const ordered=[from,...points,to],loc=point=>`${point.coordinates[1]},${point.coordinates[0]}`;const googleLinks=page.locator('#navigation-links .navigation-provider');assert.equal(await googleLinks.count(),Math.ceil((ordered.length-1)/4));
  for(let index=0,start=0;start<ordered.length-1;index++,start+=4){const end=Math.min(start+4,ordered.length-1),google=new URL(await googleLinks.nth(index).getAttribute('href'));assert.equal(google.searchParams.get('origin'),loc(ordered[start]));assert.equal(google.searchParams.get('destination'),loc(ordered[end]));assert.equal(google.searchParams.get('waypoints'),end-start>1?ordered.slice(start+1,end).map(loc).join('|'):null);}assert.equal(await page.locator('.navigation-leg').count(),ordered.length-1);
  for(let i=0;i<ordered.length-1;i++){const leg=page.locator('.navigation-leg').nth(i),waze=new URL(await leg.locator('a[href^="https://waze.com/ul"]').getAttribute('href')),organic=new URL(await leg.locator('a[href^="om://route"]').getAttribute('href'));assert.equal(waze.searchParams.get('ll'),loc(ordered[i+1]));assert.equal(organic.searchParams.get('sll'),loc(ordered[i]));assert.equal(organic.searchParams.get('dll'),loc(ordered[i+1]));assert.equal(organic.searchParams.get('type'),'vehicle');}await page.click('#navigation-close');
 }
