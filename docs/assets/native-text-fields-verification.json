@@ -1,0 +1,511 @@
+{
+  "status": "pass",
+  "checks": [
+    {
+      "name": "en coarse-pointer fields retain readable fonts and typed values through portrait/landscape",
+      "result": "pass"
+    },
+    {
+      "name": "fr coarse-pointer fields retain readable fonts and typed values through portrait/landscape",
+      "result": "pass"
+    },
+    {
+      "name": "Fine-pointer desktop retains compact address typography",
+      "result": "pass"
+    }
+  ],
+  "captures": [
+    {
+      "language": "en",
+      "width": 320,
+      "height": 700,
+      "fields": [
+        {
+          "id": "location-origin",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "TEST ONLY — unsaved address",
+          "height": 44
+        },
+        {
+          "id": "location-destination",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "",
+          "height": 44
+        },
+        {
+          "id": "trip-budget",
+          "font": 16,
+          "mode": "decimal",
+          "coarse": true,
+          "value": "1200.50",
+          "height": 46
+        },
+        {
+          "id": "night-budget",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "140",
+          "height": 46
+        }
+      ],
+      "headerShown": true
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "height": 844,
+      "fields": [
+        {
+          "id": "location-origin",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "TEST ONLY — unsaved address",
+          "height": 44
+        },
+        {
+          "id": "location-destination",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "",
+          "height": 44
+        },
+        {
+          "id": "trip-budget",
+          "font": 16,
+          "mode": "decimal",
+          "coarse": true,
+          "value": "1200.50",
+          "height": 46
+        },
+        {
+          "id": "night-budget",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "140",
+          "height": 46
+        }
+      ],
+      "headerShown": true
+    },
+    {
+      "language": "en",
+      "width": 844,
+      "height": 390,
+      "fields": [
+        {
+          "id": "location-origin",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "TEST ONLY — unsaved address",
+          "height": 44
+        },
+        {
+          "id": "location-destination",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "",
+          "height": 44
+        },
+        {
+          "id": "trip-budget",
+          "font": 16,
+          "mode": "decimal",
+          "coarse": true,
+          "value": "1200.50",
+          "height": 46
+        },
+        {
+          "id": "night-budget",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "140",
+          "height": 46
+        }
+      ],
+      "headerShown": false
+    },
+    {
+      "language": "en",
+      "width": 932,
+      "height": 430,
+      "fields": [
+        {
+          "id": "location-origin",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "TEST ONLY — unsaved address",
+          "height": 44
+        },
+        {
+          "id": "location-destination",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "",
+          "height": 44
+        },
+        {
+          "id": "trip-budget",
+          "font": 16,
+          "mode": "decimal",
+          "coarse": true,
+          "value": "1200.50",
+          "height": 46
+        },
+        {
+          "id": "night-budget",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "140",
+          "height": 46
+        }
+      ],
+      "headerShown": false
+    },
+    {
+      "language": "en",
+      "width": 700,
+      "height": 320,
+      "fields": [
+        {
+          "id": "location-origin",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "TEST ONLY — unsaved address",
+          "height": 44
+        },
+        {
+          "id": "location-destination",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "",
+          "height": 44
+        },
+        {
+          "id": "trip-budget",
+          "font": 16,
+          "mode": "decimal",
+          "coarse": true,
+          "value": "1200.50",
+          "height": 46
+        },
+        {
+          "id": "night-budget",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "140",
+          "height": 46
+        }
+      ],
+      "headerShown": true
+    },
+    {
+      "language": "en",
+      "width": 802,
+      "height": 118,
+      "fields": [
+        {
+          "id": "location-origin",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "TEST ONLY — unsaved address",
+          "height": 44
+        },
+        {
+          "id": "location-destination",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "",
+          "height": 44
+        },
+        {
+          "id": "trip-budget",
+          "font": 16,
+          "mode": "decimal",
+          "coarse": true,
+          "value": "1200.50",
+          "height": 46
+        },
+        {
+          "id": "night-budget",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "140",
+          "height": 46
+        }
+      ],
+      "headerShown": false
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "height": 700,
+      "fields": [
+        {
+          "id": "location-origin",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "TEST ONLY — unsaved address",
+          "height": 44
+        },
+        {
+          "id": "location-destination",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "",
+          "height": 44
+        },
+        {
+          "id": "trip-budget",
+          "font": 16,
+          "mode": "decimal",
+          "coarse": true,
+          "value": "1200.50",
+          "height": 46
+        },
+        {
+          "id": "night-budget",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "140",
+          "height": 46
+        }
+      ],
+      "headerShown": true
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "height": 844,
+      "fields": [
+        {
+          "id": "location-origin",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "TEST ONLY — unsaved address",
+          "height": 44
+        },
+        {
+          "id": "location-destination",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "",
+          "height": 44
+        },
+        {
+          "id": "trip-budget",
+          "font": 16,
+          "mode": "decimal",
+          "coarse": true,
+          "value": "1200.50",
+          "height": 46
+        },
+        {
+          "id": "night-budget",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "140",
+          "height": 46
+        }
+      ],
+      "headerShown": true
+    },
+    {
+      "language": "fr",
+      "width": 844,
+      "height": 390,
+      "fields": [
+        {
+          "id": "location-origin",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "TEST ONLY — unsaved address",
+          "height": 44
+        },
+        {
+          "id": "location-destination",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "",
+          "height": 44
+        },
+        {
+          "id": "trip-budget",
+          "font": 16,
+          "mode": "decimal",
+          "coarse": true,
+          "value": "1200.50",
+          "height": 46
+        },
+        {
+          "id": "night-budget",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "140",
+          "height": 46
+        }
+      ],
+      "headerShown": false
+    },
+    {
+      "language": "fr",
+      "width": 932,
+      "height": 430,
+      "fields": [
+        {
+          "id": "location-origin",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "TEST ONLY — unsaved address",
+          "height": 44
+        },
+        {
+          "id": "location-destination",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "",
+          "height": 44
+        },
+        {
+          "id": "trip-budget",
+          "font": 16,
+          "mode": "decimal",
+          "coarse": true,
+          "value": "1200.50",
+          "height": 46
+        },
+        {
+          "id": "night-budget",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "140",
+          "height": 46
+        }
+      ],
+      "headerShown": false
+    },
+    {
+      "language": "fr",
+      "width": 700,
+      "height": 320,
+      "fields": [
+        {
+          "id": "location-origin",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "TEST ONLY — unsaved address",
+          "height": 44
+        },
+        {
+          "id": "location-destination",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "",
+          "height": 44
+        },
+        {
+          "id": "trip-budget",
+          "font": 16,
+          "mode": "decimal",
+          "coarse": true,
+          "value": "1200.50",
+          "height": 46
+        },
+        {
+          "id": "night-budget",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "140",
+          "height": 46
+        }
+      ],
+      "headerShown": true
+    },
+    {
+      "language": "fr",
+      "width": 802,
+      "height": 118,
+      "fields": [
+        {
+          "id": "location-origin",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "TEST ONLY — unsaved address",
+          "height": 44
+        },
+        {
+          "id": "location-destination",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "",
+          "height": 44
+        },
+        {
+          "id": "trip-budget",
+          "font": 16,
+          "mode": "decimal",
+          "coarse": true,
+          "value": "1200.50",
+          "height": 46
+        },
+        {
+          "id": "night-budget",
+          "font": 16,
+          "mode": null,
+          "coarse": true,
+          "value": "140",
+          "height": 46
+        }
+      ],
+      "headerShown": false
+    }
+  ],
+  "sourceHashes": {
+    "public/map.mjs": "f50e3440f41996227fa4958bc05b61a9de0021e436db23c7aa49dccb740dd664",
+    "public/app-shell.css": "9e28e495a43b8b6bc08933f18097695ddde481d700c1eb9219103245bb3d345a",
+    "public/index.html": "4388b595d34105f0ad943e64a5d884ad73226fff1f0dc312403edf60961a591c",
+    "public/app.js": "c14d35f65efd9ec42fa085c538f4aab8774b41b60732f176535e9ee9f80bd0cd",
+    "public/mobile-field-focus.mjs": "1ca2a4ad769000ee811633587debef97832ca99745c795f5dba44bd561de41f0",
+    "public/live-planner.css": "7a1e73d945ba6bfec8998c776e6115bdcf36d7461bcd12e9dd90411bea2327b6",
+    "scripts/mobile-field-layout-browser-check.mjs": "84682d0ac5490699e0d01e63460fe1e36dcb0ae7741f0bdb47c9a9b49649532b"
+  },
+  "errors": [],
+  "deviceCalls": 0,
+  "scope": "Actual Chromium responsive CSS and raw values with coarse/fine pointers. No actual OS keyboard, Safari, physical phone or provider acceptance."
+}

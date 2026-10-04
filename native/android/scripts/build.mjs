@@ -79,7 +79,7 @@ if (!manifest.includes('android:targetSdkVersion="36"')) throw new Error('App ma
 if (!manifest.includes('android:debuggable="false"') || manifest.includes('android:networkSecurityConfig=') || manifest.includes('android:testOnly=')) throw new Error('Source manifest must be nondebuggable and must not include test-only or fixture TLS configuration');
 if (!manifest.includes('android:usesCleartextTraffic="false"')) throw new Error('Source manifest must prohibit cleartext traffic');
 manifest = manifest.replace('android:debuggable="false"', `android:debuggable="${!options.release}"`);
-if (options.instrumentation) manifest = manifest.replace('</manifest>', '<instrumentation android:name="app.miloroute.NativeRuntimeChecks" android:targetPackage="app.miloroute" android:label="Miloroute local runtime checks" /></manifest>');
+if (options.instrumentation) manifest = manifest.replace('</manifest>', '<instrumentation android:name="app.miloroute.NativeRuntimeChecks" android:targetPackage="app.miloroute" android:label="Miloroute local runtime checks" /><instrumentation android:name="app.miloroute.TextScaleRuntimeChecks" android:targetPackage="app.miloroute" android:label="Miloroute local text checks" /></manifest>');
 if (options.keyboardInstrumentation) manifest = manifest.replace('</manifest>', '<instrumentation android:name="app.miloroute.KeyboardRuntimeChecks" android:targetPackage="app.miloroute" android:label="Miloroute local keyboard checks" /></manifest>');
 if (options.testCA) {
   const res = join(output, 'fixture-res');
@@ -100,6 +100,7 @@ if (options.testCA) link.push(join(output, 'fixture-res.zip'));
 run(tool('aapt2'), link);
 const sources = [...files(join(source, 'java'), '.java'), ...files(join(output, 'generated'), '.java')];
 if (options.instrumentation) sources.push(join(repo, 'native/android/tests/NativeRuntimeChecks.java'));
+if (options.instrumentation) sources.push(join(repo, 'native/android/tests/TextScaleRuntimeChecks.java'));
 if (options.keyboardInstrumentation) sources.push(join(repo, 'native/android/tests/KeyboardRuntimeChecks.java'));
 if (!sources.some((name) => name.endsWith('/MainActivity.java'))) throw new Error('MainActivity.java has not been created yet');
 run(javaTool('javac'), ['-encoding', 'UTF-8', '--release', '8', '-classpath', androidJar, '-d', join(output, 'classes'), ...sources]);

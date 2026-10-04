@@ -54,7 +54,9 @@ struct TripWebView: UIViewRepresentable {
         session.reload()
         return view
     }
-    func updateUIView(_ uiView: WKWebView, context: Context) {}
+    func updateUIView(_ uiView: WKWebView, context: Context) {
+        context.coordinator.applyTextSize()
+    }
     static func dismantleUIView(_ uiView: WKWebView, coordinator: Coordinator) {
         uiView.stopLoading()
         uiView.configuration.userContentController.removeScriptMessageHandler(forName: "miloroute", contentWorld: .page)
@@ -105,6 +107,7 @@ struct TripWebView: UIViewRepresentable {
         private var actionInFlight = false
         private var reminderInFlight = false
         private var reminderGeneration = 0
+        private var textSizeCategory = UIApplication.shared.preferredContentSizeCategory
 
         init(session: TripSession) {
             self.session = session
@@ -115,6 +118,7 @@ struct TripWebView: UIViewRepresentable {
             NotificationCenter.default.addObserver(self, selector: #selector(leaveForeground), name: UIApplication.didEnterBackgroundNotification, object: nil)
             NotificationCenter.default.addObserver(self, selector: #selector(becameActive), name: UIApplication.didBecomeActiveNotification, object: nil)
             NotificationCenter.default.addObserver(self, selector: #selector(restoreIdleTimer), name: UIApplication.willResignActiveNotification, object: nil)
+            NotificationCenter.default.addObserver(self, selector: #selector(textSizeChanged), name: UIContentSizeCategory.didChangeNotification, object: nil)
         }
 
         func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
@@ -124,7 +128,40 @@ struct TripWebView: UIViewRepresentable {
             session.loading = true
             session.issue = nil
         }
-        func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) { session.loading = false }
+        func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+            applyTextSize()
+            session.loading = false
+        }
+
+        @objc private func textSizeChanged(_ notification: Notification) {
+            textSizeCategory = notification.userInfo?[UIContentSizeCategory.newValueUserInfoKey] as? UIContentSizeCategory
+                ?? UIApplication.shared.preferredContentSizeCategory
+            applyTextSize()
+        }
+
+        func applyTextSize() {
+            guard let webView, session.trusts(webView.url), let origin = session.origin else { return }
+            let base = UIFont.preferredFont(forTextStyle: .body,
+                compatibleWith: UITraitCollection(preferredContentSizeCategory: .large)).pointSize
+            let selected = UIFont.preferredFont(forTextStyle: .body,
+                compatibleWith: UITraitCollection(preferredContentSizeCategory: textSizeCategory)).pointSize
+            let percentage = Double(selected / base * 100)
+            guard percentage.isFinite, percentage > 0 else { return }
+            // One text-only scale replaces WebKit's automatic inflation. Never compound
+            // CSS font sizes or pageZoom; category changes preserve this live document.
+            webView.callAsyncJavaScript(Self.textSizeScript,
+                arguments: ["origin": origin.absoluteString, "percentage": percentage],
+                in: nil, in: .page, completionHandler: nil)
+        }
+
+        static let textSizeScript = """
+        if (window.top !== window || new URL(origin).origin !== window.location.origin ||
+            !Number.isFinite(percentage) || percentage <= 0 || !document.documentElement) return false;
+        const value = `${percentage}%`;
+        document.documentElement.style.setProperty('text-size-adjust', value, 'important');
+        document.documentElement.style.setProperty('-webkit-text-size-adjust', value, 'important');
+        return true;
+        """
         func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) { failed(error) }
         func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) { failed(error) }
         func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
@@ -445,6 +482,8 @@ struct TripWebView: UIViewRepresentable {
             }
         }
         @objc private func becameActive() {
+            textSizeCategory = UIApplication.shared.preferredContentSizeCategory
+            applyTextSize()
             if locationReply != nil, locationConsentAlert == nil, locationRequestGate.consentAccepted {
                 beginLocation()
             }

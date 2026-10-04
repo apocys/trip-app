@@ -1,0 +1,19 @@
+{
+  "ownedSimulator": "CBB6494F-C43C-4594-B509-2E188ECBAF3E",
+  "ownedDeleted": true,
+  "originalSimulator": {
+    "lastBootedAt": "2026-10-03T13:14:04Z",
+    "dataPath": "/Users/apocys/Library/Developer/CoreSimulator/Devices/40B9F7AD-32AB-43F2-8097-F90978B2BC87/data",
+    "dataPathSize": 6880456704,
+    "logPath": "/Users/apocys/Library/Logs/CoreSimulator/40B9F7AD-32AB-43F2-8097-F90978B2BC87",
+    "udid": "40B9F7AD-32AB-43F2-8097-F90978B2BC87",
+    "isAvailable": true,
+    "logPathSize": 643072,
+    "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17",
+    "state": "Booted",
+    "name": "iPhone 17"
+  },
+  "originalPreserved": true,
+  "ownedFixtureStopped": true,
+  "restoredCategoryBeforeDeletion": "large"
+}

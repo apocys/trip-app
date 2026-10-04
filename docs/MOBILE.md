@@ -28,6 +28,8 @@ The live foreground GPS/controller and native-watch implementation remain protot
 
 [The next-stop card](NEXT-STOP-NAVIGATION.md) makes one destination primary, remembers a deliberately chosen app and retains explicit progress with saved roads. Reached requires confirmation; launch/return/GPS never declares arrival. Google/Apple next-stop links omit the start; the full-itinerary links below keep the original ordered pairs. Organic continues to require both planned map points.
 
+[Native text preferences](NATIVE-TEXT-ACCESSIBILITY.md) now update the embedded page without reloading it. Android preserves the Activity/WebView through `fontScale` changes and applies a platform-resolved 16sp body factor; iOS applies a Dynamic Type body factor to trusted main-frame text. Actual Android planner continuity and an isolated native WKWebView fixture pass locally. Signed physical, real iOS planner, keyboard/system-bar, screen-reader and process-death acceptance remain open.
+
 `buildNavigationHandoffs({origin,destination,stops=[]})` in `public/navigation.mjs` returns:
 
 - `google`: ordered chunks with `{url,origin,destination,stops}`.

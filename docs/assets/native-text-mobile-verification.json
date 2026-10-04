@@ -1,0 +1,78 @@
+{
+  "sourceHashes": {
+    "public/app.js": "c14d35f65efd9ec42fa085c538f4aab8774b41b60732f176535e9ee9f80bd0cd",
+    "public/app-shell.css": "9e28e495a43b8b6bc08933f18097695ddde481d700c1eb9219103245bb3d345a",
+    "public/trip-interface.css": "073779b6738a21ab15b943f50ac03820b1cfc3dbb3f7a35ee9f81acbb744d175",
+    "public/navigation-journey.css": "28451a82b3357b499d6d12338b8ec6026924dad10990f6d047a91cb0f87fc6cf",
+    "public/navigation-journey-ui.mjs": "9913c54b15a78b6017c4073bac565732d3f0f1bb8398f7ef3e7835d7c4607527",
+    "public/navigation-progress.mjs": "a88c578f86c4f3a5cfb5cdc553b21531e0bd283873ae07a38dd2dd3067ab571b",
+    "public/route-drafts.mjs": "8a68c63ef6daf54e1ff47853a02dbf83b83fa6c5ce0a554dbb17773598f7c505",
+    "public/sw.js": "da13e818df124b77a0b3563328785e01d48d3a7e04e0c14107a7777f2be32d25",
+    "scripts/mobile-browser-check.mjs": "fa2f69aed98aeedf17822898904aa94c39bf054c3edc17d094f47a065a7b468e"
+  },
+  "checkedAt": "2026-10-04T03:39:38.762Z",
+  "browser": "Chromium touch emulation",
+  "integration": "Deterministic API and device fixtures; no physical device or native bridge claim",
+  "observations": [
+    {
+      "name": "No implicit device permissions",
+      "result": "pass",
+      "evidence": "Opening the mobile shell makes no GPS request, reverse lookup or notification permission prompt."
+    },
+    {
+      "name": "Explicit GPS and address label",
+      "result": "pass",
+      "evidence": "Tapping My location uses a mocked device fix, labels it with a reverse address and shows a GPS dot. Routing retains the exact fix rather than the geocoder entrance."
+    },
+    {
+      "name": "Navigation providers and clipboard fallback",
+      "result": "pass",
+      "evidence": "Confirmed points appear in Google, Apple and Waze handoffs; recalculation and Waze current-location behavior are disclosed. Share falls back to copying the generated Google link."
+    },
+    {
+      "name": "Pins stay outside mobile overlays",
+      "result": "pass",
+      "evidence": "Both A/B pin bounds remain outside the search panel, trip sheet and attribution after repeated collapse/expand transitions; route-ready categories stay hidden."
+    },
+    {
+      "name": "Map GPS preserves the plan",
+      "result": "pass",
+      "evidence": "Centering a second mocked device fix leaves the planned start, provider route and exported origin unchanged; Fit returns both route pins to the visible map."
+    },
+    {
+      "name": "Granted device alerts",
+      "result": "pass",
+      "evidence": "Route completion calls a stubbed service-worker notification only after explicit permission; no real operating-system notification is sent."
+    },
+    {
+      "name": "Local alert tray and explicit permission",
+      "result": "pass",
+      "evidence": "Route completion creates a local alert; opening marks it read. Device permission runs only after Device alerts, clearing removes entries, Escape restores focus."
+    },
+    {
+      "name": "Sample map separation",
+      "result": "pass",
+      "evidence": "Sample planning suppresses precise route geometry, pins and address accessibility labels; a sample itinerary cannot reuse the previous precise map."
+    },
+    {
+      "name": "Late GPS cancellation",
+      "result": "pass",
+      "evidence": "Editing an address cancels the pending GPS selection; a late device callback cannot replace the typed address or call reverse geocoding."
+    },
+    {
+      "name": "Candidate selection cancels GPS",
+      "result": "pass",
+      "evidence": "Selecting a confirmed address while GPS is pending supersedes the location request, including its late callback."
+    },
+    {
+      "name": "Mobile taps and compact panels",
+      "result": "pass",
+      "evidence": "Charging and stay category taps open their content, the sheet collapses/expands, and bottom navigation remains inside 320–530 pixel viewports."
+    },
+    {
+      "name": "Runtime JavaScript",
+      "result": "pass",
+      "evidence": "No uncaught browser exceptions."
+    }
+  ]
+}

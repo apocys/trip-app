@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {createApp} from '../server/app.mjs';
-const evidenceFiles=['public/app.js','public/app-shell.css','public/trip-interface.css','public/navigation-journey.css','public/navigation-journey-ui.mjs','public/navigation-progress.mjs','public/route-drafts.mjs','public/sw.js',import.meta.filename.slice(process.cwd().length+1)];
+const evidenceFiles=['public/map.mjs','public/app.js','public/app-shell.css','public/trip-interface.css','public/navigation-journey.css','public/navigation-journey-ui.mjs','public/navigation-progress.mjs','public/route-drafts.mjs','public/sw.js',import.meta.filename.slice(process.cwd().length+1)];
 const currentSourceHashes=async()=>Object.fromEntries(await Promise.all(evidenceFiles.map(async file=>[file,createHash('sha256').update(await readFile(file)).digest('hex')])));
 const sourceHashes=await currentSourceHashes();
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright');

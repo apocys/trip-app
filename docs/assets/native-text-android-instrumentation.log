@@ -1,0 +1,58 @@
+INSTRUMENTATION_STATUS: check=explicit isolated emulator scenario
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=exact debug-only local fixture selected
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=input targets own visible focused app
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=real tap focuses unsaved address field
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=actual software keyboard remains visible during foreground text change
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=focused input full rectangle clears visible viewport and DOM overlays
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=focused native input clears actual software keyboard
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: phase=font-large
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=font change retains Activity instance
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=font change retains WebView instance
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=font change never reloads page
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=unsaved exact input survives font change
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=actual software keyboard remains visible during foreground text change
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=focused input full rectangle clears visible viewport and DOM overlays
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=focused native input clears actual software keyboard
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=actual native WebView glyph enlarges
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=foreground font change retains web input focus
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: phase=font-normal-background
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=real font setting changes while app is backgrounded
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=font change retains Activity instance
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=font change retains WebView instance
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=font change never reloads page
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=unsaved exact input survives font change
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=focused input full rectangle clears visible viewport and DOM overlays
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=focused native input clears actual software keyboard
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=return restores baseline glyph size without compounding
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: check=return restores baseline native text zoom
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: checks=25
+INSTRUMENTATION_RESULT: result=PASS
+INSTRUMENTATION_RESULT: samples=[{"phase":"baseline","sample":{"native":{"activity":100091880,"webView":94687469,"fontScale":1,"textZoom":100,"webY":128,"webWidth":1080,"webHeight":1389,"decorBottom":2400,"imeVisible":true,"imeBottom":883},"page":{"origin":"https:\/\/127.0.0.1:4446","instance":1791084991347,"value":"TEST ONLY unsaved trip","active":"location-origin","inputFont":16,"width":412,"height":530,"viewportHeight":530.2857055664062,"rect":{"left":52.52381134033203,"top":78.04762268066406,"right":282.6666793823242,"bottom":122.04762268066406,"width":230.1428680419922,"height":44},"fullHeightVisible":true,"glyph":14.095237731933594}}},{"phase":"large","sample":{"native":{"activity":100091880,"webView":94687469,"fontScale":2,"textZoom":175,"webY":128,"webWidth":1080,"webHeight":1389,"decorBottom":2400,"imeVisible":true,"imeBottom":883},"page":{"origin":"https:\/\/127.0.0.1:4446","instance":1791084991347,"value":"TEST ONLY unsaved trip","active":"location-origin","inputFont":28,"width":412,"height":530,"viewportHeight":530.2857055664062,"rect":{"left":52.52381134033203,"top":66.07142639160156,"right":282.6666793823242,"bottom":124.07142639160156,"width":230.1428680419922,"height":58},"fullHeightVisible":true,"glyph":24.380952835083008}}},{"phase":"normal-return","sample":{"native":{"activity":100091880,"webView":94687469,"fontScale":1,"textZoom":100,"webY":128,"webWidth":1080,"webHeight":1389,"decorBottom":2400,"imeVisible":true,"imeBottom":883},"page":{"origin":"https:\/\/127.0.0.1:4446","instance":1791084991347,"value":"TEST ONLY unsaved trip","active":"location-origin","inputFont":16,"width":412,"height":530,"viewportHeight":530.2857055664062,"rect":{"left":52.52381134033203,"top":76.52381134033203,"right":282.6666793823242,"bottom":120.52381134033203,"width":230.1428680419922,"height":44},"fullHeightVisible":true,"glyph":14.095237731933594}}}]
+INSTRUMENTATION_CODE: -1

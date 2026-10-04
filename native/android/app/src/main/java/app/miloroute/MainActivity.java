@@ -22,6 +22,8 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
 import android.provider.Settings;
+import android.util.DisplayMetrics;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
@@ -112,7 +114,20 @@ public final class MainActivity extends Activity {
     @Override public void onConfigurationChanged(Configuration configuration) {
         super.onConfigurationChanged(configuration);
         // Keep the live trip page while its responsive layout and IME insets resize.
+        applyTextSize();
         if (root != null) root.requestApplyInsets();
+    }
+
+    private void applyTextSize() {
+        if (web == null) return;
+        // A native 16sp body reference follows the platform's nonlinear scaling.
+        // CSS receives one absolute zoom; this is not per-font native sp parity.
+        DisplayMetrics metrics = getResources().getDisplayMetrics();
+        float baseline = 16f * metrics.density;
+        float body = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 16f, metrics);
+        float ratio = body / baseline;
+        int percent = Float.isFinite(ratio) && ratio > 0 ? Math.max(1, Math.round(ratio * 100f)) : 100;
+        if (web.getSettings().getTextZoom() != percent) web.getSettings().setTextZoom(percent);
     }
 
     private void createWebView() {
@@ -134,6 +149,7 @@ public final class MainActivity extends Activity {
         settings.setMediaPlaybackRequiresUserGesture(true);
         settings.setSafeBrowsingEnabled(true);
         settings.setUserAgentString(settings.getUserAgentString() + " MilorouteAndroid/1");
+        applyTextSize();
         web.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 if (!request.isForMainFrame()) return !"https".equals(request.getUrl().getScheme());
@@ -563,6 +579,7 @@ public final class MainActivity extends Activity {
     }
     @Override protected void onResume() {
         super.onResume(); foreground = true;
+        applyTextSize();
         if (permissionSuspended && nativePort != null && trustedActive()) {
             permissionSuspended = false;
             try { nativePort.postMessage(new WebMessage("{\"ready\":true}")); } catch (IllegalStateException ignored) { revoke(); }

@@ -1,0 +1,316 @@
+{
+  "testOnly": true,
+  "productionAccepted": false,
+  "scope": "Ordinary iOS WKWebView with isolated local fixture DOM; native system category propagation, real glyph growth and focused unsaved input continuity. Real planner layout, physical iPhone and production remain separate.",
+  "device": "CBB6494F-C43C-4594-B509-2E188ECBAF3E",
+  "systemCategories": [
+    {
+      "category": "accessibility-extra-extra-extra-large",
+      "time": 1791082168987
+    },
+    {
+      "category": "large",
+      "time": 1791082172600
+    }
+  ],
+  "nativePercentage": 311.764706,
+  "glyphRatio": {
+    "width": 2.9528946029642964,
+    "height": 3.05
+  },
+  "baseline": {
+    "testOnly": true,
+    "runId": "a7be7bea-0db2-411a-8843-0169746b75a3",
+    "instance": "9608b698-91c7-40e3-968d-88184502b045",
+    "loadCount": 1,
+    "reason": "input",
+    "time": 1791082166754,
+    "percentage": 100,
+    "glyph": {
+      "width": 77.0234375,
+      "height": 20
+    },
+    "english": {
+      "width": 152.9375,
+      "height": 44,
+      "x": 20,
+      "y": 94
+    },
+    "french": {
+      "width": 235.46875,
+      "height": 44,
+      "x": 20,
+      "y": 150
+    },
+    "icon": {
+      "width": 48,
+      "height": 48,
+      "x": 20,
+      "y": 226
+    },
+    "active": "departure",
+    "value": "Paris unsaved QA",
+    "viewport": {
+      "width": 402,
+      "height": 778,
+      "scale": 1
+    }
+  },
+  "enlarged": {
+    "testOnly": true,
+    "runId": "a7be7bea-0db2-411a-8843-0169746b75a3",
+    "instance": "9608b698-91c7-40e3-968d-88184502b045",
+    "loadCount": 1,
+    "reason": "observation",
+    "time": 1791082169010,
+    "percentage": 311.764706,
+    "glyph": {
+      "width": 227.4420928955078,
+      "height": 61
+    },
+    "english": {
+      "width": 362,
+      "height": 122,
+      "x": 20,
+      "y": 237
+    },
+    "french": {
+      "width": 362,
+      "height": 122,
+      "x": 20,
+      "y": 371
+    },
+    "icon": {
+      "width": 48,
+      "height": 48,
+      "x": 20,
+      "y": 566
+    },
+    "active": "departure",
+    "value": "Paris unsaved QA",
+    "viewport": {
+      "width": 402,
+      "height": 778,
+      "scale": 1
+    }
+  },
+  "restored": {
+    "testOnly": true,
+    "runId": "a7be7bea-0db2-411a-8843-0169746b75a3",
+    "instance": "9608b698-91c7-40e3-968d-88184502b045",
+    "loadCount": 1,
+    "reason": "observation",
+    "time": 1791082173042,
+    "percentage": 100,
+    "glyph": {
+      "width": 77.0234375,
+      "height": 20
+    },
+    "english": {
+      "width": 152.9375,
+      "height": 44,
+      "x": 20,
+      "y": 94
+    },
+    "french": {
+      "width": 235.46875,
+      "height": 44,
+      "x": 20,
+      "y": 150
+    },
+    "icon": {
+      "width": 48,
+      "height": 48,
+      "x": 20,
+      "y": 226
+    },
+    "active": "departure",
+    "value": "Paris unsaved QA",
+    "viewport": {
+      "width": 402,
+      "height": 778,
+      "scale": 1
+    }
+  },
+  "passedUITests": 1,
+  "failedUITests": 0,
+  "sourceManifest": {
+    "scope": "iOS native text source freeze before final isolated runtime",
+    "testOnly": true,
+    "sourceHashes": {
+      "native/ios/Miloroute/TripWebView.swift": "a52045331413710739afedfbdd87f72a2e4137935ace189f11b2c1930c28b204",
+      "native/ios/Miloroute/OriginPolicy.swift": "90006a131416037812d31b82686a365dd8dacaa07306ea099f2d147b9b7111f1",
+      "native/ios/Miloroute/Info.plist": "ce32de4bad4d60803f429ded1163eb74d2c6e52dd88ce31a8ed77bda989983e9",
+      "native/ios/Miloroute/App.swift": "50ee1604192523e7d1d3db19d117c4a8fac638d3d97be5459b75d212a7767a63",
+      "native/ios/Miloroute.xcodeproj/project.pbxproj": "8775336da383213c6768f0185e5fb3de9b8a04df07b4ae119acaf0d9ab081a30",
+      "native/ios/Tests/TextAccessibilityUITests.swift": "0ff24afaa00589b6397919f0435443c35835d848e924be293bfebd9ab33f4418",
+      "native/ios/Tests/text-accessibility-fixture.mjs": "93bd24ad9ed342b048ed5202e72989630802749ec72d63f12908e308bbb6ca23",
+      "native/ios/Tests/text-accessibility-category-feed.mjs": "c6888c5b07489aebe8346b45bed7409149758a19953c16f147ed83b91e57d86f",
+      "native/ios/Tests/check-text-accessibility-runtime.mjs": "7434e6042bb3b29d9f0a21a273d9bd9e59975d7fdfc94f29f1c2fdca52bbd8d4",
+      "tests/ios-text-accessibility.test.mjs": "f6c8a7fa1c9a38b54bd8ddf4e1143b861be72457dbed7fbf727c8240f850642c",
+      "native/ios/Tests/check-ordinary-artifacts.mjs": "55e7807464a07a56c79d526e032046e8ed5967e4a0411f634eeb616a838c367b"
+    },
+    "revision": "98ba853f2a406a86f0af2c40306ed97023182ddb",
+    "dirty": true
+  },
+  "sourceUnchangedAfterAcceptance": true,
+  "builds": {
+    "ordinaryDebug": "passed",
+    "ordinaryRelease": "passed",
+    "ordinaryStaticAnalysis": "passed",
+    "selectedNativeUITest": "passed",
+    "nativeJSRegressionTests": 19,
+    "swiftOriginPolicy": "passed"
+  },
+  "ordinaryArtifactAudit": {
+    "scope": "Default ordinary simulator artifacts; all Mach-O images inspected, including debug dylibs",
+    "artifacts": [
+      {
+        "directory": "work/ios-text-accessibility/build/Build/Products/Debug-iphonesimulator/Miloroute.app",
+        "bundleIdentifier": "com.apocys.miloroute",
+        "origin": "",
+        "boundDomains": [
+          ""
+        ],
+        "codeImages": [
+          {
+            "file": "Miloroute",
+            "sha256": "af4e992e2f4303dc9f039282b97ee6a3dc32de3b40b9969776d19d70cf072b2a",
+            "architectures": "x86_64 arm64",
+            "qaMarkersAbsent": true
+          },
+          {
+            "file": "Miloroute.debug.dylib",
+            "sha256": "09626a4d29205ceacf9d422ed86f98066dd8ef2028889e2290866a50b705b60b",
+            "architectures": "x86_64 arm64",
+            "qaMarkersAbsent": true
+          },
+          {
+            "file": "__preview.dylib",
+            "sha256": "01ed0d8e94a5265b9405ed874b09a258a302a1d0ee55d44255117bff14874cce",
+            "architectures": "x86_64 arm64",
+            "qaMarkersAbsent": true
+          }
+        ]
+      },
+      {
+        "directory": "work/ios-text-accessibility/release-build/Build/Products/Release-iphonesimulator/Miloroute.app",
+        "bundleIdentifier": "com.apocys.miloroute",
+        "origin": "",
+        "boundDomains": [
+          ""
+        ],
+        "codeImages": [
+          {
+            "file": "Miloroute",
+            "sha256": "be7a731f98c88a0243507999803d3c3f25419cf77036d726f0b92bc30bc6deb8",
+            "architectures": "x86_64 arm64",
+            "qaMarkersAbsent": true
+          }
+        ]
+      }
+    ]
+  },
+  "runtimeBinaryIdentity": {
+    "Miloroute": "af4e992e2f4303dc9f039282b97ee6a3dc32de3b40b9969776d19d70cf072b2a",
+    "Miloroute.debug.dylib": "f358c86e6c8807e2631bc33f162032aedda2cf2051fea63cf799b0b119976ed3",
+    "__preview.dylib": "01ed0d8e94a5265b9405ed874b09a258a302a1d0ee55d44255117bff14874cce"
+  },
+  "runtimeBuildInfo": {
+    "CFBundleName": "Miloroute",
+    "DTSDKName": "iphonesimulator26.5",
+    "DTXcode": "2660",
+    "WKAppBoundDomains": [
+      "127.0.0.1"
+    ],
+    "CFBundleIcons~ipad": {
+      "CFBundlePrimaryIcon": {
+        "CFBundleIconFiles": [
+          "AppIcon60x60",
+          "AppIcon76x76"
+        ],
+        "CFBundleIconName": "AppIcon"
+      }
+    },
+    "DTSDKBuild": "23F81a",
+    "CFBundleDevelopmentRegion": "en",
+    "CFBundleVersion": "1",
+    "BuildMachineOSBuild": "25D2128",
+    "DTPlatformName": "iphonesimulator",
+    "CFBundlePackageType": "APPL",
+    "CFBundleShortVersionString": "0.2.0",
+    "CFBundleSupportedPlatforms": [
+      "iPhoneSimulator"
+    ],
+    "UILaunchScreen": {
+      "UIColorName": ""
+    },
+    "CFBundleInfoDictionaryVersion": "6.0",
+    "CFBundleExecutable": "Miloroute",
+    "DTCompiler": "com.apple.compilers.llvm.clang.1_0",
+    "UISupportedInterfaceOrientations~ipad": [
+      "UIInterfaceOrientationPortrait",
+      "UIInterfaceOrientationPortraitUpsideDown",
+      "UIInterfaceOrientationLandscapeLeft",
+      "UIInterfaceOrientationLandscapeRight"
+    ],
+    "MinimumOSVersion": "16.4",
+    "CFBundleIdentifier": "com.apocys.miloroute",
+    "MilorouteAppOrigin": "https://127.0.0.1:4459",
+    "DTPlatformVersion": "26.5",
+    "DTXcodeBuild": "17F113",
+    "CFBundleDisplayName": "Miloroute",
+    "CFBundleIcons": {
+      "CFBundlePrimaryIcon": {
+        "CFBundleIconFiles": [
+          "AppIcon60x60"
+        ],
+        "CFBundleIconName": "AppIcon"
+      }
+    },
+    "LSRequiresIPhoneOS": true,
+    "UIApplicationSceneManifest": {
+      "UIApplicationSupportsMultipleScenes": false
+    },
+    "UIDeviceFamily": [
+      1,
+      2
+    ],
+    "UISupportedInterfaceOrientations": [
+      "UIInterfaceOrientationPortrait",
+      "UIInterfaceOrientationLandscapeLeft",
+      "UIInterfaceOrientationLandscapeRight"
+    ],
+    "DTPlatformBuild": "23F81a",
+    "NSLocationWhenInUseUsageDescription": "Set your departure or follow your journey after you tap a location button. Your location is never tracked in the background."
+  },
+  "rejectedRun": {
+    "path": "work/ios-text-accessibility/final-runtime-result.xcresult",
+    "reason": "Previous still-open fixture document sent telemetry to reused loopback port; feeder acted before new test baseline. Corrected with per-run token and final isolated run passed. No production source defect inferred."
+  },
+  "limitations": [
+    "Small local fixture DOM, not served planner",
+    "Simulator and unsigned build, not physical or App Store acceptance",
+    "First-use keyboard onboarding overlay appears in screenshots; focus/keyboard session continuity is verified, full keypad visibility is separate",
+    "Largest and default system categories exercised; per-app overrides, smaller categories and VoiceOver need separate acceptance"
+  ],
+  "cleanup": {
+    "ownedSimulator": "CBB6494F-C43C-4594-B509-2E188ECBAF3E",
+    "ownedDeleted": true,
+    "originalSimulator": {
+      "lastBootedAt": "2026-10-03T13:14:04Z",
+      "dataPath": "/Users/apocys/Library/Developer/CoreSimulator/Devices/40B9F7AD-32AB-43F2-8097-F90978B2BC87/data",
+      "dataPathSize": 6880456704,
+      "logPath": "/Users/apocys/Library/Logs/CoreSimulator/40B9F7AD-32AB-43F2-8097-F90978B2BC87",
+      "udid": "40B9F7AD-32AB-43F2-8097-F90978B2BC87",
+      "isAvailable": true,
+      "logPathSize": 643072,
+      "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17",
+      "state": "Booted",
+      "name": "iPhone 17"
+    },
+    "originalPreserved": true,
+    "ownedFixtureStopped": true,
+    "restoredCategoryBeforeDeletion": "large"
+  }
+}

@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto';
 import {createApp} from '../server/app.mjs';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright');
 const output=path.resolve(process.env.QA_OUTPUT_DIR??'work/qa-mobile-fields');await mkdir(output,{recursive:true});
-const files=['public/app-shell.css','public/index.html','public/app.js','public/mobile-field-focus.mjs','public/live-planner.css','scripts/mobile-field-layout-browser-check.mjs'];
+const files=['public/map.mjs','public/app-shell.css','public/index.html','public/app.js','public/mobile-field-focus.mjs','public/live-planner.css','scripts/mobile-field-layout-browser-check.mjs'];
 const hashes=async()=>Object.fromEntries(await Promise.all(files.map(async file=>[file,createHash('sha256').update(await readFile(file)).digest('hex')]))),sourceHashes=await hashes();
 const server=createApp({env:{},placesProvider:async()=>[]});await new Promise(resolve=>server.listen(0,'127.0.0.1',()=>resolve(undefined)));const base=`http://127.0.0.1:${/** @type {import('node:net').AddressInfo} */(server.address()).port}`;
 const browser=await chromium.launch({headless:true}),context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'}),page=await context.newPage();

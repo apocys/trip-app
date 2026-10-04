@@ -14,7 +14,7 @@
     {"name":"timeline", "script":"trip-timeline", "report":"trip-timeline-verification.json", "minimumChecks":9},
     {"name":"interface", "script":"trip-interface", "report":"trip-interface-report.json", "minimumChecks":8},
     {"name":"navigation", "script":"navigation-phone", "report":"navigation-phone-browser-report.json", "minimumChecks":10},
-    {"name":"navigation-accessibility", "script":"navigation-accessibility", "report":"navigation-accessibility-report.json", "minimumChecks":17},
+    {"name":"navigation-accessibility", "script":"navigation-accessibility", "report":"navigation-accessibility-report.json", "minimumChecks":35},
     {"name":"gps", "script":"gps", "report":"gps-browser-report.json", "minimumChecks":7},
     {"name":"updates", "script":"app-updates", "report":"app-updates-verification.json", "minimumChecks":10}
   ],

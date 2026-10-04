@@ -1,0 +1,65 @@
+{
+  "productionAccepted": false,
+  "sourceRevision": "98ba853f2a406a86f0af2c40306ed97023182ddb",
+  "dirty": true,
+  "retainedUnchanged": [
+    {
+      "original": "work/native-text-mobile/mobile-browser-report.json",
+      "retained": "docs/assets/native-text-mobile-verification.json",
+      "sha256": "631a470f10a0f6edf340f2f71460f912101617178f60a01800479c2cd0f37d65",
+      "scope": "12 controlled mobile browser groups"
+    },
+    {
+      "original": "work/native-text-stops/stops-browser-report.json",
+      "retained": "docs/assets/native-text-stops-verification.json",
+      "sha256": "dc7f970925d157791b99483878afc8c318d9c4f40900047090d64c9bd80a1cee",
+      "scope": "15 controlled selected-stop browser groups"
+    },
+    {
+      "original": "work/native-text-replay/driving-browser-report.json",
+      "retained": "docs/assets/native-text-replay-verification.json",
+      "sha256": "1e01af465eeb340546ee313ff61d39160de64d95a458c97b116b70483936243a",
+      "scope": "12 controlled driving-replay browser groups"
+    },
+    {
+      "original": "work/native-text-fields/mobile-field-report.json",
+      "retained": "docs/assets/native-text-fields-verification.json",
+      "sha256": "01053b594beee486b7a45c5edad62eefdfc6a7b595c1579eb78f8d508cad0fb9",
+      "scope": "3 resized/coarse-pointer field groups, not OS keyboard"
+    },
+    {
+      "original": "work/large-text-shell-badge-final/navigation-accessibility-report.json",
+      "retained": "docs/assets/native-text-shell-stage-verification.json",
+      "sha256": "503b129906b4c8993bb955c474c9c9f5e160ede485f910b2b5225dbbeade1062",
+      "scope": "35 source-bound browser groups before worker cache-version increment; use full gate for final-source acceptance"
+    },
+    {
+      "original": ".omx/state/large-text-shell/ralph-progress.json",
+      "retained": "docs/assets/native-text-shell-visual-verdict.json",
+      "sha256": "40e9025f00fc59af215d689157fbb9584c6e880ed9fb50c6d011df15678d3c6b",
+      "scope": "Scoped enlarged planner shell visual evidence"
+    },
+    {
+      "original": "work/large-text-shell-badge-final/navigation-accessibility-fr-customize-320-311.764706-chrome.png",
+      "retained": "docs/assets/native-text-shell-largest-fr.png",
+      "sha256": "c6d70f7dbacf1ae3c558215c072b4c690bd4ba977f4b8c6180bdb8b60af25639",
+      "scope": "Scoped enlarged planner shell visual evidence"
+    },
+    {
+      "original": "work/large-text-shell-badge-final/navigation-accessibility-fr-customize-320-311.764706-confirm.png",
+      "retained": "docs/assets/native-text-shell-confirm-fr.png",
+      "sha256": "ad9bf56befa8164ecef25ed9be66564275938bb299506d8545629b754c5759aa",
+      "scope": "Scoped enlarged planner shell visual evidence"
+    },
+    {
+      "original": "work/large-text-shell-badge-final/navigation-accessibility-fr-312-focused-transition.png",
+      "retained": "docs/assets/native-text-shell-focused-transition.png",
+      "sha256": "025004597c4c59838881df6a2b598a9bea36eedb1ef86934678c1836147d4163",
+      "scope": "Scoped enlarged planner shell visual evidence"
+    }
+  ],
+  "android": "native-text-android-verification.json",
+  "ios": "native-text-ios-verification.json",
+  "cleanup": "native-text-device-cleanup.json",
+  "scope": "Android initial planner, iOS isolated WKWebView fixture, Chromium selected-road shell; separate evidence scopes, no supplier or signed physical acceptance"
+}

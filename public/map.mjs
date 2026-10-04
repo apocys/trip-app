@@ -648,13 +648,52 @@ export function createRouteMap(container, options = {}) {
     container.querySelector('[data-map="fit"]').setAttribute('aria-label', label('mapFit'));
     updateStatus();
   }
+  // Text-only native scaling changes furniture heights without changing the
+  // viewport width. Measure the existing shell instead of reserving 58/65px.
+  function measureShell() {
+    const shell=document.documentElement;
+    if(!shell?.style||typeof document.createRange!=='function')return;
+    const measure=selector=>document.querySelector(selector)?.getBoundingClientRect().height??0;
+    const set=(name,value)=>{const next=`${Math.ceil(value)}px`;if(shell.style.getPropertyValue(name)!==next)shell.style.setProperty(name,next);};
+    set('--app-header-height',measure('.site-header'));
+    set('--app-nav-height',measure('.bottom-nav'));
+    set('--app-sheet-handle-height',measure('#sheet-toggle'));
+    const title=document.querySelector('#sheet-title');
+    if(title){
+      const range=document.createRange();range.selectNodeContents(title);
+      const lineHeight=Math.max(0,...Array.from(range.getClientRects(),box=>box.height));
+      // Detect actual glyph growth, including WebKit's text-size-adjust where
+      // computed font-size can still report the unadjusted CSS value.
+      const large=lineHeight>=22?'true':'false';
+      if(shell.dataset.largeText!==large){
+        const previous=shell.dataset.largeText;
+        const focused=document.activeElement;
+        shell.dataset.largeText=large;
+        const workspace=document.querySelector('.workspace');
+        if(previous==='true'&&large==='false'&&workspace)workspace.scrollTo({top:0,left:0,behavior:'instant'});
+        // A real focused address must stay visible when its overlay becomes
+        // document flow. Preserve the same field, focus and value; reveal it
+        // only after that layout transition, never on each map fit/pan.
+        if(focused?.matches?.('.journey-panel input,.journey-panel select,.journey-panel textarea')){
+          requestAnimationFrame(()=>{if(!destroyed&&focused.isConnected&&document.activeElement===focused)focused.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});});
+        }
+      }
+    }
+    const attributionHeight=measure('.route-map__attribution');
+    set('--map-attribution-height',attributionHeight);
+    set('--large-map-height',Math.max(220,measure('.route-map__status')+attributionHeight+measure('.map-category-bar')+244));
+  }
   function fit(force=false,discoveryPoints=null,minZoom=MIN_ZOOM) {
+    measureShell();
     if(driving.active&&!force){schedule();return;}
     const discoveryFit=discoveries.find(item=>item.id===focusedDiscoveryId);
     const stopFit=!pickTarget&&stops.find(item=>item.stopId===focusedStopId);
     const points = (active?(discoveryPoints??(stopFit?[stopFit.coordinates]:!pickTarget&&discoveries.length?(discoveryFit?[discoveryFit.coordinates]:discoveries.map(item=>item.coordinates)):[origin?.coordinates, ...stops.map(point=>point.coordinates), destination?.coordinates, ...routes.flatMap(route => route.geometry?.type === 'LineString' ? route.geometry.coordinates : [])])):[]).filter(validCoordinates);
     const rect=viewport.getBoundingClientRect();
     const overlays=[...document.querySelectorAll('.journey-sidebar,.journey-panel,.journey-content,.bottom-nav')].filter(node=>!/** @type {HTMLElement} */(node).hidden).map(node=>node.getBoundingClientRect());
+    if(document.documentElement?.dataset?.largeText==='true'){
+      document.querySelectorAll('.route-map__status,.route-map__attribution,.map-category-bar').forEach(node=>overlays.push(node.getBoundingClientRect()));
+    }
     const insets=safeMapInsets(rect,overlays);
     const layoutHost=container.closest?.('.workspace')??container;
     /** @type {HTMLElement} */(layoutHost).style?.setProperty?.('--map-safe-top',`${insets.top}px`);
@@ -743,7 +782,7 @@ export function createRouteMap(container, options = {}) {
   // Bottom-sheet max-height animates after the click's animation frame. Its
   // actual size, rather than the requested state, determines the safe window.
   const overlayObserver=new ResizeObserver(()=>fit());
-  document.querySelectorAll('.journey-panel,.journey-content,.bottom-nav').forEach(node=>overlayObserver.observe(node));
+  document.querySelectorAll('.site-header,.journey-panel,.journey-content,.bottom-nav,#sheet-toggle,.route-map__status,.route-map__attribution,.map-category-bar').forEach(node=>overlayObserver.observe(node));
   schedule();
   return {
     refreshLabels:()=>schedule(),

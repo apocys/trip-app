@@ -1,0 +1,23 @@
+{
+  "checkedAt": "2026-10-04T03:40:27.594Z",
+  "scope": "Only owned emulator5560/AVD miloroute_text_20261004 and disposable iOS fixture; original virtual/physical devices and signing materials preserved",
+  "nativeRuntimeCleanup": {
+    "fontRestored": true,
+    "appRemoved": true,
+    "reverseRemoved": true,
+    "privateFixtureMaterialRemoved": true,
+    "errors": []
+  },
+  "ownedEmulatorAbsent": true,
+  "ownedAVDDeleted": true,
+  "remainingAVDNames": [
+    "remember_review_20260930",
+    "signal"
+  ],
+  "originalIOSSimulator": {
+    "udid": "40B9F7AD-32AB-43F2-8097-F90978B2BC87",
+    "name": "iPhone 17",
+    "state": "Booted"
+  },
+  "physicalAndroidDevicesObserved": []
+}

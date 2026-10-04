@@ -1,0 +1,56 @@
+{
+  "checkedAt": "2026-10-04T02:57:13.145Z",
+  "scope": "Actual ordinary unconfigured local debug and unsigned release APKs; packaged manifest, resources, all DEX. Not a signed production artifact.",
+  "artifacts": [
+    {
+      "apk": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/android-build/debug/miloroute-debug.apk",
+      "mode": "local-debug",
+      "productionSigned": false,
+      "serviceOrigin": null,
+      "configured": false,
+      "fixtureCA": false,
+      "instrumentation": false,
+      "keyboardInstrumentation": false,
+      "minSdk": 26,
+      "targetSdk": 36,
+      "versionCode": 1,
+      "versionName": "0.1.0",
+      "sha256": "97ad83bbc9f282a88818c67264469ecee0078acadb32a36872ca78077400a5c4",
+      "manifestSha256": "e7aa59068cb8229869b0a536ad2626abea955ee2bc133744ffbfdd6442808f60",
+      "fixtureResourcesAbsent": true,
+      "qaInstrumentationAbsent": true,
+      "dex": [
+        {
+          "file": "classes.dex",
+          "sha256": "7aed92a80239c7d72be7bc6b5d87de2e114e507fe4fd5b52144525846a899d9f",
+          "qaMarkersAbsent": true
+        }
+      ]
+    },
+    {
+      "apk": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/android-build/release/miloroute-release-unsigned.apk",
+      "mode": "unsigned-release",
+      "productionSigned": false,
+      "serviceOrigin": null,
+      "configured": false,
+      "fixtureCA": false,
+      "instrumentation": false,
+      "keyboardInstrumentation": false,
+      "minSdk": 26,
+      "targetSdk": 36,
+      "versionCode": 1,
+      "versionName": "0.1.0",
+      "sha256": "304beeac08a37f35837015596126df9ea53d36bbd6c93c3dffe832323ddf9222",
+      "manifestSha256": "b0e3ce1a5730d6951b15e636499547adb8564e3a8e3a14b0ca3bc93d830fe521",
+      "fixtureResourcesAbsent": true,
+      "qaInstrumentationAbsent": true,
+      "dex": [
+        {
+          "file": "classes.dex",
+          "sha256": "9846f13af0765d88c86cf8a6a814a50ab0bdeb9de6bea869c0455455611f9cd5",
+          "qaMarkersAbsent": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "score": 93,
+  "threshold": 90,
+  "threshold_passed": true,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Enlarged mobile text intentionally uses a compact brand glyph and one vertical scroll surface.",
+    "The scalable unread count now sits beside the bell, with a natural target size; ordinary notification layout stays unchanged."
+  ],
+  "suggestions": [
+    "Retain independent space for graphic icons and scalable count text.",
+    "Continue physical planned-trip and whole-product native acceptance separately."
+  ],
+  "reasoning": "Measured badge/glyph bounds now remain fully inside the notification action, with 4px separation from the bell, while all 35 served shell/navigation groups retain their previous geometry and continuity checks.",
+  "next_actions": [
+    "Root final native rerun and full release gate."
+  ],
+  "reference": "docs/assets/navigation-accessibility-stage-fr-320.png",
+  "generated": "work/large-text-shell-badge-final/navigation-accessibility-fr-customize-320-311.764706-notification.png",
+  "checks": 35,
+  "duration_ms": 117456,
+  "source_receipt": "work/large-text-shell-badge-final/navigation-accessibility-report.json"
+}

@@ -24,6 +24,8 @@ The enlarged full-page stress view also exposed crowded bottom-navigation labels
 
 ## Next native acceptance
 
+**Follow-up delivered:** [Native text-size continuity](NATIVE-TEXT-ACCESSIBILITY.md) implements the intentional policies and records genuine Android/iOS local measurements. The source-absence observations below describe the earlier v129 stage. Signed physical and full-product acceptance remain separate.
+
 Source inspection found no explicit shell text-size policy. Android handles rotation/screen/keyboard changes but omits `fontScale`; its WebView creation and configuration callbacks do not explicitly set text zoom. iOS `updateUIView` is empty and no Dynamic Type propagation is implemented. **Code absence alone does not establish what a platform-default WebView renders.**
 
 R16/R25 must test system text-size changes with an unsaved trip open, in foreground/background, without losing inputs or advancing stops. Android documents that font-size configuration changes can recreate an Activity and clear transient state; either preserve state across recreation or deliberately handle the change and update the embedded WebView. [Android configuration lifecycle](https://developer.android.com/guide/topics/resources/runtime-changes), [WebSettings text zoom](https://developer.android.com/reference/android/webkit/WebSettings#setTextZoom(int)). Verify current platform defaults before setting zoom to avoid double scaling. A linear font-scale percentage is not evidence of [Android14’s nonlinear native text behavior](https://developer.android.com/about/versions/14/features#non-linear-font-scaling).

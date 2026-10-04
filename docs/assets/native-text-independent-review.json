@@ -1,0 +1,17 @@
+{
+  "scope": "Read-only independent review of native Android/iOS text policy, lifecycle, trust boundaries and QA exclusion before final public freeze",
+  "reviewedOn": "2026-10-04",
+  "confirmedBlockers": [],
+  "targetedJavaScriptTests": {"passed": 4, "failed": 0},
+  "findings": [
+    "Android applies one absolute text zoom on creation, configuration change and foreground return; recorded native runtime preserves Activity/WebView/document and input.",
+    "iOS uses structured arguments, native URL trust and exact-origin/main-frame script checks; its synchronous update replaces the percentage without compounding. No confirmed stale-scale race.",
+    "QA code remains behind explicit debug instrumentation or separate UI-test targets; ordinary artifact receipts exclude QA trust and markers."
+  ],
+  "requiredFollowUp": [
+    "Rerun source-bound Android runtime after final public source freeze.",
+    "Actual planner acceptance in native WKWebView; current iOS runtime uses a small fixture DOM.",
+    "Rapid/smaller/per-app category changes, physical signed devices, screen readers and full keyboard visibility."
+  ],
+  "productionAccepted": false
+}

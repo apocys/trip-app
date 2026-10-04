@@ -177,11 +177,12 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 
 ### R16 — Verify signed physical phones across lifecycle and fold states
 
-- **Priority:** P0 · mobile release. **Status:** approved; acceptance open.
+- **Priority:** P0 · mobile release. **Status:** [native text-size continuity implemented](NATIVE-TEXT-ACCESSIBILITY.md); signed physical acceptance open.
 - **Finding:** Outer-screen Z Fold debug keyboard evidence and simulator acceptance are useful but do not establish the signed release, inner display, physical iOS or real background behavior.
 - **Proposed work:** Define an Android/iOS device matrix: fold/unfold, rotation, IME/decimal, font scaling, denied/approximate GPS, process death/resume, notifications/Doze, share receipt, update and offline lifecycle on configured HTTPS.
 - **Acceptance:** Record exact signed artifact/source/origin and physical results. Validate GPS collection and permission recovery separately from map rendering. No emulator/browser pass is relabelled as physical store readiness.
 - **Evidence:** [Physical Android checkpoint](ANDROID-KEYBOARD.md); [native gates](NATIVE.md); [mobile scope](MOBILE.md); [editing matrix](MOBILE-EDITING.md).
+- **Text-size follow-up, 4 October:** A genuine Android system-font change reproduced Activity/WebView recreation and lost unsaved input. Explicit configuration handling and a platform-resolved body reference now preserve the live document through enlargement and background return. Genuine iOS Dynamic Type propagation preserves a focused unsaved document in an isolated WKWebView fixture. Ordinary artifacts exclude QA code/trust. These local checks do not close signed physical, actual iOS planner, fold/density, per-app categories, keyboard or process-death acceptance.
 
 ### R17 — Navigate to the next stop and preserve trip continuity
 
@@ -257,8 +258,10 @@ Owner roles are proposed: product/UX for R02–03/R12–15/R24–25; domain/prov
 - **Evidence:** [Brand and rights](BRAND.md); [search motion/update behavior](APP-UPDATES.md); public/trip-source-preparation-ui.mjs:134; [mobile editing](MOBILE-EDITING.md).
 
 - **Navigation follow-up implemented, 4 October:** [Full navigation actions](NAVIGATION-ACCESSIBILITY.md) repairs the short-phone clipping with a full-width primary row, reserved sheet space and wrapped mode labels. Seventeen served checks measure entire rectangles, five hit points and actual 18→36px browser glyph enlargement in EN/FR Easy/Customize at 320/390×730. All four selected map-app layouts, inline Reached, Cancel/Confirm/Undo and Escape are covered. This closes that browser navigation slice only; enlarged **system** text, desktop browser zoom, screen readers, whole-product rendering, 701/800px boundaries and physical fold/keyboard acceptance remain open.
-- **Native text-size continuity:** Verify platform defaults before adding explicit scaling. Android omits `fontScale` handling and has no app-level Activity state-restoration path; system font changes risk losing an unsaved page. iOS has no explicit Dynamic Type propagation into WKWebView. Establish an intentional scaling policy with same-trip/input preservation, full control visibility and keyboard/map clearance on exact signed artifacts. Linear Android text zoom and iOS page zoom must not be labelled native nonlinear/text-only parity.
+- **Native text-size continuity implemented, 4 October:** [Measured native policies](NATIVE-TEXT-ACCESSIBILITY.md) now preserve the live document and unsaved input. Android already enlarged platform-default WebViews but recreated them; its fixed policy uses a native 16sp body reference, producing 175% at the tested nonlinear 2.0 setting. iOS propagates Dynamic Type through absolute text-only adjustment, with genuine 311.764706% fixture glyphs and focus continuity. Neither one body-relative factor establishes every native text-style curve. Signed real-planner control visibility, keyboard/map clearance, smaller/per-app settings and screen readers remain acceptance work.
 - **Remaining enlarged-page findings:** The 320px browser stress view exposes crowded bottom-navigation labels and a long map-attribution line. Verify readable wrapping and full touch access alongside header actions, address alternatives and source details; navigation-dialog acceptance must not hide these whole-page gaps.
+
+- **Enlarged-shell follow-up, 4 October:** [Adaptive shell](LARGE-TEXT-SHELL.md) retains scalable labels, measured map/chrome spacing, a single touch-scroll flow and the same focused address through planned-route reflow. Thirty-five browser groups cover EN/FR Easy/Customize and 175/200/311.764706% glyph enlargement, all navigation choices, confirmation/Undo and notification badge bounds. This closes the bounded shell regressions; supplier/profile screens, real native selected-trip keyboard flows, screen readers, fold states and uncoached traveller acceptance remain open.
 
 ### R26 — Expand long-trip optimizer coverage deliberately
 
