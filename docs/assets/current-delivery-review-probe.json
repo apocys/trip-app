@@ -1,0 +1,147 @@
+{
+  "binding": {
+    "settings": {
+      "departureDate": "2026-10-06",
+      "vehicle": {
+        "kind": "petrol",
+        "consumptionMilliUnitsPer100Km": 6000
+      }
+    },
+    "schedule": {
+      "departureTime": "10:00",
+      "timeZone": "Europe/Paris"
+    },
+    "energyDraft": {
+      "vehicle": {
+        "kind": "petrol",
+        "consumptionMilliUnitsPer100Km": 6000
+      }
+    },
+    "mealsPolicy": {
+      "version": 1,
+      "minimumMinutes": 30,
+      "lunch": {
+        "mode": "suggest",
+        "start": "12:00",
+        "end": "14:00"
+      },
+      "dinner": {
+        "mode": "suggest",
+        "start": "19:00",
+        "end": "21:00"
+      }
+    },
+    "options": {
+      "energy": false,
+      "meals": true
+    }
+  },
+  "guards": [
+    {
+      "path": "/api/fuel-purchase-plan",
+      "input": {
+        "quoteToken": "<issued-synthetic-road-token>",
+        "routeIds": [
+          "test-only-road"
+        ],
+        "vehicle": {
+          "kind": "petrol",
+          "consumptionMilliUnitsPer100Km": 6000
+        }
+      },
+      "accepted": true
+    },
+    {
+      "path": "/api/fuel-purchase-plan",
+      "input": {
+        "quoteToken": "<issued-synthetic-road-token>",
+        "routeIds": [
+          "test-only-road"
+        ],
+        "vehicle": {
+          "kind": "petrol",
+          "consumptionMilliUnitsPer100Km": 9000
+        }
+      },
+      "accepted": true
+    },
+    {
+      "path": "/api/meal-corridor/search",
+      "input": {
+        "quoteToken": "<issued-synthetic-road-token>",
+        "routeId": "test-only-road",
+        "context": {
+          "departureDate": "2026-10-06",
+          "schedule": {
+            "departureTime": "10:00",
+            "timeZone": "Europe/Paris"
+          },
+          "mealPreferences": {
+            "version": 1,
+            "minimumMinutes": 30,
+            "lunch": {
+              "mode": "suggest",
+              "start": "12:00",
+              "end": "14:00"
+            },
+            "dinner": {
+              "mode": "suggest",
+              "start": "19:00",
+              "end": "21:00"
+            }
+          }
+        }
+      },
+      "accepted": true
+    },
+    {
+      "path": "/api/meal-corridor/search",
+      "input": {
+        "quoteToken": "<issued-synthetic-road-token>",
+        "routeId": "test-only-road",
+        "context": {
+          "departureDate": "2026-10-07",
+          "schedule": {
+            "departureTime": "10:00",
+            "timeZone": "Europe/Paris"
+          },
+          "mealPreferences": {
+            "version": 1,
+            "minimumMinutes": 30,
+            "lunch": {
+              "mode": "suggest",
+              "start": "12:00",
+              "end": "14:00"
+            },
+            "dinner": {
+              "mode": "suggest",
+              "start": "19:00",
+              "end": "21:00"
+            }
+          }
+        }
+      },
+      "accepted": false,
+      "code": "PLANNING_OPERATION",
+      "status": 400
+    }
+  ],
+  "health": {
+    "apiLimit": 1,
+    "statuses": [
+      200,
+      200,
+      200
+    ],
+    "ledgerStatusReads": 3,
+    "ordinaryApiControlStatuses": [
+      200,
+      429
+    ]
+  },
+  "boundaries": [
+    "Binding guard acceptance only; partial guard inputs do not constitute complete downstream fuel/meal schemas. No downstream plan publication or provider/pricing acceptance claimed.",
+    "Actual local HTTP with injected ledger status counter; no filesystem ledger contention or load effect measured.",
+    "No supplier calls, credentials, physical device or deployment. Generated opaque tokens redacted from output."
+  ]
+}

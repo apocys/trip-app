@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "scope": "read-only current-delivery review",
+  "reviewedRevision": "9f61f5594fe54af67f0e2701d028187d5cb5b1bc",
+  "checkedAt": "2026-10-04T19:24:17.286168+00:00",
+  "releaseReceipt": "docs/assets/meal-pacing-release-verification.json",
+  "releaseReceiptSha256": "7d2cff930ee7bb5a5e4c028d6252b316778cb90e5a66d0f17ffc420cdc4d3cea",
+  "executableFingerprintsChecked": 600,
+  "mismatches": [],
+  "status": "pass",
+  "freshFullGateRun": false,
+  "freshBrowserRun": false,
+  "freshPhysicalDeviceRun": false,
+  "authenticProviderRun": false,
+  "productionDeployment": false,
+  "freshChecks": {
+    "lint": {
+      "command": "node scripts/check.mjs",
+      "exitCode": 0,
+      "files": 475
+    },
+    "typecheck": {
+      "command": "node scripts/typecheck.mjs",
+      "exitCode": 0,
+      "projects": [
+        "jsconfig.json",
+        "jsconfig.sw.json"
+      ],
+      "compiler": "/opt/homebrew/lib/node_modules/openclaw/node_modules/typescript/lib/tsc.js",
+      "typeRoots": "/opt/homebrew/lib/node_modules/openclaw/node_modules/@types"
+    },
+    "boundedDiagnostic": {
+      "receipt": "docs/assets/current-delivery-review-probe-receipt.json",
+      "exitCode": 0,
+      "parentReplayExitCode": 0,
+      "supplierCalls": 0
+    }
+  }
+}

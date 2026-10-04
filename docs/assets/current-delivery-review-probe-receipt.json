@@ -1,0 +1,14 @@
+{
+  "head": "9f61f5594fe54af67f0e2701d028187d5cb5b1bc",
+  "command": "node work/current-delivery-review/technical-binding-health-probe.mjs > work/current-delivery-review/technical-binding-health-probe.raw.log 2>&1",
+  "exit": 0,
+  "hashes": {
+    "work/current-delivery-review/technical-binding-health-probe.mjs": "62cbbf186e536e812e7d318811adf8a5eb5295b105c7c43d941a85f17d527583",
+    "work/current-delivery-review/technical-binding-health-probe.raw.log": "9fa73bfa96c0c5051f06804a1c1cc1700c4ac78650d3153e5f873d06015ba682",
+    "work/current-delivery-review/technical-binding-health-probe.json": "9fa73bfa96c0c5051f06804a1c1cc1700c4ac78650d3153e5f873d06015ba682",
+    "server/app.mjs": "1487e7d65378922afe582eaa222e3b4d92505e7be3571dd7ed7954bea58dae6d",
+    "server/live-trip.mjs": "aab420bc2c9944556932b813fd58971abc6785197be7176f04dfadde2a2abe12",
+    "server/planning-operations.mjs": "b57a9ae9e9b3730f0b655691017582dc1cc05c57dfe862eb5c91dcc85cef3843",
+    "server/provider-budget.mjs": "0a5a26b22247c365a7b74ef95632f61ef2d7ddb567d46a280cf58f6573fc46ae"
+  }
+}

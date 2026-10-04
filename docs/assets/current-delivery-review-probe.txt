@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {createApp} from '../../server/app.mjs';
+import {createLiveTripServices} from '../../server/live-trip.mjs';
+import {createPlanningOperations} from '../../server/planning-operations.mjs';
+import {ROUTE_SOURCE} from '../../server/geography.mjs';
+import {defaultMealPreferences} from '../../public/meal-agenda.mjs';
+const now=()=>Date.parse('2026-10-06T08:00:00Z');let ledgerReads=0;
+const forbidden=async()=>{throw Error('Unexpected supplier call');};
+const budget={reserve:forbidden,status:async()=>{ledgerReads++;return {enabled:false,providers:{}};}};
+const live=createLiveTripServices({env:{},now,budget});
+const request={origin:{label:'TEST ONLY A',coordinates:[2.35,48.85]},destination:{label:'TEST ONLY B',coordinates:[4.83,45.76]},waypoints:[]};
+const registered=live.register({status:'ready',dataMode:'provider-reference',providerMode:'reference',source:ROUTE_SOURCE,fetchedAt:new Date(now()).toISOString(),...request,routes:[{id:'test-only-road',distanceMeters:100000,durationSeconds:3600,legs:[{distanceMeters:100000,durationSeconds:3600}],geometry:{type:'LineString',coordinates:[request.origin.coordinates,request.destination.coordinates]}}]},request);
+const binding={settings:{departureDate:'2026-10-06',vehicle:{kind:'petrol',consumptionMilliUnitsPer100Km:6000}},schedule:{departureTime:'10:00',timeZone:'Europe/Paris'},energyDraft:{vehicle:{kind:'petrol',consumptionMilliUnitsPer100Km:6000}},mealsPolicy:defaultMealPreferences(),options:{energy:false,meals:true}};
+const operations=createPlanningOperations({now}),root={quoteToken:registered.quoteToken,routeId:registered.routes[0].id},issued=operations.begin({root,binding},'test-only-principal',live.planningRoot(root)),handle=operations.acquire(issued.token,'test-only-principal');
+const redact=value=>JSON.parse(JSON.stringify(value,(key,value)=>key==='quoteToken'?'<issued-synthetic-road-token>':value));
+const guard=(path,input)=>{try{live.assertPlanningRequest(handle,path,input);return {path,input:redact(input),accepted:true};}catch(error){return {path,input:redact(input),accepted:false,code:error.code,status:error.status};}};
+const fuel={quoteToken:root.quoteToken,routeIds:[root.routeId],vehicle:{kind:'petrol',consumptionMilliUnitsPer100Km:6000}};
+const meal={...root,context:{departureDate:'2026-10-06',schedule:binding.schedule,mealPreferences:binding.mealsPolicy}};
+let guards;try{guards=[guard('/api/fuel-purchase-plan',fuel),guard('/api/fuel-purchase-plan',{...fuel,vehicle:{...fuel.vehicle,consumptionMilliUnitsPer100Km:9000}}),guard('/api/meal-corridor/search',meal),guard('/api/meal-corridor/search',{...meal,context:{...meal.context,departureDate:'2026-10-07'}})];assert.deepEqual(guards.map(row=>row.accepted),[true,true,true,false]);assert.equal(guards[3].code,'PLANNING_OPERATION');assert.equal(guards[3].status,400);}finally{operations.dispose();}
+const server=createApp({env:{},now,apiLimit:1,liveServices:live,geographyProvider:{capabilities:()=>({}),geocode:forbidden,route:forbidden}});await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+try{const base='http://127.0.0.1:'+server.address().port,statuses=[];for(let i=0;i<3;i++){const response=await fetch(base+'/api/health');statuses.push(response.status);await response.body.cancel();}const readsAfterHealth=ledgerReads,limitedStatuses=[];for(let i=0;i<2;i++){const response=await fetch(base+'/api/providers');limitedStatuses.push(response.status);await response.body.cancel();}assert.deepEqual(statuses,[200,200,200]);assert.equal(readsAfterHealth,3);assert.deepEqual(limitedStatuses,[200,429]);console.log(JSON.stringify({binding,guards,health:{apiLimit:1,statuses,ledgerStatusReads:readsAfterHealth,ordinaryApiControlStatuses:limitedStatuses},boundaries:['Binding guard acceptance only; partial guard inputs do not constitute complete downstream fuel/meal schemas. No downstream plan publication or provider/pricing acceptance claimed.','Actual local HTTP with injected ledger status counter; no filesystem ledger contention or load effect measured.','No supplier calls, credentials, physical device or deployment. Generated opaque tokens redacted from output.']},null,2));}finally{server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}

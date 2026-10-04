@@ -1,0 +1,26 @@
+{
+  "reviewedRevision": "9f61f5594fe54af67f0e2701d028187d5cb5b1bc",
+  "artifacts": {
+    "docs/assets/current-delivery-review-probe.txt": {
+      "originalPath": "work/current-delivery-review/technical-binding-health-probe.mjs",
+      "sha256": "62cbbf186e536e812e7d318811adf8a5eb5295b105c7c43d941a85f17d527583"
+    },
+    "docs/assets/current-delivery-review-probe.log": {
+      "originalPath": "work/current-delivery-review/technical-binding-health-probe.raw.log",
+      "sha256": "9fa73bfa96c0c5051f06804a1c1cc1700c4ac78650d3153e5f873d06015ba682"
+    },
+    "docs/assets/current-delivery-review-probe.json": {
+      "originalPath": "work/current-delivery-review/technical-binding-health-probe.json",
+      "sha256": "9fa73bfa96c0c5051f06804a1c1cc1700c4ac78650d3153e5f873d06015ba682"
+    },
+    "docs/assets/current-delivery-review-probe-receipt.json": {
+      "originalPath": "work/current-delivery-review/technical-binding-health-receipt.json",
+      "sha256": "32a1569b645563a4714a969ab13159a98b96006d19451d5e31c8da0a4f6bad5b"
+    }
+  },
+  "parentReplay": {
+    "command": "/Users/apocys/.SentinelOS/node/bin/node work/current-delivery-review/technical-binding-health-probe.mjs",
+    "exitCode": 0,
+    "outputMatchesOriginal": true
+  }
+}
