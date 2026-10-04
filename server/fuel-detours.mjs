@@ -1,3 +1,4 @@
+import {checkRequest} from './request-lifetime.mjs';
 import {randomBytes} from 'node:crypto';
 import {RequestError} from '../shared/planner.mjs';
 import {assessFuelDetour,rankFuelDetours} from '../shared/fuel-detour.mjs';
@@ -104,10 +105,10 @@ export function createFuelDetourService({now=()=>Date.now(),getRouteEntry=/** @t
     searches.set(fuelToken,{stations:structuredClone(rows),fuel:result.fuel,expiresAt,fetchedAt:result.fetchedAt,quoteToken:binding.quoteToken,routeId:binding.routeId,routeExpiresAt:binding.expiresAt});
     return {...result,fuelToken,fuelExpiresAt:new Date(expiresAt).toISOString(),eligibleStationIds:[...ids]};
   }
-  async function fuelDetours(raw,{route=/** @type {((input:any)=>Promise<any>)|null} */(null),signal=/** @type {AbortSignal|null} */(null)}={}) {
+  async function fuelDetours(raw,{route=/** @type {((input:any,options?:any)=>Promise<any>)|null} */(null),signal=/** @type {AbortSignal|null} */(null),check=/** @type {(()=>void)|null} */(null)}={}) {
     const input=validateFuelDetourInput(raw),clock=now();
     if(typeof getRouteEntry!=='function')fail('Recheck a precise road before comparing fuel detours.');
-    const entry=getRouteEntry(input),search=searches.get(input.fuelToken);
+    const entry=structuredClone(getRouteEntry(input)),search=structuredClone(searches.get(input.fuelToken));
     if(!entry?.request||entry.expiresAt<=clock||!validRoadResult(entry.result,entry.request,clock))fail('Recheck a precise road before comparing fuel detours.');
     if(!search||search.expiresAt<=clock||!fresh(search.fetchedAt,clock,FUEL_TTL))fail('Recheck reported fuel prices before comparing detours.');
     if(search.quoteToken&&(search.quoteToken!==input.quoteToken||search.routeId!==input.routeId))fail('Recheck corridor fuel prices for this exact road.');
@@ -133,7 +134,9 @@ export function createFuelDetourService({now=()=>Date.now(),getRouteEntry=/** @t
       const request={...original,waypoints:[...stops.slice(0,input.insertionAfterStop),stationPoint,...stops.slice(input.insertionAfterStop)]};
       let response;
       lastStart=Date.now();
-      try { response=await route(request); } catch { results.push(unknown('routing-unavailable'));continue; }
+      const checkpoint=()=>{checkRequest({signal,check});if(entry.expiresAt<=now()||search.expiresAt<=now()||!fresh(entry.result.fetchedAt,now(),ROAD_TTL)||!validStation(station,search.fuel,now()))fail('The road or fuel evidence expired during the detour search.');};
+      try { checkpoint();response=await route(request,{signal,check:checkpoint}); } catch {if(signal?.aborted){results.push(unknown('cancelled'));continue;}if(entry.expiresAt<=now()||search.expiresAt<=now()||!fresh(entry.result.fetchedAt,now(),ROAD_TTL)||!validStation(station,search.fuel,now())){results.push(unknown('expired'));continue;}checkRequest({signal,check});results.push(unknown('routing-unavailable'));continue;}
+      if(!signal?.aborted)checkRequest({signal,check});
       if(signal?.aborted){results.push(unknown('cancelled'));continue;}
       if(entry.expiresAt<=now()||search.expiresAt<=now()||!fresh(entry.result.fetchedAt,now(),ROAD_TTL)||!validStation(station,search.fuel,now())){results.push(unknown('expired'));continue;}
       if(!validRoadResult(response,request,now())||response.source.url!==entry.result.source.url){results.push(unknown('routing-unavailable'));continue;}

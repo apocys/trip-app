@@ -1,3 +1,4 @@
+import {checkRequest, createRequestCoalescer} from './request-lifetime.mjs';
 import { isIP } from 'node:net';
 import { RequestError } from '../shared/planner.mjs';
 import { validCoordinates } from './geography.mjs';
@@ -112,6 +113,7 @@ export function createRestaurantProvider({ env = process.env, fetchImpl = global
   lanes.cache ??= new Map(); lanes.pending ??= new Map();
   lanes.active ??= false; lanes.lastStart ??= -Infinity;
   lanes.day ??= ''; lanes.requests ??= 0; lanes.bytes ??= 0;
+  const requests = createRequestCoalescer({pending: lanes.pending, maxPending: 1, clone: structuredClone});
   function capabilities() {
     return { enabled, mode: config.mode, source: RESTAURANT_SOURCE, dataMode: 'reported-places', coverage: 'limited',
       processLocalLimits: true, persistentBudgetRequired: production, persistentBudgetControlled: production && budgetReady,
@@ -119,7 +121,8 @@ export function createRestaurantProvider({ env = process.env, fetchImpl = global
       maxDailyRequests: maxRequests, maxDailyResponseBytes: maxBytes, maxResponseBytes: LIMITS.responseBytes,
       maxCandidates: 12, radiusOptions: [500, 1000, 2000], ratings: false, prices: false, availability: false, entrancesVerified: false };
   }
-  async function query(input) {
+  async function query(input, /** @type {import('./request-lifetime.mjs').RequestOptions} */ options = {}) {
+    checkRequest(options);
     const request = validateRestaurantQuery(input);
     const base = { candidates: [], dataMode: 'reported-places', source: RESTAURANT_SOURCE, coverage: 'limited', truncated: false,
       fetchedAt: null, osmBaseAt: null, fromCache: false };
@@ -128,54 +131,39 @@ export function createRestaurantProvider({ env = process.env, fetchImpl = global
     const cached = lanes.cache.get(key);
     if (cached && now() - cached.at >= 0 && now() - cached.at < LIMITS.cacheMs) return structuredClone({ ...base, ...cached.data, fromCache: true });
     if (cached) lanes.cache.delete(key);
-    if (lanes.pending.has(key)) return structuredClone(await lanes.pending.get(key));
-    if (lanes.active || now() - lanes.lastStart < spacing) return { ...base, status: 'busy', retryAfterMs: Math.max(100, spacing - (now() - lanes.lastStart)) };
-    const day = new Date(now()).toISOString().slice(0, 10);
-    if (lanes.day !== day) { lanes.day = day; lanes.requests = 0; lanes.bytes = 0; }
-    // Reserve the maximum response before dispatch. Failed and oversized responses consume the reservation too.
-    if (lanes.requests >= maxRequests || lanes.bytes + LIMITS.responseBytes > maxBytes) return { ...base, status: 'budget-exhausted' };
-    lanes.requests++; lanes.bytes += LIMITS.responseBytes;
-    lanes.active = true; lanes.lastStart = now();
-    const controller = new AbortController(); let timer;
-    const task = Promise.resolve().then(async () => {
+    if (!lanes.pending.has(key) && (lanes.active || now() - lanes.lastStart < spacing)) return { ...base, status: 'busy', retryAfterMs: Math.max(100, spacing - (now() - lanes.lastStart)) };
+    return requests.run(key, options, async lifetime => {
+      lifetime.check();
+      const day = new Date(now()).toISOString().slice(0, 10);
+      if (lanes.day !== day) { lanes.day = day; lanes.requests = 0; lanes.bytes = 0; }
+      // Reserve the maximum response before dispatch. Failed/cancelled attempts remain spent.
+      if (lanes.requests >= maxRequests || lanes.bytes + LIMITS.responseBytes > maxBytes) return { ...base, status: 'budget-exhausted' };
+      lanes.requests++; lanes.bytes += LIMITS.responseBytes;
+      lanes.active = true; lanes.lastStart = now();
       try {
         // Reserve inside the shared lane before dispatch; no timeout can launch a late unbudgeted fetch.
-        if (production && await budget.reserve('restaurants') !== true) return { ...base, status: 'budget-exhausted' };
-        const work = async () => {
+        if (production && await lifetime.wait(budget.reserve('restaurants')) !== true) return { ...base, status: 'budget-exhausted' };
+        lifetime.check();
+        const result = await lifetime.timeout(timeout, async attempt => {
           const [lon, lat] = request.coordinates;
           // `out tags` omits node coordinates. Body retains mapped nodes; center supplies only unverified way/relation bounding-box centers.
           const queryText = `[out:json][timeout:5];nwr["amenity"~"^(restaurant|fast_food|cafe)$"](around:${request.radiusMeters},${lat},${lon});out body center 80;`;
           lanes.lastStart = now();
-          const response = await fetchImpl(config.endpoint, { method: 'POST', redirect: 'error', signal: controller.signal,
+          attempt.check();
+          const response = await attempt.wait(fetchImpl(config.endpoint, { method: 'POST', redirect: 'error', signal: attempt.signal,
             headers: { accept: 'application/json', 'content-type': 'application/x-www-form-urlencoded', 'user-agent': 'Miloroute-Restaurant-Preview/0.1 (+https://github.com/apocys/trip-app)' },
-            body: new URLSearchParams({ data: queryText }).toString() });
-          if (!response.ok || !response.body || Number(response.headers.get('content-length')) > LIMITS.responseBytes) throw new Error('restaurant-response');
-          const reader = response.body.getReader(); const chunks = []; let bytes = 0;
-          const cancel = () => { void reader.cancel().catch(() => {}); };
-          controller.signal.addEventListener('abort', cancel, { once: true });
-          if (controller.signal.aborted) cancel();
-          try {
-            while (true) {
-              const { done, value } = await reader.read();
-              if (done) break;
-              bytes += value.byteLength;
-              if (bytes > LIMITS.responseBytes) { void reader.cancel().catch(() => {}); throw new Error('restaurant-response-size'); }
-              chunks.push(value);
-            }
-          } finally { controller.signal.removeEventListener('abort', cancel); reader.releaseLock(); }
-          return parsePlaces(JSON.parse(Buffer.concat(chunks).toString('utf8')), request);
-        };
-        const result = await Promise.race([work(), new Promise((_, reject) => { timer = setTimeout(() => { controller.abort(); reject(new Error('restaurant-timeout')); }, timeout); })]);
+            body: new URLSearchParams({ data: queryText }).toString() }));
+          return parsePlaces(await attempt.readJson(response, LIMITS.responseBytes), request);
+        });
+        lifetime.check();
         const fetchedAt = new Date(now()).toISOString();
         const data = { ...base, ...result, fetchedAt, osmBaseAt: result.osmBaseAt && Date.parse(result.osmBaseAt) <= Date.parse(fetchedAt) ? result.osmBaseAt : null };
+        lifetime.check();
         if (lanes.cache.size >= LIMITS.cacheEntries) lanes.cache.delete(lanes.cache.keys().next().value);
         lanes.cache.set(key, { at: now(), data: structuredClone(data) });
         return data;
-      } catch { return { ...base, status: 'unavailable' }; }
-      finally { clearTimeout(timer); controller.abort(); lanes.active = false; lanes.pending.delete(key); }
-    });
-    lanes.pending.set(key, task);
-    return structuredClone(await task);
+      } catch { lifetime.check(); return { ...base, status: 'unavailable' }; }
+    }, { ...base, status: 'busy', retryAfterMs: Math.max(100, spacing - (now() - lanes.lastStart)) }, {onDrain: () => {lanes.active = false;}});
   }
   return { query, capabilities, clear: () => { lanes.cache.clear(); } };
 }

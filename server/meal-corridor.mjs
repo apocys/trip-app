@@ -1,3 +1,4 @@
+import {checkRequest} from './request-lifetime.mjs';
 import {RequestError} from '../shared/planner.mjs';
 import {pause} from './fuel-detours.mjs';
 
@@ -6,9 +7,9 @@ const exact=(value,keys)=>value&&typeof value==='object'&&!Array.isArray(value)&
 const good=row=>['ready','no-data'].includes(row.status);
 /** One explicit bounded search; provider concurrency/cache/daily quotas stay shared. */
 export function createMealCorridorService({mealService,provider,now=()=>Date.now(),wallNow=()=>Date.now(),wait=pause,lane=sharedLane,timeoutMs=25000}){
- async function search(raw,{signal=/** @type {AbortSignal|null} */(null)}={}){
+ async function search(raw,{signal=/** @type {AbortSignal|null} */(null),check=/** @type {(()=>void)|null} */(null)}={}){
   if(!exact(raw,['quoteToken','routeId','windowId','context','radiusMeters'])||![500,1000,2000].includes(raw.radiusMeters))throw new RequestError('Choose a current dated meal window and search radius.',[],'INVALID_PROVIDER_REQUEST');
-  if(signal?.aborted)return {status:'cancelled',results:[],areas:[]};
+  if(signal?.aborted)return {status:'cancelled',results:[],areas:[]};checkRequest({signal,check});
   if(lane.active)return {status:'busy',results:[],areas:[]};
   const {radiusMeters,...input}=raw,derived=mealService.corridorAreas(input),{status:areaStatus,...bound}=derived;
   const reportedSpacing=provider.capabilities?.().minimumIntervalMs,spacing=Number.isFinite(reportedSpacing)?Math.max(2000,reportedSpacing):2000;
@@ -28,7 +29,9 @@ export function createMealCorridorService({mealService,provider,now=()=>Date.now
    while(lastQueryEnd!==null&&wallNow()-lastQueryEnd<spacing&&current())await wait(spacing-(wallNow()-lastQueryEnd),active.signal);
    if(!current())return null;
    queries++;
-   const promise=mealService.search({mealAreaToken:area.token,radiusMeters});
+   const checkpoint=()=>{checkRequest({signal:active.signal,check});if(!current())throw new RequestError('The meal search expired.',[],'INVALID_PROVIDER_REQUEST');};
+   checkpoint();
+   const promise=mealService.search({mealAreaToken:area.token,radiusMeters},{signal:active.signal,check:checkpoint});
    let aborted;const stop=new Promise(resolve=>{aborted=()=>resolve(null);active.signal.addEventListener('abort',aborted,{once:true});if(active.signal.aborted)aborted();});
    try{return await Promise.race([promise,stop]);}finally{lastQueryEnd=wallNow();active.signal.removeEventListener('abort',aborted);}
   }
@@ -37,12 +40,12 @@ export function createMealCorridorService({mealService,provider,now=()=>Date.now
    for(const area of base.areas){
     if(!current())return terminal();
     if(stop){results.push(stopped(area));continue;}
-    let row;try{row=await query(area);}catch{if(!current())return terminal();row={...stopped(area),status:'unavailable'};}
+    let row;try{row=await query(area);}catch{if(!current())return terminal();checkRequest({signal:active.signal,check});row={...stopped(area),status:'unavailable'};}
     if(!row||!current()||row.status==='expired')return terminal();
     results.push(row);if(good(row)){expiry=Math.min(expiry,Date.parse(row.expiresAt));if(!Number.isFinite(expiry)||!current())return terminal();arm();}
     if(['disabled','budget-exhausted'].includes(row.status))stop=true;
    }
-   if(!current())return terminal();
+   if(!current())return terminal();checkRequest({signal:active.signal,check});
    const completed=results.filter(good).length,hasChoices=results.some(row=>good(row)&&row.candidates.length),all=completed===base.areas.length;
    const sourceExpiry=Math.min(expiry,...results.filter(good).map(row=>Date.parse(row.expiresAt)));
    if(!Number.isFinite(sourceExpiry)||sourceExpiry<=now())return terminal();

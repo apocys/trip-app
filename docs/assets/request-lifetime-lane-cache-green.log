@@ -1,0 +1,705 @@
+TAP version 13
+# Subtest: charging uses bounded fixed provider, groups EVSEs, preserves unknown live price and status
+ok 1 - charging uses bounded fixed provider, groups EVSEs, preserves unknown live price and status
+  ---
+  duration_ms: 14.486042
+  type: 'test'
+  ...
+# Subtest: charging rejects unsafe query and does not fetch outside coverage
+ok 2 - charging rejects unsafe query and does not fetch outside coverage
+  ---
+  duration_ms: 0.360625
+  type: 'test'
+  ...
+# Subtest: charging excludes wrong/outside coordinates, missing and duplicate IDs, invalid power/date
+ok 3 - charging excludes wrong/outside coordinates, missing and duplicate IDs, invalid power/date
+  ---
+  duration_ms: 1.234209
+  type: 'test'
+  ...
+# Subtest: charging labels bounded subset and caps visible stations at 12
+ok 4 - charging labels bounded subset and caps visible stations at 12
+  ---
+  duration_ms: 1.023875
+  type: 'test'
+  ...
+# Subtest: charging coalesces requests, rate limits different coordinates and recovers after cooldown
+ok 5 - charging coalesces requests, rate limits different coordinates and recovers after cooldown
+  ---
+  duration_ms: 0.837167
+  type: 'test'
+  ...
+# Subtest: charging outage uses explicitly stale static cache only for 24 hours
+ok 6 - charging outage uses explicitly stale static cache only for 24 hours
+  ---
+  duration_ms: 0.638959
+  type: 'test'
+  ...
+# Subtest: charging rejects malformed, oversized and HTTP failure responses
+ok 7 - charging rejects malformed, oversized and HTTP failure responses
+  ---
+  duration_ms: 2.135084
+  type: 'test'
+  ...
+# Subtest: charging timeout returns unavailable and future observation stays unknown
+ok 8 - charging timeout returns unavailable and future observation stays unknown
+  ---
+  duration_ms: 7.366333
+  type: 'test'
+  ...
+# Subtest: dynamic exact-ID fresh reports normalize official operation and occupancy states
+ok 9 - dynamic exact-ID fresh reports normalize official operation and occupancy states
+  ---
+  duration_ms: 2.532041
+  type: 'test'
+  ...
+# Subtest: dynamic stale, future, ID mismatch and invalid states never claim availability
+ok 10 - dynamic stale, future, ID mismatch and invalid states never claim availability
+  ---
+  duration_ms: 3.023041
+  type: 'test'
+  ...
+# Subtest: dynamic duplicates choose newest exact record; same timestamp conflicts remain unknown
+ok 11 - dynamic duplicates choose newest exact record; same timestamp conflicts remain unknown
+  ---
+  duration_ms: 1.819042
+  type: 'test'
+  ...
+# Subtest: dynamic cache coalesces national downloads and recomputes point freshness on cached static queries
+ok 12 - dynamic cache coalesces national downloads and recomputes point freshness on cached static queries
+  ---
+  duration_ms: 0.653792
+  type: 'test'
+  ...
+# Subtest: dynamic outage preserves static discovery; failures cooldown, off switch and clearing prevent inappropriate reuse
+ok 13 - dynamic outage preserves static discovery; failures cooldown, off switch and clearing prevent inappropriate reuse
+  ---
+  duration_ms: 2.687292
+  type: 'test'
+  ...
+# Subtest: dynamic CSV handles quotes/CRLF, strict headers, invalid dates and streaming size bounds
+ok 14 - dynamic CSV handles quotes/CRLF, strict headers, invalid dates and streaming size bounds
+  ---
+  duration_ms: 5.207125
+  type: 'test'
+  ...
+# Subtest: fuel: pre-aborted or invalid evidence cannot dispatch discovery
+ok 15 - fuel: pre-aborted or invalid evidence cannot dispatch discovery
+  ---
+  duration_ms: 1.8015
+  type: 'test'
+  ...
+# Subtest: fuel: cancelling one coalesced consumer preserves the active consumer
+ok 16 - fuel: cancelling one coalesced consumer preserves the active consumer
+  ---
+  duration_ms: 12.613916
+  type: 'test'
+  ...
+# Subtest: fuel: all-cancelled late supplier responses are drained without cache publication
+ok 17 - fuel: all-cancelled late supplier responses are drained without cache publication
+  ---
+  duration_ms: 1.553833
+  type: 'test'
+  ...
+# Subtest: charging: pre-aborted or invalid evidence cannot dispatch discovery
+ok 18 - charging: pre-aborted or invalid evidence cannot dispatch discovery
+  ---
+  duration_ms: 0.388333
+  type: 'test'
+  ...
+# Subtest: charging: cancelling one coalesced consumer preserves the active consumer
+ok 19 - charging: cancelling one coalesced consumer preserves the active consumer
+  ---
+  duration_ms: 1.759209
+  type: 'test'
+  ...
+# Subtest: charging: all-cancelled late supplier responses are drained without cache publication
+ok 20 - charging: all-cancelled late supplier responses are drained without cache publication
+  ---
+  duration_ms: 0.973791
+  type: 'test'
+  ...
+# Subtest: restaurant: pre-aborted or invalid evidence cannot dispatch discovery
+ok 21 - restaurant: pre-aborted or invalid evidence cannot dispatch discovery
+  ---
+  duration_ms: 2.194708
+  type: 'test'
+  ...
+# Subtest: restaurant: cancelling one coalesced consumer preserves the active consumer
+ok 22 - restaurant: cancelling one coalesced consumer preserves the active consumer
+  ---
+  duration_ms: 1.938333
+  type: 'test'
+  ...
+# Subtest: restaurant: all-cancelled late supplier responses are drained without cache publication
+ok 23 - restaurant: all-cancelled late supplier responses are drained without cache publication
+  ---
+  duration_ms: 0.722375
+  type: 'test'
+  ...
+# Subtest: restaurant: cancellation during persistent reservation spends it but cannot start fetch
+ok 24 - restaurant: cancellation during persistent reservation spends it but cannot start fetch
+  ---
+  duration_ms: 1.113708
+  type: 'test'
+  ...
+# Subtest: dynamic charging: independent searches share a national feed while one cancels
+ok 25 - dynamic charging: independent searches share a national feed while one cancels
+  ---
+  duration_ms: 1.634125
+  type: 'test'
+  ...
+# Subtest: fuel: a supplier reply rechecks each consumer's evidence without poisoning other consumers
+ok 26 - fuel: a supplier reply rechecks each consumer's evidence without poisoning other consumers
+  ---
+  duration_ms: 1.336584
+  type: 'test'
+  ...
+# Subtest: fuel: cancellation interrupts a stalled response body and cannot cache its fragments
+ok 27 - fuel: cancellation interrupts a stalled response body and cannot cache its fragments
+  ---
+  duration_ms: 2.2335
+  type: 'test'
+  ...
+# Subtest: charging: a supplier reply rechecks each consumer's evidence without poisoning other consumers
+ok 28 - charging: a supplier reply rechecks each consumer's evidence without poisoning other consumers
+  ---
+  duration_ms: 2.422042
+  type: 'test'
+  ...
+# Subtest: charging: cancellation interrupts a stalled response body and cannot cache its fragments
+ok 29 - charging: cancellation interrupts a stalled response body and cannot cache its fragments
+  ---
+  duration_ms: 0.617584
+  type: 'test'
+  ...
+# Subtest: restaurant: a supplier reply rechecks each consumer's evidence without poisoning other consumers
+ok 30 - restaurant: a supplier reply rechecks each consumer's evidence without poisoning other consumers
+  ---
+  duration_ms: 0.749458
+  type: 'test'
+  ...
+# Subtest: restaurant: cancellation interrupts a stalled response body and cannot cache its fragments
+ok 31 - restaurant: cancellation interrupts a stalled response body and cannot cache its fragments
+  ---
+  duration_ms: 0.429333
+  type: 'test'
+  ...
+# Subtest: dynamic charging: abandoning the last consumer cancels a late CSV and cannot refill national cache
+ok 32 - dynamic charging: abandoning the last consumer cancels a late CSV and cannot refill national cache
+  ---
+  duration_ms: 0.785542
+  type: 'test'
+  ...
+# Subtest: charging: same-turn distinct searches cannot bypass supplier pacing
+ok 33 - charging: same-turn distinct searches cannot bypass supplier pacing
+  ---
+  duration_ms: 1.124625
+  type: 'test'
+  ...
+# Subtest: point fuel queries preserve exact longitude-first radius context and bound returned price sorting
+ok 34 - point fuel queries preserve exact longitude-first radius context and bound returned price sorting
+  ---
+  duration_ms: 14.34175
+  type: 'test'
+  ...
+# Subtest: fuel cache isolates point, radius, grade and city contexts and re-evaluates cached report freshness
+ok 35 - fuel cache isolates point, radius, grade and city contexts and re-evaluates cached report freshness
+  ---
+  duration_ms: 1.725667
+  type: 'test'
+  ...
+# Subtest: fuel stale fallback cannot transfer a station or search label to another point or radius
+ok 36 - fuel stale fallback cannot transfer a station or search label to another point or radius
+  ---
+  duration_ms: 1.041125
+  type: 'test'
+  ...
+# Subtest: fuel cache evicts least recently used entries rather than growing without bound
+ok 37 - fuel cache evicts least recently used entries rather than growing without bound
+  ---
+  duration_ms: 1.324292
+  type: 'test'
+  ...
+# Subtest: fuel provider coalesces identical pending points but allows at most three distinct upstream requests
+ok 38 - fuel provider coalesces identical pending points but allows at most three distinct upstream requests
+  ---
+  duration_ms: 1.212667
+  type: 'test'
+  ...
+# Subtest: fuel streamed byte cap stops oversized UTF-8 bodies without waiting for response.text or the end of the stream
+ok 39 - fuel streamed byte cap stops oversized UTF-8 bodies without waiting for response.text or the end of the stream
+  ---
+  duration_ms: 0.713459
+  type: 'test'
+  ...
+# Subtest: fuel total timeout cancels a stalled body and frees its slot only after the reader drains
+ok 40 - fuel total timeout cancels a stalled body and frees its slot only after the reader drains
+  ---
+  duration_ms: 32.461458
+  type: 'test'
+  ...
+# Subtest: fuel rejects advertised oversize, invalid JSON, malformed payloads and provider errors safely
+ok 41 - fuel rejects advertised oversize, invalid JSON, malformed payloads and provider errors safely
+  ---
+  duration_ms: 1.101667
+  type: 'test'
+  ...
+# Subtest: fuel provider rejects unsupported internal search inputs without invoking the fixed upstream
+ok 42 - fuel provider rejects unsupported internal search inputs without invoking the fixed upstream
+  ---
+  duration_ms: 0.390875
+  type: 'test'
+  ...
+# Subtest: fuel cancels a late response body after the total request timeout
+ok 43 - fuel cancels a late response body after the total request timeout
+  ---
+  duration_ms: 17.481667
+  type: 'test'
+  ...
+# Subtest: fuel unknown or contradictory provider totals remain unknown rather than claiming a complete result
+ok 44 - fuel unknown or contradictory provider totals remain unknown rather than claiming a complete result
+  ---
+  duration_ms: 0.85125
+  type: 'test'
+  ...
+# Subtest: precise points reject coerced, out-of-range and injected URL inputs
+ok 45 - precise points reject coerced, out-of-range and injected URL inputs
+  ---
+  duration_ms: 1.429209
+  type: 'test'
+  ...
+# Subtest: IGN fixed-origin search maps valid candidates and caches successful responses
+ok 46 - IGN fixed-origin search maps valid candidates and caches successful responses
+  ---
+  duration_ms: 6.645041
+  type: 'test'
+  ...
+# Subtest: same-name IGN places retain reported locality and specific category for selection
+ok 47 - same-name IGN places retain reported locality and specific category for selection
+  ---
+  duration_ms: 0.892916
+  type: 'test'
+  ...
+# Subtest: IGN place context uses bounded reported text without coercion or invented locality
+ok 48 - IGN place context uses bounded reported text without coercion or invented locality
+  ---
+  duration_ms: 1.610042
+  type: 'test'
+  ...
+# Subtest: complete IGN address labels and identity remain unchanged
+ok 49 - complete IGN address labels and identity remain unchanged
+  ---
+  duration_ms: 0.966917
+  type: 'test'
+  ...
+# Subtest: provider coordinate text never becomes a stop or stay label
+ok 50 - provider coordinate text never becomes a stop or stay label
+  ---
+  duration_ms: 3.445458
+  type: 'test'
+  ...
+# Subtest: coordinate-only legacy labels fall back to the usable reported toponym
+ok 51 - coordinate-only legacy labels fall back to the usable reported toponym
+  ---
+  duration_ms: 0.520542
+  type: 'test'
+  ...
+# Subtest: ordinary and reverse labels never split a Unicode character at the boundary
+ok 52 - ordinary and reverse labels never split a Unicode character at the boundary
+  ---
+  duration_ms: 2.103
+  type: 'test'
+  ...
+# Subtest: route preview preserves provider geometry and unknown money/traffic rather than demo prices
+ok 53 - route preview preserves provider geometry and unknown money/traffic rather than demo prices
+  ---
+  duration_ms: 0.875375
+  type: 'test'
+  ...
+# Subtest: coalesced searches do not duplicate upstream requests and all route instances share spacing lane
+ok 54 - coalesced searches do not duplicate upstream requests and all route instances share spacing lane
+  ---
+  duration_ms: 0.763333
+  type: 'test'
+  ...
+# Subtest: provider failure, malformed geometry, oversized stream, timeout and empty routes remain safe
+ok 55 - provider failure, malformed geometry, oversized stream, timeout and empty routes remain safe
+  ---
+  duration_ms: 7.133167
+  type: 'test'
+  ...
+# Subtest: disable switches never contact providers and stale route caches are not served on failure
+ok 56 - disable switches never contact providers and stale route caches are not served on failure
+  ---
+  duration_ms: 0.485042
+  type: 'test'
+  ...
+# Subtest: HTTP endpoints validate before invoking providers and reject cross-origin route submissions
+ok 57 - HTTP endpoints validate before invoking providers and reject cross-origin route submissions
+  ---
+  duration_ms: 30.283583
+  type: 'test'
+  ...
+# Subtest: saved road identity follows geometry when provider alternative order changes
+ok 58 - saved road identity follows geometry when provider alternative order changes
+  ---
+  duration_ms: 0.499125
+  type: 'test'
+  ...
+# Subtest: reverse lookup uses a fixed IGN address radius, caches by selected point and preserves nearest-address distinction
+ok 59 - reverse lookup uses a fixed IGN address radius, caches by selected point and preserves nearest-address distinction
+  ---
+  duration_ms: 0.284792
+  type: 'test'
+  ...
+# Subtest: HTTP reverse rejects unexpected, duplicate and coerced parameters without provider calls
+ok 60 - HTTP reverse rejects unexpected, duplicate and coerced parameters without provider calls
+  ---
+  duration_ms: 15.761125
+  type: 'test'
+  ...
+# Subtest: production routing permits configured operator HTTPS or explicitly private HTTP and excludes reference backends
+ok 61 - production routing permits configured operator HTTPS or explicitly private HTTP and excludes reference backends
+  ---
+  duration_ms: 0.665208
+  type: 'test'
+  ...
+# Subtest: TomTom routing requires operator flag, key and budget, with no automatic paid fallback
+ok 62 - TomTom routing requires operator flag, key and budget, with no automatic paid fallback
+  ---
+  duration_ms: 0.402333
+  type: 'test'
+  ...
+# Subtest: TomTom fixed-origin traffic-aware routes use server key and preserve geometry, times and unknown prices
+ok 63 - TomTom fixed-origin traffic-aware routes use server key and preserve geometry, times and unknown prices
+  ---
+  duration_ms: 0.62425
+  type: 'test'
+  ...
+# Subtest: TomTom coalescing and spacing reserve one request per attempt; exhausted budget never fetches
+ok 64 - TomTom coalescing and spacing reserve one request per attempt; exhausted budget never fetches
+  ---
+  duration_ms: 0.659083
+  type: 'test'
+  ...
+# Subtest: TomTom malformed/oversized/time-out responses leak no key, never invent prices and keep geometry identities
+ok 65 - TomTom malformed/oversized/time-out responses leak no key, never invent prices and keep geometry identities
+  ---
+  duration_ms: 8.734
+  type: 'test'
+  ...
+# Subtest: optional ordered waypoints are bounded and validated like precise endpoints
+ok 66 - optional ordered waypoints are bounded and validated like precise endpoints
+  ---
+  duration_ms: 0.324792
+  type: 'test'
+  ...
+# Subtest: OSRM sends all stops in order and returns full geometry, per-leg metrics and all snapped road points
+ok 67 - OSRM sends all stops in order and returns full geometry, per-leg metrics and all snapped road points
+  ---
+  duration_ms: 0.367166
+  type: 'test'
+  ...
+# Subtest: waypoint cache keys distinguish order and coordinates, preserve current labels and reuse empty direct routes
+ok 68 - waypoint cache keys distinguish order and coordinates, preserve current labels and reuse empty direct routes
+  ---
+  duration_ms: 0.673166
+  type: 'test'
+  ...
+# Subtest: stop routes fail safely when provider legs or road snapping are missing, malformed or mismatched
+ok 69 - stop routes fail safely when provider legs or road snapping are missing, malformed or mismatched
+  ---
+  duration_ms: 2.359625
+  type: 'test'
+  ...
+# Subtest: TomTom ordered stops normalize leg summaries and use one budget reservation per provider attempt
+ok 70 - TomTom ordered stops normalize leg summaries and use one budget reservation per provider attempt
+  ---
+  duration_ms: 2.198083
+  type: 'test'
+  ...
+# Subtest: HTTP stop requests preserve ordered labels and reject invalid waypoints before invoking routing
+ok 71 - HTTP stop requests preserve ordered labels and reject invalid waypoints before invoking routing
+  ---
+  duration_ms: 10.595708
+  type: 'test'
+  ...
+# Subtest: A43 expiry at final pre-dispatch checkpoint cannot latch a shared geography lane
+    # Subtest: geocode
+    ok 1 - geocode
+      ---
+      duration_ms: 12.28075
+      type: 'test'
+      ...
+    # Subtest: reverse
+    ok 2 - reverse
+      ---
+      duration_ms: 0.664667
+      type: 'test'
+      ...
+    # Subtest: OSRM
+    ok 3 - OSRM
+      ---
+      duration_ms: 0.889166
+      type: 'test'
+      ...
+    # Subtest: TomTom
+    ok 4 - TomTom
+      ---
+      duration_ms: 0.741166
+      type: 'test'
+      ...
+    1..4
+ok 72 - A43 expiry at final pre-dispatch checkpoint cannot latch a shared geography lane
+  ---
+  duration_ms: 15.228417
+  type: 'test'
+  ...
+# Subtest: A43 synchronous shared-instance pacing and physical cancelled drain remain intact
+ok 73 - A43 synchronous shared-instance pacing and physical cancelled drain remain intact
+  ---
+  duration_ms: 4.188125
+  type: 'test'
+  ...
+# Subtest: A45 fuel fresh, coalesced, cached and stale records are detached without extra supplier calls
+ok 74 - A45 fuel fresh, coalesced, cached and stale records are detached without extra supplier calls
+  ---
+  duration_ms: 1.818416
+  type: 'test'
+  ...
+# Subtest: A45 charging fresh, coalesced, cached and stale records are detached without renewing source identity
+ok 75 - A45 charging fresh, coalesced, cached and stale records are detached without renewing source identity
+  ---
+  duration_ms: 1.573458
+  type: 'test'
+  ...
+# Subtest: A45 public charging records cannot mutate the shared national connector-state index
+ok 76 - A45 public charging records cannot mutate the shared national connector-state index
+  ---
+  duration_ms: 0.81025
+  type: 'test'
+  ...
+# Subtest: pre-aborted toll subscriber spends no attempt
+ok 77 - pre-aborted toll subscriber spends no attempt
+  ---
+  duration_ms: 0.817
+  type: 'test'
+  ...
+# Subtest: one toll subscriber cancels without aborting a surviving subscriber
+ok 78 - one toll subscriber cancels without aborting a surviving subscriber
+  ---
+  duration_ms: 13.271625
+  type: 'test'
+  ...
+# Subtest: expiry during a spent reservation skips fetch and preserves caller error
+ok 79 - expiry during a spent reservation skips fetch and preserves caller error
+  ---
+  duration_ms: 0.704958
+  type: 'test'
+  ...
+# Subtest: all callers abandon held fetch; draining capacity prevents replacement and late data never caches
+ok 80 - all callers abandon held fetch; draining capacity prevents replacement and late data never caches
+  ---
+  duration_ms: 1.708125
+  type: 'test'
+  ...
+# Subtest: every provider path checks cancelled and expired authority before any supplier work
+    # Subtest: hotel rates
+    ok 1 - hotel rates
+      ---
+      duration_ms: 0.335083
+      type: 'test'
+      ...
+    # Subtest: hotel details
+    ok 2 - hotel details
+      ---
+      duration_ms: 0.197584
+      type: 'test'
+      ...
+    # Subtest: IGN geocode
+    ok 3 - IGN geocode
+      ---
+      duration_ms: 0.268958
+      type: 'test'
+      ...
+    # Subtest: IGN reverse
+    ok 4 - IGN reverse
+      ---
+      duration_ms: 0.152666
+      type: 'test'
+      ...
+    # Subtest: OSRM route
+    ok 5 - OSRM route
+      ---
+      duration_ms: 0.177417
+      type: 'test'
+      ...
+    # Subtest: TomTom route
+    ok 6 - TomTom route
+      ---
+      duration_ms: 0.094667
+      type: 'test'
+      ...
+    # Subtest: EV prices
+    ok 7 - EV prices
+      ---
+      duration_ms: 0.170458
+      type: 'test'
+      ...
+    1..7
+ok 81 - every provider path checks cancelled and expired authority before any supplier work
+  ---
+  duration_ms: 5.127542
+  type: 'test'
+  ...
+# Subtest: all paid paths prune caller authority after ledger reservation without refund or dispatch
+    # Subtest: hotel rates
+    ok 1 - hotel rates
+      ---
+      duration_ms: 12.492459
+      type: 'test'
+      ...
+    # Subtest: hotel details
+    ok 2 - hotel details
+      ---
+      duration_ms: 1.085875
+      type: 'test'
+      ...
+    # Subtest: TomTom route
+    ok 3 - TomTom route
+      ---
+      duration_ms: 1.563833
+      type: 'test'
+      ...
+    # Subtest: EV prices
+    ok 4 - EV prices
+      ---
+      duration_ms: 0.962166
+      type: 'test'
+      ...
+    1..4
+ok 82 - all paid paths prune caller authority after ledger reservation without refund or dispatch
+  ---
+  duration_ms: 17.537542
+  type: 'test'
+  ...
+# Subtest: each supplier path coalesces, survives one cancelled caller, and returns isolated results
+    # Subtest: hotel rates
+    ok 1 - hotel rates
+      ---
+      duration_ms: 0.977417
+      type: 'test'
+      ...
+    # Subtest: hotel details
+    ok 2 - hotel details
+      ---
+      duration_ms: 0.63125
+      type: 'test'
+      ...
+    # Subtest: IGN geocode
+    ok 3 - IGN geocode
+      ---
+      duration_ms: 0.794792
+      type: 'test'
+      ...
+    # Subtest: IGN reverse
+    ok 4 - IGN reverse
+      ---
+      duration_ms: 0.663209
+      type: 'test'
+      ...
+    # Subtest: OSRM route
+    ok 5 - OSRM route
+      ---
+      duration_ms: 1.177959
+      type: 'test'
+      ...
+    # Subtest: TomTom route
+    ok 6 - TomTom route
+      ---
+      duration_ms: 1.08425
+      type: 'test'
+      ...
+    # Subtest: EV prices
+    ok 7 - EV prices
+      ---
+      duration_ms: 1.568666
+      type: 'test'
+      ...
+    1..7
+ok 83 - each supplier path coalesces, survives one cancelled caller, and returns isolated results
+  ---
+  duration_ms: 9.242417
+  type: 'test'
+  ...
+# Subtest: every supplier response body is cancelled when all subscribers disconnect; cancelled bytes never cache
+    # Subtest: hotel rates
+    ok 1 - hotel rates
+      ---
+      duration_ms: 1.439875
+      type: 'test'
+      ...
+    # Subtest: hotel details
+    ok 2 - hotel details
+      ---
+      duration_ms: 0.722125
+      type: 'test'
+      ...
+    # Subtest: IGN geocode
+    ok 3 - IGN geocode
+      ---
+      duration_ms: 0.409208
+      type: 'test'
+      ...
+    # Subtest: IGN reverse
+    ok 4 - IGN reverse
+      ---
+      duration_ms: 0.487125
+      type: 'test'
+      ...
+    # Subtest: OSRM route
+    ok 5 - OSRM route
+      ---
+      duration_ms: 0.357916
+      type: 'test'
+      ...
+    # Subtest: TomTom route
+    ok 6 - TomTom route
+      ---
+      duration_ms: 0.444458
+      type: 'test'
+      ...
+    # Subtest: EV prices
+    ok 7 - EV prices
+      ---
+      duration_ms: 0.685875
+      type: 'test'
+      ...
+    1..7
+ok 84 - every supplier response body is cancelled when all subscribers disconnect; cancelled bytes never cache
+  ---
+  duration_ms: 5.994208
+  type: 'test'
+  ...
+# Subtest: authority expiry at supplier completion prunes only expired subscriber and preserves isolated live result
+ok 85 - authority expiry at supplier completion prunes only expired subscriber and preserves isolated live result
+  ---
+  duration_ms: 0.816792
+  type: 'test'
+  ...
+# Subtest: physical reader cancellation retains capacity until supplier cancellation settles
+ok 86 - physical reader cancellation retains capacity until supplier cancellation settles
+  ---
+  duration_ms: 1.009708
+  type: 'test'
+  ...
+1..86
+# tests 115
+# suites 0
+# pass 115
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 174.887583

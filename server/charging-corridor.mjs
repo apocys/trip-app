@@ -1,3 +1,4 @@
+import {checkRequest} from './request-lifetime.mjs';
 import {RequestError} from '../shared/planner.mjs';
 import {geometry,anchors,nearest,vector,angle,R} from '../shared/road-areas.mjs';
 import {CHARGING_SOURCE,DYNAMIC_CHARGING_SOURCE} from './charging.mjs';
@@ -45,12 +46,13 @@ export function createChargingCorridorService({now=()=>Date.now(),getRouteEntry,
       lastStart=wallNow();return true;
     }finally{release();}
   }
-  async function chargingCorridor(input,{queryCharging=/** @type {((search:any)=>Promise<any>)|null} */(null),signal=/** @type {AbortSignal|null} */(null)}={}) {
+  async function chargingCorridor(input,{queryCharging=/** @type {((search:any,options?:any)=>Promise<any>)|null} */(null),signal=/** @type {AbortSignal|null} */(null),check=/** @type {(()=>void)|null} */(null)}={}) {
     if(!input||typeof input!=='object'||Array.isArray(input)||![Object.prototype,null].includes(Object.getPrototypeOf(input))||Reflect.ownKeys(input).length!==2||Reflect.ownKeys(input).some(key=>!['quoteToken','routeId'].includes(String(key)))||!token(input.quoteToken)||typeof input.routeId!=='string'||input.routeId.length<3||input.routeId.length>100)fail('Choose a current road before searching for charging along it.');
-    const entry=getRouteEntry(input),route=entry?.routes?.find(value=>value?.id===input.routeId);
+    const entry=structuredClone(getRouteEntry(input)),route=entry?.routes?.find(value=>value?.id===input.routeId);
     const current=()=>Number.isFinite(now())&&entry?.expiresAt>now()&&validRoadResult(entry.result,entry.request,now());
     if(!entry?.request||!current()||!validRoad(route,2+(entry.request.waypoints??[]).length)||Array.from(route.geometry.coordinates).some(point=>!validCoordinates(point))||!orderedGeometry(route.geometry.coordinates,entry.request))fail('Recheck a precise source-backed road before searching along it.');
     if(typeof queryCharging!=='function')fail('Connect the reported charging directory before searching along the road.');
+    const checkpoint=()=>{checkRequest({signal,check});if(!current())fail('The road preview expired during the charging search.');};
     const road=geometry(route.geometry.coordinates),samples=anchors(road);
     const base={searchMode:'corridor',scope:'sampled-road-areas',sortScope:'route-progress',coverageComplete:false,sourceUrl:CHARGING_SOURCE,routeId:input.routeId,routeReachability:'unknown',stationAccess:'unverified',maxStations:12,stations:[],queryCount:0,sampledAreas:[],fetchedAt:null,truncated:null,disclosure:'Three sampled road areas at most. Approximate road proximity only; coverage, legal station access, arrival occupancy, compatibility, charging duration and whole-trip savings are unverified.'};
     if(active>=2)return {...base,status:'unavailable',reason:'busy'};
@@ -59,13 +61,13 @@ export function createChargingCorridorService({now=()=>Date.now(),getRouteEntry,
       const rows=new Map(),seen=new Map(),pointSeen=new Map(),conflicts=new Set(),areas=[],fetches=[];let failed=false,stale=false,truncated=false,unknownTruncation=false,noCoverage=0,queryCount=0;
       for(const sample of samples){
         if(signal?.aborted)return {...base,status:'cancelled',queryCount,sampledAreas:areas};
-        if(!current())fail('The road preview expired during the charging search.');
+        if(!current())fail('The road preview expired during the charging search.');checkRequest({signal,check});
         if(!await pace(signal))return {...base,status:'cancelled',queryCount,sampledAreas:areas};
-        if(!current())fail('The road preview expired during the charging search.');
+        if(!current())fail('The road preview expired during the charging search.');checkRequest({signal,check});
         queryCount++;let response;
-        try{response=await queryCharging({coordinates:sample.coordinates.slice(),radiusKm:10});}catch{response=null;}
+        try{response=await queryCharging({coordinates:sample.coordinates.slice(),radiusKm:10},{signal,check:checkpoint});}catch{response=null;}
         if(signal?.aborted)return {...base,status:'cancelled',queryCount,sampledAreas:areas};
-        if(!current())fail('The road preview expired during the charging search.');
+        if(!current())fail('The road preview expired during the charging search.');checkRequest({signal,check});
         const scoped=response?.sourceUrl===CHARGING_SOURCE&&response.radiusKm===10&&validCoordinates(response.coordinates)&&response.coordinates.every((value,index)=>Math.abs(value-sample.coordinates[index])<1e-9)&&Array.isArray(response.stations)&&response.stations.length<=12;
         const outside=scoped&&response.status==='no-coverage'&&response.stations.length===0;
         const usable=scoped&&['ready','no-data','stale-cache'].includes(response.status)&&dated(response.fetchedAt,now());
@@ -97,7 +99,7 @@ export function createChargingCorridorService({now=()=>Date.now(),getRouteEntry,
           rows.set(row.id,{...previous,fetchedAt:oldest(previous.fetchedAt,row.fetchedAt),staticFetchedAt:oldest(previous.staticFetchedAt,row.staticFetchedAt),points:[...merged.values()]});
         }
       }
-      if(!current())fail('The road preview expired during the charging search.');
+      if(!current())fail('The road preview expired during the charging search.');checkRequest({signal,check});
       const time=now(),candidates=[...rows.values()].map(row=>({...row,points:row.points.map(point=>fresh(point.availabilityObservedAt,time,DYNAMIC_TTL)&&point.availabilityFreshness==='fresh'?point:{...point,availability:'unknown',availabilityFreshness:point.availabilityFreshness==='fresh'?'stale':point.availabilityFreshness,connectorStates:{}})})).sort((a,b)=>a.distanceAlongRouteMeters-b.distanceAlongRouteMeters||a.distanceFromRouteMeters-b.distanceFromRouteMeters||a.id.localeCompare(b.id));
       stale ||= fetches.some(value=>!fresh(value,time))||candidates.some(row=>!fresh(row.fetchedAt,time));
       const incomplete=failed||noCoverage>0&&noCoverage<samples.length;

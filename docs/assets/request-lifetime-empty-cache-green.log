@@ -1,0 +1,155 @@
+TAP version 13
+# Subtest: charging uses bounded fixed provider, groups EVSEs, preserves unknown live price and status
+ok 1 - charging uses bounded fixed provider, groups EVSEs, preserves unknown live price and status
+  ---
+  duration_ms: 14.226334
+  type: 'test'
+  ...
+# Subtest: charging rejects unsafe query and does not fetch outside coverage
+ok 2 - charging rejects unsafe query and does not fetch outside coverage
+  ---
+  duration_ms: 0.35225
+  type: 'test'
+  ...
+# Subtest: charging excludes wrong/outside coordinates, missing and duplicate IDs, invalid power/date
+ok 3 - charging excludes wrong/outside coordinates, missing and duplicate IDs, invalid power/date
+  ---
+  duration_ms: 0.713333
+  type: 'test'
+  ...
+# Subtest: charging labels bounded subset and caps visible stations at 12
+ok 4 - charging labels bounded subset and caps visible stations at 12
+  ---
+  duration_ms: 0.945958
+  type: 'test'
+  ...
+# Subtest: charging coalesces requests, rate limits different coordinates and recovers after cooldown
+ok 5 - charging coalesces requests, rate limits different coordinates and recovers after cooldown
+  ---
+  duration_ms: 0.813834
+  type: 'test'
+  ...
+# Subtest: charging outage uses explicitly stale static cache only for 24 hours
+ok 6 - charging outage uses explicitly stale static cache only for 24 hours
+  ---
+  duration_ms: 0.625084
+  type: 'test'
+  ...
+# Subtest: charging rejects malformed, oversized and HTTP failure responses
+ok 7 - charging rejects malformed, oversized and HTTP failure responses
+  ---
+  duration_ms: 1.800125
+  type: 'test'
+  ...
+# Subtest: charging timeout returns unavailable and future observation stays unknown
+ok 8 - charging timeout returns unavailable and future observation stays unknown
+  ---
+  duration_ms: 6.129583
+  type: 'test'
+  ...
+# Subtest: dynamic exact-ID fresh reports normalize official operation and occupancy states
+ok 9 - dynamic exact-ID fresh reports normalize official operation and occupancy states
+  ---
+  duration_ms: 2.508
+  type: 'test'
+  ...
+# Subtest: dynamic stale, future, ID mismatch and invalid states never claim availability
+ok 10 - dynamic stale, future, ID mismatch and invalid states never claim availability
+  ---
+  duration_ms: 1.595
+  type: 'test'
+  ...
+# Subtest: dynamic duplicates choose newest exact record; same timestamp conflicts remain unknown
+ok 11 - dynamic duplicates choose newest exact record; same timestamp conflicts remain unknown
+  ---
+  duration_ms: 0.477917
+  type: 'test'
+  ...
+# Subtest: dynamic cache coalesces national downloads and recomputes point freshness on cached static queries
+ok 12 - dynamic cache coalesces national downloads and recomputes point freshness on cached static queries
+  ---
+  duration_ms: 0.357791
+  type: 'test'
+  ...
+# Subtest: dynamic outage preserves static discovery; failures cooldown, off switch and clearing prevent inappropriate reuse
+ok 13 - dynamic outage preserves static discovery; failures cooldown, off switch and clearing prevent inappropriate reuse
+  ---
+  duration_ms: 0.91975
+  type: 'test'
+  ...
+# Subtest: dynamic CSV handles quotes/CRLF, strict headers, invalid dates and streaming size bounds
+ok 14 - dynamic CSV handles quotes/CRLF, strict headers, invalid dates and streaming size bounds
+  ---
+  duration_ms: 5.128167
+  type: 'test'
+  ...
+# Subtest: A43 expiry at final pre-dispatch checkpoint cannot latch a shared geography lane
+    # Subtest: geocode
+    ok 1 - geocode
+      ---
+      duration_ms: 11.792542
+      type: 'test'
+      ...
+    # Subtest: reverse
+    ok 2 - reverse
+      ---
+      duration_ms: 0.627583
+      type: 'test'
+      ...
+    # Subtest: OSRM
+    ok 3 - OSRM
+      ---
+      duration_ms: 0.988708
+      type: 'test'
+      ...
+    # Subtest: TomTom
+    ok 4 - TomTom
+      ---
+      duration_ms: 0.758959
+      type: 'test'
+      ...
+    1..4
+ok 15 - A43 expiry at final pre-dispatch checkpoint cannot latch a shared geography lane
+  ---
+  duration_ms: 14.777459
+  type: 'test'
+  ...
+# Subtest: A43 synchronous shared-instance pacing and physical cancelled drain remain intact
+ok 16 - A43 synchronous shared-instance pacing and physical cancelled drain remain intact
+  ---
+  duration_ms: 4.37125
+  type: 'test'
+  ...
+# Subtest: A45 fuel fresh, coalesced, cached and stale records are detached without extra supplier calls
+ok 17 - A45 fuel fresh, coalesced, cached and stale records are detached without extra supplier calls
+  ---
+  duration_ms: 1.567334
+  type: 'test'
+  ...
+# Subtest: A45 charging fresh, coalesced, cached and stale records are detached without renewing source identity
+ok 18 - A45 charging fresh, coalesced, cached and stale records are detached without renewing source identity
+  ---
+  duration_ms: 1.244209
+  type: 'test'
+  ...
+# Subtest: A45 public charging records cannot mutate the shared national connector-state index
+ok 19 - A45 public charging records cannot mutate the shared national connector-state index
+  ---
+  duration_ms: 0.72425
+  type: 'test'
+  ...
+# Subtest: A45 cached no-data charging responses detach their empty arrays and search coordinates
+ok 20 - A45 cached no-data charging responses detach their empty arrays and search coordinates
+  ---
+  duration_ms: 0.5975
+  type: 'test'
+  ...
+1..20
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 81.411625

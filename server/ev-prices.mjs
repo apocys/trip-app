@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { checkRequest, createRequestCoalescer } from './request-lifetime.mjs';
 import { open } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -34,14 +35,6 @@ async function readMapping(filename) {
     if (payload.version !== 1 || !payload.stations || typeof payload.stations !== 'object' || Array.isArray(payload.stations) || Object.keys(payload.stations).length > 200) throw new Error('map-format');
     return payload.stations;
   } finally { await file.close(); }
-}
-async function boundedJson(response) {
-  if (!response.ok || !response.body || Number(response.headers.get('content-length')) > 1048576) throw new Error('provider-response');
-  const reader = response.body.getReader(); const chunks = []; let size = 0;
-  try { while (true) { const { done, value } = await reader.read(); if (done) break; size += value.byteLength; if (size > 1048576) throw new Error('provider-size'); chunks.push(value); } }
-  catch (error) { await reader.cancel().catch(() => {}); throw error; }
-  const buffer = new Uint8Array(size); let offset = 0; for (const chunk of chunks) { buffer.set(chunk, offset); offset += chunk.byteLength; }
-  return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(buffer));
 }
 function validMapping(mapping, now) {
   if (!mapping || typeof mapping !== 'object' || !validPoint(mapping.coordinates) || typeof mapping.network !== 'string' || !UUID.test(mapping.network) || typeof mapping.country !== 'string' || !/^[A-Z]{2}$/.test(mapping.country) || !safeUrl(mapping.sourceUrl) || !validDate(mapping.verifiedAt, now) || !Array.isArray(mapping.chargePoints) || mapping.chargePoints.length < 1 || mapping.chargePoints.length > 20) return false;
@@ -88,7 +81,7 @@ export function createEvPriceProvider({ env = process.env, fetchImpl = globalThi
   const enabled = env.TRIP_EV_PRICES_ENABLED === 'true'; const commercialApproved = env.TRIP_CHARGEPRICE_COMMERCIAL_APPROVED === 'true';
   const mappingApproved = env.TRIP_CHARGEPRICE_MAPPING_APPROVED === 'true'; const cacheApproved = env.TRIP_CHARGEPRICE_CACHE_APPROVED === 'true';
   const mapPath = typeof env.TRIP_CHARGEPRICE_STATION_MAP_FILE === 'string' && path.isAbsolute(env.TRIP_CHARGEPRICE_STATION_MAP_FILE) ? env.TRIP_CHARGEPRICE_STATION_MAP_FILE : null;
-  const budgetReady = Boolean(budget && typeof budget.reserve === 'function'); const cache = new Map(); const pending = new Map();
+  const budgetReady = Boolean(budget && typeof budget.reserve === 'function'); const cache = new Map(); const pending = new Map(); const requests = createRequestCoalescer({ pending });
   let mappingCache = null; let mappingPending = null;
   function capabilities() { return { provider: 'chargeprice', enabled, commercialApproved, mappingApproved, cacheApproved, credentialConfigured: Boolean(key), mappingConfigured: Boolean(mapPath), budgetControlled: budgetReady,
     configured: Boolean(enabled && commercialApproved && mappingApproved && key && mapPath && budgetReady), quoteKind: 'provider-session-estimate', sourceUrl: EV_PRICE_SOURCE }; }
@@ -102,7 +95,8 @@ export function createEvPriceProvider({ env = process.env, fetchImpl = globalThi
       finally { mappingPending = null; }
     }); return mappingPending;
   }
-  async function query(input, expectedCoordinates=undefined) {
+  async function query(input, expectedCoordinates=undefined, /** @type {import('./request-lifetime.mjs').RequestOptions} */ options={}) {
+    checkRequest(options);
     const request = validateRequest(input);
     const base = { provider: 'chargeprice', quoteKind: 'provider-session-estimate', offers: [], sourceUrl: EV_PRICE_SOURCE, observedAt: null, fromCache: false, estimateComplete: false,
       disclosure: 'Estimated charging-session prices for a verified mapped station, specified vehicle, battery range and local start time. Tariff eligibility, subscription/minimum-spend fees, parking, idle fees and final billing require confirmation. No automatic cheapest tariff is chosen.' };
@@ -112,28 +106,34 @@ export function createEvPriceProvider({ env = process.env, fetchImpl = globalThi
     if (!mappingApproved) return { ...base, status: 'mapping-approval-required', configured: false };
     if (!key) return { ...base, status: 'not-configured', configured: false };
     const mapping = (await mappings())?.[request.stationId];
+    checkRequest(options);
     if (!validMapping(mapping, now()) || expectedCoordinates !== undefined && (!validPoint(expectedCoordinates) || !mapping.coordinates.every((value,index) => value === expectedCoordinates[index]))) return { ...base, status: 'unmapped', configured: capabilities().configured, stationId: request.stationId };
     const cacheKey = createHash('sha256').update(JSON.stringify({ request, mapping })).digest('hex'); const cached = cache.get(cacheKey);
-    if (cacheApproved && cached && now() - cached.at < Math.min(Math.max(cacheMs, 300000), 900000)) return { ...cached.data, fromCache: true };
-    if (pending.has(cacheKey)) return pending.get(cacheKey);
-    if (pending.size >= 2) return { ...base, status: 'busy', configured: true };
-    const task = Promise.resolve().then(async () => {
+    if (cacheApproved && cached && now() - cached.at < Math.min(Math.max(cacheMs, 300000), 900000)) return structuredClone({ ...cached.data, fromCache: true });
+    return requests.run(cacheKey, options, async lifetime => {
       try {
-        if (await budget.reserve('ev') !== true) return { ...base, status: 'budget-exhausted', configured: true };
+        lifetime.check();
+        const allowed = await budget.reserve('ev'); lifetime.check();
+        if (allowed !== true) return { ...base, status: 'budget-exhausted', configured: true };
         const body = { data: { type: 'charge_price_request', attributes: { data_adapter: 'chargeprice', station: { longitude: mapping.coordinates[0], latitude: mapping.coordinates[1], country: mapping.country, network: mapping.network,
           charge_points: mapping.chargePoints.map(point => ({ plug: point.plug, power: point.powerKw })) }, options: { battery_range: [request.socStart, request.socEnd], currency: 'EUR', start_time: request.startTimeMinutes,
           max_monthly_fees: request.maxMonthlyFees, provider_customer_tariffs: false, foreign_tariffs: false, show_price_unavailable: true, show_all_brand_restricted_tariffs: false, average_prices: false } }, relationships: { vehicle: { data: { id: request.vehicleId, type: 'car' } },
           ...(request.tariffIds.length ? { tariffs: { data: request.tariffIds.map(id => ({ id, type: 'tariff' })), meta: { include: 'filter' } } } : {}) } } };
-        const response = await fetchImpl(EV_PRICE_ENDPOINT, { method: 'POST', redirect: 'error', signal: AbortSignal.timeout(timeoutMs), headers: { 'API-Key': key, 'content-type': 'application/json', accept: 'application/json', 'Accept-Language': request.language }, body: JSON.stringify(body) });
-        const payload = await boundedJson(response); const observedAt = new Date(now()).toISOString();
+        const payload = await lifetime.timeout(timeoutMs, async active => {
+          active.check();
+          const response = await active.wait(fetchImpl(EV_PRICE_ENDPOINT, { method: 'POST', redirect: 'error', signal: active.signal, headers: { 'API-Key': key, 'content-type': 'application/json', accept: 'application/json', 'Accept-Language': request.language }, body: JSON.stringify(body) }));
+          return active.readJson(response, 1048576);
+        });
+        lifetime.check();
+        const observedAt = new Date(now()).toISOString();
         const offers = normalizeOffers(payload, mapping, request, observedAt);
         const data = { ...base, status: offers.length ? offers.some(offer => offer.pointEstimates.some(point => point.sessionCents !== null)) ? 'ready' : 'unknown' : 'no-data', configured: true, offers, observedAt,
           stationId: request.stationId, stationMappingSourceUrl: mapping.sourceUrl, stationMappingVerifiedAt: mapping.verifiedAt, vehicleId: request.vehicleId, socStart: request.socStart, socEnd: request.socEnd, startTimeMinutes: request.startTimeMinutes,
           truncated: payload.data.length > offers.length };
+        lifetime.check();
         if (cacheApproved) { if (cache.size >= 32) cache.delete(cache.keys().next().value); cache.set(cacheKey, { at: now(), data }); } return data;
       } catch { return { ...base, status: 'unavailable', configured: true }; }
-      finally { pending.delete(cacheKey); }
-    }); pending.set(cacheKey, task); return task;
+    }, { ...base, status: 'busy', configured: true });
   }
   return { query, capabilities };
 }

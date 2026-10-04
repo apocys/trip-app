@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { checkRequest, createRequestCoalescer } from './request-lifetime.mjs';
 import { isIP } from 'node:net';
 import { RequestError } from '../shared/planner.mjs';
 import { normalizeOsrmGuidance, normalizeTomtomGuidance } from './guidance.mjs';
@@ -97,58 +98,50 @@ export function validateRouteRequest(input) {
   return {origin,destination};
 }
 
-async function boundedJson(fetchImpl, url, timeoutMs, byteLimit) {
-  const controller = new AbortController();
-  let timer;
-  const work = async () => {
-    const response = await fetchImpl(url, { signal: controller.signal, redirect: 'error', headers: { accept: 'application/json', 'user-agent': 'Miloroute-local-preview/0.1 (+https://github.com/apocys/trip-app)' } });
-    if (!response.ok || !response.body || Number(response.headers.get('content-length')) > byteLimit) throw new Error('provider-response');
-    const reader = response.body.getReader(); const chunks = []; let bytes = 0;
-    try {
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        bytes += value.byteLength;
-        if (bytes > byteLimit) { void reader.cancel().catch(() => {}); throw new Error('provider-size'); }
-        chunks.push(value);
-      }
-    } finally { reader.releaseLock(); }
-    return JSON.parse(Buffer.concat(chunks).toString('utf8'));
-  };
-  try {
-    return await Promise.race([work(), new Promise((_, reject) => { timer = setTimeout(() => { controller.abort(); reject(new Error('provider-timeout')); }, timeoutMs); })]);
-  } finally { clearTimeout(timer); controller.abort(); }
+async function boundedJson(fetchImpl, url, timeoutMs, byteLimit, lifetime) {
+  return lifetime.timeout(timeoutMs, async active => {
+    active.check();
+    const response = await active.wait(fetchImpl(url, { signal: active.signal, redirect: 'error', headers: { accept: 'application/json', 'user-agent': 'Miloroute-local-preview/0.1 (+https://github.com/apocys/trip-app)' } }));
+    return active.readJson(response, byteLimit);
+  });
 }
 
 /** Ephemeral caches only. Production uses an operator-configured road service; public reference routes remain development-only. */
 export function createGeographyProvider({ env=process.env, budget=/** @type {{reserve:(provider:string)=>Promise<boolean>}|null} */(null), fetchImpl = globalThis.fetch, now = () => Date.now(), timeoutMs = 7000, cacheMs = 300000,
   enabled = env.TRIP_GEOGRAPHY_ENABLED !== 'false' && (env.NODE_ENV !== 'production' || env.TRIP_IGN_USAGE_APPROVED === 'true'),
   routing = routingConfiguration(env), routingEnabled = routing.enabled, lanes = sharedLanes } = {}) {
-  const cache = new Map(); const pending = new Map();
-  async function lookup(kind, key, base, url, transform, allowed, reserveProvider=null) {
+  const cache = new Map(); const pending = new Map(); const requests = createRequestCoalescer({ pending });
+  async function lookup(kind, key, base, url, transform, allowed, reserveProvider=null, /** @type {import('./request-lifetime.mjs').RequestOptions} */ options={}) {
+    checkRequest(options);
     if (!allowed) return { ...base, status: 'disabled', message: 'This provider is not enabled for this deployment.', fetchedAt: null, fromCache: false };
     const cached = cache.get(key);
-    if (cached && now() - cached.at < cacheMs) return { ...base, ...cached.data, fromCache: true };
-    if (pending.has(key)) return { ...base, ...await pending.get(key) };
+    if (cached && now() - cached.at < cacheMs) return structuredClone({ ...base, ...cached.data, fromCache: true });
     const lane = lanes[kind]; const spacing = kind === 'route' ? 1000 : 100;
-    if (lane.active || now() - lane.lastStart < spacing) return { ...base, status: 'busy', message: 'Location lookup is busy. Retry shortly.', retryAfterMs: Math.max(100, spacing - (now() - lane.lastStart)), fetchedAt: null, fromCache: false };
-    lane.active = true; lane.lastStart = now();
-    const task = Promise.resolve().then(async () => {
+    if (!pending.has(key) && (lane.active || now() - lane.lastStart < spacing)) return { ...base, status: 'busy', message: 'Location lookup is busy. Retry shortly.', retryAfterMs: Math.max(100, spacing - (now() - lane.lastStart)), fetchedAt: null, fromCache: false };
+    const joining = pending.has(key);
+    const task = requests.run(key, options, async lifetime => {
       try {
-        if(reserveProvider && !(await budget.reserve(reserveProvider)))return {status:'disabled',message:'The routing request budget is exhausted or unavailable.',fetchedAt:null,fromCache:false};
-        const payload = await boundedJson(fetchImpl, url, timeoutMs, kind === 'route' ? 8388608 : 262144);
+        lifetime.check();
+        const allowed = !reserveProvider || await budget.reserve(reserveProvider); lifetime.check();
+        if(!allowed)return {status:'disabled',message:'The routing request budget is exhausted or unavailable.',fetchedAt:null,fromCache:false};
+        const payload = await boundedJson(fetchImpl, url, timeoutMs, kind === 'route' ? 8388608 : 262144, lifetime);
+        lifetime.check();
         const data = { ...transform(payload), fetchedAt: new Date(now()).toISOString(), fromCache: false };
+        lifetime.check();
         if (cache.size >= MAX_CACHE) cache.delete(cache.keys().next().value);
         cache.set(key, { at: now(), data });
         return data;
       } catch {
         return { status: 'unavailable', message: 'The provider could not return a valid result. Try again later.', fetchedAt: null, fromCache: false };
-      } finally { pending.delete(key); lane.active = false; }
-    });
-    pending.set(key, task);
+      }
+    }, {status:'busy',message:'Location lookup is busy. Retry shortly.',retryAfterMs:100,fetchedAt:null,fromCache:false}, {onDrain:()=>{lane.active=false;}});
+    // Only a successfully admitted producer owns the shared lane. The guard can
+    // throw before admission; acquire synchronously before its queued work runs.
+    if (!joining && pending.has(key)) { lane.active = true; lane.lastStart = now(); }
     return { ...base, ...await task };
   }
-  async function geocode(value) {
+  async function geocode(value, /** @type {import('./request-lifetime.mjs').RequestOptions} */ options = {}) {
+    checkRequest(options);
     const query = validateGeocodeQuery(value);
     const url = new URL(GEOCODE_ENDPOINT);
     url.searchParams.set('q', query); url.searchParams.set('index', 'address,poi'); url.searchParams.set('limit', '5'); url.searchParams.set('autocomplete', '0');
@@ -164,9 +157,10 @@ export function createGeographyProvider({ env=process.env, budget=/** @type {{re
           precision: properties?.type === 'housenumber' ? 'address' : 'place', score: typeof properties?.score === 'number' && Number.isFinite(properties.score) ? Math.max(0, Math.min(1, properties.score)) : null }];
       });
       return { status: candidates.length ? 'ready' : 'no-results', candidates };
-    }, enabled);
+    }, enabled, null, options);
   }
-  async function reverse(coordinates) {
+  async function reverse(coordinates, /** @type {import('./request-lifetime.mjs').RequestOptions} */ options = {}) {
+    checkRequest(options);
     if (!validCoordinates(coordinates)) throw new RequestError('Use valid longitude and latitude.', ['lon', 'lat'], 'INVALID_REVERSE_QUERY');
     const url = new URL(REVERSE_ENDPOINT);
     url.searchParams.set('lon', String(coordinates[0])); url.searchParams.set('lat', String(coordinates[1]));
@@ -181,11 +175,12 @@ export function createGeographyProvider({ env=process.env, budget=/** @type {{re
         return [{ id: `ign-${idFor(`${label}:${point.join(',')}`)}`, label, coordinates: point, source: GEOCODE_SOURCE, precision: feature.properties.type === 'housenumber' ? 'address' : 'place', distanceMeters: typeof distance === 'number' && Number.isFinite(distance) && distance >= 0 ? Math.round(distance) : null }];
       });
       return { status: candidates.length ? 'ready' : 'no-results', candidates };
-    }, enabled);
+    }, enabled, null, options);
   }
-  async function route(value) {
+  async function route(value, /** @type {import('./request-lifetime.mjs').RequestOptions} */ options = {}) {
+    checkRequest(options);
     const { origin, destination, waypoints=[] } = validateRouteRequest(value);
-    if(routing.provider==='tomtom')return tomtomRoute(origin,destination,waypoints);
+    if(routing.provider==='tomtom')return tomtomRoute(origin,destination,waypoints,options);
     const points=[origin,...waypoints,destination];
     const pair=points.map(point=>point.coordinates.join(',')).join(';');
     const url = new URL(`${routing.endpoint}${pair}`);
@@ -209,9 +204,9 @@ export function createGeographyProvider({ env=process.env, budget=/** @type {{re
       if(waypoints.length&&(!Array.isArray(payload.waypoints)||payload.waypoints.length!==points.length||!payload.waypoints.every(point=>validCoordinates(point?.location))))throw new Error('provider-waypoint-format');
       const snappedPoints = Array.isArray(payload.waypoints) && payload.waypoints.length === points.length ? payload.waypoints.map(point => validCoordinates(point?.location) ? { coordinates: point.location, distanceMeters: typeof point.distance === 'number' && Number.isFinite(point.distance) && point.distance >= 0 ? Math.round(point.distance) : null } : null) : [];
       return { status: routes.length ? 'ready' : 'no-route', routes, snappedPoints };
-    }, enabled && routingEnabled);
+    }, enabled && routingEnabled, null, options);
   }
-  async function tomtomRoute(origin,destination,waypoints=[]) {
+  async function tomtomRoute(origin,destination,waypoints=[],/** @type {import('./request-lifetime.mjs').RequestOptions} */ options={}) {
     const points=[origin,...waypoints,destination].map(point=>point.coordinates);
     const pair=points.map(point=>`${point[1]},${point[0]}`).join(':');
     const url=new URL(`${TOMTOM_ROUTE_ENDPOINT}${pair}/json`);
@@ -249,7 +244,7 @@ export function createGeographyProvider({ env=process.env, budget=/** @type {{re
           departureTime:optionalTime(summary.departureTime),arrivalTime:optionalTime(summary.arrivalTime),tolls:{status:'unknown',costCents:null},fuelCostCents:null,chargingCostCents:null};
       });
       return {status:routes.length?'ready':'no-route',routes,snappedPoints:[]};
-    },allowed,'routing');
+    },allowed,'routing',options);
   }
   return { geocode, reverse, route, capabilities: () => ({ geocoding: enabled ? 'enabled' : 'disabled', reverseGeocoding: enabled ? 'enabled' : 'disabled', routing: enabled && routingEnabled && (routing.provider!=='tomtom'||routing.enabled&&Boolean(budget)) ? routing.mode : 'disabled', routingProvider:routing.provider??'osrm', traffic:routing.provider==='tomtom'&&enabled&&routing.enabled&&routingEnabled&&Boolean(budget)?'provider-estimate':'unavailable', tollPrices: 'unconfigured', hotelInventory: 'unconfigured', navigation: 'external-app-handoff-and-labelled-road-replay' }) };
 }

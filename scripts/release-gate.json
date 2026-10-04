@@ -9,7 +9,7 @@
     {"name":"fuel", "script":"easy-fuel-drafts", "report":"easy-fuel-report.json", "minimumChecks":43},
     {"name":"ev", "script":"easy-ev-drafts", "report":"easy-ev-report.json", "minimumChecks":13},
     {"name":"google", "script":"google-venues", "report":"google-venues-report.json", "minimumChecks":17},
-    {"name":"change", "script":"trip-stop-change", "report":"trip-stop-change-verification.json", "minimumChecks":10},
+    {"name":"change", "script":"trip-stop-change", "report":"trip-stop-change-verification.json", "minimumChecks":12},
     {"name":"recheck", "script":"trip-recheck", "report":"trip-recheck-verification.json", "minimumChecks":12},
     {"name":"timeline", "script":"trip-timeline", "report":"trip-timeline-verification.json", "minimumChecks":9},
     {"name":"interface", "script":"trip-interface", "report":"trip-interface-report.json", "minimumChecks":8},

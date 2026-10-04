@@ -1,0 +1,97 @@
+TAP version 13
+# Subtest: Pre-aborted Google prepare preserves one-use authority
+not ok 1 - Pre-aborted Google prepare preserves one-use authority
+  ---
+  duration_ms: 5.239042
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/google-venue-lifetime.test.mjs:15:46'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection (AbortError).'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    name: 'AbortError'
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/google-venue-lifetime.test.mjs:18:2)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: Pre-aborted Google consume preserves one-use authority
+not ok 2 - Pre-aborted Google consume preserves one-use authority
+  ---
+  duration_ms: 2.511584
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/google-venue-lifetime.test.mjs:15:46'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection (AbortError).'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    name: 'AbortError'
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/google-venue-lifetime.test.mjs:18:2)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Google prepare abort during mapping read cannot publish token or binding
+not ok 3 - Google prepare abort during mapping read cannot publish token or binding
+  ---
+  duration_ms: 1.806625
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/google-venue-lifetime.test.mjs:21:46'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection (AbortError).'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    name: 'AbortError'
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/google-venue-lifetime.test.mjs:25:2)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Google consume abort during mapping read cannot publish token or binding
+not ok 4 - Google consume abort during mapping read cannot publish token or binding
+  ---
+  duration_ms: 1.792667
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/google-venue-lifetime.test.mjs:21:46'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection (AbortError).'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    name: 'AbortError'
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/google-venue-lifetime.test.mjs:25:2)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Google mapping read preserves original per-caller expiry errors
+not ok 5 - Google mapping read preserves original per-caller expiry errors
+  ---
+  duration_ms: 1.77775
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/google-venue-lifetime.test.mjs:29:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    async TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/google-venue-lifetime.test.mjs:32:2)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 0
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 48.430791

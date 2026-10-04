@@ -1,3 +1,4 @@
+import {checkRequest} from './request-lifetime.mjs';
 import {randomBytes} from 'node:crypto';
 import {RequestError} from '../shared/planner.mjs';
 import {validateRouteRequest} from './geography.mjs';
@@ -12,7 +13,7 @@ export function createMealRoadSearchService({getRouteEntry,provider,now=()=>Date
  const areas=new Map();
  function road(input){
   if(!token(input.quoteToken)||typeof input.routeId!=='string'||!/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$/.test(input.routeId))fail();
-  const entry=getRouteEntry(input);let request;try{request=validateRouteRequest(entry?.request);}catch{fail();}
+  const entry=structuredClone(getRouteEntry(input));let request;try{request=validateRouteRequest(entry?.request);}catch{fail();}
   const selected=entry.routes?.find(row=>row.id===input.routeId),count=(request.waypoints?.length??0)+2,expiry=Math.min(entry.expiresAt,Date.parse(entry.result?.fetchedAt??'')+900000);
   const current=()=>Number.isFinite(expiry)&&expiry>now()&&validRoadResult(entry.result,request,now())&&selected&&validRoad(selected,count)&&orderedGeometry(selected.geometry.coordinates,request);
   if(!current())fail();return {entry,request,selected,expiry,current};
@@ -39,10 +40,13 @@ export function createMealRoadSearchService({getRouteEntry,provider,now=()=>Date
   const {bound,context,base}=prepare(raw),derived=deriveMealRoadAreas(bound.selected,context,raw.windowId);
   return {...base,...derived,areas:derived.status==='ready'?derived.areas.map(position=>issue(base,position,bound.expiry)):[]};
  }
- async function search(raw){
+ async function search(raw,options={}){
+  checkRequest(options);
   if(!exact(raw,['mealAreaToken','radiusMeters'])||!token(raw.mealAreaToken)||![500,1000,2000].includes(raw.radiusMeters))fail();
   const stored=areas.get(raw.mealAreaToken);if(!stored||stored.expiresAt<=now())fail();const bound=road(stored.road);
-  const result=await provider.query({coordinates:stored.area.point.coordinates.slice(),radiusMeters:raw.radiusMeters});
+  const checkpoint=()=>{checkRequest(options);if(!bound.current()||stored.expiresAt<=now())throw new RequestError('The road preview expired during the meal search.',[],'INVALID_PROVIDER_REQUEST');};
+  let result;try{result=await provider.query({coordinates:stored.area.point.coordinates.slice(),radiusMeters:raw.radiusMeters},{signal:options.signal,check:checkpoint});}catch(error){checkRequest(options);if(bound.current()&&stored.expiresAt>now())throw error;result={};}
+  checkRequest(options);
   if(!bound.current()||stored.expiresAt<=now())return {status:'expired',candidates:[],fetchedAt:null,expiresAt:null};
   const fetched=Date.parse(result.fetchedAt??''),expiry=Math.min(stored.expiresAt,bound.expiry,fetched+900000);
   if(['ready','no-data'].includes(result.status)&&(!Number.isFinite(fetched)||fetched>now()||expiry<=now()))return {status:'expired',candidates:[],fetchedAt:null,expiresAt:null};

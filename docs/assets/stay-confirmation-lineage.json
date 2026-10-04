@@ -1,0 +1,47 @@
+{
+  "status": "controlled stay-confirmation delivery; A35 chosen-contact part only",
+  "fullReleaseReceipt": "docs/assets/project-reassessment-release-verification.json",
+  "browserReport": "docs/assets/project-reassessment-browser-change.json",
+  "sourceFilesMatchFullGate": true,
+  "browserGroups": 12,
+  "phoneNativeAcceptance": false,
+  "artifacts": {
+    "docs/assets/stay-confirmation-contact-red.json": {
+      "original": "/tmp/trip-a35-red-3195fb7-receipt.json",
+      "sha256": "104a6dcc71cb2ab9e297912d7dc610c0a1c17812ab4972745d0bbadcd2f95a2a",
+      "bytes": 1366
+    },
+    "docs/assets/stay-confirmation-contact-red.log": {
+      "original": "/tmp/trip-a35-red-3195fb7.log",
+      "sha256": "c8ce557c0bd584ef8eb49172935d40790b566c11a8e8d02aef4f04e7bab75664",
+      "bytes": 990
+    },
+    "docs/assets/stay-confirmation-reservation-red.json": {
+      "original": "/tmp/trip-a44-red-3195fb7-receipt.json",
+      "sha256": "85fcda7d259acd2ee5ebbee271ca9402d631b47115e46c38e58f1035ee99711c",
+      "bytes": 4034
+    },
+    "docs/assets/stay-confirmation-reservation-red.log": {
+      "original": "/tmp/trip-a44-red-3195fb7.log",
+      "sha256": "d4aa0984e271b6c9419b9b9772e8499ea8fc96990721a751159f9766b5f3f62f",
+      "bytes": 1116
+    },
+    "docs/assets/stay-confirmation-contact-observation.json": {
+      "original": "/tmp/trip-a44-red-3195fb7/contact-observation.json",
+      "sha256": "260cf353f7d4708651f591ff935e9203e194afd3b9a59d5c8e3c257ac24e64b5",
+      "bytes": 2202
+    },
+    "docs/assets/stay-confirmation-reservation-observation.json": {
+      "original": "/tmp/trip-a44-red-3195fb7/reservation-observation.json",
+      "sha256": "9960bdc764d66928b9a884b8e0e12303de893db24955d5bc57f900981426064c",
+      "bytes": 2806
+    },
+    "docs/assets/stay-confirmation-baseline-probe.txt": {
+      "original": "/tmp/trip-a35-red-3195fb7-source/scripts/trip-a44-baseline-reservation-probe.mjs",
+      "sha256": "673cfe843caad14b2c4669c9ebc13df3f1d4d4198518abb5c2814d2d0aed0a8e",
+      "bytes": 22614
+    }
+  },
+  "invalidInitialEvidence": "Wrong hardcoded source URL in early probes is excluded; clean3195fb7 source-only and reservation RED witnesses are retained instead. Baseline observation focus is after Save, not immediate toggle focus.",
+  "bytePolicy": "All raw RED captures are byte-preserved; whitespace exceptions apply only to their exact paths."
+}

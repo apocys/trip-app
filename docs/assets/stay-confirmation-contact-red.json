@@ -1,0 +1,25 @@
+{
+  "status": "expected-regression-failure",
+  "issue": "A35",
+  "baselineCommit": "3195fb7",
+  "scope": "Actual served full planner, isolated git archive, synthetic local providers. Current unchanged regression script copied into archive; no live repository changes.",
+  "assertion": "A source remains usable without a phone number",
+  "expected": 1,
+  "actual": 0,
+  "selectorBasis": "Exact original.sourceUrl from actual saved snapshot; no hardcoded provider URL",
+  "fixtureSourceUrl": "https://routing.openstreetmap.de/about.html",
+  "rawLog": "/tmp/trip-a35-red-3195fb7.log",
+  "baselineScreenshot": "/tmp/trip-a35-red-3195fb7/stay-editor-baseline-en-390.png",
+  "testScriptSha256": "01066bab2878b873d0754cc1b3c8b481dabe1a73ddbd77d05c18b434422a93b5",
+  "fixtureSha256": "0bc92c358ffed86243307551ada6d4a422864c39093380288390ccb61219d6b3",
+  "uiSha256": "00ad9edaae8d8a1046900455accb7d30b636a122dfcaf5b53cd0896516ac4091",
+  "exitCode": 1,
+  "invalidEarlierEvidence": [
+    "/tmp/trip-a44-red.log",
+    "/tmp/trip-a44-red2.log",
+    "/tmp/trip-a44-green-first.log"
+  ],
+  "invalidEarlierReason": "Those earlier runs asserted a wrong hardcoded project-osrm.org URL and cannot prove this contact defect.",
+  "exactContactObservation": "/tmp/trip-a44-red-3195fb7/contact-observation.json",
+  "exactObservedSourceUrl": "https://routing.openstreetmap.de/about.html"
+}

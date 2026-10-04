@@ -6,8 +6,8 @@ export const validateBreakDetourInput=validateStayDetourInput;
 /** Compares caller-confirmed break addresses without assigning services or entrance access. */
 export function createBreakDetourService({now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null)}={}) {
   const roads=createStayDetourService({now,getRouteEntry});
-  async function breakDetours(input,{route=/** @type {((input:any)=>Promise<any>)|null} */(null),signal=/** @type {AbortSignal|null} */(null)}={}) {
-    const result=await roads.stayDetours(input,{route,signal});
+  async function breakDetours(input,{route=/** @type {((input:any,options?:any)=>Promise<any>)|null} */(null),signal=/** @type {AbortSignal|null} */(null),check=/** @type {(()=>void)|null} */(null)}={}) {
+    const result=await roads.stayDetours(input,{route,signal,check});
     return {...result,results:result.results.map(row=>{
       if(row.status!=='ready')return row;
       const {drivingBeforeStaySeconds,drivingAfterStaySeconds,...rest}=row;

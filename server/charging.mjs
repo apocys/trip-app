@@ -1,3 +1,4 @@
+import {checkRequest, createRequestCoalescer} from './request-lifetime.mjs';
 /** Static IRVE discovery with exact-ID, freshness-gated PAN occupancy reports. */
 export const CHARGING_ENDPOINT = 'https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/bornes-irve/records';
 export const CHARGING_SOURCE = 'https://odre.opendatasoft.com/explore/dataset/bornes-irve/';
@@ -20,16 +21,6 @@ function distance(a, b) {
   const dlat = (b[1] - a[1]) * rad; const dlon = (b[0] - a[0]) * rad;
   const h = Math.sin(dlat / 2) ** 2 + Math.cos(a[1] * rad) * Math.cos(b[1] * rad) * Math.sin(dlon / 2) ** 2;
   return 6371 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(Math.max(0, 1 - h)));
-}
-async function boundedText(response, maxBytes) {
-  if (!response.ok || Number(response.headers.get('content-length')) > maxBytes || !response.body) throw new Error('provider-response');
-  const reader = response.body.getReader(); const chunks = []; let size = 0;
-  try {
-    while (true) { const { done, value } = await reader.read(); if (done) break; size += value.byteLength; if (size > maxBytes) throw new Error('provider-size'); chunks.push(value); }
-  } catch (error) { await reader.cancel().catch(() => {}); throw error; }
-  const bytes = new Uint8Array(size); let offset = 0;
-  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
-  return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
 }
 
 function* csvRows(csv) {
@@ -76,24 +67,30 @@ function parseDynamic(csv) {
 
 /** One process-local national feed cache, shared by every query of its parent adapter. */
 export function createDynamicChargingProvider({ fetchImpl = globalThis.fetch, now = () => Date.now(), timeoutMs = 7000, cacheMs = 300000, retentionMs = 900000, enabled = process.env.TRIP_DYNAMIC_CHARGING_ENABLED !== 'false' } = {}) {
-  let cached = null; let pending = null; let lastAttempt = -Infinity;
-  async function query() {
+  let cached = null; const pending = new Map(); let lastAttempt = -Infinity;
+  // This internal national index was already shared; avoid duplicating a 16 MiB feed for each corridor consumer.
+  const requests = createRequestCoalescer({pending, maxPending: 1, clone: value => value});
+  /** @param {import('./request-lifetime.mjs').RequestOptions} options */
+  async function query(options = {}) {
+    checkRequest(options);
     if (!enabled) return { status: 'disabled', index: null, fetchedAt: null };
     if (cached && now() - cached.at > retentionMs) cached = null;
     if (cached && now() - cached.at < cacheMs) return { status: 'cached', index: cached.index, fetchedAt: cached.fetchedAt };
-    if (pending) return pending;
-    if (now() - lastAttempt < cacheMs) return { status: 'unavailable', index: null, fetchedAt: cached?.fetchedAt ?? null };
-    lastAttempt = now();
-    pending = Promise.resolve().then(async () => {
+    const unavailable = { status: 'unavailable', index: null, fetchedAt: cached?.fetchedAt ?? null };
+    if (!pending.has('national') && now() - lastAttempt < cacheMs) return unavailable;
+    return requests.run('national', options, async lifetime => {
+      lifetime.check(); lastAttempt = now();
       try {
-        const response = await fetchImpl(DYNAMIC_CHARGING_ENDPOINT, { signal: AbortSignal.timeout(timeoutMs), redirect: 'error', headers: { accept: 'text/csv' } });
-        const index = parseDynamic(await boundedText(response, 16 * 1024 * 1024));
+        const index = await lifetime.timeout(timeoutMs, async attempt => {
+          attempt.check();
+          const response = await attempt.wait(fetchImpl(DYNAMIC_CHARGING_ENDPOINT, {signal: attempt.signal, redirect: 'error', headers: {accept: 'text/csv'}}));
+          return parseDynamic(await attempt.readText(response, 16 * 1024 * 1024));
+        });
+        lifetime.check();
         cached = { index, at: now(), fetchedAt: new Date(now()).toISOString() };
         return { status: 'ready', index, fetchedAt: cached.fetchedAt };
-      } catch { return { status: 'unavailable', index: null, fetchedAt: cached?.fetchedAt ?? null }; }
-      finally { pending = null; }
-    });
-    return pending;
+      } catch { lifetime.check(); return { status: 'unavailable', index: null, fetchedAt: cached?.fetchedAt ?? null }; }
+    }, unavailable);
   }
   function clear() { cached = null; lastAttempt = -Infinity; }
   return { query, clear };
@@ -109,8 +106,10 @@ function pointObservation(pointId, feed, now) {
 
 export function createChargingProvider({ fetchImpl = globalThis.fetch, now = () => Date.now(), timeoutMs = 5000, cacheMs = 900000, staleMs = 86400000, minimumIntervalMs = 1000, dynamicEnabled = process.env.TRIP_DYNAMIC_CHARGING_ENABLED !== 'false', dynamicProvider = createDynamicChargingProvider({ fetchImpl, now, enabled: dynamicEnabled }) } = {}) {
   const cache = new Map(); const pending = new Map(); let lastRequest = -Infinity;
+  const requests = createRequestCoalescer({pending, maxPending: 3});
   /** @param {{coordinates: number[], radiusKm?: number}} request */
-  async function staticQuery({ coordinates, radiusKm = 10 }) {
+  async function staticQuery({ coordinates, radiusKm = 10 }, /** @type {import('./request-lifetime.mjs').RequestOptions} */ options = {}) {
+    checkRequest(options);
     if (!Array.isArray(coordinates) || coordinates.length !== 2 || !coordinates.every(Number.isFinite) || Math.abs(coordinates[0]) > 180 || Math.abs(coordinates[1]) > 90 || !Number.isFinite(radiusKm) || radiusKm < 1 || radiusKm > 25) throw new Error('invalid-charging-query');
     const [lon, lat] = coordinates;
     const key = `${lon}:${lat}:${radiusKm}`;
@@ -120,16 +119,24 @@ export function createChargingProvider({ fetchImpl = globalThis.fetch, now = () 
     if (lon < -5.5 || lon > 10 || lat < 41 || lat > 51.6) return { ...base, status: 'no-coverage', fetchedAt: null, fromCache: false, truncated: false };
     const cached = cache.get(key);
     if (cached && now() - cached.at < cacheMs) return { ...cached.data, fromCache: true };
-    if (pending.has(key)) return pending.get(key);
-    if (pending.size >= 3 || now() - lastRequest < minimumIntervalMs) return { ...base, status: 'busy', fetchedAt: null, fromCache: false, truncated: false };
-    lastRequest = now();
-    const task = Promise.resolve().then(async () => {
+    const busy = { ...base, status: 'busy', fetchedAt: null, fromCache: false, truncated: false };
+    if (!pending.has(key)) {
+      if (pending.size >= 3 || now() - lastRequest < minimumIntervalMs) return busy;
+      // Reserve pacing synchronously so concurrent callers cannot all observe the same idle interval.
+      lastRequest = now();
+    }
+    return requests.run(key, options, async lifetime => {
+      lifetime.check();
       try {
         const url = new URL(CHARGING_ENDPOINT); const latDelta = radiusKm / 111; const lonDelta = radiusKm / (111 * Math.cos(lat * Math.PI / 180));
         url.searchParams.set('where', `consolidated_latitude >= ${lat - latDelta} and consolidated_latitude <= ${lat + latDelta} and consolidated_longitude >= ${lon - lonDelta} and consolidated_longitude <= ${lon + lonDelta}`);
         url.searchParams.set('limit', '100');
-        const response = await fetchImpl(url.href, { signal: AbortSignal.timeout(timeoutMs), redirect: 'error', headers: { accept: 'application/json' } });
-        const payload = JSON.parse(await boundedText(response, MAX_BYTES));
+        const payload = await lifetime.timeout(timeoutMs, async attempt => {
+          attempt.check();
+          const response = await attempt.wait(fetchImpl(url.href, {signal: attempt.signal, redirect: 'error', headers: {accept: 'application/json'}}));
+          return attempt.readJson(response, MAX_BYTES);
+        });
+        lifetime.check();
         if (!Array.isArray(payload.results) || payload.results.length > 100) throw new Error('provider-format');
         const fetchedAt = new Date(now()).toISOString(); const stations = new Map(); const seenPoints = new Set();
         for (const row of payload.results) {
@@ -158,22 +165,28 @@ export function createChargingProvider({ fetchImpl = globalThis.fetch, now = () 
         const total = typeof payload.total_count === 'number' && Number.isSafeInteger(payload.total_count) && payload.total_count >= 0 ? payload.total_count : null;
         const data = { ...base, status: all.length ? 'ready' : 'no-data', stations: all.slice(0, 12), fetchedAt, fromCache: false,
           totalReportedRowsInBoundingBox: total, returnedReportedRows: payload.results.length, truncated: total === null || total > payload.results.length || all.length > 12 };
+        lifetime.check();
         if (cache.size >= 32) cache.delete(cache.keys().next().value);
         cache.set(key, { at: now(), data }); return data;
       } catch {
+        lifetime.check();
         if (cached && now() - cached.at <= staleMs) return { ...cached.data, status: 'stale-cache', fromCache: true };
         return { ...base, status: 'unavailable', fetchedAt: null, fromCache: false, truncated: false };
-      } finally { pending.delete(key); }
-    });
-    pending.set(key, task); return task;
+      }
+    }, busy);
   }
-  async function query(request) {
-    const data = await staticQuery(request);
-    if (!data.stations.length) return data;
-    const feed = await dynamicProvider.query(); const connected = Boolean(feed.index);
-    return { ...data, staticDataOnly: !connected, availabilityConnected: connected, dynamicStatus: feed.status, dynamicFetchedAt: feed.fetchedAt, dynamicSourceUrl: DYNAMIC_CHARGING_SOURCE,
+  async function query(request, /** @type {import('./request-lifetime.mjs').RequestOptions} */ options = {}) {
+    checkRequest(options);
+    const data = await staticQuery(request, options);
+    checkRequest(options);
+    if (!data.stations.length) return structuredClone(data);
+    const feed = await dynamicProvider.query(options);
+    checkRequest(options);
+    const connected = Boolean(feed.index);
+    // External records are detached from both the static cache and shared national index.
+    return structuredClone({ ...data, staticDataOnly: !connected, availabilityConnected: connected, dynamicStatus: feed.status, dynamicFetchedAt: feed.fetchedAt, dynamicSourceUrl: DYNAMIC_CHARGING_SOURCE,
       disclosure: `${data.disclosure} Point occupancy is shown only for exact-ID PAN reports no older than three minutes; a retrieved feed does not guarantee fresh station reports.`,
-      stations: data.stations.map(station => ({ ...station, points: station.points.map(point => ({ ...point, ...pointObservation(point.id, feed, now()) })) })) };
+      stations: data.stations.map(station => ({ ...station, points: station.points.map(point => ({ ...point, ...pointObservation(point.id, feed, now()) })) })) });
   }
   return { query };
 }

@@ -1,3 +1,4 @@
+import {checkRequest} from './request-lifetime.mjs';
 import {RequestError} from '../shared/planner.mjs';
 import {validateRouteRequest} from './geography.mjs';
 import {validRoad,validRoadResult,orderedGeometry} from './fuel-detours.mjs';
@@ -10,15 +11,18 @@ export function validateRestaurantSearch(input){
 }
 /** The caller selects a stored road point, never an arbitrary public-query location. */
 export function createRestaurantSearchService({getRouteEntry,provider,now=()=>Date.now()}){
- async function search(raw){
-  const input=validateRestaurantSearch(raw),entry=getRouteEntry(input);let request;
+ async function search(raw,options={}){
+  checkRequest(options);
+  const input=validateRestaurantSearch(raw),entry=structuredClone(getRouteEntry(input));let request;
   try{request=validateRouteRequest(entry?.request);}catch{fail();}
   const points=[request.origin,...(request.waypoints??[]),request.destination],route=entry.routes?.find(row=>row.id===input.routeId);
   const expiry=Math.min(entry.expiresAt,Date.parse(entry.result?.fetchedAt??'')+900000);
   const current=()=>expiry>now()&&validRoadResult(entry.result,request,now())&&route&&validRoad(route,points.length)&&orderedGeometry(route.geometry.coordinates,request);
   if(!current())fail();
   const point=input.at==='origin'?request.origin:input.at==='destination'?request.destination:request.waypoints?.[input.index];if(!point)fail();
-  const result=await provider.query({coordinates:point.coordinates.slice(),radiusMeters:input.radiusMeters});
+  const checkpoint=()=>{checkRequest(options);if(!current())throw new RequestError('The road preview expired during the restaurant search.',[],'INVALID_PROVIDER_REQUEST');};
+  let result;try{result=await provider.query({coordinates:point.coordinates.slice(),radiusMeters:input.radiusMeters},{signal:options.signal,check:checkpoint});}catch(error){checkRequest(options);if(current())throw error;result={};}
+  checkRequest(options);
   if(!current())return {status:'expired',candidates:[],source:result.source,fetchedAt:null,expiresAt:null};
   const fetched=Date.parse(result.fetchedAt??''),sourceExpiry=Math.min(expiry,fetched+900000);
   if(['ready','no-data'].includes(result.status)&&(!Number.isFinite(fetched)||fetched>now()||sourceExpiry<=now()))return {status:'expired',candidates:[],source:result.source,fetchedAt:null,expiresAt:null};

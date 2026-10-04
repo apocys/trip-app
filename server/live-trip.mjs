@@ -1,3 +1,4 @@
+import {checkRequest} from './request-lifetime.mjs';
 import {createRestaurantProvider} from './restaurants.mjs';
 import {createMealCorridorService} from './meal-corridor.mjs';
 import {createMealRoadSearchService} from './meal-road-search.mjs';
@@ -73,8 +74,8 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
   const stayDetourService=createStayDetourService({now,getRouteEntry:routeEntry});
   const breakDetourService=createBreakDetourService({now,getRouteEntry:routeEntry});
   const chargingDetourService=createChargingDetourService({now,getRouteEntry:routeEntry,getChargingEntry:input=>stations.get(input.stationToken)});
-  const itineraryService=createItineraryComparisonService({now,getRouteEntry:routeEntry,resolveFuelPrice,resolveEvSession,resolveStayQuote:selection=>stayQuotes.resolve(selection),quoteTolls:input=>tolls.query(input)});
-  const itinerarySearchService=createItinerarySearchService({now,getRouteEntry:routeEntry,resolveFuelPrice,resolveEvSession,resolveStayQuote:selection=>stayQuotes.resolve(selection),quoteTolls:input=>tolls.query(input)});
+  const itineraryService=createItineraryComparisonService({now,getRouteEntry:routeEntry,resolveFuelPrice,resolveEvSession,resolveStayQuote:selection=>stayQuotes.resolve(selection),quoteTolls:(input,options)=>tolls.query(input,options)});
+  const itinerarySearchService=createItinerarySearchService({now,getRouteEntry:routeEntry,resolveFuelPrice,resolveEvSession,resolveStayQuote:selection=>stayQuotes.resolve(selection),quoteTolls:(input,options)=>tolls.query(input,options)});
   function stayRoadDeadline(entry) {
     const time=now(),observed=Date.parse(entry?.result?.fetchedAt??'');
     if(!entry||!Number.isFinite(time)||!Number.isFinite(entry.expiresAt)
@@ -97,11 +98,14 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
     let suggestions;try{suggestions=suggestedRoadStops(route,{maxDailyDrivingHours:input.maxDailyDrivingHours,departureDate:input.departureDate});}catch{error('Choose a valid driving day and departure date.');}
     return {status:'ready',anchors:suggestions.map(anchor=>({...anchor,anchorToken:put(anchors,{coordinates:anchor.coordinates,roadToken:input.quoteToken,routeId:input.routeId},deadline),anchorExpiresAt:new Date(deadline).toISOString()})),disclosure:suggestions.some(anchor=>anchor.planningBasis==='provider-step-time')?'Approximate areas balanced by reported step driving time. Within-step times are interpolated; traffic, hotel detours, rest stops and arrival hours are not verified.':suggestions.length===1?'Destination area with reported total driving time. Traffic, hotel detours, rest stops and arrival hours are not verified.':'Approximate areas spaced by distance. Daily driving times are unknown; traffic, hotel detours, rest stops and arrival hours are not verified.'};
   }
-  async function hotelSearch(input) {
+  async function hotelSearch(input,options={}) {
+    checkRequest(options);
     exactKeys(input,['anchorToken','checkin','checkout','adults','children','rooms','guestNationality','radiusKm']);
-    const anchor=anchors.get(input.anchorToken);currentStayArea(anchor);
-    const {anchorToken,...query}=input;
-    const result=await hotels.query({...query,coordinates:anchor.coordinates});
+    const anchor=structuredClone(anchors.get(input.anchorToken));currentStayArea(anchor);
+    const lifetime={signal:options.signal,check:()=>{checkRequest(options);currentStayArea(anchor);}};
+    const {anchorToken,...query}=structuredClone(input);
+    const result=await hotels.query({...query,coordinates:anchor.coordinates},lifetime);
+    checkRequest(lifetime);
     const deadline=currentStayArea(anchor);
     if(result.status!=='ready')return result;
     const observed=Date.parse(result.fetchedAt??'');
@@ -112,11 +116,13 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
     const detailToken=put(hotelSearches,{ids:(result.hotels??[]).map(hotel=>hotel.id),quoteToken:quote?.quoteToken??null,roadToken:anchor.roadToken,routeId:anchor.routeId},detailDeadline);
     return {...result,...(quote??{}),hotels:result.hotels.map(approvePhotos),detailToken,detailExpiresAt:new Date(detailDeadline).toISOString(),roadExpiresAt:new Date(deadline).toISOString(),detourStatus:'unverified'};
   }
-  async function hotelDetail(input) {
-    exactKeys(input,['detailToken','hotelId']);const search=hotelSearches.get(input.detailToken);
+  async function hotelDetail(input,options={}) {
+    checkRequest(options);
+    exactKeys(input,['detailToken','hotelId']);input=structuredClone(input);const search=structuredClone(hotelSearches.get(input.detailToken));
     if(!search||search.expiresAt<=now()||!search.ids.includes(input.hotelId))error('Choose a stay from a current search.');
     currentStayArea(search);
-    const result=await hotels.detail({hotelId:input.hotelId});currentStayArea(search);
+    const lifetime={signal:options.signal,check:()=>{checkRequest(options);currentStayArea(search);}};
+    const result=await hotels.detail({hotelId:input.hotelId},lifetime);checkRequest(lifetime);
     if(search.quoteToken)stayQuotes.registerDetails({quoteToken:search.quoteToken,hotelId:input.hotelId,result});return result.hotel?{...result,hotel:approvePhotos(result.hotel)}:result;
   }
   function registerCharging(result) {
@@ -130,34 +136,42 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
     const expiresAt=Math.min(road.expiresAt,...dates.map(value=>value+EV_SESSION_TTL));
     return {...result,stationToken:put(stations,{ids:result.stations.map(station=>station.id),stations:structuredClone(result.stations),status:result.status,fetchedAt:result.fetchedAt,corridorRoad:{quoteToken:road.quoteToken,routeId:road.routeId}},expiresAt),stationExpiresAt:new Date(expiresAt).toISOString()};
   }
-  async function evEstimate(input) {
+  async function evEstimate(input,options={}) {
+    checkRequest(options);
     exactKeys(input,['stationToken','stationId','vehicleId','socStart','socEnd','startTimeMinutes','tariffIds','maxMonthlyFees','language']);
-    const found=stations.get(input.stationToken);
+    input=structuredClone(input);const found=structuredClone(stations.get(input.stationToken));
     if(!found||found.expiresAt<=now()||!found.ids.includes(input.stationId))error('Recheck nearby charging before requesting a session price.');
     const station=found.stations.find(station=>station.id===input.stationId),point=evDiscoveryPoint(station),fetched=Date.parse(station?.fetchedAt??found.fetchedAt);
     if(!point||!Number.isFinite(fetched)||fetched>now()||fetched+EV_SESSION_TTL<=now())error('Recheck a fresh charging point before requesting a session price.');
     const discoveryExpiresAt=Math.min(found.expiresAt,fetched+EV_SESSION_TTL);
-    const catalog=await vehicleCatalog.query();
+    const lifetime={signal:options.signal,check:()=>{checkRequest(options);if(discoveryExpiresAt<=now())error('The charging search expired before requesting a session price.');}};
+    const catalog=await vehicleCatalog.query(lifetime);checkRequest(lifetime);
     if(catalog.status!=='ready'||!catalog.vehicles.some(vehicle=>vehicle.id===input.vehicleId))error('Choose a vehicle from the current connected model list.');
     if(discoveryExpiresAt<=now())error('The charging search expired before requesting a session price.');
-    const {stationToken,...query}=input,result=await evPrices.query(query,point.coordinates.slice());
-    const currentCatalog=await vehicleCatalog.query(),vehicle=currentCatalog.vehicles?.find(vehicle=>vehicle.id===input.vehicleId);
+    const {stationToken,...query}=input,result=await evPrices.query(query,point.coordinates.slice(),lifetime);
+    checkRequest(lifetime);
+    const currentCatalog=await vehicleCatalog.query(lifetime);checkRequest(lifetime);const vehicle=currentCatalog.vehicles?.find(vehicle=>vehicle.id===input.vehicleId);
     if(discoveryExpiresAt<=now()||currentCatalog.status!=='ready'||!vehicle)error('The charging point or vehicle list expired during the session request.');
     return evSessions.register({result,request:query,point,vehicleLabel:vehicle.label,discoveryExpiresAt});
   }
-  async function estimate(input) {
+  async function estimate(input,options={}) {
+    checkRequest(options);
     exactKeys(input,['quoteToken','profile','departureAt','paymentMethod','valueOfTimeCentsPerHour','maxExtraMinutes']);
-    const saved=getRoutes(input);if(!validateCostProfile(input.profile))error('Choose valid energy consumption and prices.');const profile=input.profile;
+    const entry=structuredClone(routeEntry(input)),saved=entry.routes;input=structuredClone(input);if(!validateCostProfile(input.profile))error('Choose valid energy consumption and prices.');const profile=input.profile;
     if(input.departureAt!==undefined&&(typeof input.departureAt!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(input.departureAt)||!Number.isFinite(Date.parse(input.departureAt))))error('Choose a valid departure time.');
     if(input.paymentMethod!==undefined&&!['cash','tag'].includes(input.paymentMethod))error('Choose cash or tag toll payment.');
     for(const [key,max] of [['valueOfTimeCentsPerHour',100000],['maxExtraMinutes',1440]])if(input[key]!==undefined&&(!Number.isSafeInteger(input[key])||input[key]<0||input[key]>max))error('Choose a valid time preference.');
+    const lifetime={signal:options.signal,check:()=>{checkRequest(options);if(!Number.isFinite(now())||!Number.isFinite(entry.expiresAt)||entry.expiresAt<=now())error('The road preview expired. Recheck it before requesting estimates.');}};
     // Sequential requests keep concurrency, retries and invoice exposure bounded.
     const estimates=[];
     for(const route of saved.slice(0,3)) {
-      const toll=await tolls.query({route:route.geometry,departureAt:input.departureAt,paymentMethod:input.paymentMethod??'cash'});
+      checkRequest(lifetime);
+      const toll=await tolls.query({route:structuredClone(route.geometry),departureAt:input.departureAt,paymentMethod:input.paymentMethod??'cash'},lifetime);
+      checkRequest(lifetime);
       const withToll={...route,tolls:{status:toll.status==='ready'?'estimated':'unknown',costCents:toll.tollCents??toll.costCents??null,currency:toll.currency}};
       estimates.push({...withToll,tollSource:toll,cost:calculateRouteCost(withToll,profile)});
     }
+    checkRequest(lifetime);
     const comparison=rankRouteCosts(estimates,profile,{valueOfTimeCentsPerHour:input.valueOfTimeCentsPerHour,maxExtraMinutes:input.maxExtraMinutes});
     return {status:'ready',routes:estimates.map(route=>({id:route.id,distanceMeters:route.distanceMeters,durationSeconds:route.durationSeconds,tollSource:route.tollSource,cost:route.cost})),comparison,fetchedAt:new Date(now()).toISOString(),disclosure:'Road and energy estimates only. Hotels, parking, detours, meals and actual charging sessions are excluded. Unknown components prevent a cheapest-total claim.'};
   }

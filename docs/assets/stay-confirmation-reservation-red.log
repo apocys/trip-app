@@ -1,0 +1,32 @@
+AssertionError [ERR_ASSERTION]: A dirty planned stay must remain unconfirmed until its edits are explicitly reviewed
+
+true !== false
+
+    at reviewedStayCases (file:///private/tmp/trip-a35-red-3195fb7-source/scripts/trip-a44-baseline-reservation-probe.mjs:32:554)
+    at async file:///private/tmp/trip-a35-red-3195fb7-source/scripts/trip-a44-baseline-reservation-probe.mjs:47:2 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: true,
+  expected: false,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: A dirty planned stay must remain unconfirmed until its edits are explicitly reviewed
+
+true !== false
+
+    at reviewedStayCases (file:///private/tmp/trip-a35-red-3195fb7-source/scripts/trip-a44-baseline-reservation-probe.mjs:32:554)
+    at async file:///private/tmp/trip-a35-red-3195fb7-source/scripts/trip-a44-baseline-reservation-probe.mjs:47:2 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: true,
+  expected: false,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.1

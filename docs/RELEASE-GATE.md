@@ -1,5 +1,8 @@
 # Reproducible automated checks
 
+**Current integrated-stage evidence:** [full source-bound receipt](assets/project-reassessment-release-verification.json) passes 2,225 Node tests and 270 groups across all 17 mandatory suites. The stay-confirmation cases raise stop-change minimum checks to 12. All 567 executable fingerprints were rechecked before integrating the unchanged candidate; the receipt's original dirty revision is preserved. All four manual gate families remain unaccepted.
+
+
 This R23 stage gives repository verification one entry point and fresh, source-bound receipts. **A passing automated gate is not production acceptance.** Authentic suppliers, supported coverage, signed physical phones, traveller testing and hosted operations remain open in the [approved roadmap](PROJECT-REVIEW-2026-10-03.md) and [capability matrix](CAPABILITIES.md).
 
 ## Commands and toolchain

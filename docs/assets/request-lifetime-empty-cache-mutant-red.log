@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: A45 cached no-data charging responses detach their empty arrays and search coordinates
+not ok 1 - A45 cached no-data charging responses detach their empty arrays and search coordinates
+  ---
+  duration_ms: 11.470083
+  type: 'test'
+  location: '/private/tmp/trip-charging-empty-mutant-tests.mjs:60:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   8,
+    -   4.8357,
+        45.764
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 4.8357
+    1: 45.764
+  actual:
+    0: 8
+    1: 45.764
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/trip-charging-empty-mutant-tests.mjs:63:206)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 55.46675

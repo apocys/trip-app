@@ -81,13 +81,16 @@ test('fuel streamed byte cap stops oversized UTF-8 bodies without waiting for re
   assert.equal(result.status, 'unavailable'); assert.equal(cancelled, true); assert.ok(chunks <= 3, `bounded chunks: ${chunks}`); assert.deepEqual(result.stations, []);
 });
 
-test('fuel total timeout cancels a stalled body and frees its pending slot even if fetch ignores abort', async () => {
+test('fuel total timeout cancels a stalled body and frees its slot only after the reader drains', async () => {
   let cancelled = 0, signal;
   const provider = createFuelProvider({ timeoutMs: 15, fetchImpl: async (_url, options) => {
     signal = options.signal;
     return new Response(new ReadableStream({ start() {}, cancel() { cancelled++; } }));
   } });
   const result = await provider.query(point(), 'E10'); assert.equal(result.status, 'unavailable'); assert.equal(signal.aborted, true); assert.equal(cancelled, 1);
+  const draining = await provider.query(point(), 'E10'); assert.equal(draining.status, 'unavailable'); assert.match(draining.message, /busy/); assert.equal(cancelled, 1);
+  // Reader cancellation settles its outstanding read asynchronously; capacity stays occupied until then.
+  await new Promise(resolve => setImmediate(resolve));
   const retry = await provider.query(point(), 'E10'); assert.equal(retry.status, 'unavailable'); assert.equal(cancelled, 2);
 });
 

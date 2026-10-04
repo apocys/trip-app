@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { checkRequest, createRequestCoalescer } from './request-lifetime.mjs';
 
 export const TOLL_ENDPOINT = 'https://apis.tollguru.com/toll/v2/complete-polyline-from-mapping-service';
 export const TOLL_SOURCE = 'https://tollguru.com/toll-api-docs';
@@ -18,7 +19,7 @@ function normalizeRequest(input, now) {
     if (typeof input.departureAt !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2})$/.test(input.departureAt) || !Number.isFinite(Date.parse(input.departureAt)) || Number(input.departureAt.slice(11, 13)) > 23 || Number(input.departureAt.slice(14, 16)) > 59 || Number(input.departureAt.slice(17, 19)) > 59 || new Date(Date.parse(input.departureAt.slice(0, 10))).toISOString().slice(0, 10) !== input.departureAt.slice(0, 10)) throw new Error('invalid-toll-departure');
     departureAt = new Date(Date.parse(input.departureAt)).toISOString();
   } else departureAt = new Date(Math.floor(now / 300000) * 300000).toISOString();
-  return { route, departureAt, paymentMethod };
+  return { route: structuredClone(route), departureAt, paymentMethod };
 }
 
 /** Google precision-5 encoding: GeoJSON is longitude/latitude; deltas encode latitude first. */
@@ -27,14 +28,6 @@ export function encodeTollPolyline(coordinates) {
   function encode(delta) { let value = delta < 0 ? ~(delta << 1) : delta << 1; let output = ''; while (value >= 32) { output += String.fromCharCode((32 | value & 31) + 63); value >>>= 5; } return output + String.fromCharCode(value + 63); }
   for (const [lon, lat] of coordinates) { const latitude = Math.round(lat * 100000); const longitude = Math.round(lon * 100000); result += encode(latitude - previousLat) + encode(longitude - previousLon); previousLat = latitude; previousLon = longitude; }
   return result;
-}
-async function responseJson(response) {
-  if (!response.ok || !response.body || Number(response.headers.get('content-length')) > MAX_RESPONSE_BYTES) throw new Error('toll-provider-response');
-  const reader = response.body.getReader(); const chunks = []; let size = 0;
-  try { while (true) { const { done, value } = await reader.read(); if (done) break; size += value.byteLength; if (size > MAX_RESPONSE_BYTES) throw new Error('toll-provider-size'); chunks.push(value); } }
-  catch (error) { await reader.cancel().catch(() => {}); throw error; }
-  const bytes = new Uint8Array(size); let offset = 0; for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
-  return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
 }
 
 /**
@@ -48,10 +41,11 @@ export function createTollProvider({ env = process.env, fetchImpl = globalThis.f
   const rawKey = env.TRIP_TOLLGURU_KEY;
   const key = typeof rawKey === 'string' && /^[\x21-\x7e]{8,2048}$/.test(rawKey) ? rawKey : null;
   const enabled = env.TRIP_TOLLS_ENABLED === 'true'; const budgetReady = Boolean(budget && typeof budget.reserve === 'function');
-  const cache = new Map(); const pending = new Map();
+  const cache = new Map(); const pending = new Map(); const requests = createRequestCoalescer({ pending });
   function capabilities() { return { provider: 'tollguru', configured: Boolean(enabled && key && budgetReady), enabled, credentialConfigured: Boolean(key), budgetControlled: budgetReady,
     vehicleType: VEHICLE, paymentMethods: ['cash', 'tag'], quoteKind: 'provider-estimate', billing: 'custom-polyline-pricing', sourceUrl: TOLL_SOURCE }; }
-  async function query(input) {
+  async function query(input, /** @type {import('./request-lifetime.mjs').RequestOptions} */ options = {}) {
+    checkRequest(options);
     const request = normalizeRequest(input, now());
     const base = { provider: 'tollguru', quoteKind: 'provider-estimate', vehicleType: VEHICLE, paymentMethod: request.paymentMethod, departureAt: request.departureAt,
       currency: null, tollCents: null, hasTolls: null, fuelCents: null, observedAt: null, fromCache: false, sourceUrl: TOLL_SOURCE, disclosure: DISCLOSURE };
@@ -59,17 +53,21 @@ export function createTollProvider({ env = process.env, fetchImpl = globalThis.f
     if (!key) return { ...base, status: 'not-configured', configured: false };
     const cacheKey = createHash('sha256').update(JSON.stringify({ coordinates: request.route.coordinates, vehicle: VEHICLE, departureAt: request.departureAt, paymentMethod: request.paymentMethod })).digest('hex');
     const cached = cache.get(cacheKey);
-    if (cached && now() - cached.at < Math.min(Math.max(cacheMs, 300000), 900000)) return { ...cached.data, fromCache: true };
-    if (pending.has(cacheKey)) return pending.get(cacheKey);
-    if (pending.size >= 2) return { ...base, status: 'busy', configured: true };
-    const task = Promise.resolve().then(async () => {
+    if (cached && now() - cached.at < Math.min(Math.max(cacheMs, 300000), 900000)) return structuredClone({ ...cached.data, fromCache: true });
+    return requests.run(cacheKey, options, async lifetime => {
       try {
-        if (await budget.reserve('tolls') !== true) return { ...base, status: 'budget-exhausted', configured: true };
+        lifetime.check();
+        const allowed = await budget.reserve('tolls'); lifetime.check();
+        if (allowed !== true) return { ...base, status: 'budget-exhausted', configured: true };
         const polyline = encodeTollPolyline(request.route.coordinates);
         const body = JSON.stringify({ mapProvider: 'osm', polyline, vehicle: { type: VEHICLE }, departureTime: request.departureAt, includeParkingFee: false });
         if (Buffer.byteLength(body) > 524288) return { ...base, status: 'invalid-route-size', configured: true };
-        const response = await fetchImpl(TOLL_ENDPOINT, { method: 'POST', redirect: 'error', signal: AbortSignal.timeout(timeoutMs), headers: { 'content-type': 'application/json', accept: 'application/json', 'x-api-key': key }, body });
-        const payload = await responseJson(response);
+        const payload = await lifetime.timeout(timeoutMs, async active => {
+          active.check();
+          const response = await active.wait(fetchImpl(TOLL_ENDPOINT, { method: 'POST', redirect: 'error', signal: active.signal, headers: { 'content-type': 'application/json', accept: 'application/json', 'x-api-key': key }, body }));
+          return active.readJson(response, MAX_RESPONSE_BYTES);
+        });
+        lifetime.check();
         if (!payload || payload.status !== 'ok' || !payload.route || typeof payload.route !== 'object' || Array.isArray(payload.route) || payload.routes !== undefined) throw new Error('toll-provider-schema');
         const observedAt = new Date(now()).toISOString();
         if (payload.route.polyline !== undefined && payload.route.polyline !== polyline) return { ...base, status: 'unmatched-route', configured: true, observedAt };
@@ -80,12 +78,11 @@ export function createTollProvider({ env = process.env, fetchImpl = globalThis.f
         const tollCents = typeof price === 'number' && Number.isFinite(price) && price >= 0 && price <= 100000 && !(payload.route.hasTolls === false && price > 0) ? Math.round((price + Number.EPSILON * Math.max(1, Math.abs(price))) * 100) : null;
         const data = { ...base, status: tollCents === null ? 'unknown' : 'ready', configured: true, currency: 'EUR', tollCents,
           hasTolls: typeof payload.route.hasTolls === 'boolean' ? payload.route.hasTolls : null, observedAt };
+        lifetime.check();
         if (cache.size >= 32) cache.delete(cache.keys().next().value);
         cache.set(cacheKey, { at: now(), data }); return data;
       } catch { return { ...base, status: 'unavailable', configured: true }; }
-      finally { pending.delete(cacheKey); }
-    });
-    pending.set(cacheKey, task); return task;
+    }, { ...base, status: 'busy', configured: true });
   }
   return { query, capabilities };
 }

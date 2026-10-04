@@ -1,3 +1,4 @@
+import {checkRequest} from './request-lifetime.mjs';
 import {createGoogleVenues} from './google-venues.mjs';
 import {googleVenuePage} from './google-venue-page.mjs';
 import http from 'node:http';
@@ -68,7 +69,7 @@ async function loadPlaces(routeId) {
   return Array.isArray(places) ? places.filter(place => !place.routeIds || place.routeIds.includes(routeId)) : [];
 }
 
-export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider = createFuelProvider(), placesProvider = loadPlaces, geographyProvider = /** @type {{geocode:(value:any)=>Promise<any>, route:(value:any)=>Promise<any>, reverse?:(value:any)=>Promise<any>, capabilities?:()=>any}|null} */ (null), chargingProvider = createChargingProvider(), env = process.env, now = () => Date.now(), apiLimit = env.NODE_ENV === 'production' ? 60 : 240, liveServices = /** @type {ReturnType<typeof createLiveTripServices>|null} */ (null),vehicleCatalog=createEvVehicleCatalog({env,now}) } = {}) {
+export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider = createFuelProvider(), placesProvider = loadPlaces, geographyProvider = /** @type {{geocode:(value:any,options?:any)=>Promise<any>, route:(value:any,options?:any)=>Promise<any>, reverse?:(value:any,options?:any)=>Promise<any>, capabilities?:()=>any}|null} */ (null), chargingProvider = createChargingProvider(), env = process.env, now = () => Date.now(), apiLimit = env.NODE_ENV === 'production' ? 60 : 240, liveServices = /** @type {ReturnType<typeof createLiveTripServices>|null} */ (null),vehicleCatalog=createEvVehicleCatalog({env,now}) } = {}) {
   liveServices ??= createLiveTripServices({env,now,vehicleCatalog});
   geographyProvider ??= createGeographyProvider({env,now,budget:liveServices.budget});
   const clients = new Map();
@@ -91,7 +92,12 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
   };
   const server = http.createServer(async (req, res) => {
     securityHeaders(res, production, imageOrigins);
+    const lifetime=new AbortController(),options={signal:lifetime.signal};
+    const disconnected=()=>{if(!res.writableEnded)lifetime.abort();};
+    res.once('close',disconnected);req.once('aborted',disconnected);
+    if(res.destroyed||req.aborted)lifetime.abort();
     try {
+      checkRequest(options);
       if (!req.url || req.url.length > 2048) return fail(res, 414, 'URL_TOO_LONG', 'The request URL is too long.');
       let rawPath;
       try { rawPath = decodeURIComponent(req.url.split('?')[0]); }
@@ -107,14 +113,14 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
       }
       if(url.pathname==='/api/google-venues/prepare'){
         if(req.method!=='POST'||url.search)return fail(res,400,'INVALID_VENUE_REQUEST','Use POST without parameters for venue details.');
-        const result=await googleVenues.prepare(await body(req,4096));
+        const result=await googleVenues.prepare(await body(req,4096),options);checkRequest(options);
         if(result.status!=='ready')return json(res,200,{status:result.status});
         return json(res,200,{status:'ready',frameUrl:`/google-venue.html?token=${result.frameToken}`,venue:result.venue,expiresAt:new Date(result.expiresAt).toISOString()});
       }
       if(url.pathname==='/google-venue.html'){
         if(req.method!=='GET'||[...url.searchParams.keys()].some(key=>!['token','language'].includes(key))||url.searchParams.getAll('token').length!==1||url.searchParams.getAll('language').length>1||!['en','fr'].includes(url.searchParams.get('language')??'en'))return fail(res,400,'INVALID_VENUE_FRAME','This venue view is not available.');
         if(req.headers['sec-fetch-site']==='cross-site')return fail(res,403,'ORIGIN_NOT_ALLOWED','This origin cannot open the venue view.');
-        const binding=await googleVenues.consume(url.searchParams.get('token'));
+        const binding=await googleVenues.consume(url.searchParams.get('token'),options);checkRequest(options);
         if(!binding)return fail(res,410,'VENUE_FRAME_EXPIRED','Reopen the venue details from Miloroute.');
         const page=googleVenuePage(binding,url.searchParams.get('language')??'en');res.setHeader('Content-Security-Policy',page.csp);res.setHeader('X-Frame-Options','SAMEORIGIN');res.setHeader('Permissions-Policy','camera=(), microphone=(), geolocation=()');
         res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Content-Length':Buffer.byteLength(page.html)});res.end(page.html);return;
@@ -134,15 +140,15 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
       if(url.pathname==='/api/ev/vehicles') {
         if(req.method!=='GET')return fail(res,405,'METHOD_NOT_ALLOWED','Use GET for the vehicle list.');
         if(url.search)return fail(res,400,'INVALID_PROVIDER_REQUEST','The vehicle list does not accept parameters.');
-        return json(res,200,await vehicleCatalog.query());
+        const result=await vehicleCatalog.query(options);checkRequest(options);return json(res,200,result);
       }
       if(url.pathname==='/api/fuel-corridor') {
         if(req.method!=='POST')return fail(res,405,'METHOD_NOT_ALLOWED','Use POST for a road fuel search.');
         if(url.search)return fail(res,400,'INVALID_PROVIDER_REQUEST','Road fuel searches do not accept URL parameters.');
         if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']??''))return fail(res,415,'JSON_REQUIRED','Send this request as application/json.');
         const input=await body(req),controller=new AbortController(),cancelled=()=>{if(!res.writableEnded)controller.abort();};
-        res.once('close',cancelled);
-        try{const result=await liveServices.fuelCorridor(input,{queryFuel:(search,fuel)=>fuelProvider.query(search,fuel),signal:controller.signal});if(!controller.signal.aborted)return json(res,200,result);return;}
+        res.once('close',cancelled);if(res.destroyed||req.aborted)controller.abort();
+        try{const result=await liveServices.fuelCorridor(input,{queryFuel:(search,fuel,queryOptions)=>fuelProvider.query(search,fuel,queryOptions),signal:controller.signal});if(!controller.signal.aborted)return json(res,200,result);return;}
         finally{res.removeListener('close',cancelled);}
       }
       if(url.pathname==='/api/charging-corridor') {
@@ -150,8 +156,8 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
         if(url.search)return fail(res,400,'INVALID_PROVIDER_REQUEST','Road charging searches do not accept URL parameters.');
         if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']??''))return fail(res,415,'JSON_REQUIRED','Send this request as application/json.');
         const input=await body(req),controller=new AbortController(),cancelled=()=>{if(!res.writableEnded)controller.abort();};
-        res.once('close',cancelled);
-        try{const result=await liveServices.chargingCorridor(input,{queryCharging:search=>chargingProvider.query(search),signal:controller.signal});if(!controller.signal.aborted)return json(res,200,result);return;}
+        res.once('close',cancelled);if(res.destroyed||req.aborted)controller.abort();
+        try{const result=await liveServices.chargingCorridor(input,{queryCharging:(search,queryOptions)=>chargingProvider.query(search,queryOptions),signal:controller.signal});if(!controller.signal.aborted)return json(res,200,result);return;}
         finally{res.removeListener('close',cancelled);}
       }
       if(['/api/fuel-detours','/api/stay-detours','/api/break-detours','/api/charging-detours'].includes(url.pathname)) {
@@ -160,9 +166,9 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
         if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']??''))return fail(res,415,'JSON_REQUIRED','Send this request as application/json.');
         const input=await body(req),controller=new AbortController();
         const cancelled=()=>{if(!res.writableEnded)controller.abort();};
-        res.once('close',cancelled);
+        res.once('close',cancelled);if(res.destroyed||req.aborted)controller.abort();
         try {
-          const result=await (url.pathname==='/api/charging-detours'?liveServices.chargingDetours:url.pathname==='/api/stay-detours'?liveServices.stayDetours:url.pathname==='/api/break-detours'?liveServices.breakDetours:liveServices.fuelDetours)(input,{route:value=>geographyProvider.route(value),signal:controller.signal});
+          const result=await (url.pathname==='/api/charging-detours'?liveServices.chargingDetours:url.pathname==='/api/stay-detours'?liveServices.stayDetours:url.pathname==='/api/break-detours'?liveServices.breakDetours:liveServices.fuelDetours)(input,{route:(value,queryOptions)=>geographyProvider.route(value,queryOptions),signal:controller.signal});
           if(!controller.signal.aborted)return json(res,200,result);
           return;
         } finally {res.removeListener('close',cancelled);}
@@ -172,7 +178,7 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
         if(url.search)return fail(res,400,'INVALID_PROVIDER_REQUEST','Comparison requests do not accept URL parameters.');
         if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']??''))return fail(res,415,'JSON_REQUIRED','Send this request as application/json.');
         const input=await body(req,url.pathname==='/api/itinerary-search'?262144:65536),controller=new AbortController(),cancelled=()=>{if(!res.writableEnded)controller.abort();};
-        res.once('close',cancelled);
+        res.once('close',cancelled);if(res.destroyed||req.aborted)controller.abort();
         try{const result=await (url.pathname==='/api/itinerary-search'?liveServices.itinerarySearch:liveServices.itineraryComparison)(input,{signal:controller.signal});if(!controller.signal.aborted)return json(res,200,result);return;}
         finally{res.removeListener('close',cancelled);}
       }
@@ -181,7 +187,7 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
         if(url.search)return fail(res,400,'INVALID_PROVIDER_REQUEST','Meal window searches do not accept URL parameters.');
         if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']??''))return fail(res,415,'JSON_REQUIRED','Send this request as application/json.');
         const input=await body(req),controller=new AbortController(),cancelled=()=>{if(!res.writableEnded)controller.abort();};
-        res.once('close',cancelled);
+        res.once('close',cancelled);if(res.destroyed||req.aborted)controller.abort();
         try{const result=await liveServices.mealCorridor(input,{signal:controller.signal});if(!controller.signal.aborted)return json(res,200,result);return;}
         finally{res.removeListener('close',cancelled);}
       }
@@ -192,8 +198,8 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
         const origin=req.headers.origin;
         if(origin&&origin!==`http://${req.headers.host}`&&origin!==`https://${req.headers.host}`)return fail(res,403,'ORIGIN_NOT_ALLOWED','This origin cannot search trip points.');
         const input=await body(req);
-        const result=await (url.pathname==='/api/meal-areas'?liveServices.mealAreas:url.pathname==='/api/meal-restaurants/search'?liveServices.mealRestaurantSearch:liveServices.restaurantSearch)(input);
-        return json(res,200,result);
+        const result=await (url.pathname==='/api/meal-areas'?liveServices.mealAreas:url.pathname==='/api/meal-restaurants/search'?liveServices.mealRestaurantSearch:liveServices.restaurantSearch)(input,options);
+        checkRequest(options);return json(res,200,result);
       }
       if (['/api/hotels/search','/api/hotels/detail','/api/trip-estimates','/api/trip-stops','/api/ev/session-estimates','/api/ev/arrival-preview','/api/energy-trip','/api/journey-trip','/api/fuel-purchase-plan'].includes(url.pathname)) {
         if(req.method!=='POST')return fail(res,405,'METHOD_NOT_ALLOWED','Use POST for this provider request.');
@@ -201,9 +207,10 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
         if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']??''))return fail(res,415,'JSON_REQUIRED','Send this request as application/json.');
         const input=await body(req);
         try {
-          const result=url.pathname==='/api/ev/arrival-preview'?liveServices.evArrival(input):url.pathname==='/api/fuel-purchase-plan'?liveServices.fuelPurchasePlan(input):url.pathname==='/api/journey-trip'?liveServices.journeyTrip(input):url.pathname==='/api/energy-trip'?liveServices.energyTrip(input):url.pathname==='/api/trip-estimates'?await liveServices.estimate(input):url.pathname==='/api/trip-stops'?liveServices.stops(input):url.pathname==='/api/ev/session-estimates'?await liveServices.evEstimate(input):url.pathname==='/api/hotels/detail'?await liveServices.hotelDetail(input):await liveServices.hotelSearch(input);
-          return json(res,200,result);
+          const result=url.pathname==='/api/ev/arrival-preview'?liveServices.evArrival(input):url.pathname==='/api/fuel-purchase-plan'?liveServices.fuelPurchasePlan(input):url.pathname==='/api/journey-trip'?liveServices.journeyTrip(input):url.pathname==='/api/energy-trip'?liveServices.energyTrip(input):url.pathname==='/api/trip-estimates'?await liveServices.estimate(input,options):url.pathname==='/api/trip-stops'?liveServices.stops(input):url.pathname==='/api/ev/session-estimates'?await liveServices.evEstimate(input,options):url.pathname==='/api/hotels/detail'?await liveServices.hotelDetail(input,options):await liveServices.hotelSearch(input,options);
+          checkRequest(options);return json(res,200,result);
         } catch(error) {
+          if(options.signal.aborted)return;
           if(error instanceof RequestError)throw error;
           return fail(res,400,'INVALID_PROVIDER_REQUEST','Check the dates, party, location and estimate inputs.');
         }
@@ -220,7 +227,8 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
         if (req.method !== 'GET') return fail(res, 405, 'METHOD_NOT_ALLOWED', 'Use GET to search for a location.');
         if ([...url.searchParams.keys()].some(key => key !== 'q') || url.searchParams.getAll('q').length !== 1) return fail(res, 400, 'INVALID_QUERY', 'Send one address or place query using q.');
         const query = validateGeocodeQuery(url.searchParams.get('q'));
-        const result = await geographyProvider.geocode(query);
+        const result = await geographyProvider.geocode(query,options);
+        checkRequest(options);
         if (result.status === 'busy') res.setHeader('Retry-After', '1');
         return json(res, 200, result);
       }
@@ -228,7 +236,8 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
         if (req.method !== 'GET') return fail(res, 405, 'METHOD_NOT_ALLOWED', 'Use GET to identify a map point.');
         if ([...url.searchParams.keys()].some(key => !['lon', 'lat'].includes(key)) || ['lon', 'lat'].some(key => url.searchParams.getAll(key).length !== 1)) return fail(res, 400, 'INVALID_QUERY', 'Send one longitude and latitude.');
         const coordinates = validateReverseQuery(url.searchParams.get('lon'), url.searchParams.get('lat'));
-        const result = await geographyProvider.reverse(coordinates);
+        const result = await geographyProvider.reverse(coordinates,options);
+        checkRequest(options);
         if (result.status === 'busy') res.setHeader('Retry-After', '1');
         return json(res, 200, result);
       }
@@ -239,7 +248,8 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
         const origin = req.headers.origin;
         if (origin && origin !== `http://${req.headers.host}` && origin !== `https://${req.headers.host}`) return fail(res, 403, 'ORIGIN_NOT_ALLOWED', 'This origin cannot submit a route.');
         const input = validateRouteRequest(await body(req));
-        const result = await geographyProvider.route(input);
+        const result = await geographyProvider.route(input,options);
+        checkRequest(options);
         if (result.status === 'busy') res.setHeader('Retry-After', '1');
         return json(res, 200, liveServices.register(result,input));
       }
@@ -249,7 +259,8 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
         const numeric=value=>typeof value==='string' && /^[+-]?\d{1,3}(?:\.\d{1,12})?$/.test(value);
         const lon=url.searchParams.get('lon'),lat=url.searchParams.get('lat'),radius=url.searchParams.get('radiusKm')??'10';
         if(![lon,lat,radius].every(numeric)||Math.abs(Number(lon))>180||Math.abs(Number(lat))>90||Number(radius)<1||Number(radius)>25)return fail(res,400,'INVALID_QUERY','Use valid coordinates and radiusKm from 1 to 25.');
-        const result=await chargingProvider.query({coordinates:[Number(lon),Number(lat)],radiusKm:Number(radius)});
+        const result=await chargingProvider.query({coordinates:[Number(lon),Number(lat)],radiusKm:Number(radius)},options);
+        checkRequest(options);
         if(result.status==='busy')res.setHeader('Retry-After','1');
         return json(res,200,liveServices.registerCharging(result));
       }
@@ -258,7 +269,8 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
         let input;
         try { input = parseFuelSearch(url.searchParams); }
         catch { return fail(res, 400, 'INVALID_QUERY', 'Choose a supported city or one longitude, latitude and optional radiusKm from 1 to 25, with a supported fuel grade.'); }
-        return json(res, 200, liveServices.registerFuel(await fuelProvider.query(input.search,input.fuel),input.search));
+        const result=await fuelProvider.query(input.search,input.fuel,options);checkRequest(options);
+        return json(res,200,liveServices.registerFuel(result,input.search));
       }
       if (url.pathname === '/api/places') {
         if (req.method !== 'GET') return fail(res, 405, 'METHOD_NOT_ALLOWED', 'Use GET for the contact directory.');
@@ -287,11 +299,11 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
       res.writeHead(200, { 'Content-Type': mime, 'Cache-Control': 'no-cache', 'Content-Length': file.length });
       res.end(req.method === 'HEAD' ? undefined : file);
     } catch (error) {
-      if (res.writableEnded) return;
+      if (res.writableEnded||res.destroyed||options.signal.aborted) return;
       if (error instanceof RequestError) return fail(res, error.code === 'BODY_TOO_LARGE' ? 413 : 400, error.code, error.message, error.fields);
       // Do not leak filesystem paths, tokens, provider responses, or stack traces.
       return fail(res, 500, 'REQUEST_FAILED', 'This request could not be completed. Try again.');
-    }
+    } finally {res.removeListener('close',disconnected);req.removeListener('aborted',disconnected);}
   });
   server.maxHeadersCount = 60;
   server.keepAliveTimeout = 5000;

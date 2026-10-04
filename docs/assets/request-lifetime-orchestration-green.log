@@ -1,0 +1,988 @@
+TAP version 13
+# Subtest: break roads preserve immutable points, choose fastest valid alternative and expose compact scoped metrics
+ok 1 - break roads preserve immutable points, choose fastest valid alternative and expose compact scoped metrics
+  ---
+  duration_ms: 6.750458
+  type: 'test'
+  ...
+# Subtest: strict malformed requests and duplicate or existing points never probe routing
+ok 2 - strict malformed requests and duplicate or existing points never probe routing
+  ---
+  duration_ms: 2.392833
+  type: 'test'
+  ...
+# Subtest: unbound, stale, sample, wrong-source, malformed and duplicate selected baseline evidence blocks routing
+ok 3 - unbound, stale, sample, wrong-source, malformed and duplicate selected baseline evidence blocks routing
+  ---
+  duration_ms: 2.194167
+  type: 'test'
+  ...
+# Subtest: candidate address labels reject invisible directional and extended control characters
+ok 4 - candidate address labels reject invisible directional and extended control characters
+  ---
+  duration_ms: 0.1865
+  type: 'test'
+  ...
+# Subtest: seven existing ordered stops survive insertion, eight stops cannot add another
+ok 5 - seven existing ordered stops survive insertion, eight stops cannot add another
+  ---
+  duration_ms: 0.798542
+  type: 'test'
+  ...
+# Subtest: different providers, reordered points, missing legs and implausible geometry are unknown without retries
+ok 6 - different providers, reordered points, missing legs and implausible geometry are unknown without retries
+  ---
+  duration_ms: 0.907459
+  type: 'test'
+  ...
+# Subtest: negative detours remain signed and explicit time cap excludes slower alternatives
+ok 7 - negative detours remain signed and explicit time cap excludes slower alternatives
+  ---
+  duration_ms: 0.264666
+  type: 'test'
+  ...
+# Subtest: effective comparison expiry includes cached reroute evidence and later assessment revokes its winner
+ok 8 - effective comparison expiry includes cached reroute evidence and later assessment revokes its winner
+  ---
+  duration_ms: 0.238375
+  type: 'test'
+  ...
+# Subtest: selected comparisons are sequential, paced and ties deterministic; partial evidence withholds winner
+ok 9 - selected comparisons are sequential, paced and ties deterministic; partial evidence withholds winner
+  ---
+  duration_ms: 3009.6975
+  type: 'test'
+  ...
+# Subtest: cancellation and late source expiry invalidate earlier rows and prevent further calls
+ok 10 - cancellation and late source expiry invalidate earlier rows and prevent further calls
+  ---
+  duration_ms: 2006.69425
+  type: 'test'
+  ...
+# Subtest: charging samples unchanged spherical road lengths, starts globally paced, and returns only route progress order
+ok 11 - charging samples unchanged spherical road lengths, starts globally paced, and returns only route progress order
+  ---
+  duration_ms: 6.560584
+  type: 'test'
+  ...
+# Subtest: forged, unbound, expired and non-source roads and caller geometry reject before zero source calls
+ok 12 - forged, unbound, expired and non-source roads and caller geometry reject before zero source calls
+  ---
+  duration_ms: 4.9635
+  type: 'test'
+  ...
+# Subtest: dense geometry checks, loops and date wrapping reuse the fuel geometry without extra area probes
+ok 13 - dense geometry checks, loops and date wrapping reuse the fuel geometry without extra area probes
+  ---
+  duration_ms: 2.813875
+  type: 'test'
+  ...
+# Subtest: off-road, foreign and outside sampled-area rows do not extend provider scope
+ok 14 - off-road, foreign and outside sampled-area rows do not extend provider scope
+  ---
+  duration_ms: 0.994291
+  type: 'test'
+  ...
+# Subtest: static location and repeated point connector/power conflict drops the whole station even outside a later area
+ok 15 - static location and repeated point connector/power conflict drops the whole station even outside a later area
+  ---
+  duration_ms: 2.028
+  type: 'test'
+  ...
+# Subtest: consistent point subsets merge while fresher occupancy changes independently of static directory identity
+ok 16 - consistent point subsets merge while fresher occupancy changes independently of static directory identity
+  ---
+  duration_ms: 0.511417
+  type: 'test'
+  ...
+# Subtest: same-time occupancy conflicts, old, future and foreign dynamic reports are unknown; time passing revokes earlier fresh observations
+ok 17 - same-time occupancy conflicts, old, future and foreign dynamic reports are unknown; time passing revokes earlier fresh observations
+  ---
+  duration_ms: 1.008208
+  type: 'test'
+  ...
+# Subtest: partial, stale, no coverage, no data and echoed area mismatches issue no charging ticket
+ok 18 - partial, stale, no coverage, no data and echoed area mismatches issue no charging ticket
+  ---
+  duration_ms: 1.124583
+  type: 'test'
+  ...
+# Subtest: union cap and truncation preserve bounded-subset scope and known upstream counts
+ok 19 - union cap and truncation preserve bounded-subset scope and known upstream counts
+  ---
+  duration_ms: 7.448792
+  type: 'test'
+  ...
+# Subtest: two operation limit and global pacing survive busy and cancellation without retries
+ok 20 - two operation limit and global pacing survive busy and cancellation without retries
+  ---
+  duration_ms: 3.233333
+  type: 'test'
+  ...
+# Subtest: cancellation and expiry after provider await stop future probes and revoke tickets; final static TTL audit is conservative
+ok 21 - cancellation and expiry after provider await stop future probes and revoke tickets; final static TTL audit is conservative
+  ---
+  duration_ms: 0.539209
+  type: 'test'
+  ...
+# Subtest: real private corridor registry grants only ready fresh tickets, caps source age, and binds detours to the original road
+ok 22 - real private corridor registry grants only ready fresh tickets, caps source age, and binds detours to the original road
+  ---
+  duration_ms: 2007.1155
+  type: 'test'
+  ...
+# Subtest: cancelling a throttle wait releases the lane and never starts the second source area
+ok 23 - cancelling a throttle wait releases the lane and never starts the second source area
+  ---
+  duration_ms: 0.233708
+  type: 'test'
+  ...
+# Subtest: a road expiring while paced cannot start another directory query
+ok 24 - a road expiring while paced cannot start another directory query
+  ---
+  duration_ms: 0.226375
+  type: 'test'
+  ...
+# Subtest: future or expired station source fetch prevents a fresh private ticket without provider-account requests
+ok 25 - future or expired station source fetch prevents a fresh private ticket without provider-account requests
+  ---
+  duration_ms: 0.326375
+  type: 'test'
+  ...
+# Subtest: unequal dense vertex spacing samples travelled road length rather than vertex positions
+ok 26 - unequal dense vertex spacing samples travelled road length rather than vertex positions
+  ---
+  duration_ms: 0.27075
+  type: 'test'
+  ...
+# Subtest: an aged road caps the private charging ticket at original source expiry and prevents tariff calls across vehicle lookup
+ok 27 - an aged road caps the private charging ticket at original source expiry and prevents tariff calls across vehicle lookup
+  ---
+  duration_ms: 2006.1875
+  type: 'test'
+  ...
+# Subtest: source-selected charging road preserves original order and returns signed scoped metrics without private identity
+ok 28 - source-selected charging road preserves original order and returns signed scoped metrics without private identity
+  ---
+  duration_ms: 3.076417
+  type: 'test'
+  ...
+# Subtest: exact selectors, dense IDs and supported filters reject malformed requests before routing
+ok 29 - exact selectors, dense IDs and supported filters reject malformed requests before routing
+  ---
+  duration_ms: 5.265791
+  type: 'test'
+  ...
+# Subtest: source provenance, addresses, reported points and point-level matching gate route probes
+ok 30 - source provenance, addresses, reported points and point-level matching gate route probes
+  ---
+  duration_ms: 0.982
+  type: 'test'
+  ...
+# Subtest: unready, future, expired and duplicated directory evidence never probes roads
+ok 31 - unready, future, expired and duplicated directory evidence never probes roads
+  ---
+  duration_ms: 0.429042
+  type: 'test'
+  ...
+# Subtest: existing original point duplicates and original eight-stop cap prevent probes
+ok 32 - existing original point duplicates and original eight-stop cap prevent probes
+  ---
+  duration_ms: 0.843458
+  type: 'test'
+  ...
+# Subtest: road source and complete leg checks reuse the existing routing kernel without retries
+ok 33 - road source and complete leg checks reuse the existing routing kernel without retries
+  ---
+  duration_ms: 1.47125
+  type: 'test'
+  ...
+# Subtest: signed negative driving differences are preserved and over-limit rows have no recommendation
+ok 34 - signed negative driving differences are preserved and over-limit rows have no recommendation
+  ---
+  duration_ms: 0.379167
+  type: 'test'
+  ...
+# Subtest: sequential selected roads preserve input order, pacing and deterministic source-ID ties
+ok 35 - sequential selected roads preserve input order, pacing and deterministic source-ID ties
+  ---
+  duration_ms: 1007.448084
+  type: 'test'
+  ...
+# Subtest: partial routing evidence and cancellation withhold recommendation and remaining probes
+ok 36 - partial routing evidence and cancellation withhold recommendation and remaining probes
+  ---
+  duration_ms: 1003.503083
+  type: 'test'
+  ...
+# Subtest: directory expiry during routing and final audit revoke all earlier evidence
+ok 37 - directory expiry during routing and final audit revoke all earlier evidence
+  ---
+  duration_ms: 1003.530084
+  type: 'test'
+  ...
+# Subtest: changed source point, filters or provenance cannot reuse an in-flight selected station
+ok 38 - changed source point, filters or provenance cannot reuse an in-flight selected station
+  ---
+  duration_ms: 1.16125
+  type: 'test'
+  ...
+# Subtest: effective expiry caps original directory, station, road and cached comparison evidence
+ok 39 - effective expiry caps original directory, station, road and cached comparison evidence
+  ---
+  duration_ms: 0.589375
+  type: 'test'
+  ...
+# Subtest: corridor derives three sequential road-length anchors, no caller geometry, and orders by route progress rather than price
+ok 40 - corridor derives three sequential road-length anchors, no caller geometry, and orders by route progress rather than price
+  ---
+  duration_ms: 7.155791
+  type: 'test'
+  ...
+# Subtest: invalid, mismatched, expired and unbound road tickets cannot query the fuel provider
+ok 41 - invalid, mismatched, expired and unbound road tickets cannot query the fuel provider
+  ---
+  duration_ms: 2.307583
+  type: 'test'
+  ...
+# Subtest: degenerate, invalid, antipodal and excessive geometry reject before any source calls
+ok 42 - degenerate, invalid, antipodal and excessive geometry reject before any source calls
+  ---
+  duration_ms: 3.383208
+  type: 'test'
+  ...
+# Subtest: loops retain real road progress and coincident sample anchors are queried only once
+ok 43 - loops retain real road progress and coincident sample anchors are queried only once
+  ---
+  duration_ms: 0.524292
+  type: 'test'
+  ...
+# Subtest: off-road, outside sampled radius, foreign-source and wrong-grade rows cannot become candidates
+ok 44 - off-road, outside sampled radius, foreign-source and wrong-grade rows cannot become candidates
+  ---
+  duration_ms: 0.481958
+  type: 'test'
+  ...
+# Subtest: same station IDs deduplicate conservatively; conflicting source prices remove the ID and disable all cost tickets
+ok 45 - same station IDs deduplicate conservatively; conflicting source prices remove the ID and disable all cost tickets
+  ---
+  duration_ms: 0.3195
+  type: 'test'
+  ...
+# Subtest: partial failure, stale cache, wrong echoed area and no data remain honest and issue no price ticket
+ok 46 - partial failure, stale cache, wrong echoed area and no data remain honest and issue no price ticket
+  ---
+  duration_ms: 1.960542
+  type: 'test'
+  ...
+# Subtest: old price, reported shortage and future price are visible but never eligible for a ready cost ticket
+ok 47 - old price, reported shortage and future price are visible but never eligible for a ready cost ticket
+  ---
+  duration_ms: 5.867167
+  type: 'test'
+  ...
+# Subtest: union caps at twenty route-ordered rows and preserves uncertain and upstream truncation
+ok 48 - union caps at twenty route-ordered rows and preserves uncertain and upstream truncation
+  ---
+  duration_ms: 2.76125
+  type: 'test'
+  ...
+# Subtest: oldest source fetch controls expiry and a later request cannot keep an earlier expired fetch ready
+ok 49 - oldest source fetch controls expiry and a later request cannot keep an earlier expired fetch ready
+  ---
+  duration_ms: 0.770416
+  type: 'test'
+  ...
+# Subtest: two operations may run, a third returns busy without probing, and failures release the concurrency lane
+ok 50 - two operations may run, a third returns busy without probing, and failures release the concurrency lane
+  ---
+  duration_ms: 0.308959
+  type: 'test'
+  ...
+# Subtest: cancellation and road expiry after an await stop remaining source calls and cannot issue a ticket
+ok 51 - cancellation and road expiry after an await stop remaining source calls and cannot issue a ticket
+  ---
+  duration_ms: 0.295875
+  type: 'test'
+  ...
+# Subtest: ready internal corridor ticket powers exact source-price resolution and stays bound to its original road for detours
+ok 52 - ready internal corridor ticket powers exact source-price resolution and stays bound to its original road for detours
+  ---
+  duration_ms: 0.776709
+  type: 'test'
+  ...
+# Subtest: sparse geometry fails closed and spherical sampling handles the dateline without crossing the world
+ok 53 - sparse geometry fails closed and spherical sampling handles the dateline without crossing the world
+  ---
+  duration_ms: 0.291209
+  type: 'test'
+  ...
+# Subtest: a repeated station moved outside the sampled road cannot retain its earlier ticket
+ok 54 - a repeated station moved outside the sampled road cannot retain its earlier ticket
+  ---
+  duration_ms: 0.182
+  type: 'test'
+  ...
+# Subtest: all feed grades support discovery while GPL remains outside petrol/diesel cost tickets
+ok 55 - all feed grades support discovery while GPL remains outside petrol/diesel cost tickets
+  ---
+  duration_ms: 0.854875
+  type: 'test'
+  ...
+# Subtest: a public corridor ticket permits one explicitly selected source-backed detour and keeps station access unverified
+ok 56 - a public corridor ticket permits one explicitly selected source-backed detour and keeps station access unverified
+  ---
+  duration_ms: 0.540541
+  type: 'test'
+  ...
+# Subtest: fuel tickets are issued only for precise current government-source prices and eligible source stations
+ok 57 - fuel tickets are issued only for precise current government-source prices and eligible source stations
+  ---
+  duration_ms: 5.674
+  type: 'test'
+  ...
+# Subtest: detours bind immutable server-owned ordered points and pump prices and select the fastest valid candidate
+ok 58 - detours bind immutable server-owned ordered points and pump prices and select the fastest valid candidate
+  ---
+  duration_ms: 2.204042
+  type: 'test'
+  ...
+# Subtest: tampering, grade mismatch, station duplicates and unsupported units cannot probe routing
+ok 59 - tampering, grade mismatch, station duplicates and unsupported units cannot probe routing
+  ---
+  duration_ms: 1.015167
+  type: 'test'
+  ...
+# Subtest: expired tickets, stale baseline sources and legacy unbound previews fail before routing
+ok 60 - expired tickets, stale baseline sources and legacy unbound previews fail before routing
+  ---
+  duration_ms: 1.4275
+  type: 'test'
+  ...
+# Subtest: all original stops survive insertion while eight existing stops and existing station points reject
+ok 61 - all original stops survive insertion while eight existing stops and existing station points reject
+  ---
+  duration_ms: 0.630208
+  type: 'test'
+  ...
+# Subtest: provider failures, reordered labels, wrong legs and geometries return unknown without fabricated metrics or retries
+ok 62 - provider failures, reordered labels, wrong legs and geometries return unknown without fabricated metrics or retries
+  ---
+  duration_ms: 3.031792
+  type: 'test'
+  ...
+# Subtest: price freshness is revalidated after routing and cancellation stops subsequent station calls
+ok 63 - price freshness is revalidated after routing and cancellation stops subsequent station calls
+  ---
+  duration_ms: 0.928375
+  type: 'test'
+  ...
+# Subtest: a later station request cannot leave an expired earlier price in the final recommendation
+ok 64 - a later station request cannot leave an expired earlier price in the final recommendation
+  ---
+  duration_ms: 1003.017416
+  type: 'test'
+  ...
+# Subtest: up to three explicit comparisons stay sequential and successful rows coexist with unknown results
+ok 65 - up to three explicit comparisons stay sequential and successful rows coexist with unknown results
+  ---
+  duration_ms: 1002.032083
+  type: 'test'
+  ...
+# Subtest: the actual geography adapter output can issue road tokens and route a source-bound station insertion
+ok 66 - the actual geography adapter output can issue road tokens and route a source-bound station insertion
+  ---
+  duration_ms: 4.20225
+  type: 'test'
+  ...
+# Subtest: HTTP comparisons enforce same-origin JSON, query restrictions and source-bound tickets without implicit provider probes
+ok 67 - HTTP comparisons enforce same-origin JSON, query restrictions and source-bound tickets without implicit provider probes
+  ---
+  duration_ms: 25.532625
+  type: 'test'
+  ...
+# Subtest: HTTP disconnect prevents remaining explicit station requests after an in-flight route finishes
+ok 68 - HTTP disconnect prevents remaining explicit station requests after an in-flight route finishes
+  ---
+  duration_ms: 47.751917
+  type: 'test'
+  ...
+# Subtest: selected whole-stay quote and declared purchases are counted once with private derived binding
+ok 69 - selected whole-stay quote and declared purchases are counted once with private derived binding
+  ---
+  duration_ms: 43.515458
+  type: 'test'
+  ...
+# Subtest: global known same-day alternatives share ranking and can yield a scoped winner
+ok 70 - global known same-day alternatives share ranking and can yield a scoped winner
+  ---
+  duration_ms: 2.966917
+  type: 'test'
+  ...
+# Subtest: missing, mismatched and unavailable quotes remain explicit candidate obligations
+ok 71 - missing, mismatched and unavailable quotes remain explicit candidate obligations
+  ---
+  duration_ms: 10.801791
+  type: 'test'
+  ...
+# Subtest: strict selectors and reserved quote obligations reject client monetary authority before adapter work
+ok 72 - strict selectors and reserved quote obligations reject client monetary authority before adapter work
+  ---
+  duration_ms: 3.303291
+  type: 'test'
+  ...
+# Subtest: malformed, expired, stale or inconsistent source snapshots block every supplier probe
+ok 73 - malformed, expired, stale or inconsistent source snapshots block every supplier probe
+  ---
+  duration_ms: 3.29325
+  type: 'test'
+  ...
+# Subtest: a comparison cannot change endpoints, party, policy, inventory, ranking or departure between candidates
+ok 74 - a comparison cannot change endpoints, party, policy, inventory, ranking or departure between candidates
+  ---
+  duration_ms: 22.812625
+  type: 'test'
+  ...
+# Subtest: overnight whole-polyline toll estimates retain explicit later-day tariff uncertainty
+ok 75 - overnight whole-polyline toll estimates retain explicit later-day tariff uncertainty
+  ---
+  duration_ms: 0.910958
+  type: 'test'
+  ...
+# Subtest: quotes expire at their original observation even after an awaited explicit toll request
+ok 76 - quotes expire at their original observation even after an awaited explicit toll request
+  ---
+  duration_ms: 1.216875
+  type: 'test'
+  ...
+# Subtest: source expiration and cancellation after a toll await stop subsequent calls
+ok 77 - source expiration and cancellation after a toll await stop subsequent calls
+  ---
+  duration_ms: 2.536208
+  type: 'test'
+  ...
+# Subtest: toll evidence binds EUR cash source, vehicle, original departure and original freshness
+ok 78 - toll evidence binds EUR cash source, vehicle, original departure and original freshness
+  ---
+  duration_ms: 5.077542
+  type: 'test'
+  ...
+# Subtest: unknown toll choices and unresolved departure never trigger a supplier request
+ok 79 - unknown toll choices and unresolved departure never trigger a supplier request
+  ---
+  duration_ms: 1.383542
+  type: 'test'
+  ...
+# Subtest: unknown costs and new source obligations share a total 64-slot cap
+ok 80 - unknown costs and new source obligations share a total 64-slot cap
+  ---
+  duration_ms: 1.382875
+  type: 'test'
+  ...
+# Subtest: unknown finite energy fees block a winner over otherwise known feasible alternatives
+ok 81 - unknown finite energy fees block a winner over otherwise known feasible alternatives
+  ---
+  duration_ms: 0.806541
+  type: 'test'
+  ...
+# Subtest: unresolved clocks and windows remain visible across all alternatives without provisional timestamps
+ok 82 - unresolved clocks and windows remain visible across all alternatives without provisional timestamps
+  ---
+  duration_ms: 14.199792
+  type: 'test'
+  ...
+# Subtest: missing current party cannot turn a selected supplier room rate into a known journey price
+ok 83 - missing current party cannot turn a selected supplier room rate into a known journey price
+  ---
+  duration_ms: 1.055833
+  type: 'test'
+  ...
+# Subtest: global witness and UTF-8 response limits include candidate-specific source labels
+ok 84 - global witness and UTF-8 response limits include candidate-specific source labels
+  ---
+  duration_ms: 14.580291
+  type: 'test'
+  ...
+# Subtest: advanced caps count selected whole stays and tolls once before rejecting known excess
+ok 85 - advanced caps count selected whole stays and tolls once before rejecting known excess
+  ---
+  duration_ms: 2.108291
+  type: 'test'
+  ...
+# Subtest: advanced normalized caps form a common policy before paid tolls or rate lookups
+ok 86 - advanced normalized caps form a common policy before paid tolls or rate lookups
+  ---
+  duration_ms: 2.246209
+  type: 'test'
+  ...
+# Subtest: advanced cap uses re-resolved rates after paid work and does not retain expired hotel excess
+ok 87 - advanced cap uses re-resolved rates after paid work and does not retain expired hotel excess
+  ---
+  duration_ms: 0.564208
+  type: 'test'
+  ...
+# Subtest: optional common ranking rejects an explicitly undefined or hidden budget before adapter work
+ok 88 - optional common ranking rejects an explicitly undefined or hidden budget before adapter work
+  ---
+  duration_ms: 0.905916
+  type: 'test'
+  ...
+# Subtest: same meal policy at distinct reviewed venues can compare while dropped or changed intent cannot win
+ok 89 - same meal policy at distinct reviewed venues can compare while dropped or changed intent cannot win
+  ---
+  duration_ms: 29.959541
+  type: 'test'
+  ...
+# Subtest: basic complete-plan meal timing evaluates authoritative route and declared sequential activity
+ok 90 - basic complete-plan meal timing evaluates authoritative route and declared sequential activity
+  ---
+  duration_ms: 2.514291
+  type: 'test'
+  ...
+# Subtest: basic meal bindings and changed meal policies fail before optional paid stay resolvers
+ok 91 - basic meal bindings and changed meal policies fail before optional paid stay resolvers
+  ---
+  duration_ms: 2.459125
+  type: 'test'
+  ...
+# Subtest: basic meal zones and missing clocks preserve unknown evidence without a feasibility claim
+ok 92 - basic meal zones and missing clocks preserve unknown evidence without a feasibility claim
+  ---
+  duration_ms: 33.574041
+  type: 'test'
+  ...
+# Subtest: meal notes attached to a stay never trigger its paid quote resolver in either protocol
+ok 93 - meal notes attached to a stay never trigger its paid quote resolver in either protocol
+  ---
+  duration_ms: 0.676042
+  type: 'test'
+  ...
+# Subtest: bounded meal corridor uses three private timed samples with two-second query spacing
+ok 94 - bounded meal corridor uses three private timed samples with two-second query spacing
+  ---
+  duration_ms: 64.733417
+  type: 'test'
+  ...
+# Subtest: private area issuance is detached from returned coordinates and context and never calls providers
+ok 95 - private area issuance is detached from returned coordinates and context and never calls providers
+  ---
+  duration_ms: 2.277041
+  type: 'test'
+  ...
+# Subtest: strict meal corridor input rejects free queries and forged source context before provider calls
+ok 96 - strict meal corridor input rejects free queries and forged source context before provider calls
+  ---
+  duration_ms: 0.621875
+  type: 'test'
+  ...
+# Subtest: unavailable guidance and expired road cannot consume restaurant queries
+ok 97 - unavailable guidance and expired road cannot consume restaurant queries
+  ---
+  duration_ms: 0.414917
+  type: 'test'
+  ...
+# Subtest: partial failures preserve independent source groups and never retry a busy or unavailable sample
+ok 98 - partial failures preserve independent source groups and never retry a busy or unavailable sample
+  ---
+  duration_ms: 4.628208
+  type: 'test'
+  ...
+# Subtest: disabled or exhausted source stops later samples instead of searching or retrying them
+ok 99 - disabled or exhausted source stops later samples instead of searching or retrying them
+  ---
+  duration_ms: 3.109
+  type: 'test'
+  ...
+# Subtest: all searched empty areas report no-data with limited coverage rather than a complete venue universe
+ok 100 - all searched empty areas report no-data with limited coverage rather than a complete venue universe
+  ---
+  duration_ms: 1.118792
+  type: 'test'
+  ...
+# Subtest: original road and listing deadlines are retained across sampled queries
+ok 101 - original road and listing deadlines are retained across sampled queries
+  ---
+  duration_ms: 0.987167
+  type: 'test'
+  ...
+# Subtest: abort during a held source returns promptly and prevents every later query
+ok 102 - abort during a held source returns promptly and prevents every later query
+  ---
+  duration_ms: 3.816333
+  type: 'test'
+  ...
+# Subtest: a road expiring during a held source discards prior results and stops future queries
+ok 103 - a road expiring during a held source discards prior results and stops future queries
+  ---
+  duration_ms: 0.595875
+  type: 'test'
+  ...
+# Subtest: cancelling the spacing wait prevents dispatch of the next planned sample
+ok 104 - cancelling the spacing wait prevents dispatch of the next planned sample
+  ---
+  duration_ms: 0.57575
+  type: 'test'
+  ...
+# Subtest: the bounded deadline releases a held search and never continues later samples
+ok 105 - the bounded deadline releases a held search and never continues later samples
+  ---
+  duration_ms: 17.151666
+  type: 'test'
+  ...
+# Subtest: a successful source row cannot renew the original wall-clock hard deadline
+ok 106 - a successful source row cannot renew the original wall-clock hard deadline
+  ---
+  duration_ms: 0.882625
+  type: 'test'
+  ...
+# Subtest: independent service factories share an active lane and return busy without queueing
+ok 107 - independent service factories share an active lane and return busy without queueing
+  ---
+  duration_ms: 0.487459
+  type: 'test'
+  ...
+# Subtest: client sampled reply guard rejects altered timing source area tokens counts and completeness claims
+ok 108 - client sampled reply guard rejects altered timing source area tokens counts and completeness claims
+  ---
+  duration_ms: 3.936334
+  type: 'test'
+  ...
+# Subtest: partial client evidence cannot be promoted to complete or used with altered failed-group provenance
+ok 109 - partial client evidence cannot be promoted to complete or used with altered failed-group provenance
+  ---
+  duration_ms: 2.05725
+  type: 'test'
+  ...
+# Subtest: HTTP sampled meal endpoint validates scope and spaces actual source queries by at least two seconds
+ok 110 - HTTP sampled meal endpoint validates scope and spaces actual source queries by at least two seconds
+  ---
+  duration_ms: 4032.029333
+  type: 'test'
+  ...
+# Subtest: meal corridor spaces source calls after asynchronous validation overhead
+ok 111 - meal corridor spaces source calls after asynchronous validation overhead
+  ---
+  duration_ms: 1.394583
+  type: 'test'
+  ...
+# Subtest: meal road area follows step speeds inside the dated lunch window without inserting a venue
+ok 112 - meal road area follows step speeds inside the dated lunch window without inserting a venue
+  ---
+  duration_ms: 57.586583
+  type: 'test'
+  ...
+# Subtest: meal context is exact, detached and rejects impossible dates and hidden fields
+ok 113 - meal context is exact, detached and rejects impossible dates and hidden fields
+  ---
+  duration_ms: 0.383334
+  type: 'test'
+  ...
+# Subtest: meal positions use explicit DST dates and reject ambiguous or nonexistent departure time
+ok 114 - meal positions use explicit DST dates and reject ambiguous or nonexistent departure time
+  ---
+  duration_ms: 96.785084
+  type: 'test'
+  ...
+# Subtest: timed meal area accounts for a declared waypoint break and rejects a forged source waypoint
+ok 115 - timed meal area accounts for a declared waypoint break and rejects a forged source waypoint
+  ---
+  duration_ms: 3.87425
+  type: 'test'
+  ...
+# Subtest: missing or malformed timing cannot create a provider-search position or distance fallback
+ok 116 - missing or malformed timing cannot create a provider-search position or distance fallback
+  ---
+  duration_ms: 2.47375
+  type: 'test'
+  ...
+# Subtest: meal area service authorizes only exact current road context and source-selected meal window
+ok 117 - meal area service authorizes only exact current road context and source-selected meal window
+  ---
+  duration_ms: 0.403041
+  type: 'test'
+  ...
+# Subtest: meal restaurant query uses a private immutable area rather than client location or context
+ok 118 - meal restaurant query uses a private immutable area rather than client location or context
+  ---
+  duration_ms: 3.2985
+  type: 'test'
+  ...
+# Subtest: meal restaurant search rejects free coordinates, foreign tickets, URLs and extra context before source calls
+ok 119 - meal restaurant search rejects free coordinates, foreign tickets, URLs and extra context before source calls
+  ---
+  duration_ms: 0.805917
+  type: 'test'
+  ...
+# Subtest: original road source clock limits derived area lifetime instead of refreshing on token issuance
+ok 120 - original road source clock limits derived area lifetime instead of refreshing on token issuance
+  ---
+  duration_ms: 0.696959
+  type: 'test'
+  ...
+# Subtest: source search held across road expiry discards every candidate and clock
+ok 121 - source search held across road expiry discards every candidate and clock
+  ---
+  duration_ms: 0.537667
+  type: 'test'
+  ...
+# Subtest: restaurant evidence retains its original age and never gains a new source lifetime
+ok 122 - restaurant evidence retains its original age and never gains a new source lifetime
+  ---
+  duration_ms: 1.1745
+  type: 'test'
+  ...
+# Subtest: client meal context binds fresh ordered roads and revokes timing and food-profile identity
+ok 123 - client meal context binds fresh ordered roads and revokes timing and food-profile identity
+  ---
+  duration_ms: 0.66375
+  type: 'test'
+  ...
+# Subtest: client area guard recomputes source position and rejects altered clocks, timing, context or source
+ok 124 - client area guard recomputes source position and rejects altered clocks, timing, context or source
+  ---
+  duration_ms: 2.162875
+  type: 'test'
+  ...
+# Subtest: client area recomputation tolerates browser floating-point drift only within five millimetres
+ok 125 - client area recomputation tolerates browser floating-point drift only within five millimetres
+  ---
+  duration_ms: 2.455041
+  type: 'test'
+  ...
+# Subtest: restaurant recomputation accepts tiny source-area drift while captured area and token stay exact
+ok 126 - restaurant recomputation accepts tiny source-area drift while captured area and token stay exact
+  ---
+  duration_ms: 1.783334
+  type: 'test'
+  ...
+# Subtest: client restaurant guard binds exact timed area and rejects unsupported availability, cost or ratings claims
+ok 127 - client restaurant guard binds exact timed area and rejects unsupported availability, cost or ratings claims
+  ---
+  duration_ms: 3.38175
+  type: 'test'
+  ...
+# Subtest: HTTP meal endpoints enforce JSON, method, origin and private source scope
+ok 128 - HTTP meal endpoints enforce JSON, method, origin and private source scope
+  ---
+  duration_ms: 47.437334
+  type: 'test'
+  ...
+# Subtest: restaurant source receives cancellation and captured road checkpoint
+ok 129 - restaurant source receives cancellation and captured road checkpoint
+  ---
+  duration_ms: 1.909625
+  type: 'test'
+  ...
+# Subtest: restaurant pre-abort consumes no source request
+ok 130 - restaurant pre-abort consumes no source request
+  ---
+  duration_ms: 0.267875
+  type: 'test'
+  ...
+# Subtest: fuel source receives cancellation and captured road checkpoint
+ok 131 - fuel source receives cancellation and captured road checkpoint
+  ---
+  duration_ms: 0.594417
+  type: 'test'
+  ...
+# Subtest: fuel pre-abort consumes no source request
+ok 132 - fuel pre-abort consumes no source request
+  ---
+  duration_ms: 0.188792
+  type: 'test'
+  ...
+# Subtest: charging source receives cancellation and captured road checkpoint
+ok 133 - charging source receives cancellation and captured road checkpoint
+  ---
+  duration_ms: 0.436375
+  type: 'test'
+  ...
+# Subtest: charging pre-abort consumes no source request
+ok 134 - charging pre-abort consumes no source request
+  ---
+  duration_ms: 0.224708
+  type: 'test'
+  ...
+# Subtest: stay rerouting passes lifetime and classifies expired dispatch without another source call
+ok 135 - stay rerouting passes lifetime and classifies expired dispatch without another source call
+  ---
+  duration_ms: 1001.691125
+  type: 'test'
+  ...
+# Subtest: break rerouting passes lifetime and classifies expired dispatch without another source call
+ok 136 - break rerouting passes lifetime and classifies expired dispatch without another source call
+  ---
+  duration_ms: 1001.0965
+  type: 'test'
+  ...
+# Subtest: meal corridor abort reaches the held underlying search and releases the lane without another dispatch
+ok 137 - meal corridor abort reaches the held underlying search and releases the lane without another dispatch
+  ---
+  duration_ms: 0.557958
+  type: 'test'
+  ...
+# Subtest: itinerary paid toll adapter receives the lifetime checkpoint and expiry is not degraded to unknown
+ok 138 - itinerary paid toll adapter receives the lifetime checkpoint and expiry is not degraded to unknown
+  ---
+  duration_ms: 21.0405
+  type: 'test'
+  ...
+# Subtest: restaurant abort while awaiting provider reaches upstream and prevents later samples
+ok 139 - restaurant abort while awaiting provider reaches upstream and prevents later samples
+  ---
+  duration_ms: 0.681667
+  type: 'test'
+  ...
+# Subtest: fuel abort while awaiting provider reaches upstream and prevents later samples
+ok 140 - fuel abort while awaiting provider reaches upstream and prevents later samples
+  ---
+  duration_ms: 0.315209
+  type: 'test'
+  ...
+# Subtest: charging abort while awaiting provider reaches upstream and prevents later samples
+ok 141 - charging abort while awaiting provider reaches upstream and prevents later samples
+  ---
+  duration_ms: 0.211292
+  type: 'test'
+  ...
+# Subtest: private meal-area source propagates signal and expiry checkpoint without publishing expired candidates
+ok 142 - private meal-area source propagates signal and expiry checkpoint without publishing expired candidates
+  ---
+  duration_ms: 43.706833
+  type: 'test'
+  ...
+# Subtest: fuel detour forwards lifetime into rerouting and classifies aborted provider work as cancelled
+ok 143 - fuel detour forwards lifetime into rerouting and classifies aborted provider work as cancelled
+  ---
+  duration_ms: 0.604875
+  type: 'test'
+  ...
+# Subtest: charging detour wrapper preserves both the road and station evidence checkpoints
+ok 144 - charging detour wrapper preserves both the road and station evidence checkpoints
+  ---
+  duration_ms: 1.208
+  type: 'test'
+  ...
+# Subtest: restaurant endpoint binds stored precise point and original source clocks to current road
+ok 145 - restaurant endpoint binds stored precise point and original source clocks to current road
+  ---
+  duration_ms: 8.321208
+  type: 'test'
+  ...
+# Subtest: strict selected-road search never permits arbitrary location, URL or text queries
+ok 146 - strict selected-road search never permits arbitrary location, URL or text queries
+  ---
+  duration_ms: 1.639083
+  type: 'test'
+  ...
+# Subtest: unbound, malformed, stale or unordered registered roads never call restaurant source
+ok 147 - unbound, malformed, stale or unordered registered roads never call restaurant source
+  ---
+  duration_ms: 1.228875
+  type: 'test'
+  ...
+# Subtest: a road expiring while the source is held discards all candidates
+ok 148 - a road expiring while the source is held discards all candidates
+  ---
+  duration_ms: 0.29025
+  type: 'test'
+  ...
+# Subtest: food reply guards reject mismatched scope, hidden availability claims and stale source data
+ok 149 - food reply guards reject mismatched scope, hidden availability claims and stale source data
+  ---
+  duration_ms: 1.672083
+  type: 'test'
+  ...
+# Subtest: client context requires ordered fresh road and preserves profile invalidation
+ok 150 - client context requires ordered fresh road and preserves profile invalidation
+  ---
+  duration_ms: 0.537834
+  type: 'test'
+  ...
+# Subtest: HTTP restaurant searches enforce JSON, method, origin and exact stored-point scope
+ok 151 - HTTP restaurant searches enforce JSON, method, origin and exact stored-point scope
+  ---
+  duration_ms: 23.802292
+  type: 'test'
+  ...
+# Subtest: stay roads preserve immutable points, choose fastest valid alternative and expose compact scoped metrics
+ok 152 - stay roads preserve immutable points, choose fastest valid alternative and expose compact scoped metrics
+  ---
+  duration_ms: 5.867417
+  type: 'test'
+  ...
+# Subtest: strict malformed requests and duplicate or existing points never probe routing
+ok 153 - strict malformed requests and duplicate or existing points never probe routing
+  ---
+  duration_ms: 2.350541
+  type: 'test'
+  ...
+# Subtest: unbound, stale, sample, wrong-source, malformed and duplicate selected baseline evidence blocks routing
+ok 154 - unbound, stale, sample, wrong-source, malformed and duplicate selected baseline evidence blocks routing
+  ---
+  duration_ms: 2.389375
+  type: 'test'
+  ...
+# Subtest: candidate address labels reject invisible directional and extended control characters
+ok 155 - candidate address labels reject invisible directional and extended control characters
+  ---
+  duration_ms: 0.193875
+  type: 'test'
+  ...
+# Subtest: seven existing ordered stops survive insertion, eight stops cannot add another
+ok 156 - seven existing ordered stops survive insertion, eight stops cannot add another
+  ---
+  duration_ms: 0.961333
+  type: 'test'
+  ...
+# Subtest: different providers, reordered points, missing legs and implausible geometry are unknown without retries
+ok 157 - different providers, reordered points, missing legs and implausible geometry are unknown without retries
+  ---
+  duration_ms: 0.985416
+  type: 'test'
+  ...
+# Subtest: negative detours remain signed and explicit time cap excludes slower alternatives
+ok 158 - negative detours remain signed and explicit time cap excludes slower alternatives
+  ---
+  duration_ms: 0.273208
+  type: 'test'
+  ...
+# Subtest: effective comparison expiry includes cached reroute evidence and later assessment revokes its winner
+ok 159 - effective comparison expiry includes cached reroute evidence and later assessment revokes its winner
+  ---
+  duration_ms: 0.237292
+  type: 'test'
+  ...
+# Subtest: selected comparisons are sequential, paced and ties deterministic; partial evidence withholds winner
+ok 160 - selected comparisons are sequential, paced and ties deterministic; partial evidence withholds winner
+  ---
+  duration_ms: 2008.738125
+  type: 'test'
+  ...
+# Subtest: cancellation and late source expiry invalidate earlier rows and prevent further calls
+ok 161 - cancellation and late source expiry invalidate earlier rows and prevent further calls
+  ---
+  duration_ms: 2004.258875
+  type: 'test'
+  ...
+# Subtest: HTTP enforces JSON, methods, queries, origin, body size, no-store and never probes paid hotel services
+ok 162 - HTTP enforces JSON, methods, queries, origin, body size, no-store and never probes paid hotel services
+  ---
+  duration_ms: 37.516792
+  type: 'test'
+  ...
+# Subtest: HTTP disconnect cancels remaining selected stay comparisons
+ok 163 - HTTP disconnect cancels remaining selected stay comparisons
+  ---
+  duration_ms: 46.308375
+  type: 'test'
+  ...
+1..163
+# tests 163
+# suites 0
+# pass 163
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5098.604542

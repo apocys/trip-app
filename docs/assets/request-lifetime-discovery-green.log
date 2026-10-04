@@ -1,0 +1,412 @@
+TAP version 13
+# Subtest: charging uses bounded fixed provider, groups EVSEs, preserves unknown live price and status
+ok 1 - charging uses bounded fixed provider, groups EVSEs, preserves unknown live price and status
+  ---
+  duration_ms: 13.099
+  type: 'test'
+  ...
+# Subtest: charging rejects unsafe query and does not fetch outside coverage
+ok 2 - charging rejects unsafe query and does not fetch outside coverage
+  ---
+  duration_ms: 0.308875
+  type: 'test'
+  ...
+# Subtest: charging excludes wrong/outside coordinates, missing and duplicate IDs, invalid power/date
+ok 3 - charging excludes wrong/outside coordinates, missing and duplicate IDs, invalid power/date
+  ---
+  duration_ms: 0.603584
+  type: 'test'
+  ...
+# Subtest: charging labels bounded subset and caps visible stations at 12
+ok 4 - charging labels bounded subset and caps visible stations at 12
+  ---
+  duration_ms: 0.752375
+  type: 'test'
+  ...
+# Subtest: charging coalesces requests, rate limits different coordinates and recovers after cooldown
+ok 5 - charging coalesces requests, rate limits different coordinates and recovers after cooldown
+  ---
+  duration_ms: 0.707041
+  type: 'test'
+  ...
+# Subtest: charging outage uses explicitly stale static cache only for 24 hours
+ok 6 - charging outage uses explicitly stale static cache only for 24 hours
+  ---
+  duration_ms: 0.533417
+  type: 'test'
+  ...
+# Subtest: charging rejects malformed, oversized and HTTP failure responses
+ok 7 - charging rejects malformed, oversized and HTTP failure responses
+  ---
+  duration_ms: 1.572875
+  type: 'test'
+  ...
+# Subtest: charging timeout returns unavailable and future observation stays unknown
+ok 8 - charging timeout returns unavailable and future observation stays unknown
+  ---
+  duration_ms: 5.997917
+  type: 'test'
+  ...
+# Subtest: dynamic exact-ID fresh reports normalize official operation and occupancy states
+ok 9 - dynamic exact-ID fresh reports normalize official operation and occupancy states
+  ---
+  duration_ms: 2.390542
+  type: 'test'
+  ...
+# Subtest: dynamic stale, future, ID mismatch and invalid states never claim availability
+ok 10 - dynamic stale, future, ID mismatch and invalid states never claim availability
+  ---
+  duration_ms: 2.042292
+  type: 'test'
+  ...
+# Subtest: dynamic duplicates choose newest exact record; same timestamp conflicts remain unknown
+ok 11 - dynamic duplicates choose newest exact record; same timestamp conflicts remain unknown
+  ---
+  duration_ms: 0.472792
+  type: 'test'
+  ...
+# Subtest: dynamic cache coalesces national downloads and recomputes point freshness on cached static queries
+ok 12 - dynamic cache coalesces national downloads and recomputes point freshness on cached static queries
+  ---
+  duration_ms: 0.327042
+  type: 'test'
+  ...
+# Subtest: dynamic outage preserves static discovery; failures cooldown, off switch and clearing prevent inappropriate reuse
+ok 13 - dynamic outage preserves static discovery; failures cooldown, off switch and clearing prevent inappropriate reuse
+  ---
+  duration_ms: 0.6
+  type: 'test'
+  ...
+# Subtest: dynamic CSV handles quotes/CRLF, strict headers, invalid dates and streaming size bounds
+ok 14 - dynamic CSV handles quotes/CRLF, strict headers, invalid dates and streaming size bounds
+  ---
+  duration_ms: 3.739875
+  type: 'test'
+  ...
+# Subtest: fuel: pre-aborted or invalid evidence cannot dispatch discovery
+ok 15 - fuel: pre-aborted or invalid evidence cannot dispatch discovery
+  ---
+  duration_ms: 0.886333
+  type: 'test'
+  ...
+# Subtest: fuel: cancelling one coalesced consumer preserves the active consumer
+ok 16 - fuel: cancelling one coalesced consumer preserves the active consumer
+  ---
+  duration_ms: 11.189958
+  type: 'test'
+  ...
+# Subtest: fuel: all-cancelled late supplier responses are drained without cache publication
+ok 17 - fuel: all-cancelled late supplier responses are drained without cache publication
+  ---
+  duration_ms: 1.42075
+  type: 'test'
+  ...
+# Subtest: charging: pre-aborted or invalid evidence cannot dispatch discovery
+ok 18 - charging: pre-aborted or invalid evidence cannot dispatch discovery
+  ---
+  duration_ms: 0.255834
+  type: 'test'
+  ...
+# Subtest: charging: cancelling one coalesced consumer preserves the active consumer
+ok 19 - charging: cancelling one coalesced consumer preserves the active consumer
+  ---
+  duration_ms: 1.670166
+  type: 'test'
+  ...
+# Subtest: charging: all-cancelled late supplier responses are drained without cache publication
+ok 20 - charging: all-cancelled late supplier responses are drained without cache publication
+  ---
+  duration_ms: 0.746292
+  type: 'test'
+  ...
+# Subtest: restaurant: pre-aborted or invalid evidence cannot dispatch discovery
+ok 21 - restaurant: pre-aborted or invalid evidence cannot dispatch discovery
+  ---
+  duration_ms: 2.209667
+  type: 'test'
+  ...
+# Subtest: restaurant: cancelling one coalesced consumer preserves the active consumer
+ok 22 - restaurant: cancelling one coalesced consumer preserves the active consumer
+  ---
+  duration_ms: 1.732666
+  type: 'test'
+  ...
+# Subtest: restaurant: all-cancelled late supplier responses are drained without cache publication
+ok 23 - restaurant: all-cancelled late supplier responses are drained without cache publication
+  ---
+  duration_ms: 0.529458
+  type: 'test'
+  ...
+# Subtest: restaurant: cancellation during persistent reservation spends it but cannot start fetch
+ok 24 - restaurant: cancellation during persistent reservation spends it but cannot start fetch
+  ---
+  duration_ms: 0.94775
+  type: 'test'
+  ...
+# Subtest: dynamic charging: independent searches share a national feed while one cancels
+ok 25 - dynamic charging: independent searches share a national feed while one cancels
+  ---
+  duration_ms: 1.282125
+  type: 'test'
+  ...
+# Subtest: fuel: a supplier reply rechecks each consumer's evidence without poisoning other consumers
+ok 26 - fuel: a supplier reply rechecks each consumer's evidence without poisoning other consumers
+  ---
+  duration_ms: 0.733042
+  type: 'test'
+  ...
+# Subtest: fuel: cancellation interrupts a stalled response body and cannot cache its fragments
+ok 27 - fuel: cancellation interrupts a stalled response body and cannot cache its fragments
+  ---
+  duration_ms: 0.649708
+  type: 'test'
+  ...
+# Subtest: charging: a supplier reply rechecks each consumer's evidence without poisoning other consumers
+ok 28 - charging: a supplier reply rechecks each consumer's evidence without poisoning other consumers
+  ---
+  duration_ms: 0.694125
+  type: 'test'
+  ...
+# Subtest: charging: cancellation interrupts a stalled response body and cannot cache its fragments
+ok 29 - charging: cancellation interrupts a stalled response body and cannot cache its fragments
+  ---
+  duration_ms: 0.478708
+  type: 'test'
+  ...
+# Subtest: restaurant: a supplier reply rechecks each consumer's evidence without poisoning other consumers
+ok 30 - restaurant: a supplier reply rechecks each consumer's evidence without poisoning other consumers
+  ---
+  duration_ms: 0.667292
+  type: 'test'
+  ...
+# Subtest: restaurant: cancellation interrupts a stalled response body and cannot cache its fragments
+ok 31 - restaurant: cancellation interrupts a stalled response body and cannot cache its fragments
+  ---
+  duration_ms: 0.36625
+  type: 'test'
+  ...
+# Subtest: dynamic charging: abandoning the last consumer cancels a late CSV and cannot refill national cache
+ok 32 - dynamic charging: abandoning the last consumer cancels a late CSV and cannot refill national cache
+  ---
+  duration_ms: 0.530291
+  type: 'test'
+  ...
+# Subtest: charging: same-turn distinct searches cannot bypass supplier pacing
+ok 33 - charging: same-turn distinct searches cannot bypass supplier pacing
+  ---
+  duration_ms: 0.286458
+  type: 'test'
+  ...
+# Subtest: point fuel queries preserve exact longitude-first radius context and bound returned price sorting
+ok 34 - point fuel queries preserve exact longitude-first radius context and bound returned price sorting
+  ---
+  duration_ms: 12.949291
+  type: 'test'
+  ...
+# Subtest: fuel cache isolates point, radius, grade and city contexts and re-evaluates cached report freshness
+ok 35 - fuel cache isolates point, radius, grade and city contexts and re-evaluates cached report freshness
+  ---
+  duration_ms: 1.656584
+  type: 'test'
+  ...
+# Subtest: fuel stale fallback cannot transfer a station or search label to another point or radius
+ok 36 - fuel stale fallback cannot transfer a station or search label to another point or radius
+  ---
+  duration_ms: 1.027875
+  type: 'test'
+  ...
+# Subtest: fuel cache evicts least recently used entries rather than growing without bound
+ok 37 - fuel cache evicts least recently used entries rather than growing without bound
+  ---
+  duration_ms: 1.40475
+  type: 'test'
+  ...
+# Subtest: fuel provider coalesces identical pending points but allows at most three distinct upstream requests
+ok 38 - fuel provider coalesces identical pending points but allows at most three distinct upstream requests
+  ---
+  duration_ms: 1.237834
+  type: 'test'
+  ...
+# Subtest: fuel streamed byte cap stops oversized UTF-8 bodies without waiting for response.text or the end of the stream
+ok 39 - fuel streamed byte cap stops oversized UTF-8 bodies without waiting for response.text or the end of the stream
+  ---
+  duration_ms: 0.61775
+  type: 'test'
+  ...
+# Subtest: fuel total timeout cancels a stalled body and frees its slot only after the reader drains
+ok 40 - fuel total timeout cancels a stalled body and frees its slot only after the reader drains
+  ---
+  duration_ms: 33.902166
+  type: 'test'
+  ...
+# Subtest: fuel rejects advertised oversize, invalid JSON, malformed payloads and provider errors safely
+ok 41 - fuel rejects advertised oversize, invalid JSON, malformed payloads and provider errors safely
+  ---
+  duration_ms: 1.036625
+  type: 'test'
+  ...
+# Subtest: fuel provider rejects unsupported internal search inputs without invoking the fixed upstream
+ok 42 - fuel provider rejects unsupported internal search inputs without invoking the fixed upstream
+  ---
+  duration_ms: 0.355542
+  type: 'test'
+  ...
+# Subtest: fuel cancels a late response body after the total request timeout
+ok 43 - fuel cancels a late response body after the total request timeout
+  ---
+  duration_ms: 15.421583
+  type: 'test'
+  ...
+# Subtest: fuel unknown or contradictory provider totals remain unknown rather than claiming a complete result
+ok 44 - fuel unknown or contradictory provider totals remain unknown rather than claiming a complete result
+  ---
+  duration_ms: 0.832708
+  type: 'test'
+  ...
+# Subtest: production restaurant attempts are synced before fetch and remain spent after failures and restart
+ok 45 - production restaurant attempts are synced before fetch and remain spent after failures and restart
+  ---
+  duration_ms: 74.103917
+  type: 'test'
+  ...
+# Subtest: restaurant restart cannot bypass the conservative daily maximum or independent provider usage
+ok 46 - restaurant restart cannot bypass the conservative daily maximum or independent provider usage
+  ---
+  duration_ms: 558.411208
+  type: 'test'
+  ...
+# Subtest: production restaurant discovery blocks missing budgets, zero caps, corrupt state and crashed locks
+ok 47 - production restaurant discovery blocks missing budgets, zero caps, corrupt state and crashed locks
+  ---
+  duration_ms: 1522.75875
+  type: 'test'
+  ...
+# Subtest: production restaurant cache and same-key coalescing consume only one durable reservation
+ok 48 - production restaurant cache and same-key coalescing consume only one durable reservation
+  ---
+  duration_ms: 24.928625
+  type: 'test'
+  ...
+# Subtest: concurrent independent production restaurant lanes share one persistent allowance
+ok 49 - concurrent independent production restaurant lanes share one persistent allowance
+  ---
+  duration_ms: 97.124
+  type: 'test'
+  ...
+# Subtest: default live-trip restaurant provider receives the shared guard before any upstream call
+ok 50 - default live-trip restaurant provider receives the shared guard before any upstream call
+  ---
+  duration_ms: 3.186875
+  type: 'test'
+  ...
+# Subtest: configuration preflight rejects enabled production restaurants with missing or exhausted quota
+ok 51 - configuration preflight rejects enabled production restaurants with missing or exhausted quota
+  ---
+  duration_ms: 203.27
+  type: 'test'
+  ...
+# Subtest: production restaurant timeout and oversized response still consume durable attempts
+ok 52 - production restaurant timeout and oversized response still consume durable attempts
+  ---
+  duration_ms: 34.148167
+  type: 'test'
+  ...
+# Subtest: public provider diagnostics expose restaurant budget usability without private state or counters
+ok 53 - public provider diagnostics expose restaurant budget usability without private state or counters
+  ---
+  duration_ms: 30.1205
+  type: 'test'
+  ...
+# Subtest: delayed durable reservation preserves coalescing and two-second spacing between actual upstream starts
+ok 54 - delayed durable reservation preserves coalescing and two-second spacing between actual upstream starts
+  ---
+  duration_ms: 0.941709
+  type: 'test'
+  ...
+# Subtest: restaurant requests strictly whitelist finite points and fixed radii
+ok 55 - restaurant requests strictly whitelist finite points and fixed radii
+  ---
+  duration_ms: 1.147
+  type: 'test'
+  ...
+# Subtest: development default and explicitly approved production source have separate guards
+ok 56 - development default and explicitly approved production source have separate guards
+  ---
+  duration_ms: 3.362792
+  type: 'test'
+  ...
+# Subtest: operator endpoint rejects credentials, parameters, private/IP-looking hosts and HTTP
+ok 57 - operator endpoint rejects credentials, parameters, private/IP-looking hosts and HTTP
+  ---
+  duration_ms: 0.148708
+  type: 'test'
+  ...
+# Subtest: bounded fixed Overpass POST preserves mapped points and explicit unknowns
+ok 58 - bounded fixed Overpass POST preserves mapped points and explicit unknowns
+  ---
+  duration_ms: 10.842416
+  type: 'test'
+  ...
+# Subtest: source data sanitization never converts hours/cuisine/diet tags to verified claims
+ok 59 - source data sanitization never converts hours/cuisine/diet tags to verified claims
+  ---
+  duration_ms: 1.328583
+  type: 'test'
+  ...
+# Subtest: invalid identities/geometry/outside-radius/unnamed data are omitted, duplicate source IDs once
+ok 60 - invalid identities/geometry/outside-radius/unnamed data are omitted, duplicate source IDs once
+  ---
+  duration_ms: 0.582916
+  type: 'test'
+  ...
+# Subtest: source caps parse eighty elements, return twelve and mark finite coverage
+ok 61 - source caps parse eighty elements, return twelve and mark finite coverage
+  ---
+  duration_ms: 7.867666
+  type: 'test'
+  ...
+# Subtest: same-key queries deduplicate across instances and distinct queries cannot run concurrently
+ok 62 - same-key queries deduplicate across instances and distinct queries cannot run concurrently
+  ---
+  duration_ms: 0.634292
+  type: 'test'
+  ...
+# Subtest: cached source timestamps stay original and callers cannot mutate retained candidates
+ok 63 - cached source timestamps stay original and callers cannot mutate retained candidates
+  ---
+  duration_ms: 0.5685
+  type: 'test'
+  ...
+# Subtest: daily request and conservative response reservations aggregate process lane and reset next UTC day
+ok 64 - daily request and conservative response reservations aggregate process lane and reset next UTC day
+  ---
+  duration_ms: 0.523417
+  type: 'test'
+  ...
+# Subtest: disabled, HTTP/format/remark failures, oversized headers/streams and timeouts expose no source details
+ok 65 - disabled, HTTP/format/remark failures, oversized headers/streams and timeouts expose no source details
+  ---
+  duration_ms: 13.98275
+  type: 'test'
+  ...
+# Subtest: expired cache never supplies stale data after provider failure
+ok 66 - expired cache never supplies stale data after provider failure
+  ---
+  duration_ms: 0.354708
+  type: 'test'
+  ...
+# Subtest: shared cache remains bounded across many distinct requested points
+ok 67 - shared cache remains bounded across many distinct requested points
+  ---
+  duration_ms: 6.82025
+  type: 'test'
+  ...
+1..67
+# tests 67
+# suites 0
+# pass 67
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2633.328667

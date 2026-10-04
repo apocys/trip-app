@@ -1,4 +1,5 @@
 import { isIP } from 'node:net';
+import { checkRequest, createRequestCoalescer } from './request-lifetime.mjs';
 import { RequestError } from '../shared/planner.mjs';
 import { validCoordinates } from './geography.mjs';
 
@@ -118,16 +119,6 @@ function recommendation(hotels) {
   return { ...best, currency: 'EUR', comparisonScope: 'returned-fully-priced-options-for-same-dates-and-room-occupancy', reason: 'Lowest complete public quote including disclosed mandatory fees among returned options for these dates and rooms. Amenities and cancellation terms may differ.' };
 }
 
-async function boundedJson(response, maxBytes) {
-  if (!response.ok || response.status >= 300 || response.redirected || Number(response.headers.get('content-length')) > maxBytes || !response.body || !/^application\/json(?:\s*;|$)/i.test(response.headers.get('content-type') ?? '')) throw new Error('hotel-provider-response');
-  const reader = response.body.getReader(); const chunks = []; let size = 0;
-  try { while (true) { const { done, value } = await reader.read(); if (done) break; size += value.byteLength; if (size > maxBytes) throw new Error('hotel-provider-size'); chunks.push(value); } }
-  catch (error) { await reader.cancel().catch(() => {}); throw error; }
-  const bytes = new Uint8Array(size); let offset = 0;
-  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
-  return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
-}
-
 /** Read-only provider. Search and details never call prebook, payments or booking endpoints. */
 export function createHotelProvider({ env = process.env, fetchImpl = globalThis.fetch, now = Date.now, budget = null, timeoutMs = 8000, cacheMs = 30000, maxBytes = 1048576 } = {}) {
   const environment = ['sandbox', 'production'].includes(env.TRIP_LITEAPI_ENV) ? env.TRIP_LITEAPI_ENV : null;
@@ -138,44 +129,45 @@ export function createHotelProvider({ env = process.env, fetchImpl = globalThis.
   const approvalConfigured = env.TRIP_LITEAPI_READ_ONLY_APPROVED === 'true';
   const enabled = configurationReady && (environment === 'sandbox' || approvalConfigured);
   const disabledStatus = configurationReady && environment === 'production' && !approvalConfigured ? 'not-approved' : 'disabled';
-  const cache = new Map(); const pending = new Map();
+  const cache = new Map(); const pending = new Map(); const requests = createRequestCoalescer({ pending });
   const base = () => ({ provider: 'Nuitee Connect / LiteAPI', environment, sandbox: environment === 'sandbox', sourceUrl: HOTEL_SOURCE, bookable: false, bookingStatus: 'not-booked', fromCache: false, fetchedAt: null });
   function capabilities() { return { configured: enabled, approvalConfigured, hotelSearch: enabled ? 'configured' : 'disabled', hotelDetails: enabled ? 'configured' : 'disabled', hotelBooking: 'disabled', environment, sandbox: environment === 'sandbox', upstreamHealth: 'not-probed' }; }
-  async function requestJson(url, options) {
-    if (!await budget.reserve('hotels')) throw new Error('hotel-budget-exhausted');
-    const controller = new AbortController(); let timer;
-    try {
-      const deadline = new Promise((_, reject) => { timer = setTimeout(() => { controller.abort(); reject(new Error('hotel-timeout')); }, Math.max(1, Math.min(timeoutMs, 10000))); });
-      return await Promise.race([Promise.resolve().then(async () => {
-        const response = await fetchImpl(url, { ...options, signal: controller.signal, redirect: 'error', headers: { accept: 'application/json', 'X-API-Key': key, ...(options.method === 'POST' ? { 'content-type': 'application/json' } : {}) } });
-        if (response.status === 204) return { data: [], hotels: [], sandbox: environment === 'sandbox' };
-        return boundedJson(response, Math.max(1024, Math.min(maxBytes, 1048576)));
-      }), deadline]);
-    } finally { clearTimeout(timer); }
+  async function requestJson(url, options, lifetime) {
+    lifetime.check();
+    const allowed = await budget.reserve('hotels'); lifetime.check();
+    if (!allowed) throw new Error('hotel-budget-exhausted');
+    return lifetime.timeout(Math.max(1, Math.min(timeoutMs, 10000)), async active => {
+      active.check();
+      const response = await active.wait(fetchImpl(url, { ...options, signal: active.signal, redirect: 'error', headers: { accept: 'application/json', 'X-API-Key': key, ...(options.method === 'POST' ? { 'content-type': 'application/json' } : {}) } }));
+      if (response.status === 204) return { data: [], hotels: [], sandbox: environment === 'sandbox' };
+      if (response.redirected || !/^application\/json(?:\s*;|$)/i.test(response.headers.get('content-type') ?? '')) {
+        if(response.body)void active.track(response.body.cancel()).catch(()=>{});
+        throw new Error('hotel-provider-response');
+      }
+      return active.readJson(response, Math.max(1024, Math.min(maxBytes, 1048576)));
+    });
   }
-  async function cachedCall(cacheKey, ttl, fallback, run) {
+  async function cachedCall(cacheKey, ttl, fallback, run, options) {
+    checkRequest(options);
     const cached = cache.get(cacheKey);
     if (cached && now() - cached.at < ttl) return structuredClone({ ...cached.data, fromCache: true });
-    if (pending.has(cacheKey)) return structuredClone(await pending.get(cacheKey));
-    if (pending.size >= 2) return { ...fallback, status: 'busy' };
-    const task = Promise.resolve().then(async () => {
+    return requests.run(cacheKey, options, async lifetime => {
       try {
-        const data = await run();
+        const data = await run(lifetime); lifetime.check();
         if (cache.size >= 64) cache.delete(cache.keys().next().value);
         cache.set(cacheKey, { at: now(), data }); return data;
       } catch (error) { return { ...fallback, status: error?.message === 'hotel-budget-exhausted' ? 'budget-exhausted' : 'unavailable' }; }
-      finally { pending.delete(cacheKey); }
-    });
-    pending.set(cacheKey, task); return structuredClone(await task);
+    }, { ...fallback, status: 'busy' });
   }
-  async function query(input) {
+  async function query(input, /** @type {import('./request-lifetime.mjs').RequestOptions} */ options = {}) {
+    checkRequest(options);
     const request = validateHotelQuery(input, now());
     const fallback = { ...base(), ...request, hotels: [], recommendation: null, truncated: false, disclosure: 'Read-only hotel quotes for the exact dates and distributed room occupancies. Rates may change; no reservation is held. Public price uses supplier suggested selling price and disclosed excluded fees. Results are a bounded subset, not an exhaustive cheapest-hotel search.' };
     if (environment === 'sandbox') fallback.disclosure = `Sandbox test inventory and prices; unavailable for real booking. ${fallback.disclosure}`;
     if (!enabled) return { ...fallback, status: disabledStatus };
-    return cachedCall(`rates:${JSON.stringify(request)}`, Math.max(0, Math.min(cacheMs, 60000)), fallback, async () => {
+    return cachedCall(`rates:${JSON.stringify(request)}`, Math.max(0, Math.min(cacheMs, 60000)), fallback, async lifetime => {
       const payload = await requestJson(HOTEL_RATES_ENDPOINT, { method: 'POST', body: JSON.stringify({ latitude: request.coordinates[1], longitude: request.coordinates[0], radius: Math.round(request.radiusKm * 1000),
-        checkin: request.checkin, checkout: request.checkout, currency: 'EUR', guestNationality: request.guestNationality, occupancies: request.occupancies, limit: MAX_HOTELS, maxRatesPerHotel: MAX_OFFERS, includeHotelData: true, timeout: 6 }) });
+        checkin: request.checkin, checkout: request.checkout, currency: 'EUR', guestNationality: request.guestNationality, occupancies: request.occupancies, limit: MAX_HOTELS, maxRatesPerHotel: MAX_OFFERS, includeHotelData: true, timeout: 6 }) }, lifetime);
       if (!ownObject(payload) || !Array.isArray(payload.data) || payload.data.length > 100 || payload.hotels !== undefined && !Array.isArray(payload.hotels) || environment === 'production' && payload.sandbox === true || environment === 'sandbox' && payload.sandbox === false) throw new Error('hotel-provider-format');
       const metadata = new Map((payload.hotels ?? []).slice(0, 100).filter(item => ownObject(item) && id(item.id)).map(item => [item.id, item]));
       const hotels = []; const seen = new Set(); let truncated = payload.data.length > MAX_HOTELS;
@@ -189,21 +181,23 @@ export function createHotelProvider({ env = process.env, fetchImpl = globalThis.
         if (hotels.length === MAX_HOTELS) break;
       }
       return { ...fallback, status: hotels.length ? 'ready' : 'no-data', hotels, recommendation: recommendation(hotels), fetchedAt: new Date(now()).toISOString(), truncated };
-    });
+    }, options);
   }
-  async function detail(input) {
+  async function detail(input, /** @type {import('./request-lifetime.mjs').RequestOptions} */ options = {}) {
+    checkRequest(options);
     if (!ownObject(input) || Object.keys(input).some(key => key !== 'hotelId') || !id(input.hotelId)) invalid(['hotelId'], 'Provide a valid provider hotel ID.');
+    input=structuredClone(input);
     const fallback = { ...base(), sourceUrl: HOTEL_DETAILS_SOURCE, hotel: null, disclosure: 'Supplier-reported hotel metadata. Contact availability and image rights must be verified; no booking is created.' };
     if (!enabled) return { ...fallback, status: disabledStatus };
-    return cachedCall(`detail:${input.hotelId}`, 600000, fallback, async () => {
+    return cachedCall(`detail:${input.hotelId}`, 600000, fallback, async lifetime => {
       const url = new URL(HOTEL_DETAILS_ENDPOINT); url.searchParams.set('hotelId', input.hotelId); url.searchParams.set('timeout', '4');
-      const payload = await requestJson(url.href, { method: 'GET' });
+      const payload = await requestJson(url.href, { method: 'GET' }, lifetime);
       if (!ownObject(payload?.data) || payload.data.id !== input.hotelId) throw new Error('hotel-details-format');
       const hotel = hotelMetadata(payload.data, input.hotelId);
       const suppliedPhone = text(payload.data.phone); const phone = suppliedPhone.replace(/[\s().-]/g, '');
       if (/^\+[1-9]\d{6,14}$/.test(phone)) { hotel.phone = phone; hotel.phoneSource = { url: HOTEL_DETAILS_SOURCE, verifiedAt: new Date(now()).toISOString().slice(0, 10), provider: 'Nuitee Connect hotel metadata', verification: 'provider-reported' }; }
       return { ...fallback, status: 'ready', hotel, fetchedAt: new Date(now()).toISOString() };
-    });
+    }, options);
   }
   return { query, detail, capabilities };
 }

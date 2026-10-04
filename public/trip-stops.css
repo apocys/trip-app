@@ -14,3 +14,5 @@
 
 /* An open stay editor uses the space below the precise source pane. Collapse the sheet to return to map actions. */
 @media(max-width:800px){body[data-route-ready=true][data-view=planner]:not([data-picking=true]):has(#trip-sheet:not(.sheet-collapsed) [data-trip-stay-details][open]) :is(.route-map__controls,.map-locate){display:none}}
+
+.trip-stay-confirm,.trip-stay-confirm-actions{display:grid;gap:6px}.trip-stay-confirm .trip-stop-pending{margin:0}.trip-stay-confirm-actions .trip-stop-primary{justify-self:stretch}.trip-stay-confirm-actions .trip-pause-add{width:100%}

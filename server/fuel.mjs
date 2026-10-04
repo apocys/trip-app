@@ -1,3 +1,4 @@
+import {checkRequest, createRequestCoalescer} from './request-lifetime.mjs';
 /** A bounded proxy for France's official reported-price feed, never a route quote. */
 export const FUEL_ENDPOINT = 'https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/prix-des-carburants-en-france-flux-instantane-v2/records';
 export const FUEL_SOURCE = 'https://www.prix-carburants.gouv.fr/rubrique/opendata/';
@@ -32,48 +33,18 @@ export function parseFuelSearch(params) {
   return { search: { coordinates: [Number(lon), Number(lat)], radiusKm: Number(radius) }, fuel };
 }
 
-async function boundedJson(fetchImpl, url, timeoutMs) {
-  const controller = new AbortController();
-  let timer, reader;
-  const cancel = () => { controller.abort(); if (reader) void reader.cancel().catch(() => {}); };
-  const work = async () => {
-    const response = await fetchImpl(url, { signal: controller.signal, redirect: 'error', headers: { accept: 'application/json' } });
-    if (controller.signal.aborted) {
-      if (response.body) void response.body.cancel().catch(() => {});
-      throw new Error('provider-timeout');
-    }
-    if (!response.ok || !response.body || Number(response.headers.get('content-length')) > 262144) {
-      if (response.body) void response.body.cancel().catch(() => {});
-      throw new Error('provider-response');
-    }
-    reader = response.body.getReader(); const chunks = []; let bytes = 0;
-    try {
-      while (true) {
-        const { done, value } = await reader.read();
-        if (controller.signal.aborted) throw new Error('provider-timeout');
-        if (done) break;
-        bytes += value.byteLength;
-        if (bytes > 262144) { cancel(); throw new Error('provider-size'); }
-        chunks.push(value);
-      }
-      return JSON.parse(Buffer.concat(chunks).toString('utf8'));
-    } finally { reader.releaseLock(); reader = null; }
-  };
-  try {
-    return await Promise.race([work(), new Promise((_, reject) => { timer = setTimeout(() => { cancel(); reject(new Error('provider-timeout')); }, timeoutMs); })]);
-  } finally { clearTimeout(timer); cancel(); }
-}
-
 const freshness = (observedAt, clock) => {
   const age = observedAt ? clock - Date.parse(observedAt) : null;
   return age === null ? 'unknown' : age < 0 ? 'future-timestamp' : age > 24 * 3600000 ? 'older-than-24h' : 'reported-within-24h';
 };
-const cachedResult = (data, clock) => ({ ...data, fromCache: true, stations: data.stations.map(station => ({ ...station, freshness: freshness(station.observedAt, clock) })) });
+const cachedResult = (data, clock) => structuredClone({ ...data, fromCache: true, stations: data.stations.map(station => ({ ...station, freshness: freshness(station.observedAt, clock) })) });
 
 export function createFuelProvider({ fetchImpl = globalThis.fetch, now = () => Date.now(), timeoutMs = 5000, cacheMs = 300000, cacheLimit = 100 } = {}) {
   const cache = new Map(); const pending = new Map();
+  const requests = createRequestCoalescer({pending, maxPending: 3});
   const limit = Number.isInteger(cacheLimit) && cacheLimit >= 1 && cacheLimit <= 100 ? cacheLimit : 100;
-  async function query(search, fuel) {
+  async function query(search, fuel, /** @type {import('./request-lifetime.mjs').RequestOptions} */ options = {}) {
+    checkRequest(options);
     const city = typeof search === 'string' && Object.hasOwn(FUEL_CITIES, search) ? search : null;
     if (!Object.hasOwn(FUEL_TYPES, fuel) || (!city && (!search || typeof search !== 'object' || Array.isArray(search) || Object.keys(search).some(key => !['coordinates', 'radiusKm'].includes(key)) || !validCoordinates(search.coordinates) || typeof search.radiusKm !== 'number' || !Number.isFinite(search.radiusKm) || search.radiusKm < 1 || search.radiusKm > 25))) throw new Error('invalid-fuel-search');
     const coordinates = city ? [FUEL_CITIES[city].lon, FUEL_CITIES[city].lat] : search.coordinates.slice();
@@ -81,21 +52,25 @@ export function createFuelProvider({ fetchImpl = globalThis.fetch, now = () => D
     const key = JSON.stringify([city, coordinates, radiusKm, fuel]);
     const cached = cache.get(key);
     if (cached && now() - cached.at < cacheMs) { cache.delete(key); cache.set(key, cached); return cachedResult(cached.data, now()); }
-    if (pending.has(key)) return pending.get(key);
     const base = { city: city ? FUEL_CITIES[city].name : null, searchMode: city ? 'city' : 'coordinates', coordinates, fuel, radiusKm, sourceUrl: FUEL_SOURCE,
       reportedPricesOnly: true, routeReachability: 'unknown',
       scope: 'selected-radius', sortScope: 'returned-stations-only', maxStations: 20,
       disclosure: 'Reported pump prices, not a guarantee of price, stock, opening, or legal route access. Sorted only within this bounded feed result.',
       stations: [] };
-    if (pending.size >= 3) return { ...base, status: 'unavailable', message: 'Price lookup is busy. Try again shortly.', fetchedAt: null };
-    const task = Promise.resolve().then(async () => {
+    return requests.run(key, options, async lifetime => {
+      lifetime.check();
       try {
         const field = FUEL_TYPES[fuel];
         const url = new URL(FUEL_ENDPOINT);
         url.searchParams.set('where', `within_distance(geom, geom'POINT(${coordinates[0]} ${coordinates[1]})', ${radiusKm}km) and ${field}_prix is not null`);
         url.searchParams.set('limit', '20');
         url.searchParams.set('order_by', `${field}_prix ASC`);
-        const payload = await boundedJson(fetchImpl, url.href, timeoutMs);
+        const payload = await lifetime.timeout(timeoutMs, async attempt => {
+          attempt.check();
+          const response = await attempt.wait(fetchImpl(url.href, {signal: attempt.signal, redirect: 'error', headers: {accept: 'application/json'}}));
+          return attempt.readJson(response, 262144);
+        });
+        lifetime.check();
         if (!payload || !Array.isArray(payload.results)) throw new Error('provider-format');
         const fetchedAt = new Date(now()).toISOString();
         const stations = payload.results.slice(0, 20).filter(record => record && typeof record === 'object' && !Array.isArray(record)).map(record => {
@@ -119,18 +94,16 @@ export function createFuelProvider({ fetchImpl = globalThis.fetch, now = () => D
           fetchedAt, fromCache: false, totalReportedMatches,
           truncated: payload.results.length > 20 ? true : totalReportedMatches === null ? null : totalReportedMatches > stations.length,
           message: stations.length ? null : 'No reported prices returned in this search area.' };
+        lifetime.check();
         cache.delete(key); cache.set(key, { at: now(), data });
         while (cache.size > limit) cache.delete(cache.keys().next().value);
         return data;
       } catch {
+        lifetime.check();
         if (cached) return { ...cachedResult(cached.data, now()), status: 'stale-cache', message: 'The provider is unavailable. These cached reported prices may be outdated.' };
         return { ...base, status: 'unavailable', fetchedAt: null, message: 'Reported fuel prices could not be retrieved. Try again later.' };
-      } finally {
-        pending.delete(key);
       }
-    });
-    pending.set(key, task);
-    return task;
+    }, { ...base, status: 'unavailable', message: 'Price lookup is busy. Try again shortly.', fetchedAt: null });
   }
   return { query };
 }

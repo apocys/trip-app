@@ -1,3 +1,4 @@
+import {checkRequest} from './request-lifetime.mjs';
 import {createEvSessionClockQualifier,evSessionClockUnknownSlots} from './ev-session-clock.mjs';
 import {RequestError} from '../shared/planner.mjs';
 import {normalizeJourneyItinerary,optimizeJourneyItinerary,normalizeJourneySearchItinerary,optimizeJourneySearchItinerary} from '../shared/journey-itinerary.mjs';
@@ -125,9 +126,9 @@ function roadsStaysInput(raw) {
   return structuredClone({mode:raw.mode,candidates:normalizedCandidates});
 }
 
-async function compareRoadsStays(raw,{now,getRouteEntry,resolveStayQuote,signal}) {
+async function compareRoadsStays(raw,{now,getRouteEntry,resolveStayQuote,signal,check}) {
   // Never retain or mutate the caller's context or private stored road entry.
-  const input=roadsStaysInput(raw);cancelled(signal);
+  const input=roadsStaysInput(raw);cancelled(signal);checkRequest({signal,check});
   const rows=input.candidates.map(candidate=>{
     const {road,context}=candidate.journey;
     const prepared=prepareSourceBoundRoad({quoteToken:road.quoteToken,routeIds:[road.routeId],stops:context.stops.map(stop=>({id:stop.id,point:stop.point}))},{now,getRouteEntry});
@@ -136,7 +137,7 @@ async function compareRoadsStays(raw,{now,getRouteEntry,resolveStayQuote,signal}
   });
   const common=row=>({origin:row.prepared.request.origin,destination:row.prepared.request.destination,source:row.prepared.metadata.routeSource.url,party:row.context.party,departureDate:row.context.departureDate,departureTime:row.context.schedule.departureTime,timeZone:row.context.schedule.timeZone,totalBudgetCents:row.context.totalBudgetCents??null,meals:tripMealPolicy(row.context.meals,row.context.stops)});
   if(rows.some(row=>!same(common(row),common(rows[0]))))fail('Compare the same endpoints, source, guests, departure date, timetable and cash budget.');
-  const checkRoads=()=>{cancelled(signal);for(const row of rows){row.prepared.checkFresh();if(timestamp(row.prepared.entry.result.fetchedAt)+ROAD_TTL<=now())fail('The source road expired while comparing itineraries.');}};
+  const checkRoads=()=>{cancelled(signal);checkRequest({signal,check});for(const row of rows){row.prepared.checkFresh();if(timestamp(row.prepared.entry.result.fetchedAt)+ROAD_TTL<=now())fail('The source road expired while comparing itineraries.');}};
   const resolveStays=async row=>{
     const evidence=[];
     for(const [index,selector] of row.input.stays.entries()) {
@@ -147,7 +148,7 @@ async function compareRoadsStays(raw,{now,getRouteEntry,resolveStayQuote,signal}
         else if(typeof resolveStayQuote!=='function')value=unknownStay('quote-registry-unavailable');
         else {
           const selection={...selector.quote,point:structuredClone(stop.point),checkin:stop.checkin,checkout:stop.checkout,party:party(stop.party)};
-          let source;try{source=await resolveStayQuote(selection);}catch{source=null;}
+          let source;try{source=await resolveStayQuote(selection,{signal,check:checkRoads});}catch{source=null;}
           checkRoads();value=safeStayEvidence(source,selection,now());
         }
       }
@@ -173,7 +174,7 @@ async function compareRoadsStays(raw,{now,getRouteEntry,resolveStayQuote,signal}
 }
 
 /** One source-bound, finite global comparison; prices are selected evidence, never booking authority. */
-export function createItineraryComparisonService({now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null),resolveStayQuote=/** @type {((input:any)=>any)|null} */(null),quoteTolls=/** @type {((input:any)=>Promise<any>)|null} */(null),resolveFuelPrice=/** @type {((input:any)=>any)|null} */(null),resolveEvSession=/** @type {((input:any)=>any)|null} */(null)}={}) {
+export function createItineraryComparisonService({now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null),resolveStayQuote=/** @type {((input:any,options?:any)=>any)|null} */(null),quoteTolls=/** @type {((input:any,options?:any)=>Promise<any>)|null} */(null),resolveFuelPrice=/** @type {((input:any)=>any)|null} */(null),resolveEvSession=/** @type {((input:any)=>any)|null} */(null)}={}) {
   return createComparison({now,getRouteEntry,resolveStayQuote,quoteTolls,resolveFuelPrice,resolveEvSession},3);
 }
 /** Internal automatic-search assessment only. The public comparison factory
@@ -182,11 +183,11 @@ export function createItineraryComparisonService({now=()=>Date.now(),getRouteEnt
 export function createItinerarySearchService(options={}) {
   return createComparison(options,24);
 }
-function createComparison({now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null),resolveStayQuote=/** @type {((input:any)=>any)|null} */(null),quoteTolls=/** @type {((input:any)=>Promise<any>)|null} */(null),resolveFuelPrice=/** @type {((input:any)=>any)|null} */(null),resolveEvSession=/** @type {((input:any)=>any)|null} */(null)}={},candidateLimit=3) {
+function createComparison({now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null),resolveStayQuote=/** @type {((input:any,options?:any)=>any)|null} */(null),quoteTolls=/** @type {((input:any,options?:any)=>Promise<any>)|null} */(null),resolveFuelPrice=/** @type {((input:any)=>any)|null} */(null),resolveEvSession=/** @type {((input:any)=>any)|null} */(null)}={},candidateLimit=3) {
   const unknownLimit=candidateLimit===24?512:64,normalize=candidateLimit===24?normalizeJourneySearchItinerary:normalizeJourneyItinerary,optimize=candidateLimit===24?optimizeJourneySearchItinerary:optimizeJourneyItinerary;
-  async function compare(raw,{signal=/** @type {AbortSignal|null} */(null)}={}) {
-    if(raw&&Object.hasOwn(raw,'mode')){if(candidateLimit!==3)fail('Internal search requires complete declared energy journeys.');return compareRoadsStays(raw,{now,getRouteEntry,resolveStayQuote,signal});}
-    const input=validateInput(raw,candidateLimit,unknownLimit);cancelled(signal);
+  async function compare(raw,{signal=/** @type {AbortSignal|null} */(null),check=/** @type {(()=>void)|null} */(null)}={}) {
+    if(raw&&Object.hasOwn(raw,'mode')){if(candidateLimit!==3)fail('Internal search requires complete declared energy journeys.');return compareRoadsStays(raw,{now,getRouteEntry,resolveStayQuote,signal,check});}
+    const input=validateInput(raw,candidateLimit,unknownLimit);cancelled(signal);checkRequest({signal,check});
     const rows=input.candidates.map(candidate=>{
       if(!dense(candidate.journey?.energy?.routeIds,1,1))fail('Each itinerary must select exactly one current source road.');
       let entry;
@@ -208,21 +209,22 @@ function createComparison({now=()=>Date.now(),getRouteEntry=/** @type {((input:a
     const minimumUnknownSlots=rows.reduce((sum,row)=>sum+evSessionClockUnknownSlots(row.prepared.energy.candidates[0],row.prepared.metadata.evSessions??[])+row.input.stays.filter(stay=>stay.quote===null).length+(row.input.tolls==='unknown'||row.stayStops.length?1:0)+(Object.hasOwn(row.input,'expenses')?tripExpenseCosts(row.input.expenses).filter(cost=>cost.cents===null).length:0),0);
     if(minimumUnknownSlots>unknownLimit)fail(`Use at most ${unknownLimit} unknown obligations across all selected itineraries.`);
     const checkRoads=()=>{
+      cancelled(signal);checkRequest({signal,check});
       for(const row of rows){row.prepared.checkFresh();if(timestamp(row.entry.result.fetchedAt)+ROAD_TTL<=now())fail('The source road expired while comparing itineraries.');}
     };
     const resolveStays=async row=>{
       const evidence=[];
       for(const [index,selector] of row.input.stays.entries()){
-        cancelled(signal);const stop=row.stayStops[index];
+        checkRoads();const stop=row.stayStops[index];
         let value;
         if(selector.quote===null)value=unknownStay('quote-not-selected');
         else if(!stop.party||!stop.checkin||!stop.checkout)value=unknownStay('stay-context-missing');
         else if(typeof resolveStayQuote!=='function')value=unknownStay('quote-registry-unavailable');
         else {
           const selection={...selector.quote,point:structuredClone(stop.point),checkin:stop.checkin,checkout:stop.checkout,party:party(stop.party)};
-          value=safeStayEvidence(await resolveStayQuote(selection),selection,now());
+          value=safeStayEvidence(await resolveStayQuote(selection,{signal,check:checkRoads}),selection,now());
         }
-        cancelled(signal);
+        checkRoads();
         // A supplier price for a different party cannot establish this itinerary's price.
         if(common.party===null)value=unknownStay('current-party-missing');
         else if(stop.party&&!same(party(stop.party),common.party))value=unknownStay('current-party-mismatch');
@@ -238,7 +240,7 @@ function createComparison({now=()=>Date.now(),getRouteEntry=/** @type {((input:a
       if(row.prepared.timing.departureInstant===null){row.toll=unknownToll('departure-unknown');continue;}
       if(typeof quoteTolls!=='function'){row.toll=unknownToll('provider-unconfigured');continue;}
       const route=row.entry.routes.find(route=>route.id===row.input.journey.energy.routeIds[0]);
-      let result;try{result=await quoteTolls({route:structuredClone(route.geometry),departureAt:row.prepared.timing.departureInstant,paymentMethod:'cash'});}catch{row.toll=unknownToll('provider-unavailable');}
+      let result;try{result=await quoteTolls({route:structuredClone(route.geometry),departureAt:row.prepared.timing.departureInstant,paymentMethod:'cash'},{signal,check:checkRoads});}catch{row.toll=unknownToll('provider-unavailable');}
       cancelled(signal);checkRoads();
       if(result)row.toll=safeTollEvidence(result,row.prepared.timing.departureInstant,now());
     }

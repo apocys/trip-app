@@ -1,0 +1,101 @@
+{
+  "status": "controlled delivery; unchanged full-gate source integrated",
+  "artifacts": {
+    "docs/assets/request-lifetime-clean-baseline-red.log": {
+      "original": "/tmp/trip-parent-lifetime-baseline-red.log",
+      "sha256": "b8601a75a95b300ebbce545dcc686b5c332a2574717b18e12dc69267e964ae7e",
+      "bytes": 33016
+    },
+    "docs/assets/request-lifetime-google-red.log": {
+      "original": "/tmp/trip-google-lifetime-red.log",
+      "sha256": "d0029f0a8e56266082aeeda2186335d656c25a43fcb79d0081b65e1261a901e0",
+      "bytes": 4028
+    },
+    "docs/assets/request-lifetime-parent-green.log": {
+      "original": "/tmp/trip-parent-lifetime-green.log",
+      "sha256": "379a4adc9955030b9cb4e49025e0c57e1eabd44b4efa344efbecd60980dd7f5f",
+      "bytes": 13814
+    },
+    "docs/assets/request-lifetime-cross-review.log": {
+      "original": "/tmp/request-lifetime-crossreview-tests.txt",
+      "sha256": "75aa3c4115e3c66e15f6e8ef6e8f6ebd9d9e24ec321a453c8f7e28c2c429018a",
+      "bytes": 7792
+    },
+    "docs/assets/request-lifetime-provider-red.log": {
+      "original": "/tmp/provider-request-lifetime-red.txt",
+      "sha256": "194de51d6adcc223c8461db347ec1ff054c135157d4a806c79d79d9dfd58f8a8",
+      "bytes": 2600
+    },
+    "docs/assets/request-lifetime-lane-cache-red.log": {
+      "original": "/tmp/provider-lane-cache-red.txt",
+      "sha256": "05f43ad3be8c36becdd9fb2306ccdd379ab43dc22540168f6d31abb23d763982",
+      "bytes": 8175
+    },
+    "docs/assets/request-lifetime-lane-cache-green.log": {
+      "original": "/tmp/provider-lane-cache-focused-green.txt",
+      "sha256": "99dac0ebfa0adc40650003271b02e828e4ff87e0ef51f1f5df665af4dbd63bc4",
+      "bytes": 24382
+    },
+    "docs/assets/request-lifetime-provider-typecheck.log": {
+      "original": "/tmp/provider-lane-cache-typecheck.txt",
+      "sha256": "dab204045d03538d071a15be4c728fe7ba31e7d4f60311b956278bfe47ded28e",
+      "bytes": 59
+    },
+    "docs/assets/request-lifetime-discovery-red.log": {
+      "original": "/tmp/trip-discovery-preabort-red.tap",
+      "sha256": "7b67fafd2eb6eeff85f45780fce54a26bcc43c939c054343e592ec97217e0d0b",
+      "bytes": 2723
+    },
+    "docs/assets/request-lifetime-pacing-red.log": {
+      "original": "/tmp/trip-discovery-pacing-red.tap",
+      "sha256": "4fe719503473a3be3ade8080105d0f0324671f3f12ce0ebe81f4784f946ba7f9",
+      "bytes": 950
+    },
+    "docs/assets/request-lifetime-discovery-green.log": {
+      "original": "/tmp/trip-discovery-lifetime-green-final.tap",
+      "sha256": "329addba966c2cf6606cd7c2ccd22b98b594e65183b2877f591bd97b33b02bf1",
+      "bytes": 16281
+    },
+    "docs/assets/request-lifetime-orchestration-red.log": {
+      "original": "/tmp/orchestration-lifetime-expanded-red.tap",
+      "sha256": "55610a840d9d6b9092fdda76c178e5c3612b332473c039f809d9cdb032c28d97",
+      "bytes": 15179
+    },
+    "docs/assets/request-lifetime-orchestration-green.log": {
+      "original": "/tmp/orchestration-broad.tap",
+      "sha256": "62a0135317eb243446e13c1798973db124b5917ba32d843204d9a6fb69bbe7cd",
+      "bytes": 41110
+    },
+    "docs/assets/request-lifetime-empty-cache-mutant-red.log": {
+      "original": "/tmp/charging-empty-mutant-red.txt",
+      "sha256": "085531c7ba91a53a81451d75a328a1450b842a498aa5295c28fda8da05147885",
+      "bytes": 1014
+    },
+    "docs/assets/request-lifetime-empty-cache-mutant-source.txt": {
+      "original": "/tmp/trip-charging-empty-branch-mutant.mjs",
+      "sha256": "89ca50ad945b73d48c2d04d5b761d6a90a0b62cf13dfcdd5a229883d9d1ab83a",
+      "bytes": 16022
+    },
+    "docs/assets/request-lifetime-empty-cache-mutant-test.txt": {
+      "original": "/tmp/trip-charging-empty-mutant-tests.mjs",
+      "sha256": "01ecbeb642bc483d3c53d23088a439cfa146eee870a3deff2f21748cf3ab2e32",
+      "bytes": 9506
+    },
+    "docs/assets/request-lifetime-empty-cache-green.log": {
+      "original": "/tmp/charging-empty-focused-green.txt",
+      "sha256": "7154033f8e928d3fe938428a7bafae99fe38f3e886a8dc1bfa0c9b1e14d3e659",
+      "bytes": 5320
+    }
+  },
+  "excludedInitialParentRun": "Original parent-red.log used an invalidcityfixture and is not productRED evidence; clean98804be baseline replaces it.",
+  "cleanBaseline": "98804be archive with current parent regressions:34fail1pass; isolated scratch removed",
+  "bytePolicy": "Raw RED/GREEN output retained unchanged. Diff whitespace verification excludes only exact indented raw failure captures when necessary.",
+  "fullReleaseReceipt": "docs/assets/project-reassessment-release-verification.json",
+  "fullReleaseReceiptSha256": "32d38c42344a2250dac68814d3369d666fc09e87cf7e22b4acc7c88da34ea866",
+  "sourceHashesMatchFullGate": true,
+  "nodeTests": 2225,
+  "browserGroups": 270,
+  "browserSuites": 17,
+  "sourceFiles": 567,
+  "productionReady": false
+}

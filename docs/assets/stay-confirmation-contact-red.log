@@ -1,0 +1,32 @@
+AssertionError [ERR_ASSERTION]: A source remains usable without a phone number
+
+0 !== 1
+
+    at reviewedStayCases (file:///private/tmp/trip-a35-red-3195fb7-source/scripts/trip-stop-change-browser-check.mjs:30:10)
+    at async file:///private/tmp/trip-a35-red-3195fb7-source/scripts/trip-stop-change-browser-check.mjs:47:2 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: A source remains usable without a phone number
+
+0 !== 1
+
+    at reviewedStayCases (file:///private/tmp/trip-a35-red-3195fb7-source/scripts/trip-stop-change-browser-check.mjs:30:10)
+    at async file:///private/tmp/trip-a35-red-3195fb7-source/scripts/trip-stop-change-browser-check.mjs:47:2 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.1

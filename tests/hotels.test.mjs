@@ -147,9 +147,14 @@ test('concurrent identical searches coalesce without extra budget use; stale pri
   const result = await failed; assert.equal(result.status, 'unavailable'); assert.deepEqual(result.hotels, []); assert.equal(result.fromCache, false); assert.equal(reserves, 2);
 });
 
-test('hotel timeout bounds a fetch that ignores abort and clears pending work', async () => {
-  const p = provider({ timeoutMs: 5, fetchImpl: async () => new Promise(() => {}) });
-  const result = await p.query(input); assert.equal(result.status, 'unavailable'); assert.equal((await p.query(input)).status, 'unavailable');
+test('hotel timeout stays bounded while ignored-abort supplier retains its pending slot until drain', async () => {
+  let release; let calls=0;
+  const p = provider({ timeoutMs: 5, fetchImpl: async () => {calls++;return new Promise(resolve=>{release=resolve;});} });
+  assert.equal((await p.query(input)).status, 'unavailable');
+  assert.equal((await p.query(input)).status, 'busy'); assert.equal(calls,1);
+  release(json(payload())); await new Promise(resolve=>setImmediate(resolve));
+  const retry=p.query(input); await new Promise(resolve=>setImmediate(resolve)); release(json(payload()));
+  assert.equal((await retry).status,'ready'); assert.equal(calls,2);
 });
 
 test('explicit detail refresh recovers after the ten-minute source lifetime without renewing cache age',async()=>{

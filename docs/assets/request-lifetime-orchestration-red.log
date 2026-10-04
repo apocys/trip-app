@@ -1,0 +1,310 @@
+TAP version 13
+# Subtest: restaurant source receives cancellation and captured road checkpoint
+not ok 1 - restaurant source receives cancellation and captured road checkpoint
+  ---
+  duration_ms: 1.6455
+  type: 'test'
+  location: '/private/var/folders/7z/g2c3g7ys7wbbx8dhp1vglclm0000gn/T/trip-orchestrator-baseline-wyht8vtz/tests/orchestration-request-lifetime.test.mjs:26:2'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'signal')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    Object.dispatch [as query] (file:///private/var/folders/7z/g2c3g7ys7wbbx8dhp1vglclm0000gn/T/trip-orchestrator-baseline-wyht8vtz/tests/orchestration-request-lifetime.test.mjs:28:97)
+    Object.search (file:///private/var/folders/7z/g2c3g7ys7wbbx8dhp1vglclm0000gn/T/trip-orchestrator-baseline-wyht8vtz/server/restaurant-search.mjs:21:31)
+    TestContext.<anonymous> (file:///private/var/folders/7z/g2c3g7ys7wbbx8dhp1vglclm0000gn/T/trip-orchestrator-baseline-wyht8vtz/tests/orchestration-request-lifetime.test.mjs:30:103)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: restaurant pre-abort consumes no source request
+not ok 2 - restaurant pre-abort consumes no source request
+  ---
+  duration_ms: 0.480291
+  type: 'test'
+  location: '/private/var/folders/7z/g2c3g7ys7wbbx8dhp1vglclm0000gn/T/trip-orchestrator-baseline-wyht8vtz/tests/orchestration-request-lifetime.test.mjs:36:2'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    async TestContext.<anonymous> (file:///private/var/folders/7z/g2c3g7ys7wbbx8dhp1vglclm0000gn/T/trip-orchestrator-baseline-wyht8vtz/tests/orchestration-request-lifetime.test.mjs:38:26)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: fuel source receives cancellation and captured road checkpoint
+not ok 3 - fuel source receives cancellation and captured road checkpoint
+  ---
+  duration_ms: 1.252667
+  type: 'test'
+  location: '/private/var/folders/7z/g2c3g7ys7wbbx8dhp1vglclm0000gn/T/trip-orchestrator-baseline-wyht8vtz/tests/orchestration-request-lifetime.test.mjs:26:2'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///private/var/folders/7z/g2c3g7ys7wbbx8dhp1vglclm0000gn/T/trip-orchestrator-baseline-wyht8vtz/tests/orchestration-request-lifetime.test.mjs:33:80)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: fuel pre-abort consumes no source request
+ok 4 - fuel pre-abort consumes no source request
+  ---
+  duration_ms: 0.202
+  type: 'test'
+  ...
+# Subtest: charging source receives cancellation and captured road checkpoint
+not ok 5 - charging source receives cancellation and captured road checkpoint
+  ---
+  duration_ms: 2005.248292
+  type: 'test'
+  location: '/private/var/folders/7z/g2c3g7ys7wbbx8dhp1vglclm0000gn/T/trip-orchestrator-baseline-wyht8vtz/tests/orchestration-request-lifetime.test.mjs:26:2'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///private/var/folders/7z/g2c3g7ys7wbbx8dhp1vglclm0000gn/T/trip-orchestrator-baseline-wyht8vtz/tests/orchestration-request-lifetime.test.mjs:33:80)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: charging pre-abort consumes no source request
+ok 6 - charging pre-abort consumes no source request
+  ---
+  duration_ms: 1.325417
+  type: 'test'
+  ...
+# Subtest: stay rerouting passes lifetime and classifies expired dispatch without another source call
+not ok 7 - stay rerouting passes lifetime and classifies expired dispatch without another source call
+  ---
+  duration_ms: 1004.591209
+  type: 'test'
+  location: '/private/var/folders/7z/g2c3g7ys7wbbx8dhp1vglclm0000gn/T/trip-orchestrator-baseline-wyht8vtz/tests/orchestration-request-lifetime.test.mjs:43:36'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    2 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/var/folders/7z/g2c3g7ys7wbbx8dhp1vglclm0000gn/T/trip-orchestrator-baseline-wyht8vtz/tests/orchestration-request-lifetime.test.mjs:46:119)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: break rerouting passes lifetime and classifies expired dispatch without another source call
+not ok 8 - break rerouting passes lifetime and classifies expired dispatch without another source call
+  ---
+  duration_ms: 1003.753375
+  type: 'test'
+  location: '/private/var/folders/7z/g2c3g7ys7wbbx8dhp1vglclm0000gn/T/trip-orchestrator-baseline-wyht8vtz/tests/orchestration-request-lifetime.test.mjs:43:36'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    2 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/var/folders/7z/g2c3g7ys7wbbx8dhp1vglclm0000gn/T/trip-orchestrator-baseline-wyht8vtz/tests/orchestration-request-lifetime.test.mjs:46:119)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: meal corridor abort reaches the held underlying search and releases the lane without another dispatch
+not ok 9 - meal corridor abort reaches the held underlying search and releases the lane without another dispatch
+  ---
+  duration_ms: 8.369375
+  type: 'test'
+  location: '/private/var/folders/7z/g2c3g7ys7wbbx8dhp1vglclm0000gn/T/trip-orchestrator-baseline-wyht8vtz/tests/orchestration-request-lifetime.test.mjs:48:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/var/folders/7z/g2c3g7ys7wbbx8dhp1vglclm0000gn/T/trip-orchestrator-baseline-wyht8vtz/tests/orchestration-request-lifetime.test.mjs:51:224)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: itinerary paid toll adapter receives the lifetime checkpoint and expiry is not degraded to unknown
+not ok 10 - itinerary paid toll adapter receives the lifetime checkpoint and expiry is not degraded to unknown
+  ---
+  duration_ms: 34.574417
+  type: 'test'
+  location: '/private/var/folders/7z/g2c3g7ys7wbbx8dhp1vglclm0000gn/T/trip-orchestrator-baseline-wyht8vtz/tests/orchestration-request-lifetime.test.mjs:54:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///private/var/folders/7z/g2c3g7ys7wbbx8dhp1vglclm0000gn/T/trip-orchestrator-baseline-wyht8vtz/tests/orchestration-request-lifetime.test.mjs:56:2)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: restaurant abort while awaiting provider reaches upstream and prevents later samples
+not ok 11 - restaurant abort while awaiting provider reaches upstream and prevents later samples
+  ---
+  duration_ms: 1.071125
+  type: 'test'
+  location: '/private/var/folders/7z/g2c3g7ys7wbbx8dhp1vglclm0000gn/T/trip-orchestrator-baseline-wyht8vtz/tests/orchestration-request-lifetime.test.mjs:58:52'
+  failureType: 'unhandledRejection'
+  error: "Cannot read properties of undefined (reading 'signal')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    file:///private/var/folders/7z/g2c3g7ys7wbbx8dhp1vglclm0000gn/T/trip-orchestrator-baseline-wyht8vtz/tests/orchestration-request-lifetime.test.mjs:60:116
+    new Promise (<anonymous>)
+    Object.dispatch [as query] (file:///private/var/folders/7z/g2c3g7ys7wbbx8dhp1vglclm0000gn/T/trip-orchestrator-baseline-wyht8vtz/tests/orchestration-request-lifetime.test.mjs:60:77)
+    Object.search (file:///private/var/folders/7z/g2c3g7ys7wbbx8dhp1vglclm0000gn/T/trip-orchestrator-baseline-wyht8vtz/server/restaurant-search.mjs:21:31)
+    TestContext.<anonymous> (file:///private/var/folders/7z/g2c3g7ys7wbbx8dhp1vglclm0000gn/T/trip-orchestrator-baseline-wyht8vtz/tests/orchestration-request-lifetime.test.mjs:62:102)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# (node:78622) PromiseRejectionHandledWarning: Promise rejection was handled asynchronously (rejection id: 15)
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: fuel abort while awaiting provider reaches upstream and prevents later samples
+not ok 12 - fuel abort while awaiting provider reaches upstream and prevents later samples
+  ---
+  duration_ms: 1.046667
+  type: 'test'
+  location: '/private/var/folders/7z/g2c3g7ys7wbbx8dhp1vglclm0000gn/T/trip-orchestrator-baseline-wyht8vtz/tests/orchestration-request-lifetime.test.mjs:58:52'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    3 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 3
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/var/folders/7z/g2c3g7ys7wbbx8dhp1vglclm0000gn/T/trip-orchestrator-baseline-wyht8vtz/tests/orchestration-request-lifetime.test.mjs:65:59)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: charging abort while awaiting provider reaches upstream and prevents later samples
+not ok 13 - charging abort while awaiting provider reaches upstream and prevents later samples
+  ---
+  duration_ms: 0.459459
+  type: 'test'
+  location: '/private/var/folders/7z/g2c3g7ys7wbbx8dhp1vglclm0000gn/T/trip-orchestrator-baseline-wyht8vtz/tests/orchestration-request-lifetime.test.mjs:58:52'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/var/folders/7z/g2c3g7ys7wbbx8dhp1vglclm0000gn/T/trip-orchestrator-baseline-wyht8vtz/tests/orchestration-request-lifetime.test.mjs:66:157)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: private meal-area source propagates signal and expiry checkpoint without publishing expired candidates
+not ok 14 - private meal-area source propagates signal and expiry checkpoint without publishing expired candidates
+  ---
+  duration_ms: 47.025292
+  type: 'test'
+  location: '/private/var/folders/7z/g2c3g7ys7wbbx8dhp1vglclm0000gn/T/trip-orchestrator-baseline-wyht8vtz/tests/orchestration-request-lifetime.test.mjs:69:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'signal')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    Object.query (file:///private/var/folders/7z/g2c3g7ys7wbbx8dhp1vglclm0000gn/T/trip-orchestrator-baseline-wyht8vtz/tests/orchestration-request-lifetime.test.mjs:72:122)
+    Object.search (file:///private/var/folders/7z/g2c3g7ys7wbbx8dhp1vglclm0000gn/T/trip-orchestrator-baseline-wyht8vtz/server/meal-road-search.mjs:45:31)
+    TestContext.<anonymous> (file:///private/var/folders/7z/g2c3g7ys7wbbx8dhp1vglclm0000gn/T/trip-orchestrator-baseline-wyht8vtz/tests/orchestration-request-lifetime.test.mjs:73:28)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: fuel detour forwards lifetime into rerouting and classifies aborted provider work as cancelled
+not ok 15 - fuel detour forwards lifetime into rerouting and classifies aborted provider work as cancelled
+  ---
+  duration_ms: 0.841
+  type: 'test'
+  location: '/private/var/folders/7z/g2c3g7ys7wbbx8dhp1vglclm0000gn/T/trip-orchestrator-baseline-wyht8vtz/tests/orchestration-request-lifetime.test.mjs:76:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'ready'
+    - 'cancelled'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'cancelled'
+  actual: 'ready'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/var/folders/7z/g2c3g7ys7wbbx8dhp1vglclm0000gn/T/trip-orchestrator-baseline-wyht8vtz/tests/orchestration-request-lifetime.test.mjs:79:490)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: charging detour wrapper preserves both the road and station evidence checkpoints
+not ok 16 - charging detour wrapper preserves both the road and station evidence checkpoints
+  ---
+  duration_ms: 1.252708
+  type: 'test'
+  location: '/private/var/folders/7z/g2c3g7ys7wbbx8dhp1vglclm0000gn/T/trip-orchestrator-baseline-wyht8vtz/tests/orchestration-request-lifetime.test.mjs:81:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'routing-unavailable'
+    - 'expired'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'expired'
+  actual: 'routing-unavailable'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/var/folders/7z/g2c3g7ys7wbbx8dhp1vglclm0000gn/T/trip-orchestrator-baseline-wyht8vtz/tests/orchestration-request-lifetime.test.mjs:83:437)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 2
+# fail 14
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4159.900292

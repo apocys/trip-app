@@ -1,0 +1,43 @@
+{
+  "original": {
+    "id": "25764b46-ed94-4e28-a707-94aaf745af87",
+    "point": {
+      "label": "TEST ONLY — Confirmed riverside stay, Valence",
+      "coordinates": [
+        4.8924,
+        44.9334
+      ]
+    },
+    "kind": "stay",
+    "reservation": "planned",
+    "checkin": "2026-10-06",
+    "checkout": "2026-10-07",
+    "phone": null,
+    "sourceUrl": "https://routing.openstreetmap.de/about.html",
+    "party": {
+      "adults": 2,
+      "children": 0,
+      "rooms": 1
+    }
+  },
+  "sourceAnchorCount": 0,
+  "phoneAnchorCount": 0,
+  "sourceHashes": {
+    "public/app.js": "c8fe49f30182b7f0231e907fea9976d29fb8289f6231e0a4058d4d9c95df6fae",
+    "public/index.html": "ffca8743befa9a8b0638c0478f44d7c660230a9a0dc03d7281387a521032030b",
+    "public/trip-timeline.mjs": "ad27e92249518520422313e675ed8ed2fa84028daaf72278a9200a1c9dfb8f76",
+    "public/trip-timeline-ui.mjs": "e73897d89feedf6df0e46b7d534fc6163610e683beecf271d8b7538aa1167a14",
+    "public/trip-timeline-i18n.mjs": "3072b95183b3efd4ff8e8768efdd0790f37974291189c3966b283fd25c657c93",
+    "public/trip-timeline.css": "3f83550d41b5f7b57f77eccf9bed3f82781eed5dfa1b20011bb545e9443b3091",
+    "public/trip-schedule-ui.mjs": "c026bb1cf63882900dc392f9132774edb574f603354745702d601be087f6cdd5",
+    "public/sw.js": "6c2aa7a1ef456273c436c2a327d35dab79fc03c8a5256a9d6bcc98a3fc1fa5a7",
+    "public/trip-stop-change.mjs": "c3f23656e5d39cc5ecc433f4a4015daf9917ec290ac425a1efc9351d8a36d8cf",
+    "public/trip-stop-change-ui.mjs": "66687479acb8477dfefe213224589b3dbe4791c8f1130382efd8a83bb7a8b4a0",
+    "public/trip-stop-change.css": "b6b73ede98c68038744b37161d43a60b8627af9533d1e5742e4947fba9368bf3",
+    "public/trip-stops-ui.mjs": "00ad9edaae8d8a1046900455accb7d30b636a122dfcaf5b53cd0896516ac4091",
+    "public/trip-stops-i18n.mjs": "65450712e4179ba5caa6fd79612f2c729878712ab462f3bbc6c3e21d66766da4",
+    "public/trip-stops.css": "1abb2cd8671d35ae1f5726e712cac30c6931ac0a145eeb995dc5ca9fad9d3c01",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "0bc92c358ffed86243307551ada6d4a422864c39093380288390ccb61219d6b3",
+    "scripts/trip-stop-change-browser-check.mjs": "01066bab2878b873d0754cc1b3c8b481dabe1a73ddbd77d05c18b434422a93b5"
+  }
+}

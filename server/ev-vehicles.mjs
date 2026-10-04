@@ -1,6 +1,7 @@
 import { constants } from 'node:fs';
 import { open } from 'node:fs/promises';
 import path from 'node:path';
+import { checkRequest } from './request-lifetime.mjs';
 
 const MAX_BYTES = 512 * 1024;
 const MAX_VEHICLES = 5000;
@@ -46,12 +47,14 @@ async function readCatalog(filename) {
  * contractual permission to persist and display the imported official vehicle records.
  */
 export function createEvVehicleCatalog({ env = process.env, now = () => Date.now() } = {}) {
-  async function query() {
+  async function query(/** @type {import('./request-lifetime.mjs').RequestOptions} */ options = {}) {
+    checkRequest(options);
     if (env.TRIP_CHARGEPRICE_COMMERCIAL_APPROVED !== 'true' || env.TRIP_CHARGEPRICE_VEHICLES_APPROVED !== 'true') return unavailable('disabled');
     const filename = env.TRIP_CHARGEPRICE_VEHICLE_CATALOG_FILE;
     if (typeof filename !== 'string' || !path.isAbsolute(filename) || filename.includes('\0')) return unavailable('unavailable');
     try {
       const catalog = await readCatalog(filename);
+      checkRequest(options);
       if (!catalog || typeof catalog !== 'object' || Array.isArray(catalog) || catalog.version !== 1 || Object.keys(catalog).some(key => !['version', 'verifiedAt', 'sourceUrl', 'vehicles'].includes(key)) || !Array.isArray(catalog.vehicles) || catalog.vehicles.length > MAX_VEHICLES) throw new Error('invalid-catalog');
       const source = sourceUrl(catalog.sourceUrl); const observed = observation(catalog.verifiedAt, now());
       if (!observed.fresh) return unavailable('stale');
@@ -66,7 +69,7 @@ export function createEvVehicleCatalog({ env = process.env, now = () => Date.now
         return { id, label };
       });
       return { status: 'ready', vehicles, sourceUrl: source, observedAt: observed.value };
-    } catch { return unavailable('unavailable'); }
+    } catch { checkRequest(options); return unavailable('unavailable'); }
   }
   return { query };
 }

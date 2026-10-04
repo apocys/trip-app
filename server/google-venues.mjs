@@ -1,3 +1,4 @@
+import {checkRequest} from './request-lifetime.mjs';
 import {randomBytes} from 'node:crypto';
 import {constants} from 'node:fs';
 import {lstat,open,realpath} from 'node:fs/promises';
@@ -61,12 +62,13 @@ export function createGoogleVenues({env=process.env,now=Date.now,publicDir=PUBLI
  }
  function capabilities(){const config=configuration();return {provider:'google-places-ui-kit',enabled:config.enabled,approved:config.approved,credentialConfigured:Boolean(config.browserKey),mappingConfigured:Boolean(config.filename),configured:Boolean(config.enabled&&config.approved&&config.browserKey&&config.filename)};}
  function prune(at){for(const [token,value]of pending)if(!clock(at)||at<value.issuedAt||at>=value.expiresAt)pending.delete(token);}
- async function prepare(input){
+ async function prepare(input, /** @type {import('./request-lifetime.mjs').RequestOptions} */ options={}){
+  checkRequest(options);
   const config=configuration();if(!config.enabled||!config.approved)return {status:'disabled'};
   if(!config.browserKey||!config.filename)return {status:'unavailable'};
   try{
    const request=source(input),at=now();if(!clock(at))fail();prune(at);
-   const records=await mappings(config.filename,at,publicDirectory),fresh=now();if(!clock(fresh)||fresh<at||JSON.stringify(configuration())!==JSON.stringify(config))fail();
+   const records=await mappings(config.filename,at,publicDirectory),fresh=now();checkRequest(options);if(!clock(fresh)||fresh<at||JSON.stringify(configuration())!==JSON.stringify(config))fail();
    // Recheck all review ages after the asynchronous file read.
    for(const row of records.values())if(fresh-Date.parse(row.verifiedAt)>MAX_REVIEW_AGE)fail();
    const mapped=records.get(identity(request));if(!mapped||JSON.stringify(request)!==JSON.stringify(source({namespace:mapped.namespace,id:mapped.id,name:mapped.name,address:mapped.address,coordinates:mapped.coordinates})))return {status:'unmatched'};
@@ -75,17 +77,18 @@ export function createGoogleVenues({env=process.env,now=Date.now,publicDir=PUBLI
    const venue={kind:kinds[mapped.namespace],name:mapped.name,address:mapped.address},expiresAt=fresh+TTL;
    pending.set(frameToken,{browserKey:config.browserKey,filename:config.filename,mapped,venue,issuedAt:fresh,expiresAt});
    return {status:'ready',frameToken,venue:structuredClone(venue),expiresAt};
-  }catch{return {status:'unavailable'};}
+  }catch{checkRequest(options);return {status:'unavailable'};}
  }
- async function consume(token){
+ async function consume(token, /** @type {import('./request-lifetime.mjs').RequestOptions} */ options={}){
+  checkRequest(options);
   if(typeof token!=='string'||!/^[0-9a-f]{48}$/.test(token))return null;
   const saved=pending.get(token);pending.delete(token);if(!saved)return null;
   try{
    const at=now(),config=configuration();prune(at);if(!clock(at)||at<saved.issuedAt||at>=saved.expiresAt||!config.enabled||!config.approved||config.browserKey!==saved.browserKey||config.filename!==saved.filename)return null;
-   const records=await mappings(saved.filename,at,publicDirectory),mapped=records.get(identity(saved.mapped)),fresh=now();
+   const records=await mappings(saved.filename,at,publicDirectory),mapped=records.get(identity(saved.mapped)),fresh=now();checkRequest(options);
    if(!clock(fresh)||fresh<at||fresh>=saved.expiresAt||JSON.stringify(configuration())!==JSON.stringify(config)||JSON.stringify(mapped)!==JSON.stringify(saved.mapped)||[...records.values()].some(row=>fresh-Date.parse(row.verifiedAt)>MAX_REVIEW_AGE))return null;
    return {browserKey:saved.browserKey,placeId:saved.mapped.placeId,venue:structuredClone(saved.venue),expiresAt:saved.expiresAt};
-  }catch{return null;}
+  }catch{checkRequest(options);return null;}
  }
  return {capabilities,prepare,consume};
 }
