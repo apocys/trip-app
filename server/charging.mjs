@@ -1,4 +1,4 @@
-import {checkRequest, createRequestCoalescer} from './request-lifetime.mjs';
+import {checkRequest, createRequestCoalescer, PlanningLimitError} from './request-lifetime.mjs';
 /** Static IRVE discovery with exact-ID, freshness-gated PAN occupancy reports. */
 export const CHARGING_ENDPOINT = 'https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/bornes-irve/records';
 export const CHARGING_SOURCE = 'https://odre.opendatasoft.com/explore/dataset/bornes-irve/';
@@ -81,6 +81,7 @@ export function createDynamicChargingProvider({ fetchImpl = globalThis.fetch, no
     return requests.run('national', options, async lifetime => {
       lifetime.check(); lastAttempt = now();
       try {
+        await lifetime.admit('charging');
         const index = await lifetime.timeout(timeoutMs, async attempt => {
           attempt.check();
           const response = await attempt.wait(fetchImpl(DYNAMIC_CHARGING_ENDPOINT, {signal: attempt.signal, redirect: 'error', headers: {accept: 'text/csv'}}));
@@ -89,7 +90,7 @@ export function createDynamicChargingProvider({ fetchImpl = globalThis.fetch, no
         lifetime.check();
         cached = { index, at: now(), fetchedAt: new Date(now()).toISOString() };
         return { status: 'ready', index, fetchedAt: cached.fetchedAt };
-      } catch { lifetime.check(); return { status: 'unavailable', index: null, fetchedAt: cached?.fetchedAt ?? null }; }
+      } catch (error) { if(error instanceof PlanningLimitError)throw error; lifetime.check(); return { status: 'unavailable', index: null, fetchedAt: cached?.fetchedAt ?? null }; }
     }, unavailable);
   }
   function clear() { cached = null; lastAttempt = -Infinity; }
@@ -131,6 +132,7 @@ export function createChargingProvider({ fetchImpl = globalThis.fetch, now = () 
         const url = new URL(CHARGING_ENDPOINT); const latDelta = radiusKm / 111; const lonDelta = radiusKm / (111 * Math.cos(lat * Math.PI / 180));
         url.searchParams.set('where', `consolidated_latitude >= ${lat - latDelta} and consolidated_latitude <= ${lat + latDelta} and consolidated_longitude >= ${lon - lonDelta} and consolidated_longitude <= ${lon + lonDelta}`);
         url.searchParams.set('limit', '100');
+        await lifetime.admit('charging');
         const payload = await lifetime.timeout(timeoutMs, async attempt => {
           attempt.check();
           const response = await attempt.wait(fetchImpl(url.href, {signal: attempt.signal, redirect: 'error', headers: {accept: 'application/json'}}));
@@ -168,7 +170,8 @@ export function createChargingProvider({ fetchImpl = globalThis.fetch, now = () 
         lifetime.check();
         if (cache.size >= 32) cache.delete(cache.keys().next().value);
         cache.set(key, { at: now(), data }); return data;
-      } catch {
+      } catch (error) {
+        if(error instanceof PlanningLimitError)throw error;
         lifetime.check();
         if (cached && now() - cached.at <= staleMs) return { ...cached.data, status: 'stale-cache', fromCache: true };
         return { ...base, status: 'unavailable', fetchedAt: null, fromCache: false, truncated: false };

@@ -695,7 +695,7 @@ function initializePreciseExperience() {
     energyPlanner.restoreDraft(prepared.draft);tripSchedule.setSettings(prepared.schedule);refreshEnergyContext();return true;
   },getFreshState:freshTripReviewState,onFreshContinue:()=>{if(freshTripReviewState().ready)tripSourcePreparation.open();},onFindOptions:()=>{showView('planner');setSheetExpanded(true);const target=revealTripTool('overnight-journeys'),details=/** @type {HTMLDetailsElement|null} */(target.querySelector('details'));if(details)details.open=true;target.scrollIntoView({block:'start',behavior:'auto'});void overnightJourneys.findAutomatic();},onEdit:editTripReview,onProfile:openTripReviewProfile});
 
-  tripSourcePreparation=createTripSourcePreparation({container:element('trip-source-preparation'),dialog:/** @type {HTMLDialogElement} */(element('trip-source-dialog')),getLanguage:()=>language,getInput:tripSourceInput,getGuard:tripSourceGuard,getBlockedReview:()=>planningMode==='precise'&&precisePlanner.snapshot()&&tripSchedule.requiresMealPreferencesReview()?'meal-settings':null,loadEvModels:async({signal})=>{const response=await fetch('/api/ev/vehicles',{signal});return readPlannerResponse(response);},request:async(path,body,{signal})=>{const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal});return readPlannerResponse(response,'source');},onPrepared:(prepared,original)=>{
+  tripSourcePreparation=createTripSourcePreparation({container:element('trip-source-preparation'),dialog:/** @type {HTMLDialogElement} */(element('trip-source-dialog')),getLanguage:()=>language,getInput:tripSourceInput,getGuard:tripSourceGuard,getBlockedReview:()=>planningMode==='precise'&&precisePlanner.snapshot()&&tripSchedule.requiresMealPreferencesReview()?'meal-settings':null,beginOperation:async(body,{signal})=>(await import('./planning-operation-request.mjs')).beginPlanningOperation(body,{signal}),loadEvModels:async({signal})=>{const response=await fetch('/api/ev/vehicles',{signal});return readPlannerResponse(response);},request:async(path,body,{signal})=>{const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal});return readPlannerResponse(response,'source');},onPrepared:(prepared,original)=>{
     const inputsCurrent=()=>navigator.onLine!==false&&JSON.stringify(tripSourceInput())===JSON.stringify(original)&&prepared.expiry>Date.now();
     if(!inputsCurrent())return false;
     const acceptStays=prepared.stays?livePlanner.prepareStaySourceAcceptance(prepared.stays,prepared.guests):null;
@@ -709,29 +709,27 @@ function initializePreciseExperience() {
     if(original.kind==='ev'&&hasDiscovery){clearCharging();/** @type {HTMLSelectElement} */(element('charging-location')).value='corridor';chargingQueryLabel=t('chargingAlongRoad');chargingData=structuredClone(discovery);renderCharging();updateChargingQuoteStations();scheduleChargingEvidenceExpiry();}
 
     return true;
-  },onVenueDetails:(venue,trigger,options)=>{void googleVenueDetails?.open(venue,trigger,options);},onGenerate:async(prepared,input,{signal,isCurrent,onProgress})=>{
+  },onVenueDetails:(venue,trigger,options)=>{void googleVenueDetails?.open(venue,trigger,options);},onGenerate:async(prepared,input,{signal,isCurrent,onProgress,request,onStage})=>{
     const guard=()=>{if(signal.aborted)throw new TypeError('cancelled');if(!isCurrent())throw new TypeError('changed');};
     guard();
     const joint=input.current.mode===undefined&&input.current.energyDraft?.joint===true;
     /** @type {(input:any,prepared:any,dependencies:any)=>Promise<any>} */
     const compose=joint?prepareEasyJointDrafts:prepared.nightDepartures?.length?(await import('./easy-hotel-drafts.mjs')).prepareEasyHotelDrafts:prepareEasyTripDrafts;
     guard();
-    const drafts=await compose({current:input.current,mealInput:input.mealInput,areas:input.areas,hotelRecords:input.hotelRecords},prepared,{signal,isCurrent,onProgress,searchCorridor:async(body,options)=>{
-      guard();const response=await fetch('/api/meal-corridor/search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal});guard();
-      const result=await readPlannerResponse(response);guard();return result;
-    },evArrival:async(body,options)=>{guard();const response=await fetch('/api/ev/arrival-preview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal});guard();const result=await readPlannerResponse(response,'ev-incomplete');guard();return result;},sessionEstimates:async(body,options)=>{guard();const response=await fetch('/api/ev/session-estimates',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal});guard();const result=await readPlannerResponse(response,'ev-incomplete');guard();return result;},planFuelPurchases:async(body,options)=>{
-      guard();const response=await fetch('/api/fuel-purchase-plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal});guard();
-      const result=await readPlannerResponse(response,'fuel-incomplete');guard();return result;
-    },route:async(body,options)=>{
-      guard();const response=await fetch('/api/route',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal});guard();
-      const result=await readPlannerResponse(response);guard();return result;
-    }});
+    if(typeof request!=='function')throw new TypeError('planning-operation');
+    const dispatch=async(path,body,options,fallback='source',stage='route')=>{guard();onStage?.(stage);const result=await request(path,body,{signal:options?.signal??signal,fallback});guard();return result;};
+    const drafts=await compose({current:input.current,mealInput:input.mealInput,areas:input.areas,hotelRecords:input.hotelRecords},prepared,{signal,isCurrent,onProgress,
+      searchCorridor:(body,options)=>dispatch('/api/meal-corridor/search',body,options,'source','meals'),
+      evArrival:(body,options)=>dispatch('/api/ev/arrival-preview',body,options,'ev-incomplete','energy'),
+      sessionEstimates:(body,options)=>dispatch('/api/ev/session-estimates',body,options,'ev-incomplete','energy'),
+      planFuelPurchases:(body,options)=>dispatch('/api/fuel-purchase-plan',body,options,'fuel-incomplete','energy'),
+      route:(body,options)=>dispatch('/api/route',body,options)
+    });
     const assessmentGuard=()=>{guard();if(!Number.isSafeInteger(drafts.expiry)||drafts.expiry<=Date.now())throw new TypeError('expired');};
     assessmentGuard();const groups=joint?easyJointComparisonGroups(drafts):[drafts.plans],assessments=[];
     for(const plans of groups){
       assessmentGuard();const body=itineraryComparisonRequest(plans,{online:navigator.onLine!==false});
-      const response=await fetch('/api/itinerary-comparison',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal});assessmentGuard();
-      assessments.push(await readPlannerResponse(response));assessmentGuard();
+      assessments.push(await dispatch('/api/itinerary-comparison',body,{signal},'source','comparison'));assessmentGuard();
     }
     const bound=joint?bindEasyJointAssessments(assessments,drafts):bindEasyTripAssessment(assessments[0],drafts);guard();
     return {...drafts,...bound};

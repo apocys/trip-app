@@ -1,4 +1,4 @@
-import {checkRequest} from './request-lifetime.mjs';
+import {checkRequest,PlanningLimitError} from './request-lifetime.mjs';
 import {RequestError} from '../shared/planner.mjs';
 import {validateRouteRequest} from './geography.mjs';
 import {validRoad,validRoadResult,orderedGeometry} from './fuel-detours.mjs';
@@ -21,7 +21,7 @@ export function createRestaurantSearchService({getRouteEntry,provider,now=()=>Da
   if(!current())fail();
   const point=input.at==='origin'?request.origin:input.at==='destination'?request.destination:request.waypoints?.[input.index];if(!point)fail();
   const checkpoint=()=>{checkRequest(options);if(!current())throw new RequestError('The road preview expired during the restaurant search.',[],'INVALID_PROVIDER_REQUEST');};
-  let result;try{result=await provider.query({coordinates:point.coordinates.slice(),radiusMeters:input.radiusMeters},{signal:options.signal,check:checkpoint});}catch(error){checkRequest(options);if(current())throw error;result={};}
+  let result;try{result=await provider.query({coordinates:point.coordinates.slice(),radiusMeters:input.radiusMeters},{...options,signal:options.signal,check:checkpoint});}catch(error){if(error instanceof PlanningLimitError)throw error;checkRequest(options);if(current())throw error;result={};}
   checkRequest(options);
   if(!current())return {status:'expired',candidates:[],source:result.source,fetchedAt:null,expiresAt:null};
   const fetched=Date.parse(result.fetchedAt??''),sourceExpiry=Math.min(expiry,fetched+900000);

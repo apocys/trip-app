@@ -102,19 +102,21 @@ test('route preview preserves provider geometry and unknown money/traffic rather
   assert.equal(cached.fromCache, true); assert.equal(cached.origin.label, 'Renamed location');
 });
 
-test('coalesced searches do not duplicate upstream requests and all route instances share spacing lane', async () => {
-  let resolveFetch; let calls = 0; let time = 2000;
+test('coalesced searches do not duplicate upstream requests and all route instances share spacing lane', {timeout:3000}, async () => {
+  let resolveFetch; let calls = 0; let time = 2000; let notifyStart;
+  let started = new Promise(resolve => { notifyStart = resolve; });
   const shared = lanes();
-  const options = { now: () => time, lanes: shared, fetchImpl: async () => { calls++; return new Promise(resolve => { resolveFetch = resolve; }); } };
+  const options = { now: () => time, lanes: shared, fetchImpl: async () => { calls++; notifyStart(); return new Promise(resolve => { resolveFetch = resolve; }); } };
   const firstProvider = provider(options); const secondProvider = provider(options);
   const first = firstProvider.route(request); const same = firstProvider.route(request);
-  await Promise.resolve();
+  await started;
   assert.equal((await secondProvider.route(request)).status, 'busy'); assert.equal(calls, 1);
   resolveFetch(Response.json(routePayload));
   assert.equal((await first).status, 'ready'); assert.equal((await same).status, 'ready');
   assert.equal((await secondProvider.route(request)).status, 'busy');
   time += 1000;
-  const later = secondProvider.route(request); await Promise.resolve(); resolveFetch(Response.json(routePayload));
+  started = new Promise(resolve => { notifyStart = resolve; });
+  const later = secondProvider.route(request); await started; resolveFetch(Response.json(routePayload));
   assert.equal((await later).status, 'ready'); assert.equal(calls, 2);
 });
 

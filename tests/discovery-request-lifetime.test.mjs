@@ -44,14 +44,26 @@ for (const [name, create, response] of adapters) {
 }
 
 test('restaurant: cancellation during persistent reservation spends it but cannot start fetch', async () => {
-  const held = deferred(); let reservations = 0, calls = 0;
+  const held = deferred(); let reservations = 0, calls = 0, admissions = 0, commits = 0, releases = 0, permitPending = 0, physicalDrain, drained = false;
+  const principal = 'TEST ONLY cancelled restaurant caller';
+  const allowance = {check() {}, trackDrain(promise) {physicalDrain = promise;}, admit(provider) {
+    assert.equal(provider, 'restaurants'); admissions++; permitPending++;
+    return {commit() {assert.equal(permitPending, 1); permitPending--; commits++;}, release() {permitPending--; releases++;}};
+  }};
   const lanes = {};
   const provider = createRestaurantProvider({env: {NODE_ENV: 'production', TRIP_RESTAURANT_ENDPOINT: 'https://test-only.example/interpreter', TRIP_RESTAURANTS_ENABLED: 'true', TRIP_RESTAURANT_SOURCE_APPROVED: 'true'},
-    lanes, budget: {reserve: async () => {reservations++; return held.promise;}}, fetchImpl: async () => {calls++; return Response.json({elements: []});}});
-  const controller = new AbortController(); const result = provider.query({coordinates}, {signal: controller.signal}), rejection = cancelled(result);
-  await tick(); controller.abort(); await rejection;
-  assert.equal(lanes.active, true); held.resolve(true); await tick(); await tick();
-  assert.equal(lanes.active, false); assert.equal(reservations, 1); assert.equal(lanes.requests, 1); assert.equal(calls, 0);
+    lanes, budget: {reserve: async (provider, options) => {assert.equal(provider, 'restaurants'); assert.equal(options.principal, principal); reservations++; return held.promise;}}, fetchImpl: async () => {calls++; return Response.json({elements: []});}});
+  const controller = new AbortController(); const result = provider.query({coordinates}, {signal: controller.signal, allowance, principal}), rejection = cancelled(result);
+  physicalDrain.then(() => {drained = true;});
+  await tick(); assert.equal(reservations, 1); assert.equal(admissions, 1); assert.equal(permitPending, 1);
+  controller.abort(); await rejection;
+  assert.equal(lanes.active, true); assert.equal(lanes.pending.size, 1); assert.equal(drained, false); assert.equal(commits, 0); assert.equal(releases, 0);
+  held.resolve(true); await physicalDrain;
+  // The durable admission consumes its captured plan permit even though no discovery dispatch follows.
+  assert.equal(commits, 1); assert.equal(permitPending, 0); assert.equal(releases, 0); assert.equal(reservations, 1); assert.equal(admissions, 1);
+  assert.equal(lanes.active, false); assert.equal(lanes.pending.size, 0); assert.equal(drained, true); assert.equal(calls, 0); assert.equal(lanes.cache.size, 0);
+  // Process-local request/response limits count admitted discovery dispatches, separately from paid reservations.
+  assert.equal(lanes.requests, 0); assert.equal(lanes.bytes, 0);
 });
 
 test('dynamic charging: independent searches share a national feed while one cancels', async () => {

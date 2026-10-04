@@ -1,4 +1,4 @@
-import {checkRequest} from './request-lifetime.mjs';
+import {checkRequest,PlanningLimitError} from './request-lifetime.mjs';
 import {createHash} from 'node:crypto';
 import {RequestError} from '../shared/planner.mjs';
 import {createStayDetourService} from './stay-detours.mjs';
@@ -40,7 +40,7 @@ function selectedEvidence(entry,input,clock) {
 /** Explicit source-selected roads only; reuse the existing ordered, paced routing comparison. */
 export function createChargingDetourService({now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null),getChargingEntry=/** @type {((input:any)=>any)|null} */(null)}={}) {
   const kernel=createStayDetourService({now,getRouteEntry});
-  async function chargingDetours(raw,{route=/** @type {((input:any,options?:any)=>Promise<any>)|null} */(null),signal=/** @type {AbortSignal|null} */(null),check=/** @type {(()=>void)|null} */(null)}={}) {
+  async function chargingDetours(raw,{route=/** @type {((input:any,options?:any)=>Promise<any>)|null} */(null),signal=/** @type {AbortSignal|null} */(null),check=/** @type {(()=>void)|null} */(null),...options}={}) {
     const input=validateChargingDetourInput(raw);
     if(typeof getChargingEntry!=='function')fail('Recheck the charging directory before comparing roads.');
     const evidence=selectedEvidence(structuredClone(getChargingEntry(input)),input,now());
@@ -52,16 +52,16 @@ export function createChargingDetourService({now=()=>Date.now(),getRouteEntry=/*
     };
     const candidates=evidence.selected.map(station=>({id:internalId(station.id),point:station.point}));
     const ids=new Map(candidates.map((candidate,index)=>[candidate.id,evidence.selected[index].id]));
-    const comparison=await kernel.stayDetours({quoteToken:input.quoteToken,routeId:input.routeId,candidates,insertionAfterStop:input.insertionAfterStop,maxExtraMinutes:input.maxExtraMinutes},{signal,check,route:typeof route!=='function'?null:async (request,options)=>{
+    const comparison=await kernel.stayDetours({quoteToken:input.quoteToken,routeId:input.routeId,candidates,insertionAfterStop:input.insertionAfterStop,maxExtraMinutes:input.maxExtraMinutes},{...options,signal,check,route:typeof route!=='function'?null:async (request,options)=>{
       if(!current())return {status:'unavailable'};
       const checkpoint=()=>{checkRequest(options);if(!current())fail('The charging evidence expired during the detour search.');};
-      const response=await route(request,{signal:options.signal,check:checkpoint});
+      const response=await route(request,{...options,signal:options.signal,check:checkpoint});
       return current()?response:{status:'unavailable'};
     }});
-    if(!signal?.aborted)checkRequest({signal,check});
+    if(!signal?.aborted)checkRequest({...options,signal,check});
     const sourceCurrent=current(),results=comparison.results.map(row=>{
       const id=ids.get(row.candidateId);
-      if(signal?.aborted)return unknown(id,'cancelled');
+      if(signal?.aborted){if(signal.reason instanceof PlanningLimitError)throw signal.reason;return unknown(id,'cancelled');}
       if(!sourceCurrent)return unknown(id,'expired');
       if(row.status!=='ready')return unknown(id,row.reason);
       const {candidateId,drivingBeforeStaySeconds,drivingAfterStaySeconds,...rest}=row;

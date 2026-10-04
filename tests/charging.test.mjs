@@ -36,13 +36,15 @@ test('charging labels bounded subset and caps visible stations at 12', async () 
   const p = createChargingProvider({ dynamicEnabled: false, now: () => at, fetchImpl: async () => json(rows, 2000) }); const data = await p.query(request);
   assert.equal(data.stations.length, 12); assert.equal(data.truncated, true); assert.equal(data.totalReportedRowsInBoundingBox, 2000); assert.equal(data.returnedReportedRows, 20);
 });
-test('charging coalesces requests, rate limits different coordinates and recovers after cooldown', async () => {
-  let time = at; let resolve; let calls = 0;
-  const p = createChargingProvider({ dynamicEnabled: false, now: () => time, fetchImpl: () => { calls++; return new Promise(done => { resolve = done; }); } });
-  const a = p.query(request); const b = p.query(request); await Promise.resolve();
+test('charging coalesces requests, rate limits different coordinates and recovers after cooldown', {timeout:3000}, async () => {
+  let time = at; let resolve; let calls = 0; let notifyStart;
+  let started = new Promise(done => { notifyStart = done; });
+  const p = createChargingProvider({ dynamicEnabled: false, now: () => time, fetchImpl: () => { calls++; notifyStart(); return new Promise(done => { resolve = done; }); } });
+  const a = p.query(request); const b = p.query(request); await started;
   assert.equal((await p.query({ coordinates: [4.84, 45.764] })).status, 'busy'); resolve(json([record()]));
   assert.deepEqual(await a, await b); assert.equal(calls, 1); time += 1001;
-  const c = p.query({ coordinates: [4.84, 45.764] }); await Promise.resolve(); resolve(json([])); assert.equal((await c).status, 'no-data');
+  started = new Promise(done => { notifyStart = done; });
+  const c = p.query({ coordinates: [4.84, 45.764] }); await started; resolve(json([])); assert.equal((await c).status, 'no-data');
 });
 test('charging outage uses explicitly stale static cache only for 24 hours', async () => {
   let time = at; let fail = false; const p = createChargingProvider({ dynamicEnabled: false, now: () => time, cacheMs: 1000, fetchImpl: async () => { if (fail) throw new Error('outage'); return json([record()]); } });

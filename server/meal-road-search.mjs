@@ -1,5 +1,5 @@
 import {TICKET_LIMITS,publishTickets} from './ticket-capacity.mjs';
-import {checkRequest} from './request-lifetime.mjs';
+import {checkRequest,PlanningLimitError} from './request-lifetime.mjs';
 import {randomBytes} from 'node:crypto';
 import {RequestError} from '../shared/planner.mjs';
 import {validateRouteRequest} from './geography.mjs';
@@ -45,7 +45,7 @@ export function createMealRoadSearchService({getRouteEntry,provider,now=()=>Date
   if(!exact(raw,['mealAreaToken','radiusMeters'])||!token(raw.mealAreaToken)||![500,1000,2000].includes(raw.radiusMeters))fail();
   const stored=areas.get(raw.mealAreaToken);if(!stored||stored.expiresAt<=now())fail();const bound=road(stored.road);
   const checkpoint=()=>{checkRequest(options);if(!bound.current()||stored.expiresAt<=now())throw new RequestError('The road preview expired during the meal search.',[],'INVALID_PROVIDER_REQUEST');};
-  let result;try{result=await provider.query({coordinates:stored.area.point.coordinates.slice(),radiusMeters:raw.radiusMeters},{signal:options.signal,check:checkpoint});}catch(error){checkRequest(options);if(bound.current()&&stored.expiresAt>now())throw error;result={};}
+  let result;try{result=await provider.query({coordinates:stored.area.point.coordinates.slice(),radiusMeters:raw.radiusMeters},{...options,signal:options.signal,check:checkpoint});}catch(error){if(error instanceof PlanningLimitError)throw error;checkRequest(options);if(bound.current()&&stored.expiresAt>now())throw error;result={};}
   checkRequest(options);
   if(!bound.current()||stored.expiresAt<=now())return {status:'expired',candidates:[],fetchedAt:null,expiresAt:null};
   const fetched=Date.parse(result.fetchedAt??''),expiry=Math.min(stored.expiresAt,bound.expiry,fetched+900000);

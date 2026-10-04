@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { checkRequest, createRequestCoalescer } from './request-lifetime.mjs';
+import { checkRequest, createRequestCoalescer, PlanningLimitError } from './request-lifetime.mjs';
 import { open } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -113,7 +113,7 @@ export function createEvPriceProvider({ env = process.env, fetchImpl = globalThi
     return requests.run(cacheKey, options, async lifetime => {
       try {
         lifetime.check();
-        const allowed = await budget.reserve('ev'); lifetime.check();
+        const allowed = await lifetime.admit('ev', budget); lifetime.check();
         if (allowed !== true) return { ...base, status: 'budget-exhausted', configured: true };
         const body = { data: { type: 'charge_price_request', attributes: { data_adapter: 'chargeprice', station: { longitude: mapping.coordinates[0], latitude: mapping.coordinates[1], country: mapping.country, network: mapping.network,
           charge_points: mapping.chargePoints.map(point => ({ plug: point.plug, power: point.powerKw })) }, options: { battery_range: [request.socStart, request.socEnd], currency: 'EUR', start_time: request.startTimeMinutes,
@@ -132,7 +132,7 @@ export function createEvPriceProvider({ env = process.env, fetchImpl = globalThi
           truncated: payload.data.length > offers.length };
         lifetime.check();
         if (cacheApproved) { if (cache.size >= 32) cache.delete(cache.keys().next().value); cache.set(cacheKey, { at: now(), data }); } return data;
-      } catch { return { ...base, status: 'unavailable', configured: true }; }
+      } catch (error) { if(error instanceof PlanningLimitError)throw error; return { ...base, status: 'unavailable', configured: true }; }
     }, { ...base, status: 'busy', configured: true });
   }
   return { query, capabilities };

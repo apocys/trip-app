@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { checkRequest, createRequestCoalescer } from './request-lifetime.mjs';
+import { checkRequest, createRequestCoalescer, PlanningLimitError } from './request-lifetime.mjs';
 import { isIP } from 'node:net';
 import { RequestError } from '../shared/planner.mjs';
 import { normalizeOsrmGuidance, normalizeTomtomGuidance } from './guidance.mjs';
@@ -122,7 +122,7 @@ export function createGeographyProvider({ env=process.env, budget=/** @type {{re
     const task = requests.run(key, options, async lifetime => {
       try {
         lifetime.check();
-        const allowed = !reserveProvider || await budget.reserve(reserveProvider); lifetime.check();
+        const allowed = await lifetime.admit(kind === 'route' ? 'routing' : 'geocoding', reserveProvider ? budget : undefined); lifetime.check();
         if(!allowed)return {status:'disabled',message:'The routing request budget is exhausted or unavailable.',fetchedAt:null,fromCache:false};
         const payload = await boundedJson(fetchImpl, url, timeoutMs, kind === 'route' ? 8388608 : 262144, lifetime);
         lifetime.check();
@@ -131,7 +131,8 @@ export function createGeographyProvider({ env=process.env, budget=/** @type {{re
         if (cache.size >= MAX_CACHE) cache.delete(cache.keys().next().value);
         cache.set(key, { at: now(), data });
         return data;
-      } catch {
+      } catch (error) {
+        if(error instanceof PlanningLimitError)throw error;
         return { status: 'unavailable', message: 'The provider could not return a valid result. Try again later.', fetchedAt: null, fromCache: false };
       }
     }, {status:'busy',message:'Location lookup is busy. Retry shortly.',retryAfterMs:100,fetchedAt:null,fromCache:false}, {onDrain:()=>{lane.active=false;}});

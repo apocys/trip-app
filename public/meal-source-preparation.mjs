@@ -1,3 +1,4 @@
+import {PLANNING_FAILURE_CODES} from './planner-response.mjs';
 import {liveHotelRoadContext} from './live-planner.mjs';
 import {freshMemoryRoad} from './locations.mjs';
 import {mealRoadContext,mealCorridorReplyValid} from './meal-road-search.mjs';
@@ -104,7 +105,7 @@ export async function prepareMealSources(input,{searchCorridor,signal,isCurrent=
   let reply;
   if(typeof searchCorridor!=='function'){row.issues.push('unavailable');row.status='not-searched';continue;}
   if(requested){guard();await wait(2000,signal);guard();}requested=true;
-  try{reply=await searchCorridor(clone(request),{signal});}catch(error){guard();if(['PLANNER_CAPACITY','RATE_LIMITED'].includes(error?.code))throw error;row.status='unavailable';row.issues.push('unavailable');completed++;onProgress({completed,total:preview.queryCount});guard();continue;}
+  try{reply=await searchCorridor(clone(request),{signal});}catch(error){if(PLANNING_FAILURE_CODES.includes(error?.code))throw error;guard();if(['PLANNER_CAPACITY','RATE_LIMITED'].includes(error?.code))throw error;row.status='unavailable';row.issues.push('unavailable');completed++;onProgress({completed,total:preview.queryCount});guard();continue;}
   const time=guard();
   if(reply?.status==='cancelled')fail('cancelled');if(reply?.status==='expired')fail('expired');
   const sourceRows=Array.isArray(reply?.results)?reply.results:[];

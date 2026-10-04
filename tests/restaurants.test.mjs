@@ -90,19 +90,21 @@ test('source caps parse eighty elements, return twelve and mark finite coverage'
   assert.equal(future.osmBaseAt, null);
 });
 
-test('same-key queries deduplicate across instances and distinct queries cannot run concurrently', async () => {
-  const lanes = {}; let resolve, calls = 0, time = 10000;
-  const options = { lanes, now: () => time, fetchImpl: async () => { calls++; return new Promise(done => { resolve = done; }); } };
+test('same-key queries deduplicate across instances and distinct queries cannot run concurrently', {timeout:3000}, async () => {
+  const lanes = {}; let resolve, calls = 0, time = 10000, notifyStart;
+  let started = new Promise(done => { notifyStart = done; });
+  const options = { lanes, now: () => time, fetchImpl: async () => { calls++; notifyStart(); return new Promise(done => { resolve = done; }); } };
   const firstProvider = provider(options), secondProvider = provider(options);
   const first = firstProvider.query(request), same = secondProvider.query(request);
-  await Promise.resolve();
+  await started;
   assert.equal((await secondProvider.query({ ...request, radiusMeters: 500 })).status, 'busy'); assert.equal(calls, 1);
   resolve(Response.json(payload([node()])));
   const original = await first, duplicate = await same;
   assert.deepEqual(original, duplicate);
   assert.equal((await secondProvider.query({ ...request, radiusMeters: 500 })).status, 'busy');
   time += 2000;
-  const later = firstProvider.query({ ...request, radiusMeters: 500 }); await Promise.resolve(); resolve(Response.json(payload([node()])));
+  started = new Promise(done => { notifyStart = done; });
+  const later = firstProvider.query({ ...request, radiusMeters: 500 }); await started; resolve(Response.json(payload([node()])));
   assert.equal((await later).status, 'ready'); assert.equal(calls, 2);
 });
 

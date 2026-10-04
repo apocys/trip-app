@@ -1,4 +1,4 @@
-import {checkRequest, createRequestCoalescer} from './request-lifetime.mjs';
+import {checkRequest, createRequestCoalescer, PlanningLimitError} from './request-lifetime.mjs';
 /** A bounded proxy for France's official reported-price feed, never a route quote. */
 export const FUEL_ENDPOINT = 'https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/prix-des-carburants-en-france-flux-instantane-v2/records';
 export const FUEL_SOURCE = 'https://www.prix-carburants.gouv.fr/rubrique/opendata/';
@@ -65,6 +65,7 @@ export function createFuelProvider({ fetchImpl = globalThis.fetch, now = () => D
         url.searchParams.set('where', `within_distance(geom, geom'POINT(${coordinates[0]} ${coordinates[1]})', ${radiusKm}km) and ${field}_prix is not null`);
         url.searchParams.set('limit', '20');
         url.searchParams.set('order_by', `${field}_prix ASC`);
+        await lifetime.admit('fuel');
         const payload = await lifetime.timeout(timeoutMs, async attempt => {
           attempt.check();
           const response = await attempt.wait(fetchImpl(url.href, {signal: attempt.signal, redirect: 'error', headers: {accept: 'application/json'}}));
@@ -98,7 +99,8 @@ export function createFuelProvider({ fetchImpl = globalThis.fetch, now = () => D
         cache.delete(key); cache.set(key, { at: now(), data });
         while (cache.size > limit) cache.delete(cache.keys().next().value);
         return data;
-      } catch {
+      } catch (error) {
+        if(error instanceof PlanningLimitError)throw error;
         lifetime.check();
         if (cached) return { ...cachedResult(cached.data, now()), status: 'stale-cache', message: 'The provider is unavailable. These cached reported prices may be outdated.' };
         return { ...base, status: 'unavailable', fetchedAt: null, message: 'Reported fuel prices could not be retrieved. Try again later.' };

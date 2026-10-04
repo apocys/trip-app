@@ -33,7 +33,7 @@ const tomtomPayload = {
 async function fixture(t, { daily = '1', monthly = '1', initialize = true } = {}) {
   const directory = await mkdtemp(path.join(tmpdir(), 'miloroute-saved-route-budget-'));
   const filename = path.join(directory, 'budget.json');
-  if (initialize) assert.equal(await initializeProviderBudget(filename), true);
+  if (initialize) assert.equal(await initializeProviderBudget(filename,{fairness:true,now:()=>Date.parse('2026-10-04T08:00:00Z')}), true);
   const env = {
     NODE_ENV: 'production', TRIP_IGN_USAGE_APPROVED: 'true',
     TRIP_ROUTING_PROVIDER: 'tomtom', TRIP_TOMTOM_ROUTING_ENABLED: 'true', TRIP_TOMTOM_KEY: testKey,
@@ -168,16 +168,18 @@ test('failed saved-route supplier attempt remains charged and later recheck cann
   assert.equal(await readFile(state.filename, 'utf8'), spent);
 });
 
-test('real saved-route dispatch records only UTC counters, without private places, coordinates or supplier key', async t => {
+test('real saved-route dispatch records UTC counters and private HMAC fairness without raw client, places, coordinates or supplier key', async t => {
   const state = await fixture(t);
   const app = await state.open(async () => Response.json(tomtomPayload));
   assert.equal((await app.post()).body.status, 'ready');
   const persisted = await state.ledger();
-  assert.deepEqual(persisted, {
-    version: 1, providers: { routing: { day: '2026-10-04', month: '2026-10', dailyUsed: 1, monthlyUsed: 1 } },
-  });
+  assert.equal(persisted.version,2);
+  assert.deepEqual(persisted.providers,{routing:{day:'2026-10-04',month:'2026-10',dailyUsed:1,monthlyUsed:1}});
+  assert.match(persisted.fairness.salt,/^[a-f0-9]{64}$/);
+  assert.equal(persisted.fairness.day,'2026-10-04');
+  const rows=Object.entries(persisted.fairness.principals);assert.equal(rows.length,1);assert.match(rows[0][0],/^[a-f0-9]{64}$/);assert.deepEqual(rows[0][1],{routing:1});
   const bytes = await readFile(state.filename, 'utf8');
-  for (const privateValue of [testKey, ...[savedPoints.origin, ...savedPoints.waypoints, savedPoints.destination].flatMap(point => [point.label, ...point.coordinates.map(String)])]) {
+  for (const privateValue of [testKey,'127.0.0.1', ...[savedPoints.origin, ...savedPoints.waypoints, savedPoints.destination].flatMap(point => [point.label, ...point.coordinates.map(String)])]) {
     assert.ok(!bytes.includes(privateValue), `Ledger must omit ${privateValue}`);
   }
 });
@@ -205,4 +207,8 @@ test('configured OSRM saved-route recheck still dispatches with zero paid caps; 
   assert.equal(calls, 1);
   assert.equal(await readFile(state.filename, 'utf8'), original);
   assert.equal((await app.budget.status()).providers.routing.dailyUsed, 0);
+});
+
+test('saved-point production recheck refuses an old version1 ledger without migrating or dispatching',async t=>{
+ const state=await fixture(t,{initialize:false});assert.equal(await initializeProviderBudget(state.filename),true);const original=await readFile(state.filename,'utf8');let calls=0;const app=await state.open(async()=>{calls++;return Response.json(tomtomPayload);});assert.equal((await app.post()).body.status,'disabled');assert.equal(calls,0);assert.equal(await readFile(state.filename,'utf8'),original);assert.deepEqual(await state.ledger(),{version:1,providers:{}});
 });

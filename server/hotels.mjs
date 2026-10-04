@@ -1,5 +1,5 @@
 import { isIP } from 'node:net';
-import { checkRequest, createRequestCoalescer } from './request-lifetime.mjs';
+import { checkRequest, createRequestCoalescer, PlanningLimitError } from './request-lifetime.mjs';
 import { RequestError } from '../shared/planner.mjs';
 import { validCoordinates } from './geography.mjs';
 
@@ -134,7 +134,7 @@ export function createHotelProvider({ env = process.env, fetchImpl = globalThis.
   function capabilities() { return { configured: enabled, approvalConfigured, hotelSearch: enabled ? 'configured' : 'disabled', hotelDetails: enabled ? 'configured' : 'disabled', hotelBooking: 'disabled', environment, sandbox: environment === 'sandbox', upstreamHealth: 'not-probed' }; }
   async function requestJson(url, options, lifetime) {
     lifetime.check();
-    const allowed = await budget.reserve('hotels'); lifetime.check();
+    const allowed = await lifetime.admit('hotels', budget); lifetime.check();
     if (!allowed) throw new Error('hotel-budget-exhausted');
     return lifetime.timeout(Math.max(1, Math.min(timeoutMs, 10000)), async active => {
       active.check();
@@ -156,7 +156,7 @@ export function createHotelProvider({ env = process.env, fetchImpl = globalThis.
         const data = await run(lifetime); lifetime.check();
         if (cache.size >= 64) cache.delete(cache.keys().next().value);
         cache.set(cacheKey, { at: now(), data }); return data;
-      } catch (error) { return { ...fallback, status: error?.message === 'hotel-budget-exhausted' ? 'budget-exhausted' : 'unavailable' }; }
+      } catch (error) { if(error instanceof PlanningLimitError)throw error; return { ...fallback, status: error?.message === 'hotel-budget-exhausted' ? 'budget-exhausted' : 'unavailable' }; }
     }, { ...fallback, status: 'busy' });
   }
   async function query(input, /** @type {import('./request-lifetime.mjs').RequestOptions} */ options = {}) {

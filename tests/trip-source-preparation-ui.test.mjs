@@ -48,10 +48,10 @@ class Surface {
  click(selector){const target=this.querySelector(selector);assert.ok(target,selector);const event={target,defaultPrevented:false,preventDefault(){this.defaultPrevented=true;}};this.listeners.get('click')(event);return event;}
 }
 function deferred(){let resolve;const promise=new Promise(done=>{resolve=done;});return {promise,resolve};}
-function harness(context,{hold=false,noTicket=false,missingNights=0,guidance=missingNights>0,overnight=false,partialHotels=false,onPublish=()=>true,onGenerate,onApplyDraft,onVenueDetails}={}){
+function harness(context,{hold=false,noTicket=false,missingNights=0,guidance=missingNights>0,overnight=false,partialHotels=false,onPublish=()=>true,onGenerate,onApplyDraft,onVenueDetails,withOperation=false}={}){
  const originalNow=Date.now,originals=new Map(['document','navigator','Element','CSS','setTimeout','clearTimeout'].map(name=>[name,Object.getOwnPropertyDescriptor(globalThis,name)]));
  let clock=CLOCK,guard='TEST ONLY raw collector revision',timerSequence=0,sourceCalls=0,hotelCalls=0,holding=false,language='en';
- const timers=new Map(),requests=[],publications=[],reviews=[],held=deferred();
+ const timers=new Map(),requests=[],publications=[],reviews=[],held=deferred(),operationStarts=[],boundRequests=[];let operationDisposals=0;
  Object.defineProperty(globalThis,'document',{configurable:true,value:{activeElement:null}});Object.defineProperty(globalThis,'navigator',{configurable:true,value:{onLine:true}});Object.defineProperty(globalThis,'Element',{configurable:true,value:Node});
  Object.defineProperty(globalThis,'CSS',{configurable:true,value:{escape:value=>value}});
  Object.defineProperty(globalThis,'setTimeout',{configurable:true,value:(callback,delay)=>{const id=++timerSequence;timers.set(id,{callback,delay});return id;}});Object.defineProperty(globalThis,'clearTimeout',{configurable:true,value:id=>timers.delete(id)});Date.now=()=>clock;
@@ -67,9 +67,10 @@ function harness(context,{hold=false,noTicket=false,missingNights=0,guidance=mis
  assert.equal(overnightJourneyContext(current,input.areas,{now:CLOCK}).reason,missingNights?'':overnight?'noNewNight':'noOvernight','the current registered road must reach real source preparation');
  const feed=async search=>{sourceCalls++;return {status:'ready',searchMode:'coordinates',coordinates:search.coordinates,radiusKm:10,reportedPricesOnly:true,sourceUrl:FUEL_SOURCE,fuel:'E10',fetchedAt:new Date(CLOCK).toISOString(),totalReportedMatches:1,truncated:false,stations:[{id:'test-fuel-'+sourceCalls,address:'10 TEST ONLY road',city:'Test city',fuel:'E10',sourceUrl:FUEL_SOURCE,observedAt:new Date(noTicket?CLOCK-86400001:CLOCK).toISOString(),fetchedAt:new Date(CLOCK).toISOString(),stockStatus:'unknown',priceMilliEurosPerLitre:1700,coordinates:{lon:search.coordinates[0],lat:search.coordinates[1]}}]};};
  const container=new Surface(),dialog=new Surface();
- const ui=createTripSourcePreparation({container,dialog,getInput:()=>input,getGuard:()=>guard,getLanguage:()=>language,request:async(path,body,{signal})=>{requests.push({path,body:structuredClone(body),signal});assert.ok(['/api/fuel-corridor','/api/hotels/search'].includes(path),'unexpected discovery '+path);const payload=path==='/api/hotels/search'?await api.hotelSearch(body):await api.fuelCorridor(body,{queryFuel:feed,signal});if(hold){holding=true;await held.promise;}return payload;},onPrepared:(prepared,original)=>{publications.push({prepared:structuredClone(prepared),original:structuredClone(original)});return onPublish(prepared,input,value=>{clock=value;});},onReview:panel=>reviews.push(panel),onGenerate,onApplyDraft,onVenueDetails});
+ const sourceRequest=async(path,body,{signal})=>{requests.push({path,body:structuredClone(body),signal});assert.ok(['/api/fuel-corridor','/api/hotels/search'].includes(path),'unexpected discovery '+path);const payload=path==='/api/hotels/search'?await api.hotelSearch(body):await api.fuelCorridor(body,{queryFuel:feed,signal});if(hold){holding=true;await held.promise;}return payload;};
+ const ui=createTripSourcePreparation({container,dialog,getInput:()=>input,getGuard:()=>guard,getLanguage:()=>language,request:sourceRequest,beginOperation:withOperation?async(body,{signal})=>{operationStarts.push({body:structuredClone(body),signal});return {signal,throwIfStopped(){if(signal.aborted)throw new TypeError('cancelled');},request:(path,body,options)=>{boundRequests.push({path,signal:options.signal});return sourceRequest(path,body,options);},dispose(){operationDisposals++;}};}:null,onPrepared:(prepared,original)=>{publications.push({prepared:structuredClone(prepared),original:structuredClone(original)});return onPublish(prepared,input,value=>{clock=value;});},onReview:panel=>reviews.push(panel),onGenerate,onApplyDraft,onVenueDetails});
  context.after(()=>{ui.destroy();Date.now=originalNow;for(const [name,descriptor]of originals)if(descriptor)Object.defineProperty(globalThis,name,descriptor);else delete globalThis[name];});ui.open();
- return {ui,input,container,dialog,requests,publications,reviews,timers,held,get holding(){return holding;},get sourceCalls(){return sourceCalls;},get hotelCalls(){return hotelCalls;},setClock:value=>{clock=value;},setGuard:value=>{guard=value;},setLanguage:value=>{language=value;}};
+ return {ui,input,container,dialog,requests,publications,reviews,timers,held,operationStarts,boundRequests,get operationDisposals(){return operationDisposals;},get holding(){return holding;},get sourceCalls(){return sourceCalls;},get hotelCalls(){return hotelCalls;},setClock:value=>{clock=value;},setGuard:value=>{guard=value;},setLanguage:value=>{language=value;}};
 }
 async function awaitRequest(h){for(let i=0;i<100&&!h.holding;i++)await Promise.resolve();assert.equal(h.requests.length,1);assert.equal(h.sourceCalls,3,'real private corridor service must finish the sampled source pool');assert.equal(h.holding,true,'the validated private reply must remain held before publication');}
 
@@ -335,6 +336,30 @@ for(const language of ['en','fr'])for(const phase of ['source','generation'])tes
  const html=h.dialog.innerHTML;assert.equal((html.match(/class="source-loading"/g)??[]).length,1);assert.equal((html.match(/<img data-milo/g)??[]).length,1);assert.equal((html.match(/<progress /g)??[]).length,1);assert.ok(html.indexOf('class="source-loading"')>html.indexOf('<footer class="source-footer"'),'loading feedback must be in the action footer');assert.equal((html.match(/role="status"/g)??[]).length,1,'busy feedback has one live status');assert.ok(h.dialog.querySelector('[data-source-close]'));
  const body=h.dialog.querySelector('.source-body');body.scrollTop=157;h.ui.render();assert.equal(h.dialog.querySelector('.source-body').scrollTop,157);
  if(phase==='source')h.held.resolve();else held.resolve();await pending;assert.equal((h.dialog.innerHTML.match(/class="source-loading"/g)??[]).length,0);
+});
+
+const stageLabels={en:{starting:'Starting search…',stays:'Finding stays…',energy:'Checking energy stops…',meals:'Finding meal stops…',route:'Checking roads…',comparison:'Comparing drafts…'},fr:{starting:'Recherche en cours…',stays:'Recherche des séjours…',energy:'Vérification des arrêts énergie…',meals:'Recherche des pauses repas…',route:'Vérification des routes…',comparison:'Comparaison des trajets…'}};
+function assertOperationStage(h,language,stage){
+ const html=h.dialog.innerHTML;assert.ok(h.dialog.querySelector(`[data-source-stage="${stage}"]`),`actual ${stage} stage must be rendered`);assert.ok(html.includes(stageLabels[language][stage]),'stage has visible translated text');
+ assert.equal((html.match(/class="source-loading"/g)??[]).length,1);assert.equal((html.match(/<img data-milo/g)??[]).length,1);assert.equal((html.match(/<progress /g)??[]).length,1);assert.equal((html.match(/role="status"/g)??[]).length,1);
+ assert.match(html,language==='en'?/data-source-close>Cancel<\/button>/:/data-source-close>Annuler<\/button>/);assert.equal(h.dialog.querySelector('[data-source-close]').disabled,false);
+}
+for(const language of ['en','fr'])test(`operation-bound loading stages stay translated and cancellable without resetting scroll · ${language}`,async context=>{
+ const held=deferred();let generationOptions;const h=harness(context,{hold:true,withOperation:true,onGenerate:async(_prepared,captured,options)=>{generationOptions=options;await held.promise;return easyBundle(captured);}});h.setLanguage(language);h.ui.render();const before=structuredClone(h.input),pending=h.dialog.submit('[data-source-generate]');
+ try{
+  assert.equal(h.operationStarts.length,1);assertOperationStage(h,language,'starting');await awaitRequest(h);assertOperationStage(h,language,'energy');assert.equal(h.boundRequests.length,1);assert.equal(h.boundRequests[0].signal,h.operationStarts[0].signal);
+  h.held.resolve();for(let i=0;i<100&&!generationOptions;i++)await Promise.resolve();assert.ok(generationOptions,'source publication reaches generation with operation callbacks');assert.equal(typeof generationOptions.request,'function');assert.equal(generationOptions.signal,h.operationStarts[0].signal);
+  h.dialog.querySelector('.source-body').scrollTop=157;
+  for(const stage of ['stays','energy','meals','route','comparison']){generationOptions.onStage(stage);assertOperationStage(h,language,stage);assert.equal(h.dialog.querySelector('.source-body').scrollTop,157,'workflow phase must not change render/scroll identity');}
+  generationOptions.onProgress({completed:2,total:3});assert.ok(h.dialog.innerHTML.includes(language==='en'?'Candidate checks':'Vérifications des options'));assert.match(h.dialog.innerHTML,/2\/3/);assert.doesNotMatch(h.dialog.innerHTML,/\d+%/);
+  h.dialog.click('[data-source-close]');assert.equal(generationOptions.signal.aborted,true);assert.equal(h.dialog.open,false);assert.deepEqual(h.input,before);
+ }finally{h.held.resolve();held.resolve();await pending;}
+ assert.equal(h.operationDisposals,1);assert.equal(h.dialog.querySelector('[data-easy-apply]'),null);
+});
+for(const language of ['en','fr'])test(`operation-bound hotel discovery identifies held stays and cancels safely · ${language}`,async context=>{
+ const h=harness(context,{missingNights:1,hold:true,withOperation:true});h.setLanguage(language);h.ui.render();const before=structuredClone(h.input),pending=h.dialog.submit('[data-source-search]');
+ try{for(let i=0;i<100&&!h.holding;i++)await Promise.resolve();assert.equal(h.holding,true);assert.equal(h.requests[0].path,'/api/hotels/search');assertOperationStage(h,language,'stays');h.dialog.click('[data-source-close]');assert.equal(h.operationStarts[0].signal.aborted,true);assert.deepEqual(h.input,before);}finally{h.held.resolve();await pending;}
+ assert.equal(h.publications.length,0);assert.equal(h.operationDisposals,1);assert.equal(h.dialog.open,false);
 });
 
 // Genuine private comparison responses remain separate when one road has a meal

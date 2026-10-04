@@ -1,10 +1,11 @@
 import {TICKET_LIMITS,checkTicketCapacity,checkTicketPublication,publishTickets} from './ticket-capacity.mjs';
-import {checkRequest} from './request-lifetime.mjs';
+import {checkRequest,PlanningLimitError} from './request-lifetime.mjs';
 import {createRestaurantProvider} from './restaurants.mjs';
 import {createMealCorridorService} from './meal-corridor.mjs';
 import {createMealRoadSearchService} from './meal-road-search.mjs';
 import {createRestaurantSearchService} from './restaurant-search.mjs';
 import {randomBytes} from 'node:crypto';
+import {isDeepStrictEqual} from 'node:util';
 import {RequestError} from '../shared/planner.mjs';
 import {calculateRouteCost,rankRouteCosts,validateCostProfile} from '../shared/costs.mjs';
 import {createProviderBudget} from './provider-budget.mjs';
@@ -104,7 +105,7 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
     checkRequest(options);
     exactKeys(input,['anchorToken','checkin','checkout','adults','children','rooms','guestNationality','radiusKm']);
     const anchor=structuredClone(anchors.get(input.anchorToken));currentStayArea(anchor);
-    const lifetime={signal:options.signal,check:()=>{checkRequest(options);currentStayArea(anchor);}};
+    const lifetime={...options,signal:options.signal,check:()=>{checkRequest(options);currentStayArea(anchor);}};
     const {anchorToken,...query}=structuredClone(input),hotelQuery={...query,coordinates:anchor.coordinates};
     validateHotelQuery(hotelQuery,now());checkRequest(lifetime);
     checkTicketCapacity(hotelSearches,TICKET_LIMITS.hotelDetails,now());stayQuotes.checkCapacity();
@@ -134,7 +135,7 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
     exactKeys(input,['detailToken','hotelId']);input=structuredClone(input);const search=structuredClone(hotelSearches.get(input.detailToken));
     if(!search||search.expiresAt<=now()||!search.ids.includes(input.hotelId))error('Choose a stay from a current search.');
     currentStayArea(search);
-    const lifetime={signal:options.signal,check:()=>{checkRequest(options);currentStayArea(search);}};
+    const lifetime={...options,signal:options.signal,check:()=>{checkRequest(options);currentStayArea(search);}};
     const result=await hotels.detail({hotelId:input.hotelId},lifetime);checkRequest(lifetime);
     if(search.quoteToken)stayQuotes.registerDetails({quoteToken:search.quoteToken,hotelId:input.hotelId,result});return result.hotel?{...result,hotel:approvePhotos(result.hotel)}:result;
   }
@@ -157,7 +158,7 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
     const station=found.stations.find(station=>station.id===input.stationId),point=evDiscoveryPoint(station),fetched=Date.parse(station?.fetchedAt??found.fetchedAt);
     if(!point||!Number.isFinite(fetched)||fetched>now()||fetched+EV_SESSION_TTL<=now())error('Recheck a fresh charging point before requesting a session price.');
     const discoveryExpiresAt=Math.min(found.expiresAt,fetched+EV_SESSION_TTL);
-    const lifetime={signal:options.signal,check:()=>{checkRequest(options);if(discoveryExpiresAt<=now())error('The charging search expired before requesting a session price.');}};
+    const lifetime={...options,signal:options.signal,check:()=>{checkRequest(options);if(discoveryExpiresAt<=now())error('The charging search expired before requesting a session price.');}};
     const {stationToken,...query}=input;
     try{if('missing' in validateEvPriceQuery(query))error('Provide a complete charging session request.');}catch{error('Choose valid charging session values and options.');}
     checkRequest(lifetime);evSessions.checkCapacity();
@@ -177,7 +178,7 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
     if(input.departureAt!==undefined&&(typeof input.departureAt!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(input.departureAt)||!Number.isFinite(Date.parse(input.departureAt))))error('Choose a valid departure time.');
     if(input.paymentMethod!==undefined&&!['cash','tag'].includes(input.paymentMethod))error('Choose cash or tag toll payment.');
     for(const [key,max] of [['valueOfTimeCentsPerHour',100000],['maxExtraMinutes',1440]])if(input[key]!==undefined&&(!Number.isSafeInteger(input[key])||input[key]<0||input[key]>max))error('Choose a valid time preference.');
-    const lifetime={signal:options.signal,check:()=>{checkRequest(options);if(!Number.isFinite(now())||!Number.isFinite(entry.expiresAt)||entry.expiresAt<=now())error('The road preview expired. Recheck it before requesting estimates.');}};
+    const lifetime={...options,signal:options.signal,check:()=>{checkRequest(options);if(!Number.isFinite(now())||!Number.isFinite(entry.expiresAt)||entry.expiresAt<=now())error('The road preview expired. Recheck it before requesting estimates.');}};
     // Sequential requests keep concurrency, retries and invoice exposure bounded.
     const estimates=[];
     for(const route of saved.slice(0,3)) {
@@ -191,5 +192,54 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
     const comparison=rankRouteCosts(estimates,profile,{valueOfTimeCentsPerHour:input.valueOfTimeCentsPerHour,maxExtraMinutes:input.maxExtraMinutes});
     return {status:'ready',routes:estimates.map(route=>({id:route.id,distanceMeters:route.distanceMeters,durationSeconds:route.durationSeconds,tollSource:route.tollSource,cost:route.cost})),comparison,fetchedAt:new Date(now()).toISOString(),disclosure:'Road and energy estimates only. Hotels, parking, detours, meals and actual charging sessions are excluded. Unknown components prevent a cheapest-total claim.'};
   }
-  return {budget,assertRouteAdmission:()=>checkTicketCapacity(routes,TICKET_LIMITS.routes,now()),assertChargingAdmission:()=>checkTicketCapacity(stations,TICKET_LIMITS.charging,now()),assertFuelAdmission:fuelDetourService.checkCapacity,register,mealCorridor:mealCorridorService.search,mealAreas:mealRoadService.area,mealRestaurantSearch:mealRoadService.search,restaurantSearch:restaurantSearchService.search,itineraryComparison:itineraryService.compare,itinerarySearch:itinerarySearchService.compare,energyTrip:energyTripService.energyTrip,fuelPurchasePlan:energyTripService.fuelPurchasePlan,journeyTrip:journeyTripService.journeyTrip,evArrival:evArrivalService.evArrival,stayDetours:stayDetourService.stayDetours,breakDetours:breakDetourService.breakDetours,chargingDetours:chargingDetourService.chargingDetours,fuelCorridor:fuelCorridorService.fuelCorridor,chargingCorridor:chargingCorridorService.chargingCorridor,registerFuel:fuelDetourService.registerFuel,fuelDetours:fuelDetourService.fuelDetours,registerCharging,evEstimate,estimate,stops,hotelSearch,hotelDetail,hotels,capabilities:()=>({restaurants:restaurants.capabilities(),hotels:hotels.capabilities(),tolls:tolls.capabilities(),evTariffs:evPrices.capabilities(),booking:'contact-handoff',energyPlanning:'finite-user-assumptions',journeyPlanning:'finite-declared-timing-and-driving-constraints',itineraryComparison:'selected-source-quotes-and-declared-assumptions'})};
+  function planningRoot(input) {
+    exactKeys(input,['quoteToken','routeId']);const entry=routeEntry(input);
+    if(!entry.routes.some(route=>route.id===input.routeId)||!entry.request)error('Choose a current road before searching.');
+    return {request:structuredClone(entry.request),expiresAt:stayRoadDeadline(entry)};
+  }
+  function assertPlanningRequest(handle,pathname,input) {
+    handle.check();const binding=handle.binding;
+    const deny=()=>{throw new PlanningLimitError('PLANNING_OPERATION',400,'Use the original trip search inputs.');};
+    const checkField=(actual,expected)=>{if(!isDeepStrictEqual(actual,expected))deny();};
+    const road=(token,id)=>handle.assertRoad({quoteToken:token,routeId:id});
+    const dated=context=>{
+      checkField(context?.departureDate,binding.settings?.departureDate);
+      checkField(context?.schedule?.departureTime,binding.schedule?.departureTime);
+      checkField(context?.schedule?.timeZone,binding.schedule?.timeZone);
+      if(context?.party!==undefined)checkField(context.party,binding.settings?.party);
+    };
+    if(pathname==='/api/route'){handle.authorizeRoute(input);return;}
+    if(pathname==='/api/hotels/search'){
+      const anchor=anchors.get(input?.anchorToken);currentStayArea(anchor);road(anchor.roadToken,anchor.routeId);
+      const party=binding.settings?.party;if(!party)deny();
+      checkField(input.adults,party.adults);checkField(input.rooms,party.rooms);
+      checkField(input.children,binding.childAges);checkField(input.guestNationality,binding.guestNationality);
+      const departure=Date.parse(binding.settings.departureDate),checkin=Date.parse(input.checkin),checkout=Date.parse(input.checkout);
+      if(!Number.isFinite(departure)||checkin<departure||checkin>departure+2*86400000||checkout-checkin!==86400000)deny();return;
+    }
+    if(pathname==='/api/ev/session-estimates'){
+      const entry=stations.get(input?.stationToken);if(!entry||entry.expiresAt<=now()||!entry.corridorRoad)deny();
+      road(entry.corridorRoad.quoteToken,entry.corridorRoad.routeId);
+      const declaration=binding.options?.evDeclaration;
+      if(declaration?.vehicleId!==undefined)checkField(input.vehicleId,declaration.vehicleId);
+      return;
+    }
+    if(pathname==='/api/itinerary-comparison'){
+      if(!Array.isArray(input?.candidates)||input.candidates.length>24)deny();
+      for(const candidate of input.candidates){
+        const journey=candidate?.journey;if(journey?.road)road(journey.road.quoteToken,journey.road.routeId);
+        else {if(!Array.isArray(journey?.energy?.routeIds)||journey.energy.routeIds.length!==1)deny();road(journey.energy.quoteToken,journey.energy.routeIds[0]);}
+        dated(journey.context);
+        if(journey.energy?.vehicle?.kind!==undefined)checkField(journey.energy.vehicle.kind,binding.settings?.vehicle?.kind);
+      }return;
+    }
+    // Fuel sizing accepts the energy record itself; arrival forecasts wrap it in journey.energy.
+    // Corridors carry the selected quoteToken/routeId at the root.
+    const selected=pathname==='/api/fuel-purchase-plan'?input:input?.energy??input?.journey?.energy;
+    if(selected){if(!Array.isArray(selected.routeIds)||selected.routeIds.length!==1)deny();road(selected.quoteToken,selected.routeIds[0]);}
+    else road(input?.quoteToken,input?.routeId);
+    if(pathname==='/api/meal-corridor/search'){dated(input.context);checkField(input.context?.mealPreferences,binding.mealsPolicy);}
+    if(input?.context?.departureDate!==undefined)dated(input.context);
+  }
+  return {budget,planningRoot,assertPlanningRequest,assertRouteAdmission:()=>checkTicketCapacity(routes,TICKET_LIMITS.routes,now()),assertChargingAdmission:()=>checkTicketCapacity(stations,TICKET_LIMITS.charging,now()),assertFuelAdmission:fuelDetourService.checkCapacity,register,mealCorridor:mealCorridorService.search,mealAreas:mealRoadService.area,mealRestaurantSearch:mealRoadService.search,restaurantSearch:restaurantSearchService.search,itineraryComparison:itineraryService.compare,itinerarySearch:itinerarySearchService.compare,energyTrip:energyTripService.energyTrip,fuelPurchasePlan:energyTripService.fuelPurchasePlan,journeyTrip:journeyTripService.journeyTrip,evArrival:evArrivalService.evArrival,stayDetours:stayDetourService.stayDetours,breakDetours:breakDetourService.breakDetours,chargingDetours:chargingDetourService.chargingDetours,fuelCorridor:fuelCorridorService.fuelCorridor,chargingCorridor:chargingCorridorService.chargingCorridor,registerFuel:fuelDetourService.registerFuel,fuelDetours:fuelDetourService.fuelDetours,registerCharging,evEstimate,estimate,stops,hotelSearch,hotelDetail,hotels,capabilities:()=>({restaurants:restaurants.capabilities(),hotels:hotels.capabilities(),tolls:tolls.capabilities(),evTariffs:evPrices.capabilities(),booking:'contact-handoff',energyPlanning:'finite-user-assumptions',journeyPlanning:'finite-declared-timing-and-driving-constraints',itineraryComparison:'selected-source-quotes-and-declared-assumptions'})};
 }

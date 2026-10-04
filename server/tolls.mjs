@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { checkRequest, createRequestCoalescer } from './request-lifetime.mjs';
+import { checkRequest, createRequestCoalescer, PlanningLimitError } from './request-lifetime.mjs';
 
 export const TOLL_ENDPOINT = 'https://apis.tollguru.com/toll/v2/complete-polyline-from-mapping-service';
 export const TOLL_SOURCE = 'https://tollguru.com/toll-api-docs';
@@ -57,7 +57,7 @@ export function createTollProvider({ env = process.env, fetchImpl = globalThis.f
     return requests.run(cacheKey, options, async lifetime => {
       try {
         lifetime.check();
-        const allowed = await budget.reserve('tolls'); lifetime.check();
+        const allowed = await lifetime.admit('tolls', budget); lifetime.check();
         if (allowed !== true) return { ...base, status: 'budget-exhausted', configured: true };
         const polyline = encodeTollPolyline(request.route.coordinates);
         const body = JSON.stringify({ mapProvider: 'osm', polyline, vehicle: { type: VEHICLE }, departureTime: request.departureAt, includeParkingFee: false });
@@ -81,7 +81,7 @@ export function createTollProvider({ env = process.env, fetchImpl = globalThis.f
         lifetime.check();
         if (cache.size >= 32) cache.delete(cache.keys().next().value);
         cache.set(cacheKey, { at: now(), data }); return data;
-      } catch { return { ...base, status: 'unavailable', configured: true }; }
+      } catch (error) { if(error instanceof PlanningLimitError)throw error; return { ...base, status: 'unavailable', configured: true }; }
     }, { ...base, status: 'busy', configured: true });
   }
   return { query, capabilities };

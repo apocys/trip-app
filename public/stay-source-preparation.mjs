@@ -1,3 +1,4 @@
+import {PLANNING_FAILURE_CODES} from './planner-response.mjs';
 import {liveHotelRoadContext,liveHotelQuoteExpiry} from './live-planner.mjs';
 import {freshMemoryRoad} from './locations.mjs';
 import {overnightJourneyContext,collectOvernightJourneyQuotes} from './overnight-journeys-ui.mjs';
@@ -104,7 +105,7 @@ export async function prepareStaySources(input,{searchHotels,signal,isCurrent=()
   guard();
   const query={anchorToken:row.anchor.anchorToken,checkin:row.anchor.checkin,checkout:row.anchor.checkout,adults:party.adults,rooms:party.rooms,children:clone(childAges),guestNationality};
   let result;
-  try{result=await searchHotels(clone(query),{signal});}catch(error){guard();if(['PLANNER_CAPACITY','RATE_LIMITED'].includes(error?.code))throw error;row.issues.push('unavailable');completed++;onProgress({completed,total:pending.length});guard();continue;}
+  try{result=await searchHotels(clone(query),{signal});}catch(error){if(PLANNING_FAILURE_CODES.includes(error?.code))throw error;guard();if(['PLANNER_CAPACITY','RATE_LIMITED'].includes(error?.code))throw error;row.issues.push('unavailable');completed++;onProgress({completed,total:pending.length});guard();continue;}
   const time=guard();
   if(result?.status!=='ready'){
    row.issues.push(['no-data','disabled','not-approved','budget-exhausted','busy','unavailable'].includes(result?.status)?result.status:'unavailable');

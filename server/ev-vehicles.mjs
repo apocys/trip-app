@@ -1,7 +1,7 @@
 import { constants } from 'node:fs';
 import { open } from 'node:fs/promises';
 import path from 'node:path';
-import { checkRequest } from './request-lifetime.mjs';
+import { checkRequest, PlanningLimitError } from './request-lifetime.mjs';
 
 const MAX_BYTES = 512 * 1024;
 const MAX_VEHICLES = 5000;
@@ -69,7 +69,7 @@ export function createEvVehicleCatalog({ env = process.env, now = () => Date.now
         return { id, label };
       });
       return { status: 'ready', vehicles, sourceUrl: source, observedAt: observed.value };
-    } catch { checkRequest(options); return unavailable('unavailable'); }
+    } catch (error) { if(error instanceof PlanningLimitError)throw error; checkRequest(options); return unavailable('unavailable'); }
   }
   return { query };
 }

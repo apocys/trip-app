@@ -1,4 +1,4 @@
-import {checkRequest, createRequestCoalescer} from './request-lifetime.mjs';
+import {checkRequest, createRequestCoalescer, PlanningLimitError} from './request-lifetime.mjs';
 import { isIP } from 'node:net';
 import { RequestError } from '../shared/planner.mjs';
 import { validCoordinates } from './geography.mjs';
@@ -138,12 +138,12 @@ export function createRestaurantProvider({ env = process.env, fetchImpl = global
       if (lanes.day !== day) { lanes.day = day; lanes.requests = 0; lanes.bytes = 0; }
       // Reserve the maximum response before dispatch. Failed/cancelled attempts remain spent.
       if (lanes.requests >= maxRequests || lanes.bytes + LIMITS.responseBytes > maxBytes) return { ...base, status: 'budget-exhausted' };
-      lanes.requests++; lanes.bytes += LIMITS.responseBytes;
       lanes.active = true; lanes.lastStart = now();
       try {
         // Reserve inside the shared lane before dispatch; no timeout can launch a late unbudgeted fetch.
-        if (production && await lifetime.wait(budget.reserve('restaurants')) !== true) return { ...base, status: 'budget-exhausted' };
+        if (await lifetime.admit('restaurants', production ? budget : undefined) !== true) return { ...base, status: 'budget-exhausted' };
         lifetime.check();
+        lanes.requests++; lanes.bytes += LIMITS.responseBytes;
         const result = await lifetime.timeout(timeout, async attempt => {
           const [lon, lat] = request.coordinates;
           // `out tags` omits node coordinates. Body retains mapped nodes; center supplies only unverified way/relation bounding-box centers.
@@ -162,7 +162,7 @@ export function createRestaurantProvider({ env = process.env, fetchImpl = global
         if (lanes.cache.size >= LIMITS.cacheEntries) lanes.cache.delete(lanes.cache.keys().next().value);
         lanes.cache.set(key, { at: now(), data: structuredClone(data) });
         return data;
-      } catch { lifetime.check(); return { ...base, status: 'unavailable' }; }
+      } catch (error) { if(error instanceof PlanningLimitError)throw error; lifetime.check(); return { ...base, status: 'unavailable' }; }
     }, { ...base, status: 'busy', retryAfterMs: Math.max(100, spacing - (now() - lanes.lastStart)) }, {onDrain: () => {lanes.active = false;}});
   }
   return { query, capabilities, clear: () => { lanes.cache.clear(); } };

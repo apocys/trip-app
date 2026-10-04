@@ -27,6 +27,12 @@
       "minimumChecks": 22
     },
     {
+      "name": "easy-basic",
+      "script": "easy-trip-drafts",
+      "report": "easy-trip-drafts-report.json",
+      "minimumChecks": 10
+    },
+    {
       "name": "joint",
       "script": "easy-joint-drafts",
       "report": "easy-joint-report.json",

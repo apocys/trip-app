@@ -59,16 +59,17 @@ test('fuel cache evicts least recently used entries rather than growing without 
   assert.equal((await provider.query(point(2), 'E10')).fromCache, false); assert.equal(requests.length, 4);
 });
 
-test('fuel provider coalesces identical pending points but allows at most three distinct upstream requests', async () => {
-  const releases = [];
-  const provider = createFuelProvider({ fetchImpl: async () => new Promise(resolve => releases.push(() => resolve(response([station(1, 2.228)])))) });
+test('fuel provider coalesces identical pending points but allows at most three distinct upstream requests', {timeout:3000}, async () => {
+  const releases = []; let notifyStart = () => {};
+  const provider = createFuelProvider({ fetchImpl: async () => new Promise(resolve => { releases.push(() => resolve(response([station(1, 2.228)]))); notifyStart(); }) });
   const a = provider.query(point(1), 'E10'), duplicate = provider.query(point(1), 'E10');
   const b = provider.query(point(2), 'E10'), c = provider.query(point(3), 'E10');
   const busy = await provider.query(point(4), 'E10'); assert.equal(busy.status, 'unavailable'); assert.match(busy.message, /busy/);
   assert.equal(releases.length, 3); releases.forEach(release => release());
   const [first, same, second, third] = await Promise.all([a, duplicate, b, c]);
   assert.deepEqual(first, same); assert.deepEqual(second.coordinates, [2, 48.8584]); assert.deepEqual(third.coordinates, [3, 48.8584]);
-  const next = provider.query(point(4), 'E10'); await Promise.resolve(); assert.equal(releases.length, 4); releases[3](); assert.equal((await next).status, 'ready');
+  const started = new Promise(resolve => { notifyStart = resolve; });
+  const next = provider.query(point(4), 'E10'); await started; assert.equal(releases.length, 4); releases[3](); assert.equal((await next).status, 'ready');
 });
 
 test('fuel streamed byte cap stops oversized UTF-8 bodies without waiting for response.text or the end of the stream', async () => {

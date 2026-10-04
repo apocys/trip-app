@@ -1,4 +1,4 @@
-import {checkRequest} from './request-lifetime.mjs';
+import {checkRequest,PlanningLimitError} from './request-lifetime.mjs';
 import {RequestError} from '../shared/planner.mjs';
 import {validateRouteRequest} from './geography.mjs';
 import {orderedGeometry,validRoad,validRoadResult,pause} from './fuel-detours.mjs';
@@ -27,8 +27,8 @@ export function validateStayDetourInput(input) {
 
 /** Compares caller-confirmed addresses against an immutable, short-lived road ticket. */
 export function createStayDetourService({now=()=>Date.now(),getRouteEntry=/** @type {((input:any)=>any)|null} */(null)}={}) {
-  async function stayDetours(raw,{route=/** @type {((input:any,options?:any)=>Promise<any>)|null} */(null),signal=/** @type {AbortSignal|null} */(null),check=/** @type {(()=>void)|null} */(null)}={}) {
-    const input=validateStayDetourInput(raw),clock=now();if(!signal?.aborted)checkRequest({signal,check});
+  async function stayDetours(raw,{route=/** @type {((input:any,options?:any)=>Promise<any>)|null} */(null),signal=/** @type {AbortSignal|null} */(null),check=/** @type {(()=>void)|null} */(null),...options}={}) {
+    const input=validateStayDetourInput(raw),clock=now();if(!signal?.aborted)checkRequest({...options,signal,check});
     if(typeof getRouteEntry!=='function'||typeof route!=='function')fail('Recheck a precise road before comparing stays.');
     const entry=structuredClone(getRouteEntry(input));
     if(!entry?.request||!integer(entry.expiresAt,0,Number.MAX_SAFE_INTEGER)||entry.expiresAt<=clock||!validRoadResult(entry.result,entry.request,clock)||!fresh(entry.result.fetchedAt,clock)||!sourceSafe(entry.result.source)||!Array.isArray(entry.routes))fail('Recheck a current source-bound road before comparing stays.');
@@ -42,16 +42,16 @@ export function createStayDetourService({now=()=>Date.now(),getRouteEntry=/** @t
     const current=()=>entry.expiresAt>now()&&fresh(entry.result.fetchedAt,now())&&validRoadResult(entry.result,entry.request,now());
     const results=[];let lastStart=0;
     for(const candidate of input.candidates) {
-      if(signal?.aborted){results.push(unknown(candidate.id,'cancelled'));continue;}
+      if(signal?.aborted){if(signal.reason instanceof PlanningLimitError)throw signal.reason;results.push(unknown(candidate.id,'cancelled'));continue;}
       if(lastStart)await pause(Math.max(0,1000-(Date.now()-lastStart)),signal);
-      if(signal?.aborted){results.push(unknown(candidate.id,'cancelled'));continue;}
+      if(signal?.aborted){if(signal.reason instanceof PlanningLimitError)throw signal.reason;results.push(unknown(candidate.id,'cancelled'));continue;}
       if(!current()){results.push(unknown(candidate.id,'expired'));continue;}
       const request={...original,waypoints:[...stops.slice(0,input.insertionAfterStop),candidate.point,...stops.slice(input.insertionAfterStop)]};
       let response;lastStart=Date.now();
-      const checkpoint=()=>{checkRequest({signal,check});if(!current())fail('The road preview expired during the detour search.');};
-      try{checkpoint();response=await route(structuredClone(request),{signal,check:checkpoint});}catch{if(signal?.aborted){results.push(unknown(candidate.id,'cancelled'));continue;}if(!current()){results.push(unknown(candidate.id,'expired'));continue;}checkRequest({signal,check});results.push(unknown(candidate.id,'routing-unavailable'));continue;}
-      if(!signal?.aborted)checkRequest({signal,check});
-      if(signal?.aborted){results.push(unknown(candidate.id,'cancelled'));continue;}
+      const checkpoint=()=>{checkRequest({...options,signal,check});if(!current())fail('The road preview expired during the detour search.');};
+      try{checkpoint();response=await route(structuredClone(request),{...options,signal,check:checkpoint});}catch(error){if(error instanceof PlanningLimitError)throw error;if(signal?.aborted){if(signal.reason instanceof PlanningLimitError)throw signal.reason;results.push(unknown(candidate.id,'cancelled'));continue;}if(!current()){results.push(unknown(candidate.id,'expired'));continue;}checkRequest({...options,signal,check});results.push(unknown(candidate.id,'routing-unavailable'));continue;}
+      if(!signal?.aborted)checkRequest({...options,signal,check});
+      if(signal?.aborted){if(signal.reason instanceof PlanningLimitError)throw signal.reason;results.push(unknown(candidate.id,'cancelled'));continue;}
       if(!current()){results.push(unknown(candidate.id,'expired'));continue;}
       if(!validRoadResult(response,request,now())||response.source.url!==entry.result.source.url||response.providerMode!==entry.result.providerMode||!sourceSafe(response.source)||!Array.isArray(response.routes)){results.push(unknown(candidate.id,'routing-unavailable'));continue;}
       const roads=response.routes.slice(0,3).filter(road=>validRoad(road,points(request).length)&&orderedGeometry(road.geometry.coordinates,request)).sort((a,b)=>a.durationSeconds-b.durationSeconds||a.distanceMeters-b.distanceMeters||a.id.localeCompare(b.id));
