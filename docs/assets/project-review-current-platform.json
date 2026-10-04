@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS-defects-reproduced",
+  "sourceRevision": "65324357c95c1e9271023474460a130fc10a34cc",
+  "expectedRevision": "65324357c95c1e9271023474460a130fc10a34cc",
+  "checkedAt": "2026-10-04T09:54:49.911Z",
+  "scope": "Four read-only platform review probes. Suppliers are injected; HTTP servers bind owned ephemeral loopback ports. No external provider calls, paid activation, deployment, filesystem budget writes or production fixes. PASS means reported defects reproduced, not application acceptance.",
+  "productionReady": false,
+  "productionDeployed": false,
+  "externalProviderCalls": 0,
+  "sourceHashesBefore": {
+    "server/app.mjs": "04e7da2c40a27e49fc5930a1bcd3aa1dabfb488ba62bbf194e7e0906218f0259",
+    "server/live-trip.mjs": "0bc1f0c29c6828acdbaefe9f3e6bc3f44995613b7f24fe48ff64f8991bbf05af",
+    "server/provider-budget.mjs": "b02ce85bc6fa8404dbd26f3960e590d739fdcc3d78cf64fb6217bcb83583a82d",
+    "server/restaurants.mjs": "aee307124c298b00ca4eb8ed7a23dc2ef2f6cc57253366f1cc6c5933486f4625",
+    "server/tolls.mjs": "f33cf1f5bc04b73abd8fc9b7b908507ca1c987a5206122a6a50b1de8623291c6",
+    "work/review-current-platform/probe.mjs": "68be9363cb9cd45704017f38605e28959b921449f1baa044fc9060ae3da4ed85"
+  },
+  "sourceHashesAfter": {
+    "server/app.mjs": "04e7da2c40a27e49fc5930a1bcd3aa1dabfb488ba62bbf194e7e0906218f0259",
+    "server/live-trip.mjs": "0bc1f0c29c6828acdbaefe9f3e6bc3f44995613b7f24fe48ff64f8991bbf05af",
+    "server/provider-budget.mjs": "b02ce85bc6fa8404dbd26f3960e590d739fdcc3d78cf64fb6217bcb83583a82d",
+    "server/restaurants.mjs": "aee307124c298b00ca4eb8ed7a23dc2ef2f6cc57253366f1cc6c5933486f4625",
+    "server/tolls.mjs": "f33cf1f5bc04b73abd8fc9b7b908507ca1c987a5206122a6a50b1de8623291c6",
+    "work/review-current-platform/probe.mjs": "68be9363cb9cd45704017f38605e28959b921449f1baa044fc9060ae3da4ed85"
+  },
+  "sourceUnchanged": true,
+  "checks": [
+    {
+      "id": "unrelated-route-ticket-eviction",
+      "evidence": "verified synthetic defect",
+      "expected": {
+        "ticketUsableThroughPromisedExpiry": true
+      },
+      "actual": {
+        "ticketRejected": true,
+        "elapsedMs": 0,
+        "unrelatedRegistrations": 100,
+        "quoteExpiresAt": "2026-10-04T08:15:00.000Z",
+        "error": {
+          "code": "INVALID_PROVIDER_REQUEST",
+          "message": "The road preview expired. Recheck it before requesting estimates."
+        }
+      },
+      "defectReproduced": true
+    },
+    {
+      "id": "trip-estimates-road-expiry-after-await",
+      "evidence": "verified synthetic defect",
+      "expected": {
+        "currentReadyEstimateAfterExpiry": false
+      },
+      "actual": {
+        "status": "ready",
+        "returnedRoutes": 3,
+        "expiredByMs": 1
+      },
+      "defectReproduced": true
+    },
+    {
+      "id": "trip-estimates-continues-after-disconnect",
+      "evidence": "verified owned-loopback defect",
+      "expected": {
+        "additionalSupplierDispatchesAfterObservedDisconnect": 0
+      },
+      "actual": {
+        "clientClosed": true,
+        "serverObservedDisconnect": true,
+        "callsAtDisconnect": 1,
+        "totalSupplierDispatches": 3,
+        "additionalSupplierDispatchesAfterObservedDisconnect": 2
+      },
+      "defectReproduced": true
+    },
+    {
+      "id": "health-uncapped-budget-status-path",
+      "evidence": "verified bypass and per-call status invocation; contention impact unmeasured",
+      "expected": {
+        "publicLivenessIndependentOfReservationLedger": true
+      },
+      "actual": {
+        "ordinaryApiLimit": 1,
+        "healthStatuses": [
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "healthBudgetStatusReads": 5,
+        "ordinaryApiStatuses": [
+          200,
+          429
+        ]
+      },
+      "defectReproduced": true
+    }
+  ],
+  "cleanup": {
+    "ownedLoopbackServersClosed": true,
+    "ownedChildProcessesStarted": 0
+  }
+}

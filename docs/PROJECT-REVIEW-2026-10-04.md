@@ -1,5 +1,7 @@
 # Miloroute whole-project review — 4 October 2026
 
+**Current follow-up:** [assessment at 6532435 and complete 42-issue ranking](PROJECT-REVIEW-2026-10-04-FOLLOWUP.md) verifies the two deliveries, reproduces remaining backend defects and adds A40–A42. This original 39-finding audit keeps its original source/evidence scope.
+
 **Additional controlled delivery:** [coherent installed-shell bridge](SHELL-COHERENCE.md) advances A08 with genuine incompatible-release and installation-integrity acceptance. The original audit remains ae2dc42-scoped; initial network loading, legacy migration and signed/hosted release gates remain open.
 
 **Subsequent delivery:** [storage resilience](STORAGE-RESILIENCE.md) now resolves A07 at controlled web acceptance, including fail-closed history writes and truthful partial Clear. Original findings/probes below retain application ae2dc42 scope; other findings and signed/live release gates remain open.

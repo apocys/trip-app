@@ -4,7 +4,7 @@
 
 **Reliability stage delivered:** [storage resilience](docs/STORAGE-RESILIENCE.md) keeps the map/address planner usable when storage is denied and protects saved trips from replacement after failed reads. Partial deletion gives concise EN/FR feedback; other review findings and live-release gates remain open.
 
-**Latest review — 4 October 2026:** [full ordered assessment of 39 UI/UX and technical findings](docs/PROJECT-REVIEW-2026-10-04.md), with evidence and acceptance, is now in the [ranked roadmap](docs/EXPERIENCE-ROADMAP.md). Direction retained: experience-led planning with external driving apps. Reliability, Easy comprehension and authentic/signed release gates remain open; this review changes documentation only.
+**Latest review — 4 October 2026:** [current delivery assessment and full ordered 42-issue list](docs/PROJECT-REVIEW-2026-10-04-FOLLOWUP.md) is in the [roadmap](docs/EXPERIENCE-ROADMAP.md): 40 open, installed-shell migration partial and road-history storage delivered. New findings cover sample-history overwrite, broken cached-shell recovery and keyboard Undo focus. Direction retained: experience-led planning with external driving apps. This review changes documentation/evidence only; live/signed/hosted acceptance remains open.
 
 **Approved roadmap — implementation resumed, 3 October 2026.** The [whole-project assessment](docs/PROJECT-REVIEW-2026-10-03.md) and [30-item roadmap](docs/EXPERIENCE-ROADMAP.md) guide the next work. Start with the [current capability and evidence matrix](docs/CAPABILITIES.md): implemented code, controlled tests, actual public sources and historical device checks have separate boundaries. No production service has been deployed.
 

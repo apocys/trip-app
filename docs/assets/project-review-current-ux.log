@@ -1,0 +1,45 @@
+{
+  "sourceRevision": "65324357c95c1e9271023474460a130fc10a34cc",
+  "browserVersion": "151.0.7922.34",
+  "checks": [
+    {
+      "name": "French mode leaves static accessible names English",
+      "result": "reproduced",
+      "observation": {
+        "lang": "fr",
+        "navs": [
+          "Main navigation"
+        ],
+        "places": "Places",
+        "searchProgress": "Searching",
+        "skipLink": "Plan your journey"
+      }
+    },
+    {
+      "name": "Invalid profile save has generic context and loses focus",
+      "result": "reproduced",
+      "observation": {
+        "status": "Vérifiez les réglages du voyage, des repas et du véhicule.",
+        "invalidFields": [],
+        "focusTag": "BODY",
+        "focusId": "",
+        "energyOpen": true,
+        "dialogOpen": true,
+        "capacity": "-1"
+      }
+    },
+    {
+      "name": "Keyboard Undo outside next-stop modal loses focus",
+      "result": "reproduced",
+      "observation": {
+        "focusTag": "BODY",
+        "focusId": "",
+        "reached": "0 / 1 atteints",
+        "modalOpen": false,
+        "nextAction": "Naviguer vers le prochain arrêt"
+      }
+    }
+  ],
+  "fingerprintCount": 195,
+  "sourceChangedDuringProbe": []
+}

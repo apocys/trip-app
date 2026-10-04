@@ -1,3 +1,9 @@
+## Current delivery review and remaining blindspots — 4 October 2026
+
+[Full ordered follow-up](PROJECT-REVIEW-2026-10-04-FOLLOWUP.md) reviews application `6532435` and updates the [roadmap](EXPERIENCE-ROADMAP.md) to 42 findings: 40 open, A08 partial and A07 road-history delivery. New A40–A42 cover sample-history overwrite, missing installed-shell recovery and next-stop Undo focus; existing Easy comparison/profile/accessibility findings gain specific acceptance.
+
+Fresh evidence: 46 targeted Node tests and 11 EN/FR guided phone-sized browser groups pass; four platform probes reproduce remaining behavior, two technical findings and three UX observations are retained. Lint across 435 files and both TypeScript projects pass. All 560 fingerprints from the previous full 2,110-test/268-group release match current source; this review does not rerun that full gate. [Evidence lineage](assets/project-review-current-lineage.json). No implementation, dependency, phone action, supplier activation or deployment is part of this request.
+
 ## Preserve a coherent installed shell — 4 October 2026
 
 [Controlled v133 bridge](SHELL-COHERENCE.md) fixes A08 release mixing for installed controlled navigations, with query isolation, SHA-bound candidate installation, owned-cache cleanup and no product claim/skip/reload. The document/module DOM contract stays compatible with older workers; initial network and rollout acceptance remain open.

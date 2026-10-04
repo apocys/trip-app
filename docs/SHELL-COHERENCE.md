@@ -1,5 +1,7 @@
 # One installed app release at a time
 
+**Follow-up recovery gap:** [A41](PROJECT-REVIEW-2026-10-04-FOLLOWUP.md#a41) reproduces a missing active module remaining 503 after explicit update and online close/reopen. Integrity isolation remains valid; same-release repair needs its own implementation/acceptance.
+
 Controlled installed-shell bridge delivered · A08 / R14 / R16 / R23 · v133. Broader migration, first-load and production acceptance remain open.
 
 ## Behavior

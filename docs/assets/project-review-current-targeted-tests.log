@@ -1,0 +1,286 @@
+TAP version 13
+# Subtest: an already waiting update is reported once without changing workers or existing trip data
+ok 1 - an already waiting update is reported once without changing workers or existing trip data
+  ---
+  duration_ms: 1.312875
+  type: 'test'
+  ...
+# Subtest: installing update becomes pending on installed, repeated events are idempotent, and controller activation clears it
+ok 2 - installing update becomes pending on installed, repeated events are idempotent, and controller activation clears it
+  ---
+  duration_ms: 0.251708
+  type: 'test'
+  ...
+# Subtest: first installation and its controllerchange never report a pending update
+ok 3 - first installation and its controllerchange never report a pending update
+  ---
+  duration_ms: 0.119458
+  type: 'test'
+  ...
+# Subtest: an uncontrolled tab can observe an update to an existing active registration
+ok 4 - an uncontrolled tab can observe an update to an existing active registration
+  ---
+  duration_ms: 0.068875
+  type: 'test'
+  ...
+# Subtest: missing registration, absent service worker support and malformed dependencies are inert
+ok 5 - missing registration, absent service worker support and malformed dependencies are inert
+  ---
+  duration_ms: 0.183125
+  type: 'test'
+  ...
+# Subtest: cleanup detaches registration, every tracked worker and controller events and prevents later callbacks
+ok 6 - cleanup detaches registration, every tracked worker and controller events and prevents later callbacks
+  ---
+  duration_ms: 0.142958
+  type: 'test'
+  ...
+# Subtest: failed and redundant installing workers never announce an update
+ok 7 - failed and redundant installing workers never announce an update
+  ---
+  duration_ms: 0.166917
+  type: 'test'
+  ...
+# Subtest: observer survives initial installation, recognizes the later update and clears a redundant waiting worker
+ok 8 - observer survives initial installation, recognizes the later update and clears a redundant waiting worker
+  ---
+  duration_ms: 0.100417
+  type: 'test'
+  ...
+# Subtest: restored page observes a waiting update whose worker events were missed while cached
+ok 9 - restored page observes a waiting update whose worker events were missed while cached
+  ---
+  duration_ms: 0.33925
+  type: 'test'
+  ...
+# Subtest: visible resume reads missed waiting state and activation without issuing worker commands
+ok 10 - visible resume reads missed waiting state and activation without issuing worker commands
+  ---
+  duration_ms: 0.301375
+  type: 'test'
+  ...
+# Subtest: noncached pagehide destroys lifecycle observers permanently and first install stays quiet on restore
+ok 11 - noncached pagehide destroys lifecycle observers permanently and first install stays quiet on restore
+  ---
+  duration_ms: 0.176666
+  type: 'test'
+  ...
+# Subtest: a frozen page resume resynchronizes while hidden without waiting for a visibility transition
+ok 12 - a frozen page resume resynchronizes while hidden without waiting for a visibility transition
+  ---
+  duration_ms: 0.052625
+  type: 'test'
+  ...
+# Subtest: Stay areas issued late cannot renew the parent road deadline or reach a hotel provider after it
+ok 13 - Stay areas issued late cannot renew the parent road deadline or reach a hotel provider after it
+  ---
+  duration_ms: 4.207625
+  type: 'test'
+  ...
+# Subtest: Cached source age, rather than fresh ticket issuance, bounds stay area searches
+ok 14 - Cached source age, rather than fresh ticket issuance, bounds stay area searches
+  ---
+  duration_ms: 1.301958
+  type: 'test'
+  ...
+# Subtest: A ready hotel reply crossing road expiry cannot publish new quote/detail tickets
+ok 15 - A ready hotel reply crossing road expiry cannot publish new quote/detail tickets
+  ---
+  duration_ms: 0.686334
+  type: 'test'
+  ...
+# Subtest: A unavailable hotel reply crossing road expiry cannot publish new quote/detail tickets
+ok 16 - A unavailable hotel reply crossing road expiry cannot publish new quote/detail tickets
+  ---
+  duration_ms: 0.191625
+  type: 'test'
+  ...
+# Subtest: Fresh returned contacts keep exact identity but their detail access cannot outlive the parent road
+ok 17 - Fresh returned contacts keep exact identity but their detail access cannot outlive the parent road
+  ---
+  duration_ms: 8.871708
+  type: 'test'
+  ...
+# Subtest: A delayed hotel contact response crossing the road deadline is rejected after its one explicit call
+ok 18 - A delayed hotel contact response crossing the road deadline is rejected after its one explicit call
+  ---
+  duration_ms: 0.448791
+  type: 'test'
+  ...
+# Subtest: An evicted parent road invalidates its otherwise fresh search area before provider billing
+ok 19 - An evicted parent road invalidates its otherwise fresh search area before provider billing
+  ---
+  duration_ms: 1.821042
+  type: 'test'
+  ...
+# Subtest: Future or invalid provided road observation times cannot authorize stay areas
+ok 20 - Future or invalid provided road observation times cannot authorize stay areas
+  ---
+  duration_ms: 0.253792
+  type: 'test'
+  ...
+# Subtest: Contact deadlines use original hotel observation age without renewing cached quotes
+ok 21 - Contact deadlines use original hotel observation age without renewing cached quotes
+  ---
+  duration_ms: 0.831416
+  type: 'test'
+  ...
+# Subtest: Expired road-area HTTP requests return no-store 400 without reaching hotel search
+ok 22 - Expired road-area HTTP requests return no-store 400 without reaching hotel search
+  ---
+  duration_ms: 13.923041
+  type: 'test'
+  ...
+# Subtest: cost tickets use server-owned full geometry and do not claim a cheapest total with unknown tolls
+ok 23 - cost tickets use server-owned full geometry and do not claim a cheapest total with unknown tolls
+  ---
+  duration_ms: 4.279709
+  type: 'test'
+  ...
+# Subtest: hotel search and contact details require expiring server-issued anchors and returned hotel identity
+ok 24 - hotel search and contact details require expiring server-issued anchors and returned hotel identity
+  ---
+  duration_ms: 11.32725
+  type: 'test'
+  ...
+# Subtest: HTTP live endpoints enforce JSON, same origin, expired tickets, and no booking endpoint
+ok 25 - HTTP live endpoints enforce JSON, same origin, expired tickets, and no booking endpoint
+  ---
+  duration_ms: 25.078333
+  type: 'test'
+  ...
+# Subtest: charging tickets bind discovered station identities and expire before a provider call
+ok 26 - charging tickets bind discovered station identities and expire before a provider call
+  ---
+  duration_ms: 0.838542
+  type: 'test'
+  ...
+# Subtest: hotel photo display needs exact approved origins and cannot trust provider display flags
+ok 27 - hotel photo display needs exact approved origins and cannot trust provider display flags
+  ---
+  duration_ms: 0.566833
+  type: 'test'
+  ...
+# Subtest: managed routing readiness stays closed without a usable request budget and catalogs reject query overrides
+ok 28 - managed routing readiness stays closed without a usable request budget and catalogs reject query overrides
+  ---
+  duration_ms: 8.288083
+  type: 'test'
+  ...
+# Subtest: provider road quote issuance cannot extend original observation lifetime by even one millisecond
+ok 29 - provider road quote issuance cannot extend original observation lifetime by even one millisecond
+  ---
+  duration_ms: 0.514584
+  type: 'test'
+  ...
+# Subtest: reissuing a cached road preserves its original deadline and expired observations cannot reach paid estimates
+ok 30 - reissuing a cached road preserves its original deadline and expired observations cannot reach paid estimates
+  ---
+  duration_ms: 0.294833
+  type: 'test'
+  ...
+# Subtest: route issuance is still bounded by the current issuance clock and legacy previews retain their old lifetime
+ok 31 - route issuance is still bounded by the current issuance clock and legacy previews retain their old lifetime
+  ---
+  duration_ms: 0.520541
+  type: 'test'
+  ...
+# Subtest: controlled app navigations keep the active document even when a newer deployment is online
+ok 32 - controlled app navigations keep the active document even when a newer deployment is online
+  ---
+  duration_ms: 10.586458
+  type: 'test'
+  ...
+# Subtest: module queries use only the active named shell cache
+ok 33 - module queries use only the active named shell cache
+  ---
+  duration_ms: 0.628875
+  type: 'test'
+  ...
+# Subtest: missing active modules reject candidate and network fallbacks
+ok 34 - missing active modules reject candidate and network fallbacks
+  ---
+  duration_ms: 0.505917
+  type: 'test'
+  ...
+# Subtest: activation preserves unrelated caches and never claims an already loaded document
+ok 35 - activation preserves unrelated caches and never claims an already loaded document
+  ---
+  duration_ms: 0.770542
+  type: 'test'
+  ...
+# Subtest: other documents, API, data and external-frame requests remain outside the shell
+ok 36 - other documents, API, data and external-frame requests remain outside the shell
+  ---
+  duration_ms: 0.335209
+  type: 'test'
+  ...
+# Subtest: installer accepts only a whole hash-bound document/module candidate and bypasses HTTP cache
+ok 37 - installer accepts only a whole hash-bound document/module candidate and bypasses HTTP cache
+  ---
+  duration_ms: 5.077166
+  type: 'test'
+  ...
+# Subtest: installer rejects manifest without leaving a candidate cache
+ok 38 - installer rejects manifest without leaving a candidate cache
+  ---
+  duration_ms: 0.854708
+  type: 'test'
+  ...
+# Subtest: installer rejects bytes without leaving a candidate cache
+ok 39 - installer rejects bytes without leaving a candidate cache
+  ---
+  duration_ms: 1.124416
+  type: 'test'
+  ...
+# Subtest: installer rejects mime without leaving a candidate cache
+ok 40 - installer rejects mime without leaving a candidate cache
+  ---
+  duration_ms: 1.432333
+  type: 'test'
+  ...
+# Subtest: installer rejects missing without leaving a candidate cache
+ok 41 - installer rejects missing without leaving a candidate cache
+  ---
+  duration_ms: 1.09175
+  type: 'test'
+  ...
+# Subtest: installer rejects network without leaving a candidate cache
+ok 42 - installer rejects network without leaving a candidate cache
+  ---
+  duration_ms: 1.288833
+  type: 'test'
+  ...
+# Subtest: installer rejects redirect without leaving a candidate cache
+ok 43 - installer rejects redirect without leaving a candidate cache
+  ---
+  duration_ms: 0.924083
+  type: 'test'
+  ...
+# Subtest: failed same-release reinstall never removes the existing active cache
+ok 44 - failed same-release reinstall never removes the existing active cache
+  ---
+  duration_ms: 0.880333
+  type: 'test'
+  ...
+# Subtest: literal executable imports and document links cannot silently escape the listed shell
+ok 45 - literal executable imports and document links cannot silently escape the listed shell
+  ---
+  duration_ms: 0.483292
+  type: 'test'
+  ...
+# Subtest: refresh binds cache identity to asset bytes and verification rejects a stale deployment manifest
+ok 46 - refresh binds cache identity to asset bytes and verification rejects a stale deployment manifest
+  ---
+  duration_ms: 5.856291
+  type: 'test'
+  ...
+1..46
+# tests 46
+# suites 0
+# pass 46
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 115.850541

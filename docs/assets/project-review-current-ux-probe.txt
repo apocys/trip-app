@@ -1,0 +1,40 @@
+/** TEST ONLY read-only UX review: owned ephemeral server, fresh browser context,
+ * synthetic landmark roads, all external HTTPS blocked, no physical-device use. */
+import {createApp} from '../../server/app.mjs';
+import {navigationPhoneProvider} from '../../scripts/fixtures/navigation-phone.mjs';
+import {readFile,readdir,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import assert from 'node:assert/strict';
+const {chromium}=await import('/Users/apocys/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs');
+const files=['server/app.mjs','scripts/fixtures/navigation-phone.mjs'];
+async function collect(dir){for(const entry of await readdir(dir,{withFileTypes:true})){const file=`${dir}/${entry.name}`;if(entry.isDirectory())await collect(file);else files.push(file);}}
+await collect('public');await collect('shared');
+const hashes=async()=>Object.fromEntries(await Promise.all(files.map(async file=>[file,createHash('sha256').update(await readFile(file)).digest('hex')])));
+const before=await hashes();
+const evidence={generatedAt:new Date().toISOString(),sourceRevision:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),scope:'TEST ONLY synthetic-source served-web UX; fresh context; external HTTPS blocked; no real traveller, source provider, device, receiving app or production acceptance',checks:[],sourceFingerprints:before};
+const {geographyProvider}=navigationPhoneProvider();const unavailable=async()=>({status:'unavailable',stations:[]});
+const app=createApp({env:{},apiLimit:1000,geographyProvider,fuelProvider:{query:unavailable},chargingProvider:{query:unavailable},placesProvider:async()=>[]});
+await new Promise(r=>app.listen(0,'127.0.0.1',r));const browser=await chromium.launch({headless:true});
+evidence.browserVersion=browser.version();
+try{
+ const context=await browser.newContext({serviceWorkers:'block'});const page=await context.newPage();await page.route('https://**/*',route=>route.abort());await page.goto(`http://127.0.0.1:${app.address().port}`);await page.waitForFunction(()=>document.querySelector('[data-trip-interface-mode="customize"]'));
+ await page.click('#language-switch');
+ const locale=await page.evaluate(()=>({lang:document.documentElement.lang,navs:[...document.querySelectorAll('nav')].map(n=>n.getAttribute('aria-label')),places:document.querySelector('.map-category-bar').getAttribute('aria-label'),searchProgress:document.querySelector('.search-progress').getAttribute('aria-label'),skipLink:document.querySelector('.skip-link').textContent}));
+ assert.equal(locale.lang,'fr');assert.deepEqual(locale.navs,['Main navigation']);assert.equal(locale.places,'Places');assert.equal(locale.searchProgress,'Searching');
+ evidence.checks.push({name:'French mode leaves static accessible names English',result:'reproduced',observation:locale});
+ await page.click('[data-trip-interface-mode="customize"]');await page.click('#traveller-profile-button');await page.fill('[data-profile-name]','TEST ONLY');await page.locator('[data-profile-energy-panel]').evaluate(e=>e.open=true);await page.fill('[data-profile-energy="capacity"]','-1');await page.click('[data-profile-save]');
+ const profile=await page.evaluate(()=>({status:document.querySelector('[data-profile-status]').textContent,invalidFields:[...document.querySelectorAll('#traveller-profile-dialog [aria-invalid]')].map(n=>n.getAttribute('data-profile-energy')),focusTag:document.activeElement.tagName,focusId:document.activeElement.id,energyOpen:document.querySelector('[data-profile-energy-panel]').open,dialogOpen:document.querySelector('#traveller-profile-dialog').open,capacity:document.querySelector('[data-profile-energy="capacity"]').value}));
+ assert.equal(profile.dialogOpen,true);assert.equal(profile.capacity,'-1');assert.equal(profile.invalidFields.length,0);assert.equal(profile.focusTag,'BODY');
+ evidence.checks.push({name:'Invalid profile save has generic context and loses focus',result:'reproduced',observation:profile});
+ await page.click('[data-profile-close]');
+ for(const [key,name]of [['origin','Tour Eiffel'],['destination','Musée du Louvre']]){await page.fill('#location-'+key,name);await page.click('[data-lookup-point="'+key+'"]');await page.locator('#'+key+'-matches .location-match').click();}
+ await page.click('.plan-submit');await page.locator('[data-next-reached]').first().waitFor();await page.click('[data-next-reached]');await page.click('[data-next-confirm]');await page.click('#navigation-close');await page.locator('#navigation-actions [data-next-undo]').focus();await page.keyboard.press('Enter');
+ const undo=await page.evaluate(()=>({focusTag:document.activeElement.tagName,focusId:document.activeElement.id,reached:document.querySelector('.navigation-next-progress').textContent,modalOpen:document.querySelector('#navigation-dialog').open,nextAction:document.querySelector('#navigation-actions #navigate-route').textContent}));
+ assert.equal(undo.focusTag,'BODY');assert.match(undo.reached,/0 \/ 1/);assert.equal(undo.modalOpen,false);
+ evidence.checks.push({name:'Keyboard Undo outside next-stop modal loses focus',result:'reproduced',observation:undo});
+ await context.close();
+}finally{await browser.close();app.closeAllConnections();await new Promise(r=>app.close(r));}
+const after=await hashes();evidence.sourceChangedDuringProbe=Object.keys(before).filter(file=>before[file]!==after[file]);assert.deepEqual(evidence.sourceChangedDuringProbe,[]);
+await writeFile('work/review-current-ux/probe.json',JSON.stringify(evidence,null,2)+'\n');
+console.log(JSON.stringify({sourceRevision:evidence.sourceRevision,browserVersion:evidence.browserVersion,checks:evidence.checks,fingerprintCount:files.length,sourceChangedDuringProbe:evidence.sourceChangedDuringProbe},null,2));

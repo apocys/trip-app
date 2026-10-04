@@ -2,9 +2,9 @@
 
 ## Current ranked action queue — 4 October 2026 review
 
-The [new whole-project review](PROJECT-REVIEW-2026-10-04.md) audits application `ae2dc42` after the delivered guided, visual itinerary, Recheck, next-stop, accessibility and persistent-quota stages. It records **39 ordered findings** with evidence, consequence, owner and acceptance. P0 rows are relevant live-release gates; P1 contains newly reproduced reliability defects and product gaps. Priority and acceptance remain as audited; subsequent delivered stages are linked in each row. Existing R01–R30 IDs remain the parent roadmap; A IDs identify this review’s specific acceptance work. Historical stage descriptions below retain their scope.
+The [current follow-up](PROJECT-REVIEW-2026-10-04-FOLLOWUP.md) reviews application `6532435` after the storage and installed-shell deliveries. It tracks **42 ranked findings: 40 open, A08 partial and A07 delivered for road history**. Three new issues are A40 sample-history overwrite, A41 missing-shell recovery and A42 next-stop keyboard focus. Fresh observations also extend A16 profile errors, A18 comparison/unknown-price presentation and A28/A39 bilingual accessibility. The [original 39-finding audit](PROJECT-REVIEW-2026-10-04.md) retains its application/evidence scope and detailed acceptance. P0 rows are authentic capability/release gates, not new critical bugs. R01–R30 remain parent IDs; A IDs remain stable identifiers. The follow-up owns the complete numeric ranking; delivered stages remain linked below.
 
-| Order | Priority | Required work | Parent IDs | Status |
+| ID | Priority | Required work | Parent IDs | Status |
 | --- | --- | --- | --- | --- |
 | A01 | P0 | [Prove a complete authentic itinerary and payable cost](PROJECT-REVIEW-2026-10-04.md#a01) | R04 R05 R09 | Open · Live gate |
 | A02 | P0 | [Enforce coverage, legal entrances, dated hours and hard needs](PROJECT-REVIEW-2026-10-04.md#a02) | R06 R07 R08 | Open · Live gate |
@@ -17,6 +17,8 @@ The [new whole-project review](PROJECT-REVIEW-2026-10-04.md) audits application 
 | A09 | P1 | [Trip estimates can publish ready after the road ticket expires](PROJECT-REVIEW-2026-10-04.md#a09) | R08 R19 | Open · Reproduced |
 | A10 | P1 | [Disconnected requests continue dispatching provider work](PROJECT-REVIEW-2026-10-04.md#a10) | R20 R21 | Open · Reproduced |
 | A11 | P1 | [Unrelated traffic invalidates valid trip tickets](PROJECT-REVIEW-2026-10-04.md#a11) | R14 R19 R21 | Open · Reproduced |
+| A40 | P1 | [Sample-trip mutations can erase unreadable history](PROJECT-REVIEW-2026-10-04-FOLLOWUP.md#a40) | R14 R22 | Open · Reproduced alternate-history path |
+| A41 | P1 | [Missing installed assets have no working same-release recovery](PROJECT-REVIEW-2026-10-04-FOLLOWUP.md#a41) | R14 R16 R18 R23 | Open · Actual installed-browser reproduction |
 | A12 | P1 | [Search work can outlive the reverse-proxy deadline](PROJECT-REVIEW-2026-10-04.md#a12) | R19 R21 | Open · Code-backed |
 | A13 | P1 | [A single Easy plan can exceed the global restaurant allowance](PROJECT-REVIEW-2026-10-04.md#a13) | R15 R20 R21 | Open · Code-backed |
 | A14 | P1 | [One candidate failure discards otherwise useful alternatives](PROJECT-REVIEW-2026-10-04.md#a14) | R02 R04 R12 R26 | Open · Verified policy |
@@ -42,11 +44,12 @@ The [new whole-project review](PROJECT-REVIEW-2026-10-04.md) audits application 
 | A34 | P2 | [Restart and replica routing lose in-memory source authority](PROJECT-REVIEW-2026-10-04.md#a34) | R14 R19 R20 | Open · Code-backed scaling gap |
 | A35 | P2 | [Contacts and reservation context are not prominent at the next stop](PROJECT-REVIEW-2026-10-04.md#a35) | R07 R13 R15 R17 R29 | Open · Code-backed UX gap |
 | A36 | P2 | [Reminder status does not show the current due time and trip association](PROJECT-REVIEW-2026-10-04.md#a36) | R15 R16 R18 | Open · Code-backed UX gap |
+| A42 | P2 | [Next-stop Undo loses keyboard focus](PROJECT-REVIEW-2026-10-04-FOLLOWUP.md#a42) | R15 R17 R25 | Open · Served keyboard reproduction |
 | A37 | P2 | [Share full itinerary currently exports directions rather than a passenger plan](PROJECT-REVIEW-2026-10-04.md#a37) | R22 R30 | Open · Code-backed scope |
 | A38 | P2 | [First-trip status uses stale workflow language and implicit defaults](PROJECT-REVIEW-2026-10-04.md#a38) | R02 R03 R06 | Open · Observed copy + code |
 | A39 | P2 | [Clear the provisional identity and test all motion/state visuals](PROJECT-REVIEW-2026-10-04.md#a39) | R25 R28 | Open · Brand/accessibility gate |
 
-Delivery sequence: reliability and release binding → clear Easy intake/readiness and useful bounded alternatives → one authentic complete supported itinerary → signed-device/hosted acceptance → traveller/economics validation. The detailed review specifies tests and dependencies; production acceptance remains open.
+Delivery sequence: request lifetime/expiry/isolation and sample-history/shell recovery → bounded deadlines and fair provider allowances → clear Easy intake/readiness and useful bounded alternatives → one authentic complete supported itinerary → signed-device/hosted acceptance → traveller/economics validation. The [current full ordered review](PROJECT-REVIEW-2026-10-04-FOLLOWUP.md) specifies actions, tests and dependencies. A16 includes field-specific profile errors; A28/A39 include translated accessibility names; A18 includes zero-known-subtotal anchoring and compact alternative comparison. Production acceptance remains open.
 
 ## Whole-project review — 3 October 2026 · approved, implementation resumed
 

@@ -1,5 +1,7 @@
 # Storage resilience: keep the current trip usable
 
+**Follow-up scope:** [A40](PROJECT-REVIEW-2026-10-04-FOLLOWUP.md#a40) separately reproduces unreadable sample-history overwrite. The guarded road-history delivery here remains valid; it is not an all-history repair.
+
 **Delivered controlled stage, 4 October 2026 · A07 / R14 / R22 · shell v132.** Denied device storage no longer prevents planner initialization. Exact address selection, map pins, road planning and current input remain usable without saving. Persistent history still requires permitted storage; this is not a signed physical-phone or production acceptance claim.
 
 ## Behavior

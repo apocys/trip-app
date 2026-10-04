@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-10-04T10:01:40.812121+00:00",
+  "sourceRevision": "65324357c95c1e9271023474460a130fc10a34cc",
+  "scope": "Documentation-only current-source review. PASS checks and reproduced defects are separately labelled. No full-gate rerun, live supplier, physical phone, booking or deployment.",
+  "previousFullGate": {
+    "receipt": "docs/assets/shell-coherence-release-verification.json",
+    "fingerprints": 560,
+    "allMatchCurrentSource": true,
+    "nodeTests": 2110,
+    "browserGroups": 268,
+    "mandatoryBrowserSuites": 17,
+    "rerunForThisReview": false
+  },
+  "freshChecks": {
+    "targetedNodeTests": 46,
+    "targetedNodeExitCode": 0,
+    "guidedBrowserGroups": 11,
+    "guidedExitCode": 0,
+    "lint": {
+      "exitCode": 0,
+      "files": 435,
+      "observedOutput": "Syntax, JSON and source-hygiene checks passed for 435 files."
+    },
+    "typecheck": {
+      "exitCode": 0,
+      "projects": [
+        "jsconfig.json",
+        "jsconfig.sw.json"
+      ]
+    },
+    "platformProbeChecks": 4,
+    "technicalNewFindings": 2,
+    "uxObservedCases": 3
+  },
+  "trackedFindings": {
+    "count": 42,
+    "open": 40,
+    "partial": [
+      "A08"
+    ],
+    "controlledDelivery": [
+      "A07"
+    ],
+    "new": [
+      "A40",
+      "A41",
+      "A42"
+    ]
+  },
+  "productionReady": false,
+  "productionDeployed": false,
+  "entries": [
+    {
+      "original": "work/review-current-platform/probe.mjs",
+      "retained": "docs/assets/project-review-current-platform-probe.txt",
+      "sha256": "68be9363cb9cd45704017f38605e28959b921449f1baa044fc9060ae3da4ed85",
+      "bytes": 8508
+    },
+    {
+      "original": "work/review-current-platform/verification.json",
+      "retained": "docs/assets/project-review-current-platform.json",
+      "sha256": "200b281e1554346e180347fe0d730ebf0afdd59fb9b571d04f5e3819700d30a3",
+      "bytes": 3940
+    },
+    {
+      "original": "work/review-current-platform/targeted-tests.log",
+      "retained": "docs/assets/project-review-current-targeted-tests.log",
+      "sha256": "77e0448c56446b9e8911220ce20ec10a24d3d2cfeaf124de70ec345862684aad",
+      "bytes": 11168
+    },
+    {
+      "original": "work/review-current-platform/guided-browser.log",
+      "retained": "docs/assets/project-review-current-guided-browser.log",
+      "sha256": "a983568885ffaf74f9872fb6ec478ca5c251940a811a8c712031254a8949f9c3",
+      "bytes": 1013
+    },
+    {
+      "original": "work/review-current-ui/guided-trip-report.json",
+      "retained": "docs/assets/project-review-current-guided-browser.json",
+      "sha256": "faad42cc3aab607c7f7a6f951a186a6ea041c537593617adf6a8dd2af20bf27c",
+      "bytes": 4553
+    },
+    {
+      "original": "work/review-current-ui/guided-trip-summary-en-390.png",
+      "retained": "docs/assets/project-review-current-summary-en-390.png",
+      "sha256": "1f08a344a91ce727612c8983edb3981d712b8c61ad3d180ae3fc1a72fd4fbcf8",
+      "bytes": 66756
+    },
+    {
+      "original": "work/review-current-ui/guided-trip-results-fr-320.png",
+      "retained": "docs/assets/project-review-current-details-fr-320.png",
+      "sha256": "b48afdc94149feb212b1c8aca1635eb8a3a5fa6bd99535adef042722a43c8358",
+      "bytes": 61950
+    },
+    {
+      "original": "work/review-current-technical/probe.mjs",
+      "retained": "docs/assets/project-review-current-technical-probe.txt",
+      "sha256": "98d63b2aebded7f292c8fd44c5663abc77e74200ff88840dd652e0a964971075",
+      "bytes": 4555
+    },
+    {
+      "original": "work/review-current-technical/report.json",
+      "retained": "docs/assets/project-review-current-technical.json",
+      "sha256": "05842d75ae6be90c4ba6d3f5bf96ab79f13ea7442e1fad785c34ff5bcc32ab2e",
+      "bytes": 2405
+    },
+    {
+      "original": "work/review-current-technical/probe.log",
+      "retained": "docs/assets/project-review-current-technical.log",
+      "sha256": "05842d75ae6be90c4ba6d3f5bf96ab79f13ea7442e1fad785c34ff5bcc32ab2e",
+      "bytes": 2405
+    },
+    {
+      "original": "work/review-current-ux/probe.mjs",
+      "retained": "docs/assets/project-review-current-ux-probe.txt",
+      "sha256": "12d91fb7cdff0634605bb2c019ae8641ebfa5c36f6963979973050859fdb7d4e",
+      "bytes": 5852
+    },
+    {
+      "original": "work/review-current-ux/probe.json",
+      "retained": "docs/assets/project-review-current-ux.json",
+      "sha256": "c3d2c3d04d57e26f6dd7b2692387318069c24815d7fe455951eec928d6976028",
+      "bytes": 21421
+    },
+    {
+      "original": "work/review-current-ux/probe-output.log",
+      "retained": "docs/assets/project-review-current-ux.log",
+      "sha256": "bf34fe760a22c06f02169d928aecb5cb95fc21f305d8a2462bef2448d0247668",
+      "bytes": 1217
+    }
+  ],
+  "documentationVerification": {
+    "orderedUniqueRanks": 42,
+    "roadmapIdsMatch": true,
+    "localLinksChecked": 1128,
+    "retainedArtifactsByteExact": 13,
+    "independentTechnicalReview": "Counts, technical findings, source bindings and evidence boundaries verified; replay runtime clarification applied."
+  }
+}

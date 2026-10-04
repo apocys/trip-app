@@ -1,5 +1,7 @@
 # Miloroute — blindspots and release risk register
 
+**Current ranked assessment:** [42-finding delivery follow-up](PROJECT-REVIEW-2026-10-04-FOLLOWUP.md) and [roadmap](EXPERIENCE-ROADMAP.md). Road-history storage is controlled-delivered; installed-shell coherence is partial. Fresh A40 sample-history overwrite, A41 failed cached-shell recovery and A42 keyboard Undo focus join the remaining planning, live-source and release gates. Older matrices below retain their scope.
+
 **Installed-shell bridge:** [one coherent installed release](SHELL-COHERENCE.md) verifies candidate hashes and pins controlled documents/modules to one active cache. Initial network loading, legacy migration, signed phones and hosted acceptance remain open.
 
 **A07 controlled fix delivered:** [storage resilience](STORAGE-RESILIENCE.md) handles denied startup storage and protects unreadable history. Its fresh full release receipt is source-bound; signed-device, update-coherence and other audited acceptance remains open.
