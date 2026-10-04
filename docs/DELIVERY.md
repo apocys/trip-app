@@ -1,6 +1,6 @@
 ## Working-tree review and ranked blindspots — 4 October 2026
 
-**Current review checkpoint:** [full ordered 46-item delivery review](PROJECT-REVIEW-2026-10-04-CURRENT.md) and [roadmap](EXPERIENCE-ROADMAP.md) distinguish integrated `c216ab1` from unfinished A11/A40/A46 candidates. Fresh focused tests pass, but candidate lint fails coherent-shell integration; capacity HTTP/feedback, damaged-history recovery and mobile meal-review visibility remain open. Earlier receipts below keep their historical source scope. No production acceptance is added.
+**Current review checkpoint:** [full ordered 47-item audit](PROJECT-REVIEW-2026-10-04-AUDIT.md) and [roadmap](EXPERIENCE-ROADMAP.md) track 39 open, two partial and six controlled delivered scopes. The uncommitted continuity candidate improves sample-history and mobile meal recovery; ordinary rate feedback, hotel validation/admission precedence and new A47 road-history loss remain open. Fresh 218 targeted tests and typecheck pass; lint fails coherent-shell integration. Earlier delivery counts below retain their historical scope. No production acceptance is added.
 
 ## Preserve request authority and edited reservations — 4 October 2026
 

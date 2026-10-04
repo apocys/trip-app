@@ -1,0 +1,40 @@
+{
+  "sourceSha256": "8efe0d51a59cc6d81d50347c95e4df7c6bd2fccf01c17cfe2238c01ddc4e80ed",
+  "observations": [
+    {
+      "action": "Delete valid",
+      "success": true,
+      "writes": 1,
+      "visible": [
+        "valid-synthetic"
+      ],
+      "beforeSha256": "53d0cbcfe997de122fd662a614b37c4c2d0ea31c0e091cb3d9a65dc9941fc316",
+      "afterSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "damagedRecordPreserved": false
+    },
+    {
+      "action": "Delete absent",
+      "success": true,
+      "writes": 1,
+      "visible": [
+        "valid-synthetic"
+      ],
+      "beforeSha256": "53d0cbcfe997de122fd662a614b37c4c2d0ea31c0e091cb3d9a65dc9941fc316",
+      "afterSha256": "e3ec534ff0bc20a5ee29013872d5bcd64956c1ae5254f08bb86d809da27c3dcf",
+      "damagedRecordPreserved": false
+    },
+    {
+      "action": "Save new",
+      "success": true,
+      "writes": 1,
+      "visible": [
+        "valid-synthetic"
+      ],
+      "beforeSha256": "53d0cbcfe997de122fd662a614b37c4c2d0ea31c0e091cb3d9a65dc9941fc316",
+      "afterSha256": "ac4bb99999fe3ac42bb3d35667bd94e3111b7823a9f40d296bbb9ab19e782f54",
+      "damagedRecordPreserved": false
+    }
+  ],
+  "malformedRead": [],
+  "deniedRead": []
+}

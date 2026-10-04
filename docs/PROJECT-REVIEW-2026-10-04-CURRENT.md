@@ -1,5 +1,7 @@
 # Miloroute delivery review — 4 October 2026, current checkpoint
 
+**Superseded checkpoint:** the [refreshed 47-finding audit](PROJECT-REVIEW-2026-10-04-AUDIT.md) owns current observations. This document retains its original candidate/evidence scope.
+
 **Keep the direction: experience-led stop planning with external navigation. The current product is a substantial controlled prototype, but it is not yet a simple, production-accepted road-trip companion.** Focus on trustworthy continuity and an understandable supported journey before adding more SDKs, animations or discovery branches.
 
 This is the current review of integrated [`c216ab1`](https://github.com/apocys/trip-app/commit/c216ab148030e61f085993b2c7d2b22b493e8d0f) and the unfinished 22-path continuity candidate. The [candidate source snapshot](assets/project-review-current-source.json), [replayable patch](assets/project-review-current-candidate.patch) and [evidence lineage](assets/project-review-checkpoint-lineage.json) bind current observations. The review commit changes documentation and retained evidence only; candidate product changes remain uncommitted. Existing implementation lanes finished bounded verification during assessment. No provider activation, user-device operation or production deployment occurred.

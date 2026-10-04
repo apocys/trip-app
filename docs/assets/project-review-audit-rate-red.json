@@ -1,0 +1,60 @@
+{
+  "error": "AssertionError [ERR_ASSERTION]: Rate limit must be distinct from capacity/expired/incomplete: Some options still need a check\n+ actual - expected\n\n+ 'Some options still need a check'\n- 'Too many searches. Try again in a minute.'\n",
+  "checks": [],
+  "errors": [],
+  "injections": [
+    {
+      "code": "RATE_LIMITED",
+      "path": "/api/hotels/search",
+      "method": "POST",
+      "body": {
+        "anchorToken": "3TVjTWWL4pDrz5YHXlf5i6_jCWxGOHxa",
+        "checkin": "2026-10-06",
+        "checkout": "2026-10-07",
+        "adults": 2,
+        "rooms": 1,
+        "children": [],
+        "guestNationality": "FR"
+      },
+      "language": "en"
+    }
+  ],
+  "sourceHashes": {
+    "public/app.js": "7fdef6c5afec49735429cff7b44e16fd6b4b5de1de54777851ad09a25c8acab6",
+    "public/locations.mjs": "652d702c2f58c922615505c57c136f34015b76d3671a486ca3e5362cfdee076e",
+    "public/live-planner.mjs": "58ba51cc30040ead4797bed1ccfe479a00e8db1d34732337a452248165ef5333",
+    "public/trip-source-preparation-ui.mjs": "bd48408943976cc34374709802dda21907351582371c1a63ccf60971370024da",
+    "public/trip-source-preparation-i18n.mjs": "87fc9aee8300759e8da3ea0b94d15502bcb7c1afc1e93935c7386800d6107349",
+    "public/live-i18n.mjs": "8371b3259f0f9d403eba96b666609e7a3d4861a513ed1ab430885948281b73b2",
+    "public/planner-response.mjs": "58bca882008ec4178e00433da0b2037837d5b240b76d4c9ba8bab0db6179736d",
+    "public/stay-source-preparation.mjs": "5232755394e60b329f1f6704565c4122bfdc6f3cbad5b742c8628976be8de7f8",
+    "public/meal-source-preparation.mjs": "58b69acc589350d7b273e526986867b5aa637799275391016e7ddc77b6d5342d",
+    "public/energy-source-preparation.mjs": "0a99f8f22aeec2ffb6cefd0e4b406d8ea44f7c6e89b532927c28faebb88963be",
+    "public/easy-fuel-drafts.mjs": "335555eafc7fdc424dd6eec2e9060d800b1cd4568ff3eca02c77365d2b7bd561",
+    "public/easy-ev-drafts.mjs": "a1f71b356320067d01b30172f9ada5db670f3b392813861e6d4ca43be3b0e4d5",
+    "public/easy-joint-drafts.mjs": "c9eef8e33190be6eaf85ab5ce84bcd78c6a58c0812947e234dfd410de936a853",
+    "public/sw.js": "2d16edbaaa2b3aec06dd6a6975256d93cbc2135873ae8cb118a1f1ddf0b60f73",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "0bc92c358ffed86243307551ada6d4a422864c39093380288390ccb61219d6b3",
+    "scripts/planner-capacity-browser-check.mjs": "a123f47c4571106fc762bef5652c6098ff68217a05bf10a6e9a7635047818d18"
+  },
+  "currentSourceHashes": {
+    "public/app.js": "7fdef6c5afec49735429cff7b44e16fd6b4b5de1de54777851ad09a25c8acab6",
+    "public/locations.mjs": "652d702c2f58c922615505c57c136f34015b76d3671a486ca3e5362cfdee076e",
+    "public/live-planner.mjs": "58ba51cc30040ead4797bed1ccfe479a00e8db1d34732337a452248165ef5333",
+    "public/trip-source-preparation-ui.mjs": "bd48408943976cc34374709802dda21907351582371c1a63ccf60971370024da",
+    "public/trip-source-preparation-i18n.mjs": "87fc9aee8300759e8da3ea0b94d15502bcb7c1afc1e93935c7386800d6107349",
+    "public/live-i18n.mjs": "8371b3259f0f9d403eba96b666609e7a3d4861a513ed1ab430885948281b73b2",
+    "public/planner-response.mjs": "58bca882008ec4178e00433da0b2037837d5b240b76d4c9ba8bab0db6179736d",
+    "public/stay-source-preparation.mjs": "5232755394e60b329f1f6704565c4122bfdc6f3cbad5b742c8628976be8de7f8",
+    "public/meal-source-preparation.mjs": "58b69acc589350d7b273e526986867b5aa637799275391016e7ddc77b6d5342d",
+    "public/energy-source-preparation.mjs": "0a99f8f22aeec2ffb6cefd0e4b406d8ea44f7c6e89b532927c28faebb88963be",
+    "public/easy-fuel-drafts.mjs": "335555eafc7fdc424dd6eec2e9060d800b1cd4568ff3eca02c77365d2b7bd561",
+    "public/easy-ev-drafts.mjs": "a1f71b356320067d01b30172f9ada5db670f3b392813861e6d4ca43be3b0e4d5",
+    "public/easy-joint-drafts.mjs": "c9eef8e33190be6eaf85ab5ce84bcd78c6a58c0812947e234dfd410de936a853",
+    "public/sw.js": "2d16edbaaa2b3aec06dd6a6975256d93cbc2135873ae8cb118a1f1ddf0b60f73",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "0bc92c358ffed86243307551ada6d4a422864c39093380288390ccb61219d6b3",
+    "scripts/planner-capacity-browser-check.mjs": "a123f47c4571106fc762bef5652c6098ff68217a05bf10a6e9a7635047818d18"
+  },
+  "statusText": "Some options still need a check",
+  "body": "Plan your journey\nmiloroute\n.\nEnjoy the in-between.\nFR\n1\nA\nB\n+\n−\n⌖\n\nSome map tiles are unavailable. Pins and roads remain visible.\n\n© IGN / Géoplateforme · Routes © OpenStreetMap contributors\nStays\nCharging\nFood\nFuel\nA good place to pause.\nYour road. Your rhythm.\nWhere are we off to?\nEasy\nCustomize\nStarting point\nTEST ONLY — Place Bellecour, Lyon\nDestination\nTEST ONLY — Allées provençales, Montélimar\nStart pin\nEnd pin\nTrip options\n6 h/day · Petrol\nFind routes\nSearch & privacy\nYour trip\nYour road ahead\nSave trip\nDestination\nTEST ONLY — Allées provençales, Montélimar\n0 / 1 reached\nNavigate to next stop\nReached this stop\nWhole itinerary & road preview\nSources & estimates\nRoad option 1\n7h 00m\n160 km · estimated driving\nFastest estimate\nCosts unconfirmed\nYour road, with room to pause\n\n2 minimum driving days · Driving time ÷ daily limit · stops unplanned\n\nroad distance\n160 km\nestimated driving\n7h 00m\nStays\nUnconfirmed\nTolls / Energy consumed\nUnconfirmed\n\nNo stays or energy stops scheduled yet.\n\nProvider response: 2026-10-04T12:02:47.189Z · OSRM · FOSSGIS reference server ↗\n\nYour journey\nFull journey\n\nEstimated timing · no live traffic · Europe/Paris\n\nRecheck trip\nEdit trip\nEdit timing\nTue 6 Oct\nStart · 10:30\nTEST ONLY — Place Bellecour, Lyon\n7h 00 · 160 km\nDestination · 17:30\nTEST ONLY — Allées provençales, Montélimar\nTiming & sources\nStops\n2 pauses to plan\n0/8\nCheck energy & timing\nStarting energy and driving history are trip-specific.\nFind stops for this trip\nStays, meals and energy in one search.\nTrip timing\nEstimated arrival · 6 Oct, 17:30\nMeals along the way\n1 · Europe/Paris\nMeal preferences\n\nAll meal windows use\nEurope/Paris\n\nLunch\n6 Oct 2026 · 12:00–14:00\n\nA food stop is still needed\n\nFind food along this leg\nExplore meal window\nChoose a food stop\n\nTiming fit only · food, access, hours and cost unconfirmed.\n\nFood near your stops\nAdd trip expenses\nWhole party · whole trip\n\nAdditional to fuel, stays, tolls and stop extras.\n\nEnergy & range\nYour tank, your assumptions\nCompare roads & stays\n0/3\nDriving costs\nEUR\nConsumption\nL/100km\nEnergy price\n€/L\nValue of time\n€/h\nExtra minutes\nmin\nToll departure time · local\nToll payment\nCard / cash\nToll tag\n\nEditable consumption assumption and your energy price. Times come from the road preview.\n\nEstimate\nStay options\n—\nBuild overnight trips\nChoose every night. Compare the roads.\nTrip options\n1\n2\n3\nOption 1\nNight 1 · 6 Oct – 7 Oct\nChoose a hotel\n\nSearch this night in Stay options first.\n\nBuild trips\n\nTrip changed. Choose again.\n\nSelected combinations · full costs unconfirmed\n\nStay a little longer\nConfirm directly\n\nPilot listings · route access and prices unconfirmed.\n\nCompare stays on this road\nStay shortlist · 0/3\nProperty photo unavailable\nProperty image · Hôtel Le Clos ↗\nHôtel Le Clos\n\nMontagny-lès-Beaune\n\nPrice & room availability unconfirmed\nCharging listed · confirm access\nDetails\nCompare this stay\nCall\nWebsite\nFind reviews on Google Maps\n\nRating unavailable · External search · check the exact venue. Ratings are not imported.\n\nProperty photo unavailable\nProperty image · Les Négociants ↗\nLes Négociants\n\nValence\n\nPrice & room availability unconfirmed\nDetails\nCompare this stay\nCall\nWebsite\nFind reviews on Google Maps\n\nRating unavailable · External search · check the exact venue. Ratings are not imported.\n\nProperty photo unavailable\nProperty image · Privilège Hôtel Eurociel ↗\nPrivilège Hôtel Eurociel\n\nMontpellier\n\nPrivilège Hôtel Eurociel\nPrice & room availability unconfirmed\nCharging listed · confirm access\nDetails\nCompare this stay\nCall\nWebsite\nFind reviews on Google Maps\n\nRating unavailable · External search · check the exact venue. Ratings are not imported.\n\nProperty photo unavailable\nHôtel La Résidence\n\nNarbonne\n\nPrice & room availability unconfirmed\nDetails\nCompare this stay\nCall\nWebsite\nFind reviews on Google Maps\n\nRating unavailable · External search · check the exact venue. Ratings are not imported.\n\nMy trip\nExplore\nSaved\nFind your stops\nTEST ONLY — Place Bellecour, Lyon\nTEST ONLY — Allées provençales, Montélimar\n\n2 · 2026-10-06\n\nStays\n0 options · Some options still need a check\nReview stay options\nMeals\nNot searched\nReview food options\n\nReview choices and assumptions before trip assessment.\n\nSome options still need a check\n\nCheck trip inputs\nCancel\n\nBounded search · no booking\n\nSources & limits\nRoute preview ready"
+}

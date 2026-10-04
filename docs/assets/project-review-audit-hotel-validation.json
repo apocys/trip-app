@@ -1,0 +1,29 @@
+{
+  "scope": "Read-only genuine service with immutable synthetic road/clock and injected supplier fixture. No external providers, browser, GPS or device.",
+  "observations": [
+    {
+      "stage": "empty",
+      "code": "INVALID_HOTEL_QUERY",
+      "message": "Use a valid hotel location, dates, room count, adults, child ages and guest nationality.",
+      "calls": 0
+    },
+    {
+      "stage": "full",
+      "code": "PLANNER_CAPACITY",
+      "message": "The planner is busy. Try again shortly; your current trip is kept.",
+      "calls": 200
+    }
+  ],
+  "sourceBefore": {
+    "server/live-trip.mjs": "d920b27bfaabb12235edb447cea4d49a37dd543472c8449c219107a8e384e972",
+    "server/hotels.mjs": "54a84d56dd6caca61ea8fc98869b7f4de5e2e35457e874b07925b4884858e662",
+    "server/ticket-capacity.mjs": "6f816e159c0152d6edaa38e96c054153f68cd63493af529dddeb4e4995d8ffce"
+  },
+  "sourceAfter": {
+    "server/live-trip.mjs": "d920b27bfaabb12235edb447cea4d49a37dd543472c8449c219107a8e384e972",
+    "server/hotels.mjs": "54a84d56dd6caca61ea8fc98869b7f4de5e2e35457e874b07925b4884858e662",
+    "server/ticket-capacity.mjs": "6f816e159c0152d6edaa38e96c054153f68cd63493af529dddeb4e4995d8ffce"
+  },
+  "sourcesUnchanged": true,
+  "probeSha256": "25a06ed11a675b04c7ffb8768494c90273ea50a0a78edeec3099ec0d82c5e3b7"
+}

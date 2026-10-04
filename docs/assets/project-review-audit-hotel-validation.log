@@ -1,0 +1,2 @@
+{"stage":"empty","code":"INVALID_HOTEL_QUERY","message":"Use a valid hotel location, dates, room count, adults, child ages and guest nationality.","calls":0}
+{"stage":"full","code":"PLANNER_CAPACITY","message":"The planner is busy. Try again shortly; your current trip is kept.","calls":200}

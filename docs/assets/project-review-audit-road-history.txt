@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFile,writeFile} from 'node:fs/promises';
+import {readRoadDrafts,saveRoadDraft,deleteRoadDraft,roadSnapshotForStorage} from '../../public/route-drafts.mjs';
+const key='miloroute.road-drafts.v1',hash=s=>createHash('sha256').update(s).digest('hex');
+// Immutable synthetic fixture equivalent to tests/locations.test.mjs:12–13.
+const snapshot={origin:{label:'TEST ONLY Start',coordinates:[2,48]},destination:{label:'TEST ONLY End',coordinates:[4,45]},selectedRouteId:'road-1',result:{dataMode:'provider-reference',routes:[{id:'road-1',distanceMeters:450000,durationSeconds:18000,geometry:{type:'LineString',coordinates:[[2,48],[4,45]]}}]}};
+const preferences={destination:'Barcelona',departureDate:'2026-10-08',party:{adults:2,children:0,rooms:1},vehicle:{kind:'ev'},preferences:{maxDailyDrivingHours:6,maxContinuousDrivingMinutes:120,overnightBudgetCents:14000,foodPreferences:[],requiredAmenities:[],requireEvCharging:false}};
+const valid={id:'valid-synthetic',name:'TEST ONLY road',savedAt:'2026-10-04T08:00:00.000Z',snapshot:roadSnapshotForStorage(snapshot),preferences};
+const damaged={id:'damaged-synthetic',name:'TEST ONLY damaged road',savedAt:'2026-10-04T08:00:00.000Z',snapshot:{legacyRoad:['recoverable-annotation']},preferences};
+const before=JSON.stringify([valid,damaged]);
+const observations=[];
+for(const action of ['Delete valid','Delete absent','Save new']){
+ let bytes=before,writes=0;const storage={getItem:k=>k===key?bytes:null,setItem(k,value){assert.equal(k,key);bytes=value;writes++;}};
+ const visible=readRoadDrafts(storage).map(row=>row.id);
+ const success=action==='Save new'?saveRoadDraft({name:'TEST ONLY new road',snapshot,preferences},storage):deleteRoadDraft(action==='Delete valid'?valid.id:'absent-synthetic',storage);
+ assert.equal(success,true);assert.equal(writes,1);assert.notEqual(bytes,before);assert.equal(JSON.parse(bytes).some(row=>row.id===damaged.id),false);
+ observations.push({action,success,writes,visible,beforeSha256:hash(before),afterSha256:hash(bytes),damagedRecordPreserved:false,before,after:bytes});
+}
+const malformedRead=readRoadDrafts({getItem(){return '{unreadable';}}),deniedRead=readRoadDrafts({getItem(){throw new Error('TEST ONLY denied');}});
+assert.deepEqual(malformedRead,[]);assert.deepEqual(deniedRead,[]);
+const source=await readFile('public/route-drafts.mjs');
+const report={scope:'Synthetic module probe only; no external providers, browser, GPS or device.',sourceSha256:hash(source),observations,malformedRead,deniedRead};
+await writeFile('work/technical-checkpoint-review/road-history-probe.json',JSON.stringify(report,null,2)+'\n');
+console.log(JSON.stringify({sourceSha256:report.sourceSha256,observations:observations.map(({before,after,...o})=>o),malformedRead,deniedRead},null,2));

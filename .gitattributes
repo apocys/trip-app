@@ -7,3 +7,8 @@ docs/assets/restaurant-budget-initial-red.log whitespace=-blank-at-eol
 docs/assets/restaurant-budget-pacing-red.log whitespace=-blank-at-eol
 # Preserve blank context lines in this byte-exact review replay patch.
 docs/assets/project-review-current-candidate.patch whitespace=-blank-at-eol
+
+# Preserve blank context in the byte-exact refreshed audit replay patch.
+docs/assets/project-review-audit-candidate.patch whitespace=-blank-at-eol
+# Preserve Node TAP indented blank lines in this exact failure capture.
+docs/assets/project-review-audit-corridor-red.log whitespace=-blank-at-eol

@@ -1,0 +1,238 @@
+TAP version 13
+# Subtest: HTTP route: full valid registry rejects before supplier dispatch and preserves old authority
+ok 1 - HTTP route: full valid registry rejects before supplier dispatch and preserves old authority
+  ---
+  duration_ms: 82.92175
+  type: 'test'
+  ...
+# Subtest: HTTP route: declared expiration frees capacity and permits exactly one fresh supplier request
+ok 2 - HTTP route: declared expiration frees capacity and permits exactly one fresh supplier request
+  ---
+  duration_ms: 56.734792
+  type: 'test'
+  ...
+# Subtest: HTTP route: concurrent supplier replies publish only remaining capacity and preserve earlier tickets
+ok 3 - HTTP route: concurrent supplier replies publish only remaining capacity and preserve earlier tickets
+  ---
+  duration_ms: 63.212916
+  type: 'test'
+  ...
+# Subtest: HTTP charging: full valid registry rejects before supplier dispatch and preserves old authority
+ok 4 - HTTP charging: full valid registry rejects before supplier dispatch and preserves old authority
+  ---
+  duration_ms: 28.800375
+  type: 'test'
+  ...
+# Subtest: HTTP charging: declared expiration frees capacity and permits exactly one fresh supplier request
+ok 5 - HTTP charging: declared expiration frees capacity and permits exactly one fresh supplier request
+  ---
+  duration_ms: 24.8935
+  type: 'test'
+  ...
+# Subtest: HTTP charging: concurrent supplier replies publish only remaining capacity and preserve earlier tickets
+ok 6 - HTTP charging: concurrent supplier replies publish only remaining capacity and preserve earlier tickets
+  ---
+  duration_ms: 33.478166
+  type: 'test'
+  ...
+# Subtest: HTTP fuel: full valid registry rejects before supplier dispatch and preserves old authority
+ok 7 - HTTP fuel: full valid registry rejects before supplier dispatch and preserves old authority
+  ---
+  duration_ms: 12.164709
+  type: 'test'
+  ...
+# Subtest: HTTP fuel: declared expiration frees capacity and permits exactly one fresh supplier request
+ok 8 - HTTP fuel: declared expiration frees capacity and permits exactly one fresh supplier request
+  ---
+  duration_ms: 10.573958
+  type: 'test'
+  ...
+# Subtest: HTTP fuel: concurrent supplier replies publish only remaining capacity and preserve earlier tickets
+ok 9 - HTTP fuel: concurrent supplier replies publish only remaining capacity and preserve earlier tickets
+  ---
+  duration_ms: 20.027
+  type: 'test'
+  ...
+# Subtest: HTTP malformed requests retain validation errors before capacity admission and never dispatch suppliers
+ok 10 - HTTP malformed requests retain validation errors before capacity admission and never dispatch suppliers
+  ---
+  duration_ms: 89.807209
+  type: 'test'
+  ...
+# Subtest: HTTP capacity refusal is distinct from per-client rate limiting and does not label valid roads expired
+ok 11 - HTTP capacity refusal is distinct from per-client rate limiting and does not label valid roads expired
+  ---
+  duration_ms: 52.034166
+  type: 'test'
+  ...
+# Subtest: HTTP full fuel corridor: invalid source keeps validation before admission
+not ok 12 - HTTP full fuel corridor: invalid source keeps validation before admission
+  ---
+  duration_ms: 9.988625
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ticket-capacity-http.test.mjs:66:63'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    429 !== 400
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 400
+  actual: 429
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ticket-capacity-http.test.mjs:69:62)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: HTTP full fuel corridor: forged source keeps validation before admission
+not ok 13 - HTTP full fuel corridor: forged source keeps validation before admission
+  ---
+  duration_ms: 10.253708
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ticket-capacity-http.test.mjs:66:63'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    429 !== 400
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 400
+  actual: 429
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ticket-capacity-http.test.mjs:69:62)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: HTTP full fuel corridor: expired source keeps validation before admission
+not ok 14 - HTTP full fuel corridor: expired source keeps validation before admission
+  ---
+  duration_ms: 9.253833
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ticket-capacity-http.test.mjs:66:63'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    429 !== 400
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 400
+  actual: 429
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ticket-capacity-http.test.mjs:69:62)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: HTTP full fuel corridor: valid source keeps validation before admission
+ok 15 - HTTP full fuel corridor: valid source keeps validation before admission
+  ---
+  duration_ms: 10.279166
+  type: 'test'
+  ...
+# Subtest: Full fuel corridor preserves the existing preaborted cancellation response without suppliers
+ok 16 - Full fuel corridor preserves the existing preaborted cancellation response without suppliers
+  ---
+  duration_ms: 8.684042
+  type: 'test'
+  ...
+# Subtest: HTTP full charging corridor: invalid source keeps validation before admission
+not ok 17 - HTTP full charging corridor: invalid source keeps validation before admission
+  ---
+  duration_ms: 23.188
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ticket-capacity-http.test.mjs:66:63'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    429 !== 400
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 400
+  actual: 429
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ticket-capacity-http.test.mjs:69:62)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: HTTP full charging corridor: forged source keeps validation before admission
+not ok 18 - HTTP full charging corridor: forged source keeps validation before admission
+  ---
+  duration_ms: 24.274084
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ticket-capacity-http.test.mjs:66:63'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    429 !== 400
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 400
+  actual: 429
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ticket-capacity-http.test.mjs:69:62)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: HTTP full charging corridor: expired source keeps validation before admission
+not ok 19 - HTTP full charging corridor: expired source keeps validation before admission
+  ---
+  duration_ms: 21.9565
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ticket-capacity-http.test.mjs:66:63'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    429 !== 400
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 400
+  actual: 429
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/ticket-capacity-http.test.mjs:69:62)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: HTTP full charging corridor: valid source keeps validation before admission
+ok 20 - HTTP full charging corridor: valid source keeps validation before admission
+  ---
+  duration_ms: 21.743042
+  type: 'test'
+  ...
+# Subtest: Full charging corridor preserves the existing preaborted cancellation response without suppliers
+ok 21 - Full charging corridor preserves the existing preaborted cancellation response without suppliers
+  ---
+  duration_ms: 21.349709
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 15
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 710.944667

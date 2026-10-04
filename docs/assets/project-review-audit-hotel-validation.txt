@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFile,writeFile} from 'node:fs/promises';
+import {createLiveTripServices} from '../../server/live-trip.mjs';
+import {validateHotelQuery} from '../../server/hotels.mjs';
+const hash=value=>createHash('sha256').update(value).digest('hex');
+const sourcePaths=['server/live-trip.mjs','server/hotels.mjs','server/ticket-capacity.mjs'];
+const fingerprints=async()=>Object.fromEntries(await Promise.all(sourcePaths.map(async file=>[file,hash(await readFile(file))])));
+const before=await fingerprints(),START=Date.parse('2026-10-04T08:00:00Z');let calls=0;
+const api=createLiveTripServices({env:{},now:()=>START,hotels:{query:async(input)=>{validateHotelQuery(input,START);calls++;return {status:'ready',hotels:[{id:'synthetic-hotel',offers:[]}]};},detail:async()=>({status:'ready'}),capabilities:()=>({})}});
+const route=api.register({status:'ready',fetchedAt:new Date(START).toISOString(),routes:[{id:'synthetic-road',distanceMeters:100000,durationSeconds:3600,legs:[{distanceMeters:100000,durationSeconds:3600}],geometry:{type:'LineString',coordinates:[[4.8,45.7],[2.3,48.8]]}}]});
+const anchor=api.stops({quoteToken:route.quoteToken,routeId:'synthetic-road',maxDailyDrivingHours:6,departureDate:'2026-10-05'}).anchors[0];
+const valid={anchorToken:anchor.anchorToken,checkin:'2026-10-05',checkout:'2026-10-06',adults:1,children:[],rooms:1,guestNationality:'FR'};
+const observations=[];
+for(const stage of ['empty','full']){if(stage==='full')for(let i=0;i<200;i++)await api.hotelSearch(valid);try{await api.hotelSearch({...valid,checkin:'garbage'});assert.fail('Invalid date unexpectedly accepted');}catch(error){const record={stage,code:error.code,message:error.message,calls};assert.equal(record.code,stage==='empty'?'INVALID_HOTEL_QUERY':'PLANNER_CAPACITY');assert.equal(record.calls,stage==='empty'?0:200);observations.push(record);console.log(JSON.stringify(record));}}
+const after=await fingerprints();assert.deepEqual(after,before);
+await writeFile('work/technical-checkpoint-review/hotel-validation-probe.json',JSON.stringify({scope:'Read-only genuine service with immutable synthetic road/clock and injected supplier fixture. No external providers, browser, GPS or device.',observations,sourceBefore:before,sourceAfter:after,sourcesUnchanged:true,probeSha256:hash(await readFile('work/technical-checkpoint-review/hotel-validation-probe.mjs'))},null,2)+'\n');

@@ -1,0 +1,181 @@
+{
+  "scope": "Review only; historical browser receipts retain their own source binding. Fresh targeted tests do not replace a full frozen release gate.",
+  "sourceSnapshot": "project-review-audit-source.json",
+  "artifacts": [
+    {
+      "original": "work/review-refresh/node.log",
+      "retained": "docs/assets/project-review-audit-node.log",
+      "sha256": "e8343d4458b41eb0a90fa902b2847e3dd37f1f11ed6998856758cb7416de90b2"
+    },
+    {
+      "original": "work/review-refresh/lint.log",
+      "retained": "docs/assets/project-review-audit-lint.log",
+      "sha256": "b7a705e0fc702c876158173b018934fb3e19809b54ecff9a1bd0731cc607610b"
+    },
+    {
+      "original": "work/review-refresh/typecheck.log",
+      "retained": "docs/assets/project-review-audit-typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original": "/tmp/trip-a40-whole-history-keyboard-final/sample-storage-browser-report.json",
+      "retained": "docs/assets/project-review-audit-sample-browser.json",
+      "sha256": "6ce09bea2b4cda6e64b1b64882febeb6fdc5256b3632614662a5e888eddda35b",
+      "checks": 21,
+      "currentMatches": {
+        "public/app.js": true,
+        "public/index.html": true,
+        "public/i18n.mjs": true,
+        "public/planner-response.mjs": true,
+        "scripts/sample-storage-browser-check.mjs": true,
+        "scripts/fixtures/navigation-phone.mjs": true,
+        "server/app.mjs": true,
+        "public/sample-drafts.mjs": true
+      }
+    },
+    {
+      "original": "work/qa-saved-meal-policy-mobile/saved-meal-policy-report.json",
+      "retained": "docs/assets/project-review-audit-meal-browser.json",
+      "sha256": "e50e7c392b0cc40ff7280d73b43778703b5c58bfe12dd2cdd902354147c48bc9",
+      "checks": 22,
+      "currentMatches": {
+        "public/app.js": true,
+        "public/planner-response.mjs": true,
+        "public/route-drafts.mjs": true,
+        "public/trip-schedule-ui.mjs": true,
+        "public/meal-agenda-ui.mjs": true,
+        "public/meal-agenda-i18n.mjs": true,
+        "public/meal-agenda.mjs": true,
+        "public/sw.js": true,
+        "public/app-shell.css": true,
+        "public/trip-timeline.css": true,
+        "public/meal-agenda.css": true,
+        "public/trip-interface.css": true,
+        "public/trip-interface-ui.mjs": true,
+        "public/trip-source-preparation-ui.mjs": false,
+        "public/trip-source-preparation-i18n.mjs": true,
+        "scripts/saved-meal-policy-browser-check.mjs": true
+      }
+    },
+    {
+      "original": "work/qa-planner-capacity-final/planner-capacity-report.json",
+      "retained": "docs/assets/project-review-audit-capacity-browser.json",
+      "sha256": "ead78a3814582b3200f93210d2890bf81a77e7438c9dbdf7e628d849af313104",
+      "checks": 30,
+      "currentMatches": {
+        "public/app.js": true,
+        "public/locations.mjs": true,
+        "public/live-planner.mjs": true,
+        "public/trip-source-preparation-ui.mjs": true,
+        "public/trip-source-preparation-i18n.mjs": true,
+        "public/live-i18n.mjs": true,
+        "public/planner-response.mjs": true,
+        "public/stay-source-preparation.mjs": true,
+        "public/meal-source-preparation.mjs": true,
+        "public/energy-source-preparation.mjs": true,
+        "public/easy-fuel-drafts.mjs": true,
+        "public/easy-ev-drafts.mjs": true,
+        "public/easy-joint-drafts.mjs": true,
+        "public/sw.js": true,
+        "scripts/fixtures/trip-meal-preparation-e2e.mjs": true,
+        "scripts/planner-capacity-browser-check.mjs": false
+      }
+    },
+    {
+      "original": "work/qa-saved-meal-policy-mobile/saved-meal-policy-easy-en-320.png",
+      "retained": "docs/assets/project-review-audit-meal-en-320.png",
+      "sha256": "9ea2549844928f1a046c78fb684806840809cab691d02f8fcaee2b46da5fbae9"
+    },
+    {
+      "original": "/tmp/trip-capacity-rate-red/planner-capacity-failure.json",
+      "retained": "docs/assets/project-review-audit-rate-red.json",
+      "sha256": "4f99d3460d9018ae4f3dae56ecb3fffb3f9602bb9ac7eab643d0b760f0b788fe"
+    },
+    {
+      "original": "/tmp/trip-capacity-rate-red/planner-capacity-failure.png",
+      "retained": "docs/assets/project-review-audit-rate-red.png",
+      "sha256": "b94df42562c49360e477be2e752e91ed6a21f4c7f41cc0c59b0e36b1dc5a9c33"
+    },
+    {
+      "original": "/tmp/trip-capacity-rate-red.log",
+      "retained": "docs/assets/project-review-audit-rate-red.log",
+      "sha256": "2ba503e2c1bfc4d64c90bf6b1cb6d2de822fa00b0259a71aae8d2e32d0feb123"
+    },
+    {
+      "original": "/tmp/corridor-capacity-red.log",
+      "retained": "docs/assets/project-review-audit-corridor-red.log",
+      "sha256": "6366d0d3a3b2f74f2e9ea690250954d202407af2a54b921736921870c345fff6"
+    },
+    {
+      "original": "/tmp/corridor-capacity-green.log",
+      "retained": "docs/assets/project-review-audit-corridor-green.log",
+      "sha256": "b413d215738b069356e7914524fbcfa0febc787dd1db42aa58486e8551050629"
+    },
+    {
+      "retained": "docs/assets/project-review-audit-source.json",
+      "sha256": "87f9ee611b33baa18bfe8a0fd28a3c884a730b515bc755eef7c9c38547f30dec"
+    },
+    {
+      "retained": "docs/assets/project-review-audit-candidate.patch",
+      "sha256": "a46a74d4494959779cdefee18a973bd8cf52f870e5424cc5c86b28c66052434c"
+    },
+    {
+      "original": "work/technical-checkpoint-review/road-history-probe.mjs",
+      "retained": "docs/assets/project-review-audit-road-history.txt",
+      "sha256": "f97a287e961f00e18d111016a2289aefe405ac1058eb60fc4a3d9df498df82d1"
+    },
+    {
+      "original": "work/technical-checkpoint-review/road-history-probe.json",
+      "retained": "docs/assets/project-review-audit-road-history.json",
+      "sha256": "8ff696ae733681558e50d86ec65561bb4ad8a93f9da858e5c12005362ecdc6c1"
+    },
+    {
+      "original": "work/technical-checkpoint-review/road-history-probe.log",
+      "retained": "docs/assets/project-review-audit-road-history.log",
+      "sha256": "4f966f7ab049cd7b3a7445831d2182dadcdc8b20c8a51ebf86d36174f6474907"
+    },
+    {
+      "original": "work/technical-checkpoint-review/hotel-validation-probe.mjs",
+      "retained": "docs/assets/project-review-audit-hotel-validation.txt",
+      "sha256": "25a06ed11a675b04c7ffb8768494c90273ea50a0a78edeec3099ec0d82c5e3b7"
+    },
+    {
+      "original": "work/technical-checkpoint-review/hotel-validation-probe.json",
+      "retained": "docs/assets/project-review-audit-hotel-validation.json",
+      "sha256": "20699197ce725e1626a8e7be64a9278f8870c25686430f5648c033e9dce415d4"
+    },
+    {
+      "original": "work/technical-checkpoint-review/hotel-validation-probe.log",
+      "retained": "docs/assets/project-review-audit-hotel-validation.log",
+      "sha256": "6fd68a53ebbd50457edccedee5078cf649277dcaa95bfeb515abb00bb6ab6878"
+    }
+  ],
+  "freshReviewCommands": [
+    {
+      "command": "node --test tests/ticket-capacity.test.mjs tests/ticket-capacity-http.test.mjs tests/live-trip-lifetime.test.mjs tests/sample-drafts.test.mjs tests/saved-meal-policy.test.mjs tests/trip-source-preparation-ui.test.mjs",
+      "node": "22.23.1",
+      "result": "218 pass / 0 fail"
+    },
+    {
+      "command": "node scripts/typecheck.mjs",
+      "typescript": "6.0.3",
+      "nodeTypes": "26.4.1",
+      "result": "Both projects pass"
+    },
+    {
+      "command": "node scripts/check.mjs",
+      "result": "FAIL: unlisted planner-response.mjs shell dependency"
+    }
+  ],
+  "reviewValidation": {
+    "orderedFindings": 47,
+    "priorities": {
+      "P0": 6,
+      "P1": 33,
+      "P2": 8
+    },
+    "unchangedCandidatePaths": 42,
+    "localLinks": "pass",
+    "scope": "Documentation/evidence only; executable candidate untouched"
+  }
+}
