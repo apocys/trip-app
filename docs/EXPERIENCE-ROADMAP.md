@@ -13,7 +13,7 @@ The [new whole-project review](PROJECT-REVIEW-2026-10-04.md) audits application 
 | A05 | P0 | [Accept supplier rights, exact Google identities and visual licenses](PROJECT-REVIEW-2026-10-04.md#a05) | R11 R13 R25 | Open · Provider gate |
 | A06 | P0 | [Rehearse hosted failure, privacy, restore and compatible rollback](PROJECT-REVIEW-2026-10-04.md#a06) | R19 R20 R22 | Open · Operations gate |
 | A07 | P1 | [Denied storage can interrupt planner startup](PROJECT-REVIEW-2026-10-04.md#a07) | R14 R22 | [Storage resilience delivered](STORAGE-RESILIENCE.md) · controlled web acceptance |
-| A08 | P1 | [A waiting app update can mix HTML and executable releases](PROJECT-REVIEW-2026-10-04.md#a08) | R14 R16 R23 | Open · Reproduced |
+| A08 | P1 | [A waiting app update can mix HTML and executable releases](PROJECT-REVIEW-2026-10-04.md#a08) | R14 R16 R23 | [Controlled shell bridge delivered](SHELL-COHERENCE.md) · initial-load/migration/release acceptance open |
 | A09 | P1 | [Trip estimates can publish ready after the road ticket expires](PROJECT-REVIEW-2026-10-04.md#a09) | R08 R19 | Open · Reproduced |
 | A10 | P1 | [Disconnected requests continue dispatching provider work](PROJECT-REVIEW-2026-10-04.md#a10) | R20 R21 | Open · Reproduced |
 | A11 | P1 | [Unrelated traffic invalidates valid trip tickets](PROJECT-REVIEW-2026-10-04.md#a11) | R14 R19 R21 | Open · Reproduced |

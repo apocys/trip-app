@@ -1,0 +1,355 @@
+{
+  "schemaVersion": 1,
+  "status": "pass",
+  "checkedAt": "2026-10-04T09:44:37.608Z",
+  "startingRevision": "c2cb21e128f049f1d89508ce13ddf3c74cda203f",
+  "startingDirty": true,
+  "sourceCount": 560,
+  "allSourceHashesMatch": true,
+  "scope": "A08 controlled installed-shell bridge; full original automated receipt and all17 reports/logs retained unchanged. Initial uncontrolled/legacy handling/externally forced incompatible takeover and all signed/hosted/authentic/manual release gates remain outside acceptance.",
+  "artifacts": [
+    {
+      "originalPath": "work/release-gates/full-5GvCiV/release-verification.json",
+      "retainedPath": "docs/assets/shell-coherence-release-verification.json",
+      "sha256": "eeaa02ba1215a4be91005904f74443c1b5f24ee0f75709ca51a9b4536691a578",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-5GvCiV/node-tests.log",
+      "retainedPath": "docs/assets/shell-coherence-node-tests.log",
+      "sha256": "ed01adac186b7764fc2cfb49e1567464394c808456b336b276dbfbb9982e2700",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-5GvCiV/lint.log",
+      "retainedPath": "docs/assets/shell-coherence-lint.log",
+      "sha256": "23cee75fece190d11148e1d4d3d2cbdd098b497aee9807e8acc21edd030c1b62",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-5GvCiV/typecheck.log",
+      "retainedPath": "docs/assets/shell-coherence-typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-5GvCiV/build.log",
+      "retainedPath": "docs/assets/shell-coherence-build.log",
+      "sha256": "de3fe5ab1dab2c3d2d8c4719ef777276482105f4ebbb1ecd8149dad98872e4f5",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-5GvCiV/browser-guided.log",
+      "retainedPath": "docs/assets/shell-coherence-browser-guided.log",
+      "sha256": "1ad857ce654bbe90202dba614fd6df40b6cdc6cbdc6f70821c06fbb6a9316c30",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-5GvCiV/browser-profile.log",
+      "retainedPath": "docs/assets/shell-coherence-browser-profile.log",
+      "sha256": "129a17bf3594d210d2ad2aadb5074b4422d830c2af72fe17612dd37d93016b6e",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-5GvCiV/browser-sources.log",
+      "retainedPath": "docs/assets/shell-coherence-browser-sources.log",
+      "sha256": "a280e2f31a53c90aef67ea207c662c5eb307f81887efc6dd34b6bdbbe7fa69ba",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-5GvCiV/browser-joint.log",
+      "retainedPath": "docs/assets/shell-coherence-browser-joint.log",
+      "sha256": "9d872b4082024b3458a579441944f6946efa154de668baeab294a754143907ae",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-5GvCiV/browser-fuel.log",
+      "retainedPath": "docs/assets/shell-coherence-browser-fuel.log",
+      "sha256": "5a42236588968ad664ab7b6dd7543ab22185df27f6565f8c7e06a95ae1af0747",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-5GvCiV/browser-ev.log",
+      "retainedPath": "docs/assets/shell-coherence-browser-ev.log",
+      "sha256": "397de84737afaea94e0c0b81f3ce57918efc44d0bbf901d956b6895883761820",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-5GvCiV/browser-google.log",
+      "retainedPath": "docs/assets/shell-coherence-browser-google.log",
+      "sha256": "318af68b966fe58e95b3a90960b003783b4646feff06a7ec47dcec8f2466fa31",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-5GvCiV/browser-change.log",
+      "retainedPath": "docs/assets/shell-coherence-browser-change.log",
+      "sha256": "2329c2fef2b4b0186ac770f485ebc2d77ec965b9024abd1b873c1950f0f6ec8f",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-5GvCiV/browser-recheck.log",
+      "retainedPath": "docs/assets/shell-coherence-browser-recheck.log",
+      "sha256": "3e5243aaf6b0455871492db28ee705b8e3d6a4305eba8634bfb105bf26056fbb",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-5GvCiV/browser-timeline.log",
+      "retainedPath": "docs/assets/shell-coherence-browser-timeline.log",
+      "sha256": "cebdb7b6d2d9c57a8f9353110f73a013c24f7514bb388dbb8d5c0decab6d4886",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-5GvCiV/browser-interface.log",
+      "retainedPath": "docs/assets/shell-coherence-browser-interface.log",
+      "sha256": "dfc522ce9d6e424d7f8aca36993248e03b35661c930367676855e31be31cdf34",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-5GvCiV/browser-navigation.log",
+      "retainedPath": "docs/assets/shell-coherence-browser-navigation.log",
+      "sha256": "12dccbd4965aea2d6b165f02d4e728597f733e020571523ac7c04ea3b5ea877f",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-5GvCiV/browser-navigation-accessibility.log",
+      "retainedPath": "docs/assets/shell-coherence-browser-navigation-accessibility.log",
+      "sha256": "8bd3f11e683685cd96b81b6abda9f67eab63d6df831c6ce8b82d0ba661c0ee30",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-5GvCiV/browser-gps.log",
+      "retainedPath": "docs/assets/shell-coherence-browser-gps.log",
+      "sha256": "60a35402a7fd98302446939abe6a16c8a4e8d8940292a54ee5497b003de9f77b",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-5GvCiV/browser-updates.log",
+      "retainedPath": "docs/assets/shell-coherence-browser-updates.log",
+      "sha256": "565279417630068d0c37911f5d89e136ab4e0085eca10855c30c25afe32db0b8",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-5GvCiV/browser-storage-access.log",
+      "retainedPath": "docs/assets/shell-coherence-browser-storage-access.log",
+      "sha256": "79cd6b17f8c244ae966bb04f0668d53530f881988ba5bf4b9362a7adeaf0a0bc",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-5GvCiV/browser-shell-coherence.log",
+      "retainedPath": "docs/assets/shell-coherence-browser-shell-coherence.log",
+      "sha256": "8103078c9077a61e73cca424593dfd63303205ff55818cd3b92c2b3442939457",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-5GvCiV/browser-guided/guided-trip-report.json",
+      "retainedPath": "docs/assets/shell-coherence-guided-browser.json",
+      "sha256": "cffc6660f3f0bf70c0af31697d3da34d372d8176b241e6fba80a4fdd1e5c3b27",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-5GvCiV/browser-profile/guided-profile-report.json",
+      "retainedPath": "docs/assets/shell-coherence-profile-browser.json",
+      "sha256": "f098ca54f1324afcaa83836c5e614ffc7c96c4c5747ecd2ff3e7674a72c7c04b",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-5GvCiV/browser-sources/trip-source-preparation-report.json",
+      "retainedPath": "docs/assets/shell-coherence-sources-browser.json",
+      "sha256": "19bfc3b32617cd755ae0c18a7264f23a929182c9c78ae68cddde54d044811f29",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-5GvCiV/browser-joint/easy-joint-report.json",
+      "retainedPath": "docs/assets/shell-coherence-joint-browser.json",
+      "sha256": "20abba53284771afb7005bc60ec482d16a3f5ca098fc6af948d510aef76dd481",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-5GvCiV/browser-fuel/easy-fuel-report.json",
+      "retainedPath": "docs/assets/shell-coherence-fuel-browser.json",
+      "sha256": "041901a080b1996380b7db51b7425b25dbd585bf9af3e2a50d1193414b2f36d3",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-5GvCiV/browser-ev/easy-ev-report.json",
+      "retainedPath": "docs/assets/shell-coherence-ev-browser.json",
+      "sha256": "50ad7445ca61c5e8307fd3505e46ef91a8d41d859637bcbba87720f10168857f",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-5GvCiV/browser-google/google-venues-report.json",
+      "retainedPath": "docs/assets/shell-coherence-google-browser.json",
+      "sha256": "26093d133d6b0f88c824d10e6c1576f17477e5c0ab20981f898751a4ab8fc7a3",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-5GvCiV/browser-change/trip-stop-change-verification.json",
+      "retainedPath": "docs/assets/shell-coherence-change-browser.json",
+      "sha256": "663699d3a4d8b678a3d32b2df4003d6944b0e9a704477d552f0ba944ccec9026",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-5GvCiV/browser-recheck/trip-recheck-verification.json",
+      "retainedPath": "docs/assets/shell-coherence-recheck-browser.json",
+      "sha256": "6b17bd80dc52f6c14aeea95080cb75d15789c427eb5b164e07df57efefcdcbca",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-5GvCiV/browser-timeline/trip-timeline-verification.json",
+      "retainedPath": "docs/assets/shell-coherence-timeline-browser.json",
+      "sha256": "07295a5b845236849b858dae41d40774a50fabdf6a83538a4083d162050e55bf",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-5GvCiV/browser-interface/trip-interface-report.json",
+      "retainedPath": "docs/assets/shell-coherence-interface-browser.json",
+      "sha256": "ecee6f04203da04e275e9103e4a9d0b4f63fa743c290f76fd0b2b5e7e6b80e48",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-5GvCiV/browser-navigation/navigation-phone-browser-report.json",
+      "retainedPath": "docs/assets/shell-coherence-navigation-browser.json",
+      "sha256": "19ab3c30e2d7cc9d1f6df1f21e816fcca5cdd22c192c5ac5f94697933a8e1bf7",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-5GvCiV/browser-navigation-accessibility/navigation-accessibility-report.json",
+      "retainedPath": "docs/assets/shell-coherence-navigation-accessibility-browser.json",
+      "sha256": "4f565c4d958541af71d6e654e34728d9c27b053d2adfa82b4600b5318e91fc57",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-5GvCiV/browser-gps/gps-browser-report.json",
+      "retainedPath": "docs/assets/shell-coherence-gps-browser.json",
+      "sha256": "9d43f7e3aae4038eb21bbc1b31d6a389b6655737d508afc6c5644bb92c4d3d8d",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-5GvCiV/browser-updates/app-updates-verification.json",
+      "retainedPath": "docs/assets/shell-coherence-updates-browser.json",
+      "sha256": "56d9a19b808fe1214a813846252456efa138d95111bb19a7088f41a312f34b9a",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-5GvCiV/browser-storage-access/storage-access-browser-report.json",
+      "retainedPath": "docs/assets/shell-coherence-storage-access-browser.json",
+      "sha256": "42484fa7101dcacc73a8949cdde573c77815eb287de7004765047327b508a609",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-5GvCiV/browser-shell-coherence/shell-coherence-browser-report.json",
+      "retainedPath": "docs/assets/shell-coherence-shell-coherence-browser.json",
+      "sha256": "09c76e77b6d2aa452c9a67adf231c0e2286ecf4b8b7a3b0059a0849ad0cbe161",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/shell-coherence/red.log",
+      "retainedPath": "docs/assets/shell-coherence-red.log",
+      "sha256": "3a051a42bb6f3b22a940be353c231f3a6d9c43d3a85e4e94276199ea8d474070",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/shell-coherence/final-green.log",
+      "retainedPath": "docs/assets/shell-coherence-final-green.log",
+      "sha256": "1cc9cf18e9a90415808807d1860ab286a27fc42c05a0698845407927e165c09b",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/shell-coherence/updates.log",
+      "retainedPath": "docs/assets/shell-coherence-updates.log",
+      "sha256": "9c4df643b782c8b5b7cb6ab1e884d9aa7ed8288780bf2f72cb48d5f365775cba",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/shell-coherence/updates/app-updates-failure.json",
+      "retainedPath": "docs/assets/shell-coherence-early-harness-failure.json",
+      "sha256": "0f395f818772152c8bf0698a455ef588af5b9e7e7e822f3bfec622e6a9f1316d",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/shell-coherence/browser/shell-coherence-failure.json",
+      "retainedPath": "docs/assets/shell-coherence-early-witness-failure.json",
+      "sha256": "fe871cc78fef79350e7e97dcb04f1229833c9a84a0728bdcec54973281c24b69",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/shell-coherence/browser.log",
+      "retainedPath": "docs/assets/shell-coherence-early-witness.log",
+      "sha256": "4ac132df1c5339c9b2838d0d807edae05c075e99411c559de9a5e53dcab0379c",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TmQbNv/release-verification.json",
+      "retainedPath": "docs/assets/shell-coherence-first-full-failure.json",
+      "sha256": "c160a5cbbca44759c86a5334558ed9a82482f9da8c74d3720a70f338d7e0b9d1",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TmQbNv/browser-storage-access.log",
+      "retainedPath": "docs/assets/shell-coherence-first-storage-failure.log",
+      "sha256": "0e67c3fdd597513166832dd1bcf18590aebb16ba2727b75044e908e350daead0",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TmQbNv/browser-storage-access/storage-access-failure.json",
+      "retainedPath": "docs/assets/shell-coherence-first-storage-failure.json",
+      "sha256": "9ae8d3635bc6b8fa141afd4b0cf3ec86c100533686d5145481a2a98f477ea971",
+      "byteExact": true
+    }
+  ],
+  "excluded": [
+    "work/shell-coherence/updates: failed harness expectation that no claim would prevent externally forced controllerchange",
+    "work/shell-coherence/browser: early mismatch-witness assertion expected browser-native null error instead of existing Missing interface element guard",
+    "work/release-gates/full-TmQbNv: full gate failed asynchronous dialog-close storage assertion; final full gate repeats all suites after waiting for actual close-handler effects",
+    "Standalone green receipts: final full gate independently repeats mandatory suites"
+  ],
+  "manualGates": [
+    {
+      "id": "authentic-trip",
+      "roadmap": [
+        "R05",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11"
+      ],
+      "requirement": "Licensed authentic meal, stay, energy and toll evidence for a complete reviewed itinerary, including contact fallback and missing/expired rates.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "signed-phones",
+      "roadmap": [
+        "R16",
+        "R17",
+        "R18"
+      ],
+      "requirement": "Exact signed Android/iOS artifact and HTTPS origin: physical GPS/consent, notifications, fold/IME/lifecycle, offline scope and receiving-map destination/order/return.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "operations",
+      "roadmap": [
+        "R19",
+        "R20",
+        "R21",
+        "R22"
+      ],
+      "requirement": "Approved hosting, TLS, privacy, measured budgets/load, provider outage, restore and rollback acceptance.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "traveller",
+      "roadmap": [
+        "R02",
+        "R03",
+        "R24",
+        "R25"
+      ],
+      "requirement": "Uncoached supported-trip completion, correct understanding of price/booking uncertainty, accessibility and visual rights.",
+      "status": "not-accepted"
+    }
+  ],
+  "productionReady": false,
+  "productionDeployed": false
+}

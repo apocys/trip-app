@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "description": "A calmer road trip, at your pace and within your budget.",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "node server/index.mjs",
     "start": "node server/index.mjs",
@@ -13,6 +15,8 @@
     "typecheck": "node scripts/typecheck.mjs",
     "build": "node scripts/build.mjs",
     "release:check": "node scripts/release-gate.mjs full",
-    "release:core": "node scripts/release-gate.mjs core"
+    "release:core": "node scripts/release-gate.mjs core",
+    "shell:refresh": "node scripts/shell-release.mjs refresh",
+    "shell:verify": "node scripts/shell-release.mjs verify"
   }
 }

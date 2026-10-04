@@ -1,0 +1,25 @@
+PASS First installation stays quiet
+PASS Installed update waits without reloading or changing an unsaved trip
+PASS Waiting banner EN/FR320/390 is touch-sized and keeps trip fields
+PASS Late second tab observes waiting and keeps the old worker active
+PASS Closing every app tab activates the waiting release
+PASS Activated public shell and update observer work offline
+PASS A failed shell installation preserves the active client/cache
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+1 !== 0
+
+    at file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/app-updates-browser-check.mjs:48:710 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.1

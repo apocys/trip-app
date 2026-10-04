@@ -1,0 +1,172 @@
+TAP version 13
+# Subtest: an already waiting update is reported once without changing workers or existing trip data
+ok 1 - an already waiting update is reported once without changing workers or existing trip data
+  ---
+  duration_ms: 1.171167
+  type: 'test'
+  ...
+# Subtest: installing update becomes pending on installed, repeated events are idempotent, and controller activation clears it
+ok 2 - installing update becomes pending on installed, repeated events are idempotent, and controller activation clears it
+  ---
+  duration_ms: 0.239625
+  type: 'test'
+  ...
+# Subtest: first installation and its controllerchange never report a pending update
+ok 3 - first installation and its controllerchange never report a pending update
+  ---
+  duration_ms: 0.1175
+  type: 'test'
+  ...
+# Subtest: an uncontrolled tab can observe an update to an existing active registration
+ok 4 - an uncontrolled tab can observe an update to an existing active registration
+  ---
+  duration_ms: 0.108708
+  type: 'test'
+  ...
+# Subtest: missing registration, absent service worker support and malformed dependencies are inert
+ok 5 - missing registration, absent service worker support and malformed dependencies are inert
+  ---
+  duration_ms: 0.180708
+  type: 'test'
+  ...
+# Subtest: cleanup detaches registration, every tracked worker and controller events and prevents later callbacks
+ok 6 - cleanup detaches registration, every tracked worker and controller events and prevents later callbacks
+  ---
+  duration_ms: 0.138542
+  type: 'test'
+  ...
+# Subtest: failed and redundant installing workers never announce an update
+ok 7 - failed and redundant installing workers never announce an update
+  ---
+  duration_ms: 0.092833
+  type: 'test'
+  ...
+# Subtest: observer survives initial installation, recognizes the later update and clears a redundant waiting worker
+ok 8 - observer survives initial installation, recognizes the later update and clears a redundant waiting worker
+  ---
+  duration_ms: 0.072333
+  type: 'test'
+  ...
+# Subtest: restored page observes a waiting update whose worker events were missed while cached
+ok 9 - restored page observes a waiting update whose worker events were missed while cached
+  ---
+  duration_ms: 0.306625
+  type: 'test'
+  ...
+# Subtest: visible resume reads missed waiting state and activation without issuing worker commands
+ok 10 - visible resume reads missed waiting state and activation without issuing worker commands
+  ---
+  duration_ms: 0.284917
+  type: 'test'
+  ...
+# Subtest: noncached pagehide destroys lifecycle observers permanently and first install stays quiet on restore
+ok 11 - noncached pagehide destroys lifecycle observers permanently and first install stays quiet on restore
+  ---
+  duration_ms: 0.180708
+  type: 'test'
+  ...
+# Subtest: a frozen page resume resynchronizes while hidden without waiting for a visibility transition
+ok 12 - a frozen page resume resynchronizes while hidden without waiting for a visibility transition
+  ---
+  duration_ms: 0.058417
+  type: 'test'
+  ...
+# Subtest: controlled app navigations keep the active document even when a newer deployment is online
+ok 13 - controlled app navigations keep the active document even when a newer deployment is online
+  ---
+  duration_ms: 10.035459
+  type: 'test'
+  ...
+# Subtest: module queries use only the active named shell cache
+ok 14 - module queries use only the active named shell cache
+  ---
+  duration_ms: 0.622667
+  type: 'test'
+  ...
+# Subtest: missing active modules reject candidate and network fallbacks
+ok 15 - missing active modules reject candidate and network fallbacks
+  ---
+  duration_ms: 0.479125
+  type: 'test'
+  ...
+# Subtest: activation preserves unrelated caches and never claims an already loaded document
+ok 16 - activation preserves unrelated caches and never claims an already loaded document
+  ---
+  duration_ms: 0.710542
+  type: 'test'
+  ...
+# Subtest: other documents, API, data and external-frame requests remain outside the shell
+ok 17 - other documents, API, data and external-frame requests remain outside the shell
+  ---
+  duration_ms: 0.293042
+  type: 'test'
+  ...
+# Subtest: installer accepts only a whole hash-bound document/module candidate and bypasses HTTP cache
+ok 18 - installer accepts only a whole hash-bound document/module candidate and bypasses HTTP cache
+  ---
+  duration_ms: 4.740125
+  type: 'test'
+  ...
+# Subtest: installer rejects manifest without leaving a candidate cache
+ok 19 - installer rejects manifest without leaving a candidate cache
+  ---
+  duration_ms: 0.808167
+  type: 'test'
+  ...
+# Subtest: installer rejects bytes without leaving a candidate cache
+ok 20 - installer rejects bytes without leaving a candidate cache
+  ---
+  duration_ms: 1.261584
+  type: 'test'
+  ...
+# Subtest: installer rejects mime without leaving a candidate cache
+ok 21 - installer rejects mime without leaving a candidate cache
+  ---
+  duration_ms: 1.3555
+  type: 'test'
+  ...
+# Subtest: installer rejects missing without leaving a candidate cache
+ok 22 - installer rejects missing without leaving a candidate cache
+  ---
+  duration_ms: 1.025042
+  type: 'test'
+  ...
+# Subtest: installer rejects network without leaving a candidate cache
+ok 23 - installer rejects network without leaving a candidate cache
+  ---
+  duration_ms: 1.2685
+  type: 'test'
+  ...
+# Subtest: installer rejects redirect without leaving a candidate cache
+ok 24 - installer rejects redirect without leaving a candidate cache
+  ---
+  duration_ms: 1.029541
+  type: 'test'
+  ...
+# Subtest: failed same-release reinstall never removes the existing active cache
+ok 25 - failed same-release reinstall never removes the existing active cache
+  ---
+  duration_ms: 0.726125
+  type: 'test'
+  ...
+# Subtest: literal executable imports and document links cannot silently escape the listed shell
+ok 26 - literal executable imports and document links cannot silently escape the listed shell
+  ---
+  duration_ms: 0.524208
+  type: 'test'
+  ...
+# Subtest: refresh binds cache identity to asset bytes and verification rejects a stale deployment manifest
+ok 27 - refresh binds cache identity to asset bytes and verification rejects a stale deployment manifest
+  ---
+  duration_ms: 6.616208
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 68.59625

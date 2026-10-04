@@ -1,0 +1,204 @@
+TAP version 13
+# Subtest: controlled app navigations keep the active document even when a newer deployment is online
+not ok 1 - controlled app navigations keep the active document even when a newer deployment is online
+  ---
+  duration_ms: 11.096291
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/shell-coherence.test.mjs:18:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'B network document/module'
+    - 'A document'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'A document'
+  actual: 'B network document/module'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/shell-coherence.test.mjs:19:91)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: module queries use only the active named shell cache
+not ok 2 - module queries use only the active named shell cache
+  ---
+  duration_ms: 0.501583
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/shell-coherence.test.mjs:21:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'B foreign-cache module'
+    - 'A module'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'A module'
+  actual: 'B foreign-cache module'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/shell-coherence.test.mjs:22:27)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: missing active modules reject candidate and network fallbacks
+not ok 3 - missing active modules reject candidate and network fallbacks
+  ---
+  duration_ms: 0.628
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/shell-coherence.test.mjs:24:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    200 !== 503
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 503
+  actual: 200
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/shell-coherence.test.mjs:25:41)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: activation preserves unrelated caches and never claims an already loaded document
+not ok 4 - activation preserves unrelated caches and never claims an already loaded document
+  ---
+  duration_ms: 0.66275
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/shell-coherence.test.mjs:27:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   'unrelated-sentinel',
+        'miloroute-shell-v1'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'miloroute-shell-v1'
+  actual:
+    0: 'unrelated-sentinel'
+    1: 'miloroute-shell-v1'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/shell-coherence.test.mjs:28:46)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: other documents, API, data and external-frame requests remain outside the shell
+not ok 5 - other documents, API, data and external-frame requests remain outside the shell
+  ---
+  duration_ms: 1.122542
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/shell-coherence.test.mjs:30:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + Response {
+    +   [Symbol(headers)]: Headers {},
+    +   [Symbol(state)]: {
+    +     aborted: false,
+    +     body: {
+    +       length: 25,
+    +       source: 'B network document/module',
+    +       stream: <ref *1> ReadableStream {
+    +         [Symbol(kState)]: [Object: null prototype] {
+    +           controller: ReadableByteStreamController {
+    +             [Symbol(kState)]: {
+    +               autoAllocateChunkSize: undefined,
+    +               byobRequest: null,
+    +               cancelAlgorithm: [AsyncFunction: nonOpCancel],
+    +               closeRequested: false,
+    +               highWaterMark: 0,
+    +               pendingPullIntos: [],
+    +               pullAgain: false,
+    +               pullAlgorithm: [Function (anonymous)],
+    +               pulling: false,
+    +               queue: [],
+    +               queueTotalSize: 0,
+    +               started: true,
+    +               stream: [Circular *1]
+    +             },
+    +             [Symbol(kType)]: 'ReadableByteStreamController'
+    +           },
+    +           disturbed: false,
+    +           reader: undefined,
+    +           state: 'readable',
+    +           storedError: undefined,
+    +           transfer: [Object: null prototype] {
+    +             port1: undefined,
+    +             port2: undefined,
+    +             promise: undefined,
+    +             writable: undefined
+    +           }
+    +         },
+    +         [Symbol(kType)]: 'ReadableStream',
+    +         [Symbol(nodejs.webstream.controllerErrorFunction)]: [Function (anonymous)],
+    +         [Symbol(nodejs.webstream.isClosedPromise)]: {
+    +           promise: Promise {
+    +             <pending>,
+    +             [Symbol(async_id_symbol)]: 268,
+    +             [Symbol(trigger_async_id_symbol)]: 265
+    +           },
+    +           reject: [Function (anonymous)],
+    +           resolve: [Function (anonymous)]
+    +         }
+    +       }
+    +     },
+    +     cacheState: '',
+    +     headersList: HeadersList {
+    +       [Symbol(headers map sorted)]: null,
+    +       [Symbol(headers map)]: Map(1) {
+    +         'content-type' => {
+    +           name: 'content-type',
+    +           value: 'text/plain;charset=UTF-8'
+    +         }
+    +       },
+    +       cookies: null
+    +     },
+    +     rangeRequested: false,
+    +     requestIncludesCredentials: false,
+    +     status: 200,
+    +     statusText: '',
+    +     timingAllowPassed: false,
+    +     timingInfo: null,
+    +     type: 'default',
+    +     urlList: []
+    +   }
+    + }
+    - null
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: ~
+  actual:
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/shell-coherence.test.mjs:31:124)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 0
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 53.090375

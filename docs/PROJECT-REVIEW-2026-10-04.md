@@ -1,5 +1,7 @@
 # Miloroute whole-project review — 4 October 2026
 
+**Additional controlled delivery:** [coherent installed-shell bridge](SHELL-COHERENCE.md) advances A08 with genuine incompatible-release and installation-integrity acceptance. The original audit remains ae2dc42-scoped; initial network loading, legacy migration and signed/hosted release gates remain open.
+
 **Subsequent delivery:** [storage resilience](STORAGE-RESILIENCE.md) now resolves A07 at controlled web acceptance, including fail-closed history writes and truthful partial Clear. Original findings/probes below retain application ae2dc42 scope; other findings and signed/live release gates remain open.
 
 **Verdict: keep the experience-led trip planner and external driving apps. The product direction is right; the complete Easy promise and live release are not yet accepted.** Prioritize dependable state, genuinely useful alternatives and one supported complete journey before more features or native map SDK work.

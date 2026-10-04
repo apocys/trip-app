@@ -1,0 +1,21 @@
+PASS getter · en phone planner
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'save-status'
+- null
+
+    at file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/storage-access-browser-check.mjs:56:155 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'save-status',
+  expected: null,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.1

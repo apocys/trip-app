@@ -1,5 +1,7 @@
 # Miloroute — blindspots and release risk register
 
+**Installed-shell bridge:** [one coherent installed release](SHELL-COHERENCE.md) verifies candidate hashes and pins controlled documents/modules to one active cache. Initial network loading, legacy migration, signed phones and hosted acceptance remain open.
+
 **A07 controlled fix delivered:** [storage resilience](STORAGE-RESILIENCE.md) handles denied startup storage and protects unreadable history. Its fresh full release receipt is source-bound; signed-device, update-coherence and other audited acceptance remains open.
 
 **Latest audit, 4 October 2026:** [the full ranked review](PROJECT-REVIEW-2026-10-04.md) records 39 UI/UX, technical and release findings on `ae2dc42`. The [current roadmap queue](EXPERIENCE-ROADMAP.md) maps them to R01–R30 without duplicating parent items. Reproductions, source-backed limitations and manual gates have distinct evidence labels; no fixes are implied.

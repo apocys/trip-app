@@ -1,0 +1,17 @@
+PASS First document remains uncontrolled
+PASS Incompatible B waits without touching A
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Missing interface element: language-switch-A
+    at file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/shell-coherence-browser-check.mjs:36:497 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.1

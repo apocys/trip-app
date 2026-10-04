@@ -1,3 +1,5 @@
+import {verifyShell} from './shell-release-lib.mjs';
+await verifyShell(process.cwd());
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';

@@ -1,0 +1,28 @@
+{
+  "error": "AssertionError [ERR_ASSERTION]: Missing interface element: language-switch-A",
+  "checks": [
+    {
+      "name": "First document remains uncontrolled",
+      "result": "pass",
+      "evidence": "Installed worker neither claims nor reloads the network document."
+    },
+    {
+      "name": "Incompatible B waits without touching A",
+      "result": "pass",
+      "evidence": "B changes a startup-required DOM ID and matching app references. A retains its document, unsaved input and timeOrigin."
+    }
+  ],
+  "errors": [],
+  "sourceHashes": {
+    "public/sw.js": "9bfef835af193bbd8cdfb393c035dcddbe5e22249a35dfc1dd86162c3b1af318",
+    "public/index.html": "ffca8743befa9a8b0638c0478f44d7c660230a9a0dc03d7281387a521032030b",
+    "public/app.js": "c8fe49f30182b7f0231e907fea9976d29fb8289f6231e0a4058d4d9c95df6fae",
+    "public/shell-manifest.json": "2bf2414d3b2dbcb2b0ab178c58db61dd49a65eed8e0659a76a2c549bf4de457e",
+    "scripts/shell-release-lib.mjs": "53c5847e380d2da7bc41cdbe0f952fcbc8987fb1f88c92624e13b9c80dea98d6",
+    "scripts/shell-coherence-browser-check.mjs": "4532e24c3bd441e054f36baf4a769de9f57dcc188d481d63baa8760f6e7988c9"
+  },
+  "versions": {
+    "A": "miloroute-shell-v133-441f360cac5cc482733e451a1b1afbacdbb88d2077cc3a818a043f242421a012",
+    "B": "miloroute-shell-v133-409b3feeb66ca68df67fae553f522aa23c1383f5f996e1899c587c186c2248bb"
+  }
+}

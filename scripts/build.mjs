@@ -1,3 +1,5 @@
+import {verifyShell} from './shell-release-lib.mjs';
+await verifyShell(process.cwd());
 import { cp, mkdir, rm } from 'node:fs/promises';
 await rm('dist',{recursive:true,force:true});
 await mkdir('dist',{recursive:true});

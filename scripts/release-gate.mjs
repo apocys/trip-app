@@ -45,7 +45,7 @@ async function preflight(){
 async function buildAndServe(snapshot){
   const workspace=path.join(output,'build-workspace');await mkdir(path.join(workspace,'scripts'),{recursive:true});
   for(const folder of ['public','server','shared'])await cp(path.join(root,folder),path.join(workspace,folder),{recursive:true});
-  await cp(path.join(root,'package.json'),path.join(workspace,'package.json'));await cp(path.join(root,'scripts/build.mjs'),path.join(workspace,'scripts/build.mjs'));
+  await cp(path.join(root,'package.json'),path.join(workspace,'package.json'));for(const name of ['build.mjs','shell-release-lib.mjs'])await cp(path.join(root,'scripts',name),path.join(workspace,'scripts',name));
   await command('build',['scripts/build.mjs'],workspace);
   const runtime=Object.fromEntries(Object.entries(snapshot).filter(([file])=>/^(public|server|shared)\//.test(file)||file==='package.json'));
   const built=path.join(workspace,'dist');await verifyBuildParity(built,runtime);

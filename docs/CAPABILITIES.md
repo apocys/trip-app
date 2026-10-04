@@ -1,5 +1,7 @@
 # Current capability and evidence matrix
 
+**Installed-shell bridge:** [one coherent installed release](SHELL-COHERENCE.md) verifies candidate hashes and pins controlled documents/modules to one active cache. Initial network loading, legacy migration, signed phones and hosted acceptance remain open.
+
 **Latest controlled release:** [storage resilience](STORAGE-RESILIENCE.md) resolves denied-storage startup and protects unreadable history. **2,095 Node tests, 256 browser groups across all 16 mandatory suites**, lint/typecheck and isolated build parity (224 runtime files, 170 served shell URLs). All 555 executable fingerprints remained frozen. [Source-bound receipt](assets/storage-resilience-release-verification.json). Suppliers remain test-only and all manual release gates remain unaccepted. Earlier receipts below retain their historical scope.
 
 **Current audit:** the [4 October review](PROJECT-REVIEW-2026-10-04.md) examines committed application `ae2dc42` and adds 39 ranked findings to the [roadmap](EXPERIENCE-ROADMAP.md). It confirms implemented stages but records storage/update/expiry/cancellation and planning gaps; it delivers no fixes or production acceptance. Earlier reviewed checkpoints and receipts below are historical.

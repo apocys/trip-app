@@ -53,7 +53,7 @@ try{
     const bounds=await warning.evaluate(node=>{const a=node.getBoundingClientRect(),b=node.closest('dialog').getBoundingClientRect();return a.width>0&&a.height>0&&a.top>=b.top&&a.bottom<=b.bottom&&a.left>=b.left&&a.right<=b.right;});assert.equal(bounds,true);
     assert.equal(await page.locator('#save-dialog').evaluate(node=>(/** @type {HTMLDialogElement} */(node)).open),true);
     assert.equal(await page.locator('#trip-name').inputValue(),'TEST ONLY storage '+mode);
-    await shot(`storage-${mode}-${language}.png`);await page.keyboard.press('Escape');await page.locator('#save-status').waitFor({state:'hidden'});assert.equal(await page.locator('#trip-name').getAttribute('aria-describedby'),null);
+    await shot(`storage-${mode}-${language}.png`);await page.keyboard.press('Escape');await page.waitForFunction(()=>document.querySelector('#save-status')?.hasAttribute('hidden')===true&&document.querySelector('#trip-name')?.getAttribute('aria-describedby')===null);assert.equal(await page.locator('#save-status').isVisible(),false);assert.equal(await page.locator('#trip-name').getAttribute('aria-describedby'),null);
    }else{
     await page.locator('#save-dialog').waitFor({state:'hidden'});await page.click('button[data-view="saved"]');
     assert.equal(await page.locator('[data-open-road]').count(),1);

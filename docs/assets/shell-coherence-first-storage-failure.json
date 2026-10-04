@@ -1,0 +1,26 @@
+{
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'save-status'\n- null\n",
+  "checks": [
+    {
+      "name": "getter · en phone planner",
+      "result": "pass",
+      "evidence": "Denied storage still allows actual addresses, road/map pins and current-plan editing; failed Save stays open with its name and an inline accessible warning inside the dialog."
+    }
+  ],
+  "errors": [],
+  "calls": {
+    "geocode": 4,
+    "roads": 2,
+    "reverse": 0
+  },
+  "sourceHashes": {
+    "public/route-drafts.mjs": "6cac240bfcec1c77f1c47af839244008e28036fd9c1fc2d85e0b0ffded0f34b5",
+    "public/app.js": "c8fe49f30182b7f0231e907fea9976d29fb8289f6231e0a4058d4d9c95df6fae",
+    "public/index.html": "ffca8743befa9a8b0638c0478f44d7c660230a9a0dc03d7281387a521032030b",
+    "public/sw.js": "6c2aa7a1ef456273c436c2a327d35dab79fc03c8a5256a9d6bcc98a3fc1fa5a7",
+    "public/i18n.mjs": "aa38f7023bff08882a3c912121588502565b76ebd796bc667b87a28db0e5e043",
+    "public/app-shell.css": "158e4329219ce94e1b27d7a451469687491a1bff426484b088b3391b2844fb97",
+    "scripts/storage-access-browser-check.mjs": "0b4959922682c4f3bb590f96131f923676da62376bb32492e7474ad2d2189295",
+    "scripts/fixtures/navigation-phone.mjs": "f5275a001da4d0fbc40e0b90cbf56577e79a19db4e41b06baaf5a6d3bf2d1448"
+  }
+}

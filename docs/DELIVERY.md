@@ -1,3 +1,9 @@
+## Preserve a coherent installed shell — 4 October 2026
+
+[Controlled v133 bridge](SHELL-COHERENCE.md) fixes A08 release mixing for installed controlled navigations, with query isolation, SHA-bound candidate installation, owned-cache cleanup and no product claim/skip/reload. The document/module DOM contract stays compatible with older workers; initial network and rollout acceptance remain open.
+
+**2,110 Node tests and 268 browser groups across all 17 mandatory suites pass**, plus lint/typecheck, 225 matching runtime files and 170 served shell URLs. All 560 executable fingerprints remain frozen. [Retained original evidence](assets/shell-coherence-lineage.json). The new 12 installed groups prove genuine incompatible startup, waiting/multiple tabs, activation, offline, byte drift, bound404 and missing-active503. No new dependencies, provider activation or deployment.
+
 ## Keep planning usable when browser storage is denied — 4 October 2026
 
 A07/R14/R22 now guards all five default road-history entry points, prevents replacement writes after failed/invalid/oversized reads and reports partial Clear truthfully in EN/FR. Failed Save keeps the current trip and name and shows a short warning inside the dialog; normal reload/reopen still works. [Contract](STORAGE-RESILIENCE.md).
