@@ -36,9 +36,9 @@ const sleep=(ms,signal)=>new Promise((resolve,reject)=>{
  * restaurant observations remain detached and are never published to collectors.
  * @param {{current:any,mealInput:any,areas:any,hotelRecords?:any[]}} input
  * @param {any} prepared
- * @param {{route?:(request:any,options:{signal?:AbortSignal})=>Promise<any>,searchCorridor?:(request:any,options:{signal?:AbortSignal})=>Promise<any>,signal?:AbortSignal,isCurrent?:()=>boolean,now?:()=>number,wait?:(milliseconds:number,signal?:AbortSignal)=>Promise<any>,onProgress?:(progress:{completed:number,total:number})=>void,transformBranch?:(plan:any,options:any)=>Promise<any>,selectHotelBranches?:(count:number)=>number[],allowMealTimingGroups?:boolean,composeMealBranch?:(plan:any,options:any)=>Promise<any>,roadCallLimit?:number,mealCallLimit?:number}} dependencies
+ * @param {{route?:(request:any,options:{signal?:AbortSignal})=>Promise<any>,searchCorridor?:(request:any,options:{signal?:AbortSignal})=>Promise<any>,searchBatch?:(request:any,options:{signal?:AbortSignal})=>Promise<any>,signal?:AbortSignal,isCurrent?:()=>boolean,now?:()=>number,wait?:(milliseconds:number,signal?:AbortSignal)=>Promise<any>,onProgress?:(progress:{completed:number,total:number})=>void,transformBranch?:(plan:any,options:any)=>Promise<any>,selectHotelBranches?:(count:number)=>number[],allowMealTimingGroups?:boolean,composeMealBranch?:(plan:any,options:any)=>Promise<any>,roadCallLimit?:number,mealCallLimit?:number}} dependencies
  */
-export async function prepareEasyHotelDrafts(input,prepared,{route,searchCorridor,signal,isCurrent=()=>true,now=Date.now,wait=sleep,onProgress=()=>{},transformBranch,selectHotelBranches,allowMealTimingGroups=false,composeMealBranch,roadCallLimit=transformBranch?9:6,mealCallLimit=EASY_MEAL_CORRIDOR_LIMIT}={}){
+export async function prepareEasyHotelDrafts(input,prepared,{route,searchCorridor,searchBatch,signal,isCurrent=()=>true,now=Date.now,wait=sleep,onProgress=()=>{},transformBranch,selectHotelBranches,allowMealTimingGroups=false,composeMealBranch,roadCallLimit=transformBranch?9:6,mealCallLimit=EASY_MEAL_CORRIDOR_LIMIT}={}){
  if(transformBranch!==undefined&&typeof transformBranch!=='function')fail('invalid');
  if(composeMealBranch!==undefined&&(typeof composeMealBranch!=='function'||!transformBranch||!selectHotelBranches||!allowMealTimingGroups))fail('invalid');
  if(!Number.isSafeInteger(roadCallLimit)||roadCallLimit<1||roadCallLimit>(composeMealBranch?15:transformBranch?9:6)||!Number.isSafeInteger(mealCallLimit)||mealCallLimit<1||mealCallLimit>(composeMealBranch?EASY_EV_MEAL_CORRIDOR_LIMIT:EASY_MEAL_CORRIDOR_LIMIT))fail('invalid');
@@ -109,6 +109,11 @@ export async function prepareEasyHotelDrafts(input,prepared,{route,searchCorrido
   // declared authority that expired during the request revokes all branches.
   if(result?.expiresAt!==undefined)deadlines.push(instant(result.expiresAt));guard();return result;
  }
+ async function completeBatch(request,options,count){
+  guard();if(typeof searchBatch!=='function')fail('unavailable');if(!Number.isSafeInteger(count)||count<1||count>MAX_MEAL_SOURCE_WINDOWS||mealQueryCount+count>mealCallLimit)fail('limit');
+  mealQueryCount+=count;let result;try{result=await searchBatch(clone(request),options);}catch(error){guard();throw error;}
+  if(result?.expiresAt!==undefined)deadlines.push(instant(result.expiresAt));guard();return result;
+ }
  const hotelPlans=await prepareOvernightJourneys(current,{areas,hotelRecords:batch.stays.records,baseHotelRecords:captured.hotelRecords??[],proposals,nightDepartures:batch.nightDepartures},{route:pacedRoute,signal,now,wait,isCurrent:()=>{guard();return true;}});guard();
  deadlines.push(...hotelPlans.map(plan=>plan.expiry));guard();
  const selectedIndices=selectHotelBranches?selectHotelBranches(hotelPlans.length):hotelPlans.map((_,index)=>index);guard();
@@ -138,7 +143,7 @@ export async function prepareEasyHotelDrafts(input,prepared,{route,searchCorrido
   async function composeMeals(value){
    const branchInput={...clone(mealInput),snapshot:value.snapshot,schedule:value.schedule,departureDate:value.settings.departureDate,meals:value.snapshot.meals??emptyTripMeals()};
    const preview=getMealPreparationContext(branchInput,{now:guard()});if(!['supported','fulfilled','no-meals'].includes(preview.status)||preview.existingNeedsReview||preview.timingIssues.length||preview.windows.some(row=>row.issues.length||row.status==='unknown'||row.status==='not-searched'))fail('meal-policy');if(value.snapshot.stops.length+preview.queryCount>8||mealQueryCount+preview.queryCount>mealCallLimit)fail('limit');
-   const meals=await prepareMealSources(branchInput,{searchCorridor:pacedCorridor,signal,now,wait,isCurrent:()=>{guard();return true;}});guard();
+   const meals=await prepareMealSources(branchInput,{searchCorridor:pacedCorridor,...(typeof searchBatch==='function'?{searchBatch:(request,options)=>completeBatch(request,options,preview.queryCount)}:{}),signal,now,wait,isCurrent:()=>{guard();return true;}});guard();
    if(meals.status!=='ready')fail('meal-policy');deadlines.push(meals.expiry);guard();
    const fixedAreas={roadIdentity:liveHotelRoadContext(value.snapshot,{now:guard()})?.identity,expiry:Math.min(areas.expiry,hotelPlan.expiry,...deadlines),anchors:[]};
    const part=await prepareEasyTripDrafts({current:value,mealInput:branchInput,areas:fixedAreas,hotelRecords:[...batch.stays.records,...(captured.hotelRecords??[])]},{stays:null,energy:batch.energy,meals,guests:batch.guests,expiry:Math.min(...deadlines)},{route:pacedRoute,signal,now,wait,isCurrent:()=>{guard();return true;},proposalLimit:1});guard();

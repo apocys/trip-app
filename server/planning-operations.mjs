@@ -105,12 +105,18 @@ export function createPlanningOperations({now=Date.now,monotonicNow=()=>performa
    return {commit(){if(state!=='pending')return false;state='spent';row.pending--;row.spent++;return true;},release(){if(state!=='pending')return false;state='released';row.pending--;return true;}};
   }
   function addPoint(value){check();if(!plain(value)||!coordinates(value.coordinates))invalid();const key=coordinateKey(value),expiry=value.expiresAt===undefined?entry.sourceExpiresAt:typeof value.expiresAt==='string'?Date.parse(value.expiresAt):value.expiresAt;if(!Number.isFinite(expiry)||expiry<=time().utc)invalid();if(!entry.points.has(key)&&entry.points.size>=128)limited();entry.points.set(key,Math.min(entry.sourceExpiresAt,expiry,entry.points.get(key)??Infinity));}
-  function authorizeRoute(raw){
+  function authorizeRoute(raw,proofs=[]){
    check();const request=routeRequest(raw),base=entry.request;
    if(coordinateKey(request.origin)!==coordinateKey(base.origin)||coordinateKey(request.destination)!==coordinateKey(base.destination))invalid();
+   if(!dense(proofs)||proofs.length>8)invalid();const promoted=new Map();
+   for(const proof of proofs){if(!plain(proof)||!coordinates(proof.coordinates))invalid();const deadline=Date.parse(proof.expiresAt??'');if(!Number.isFinite(deadline)||deadline<=time().utc)invalid();const key=coordinateKey(proof);promoted.set(key,Math.min(entry.sourceExpiresAt,deadline,entry.points.get(key)??Infinity,promoted.get(key)??Infinity));}
+   const allowed=new Map([...entry.points,...promoted]);
    const expected=base.waypoints??[],actual=request.waypoints??[];let index=0;const seen=new Set();
-   for(const item of actual){const key=coordinateKey(item);if(seen.has(key)||key===coordinateKey(base.origin)||key===coordinateKey(base.destination))invalid();seen.add(key);if(index<expected.length&&key===coordinateKey(expected[index]))index++;else if(!(entry.points.get(key)>time().utc)||expected.some(point=>coordinateKey(point)===key))invalid();}
-   if(index!==expected.length)invalid();return structuredClone(request);
+   for(const item of actual){const key=coordinateKey(item);if(seen.has(key)||key===coordinateKey(base.origin)||key===coordinateKey(base.destination))invalid();seen.add(key);if(index<expected.length&&key===coordinateKey(expected[index]))index++;else if(!(allowed.get(key)>time().utc)||expected.some(point=>coordinateKey(point)===key))invalid();}
+   if(index!==expected.length||[...promoted.keys()].some(key=>!seen.has(key)))invalid();
+   if(allowed.size>128)limited();check();
+   for(const [key,expiry]of promoted)entry.points.set(key,expiry);
+   return structuredClone(request);
   }
   function preflightRoad(){check();if(entry.roads.size>=24)limited();}
   function trackDrain(promise){check();const actual=Promise.resolve(promise);entry.drains.add(actual);void actual.then(()=>entry.drains.delete(actual),()=>entry.drains.delete(actual));return actual;}
@@ -139,7 +145,7 @@ export function createPlanningOperations({now=Date.now,monotonicNow=()=>performa
    for(const [key,expiry] of points)entry.points.set(key,Math.min(expiry,entry.points.get(key)??Infinity));
   }
   function assertBinding(raw){check();if(!plain(raw)||!Object.keys(raw).length)invalid();const normalized=canonical(raw);for(const [key,value] of Object.entries(normalized))if(!Object.hasOwn(entry.binding,key)||!same(value,entry.binding[key]))invalid();}
-  const handle={token:id,signal,get root(){return structuredClone(entry.root);},get binding(){return structuredClone(entry.binding);},get allowance(){return handle;},check,remainingMs:()=>remaining(entry,generation),snapshotAllowance,admit,trackDrain,authorizeRoute,preflightRoad,registerRoad,assertRoad,observe,addPoint,assertBinding};return handle;
+  const handle={token:id,signal,get principal(){return entry.principal;},get root(){return structuredClone(entry.root);},get binding(){return structuredClone(entry.binding);},get allowance(){return handle;},check,remainingMs:()=>remaining(entry,generation),snapshotAllowance,admit,trackDrain,authorizeRoute,preflightRoad,registerRoad,assertRoad,observe,addPoint,assertBinding};return handle;
  }
  function dispose(){for(const entry of operations.values()){clearTimeout(entry.timer);entry.controller.abort(new PlanningLimitError('PLANNING_OPERATION',410,'Start a current trip search.'));}operations.clear();families.clear();}
  return {begin,acquire,retire,admitRetirement,dispose};

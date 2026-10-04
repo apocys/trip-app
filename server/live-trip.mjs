@@ -6,6 +6,7 @@ import {createMealRoadSearchService} from './meal-road-search.mjs';
 import {createRestaurantSearchService} from './restaurant-search.mjs';
 import {randomBytes} from 'node:crypto';
 import {isDeepStrictEqual} from 'node:util';
+import {normalizeTripMeals} from '../public/trip-meals.mjs';
 import {RequestError} from '../shared/planner.mjs';
 import {calculateRouteCost,rankRouteCosts,validateCostProfile} from '../shared/costs.mjs';
 import {createProviderBudget} from './provider-budget.mjs';
@@ -208,7 +209,7 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
       checkField(context?.schedule?.timeZone,binding.schedule?.timeZone);
       if(context?.party!==undefined)checkField(context.party,binding.settings?.party);
     };
-    if(pathname==='/api/route'){handle.authorizeRoute(input);return;}
+    if(pathname==='/api/route'){handle.authorizeRoute(input,mealRoadService.resolvePoints(handle,input?.waypoints??[]));return;}
     if(pathname==='/api/hotels/search'){
       const anchor=anchors.get(input?.anchorToken);currentStayArea(anchor);road(anchor.roadToken,anchor.routeId);
       const party=binding.settings?.party;if(!party)deny();
@@ -238,8 +239,12 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
     const selected=pathname==='/api/fuel-purchase-plan'?input:input?.energy??input?.journey?.energy;
     if(selected){if(!Array.isArray(selected.routeIds)||selected.routeIds.length!==1)deny();road(selected.quoteToken,selected.routeIds[0]);}
     else road(input?.quoteToken,input?.routeId);
-    if(pathname==='/api/meal-corridor/search'){dated(input.context);checkField(input.context?.mealPreferences,binding.mealsPolicy);}
+    if(['/api/meal-corridor/search','/api/meal-corridor/batch'].includes(pathname)){dated(input.context);checkField(input.context?.mealPreferences,binding.mealsPolicy);}
+    if(pathname==='/api/meal-corridor/batch'){
+      let meals;try{meals=normalizeTripMeals(input.meals,input.context?.stops);}catch{deny();}
+      checkField(meals,binding.options?.tripMeals);
+    }
     if(input?.context?.departureDate!==undefined)dated(input.context);
   }
-  return {budget,planningRoot,assertPlanningRequest,assertRouteAdmission:()=>checkTicketCapacity(routes,TICKET_LIMITS.routes,now()),assertChargingAdmission:()=>checkTicketCapacity(stations,TICKET_LIMITS.charging,now()),assertFuelAdmission:fuelDetourService.checkCapacity,register,mealCorridor:mealCorridorService.search,mealAreas:mealRoadService.area,mealRestaurantSearch:mealRoadService.search,restaurantSearch:restaurantSearchService.search,itineraryComparison:itineraryService.compare,itinerarySearch:itinerarySearchService.compare,energyTrip:energyTripService.energyTrip,fuelPurchasePlan:energyTripService.fuelPurchasePlan,journeyTrip:journeyTripService.journeyTrip,evArrival:evArrivalService.evArrival,stayDetours:stayDetourService.stayDetours,breakDetours:breakDetourService.breakDetours,chargingDetours:chargingDetourService.chargingDetours,fuelCorridor:fuelCorridorService.fuelCorridor,chargingCorridor:chargingCorridorService.chargingCorridor,registerFuel:fuelDetourService.registerFuel,fuelDetours:fuelDetourService.fuelDetours,registerCharging,evEstimate,estimate,stops,hotelSearch,hotelDetail,hotels,capabilities:()=>({restaurants:restaurants.capabilities(),hotels:hotels.capabilities(),tolls:tolls.capabilities(),evTariffs:evPrices.capabilities(),booking:'contact-handoff',energyPlanning:'finite-user-assumptions',journeyPlanning:'finite-declared-timing-and-driving-constraints',itineraryComparison:'selected-source-quotes-and-declared-assumptions'})};
+  return {budget,planningRoot,assertPlanningRequest,assertRouteAdmission:()=>checkTicketCapacity(routes,TICKET_LIMITS.routes,now()),assertChargingAdmission:()=>checkTicketCapacity(stations,TICKET_LIMITS.charging,now()),assertFuelAdmission:fuelDetourService.checkCapacity,register,mealCorridor:mealCorridorService.search,mealCorridorBatch:mealCorridorService.batch,mealAreas:mealRoadService.area,mealRestaurantSearch:mealRoadService.search,restaurantSearch:restaurantSearchService.search,itineraryComparison:itineraryService.compare,itinerarySearch:itinerarySearchService.compare,energyTrip:energyTripService.energyTrip,fuelPurchasePlan:energyTripService.fuelPurchasePlan,journeyTrip:journeyTripService.journeyTrip,evArrival:evArrivalService.evArrival,stayDetours:stayDetourService.stayDetours,breakDetours:breakDetourService.breakDetours,chargingDetours:chargingDetourService.chargingDetours,fuelCorridor:fuelCorridorService.fuelCorridor,chargingCorridor:chargingCorridorService.chargingCorridor,registerFuel:fuelDetourService.registerFuel,fuelDetours:fuelDetourService.fuelDetours,registerCharging,evEstimate,estimate,stops,hotelSearch,hotelDetail,hotels,capabilities:()=>({restaurants:restaurants.capabilities(),hotels:hotels.capabilities(),tolls:tolls.capabilities(),evTariffs:evPrices.capabilities(),booking:'contact-handoff',energyPlanning:'finite-user-assumptions',journeyPlanning:'finite-declared-timing-and-driving-constraints',itineraryComparison:'selected-source-quotes-and-declared-assumptions'})};
 }

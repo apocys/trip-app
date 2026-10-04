@@ -68,7 +68,7 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
   liveServices ??= createLiveTripServices({env,now,vehicleCatalog});
   geographyProvider ??= createGeographyProvider({env,now,budget:liveServices.budget});
   const operations=createPlanningOperations({now,timeoutMs:planningDeadlineMs});
-  const planningPaths=new Set(['/api/hotels/search','/api/fuel-corridor','/api/charging-corridor','/api/meal-corridor/search','/api/route','/api/fuel-purchase-plan','/api/ev/arrival-preview','/api/ev/session-estimates','/api/itinerary-comparison']);
+  const planningPaths=new Set(['/api/hotels/search','/api/fuel-corridor','/api/charging-corridor','/api/meal-corridor/search','/api/meal-corridor/batch','/api/route','/api/fuel-purchase-plan','/api/ev/arrival-preview','/api/ev/session-estimates','/api/itinerary-comparison']);
   const principalFor=req=>{const forwarded=req.headers['x-miloroute-client-ip'];return env.TRIP_TRUST_PROXY==='true'&&typeof forwarded==='string'&&isIP(forwarded)?forwarded:req.socket.remoteAddress??'unknown';};
   const clients = new Map();
   const googleVenues=createGoogleVenues({env,now,publicDir});
@@ -189,6 +189,13 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
         if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']??''))return fail(res,415,'JSON_REQUIRED','Send this request as application/json.');
         const input=bind(url.pathname,await body(req,url.pathname==='/api/itinerary-search'?262144:65536,options));
         const result=await (url.pathname==='/api/itinerary-search'?liveServices.itinerarySearch:liveServices.itineraryComparison)(input,options);return json(res,200,observe(result));
+      }
+      if(url.pathname==='/api/meal-corridor/batch'){
+        if(req.method!=='POST')return fail(res,405,'METHOD_NOT_ALLOWED','Use POST for complete dated meal discovery.');
+        if(url.search)return fail(res,400,'INVALID_PROVIDER_REQUEST','Meal discovery does not accept URL parameters.');
+        if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']??''))return fail(res,415,'JSON_REQUIRED','Send this request as application/json.');
+        if(!operation)throw new PlanningLimitError('PLANNING_OPERATION',400,'Start a current trip search before complete meal discovery.');
+        const input=bind(url.pathname,await body(req,BODY_LIMIT,options));return json(res,200,observe(await liveServices.mealCorridorBatch(input,options)));
       }
       if(url.pathname==='/api/meal-corridor/search'){
         if(req.method!=='POST')return fail(res,405,'METHOD_NOT_ALLOWED','Use POST for a meal window search.');

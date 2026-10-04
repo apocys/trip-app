@@ -5,6 +5,7 @@ import {mealRoadContext,mealCorridorReplyValid} from './meal-road-search.mjs';
 import {normalizeMealRoadContext,deriveMealRoadAreas} from './meal-road-position.mjs';
 import {assessMealAgenda} from './meal-agenda.mjs';
 import {emptyTripMeals,normalizeTripMeals,assessTripMeals} from './trip-meals.mjs';
+import {angle,vector,R} from '../shared/road-sphere.mjs';
 
 // Per complete dated agenda and per bounded Easy candidate composition.
 export const MAX_MEAL_SOURCE_WINDOWS=6;
@@ -13,6 +14,55 @@ export const EASY_EV_MEAL_CORRIDOR_LIMIT=MAX_MEAL_SOURCE_WINDOWS*7;
 
 const clone=structuredClone,key=value=>JSON.stringify(value),fail=code=>{throw new TypeError(code);};
 const same=(a,b)=>key(a)===key(b);
+const exact=(value,keys)=>value&&typeof value==='object'&&!Array.isArray(value)&&[Object.prototype,null].includes(Object.getPrototypeOf(value))&&Reflect.ownKeys(value).length===keys.length&&Reflect.ownKeys(value).every(key=>typeof key==='string'&&keys.includes(key));
+const dense=value=>Array.isArray(value)&&value.length<=MAX_MEAL_SOURCE_WINDOWS&&Reflect.ownKeys(value).length===value.length+1&&Array.from({length:value.length},(_row,index)=>Object.hasOwn(value,index)).every(Boolean);
+const batchKeys=['scope','road','context','radiusMeters','windowIds','results','expiresAt','counts','completed','status'];
+function mealBatchManifestValid(reply,context,windowIds,radiusMeters){
+ return exact(reply,batchKeys)&&reply.scope==='meal-timetable-corridors'&&exact(reply.road,['quoteToken','routeId'])&&same(reply.road,{quoteToken:context.requestBase.quoteToken,routeId:context.requestBase.routeId})&&same(reply.context,context.requestBase.context)&&reply.radiusMeters===radiusMeters&&dense(reply.windowIds)&&same(reply.windowIds,windowIds)&&dense(reply.results)&&exact(reply.counts,['windows','areas','supplierAttempts','cacheHits'])&&reply.counts.windows===windowIds.length&&Number.isSafeInteger(reply.counts.supplierAttempts)&&reply.counts.supplierAttempts>=0&&reply.counts.supplierAttempts<=MAX_MEAL_SOURCE_WINDOWS*3&&Number.isSafeInteger(reply.counts.cacheHits)&&reply.counts.cacheHits>=0;
+}
+// Failure envelopes carry no usable source observations. Accept only the
+// complete original plan, or fully framed failed areas with no success facts.
+function mealBatchFailureCause(reply,context,windowIds,radiusMeters,time){
+ try{
+  if(!mealBatchManifestValid(reply,context,windowIds,radiusMeters)||reply.completed!==false||typeof reply.expiresAt!=='string'||Date.parse(reply.expiresAt)!==context.expiry||context.expiry<=time)return null;
+  const derived=windowIds.map(windowId=>deriveMealRoadAreas(context.selected,context.requestBase.context,windowId));
+  if(derived.some(row=>row.status!=='ready')||reply.counts.areas!==derived.reduce((sum,row)=>sum+row.areas.length,0)||reply.counts.cacheHits!==0)return null;
+  if(!reply.results.length)return ['busy','expired','cancelled','deadline'].includes(reply.status)&&reply.counts.supplierAttempts===0?reply.status:null;
+  if(reply.results.length!==windowIds.length||!['busy','disabled','budget-exhausted','unavailable'].includes(reply.status))return null;
+  const tokens=new Set(),failed=['busy','disabled','budget-exhausted','unavailable','not-searched'];
+  for(const [index,row]of reply.results.entries()){
+   if(!exact(row,['road','context','source','fetchedAt','expiresAt','windowId','coverage','timetableStatus','areas','status','scope','radiusMeters','results','counts','completed'])||row.windowId!==windowIds[index]||row.scope!=='meal-window-corridor'||row.coverage!=='limited'||row.radiusMeters!==radiusMeters||row.fetchedAt!==context.fetchedAt||!same(row.source,context.source)||!same(row.road,reply.road)||!same(row.context,reply.context)||row.timetableStatus!==derived[index].timetableStatus||!dense(row.areas)||row.areas.length!==derived[index].areas.length||!dense(row.results)||row.results.length!==row.areas.length||row.completed!==false||Date.parse(row.expiresAt)!==context.expiry)return null;
+   let queried=0;
+   for(const [areaIndex,area]of row.areas.entries()){
+    if(!area||typeof area.token!=='string'||!/^[A-Za-z0-9_-]{32}$/.test(area.token)||tokens.has(area.token))return null;tokens.add(area.token);
+    const {token:_token,...position}=area,expected=derived[index].areas[areaIndex],coordinates=position.point?.coordinates;
+    if(!Array.isArray(coordinates)||coordinates.length!==2||!coordinates.every(Number.isFinite)||Math.abs(coordinates[0])>180||Math.abs(coordinates[1])>90||angle(vector(coordinates),vector(expected.point.coordinates))*R>.005||!same({...position,point:{...position.point,coordinates:expected.point.coordinates}},expected))return null;
+    const source=row.results[areaIndex],keys=['scope','radiusMeters','area','road','context','status','candidates','fetchedAt','expiresAt'],reported=['dataMode','source','coverage','truncated','osmBaseAt','fromCache'];
+    if(!source||!failed.includes(source.status)||!same(source.area,area)||!same(source.road,reply.road)||!same(source.context,reply.context)||source.scope!=='meal-road-area'||source.radiusMeters!==radiusMeters||!dense(source.candidates)||source.candidates.length||source.fetchedAt!==null||source.expiresAt!==null)return null;
+    const retry=Object.hasOwn(source,'retryAfterMs')?['retryAfterMs']:[];
+    if(retry.length&&(source.status!=='busy'||!Number.isFinite(source.retryAfterMs)||source.retryAfterMs<100))return null;
+    if(!exact(source,[...keys,...retry])){
+     if(!exact(source,[...keys,...reported,...retry])||source.dataMode!=='reported-places'||source.coverage!=='limited'||source.truncated!==false||source.osmBaseAt!==null||source.fromCache!==false||!exact(source.source,['name','url','attribution'])||source.source.name!=='OpenStreetMap'||source.source.url!=='https://www.openstreetmap.org/copyright'||source.source.attribution!=='© OpenStreetMap contributors · ODbL')return null;
+    }
+    if(source.status!=='not-searched')queried++;
+   }
+   if(!queried||row.status!==row.results[0].status||!same(row.counts,{planned:row.areas.length,queried,completed:0}))return null;
+  }
+  return reply.status===reply.results[0].status?reply.status:null;
+ }catch{return null;}
+}
+/** Validate the complete captured manifest before publishing any per-window
+ * observation. The transport envelope never replaces existing corridor proof. */
+function mealBatchReplyValid(reply,context,windowIds,radiusMeters,time){
+ try{
+  if(!mealBatchManifestValid(reply,context,windowIds,radiusMeters)||reply.results.length!==windowIds.length)return false;
+  if(!reply.results.every((row,index)=>mealCorridorReplyValid(row,context,windowIds[index],radiusMeters,{now:time})))return false;
+  const areas=reply.results.reduce((sum,row)=>sum+row.counts.planned,0),completed=reply.results.every(row=>row.completed===true),truncated=reply.results.some(row=>row.results.some(source=>source.truncated===true)),choices=reply.results.some(row=>row.results.some(source=>source.candidates.length>0));
+  const status=!completed||truncated?'partial':choices?'ready':'no-data';
+  const expiry=Math.min(context.expiry,...reply.results.flatMap(row=>[Date.parse(row.expiresAt),...row.results.filter(source=>['ready','no-data'].includes(source.status)).map(source=>Date.parse(source.expiresAt))]));
+  return reply.counts.areas===areas&&reply.counts.cacheHits<=areas&&reply.completed===completed&&reply.status===status&&typeof reply.expiresAt==='string'&&Number.isFinite(expiry)&&Date.parse(reply.expiresAt)===expiry&&expiry>time;
+ }catch{return false;}
+}
 /** @param {number} milliseconds @param {AbortSignal} [signal] */
 function pause(milliseconds,signal){
  return new Promise((resolve,reject)=>{
@@ -75,15 +125,15 @@ export function getMealPreparationContext(input,{now=Date.now(),online=true}={})
  return clone({...result,status,reason,agendaStatus:agenda.status,timingIssues,windows,queryCount:queries,existingMeals:existing,existingNeedsReview,meals,contextIdentity:bound.identity});
 }
 
-/** At most six actual dated, unfulfilled suggest windows produce sequential
- * corridor requests (each already bounded to three
- * source areas). Packed/existing meals consume no query slots. Excess supported
+/** At most six actual dated, unfulfilled suggest windows use one captured
+ * timetable batch, or sequential corridors for legacy injected callers (each
+ * already bounded to three source areas). Packed/existing meals consume no query slots. Excess supported
  * windows remain explicitly not-searched and make the batch incomplete.
  * No ranking, venue selection, booking or route assessment.
  * @param {any} input
- * @param {{searchCorridor?:(request:any,options:{signal?:AbortSignal})=>Promise<any>,signal?:AbortSignal,isCurrent?:()=>boolean,now?:()=>number,onProgress?:(progress:{completed:number,total:number})=>void,wait?:(milliseconds:number,signal?:AbortSignal)=>Promise<void>}} dependencies
+ * @param {{searchBatch?:(request:any,options:{signal?:AbortSignal})=>Promise<any>,searchCorridor?:(request:any,options:{signal?:AbortSignal})=>Promise<any>,signal?:AbortSignal,isCurrent?:()=>boolean,now?:()=>number,onProgress?:(progress:{completed:number,total:number})=>void,wait?:(milliseconds:number,signal?:AbortSignal)=>Promise<void>}} dependencies
  */
-export async function prepareMealSources(input,{searchCorridor,signal,isCurrent=()=>true,now=Date.now,onProgress=()=>{},wait=pause}={}){
+export async function prepareMealSources(input,{searchBatch,searchCorridor,signal,isCurrent=()=>true,now=Date.now,onProgress=()=>{},wait=pause}={}){
  if(typeof now!=='function'||typeof isCurrent!=='function'||typeof onProgress!=='function'||typeof wait!=='function')fail('invalid');
  let captured,identity;
  try{captured=clone(input);identity=key(input);}catch{fail('invalid');}
@@ -99,13 +149,28 @@ export async function prepareMealSources(input,{searchCorridor,signal,isCurrent=
   const road=liveHotelRoadContext(captured.snapshot,{now:time});if(!road)fail('source');
   return time;
  }
- guard();let completed=0,requested=false;
- for(const row of windows.filter(row=>row.willQuery)){
-  guard();const request={...clone(context.requestBase),windowId:row.window.id,radiusMeters:captured.radiusMeters};
+ guard();let completed=0,requested=false,batchResults=null;
+ const queriedWindows=windows.filter(row=>row.willQuery);
+ if(typeof searchBatch==='function'&&queriedWindows.length){
   let reply;
-  if(typeof searchCorridor!=='function'){row.issues.push('unavailable');row.status='not-searched';continue;}
-  if(requested){guard();await wait(2000,signal);guard();}requested=true;
-  try{reply=await searchCorridor(clone(request),{signal});}catch(error){if(PLANNING_FAILURE_CODES.includes(error?.code))throw error;guard();if(['PLANNER_CAPACITY','RATE_LIMITED'].includes(error?.code))throw error;row.status='unavailable';row.issues.push('unavailable');completed++;onProgress({completed,total:preview.queryCount});guard();continue;}
+  try{reply=await searchBatch({...clone(context.requestBase),meals:clone(preview.meals),radiusMeters:captured.radiusMeters},{signal});}
+  catch(error){if(PLANNING_FAILURE_CODES.includes(error?.code))throw error;guard();throw error;}
+  const time=guard();
+  const windowIds=queriedWindows.map(row=>row.window.id),cause=mealBatchFailureCause(reply,context,windowIds,captured.radiusMeters,time);
+  if(cause)fail(['expired','cancelled'].includes(cause)?cause:'meal-source-'+cause);
+  const sourceRows=Array.isArray(reply?.results)?reply.results.flatMap(row=>[row,...(Array.isArray(row?.results)?row.results:[])]):[];
+  if(['ready','no-data','partial'].includes(reply?.status)&&[reply,...sourceRows].some(row=>typeof row?.expiresAt==='string'&&Number.isFinite(Date.parse(row.expiresAt))&&Date.parse(row.expiresAt)<=time))fail('expired');
+  if(!mealBatchReplyValid(reply,context,windowIds,captured.radiusMeters,time))fail('source');
+  deadlines.push(Date.parse(reply.expiresAt));batchResults=clone(reply.results);
+ }
+ for(const [index,row]of queriedWindows.entries()){
+  guard();const request={...clone(context.requestBase),windowId:row.window.id,radiusMeters:captured.radiusMeters};
+  let reply=batchResults?.[index];
+  if(!batchResults){
+   if(typeof searchCorridor!=='function'){row.issues.push('unavailable');row.status='not-searched';continue;}
+   if(requested){guard();await wait(2000,signal);guard();}requested=true;
+   try{reply=await searchCorridor(clone(request),{signal});}catch(error){if(PLANNING_FAILURE_CODES.includes(error?.code))throw error;guard();if(['PLANNER_CAPACITY','RATE_LIMITED'].includes(error?.code))throw error;row.status='unavailable';row.issues.push('unavailable');completed++;onProgress({completed,total:preview.queryCount});guard();continue;}
+  }
   const time=guard();
   if(reply?.status==='cancelled')fail('cancelled');if(reply?.status==='expired')fail('expired');
   const sourceRows=Array.isArray(reply?.results)?reply.results:[];

@@ -85,9 +85,24 @@ async function generatedRevocation(cause){
 }
 
 async function missingGeneratedDescriptor(){
- await fresh();await page.locator('[data-trip-interface-mode="customize"]').click();await profile();await page.route('**/api/meal-corridor/search',async route=>{const response=await route.fetch(),body=await response.json();for(const row of body.results??[])for(const candidate of row.candidates??[])candidate.address=null;await route.fulfill({response,json:body});});
- const preparations=requests.filter(row=>row.path==='/api/google-venues/prepare').length;try{await enter();await generate();assert.ok(await dialog.locator('[data-easy-draft]').count()>0,await dialog.innerText());assert.equal(await dialog.locator('[data-easy-draft] [data-google-venue]').count(),0);assert.ok(await dialog.locator('[data-easy-reviews]').count()>0);assert.equal(requests.filter(row=>row.path==='/api/google-venues/prepare').length,preparations);await cancel();}finally{await page.unroute('**/api/meal-corridor/search');}
- generatedChecks.push({scope:'missing-restaurant-address',negativeFixture:'Actual private corridor response address made null; remaining transport/source points unchanged.',noGeneratedGoogleAction:true,externalSearchPreserved:true,noAutomaticPrepare:true});pass('Missing generated source address retains external search without a guessed Google identity','Adversarial incomplete source fixture, actual routes and private assessment still produce drafts; no Google details action or preparation.');
+ await fresh();await page.locator('[data-trip-interface-mode="customize"]').click();await profile();
+ const paths=['/api/meal-corridor/search','/api/meal-corridor/batch'],interceptions=[];
+ for(const pathname of paths)await page.route('**'+pathname,async route=>{
+  const response=await route.fetch(),body=await response.json(),before=structuredClone(body);
+  assert.equal(response.status(),200);assert.equal(body.status,'ready');
+  const sources=pathname.endsWith('/batch')?body.results.flatMap(window=>window.results):body.results;
+  let changedCandidates=0;
+  for(const source of sources)for(const candidate of source.candidates){assert.ok(typeof candidate.address==='string'&&candidate.address.trim());candidate.address=null;changedCandidates++;}
+  assert.ok(changedCandidates>0,'The negative fixture must change actual reported candidates.');
+  // Apart from display addresses, keep every captured source/proof field intact.
+  const originalSources=pathname.endsWith('/batch')?before.results.flatMap(window=>window.results):before.results;
+  for(const source of originalSources)for(const candidate of source.candidates)candidate.address=null;
+  assert.deepEqual(body,before);interceptions.push({path:pathname,changedCandidates});
+  await route.fulfill({response,json:body});
+ });
+ const preparations=requests.filter(row=>row.path==='/api/google-venues/prepare').length;
+ try{await enter();await generate();assert.equal(interceptions.length,1,'Exercise the actual meal response exactly once.');assert.equal(interceptions[0].path,'/api/meal-corridor/batch');assert.ok(await dialog.locator('[data-easy-draft]').count()>0,await dialog.innerText());assert.equal(await dialog.locator('[data-easy-draft] [data-google-venue]').count(),0);assert.ok(await dialog.locator('[data-easy-reviews]').count()>0);assert.equal(requests.filter(row=>row.path==='/api/google-venues/prepare').length,preparations);await cancel();}finally{for(const pathname of paths)await page.unroute('**'+pathname);}
+ generatedChecks.push({scope:'missing-restaurant-address',negativeFixture:'Actual batch response candidate addresses made null; original manifest, clocks, source points and private assessment unchanged.',interceptions,noGeneratedGoogleAction:true,externalSearchPreserved:true,noAutomaticPrepare:true});pass('Missing generated source address retains external search without a guessed Google identity','The actual batch response was intercepted and changed; private routes/assessment still produce drafts, with no guessed Google action or preparation.');
 }
 
 async function conflictingChargingDescriptor(){

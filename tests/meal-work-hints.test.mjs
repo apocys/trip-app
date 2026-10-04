@@ -91,7 +91,7 @@ test('pure work hints and a warm query never reserve a supplier attempt or an ex
 });
 
 test('legacy providers retain the existing spacing fallback even when their returned rows are cached',async()=>{
- const f=setup({legacy:true});await f.corridor.search(f.input);await f.corridor.search(f.input);assert.deepEqual(f.starts,[0,2000,4000]);assert.deepEqual(f.waits,[2000,2000,2000,2000]);
+ const f=setup({legacy:true});await f.corridor.search(f.input);await f.corridor.search(f.input);assert.deepEqual(f.starts,[0,2000,4000]);assert.deepEqual(f.waits,[2000,2000,2000,2000,2000]);
 });
 
 test('work hints cannot bypass the shared corridor lane or typed cancellation and late-cache guards', {timeout:3000},async t=>{

@@ -151,6 +151,18 @@
       "script": "installed-repair",
       "report": "installed-repair-browser-report.json",
       "minimumChecks": 22
+    },
+    {
+      "name": "meal-batch",
+      "script": "meal-batch",
+      "report": "meal-batch-browser-report.json",
+      "minimumChecks": 4
+    },
+    {
+      "name": "meal-recovery",
+      "script": "meal-failure-recovery",
+      "report": "meal-failure-recovery-report.json",
+      "minimumChecks": 16
     }
   ],
   "manualGates": [

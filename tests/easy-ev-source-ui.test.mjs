@@ -14,6 +14,7 @@ const matches=(node,selector)=>selector==='button'?node.tag==='button':/^\[([^=\
 class Node {
  constructor(tag,attrs){this.tag=tag;this.attrs=attrs;this.value=attrs.value??'';this.checked=Object.hasOwn(attrs,'checked');this.disabled=Object.hasOwn(attrs,'disabled');this.isConnected=true;this.scrollTop=0;this.parentNode=null;this.children=[];}
  getAttribute(name){return this.attrs[name]??null;}
+ setAttribute(name,value){this.attrs[name]=String(value);}
  hasAttribute(name){return Object.hasOwn(this.attrs,name);}
  removeAttribute(name){delete this.attrs[name];}
  closest(selector){return matches(this,selector)?this:this.parentNode?.closest(selector)??null;}
