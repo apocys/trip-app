@@ -1,0 +1,21 @@
+PASS mixed-array · en actual sample Save/Delete/Clear
+PASS mixed-array · fr actual sample Save/Delete/Clear
+PASS over-limit · en actual sample Save/Delete/Clear
+PASS over-limit · fr actual sample Save/Delete/Clear
+PASS getItem · en actual sample Save/Delete/Clear
+PASS getItem · fr actual sample Save/Delete/Clear
+PASS corrupt · en actual sample Save/Delete/Clear
+PASS corrupt · fr actual sample Save/Delete/Clear
+PASS non-array · en actual sample Save/Delete/Clear
+PASS non-array · fr actual sample Save/Delete/Clear
+PASS oversize · en actual sample Save/Delete/Clear
+PASS oversize · fr actual sample Save/Delete/Clear
+PASS getter · en actual sample Save/Delete/Clear
+PASS getter · fr actual sample Save/Delete/Clear
+PASS setItem · en actual sample Save/Delete/Clear
+PASS setItem · fr actual sample Save/Delete/Clear
+PASS normal · en actual sample Save/Delete/Clear
+PASS normal · fr actual sample Save/Delete/Clear
+PASS Startup getter denial · en
+PASS Startup getter denial · fr
+PASS Scope and source stability

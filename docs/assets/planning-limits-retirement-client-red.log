@@ -1,0 +1,126 @@
+TAP version 13
+# Subtest: dispose synchronously revokes source authority and sends one bounded authentic retirement even after user cancellation
+not ok 1 - dispose synchronously revokes source authority and sends one bounded authentic retirement even after user cancellation
+  ---
+  duration_ms: 21.159084
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-operation-request.test.mjs:66:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(cleanup instanceof Promise)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-operation-request.test.mjs:69:36)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: retirement fetch ignoring abort cannot hang disposal or dispatch another source
+not ok 2 - retirement fetch ignoring abort cannot hang disposal or dispatch another source
+  ---
+  duration_ms: 0.934208
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-operation-request.test.mjs:73:36'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(cleanup instanceof Promise)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-operation-request.test.mjs:75:60)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: retirement body ignoring abort cannot hang disposal or dispatch another source
+not ok 3 - retirement body ignoring abort cannot hang disposal or dispatch another source
+  ---
+  duration_ms: 0.820916
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-operation-request.test.mjs:73:36'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(cleanup instanceof Promise)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-operation-request.test.mjs:75:60)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: retirement errors settle once without exposing supplier text or retrying sources
+not ok 4 - retirement errors settle once without exposing supplier text or retrying sources
+  ---
+  duration_ms: 6.957084
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-operation-request.test.mjs:77:1'
+  failureType: 'testCodeFailure'
+  error: 'The "promiseFn" argument must be of type function or an instance of Promise. Received undefined'
+  code: 'ERR_INVALID_ARG_TYPE'
+  name: 'TypeError'
+  stack: |-
+    waitForActual (node:assert:639:11)
+    Function.doesNotReject (node:assert:787:39)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-operation-request.test.mjs:78:242)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: retirement cleanup duration is capped before startup without accepting invalid configuration
+not ok 5 - retirement cleanup duration is capped before startup without accepting invalid configuration
+  ---
+  duration_ms: 0.909875
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-operation-request.test.mjs:80:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-operation-request.test.mjs:81:232)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a lost startup response never invents retirement authority
+ok 6 - a lost startup response never invents retirement authority
+  ---
+  duration_ms: 3.06725
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 1
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 121.755584

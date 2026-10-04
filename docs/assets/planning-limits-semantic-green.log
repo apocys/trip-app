@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: HTTP planning begin binds a real private root and returns an opaque finite operation
+ok 1 - HTTP planning begin binds a real private root and returns an opaque finite operation
+  ---
+  duration_ms: 18.4505
+  type: 'test'
+  ...
+# Subtest: HTTP body trickle expires before JSON completion and cannot dispatch later
+ok 2 - HTTP body trickle expires before JSON completion and cannot dispatch later
+  ---
+  duration_ms: 71.792792
+  type: 'test'
+  ...
+# Subtest: HTTP hung route returns deadline before fixture release and never publishes a late ticket
+ok 3 - HTTP hung route returns deadline before fixture release and never publishes a late ticket
+  ---
+  duration_ms: 131.359583
+  type: 'test'
+  ...
+# Subtest: HTTP multiphase search keeps its original monotonic deadline rather than resetting per request
+ok 4 - HTTP multiphase search keeps its original monotonic deadline rather than resetting per request
+  ---
+  duration_ms: 249.195834
+  type: 'test'
+  ...
+# Subtest: HTTP unknown random and wrong-principal operation authority rejects before upstream dispatch
+ok 5 - HTTP unknown random and wrong-principal operation authority rejects before upstream dispatch
+  ---
+  duration_ms: 17.786708
+  type: 'test'
+  ...
+# Subtest: HTTP source-selected inserted point shares original family but arbitrary client point cannot route
+ok 6 - HTTP source-selected inserted point shares original family but arbitrary client point cannot route
+  ---
+  duration_ms: 26.984
+  type: 'test'
+  ...
+# Subtest: HTTP foreign road family and changed declared party reject before hotel upstream work
+ok 7 - HTTP foreign road family and changed declared party reject before hotel upstream work
+  ---
+  duration_ms: 11.348041
+  type: 'test'
+  ...
+# Subtest: HTTP compared journey binds the original departure date party and schedule
+ok 8 - HTTP compared journey binds the original departure date party and schedule
+  ---
+  duration_ms: 10.524583
+  type: 'test'
+  ...
+# Subtest: HTTP operation issuance refuses unknown roots route aliases and unbound registry roads
+ok 9 - HTTP operation issuance refuses unknown roots route aliases and unbound registry roads
+  ---
+  duration_ms: 5.099875
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 606.677541

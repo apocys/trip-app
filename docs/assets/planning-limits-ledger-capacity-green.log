@@ -1,0 +1,274 @@
+TAP version 13
+# Subtest: explicit fairness setup creates private version2 with random persistent salt, while legacy initializer remains version1
+ok 1 - explicit fairness setup creates private version2 with random persistent salt, while legacy initializer remains version1
+  ---
+  duration_ms: 120.580375
+  type: 'test'
+  ...
+# Subtest: one caller cannot exhaust the 38 restaurant attempts; second caller gets its allowance and restart retains first usage
+ok 2 - one caller cannot exhaust the 38 restaurant attempts; second caller gets its allowance and restart retains first usage
+  ---
+  duration_ms: 1029.022042
+  type: 'test'
+  ...
+# Subtest: provider-specific caller limits stay underneath durable global caps
+ok 3 - provider-specific caller limits stay underneath durable global caps
+  ---
+  duration_ms: 1054.943833
+  type: 'test'
+  ...
+# Subtest: production cannot bypass fairness through absent principal, version1 or malformed version2
+ok 4 - production cannot bypass fairness through absent principal, version1 or malformed version2
+  ---
+  duration_ms: 18.466208
+  type: 'test'
+  ...
+# Subtest: supplying a principal requires valid version2 outside production too
+ok 5 - supplying a principal requires valid version2 outside production too
+  ---
+  duration_ms: 23.561041
+  type: 'test'
+  ...
+# Subtest: private HMAC counters and status expose no raw caller, salt or digests
+ok 6 - private HMAC counters and status expose no raw caller, salt or digests
+  ---
+  duration_ms: 21.001625
+  type: 'test'
+  ...
+# Subtest: UTC-day rollover resets caller counts, while clock rollback cannot restore spent or erase later counters
+ok 7 - UTC-day rollover resets caller counts, while clock rollback cannot restore spent or erase later counters
+  ---
+  duration_ms: 125.850625
+  type: 'test'
+  ...
+# Subtest: explicit stopped-operator migration preserves all usage, initializes fairness and cannot reset version2
+ok 8 - explicit stopped-operator migration preserves all usage, initializes fairness and cannot reset version2
+  ---
+  duration_ms: 94.406834
+  type: 'test'
+  ...
+# Subtest: principal map growth and serialized ledger size fail closed without losing committed entries
+ok 9 - principal map growth and serialized ledger size fail closed without losing committed entries
+  ---
+  duration_ms: 1690.392708
+  type: 'test'
+  ...
+# Subtest: aborted admission and expired checks spend nothing or acquire a lock
+ok 10 - aborted admission and expired checks spend nothing or acquire a lock
+  ---
+  duration_ms: 12.368125
+  type: 'test'
+  ...
+# Subtest: abort cancels held-lock wait promptly without reclaiming the other holder or spending
+ok 11 - abort cancels held-lock wait promptly without reclaiming the other holder or spending
+  ---
+  duration_ms: 27.465125
+  type: 'test'
+  ...
+# Subtest: once a real persistence file is created, cancellation drains durable commit and releases only its own lock
+ok 12 - once a real persistence file is created, cancellation drains durable commit and releases only its own lock
+  ---
+  duration_ms: 31.246625
+  type: 'test'
+  ...
+# Subtest: separate Node restart retains caller allowance without persisting raw caller identity
+ok 13 - separate Node restart retains caller allowance without persisting raw caller identity
+  ---
+  duration_ms: 458.013167
+  type: 'test'
+  ...
+# Subtest: operator CLI initializes fairness and requires stopped-instance acknowledgement for preserving migration
+ok 14 - operator CLI initializes fairness and requires stopped-instance acknowledgement for preserving migration
+  ---
+  duration_ms: 187.901542
+  type: 'test'
+  ...
+# Subtest: status exposes the safe worst-case caller bound and disables new-caller admission at saturation
+ok 15 - status exposes the safe worst-case caller bound and disables new-caller admission at saturation
+  ---
+  duration_ms: 1637.073666
+  type: 'test'
+  ...
+# Subtest: previously valid larger version2 maps remain readable and spent while caller and byte saturation are diagnosed
+ok 16 - previously valid larger version2 maps remain readable and spent while caller and byte saturation are diagnosed
+  ---
+  duration_ms: 34.879625
+  type: 'test'
+  ...
+# Subtest: nominal caller bound fits every full multi-provider row and largest accepted global counter without raising read limits
+ok 17 - nominal caller bound fits every full multi-provider row and largest accepted global counter without raising read limits
+  ---
+  duration_ms: 14.339709
+  type: 'test'
+  ...
+# Subtest: paid providers default to zero; positive caps require an explicitly initialized private ledger
+ok 18 - paid providers default to zero; positive caps require an explicitly initialized private ledger
+  ---
+  duration_ms: 117.328583
+  type: 'test'
+  ...
+# Subtest: attempt reservations survive restart, enforce independent caps and store no request or credential data
+ok 19 - attempt reservations survive restart, enforce independent caps and store no request or credential data
+  ---
+  duration_ms: 248.878459
+  type: 'test'
+  ...
+# Subtest: UTC rollover resets only the right period; clock rollback cannot restore spent budget
+ok 20 - UTC rollover resets only the right period; clock rollback cannot restore spent budget
+  ---
+  duration_ms: 200.630625
+  type: 'test'
+  ...
+# Subtest: invalid caps and clocks fail closed without modifying valid state
+ok 21 - invalid caps and clocks fail closed without modifying valid state
+  ---
+  duration_ms: 108.054125
+  type: 'test'
+  ...
+# Subtest: corrupt, oversized, nonprivate, unwritable, linked and unsupported ledgers deny all reservations
+ok 22 - corrupt, oversized, nonprivate, unwritable, linked and unsupported ledgers deny all reservations
+  ---
+  duration_ms: 153.633167
+  type: 'test'
+  ...
+# Subtest: an existing active or stale lock is never reclaimed, and waiting is bounded
+ok 23 - an existing active or stale lock is never reclaimed, and waiting is bounded
+  ---
+  duration_ms: 1534.076541
+  type: 'test'
+  ...
+# Subtest: concurrent independent provider-budget instances never overspend or lose committed reservations
+ok 24 - concurrent independent provider-budget instances never overspend or lose committed reservations
+  ---
+  duration_ms: 296.498334
+  type: 'test'
+  ...
+# Subtest: separate Node processes serialize durable ledger writes on one host
+ok 25 - separate Node processes serialize durable ledger writes on one host
+  ---
+  duration_ms: 263.508167
+  type: 'test'
+  ...
+# Subtest: restaurant allowance is shared across separate Node processes on one host
+ok 26 - restaurant allowance is shared across separate Node processes on one host
+  ---
+  duration_ms: 289.744
+  type: 'test'
+  ...
+# Subtest: production restaurant attempts are synced before fetch and remain spent after failures and restart
+ok 27 - production restaurant attempts are synced before fetch and remain spent after failures and restart
+  ---
+  duration_ms: 227.986583
+  type: 'test'
+  ...
+# Subtest: restaurant restart cannot bypass the conservative daily maximum or independent provider usage
+ok 28 - restaurant restart cannot bypass the conservative daily maximum or independent provider usage
+  ---
+  duration_ms: 1114.077584
+  type: 'test'
+  ...
+# Subtest: production restaurant discovery blocks missing budgets, zero caps, corrupt state and crashed locks
+ok 29 - production restaurant discovery blocks missing budgets, zero caps, corrupt state and crashed locks
+  ---
+  duration_ms: 1543.251375
+  type: 'test'
+  ...
+# Subtest: production restaurant cache and same-key coalescing consume only one durable reservation
+ok 30 - production restaurant cache and same-key coalescing consume only one durable reservation
+  ---
+  duration_ms: 72.732125
+  type: 'test'
+  ...
+# Subtest: concurrent independent production restaurant lanes share one persistent allowance
+ok 31 - concurrent independent production restaurant lanes share one persistent allowance
+  ---
+  duration_ms: 183.744
+  type: 'test'
+  ...
+# Subtest: default live-trip restaurant provider receives the shared guard before any upstream call
+ok 32 - default live-trip restaurant provider receives the shared guard before any upstream call
+  ---
+  duration_ms: 1.930209
+  type: 'test'
+  ...
+# Subtest: configuration preflight rejects enabled production restaurants with missing or exhausted quota
+ok 33 - configuration preflight rejects enabled production restaurants with missing or exhausted quota
+  ---
+  duration_ms: 272.884417
+  type: 'test'
+  ...
+# Subtest: production restaurant timeout and oversized response still consume durable attempts
+ok 34 - production restaurant timeout and oversized response still consume durable attempts
+  ---
+  duration_ms: 71.004375
+  type: 'test'
+  ...
+# Subtest: public provider diagnostics expose restaurant budget usability without private state or counters
+ok 35 - public provider diagnostics expose restaurant budget usability without private state or counters
+  ---
+  duration_ms: 56.677375
+  type: 'test'
+  ...
+# Subtest: delayed durable reservation preserves coalescing and two-second spacing between actual upstream starts
+ok 36 - delayed durable reservation preserves coalescing and two-second spacing between actual upstream starts
+  ---
+  duration_ms: 1.051833
+  type: 'test'
+  ...
+# Subtest: saved-point route recheck with zero paid caps never dispatches or changes the private ledger
+ok 37 - saved-point route recheck with zero paid caps never dispatches or changes the private ledger
+  ---
+  duration_ms: 42.816333
+  type: 'test'
+  ...
+# Subtest: saved-point route recheck cannot create a missing production budget ledger or dispatch
+ok 38 - saved-point route recheck cannot create a missing production budget ledger or dispatch
+  ---
+  duration_ms: 5.814916
+  type: 'test'
+  ...
+# Subtest: one fresh saved-point recheck durably spends before dispatch; cached same points do not spend again
+ok 39 - one fresh saved-point recheck durably spends before dispatch; cached same points do not spend again
+  ---
+  duration_ms: 37.77775
+  type: 'test'
+  ...
+# Subtest: expired saved-route cache cannot bypass spent caps; a new provider instance keeps the durable cap
+ok 40 - expired saved-route cache cannot bypass spent caps; a new provider instance keeps the durable cap
+  ---
+  duration_ms: 129.604667
+  type: 'test'
+  ...
+# Subtest: failed saved-route supplier attempt remains charged and later recheck cannot dispatch at the cap
+ok 41 - failed saved-route supplier attempt remains charged and later recheck cannot dispatch at the cap
+  ---
+  duration_ms: 98.304375
+  type: 'test'
+  ...
+# Subtest: real saved-route dispatch records UTC counters and private HMAC fairness without raw client, places, coordinates or supplier key
+ok 42 - real saved-route dispatch records UTC counters and private HMAC fairness without raw client, places, coordinates or supplier key
+  ---
+  duration_ms: 90.063959
+  type: 'test'
+  ...
+# Subtest: configured OSRM saved-route recheck still dispatches with zero paid caps; it is outside the paid catalog ledger
+ok 43 - configured OSRM saved-route recheck still dispatches with zero paid caps; it is outside the paid catalog ledger
+  ---
+  duration_ms: 55.21925
+  type: 'test'
+  ...
+# Subtest: saved-point production recheck refuses an old version1 ledger without migrating or dispatching
+ok 44 - saved-point production recheck refuses an old version1 ledger without migrating or dispatching
+  ---
+  duration_ms: 30.009416
+  type: 'test'
+  ...
+1..44
+# tests 44
+# suites 0
+# pass 44
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6626.956167

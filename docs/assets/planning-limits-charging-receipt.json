@@ -1,0 +1,58 @@
+{
+  "status": "pass",
+  "scope": "Default charging allowance2to4 only; one cold corridor3staticqueries+1sharednationalfeed",
+  "checks": {
+    "red": {
+      "exitCode": 1,
+      "passed": 1,
+      "failed": 2
+    },
+    "green": {
+      "exitCode": 0,
+      "passed": 3,
+      "failed": 0
+    },
+    "integration": {
+      "exitCode": 0,
+      "passed": 76,
+      "failed": 0,
+      "files": [
+        "tests/planning-charging-corridor.test.mjs",
+        "tests/planning-operations.test.mjs",
+        "tests/planning-provider-admission.test.mjs",
+        "tests/charging-corridor.test.mjs",
+        "tests/charging-corridor-http.test.mjs"
+      ]
+    },
+    "projectTypecheck": {
+      "exitCode": 0
+    },
+    "scopedDiffCheck": {
+      "exitCode": 0
+    }
+  },
+  "proof": [
+    "Actual default operation admissions coupled to real static/dynamic adapters and actual corridor with synthetic Response bodies",
+    "Cold attempts static,dynamic,static,static; spent4 pending0 remaining0",
+    "Entire cached repeat ready with no more attempts; fifthcold query typed429 before fetch",
+    "Explicitcharging2 reproduces refusalon thirdcold dispatch and no corridor publication",
+    "Disablednationalfeed requires3static and keeps occupancyunknown"
+  ],
+  "hashes": {
+    "server/planning-operations.mjs": "b57a9ae9e9b3730f0b655691017582dc1cc05c57dfe862eb5c91dcc85cef3843",
+    "tests/planning-charging-corridor.test.mjs": "b9f129e3b911d1bf0d2bc0e3cb19cdcd406dacec2000a8974ab2d3fa9ce3e5c6",
+    "server/charging.mjs": "a14a50ac7ce9cd99f00a9e5028dd4acd05b17d31bd7845db14bc8643915d8090",
+    "server/charging-corridor.mjs": "91a1a934d46181bfff697a1b64477a08cdf088dcd97c04c831f692c7f8b80417",
+    "server/request-lifetime.mjs": "aad055e458d5cd9f0dcedbfb1fb4cd7651879d2c6ec5a2ced241a9abff4749c7",
+    "work/planning-charging/red.log": "c6bb6d29dac1917c4a4b757a1673fa4e1647b967aac31fba628af74329cdeb37",
+    "work/planning-charging/green.log": "b30885329c825f96d9ebf00be2037a532df77832961a11e49e0006ed32fe7c1d",
+    "work/planning-charging/integration.log": "329eaf8b4ff2b3784c21ec78086bb7fba3c34d4e5e6f2926beb71dec38629f92",
+    "work/planning-charging/typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "boundaries": [
+    "No external HTTP",
+    "Fakewall pacing retainsactual1secondproviderpolicy; no wait bypass in runtime",
+    "No browser/GPS/production acceptance",
+    "No other default caps changed"
+  ]
+}

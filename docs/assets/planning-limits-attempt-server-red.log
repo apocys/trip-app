@@ -1,0 +1,223 @@
+TAP version 13
+# Subtest: same active binding returns the original opaque context and spent allowance across phases
+ok 1 - same active binding returns the original opaque context and spent allowance across phases
+  ---
+  duration_ms: 2.333
+  type: 'test'
+  ...
+# Subtest: immutable detached inputs and returned snapshots cannot alter bindings or limits
+ok 2 - immutable detached inputs and returned snapshots cannot alter bindings or limits
+  ---
+  duration_ms: 0.390208
+  type: 'test'
+  ...
+# Subtest: fixed monotonic deadline survives new phases and backward UTC movement
+ok 3 - fixed monotonic deadline survives new phases and backward UTC movement
+  ---
+  duration_ms: 0.186458
+  type: 'test'
+  ...
+# Subtest: original UTC source expiry cannot be renewed by a new begin or descendant
+ok 4 - original UTC source expiry cannot be renewed by a new begin or descendant
+  ---
+  duration_ms: 0.118375
+  type: 'test'
+  ...
+# Subtest: unknown, malformed, duplicate-root and wrong-principal authority fail closed
+ok 5 - unknown, malformed, duplicate-root and wrong-principal authority fail closed
+  ---
+  duration_ms: 0.162834
+  type: 'test'
+  ...
+# Subtest: concurrent pending permits cannot oversubscribe, failed uncommitted admission releases, committed spend never refunds
+ok 6 - concurrent pending permits cannot oversubscribe, failed uncommitted admission releases, committed spend never refunds
+  ---
+  duration_ms: 0.199959
+  type: 'test'
+  ...
+# Subtest: durable reservation committed during expiry stays spent and cannot refund its permit
+ok 7 - durable reservation committed during expiry stays spent and cannot refund its permit
+  ---
+  duration_ms: 0.225375
+  type: 'test'
+  ...
+# Subtest: undeclared provider names and client-supplied limits cannot acquire allowances
+ok 8 - undeclared provider names and client-supplied limits cannot acquire allowances
+  ---
+  duration_ms: 0.165917
+  type: 'test'
+  ...
+# Subtest: trusted observed points authorize inserted roads while endpoints and original waypoint order stay bound
+ok 9 - trusted observed points authorize inserted roads while endpoints and original waypoint order stay bound
+  ---
+  duration_ms: 0.85325
+  type: 'test'
+  ...
+# Subtest: observations never trust echoed request/context/source geometry or unavailable rows
+ok 10 - observations never trust echoed request/context/source geometry or unavailable rows
+  ---
+  duration_ms: 0.438791
+  type: 'test'
+  ...
+# Subtest: fuel lon/lat and charging coordinates are admitted only from explicit station response rows
+ok 11 - fuel lon/lat and charging coordinates are admitted only from explicit station response rows
+  ---
+  duration_ms: 0.300208
+  type: 'test'
+  ...
+# Subtest: root and authorized descendants share one bounded family, no returned copy can widen it
+ok 12 - root and authorized descendants share one bounded family, no returned copy can widen it
+  ---
+  duration_ms: 0.764667
+  type: 'test'
+  ...
+# Subtest: binding checks compare canonical partial fields and reject changed declarations
+ok 13 - binding checks compare canonical partial fields and reject changed declarations
+  ---
+  duration_ms: 0.112833
+  type: 'test'
+  ...
+# Subtest: active capacity never evicts existing authority and changed bindings cannot reset one context
+ok 14 - active capacity never evicts existing authority and changed bindings cannot reset one context
+  ---
+  duration_ms: 0.154834
+  type: 'test'
+  ...
+# Subtest: bounded bindings reject deep, oversized, sparse and non-JSON authority before issuance
+ok 15 - bounded bindings reject deep, oversized, sparse and non-JSON authority before issuance
+  ---
+  duration_ms: 0.133625
+  type: 'test'
+  ...
+# Subtest: real idle expiry aborts the shared operation signal without requiring another request
+ok 16 - real idle expiry aborts the shared operation signal without requiring another request
+  ---
+  duration_ms: 51.737875
+  type: 'test'
+  ...
+# Subtest: explicit partial corridor rows and partial energy station rows authorize only successful observed points
+ok 17 - explicit partial corridor rows and partial energy station rows authorize only successful observed points
+  ---
+  duration_ms: 0.434292
+  type: 'test'
+  ...
+# Subtest: observed point expiry cannot be renewed through a later observation or child road
+ok 18 - observed point expiry cannot be renewed through a later observation or child road
+  ---
+  duration_ms: 0.217875
+  type: 'test'
+  ...
+# Subtest: original ordered waypoints cannot be rearranged even after observation registers those coordinates
+ok 19 - original ordered waypoints cannot be rearranged even after observation registers those coordinates
+  ---
+  duration_ms: 0.117417
+  type: 'test'
+  ...
+# Subtest: observation capacity rejects the entire new batch and retains earlier trusted points
+ok 20 - observation capacity rejects the entire new batch and retains earlier trusted points
+  ---
+  duration_ms: 0.302584
+  type: 'test'
+  ...
+# Subtest: a backward monotonic clock invalidates rather than extends an operation
+ok 21 - a backward monotonic clock invalidates rather than extends an operation
+  ---
+  duration_ms: 0.079917
+  type: 'test'
+  ...
+# Subtest: registry disposal aborts signals without refunding a committed permit
+ok 22 - registry disposal aborts signals without refunding a committed permit
+  ---
+  duration_ms: 0.119625
+  type: 'test'
+  ...
+# Subtest: four sequential retired contexts release active capacity while authentic retirement is idempotent
+ok 23 - four sequential retired contexts release active capacity while authentic retirement is idempotent
+  ---
+  duration_ms: 0.318208
+  type: 'test'
+  ...
+# Subtest: resuming the same identity rotates token while preserving counts deadline and revoked old handles
+ok 24 - resuming the same identity rotates token while preserving counts deadline and revoked old handles
+  ---
+  duration_ms: 0.33275
+  type: 'test'
+  ...
+# Subtest: delayed retirement of an old token cannot abort a resumed identical search
+ok 25 - delayed retirement of an old token cannot abort a resumed identical search
+  ---
+  duration_ms: 0.157875
+  type: 'test'
+  ...
+# Subtest: distinct deliberate attempt nonces separate active tokens without resetting family spend or deadline
+not ok 26 - distinct deliberate attempt nonces separate active tokens without resetting family spend or deadline
+  ---
+  duration_ms: 0.107667
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-operations.test.mjs:86:1'
+  failureType: 'testCodeFailure'
+  error: 'Start a current trip search.'
+  code: 'PLANNING_OPERATION'
+  name: 'PlanningLimitError'
+  stack: |-
+    invalid (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/server/planning-operations.mjs:10:26)
+    Object.begin (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/server/planning-operations.mjs:74:221)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-operations.test.mjs:87:184)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: attempt nonce is optional validated transport identity and never substitutes for a root
+ok 27 - attempt nonce is optional validated transport identity and never substitutes for a root
+  ---
+  duration_ms: 0.189667
+  type: 'test'
+  ...
+# Subtest: changed bindings on the same validated root share spent pending allowances and the original deadline
+ok 28 - changed bindings on the same validated root share spent pending allowances and the original deadline
+  ---
+  duration_ms: 0.139291
+  type: 'test'
+  ...
+# Subtest: expired families cannot reset their deadline through unchanged or changed bindings
+ok 29 - expired families cannot reset their deadline through unchanged or changed bindings
+  ---
+  duration_ms: 0.147
+  type: 'test'
+  ...
+# Subtest: retirement holds active capacity until actual tracked supplier drain settles
+ok 30 - retirement holds active capacity until actual tracked supplier drain settles
+  ---
+  duration_ms: 0.196083
+  type: 'test'
+  ...
+# Subtest: bounded retained contexts never evict or reset an unexpired identity
+ok 31 - bounded retained contexts never evict or reset an unexpired identity
+  ---
+  duration_ms: 0.260542
+  type: 'test'
+  ...
+# Subtest: source-expired tombstones remain retained until tracked drain settles
+ok 32 - source-expired tombstones remain retained until tracked drain settles
+  ---
+  duration_ms: 0.216667
+  type: 'test'
+  ...
+# Subtest: road preflight rejects a full shared family before a global ticket can be registered
+ok 33 - road preflight rejects a full shared family before a global ticket can be registered
+  ---
+  duration_ms: 0.875125
+  type: 'test'
+  ...
+1..33
+# tests 33
+# suites 0
+# pass 32
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 101.895084

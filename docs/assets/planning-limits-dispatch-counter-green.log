@@ -1,0 +1,365 @@
+TAP version 13
+# Subtest: fuel: pre-aborted or invalid evidence cannot dispatch discovery
+ok 1 - fuel: pre-aborted or invalid evidence cannot dispatch discovery
+  ---
+  duration_ms: 0.897875
+  type: 'test'
+  ...
+# Subtest: fuel: cancelling one coalesced consumer preserves the active consumer
+ok 2 - fuel: cancelling one coalesced consumer preserves the active consumer
+  ---
+  duration_ms: 11.865041
+  type: 'test'
+  ...
+# Subtest: fuel: all-cancelled late supplier responses are drained without cache publication
+ok 3 - fuel: all-cancelled late supplier responses are drained without cache publication
+  ---
+  duration_ms: 1.2205
+  type: 'test'
+  ...
+# Subtest: charging: pre-aborted or invalid evidence cannot dispatch discovery
+ok 4 - charging: pre-aborted or invalid evidence cannot dispatch discovery
+  ---
+  duration_ms: 0.223959
+  type: 'test'
+  ...
+# Subtest: charging: cancelling one coalesced consumer preserves the active consumer
+ok 5 - charging: cancelling one coalesced consumer preserves the active consumer
+  ---
+  duration_ms: 1.415167
+  type: 'test'
+  ...
+# Subtest: charging: all-cancelled late supplier responses are drained without cache publication
+ok 6 - charging: all-cancelled late supplier responses are drained without cache publication
+  ---
+  duration_ms: 0.677792
+  type: 'test'
+  ...
+# Subtest: restaurant: pre-aborted or invalid evidence cannot dispatch discovery
+ok 7 - restaurant: pre-aborted or invalid evidence cannot dispatch discovery
+  ---
+  duration_ms: 2.243583
+  type: 'test'
+  ...
+# Subtest: restaurant: cancelling one coalesced consumer preserves the active consumer
+ok 8 - restaurant: cancelling one coalesced consumer preserves the active consumer
+  ---
+  duration_ms: 1.837125
+  type: 'test'
+  ...
+# Subtest: restaurant: all-cancelled late supplier responses are drained without cache publication
+ok 9 - restaurant: all-cancelled late supplier responses are drained without cache publication
+  ---
+  duration_ms: 0.57525
+  type: 'test'
+  ...
+# Subtest: restaurant: cancellation during persistent reservation spends it but cannot start fetch
+ok 10 - restaurant: cancellation during persistent reservation spends it but cannot start fetch
+  ---
+  duration_ms: 1.048583
+  type: 'test'
+  ...
+# Subtest: dynamic charging: independent searches share a national feed while one cancels
+ok 11 - dynamic charging: independent searches share a national feed while one cancels
+  ---
+  duration_ms: 1.092458
+  type: 'test'
+  ...
+# Subtest: fuel: a supplier reply rechecks each consumer's evidence without poisoning other consumers
+ok 12 - fuel: a supplier reply rechecks each consumer's evidence without poisoning other consumers
+  ---
+  duration_ms: 0.625208
+  type: 'test'
+  ...
+# Subtest: fuel: cancellation interrupts a stalled response body and cannot cache its fragments
+ok 13 - fuel: cancellation interrupts a stalled response body and cannot cache its fragments
+  ---
+  duration_ms: 0.618209
+  type: 'test'
+  ...
+# Subtest: charging: a supplier reply rechecks each consumer's evidence without poisoning other consumers
+ok 14 - charging: a supplier reply rechecks each consumer's evidence without poisoning other consumers
+  ---
+  duration_ms: 0.669792
+  type: 'test'
+  ...
+# Subtest: charging: cancellation interrupts a stalled response body and cannot cache its fragments
+ok 15 - charging: cancellation interrupts a stalled response body and cannot cache its fragments
+  ---
+  duration_ms: 0.389125
+  type: 'test'
+  ...
+# Subtest: restaurant: a supplier reply rechecks each consumer's evidence without poisoning other consumers
+ok 16 - restaurant: a supplier reply rechecks each consumer's evidence without poisoning other consumers
+  ---
+  duration_ms: 0.483041
+  type: 'test'
+  ...
+# Subtest: restaurant: cancellation interrupts a stalled response body and cannot cache its fragments
+ok 17 - restaurant: cancellation interrupts a stalled response body and cannot cache its fragments
+  ---
+  duration_ms: 0.320959
+  type: 'test'
+  ...
+# Subtest: dynamic charging: abandoning the last consumer cancels a late CSV and cannot refill national cache
+ok 18 - dynamic charging: abandoning the last consumer cancels a late CSV and cannot refill national cache
+  ---
+  duration_ms: 0.53825
+  type: 'test'
+  ...
+# Subtest: charging: same-turn distinct searches cannot bypass supplier pacing
+ok 19 - charging: same-turn distinct searches cannot bypass supplier pacing
+  ---
+  duration_ms: 0.760041
+  type: 'test'
+  ...
+# Subtest: cold provider attempts enforce planning admission; permitted cache hits need no fresh attempt
+    # Subtest: fuel
+    ok 1 - fuel
+      ---
+      duration_ms: 10.782083
+      type: 'test'
+      ...
+    # Subtest: charging
+    ok 2 - charging
+      ---
+      duration_ms: 0.870542
+      type: 'test'
+      ...
+    # Subtest: restaurants
+    ok 3 - restaurants
+      ---
+      duration_ms: 3.936625
+      type: 'test'
+      ...
+    # Subtest: geocoding
+    ok 4 - geocoding
+      ---
+      duration_ms: 1.062584
+      type: 'test'
+      ...
+    # Subtest: OSRM routing
+    ok 5 - OSRM routing
+      ---
+      duration_ms: 0.716958
+      type: 'test'
+      ...
+    # Subtest: tolls
+    ok 6 - tolls
+      ---
+      duration_ms: 0.765084
+      type: 'test'
+      ...
+    # Subtest: hotels
+    ok 7 - hotels
+      ---
+      duration_ms: 8.850375
+      type: 'test'
+      ...
+    1..7
+ok 20 - cold provider attempts enforce planning admission; permitted cache hits need no fresh attempt
+  ---
+  duration_ms: 27.564167
+  type: 'test'
+  ...
+# Subtest: an exhausted subscriber cannot poison an eligible shared cold toll request
+ok 21 - an exhausted subscriber cannot poison an eligible shared cold toll request
+  ---
+  duration_ms: 0.533291
+  type: 'test'
+  ...
+# Subtest: failed cold reference fetch remains spent and does not publish a cache hit
+ok 22 - failed cold reference fetch remains spent and does not publish a cache hit
+  ---
+  duration_ms: 0.986167
+  type: 'test'
+  ...
+# Subtest: denied restaurant admission preserves the source attempt allowance for eligible work
+ok 23 - denied restaurant admission preserves the source attempt allowance for eligible work
+  ---
+  duration_ms: 0.888125
+  type: 'test'
+  ...
+# Subtest: national charging feed enforces its own cold admission and preserves a typed refusal
+ok 24 - national charging feed enforces its own cold admission and preserves a typed refusal
+  ---
+  duration_ms: 0.66525
+  type: 'test'
+  ...
+# Subtest: charging discovery cannot hide national-feed allowance exhaustion as an availability outage
+ok 25 - charging discovery cannot hide national-feed allowance exhaustion as an availability outage
+  ---
+  duration_ms: 0.380166
+  type: 'test'
+  ...
+# Subtest: restaurant orchestration retains allowance and principal and cannot downgrade typed supplier limits
+ok 26 - restaurant orchestration retains allowance and principal and cannot downgrade typed supplier limits
+  ---
+  duration_ms: 0.5095
+  type: 'test'
+  ...
+# Subtest: fuel orchestration retains allowance and principal and cannot downgrade typed supplier limits
+ok 27 - fuel orchestration retains allowance and principal and cannot downgrade typed supplier limits
+  ---
+  duration_ms: 0.459875
+  type: 'test'
+  ...
+# Subtest: charging orchestration retains allowance and principal and cannot downgrade typed supplier limits
+ok 28 - charging orchestration retains allowance and principal and cannot downgrade typed supplier limits
+  ---
+  duration_ms: 0.391959
+  type: 'test'
+  ...
+# Subtest: stay orchestration retains allowance and principal and cannot downgrade typed supplier limits
+ok 29 - stay orchestration retains allowance and principal and cannot downgrade typed supplier limits
+  ---
+  duration_ms: 0.442208
+  type: 'test'
+  ...
+# Subtest: break orchestration retains allowance and principal and cannot downgrade typed supplier limits
+ok 30 - break orchestration retains allowance and principal and cannot downgrade typed supplier limits
+  ---
+  duration_ms: 0.14525
+  type: 'test'
+  ...
+# Subtest: meal orchestration retains allowance and principal and cannot downgrade typed supplier limits
+ok 31 - meal orchestration retains allowance and principal and cannot downgrade typed supplier limits
+  ---
+  duration_ms: 0.273833
+  type: 'test'
+  ...
+# Subtest: meal corridor retains the incoming typed deadline through its local cancellation signal
+ok 32 - meal corridor retains the incoming typed deadline through its local cancellation signal
+  ---
+  duration_ms: 0.220167
+  type: 'test'
+  ...
+# Subtest: typed planning reasons survive signal cancellation and allowance authority is checked
+ok 33 - typed planning reasons survive signal cancellation and allowance authority is checked
+  ---
+  duration_ms: 0.919375
+  type: 'test'
+  ...
+# Subtest: owned monotonic deadline expires without relying on wall clock and preserves physical drain
+ok 34 - owned monotonic deadline expires without relying on wall clock and preserves physical drain
+  ---
+  duration_ms: 2.563875
+  type: 'test'
+  ...
+# Subtest: real deadline bounds a never-cooperative promise and dispose keeps an external typed reason
+ok 35 - real deadline bounds a never-cooperative promise and dispose keeps an external typed reason
+  ---
+  duration_ms: 21.931
+  type: 'test'
+  ...
+# Subtest: short deadline subscriber expires without cancelling surviving shared supplier or double charging
+ok 36 - short deadline subscriber expires without cancelling surviving shared supplier or double charging
+  ---
+  duration_ms: 22.303208
+  type: 'test'
+  ...
+# Subtest: exhausted first subscriber settles alone while eligible survivor owns one permit and budget principal
+ok 37 - exhausted first subscriber settles alone while eligible survivor owns one permit and budget principal
+  ---
+  duration_ms: 0.281125
+  type: 'test'
+  ...
+# Subtest: global denial releases plan permit with no plan charge and no phantom fetch
+ok 38 - global denial releases plan permit with no plan charge and no phantom fetch
+  ---
+  duration_ms: 0.09875
+  type: 'test'
+  ...
+# Subtest: reservation finishing after all deadlines remains charged and occupies capacity until physically drained
+ok 39 - reservation finishing after all deadlines remains charged and occupies capacity until physically drained
+  ---
+  duration_ms: 22.867334
+  type: 'test'
+  ...
+# Subtest: paid captured owner expiry during reservation does not couple a live shared subscriber or charge twice
+ok 40 - paid captured owner expiry during reservation does not couple a live shared subscriber or charge twice
+  ---
+  duration_ms: 21.228375
+  type: 'test'
+  ...
+# Subtest: every exhausted subscriber receives typed allowance and no global reservation starts
+ok 41 - every exhausted subscriber receives typed allowance and no global reservation starts
+  ---
+  duration_ms: 0.400334
+  type: 'test'
+  ...
+# Subtest: legacy caller without allowance still uses admission and exactly one cold reservation
+ok 42 - legacy caller without allowance still uses admission and exactly one cold reservation
+  ---
+  duration_ms: 0.355542
+  type: 'test'
+  ...
+# Subtest: pre-aborted and invalid deadline lifetimes retain typed status without supplier work
+ok 43 - pre-aborted and invalid deadline lifetimes retain typed status without supplier work
+  ---
+  duration_ms: 0.237667
+  type: 'test'
+  ...
+# Subtest: lost monotonic authority fails closed instead of extending a planning deadline
+ok 44 - lost monotonic authority fails closed instead of extending a planning deadline
+  ---
+  duration_ms: 0.096041
+  type: 'test'
+  ...
+# Subtest: synchronous or asynchronous budget errors release an unspent permit
+ok 45 - synchronous or asynchronous budget errors release an unspent permit
+  ---
+  duration_ms: 0.664625
+  type: 'test'
+  ...
+# Subtest: all callers expire while a reservation declines later: pending capacity drains without spend
+ok 46 - all callers expire while a reservation declines later: pending capacity drains without spend
+  ---
+  duration_ms: 22.051917
+  type: 'test'
+  ...
+# Subtest: request-owned late response cancellation itself remains physically draining
+ok 47 - request-owned late response cancellation itself remains physically draining
+  ---
+  duration_ms: 33.566458
+  type: 'test'
+  ...
+# Subtest: typed authority lost just before cold admission settles only that owner
+ok 48 - typed authority lost just before cold admission settles only that owner
+  ---
+  duration_ms: 0.193209
+  type: 'test'
+  ...
+# Subtest: every subscriber tracks the identical physical drain promise without delaying cancellation or survivor delivery
+ok 49 - every subscriber tracks the identical physical drain promise without delaying cancellation or survivor delivery
+  ---
+  duration_ms: 0.524083
+  type: 'test'
+  ...
+# Subtest: logical timeout leaves operation drain unresolved until a non-abortable physical supplier settles
+ok 50 - logical timeout leaves operation drain unresolved until a non-abortable physical supplier settles
+  ---
+  duration_ms: 22.537209
+  type: 'test'
+  ...
+# Subtest: joiners receive the original drain identity so an operation can deduplicate repeated tracking
+ok 51 - joiners receive the original drain identity so an operation can deduplicate repeated tracking
+  ---
+  duration_ms: 0.359125
+  type: 'test'
+  ...
+# Subtest: a rejected drain tracker cannot leave a phantom subscriber or cancel a valid joiner
+ok 52 - a rejected drain tracker cannot leave a phantom subscriber or cancel a valid joiner
+  ---
+  duration_ms: 0.373416
+  type: 'test'
+  ...
+1..52
+# tests 59
+# suites 0
+# pass 59
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 210.406375

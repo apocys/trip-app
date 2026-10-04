@@ -1,0 +1,510 @@
+{
+  "status": "pass",
+  "checkedAt": "2026-10-04T17:31:21.486Z",
+  "scope": "TEST ONLY synthetic suppliers through real served private routing, mealcorridors and basicassessment. Same-day source-shortlist drafts; no live booking, availability, traffic, physical GPS, native app reception or costoptimality proof.",
+  "checks": [
+    {
+      "name": "start EN/FR320/390 layouts",
+      "result": "pass",
+      "evidence": "Icons, human addresses and44px actions fit small touchscreens; tokens and raw coordinates absent."
+    },
+    {
+      "name": "One action builds three complete same-day meal drafts and one private comparison",
+      "result": "pass",
+      "evidence": "No advanced model inputs or collector selections. Final provider routes, original dated30min lunch purposes and basic source-bound assessment; energy/tolls/fullcash unknown."
+    },
+    {
+      "name": "results EN/FR320/390 layouts",
+      "result": "pass",
+      "evidence": "Icons, human addresses and44px actions fit small touchscreens; tokens and raw coordinates absent."
+    },
+    {
+      "name": "Only the separately reviewed candidate applies, with no extra provider work",
+      "result": "pass",
+      "evidence": "Per-candidate reported-location acknowledgement is reversible and isolated; selected complete road+plannedmeal+duration persist, unknown expenses remainnull and no review authority is saved."
+    },
+    {
+      "name": "Applied draft is ready for Google Maps, Waze and Organic Maps handoff",
+      "result": "pass",
+      "evidence": "Actual navigation dialog includes the generated mealwaypoint and externalproviderlinks. External app reception/driving/GPS not tested."
+    },
+    {
+      "name": "Cancel generated route revokes late delivery",
+      "result": "pass",
+      "evidence": "An actual held final route cannot trigger later proposals, assessment or application after cancellation/context change."
+    },
+    {
+      "name": "Edited departure revokes generated routes",
+      "result": "pass",
+      "evidence": "An actual held final route cannot trigger later proposals, assessment or application after cancellation/context change."
+    },
+    {
+      "name": "Offline revokes generated routes",
+      "result": "pass",
+      "evidence": "An actual held final route cannot trigger later proposals, assessment or application after cancellation/context change."
+    },
+    {
+      "name": "Incomplete meal source coverage cannot masquerade as a complete draft",
+      "result": "pass",
+      "evidence": "Failed required source sample produces no final road, assessment or appliedstop. Successful manual food choices remain reviewable."
+    },
+    {
+      "name": "Missing departure clock prevents Easy generation before provider work",
+      "result": "pass",
+      "evidence": "No meal position guessed; existing Checktiming repair remains available."
+    },
+    {
+      "name": "Trip outside meal windows retains its unchanged road",
+      "result": "pass",
+      "evidence": "No forced restaurant, sourcequery, duplicate road or acknowledgement; one honest basic assessment with unknown fullcost."
+    },
+    {
+      "name": "Final rerouted meal clocks govern application",
+      "result": "pass",
+      "evidence": "A source-window location is no timing guarantee: changed finalroad arrivesoutsideoriginal lunch; all3 Apply buttons staydisabled evenafterreview."
+    },
+    {
+      "name": "Trips needing new stays require declared departures before generation",
+      "result": "pass",
+      "evidence": "A road requiring a new stay retains source search and advanced tools; blank nightly departure prevents provider work."
+    }
+  ],
+  "screenshots": [
+    "easy-drafts-start-en-320.png",
+    "easy-drafts-start-en-390.png",
+    "easy-drafts-start-fr-320.png",
+    "easy-drafts-start-fr-390.png",
+    "easy-drafts-results-en-320.png",
+    "easy-drafts-results-en-390.png",
+    "easy-drafts-results-fr-320.png",
+    "easy-drafts-results-fr-390.png",
+    "easy-drafts-reviewed-fr-390.png"
+  ],
+  "touchChecks": [
+    {
+      "stage": "start",
+      "language": "en",
+      "width": 320,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "stage": "start",
+      "language": "en",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "stage": "start",
+      "language": "en",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "stage": "start",
+      "language": "en",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "stage": "start",
+      "language": "en",
+      "width": 390,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "stage": "start",
+      "language": "en",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    },
+    {
+      "stage": "start",
+      "language": "en",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    },
+    {
+      "stage": "start",
+      "language": "en",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    },
+    {
+      "stage": "start",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "stage": "start",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "stage": "start",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "stage": "start",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "stage": "start",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "stage": "start",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    },
+    {
+      "stage": "start",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    },
+    {
+      "stage": "start",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "en",
+      "width": 320,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "en",
+      "width": 320,
+      "widthPx": 238,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "en",
+      "width": 320,
+      "widthPx": 238,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "en",
+      "width": 320,
+      "widthPx": 238,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "en",
+      "width": 320,
+      "widthPx": 238,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "en",
+      "width": 320,
+      "widthPx": 238,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "en",
+      "width": 320,
+      "widthPx": 238,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "en",
+      "width": 320,
+      "widthPx": 124,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "en",
+      "width": 320,
+      "widthPx": 124,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "en",
+      "width": 390,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "en",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "en",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "en",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "en",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "en",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "en",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "en",
+      "width": 390,
+      "widthPx": 159,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "en",
+      "width": 390,
+      "widthPx": 159,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 238,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 238,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 238,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 238,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 238,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 238,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 124,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 124,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 159,
+      "heightPx": 44
+    },
+    {
+      "stage": "results",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 159,
+      "heightPx": 44
+    }
+  ],
+  "counts": {
+    "roads": 18,
+    "restaurants": 18,
+    "fuel": 3,
+    "hotels": 0,
+    "charging": 0,
+    "evQuotes": 0,
+    "comparison": 3,
+    "advanced": 0
+  },
+  "gps": 0,
+  "errors": [],
+  "sourceHashes": {
+    "public/planning-operation-request.mjs": "512c6da61d795c3b427b484b09b37b6834d99b136d90e6818b9d3a1516b9885e",
+    "server/planning-operations.mjs": "b57a9ae9e9b3730f0b655691017582dc1cc05c57dfe862eb5c91dcc85cef3843",
+    "server/request-lifetime.mjs": "aad055e458d5cd9f0dcedbfb1fb4cd7651879d2c6ec5a2ced241a9abff4749c7",
+    "server/provider-budget.mjs": "0a5a26b22247c365a7b74ef95632f61ef2d7ddb567d46a280cf58f6573fc46ae",
+    "scripts/browser-navigation.mjs": "bd48966b358a7295ffe2f0e63c254c24153ef82d09b6287b07dae450de19e27b",
+    "public/app.js": "295c7858a6ad549a58e4664ab3395bb6cebe25e37acc9ec92d051a634a8524f3",
+    "public/sw.js": "7a5c45509d18a2185a72689ea9d86464810452ad647babece5b56c7d98c52f26",
+    "public/easy-trip-drafts.mjs": "300cb288494cf7b5aec80b413df019187a3c597eadbc9e286684f7a1de6d7804",
+    "public/trip-source-preparation-ui.mjs": "b5414d72aaee9c64f4e1ae3aa749dd18d6d87592a91b43e4fecbef4034eac91e",
+    "public/trip-source-preparation-i18n.mjs": "387f2ca1eb97369e1bece1cd50671ec0cb35c8bb0a4901093a7301636591053d",
+    "public/trip-source-preparation.css": "c78f012ff279a2db5a95a1766c64a3da3cfb7c9a59c3008912a1f4de9b502795",
+    "public/meal-source-preparation.mjs": "cf86f327656e992a0e6bc17f546faf835f390b48c9a553f01c1139af9d1b410a",
+    "public/meal-road-search.mjs": "ab79741b56c6768366e1b6ea4c8bb1fd2fc895499a0b760eb8ba5f97d28f0140",
+    "public/trip-meals.mjs": "d600ecf5482a73072e7fcda8e5a63884ed1ae7ff6e743eaa569d766f282caf6b",
+    "public/trip-schedule.mjs": "7f2db3ca27e1405a12a9ab85a69a646743c5d2b606cbf8bd14008e9d5761d1c7",
+    "public/itinerary-comparison-ui.mjs": "2772b696e0b489683458d41d30a2f82df20894964776278b627d361d8de77058",
+    "server/app.mjs": "1487e7d65378922afe582eaa222e3b4d92505e7be3571dd7ed7954bea58dae6d",
+    "server/itinerary-comparison.mjs": "3bdc0e801948093f63965c6568066e2730a3940f53213bd657483ee02a93b0fe",
+    "server/meal-corridor.mjs": "8735d4d31d8da4e7e32a65c625d7f312e744f5038902e5406b7793d2f727ad55",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "0bc92c358ffed86243307551ada6d4a422864c39093380288390ccb61219d6b3",
+    "scripts/easy-trip-drafts-browser-check.mjs": "8c59d4d0688fefac783a415f5da0af81dc6ebe0b0e554f1d4ef56dda538954df"
+  },
+  "verifiedSourceHashes": {
+    "public/planning-operation-request.mjs": "512c6da61d795c3b427b484b09b37b6834d99b136d90e6818b9d3a1516b9885e",
+    "server/planning-operations.mjs": "b57a9ae9e9b3730f0b655691017582dc1cc05c57dfe862eb5c91dcc85cef3843",
+    "server/request-lifetime.mjs": "aad055e458d5cd9f0dcedbfb1fb4cd7651879d2c6ec5a2ced241a9abff4749c7",
+    "server/provider-budget.mjs": "0a5a26b22247c365a7b74ef95632f61ef2d7ddb567d46a280cf58f6573fc46ae",
+    "scripts/browser-navigation.mjs": "bd48966b358a7295ffe2f0e63c254c24153ef82d09b6287b07dae450de19e27b",
+    "public/app.js": "295c7858a6ad549a58e4664ab3395bb6cebe25e37acc9ec92d051a634a8524f3",
+    "public/sw.js": "7a5c45509d18a2185a72689ea9d86464810452ad647babece5b56c7d98c52f26",
+    "public/easy-trip-drafts.mjs": "300cb288494cf7b5aec80b413df019187a3c597eadbc9e286684f7a1de6d7804",
+    "public/trip-source-preparation-ui.mjs": "b5414d72aaee9c64f4e1ae3aa749dd18d6d87592a91b43e4fecbef4034eac91e",
+    "public/trip-source-preparation-i18n.mjs": "387f2ca1eb97369e1bece1cd50671ec0cb35c8bb0a4901093a7301636591053d",
+    "public/trip-source-preparation.css": "c78f012ff279a2db5a95a1766c64a3da3cfb7c9a59c3008912a1f4de9b502795",
+    "public/meal-source-preparation.mjs": "cf86f327656e992a0e6bc17f546faf835f390b48c9a553f01c1139af9d1b410a",
+    "public/meal-road-search.mjs": "ab79741b56c6768366e1b6ea4c8bb1fd2fc895499a0b760eb8ba5f97d28f0140",
+    "public/trip-meals.mjs": "d600ecf5482a73072e7fcda8e5a63884ed1ae7ff6e743eaa569d766f282caf6b",
+    "public/trip-schedule.mjs": "7f2db3ca27e1405a12a9ab85a69a646743c5d2b606cbf8bd14008e9d5761d1c7",
+    "public/itinerary-comparison-ui.mjs": "2772b696e0b489683458d41d30a2f82df20894964776278b627d361d8de77058",
+    "server/app.mjs": "1487e7d65378922afe582eaa222e3b4d92505e7be3571dd7ed7954bea58dae6d",
+    "server/itinerary-comparison.mjs": "3bdc0e801948093f63965c6568066e2730a3940f53213bd657483ee02a93b0fe",
+    "server/meal-corridor.mjs": "8735d4d31d8da4e7e32a65c625d7f312e744f5038902e5406b7793d2f727ad55",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "0bc92c358ffed86243307551ada6d4a422864c39093380288390ccb61219d6b3",
+    "scripts/easy-trip-drafts-browser-check.mjs": "8c59d4d0688fefac783a415f5da0af81dc6ebe0b0e554f1d4ef56dda538954df"
+  },
+  "externalResourcesBlocked": [
+    "data.geopf.fr"
+  ]
+}

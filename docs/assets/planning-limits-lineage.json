@@ -1,0 +1,884 @@
+{
+  "schemaVersion": 1,
+  "sourceRevision": "6dca19d8defee50fde2f2d202296e306db4a749f",
+  "dirty": true,
+  "scope": "Planning search safeguards and integration repairs; exact final frozen runtime and local Caddy evidence. No production/live/signed/hosted acceptance.",
+  "nodeTests": {
+    "tests": 2540,
+    "pass": 2540,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "browserGroups": 425,
+  "browserSuites": 24,
+  "sourceFiles": 599,
+  "runtimeFiles": 232,
+  "shellAssets": 174,
+  "shellRelease": {
+    "schemaVersion": 1,
+    "assets": {
+      "/planning-operation-request.mjs": "512c6da61d795c3b427b484b09b37b6834d99b136d90e6818b9d3a1516b9885e",
+      "/planner-response.mjs": "910b6ec6425243f41c4ae96f29effe5da55fff24bfb9446a4b78597149ae443e",
+      "/navigation-stop-context.mjs": "6e7bc2b3e78c864460b840d64c3939b5215cc55509232a885a45a4ca35b1a10b",
+      "/sample-drafts.mjs": "afab7d1a342d53355d7757c610919329c3c3831da170c536e72a9ac6dc26e860",
+      "/navigation-progress.mjs": "a88c578f86c4f3a5cfb5cdc553b21531e0bd283873ae07a38dd2dd3067ab571b",
+      "/navigation-journey-ui.mjs": "e2ff2f736b2872a299067ec79162572c8fbd5671d0e2788053488bd40b476bd9",
+      "/navigation-journey.css": "bd0637cda1f25e0dabe7b506bb8e57751d6871b4ef2b2687fc90d2942bdef8b7",
+      "/trip-stop-change.mjs": "c3f23656e5d39cc5ecc433f4a4015daf9917ec290ac425a1efc9351d8a36d8cf",
+      "/trip-stop-change-ui.mjs": "66687479acb8477dfefe213224589b3dbe4791c8f1130382efd8a83bb7a8b4a0",
+      "/trip-recheck.mjs": "baea5e176e8988b49850b155a995d55050c2be092118fda1aeafa08f2f2dc0ad",
+      "/trip-recheck-ui.mjs": "98dd7e410f383bd20ac15e35f8a20b6b6b6d3f96d3a3b4a3320acb839b7272d7",
+      "/trip-stop-change.css": "b6b73ede98c68038744b37161d43a60b8627af9533d1e5742e4947fba9368bf3",
+      "/trip-timeline.mjs": "79e4c0f8c8fc9b3fbbb6ccc2fab4cc7327716c9cbe6dff1dca5265442634d5fe",
+      "/trip-timeline-ui.mjs": "e73897d89feedf6df0e46b7d534fc6163610e683beecf271d8b7538aa1167a14",
+      "/trip-timeline-i18n.mjs": "3072b95183b3efd4ff8e8768efdd0790f37974291189c3966b283fd25c657c93",
+      "/trip-timeline.css": "3f83550d41b5f7b57f77eccf9bed3f82781eed5dfa1b20011bb545e9443b3091",
+      "/guided-trip-flow.mjs": "833ee88fedcaf667d569b056cbcfc51df19129f46642064ab616a3eec99df0d3",
+      "/guided-trip-i18n.mjs": "ffa0281f94ff4c1dbe539324bcf63e5a5f5cda79255b9207c312d6fd7622ede1",
+      "/ev-session-clock.mjs": "d08bd3a8fba69db923d04e53a8c355865d66254facbcac12893d9922549b22a0",
+      "/ev-arrival-preview.mjs": "88cb555694b2be95b07f88b6d37df44c319d61967ce4baecbceca63d5d11139e",
+      "/mobile-field-focus.mjs": "1ca2a4ad769000ee811633587debef97832ca99745c795f5dba44bd561de41f0",
+      "/app-updates.mjs": "db8a5eb80a34859e9a98e4024128dd844a06b46011792616ddd434c8da52a966",
+      "/easy-fuel-drafts.mjs": "335555eafc7fdc424dd6eec2e9060d800b1cd4568ff3eca02c77365d2b7bd561",
+      "/easy-ev-drafts.mjs": "a1f71b356320067d01b30172f9ada5db670f3b392813861e6d4ca43be3b0e4d5",
+      "/easy-ev-trip-drafts.mjs": "cae69be60a430239963f755a7e3c5c42c8903cceb35a27344a7bf524f2c19cdb",
+      "/easy-joint-drafts.mjs": "c9eef8e33190be6eaf85ab5ce84bcd78c6a58c0812947e234dfd410de936a853",
+      "/easy-venue-sources.mjs": "b76fe3a1b741ef49eb15fb00c1de7614f713abed81685b5cdc35de0e81b8b940",
+      "/google-venue-link.mjs": "94ce3cb70a6b8f9d62fc9f7de052d6e96c4809283d2bf8b4d0f2dfa2ee26be15",
+      "/google-venue-details-ui.mjs": "aeecbd947a72ded27b5b891f3db5d0b2b3ca02349786ac7cf8311ea6b3e9dde2",
+      "/google-venue-details-i18n.mjs": "d9ff2875d4985e152e441a492aea032c95fae8fb97818c19ed5483938fb44c24",
+      "/google-venue-details.css": "99d23e38f2cecb433c159c2dfb54233637c963cec6a525672bb090c3571fda5a",
+      "/google-venue-frame.js": "6908307f2d30f27847dca1aae0a525419016b1d6c3ac67301964c16705f9a61a",
+      "/trip-interface-ui.mjs": "3db3e7b028cbf8c141713647330d6c270eed836fe9ba08f7c504a1b3f5585257",
+      "/trip-interface-i18n.mjs": "0ccb2dc1d5317b41040b66bbcc94c13ff8b1ed38267162a8584cc294687c898a",
+      "/trip-interface.css": "073779b6738a21ab15b943f50ac03820b1cfc3dbb3f7a35ee9f81acbb744d175",
+      "/easy-hotel-drafts.mjs": "a4531e3346028de1fd06c256bed7de739fc3e1fdfb72c6318dcd75540dd8c1f5",
+      "/easy-trip-drafts.mjs": "300cb288494cf7b5aec80b413df019187a3c597eadbc9e286684f7a1de6d7804",
+      "/meal-source-preparation.mjs": "cf86f327656e992a0e6bc17f546faf835f390b48c9a553f01c1139af9d1b410a",
+      "/stay-source-preparation.mjs": "e5b941bd8a510615e0d750b966955113cab2e4d7ff2121972277d3a91a018be6",
+      "/energy-source-preparation.mjs": "0a99f8f22aeec2ffb6cefd0e4b406d8ea44f7c6e89b532927c28faebb88963be",
+      "/trip-source-preparation-ui.mjs": "b5414d72aaee9c64f4e1ae3aa749dd18d6d87592a91b43e4fecbef4034eac91e",
+      "/trip-source-preparation-i18n.mjs": "387f2ca1eb97369e1bece1cd50671ec0cb35c8bb0a4901093a7301636591053d",
+      "/trip-source-preparation.css": "c78f012ff279a2db5a95a1766c64a3da3cfb7c9a59c3008912a1f4de9b502795",
+      "/trip-input-review.mjs": "dea2f8f62fd59f7095da74a1ef4ba58e6c432aa61654a873cc472d773bb4ca06",
+      "/trip-input-review-ui.mjs": "bcdc60e8411f8e1e824fd49f4e9cbb4001e4f914abfed2fcf221d9b26c88cafd",
+      "/trip-input-review-i18n.mjs": "9a23633753a031248f8be0a797b75990048a814e15828dfe3b4b704c23e3ddb8",
+      "/trip-input-review.css": "d742136561b0f4adb1f53f8729ec66348b8e019d854b82e84bcbad5063597526",
+      "/trip-meals.mjs": "d600ecf5482a73072e7fcda8e5a63884ed1ae7ff6e743eaa569d766f282caf6b",
+      "/shared/road-sphere.mjs": "a5df0969d651078017691d7b6122f1677e24001bcf7240ceb6dac1f9140a4eaf",
+      "/meal-road-position.mjs": "f5fa96ad96611273f6ffc8d0727ab6708031dcadf02f9cbc3f0e4a7739b590a8",
+      "/shared/road-stops.mjs": "c217bc7057458aaecfa7b84483cc9eb02b9b5ae5bbbe4c2ec83955625fd0a9e1",
+      "/restaurant-cards.mjs": "bb0fab7205fd8102a86a28cf2d61352dfb9394da7882b036a1cd7b40326938a4",
+      "/meal-road-search.mjs": "ab79741b56c6768366e1b6ea4c8bb1fd2fc895499a0b760eb8ba5f97d28f0140",
+      "/meal-road-search-ui.mjs": "3be7d5c61887cf4d8bafd47e539955e022054a91b1823257c4d4153d117d8d01",
+      "/meal-road-search-i18n.mjs": "8266ae05805f8d2a83c94a725d73b85f473a57f2319b6c733cc18a0885a91622",
+      "/restaurant-search.mjs": "a5b0ec0108fac860d4fd029facc407c3e6069395b89477869559d74fcf5a34a6",
+      "/restaurant-search-ui.mjs": "cb47f827920ac88aaa4e2d1f7ef9b23f07479b939424732e47a80358e1bf6a64",
+      "/restaurant-search-i18n.mjs": "c0147e5bab12b917769d886077578daa56699a75ca9554da63ef47ec97a27193",
+      "/restaurant-search.css": "d53a206dffb643574592414709dbc4b73e874c8e7aaaf77c46a9e49ac87f736a",
+      "/meal-agenda.mjs": "b02deff7f6e0c90daea889fb12a698265e30f66bfbe6594e64f55d0384627c9a",
+      "/meal-agenda-ui.mjs": "289cad76481bc422f603348e4d470effc134e395bb8bd3a32485543947edc6d2",
+      "/meal-agenda-i18n.mjs": "2931c7ee1084c5c824764442b17436973da23aa1997119bc6e0e11576143abfe",
+      "/meal-agenda.css": "a36a02e804bc65c9f69906b79e1a2f93462787fe86ab450cfa4fe5bf7eb23a47",
+      "/traveller-profiles.mjs": "d797cbb5a6cff01057b48857e77fa31bd311d502da9c744485e55808652bf302",
+      "/traveller-profile-ui.mjs": "47e72066bd9ede61acdf662c75c110847280f52f87010db36d39f7808e3d1a6f",
+      "/traveller-profile-i18n.mjs": "4897abdd6977d4f9a1d653617a73e0727bb100b2c244f547b70af9f625b88b7a",
+      "/traveller-profile.css": "fefb08626410add4b8bdeed22690d920c6add1e77ca4b1e691cbdb3b4d326e4d",
+      "/google-reviews.mjs": "47aaae848ce91f1ca9932f864fc978f7d0f9a82ff82ed1e7cdd6b647e40c299a",
+      "/charging-journeys.mjs": "a2e9434792f8bb0bfdf19ef8ace278576b20e93d572487203a60009c5bce1d51",
+      "/charging-journeys-ui.mjs": "11a13b28330fa6681899d244a0a4631c53ad9d6d107387438ff9ff6dafc1ed17",
+      "/charging-journeys-i18n.mjs": "d63f1a2c11166af02202bc42eec03762dee1be941c3d318f3713deb57ac96dbe",
+      "/automatic-trip-assessment.mjs": "decbe98eb6cd0c97c33dddd4e77310a069ab9b0eec1077d06f515129a49bc33f",
+      "/automatic-trip-journeys.mjs": "adf0c57f4a4ffb6144800e523f8c14f124870c9fc882090af142ae3a1b348175",
+      "/joint-trip-journeys.mjs": "0c3176c8ee00c2c597c095f6d2cb098edd66cd15c3e94cab55502787355f5a51",
+      "/fuel-purchases.mjs": "d70cc549c55f5b274c17b807ad678193d0f98c4ca1b1128748d0253d2d42e005",
+      "/shared/fuel-purchases.mjs": "0436e8ee0ed4aa789e42dba23482de6398e1ec9f6450d665f6cee27621071a98",
+      "/fuel-split.mjs": "cd0f6d39c0bb0690b74efe132c1359c40e1a35762eec6081e1524fb73790a74e",
+      "/shared/fuel-split.mjs": "f015eaa59d69ceaf4d14a168b68614daa60666b843723a257285e117faee2861",
+      "/break-reminder-ui.mjs": "2eb08c0613373647297eea6717a4badf042bbbd8795697dc9948ba161f8a4069",
+      "/break-reminder-i18n.mjs": "1852e31e3dca446f3faa2c5091855a3fb54d56f1aeb90305bb5a93e3d2d8eea6",
+      "/break-reminder.css": "fe9242144adbfd5aa4d949ae5e4a91138d4c28aac5d35b29ff6f509af849e10d",
+      "/trip-expenses.mjs": "0bee61e27d05dffebf65837e8010b12010b5a28cca96a916fd13d1301b9468c8",
+      "/trip-expenses-ui.mjs": "2fc855f70a1be82f4504af1c16db684c4428cb594b34bc65c77cde1b980c1a20",
+      "/trip-expenses-i18n.mjs": "cee7720108202742a508a2f52d59359696dba01c02b2d01a8c99b0ac6b145ff5",
+      "/trip-expenses.css": "1a8dd6c9bf8c48c304197a67e75272ebda2d5f240355b925c2ee98e190298c5c",
+      "/fuel-journeys.mjs": "7fd0df861b3b64bbb508fc9dcc9d334d57fa689204ac1bb03de9fd9efd448080",
+      "/fuel-journeys-ui.mjs": "68f259e2d45fe8763d0123b127e14a1024ea59f69cb9f8aaaaca88657ded83f0",
+      "/fuel-journeys-i18n.mjs": "3f76eedec1c02bae736ea3f8eb6a931a0355de4005da9feb0d99f97603de5c41",
+      "/fuel-journeys.css": "3778dd8ae83e7722599af3a23e615dc1c01178157965052c7317a5f5a6d331b1",
+      "/overnight-journeys.mjs": "5412364e07ef04f8635416db6d62cfec187300a63f5983ce04a1f708288d4c93",
+      "/overnight-journeys-ui.mjs": "c1f5f46f29d8af0d1d471f1feba3a4a9964664ff9f7d44fd37f7a958b4424c93",
+      "/overnight-journeys-i18n.mjs": "4c5458332064474bc7cf48d366202004713d85db64a502f2b5e2503de79d65a9",
+      "/overnight-journeys.css": "a1efa60233dcb67cd2af4ba4547bf6e53db169c64b05951df4104edc19ea1f62",
+      "/overnight-alternatives.mjs": "77f2d7ae7e41eb8f4964e242182cd1480a60618a50f9213e7564324bc5eb0939",
+      "/overnight-alternatives-ui.mjs": "fcefe05214ed5db56d25381bbcf4a4f167db57b2c5bea812092bd78f08be0b25",
+      "/overnight-alternatives-i18n.mjs": "d1b2ca22f6635e252268551dbb761ccb76d8098a634f5c34425c672860eb4eca",
+      "/overnight-alternatives.css": "3d37753b601ad48f1f5bc0e1f7d3846c5b8cc9998bb6f3b1754657adb2d02c2c",
+      "/area-comparison-ui.mjs": "d27f81dcb953dfb3fb49c19f575f69e3fb6f742120a2d69878be28641e3dda4c",
+      "/area-comparison-i18n.mjs": "3d49dcdd54a09d4ad2dd8163f0872a4c009dbc615784246f843ba66c8d12a587",
+      "/road-search.mjs": "43012bb4189a4ba6bdbf398473eb328303a37e485d89dfd97a921bc5cd537877",
+      "/charging-comparison.css": "6465af374fc0e25fda65e778c1432c6f08019663871ccc90a2ca445996aaeea7",
+      "/charging-comparison-ui.mjs": "9309b7851c1ef33a103b3aadb444adc9d641dba4f9e7530b69e9df24d3f3d7c6",
+      "/charging-comparison-i18n.mjs": "16771ef54902a5be38b0ae113c705239c004536c0888cc0ef2c0eaf375b611eb",
+      "/ev-energy.mjs": "6bedb7459310cfe943ac998c240d090acf151ff6a6692f456b9666b30fe517e6",
+      "/ev-energy-i18n.mjs": "e4bda923277e86bf662d8544d1a0bfb0838a93748377710b5179737a1687991c",
+      "/fuel-energy.mjs": "1b35b05d266feae492d29e3d428c5c14e509c72472d6fa5056d8a07fedbec197",
+      "/fuel-energy-i18n.mjs": "1be9d4dcfb5cf62f0ab4f328cb99daadfd7b17578487064f1d23cf4b2450df36",
+      "/itinerary-comparison-ui.mjs": "2772b696e0b489683458d41d30a2f82df20894964776278b627d361d8de77058",
+      "/itinerary-comparison-i18n.mjs": "22d8ad6019f3d6776a617579e2302133ede04ff9c650e620908d4907ab4e8c56",
+      "/itinerary-comparison.css": "318a0fded3a7963de7f571413f3f04bef4549da7aa5d408ecbedcdf67cff0885",
+      "/stay-comparison-ui.mjs": "42baa4ec292445a478da0175edaea92d8ca08dee41dca3c6a08ddc81ddca579d",
+      "/stay-comparison-i18n.mjs": "b402e263a0bc8e9023e65dcb0d145f5619df8e377173a1069a6fbda688c4bf11",
+      "/stay-comparison.css": "3dfbf6752daccf2a6709b8e64331d4a9392a8bd9ca214654bf7aa93f458bc315",
+      "/energy-plan-ui.mjs": "ebcf1a5fc703cf5d3c815b385609d08d96ad45d99704fc55d1f231f6c22bf03a",
+      "/energy-plan-i18n.mjs": "ff1530f2ec9b442e6d6e1bfb4bc659dc3ab68db0f8b2b5f9dab28d15749b1393",
+      "/energy-plan.css": "e1858b229d42d5468101f3b83f74b64d4be6bd2b8349a152531f908585b97111",
+      "/trip-schedule.mjs": "7f2db3ca27e1405a12a9ab85a69a646743c5d2b606cbf8bd14008e9d5761d1c7",
+      "/trip-schedule-ui.mjs": "6388fc038cbfa0334c821fdadf6e9d1256f87720d7a8efb07dcf8e2eadd2a98a",
+      "/trip-schedule-i18n.mjs": "73cbd85a079b99665e164aeb302bf474e44d3a79c39f0e872c8853aa6a5cc7f8",
+      "/trip-schedule.css": "0133e21b42d53ffd04b83ab58f63701c373c6b591814259fbbfa71fc7756cad9",
+      "/driving-stretches.mjs": "239734b7a29ea4749602a58280fa009d6783cff539767747bba3aca4d7b6128d",
+      "/discovery-layout.mjs": "bad92a87005a2eb38b804f6379e3fbc5d47474b5e4833aa09676d9b20c2ca1a3",
+      "/fuel-detour-ui.mjs": "7b938eb046225cfabf41e4b2feb001775cf377bbd70312ebbe6d4d854627f566",
+      "/fuel-detour-i18n.mjs": "5a092483afdf29f3b57dff2eba624d7425a1388a85bcf202e9255a59472f4d83",
+      "/fuel-detour.css": "c0e9b5053125c286bd519b604a0c0c4bb39e3bdab7871baead7ed3c08449f5c3",
+      "/discovery-results.mjs": "9804504965c7aa8f0e50d5417e54fd6e0b56b9b51a6760c2301c67f7869e76c6",
+      "/driving-engine.mjs": "a5b05aa1272c972d85026060cd49730e93e29c08bd8c97b1e1ee6a05dc8a8559",
+      "/driving-ui.mjs": "5699aeac1308e989462a906de709107d7b45ea505f12e94e0c0f65e2c5979dea",
+      "/driving-i18n.mjs": "db56e15ad88a46788e5f9a33e94f3271298da5a45e0f1429e682e6eace170dea",
+      "/driving.css": "773f6ca0792010a79d5a533650b61a4a9ae14510dc96a7e604551e4679bcb997",
+      "/driving-map.css": "f06773f09e056a9f21c6f16b5b74949b427221a7ea2e8dc1e173f1a78bd70b11",
+      "/": "ffca8743befa9a8b0638c0478f44d7c660230a9a0dc03d7281387a521032030b",
+      "/index.html": "ffca8743befa9a8b0638c0478f44d7c660230a9a0dc03d7281387a521032030b",
+      "/styles.css": "789ff924d0db4a4763f8f48a76cb33f8f88381fbe21835a4f570df9f99cfdbc2",
+      "/fuel.css": "221e1fc67c1b585db5352ffb2ebb6630252257ecddcd5e02d95d5bf77ce3c7c7",
+      "/charging-planning.css": "278d7a89fdc1495efccc9f75ab9c5dd7adfdf384cbd60aaf0bb8798021230686",
+      "/charging-search.mjs": "73bedd8daa154a8a91ad9d9c2b97569c77a2f163e2e823a3fa8082c611084d42",
+      "/charging-planning-i18n.mjs": "73a07ed626d9fdb0638f8d8974be9fab7afe74f328af36a9bb529252f3a0e116",
+      "/fuel-search.mjs": "d03c289d4be856e4c54e1e6ac42dc77786ffe5dd229d5c2c62cd77dfdd621dcf",
+      "/fuel-ui.mjs": "d094873a78c79247ff2f8a63597abc646c6ada3d4f27e57a8d32501beecd914c",
+      "/fuel-i18n.mjs": "54d47cf394c042dfdb837edbb58bf0a486c7952904030be5fd8bbc8d1477790d",
+      "/app-shell.css": "158e4329219ce94e1b27d7a451469687491a1bff426484b088b3391b2844fb97",
+      "/trip-stops.css": "7f221771e6ae20fb6cc96556e4544733cfeb4e4e1ce13988f8d928161ef9ccef",
+      "/trip-stops.mjs": "3847ea88ef2028b448de06f3094d16da1afa6e5d018cb3ffb1a23f101ef62c48",
+      "/trip-stops-ui.mjs": "c875fcb048bc87ddfded03c98c1e3cf9ea8504a394a67594804a9e9517db13f2",
+      "/trip-stops-i18n.mjs": "b2812f48be2349683be179629551a8faaa3978e1ed3dde96da06367d9c110705",
+      "/live-planner.css": "7a1e73d945ba6bfec8998c776e6115bdcf36d7461bcd12e9dd90411bea2327b6",
+      "/live-planner.mjs": "cc16054eb6494ff508574741dbb70ce5bbd8ac4f742723c081b0b489e60c506f",
+      "/live-i18n.mjs": "1a34d18fd0ea045f2bd2e61d915d3d64e22efb9981ee6c1af5576c621d9209ec",
+      "/ev-quotes.mjs": "e3f92f233a13014c2312d330a67d47332e52dc5454519c478cd940ddd579e305",
+      "/ev-i18n.mjs": "a0737d13017efafe0de16fdbede9dc899085033e57a5ebdeaede8751acea8a92",
+      "/mobile.mjs": "760629cc93dbcc534c207331b402ff63cd6d83f1fe9d4eed09f640709d934ed5",
+      "/mobile-i18n.mjs": "852d1f9fd71a980723b5665ea1a9fd45aa80edacbb038383f8bb06680666d0b3",
+      "/shell-i18n.mjs": "ca9d209d5378bc4122d5e1032b385cb09cbbcb6a3f923d06c0f59b69a280fe21",
+      "/navigation.mjs": "672dea08fea78cac28fe14c12db43947a42654f61518d3b2208baad4b56b0e65",
+      "/app.js": "295c7858a6ad549a58e4664ab3395bb6cebe25e37acc9ec92d051a634a8524f3",
+      "/i18n.mjs": "139bfdf9b238c0f68d5fdd96b73902bc107f684842c90aca38b91b703f6227f7",
+      "/places.mjs": "b216a98c2c6004318c8835aacf936217ac7cf81111a2baf41b053043d621da22",
+      "/location-i18n.mjs": "52efe5c61ac075c1ee4a559539d0fc77f52bbb8434f1a0a9e4c6a16d633d2ead",
+      "/locations.mjs": "a38c217641dfe75d1821b2b93a6d44971fe23912f282bb5d0eafd3c2f80f97c5",
+      "/route-drafts.mjs": "12d556163ca925bd6fcd3e5b5a9478d04af925439bf28477cbcc7a1ae213e93a",
+      "/icons.mjs": "9d7b5a63ae281b238393f084be41484b64bc2354f478ff46e0e3647ff68d6ac4",
+      "/charging-status.mjs": "0c56495771f32cc2939ac03738fa4b24fe0f07912b4a59c9bf4a9bbbc40c67f8",
+      "/motion.mjs": "041904322d04f6c9403429a35b2211ce00c0b19f2d3f191112c812f4a56a1cde",
+      "/provider-visuals.mjs": "e6dfd981ae63f44438143fedb89bb3cdae9d021f083ac43c9904fcb58c6b8248",
+      "/map.mjs": "2b4b32c2f374a9f40ebda4ac06dbe5de7b32def8f48051f4b3f65775f9fe6a04",
+      "/map.css": "bb79b541af93df163c85c35c7fed7fbee83b5431c9cc1485dcc95f448ce7783a",
+      "/enhancements.css": "5a4518804afb8de20e820f26d53bb1719aa874b7947cb346a3bc64c1376e5629",
+      "/assets/mascot/idle.png": "5f10233feff5702963d97d15a9b81ebed9acdff75c54e03d09a54f7bdb8d6363",
+      "/manifest.webmanifest": "6e1cfa59338f5a0a95e0343bead7d9643fa024d3c2872bf263ce3f4f97b79314",
+      "/assets/mark.svg": "6b178fcef43a10dc8cdcbd8c353f781bc9f972387624580d307f3c34a9b07c12",
+      "/assets/milo.png": "5d622d203863a08a5cf28c91c74aa36a4f41c0698253ca8b3751600035f39cb0",
+      "/assets/icon-192.png": "8dbe342e0ce9a72769c0b415702b3654d161f3eabfeed8883385738ae0eabb97",
+      "/assets/icon-512.png": "b31bb0b844aa125b051606156970d6c68f4dae1dde67ceba1614b14c2b861ac4"
+    }
+  },
+  "actualProxyMatchesFinalRuntime": true,
+  "manualGates": [
+    {
+      "id": "authentic-trip",
+      "roadmap": [
+        "R05",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11"
+      ],
+      "requirement": "Licensed authentic meal, stay, energy and toll evidence for a complete reviewed itinerary, including contact fallback and missing/expired rates.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "signed-phones",
+      "roadmap": [
+        "R16",
+        "R17",
+        "R18"
+      ],
+      "requirement": "Exact signed Android/iOS artifact and HTTPS origin: physical GPS/consent, notifications, fold/IME/lifecycle, offline scope and receiving-map destination/order/return.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "operations",
+      "roadmap": [
+        "R19",
+        "R20",
+        "R21",
+        "R22"
+      ],
+      "requirement": "Approved hosting, TLS, privacy, measured budgets/load, provider outage, restore and rollback acceptance.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "traveller",
+      "roadmap": [
+        "R02",
+        "R03",
+        "R24",
+        "R25"
+      ],
+      "requirement": "Uncoached supported-trip completion, correct understanding of price/booking uncertainty, accessibility and visual rights.",
+      "status": "not-accepted"
+    }
+  ],
+  "artifacts": [
+    {
+      "artifact": "docs/assets/planning-limits-release-verification.json",
+      "source": "work/release-gates/full-PICxTh/release-verification.json",
+      "sha256": "5ff37f77e13b02627c7550fd9bada51a1f7e4f377037601cf96c41ab1a8484f4",
+      "scope": "Original final frozen full receipt; dirty documentation base and all manual gates remain explicit"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-current-guided-browser.json",
+      "source": "work/release-gates/full-PICxTh/browser-guided/guided-trip-report.json",
+      "sha256": "58e6664746c16a5230f20a11e2ae519d6a7ed7afa69cf7f293ad96b77c41d22b",
+      "scope": "Original final-gate served browser receipt; TEST ONLY supply/sensors"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-current-profile-browser.json",
+      "source": "work/release-gates/full-PICxTh/browser-profile/guided-profile-report.json",
+      "sha256": "9ffa24d66d9714cb5740f5dd44485a42d554bb2b530a0402e68d5c629fb46b51",
+      "scope": "Original final-gate served browser receipt; TEST ONLY supply/sensors"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-current-sources-browser.json",
+      "source": "work/release-gates/full-PICxTh/browser-sources/trip-source-preparation-report.json",
+      "sha256": "1d7bed6bace67c80d35e432c78dc044d252e2b3d4eb1127288ac1e6075286ed9",
+      "scope": "Original final-gate served browser receipt; TEST ONLY supply/sensors"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-current-easy-basic-browser.json",
+      "source": "work/release-gates/full-PICxTh/browser-easy-basic/easy-trip-drafts-report.json",
+      "sha256": "84ea2e940b8b84d9ae5c494dbbc400e2d87ba3652839b713cd7805129a785b4c",
+      "scope": "Original final-gate served browser receipt; TEST ONLY supply/sensors"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-current-joint-browser.json",
+      "source": "work/release-gates/full-PICxTh/browser-joint/easy-joint-report.json",
+      "sha256": "b84a7d24be7edd73fd803fa951bd63067856afa93f1013a6313012592e9ac628",
+      "scope": "Original final-gate served browser receipt; TEST ONLY supply/sensors"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-current-fuel-browser.json",
+      "source": "work/release-gates/full-PICxTh/browser-fuel/easy-fuel-report.json",
+      "sha256": "171cfef620b41fe5dc269a27a5e8b1bcb27d989a4f74b68f5a1acfcd489df549",
+      "scope": "Original final-gate served browser receipt; TEST ONLY supply/sensors"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-current-ev-browser.json",
+      "source": "work/release-gates/full-PICxTh/browser-ev/easy-ev-report.json",
+      "sha256": "2b569a3247bc82e246df23ce0ef368980f5d4a535f0e8121b05c0ba96f9e044d",
+      "scope": "Original final-gate served browser receipt; TEST ONLY supply/sensors"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-current-google-browser.json",
+      "source": "work/release-gates/full-PICxTh/browser-google/google-venues-report.json",
+      "sha256": "38ca66a939fd26190ad93e461012646a7b47ed9567f7e57418b918134565e328",
+      "scope": "Original final-gate served browser receipt; TEST ONLY supply/sensors"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-current-change-browser.json",
+      "source": "work/release-gates/full-PICxTh/browser-change/trip-stop-change-verification.json",
+      "sha256": "dcebff9d6ae29c80663f52316fc1b339fbd92d0f6951e7f7ba481ba3adb543fd",
+      "scope": "Original final-gate served browser receipt; TEST ONLY supply/sensors"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-current-recheck-browser.json",
+      "source": "work/release-gates/full-PICxTh/browser-recheck/trip-recheck-verification.json",
+      "sha256": "2a396b08add39a4361d8bccaa2669a6aa3f01989df9af64f5478dc9b88561e2e",
+      "scope": "Original final-gate served browser receipt; TEST ONLY supply/sensors"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-current-timeline-browser.json",
+      "source": "work/release-gates/full-PICxTh/browser-timeline/trip-timeline-verification.json",
+      "sha256": "8bc1380294cf3a83bfe605ab7f79285bc00b28af0fe1302110edb570a22ae714",
+      "scope": "Original final-gate served browser receipt; TEST ONLY supply/sensors"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-current-interface-browser.json",
+      "source": "work/release-gates/full-PICxTh/browser-interface/trip-interface-report.json",
+      "sha256": "2eadd428f0503a7952975897f8c09eaf42ecc8fa6ddff1c9d4554db349292bdf",
+      "scope": "Original final-gate served browser receipt; TEST ONLY supply/sensors"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-current-navigation-browser.json",
+      "source": "work/release-gates/full-PICxTh/browser-navigation/navigation-phone-browser-report.json",
+      "sha256": "3b73fa2ea6cb5ff6ae9935d743607bce6f8664e39f590184c741a463aa3ddbf8",
+      "scope": "Original final-gate served browser receipt; TEST ONLY supply/sensors"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-current-navigation-accessibility-browser.json",
+      "source": "work/release-gates/full-PICxTh/browser-navigation-accessibility/navigation-accessibility-report.json",
+      "sha256": "2392aaef2b69c3743752626a63d30c719538b5bd61813adaf9092a0bead7b240",
+      "scope": "Original final-gate served browser receipt; TEST ONLY supply/sensors"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-current-gps-browser.json",
+      "source": "work/release-gates/full-PICxTh/browser-gps/gps-browser-report.json",
+      "sha256": "39f33cdcd5cbe7353de2089e5449bda825effbcab9e33ccbd8cd47abee5f3df6",
+      "scope": "Original final-gate served browser receipt; TEST ONLY supply/sensors"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-current-updates-browser.json",
+      "source": "work/release-gates/full-PICxTh/browser-updates/app-updates-verification.json",
+      "sha256": "996ebfbfecb6cde9fb41403d89e94f98b6012976a27d4c7e4797c52f5a0aeaf3",
+      "scope": "Original final-gate served browser receipt; TEST ONLY supply/sensors"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-current-storage-access-browser.json",
+      "source": "work/release-gates/full-PICxTh/browser-storage-access/storage-access-browser-report.json",
+      "sha256": "3ede79ce6977d682b1cd5807e145de3e93245255e91a478d6489e933e8784497",
+      "scope": "Original final-gate served browser receipt; TEST ONLY supply/sensors"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-current-shell-coherence-browser.json",
+      "source": "work/release-gates/full-PICxTh/browser-shell-coherence/shell-coherence-browser-report.json",
+      "sha256": "b6c305125e4e3ba31f52779194c11f77e95c3cfde5b120fd6a923943044ae479",
+      "scope": "Original final-gate served browser receipt; TEST ONLY supply/sensors"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-current-sample-history-browser.json",
+      "source": "work/release-gates/full-PICxTh/browser-sample-history/sample-storage-browser-report.json",
+      "sha256": "03e70eefa7bd2b183a80cac0593254927703cb07e1495b57739426f2bc03a55d",
+      "scope": "Original final-gate served browser receipt; TEST ONLY supply/sensors"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-current-saved-meal-policy-browser.json",
+      "source": "work/release-gates/full-PICxTh/browser-saved-meal-policy/saved-meal-policy-report.json",
+      "sha256": "54f50849581e3923ad7741e222e34f192681ef972eb9af3470e7586543626c8c",
+      "scope": "Original final-gate served browser receipt; TEST ONLY supply/sensors"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-current-road-history-integrity-browser.json",
+      "source": "work/release-gates/full-PICxTh/browser-road-history-integrity/road-history-integrity-browser-report.json",
+      "sha256": "46a18bea1a20da4d3524b504d01e472637450c72f60788e62b05def536013fb8",
+      "scope": "Original final-gate served browser receipt; TEST ONLY supply/sensors"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-current-planner-capacity-browser.json",
+      "source": "work/release-gates/full-PICxTh/browser-planner-capacity/planner-capacity-report.json",
+      "sha256": "1dd74757a6d5221918f660909f4f632b5df3692b166e9a39996cbd5b8760dc67",
+      "scope": "Original final-gate served browser receipt; TEST ONLY supply/sensors"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-current-next-stop-context-browser.json",
+      "source": "work/release-gates/full-PICxTh/browser-next-stop-context/next-stop-context-browser-report.json",
+      "sha256": "a0608fc55626d650530d0f0896fac6dd58f6e0de918864e8d268e850233f72e6",
+      "scope": "Original final-gate served browser receipt; TEST ONLY supply/sensors"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-current-installed-repair-browser.json",
+      "source": "work/release-gates/full-PICxTh/browser-installed-repair/installed-repair-browser-report.json",
+      "sha256": "aba71999d45beb2d0dfc4ff874ad1c85807eb5b7a94199631c5243162c4d1d08",
+      "scope": "Original final-gate served browser receipt; TEST ONLY supply/sensors"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-full-node-tests.log",
+      "source": "work/release-gates/full-PICxTh/node-tests.log",
+      "sha256": "f343d377e97358c13a3885e93ba10823b9813676759654371cae22def7d516c4",
+      "scope": "Original final-gate command log"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-full-lint.log",
+      "source": "work/release-gates/full-PICxTh/lint.log",
+      "sha256": "c25d70b36a142c6b6d9397774dcc3e4a42a04da955389f818ed06f82bef59265",
+      "scope": "Original final-gate command log"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-full-typecheck.log",
+      "source": "work/release-gates/full-PICxTh/typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scope": "Original final-gate command log"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-full-build.log",
+      "source": "work/release-gates/full-PICxTh/build.log",
+      "sha256": "de3fe5ab1dab2c3d2d8c4719ef777276482105f4ebbb1ecd8149dad98872e4f5",
+      "scope": "Original final-gate command log"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-full-browser-guided.log",
+      "source": "work/release-gates/full-PICxTh/browser-guided.log",
+      "sha256": "b40019763ed6382a01dd4a5921ed65608adc25d79ba8fa9443a44c869412ade7",
+      "scope": "Original final-gate command log"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-full-browser-profile.log",
+      "source": "work/release-gates/full-PICxTh/browser-profile.log",
+      "sha256": "129a17bf3594d210d2ad2aadb5074b4422d830c2af72fe17612dd37d93016b6e",
+      "scope": "Original final-gate command log"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-full-browser-sources.log",
+      "source": "work/release-gates/full-PICxTh/browser-sources.log",
+      "sha256": "aaf15e8765e958baf10e46a53d916161ea6ee3cdf75a69af5c6a1b24f822770a",
+      "scope": "Original final-gate command log"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-full-browser-easy-basic.log",
+      "source": "work/release-gates/full-PICxTh/browser-easy-basic.log",
+      "sha256": "e67586a5e8e52774fc64b21895b32c619b1f835761535631516aefda335f83de",
+      "scope": "Original final-gate command log"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-full-browser-joint.log",
+      "source": "work/release-gates/full-PICxTh/browser-joint.log",
+      "sha256": "9d872b4082024b3458a579441944f6946efa154de668baeab294a754143907ae",
+      "scope": "Original final-gate command log"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-full-browser-fuel.log",
+      "source": "work/release-gates/full-PICxTh/browser-fuel.log",
+      "sha256": "5a42236588968ad664ab7b6dd7543ab22185df27f6565f8c7e06a95ae1af0747",
+      "scope": "Original final-gate command log"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-full-browser-ev.log",
+      "source": "work/release-gates/full-PICxTh/browser-ev.log",
+      "sha256": "397de84737afaea94e0c0b81f3ce57918efc44d0bbf901d956b6895883761820",
+      "scope": "Original final-gate command log"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-full-browser-google.log",
+      "source": "work/release-gates/full-PICxTh/browser-google.log",
+      "sha256": "295005ebfd16debaa81574c2156c98da1432aaf01c33796d34779d1bf27e6be1",
+      "scope": "Original final-gate command log"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-full-browser-change.log",
+      "source": "work/release-gates/full-PICxTh/browser-change.log",
+      "sha256": "8b44769ec5631b6e9a6930f399c5bbab373af8d6fe62db9e6ec77b60558f4ef4",
+      "scope": "Original final-gate command log"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-full-browser-recheck.log",
+      "source": "work/release-gates/full-PICxTh/browser-recheck.log",
+      "sha256": "3e5243aaf6b0455871492db28ee705b8e3d6a4305eba8634bfb105bf26056fbb",
+      "scope": "Original final-gate command log"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-full-browser-timeline.log",
+      "source": "work/release-gates/full-PICxTh/browser-timeline.log",
+      "sha256": "cebdb7b6d2d9c57a8f9353110f73a013c24f7514bb388dbb8d5c0decab6d4886",
+      "scope": "Original final-gate command log"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-full-browser-interface.log",
+      "source": "work/release-gates/full-PICxTh/browser-interface.log",
+      "sha256": "af7458ef69e8e8330dd7dee9d429704fba871d97f090917f32bde7d74da2c35e",
+      "scope": "Original final-gate command log"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-full-browser-navigation.log",
+      "source": "work/release-gates/full-PICxTh/browser-navigation.log",
+      "sha256": "12dccbd4965aea2d6b165f02d4e728597f733e020571523ac7c04ea3b5ea877f",
+      "scope": "Original final-gate command log"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-full-browser-navigation-accessibility.log",
+      "source": "work/release-gates/full-PICxTh/browser-navigation-accessibility.log",
+      "sha256": "8bd3f11e683685cd96b81b6abda9f67eab63d6df831c6ce8b82d0ba661c0ee30",
+      "scope": "Original final-gate command log"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-full-browser-gps.log",
+      "source": "work/release-gates/full-PICxTh/browser-gps.log",
+      "sha256": "127e7e158a45e53755263b76924f4b0ea7440e2ad4dfd6c32a872849e5b6f895",
+      "scope": "Original final-gate command log"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-full-browser-updates.log",
+      "source": "work/release-gates/full-PICxTh/browser-updates.log",
+      "sha256": "565279417630068d0c37911f5d89e136ab4e0085eca10855c30c25afe32db0b8",
+      "scope": "Original final-gate command log"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-full-browser-storage-access.log",
+      "source": "work/release-gates/full-PICxTh/browser-storage-access.log",
+      "sha256": "79cd6b17f8c244ae966bb04f0668d53530f881988ba5bf4b9362a7adeaf0a0bc",
+      "scope": "Original final-gate command log"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-full-browser-shell-coherence.log",
+      "source": "work/release-gates/full-PICxTh/browser-shell-coherence.log",
+      "sha256": "8103078c9077a61e73cca424593dfd63303205ff55818cd3b92c2b3442939457",
+      "scope": "Original final-gate command log"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-full-browser-sample-history.log",
+      "source": "work/release-gates/full-PICxTh/browser-sample-history.log",
+      "sha256": "e0f5520662ab153c53dccb683e736b46c6b39c15ef7e5c17d388eb577ad802f1",
+      "scope": "Original final-gate command log"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-full-browser-saved-meal-policy.log",
+      "source": "work/release-gates/full-PICxTh/browser-saved-meal-policy.log",
+      "sha256": "c0a49fd595fcf71e3efdcdd62297694d8ef8747c5f0247e9a87b48f534061a02",
+      "scope": "Original final-gate command log"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-full-browser-road-history-integrity.log",
+      "source": "work/release-gates/full-PICxTh/browser-road-history-integrity.log",
+      "sha256": "e008816e4704f30626bdf18ad5a73df2cc83bc7b04387abcd8c151ed11d52cc1",
+      "scope": "Original final-gate command log"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-full-browser-planner-capacity.log",
+      "source": "work/release-gates/full-PICxTh/browser-planner-capacity.log",
+      "sha256": "4690b9869bfb3aafc296f7992e6e3a5edbc8d26a85a61f20fea8a56557c8af16",
+      "scope": "Original final-gate command log"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-full-browser-next-stop-context.log",
+      "source": "work/release-gates/full-PICxTh/browser-next-stop-context.log",
+      "sha256": "d51396043ec7d2bb30115224ed0482057ef868a21818db10d44288f70b870a59",
+      "scope": "Original final-gate command log"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-full-browser-installed-repair.log",
+      "source": "work/release-gates/full-PICxTh/browser-installed-repair.log",
+      "sha256": "7a3fbd966e87b565c9f64b4d1a386a235221dbc21a4d569e15a76d1c647f6ee0",
+      "scope": "Original final-gate command log"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-proxy-verification.json",
+      "source": "work/planning-proxy/verification.json",
+      "sha256": "5767b3516ea4554da760b8bb34c647499e200fab591878b0129cb18b1f40a349",
+      "scope": "Final source-matching actual local Caddy check; no TLS, live supplier or hosted deployment"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-proxy-deadline-response.json",
+      "source": "work/planning-proxy/deadline-response.json",
+      "sha256": "f0b01bdf7ad1fa106301937987a8829e33317506ed689fdd7f10b50d5cc8792b",
+      "scope": "Final source-matching actual local Caddy check; no TLS, live supplier or hosted deployment"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-proxy-late-fixture-report.json",
+      "source": "work/planning-proxy/late-fixture-report.json",
+      "sha256": "fb2ade3c014a111be7d4db86fa2649f5f977447d0e6d0bae1e97f915c444d025",
+      "scope": "Final source-matching actual local Caddy check; no TLS, live supplier or hosted deployment"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-proxy-app.log",
+      "source": "work/planning-proxy/app.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scope": "Final source-matching actual local Caddy check; no TLS, live supplier or hosted deployment"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-proxy-caddy.log",
+      "source": "work/planning-proxy/caddy.log",
+      "sha256": "6dd3d41c79c3f210bc17e5580d5d573354e610389eacb4cae0620da8333f70dc",
+      "scope": "Final source-matching actual local Caddy check; no TLS, live supplier or hosted deployment"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-node-failure-receipt.json",
+      "source": "work/release-gates/full-oHxJKo/release-verification.json",
+      "sha256": "fc0f2e4f51a19807a14f5464ed68fa3814bbe381269f91a1df00d1764fea5cec",
+      "scope": "Historical unsuccessful attempt; never counted as final acceptance"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-fuel-binding-failure-receipt.json",
+      "source": "work/release-gates/full-GTeGTI/release-verification.json",
+      "sha256": "77ea461b9dc052054cac82ce84ebad12e3369a49d9557dd20c033d1a361071fe",
+      "scope": "Historical unsuccessful attempt; never counted as final acceptance"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-loading-assertion-interrupted-receipt.json",
+      "source": "work/release-gates/full-857H3j/release-verification.json",
+      "sha256": "89f1f0cc2e25d09643ca8b1ccc4c96cbf73e83f7048666ba8a5b2fd6c723c129",
+      "scope": "Historical unsuccessful attempt; never counted as final acceptance"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-hardening-interrupted-receipt.json",
+      "source": "work/release-gates/full-NCcXUy/release-verification.json",
+      "sha256": "d5c206e9d4924bf0e46c782386679bf5775d403393c5ce37ed75261d2dab132d",
+      "scope": "Historical unsuccessful attempt; never counted as final acceptance"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-gps-clock-failure-receipt.json",
+      "source": "work/release-gates/full-ht2Vxv/release-verification.json",
+      "sha256": "663c35d11c17b8a3e92da4390246edbd9be93ee0ca679d47001905bc46a7aef4",
+      "scope": "Historical unsuccessful attempt; never counted as final acceptance"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-gps-clock-failure.log",
+      "source": "work/release-gates/full-ht2Vxv/browser-gps.log",
+      "sha256": "2def59347dc4ecf29c742933abc95fd62b95f13fd3fb9095fb0103b0ef034b74",
+      "scope": "Original full-gate pre-timeout cancellation assertion failure; clock drift investigated separately"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-node-failure.log",
+      "source": "work/release-gates/full-oHxJKo/node-tests.log",
+      "sha256": "1c32639b9b7e3f5c31f5f25c448f4fa1a39166da7f48e65acbbbb2bf1ebbf05e",
+      "scope": "Original full-run failure: old dispatch-counter expectation"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-fuel-binding-failure.log",
+      "source": "work/release-gates/full-GTeGTI/browser-fuel.log",
+      "sha256": "d15fda68df835ce46f91b1fd3ed28469882c3089933504b584ceb7ba3f60c511",
+      "scope": "Original served fuel-family binding failure"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-fuel-binding-failure.json",
+      "source": "work/release-gates/full-GTeGTI/browser-fuel/easy-fuel-failure.json",
+      "sha256": "1471da55bb7232031489279dd9dd1d05f3f36f632e8ad6d45112e95692570e58",
+      "scope": "Original synthetic payload/failure details"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-loading-assertion-failure.log",
+      "source": "work/planning-integration/fuel-browser.log",
+      "sha256": "a7884571980c0ff5d7191c30eb57e64651048f01dd65e2b1752f059fccd2eb30",
+      "scope": "Original harness failure expecting superseded generic loading text"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-loading-assertion-failure.json",
+      "source": "work/planning-integration/fuel-browser/easy-fuel-failure.json",
+      "sha256": "f5627f8dbe96579504353a4b6b7c1ebf66747670888f357d636fba26a19cb854",
+      "scope": "Original harness failure details; successful refill/Apply scopes before held-stage assertion"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-gps-clock-proof.json",
+      "source": "work/planning-gps/clock-race-proof.json",
+      "sha256": "3117b3b59ed8fb2313f82e38691938627e859b2e221df1a6866dce73b20c6320",
+      "scope": "Original scoped diagnostic or RED/GREEN artifact; final gate independently reruns current tests"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-gps-clock-proof.log",
+      "source": "work/planning-gps/clock-race-proof.log",
+      "sha256": "d02e23f27a2176f8e2ea686be3b092b557e512d2d9ec1955620cc2ed0029f85e",
+      "scope": "Original scoped diagnostic or RED/GREEN artifact; final gate independently reruns current tests"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-gps-clock-proof.mjs",
+      "source": "work/planning-gps/clock-race-proof.mjs",
+      "sha256": "36df73ff8459677b89953c0803ae03268746c47ce0d0d2ab15b2b791805438ab",
+      "scope": "Original scoped diagnostic or RED/GREEN artifact; final gate independently reruns current tests"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-gps-green.log",
+      "source": "work/planning-gps/gps-browser-green-final.log",
+      "sha256": "127e7e158a45e53755263b76924f4b0ea7440e2ad4dfd6c32a872849e5b6f895",
+      "scope": "Original scoped diagnostic or RED/GREEN artifact; final gate independently reruns current tests"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-charging-red.log",
+      "source": "work/planning-charging/red.log",
+      "sha256": "c6bb6d29dac1917c4a4b757a1673fa4e1647b967aac31fba628af74329cdeb37",
+      "scope": "Original scoped diagnostic or RED/GREEN artifact; final gate independently reruns current tests"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-charging-green.log",
+      "source": "work/planning-charging/green.log",
+      "sha256": "b30885329c825f96d9ebf00be2037a532df77832961a11e49e0006ed32fe7c1d",
+      "scope": "Original scoped diagnostic or RED/GREEN artifact; final gate independently reruns current tests"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-charging-integration.log",
+      "source": "work/planning-charging/integration.log",
+      "sha256": "329eaf8b4ff2b3784c21ec78086bb7fba3c34d4e5e6f2926beb71dec38629f92",
+      "scope": "Original scoped diagnostic or RED/GREEN artifact; final gate independently reruns current tests"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-charging-receipt.json",
+      "source": "work/planning-charging/receipt.json",
+      "sha256": "2202e8b024d1bc3a4573b6edd61418978d3bce7ef58f9fc18c61ba772c1690fb",
+      "scope": "Original scoped diagnostic or RED/GREEN artifact; final gate independently reruns current tests"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-semantic-red.log",
+      "source": "/tmp/planning-http-red.log",
+      "sha256": "ede2dc4df4748a5f0715b8c8423f8388c0316d3d6937f4fc8920f475b5142771",
+      "scope": "Original scoped diagnostic or RED/GREEN artifact; final gate independently reruns current tests"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-semantic-green.log",
+      "source": "/tmp/planning-http-green.log",
+      "sha256": "c1c9a25bf3b2861c38a7a2d466b7d1ed792576cf35b01839fd009859e0dc3606",
+      "scope": "Original scoped diagnostic or RED/GREEN artifact; final gate independently reruns current tests"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-stage-red.log",
+      "source": "/tmp/planning-stage-label-red.log",
+      "sha256": "94b1f8f38744516467fd4578bb27f06b53e43cb815270b974339e20b0b54f31a",
+      "scope": "Original scoped diagnostic or RED/GREEN artifact; final gate independently reruns current tests"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-stage-green.log",
+      "source": "/tmp/planning-stage-label-green.log",
+      "sha256": "2b76c285755daf7f51c904964c2e701e894edec6889b517d28f37540d7eee9e2",
+      "scope": "Original scoped diagnostic or RED/GREEN artifact; final gate independently reruns current tests"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-attempt-client-red.log",
+      "source": "/tmp/planning-attempt-client-red.log",
+      "sha256": "d4491e013a57e324a6352c584179af619295a219b1ebcc46f4405f201a889d00",
+      "scope": "Original scoped diagnostic or RED/GREEN artifact; final gate independently reruns current tests"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-attempt-client-green.log",
+      "source": "/tmp/planning-attempt-client-green.log",
+      "sha256": "636e4b58196bebc436e7a7aa88a1dcb460f0b3eb076e71a6bd80b6bd8c5eeeeb",
+      "scope": "Original scoped diagnostic or RED/GREEN artifact; final gate independently reruns current tests"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-attempt-server-red.log",
+      "source": "/tmp/planning-attempt-identity-red.log",
+      "sha256": "d9464a7817c1ead6f8685345275d032be8431ff85f372113e53aea93f4b2c489",
+      "scope": "Original scoped diagnostic or RED/GREEN artifact; final gate independently reruns current tests"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-attempt-server-green.log",
+      "source": "/tmp/planning-attempt-identity-green.log",
+      "sha256": "ac39723bcb3f494077f384db6cb550ebec7a83106f35a35e30fc87caf979cb37",
+      "scope": "Original scoped diagnostic or RED/GREEN artifact; final gate independently reruns current tests"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-retirement-client-red.log",
+      "source": "/tmp/planning-retirement-client-red.log",
+      "sha256": "4753115a95dde4519f7209c3682c97cd49f6efbf67455317035e8cf9ed9354ab",
+      "scope": "Original scoped diagnostic or RED/GREEN artifact; final gate independently reruns current tests"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-retirement-client-green.log",
+      "source": "/tmp/planning-retirement-client-green.log",
+      "sha256": "5679e197c3b37dae75e7c0529ddceb3242daa22321f694a76480b63516d78b89",
+      "scope": "Original scoped diagnostic or RED/GREEN artifact; final gate independently reruns current tests"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-ledger-capacity-red.log",
+      "source": "/tmp/provider-ledger-saturation-red.log",
+      "sha256": "99442274d14df04b59798c515b923750f8bc3cb5eb1ad5722e0ee63636b99838",
+      "scope": "Original scoped diagnostic or RED/GREEN artifact; final gate independently reruns current tests"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-ledger-capacity-green.log",
+      "source": "/tmp/provider-ledger-saturation-green2.log",
+      "sha256": "68d42ada7af194537db0fd75dc95915ede041b7849e4ca9565d89de2bac40abd",
+      "scope": "Original scoped diagnostic or RED/GREEN artifact; final gate independently reruns current tests"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-startup-deadline-red.log",
+      "source": "/tmp/planning-startup-deadline-red.log",
+      "sha256": "d891adf20f7190ad1f9add6490090f6038cc7a57d8a09daf00f8ffd5e96f722f",
+      "scope": "Original scoped diagnostic or RED/GREEN artifact; final gate independently reruns current tests"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-startup-deadline-green.log",
+      "source": "/tmp/planning-startup-deadline-green.log",
+      "sha256": "2e0fcf265288a9045b7c3972b15627148e6b7fc191303cbd169ddf4c2b92f884",
+      "scope": "Original scoped diagnostic or RED/GREEN artifact; final gate independently reruns current tests"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-retirement-rate-red.log",
+      "source": "work/planning-integration/retirement-rate-red.log",
+      "sha256": "b58565ab18ef3f7875d4bcdd1a3270d3fade3cb626ebbf66f0d84a91007a7d8e",
+      "scope": "Original scoped diagnostic or RED/GREEN artifact; final gate independently reruns current tests"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-retirement-rate-green.log",
+      "source": "work/planning-integration/retirement-rate-green.log",
+      "sha256": "40a341f29e3a34456b3a7d7906e783d6da154460505e478aa8773ffd07720186",
+      "scope": "Original scoped diagnostic or RED/GREEN artifact; final gate independently reruns current tests"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-retirement-replay-red.log",
+      "source": "work/planning-integration/retirement-replay-red.log",
+      "sha256": "3baf93013d5fad1a9d73ecae2d553cfd6c4a6202df8c4beb0c5b0e95bfba560b",
+      "scope": "Original scoped diagnostic or RED/GREEN artifact; final gate independently reruns current tests"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-retirement-replay-green.log",
+      "source": "work/planning-integration/retirement-replay-green.log",
+      "sha256": "d0e9cb24d87ae0b021241e5368bd2babcc926ca0eb4f1136be809e69227098ff",
+      "scope": "Original scoped diagnostic or RED/GREEN artifact; final gate independently reruns current tests"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-drain-red.log",
+      "source": "work/planning-limits-lifetime/drain-hook-red.log",
+      "sha256": "ba6812fb0329c12ad1a38d9e72b6c39d4e0517d82372b4167bf71740caaf09c3",
+      "scope": "Original scoped diagnostic or RED/GREEN artifact; final gate independently reruns current tests"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-drain-green.log",
+      "source": "work/planning-limits-lifetime/drain-hook-green-final.log",
+      "sha256": "3f2dcc51294ee40ba428c8af9c3897e85045953caae6576e0c9c1ed64cd64aae",
+      "scope": "Original scoped diagnostic or RED/GREEN artifact; final gate independently reruns current tests"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-dispatch-counter-red.log",
+      "source": "work/planning-limits-lifetime/discovery-counter-red.log",
+      "sha256": "dcbe4db3644d00aa731938a25ada1e7f430b5d202750f3d5d6300d39c5bd7039",
+      "scope": "Original scoped diagnostic or RED/GREEN artifact; final gate independently reruns current tests"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-dispatch-counter-green.log",
+      "source": "work/planning-limits-lifetime/discovery-counter-green.log",
+      "sha256": "653a847126c394dd3815a8b44f77dff90d8e9d03c91627da35364ae6cf5243cf",
+      "scope": "Original scoped diagnostic or RED/GREEN artifact; final gate independently reruns current tests"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-fuel-schema-red.log",
+      "source": "work/planning-fuel-binding/red.log",
+      "sha256": "3b45f86168ed7aa635811d5d5fbe365d25d8dcb60b01d223d660f9a4c35520d3",
+      "scope": "Original scoped diagnostic or RED/GREEN artifact; final gate independently reruns current tests"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-fuel-schema-green.log",
+      "source": "work/planning-fuel-binding/green-integration.log",
+      "sha256": "937f2a53b7268e2106527443268e58444df50dc42b4c2d47214c1d9bc319db3b",
+      "scope": "Original scoped diagnostic or RED/GREEN artifact; final gate independently reruns current tests"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-easy-fuel-loading-source-fr-320x700.png",
+      "source": "work/release-gates/full-PICxTh/browser-fuel/easy-fuel-loading-source-fr-320x700.png",
+      "sha256": "60492199910ef6716d001d98cf448ea80fede852ea6457e78ec431902186642d",
+      "scope": "Original final-gate held-stage phone/short-screen screenshot"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-easy-fuel-loading-generation-en-700x320.png",
+      "source": "work/release-gates/full-PICxTh/browser-fuel/easy-fuel-loading-generation-en-700x320.png",
+      "sha256": "9b5c78d9baf9c54b9580ca7dd1297ae3d5c937244cfec3d9ad21c89b54e464a4",
+      "scope": "Original final-gate held-stage phone/short-screen screenshot"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-loading-stays-en-390.png",
+      "source": "work/planning-ui-proof/loading-stays-en-390.png",
+      "sha256": "c0f70c61137f97ffaef305bf9c070c5aad8d9ff560c35b9ef4b00ca51de9a4ad",
+      "scope": "Earlier targeted held-hotel UI capture; before final transport hardening; visual UI source unchanged"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-loading-stays-fr-320.png",
+      "source": "work/planning-ui-proof/loading-stays-fr-320.png",
+      "sha256": "25d1ce7259d7a038c8df8f097759b361b42d9753045ff5efabcf42052801e08b",
+      "scope": "Earlier targeted held-hotel UI capture; before final transport hardening; visual UI source unchanged"
+    },
+    {
+      "artifact": "docs/assets/planning-limits-ui-observations.json",
+      "source": "work/planning-ui-proof/ui-observations.json",
+      "sha256": "b7494975624bd67a312ba959a303c659be24a9a596e66473d77e0e387b58ba5c",
+      "scope": "Earlier targeted held-hotel UI capture; before final transport hardening; visual UI source unchanged"
+    }
+  ]
+}

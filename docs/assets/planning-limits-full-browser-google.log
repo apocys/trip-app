@@ -1,0 +1,18 @@
+PASS Exact reviewed restaurant opens one opaque attributed component
+PASS ENFR320/390 provider view preserves its instance and250px minimum
+PASS Closing returns focus and removes provider content
+PASS Unmatched venue retains external search without querying Google
+PASS Blocked SDK leaves a scoped unavailable state and fallback
+PASS Four component session allowance prevents further automatic SDK work
+PASS Cancel held identity request cannot publish a late provider frame
+PASS Hotel quote card opens its own matched Google view without selecting a stay
+PASS Charging directory card opens station details without a tariff or connector selection
+PASS Disabled optional provider retains usable external search
+PASS Generated restaurant source view preserves exact focus, review and private Apply
+PASS Generated hotel source view preserves exact focus, review and private Apply
+PASS Generated ev source view preserves exact focus, review and private Apply
+PASS Generated source offline revokes parent Apply with safe focus fallback
+PASS Generated source expiry revokes parent Apply with safe focus fallback
+PASS Missing generated source address retains external search without a guessed Google identity
+PASS Conflicting original charging catalogue suppresses generated Google identity
+17 Google venue browser groups passed. /Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-PICxTh/browser-google

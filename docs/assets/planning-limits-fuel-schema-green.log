@@ -1,0 +1,274 @@
+TAP version 13
+# Subtest: private quantity assessment supports one required source pump without public-price authority
+ok 1 - private quantity assessment supports one required source pump without public-price authority
+  ---
+  duration_ms: 4.2985
+  type: 'test'
+  ...
+# Subtest: private fuel resolver binds exact station coordinates and grade without requiring a literal address label
+ok 2 - private fuel resolver binds exact station coordinates and grade without requiring a literal address label
+  ---
+  duration_ms: 0.627709
+  type: 'test'
+  ...
+# Subtest: original report and fetch ages and shortages never acquire new price lifetime
+ok 3 - original report and fetch ages and shortages never acquire new price lifetime
+  ---
+  duration_ms: 0.327917
+  type: 'test'
+  ...
+# Subtest: energy purchases derive exact rounded reported pump cents and keep unknown extra fees separate
+ok 4 - energy purchases derive exact rounded reported pump cents and keep unknown extra fees separate
+  ---
+  duration_ms: 1.534417
+  type: 'test'
+  ...
+# Subtest: source bridge rejects monetary spoofing, duplicate offers and unsupported sidecar selectors
+ok 5 - source bridge rejects monetary spoofing, duplicate offers and unsupported sidecar selectors
+  ---
+  duration_ms: 1.496666
+  type: 'test'
+  ...
+# Subtest: missing or expired source prices never fall back to a manual purchase price in energy or journey
+ok 6 - missing or expired source prices never fall back to a manual purchase price in energy or journey
+  ---
+  duration_ms: 20.95575
+  type: 'test'
+  ...
+# Subtest: comparison re-resolves fuel evidence after awaited toll work and suppresses expired winners
+ok 7 - comparison re-resolves fuel evidence after awaited toll work and suppresses expired winners
+  ---
+  duration_ms: 2.127834
+  type: 'test'
+  ...
+# Subtest: live services expose the same private fuel-price resolver to energy and joint services
+ok 8 - live services expose the same private fuel-price resolver to energy and joint services
+  ---
+  duration_ms: 3.117625
+  type: 'test'
+  ...
+# Subtest: source prices and explicit zero tolls permit a finite comparison while an unmatched alternative blocks its winner
+ok 9 - source prices and explicit zero tolls permit a finite comparison while an unmatched alternative blocks its winner
+  ---
+  duration_ms: 1.945375
+  type: 'test'
+  ...
+# Subtest: source-backed half-cent rounding uses milli-litres and never charges consumed energy again
+ok 10 - source-backed half-cent rounding uses milli-litres and never charges consumed energy again
+  ---
+  duration_ms: 0.784583
+  type: 'test'
+  ...
+# Subtest: expiry crossing during synchronous optimization cannot issue a stale price winner
+ok 11 - expiry crossing during synchronous optimization cannot issue a stale price winner
+  ---
+  duration_ms: 0.318458
+  type: 'test'
+  ...
+# Subtest: unknown fee expansion keeps the aggregate 64-obligation cap and sidecar fields remain strict
+ok 12 - unknown fee expansion keeps the aggregate 64-obligation cap and sidecar fields remain strict
+  ---
+  duration_ms: 0.398792
+  type: 'test'
+  ...
+# Subtest: 32 expired source offers and unknown extra fees meet 64 slots exactly; one declared unknown exceeds the cap
+ok 13 - 32 expired source offers and unknown extra fees meet 64 slots exactly; one declared unknown exceeds the cap
+  ---
+  duration_ms: 1.374833
+  type: 'test'
+  ...
+# Subtest: same-origin HTTP energy, journey and comparison endpoints use the private fuel registry without providers
+ok 14 - same-origin HTTP energy, journey and comparison endpoints use the private fuel registry without providers
+  ---
+  duration_ms: 21.042333
+  type: 'test'
+  ...
+# Subtest: private prices generate exact two quantities and actual quantity repricing keeps unknown fees and original deadline
+ok 15 - private prices generate exact two quantities and actual quantity repricing keeps unknown fees and original deadline
+  ---
+  duration_ms: 5.681958
+  type: 'test'
+  ...
+# Subtest: unsupported quantity seeds routes grades duplicate sources or offers fail before local resolvers
+ok 16 - unsupported quantity seeds routes grades duplicate sources or offers fail before local resolvers
+  ---
+  duration_ms: 1.26775
+  type: 'test'
+  ...
+# Subtest: unknown changed or expired evidence fails unavailable without partial purchase publication
+ok 17 - unknown changed or expired evidence fails unavailable without partial purchase publication
+  ---
+  duration_ms: 3.470125
+  type: 'test'
+  ...
+# Subtest: infeasible two-positive-fill routes fail unavailable and repricing never renews source life
+ok 18 - infeasible two-positive-fill routes fail unavailable and repricing never renews source life
+  ---
+  duration_ms: 1.6425
+  type: 'test'
+  ...
+# Subtest: HTTP route uses normal origin method JSON size and API rate guards; exact math alias exposes no other shared files
+ok 19 - HTTP route uses normal origin method JSON size and API rate guards; exact math alias exposes no other shared files
+  ---
+  duration_ms: 38.575417
+  type: 'test'
+  ...
+# Subtest: actual-quantity fee bound and changed private route fail closed without renewed quotes
+ok 20 - actual-quantity fee bound and changed private route fail closed without renewed quotes
+  ---
+  duration_ms: 4.276417
+  type: 'test'
+  ...
+# Subtest: malformed profile costs and hidden authority fail before a source lookup
+ok 21 - malformed profile costs and hidden authority fail before a source lookup
+  ---
+  duration_ms: 0.282125
+  type: 'test'
+  ...
+# Subtest: new quantity endpoint shares the global bounded API rate limit
+ok 22 - new quantity endpoint shares the global bounded API rate limit
+  ---
+  duration_ms: 3.98475
+  type: 'test'
+  ...
+# Subtest: three through eight selected stations reprice every positive quantity and retain fixed terminal inventory
+ok 23 - three through eight selected stations reprice every positive quantity and retain fixed terminal inventory
+  ---
+  duration_ms: 3.133083
+  type: 'test'
+  ...
+# Subtest: ordered fuel purchases preserve intervening stays and match unordered private price selections by identity
+ok 24 - ordered fuel purchases preserve intervening stays and match unordered private price selections by identity
+  ---
+  duration_ms: 0.685625
+  type: 'test'
+  ...
+# Subtest: multi-station source changes and mid-repricing expiry never publish partial purchases
+ok 25 - multi-station source changes and mid-repricing expiry never publish partial purchases
+  ---
+  duration_ms: 0.91675
+  type: 'test'
+  ...
+# Subtest: multi-station exhaustive state bound is an explicit unavailable result without quantity repricing
+ok 26 - multi-station exhaustive state bound is an explicit unavailable result without quantity repricing
+  ---
+  duration_ms: 0.252292
+  type: 'test'
+  ...
+# Subtest: extra offers duplicate stations and excess waypoint counts fail before private evidence lookup
+ok 27 - extra offers duplicate stations and excess waypoint counts fail before private evidence lookup
+  ---
+  duration_ms: 0.536125
+  type: 'test'
+  ...
+# Subtest: multi-station quantity repricing clamps each source lifetime and rejects a changed road
+ok 28 - multi-station quantity repricing clamps each source lifetime and rejects a changed road
+  ---
+  duration_ms: 0.943541
+  type: 'test'
+  ...
+# Subtest: HTTP multi-station purchase plan exposes only its exact shared arithmetic alias
+ok 29 - HTTP multi-station purchase plan exposes only its exact shared arithmetic alias
+  ---
+  duration_ms: 13.327083
+  type: 'test'
+  ...
+# Subtest: HTTP planning begin binds a real private root and returns an opaque finite operation
+ok 30 - HTTP planning begin binds a real private root and returns an opaque finite operation
+  ---
+  duration_ms: 19.304667
+  type: 'test'
+  ...
+# Subtest: HTTP body trickle expires before JSON completion and cannot dispatch later
+ok 31 - HTTP body trickle expires before JSON completion and cannot dispatch later
+  ---
+  duration_ms: 73.113334
+  type: 'test'
+  ...
+# Subtest: HTTP hung route returns deadline before fixture release and never publishes a late ticket
+ok 32 - HTTP hung route returns deadline before fixture release and never publishes a late ticket
+  ---
+  duration_ms: 127.054333
+  type: 'test'
+  ...
+# Subtest: HTTP multiphase search keeps its original monotonic deadline rather than resetting per request
+ok 33 - HTTP multiphase search keeps its original monotonic deadline rather than resetting per request
+  ---
+  duration_ms: 248.457541
+  type: 'test'
+  ...
+# Subtest: HTTP unknown random and wrong-principal operation authority rejects before upstream dispatch
+ok 34 - HTTP unknown random and wrong-principal operation authority rejects before upstream dispatch
+  ---
+  duration_ms: 11.136958
+  type: 'test'
+  ...
+# Subtest: HTTP source-selected inserted point shares original family but arbitrary client point cannot route
+ok 35 - HTTP source-selected inserted point shares original family but arbitrary client point cannot route
+  ---
+  duration_ms: 18.200583
+  type: 'test'
+  ...
+# Subtest: HTTP foreign road family and changed declared party reject before hotel upstream work
+ok 36 - HTTP foreign road family and changed declared party reject before hotel upstream work
+  ---
+  duration_ms: 9.148917
+  type: 'test'
+  ...
+# Subtest: HTTP compared journey binds the original departure date party and schedule
+ok 37 - HTTP compared journey binds the original departure date party and schedule
+  ---
+  duration_ms: 10.060209
+  type: 'test'
+  ...
+# Subtest: HTTP operation issuance refuses unknown roots route aliases and unbound registry roads
+ok 38 - HTTP operation issuance refuses unknown roots route aliases and unbound registry roads
+  ---
+  duration_ms: 4.738459
+  type: 'test'
+  ...
+# Subtest: HTTP binding accepts reordered equivalent objects and still rejects changed values
+ok 39 - HTTP binding accepts reordered equivalent objects and still rejects changed values
+  ---
+  duration_ms: 7.691
+  type: 'test'
+  ...
+# Subtest: HTTP binding preserves ordered child ages and rejects changed array order before supplier work
+ok 40 - HTTP binding preserves ordered child ages and rejects changed array order before supplier work
+  ---
+  duration_ms: 4.963375
+  type: 'test'
+  ...
+# Subtest: HTTP actual default meal policy reaches source discovery despite canonical binding key order
+ok 41 - HTTP actual default meal policy reaches source discovery despite canonical binding key order
+  ---
+  duration_ms: 48.59325
+  type: 'test'
+  ...
+# Subtest: HTTP direct fuel sizing binds its single road and reaches genuine private source assessment
+ok 42 - HTTP direct fuel sizing binds its single road and reaches genuine private source assessment
+  ---
+  duration_ms: 5.102708
+  type: 'test'
+  ...
+# Subtest: HTTP direct fuel sizing rejects foreign multi-route missing and wrapped authority before assessment
+ok 43 - HTTP direct fuel sizing rejects foreign multi-route missing and wrapped authority before assessment
+  ---
+  duration_ms: 12.047209
+  type: 'test'
+  ...
+# Subtest: HTTP bound fuel sizing retains downstream schema station and immutable source checks
+ok 44 - HTTP bound fuel sizing retains downstream schema station and immutable source checks
+  ---
+  duration_ms: 3.619209
+  type: 'test'
+  ...
+1..44
+# tests 44
+# suites 0
+# pass 44
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 666.492084

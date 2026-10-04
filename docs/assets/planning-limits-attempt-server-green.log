@@ -1,0 +1,310 @@
+TAP version 13
+# Subtest: same active binding returns the original opaque context and spent allowance across phases
+ok 1 - same active binding returns the original opaque context and spent allowance across phases
+  ---
+  duration_ms: 2.453041
+  type: 'test'
+  ...
+# Subtest: immutable detached inputs and returned snapshots cannot alter bindings or limits
+ok 2 - immutable detached inputs and returned snapshots cannot alter bindings or limits
+  ---
+  duration_ms: 0.4515
+  type: 'test'
+  ...
+# Subtest: fixed monotonic deadline survives new phases and backward UTC movement
+ok 3 - fixed monotonic deadline survives new phases and backward UTC movement
+  ---
+  duration_ms: 0.210709
+  type: 'test'
+  ...
+# Subtest: original UTC source expiry cannot be renewed by a new begin or descendant
+ok 4 - original UTC source expiry cannot be renewed by a new begin or descendant
+  ---
+  duration_ms: 0.133791
+  type: 'test'
+  ...
+# Subtest: unknown, malformed, duplicate-root and wrong-principal authority fail closed
+ok 5 - unknown, malformed, duplicate-root and wrong-principal authority fail closed
+  ---
+  duration_ms: 0.181125
+  type: 'test'
+  ...
+# Subtest: concurrent pending permits cannot oversubscribe, failed uncommitted admission releases, committed spend never refunds
+ok 6 - concurrent pending permits cannot oversubscribe, failed uncommitted admission releases, committed spend never refunds
+  ---
+  duration_ms: 0.230875
+  type: 'test'
+  ...
+# Subtest: durable reservation committed during expiry stays spent and cannot refund its permit
+ok 7 - durable reservation committed during expiry stays spent and cannot refund its permit
+  ---
+  duration_ms: 0.24925
+  type: 'test'
+  ...
+# Subtest: undeclared provider names and client-supplied limits cannot acquire allowances
+ok 8 - undeclared provider names and client-supplied limits cannot acquire allowances
+  ---
+  duration_ms: 0.188791
+  type: 'test'
+  ...
+# Subtest: trusted observed points authorize inserted roads while endpoints and original waypoint order stay bound
+ok 9 - trusted observed points authorize inserted roads while endpoints and original waypoint order stay bound
+  ---
+  duration_ms: 0.928625
+  type: 'test'
+  ...
+# Subtest: observations never trust echoed request/context/source geometry or unavailable rows
+ok 10 - observations never trust echoed request/context/source geometry or unavailable rows
+  ---
+  duration_ms: 0.39725
+  type: 'test'
+  ...
+# Subtest: fuel lon/lat and charging coordinates are admitted only from explicit station response rows
+ok 11 - fuel lon/lat and charging coordinates are admitted only from explicit station response rows
+  ---
+  duration_ms: 0.215375
+  type: 'test'
+  ...
+# Subtest: root and authorized descendants share one bounded family, no returned copy can widen it
+ok 12 - root and authorized descendants share one bounded family, no returned copy can widen it
+  ---
+  duration_ms: 0.808875
+  type: 'test'
+  ...
+# Subtest: binding checks compare canonical partial fields and reject changed declarations
+ok 13 - binding checks compare canonical partial fields and reject changed declarations
+  ---
+  duration_ms: 0.120959
+  type: 'test'
+  ...
+# Subtest: active capacity never evicts existing authority and changed bindings cannot reset one context
+ok 14 - active capacity never evicts existing authority and changed bindings cannot reset one context
+  ---
+  duration_ms: 0.158667
+  type: 'test'
+  ...
+# Subtest: bounded bindings reject deep, oversized, sparse and non-JSON authority before issuance
+ok 15 - bounded bindings reject deep, oversized, sparse and non-JSON authority before issuance
+  ---
+  duration_ms: 0.129417
+  type: 'test'
+  ...
+# Subtest: real idle expiry aborts the shared operation signal without requiring another request
+ok 16 - real idle expiry aborts the shared operation signal without requiring another request
+  ---
+  duration_ms: 51.277375
+  type: 'test'
+  ...
+# Subtest: explicit partial corridor rows and partial energy station rows authorize only successful observed points
+ok 17 - explicit partial corridor rows and partial energy station rows authorize only successful observed points
+  ---
+  duration_ms: 0.424583
+  type: 'test'
+  ...
+# Subtest: observed point expiry cannot be renewed through a later observation or child road
+ok 18 - observed point expiry cannot be renewed through a later observation or child road
+  ---
+  duration_ms: 0.197916
+  type: 'test'
+  ...
+# Subtest: original ordered waypoints cannot be rearranged even after observation registers those coordinates
+ok 19 - original ordered waypoints cannot be rearranged even after observation registers those coordinates
+  ---
+  duration_ms: 0.106708
+  type: 'test'
+  ...
+# Subtest: observation capacity rejects the entire new batch and retains earlier trusted points
+ok 20 - observation capacity rejects the entire new batch and retains earlier trusted points
+  ---
+  duration_ms: 0.285042
+  type: 'test'
+  ...
+# Subtest: a backward monotonic clock invalidates rather than extends an operation
+ok 21 - a backward monotonic clock invalidates rather than extends an operation
+  ---
+  duration_ms: 0.079666
+  type: 'test'
+  ...
+# Subtest: registry disposal aborts signals without refunding a committed permit
+ok 22 - registry disposal aborts signals without refunding a committed permit
+  ---
+  duration_ms: 0.112208
+  type: 'test'
+  ...
+# Subtest: four sequential retired contexts release active capacity while authentic retirement is idempotent
+ok 23 - four sequential retired contexts release active capacity while authentic retirement is idempotent
+  ---
+  duration_ms: 0.288958
+  type: 'test'
+  ...
+# Subtest: resuming the same identity rotates token while preserving counts deadline and revoked old handles
+ok 24 - resuming the same identity rotates token while preserving counts deadline and revoked old handles
+  ---
+  duration_ms: 0.30725
+  type: 'test'
+  ...
+# Subtest: delayed retirement of an old token cannot abort a resumed identical search
+ok 25 - delayed retirement of an old token cannot abort a resumed identical search
+  ---
+  duration_ms: 0.145625
+  type: 'test'
+  ...
+# Subtest: distinct deliberate attempt nonces separate active tokens without resetting family spend or deadline
+ok 26 - distinct deliberate attempt nonces separate active tokens without resetting family spend or deadline
+  ---
+  duration_ms: 0.235833
+  type: 'test'
+  ...
+# Subtest: attempt nonce is optional validated transport identity and never substitutes for a root
+ok 27 - attempt nonce is optional validated transport identity and never substitutes for a root
+  ---
+  duration_ms: 0.242667
+  type: 'test'
+  ...
+# Subtest: changed bindings on the same validated root share spent pending allowances and the original deadline
+ok 28 - changed bindings on the same validated root share spent pending allowances and the original deadline
+  ---
+  duration_ms: 0.171708
+  type: 'test'
+  ...
+# Subtest: expired families cannot reset their deadline through unchanged or changed bindings
+ok 29 - expired families cannot reset their deadline through unchanged or changed bindings
+  ---
+  duration_ms: 0.144959
+  type: 'test'
+  ...
+# Subtest: retirement holds active capacity until actual tracked supplier drain settles
+ok 30 - retirement holds active capacity until actual tracked supplier drain settles
+  ---
+  duration_ms: 0.18225
+  type: 'test'
+  ...
+# Subtest: bounded retained contexts never evict or reset an unexpired identity
+ok 31 - bounded retained contexts never evict or reset an unexpired identity
+  ---
+  duration_ms: 0.246625
+  type: 'test'
+  ...
+# Subtest: source-expired tombstones remain retained until tracked drain settles
+ok 32 - source-expired tombstones remain retained until tracked drain settles
+  ---
+  duration_ms: 0.396916
+  type: 'test'
+  ...
+# Subtest: road preflight rejects a full shared family before a global ticket can be registered
+ok 33 - road preflight rejects a full shared family before a global ticket can be registered
+  ---
+  duration_ms: 0.481709
+  type: 'test'
+  ...
+# Subtest: explicit fairness setup creates private version2 with random persistent salt, while legacy initializer remains version1
+ok 34 - explicit fairness setup creates private version2 with random persistent salt, while legacy initializer remains version1
+  ---
+  duration_ms: 51.4345
+  type: 'test'
+  ...
+# Subtest: one caller cannot exhaust the 38 restaurant attempts; second caller gets its allowance and restart retains first usage
+ok 35 - one caller cannot exhaust the 38 restaurant attempts; second caller gets its allowance and restart retains first usage
+  ---
+  duration_ms: 492.662375
+  type: 'test'
+  ...
+# Subtest: provider-specific caller limits stay underneath durable global caps
+ok 36 - provider-specific caller limits stay underneath durable global caps
+  ---
+  duration_ms: 1158.632333
+  type: 'test'
+  ...
+# Subtest: production cannot bypass fairness through absent principal, version1 or malformed version2
+ok 37 - production cannot bypass fairness through absent principal, version1 or malformed version2
+  ---
+  duration_ms: 12.714583
+  type: 'test'
+  ...
+# Subtest: supplying a principal requires valid version2 outside production too
+ok 38 - supplying a principal requires valid version2 outside production too
+  ---
+  duration_ms: 17.278084
+  type: 'test'
+  ...
+# Subtest: private HMAC counters and status expose no raw caller, salt or digests
+ok 39 - private HMAC counters and status expose no raw caller, salt or digests
+  ---
+  duration_ms: 17.449209
+  type: 'test'
+  ...
+# Subtest: UTC-day rollover resets caller counts, while clock rollback cannot restore spent or erase later counters
+ok 40 - UTC-day rollover resets caller counts, while clock rollback cannot restore spent or erase later counters
+  ---
+  duration_ms: 110.584917
+  type: 'test'
+  ...
+# Subtest: explicit stopped-operator migration preserves all usage, initializes fairness and cannot reset version2
+ok 41 - explicit stopped-operator migration preserves all usage, initializes fairness and cannot reset version2
+  ---
+  duration_ms: 55.935
+  type: 'test'
+  ...
+# Subtest: principal map growth and serialized ledger size fail closed without losing committed entries
+ok 42 - principal map growth and serialized ledger size fail closed without losing committed entries
+  ---
+  duration_ms: 1659.24375
+  type: 'test'
+  ...
+# Subtest: aborted admission and expired checks spend nothing or acquire a lock
+ok 43 - aborted admission and expired checks spend nothing or acquire a lock
+  ---
+  duration_ms: 7.434792
+  type: 'test'
+  ...
+# Subtest: abort cancels held-lock wait promptly without reclaiming the other holder or spending
+ok 44 - abort cancels held-lock wait promptly without reclaiming the other holder or spending
+  ---
+  duration_ms: 29.714917
+  type: 'test'
+  ...
+# Subtest: once a real persistence file is created, cancellation drains durable commit and releases only its own lock
+ok 45 - once a real persistence file is created, cancellation drains durable commit and releases only its own lock
+  ---
+  duration_ms: 34.349166
+  type: 'test'
+  ...
+# Subtest: separate Node restart retains caller allowance without persisting raw caller identity
+ok 46 - separate Node restart retains caller allowance without persisting raw caller identity
+  ---
+  duration_ms: 512.629375
+  type: 'test'
+  ...
+# Subtest: operator CLI initializes fairness and requires stopped-instance acknowledgement for preserving migration
+ok 47 - operator CLI initializes fairness and requires stopped-instance acknowledgement for preserving migration
+  ---
+  duration_ms: 164.106167
+  type: 'test'
+  ...
+# Subtest: status exposes the safe worst-case caller bound and disables new-caller admission at saturation
+ok 48 - status exposes the safe worst-case caller bound and disables new-caller admission at saturation
+  ---
+  duration_ms: 1670.079375
+  type: 'test'
+  ...
+# Subtest: previously valid larger version2 maps remain readable and spent while caller and byte saturation are diagnosed
+ok 49 - previously valid larger version2 maps remain readable and spent while caller and byte saturation are diagnosed
+  ---
+  duration_ms: 39.131042
+  type: 'test'
+  ...
+# Subtest: nominal caller bound fits every full multi-provider row and largest accepted global counter without raising read limits
+ok 50 - nominal caller bound fits every full multi-provider row and largest accepted global counter without raising read limits
+  ---
+  duration_ms: 15.909792
+  type: 'test'
+  ...
+1..50
+# tests 50
+# suites 0
+# pass 50
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6090.085917

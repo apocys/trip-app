@@ -1,0 +1,174 @@
+TAP version 13
+# Subtest: HTTP planning begin binds a real private root and returns an opaque finite operation
+not ok 1 - HTTP planning begin binds a real private root and returns an opaque finite operation
+  ---
+  duration_ms: 14.885917
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-http.test.mjs:38:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    404 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    Object.begin (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-http.test.mjs:33:113)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-http.test.mjs:39:34)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: HTTP body trickle expires before JSON completion and cannot dispatch later
+not ok 2 - HTTP body trickle expires before JSON completion and cannot dispatch later
+  ---
+  duration_ms: 3005.380375
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-http.test.mjs:42:1'
+  failureType: 'testTimeoutFailure'
+  error: 'test timed out after 3000ms'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: HTTP hung route returns deadline before fixture release and never publishes a late ticket
+not ok 3 - HTTP hung route returns deadline before fixture release and never publishes a late ticket
+  ---
+  duration_ms: 3005.991375
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-http.test.mjs:50:1'
+  failureType: 'testTimeoutFailure'
+  error: 'test timed out after 3000ms'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: HTTP multiphase search keeps its original monotonic deadline rather than resetting per request
+not ok 4 - HTTP multiphase search keeps its original monotonic deadline rather than resetting per request
+  ---
+  duration_ms: 4.890583
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-http.test.mjs:60:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    404 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    Object.begin (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-http.test.mjs:33:113)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-http.test.mjs:62:281)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: HTTP unknown random and wrong-principal operation authority rejects before upstream dispatch
+not ok 5 - HTTP unknown random and wrong-principal operation authority rejects before upstream dispatch
+  ---
+  duration_ms: 2.105917
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-http.test.mjs:68:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    404 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    Object.begin (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-http.test.mjs:33:113)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-http.test.mjs:69:34)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: HTTP source-selected inserted point shares original family but arbitrary client point cannot route
+not ok 6 - HTTP source-selected inserted point shares original family but arbitrary client point cannot route
+  ---
+  duration_ms: 2.789083
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-http.test.mjs:76:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    404 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    Object.begin (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-http.test.mjs:33:113)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-http.test.mjs:77:34)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: HTTP foreign road family and changed declared party reject before hotel upstream work
+not ok 7 - HTTP foreign road family and changed declared party reject before hotel upstream work
+  ---
+  duration_ms: 1.52975
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-http.test.mjs:83:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    404 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    Object.begin (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-http.test.mjs:33:113)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-http.test.mjs:84:34)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: HTTP compared journey binds the original departure date party and schedule
+not ok 8 - HTTP compared journey binds the original departure date party and schedule
+  ---
+  duration_ms: 1.506958
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-http.test.mjs:90:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    404 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    Object.begin (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-http.test.mjs:33:113)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-http.test.mjs:91:34)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 0
+# fail 6
+# cancelled 2
+# skipped 0
+# todo 0
+# duration_ms 6120.03

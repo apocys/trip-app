@@ -1,0 +1,124 @@
+TAP version 13
+# Subtest: one opaque header binds every initial source, generated road, energy and comparison POST without leaking into payload or result
+ok 1 - one opaque header binds every initial source, generated road, energy and comparison POST without leaking into payload or result
+  ---
+  duration_ms: 36.885625
+  type: 'test'
+  ...
+# Subtest: an unsupported or external URL never receives the private operation token
+ok 2 - an unsupported or external URL never receives the private operation token
+  ---
+  duration_ms: 2.966292
+  type: 'test'
+  ...
+# Subtest: operation startup errors fail closed before any source request and typed error codes do not invent cooldowns
+ok 3 - operation startup errors fail closed before any source request and typed error codes do not invent cooldowns
+  ---
+  duration_ms: 5.218625
+  type: 'test'
+  ...
+# Subtest: malformed operation authority or road geometry in startup body cannot start discovery
+ok 4 - malformed operation authority or road geometry in startup body cannot start discovery
+  ---
+  duration_ms: 4.898625
+  type: 'test'
+  ...
+# Subtest: one monotonic deadline survives wall-clock changes and later responses cannot extend it
+ok 5 - one monotonic deadline survives wall-clock changes and later responses cannot extend it
+  ---
+  duration_ms: 2.164625
+  type: 'test'
+  ...
+# Subtest: abort during body reading stops the operation and no later source work can dispatch
+ok 6 - abort during body reading stops the operation and no later source work can dispatch
+  ---
+  duration_ms: 1.808708
+  type: 'test'
+  ...
+# Subtest: the HTTP cap includes a stalled response body and terminates the whole operation without automatic retry
+ok 7 - the HTTP cap includes a stalled response body and terminates the whole operation without automatic retry
+  ---
+  duration_ms: 2.512958
+  type: 'test'
+  ...
+# Subtest: the operation cap interrupts an ignored abort while keeping disposal and future calls bounded
+ok 8 - the operation cap interrupts an ignored abort while keeping disposal and future calls bounded
+  ---
+  duration_ms: 0.351667
+  type: 'test'
+  ...
+# Subtest: disposing a successfully completed operation removes its authority and prevents reuse
+ok 9 - disposing a successfully completed operation removes its authority and prevents reuse
+  ---
+  duration_ms: 3.169458
+  type: 'test'
+  ...
+# Subtest: operation identity projects declared energy only and excludes nested supplier offers and clocks
+ok 10 - operation identity projects declared energy only and excludes nested supplier offers and clocks
+  ---
+  duration_ms: 0.239583
+  type: 'test'
+  ...
+# Subtest: dispose synchronously revokes source authority and sends one bounded authentic retirement even after user cancellation
+ok 11 - dispose synchronously revokes source authority and sends one bounded authentic retirement even after user cancellation
+  ---
+  duration_ms: 3.382875
+  type: 'test'
+  ...
+# Subtest: retirement fetch ignoring abort cannot hang disposal or dispatch another source
+ok 12 - retirement fetch ignoring abort cannot hang disposal or dispatch another source
+  ---
+  duration_ms: 22.557916
+  type: 'test'
+  ...
+# Subtest: retirement body ignoring abort cannot hang disposal or dispatch another source
+ok 13 - retirement body ignoring abort cannot hang disposal or dispatch another source
+  ---
+  duration_ms: 22.33625
+  type: 'test'
+  ...
+# Subtest: retirement errors settle once without exposing supplier text or retrying sources
+ok 14 - retirement errors settle once without exposing supplier text or retrying sources
+  ---
+  duration_ms: 1.722708
+  type: 'test'
+  ...
+# Subtest: retirement cleanup duration is capped before startup without accepting invalid configuration
+ok 15 - retirement cleanup duration is capped before startup without accepting invalid configuration
+  ---
+  duration_ms: 0.188166
+  type: 'test'
+  ...
+# Subtest: a lost startup response never invents retirement authority
+ok 16 - a lost startup response never invents retirement authority
+  ---
+  duration_ms: 0.868834
+  type: 'test'
+  ...
+# Subtest: distinct deliberate starts have cryptographic transport-only attempt identities while previous retirement is pending
+ok 17 - distinct deliberate starts have cryptographic transport-only attempt identities while previous retirement is pending
+  ---
+  duration_ms: 6.52125
+  type: 'test'
+  ...
+# Subtest: startup body latency consumes returned family allowance instead of renewing it at receipt
+ok 18 - startup body latency consumes returned family allowance instead of renewing it at receipt
+  ---
+  duration_ms: 1.502333
+  type: 'test'
+  ...
+# Subtest: a startup body that consumes all remaining family allowance is rejected and retires its valid known token
+ok 19 - a startup body that consumes all remaining family allowance is rejected and retires its valid known token
+  ---
+  duration_ms: 1.305625
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 161.710167

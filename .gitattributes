@@ -30,3 +30,15 @@ docs/assets/installed-repair-worker-red.log whitespace=-blank-at-eol
 
 # Preserve blank context in this exact planning-review replay patch.
 docs/assets/planning-review-candidate.patch whitespace=-blank-at-eol
+
+# Preserve only these exact raw planning-stage diagnostic captures.
+docs/assets/planning-limits-node-failure.log whitespace=-blank-at-eol
+docs/assets/planning-limits-semantic-red.log whitespace=-blank-at-eol
+docs/assets/planning-limits-retirement-client-red.log whitespace=-blank-at-eol
+docs/assets/planning-limits-ledger-capacity-red.log whitespace=-blank-at-eol
+docs/assets/planning-limits-startup-deadline-red.log whitespace=-blank-at-eol
+docs/assets/planning-limits-retirement-rate-red.log whitespace=-blank-at-eol
+docs/assets/planning-limits-retirement-replay-red.log whitespace=-blank-at-eol
+docs/assets/planning-limits-drain-red.log whitespace=-blank-at-eol
+docs/assets/planning-limits-dispatch-counter-red.log whitespace=-blank-at-eol
+docs/assets/planning-limits-fuel-schema-red.log whitespace=-blank-at-eol

@@ -1,0 +1,344 @@
+TAP version 13
+# Subtest: typed planning reasons survive signal cancellation and allowance authority is checked
+ok 1 - typed planning reasons survive signal cancellation and allowance authority is checked
+  ---
+  duration_ms: 1.104542
+  type: 'test'
+  ...
+# Subtest: owned monotonic deadline expires without relying on wall clock and preserves physical drain
+ok 2 - owned monotonic deadline expires without relying on wall clock and preserves physical drain
+  ---
+  duration_ms: 2.554166
+  type: 'test'
+  ...
+# Subtest: real deadline bounds a never-cooperative promise and dispose keeps an external typed reason
+ok 3 - real deadline bounds a never-cooperative promise and dispose keeps an external typed reason
+  ---
+  duration_ms: 21.34175
+  type: 'test'
+  ...
+# Subtest: short deadline subscriber expires without cancelling surviving shared supplier or double charging
+ok 4 - short deadline subscriber expires without cancelling surviving shared supplier or double charging
+  ---
+  duration_ms: 23.193708
+  type: 'test'
+  ...
+# Subtest: exhausted first subscriber settles alone while eligible survivor owns one permit and budget principal
+ok 5 - exhausted first subscriber settles alone while eligible survivor owns one permit and budget principal
+  ---
+  duration_ms: 0.780708
+  type: 'test'
+  ...
+# Subtest: global denial releases plan permit with no plan charge and no phantom fetch
+ok 6 - global denial releases plan permit with no plan charge and no phantom fetch
+  ---
+  duration_ms: 0.407833
+  type: 'test'
+  ...
+# Subtest: reservation finishing after all deadlines remains charged and occupies capacity until physically drained
+ok 7 - reservation finishing after all deadlines remains charged and occupies capacity until physically drained
+  ---
+  duration_ms: 23.174084
+  type: 'test'
+  ...
+# Subtest: paid captured owner expiry during reservation does not couple a live shared subscriber or charge twice
+ok 8 - paid captured owner expiry during reservation does not couple a live shared subscriber or charge twice
+  ---
+  duration_ms: 22.666959
+  type: 'test'
+  ...
+# Subtest: every exhausted subscriber receives typed allowance and no global reservation starts
+ok 9 - every exhausted subscriber receives typed allowance and no global reservation starts
+  ---
+  duration_ms: 0.388292
+  type: 'test'
+  ...
+# Subtest: legacy caller without allowance still uses admission and exactly one cold reservation
+ok 10 - legacy caller without allowance still uses admission and exactly one cold reservation
+  ---
+  duration_ms: 0.336167
+  type: 'test'
+  ...
+# Subtest: pre-aborted and invalid deadline lifetimes retain typed status without supplier work
+ok 11 - pre-aborted and invalid deadline lifetimes retain typed status without supplier work
+  ---
+  duration_ms: 0.218959
+  type: 'test'
+  ...
+# Subtest: lost monotonic authority fails closed instead of extending a planning deadline
+ok 12 - lost monotonic authority fails closed instead of extending a planning deadline
+  ---
+  duration_ms: 0.091375
+  type: 'test'
+  ...
+# Subtest: synchronous or asynchronous budget errors release an unspent permit
+ok 13 - synchronous or asynchronous budget errors release an unspent permit
+  ---
+  duration_ms: 1.253458
+  type: 'test'
+  ...
+# Subtest: all callers expire while a reservation declines later: pending capacity drains without spend
+ok 14 - all callers expire while a reservation declines later: pending capacity drains without spend
+  ---
+  duration_ms: 21.587958
+  type: 'test'
+  ...
+# Subtest: request-owned late response cancellation itself remains physically draining
+ok 15 - request-owned late response cancellation itself remains physically draining
+  ---
+  duration_ms: 32.92575
+  type: 'test'
+  ...
+# Subtest: typed authority lost just before cold admission settles only that owner
+ok 16 - typed authority lost just before cold admission settles only that owner
+  ---
+  duration_ms: 0.227792
+  type: 'test'
+  ...
+# Subtest: every subscriber tracks the identical physical drain promise without delaying cancellation or survivor delivery
+ok 17 - every subscriber tracks the identical physical drain promise without delaying cancellation or survivor delivery
+  ---
+  duration_ms: 0.5
+  type: 'test'
+  ...
+# Subtest: logical timeout leaves operation drain unresolved until a non-abortable physical supplier settles
+ok 18 - logical timeout leaves operation drain unresolved until a non-abortable physical supplier settles
+  ---
+  duration_ms: 20.179375
+  type: 'test'
+  ...
+# Subtest: joiners receive the original drain identity so an operation can deduplicate repeated tracking
+ok 19 - joiners receive the original drain identity so an operation can deduplicate repeated tracking
+  ---
+  duration_ms: 0.461708
+  type: 'test'
+  ...
+# Subtest: a rejected drain tracker cannot leave a phantom subscriber or cancel a valid joiner
+ok 20 - a rejected drain tracker cannot leave a phantom subscriber or cancel a valid joiner
+  ---
+  duration_ms: 0.45025
+  type: 'test'
+  ...
+# Subtest: pre-aborted toll subscriber spends no attempt
+ok 21 - pre-aborted toll subscriber spends no attempt
+  ---
+  duration_ms: 0.777458
+  type: 'test'
+  ...
+# Subtest: one toll subscriber cancels without aborting a surviving subscriber
+ok 22 - one toll subscriber cancels without aborting a surviving subscriber
+  ---
+  duration_ms: 14.094916
+  type: 'test'
+  ...
+# Subtest: expiry during a spent reservation skips fetch and preserves caller error
+ok 23 - expiry during a spent reservation skips fetch and preserves caller error
+  ---
+  duration_ms: 0.507125
+  type: 'test'
+  ...
+# Subtest: all callers abandon held fetch; draining capacity prevents replacement and late data never caches
+ok 24 - all callers abandon held fetch; draining capacity prevents replacement and late data never caches
+  ---
+  duration_ms: 1.982958
+  type: 'test'
+  ...
+# Subtest: every provider path checks cancelled and expired authority before any supplier work
+    # Subtest: hotel rates
+    ok 1 - hotel rates
+      ---
+      duration_ms: 0.321041
+      type: 'test'
+      ...
+    # Subtest: hotel details
+    ok 2 - hotel details
+      ---
+      duration_ms: 0.182667
+      type: 'test'
+      ...
+    # Subtest: IGN geocode
+    ok 3 - IGN geocode
+      ---
+      duration_ms: 0.27125
+      type: 'test'
+      ...
+    # Subtest: IGN reverse
+    ok 4 - IGN reverse
+      ---
+      duration_ms: 0.155959
+      type: 'test'
+      ...
+    # Subtest: OSRM route
+    ok 5 - OSRM route
+      ---
+      duration_ms: 0.188542
+      type: 'test'
+      ...
+    # Subtest: TomTom route
+    ok 6 - TomTom route
+      ---
+      duration_ms: 0.092083
+      type: 'test'
+      ...
+    # Subtest: EV prices
+    ok 7 - EV prices
+      ---
+      duration_ms: 0.172958
+      type: 'test'
+      ...
+    1..7
+ok 25 - every provider path checks cancelled and expired authority before any supplier work
+  ---
+  duration_ms: 5.151
+  type: 'test'
+  ...
+# Subtest: all paid paths prune caller authority after ledger reservation without refund or dispatch
+    # Subtest: hotel rates
+    ok 1 - hotel rates
+      ---
+      duration_ms: 10.032416
+      type: 'test'
+      ...
+    # Subtest: hotel details
+    ok 2 - hotel details
+      ---
+      duration_ms: 1.333542
+      type: 'test'
+      ...
+    # Subtest: TomTom route
+    ok 3 - TomTom route
+      ---
+      duration_ms: 0.828458
+      type: 'test'
+      ...
+    # Subtest: EV prices
+    ok 4 - EV prices
+      ---
+      duration_ms: 0.84225
+      type: 'test'
+      ...
+    1..4
+ok 26 - all paid paths prune caller authority after ledger reservation without refund or dispatch
+  ---
+  duration_ms: 14.727208
+  type: 'test'
+  ...
+# Subtest: each supplier path coalesces, survives one cancelled caller, and returns isolated results
+    # Subtest: hotel rates
+    ok 1 - hotel rates
+      ---
+      duration_ms: 0.967875
+      type: 'test'
+      ...
+    # Subtest: hotel details
+    ok 2 - hotel details
+      ---
+      duration_ms: 0.764416
+      type: 'test'
+      ...
+    # Subtest: IGN geocode
+    ok 3 - IGN geocode
+      ---
+      duration_ms: 1.507042
+      type: 'test'
+      ...
+    # Subtest: IGN reverse
+    ok 4 - IGN reverse
+      ---
+      duration_ms: 1.5965
+      type: 'test'
+      ...
+    # Subtest: OSRM route
+    ok 5 - OSRM route
+      ---
+      duration_ms: 2.248541
+      type: 'test'
+      ...
+    # Subtest: TomTom route
+    ok 6 - TomTom route
+      ---
+      duration_ms: 1.133958
+      type: 'test'
+      ...
+    # Subtest: EV prices
+    ok 7 - EV prices
+      ---
+      duration_ms: 1.497375
+      type: 'test'
+      ...
+    1..7
+ok 27 - each supplier path coalesces, survives one cancelled caller, and returns isolated results
+  ---
+  duration_ms: 11.336208
+  type: 'test'
+  ...
+# Subtest: every supplier response body is cancelled when all subscribers disconnect; cancelled bytes never cache
+    # Subtest: hotel rates
+    ok 1 - hotel rates
+      ---
+      duration_ms: 1.261167
+      type: 'test'
+      ...
+    # Subtest: hotel details
+    ok 2 - hotel details
+      ---
+      duration_ms: 0.613083
+      type: 'test'
+      ...
+    # Subtest: IGN geocode
+    ok 3 - IGN geocode
+      ---
+      duration_ms: 0.3625
+      type: 'test'
+      ...
+    # Subtest: IGN reverse
+    ok 4 - IGN reverse
+      ---
+      duration_ms: 0.343958
+      type: 'test'
+      ...
+    # Subtest: OSRM route
+    ok 5 - OSRM route
+      ---
+      duration_ms: 0.306375
+      type: 'test'
+      ...
+    # Subtest: TomTom route
+    ok 6 - TomTom route
+      ---
+      duration_ms: 0.347083
+      type: 'test'
+      ...
+    # Subtest: EV prices
+    ok 7 - EV prices
+      ---
+      duration_ms: 0.563458
+      type: 'test'
+      ...
+    1..7
+ok 28 - every supplier response body is cancelled when all subscribers disconnect; cancelled bytes never cache
+  ---
+  duration_ms: 5.615541
+  type: 'test'
+  ...
+# Subtest: authority expiry at supplier completion prunes only expired subscriber and preserves isolated live result
+ok 29 - authority expiry at supplier completion prunes only expired subscriber and preserves isolated live result
+  ---
+  duration_ms: 0.783625
+  type: 'test'
+  ...
+# Subtest: physical reader cancellation retains capacity until supplier cancellation settles
+ok 30 - physical reader cancellation retains capacity until supplier cancellation settles
+  ---
+  duration_ms: 0.453541
+  type: 'test'
+  ...
+1..30
+# tests 55
+# suites 0
+# pass 55
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 222.850541

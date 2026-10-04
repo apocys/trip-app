@@ -1,0 +1,81 @@
+TAP version 13
+# Subtest: HTTP direct fuel sizing binds its single road and reaches genuine private source assessment
+not ok 1 - HTTP direct fuel sizing binds its single road and reaches genuine private source assessment
+  ---
+  duration_ms: 18.553792
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-http.test.mjs:158:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    410 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 410
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-http.test.mjs:160:9)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: HTTP direct fuel sizing rejects foreign multi-route missing and wrapped authority before assessment
+not ok 2 - HTTP direct fuel sizing rejects foreign multi-route missing and wrapped authority before assessment
+  ---
+  duration_ms: 7.641167
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-http.test.mjs:163:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    410 !== 400
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 400
+  actual: 410
+  operator: 'strictEqual'
+  stack: |-
+    failure (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-http.test.mjs:46:53)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-http.test.mjs:172:60)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: HTTP bound fuel sizing retains downstream schema station and immutable source checks
+not ok 3 - HTTP bound fuel sizing retains downstream schema station and immutable source checks
+  ---
+  duration_ms: 3.040292
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-http.test.mjs:176:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    410 !== 400
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 400
+  actual: 410
+  operator: 'strictEqual'
+  stack: |-
+    failure (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-http.test.mjs:46:53)
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-http.test.mjs:179:8)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 0
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 101.415541

@@ -1,5 +1,29 @@
 # Hermes account and deployment handoff
 
+**Planning-controls handoff, 4 October 2026:** use [current search-controls scope and migration](PLANNING-SEARCH-LIMITS.md), [frozen receipt](assets/planning-limits-release-verification.json) and [ranked roadmap](EXPERIENCE-ROADMAP.md). Existing ledger v1 requires every instance stopped, a preserved private copy and deliberate `node scripts/init-provider-budget.mjs --migrate /absolute/private-state/budget.json --instances-stopped`. New state initializes v2. Preserve latest counters through rollback with a v2-compatible binary; old v1-only code fails closed. Do not reset ledger usage to make readiness pass. Match reviewed shell/runtime bytes, rerun full acceptance and rehearse hosted shutdown/drain/restore/rollback. Legacy per-plan scope, long-trip query/time feasibility, authentic suppliers and signed phones remain open; local packaging/proxy checks are not production deployment.
+
+Copy-paste follow-up for Hermes:
+
+```text
+Work in /Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app,
+branch main. Integrated executable commit: 9c208a9e1eb6e08795fc1c1c835fb68362392b50.
+Read docs/PLANNING-SEARCH-LIMITS.md, docs/CAPABILITIES.md and the current
+47-item docs/EXPERIENCE-ROADMAP.md before enabling services.
+Evidence: docs/assets/planning-limits-release-verification.json
+SHA256 5ff37f77e13b02627c7550fd9bada51a1f7e4f377037601cf96c41ab1a8484f4.
+Byte lineage: docs/assets/planning-limits-lineage.json.
+Actual local Caddy: docs/assets/planning-limits-proxy-verification.json.
+Use approved provider accounts/restricted credentials in private configuration.
+Stop all instances before deliberate v1-to-v2 budget migration; preserve latest
+counters and use a v2-compatible rollback. Never reset usage to pass readiness.
+Repeat the frozen full gate on the exact proposed staging/release bytes.
+Accept authentic petrol and EV cases, exact entrances/times/whole-party cash,
+contact fallback, charging backup, signed phones/receiving navigation and
+hosted shutdown/drain/privacy/restore/rollback before a production claim.
+Report exact commit/artifacts, commands and PASS/FAIL evidence, spend,
+remaining blockers and whether anything was actually deployed.
+```
+
 Before staging acceptance, run [the full automated release gate](RELEASE-GATE.md) with its recorded external toolchain. It installs no packages and strips provider credentials from fixture subprocesses. Keep authentic account/price, signed physical phone and operational evidence separate; core CI alone cannot approve release.
 
 [Native text-size continuity](NATIVE-TEXT-ACCESSIBILITY.md) now handles Android font changes without recreating the open page and propagates iOS Dynamic Type through absolute text adjustment. The actual Android planner retains unsaved input through a system-font change/background return; genuine iOS WKWebView fixture checks retain input/focus at the largest category. Repeat on the real planner, exact signed artifacts and physical phones. One body-relative scale is not every native text-style curve; browser stress and simulator checks do not approve store readiness. [Earlier short-phone navigation coverage](NAVIGATION-ACCESSIBILITY.md) remains scoped to its recorded revision.

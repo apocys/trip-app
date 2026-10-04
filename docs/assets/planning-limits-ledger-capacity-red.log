@@ -1,0 +1,53 @@
+TAP version 13
+# Subtest: status exposes the safe worst-case caller bound and disables new-caller admission at saturation
+not ok 1 - status exposes the safe worst-case caller bound and disables new-caller admission at saturation
+  ---
+  duration_ms: 1555.241791
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-provider-budget.test.mjs:53:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    undefined !== 121
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 121
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-provider-budget.test.mjs:54:248)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: previously valid larger version2 maps remain readable and spent while caller and byte saturation are diagnosed
+not ok 2 - previously valid larger version2 maps remain readable and spent while caller and byte saturation are diagnosed
+  ---
+  duration_ms: 21.754791
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-provider-budget.test.mjs:56:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-provider-budget.test.mjs:57:727)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1617.465958

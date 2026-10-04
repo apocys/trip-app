@@ -1,0 +1,49 @@
+PASS inputs EN/FR320/390 focus, overflow and44px targets
+HTTP 410 http://127.0.0.1:61994/api/fuel-purchase-plan
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Find your stops
+TEST ONLY — Place Bellecour, Lyon
+TEST ONLY — Allées provençales, Montélimar
+
+2 · 2026-10-06
+
+Stays
+No new stay needed
+Fuel
+E10
+Meals
+After revised routes are prepared
+Plan a refill · E10
+Include refill alternatives
+Refill time · min
+Rest · min
+Extra fees · €
+E10 · Compatible with my vehicle
+
+Service and rest are separate. Blank fees stay unconfirmed.
+
+This search ended. Start again.
+
+Create trip drafts
+Find options
+Cancel
+
+Bounded search · no booking
+
+Sources & limits
+
+0 !== 3
+
+    at file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/easy-fuel-drafts-browser-check.mjs:100:39 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 3,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.1

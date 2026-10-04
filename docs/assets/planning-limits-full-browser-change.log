@@ -1,0 +1,12 @@
+PASS Served en stay confirmation preserves dirty/invalid/cancelled details, exact reviewed guests and visible focus; contact links work independently
+PASS Served fr stay confirmation preserves dirty/invalid/cancelled details, exact reviewed guests and visible focus; contact links work independently
+PASS Exact address and attributed road preview is detached; Cancel keeps chosen stops and meal intent with no supplier call
+PASS Phone change review keeps 44px controls, concise effects, explicit Apply and no horizontal overflow
+PASS Reviewed Apply replaces exact meal place at its original position and retains meal policy and overnight commitment
+PASS One-step Undo restores original places as history without source/timing revival or provider call
+PASS Hotel address change retains exact nights, party, slot and other stops while withdrawing old contacts
+PASS Intervening reservation edit revokes Undo; reported confirmed target opens existing reservation review without replacement work
+PASS French change preview, explicit review and reservation state are localized
+PASS Closed held road response cannot reopen a review or mutate chosen stops
+PASS Actual declared EV stop change retains required charging, clears old offers and shows energy replanning with unknown downstream clocks
+PASS No automatic GPS, unexpected suppliers, runtime errors or mid-run source edits

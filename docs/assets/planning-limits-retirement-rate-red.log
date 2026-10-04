@@ -1,0 +1,51 @@
+TAP version 13
+# Subtest: actual HTTP retirement frees capacity for four sequential searches without supplier dispatch
+ok 1 - actual HTTP retirement frees capacity for four sequential searches without supplier dispatch
+  ---
+  duration_ms: 30.961625
+  type: 'test'
+  ...
+# Subtest: retirement is idempotent, principal-bound and rejects malformed cleanup without reviving work
+ok 2 - retirement is idempotent, principal-bound and rejects malformed cleanup without reviving work
+  ---
+  duration_ms: 13.829542
+  type: 'test'
+  ...
+# Subtest: same-root HTTP resumption rotates cleanup authority without renewing expiry
+ok 3 - same-root HTTP resumption rotates cleanup authority without renewing expiry
+  ---
+  duration_ms: 43.493459
+  type: 'test'
+  ...
+# Subtest: authenticated retirement remains available after ordinary API rate exhaustion without resetting it
+not ok 4 - authenticated retirement remains available after ordinary API rate exhaustion without resetting it
+  ---
+  duration_ms: 6.769333
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-retirement-http.test.mjs:37:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    429 !== 400
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 400
+  actual: 429
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/planning-retirement-http.test.mjs:41:95)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 154.272083
