@@ -1,5 +1,7 @@
 # Miloroute
 
+**Latest delivery review:** [Complete ordered findings](docs/PROJECT-REVIEW-2026-10-04-CHECKPOINT.md) at `6c32fc4`. Existing IDs/statuses are retained; new UI, timing, deadline/fairness and shutdown observations strengthen acceptance. Implementation is paused for this review.
+
 **Current review and delivery:** [47-item audit](docs/PROJECT-REVIEW-2026-10-04-AUDIT.md) and [ranked roadmap](docs/EXPERIENCE-ROADMAP.md) track **33 open, A08 partial and 13 controlled scopes**. [Installed app repair](docs/INSTALLED-APP-REPAIR.md) adds compact EN/FR recovery without app scripts, verified same-release downloads and explicit Reopen. Default location wording uses addresses and pins; broader A16 stays open. [Current full gate](docs/assets/installed-repair-release-verification.json): **2,404 tests, 412 browser groups/23 suites**, lint/typecheck/build/parity and 587 unchanged fingerprints. [Travel-day context](docs/TRAVEL-DAY-CONTEXT.md) and [continuity](docs/TRIP-CONTINUITY.md) retain earlier scopes. Deadlines/fair allowances, remaining Easy clarity and authentic/signed/hosted/traveller acceptance remain open. Earlier counts below are historical; no production deployment.
 
 **Installed-shell bridge:** [one coherent installed release](docs/SHELL-COHERENCE.md) verifies candidate hashes and pins controlled documents/modules to one active cache. Initial network loading, legacy migration, signed phones and hosted acceptance remain open.

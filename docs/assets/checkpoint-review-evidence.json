@@ -1,0 +1,65 @@
+{
+  "checkedAt": "2026-10-04T15:09:38.940618+00:00",
+  "reviewedRevision": "6c32fc4008949fc35b0ef200fd217d0869690376",
+  "executableReceipt": "docs/assets/installed-repair-release-verification.json",
+  "receiptSha256": "d8d34987ed5d6fc4e8c0fd816eaf3a404a647699b3feda2cc88ff39e643b02b9",
+  "freshFullGateRun": false,
+  "fingerprintsCompared": 587,
+  "fingerprintMismatches": [],
+  "freshUiStates": 4,
+  "freshUiErrors": 0,
+  "freshUiHorizontalOverflows": 0,
+  "scope": "Read-only source review plus owned synthetic loopback UI; no physical sensors, receiving-app, authentic supplier or production acceptance",
+  "artifacts": {
+    "checkpoint-review-ui-observations.json": "c79b62b7aac0066102bb16bc36ea108c53838fc7559128d7ac4df40e0684fb8a",
+    "checkpoint-review-ui-probe.txt": "2bd89fc6ea970a5a49a83e3fadf30b37c3e24cf9209a7fc7a250718f92766ffe",
+    "checkpoint-review-long-trip-intake-en-390.png": "878260a96aab6dbd1e85039176b59e3b703af82508ada9bc99987a6be6885bc8",
+    "checkpoint-review-long-trip-intake-fr-320.png": "04de2fd66c7e313a1052668f31c732135aaff3edc6e243755c218fe0bf90c62e",
+    "checkpoint-review-initial-easy-en-390.png": "5a5f52f9168c33010d38a8a0cf9cd27bd93904fcad4097f8b6ae1d56f74a6d27",
+    "checkpoint-review-source-options-fr-320.png": "b42a2cab05c2dcb6084eb5bb47f10d00d26fd719ca8ce5e29939bd661558de32"
+  },
+  "freshChecks": {
+    "sourceHygiene": {
+      "status": "pass",
+      "files": 462
+    },
+    "typecheck": {
+      "status": "pass",
+      "projects": [
+        "jsconfig.json",
+        "jsconfig.sw.json"
+      ]
+    },
+    "targetedTests": {
+      "status": "pass",
+      "tests": 139,
+      "pass": 139,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "files": [
+        "tests/multi-day-provider-budget.test.mjs",
+        "tests/trip-source-preparation-ui.test.mjs",
+        "tests/trip-schedule.test.mjs"
+      ],
+      "rawOutputSha256": "6032a8b5b9a2f979a88aa32d474238d9e8f9f7fc1933935f3b4aef1a84ecc66f"
+    },
+    "documentation": {
+      "status": "pass",
+      "rankedRows": 47,
+      "uniqueIssueIds": 47,
+      "priorities": {
+        "P0": 6,
+        "P1": 33,
+        "P2": 8
+      },
+      "statuses": {
+        "open": 33,
+        "partial": 1,
+        "controlledDelivered": 13
+      },
+      "localLinksAndAnchors": "pass"
+    }
+  }
+}
