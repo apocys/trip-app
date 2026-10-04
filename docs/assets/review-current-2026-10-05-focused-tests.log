@@ -1,0 +1,1529 @@
+TAP version 13
+# Subtest: fresh modeled EV scope binds genuine private assessment without weakening issuer validation
+ok 1 - fresh modeled EV scope binds genuine private assessment without weakening issuer validation
+  ---
+  duration_ms: 90.37475
+  type: 'test'
+  ...
+# Subtest: fresh Easy retains no-charge baseline and two final-road privately qualified charging alternatives
+ok 2 - fresh Easy retains no-charge baseline and two final-road privately qualified charging alternatives
+  ---
+  duration_ms: 85.593792
+  type: 'test'
+  ...
+# Subtest: bounded changing session durations keep the baseline and withhold every unconverged charging alternative
+ok 3 - bounded changing session durations keep the baseline and withhold every unconverged charging alternative
+  ---
+  duration_ms: 66.276833
+  type: 'test'
+  ...
+# Subtest: private infeasible charging arrivals preserve original no-charge candidate without querying a session
+ok 4 - private infeasible charging arrivals preserve original no-charge candidate without querying a session
+  ---
+  duration_ms: 19.590875
+  type: 'test'
+  ...
+# Subtest: held charging forecast/session host edits cancellation expiry and malformed answers revoke entire unpublished batch
+ok 5 - held charging forecast/session host edits cancellation expiry and malformed answers revoke entire unpublished batch
+  ---
+  duration_ms: 134.37075
+  type: 'test'
+  ...
+# Subtest: real final restaurant detours change the forecast and every retained ticket belongs to its complete meal road
+ok 6 - real final restaurant detours change the forecast and every retained ticket belongs to its complete meal road
+  ---
+  duration_ms: 124.884583
+  type: 'test'
+  ...
+# Subtest: actual session time moves the later lunch search; generated meals are replaced until final clocks and road stabilize
+ok 7 - actual session time moves the later lunch search; generated meals are replaced until final clocks and road stabilize
+  ---
+  duration_ms: 89.627208
+  type: 'test'
+  ...
+# Subtest: separate meal-policy requests keep private group authority and Apply never manufactures a whole-batch winner
+ok 8 - separate meal-policy requests keep private group authority and Apply never manufactures a whole-batch winner
+  ---
+  duration_ms: 96.885875
+  type: 'test'
+  ...
+# Subtest: a discarded early session deadline narrows later tickets and every candidate without renewal
+ok 9 - a discarded early session deadline narrows later tickets and every candidate without renewal
+  ---
+  duration_ms: 49.139125
+  type: 'test'
+  ...
+# Subtest: fresh overnight hotel proposals pair baseline and charging branches while retaining private stay quotes and dated clocks
+ok 10 - fresh overnight hotel proposals pair baseline and charging branches while retaining private stay quotes and dated clocks
+  ---
+  duration_ms: 568.057958
+  type: 'test'
+  ...
+# Subtest: road pacing waits after completion so delayed transport cannot bunch provider requests below one second
+ok 11 - road pacing waits after completion so delayed transport cannot bunch provider requests below one second
+  ---
+  duration_ms: 37.39075
+  type: 'test'
+  ...
+# Subtest: explicit two-session Easy option qualifies the entire long trip and applies both whole private sessions
+ok 12 - explicit two-session Easy option qualifies the entire long trip and applies both whole private sessions
+  ---
+  duration_ms: 71.805708
+  type: 'test'
+  ...
+# Subtest: two-session duration stabilization respects nine exact quote pairs and withholds unconverged chains
+ok 13 - two-session duration stabilization respects nine exact quote pairs and withholds unconverged chains
+  ---
+  duration_ms: 65.391334
+  type: 'test'
+  ...
+# Subtest: cancellation edit expiry and malformed second-session answers revoke the unpublished paired batch
+ok 14 - cancellation edit expiry and malformed second-session answers revoke the unpublished paired batch
+  ---
+  duration_ms: 136.307416
+  type: 'test'
+  ...
+# Subtest: actual committed stops plus two sessions exceeding capacity reject before any generated road forecast or quote
+ok 15 - actual committed stops plus two sessions exceeding capacity reject before any generated road forecast or quote
+  ---
+  duration_ms: 2.418959
+  type: 'test'
+  ...
+# Subtest: two-session meal capacity uses the actual dated agenda instead of reserving two guessed meals
+ok 16 - two-session meal capacity uses the actual dated agenda instead of reserving two guessed meals
+  ---
+  duration_ms: 184.411084
+  type: 'test'
+  ...
+# Subtest: all actual initial EV roads are admitted together before first meal discovery and final forecasting
+ok 17 - all actual initial EV roads are admitted together before first meal discovery and final forecasting
+  ---
+  duration_ms: 72.739833
+  type: 'test'
+  ...
+# Subtest: a revised EV meal seed is re-admitted before discovery and rejection spends no next-round source query
+ok 18 - a revised EV meal seed is re-admitted before discovery and rejection spends no next-round source query
+  ---
+  duration_ms: 22.114375
+  type: 'test'
+  ...
+# Subtest: source-only EV preflight cancellation, captured edits and original expiry stop discovery and forecasting
+ok 19 - source-only EV preflight cancellation, captured edits and original expiry stop discovery and forecasting
+  ---
+  duration_ms: 23.74625
+  type: 'test'
+  ...
+# Subtest: actual original hotel tickets and dated restaurant corridors form three bounded private-assessable trips
+ok 20 - actual original hotel tickets and dated restaurant corridors form three bounded private-assessable trips
+  ---
+  duration_ms: 277.302125
+  type: 'test'
+  ...
+# Subtest: packed road meals make only the three hotel routes and preserve mandatory reservations and declarations
+ok 21 - packed road meals make only the three hotel routes and preserve mandatory reservations and declarations
+  ---
+  duration_ms: 48.931958
+  type: 'test'
+  ...
+# Subtest: hotel choices come from original validated records rather than aggregate display candidates
+ok 22 - hotel choices come from original validated records rather than aggregate display candidates
+  ---
+  duration_ms: 39.720542
+  type: 'test'
+  ...
+# Subtest: deliberate hotel retry composes an actual fresh bound retained shortlist without promoting its unknown coverage or renewing deadlines
+ok 23 - deliberate hotel retry composes an actual fresh bound retained shortlist without promoting its unknown coverage or renewing deadlines
+  ---
+  duration_ms: 34.564583
+  type: 'test'
+  ...
+# Subtest: published raw truncated hotel response cannot become an admissible retained shortlist on a deliberate retry
+ok 24 - published raw truncated hotel response cannot become an admissible retained shortlist on a deliberate retry
+  ---
+  duration_ms: 5.699958
+  type: 'test'
+  ...
+# Subtest: retained retry never broadens unbound legacy records, other coverage issues, incomplete display claims or invalid guests and points
+ok 25 - retained retry never broadens unbound legacy records, other coverage issues, incomplete display claims or invalid guests and points
+  ---
+  duration_ms: 47.473167
+  type: 'test'
+  ...
+# Subtest: fresh retained hotel retry still rejects cancellation, host or raw edits and each original source expiry before routing
+ok 26 - fresh retained hotel retry still rejects cancellation, host or raw edits and each original source expiry before routing
+  ---
+  duration_ms: 19.627959
+  type: 'test'
+  ...
+# Subtest: independent retained source revalidation cannot conceal a concurrent edit, cancellation or expired original point
+ok 27 - independent retained source revalidation cannot conceal a concurrent edit, cancellation or expired original point
+  ---
+  duration_ms: 16.530333
+  type: 'test'
+  ...
+# Subtest: wrong mode, source identity, guests, declarations and unsupported anchor clocks make no route or restaurant calls
+ok 28 - wrong mode, source identity, guests, declarations and unsupported anchor clocks make no route or restaurant calls
+  ---
+  duration_ms: 44.851125
+  type: 'test'
+  ...
+# Subtest: complete route timing is required even when meals are packed and no default departure is invented
+ok 29 - complete route timing is required even when meals are packed and no default departure is invented
+  ---
+  duration_ms: 4.075
+  type: 'test'
+  ...
+# Subtest: cumulative per-day source driving targets place both nights against original legs with an exact tie before the checkpoint
+ok 30 - cumulative per-day source driving targets place both nights against original legs with an exact tie before the checkpoint
+  ---
+  duration_ms: 52.051625
+  type: 'test'
+  ...
+# Subtest: late cancellation, source expiry, input edits and host changes discard every prior branch at each asynchronous boundary
+ok 31 - late cancellation, source expiry, input edits and host changes discard every prior branch at each asynchronous boundary
+  ---
+  duration_ms: 225.584416
+  type: 'test'
+  ...
+# Subtest: a later provider failure or malformed road never publishes a smaller apparently complete batch
+ok 32 - a later provider failure or malformed road never publishes a smaller apparently complete batch
+  ---
+  duration_ms: 89.325166
+  type: 'test'
+  ...
+# Subtest: each original source deadline is independently binding and a ready energy pool cannot hide an expired authority
+ok 33 - each original source deadline is independently binding and a ready energy pool cannot hide an expired authority
+  ---
+  duration_ms: 171.921333
+  type: 'test'
+  ...
+# Subtest: three dated meal obligations remain complete across every hotel branch and actual private assessment
+ok 34 - three dated meal obligations remain complete across every hotel branch and actual private assessment
+  ---
+  duration_ms: 151.443584
+  type: 'test'
+  ...
+# Subtest: a short newly returned road cannot renew itself while waiting on later alternatives
+ok 35 - a short newly returned road cannot renew itself while waiting on later alternatives
+  ---
+  duration_ms: 5.9625
+  type: 'test'
+  ...
+# Subtest: different provider hotel IDs sharing one reported point do not consume complete road shortlist slots
+ok 36 - different provider hotel IDs sharing one reported point do not consume complete road shortlist slots
+  ---
+  duration_ms: 45.401166
+  type: 'test'
+  ...
+# Subtest: explicit optional night declarations enter every detached hotel timetable before restaurant searches
+ok 37 - explicit optional night declarations enter every detached hotel timetable before restaurant searches
+  ---
+  duration_ms: 94.673083
+  type: 'test'
+  ...
+# Subtest: explicit night declaration schema rejects missing, guessed or changed anchors before any route or meal provider
+ok 38 - explicit night declaration schema rejects missing, guessed or changed anchors before any route or meal provider
+  ---
+  duration_ms: 17.944875
+  type: 'test'
+  ...
+# Subtest: an explicit new hotel activity that crosses its fixed departure blocks restaurant discovery
+ok 39 - an explicit new hotel activity that crosses its fixed departure blocks restaurant discovery
+  ---
+  duration_ms: 13.593042
+  type: 'test'
+  ...
+# Subtest: hotel branch reuse refuses sparse, out-of-range or dropped source selections before meal or transform work
+ok 40 - hotel branch reuse refuses sparse, out-of-range or dropped source selections before meal or transform work
+  ---
+  duration_ms: 59.769458
+  type: 'test'
+  ...
+# Subtest: hotel branch selections are detached before asynchronous transform work
+ok 41 - hotel branch selections are detached before asynchronous transform work
+  ---
+  duration_ms: 33.203292
+  type: 'test'
+  ...
+# Subtest: hotel branch selections reject sparse arrays padded by named properties
+ok 42 - hotel branch selections reject sparse arrays padded by named properties
+  ---
+  duration_ms: 9.023541
+  type: 'test'
+  ...
+# Subtest: six dated road meals and two original private stays fit eight stops and actual basic controller Apply within provider quota
+ok 43 - six dated road meals and two original private stays fit eight stops and actual basic controller Apply within provider quota
+  ---
+  duration_ms: 181.002083
+  type: 'test'
+  ...
+# {"corridors":6,"sampledFeeds":18,"upstreamDispatches":18,"sourceCacheHits":0,"reservedBytes":2359296,"requestLimit":40,"byteLimit":5000000}
+# Subtest: six dated meals cannot discard a committed ninth stop and reject before restaurant discovery
+ok 44 - six dated meals cannot discard a committed ninth stop and reject before restaurant discovery
+  ---
+  duration_ms: 11.34675
+  type: 'test'
+  ...
+# Subtest: a supplied complete meal batch is used on each hotel road without falling back to per-window dispatch
+ok 45 - a supplied complete meal batch is used on each hotel road without falling back to per-window dispatch
+  ---
+  duration_ms: 30.019833
+  type: 'test'
+  ...
+# Subtest: complete six-window batch retains all eighteen samples across three hotel alternatives within logical limits
+ok 46 - complete six-window batch retains all eighteen samples across three hotel alternatives within logical limits
+  ---
+  duration_ms: 221.118042
+  type: 'test'
+  ...
+# Subtest: all detached hotel seeds are transformed before the first restaurant discovery
+ok 47 - all detached hotel seeds are transformed before the first restaurant discovery
+  ---
+  duration_ms: 92.378541
+  type: 'test'
+  ...
+# Subtest: a later invalid hotel seed and the aggregate logical allowance reject before any restaurant discovery
+ok 48 - a later invalid hotel seed and the aggregate logical allowance reject before any restaurant discovery
+  ---
+  duration_ms: 27.908083
+  type: 'test'
+  ...
+# Subtest: complete initial hotel admission is explicit and a rejection spends no restaurant request
+ok 49 - complete initial hotel admission is explicit and a rejection spends no restaurant request
+  ---
+  duration_ms: 20.481208
+  type: 'test'
+  ...
+# Subtest: hotel admission guards cancellation, captured edits, host changes and original expiry
+ok 50 - hotel admission guards cancellation, captured edits, host changes and original expiry
+  ---
+  duration_ms: 91.333333
+  type: 'test'
+  ...
+# Subtest: retained required petrol and modeled EV transactions survive joint Easy composition and actual private assessment
+ok 51 - retained required petrol and modeled EV transactions survive joint Easy composition and actual private assessment
+  ---
+  duration_ms: 107.944125
+  type: 'test'
+  ...
+# Subtest: fully dated confirmed overnight stays and declared rest remain intact
+ok 52 - fully dated confirmed overnight stays and declared rest remain intact
+  ---
+  duration_ms: 61.05275
+  type: 'test'
+  ...
+# Subtest: unknown fees and whole-trip budget remain unknown rather than inferred cash
+ok 53 - unknown fees and whole-trip budget remain unknown rather than inferred cash
+  ---
+  duration_ms: 7.395875
+  type: 'test'
+  ...
+# Subtest: discovery pools constrain deadlines without promoting directory stations
+ok 54 - discovery pools constrain deadlines without promoting directory stations
+  ---
+  duration_ms: 5.406958
+  type: 'test'
+  ...
+# Subtest: malformed, expired or mismatched original joint declarations fail before route
+ok 55 - malformed, expired or mismatched original joint declarations fail before route
+  ---
+  duration_ms: 5.218375
+  type: 'test'
+  ...
+# Subtest: cancelled, offline host and changed input never publish a batch
+ok 56 - cancelled, offline host and changed input never publish a batch
+  ---
+  duration_ms: 1.719375
+  type: 'test'
+  ...
+# Subtest: joint binder cannot renew expired sources or launder a malicious issuer deadline
+ok 57 - joint binder cannot renew expired sources or launder a malicious issuer deadline
+  ---
+  duration_ms: 3.530958
+  type: 'test'
+  ...
+# Subtest: fresh source restaurants reroute all three joint alternatives while retaining qualified fuel and exact full meal clocks
+ok 58 - fresh source restaurants reroute all three joint alternatives while retaining qualified fuel and exact full meal clocks
+  ---
+  duration_ms: 56.674583
+  type: 'test'
+  ...
+# Subtest: held restaurant route cancellation, original ticket expiry and host edits revoke the entire joint batch
+ok 59 - held restaurant route cancellation, original ticket expiry and host edits revoke the entire joint batch
+  ---
+  duration_ms: 36.9715
+  type: 'test'
+  ...
+# Subtest: mixed fitting and incomplete meal response rows fail closed without filtering an invented winner
+ok 60 - mixed fitting and incomplete meal response rows fail closed without filtering an invented winner
+  ---
+  duration_ms: 27.504791
+  type: 'test'
+  ...
+# Subtest: client display pump-price changes cannot spoof private source pricing
+ok 61 - client display pump-price changes cannot spoof private source pricing
+  ---
+  duration_ms: 5.635583
+  type: 'test'
+  ...
+# Subtest: selected ordinary hotel ticket and original point deadline survive scheduled joint composition
+ok 62 - selected ordinary hotel ticket and original point deadline survive scheduled joint composition
+  ---
+  duration_ms: 9.918458
+  type: 'test'
+  ...
+# Subtest: declared arrival waiting remains in the privately selected timetable without changing canonical pause or rest
+ok 63 - declared arrival waiting remains in the privately selected timetable without changing canonical pause or rest
+  ---
+  duration_ms: 14.860834
+  type: 'test'
+  ...
+# Subtest: unresolved multiple or optional purchase activity is never replaced by ordinary timetable zero
+ok 64 - unresolved multiple or optional purchase activity is never replaced by ordinary timetable zero
+  ---
+  duration_ms: 2.607375
+  type: 'test'
+  ...
+# Subtest: fresh joint hotel quotes, declared stay activity and dated meals bind to actual retained fuel assessment
+ok 65 - fresh joint hotel quotes, declared stay activity and dated meals bind to actual retained fuel assessment
+  ---
+  duration_ms: 181.369042
+  type: 'test'
+  ...
+# Subtest: fresh joint declarations and original bound hotel quote changes fail before any provider
+ok 66 - fresh joint declarations and original bound hotel quote changes fail before any provider
+  ---
+  duration_ms: 18.098167
+  type: 'test'
+  ...
+# Subtest: held fresh joint hotel roads revoke all work on cancellation, quote expiry and source-context edits
+ok 67 - held fresh joint hotel roads revoke all work on cancellation, quote expiry and source-context edits
+  ---
+  duration_ms: 21.64625
+  type: 'test'
+  ...
+# Subtest: two declared new nights preserve dated quotes and meals without inventing feasibility for an uninterrupted final day
+ok 68 - two declared new nights preserve dated quotes and meals without inventing feasibility for an uninterrupted final day
+  ---
+  duration_ms: 170.258542
+  type: 'test'
+  ...
+# Subtest: fresh joint hotel authority cannot downgrade to unbound legacy records after vehicle edits
+ok 69 - fresh joint hotel authority cannot downgrade to unbound legacy records after vehicle edits
+  ---
+  duration_ms: 2.967625
+  type: 'test'
+  ...
+# Subtest: fresh joint hotel and fuel pairs finalize private purchases before complete assessment
+ok 70 - fresh joint hotel and fuel pairs finalize private purchases before complete assessment
+  ---
+  duration_ms: 77.98325
+  type: 'test'
+  ...
+# Subtest: three fresh fuel alternatives search meals on their declared service roads and cap all hotel calls at nine
+ok 71 - three fresh fuel alternatives search meals on their declared service roads and cap all hotel calls at nine
+  ---
+  duration_ms: 139.015167
+  type: 'test'
+  ...
+# Subtest: source-only fresh refill alternatives preserve legacy scope and avoid hotel source queries
+ok 72 - source-only fresh refill alternatives preserve legacy scope and avoid hotel source queries
+  ---
+  duration_ms: 23.37175
+  type: 'test'
+  ...
+# Subtest: fresh fuel declaration, partial corridor and edited captured packet fail before any new road
+ok 73 - fresh fuel declaration, partial corridor and edited captured packet fail before any new road
+  ---
+  duration_ms: 11.647459
+  type: 'test'
+  ...
+# Subtest: transport purchase failures and late host edits revoke the whole balanced batch
+ok 74 - transport purchase failures and late host edits revoke the whole balanced batch
+  ---
+  duration_ms: 182.968
+  type: 'test'
+  ...
+# Subtest: fresh hotel plus fuel preserves a confirmed original stop and explicit zero fee
+ok 75 - fresh hotel plus fuel preserves a confirmed original stop and explicit zero fee
+  ---
+  duration_ms: 85.66325
+  type: 'test'
+  ...
+# Subtest: fresh fuel flow keeps a genuine no-refill hotel road when positive pump purchases are unnecessary
+ok 76 - fresh fuel flow keeps a genuine no-refill hotel road when positive pump purchases are unnecessary
+  ---
+  duration_ms: 122.230125
+  type: 'test'
+  ...
+# Subtest: a single hotel source still provides no-refill and privately sized refill variants
+ok 77 - a single hotel source still provides no-refill and privately sized refill variants
+  ---
+  duration_ms: 59.038625
+  type: 'test'
+  ...
+# Subtest: a false private no-feasible response cannot exclude a genuinely feasible positive purchase
+ok 78 - a false private no-feasible response cannot exclude a genuinely feasible positive purchase
+  ---
+  duration_ms: 54.755209
+  type: 'test'
+  ...
+# Subtest: malformed and search-limited pump replies remain atomic even when the no-refill road exists
+ok 79 - malformed and search-limited pump replies remain atomic even when the no-refill road exists
+  ---
+  duration_ms: 111.668042
+  type: 'test'
+  ...
+# Subtest: different meal obligations retain genuine separate assessments and group-local Apply authority
+ok 80 - different meal obligations retain genuine separate assessments and group-local Apply authority
+  ---
+  duration_ms: 30.532292
+  type: 'test'
+  ...
+# Subtest: three dated lunches with two new private stays receive full joint assessment and controller Apply
+ok 81 - three dated lunches with two new private stays receive full joint assessment and controller Apply
+  ---
+  duration_ms: 176.980875
+  type: 'test'
+  ...
+# Subtest: fresh source-only fuel meal stabilization dispatches the supplied complete batch
+ok 82 - fresh source-only fuel meal stabilization dispatches the supplied complete batch
+  ---
+  duration_ms: 12.2995
+  type: 'test'
+  ...
+# Subtest: source-only fuel gathers both real refill roads before any meal discovery or final purchase sizing
+ok 83 - source-only fuel gathers both real refill roads before any meal discovery or final purchase sizing
+  ---
+  duration_ms: 44.679583
+  type: 'test'
+  ...
+# Subtest: source-only fuel admission denial keeps all original declarations and spends no meal or purchase query
+ok 84 - source-only fuel admission denial keeps all original declarations and spends no meal or purchase query
+  ---
+  duration_ms: 14.926125
+  type: 'test'
+  ...
+# Subtest: one timetable batch retains all six actual dated corridors as unchanged source observations
+ok 85 - one timetable batch retains all six actual dated corridors as unchanged source observations
+  ---
+  duration_ms: 228.732167
+  type: 'test'
+  ...
+# Subtest: batch rejects missing outer key without publishing progress or retrying discovery
+ok 86 - batch rejects missing outer key without publishing progress or retrying discovery
+  ---
+  duration_ms: 30.867958
+  type: 'test'
+  ...
+# Subtest: batch rejects extra outer key without publishing progress or retrying discovery
+ok 87 - batch rejects extra outer key without publishing progress or retrying discovery
+  ---
+  duration_ms: 25.583541
+  type: 'test'
+  ...
+# Subtest: batch rejects missing window without publishing progress or retrying discovery
+ok 88 - batch rejects missing window without publishing progress or retrying discovery
+  ---
+  duration_ms: 20.174541
+  type: 'test'
+  ...
+# Subtest: batch rejects duplicate window without publishing progress or retrying discovery
+ok 89 - batch rejects duplicate window without publishing progress or retrying discovery
+  ---
+  duration_ms: 18.771458
+  type: 'test'
+  ...
+# Subtest: batch rejects reordered windows without publishing progress or retrying discovery
+ok 90 - batch rejects reordered windows without publishing progress or retrying discovery
+  ---
+  duration_ms: 22.687375
+  type: 'test'
+  ...
+# Subtest: batch rejects missing corridor without publishing progress or retrying discovery
+ok 91 - batch rejects missing corridor without publishing progress or retrying discovery
+  ---
+  duration_ms: 19.669375
+  type: 'test'
+  ...
+# Subtest: batch rejects extra corridor without publishing progress or retrying discovery
+ok 92 - batch rejects extra corridor without publishing progress or retrying discovery
+  ---
+  duration_ms: 19.656917
+  type: 'test'
+  ...
+# Subtest: batch rejects sparse corridor with disguised property without publishing progress or retrying discovery
+ok 93 - batch rejects sparse corridor with disguised property without publishing progress or retrying discovery
+  ---
+  duration_ms: 15.94775
+  type: 'test'
+  ...
+# Subtest: batch rejects reordered corridors without publishing progress or retrying discovery
+ok 94 - batch rejects reordered corridors without publishing progress or retrying discovery
+  ---
+  duration_ms: 23.558458
+  type: 'test'
+  ...
+# Subtest: batch rejects wrong road without publishing progress or retrying discovery
+ok 95 - batch rejects wrong road without publishing progress or retrying discovery
+  ---
+  duration_ms: 30.634042
+  type: 'test'
+  ...
+# Subtest: batch rejects extra road authority without publishing progress or retrying discovery
+ok 96 - batch rejects extra road authority without publishing progress or retrying discovery
+  ---
+  duration_ms: 18.559791
+  type: 'test'
+  ...
+# Subtest: batch rejects wrong context without publishing progress or retrying discovery
+ok 97 - batch rejects wrong context without publishing progress or retrying discovery
+  ---
+  duration_ms: 21.015667
+  type: 'test'
+  ...
+# Subtest: batch rejects wrong radius without publishing progress or retrying discovery
+ok 98 - batch rejects wrong radius without publishing progress or retrying discovery
+  ---
+  duration_ms: 17.422833
+  type: 'test'
+  ...
+# Subtest: batch rejects wrong window count without publishing progress or retrying discovery
+ok 99 - batch rejects wrong window count without publishing progress or retrying discovery
+  ---
+  duration_ms: 18.055292
+  type: 'test'
+  ...
+# Subtest: batch rejects wrong area count without publishing progress or retrying discovery
+ok 100 - batch rejects wrong area count without publishing progress or retrying discovery
+  ---
+  duration_ms: 24.153917
+  type: 'test'
+  ...
+# Subtest: batch rejects negative supplier attempts without publishing progress or retrying discovery
+ok 101 - batch rejects negative supplier attempts without publishing progress or retrying discovery
+  ---
+  duration_ms: 18.637583
+  type: 'test'
+  ...
+# Subtest: batch rejects too many supplier attempts without publishing progress or retrying discovery
+ok 102 - batch rejects too many supplier attempts without publishing progress or retrying discovery
+  ---
+  duration_ms: 20.45375
+  type: 'test'
+  ...
+# Subtest: batch rejects fractional supplier attempts without publishing progress or retrying discovery
+ok 103 - batch rejects fractional supplier attempts without publishing progress or retrying discovery
+  ---
+  duration_ms: 14.994459
+  type: 'test'
+  ...
+# Subtest: batch rejects too many cache hits without publishing progress or retrying discovery
+ok 104 - batch rejects too many cache hits without publishing progress or retrying discovery
+  ---
+  duration_ms: 18.607375
+  type: 'test'
+  ...
+# Subtest: batch rejects negative cache hits without publishing progress or retrying discovery
+ok 105 - batch rejects negative cache hits without publishing progress or retrying discovery
+  ---
+  duration_ms: 17.728584
+  type: 'test'
+  ...
+# Subtest: batch rejects fractional cache hits without publishing progress or retrying discovery
+ok 106 - batch rejects fractional cache hits without publishing progress or retrying discovery
+  ---
+  duration_ms: 17.080333
+  type: 'test'
+  ...
+# Subtest: batch rejects extra counter without publishing progress or retrying discovery
+ok 107 - batch rejects extra counter without publishing progress or retrying discovery
+  ---
+  duration_ms: 14.988875
+  type: 'test'
+  ...
+# Subtest: batch rejects renewed expiry without publishing progress or retrying discovery
+ok 108 - batch rejects renewed expiry without publishing progress or retrying discovery
+  ---
+  duration_ms: 25.161083
+  type: 'test'
+  ...
+# Subtest: batch rejects inconsistent earlier expiry without publishing progress or retrying discovery
+ok 109 - batch rejects inconsistent earlier expiry without publishing progress or retrying discovery
+  ---
+  duration_ms: 17.325792
+  type: 'test'
+  ...
+# Subtest: batch rejects malformed expiry without publishing progress or retrying discovery
+ok 110 - batch rejects malformed expiry without publishing progress or retrying discovery
+  ---
+  duration_ms: 21.684667
+  type: 'test'
+  ...
+# Subtest: batch rejects false completed without publishing progress or retrying discovery
+ok 111 - batch rejects false completed without publishing progress or retrying discovery
+  ---
+  duration_ms: 30.835291
+  type: 'test'
+  ...
+# Subtest: batch rejects invented partial status without publishing progress or retrying discovery
+ok 112 - batch rejects invented partial status without publishing progress or retrying discovery
+  ---
+  duration_ms: 20.468709
+  type: 'test'
+  ...
+# Subtest: batch rejects forged inner authority without publishing progress or retrying discovery
+ok 113 - batch rejects forged inner authority without publishing progress or retrying discovery
+  ---
+  duration_ms: 28.722916
+  type: 'test'
+  ...
+# Subtest: valid partial area evidence and truncated listings remain incomplete
+ok 114 - valid partial area evidence and truncated listings remain incomplete
+  ---
+  duration_ms: 57.503292
+  type: 'test'
+  ...
+# Subtest: all no-data sources retain the complete manifest but cannot become useful ready meal choices
+ok 115 - all no-data sources retain the complete manifest but cannot become useful ready meal choices
+  ---
+  duration_ms: 25.14075
+  type: 'test'
+  ...
+# Subtest: batch retains earliest original listing expiry and rejects an expired retained source
+ok 116 - batch retains earliest original listing expiry and rejects an expired retained source
+  ---
+  duration_ms: 27.158083
+  type: 'test'
+  ...
+# Subtest: existing meals remain normalized in the batch request and remove only their fulfilled window
+ok 117 - existing meals remain normalized in the batch request and remove only their fulfilled window
+  ---
+  duration_ms: 24.351458
+  type: 'test'
+  ...
+# Subtest: partial timetable coverage cannot be made ready by a complete six-window reply
+ok 118 - partial timetable coverage cannot be made ready by a complete six-window reply
+  ---
+  duration_ms: 82.347084
+  type: 'test'
+  ...
+# Subtest: packed or skipped agendas never invoke the optional batch provider
+ok 119 - packed or skipped agendas never invoke the optional batch provider
+  ---
+  duration_ms: 26.499625
+  type: 'test'
+  ...
+# Subtest: batch cancellation, input edits and shared expiry reject every retained observation
+ok 120 - batch cancellation, input edits and shared expiry reject every retained observation
+  ---
+  duration_ms: 73.272125
+  type: 'test'
+  ...
+# Subtest: typed planning failures and terminal batch statuses never fall back or retry
+ok 121 - typed planning failures and terminal batch statuses never fall back or retry
+  ---
+  duration_ms: 169.752833
+  type: 'test'
+  ...
+# Subtest: actual server busy batch retains its cause without progress or fallback
+ok 122 - actual server busy batch retains its cause without progress or fallback
+  ---
+  duration_ms: 21.388959
+  type: 'test'
+  ...
+# Subtest: actual server disabled batch retains its cause without progress or fallback
+ok 123 - actual server disabled batch retains its cause without progress or fallback
+  ---
+  duration_ms: 25.779583
+  type: 'test'
+  ...
+# Subtest: actual server budget-exhausted batch retains its cause without progress or fallback
+ok 124 - actual server budget-exhausted batch retains its cause without progress or fallback
+  ---
+  duration_ms: 23.392
+  type: 'test'
+  ...
+# Subtest: actual server unavailable batch retains its cause without progress or fallback
+ok 125 - actual server unavailable batch retains its cause without progress or fallback
+  ---
+  duration_ms: 25.51675
+  type: 'test'
+  ...
+# Subtest: actual held server batch deadline preserves its cause and releases owned work
+ok 126 - actual held server batch deadline preserves its cause and releases owned work
+  ---
+  duration_ms: 45.728208
+  type: 'test'
+  ...
+# Subtest: strict cause-only framed expiry and cancellation remain terminal while unframed replies have no authority
+ok 127 - strict cause-only framed expiry and cancellation remain terminal while unframed replies have no authority
+  ---
+  duration_ms: 143.562041
+  type: 'test'
+  ...
+# Subtest: failed batch rejects wrong road without disguising forged source authority
+ok 128 - failed batch rejects wrong road without disguising forged source authority
+  ---
+  duration_ms: 22.1155
+  type: 'test'
+  ...
+# Subtest: failed batch rejects wrong context without disguising forged source authority
+ok 129 - failed batch rejects wrong context without disguising forged source authority
+  ---
+  duration_ms: 23.352792
+  type: 'test'
+  ...
+# Subtest: failed batch rejects missing window without disguising forged source authority
+ok 130 - failed batch rejects missing window without disguising forged source authority
+  ---
+  duration_ms: 25.112334
+  type: 'test'
+  ...
+# Subtest: failed batch rejects wrong planned area count without disguising forged source authority
+ok 131 - failed batch rejects wrong planned area count without disguising forged source authority
+  ---
+  duration_ms: 27.999542
+  type: 'test'
+  ...
+# Subtest: failed batch rejects renewed expiry without disguising forged source authority
+ok 132 - failed batch rejects renewed expiry without disguising forged source authority
+  ---
+  duration_ms: 21.15225
+  type: 'test'
+  ...
+# Subtest: failed batch rejects invented cache hit without disguising forged source authority
+ok 133 - failed batch rejects invented cache hit without disguising forged source authority
+  ---
+  duration_ms: 23.343625
+  type: 'test'
+  ...
+# Subtest: failed batch rejects completed failure without disguising forged source authority
+ok 134 - failed batch rejects completed failure without disguising forged source authority
+  ---
+  duration_ms: 23.052292
+  type: 'test'
+  ...
+# Subtest: failed batch rejects reordered failed corridors without disguising forged source authority
+ok 135 - failed batch rejects reordered failed corridors without disguising forged source authority
+  ---
+  duration_ms: 22.797459
+  type: 'test'
+  ...
+# Subtest: failed batch rejects forged area without disguising forged source authority
+ok 136 - failed batch rejects forged area without disguising forged source authority
+  ---
+  duration_ms: 25.513583
+  type: 'test'
+  ...
+# Subtest: failed batch rejects reused area token without disguising forged source authority
+ok 137 - failed batch rejects reused area token without disguising forged source authority
+  ---
+  duration_ms: 27.336125
+  type: 'test'
+  ...
+# Subtest: failed batch rejects failed source context without disguising forged source authority
+ok 138 - failed batch rejects failed source context without disguising forged source authority
+  ---
+  duration_ms: 24.42475
+  type: 'test'
+  ...
+# Subtest: failed batch rejects failed source with candidates without disguising forged source authority
+ok 139 - failed batch rejects failed source with candidates without disguising forged source authority
+  ---
+  duration_ms: 23.901416
+  type: 'test'
+  ...
+# Subtest: failed batch rejects failed source with timestamp without disguising forged source authority
+ok 140 - failed batch rejects failed source with timestamp without disguising forged source authority
+  ---
+  duration_ms: 24.533625
+  type: 'test'
+  ...
+# Subtest: failed batch rejects failed source with expiry without disguising forged source authority
+ok 141 - failed batch rejects failed source with expiry without disguising forged source authority
+  ---
+  duration_ms: 21.981125
+  type: 'test'
+  ...
+# Subtest: failed batch rejects failed source with truncation without disguising forged source authority
+ok 142 - failed batch rejects failed source with truncation without disguising forged source authority
+  ---
+  duration_ms: 22.850417
+  type: 'test'
+  ...
+# Subtest: failed batch rejects wrong completed count without disguising forged source authority
+ok 143 - failed batch rejects wrong completed count without disguising forged source authority
+  ---
+  duration_ms: 24.795084
+  type: 'test'
+  ...
+# Subtest: failed batch rejects wrong queried count without disguising forged source authority
+ok 144 - failed batch rejects wrong queried count without disguising forged source authority
+  ---
+  duration_ms: 24.267084
+  type: 'test'
+  ...
+# Subtest: failed batch rejects invented outer cause without disguising forged source authority
+ok 145 - failed batch rejects invented outer cause without disguising forged source authority
+  ---
+  duration_ms: 22.625167
+  type: 'test'
+  ...
+# Subtest: failed batch rejects invented corridor cause without disguising forged source authority
+ok 146 - failed batch rejects invented corridor cause without disguising forged source authority
+  ---
+  duration_ms: 22.678959
+  type: 'test'
+  ...
+# Subtest: failed batch rejects sparse failed sources without disguising forged source authority
+ok 147 - failed batch rejects sparse failed sources without disguising forged source authority
+  ---
+  duration_ms: 21.847334
+  type: 'test'
+  ...
+# Subtest: cause-only failure rejects false work counts and attached successful evidence
+ok 148 - cause-only failure rejects false work counts and attached successful evidence
+  ---
+  duration_ms: 102.540333
+  type: 'test'
+  ...
+# Subtest: a late transport rejection cannot mask captured cancellation, edits or expiry
+ok 149 - a late transport rejection cannot mask captured cancellation, edits or expiry
+  ---
+  duration_ms: 40.500208
+  type: 'test'
+  ...
+# Subtest: batch progress callbacks cannot publish beyond changed or expired captured authority
+ok 150 - batch progress callbacks cannot publish beyond changed or expired captured authority
+  ---
+  duration_ms: 32.773417
+  type: 'test'
+  ...
+# Subtest: legacy injected callers keep six sequential requests, pauses and original observation shape
+ok 151 - legacy injected callers keep six sequential requests, pauses and original observation shape
+  ---
+  duration_ms: 19.9085
+  type: 'test'
+  ...
+# Subtest: whole-branch admission validates every obligation before one side-effect-free transport request
+ok 152 - whole-branch admission validates every obligation before one side-effect-free transport request
+  ---
+  duration_ms: 26.571416
+  type: 'test'
+  ...
+# Subtest: a later required energy/meal overflow prevents all composition admission work
+ok 153 - a later required energy/meal overflow prevents all composition admission work
+  ---
+  duration_ms: 32.769042
+  type: 'test'
+  ...
+# Subtest: composition admission rejects missing without any usable authority
+ok 154 - composition admission rejects missing without any usable authority
+  ---
+  duration_ms: 22.882584
+  type: 'test'
+  ...
+# Subtest: composition admission rejects reordered without any usable authority
+ok 155 - composition admission rejects reordered without any usable authority
+  ---
+  duration_ms: 20.406042
+  type: 'test'
+  ...
+# Subtest: composition admission rejects renewed without any usable authority
+ok 156 - composition admission rejects renewed without any usable authority
+  ---
+  duration_ms: 20.162375
+  type: 'test'
+  ...
+# Subtest: composition admission rejects extra without any usable authority
+ok 157 - composition admission rejects extra without any usable authority
+  ---
+  duration_ms: 20.67475
+  type: 'test'
+  ...
+# Subtest: composition admission rejects inconsistent without any usable authority
+ok 158 - composition admission rejects inconsistent without any usable authority
+  ---
+  duration_ms: 20.072958
+  type: 'test'
+  ...
+# Subtest: composition admission rejects forgedRoad without any usable authority
+ok 159 - composition admission rejects forgedRoad without any usable authority
+  ---
+  duration_ms: 18.707917
+  type: 'test'
+  ...
+# Subtest: composition admission rejects forgedWindow without any usable authority
+ok 160 - composition admission rejects forgedWindow without any usable authority
+  ---
+  duration_ms: 21.127708
+  type: 'test'
+  ...
+# Subtest: composition admission rejects authority without any usable authority
+ok 161 - composition admission rejects authority without any usable authority
+  ---
+  duration_ms: 21.76925
+  type: 'test'
+  ...
+# Subtest: composition admission checks cancelled after transport returns
+ok 162 - composition admission checks cancelled after transport returns
+  ---
+  duration_ms: 16.032166
+  type: 'test'
+  ...
+# Subtest: composition admission checks changed after transport returns
+ok 163 - composition admission checks changed after transport returns
+  ---
+  duration_ms: 14.262084
+  type: 'test'
+  ...
+# Subtest: composition admission checks expired after transport returns
+ok 164 - composition admission checks expired after transport returns
+  ---
+  duration_ms: 16.524708
+  type: 'test'
+  ...
+# Subtest: composition admission propagates conserved allowance errors and rejects sparse/oversize branch declarations
+ok 165 - composition admission propagates conserved allowance errors and rejects sparse/oversize branch declarations
+  ---
+  duration_ms: 15.857791
+  type: 'test'
+  ...
+# Subtest: composition admission derives all three six-window branches without source work or authority issuance
+ok 166 - composition admission derives all three six-window branches without source work or authority issuance
+  ---
+  duration_ms: 267.983458
+  type: 'test'
+  ...
+# Subtest: duplicate branches simulate owned reuse and physical query subset reuse without rewriting any token
+ok 167 - duplicate branches simulate owned reuse and physical query subset reuse without rewriting any token
+  ---
+  duration_ms: 68.11
+  type: 'test'
+  ...
+# Subtest: cumulative private area count rejects before work while each branch independently fits
+ok 168 - cumulative private area count rejects before work while each branch independently fits
+  ---
+  duration_ms: 88.692666
+  type: 'test'
+  ...
+# Subtest: admission preserves foreign ownership and original road clocks and detects immutable source stamp changes
+ok 169 - admission preserves foreign ownership and original road clocks and detects immutable source stamp changes
+  ---
+  duration_ms: 38.752916
+  type: 'test'
+  ...
+# Subtest: exhausted cold family rejects prospective work but existing warm source permits admission without renewed expiry
+ok 170 - exhausted cold family rejects prospective work but existing warm source permits admission without renewed expiry
+  ---
+  duration_ms: 45.293875
+  type: 'test'
+  ...
+# Subtest: prospective composition lifetime is cumulative, while warm branches retain original deadline
+ok 171 - prospective composition lifetime is cumulative, while warm branches retain original deadline
+  ---
+  duration_ms: 50.229958
+  type: 'test'
+  ...
+# Subtest: malformed, sparse, oversize and unauthorized compositions reject before source work
+ok 172 - malformed, sparse, oversize and unauthorized compositions reject before source work
+  ---
+  duration_ms: 0.714542
+  type: 'test'
+  ...
+# Subtest: admission is a snapshot: a later capacity race remains guarded by actual issuance
+ok 173 - admission is a snapshot: a later capacity race remains guarded by actual issuance
+  ---
+  duration_ms: 23.7875
+  type: 'test'
+  ...
+# Subtest: known active lane and logically cancelled unknown physical drain refuse snapshot admission
+ok 174 - known active lane and logically cancelled unknown physical drain refuse snapshot admission
+  ---
+  duration_ms: 18.984417
+  type: 'test'
+  ...
+# Subtest: query-only cold admission counts unique inputs across exact duplicate and genuine subset manifests
+ok 175 - query-only cold admission counts unique inputs across exact duplicate and genuine subset manifests
+  ---
+  duration_ms: 24.737875
+  type: 'test'
+  ...
+# Subtest: cumulative exact byte accounting retains listings and rejects combined branches which each fit
+ok 176 - cumulative exact byte accounting retains listings and rejects combined branches which each fit
+  ---
+  duration_ms: 111.626708
+  type: 'test'
+  ...
+# Subtest: actual HTTP validates every owned nested binding and branch bound before capacity or source work
+ok 177 - actual HTTP validates every owned nested binding and branch bound before capacity or source work
+  ---
+  duration_ms: 244.370916
+  type: 'test'
+  ...
+# Subtest: expired original cache clocks cannot suppress cold batch work or bypass exhausted allowance
+ok 178 - expired original cache clocks cannot suppress cold batch work or bypass exhausted allowance
+  ---
+  duration_ms: 25.530625
+  type: 'test'
+  ...
+# Subtest: warm future branch cache which expires during projected earlier work is counted cold
+ok 179 - warm future branch cache which expires during projected earlier work is counted cold
+  ---
+  duration_ms: 43.890334
+  type: 'test'
+  ...
+# Subtest: three physical batches reuse elapsed supplier start pacing and fit twenty-four remaining seconds
+ok 180 - three physical batches reuse elapsed supplier start pacing and fit twenty-four remaining seconds
+  ---
+  duration_ms: 50.403708
+  type: 'test'
+  ...
+# Subtest: current provider cooldown is one absolute earliest start rather than repeated branch delay
+ok 181 - current provider cooldown is one absolute earliest start rather than repeated branch delay
+  ---
+  duration_ms: 46.354333
+  type: 'test'
+  ...
+# Subtest: source areas support zero-to-two complete nights without placeholder stays or energy data
+ok 182 - source areas support zero-to-two complete nights without placeholder stays or energy data
+  ---
+  duration_ms: 10.856
+  type: 'test'
+  ...
+# Subtest: exact existing stay is read only; outside, overlapping or party-mismatched stays are refused
+ok 183 - exact existing stay is read only; outside, overlapping or party-mismatched stays are refused
+  ---
+  duration_ms: 0.93675
+  type: 'test'
+  ...
+# Subtest: searching second night retains exact original first-night ticket, strict anchor and source lifetime
+ok 184 - searching second night retains exact original first-night ticket, strict anchor and source lifetime
+  ---
+  duration_ms: 0.994584
+  type: 'test'
+  ...
+# Subtest: collector refuses wrong anchor, dates, guests, nationality, sandbox and quote provenance before any retention
+ok 185 - collector refuses wrong anchor, dates, guests, nationality, sandbox and quote provenance before any retention
+  ---
+  duration_ms: 1.7365
+  type: 'test'
+  ...
+# Subtest: same-ticket detail fill never renews rates or adopts a changed price, offer or property point
+ok 186 - same-ticket detail fill never renews rates or adopts a changed price, offer or property point
+  ---
+  duration_ms: 0.728375
+  type: 'test'
+  ...
+# Subtest: collector preserves known supplier truncation without turning omitted or false coverage into completeness
+ok 187 - collector preserves known supplier truncation without turning omitted or false coverage into completeness
+  ---
+  duration_ms: 1.252
+  type: 'test'
+  ...
+# Subtest: same-ticket omitted or false detail coverage never clears known truncation or renews its original deadlines
+ok 188 - same-ticket omitted or false detail coverage never clears known truncation or renews its original deadlines
+  ---
+  duration_ms: 0.921875
+  type: 'test'
+  ...
+# Subtest: editing timetable or road context purges all retained nights without retimestamping
+ok 189 - editing timetable or road context purges all retained nights without retimestamping
+  ---
+  duration_ms: 0.171208
+  type: 'test'
+  ...
+# Subtest: UI explicit two-night selection makes zero route requests until Build and preserves first-night choice
+ok 190 - UI explicit two-night selection makes zero route requests until Build and preserves first-night choice
+  ---
+  duration_ms: 21.175125
+  type: 'test'
+  ...
+# Subtest: context edits and page hide clear both selected nights and cancel preparation without partial publication
+ok 191 - context edits and page hide clear both selected nights and cancel preparation without partial publication
+  ---
+  duration_ms: 4.22925
+  type: 'test'
+  ...
+# Subtest: UI renders bilingual concise messages and avoids coordinate text or a full-cost recommendation
+ok 192 - UI renders bilingual concise messages and avoids coordinate text or a full-cost recommendation
+  ---
+  duration_ms: 0.13225
+  type: 'test'
+  ...
+# Subtest: held route cancelled by button, edit, source expiry or page hide publishes no partial trip
+ok 193 - held route cancelled by button, edit, source expiry or page hide publishes no partial trip
+  ---
+  duration_ms: 36.8375
+  type: 'test'
+  ...
+# Subtest: an existing stop requires explicit insertion positions and versions have no hidden hotel defaults
+ok 194 - an existing stop requires explicit insertion positions and versions have no hidden hotel defaults
+  ---
+  duration_ms: 13.698834
+  type: 'test'
+  ...
+# Subtest: fresh child-age or nationality search clears previous-night selections; same-ticket rebinding is rejected
+ok 195 - fresh child-age or nationality search clears previous-night selections; same-ticket rebinding is rejected
+  ---
+  duration_ms: 3.606792
+  type: 'test'
+  ...
+# Subtest: guest input change cancels a held road and clears all prior offers while retaining source areas
+ok 196 - guest input change cancels a held road and clears all prior offers while retaining source areas
+  ---
+  duration_ms: 5.045208
+  type: 'test'
+  ...
+# Subtest: expiry of an unused older ticket retains selected fresh night offers and insertion choices
+ok 197 - expiry of an unused older ticket retains selected fresh night offers and insertion choices
+  ---
+  duration_ms: 4.3955
+  type: 'test'
+  ...
+# Subtest: a short road with no overnight anchors does not claim stays are already present
+ok 198 - a short road with no overnight anchors does not claim stays are already present
+  ---
+  duration_ms: 0.14425
+  type: 'test'
+  ...
+# Subtest: a fully covered required night still reports the existing stay is kept
+ok 199 - a fully covered required night still reports the existing stay is kept
+  ---
+  duration_ms: 0.094833
+  type: 'test'
+  ...
+# Subtest: advanced nights require explicit timing and preserve unknown fees with no hidden defaults
+ok 200 - advanced nights require explicit timing and preserve unknown fees with no hidden defaults
+  ---
+  duration_ms: 11.393417
+  type: 'test'
+  ...
+# Subtest: combined build requires ordered placements and guards changed fuel snapshot while pending
+ok 201 - combined build requires ordered placements and guards changed fuel snapshot while pending
+  ---
+  duration_ms: 15.8635
+  type: 'test'
+  ...
+# Subtest: advanced inputs reject missing, excessive or imprecise durations and invalid clocks or fees
+ok 202 - advanced inputs reject missing, excessive or imprecise durations and invalid clocks or fees
+  ---
+  duration_ms: 23.237333
+  type: 'test'
+  ...
+# Subtest: combined placements have no defaults and cannot reverse the chosen station order
+ok 203 - combined placements have no defaults and cannot reverse the chosen station order
+  ---
+  duration_ms: 13.064083
+  type: 'test'
+  ...
+# Subtest: night or placement edits abort a held combined build and publish no partial plan
+ok 204 - night or placement edits abort a held combined build and publish no partial plan
+  ---
+  duration_ms: 26.17775
+  type: 'test'
+  ...
+# Subtest: day-trip action uses zero-night authority without hotel controls or unrequested sources
+ok 205 - day-trip action uses zero-night authority without hotel controls or unrequested sources
+  ---
+  duration_ms: 0.838375
+  type: 'test'
+  ...
+# Subtest: day-trip action refuses missing vehicle assumptions and invalid or expired area authority
+ok 206 - day-trip action refuses missing vehicle assumptions and invalid or expired area authority
+  ---
+  duration_ms: 0.72125
+  type: 'test'
+  ...
+# Subtest: automatic search displays its reviewed pool but an incomplete proof cannot be kept
+ok 207 - automatic search displays its reviewed pool but an incomplete proof cannot be kept
+  ---
+  duration_ms: 14.470708
+  type: 'test'
+  ...
+# Subtest: invalid fuel pool blocks automatic search rather than silently searching zero refills
+ok 208 - invalid fuel pool blocks automatic search rather than silently searching zero refills
+  ---
+  duration_ms: 15.365625
+  type: 'test'
+  ...
+# Subtest: held automatic result rejects a changed source pool and never retains a partial search
+ok 209 - held automatic result rejects a changed source pool and never retains a partial search
+  ---
+  duration_ms: 15.795792
+  type: 'test'
+  ...
+# Subtest: automatic search rejects partial census and stale reviewed results rather than keeping them
+ok 210 - automatic search rejects partial census and stale reviewed results rather than keeping them
+  ---
+  duration_ms: 44.53725
+  type: 'test'
+  ...
+# Subtest: unknown cash budget may be reviewed but exceeded cash and failed constraints may not
+ok 211 - unknown cash budget may be reviewed but exceeded cash and failed constraints may not
+  ---
+  duration_ms: 11.546833
+  type: 'test'
+  ...
+# Subtest: the complete-universe deadline clears cards before a retained candidate source expires
+ok 212 - the complete-universe deadline clears cards before a retained candidate source expires
+  ---
+  duration_ms: 11.041583
+  type: 'test'
+  ...
+# Subtest: automatic shortlist uses assessed frontiers and source order without guessing from a lower subtotal
+ok 213 - automatic shortlist uses assessed frontiers and source order without guessing from a lower subtotal
+  ---
+  duration_ms: 7.884375
+  type: 'test'
+  ...
+# Subtest: automatic results show compact whole-trip elapsed days rather than a long minute count
+ok 214 - automatic results show compact whole-trip elapsed days rather than a long minute count
+  ---
+  duration_ms: 10.10975
+  type: 'test'
+  ...
+# Subtest: a completed census with no feasible choices reports no option rather than ready to review
+ok 215 - a completed census with no feasible choices reports no option rather than ready to review
+  ---
+  duration_ms: 8.036834
+  type: 'test'
+  ...
+# Subtest: EV automatic search uses only charging pool, displays whole-session caveat and hides liquid placements
+ok 216 - EV automatic search uses only charging pool, displays whole-session caveat and hides liquid placements
+  ---
+  duration_ms: 11.747917
+  type: 'test'
+  ...
+# Subtest: invalid or lost EV selection gates automatic search and changed pool cancels a held road
+ok 217 - invalid or lost EV selection gates automatic search and changed pool cancels a held road
+  ---
+  duration_ms: 45.0575
+  type: 'test'
+  ...
+# Subtest: automatic direct Apply and Keep materialize real chosen evidence with no extra search
+ok 218 - automatic direct Apply and Keep materialize real chosen evidence with no extra search
+  ---
+  duration_ms: 54.627042
+  type: 'test'
+  ...
+# Subtest: zero-night preparation errors point to vehicle and timing rather than hotel selection
+ok 219 - zero-night preparation errors point to vehicle and timing rather than hotel selection
+  ---
+  duration_ms: 8.737459
+  type: 'test'
+  ...
+# Subtest: guided review reads original automatic prerequisites without queries or bypassing night/source choices
+ok 220 - guided review reads original automatic prerequisites without queries or bypassing night/source choices
+  ---
+  duration_ms: 7.5595
+  type: 'test'
+  ...
+# Subtest: programmatic guided generation cannot replace an in-flight automatic search
+ok 221 - programmatic guided generation cannot replace an in-flight automatic search
+  ---
+  duration_ms: 7.813875
+  type: 'test'
+  ...
+# Subtest: one opaque header binds every initial source, generated road, energy and comparison POST without leaking into payload or result
+ok 222 - one opaque header binds every initial source, generated road, energy and comparison POST without leaking into payload or result
+  ---
+  duration_ms: 55.170208
+  type: 'test'
+  ...
+# Subtest: an unsupported or external URL never receives the private operation token
+ok 223 - an unsupported or external URL never receives the private operation token
+  ---
+  duration_ms: 4.988709
+  type: 'test'
+  ...
+# Subtest: operation startup errors fail closed before any source request and typed error codes do not invent cooldowns
+ok 224 - operation startup errors fail closed before any source request and typed error codes do not invent cooldowns
+  ---
+  duration_ms: 16.751917
+  type: 'test'
+  ...
+# Subtest: malformed operation authority or road geometry in startup body cannot start discovery
+ok 225 - malformed operation authority or road geometry in startup body cannot start discovery
+  ---
+  duration_ms: 9.969458
+  type: 'test'
+  ...
+# Subtest: one monotonic deadline survives wall-clock changes and later responses cannot extend it
+ok 226 - one monotonic deadline survives wall-clock changes and later responses cannot extend it
+  ---
+  duration_ms: 5.190542
+  type: 'test'
+  ...
+# Subtest: abort during body reading stops the operation and no later source work can dispatch
+ok 227 - abort during body reading stops the operation and no later source work can dispatch
+  ---
+  duration_ms: 5.268584
+  type: 'test'
+  ...
+# Subtest: the HTTP cap includes a stalled response body and terminates the whole operation without automatic retry
+ok 228 - the HTTP cap includes a stalled response body and terminates the whole operation without automatic retry
+  ---
+  duration_ms: 9.124542
+  type: 'test'
+  ...
+# Subtest: the operation cap interrupts an ignored abort while keeping disposal and future calls bounded
+ok 229 - the operation cap interrupts an ignored abort while keeping disposal and future calls bounded
+  ---
+  duration_ms: 0.518917
+  type: 'test'
+  ...
+# Subtest: disposing a successfully completed operation removes its authority and prevents reuse
+ok 230 - disposing a successfully completed operation removes its authority and prevents reuse
+  ---
+  duration_ms: 5.622667
+  type: 'test'
+  ...
+# Subtest: operation identity projects declared energy only and excludes nested supplier offers and clocks
+ok 231 - operation identity projects declared energy only and excludes nested supplier offers and clocks
+  ---
+  duration_ms: 0.310625
+  type: 'test'
+  ...
+# Subtest: dispose synchronously revokes source authority and sends one bounded authentic retirement even after user cancellation
+ok 232 - dispose synchronously revokes source authority and sends one bounded authentic retirement even after user cancellation
+  ---
+  duration_ms: 7.786083
+  type: 'test'
+  ...
+# Subtest: retirement fetch ignoring abort cannot hang disposal or dispatch another source
+ok 233 - retirement fetch ignoring abort cannot hang disposal or dispatch another source
+  ---
+  duration_ms: 26.447667
+  type: 'test'
+  ...
+# Subtest: retirement body ignoring abort cannot hang disposal or dispatch another source
+ok 234 - retirement body ignoring abort cannot hang disposal or dispatch another source
+  ---
+  duration_ms: 22.550458
+  type: 'test'
+  ...
+# Subtest: retirement errors settle once without exposing supplier text or retrying sources
+ok 235 - retirement errors settle once without exposing supplier text or retrying sources
+  ---
+  duration_ms: 2.518292
+  type: 'test'
+  ...
+# Subtest: retirement cleanup duration is capped before startup without accepting invalid configuration
+ok 236 - retirement cleanup duration is capped before startup without accepting invalid configuration
+  ---
+  duration_ms: 0.242625
+  type: 'test'
+  ...
+# Subtest: a lost startup response never invents retirement authority
+ok 237 - a lost startup response never invents retirement authority
+  ---
+  duration_ms: 2.008417
+  type: 'test'
+  ...
+# Subtest: distinct deliberate starts have cryptographic transport-only attempt identities while previous retirement is pending
+ok 238 - distinct deliberate starts have cryptographic transport-only attempt identities while previous retirement is pending
+  ---
+  duration_ms: 11.291042
+  type: 'test'
+  ...
+# Subtest: startup body latency consumes returned family allowance instead of renewing it at receipt
+ok 239 - startup body latency consumes returned family allowance instead of renewing it at receipt
+  ---
+  duration_ms: 3.560625
+  type: 'test'
+  ...
+# Subtest: a startup body that consumes all remaining family allowance is rejected and retires its valid known token
+ok 240 - a startup body that consumes all remaining family allowance is rejected and retires its valid known token
+  ---
+  duration_ms: 4.011208
+  type: 'test'
+  ...
+# Subtest: actual private registered areas and production hotel tickets prepare both nights sequentially without truncating choices
+ok 241 - actual private registered areas and production hotel tickets prepare both nights sequentially without truncating choices
+  ---
+  duration_ms: 26.847416
+  type: 'test'
+  ...
+# Subtest: zero and all locked nights need neither guest inference nor provider calls
+ok 242 - zero and all locked nights need neither guest inference nor provider calls
+  ---
+  duration_ms: 2.771208
+  type: 'test'
+  ...
+# Subtest: confirmed stays are retained exactly and only the missing night is queried
+ok 243 - confirmed stays are retained exactly and only the missing night is queried
+  ---
+  duration_ms: 3.224667
+  type: 'test'
+  ...
+# Subtest: explicit missing or invalid guests produce incomplete with no requests
+ok 244 - explicit missing or invalid guests produce incomplete with no requests
+  ---
+  duration_ms: 3.027417
+  type: 'test'
+  ...
+# Subtest: original fresh retained records and all their choices are reused without source renewal
+ok 245 - original fresh retained records and all their choices are reused without source renewal
+  ---
+  duration_ms: 7.302541
+  type: 'test'
+  ...
+# Subtest: raw truncated supplier observation remains incomplete after publication and actual retained preparation without a refresh
+ok 246 - raw truncated supplier observation remains incomplete after publication and actual retained preparation without a refresh
+  ---
+  duration_ms: 2.967417
+  type: 'test'
+  ...
+# Subtest: provider failures permit explicit incomplete batches with successful observations, never complete claims
+ok 247 - provider failures permit explicit incomplete batches with successful observations, never complete claims
+  ---
+  duration_ms: 7.818584
+  type: 'test'
+  ...
+# Subtest: missing points, truncated pools and wrong echoed dates/guests remain explicit incomplete states
+ok 248 - missing points, truncated pools and wrong echoed dates/guests remain explicit incomplete states
+  ---
+  duration_ms: 9.457333
+  type: 'test'
+  ...
+# Subtest: late context changes, original mutation, abort and expiry revoke the entire result
+ok 249 - late context changes, original mutation, abort and expiry revoke the entire result
+  ---
+  duration_ms: 5.243417
+  type: 'test'
+  ...
+# Subtest: source mismatches, unsupported nights and zero-night stay bypass make no requests
+ok 250 - source mismatches, unsupported nights and zero-night stay bypass make no requests
+  ---
+  duration_ms: 1.450458
+  type: 'test'
+  ...
+# Subtest: an original point or quote expiry during later work revokes all completed observations
+ok 251 - an original point or quote expiry during later work revokes all completed observations
+  ---
+  duration_ms: 4.093833
+  type: 'test'
+  ...
+# Subtest: retention capacity is checked before new searches and existing records stay byte-for-byte unchanged
+ok 252 - retention capacity is checked before new searches and existing records stay byte-for-byte unchanged
+  ---
+  duration_ms: 27.184541
+  type: 'test'
+  ...
+# Subtest: legacy retained source DTOs survive another night observation unchanged without coverage assumptions
+ok 253 - legacy retained source DTOs survive another night observation unchanged without coverage assumptions
+  ---
+  duration_ms: 1.678417
+  type: 'test'
+  ...
+1..253
+# tests 253
+# suites 0
+# pass 253
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2625.611292
