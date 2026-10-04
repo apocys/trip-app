@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {parseCoordinateInput,validPoint,freshMemoryRoad,plannedStopMapPoints} from '../public/locations.mjs';
-import {validRoadPreferences,validRoadSnapshot,readRoadDrafts,saveRoadDraft,deleteRoadDraft,roadSnapshotForStorage} from '../public/route-drafts.mjs';
+import {validRoadPreferences,validRoadSnapshot,readRoadDrafts,saveRoadDraft,deleteRoadDraft,clearRoadDrafts,updateRoadDraftProgress,roadSnapshotForStorage} from '../public/route-drafts.mjs';
 import {tripWaypointPoints} from '../public/trip-stops.mjs';
 
 test('human coordinate input keeps latitude/longitude order explicit and rejects invalid locations',()=>{
@@ -260,4 +260,66 @@ test('malformed budget preferences never overwrite valid local road history',()=
   assert.equal(saveRoadDraft({name:'Invalid',snapshot:snapshot(),preferences:pref},store),false);
   assert.equal(store.getItem('miloroute.road-drafts.v1'),before);
  }
+});
+
+
+test('denied default storage never interrupts road history or navigation progress',()=>{
+ const descriptor=Object.getOwnPropertyDescriptor(globalThis,'localStorage');
+ Object.defineProperty(globalThis,'localStorage',{configurable:true,get(){throw new DOMException('Storage blocked','SecurityError');}});
+ try{
+  assert.deepEqual(readRoadDrafts(),[]);
+  assert.equal(saveRoadDraft({name:'Unsaved trip',snapshot:snapshot(),preferences:preferences()}),false);
+  assert.equal(deleteRoadDraft('saved-trip'),false);
+  assert.equal(clearRoadDrafts(),false);
+  assert.equal(updateRoadDraftProgress('saved-trip',null,snapshot(),preferences().departureDate),false);
+ }finally{if(descriptor)Object.defineProperty(globalThis,'localStorage',descriptor);else delete globalThis.localStorage;}
+});
+
+test('explicit road storage works without touching a denied global getter',()=>{
+ const descriptor=Object.getOwnPropertyDescriptor(globalThis,'localStorage'),store=storage();
+ Object.defineProperty(globalThis,'localStorage',{configurable:true,get(){throw new DOMException('Storage blocked','SecurityError');}});
+ try{
+  assert.equal(saveRoadDraft({name:'Retained trip',snapshot:snapshot(),preferences:preferences()},store),true);
+  const [draft]=readRoadDrafts(store);assert.equal(draft.name,'Retained trip');
+  assert.equal(updateRoadDraftProgress(draft.id,null,snapshot(),preferences().departureDate,store),false);
+  assert.equal(deleteRoadDraft(draft.id,store),true);assert.deepEqual(readRoadDrafts(store),[]);
+  assert.equal(clearRoadDrafts(store),true);
+ }finally{if(descriptor)Object.defineProperty(globalThis,'localStorage',descriptor);else delete globalThis.localStorage;}
+});
+
+test('a failed history read cannot overwrite saved trips during save, delete or progress',()=>{
+ const store=storage();assert.equal(saveRoadDraft({name:'Existing trip',snapshot:snapshot(),preferences:preferences()},store),true);
+ const before=store.getItem('miloroute.road-drafts.v1'),[draft]=readRoadDrafts(store);let writes=0;
+ const blocked={...store,getItem(){throw new DOMException('Read blocked','SecurityError');},setItem(){writes++;throw new Error('A failed read must not dispatch a write');}};
+ assert.deepEqual(readRoadDrafts(blocked),[]);
+ assert.equal(saveRoadDraft({name:'New trip',snapshot:snapshot(),preferences:preferences()},blocked),false);
+ assert.equal(deleteRoadDraft(draft.id,blocked),false);
+ assert.equal(updateRoadDraftProgress(draft.id,null,snapshot(),preferences().departureDate,blocked),false);
+ assert.equal(writes,0);assert.equal(store.getItem('miloroute.road-drafts.v1'),before);
+});
+
+test('failed writes and removals report failure without losing the existing road history',()=>{
+ const store=storage();assert.equal(saveRoadDraft({name:'Existing trip',snapshot:snapshot(),preferences:preferences()},store),true);
+ const before=store.getItem('miloroute.road-drafts.v1'),[draft]=readRoadDrafts(store);
+ const blocked={...store,setItem(){throw new DOMException('Full','QuotaExceededError');},removeItem(){throw new DOMException('Blocked','SecurityError');}};
+ assert.equal(saveRoadDraft({name:'New trip',snapshot:snapshot(),preferences:preferences()},blocked),false);
+ assert.equal(deleteRoadDraft(draft.id,blocked),false);assert.equal(clearRoadDrafts(blocked),false);
+ assert.equal(store.getItem('miloroute.road-drafts.v1'),before);
+});
+
+test('undecodable or non-array history stays intact until explicitly cleared',()=>{
+ for(const before of ['{invalid historical data','null','{}','42','"future version"']){
+  const store=storage();store.setItem('miloroute.road-drafts.v1',before);
+  assert.deepEqual(readRoadDrafts(store),[]);
+  assert.equal(saveRoadDraft({name:'New trip',snapshot:snapshot(),preferences:preferences()},store),false);
+  assert.equal(deleteRoadDraft('missing',store),false);assert.equal(store.getItem('miloroute.road-drafts.v1'),before);
+  assert.equal(clearRoadDrafts(store),true);assert.deepEqual(readRoadDrafts(store),[]);
+ }
+});
+
+test('oversized unreadable history cannot be replaced by save or delete',()=>{
+ const store=storage(),before=' '.repeat(4500001);store.setItem('miloroute.road-drafts.v1',before);
+ assert.deepEqual(readRoadDrafts(store),[]);
+ assert.equal(saveRoadDraft({name:'New trip',snapshot:snapshot(),preferences:preferences()},store),false);
+ assert.equal(deleteRoadDraft('missing',store),false);assert.equal(store.getItem('miloroute.road-drafts.v1'),before);
 });

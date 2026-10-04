@@ -62,25 +62,28 @@ export function validRoadPreferences(request) {
     && strings(prefs.foodPreferences,['vegetarian','vegan','halal','glutenFree'])
     && strings(prefs.requiredAmenities,['parking','petFriendly','stepFreeAccess']));
 }
-export function readRoadDrafts(storage=globalThis.localStorage) {
-  try {
-    const source=storage.getItem(key)??'[]';if(source.length>4500000)return [];
-    const data=JSON.parse(source);return Array.isArray(data)?data.filter(draft=>draft && typeof draft.id==='string' && typeof draft.name==='string' && draft.name.length>0 && draft.name.length<=70 && typeof draft.savedAt==='string' && validRoadSnapshot(draft.snapshot) && validRoadPreferences(draft.preferences)).slice(0,10).map(draft=>({id:draft.id,name:draft.name,savedAt:draft.savedAt,snapshot:roadSnapshotForStorage(draft.snapshot,{departureDate:draft.preferences.departureDate}),preferences:preferencesForStorage(draft.preferences)})):[];
-  } catch {return [];}
+/** Read failures must propagate inside mutations so an unreadable history cannot be overwritten. */
+function storedRoadDrafts(storage) {
+  const source=storage.getItem(key)??'[]';if(source.length>4500000)throw new TypeError('Road history is too large.');
+  const data=JSON.parse(source);if(!Array.isArray(data))throw new TypeError('Invalid road history.');return data.filter(draft=>draft && typeof draft.id==='string' && typeof draft.name==='string' && draft.name.length>0 && draft.name.length<=70 && typeof draft.savedAt==='string' && validRoadSnapshot(draft.snapshot) && validRoadPreferences(draft.preferences)).slice(0,10).map(draft=>({id:draft.id,name:draft.name,savedAt:draft.savedAt,snapshot:roadSnapshotForStorage(draft.snapshot,{departureDate:draft.preferences.departureDate}),preferences:preferencesForStorage(draft.preferences)}));
 }
-export function saveRoadDraft({name,snapshot,preferences},storage=globalThis.localStorage) {
+/** Browsers may deny the storage getter itself; resolve it only inside the guard. */
+export function readRoadDrafts(storage=undefined) {
+  try {return storedRoadDrafts(storage===undefined?globalThis.localStorage:storage);}catch{return [];}
+}
+export function saveRoadDraft({name,snapshot,preferences},storage=undefined) {
   if(typeof name!=='string'||!name.trim()||name.length>70||!validRoadSnapshot(snapshot)||!validRoadPreferences(preferences))return false;
-  try {const record={id:globalThis.crypto.randomUUID(),name:name.trim(),snapshot:roadSnapshotForStorage(snapshot,{departureDate:preferences.departureDate}),preferences:preferencesForStorage(preferences),savedAt:new Date().toISOString()};const serialized=JSON.stringify([record,...readRoadDrafts(storage)].slice(0,10));if(serialized.length>4500000)return false;storage.setItem(key,serialized);return true;}catch{return false;}
+  try {const target=storage===undefined?globalThis.localStorage:storage;const record={id:globalThis.crypto.randomUUID(),name:name.trim(),snapshot:roadSnapshotForStorage(snapshot,{departureDate:preferences.departureDate}),preferences:preferencesForStorage(preferences),savedAt:new Date().toISOString()};const serialized=JSON.stringify([record,...storedRoadDrafts(target)].slice(0,10));if(serialized.length>4500000)return false;target.setItem(key,serialized);return true;}catch{return false;}
 }
-export function deleteRoadDraft(id,storage=globalThis.localStorage) {try{storage.setItem(key,JSON.stringify(readRoadDrafts(storage).filter(draft=>draft.id!==id)));return true;}catch{return false;}}
-export function clearRoadDrafts(storage=globalThis.localStorage) {try{storage.removeItem(key);return true;}catch{return false;}}
+export function deleteRoadDraft(id,storage=undefined) {try{const target=storage===undefined?globalThis.localStorage:storage;target.setItem(key,JSON.stringify(storedRoadDrafts(target).filter(draft=>draft.id!==id)));return true;}catch{return false;}}
+export function clearRoadDrafts(storage=undefined) {try{const target=storage===undefined?globalThis.localStorage:storage;target.removeItem(key);return true;}catch{return false;}}
 /** Only explicit Reached/Undo may update an opened saved trip's bounded declaration. */
-export function updateRoadDraftProgress(id,progress,snapshot,departureDate,storage=globalThis.localStorage){
+export function updateRoadDraftProgress(id,progress,snapshot,departureDate,storage=undefined){
  try{
-  const drafts=readRoadDrafts(storage),record=drafts.find(draft=>draft.id===id);
+  const target=storage===undefined?globalThis.localStorage:storage,drafts=storedRoadDrafts(target),record=drafts.find(draft=>draft.id===id);
   if(!record||record.preferences.departureDate!==departureDate)return false;
   const current=normalizeNavigationProgress(progress,snapshot,departureDate),saved=normalizeNavigationProgress(progress,record.snapshot,departureDate);
   if(!current||!saved)return false;
-  record.snapshot.navigationProgress=saved;storage.setItem(key,JSON.stringify(drafts));return true;
+  record.snapshot.navigationProgress=saved;target.setItem(key,JSON.stringify(drafts));return true;
  }catch{return false;}
 }

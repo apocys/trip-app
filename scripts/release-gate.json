@@ -16,7 +16,8 @@
     {"name":"navigation", "script":"navigation-phone", "report":"navigation-phone-browser-report.json", "minimumChecks":10},
     {"name":"navigation-accessibility", "script":"navigation-accessibility", "report":"navigation-accessibility-report.json", "minimumChecks":35},
     {"name":"gps", "script":"gps", "report":"gps-browser-report.json", "minimumChecks":7},
-    {"name":"updates", "script":"app-updates", "report":"app-updates-verification.json", "minimumChecks":10}
+    {"name":"updates", "script":"app-updates", "report":"app-updates-verification.json", "minimumChecks":10},
+    {"name": "storage-access", "script": "storage-access", "report": "storage-access-browser-report.json", "minimumChecks": 13}
   ],
   "manualGates": [
     {"id":"authentic-trip", "roadmap":["R05","R07","R08","R09","R10","R11"], "requirement":"Licensed authentic meal, stay, energy and toll evidence for a complete reviewed itinerary, including contact fallback and missing/expired rates."},

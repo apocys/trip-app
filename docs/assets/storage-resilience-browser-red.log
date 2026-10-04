@@ -1,0 +1,16 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 10000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-trip-interface-mode="customize"]')[22m
+
+    at /Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/storage-access-browser-check.mjs:42:113 {
+  log: [
+    `  - waiting for locator('[data-trip-interface-mode="customize"]')`
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.23.1

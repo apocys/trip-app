@@ -334,7 +334,7 @@ async function openSavedTrip(trip) {
     response=trip.response;selectedPlanId=trip.selectedPlanId;renderResults();showView('planner');feedback(t('savedUnverified'));
   }
 }
-function storeTrips(trips) { try { localStorage.setItem(storageKey,JSON.stringify(trips)); return true; } catch { toast(t('storageUnavailable')); return false; } }
+function storeTrips(trips,toastOnFailure=true) { try { localStorage.setItem(storageKey,JSON.stringify(trips)); return true; } catch { if(toastOnFailure)toast(t('storageUnavailable')); return false; } }
 function renderSaved() {
   const trips = savedTrips();
   const roadDrafts = readRoadDrafts();
@@ -818,15 +818,19 @@ element('fixed-stays').addEventListener('click',event => {
   void search(request);
 });
 element('save-trip').addEventListener('click',() => { /** @type {HTMLInputElement} */ (element('trip-name')).value = `${response?.route.origin ?? 'Paris'} → ${response?.route.destination ?? ''}`; saveDialog.showModal(); });
+function resetSaveFailure(){element('save-status').hidden=true;element('trip-name').removeAttribute('aria-describedby');}
+function showSaveFailure(){element('save-status').hidden=false;element('trip-name').setAttribute('aria-describedby','save-status');}
+saveDialog.addEventListener('close',resetSaveFailure);
 element('cancel-save').addEventListener('click',() => saveDialog.close());
 element('save-form').addEventListener('submit',event => {
   event.preventDefault();
   const name = /** @type {HTMLInputElement} */ (element('trip-name')).value.trim(); if (!name) return;
-  if(planningMode === 'precise'){if(!validateTripExpenses()){saveDialog.close();return;}const snapshot=precisePlanner.snapshot(),expenses=tripExpenses.getExpenses(),savedSnapshot=snapshot?{...snapshot,schedule:tripSchedule.getSettings(),meals:tripSchedule.getMeals()}:null;if(savedSnapshot){savedSnapshot.navigationProgress=navigationJourney?.getProgress();delete savedSnapshot.expenses;if(expenses!==undefined)savedSnapshot.expenses=expenses;}if(snapshot && saveRoadDraft({name,snapshot:savedSnapshot,preferences:formRequest()})){navigationRoadId=readRoadDrafts()[0]?.id??null;saveDialog.close();toast(t('saved'),true);tripAlert({title:t('savedTripAlert'),body:t('savedTripBody'),kind:'success'});renderSaved();}else toast(t('storageUnavailable'));return;}
+  resetSaveFailure();
+  if(planningMode === 'precise'){if(!validateTripExpenses()){saveDialog.close();return;}const snapshot=precisePlanner.snapshot(),expenses=tripExpenses.getExpenses(),savedSnapshot=snapshot?{...snapshot,schedule:tripSchedule.getSettings(),meals:tripSchedule.getMeals()}:null;if(savedSnapshot){savedSnapshot.navigationProgress=navigationJourney?.getProgress();delete savedSnapshot.expenses;if(expenses!==undefined)savedSnapshot.expenses=expenses;}if(snapshot && saveRoadDraft({name,snapshot:savedSnapshot,preferences:formRequest()})){navigationRoadId=readRoadDrafts()[0]?.id??null;saveDialog.close();toast(t('saved'),true);tripAlert({title:t('savedTripAlert'),body:t('savedTripBody'),kind:'success'});renderSaved();}else showSaveFailure();return;}
   if (!response || !chosenPlan()) return;
   const trips = savedTrips();
   const record = {id:crypto.randomUUID(),name,request:response.request,response,selectedPlanId,savedAt:new Date().toISOString()};
-  if (storeTrips([record,...trips].slice(0,20))) { saveDialog.close(); toast(t('saved'),true); renderSaved(); }
+  if (storeTrips([record,...trips].slice(0,20),false)) { saveDialog.close(); toast(t('saved'),true); renderSaved(); }else showSaveFailure();
 });
 element('saved-options').addEventListener('click',event => {
   const button = event.target instanceof Element ? event.target.closest('button') : null;
@@ -837,7 +841,12 @@ element('saved-options').addEventListener('click',event => {
     if (trip) void openSavedTrip(trip).catch(()=>feedback(t('planFailed')));
   }
 });
-element('clear-trips').addEventListener('click',() => { if (confirm(t('confirmClear')) && storeTrips([]) && clearRoadDrafts()) {navigationRoadId=null;renderSaved();toast(t('cleared'));} });
+element('clear-trips').addEventListener('click',() => {
+  if(!confirm(t('confirmClear')))return;
+  const sampleCleared=storeTrips([]),roadsCleared=clearRoadDrafts();
+  if(roadsCleared)navigationRoadId=null;
+  renderSaved();toast(t(sampleCleared&&roadsCleared?'cleared':'clearTripsFailed'));
+});
 window.addEventListener('offline',() => { feedback(t('offline')); });
 window.addEventListener('online',() => { feedback(''); });
 window.addEventListener('beforeinstallprompt',event => { event.preventDefault();installEvent = event;element('install-app').hidden = false; });

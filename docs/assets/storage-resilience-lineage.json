@@ -1,0 +1,379 @@
+{
+  "schemaVersion": 1,
+  "status": "pass",
+  "applicationStartingRevision": "bd63862cf62b8736de4bfc5cecd3ed714037bbba",
+  "startingDirty": true,
+  "checkedAt": "2026-10-04T08:52:04.763Z",
+  "scope": "A07/R14/R22 storage resilience. Original full gate, all16 browser reports and logs retained unchanged. Suppliers/sensors are test only; installed worker is covered in its separate suite. No signed physical, authentic supplier or hosted acceptance.",
+  "fullReleaseReceipt": "storage-resilience-release-verification.json",
+  "allSourceHashesMatch": true,
+  "sourceCount": 555,
+  "baselineServedRoadModule": {
+    "originalPath": "work/storage-access-browser-red/baseline/public/route-drafts.mjs",
+    "sha256": "8a68c63ef6daf54e1ff47853a02dbf83b83fa6c5ce0a554dbb17773598f7c505",
+    "gitSource": "bd63862:public/route-drafts.mjs"
+  },
+  "excluded": [
+    "work/storage-access-browser-green: intermediate11-group receipt before non-array guard and opposite partial-Clear checks",
+    "work/release-gates/full-nAXBEX: intermediate passing automated gate before screenshot check caught blurred modal feedback; excluded from final source acceptance",
+    "work/storage-access-inline-green: intermediate13-group receipt; final full gate independently repeats this suite"
+  ],
+  "artifacts": [
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/release-verification.json",
+      "retainedPath": "docs/assets/storage-resilience-release-verification.json",
+      "sha256": "9435b6beac5bf211ce69687c97edba0fe2459cd509959519d2ab08eb44239702",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/node-tests.log",
+      "retainedPath": "docs/assets/storage-resilience-node-tests.log",
+      "sha256": "65cb1024ae61c30270cc890f9ece9d71516f4984f1ac51b5f1df55ff2481daf1",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/lint.log",
+      "retainedPath": "docs/assets/storage-resilience-lint.log",
+      "sha256": "3cd37f91d0ee44279e83637a2e44d07c3616c2bdd49d5d29cd25f9a4562cee00",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/typecheck.log",
+      "retainedPath": "docs/assets/storage-resilience-typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/build.log",
+      "retainedPath": "docs/assets/storage-resilience-build.log",
+      "sha256": "de3fe5ab1dab2c3d2d8c4719ef777276482105f4ebbb1ecd8149dad98872e4f5",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/browser-guided.log",
+      "retainedPath": "docs/assets/storage-resilience-browser-guided.log",
+      "sha256": "8a38f44f73392fcd258cbfd86d6f77cee943ba57d506e993a89900c9ec09f146",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/browser-profile.log",
+      "retainedPath": "docs/assets/storage-resilience-browser-profile.log",
+      "sha256": "129a17bf3594d210d2ad2aadb5074b4422d830c2af72fe17612dd37d93016b6e",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/browser-sources.log",
+      "retainedPath": "docs/assets/storage-resilience-browser-sources.log",
+      "sha256": "d41bf56020d1fc213217e7525bdfa0e40e7e49f244b62a551e1ae25dd1af00d0",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/browser-joint.log",
+      "retainedPath": "docs/assets/storage-resilience-browser-joint.log",
+      "sha256": "9d872b4082024b3458a579441944f6946efa154de668baeab294a754143907ae",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/browser-fuel.log",
+      "retainedPath": "docs/assets/storage-resilience-browser-fuel.log",
+      "sha256": "5a42236588968ad664ab7b6dd7543ab22185df27f6565f8c7e06a95ae1af0747",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/browser-ev.log",
+      "retainedPath": "docs/assets/storage-resilience-browser-ev.log",
+      "sha256": "397de84737afaea94e0c0b81f3ce57918efc44d0bbf901d956b6895883761820",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/browser-google.log",
+      "retainedPath": "docs/assets/storage-resilience-browser-google.log",
+      "sha256": "e9a19af6473dd17ca1b5a4739c70fa283c4133efbc044d9f5f95ca4a743e8881",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/browser-change.log",
+      "retainedPath": "docs/assets/storage-resilience-browser-change.log",
+      "sha256": "2329c2fef2b4b0186ac770f485ebc2d77ec965b9024abd1b873c1950f0f6ec8f",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/browser-recheck.log",
+      "retainedPath": "docs/assets/storage-resilience-browser-recheck.log",
+      "sha256": "3e5243aaf6b0455871492db28ee705b8e3d6a4305eba8634bfb105bf26056fbb",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/browser-timeline.log",
+      "retainedPath": "docs/assets/storage-resilience-browser-timeline.log",
+      "sha256": "cebdb7b6d2d9c57a8f9353110f73a013c24f7514bb388dbb8d5c0decab6d4886",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/browser-interface.log",
+      "retainedPath": "docs/assets/storage-resilience-browser-interface.log",
+      "sha256": "38e9ae85bc525a3643b19fcc0ba51eb9db17d0be3f31a6597dbfe8b86982fa1b",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/browser-navigation.log",
+      "retainedPath": "docs/assets/storage-resilience-browser-navigation.log",
+      "sha256": "12dccbd4965aea2d6b165f02d4e728597f733e020571523ac7c04ea3b5ea877f",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/browser-navigation-accessibility.log",
+      "retainedPath": "docs/assets/storage-resilience-browser-navigation-accessibility.log",
+      "sha256": "8bd3f11e683685cd96b81b6abda9f67eab63d6df831c6ce8b82d0ba661c0ee30",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/browser-gps.log",
+      "retainedPath": "docs/assets/storage-resilience-browser-gps.log",
+      "sha256": "60a35402a7fd98302446939abe6a16c8a4e8d8940292a54ee5497b003de9f77b",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/browser-updates.log",
+      "retainedPath": "docs/assets/storage-resilience-browser-updates.log",
+      "sha256": "565279417630068d0c37911f5d89e136ab4e0085eca10855c30c25afe32db0b8",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/browser-storage-access.log",
+      "retainedPath": "docs/assets/storage-resilience-browser-storage-access.log",
+      "sha256": "79cd6b17f8c244ae966bb04f0668d53530f881988ba5bf4b9362a7adeaf0a0bc",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/browser-guided/guided-trip-report.json",
+      "retainedPath": "docs/assets/storage-resilience-guided-browser.json",
+      "sha256": "736ac781961d81e0ef5b212861adc3772017ef0a628f6e675fd9d08ebd5cd66e",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/browser-profile/guided-profile-report.json",
+      "retainedPath": "docs/assets/storage-resilience-profile-browser.json",
+      "sha256": "63a2b2d5585144ee733f6f641e6986b562a8642abfeb6fd7876d5a95e7bf246a",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/browser-sources/trip-source-preparation-report.json",
+      "retainedPath": "docs/assets/storage-resilience-sources-browser.json",
+      "sha256": "71fe5f2a804152915d940e53dde7c42393c11539c5c7eba3782c52d440c71261",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/browser-joint/easy-joint-report.json",
+      "retainedPath": "docs/assets/storage-resilience-joint-browser.json",
+      "sha256": "65078e9b89a0038e4a07677ac74f714d0022a1235d8a3871e68719fc0e2228a2",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/browser-fuel/easy-fuel-report.json",
+      "retainedPath": "docs/assets/storage-resilience-fuel-browser.json",
+      "sha256": "34c1b9e250e927c55518e3810ef0b87288eb2b8c522a4ec8e9fa524a27894db4",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/browser-ev/easy-ev-report.json",
+      "retainedPath": "docs/assets/storage-resilience-ev-browser.json",
+      "sha256": "dc4a9f5f11a0bf353a31c4e4b87a251896f1334fbc9f437b9808a28989e0e35c",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/browser-google/google-venues-report.json",
+      "retainedPath": "docs/assets/storage-resilience-google-browser.json",
+      "sha256": "df4abd2daf4e357069260d75b2b6896ae4d0814b3c11444c6338f83e68276078",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/browser-change/trip-stop-change-verification.json",
+      "retainedPath": "docs/assets/storage-resilience-change-browser.json",
+      "sha256": "f5873aee25bff9a6ad335597f2ff093cf33a9e47972c48f4db67051213c07e61",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/browser-recheck/trip-recheck-verification.json",
+      "retainedPath": "docs/assets/storage-resilience-recheck-browser.json",
+      "sha256": "1975f29b50d9c8488bcfe8b2739714568d148fe7689310b12f168d4da7c65192",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/browser-timeline/trip-timeline-verification.json",
+      "retainedPath": "docs/assets/storage-resilience-timeline-browser.json",
+      "sha256": "4f2681b24af1d05ac13baeb243e3361f2e138ea5de67031354b8911f847884e1",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/browser-interface/trip-interface-report.json",
+      "retainedPath": "docs/assets/storage-resilience-interface-browser.json",
+      "sha256": "64fe3492ab4bb9e5ceb1dcabc0a1e86db3f2559beaa056bb8519faebfea7d4d2",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/browser-navigation/navigation-phone-browser-report.json",
+      "retainedPath": "docs/assets/storage-resilience-navigation-browser.json",
+      "sha256": "7e58cd7434a363aaeac06a0564898cb62c9f1090cdb03cfb9d2c054142c50632",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/browser-navigation-accessibility/navigation-accessibility-report.json",
+      "retainedPath": "docs/assets/storage-resilience-navigation-accessibility-browser.json",
+      "sha256": "213feba95915380406e9366f667200affd00c3e2e4bb4021ec09ab6abba55dde",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/browser-gps/gps-browser-report.json",
+      "retainedPath": "docs/assets/storage-resilience-gps-browser.json",
+      "sha256": "16dec727286ab9e837dd6ac6c10bb2f3c90fba26bc61f83da206d916770df630",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/browser-updates/app-updates-verification.json",
+      "retainedPath": "docs/assets/storage-resilience-updates-browser.json",
+      "sha256": "9ecf659daaa20b5e00a30e9934662f86572ea5aa310ea29f30b181a6f376a417",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/browser-storage-access/storage-access-browser-report.json",
+      "retainedPath": "docs/assets/storage-resilience-storage-access-browser.json",
+      "sha256": "69385de98e57278df2b78b3b9b50f9e53bdfa6fac466de346034173efd0bd193",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/storage-access/red.log",
+      "retainedPath": "docs/assets/storage-resilience-initial-red.log",
+      "sha256": "30b28a3d8718d449067fcffba49473f6020d68b970d38cf50b96af063d5deecd",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/storage-access/shape-red.log",
+      "retainedPath": "docs/assets/storage-resilience-shape-red.log",
+      "sha256": "888fb4067ed22d269a69d9f0e7349933267712ff19331d4ce8e73b26b764541b",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/storage-access/green.log",
+      "retainedPath": "docs/assets/storage-resilience-selected-green.log",
+      "sha256": "5fbd9556bfb465da1f39f958c109ff46839eac5b4f41df6db945ed8f2c4354f6",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/storage-access/browser-red.log",
+      "retainedPath": "docs/assets/storage-resilience-browser-red.log",
+      "sha256": "806e63b485cd03658309cf78fe0023a934e86b2be3a49eebb9dd25643b9fe15e",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/storage-access-browser-red/storage-access-failure.json",
+      "retainedPath": "docs/assets/storage-resilience-browser-red.json",
+      "sha256": "b253fa49359596200c5308ebd6603596ecd7b95d41450ad11fe00e3c082ebdd2",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/browser-storage-access/storage-getter-en.png",
+      "retainedPath": "docs/assets/storage-resilience-storage-getter-en.png",
+      "sha256": "25fa9e0bd69cef709cff9650b6d9e16b7069bbde45b7f0304deae229ff93052f",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/browser-storage-access/storage-getter-fr.png",
+      "retainedPath": "docs/assets/storage-resilience-storage-getter-fr.png",
+      "sha256": "2cc581ce5ba9df5268820fd022de5a116cc30ad5dcfabd36f8e465ecbdb124ee",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-TtnAWz/browser-storage-access/storage-removeItem-fr.png",
+      "retainedPath": "docs/assets/storage-resilience-storage-removeItem-fr.png",
+      "sha256": "22adb59c722c5360afa054d12d0b06017ba7ac6db2ebb749460186792ee408e5",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/storage-access/inline-red.log",
+      "retainedPath": "docs/assets/storage-resilience-inline-red.log",
+      "sha256": "32c24c65759c393a30cf2b88e0b6b2edc02d54bb6af6db426051482ba162c3e6",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/storage-access-inline-red/storage-access-failure.json",
+      "retainedPath": "docs/assets/storage-resilience-inline-red.json",
+      "sha256": "83d3b86360aefa6f9b1dd77804d85a01012379922fdfbe753d60b2231e0faeba",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/storage-access/visual-verdict.json",
+      "retainedPath": "docs/assets/storage-resilience-visual-verdict.json",
+      "sha256": "1113f4fdfcea1f1c2179c7accfdb89d84755635b383f50cef9ed8ffdab37611e",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-nAXBEX/release-verification.json",
+      "retainedPath": "docs/assets/storage-resilience-intermediate-release.json",
+      "sha256": "6f6c4a1e092c7c54ff73b1823e30d7b208293bd8ebd9616762b2e0c6472be568",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-nAXBEX/browser-storage-access/storage-access-browser-report.json",
+      "retainedPath": "docs/assets/storage-resilience-intermediate-storage.json",
+      "sha256": "43d37fa389defa3e1f7b75641ee8655b3b4fc6477cc4e27350f20b1959bc995e",
+      "byteExact": true
+    },
+    {
+      "originalPath": "work/release-gates/full-nAXBEX/browser-storage-access/storage-getter-en.png",
+      "retainedPath": "docs/assets/storage-resilience-intermediate-blurred-save.png",
+      "sha256": "e253e6d9173edc8d9461d0559f5c2f81980469e24cb93a9fc8772ab79b65f2a6",
+      "byteExact": true
+    }
+  ],
+  "visualVerdict": "docs/assets/storage-resilience-visual-verdict.json",
+  "manualGates": [
+    {
+      "id": "authentic-trip",
+      "roadmap": [
+        "R05",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11"
+      ],
+      "requirement": "Licensed authentic meal, stay, energy and toll evidence for a complete reviewed itinerary, including contact fallback and missing/expired rates.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "signed-phones",
+      "roadmap": [
+        "R16",
+        "R17",
+        "R18"
+      ],
+      "requirement": "Exact signed Android/iOS artifact and HTTPS origin: physical GPS/consent, notifications, fold/IME/lifecycle, offline scope and receiving-map destination/order/return.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "operations",
+      "roadmap": [
+        "R19",
+        "R20",
+        "R21",
+        "R22"
+      ],
+      "requirement": "Approved hosting, TLS, privacy, measured budgets/load, provider outage, restore and rollback acceptance.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "traveller",
+      "roadmap": [
+        "R02",
+        "R03",
+        "R24",
+        "R25"
+      ],
+      "requirement": "Uncoached supported-trip completion, correct understanding of price/booking uncertainty, accessibility and visual rights.",
+      "status": "not-accepted"
+    }
+  ],
+  "productionReady": false,
+  "productionDeployed": false
+}

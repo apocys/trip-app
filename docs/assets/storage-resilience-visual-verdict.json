@@ -1,0 +1,11 @@
+{
+  "score": 94,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Save failure now appears inside the modal, beside an orange information icon, at 390px EN and 320px FR.",
+    "The French warning wraps cleanly; both action buttons and the typed name remain visible and unclipped."
+  ],
+  "suggestions": [],
+  "reasoning": "Observed phone screenshots preserve the existing modal identity and show concise, legible failure feedback above the backdrop. Browser assertions independently check role alert, field description, modal bounds and reset on close. Physical-device and enlarged-text dialog acceptance are not established by these images."
+}

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "status": "pass",
+  "scope": "A07/R14/R22 storage resilience. Original full gate, all16 browser reports and logs retained unchanged. Suppliers/sensors are test only; installed worker is covered in its separate suite. No signed physical, authentic supplier or hosted acceptance.",
+  "nodeTests": {
+    "tests": 2095,
+    "pass": 2095,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "browserGroups": 256,
+  "browserSuites": 16,
+  "storageBrowserChecks": 13,
+  "sourceCount": 555,
+  "cache": "miloroute-shell-v132",
+  "runtimeFiles": 224,
+  "servedShellAssets": 170,
+  "rawReceipt": "docs/assets/storage-resilience-release-verification.json",
+  "lineage": "docs/assets/storage-resilience-lineage.json",
+  "initialRed": {
+    "tests": 22,
+    "failures": 3
+  },
+  "followupShapeRed": {
+    "tests": 23,
+    "failures": 1
+  },
+  "selectedGreen": {
+    "tests": 46,
+    "failures": 0
+  },
+  "standaloneBrowserAcceptanceExcluded": true,
+  "manualGates": [
+    {
+      "id": "authentic-trip",
+      "roadmap": [
+        "R05",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11"
+      ],
+      "requirement": "Licensed authentic meal, stay, energy and toll evidence for a complete reviewed itinerary, including contact fallback and missing/expired rates.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "signed-phones",
+      "roadmap": [
+        "R16",
+        "R17",
+        "R18"
+      ],
+      "requirement": "Exact signed Android/iOS artifact and HTTPS origin: physical GPS/consent, notifications, fold/IME/lifecycle, offline scope and receiving-map destination/order/return.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "operations",
+      "roadmap": [
+        "R19",
+        "R20",
+        "R21",
+        "R22"
+      ],
+      "requirement": "Approved hosting, TLS, privacy, measured budgets/load, provider outage, restore and rollback acceptance.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "traveller",
+      "roadmap": [
+        "R02",
+        "R03",
+        "R24",
+        "R25"
+      ],
+      "requirement": "Uncoached supported-trip completion, correct understanding of price/booking uncertainty, accessibility and visual rights.",
+      "status": "not-accepted"
+    }
+  ],
+  "productionReady": false,
+  "productionDeployed": false
+}

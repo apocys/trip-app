@@ -1,0 +1,286 @@
+TAP version 13
+# Subtest: human coordinate input keeps latitude/longitude order explicit and rejects invalid locations
+ok 1 - human coordinate input keeps latitude/longitude order explicit and rejects invalid locations
+  ---
+  duration_ms: 1.023416
+  type: 'test'
+  ...
+# Subtest: saved road drafts require real provider geometry and preserve the selected route
+ok 2 - saved road drafts require real provider geometry and preserve the selected route
+  ---
+  duration_ms: 2.91175
+  type: 'test'
+  ...
+# Subtest: map stop identity follows a reordered stop without leaking reservation metadata into points
+ok 3 - map stop identity follows a reordered stop without leaking reservation metadata into points
+  ---
+  duration_ms: 0.82475
+  type: 'test'
+  ...
+# Subtest: saved stop routes retain user reservation notes and road legs but strip provider tickets and quotes
+ok 4 - saved stop routes retain user reservation notes and road legs but strip provider tickets and quotes
+  ---
+  duration_ms: 5.654666
+  type: 'test'
+  ...
+# Subtest: direct saved routes reject unrecorded detours while legacy direct snapshots still reopen
+ok 5 - direct saved routes reject unrecorded detours while legacy direct snapshots still reopen
+  ---
+  duration_ms: 0.25125
+  type: 'test'
+  ...
+# Subtest: a full road history rejects oversized additions without losing existing drafts
+ok 6 - a full road history rejects oversized additions without losing existing drafts
+  ---
+  duration_ms: 74.990292
+  type: 'test'
+  ...
+# Subtest: local history projects only public source links and known preference fields
+ok 7 - local history projects only public source links and known preference fields
+  ---
+  duration_ms: 0.5595
+  type: 'test'
+  ...
+# Subtest: corrupt saved preferences are excluded before the reopening handler can read them
+ok 8 - corrupt saved preferences are excluded before the reopening handler can read them
+  ---
+  duration_ms: 0.120292
+  type: 'test'
+  ...
+# Subtest: Escape cancels either endpoint picker without changing its ready road or requesting providers
+ok 9 - Escape cancels either endpoint picker without changing its ready road or requesting providers
+  ---
+  duration_ms: 10.892708
+  type: 'test'
+  ...
+# Subtest: Escape leaves an active picker intact while modal or alert dismissal owns the key
+ok 10 - Escape leaves an active picker intact while modal or alert dismissal owns the key
+  ---
+  duration_ms: 0.45525
+  type: 'test'
+  ...
+# Subtest: Escape uses the map viewport when the picker button has become hidden
+ok 11 - Escape uses the map viewport when the picker button has become hidden
+  ---
+  duration_ms: 0.319875
+  type: 'test'
+  ...
+# Subtest: precise stop edits invalidate old road replies and route only ordered public points
+ok 12 - precise stop edits invalidate old road replies and route only ordered public points
+  ---
+  duration_ms: 2.308166
+  type: 'test'
+  ...
+# Subtest: map pins retain exact coordinates through reverse lookup, ignore stale results and swap safely
+ok 13 - map pins retain exact coordinates through reverse lookup, ignore stale results and swap safely
+  ---
+  duration_ms: 4.957458
+  type: 'test'
+  ...
+# Subtest: animated mobile trip-sheet height changes refit both pins into the exposed map
+ok 14 - animated mobile trip-sheet height changes refit both pins into the exposed map
+  ---
+  duration_ms: 2.049083
+  type: 'test'
+  ...
+# Subtest: only exact fresh session roads can retain current UI status after restoration
+ok 15 - only exact fresh session roads can retain current UI status after restoration
+  ---
+  duration_ms: 0.444583
+  type: 'test'
+  ...
+# Subtest: road history retains an exact optional cash ceiling without supplier prices
+ok 16 - road history retains an exact optional cash ceiling without supplier prices
+  ---
+  duration_ms: 1.124666
+  type: 'test'
+  ...
+# Subtest: malformed budget preferences never overwrite valid local road history
+ok 17 - malformed budget preferences never overwrite valid local road history
+  ---
+  duration_ms: 0.123667
+  type: 'test'
+  ...
+# Subtest: denied default storage never interrupts road history or navigation progress
+ok 18 - denied default storage never interrupts road history or navigation progress
+  ---
+  duration_ms: 0.139667
+  type: 'test'
+  ...
+# Subtest: explicit road storage works without touching a denied global getter
+ok 19 - explicit road storage works without touching a denied global getter
+  ---
+  duration_ms: 0.218167
+  type: 'test'
+  ...
+# Subtest: a failed history read cannot overwrite saved trips during save, delete or progress
+ok 20 - a failed history read cannot overwrite saved trips during save, delete or progress
+  ---
+  duration_ms: 0.152667
+  type: 'test'
+  ...
+# Subtest: failed writes and removals report failure without losing the existing road history
+ok 21 - failed writes and removals report failure without losing the existing road history
+  ---
+  duration_ms: 0.1905
+  type: 'test'
+  ...
+# Subtest: undecodable or non-array history stays intact until explicitly cleared
+ok 22 - undecodable or non-array history stays intact until explicitly cleared
+  ---
+  duration_ms: 0.300333
+  type: 'test'
+  ...
+# Subtest: oversized unreadable history cannot be replaced by save or delete
+ok 23 - oversized unreadable history cannot be replaced by save or delete
+  ---
+  duration_ms: 0.070334
+  type: 'test'
+  ...
+# Subtest: next navigation visits every ordered stop then destination only after explicit progress
+ok 24 - next navigation visits every ordered stop then destination only after explicit progress
+  ---
+  duration_ms: 5.928167
+  type: 'test'
+  ...
+# Subtest: navigation delegates the start to Google Apple and Waze, while Organic retains the exact planned pair
+ok 25 - navigation delegates the start to Google Apple and Waze, while Organic retains the exact planned pair
+  ---
+  duration_ms: 0.497625
+  type: 'test'
+  ...
+# Subtest: progress survives road refresh and reservation edits but never follows replaced ordered identities or dates
+ok 26 - progress survives road refresh and reservation edits but never follows replaced ordered identities or dates
+  ---
+  duration_ms: 0.925458
+  type: 'test'
+  ...
+# Subtest: malformed progress and private authority cannot become a reached stop
+ok 27 - malformed progress and private authority cannot become a reached stop
+  ---
+  duration_ms: 1.522334
+  type: 'test'
+  ...
+# Subtest: no-stop and label-only navigation retain useful supported links without inventing an Organic start
+ok 28 - no-stop and label-only navigation retain useful supported links without inventing an Organic start
+  ---
+  duration_ms: 0.207958
+  type: 'test'
+  ...
+# Subtest: preferred app accepts only fixed values and fails safely on denied storage
+ok 29 - preferred app accepts only fixed values and fails safely on denied storage
+  ---
+  duration_ms: 0.114541
+  type: 'test'
+  ...
+# Subtest: saved road progress is sanitized and restored only for the same exact trip date
+ok 30 - saved road progress is sanitized and restored only for the same exact trip date
+  ---
+  duration_ms: 2.540083
+  type: 'test'
+  ...
+# Subtest: explicit saved progress updates reject another trip, date, missing ID and denied storage without destroying history
+ok 31 - explicit saved progress updates reject another trip, date, missing ID and denied storage without destroying history
+  ---
+  duration_ms: 1.808458
+  type: 'test'
+  ...
+# Subtest: history retains exact declared trip expenses without provider totals or authority
+ok 32 - history retains exact declared trip expenses without provider totals or authority
+  ---
+  duration_ms: 1.572042
+  type: 'test'
+  ...
+# Subtest: declared expense zero and unknown round-trip through actual device history
+ok 33 - declared expense zero and unknown round-trip through actual device history
+  ---
+  duration_ms: 2.579
+  type: 'test'
+  ...
+# Subtest: legacy history never acquires expense zeroes or accounting coverage
+ok 34 - legacy history never acquires expense zeroes or accounting coverage
+  ---
+  duration_ms: 0.302
+  type: 'test'
+  ...
+# Subtest: invalid optional expense record is omitted while the valid road survives
+ok 35 - invalid optional expense record is omitted while the valid road survives
+  ---
+  duration_ms: 2.260333
+  type: 'test'
+  ...
+# Subtest: compromised local expense JSON cannot revive private quotes or completeness flags
+ok 36 - compromised local expense JSON cannot revive private quotes or completeness flags
+  ---
+  duration_ms: 0.336792
+  type: 'test'
+  ...
+# Subtest: saved meal purpose and canonical duration reopen detached without source or computed fields
+ok 37 - saved meal purpose and canonical duration reopen detached without source or computed fields
+  ---
+  duration_ms: 4.757167
+  type: 'test'
+  ...
+# Subtest: invalid optional meal notes are omitted independently of valid schedule and cash
+ok 38 - invalid optional meal notes are omitted independently of valid schedule and cash
+  ---
+  duration_ms: 1.327125
+  type: 'test'
+  ...
+# Subtest: preparing a meal break binds the issued ID before stop publication and preserves other timing
+ok 39 - preparing a meal break binds the issued ID before stop publication and preserves other timing
+  ---
+  duration_ms: 1.025459
+  type: 'test'
+  ...
+# Subtest: road history persists only explicit schedule assumptions with a detached exact whitelist
+ok 40 - road history persists only explicit schedule assumptions with a detached exact whitelist
+  ---
+  duration_ms: 3.085708
+  type: 'test'
+  ...
+# Subtest: explicit schedule settings round-trip across save and compromised-local-storage projection
+ok 41 - explicit schedule settings round-trip across save and compromised-local-storage projection
+  ---
+  duration_ms: 2.575458
+  type: 'test'
+  ...
+# Subtest: legacy eight-stop roads reopen without inventing timing assumptions
+ok 42 - legacy eight-stop roads reopen without inventing timing assumptions
+  ---
+  duration_ms: 3.250292
+  type: 'test'
+  ...
+# Subtest: invalid optional sidecars are discarded independently while valid road history survives
+ok 43 - invalid optional sidecars are discarded independently while valid road history survives
+  ---
+  duration_ms: 8.219708
+  type: 'test'
+  ...
+# Subtest: extra schedule secrets or computed timestamps never reach storage from compromised JSON
+ok 44 - extra schedule secrets or computed timestamps never reach storage from compromised JSON
+  ---
+  duration_ms: 0.735375
+  type: 'test'
+  ...
+# Subtest: schedule rows follow stored stop identity and order, including explicit unknown timings
+ok 45 - schedule rows follow stored stop identity and order, including explicit unknown timings
+  ---
+  duration_ms: 0.233958
+  type: 'test'
+  ...
+# Subtest: saved explicit energy activity round-trips without quotes, inventory or computed times
+ok 46 - saved explicit energy activity round-trips without quotes, inventory or computed times
+  ---
+  duration_ms: 1.454958
+  type: 'test'
+  ...
+1..46
+# tests 46
+# suites 0
+# pass 46
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 160.973209

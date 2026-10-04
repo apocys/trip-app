@@ -1,5 +1,7 @@
 # Miloroute whole-project review — 4 October 2026
 
+**Subsequent delivery:** [storage resilience](STORAGE-RESILIENCE.md) now resolves A07 at controlled web acceptance, including fail-closed history writes and truthful partial Clear. Original findings/probes below retain application ae2dc42 scope; other findings and signed/live release gates remain open.
+
 **Verdict: keep the experience-led trip planner and external driving apps. The product direction is right; the complete Easy promise and live release are not yet accepted.** Prioritize dependable state, genuinely useful alternatives and one supported complete journey before more features or native map SDK work.
 
 Reviewed application: [`ae2dc42`](https://github.com/apocys/trip-app/tree/ae2dc42c5f815a730ca684a43d495ae4e8a6d4a9). This review adds documentation and retained evidence only. It does not fix the issues below, activate accounts, deploy a service or supersede honest sample/reference labels. The [3 October approved review](PROJECT-REVIEW-2026-10-03.md) remains historical; its R01–R30 IDs are preserved. The [roadmap](EXPERIENCE-ROADMAP.md) now contains this ranked action queue. New findings are review backlog, not a claim of further user approval or acceptance.
@@ -486,7 +488,7 @@ All **39** findings below map to the existing roadmap. Their order combines rele
 
 **Why it matters:** Users may delete a trip yet assume all precise locations, preferences and reminders are gone, or not know what survives a browser/app change.
 
-**Required change:** Show what stays in this tab, browser origin and native app; provide deliberate scoped deletion and truthful failure/readback. Define data minimization, retention and export consent before hosting.
+**Required change:** Distinguish unavailable saved history from genuinely empty history when storage reads fail. Show what stays in this tab, browser origin and native app; provide deliberate scoped deletion and truthful failure/readback. Define data minimization, retention and export consent before hosting.
 
 **Acceptance:** A user can inspect and delete each retained data category, including pending native reminders, with result confirmation. Storage failures never claim successful deletion; unrelated origin data is untouched.
 
@@ -591,4 +593,4 @@ All **39** findings below map to the existing roadmap. Their order combines rele
 4. Accept signed physical handoff/recovery/offline/accessibility and hosted outage/restore/privacy operations on that same scope.
 5. Observe uncoached travellers and measure actual value/cost. Broaden suppliers, trip lengths, brand assets, collaboration or embedded maps only after those results justify it.
 
-No fix is recorded as delivered by this report. R12, R14, R16, R17 and R23 have implemented stages now reflected in the parent roadmap; their full acceptance remains open. Preserve the current safety boundaries: unknown prices are not zero, called is not booked, precise is not a verified entrance, GPS is foreground/consented, ratings do not prove charger availability, and opening a map never marks arrival.
+At the audited ae2dc42 snapshot, no fix from this ranked queue had yet been delivered. The linked subsequent A07 storage stage is recorded separately above. R12, R14, R16, R17 and R23 have implemented stages now reflected in the parent roadmap; their full acceptance remains open. Preserve the current safety boundaries: unknown prices are not zero, called is not booked, precise is not a verified entrance, GPS is foreground/consented, ratings do not prove charger availability, and opening a map never marks arrival.

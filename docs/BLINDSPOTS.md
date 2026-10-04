@@ -1,5 +1,7 @@
 # Miloroute — blindspots and release risk register
 
+**A07 controlled fix delivered:** [storage resilience](STORAGE-RESILIENCE.md) handles denied startup storage and protects unreadable history. Its fresh full release receipt is source-bound; signed-device, update-coherence and other audited acceptance remains open.
+
 **Latest audit, 4 October 2026:** [the full ranked review](PROJECT-REVIEW-2026-10-04.md) records 39 UI/UX, technical and release findings on `ae2dc42`. The [current roadmap queue](EXPERIENCE-ROADMAP.md) maps them to R01–R30 without duplicating parent items. Reproductions, source-backed limitations and manual gates have distinct evidence labels; no fixes are implied.
 
 **Whole-project review approved, 3 October 2026:** [30 findings](PROJECT-REVIEW-2026-10-03.md) extend this register with simplicity, authentic pilot evidence, operations and economics. Implementation resumed; the [roadmap](EXPERIENCE-ROADMAP.md) tracks open acceptance. The [capability matrix](CAPABILITIES.md) separates current delivery from historical receipts. Existing entries below retain their historical scope and relevant-feature release gates.

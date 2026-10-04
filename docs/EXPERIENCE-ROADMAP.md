@@ -2,7 +2,7 @@
 
 ## Current ranked action queue — 4 October 2026 review
 
-The [new whole-project review](PROJECT-REVIEW-2026-10-04.md) audits application `ae2dc42` after the delivered guided, visual itinerary, Recheck, next-stop, accessibility and persistent-quota stages. It records **39 ordered findings** with evidence, consequence, owner and acceptance. P0 rows are relevant live-release gates; P1 contains newly reproduced reliability defects and product gaps. **This is review backlog, not delivered fixes or additional user approval.** Existing R01–R30 IDs remain the parent roadmap; A IDs identify this review’s specific acceptance work. Historical stage descriptions below retain their scope.
+The [new whole-project review](PROJECT-REVIEW-2026-10-04.md) audits application `ae2dc42` after the delivered guided, visual itinerary, Recheck, next-stop, accessibility and persistent-quota stages. It records **39 ordered findings** with evidence, consequence, owner and acceptance. P0 rows are relevant live-release gates; P1 contains newly reproduced reliability defects and product gaps. Priority and acceptance remain as audited; subsequent delivered stages are linked in each row. Existing R01–R30 IDs remain the parent roadmap; A IDs identify this review’s specific acceptance work. Historical stage descriptions below retain their scope.
 
 | Order | Priority | Required work | Parent IDs | Status |
 | --- | --- | --- | --- | --- |
@@ -12,7 +12,7 @@ The [new whole-project review](PROJECT-REVIEW-2026-10-04.md) audits application 
 | A04 | P0 | [Accept the exact signed phone release and receiving navigation app](PROJECT-REVIEW-2026-10-04.md#a04) | R16 R17 | Open · Device gate |
 | A05 | P0 | [Accept supplier rights, exact Google identities and visual licenses](PROJECT-REVIEW-2026-10-04.md#a05) | R11 R13 R25 | Open · Provider gate |
 | A06 | P0 | [Rehearse hosted failure, privacy, restore and compatible rollback](PROJECT-REVIEW-2026-10-04.md#a06) | R19 R20 R22 | Open · Operations gate |
-| A07 | P1 | [Denied storage can interrupt planner startup](PROJECT-REVIEW-2026-10-04.md#a07) | R14 R22 | Open · Reproduced |
+| A07 | P1 | [Denied storage can interrupt planner startup](PROJECT-REVIEW-2026-10-04.md#a07) | R14 R22 | [Storage resilience delivered](STORAGE-RESILIENCE.md) · controlled web acceptance |
 | A08 | P1 | [A waiting app update can mix HTML and executable releases](PROJECT-REVIEW-2026-10-04.md#a08) | R14 R16 R23 | Open · Reproduced |
 | A09 | P1 | [Trip estimates can publish ready after the road ticket expires](PROJECT-REVIEW-2026-10-04.md#a09) | R08 R19 | Open · Reproduced |
 | A10 | P1 | [Disconnected requests continue dispatching provider work](PROJECT-REVIEW-2026-10-04.md#a10) | R20 R21 | Open · Reproduced |
@@ -69,7 +69,7 @@ This table is the approved next-work priority overlay. Earlier sections record h
 | R11 | P0 · provider activation | [Accept suppliers, Google identities and visual rights](PROJECT-REVIEW-2026-10-03.md) | Approved · open |
 | R12 | P1 · experience | [A visual day-by-day itinerary with obvious stop changes](PROJECT-REVIEW-2026-10-03.md) | [Visual itinerary](VISUAL-ITINERARY.md) and [Change/Undo](STOP-CHANGES.md) implemented · full acceptance open |
 | R13 | P1 · experience | [Simplify ratings, charger cards and trust status](PROJECT-REVIEW-2026-10-03.md) | Approved · open |
-| R14 | P1 · continuity | [Profile freshness, saved trips and one refresh action](PROJECT-REVIEW-2026-10-03.md) | [Profile return](GUIDED-PROFILE.md) and [detached road Recheck](TRIP-RECHECK.md) implemented · recovery/privacy acceptance open |
+| R14 | P1 · continuity | [Profile freshness, saved trips and one refresh action](PROJECT-REVIEW-2026-10-03.md) | [Profile return](GUIDED-PROFILE.md) and [detached road Recheck](TRIP-RECHECK.md) and [storage guard](STORAGE-RESILIENCE.md) implemented · recovery/privacy acceptance open |
 | R15 | P1 · experience | [A travel-day companion and explicit replanning](PROJECT-REVIEW-2026-10-03.md) | Approved · open |
 | R16 | P0 · mobile release | [Verify signed physical phones across lifecycle and fold states](PROJECT-REVIEW-2026-10-03.md) | [Adaptive shell](LARGE-TEXT-SHELL.md) and selected [Android](ANDROID-PLANNER-TEXT.md)/[iOS](IOS-PLANNER-TEXT.md) checks implemented · signed physical release open |
 | R17 | P0 · handoff release | [Navigate to the next stop and preserve trip continuity](PROJECT-REVIEW-2026-10-03.md) | [Next-stop navigation and saved progress](NEXT-STOP-NAVIGATION.md) implemented · signed receiving-app/continuity acceptance open |
@@ -77,7 +77,7 @@ This table is the approved next-work priority overlay. Earlier sections record h
 | R19 | P0 · public hosting | [Rehearse operations, outage and recovery](PROJECT-REVIEW-2026-10-03.md) | Approved · open |
 | R20 | P1 · public pilot | [Measure and bound supplier economics](PROJECT-REVIEW-2026-10-03.md) | [Persistent restaurant quotas implemented](RESTAURANT-BUDGET.md) · distributed limits/pilot economics open |
 | R21 | P1 · public pilot | [Benchmark latency, load and slower-phone responsiveness](PROJECT-REVIEW-2026-10-03.md) | Approved · open |
-| R22 | P1 · pilot | [Privacy, local persistence and deliberate sharing](PROJECT-REVIEW-2026-10-03.md) | Approved · open |
+| R22 | P1 · pilot | [Privacy, local persistence and deliberate sharing](PROJECT-REVIEW-2026-10-03.md) | [Storage guard stage delivered](STORAGE-RESILIENCE.md) · data inventory/privacy acceptance open |
 | R23 | P1 · next | [One reproducible release gate and current evidence index](PROJECT-REVIEW-2026-10-03.md) | [Reproducible local full/core gate and CI](RELEASE-GATE.md) implemented · deployment binding/hosted/manual acceptance open |
 | R24 | P1 · validation | [Observe uncoached travellers and real decision value](PROJECT-REVIEW-2026-10-03.md) | Approved · open |
 | R25 | P1 accessibility / P2 brand | [Clear brand identity and strengthen visuals/accessibility](PROJECT-REVIEW-2026-10-03.md) | Approved · open |

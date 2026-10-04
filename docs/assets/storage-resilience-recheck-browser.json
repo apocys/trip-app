@@ -1,0 +1,79 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "name": "Opening makes no request; detached fresh road preview/Cancel preserves chosen stops, meals, timing and reported reservation without supplier fan-out",
+      "result": "pass"
+    },
+    {
+      "name": "EN phone preview stays readable with 44px controls, reduced motion and explicit Apply at 320/390 widths",
+      "result": "pass"
+    },
+    {
+      "name": "Reviewed Apply keeps exact reservation/dates/party/order and selected pin with no booking or extra route call",
+      "result": "pass"
+    },
+    {
+      "name": "French explicit refresh, preview, remaining checks and reservation status are localized",
+      "result": "pass"
+    },
+    {
+      "name": "Closing a held routing request prevents late reopening or mutation",
+      "result": "pass"
+    },
+    {
+      "name": "Escape restores the recreated exact itinerary action after a language redraw without applying the preview",
+      "result": "pass"
+    },
+    {
+      "name": "Offline revokes returned preview and Apply; Cancel retains chosen declarations",
+      "result": "pass"
+    },
+    {
+      "name": "Actual EV Apply clears old starting inventory/driving history for new confirmation while retaining manual offer, required charging and reservation",
+      "result": "pass"
+    },
+    {
+      "name": "Historical Undo recovers through the same deliberate Recheck without reviving old authority or changing the confirmed hotel",
+      "result": "pass"
+    },
+    {
+      "name": "Saved-road Open clears energy/history/session declarations from the preceding trip while preserving stored stops, reservations, meals and timetable",
+      "result": "pass"
+    },
+    {
+      "name": "Recheck takes over a pending guided stop-context continuation without stacking a late source dialog or triggering suppliers",
+      "result": "pass"
+    },
+    {
+      "name": "No automatic GPS, unexpected supplier work, runtime errors or source edits during verification",
+      "result": "pass"
+    }
+  ],
+  "screenshots": [
+    "trip-recheck-preview-320-700.png",
+    "trip-recheck-preview-390-844.png",
+    "trip-recheck-preview-fr-390.png"
+  ],
+  "sourceHashes": {
+    "public/app.js": "c8fe49f30182b7f0231e907fea9976d29fb8289f6231e0a4058d4d9c95df6fae",
+    "public/index.html": "ffca8743befa9a8b0638c0478f44d7c660230a9a0dc03d7281387a521032030b",
+    "public/trip-timeline.mjs": "ad27e92249518520422313e675ed8ed2fa84028daaf72278a9200a1c9dfb8f76",
+    "public/trip-timeline-ui.mjs": "e73897d89feedf6df0e46b7d534fc6163610e683beecf271d8b7538aa1167a14",
+    "public/trip-timeline-i18n.mjs": "3072b95183b3efd4ff8e8768efdd0790f37974291189c3966b283fd25c657c93",
+    "public/trip-timeline.css": "3f83550d41b5f7b57f77eccf9bed3f82781eed5dfa1b20011bb545e9443b3091",
+    "public/trip-schedule-ui.mjs": "c026bb1cf63882900dc392f9132774edb574f603354745702d601be087f6cdd5",
+    "public/sw.js": "7329cbfa59fb9c8306a701bf8281beac9337c171be2beabc6493422745aaa011",
+    "public/trip-stop-change.mjs": "c3f23656e5d39cc5ecc433f4a4015daf9917ec290ac425a1efc9351d8a36d8cf",
+    "public/trip-stop-change-ui.mjs": "66687479acb8477dfefe213224589b3dbe4791c8f1130382efd8a83bb7a8b4a0",
+    "public/trip-stop-change.css": "b6b73ede98c68038744b37161d43a60b8627af9533d1e5742e4947fba9368bf3",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "0bc92c358ffed86243307551ada6d4a422864c39093380288390ccb61219d6b3",
+    "scripts/trip-recheck-browser-check.mjs": "101819d6857da6cf8859d78ccfe21ee3e8af8e91831b1672f68505e7b63da4bb",
+    "public/trip-recheck.mjs": "baea5e176e8988b49850b155a995d55050c2be092118fda1aeafa08f2f2dc0ad",
+    "public/trip-recheck-ui.mjs": "98dd7e410f383bd20ac15e35f8a20b6b6b6d3f96d3a3b4a3320acb839b7272d7",
+    "public/overnight-alternatives.mjs": "77f2d7ae7e41eb8f4964e242182cd1480a60618a50f9213e7564324bc5eb0939"
+  },
+  "gpsCalls": 0,
+  "runtimeErrors": [],
+  "scope": "TEST ONLY served web/PWA. Detached road refresh, reviewed Apply, retained declarations/reservations and historical recovery; no authentic supplier prices, booking, native or production acceptance."
+}

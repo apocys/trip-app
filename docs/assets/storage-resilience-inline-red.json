@@ -1,0 +1,19 @@
+{
+  "error": "TimeoutError: locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#save-status') to be visible\u001b[22m\n",
+  "checks": [],
+  "errors": [],
+  "calls": {
+    "geocode": 2,
+    "roads": 1,
+    "reverse": 0
+  },
+  "sourceHashes": {
+    "public/route-drafts.mjs": "6cac240bfcec1c77f1c47af839244008e28036fd9c1fc2d85e0b0ffded0f34b5",
+    "public/app.js": "8f3e66f8bcb45c13dda767d17a5cbad58ecfe9b5733a5de457dc6b5e443d3e4b",
+    "public/index.html": "4388b595d34105f0ad943e64a5d884ad73226fff1f0dc312403edf60961a591c",
+    "public/sw.js": "7329cbfa59fb9c8306a701bf8281beac9337c171be2beabc6493422745aaa011",
+    "public/i18n.mjs": "df629cf846108927d3d4b18d8b46f99a88ee16c0f2a20471dc5a2e770c204515",
+    "scripts/storage-access-browser-check.mjs": "a7ba18b903c9048f2cec1a840cdad45fda18463af55144f908539224514fa845",
+    "scripts/fixtures/navigation-phone.mjs": "f5275a001da4d0fbc40e0b90cbf56577e79a19db4e41b06baaf5a6d3bf2d1448"
+  }
+}

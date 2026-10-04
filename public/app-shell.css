@@ -154,3 +154,7 @@ html,body{height:100%;overflow:hidden}body{background:#dfe8d9}button,input,selec
  html[data-large-text=true] .header-actions .notification-toggle{display:flex;align-items:center;justify-content:center;gap:4px;width:auto;height:auto;min-width:44px;min-height:44px;padding:4px}
  html[data-large-text=true] .notification-toggle>span:last-child:not([data-icon]){position:static;flex-shrink:0;height:auto;min-height:17px;line-height:1.5}
 }
+
+/* Persistence feedback belongs inside the modal top layer, above its blurred backdrop. */
+#save-status{display:flex;align-items:flex-start;gap:8px;margin-top:12px;font-size:.875rem;line-height:1.5;color:var(--ink)}
+#save-status [data-icon]{flex:0 0 18px}#save-status .icon{width:18px;height:18px;color:var(--orange)}#save-status [data-i18n]{min-width:0}

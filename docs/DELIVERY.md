@@ -1,3 +1,9 @@
+## Keep planning usable when browser storage is denied — 4 October 2026
+
+A07/R14/R22 now guards all five default road-history entry points, prevents replacement writes after failed/invalid/oversized reads and reports partial Clear truthfully in EN/FR. Failed Save keeps the current trip and name and shows a short warning inside the dialog; normal reload/reopen still works. [Contract](STORAGE-RESILIENCE.md).
+
+**2,095 Node tests, 256 browser groups across all 16 mandatory suites**, lint/typecheck and isolated build parity (224 runtime files, 170 served shell URLs). All 555 executable fingerprints remained frozen. The new 13 served groups use actual phone-size EN/FR controls and synthetic roads; both partial-Clear directions pass. Initial three unit failures, follow-up non-array failure and older-module browser startup failure precede the repair. [Retained originals and excluded intermediate receipt](assets/storage-resilience-lineage.json). An independent read-only review identified the non-array gap and confirmed the final fix/test additions. Screenshot inspection caught blurred feedback after the intermediate automated pass; the final full gate repeats all suites after the inline-warning repair. EN/FR modal screenshots pass the scoped visual check; physical screen-reader acceptance remains open. No new dependencies, authentic providers, signed physical phones or production deployment. Other audit findings remain open.
+
 ## Whole-project UI/UX and technical review — 4 October 2026
 
 Audited committed application `ae2dc42` and added a [full ordered 39-finding report](PROJECT-REVIEW-2026-10-04.md) plus the current [roadmap action queue](EXPERIENCE-ROADMAP.md). Existing R01–R30 IDs remain intact. R12/R14/R16/R17/R23 statuses now acknowledge delivered stages while retaining their unaccepted scope. README, capabilities, blindspots and the historical review link to the new assessment.
