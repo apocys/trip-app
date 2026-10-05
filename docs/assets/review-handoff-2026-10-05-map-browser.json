@@ -1,0 +1,108 @@
+{
+  "status": "pass",
+  "checks": [
+    {
+      "name": "Actual TomTom adapter source replaces guessed OSM route copyright",
+      "result": "pass"
+    },
+    {
+      "name": "Map redraw preserves focused attribution link",
+      "result": "pass"
+    },
+    {
+      "name": "Actual adapter switch retains exact OSRM/FOSSGIS attribution/link; EN/FR320/390 credit fits and links are reachable",
+      "result": "pass"
+    },
+    {
+      "name": "Actual app secondary replay uses captured OSRM credit and scope, stopping restores chosen road; no GPS",
+      "result": "pass"
+    },
+    {
+      "name": "Actual save/open failed recheck retains historical captured source without fresh/provider rights claim",
+      "result": "pass"
+    },
+    {
+      "name": "Actual driving controller start/reroute/stop passes captured new TomTom source after OSRM; one synthetic GPS watch, no real GPS",
+      "result": "pass"
+    },
+    {
+      "name": "Actual Reset clears road credit and preserves approved IGN base-map attribution",
+      "result": "pass"
+    }
+  ],
+  "screenshots": [
+    "map-credit-tomtom-en-320.png",
+    "map-credit-tomtom-en-320-expanded.png",
+    "map-credit-tomtom-en-390.png",
+    "map-credit-tomtom-en-390-expanded.png",
+    "map-credit-tomtom-fr-320.png",
+    "map-credit-tomtom-fr-320-expanded.png",
+    "map-credit-tomtom-fr-390.png",
+    "map-credit-tomtom-fr-390-expanded.png",
+    "map-credit-osrm-en-320.png",
+    "map-credit-osrm-en-320-expanded.png",
+    "map-credit-osrm-en-390.png",
+    "map-credit-osrm-en-390-expanded.png",
+    "map-credit-osrm-fr-320.png",
+    "map-credit-osrm-fr-320-expanded.png",
+    "map-credit-osrm-fr-390.png",
+    "map-credit-osrm-fr-390-expanded.png",
+    "map-credit-osrm-replay-en-320.png",
+    "map-credit-osrm-replay-en-390.png",
+    "map-credit-osrm-replay-fr-320.png",
+    "map-credit-osrm-replay-fr-390.png",
+    "map-credit-osrm-history-en-390.png"
+  ],
+  "sourceHashes": {
+    "public/map.mjs": "9c1a9421bcf71f9c16c0b66e7961769cdc89c33930d5e3126d33631c80f28e63",
+    "public/locations.mjs": "f8153dd5d5caa8cb288537d329acb2d17d6470690f6e62fae6111de6e37bfce6",
+    "public/location-i18n.mjs": "2c62c0faf690db59e9b53992f49dc3fc650e9c07a3276e596c8807296b1fb60e",
+    "public/driving-ui.mjs": "39d89b3fdf333d5e2074bb7090f65ba75bd7c8f4e7a8eca803c3aacdc333d1f7",
+    "public/app.js": "e7117abdb19fac15eaf8f989790bac40512bc4a6eb0b004aafbbb3628a0422a1",
+    "public/app-shell.css": "b8bff2740413ff4f60192eb7780dd9a4034e3b859faae01b0f1e1fd21c601bcc",
+    "scripts/map-attribution-browser-check.mjs": "820b1f0ae0f8b7dcbe6d7233d2099c7443ec9bd56896beedb0532afbce5bc5bc"
+  },
+  "sourceHashesAfter": {
+    "public/map.mjs": "9c1a9421bcf71f9c16c0b66e7961769cdc89c33930d5e3126d33631c80f28e63",
+    "public/locations.mjs": "f8153dd5d5caa8cb288537d329acb2d17d6470690f6e62fae6111de6e37bfce6",
+    "public/location-i18n.mjs": "2c62c0faf690db59e9b53992f49dc3fc650e9c07a3276e596c8807296b1fb60e",
+    "public/driving-ui.mjs": "39d89b3fdf333d5e2074bb7090f65ba75bd7c8f4e7a8eca803c3aacdc333d1f7",
+    "public/app.js": "e7117abdb19fac15eaf8f989790bac40512bc4a6eb0b004aafbbb3628a0422a1",
+    "public/app-shell.css": "b8bff2740413ff4f60192eb7780dd9a4034e3b859faae01b0f1e1fd21c601bcc",
+    "scripts/map-attribution-browser-check.mjs": "820b1f0ae0f8b7dcbe6d7233d2099c7443ec9bd56896beedb0532afbce5bc5bc"
+  },
+  "upstream": [
+    {
+      "provider": "tomtom",
+      "pathname": "/routing/1/calculateRoute/48.856,2.3:48.86,2.308/json",
+      "departAt": "now",
+      "traffic": "true"
+    },
+    {
+      "provider": "osrm",
+      "pathname": "/routed-car/route/v1/driving/2.3,48.856;2.308,48.86",
+      "departAt": null,
+      "traffic": null
+    },
+    {
+      "provider": "tomtom",
+      "pathname": "/routing/1/calculateRoute/48.86,2.3:48.86,2.308/json",
+      "departAt": "now",
+      "traffic": "true"
+    }
+  ],
+  "reservations": [
+    "routing",
+    "routing"
+  ],
+  "reservationDouble": "Records supplier reservation intent only; no durable quota/storage acceptance",
+  "routeRequests": 4,
+  "gps": {
+    "syntheticWatchCalls": 1,
+    "realGPS": 0,
+    "currentPosition": 0
+  },
+  "realSupplierCalls": 0,
+  "errors": [],
+  "scope": "Synthetic upstream through actual adapters; no rights, paid API, production, native map or real GPS acceptance"
+}

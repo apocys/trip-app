@@ -1,0 +1,133 @@
+{
+  "checkedAt": "2026-10-05T02:56:07.017Z",
+  "reviewScope": "Read-only review of accepted executable plus exact pending map candidate; isolated stop replacement/policy candidates remain unaccepted",
+  "documentationBase": "f68522115561dc8b6d0b7cae1437f8d1214a4602",
+  "lastAcceptedExecutable": "79a0d71bd3974de6b4f8a5f3bbc4aec5f59f1aa3",
+  "candidateDirty": true,
+  "pendingExecutableChanges": {
+    "public/app-shell.css": "b8bff2740413ff4f60192eb7780dd9a4034e3b859faae01b0f1e1fd21c601bcc",
+    "public/app.js": "e7117abdb19fac15eaf8f989790bac40512bc4a6eb0b004aafbbb3628a0422a1",
+    "public/driving-ui.mjs": "39d89b3fdf333d5e2074bb7090f65ba75bd7c8f4e7a8eca803c3aacdc333d1f7",
+    "public/location-i18n.mjs": "2c62c0faf690db59e9b53992f49dc3fc650e9c07a3276e596c8807296b1fb60e",
+    "public/locations.mjs": "f8153dd5d5caa8cb288537d329acb2d17d6470690f6e62fae6111de6e37bfce6",
+    "public/map.mjs": "9c1a9421bcf71f9c16c0b66e7961769cdc89c33930d5e3126d33631c80f28e63",
+    "public/shell-manifest.json": "0887dadc77c5b2d6e24ec21417e291d7a958f9b02b3e847deed620234b502ce4",
+    "public/sw.js": "a88f650d5d4daf6632e826dc770cc518d249136fab239b9ed6f9354556d9fc41",
+    "scripts/map-attribution-browser-check.mjs": "820b1f0ae0f8b7dcbe6d7233d2099c7443ec9bd56896beedb0532afbce5bc5bc",
+    "scripts/release-gate.json": "8a210edaa2032f0b1dba5c43568b32bbbe2f80920e7302d7fecfe5f973f6281c",
+    "tests/locations.test.mjs": "69db462179ce37c5db898abb434b3017ec070ee1face91fd4f3b9a7592bfdd80",
+    "tests/map-driving.test.mjs": "37316dcd796c1283c155c0135444c64ac4fbaf13c49450eddef36f495c663045"
+  },
+  "verifiedSourceHashes": 610,
+  "verifiedCommandLogs": 31,
+  "verifiedBrowserReports": 27,
+  "acceptedRuntimeCommit": null,
+  "artifacts": {
+    "docs/assets/review-handoff-2026-10-05-candidate-gate.json": {
+      "sha256": "34b8b4664cd0f416040a215cefecea3320d2ef175b16c5e7717f4f72a520571f",
+      "origin": "work/release-gates/full-sJdZXp/release-verification.json"
+    },
+    "docs/assets/review-handoff-2026-10-05-map-browser.json": {
+      "sha256": "b95fa41df7dd5c2aa6965c5c49a9a0c74faf85bc2c1b638793a1574b685c8324",
+      "origin": "work/release-gates/full-sJdZXp/browser-map-attribution/map-attribution-report.json"
+    },
+    "docs/assets/review-handoff-2026-10-05-source-browser.json": {
+      "sha256": "99d4eb2685ebffba0db88e3bf90ab6572127c65af54b7eacbe2cfb1247b0dc53",
+      "origin": "work/release-gates/full-sJdZXp/browser-sources/trip-source-preparation-report.json"
+    },
+    "docs/assets/review-handoff-2026-10-05-map-fr-320.png": {
+      "sha256": "c208d52ba8ba1f780392e41b3116b639703f76885548e485df3a8d325340d189",
+      "origin": "work/release-gates/full-sJdZXp/browser-map-attribution/map-credit-tomtom-fr-320-expanded.png"
+    },
+    "docs/assets/review-handoff-2026-10-05-source-fr-320.png": {
+      "sha256": "4b2d67da82d53632f5e1e59b711510e2dea4b4bda6300f760fee442ddd982aec",
+      "origin": "work/release-gates/full-sJdZXp/browser-sources/trip-source-results-fr-320.png"
+    },
+    "docs/assets/review-handoff-2026-10-05-provider-link-check.json": {
+      "sha256": "771d5b082236898a9295cd5c3e7dc8c7a1080954c7525260c122843019353326",
+      "origin": "work/map-attribution-next/provider-link-check.json"
+    },
+    "docs/assets/review-handoff-2026-10-05-source.json": {
+      "sha256": "9aea0b39e802d0e64b677d99deeb669e3017de056ab08d26ec72e6e6f30904de",
+      "origin": "parent source array element 1 is line 1"
+    },
+    "docs/assets/review-handoff-2026-10-05-ux.md": {
+      "sha256": "10cd47e826eb51f699a2380d88586c32c4535ff93219fe46a93f53bacc0858df",
+      "origin": "work/review-refresh-latest/ux.md"
+    },
+    "docs/assets/review-handoff-2026-10-05-ux-evidence.json": {
+      "sha256": "328be2b66fdd1cc714812cc474600ced9028238301322ad024e839c02736b1be",
+      "origin": "work/review-refresh-latest/ux-evidence.json"
+    },
+    "docs/assets/review-handoff-2026-10-05-family-reproduction.mjs": {
+      "sha256": "88e137c3f5f6b1274bd7f1e97bc00d6be6e912222c66677474ae8febe3ad5c53",
+      "origin": "work/review-refresh-latest/review-family-reproduction.mjs"
+    },
+    "docs/assets/review-handoff-2026-10-05-family-reproduction.json": {
+      "sha256": "92af4bcb2f3aa69fef1637210da559c34638e5fe74a3c3f7e6e98363a6311fd7",
+      "origin": "work/review-refresh-latest/review-family-reproduction.json"
+    }
+  },
+  "manualGates": [
+    {
+      "id": "authentic-trip",
+      "roadmap": [
+        "R05",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11"
+      ],
+      "requirement": "Licensed authentic meal, stay, energy and toll evidence for a complete reviewed itinerary, including contact fallback and missing/expired rates.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "signed-phones",
+      "roadmap": [
+        "R16",
+        "R17",
+        "R18"
+      ],
+      "requirement": "Exact signed Android/iOS artifact and HTTPS origin: physical GPS/consent, notifications, fold/IME/lifecycle, offline scope and receiving-map destination/order/return.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "operations",
+      "roadmap": [
+        "R19",
+        "R20",
+        "R21",
+        "R22"
+      ],
+      "requirement": "Approved hosting, TLS, privacy, measured budgets/load, provider outage, restore and rollback acceptance.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "traveller",
+      "roadmap": [
+        "R02",
+        "R03",
+        "R24",
+        "R25"
+      ],
+      "requirement": "Uncoached supported-trip completion, correct understanding of price/booking uncertainty, accessibility and visual rights.",
+      "status": "not-accepted"
+    }
+  ],
+  "productionReady": false,
+  "productionDeployed": false,
+  "limits": [
+    "Synthetic providers; SDK intercepts; map tiles blocked; no live tile delivery or licensing proof",
+    "No new physical-phone, novice-traveller or hosted acceptance",
+    "Test counts certify captured working-tree bytes, not a clean-clone runtime release"
+  ],
+  "helperReproduction": {
+    "scope": "Synthetic source-family helper; not HTTP/browser/Apply",
+    "rootRerunExitCode": 0,
+    "initialSearchAllowanceSeconds": 90,
+    "reviewSeconds": 180,
+    "sourceRemainingSeconds": 720,
+    "result": "PLANNING_DEADLINE"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "scope": "Read-only UX/code review and synthetic source-family helper only; no HTTP/browser/Apply/native/production reproduction",
+  "documentationHead": "f68522115561dc8b6d0b7cae1437f8d1214a4602",
+  "acceptedExecutable": "79a0d71b",
+  "helperExecutionExitCode": 0,
+  "helperOutput": {
+    "scope": "TEST ONLY source-family helper, not HTTP/browser or Apply",
+    "sourceRemainingSeconds": 720,
+    "initialSearchAllowanceSeconds": 90,
+    "restartAfter180Seconds": "PLANNING_DEADLINE"
+  },
+  "files": [
+    {
+      "path": "server/planning-operations.mjs",
+      "sha256": "9345c0aadcd4f85860d04c494c8ad8813e2769b4e2e2a6285a9aa3a9d27d5ee8"
+    },
+    {
+      "path": "public/planning-operation-request.mjs",
+      "sha256": "d4a2bcb537237b2e695d9a4b396957cadc9df1a2cf4dc3991e5cf2a488143161"
+    },
+    {
+      "path": "public/trip-source-preparation-ui.mjs",
+      "sha256": "11840489832f26be24bdbf6f631157afeb7c2749059b81ee572e7055f67057c4"
+    },
+    {
+      "path": "public/navigation-journey-ui.mjs",
+      "sha256": "e2ff2f736b2872a299067ec79162572c8fbd5671d0e2788053488bd40b476bd9"
+    },
+    {
+      "path": "public/trip-recheck.mjs",
+      "sha256": "baea5e176e8988b49850b155a995d55050c2be092118fda1aeafa08f2f2dc0ad"
+    },
+    {
+      "path": "docs/assets/easy-clarity-browser-meal-batch.json",
+      "sha256": "51f7c8d89ea563e931c17c853b6f8b7bce042e82fef26b51f8523e8181055445"
+    },
+    {
+      "path": "docs/assets/easy-clarity-meal-batch-six-window-fr-320.png",
+      "sha256": "7e82232170eccea0c806e5a26fbf50e0e8a383b678e57170baa5d6e2468287e6"
+    },
+    {
+      "path": "docs/assets/easy-clarity-meal-composition-busy-en-390.png",
+      "sha256": "116bb3269b5ffae4c1a2df65f90d370b8d9fa5843ae34b151b1a583d652d25a4"
+    },
+    {
+      "path": "work/review-refresh-latest/review-family-reproduction.mjs",
+      "sha256": "88e137c3f5f6b1274bd7f1e97bc00d6be6e912222c66677474ae8febe3ad5c53"
+    },
+    {
+      "path": "work/review-refresh-latest/review-family-reproduction.json",
+      "sha256": "92af4bcb2f3aa69fef1637210da559c34638e5fe74a3c3f7e6e98363a6311fd7"
+    },
+    {
+      "path": "work/review-refresh-latest/ux.md",
+      "sha256": "10cd47e826eb51f699a2380d88586c32c4535ff93219fe46a93f53bacc0858df"
+    }
+  ]
+}
