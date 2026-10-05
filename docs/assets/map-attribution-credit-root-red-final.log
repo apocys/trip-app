@@ -1,0 +1,92 @@
+TAP version 13
+# Subtest: rotated driving canvas covers viewport corners at every heading within the tile cap
+ok 1 - rotated driving canvas covers viewport corners at every heading within the tile cap
+  ---
+  duration_ms: 0.6605
+  type: 'test'
+  ...
+# Subtest: headings wrap while unknown and invalid headings stay unknown
+ok 2 - headings wrap while unknown and invalid headings stay unknown
+  ---
+  duration_ms: 0.063667
+  type: 'test'
+  ...
+# Subtest: car follows actual fixes, turns north-up on inspection, recenters, and survives overlay resizing
+ok 3 - car follows actual fixes, turns north-up on inspection, recenters, and survives overlay resizing
+  ---
+  duration_ms: 5.187166
+  type: 'test'
+  ...
+# Subtest: driving rejects malformed fix positions and unknown heading does not imply a compass direction
+ok 4 - driving rejects malformed fix positions and unknown heading does not imply a compass direction
+  ---
+  duration_ms: 0.581917
+  type: 'test'
+  ...
+# Subtest: map credits follow captured road provider, clear, and qualify sample/history/replay without inventing copyright
+not ok 5 - map credits follow captured road provider, clear, and qualify sample/history/replay without inventing copyright
+  ---
+  duration_ms: 1.310708
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/map-driving.test.mjs:72:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Map redraw must preserve the focused source link
+    
+    Node {
+      attributes: Map(0) {},
+      children: [],
+      classList: {
+        add: [Function: add],
+        remove: [Function: remove],
+        toggle: [Function: toggle]
+      },
+      classes: Set(0) {},
+      clientHeight: 730,
+      clientWidth: 390,
+      dataset: {},
+      href: 'https://www.tomtom.com/copyright',
+      listeners: Map(0) {},
+      rel: 'noopener noreferrer',
+      style: {},
+      target: '_blank',
+      textContent: '© TomTom'
+    }
+    
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: incomplete route metadata cannot create a provider attribution link
+not ok 6 - incomplete route metadata cannot create a provider attribution link
+  ---
+  duration_ms: 0.322917
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/map-driving.test.mjs:92:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/map-driving.test.mjs:94:254)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 4
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 45.469333

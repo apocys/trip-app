@@ -1,0 +1,349 @@
+{
+  "status": "pass",
+  "scope": "One actual development-only public OSRM/FOSSGIS road and IGN map preview between public Paris landmarks; replay car is simulated. No hotel/energy/toll pricing, booking, physical GPS, signed phone, account rights or production acceptance.",
+  "sourceHashes": {
+    "public/map.mjs": "b01faabcb9dafb83ee88fe95d8071c618f1dead9612ce5758f6d3bc9e170ada9",
+    "public/app.js": "e7117abdb19fac15eaf8f989790bac40512bc4a6eb0b004aafbbb3628a0422a1",
+    "public/driving-ui.mjs": "39d89b3fdf333d5e2074bb7090f65ba75bd7c8f4e7a8eca803c3aacdc333d1f7",
+    "public/location-i18n.mjs": "74f14889ab5df5c8ceba95ec2bf58c3b11772a58f680671503bb193dc6fde696",
+    "server/geography.mjs": "c581ef64b953fefde2a629eeadebdbdfeb5fd4990af45ceb324ff2c21afa42aa"
+  },
+  "upstream": [
+    {
+      "host": "data.geopf.fr",
+      "pathname": "/geocodage/search",
+      "startedAt": "2026-10-05T03:21:47.921Z",
+      "status": 200
+    },
+    {
+      "host": "data.geopf.fr",
+      "pathname": "/geocodage/search",
+      "startedAt": "2026-10-05T03:21:48.286Z",
+      "status": 200
+    },
+    {
+      "host": "routing.openstreetmap.de",
+      "pathname": "/routed-car/route/v1/driving/2.294597,48.858819;2.30373,48.871049",
+      "startedAt": "2026-10-05T03:21:48.573Z",
+      "status": 200
+    }
+  ],
+  "tiles": [
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "status": 200,
+      "contentType": "image/png"
+    }
+  ],
+  "errors": [],
+  "productionReady": false,
+  "productionDeployed": false,
+  "road": {
+    "status": "ready",
+    "source": {
+      "name": "OSRM · FOSSGIS reference server",
+      "url": "https://routing.openstreetmap.de/about.html",
+      "attribution": "© OpenStreetMap contributors · OSRM · FOSSGIS",
+      "fixMapUrl": "https://www.openstreetmap.org/fixthemap"
+    },
+    "dataMode": "provider-reference",
+    "fetchedAt": "2026-10-05T03:21:48.773Z",
+    "routeCount": 1,
+    "distanceMeters": 1909,
+    "durationSeconds": 314,
+    "geometryPoints": 82,
+    "guidanceStatus": "ready"
+  },
+  "renderedTiles": 25,
+  "gps": {
+    "current": 0,
+    "watch": 0
+  },
+  "screenshots": [
+    "real-road-en-390.png",
+    "real-road-replay-car-en-390.png"
+  ],
+  "sourceHashesAfter": {
+    "public/map.mjs": "b01faabcb9dafb83ee88fe95d8071c618f1dead9612ce5758f6d3bc9e170ada9",
+    "public/app.js": "e7117abdb19fac15eaf8f989790bac40512bc4a6eb0b004aafbbb3628a0422a1",
+    "public/driving-ui.mjs": "39d89b3fdf333d5e2074bb7090f65ba75bd7c8f4e7a8eca803c3aacdc333d1f7",
+    "public/location-i18n.mjs": "74f14889ab5df5c8ceba95ec2bf58c3b11772a58f680671503bb193dc6fde696",
+    "server/geography.mjs": "c581ef64b953fefde2a629eeadebdbdfeb5fd4990af45ceb324ff2c21afa42aa"
+  },
+  "finishedAt": "2026-10-05T03:21:53.773Z"
+}

@@ -1,0 +1,97 @@
+{
+  "scope": "Local Node22 native Intl timing; not browser, slow-phone, concurrent HTTP or production benchmark",
+  "node": "22.23.1",
+  "platform": "darwin",
+  "architecture": "arm64",
+  "capturedAt": "2026-10-05T03:14:46.490Z",
+  "rows": [
+    {
+      "local": "2026-10-20T08:00",
+      "zone": "Europe/Paris",
+      "result": {
+        "status": "ready",
+        "instant": "2026-10-20T06:00:00.000Z"
+      },
+      "coldMs": 18.8,
+      "warmMs": 0.058,
+      "stable": true
+    },
+    {
+      "local": "2026-10-21T08:00",
+      "zone": "Europe/Paris",
+      "result": {
+        "status": "ready",
+        "instant": "2026-10-21T06:00:00.000Z"
+      },
+      "coldMs": 8.12,
+      "warmMs": 0.03,
+      "stable": true
+    },
+    {
+      "local": "2026-10-22T08:00",
+      "zone": "Europe/Paris",
+      "result": {
+        "status": "ready",
+        "instant": "2026-10-22T06:00:00.000Z"
+      },
+      "coldMs": 8.43,
+      "warmMs": 0.014,
+      "stable": true
+    },
+    {
+      "local": "2026-03-29T02:30",
+      "zone": "Europe/Paris",
+      "result": {
+        "status": "invalid",
+        "instant": null
+      },
+      "coldMs": 8.31,
+      "warmMs": 0.032,
+      "stable": true
+    },
+    {
+      "local": "2026-10-25T02:30",
+      "zone": "Europe/Paris",
+      "result": {
+        "status": "ambiguous",
+        "instant": null
+      },
+      "coldMs": 4.49,
+      "warmMs": 0.031,
+      "stable": true
+    },
+    {
+      "local": "2026-10-20T08:00",
+      "zone": "Europe/Madrid",
+      "result": {
+        "status": "ready",
+        "instant": "2026-10-20T06:00:00.000Z"
+      },
+      "coldMs": 8.49,
+      "warmMs": 0.014,
+      "stable": true
+    },
+    {
+      "local": "2026-10-20T08:00",
+      "zone": "Europe/London",
+      "result": {
+        "status": "ready",
+        "instant": "2026-10-20T07:00:00.000Z"
+      },
+      "coldMs": 8.28,
+      "warmMs": 0.015,
+      "stable": true
+    },
+    {
+      "local": "2026-10-20T08:00",
+      "zone": "UTC",
+      "result": {
+        "status": "ready",
+        "instant": "2026-10-20T08:00:00.000Z"
+      },
+      "coldMs": 8.64,
+      "warmMs": 0.032,
+      "stable": true
+    }
+  ]
+}

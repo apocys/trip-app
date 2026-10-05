@@ -1,0 +1,235 @@
+{
+  "status": "pass",
+  "checkedAt": "2026-10-05T03:21:21.357Z",
+  "scope": "TEST ONLY Easy/Customize presentation and actual source/apply/save/navigation controllers with synthetic suppliers. No live ratings, booking, availability, traffic, GPS or native reception.",
+  "checks": [
+    {
+      "name": "Default Easy keeps core trip tools visible",
+      "result": "pass",
+      "evidence": "Addresses, map, stops, source generation, timetable and meal agenda remain available. Eight specialist panels are hidden with their original DOM retained."
+    },
+    {
+      "name": "Switching presentation preserves inputs and the map without source work",
+      "result": "pass",
+      "evidence": "Energy, timetable, meal and expense declarations retain exact values. No roads, suppliers, comparison, GPS or map replacement is triggered."
+    },
+    {
+      "name": "EN and FR Easy and Customize fit 320 and 390 pixel screens",
+      "result": "pass",
+      "evidence": "Both native mode buttons measure at least44px, no horizontal overflow, route action is reachable, and language changes retain the selected mode."
+    },
+    {
+      "name": "Keyboard activation uses native buttons",
+      "result": "pass",
+      "evidence": "Enter switches mode and updates aria-pressed without removing the focused control."
+    },
+    {
+      "name": "Easy timing recovery opens and focuses the actual departure clock",
+      "result": "pass",
+      "evidence": "Missing clock blocks generation. Checktiming closes source dialog and focuses timetable without advanced energy form, queries or invented departure."
+    },
+    {
+      "name": "Default Easy generates meal alternatives and applies only the reviewed draft",
+      "result": "pass",
+      "evidence": "Three dated lunch alternatives use actual final route and private comparison. Planned meal installs after explicit review; fullcost remains unknown and no advanced energy declarations are required."
+    },
+    {
+      "name": "Easy plan saves and hands off the actual ordered stop",
+      "result": "pass",
+      "evidence": "Google Maps waypoint plus Waze and OrganicMaps legs use the reviewed meal. Native app reception and physical driving are not tested."
+    },
+    {
+      "name": "Hidden ledger errors and explicit Stays handoff reveal Customize safely",
+      "result": "pass",
+      "evidence": "Invalid expense focuses its retained input; repaired value and meal survive the map Stays action. Neither handoff calls suppliers or rewrites declarations."
+    }
+  ],
+  "screenshots": [
+    "trip-interface-easy-en-320.png",
+    "trip-interface-easy-en-390.png",
+    "trip-interface-easy-fr-320.png",
+    "trip-interface-easy-fr-390.png",
+    "trip-interface-customize-en-320.png",
+    "trip-interface-customize-en-390.png",
+    "trip-interface-customize-fr-320.png",
+    "trip-interface-customize-fr-390.png"
+  ],
+  "touchChecks": [
+    {
+      "stage": "easy",
+      "language": "en",
+      "width": 320,
+      "widthPx": 107,
+      "heightPx": 44
+    },
+    {
+      "stage": "easy",
+      "language": "en",
+      "width": 320,
+      "widthPx": 107,
+      "heightPx": 44
+    },
+    {
+      "stage": "easy",
+      "language": "en",
+      "width": 390,
+      "widthPx": 136,
+      "heightPx": 44
+    },
+    {
+      "stage": "easy",
+      "language": "en",
+      "width": 390,
+      "widthPx": 136,
+      "heightPx": 44
+    },
+    {
+      "stage": "easy",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 107,
+      "heightPx": 56
+    },
+    {
+      "stage": "easy",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 107,
+      "heightPx": 56
+    },
+    {
+      "stage": "easy",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 136,
+      "heightPx": 44
+    },
+    {
+      "stage": "easy",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 136,
+      "heightPx": 44
+    },
+    {
+      "stage": "customize",
+      "language": "en",
+      "width": 320,
+      "widthPx": 107,
+      "heightPx": 44
+    },
+    {
+      "stage": "customize",
+      "language": "en",
+      "width": 320,
+      "widthPx": 107,
+      "heightPx": 44
+    },
+    {
+      "stage": "customize",
+      "language": "en",
+      "width": 390,
+      "widthPx": 136,
+      "heightPx": 44
+    },
+    {
+      "stage": "customize",
+      "language": "en",
+      "width": 390,
+      "widthPx": 136,
+      "heightPx": 44
+    },
+    {
+      "stage": "customize",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 107,
+      "heightPx": 56
+    },
+    {
+      "stage": "customize",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 107,
+      "heightPx": 56
+    },
+    {
+      "stage": "customize",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 136,
+      "heightPx": 44
+    },
+    {
+      "stage": "customize",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 136,
+      "heightPx": 44
+    }
+  ],
+  "counts": {
+    "roads": 4,
+    "restaurants": 3,
+    "fuel": 0,
+    "hotels": 0,
+    "charging": 0,
+    "evQuotes": 0,
+    "comparison": 1,
+    "advanced": 0
+  },
+  "gps": 0,
+  "errors": [],
+  "sourceHashes": {
+    "scripts/browser-navigation.mjs": "bd48966b358a7295ffe2f0e63c254c24153ef82d09b6287b07dae450de19e27b",
+    "public/index.html": "ffca8743befa9a8b0638c0478f44d7c660230a9a0dc03d7281387a521032030b",
+    "public/trip-interface-ui.mjs": "3db3e7b028cbf8c141713647330d6c270eed836fe9ba08f7c504a1b3f5585257",
+    "public/trip-interface-i18n.mjs": "0ccb2dc1d5317b41040b66bbcc94c13ff8b1ed38267162a8584cc294687c898a",
+    "public/trip-interface.css": "073779b6738a21ab15b943f50ac03820b1cfc3dbb3f7a35ee9f81acbb744d175",
+    "public/app.js": "e7117abdb19fac15eaf8f989790bac40512bc4a6eb0b004aafbbb3628a0422a1",
+    "public/sw.js": "6e2759a627f0bfb689c3b87060adc5af5d13cd9fee4a57fbeaf7bc02035d77d1",
+    "public/easy-trip-drafts.mjs": "300cb288494cf7b5aec80b413df019187a3c597eadbc9e286684f7a1de6d7804",
+    "public/trip-source-preparation-ui.mjs": "11840489832f26be24bdbf6f631157afeb7c2749059b81ee572e7055f67057c4",
+    "public/trip-source-preparation-i18n.mjs": "9fc167086b2abca47e1f2cded7167d835dbde7f46ed73fd9a66ddf0839fffc6a",
+    "public/trip-source-preparation.css": "faa59f043209bc05b0e3dc5998608b39d977cd72a71c6636fad318b0d47e3dca",
+    "public/meal-source-preparation.mjs": "3e0a2d41016b183ea9b6eb754f7466e4e436dcdf739e3544a4a395cbb065dff0",
+    "public/meal-road-search.mjs": "ab79741b56c6768366e1b6ea4c8bb1fd2fc895499a0b760eb8ba5f97d28f0140",
+    "public/trip-meals.mjs": "d600ecf5482a73072e7fcda8e5a63884ed1ae7ff6e743eaa569d766f282caf6b",
+    "public/trip-schedule.mjs": "a6b917802ecf9846823a714b6f10e5113f57b4b5b37cd5758d3d7d715946120b",
+    "public/itinerary-comparison-ui.mjs": "096c420067a18cf5e962e15cc9c4b104728d925d87baecf83f3d312a9548a621",
+    "server/app.mjs": "08d5aa448fce5ea1280c2908e031df6fab5e59d5a31b71ba7af88e4eb37eae08",
+    "server/itinerary-comparison.mjs": "df99fb919a55e8b1dfb730f5f039d7fdf5cfbd122e2148dcf527fa328b156b0f",
+    "server/meal-corridor.mjs": "71a8cd4b9551b0e61ddb825b229809ecad5b45438573523b1d9d29ae42127358",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "6a5810209f25bb9015d7c852fc472a0862378de773eb368e8b1c4f17a85ee9aa",
+    "scripts/trip-interface-browser-check.mjs": "2cc66de129d0dca1df6ec8f162ef2436930194a1c13cd4d8645efe0f49624041"
+  },
+  "verifiedSourceHashes": {
+    "scripts/browser-navigation.mjs": "bd48966b358a7295ffe2f0e63c254c24153ef82d09b6287b07dae450de19e27b",
+    "public/index.html": "ffca8743befa9a8b0638c0478f44d7c660230a9a0dc03d7281387a521032030b",
+    "public/trip-interface-ui.mjs": "3db3e7b028cbf8c141713647330d6c270eed836fe9ba08f7c504a1b3f5585257",
+    "public/trip-interface-i18n.mjs": "0ccb2dc1d5317b41040b66bbcc94c13ff8b1ed38267162a8584cc294687c898a",
+    "public/trip-interface.css": "073779b6738a21ab15b943f50ac03820b1cfc3dbb3f7a35ee9f81acbb744d175",
+    "public/app.js": "e7117abdb19fac15eaf8f989790bac40512bc4a6eb0b004aafbbb3628a0422a1",
+    "public/sw.js": "6e2759a627f0bfb689c3b87060adc5af5d13cd9fee4a57fbeaf7bc02035d77d1",
+    "public/easy-trip-drafts.mjs": "300cb288494cf7b5aec80b413df019187a3c597eadbc9e286684f7a1de6d7804",
+    "public/trip-source-preparation-ui.mjs": "11840489832f26be24bdbf6f631157afeb7c2749059b81ee572e7055f67057c4",
+    "public/trip-source-preparation-i18n.mjs": "9fc167086b2abca47e1f2cded7167d835dbde7f46ed73fd9a66ddf0839fffc6a",
+    "public/trip-source-preparation.css": "faa59f043209bc05b0e3dc5998608b39d977cd72a71c6636fad318b0d47e3dca",
+    "public/meal-source-preparation.mjs": "3e0a2d41016b183ea9b6eb754f7466e4e436dcdf739e3544a4a395cbb065dff0",
+    "public/meal-road-search.mjs": "ab79741b56c6768366e1b6ea4c8bb1fd2fc895499a0b760eb8ba5f97d28f0140",
+    "public/trip-meals.mjs": "d600ecf5482a73072e7fcda8e5a63884ed1ae7ff6e743eaa569d766f282caf6b",
+    "public/trip-schedule.mjs": "a6b917802ecf9846823a714b6f10e5113f57b4b5b37cd5758d3d7d715946120b",
+    "public/itinerary-comparison-ui.mjs": "096c420067a18cf5e962e15cc9c4b104728d925d87baecf83f3d312a9548a621",
+    "server/app.mjs": "08d5aa448fce5ea1280c2908e031df6fab5e59d5a31b71ba7af88e4eb37eae08",
+    "server/itinerary-comparison.mjs": "df99fb919a55e8b1dfb730f5f039d7fdf5cfbd122e2148dcf527fa328b156b0f",
+    "server/meal-corridor.mjs": "71a8cd4b9551b0e61ddb825b229809ecad5b45438573523b1d9d29ae42127358",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "6a5810209f25bb9015d7c852fc472a0862378de773eb368e8b1c4f17a85ee9aa",
+    "scripts/trip-interface-browser-check.mjs": "2cc66de129d0dca1df6ec8f162ef2436930194a1c13cd4d8645efe0f49624041"
+  },
+  "externalResourcesBlocked": [
+    "data.geopf.fr",
+    "static.wixstatic.com",
+    "www.hotel-les-negociants.com",
+    "www.hotel-montpellier-eurociel.fr"
+  ]
+}

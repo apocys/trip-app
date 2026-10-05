@@ -1,0 +1,11 @@
+{
+  "status": "expected-defect",
+  "actualAdapterSource": {
+    "name": "TomTom Routing",
+    "url": "https://www.tomtom.com/copyright",
+    "attribution": "© TomTom",
+    "termsUrl": "https://docs.tomtom.com/legal/terms-and-conditions"
+  },
+  "mapCredit": "© IGN / Géoplateforme · Routes © OpenStreetMap contributors",
+  "realSupplierCalls": 0
+}

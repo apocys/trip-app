@@ -1,0 +1,502 @@
+TAP version 13
+# Subtest: requires provider maneuvers, bounded actual geometry and complete per-leg arrival
+ok 1 - requires provider maneuvers, bounded actual geometry and complete per-leg arrival
+  ---
+  duration_ms: 9.568084
+  type: 'test'
+  ...
+# Subtest: progress follows real geometry, car bearing and actual upcoming instruction without mutating route
+ok 2 - progress follows real geometry, car bearing and actual upcoming instruction without mutating route
+  ---
+  duration_ms: 1.177959
+  type: 'test'
+  ...
+# Subtest: stale, future, repeated, inaccurate and invalid device fixes cannot advance or trigger rerouting
+ok 3 - stale, future, repeated, inaccurate and invalid device fixes cannot advance or trigger rerouting
+  ---
+  duration_ms: 0.340916
+  type: 'test'
+  ...
+# Subtest: teleports, far GPS and reverse course never snap forward; offroute needs consecutive reliable observations
+ok 4 - teleports, far GPS and reverse course never snap forward; offroute needs consecutive reliable observations
+  ---
+  duration_ms: 0.380875
+  type: 'test'
+  ...
+# Subtest: a loop crossing cannot skip distant future segments or planned stops
+ok 5 - a loop crossing cannot skip distant future segments or planned stops
+  ---
+  duration_ms: 0.349
+  type: 'test'
+  ...
+# Subtest: voice thresholds are emitted once and a closer threshold supersedes missed earlier prompts
+ok 6 - voice thresholds are emitted once and a closer threshold supersedes missed earlier prompts
+  ---
+  duration_ms: 0.166334
+  type: 'test'
+  ...
+# Subtest: deterministic replay is explicitly simulated and follows the actual geometry through waypoint gates
+ok 7 - deterministic replay is explicitly simulated and follows the actual geometry through waypoint gates
+  ---
+  duration_ms: 1.4265
+  type: 'test'
+  ...
+# Subtest: nearby parallel segments stay ambiguous and raw while distant route matches never advance
+ok 8 - nearby parallel segments stay ambiguous and raw while distant route matches never advance
+  ---
+  duration_ms: 0.155541
+  type: 'test'
+  ...
+# Subtest: retains up to sixteen actual provider lanes and rejects malformed or excessive lanes
+ok 9 - retains up to sixteen actual provider lanes and rejects malformed or excessive lanes
+  ---
+  duration_ms: 0.488792
+  type: 'test'
+  ...
+# Subtest: remaining ETA follows provider step times and rejects mismatched summary metrics
+ok 10 - remaining ETA follows provider step times and rejects mismatched summary metrics
+  ---
+  duration_ms: 0.466417
+  type: 'test'
+  ...
+# Subtest: spoken turn guidance names the actual provider road in both languages
+ok 11 - spoken turn guidance names the actual provider road in both languages
+  ---
+  duration_ms: 0.691542
+  type: 'test'
+  ...
+# Subtest: roundabout guidance never invents an exit number
+ok 12 - roundabout guidance never invents an exit number
+  ---
+  duration_ms: 0.076834
+  type: 'test'
+  ...
+# Subtest: numeric and embedded coordinates do not reach a spoken or visible street label
+ok 13 - numeric and embedded coordinates do not reach a spoken or visible street label
+  ---
+  duration_ms: 0.049875
+  type: 'test'
+  ...
+# Subtest: human coordinate input keeps latitude/longitude order explicit and rejects invalid locations
+ok 14 - human coordinate input keeps latitude/longitude order explicit and rejects invalid locations
+  ---
+  duration_ms: 0.846791
+  type: 'test'
+  ...
+# Subtest: saved road drafts require real provider geometry and preserve the selected route
+ok 15 - saved road drafts require real provider geometry and preserve the selected route
+  ---
+  duration_ms: 2.567334
+  type: 'test'
+  ...
+# Subtest: map stop identity follows a reordered stop without leaking reservation metadata into points
+ok 16 - map stop identity follows a reordered stop without leaking reservation metadata into points
+  ---
+  duration_ms: 0.72925
+  type: 'test'
+  ...
+# Subtest: saved stop routes retain user reservation notes and road legs but strip provider tickets and quotes
+ok 17 - saved stop routes retain user reservation notes and road legs but strip provider tickets and quotes
+  ---
+  duration_ms: 1.542542
+  type: 'test'
+  ...
+# Subtest: direct saved routes reject unrecorded detours while legacy direct snapshots still reopen
+ok 18 - direct saved routes reject unrecorded detours while legacy direct snapshots still reopen
+  ---
+  duration_ms: 0.232875
+  type: 'test'
+  ...
+# Subtest: a full road history rejects oversized additions without losing existing drafts
+ok 19 - a full road history rejects oversized additions without losing existing drafts
+  ---
+  duration_ms: 69.246917
+  type: 'test'
+  ...
+# Subtest: local history projects only public source links and known preference fields
+ok 20 - local history projects only public source links and known preference fields
+  ---
+  duration_ms: 0.471083
+  type: 'test'
+  ...
+# Subtest: corrupt saved preferences are excluded before the reopening handler can read them
+ok 21 - corrupt saved preferences are excluded before the reopening handler can read them
+  ---
+  duration_ms: 0.1095
+  type: 'test'
+  ...
+# Subtest: Escape cancels either endpoint picker without changing its ready road or requesting providers
+ok 22 - Escape cancels either endpoint picker without changing its ready road or requesting providers
+  ---
+  duration_ms: 9.427
+  type: 'test'
+  ...
+# Subtest: Escape leaves an active picker intact while modal or alert dismissal owns the key
+ok 23 - Escape leaves an active picker intact while modal or alert dismissal owns the key
+  ---
+  duration_ms: 0.369334
+  type: 'test'
+  ...
+# Subtest: Escape uses the map viewport when the picker button has become hidden
+ok 24 - Escape uses the map viewport when the picker button has become hidden
+  ---
+  duration_ms: 0.292666
+  type: 'test'
+  ...
+# Subtest: precise stop edits invalidate old road replies and route only ordered public points
+ok 25 - precise stop edits invalidate old road replies and route only ordered public points
+  ---
+  duration_ms: 2.169917
+  type: 'test'
+  ...
+# Subtest: map pins retain exact coordinates through reverse lookup, ignore stale results and swap safely
+ok 26 - map pins retain exact coordinates through reverse lookup, ignore stale results and swap safely
+  ---
+  duration_ms: 4.712208
+  type: 'test'
+  ...
+# Subtest: animated mobile trip-sheet height changes refit both pins into the exposed map
+ok 27 - animated mobile trip-sheet height changes refit both pins into the exposed map
+  ---
+  duration_ms: 2.015666
+  type: 'test'
+  ...
+# Subtest: only exact fresh session roads can retain current UI status after restoration
+ok 28 - only exact fresh session roads can retain current UI status after restoration
+  ---
+  duration_ms: 0.4515
+  type: 'test'
+  ...
+# Subtest: road history retains an exact optional cash ceiling without supplier prices
+ok 29 - road history retains an exact optional cash ceiling without supplier prices
+  ---
+  duration_ms: 1.487959
+  type: 'test'
+  ...
+# Subtest: malformed budget preferences never overwrite valid local road history
+ok 30 - malformed budget preferences never overwrite valid local road history
+  ---
+  duration_ms: 0.090042
+  type: 'test'
+  ...
+# Subtest: denied default storage never interrupts road history or navigation progress
+ok 31 - denied default storage never interrupts road history or navigation progress
+  ---
+  duration_ms: 0.118417
+  type: 'test'
+  ...
+# Subtest: explicit road storage works without touching a denied global getter
+ok 32 - explicit road storage works without touching a denied global getter
+  ---
+  duration_ms: 0.189291
+  type: 'test'
+  ...
+# Subtest: a failed history read cannot overwrite saved trips during save, delete or progress
+ok 33 - a failed history read cannot overwrite saved trips during save, delete or progress
+  ---
+  duration_ms: 0.135458
+  type: 'test'
+  ...
+# Subtest: failed writes and removals report failure without losing the existing road history
+ok 34 - failed writes and removals report failure without losing the existing road history
+  ---
+  duration_ms: 0.17025
+  type: 'test'
+  ...
+# Subtest: undecodable or non-array history stays intact until explicitly cleared
+ok 35 - undecodable or non-array history stays intact until explicitly cleared
+  ---
+  duration_ms: 0.250125
+  type: 'test'
+  ...
+# Subtest: oversized unreadable history cannot be replaced by save or delete
+ok 36 - oversized unreadable history cannot be replaced by save or delete
+  ---
+  duration_ms: 0.061875
+  type: 'test'
+  ...
+# Subtest: planner preserves captured route credit through fresh selection, restore, reroute, replay, clear and mode changes
+ok 37 - planner preserves captured route credit through fresh selection, restore, reroute, replay, clear and mode changes
+  ---
+  duration_ms: 3.012833
+  type: 'test'
+  ...
+# Subtest: rotated driving canvas covers viewport corners at every heading within the tile cap
+ok 38 - rotated driving canvas covers viewport corners at every heading within the tile cap
+  ---
+  duration_ms: 0.697542
+  type: 'test'
+  ...
+# Subtest: headings wrap while unknown and invalid headings stay unknown
+ok 39 - headings wrap while unknown and invalid headings stay unknown
+  ---
+  duration_ms: 0.066917
+  type: 'test'
+  ...
+# Subtest: car follows actual fixes, turns north-up on inspection, recenters, and survives overlay resizing
+ok 40 - car follows actual fixes, turns north-up on inspection, recenters, and survives overlay resizing
+  ---
+  duration_ms: 5.107292
+  type: 'test'
+  ...
+# Subtest: driving rejects malformed fix positions and unknown heading does not imply a compass direction
+ok 41 - driving rejects malformed fix positions and unknown heading does not imply a compass direction
+  ---
+  duration_ms: 0.689542
+  type: 'test'
+  ...
+# Subtest: map credits follow captured road provider, clear, and qualify sample/history/replay without inventing copyright
+ok 42 - map credits follow captured road provider, clear, and qualify sample/history/replay without inventing copyright
+  ---
+  duration_ms: 1.591708
+  type: 'test'
+  ...
+# Subtest: incomplete route metadata cannot create a provider attribution link
+ok 43 - incomplete route metadata cannot create a provider attribution link
+  ---
+  duration_ms: 0.212042
+  type: 'test'
+  ...
+# Subtest: stable stop buttons select exact ID locally, keep addresses accessible and isolate gestures
+ok 44 - stable stop buttons select exact ID locally, keep addresses accessible and isolate gestures
+  ---
+  duration_ms: 5.783416
+  type: 'test'
+  ...
+# Subtest: selected stop survives sheet fitting, reorder and language refresh; removed ID releases focus
+ok 45 - selected stop survives sheet fitting, reorder and language refresh; removed ID releases focus
+  ---
+  duration_ms: 1.816875
+  type: 'test'
+  ...
+# Subtest: picking, inactive and driving states hide and disable targets without triggering selection
+ok 46 - picking, inactive and driving states hide and disable targets without triggering selection
+  ---
+  duration_ms: 1.570542
+  type: 'test'
+  ...
+# Subtest: point-only and duplicate-ID callers keep SVG pins without ambiguous interactive controls
+ok 47 - point-only and duplicate-ID callers keep SVG pins without ambiguous interactive controls
+  ---
+  duration_ms: 1.234042
+  type: 'test'
+  ...
+# Subtest: reordering and inserting stops updates keyboard DOM order while retaining focused stable buttons
+ok 48 - reordering and inserting stops updates keyboard DOM order while retaining focused stable buttons
+  ---
+  duration_ms: 1.0655
+  type: 'test'
+  ...
+# Subtest: discovery selection clears planned-stop focus and Fit route returns to the complete itinerary
+ok 49 - discovery selection clears planned-stop focus and Fit route returns to the complete itinerary
+  ---
+  duration_ms: 1.559
+  type: 'test'
+  ...
+# Subtest: explicit card-to-map focus waits for the target render and cancels after unrelated focus
+ok 50 - explicit card-to-map focus waits for the target render and cancels after unrelated focus
+  ---
+  duration_ms: 0.698167
+  type: 'test'
+  ...
+# Subtest: resize temporarily hides a focused stop and restores it only while viewport fallback retains focus
+ok 51 - resize temporarily hides a focused stop and restores it only while viewport fallback retains focus
+  ---
+  duration_ms: 0.908084
+  type: 'test'
+  ...
+# Subtest: discovery card focus waits for the visible render after sheet resize
+ok 52 - discovery card focus waits for the visible render after sheet resize
+  ---
+  duration_ms: 0.76575
+  type: 'test'
+  ...
+# Subtest: discovery pending focus cancels after unrelated focus even if the opener regains focus
+ok 53 - discovery pending focus cancels after unrelated focus even if the opener regains focus
+  ---
+  duration_ms: 0.479541
+  type: 'test'
+  ...
+# Subtest: discovery resize hiding moves focus to map and restores only while that fallback remains focused
+ok 54 - discovery resize hiding moves focus to map and restores only while that fallback remains focused
+  ---
+  duration_ms: 0.327
+  type: 'test'
+  ...
+# Subtest: removing or replacing a focused discovery releases focus and cannot restore the old target
+ok 55 - removing or replacing a focused discovery releases focus and cannot restore the old target
+  ---
+  duration_ms: 0.715583
+  type: 'test'
+  ...
+# Subtest: discovery pending focus is cancelled by explicit fit, stop, mode, picking and destruction
+ok 56 - discovery pending focus is cancelled by explicit fit, stop, mode, picking and destruction
+  ---
+  duration_ms: 2.726958
+  type: 'test'
+  ...
+# Subtest: pending discovery target changes retain only the latest deliberate request
+ok 57 - pending discovery target changes retain only the latest deliberate request
+  ---
+  duration_ms: 0.521167
+  type: 'test'
+  ...
+# Subtest: default discovery focusing preserves caller focus and stale requests cannot steal it
+ok 58 - default discovery focusing preserves caller focus and stale requests cannot steal it
+  ---
+  duration_ms: 0.271041
+  type: 'test'
+  ...
+# Subtest: pending button focus is cleared by removal, picking, inactive and driving transitions
+ok 59 - pending button focus is cleared by removal, picking, inactive and driving transitions
+  ---
+  duration_ms: 0.629583
+  type: 'test'
+  ...
+# Subtest: a cluster chooser closes to the visible viewport when its opener layer becomes hidden
+ok 60 - a cluster chooser closes to the visible viewport when its opener layer becomes hidden
+  ---
+  duration_ms: 0.660084
+  type: 'test'
+  ...
+# Subtest: viewport-only resizing refits explicitly focused station and stop against the unchanged sheet
+ok 61 - viewport-only resizing refits explicitly focused station and stop against the unchanged sheet
+  ---
+  duration_ms: 0.73675
+  type: 'test'
+  ...
+# Subtest: viewport-only resizing preserves the ordinary manually panned camera without an explicit focus
+ok 62 - viewport-only resizing preserves the ordinary manually panned camera without an explicit focus
+  ---
+  duration_ms: 0.281917
+  type: 'test'
+  ...
+# Subtest: a focused station or stop fits above the joined compact trip sheet and bottom navigation
+ok 63 - a focused station or stop fits above the joined compact trip sheet and bottom navigation
+  ---
+  duration_ms: 0.323833
+  type: 'test'
+  ...
+# Subtest: itinerary map points retain exact coordinates and only unique validated IDs become interactive
+ok 64 - itinerary map points retain exact coordinates and only unique validated IDs become interactive
+  ---
+  duration_ms: 1.239875
+  type: 'test'
+  ...
+# Subtest: 44px stop targets have square separation and avoid furniture corners while preserving anchors
+ok 65 - 44px stop targets have square separation and avoid furniture corners while preserving anchors
+  ---
+  duration_ms: 1.286917
+  type: 'test'
+  ...
+# Subtest: fuel decimal-comma prices and charging power survive normalization while unrecognized badges stay absent
+ok 66 - fuel decimal-comma prices and charging power survive normalization while unrecognized badges stay absent
+  ---
+  duration_ms: 0.751875
+  type: 'test'
+  ...
+# Subtest: discovery normalization rejects invalid places, duplicates and raw coordinate labels without fabricating a point
+ok 67 - discovery normalization rejects invalid places, duplicates and raw coordinate labels without fabricating a point
+  ---
+  duration_ms: 0.219792
+  type: 'test'
+  ...
+# Subtest: discovery normalization bounds work and text lengths, retaining at most twenty valid points
+ok 68 - discovery normalization bounds work and text lengths, retaining at most twenty valid points
+  ---
+  duration_ms: 0.253083
+  type: 'test'
+  ...
+# Subtest: discovery projection preserves exact geographic anchors and nearby antimeridian copies
+ok 69 - discovery projection preserves exact geographic anchors and nearby antimeridian copies
+  ---
+  duration_ms: 0.153416
+  type: 'test'
+  ...
+# Subtest: discovery hit targets behind furniture or outside safe bounds are hidden at their exact position
+ok 70 - discovery hit targets behind furniture or outside safe bounds are hidden at their exact position
+  ---
+  duration_ms: 0.336916
+  type: 'test'
+  ...
+# Subtest: coordinate validation rejects malformed locations and Mercator clamps poles
+ok 71 - coordinate validation rejects malformed locations and Mercator clamps poles
+  ---
+  duration_ms: 0.173666
+  type: 'test'
+  ...
+# Subtest: projection roundtrips exact locations and wraps world copies
+ok 72 - projection roundtrips exact locations and wraps world copies
+  ---
+  duration_ms: 0.273833
+  type: 'test'
+  ...
+# Subtest: fit keeps Paris and Montpellier visible and crosses the antimeridian locally
+ok 73 - fit keeps Paris and Montpellier visible and crosses the antimeridian locally
+  ---
+  duration_ms: 0.40025
+  type: 'test'
+  ...
+# Subtest: tile requests remain viewport bounded and always use valid matrix coordinates
+ok 74 - tile requests remain viewport bounded and always use valid matrix coordinates
+  ---
+  duration_ms: 0.3885
+  type: 'test'
+  ...
+# Subtest: place labels hide legacy coordinate suffixes while keeping street addresses
+ok 75 - place labels hide legacy coordinate suffixes while keeping street addresses
+  ---
+  duration_ms: 0.116542
+  type: 'test'
+  ...
+# Subtest: pinch zoom keeps its world anchor, supports panning and clamps extremes
+ok 76 - pinch zoom keeps its world anchor, supports panning and clamps extremes
+  ---
+  duration_ms: 0.186084
+  type: 'test'
+  ...
+# Subtest: GPS accuracy follows map scale and latitude, unknown values create no halo
+ok 77 - GPS accuracy follows map scale and latitude, unknown values create no halo
+  ---
+  duration_ms: 0.077333
+  type: 'test'
+  ...
+# Subtest: map fitting reserves desktop sidebar and mobile search/sheet space
+ok 78 - map fitting reserves desktop sidebar and mobile search/sheet space
+  ---
+  duration_ms: 0.210625
+  type: 'test'
+  ...
+# Subtest: compact map reserves the complete edge-connected sheet and footer without consuming floating panels
+ok 79 - compact map reserves the complete edge-connected sheet and footer without consuming floating panels
+  ---
+  duration_ms: 0.083375
+  type: 'test'
+  ...
+# Subtest: close marker labels separate deterministically while their geographic screen anchors remain exact
+ok 80 - close marker labels separate deterministically while their geographic screen anchors remain exact
+  ---
+  duration_ms: 0.316792
+  type: 'test'
+  ...
+# Subtest: eight coincident stops and both endpoints remain readable inside a narrow map band
+ok 81 - eight coincident stops and both endpoints remain readable inside a narrow map band
+  ---
+  duration_ms: 0.767459
+  type: 'test'
+  ...
+# Subtest: marker labels avoid attribution obstacles and keep offscreen anchors offscreen
+ok 82 - marker labels avoid attribution obstacles and keep offscreen anchors offscreen
+  ---
+  duration_ms: 0.2145
+  type: 'test'
+  ...
+1..82
+# tests 82
+# suites 0
+# pass 82
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 150.20625

@@ -1,0 +1,304 @@
+{
+  "status": "fail",
+  "message": "page.waitForFunction: Timeout 15000ms exceeded.",
+  "stack": "page.waitForFunction: Timeout 15000ms exceeded.\n    at /Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/easy-clarity-next/map-attribution-candidate/scripts/map-attribution-browser-check.mjs:56:605",
+  "checks": [
+    {
+      "name": "Actual TomTom adapter source replaces guessed OSM route copyright",
+      "result": "pass"
+    },
+    {
+      "name": "Actual adapter switch retains exact OSRM/FOSSGIS attribution/link; EN/FR320/390 credit fits and links are reachable",
+      "result": "pass"
+    },
+    {
+      "name": "Actual app secondary replay uses captured OSRM credit and scope, stopping restores chosen road; no GPS",
+      "result": "pass"
+    },
+    {
+      "name": "Actual save/open failed recheck retains historical captured source without fresh/provider rights claim",
+      "result": "pass"
+    }
+  ],
+  "sourceHashes": {
+    "public/map.mjs": "34ef3fc00293943b1114b575e3c62f3a8feaa7bf7bf40cb4b293a5943aaf1121",
+    "public/locations.mjs": "f8153dd5d5caa8cb288537d329acb2d17d6470690f6e62fae6111de6e37bfce6",
+    "public/location-i18n.mjs": "2c62c0faf690db59e9b53992f49dc3fc650e9c07a3276e596c8807296b1fb60e",
+    "public/driving-ui.mjs": "39d89b3fdf333d5e2074bb7090f65ba75bd7c8f4e7a8eca803c3aacdc333d1f7",
+    "public/app.js": "e7117abdb19fac15eaf8f989790bac40512bc4a6eb0b004aafbbb3628a0422a1",
+    "public/app-shell.css": "c0802a66343e5705d07328f98ae93b72d80594ed223007f00bc47074524c3337",
+    "scripts/map-attribution-browser-check.mjs": "37fe9bdc6bedb554a521837da61be7b4a760b11769f18734c2d5eb77941958a4"
+  },
+  "screenshots": [
+    "map-credit-tomtom-en-320.png",
+    "map-credit-tomtom-en-320-expanded.png",
+    "map-credit-tomtom-en-390.png",
+    "map-credit-tomtom-en-390-expanded.png",
+    "map-credit-tomtom-fr-320.png",
+    "map-credit-tomtom-fr-320-expanded.png",
+    "map-credit-tomtom-fr-390.png",
+    "map-credit-tomtom-fr-390-expanded.png",
+    "map-credit-osrm-en-320.png",
+    "map-credit-osrm-en-320-expanded.png",
+    "map-credit-osrm-en-390.png",
+    "map-credit-osrm-en-390-expanded.png",
+    "map-credit-osrm-fr-320.png",
+    "map-credit-osrm-fr-320-expanded.png",
+    "map-credit-osrm-fr-390.png",
+    "map-credit-osrm-fr-390-expanded.png",
+    "map-credit-osrm-replay-en-320.png",
+    "map-credit-osrm-replay-en-390.png",
+    "map-credit-osrm-replay-fr-320.png",
+    "map-credit-osrm-replay-fr-390.png",
+    "map-credit-osrm-history-en-390.png"
+  ],
+  "errors": [],
+  "upstream": [
+    {
+      "provider": "tomtom",
+      "pathname": "/routing/1/calculateRoute/48.856,2.3:48.86,2.308/json",
+      "departAt": "now",
+      "traffic": "true"
+    },
+    {
+      "provider": "osrm",
+      "pathname": "/routed-car/route/v1/driving/2.3,48.856;2.308,48.86",
+      "departAt": null,
+      "traffic": null
+    },
+    {
+      "provider": "tomtom",
+      "pathname": "/routing/1/calculateRoute/48.86,2.3:48.86,2.308/json",
+      "departAt": "now",
+      "traffic": "true"
+    }
+  ],
+  "reservations": [
+    "routing",
+    "routing"
+  ],
+  "requests": [
+    {
+      "provider": "tomtom",
+      "input": {
+        "origin": {
+          "label": "TEST ONLY — Avenue de la Bourdonnais, Paris",
+          "coordinates": [
+            2.3,
+            48.856
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Esplanade des Invalides, Paris",
+          "coordinates": [
+            2.308,
+            48.86
+          ]
+        }
+      }
+    },
+    {
+      "provider": "osrm",
+      "input": {
+        "origin": {
+          "label": "TEST ONLY — Avenue de la Bourdonnais, Paris",
+          "coordinates": [
+            2.3,
+            48.856
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Esplanade des Invalides, Paris",
+          "coordinates": [
+            2.308,
+            48.86
+          ]
+        }
+      }
+    },
+    {
+      "provider": "osrm",
+      "input": {
+        "origin": {
+          "label": "TEST ONLY — Avenue de la Bourdonnais, Paris",
+          "coordinates": [
+            2.3,
+            48.856
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Esplanade des Invalides, Paris",
+          "coordinates": [
+            2.308,
+            48.86
+          ]
+        }
+      }
+    },
+    {
+      "provider": "tomtom",
+      "input": {
+        "origin": {
+          "label": "currentLocation",
+          "coordinates": [
+            2.3,
+            48.86
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Esplanade des Invalides, Paris",
+          "coordinates": [
+            2.308,
+            48.86
+          ]
+        }
+      }
+    }
+  ],
+  "rerouteReply": {
+    "routes": [
+      {
+        "id": "route-434e7e4fa799c60cf586",
+        "distanceMeters": 800,
+        "durationSeconds": 160,
+        "legs": [
+          {
+            "distanceMeters": 800,
+            "durationSeconds": 160
+          }
+        ],
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              2.3,
+              48.86
+            ],
+            [
+              2.308,
+              48.86
+            ]
+          ]
+        },
+        "guidance": {
+          "status": "ready",
+          "steps": [
+            {
+              "legIndex": 0,
+              "stepIndex": 0,
+              "name": "TEST ONLY departure",
+              "ref": "",
+              "destinations": "",
+              "distanceMeters": 800,
+              "durationSeconds": 160,
+              "geometry": {
+                "type": "LineString",
+                "coordinates": [
+                  [
+                    2.3,
+                    48.86
+                  ],
+                  [
+                    2.308,
+                    48.86
+                  ]
+                ]
+              },
+              "maneuver": {
+                "type": "depart",
+                "modifier": null,
+                "location": [
+                  2.3,
+                  48.86
+                ],
+                "bearingBefore": null,
+                "bearingAfter": null,
+                "exit": null
+              },
+              "lanes": []
+            },
+            {
+              "legIndex": 0,
+              "stepIndex": 1,
+              "name": "TEST ONLY arrival",
+              "ref": "",
+              "destinations": "",
+              "distanceMeters": 0,
+              "durationSeconds": 0,
+              "geometry": {
+                "type": "LineString",
+                "coordinates": [
+                  [
+                    2.308,
+                    48.86
+                  ],
+                  [
+                    2.308,
+                    48.86
+                  ]
+                ]
+              },
+              "maneuver": {
+                "type": "arrive",
+                "modifier": null,
+                "location": [
+                  2.308,
+                  48.86
+                ],
+                "bearingBefore": null,
+                "bearingAfter": null,
+                "exit": null
+              },
+              "lanes": []
+            }
+          ]
+        },
+        "traffic": {
+          "status": "provider-estimate",
+          "delaySeconds": 10,
+          "noTrafficDurationSeconds": 150
+        },
+        "departureTime": null,
+        "arrivalTime": null,
+        "tolls": {
+          "status": "unknown",
+          "costCents": null
+        },
+        "fuelCostCents": null,
+        "chargingCostCents": null
+      }
+    ],
+    "origin": {
+      "label": "currentLocation",
+      "coordinates": [
+        2.3,
+        48.86
+      ]
+    },
+    "destination": {
+      "label": "TEST ONLY — Esplanade des Invalides, Paris",
+      "coordinates": [
+        2.308,
+        48.86
+      ]
+    },
+    "waypoints": [],
+    "source": {
+      "name": "TomTom Routing",
+      "url": "https://www.tomtom.com/copyright",
+      "attribution": "© TomTom",
+      "termsUrl": "https://docs.tomtom.com/legal/terms-and-conditions"
+    },
+    "traffic": "provider-estimate",
+    "dataMode": "provider-reference",
+    "providerMode": "configured",
+    "routingProvider": "tomtom",
+    "disclosure": "TomTom traffic-aware driving estimate for departure now, not turn-by-turn navigation or a guaranteed arrival time. Coordinates are sent to TomTom. Toll prices, hotel inventory and charging prices are unconfirmed; © TomTom.",
+    "status": "ready",
+    "snappedPoints": [],
+    "fetchedAt": "2026-10-05T02:22:13.064Z",
+    "fromCache": false,
+    "quoteToken": "4M7rBmN9zcSp1sbrXC6sku297gGJoOfG",
+    "quoteExpiresAt": "2026-10-05T02:37:13.064Z"
+  }
+}

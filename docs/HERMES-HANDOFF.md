@@ -1,6 +1,27 @@
 # Hermes account and deployment handoff
 
-**Current local handoff:** [scope](EASY-CLARITY.md), [ordered roadmap](EXPERIENCE-ROADMAP.md), [receipt](assets/easy-clarity-release-verification.json). **2,804 Node tests / 456 browser groups / all 26 mandatory suites**, with lint, both typechecks, build and 609 unchanged executable fingerprints.
+**Current local handoff:** [captured road-credit delivery](MAP-ATTRIBUTION.md), [ranked roadmap](EXPERIENCE-ROADMAP.md). **2,812 Node tests / 464 browser groups / all 27 mandatory suites**, with lint, both typechecks, build and 610 unchanged executable fingerprints.
+
+```text
+Worktree: /Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app
+Branch: main
+Accepted executable: 75a58d921a7cb16eb7fa2a45eb85d5a26267e9a3
+Receipt: docs/assets/map-attribution-release-verification.json
+SHA256: 3d4fdc6747f0db60f3680298aa0a8aa40fbb55c4c2634a45df797faf25427334
+Read docs/MAP-ATTRIBUTION.md, docs/CAPABILITIES.md and docs/EXPERIENCE-ROADMAP.md.
+Keep captured provider credit separate from IGN; retain source/saved/replay scope,
+primary correction, exact dated timing, required stops, original clocks and spend.
+Supply approved restricted account configuration privately. Repeat full 27-suite
+gate on exact proposed release bytes. Separately accept authentic complete trip
+costs/entrances/hours/EV backup, supplier rights/account quotas, signed phones and
+receiving navigation, traveller accessibility, hosted migration/drain/privacy/
+restore and rollback. Stop all instances before deliberate ledger migration and
+preserve spent counters. Credentials alone do not accept these gates.
+Report exact artifacts/commit, PASS/FAIL evidence, spend/blockers and deployment.
+```
+
+
+**Previous local handoff (historical clarity scope):** [scope](EASY-CLARITY.md), [ordered roadmap](EXPERIENCE-ROADMAP.md), [receipt](assets/easy-clarity-release-verification.json). **2,804 Node tests / 456 browser groups / all 26 mandatory suites**, with lint, both typechecks, build and 609 unchanged executable fingerprints.
 
 Copy-paste follow-up for Hermes:
 

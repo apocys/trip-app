@@ -1,0 +1,396 @@
+TAP version 13
+# Subtest: OSRM actual turn geometry, provider directions and only maneuver intersection lanes survive normalization
+ok 1 - OSRM actual turn geometry, provider directions and only maneuver intersection lanes survive normalization
+  ---
+  duration_ms: 1.45075
+  type: 'test'
+  ...
+# Subtest: OSRM multiple legs preserve all ordered waypoint arrivals and departures
+ok 2 - OSRM multiple legs preserve all ordered waypoint arrivals and departures
+  ---
+  duration_ms: 0.41
+  type: 'test'
+  ...
+# Subtest: OSRM roundabout exits and documented future maneuver turn fallback retain reported modifiers
+ok 3 - OSRM roundabout exits and documented future maneuver turn fallback retain reported modifiers
+  ---
+  duration_ms: 0.09975
+  type: 'test'
+  ...
+# Subtest: OSRM malformed instructions fail closed without accepting partial or invented driving
+ok 4 - OSRM malformed instructions fail closed without accepting partial or invented driving
+  ---
+  duration_ms: 0.576958
+  type: 'test'
+  ...
+# Subtest: OSRM bounded guidance rejects oversized steps and geometry but permits repeated boundary coordinates
+ok 5 - OSRM bounded guidance rejects oversized steps and geometry but permits repeated boundary coordinates
+  ---
+  duration_ms: 0.100667
+  type: 'test'
+  ...
+# Subtest: route provider requests actual OSRM steps and keeps valid previews with missing or malformed guidance
+ok 6 - route provider requests actual OSRM steps and keeps valid previews with missing or malformed guidance
+  ---
+  duration_ms: 11.139667
+  type: 'test'
+  ...
+# Subtest: TomTom coded actual maneuvers and cumulative estimates become step geometry without guessed bearings
+ok 7 - TomTom coded actual maneuvers and cumulative estimates become step geometry without guessed bearings
+  ---
+  duration_ms: 0.326
+  type: 'test'
+  ...
+# Subtest: TomTom instructions between vertices split their actual indexed segment
+ok 8 - TomTom instructions between vertices split their actual indexed segment
+  ---
+  duration_ms: 0.169583
+  type: 'test'
+  ...
+# Subtest: TomTom ordered provider waypoints close a leg and structurally depart at same actual location
+ok 9 - TomTom ordered provider waypoints close a leg and structurally depart at same actual location
+  ---
+  duration_ms: 0.33
+  type: 'test'
+  ...
+# Subtest: TomTom malformed, reversed, partial, unsupported or unlocated guidance fails closed
+ok 10 - TomTom malformed, reversed, partial, unsupported or unlocated guidance fails closed
+  ---
+  duration_ms: 0.431375
+  type: 'test'
+  ...
+# Subtest: TomTom route provider requests coded guidance inside existing operator flag and budget gates
+not ok 11 - TomTom route provider requests coded guidance inside existing operator flag and budget gates
+  ---
+  duration_ms: 0.913416
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/map-policy-next/candidate/tests/guidance.test.mjs:111:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'https://www.tomtom.com/copyright'
+    - 'https://www.tomtom.com/legal/copyrights/'
+                              ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'https://www.tomtom.com/legal/copyrights/'
+  actual: 'https://www.tomtom.com/copyright'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/map-policy-next/candidate/tests/guidance.test.mjs:114:83)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: route streamed body limit remains bounded at eight MiB for instruction-bearing long trips
+ok 12 - route streamed body limit remains bounded at eight MiB for instruction-bearing long trips
+  ---
+  duration_ms: 0.546458
+  type: 'test'
+  ...
+# Subtest: rotated driving canvas covers viewport corners at every heading within the tile cap
+ok 13 - rotated driving canvas covers viewport corners at every heading within the tile cap
+  ---
+  duration_ms: 0.759833
+  type: 'test'
+  ...
+# Subtest: headings wrap while unknown and invalid headings stay unknown
+ok 14 - headings wrap while unknown and invalid headings stay unknown
+  ---
+  duration_ms: 0.094875
+  type: 'test'
+  ...
+# Subtest: car follows actual fixes, turns north-up on inspection, recenters, and survives overlay resizing
+ok 15 - car follows actual fixes, turns north-up on inspection, recenters, and survives overlay resizing
+  ---
+  duration_ms: 5.114167
+  type: 'test'
+  ...
+# Subtest: driving rejects malformed fix positions and unknown heading does not imply a compass direction
+ok 16 - driving rejects malformed fix positions and unknown heading does not imply a compass direction
+  ---
+  duration_ms: 0.65075
+  type: 'test'
+  ...
+# Subtest: map credits follow captured road provider, clear, and qualify sample/history/replay without inventing copyright
+ok 17 - map credits follow captured road provider, clear, and qualify sample/history/replay without inventing copyright
+  ---
+  duration_ms: 1.501958
+  type: 'test'
+  ...
+# Subtest: incomplete route metadata cannot create a provider attribution link
+ok 18 - incomplete route metadata cannot create a provider attribution link
+  ---
+  duration_ms: 0.176916
+  type: 'test'
+  ...
+# Subtest: captured OSRM fix-map metadata renders a separate safe link without borrowing authority
+ok 19 - captured OSRM fix-map metadata renders a separate safe link without borrowing authority
+  ---
+  duration_ms: 0.846458
+  type: 'test'
+  ...
+# Subtest: fresh canonical and legacy stored TomTom display safe copyright without changing captured source
+not ok 20 - fresh canonical and legacy stored TomTom display safe copyright without changing captured source
+  ---
+  duration_ms: 0.520875
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/map-policy-next/candidate/tests/map-driving.test.mjs:111:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/map-policy-next/candidate/tests/map-driving.test.mjs:111:635)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: human address queries reject coordinate pairs and controls without changing named addresses
+ok 21 - human address queries reject coordinate pairs and controls without changing named addresses
+  ---
+  duration_ms: 0.620708
+  type: 'test'
+  ...
+# Subtest: strict trip contact guards retain public references and discard token URLs and invalid telephones
+ok 22 - strict trip contact guards retain public references and discard token URLs and invalid telephones
+  ---
+  duration_ms: 1.469
+  type: 'test'
+  ...
+# Subtest: only fresh current provider roads with exact ordered stops qualify
+ok 23 - only fresh current provider roads with exact ordered stops qualify
+  ---
+  duration_ms: 0.821458
+  type: 'test'
+  ...
+# Subtest: request is a bounded exact source-bound shortlist projection with no copied contacts or prices
+ok 24 - request is a bounded exact source-bound shortlist projection with no copied contacts or prices
+  ---
+  duration_ms: 0.805
+  type: 'test'
+  ...
+# Subtest: signed deltas remain valid while unknown or inconsistent before/after driving never becomes complete
+ok 25 - signed deltas remain valid while unknown or inconsistent before/after driving never becomes complete
+  ---
+  duration_ms: 0.30175
+  type: 'test'
+  ...
+# Subtest: English and French expose the same keys and a directory compare action
+ok 26 - English and French expose the same keys and a directory compare action
+  ---
+  duration_ms: 0.121958
+  type: 'test'
+  ...
+# Subtest: raw comparison response requires a complete ID bijection and cannot outlive source evidence
+ok 27 - raw comparison response requires a complete ID bijection and cannot outlive source evidence
+  ---
+  duration_ms: 0.554708
+  type: 'test'
+  ...
+# Subtest: unedited civic-address metadata binds only to an exact normalized token string
+ok 28 - unedited civic-address metadata binds only to an exact normalized token string
+  ---
+  duration_ms: 1.245583
+  type: 'test'
+  ...
+# Subtest: prepared planning dates and party survive strict projection without carrying quotes
+ok 29 - prepared planning dates and party survive strict projection without carrying quotes
+  ---
+  duration_ms: 0.380042
+  type: 'test'
+  ...
+# Subtest: invalid date pairs and party declarations are independently discarded without losing point/contact
+ok 30 - invalid date pairs and party declarations are independently discarded without losing point/contact
+  ---
+  duration_ms: 0.48175
+  type: 'test'
+  ...
+# Subtest: planning calendar labels are localized in UTC and leave exact source dates unchanged
+ok 31 - planning calendar labels are localized in UTC and leave exact source dates unchanged
+  ---
+  duration_ms: 8.801
+  type: 'test'
+  ...
+# Subtest: changed or cleared current planning assumptions require visible review without replacing retained metadata
+ok 32 - changed or cleared current planning assumptions require visible review without replacing retained metadata
+  ---
+  duration_ms: 0.138417
+  type: 'test'
+  ...
+# Subtest: canonical and legacy TomTom roads retain exact current quote guards without source migration
+not ok 33 - canonical and legacy TomTom roads retain exact current quote guards without source migration
+  ---
+  duration_ms: 0.149917
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/map-policy-next/candidate/tests/stay-comparison-ui.test.mjs:53:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of null (reading 'routeId')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/map-policy-next/candidate/tests/stay-comparison-ui.test.mjs:53:393)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: chosen multiday trip preserves exact ordered legs/stops with next morning restart and distinct local dates
+ok 34 - chosen multiday trip preserves exact ordered legs/stops with next morning restart and distinct local dates
+  ---
+  duration_ms: 30.311458
+  type: 'test'
+  ...
+# Subtest: missing earlier pause blocks later dates/clocks even with a declared next morning hotel departure
+ok 35 - missing earlier pause blocks later dates/clocks even with a declared next morning hotel departure
+  ---
+  duration_ms: 0.811292
+  type: 'test'
+  ...
+# Subtest: expired, historical, offline, future source, changed points/order and selected road cannot publish clocks or leg metrics
+ok 36 - expired, historical, offline, future source, changed points/order and selected road cannot publish clocks or leg metrics
+  ---
+  duration_ms: 1.251583
+  type: 'test'
+  ...
+# Subtest: meal/energy annotations bind exact stop, kind and one required offer without implying price or availability
+ok 37 - meal/energy annotations bind exact stop, kind and one required offer without implying price or availability
+  ---
+  duration_ms: 4.103834
+  type: 'test'
+  ...
+# Subtest: admitted waiting is preserved only for a matching unexpired normalized timetable; drift falls back to declared time
+ok 38 - admitted waiting is preserved only for a matching unexpired normalized timetable; drift falls back to declared time
+  ---
+  duration_ms: 11.465125
+  type: 'test'
+  ...
+# Subtest: local midnight/DST arithmetic uses the declared zone and ambiguous departure produces undated rows
+ok 39 - local midnight/DST arithmetic uses the declared zone and ambiguous departure produces undated rows
+  ---
+  duration_ms: 4.56375
+  type: 'test'
+  ...
+# Subtest: timeline actions recheck current exact ID, delegate only, and detached or removed controls cannot change a trip
+ok 40 - timeline actions recheck current exact ID, delegate only, and detached or removed controls cannot change a trip
+  ---
+  duration_ms: 1.090416
+  type: 'test'
+  ...
+# Subtest: direct roads reuse admitted total metrics when the provider omits individual legs, and malformed totals never publish them
+ok 41 - direct roads reuse admitted total metrics when the provider omits individual legs, and malformed totals never publish them
+  ---
+  duration_ms: 8.126542
+  type: 'test'
+  ...
+# Subtest: a hotel with a single required declared charge shows both purposes without a price or availability claim
+ok 42 - a hotel with a single required declared charge shows both purposes without a price or availability claim
+  ---
+  duration_ms: 0.464292
+  type: 'test'
+  ...
+# Subtest: a retained assessed timetable keeps its admitted exact driving legs at the extra-unit source rounding boundary
+ok 43 - a retained assessed timetable keeps its admitted exact driving legs at the extra-unit source rounding boundary
+  ---
+  duration_ms: 1.059125
+  type: 'test'
+  ...
+# Subtest: timeline rerender retains the exact focused toolbar action instead of redirecting it to timing
+ok 44 - timeline rerender retains the exact focused toolbar action instead of redirecting it to timing
+  ---
+  duration_ms: 0.43125
+  type: 'test'
+  ...
+# Subtest: expired assessed timing falls back to declarations and retains the next live road expiry
+ok 45 - expired assessed timing falls back to declarations and retains the next live road expiry
+  ---
+  duration_ms: 0.598417
+  type: 'test'
+  ...
+# Subtest: dated timeline distinguishes no-traffic road observation from future arrival traffic
+ok 46 - dated timeline distinguishes no-traffic road observation from future arrival traffic
+  ---
+  duration_ms: 0.657125
+  type: 'test'
+  ...
+# Subtest: dated timeline distinguishes departure-now road observation from future arrival traffic
+not ok 47 - dated timeline distinguishes departure-now road observation from future arrival traffic
+  ---
+  duration_ms: 0.832042
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/map-policy-next/candidate/tests/trip-timeline.test.mjs:90:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'unknown'
+    - 'departure-now'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'departure-now'
+  actual: 'unknown'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/map-policy-next/candidate/tests/trip-timeline.test.mjs:92:48)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: dated timeline distinguishes departure-now road observation from future arrival traffic
+ok 48 - dated timeline distinguishes departure-now road observation from future arrival traffic
+  ---
+  duration_ms: 0.7985
+  type: 'test'
+  ...
+# Subtest: dated timeline distinguishes unknown road observation from future arrival traffic
+ok 49 - dated timeline distinguishes unknown road observation from future arrival traffic
+  ---
+  duration_ms: 0.687416
+  type: 'test'
+  ...
+# Subtest: timeline copy qualifies TomTom departure-now traffic and exact observation on a future dated trip · en
+ok 50 - timeline copy qualifies TomTom departure-now traffic and exact observation on a future dated trip · en
+  ---
+  duration_ms: 2.8655
+  type: 'test'
+  ...
+# Subtest: timeline copy qualifies TomTom departure-now traffic and exact observation on a future dated trip · fr
+ok 51 - timeline copy qualifies TomTom departure-now traffic and exact observation on a future dated trip · fr
+  ---
+  duration_ms: 1.276959
+  type: 'test'
+  ...
+# Subtest: detached or contradictory traffic metadata never labels a timeline departure-now
+ok 52 - detached or contradictory traffic metadata never labels a timeline departure-now
+  ---
+  duration_ms: 3.104417
+  type: 'test'
+  ...
+1..52
+# tests 52
+# suites 0
+# pass 48
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 118.495833

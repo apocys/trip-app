@@ -1,0 +1,9 @@
+{
+  "checkedAt": "2026-10-05T02:54:52.755774+00:00",
+  "authentication": "none",
+  "probe": "curl GET following redirects; response body discarded",
+  "oldCopyrightReference": "404 https://www.tomtom.com/en_gb/copyright",
+  "canonicalCopyrightReference": "200 https://www.tomtom.com/en-gb/legal/copyrights/",
+  "rightsAccepted": false,
+  "note": "No provider API, account activation or paid request. HEAD cookies are not retained in this publication."
+}

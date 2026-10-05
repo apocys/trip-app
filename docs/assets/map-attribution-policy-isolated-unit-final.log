@@ -1,0 +1,910 @@
+TAP version 13
+# Subtest: precise points reject coerced, out-of-range and injected URL inputs
+ok 1 - precise points reject coerced, out-of-range and injected URL inputs
+  ---
+  duration_ms: 1.2595
+  type: 'test'
+  ...
+# Subtest: IGN fixed-origin search maps valid candidates and caches successful responses
+ok 2 - IGN fixed-origin search maps valid candidates and caches successful responses
+  ---
+  duration_ms: 3.769791
+  type: 'test'
+  ...
+# Subtest: same-name IGN places retain reported locality and specific category for selection
+ok 3 - same-name IGN places retain reported locality and specific category for selection
+  ---
+  duration_ms: 0.781666
+  type: 'test'
+  ...
+# Subtest: IGN place context uses bounded reported text without coercion or invented locality
+ok 4 - IGN place context uses bounded reported text without coercion or invented locality
+  ---
+  duration_ms: 0.942417
+  type: 'test'
+  ...
+# Subtest: complete IGN address labels and identity remain unchanged
+ok 5 - complete IGN address labels and identity remain unchanged
+  ---
+  duration_ms: 0.673334
+  type: 'test'
+  ...
+# Subtest: provider coordinate text never becomes a stop or stay label
+ok 6 - provider coordinate text never becomes a stop or stay label
+  ---
+  duration_ms: 2.088
+  type: 'test'
+  ...
+# Subtest: coordinate-only legacy labels fall back to the usable reported toponym
+ok 7 - coordinate-only legacy labels fall back to the usable reported toponym
+  ---
+  duration_ms: 0.38575
+  type: 'test'
+  ...
+# Subtest: ordinary and reverse labels never split a Unicode character at the boundary
+ok 8 - ordinary and reverse labels never split a Unicode character at the boundary
+  ---
+  duration_ms: 1.380458
+  type: 'test'
+  ...
+# Subtest: route preview preserves provider geometry and unknown money/traffic rather than demo prices
+ok 9 - route preview preserves provider geometry and unknown money/traffic rather than demo prices
+  ---
+  duration_ms: 0.840083
+  type: 'test'
+  ...
+# Subtest: coalesced searches do not duplicate upstream requests and all route instances share spacing lane
+ok 10 - coalesced searches do not duplicate upstream requests and all route instances share spacing lane
+  ---
+  duration_ms: 1.046667
+  type: 'test'
+  ...
+# Subtest: provider failure, malformed geometry, oversized stream, timeout and empty routes remain safe
+ok 11 - provider failure, malformed geometry, oversized stream, timeout and empty routes remain safe
+  ---
+  duration_ms: 6.776083
+  type: 'test'
+  ...
+# Subtest: disable switches never contact providers and stale route caches are not served on failure
+ok 12 - disable switches never contact providers and stale route caches are not served on failure
+  ---
+  duration_ms: 0.417167
+  type: 'test'
+  ...
+# Subtest: HTTP endpoints validate before invoking providers and reject cross-origin route submissions
+ok 13 - HTTP endpoints validate before invoking providers and reject cross-origin route submissions
+  ---
+  duration_ms: 31.892
+  type: 'test'
+  ...
+# Subtest: saved road identity follows geometry when provider alternative order changes
+ok 14 - saved road identity follows geometry when provider alternative order changes
+  ---
+  duration_ms: 0.46525
+  type: 'test'
+  ...
+# Subtest: reverse lookup uses a fixed IGN address radius, caches by selected point and preserves nearest-address distinction
+ok 15 - reverse lookup uses a fixed IGN address radius, caches by selected point and preserves nearest-address distinction
+  ---
+  duration_ms: 0.310375
+  type: 'test'
+  ...
+# Subtest: HTTP reverse rejects unexpected, duplicate and coerced parameters without provider calls
+ok 16 - HTTP reverse rejects unexpected, duplicate and coerced parameters without provider calls
+  ---
+  duration_ms: 17.335458
+  type: 'test'
+  ...
+# Subtest: production routing permits configured operator HTTPS or explicitly private HTTP and excludes reference backends
+ok 17 - production routing permits configured operator HTTPS or explicitly private HTTP and excludes reference backends
+  ---
+  duration_ms: 0.649791
+  type: 'test'
+  ...
+# Subtest: TomTom routing requires operator flag, key and budget, with no automatic paid fallback
+ok 18 - TomTom routing requires operator flag, key and budget, with no automatic paid fallback
+  ---
+  duration_ms: 0.396041
+  type: 'test'
+  ...
+# Subtest: TomTom fixed-origin traffic-aware routes use server key and preserve geometry, times and unknown prices
+ok 19 - TomTom fixed-origin traffic-aware routes use server key and preserve geometry, times and unknown prices
+  ---
+  duration_ms: 0.559584
+  type: 'test'
+  ...
+# Subtest: TomTom coalescing and spacing reserve one request per attempt; exhausted budget never fetches
+ok 20 - TomTom coalescing and spacing reserve one request per attempt; exhausted budget never fetches
+  ---
+  duration_ms: 0.708625
+  type: 'test'
+  ...
+# Subtest: TomTom malformed/oversized/time-out responses leak no key, never invent prices and keep geometry identities
+ok 21 - TomTom malformed/oversized/time-out responses leak no key, never invent prices and keep geometry identities
+  ---
+  duration_ms: 8.03725
+  type: 'test'
+  ...
+# Subtest: optional ordered waypoints are bounded and validated like precise endpoints
+ok 22 - optional ordered waypoints are bounded and validated like precise endpoints
+  ---
+  duration_ms: 0.314292
+  type: 'test'
+  ...
+# Subtest: OSRM sends all stops in order and returns full geometry, per-leg metrics and all snapped road points
+ok 23 - OSRM sends all stops in order and returns full geometry, per-leg metrics and all snapped road points
+  ---
+  duration_ms: 0.475791
+  type: 'test'
+  ...
+# Subtest: waypoint cache keys distinguish order and coordinates, preserve current labels and reuse empty direct routes
+ok 24 - waypoint cache keys distinguish order and coordinates, preserve current labels and reuse empty direct routes
+  ---
+  duration_ms: 0.720625
+  type: 'test'
+  ...
+# Subtest: stop routes fail safely when provider legs or road snapping are missing, malformed or mismatched
+ok 25 - stop routes fail safely when provider legs or road snapping are missing, malformed or mismatched
+  ---
+  duration_ms: 0.989459
+  type: 'test'
+  ...
+# Subtest: TomTom ordered stops normalize leg summaries and use one budget reservation per provider attempt
+ok 26 - TomTom ordered stops normalize leg summaries and use one budget reservation per provider attempt
+  ---
+  duration_ms: 0.674375
+  type: 'test'
+  ...
+# Subtest: HTTP stop requests preserve ordered labels and reject invalid waypoints before invoking routing
+ok 27 - HTTP stop requests preserve ordered labels and reject invalid waypoints before invoking routing
+  ---
+  duration_ms: 8.2
+  type: 'test'
+  ...
+# Subtest: OSRM actual turn geometry, provider directions and only maneuver intersection lanes survive normalization
+ok 28 - OSRM actual turn geometry, provider directions and only maneuver intersection lanes survive normalization
+  ---
+  duration_ms: 1.667125
+  type: 'test'
+  ...
+# Subtest: OSRM multiple legs preserve all ordered waypoint arrivals and departures
+ok 29 - OSRM multiple legs preserve all ordered waypoint arrivals and departures
+  ---
+  duration_ms: 0.439208
+  type: 'test'
+  ...
+# Subtest: OSRM roundabout exits and documented future maneuver turn fallback retain reported modifiers
+ok 30 - OSRM roundabout exits and documented future maneuver turn fallback retain reported modifiers
+  ---
+  duration_ms: 0.105917
+  type: 'test'
+  ...
+# Subtest: OSRM malformed instructions fail closed without accepting partial or invented driving
+ok 31 - OSRM malformed instructions fail closed without accepting partial or invented driving
+  ---
+  duration_ms: 0.459625
+  type: 'test'
+  ...
+# Subtest: OSRM bounded guidance rejects oversized steps and geometry but permits repeated boundary coordinates
+ok 32 - OSRM bounded guidance rejects oversized steps and geometry but permits repeated boundary coordinates
+  ---
+  duration_ms: 0.107459
+  type: 'test'
+  ...
+# Subtest: route provider requests actual OSRM steps and keeps valid previews with missing or malformed guidance
+ok 33 - route provider requests actual OSRM steps and keeps valid previews with missing or malformed guidance
+  ---
+  duration_ms: 13.676125
+  type: 'test'
+  ...
+# Subtest: TomTom coded actual maneuvers and cumulative estimates become step geometry without guessed bearings
+ok 34 - TomTom coded actual maneuvers and cumulative estimates become step geometry without guessed bearings
+  ---
+  duration_ms: 0.360625
+  type: 'test'
+  ...
+# Subtest: TomTom instructions between vertices split their actual indexed segment
+ok 35 - TomTom instructions between vertices split their actual indexed segment
+  ---
+  duration_ms: 0.182583
+  type: 'test'
+  ...
+# Subtest: TomTom ordered provider waypoints close a leg and structurally depart at same actual location
+ok 36 - TomTom ordered provider waypoints close a leg and structurally depart at same actual location
+  ---
+  duration_ms: 0.335667
+  type: 'test'
+  ...
+# Subtest: TomTom malformed, reversed, partial, unsupported or unlocated guidance fails closed
+ok 37 - TomTom malformed, reversed, partial, unsupported or unlocated guidance fails closed
+  ---
+  duration_ms: 0.583833
+  type: 'test'
+  ...
+# Subtest: TomTom route provider requests coded guidance inside existing operator flag and budget gates
+ok 38 - TomTom route provider requests coded guidance inside existing operator flag and budget gates
+  ---
+  duration_ms: 0.797917
+  type: 'test'
+  ...
+# Subtest: route streamed body limit remains bounded at eight MiB for instruction-bearing long trips
+ok 39 - route streamed body limit remains bounded at eight MiB for instruction-bearing long trips
+  ---
+  duration_ms: 0.6245
+  type: 'test'
+  ...
+# Subtest: human coordinate input keeps latitude/longitude order explicit and rejects invalid locations
+ok 40 - human coordinate input keeps latitude/longitude order explicit and rejects invalid locations
+  ---
+  duration_ms: 0.941
+  type: 'test'
+  ...
+# Subtest: saved road drafts require real provider geometry and preserve the selected route
+ok 41 - saved road drafts require real provider geometry and preserve the selected route
+  ---
+  duration_ms: 2.810625
+  type: 'test'
+  ...
+# Subtest: map stop identity follows a reordered stop without leaking reservation metadata into points
+ok 42 - map stop identity follows a reordered stop without leaking reservation metadata into points
+  ---
+  duration_ms: 0.769917
+  type: 'test'
+  ...
+# Subtest: saved stop routes retain user reservation notes and road legs but strip provider tickets and quotes
+ok 43 - saved stop routes retain user reservation notes and road legs but strip provider tickets and quotes
+  ---
+  duration_ms: 1.644542
+  type: 'test'
+  ...
+# Subtest: direct saved routes reject unrecorded detours while legacy direct snapshots still reopen
+ok 44 - direct saved routes reject unrecorded detours while legacy direct snapshots still reopen
+  ---
+  duration_ms: 0.219209
+  type: 'test'
+  ...
+# Subtest: a full road history rejects oversized additions without losing existing drafts
+ok 45 - a full road history rejects oversized additions without losing existing drafts
+  ---
+  duration_ms: 75.364208
+  type: 'test'
+  ...
+# Subtest: local history projects only public source links and known preference fields
+ok 46 - local history projects only public source links and known preference fields
+  ---
+  duration_ms: 0.452958
+  type: 'test'
+  ...
+# Subtest: corrupt saved preferences are excluded before the reopening handler can read them
+ok 47 - corrupt saved preferences are excluded before the reopening handler can read them
+  ---
+  duration_ms: 0.107542
+  type: 'test'
+  ...
+# Subtest: Escape cancels either endpoint picker without changing its ready road or requesting providers
+ok 48 - Escape cancels either endpoint picker without changing its ready road or requesting providers
+  ---
+  duration_ms: 10.05525
+  type: 'test'
+  ...
+# Subtest: Escape leaves an active picker intact while modal or alert dismissal owns the key
+ok 49 - Escape leaves an active picker intact while modal or alert dismissal owns the key
+  ---
+  duration_ms: 0.448875
+  type: 'test'
+  ...
+# Subtest: Escape uses the map viewport when the picker button has become hidden
+ok 50 - Escape uses the map viewport when the picker button has become hidden
+  ---
+  duration_ms: 0.299041
+  type: 'test'
+  ...
+# Subtest: precise stop edits invalidate old road replies and route only ordered public points
+ok 51 - precise stop edits invalidate old road replies and route only ordered public points
+  ---
+  duration_ms: 2.309375
+  type: 'test'
+  ...
+# Subtest: map pins retain exact coordinates through reverse lookup, ignore stale results and swap safely
+ok 52 - map pins retain exact coordinates through reverse lookup, ignore stale results and swap safely
+  ---
+  duration_ms: 5.164583
+  type: 'test'
+  ...
+# Subtest: animated mobile trip-sheet height changes refit both pins into the exposed map
+ok 53 - animated mobile trip-sheet height changes refit both pins into the exposed map
+  ---
+  duration_ms: 2.102459
+  type: 'test'
+  ...
+# Subtest: only exact fresh session roads can retain current UI status after restoration
+ok 54 - only exact fresh session roads can retain current UI status after restoration
+  ---
+  duration_ms: 1.6765
+  type: 'test'
+  ...
+# Subtest: road history retains an exact optional cash ceiling without supplier prices
+ok 55 - road history retains an exact optional cash ceiling without supplier prices
+  ---
+  duration_ms: 0.575042
+  type: 'test'
+  ...
+# Subtest: malformed budget preferences never overwrite valid local road history
+ok 56 - malformed budget preferences never overwrite valid local road history
+  ---
+  duration_ms: 0.097833
+  type: 'test'
+  ...
+# Subtest: denied default storage never interrupts road history or navigation progress
+ok 57 - denied default storage never interrupts road history or navigation progress
+  ---
+  duration_ms: 0.136
+  type: 'test'
+  ...
+# Subtest: explicit road storage works without touching a denied global getter
+ok 58 - explicit road storage works without touching a denied global getter
+  ---
+  duration_ms: 0.224458
+  type: 'test'
+  ...
+# Subtest: a failed history read cannot overwrite saved trips during save, delete or progress
+ok 59 - a failed history read cannot overwrite saved trips during save, delete or progress
+  ---
+  duration_ms: 0.156583
+  type: 'test'
+  ...
+# Subtest: failed writes and removals report failure without losing the existing road history
+ok 60 - failed writes and removals report failure without losing the existing road history
+  ---
+  duration_ms: 0.194334
+  type: 'test'
+  ...
+# Subtest: undecodable or non-array history stays intact until explicitly cleared
+ok 61 - undecodable or non-array history stays intact until explicitly cleared
+  ---
+  duration_ms: 0.286083
+  type: 'test'
+  ...
+# Subtest: oversized unreadable history cannot be replaced by save or delete
+ok 62 - oversized unreadable history cannot be replaced by save or delete
+  ---
+  duration_ms: 0.070208
+  type: 'test'
+  ...
+# Subtest: planner preserves captured route credit through fresh selection, restore, reroute, replay, clear and mode changes
+ok 63 - planner preserves captured route credit through fresh selection, restore, reroute, replay, clear and mode changes
+  ---
+  duration_ms: 3.033458
+  type: 'test'
+  ...
+# Subtest: rotated driving canvas covers viewport corners at every heading within the tile cap
+ok 64 - rotated driving canvas covers viewport corners at every heading within the tile cap
+  ---
+  duration_ms: 0.775458
+  type: 'test'
+  ...
+# Subtest: headings wrap while unknown and invalid headings stay unknown
+ok 65 - headings wrap while unknown and invalid headings stay unknown
+  ---
+  duration_ms: 0.102166
+  type: 'test'
+  ...
+# Subtest: car follows actual fixes, turns north-up on inspection, recenters, and survives overlay resizing
+ok 66 - car follows actual fixes, turns north-up on inspection, recenters, and survives overlay resizing
+  ---
+  duration_ms: 5.867
+  type: 'test'
+  ...
+# Subtest: driving rejects malformed fix positions and unknown heading does not imply a compass direction
+ok 67 - driving rejects malformed fix positions and unknown heading does not imply a compass direction
+  ---
+  duration_ms: 0.725791
+  type: 'test'
+  ...
+# Subtest: map credits follow captured road provider, clear, and qualify sample/history/replay without inventing copyright
+ok 68 - map credits follow captured road provider, clear, and qualify sample/history/replay without inventing copyright
+  ---
+  duration_ms: 1.621916
+  type: 'test'
+  ...
+# Subtest: incomplete route metadata cannot create a provider attribution link
+ok 69 - incomplete route metadata cannot create a provider attribution link
+  ---
+  duration_ms: 0.217458
+  type: 'test'
+  ...
+# Subtest: captured OSRM fix-map metadata renders a separate safe link without borrowing authority
+ok 70 - captured OSRM fix-map metadata renders a separate safe link without borrowing authority
+  ---
+  duration_ms: 1.454917
+  type: 'test'
+  ...
+# Subtest: fresh canonical and legacy stored TomTom display safe copyright without changing captured source
+ok 71 - fresh canonical and legacy stored TomTom display safe copyright without changing captured source
+  ---
+  duration_ms: 0.3685
+  type: 'test'
+  ...
+# Subtest: stable stop buttons select exact ID locally, keep addresses accessible and isolate gestures
+ok 72 - stable stop buttons select exact ID locally, keep addresses accessible and isolate gestures
+  ---
+  duration_ms: 6.478167
+  type: 'test'
+  ...
+# Subtest: selected stop survives sheet fitting, reorder and language refresh; removed ID releases focus
+ok 73 - selected stop survives sheet fitting, reorder and language refresh; removed ID releases focus
+  ---
+  duration_ms: 2.009542
+  type: 'test'
+  ...
+# Subtest: picking, inactive and driving states hide and disable targets without triggering selection
+ok 74 - picking, inactive and driving states hide and disable targets without triggering selection
+  ---
+  duration_ms: 2.23175
+  type: 'test'
+  ...
+# Subtest: point-only and duplicate-ID callers keep SVG pins without ambiguous interactive controls
+ok 75 - point-only and duplicate-ID callers keep SVG pins without ambiguous interactive controls
+  ---
+  duration_ms: 1.561833
+  type: 'test'
+  ...
+# Subtest: reordering and inserting stops updates keyboard DOM order while retaining focused stable buttons
+ok 76 - reordering and inserting stops updates keyboard DOM order while retaining focused stable buttons
+  ---
+  duration_ms: 1.524166
+  type: 'test'
+  ...
+# Subtest: discovery selection clears planned-stop focus and Fit route returns to the complete itinerary
+ok 77 - discovery selection clears planned-stop focus and Fit route returns to the complete itinerary
+  ---
+  duration_ms: 1.531208
+  type: 'test'
+  ...
+# Subtest: explicit card-to-map focus waits for the target render and cancels after unrelated focus
+ok 78 - explicit card-to-map focus waits for the target render and cancels after unrelated focus
+  ---
+  duration_ms: 0.57975
+  type: 'test'
+  ...
+# Subtest: resize temporarily hides a focused stop and restores it only while viewport fallback retains focus
+ok 79 - resize temporarily hides a focused stop and restores it only while viewport fallback retains focus
+  ---
+  duration_ms: 0.690958
+  type: 'test'
+  ...
+# Subtest: discovery card focus waits for the visible render after sheet resize
+ok 80 - discovery card focus waits for the visible render after sheet resize
+  ---
+  duration_ms: 0.895833
+  type: 'test'
+  ...
+# Subtest: discovery pending focus cancels after unrelated focus even if the opener regains focus
+ok 81 - discovery pending focus cancels after unrelated focus even if the opener regains focus
+  ---
+  duration_ms: 0.591667
+  type: 'test'
+  ...
+# Subtest: discovery resize hiding moves focus to map and restores only while that fallback remains focused
+ok 82 - discovery resize hiding moves focus to map and restores only while that fallback remains focused
+  ---
+  duration_ms: 0.398458
+  type: 'test'
+  ...
+# Subtest: removing or replacing a focused discovery releases focus and cannot restore the old target
+ok 83 - removing or replacing a focused discovery releases focus and cannot restore the old target
+  ---
+  duration_ms: 0.73275
+  type: 'test'
+  ...
+# Subtest: discovery pending focus is cancelled by explicit fit, stop, mode, picking and destruction
+ok 84 - discovery pending focus is cancelled by explicit fit, stop, mode, picking and destruction
+  ---
+  duration_ms: 3.291791
+  type: 'test'
+  ...
+# Subtest: pending discovery target changes retain only the latest deliberate request
+ok 85 - pending discovery target changes retain only the latest deliberate request
+  ---
+  duration_ms: 0.4105
+  type: 'test'
+  ...
+# Subtest: default discovery focusing preserves caller focus and stale requests cannot steal it
+ok 86 - default discovery focusing preserves caller focus and stale requests cannot steal it
+  ---
+  duration_ms: 0.804541
+  type: 'test'
+  ...
+# Subtest: pending button focus is cleared by removal, picking, inactive and driving transitions
+ok 87 - pending button focus is cleared by removal, picking, inactive and driving transitions
+  ---
+  duration_ms: 0.874875
+  type: 'test'
+  ...
+# Subtest: a cluster chooser closes to the visible viewport when its opener layer becomes hidden
+ok 88 - a cluster chooser closes to the visible viewport when its opener layer becomes hidden
+  ---
+  duration_ms: 0.864959
+  type: 'test'
+  ...
+# Subtest: viewport-only resizing refits explicitly focused station and stop against the unchanged sheet
+ok 89 - viewport-only resizing refits explicitly focused station and stop against the unchanged sheet
+  ---
+  duration_ms: 0.532625
+  type: 'test'
+  ...
+# Subtest: viewport-only resizing preserves the ordinary manually panned camera without an explicit focus
+ok 90 - viewport-only resizing preserves the ordinary manually panned camera without an explicit focus
+  ---
+  duration_ms: 0.564291
+  type: 'test'
+  ...
+# Subtest: a focused station or stop fits above the joined compact trip sheet and bottom navigation
+ok 91 - a focused station or stop fits above the joined compact trip sheet and bottom navigation
+  ---
+  duration_ms: 0.341042
+  type: 'test'
+  ...
+# Subtest: itinerary map points retain exact coordinates and only unique validated IDs become interactive
+ok 92 - itinerary map points retain exact coordinates and only unique validated IDs become interactive
+  ---
+  duration_ms: 1.140792
+  type: 'test'
+  ...
+# Subtest: 44px stop targets have square separation and avoid furniture corners while preserving anchors
+ok 93 - 44px stop targets have square separation and avoid furniture corners while preserving anchors
+  ---
+  duration_ms: 1.376959
+  type: 'test'
+  ...
+# Subtest: fuel decimal-comma prices and charging power survive normalization while unrecognized badges stay absent
+ok 94 - fuel decimal-comma prices and charging power survive normalization while unrecognized badges stay absent
+  ---
+  duration_ms: 0.743
+  type: 'test'
+  ...
+# Subtest: discovery normalization rejects invalid places, duplicates and raw coordinate labels without fabricating a point
+ok 95 - discovery normalization rejects invalid places, duplicates and raw coordinate labels without fabricating a point
+  ---
+  duration_ms: 0.212625
+  type: 'test'
+  ...
+# Subtest: discovery normalization bounds work and text lengths, retaining at most twenty valid points
+ok 96 - discovery normalization bounds work and text lengths, retaining at most twenty valid points
+  ---
+  duration_ms: 0.640542
+  type: 'test'
+  ...
+# Subtest: discovery projection preserves exact geographic anchors and nearby antimeridian copies
+ok 97 - discovery projection preserves exact geographic anchors and nearby antimeridian copies
+  ---
+  duration_ms: 0.213459
+  type: 'test'
+  ...
+# Subtest: discovery hit targets behind furniture or outside safe bounds are hidden at their exact position
+ok 98 - discovery hit targets behind furniture or outside safe bounds are hidden at their exact position
+  ---
+  duration_ms: 0.405958
+  type: 'test'
+  ...
+# Subtest: coordinate validation rejects malformed locations and Mercator clamps poles
+ok 99 - coordinate validation rejects malformed locations and Mercator clamps poles
+  ---
+  duration_ms: 0.194042
+  type: 'test'
+  ...
+# Subtest: projection roundtrips exact locations and wraps world copies
+ok 100 - projection roundtrips exact locations and wraps world copies
+  ---
+  duration_ms: 0.284875
+  type: 'test'
+  ...
+# Subtest: fit keeps Paris and Montpellier visible and crosses the antimeridian locally
+ok 101 - fit keeps Paris and Montpellier visible and crosses the antimeridian locally
+  ---
+  duration_ms: 0.324291
+  type: 'test'
+  ...
+# Subtest: tile requests remain viewport bounded and always use valid matrix coordinates
+ok 102 - tile requests remain viewport bounded and always use valid matrix coordinates
+  ---
+  duration_ms: 0.288417
+  type: 'test'
+  ...
+# Subtest: place labels hide legacy coordinate suffixes while keeping street addresses
+ok 103 - place labels hide legacy coordinate suffixes while keeping street addresses
+  ---
+  duration_ms: 0.10475
+  type: 'test'
+  ...
+# Subtest: pinch zoom keeps its world anchor, supports panning and clamps extremes
+ok 104 - pinch zoom keeps its world anchor, supports panning and clamps extremes
+  ---
+  duration_ms: 0.174916
+  type: 'test'
+  ...
+# Subtest: GPS accuracy follows map scale and latitude, unknown values create no halo
+ok 105 - GPS accuracy follows map scale and latitude, unknown values create no halo
+  ---
+  duration_ms: 0.074708
+  type: 'test'
+  ...
+# Subtest: map fitting reserves desktop sidebar and mobile search/sheet space
+ok 106 - map fitting reserves desktop sidebar and mobile search/sheet space
+  ---
+  duration_ms: 0.204709
+  type: 'test'
+  ...
+# Subtest: compact map reserves the complete edge-connected sheet and footer without consuming floating panels
+ok 107 - compact map reserves the complete edge-connected sheet and footer without consuming floating panels
+  ---
+  duration_ms: 0.080666
+  type: 'test'
+  ...
+# Subtest: close marker labels separate deterministically while their geographic screen anchors remain exact
+ok 108 - close marker labels separate deterministically while their geographic screen anchors remain exact
+  ---
+  duration_ms: 0.315583
+  type: 'test'
+  ...
+# Subtest: eight coincident stops and both endpoints remain readable inside a narrow map band
+ok 109 - eight coincident stops and both endpoints remain readable inside a narrow map band
+  ---
+  duration_ms: 0.7685
+  type: 'test'
+  ...
+# Subtest: marker labels avoid attribution obstacles and keep offscreen anchors offscreen
+ok 110 - marker labels avoid attribution obstacles and keep offscreen anchors offscreen
+  ---
+  duration_ms: 0.207042
+  type: 'test'
+  ...
+# Subtest: human address queries reject coordinate pairs and controls without changing named addresses
+ok 111 - human address queries reject coordinate pairs and controls without changing named addresses
+  ---
+  duration_ms: 0.633166
+  type: 'test'
+  ...
+# Subtest: strict trip contact guards retain public references and discard token URLs and invalid telephones
+ok 112 - strict trip contact guards retain public references and discard token URLs and invalid telephones
+  ---
+  duration_ms: 1.586625
+  type: 'test'
+  ...
+# Subtest: only fresh current provider roads with exact ordered stops qualify
+ok 113 - only fresh current provider roads with exact ordered stops qualify
+  ---
+  duration_ms: 0.867666
+  type: 'test'
+  ...
+# Subtest: request is a bounded exact source-bound shortlist projection with no copied contacts or prices
+ok 114 - request is a bounded exact source-bound shortlist projection with no copied contacts or prices
+  ---
+  duration_ms: 0.939667
+  type: 'test'
+  ...
+# Subtest: signed deltas remain valid while unknown or inconsistent before/after driving never becomes complete
+ok 115 - signed deltas remain valid while unknown or inconsistent before/after driving never becomes complete
+  ---
+  duration_ms: 0.439625
+  type: 'test'
+  ...
+# Subtest: English and French expose the same keys and a directory compare action
+ok 116 - English and French expose the same keys and a directory compare action
+  ---
+  duration_ms: 0.156833
+  type: 'test'
+  ...
+# Subtest: raw comparison response requires a complete ID bijection and cannot outlive source evidence
+ok 117 - raw comparison response requires a complete ID bijection and cannot outlive source evidence
+  ---
+  duration_ms: 0.875
+  type: 'test'
+  ...
+# Subtest: unedited civic-address metadata binds only to an exact normalized token string
+ok 118 - unedited civic-address metadata binds only to an exact normalized token string
+  ---
+  duration_ms: 1.359458
+  type: 'test'
+  ...
+# Subtest: prepared planning dates and party survive strict projection without carrying quotes
+ok 119 - prepared planning dates and party survive strict projection without carrying quotes
+  ---
+  duration_ms: 0.422041
+  type: 'test'
+  ...
+# Subtest: invalid date pairs and party declarations are independently discarded without losing point/contact
+ok 120 - invalid date pairs and party declarations are independently discarded without losing point/contact
+  ---
+  duration_ms: 0.506959
+  type: 'test'
+  ...
+# Subtest: planning calendar labels are localized in UTC and leave exact source dates unchanged
+ok 121 - planning calendar labels are localized in UTC and leave exact source dates unchanged
+  ---
+  duration_ms: 9.40525
+  type: 'test'
+  ...
+# Subtest: changed or cleared current planning assumptions require visible review without replacing retained metadata
+ok 122 - changed or cleared current planning assumptions require visible review without replacing retained metadata
+  ---
+  duration_ms: 0.14275
+  type: 'test'
+  ...
+# Subtest: canonical and legacy TomTom roads retain exact current quote guards without source migration
+ok 123 - canonical and legacy TomTom roads retain exact current quote guards without source migration
+  ---
+  duration_ms: 0.432458
+  type: 'test'
+  ...
+# Subtest: road history persists only explicit schedule assumptions with a detached exact whitelist
+ok 124 - road history persists only explicit schedule assumptions with a detached exact whitelist
+  ---
+  duration_ms: 2.737084
+  type: 'test'
+  ...
+# Subtest: explicit schedule settings round-trip across save and compromised-local-storage projection
+ok 125 - explicit schedule settings round-trip across save and compromised-local-storage projection
+  ---
+  duration_ms: 2.625667
+  type: 'test'
+  ...
+# Subtest: legacy eight-stop roads reopen without inventing timing assumptions
+ok 126 - legacy eight-stop roads reopen without inventing timing assumptions
+  ---
+  duration_ms: 3.441625
+  type: 'test'
+  ...
+# Subtest: invalid optional sidecars are discarded independently while valid road history survives
+ok 127 - invalid optional sidecars are discarded independently while valid road history survives
+  ---
+  duration_ms: 5.9965
+  type: 'test'
+  ...
+# Subtest: extra schedule secrets or computed timestamps never reach storage from compromised JSON
+ok 128 - extra schedule secrets or computed timestamps never reach storage from compromised JSON
+  ---
+  duration_ms: 0.660416
+  type: 'test'
+  ...
+# Subtest: schedule rows follow stored stop identity and order, including explicit unknown timings
+ok 129 - schedule rows follow stored stop identity and order, including explicit unknown timings
+  ---
+  duration_ms: 0.446084
+  type: 'test'
+  ...
+# Subtest: saved explicit energy activity round-trips without quotes, inventory or computed times
+ok 130 - saved explicit energy activity round-trips without quotes, inventory or computed times
+  ---
+  duration_ms: 1.2015
+  type: 'test'
+  ...
+# Subtest: copyright link compatibility never migrates saved source identity or revives road/traffic authority
+ok 131 - copyright link compatibility never migrates saved source identity or revives road/traffic authority
+  ---
+  duration_ms: 0.279042
+  type: 'test'
+  ...
+# Subtest: chosen multiday trip preserves exact ordered legs/stops with next morning restart and distinct local dates
+ok 132 - chosen multiday trip preserves exact ordered legs/stops with next morning restart and distinct local dates
+  ---
+  duration_ms: 31.302792
+  type: 'test'
+  ...
+# Subtest: missing earlier pause blocks later dates/clocks even with a declared next morning hotel departure
+ok 133 - missing earlier pause blocks later dates/clocks even with a declared next morning hotel departure
+  ---
+  duration_ms: 1.022458
+  type: 'test'
+  ...
+# Subtest: expired, historical, offline, future source, changed points/order and selected road cannot publish clocks or leg metrics
+ok 134 - expired, historical, offline, future source, changed points/order and selected road cannot publish clocks or leg metrics
+  ---
+  duration_ms: 1.45375
+  type: 'test'
+  ...
+# Subtest: meal/energy annotations bind exact stop, kind and one required offer without implying price or availability
+ok 135 - meal/energy annotations bind exact stop, kind and one required offer without implying price or availability
+  ---
+  duration_ms: 4.399208
+  type: 'test'
+  ...
+# Subtest: admitted waiting is preserved only for a matching unexpired normalized timetable; drift falls back to declared time
+ok 136 - admitted waiting is preserved only for a matching unexpired normalized timetable; drift falls back to declared time
+  ---
+  duration_ms: 12.519375
+  type: 'test'
+  ...
+# Subtest: local midnight/DST arithmetic uses the declared zone and ambiguous departure produces undated rows
+ok 137 - local midnight/DST arithmetic uses the declared zone and ambiguous departure produces undated rows
+  ---
+  duration_ms: 5.034375
+  type: 'test'
+  ...
+# Subtest: timeline actions recheck current exact ID, delegate only, and detached or removed controls cannot change a trip
+ok 138 - timeline actions recheck current exact ID, delegate only, and detached or removed controls cannot change a trip
+  ---
+  duration_ms: 0.993167
+  type: 'test'
+  ...
+# Subtest: direct roads reuse admitted total metrics when the provider omits individual legs, and malformed totals never publish them
+ok 139 - direct roads reuse admitted total metrics when the provider omits individual legs, and malformed totals never publish them
+  ---
+  duration_ms: 8.505875
+  type: 'test'
+  ...
+# Subtest: a hotel with a single required declared charge shows both purposes without a price or availability claim
+ok 140 - a hotel with a single required declared charge shows both purposes without a price or availability claim
+  ---
+  duration_ms: 0.593958
+  type: 'test'
+  ...
+# Subtest: a retained assessed timetable keeps its admitted exact driving legs at the extra-unit source rounding boundary
+ok 141 - a retained assessed timetable keeps its admitted exact driving legs at the extra-unit source rounding boundary
+  ---
+  duration_ms: 1.21375
+  type: 'test'
+  ...
+# Subtest: timeline rerender retains the exact focused toolbar action instead of redirecting it to timing
+ok 142 - timeline rerender retains the exact focused toolbar action instead of redirecting it to timing
+  ---
+  duration_ms: 0.544708
+  type: 'test'
+  ...
+# Subtest: expired assessed timing falls back to declarations and retains the next live road expiry
+ok 143 - expired assessed timing falls back to declarations and retains the next live road expiry
+  ---
+  duration_ms: 0.748458
+  type: 'test'
+  ...
+# Subtest: dated timeline distinguishes no-traffic road observation from future arrival traffic
+ok 144 - dated timeline distinguishes no-traffic road observation from future arrival traffic
+  ---
+  duration_ms: 0.722375
+  type: 'test'
+  ...
+# Subtest: dated timeline distinguishes departure-now road observation from future arrival traffic
+ok 145 - dated timeline distinguishes departure-now road observation from future arrival traffic
+  ---
+  duration_ms: 0.844459
+  type: 'test'
+  ...
+# Subtest: dated timeline distinguishes departure-now road observation from future arrival traffic
+ok 146 - dated timeline distinguishes departure-now road observation from future arrival traffic
+  ---
+  duration_ms: 0.693208
+  type: 'test'
+  ...
+# Subtest: dated timeline distinguishes unknown road observation from future arrival traffic
+ok 147 - dated timeline distinguishes unknown road observation from future arrival traffic
+  ---
+  duration_ms: 0.626
+  type: 'test'
+  ...
+# Subtest: timeline copy qualifies TomTom departure-now traffic and exact observation on a future dated trip · en
+ok 148 - timeline copy qualifies TomTom departure-now traffic and exact observation on a future dated trip · en
+  ---
+  duration_ms: 3.145125
+  type: 'test'
+  ...
+# Subtest: timeline copy qualifies TomTom departure-now traffic and exact observation on a future dated trip · fr
+ok 149 - timeline copy qualifies TomTom departure-now traffic and exact observation on a future dated trip · fr
+  ---
+  duration_ms: 1.512167
+  type: 'test'
+  ...
+# Subtest: detached or contradictory traffic metadata never labels a timeline departure-now
+ok 150 - detached or contradictory traffic metadata never labels a timeline departure-now
+  ---
+  duration_ms: 3.587042
+  type: 'test'
+  ...
+1..150
+# tests 150
+# suites 0
+# pass 150
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 160.374875

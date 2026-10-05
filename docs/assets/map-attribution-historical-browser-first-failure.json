@@ -1,0 +1,27 @@
+{
+  "status": "fail",
+  "message": "credit link is readable and hit-testable\n\nfalse !== true\n",
+  "stack": "AssertionError [ERR_ASSERTION]: credit link is readable and hit-testable\n\nfalse !== true\n\n    at file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/easy-clarity-next/map-attribution-candidate/scripts/map-attribution-browser-check.mjs:45:694",
+  "checks": [
+    {
+      "name": "Actual TomTom adapter source replaces guessed OSM route copyright",
+      "result": "pass"
+    }
+  ],
+  "sourceHashes": {
+    "public/map.mjs": "e12a4920f7881362caf56c976df46a7d7f5c4eb04e385249fac12472e38c0ea8",
+    "public/locations.mjs": "f8153dd5d5caa8cb288537d329acb2d17d6470690f6e62fae6111de6e37bfce6",
+    "public/location-i18n.mjs": "2c62c0faf690db59e9b53992f49dc3fc650e9c07a3276e596c8807296b1fb60e",
+    "public/driving-ui.mjs": "39d89b3fdf333d5e2074bb7090f65ba75bd7c8f4e7a8eca803c3aacdc333d1f7",
+    "public/app.js": "e7117abdb19fac15eaf8f989790bac40512bc4a6eb0b004aafbbb3628a0422a1",
+    "scripts/map-attribution-browser-check.mjs": "81e1713cf05ea793dba29a2e30f0dd547b1e861577354c978e7e50bc4bee74db"
+  },
+  "screenshots": [
+    "baseline-tomtom-en-390.png",
+    "map-credit-tomtom-en-320.png",
+    "map-credit-tomtom-en-390.png",
+    "map-credit-tomtom-fr-320.png",
+    "map-credit-tomtom-fr-390.png"
+  ],
+  "errors": []
+}

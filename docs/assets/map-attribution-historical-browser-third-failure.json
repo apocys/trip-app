@@ -1,0 +1,56 @@
+{
+  "status": "fail",
+  "message": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-drive-reroute]:visible')\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" data-drive-reroute=\"\" class=\"secondary-button\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - element is outside of the viewport\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - element is outside of the viewport\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    29 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - element is outside of the viewport\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+  "stack": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-drive-reroute]:visible')\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" data-drive-reroute=\"\" class=\"secondary-button\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - element is outside of the viewport\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - element is outside of the viewport\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    29 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - element is outside of the viewport\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at /Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/easy-clarity-next/map-attribution-candidate/scripts/map-attribution-browser-check.mjs:54:331",
+  "checks": [
+    {
+      "name": "Actual TomTom adapter source replaces guessed OSM route copyright",
+      "result": "pass"
+    },
+    {
+      "name": "Actual adapter switch retains exact OSRM/FOSSGIS attribution/link; EN/FR320/390 credit fits and links are reachable",
+      "result": "pass"
+    },
+    {
+      "name": "Actual app secondary replay uses captured OSRM credit and scope, stopping restores chosen road; no GPS",
+      "result": "pass"
+    },
+    {
+      "name": "Actual save/open failed recheck retains historical captured source without fresh/provider rights claim",
+      "result": "pass"
+    }
+  ],
+  "sourceHashes": {
+    "public/map.mjs": "34ef3fc00293943b1114b575e3c62f3a8feaa7bf7bf40cb4b293a5943aaf1121",
+    "public/locations.mjs": "f8153dd5d5caa8cb288537d329acb2d17d6470690f6e62fae6111de6e37bfce6",
+    "public/location-i18n.mjs": "2c62c0faf690db59e9b53992f49dc3fc650e9c07a3276e596c8807296b1fb60e",
+    "public/driving-ui.mjs": "39d89b3fdf333d5e2074bb7090f65ba75bd7c8f4e7a8eca803c3aacdc333d1f7",
+    "public/app.js": "e7117abdb19fac15eaf8f989790bac40512bc4a6eb0b004aafbbb3628a0422a1",
+    "public/app-shell.css": "5254e24a7ccfb7fe3783476a504f5bd6184b0e2aa2cf7128a6f7127272ecc22e",
+    "scripts/map-attribution-browser-check.mjs": "221bdd62684856eb92292e9e6d995856373a6c6a1f8183f33e3b93d8d07536f9"
+  },
+  "screenshots": [
+    "map-credit-tomtom-en-320.png",
+    "map-credit-tomtom-en-320-expanded.png",
+    "map-credit-tomtom-en-390.png",
+    "map-credit-tomtom-en-390-expanded.png",
+    "map-credit-tomtom-fr-320.png",
+    "map-credit-tomtom-fr-320-expanded.png",
+    "map-credit-tomtom-fr-390.png",
+    "map-credit-tomtom-fr-390-expanded.png",
+    "map-credit-osrm-en-320.png",
+    "map-credit-osrm-en-320-expanded.png",
+    "map-credit-osrm-en-390.png",
+    "map-credit-osrm-en-390-expanded.png",
+    "map-credit-osrm-fr-320.png",
+    "map-credit-osrm-fr-320-expanded.png",
+    "map-credit-osrm-fr-390.png",
+    "map-credit-osrm-fr-390-expanded.png",
+    "map-credit-osrm-replay-en-320.png",
+    "map-credit-osrm-replay-en-390.png",
+    "map-credit-osrm-replay-fr-320.png",
+    "map-credit-osrm-replay-fr-390.png",
+    "map-credit-osrm-history-en-390.png"
+  ],
+  "errors": []
+}

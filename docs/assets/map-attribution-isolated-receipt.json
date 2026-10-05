@@ -1,0 +1,100 @@
+{
+  "status": "focused-pass",
+  "parentBaselineRevision": "20025ddd4b92888047b228061e5d3b6801fd8087",
+  "parentCurrentRevision": "f68522115561dc8b6d0b7cae1437f8d1214a4602",
+  "parentBaselineDrift": [],
+  "affectedParentSourceHashesUnchanged": true,
+  "changedFiles": [
+    "tests/map-driving.test.mjs",
+    "tests/locations.test.mjs",
+    "public/location-i18n.mjs",
+    "public/app-shell.css",
+    "public/driving-ui.mjs",
+    "public/locations.mjs",
+    "public/map.mjs",
+    "public/app.js",
+    "scripts/map-attribution-browser-check.mjs"
+  ],
+  "fileHashes": {
+    "tests/map-driving.test.mjs": {
+      "before": "e381ef4c9fd1991d69c8395b83b37c65a473d49a66cdbbee0e7f097992acaceb",
+      "after": "58ce0367e219970d5a0f3c3eef5f8c24e6ce562210dbce9e4b9f7d526126ca2d"
+    },
+    "tests/locations.test.mjs": {
+      "before": "2e4ed1cb326a4db7fdd2a9a462b81286cecc65fcf26d46d4d7115fa057760f10",
+      "after": "69db462179ce37c5db898abb434b3017ec070ee1face91fd4f3b9a7592bfdd80"
+    },
+    "public/location-i18n.mjs": {
+      "before": "52efe5c61ac075c1ee4a559539d0fc77f52bbb8434f1a0a9e4c6a16d633d2ead",
+      "after": "2c62c0faf690db59e9b53992f49dc3fc650e9c07a3276e596c8807296b1fb60e"
+    },
+    "public/app-shell.css": {
+      "before": "158e4329219ce94e1b27d7a451469687491a1bff426484b088b3391b2844fb97",
+      "after": "b8bff2740413ff4f60192eb7780dd9a4034e3b859faae01b0f1e1fd21c601bcc"
+    },
+    "public/driving-ui.mjs": {
+      "before": "5699aeac1308e989462a906de709107d7b45ea505f12e94e0c0f65e2c5979dea",
+      "after": "39d89b3fdf333d5e2074bb7090f65ba75bd7c8f4e7a8eca803c3aacdc333d1f7"
+    },
+    "public/locations.mjs": {
+      "before": "a38c217641dfe75d1821b2b93a6d44971fe23912f282bb5d0eafd3c2f80f97c5",
+      "after": "f8153dd5d5caa8cb288537d329acb2d17d6470690f6e62fae6111de6e37bfce6"
+    },
+    "public/map.mjs": {
+      "before": "2b4b32c2f374a9f40ebda4ac06dbe5de7b32def8f48051f4b3f65775f9fe6a04",
+      "after": "34ef3fc00293943b1114b575e3c62f3a8feaa7bf7bf40cb4b293a5943aaf1121"
+    },
+    "public/app.js": {
+      "before": "3626ceec66ed4d77c70d8672506c43b0f70f8acd246c7bb78565e8152c1fa60e",
+      "after": "e7117abdb19fac15eaf8f989790bac40512bc4a6eb0b004aafbbb3628a0422a1"
+    },
+    "scripts/map-attribution-browser-check.mjs": {
+      "before": null,
+      "after": "accc0bda017a3812f81025e7974cd2ed09fb2bc4eef55391fb61c39cc3913d62"
+    }
+  },
+  "patchSha256": "d5fef4a8bfbfd1e3e4b0d82b27c663b4b41b02bf159e08835635cd6d7f113972",
+  "unitTests": {
+    "count": 68,
+    "pass": 68,
+    "redLog": "red.log",
+    "greenLog": "green-accepted.log"
+  },
+  "browser": {
+    "checks": 6,
+    "screenshots": 21,
+    "report": "browser-accepted/map-attribution-report.json",
+    "actualRoutingAdapters": [
+      "TomTom",
+      "OSRM \u00b7 FOSSGIS reference server"
+    ],
+    "syntheticUpstream": true,
+    "realSupplierCalls": 0,
+    "realGps": 0,
+    "syntheticWatchCalls": 1,
+    "sourceHashesFrozen": true
+  },
+  "typecheck": "Both jsconfig.json and jsconfig.sw.json pass; typecheck-accepted.log",
+  "sourceHygiene": "485 syntax/JSON/source-hygiene files pass; source-hygiene.log. Generated candidate shell manifest was intentionally not refreshed and full lint/shell acceptance is not claimed.",
+  "visual": {
+    "score": 94,
+    "verdict": "pass",
+    "category_match": true,
+    "differences": [
+      "Base-map and captured route credits now use separate compact lines; longer OSRM/FOSSGIS credit wraps within the control gutter.",
+      "Phone credit text is 10 px and both normal sheet states and replay retain the exact source link without covering controls.",
+      "Milo palette, panels, map controls, provider route line and replay car retain the existing identity."
+    ],
+    "suggestions": [],
+    "reasoning": "Inspected actual EN/FR320/390 screenshots preserve the Miloroute map hierarchy. All visible source-link fragments pass nonempty hit tests at both ends and the centre in normal and replay layouts."
+  },
+  "limits": [
+    "A05 map credit defect is fixed in isolated candidate only; provider licensing, commercial agreements, photo/logo rights and activation remain open.",
+    "No parent source/manifest/docs changes, no full gate or production deployment.",
+    "Actual served adapters consume synthetic upstream payloads and reservation-recording double; no paid credential, live provider, quota-durability or traffic-accuracy acceptance.",
+    "No actual IGN map-tile delivery: browser blocks external tile requests while retaining approved IGN credit.",
+    "No native device, Organic Maps receiver, navigation handoff, screen reader, large text or installed offline shell acceptance performed.",
+    "Parent must review/apply patch, refresh its generated shell metadata, include/finalize the served helper and run integrated checks after source is frozen."
+  ],
+  "patchApplyCheck": "git apply --check against unchanged parent: exit 0 (read-only; patch not applied)"
+}

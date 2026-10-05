@@ -1,0 +1,12 @@
+{
+  "score": 94,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Base-map and captured route credits now use separate compact lines; longer OSRM/FOSSGIS credit wraps within the control gutter.",
+    "Phone credit text is 10 px and both normal sheet states and replay retain the exact source link without covering controls.",
+    "Milo palette, panels, map controls, provider route line and replay car retain the existing identity."
+  ],
+  "suggestions": [],
+  "reasoning": "Root inspected actual baseline, FR320 expanded and EN320 replay; source credits no longer collide with sheet or instruction controls. Technical credit remains small; larger-text and signed-device acceptance remain open."
+}

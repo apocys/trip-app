@@ -1,0 +1,25 @@
+{
+  "status": "pass",
+  "upstreamCalls": 3,
+  "road": {
+    "status": "ready",
+    "source": {
+      "name": "OSRM · FOSSGIS reference server",
+      "url": "https://routing.openstreetmap.de/about.html",
+      "attribution": "© OpenStreetMap contributors · OSRM · FOSSGIS",
+      "fixMapUrl": "https://www.openstreetmap.org/fixthemap"
+    },
+    "dataMode": "provider-reference",
+    "fetchedAt": "2026-10-05T03:21:48.773Z",
+    "routeCount": 1,
+    "distanceMeters": 1909,
+    "durationSeconds": 314,
+    "geometryPoints": 82,
+    "guidanceStatus": "ready"
+  },
+  "tiles": 70,
+  "gps": {
+    "current": 0,
+    "watch": 0
+  }
+}

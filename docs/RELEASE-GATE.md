@@ -1,6 +1,6 @@
 # Reproducible automated checks
 
-**Current evidence entry point — 5 October 2026:** the last accepted executable remains `79a0d71…`, with [2,804 tests / 456 browser groups / 26 suites](assets/easy-clarity-release-verification.json). A separate **uncommitted** map-policy candidate passes [2,812 tests / 464 browser groups / all 27 suites](assets/review-decision-2026-10-05-candidate-gate.json), lint, both typechecks and build on 610 exact source hashes. [Review lineage](assets/review-decision-2026-10-05-lineage.json) preserves its dirty base and pending paths. Neither receipt accepts isolated country/hotel work, authentic trips, signed phones, travellers or hosted production. Historical receipts below keep their original scope.
+**Current evidence entry point — 5 October 2026:** locally accepted captured road-credit executable `75a58d92` passes [2,812 tests / 464 browser groups / all 27 suites](assets/map-attribution-release-verification.json), lint, both typechecks and build on 610 exact source hashes. [Exact lineage](assets/map-attribution-lineage.json) preserves the raw dirty receipt base and integrated commit parity. The [earlier clarity receipt](assets/easy-clarity-release-verification.json) remains historical on its original bytes. Isolated country/hotel work, authentic trips, signed phones, travellers and hosted production remain unaccepted.
 
 **Historical installed-repair stage evidence:** The exact [full receipt](assets/installed-repair-release-verification.json) passes **2,404 Node tests and 412 browser groups across 23 suites**, lint on 462 files, both typechecks, isolated build/served parity and **587 unchanged executable fingerprints**. It retains dirty starting revision `240c3e9`; integration of identical executable bytes is not a clean-revision rerun. Runtime files: 230; served shell assets: 173. All four manual gate families remain unaccepted. [Scope](INSTALLED-APP-REPAIR.md), [raw lineage](assets/installed-repair-lineage.json). Earlier receipts retain dated scope.
 
@@ -105,3 +105,7 @@ The mandatory manifest now includes the 13-group storage-access suite. It covers
 ## Clearer choice, dated duration and provider timing basis — 5 October 2026
 
 **2,804 Node tests / 456 browser groups / all 26 mandatory suites**, with lint, both typechecks, build and 609 unchanged executable fingerprints. [Receipt](assets/easy-clarity-release-verification.json), [lineage](assets/easy-clarity-lineage.json), [scope](EASY-CLARITY.md). Current local UI/contract acceptance only; all manual gates remain unaccepted.
+
+## Captured road-credit mandatory scope
+
+The full gate now includes 27 suites. `map-attribution` adds eight actual-adapter served groups for phone placement, provider switching, focused-link continuity, saved/replay source scope, reroute and Reset. Its suppliers/sensor are synthetic and tiles blocked; supplier rights and physical navigation remain manual gates. [Exact delivery](MAP-ATTRIBUTION.md).

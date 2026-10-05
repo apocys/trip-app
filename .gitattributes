@@ -68,3 +68,10 @@ docs/assets/easy-clarity-isolated-elapsed-canonical-red.log whitespace=-blank-at
 docs/assets/easy-clarity-isolated-elapsed-red-final.log whitespace=-blank-at-eol
 docs/assets/easy-clarity-timing-basis-red.log whitespace=-blank-at-eol
 docs/assets/easy-clarity-unit-red-final.log whitespace=-blank-at-eol
+
+# Preserve raw map-credit RED diagnostics and the exact isolated patch bytes.
+docs/assets/map-attribution-credit-root-red-final.log whitespace=-blank-at-eol
+docs/assets/map-attribution-isolated-red.log whitespace=-blank-at-eol
+docs/assets/map-attribution-policy-isolated-candidate.patch whitespace=-blank-at-eol
+docs/assets/map-attribution-policy-isolated-canonical-red.log whitespace=-blank-at-eol
+docs/assets/map-attribution-policy-isolated-red.log whitespace=-blank-at-eol

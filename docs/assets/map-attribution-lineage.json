@@ -1,0 +1,597 @@
+{
+  "scope": "Locally accepted captured routing credit, safe canonical TomTom display, exact captured OSRM correction link, separate IGN background credit, phone placement and focused-link continuity; synthetic suppliers only",
+  "executableCommit": "75a58d921a7cb16eb7fa2a45eb85d5a26267e9a3",
+  "rawReceiptBase": "7ff6013827ccc0281d1b107a6217a7adeff55f40",
+  "rawReceiptDirty": true,
+  "byteParity": "All frozen executable hashes match the integrated commit; no clean-clone rerun implied",
+  "nodeTests": {
+    "tests": 2812,
+    "pass": 2812,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "browserGroups": 464,
+  "browserSuites": 27,
+  "artifacts": {
+    "docs/assets/map-attribution-release-verification.json": {
+      "source": "work/release-gates/full-22MYyr/release-verification.json",
+      "sha256": "3d4fdc6747f0db60f3680298aa0a8aa40fbb55c4c2634a45df797faf25427334"
+    },
+    "docs/assets/map-attribution-provider-rights-followup.md": {
+      "source": "work/map-attribution-next/provider-rights-followup.md",
+      "sha256": "e9784c3fa8d4afb1e37c07487d4e3d2bd3bd2bb8e1fce14a5e323ae587f4bc09"
+    },
+    "docs/assets/map-attribution-provider-link-check.json": {
+      "source": "work/map-attribution-next/provider-link-check.json",
+      "sha256": "771d5b082236898a9295cd5c3e7dc8c7a1080954c7525260c122843019353326"
+    },
+    "docs/assets/map-attribution-node-tests.log": {
+      "source": "work/release-gates/full-22MYyr/node-tests.log",
+      "sha256": "d489ca61233bf222d489b845eeee2c14869a82d09c318c83072b094da09842e2"
+    },
+    "docs/assets/map-attribution-lint.log": {
+      "source": "work/release-gates/full-22MYyr/lint.log",
+      "sha256": "d60562abd5daa287151b2b3f7c0e5cc466f6a27e74c820a68d9eb40cecd6eb3f"
+    },
+    "docs/assets/map-attribution-typecheck.log": {
+      "source": "work/release-gates/full-22MYyr/typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/assets/map-attribution-build.log": {
+      "source": "work/release-gates/full-22MYyr/build.log",
+      "sha256": "de3fe5ab1dab2c3d2d8c4719ef777276482105f4ebbb1ecd8149dad98872e4f5"
+    },
+    "docs/assets/map-attribution-browser-guided.log": {
+      "source": "work/release-gates/full-22MYyr/browser-guided.log",
+      "sha256": "d1dca2b47d10fb992e02a1dfb7213fc55de4ec8f9477f243767a49d676cb272b"
+    },
+    "docs/assets/map-attribution-browser-profile.log": {
+      "source": "work/release-gates/full-22MYyr/browser-profile.log",
+      "sha256": "129a17bf3594d210d2ad2aadb5074b4422d830c2af72fe17612dd37d93016b6e"
+    },
+    "docs/assets/map-attribution-browser-sources.log": {
+      "source": "work/release-gates/full-22MYyr/browser-sources.log",
+      "sha256": "aacc4a26e3dbdf5d2681684f9f6fe09dd35f12142d23c63257cde1c6d8eaaa6a"
+    },
+    "docs/assets/map-attribution-browser-easy-basic.log": {
+      "source": "work/release-gates/full-22MYyr/browser-easy-basic.log",
+      "sha256": "aaa1c37bf3a4df78c333cecc5a16a835da261d087f9f43382b0a183cb2156402"
+    },
+    "docs/assets/map-attribution-browser-joint.log": {
+      "source": "work/release-gates/full-22MYyr/browser-joint.log",
+      "sha256": "9d872b4082024b3458a579441944f6946efa154de668baeab294a754143907ae"
+    },
+    "docs/assets/map-attribution-browser-fuel.log": {
+      "source": "work/release-gates/full-22MYyr/browser-fuel.log",
+      "sha256": "5a42236588968ad664ab7b6dd7543ab22185df27f6565f8c7e06a95ae1af0747"
+    },
+    "docs/assets/map-attribution-browser-ev.log": {
+      "source": "work/release-gates/full-22MYyr/browser-ev.log",
+      "sha256": "397de84737afaea94e0c0b81f3ce57918efc44d0bbf901d956b6895883761820"
+    },
+    "docs/assets/map-attribution-browser-google.log": {
+      "source": "work/release-gates/full-22MYyr/browser-google.log",
+      "sha256": "98a199037742ac9aafc13d9ff6353bbb405864bea6373a436909945316e9c03e"
+    },
+    "docs/assets/map-attribution-browser-change.log": {
+      "source": "work/release-gates/full-22MYyr/browser-change.log",
+      "sha256": "8b44769ec5631b6e9a6930f399c5bbab373af8d6fe62db9e6ec77b60558f4ef4"
+    },
+    "docs/assets/map-attribution-browser-recheck.log": {
+      "source": "work/release-gates/full-22MYyr/browser-recheck.log",
+      "sha256": "3e5243aaf6b0455871492db28ee705b8e3d6a4305eba8634bfb105bf26056fbb"
+    },
+    "docs/assets/map-attribution-browser-timeline.log": {
+      "source": "work/release-gates/full-22MYyr/browser-timeline.log",
+      "sha256": "17dea938739534db236ba2865719f9da48ab24d1996f35708f9ea3d81a4d7c29"
+    },
+    "docs/assets/map-attribution-browser-interface.log": {
+      "source": "work/release-gates/full-22MYyr/browser-interface.log",
+      "sha256": "31029b91399b313e483f623baa3d0bc322e7c9048fd372076659cc923e79ff02"
+    },
+    "docs/assets/map-attribution-browser-navigation.log": {
+      "source": "work/release-gates/full-22MYyr/browser-navigation.log",
+      "sha256": "12dccbd4965aea2d6b165f02d4e728597f733e020571523ac7c04ea3b5ea877f"
+    },
+    "docs/assets/map-attribution-browser-navigation-accessibility.log": {
+      "source": "work/release-gates/full-22MYyr/browser-navigation-accessibility.log",
+      "sha256": "8bd3f11e683685cd96b81b6abda9f67eab63d6df831c6ce8b82d0ba661c0ee30"
+    },
+    "docs/assets/map-attribution-browser-map-attribution.log": {
+      "source": "work/release-gates/full-22MYyr/browser-map-attribution.log",
+      "sha256": "d058e2ae96529eb92fc34722dc253a51260d17ae0fb11ddc08e3d8b842ec512e"
+    },
+    "docs/assets/map-attribution-browser-gps.log": {
+      "source": "work/release-gates/full-22MYyr/browser-gps.log",
+      "sha256": "127e7e158a45e53755263b76924f4b0ea7440e2ad4dfd6c32a872849e5b6f895"
+    },
+    "docs/assets/map-attribution-browser-updates.log": {
+      "source": "work/release-gates/full-22MYyr/browser-updates.log",
+      "sha256": "565279417630068d0c37911f5d89e136ab4e0085eca10855c30c25afe32db0b8"
+    },
+    "docs/assets/map-attribution-browser-storage-access.log": {
+      "source": "work/release-gates/full-22MYyr/browser-storage-access.log",
+      "sha256": "79cd6b17f8c244ae966bb04f0668d53530f881988ba5bf4b9362a7adeaf0a0bc"
+    },
+    "docs/assets/map-attribution-browser-shell-coherence.log": {
+      "source": "work/release-gates/full-22MYyr/browser-shell-coherence.log",
+      "sha256": "8103078c9077a61e73cca424593dfd63303205ff55818cd3b92c2b3442939457"
+    },
+    "docs/assets/map-attribution-browser-sample-history.log": {
+      "source": "work/release-gates/full-22MYyr/browser-sample-history.log",
+      "sha256": "e0f5520662ab153c53dccb683e736b46c6b39c15ef7e5c17d388eb577ad802f1"
+    },
+    "docs/assets/map-attribution-browser-saved-meal-policy.log": {
+      "source": "work/release-gates/full-22MYyr/browser-saved-meal-policy.log",
+      "sha256": "c0a49fd595fcf71e3efdcdd62297694d8ef8747c5f0247e9a87b48f534061a02"
+    },
+    "docs/assets/map-attribution-browser-road-history-integrity.log": {
+      "source": "work/release-gates/full-22MYyr/browser-road-history-integrity.log",
+      "sha256": "e008816e4704f30626bdf18ad5a73df2cc83bc7b04387abcd8c151ed11d52cc1"
+    },
+    "docs/assets/map-attribution-browser-planner-capacity.log": {
+      "source": "work/release-gates/full-22MYyr/browser-planner-capacity.log",
+      "sha256": "4690b9869bfb3aafc296f7992e6e3a5edbc8d26a85a61f20fea8a56557c8af16"
+    },
+    "docs/assets/map-attribution-browser-next-stop-context.log": {
+      "source": "work/release-gates/full-22MYyr/browser-next-stop-context.log",
+      "sha256": "d51396043ec7d2bb30115224ed0482057ef868a21818db10d44288f70b870a59"
+    },
+    "docs/assets/map-attribution-browser-installed-repair.log": {
+      "source": "work/release-gates/full-22MYyr/browser-installed-repair.log",
+      "sha256": "7a3fbd966e87b565c9f64b4d1a386a235221dbc21a4d569e15a76d1c647f6ee0"
+    },
+    "docs/assets/map-attribution-browser-meal-batch.log": {
+      "source": "work/release-gates/full-22MYyr/browser-meal-batch.log",
+      "sha256": "98ad608165befd9c9312bc50bcbf1311c47318723eb432dadaa93930e5474447"
+    },
+    "docs/assets/map-attribution-browser-meal-recovery.log": {
+      "source": "work/release-gates/full-22MYyr/browser-meal-recovery.log",
+      "sha256": "8c0436b838570b90434987e42d0dfd72944ec5a8862f4bc8d50159b43151b7a6"
+    },
+    "docs/assets/map-attribution-browser-guided.json": {
+      "source": "work/release-gates/full-22MYyr/browser-guided/guided-trip-report.json",
+      "sha256": "852d9e4fb2f22449ba844cefb2f3f47cb8607518652a440053c1537f1e9aa2ab"
+    },
+    "docs/assets/map-attribution-browser-profile.json": {
+      "source": "work/release-gates/full-22MYyr/browser-profile/guided-profile-report.json",
+      "sha256": "30df08bd355dde9abaf02c3f9144a1cc19f556923f628158f79db54ab879d7c2"
+    },
+    "docs/assets/map-attribution-browser-sources.json": {
+      "source": "work/release-gates/full-22MYyr/browser-sources/trip-source-preparation-report.json",
+      "sha256": "d179f4183437731c070b4aa8c38efcae121ab2046fa4e51c939c61c4d05248a1"
+    },
+    "docs/assets/map-attribution-browser-easy-basic.json": {
+      "source": "work/release-gates/full-22MYyr/browser-easy-basic/easy-trip-drafts-report.json",
+      "sha256": "764f7b2bfa737fdeca4fc85b33469a5513b4287c86bfc2d7bd6b6dbf5e31c2f0"
+    },
+    "docs/assets/map-attribution-browser-joint.json": {
+      "source": "work/release-gates/full-22MYyr/browser-joint/easy-joint-report.json",
+      "sha256": "e26d994058225316a9d156e9f79ad8cc56daa0c01b47f6331156383301310184"
+    },
+    "docs/assets/map-attribution-browser-fuel.json": {
+      "source": "work/release-gates/full-22MYyr/browser-fuel/easy-fuel-report.json",
+      "sha256": "1f21f247f415c78b3c9c0ab17e8bef51b3caca2d2f1137e5c6294109c7047e76"
+    },
+    "docs/assets/map-attribution-browser-ev.json": {
+      "source": "work/release-gates/full-22MYyr/browser-ev/easy-ev-report.json",
+      "sha256": "1f2a36d391b550931c90de84e5527ee93fc4fdaed6aacb53d3c1afbc499ef30f"
+    },
+    "docs/assets/map-attribution-browser-google.json": {
+      "source": "work/release-gates/full-22MYyr/browser-google/google-venues-report.json",
+      "sha256": "e697fd3ec4ec8aef25a15d1d104e430c8ca986465aa1e47748d6c922a2c10050"
+    },
+    "docs/assets/map-attribution-browser-change.json": {
+      "source": "work/release-gates/full-22MYyr/browser-change/trip-stop-change-verification.json",
+      "sha256": "6b41f0878df16c5f84a773bb5e61343648bcee07d3d1269a495ead29a415b05c"
+    },
+    "docs/assets/map-attribution-browser-recheck.json": {
+      "source": "work/release-gates/full-22MYyr/browser-recheck/trip-recheck-verification.json",
+      "sha256": "d1d4874ae796cf7fb57a83bbffe66851be22e8f25563bd3a6e487129b4ee9f14"
+    },
+    "docs/assets/map-attribution-browser-timeline.json": {
+      "source": "work/release-gates/full-22MYyr/browser-timeline/trip-timeline-verification.json",
+      "sha256": "5e6a64046c625a51b3ccc0370b3e92f6c7568de768385d75e60592876ee71470"
+    },
+    "docs/assets/map-attribution-browser-interface.json": {
+      "source": "work/release-gates/full-22MYyr/browser-interface/trip-interface-report.json",
+      "sha256": "f6195e3d6306b356277029905216eb85ef1b8217be234f4f0fce00e50f66e653"
+    },
+    "docs/assets/map-attribution-browser-navigation.json": {
+      "source": "work/release-gates/full-22MYyr/browser-navigation/navigation-phone-browser-report.json",
+      "sha256": "4927ea7d05921f58073b4b12ab3dfcbc9565732326d8311f65fce9697a766a91"
+    },
+    "docs/assets/map-attribution-browser-navigation-accessibility.json": {
+      "source": "work/release-gates/full-22MYyr/browser-navigation-accessibility/navigation-accessibility-report.json",
+      "sha256": "6b4061e28dea003d6881f97422b163eaecab07dac7625fdbea100a678506aa3f"
+    },
+    "docs/assets/map-attribution-browser-map-attribution.json": {
+      "source": "work/release-gates/full-22MYyr/browser-map-attribution/map-attribution-report.json",
+      "sha256": "3333ef7dec44ffa3efa7d0ea8c359fdf75f9ee00e6ca791d815369fdbf285788"
+    },
+    "docs/assets/map-attribution-map-credit-tomtom-en-320.png": {
+      "source": "work/release-gates/full-22MYyr/browser-map-attribution/map-credit-tomtom-en-320.png",
+      "sha256": "f0f3190227f04b14cff582be3baf68e5cfdd6ee2950f0221875428519a2735d8"
+    },
+    "docs/assets/map-attribution-map-credit-tomtom-en-320-expanded.png": {
+      "source": "work/release-gates/full-22MYyr/browser-map-attribution/map-credit-tomtom-en-320-expanded.png",
+      "sha256": "6646ef077c9c3cfa2e039861fc8b224733ab6f17ac3babb8b69874d8fa94e8ed"
+    },
+    "docs/assets/map-attribution-map-credit-tomtom-en-390.png": {
+      "source": "work/release-gates/full-22MYyr/browser-map-attribution/map-credit-tomtom-en-390.png",
+      "sha256": "3995514aea0df481ce02741f20526a7fbfec60939dd12e561999d00db32f7e1f"
+    },
+    "docs/assets/map-attribution-map-credit-tomtom-en-390-expanded.png": {
+      "source": "work/release-gates/full-22MYyr/browser-map-attribution/map-credit-tomtom-en-390-expanded.png",
+      "sha256": "9e798ae498f46304a02d89ad0c010d91c2dc024cc79505463735e3a536934a7f"
+    },
+    "docs/assets/map-attribution-map-credit-tomtom-fr-320.png": {
+      "source": "work/release-gates/full-22MYyr/browser-map-attribution/map-credit-tomtom-fr-320.png",
+      "sha256": "ce2bf252650a1530b15c530bc1b0964a4a240f055a7fda054bae17a6a53738e2"
+    },
+    "docs/assets/map-attribution-map-credit-tomtom-fr-320-expanded.png": {
+      "source": "work/release-gates/full-22MYyr/browser-map-attribution/map-credit-tomtom-fr-320-expanded.png",
+      "sha256": "f762a28dc0709f84049637370ade6134248b28b73a05ec8933303bdb1386fbad"
+    },
+    "docs/assets/map-attribution-map-credit-tomtom-fr-390.png": {
+      "source": "work/release-gates/full-22MYyr/browser-map-attribution/map-credit-tomtom-fr-390.png",
+      "sha256": "fc8d944436bc9d6d20ff5a87c0483d7fa119b4d27c0fff786656c5e252a258a0"
+    },
+    "docs/assets/map-attribution-map-credit-tomtom-fr-390-expanded.png": {
+      "source": "work/release-gates/full-22MYyr/browser-map-attribution/map-credit-tomtom-fr-390-expanded.png",
+      "sha256": "3de9af34d05a6d92c8ed3ed603c37c153c6ca6c9ffe79996df49a483f09e1539"
+    },
+    "docs/assets/map-attribution-map-credit-osrm-en-320.png": {
+      "source": "work/release-gates/full-22MYyr/browser-map-attribution/map-credit-osrm-en-320.png",
+      "sha256": "ff4986e3f11ad91579a2026abea6a6b0a5097b912bbb9b06fcde2f9adc5c6202"
+    },
+    "docs/assets/map-attribution-map-credit-osrm-en-320-expanded.png": {
+      "source": "work/release-gates/full-22MYyr/browser-map-attribution/map-credit-osrm-en-320-expanded.png",
+      "sha256": "bef7536b4fac959f72a0eb8e8e4fe95dad45bb2b5ad8d998ad0c48c4f1cb739a"
+    },
+    "docs/assets/map-attribution-map-credit-osrm-en-390.png": {
+      "source": "work/release-gates/full-22MYyr/browser-map-attribution/map-credit-osrm-en-390.png",
+      "sha256": "9162dab724816314b94398e5836442e2341a59d2d9407029e92ec7f9d6453462"
+    },
+    "docs/assets/map-attribution-map-credit-osrm-en-390-expanded.png": {
+      "source": "work/release-gates/full-22MYyr/browser-map-attribution/map-credit-osrm-en-390-expanded.png",
+      "sha256": "39d15dd1d66123d6db7d3536f0e29dae1173db34713ead6194da85a94c84999b"
+    },
+    "docs/assets/map-attribution-map-credit-osrm-fr-320.png": {
+      "source": "work/release-gates/full-22MYyr/browser-map-attribution/map-credit-osrm-fr-320.png",
+      "sha256": "7f829ad16355e1029ecf43be1e0bc83739d46977d6d31e9919102b330cf0a889"
+    },
+    "docs/assets/map-attribution-map-credit-osrm-fr-320-expanded.png": {
+      "source": "work/release-gates/full-22MYyr/browser-map-attribution/map-credit-osrm-fr-320-expanded.png",
+      "sha256": "8b1838533ebb8906a6fd092aab23b6c6daaee550df4f383282ba8e0c31b01aad"
+    },
+    "docs/assets/map-attribution-map-credit-osrm-fr-390.png": {
+      "source": "work/release-gates/full-22MYyr/browser-map-attribution/map-credit-osrm-fr-390.png",
+      "sha256": "f66eb8baabdd2c54a1ede72ab80f9b022d6f2386b5597db9c9c42c0124f4ee72"
+    },
+    "docs/assets/map-attribution-map-credit-osrm-fr-390-expanded.png": {
+      "source": "work/release-gates/full-22MYyr/browser-map-attribution/map-credit-osrm-fr-390-expanded.png",
+      "sha256": "b591b7a0708c0e4a7be1b94469778063f20aae6bc48cdb5008ef99a35c30c905"
+    },
+    "docs/assets/map-attribution-map-credit-osrm-replay-en-320.png": {
+      "source": "work/release-gates/full-22MYyr/browser-map-attribution/map-credit-osrm-replay-en-320.png",
+      "sha256": "9b191e699e8fbabff00c263643797a04558be4e07f06e4d0139c71e5199b0508"
+    },
+    "docs/assets/map-attribution-map-credit-osrm-replay-en-390.png": {
+      "source": "work/release-gates/full-22MYyr/browser-map-attribution/map-credit-osrm-replay-en-390.png",
+      "sha256": "e81ff50ecc67b08fb866c891735d062b64558b0779f296ba0d41d6d12a176374"
+    },
+    "docs/assets/map-attribution-map-credit-osrm-replay-fr-320.png": {
+      "source": "work/release-gates/full-22MYyr/browser-map-attribution/map-credit-osrm-replay-fr-320.png",
+      "sha256": "bc2f67b93dac7cf21d482e0f46dfc27a80a24ba3f950811aaa2bd1f2061084d5"
+    },
+    "docs/assets/map-attribution-map-credit-osrm-replay-fr-390.png": {
+      "source": "work/release-gates/full-22MYyr/browser-map-attribution/map-credit-osrm-replay-fr-390.png",
+      "sha256": "c1ae129f1eede88a4b26e39d41a4f57eb8b954d8f15498a782af167b40424862"
+    },
+    "docs/assets/map-attribution-map-credit-osrm-history-en-390.png": {
+      "source": "work/release-gates/full-22MYyr/browser-map-attribution/map-credit-osrm-history-en-390.png",
+      "sha256": "adcf0a5be9beaeb09eff9c606a500c3eb8fb1e79dba9f1d4945fdebfae8b60d6"
+    },
+    "docs/assets/map-attribution-browser-gps.json": {
+      "source": "work/release-gates/full-22MYyr/browser-gps/gps-browser-report.json",
+      "sha256": "2bf3be2f519d592733fb02ff1858027a0a76975f58513c8ef4613b54b58fe46b"
+    },
+    "docs/assets/map-attribution-browser-updates.json": {
+      "source": "work/release-gates/full-22MYyr/browser-updates/app-updates-verification.json",
+      "sha256": "fc21b167431a41b24f2c4bc1ef1a8649fd140c9b92a5a277fab7c94474024f42"
+    },
+    "docs/assets/map-attribution-browser-storage-access.json": {
+      "source": "work/release-gates/full-22MYyr/browser-storage-access/storage-access-browser-report.json",
+      "sha256": "87e5b70f58830183219a6115586689bb1e8978de97ec590e1ce71b032bc58698"
+    },
+    "docs/assets/map-attribution-browser-shell-coherence.json": {
+      "source": "work/release-gates/full-22MYyr/browser-shell-coherence/shell-coherence-browser-report.json",
+      "sha256": "f031763d40fa270e36042a26eec960c73f7c57b9a92a7738a11ccf58db5694c4"
+    },
+    "docs/assets/map-attribution-browser-sample-history.json": {
+      "source": "work/release-gates/full-22MYyr/browser-sample-history/sample-storage-browser-report.json",
+      "sha256": "dcbd88fb1dd25b6113210b906b1893686f28f54ce44bee4a47daea3feda01dde"
+    },
+    "docs/assets/map-attribution-browser-saved-meal-policy.json": {
+      "source": "work/release-gates/full-22MYyr/browser-saved-meal-policy/saved-meal-policy-report.json",
+      "sha256": "d24fe3f962e0ce2ad20dc83de5c7c959e207ffb608329b33d14cf84447106580"
+    },
+    "docs/assets/map-attribution-browser-road-history-integrity.json": {
+      "source": "work/release-gates/full-22MYyr/browser-road-history-integrity/road-history-integrity-browser-report.json",
+      "sha256": "e095e6ca277d039782a800f4640a422ec41e8bc31a78688afe316cf219ec3101"
+    },
+    "docs/assets/map-attribution-browser-planner-capacity.json": {
+      "source": "work/release-gates/full-22MYyr/browser-planner-capacity/planner-capacity-report.json",
+      "sha256": "3ac329d25892f7dace4ce59c83c48be3005044fea2bf50a441099243574f0b9f"
+    },
+    "docs/assets/map-attribution-browser-next-stop-context.json": {
+      "source": "work/release-gates/full-22MYyr/browser-next-stop-context/next-stop-context-browser-report.json",
+      "sha256": "9a50c9fd85117d478aabc2cd2b1e91351cb5b10f11a6d867e437539d6ac661b0"
+    },
+    "docs/assets/map-attribution-browser-installed-repair.json": {
+      "source": "work/release-gates/full-22MYyr/browser-installed-repair/installed-repair-browser-report.json",
+      "sha256": "7277b7a4893922600b4779cdcdc55ccc3540d72549a089d8ca2a5cfcbae04280"
+    },
+    "docs/assets/map-attribution-browser-meal-batch.json": {
+      "source": "work/release-gates/full-22MYyr/browser-meal-batch/meal-batch-browser-report.json",
+      "sha256": "68741b00b170c4a6ddd86dfb69ca269a383dd743c0fa4311fd0340c328e0b1fd"
+    },
+    "docs/assets/map-attribution-browser-meal-recovery.json": {
+      "source": "work/release-gates/full-22MYyr/browser-meal-recovery/meal-failure-recovery-report.json",
+      "sha256": "ac9b65b6ed3e672f85b4bd9d63c992fbc7beaff1e9227c03cb33ca63ed18d0d2"
+    },
+    "docs/assets/map-attribution-isolated-receipt.json": {
+      "source": "work/easy-clarity-next/map-attribution-implementation/receipt.json",
+      "sha256": "753b69c8b2506ddf745ca2e00c0513b4b1777b2f7f49dac09d053b08aff3be12"
+    },
+    "docs/assets/map-attribution-isolated-candidate.patch": {
+      "source": "work/easy-clarity-next/map-attribution-implementation/candidate.patch",
+      "sha256": "d5fef4a8bfbfd1e3e4b0d82b27c663b4b41b02bf159e08835635cd6d7f113972"
+    },
+    "docs/assets/map-attribution-isolated-file-hashes.json": {
+      "source": "work/easy-clarity-next/map-attribution-implementation/file-hashes.json",
+      "sha256": "650b6df0dc1b22781d6752dc034edaaeeb5f4dfdecf353f0dc570b7048502b17"
+    },
+    "docs/assets/map-attribution-isolated-CALLER-TRACE.md": {
+      "source": "work/easy-clarity-next/map-attribution-implementation/CALLER-TRACE.md",
+      "sha256": "da019f7226e82bd22431f5f5140f71b31c806ecf1de03d61fd1dd030d23abb09"
+    },
+    "docs/assets/map-attribution-isolated-red.log": {
+      "source": "work/easy-clarity-next/map-attribution-implementation/red.log",
+      "sha256": "63e5438529ab89835e99505da9299ad8d4d7e6eabc7dcbb032dd2830cc346f37"
+    },
+    "docs/assets/map-attribution-isolated-green-accepted.log": {
+      "source": "work/easy-clarity-next/map-attribution-implementation/green-accepted.log",
+      "sha256": "ae565a1cccd57b18227653e64e70004c4856ff276712393210e52bef777bb3cc"
+    },
+    "docs/assets/map-attribution-isolated-typecheck-accepted.log": {
+      "source": "work/easy-clarity-next/map-attribution-implementation/typecheck-accepted.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/assets/map-attribution-isolated-visual-verdict.json": {
+      "source": "work/easy-clarity-next/map-attribution-implementation/visual-verdict.json",
+      "sha256": "ccb03d59a4c73a7f988e40555d0fb1fc6f935ed436a49042fd31561c4572a74c"
+    },
+    "docs/assets/map-attribution-isolated-source-hygiene.log": {
+      "source": "work/easy-clarity-next/map-attribution-implementation/source-hygiene.log",
+      "sha256": "d60562abd5daa287151b2b3f7c0e5cc466f6a27e74c820a68d9eb40cecd6eb3f"
+    },
+    "docs/assets/map-attribution-historical-browser-first-failure.json": {
+      "source": "work/easy-clarity-next/map-attribution-implementation/browser-first/failure.json",
+      "sha256": "32d713fba044233194fd5fa266cfe8146b5a82590d7e9be5fd26c4aa12af94fc"
+    },
+    "docs/assets/map-attribution-historical-browser-first-failure.png": {
+      "source": "work/easy-clarity-next/map-attribution-implementation/browser-first/failure.png",
+      "sha256": "b68dad8236dd7d6fc2d2c7cc7419c4c416c0014f330fb3aafa02bb98aad7acbf"
+    },
+    "docs/assets/map-attribution-historical-browser-second-failure.json": {
+      "source": "work/easy-clarity-next/map-attribution-implementation/browser-second/failure.json",
+      "sha256": "7006a1d8a191a98cf344785c602d770a0332124f6f7f8722b938e6be8a16dd92"
+    },
+    "docs/assets/map-attribution-historical-browser-second-failure.png": {
+      "source": "work/easy-clarity-next/map-attribution-implementation/browser-second/failure.png",
+      "sha256": "5e846f5e986a222a3bb546377f792f651477ddd82daa20124c2f56f4cc19fd78"
+    },
+    "docs/assets/map-attribution-historical-browser-third-failure.json": {
+      "source": "work/easy-clarity-next/map-attribution-implementation/browser-third/failure.json",
+      "sha256": "97408371ae3155425a3a298f5ce2ba3d37048581725fbc010d7ddd2bc7a4c1b6"
+    },
+    "docs/assets/map-attribution-historical-browser-third-failure.png": {
+      "source": "work/easy-clarity-next/map-attribution-implementation/browser-third/failure.png",
+      "sha256": "8be563d0e4d586c6f70f56498113fd9d39ba715179028efb01465a8ea0fb7060"
+    },
+    "docs/assets/map-attribution-historical-browser-fourth-failure.json": {
+      "source": "work/easy-clarity-next/map-attribution-implementation/browser-fourth/failure.json",
+      "sha256": "7de86f2be314b17a26d650e843ab2b2d9eaa29b1a4c19c3415aa38ecc12633a3"
+    },
+    "docs/assets/map-attribution-historical-browser-fourth-failure.png": {
+      "source": "work/easy-clarity-next/map-attribution-implementation/browser-fourth/failure.png",
+      "sha256": "d2cd94b1338ecf85a635c3ee9b8b1e44ecbadf817256487059a5d7ff09bda53d"
+    },
+    "docs/assets/map-attribution-historical-browser-fifth-failure.json": {
+      "source": "work/easy-clarity-next/map-attribution-implementation/browser-fifth/failure.json",
+      "sha256": "a1078f98fcf8592afc4aabbef37f15c83c8ab541a2367bbea27c3f663d897f5e"
+    },
+    "docs/assets/map-attribution-historical-browser-fifth-failure.png": {
+      "source": "work/easy-clarity-next/map-attribution-implementation/browser-fifth/failure.png",
+      "sha256": "9d6a15e944d980278e692a88650df9a000a8a69d071724b918b7c5f807083c2a"
+    },
+    "docs/assets/map-attribution-baseline-defect.json": {
+      "source": "work/easy-clarity-next/map-attribution-implementation/browser-first/baseline-defect.json",
+      "sha256": "e6b872d6f157d8fdabef3328da05810ae90ba4e023de8f265ae9aaf85ec36d1d"
+    },
+    "docs/assets/map-attribution-baseline-tomtom-en-390.png": {
+      "source": "work/easy-clarity-next/map-attribution-implementation/browser-first/baseline-tomtom-en-390.png",
+      "sha256": "f311ef5be02e7732f47e196ba94a45f38b79b1b7f2a8833bd77dc580b2651d97"
+    },
+    "docs/assets/map-attribution-credit-root-red-final.log": {
+      "source": "work/map-attribution-next/red-final.log",
+      "sha256": "5de45f6eb79cd2c79e41e53e37bb4032780d3a392a40d8947d41ffe5cde8896d"
+    },
+    "docs/assets/map-attribution-credit-root-green.log": {
+      "source": "work/map-attribution-next/green.log",
+      "sha256": "0ce90807bf3e4f22d45f9b5a1553a81e06c23197f8f36a11e24b19f7112d1aac"
+    },
+    "docs/assets/map-attribution-credit-root-typecheck.log": {
+      "source": "work/map-attribution-next/typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/assets/map-attribution-credit-root-lint.log": {
+      "source": "work/map-attribution-next/lint.log",
+      "sha256": "d60562abd5daa287151b2b3f7c0e5cc466f6a27e74c820a68d9eb40cecd6eb3f"
+    },
+    "docs/assets/map-attribution-credit-root-browser.log": {
+      "source": "work/map-attribution-next/browser.log",
+      "sha256": "11b68b997cc8ac222ab77ce8af4a41e38c2b646c77ba00e05192b6447c7d19a3"
+    },
+    "docs/assets/map-attribution-credit-root-visual-root.json": {
+      "source": "work/map-attribution-next/visual-root.json",
+      "sha256": "c93db31b541ef1d163af415770841e544968a445aa4ab56654e82cf337e4b9c0"
+    },
+    "docs/assets/map-attribution-credit-root-frozen-stage.json": {
+      "source": "work/map-attribution-next/frozen-stage.json",
+      "sha256": "2c5a6f07df699b5bd40ff6e57550f5faf467b294ff614f40a294578495374adf"
+    },
+    "docs/assets/map-attribution-policy-isolated-receipt.json": {
+      "source": "work/map-policy-next/implementation/receipt.json",
+      "sha256": "c75b443728ea51b8bf1728e62cc3c3b9f376a3e8506524bc090e76df8f274c1f"
+    },
+    "docs/assets/map-attribution-policy-isolated-candidate.patch": {
+      "source": "work/map-policy-next/implementation/candidate.patch",
+      "sha256": "0b3543bdf0dd85fe650f0748acc10b9da3c21266a84ac4dbbbc2c4926783c690"
+    },
+    "docs/assets/map-attribution-policy-isolated-file-hashes.json": {
+      "source": "work/map-policy-next/implementation/file-hashes.json",
+      "sha256": "91500099359b24f425b811a094230ae4ce18ddaa8bf0606c1f94153a52d1d8ef"
+    },
+    "docs/assets/map-attribution-policy-isolated-POLICY-AND-HANDOFF.md": {
+      "source": "work/map-policy-next/implementation/POLICY-AND-HANDOFF.md",
+      "sha256": "24f4c6ae4473958d1f9a3459ddac5871d6bef04d6fe12594c3b8bcd434eefb7b"
+    },
+    "docs/assets/map-attribution-policy-isolated-red.log": {
+      "source": "work/map-policy-next/implementation/red.log",
+      "sha256": "68c5f967f3e49e98cdbf73dea2508442be9aec7a456ec1f27eaf245240ba64a8"
+    },
+    "docs/assets/map-attribution-policy-isolated-canonical-red.log": {
+      "source": "work/map-policy-next/implementation/canonical-red.log",
+      "sha256": "ee79c02cfbf715c413e3932758d7d893913a0256fb31246908af0ba473d660d5"
+    },
+    "docs/assets/map-attribution-policy-isolated-unit-final.log": {
+      "source": "work/map-policy-next/implementation/unit-final.log",
+      "sha256": "e9cf6e19ee3e14a31843c990beadc660acbd2da7aeb7b635d6cb70cda2d3fbe5"
+    },
+    "docs/assets/map-attribution-policy-isolated-typecheck-accepted.log": {
+      "source": "work/map-policy-next/implementation/typecheck-accepted.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/assets/map-attribution-policy-isolated-source-hygiene.log": {
+      "source": "work/map-policy-next/implementation/source-hygiene.log",
+      "sha256": "d60562abd5daa287151b2b3f7c0e5cc466f6a27e74c820a68d9eb40cecd6eb3f"
+    },
+    "docs/assets/map-attribution-policy-root-frozen-all.json": {
+      "source": "work/map-policy-next/root-frozen-all.json",
+      "sha256": "35f6bf8e86ce59137948408def3d29f3fad030f0648744ae24684e6188d9d198"
+    },
+    "docs/assets/map-attribution-policy-root-frozen-stage.json": {
+      "source": "work/map-policy-next/root-frozen-stage.json",
+      "sha256": "f3340c4a3887a2d24dd84e6a643eb6b3dbc2ab67ad66d1ab1403e7c854e09d7d"
+    },
+    "docs/assets/map-attribution-policy-root-visual.json": {
+      "source": "work/map-policy-next/root-visual.json",
+      "sha256": "3cb664065d57a208c48708cdcaa175d75ce77e08e22609c9d2ff96b38e78d80a"
+    },
+    "docs/assets/map-attribution-policy-root-related.log": {
+      "source": "work/map-policy-next/implementation/root-related.log",
+      "sha256": "097b46adba6d11b2be96aa2da94fdfd429a0380b4074026a73ea4625e565cd40"
+    },
+    "docs/assets/map-attribution-policy-root-typecheck.log": {
+      "source": "work/map-policy-next/implementation/root-typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/assets/map-attribution-policy-root-lint.log": {
+      "source": "work/map-policy-next/implementation/root-lint.log",
+      "sha256": "d60562abd5daa287151b2b3f7c0e5cc466f6a27e74c820a68d9eb40cecd6eb3f"
+    },
+    "docs/assets/map-attribution-policy-root-browser.log": {
+      "source": "work/map-policy-next/implementation/root-browser.log",
+      "sha256": "d058e2ae96529eb92fc34722dc253a51260d17ae0fb11ddc08e3d8b842ec512e"
+    },
+    "docs/assets/map-attribution-live-receipt.json": {
+      "source": "work/map-policy-next/live-road/receipt.json",
+      "sha256": "83a7523c68b93af8114c95a9f421bf7641cd96dd626078b38cd145d1030bac14"
+    },
+    "docs/assets/map-attribution-live-real-road-en-390.png": {
+      "source": "work/map-policy-next/live-road/real-road-en-390.png",
+      "sha256": "01bf18dd1f37cab4add0058c098e23a8ce2252258afb1e53519058c4b62937d1"
+    },
+    "docs/assets/map-attribution-live-real-road-replay-car-en-390.png": {
+      "source": "work/map-policy-next/live-road/real-road-replay-car-en-390.png",
+      "sha256": "dc6f271e48e50ea1e7e5c10931fa4fb75d11ba0813c03f66c0f77bec5aa95d15"
+    },
+    "docs/assets/map-attribution-live-check.mjs": {
+      "source": "work/map-policy-next/live-road-check.mjs",
+      "sha256": "d5c7c0d99d875bec57128537f5bbb57e567cbeb347e0ba8b4ecac8067241d074"
+    },
+    "docs/assets/map-attribution-live-check.log": {
+      "source": "work/map-policy-next/live-road-check.log",
+      "sha256": "b9b38ac01370fe1c90f6e60274e8b23d75ae533b96fc449bd4cd2ffbb8f80e6e"
+    },
+    "docs/assets/map-attribution-schedule-node-baseline.json": {
+      "source": "work/schedule-performance-next/node-baseline.json",
+      "sha256": "96b44e70ea61c031f57729babbc9aa3b7009a24821723502c3ea6347b763c989"
+    }
+  },
+  "providerBoundary": "Full gate uses actual adapters with synthetic upstream, reservation-recording double and blocked tiles. Separate one-off public Paris reference road + IGN map replay is actual road/tile delivery, not GPS/account/booking/complete-trip acceptance",
+  "manualGates": [
+    {
+      "id": "authentic-trip",
+      "roadmap": [
+        "R05",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11"
+      ],
+      "requirement": "Licensed authentic meal, stay, energy and toll evidence for a complete reviewed itinerary, including contact fallback and missing/expired rates.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "signed-phones",
+      "roadmap": [
+        "R16",
+        "R17",
+        "R18"
+      ],
+      "requirement": "Exact signed Android/iOS artifact and HTTPS origin: physical GPS/consent, notifications, fold/IME/lifecycle, offline scope and receiving-map destination/order/return.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "operations",
+      "roadmap": [
+        "R19",
+        "R20",
+        "R21",
+        "R22"
+      ],
+      "requirement": "Approved hosting, TLS, privacy, measured budgets/load, provider outage, restore and rollback acceptance.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "traveller",
+      "roadmap": [
+        "R02",
+        "R03",
+        "R24",
+        "R25"
+      ],
+      "requirement": "Uncoached supported-trip completion, correct understanding of price/booking uncertainty, accessibility and visual rights.",
+      "status": "not-accepted"
+    }
+  ],
+  "productionReady": false,
+  "productionDeployed": false
+}

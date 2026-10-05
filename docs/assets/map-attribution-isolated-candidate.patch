@@ -1,0 +1,286 @@
+diff --git a/tests/map-driving.test.mjs b/tests/map-driving.test.mjs
+--- a/tests/map-driving.test.mjs
++++ b/tests/map-driving.test.mjs
+@@ -66,3 +66,25 @@
+   map.setDrivingState({active:false});dom.flush();assert.equal(dom.container.classes.has('route-map--driving'),false);map.destroy();
+  }finally{dom.restore();}
+ });
++
++const osmSource={name:'OSRM · FOSSGIS reference server',url:'https://routing.openstreetmap.de/about.html',attribution:'© OpenStreetMap contributors · OSRM · FOSSGIS'};
++const tomtomSource={name:'TomTom Routing',url:'https://www.tomtom.com/copyright',attribution:'© TomTom'};
++test('map credits follow captured road provider, clear, and qualify sample/history/replay without inventing copyright',()=>{
++ const dom=mapDom();let language='en';
++ try{
++  const map=createRouteMap(dom.container,{getLabel:key=>({en:{mapRouteSaved:'Saved',mapRouteReplay:'Replay',mapRouteSample:'Sample',mapRouteUnknown:'Route source unconfirmed'},fr:{mapRouteSaved:'Enregistré',mapRouteReplay:'Simulation',mapRouteSample:'Fictif',mapRouteUnknown:'Source routière à confirmer'}}[language][key])});
++  const credit=()=>dom.nodes.get('[data-map-route-credit]'),text=()=>credit().children.map(n=>n.textContent).join('');
++  dom.flush();assert.equal(credit().hidden,true,'Blank map has no road provider credit');
++  const roads=[{id:'road',geometry:{type:'LineString',coordinates:[[2,48],[3,47]]}},{id:'other',geometry:{type:'LineString',coordinates:[[2,48],[3.1,47]]}}];
++  map.setRoutes(roads,'road',{source:tomtomSource,dataMode:'provider-reference'});dom.flush();assert.match(text(),/© TomTom/);assert.doesNotMatch(text(),/OpenStreetMap/);assert.equal(credit().children.find(n=>n.href)?.href,tomtomSource.url);
++  map.selectRoute('other');dom.flush();assert.match(text(),/© TomTom/);
++  map.setRoutes(roads,'road',{source:osmSource,dataMode:'provider-reference'});dom.flush();assert.match(text(),/© OpenStreetMap contributors · OSRM · FOSSGIS/);assert.equal(credit().children.find(n=>n.href)?.href,osmSource.url);
++  map.setRoutes(roads,'road',{source:{...osmSource,url:'https://project-osrm.org/',name:'OSRM · configured road service',attribution:'© OpenStreetMap contributors · OSRM'},dataMode:'provider-reference',historical:true});dom.flush();assert.match(text(),/Saved/);assert.match(text(),/OSRM/);assert.doesNotMatch(text(),/FOSSGIS/);
++  map.setRoutes(roads,'road',{source:tomtomSource,dataMode:'provider-reference',replay:true});dom.flush();assert.match(text(),/Replay.*© TomTom/);
++  language='fr';map.refreshLabels();dom.flush();assert.match(text(),/Simulation.*© TomTom/);
++  map.setRoutes(roads,'road',{source:tomtomSource,dataMode:'sample',historical:true,replay:true});dom.flush();assert.match(text(),/Fictif/);assert.doesNotMatch(text(),/TomTom|OpenStreetMap/);assert.equal(credit().children.some(n=>n.href),false);
++  for(const context of [{},{source:tomtomSource},{source:{...tomtomSource,url:'https://www.tomtom.com/copyright.evil.invalid'},dataMode:'provider-reference'},{source:{...osmSource,attribution:'© TomTom'},dataMode:'provider-reference'}]){map.setRoutes(roads,'road',context);dom.flush();assert.match(text(),/Source routière à confirmer/);assert.doesNotMatch(text(),/TomTom|OpenStreetMap/);assert.equal(credit().children.some(n=>n.href),false);}
++  map.setRoutes(roads,'road',{source:osmSource,dataMode:'provider-reference'});dom.flush();map.setActive(false);dom.flush();assert.equal(credit().hidden,true);map.setActive(true);dom.flush();assert.equal(credit().hidden,false);assert.match(text(),/OSRM/);
++  map.setRoutes([],null);dom.flush();assert.equal(credit().hidden,true);assert.equal(text(),'');assert.match(dom.container.innerHTML,/© IGN \/ Géoplateforme/);assert.doesNotMatch(dom.container.innerHTML,/Routes © OpenStreetMap/);map.destroy();assert.deepEqual(dom.container.children,[]);
++ }finally{dom.restore();}
++});
+diff --git a/tests/locations.test.mjs b/tests/locations.test.mjs
+--- a/tests/locations.test.mjs
++++ b/tests/locations.test.mjs
+@@ -323,3 +323,24 @@
+  assert.equal(saveRoadDraft({name:'New trip',snapshot:snapshot(),preferences:preferences()},store),false);
+  assert.equal(deleteRoadDraft('missing',store),false);assert.equal(store.getItem('miloroute.road-drafts.v1'),before);
+ });
++
++test('planner preserves captured route credit through fresh selection, restore, reroute, replay, clear and mode changes',async()=>{
++ const dom=plannerDom();
++ try{
++  const {createPrecisePlanner}=await import('../public/locations.mjs');
++  const {locationMessages}=await import('../public/location-i18n.mjs');
++  let source={name:'TomTom Routing',url:'https://www.tomtom.com/copyright',attribution:'© TomTom'};
++  globalThis.fetch=async(url,options)=>{const input=JSON.parse(options.body);return {ok:true,json:async()=>({status:'ready',dataMode:'provider-reference',source,fetchedAt:new Date().toISOString(),routes:[{id:'road',distanceMeters:1000,durationSeconds:600,geometry:{type:'LineString',coordinates:[input.origin.coordinates,input.destination.coordinates]}}]})};};
++  const planner=createPrecisePlanner({t:key=>locationMessages.en[key]??key,getLanguage:()=> 'en',getPreferences:()=>({maxDailyDrivingHours:6}),onBusy(){},onChange(){},onFeedback(){},onReady(){}});
++  const credit=()=>dom.ids.get('road-map').querySelector('[data-map-route-credit]'),text=()=>credit().children.map(n=>n.textContent).join('');
++  planner.setPoint('origin',{label:'Departure',coordinates:[2,48]});planner.setPoint('destination',{label:'Arrival',coordinates:[3,47]});assert.equal(await planner.plan(),'success');dom.flush();assert.match(text(),/© TomTom/);
++  const saved=planner.snapshot();planner.restore(saved);dom.flush();assert.match(text(),/Saved.*© TomTom/);planner.refresh();dom.flush();assert.match(text(),/Saved.*© TomTom/);
++  source={name:'OSRM · FOSSGIS reference server',url:'https://routing.openstreetmap.de/about.html',attribution:'© OpenStreetMap contributors · OSRM · FOSSGIS'};assert.equal(await planner.plan(),'success');dom.flush();assert.match(text(),/OSRM/);assert.doesNotMatch(text(),/Saved|TomTom/);
++  const road=planner.snapshot().result.routes[0];planner.setDrivingRoute(road,{source:{name:'TomTom Routing',url:'https://www.tomtom.com/copyright',attribution:'© TomTom'},dataMode:'provider-reference',replay:true});dom.flush();assert.match(text(),/Replay.*© TomTom/);
++  planner.setDrivingRoute({...road,id:'foreign'});dom.flush();assert.match(text(),/Route source unconfirmed/);assert.doesNotMatch(text(),/OSRM|TomTom/);
++  planner.setDrivingRoute(null);dom.flush();assert.match(text(),/OSRM/);assert.doesNotMatch(text(),/Replay|TomTom/);
++  planner.setActive(false);dom.flush();assert.equal(credit().hidden,true);planner.setActive(true);dom.flush();assert.match(text(),/OSRM/);
++  planner.refreshStops();dom.flush();assert.equal(credit().hidden,true);
++  planner.restore(saved);dom.flush();assert.match(text(),/Saved.*© TomTom/);planner.reset();dom.flush();assert.equal(credit().hidden,true);
++ }finally{dom.restore();}
++});
+diff --git a/public/location-i18n.mjs b/public/location-i18n.mjs
+--- a/public/location-i18n.mjs
++++ b/public/location-i18n.mjs
+@@ -1,5 +1,6 @@
+ export const locationMessages = {
+   en: {
++    mapRouteLabel:'Routes',mapRouteUnknown:'Route source unconfirmed',mapRouteSample:'Sample',mapRouteSaved:'Saved',mapRouteReplay:'Replay',
+     mapStopsLabel:'Planned stops',mapOpenStop:'Open stop',
+     routePlannedDrivingDay:'planned driving day',routePlannedDrivingDays:'planned driving days',routeMinimumDrivingDay:'minimum driving day',routeMinimumDrivingDays:'minimum driving days',routePlannedDaysNote:'Stay stops · timing to check',routeMinimumDaysNote:'Driving time ÷ daily limit · stops unplanned',
+     routeSearchScope:'Provider road preview only. No reservation or navigation session.',
+@@ -11,6 +12,7 @@
+     preciseNotice:'Precise location previews use provider roads. Hotel, toll and charging estimates in sample trips remain illustrative. Real contacts and reported data are identified separately.',preciseMode:'Your locations',sampleMode:'Sample trips',preciseOrigin:'Starting point',preciseDestination:'Destination',addressPlaceholder:'Street address or place',lookupAddress:'Find address',chooseLocation:'Choose the matching location',locationHelp:'IGN address search · France. Elsewhere, place a map pin; routing coverage varies.',locationPrivacy:'Address searches go to IGN. A route request sends the selected coordinates to the route provider.',locationMissing:'Choose a start and destination address or map pin.',locationChanged:'Location changed. Compare again to refresh the route.',locationNotFound:'No matching address. Add the town or place a map pin.',locationBusy:'The provider is busy. Wait a moment and try again.',locationUnavailable:'Address search unavailable. Place a map pin.',locationDisabled:'This development provider is disabled on this server.',locationSearching:'Finding matching addresses…',locationConfirmed:'Location selected',manualCoordinates:'Coordinates entered by you',mapPin:'Map pin placed by you',chooseStartPin:'Place start pin',chooseEndPin:'Place destination pin',precision:'Provider route preview',precisionIntro:'Make the journey yours.',precisionText:'Choose exact locations. See the actual road shape and compare estimated driving time.',compareRoutes:'Compare road routes',routeSearching:'Finding roads between your places',routeSearchNote:'Checking a provider route. Traffic, tolls, stays and charging prices are not confirmed.',routeUnavailable:'The route provider could not return a road route. Your locations are kept; try again.',routeNoRoute:'No car route was found within 1 km of both points. Check the pins and road access.',routeDisclosure:'Road preview from OSRM / OpenStreetMap. Driving time is an estimate without live traffic. Toll, stay and charging costs are unconfirmed.',routeOption:'Road option',routeRecommended:'Shortest estimated driving time',routeDetails:'Your road, with room to pause',routeDriving:'estimated driving',routeDistance:'road distance',routeUnknownCosts:'Trip cost unconfirmed',routeDays:'suggested driving days',routeDayNote:'A pace estimate from driving time only. Rest stops, meals, check-in and charging can extend the journey.',routeUnplanned:'Stops and overnight bookings still need confirmation. Your daily limit guides this preview, not a verified stop itinerary.',routeSnapped:'The road route joins nearby accessible road points. Check the start and destination entrance.',routeMapBlank:'Choose your start and destination to draw the journey.',providerFresh:'Provider response',routeSaved:'Saved road preview · recheck before travelling',savedRoadRouting:'Online Open sends trip points to the routing provider to refresh roads.',routeRecheckFailed:'Saved road preview opened. It could not be rechecked; no current traffic, prices or charger availability is confirmed.',directoryTitle:'Real places, ready to call',directoryNote:'A small verified contact directory, not recommendations along this precise route. Confirm location, dates, total cost and requirements directly.',providerPhoto:'Photo from the property',photoUnavailable:'Property photo unavailable',brandNote:'Names and logos identify listed operators. They do not confirm availability or imply partnership.',chargingNearby:'Charging near a chosen point',chargingAtOrigin:'Near start',chargingAtDestination:'Near destination',findCharging:'Find charging points',chargingDisclosure:'Selected coordinates are sent to ODRÉ. Exact-ID occupancy reports are shown only when no older than 3 minutes; availability can change. Tariffs and road access are unconfirmed. Distance is straight-line.',chargingLoading:'Checking published charging points…',chargingUnavailable:'Charging-point data is unavailable. Check the operator directly.',chargingEmpty:'No published charging point was returned in this area.',chargingCoverage:'This discovery feed covers mainland France.',chargingSelectPoint:'Choose a location first, then look up nearby charging points.',chargingReported:'Reported update',chargingStatic:'Published infrastructure',chargingUnknown:'Station availability & tariff unconfirmed',chargingTruncated:'A bounded subset is shown; this is not every station in the area.',chargingPoint:'charging points',chargingStale:'Cached infrastructure data. The provider could not refresh it.',sampleModeNote:'Sample hotel, toll and charging estimates stay in their own example itineraries.',noPhoto:'Official site',routeReady:'Route preview ready',mapLabel:'Provider road map',mapZoomIn:'Zoom in',mapZoomOut:'Zoom out',mapFit:'Fit route',mapPickOrigin:'Choose start on map',mapPickDestination:'Choose destination on map',mapReady:'Map tiles displayed',mapLoading:'Loading provider map…',mapUnavailable:'Some map tiles are unavailable. Pins and route remain visible.',mapKeyboardHint:'Use arrow keys to pan. Use + and − to zoom.',lookup:'Look up',manualLatitudeLongitude:'Latitude, longitude',motionPause:'Pause mascot motion',motionResume:'Allow mascot motion',photoCredit:'Property image',sampleNavigation:'Review sample stays',readyForReal:'Precise locations. A calmer journey.',heroCta:'Plan my journey',heroCtaNote:'Addresses and map pins.',saving:'Saved',energyOperators:'Listed energy operators',foodOperators:'Listed food operators',chargingUnknownTime:'Update time unconfirmed'
+   },
+   fr: {
++    mapRouteLabel:'Tracés',mapRouteUnknown:'Source routière à confirmer',mapRouteSample:'Fictif',mapRouteSaved:'Enregistré',mapRouteReplay:'Simulation',
+     mapStopsLabel:'Étapes prévues',mapOpenStop:'Voir l’étape',
+     routePlannedDrivingDay:'jour de conduite prévu',routePlannedDrivingDays:'jours de conduite prévus',routeMinimumDrivingDay:'jour de conduite au minimum',routeMinimumDrivingDays:'jours de conduite au minimum',routePlannedDaysNote:'Séjours prévus · horaires à vérifier',routeMinimumDaysNote:'Conduite ÷ limite quotidienne · étapes à prévoir',
+     routeSearchScope:'Aperçu routier fournisseur uniquement. Aucune réservation ni session de navigation.',
+diff --git a/public/app-shell.css b/public/app-shell.css
+--- a/public/app-shell.css
++++ b/public/app-shell.css
+@@ -158,3 +158,11 @@
+ /* Persistence feedback belongs inside the modal top layer, above its blurred backdrop. */
+ #save-status{display:flex;align-items:flex-start;gap:8px;margin-top:12px;font-size:.875rem;line-height:1.5;color:var(--ink)}
+ #save-status [data-icon]{flex:0 0 18px}#save-status .icon{width:18px;height:18px;color:var(--orange)}#save-status [data-i18n]{min-width:0}
++
++/* Captured road credits stay separate from the base-map credit and clear of phone overlays. */
++[data-map-route-credit]:not([hidden]){display:block}
++@media(max-width:800px){
++ body[data-route-ready=true][data-view=planner]:not([data-driving=true]):has(#trip-sheet.sheet-collapsed) .route-map__attribution,
++ body[data-route-ready=true][data-view=planner]:not([data-driving=true]):has(#trip-sheet:not(.sheet-collapsed)) .route-map__attribution{top:calc(var(--map-search-bottom,253px) + 4px);bottom:auto;left:12px;right:70px;max-width:none;font-size:10px;white-space:normal;overflow-wrap:anywhere}
++ body[data-driving=true][data-view=planner] .map-stage #road-map.route-map .route-map__attribution{top:var(--map-driving-credit-top,210px);bottom:auto;left:12px;right:70px;max-width:none;font-size:10px;white-space:normal;overflow-wrap:anywhere}
++}
+diff --git a/public/driving-ui.mjs b/public/driving-ui.mjs
+--- a/public/driving-ui.mjs
++++ b/public/driving-ui.mjs
+@@ -56,7 +56,7 @@
+   if(!route?.guidance||route.guidance.status!=='ready'){onFeedback(t('driveMissing'));return false;}
+   if(!Number.isFinite(stamp)||Date.now()-stamp>900000||stamp>Date.now()+2000){onFeedback(t('driveOld'));return false;}
+   stop(false);try{snapshot=structuredClone(selected);simulated=preview;session=createDrivingSession(route,{simulated,waypointLabels:(snapshot.stops??[]).map(stop=>humanPlaceLabel(stop.point.label))});if(simulated){const spacing=Math.min(100,Math.max(15,route.distanceMeters/18000)),interval=Math.max(1000,Math.ceil(spacing*1000/25));replayDelay=interval/6;replay=createRouteReplay(route,{spacingMeters:spacing,startTime:Date.now(),intervalMs:interval});}}catch{session=null;onFeedback(t('driveMissing'));return false;}
+-  state=session.snapshot();routeKey=fingerprint(selected);paused=false;error='';follow=true;tilted=false;lastFix=null;stopOffset=0;autoReroutes=0;lastReroute=-Infinity;document.body.dataset.driving='true';const toast=document.getElementById('toast');if(toast)toast.hidden=true;container.hidden=false;onMapRoute(route);render();const version=generation;
++  state=session.snapshot();routeKey=fingerprint(selected);paused=false;error='';follow=true;tilted=false;lastFix=null;stopOffset=0;autoReroutes=0;lastReroute=-Infinity;document.body.dataset.driving='true';const toast=document.getElementById('toast');if(toast)toast.hidden=true;container.hidden=false;onMapRoute(route,{source:selected.result.source,dataMode:selected.result.dataMode,replay:simulated});render();const version=generation;
+   if(simulated){accept(replay[replayIndex++],version);startReplay();}else watch(version);
+   ageTimer=setInterval(()=>{if(session)render();},1000);return true;
+  }
+@@ -68,7 +68,7 @@
+   const now=Date.now();if(now-lastReroute<(manual?5000:30000))return;if(!manual&&autoReroutes>=MAX_AUTO_REROUTES){error='driveRecheckLimit';render();return;}lastReroute=now;if(!manual)autoReroutes++;
+   const version=generation,controller=new AbortController();let expired=false;const deadline=setTimeout(()=>{expired=true;controller.abort();},20000);rerouteController=controller;rerouteBusy=true;silence();render();
+   const completed=stopOffset+(state.currentStep?.legIndex??0),remaining=(snapshot.stops??[]).slice(completed),destination=snapshot.destination;
+-  try{const response=await fetch('/api/route',{method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,body:JSON.stringify({origin:{label:t('currentLocation'),coordinates:lastFix.coordinates},destination:{label:destination.label,coordinates:destination.coordinates},...(remaining.length?{waypoints:remaining.map(stop=>({label:stop.point.label,coordinates:stop.point.coordinates}))}:{})})});const result=await response.json();if(version!==generation||controller.signal.aborted||!session)return;const route=result.routes?.filter(route=>route.guidance?.status==='ready').sort((a,b)=>a.durationSeconds-b.durationSeconds)[0];if(!response.ok||result.status!=='ready'||!route||remaining.length&&route.legs?.length!==remaining.length+1)throw new Error('route');const next=createDrivingSession(route,{simulated:false,waypointLabels:remaining.map(stop=>humanPlaceLabel(stop.point.label))});session=next;stopOffset=completed;error='';state=session.snapshot();onMapRoute(route);accept(lastFix,version);}catch{if(version===generation&&(!controller.signal.aborted||expired)&&state?.offRoute){error='driveRerouteFailed';render();}}finally{clearTimeout(deadline);if(rerouteController===controller){rerouteController=null;rerouteBusy=false;render();}}
++  try{const response=await fetch('/api/route',{method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,body:JSON.stringify({origin:{label:t('currentLocation'),coordinates:lastFix.coordinates},destination:{label:destination.label,coordinates:destination.coordinates},...(remaining.length?{waypoints:remaining.map(stop=>({label:stop.point.label,coordinates:stop.point.coordinates}))}:{})})});const result=await response.json();if(version!==generation||controller.signal.aborted||!session)return;const route=result.routes?.filter(route=>route.guidance?.status==='ready').sort((a,b)=>a.durationSeconds-b.durationSeconds)[0];if(!response.ok||result.status!=='ready'||!route||remaining.length&&route.legs?.length!==remaining.length+1)throw new Error('route');const next=createDrivingSession(route,{simulated:false,waypointLabels:remaining.map(stop=>humanPlaceLabel(stop.point.label))});session=next;stopOffset=completed;error='';state=session.snapshot();onMapRoute(route,{source:result.source,dataMode:result.dataMode});accept(lastFix,version);}catch{if(version===generation&&(!controller.signal.aborted||expired)&&state?.offRoute){error='driveRerouteFailed';render();}}finally{clearTimeout(deadline);if(rerouteController===controller){rerouteController=null;rerouteBusy=false;render();}}
+  }
+  container.addEventListener('click',event=>{const button=event.target instanceof Element?event.target.closest('button'):null;if(!(button instanceof HTMLButtonElement))return;if(button.hasAttribute('data-drive-stop'))stop();else if(button.hasAttribute('data-drive-pause'))pause();else if(button.hasAttribute('data-drive-resume'))resume();else if(button.hasAttribute('data-drive-continue')){const leg=state?.waypoint?.legIndex;state=session?.continueWaypoint();generation++;render();if(simulated&&!paused){while(replay[replayIndex]?.legIndex===leg)replayIndex++;startReplay();}else if(!paused)watch(generation);}else if(button.hasAttribute('data-drive-reroute')){error='';void reroute(true);}else if(button.hasAttribute('data-drive-follow')){follow=true;onMapFocus();map();render();}else if(button.hasAttribute('data-drive-view')){tilted=!tilted;map();render();}else if(button.hasAttribute('data-drive-voice')){voice=!voice;if(voice)speak(state?.nextStep??state?.currentStep);else silence();render();}});
+  window.addEventListener('miloroute-location',event=>{const detail=/** @type {CustomEvent} */(event).detail;if(!nativeId||detail?.watchId!==nativeId||paused||!session||simulated)return;if(detail.error){fail(detail.error.code,generation);return;}const p=detail.position;if(p)accept({coordinates:[p.longitude,p.latitude],accuracyMeters:p.accuracy,timestamp:p.timestamp,headingDegrees:p.heading??null,speedMetersPerSecond:p.speed??null,simulated:false},generation);});
+diff --git a/public/locations.mjs b/public/locations.mjs
+--- a/public/locations.mjs
++++ b/public/locations.mjs
+@@ -157,17 +157,17 @@
+       if(waypoints.length&&(JSON.stringify(data.waypoints)!==JSON.stringify(waypoints)||data.routes.some(route=>!Array.isArray(route.legs)||route.legs.length!==waypoints.length+1||route.legs.some(leg=>!Number.isFinite(leg.distanceMeters)||leg.distanceMeters<0||!Number.isFinite(leg.durationSeconds)||leg.durationSeconds<0))))throw new Error('route-waypoints');
+       if(tripStopsFingerprint(stops)!==tripStopsFingerprint(getStops()))return 'cancelled';
+       result=data;restoredUnverified=false;selectedId=data.routes.some(route=>route.id===preferredId)?preferredId:[...data.routes].sort((a,b)=>a.durationSeconds-b.durationSeconds)[0].id;
+-      map.setRoutes(data.routes,selectedId);render();if(preferredId&&!data.routes.some(route=>route.id===preferredId))onFeedback(t('routeChangedSinceSave'));onReady('route');return 'success';
++      map.setRoutes(data.routes,selectedId,{source:data.source,dataMode:data.dataMode});render();if(preferredId&&!data.routes.some(route=>route.id===preferredId))onFeedback(t('routeChangedSinceSave'));onReady('route');return 'success';
+     } catch {if(requestGeneration===generation&&!requestController.signal.aborted)onFeedback(t('routeUnavailable'));return requestController.signal.aborted?'cancelled':'failed';}
+     finally {if(controller===requestController){controller=null;onBusy(false,'');}}
+   }
+   function snapshot() {return result&&chosenRoute()?{origin:structuredClone(points.origin),destination:structuredClone(points.destination),result:structuredClone(result),selectedRouteId:selectedId,stops:normalizeTripStops(getStops()),historical:restoredUnverified}:null;}
+-  function restore(draft,{fromFreshMemory=false}={}) {if(!validPoint(draft.origin)||!validPoint(draft.destination))throw new Error('draft');setPoint('origin',draft.origin);setPoint('destination',draft.destination);if(draft.result?.routes?.length){result=structuredClone(draft.result);restoredUnverified=!(fromFreshMemory&&freshMemoryRoad(draft,getStops()));selectedId=draft.selectedRouteId;map.setRoutes(result.routes,selectedId);render();}}
++  function restore(draft,{fromFreshMemory=false}={}) {if(!validPoint(draft.origin)||!validPoint(draft.destination))throw new Error('draft');setPoint('origin',draft.origin);setPoint('destination',draft.destination);if(draft.result?.routes?.length){result=structuredClone(draft.result);restoredUnverified=!(fromFreshMemory&&freshMemoryRoad(draft,getStops()));selectedId=draft.selectedRouteId;map.setRoutes(result.routes,selectedId,{source:result.source,dataMode:result.dataMode,historical:restoredUnverified});render();}}
+   function swap() {
+     for(const key of ['origin','destination'])lookups[key]?.abort();
+     stopPicking();[points.origin,points.destination]=[points.destination,points.origin];
+     for(const key of ['origin','destination']){inputs[key].value=points[key]?.label??'';lists[key].replaceChildren();lists[key].hidden=true;renderPoint(key);}
+     invalidate();map.setPoints(points.origin,points.destination);onFeedback('');
+   }
+-  return {isRateLimited:()=>retryUntil>Date.now(),focusStop:(id,options={})=>map.focusStop(id,options),clearStopSelection:()=>map.clearStopSelection(),setDiscoveries:(items,options)=>map.setDiscoveries(items,options),focusDiscovery:(id,options={})=>map.focusDiscovery(id,options),setDrivingState:value=>map.setDrivingState(value),focusDriving:()=>map.focusDriving(),setDrivingRoute:route=>{map.setRoutes(route?[route]:result?.routes??[],route?.id??selectedId);},refreshStops:({invalidateRoad=true}={})=>{if(invalidateRoad)invalidate();map.setStops(plannedStopMapPoints(getStops()));if(!invalidateRoad)render();},setActive:active=>{if(!active)stopPicking();map.setActive(active);},swap,focusUserLocation:(point,accuracyMeters)=>map.focusUserLocation(point,accuracyMeters),setUserLocation:(point,accuracyMeters)=>map.setUserLocation(point,accuracyMeters),plan,render,snapshot,restore,getPoint:key=>points[key]?structuredClone(points[key]):null,setPoint,refresh:({fit=true}={})=>{renderPoint('origin');renderPoint('destination');render();map.refreshLabels();if(fit)map.fit();},cancel:()=>{generation++;controller?.abort();},reset:()=>{stopPicking();map.setUserLocation(null);for(const key of ['origin','destination']){lookups[key]?.abort();points[key]=null;/** @type {HTMLInputElement} */(inputs[key]).value='';lists[key].hidden=true;renderPoint(key);}invalidate();map.setPoints(null,null);},fit:()=>map.fit()};
++  return {isRateLimited:()=>retryUntil>Date.now(),focusStop:(id,options={})=>map.focusStop(id,options),clearStopSelection:()=>map.clearStopSelection(),setDiscoveries:(items,options)=>map.setDiscoveries(items,options),focusDiscovery:(id,options={})=>map.focusDiscovery(id,options),setDrivingState:value=>map.setDrivingState(value),focusDriving:()=>map.focusDriving(),setDrivingRoute:(route,context={})=>{map.setRoutes(route?[route]:result?.routes??[],route?.id??selectedId,route?context:{source:result?.source,dataMode:result?.dataMode,historical:restoredUnverified});},refreshStops:({invalidateRoad=true}={})=>{if(invalidateRoad)invalidate();map.setStops(plannedStopMapPoints(getStops()));if(!invalidateRoad)render();},setActive:active=>{if(!active)stopPicking();map.setActive(active);},swap,focusUserLocation:(point,accuracyMeters)=>map.focusUserLocation(point,accuracyMeters),setUserLocation:(point,accuracyMeters)=>map.setUserLocation(point,accuracyMeters),plan,render,snapshot,restore,getPoint:key=>points[key]?structuredClone(points[key]):null,setPoint,refresh:({fit=true}={})=>{renderPoint('origin');renderPoint('destination');render();map.refreshLabels();if(fit)map.fit();},cancel:()=>{generation++;controller?.abort();},reset:()=>{stopPicking();map.setUserLocation(null);for(const key of ['origin','destination']){lookups[key]?.abort();points[key]=null;/** @type {HTMLInputElement} */(inputs[key]).value='';lists[key].hidden=true;renderPoint(key);}invalidate();map.setPoints(null,null);},fit:()=>map.fit()};
+ }
+diff --git a/public/map.mjs b/public/map.mjs
+--- a/public/map.mjs
++++ b/public/map.mjs
+@@ -260,6 +260,7 @@
+  */
+ export function createRouteMap(container, options = {}) {
+   const labels = {
++    mapRouteLabel:'Routes',mapRouteUnknown:'Route source unconfirmed',mapRouteSample:'Sample',mapRouteSaved:'Saved',mapRouteReplay:'Replay',
+     mapStopsLabel:'Trip stops',mapOpenStop:'Open stop',
+     discoveryMapLabel:'Reported places',discoveryGroupTitle:'Reported places',discoveryGroupNote:'From this search · access and availability unconfirmed.',discoveryFuelGroup:'fuel stations · view options',discoveryChargingGroup:'charging stations · view options',discoveryFoodGroup:'food places · view options',discoveryZoomGroup:'Zoom to these places',close:'Close',
+     mapLabel: 'Road map. Drag to pan. Use the buttons to zoom.', mapZoomIn: 'Zoom in', mapZoomOut: 'Zoom out', mapFit: 'Fit route',
+@@ -270,7 +271,8 @@
+   };
+   const label = key => options.getLabel?.(key) || labels[key] || key;
+   container.classList.add('route-map');
+-  container.innerHTML = '<div class="route-map__viewport" tabindex="0" role="group"><div class="route-map__tiles" aria-hidden="true"></div><svg class="route-map__lines" aria-hidden="true"></svg><div class="route-map__crosshair" aria-hidden="true">+</div></div><div class="route-map__controls"><button type="button" data-map="in">+</button><button type="button" data-map="out">−</button><button type="button" data-map="fit">⌖</button></div><p class="route-map__status" aria-live="polite"></p><p class="route-map__coordinates"></p><div class="route-map__attribution"><a href="https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_PLAN-IGN" target="_blank" rel="noopener noreferrer">© IGN / Géoplateforme</a><span> · </span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">Routes © OpenStreetMap contributors</a></div>';
++  container.innerHTML = '<div class="route-map__viewport" tabindex="0" role="group"><div class="route-map__tiles" aria-hidden="true"></div><svg class="route-map__lines" aria-hidden="true"></svg><div class="route-map__crosshair" aria-hidden="true">+</div></div><div class="route-map__controls"><button type="button" data-map="in">+</button><button type="button" data-map="out">−</button><button type="button" data-map="fit">⌖</button></div><p class="route-map__status" aria-live="polite"></p><p class="route-map__coordinates"></p><div class="route-map__attribution"><a href="https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_PLAN-IGN" target="_blank" rel="noopener noreferrer">© IGN / Géoplateforme</a><span data-map-route-credit hidden></span></div>';
++  const routeCredit = /** @type {HTMLElement} */ (container.querySelector('[data-map-route-credit]'));
+   const retrievalDate = document.createElement('span');
+   retrievalDate.textContent = ` · Plan IGN · ${new Date().toISOString().slice(0, 10)}`;
+   retrievalDate.title = 'Map tile retrieval date, not the map data update date';
+@@ -301,6 +303,7 @@
+   let userAccuracy = null;
+   /** @type {Route[]} */ let routes = [];
+   let selectedId = '';
++  /** @type {{source?:{url?:string,attribution?:string},dataMode?:string,historical?:boolean,replay?:boolean}} */ let routeContext = {};
+   let center = project([2.35, 46.6]);
+   let zoom = 5;
+   /** @type {'origin'|'destination'|null} */ let pickTarget = null;
+@@ -543,9 +546,36 @@
+       else if(!node.hidden&&!node.disabled){pendingDiscoveryFocus=null;node.focus({preventScroll:true});}
+     }
+   }
++  // Credits describe the captured geometry source, including saved geometry. They
++  // grant no supplier rights and say nothing about traffic or current availability.
++  function renderRouteCredit() {
++    routeCredit.replaceChildren();routeCredit.hidden=!active||!routes.length;
++    if(routeCredit.hidden)return;
++    const context=routeContext,source=context.source;
++    const sample=['sample','demo'].includes(context.dataMode);
++    const providers={
++      'https://www.tomtom.com/copyright':'© TomTom',
++      'https://routing.openstreetmap.de/about.html':'© OpenStreetMap contributors · OSRM · FOSSGIS',
++      'https://project-osrm.org/':'© OpenStreetMap contributors · OSRM'
++    };
++    const known=!sample&&context.dataMode==='provider-reference'&&source&&providers[source.url]===source.attribution;
++    const prefix=document.createElement('span');
++    const scope=[sample?label('mapRouteSample'):null,context.historical?label('mapRouteSaved'):null,context.replay?label('mapRouteReplay'):null].filter(Boolean);
++    prefix.textContent=` · ${label('mapRouteLabel')}${scope.length?` · ${scope.join(' · ')}`:''} · `;
++    routeCredit.append(prefix);
++    if(known){const link=document.createElement('a');link.href=source.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=source.attribution;routeCredit.append(link);}
++    else if(!sample){const note=document.createElement('span');note.textContent=label('mapRouteUnknown');routeCredit.append(note);}
++    // Sample has no supplier attribution to borrow from a previous road.
++    else prefix.textContent=prefix.textContent.replace(/ · $/,'');
++  }
+   function render() {
+     frame = 0;
+     if (destroyed) return;
++    renderRouteCredit();
++    if(driving.active){
++      const instruction=document.querySelector?.('.drive-top')?.getBoundingClientRect();
++      if(instruction?.height)container.style?.setProperty?.('--map-driving-credit-top',`${Math.ceil(instruction.bottom-viewport.getBoundingClientRect().top+8)}px`);
++    }
+     const viewportWidth=Math.max(1,viewport.clientWidth),viewportHeight=Math.max(1,viewport.clientHeight);
+     const perspective=driving.active&&driving.follow&&driving.tilted;
+     const camera=driving.active?drivingMapFrame(viewportWidth,viewportHeight,perspective):{width:viewportWidth,height:viewportHeight,left:0,top:0};
+@@ -808,7 +838,7 @@
+     },
+     setPoints(from, to) { origin = from && validCoordinates(from.coordinates) ? from : null; destination = to && validCoordinates(to.coordinates) ? to : null; fit(); },
+     setStops(points) {stops=normalizeMapStops(points);syncStops();fit();},focusStop,clearStopSelection,
+-    setRoutes(nextRoutes, selected) { routes = Array.isArray(nextRoutes) ? nextRoutes : []; selectedId = selected || routes[0]?.id || ''; fit(); },
++    setRoutes(nextRoutes, selected, context={}) { routes = Array.isArray(nextRoutes) ? nextRoutes : []; selectedId = selected || routes[0]?.id || ''; routeContext=structuredClone(context??{});renderRouteCredit();fit(); },
+     focusUserLocation(point,accuracyMeters=null) {
+       if(!point||!validCoordinates(point.coordinates))return;
+       userLocation=point;userAccuracy=Number.isFinite(accuracyMeters)&&accuracyMeters>=0?accuracyMeters:null;
+diff --git a/public/app.js b/public/app.js
+--- a/public/app.js
++++ b/public/app.js
+@@ -966,7 +966,7 @@
+     for(const id of ['use-location','map-locate']){/** @type {HTMLButtonElement} */(element(id)).disabled=busy;element(id).setAttribute('aria-busy',String(busy));}
+   },onReminderBusy:busy=>{breakReminder?.setBusy(busy);for(const id of ['native-reminder','native-clear-reminder']){/** @type {HTMLButtonElement} */(element(id)).disabled=busy;element(id).setAttribute('aria-busy',String(busy));}}});
+   breakReminder=createBreakReminder({dialog:/** @type {HTMLDialogElement} */(element('break-reminder-dialog')),getLanguage:()=>language,canSchedule:()=>mobile.canScheduleReminder(),schedule:payload=>mobile.scheduleLocalNotification(payload)});
+-  driving=createDrivingController({container:element('driving-ui'),t,getLanguage:()=>language,getSnapshot:()=>planningMode==='precise'?precisePlanner.snapshot():null,onMapState:value=>precisePlanner.setDrivingState(value),onMapRoute:route=>precisePlanner.setDrivingRoute(route),onMapFocus:()=>precisePlanner.focusDriving(),onFeedback:toast});
++  driving=createDrivingController({container:element('driving-ui'),t,getLanguage:()=>language,getSnapshot:()=>planningMode==='precise'?precisePlanner.snapshot():null,onMapState:value=>precisePlanner.setDrivingState(value),onMapRoute:(route,context)=>precisePlanner.setDrivingRoute(route,context),onMapFocus:()=>precisePlanner.focusDriving(),onFeedback:toast});
+   renderAlerts(mobile.listNotifications());
+   for(const id of ['use-location','map-locate'])element(id).addEventListener('click',()=>{void mobile.locate(id==='map-locate'?'map':'origin');});
+   // A typed address, new pin or swap supersedes a pending device location.
+diff --git a/scripts/map-attribution-browser-check.mjs b/scripts/map-attribution-browser-check.mjs
+new file mode 100644
+--- /dev/null
++++ b/scripts/map-attribution-browser-check.mjs
+@@ -0,0 +1,59 @@
++/** TEST ONLY: actual routing adapters with synthetic upstream payloads. No real supplier/account/GPS/booking. */
++import assert from 'node:assert/strict';
++import {mkdir,readFile,writeFile} from 'node:fs/promises';
++import {createHash} from 'node:crypto';
++import path from 'node:path';
++import {createApp} from '../server/app.mjs';
++import {createGeographyProvider} from '../server/geography.mjs';
++import {showWholeItinerary} from './browser-navigation.mjs';
++const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright');
++const output=path.resolve(process.env.QA_OUTPUT_DIR??'work/qa-map-attribution');await mkdir(output,{recursive:true});
++const files=['public/map.mjs','public/locations.mjs','public/location-i18n.mjs','public/driving-ui.mjs','public/app.js','public/app-shell.css','scripts/map-attribution-browser-check.mjs'];
++const hashes=async()=>Object.fromEntries(await Promise.all(files.map(async file=>[file,createHash('sha256').update(await readFile(file)).digest('hex')])));const sourceHashes=await hashes();
++const origin={label:'TEST ONLY — Avenue de la Bourdonnais, Paris',coordinates:[2.3,48.856]},destination={label:'TEST ONLY — Esplanade des Invalides, Paris',coordinates:[2.308,48.86]};
++let provider='tomtom',failed=false,rerouteReply=null;const upstream=[],reservations=[],requests=[],checks=[],screenshots=[],errors=[];
++const pass=name=>{checks.push({name,result:'pass'});console.log('PASS '+name);};
++function adapter(name,input={origin,destination}){
++ const env=name==='tomtom'?{TRIP_ROUTING_PROVIDER:'tomtom',TRIP_TOMTOM_ROUTING_ENABLED:'true',TRIP_TOMTOM_KEY:'TEST_ONLY_NOT_A_REAL_ACCOUNT'}:{};
++ return createGeographyProvider({env,lanes:{route:{active:false,lastStart:-Infinity},geocode:{active:false,lastStart:-Infinity}},budget:{reserve:async name=>{reservations.push(name);return true;}},fetchImpl:async raw=>{
++  const url=new URL(raw);
++  if(url.hostname==='data.geopf.fr'){const point=url.searchParams.get('q')?.includes('Bourdonnais')?origin:destination;return Response.json({type:'FeatureCollection',features:[{type:'Feature',geometry:{type:'Point',coordinates:point.coordinates},properties:{label:point.label,type:'housenumber'}}]});}
++  const a=input.origin.coordinates,b=input.destination.coordinates,radians=Math.PI/180,meters=Math.round(6371008.8*2*Math.asin(Math.sqrt(Math.sin((b[1]-a[1])*radians/2)**2+Math.cos(a[1]*radians)*Math.cos(b[1]*radians)*Math.sin((b[0]-a[0])*radians/2)**2))),seconds=Math.ceil(meters/5),point=coordinates=>({longitude:coordinates[0],latitude:coordinates[1]});upstream.push({provider:name,pathname:url.pathname,departAt:url.searchParams.get('departAt'),traffic:url.searchParams.get('traffic')});
++  if(name==='tomtom'){assert.equal(url.hostname,'api.tomtom.com');return Response.json({routes:[{summary:{lengthInMeters:meters,travelTimeInSeconds:seconds,trafficDelayInSeconds:10,noTrafficTravelTimeInSeconds:seconds-10},legs:[{summary:{lengthInMeters:meters,travelTimeInSeconds:seconds},points:[a,b].map(point)}],guidance:{instructions:[{maneuver:'DEPART',point:point(a),pointIndex:0,routeOffsetInMeters:0,travelTimeInSeconds:0,street:'TEST ONLY departure'},{maneuver:'ARRIVE',point:point(b),pointIndex:1,routeOffsetInMeters:meters,travelTimeInSeconds:seconds,street:'TEST ONLY arrival'}]}}]});}
++  assert.ok(url.pathname.includes('/route/v1/'));const step=(type,coordinates,distance,duration)=>({name:'TEST ONLY street',distance,duration,geometry:{type:'LineString',coordinates},maneuver:{type,location:coordinates[0],bearing_before:90,bearing_after:90}});
++  return Response.json({code:'Ok',routes:[{distance:meters,duration:seconds,geometry:{type:'LineString',coordinates:[a,b]},legs:[{distance:meters,duration:seconds,steps:[step('depart',[a,b],meters,seconds),step('arrive',[b,b],0,0)]}]}]});
++ }});
++}
++const geographyProvider={geocode:async(q,options)=>adapter('osrm').geocode(q,options),route:async(input,options)=>{requests.push({provider,input:structuredClone(input)});return failed?{status:'unavailable',routes:[],source:{},dataMode:'provider-reference'}:adapter(provider,input).route(input,options);},capabilities:()=>({routing:'test-only'})};
++const server=createApp({env:{},apiLimit:1000,geographyProvider,fuelProvider:{query:async()=>({status:'no-data',stations:[]})},chargingProvider:{query:async()=>({status:'no-data',stations:[]})}});await new Promise(resolve=>server.listen(0,'127.0.0.1',()=>resolve(undefined)));const base=`http://127.0.0.1:${(/** @type {import('node:net').AddressInfo} */(server.address())).port}`;
++const browser=await chromium.launch({headless:true,executablePath:process.env.QA_CHROMIUM_EXECUTABLE_PATH||undefined});
++let context=/** @type {any} */({});
++let page=/** @type {any} */({});
++async function setup(baseline=false){
++ context=await browser.newContext({viewport:{width:1440,height:1000},hasTouch:true,reducedMotion:'reduce'});page=await context.newPage();page.setDefaultTimeout(15000);page.on('pageerror',e=>errors.push(e.message));
++ await context.route('**/*',async r=>{const url=new URL(r.request().url());if(url.origin!==base)return r.abort();if(baseline&&url.pathname==='/map.mjs')return r.fulfill({contentType:'text/javascript',body:await readFile(process.env.QA_BASELINE_MAP,'utf8')});return r.continue();});
++ await context.addInitScript(()=>{window['testOnlyMapGPS']={current:0,watches:[],clears:[]};Object.defineProperty(navigator,'geolocation',{configurable:true,value:{getCurrentPosition(){window['testOnlyMapGPS'].current++;},watchPosition(success,error){const watches=window['testOnlyMapGPS'].watches;watches.push({success,error});return watches.length;},clearWatch(id){window['testOnlyMapGPS'].clears.push(id);}}});});
++ await page.goto(base);await page.locator('#traveller-profile-button svg').waitFor();if(await page.locator('html').getAttribute('lang')!=='en')await page.click('#language-switch');await page.click('[data-trip-interface-mode="customize"]');
++ for(const [which,point]of Object.entries({origin,destination})){await page.fill(`#location-${which}`,point.label);await page.click(`[data-lookup-point="${which}"]`);await page.locator(`#${which}-matches .location-match`).first().click();await page.waitForTimeout(125);}
++}
++async function compare(){const ready=page.waitForResponse(r=>new URL(r.url()).pathname==='/api/route');await page.click('.plan-submit');const road=await(await ready).json();await page.locator('[data-road-id]').waitFor();assert.equal(road.status,'ready');assert.equal(road.routes[0].guidance.status,'ready');return road;}
++const text=()=>page.locator('.route-map__attribution').innerText();
++async function capture(name){await page.locator('#toast').waitFor({state:'hidden'});await page.screenshot({path:path.join(output,name)});screenshots.push(name);}
++try{
++ if(process.env.QA_BASELINE_MAP){await setup(true);const road=await compare();assert.equal(road.source.attribution,'© TomTom');const observed=await text();assert.match(observed,/Routes © OpenStreetMap contributors/);assert.doesNotMatch(observed,/© TomTom/);await page.setViewportSize({width:390,height:844});await page.locator('#sheet-toggle').evaluate(n=>{if(n.getAttribute('aria-expanded')==='true')n.click();});await capture('baseline-tomtom-en-390.png');await writeFile(path.join(output,'baseline-defect.json'),JSON.stringify({status:'expected-defect',actualAdapterSource:road.source,mapCredit:observed,realSupplierCalls:0},null,2)+'\n');await context.close();}
++ await setup();let road=await compare();assert.equal(await page.locator('[data-map-route-credit] a').getAttribute('href'),road.source.url);assert.match(await text(),/© TomTom/);assert.doesNotMatch(await text(),/OpenStreetMap/);pass('Actual TomTom adapter source replaces guessed OSM route copyright');
++ for(const name of ['tomtom','osrm']){
++  provider=name;if(name==='osrm')road=await compare();assert.equal(await page.locator('[data-map-route-credit] a').getAttribute('href'),road.source.url);assert.ok((await text()).includes(road.source.attribution));
++  for(const language of ['en','fr']){if(await page.locator('html').getAttribute('lang')!==language)await page.locator('#language-switch').evaluate(n=>n.click());for(const width of [320,390]){await page.setViewportSize({width,height:844});await page.locator('#sheet-toggle').evaluate(n=>{if(n.getAttribute('aria-expanded')==='true')n.click();});await page.waitForTimeout(150);const bounds=await page.locator('.route-map__attribution').evaluate(n=>{const r=n.getBoundingClientRect();return {x:r.x,right:r.right,bottom:r.bottom,scroll:n.scrollWidth,width:n.clientWidth};});assert.ok(bounds.x>=0&&bounds.right<=width+1&&bounds.bottom<=844&&bounds.scroll<=bounds.width,'credit fits screen');assert.equal(await page.locator('[data-map-route-credit] a').evaluate(n=>{return Array.from(n.getClientRects()).length>0&&Array.from(n.getClientRects()).every(r=>{return [Math.min(5,r.width/2),r.width/2,Math.max(r.width-5,r.width/2)].every(x=>{const hit=document.elementFromPoint(r.x+x,r.y+r.height/2);return n===hit||n.contains(hit);});});}),true,'credit link is readable and hit-testable');assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await capture(`map-credit-${name}-${language}-${width}.png`);await page.click('#sheet-toggle');await page.waitForTimeout(200);assert.equal(await page.locator('[data-map-route-credit] a').isVisible(),true,'captured credit anchor is visible');assert.equal(await page.locator('[data-map-route-credit] a').evaluate(n=>Array.from(n.getClientRects()).length>0&&Array.from(n.getClientRects()).every(r=>{return [Math.min(5,r.width/2),r.width/2,Math.max(r.width-5,r.width/2)].every(x=>{const hit=document.elementFromPoint(r.x+x,r.y+r.height/2);return n===hit||n.contains(hit);});})),true,'expanded normal credit remains reachable');await capture(`map-credit-${name}-${language}-${width}-expanded.png`);}}
++  if(name==='tomtom'){await page.setViewportSize({width:1440,height:1000});await page.locator('#sheet-toggle').evaluate(n=>{if(n.getAttribute('aria-expanded')==='false')n.click();});}
++ }
++ pass('Actual adapter switch retains exact OSRM/FOSSGIS attribution/link; EN/FR320/390 credit fits and links are reachable');
++ if(await page.locator('html').getAttribute('lang')!=='en')await page.locator('#language-switch').evaluate(n=>n.click());await page.setViewportSize({width:1440,height:1000});await page.click('#navigate-route');await showWholeItinerary(page);const disclosure=page.locator('[data-driving-preview]').locator('xpath=ancestor::details[1]');await disclosure.locator('summary').click();await page.click('[data-driving-preview]');await page.locator('.route-map__car').waitFor();assert.match(await text(),/Replay.*© OpenStreetMap contributors · OSRM · FOSSGIS/);await page.setViewportSize({width:390,height:844});for(const language of ['en','fr']){if(await page.locator('html').getAttribute('lang')!==language)await page.locator('#language-switch').evaluate(n=>n.click());for(const width of [320,390]){await page.setViewportSize({width,height:844});await page.waitForTimeout(150);assert.equal(await page.locator('[data-map-route-credit] a').isVisible(),true,'captured credit anchor is visible');assert.equal(await page.locator('[data-map-route-credit] a').evaluate(n=>Array.from(n.getClientRects()).length>0&&Array.from(n.getClientRects()).every(r=>{return [Math.min(5,r.width/2),r.width/2,Math.max(r.width-5,r.width/2)].every(x=>{const hit=document.elementFromPoint(r.x+x,r.y+r.height/2);return n===hit||n.contains(hit);});})),true,'replay credit remains reachable');await capture(`map-credit-osrm-replay-${language}-${width}.png`);}}if(await page.locator('html').getAttribute('lang')!=='en')await page.locator('#language-switch').evaluate(n=>n.click());assert.deepEqual(await page.evaluate(()=>({current:window['testOnlyMapGPS'].current,watch:window['testOnlyMapGPS'].watches.length})),{current:0,watch:0});await page.click('[data-drive-stop]');assert.doesNotMatch(await text(),/Replay/);assert.match(await text(),/OSRM/);pass('Actual app secondary replay uses captured OSRM credit and scope, stopping restores chosen road; no GPS');
++ await page.setViewportSize({width:1440,height:1000});await page.click('#save-road');await page.fill('#trip-name','TEST ONLY saved copyright');await page.click('#save-form button[type="submit"]');await page.locator('#save-dialog').waitFor({state:'hidden'});await page.click('[data-view="saved"]');failed=true;await page.locator('[data-open-road]').first().click();await page.locator('.saved-road-warning').waitFor();assert.match(await text(),/Saved.*© OpenStreetMap contributors · OSRM · FOSSGIS/);await page.setViewportSize({width:390,height:844});await page.locator('#sheet-toggle').evaluate(n=>{if(n.getAttribute('aria-expanded')==='true')n.click();});await capture('map-credit-osrm-history-en-390.png');pass('Actual save/open failed recheck retains historical captured source without fresh/provider rights claim');failed=false;
++ // Foreground live controller is tested directly, never added to the product UI.
++ // Its geolocation API is replaced before load. This checks changed provider metadata on reroute.
++ const beforeGPS=await page.evaluate(()=>window['testOnlyMapGPS'].watches.length);await page.evaluate(async snapshot=>{const {createDrivingController}=await import(('/driving-ui.mjs').toString());const container=document.createElement('div');container.style.cssText='position:fixed;z-index:9000;top:0;left:0;width:390px;height:100vh';document.body.append(container);window['testOnlyControllerContainer']=container;window['testOnlyCredits']=[];window['testOnlyController']=createDrivingController({container,t:key=>key,getLanguage:()=> 'en',getSnapshot:()=>snapshot,onMapState(){},onMapRoute:(route,context)=>window['testOnlyCredits'].push({id:route?.id??null,context}),onMapFocus(){},onFeedback(){}});window['testOnlyController'].start({simulated:false});}, {origin,destination,selectedRouteId:road.routes[0].id,result:road,stops:[]});
++ assert.equal(await page.evaluate(()=>window['testOnlyMapGPS'].watches.length),beforeGPS+1);provider='tomtom';await page.evaluate(()=>{window['testOnlyMapGPS'].watches.at(-1).success({coords:{longitude:2.3,latitude:48.860,accuracy:5,heading:90,speed:0},timestamp:Date.now()});});const rerouted=page.waitForResponse(r=>new URL(r.url()).pathname==='/api/route');await page.locator('[data-drive-reroute]:visible').click();rerouteReply=await(await rerouted).json();assert.equal(rerouteReply.status,'ready',JSON.stringify(rerouteReply));assert.equal(rerouteReply.routes[0].guidance.status,'ready');await page.waitForFunction(()=>window['testOnlyCredits'].some(value=>value.context?.source?.attribution==='© TomTom'));const sequence=await page.evaluate(()=>window['testOnlyCredits']);assert.ok(sequence.some(v=>v.context?.source?.attribution?.includes('OSRM')&&v.context.replay===false));assert.equal(sequence.at(-1).context.source.url,'https://www.tomtom.com/copyright');assert.equal(sequence.at(-1).context.dataMode,'provider-reference');await page.evaluate(()=>{window['testOnlyController'].stop(false);window['testOnlyControllerContainer'].remove();});assert.equal((await page.evaluate(()=>window['testOnlyCredits'])).at(-1).id,null);pass('Actual driving controller start/reroute/stop passes captured new TomTom source after OSRM; one synthetic GPS watch, no real GPS');
++ await page.setViewportSize({width:1440,height:1000});await page.locator('#reset-form').click();assert.equal(await page.locator('[data-map-route-credit]').isHidden(),true);assert.doesNotMatch(await text(),/OSRM|TomTom|OpenStreetMap/);assert.match(await text(),/© IGN \/ Géoplateforme/);pass('Actual Reset clears road credit and preserves approved IGN base-map attribution');
++ assert.deepEqual(errors,[]);assert.deepEqual(await hashes(),sourceHashes);await writeFile(path.join(output,'map-attribution-report.json'),JSON.stringify({status:'pass',checks,screenshots,sourceHashes,sourceHashesAfter:await hashes(),upstream,reservations,reservationDouble:'Records supplier reservation intent only; no durable quota/storage acceptance',routeRequests:requests.length,gps:{syntheticWatchCalls:1,realGPS:0,currentPosition:await page.evaluate(()=>window['testOnlyMapGPS'].current)},realSupplierCalls:0,errors,scope:'Synthetic upstream through actual adapters; no rights, paid API, production, native map or real GPS acceptance'},null,2)+'\n');
++}catch(error){await writeFile(path.join(output,'failure.json'),JSON.stringify({status:'fail',message:error.message,stack:error.stack,checks,sourceHashes,screenshots,errors,upstream,reservations,requests,rerouteReply},null,2)+'\n');if(page)await page.screenshot({path:path.join(output,'failure.png')}).catch(()=>{});throw error;}finally{await context?.close();await browser.close();await new Promise(resolve=>server.close(()=>resolve(undefined)));}

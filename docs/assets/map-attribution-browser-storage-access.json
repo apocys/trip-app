@@ -1,0 +1,110 @@
+{
+  "status": "pass",
+  "checkedAt": "2026-10-05T03:26:25.061Z",
+  "testOnly": true,
+  "baseline": false,
+  "scope": "Actual served EN/FR 320/390 phone planner with synthetic roads and storage faults. Worker installation is blocked in this suite; the separate update suite owns installed-worker behavior.",
+  "checks": [
+    {
+      "name": "getter · en phone planner",
+      "result": "pass",
+      "evidence": "Denied storage still allows actual addresses, road/map pins and current-plan editing; failed Save stays open with its name and an inline accessible warning inside the dialog."
+    },
+    {
+      "name": "getter · fr phone planner",
+      "result": "pass",
+      "evidence": "Denied storage still allows actual addresses, road/map pins and current-plan editing; failed Save stays open with its name and an inline accessible warning inside the dialog."
+    },
+    {
+      "name": "getItem · en phone planner",
+      "result": "pass",
+      "evidence": "Denied storage still allows actual addresses, road/map pins and current-plan editing; failed Save stays open with its name and an inline accessible warning inside the dialog."
+    },
+    {
+      "name": "getItem · fr phone planner",
+      "result": "pass",
+      "evidence": "Denied storage still allows actual addresses, road/map pins and current-plan editing; failed Save stays open with its name and an inline accessible warning inside the dialog."
+    },
+    {
+      "name": "setItem · en phone planner",
+      "result": "pass",
+      "evidence": "Denied storage still allows actual addresses, road/map pins and current-plan editing; failed Save stays open with its name and an inline accessible warning inside the dialog."
+    },
+    {
+      "name": "setItem · fr phone planner",
+      "result": "pass",
+      "evidence": "Denied storage still allows actual addresses, road/map pins and current-plan editing; failed Save stays open with its name and an inline accessible warning inside the dialog."
+    },
+    {
+      "name": "removeItem · en phone planner",
+      "result": "pass",
+      "evidence": "Failed Clear keeps the retained road and gives a truthful partial-failure message."
+    },
+    {
+      "name": "removeItem · fr phone planner",
+      "result": "pass",
+      "evidence": "Failed Clear keeps the retained road and gives a truthful partial-failure message."
+    },
+    {
+      "name": "Partial Clear · en",
+      "result": "pass",
+      "evidence": "Sample writes fail while road removal succeeds: saved road disappears, current historical plan remains, and feedback reports partial failure rather than success."
+    },
+    {
+      "name": "normal · en phone planner",
+      "result": "pass",
+      "evidence": "Actual save, reload and reopen retain a historical road."
+    },
+    {
+      "name": "Partial Clear · fr",
+      "result": "pass",
+      "evidence": "Sample writes fail while road removal succeeds: saved road disappears, current historical plan remains, and feedback reports partial failure rather than success."
+    },
+    {
+      "name": "normal · fr phone planner",
+      "result": "pass",
+      "evidence": "Actual save, reload and reopen retain a historical road."
+    },
+    {
+      "name": "Scope and source stability",
+      "result": "pass",
+      "evidence": "Injected storage failures only; original production bytes unchanged, no GPS acquisition, external suppliers, booking or receiving-map launch."
+    }
+  ],
+  "sourceHashes": {
+    "public/route-drafts.mjs": "12d556163ca925bd6fcd3e5b5a9478d04af925439bf28477cbcc7a1ae213e93a",
+    "public/app.js": "e7117abdb19fac15eaf8f989790bac40512bc4a6eb0b004aafbbb3628a0422a1",
+    "public/index.html": "ffca8743befa9a8b0638c0478f44d7c660230a9a0dc03d7281387a521032030b",
+    "public/sw.js": "6e2759a627f0bfb689c3b87060adc5af5d13cd9fee4a57fbeaf7bc02035d77d1",
+    "public/i18n.mjs": "139bfdf9b238c0f68d5fdd96b73902bc107f684842c90aca38b91b703f6227f7",
+    "public/app-shell.css": "b8bff2740413ff4f60192eb7780dd9a4034e3b859faae01b0f1e1fd21c601bcc",
+    "scripts/storage-access-browser-check.mjs": "39c91528b51726cd551814086bfd1c5ba2b911256a660d906705bbd183b9798c",
+    "scripts/fixtures/navigation-phone.mjs": "f5275a001da4d0fbc40e0b90cbf56577e79a19db4e41b06baaf5a6d3bf2d1448"
+  },
+  "verifiedSourceHashes": {
+    "public/route-drafts.mjs": "12d556163ca925bd6fcd3e5b5a9478d04af925439bf28477cbcc7a1ae213e93a",
+    "public/app.js": "e7117abdb19fac15eaf8f989790bac40512bc4a6eb0b004aafbbb3628a0422a1",
+    "public/index.html": "ffca8743befa9a8b0638c0478f44d7c660230a9a0dc03d7281387a521032030b",
+    "public/sw.js": "6e2759a627f0bfb689c3b87060adc5af5d13cd9fee4a57fbeaf7bc02035d77d1",
+    "public/i18n.mjs": "139bfdf9b238c0f68d5fdd96b73902bc107f684842c90aca38b91b703f6227f7",
+    "public/app-shell.css": "b8bff2740413ff4f60192eb7780dd9a4034e3b859faae01b0f1e1fd21c601bcc",
+    "scripts/storage-access-browser-check.mjs": "39c91528b51726cd551814086bfd1c5ba2b911256a660d906705bbd183b9798c",
+    "scripts/fixtures/navigation-phone.mjs": "f5275a001da4d0fbc40e0b90cbf56577e79a19db4e41b06baaf5a6d3bf2d1448"
+  },
+  "screenshots": [
+    "storage-getter-en.png",
+    "storage-getter-fr.png",
+    "storage-getItem-en.png",
+    "storage-getItem-fr.png",
+    "storage-setItem-en.png",
+    "storage-setItem-fr.png",
+    "storage-removeItem-en.png",
+    "storage-removeItem-fr.png"
+  ],
+  "errors": [],
+  "calls": {
+    "geocode": 20,
+    "roads": 12,
+    "reverse": 0
+  }
+}
