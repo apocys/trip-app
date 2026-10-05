@@ -966,7 +966,7 @@ function initializeMobileExperience() {
     for(const id of ['use-location','map-locate']){/** @type {HTMLButtonElement} */(element(id)).disabled=busy;element(id).setAttribute('aria-busy',String(busy));}
   },onReminderBusy:busy=>{breakReminder?.setBusy(busy);for(const id of ['native-reminder','native-clear-reminder']){/** @type {HTMLButtonElement} */(element(id)).disabled=busy;element(id).setAttribute('aria-busy',String(busy));}}});
   breakReminder=createBreakReminder({dialog:/** @type {HTMLDialogElement} */(element('break-reminder-dialog')),getLanguage:()=>language,canSchedule:()=>mobile.canScheduleReminder(),schedule:payload=>mobile.scheduleLocalNotification(payload)});
-  driving=createDrivingController({container:element('driving-ui'),t,getLanguage:()=>language,getSnapshot:()=>planningMode==='precise'?precisePlanner.snapshot():null,onMapState:value=>precisePlanner.setDrivingState(value),onMapRoute:route=>precisePlanner.setDrivingRoute(route),onMapFocus:()=>precisePlanner.focusDriving(),onFeedback:toast});
+  driving=createDrivingController({container:element('driving-ui'),t,getLanguage:()=>language,getSnapshot:()=>planningMode==='precise'?precisePlanner.snapshot():null,onMapState:value=>precisePlanner.setDrivingState(value),onMapRoute:(route,context)=>precisePlanner.setDrivingRoute(route,context),onMapFocus:()=>precisePlanner.focusDriving(),onFeedback:toast});
   renderAlerts(mobile.listNotifications());
   for(const id of ['use-location','map-locate'])element(id).addEventListener('click',()=>{void mobile.locate(id==='map-locate'?'map':'origin');});
   // A typed address, new pin or swap supersedes a pending device location.

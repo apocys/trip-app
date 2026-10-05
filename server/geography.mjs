@@ -8,7 +8,7 @@ import { normalizeOsrmGuidance, normalizeTomtomGuidance } from './guidance.mjs';
 export const GEOCODE_ENDPOINT = 'https://data.geopf.fr/geocodage/search';
 export const REVERSE_ENDPOINT = 'https://data.geopf.fr/geocodage/reverse';
 export const TOMTOM_ROUTE_ENDPOINT = 'https://api.tomtom.com/routing/1/calculateRoute/';
-export const TOMTOM_ROUTE_SOURCE = Object.freeze({ name: 'TomTom Routing', url: 'https://www.tomtom.com/copyright', attribution: '© TomTom', termsUrl: 'https://docs.tomtom.com/legal/terms-and-conditions' });
+export const TOMTOM_ROUTE_SOURCE = Object.freeze({ name: 'TomTom Routing', url: 'https://www.tomtom.com/legal/copyrights/', attribution: '© TomTom', termsUrl: 'https://docs.tomtom.com/legal/terms-and-conditions' });
 export const ROUTE_ENDPOINT = 'https://routing.openstreetmap.de/routed-car/route/v1/driving/';
 export const GEOCODE_SOURCE = Object.freeze({ name: 'IGN Géoplateforme · BAN / BD TOPO', url: 'https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/geocodage/', attribution: 'IGN · Base Adresse Nationale · BD TOPO' });
 export const ROUTE_SOURCE = Object.freeze({ name: 'OSRM · FOSSGIS reference server', url: 'https://routing.openstreetmap.de/about.html', attribution: '© OpenStreetMap contributors · OSRM · FOSSGIS', fixMapUrl: 'https://www.openstreetmap.org/fixthemap' });

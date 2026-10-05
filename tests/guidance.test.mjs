@@ -111,7 +111,7 @@ test('TomTom malformed, reversed, partial, unsupported or unlocated guidance fai
 test('TomTom route provider requests coded guidance inside existing operator flag and budget gates',async()=>{
  let upstream,reserves=0;const env={TRIP_ROUTING_PROVIDER:'tomtom',TRIP_TOMTOM_KEY:'fixture_only_not_a_real_key',TRIP_TOMTOM_ROUTING_ENABLED:'true'};
  const geo=createGeographyProvider({env,enabled:true,lanes:lanes(),budget:{reserve:async name=>{assert.equal(name,'routing');reserves++;return true;}},fetchImpl:async value=>{upstream=new URL(value);return Response.json({routes:[tomtomRoute()]});}});
- const result=await geo.route(request);assert.equal(result.status,'ready');assert.equal(result.routes[0].guidance.status,'ready');assert.equal(upstream.searchParams.get('instructionsType'),'coded');assert.equal(reserves,1);
+ const result=await geo.route(request);assert.equal(result.status,'ready');assert.equal(result.source.url,'https://www.tomtom.com/legal/copyrights/');assert.equal(result.routes[0].guidance.status,'ready');assert.equal(upstream.searchParams.get('instructionsType'),'coded');assert.equal(reserves,1);
  assert.ok(!JSON.stringify(result).includes(env.TRIP_TOMTOM_KEY));
 });
 

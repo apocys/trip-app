@@ -66,3 +66,46 @@ test('driving rejects malformed fix positions and unknown heading does not imply
   map.setDrivingState({active:false});dom.flush();assert.equal(dom.container.classes.has('route-map--driving'),false);map.destroy();
  }finally{dom.restore();}
 });
+
+const osmSource={name:'OSRM · FOSSGIS reference server',url:'https://routing.openstreetmap.de/about.html',attribution:'© OpenStreetMap contributors · OSRM · FOSSGIS'};
+const tomtomSource={name:'TomTom Routing',url:'https://www.tomtom.com/copyright',attribution:'© TomTom'};
+test('map credits follow captured road provider, clear, and qualify sample/history/replay without inventing copyright',()=>{
+ const dom=mapDom();let language='en';
+ try{
+  const map=createRouteMap(dom.container,{getLabel:key=>({en:{mapRouteSaved:'Saved',mapRouteReplay:'Replay',mapRouteSample:'Sample',mapRouteUnknown:'Route source unconfirmed'},fr:{mapRouteSaved:'Enregistré',mapRouteReplay:'Simulation',mapRouteSample:'Fictif',mapRouteUnknown:'Source routière à confirmer'}}[language][key])});
+  const credit=()=>dom.nodes.get('[data-map-route-credit]'),text=()=>credit().children.map(n=>n.textContent).join('');
+  dom.flush();assert.equal(credit().hidden,true,'Blank map has no road provider credit');
+  const roads=[{id:'road',geometry:{type:'LineString',coordinates:[[2,48],[3,47]]}},{id:'other',geometry:{type:'LineString',coordinates:[[2,48],[3.1,47]]}}];
+  map.setRoutes(roads,'road',{source:tomtomSource,dataMode:'provider-reference'});dom.flush();assert.match(text(),/© TomTom/);assert.doesNotMatch(text(),/OpenStreetMap/);assert.equal(credit().children.find(n=>n.href)?.href,'https://www.tomtom.com/legal/copyrights/');const capturedLink=credit().children.find(n=>n.href);map.fit();dom.flush();assert.equal(credit().children.find(n=>n.href),capturedLink,'Map redraw must preserve the focused source link');
+  map.selectRoute('other');dom.flush();assert.match(text(),/© TomTom/);
+  map.setRoutes(roads,'road',{source:osmSource,dataMode:'provider-reference'});dom.flush();assert.match(text(),/© OpenStreetMap contributors · OSRM · FOSSGIS/);assert.equal(credit().children.find(n=>n.href)?.href,osmSource.url);
+  map.setRoutes(roads,'road',{source:{...osmSource,url:'https://project-osrm.org/',name:'OSRM · configured road service',attribution:'© OpenStreetMap contributors · OSRM'},dataMode:'provider-reference',historical:true});dom.flush();assert.match(text(),/Saved/);assert.match(text(),/OSRM/);assert.doesNotMatch(text(),/FOSSGIS/);
+  map.setRoutes(roads,'road',{source:tomtomSource,dataMode:'provider-reference',replay:true});dom.flush();assert.match(text(),/Replay.*© TomTom/);
+  language='fr';map.refreshLabels();dom.flush();assert.match(text(),/Simulation.*© TomTom/);
+  map.setRoutes(roads,'road',{source:tomtomSource,dataMode:'sample',historical:true,replay:true});dom.flush();assert.match(text(),/Fictif/);assert.doesNotMatch(text(),/TomTom|OpenStreetMap/);assert.equal(credit().children.some(n=>n.href),false);
+  for(const context of [{},{source:{},dataMode:'provider-reference'},{source:{url:tomtomSource.url},dataMode:'provider-reference'},{source:tomtomSource},{source:{...tomtomSource,url:'https://www.tomtom.com/copyright.evil.invalid'},dataMode:'provider-reference'},{source:{...osmSource,attribution:'© TomTom'},dataMode:'provider-reference'}]){map.setRoutes(roads,'road',context);dom.flush();assert.match(text(),/Source routière à confirmer/);assert.doesNotMatch(text(),/TomTom|OpenStreetMap/);assert.equal(credit().children.some(n=>n.href),false);}
+  map.setRoutes(roads,'road',{source:osmSource,dataMode:'provider-reference'});dom.flush();map.setActive(false);dom.flush();assert.equal(credit().hidden,true);map.setActive(true);dom.flush();assert.equal(credit().hidden,false);assert.match(text(),/OSRM/);
+  map.setRoutes([],null);dom.flush();assert.equal(credit().hidden,true);assert.equal(text(),'');assert.match(dom.container.innerHTML,/© IGN \/ Géoplateforme/);assert.doesNotMatch(dom.container.innerHTML,/Routes © OpenStreetMap/);map.destroy();assert.deepEqual(dom.container.children,[]);
+ }finally{dom.restore();}
+});
+
+test('incomplete route metadata cannot create a provider attribution link',()=>{
+ const dom=mapDom();
+ try{const map=createRouteMap(dom.container);map.setRoutes([{id:'road',geometry:{type:'LineString',coordinates:[[2,48],[3,47]]}}],'road',{source:{},dataMode:'provider-reference'});dom.flush();const credit=dom.nodes.get('[data-map-route-credit]');assert.equal(credit.children.some(node=>Object.hasOwn(node,'href')),false);assert.match(credit.children.map(node=>node.textContent).join(''),/Route source unconfirmed/);map.destroy();}finally{dom.restore();}
+});
+
+test('captured OSRM fix-map metadata renders a separate safe link without borrowing authority',()=>{
+ const dom=mapDom();let lang='en';
+ try{
+  const map=createRouteMap(dom.container,{getLabel:key=>key==='mapRouteFix'?(lang==='en'?'Fix map':'Corriger la carte'):undefined});
+  const roads=[{id:'road',geometry:{type:'LineString',coordinates:[[2,48],[3,47]]}}],fix='https://www.openstreetmap.org/fixthemap',credit=()=>dom.nodes.get('[data-map-route-credit]'),links=()=>credit().children.filter(n=>n.href),source=()=>links().find(n=>n.dataset.mapRouteSource!==undefined),repair=()=>links().find(n=>n.dataset.mapRouteFix!==undefined);
+  map.setRoutes(roads,'road',{source:{...osmSource,fixMapUrl:fix},dataMode:'provider-reference'});dom.flush();assert.equal(links().length,2);assert.equal(source().href,osmSource.url);assert.equal(repair().href,fix);assert.equal(repair().textContent,'Fix map');const original=links();map.fit();dom.flush();assert.deepEqual(links(),original,'Both focused links survive unchanged map redraw');
+  lang='fr';map.refreshLabels();dom.flush();assert.equal(repair().textContent,'Corriger la carte');assert.equal(source().textContent,osmSource.attribution);
+  map.setRoutes(roads,'road',{source:{...osmSource,fixMapUrl:fix},dataMode:'provider-reference',historical:true});dom.flush();assert.equal(repair().href,fix);
+  for(const sourceValue of [osmSource,{...osmSource,fixMapUrl:'http://www.openstreetmap.org/fixthemap'},{...osmSource,fixMapUrl:'https://www.openstreetmap.org/fixthemap?next=evil'},{...osmSource,fixMapUrl:'https://www.openstreetmap.org.evil.invalid/fixthemap'},{...osmSource,fixMapUrl:'javascript:alert(1)'},{...tomtomSource,fixMapUrl:fix},{url:osmSource.url,fixMapUrl:fix,attribution:'© TomTom'}]){map.setRoutes(roads,'road',{source:sourceValue,dataMode:'provider-reference',historical:true});dom.flush();assert.equal(repair(),undefined,'No guessed/unsafe or different-provider correction link');}
+  for(const dataMode of ['sample','demo','unknown']){map.setRoutes(roads,'road',{source:{...osmSource,fixMapUrl:fix},dataMode});dom.flush();assert.equal(repair(),undefined);}
+  map.setRoutes([],null);dom.flush();assert.equal(credit().hidden,true);assert.equal(links().length,0);map.destroy();
+ }finally{dom.restore();}
+});
+
+test('fresh canonical and legacy stored TomTom display safe copyright without changing captured source',()=>{const dom=mapDom();try{const map=createRouteMap(dom.container),roads=[{id:'road',geometry:{type:'LineString',coordinates:[[2,48],[3,47]]}}];for(const url of ['https://www.tomtom.com/legal/copyrights/','https://www.tomtom.com/copyright']){const context={source:{url,attribution:'© TomTom',fixMapUrl:'https://www.openstreetmap.org/fixthemap'},dataMode:'provider-reference',historical:url.endsWith('/copyright')},before=structuredClone(context);map.setRoutes(roads,'road',context);dom.flush();const links=dom.nodes.get('[data-map-route-credit]').children.filter(n=>n.href);assert.equal(links.length,1);assert.equal(links[0].href,'https://www.tomtom.com/legal/copyrights/');assert.equal(links[0].textContent,'© TomTom');assert.deepEqual(context,before);}for(const source of [{url:'https://www.tomtom.com/legal/copyrights/.evil.invalid',attribution:'© TomTom'},{url:'https://www.tomtom.com.evil.invalid/legal/copyrights/',attribution:'© TomTom'},{url:'https://www.tomtom.com/legal/copyrights/'}]){map.setRoutes(roads,'road',{source,dataMode:'provider-reference'});dom.flush();assert.equal(dom.nodes.get('[data-map-route-credit]').children.some(n=>n.href),false);}map.destroy();}finally{dom.restore();}});

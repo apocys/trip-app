@@ -323,3 +323,24 @@ test('oversized unreadable history cannot be replaced by save or delete',()=>{
  assert.equal(saveRoadDraft({name:'New trip',snapshot:snapshot(),preferences:preferences()},store),false);
  assert.equal(deleteRoadDraft('missing',store),false);assert.equal(store.getItem('miloroute.road-drafts.v1'),before);
 });
+
+test('planner preserves captured route credit through fresh selection, restore, reroute, replay, clear and mode changes',async()=>{
+ const dom=plannerDom();
+ try{
+  const {createPrecisePlanner}=await import('../public/locations.mjs');
+  const {locationMessages}=await import('../public/location-i18n.mjs');
+  let source={name:'TomTom Routing',url:'https://www.tomtom.com/copyright',attribution:'© TomTom'};
+  globalThis.fetch=async(url,options)=>{const input=JSON.parse(options.body);return {ok:true,json:async()=>({status:'ready',dataMode:'provider-reference',source,fetchedAt:new Date().toISOString(),routes:[{id:'road',distanceMeters:1000,durationSeconds:600,geometry:{type:'LineString',coordinates:[input.origin.coordinates,input.destination.coordinates]}}]})};};
+  const planner=createPrecisePlanner({t:key=>locationMessages.en[key]??key,getLanguage:()=> 'en',getPreferences:()=>({maxDailyDrivingHours:6}),onBusy(){},onChange(){},onFeedback(){},onReady(){}});
+  const credit=()=>dom.ids.get('road-map').querySelector('[data-map-route-credit]'),text=()=>credit().children.map(n=>n.textContent).join('');
+  planner.setPoint('origin',{label:'Departure',coordinates:[2,48]});planner.setPoint('destination',{label:'Arrival',coordinates:[3,47]});assert.equal(await planner.plan(),'success');dom.flush();assert.match(text(),/© TomTom/);
+  const saved=planner.snapshot();planner.restore(saved);dom.flush();assert.match(text(),/Saved.*© TomTom/);planner.refresh();dom.flush();assert.match(text(),/Saved.*© TomTom/);
+  source={name:'OSRM · FOSSGIS reference server',url:'https://routing.openstreetmap.de/about.html',attribution:'© OpenStreetMap contributors · OSRM · FOSSGIS'};assert.equal(await planner.plan(),'success');dom.flush();assert.match(text(),/OSRM/);assert.doesNotMatch(text(),/Saved|TomTom/);
+  const road=planner.snapshot().result.routes[0];planner.setDrivingRoute(road,{source:{name:'TomTom Routing',url:'https://www.tomtom.com/copyright',attribution:'© TomTom'},dataMode:'provider-reference',replay:true});dom.flush();assert.match(text(),/Replay.*© TomTom/);
+  planner.setDrivingRoute({...road,id:'foreign'});dom.flush();assert.match(text(),/Route source unconfirmed/);assert.doesNotMatch(text(),/OSRM|TomTom/);
+  planner.setDrivingRoute(null);dom.flush();assert.match(text(),/OSRM/);assert.doesNotMatch(text(),/Replay|TomTom/);
+  planner.setActive(false);dom.flush();assert.equal(credit().hidden,true);planner.setActive(true);dom.flush();assert.match(text(),/OSRM/);
+  planner.refreshStops();dom.flush();assert.equal(credit().hidden,true);
+  planner.restore(saved);dom.flush();assert.match(text(),/Saved.*© TomTom/);planner.reset();dom.flush();assert.equal(credit().hidden,true);
+ }finally{dom.restore();}
+});

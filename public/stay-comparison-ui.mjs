@@ -8,7 +8,7 @@ import {hydrateMilo,setMiloState,releaseMilo} from './motion.mjs';
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const coordinateText=/^[+-]?\d{1,3}(?:[.,]\d+)?\s*(?:,|;)\s*[+-]?\d{1,3}(?:[.,]\d+)?$/;
 const fresh=(value,now)=>typeof value==='string'&&Number.isFinite(Date.parse(value))&&now>=Date.parse(value)&&now-Date.parse(value)<900000;
-const roadSourceValid=result=>result?.providerMode==='reference'&&result.source?.url==='https://routing.openstreetmap.de/about.html'||result?.providerMode==='configured'&&['https://project-osrm.org/','https://www.tomtom.com/copyright'].includes(result.source?.url);
+const roadSourceValid=result=>result?.providerMode==='reference'&&result.source?.url==='https://routing.openstreetmap.de/about.html'||result?.providerMode==='configured'&&['https://project-osrm.org/','https://www.tomtom.com/legal/copyrights/','https://www.tomtom.com/copyright'].includes(result.source?.url);
 const emptyStop={id:'validation',kind:'stay',reservation:'planned',checkin:null,checkout:null,phone:null,sourceUrl:null,party:null};
 const pointKey=point=>JSON.stringify(point?.coordinates);
 const timedIntent=value=>{try{return normalizeMealIntent(value);}catch{return null;}};

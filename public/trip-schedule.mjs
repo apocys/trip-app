@@ -7,7 +7,7 @@ export const SCHEDULE_TIME_ZONES = Object.freeze(['Europe/Paris', 'Europe/Madrid
 export function tripRoadTimingBasis(snapshot) {
   const result=snapshot?.result,route=result?.routes?.find(row=>row.id===snapshot?.selectedRouteId);
   if(!route||result.status!=='ready'||result.dataMode!=='provider-reference')return 'unknown';
-  if(result.source?.url==='https://www.tomtom.com/copyright'&&result.routingProvider==='tomtom'&&result.traffic==='provider-estimate'&&route.traffic?.status==='provider-estimate')return 'departure-now';
+  if(['https://www.tomtom.com/legal/copyrights/','https://www.tomtom.com/copyright'].includes(result.source?.url)&&result.routingProvider==='tomtom'&&result.traffic==='provider-estimate'&&route.traffic?.status==='provider-estimate')return 'departure-now';
   if(['https://routing.openstreetmap.de/about.html','https://project-osrm.org/'].includes(result.source?.url)&&result.traffic==='unknown'&&result.routingProvider!=='tomtom')return 'no-traffic';
   return 'unknown';
 }

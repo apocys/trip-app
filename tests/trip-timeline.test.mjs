@@ -84,6 +84,7 @@ test('expired assessed timing falls back to declarations and retains the next li
 
 for(const [basis,metadata]of [
  ['no-traffic',{source:{name:'OSRM',url:'https://project-osrm.org/'},traffic:'unknown'}],
+ ['departure-now',{source:{name:'TomTom Routing',url:'https://www.tomtom.com/legal/copyrights/'},routingProvider:'tomtom',traffic:'provider-estimate'}],
  ['departure-now',{source:{name:'TomTom Routing',url:'https://www.tomtom.com/copyright'},routingProvider:'tomtom',traffic:'provider-estimate'}],
  ['unknown',{source:{name:'Unrecognised',url:'https://example.com/'},traffic:'provider-estimate'}]
 ])test(`dated timeline distinguishes ${basis} road observation from future arrival traffic`,()=>{

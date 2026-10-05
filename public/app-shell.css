@@ -158,3 +158,11 @@ html,body{height:100%;overflow:hidden}body{background:#dfe8d9}button,input,selec
 /* Persistence feedback belongs inside the modal top layer, above its blurred backdrop. */
 #save-status{display:flex;align-items:flex-start;gap:8px;margin-top:12px;font-size:.875rem;line-height:1.5;color:var(--ink)}
 #save-status [data-icon]{flex:0 0 18px}#save-status .icon{width:18px;height:18px;color:var(--orange)}#save-status [data-i18n]{min-width:0}
+
+/* Captured road credits stay separate from the base-map credit and clear of phone overlays. */
+[data-map-route-credit]:not([hidden]){display:block}
+@media(max-width:800px){
+ body[data-route-ready=true][data-view=planner]:not([data-driving=true]):has(#trip-sheet.sheet-collapsed) .route-map__attribution,
+ body[data-route-ready=true][data-view=planner]:not([data-driving=true]):has(#trip-sheet:not(.sheet-collapsed)) .route-map__attribution{top:calc(var(--map-search-bottom,253px) + 4px);bottom:auto;left:12px;right:70px;max-width:none;font-size:10px;white-space:normal;overflow-wrap:anywhere}
+ body[data-driving=true][data-view=planner] .map-stage #road-map.route-map .route-map__attribution{top:var(--map-driving-credit-top,210px);bottom:auto;left:12px;right:70px;max-width:none;font-size:10px;white-space:normal;overflow-wrap:anywhere}
+}

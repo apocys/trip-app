@@ -1,3 +1,4 @@
+import {tripRoadTimingBasis} from '../public/trip-schedule.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { roadSnapshotForStorage, readRoadDrafts, saveRoadDraft } from '../public/route-drafts.mjs';
@@ -82,3 +83,5 @@ test('saved explicit energy activity round-trips without quotes, inventory or co
   assert.deepEqual(Object.keys(readRoadDrafts(store)[0].snapshot.schedule.stops[0]),['stopId','breakMinutes','nextDepartureLocal','activitySeconds']);
  }
 });
+
+test('copyright link compatibility never migrates saved source identity or revives road/traffic authority',()=>{for(const url of ['https://www.tomtom.com/legal/copyrights/','https://www.tomtom.com/copyright']){const road=snapshot();road.result.source={name:'TomTom Routing',url,attribution:'© TomTom'};Object.assign(road.result,{status:'ready',routingProvider:'tomtom',traffic:'provider-estimate',quoteToken:'T'.repeat(32),quoteExpiresAt:'2026-10-05T12:15:00Z',fetchedAt:'2026-10-05T12:00:00Z'});road.result.routes[0].traffic={status:'provider-estimate'};const before=structuredClone(road),saved=roadSnapshotForStorage(road);assert.equal(saved.result.source.url,url);assert.deepEqual(saved.result.source,road.result.source);assert.equal(saved.result.quoteToken,undefined);assert.equal(saved.result.quoteExpiresAt,undefined);assert.equal(saved.result.routingProvider,undefined);assert.equal(saved.result.routes[0].traffic,undefined);assert.equal(tripRoadTimingBasis(saved),'unknown');assert.deepEqual(road,before);}});

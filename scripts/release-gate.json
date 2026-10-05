@@ -93,6 +93,12 @@
       "minimumChecks": 35
     },
     {
+      "name": "map-attribution",
+      "script": "map-attribution",
+      "report": "map-attribution-report.json",
+      "minimumChecks": 8
+    },
+    {
       "name": "gps",
       "script": "gps",
       "report": "gps-browser-report.json",

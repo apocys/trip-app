@@ -260,6 +260,7 @@ export function normalizeDrivingHeading(value) {
  */
 export function createRouteMap(container, options = {}) {
   const labels = {
+    mapRouteFix:'Fix map',mapRouteLabel:'Routes',mapRouteUnknown:'Route source unconfirmed',mapRouteSample:'Sample',mapRouteSaved:'Saved',mapRouteReplay:'Replay',
     mapStopsLabel:'Trip stops',mapOpenStop:'Open stop',
     discoveryMapLabel:'Reported places',discoveryGroupTitle:'Reported places',discoveryGroupNote:'From this search · access and availability unconfirmed.',discoveryFuelGroup:'fuel stations · view options',discoveryChargingGroup:'charging stations · view options',discoveryFoodGroup:'food places · view options',discoveryZoomGroup:'Zoom to these places',close:'Close',
     mapLabel: 'Road map. Drag to pan. Use the buttons to zoom.', mapZoomIn: 'Zoom in', mapZoomOut: 'Zoom out', mapFit: 'Fit route',
@@ -270,7 +271,8 @@ export function createRouteMap(container, options = {}) {
   };
   const label = key => options.getLabel?.(key) || labels[key] || key;
   container.classList.add('route-map');
-  container.innerHTML = '<div class="route-map__viewport" tabindex="0" role="group"><div class="route-map__tiles" aria-hidden="true"></div><svg class="route-map__lines" aria-hidden="true"></svg><div class="route-map__crosshair" aria-hidden="true">+</div></div><div class="route-map__controls"><button type="button" data-map="in">+</button><button type="button" data-map="out">−</button><button type="button" data-map="fit">⌖</button></div><p class="route-map__status" aria-live="polite"></p><p class="route-map__coordinates"></p><div class="route-map__attribution"><a href="https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_PLAN-IGN" target="_blank" rel="noopener noreferrer">© IGN / Géoplateforme</a><span> · </span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">Routes © OpenStreetMap contributors</a></div>';
+  container.innerHTML = '<div class="route-map__viewport" tabindex="0" role="group"><div class="route-map__tiles" aria-hidden="true"></div><svg class="route-map__lines" aria-hidden="true"></svg><div class="route-map__crosshair" aria-hidden="true">+</div></div><div class="route-map__controls"><button type="button" data-map="in">+</button><button type="button" data-map="out">−</button><button type="button" data-map="fit">⌖</button></div><p class="route-map__status" aria-live="polite"></p><p class="route-map__coordinates"></p><div class="route-map__attribution"><a href="https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_PLAN-IGN" target="_blank" rel="noopener noreferrer">© IGN / Géoplateforme</a><span data-map-route-credit hidden></span></div>';
+  const routeCredit = /** @type {HTMLElement} */ (container.querySelector('[data-map-route-credit]'));
   const retrievalDate = document.createElement('span');
   retrievalDate.textContent = ` · Plan IGN · ${new Date().toISOString().slice(0, 10)}`;
   retrievalDate.title = 'Map tile retrieval date, not the map data update date';
@@ -301,6 +303,7 @@ export function createRouteMap(container, options = {}) {
   let userAccuracy = null;
   /** @type {Route[]} */ let routes = [];
   let selectedId = '';
+  /** @type {{source?:{url?:string,attribution?:string,fixMapUrl?:string},dataMode?:string,historical?:boolean,replay?:boolean}} */ let routeContext = {};
   let center = project([2.35, 46.6]);
   let zoom = 5;
   /** @type {'origin'|'destination'|null} */ let pickTarget = null;
@@ -543,9 +546,42 @@ export function createRouteMap(container, options = {}) {
       else if(!node.hidden&&!node.disabled){pendingDiscoveryFocus=null;node.focus({preventScroll:true});}
     }
   }
+  // Credits describe the captured geometry source, including saved geometry. They
+  // grant no supplier rights and say nothing about traffic or current availability.
+  let routeCreditKey='';
+  function renderRouteCredit() {
+    const context=routeContext,source=context.source;
+    const sample=['sample','demo'].includes(context.dataMode);
+    const providers={
+      'https://www.tomtom.com/legal/copyrights/':'© TomTom',
+      'https://www.tomtom.com/copyright':'© TomTom',
+      'https://routing.openstreetmap.de/about.html':'© OpenStreetMap contributors · OSRM · FOSSGIS',
+      'https://project-osrm.org/':'© OpenStreetMap contributors · OSRM'
+    };
+    const known=!sample&&context.dataMode==='provider-reference'&&source&&typeof source.url==='string'&&Object.hasOwn(providers,source.url)&&providers[source.url]===source.attribution;
+    const fixMap=known&&['https://routing.openstreetmap.de/about.html','https://project-osrm.org/'].includes(source.url)&&source.fixMapUrl==='https://www.openstreetmap.org/fixthemap'?source.fixMapUrl:null;
+    const scope=[sample?label('mapRouteSample'):null,context.historical?label('mapRouteSaved'):null,context.replay?label('mapRouteReplay'):null].filter(Boolean);
+    const hidden=!active||!routes.length;
+    const key=JSON.stringify([hidden,Boolean(known),sample,known?source.url:null,known?source.attribution:null,fixMap,scope,label('mapRouteLabel'),label('mapRouteUnknown'),label('mapRouteFix')]);
+    if(key===routeCreditKey)return;
+    routeCreditKey=key;routeCredit.replaceChildren();routeCredit.hidden=hidden;
+    if(hidden)return;
+    const prefix=document.createElement('span');
+    prefix.textContent=` · ${label('mapRouteLabel')}${scope.length?` · ${scope.join(' · ')}`:''} · `;
+    routeCredit.append(prefix);
+    if(known){const link=document.createElement('a');link.dataset.mapRouteSource='';link.href=source.url==='https://www.tomtom.com/copyright'?'https://www.tomtom.com/legal/copyrights/':source.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=source.attribution;routeCredit.append(link);if(fixMap){const separator=document.createElement('span');separator.textContent=' · ';const fix=document.createElement('a');fix.dataset.mapRouteFix='';fix.href=fixMap;fix.target='_blank';fix.rel='noopener noreferrer';fix.textContent=label('mapRouteFix');routeCredit.append(separator,fix);}}
+    else if(!sample){const note=document.createElement('span');note.textContent=label('mapRouteUnknown');routeCredit.append(note);}
+    // Sample has no supplier attribution to borrow from a previous road.
+    else prefix.textContent=prefix.textContent.replace(/ · $/,'');
+  }
   function render() {
     frame = 0;
     if (destroyed) return;
+    renderRouteCredit();
+    if(driving.active){
+      const instruction=document.querySelector?.('.drive-top')?.getBoundingClientRect();
+      if(instruction?.height)container.style?.setProperty?.('--map-driving-credit-top',`${Math.ceil(instruction.bottom-viewport.getBoundingClientRect().top+8)}px`);
+    }
     const viewportWidth=Math.max(1,viewport.clientWidth),viewportHeight=Math.max(1,viewport.clientHeight);
     const perspective=driving.active&&driving.follow&&driving.tilted;
     const camera=driving.active?drivingMapFrame(viewportWidth,viewportHeight,perspective):{width:viewportWidth,height:viewportHeight,left:0,top:0};
@@ -808,7 +844,7 @@ export function createRouteMap(container, options = {}) {
     },
     setPoints(from, to) { origin = from && validCoordinates(from.coordinates) ? from : null; destination = to && validCoordinates(to.coordinates) ? to : null; fit(); },
     setStops(points) {stops=normalizeMapStops(points);syncStops();fit();},focusStop,clearStopSelection,
-    setRoutes(nextRoutes, selected) { routes = Array.isArray(nextRoutes) ? nextRoutes : []; selectedId = selected || routes[0]?.id || ''; fit(); },
+    setRoutes(nextRoutes, selected, context={}) { routes = Array.isArray(nextRoutes) ? nextRoutes : []; selectedId = selected || routes[0]?.id || ''; routeContext=structuredClone(context??{});renderRouteCredit();fit(); },
     focusUserLocation(point,accuracyMeters=null) {
       if(!point||!validCoordinates(point.coordinates))return;
       userLocation=point;userAccuracy=Number.isFinite(accuracyMeters)&&accuracyMeters>=0?accuracyMeters:null;
