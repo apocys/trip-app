@@ -1,0 +1,244 @@
+{
+  "status": "frozen-isolated-pending-parent-review",
+  "scope": "Basic roads/stays proposed hotel replacement only; complete A18 remains open.",
+  "parent_repo": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app",
+  "candidate": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/candidate",
+  "patch": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/implementation/basic-hotel-replacement.patch",
+  "patch_sha256": "772b6348a62d274f73d41171952eb087966bf5fb2924039d278264c3e78a0879",
+  "files": [
+    {
+      "path": "public/app.js",
+      "before": "e7117abdb19fac15eaf8f989790bac40512bc4a6eb0b004aafbbb3628a0422a1",
+      "after": "846160e292ed6314f11bc87b3f5ca172452145b174b6929ae520b50196e31f80",
+      "bytes": 138897
+    },
+    {
+      "path": "public/trip-source-preparation-ui.mjs",
+      "before": "11840489832f26be24bdbf6f631157afeb7c2749059b81ee572e7055f67057c4",
+      "after": "5b91167af3276aede6d7098caa3c12e7e54687711fad4a2103c7db52241eae8f",
+      "bytes": 79957
+    },
+    {
+      "path": "public/trip-source-preparation-i18n.mjs",
+      "before": "9fc167086b2abca47e1f2cded7167d835dbde7f46ed73fd9a66ddf0839fffc6a",
+      "after": "ecbc617cfbfd10f2252860678633409a47cf25d4e708be541828ac86cbf2a64d",
+      "bytes": 21703
+    },
+    {
+      "path": "public/trip-source-preparation.css",
+      "before": "faa59f043209bc05b0e3dc5998608b39d977cd72a71c6636fad318b0d47e3dca",
+      "after": "78205221fa390e72e73a1728408d8e09dfe0f65c859dbe6702f21a2594dfc6c5",
+      "bytes": 13104
+    },
+    {
+      "path": "public/overnight-journeys-ui.mjs",
+      "before": "0647bf2946a8a8ad048e6a3ea757e46b0003139208e504a5137944a797a6f6b2",
+      "after": "639fd9482a063f8d1d54d8df14f43c18f4a850a7d8951cd190b25d7faa4f5e38",
+      "bytes": 41569
+    },
+    {
+      "path": "scripts/fixtures/trip-source-preparation-e2e.mjs",
+      "before": "a4f1d437631808f9e9074dd303934bc80bb2a1047e6cf716a6571e7f9b246292",
+      "after": "372be081111f4c6b56e77f0fad4c4d13759f838cf10ec23e2966261858a33eb7",
+      "bytes": 13918
+    },
+    {
+      "path": "public/easy-stop-replacement.mjs",
+      "before": null,
+      "after": "60f47fb42cac1ae97f47dfdc484c08996efe0cb0c6822863f32d455dc94e7e17",
+      "bytes": 10901
+    },
+    {
+      "path": "tests/easy-stop-replacement.test.mjs",
+      "before": null,
+      "after": "b1c01554b4c70e7d60be560333aaf59d36ff99df11e2f87f4af56c48d00f7047",
+      "bytes": 13714
+    },
+    {
+      "path": "scripts/hotel-replacement-browser-check.mjs",
+      "before": null,
+      "after": "af7551eecae16b5387d9fcaf791ac9c4420f54880f8b20d49240e7f03c087381",
+      "bytes": 18470
+    }
+  ],
+  "verification": {
+    "red": "Expected six genuine proposed-hotel controls; actual zero.",
+    "final_served_groups": [
+      {
+        "name": "Actual two-night intake has six dated meal obligations",
+        "result": "pass",
+        "evidence": "27-hour synthetic road, three nine-hour driving days, explicit dated departures and lunch+dinner; ordinary basic planner, no energy session invented."
+      },
+      {
+        "name": "Named sourced controls exist for either night in all retained drafts",
+        "result": "pass",
+        "evidence": "Three complete two-night/six-meal proposals; each hotel supports deliberate Change before Apply."
+      },
+      {
+        "name": "Cancel restores the original draft and focus with zero supplier work",
+        "result": "pass",
+        "evidence": "Unselected choices cannot Check; Cancel restores the exact proposed slot action."
+      },
+      {
+        "name": "Cancel during a real held route discards late work and retains baseline",
+        "result": "pass",
+        "evidence": "One physical held route is not refunded; original family transport retired, no new assessment/preview/Use, all original proposed drafts and focus preserved."
+      },
+      {
+        "name": "Night 1 reroutes and reassesses without changing other stops",
+        "result": "pass",
+        "evidence": "Whole exact retained comparison reissued; original family/binding/expiries conserved, source quotes unchanged, six meals/other night/order/IDs/timing intact, \u20ac30 known stay delta and 0 min planned delta; deliberate Use resets review, not Apply."
+      },
+      {
+        "name": "Night 2 reroutes and reassesses without changing other stops",
+        "result": "pass",
+        "evidence": "Whole exact retained comparison reissued; original family/binding/expiries conserved, source quotes unchanged, six meals/other night/order/IDs/timing intact, \u20ac30 known stay delta and 0 min planned delta; deliberate Use resets review, not Apply."
+      },
+      {
+        "name": "Original 90-second human-choice limitation is explicit and preserves current baseline",
+        "result": "pass",
+        "evidence": "Actual wall-clock idle beyond original family expiry, zero reading requests or post-expiry supplier work; deliberate reviewed new search is offered. This is an interim UX limit, not retained-review authority or production-ready late choice."
+      },
+      {
+        "name": "Apply and Save preserve both changed hotels and every fixed meal",
+        "result": "pass",
+        "evidence": "Actual collectors contain eight ordered stops; no private replacement records/selection nonce/transport token stored."
+      }
+    ],
+    "final_source_hash_parity": true,
+    "final_current_source_hash_parity": true,
+    "typecheck_exit": 0,
+    "typecheck_projects": [
+      "jsconfig.json",
+      "jsconfig.sw.json"
+    ],
+    "focused_test_count": 613,
+    "focused_pass": 613,
+    "focused_fail": 0,
+    "lint_exit": 1,
+    "lint_reason": "Unlisted shell dependency: /app.js -> ./easy-stop-replacement.mjs",
+    "generated_manifest_refreshed": false,
+    "visual_score": 92,
+    "gps_calls": 0,
+    "page_errors": [],
+    "wall_clock_expiry_real": true,
+    "full_gate_run": false,
+    "parent_read_only_git_apply_check_exit": 0,
+    "original_candidate_mutations": "Exactly six baseline executable files modified and three new executable/test files added; generated manifests unchanged."
+  },
+  "implemented": [
+    "Named room offers for either generated proposed night before Apply, opaque session choice IDs, private raw source records retained separately from cloned display bundle.",
+    "Explicit Check performs whole fixed-stop reroute and fresh assessment of all retained candidates; Use publishes only fully checked exact replacement; Cancel and Escape restore baseline/focus and discard held late work.",
+    "Preserves stop IDs, other hotel, dated meals, settings, schedule, energy declarations, original source expiries/root binding; no address-Change surrogate or stale assessment-row patch.",
+    "Known stay cash/time difference requires qualified before/after evidence; missing costs and booking availability remain unknown.",
+    "EN/FR compact icons, addresses, map/call links, room/full-party quote; original/confirmed target exposes kept lock copy."
+  ],
+  "limits": [
+    "Original 90-second execution family is too short for realistic human reading. Actual served expiry recovery is interim; retained-review authority / deliberate per-choice bounded execution lifecycle was designed but not implemented.",
+    "Joint petrol/EV replacement remains gated. Existing private descriptor source pool/branch proof is coupled to original aborted guard and retained old hotel stops. Must mint bounded private retained-review seam while valid, preserve original absolute source TTL/spend/base identity, requalify all downstream fixed slots before enabling.",
+    "Fuel requires finalizeEasyFuelBranch sizing owned fuel quantity on exact changed final road, retaining original source proof. EV requires finalizeEasyEvBranch fresh prefix SOC/clock and affected sessions; current stabilizeEasyEvBranch can rediscover/move meals and cannot be substituted for fixed-stop preservation.",
+    "Existing overnight helper rejects fee/window/energy-bound targets; its safety restriction was retained. No expense removal or fake zero delta.",
+    "Raw proposals[].hotelChoices metadata is retained from original generation. Actual hotel details use exact current plan.stays and private hotel records; no current runtime consumer of old hotelChoices was found, but update this non-authoritative metadata before any future consumer relies on it.",
+    "Served scenario covers two generated nights and six fixed meals; confirmed other-night preservation/locking is controller-test evidence, not authentic served booking acceptance.",
+    "Sourced quote prices are display evidence and not reservations. Unknown totals/traffic/range/tolls are not made complete by basic stay replacement.",
+    "No authentic providers, provider-account spend acceptance, hosted service, phone/native QA, live booking or independent traveller test was performed.",
+    "Isolated generated shell must register new module and refresh coherently only on approved integration; lint intentionally reports this gap."
+  ],
+  "authorization_boundary": {
+    "parent_tracked_edits": false,
+    "parent_integration": false,
+    "commit": false,
+    "push": false,
+    "deploy": false,
+    "lifecycle_implementation": false,
+    "expanded_work_after_pause": false
+  },
+  "toolchain": {
+    "node": "/Users/apocys/.SentinelOS/node/bin/node",
+    "version": "22.23.1",
+    "tsc": "/opt/homebrew/lib/node_modules/openclaw/node_modules/typescript/lib/tsc.js",
+    "typeRoots": "/opt/homebrew/lib/node_modules/openclaw/node_modules/@types",
+    "playwright": "/Users/apocys/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs",
+    "chromium": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+  },
+  "commands": {
+    "focused": "node --test tests/easy-*.test.mjs tests/overnight-*.test.mjs tests/itinerary-comparison*.test.mjs tests/trip-source-preparation-ui.test.mjs tests/planning-operation-request.test.mjs tests/trip-meals*.test.mjs tests/trip-schedule*.test.mjs",
+    "typecheck": "TYPECHECK_TSC=<existing compiler> TYPECHECK_TYPE_ROOTS=<existing types> node scripts/typecheck.mjs",
+    "browser": "PLAYWRIGHT_MODULE=<existing module> QA_CHROMIUM_EXECUTABLE_PATH=<existing Chrome> QA_OUTPUT_DIR=../implementation/final-priced-second node scripts/hotel-replacement-browser-check.mjs",
+    "lint": "node scripts/check.mjs"
+  },
+  "evidence": {
+    "baseline.json": {
+      "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/implementation/baseline.json",
+      "sha256": "6a433fc5c68f3a55c2b839338e5b467a4e2ae54c265d1d9e2c35ecc6ab21f9b6"
+    },
+    "red-browser.log": {
+      "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/implementation/red-browser.log",
+      "sha256": "b8ee798a08943fa55c50678379bee77ccc16d437342857daf1be5d58f56e105e"
+    },
+    "red-browser/hotel-replacement-failure.json": {
+      "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/implementation/red-browser/hotel-replacement-failure.json",
+      "sha256": "d8ac6425ce9a4ec82c45ebee3ca9c8d2eab98fd8f8e83aefc1d3ff2397df2a36"
+    },
+    "red-browser/hotel-replacement-before.png": {
+      "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/implementation/red-browser/hotel-replacement-before.png",
+      "sha256": "2878c8335fc82da4d8f7fc397acc69704e85729aadbc186f9cc1222cf5e2849e"
+    },
+    "final-priced-second.log": {
+      "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/implementation/final-priced-second.log",
+      "sha256": "b8a88150a948ec691742a4d9099adf022a475b130147dcc8da3982b1d58e28d8"
+    },
+    "final-priced-second/hotel-replacement-report.json": {
+      "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/implementation/final-priced-second/hotel-replacement-report.json",
+      "sha256": "41e17fa6a3dba1b24f45bc911222945fe0ceb9c78d94a494d9c159dd4465bc8b"
+    },
+    "final-priced-second/hotel-choice-fr-320.png": {
+      "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/implementation/final-priced-second/hotel-choice-fr-320.png",
+      "sha256": "13dd28505660467b5354ec3957d0c4772640b9308b4cfd0c40c8790b36db8bf1"
+    },
+    "final-priced-second/hotel-preview-1-en-390.png": {
+      "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/implementation/final-priced-second/hotel-preview-1-en-390.png",
+      "sha256": "61aa00e116344ec58e38d00273a15716e257c6c5a64bfb2679df4013d4892467"
+    },
+    "final-priced-second/hotel-original-deadline-fr-320.png": {
+      "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/implementation/final-priced-second/hotel-original-deadline-fr-320.png",
+      "sha256": "0fafc39590d3b2d96c73d9f2bd49a7248e4176cae38e5c3d967fa31ad92653e3"
+    },
+    "typecheck-exact.log": {
+      "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/implementation/typecheck-exact.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "related-exact.log": {
+      "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/implementation/related-exact.log",
+      "sha256": "40e4149208f068ec2e5df110be5a9167305b6eae6ce29cbe9ea7de9fd056cc42"
+    },
+    "lint-exact-expected.log": {
+      "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/implementation/lint-exact-expected.log",
+      "sha256": "c9452a956dd17ecd0d160e67e514fa3ee1e9ab88eed4aef167305d3237beb650"
+    },
+    "visual-final.json": {
+      "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/implementation/visual-final.json",
+      "sha256": "19af3e826cb60fa7bba753eeb89855d3141fea9ddee4da9a5a6cd587735cfe8d"
+    },
+    "trace.json": {
+      "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/implementation/trace.json",
+      "sha256": "c4611c22bf8f4f8a37a9f1953dae2701c149ee90fed336c3227b9ebaadd4c421"
+    },
+    "unit-first.log": {
+      "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/implementation/unit-first.log",
+      "sha256": "10b6e4ac29cc3c221e6f70d3e98716adf2bbd0ba021fd1cd0fc050d62e4f205a"
+    },
+    "typecheck-first.log": {
+      "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/implementation/typecheck-first.log",
+      "sha256": "2496aaf04eea62a91af6e080cc42167099321d70fc1a5388334917fd6d4a93f4"
+    },
+    "final-priced-browser.log": {
+      "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/implementation/final-priced-browser.log",
+      "sha256": "8fcf9b7b6e8b8af0aba6ddc1cf9172b71706d190b14e013c8d3173a4e78db5ef"
+    },
+    "final-priced-browser/hotel-replacement-failure.json": {
+      "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/implementation/final-priced-browser/hotel-replacement-failure.json",
+      "sha256": "6849a36a4b43c4e8b5a23cbcec25c4a6a108366b49100e260cc7185620dec4cf"
+    }
+  }
+}
