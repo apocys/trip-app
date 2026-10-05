@@ -11,6 +11,8 @@
     "dev": "node server/index.mjs",
     "start": "node server/index.mjs",
     "test": "node --test tests/*.test.mjs",
+    "test:network-isolated:portable": "node --test tests/network-isolated-runner.test.mjs",
+    "test:network-isolated:platform": "node --test tests/platform/network-isolated-runner.platform.mjs",
     "lint": "node scripts/check.mjs",
     "typecheck": "node scripts/typecheck.mjs",
     "build": "node scripts/build.mjs",
