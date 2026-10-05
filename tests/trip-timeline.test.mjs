@@ -81,3 +81,24 @@ test('expired assessed timing falls back to declarations and retains the next li
  assert.equal(model.source,'estimated');assert.ok(rows(model).some(row=>row.instant));assert.equal(model.expiresAt,roadExpiry);
  input.now=roadExpiry;const expired=projectTripTimeline(input);assert.equal(expired.expiresAt,null);assert.ok(rows(expired).every(row=>row.instant===null));
 });
+
+for(const [basis,metadata]of [
+ ['no-traffic',{source:{name:'OSRM',url:'https://project-osrm.org/'},traffic:'unknown'}],
+ ['departure-now',{source:{name:'TomTom Routing',url:'https://www.tomtom.com/copyright'},routingProvider:'tomtom',traffic:'provider-estimate'}],
+ ['unknown',{source:{name:'Unrecognised',url:'https://example.com/'},traffic:'provider-estimate'}]
+])test(`dated timeline distinguishes ${basis} road observation from future arrival traffic`,()=>{
+ const input=fixture();Object.assign(input.snapshot.result,metadata);if(basis==='departure-now')input.snapshot.result.routes[0].traffic={status:'provider-estimate'};
+ const model=projectTripTimeline(input);assert.equal(model.timingBasis,basis);assert.equal(model.roadObservedAt,new Date(now).toISOString());assert.equal(model.days[0].date,'2026-10-06');
+ for(const change of [i=>i.online=false,i=>i.now+=60000,i=>i.snapshot.historical=true]){const copy=structuredClone(input);change(copy);const old=projectTripTimeline(copy);assert.equal(old.timingBasis,'unknown');assert.equal(old.roadObservedAt,null);assert.ok(rows(old).every(row=>row.instant===null));}
+});
+for(const language of ['en','fr'])test(`timeline copy qualifies TomTom departure-now traffic and exact observation on a future dated trip · ${language}`,()=>{
+ const oldDocument=globalThis.document;globalThis.document={activeElement:null};const input=fixture();Object.assign(input.snapshot.result,{source:{name:'TomTom Routing',url:'https://www.tomtom.com/copyright'},routingProvider:'tomtom',traffic:'provider-estimate'});input.snapshot.result.routes[0].traffic={status:'provider-estimate'};
+ const container={hidden:false,innerHTML:'',querySelectorAll:()=>[],contains:()=>false,replaceChildren(){this.innerHTML='';},addEventListener(){},removeEventListener(){}};
+ const controller=createTripTimeline({container,getInput:()=>input,getLanguage:()=>language});try{controller.render();assert.match(container.innerHTML,language==='en'?/traffic at lookup/:/trafic à la recherche/);assert.match(container.innerHTML,language==='en'?/Later traffic is unconfirmed/:/Le trafic futur reste inconnu/);assert.match(container.innerHTML,/data-timeline-observed/);assert.doesNotMatch(container.innerHTML,/no live traffic|trafic non pris en compte/);assert.ok(container.innerHTML.includes('2026'));}finally{controller.destroy();globalThis.document=oldDocument;}
+});
+
+test('detached or contradictory traffic metadata never labels a timeline departure-now',()=>{
+ const input=fixture();Object.assign(input.snapshot.result,{source:{name:'TomTom Routing',url:'https://www.tomtom.com/copyright'},routingProvider:'tomtom',traffic:'provider-estimate'});input.snapshot.result.routes[0].traffic={status:'provider-estimate'};
+ for(const change of [i=>i.snapshot.result.source.url='https://example.com/',i=>i.snapshot.result.routingProvider='osrm',i=>i.snapshot.result.traffic='unknown',i=>i.snapshot.result.routes[0].traffic=null,i=>i.snapshot.result.routes[0].traffic.status='unknown',i=>i.snapshot.selectedRouteId='not-selected']){const copy=structuredClone(input);change(copy);assert.equal(projectTripTimeline(copy).timingBasis,'unknown');}
+ const before=structuredClone(input);projectTripTimeline(input);assert.deepEqual(input,before);
+});

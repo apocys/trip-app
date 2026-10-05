@@ -113,3 +113,38 @@ test('basic known partial stay subtotal disproves a cap despite another missing 
   for(const route of [entry.routes[0],entry.result.routes[0]]){route.legs=[{distanceMeters:100000,durationSeconds:3600},{distanceMeters:100000,durationSeconds:3600},{distanceMeters:200000,durationSeconds:7200}];route.geometry.coordinates.splice(2,0,clone(missing.point.coordinates));}
   const result=await current.api().compare(current.input);assert.equal(result.plans[0].knownSubtotalCents,10400);assert.equal(result.plans[0].cashCostCents,null);assert.ok(result.plans[0].unknownComponents.includes('stay:night-two'));assert.equal(result.plans[0].budgetStatus,'exceeded');assert.equal(result.budget.status,'exceeded');assert.equal(result.candidateContexts[0].quotedStaysCents,10400);assert.equal(result.candidateContexts[0].budgetStatus,'exceeded');assert.equal(result.recommendedPlanId,null);assert.equal(current.tolls.length,0);assert.equal(current.rates.length,2);
 });
+
+// The private source owns these exact ordered legs; hotel dates are declared,
+// not a fabricated overnight duration or a promise of supplier availability.
+function datedFixture({eightStops=false}={}) {
+ const f=fixture(1),candidate=f.input.candidates[0],context=candidate.journey.context;
+ context.schedule.departureTime=eightStops?'10:30':'09:00';
+ context.schedule.stops[0].nextDepartureLocal='2026-10-04T09:00';
+ if(eightStops){
+  context.stops=Array.from({length:8},(_,i)=>{const isStay=i===2||i===5,day=i<3?3:i<6?4:5;return {id:'dated-'+i,point:{label:'TEST ONLY dated stop '+i,coordinates:[2.6+i*.2,48-i*.2]},kind:isStay?'stay':'break',reservation:'planned',checkin:isStay?'2026-10-0'+day:null,checkout:isStay?'2026-10-0'+(day+1):null,phone:null,sourceUrl:null,party:isStay?clone(party):null};});
+  context.schedule.stops=context.stops.map(stop=>({stopId:stop.id,breakMinutes:stop.kind==='break'?45:null,nextDepartureLocal:stop.kind==='stay'?stop.checkout+'T10:30':null}));candidate.stays=context.stops.filter(stop=>stop.kind==='stay').map(stop=>({stopId:stop.id,quote:null}));
+ }
+ const entry=[...f.entries.values()][0],points=[entry.request.origin,...context.stops.map(stop=>stop.point),entry.request.destination],legCount=points.length-1;
+ entry.request.waypoints=context.stops.map(stop=>clone(stop.point));entry.result.waypoints=clone(entry.request.waypoints);
+ for(const route of [entry.routes[0],entry.result.routes[0]]){route.legs=Array.from({length:legCount},()=>({distanceMeters:10000,durationSeconds:eightStops?10800:7200}));route.distanceMeters=10000*legCount;route.durationSeconds=route.legs.reduce((sum,leg)=>sum+leg.durationSeconds,0);route.geometry.coordinates=points.map(point=>clone(point.coordinates));}
+ return f;
+}
+test('basic qualified duration includes declared overnight departure and keeps cost and feasibility incomplete',async()=>{
+ const f=datedFixture(),before=clone({input:f.input,entries:[...f.entries]}),result=await f.api().compare(f.input);
+ assert.equal(result.plans[0].elapsedSeconds,26*3600);assert.equal(result.plans[0].drivingSeconds,4*3600);assert.equal(result.quoteExpiresAt,new Date(CLOCK+600000).toISOString());assert.equal(result.plans[0].cashCostCents,null);assert.equal(result.plans[0].constraintsComplete,false);assert.equal(result.energyStatus,'unknown');assert.equal(result.recommendedPlanId,null);assert.deepEqual({input:f.input,entries:[...f.entries]},before);
+ f.input.candidates[0].journey.context.schedule.stops[0].nextDepartureLocal='2026-10-04T11:00';assert.equal((await f.api().compare(f.input)).plans[0].elapsedSeconds,28*3600);
+});
+test('eight exact stops include two fixed overnight departures and six meals rather than driving plus pauses',async()=>{
+ const f=datedFixture({eightStops:true}),result=await f.api().compare(f.input);assert.equal(result.plans[0].elapsedSeconds,210600);assert.equal(result.plans[0].drivingSeconds,97200);assert.notEqual(result.plans[0].elapsedSeconds,97200+6*2700);assert.equal(result.plans[0].constraintsComplete,false);assert.equal(result.plans[0].cashCostCents,null);
+});
+test('basic same-day duration includes break and declared activity without assuming rest or waiting',async()=>{
+ const f=datedFixture(),candidate=f.input.candidates[0],context=candidate.journey.context,stop=context.stops[0];Object.assign(stop,{kind:'break',party:null,checkin:null,checkout:null});candidate.stays=[];context.schedule.stops=[{stopId:stop.id,breakMinutes:30,nextDepartureLocal:null,activitySeconds:600}];
+ context.meals={version:1,meals:[{stopId:stop.id,point:clone(stop.point),intent:{meal:'lunch',localDate:context.departureDate,timeZone:context.schedule.timeZone,start:'12:00',end:'14:00',minimumMinutes:30}}]};const result=await f.api().compare(f.input);assert.equal(result.plans[0].elapsedSeconds,16800);assert.equal(result.plans[0].mealsEligible,false,'a declared outside-window meal stays ineligible; no waiting is invented');assert.equal(f.rates.length,0);
+});
+test('missing, conflicting, DST and privately admitted rounding-boundary clocks remain unknown',async()=>{
+ for(const edit of [c=>c.schedule.departureTime=null,c=>c.schedule.stops[0].nextDepartureLocal=null,c=>c.schedule.stops[0].activitySeconds=null,c=>c.stops[0].checkin='2026-10-02',c=>c.schedule.stops[0].nextDepartureLocal='2026-10-03T08:00',c=>{c.departureDate='2026-10-25';c.schedule.departureTime='02:30';},c=>{c.departureDate='2026-03-29';c.schedule.departureTime='02:30';},c=>{c.stops[0].kind='break';c.stops[0].checkin=null;c.stops[0].checkout=null;c.stops[0].party=null;c.schedule.stops[0].nextDepartureLocal=null;}]){
+  const f=datedFixture(),candidate=f.input.candidates[0];edit(candidate.journey.context);if(candidate.journey.context.stops[0].kind==='break')candidate.stays=[];
+  const result=await f.api().compare(f.input);assert.equal(result.plans[0].elapsedSeconds,null);
+ }
+ const f=datedFixture();for(const route of [[...f.entries.values()][0].routes[0],[...f.entries.values()][0].result.routes[0]])route.durationSeconds+=3;const result=await f.api().compare(f.input);assert.equal(result.plans[0].elapsedSeconds,null,'two legs accept discrepancy three privately, but dated schedule remains unqualified');
+});

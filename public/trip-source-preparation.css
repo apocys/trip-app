@@ -70,3 +70,6 @@
 
 .source-disclosure[open]{max-height:45vh;max-height:45dvh;overflow-y:auto;overscroll-behavior:contain;scroll-padding-top:44px}
 .source-disclosure[open]>summary{position:sticky;top:0;z-index:1;background:#fff}
+
+/* Hidden corrections and duplicate actions stay out of both grid and flex layouts. */
+#trip-source-dialog [hidden]{display:none}

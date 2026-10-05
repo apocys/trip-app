@@ -2,6 +2,16 @@ import { normalizeTripStops } from './trip-stops.mjs';
 import { assessDrivingStretches } from './driving-stretches.mjs';
 
 export const SCHEDULE_TIME_ZONES = Object.freeze(['Europe/Paris', 'Europe/Madrid', 'Europe/London', 'UTC']);
+/** Display the selected road adapter's observation basis, never future traffic
+ * or authority. Callers separately validate road freshness and provenance. */
+export function tripRoadTimingBasis(snapshot) {
+  const result=snapshot?.result,route=result?.routes?.find(row=>row.id===snapshot?.selectedRouteId);
+  if(!route||result.status!=='ready'||result.dataMode!=='provider-reference')return 'unknown';
+  if(result.source?.url==='https://www.tomtom.com/copyright'&&result.routingProvider==='tomtom'&&result.traffic==='provider-estimate'&&route.traffic?.status==='provider-estimate')return 'departure-now';
+  if(['https://routing.openstreetmap.de/about.html','https://project-osrm.org/'].includes(result.source?.url)&&result.traffic==='unknown'&&result.routingProvider!=='tomtom')return 'no-traffic';
+  return 'unknown';
+}
+
 const HORIZON_SECONDS = 366 * 86400;
 const cache = new Map();
 const formatters = new Map();

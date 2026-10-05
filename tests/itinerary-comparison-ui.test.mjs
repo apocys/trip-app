@@ -388,3 +388,20 @@ test('prepared Apply revalidates quote, point, dates and lifetime before invokin
   state.online=false;assert.equal(ui.applyPreparedPlan(plan),false);assert.equal(state.applied,null);state.online=true;state.at=now+600000;assert.equal(ui.applyPreparedPlan(plan),false);assert.equal(state.applied,null);assert.equal(state.calls.length,0);
  });
 });
+
+function qualifiedBasicCurrent(){const value=budgetCurrent(20000,{basic:true});value.snapshot.result.routes[0].legs=[{distanceMeters:100000,durationSeconds:3600},{distanceMeters:100000,durationSeconds:3600}];return value;}
+test('basic response replays qualified dated duration and rejects forged amount or a complete clock called unknown',()=>{
+ const value=qualifiedBasicCurrent(),plan=capture(value),reply=basicBudgetResponse(plan);reply.plans[0].elapsedSeconds=90000;assert.equal(itineraryComparisonResponseCurrent(reply,[plan],{now}),true);
+ for(const amount of [null,7200,90001,-1,0.5,'90000',Infinity,367*86400]){const bad=structuredClone(reply);bad.plans[0].elapsedSeconds=amount;assert.equal(itineraryComparisonResponseCurrent(bad,[plan],{now}),false);}
+ const later=qualifiedBasicCurrent();later.schedule.stops[0].nextDepartureLocal='2026-10-03T11:00';const laterPlan=capture(later),laterReply=basicBudgetResponse(laterPlan);laterReply.plans[0].elapsedSeconds=97200;assert.equal(itineraryComparisonResponseCurrent(laterReply,[laterPlan],{now}),true);assert.equal(itineraryComparisonResponseCurrent(reply,[laterPlan],{now}),false);
+ for(const edit of [r=>r.candidateContexts[0].departureDate='2026-10-03',r=>r.candidateContexts[0].schedule.departureTime='10:00',r=>r.candidateContexts[0].roads[0].id='changed',r=>r.quoteExpiresAt=iso(900001)]){const bad=structuredClone(reply);edit(bad);assert.equal(itineraryComparisonResponseCurrent(bad,[plan],{now}),false);}assert.equal(itineraryComparisonResponseCurrent(reply,[plan],{now:now+900000}),false);
+});
+test('basic duration remains null when timing is missing, conflicting or source leg assessment is unqualified',()=>{
+ for(const edit of [v=>v.schedule.departureTime=null,v=>v.schedule.stops[0].nextDepartureLocal=null,v=>v.schedule.stops[0].activitySeconds=null,v=>v.snapshot.result.routes[0].durationSeconds+=3,v=>{v.schedule.stops[0].nextDepartureLocal='2026-10-02T08:00';}]){const value=qualifiedBasicCurrent();edit(value);const plan=capture(value),reply=basicBudgetResponse(plan);assert.equal(itineraryComparisonResponseCurrent(reply,[plan],{now}),true);reply.plans[0].elapsedSeconds=90000;assert.equal(itineraryComparisonResponseCurrent(reply,[plan],{now}),false);}
+});
+
+test('basic duration cannot bless a restore snapshot or schedule detached from its canonical request context',()=>{
+ const plan=capture(qualifiedBasicCurrent());
+ for(const edit of [p=>p.schedule.stops[0].nextDepartureLocal='2026-10-03T11:00',p=>p.snapshot.stops[0].checkin='2026-10-01']){const detached=structuredClone(plan);edit(detached);const reply=basicBudgetResponse(plan);reply.plans[0].elapsedSeconds=detached.schedule.stops[0].nextDepartureLocal.endsWith('11:00')?97200:null;assert.equal(itineraryComparisonResponseCurrent(reply,[detached],{now}),false);}
+ const changed=structuredClone(plan);changed.snapshot.result.routes[0].legs[1].durationSeconds++;const reply=basicBudgetResponse(plan);reply.plans[0].elapsedSeconds=90000;assert.equal(itineraryComparisonResponseCurrent(reply,[changed],{now}),false);
+});

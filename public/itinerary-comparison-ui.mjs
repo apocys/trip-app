@@ -3,7 +3,7 @@ import {evSessionActionPrice,evSessionClockCurrent} from './ev-session-clock.mjs
 import {journeyRequestFromDraft,declaredJourneyActivity} from './energy-plan-ui.mjs';
 import {normalizeTripStops,tripWaypointPoints} from './trip-stops.mjs';
 import {mealsForStops,normalizeTripMeals,emptyTripMeals,tripMealPolicy,assessTripMeals} from './trip-meals.mjs';
-import {normalizeTripSchedule,resolveScheduleLocal} from './trip-schedule.mjs';
+import {normalizeTripSchedule,resolveScheduleLocal,assessTripSchedule} from './trip-schedule.mjs';
 import {normalizeTripExpenses,tripExpenseCosts,tripExpensesKnownSubtotal} from './trip-expenses.mjs';
 import {tripExpensesMessages} from './trip-expenses-i18n.mjs';
 import {itineraryComparisonMessages} from './itinerary-comparison-i18n.mjs';
@@ -354,7 +354,12 @@ function roadsStaysResponseCurrent(result,plans,now){
    const rows=result.plans.filter(row=>row.candidateId===plan.id),contexts=result.candidateContexts.filter(row=>row.candidateId===plan.id),route=plan.snapshot.result.routes.find(row=>row.id===plan.snapshot.selectedRouteId);
    if(rows.length!==1||contexts.length!==1)return false;
    const row=rows[0],context=contexts[0],road=context.roads?.[0];
-   if(typeof row.planId!=='string'||!row.planId||planIds.has(row.planId)||candidateIds.has(row.candidateId)||row.routeId!==route.id||row.distanceMeters!==route.distanceMeters||row.drivingSeconds!==route.durationSeconds||!Number.isFinite(row.distanceMeters)||row.distanceMeters<0||!Number.isFinite(row.drivingSeconds)||row.drivingSeconds<0||!Number.isSafeInteger(row.knownSubtotalCents)||row.knownSubtotalCents<0||row.cashCostCents!==null||row.totalTripCostCents!==null||row.elapsedSeconds!==null||row.constraintsComplete!==false||!Array.isArray(row.unknownComponents)||row.unknownComponents.some(value=>typeof value!=='string')||!row.unknownComponents.includes('energy')||!row.unknownComponents.includes('tolls'))return false;
+   if(!sameJson(plan.snapshot.stops,plan.journey.context.stops)||!sameJson(plan.schedule,plan.journey.context.schedule))return false;
+   // Replay the same canonical dated assumptions against the captured road,
+   // including missing clocks and fixed overnight departures.
+   const schedule=assessTripSchedule(route,plan.snapshot.stops,plan.schedule,{departureDate:plan.journey.context.departureDate});
+   const elapsedSeconds=schedule.status==='estimated'&&schedule.issues.length===0&&Number.isSafeInteger(schedule.elapsedSeconds)&&schedule.elapsedSeconds>=0&&schedule.elapsedSeconds<=366*86400?schedule.elapsedSeconds:null;
+   if(typeof row.planId!=='string'||!row.planId||planIds.has(row.planId)||candidateIds.has(row.candidateId)||row.routeId!==route.id||row.distanceMeters!==route.distanceMeters||row.drivingSeconds!==route.durationSeconds||!Number.isFinite(row.distanceMeters)||row.distanceMeters<0||!Number.isFinite(row.drivingSeconds)||row.drivingSeconds<0||!Number.isSafeInteger(row.knownSubtotalCents)||row.knownSubtotalCents<0||row.cashCostCents!==null||row.totalTripCostCents!==null||row.elapsedSeconds!==elapsedSeconds||row.constraintsComplete!==false||!Array.isArray(row.unknownComponents)||row.unknownComponents.some(value=>typeof value!=='string')||!row.unknownComponents.includes('energy')||!row.unknownComponents.includes('tolls'))return false;
    if(context.departureDate!==plan.journey.context.departureDate||JSON.stringify(context.schedule)!==JSON.stringify(plan.journey.context.schedule)||JSON.stringify(context.party)!==JSON.stringify(plan.journey.context.party)||context.roadDataMode!=='provider-reference'||context.energyDataMode!=='unknown'||context.roadFetchedAt!==plan.snapshot.result.fetchedAt||!Array.isArray(context.roads)||context.roads.length!==1||road.id!==route.id||road.originLabel!==plan.snapshot.origin.label||road.destinationLabel!==plan.snapshot.destination.label||JSON.stringify(road.stopLabels)!==JSON.stringify(plan.snapshot.stops.map(stop=>stop.point.label))||road.distanceMeters!==route.distanceMeters||road.durationSeconds!==route.durationSeconds||context.tolls?.status!=='unknown'||!Array.isArray(context.stayQuotes)||context.stayQuotes.length!==plan.stays.length)return false;
    let subtotal=0;
    for(let index=0;index<plan.stays.length;index++){

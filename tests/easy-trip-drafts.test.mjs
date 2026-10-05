@@ -135,7 +135,7 @@ async function assessmentFixture(){
 }
 test('actual private basic assessment is conservatively bound to discovery lifetime before full response validation',async()=>{
  const {value,drafts,raw}=await assessmentFixture(),before=clone({drafts,raw});
- assert.ok(Date.parse(raw.quoteExpiresAt)>drafts.expiry);assert.equal(itineraryComparisonResponseCurrent(raw,drafts.plans,{now:value.clock}),false);
+ assert.ok(raw.plans.every(plan=>Number.isSafeInteger(plan.elapsedSeconds)&&plan.elapsedSeconds>plan.drivingSeconds));assert.ok(Date.parse(raw.quoteExpiresAt)>drafts.expiry);assert.equal(itineraryComparisonResponseCurrent(raw,drafts.plans,{now:value.clock}),false);
  const bound=bindEasyTripAssessment(raw,drafts,{now:value.clock});assert.equal(bound.expiry,drafts.expiry);assert.equal(bound.assessment.quoteExpiresAt,iso(drafts.expiry));assert.equal(itineraryComparisonResponseCurrent(bound.assessment,drafts.plans,{now:value.clock}),true);assert.ok(Object.isFrozen(bound)&&Object.isFrozen(bound.assessment.plans));assert.deepEqual({drafts,raw},before);
  const shorter=clone(raw);shorter.quoteExpiresAt=iso(value.clock+500);const conservative=bindEasyTripAssessment(shorter,drafts,{now:value.clock});assert.equal(conservative.expiry,value.clock+500);
 });
@@ -170,7 +170,7 @@ async function assessDrafts(value,drafts,{hotel=false}={}){
 }
 test('actual private basic comparison validates scheduled quotes and meals on each side of the retained night',async()=>{
  const value=await fixture({stayCount:1,selectedStay:true,hours:8}),drafts=await prepareEasyTripDrafts(value.input,value.prepared,value.deps),raw=await assessDrafts(value,drafts,{hotel:true}),bound=bindEasyTripAssessment(raw,drafts,{now:value.clock});
- assert.equal(bound.expiry,CLOCK+300000);assert.ok(bound.assessment.plans.every(plan=>plan.mealsEligible));assert.ok(bound.assessment.candidateContexts.every(row=>row.stayQuotes[0].status==='ready'&&row.stayQuotes[0].priceCents===9000));assert.equal(itineraryComparisonResponseCurrent(bound.assessment,drafts.plans,{now:value.clock}),true);
+ assert.equal(bound.expiry,CLOCK+300000);assert.ok(bound.assessment.plans.every(plan=>Number.isSafeInteger(plan.elapsedSeconds)&&plan.elapsedSeconds>24*3600));assert.ok(bound.assessment.plans.every(plan=>plan.mealsEligible));assert.ok(bound.assessment.candidateContexts.every(row=>row.stayQuotes[0].status==='ready'&&row.stayQuotes[0].priceCents===9000));assert.equal(itineraryComparisonResponseCurrent(bound.assessment,drafts.plans,{now:value.clock}),true);
 });
 test('two retained stays outside empty/sparse source anchors remain mandatory even with unknown lodging prices',async()=>{
  for(const anchors of [false,true]){

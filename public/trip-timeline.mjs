@@ -1,7 +1,7 @@
 import {freshMemoryRoad,validPoint} from './locations.mjs';
 import {assessDrivingStretches} from './driving-stretches.mjs';
 import {normalizeTripStops} from './trip-stops.mjs';
-import {normalizeTripSchedule,assessTripSchedule,normalizeAssessedTripSchedule} from './trip-schedule.mjs';
+import {normalizeTripSchedule,assessTripSchedule,normalizeAssessedTripSchedule,tripRoadTimingBasis} from './trip-schedule.mjs';
 import {normalizeTripMeals,emptyTripMeals} from './trip-meals.mjs';
 
 export function timelineLocalDate(instant,timeZone){
@@ -40,5 +40,5 @@ export function projectTripTimeline({snapshot,stops,schedule,assessment=null,mea
   if(stop.kind==='stay'&&previous&&timelineLocalDate(previous,timeZone)!==timelineLocalDate(clock.arrivalInstant,timeZone))append({type:'resume',key:`resume:${stop.id}`,stopId:stop.id,label:stop.point.label,instant:previous});
  }
  const days=[];for(const row of rows){let day=days.at(-1);if(!day||day.date!==row.date){day={date:row.date,rows:[]};days.push(day);}day.rows.push(row);}
- return {source:fresh?'estimated':snapshot?.historical?'historical':'needs-road',timeZone,expiresAt:fresh?Math.min(Date.parse(snapshot.result.quoteExpiresAt),Date.parse(snapshot.result.fetchedAt)+900000,assessment?.provenance==='assessed'&&Number.isSafeInteger(assessment.expiresAt)&&assessment.expiresAt>now?assessment.expiresAt:Infinity):null,status:timetable?.status??'unknown',days};
+ return {timingBasis:fresh?tripRoadTimingBasis(snapshot):'unknown',roadObservedAt:fresh?snapshot.result.fetchedAt:null,source:fresh?'estimated':snapshot?.historical?'historical':'needs-road',timeZone,expiresAt:fresh?Math.min(Date.parse(snapshot.result.quoteExpiresAt),Date.parse(snapshot.result.fetchedAt)+900000,assessment?.provenance==='assessed'&&Number.isSafeInteger(assessment.expiresAt)&&assessment.expiresAt>now?assessment.expiresAt:Infinity):null,status:timetable?.status??'unknown',days};
 }
