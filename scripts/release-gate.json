@@ -156,7 +156,7 @@
       "name": "meal-batch",
       "script": "meal-batch",
       "report": "meal-batch-browser-report.json",
-      "minimumChecks": 4
+      "minimumChecks": 7
     },
     {
       "name": "meal-recovery",

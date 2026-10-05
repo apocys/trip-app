@@ -20,17 +20,18 @@ export const evVehicleId='46adf982-4e41-431b-833a-dfa89b484c71';
 export const chargingStations=jointStations.slice(0,2).map((station,i)=>({id:`test-only-charging-${i}`,name:`TEST ONLY — Charging ${i?'river':'garden'}`,address:`TEST ONLY — ${i+1} charging avenue`,city:'Fixture town',coordinates:station.coordinates,sourceUrl:CHARGING_DIRECTORY_SOURCE,points:[{id:`test-only-evse-${i}`,connectors:['ccs'],powerKw:150,availability:'unknown',availabilityFreshness:'unknown',connectorStates:{ccs:'unknown'}}]}));
 export const venues=[0,1].map(night=>[0,1].map(option=>({id:`test-only-joint-night-${night}-hotel-${option}`,name:`TEST ONLY — Night ${night+1} ${option?'Riverside':'Garden'}`,address:`TEST ONLY — ${10+option} overnight avenue, area ${night+1}`,coordinates:[4.86+option*.002,45.3-night*.4],phone:`+3312345678${night*2+option}`,sourceUrl:HOTEL_DETAILS_SOURCE})));
 const length=coordinates=>coordinates.slice(1).map((p,i)=>angle(vector(coordinates[i]),vector(p))*R);
-export async function startTripMealFixture({withHotels=true,withEV=true,googleEnv={},freshFuelMealExtraMeters=0,baselineMealExtraMeters=0,freshEvSessions=false,freshEvMealExtraMeters=0,freshEvMultiSessions=false}={}){
+export async function startTripMealFixture({withHotels=true,withEV=true,googleEnv={},freshFuelMealExtraMeters=0,baselineMealExtraMeters=0,freshEvSessions=false,freshEvMealExtraMeters=0,freshEvMultiSessions=false,restaurantAdapter='legacy'}={}){
  if(!Number.isSafeInteger(freshFuelMealExtraMeters)||freshFuelMealExtraMeters<0||freshFuelMealExtraMeters>200000)throw new RangeError("TEST ONLY fresh fuel meal detour must be an integer from 0 to 200000 metres");
  if(!Number.isSafeInteger(baselineMealExtraMeters)||baselineMealExtraMeters<0||baselineMealExtraMeters>200000)throw new RangeError("TEST ONLY baseline meal detour must be an integer from 0 to 200000 metres");
  if(typeof freshEvSessions!=='boolean'||typeof freshEvMultiSessions!=='boolean'||!Number.isSafeInteger(freshEvMealExtraMeters)||freshEvMealExtraMeters<0||freshEvMealExtraMeters>200000)throw new RangeError('TEST ONLY EV fixture declarations invalid');
+ if(!['legacy','batch'].includes(restaurantAdapter))throw new RangeError('TEST ONLY restaurant adapter must be legacy or batch');
  const observation=new Date().toISOString();
- const calls={roads:[],roadTimes:[],fuel:[],hotels:[],comparisons:[],requests:[],charging:[],evQuotes:[],restaurants:[],unexpected:0},state={addressChoices:null,hold:null,fuelAgeMs:0,rateAgeMs:0,roadAgeMs:0,hours:null,failNext:false,pairedDistances:null,refillDistances:null,evAgeMs:0,evArrivalMismatch:false,evDurationMinutes:30,evAlternatingDuration:false,evSessionMode:'ready',sourceHold:null,sourceFailure:null,sourceFailureCalls:0,restaurantAgeMs:0,restaurantMode:'ready',restaurantHoldAt:1,baselineMealExtraMeters,evMultiSessionRoads:freshEvMultiSessions};
+ const calls={roads:[],roadTimes:[],fuel:[],hotels:[],comparisons:[],requests:[],charging:[],evQuotes:[],restaurants:[],restaurantFetches:[],unexpected:0},state={addressChoices:null,hold:null,fuelAgeMs:0,rateAgeMs:0,roadAgeMs:0,hours:null,failNext:false,pairedDistances:null,refillDistances:null,evAgeMs:0,evArrivalMismatch:false,evDurationMinutes:30,evAlternatingDuration:false,evSessionMode:'ready',sourceHold:null,sourceFailure:null,sourceFailureCalls:0,restaurantAgeMs:0,restaurantMode:'ready',restaurantHoldAt:1,baselineMealExtraMeters,evMultiSessionRoads:freshEvMultiSessions};
  const forbidden=async()=>{calls.unexpected++;throw new Error('Unexpected provider in TEST ONLY combined journey');};
  const restaurantPlaces=new Map(),restaurantSamples=new Map();
  const restaurantDistance=(a,b)=>Math.round(angle(vector(a),vector(b))*R);
  const restaurantCapabilities=createRestaurantProvider({env:{}}).capabilities();
- const restaurants={clear(){},capabilities:()=>structuredClone(restaurantCapabilities),query:async input=>{
+ const legacyRestaurants={clear(){},capabilities:()=>structuredClone(restaurantCapabilities),query:async input=>{
   const index=calls.restaurants.length+1,mode=state.restaurantMode,at=Date.now();calls.restaurants.push({...structuredClone(input),startedAt:at,mode,index});
   if(state.sourceHold?.kind==='restaurants'&&index>=state.restaurantHoldAt)await state.sourceHold.promise;
   if(mode==='partial'&&index%3===2)throw new Error('TEST ONLY unavailable sampled restaurant source');
@@ -40,6 +41,38 @@ export async function startTripMealFixture({withHotels=true,withEV=true,googleEn
   candidates.forEach(item=>restaurantPlaces.set(item.name,{label:item.name,coordinates:structuredClone(item.coordinates)}));
   return {status,dataMode:'reported-places',source:RESTAURANT_SOURCE,candidates:status==='ready'?candidates:[],fetchedAt:good?new Date(at-state.restaurantAgeMs).toISOString():null,osmBaseAt:null,coverage:'limited',truncated:false,fromCache:false};
  }};
+ // Opt-in production adapter: only the upstream response is synthetic. All
+ // admission, physical spending, framing, pacing, cache and drain remain real.
+ let restaurantLanes=/** @type {any} */({}),batchedRestaurants,disabledRestaurants;
+ function initializeRestaurants(){
+  restaurantLanes={};
+  const now=()=>Date.now()-state.restaurantAgeMs;
+  batchedRestaurants=createRestaurantProvider({env:{},lanes:restaurantLanes,now,fetchImpl:async(_url,init)=>{
+   const at=Date.now(),mode=state.restaurantMode,query=new URLSearchParams(init.body).get('data'),groups=[...query.matchAll(/around:(\d+),([^,]+),([^)]+)/g)].map(match=>({coordinates:[Number(match[3]),Number(match[2])],radiusMeters:Number(match[1])}));
+   const physical={index:calls.restaurantFetches.length+1,startedAt:at,mode,groups:structuredClone(groups),query};calls.restaurantFetches.push(physical);
+   const samples=groups.map(input=>{const index=calls.restaurants.length+1;calls.restaurants.push({...structuredClone(input),startedAt:at,mode,index,physicalRequest:physical.index});const key=JSON.stringify(input.coordinates);if(!restaurantSamples.has(key))restaurantSamples.set(key,index);return {input,sample:restaurantSamples.get(key)};});
+   if(state.sourceHold?.kind==='restaurants'&&calls.restaurants.length>=state.restaurantHoldAt)await state.sourceHold.promise;
+   if(state.sourceFailure==='restaurants')throw new Error('TEST ONLY unavailable physical restaurant source');
+   const framed=query.includes('out count'),elements=samples.flatMap(({input,sample})=>{
+    const rows=mode==='empty'?[]:[0,1].map(option=>{const type=option?'way':'node',id=7000+sample*10+option,coordinates=[input.coordinates[0]+.0005*(option+1),input.coordinates[1]+.0005*(option+1)],name=`TEST ONLY — Sample ${sample} ${option?'Cafe':'Restaurant'}`;restaurantPlaces.set(name,{label:name,coordinates:structuredClone(coordinates)});return {type,id,...(type==='node'?{lon:coordinates[0],lat:coordinates[1]}:{center:{lon:coordinates[0],lat:coordinates[1]}}),tags:{amenity:option?'cafe':'restaurant',name,'addr:street':`TEST ONLY — ${20+option} food avenue`,...(!option?{phone:'+33400000003'}:{})}};});
+    return framed?[...rows,{type:'count',id:0,tags:{nodes:mode==='empty'?'0':'1',ways:mode==='empty'?'0':'1',relations:'0',total:String(rows.length)}}]:rows;
+   });
+   // Batch parsing is deliberately atomic; the legacy mode retains separate
+   // partial-sample behaviour for its dedicated fallback scenarios.
+   return Response.json(mode==='partial'?{elements,remark:'TEST ONLY incomplete source frame'}:{elements});
+  }});
+  disabledRestaurants=createRestaurantProvider({env:{TRIP_RESTAURANTS_ENABLED:'false'},lanes:restaurantLanes,now});
+ }
+ if(restaurantAdapter==='batch')initializeRestaurants();
+ const selectedRestaurants=()=>state.restaurantMode==='disabled'?disabledRestaurants:batchedRestaurants;
+ const restaurants=restaurantAdapter==='legacy'?legacyRestaurants:{
+  clear:()=>selectedRestaurants().clear(),capabilities:()=>selectedRestaurants().capabilities(),
+  query:(input,options)=>selectedRestaurants().query(input,options),queryMany:(inputs,options)=>selectedRestaurants().queryMany(inputs,options),
+  queryWorkHint:input=>selectedRestaurants().queryWorkHint(input),queryManyWorkHint:inputs=>selectedRestaurants().queryManyWorkHint(inputs),
+ };
+ async function drainRestaurantWork(){while(restaurantLanes.pending?.size)await Promise.allSettled([...restaurantLanes.pending.values()].map(row=>row.drain));}
+ async function resetRestaurantScenario(){if(restaurantAdapter!=='batch')return;await drainRestaurantWork();initializeRestaurants();}
+ const restaurantStats=()=>({adapter:restaurantAdapter,requests:restaurantLanes.requests??0,bytes:restaurantLanes.bytes??0,pending:restaurantLanes.pending?.size??0,cacheEntries:restaurantLanes.cache?.size??0});
  const vehicleCatalog={query:withEV?async()=>({status:'ready',vehicles:[{id:evVehicleId,label:'TEST ONLY — Car 50 kWh'}],sourceUrl:EV_PRICE_SOURCE,observedAt:observation.slice(0,10)}):forbidden};
  const evPrices={capabilities:()=>(/** @type {any} */({configured:withEV,cacheApproved:withEV})),query:withEV?async input=>{
   calls.evQuotes.push(structuredClone(input));if(state.sourceHold?.kind==='ev')await state.sourceHold.promise;const observedAt=new Date(Date.now()-state.evAgeMs).toISOString(),index=chargingStations.findIndex(station=>station.id===input.stationId);
@@ -64,5 +97,5 @@ export async function startTripMealFixture({withHotels=true,withEV=true,googleEn
  const server=createApp({env:googleEnv,apiLimit:2000,...(services?{liveServices:services}:{}),vehicleCatalog,geographyProvider,fuelProvider,chargingProvider:{query:async input=>{calls.charging.push(structuredClone(input));if(state.sourceHold?.kind==='charging')await state.sourceHold.promise;if(state.sourceFailure==='charging'&&++state.sourceFailureCalls===2)throw new Error('TEST ONLY partial charging');const fetchedAt=new Date().toISOString();return withEV?{status:'ready',coordinates:input.coordinates,radiusKm:input.radiusKm,fetchedAt,sourceUrl:CHARGING_DIRECTORY_SOURCE,totalReportedRowsInBoundingBox:chargingStations.length,returnedReportedRows:chargingStations.length,truncated:false,staticDataOnly:true,stations:chargingStations.map(station=>({...structuredClone(station),directorySourceUrl:CHARGING_DIRECTORY_SOURCE,fetchedAt}))}:{status:'no-data',coordinates:input.coordinates,radiusKm:input.radiusKm,fetchedAt,sourceUrl:CHARGING_DIRECTORY_SOURCE,stations:[]};}},placesProvider:async()=>[]});
  server.on('request',(req,res)=>{if(!req.url?.startsWith('/api/'))return;const evidence={path:req.url,closedBeforeResponse:false};calls.requests.push(evidence);res.once('close',()=>{evidence.closedBeforeResponse=!res.writableEnded;});if(req.url.startsWith('/api/itinerary-comparison')){let body='';req.on('data',chunk=>{body+=chunk;});req.on('end',()=>{try{calls.comparisons.push(JSON.parse(body));}catch{/* Explicit abort. */}});}});
  await new Promise(resolve=>server.listen(0,'127.0.0.1',()=>resolve(undefined)));const base=`http://127.0.0.1:${(/** @type {import('node:net').AddressInfo} */(server.address())).port}`;
- return {base,calls,state,holdSource(kind){let release;const promise=new Promise(resolve=>{release=()=>{state.sourceHold=null;resolve(undefined);};});state.sourceHold={kind,promise,release};return state.sourceHold;},hold(){let release;const promise=new Promise(resolve=>{release=resolve;});state.hold={promise,release:()=>{state.hold=null;release(undefined);}};return state.hold;},async close(){state.sourceHold?.release();state.hold?.release();server.closeAllConnections();await new Promise(resolve=>server.close(()=>resolve(undefined)));}};
+ return {base,calls,state,restaurantSource:restaurants,restaurantStats,resetRestaurantScenario,holdSource(kind){let release;const promise=new Promise(resolve=>{release=()=>{state.sourceHold=null;resolve(undefined);};});state.sourceHold={kind,promise,release};return state.sourceHold;},hold(){let release;const promise=new Promise(resolve=>{release=resolve;});state.hold={promise,release:()=>{state.hold=null;release(undefined);}};return state.hold;},async close(){state.sourceHold?.release();state.hold?.release();await drainRestaurantWork();server.closeAllConnections();await new Promise(resolve=>server.close(()=>resolve(undefined)));}};
 }

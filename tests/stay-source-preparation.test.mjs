@@ -58,6 +58,13 @@ test('original fresh retained records and all their choices are reused without s
  state.input.childAges=[7];state.input.guestNationality='GB';await assert.rejects(prepareStaySources(state.input,{now:state.options.now}),error=>error.message==='changed');
  delete state.input.guestNationality;delete state.input.childAges;const missing=await prepareStaySources(state.input,{now:state.options.now});assert.equal(missing.status,'incomplete');assert.equal(missing.reason,'guests');assert.equal(state.calls,2);assert.deepEqual(missing.records,records);
 });
+test('raw truncated supplier observation remains incomplete after publication and actual retained preparation without a refresh',async()=>{
+ const state=setup(),prepared=await prepareStaySources(state.input,{...state.options,searchHotels:async query=>({...await state.api.hotelSearch(query),truncated:true})});
+ assert.equal(prepared.status,'incomplete');assert.ok(prepared.nights.every(row=>row.issues.includes('truncated')));assert.ok(prepared.records.every(row=>row.result.truncated===true));
+ state.input.retainedRecords=clone(prepared.records);state.clock=CLOCK+1000;
+ const retained=await prepareStaySources(state.input,{now:state.options.now,searchHotels:()=>{throw new Error('truncated retained source must not refresh');}});
+ assert.equal(retained.status,'incomplete');assert.ok(retained.nights.every(row=>row.issues.includes('truncated')&&row.issues.includes('retained-coverage-unknown')));assert.deepEqual(retained.records,prepared.records);assert.equal(retained.expiry,prepared.expiry);assert.equal(state.calls,2);
+});
 test('provider failures permit explicit incomplete batches with successful observations, never complete claims',async()=>{
  for(const status of ['disabled','no-data','budget-exhausted','unavailable']){
   const state=setup();let count=0;const result=await prepareStaySources(state.input,{...state.options,searchHotels:query=>++count===1?state.api.hotelSearch(query):Promise.resolve({status})});

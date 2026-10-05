@@ -51,6 +51,21 @@ test('same-ticket detail fill never renews rates or adopts a changed price, offe
  later.detailExpiresAt=iso(150000);const capped=collect(unchanged,later,query(),value,area,time+100000);assert.equal(capped[0].expiry,time+150000);
  assert.deepEqual(collect(capped,null,query(),value,area,time+150000),[]);
 });
+test('collector preserves known supplier truncation without turning omitted or false coverage into completeness',()=>{
+ const raw=rates();raw.truncated=true;const before=structuredClone(raw),records=collect([],raw);
+ assert.equal(records[0].result.truncated,true);assert.deepEqual(raw,before);assert.equal(records[0].expiry,time+600000);assert.equal(records[0].result.fetchedAt,iso(0));assert.ok(Object.isFrozen(records[0].result));
+ for(const flag of [undefined,false]){const other=rates();if(flag!==undefined)other.truncated=flag;assert.equal(collect([],other)[0].result.truncated,undefined);}
+});
+test('same-ticket omitted or false detail coverage never clears known truncation or renews its original deadlines',()=>{
+ const raw=rates();raw.truncated=true;const original=collect([],raw);
+ for(const flag of [undefined,false,true]){
+  const detail=rates();detail.fetchedAt=iso(100000);detail.quoteExpiresAt=iso(700000);if(flag!==undefined)detail.truncated=flag;
+  const retained=collect(original,detail,query(),current(),areas(),time+100000);
+  assert.equal(retained[0].result.truncated,true);assert.equal(retained[0].expiry,time+600000);assert.equal(retained[0].result.fetchedAt,iso(0));assert.equal(retained[0].result.quoteExpiresAt,iso(600000));
+ }
+ const first=collect([],rates()),detail=rates();detail.truncated=true;
+ assert.equal(collect(first,detail)[0].result.truncated,true);assert.equal(first[0].result.truncated,undefined);
+});
 test('editing timetable or road context purges all retained nights without retimestamping',()=>{
  const first=collect([],rates()),changed=current();changed.schedule.departureTime='10:00';
  assert.deepEqual(collect(first,null,query(),changed,areas(changed)),[]);

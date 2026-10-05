@@ -32,6 +32,7 @@ function setup({fetchImpl,legacy=false,realClock=false,responseDurationMs=0}={})
 
 test('restaurant work hints validate exact queries and observe cache expiry without calls or mutations',async()=>{
  let clock=START,fetches=0;const lanes={},provider=createRestaurantProvider({env:{},lanes,now:()=>clock,fetchImpl:async()=>{fetches++;return Response.json({elements:[]});}}),input={coordinates:origin.coordinates,radiusMeters:1000};
+ assert.equal(provider.capabilities().cacheRetentionMs,900000,'successful cold reuse requires an explicit original observation retention contract');
  assert.deepEqual(provider.queryWorkHint(input),{kind:'cold',expiresAt:null,nextAdmissionDelayMs:0});assert.deepEqual(provider.queryWorkHint({coordinates:origin.coordinates}),provider.queryWorkHint(input));assert.equal(fetches,0);assert.equal(lanes.requests,0);assert.equal(lanes.bytes,0);assert.equal(lanes.pending.size,0);assert.equal(lanes.cache.size,0);
  for(const invalid of [{...input,extra:true},{...input,radiusMeters:3000},{coordinates:[NaN,0]}])assert.throws(()=>provider.queryWorkHint(invalid),{code:'INVALID_RESTAURANT_QUERY'});
  await provider.query(input);const stored=[...lanes.cache.values()][0],expiry=new Date(START+900000).toISOString();clock+=500;

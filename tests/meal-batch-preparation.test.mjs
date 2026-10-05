@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {prepareMealSources,getMealPreparationContext} from '../public/meal-source-preparation.mjs';
+import * as mealSources from '../public/meal-source-preparation.mjs';
 import {mealRoadContext} from '../public/meal-road-search.mjs';
 import {defaultMealPreferences} from '../public/meal-agenda.mjs';
 import {emptyTripMeals} from '../public/trip-meals.mjs';
@@ -186,4 +187,33 @@ test('batch progress callbacks cannot publish beyond changed or expired captured
 test('legacy injected callers keep six sequential requests, pauses and original observation shape',async()=>{
  const state=await fixture(),requests=[],waits=[],progress=[];const prepared=await prepareMealSources(state.input,{now:()=>state.clock,searchCorridor:async request=>{requests.push(clone(request));return clone(state.reply.results[requests.length-1]);},wait:async milliseconds=>waits.push(milliseconds),onProgress:value=>progress.push(value)});
  assert.equal(prepared.status,'ready');assert.equal(requests.length,6);assert.deepEqual(waits,Array(5).fill(2000));assert.deepEqual(prepared.observations,state.reply.results.map((result,index)=>({windowId:state.reply.windowIds[index],request:requests[index],result})));assert.equal(progress.length,6);
+});
+
+function admittedReply(request,clock){
+ const branches=request.branches.map(raw=>({road:{quoteToken:raw.quoteToken,routeId:raw.routeId},context:clone(raw.context),radiusMeters:raw.radiusMeters,windowIds:raw.context.stops.length===2?['2026-10-05:lunch','2026-10-05:dinner','2026-10-06:lunch','2026-10-06:dinner','2026-10-07:lunch','2026-10-07:dinner']:[],areaCount:18,expiresAt:iso(START+900000)}));
+ return {status:'admitted',scope:'meal-composition-admission',branches,expiresAt:iso(START+900000),counts:{areas:18*branches.length,newAreas:18,reusedAreas:18*(branches.length-1),physicalAttempts:1}};
+}
+test('whole-branch admission validates every obligation before one side-effect-free transport request',async()=>{
+ const f=await fixture(),before=clone(f.input),received=[];
+ await mealSources.admitMealSourceBranches([f.input,clone(f.input),clone(f.input)],{now:()=>f.clock,admitBranches:async request=>{received.push(clone(request));return admittedReply(request,f.clock);}});
+ assert.equal(received.length,1);assert.equal(received[0].branches.length,3);assert.deepEqual(Object.keys(received[0]),['branches']);assert.deepEqual(received[0].branches[0],{...clone(f.context.requestBase),meals:clone(f.preview.meals),radiusMeters:2000});assert.deepEqual(f.input,before);
+});
+test('a later required energy/meal overflow prevents all composition admission work',async()=>{
+ const f=await fixture(),overflow=await fixture({existingMeal:true});overflow.input.meals=emptyTripMeals();assert.equal(getMealPreparationContext(overflow.input,{now:overflow.clock}).queryCount,6);let calls=0;
+ await assert.rejects(mealSources.admitMealSourceBranches([f.input,overflow.input],{now:()=>Math.max(f.clock,overflow.clock),admitBranches:async()=>{calls++;}}),{message:'limit'});assert.equal(calls,0);
+});
+for(const [name,mutate]of Object.entries({
+ missing:reply=>reply.branches.pop(),reordered:reply=>reply.branches.reverse(),renewed:reply=>reply.expiresAt=iso(START+900001),extra:reply=>reply.token='invented',inconsistent:reply=>reply.counts.newAreas++,forgedRoad:reply=>reply.branches[0].road.quoteToken='x'.repeat(32),forgedWindow:reply=>reply.branches[0].windowIds.pop(),authority:reply=>reply.branches[0].areas=[]
+}))test('composition admission rejects '+name+' without any usable authority',async()=>{
+ const f=await fixture(),second=clone(f.input);second.radiusMeters=1000;let calls=0;
+ await assert.rejects(mealSources.admitMealSourceBranches([f.input,second],{now:()=>f.clock,admitBranches:async request=>{calls++;const reply=admittedReply(request,f.clock);mutate(reply);return reply;}}),{message:'source'});assert.equal(calls,1);
+});
+for(const reason of ['cancelled','changed','expired'])test('composition admission checks '+reason+' after transport returns',async()=>{
+ const f=await fixture(),controller=new AbortController();let calls=0;
+ await assert.rejects(mealSources.admitMealSourceBranches([f.input],{now:()=>f.clock,signal:controller.signal,admitBranches:async request=>{calls++;const reply=admittedReply(request,f.clock);if(reason==='cancelled')controller.abort();if(reason==='changed')f.input.radiusMeters=1000;if(reason==='expired')f.clock=START+900000;return reply;}}),{message:reason});assert.equal(calls,1);
+});
+test('composition admission propagates conserved allowance errors and rejects sparse/oversize branch declarations',async()=>{
+ const f=await fixture(),error=new PlanningLimitError('PLANNING_ALLOWANCE',429,'TEST ONLY exhausted family');
+ await assert.rejects(mealSources.admitMealSourceBranches([f.input],{now:()=>f.clock,admitBranches:async()=>{throw error;}}),value=>value===error);
+ let calls=0;for(const inputs of [[f.input,f.input,f.input,f.input],Object.assign([f.input,f.input],{other:true}),[f.input,,f.input]])await assert.rejects(mealSources.admitMealSourceBranches(inputs,{now:()=>f.clock,admitBranches:async()=>{calls++;}}),{message:'invalid'});assert.equal(calls,0);
 });

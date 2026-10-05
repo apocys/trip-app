@@ -125,6 +125,40 @@ export function getMealPreparationContext(input,{now=Date.now(),online=true}={})
  return clone({...result,status,reason,agendaStatus:agenda.status,timingIssues,windows,queryCount:queries,existingMeals:existing,existingNeedsReview,meals,contextIdentity:bound.identity});
 }
 
+/** Check every actual initial/revised branch before meal discovery. This is
+ * a read-only snapshot, never a reservation, source proof or new family clock.
+ * @param {any[]} inputs
+ * @param {{admitBranches?:(request:any,options:{signal?:AbortSignal})=>Promise<any>,signal?:AbortSignal,isCurrent?:()=>boolean,now?:()=>number}} dependencies
+ */
+export async function admitMealSourceBranches(inputs,{admitBranches,signal,isCurrent=()=>true,now=Date.now}={}){
+ if(typeof now!=='function'||typeof isCurrent!=='function'||admitBranches!==undefined&&typeof admitBranches!=='function'||!Array.isArray(inputs)||inputs.length<1||inputs.length>3||Reflect.ownKeys(inputs).length!==inputs.length+1||Array.from({length:inputs.length},(_,index)=>Object.hasOwn(inputs,index)).some(value=>!value))fail('invalid');
+ let captured,identity;try{captured=clone(inputs);identity=key(inputs);}catch{fail('invalid');}
+ const start=now(),deadlines=[];
+ function guard(){
+  if(signal?.aborted)fail('cancelled');if(!isCurrent()||key(inputs)!==identity)fail('changed');
+  const time=now();if(!Number.isSafeInteger(time)||time<start||deadlines.some(expiry=>!Number.isSafeInteger(expiry)||expiry<=time))fail('expired');return time;
+ }
+ guard();const previews=[],requests=[],expected=[];
+ for(const input of captured){
+  const time=guard(),preview=getMealPreparationContext(input,{now:time});
+  if(!['supported','fulfilled','no-meals'].includes(preview.status)||preview.existingNeedsReview||preview.timingIssues.length||preview.windows.some(row=>row.issues.length||row.status==='unknown'||row.status==='not-searched'))fail('meal-policy');
+  if(input.snapshot.stops.length+preview.queryCount>8)fail('limit');
+  deadlines.push(preview.expiry);guard();
+  const context=mealRoadContext(input.snapshot,{departureDate:input.departureDate,schedule:input.schedule,mealPreferences:input.mealPreferences,foodPreferences:input.foodPreferences,now:time});if(!context)fail('source');
+  const windowIds=preview.windows.filter(row=>row.willQuery).map(row=>row.window.id),derived=windowIds.map(windowId=>deriveMealRoadAreas(context.selected,context.requestBase.context,windowId));if(derived.some(row=>row.status!=='ready'))fail('meal-policy');
+  requests.push({...clone(context.requestBase),meals:clone(preview.meals),radiusMeters:input.radiusMeters});previews.push(preview);
+  expected.push({road:{quoteToken:context.requestBase.quoteToken,routeId:context.requestBase.routeId},context:clone(context.requestBase.context),radiusMeters:input.radiusMeters,windowIds,areaCount:derived.reduce((sum,row)=>sum+row.areas.length,0),expiresAt:new Date(preview.expiry).toISOString()});
+ }
+ guard();const expiry=Math.min(...deadlines),areas=expected.reduce((sum,row)=>sum+row.areaCount,0);
+ // Legacy injected callers retain pure obligation checks. Actual app transport
+ // supplies admission; packed/fulfilled meals need no registry or supplier work.
+ if(admitBranches&&areas){
+  let reply;try{reply=await admitBranches({branches:clone(requests)},{signal});}catch(error){guard();throw error;}guard();
+  if(!exact(reply,['status','scope','branches','expiresAt','counts'])||reply.status!=='admitted'||reply.scope!=='meal-composition-admission'||!Array.isArray(reply.branches)||Reflect.ownKeys(reply.branches).length!==reply.branches.length+1||reply.branches.length!==expected.length||!same(reply.branches,expected)||reply.expiresAt!==new Date(expiry).toISOString()||!exact(reply.counts,['areas','newAreas','reusedAreas','physicalAttempts'])||reply.counts.areas!==areas||!['newAreas','reusedAreas','physicalAttempts'].every(name=>Number.isSafeInteger(reply.counts[name])&&reply.counts[name]>=0&&reply.counts[name]<=areas)||reply.counts.newAreas+reply.counts.reusedAreas!==areas)fail('source');
+ }
+ guard();return clone({previews,expiry});
+}
+
 /** At most six actual dated, unfulfilled suggest windows use one captured
  * timetable batch, or sequential corridors for legacy injected callers (each
  * already bounded to three source areas). Packed/existing meals consume no query slots. Excess supported

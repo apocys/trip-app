@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {prepareEasyJointDrafts,bindEasyJointAssessment,easyJointComparisonGroups,bindEasyJointAssessments} from '../public/easy-joint-drafts.mjs';
 import {selectedItineraryFixture,SELECTED_ITINERARY_CLOCK as CLOCK} from './fixtures/selected-itinerary-fixture.mjs';
 import {liveHotelRoadContext} from '../public/live-planner.mjs';
-import {defaultMealPreferences} from '../public/meal-agenda.mjs';
+import {defaultMealPreferences,assessMealAgenda} from '../public/meal-agenda.mjs';
+import {deriveMealRoadAreas} from '../public/meal-road-position.mjs';
 import {prepareMealSources} from '../public/meal-source-preparation.mjs';
 import {prepareEnergySources} from '../public/energy-source-preparation.mjs';
 import {createMealRoadSearchService} from '../server/meal-road-search.mjs';
@@ -169,7 +170,7 @@ async function freshJointFixture(t,{mode='suggest',mandatory=false,nights=2}={})
  const input={current,mealInput,areas,hotelRecords:[]},prepared={stays,energy:null,meals:null,guests,expiry:stays.expiry,nightDepartures:anchors.map((anchor,index)=>({anchorToken:anchor.anchorToken,nextDepartureTime:index===0?'10:45':'07:00'}))};
  prepared.nightDeclarations=anchors.map(anchor=>({anchorToken:anchor.anchorToken,activityMinutes:15,restMinutes:480,extraCost:''}));
  const deps={now:()=>clock,wait:async ms=>{waits.push(ms);clock+=ms;wall+=ms;},route:async request=>{starts.push(clock);requests.push(clone(request));return register(request,++routeCalls);},searchCorridor:async(request,options)=>{queryCalls++;corridorStarts.push(clock);const result=await corridor.search(request,options);corridorEnds.push(clock);return result;}};
- return {input,prepared,deps,api,starts,corridorStarts,corridorEnds,waits,requests,get clock(){return clock;},set clock(value){clock=value;},get routeCalls(){return routeCalls;},get queryCalls(){return queryCalls;}};
+ return {input,prepared,deps,api,entries,starts,corridorStarts,corridorEnds,waits,requests,get clock(){return clock;},set clock(value){clock=value;},get routeCalls(){return routeCalls;},get queryCalls(){return queryCalls;}};
 }
 
 test('fresh joint hotel quotes, declared stay activity and dated meals bind to actual retained fuel assessment',async t=>{
@@ -341,3 +342,24 @@ test('fresh source-only fuel meal stabilization dispatches the supplied complete
  const f=await addFreshFuel(await freshJointFixture(t,{nights:1}));f.input.areas.anchors=[];f.prepared.stays=null;delete f.prepared.nightDeclarations;delete f.prepared.nightDepartures;let batchCalls=0,corridorCalls=0;
  await assert.rejects(prepareEasyJointDrafts(f.input,f.prepared,{...f.deps,searchBatch:async request=>{batchCalls++;assert.deepEqual(Object.keys(request).sort(),['quoteToken','routeId','context','meals','radiusMeters'].sort());assert.equal(Object.hasOwn(request,'windowIds'),false);throw Object.assign(new Error('TEST ONLY batch reached'),{code:'PLANNING_OPERATION'});},searchCorridor:async()=>{corridorCalls++;throw new Error('legacy corridor must not run');}}),/TEST ONLY batch reached/);assert.equal(batchCalls,1);assert.equal(corridorCalls,0);
 });
+
+test('source-only fuel gathers both real refill roads before any meal discovery or final purchase sizing',async t=>{
+ const f=await addFreshFuel(await freshJointFixture(t,{nights:1}));f.input.areas.anchors=[];f.prepared.stays=null;delete f.prepared.nightDeclarations;delete f.prepared.nightDepartures;let meals=0,sized=0,admissions=0;
+ const batch=await prepareEasyJointDrafts(f.input,f.prepared,{...f.deps,admitBranches:async request=>{admissions++;if(admissions===1){assert.equal(request.branches.length,3);assert.equal(new Set(request.branches.map(row=>row.quoteToken)).size,3);assert.equal(f.routeCalls,2);assert.equal(meals,0);assert.equal(sized,0);}return admissionReply(request,f.entries);},searchCorridor:async(request,options)=>{meals++;assert.ok(f.routeCalls>=2);return f.deps.searchCorridor(request,options);},planFuelPurchases:async request=>{sized++;assert.ok(meals>0);return f.deps.planFuelPurchases(request);}});
+ assert.equal(batch.plans.length,3);assert.equal(sized,2);assert.equal(admissions,4);assert.equal(meals,batch.mealQueryCount);
+});
+test('source-only fuel admission denial keeps all original declarations and spends no meal or purchase query',async t=>{
+ const f=await addFreshFuel(await freshJointFixture(t,{nights:1}));f.input.areas.anchors=[];f.prepared.stays=null;delete f.prepared.nightDeclarations;delete f.prepared.nightDepartures;const before=clone({input:f.input,prepared:f.prepared});let sized=0,admissions=0;
+ await assert.rejects(prepareEasyJointDrafts(f.input,f.prepared,{...f.deps,admitBranches:async request=>{admissions++;assert.equal(request.branches.length,3);throw new TypeError('limit');},planFuelPurchases:async()=>{sized++;}}),/limit/);
+ assert.equal(admissions,1);assert.equal(f.routeCalls,2);assert.equal(f.queryCalls,0);assert.equal(sized,0);assert.deepEqual({input:f.input,prepared:f.prepared},before);
+});
+
+// TEST ONLY admission envelope from the fixture's actual registered roads;
+// it supplies no source observation or selected venue authority.
+function admissionReply(request,entries){
+ const branches=request.branches.map(raw=>{
+  const entry=entries.get(raw.quoteToken),selected=entry.routes.find(row=>row.id===raw.routeId),agenda=assessMealAgenda(selected,raw.context.stops,raw.context.schedule,{departureDate:raw.context.departureDate,preferences:raw.context.mealPreferences}),windowIds=agenda.windows.filter(row=>row.mode==='suggest').map(row=>row.id);
+  return {road:{quoteToken:raw.quoteToken,routeId:raw.routeId},context:clone(raw.context),radiusMeters:raw.radiusMeters,windowIds,areaCount:windowIds.reduce((sum,id)=>sum+deriveMealRoadAreas(selected,raw.context,id).areas.length,0),expiresAt:iso(entry.expiresAt)};
+ }),areas=branches.reduce((sum,row)=>sum+row.areaCount,0),expiry=Math.min(...branches.map(row=>Date.parse(row.expiresAt)));
+ return {status:'admitted',scope:'meal-composition-admission',branches,expiresAt:iso(expiry),counts:{areas,newAreas:areas,reusedAreas:0,physicalAttempts:Math.min(areas,branches.length)}};
+}

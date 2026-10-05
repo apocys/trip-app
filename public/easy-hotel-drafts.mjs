@@ -1,7 +1,7 @@
 import {prepareOvernightJourneys} from './overnight-journeys.mjs';
 import {overnightJourneyContext} from './overnight-journeys-ui.mjs';
 import {prepareStaySources} from './stay-source-preparation.mjs';
-import {prepareMealSources,getMealPreparationContext,MAX_MEAL_SOURCE_WINDOWS,EASY_MEAL_CORRIDOR_LIMIT,EASY_EV_MEAL_CORRIDOR_LIMIT} from './meal-source-preparation.mjs';
+import {prepareMealSources,admitMealSourceBranches,getMealPreparationContext,MAX_MEAL_SOURCE_WINDOWS,EASY_MEAL_CORRIDOR_LIMIT,EASY_EV_MEAL_CORRIDOR_LIMIT} from './meal-source-preparation.mjs';
 import {prepareEasyTripDrafts} from './easy-trip-drafts.mjs';
 import {liveHotelRoadContext} from './live-planner.mjs';
 import {itineraryCompatibilityKey} from './itinerary-comparison-ui.mjs';
@@ -12,6 +12,17 @@ import {assessTripSchedule,resolveScheduleLocal} from './trip-schedule.mjs';
 const clone=structuredClone,key=value=>JSON.stringify(value),same=(a,b)=>key(a)===key(b),fail=code=>{throw new TypeError(code);};
 const instant=value=>typeof value==='number'?value:Date.parse(value??'');
 const exact=(value,fields)=>value&&typeof value==='object'&&!Array.isArray(value)&&Reflect.ownKeys(value).length===fields.length&&Reflect.ownKeys(value).every(field=>typeof field==='string'&&fields.includes(field));
+const dense=(value,max)=>Array.isArray(value)&&value.length<=max&&Reflect.ownKeys(value).length===value.length+1&&Array.from({length:value.length},(_,index)=>Object.hasOwn(value,index)).every(Boolean);
+// Retained collector rows deliberately lack a supplier coverage frame. This
+// composer promises a limited shortlist, so a deliberate retry may reuse them
+// only when unknown coverage is the sole issue and their private trip binding
+// survives independent source validation. Discovery itself stays incomplete.
+function retainedShortlist(stays,binding){
+ return stays?.status==='incomplete'&&stays.reason==='retained-coverage-unknown'
+  &&dense(stays.observations,0)&&dense(stays.records,24)&&stays.records.length>0&&stays.records.every(record=>record?.binding===binding)
+  &&dense(stays.nights,2)&&stays.nights.length>0&&stays.nights.some(row=>!row?.existingStay)
+  &&stays.nights.every(row=>row&&dense(row.issues,1)&&(row.existingStay?row.issues.length===0:dense(row.choices,24*12*3)&&row.choices.length>0&&same(row.issues,['retained-coverage-unknown'])));
+}
 function nightDeclarationsFor(missing,batch,timeZone){
  if(!Object.hasOwn(batch,'nightDeclarations'))return null;
  const declarations=batch.nightDeclarations,departures=batch.nightDepartures;
@@ -36,10 +47,10 @@ const sleep=(ms,signal)=>new Promise((resolve,reject)=>{
  * restaurant observations remain detached and are never published to collectors.
  * @param {{current:any,mealInput:any,areas:any,hotelRecords?:any[]}} input
  * @param {any} prepared
- * @param {{route?:(request:any,options:{signal?:AbortSignal})=>Promise<any>,searchCorridor?:(request:any,options:{signal?:AbortSignal})=>Promise<any>,searchBatch?:(request:any,options:{signal?:AbortSignal})=>Promise<any>,signal?:AbortSignal,isCurrent?:()=>boolean,now?:()=>number,wait?:(milliseconds:number,signal?:AbortSignal)=>Promise<any>,onProgress?:(progress:{completed:number,total:number})=>void,transformBranch?:(plan:any,options:any)=>Promise<any>,selectHotelBranches?:(count:number)=>number[],allowMealTimingGroups?:boolean,composeMealBranch?:(plan:any,options:any)=>Promise<any>,roadCallLimit?:number,mealCallLimit?:number}} dependencies
+ * @param {{route?:(request:any,options:{signal?:AbortSignal})=>Promise<any>,searchCorridor?:(request:any,options:{signal?:AbortSignal})=>Promise<any>,searchBatch?:(request:any,options:{signal?:AbortSignal})=>Promise<any>,admitBranches?:(request:any,options:{signal?:AbortSignal})=>Promise<any>,signal?:AbortSignal,isCurrent?:()=>boolean,now?:()=>number,wait?:(milliseconds:number,signal?:AbortSignal)=>Promise<any>,onProgress?:(progress:{completed:number,total:number})=>void,transformBranch?:(plan:any,options:any)=>Promise<any>,selectHotelBranches?:(count:number)=>number[],allowMealTimingGroups?:boolean,composeMealBranch?:(plan:any,options:any)=>Promise<any>,roadCallLimit?:number,mealCallLimit?:number}} dependencies
  */
-export async function prepareEasyHotelDrafts(input,prepared,{route,searchCorridor,searchBatch,signal,isCurrent=()=>true,now=Date.now,wait=sleep,onProgress=()=>{},transformBranch,selectHotelBranches,allowMealTimingGroups=false,composeMealBranch,roadCallLimit=transformBranch?9:6,mealCallLimit=EASY_MEAL_CORRIDOR_LIMIT}={}){
- if(transformBranch!==undefined&&typeof transformBranch!=='function')fail('invalid');
+export async function prepareEasyHotelDrafts(input,prepared,{route,searchCorridor,searchBatch,admitBranches,signal,isCurrent=()=>true,now=Date.now,wait=sleep,onProgress=()=>{},transformBranch,selectHotelBranches,allowMealTimingGroups=false,composeMealBranch,roadCallLimit=transformBranch?9:6,mealCallLimit=EASY_MEAL_CORRIDOR_LIMIT}={}){
+ if(transformBranch!==undefined&&typeof transformBranch!=='function'||admitBranches!==undefined&&typeof admitBranches!=='function')fail('invalid');
  if(composeMealBranch!==undefined&&(typeof composeMealBranch!=='function'||!transformBranch||!selectHotelBranches||!allowMealTimingGroups))fail('invalid');
  if(!Number.isSafeInteger(roadCallLimit)||roadCallLimit<1||roadCallLimit>(composeMealBranch?15:transformBranch?9:6)||!Number.isSafeInteger(mealCallLimit)||mealCallLimit<1||mealCallLimit>(composeMealBranch?EASY_EV_MEAL_CORRIDOR_LIMIT:EASY_MEAL_CORRIDOR_LIMIT))fail('invalid');
  if(selectHotelBranches!==undefined&&(typeof selectHotelBranches!=='function'||typeof transformBranch!=='function'))fail('invalid');
@@ -52,7 +63,8 @@ export async function prepareEasyHotelDrafts(input,prepared,{route,searchCorrido
  if(!same(mealInput?.snapshot,current.snapshot)||!same(mealInput?.schedule,current.schedule)||mealInput?.departureDate!==current.settings?.departureDate||!same(mealInput?.foodPreferences,current.settings?.preferences?.foodPreferences)||!same(mealInput?.meals,current.snapshot.meals??emptyTripMeals()))fail('changed');
  const originalMeals=getMealPreparationContext(mealInput,{now:start});
  if(originalMeals.status==='invalid')fail('meal-policy');if(originalMeals.status==='blocked')fail('source');
- if(!batch?.stays||batch.stays.status!=='ready'||!same(batch.stays.areas,areas)||!Array.isArray(batch.stays.records)||batch.stays.records.length>24)fail('missing-stays');
+ const retainedBinding=key({current,roadIdentity:areas?.roadIdentity}),retryShortlist=retainedShortlist(batch?.stays,retainedBinding);
+ if(!batch?.stays||batch.stays.status!=='ready'&&!retryShortlist||!same(batch.stays.areas,areas)||!Array.isArray(batch.stays.records)||batch.stays.records.length>24)fail('missing-stays');
  const context=overnightJourneyContext(current,areas,{now:start});if(context.reason||!context.nights.length)fail(context.reason||'missing-stays');
  const missing=context.nights.filter(row=>!row.stay);if(!missing.length||missing.length>2)fail('limit');
  const declarations=nightDeclarationsFor(missing,batch,current.schedule.timeZone);
@@ -72,6 +84,7 @@ export async function prepareEasyHotelDrafts(input,prepared,{route,searchCorrido
  }
  guard();
  const validated=await prepareStaySources({current,areas,guestNationality:batch.guests?.guestNationality,childAges:batch.guests?.childAges,retainedRecords:batch.stays.records},{signal,isCurrent:()=>{guard();return true;},now});guard();
+ if(retryShortlist&&!retainedShortlist(validated,retainedBinding))fail('hotel-source');
  if(validated.nights.some(row=>!row.existingStay&&(!row.choices.length||row.issues.some(issue=>issue!=='retained-coverage-unknown'))))fail('hotel-source');
  deadlines.push(validated.expiry);guard();
  const selectedRoute=current.snapshot.result.routes.find(row=>row.id===current.snapshot.selectedRouteId),legs=selectedRoute?.legs;
@@ -120,7 +133,7 @@ export async function prepareEasyHotelDrafts(input,prepared,{route,searchCorrido
  if(!Array.isArray(selectedIndices))fail('invalid');
  const hotelIndices=clone(selectedIndices);
  if(!Array.isArray(hotelIndices)||hotelIndices.length<1||hotelIndices.length>3||Reflect.ownKeys(hotelIndices).length!==hotelIndices.length+1||Array.from({length:hotelIndices.length},(_,index)=>index).some(index=>!Object.hasOwn(hotelIndices,index))||hotelIndices.some(index=>!Number.isSafeInteger(index)||index<0||index>=hotelPlans.length)||hotelPlans.some((_,index)=>!hotelIndices.includes(index)))fail('invalid');
- const plans=[],finalProposals=[],windows=[],exceptions=new Set();
+ const seeds=[];
  for(const [index,hotelIndex] of hotelIndices.entries()){
   const hotelPlan=hotelPlans[hotelIndex];
   let branchCurrent={...clone(hotelPlan),sourceExpiry:Math.min(...deadlines)};
@@ -140,9 +153,24 @@ export async function prepareEasyHotelDrafts(input,prepared,{route,searchCorrido
    if(branchCurrent?.mode!=='roads-stays'||branchCurrent.energyDraft?.joint!==false||branchCurrent.snapshot.stops.length>8)fail('invalid');
    deadlines.push(branchCurrent.expiry);guard();
   }
+  seeds.push(branchCurrent);
+ }
+ function mealBranch(value){
+  const branchInput={...clone(mealInput),snapshot:value.snapshot,schedule:value.schedule,departureDate:value.settings.departureDate,meals:value.snapshot.meals??emptyTripMeals()};
+  const preview=getMealPreparationContext(branchInput,{now:guard()});if(!['supported','fulfilled','no-meals'].includes(preview.status)||preview.existingNeedsReview||preview.timingIssues.length||preview.windows.some(row=>row.issues.length||row.status==='unknown'||row.status==='not-searched'))fail('meal-policy');if(value.snapshot.stops.length+preview.queryCount>8||mealQueryCount+preview.queryCount>mealCallLimit)fail('limit');
+  return {branchInput,preview};
+ }
+ // Gather the real transformed roads first. A later impossible seed must not
+ // spend restaurant discovery on an earlier alternative.
+ const initial=seeds.map(mealBranch);if(initial.reduce((sum,row)=>sum+row.preview.queryCount,0)>mealCallLimit)fail('limit');
+ await admitMealSourceBranches(initial.map(row=>row.branchInput),{admitBranches,signal,now,isCurrent:()=>{guard();return true;}});guard();
+ const plans=[],finalProposals=[],windows=[],exceptions=new Set();
+ for(const [index,hotelIndex] of hotelIndices.entries()){
+  const hotelPlan=hotelPlans[hotelIndex],branchCurrent=seeds[index];
   async function composeMeals(value){
-   const branchInput={...clone(mealInput),snapshot:value.snapshot,schedule:value.schedule,departureDate:value.settings.departureDate,meals:value.snapshot.meals??emptyTripMeals()};
-   const preview=getMealPreparationContext(branchInput,{now:guard()});if(!['supported','fulfilled','no-meals'].includes(preview.status)||preview.existingNeedsReview||preview.timingIssues.length||preview.windows.some(row=>row.issues.length||row.status==='unknown'||row.status==='not-searched'))fail('meal-policy');if(value.snapshot.stops.length+preview.queryCount>8||mealQueryCount+preview.queryCount>mealCallLimit)fail('limit');
+   const {branchInput,preview}=mealBranch(value);
+   // EV stabilization invokes this again with its actual revised clock seed.
+   await admitMealSourceBranches([branchInput],{admitBranches,signal,now,isCurrent:()=>{guard();return true;}});guard();
    const meals=await prepareMealSources(branchInput,{searchCorridor:pacedCorridor,...(typeof searchBatch==='function'?{searchBatch:(request,options)=>completeBatch(request,options,preview.queryCount)}:{}),signal,now,wait,isCurrent:()=>{guard();return true;}});guard();
    if(meals.status!=='ready')fail('meal-policy');deadlines.push(meals.expiry);guard();
    const fixedAreas={roadIdentity:liveHotelRoadContext(value.snapshot,{now:guard()})?.identity,expiry:Math.min(areas.expiry,hotelPlan.expiry,...deadlines),anchors:[]};

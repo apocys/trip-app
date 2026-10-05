@@ -1,7 +1,7 @@
 import {checkRequest,PlanningLimitError} from './request-lifetime.mjs';
 import {RequestError} from '../shared/planner.mjs';
 import {pause} from './fuel-detours.mjs';
-import {createMealTimetableSearch,mealLaneBusy,mealFallbackDelay,trackMealQuery} from './meal-timetable.mjs';
+import {createMealTimetableSearch,createMealCompositionAdmission,mealLaneBusy,mealFallbackDelay,trackMealQuery} from './meal-timetable.mjs';
 
 const sharedLane={active:false};
 const exact=(value,keys)=>value&&typeof value==='object'&&!Array.isArray(value)&&[Object.prototype,null].includes(Object.getPrototypeOf(value))&&Reflect.ownKeys(value).length===keys.length&&Reflect.ownKeys(value).every(key=>typeof key==='string'&&keys.includes(key));
@@ -64,5 +64,5 @@ export function createMealCorridorService({mealService,provider,now=()=>Date.now
    return {...base,status,results,expiresAt:new Date(sourceExpiry).toISOString(),counts:{planned:base.areas.length,queried:queries,completed},completed:all};
   }finally{clearTimeout(timer);signal?.removeEventListener('abort',cancel);lane.active=false;}
  }
- return {search,batch:createMealTimetableSearch({mealService,provider,now,wallNow,wait,lane,timeoutMs})};
+ return {search,admit:createMealCompositionAdmission({mealService,provider,now,wallNow,lane,timeoutMs}),batch:createMealTimetableSearch({mealService,provider,now,wallNow,wait,lane,timeoutMs})};
 }

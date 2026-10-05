@@ -11,6 +11,69 @@ export function trackMealQuery(lane,promise,wallNow,unknown){
  const completed=()=>{const end=wallNow();if(Number.isFinite(end))lane.fallbackLastEnd=end;if(lane.fallbackDrain===actual)lane.fallbackDrain=null;};
  void actual.then(completed,completed);return actual;
 }
+const exact=(value,keys)=>value&&typeof value==='object'&&!Array.isArray(value)&&[Object.prototype,null].includes(Object.getPrototypeOf(value))&&Reflect.ownKeys(value).length===keys.length&&Reflect.ownKeys(value).every(key=>typeof key==='string'&&keys.includes(key));
+const dense=value=>Array.isArray(value)&&Reflect.ownKeys(value).length===value.length+1&&Array.from({length:value.length},(_row,index)=>Object.hasOwn(value,index)).every(Boolean);
+const busy=()=>{throw new RequestError('The planner is busy. Try again shortly; your current trip is kept.',[],'PLANNER_CAPACITY');};
+/** No tokens, supplier calls, spend reservations or live registry/cache pruning.
+ * Physical attempts model successful earlier work; later failures, cache eviction,
+ * source bytes and concurrent admission still require the existing actual guards. */
+export function createMealCompositionAdmission({mealService,provider,now=Date.now,wallNow=Date.now,lane,timeoutMs=25000}){
+ return function admit(raw,options={}){
+  checkRequest(options);
+  if(!options.allowance)throw new PlanningLimitError('PLANNING_OPERATION',400,'Start a current trip search before checking meal composition.');
+  if(!exact(raw,['branches'])||!dense(raw.branches)||raw.branches.length<1||raw.branches.length>3)throw new RequestError('Provide every meal composition branch.',[],'INVALID_PROVIDER_REQUEST');
+  if(raw.branches.some(branch=>Buffer.byteLength(JSON.stringify(branch),'utf8')>16384)||Buffer.byteLength(JSON.stringify(raw),'utf8')>3*16384+64)throw new RequestError('Request is too large.',[],'BODY_TOO_LARGE');
+  // Derive every dense agenda first: a later invalid branch cannot observe capacity.
+  const prepared=raw.branches.map(branch=>mealService.prepareCorridors(branch));
+  if(mealLaneBusy(lane))busy();
+  const counts=mealService.admitCorridors(prepared,options),batched=typeof provider.queryMany==='function';
+  const capabilities=provider.capabilities?.(),reportedSpacing=capabilities?.minimumIntervalMs,spacing=Number.isFinite(reportedSpacing)?Math.max(2000,reportedSpacing):2000;
+  const cacheRetention=capabilities?.cacheRetentionMs,canRetain=Number.isFinite(cacheRetention)&&cacheRetention>0;
+  const projected=new Map(),remaining=options.allowance.snapshotAllowance?.().restaurants?.remaining;let physicalAttempts=0,elapsed=0,lastProjectedStart=-Infinity;
+  const needsCold=(hint,clock)=>{
+   if(!hint)return true;
+   if(hint.kind==='cache')return !Number.isFinite(Date.parse(hint.expiresAt))||Date.parse(hint.expiresAt)<=clock;
+   return !['join','disabled'].includes(hint.kind);
+  };
+  for(const branch of prepared){
+   const inputs=branch.windows.flatMap(row=>row.areas).map(area=>({coordinates:area.point.coordinates.slice(),radiusMeters:branch.radiusMeters}));
+   if(!inputs.length)continue;
+   const hint=batched&&typeof provider.queryManyWorkHint==='function'?provider.queryManyWorkHint(inputs):null;
+   const hints=inputs.map(input=>typeof provider.queryWorkHint==='function'?provider.queryWorkHint(input):null);
+   if(hint?.kind==='busy'&&hint.nextAdmissionDelayMs===null||hints.some(row=>row?.kind==='busy'&&row.nextAdmissionDelayMs===null))busy();
+   const clock=now(),previousElapsed=elapsed;
+   const delayFor=work=>work&&['cold','busy'].includes(work.kind)&&Number.isFinite(work.nextAdmissionDelayMs)?Math.max(0,work.nextAdmissionDelayMs):work&&['cache','join','disabled'].includes(work.kind)?0:mealFallbackDelay(lane,wallNow(),spacing);
+   const retain=(input,work,start)=>{
+    const key=JSON.stringify(input),forecast=clock+start;
+    if((projected.get(key)??-Infinity)>forecast)return;
+    if(work?.kind==='cache'&&!needsCold(work,forecast))projected.set(key,Date.parse(work.expiresAt));
+    else if(canRetain&&work&&['cache','cold','busy','join'].includes(work.kind))projected.set(key,Math.min(branch.bound.expiry,forecast+cacheRetention));
+   };
+   if(batched){
+    const forecast=clock+elapsed,novel=inputs.some((input,index)=>(projected.get(JSON.stringify(input))??-Infinity)<=forecast&&needsCold(hints[index],forecast));
+    const cold=needsCold(hint,forecast)&&novel?1:0;
+    if(cold){const start=Math.max(elapsed,delayFor(hint),lastProjectedStart+spacing);elapsed=start+7000;lastProjectedStart=start;physicalAttempts++;inputs.forEach((input,index)=>retain(input,hints[index]??hint,start));}
+    else inputs.forEach((input,index)=>retain(input,hints[index],elapsed));
+   }else{
+    // Unknown or cache-less adapters dispatch each selector. Only an explicit
+    // retention contract plus an authoritative hint can project later reuse.
+    for(const [index,input]of inputs.entries()){
+     const work=hints[index],forecast=clock+elapsed;
+     if((projected.get(JSON.stringify(input))??-Infinity)>forecast||!needsCold(work,forecast)){retain(input,work,elapsed);continue;}
+     const start=Math.max(elapsed,delayFor(work),lastProjectedStart+spacing);elapsed=start;lastProjectedStart=start;physicalAttempts++;retain(input,work,start);
+    }
+   }
+   if(Number.isFinite(remaining)&&physicalAttempts>remaining)throw new PlanningLimitError('PLANNING_ALLOWANCE',429,'The complete meal composition exceeds this trip search allowance.');
+   // Keep the same prospective single-batch timeout and minimum legacy pacing;
+   // cumulative branches consume one family lifetime, never fresh ninety seconds.
+   const cap=Number.isFinite(timeoutMs)?Math.max(1,Math.min(25000,timeoutMs)):25000;
+   if(elapsed-previousElapsed>=cap||elapsed>=Math.min(branch.bound.expiry-now(),options.allowance.remainingMs?.()??Infinity))throw new PlanningLimitError('PLANNING_DEADLINE',504,'The complete meal composition cannot fit the remaining search lifetime.');
+  }
+  checkRequest(options);if(prepared.some(branch=>!branch.bound.current()))throw new RequestError('The meal composition expired.',[],'INVALID_PROVIDER_REQUEST');
+  const branches=prepared.map(branch=>({road:structuredClone(branch.base.road),context:structuredClone(branch.base.context),radiusMeters:branch.radiusMeters,windowIds:branch.windows.map(row=>row.windowId),areaCount:branch.windows.reduce((sum,row)=>sum+row.areas.length,0),expiresAt:new Date(branch.bound.expiry).toISOString()}));
+  return {status:'admitted',scope:'meal-composition-admission',branches,expiresAt:new Date(Math.min(...prepared.map(branch=>branch.bound.expiry))).toISOString(),counts:{...counts,physicalAttempts}};
+ };
+}
 /** Complete dated meal discovery. All geographic positions remain server-owned. */
 export function createMealTimetableSearch({mealService,provider,now=Date.now,wallNow=Date.now,wait=pause,lane,timeoutMs=25000}){
  return async function batch(raw,options={}){

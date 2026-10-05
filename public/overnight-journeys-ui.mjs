@@ -66,6 +66,10 @@ export function collectOvernightJourneyQuotes(records,result,query,areas,current
   if(!Number.isFinite(expiry)||expiry<=now)return freeze(retained);
   const normalized=retainItineraryHotelQuotes(previous?[{expiry:previous.expiry,query:Object.fromEntries(Object.entries(previous.query).filter(([key])=>key!=='anchorToken')),result:previous.result}]:[],result,originalQuery,{now}).find(row=>row.result.quoteToken===result.quoteToken);
   if(!normalized)return freeze(retained);
+  // Normalized rate DTOs omit supplier coverage. Preserve an observed limitation
+  // monotonically: a later detail reply cannot erase known truncation, and an
+  // omitted/false flag still supplies no exhaustive-coverage promise.
+  if(previous?.result.truncated===true||result.truncated===true)normalized.result.truncated=true;
   if(guestChanged)retained=[];
   normalized.expiry=Math.min(normalized.expiry,expiry);normalized.result.quoteExpiresAt=new Date(normalized.expiry).toISOString();
   for(const field of ['roadExpiresAt','detailExpiresAt']){

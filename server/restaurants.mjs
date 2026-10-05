@@ -204,6 +204,7 @@ export function createRestaurantProvider({ env = process.env, fetchImpl = global
       processLocalLimits: true, persistentBudgetRequired: production, persistentBudgetControlled: production && budgetReady,
       limitScope: production ? 'single-host persistent attempts; process-local pacing and response limits' : 'process-local development reference limits', minimumIntervalMs: spacing,
       maxDailyRequests: maxRequests, maxDailyResponseBytes: maxBytes, maxResponseBytes: LIMITS.responseBytes,
+      cacheRetentionMs: LIMITS.cacheMs,
       maxCandidates: 12, radiusOptions: [500, 1000, 2000], ratings: false, prices: false, availability: false, entrancesVerified: false };
   }
   /** Read-only work observation. Dispatch admission and source freshness remain authoritative. */

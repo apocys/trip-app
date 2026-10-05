@@ -37,27 +37,43 @@ export function createMealRoadSearchService({getRouteEntry,provider,now=()=>Date
  function assertIssuedAccess(stored,raw,options){
   if(stored.issuedFor&&!same(stored.issuedFor,issuer(options,raw.radiusMeters)))fail();
  }
- function issue(base,positions,expiry,issuedFor=null,options={}){
-  checkRequest(options);const clock=now(),rows=[],values=[];
-  if(issuedFor)for(const stored of areas.values())if(stored.expiresAt>clock&&stored.issuedFor?.principal===issuedFor.principal&&same(stored.issuedFor.root,issuedFor.root)&&same(stored.road,base.road)){
-   // One road ticket is immutable: never turn a changed supplier stamp into
-   // renewed authority merely because an exact reuse lookup no longer matches.
+ /** Shared exact allocation logic: inspection never publishes or renews records. */
+ function allocation(store,base,positions,expiry,issuedFor,clock,makeToken){
+  const rows=[],values=[];
+  if(issuedFor)for(const stored of store.values())if(stored.expiresAt>clock&&stored.issuedFor?.principal===issuedFor.principal&&same(stored.issuedFor.root,issuedFor.root)&&same(stored.road,base.road)){
    if(stored.expiresAt!==expiry||stored.fetchedAt!==base.fetchedAt||!same(stored.source,base.source))fail();
   }
   for(const position of positions){
    let prior;
-   if(issuedFor)for(const stored of areas.values()){
+   if(issuedFor)for(const stored of [...store.values(),...rows.map(([_key,value])=>value)]){
     if(stored.expiresAt<=clock||!same(stored.issuedFor,issuedFor)||!same(stored.road,base.road)||!same(stored.context,base.context))continue;
     const {token:ignored,...derived}=stored.area;if(same(derived,position)){prior=stored;break;}
    }
    if(prior){values.push(structuredClone(prior.area));continue;}
-   const value={...structuredClone(position),token:randomBytes(24).toString('base64url')};values.push(value);
+   const value={...structuredClone(position),token:makeToken()};values.push(value);
    rows.push([value.token,{...structuredClone(base),area:structuredClone(value),expiresAt:expiry,...(issuedFor?{issuedFor:structuredClone(issuedFor)}:{})}]);
   }
-  // Reuse does not rewrite live records. Every genuinely new row fits before
-  // any insertion, and no other traveller's authority is evicted for space.
+  return {rows,values};
+ }
+ function issue(base,positions,expiry,issuedFor=null,options={}){
+  checkRequest(options);const clock=now(),{rows,values}=allocation(areas,base,positions,expiry,issuedFor,clock,()=>randomBytes(24).toString('base64url'));
   checkTicketPublication(areas,rows,TICKET_LIMITS.meals,clock);checkRequest(options);
   for(const [key,value]of rows)areas.set(key,value);return values;
+ }
+ /** Simulate all branches on one private copy, including existing listings. */
+ function admitCorridors(prepared,options={}){
+  checkRequest(options);const clock=now(),snapshot=structuredClone(areas);let sequence=0,total=0,newAreas=0;
+  const makeToken=()=>{let value;do{value='admission'+String(sequence++).padStart(23,'0');}while(snapshot.has(value));return value;};
+  for(const branch of prepared){
+   if(!branch.bound.current())fail();
+   const positions=branch.windows.flatMap(row=>row.areas),issuedFor=issuer(options,branch.radiusMeters);
+   if(!issuedFor)throw new PlanningLimitError('PLANNING_OPERATION',400,'Start a current trip search before checking meal composition.');
+   const {rows}=allocation(snapshot,branch.base,positions,branch.bound.expiry,issuedFor,clock,makeToken);
+   checkTicketPublication(snapshot,rows,TICKET_LIMITS.meals,clock);
+   for(const [key,value]of rows)snapshot.set(key,value);
+   total+=positions.length;newAreas+=rows.length;
+  }
+  checkRequest(options);return {areas:total,newAreas,reusedAreas:total-newAreas};
  }
  function area(raw){
   const {bound,context,base}=prepare(raw),derived=deriveMealRoadArea(bound.selected,context,raw.windowId);
@@ -147,5 +163,5 @@ export function createMealRoadSearchService({getRouteEntry,provider,now=()=>Date
   checkRequest(options);
   return sourceResult(raw,stored,bound,result);
  }
- return {area,search,corridorAreas,areaWorkHint,prepareCorridors,issueCorridors,searchMany,rememberSources,resolvePoints};
+ return {area,search,corridorAreas,areaWorkHint,prepareCorridors,admitCorridors,issueCorridors,searchMany,rememberSources,resolvePoints};
 }

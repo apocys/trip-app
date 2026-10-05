@@ -721,6 +721,7 @@ function initializePreciseExperience() {
     const drafts=await compose({current:input.current,mealInput:input.mealInput,areas:input.areas,hotelRecords:input.hotelRecords},prepared,{signal,isCurrent,onProgress,
       searchCorridor:(body,options)=>dispatch('/api/meal-corridor/search',body,options,'source','meals'),
       searchBatch:(body,options)=>dispatch('/api/meal-corridor/batch',body,options,'source','meals'),
+      admitBranches:(body,options)=>dispatch('/api/meal-corridor/admit',body,options,'source','meals'),
       evArrival:(body,options)=>dispatch('/api/ev/arrival-preview',body,options,'ev-incomplete','energy'),
       sessionEstimates:(body,options)=>dispatch('/api/ev/session-estimates',body,options,'ev-incomplete','energy'),
       planFuelPurchases:(body,options)=>dispatch('/api/fuel-purchase-plan',body,options,'fuel-incomplete','energy'),

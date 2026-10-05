@@ -22,7 +22,7 @@ function road(request,at,number,hours,dayHours=null){
  const steps=legs.flatMap((leg,index)=>[{legIndex:index,stepIndex:0,...leg,geometry:{type:'LineString',coordinates:[points[index].coordinates,points[index+1].coordinates]},maneuver:{type:'depart'}},{legIndex:index,stepIndex:1,durationSeconds:0,distanceMeters:0,geometry:{type:'LineString',coordinates:[points[index+1].coordinates,points[index+1].coordinates]},maneuver:{type:'arrive'}}]);
  return {status:'ready',dataMode:'provider-reference',providerMode:'reference',source:ROUTE_SOURCE,fetchedAt:iso(at),...clone(request),routes:[{id:'road-'+number,distanceMeters:legs.reduce((s,r)=>s+r.distanceMeters,0),durationSeconds:legs.reduce((s,r)=>s+r.durationSeconds,0),legs,geometry:{type:'LineString',coordinates:points.map(p=>p.coordinates)},guidance:{status:'ready',steps}}]};
 }
-async function fixture({mode='suggest',mandatory=false,nights=2,dayHours=4,hotelOptions=[4,2,3,1]}={}){
+async function fixture({mode='suggest',mandatory=false,nights=2,dayHours=4,hotelOptions=[4,2,3,1],hotelTruncated=false}={}){
  let clock=CLOCK,wall=0,routeCalls=0,queryCalls=0;const entries=new Map(),starts=[],corridorStarts=[],corridorEnds=[],waits=[],requests=[],party={adults:2,children:0,rooms:1},hours=(nights+1)*dayHours,providerLanes={},providerQueries=[];
  const api=createLiveTripServices({env:{},now:()=>clock,hotels:{capabilities:()=>({configured:true}),query:async input=>{
   const q=validateHotelQuery(input,clock),day=Number(q.checkin.slice(-2))-3;
@@ -31,7 +31,7 @@ async function fixture({mode='suggest',mandatory=false,nights=2,dayHours=4,hotel
  function register(request,number=0){const result=api.register(road(request,clock,number,hours,dayHours===4?null:dayHours),request);entries.set(result.quoteToken,{request:clone(request),routes:clone(result.routes),result:clone(result),expiresAt:Date.parse(result.quoteExpiresAt)});return result;}
  const origin=point('Origin',2.3),destination=point('Destination',3.1),stops=mandatory?[{id:'mandatory',point:point('Confirmed checkpoint',2.65),kind:'break',reservation:'confirmed',checkin:null,checkout:null,party:null,phone:'+33123456789',sourceUrl:'https://example.com/reservation'}]:[],result=register({origin,destination,waypoints:stops.map(row=>row.point)}),snapshot={historical:false,origin,destination,stops,selectedRouteId:result.routes[0].id,result,meals:emptyTripMeals()},schedule={version:1,timeZone:'Europe/Paris',departureTime:'10:30',stops:stops.map(stop=>({stopId:stop.id,breakMinutes:20,nextDepartureLocal:null}))},settings={vehicle:{kind:'petrol'},party,departureDate:'2026-10-03',preferences:{foodPreferences:['vegan'],maxDailyDrivingHours:dayHours,maxContinuousDrivingMinutes:120,totalBudgetCents:100000}},energyDraft={joint:false,capacity:'55',initial:'',reserve:'',consumption:'',minimum:'',timeValue:'',maxExtra:'',inventoryPrice:'',mode:'equal-inventory',priorContinuous:'',priorDaily:'',minimumBreak:'',minimumOvernight:'',destinationWindow:{required:false,earliest:'',latest:'',allowWait:false,open:false},stops:stops.map(blank)},current={mode:'roads-stays',snapshot,schedule,settings,energyDraft,sourceExpiry:CLOCK+900000,staySelections:{},expenses:{version:1,currency:'EUR',scope:'additional-trip-payments',mealsCents:null,parkingCents:200,otherCents:null},journey:{road:{quoteToken:result.quoteToken,routeId:snapshot.selectedRouteId},context:{departureDate:settings.departureDate,schedule,party,stops,totalBudgetCents:100000}}};
  const anchors=api.stops({quoteToken:result.quoteToken,routeId:snapshot.selectedRouteId,maxDailyDrivingHours:dayHours,departureDate:settings.departureDate}).anchors.filter(row=>row.kind==='overnight-anchor'),areas={roadIdentity:liveHotelRoadContext(snapshot,{now:clock}).identity,expiry:CLOCK+900000,anchors},guests={guestNationality:'FR',childAges:[]};
- const stays=await prepareStaySources({current,areas,...guests},{searchHotels:query=>api.hotelSearch(query),now:()=>clock});assert.equal(stays.status,'ready');
+ const stays=await prepareStaySources({current,areas,...guests},{searchHotels:async query=>({...await api.hotelSearch(query),...(hotelTruncated?{truncated:true}:{})}),now:()=>clock});assert.equal(stays.status,hotelTruncated?'incomplete':'ready');
  const prefs=defaultMealPreferences();prefs.lunch.mode=mode;prefs.dinner.mode='skip';prefs.minimumMinutes=45;
  const mealInput={snapshot,schedule,departureDate:settings.departureDate,mealPreferences:prefs,foodPreferences:settings.preferences.foodPreferences,meals:snapshot.meals,radiusMeters:2000};
  const provider=createRestaurantProvider({env:{},lanes:providerLanes,now:()=>clock,fetchImpl:async(_url,init)=>{const data=new URLSearchParams(init.body).get('data'),matches=[...data.matchAll(/around:\d+,([^,]+),([^)]+)/g)],framed=data.includes('out count');return Response.json({elements:matches.flatMap(match=>{const lat=Number(match[1]),lon=Number(match[2]),identity=Math.round(lon*100000)*10,venues=[4,2,3,1].map(i=>({type:'node',id:identity+i,lat:lat+i*.00001,lon,tags:{amenity:'restaurant',name:'TEST ONLY Cafe '+i,'addr:street':'Restaurant street','addr:housenumber':String(i),phone:'+33123456789'}}));return framed?[...venues,{type:'count',id:0,tags:{nodes:'4',ways:'0',relations:'0',total:'4'}}]:venues;})});}}),service=createMealRoadSearchService({provider,now:()=>clock,getRouteEntry:input=>entries.get(input.quoteToken)}),corridor=createMealCorridorService({mealService:service,provider,now:()=>clock,wallNow:()=>wall,lane:{active:false},wait:async ms=>{clock+=ms;wall+=ms;}});
@@ -59,6 +59,56 @@ test('packed road meals make only the three hotel routes and preserve mandatory 
 test('hotel choices come from original validated records rather than aggregate display candidates',async()=>{
  const value=await fixture({mode:'packed'});value.prepared.stays.nights.forEach(row=>row.choices=[{hotelId:'FORGED',coordinates:[0,0]}]);
  const drafts=await prepareEasyHotelDrafts(value.input,value.prepared,value.deps);assert.ok(drafts.proposals.every(row=>row.hotelChoices.every(hotel=>hotel.hotelId.startsWith('hotel-'))));assert.equal(value.routeCalls,3);
+});
+async function retainedFixture(){
+ const value=await fixture({mode:'packed'}),original=clone(value.prepared.stays);
+ value.prepared.stays=await prepareStaySources({current:value.input.current,areas:value.input.areas,...value.prepared.guests,retainedRecords:original.records},{now:()=>value.clock,searchHotels:()=>{throw new Error('retained retry must not refresh hotels');}});
+ assert.equal(value.prepared.stays.status,'incomplete');assert.equal(value.prepared.stays.reason,'retained-coverage-unknown');assert.ok(value.prepared.stays.nights.every(row=>row.choices.length&&JSON.stringify(row.issues)==='["retained-coverage-unknown"]'));
+ return {value,original};
+}
+test('deliberate hotel retry composes an actual fresh bound retained shortlist without promoting its unknown coverage or renewing deadlines',async()=>{
+ const {value,original}=await retainedFixture(),before=clone({input:value.input,prepared:value.prepared});
+ const drafts=await prepareEasyHotelDrafts(value.input,value.prepared,value.deps);
+ assert.equal(drafts.plans.length,3);assert.equal(value.routeCalls,3);assert.equal(value.queryCalls,0);assert.equal(drafts.coverage,'limited');assert.equal(drafts.globalOptimum,false);assert.equal(drafts.expiry,original.expiry);assert.deepEqual(value.prepared.stays.records,original.records);assert.deepEqual({input:value.input,prepared:value.prepared},before);assert.equal(value.prepared.stays.status,'incomplete');
+});
+test('published raw truncated hotel response cannot become an admissible retained shortlist on a deliberate retry',async()=>{
+ const value=await fixture({mode:'packed',hotelTruncated:true}),original=clone(value.prepared.stays);
+ value.prepared.stays=await prepareStaySources({current:value.input.current,areas:value.input.areas,...value.prepared.guests,retainedRecords:original.records},{now:()=>value.clock,searchHotels:()=>{throw new Error('truncated hotel retry must not refresh');}});
+ assert.equal(value.prepared.stays.status,'incomplete');assert.ok(value.prepared.stays.nights.every(row=>row.issues.includes('truncated')));
+ await assert.rejects(prepareEasyHotelDrafts(value.input,value.prepared,value.deps),/missing-stays/);assert.equal(value.routeCalls,0);assert.equal(value.queryCalls,0);assert.deepEqual(value.prepared.stays.records,original.records);assert.equal(value.prepared.stays.expiry,original.expiry);
+});
+test('retained retry never broadens unbound legacy records, other coverage issues, incomplete display claims or invalid guests and points',async()=>{
+ const mutations=[
+  v=>delete v.prepared.stays.records[0].binding,
+  v=>v.prepared.stays.records[0].binding='other',
+  v=>v.prepared.stays.records[0].result.truncated=true,
+  v=>v.prepared.stays.records[0].result.hotels[0].coordinates=null,
+  v=>v.prepared.stays.records[0].result.hotels[0].offers[0].occupancyConfirmed=false,
+  v=>v.prepared.stays.reason='partial',
+  v=>v.prepared.stays.nights[0].issues.push('truncated'),
+  v=>v.prepared.stays.nights[0].choices=[],
+  v=>v.prepared.stays.nights[0].issues=[],
+  v=>v.prepared.stays.records.pop(),
+  v=>v.prepared.guests.guestNationality='GB',
+  v=>v.prepared.guests.childAges=[7]
+ ];
+ for(const [index,mutate]of mutations.entries()){const {value}=await retainedFixture();mutate(value);await assert.rejects(prepareEasyHotelDrafts(value.input,value.prepared,value.deps),undefined,'retained mutation '+index);assert.equal(value.routeCalls,0);assert.equal(value.queryCalls,0);}
+});
+test('fresh retained hotel retry still rejects cancellation, host or raw edits and each original source expiry before routing',async()=>{
+ for(const reason of ['abort','host','raw','batch','record','quote','point']){
+  const {value}=await retainedFixture(),controller=new AbortController();let current=true;
+  if(reason==='abort')controller.abort();if(reason==='host')current=false;if(reason==='raw')value.input.current.settings.preferences.foodPreferences=['halal'];if(reason==='batch')value.prepared.stays.expiry=CLOCK;if(reason==='record')value.prepared.stays.records[0].expiry=CLOCK;if(reason==='quote')value.prepared.stays.records[0].result.quoteExpiresAt=iso(CLOCK);if(reason==='point')value.prepared.stays.records[0].result.hotels[0].pointExpiresAt=iso(CLOCK);
+  await assert.rejects(prepareEasyHotelDrafts(value.input,value.prepared,{...value.deps,signal:controller.signal,isCurrent:()=>current}),undefined,reason);assert.equal(value.routeCalls,0);assert.equal(value.queryCalls,0);
+ }
+});
+test('independent retained source revalidation cannot conceal a concurrent edit, cancellation or expired original point',async()=>{
+ for(const reason of ['raw','prepared','abort','host','expired']){
+  const {value}=await retainedFixture(),controller=new AbortController();let guards=0;
+  await assert.rejects(prepareEasyHotelDrafts(value.input,value.prepared,{...value.deps,signal:controller.signal,isCurrent:()=>{
+   if(++guards===2){if(reason==='raw')value.input.current.expenses.otherCents=10;if(reason==='prepared')value.prepared.guests.guestNationality='GB';if(reason==='abort')controller.abort();if(reason==='expired')value.clock=CLOCK+500000;}
+   return reason!=='host'||guards<2;
+  }}),undefined,reason);assert.equal(value.routeCalls,0);assert.equal(value.queryCalls,0);
+ }
 });
 test('wrong mode, source identity, guests, declarations and unsupported anchor clocks make no route or restaurant calls',async()=>{
  const mutations=[v=>v.input.current.energyDraft.joint=true,v=>v.prepared.stays.status='incomplete',v=>v.input.areas.roadIdentity='other',v=>v.prepared.guests.guestNationality='GB',v=>v.prepared.guests.childAges=[7],v=>delete v.prepared.nightDepartures,v=>v.prepared.nightDepartures.reverse(),v=>v.prepared.nightDepartures[0].nextDepartureTime='24:00',v=>v.input.areas.anchors[0].planningBasis='distance',v=>v.input.areas.anchors[1].estimatedDrivingSeconds=0,v=>v.input.areas.anchors[1].estimatedDrivingSeconds=999999,v=>v.input.mealInput.radiusMeters=250,v=>v.prepared.stays.records[0].query.guestNationality='GB',v=>v.prepared.stays.records[0].result.hotels[0].pointExpiresAt=iso(CLOCK)];
@@ -175,4 +225,29 @@ test('complete six-window batch retains all eighteen samples across three hotel 
  const f=await fixture({dayHours:9,hotelOptions:[1,2]});f.prepared.nightDepartures[1].nextDepartureTime='10:30';Object.assign(f.input.mealInput.mealPreferences.lunch,{start:'13:00',end:'15:00'});Object.assign(f.input.mealInput.mealPreferences.dinner,{mode:'suggest',start:'16:00',end:'18:30'});t.mock.method(Date,'now',()=>f.clock);const manifests=[],before=clone({input:f.input,prepared:f.prepared});
  const drafts=await prepareEasyHotelDrafts(f.input,f.prepared,{...f.deps,searchBatch:async(request,options)=>{const reply=await f.corridor.batch(request,options);manifests.push(reply);return reply;},searchCorridor:async()=>{throw new Error('legacy transport must not run');}});assert.equal(drafts.plans.length,3);assert.equal(drafts.mealQueryCount,18);assert.equal(manifests.length,3);assert.ok(manifests.every(reply=>reply.windowIds.length===6&&reply.results.every(row=>row.areas.length===3&&row.results.length===3)));assert.ok(drafts.plans.every(plan=>plan.snapshot.stops.length===8&&plan.snapshot.meals.meals.length===6));assert.ok(f.waits.every(ms=>ms<=1000),'client route pacing remains; no two-second per-window meal padding');assert.deepEqual({input:f.input,prepared:f.prepared},before);
  const raw=await f.api.itineraryComparison(itineraryComparisonRequest(drafts.plans,{now:f.clock}));assert.ok(raw.plans.every(row=>row.mealsEligible&&row.mealTiming.rows.length===6));assert.ok(bindEasyTripAssessment(raw,drafts,{now:f.clock}));assert.ok(f.providerLanes.requests<=3,'at most one physical cold fetch per complete branch');
+});
+
+test('all detached hotel seeds are transformed before the first restaurant discovery',async()=>{
+ const f=await fixture(),transformed=[];
+ const drafts=await prepareEasyHotelDrafts(f.input,f.prepared,{...f.deps,transformBranch:async(plan,{index})=>{transformed.push(index);return plan;},searchCorridor:async(request,options)=>{assert.deepEqual(transformed,[0,1,2]);return f.deps.searchCorridor(request,options);}});
+ assert.equal(drafts.plans.length,3);assert.equal(f.queryCalls,6);
+});
+test('a later invalid hotel seed and the aggregate logical allowance reject before any restaurant discovery',async()=>{
+ for(const cause of ['later-timing','aggregate-limit']){
+  const f=await fixture();let transformed=0;
+  await assert.rejects(prepareEasyHotelDrafts(f.input,f.prepared,{...f.deps,...(cause==='aggregate-limit'?{mealCallLimit:5}:{}),transformBranch:async(plan,{index})=>{transformed++;if(cause==='later-timing'&&index===2)plan.schedule.departureTime=null;return plan;}}),new RegExp(cause==='aggregate-limit'?'limit':'meal-policy'));
+  assert.equal(transformed,3);assert.equal(f.queryCalls,0);
+ }
+});
+test('complete initial hotel admission is explicit and a rejection spends no restaurant request',async()=>{
+ const f=await fixture();let admissions=0;
+ await assert.rejects(prepareEasyHotelDrafts(f.input,f.prepared,{...f.deps,admitBranches:async request=>{admissions++;assert.equal(request.branches.length,3);assert.equal(new Set(request.branches.map(row=>row.quoteToken)).size,3);assert.ok(request.branches.every(row=>!Object.hasOwn(row,'windowIds')));throw new TypeError('limit');}}),/limit/);
+ assert.equal(admissions,1);assert.equal(f.queryCalls,0);assert.equal(f.routeCalls,3);
+});
+test('hotel admission guards cancellation, captured edits, host changes and original expiry',async()=>{
+ for(const reason of ['cancel','edit','host','expiry']){
+  const f=await fixture(),controller=new AbortController();let current=true,admissions=0;
+  await assert.rejects(prepareEasyHotelDrafts(f.input,f.prepared,{...f.deps,signal:controller.signal,isCurrent:()=>current,admitBranches:async()=>{admissions++;if(reason==='cancel')controller.abort();if(reason==='edit')f.input.current.settings.preferences.foodPreferences=['halal'];if(reason==='host')current=false;if(reason==='expiry')f.clock=CLOCK+500000;}}),new RegExp(reason==='cancel'?'cancelled':reason==='expiry'?'expired':'changed'));
+  assert.equal(admissions,1);assert.equal(f.queryCalls,0);
+ }
 });
