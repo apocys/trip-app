@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "kind": "read-only-review-followup",
+  "capturedAt": "2026-10-05T01:56:39.641880+00:00",
+  "documentationBaseCommit": "fb728d7336b62aa0695eec9d8f8ed8b2d1bab25f",
+  "lastAcceptedExecutable": "fa72474baa3be0dd3f9ef5541a0febbce431465f",
+  "currentCandidateAcceptance": "UNACCEPTED",
+  "acceptedReceiptUnchanged": "docs/assets/meal-composition-admission-release-verification.json",
+  "scope": [
+    "A05 actual route attribution separate from base-map attribution",
+    "A18 exact sourced proposed-stop replacement dependencies",
+    "A31 terminal candidate failure cutoff qualification"
+  ],
+  "failedRuns": [
+    {
+      "run": "full-8BtNY3",
+      "sourceRevision": "fb728d7336b62aa0695eec9d8f8ed8b2d1bab25f",
+      "dirty": true,
+      "finishedAt": "2026-10-05T01:30:43.519Z",
+      "status": "fail",
+      "failedCommand": "browser-recheck",
+      "exitCode": 1,
+      "productionReady": false,
+      "productionDeployed": false
+    },
+    {
+      "run": "full-akjypI",
+      "sourceRevision": "fb728d7336b62aa0695eec9d8f8ed8b2d1bab25f",
+      "dirty": true,
+      "finishedAt": "2026-10-05T01:51:06.137Z",
+      "status": "fail",
+      "failedCommand": "browser-saved-meal-policy",
+      "exitCode": 1,
+      "productionReady": false,
+      "productionDeployed": false
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "terminal-failure",
+      "originalPath": "work/release-gates/full-8BtNY3/release-verification.json",
+      "publishedPath": "docs/assets/review-followup-2026-10-05-timing-failed-release-verification.json",
+      "sha256": "2615d1d6901b17c3a11690576f5ae232eacf77248b751a59a996aa69008fa046",
+      "bytes": 129454
+    },
+    {
+      "kind": "terminal-failure",
+      "originalPath": "work/release-gates/full-8BtNY3/browser-recheck.log",
+      "publishedPath": "docs/assets/review-followup-2026-10-05-timing-failed.log",
+      "sha256": "601f6c113f60b3cd9bb190874e9c0110a22088ea8f2c218cb30622a700417976",
+      "bytes": 4225
+    },
+    {
+      "kind": "terminal-failure",
+      "originalPath": "work/release-gates/full-8BtNY3/browser-recheck/failure.png",
+      "publishedPath": "docs/assets/review-followup-2026-10-05-timing-failure.png",
+      "sha256": "d75d7df8d4067eba4d47de60a88a09dbe74fbd39c121c9c319b65b347ca55864",
+      "bytes": 70831
+    },
+    {
+      "kind": "terminal-failure",
+      "originalPath": "work/release-gates/full-akjypI/release-verification.json",
+      "publishedPath": "docs/assets/review-followup-2026-10-05-review-failed-release-verification.json",
+      "sha256": "92f93bb00d44ca77b67a046749ed492c9eb6459972877f46924300c44d7dab4b",
+      "bytes": 137979
+    },
+    {
+      "kind": "terminal-failure",
+      "originalPath": "work/release-gates/full-akjypI/browser-saved-meal-policy.log",
+      "publishedPath": "docs/assets/review-followup-2026-10-05-review-failed.log",
+      "sha256": "46571700f05e7fe87b1fc6534e06111943d6ebbf37e88c74fb2ce256d5961ac7",
+      "bytes": 2253
+    },
+    {
+      "kind": "terminal-failure",
+      "originalPath": "work/release-gates/full-akjypI/browser-saved-meal-policy/saved-meal-policy-failure.png",
+      "publishedPath": "docs/assets/review-followup-2026-10-05-review-failure.png",
+      "sha256": "a2d45f46621ef128ccde145d1d7d9355554da09d28c9b07e559759434d0a3463",
+      "bytes": 226242
+    },
+    {
+      "kind": "terminal-failure",
+      "originalPath": "work/release-gates/full-akjypI/browser-saved-meal-policy/saved-meal-policy-failure.json",
+      "publishedPath": "docs/assets/review-followup-2026-10-05-review-failure.json",
+      "sha256": "c0b8081e278ae30f4d019f85c3d274814ac68f1cc8fd361056391778769f32f9",
+      "bytes": 4293
+    },
+    {
+      "kind": "finding-source-cutoff",
+      "originalPath": "public/map.mjs",
+      "publishedPath": "docs/assets/review-followup-2026-10-05-source-public-map.mjs.txt",
+      "sha256": "2b4b32c2f374a9f40ebda4ac06dbe5de7b32def8f48051f4b3f65775f9fe6a04",
+      "bytes": 61849
+    },
+    {
+      "kind": "finding-source-cutoff",
+      "originalPath": "public/locations.mjs",
+      "publishedPath": "docs/assets/review-followup-2026-10-05-source-public-locations.mjs.txt",
+      "sha256": "a38c217641dfe75d1821b2b93a6d44971fe23912f282bb5d0eafd3c2f80f97c5",
+      "bytes": 21295
+    },
+    {
+      "kind": "finding-source-cutoff",
+      "originalPath": "public/trip-source-preparation-ui.mjs",
+      "publishedPath": "docs/assets/review-followup-2026-10-05-source-public-trip-source-preparation-ui.mjs.txt",
+      "sha256": "11840489832f26be24bdbf6f631157afeb7c2749059b81ee572e7055f67057c4",
+      "bytes": 71619
+    },
+    {
+      "kind": "finding-source-cutoff",
+      "originalPath": "public/easy-trip-drafts.mjs",
+      "publishedPath": "docs/assets/review-followup-2026-10-05-source-public-easy-trip-drafts.mjs.txt",
+      "sha256": "300cb288494cf7b5aec80b413df019187a3c597eadbc9e286684f7a1de6d7804",
+      "bytes": 23421
+    },
+    {
+      "kind": "finding-source-cutoff",
+      "originalPath": "public/easy-hotel-drafts.mjs",
+      "publishedPath": "docs/assets/review-followup-2026-10-05-source-public-easy-hotel-drafts.mjs.txt",
+      "sha256": "b4d5713d98857a4790fdd60d691cf8777f41ea4d67ca36f58bc664349d7da293",
+      "bytes": 21906
+    },
+    {
+      "kind": "finding-source-cutoff",
+      "originalPath": "public/easy-joint-drafts.mjs",
+      "publishedPath": "docs/assets/review-followup-2026-10-05-source-public-easy-joint-drafts.mjs.txt",
+      "sha256": "1898156dfa85c39741507907b8fc553f09e46283a2b372654a5298f95f48b2ff",
+      "bytes": 26999
+    },
+    {
+      "kind": "finding-source-cutoff",
+      "originalPath": "public/easy-ev-drafts.mjs",
+      "publishedPath": "docs/assets/review-followup-2026-10-05-source-public-easy-ev-drafts.mjs.txt",
+      "sha256": "a1f71b356320067d01b30172f9ada5db670f3b392813861e6d4ca43be3b0e4d5",
+      "bytes": 25464
+    },
+    {
+      "kind": "finding-source-cutoff",
+      "originalPath": "public/easy-ev-trip-drafts.mjs",
+      "publishedPath": "docs/assets/review-followup-2026-10-05-source-public-easy-ev-trip-drafts.mjs.txt",
+      "sha256": "cae69be60a430239963f755a7e3c5c42c8903cceb35a27344a7bf524f2c19cdb",
+      "bytes": 4135
+    },
+    {
+      "kind": "finding-source-cutoff",
+      "originalPath": "public/easy-fuel-drafts.mjs",
+      "publishedPath": "docs/assets/review-followup-2026-10-05-source-public-easy-fuel-drafts.mjs.txt",
+      "sha256": "335555eafc7fdc424dd6eec2e9060d800b1cd4568ff3eca02c77365d2b7bd561",
+      "bytes": 16440
+    },
+    {
+      "kind": "finding-source-cutoff",
+      "originalPath": "public/overnight-alternatives.mjs",
+      "publishedPath": "docs/assets/review-followup-2026-10-05-source-public-overnight-alternatives.mjs.txt",
+      "sha256": "77f2d7ae7e41eb8f4964e242182cd1480a60618a50f9213e7564324bc5eb0939",
+      "bytes": 15819
+    },
+    {
+      "kind": "finding-source-cutoff",
+      "originalPath": "public/planning-operation-request.mjs",
+      "publishedPath": "docs/assets/review-followup-2026-10-05-source-public-planning-operation-request.mjs.txt",
+      "sha256": "d4a2bcb537237b2e695d9a4b396957cadc9df1a2cf4dc3991e5cf2a488143161",
+      "bytes": 7994
+    },
+    {
+      "kind": "finding-source-cutoff",
+      "originalPath": "server/planning-operations.mjs",
+      "publishedPath": "docs/assets/review-followup-2026-10-05-source-server-planning-operations.mjs.txt",
+      "sha256": "9345c0aadcd4f85860d04c494c8ad8813e2769b4e2e2a6285a9aa3a9d27d5ee8",
+      "bytes": 16767
+    }
+  ],
+  "limitations": [
+    "Source snapshots support code inspection only; not runtime release acceptance.",
+    "Failed receipts retain their original complete captured candidate inventories; no separate general candidate snapshot is published here.",
+    "No new focused pass totals, full-pass, authentic supplier, signed-phone, hosted or production claims."
+  ]
+}

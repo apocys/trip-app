@@ -1,0 +1,27 @@
+{
+  "error": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#trip-source-dialog').locator('[data-source-review=\"meal-settings\"]')\n    - locator resolved to <button hidden=\"\" type=\"button\" class=\"secondary-button\" data-source-timing-review=\"\" data-source-review=\"meal-settings\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    29 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n",
+  "checks": [
+    {
+      "name": "Save persists the exact bounded trip policy without provider or departure energy authority",
+      "result": "pass"
+    },
+    {
+      "name": "A to B to Open A restores custom daily windows and duration without supplier discovery",
+      "result": "pass"
+    },
+    {
+      "name": "New application session restores A policy instead of default meal preferences",
+      "result": "pass"
+    },
+    {
+      "name": "Detached Recheck preserves reopened meal policy",
+      "result": "pass"
+    },
+    {
+      "name": "New private generation uses restored suggested lunch and keeps packed dinner declarations",
+      "result": "pass"
+    }
+  ],
+  "errors": [],
+  "body": "Plan your journey\nmiloroute\n.\nEnjoy the in-between.\nFR\n4\nA\nB\n+\n−\n⌖\n\nSome map tiles are unavailable. Pins and roads remain visible.\n\n© IGN / Géoplateforme · Routes © OpenStreetMap contributors\nStays\nCharging\nFood\nFuel\nA good place to pause.\nYour road. Your rhythm.\nWhere are we off to?\nEasy\nCustomize\nStarting point\nTEST ONLY — Place Bellecour, Lyon\nDestination\nTEST ONLY — Allées provençales, Montélimar\nStart pin\nEnd pin\nTrip options\n6 h/day · Petrol\n7 Oct 2026\nDeparture time\nTime zone\nParis\nMadrid\nLondon\nUTC\nVehicle\nPlan my trip\nSearch & privacy\nYour trip\nYour road ahead\nSave trip\nDestination\nTEST ONLY — Allées provençales, Montélimar\n\nPlanned arrival · 7 Oct 2026, 15:30\nNot a live ETA · trip time zone · Europe/Paris\n\n0 / 1 reached\nNavigate to next stop\nReached this stop\nWhole itinerary & road preview\nSources & estimates\nRoad option 1\n5h 00m\n160 km · estimated driving\nFastest estimate\nCosts unconfirmed\nYour road, with room to pause\n\n1 minimum driving day · Driving time ÷ daily limit · stops unplanned\n\nroad distance\n160 km\nestimated driving\n5h 00m\nStays\nUnconfirmed\nTolls / Energy consumed\nUnconfirmed\n\nNo stays or energy stops scheduled yet.\n\nProvider response: 2026-10-05T01:50:44.245Z · OSRM · FOSSGIS reference server ↗\n\nYour journey\nFull journey\n\nPlanned timing · traffic unconfirmed · Europe/Paris\n\nRecheck trip\nEdit trip\nEdit timing\nWed 7 Oct\nStart · 10:30\nTEST ONLY — Place Bellecour, Lyon\n5h 00 · 160 km\nDestination · 15:30\nTEST ONLY — Allées provençales, Montélimar\nTiming & sources\nStops\n1 pause to plan\n0/8\nFind stops for this trip\nStays, meals and energy in one search.\nTrip timing\nEstimated arrival · 7 Oct, 15:30\nMeals along the way\nUse a same-day window and 15–180 whole minutes\nMeal preferences\nLunch\nLunch\nFind a restaurant\nPacked food\nNo meal stop\nFrom\nUntil\nDinner\nDinner\nFind a restaurant\nPacked food\nNo meal stop\nFrom\nUntil\nMeal time · min\n\nUse a same-day window and 15–180 whole minutes\n\nFood near your stops\nFood along your meal window\nSearch area\n0.5 km\n1 km\n2 km\nFind food options\nExplore meal window\n\nTiming or road changed · choose a meal window again\n\nPosition estimated from provider step times. Arrival, detour, opening, access, food and cost remain unconfirmed.\n\nMy trip\nExplore\nSaved\nFind your stops\nTEST ONLY — Place Bellecour, Lyon\nTEST ONLY — Allées provençales, Montélimar\n\n2 · 2026-10-07\n\nStays\nNo new stay needed\nFind fuel stations\nE10\nRefill not planned\nMeals\nSet departure timing\n\nSet departure and stop timings\n\nReview\nFind options\nCancel\n\nBounded search · no booking\n\nSources & limits"
+}
