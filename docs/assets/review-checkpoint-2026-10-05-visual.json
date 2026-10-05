@@ -1,0 +1,16 @@
+{
+  "score": 92,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "The added planned-duration metric preserves the established card hierarchy; source details remain collapsed.",
+    "Venue identities and why one draft differs still require expanding the itinerary.",
+    "The busy sheet keeps a single primary Retry, while raw nationality and detailed stay inputs still make intake demanding."
+  ],
+  "suggestions": [
+    "Add changed venue names and a short preference-based reason to compact comparisons (A18/A21).",
+    "Show country names and progressively reveal declarations (A16).",
+    "Test short-height, large-text, keyboard and screen-reader states on signed phones (A04/A28/A39)."
+  ],
+  "reasoning": "The actual served EN390/FR320 screens preserve Milo styling and improve duration/action clarity. This is a reference comparison, not proof of novice usability or signed-device accessibility."
+}

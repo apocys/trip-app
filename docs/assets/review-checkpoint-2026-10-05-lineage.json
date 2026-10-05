@@ -1,0 +1,116 @@
+{
+  "reviewedAt": "2026-10-05T00:58:48.783600+00:00",
+  "baseRevision": "10aab7b23e0431debcbff782072b96daa61edabf",
+  "lastAcceptedExecutable": "fa72474baa3be0dd3f9ef5541a0febbce431465f",
+  "candidateDirtyPaths": [
+    "public/itinerary-comparison-ui.mjs",
+    "public/shell-manifest.json",
+    "public/sw.js",
+    "public/trip-source-preparation-i18n.mjs",
+    "public/trip-source-preparation-ui.mjs",
+    "public/trip-source-preparation.css",
+    "scripts/meal-batch-browser-check.mjs",
+    "scripts/meal-failure-recovery-browser-check.mjs",
+    "scripts/next-stop-context-browser-check.mjs",
+    "scripts/planner-capacity-browser-check.mjs",
+    "scripts/trip-interface-browser-check.mjs",
+    "scripts/trip-recheck-browser-check.mjs",
+    "scripts/trip-stop-change-browser-check.mjs",
+    "scripts/trip-timeline-browser-check.mjs",
+    "server/itinerary-comparison.mjs",
+    "tests/easy-ev-source-ui.test.mjs",
+    "tests/easy-hotel-drafts.test.mjs",
+    "tests/easy-trip-drafts.test.mjs",
+    "tests/itinerary-comparison-ui.test.mjs",
+    "tests/roads-stays-comparison.test.mjs",
+    "tests/trip-source-preparation-ui.test.mjs"
+  ],
+  "candidateSource": {
+    "public/itinerary-comparison-ui.mjs": "096c420067a18cf5e962e15cc9c4b104728d925d87baecf83f3d312a9548a621",
+    "public/shell-manifest.json": "14f251cab63171e2326de66f7666f64e955dbcbb3070eacbdc8ebe30b88ca11b",
+    "public/sw.js": "89015cc44334f1a4cb4097bad1af594a44f41079094c89cee0b1354f2758a0cd",
+    "public/trip-source-preparation-i18n.mjs": "3cfdc8a9e15ed2d9bdc21cda99ede07658ceda0ffc48797c604da37e2174dde9",
+    "public/trip-source-preparation-ui.mjs": "dd7e161ae69df04b064dd7d28603a3aabbae7bc8c767bfe4ca312b04fce4e73f",
+    "public/trip-source-preparation.css": "faa59f043209bc05b0e3dc5998608b39d977cd72a71c6636fad318b0d47e3dca",
+    "scripts/meal-batch-browser-check.mjs": "3bd4abe97caea172426f145d0efe496bb24c89889e4b4c9f785854a5b16568d2",
+    "scripts/meal-failure-recovery-browser-check.mjs": "48447e87d0e359c0171713667d92bd4ec39cfa6f2fb97defbf2c064358a66c17",
+    "scripts/next-stop-context-browser-check.mjs": "28276e9979be38daa3883e79854804762855c0ad62d1230d1afefb93ce26be89",
+    "scripts/planner-capacity-browser-check.mjs": "110304d2375eccab5076e438c1c6da206d08eb2e517d3e4264cbe57e834435d3",
+    "scripts/trip-interface-browser-check.mjs": "2cc66de129d0dca1df6ec8f162ef2436930194a1c13cd4d8645efe0f49624041",
+    "scripts/trip-recheck-browser-check.mjs": "7871446041002ecef5599e4ffccd57658bcc447dab99cc711244e80803821c69",
+    "scripts/trip-stop-change-browser-check.mjs": "c840f308ed06c1deeb8a17fd4bbfe463f4c2f364b096349a43169e96c16581be",
+    "scripts/trip-timeline-browser-check.mjs": "fe18d4139bcc724d14fb152b3a9e865f11bb612873513ffb821dad073de90b17",
+    "server/itinerary-comparison.mjs": "df99fb919a55e8b1dfb730f5f039d7fdf5cfbd122e2148dcf527fa328b156b0f",
+    "tests/easy-ev-source-ui.test.mjs": "74ce5d00e0a596d2339ab33ecab51c0d056e953b6d5cfa341672887f5f6e54df",
+    "tests/easy-hotel-drafts.test.mjs": "f9bf9ad5cc4e0d488975c52c599b3529beed5238b94845d33bc2aeb08bf298e0",
+    "tests/easy-trip-drafts.test.mjs": "d5848003dac2aff14386b2d982082a1aec5f708b0f7a5be076471c03ea5c2eff",
+    "tests/itinerary-comparison-ui.test.mjs": "38af54285672a3d6e6796b0eb19013f67b911734c39fd17843600d421b8ee4ca",
+    "tests/roads-stays-comparison.test.mjs": "8924fb08f02e79f16e7d5c6e17cf8ceb8aab75cc0726713b56ce186e03dc4a25",
+    "tests/trip-source-preparation-ui.test.mjs": "edef55d59e1cfa4b89ff742e2ac6f6386eb6ff854ac120def3c6e7bfaf702652"
+  },
+  "evidenceBoundary": "Read-only assessment of pending implementation; no new integrated full gate, authentic supplier, signed-device, novice-traveller or hosted acceptance. Focused process completion observed in this review.",
+  "observedTerminalChecks": {
+    "nodeFocused": {
+      "exitCode": 0,
+      "passed": 309,
+      "failed": 0
+    },
+    "actualServedBrowser": {
+      "exitCode": 0,
+      "groups": 9,
+      "testOnly": true
+    },
+    "lint": {
+      "exitCode": 0,
+      "files": 484
+    },
+    "bothTypeScriptProjects": {
+      "exitCode": 0
+    }
+  },
+  "priorCandidateFullGate": "fail; captured earlier candidate differs from current sources; fixture repairs have focused proof only",
+  "automatedIntegratedGateAccepted": false,
+  "productionReady": false,
+  "productionDeployed": false,
+  "artifacts": {
+    "docs/assets/review-checkpoint-2026-10-05-focused-tests.log": {
+      "sha256": "69f8fda9b4392252edc50ba17d830bfa1b73f8d79d05ddc5f34ce8103d349575",
+      "origin": "work/easy-clarity-next/integrated-green.log"
+    },
+    "docs/assets/review-checkpoint-2026-10-05-lint.log": {
+      "sha256": "ea6547e7a7c6950cb5e2d9905cbf70fe78c14493f8d604b55fe695f33c2742cc",
+      "origin": "work/easy-clarity-next/integrated-lint.log"
+    },
+    "docs/assets/review-checkpoint-2026-10-05-browser.log": {
+      "sha256": "e9a5618ea7448b159598761339368b409e58d203fecf6bda7fcbcf4aae7b5c92",
+      "origin": "work/easy-clarity-next/integrated-batch.log"
+    },
+    "docs/assets/review-checkpoint-2026-10-05-browser.json": {
+      "sha256": "aa0a9412684b56a35b1ae6505e289b5c3be02e9d48e13638b765af70c6372d15",
+      "origin": "work/easy-clarity-next/integrated-batch/meal-batch-browser-report.json"
+    },
+    "docs/assets/review-checkpoint-2026-10-05-candidate-failed-full.json": {
+      "sha256": "6938090f6734e5059d9af2705ca041fafac131d1b6fffa58a75d5d0fb155fa0f",
+      "origin": "work/release-gates/full-yoiq9U/release-verification.json"
+    },
+    "docs/assets/review-checkpoint-2026-10-05-draft-fr-320.png": {
+      "sha256": "7e82232170eccea0c806e5a26fbf50e0e8a383b678e57170baa5d6e2468287e6",
+      "origin": "work/easy-clarity-next/integrated-batch/meal-batch-six-window-fr-320.png"
+    },
+    "docs/assets/review-checkpoint-2026-10-05-busy-en-390.png": {
+      "sha256": "116bb3269b5ffae4c1a2df65f90d370b8d9fa5843ae34b151b1a583d652d25a4",
+      "origin": "work/easy-clarity-next/integrated-batch/meal-composition-busy-en-390.png"
+    },
+    "docs/assets/review-checkpoint-2026-10-05-fix-fr-320.png": {
+      "sha256": "0dac56462e48e96754367c5972c89568cf206686375fd81be69fc84c1338da67",
+      "origin": "work/easy-clarity-next/integrated-batch/source-fix-nationality-fr-320.png"
+    },
+    "docs/assets/review-checkpoint-2026-10-05-visual.json": {
+      "sha256": "1979999b4440b6e3666eeffc1cfeb6551eb44c97cc6be6e17dba24a21be3645c"
+    }
+  },
+  "sourceCapture": {
+    "path": "docs/assets/review-checkpoint-2026-10-05-source.json",
+    "sha256": "6ae07bb149295e616e873da0b1fa4061f77e167b7bcd2801bc95ffb177b9bf1c"
+  }
+}
