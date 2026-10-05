@@ -1,0 +1,91 @@
+{
+  "status": "paused-for-current-user-review-isolated-WIP-not-acceptance",
+  "parent_mutated": false,
+  "committed": false,
+  "integrated": false,
+  "scope": "private fuel engine seam only; EV RED, joint runtime not exposed",
+  "files": [
+    {
+      "path": "public/easy-energy-review.mjs",
+      "before_sha256": null,
+      "after_sha256": "2aa3712e9490ba7856ca59a89b37bd85156af6cdd49d91d380a98e027e6ae36c",
+      "bytes": 5818
+    },
+    {
+      "path": "public/easy-fuel-drafts.mjs",
+      "before_sha256": "335555eafc7fdc424dd6eec2e9060d800b1cd4568ff3eca02c77365d2b7bd561",
+      "after_sha256": "974afa366154fbb5ba5315f335d66ec559f064efa042be719a6e6aa0249eb742",
+      "bytes": 20301
+    },
+    {
+      "path": "tests/easy-fuel-drafts.test.mjs",
+      "before_sha256": "7455b676d6989455c6dc253435375b352282b6c6b86a1b98a5f22230e0919808",
+      "after_sha256": "5a4cfc9670890109598f345585f0b1061579ec2535ffcf0711f0ab019b6da3b0",
+      "bytes": 30496
+    },
+    {
+      "path": "tests/easy-ev-drafts.test.mjs",
+      "before_sha256": "cdef1e052bbec86425e8aaea8904f86b0fb4780043b5ec5200359cb8d7b0cc9e",
+      "after_sha256": "5a15db247d46f52f7d384801f65238eaa2e760f08306c14cb501b68df95be5a7",
+      "bytes": 28009
+    }
+  ],
+  "incremental_patch": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/lifecycle-implementation/joint-pause.patch",
+  "incremental_patch_sha256": "b6c15cccf5ea2ef9cdeb7b7db943b5b84bc3878a009a84f650de9627a1379c8c",
+  "base_frozen_patch": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/lifecycle-implementation/review-final.patch",
+  "base_frozen_patch_sha256": "0dcae59473dc02a9f34fadd70ede1af5bdf070018ee2c823729909a416c345bd",
+  "evidence": {
+    "joint-stage-plan.md": {
+      "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/lifecycle-implementation/joint-stage-plan.md",
+      "sha256": "d894bb07652a4f24be03170de794b4e43cddad73e187693e91f41f08d4edf1fe"
+    },
+    "joint-fuel-red-actual.log": {
+      "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/lifecycle-implementation/joint-fuel-red-actual.log",
+      "sha256": "58503bdef879802f084327eb5694e1042cdf3f4751e770710f16c544ac91c7e0"
+    },
+    "joint-fuel-green-first.log": {
+      "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/lifecycle-implementation/joint-fuel-green-first.log",
+      "sha256": "f93c3d1e0ba87c3f32a49d141d53ecac562fa1b1db8e8745cafc3a101930e48e"
+    },
+    "joint-fuel-green-second.log": {
+      "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/lifecycle-implementation/joint-fuel-green-second.log",
+      "sha256": "ec9a2108ea90f6b96d158302af9c3cf1855162f80a7a37ca07d02cf08f959050"
+    },
+    "joint-ev-red-actual.log": {
+      "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/lifecycle-implementation/joint-ev-red-actual.log",
+      "sha256": "207ec61743e0c39612afd967202a901032bccef3b1ea24366407b09c676c6f0d"
+    },
+    "joint-setup-first-failure.txt": {
+      "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/lifecycle-implementation/joint-setup-first-failure.txt",
+      "sha256": "d2108d29103f4e769cdf6658d3a0c25ce4e3cf0813eaf91f1e3251f4f847c5b8"
+    }
+  },
+  "verification": {
+    "fuel_unit_tests": {
+      "passed": 15,
+      "failed": 0,
+      "current_bytes": true
+    },
+    "ev_retained_review": {
+      "passed": 0,
+      "failed": 1,
+      "failure": "missing retained capability after actual private original session finalization"
+    },
+    "reading_time": "simulated clock minute five; not real wall-clock or served joint proof",
+    "idle_provider_work": 0,
+    "typecheck_lint_build": "not run after resumed engine edits; shell remains stale and new helper is not in manifest",
+    "server_joint_http": "not implemented/tested",
+    "served_joint": "not implemented/tested",
+    "visual_changes": false
+  },
+  "remaining": [
+    "Complete exact EV retained capability + fixed-prefix arrival/SOC/clock/session stabilization without meal rediscovery",
+    "Wire original composition private callbacks into controller; preserve opaque capability across display clones, use exact server-acknowledged result for accept and explicit Cancel action fencing",
+    "Implement actual observed grouped joint comparison registration and private source/owned-slot validation, action-owned fuel/EV issuer provenance",
+    "Bind immutable EV targetSOC/tariffIds/maxMonthlyFees/language and derived SOC/startTime to freshly qualified prefix; broader manual-flow A13 remains separate",
+    "Server joint review and genuine served petrol/EV cases, original/confirmed target locks and all other stops/reservations/dates/intents",
+    "Negative disposed/cancel/new-check/late-completion/drain, forge/stale/other-stop/no-op/nonce/source/process/version proof",
+    "Refresh isolated shell, repeat both typechecks/lint/build and full related tests; current-byte real three/five-minute lifecycle proof",
+    "Whole two-night/six-meal-plus-energy fit under eight-stop limit requires separate combined-intent A22/A23 product design"
+  ]
+}

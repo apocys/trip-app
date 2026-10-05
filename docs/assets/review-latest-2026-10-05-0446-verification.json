@@ -1,0 +1,23 @@
+{
+  "status": "pass",
+  "identicalOrderedRows": 48,
+  "open": 34,
+  "partial": 1,
+  "controlled": 13,
+  "priorities": {
+    "P0": 6,
+    "P1": 35,
+    "P2": 7
+  },
+  "unchangedExecutableHashes": 622,
+  "verifiedArtifactHashes": 15,
+  "existingLocalLinks": 344,
+  "pendingExecutablePaths": 41,
+  "focusedTests": 43,
+  "lintFiles": 496,
+  "bothTypechecks": "pass",
+  "mobileVisual": "79/revise",
+  "fullGate": "not run on pending integration",
+  "productionReady": false,
+  "productionDeployed": false
+}

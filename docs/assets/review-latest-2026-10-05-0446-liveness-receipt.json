@@ -1,0 +1,95 @@
+{
+  "scope": "A33 direct parent health/readiness repair; pending combined frozen gate/manual acceptance",
+  "head": "19806cd2c1a8f3786a8c0ce08afd22fa927a2d76",
+  "ownedFiles": [
+    "server/app.mjs",
+    "tests/server.test.mjs",
+    "tests/shutdown-drain.test.mjs",
+    "tests/liveness-readiness.test.mjs"
+  ],
+  "ownedPatchSha256": "05afd546640153233daf73f1eaafa9fca688c58f772cb405422d375b0959cfef",
+  "sourceHashes": {
+    "server/app.mjs": {
+      "before": "386f9e06feac4ecaaa13e926e288f6b2ef148322f5bd2b5ea4fbc7bc6040fd30",
+      "after": "461f1e438ef6a5f15d8d1ea0e0f1f5287ded15825660edf2613b6ad59309ed8d"
+    },
+    "tests/server.test.mjs": {
+      "before": "77704ef81a2ebfe443e0826e0c26ae8e168a5fedb390d21c135e19348837769c",
+      "after": "c820131e737405f6de5b8380b7ec7756a8079f428ca44944d49f5ce3f9018e5b"
+    },
+    "tests/shutdown-drain.test.mjs": {
+      "before": "5ce0ea4ee5286a1c6e84ff93d792f15f7987817e242e8e8310747fcf8b03ea7a",
+      "after": "9ca10264460b7bd735e6d6a9889ef5935f6d025b73d22aa89ca8658504975910"
+    },
+    "tests/liveness-readiness.test.mjs": {
+      "before": null,
+      "after": "485300afc5b909c9c8d5456a8fd18b16e30e37b83059e5b67ba7adc3197557d2"
+    }
+  },
+  "shutdownSectionUnchanged": true,
+  "verification": {
+    "red": {
+      "log": "red-bounded.log",
+      "tests": 6,
+      "pass": 0,
+      "fail": 6,
+      "beforeRuntimeMutation": true,
+      "actualHeldBudgetStatusHTTP": true
+    },
+    "green": {
+      "log": "focused-final.log",
+      "tests": 232,
+      "pass": 232,
+      "fail": 0,
+      "includesA33Tests": 6,
+      "includesRealShutdownLifecycleTests": 14
+    },
+    "lint": {
+      "log": "lint-final.log",
+      "files": 496,
+      "pass": true
+    },
+    "bothTypechecks": {
+      "log": "typecheck-final.log",
+      "pass": true,
+      "projects": [
+        "jsconfig.json",
+        "jsconfig.sw.json"
+      ]
+    },
+    "consumerScan": "No product boolean consumer of deploymentConfigured found; tests updated for null and readinessEndpoint; release gate retains productionReady:false check."
+  },
+  "boundaries": {
+    "health": "process-liveness; static deploymentConfigured:null; no capability/ledger/supplier query",
+    "readiness": "principal/API/origin-limited; one process-local physical check;503busy until actual completion, including disconnected/deadline callers; no cached Ready",
+    "upstreamProbes": 0,
+    "newSupplierCalls": 0,
+    "newReservationCalls": 0,
+    "paidOrAuthenticData": "not activated",
+    "physicalStatusRelease": "actual readiness path now retains A06 SIGTERM exit1 on owned-lock release failure; old health proof preserved historically",
+    "fullGate": "not run by this agent",
+    "hostedNativeSupplierTravellerAcceptance": "not accepted"
+  },
+  "processes": "all owned Node/child test processes terminal; no owned persistent processes",
+  "preservation": "Country/UX/SW/shared A06/ledger/provider/index/planning edits not reverted; server shutdown section verified byte-identical to pre-A33 snapshot.",
+  "toolchain": {
+    "node": "/Users/apocys/.SentinelOS/node/bin/node",
+    "typescript": "/opt/homebrew/lib/node_modules/openclaw/node_modules/typescript/lib/tsc.js",
+    "typeRoots": "/opt/homebrew/lib/node_modules/openclaw/node_modules/@types"
+  },
+  "artifactHashes": {
+    "owned-change.patch": "05afd546640153233daf73f1eaafa9fca688c58f772cb405422d375b0959cfef",
+    "file-hashes.json": "bb99f5674382302df108c7156089d1d1716a433339d77a860221af97f0114bbd",
+    "scope-proof.json": "7f8febf327d623a00ee995ddf71900b9b310fcedf01f9d114451b4d0ce395189",
+    "PLAN.md": "ededbbbe5872e602f294d041ac521c23901b0d86894e431a7225a4ba06dddb2a",
+    "HANDOFF.md": "5322c18aca926980b86efd85900b56ad74c6805ee0591d3d05a6b3f56b864baa",
+    "red-bounded.log": "dbc0404d1a2fb4d640871c83d43547f5eb6789f5185b4645e43ae8570e836f84",
+    "red.log": "3fd48ebddfe5cce36035824cc1d0f415d0c04e96eb212f91ae38d7b06eabf6d7",
+    "red-null-contract.log": "ca545dd0ef29f161c373b6851a36a70e042831c5de4145442bd0a08a1b89b014",
+    "red-harness-note.md": "a8f4b7aa23e86ec34b8d2a68b16db6f6620464b84c7b3a23dc14347c8332a9db",
+    "green-first.log": "8c90b20715605de60b04877e395504facf5d25d8098ab051f07f3c163539adf6",
+    "focused-final.log": "9a123dfff3a0beca669f24d031365f39244fdd2333b137481cdc99a58152a4e1",
+    "typecheck-final.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lint-final.log": "ad2257b517c2c06af7e645b2df7745a19179a07f61d445efa794f4bf4896038b"
+  }
+}

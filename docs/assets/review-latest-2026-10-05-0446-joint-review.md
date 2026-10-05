@@ -1,0 +1,21 @@
+# A18 current isolated status — paused for review
+
+Parent production code was not edited, integrated, committed or deployed. The previously frozen review-final and race-stage evidence remains intact. This incremental snapshot is WIP evidence, not acceptance.
+
+Completed in this resumed slice: a memory-only fuel capability can be minted only from an actual WeakMap-owned finalized result while original pool/descriptor/generation guards are valid. It retains the original complete pool, seed, source declaration, identity-bearing input/prepared packets and absolute deadlines separately from completed transport. A deliberate new action validates a bounded registered target, every other fixed stop/meal/stay/schedule/declaration, projects the fresh final road and reuses strict private sizing plus integer replay. Only the exact qualified result can advance its private baseline. No client display bundle gains authority. Existing supplier limits were not raised.
+
+Current genuine fuel engine test is GREEN 15/15: 4.6L becomes7L after the changed hotel road, fixed station/schedule remains, generated transport retires, simulated clock reading reaches minute five with no idle source/sizing work, expiry remains original, cloned/tampered ownership fails. This is scoped library evidence with explicit synthetic hotel descriptors, not server-issued hotel review authority. It is not a real wall-clock or served joint acceptance test.
+
+EV actual private baseline reaches original arrival/session finalization, then RED confirms the missing retained review API. Its proposed SOC22kWh/18kWh new-session assertion has not run beyond this missing-API failure. No EV implementation was added. Joint replacement is still gated in the delivered UI, so no new partial engine work is advertised as available.
+
+Ordered unresolved points:
+
+1. P1 — Full A18 joint replacement is unfinished. Original generation must privately publish genuine per-plan fuel/EV handles before retirement; controller, observed server comparison groups and issuer-owned energy slots need a complete vertical seam. No arbitrary client plans/choice arrays may register authority.
+2. P1 — EV requalification is missing. Recompute every owned prefix/SOC/arrival clock/session on the changed fixed road; keep all restaurant identities, stays and reservations. Bound stabilization to existing limits; preserve original source horizon and reject infeasible/nonconvergent previews.
+3. P1 — Immutable EV request targetSOC/tariffs/fees/language need exact owned review binding. Newly derived socStart/startTime must equal current issuer-qualified prefix evidence. Current server optional vehicleId-only checking is insufficient for this seam; parent A13 manual-flow scope remains separate.
+4. P1 — Latest resumed bytes have not passed typecheck/lint/build, server HTTP, real three/five-minute reading or served joint verification. Existing final shell digests remain stale and the new helper has no shell-manifest entry. EV intentionally RED; do not integrate this patch as accepted.
+5. P1 — Cancellation/discard and concurrent/late qualified result acceptance need client/server action-owned fencing and additional negative tests. The new library action generation and exact-result acceptance are not end-to-end proof. Cancel/timeouts must preserve fresh baseline without refunding work or reviving deadlines.
+6. P1 — Two nights plus six required meals plus energy can exceed the unchanged eight-stop limit. A fewer-obligation fixture proves only its explicit scope; A22/A23 combined stop-intent/feasibility design remains necessary.
+7. P2 — Basic vertical UX has room labels/change-back/confirmed-stay lock evidence, but latest final-byte long-idle acceptance still needs repetition. Source expiry/reconciliation messaging, dense alternatives, long names, keyboard and screen-reader behavior warrant user testing.
+
+Changed paths in this slice: public/easy-energy-review.mjs, public/easy-fuel-drafts.mjs, tests/easy-fuel-drafts.test.mjs, tests/easy-ev-drafts.test.mjs. No other runtime edits after the review request. Exact hashes and receipts are in joint-pause-receipt.json; source bytes in joint-pause-source; incremental patch in joint-pause.patch. Raw RED/GREEN and first setup failure are preserved.

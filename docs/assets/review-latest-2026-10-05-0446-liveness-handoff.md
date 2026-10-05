@@ -1,0 +1,13 @@
+# A33 process liveness and bounded readiness
+
+Direct parent change on existing pending A06, with shared country/readiness/defaults preserved. Owned server/app.mjs health/readiness/admission portions, tests/server.test.mjs, new tests/liveness-readiness.test.mjs and moved status-owned-lock case in tests/shutdown-drain.test.mjs. No fixture runtime change needed, no docs/SW/dependencies/commit/deploy.
+
+Health is static process liveness. It performs zero provider-capability, supplier, reservation or ledger work, keeps productionReady/fullProductReady false, reports deploymentConfigured:null (never a truthy unknown string) and delegates configuration to readinessEndpoint:/api/readiness. No product consumer of deploymentConfigured was found in the repository; the former live status belongs to readiness.
+
+Readiness now uses existing origin/direct-peer or explicitly trusted-proxy principal API limits. It owns one actual process-local readiness computation. Concurrent admitted requests return503/statusbusy and Retry-After1, without prior Ready gates; repeated requests count toward normal admission. Disconnect and28-second request deadline settle response delivery without returning physical capacity before ledger status completes. After completion each new request recomputes gates; changing actual routing budget state cannot replay cached Ready. Health stays independent of those limits and held work. No source, spend or quota state is modified.
+
+Meaningful original runtime RED:6/6 failed on actual held budget.status HTTP tests. Raw long/terminated early harness attempts are also retained with corrected harness note; final RED adds a1-second client bound. GREEN232/232 related tests includes6 A33 cases and14 actual shutdown lifecycle cases. Lint496 files and both TypeScript projects pass on root-confirmed coherent shell27c0eaf3. A06 shutdown section byte-exact preservation is recorded in scope-proof.json. Real private filesystem lock-release failure is now exercised via/api/readiness before SIGTERM: scoped readiness response remains not-ready/productfalse, shutdown still exits1 and preserves fail-closed owned lock. Existing historical health-path proof is not overwritten.
+
+No full gate by this agent, no upstream/paid query, no production/manual acceptance. Counters in A33 tests record zero reservations/supplier calls; readiness uses synthetic controlled status adapters while shutdown regression retains actual private version2 filesystem. All owned test processes are terminal.
+
+Artifacts: owned-change.patch (A33 diff against captured pending A06, not clean HEAD), file-hashes.json, receipt.json, scope-proof.json and raw logs. Root owns combined source integration and frozen release gate.

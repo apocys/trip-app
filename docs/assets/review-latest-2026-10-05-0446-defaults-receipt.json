@@ -1,0 +1,80 @@
+{
+  "status": "review-pause-unaccepted",
+  "checkedAt": "2026-10-05T04:37:49.609376+00:00",
+  "ownedPaths": [
+    "public/app.js (updateRange + form input/reset hooks only)",
+    "public/index.html (preferences summary only)",
+    "public/app-shell.css (focused summary styles only)",
+    "public/i18n.mjs (5 ENFR summary labels)",
+    "scripts/easy-defaults-browser-check.mjs"
+  ],
+  "sourceHashes": {
+    "public/app.js": "19c093f6ebd3effd66dec7e8e9e1aae6ccf762bd656da5c5fe735155d9992c96",
+    "public/index.html": "0c7f65036d8cb94b3cc0a45e814d33ca1d16e72ca05edd732107012438b7e3e8",
+    "public/app-shell.css": "31e04707a98ab01300e02222524a152343ed7023a3bde355a810302ad51bfecf",
+    "public/i18n.mjs": "f9c61dc431aada7259a284e23d1758125f12a94cace2656d6b325d697a51267d",
+    "public/icons.mjs": "9d7b5a63ae281b238393f084be41484b64bc2354f478ff46e0e3647ff68d6ac4",
+    "public/trip-interface-ui.mjs": "3db3e7b028cbf8c141713647330d6c270eed836fe9ba08f7c504a1b3f5585257",
+    "public/traveller-profile-ui.mjs": "47e72066bd9ede61acdf662c75c110847280f52f87010db36d39f7808e3d1a6f",
+    "scripts/easy-defaults-browser-check.mjs": "7fef9cbef8e035782567c0fc7ec80c961cf86f2ff86ebcc87566508c43269d35",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "6a5810209f25bb9015d7c852fc472a0862378de773eb368e8b1c4f17a85ee9aa"
+  },
+  "sourceParity": true,
+  "ownedPatchSha256": "849c7a911d29b67a8604f7139c349e09f815b35af3c760cc2e0a3c81cadd1bce",
+  "tests": {
+    "served": {
+      "pass": 6,
+      "report": "green-final/easy-defaults-report.json",
+      "limitation": "Does not assert summary viewport occlusion; manual visual FAIL despite DOM fit."
+    },
+    "typechecks": {
+      "browser": "pass",
+      "server": "pass",
+      "log": "typecheck-final.log"
+    },
+    "lint": {
+      "status": "pass",
+      "log": "lint-final.log"
+    },
+    "shellRelease": "aeeb3a3b1dc66439cb4f8b4dad2ccf09d9b932e837fa4b6cc1d6999949537e39"
+  },
+  "gpsAndSupplierCounts": {
+    "roads": 0,
+    "hotels": 0,
+    "fuel": 0,
+    "restaurants": 0,
+    "charging": 0,
+    "evQuotes": 0,
+    "comparisons": 0,
+    "gps": 0
+  },
+  "errors": [],
+  "visual": {
+    "score": 79,
+    "verdict": "revise",
+    "category_match": true,
+    "differences": [
+      "Final phone facts now use12px and the chevron aligns correctly, but the sticky Plan CTA covers the lower budget/driving facts after summary focus/scroll at FR320 and EN390."
+    ],
+    "suggestions": [
+      "Resolve the mobile scroll/sticky overlap while retaining one disclosure and visible price-cap semantics.",
+      "Extend served assertions to detect actual summary occlusion, not only DOM width and text presence."
+    ],
+    "reasoning": "The functional six-group run passes and identity is preserved, but the central budget/limit visibility requirement is not visually accepted. Review pause prevents further implementation."
+  },
+  "baseline": "red/ fourENFR320390 screenshots and missing-party RED; visual-before82",
+  "firstGreen": "green-first/ six PASS and visual-first84 (9px facts/chevron issue)",
+  "remainingRisks": [
+    "P1 sticky Plan CTA occludes lower budget/driving facts after native summary focus/scroll on phone widths.",
+    "Functional helper measures DOM width/text/font/keyboard but lacks element occlusion assertion.",
+    "Physical Android/iOS and uncoached traveller acceptance still absent.",
+    "Root integrated30-suite full gate remains pending; no production acceptance or deployment."
+  ],
+  "notes": [
+    "Existing profile fill/language hooks updateRange already refresh summaries. Native form reset uses microtask after restoring actual defaults.",
+    "Precise journey reset keeps preference declarations as before; form guard/source authority unchanged.",
+    "App baseline/final full-file hashes include concurrent root readiness changes; owned.patch excludes those changes."
+  ],
+  "productionReady": false,
+  "deployed": false
+}

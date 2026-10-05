@@ -1,0 +1,13 @@
+{
+  "score": 79,
+  "verdict": "revise",
+  "category_match": true,
+  "differences": [
+    "Final phone facts now use12px and the chevron aligns correctly, but the sticky Plan CTA covers the lower budget/driving facts after summary focus/scroll at FR320 and EN390."
+  ],
+  "suggestions": [
+    "Resolve the mobile scroll/sticky overlap while retaining one disclosure and visible price-cap semantics.",
+    "Extend served assertions to detect actual summary occlusion, not only DOM width and text presence."
+  ],
+  "reasoning": "The functional six-group run passes and identity is preserved, but the central budget/limit visibility requirement is not visually accepted. Review pause prevents further implementation."
+}
