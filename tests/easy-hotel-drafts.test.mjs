@@ -251,3 +251,19 @@ test('hotel admission guards cancellation, captured edits, host changes and orig
   assert.equal(admissions,1);assert.equal(f.queryCalls,0);
  }
 });
+
+// A18: assertions use actual private road/hotel registries and bound assessments.
+import {tripDecisionFacts,tripDecisionDeltas} from '../public/trip-source-preparation-ui.mjs';
+test('decision facts name exact hotel rooms and derive arrival from the same dated assessed clock',async()=>{
+ const value=await fixture({mode:'packed'}),drafts=await prepareEasyHotelDrafts(value.input,value.prepared,value.deps),raw=await value.api.itineraryComparison(itineraryComparisonRequest(drafts.plans,{now:value.clock})),bound=bindEasyTripAssessment(raw,drafts,{now:value.clock});
+ const facts=drafts.plans.map(plan=>tripDecisionFacts({plan,assessment:bound.assessment,plans:drafts.plans,row:bound.assessment.plans.find(row=>row.candidateId===plan.id),hotelRecords:value.prepared.stays.records,now:value.clock}));
+ assert.ok(facts.every(Boolean));assert.equal(facts[0].stops.length,2);assert.match(facts[0].stops[0].name,/Hotel 0-1/);assert.equal(facts[0].stops[0].room,null,'fixture offers no room name; do not invent one');assert.equal(facts[0].timeZone,'Europe/Paris');assert.equal(facts[0].departure,'2026-10-03T08:30:00.000Z');assert.ok(facts[0].arrival.startsWith('2026-10-05T'));assert.equal(facts[0].elapsedSeconds,(Date.parse(facts[0].arrival)-Date.parse(facts[0].departure))/1000);assert.deepEqual(facts[0].party,{adults:2,children:0,rooms:1});assert.deepEqual(new Set(facts[0].unknownCategories),new Set(['energy','tolls','meals','other']));
+ const delta=tripDecisionDeltas(facts[1],facts[0],true);assert.equal(delta.cashCents,10000);assert.equal(delta.timeSeconds,0);assert.deepEqual(tripDecisionDeltas(facts[1],facts[0],false),{cashCents:null,timeSeconds:null});
+ const input={plan:drafts.plans[0],assessment:bound.assessment,plans:drafts.plans,row:bound.assessment.plans[0],now:value.clock};assert.equal(tripDecisionFacts({...input,now:bound.expiry}),null);assert.equal(tripDecisionFacts({...input,row:{...input.row,elapsedSeconds:1}}),null);assert.equal(tripDecisionFacts({...input,row:{...input.row,knownSubtotalCents:1}}),null);assert.equal(tripDecisionFacts({...input,row:{...input.row,candidateId:drafts.plans[1].id}}),null);
+ const noNames=tripDecisionFacts({...input,hotelRecords:[{expiry:value.clock-1,result:{},query:{}}]});assert.equal(noNames.stops[0].room,null);
+});
+test('unpriced meal identities suppress cash deltas even when category names match',async()=>{
+ const value=await fixture({nights:1}),drafts=await prepareEasyHotelDrafts(value.input,value.prepared,value.deps),raw=await value.api.itineraryComparison(itineraryComparisonRequest(drafts.plans,{now:value.clock})),bound=bindEasyTripAssessment(raw,drafts,{now:value.clock});
+ const facts=drafts.plans.map(plan=>tripDecisionFacts({plan,assessment:bound.assessment,plans:drafts.plans,row:bound.assessment.plans.find(row=>row.candidateId===plan.id),now:value.clock}));assert.ok(facts.every(Boolean));
+ assert.ok(facts[0].stops.some(stop=>stop.kind==='meal'));const delta=tripDecisionDeltas(facts[1],facts[0],true);assert.equal(delta.cashCents,null,'different unpaid meal venues are different unknown obligations');
+});

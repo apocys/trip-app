@@ -3,11 +3,20 @@ import assert from 'node:assert/strict';
 import {mkdtemp, mkdir, writeFile, readFile, rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
-import {sha256, verifyCommand, verifyNodeSummary, verifySuite, verifyStableSources, verifyBuildParity, runCommand} from '../scripts/release-gate-lib.mjs';
+import {sha256, isReleaseSource, releaseSuiteSettings, verifyCommand, verifyNodeSummary, verifySuite, verifyStableSources, verifyBuildParity, runCommand} from '../scripts/release-gate-lib.mjs';
 
 const goodCommand={exitCode:0,signal:null,timedOut:false};
 const goodReport=()=>({status:'pass',checks:[{name:'Apply',result:'pass'}],sourceHashes:{'public/app.js':sha256('current')},errors:[]});
 const source={'public/app.js':sha256('current')};
+test('deployment changes participate in release source integrity without absorbing receipts',()=>{
+  for(const file of ['deployment/Dockerfile','deployment/Caddyfile','deployment/compose.yaml','deployment/compose.managed.yaml','deployment/.env.example','.dockerignore'])assert.equal(isReleaseSource(file),true,file);
+  for(const file of ['docs/assets/proof.json','work/beta/signing-password','README.md'])assert.equal(isReleaseSource(file),false,file);
+});
+test('reading suites keep bounded explicit deadlines and accept only reviewed fixture inputs',()=>{
+  assert.deepEqual(releaseSuiteSettings({}),{timeoutMs:300000,environment:{}});
+  assert.equal(releaseSuiteSettings({timeoutMs:600000,environment:{QA_READING_MS:'300000',QA_ENERGY_KIND:'ev'}}).timeoutMs,600000);
+  for(const suite of [{timeoutMs:0},{timeoutMs:Infinity},{timeoutMs:900001},{environment:{HOME:'other'}},{environment:{TRIP_HOTELS_API_KEY:'secret'}},{environment:{QA_READING_MS:'300000'}},{environment:{QA_READING_MS:'-1'}},{environment:{QA_READING_MS:300000}}])assert.throws(()=>releaseSuiteSettings(suite));
+});
 test('a failing child cannot be rescued by a successful receipt',()=>{
   assert.throws(()=>verifySuite({...goodCommand,exitCode:1},goodReport(),source,1),/command/);
   for(const extra of [{signal:'SIGTERM'},{timedOut:true},{error:'spawn failed'},{exitCode:null}])assert.throws(()=>verifyCommand({...goodCommand,...extra}),/command/);

@@ -6,7 +6,7 @@ import {validateOvernightRoad} from './overnight-alternatives.mjs';
 import {captureItineraryPlan,itineraryCollectedHotelOptions,projectRoadsStaysJourney,itineraryCompatibilityKey,itineraryComparisonResponseCurrent,retainItineraryHotelQuotes} from './itinerary-comparison-ui.mjs';
 import {normalizeTripStops,tripWaypointPoints} from './trip-stops.mjs';
 import {scheduleForStops,assessTripSchedule} from './trip-schedule.mjs';
-import {normalizeTripMeals,emptyTripMeals,mealIntentFromArea} from './trip-meals.mjs';
+import {normalizeTripMeals,emptyTripMeals,mealIntentFromArea,addStayDining,reviewStayDiningDeclarations} from './trip-meals.mjs';
 
 const clone=structuredClone,key=value=>JSON.stringify(value),same=(a,b)=>key(a)===key(b),fail=code=>{throw new TypeError(code);};
 const instant=value=>typeof value==='number'?value:Date.parse(value??'');
@@ -107,6 +107,7 @@ export async function prepareEasyTripDrafts(input,prepared,{route,signal,isCurre
  if(!same(mealInput?.snapshot,current.snapshot)||!same(mealInput?.schedule,current.schedule)||mealInput?.departureDate!==current.settings?.departureDate||!same(mealInput?.foodPreferences,current.settings?.preferences?.foodPreferences)||!same(mealInput?.meals,current.snapshot.meals??emptyTripMeals()))fail('changed');
  const preview=getMealPreparationContext(mealInput,{now:start});
  if(!['supported','fulfilled','no-meals'].includes(preview.status)||preview.existingNeedsReview||preview.timingIssues.length||preview.windows.some(row=>row.issues.length||row.status==='unknown'||row.status==='not-searched'))fail('meal-coverage');
+ const diningDeclarations=reviewStayDiningDeclarations(mealInput.stayDiningDeclarations,preview,current.snapshot.stops);
  const originalTimetable=timetableFor(current.snapshot,current.schedule,current.settings.departureDate),destinationDate=dateAt(originalTimetable.destinationInstant,current.schedule.timeZone);
  if(!stays.length&&destinationDate!==current.settings.departureDate)fail('multi-day');
  const context=mealRoadContext(current.snapshot,{...mealInput,now:start}),required=preview.windows.filter(row=>row.willQuery);
@@ -138,14 +139,14 @@ export async function prepareEasyTripDrafts(input,prepared,{route,signal,isCurre
   // area and stable chronological tie-break. Never infer a vehicle entrance.
   candidates.sort((a,b)=>a.distanceMeters-b.distanceMeters||a.identity.localeCompare(b.identity)||a.area.searchInstant.localeCompare(b.area.searchInstant));
   for(const row of candidates)if(!distinct.has(row.identity))distinct.set(row.identity,row);
-  const unique=[...distinct.values()],eligible=unique.filter(row=>!fixed.has(key(row.candidate.coordinates))),shortlist=eligible.slice(0,3);
+  const unique=[...distinct.values()],eligible=unique.filter(row=>row.area.planningBasis==='hotel-stay-proximity'||!fixed.has(key(row.candidate.coordinates))),shortlist=eligible.slice(0,3);
   if(!shortlist.length)fail('meal-source');
   pools.push(shortlist);windows.push({windowId:requiredWindow.window.id,candidateCount:candidates.length,distinctCandidateCount:unique.length,shortlistedCount:shortlist.length,excludedDistinctCount:unique.length-shortlist.length,shortlist:shortlist.map(row=>({providerIdentity:row.identity,venueId:row.candidate.id,area:clone(row.area),reportedDistanceMeters:row.distanceMeters}))});
  }
  if(base.snapshot.stops.length+pools.length>8)fail('limit');
  if(pools.length&&typeof route!=='function')fail('unavailable');
  const combinations=[];
- function combine(index,rows){if(index===pools.length){if(new Set(rows.map(row=>row.identity)).size===rows.length)combinations.push(rows);return;}for(const row of pools[index])combine(index+1,[...rows,row]);}
+ function combine(index,rows){if(index===pools.length){combinations.push(rows);return;}for(const row of pools[index])combine(index+1,[...rows,row]);}
  combine(0,[]);combinations.sort((a,b)=>a.reduce((sum,row)=>sum+row.distanceMeters,0)-b.reduce((sum,row)=>sum+row.distanceMeters,0)||key(a.map(row=>row.identity)).localeCompare(key(b.map(row=>row.identity))));
  const shortlist=combinations.slice(0,proposalLimit);if(!shortlist.length)fail('meal-source');
  const stopIds=pools.map(()=>`easy-meal-${globalThis.crypto.randomUUID()}`),version=Math.max(0,...base.energyDraft.stops.map(row=>Number.isSafeInteger(row.pointVersion)?row.pointVersion:0))+1;
@@ -153,14 +154,19 @@ export async function prepareEasyTripDrafts(input,prepared,{route,signal,isCurre
  function guard(){if(signal?.aborted)fail('cancelled');if(!isCurrent()||key(input)!==inputIdentity||key(prepared)!==batchIdentity)fail('changed');const time=now();if(!Number.isSafeInteger(time)||time<start||deadlines.some(value=>!Number.isFinite(value)||value<=time))fail('expired');return time;}
  guard();const plans=[],proposals=[];let lastStart=-Infinity;
  for(const selections of shortlist){
-  const additions=selections.map((row,index)=>{const place=restaurantBreakCandidate(row.candidate);if(!place)fail('meal-source');return {row,stop:{id:stopIds[index],point:clone(place.point),kind:'break',reservation:'planned',checkin:null,checkout:null,party:null,phone:place.phone,sourceUrl:place.sourceUrl},beforeStopId:base.snapshot.stops[row.area.legIndex]?.id??null};});
+  const additions=selections.filter(row=>row.area.planningBasis!=='hotel-stay-proximity').map((row,index)=>{const place=restaurantBreakCandidate(row.candidate);if(!place)fail('meal-source');return {row,stop:{id:stopIds[index],point:clone(place.point),kind:'break',reservation:'planned',checkin:null,checkout:null,party:null,phone:place.phone,sourceUrl:place.sourceUrl},beforeStopId:base.snapshot.stops[row.area.legIndex]?.id??null};});
   additions.sort((a,b)=>a.row.area.legIndex-b.row.area.legIndex||a.row.area.elapsedSeconds-b.row.area.elapsedSeconds||a.row.area.searchInstant.localeCompare(b.row.area.searchInstant));
   const ordered=[];for(const stop of base.snapshot.stops){ordered.push(...additions.filter(row=>row.beforeStopId===stop.id).map(row=>row.stop),clone(stop));}ordered.push(...additions.filter(row=>row.beforeStopId===null).map(row=>row.stop));
-  const stops=normalizeTripStops(ordered),schedule=scheduleForStops(base.schedule,stops),meals=normalizeTripMeals(base.snapshot.meals??emptyTripMeals(),base.snapshot.stops),energyDraft=clone(base.energyDraft);
+  const stops=normalizeTripStops(ordered),schedule=scheduleForStops(base.schedule,stops);let meals=normalizeTripMeals(base.snapshot.meals??emptyTripMeals(),base.snapshot.stops);const energyDraft=clone(base.energyDraft);
   for(const addition of additions){
    const intent=mealIntentFromArea(addition.row.area);schedule.stops.find(row=>row.stopId===addition.stop.id).breakMinutes=intent.minimumMinutes;meals.meals.push({stopId:addition.stop.id,point:clone(addition.stop.point),intent});
    if(addition.row.area.legIndex<0||addition.row.area.legIndex>base.snapshot.stops.length)fail('meal-source');
    if(!required.some(row=>row.window.id===addition.row.area.id))fail('meal-source');
+  }
+  for(const [hostId,declaration]of diningDeclarations){
+   const chosen=selections.filter(row=>row.area.planningBasis==='hotel-stay-proximity'&&row.area.hostStopId===hostId);
+   const events=chosen.map((row,index)=>{const reviewed=declaration.events.find(event=>event.windowId===row.area.id),place=restaurantBreakCandidate(row.candidate);if(!reviewed||!place)fail('meal-source');return {id:`dining-${hostId}-${index}`,point:place.point,intent:mealIntentFromArea(row.area),mealStartLocal:reviewed.mealStartLocal,outboundMinutes:reviewed.outboundMinutes,returnMinutes:reviewed.returnMinutes,accessBasis:'traveller-reviewed-walk',source:{areaToken:row.area.token,venueId:row.candidate.id,providerIdentity:row.identity,phone:place.phone,sourceUrl:place.sourceUrl}};});
+   meals=addStayDining(meals,stops,hostId,{restStartLocal:declaration.restStartLocal,restMinutes:declaration.restMinutes,events});
   }
   energyDraft.stops=stops.map(stop=>clone(base.energyDraft.stops.find(row=>row.id===stop.id)??blankDraft(stop,version+stopIds.indexOf(stop.id))));
   let snapshot=clone(base.snapshot);
@@ -172,10 +178,13 @@ export async function prepareEasyTripDrafts(input,prepared,{route,signal,isCurre
    const finalTimetable=timetableFor(snapshot,schedule,base.settings.departureDate);if(finalTimetable.departureInstant!==originalTimetable.departureInstant||dateAt(finalTimetable.destinationInstant,schedule.timeZone)!==destinationDate)fail('trip-date-changed');
    const finalPreview=getMealPreparationContext({...clone(mealInput),snapshot,schedule,meals:snapshot.meals},{now:guard()});if(!coveredMeals(finalPreview))fail('meal-coverage');
   }
+  snapshot.meals=normalizeTripMeals(meals,stops);
+  const finalPreview=getMealPreparationContext({...clone(mealInput),snapshot,schedule,meals:snapshot.meals},{now:guard()});if(!coveredMeals(finalPreview))fail('meal-coverage');
   const journey=projectRoadsStaysJourney(base.journey);journey.road={quoteToken:snapshot.result.quoteToken,routeId:snapshot.selectedRouteId};journey.context.stops=clone(stops);journey.context.schedule=clone(schedule);if(Object.hasOwn(journey.context,'meals'))journey.context.meals=clone(snapshot.meals??meals);
   expiry=Math.min(...deadlines);
   const plan=captureItineraryPlan({...clone(current),snapshot,journey,schedule,energyDraft,sourceExpiry:expiry},staySelections,options,{id:`easy-${globalThis.crypto.randomUUID()}`,now:guard()});
-  plans.push(plan);proposals.push({planId:plan.id,mealChoices:additions.map(addition=>({stopId:addition.stop.id,windowId:addition.row.area.id,venueId:addition.row.candidate.id,venueSource:{namespace:'restaurant-osm',id:addition.row.candidate.id,name:addition.row.candidate.name,address:addition.row.candidate.address,coordinates:clone(addition.row.candidate.coordinates)},providerIdentity:addition.row.identity,point:clone(addition.stop.point),area:clone(addition.row.area),reportedDistanceMeters:addition.row.distanceMeters,locationAcknowledgementRequired:true,entranceVerified:false})),assessmentRequired:true});onProgress({completed:plans.length,total:shortlist.length});guard();
+  const walkingChoices=(plan.snapshot.meals.stayDining??[]).flatMap(host=>host.events.map(event=>{const selected=selections.find(row=>row.area.planningBasis==='hotel-stay-proximity'&&row.area.hostStopId===host.hostStopId&&row.area.id===`${event.intent.localDate}:${event.intent.meal}`);return {stopId:event.id,hostStopId:host.hostStopId,windowId:`${event.intent.localDate}:${event.intent.meal}`,venueId:event.source.venueId,providerIdentity:event.source.providerIdentity,point:clone(event.point),venueSource:{namespace:'restaurant-osm',id:selected.candidate.id,name:selected.candidate.name,address:selected.candidate.address,coordinates:clone(selected.candidate.coordinates)},area:clone(selected.area),locationAcknowledgementRequired:true,entranceVerified:false};}));
+  plans.push(plan);proposals.push({planId:plan.id,mealChoices:[...walkingChoices,...additions.map(addition=>({stopId:addition.stop.id,windowId:addition.row.area.id,venueId:addition.row.candidate.id,venueSource:{namespace:'restaurant-osm',id:addition.row.candidate.id,name:addition.row.candidate.name,address:addition.row.candidate.address,coordinates:clone(addition.row.candidate.coordinates)},providerIdentity:addition.row.identity,point:clone(addition.stop.point),area:clone(addition.row.area),reportedDistanceMeters:addition.row.distanceMeters,locationAcknowledgementRequired:true,entranceVerified:false}))],assessmentRequired:true});onProgress({completed:plans.length,total:shortlist.length});guard();
  }
  guard();if(new Set(plans.map(itineraryCompatibilityKey)).size!==1)fail('invalid');
  expiry=Math.min(...deadlines,...plans.map(plan=>plan.expiry));

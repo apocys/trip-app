@@ -14,12 +14,14 @@ import {angle,vector,R} from '../shared/road-sphere.mjs';
 
 const CLOCK=Date.parse('2026-10-03T08:00:00Z'),iso=value=>new Date(value).toISOString();
 const distance=(a,b)=>Math.round(angle(vector(a),vector(b))*R);
+// Preserve six default meal windows and18road samples for budget exhaustion.
+//10h driving legs arrive after dinner; genuine hotel-dining fixtures stay separate.
 function trip(offset=0){
  const point=(label,x)=>({label:'TEST ONLY '+label,coordinates:[x+offset,48.85]}),origin=point('Origin',2.3),destination=point('Destination',3),party={adults:2,children:0,rooms:1};
  const stops=[1,2].map(index=>({id:'dated-night-'+index,point:point('Confirmed hotel '+index,2.3+.7*index/3),kind:'stay',reservation:'confirmed',checkin:`2026-10-0${2+index}`,checkout:`2026-10-0${3+index}`,party,phone:'+33123456789',sourceUrl:'https://example.com/hotel'}));
- const points=[origin,...stops.map(row=>row.point),destination],legs=points.slice(1).map((point,index)=>({distanceMeters:distance(points[index].coordinates,point.coordinates),durationSeconds:9*3600}));
+ const points=[origin,...stops.map(row=>row.point),destination],legs=points.slice(1).map((point,index)=>({distanceMeters:distance(points[index].coordinates,point.coordinates),durationSeconds:10*3600}));
  const steps=legs.flatMap((leg,index)=>[{legIndex:index,stepIndex:0,...leg,geometry:{type:'LineString',coordinates:[points[index].coordinates,points[index+1].coordinates]},maneuver:{type:'depart'}},{legIndex:index,stepIndex:1,durationSeconds:0,distanceMeters:0,geometry:{type:'LineString',coordinates:[points[index+1].coordinates,points[index+1].coordinates]},maneuver:{type:'arrive'}}]);
- const road={id:'multi-day-budget-road',durationSeconds:27*3600,distanceMeters:legs.reduce((sum,row)=>sum+row.distanceMeters,0),legs,geometry:{type:'LineString',coordinates:points.map(row=>row.coordinates)},guidance:{status:'ready',steps}};
+ const road={id:'multi-day-budget-road',durationSeconds:30*3600,distanceMeters:legs.reduce((sum,row)=>sum+row.distanceMeters,0),legs,geometry:{type:'LineString',coordinates:points.map(row=>row.coordinates)},guidance:{status:'ready',steps}};
  const result={status:'ready',dataMode:'provider-reference',providerMode:'reference',source:ROUTE_SOURCE,fetchedAt:iso(CLOCK),origin,destination,waypoints:stops.map(row=>row.point),routes:[road]},snapshot={historical:false,origin,destination,stops,selectedRouteId:road.id,result:{...result,quoteToken:(offset?'s':'r').repeat(32),quoteExpiresAt:iso(CLOCK+900000)}};
  const schedule={version:1,timeZone:'Europe/Paris',departureTime:'11:00',stops:stops.map(row=>({stopId:row.id,breakMinutes:null,nextDepartureLocal:row.checkout+'T11:00'}))};
  return {input:{snapshot,schedule,departureDate:'2026-10-03',mealPreferences:defaultMealPreferences(),foodPreferences:['vegan'],meals:emptyTripMeals(),radiusMeters:2000},entry:{request:{origin,destination,waypoints:stops.map(row=>row.point)},routes:[road],result,expiresAt:CLOCK+900000}};

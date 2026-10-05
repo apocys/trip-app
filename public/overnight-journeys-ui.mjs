@@ -226,3 +226,6 @@ export function createOvernightJourneys({container,getLanguage,getCurrentPlan,ge
   container.addEventListener('click',click);container.addEventListener('change',change);container.addEventListener('input',input);container.addEventListener('toggle',toggle,true);globalThis.addEventListener?.('offline',clearWork);globalThis.addEventListener?.('pagehide',clearWork);render();
   return {getAutomaticState,getSourceRecords(){checkCurrent();return clone(records);},getAutomaticRevision(){checkCurrent();return generation;},findAutomatic,setStayAreas,setHotelQuotes,clearGuestQuotes,syncFuelSelection:render,sync:render,render,reset,destroy(){destroyed=true;invalidate();clearTimeout(expiryTimer);releaseMilo(container);container.removeEventListener('click',click);container.removeEventListener('change',change);container.removeEventListener('input',input);container.removeEventListener('toggle',toggle,true);globalThis.removeEventListener?.('offline',clearWork);globalThis.removeEventListener?.('pagehide',clearWork);container.replaceChildren();}};
 }
+
+// Display-only collector prices are separate from private quote selectors.
+export {recordChoices as overnightRecordChoices};

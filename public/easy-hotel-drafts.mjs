@@ -5,7 +5,7 @@ import {prepareMealSources,admitMealSourceBranches,getMealPreparationContext,MAX
 import {prepareEasyTripDrafts} from './easy-trip-drafts.mjs';
 import {liveHotelRoadContext} from './live-planner.mjs';
 import {itineraryCompatibilityKey} from './itinerary-comparison-ui.mjs';
-import {emptyTripMeals} from './trip-meals.mjs';
+import {emptyTripMeals,reviewStayDiningDeclarations} from './trip-meals.mjs';
 import {parseEnergyDecimal} from './energy-plan-ui.mjs';
 import {assessTripSchedule,resolveScheduleLocal} from './trip-schedule.mjs';
 
@@ -30,7 +30,11 @@ function nightDeclarationsFor(missing,batch,timeZone){
  const result=new Map();
  for(const [index,{anchor}]of missing.entries()){
   const row=declarations[index],departure=departures[index];
-  if(!exact(row,['anchorToken','activityMinutes','restMinutes','extraCost'])||row.anchorToken!==anchor.anchorToken||![row.activityMinutes,row.restMinutes].every(value=>Number.isSafeInteger(value)&&value>=0&&value<=525600)||typeof row.extraCost!=='string'||row.extraCost.trim()!==''&&parseEnergyDecimal(row.extraCost,2,1000000000)===null||!exact(departure,['anchorToken','nextDepartureTime'])||departure.anchorToken!==anchor.anchorToken||resolveScheduleLocal(anchor.checkout+'T'+departure.nextDepartureTime,timeZone).status!=='ready')fail('timing-needed');
+  if(!exact(row,['anchorToken','activityMinutes','restMinutes','extraCost',...(Object.hasOwn(row??{},'dining')?['dining']:[])])||row.anchorToken!==anchor.anchorToken||![row.activityMinutes,row.restMinutes].every(value=>Number.isSafeInteger(value)&&value>=0&&value<=525600)||typeof row.extraCost!=='string'||row.extraCost.trim()!==''&&parseEnergyDecimal(row.extraCost,2,1000000000)===null||!exact(departure,['anchorToken','nextDepartureTime'])||departure.anchorToken!==anchor.anchorToken||resolveScheduleLocal(anchor.checkout+'T'+departure.nextDepartureTime,timeZone).status!=='ready')fail('timing-needed');
+  if(Object.hasOwn(row,'dining')){
+   const dining=row.dining;
+   if(!exact(dining,['outboundMinutes','returnMinutes','restStartTime','lunchTime','dinnerTime'])||![dining.outboundMinutes,dining.returnMinutes].every(value=>Number.isSafeInteger(value)&&value>=0&&value<=180)||!['restStartTime','lunchTime','dinnerTime'].every(field=>typeof dining[field]==='string'&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(dining[field])))fail('dining-declarations');
+  }
   result.set(anchor.anchorToken,clone(row));
  }
  return result;
@@ -157,7 +161,18 @@ export async function prepareEasyHotelDrafts(input,prepared,{route,searchCorrido
  }
  function mealBranch(value){
   const branchInput={...clone(mealInput),snapshot:value.snapshot,schedule:value.schedule,departureDate:value.settings.departureDate,meals:value.snapshot.meals??emptyTripMeals()};
-  const preview=getMealPreparationContext(branchInput,{now:guard()});if(!['supported','fulfilled','no-meals'].includes(preview.status)||preview.existingNeedsReview||preview.timingIssues.length||preview.windows.some(row=>row.issues.length||row.status==='unknown'||row.status==='not-searched'))fail('meal-policy');if(value.snapshot.stops.length+preview.queryCount>8||mealQueryCount+preview.queryCount>mealCallLimit)fail('limit');
+  const preview=getMealPreparationContext(branchInput,{now:guard()});
+  if(declarations){
+   branchInput.stayDiningDeclarations=clone(mealInput.stayDiningDeclarations??[]);
+   for(const stay of value.snapshot.stops.filter(stop=>stop.kind==='stay')){
+    const night=missing.find(row=>row.anchor.checkin===stay.checkin&&row.anchor.checkout===stay.checkout),declaration=night?declarations.get(night.anchor.anchorToken):null;
+    if(!declaration?.dining)continue;const dining=declaration.dining;
+    const events=preview.windows.filter(row=>row.willQuery&&row.window.stopOptions.some(option=>option.kind==='stay'&&option.stopId===stay.id&&option.meetsMinimum)).map(row=>({windowId:row.window.id,mealStartLocal:row.window.localDate+'T'+(row.window.meal==='lunch'?dining.lunchTime:dining.dinnerTime),outboundMinutes:dining.outboundMinutes,returnMinutes:dining.returnMinutes}));
+    if(events.length)branchInput.stayDiningDeclarations.push({hostStopId:stay.id,hostPoint:clone(stay.point),checkin:stay.checkin,checkout:stay.checkout,restStartLocal:stay.checkin+'T'+dining.restStartTime,restMinutes:declaration.restMinutes,events});
+   }
+  }
+  reviewStayDiningDeclarations(branchInput.stayDiningDeclarations,preview,value.snapshot.stops);
+if(!['supported','fulfilled','no-meals'].includes(preview.status)||preview.existingNeedsReview||preview.timingIssues.length||preview.windows.some(row=>row.issues.length||row.status==='unknown'||row.status==='not-searched'))fail('meal-policy');if(value.snapshot.stops.length+preview.queryCount>8||mealQueryCount+preview.queryCount>mealCallLimit)fail('limit');
   return {branchInput,preview};
  }
  // Gather the real transformed roads first. A later impossible seed must not

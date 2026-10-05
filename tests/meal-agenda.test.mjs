@@ -86,15 +86,15 @@ test('skip disables a meal and packed food retains timing without restaurant rec
  prefs.lunch.mode='skip';assert.equal(assess([3600,32400],stops,schedule,prefs).windows.length,0);
 });
 
-test('multi-day trip uses explicit timezone and omits multi-night stay-only gap dates',()=>{
+test('multi-day trip includes declared hotel gap meal windows without availability claims',()=>{
  const stops=[stop('hotel','stay')],schedule=timing(stops,{departureTime:'11:00',timeZone:'Europe/Paris'});schedule.stops[0].nextDepartureLocal='2026-10-08T11:00';
- const result=assess([7200,10800],stops,schedule);assert.equal(result.status,'estimated');assert.deepEqual(result.windows.map(row=>row.localDate),['2026-10-03','2026-10-08']);assert.ok(result.windows.every(row=>row.meal==='lunch'&&row.stopOptions.length===0));assert.equal(result.windows[0].startInstant,'2026-10-03T10:00:00.000Z');assert.equal(result.windows[1].startInstant,'2026-10-08T10:00:00.000Z');assert.equal(result.truncated,false);
+ const result=assess([7200,10800],stops,schedule);assert.equal(result.status,'estimated');assert.deepEqual(result.windows.map(row=>row.localDate),['2026-10-03','2026-10-03','2026-10-04','2026-10-04','2026-10-05','2026-10-05','2026-10-06','2026-10-06','2026-10-07','2026-10-07','2026-10-08']);assert.ok(result.windows.slice(0,-1).every(row=>row.stopOptions.some(option=>option.kind==='stay')));assert.equal(result.windows[0].startInstant,'2026-10-03T10:00:00.000Z');assert.equal(result.windows.at(-1).startInstant,'2026-10-08T10:00:00.000Z');assert.equal(result.truncated,false);
 });
 
-test('a long stay gap does not consume active-day cap or manufacture overnight food availability',()=>{
+test('a long stay gap is explicitly bounded instead of silently omitting food obligations',()=>{
  const stops=[stop('hotel','stay')],schedule=timing(stops);schedule.stops[0].nextDepartureLocal='2027-09-01T11:00';
- const result=assess([7200,10800],stops,schedule);assert.equal(result.status,'estimated');assert.equal(result.truncated,false);assert.deepEqual(result.windows.map(row=>row.localDate),['2026-10-03','2027-09-01']);assert.ok(result.windows.every(row=>row.stopOptions.length===0));
- const nightOnly=timing(stops,{departureTime:'22:00'});nightOnly.stops[0].nextDepartureLocal='2026-10-05T06:00';assert.equal(assess([3600,3600],stops,nightOnly).windows.length,0);
+ const result=assess([7200,10800],stops,schedule);assert.equal(result.status,'estimated');assert.equal(result.truncated,true);assert.ok(result.windows.length<=60);assert.ok(result.windows.some(row=>row.stopOptions.some(option=>option.kind==='stay')));
+ const nightOnly=timing(stops,{departureTime:'22:00'});nightOnly.stops[0].nextDepartureLocal='2026-10-05T06:00';assert.equal(assess([3600,3600],stops,nightOnly).windows.length,2);
 });
 
 test('actual elapsed road time crosses DST while meal windows remain local and invalid boundaries reject',()=>{

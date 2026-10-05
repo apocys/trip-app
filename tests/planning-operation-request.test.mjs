@@ -109,3 +109,9 @@ test('startup body latency consumes returned family allowance instead of renewin
 test('a startup body that consumes all remaining family allowance is rejected and retires its valid known token',async context=>{
  const h=await delayedStartupBody(context,{receivedAt:1001});await assert.rejects(beginPlanningOperation(body(),h),error=>error.code==='PLANNING_DEADLINE');assert.equal(h.calls.length,2);assert.deepEqual(h.calls.map(row=>row.path),['/api/planning-operations','/api/planning-operations/retire']);assert.equal(h.calls[1].headers['x-miloroute-planning-operation'],opaque);assert.deepEqual(h.calls[1].body,{});assert.equal(h.timers.size,0);
 });
+
+test('unsupported meal recovery accepts only a bounded exact dated window and never supplier error text',()=>{
+ const intent={meal:'lunch',localDate:'2026-10-02',timeZone:'Europe/Paris',start:'12:00',end:'14:00',minimumMinutes:45},response={status:400,headers:{get:()=>null}},data={error:{code:'MEAL_OBLIGATION_UNSUPPORTED',message:'PRIVATE SUPPLIER TEXT',fields:[intent]}};
+ const error=plannerResponseError(response,data,'source');assert.equal(error.message,'meal-obligation-unsupported');assert.deepEqual(error.mealWindow,intent);assert.equal(error.retryAfterSeconds,null);
+ for(const fields of [[],[intent,intent],[{...intent,start:'99:00'}],[{...intent,url:'secret'}]]){const bad=plannerResponseError(response,{error:{...data.error,fields}},'source');assert.equal(bad.message,'source');assert.equal(bad.mealWindow,undefined);}
+});

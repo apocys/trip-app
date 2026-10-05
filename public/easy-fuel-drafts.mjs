@@ -1,3 +1,4 @@
+import {retainedEnergySourceGuard,assertEnergyPublishedBaseline,retainedEnergyHotelChoices,assertEnergyHotelChange,energyReviewActionGuard} from './easy-energy-review.mjs';
 import {prepareEnergySources} from './energy-source-preparation.mjs';
 import {retainFuelEnergyResults,fuelEnergySourceExpiry,fuelEnergySourceKey,fuelEnergyDraftExpiry} from './fuel-energy.mjs';
 import {prepareFuelJourneys,validatedFuelSplit,minimumFuelPurchase} from './fuel-journeys.mjs';
@@ -14,7 +15,7 @@ const same=(a,b)=>key(canonical(a))===key(canonical(b));
 const instant=value=>typeof value==='number'?value:Date.parse(value??'');
 const exact=(value,fields)=>value&&typeof value==='object'&&!Array.isArray(value)&&Reflect.ownKeys(value).length===fields.length&&Reflect.ownKeys(value).every(field=>typeof field==='string'&&fields.includes(field));
 const freeze=value=>{if(value&&typeof value==='object'){Object.freeze(value);Object.values(value).forEach(freeze);}return value;};
-const pools=new WeakMap(),branches=new WeakMap();
+const pools=new WeakMap(),branches=new WeakMap(),guardOrigins=new WeakMap(),finalizedResults=new WeakMap(),reviews=new WeakMap(),qualifiedReviews=new WeakMap();
 const decimal=value=>{const whole=Math.floor(value/1000),fraction=String(value%1000).padStart(3,'0').replace(/0+$/,'');return String(whole)+(fraction?'.'+fraction:'');};
 function meals(current){
  const fromSnapshot=Object.hasOwn(current.snapshot,'meals')?normalizeTripMeals(current.snapshot.meals,current.snapshot.stops):null,fromContext=Object.hasOwn(current.journey.context,'meals')?normalizeTripMeals(current.journey.context.meals,current.snapshot.stops):null;
@@ -43,7 +44,8 @@ function retainedStops(current,original){
 }
 function createGuard(input,prepared,deadlines,start,now,signal,isCurrent){
  const identity=key(input),preparedIdentity=key(prepared);
- return(time=now())=>{if(signal?.aborted)fail('cancelled');if(!isCurrent()||key(input)!==identity||key(prepared)!==preparedIdentity)fail('changed');if(!Number.isSafeInteger(time)||time<start||deadlines.some(value=>!Number.isSafeInteger(value)||value<=time))fail('expired');return time;};
+ const guard=(time=now())=>{if(signal?.aborted)fail('cancelled');if(!isCurrent()||key(input)!==identity||key(prepared)!==preparedIdentity)fail('changed');if(!Number.isSafeInteger(time)||time<start||deadlines.some(value=>!Number.isSafeInteger(value)||value<=time))fail('expired');return time;};
+ guardOrigins.set(guard,{input,prepared,identity,preparedIdentity,deadlines,start,now});return guard;
 }
 /** Revalidate an already captured private corridor packet. No source query, price
  * ranking, compatibility inference or directory-to-purchase conversion occurs.
@@ -134,5 +136,34 @@ export async function finalizeEasyFuelBranch(current,pool,descriptor,{planFuelPu
   if(!['notNeeded','unreachable','headroom'].includes(reason))fail('unavailable');guard();return null;
  }
  generated.offers[0].quantity=decimal(split.quantities[0]);captured.journey=project(captured,guard());captured.expiry=Math.min(...deadlines,split.expiry);captured.sourceExpiry=captured.expiry;captured.fuelExpiry=Math.min(captured.expiry,fuelEnergyDraftExpiry(captured.energyDraft,{now:guard()}));guard();
- return freeze(captured);
+ const result=freeze(captured);finalizedResults.set(result,{pool,descriptor,guard});return result;
 }
+
+/** Retain actual generation provenance before original transport retirement.
+ * @param {any} finalized @param {any} pool @param {any} descriptor @param {any} options
+ */
+export function retainEasyFuelReview(finalized,pool,descriptor,{published=finalized,choices=[]}={}){
+ const result=finalizedResults.get(finalized),proof=branches.get(descriptor),source=pools.get(pool);if(!result||result.pool!==pool||result.descriptor!==descriptor||!proof||proof.pool!==pool||!source)fail('fuel-source');result.guard();proof.guard();poolProof(pool,result.guard());assertEnergyPublishedBaseline(finalized,published);
+ const guard=retainedEnergySourceGuard(guardOrigins.get(source.guard),Math.min(finalized.expiry,published.expiry,proof.expiry,pool.expiry));guard();
+ const handle=Object.freeze({});reviews.set(handle,{pool,proof,baseline:clone(published),ownedId:descriptor.stopId,catalog:retainedEnergyHotelChoices(published,choices,source.current),guard,version:0,action:0});return handle;
+}
+/** Requalify an owned refill on the final changed hotel road, retaining all fixed
+ * meals/stays and the original source deadline. Never revive old guard closures.
+ * @param {any} handle @param {any} current @param {any} selection @param {any} dependencies
+ */
+export async function qualifyEasyFuelReview(handle,current,{stopId,choice},{planFuelPurchases,now=Date.now,signal,isCurrent=()=>true}={}){
+ const review=reviews.get(handle);if(!review)fail('fuel-source');const action=++review.action,guard=energyReviewActionGuard(current,{signal,isCurrent:()=>action===review.action&&isCurrent()},review.guard,now);guard();assertEnergyHotelChange(review.baseline,current,stopId,choice,review.catalog);if(choice.expiry<=guard())fail('expired');
+ if(!same(projectItineraryJourney(project(current,guard())),projectItineraryJourney(current.journey)))fail('changed');
+ const base=clone(current),seed=clone(review.proof.seed),ownedId=review.ownedId;
+ if(!ownedId)fail('fuel-source');base.energyDraft.stops=base.energyDraft.stops.map(row=>row.id===ownedId?seed:row);base.journey=project(base,guard());base.expiry=Math.min(current.expiry,review.baseline.expiry,choice.expiry);base.sourceExpiry=base.expiry;
+ const pool=freeze(clone(review.pool));pools.set(pool,{guard,current:clone(base)});
+ const descriptor=freeze({plan:clone(base),stopId:ownedId,sourceKey:fuelEnergySourceKey(review.proof.source)});branches.set(descriptor,{pool,source:clone(review.proof.source),base:clone(base),seed,expiry:base.expiry,guard});
+ const result=await finalizeEasyFuelBranch(base,pool,descriptor,{planFuelPurchases,now,signal,isCurrent:()=>{guard();return true;}});guard();if(!result)fail('unavailable');qualifiedReviews.set(result,{handle,version:review.version,action});return result;
+}
+/** Called only after acknowledged/reconciled server Use. Clones carry no proof.
+ * @param {any} handle @param {any} result
+ */
+export function acceptEasyFuelReview(handle,result){const review=reviews.get(handle),proof=qualifiedReviews.get(result);if(!review||proof?.handle!==handle)fail('fuel-source');review.guard();if(proof.version!==review.version||proof.action!==review.action)fail('changed');review.baseline=clone(result);review.version++;}
+
+/** Discard private preview authority, preserving the source-fresh baseline. */
+export function cancelEasyFuelReview(handle){const review=reviews.get(handle);if(!review)fail('fuel-source');review.action++;}

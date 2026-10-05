@@ -1,0 +1,84 @@
+{
+  "status": "actual fuel43 and EV13 pass on isolated frozen supplied runtime overlay",
+  "checkedAt": "2026-10-05T09:24:18.940026+00:00",
+  "candidate": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/high-priority-operations/compat-lane/declared-candidate",
+  "freeze": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/high-priority-operations/compat-lane/fuel-ev-final-freeze.json",
+  "sourceFiles": 591,
+  "wholeCandidateParity": true,
+  "runtimeOverlayPatch": "work/high-priority-dining/evidence/registration-followup.patch",
+  "runtimeOverlaySha256": "e76cc9fd421f527894ba0aa50b3edf112ebf4b1d85e44b278084e7298accdafd",
+  "ownedChangeOnly": "scripts/easy-fuel-drafts-browser-check.mjs",
+  "ownedPatch": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/high-priority-operations/compat-lane/fuel-negative-publication.patch",
+  "ownedPatchSha256": "c41a6c56ab71619737f42eb01c7e49077b88ac1f02f6864114baec14bd00bfa6",
+  "redEvidence": "work/high-priority-dining/evidence/registration-fuel-green/easy-fuel-failure.json original25groups then finalMealRange3-card assumption failure; all earlier compatibility REDs preserved in declaration-receipt.json/helper-followup-receipt.json",
+  "unchanged": "Original trip clocks, meal windows, road range data, capacities, private range/no-feasible assertions,43fuel/13EVgroup counts; no supplier fallback, paid calls, runtime edits by this lane, dependencies or commits.",
+  "negativeEvidence": [
+    {
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "MEAL_OBLIGATION_UNSUPPORTED",
+          "message": "A required meal has no qualified stop in its declared window.",
+          "fields": [
+            {
+              "meal": "lunch",
+              "localDate": "2026-10-07",
+              "timeZone": "Europe/Paris",
+              "start": "12:00",
+              "end": "14:00",
+              "minimumMinutes": 30
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "runs": [
+    {
+      "name": "fuel",
+      "exitCode": 0,
+      "groups": 43,
+      "report": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/high-priority-operations/compat-lane/final-fuel/easy-fuel-report.json",
+      "reportSha256": "c01f1801ebcbe4689610ad77a84fcc6aa7bde35601bf9dd3993263b890163065",
+      "log": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/high-priority-operations/compat-lane/final-fuel.log",
+      "logSha256": "564d8372e98d905c3d2acbb8dbbb3dc074e0b00ab7a54a6450ff5de14358af83",
+      "browser": {
+        "library": "/Users/apocys/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs",
+        "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "version": "154.0.8037.95",
+        "options": {
+          "headless": true
+        }
+      },
+      "coveredSourceParity": true,
+      "pageErrors": [],
+      "gps": 0
+    },
+    {
+      "name": "ev",
+      "exitCode": 0,
+      "groups": 13,
+      "report": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/high-priority-operations/compat-lane/final-ev/easy-ev-report.json",
+      "reportSha256": "8860b4b5ded8c5b13ffd364fdf8255584b1c38f28992476a3e1e36167d27f214",
+      "log": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/high-priority-operations/compat-lane/final-ev.log",
+      "logSha256": "397de84737afaea94e0c0b81f3ce57918efc44d0bbf901d956b6895883761820",
+      "browser": {
+        "library": "/Users/apocys/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs",
+        "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "version": "154.0.8037.95",
+        "options": {
+          "headless": true
+        }
+      },
+      "coveredSourceParity": true,
+      "pageErrors": [],
+      "gps": 0
+    }
+  ],
+  "checks": {
+    "bothTypeScriptProjects": "PASS",
+    "relatedNode": "34PASS",
+    "lintOnServedFrozenCandidate": "Blocked by generated SW manifest needing refresh after supplied public runtime overlay; preserved fuel-negative-lint.log. Frozen candidate remains untouched; separate refreshed verification copy follows."
+  },
+  "limits": "Isolated supplied runtime patch and synthetic suppliers only. This is not combined canonical release acceptance, phone/GPS/native-app reception or production deployment."
+}

@@ -1,0 +1,67 @@
+{
+  "status": "bounded-helper-compatibility-pass",
+  "changes": [
+    "scripts/google-venues-browser-check.mjs",
+    "scripts/next-stop-context-browser-check.mjs"
+  ],
+  "baselineHashes": {
+    "scripts/google-venues-browser-check.mjs": "c81aba8234ea38beb0139c9f032689dcf4d3f93292039aa792a6cfa07bf9d2a7",
+    "scripts/next-stop-context-browser-check.mjs": "2cea078c8bedb7b5dcf787d9a2714d2ff9d9994d784a19c4036fd97d883b879e"
+  },
+  "currentHashes": {
+    "scripts/google-venues-browser-check.mjs": "d878f74bacf03c20418073afc86f88f988c8794b0a9b33e8875b8a1e3dcbee3c",
+    "scripts/next-stop-context-browser-check.mjs": "6248aa74b47e750a5094f0de4f784003a4ca73e379236128d89849a2d99f2997"
+  },
+  "patchSha256": "69f79b12417d5501550b5d42f64df05fb925a2c07470c4116128bff1d28eccd5",
+  "verified": {
+    "google": {
+      "path": "work/google-next-root-audit/evidence/google-diagnostic/google-venues-report.json",
+      "sha256": "46361f2f87327a38f345f2186e9ae4a4fc5d19d96de8830706a706f7c2df86f5",
+      "status": "pass",
+      "groups": 17,
+      "sourceParity": true,
+      "gps": 0,
+      "errors": [],
+      "calls": {
+        "roads": 35,
+        "restaurants": 17,
+        "fuel": 0,
+        "hotels": 2,
+        "charging": 5,
+        "evQuotes": 2,
+        "comparison": 9,
+        "advanced": 0
+      },
+      "viewAdmissions": {
+        "dailyUsed": 12,
+        "monthlyUsed": 12,
+        "scope": "google-venue-view-admissions",
+        "accountSpendControlled": false
+      }
+    },
+    "next": {
+      "path": "work/google-next-root-audit/evidence/next-diagnostic/next-stop-context-browser-report.json",
+      "sha256": "20477f029d4b6ec870e4e215c28c65782264124f88c0b6afa7c31f67594bb9e4",
+      "status": "pass",
+      "groups": 21,
+      "sourceParity": true,
+      "gps": 0,
+      "errors": [],
+      "calls": {
+        "roads": 5,
+        "restaurants": 8,
+        "hotels": 1,
+        "fuel": 0,
+        "charging": 0,
+        "evQuotes": 0,
+        "comparisons": 1
+      },
+      "viewAdmissions": null
+    }
+  },
+  "priorFailures": {
+    "google": "Previous current-root run failed after eight groups with unhandled parallel waitForResponse timeout, so original catch was bypassed. Handling the parallel wait and preserving original errors corrected helper diagnostics; the cause of the missing prior response was not proven.",
+    "next": "Previous current-root run had zero stays and only one hotel query, with source unavailable. No HTTP error body was captured in that failed run. Latest unchanged fixture and original assertions pass 21 groups twice (this lane and independent hotel lane); underlying prior failure remains unexplained."
+  },
+  "limits": "Synthetic suppliers only; real Google SDK blocked/intercepted, no authentic availability/booking/GPS/native/device/production acceptance. Parent owns final canonical 43 groups and generated source coherence."
+}

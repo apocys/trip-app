@@ -1,3 +1,4 @@
+import {retainedEnergySourceGuard,assertEnergyPublishedBaseline,retainedEnergyHotelChoices,assertEnergyHotelChange,energyReviewActionGuard} from './easy-energy-review.mjs';
 import {prepareEnergySources} from './energy-source-preparation.mjs';
 import {chargingPointsMatching,chargingStationPoint,chargingStationSource} from './charging-search.mjs';
 import {retainEvEnergyResults,evEnergySourceExpiry,evEnergySessionInventory,selectEvEnergySource} from './ev-energy.mjs';
@@ -18,7 +19,7 @@ const same=(a,b)=>key(canonical(a))===key(canonical(b));
 const instant=value=>typeof value==='number'?value:Date.parse(value??'');
 const exact=(value,fields)=>value&&typeof value==='object'&&!Array.isArray(value)&&Reflect.ownKeys(value).length===fields.length&&Reflect.ownKeys(value).every(field=>typeof field==='string'&&fields.includes(field));
 const freeze=value=>{if(value&&typeof value==='object'){Object.freeze(value);Object.values(value).forEach(freeze);}return value;};
-const pools=new WeakMap(),branches=new WeakMap();
+const pools=new WeakMap(),branches=new WeakMap(),guardOrigins=new WeakMap(),finalizedResults=new WeakMap(),reviews=new WeakMap(),qualifiedReviews=new WeakMap();
 const decimal=value=>{const whole=Math.floor(value/1000),fraction=String(value%1000).padStart(3,'0').replace(/0+$/,'');return String(whole)+(fraction?'.'+fraction:'');};
 function meals(current){
  const fromSnapshot=Object.hasOwn(current.snapshot,'meals')?normalizeTripMeals(current.snapshot.meals,current.snapshot.stops):null,fromContext=Object.hasOwn(current.journey.context,'meals')?normalizeTripMeals(current.journey.context.meals,current.snapshot.stops):null;
@@ -26,7 +27,7 @@ function meals(current){
 }
 function project(current,now){
  const journey=journeyRequestFromDraft(current.snapshot,current.settings.vehicle.kind,current.snapshot.stops,current.energyDraft,{...current.settings,schedule:current.schedule,stops:current.snapshot.stops},{now});journey.energy.routeIds=[current.snapshot.selectedRouteId];
- const notes=meals(current);if(Object.hasOwn(current.journey.context,'meals'))journey.context.meals=clone(notes);return journey;
+ const notes=meals(current);if(Object.hasOwn(current.journey.context,'meals')||notes.meals.length)journey.context.meals=clone(notes);return journey;
 }
 function joint(current,now){
  if(current?.mode!==undefined||current?.energyDraft?.joint!==true||current.settings?.vehicle?.kind!=='ev'||current.energyDraft.mode!=='equal-inventory'||!Array.isArray(current.energyDraft.stops)||current.energyDraft.stops.some(row=>row.required!==false||!Array.isArray(row.offers)||row.offers.length))fail('ev-unsupported');
@@ -43,7 +44,8 @@ function retainedStops(current,original){
 }
 function createGuard(input,prepared,deadlines,start,now,signal,isCurrent){
  const identity=key(input),preparedIdentity=key(prepared);
- return(time=now())=>{if(signal?.aborted)fail('cancelled');if(!isCurrent()||key(input)!==identity||key(prepared)!==preparedIdentity)fail('changed');if(!Number.isSafeInteger(time)||time<start||deadlines.some(value=>!Number.isSafeInteger(value)||value<=time))fail('expired');return time;};
+ const guard=(time=now())=>{if(signal?.aborted)fail('cancelled');if(!isCurrent()||key(input)!==identity||key(prepared)!==preparedIdentity)fail('changed');if(!Number.isSafeInteger(time)||time<start||deadlines.some(value=>!Number.isSafeInteger(value)||value<=time))fail('expired');return time;};
+ guardOrigins.set(guard,{input,prepared,identity,preparedIdentity,deadlines,start,now});return guard;
 }
 
 const integer=(value,min,max)=>Number.isSafeInteger(value)&&value>=min&&value<=max;
@@ -159,5 +161,46 @@ export async function finalizeEasyEvBranch(current,pool,descriptor,{evArrival,se
  }
  captured.expiry=proof.expiry;captured.sourceExpiry=proof.expiry;captured.evExpiry=proof.expiry;
  captured.evGeneration={...completed[0].generation,...(completed.length>1?{sessions:completed.map(value=>value.generation)}:{})};
- guard();for(const value of completed)value.item.owned.push({row:value.row,activitySeconds:value.activitySeconds});return freeze(captured);
+ guard();for(const value of completed)value.item.owned.push({row:value.row,activitySeconds:value.activitySeconds});const result=freeze(captured);finalizedResults.set(result,{pool,descriptor,guard});return result;
 }
+
+/** Retain actual original finalizer provenance before transport retirement.
+ * @param {any} finalized @param {any} pool @param {any} descriptor @param {any} options
+ */
+export function retainEasyEvReview(finalized,pool,descriptor,{published=finalized,choices=[]}={}){
+ const result=finalizedResults.get(finalized),proof=branches.get(descriptor),source=pools.get(pool);if(!result||result.pool!==pool||result.descriptor!==descriptor||!proof||proof.pool!==pool||!source)fail('ev-source');result.guard();proof.guard();poolProof(pool,result.guard());assertEnergyPublishedBaseline(finalized,published);
+ const guard=retainedEnergySourceGuard(guardOrigins.get(source.guard),Math.min(finalized.expiry,published.expiry,proof.expiry,pool.expiry));guard();
+ const handle=Object.freeze({});reviews.set(handle,{pool,items:clone(proof.items),stationToken:source.stationToken,baseline:clone(published),catalog:retainedEnergyHotelChoices(published,choices,source.current),guard,version:0,action:0});return handle;
+}
+/** Rebuild every owned charging session in the unchanged fixed stop sequence.
+ * Old sessions are stripped before deriving arrival SOC/time; the original
+ * station/declaration/source horizon remain authoritative. No meal discovery.
+ * @param {any} handle @param {any} current @param {any} selection @param {any} dependencies
+ */
+export async function qualifyEasyEvReview(handle,current,{stopId,choice},{evArrival,sessionEstimates,now=Date.now,signal,isCurrent=()=>true,onSourceDeadline=()=>{}}={}){
+ const review=reviews.get(handle);if(!review)fail('ev-source');const action=++review.action,guard=energyReviewActionGuard(current,{signal,isCurrent:()=>action===review.action&&isCurrent()},review.guard,now);guard();assertEnergyHotelChange(review.baseline,current,stopId,choice,review.catalog);if(choice.expiry<=guard())fail('expired');
+ if(!same(projectItineraryJourney(project(current,guard())),projectItineraryJourney(current.journey)))fail('changed');
+ const stopIds=review.items.map(item=>item.stop.id),base=clone(current);base.expiry=Math.min(base.expiry,review.baseline.expiry,choice.expiry);base.sourceExpiry=base.expiry;
+ // Fixed originals are preserved by the validator above. The legacy finalizer
+ // also checks every non-owned row; its separate owned-item proof validates the
+ // evolving session/activity while iterations converge on the same fixed road.
+ const retained=clone(base);retained.snapshot.stops=retained.snapshot.stops.filter(row=>!stopIds.includes(row.id));retained.energyDraft.stops=retained.energyDraft.stops.filter(row=>!stopIds.includes(row.id));retained.schedule.stops=retained.schedule.stops.filter(row=>!stopIds.includes(row.stopId));
+ const pool=freeze(clone(review.pool));pools.set(pool,{guard,current:retained,stationToken:review.stationToken});
+ const descriptor=freeze({plan:clone(base),stopId:stopIds[0],...(stopIds.length>1?{stopIds}:{})});branches.set(descriptor,{pool,items:clone(review.items),base:retained,expiry:base.expiry,guard});
+ let candidate=base;
+ for(let iteration=1;iteration<=3;iteration++){
+  guard();const activity=stopIds.map(id=>candidate.schedule.stops.find(row=>row.stopId===id).activitySeconds),result=await finalizeEasyEvBranch(candidate,pool,descriptor,{evArrival,sessionEstimates,now,signal,isCurrent:()=>{guard();return true;},onSourceDeadline});guard();if(!result)fail('unavailable');
+  const next=stopIds.map(id=>result.schedule.stops.find(row=>row.stopId===id).activitySeconds);
+  if(same(activity,next)){qualifiedReviews.set(result,{handle,version:review.version,action});return result;}
+  // Each retry uses exact freshly accepted owned rows on the same road. All
+  // earlier sessions are removed again before the new ordered prefix forecast.
+  candidate=clone(result);candidate.journey=project(candidate,guard());
+ }
+ fail('nonconvergent');
+}
+/** Advance only an exact privately qualified result after acknowledged Use.
+ * @param {any} handle @param {any} result
+ */
+export function acceptEasyEvReview(handle,result){const review=reviews.get(handle),proof=qualifiedReviews.get(result);if(!review||proof?.handle!==handle)fail('ev-source');review.guard();if(proof.version!==review.version||proof.action!==review.action)fail('changed');review.baseline=clone(result);review.version++;}
+/** Discard private preview authority, preserving the source-fresh baseline. */
+export function cancelEasyEvReview(handle){const review=reviews.get(handle);if(!review)fail('ev-source');review.action++;}

@@ -557,3 +557,9 @@ Selected native follow-up now passes: [Android Customize planner](ANDROID-PLANNE
 Next mobile gate: broader selected-stop/supplier/profile editing, signed physical fold/iPhone, per-app text sizes, VoiceOver/TalkBack and process restoration. Local simulator/debug evidence does not accept those release gates. Provider credentials, authentic prices/availability/contacts, receiving-app destination identity and hosting remain separate operator work.
 
 Final local verification is [v131/2,078 Node tests/243 groups](assets/native-planner-release-verification.json), with 15 mandatory browser suites, typecheck, 428-file source hygiene and matching runtime/served bytes. Every raw report has [retained-byte lineage](assets/native-planner-release-lineage.json). No hosted CI, paid provider, signed store release or deployment is implied; the four manual release gates remain unaccepted.
+
+## Highest-priority Google admission setup
+
+Before enabling Google details, initialize the separate owned private admission sidecar with all app instances stopped. The packaged runtime now includes `scripts/init-google-venue-admissions.mjs`. Follow [durable view limits](GOOGLE-VENUE-DETAILS.md#durable-view-admission-limits) for exact paths, four environment fields, counter-preserving recovery and limits. Provider billing state is not migrated or reset. Both Compose recipes keep Google disabled and global view caps at zero by default.
+
+Run configuration-only `scripts/provider-preflight.mjs`; enabled Google must have configured identity/key settings and a usable admission sidecar. Accept real account billing quotas, API/referrer restrictions, licensing and SDK behaviour separately. The local quota measures admitted frames, not all Google billable events. Existing localhost/browser proofs do not accept HTTPS staging or signed devices.

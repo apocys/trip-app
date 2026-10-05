@@ -2,8 +2,9 @@ import { createRouteMap, humanPlaceLabel } from './map.mjs';
 import { icon } from './icons.mjs';
 import {plannerResponseError} from './planner-response.mjs';
 import {normalizeTripStops,tripWaypointPoints,tripStopsFingerprint} from './trip-stops.mjs';
+import {locationHistoryForStorage} from './location-history.mjs';
 
-/** @typedef {{label:string,coordinates:[number,number],source?:{name:string,url:string}}} Point */
+/** @typedef {{label:string,coordinates:[number,number],source?:{name:string,url:string},locationHistory?:import('./location-history.mjs').LocationHistory}} Point */
 /** Coordinate entry is latitude first for humans; provider APIs use longitude first. */
 export function parseCoordinateInput(text) {
   const match=String(text).trim().match(/^([+-]?\d{1,3}(?:\.\d+)?)\s*[,;]\s*([+-]?\d{1,3}(?:\.\d+)?)$/);
@@ -64,7 +65,11 @@ export function createPrecisePlanner({t,getLanguage,getPreferences,onBusy,onChan
   function invalidate() {generation++;controller?.abort();result=null;selectedId='';restoredUnverified=false;output.innerHTML='';details.innerHTML='';map.setRoutes([],null);onChange(null);}
   function renderPoint(key) {
     const point=points[key];
-    notes[key].innerHTML=point?`${icon('check')}<span>${escaped(humanPlaceLabel(point.label,t('mapPin')))}</span>`:'';
+    const history=point&&Object.hasOwn(point,'locationHistory')?locationHistoryForStorage(point):null;
+    const historyText=history?t(history.kind==='device-location'?history.approximate?'locationHistoryApproximate':'locationHistoryGps':'locationHistoryUnknown'):'';
+    const measure=history?.kind==='device-location'?` · <span class="location-history-measure">±${new Intl.NumberFormat(getLanguage()==='fr'?'fr-FR':'en-GB',{maximumFractionDigits:0}).format(Math.ceil(history.accuracyMeters))} m</span>`:'';
+    notes[key].innerHTML=history?`<span class="location-history-cue" data-location-history="${escaped(history.kind)}" title="${escaped(t('locationHistoryHelp'))}">${icon('info')}<span>${escaped(historyText)}${measure}</span></span><button type="button" class="location-history-correct" data-location-correct="${key}" aria-label="${escaped(t('locationHistoryCorrect'))} · ${escaped(t(key==='origin'?'preciseOrigin':'preciseDestination'))}" title="${escaped(t('locationHistoryHelp'))}">${icon('pin')}<span>${escaped(t('locationHistoryCorrect'))}</span></button>`:point?`${icon('check')}<span>${escaped(humanPlaceLabel(point.label,t('mapPin')))}</span>`:'';
+    notes[key].querySelector('[data-location-correct]')?.addEventListener('click',()=>{const input=/** @type {HTMLInputElement} */(inputs[key]);input.focus({preventScroll:true});input.select();});
     notes[key].hidden=!point;
     /** @type {HTMLInputElement} */(inputs[key]).setAttribute('aria-expanded','false');
   }

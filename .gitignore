@@ -7,3 +7,9 @@ work/
 .DS_Store
 .omx/
 coverage/
+
+# Private operator state and locally imported road data.
+deployment/state/
+deployment/budget-state/
+deployment/provider-state/
+deployment/osrm-data/

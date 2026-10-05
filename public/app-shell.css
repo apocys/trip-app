@@ -92,6 +92,13 @@ html,body{height:100%;overflow:hidden}body{background:#dfe8d9}button,input,selec
 .location-match-source span{flex:1;min-width:0}
 .location-match-source .icon{width:14px;height:14px}
 .location-match-source:focus-visible{outline:2px solid var(--green);outline-offset:-2px;border-radius:6px}
+.point-confirmed:has(.location-history-cue){display:flex!important;align-items:center;justify-content:space-between;gap:6px;margin:0 0 4px;min-height:44px;color:var(--muted)}
+.location-history-cue{display:flex;align-items:center;gap:6px;min-width:0;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.location-history-cue>.icon{width:16px;height:16px;flex:none;color:var(--amber,#956019)}
+.location-history-correct{display:flex;align-items:center;justify-content:center;gap:4px;min-width:44px;min-height:44px;flex:none;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--green);font-size:12px}
+.location-history-correct>.icon{width:16px;height:16px}
+.location-history-correct:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.location-history-measure{white-space:nowrap}
 
 /* Native text grows action labels, while the decorative brand retains its logo
    proportions. Natural shell heights are measured by the existing map observer. */

@@ -1,10 +1,11 @@
 import {icon} from './icons.mjs';
+import {assessStayDining} from '../shared/stay-dining.mjs';
 import {freshMemoryRoad} from './locations.mjs';
 import {createMealAgenda} from './meal-agenda-ui.mjs';
 import {normalizeMealPreferences} from './meal-agenda.mjs';
 import {normalizeTripStops,tripWaypointPoints} from './trip-stops.mjs';
 import {emptyTripSchedule,normalizeTripSchedule,scheduleForStops,assessTripSchedule,normalizeAssessedTripSchedule,resolveScheduleLocal} from './trip-schedule.mjs';
-import {emptyTripMeals,normalizeTripMeals,mealsForStops,normalizeMealIntent,addTripMeal} from './trip-meals.mjs';
+import {emptyTripMeals,normalizeTripMeals,mealsForStops,normalizeMealIntent,addTripMeal,stayDiningTiming} from './trip-meals.mjs';
 
 const escape=value=>String(value??'').replace(/[&<>"']/g,character=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
 const zoneKeys={'Europe/Paris':'scheduleParis','Europe/Madrid':'scheduleMadrid','Europe/London':'scheduleLondon',UTC:'scheduleUtc'};
@@ -24,7 +25,7 @@ export function prepareAssessedJourney(plan,{now=Date.now(),online=true}={}) {
    if(online!==true||!Number.isSafeInteger(now)||!Number.isSafeInteger(expiry)||expiry<=now||!freshMemoryRoad(source,list,{now})||JSON.stringify(normalizeTripSchedule(context?.schedule,list))!==JSON.stringify(schedule)||JSON.stringify(normalizeTripStops(context?.stops))!==JSON.stringify(list)||Object.hasOwn(context,'meals')&&JSON.stringify(normalizeTripMeals(context.meals,list))!==JSON.stringify(notes)||Object.hasOwn(source,'schedule')&&JSON.stringify(normalizeTripSchedule(source.schedule,list))!==JSON.stringify(schedule)||plan.settings&&plan.settings.departureDate!==date)return null;
    if(!Array.isArray(value.timingRows)||value.timingRows.length!==list.length+1||Reflect.ownKeys(value.timingRows).length!==value.timingRows.length+1)return null;
    const rows=value.timingRows.map((row,index)=>{
-    const names=['stopId','arrivalInstant','activityStartInstant','departureInstant','restSeconds','purchaseSeconds','waitingSeconds','arrivalContinuousDrivingSeconds','arrivalDailyDrivingSeconds','continuousDrivingSeconds','dailyDrivingSeconds','issues',...(Object.hasOwn(row??{},'stopLabel')?['stopLabel']:[]),...(Object.hasOwn(row??{},'mealTiming')?['mealTiming']:[])];
+    const names=['stopId','arrivalInstant','activityStartInstant','departureInstant','restSeconds','purchaseSeconds','waitingSeconds','arrivalContinuousDrivingSeconds','arrivalDailyDrivingSeconds','continuousDrivingSeconds','dailyDrivingSeconds','issues',...(Object.hasOwn(row??{},'stopLabel')?['stopLabel']:[]),...(Object.hasOwn(row??{},'mealTiming')?['mealTiming']:[]),...(Object.hasOwn(row??{},'stayDining')?['stayDining']:[])];
     if(!row||![Object.prototype,null].includes(Object.getPrototypeOf(row))||Reflect.ownKeys(row).length!==names.length||Reflect.ownKeys(row).some(key=>typeof key!=='string'||!names.includes(key)))throw new TypeError('Invalid assessed row.');
     for(const key of ['restSeconds','purchaseSeconds','waitingSeconds','arrivalContinuousDrivingSeconds','arrivalDailyDrivingSeconds','continuousDrivingSeconds','dailyDrivingSeconds'])if(!Number.isSafeInteger(row[key])||row[key]<0||row[key]>366*86400)throw new TypeError('Invalid assessed row duration.');
     const timing=schedule.stops[index],stop=list[index],activity=timing?.activitySeconds??0;
@@ -36,7 +37,11 @@ export function prepareAssessedJourney(plan,{now=Date.now(),online=true}={}) {
      const from=resolveScheduleLocal(window.earliestLocal,schedule.timeZone),to=resolveScheduleLocal(window.latestLocal,schedule.timeZone),arrival=Date.parse(row.arrivalInstant);
      if(from.status!=='ready'||to.status!=='ready'||from.instant>to.instant||arrival>Date.parse(to.instant)||arrival<Date.parse(from.instant)&&window.allowWait!==true||row.activityStartInstant!==new Date(Math.max(arrival,Date.parse(from.instant))).toISOString())throw new TypeError('Assessed arrival window admission differs.');
     }else if(arrivalWait!==0)throw new TypeError('An undeclared window cannot imply waiting.');
-    const completion=Date.parse(row.activityStartInstant)+(activity+row.restSeconds)*1000,extra=stop?.kind==='stay'?(Date.parse(row.departureInstant)-completion)/1000:0;
+    const host=notes.stayDining?.find(host=>host.hostStopId===stop?.id);if(Boolean(host)!==Object.hasOwn(row,'stayDining'))throw new TypeError('Assessed stay dining purpose differs.');
+    const projection=host?stayDiningTiming(host):null,dining=host?assessStayDining({...projection,readyInstant:new Date(Date.parse(row.activityStartInstant)+activity*1000).toISOString(),nextDepartureInstant:row.departureInstant,restSeconds:row.restSeconds}):null;
+    if(dining&&(stop?.kind!=='stay'||dining.status!=='fits'||JSON.stringify(row.stayDining)!==JSON.stringify(dining)))throw new TypeError('Invalid assessed stay dining interval.');
+    const busy=projection?projection.events.reduce((sum,event)=>sum+(Date.parse(event.endInstant)-Date.parse(event.startInstant))/1000+event.outboundSeconds+event.returnSeconds,0):0;
+    const completion=Date.parse(row.activityStartInstant)+(activity+row.restSeconds)*1000,extra=stop?.kind==='stay'?(Date.parse(row.departureInstant)-completion)/1000-busy:0;
     if(extra<0||row.waitingSeconds!==arrivalWait+extra)throw new TypeError('Assessed waiting differs.');
     if(Object.hasOwn(row,'stopLabel')&&row.stopLabel!==(stop?.point.label??source.destination.label))throw new TypeError('Invalid assessed label.');
     const intent=notes.meals.find(meal=>meal.stopId===stop?.id)?.intent;

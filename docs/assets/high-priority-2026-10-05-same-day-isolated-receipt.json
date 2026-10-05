@@ -1,0 +1,45 @@
+{
+  "status": "verified-minimal-followup",
+  "reason": "Private dining preflight compared ordinary empty stop points with an absent private route waypoint field; normal no-hotel Generate was rejected.",
+  "change": "Normalize absent private waypoint list to[]; nonempty points still require exact equality to the private admitted road.",
+  "patch": "same-day-followup.patch",
+  "patchSha256": "ffd66970daf923928d60058f7afbf0a59a666b545d51693ae6f0eef0bdc6552b",
+  "baseManifest": "same-day-followup-manifest.json",
+  "red": [
+    "same-day-preflight-red.log",
+    "same-day-guided-red/guided-trip-failure.json"
+  ],
+  "green": {
+    "actualHttp": {
+      "receipt": "same-day-preflight-green.log",
+      "passed": 4,
+      "originalTrip": "10:30 departure, five-hour no-hotel road, original12:00\u201314:00 lunch",
+      "positive": "200no-data, one real provider batch, three source areas",
+      "negative": "forged nonempty hotel context400with zero provider work"
+    },
+    "guidedBrowser": {
+      "receipt": "same-day-guided-green/guided-trip-report.json",
+      "groups": 11,
+      "immutableSourceHashes": {
+        "scripts/browser-navigation.mjs": "bd48966b358a7295ffe2f0e63c254c24153ef82d09b6287b07dae450de19e27b",
+        "public/app.js": "771b2e458f35dee38017e515c55aa868deb3138c70df7f4be0e5c27f43cda712",
+        "public/index.html": "0c7f65036d8cb94b3cc0a45e814d33ca1d16e72ca05edd732107012438b7e3e8",
+        "public/guided-trip-flow.mjs": "833ee88fedcaf667d569b056cbcfc51df19129f46642064ab616a3eec99df0d3",
+        "public/guided-trip-i18n.mjs": "ffa0281f94ff4c1dbe539324bcf63e5a5f5cda79255b9207c312d6fd7622ede1",
+        "public/trip-interface.css": "7fa79266a3c82d5f275219e19edcce4c94d4c920bea86de8a1add7bccde5a6cd",
+        "public/trip-source-preparation-ui.mjs": "7951bd7c44a2f05b950153844ecba9141a3b2b857412203c10be5c3b1aa9d264",
+        "public/trip-source-preparation-i18n.mjs": "a0601f7ddd6e6bc7a1dad0e282ebc668395f4c79b3960f69340415984513d827",
+        "public/trip-source-preparation.css": "a57be580a18950fc937960e0a2cb002041fd9d8ec1fccb8a60bea72a129f1bd6",
+        "public/sw.js": "1bdc79bc3c9fe97e407325be6bbd50791dbd0fba67af054fc38954a93c8003e8"
+      },
+      "sameSourceHashAfter": true
+    },
+    "typecheck": "typecheck-same-day.log (both projects pass)",
+    "lint": "lint-same-day.log"
+  },
+  "notes": [
+    "Original36-file patch acceptance is retained as historical candidate evidence; this minimal two-file follow-up supersedes only its live-trip and stay-dining-source hashes.",
+    "Parent owns final combined root gates, public release record, Android and production acceptance.",
+    "No provider credentials, booking, native receiving app or physical driving/walking claims added."
+  ]
+}

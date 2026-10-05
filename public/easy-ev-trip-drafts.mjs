@@ -15,8 +15,8 @@ function signature(plan,proposal){
  * @param {any} current @param {any} pool @param {any} descriptor
  * @param {any} dependencies
  */
-export async function stabilizeEasyEvBranch(current,pool,descriptor,{composeMeals,projectJoint,asBasic,evArrival,sessionEstimates,signal,now=Date.now,isCurrent=()=>true,onSourceDeadline=()=>{}}={}){
- if(![composeMeals,projectJoint,asBasic,now,isCurrent,onSourceDeadline].every(value=>typeof value==='function'))fail('invalid');
+export async function stabilizeEasyEvBranch(current,pool,descriptor,{composeMeals,projectJoint,asBasic,evArrival,sessionEstimates,signal,now=Date.now,isCurrent=()=>true,onSourceDeadline=()=>{},onFinalized=(_result,_part)=>{}}={}){
+ if(![composeMeals,projectJoint,asBasic,now,isCurrent,onSourceDeadline,onFinalized].every(value=>typeof value==='function'))fail('invalid');
  const stopIds=descriptor.stopIds??[descriptor.stopId];
  let seed=clone(current),previous=null;
  const check=()=>{if(signal?.aborted)fail('cancelled');if(!isCurrent())fail('changed');};
@@ -27,7 +27,7 @@ export async function stabilizeEasyEvBranch(current,pool,descriptor,{composeMeal
   if(finalized===null)return {part:null,reason:'infeasible',iterations:iteration};
   onSourceDeadline(finalized.expiry);check();
   const activity=stopIds.map(id=>finalized.schedule.stops.find(row=>row.stopId===id)?.activitySeconds),stable=signature(finalized,part.proposals[0]);
-  if(key(usedActivity)===key(activity)&&(previous===null||previous===stable))return {part:{...clone(part),plans:[asBasic(finalized)],expiry:Math.min(part.expiry,finalized.expiry)},reason:null,iterations:iteration};
+  if(key(usedActivity)===key(activity)&&(previous===null||previous===stable)){onFinalized(finalized,part);check();return {part:{...clone(part),plans:[asBasic(finalized)],expiry:Math.min(part.expiry,finalized.expiry)},reason:null,iterations:iteration};}
   previous=stable;
   if(iteration===3)break;
   // Never carry a session from an earlier road into the published result. This

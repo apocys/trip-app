@@ -11,6 +11,12 @@ export function normalizeMealRoadContext(input){
  return {departureDate:input.departureDate,schedule,stops,mealPreferences};
 }
 
+function hotelArea(context,timetable,window){
+ const option=window.stopOptions.find(row=>row.kind==='stay'&&row.meetsMinimum);
+ if(!option)return null;
+ const stop=context.stops.find(row=>row.id===option.stopId);
+ return {id:window.id,meal:window.meal,localDate:window.localDate,timeZone:timetable.timeZone,windowStartInstant:window.startInstant,windowEndInstant:window.endInstant,searchInstant:option.overlapStartInstant,minimumMinutes:context.mealPreferences.minimumMinutes,planningBasis:'hotel-stay-proximity',approximate:true,entranceVerified:false,hostStopId:stop.id,hostPoint:structuredClone(stop.point),checkin:stop.checkin,checkout:stop.checkout,point:{label:stop.point.label,coordinates:stop.point.coordinates.slice()}};
+}
 /** A search position follows source step timing, never a venue entrance or traffic ETA. */
 export function deriveMealRoadArea(route,raw,windowId){
  const context=normalizeMealRoadContext(raw),agenda=assessMealAgenda(route,context.stops,context.schedule,{departureDate:context.departureDate,preferences:context.mealPreferences});
@@ -18,6 +24,7 @@ export function deriveMealRoadArea(route,raw,windowId){
  if(!window)return {status:'window-unavailable',area:null};
  const timetable=assessTripSchedule(route,context.stops,context.schedule,{departureDate:context.departureDate});
  if(!['estimated','partial'].includes(timetable.status))return {status:'window-unavailable',area:null};
+ const stay=hotelArea(context,timetable,window);if(stay)return {status:'ready',area:stay};
  const minimumMinutes=context.mealPreferences.minimumMinutes,start=Date.parse(window.startInstant),end=Date.parse(window.endInstant),positions=[];
  let fittingInterval=false;
  for(const legIndex of window.roadLegIndices){
@@ -44,6 +51,7 @@ export function deriveMealRoadAreas(route,raw,windowId){
  const context=normalizeMealRoadContext(raw),timetable=assessTripSchedule(route,context.stops,context.schedule,{departureDate:context.departureDate});
  const base={coverage:'limited',timetableStatus:timetable.status,areas:[]},agenda=assessMealAgenda(route,context.stops,context.schedule,{departureDate:context.departureDate,preferences:context.mealPreferences}),window=agenda.windows.find(row=>row.id===windowId&&row.mode==='suggest');
  if(!window||!['estimated','partial'].includes(timetable.status))return {...base,status:'window-unavailable'};
+ const stay=hotelArea(context,timetable,window);if(stay)return {...base,status:'ready',areas:[{...stay,sample:'hotel',samples:['hotel']}]};
  const minimumMinutes=context.mealPreferences.minimumMinutes,start=Date.parse(window.startInstant),end=Date.parse(window.endInstant),intervals=[];
  for(const legIndex of window.roadLegIndices){
   const from=Date.parse(legIndex===0?timetable.departureInstant:timetable.rows[legIndex-1]?.departureInstant),to=Date.parse(timetable.rows[legIndex]?.arrivalInstant);

@@ -33,21 +33,21 @@ export function overnightHotelChoices(result,query,{now=Date.now()}={}) {
   }
   return freeze(choices);
 }
-function targetAllowed(current,stop) {
+function targetAllowed(current,stop,{allowDeclaredZeroFees=false}={}) {
   const departure=current.journey?.context?.departureDate;
   if(!stayDateLabel(departure)||current.settings?.departureDate!==departure||stop.checkin<departure)return false;
   if(stop.kind!=='stay'||stop.reservation!=='planned'||!stop.checkin||!stop.checkout||!stop.party||!sameParty(stop.party,current.journey?.context?.party)||!sameParty(stop.party,current.settings?.party))return false;
   const energy=current.journey?.energy?.stops?.find(row=>row.id===stop.id),draft=current.energyDraft?.stops?.find(row=>row.id===stop.id);
   if(!draft||draft.pointIdentity!==key(stop.point))return false;
-  if(current.mode!=='roads-stays'&&(!energy||energy.energyRequired||energy.energyOffers?.length||energy.costs?.some(row=>row.cents!==null)||current.journey.energy.fuelPrices?.some(row=>row.stopId===stop.id)||current.journey.energy.evSessions?.some(row=>row.stopId===stop.id)))return false;
-  if(draft&&(draft.required||draft.offers?.length||typeof draft.cost==='string'&&draft.cost.trim()||draft.window?.required))return false;
+  if(current.mode!=='roads-stays'&&(!energy||energy.energyRequired||energy.energyOffers?.length||energy.costs?.some(row=>row.cents!==null&&(!allowDeclaredZeroFees||row.cents!==0))||current.journey.energy.fuelPrices?.some(row=>row.stopId===stop.id)||current.journey.energy.evSessions?.some(row=>row.stopId===stop.id)))return false;
+  if(draft&&(draft.required||draft.offers?.length||typeof draft.cost==='string'&&draft.cost.trim()&&(!allowDeclaredZeroFees||!/^0+(?:[.,]0+)?$/.test(draft.cost.trim()))||draft.window?.required))return false;
   return !current.journey?.context?.arrivalWindows?.stops?.some(row=>row.stopId===stop.id&&row.required);
 }
 /** Replacement slots retain their dates, party, position, rest and next departure. */
-export function overnightStaySlots(current,result,query,{now=Date.now()}={}) {
+export function overnightStaySlots(current,result,query,{now=Date.now(),allowDeclaredZeroFees=false}={}) {
   try {
     if(!liveHotelRoadContext(current?.snapshot,{now})||!validRoadSnapshot(current.snapshot)||!overnightHotelChoices(result,query,{now}).length)return [];
-    return freeze(normalizeTripStops(current.snapshot.stops).filter(stop=>targetAllowed(current,stop)&&stop.checkin===query.checkin&&stop.checkout===query.checkout&&sameParty(stop.party,party(query))));
+    return freeze(normalizeTripStops(current.snapshot.stops).filter(stop=>targetAllowed(current,stop,{allowDeclaredZeroFees})&&stop.checkin===query.checkin&&stop.checkout===query.checkout&&sameParty(stop.party,party(query))));
   }catch{return [];}
 }
 const sleep=(ms,signal)=>new Promise((resolve,reject)=>{
@@ -126,9 +126,9 @@ export {freshRoute as validateOvernightRoad};
  * source expiry/context changes cancel the entire batch, never publishing part.
  * @param {any} current
  * @param {any} batch
- * @param {{route?:(request:any,options:{signal?:AbortSignal})=>Promise<any>,signal?:AbortSignal,now?:(()=>number)|number,wait?:(ms:number,signal?:AbortSignal)=>Promise<any>,isCurrent?:()=>boolean}} dependencies
+ * @param {{route?:(request:any,options:{signal?:AbortSignal})=>Promise<any>,signal?:AbortSignal,now?:(()=>number)|number,wait?:(ms:number,signal?:AbortSignal)=>Promise<any>,isCurrent?:()=>boolean,allowDeclaredZeroFees?:boolean}} dependencies
  */
-export async function prepareOvernightAlternatives(current,{stopId,choices,hotelRecords=[],existingPlans=[]},{route,signal,now=()=>Date.now(),wait=sleep,isCurrent=()=>true}={}) {
+export async function prepareOvernightAlternatives(current,{stopId,choices,hotelRecords=[],existingPlans=[]},{route,signal,now=()=>Date.now(),wait=sleep,isCurrent=()=>true,allowDeclaredZeroFees=false}={}) {
   const clock=typeof now==='function'?now:()=>now,initial=clock(),identity=key(current);
   if(signal?.aborted)fail('cancelled');
   if(!isCurrent())fail('changed');
@@ -138,7 +138,7 @@ export async function prepareOvernightAlternatives(current,{stopId,choices,hotel
   const base=captureItineraryPlan(captured,captured.staySelections??{},options,{id:'overnight-base',now:initial});
   if(existingPlans.some(plan=>itineraryCompatibilityKey(plan)!==itineraryCompatibilityKey(base)))fail('invalid');
   const target=base.snapshot.stops.find(row=>row.id===stopId);
-  if(!target||!targetAllowed(captured,target))fail('invalid');
+  if(!target||!targetAllowed(captured,target,{allowDeclaredZeroFees}))fail('invalid');
   const candidates=(Array.isArray(hotelRecords)?hotelRecords:[]).filter(record=>record.expiry>initial).flatMap(record=>overnightHotelChoices(record.result,record.query,{now:initial}));
   const seenKeys=new Set(),seenPoints=new Set(),seenHotels=new Set(),fixedPoints=new Set([base.snapshot.origin,...base.snapshot.stops.filter(row=>row.id!==stopId).map(row=>row.point),base.snapshot.destination].map(point=>key(point.coordinates)));
   const selected=choices.map(choice=>{

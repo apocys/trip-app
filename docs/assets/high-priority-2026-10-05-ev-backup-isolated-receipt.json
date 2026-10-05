@@ -1,0 +1,109 @@
+{
+  "status": "locally-verified-awaiting-parent-integration",
+  "archive": "23b679d",
+  "baseline": "baseline.json",
+  "integrationBaseline": "integration-baseline.json",
+  "sourcePaths": [
+    "server/ev-backup.mjs",
+    "public/ev-backup.mjs",
+    "public/ev-backup-ui.mjs",
+    "server/live-trip.mjs",
+    "server/app.mjs",
+    "public/app.js",
+    "tests/ev-backup.test.mjs",
+    "tests/ev-backup-journey.test.mjs",
+    "tests/fixtures/ev-backup-source.mjs",
+    "tests/fixtures/ev-backup-journey.mjs",
+    "scripts/ev-backup-browser-check.mjs",
+    "scripts/ev-backup-app-browser-check.mjs"
+  ],
+  "sourceHashes": {
+    "server/ev-backup.mjs": "879b8b3d67243ec7996f3828280361598ec89632160e27e95eb13bfe67852aa0",
+    "public/ev-backup.mjs": "62ae05ed35b1492c824c471f7a292c9d47f085a0f023ca3b24ee33ce5d58d3b9",
+    "public/ev-backup-ui.mjs": "89cad66467a3ed3b0bc8b548fcf714600be08008e55059d590276f7365729165",
+    "server/live-trip.mjs": "89827094bd86540bb85b0ae81bccb27bac092917480ef3080889d83d8adccf78",
+    "server/app.mjs": "79a0aa04053332fe03cf36dc8e1963339d6ebc5bdf8b57433d5a07e6ed302941",
+    "public/app.js": "f9d3c1554dea7b4940868385cf8176415c8400c2a9f4880f7229c8ecc248d5be",
+    "tests/ev-backup.test.mjs": "024d77c57180e85d877385077bf015824934ae1c3b7326c19ce45788a6198203",
+    "tests/ev-backup-journey.test.mjs": "f495cc078a954e1f04026caebb5b84df1b2aaefa254680128f1c5503bd9a9248",
+    "tests/fixtures/ev-backup-source.mjs": "45f26c10ac232ce95c89a5762e168fc7a319583201cacf9d01d30ff4f19189ed",
+    "tests/fixtures/ev-backup-journey.mjs": "816b640b47371ca53cd2f632f648ab818082c2a1259e6781aaadc29fda97dd6a",
+    "scripts/ev-backup-browser-check.mjs": "32900cc71b521b0e82dfbdabe3774400862920e96e7368712151e800c3f8f15f",
+    "scripts/ev-backup-app-browser-check.mjs": "da03791d46fb09a39a617063ac82de2dfe1191fc2de34001221e487facb735e1"
+  },
+  "patch": "ev-backup.patch",
+  "patchSha256": "469a9330100b1d2c1eeb131e068dc876555a154cf8af5d857986f44aa7cae4d2",
+  "writes": "Only isolated candidate and evidence; no deps, root docs, commits, deployment or device mutations.",
+  "tests": {
+    "related": "tests-visible.log",
+    "passed": 69,
+    "failed": 0,
+    "typecheck": "typecheck-visible.log",
+    "typecheckExit": 0,
+    "lintBuild": "lint-build-visible.log",
+    "lintFiles": 526,
+    "buildExit": 0
+  },
+  "redToGreen": {
+    "failedSessionPrefix": {
+      "red": "legacy-failure-prefix-red.log",
+      "actualLegacyWh": 48000,
+      "correctWithoutFailedPurchaseWh": 32000,
+      "green": "tests-visible.log"
+    },
+    "mealPreservation": {
+      "red": "meal-green.log",
+      "green": "meal-green-second.log"
+    },
+    "originalDeadlineApply": {
+      "red": "full-app-third.log",
+      "green": "full-app-visible.log",
+      "repair": "Server requalifies original failure and clips comparison publication deadline to original private source expiry; client validators remain unchanged."
+    }
+  },
+  "browserProof": {
+    "widgetReport": "browser-visible/ev-backup-browser-report.json",
+    "widgetGroups": 2,
+    "actualAppReport": "full-app-visible/ev-backup-app-browser-report.json",
+    "actualAppGroups": 2,
+    "sourceHashParity": true,
+    "path": "Actual user-created original single-primary source preparation/Apply/Save then actual Explore source discovery, new private quote and selection, Check -> main Apply -> Save -> four map pins -> ordered Google/Organic links.",
+    "arrivalWh": 5000,
+    "arrivalSoc": 10,
+    "newRoadCallsDuringCheck": 1,
+    "newTariffFoodHotelCallsDuringCheck": 0,
+    "gpsCalls": 0,
+    "pageErrors": [],
+    "appliedFailureNote": "Exact failed source point unchanged; same-session adjacent note identifies modelled failure, no purchased energy, declared5min attempt/0min rest and unknown availability/access."
+  },
+  "integration": {
+    "applyCheck": "git apply --check passed on current parent root",
+    "hooks": "Patch changes minimal app/live services/router hooks; preserves current parent Google venue shutdown hunk because it is outside patch.",
+    "shellUrls": [
+      "/ev-backup.mjs",
+      "/ev-backup-ui.mjs"
+    ],
+    "generatedFilesExcluded": [
+      "public/sw.js",
+      "public/shell-manifest.json",
+      "dist/"
+    ],
+    "run": "Add shell URLs to parent SW SHELL_URLS and run shell refresh; run parent combined source suites/TC/lint/build/release gate after merge. Root owns app.js integration."
+  },
+  "truthBoundaries": {
+    "scope": "failed-primary-pretrip-under-declared-assumptions",
+    "failedPurchaseIncluded": false,
+    "availability": "unverified",
+    "access": "unverified",
+    "compatibility": "user-declared",
+    "fullProductReady": false,
+    "limitations": [
+      "All supplier observations synthetic; actual private issuers, API qualification, app.js Apply/Save and URL generation verified.",
+      "No live routing/availability/charging tariffs, physical receiving app, native GPS or production deployment acceptance.",
+      "Earlier successful exact private clocks and fixed meals/stays are preserved; reviewed meal covered by source test, short actual browser journey has no meal stop.",
+      "Current-progress/remaining-trip recovery remains A27 open; displayed four-pin itinerary models complete pre-trip failure scenario.",
+      "Saved-history reload retains generic planned break/road/schedule without contingency annotation or charging-completed claim. No private quotes/tokens persist.",
+      "Root combined release acceptance and physical device tests remain parent responsibility."
+    ]
+  }
+}

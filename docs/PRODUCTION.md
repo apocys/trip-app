@@ -1,5 +1,7 @@
 # Production delivery gates
 
+**Current local delivery — 5 October 2026:** [Highest-priority repairs](HIGH-PRIORITY-FIXES-2026-10-05.md) pass **3,012 Node tests / 564 browser groups / all 43 mandatory suites**, lint across537 files, both typechecks and source/build/served parity with670 unchanged source fingerprints. Independently matching Docker crash/restart/drain/restore passes 3 checks; actual Caddy passes 67 boundary checks. Replacement retains original clocks/spend through actual three-/five-minute reading; hotel dining, failed-charger backup, stop checks, clearer cards, GPS history and numeric corrections are integrated. [Terminal receipt](assets/high-priority-2026-10-05-accepted-release-verification.json), [exact source lineage](assets/high-priority-2026-10-05-accepted-lineage.json). All four manual gate families remain unaccepted and all six broad P0 gates remain open. Suppliers stay disabled; no production service is deployed.
+
 Run the [single automated release command](RELEASE-GATE.md) before a release decision. GitHub core CI covers dependency-free contracts, lint and isolated build/served parity; full mode additionally requires the provisioned compiler and critical browser journeys. Their green results do not approve authentic suppliers, signed phones or hosted operations.
 
 **Current handoff, 3 October 2026:** consult the [capability matrix](CAPABILITIES.md) before configuration or release decisions. User approval resumed implementation of the review backlog; authentic source, signed-device and production acceptance remain open. The earlier stage notes below preserve historical scopes/counts and do not supersede that matrix. No account activation or deployment is established by this update.
@@ -214,3 +216,7 @@ This advances selected-refill quantity planning. Automatic corridor/station/orde
 ## Charging estimate clock qualification
 
 [Per-plan charging clocks](EV-SESSION-CLOCK.md) now qualify source session prices during finite search and reconcile selected cash ledgers. Repeat matching/mismatched timing, waits, setup, overnight departures and DST with approved provider data. Matching a time of day does not close future tariffs, fee completeness, receipts, availability, signed-device or hosting acceptance.
+
+## Reproducible local container recovery proof
+
+`QA_NODE_IMAGE=node@sha256:<audited-digest> node scripts/container-recovery-check.mjs` builds the actual current Dockerfile and records frozen source/image fingerprints. It uses only its own uniquely named containers/private volume, localhost ephemeral ports and no supplier credentials. The checks cover nonroot/read-only runtime, spent counters across SIGKILL/restart, liveness during real ledger contention, tracked SIGTERM drain and stopped-instance restore with equal counters. Preserve the resulting `work/container-recovery/run-*/container-receipt.json`. This is a local container proof; public TLS, actual provider outage/load, stale-lock recovery, compatible image rollback, privacy and hosted acceptance remain separate requirements.

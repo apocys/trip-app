@@ -1,0 +1,1172 @@
+{
+  "status": "pass",
+  "phase": "green",
+  "testOnly": true,
+  "checkedAt": "2026-10-05T09:40:43.510Z",
+  "checks": [
+    {
+      "name": "direct current app accepts the valid three-itinerary baseline",
+      "status": "pass",
+      "evidence": {
+        "bytes": 34423,
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "valid three-itinerary body above 20k reaches real finite comparison with same-origin Host preserved",
+      "status": "pass",
+      "evidence": {
+        "bytes": 34423,
+        "httpStatus": 200,
+        "actualFiniteCandidates": 3,
+        "sameOriginAccepted": true,
+        "preservedHstsValues": [
+          "max-age=31536000",
+          "max-age=31536000"
+        ]
+      }
+    },
+    {
+      "name": "direct current app accepts a genuine source-issued review packet above ordinary envelope",
+      "status": "pass",
+      "evidence": {
+        "bytes": 36944,
+        "httpStatus": 200,
+        "sourceIssuedRoads": true,
+        "actualFiniteCandidates": 3,
+        "transportPadding": false,
+        "hotelReplacement": false
+      }
+    },
+    {
+      "name": "genuine private review registration above 16384 bytes reaches current app through Caddy",
+      "status": "pass",
+      "evidence": {
+        "bytes": 36944,
+        "httpStatus": 200,
+        "privateReviewIssued": true,
+        "transportPadding": false
+      }
+    },
+    {
+      "name": "review register exact65536 content-length reaches private source validation",
+      "status": "pass",
+      "evidence": {
+        "bytes": 65536,
+        "httpStatus": 200,
+        "chunked": false,
+        "transportWhitespacePadding": true,
+        "privateReviewIssued": true
+      }
+    },
+    {
+      "name": "review register exact65536 chunked reaches private source validation",
+      "status": "pass",
+      "evidence": {
+        "bytes": 65536,
+        "httpStatus": 200,
+        "chunked": true,
+        "transportWhitespacePadding": true,
+        "privateReviewIssued": true
+      }
+    },
+    {
+      "name": "review register exact65536 content-length parsed without altering operation authority",
+      "status": "pass",
+      "evidence": {
+        "bytes": 65536,
+        "httpStatus": 410,
+        "chunked": false,
+        "typedPrivateValidation": true,
+        "privateAuthorityForged": false
+      }
+    },
+    {
+      "name": "review register overflow65537 content-length rejected",
+      "status": "pass",
+      "evidence": {
+        "bytes": 65537,
+        "httpStatus": 413,
+        "chunked": false,
+        "responseOrigin": "proxy-generated",
+        "bodyBytes": 0,
+        "cacheControl": null
+      }
+    },
+    {
+      "name": "review register exact65536 chunked parsed without altering operation authority",
+      "status": "pass",
+      "evidence": {
+        "bytes": 65536,
+        "httpStatus": 410,
+        "chunked": true,
+        "typedPrivateValidation": true,
+        "privateAuthorityForged": false
+      }
+    },
+    {
+      "name": "review register overflow65537 chunked rejected",
+      "status": "pass",
+      "evidence": {
+        "bytes": 65537,
+        "httpStatus": 413,
+        "chunked": true,
+        "responseOrigin": "proxy-generated",
+        "bodyBytes": 0,
+        "cacheControl": null
+      }
+    },
+    {
+      "name": "review prepare exact65536 content-length parsed without altering operation authority",
+      "status": "pass",
+      "evidence": {
+        "bytes": 65536,
+        "httpStatus": 410,
+        "chunked": false,
+        "typedPrivateValidation": true,
+        "privateAuthorityForged": false
+      }
+    },
+    {
+      "name": "review prepare overflow65537 content-length rejected",
+      "status": "pass",
+      "evidence": {
+        "bytes": 65537,
+        "httpStatus": 413,
+        "chunked": false,
+        "responseOrigin": "proxy-generated",
+        "bodyBytes": 0,
+        "cacheControl": null
+      }
+    },
+    {
+      "name": "review prepare exact65536 chunked parsed without altering operation authority",
+      "status": "pass",
+      "evidence": {
+        "bytes": 65536,
+        "httpStatus": 410,
+        "chunked": true,
+        "typedPrivateValidation": true,
+        "privateAuthorityForged": false
+      }
+    },
+    {
+      "name": "review prepare overflow65537 chunked rejected",
+      "status": "pass",
+      "evidence": {
+        "bytes": 65537,
+        "httpStatus": 413,
+        "chunked": true,
+        "responseOrigin": "proxy-generated",
+        "bodyBytes": 0,
+        "cacheControl": null
+      }
+    },
+    {
+      "name": "review register literal query retains envelope while Node rejects unsupported query",
+      "status": "pass",
+      "evidence": {
+        "bytes": 65536,
+        "httpStatus": 400
+      }
+    },
+    {
+      "name": "review prepare literal query retains envelope while Node rejects unsupported query",
+      "status": "pass",
+      "evidence": {
+        "bytes": 65536,
+        "httpStatus": 400
+      }
+    },
+    {
+      "name": "other review choice retains ordinary16384 envelope content-length",
+      "status": "pass",
+      "evidence": {
+        "bytes": 16385,
+        "httpStatus": 413,
+        "chunked": false,
+        "responseOrigin": "proxy-generated",
+        "bodyBytes": 0,
+        "cacheControl": null
+      }
+    },
+    {
+      "name": "other review choice retains ordinary16384 envelope chunked",
+      "status": "pass",
+      "evidence": {
+        "bytes": 16385,
+        "httpStatus": 413,
+        "chunked": true,
+        "responseOrigin": "proxy-generated",
+        "bodyBytes": 0,
+        "cacheControl": null
+      }
+    },
+    {
+      "name": "other review use retains ordinary16384 envelope content-length",
+      "status": "pass",
+      "evidence": {
+        "bytes": 16385,
+        "httpStatus": 413,
+        "chunked": false,
+        "responseOrigin": "proxy-generated",
+        "bodyBytes": 0,
+        "cacheControl": null
+      }
+    },
+    {
+      "name": "other review use retains ordinary16384 envelope chunked",
+      "status": "pass",
+      "evidence": {
+        "bytes": 16385,
+        "httpStatus": 413,
+        "chunked": true,
+        "responseOrigin": "proxy-generated",
+        "bodyBytes": 0,
+        "cacheControl": null
+      }
+    },
+    {
+      "name": "other review discard retains ordinary16384 envelope content-length",
+      "status": "pass",
+      "evidence": {
+        "bytes": 16385,
+        "httpStatus": 413,
+        "chunked": false,
+        "responseOrigin": "proxy-generated",
+        "bodyBytes": 0,
+        "cacheControl": null
+      }
+    },
+    {
+      "name": "other review discard retains ordinary16384 envelope chunked",
+      "status": "pass",
+      "evidence": {
+        "bytes": 16385,
+        "httpStatus": 413,
+        "chunked": true,
+        "responseOrigin": "proxy-generated",
+        "bodyBytes": 0,
+        "cacheControl": null
+      }
+    },
+    {
+      "name": "other review reconcile retains ordinary16384 envelope content-length",
+      "status": "pass",
+      "evidence": {
+        "bytes": 16385,
+        "httpStatus": 413,
+        "chunked": false,
+        "responseOrigin": "proxy-generated",
+        "bodyBytes": 0,
+        "cacheControl": null
+      }
+    },
+    {
+      "name": "other review reconcile retains ordinary16384 envelope chunked",
+      "status": "pass",
+      "evidence": {
+        "bytes": 16385,
+        "httpStatus": 413,
+        "chunked": true,
+        "responseOrigin": "proxy-generated",
+        "bodyBytes": 0,
+        "cacheControl": null
+      }
+    },
+    {
+      "name": "ordinary JSON accepts exact 16384 bytes and reaches real service validation",
+      "status": "pass",
+      "evidence": {
+        "bytes": 16384,
+        "httpStatus": 400,
+        "parsedAdapterInvocations": 1
+      }
+    },
+    {
+      "name": "combined JSON accepts exact 65536 bytes through real comparison",
+      "status": "pass",
+      "evidence": {
+        "bytes": 65536,
+        "httpStatus": 200,
+        "whitespaceTransportPadding": true
+      }
+    },
+    {
+      "name": "automatic search accepts exactly 262144 bytes and assesses all twenty-four source roads together",
+      "status": "pass",
+      "evidence": {
+        "bytes": 262144,
+        "httpStatus": 200,
+        "actualFiniteCandidates": 24,
+        "whitespaceTransportPadding": true
+      }
+    },
+    {
+      "name": "automatic search overflow content-length is rejected before private assessment",
+      "status": "pass",
+      "evidence": {
+        "bytes": 262145,
+        "httpStatus": 413,
+        "chunked": false,
+        "adapterInvocations": 0,
+        "responseOrigin": "proxy-generated",
+        "bodyBytes": 0,
+        "cacheControl": null
+      }
+    },
+    {
+      "name": "automatic search overflow chunked is rejected before private assessment",
+      "status": "pass",
+      "evidence": {
+        "bytes": 262145,
+        "httpStatus": 413,
+        "chunked": true,
+        "adapterInvocations": 0,
+        "responseOrigin": "proxy-generated",
+        "bodyBytes": 0,
+        "cacheControl": null
+      }
+    },
+    {
+      "name": "energy 16385-byte content-length overflow is 413 before adapter",
+      "status": "pass",
+      "evidence": {
+        "bytes": 16385,
+        "httpStatus": 413,
+        "chunked": false,
+        "adapterInvocations": 0,
+        "responseOrigin": "proxy-generated",
+        "bodyBytes": 0,
+        "cacheControl": null
+      }
+    },
+    {
+      "name": "energy 16385-byte chunked overflow is 413 before adapter",
+      "status": "pass",
+      "evidence": {
+        "bytes": 16385,
+        "httpStatus": 413,
+        "chunked": true,
+        "adapterInvocations": 0,
+        "responseOrigin": "proxy-generated",
+        "bodyBytes": 0,
+        "cacheControl": null
+      }
+    },
+    {
+      "name": "itinerary 65537-byte content-length overflow is 413 before adapter",
+      "status": "pass",
+      "evidence": {
+        "bytes": 65537,
+        "httpStatus": 413,
+        "chunked": false,
+        "adapterInvocations": 0,
+        "responseOrigin": "proxy-generated",
+        "bodyBytes": 0,
+        "cacheControl": null
+      }
+    },
+    {
+      "name": "itinerary 65537-byte chunked overflow is 413 before adapter",
+      "status": "pass",
+      "evidence": {
+        "bytes": 65537,
+        "httpStatus": 413,
+        "chunked": true,
+        "adapterInvocations": 0,
+        "responseOrigin": "proxy-generated",
+        "bodyBytes": 0,
+        "cacheControl": null
+      }
+    },
+    {
+      "name": "unsupported method, query and content type remain rejected",
+      "status": "pass",
+      "evidence": {
+        "statuses": [
+          405,
+          400,
+          415
+        ]
+      }
+    },
+    {
+      "name": "raw alias /api/planning%2dreviews/register receives only the ordinary proxy envelope",
+      "status": "pass",
+      "evidence": {
+        "fixtureOnlyReader": true,
+        "ordinaryBoundaryBytes": 16384,
+        "overflowBytes": 16385,
+        "overflowHttpStatus": 413,
+        "chunkedAlsoChecked": true,
+        "noProductionAdapter": true,
+        "rejections": [
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          },
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw alias /api%2Fplanning-reviews/register receives only the ordinary proxy envelope",
+      "status": "pass",
+      "evidence": {
+        "fixtureOnlyReader": true,
+        "ordinaryBoundaryBytes": 16384,
+        "overflowBytes": 16385,
+        "overflowHttpStatus": 413,
+        "chunkedAlsoChecked": true,
+        "noProductionAdapter": true,
+        "rejections": [
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          },
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw alias /API/planning-reviews/register receives only the ordinary proxy envelope",
+      "status": "pass",
+      "evidence": {
+        "fixtureOnlyReader": true,
+        "ordinaryBoundaryBytes": 16384,
+        "overflowBytes": 16385,
+        "overflowHttpStatus": 413,
+        "chunkedAlsoChecked": true,
+        "noProductionAdapter": true,
+        "rejections": [
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          },
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw alias /api//planning-reviews/register receives only the ordinary proxy envelope",
+      "status": "pass",
+      "evidence": {
+        "fixtureOnlyReader": true,
+        "ordinaryBoundaryBytes": 16384,
+        "overflowBytes": 16385,
+        "overflowHttpStatus": 413,
+        "chunkedAlsoChecked": true,
+        "noProductionAdapter": true,
+        "rejections": [
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          },
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw alias /api/planning-reviews/register/ receives only the ordinary proxy envelope",
+      "status": "pass",
+      "evidence": {
+        "fixtureOnlyReader": true,
+        "ordinaryBoundaryBytes": 16384,
+        "overflowBytes": 16385,
+        "overflowHttpStatus": 413,
+        "chunkedAlsoChecked": true,
+        "noProductionAdapter": true,
+        "rejections": [
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          },
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw alias /api/planning-reviews/register-suffix receives only the ordinary proxy envelope",
+      "status": "pass",
+      "evidence": {
+        "fixtureOnlyReader": true,
+        "ordinaryBoundaryBytes": 16384,
+        "overflowBytes": 16385,
+        "overflowHttpStatus": 413,
+        "chunkedAlsoChecked": true,
+        "noProductionAdapter": true,
+        "rejections": [
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          },
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw alias /api/./planning-reviews/register receives only the ordinary proxy envelope",
+      "status": "pass",
+      "evidence": {
+        "fixtureOnlyReader": true,
+        "ordinaryBoundaryBytes": 16384,
+        "overflowBytes": 16385,
+        "overflowHttpStatus": 413,
+        "chunkedAlsoChecked": true,
+        "noProductionAdapter": true,
+        "rejections": [
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          },
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw alias /api/planning%2dreviews/prepare receives only the ordinary proxy envelope",
+      "status": "pass",
+      "evidence": {
+        "fixtureOnlyReader": true,
+        "ordinaryBoundaryBytes": 16384,
+        "overflowBytes": 16385,
+        "overflowHttpStatus": 413,
+        "chunkedAlsoChecked": true,
+        "noProductionAdapter": true,
+        "rejections": [
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          },
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw alias /api%2Fplanning-reviews/prepare receives only the ordinary proxy envelope",
+      "status": "pass",
+      "evidence": {
+        "fixtureOnlyReader": true,
+        "ordinaryBoundaryBytes": 16384,
+        "overflowBytes": 16385,
+        "overflowHttpStatus": 413,
+        "chunkedAlsoChecked": true,
+        "noProductionAdapter": true,
+        "rejections": [
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          },
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw alias /API/planning-reviews/prepare receives only the ordinary proxy envelope",
+      "status": "pass",
+      "evidence": {
+        "fixtureOnlyReader": true,
+        "ordinaryBoundaryBytes": 16384,
+        "overflowBytes": 16385,
+        "overflowHttpStatus": 413,
+        "chunkedAlsoChecked": true,
+        "noProductionAdapter": true,
+        "rejections": [
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          },
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw alias /api//planning-reviews/prepare receives only the ordinary proxy envelope",
+      "status": "pass",
+      "evidence": {
+        "fixtureOnlyReader": true,
+        "ordinaryBoundaryBytes": 16384,
+        "overflowBytes": 16385,
+        "overflowHttpStatus": 413,
+        "chunkedAlsoChecked": true,
+        "noProductionAdapter": true,
+        "rejections": [
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          },
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw alias /api/planning-reviews/prepare/ receives only the ordinary proxy envelope",
+      "status": "pass",
+      "evidence": {
+        "fixtureOnlyReader": true,
+        "ordinaryBoundaryBytes": 16384,
+        "overflowBytes": 16385,
+        "overflowHttpStatus": 413,
+        "chunkedAlsoChecked": true,
+        "noProductionAdapter": true,
+        "rejections": [
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          },
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw alias /api/planning-reviews/prepare-suffix receives only the ordinary proxy envelope",
+      "status": "pass",
+      "evidence": {
+        "fixtureOnlyReader": true,
+        "ordinaryBoundaryBytes": 16384,
+        "overflowBytes": 16385,
+        "overflowHttpStatus": 413,
+        "chunkedAlsoChecked": true,
+        "noProductionAdapter": true,
+        "rejections": [
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          },
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw alias /api/./planning-reviews/prepare receives only the ordinary proxy envelope",
+      "status": "pass",
+      "evidence": {
+        "fixtureOnlyReader": true,
+        "ordinaryBoundaryBytes": 16384,
+        "overflowBytes": 16385,
+        "overflowHttpStatus": 413,
+        "chunkedAlsoChecked": true,
+        "noProductionAdapter": true,
+        "rejections": [
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          },
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw alias /api/itinerary%2dcomparison receives only the ordinary proxy envelope",
+      "status": "pass",
+      "evidence": {
+        "fixtureOnlyReader": true,
+        "ordinaryBoundaryBytes": 16384,
+        "overflowBytes": 16385,
+        "overflowHttpStatus": 413,
+        "chunkedAlsoChecked": true,
+        "noProductionAdapter": true,
+        "rejections": [
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          },
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw alias /api%2Fitinerary-comparison receives only the ordinary proxy envelope",
+      "status": "pass",
+      "evidence": {
+        "fixtureOnlyReader": true,
+        "ordinaryBoundaryBytes": 16384,
+        "overflowBytes": 16385,
+        "overflowHttpStatus": 413,
+        "chunkedAlsoChecked": true,
+        "noProductionAdapter": true,
+        "rejections": [
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          },
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw alias /API/itinerary-comparison receives only the ordinary proxy envelope",
+      "status": "pass",
+      "evidence": {
+        "fixtureOnlyReader": true,
+        "ordinaryBoundaryBytes": 16384,
+        "overflowBytes": 16385,
+        "overflowHttpStatus": 413,
+        "chunkedAlsoChecked": true,
+        "noProductionAdapter": true,
+        "rejections": [
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          },
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw alias /api//itinerary-comparison receives only the ordinary proxy envelope",
+      "status": "pass",
+      "evidence": {
+        "fixtureOnlyReader": true,
+        "ordinaryBoundaryBytes": 16384,
+        "overflowBytes": 16385,
+        "overflowHttpStatus": 413,
+        "chunkedAlsoChecked": true,
+        "noProductionAdapter": true,
+        "rejections": [
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          },
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw alias /api/itinerary-comparison/ receives only the ordinary proxy envelope",
+      "status": "pass",
+      "evidence": {
+        "fixtureOnlyReader": true,
+        "ordinaryBoundaryBytes": 16384,
+        "overflowBytes": 16385,
+        "overflowHttpStatus": 413,
+        "chunkedAlsoChecked": true,
+        "noProductionAdapter": true,
+        "rejections": [
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          },
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw alias /api/itinerary-comparison-suffix receives only the ordinary proxy envelope",
+      "status": "pass",
+      "evidence": {
+        "fixtureOnlyReader": true,
+        "ordinaryBoundaryBytes": 16384,
+        "overflowBytes": 16385,
+        "overflowHttpStatus": 413,
+        "chunkedAlsoChecked": true,
+        "noProductionAdapter": true,
+        "rejections": [
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          },
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw alias /api/./itinerary-comparison receives only the ordinary proxy envelope",
+      "status": "pass",
+      "evidence": {
+        "fixtureOnlyReader": true,
+        "ordinaryBoundaryBytes": 16384,
+        "overflowBytes": 16385,
+        "overflowHttpStatus": 413,
+        "chunkedAlsoChecked": true,
+        "noProductionAdapter": true,
+        "rejections": [
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          },
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw alias /api/itinerary%2dsearch receives only the ordinary proxy envelope",
+      "status": "pass",
+      "evidence": {
+        "fixtureOnlyReader": true,
+        "ordinaryBoundaryBytes": 16384,
+        "overflowBytes": 16385,
+        "overflowHttpStatus": 413,
+        "chunkedAlsoChecked": true,
+        "noProductionAdapter": true,
+        "rejections": [
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          },
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw alias /api%2Fitinerary-search receives only the ordinary proxy envelope",
+      "status": "pass",
+      "evidence": {
+        "fixtureOnlyReader": true,
+        "ordinaryBoundaryBytes": 16384,
+        "overflowBytes": 16385,
+        "overflowHttpStatus": 413,
+        "chunkedAlsoChecked": true,
+        "noProductionAdapter": true,
+        "rejections": [
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          },
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw alias /API/itinerary-search receives only the ordinary proxy envelope",
+      "status": "pass",
+      "evidence": {
+        "fixtureOnlyReader": true,
+        "ordinaryBoundaryBytes": 16384,
+        "overflowBytes": 16385,
+        "overflowHttpStatus": 413,
+        "chunkedAlsoChecked": true,
+        "noProductionAdapter": true,
+        "rejections": [
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          },
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw alias /api//itinerary-search receives only the ordinary proxy envelope",
+      "status": "pass",
+      "evidence": {
+        "fixtureOnlyReader": true,
+        "ordinaryBoundaryBytes": 16384,
+        "overflowBytes": 16385,
+        "overflowHttpStatus": 413,
+        "chunkedAlsoChecked": true,
+        "noProductionAdapter": true,
+        "rejections": [
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          },
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw alias /api/itinerary-search/ receives only the ordinary proxy envelope",
+      "status": "pass",
+      "evidence": {
+        "fixtureOnlyReader": true,
+        "ordinaryBoundaryBytes": 16384,
+        "overflowBytes": 16385,
+        "overflowHttpStatus": 413,
+        "chunkedAlsoChecked": true,
+        "noProductionAdapter": true,
+        "rejections": [
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          },
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw alias /api/itinerary-search-suffix receives only the ordinary proxy envelope",
+      "status": "pass",
+      "evidence": {
+        "fixtureOnlyReader": true,
+        "ordinaryBoundaryBytes": 16384,
+        "overflowBytes": 16385,
+        "overflowHttpStatus": 413,
+        "chunkedAlsoChecked": true,
+        "noProductionAdapter": true,
+        "rejections": [
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          },
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw alias /api/./itinerary-search receives only the ordinary proxy envelope",
+      "status": "pass",
+      "evidence": {
+        "fixtureOnlyReader": true,
+        "ordinaryBoundaryBytes": 16384,
+        "overflowBytes": 16385,
+        "overflowHttpStatus": 413,
+        "chunkedAlsoChecked": true,
+        "noProductionAdapter": true,
+        "rejections": [
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          },
+          {
+            "responseOrigin": "proxy-generated",
+            "bodyBytes": 0,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "foreign origin and cross-site remain rejected before adapter",
+      "status": "pass",
+      "evidence": {
+        "httpStatus": 403,
+        "adapterInvocations": 0
+      }
+    },
+    {
+      "name": "Caddy overwrites spoofed private rate-limit forwarding header",
+      "status": "pass",
+      "evidence": {
+        "spoofedValueOverwritten": true
+      }
+    },
+    {
+      "name": "readiness remains unconfigured 503 and preserves production security",
+      "status": "pass",
+      "evidence": {
+        "httpStatus": 503,
+        "fullProductReady": false
+      }
+    },
+    {
+      "name": "actual app 60-per-minute rate guard survives the private proxy",
+      "status": "pass",
+      "evidence": {
+        "httpStatus": 429,
+        "retryAfterSeconds": 60
+      }
+    },
+    {
+      "name": "fixture made zero external provider calls",
+      "status": "pass",
+      "evidence": {
+        "externalProviderAttempts": 0
+      }
+    }
+  ],
+  "scope": "actual-Caddy-current-createApp-HTTP-boundaries-with-test-only-adapters",
+  "limits": {
+    "ordinaryBytes": 16384,
+    "itineraryBytes": 65536,
+    "reviewBytes": 65536,
+    "searchBytes": 262144
+  },
+  "liveProvidersVerified": false,
+  "productionDeployment": false,
+  "tlsIssuanceVerified": false,
+  "configOrigin": "current-deployment/Caddyfile",
+  "caddyImageId": "sha256:6aeddd44c3078b0f9a35206472a11420648a79c184603ef95957d0a20044cb2b",
+  "appImageId": "sha256:6c74791e557ce11fc957704f6d4fe134a7bc8d6f5ca4403205b2966bd488f6b3",
+  "caddyVersion": "v2.11.4 h1:XKxkMTgNSizEvKG6QHue6cAsFOteU2qA61w2tKkCWi0=",
+  "caddyConfigSha256": "f4dcdbe076f0394c18efd101de2d5d8d9721891dbff24d026c3fe2ed31e7e01f",
+  "sourceHashes": {
+    "server/planning-operations.mjs": "4df06734f9ebeefeaba7bf37c278fc578c9dc30fd6267534057d0b33c58bd555",
+    "server/request-lifetime.mjs": "8aa290c93ee72e1d91f581a26fe49b2ca3f016ddb42711ed27dcee7090784973",
+    "public/trip-stops.mjs": "3847ea88ef2028b448de06f3094d16da1afa6e5d018cb3ffb1a23f101ef62c48",
+    "public/trip-schedule.mjs": "a6b917802ecf9846823a714b6f10e5113f57b4b5b37cd5758d3d7d715946120b",
+    "server/app.mjs": "59ef3d0ee486ecc1924ec34086c271c4eacdb0d0d9fe4b1e14a04be8c690fc83",
+    "server/live-trip.mjs": "fb7629fca2a337e334a3a52a0b443c08ee58d35874f60fbd435857043f521aec",
+    "server/itinerary-comparison.mjs": "df99fb919a55e8b1dfb730f5f039d7fdf5cfbd122e2148dcf527fa328b156b0f",
+    "server/journey-trip.mjs": "515b4419b55d2acddc1dc91c3045e603b6d2a79639fa222907d42fa1ad96b93d",
+    "server/energy-trip.mjs": "4cd0fb3f1d3231a428f5a86d332c84f4ca19412c36fc4813d05fbdd04ab3b2bb",
+    "shared/journey-itinerary.mjs": "1ca79e2c850cf9f2896900d30d1dfa666cbc81fd3face506555b5596d1b2eb8e",
+    "shared/energy-itinerary.mjs": "5ab7229196a3b9fd5d2857890b2727e671a3997e1cf5ba69fb367cb937618c58",
+    "scripts/fixtures/proxy-boundary-app.mjs": "aa9ac2a5765d27cc03af092b87b663d4aec746931a931be1056d545fed0a97d4",
+    "scripts/proxy-boundary-check.mjs": "f48d9cf0a017af47aba9e6225a696affa189c21c296599edbd08cb0b7ebec7a5"
+  },
+  "caddyBinarySha256": "e1f904038fc11ca897ac5a12fdacfb2a7add02a8720c426d562a37f6fdad2afe",
+  "nodeVersion": "v22.23.1",
+  "validSelectedItineraryBytes": 34423,
+  "directBaseline": {
+    "bytes": 34423,
+    "httpStatus": 200
+  },
+  "initialComparisonHttpStatus": 200,
+  "initialComparisonAdapterInvocations": 1,
+  "reviewPacketBytes": 36944,
+  "initialReviewHttpStatus": 200,
+  "caddyErrorLogs": {
+    "errorRows": 0,
+    "requestUriEmitted": false,
+    "requestHeadersEmitted": false,
+    "fixturePaths": [],
+    "headerKeys": []
+  },
+  "cleanup": [
+    {
+      "kind": "container",
+      "removed": true
+    },
+    {
+      "kind": "container",
+      "removed": true
+    },
+    {
+      "kind": "container",
+      "removed": true
+    },
+    {
+      "kind": "network",
+      "removed": true
+    }
+  ],
+  "checkCount": 67
+}

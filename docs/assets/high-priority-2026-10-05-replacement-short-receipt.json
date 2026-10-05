@@ -1,0 +1,53 @@
+{
+  "status": "confirmed11 and requalification4 groups PASS; canonical3/5minute reading checks not run here",
+  "checkedAt": "2026-10-05T09:36:20.383718+00:00",
+  "candidate": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/high-priority-operations/a18-compat/candidate",
+  "freezeFiles": 588,
+  "freezeParity": true,
+  "ownedFiles": [
+    "scripts/hotel-replacement-browser-check.mjs",
+    "scripts/joint-hotel-replacement-browser-check.mjs",
+    "scripts/hotel-requalification-browser-check.mjs"
+  ],
+  "patch": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/high-priority-operations/a18-compat/a18-dining-declarations.patch",
+  "patchSha256": "22622e72fe063e841784aed1ed864b6465bc32265537623f13de9a785cc9e57c",
+  "rootApplyCheck": "PASS",
+  "rootChangedDuringFirstShortChecks": [
+    "scripts/google-venues-browser-check.mjs"
+  ],
+  "red": "root-confirmed assertion Generate disabled0/11; root-requalification hidden Generate timeout0/3. Preserved original logs and failure reports.",
+  "change": "Only traveller-reviewed visible intake fields. Confirmed existing basic activity0,rest480,walk10+10,rest22:00,lunch13:30,dinner16:30. Joint/requalification walking10+10,rest22:00,lunch09:30 for original early windows (12:40 otherwise), dinner19:00; existing activity30/rest480 kept. Fields are filled only when rendered.",
+  "unchanged": "Original departure clocks, explicit next departures,13\u201315/16\u201318:30 minimum45 confirmed windows,09\u201310 requalification and09\u201311 joint windows minimum30, meal modes, range/private assertions, source constraints, capacities and reading durations180000/300000. No runtime/manifests/fixtures/dependencies/commits changed.",
+  "runs": [
+    {
+      "name": "confirmed",
+      "exitCode": 0,
+      "checks": 11,
+      "report": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/high-priority-operations/a18-compat/declared-confirmed/hotel-replacement-report.json",
+      "reportSha256": "7268d750a80f60cf0a614cd5f813abd5a16b3c8ac7f4e4e3ebf4d2c236ba4361",
+      "logSha256": "34ad45296982a5238b9728bc5fdfcb730b754412b5089eacd06e1006483de8d1",
+      "sourceParity": true,
+      "errors": [],
+      "gps": 0
+    },
+    {
+      "name": "requalification",
+      "exitCode": 0,
+      "checks": 4,
+      "report": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/high-priority-operations/a18-compat/declared-requalification/hotel-requalification-report.json",
+      "reportSha256": "c9da210db9afae35ecc88f661b4a891fa00378e140812bcadedc6c56cd97de70",
+      "logSha256": "c34a810ce14fd0e3a70a6d7e6c7e99a63136eb9d2fa0f31862efeb0f963484fe",
+      "sourceParity": true,
+      "errors": [],
+      "gps": null
+    }
+  ],
+  "checks": {
+    "bothTypeScriptProjects": "PASS",
+    "lint": "537PASS",
+    "relatedNodeLogSha256": "db06ef81c40bf5af487613305c5e564f8084b828c17525f9a48f15661054e263"
+  },
+  "longReadingStatus": "No redundant3/5minute runs started. Joint helper has identical required intake declarations to qualified shorter requalification setup; actual long canonical reading acceptance remains root-owned.",
+  "configuredBrowser": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "existingPlaywright": "/Users/apocys/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs"
+}

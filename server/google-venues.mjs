@@ -1,4 +1,5 @@
 import {checkRequest} from './request-lifetime.mjs';
+import {createGoogleVenueAdmissions} from './google-venue-admissions.mjs';
 import {randomBytes} from 'node:crypto';
 import {constants} from 'node:fs';
 import {lstat,open,realpath} from 'node:fs/promises';
@@ -47,20 +48,20 @@ async function mappings(filename,now,publicDirectory){
 }
 
 /** Operator-reviewed identity bridge only; no Google requests, content cache or
- * provider budget reservation. Invalid inputs/configuration return unavailable.
+ * supplier billing reservation; a separate durable view admission is required. Invalid inputs/configuration return unavailable.
  * Name/address are NFC whitespace-normalized; source IDs/coordinates are exact.
  * @param {{env?:Record<string,string|undefined>,now?:()=>number,publicDir?:string}} options
  */
 export function createGoogleVenues({env=process.env,now=Date.now,publicDir=PUBLIC}={}){
  const publicDirectory=typeof publicDir==='string'&&publicDir.length>0&&publicDir.length<=4096&&!publicDir.includes('\0')?path.resolve(publicDir):null;
- const pending=new Map();
+ const pending=new Map(),admissions=createGoogleVenueAdmissions({env,now,publicDir:publicDirectory??PUBLIC});
  function configuration(){
   const enabled=env.TRIP_GOOGLE_VENUES_ENABLED==='true',approved=env.TRIP_GOOGLE_VENUES_APPROVED==='true';
   const rawKey=env.TRIP_GOOGLE_BROWSER_KEY,browserKey=typeof rawKey==='string'&&/^AIza[A-Za-z0-9_-]{35}$/.test(rawKey)?rawKey:null;
   const rawPath=env.TRIP_GOOGLE_VENUE_MAPPINGS_FILE,filename=typeof rawPath==='string'&&rawPath.length<=4096&&!rawPath.includes('\0')&&path.isAbsolute(rawPath)&&publicDirectory&&!insidePublic(path.resolve(rawPath))&&!inside(path.resolve(rawPath),publicDirectory)?path.resolve(rawPath):null;
   return {enabled,approved,browserKey,filename};
  }
- function capabilities(){const config=configuration();return {provider:'google-places-ui-kit',enabled:config.enabled,approved:config.approved,credentialConfigured:Boolean(config.browserKey),mappingConfigured:Boolean(config.filename),configured:Boolean(config.enabled&&config.approved&&config.browserKey&&config.filename)};}
+ function capabilities(){const config=configuration();return {provider:'google-places-ui-kit',enabled:config.enabled,approved:config.approved,credentialConfigured:Boolean(config.browserKey),mappingConfigured:Boolean(config.filename),configured:Boolean(config.enabled&&config.approved&&config.browserKey&&config.filename&&admissions.capabilities().configured)};}
  function prune(at){for(const [token,value]of pending)if(!clock(at)||at<value.issuedAt||at>=value.expiresAt)pending.delete(token);}
  async function prepare(input, /** @type {import('./request-lifetime.mjs').RequestOptions} */ options={}){
   checkRequest(options);
@@ -73,16 +74,19 @@ export function createGoogleVenues({env=process.env,now=Date.now,publicDir=PUBLI
    for(const row of records.values())if(fresh-Date.parse(row.verifiedAt)>MAX_REVIEW_AGE)fail();
    const mapped=records.get(identity(request));if(!mapped||JSON.stringify(request)!==JSON.stringify(source({namespace:mapped.namespace,id:mapped.id,name:mapped.name,address:mapped.address,coordinates:mapped.coordinates})))return {status:'unmatched'};
    prune(fresh);if(pending.size>=MAX_PENDING)return {status:'unavailable'};
+   if(await admissions.reserve(options)!==true)return {status:'unavailable'};
+   checkRequest(options);const admittedAt=now();if(!clock(admittedAt)||admittedAt<fresh||JSON.stringify(configuration())!==JSON.stringify(config)||admittedAt-fresh>=TTL)fail();
+   prune(admittedAt);if(pending.size>=MAX_PENDING)fail();
    let frameToken;do{frameToken=randomBytes(24).toString('hex');}while(pending.has(frameToken));
    const venue={kind:kinds[mapped.namespace],name:mapped.name,address:mapped.address},expiresAt=fresh+TTL;
-   pending.set(frameToken,{browserKey:config.browserKey,filename:config.filename,mapped,venue,issuedAt:fresh,expiresAt});
+   pending.set(frameToken,{browserKey:config.browserKey,filename:config.filename,mapped,venue,issuedAt:fresh,expiresAt,principal:options.principal});
    return {status:'ready',frameToken,venue:structuredClone(venue),expiresAt};
   }catch{checkRequest(options);return {status:'unavailable'};}
  }
  async function consume(token, /** @type {import('./request-lifetime.mjs').RequestOptions} */ options={}){
   checkRequest(options);
   if(typeof token!=='string'||!/^[0-9a-f]{48}$/.test(token))return null;
-  const saved=pending.get(token);pending.delete(token);if(!saved)return null;
+  const saved=pending.get(token);if(!saved||saved.principal!==options.principal)return null;pending.delete(token);
   try{
    const at=now(),config=configuration();prune(at);if(!clock(at)||at<saved.issuedAt||at>=saved.expiresAt||!config.enabled||!config.approved||config.browserKey!==saved.browserKey||config.filename!==saved.filename)return null;
    const records=await mappings(saved.filename,at,publicDirectory),mapped=records.get(identity(saved.mapped)),fresh=now();checkRequest(options);
@@ -90,5 +94,5 @@ export function createGoogleVenues({env=process.env,now=Date.now,publicDir=PUBLI
    return {browserKey:saved.browserKey,placeId:saved.mapped.placeId,venue:structuredClone(saved.venue),expiresAt:saved.expiresAt};
   }catch{checkRequest(options);return null;}
  }
- return {capabilities,prepare,consume};
+ return {capabilities,prepare,consume,close:()=>admissions.close()};
 }

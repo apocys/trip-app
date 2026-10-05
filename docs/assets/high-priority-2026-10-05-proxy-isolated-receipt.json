@@ -1,0 +1,131 @@
+{
+  "status": "pass",
+  "scope": "Actual cached Node22/Caddy2 HTTP proxy boundaries in disposable private network; no production deployment.",
+  "changedPaths": [
+    "deployment/Caddyfile",
+    "scripts/proxy-boundary-check.mjs",
+    "scripts/fixtures/proxy-boundary-app.mjs",
+    "docs/PROXY-ACCEPTANCE.md"
+  ],
+  "patch": {
+    "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/high-priority-review-proxy/evidence/review-proxy.patch",
+    "sha256": "b8fea6707a2169c6f48ad8be3688b2f79dc45118dadf283dd70059c2dcc6b5bf",
+    "rootApplyCheck": true
+  },
+  "red": {
+    "exitCode": 1,
+    "expectedFailure": true,
+    "reviewBytes": 36944,
+    "directNodeStatus": 200,
+    "proxyStatus": 413,
+    "configSha256": "b5e7160b050b2f20f6680257ee511d0a511e970d8880821faf3181c3b0aec10a",
+    "matchesOriginalCaddy": true
+  },
+  "green": {
+    "exitCode": 0,
+    "checks": 67,
+    "reviewBytes": 36944,
+    "reviewStatus": 200,
+    "sourceHashes": {
+      "server/planning-operations.mjs": "597c86ec4bbaeb50cdb4144ec6263bf537db0787b481543af8cc713f6baa4671",
+      "server/request-lifetime.mjs": "8aa290c93ee72e1d91f581a26fe49b2ca3f016ddb42711ed27dcee7090784973",
+      "public/trip-stops.mjs": "3847ea88ef2028b448de06f3094d16da1afa6e5d018cb3ffb1a23f101ef62c48",
+      "public/trip-schedule.mjs": "a6b917802ecf9846823a714b6f10e5113f57b4b5b37cd5758d3d7d715946120b",
+      "server/app.mjs": "6812150262af634cf44ca3127f69131b3ab4ba96a47f381cf2e944bb0cf709b8",
+      "server/live-trip.mjs": "7df8d5d7031af24d009ad4c677187a7c6974cf3d2df4650d644544d73a96ba75",
+      "server/itinerary-comparison.mjs": "df99fb919a55e8b1dfb730f5f039d7fdf5cfbd122e2148dcf527fa328b156b0f",
+      "server/journey-trip.mjs": "781de2601c204d412cb6d069b4b27bcb540f5a927cec3fbf18f36e0d482bb4d2",
+      "server/energy-trip.mjs": "4cd0fb3f1d3231a428f5a86d332c84f4ca19412c36fc4813d05fbdd04ab3b2bb",
+      "shared/journey-itinerary.mjs": "6fb0e033f379edee7ff60eddd41ec984fc6ad15ec41d5a1ef4ec40d51b3f8147",
+      "shared/energy-itinerary.mjs": "5ab7229196a3b9fd5d2857890b2727e671a3997e1cf5ba69fb367cb937618c58",
+      "scripts/fixtures/proxy-boundary-app.mjs": "aa9ac2a5765d27cc03af092b87b663d4aec746931a931be1056d545fed0a97d4",
+      "scripts/proxy-boundary-check.mjs": "f48d9cf0a017af47aba9e6225a696affa189c21c296599edbd08cb0b7ebec7a5"
+    },
+    "applicationTestHashesIdenticalToRed": true,
+    "configSha256": "f4dcdbe076f0394c18efd101de2d5d8d9721891dbff24d026c3fe2ed31e7e01f",
+    "caddyVersion": "v2.11.4 h1:XKxkMTgNSizEvKG6QHue6cAsFOteU2qA61w2tKkCWi0=",
+    "nodeVersion": "v22.23.1",
+    "appImageId": "sha256:a51c2b00f3aca49b47523c8520ec121114866c7d77e4e5171afce5155e396726",
+    "caddyImageId": "sha256:6aeddd44c3078b0f9a35206472a11420648a79c184603ef95957d0a20044cb2b",
+    "cleanup": [
+      {
+        "kind": "container",
+        "removed": true
+      },
+      {
+        "kind": "container",
+        "removed": true
+      },
+      {
+        "kind": "container",
+        "removed": true
+      },
+      {
+        "kind": "network",
+        "removed": true
+      }
+    ],
+    "externalProviderAttempts": 0
+  },
+  "bodyLimits": {
+    "ordinaryBytes": 16384,
+    "itineraryBytes": 65536,
+    "reviewBytes": 65536,
+    "searchBytes": 262144
+  },
+  "boundaries": [
+    "Genuine source-issued and privately assessed three-road registration36944 bytes without padding accepts through proxy.",
+    "Valid register65536 bytes accepts via content-length and chunked with actual private review issuance.",
+    "Register/prepare65536 typed-invalid packets reach private validation;65537 rejects both transports.",
+    "Fourteen additional raw register/prepare aliases retain16384, including encoded/case/slash/suffix/dot variants.",
+    "Other planning-review endpoints remain16384; comparison65536/search262144 unchanged.",
+    "Same-origin security, unconfigured503 readiness, actual60/minute rate guard and spoofed forwarding overwrite retained."
+  ],
+  "genuineReviewScope": "Real privately issued routes plus retained original stops and exact actual completed comparison. Empty choices; no hotel replacement performed. Prepare exact-cap packet intentionally lacks choice authority and fails typed validation; a valid replacement preview is not claimed.",
+  "verification": {
+    "typecheck": {
+      "exitCode": 0,
+      "projects": [
+        "jsconfig.json",
+        "jsconfig.sw.json"
+      ]
+    },
+    "lint": {
+      "exitCode": 0,
+      "files": 517
+    },
+    "relatedNode": {
+      "exitCode": 0,
+      "tests": 45,
+      "failed": 0,
+      "skipped": 0
+    },
+    "fullIsolatedSnapshotFiles": 578,
+    "unchangedApplicationCode": true
+  },
+  "preservedFailedAttempts": [
+    "red-family-preflight-failed: fixed fixture reused-root declaration change by requesting independent genuinely issued source roots.",
+    "green-capacity-failed: fixed helper by actual operation retirement rather than expanded max-per-principal allowances."
+  ],
+  "remaining": [
+    "Parent must integrate these four paths and preserve raw new proof artifacts under a new immutable evidence namespace.",
+    "Current production host/DNS/TLS, real provider accounts and complete valid hotel replacement through a hosted proxy remain unverified.",
+    "No Node body cap increased; no images pulled or dependencies installed."
+  ],
+  "artifacts": {
+    "review-proxy.patch": "b8fea6707a2169c6f48ad8be3688b2f79dc45118dadf283dd70059c2dcc6b5bf",
+    "initial-hashes.json": "c446a9c595d556400d0f336d2d5f6cab073f7fee36f9c24804bc4c24a0441279",
+    "final-hashes.json": "4e8134d5fc8fed94b2dca99e51974ee566fc7ad602cbd43d53691422a3ecad8f",
+    "red-final.log": "30774b2d7f2d56cf25d8608e34afdbb22e310664a2913bb043a677fc5649b636",
+    "red-final/proxy-boundary-red.json": "d3ebdf6411e67daf069004e972ae5c4acc32e9953b6771270cd84ee8fec5cc12",
+    "green.log": "714defb207baeacf354df3598ed859762ab0c77b328c55d4181f8cefbe863858",
+    "green/proxy-boundary-green.json": "bc3039ceacd5824268ea3b17fd52d54d024c7915c22f2630520842de4388a5b8",
+    "typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lint.log": "cdd375cbd4f94b0cdb44f460b718368794121a47d6ef2e2ca5ee7735e80cc44b",
+    "related-node.log": "db0b04a4da5505ba7dd7b1842af3e8421efc544f2687b4b056f47b88b4cf5e90",
+    "original.Caddyfile": "b5e7160b050b2f20f6680257ee511d0a511e970d8880821faf3181c3b0aec10a",
+    "original-check.mjs": "98d509e28cf3ab66487150d7da9e26bdd9b7446aae6f3a172731e3cc03b43466",
+    "original-fixture.mjs": "59d4f592e5154fee68c0e55a3c1acc8508d3a45b9fd3da8f1e483caf39e0cd35",
+    "original-doc.md": "cfda48876f73d1caaf308d72b70349a4e11b98e340e6b75128ac5f6edcc50c7b"
+  }
+}

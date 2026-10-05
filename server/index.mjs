@@ -5,7 +5,7 @@ if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('PORT m
 const host = process.env.HOST ?? '127.0.0.1';
 if (!/^(?:[a-zA-Z0-9.-]+|::1|::)$/.test(host) || host.length > 253) throw new Error('HOST must be a hostname or IP address.');
 const app = createApp();
-app.listen(port, host, () => console.log(`Miloroute listening on port ${port}. Provider status: /api/health; deployment gates: /api/readiness.`));
+app.listen(port, host, () => console.log(`Miloroute listening on port ${port}. Liveness: /api/health; provider status: /api/providers; deployment gates: /api/readiness.`));
 let shuttingDown = false;
 for (const signal of ['SIGTERM', 'SIGINT']) process.on(signal, () => {
   if (shuttingDown) return; shuttingDown = true;

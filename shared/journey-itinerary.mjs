@@ -1,3 +1,4 @@
+import {assessStayDining} from './stay-dining.mjs';
 import { normalizeEnergyItinerary, normalizeEnergySearchItinerary, ENERGY_SEARCH_LIMITS } from './energy-itinerary.mjs';
 
 /** Independent joint expansion; energy-v1 optima cannot be safely post-filtered. */
@@ -52,6 +53,18 @@ function normalizeMealWindow(value) {
   } else if(earliestInstant!==null||latestInstant!==null)throw new TypeError('An unknown meal window cannot carry inferred clocks.');
   return {status:value.status,earliestInstant,latestInstant,minimumSeconds};
 }
+function normalizeDining(raw){
+ record(raw,['version','restStartInstant','events']);if(raw.version!==1)throw new TypeError('Unsupported dining timing.');
+ const restStartInstant=instant(raw.restStartInstant);if(restStartInstant===null)throw new TypeError('Review uninterrupted rest.');
+ const events=dense(raw.events,6).map(event=>{
+  record(event,['id','startInstant','endInstant','windowStartInstant','windowEndInstant','minimumSeconds','outboundSeconds','returnSeconds']);
+  if(typeof event.id!=='string'||!/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$/.test(event.id))throw new TypeError('Use stable dining IDs.');
+  const clocks=Object.fromEntries(['startInstant','endInstant','windowStartInstant','windowEndInstant'].map(key=>[key,instant(event[key])]));if(Object.values(clocks).some(value=>value===null))throw new TypeError('Review exact dining clocks.');
+  return {id:event.id,...clocks,minimumSeconds:integer(event.minimumSeconds,900,10800),outboundSeconds:integer(event.outboundSeconds,0,10800),returnSeconds:integer(event.returnSeconds,0,10800)};
+ });
+ if(!events.length||new Set(events.map(row=>row.id)).size!==events.length)throw new TypeError('Use unique dining events.');
+ return {version:1,restStartInstant,events};
+}
 function normalizeTiming(raw,candidates) {
   record(raw,['departureInstant','timeZone','initialContinuousDrivingSeconds','initialDailyDrivingSeconds','rules','stops','destinationWindow']);
   if(!ZONES.includes(raw.timeZone))throw new TypeError('Unsupported journey time zone.');
@@ -61,15 +74,18 @@ function normalizeTiming(raw,candidates) {
   const initialDailyDrivingSeconds=raw.initialDailyDrivingSeconds===null?null:integer(raw.initialDailyDrivingSeconds,0,MAX_SECONDS);
   if(initialContinuousDrivingSeconds!==null&&initialDailyDrivingSeconds!==null&&initialContinuousDrivingSeconds>initialDailyDrivingSeconds)throw new TypeError('Continuous driving cannot exceed the current driving day.');
   const rows=dense(raw.stops,8).map(row=>{
-    const hasMeal=Object.hasOwn(row??{},'mealWindow');
-    record(row,['stopId','kind','restSeconds','nextDepartureInstant','arrivalWindow','checkin','checkout','bookingPartyMatches',...(hasMeal?['mealWindow']:[])]);
+    const hasMeal=Object.hasOwn(row??{},'mealWindow'),hasDining=Object.hasOwn(row??{},'stayDining');
+    record(row,['stopId','kind','restSeconds','nextDepartureInstant','arrivalWindow','checkin','checkout','bookingPartyMatches',...(hasMeal?['mealWindow']:[]),...(hasDining?['stayDining']:[])]);
     if(typeof row.stopId!=='string'||!/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$/.test(row.stopId)||!['break','stay'].includes(row.kind)||![true,false,null].includes(row.bookingPartyMatches))throw new TypeError('Use a supported stop timing and party state.');
+    if(hasDining&&row.kind!=='stay')throw new TypeError('Dining belongs to a stay.');
     if(hasMeal&&row.kind!=='break')throw new TypeError('Only a break can carry a meal window.');
     const nextDepartureInstant=instant(row.nextDepartureInstant),checkin=date(row.checkin),checkout=date(row.checkout);
     if(row.kind==='break'&&(nextDepartureInstant!==null||checkin!==null||checkout!==null))throw new TypeError('A break cannot carry overnight departure or stay dates.');
     if(checkin!==null&&checkout!==null&&checkout<=checkin)throw new TypeError('Check-out must follow check-in.');
-    return {stopId:row.stopId,kind:row.kind,restSeconds:row.restSeconds===null?null:integer(row.restSeconds,0,MAX_SECONDS),nextDepartureInstant,arrivalWindow:normalizeWindow(row.arrivalWindow),checkin,checkout,bookingPartyMatches:row.bookingPartyMatches,...(hasMeal?{mealWindow:normalizeMealWindow(row.mealWindow)}:{})};
+    return {stopId:row.stopId,kind:row.kind,restSeconds:row.restSeconds===null?null:integer(row.restSeconds,0,MAX_SECONDS),nextDepartureInstant,arrivalWindow:normalizeWindow(row.arrivalWindow),checkin,checkout,bookingPartyMatches:row.bookingPartyMatches,...(hasMeal?{mealWindow:normalizeMealWindow(row.mealWindow)}:{}),...(hasDining?{stayDining:normalizeDining(row.stayDining)}:{})};
   });
+  const diningIds=rows.flatMap(row=>row.stayDining?.events.map(event=>event.id)??[]);
+  if(rows.length+diningIds.length>8||new Set([...rows.map(row=>row.stopId),...diningIds]).size!==rows.length+diningIds.length)throw new TypeError('Keep at most eight distinct physical visits.');
   const byId=new Map(rows.map(row=>[row.stopId,row]));
   if(byId.size!==rows.length)throw new TypeError('Timing stop IDs must be unique.');
   const orderedIds=(candidates[0]?.stops??[]).map(stop=>stop.id);
@@ -277,6 +293,8 @@ function optimizeJourneyModel(model,options,qualifyOffer) {
                 if(mealStart<Date.parse(row.mealWindow.earliestInstant)){reject('meal-before-window',candidate.id,stop.id,index);continue;}
                 if(completion>Date.parse(row.mealWindow.latestInstant)){reject('meal-after-window',candidate.id,stop.id,index);continue;}
               }
+              const dining=row.stayDining?assessStayDining({...row.stayDining,readyInstant:iso(mealStart),nextDepartureInstant:iso(row.next),restSeconds:row.restSeconds}):null;
+              if(dining&&dining.status!=='fits'){reject(dining.issues[0]??'stay-dining-unknown',candidate.id,stop.id,index);continue;}
               if(row.kind==='stay'&&completion>row.next){reject('stay-departure-before-completion',candidate.id,stop.id,index);continue;}
               const departure=row.kind==='stay'?row.next:completion;
               if(!withinHorizon(departure,candidate.id,stop.id,index))continue;
@@ -284,7 +302,7 @@ function optimizeJourneyModel(model,options,qualifyOffer) {
               const price=offer&&qualifyOffer?qualifiedPrice(qualifyOffer,{candidateId:candidate.id,stopId:stop.id,offer,timeZone:timing.timeZone,purchaseStartInstant:iso(purchaseStart)}):offer;
               const offerUnknown=price&&qualifyOffer?merge(price.costCents===null?[`${scope}/offer:${offer.id}/cost`]:[],price.unknownComponents.map(key=>`${scope}/offer:${offer.id}/${key}`)):originalUnknown;
               const action=offer?{stopId:stop.id,offerId:offer.id,purchaseMilliUnits:offer.purchaseMilliUnits,fromMilliUnits:label.energy,toMilliUnits:remaining,durationSeconds:purchaseSeconds,costCents:price.costCents,unknownComponents:offerUnknown,startInstant:iso(purchaseStart),endInstant:iso(purchaseStart+purchaseSeconds*1000),...(price.evSessionClock?{evSessionClock:price.evSessionClock}:{})}:null;
-              const timeline={stopId:stop.id,arrivalInstant:iso(label.instant),activityStartInstant:iso(entered.instant),departureInstant:iso(departure),restSeconds:row.restSeconds,purchaseSeconds,waitingSeconds:entered.waitSeconds+(departure-completion)/1000,arrivalContinuousDrivingSeconds:label.continuous,arrivalDailyDrivingSeconds:label.daily,continuousDrivingSeconds:continuous,dailyDrivingSeconds:daily,issues:merge(localIssues),...(row.mealWindow?{mealTiming:{status:'fits',startInstant:iso(mealStart),endInstant:iso(completion),timingOnly:true}}:{})};
+              const timeline={stopId:stop.id,arrivalInstant:iso(label.instant),activityStartInstant:iso(entered.instant),departureInstant:iso(departure),restSeconds:row.restSeconds,purchaseSeconds,waitingSeconds:entered.waitSeconds+(departure-completion)/1000-(dining?row.stayDining.events.reduce((sum,event)=>sum+(Date.parse(event.endInstant)-Date.parse(event.startInstant))/1000+event.outboundSeconds+event.returnSeconds,0):0),arrivalContinuousDrivingSeconds:label.continuous,arrivalDailyDrivingSeconds:label.daily,continuousDrivingSeconds:continuous,dailyDrivingSeconds:daily,issues:merge(localIssues),...(dining?{stayDining:dining}:{}),...(row.mealWindow?{mealTiming:{status:'fits',startInstant:iso(mealStart),endInstant:iso(completion),timingOnly:true}}:{})};
               keepExact(advanced,generated({...label,energy:remaining,cash:label.cash+stopCosts.cash+(price?.costCents??0),instant:departure,continuous,daily,unknown:merge(label.unknown,stopCosts.unknown,offerUnknown),unknownConstraints:merge(label.unknownConstraints,unknownConstraints),issues:merge(label.issues,localIssues),actions:action?[...label.actions,action]:label.actions,rows:[...label.rows,timeline]}));
             }
           }

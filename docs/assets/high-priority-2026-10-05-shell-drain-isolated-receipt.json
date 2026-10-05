@@ -1,0 +1,81 @@
+{
+  "status": "patch-ready-bounded-verification-passed",
+  "baselineSourceFiles": 3747,
+  "changedFiles": [
+    "public/sw.js",
+    "tests/shell-coherence.test.mjs"
+  ],
+  "baselineHashes": {
+    "public/sw.js": "449ad2eee42051c282b96e28277ea2cd121ffb3f4200bf0cbc6d523a060789d7",
+    "tests/shell-coherence.test.mjs": "2414b4256705bf539c8c940aa03b7c2fca4738d4b196c556c3b212caf02ede8a"
+  },
+  "candidateHashes": {
+    "public/sw.js": "85d9bbd5eaf5892e073522adb427725f910346f9bd4cacdb3f3cf66aeaa8990e",
+    "tests/shell-coherence.test.mjs": "5182846810291eead8f0a08d100130b858df19e7286b8d05fb857340397f246b"
+  },
+  "patch": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/high-priority-shell-install/evidence/shell-install-drain.patch",
+  "patchSha256": "d4517710acc0d89d2c9ececeaf273bc464d7db5325f0c31ce565033b9feb9560",
+  "causalEvidence": "Deterministic held sibling fetch and held sibling Cache.put regressions each fail on old Promise.all: failed candidate deletion occurs while writer remains pending. New allSettled waits for both physical operations before rethrowing original failure and deleting candidate. This reproduces a concrete ordering defect; canonical prior C-cache witness alone cannot establish its exact browser operation sequence.",
+  "red": {
+    "exit": 1,
+    "pass": 15,
+    "fail": 2,
+    "file": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/high-priority-shell-install/evidence/units-red.log"
+  },
+  "green": {
+    "exit": 0,
+    "pass": 62,
+    "fail": 0,
+    "file": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/high-priority-shell-install/evidence/focused-units.log"
+  },
+  "browser": {
+    "shell-coherence": {
+      "file": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/high-priority-shell-install/evidence/shell-coherence/shell-coherence-browser-report.json",
+      "sha256": "fa57835812615ff4bdc24f6b43e56689b965358f6b688d01e4e79e9df1569757",
+      "status": "pass",
+      "groups": 12,
+      "sourceParity": true,
+      "errors": [],
+      "browser": null
+    },
+    "installed-repair": {
+      "file": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/high-priority-shell-install/evidence/installed-repair/installed-repair-browser-report.json",
+      "sha256": "e536e67a7106df376fca4e353a56543012d51632911ea55edd9bb98ab18e1038",
+      "status": "pass",
+      "groups": 22,
+      "sourceParity": true,
+      "errors": [],
+      "browser": null
+    },
+    "app-updates": {
+      "file": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/high-priority-shell-install/evidence/app-updates-full-chrome/app-updates-verification.json",
+      "sha256": "4df88ced90c4ab15b91ab344f4655ffdadff3fc5a81bed049a64d02515255665",
+      "status": "passed",
+      "groups": 10,
+      "sourceParity": true,
+      "errors": [],
+      "browser": {
+        "version": "154.0.8037.95",
+        "executable": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+      }
+    }
+  },
+  "typecheck": {
+    "exit": 0,
+    "projects": [
+      "jsconfig.json",
+      "jsconfig.sw.json"
+    ],
+    "file": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/high-priority-shell-install/evidence/typecheck.log"
+  },
+  "lint": {
+    "exit": 0,
+    "files": 537,
+    "file": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/high-priority-shell-install/evidence/lint.log"
+  },
+  "preservedFailure": {
+    "file": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/high-priority-shell-install/evidence/app-updates/app-updates-failure.json",
+    "reason": "Bundled Chromium native BFCache stage explicitly reports BackForwardCacheDisabledForDelegate. Same unchanged helper passed all10 groups with approved full Chrome154.0.8037.95."
+  },
+  "scope": "Isolated current-root copy, owned two-path patch only. Active-cache reinstall guard and natural activation unchanged. No generated identity, release manifests, supplier calls, device actions or full gate. Parent owns integration/generated shell/final gate."
+}

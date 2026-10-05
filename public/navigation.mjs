@@ -69,3 +69,10 @@ export function navigationShareText(handoffs,partLabel='Part') {
   if(text.length>NAVIGATION_SHARE_LIMIT)throw new RangeError('The itinerary is too long to share together. Use the individual map segments.');
   return text;
 }
+
+/** Separate hotel → restaurant → hotel walking links. Car waypoints stay unchanged. */
+export function buildDiningWalkingHandoffs(hostPoint,restaurantPoint){
+ const origin=normalize(hostPoint),destination=normalize(restaurantPoint);
+ const links=(from,to)=>{const g=new URL(google(from,to));g.searchParams.set('travelmode','walking');const a=new URL(apple(from,to));a.searchParams.set('dirflg','w');return {google:bounded(g),apple:bounded(a)};};
+ return {outbound:links(origin,destination),return:links(destination,origin),recalculated:true,mode:'walking'};
+}

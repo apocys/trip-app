@@ -1,0 +1,115 @@
+{
+  "status": "pass",
+  "scope": "TEST ONLY actual served six-window basic Apply/Save with synthetic suppliers, real Overpass adapter and private registries; no providers/GPS/booking/native/deployment",
+  "checks": [
+    {
+      "name": "Actual two-night intake has six dated meal obligations",
+      "result": "pass",
+      "evidence": "27-hour synthetic road, three nine-hour driving days, explicit dated departures and lunch+dinner; ordinary basic planner, no energy session invented."
+    },
+    {
+      "name": "EN390 and FR320 declaration Fix restores Generate without hidden work",
+      "result": "pass",
+      "evidence": "One primary Fix focuses the missing nationality; selection retains focus, restores visible enabled Generate and retires the correction, with manual exploration reachable and no requests."
+    },
+    {
+      "name": "Actual Generate stops at composition admission denial before any meal request",
+      "result": "pass",
+      "evidence": "One intercepted actual admission request, zero meal batches/physical restaurant attempts/drafts/added stops; EN390/FR320 expose one primary Retry with Generate hidden+disabled and manual exploration secondary. Declared nights and meal choices stay available without automatic work."
+    },
+    {
+      "name": "Complete original-road admission is pure and precedes actual meal work",
+      "result": "pass",
+      "evidence": "Initial and immediate pre-discovery snapshots each retain all six windows/eighteen samples/original road expiry, return no authority or reservation, and share the actual family operation."
+    },
+    {
+      "name": "Deliberate Retry reuses the exact retained hotel sources without refresh or renewed clocks",
+      "result": "pass",
+      "evidence": "The visible Retry action resumes Generate, keeps both original hotel tokens/fetchedAt/expiry and original family expiry with less remaining time, makes no second hotel lookup and completes a reviewed dated meal draft."
+    },
+    {
+      "name": "One actual adapter fetch covers all six windows and eighteen samples",
+      "result": "pass",
+      "evidence": "Real restaurant queryMany parses eighteen count-framed groups; complete private window/area DTOs remain intact, no per-window HTTP fallback or source omission."
+    },
+    {
+      "name": "Qualified dated duration stays explicit beside incomplete costs and energy",
+      "result": "pass",
+      "evidence": "EN390/FR320 show58h30 planned duration, distinct from27h driving; both overnight departures and six meals remain while costs/energy/feasibility stay incomplete."
+    },
+    {
+      "name": "Strict assessment retains all eight stops before deliberate Apply",
+      "result": "pass",
+      "evidence": "Six planned meal intents and two sourced stays retain order, source clocks and explicit location review; all meals qualify before application."
+    },
+    {
+      "name": "Actual Apply and Save preserve complete meals without transport authority",
+      "result": "pass",
+      "evidence": "Eight unique ordered stops and six dated meal intents survive the real collectors and local Save; no attempt nonce or operation token persisted."
+    }
+  ],
+  "errors": [],
+  "gps": 0,
+  "sourceHashes": {
+    "scripts/meal-batch-browser-check.mjs": "04e9732ca10fcb76e7ab67e794ef73c59c2559e131a013cf26c9f4addaa7e6b9",
+    "scripts/fixtures/trip-source-preparation-e2e.mjs": "bcd76ffc088293378f8d7b1b4479a5d53afecac305c69f7d9e44cb919472f0a1",
+    "public/app.js": "f9d3c1554dea7b4940868385cf8176415c8400c2a9f4880f7229c8ecc248d5be",
+    "public/sw.js": "85d9bbd5eaf5892e073522adb427725f910346f9bd4cacdb3f3cf66aeaa8990e",
+    "public/easy-trip-drafts.mjs": "94af1f06d49a25a00d23398aa4dd3a6b6d76de80a326cb46f5e9a826a4ce80c6",
+    "public/easy-hotel-drafts.mjs": "68353de1a67512898521a9f1b8bf9ef6bdafa442afef7719ab7308d87d07a781",
+    "public/easy-joint-drafts.mjs": "fbfd9cbd851683c162ba149a67fe1d0387479293aacb5ce64b4650cf4f04f5a3",
+    "public/trip-source-preparation-ui.mjs": "74bd5e4e7f539a60801dae53fc107b1a9f4216060e2d042362b9a0345230260b",
+    "public/trip-source-preparation-i18n.mjs": "a0601f7ddd6e6bc7a1dad0e282ebc668395f4c79b3960f69340415984513d827",
+    "public/styles.css": "590cc2c34e48659cd4a3fe0bc91b53bce9c31e878e742986afa51d57db22d237",
+    "public/trip-source-preparation.css": "a57be580a18950fc937960e0a2cb002041fd9d8ec1fccb8a60bea72a129f1bd6",
+    "public/planning-operation-request.mjs": "e76b07643fb9a5cfb3bdc80a55f9c369db8fe8dd79f2910d7eca9b3ac01ed27f",
+    "public/meal-source-preparation.mjs": "0256e419e927817b003b7a7ffea4b2d39dbb6c43d7bf7977246d4f64cdfb9fd0",
+    "public/trip-meals.mjs": "fcd62161d980a33ea36e609a1c0a7273ef16b862fd8aa847793524ef11d9c558",
+    "public/trip-schedule.mjs": "a6b917802ecf9846823a714b6f10e5113f57b4b5b37cd5758d3d7d715946120b",
+    "public/itinerary-comparison-ui.mjs": "abf43306518402b4a6fe5ea0228aea861c8c315776bca4d653ae9ed5671856f9",
+    "server/app.mjs": "59ef3d0ee486ecc1924ec34086c271c4eacdb0d0d9fe4b1e14a04be8c690fc83",
+    "server/planning-operations.mjs": "4df06734f9ebeefeaba7bf37c278fc578c9dc30fd6267534057d0b33c58bd555",
+    "server/live-trip.mjs": "fb7629fca2a337e334a3a52a0b443c08ee58d35874f60fbd435857043f521aec",
+    "server/meal-corridor.mjs": "71a8cd4b9551b0e61ddb825b229809ecad5b45438573523b1d9d29ae42127358",
+    "server/meal-timetable.mjs": "445048ca8db7ca615b3b258419cd89353aa815b7f99b77dffbc2816b8528368c",
+    "server/meal-road-search.mjs": "cb8fd037a0e53b0dd385c0e39f8f4e269b3d26cb5fa70ec370f7c2e0a1828331",
+    "server/restaurants.mjs": "5d25edf1e79f395aa7dde917ead1b2923bf99b2d33c41d90072619a67e927838",
+    "server/provider-budget.mjs": "fd49193551d5f4ded39c311933a9dad08259b6dadc7588825e81e0afee2ae2af",
+    "server/itinerary-comparison.mjs": "df99fb919a55e8b1dfb730f5f039d7fdf5cfbd122e2148dcf527fa328b156b0f"
+  },
+  "verifiedSourceHashes": {
+    "scripts/meal-batch-browser-check.mjs": "04e9732ca10fcb76e7ab67e794ef73c59c2559e131a013cf26c9f4addaa7e6b9",
+    "scripts/fixtures/trip-source-preparation-e2e.mjs": "bcd76ffc088293378f8d7b1b4479a5d53afecac305c69f7d9e44cb919472f0a1",
+    "public/app.js": "f9d3c1554dea7b4940868385cf8176415c8400c2a9f4880f7229c8ecc248d5be",
+    "public/sw.js": "85d9bbd5eaf5892e073522adb427725f910346f9bd4cacdb3f3cf66aeaa8990e",
+    "public/easy-trip-drafts.mjs": "94af1f06d49a25a00d23398aa4dd3a6b6d76de80a326cb46f5e9a826a4ce80c6",
+    "public/easy-hotel-drafts.mjs": "68353de1a67512898521a9f1b8bf9ef6bdafa442afef7719ab7308d87d07a781",
+    "public/easy-joint-drafts.mjs": "fbfd9cbd851683c162ba149a67fe1d0387479293aacb5ce64b4650cf4f04f5a3",
+    "public/trip-source-preparation-ui.mjs": "74bd5e4e7f539a60801dae53fc107b1a9f4216060e2d042362b9a0345230260b",
+    "public/trip-source-preparation-i18n.mjs": "a0601f7ddd6e6bc7a1dad0e282ebc668395f4c79b3960f69340415984513d827",
+    "public/styles.css": "590cc2c34e48659cd4a3fe0bc91b53bce9c31e878e742986afa51d57db22d237",
+    "public/trip-source-preparation.css": "a57be580a18950fc937960e0a2cb002041fd9d8ec1fccb8a60bea72a129f1bd6",
+    "public/planning-operation-request.mjs": "e76b07643fb9a5cfb3bdc80a55f9c369db8fe8dd79f2910d7eca9b3ac01ed27f",
+    "public/meal-source-preparation.mjs": "0256e419e927817b003b7a7ffea4b2d39dbb6c43d7bf7977246d4f64cdfb9fd0",
+    "public/trip-meals.mjs": "fcd62161d980a33ea36e609a1c0a7273ef16b862fd8aa847793524ef11d9c558",
+    "public/trip-schedule.mjs": "a6b917802ecf9846823a714b6f10e5113f57b4b5b37cd5758d3d7d715946120b",
+    "public/itinerary-comparison-ui.mjs": "abf43306518402b4a6fe5ea0228aea861c8c315776bca4d653ae9ed5671856f9",
+    "server/app.mjs": "59ef3d0ee486ecc1924ec34086c271c4eacdb0d0d9fe4b1e14a04be8c690fc83",
+    "server/planning-operations.mjs": "4df06734f9ebeefeaba7bf37c278fc578c9dc30fd6267534057d0b33c58bd555",
+    "server/live-trip.mjs": "fb7629fca2a337e334a3a52a0b443c08ee58d35874f60fbd435857043f521aec",
+    "server/meal-corridor.mjs": "71a8cd4b9551b0e61ddb825b229809ecad5b45438573523b1d9d29ae42127358",
+    "server/meal-timetable.mjs": "445048ca8db7ca615b3b258419cd89353aa815b7f99b77dffbc2816b8528368c",
+    "server/meal-road-search.mjs": "cb8fd037a0e53b0dd385c0e39f8f4e269b3d26cb5fa70ec370f7c2e0a1828331",
+    "server/restaurants.mjs": "5d25edf1e79f395aa7dde917ead1b2923bf99b2d33c41d90072619a67e927838",
+    "server/provider-budget.mjs": "fd49193551d5f4ded39c311933a9dad08259b6dadc7588825e81e0afee2ae2af",
+    "server/itinerary-comparison.mjs": "df99fb919a55e8b1dfb730f5f039d7fdf5cfbd122e2148dcf527fa328b156b0f"
+  },
+  "counts": {
+    "windows": 6,
+    "areas": 18,
+    "supplierAttempts": 1,
+    "cacheHits": 0
+  },
+  "upstreamAttempts": 1,
+  "limitation": "Diagnostic only; full frozen43-suite acceptance remains required. Original meal windows/10:30 next departures/58h30/eightstops/18samples/privateclock and Retry assertions unchanged. Explicit activity0/rest480/walking10+10/rest22/lunch13/dinner17 declarations added only to actual intake."
+}

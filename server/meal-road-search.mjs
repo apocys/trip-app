@@ -1,3 +1,5 @@
+import {restaurantBreakCandidate} from '../public/restaurant-search.mjs';
+import {normalizeTripMeals,mealIntentFromArea,tripPhysicalVisitCount} from '../public/trip-meals.mjs';
 import {TICKET_LIMITS,checkTicketPublication} from './ticket-capacity.mjs';
 import {checkRequest,PlanningLimitError} from './request-lifetime.mjs';
 import {randomBytes} from 'node:crypto';
@@ -92,7 +94,7 @@ export function createMealRoadSearchService({getRouteEntry,provider,now=()=>Date
   const snapshot={historical:false,origin:bound.request.origin,destination:bound.request.destination,stops:context.stops,selectedRouteId:raw.routeId,result:{...bound.entry.result,quoteToken:raw.quoteToken,quoteExpiresAt:base.expiresAt}};
   const preview=getMealPreparationContext({snapshot,departureDate:context.departureDate,schedule:context.schedule,mealPreferences:context.mealPreferences,foodPreferences:[],meals:raw.meals,radiusMeters:raw.radiusMeters},{now:now()});
   if(!['supported','fulfilled','no-meals'].includes(preview.status)||preview.existingNeedsReview||preview.timingIssues.length||preview.windows.some(row=>row.issues.length))fail();
-  if(context.stops.length+preview.queryCount>8)throw new PlanningLimitError('PLANNING_ALLOWANCE',429,'This trip needs more than the supported eight stops.');
+  if(tripPhysicalVisitCount(preview.meals,context.stops)+preview.queryCount>8)throw new PlanningLimitError('PLANNING_ALLOWANCE',429,'This trip needs more than the supported eight stops.');
   const windows=preview.windows.filter(row=>row.willQuery).map(row=>({windowId:row.window.id,...deriveMealRoadAreas(bound.selected,context,row.window.id)}));
   if(windows.some(row=>row.status!=='ready'))fail();
   return {bound,base,windows,radiusMeters:raw.radiusMeters};
@@ -143,6 +145,23 @@ export function createMealRoadSearchService({getRouteEntry,provider,now=()=>Date
   }
   return candidates;
  }
+ /** Exact original area/listing and private principal ownership, with no renewal. */
+ function qualifyStayDining(handle,input,stops){
+  handle.check();let meals;try{meals=normalizeTripMeals(input,stops);}catch{fail();}let expiry=Infinity;
+  for(const host of meals.stayDining??[]){
+   for(const event of host.events){
+    const stored=areas.get(event.source.areaToken),listing=stored?.listing;
+    if(!stored||!listing||!stored.owner||stored.owner.principal!==handle.principal||!same(stored.owner.root,handle.root)||stored.expiresAt<=now()||Date.parse(listing.expiresAt)<=now())fail();
+    handle.assertRoad(stored.road);
+    const area=stored.area;
+    if(area.planningBasis!=='hotel-stay-proximity'||area.hostStopId!==host.hostStopId||!same(area.hostPoint,host.hostPoint)||area.checkin!==host.checkin||area.checkout!==host.checkout||!same(mealIntentFromArea(area),event.intent))fail();
+    const candidate=listing.candidates.find(row=>row.id===event.source.venueId&&same([row.osm.type,row.osm.id],JSON.parse(event.source.providerIdentity)));
+    const place=candidate?restaurantBreakCandidate(candidate):null;if(!place||!same(place.point,event.point)||Object.hasOwn(event.source,'phone')&&event.source.phone!==place.phone||Object.hasOwn(event.source,'sourceUrl')&&event.source.sourceUrl!==place.sourceUrl)fail();
+    expiry=Math.min(expiry,stored.expiresAt,Date.parse(listing.expiresAt));
+   }
+  }
+  handle.check();return {meals,expiresAt:Number.isFinite(expiry)?new Date(expiry).toISOString():null};
+ }
  async function searchMany(selectors,options={}){
   checkRequest(options);
   if(!Array.isArray(selectors)||selectors.length<1||selectors.length>18||typeof provider.queryMany!=='function')fail();
@@ -161,7 +180,7 @@ export function createMealRoadSearchService({getRouteEntry,provider,now=()=>Date
   const checkpoint=()=>{checkRequest(options);if(!bound.current()||stored.expiresAt<=now())throw new RequestError('The road preview expired during the meal search.',[],'INVALID_PROVIDER_REQUEST');};
   let result;try{result=await provider.query({coordinates:stored.area.point.coordinates.slice(),radiusMeters:raw.radiusMeters},{...options,signal:options.signal,check:checkpoint});}catch(error){if(error instanceof PlanningLimitError)throw error;checkRequest(options);if(bound.current()&&stored.expiresAt>now())throw error;result={};}
   checkRequest(options);
-  return sourceResult(raw,stored,bound,result);
+  const response=sourceResult(raw,stored,bound,result);if(['ready','no-data'].includes(response.status))rememberSources([raw],[response],options);return response;
  }
- return {area,search,corridorAreas,areaWorkHint,prepareCorridors,admitCorridors,issueCorridors,searchMany,rememberSources,resolvePoints};
+ return {area,search,corridorAreas,areaWorkHint,prepareCorridors,admitCorridors,issueCorridors,searchMany,rememberSources,resolvePoints,qualifyStayDining};
 }

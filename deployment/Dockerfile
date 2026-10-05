@@ -6,7 +6,7 @@ COPY --chown=node:node package.json ./
 COPY --chown=node:node public ./public
 COPY --chown=node:node shared ./shared
 COPY --chown=node:node server ./server
-COPY --chown=node:node scripts/init-provider-budget.mjs scripts/provider-preflight.mjs ./scripts/
+COPY --chown=node:node scripts/init-provider-budget.mjs scripts/provider-preflight.mjs scripts/init-google-venue-admissions.mjs ./scripts/
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=4173
 USER node
 EXPOSE 4173

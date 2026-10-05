@@ -4,7 +4,7 @@ import {freshMemoryRoad} from './locations.mjs';
 import {mealRoadContext,mealCorridorReplyValid} from './meal-road-search.mjs';
 import {normalizeMealRoadContext,deriveMealRoadAreas} from './meal-road-position.mjs';
 import {assessMealAgenda} from './meal-agenda.mjs';
-import {emptyTripMeals,normalizeTripMeals,assessTripMeals} from './trip-meals.mjs';
+import {emptyTripMeals,normalizeTripMeals,assessTripMeals,tripPhysicalVisitCount} from './trip-meals.mjs';
 import {angle,vector,R} from '../shared/road-sphere.mjs';
 
 // Per complete dated agenda and per bounded Easy candidate composition.
@@ -122,7 +122,7 @@ export function getMealPreparationContext(input,{now=Date.now(),online=true}={})
  else if(suggest.length&&suggest.every(row=>row.status==='fulfilled')){status='fulfilled';reason=existingNeedsReview?'existing-needs-review':'fulfilled';}
  else if(suggest.some(row=>row.status==='unknown')||active&&(!['estimated','partial'].includes(agenda.status)||agenda.status==='partial')){status='timing-needed';reason='timing-needed';}
  else{status='no-meals';reason='no-meals';}
- return clone({...result,status,reason,agendaStatus:agenda.status,timingIssues,windows,queryCount:queries,existingMeals:existing,existingNeedsReview,meals,contextIdentity:bound.identity});
+ return clone({...result,status,reason,agendaStatus:agenda.status,timeZone:agenda.timeZone,minimumMinutes:context.mealPreferences.minimumMinutes,timingIssues,windows,queryCount:queries,existingMeals:existing,existingNeedsReview,meals,contextIdentity:bound.identity});
 }
 
 /** Check every actual initial/revised branch before meal discovery. This is
@@ -142,7 +142,7 @@ export async function admitMealSourceBranches(inputs,{admitBranches,signal,isCur
  for(const input of captured){
   const time=guard(),preview=getMealPreparationContext(input,{now:time});
   if(!['supported','fulfilled','no-meals'].includes(preview.status)||preview.existingNeedsReview||preview.timingIssues.length||preview.windows.some(row=>row.issues.length||row.status==='unknown'||row.status==='not-searched'))fail('meal-policy');
-  if(input.snapshot.stops.length+preview.queryCount>8)fail('limit');
+  if(tripPhysicalVisitCount(preview.meals,input.snapshot.stops)+preview.queryCount>8)fail('limit');
   deadlines.push(preview.expiry);guard();
   const context=mealRoadContext(input.snapshot,{departureDate:input.departureDate,schedule:input.schedule,mealPreferences:input.mealPreferences,foodPreferences:input.foodPreferences,now:time});if(!context)fail('source');
   const windowIds=preview.windows.filter(row=>row.willQuery).map(row=>row.window.id),derived=windowIds.map(windowId=>deriveMealRoadAreas(context.selected,context.requestBase.context,windowId));if(derived.some(row=>row.status!=='ready'))fail('meal-policy');

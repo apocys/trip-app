@@ -73,6 +73,10 @@ export function assessMealAgenda(route, stops, schedule, {departureDate,preferen
       if (end>start) intervals.push({kind:'road',legIndex:index,start,end});
     }
     const stop=normalized[index],timing=timings.stops[index];
+    if(stop?.kind==='stay'&&row.arrivalInstant!==null&&row.departureInstant!==null&&row.issues.length===0){
+      const start=Date.parse(row.activityStartInstant??row.arrivalInstant)+(timing.activitySeconds??0)*1000,end=Date.parse(row.departureInstant);
+      if(end>start)intervals.push({kind:'stay',stopId:stop.id,start,end});
+    }
     if (stop?.kind==='break' && row.arrivalInstant!==null && row.departureInstant!==null && row.issues.length===0 && timing.breakMinutes>0) {
       // Energy activity is sequential and unavailable to the meal: the declared
       // break is the final interval before departure, not the full stop dwell.
@@ -83,7 +87,7 @@ export function assessMealAgenda(route, stops, schedule, {departureDate,preferen
   result.status=timetable.status;
   if (!intervals.length || MEALS.every(meal=>prefs[meal].mode==='skip')) return result;
   const formatter=new Intl.DateTimeFormat('en-GB-u-ca-gregory-nu-latn',{timeZone:timetable.timeZone,year:'numeric',month:'2-digit',day:'2-digit'});
-  // Enumerate active dates per known interval. Hotel gaps never enter this loop.
+  // Enumerate road, break and retained hotel dwell with the same dated obligations.
   // Bound dates before local-clock resolution, including for a year-long leg.
   const dates=new Set();
   for (const interval of intervals) {
@@ -108,7 +112,7 @@ export function assessMealAgenda(route, stops, schedule, {departureDate,preferen
         const shared=overlap(start,end,interval);
         if (!shared) continue;
         if (interval.kind==='road') roadLegIndices.push(interval.legIndex);
-        else stopOptions.push({stopId:interval.stopId,kind:'break',startInstant:instant(interval.start),endInstant:instant(interval.end),overlapStartInstant:instant(shared.start),overlapEndInstant:instant(shared.end),overlapSeconds:(shared.end-shared.start)/1000,meetsMinimum:shared.end-shared.start>=prefs.minimumMinutes*60000,timingOnly:true,foodAvailability:'unknown'});
+        else stopOptions.push({stopId:interval.stopId,kind:interval.kind,startInstant:instant(interval.start),endInstant:instant(interval.end),overlapStartInstant:instant(shared.start),overlapEndInstant:instant(shared.end),overlapSeconds:(shared.end-shared.start)/1000,meetsMinimum:shared.end-shared.start>=prefs.minimumMinutes*60000,timingOnly:true,foodAvailability:'unknown'});
       }
       if (!roadLegIndices.length && !stopOptions.length) continue;
       stopOptions.sort((a,b)=>b.overlapSeconds-a.overlapSeconds||a.overlapStartInstant.localeCompare(b.overlapStartInstant)||a.stopId.localeCompare(b.stopId));

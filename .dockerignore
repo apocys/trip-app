@@ -11,8 +11,11 @@ scripts
 scripts/*
 !scripts/init-provider-budget.mjs
 !scripts/provider-preflight.mjs
+!scripts/init-google-venue-admissions.mjs
 node_modules
 deployment/state
+deployment/budget-state
+deployment/provider-state
 .DS_Store
 **/.env
 deployment/osrm-data

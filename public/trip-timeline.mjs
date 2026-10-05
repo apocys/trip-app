@@ -2,7 +2,7 @@ import {freshMemoryRoad,validPoint} from './locations.mjs';
 import {assessDrivingStretches} from './driving-stretches.mjs';
 import {normalizeTripStops} from './trip-stops.mjs';
 import {normalizeTripSchedule,assessTripSchedule,normalizeAssessedTripSchedule,tripRoadTimingBasis} from './trip-schedule.mjs';
-import {normalizeTripMeals,emptyTripMeals} from './trip-meals.mjs';
+import {normalizeTripMeals,emptyTripMeals,stayDiningTiming} from './trip-meals.mjs';
 
 export function timelineLocalDate(instant,timeZone){
  if(!instant||!Number.isFinite(Date.parse(instant)))return null;
@@ -36,6 +36,7 @@ export function projectTripTimeline({snapshot,stops,schedule,assessment=null,mea
   const energy=energyRows.length===1?energyRows[0]:null;
   const energyKind=energy?.pointIdentity===JSON.stringify(stop.point)&&energy.stopKind===stop.kind&&energy.required===true&&energy.offers?.length===1&&['ev','petrol','diesel','hybrid'].includes(vehicleKind)?vehicleKind==='ev'?'charging':'fuel':null;
   append({type:'stop',key:`stop:${stop.id}`,stopId:stop.id,label:stop.point.label,kind:stop.kind,meal,energyKind,reservation:stop.reservation,checkin:stop.checkin,checkout:stop.checkout,instant:clock?.arrivalInstant??null,departureInstant:clock?.departureInstant??null,activityStartInstant:clock?.activityStartInstant??null,waitingSeconds:clock?.waitingSeconds??0,breakMinutes:timing.breakMinutes,activitySeconds:timing.activitySeconds??null});
+  const dining=notes.stayDining?.find(host=>host.hostStopId===stop.id);if(dining){const projected=stayDiningTiming(dining);for(const event of dining.events){const time=projected.events.find(row=>row.id===event.id);append({type:'dining',key:'dining:'+event.id,hostStopId:stop.id,label:event.point.label,meal:event.intent.meal,instant:time.startInstant,endInstant:time.endInstant,hostPoint:dining.hostPoint,point:event.point,outboundMinutes:event.outboundMinutes,returnMinutes:event.returnMinutes,phone:event.source.phone??null,sourceUrl:event.source.sourceUrl??null});}}
   previous=clock?.departureInstant??null;
   if(stop.kind==='stay'&&previous&&timelineLocalDate(previous,timeZone)!==timelineLocalDate(clock.arrivalInstant,timeZone))append({type:'resume',key:`resume:${stop.id}`,stopId:stop.id,label:stop.point.label,instant:previous});
  }

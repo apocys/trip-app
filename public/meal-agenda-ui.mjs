@@ -1,10 +1,11 @@
+import {buildDiningWalkingHandoffs} from './navigation.mjs';
 import {icon} from './icons.mjs';
 import {humanPlaceLabel} from './map.mjs';
 import {freshMemoryRoad} from './locations.mjs';
 import {googleReviewSearchLink} from './google-reviews.mjs';
 import {defaultMealPreferences,normalizeMealPreferences,assessMealAgenda} from './meal-agenda.mjs';
 import {mealAgendaMessages} from './meal-agenda-i18n.mjs';
-import {emptyTripMeals,mealsForStops,assessTripMeals} from './trip-meals.mjs';
+import {emptyTripMeals,mealsForStops,assessTripMeals,tripMealCount} from './trip-meals.mjs';
 
 const escape=value=>String(value??'').replace(/[&<>"']/g,character=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
 const modes=['suggest','packed','skip'];
@@ -35,13 +36,14 @@ export function createMealAgenda({container,getLanguage,getFoodPreferences=()=>[
  }
  function plannedAssessment(){
   let notes;try{notes=mealsForStops(context?.meals??emptyTripMeals(),context?.stops??[]);}catch{return {rows:[]};}
-  if(!notes.meals.length)return {rows:[]};
+  if(!tripMealCount(notes))return {rows:[]};
   const route=fresh()?context.snapshot.result.routes.find(row=>row.id===context.snapshot.selectedRouteId):null;
   return assessTripMeals(route,context.stops,context.settings,notes,{departureDate:context.departureDate,assessment:fresh()?context.assessment??null:null});
  }
  function plannedMarkup(rows,result){
   if(!rows.length)return '';
-  return `<div class="meal-windows" data-meal-planned-list>${rows.map(row=>{const stop=context.stops.find(item=>item.id===row.stopId),intent=row.intent,status=fresh()?row.status:'unknown';
+  return `<div class="meal-windows" data-meal-planned-list>${rows.map(row=>{const host=context.meals?.stayDining?.find(host=>host.hostStopId===row.hostStopId),event=host?.events.find(event=>event.id===row.stopId),stop=context.stops.find(item=>item.id===row.stopId),intent=row.intent,status=fresh()?row.status:'unknown';
+   if(host&&event){const links=buildDiningWalkingHandoffs(host.hostPoint,event.point),fr=language()==='fr';return `<article class="meal-stop" data-meal-planned="${escape(event.id)}"><span class="meal-stop-badge">${icon('food')}${escape(t(intent.meal))} · ${escape(date(intent.localDate))}</span><strong>${escape(humanPlaceLabel(event.point.label,t('browse')))}</strong><span class="meal-stop-time">${escape(event.mealStartLocal.replace('T',' · '))} · ${escape(intent.timeZone)}</span><span class="meal-note" data-meal-planned-status="${escape(event.id)}" data-status="${escape(status)}">${escape(t('selected-'+status))}</span><p class="meal-note">${fr?'Votre estimation de marche':'Your walking estimate'} · ${event.outboundMinutes} + ${event.returnMinutes} min · ${fr?'Accès et horaires à confirmer':'Access and hours unconfirmed'}</p><div class="meal-actions"><a href="${escape(links.outbound.google)}" target="_blank" rel="noopener noreferrer">${icon('external')}${fr?'Aller à pied au restaurant':'Walk to restaurant'}</a><a href="${escape(links.return.google)}" target="_blank" rel="noopener noreferrer">${icon('external')}${fr?'Retour à pied à l’hôtel':'Walk back to hotel'}</a>${event.source.phone?`<a href="tel:${escape(event.source.phone)}">${icon('phone')}${fr?'Appeler':'Call'}</a>`:''}${event.source.sourceUrl?`<a href="${escape(event.source.sourceUrl)}" target="_blank" rel="noopener noreferrer">${icon('external')}${fr?'Source':'Source'}</a>`:''}</div></article>`;}if(!stop)return '';
    const mealClock=instant=>instant?new Intl.DateTimeFormat(language()==='fr'?'fr-FR':'en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:intent.timeZone}).format(new Date(instant)):t('selectedUnknown');
    const window=result?.windows.find(window=>window.id===`${intent.localDate}:${intent.meal}`&&window.mode==='suggest'&&window.roadLegIndices.length);
    return `<article class="meal-stop ${status==='fits'?'meal-stop--recommended':''}" data-meal-planned="${escape(row.stopId)}"><span class="meal-stop-badge">${icon('food')}${escape(t(intent.meal))} · ${escape(date(intent.localDate))}</span><strong>${escape(humanPlaceLabel(stop.point.label,t('browse')))}</strong><span class="meal-stop-time">${icon('clock')}${escape(intent.start)}–${escape(intent.end)} · ${escape(intent.timeZone)}</span><span class="meal-note" data-meal-planned-status="${escape(row.stopId)}" data-status="${escape(status)}">${icon(status==='fits'?'check':'info')}${escape(t('selected-'+status))}</span>${fresh()&&row.startInstant?`<span class="meal-stop-time" data-meal-actual>${escape(mealClock(row.startInstant))} → ${escape(mealClock(row.endInstant))}</span>`:''}<div class="meal-actions"><button type="button" data-meal-edit-stop="${escape(row.stopId)}">${icon('clock')}${escape(t('editPause'))}</button><button type="button" data-meal-map="${escape(row.stopId)}" ${fresh()?'':'disabled'}>${icon('pin')}${escape(t('map'))}</button>${window?`<button type="button" data-meal-explore="${escape(window.id)}">${icon('search')}${escape(t('mealAlternatives'))}</button>`:''}</div><p class="meal-note">${escape(t('selectedScope'))}</p></article>`;

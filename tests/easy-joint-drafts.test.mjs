@@ -1,3 +1,4 @@
+import {qualifiedReviewEnergy} from '../server/planning-review-energy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {prepareEasyJointDrafts,bindEasyJointAssessment,easyJointComparisonGroups,bindEasyJointAssessments} from '../public/easy-joint-drafts.mjs';
@@ -233,7 +234,7 @@ async function addFreshFuel(f){
  f.input.sourceInput=sourceInput;f.prepared.fuelDeclaration={fuelGrade:'E10',compatible:true,serviceMinutes:7,breakMinutes:20,extraCost:''};f.prepared.expiry=Math.min(f.prepared.stays.expiry,f.prepared.energy.expiry);f.deps.planFuelPurchases=request=>f.api.fuelPurchasePlan(request);return f;
 }
 test('fresh joint hotel and fuel pairs finalize private purchases before complete assessment',async t=>{
- const f=await addFreshFuel(await freshJointFixture(t,{nights:1,mode:'packed'})),before=clone({input:f.input,prepared:f.prepared}),batch=await prepareEasyJointDrafts(f.input,f.prepared,f.deps);
+ const f=await addFreshFuel(await freshJointFixture(t,{nights:1,mode:'packed'})),before=clone({input:f.input,prepared:f.prepared}),privateReviews=new Map(),packets=[],batch=await prepareEasyJointDrafts(f.input,f.prepared,{...f.deps,planFuelPurchases:async input=>{const result=await f.deps.planFuelPurchases(input);packets.push({path:'/api/fuel-purchase-plan',input:clone(input),result:clone(result),expiry:Date.parse(result.quoteExpiresAt)});return result;},onReviewBranch:(planId,proof)=>privateReviews.set(planId,proof)});assert.equal(privateReviews.size,3);for(const [id,proof]of privateReviews){assert.ok(batch.plans.some(plan=>plan.id===id));assert.equal(proof.kind,id===batch.plans[0].id?'none':'fuel');assert.deepEqual(proof.handle,{});}assert.equal(JSON.stringify(batch).includes('handle'),false);for(const plan of batch.plans){const candidate=itineraryComparisonRequest([plan],{now:f.clock}).candidates[0],proof=qualifiedReviewEnergy(candidate,packets,f.prepared,f.clock);assert.equal(proof.kind,plan.energyDraft.stops.some(row=>row.offers.length)?'fuel':'none');if(proof.kind==='fuel'){assert.throws(()=>qualifiedReviewEnergy(candidate,[],f.prepared,f.clock));const forged=clone(candidate);forged.journey.energy.stops.find(row=>row.energyOffers.length).energyOffers[0].purchaseMilliUnits++;assert.throws(()=>qualifiedReviewEnergy(forged,packets,f.prepared,f.clock));}}
  assert.equal(batch.qualifiedEnergyScope,'fresh-reported-fuel-shortlist');assert.equal(batch.fuelSourceCount,3);assert.equal(batch.plans.length,3);assert.equal(batch.routedCount,5);assert.equal(batch.mealQueryCount,0);
  assert.equal(batch.noRefillCandidateCount,1);assert.ok(batch.plans[0].energyDraft.stops.every(row=>row.offers.length===0));for(const plan of batch.plans.slice(1)){const energy=plan.energyDraft.stops.find(row=>row.offers.length);assert.ok(energy);assert.notEqual(energy.offers[0].quantity,'0.001');assert.equal(energy.cost,'');assert.equal(energy.offers[0].extraCost,'');assert.equal(plan.schedule.stops.find(row=>row.stopId===energy.id).activitySeconds,420);assert.equal(plan.schedule.stops.find(row=>row.stopId===energy.id).breakMinutes,20);assert.equal(plan.snapshot.stops.filter(row=>row.kind==='stay').length,1);}
  assert.deepEqual({input:f.input,prepared:f.prepared},before);const raw=await f.api.itineraryComparison(itineraryComparisonRequest(batch.plans,{now:f.clock}));assert.ok(bindEasyJointAssessment(raw,batch,{now:f.clock}));
@@ -363,3 +364,39 @@ function admissionReply(request,entries){
  }),areas=branches.reduce((sum,row)=>sum+row.areaCount,0),expiry=Math.min(...branches.map(row=>Date.parse(row.expiresAt)));
  return {status:'admitted',scope:'meal-composition-admission',branches,expiresAt:iso(expiry),counts:{areas,newAreas:areas,reusedAreas:0,physicalAttempts:Math.min(areas,branches.length)}};
 }
+
+// A18: exact joint range/activity clocks remain distinct from label presentation.
+import {EV_ENERGY_SOURCE} from '../public/ev-energy.mjs';
+import {tripDecisionFacts,tripDecisionDeltas,tripDecisionStopNames} from '../public/trip-source-preparation-ui.mjs';
+test('decision cards preserve qualified petrol/EV purchases and destination clocks from actual private assessment',async t=>{
+ for(const kind of ['petrol','ev']){
+  const f=fixture(t,{kind,source:true}),batch=await prepareEasyJointDrafts(f.input,f.prepared,f.deps),{result}=await f.privateFixture.assess(batch.plans[0]),bound=bindEasyJointAssessment(result,batch,{now:f.clock}),row=bound.assessment.plans.find(value=>value.actions.some(action=>action.offerId==='selected'));
+  const plan=batch.plans[0],input={plan,assessment:bound.assessment,plans:batch.plans,row,now:f.clock},facts=tripDecisionFacts(input),applied=itineraryPlanForApply(plan,bound.assessment,batch.plans,{planId:row.planId,now:f.clock});
+  assert.ok(facts);assert.ok(facts.unknownCategories.includes('tolls')&&facts.unknownCategories.includes('parking')&&facts.unknownCategories.includes('meals'),'Actual excluded whole-trip categories stay unpriced');assert.equal(facts.arrival,applied.appliedJourney.destinationInstant);assert.equal(facts.elapsedSeconds,applied.appliedJourney.elapsedSeconds);assert.ok(facts.stops.some(stop=>stop.kind==='energy'&&stop.symbol===(kind==='ev'?'bolt':'fuel')));
+  assert.equal(tripDecisionFacts({...input,row:null}),null);assert.ok(tripDecisionStopNames(plan,[],[],null,f.clock).some(stop=>stop.kind==='energy'),'Names remain visible before choosing a purchase variant without promoting its price or arrival');assert.equal(tripDecisionFacts({...input,row:{...row,destinationInstant:'2026-10-03T09:00:00.000Z'}}),null);assert.equal(tripDecisionFacts({...input,now:batch.expiry}),null);assert.deepEqual(tripDecisionDeltas(facts,facts,true),{cashCents:null,timeSeconds:null});
+ }
+});
+async function actualEvDecisionPair(t,{ledger=false,change=null}={}){
+ t.mock.method(Date,'now',()=>CLOCK);
+ const first=selectedItineraryFixture({kind:'ev',source:true}),second=selectedItineraryFixture({kind:'ev',source:true});
+ if(change==='tariff')second.draft.stops[0].offers[1].evSource={...second.draft.stops[0].offers[1].evSource,tariffId:'22222222-3333-4444-8555-666666666666'};
+ if(change==='station')second.draft.stops[0].offers[1].evSource={...second.draft.stops[0].offers[1].evSource,stationId:'charger-two'};
+ if(change==='ticket')second.draft.stops[0].offers[1].evSource={...second.draft.stops[0].offers[1].evSource,sessionToken:'x'.repeat(32)};
+ if(change==='offer')second.draft.stops[0].offers[1].id='selected-other';
+ if(change==='stop'){second.stops[0].id='meal-break-other';second.draft.stops[0].id='meal-break-other';second.schedule.stops[0].stopId='meal-break-other';}
+ second.draft.stops[0].cost='0.10';
+ if(ledger)for(const value of [first,second])value.current.expenses={version:1,currency:'EUR',scope:'additional-trip-payments',mealsCents:0,parkingCents:0,otherCents:0};
+ const plans=[clone(first.capture()),clone(second.capture())];plans.forEach((plan,index)=>plan.id='decision-ev-'+index);
+ const service=createItineraryComparisonService({now:()=>CLOCK,getRouteEntry:()=>first.entry,resolveEvSession:input=>({status:'ready',vehicleId:input.vehicleId,tariffId:input.tariffId,plug:input.plug,powerKw:input.powerKw,purchaseMilliUnits:2000,durationSeconds:600,socStart:40,socEnd:60,startTimeMinutes:540,sessionCents:100,observedAt:iso(CLOCK),quoteExpiresAt:iso(CLOCK+300000),source:{url:EV_ENERGY_SOURCE}})});
+ const assessment=await service.compare(itineraryComparisonRequest(plans,{now:CLOCK})),rows=plans.map(plan=>assessment.plans.find(row=>row.candidateId===plan.id&&row.actions.some(action=>action.offerId===plan.energyDraft.stops[0].offers[1].id)));
+ assert.ok(rows.every(Boolean));assert.ok(rows.every(row=>Boolean(row.cashBreakdown)===ledger));const facts=plans.map((plan,index)=>tripDecisionFacts({plan,assessment,plans,row:rows[index],now:CLOCK}));assert.ok(facts.every(Boolean),'actual private issuer and Apply authority must validate without forged fact edits');return {plans,rows,facts,delta:tripDecisionDeltas(facts[1],facts[0],true)};
+}
+test('actual matching EV source and unknown obligations preserve the ten-cent known-cost difference in both cash schemas',async t=>{
+ for(const ledger of [false,true]){const value=await actualEvDecisionPair(t,{ledger});assert.equal(value.delta.cashCents,10);assert.equal(value.facts[0].cashCoverage,value.facts[1].cashCoverage);assert.equal(value.rows[1].knownSubtotalCents-value.rows[0].knownSubtotalCents,10);assert.deepEqual(tripDecisionDeltas(value.facts[1],value.facts[0],false),{cashCents:null,timeSeconds:null});}
+});
+test('actual distinct EV tariff unknowns suppress the ten-cent cash difference in both cash schemas',async t=>{
+ for(const ledger of [false,true]){const value=await actualEvDecisionPair(t,{ledger,change:'tariff'});assert.equal(value.delta.cashCents,null,'different actual tariff obligation must not become cash-comparable');assert.notEqual(value.facts[0].cashCoverage,value.facts[1].cashCoverage);assert.equal(value.rows[1].knownSubtotalCents-value.rows[0].knownSubtotalCents,10);}
+});
+test('actual unknown EV station, source ticket, stop and selected offer identities cannot collapse in either cash schema',async t=>{
+ for(const ledger of [false,true])for(const change of ['station','ticket','offer','stop']){const value=await actualEvDecisionPair(t,{ledger,change});assert.equal(value.delta.cashCents,null,`${ledger}:${change} must retain exact unknown source/offer identity`);assert.notEqual(value.facts[0].cashCoverage,value.facts[1].cashCoverage);}
+});

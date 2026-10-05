@@ -7,12 +7,16 @@
   # Keep the larger envelope case-sensitive and unnormalized, like the Node API.
   @itinerary expression `{http.request.orig_uri}.matches('^/api/itinerary-comparison([?].*)?$')`
   @search expression `{http.request.orig_uri}.matches('^/api/itinerary-search([?].*)?$')`
-  @standard expression `!{http.request.orig_uri}.matches('^/api/itinerary-(comparison|search)([?].*)?$')`
+  @reviews expression `{http.request.orig_uri}.matches('^/api/planning-reviews/(register|prepare)([?].*)?$')`
+  @standard expression `!{http.request.orig_uri}.matches('^/api/(itinerary-(comparison|search)|planning-reviews/(register|prepare))([?].*)?$')`
   request_body @itinerary {
     max_size 65536
   }
   request_body @search {
     max_size 262144
+  }
+  request_body @reviews {
+    max_size 65536
   }
   request_body @standard {
     max_size 16384

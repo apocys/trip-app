@@ -1,8 +1,10 @@
+import {buildDiningWalkingHandoffs} from './navigation.mjs';
+import {assessStayDining} from '../shared/stay-dining.mjs';
 import {icon} from './icons.mjs';
 import {evSessionActionPrice,evSessionClockCurrent} from './ev-session-clock.mjs';
 import {journeyRequestFromDraft,declaredJourneyActivity} from './energy-plan-ui.mjs';
 import {normalizeTripStops,tripWaypointPoints} from './trip-stops.mjs';
-import {mealsForStops,normalizeTripMeals,emptyTripMeals,tripMealPolicy,assessTripMeals} from './trip-meals.mjs';
+import {mealsForStops,normalizeTripMeals,emptyTripMeals,tripMealPolicy,assessTripMeals,tripMealCount,stayDiningTiming} from './trip-meals.mjs';
 import {normalizeTripSchedule,resolveScheduleLocal,assessTripSchedule} from './trip-schedule.mjs';
 import {normalizeTripExpenses,tripExpenseCosts,tripExpensesKnownSubtotal} from './trip-expenses.mjs';
 import {tripExpensesMessages} from './trip-expenses-i18n.mjs';
@@ -243,7 +245,7 @@ function planMeals(plan){
  return fromSnapshot??fromContext??emptyTripMeals();
 }
 function projectedPlanJourney(plan){
- const meals=planMeals(plan),input={...plan.journey,context:{...plan.journey.context,...(meals.meals.length?{meals}:{})}};
+ const meals=planMeals(plan),input={...plan.journey,context:{...plan.journey.context,...(tripMealCount(meals)?{meals}:{})}};
  return basic(plan)?projectRoadsStaysJourney(input):projectItineraryJourney(input);
 }
 function mealBounds(intent){
@@ -269,7 +271,11 @@ function advancedMealClocksCurrent(plan,row,meals){
   clock+=legs[index].durationSeconds*1000;
   const entered=enter(context.arrivalWindows?.stops[index],clock),purchase=entered+energy.elapsedSeconds*1000,seconds=offer?.durationSeconds??0,mealStart=purchase+seconds*1000,end=mealStart+rest*1000;
   const next=stop.kind==='stay'?resolveScheduleLocal(declared.nextDepartureLocal,context.schedule.timeZone):null,departure=next?.status==='ready'?instant(next.instant):end;
-  if(stop.kind==='stay'&&(next?.status!=='ready'||departure<end)||timing.arrivalInstant!==new Date(clock).toISOString()||timing.activityStartInstant!==new Date(entered).toISOString()||timing.departureInstant!==new Date(departure).toISOString()||timing.restSeconds!==rest||timing.purchaseSeconds!==seconds||timing.waitingSeconds!==(entered-clock+departure-end)/1000||action&&(action.startInstant!==new Date(purchase).toISOString()||action.endInstant!==new Date(mealStart).toISOString()))return false;
+  const diningHost=meals.stayDining?.find(host=>host.hostStopId===stop.id),dining=diningHost?assessStayDining({...stayDiningTiming(diningHost),readyInstant:new Date(mealStart).toISOString(),nextDepartureInstant:new Date(departure).toISOString(),restSeconds:rest}):null;
+  if(dining&&(diningHost.restMinutes*60!==rest||dining.status!=='fits'||!sameJson(timing.stayDining,dining)))return false;
+  if(!dining&&Object.hasOwn(timing,'stayDining'))return false;
+  const diningSeconds=diningHost?stayDiningTiming(diningHost).events.reduce((sum,event)=>sum+(Date.parse(event.endInstant)-Date.parse(event.startInstant))/1000+event.outboundSeconds+event.returnSeconds,0):0;
+  if(stop.kind==='stay'&&(next?.status!=='ready'||departure<end)||timing.arrivalInstant!==new Date(clock).toISOString()||timing.activityStartInstant!==new Date(entered).toISOString()||timing.departureInstant!==new Date(departure).toISOString()||timing.restSeconds!==rest||timing.purchaseSeconds!==seconds||timing.waitingSeconds!==(entered-clock+departure-end)/1000-diningSeconds||action&&(action.startInstant!==new Date(purchase).toISOString()||action.endInstant!==new Date(mealStart).toISOString()))return false;
   const meal=meals.meals.find(value=>value.stopId===stop.id);
   if(meal){const bounds=mealBounds(meal.intent);if(!bounds||rest<meal.intent.minimumMinutes*60||mealStart<bounds.start||end>bounds.end||!sameJson(timing.mealTiming,{status:'fits',startInstant:new Date(mealStart).toISOString(),endInstant:new Date(end).toISOString(),timingOnly:true}))return false;}
   else if(Object.hasOwn(timing,'mealTiming'))return false;
@@ -291,7 +297,7 @@ function mealResponseCurrent(result,plans){
    }else{
     const statuses=plan.snapshot.stops.filter(stop=>expected.meals.some(meal=>meal.stopId===stop.id)).map(stop=>({stopId:stop.id,status:mealBounds(expected.meals.find(meal=>meal.stopId===stop.id).intent)?'known':'unknown'}));
     if(!sameJson(context.mealWindowStatuses,statuses))return false;
-    if(expected.meals.length){
+    if(tripMealCount(expected)){
      const route=plan.snapshot.result.routes.find(value=>value.id===plan.snapshot.selectedRouteId),road=context.roads?.[0];
      if(context.roadDataMode!=='provider-reference'||context.roadFetchedAt!==plan.snapshot.result.fetchedAt||context.roads?.length!==1||road.id!==route.id||road.distanceMeters!==route.distanceMeters||road.durationSeconds!==route.durationSeconds||road.originLabel!==plan.snapshot.origin.label||road.destinationLabel!==plan.snapshot.destination.label||!sameJson(road.stopLabels,plan.snapshot.stops.map(stop=>stop.point.label))||rows.some(row=>!advancedMealClocksCurrent(plan,row,expected)))return false;
     }
@@ -539,12 +545,13 @@ export function createItineraryComparison({container,getLanguage,getCurrentPlan,
   const labels=tripExpensesMessages[language()];
   return `<div class="itinerary-facts" data-itinerary-trip-expenses>${[['mealsCents','meals','food'],['parkingCents','parking','parking'],['otherCents','other','wallet']].map(([field,label,glyph])=>`<span data-itinerary-trip-expense="${field}">${icon(glyph)}${escape(labels[label])} <b>${escape(expenses[field]===null?t('unknownLabel'):money(expenses[field]))}</b></span>`).join('')}</div>`;
  }
- function mealRows(plan,rows){return basic(plan)?rows[0]?.mealTiming?.rows??[]:planMeals(plan).meals.map(meal=>({stopId:meal.stopId,intent:meal.intent,...rows[0]?.timingRows?.find(row=>row.stopId===meal.stopId)?.mealTiming}));}
- function mealsReady(plan,rows){const meals=planMeals(plan).meals;if(!meals.length)return true;const assessed=mealRows(plan,rows);return rows.length>0&&assessed.length===meals.length&&assessed.every(row=>row.status==='fits')&&(!basic(plan)||rows[0].mealsEligible===true);}
+ function mealRows(plan,rows){const notes=planMeals(plan);return basic(plan)?rows[0]?.mealTiming?.rows??[]:[...notes.meals.map(meal=>({stopId:meal.stopId,intent:meal.intent,...rows[0]?.timingRows?.find(row=>row.stopId===meal.stopId)?.mealTiming})),...(notes.stayDining??[]).flatMap(host=>host.events.map(event=>({stopId:event.id,intent:event.intent,...rows[0]?.timingRows?.find(row=>row.stopId===host.hostStopId)?.stayDining?.events.find(row=>row.id===event.id)})))];}
+ function mealsReady(plan,rows){const count=tripMealCount(planMeals(plan));if(!count)return true;const assessed=mealRows(plan,rows);return rows.length>0&&assessed.length===count&&assessed.every(row=>row.status==='fits')&&(!basic(plan)||rows[0].mealsEligible===true);}
  function mealMarkup(plan,rows){
   const assessed=mealRows(plan,rows);
-  return planMeals(plan).meals.map(meal=>{const row=assessed.find(row=>row.stopId===meal.stopId),status=row?.status??'unknown',clock=value=>new Intl.DateTimeFormat(language(),{timeZone:meal.intent.timeZone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(value));return `<p class="${status==='fits'?'itinerary-note':'itinerary-warning'} itinerary-facts" data-itinerary-meal-stop="${escape(meal.stopId)}" data-itinerary-meal-status="${escape(status)}"><span>${icon('food')}<b>${escape(t(meal.intent.meal))}</b> · ${escape(t(status==='fits'?'mealFits':status==='too-short'?'mealShort':status==='outside-window'?'mealOutside':'mealUnknown'))}</span><span>${escape(meal.intent.localDate)} · ${escape(meal.intent.start)}–${escape(meal.intent.end)}</span>${row?.startInstant&&row?.endInstant?`<span>${escape(clock(row.startInstant))}–${escape(clock(row.endInstant))} · ${escape(t('mealTimingOnly'))}</span>`:''}</p>`;}).join('');
+  return [...planMeals(plan).meals,...(planMeals(plan).stayDining??[]).flatMap(host=>host.events.map(event=>({...event,stopId:event.id,host})))].map(meal=>{const row=assessed.find(row=>row.stopId===meal.stopId),status=row?.status??'unknown',clock=value=>new Intl.DateTimeFormat(language(),{timeZone:meal.intent.timeZone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(value));return `<p class="${status==='fits'?'itinerary-note':'itinerary-warning'} itinerary-facts" data-itinerary-meal-stop="${escape(meal.stopId)}" data-itinerary-meal-status="${escape(status)}"><span>${icon('food')}<b>${escape(t(meal.intent.meal))}</b> · ${escape(t(status==='fits'?'mealFits':status==='too-short'?'mealShort':status==='outside-window'?'mealOutside':'mealUnknown'))}</span><span>${escape(meal.intent.localDate)} · ${escape(meal.intent.start)}–${escape(meal.intent.end)}</span>${row?.startInstant&&row?.endInstant?`<span>${escape(clock(row.startInstant))}–${escape(clock(row.endInstant))} · ${escape(t('mealTimingOnly'))}</span>`:''}${meal.host?diningLinksMarkup(meal):''}</p>`;}).join('');
  }
+ function diningLinksMarkup(meal){const links=buildDiningWalkingHandoffs(meal.host.hostPoint,meal.point),fr=language()==='fr';return `<span data-stay-dining-access>${icon('food')}${escape(meal.point.label)} · ${meal.outboundMinutes} + ${meal.returnMinutes} min · ${fr?'marche déclarée':'reviewed walking'}</span><span data-stay-dining-rest>${icon('bed')}${escape(meal.host.restStartLocal.replace('T',' · '))} · ${meal.host.restMinutes} min · ${fr?'repos ininterrompu déclaré':'declared uninterrupted rest'}</span><span><a class="secondary-button" data-dining-walk-out href="${escape(links.outbound.google)}" target="_blank" rel="noopener noreferrer">${icon('route')}${fr?'À pied au restaurant':'Walk to restaurant'}</a><a class="secondary-button" data-dining-walk-back href="${escape(links.return.google)}" target="_blank" rel="noopener noreferrer">${icon('bed')}${fr?'Retour au séjour':'Return to hotel'}</a></span>`;}
  function chosenResult(plan,rows){return rows.find(row=>row.planId===pickedResults[plan.id])??rows.find(row=>row.planId===result?.recommendedPlanId)??rows.find(row=>row.constraintsComplete===true&&row.budgetStatus!=='exceeded')??rows[0];}
  function resultReady(plan,row){if(!row||basic(plan))return true;try{itineraryPlanForApply(plan,result,plans,{planId:row.planId});return true;}catch{return false;}}
  function purchaseMarkup(plan,row){

@@ -1,0 +1,138 @@
+{
+  "status": "candidate-verified-and-handed-off",
+  "patchSha256": "4828d058f12d19f3c7afb5121c014c67dea51c2657c3cd16f3f171fd98d0bda2",
+  "baseManifest": "dining-patch-manifest.json",
+  "candidateFilesMatchFrozenManifest": true,
+  "parentIntegration": "Parent reports all36before/after hashes verified and integrated, with one trailing whitespace stripped in meal-agenda-ui; combined root gates are parent-owned and pending at receipt creation.",
+  "verification": {
+    "allNode": {
+      "passed": 3005,
+      "failed": 0,
+      "cancelled": 0,
+      "receipt": "all-node-frozen-final.log"
+    },
+    "ownedNode": {
+      "passed": 168,
+      "failed": 0,
+      "receipt": "owned-final.log"
+    },
+    "typecheck": {
+      "status": "pass-both-projects",
+      "receipt": "typecheck-frozen-final.log"
+    },
+    "lint": {
+      "status": "pass",
+      "files": 535,
+      "receipt": "lint-frozen-final.log"
+    },
+    "build": {
+      "status": "pass",
+      "receipt": "build-frozen-final.log"
+    },
+    "decisionCards": {
+      "groups": 7,
+      "status": "pass",
+      "receipt": "frozen-served/decision-cards-report.json",
+      "immutableSourceHashes": {
+        "shared/stay-dining.mjs": "8480646b8aa0193fb6d0f97f952bbc0750cea57f9bebe72fba28d473ae75fb72",
+        "shared/journey-itinerary.mjs": "1ca79e2c850cf9f2896900d30d1dfa666cbc81fd3face506555b5596d1b2eb8e",
+        "public/trip-meals.mjs": "fcd62161d980a33ea36e609a1c0a7273ef16b862fd8aa847793524ef11d9c558",
+        "public/meal-agenda.mjs": "522370eff77a89957fb5939e6380ba52207c455de52adffaf9bbd8b558d016d8",
+        "public/meal-road-position.mjs": "46263c1c82a1f6b77fe0db3a50ecf016e6eca4687a1842b8a291f0d9021860be",
+        "public/meal-agenda-ui.mjs": "d51eec1d753bed3a0721e830103a4265f942808261a2a0cb18eeb62abe4cb91a",
+        "public/trip-timeline.mjs": "d2fe37ce97b79d2797750ca09491d0df16a19bb94e61f14ac36f7088fdfac2c8",
+        "public/trip-timeline-ui.mjs": "38483789f4c7156bad2630bb638a31b68482226f0730658ddb4007903ad49837",
+        "public/trip-timeline.css": "9972a27086d8b8f7f02ef5ce03bd9ca857ce9f4b34abc8a566d0561d8a4ebf18",
+        "public/route-drafts.mjs": "ea3865c20d9c34201f675a0f491ea0915914e6393346aaad3dc7176cd05357ee",
+        "server/app.mjs": "59ef3d0ee486ecc1924ec34086c271c4eacdb0d0d9fe4b1e14a04be8c690fc83",
+        "server/live-trip.mjs": "665d97ce69913e31271c14f285acbcfb0b8094728172db4dc8940dcc1305f3f1",
+        "server/planning-operations.mjs": "9a2d6e25346db6889e9a54b4e780d275bd4fb93872ffa101eb31ef629e71c949",
+        "server/meal-road-search.mjs": "cb8fd037a0e53b0dd385c0e39f8f4e269b3d26cb5fa70ec370f7c2e0a1828331",
+        "server/journey-trip.mjs": "515b4419b55d2acddc1dc91c3045e603b6d2a79639fa222907d42fa1ad96b93d",
+        "scripts/browser-navigation.mjs": "bd48966b358a7295ffe2f0e63c254c24153ef82d09b6287b07dae450de19e27b",
+        "public/app.js": "771b2e458f35dee38017e515c55aa868deb3138c70df7f4be0e5c27f43cda712",
+        "public/sw.js": "1bdc79bc3c9fe97e407325be6bbd50791dbd0fba67af054fc38954a93c8003e8",
+        "public/easy-trip-drafts.mjs": "94af1f06d49a25a00d23398aa4dd3a6b6d76de80a326cb46f5e9a826a4ce80c6",
+        "public/easy-hotel-drafts.mjs": "68353de1a67512898521a9f1b8bf9ef6bdafa442afef7719ab7308d87d07a781",
+        "public/overnight-journeys.mjs": "5412364e07ef04f8635416db6d62cfec187300a63f5983ce04a1f708288d4c93",
+        "public/trip-source-preparation-ui.mjs": "7951bd7c44a2f05b950153844ecba9141a3b2b857412203c10be5c3b1aa9d264",
+        "public/trip-source-preparation-i18n.mjs": "a0601f7ddd6e6bc7a1dad0e282ebc668395f4c79b3960f69340415984513d827",
+        "public/trip-source-preparation.css": "a57be580a18950fc937960e0a2cb002041fd9d8ec1fccb8a60bea72a129f1bd6",
+        "public/itinerary-comparison-ui.mjs": "abf43306518402b4a6fe5ea0228aea861c8c315776bca4d653ae9ed5671856f9",
+        "public/meal-source-preparation.mjs": "0256e419e927817b003b7a7ffea4b2d39dbb6c43d7bf7977246d4f64cdfb9fd0",
+        "public/trip-schedule.mjs": "a6b917802ecf9846823a714b6f10e5113f57b4b5b37cd5758d3d7d715946120b",
+        "server/itinerary-comparison.mjs": "df99fb919a55e8b1dfb730f5f039d7fdf5cfbd122e2148dcf527fa328b156b0f",
+        "scripts/fixtures/trip-meal-preparation-e2e.mjs": "19f8c1d47a94900247a47dd53f1ac62b1ad93853398d50173684366497d76ac0",
+        "scripts/decision-cards-browser-check.mjs": "bf38f55bd121060aae46413254790d62738eda2ab1a5cf9a4961a2891b5ed072",
+        "public/app-shell.css": "aaf6af64a5ee898859f280c415fa99b3dc12376ee363a01e2034de9bfd109820",
+        "public/i18n.mjs": "f9c61dc431aada7259a284e23d1758125f12a94cace2656d6b325d697a51267d",
+        "public/icons.mjs": "9d7b5a63ae281b238393f084be41484b64bc2354f478ff46e0e3647ff68d6ac4",
+        "public/trip-readiness-ui.mjs": "11f1e7274f14e7c029ff7f865ac05532c926f4a24a957b6fb56aac14d86ff56c",
+        "public/trip-readiness-i18n.mjs": "51fc69f7389fd09c407178e7d83e3b8e72b6334d1e387e74ee7923f4ae5400aa",
+        "public/trip-readiness.css": "116a403bdd3c40a3648c86c949410dfcf14f920bc3b649ad627a87c5136b13c6",
+        "public/index.html": "0c7f65036d8cb94b3cc0a45e814d33ca1d16e72ca05edd732107012438b7e3e8"
+      }
+    },
+    "scheduledEasy": {
+      "groups": 10,
+      "status": "pass",
+      "receipt": "scheduled-retained-served/scheduled-easy-trip-report.json"
+    },
+    "visual": "visual-verdict-final.json"
+  },
+  "redEvidence": [
+    "ordinary-source-red.log",
+    "private-preflight-red.log",
+    "all-node-final.log",
+    "meal-capacity-harmony-first.log"
+  ],
+  "packetBytes": [
+    {
+      "path": "/api/planning-operations",
+      "bytes": 1956
+    },
+    {
+      "path": "/api/planning-reviews/register",
+      "bytes": 9369
+    },
+    {
+      "path": "/api/planning-operations",
+      "bytes": 1816
+    },
+    {
+      "path": "/api/planning-reviews/register",
+      "bytes": 11637
+    },
+    {
+      "path": "/api/planning-operations",
+      "bytes": 1957
+    },
+    {
+      "path": "/api/planning-reviews/register",
+      "bytes": 7490
+    },
+    {
+      "path": "/api/planning-operations",
+      "bytes": 3014
+    },
+    {
+      "path": "/api/planning-reviews/register",
+      "bytes": 8120
+    }
+  ],
+  "remaining": [
+    "Root combined served/Docker/proxy/Android gates are not represented by isolated candidate evidence.",
+    "Walking durations and uninterrupted rest are explicit traveller assumptions; restaurant hours, entrance access, availability, ratings, prices and reservation feasibility remain unconfirmed.",
+    "Normal newhotel and retainedhotel noon lunch+dinner are fully served-tested; a separate true two-night during-stay served case was not added. The two-night served receipt explicitly covers packed obligations, original alternatives and known-subtotal comparison.",
+    "Direct manual restaurant substitution during a hotel stay requires fresh reviewed access and owned source qualification; the existing standalone Choose-a-restaurant path cannot be represented as a qualified stay sidecar.",
+    "Changing the hotel point/dates with old dining declarations is rejected; source/refreshed access declarations are required before dining can be requalified.",
+    "Historical Save strips private area tokens; historical restaurant identities/clocks remain reviewable but cannot be reused as live source authority.",
+    "Production batch adapter is the supported full source path; query-only legacy14-attempt branches are rejected before work under the unchanged12source cap.",
+    "Maps handoff URLs and separate walking/car points were verified locally; receiving apps, physical walking/driving, booking and production supplier credentials were not exercised."
+  ],
+  "simplifications": [
+    "One shared dated agenda supplies hotelgap and on-road meal windows; duplicate private hotelgap date enumeration was removed.",
+    "One strict stay-dining timing assessor is reused by public declarations, canonical kernel and private preflight.",
+    "All walking events remain sidecars, avoiding invented car detours and energy prefix changes."
+  ]
+}

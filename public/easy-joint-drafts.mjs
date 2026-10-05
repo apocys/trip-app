@@ -1,10 +1,12 @@
+import {retainedEnergySourceGuard,retainedEnergyHotelChoices,assertEnergyHotelChange,energyReviewActionGuard} from './easy-energy-review.mjs';
+import {overnightHotelChoices} from './overnight-alternatives.mjs';
 import {prepareEasyTripDrafts} from './easy-trip-drafts.mjs';
-import {prepareEasyFuelSources,prepareEasyFuelBranch,finalizeEasyFuelBranch} from './easy-fuel-drafts.mjs';
-import {prepareEasyEvSources,prepareEasyEvBranch} from './easy-ev-drafts.mjs';
+import {prepareEasyFuelSources,prepareEasyFuelBranch,finalizeEasyFuelBranch,retainEasyFuelReview,qualifyEasyFuelReview,acceptEasyFuelReview,cancelEasyFuelReview} from './easy-fuel-drafts.mjs';
+import {prepareEasyEvSources,prepareEasyEvBranch,retainEasyEvReview,qualifyEasyEvReview,acceptEasyEvReview,cancelEasyEvReview} from './easy-ev-drafts.mjs';
 import {stabilizeEasyEvBranch} from './easy-ev-trip-drafts.mjs';
 import {prepareMealSources,admitMealSourceBranches,getMealPreparationContext,MAX_MEAL_SOURCE_WINDOWS,EASY_MEAL_CORRIDOR_LIMIT,EASY_EV_MEAL_CORRIDOR_LIMIT} from './meal-source-preparation.mjs';
 import {liveHotelRoadContext} from './live-planner.mjs';
-import {emptyTripMeals} from './trip-meals.mjs';
+import {emptyTripMeals,normalizeTripMeals} from './trip-meals.mjs';
 import {prepareEasyHotelDrafts} from './easy-hotel-drafts.mjs';
 import {overnightJourneyContext} from './overnight-journeys-ui.mjs';
 import {prepareStaySources} from './stay-source-preparation.mjs';
@@ -18,12 +20,15 @@ const instant=value=>typeof value==='number'?value:typeof value==='string'?Date.
 const canonical=value=>Array.isArray(value)?value.map(canonical):value&&typeof value==='object'?Object.fromEntries(Object.keys(value).sort().map(name=>[name,canonical(value[name])])):value;
 const same=(a,b)=>key(canonical(a))===key(canonical(b));
 const freeze=value=>{if(value&&typeof value==='object'){Object.freeze(value);Object.values(value).forEach(freeze);}return value;};
+const emptyEnergyReviews=new WeakMap(),emptyQualifiedReviews=new WeakMap();
 const scopes=['same-day-source-shortlist','scheduled-trip-source-shortlist','fresh-hotel-source-shortlist'];
 function projection(current,now){
  const stops=current.snapshot.stops;
  const journey=journeyRequestFromDraft(current.snapshot,current.settings.vehicle.kind,stops,current.energyDraft,{...current.settings,schedule:current.schedule,stops},{now});
  journey.energy.routeIds=[current.snapshot.selectedRouteId];
- if(Object.hasOwn(current.journey.context,'meals'))journey.context.meals=clone(current.journey.context.meals);
+ const snapshotMeals=Object.hasOwn(current.snapshot,'meals')?normalizeTripMeals(current.snapshot.meals,stops):null,contextMeals=Object.hasOwn(current.journey.context,'meals')?normalizeTripMeals(current.journey.context.meals,stops):null;
+ if(snapshotMeals&&contextMeals&&!same(snapshotMeals,contextMeals))fail('changed');
+ const notes=snapshotMeals??contextMeals??emptyTripMeals();if(contextMeals||notes.meals.length)journey.context.meals=clone(notes);
  return projectItineraryJourney(journey);
 }
 function sourceDeadlines(current,now){
@@ -42,8 +47,8 @@ function sourceDeadlines(current,now){
  * @param {any} input @param {any} prepared @param {any} dependencies
  */
 export async function prepareEasyJointDrafts(input,prepared,dependencies={}){
- const {now=Date.now,signal,isCurrent=()=>true,...rest}=dependencies;
- if(typeof now!=='function'||typeof isCurrent!=='function')fail('invalid');
+ const {now=Date.now,signal,isCurrent=()=>true,onReviewBranch=null,...rest}=dependencies;
+ if(typeof now!=='function'||typeof isCurrent!=='function'||onReviewBranch!==null&&typeof onReviewBranch!=='function')fail('invalid');
  let captured,batch,identity,batchIdentity;try{captured=clone(input);batch=clone(prepared);identity=key(input);batchIdentity=key(prepared);}catch{fail('invalid');}
  const start=now(),current=captured?.current;
  if(!Number.isSafeInteger(start))fail('invalid');
@@ -70,7 +75,7 @@ export async function prepareEasyJointDrafts(input,prepared,dependencies={}){
  const basic=clone(current);basic.mode='roads-stays';basic.energyDraft.joint=false;basic.sourceExpiry=Math.min(...deadlines);
  basic.journey={road:{quoteToken:current.snapshot.result.quoteToken,routeId:current.snapshot.selectedRouteId},context:{departureDate:current.settings.departureDate,schedule:clone(current.schedule),party:clone(current.settings.party),stops:clone(current.snapshot.stops),...(current.settings.preferences.totalBudgetCents===null||current.settings.preferences.totalBudgetCents===undefined?{}:{totalBudgetCents:current.settings.preferences.totalBudgetCents}),...(Object.hasOwn(current.journey.context,'meals')?{meals:clone(current.journey.context.meals)}:{})}};
  const basicInput={...captured,current:basic};
- const freshFuel=Object.hasOwn(batch,'fuelDeclaration'),freshEv=Object.hasOwn(batch,'evDeclaration'),fuelDescriptors=[],evDescriptors=[];
+ const freshFuel=Object.hasOwn(batch,'fuelDeclaration'),freshEv=Object.hasOwn(batch,'evDeclaration'),fuelDescriptors=[],evDescriptors=[],finalizedBranches=new Map();
  if(freshFuel&&freshEv)fail('invalid');
  const evMaxSessions=freshEv&&batch.evDeclaration?.maxSessions===2?2:1,evQueryLimit=evMaxSessions===2?9:6;
  let evPool=null,evArrivalCount=0,evSessionCount=0,rejectedChargingCandidateCount=0,unresolvedChargingCandidateCount=0,evStabilizationIterations=0;
@@ -98,7 +103,7 @@ export async function prepareEasyJointDrafts(input,prepared,dependencies={}){
  async function composeEvMeals(value,{index,composeMeals,retainDeadline:retainLocal=(_value)=>{}}){
   if(index===0)return composeMeals(value);
   const deadline=value=>{retainDeadline(value);retainLocal(value);};
-  const result=await stabilizeEasyEvBranch(value,evPool,evDescriptors[index],{composeMeals,projectJoint:value=>{const result=clone(value);delete result.mode;result.energyDraft.joint=true;result.journey=projection(result,guard());return result;},asBasic,evArrival:async(request,options)=>{guard();if(evArrivalCount>=evQueryLimit)fail('limit');evArrivalCount++;const result=await rest.evArrival(clone(request),options);guard();return result;},sessionEstimates:async(request,options)=>{guard();if(evSessionCount>=evQueryLimit)fail('limit');evSessionCount++;const result=await rest.sessionEstimates(clone(request),options);guard();return result;},signal,now,isCurrent:()=>{guard();return true;},onSourceDeadline:deadline});guard();
+  const result=await stabilizeEasyEvBranch(value,evPool,evDescriptors[index],{composeMeals,projectJoint:value=>{const result=clone(value);delete result.mode;result.energyDraft.joint=true;result.journey=projection(result,guard());return result;},asBasic,evArrival:async(request,options)=>{guard();if(evArrivalCount>=evQueryLimit)fail('limit');evArrivalCount++;const result=await rest.evArrival(clone(request),options);guard();return result;},sessionEstimates:async(request,options)=>{guard();if(evSessionCount>=evQueryLimit)fail('limit');evSessionCount++;const result=await rest.sessionEstimates(clone(request),options);guard();return result;},signal,now,isCurrent:()=>{guard();return true;},onSourceDeadline:deadline,onFinalized:(finalized,part)=>{guard();finalizedBranches.set(part.plans[0].id,{kind:'ev',finalized,descriptor:evDescriptors[index]});}});guard();
   evStabilizationIterations+=result.iterations;if(result.reason==='infeasible')rejectedChargingCandidateCount++;if(result.reason==='nonconvergent')unresolvedChargingCandidateCount++;
   return result.part;
  }
@@ -152,7 +157,7 @@ export async function prepareEasyJointDrafts(input,prepared,dependencies={}){
   guard();let candidate=clone(plan);delete candidate.mode;candidate.energyDraft.joint=true;candidate.journey=projection(candidate,guard());
   if(freshFuel&&fuelDescriptors[index]){
    const finalized=await finalizeEasyFuelBranch(candidate,fuelPool,fuelDescriptors[index],{planFuelPurchases:rest.planFuelPurchases,signal,now,allowNoFeasible:true,isCurrent:()=>{guard();return true;}});guard();
-   if(finalized===null){rejectedRefillCandidateCount++;continue;}candidate=clone(finalized);
+   if(finalized===null){rejectedRefillCandidateCount++;continue;}finalizedBranches.set(plan.id,{kind:'fuel',finalized,descriptor:fuelDescriptors[index]});candidate=clone(finalized);
   }
   const available=itineraryCollectedHotelOptions(records,candidate.snapshot.stops,{now:guard()}),selectors=itineraryPlanSelections(candidate,records,{now:guard()});
   const energyDeadlines=sourceDeadlines(candidate,guard());deadlines.push(...energyDeadlines);
@@ -162,6 +167,9 @@ export async function prepareEasyJointDrafts(input,prepared,dependencies={}){
  guard();const groups=easyJointComparisonGroups({plans},{now:guard()});if(!freshFuel&&!freshEv&&groups.length!==1)fail('changed');
  const expiry=Math.min(...deadlines,...plans.map(plan=>plan.expiry));
  const retained=new Set(plans.map(plan=>plan.id));
+ // Hand opaque original branch evidence directly to the caller while guards
+ // are live. Display clones, bundles, history and export contain no capability.
+ if(onReviewBranch){const choices=records.flatMap(record=>overnightHotelChoices(record.result,record.query,{now:guard()}));for(const plan of plans){const proof=finalizedBranches.get(plan.id),published={...clone(plan),expiry};let kind=proof?.kind,handle;if(proof){handle=kind==='fuel'?retainEasyFuelReview(proof.finalized,fuelPool,proof.descriptor,{published,choices}):retainEasyEvReview(proof.finalized,evPool,proof.descriptor,{published,choices});}else if(plan.energyDraft.stops.every(row=>!row.offers.length&&!row.required)){kind='none';handle=Object.freeze({});const sourceGuard=retainedEnergySourceGuard({input,prepared,identity,preparedIdentity:batchIdentity,deadlines,start,now},expiry);sourceGuard();emptyEnergyReviews.set(handle,{baseline:clone(published),guard:sourceGuard,catalog:retainedEnergyHotelChoices(published,choices,current),version:0,action:0});}else continue;guard();onReviewBranch(plan.id,Object.freeze({kind,handle}));guard();}}
  return freeze({...clone(composed),plans:plans.map(plan=>({...clone(plan),expiry})),proposals:freshFuel||freshEv?composed.proposals.filter(row=>retained.has(row.planId)):composed.proposals,windows:freshFuel||freshEv?composed.windows.filter(row=>retained.has(row.planId)):composed.windows,proposalCount:plans.length,...(groups.length>1?{comparisonGroups:groups.map(group=>group.map(plan=>plan.id))}:{}),expiry,assessmentMode:'joint',mealWindowLimit:MAX_MEAL_SOURCE_WINDOWS,qualifiedEnergyScope:freshFuel?'fresh-reported-fuel-shortlist':freshEv?'fresh-modeled-ev-shortlist':'retained-selected-offers',...(freshFuel?{fuelSourceCount:fuelPool.sourceCount,fuelShortlistedCount:fuelPool.sources.length,fuelComparedSourceCount:new Set(fuelDescriptors.filter((row,index)=>row&&retained.has(composed.plans[index].id)).map(row=>row.sourceKey)).size,noRefillCandidateCount:1,rejectedRefillCandidateCount,selectionPolicy:fresh?'balanced-hotel-and-stable-fuel-id-with-meal-distance-shortlist':'stable-fuel-id-with-meal-distance-shortlist',roadCallLimit:9,mealCallLimit:EASY_MEAL_CORRIDOR_LIMIT}:{}),...(freshEv?{evSourceCount:evPool.sourceCount,evShortlistedCount:evPool.sources.length,evComparedSourceCount:new Set(plans.flatMap(plan=>plan.energyDraft.stops.flatMap(row=>row.offers.filter(offer=>offer.sourceMode==='ev-session').map(offer=>offer.evSource.stationId)))).size,noChargeCandidateCount:1,rejectedChargingCandidateCount,unresolvedChargingCandidateCount,evStabilizationIterations,evArrivalCount,evSessionCount,selectionPolicy:evMaxSessions===2?(fresh?'balanced-hotel-and-stable-ev-id-and-ordered-pair-with-meal-distance-shortlist':'stable-ev-id-and-ordered-pair-with-meal-distance-shortlist'):(fresh?'balanced-hotel-and-stable-ev-id-with-meal-distance-shortlist':'stable-ev-id-with-meal-distance-shortlist'),evMaxSessions,roadCallLimit:15,mealCallLimit:EASY_EV_MEAL_CORRIDOR_LIMIT,evForecastCallLimit:evQueryLimit,evSessionCallLimit:evQueryLimit,evIterationLimit:3}:{}),exceptions:composed.exceptions.filter(code=>!['energy-unknown','driving-rules-not-assessed','prepared-energy-not-integrated'].includes(code)).concat(freshFuel?['fuel-shortlist-limited','one-generated-refill-only','no-refill-included',...(rejectedRefillCandidateCount?['refill-candidates-infeasible']:[]),'fuel-access-unverified']:freshEv?['ev-shortlist-limited',...(evMaxSessions===2?['up-to-two-generated-sessions','charging-order-shortlist-limited']:['one-generated-session-only']),'no-charge-included',...(rejectedChargingCandidateCount?['charging-candidates-infeasible']:[]),...(unresolvedChargingCandidateCount?['charging-candidates-unresolved']:[]),'charging-access-unverified','arrival-tariff-unverified']:['energy-directory-not-integrated','selected-offers-only']),globalOptimum:false});
 }
 
@@ -226,3 +234,15 @@ export function bindEasyJointAssessments(rawGroups,drafts,{now=Date.now()}={}){
  const narrowed=groups.map((plans,index)=>({plans:clone(plans),...bindEasyJointAssessment(rawGroups[index],{...drafts,plans,expiry},{now})}));
  return freeze(groups.length===1?{assessment:narrowed[0].assessment,expiry}:{assessment:null,assessmentGroups:narrowed,expiry});
 }
+
+/** Private composition capability dispatch; handles never live in data bundles.
+ * @param {any} proof @param {any} current @param {any} selection @param {any} dependencies
+ */
+export async function qualifyEasyJointReview(proof,current,selection,dependencies={}){
+ if(proof?.kind==='fuel')return qualifyEasyFuelReview(proof.handle,current,selection,dependencies);if(proof?.kind==='ev')return qualifyEasyEvReview(proof.handle,current,selection,dependencies);
+ const review=emptyEnergyReviews.get(proof?.handle);if(proof?.kind!=='none'||!review)fail('energy-source');const {now=Date.now,signal,isCurrent=()=>true}=dependencies,action=++review.action,guard=energyReviewActionGuard(current,{signal,isCurrent:()=>review.action===action&&isCurrent()},review.guard,now);guard();assertEnergyHotelChange(review.baseline,current,selection.stopId,selection.choice,review.catalog);if(selection.choice.expiry<=guard()||!same(projection(current,guard()),projectItineraryJourney(current.journey)))fail('changed');const result=freeze({...clone(current),expiry:Math.min(current.expiry,review.baseline.expiry,selection.choice.expiry)});guard();emptyQualifiedReviews.set(result,{handle:proof.handle,version:review.version,action});return result;
+}
+/** @param {any} proof @param {any} result */
+export function acceptEasyJointReview(proof,result){if(proof?.kind==='fuel')return acceptEasyFuelReview(proof.handle,result);if(proof?.kind==='ev')return acceptEasyEvReview(proof.handle,result);const review=emptyEnergyReviews.get(proof?.handle),qualified=emptyQualifiedReviews.get(result);if(proof?.kind!=='none'||!review||qualified?.handle!==proof.handle)fail('energy-source');review.guard();if(qualified.version!==review.version||qualified.action!==review.action)fail('changed');review.baseline=clone(result);review.version++;}
+/** @param {any} proof */
+export function cancelEasyJointReview(proof){if(proof?.kind==='fuel')return cancelEasyFuelReview(proof.handle);if(proof?.kind==='ev')return cancelEasyEvReview(proof.handle);const review=emptyEnergyReviews.get(proof?.handle);if(proof?.kind!=='none'||!review)fail('energy-source');review.action++;}

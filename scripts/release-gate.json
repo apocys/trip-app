@@ -30,7 +30,7 @@
       "name": "easy-basic",
       "script": "easy-trip-drafts",
       "report": "easy-trip-drafts-report.json",
-      "minimumChecks": 10
+      "minimumChecks": 13
     },
     {
       "name": "joint",
@@ -187,6 +187,108 @@
       "script": "easy-defaults",
       "report": "easy-defaults-report.json",
       "minimumChecks": 6
+    },
+    {
+      "name": "decision-cards",
+      "script": "decision-cards",
+      "report": "decision-cards-report.json",
+      "minimumChecks": 7
+    },
+    {
+      "name": "decision-cards-joint",
+      "script": "decision-cards-joint",
+      "report": "decision-cards-joint-report.json",
+      "minimumChecks": 2
+    },
+    {
+      "name": "gps-history",
+      "script": "gps-history",
+      "report": "report.json",
+      "minimumChecks": 4
+    },
+    {
+      "name": "installed-version",
+      "script": "installed-version",
+      "report": "installed-version-browser-report.json",
+      "minimumChecks": 9
+    },
+    {
+      "name": "source-field-errors",
+      "script": "source-field-errors",
+      "report": "report.json",
+      "minimumChecks": 5
+    },
+    {
+      "name": "stop-checks",
+      "script": "stop-checks",
+      "report": "report.json",
+      "minimumChecks": 5
+    },
+    {
+      "name": "replacement-confirmed",
+      "script": "hotel-replacement",
+      "report": "hotel-replacement-report.json",
+      "minimumChecks": 11,
+      "timeoutMs": 600000,
+      "environment": {
+        "QA_CONFIRMED": "1",
+        "QA_READING_MS": "0"
+      }
+    },
+    {
+      "name": "replacement-petrol-reading",
+      "script": "joint-hotel-replacement",
+      "report": "joint-replacement-report.json",
+      "minimumChecks": 8,
+      "timeoutMs": 600000,
+      "environment": {
+        "QA_ENERGY_KIND": "petrol",
+        "QA_READING_MS": "180000",
+        "QA_MEALS": "1",
+        "QA_EARLY_LUNCH": "1"
+      }
+    },
+    {
+      "name": "replacement-ev-reading",
+      "script": "joint-hotel-replacement",
+      "report": "joint-replacement-report.json",
+      "minimumChecks": 8,
+      "timeoutMs": 600000,
+      "environment": {
+        "QA_ENERGY_KIND": "ev",
+        "QA_READING_MS": "300000",
+        "QA_MEALS": "1",
+        "QA_EARLY_LUNCH": "1"
+      }
+    },
+    {
+      "name": "replacement-requalification",
+      "script": "hotel-requalification",
+      "report": "hotel-requalification-report.json",
+      "minimumChecks": 3,
+      "environment": {
+        "QA_ENERGY_KIND": "petrol",
+        "QA_MEALS": "1",
+        "QA_EARLY_LUNCH": "1"
+      }
+    },
+    {
+      "name": "ev-backup",
+      "script": "ev-backup",
+      "report": "ev-backup-browser-report.json",
+      "minimumChecks": 2
+    },
+    {
+      "name": "ev-backup-app",
+      "script": "ev-backup-app",
+      "report": "ev-backup-app-browser-report.json",
+      "minimumChecks": 2
+    },
+    {
+      "name": "scheduled-easy",
+      "script": "scheduled-easy-trip",
+      "report": "scheduled-easy-trip-report.json",
+      "minimumChecks": 10
     }
   ],
   "manualGates": [

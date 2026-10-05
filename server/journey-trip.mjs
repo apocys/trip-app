@@ -3,7 +3,7 @@ import {RequestError} from '../shared/planner.mjs';
 import {normalizeJourneyItinerary,optimizeJourneyItinerary} from '../shared/journey-itinerary.mjs';
 import {normalizeTripStops} from '../public/trip-stops.mjs';
 import {normalizeTripSchedule,resolveScheduleLocal} from '../public/trip-schedule.mjs';
-import {normalizeTripMeals} from '../public/trip-meals.mjs';
+import {normalizeTripMeals,stayDiningTiming} from '../public/trip-meals.mjs';
 import {prepareSourceBoundEnergy,boundedResponse,projectWholeTripBudget,ENERGY_TRIP_SEARCH_LIMITS} from './energy-trip.mjs';
 
 const CONTEXT_KEYS=['departureDate','schedule','party','stops','rules','initialContinuousDrivingSeconds','initialDailyDrivingSeconds','restSeconds'];
@@ -92,6 +92,8 @@ export function prepareSourceBoundJourney(input,{now=()=>Date.now(),getRouteEntr
     if(schedule.departureTime===null)issue('departure-time-missing');
     if(value.departureDate!==null&&schedule.departureTime!==null)departureInstant=resolve(`${value.departureDate}T${schedule.departureTime}`);
     const timingStops=stops.map((stop,index)=>{
+      const diningHost=meals?.stayDining?.find(host=>host.hostStopId===stop.id);
+      if(diningHost&&diningHost.restMinutes*60!==value.restSeconds[index].seconds)fail('Keep the reviewed uninterrupted dining rest.');
       const row=schedule.stops[index];
       let nextDepartureInstant=null;
       if(stop.kind==='stay'){
@@ -99,7 +101,7 @@ export function prepareSourceBoundJourney(input,{now=()=>Date.now(),getRouteEntr
         else nextDepartureInstant=resolve(row.nextDepartureLocal,stop.id);
       }
       const bookingPartyMatches=stop.reservation==='planned'?true:stop.party===null||value.party===null?null:['adults','children','rooms'].every(key=>stop.party[key]===value.party[key]);
-      return {stopId:stop.id,kind:stop.kind,restSeconds:value.restSeconds[index].seconds,nextDepartureInstant,arrivalWindow:resolveWindow(value.arrivalWindows?.stops[index],stop.id),checkin:stop.checkin,checkout:stop.checkout,bookingPartyMatches,...(mealById.has(stop.id)?{mealWindow:resolveMealWindow(mealById.get(stop.id))}:{})};
+      return {stopId:stop.id,kind:stop.kind,restSeconds:value.restSeconds[index].seconds,nextDepartureInstant,arrivalWindow:resolveWindow(value.arrivalWindows?.stops[index],stop.id),checkin:stop.checkin,checkout:stop.checkout,bookingPartyMatches,...(mealById.has(stop.id)?{mealWindow:resolveMealWindow(mealById.get(stop.id))}:{}),...((meals?.stayDining??[]).some(host=>host.hostStopId===stop.id)?{stayDining:stayDiningTiming(meals.stayDining.find(host=>host.hostStopId===stop.id))}:{})};
     });
     const destinationWindow=resolveWindow(value.arrivalWindows?.destination),hasArrivalWindows=timingStops.some(stop=>stop.arrivalWindow.status!=='not-required')||destinationWindow.status!=='not-required';
     let model;
@@ -132,7 +134,7 @@ export function createJourneyTripService({now=()=>Date.now(),getRouteEntry=/** @
       reservationContext:stops.map((stop,index)=>({stopId:stop.id,reservation:stop.reservation,kind:stop.kind,checkin:stop.checkin,checkout:stop.checkout,bookingPartyMatches:timingStops[index].bookingPartyMatches})),
       windowStatuses:{stops:timingStops.map(stop=>({stopId:stop.stopId,status:stop.arrivalWindow.status})),destination:{status:destinationWindow.status}},
       pricingScope:'energy-and-declared-stop-assumptions',recommendationScope:'entered-journey-constraints-and-energy-assumptions-only',excludedCostComponents:['tolls','parking','meals'],arrivalWindows:hasArrivalWindows?'user-entered-only':'unchecked',destinationWindow:destinationWindow.status==='not-required'?'unchecked':'user-entered-only',arrivalWindowVerification:'not-provider-verified',bookingVerification:'user-reported-only',totalTripCostCents:null,fullProductReady:false,
-      disclosure:'Any recommendation compares only the entered energy, stop, clock, driving, rest and optional arrival-window assumptions on selected provider roads. Rest, availability, prices and reported reservations are unverified. Entered arrival windows are user assumptions and are not provider verified; other arrival, check-in opening and destination windows remain unchecked. Waiting and purchase time never imply qualifying rest. Tolls, parking and meals are excluded and remain unknown. This is not a whole-trip price, payable quote or complete trip feasibility guarantee.'+(meals?.meals.length?' Reviewed meal timing uses the entered window and full break after the selected energy activity; it does not verify food availability, opening hours or meal prices.':'')+(prepared.metadata.fuelPrices?' Selected reported pump prices estimate only the entered purchase quantities; compatibility and additional fees are user declarations. This is not a payable or guaranteed future fuel price.':'')+(prepared.metadata.evSessions?' Selected whole EV sessions retain unknown charging fees and arrival tariffs; declared capacity, compatibility and eligibility are not verified.':'')},prepared.energy.ranking.maxCashCostCents));
+      disclosure:'Any recommendation compares only the entered energy, stop, clock, driving, rest and optional arrival-window assumptions on selected provider roads. Rest, availability, prices and reported reservations are unverified. Entered arrival windows are user assumptions and are not provider verified; other arrival, check-in opening and destination windows remain unchecked. Waiting and purchase time never imply qualifying rest. Tolls, parking and meals are excluded and remain unknown. This is not a whole-trip price, payable quote or complete trip feasibility guarantee.'+(meals?.meals.length||meals?.stayDining?.some(host=>host.events.length)?' Reviewed meal timing uses the entered window and full break after the selected energy activity; it does not verify food availability, opening hours or meal prices.':'')+(prepared.metadata.fuelPrices?' Selected reported pump prices estimate only the entered purchase quantities; compatibility and additional fees are user declarations. This is not a payable or guaranteed future fuel price.':'')+(prepared.metadata.evSessions?' Selected whole EV sessions retain unknown charging fees and arrival tariffs; declared capacity, compatibility and eligibility are not verified.':'')},prepared.energy.ranking.maxCashCostCents));
   }
   return {journeyTrip};
 }

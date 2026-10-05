@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {prepareEasyTripDrafts,bindEasyTripAssessment} from '../public/easy-trip-drafts.mjs';
-import {prepareMealSources} from '../public/meal-source-preparation.mjs';
+import {prepareMealSources,getMealPreparationContext} from '../public/meal-source-preparation.mjs';
 import {defaultMealPreferences} from '../public/meal-agenda.mjs';
 import {emptyTripMeals} from '../public/trip-meals.mjs';
 import {liveHotelRoadContext} from '../public/live-planner.mjs';
@@ -28,6 +28,7 @@ async function fixture({hours=8.5,existing=false,existingMeal=false,mode='sugges
  const current={mode:'roads-stays',snapshot,schedule,settings,energyDraft,sourceExpiry:CLOCK+900000,staySelections:{},expenses:{version:1,currency:'EUR',scope:'additional-trip-payments',mealsCents:null,parkingCents:200,otherCents:null},journey:{road:{quoteToken:result.quoteToken,routeId:snapshot.selectedRouteId},context:{departureDate:settings.departureDate,schedule,party,stops,totalBudgetCents:20000}}};
  const hotelRecords=stops.filter(row=>row.kind==='stay').map((stay,index)=>({expiry:CLOCK+500000,query:{checkin:stay.checkin,checkout:stay.checkout,adults:2,rooms:1,children:[],guestNationality:'FR'},result:{status:'ready',environment:'production',sandbox:false,quoteToken:String(index).padStart(32,'h'),quoteExpiresAt:iso(CLOCK+500000),fetchedAt:iso(CLOCK),roadExpiresAt:iso(CLOCK+400000),detailExpiresAt:iso(CLOCK+350000),hotels:[{id:'hotel-'+index,name:'TEST ONLY Hotel '+index,address:'Hotel street',coordinates:clone(stay.point.coordinates),pointExpiresAt:iso(CLOCK+300000),sandbox:false,offers:[{id:'room-'+index,roomName:'Test room',checkin:stay.checkin,checkout:stay.checkout,occupancyConfirmed:true,sandbox:false}]}]}}));if(selectedStay){const options=itineraryCollectedHotelOptions(hotelRecords,stops,{now:clock});current.staySelections=Object.fromEntries(options.map(option=>[option.stopId,option.key]));}
  const mealInput={snapshot,schedule,departureDate:settings.departureDate,mealPreferences,foodPreferences:settings.preferences.foodPreferences,meals:snapshot.meals,radiusMeters:2000},entry={request:{origin,destination,waypoints:stops.map(row=>row.point)},routes:result.routes,result:{...result},expiresAt:CLOCK+900000};
+ const preview=getMealPreparationContext(mealInput,{now:clock});mealInput.stayDiningDeclarations=stops.filter(stop=>stop.kind==='stay').map(host=>({hostStopId:host.id,hostPoint:clone(host.point),checkin:host.checkin,checkout:host.checkout,restStartLocal:host.checkin+'T22:00',restMinutes:480,events:preview.windows.filter(row=>row.willQuery&&row.window.stopOptions.some(option=>option.kind==='stay'&&option.stopId===host.id&&option.meetsMinimum)).map(row=>({windowId:row.window.id,mealStartLocal:row.window.localDate+'T'+(row.window.meal==='lunch'?'13:00':'19:30'),outboundMinutes:10,returnMinutes:10}))}));
  const provider=createRestaurantProvider({env:{},lanes:{},now:()=>clock,fetchImpl:async(_url,init)=>{const match=/around:\d+,([^,]+),([^)]+)/.exec(new URLSearchParams(init.body).get('data'));return Response.json({elements:[4,2,3,1].map(id=>({type:'node',id,lat:Number(match[1])+id*.00001,lon:Number(match[2]),tags:{amenity:'restaurant',name:'TEST ONLY Cafe '+id,'addr:street':'Test meal street','addr:housenumber':String(id),phone:'+33123456789'}}))});}}),service=createMealRoadSearchService({provider,now:()=>clock,getRouteEntry:()=>entry}),corridor=createMealCorridorService({mealService:service,provider,now:()=>clock,wallNow:()=>wall,lane:{active:false},wait:async ms=>{clock+=ms;wall+=ms;}});
  const meals=await prepareMealSources(mealInput,{searchCorridor:(request,options)=>corridor.search(request,options),now:()=>clock,wait:async ms=>{clock+=ms;wall+=ms;}}),areas={roadIdentity:liveHotelRoadContext(snapshot,{now:clock}).identity,expiry:CLOCK+900000,anchors:[]},input={current,mealInput,areas,...(selectedStay?{hotelRecords}:{})},prepared={stays:null,energy:null,meals,guests:null,expiry:meals.expiry};
  const deps={now:()=>clock,wait:async ms=>{waits.push(ms);clock+=ms;wall+=ms;},route:async request=>{starts.push(clock);return road(request,clock,++calls,hours);}};
@@ -158,7 +159,7 @@ test('assessment narrowing cannot hide a raw deadline beyond its actual issuer l
 
 test('already scheduled confirmed night retains its opaque quote and complete dated meal alternatives',async()=>{
  const value=await fixture({stayCount:1,selectedStay:true,hours:8}),before=clone(value.input.current),batch=await prepareEasyTripDrafts(value.input,value.prepared,value.deps);
- assert.equal(batch.scope,'scheduled-trip-source-shortlist');assert.equal(batch.plans.length,3);assert.deepEqual(batch.windows.map(row=>row.windowId),['2026-10-03:lunch','2026-10-04:lunch']);
+ assert.equal(batch.scope,'scheduled-trip-source-shortlist');assert.equal(batch.plans.length,3);assert.deepEqual(batch.windows.map(row=>row.windowId),['2026-10-03:lunch','2026-10-03:dinner','2026-10-04:lunch']);
  for(const plan of batch.plans){assert.deepEqual(plan.snapshot.stops.find(row=>row.kind==='stay'),before.snapshot.stops[0]);assert.deepEqual(plan.schedule.stops.find(row=>row.stopId==='locked-stay-0'),before.schedule.stops[0]);assert.deepEqual(plan.energyDraft.stops.find(row=>row.id==='locked-stay-0'),before.energyDraft.stops[0]);assert.equal(plan.stays[0].quote.quoteToken,value.input.hotelRecords[0].result.quoteToken);assert.equal(plan.stays[0].quote.hotelId,'hotel-0');assert.equal(plan.expiry,CLOCK+300000);assert.deepEqual(plan.snapshot.meals.meals.map(row=>row.intent.localDate),['2026-10-03','2026-10-04']);}
  assert.deepEqual(value.input.current,before);
 });
@@ -235,7 +236,7 @@ test('explicit proposalLimit bounds complete meal alternatives without weakening
 
 test('two retained stays allow all three actual dated lunches without silently omitting the final day',async()=>{
  const value=await fixture({stayCount:2,hours:9}),before=clone(value.input),drafts=await prepareEasyTripDrafts(value.input,value.prepared,value.deps);
- assert.equal(value.prepared.meals.queryCount,3);assert.equal(value.calls,3);assert.equal(drafts.plans.length,3);
- for(const plan of drafts.plans){assert.equal(plan.snapshot.stops.length,5);assert.deepEqual(plan.snapshot.stops.filter(stop=>stop.kind==='stay'),before.current.snapshot.stops);assert.deepEqual(plan.snapshot.meals.meals.map(row=>row.intent.localDate),['2026-10-03','2026-10-04','2026-10-05']);}
+ assert.equal(value.prepared.meals.queryCount,5);assert.equal(value.calls,3);assert.equal(drafts.plans.length,3);
+ for(const plan of drafts.plans){assert.equal(plan.snapshot.stops.length,5);assert.equal(plan.snapshot.meals.stayDining.length,2);assert.ok(plan.snapshot.meals.stayDining.every(host=>host.events.length===1&&host.events[0].intent.meal==='dinner'));assert.deepEqual(plan.snapshot.stops.filter(stop=>stop.kind==='stay'),before.current.snapshot.stops);assert.deepEqual(plan.snapshot.meals.meals.map(row=>row.intent.localDate),['2026-10-03','2026-10-04','2026-10-05']);}
  assert.deepEqual(value.input,before);assert.equal(drafts.globalOptimum,false);
 });

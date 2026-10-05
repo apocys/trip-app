@@ -109,3 +109,7 @@ The mandatory manifest now includes the 13-group storage-access suite. It covers
 ## Captured road-credit mandatory scope
 
 The full gate now includes 27 suites. `map-attribution` adds eight actual-adapter served groups for phone placement, provider switching, focused-link continuity, saved/replay source scope, reroute and Reset. Its suppliers/sensor are synthetic and tiles blocked; supplier rights and physical navigation remain manual gates. [Exact delivery](MAP-ATTRIBUTION.md).
+
+## Local resource isolation
+
+Let unrelated Docker builds and browser diagnostic jobs finish before starting the canonical full gate. Timing/budget tests deliberately retain tight TEST ONLY deadlines and real filesystem contention; independent heavyweight jobs on the same Mac can exhaust those deadlines conservatively. Keep the complete test set and strict totals unchanged. Run actual container/proxy acceptance against the same frozen bytes before or after the Node phase, and compare their fingerprints with the final receipt. This scheduling requirement does not establish hosted load or shutdown acceptance.

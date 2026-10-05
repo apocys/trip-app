@@ -1,0 +1,96 @@
+{
+  "status": "verified-local-partial-release",
+  "patch": "registration-followup.patch",
+  "patchSha256": "e76cc9fd421f527894ba0aa50b3edf112ebf4b1d85e44b278084e7298accdafd",
+  "runtimeFrozen": true,
+  "runtimeChanges": [
+    "Clamp review grants to privately observed discovery source horizons, including fuel ticket expiry; do not extend execution/source clocks.",
+    "Bind compact retained original energy slots, fuel/EV selectors, activity and rest; qualify only exact immutable original selections against this execution completed private comparison. Generated purchase/session/arrival proof path is unchanged.",
+    "Validate exact shared stay-dining assessed rows before Apply, preserving explicit access/rest declarations and subtracting busy walking/dining time from waiting."
+  ],
+  "verification": {
+    "allNode": {
+      "passed": 3010,
+      "failed": 0,
+      "log": "registration-all-node-frozen.log"
+    },
+    "typecheck": {
+      "status": "pass",
+      "log": "registration-typecheck-freeze.log"
+    },
+    "lint": {
+      "status": "pass",
+      "files": 537,
+      "log": "registration-lint-freeze.log"
+    },
+    "build": {
+      "status": "pass",
+      "log": "registration-build-freeze.log"
+    },
+    "basicServed": {
+      "passed": 13,
+      "failed": 0,
+      "report": "registration-basic-frozen/easy-trip-drafts-report.json"
+    },
+    "fuelHotelApply": {
+      "status": "pass",
+      "log": "registration-fuel-green.log",
+      "scope": "Original declaration-adapted hotel-fuel Apply/Save/map/navigation group is GREEN. Helper later failed finalMealRange expecting three infeasible cards after honest private lunch-obligation rejection; helper remains owned by releasefailure."
+    },
+    "privateRED": "registration-compat-red.log",
+    "privateGREEN": "registration-compat-green.log",
+    "assessedRowRED": "dining-apply-guard-red.log",
+    "assessedRowGREEN": "dining-apply-guard-green.log",
+    "jointServedFrozen": {
+      "passed": 16,
+      "failed": 0,
+      "report": "registration-joint-frozen/easy-joint-report.json",
+      "scope": "Exact delivered runtime bytes; no source changes during execution."
+    }
+  },
+  "files": [
+    {
+      "path": "server/planning-operations.mjs",
+      "before": "9a2d6e25346db6889e9a54b4e780d275bd4fb93872ffa101eb31ef629e71c949",
+      "after": "4df06734f9ebeefeaba7bf37c278fc578c9dc30fd6267534057d0b33c58bd555"
+    },
+    {
+      "path": "server/planning-review-energy.mjs",
+      "before": "1a54f054b81dbf655c15a288c182ba7a981496499ea4c1ab6d88cb8de1633dae",
+      "after": "8e16683bd38428ca40992ef34c9b18ade3614b20a99a5ffa7384dde4f65224c9"
+    },
+    {
+      "path": "public/trip-source-preparation-ui.mjs",
+      "before": "7951bd7c44a2f05b950153844ecba9141a3b2b857412203c10be5c3b1aa9d264",
+      "after": "74bd5e4e7f539a60801dae53fc107b1a9f4216060e2d042362b9a0345230260b"
+    },
+    {
+      "path": "public/trip-schedule-ui.mjs",
+      "before": "6388fc038cbfa0334c821fdadf6e9d1256f87720d7a8efb07dcf8e2eadd2a98a",
+      "after": "789c36b6c9e060a24e068fb7949aed4e4c9f5a198494febe54c6d4c75f3247e7"
+    },
+    {
+      "path": "tests/planning-registration-compatibility.test.mjs",
+      "before": null,
+      "after": "9c3440f4002233a4d642bd4c93da400dde01cda0869fe75a583d7fd1e9929272"
+    },
+    {
+      "path": "tests/stay-dining-apply.test.mjs",
+      "before": null,
+      "after": "4fd3d062205d9a79ebc0c5f9240231cad02ee5f7ea4bc74ed25a9dceeccf7fca"
+    },
+    {
+      "path": "scripts/easy-trip-drafts-browser-check.mjs",
+      "before": "8c59d4d0688fefac783a415f5da0af81dc6ebe0b0e554f1d4ef56dda538954df",
+      "after": "bad0d698d8dae757d70654ed19f762947edd509872f3fd39d5550f7a1d2dd3be"
+    }
+  ],
+  "remaining": [
+    "Root combined release gate and physical device acceptance are parent-owned and pending.",
+    "No-charge EV source horizon is covered by new general clamp but original EV13 helper rerun is parent/releasefailure-owned.",
+    "Fuel helper full terminal pass is pending its preserved negative-case expectation adaptation.",
+    "Restaurant/hotel access, hours, prices, reservations and uninterrupted rest are explicitly traveller assumptions; no live supplier or receiving navigation app acceptance.",
+    "Retained energy hotel replacement maintains exact captured original slots, but no new dedicated retained-source hotel replacement scenario was run; do not infer this acceptance from the no-hotel retained fuel/EV receipts."
+  ],
+  "scope": "Synthetic actual served application/private assessment and exact source hashes; no production deployment, paid live supplier, GPS or external receiving app claims."
+}

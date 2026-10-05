@@ -68,7 +68,7 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
   liveServices ??= createLiveTripServices({env,now,vehicleCatalog});
   geographyProvider ??= createGeographyProvider({env,now,budget:liveServices.budget});
   const operations=createPlanningOperations({now,timeoutMs:planningDeadlineMs});
-  const planningPaths=new Set(['/api/hotels/search','/api/fuel-corridor','/api/charging-corridor','/api/meal-corridor/search','/api/meal-corridor/batch','/api/meal-corridor/admit','/api/route','/api/fuel-purchase-plan','/api/ev/arrival-preview','/api/ev/session-estimates','/api/itinerary-comparison']);
+  const planningPaths=new Set(['/api/hotels/search','/api/fuel-corridor','/api/charging-corridor','/api/meal-corridor/search','/api/meal-corridor/batch','/api/meal-corridor/admit','/api/route','/api/fuel-purchase-plan','/api/ev/arrival-preview','/api/ev/session-estimates','/api/itinerary-comparison','/api/planning-reviews/register','/api/planning-reviews/prepare']);
   const principalFor=req=>{const forwarded=req.headers['x-miloroute-client-ip'];return env.TRIP_TRUST_PROXY==='true'&&typeof forwarded==='string'&&isIP(forwarded)?forwarded:req.socket.remoteAddress??'unknown';};
   const clients = new Map();
   const googleVenues=createGoogleVenues({env,now,publicDir});
@@ -131,14 +131,24 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
         if(req.method!=='POST'||url.search||typeof operationToken!=='string')throw new PlanningLimitError('PLANNING_OPERATION',400);
         if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']??''))return fail(res,415,'JSON_REQUIRED','Send this request as application/json.');
         const input=await body(req,128,options);
-        if(!input||typeof input!=='object'||Array.isArray(input)||Object.keys(input).length)throw new PlanningLimitError('PLANNING_OPERATION',400);
-        operations.retire(operationToken,options.principal);res.writeHead(204,{'Cache-Control':'no-store'});res.end();return;
+        if(!input||typeof input!=='object'||Array.isArray(input)||Object.keys(input).length&&(Object.keys(input).length!==2||input.version!==2||typeof input.preview!=='string'||!/^[A-Za-z0-9_-]{32}$/.test(input.preview)))throw new PlanningLimitError('PLANNING_OPERATION',400);
+        operations.retire(operationToken,options.principal,input);res.writeHead(204,{'Cache-Control':'no-store'});res.end();return;
       }
       if(operationToken!==undefined){
         if(!planningPaths.has(url.pathname)||typeof operationToken!=='string')throw new PlanningLimitError('PLANNING_OPERATION',400);
         operation=operations.acquire(operationToken,options.principal);options.allowance=operation;
         options.signal.removeEventListener('abort',deadlineResponse);options.signal=AbortSignal.any([lifetime.signal,operation.signal]);
         options.signal.addEventListener('abort',deadlineResponse,{once:true});res.setHeader('X-Miloroute-Planning-Operation',operationToken);checkRequest(options);
+      }
+      if(['/api/planning-reviews/register','/api/planning-reviews/choice','/api/planning-reviews/prepare','/api/planning-reviews/use','/api/planning-reviews/discard','/api/planning-reviews/reconcile'].includes(url.pathname)){
+        if(req.method!=='POST'||url.search||!/^application\/json(?:;|$)/i.test(req.headers['content-type']??''))throw new PlanningLimitError('PLANNING_OPERATION',400);
+        const input=await body(req,65536,options);let result;
+        if(url.pathname==='/api/planning-reviews/register'){if(!operation)throw new PlanningLimitError('PLANNING_OPERATION',410);result=operations.registerReview(operationToken,options.principal,input,liveServices.reviewHotel,candidate=>liveServices.reviewCandidate(operation,candidate));}
+        else if(url.pathname==='/api/planning-reviews/prepare'){if(!operation)throw new PlanningLimitError('PLANNING_OPERATION',410);result=operations.prepareChoice(operationToken,options.principal,input,liveServices.reviewHotel,(candidate,authority)=>liveServices.reviewCandidate(authority,candidate));}
+        else if(url.pathname==='/api/planning-reviews/choice')result=operations.beginChoice(input,options.principal,liveServices.reviewHotel);
+        else if(url.pathname==='/api/planning-reviews/reconcile')result=operations.reconcileChoice(input,options.principal,liveServices.reviewHotel);
+        else if(url.pathname==='/api/planning-reviews/discard')result=operations.discardChoice(input,options.principal);else result=operations.useChoice(input,options.principal,liveServices.reviewHotel,(candidate,authority)=>liveServices.reviewCandidate(authority,candidate));
+        checkRequest(options);return json(res,200,result);
       }
       if(url.pathname==='/api/planning-operations'){
         if(req.method!=='POST'||url.search)return fail(res,400,'PLANNING_OPERATION','Start a trip search with POST.');
@@ -207,7 +217,7 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
         if(url.search)return fail(res,400,'INVALID_PROVIDER_REQUEST','Comparison requests do not accept URL parameters.');
         if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']??''))return fail(res,415,'JSON_REQUIRED','Send this request as application/json.');
         const input=bind(url.pathname,await body(req,url.pathname==='/api/itinerary-search'?262144:65536,options));
-        const result=await (url.pathname==='/api/itinerary-search'?liveServices.itinerarySearch:liveServices.itineraryComparison)(input,options);return json(res,200,observe(result));
+        const result=await (url.pathname==='/api/itinerary-search'?liveServices.itinerarySearch:liveServices.itineraryComparison)(input,options);if(url.pathname==='/api/itinerary-comparison'&&operation)operation.recordComparison(input,result);return json(res,200,observe(result));
       }
       if(url.pathname==='/api/meal-corridor/admit'){
         if(req.method!=='POST')return fail(res,405,'METHOD_NOT_ALLOWED','Use POST to check complete meal composition.');
@@ -240,14 +250,14 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
         const result=await (url.pathname==='/api/meal-areas'?liveServices.mealAreas:url.pathname==='/api/meal-restaurants/search'?liveServices.mealRestaurantSearch:liveServices.restaurantSearch)(input,options);
         checkRequest(options);return json(res,200,result);
       }
-      if (['/api/hotels/search','/api/hotels/detail','/api/trip-estimates','/api/trip-stops','/api/ev/session-estimates','/api/ev/arrival-preview','/api/energy-trip','/api/journey-trip','/api/fuel-purchase-plan'].includes(url.pathname)) {
+      if (['/api/hotels/search','/api/hotels/detail','/api/trip-estimates','/api/trip-stops','/api/ev/session-estimates','/api/ev/arrival-preview','/api/ev/backup-preview','/api/ev/backup-comparison','/api/energy-trip','/api/journey-trip','/api/fuel-purchase-plan'].includes(url.pathname)) {
         if(req.method!=='POST')return fail(res,405,'METHOD_NOT_ALLOWED','Use POST for this provider request.');
         if(url.search)return fail(res,400,'INVALID_PROVIDER_REQUEST','Provider requests do not accept URL parameters.');
         if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']??''))return fail(res,415,'JSON_REQUIRED','Send this request as application/json.');
         const input=bind(url.pathname,await body(req,BODY_LIMIT,options));
         try {
-          const result=url.pathname==='/api/ev/arrival-preview'?liveServices.evArrival(input):url.pathname==='/api/fuel-purchase-plan'?liveServices.fuelPurchasePlan(input):url.pathname==='/api/journey-trip'?liveServices.journeyTrip(input):url.pathname==='/api/energy-trip'?liveServices.energyTrip(input):url.pathname==='/api/trip-estimates'?await liveServices.estimate(input,options):url.pathname==='/api/trip-stops'?liveServices.stops(input):url.pathname==='/api/ev/session-estimates'?await liveServices.evEstimate(input,options):url.pathname==='/api/hotels/detail'?await liveServices.hotelDetail(input,options):await liveServices.hotelSearch(input,options);
-          return json(res,200,observe(result));
+          const result=url.pathname==='/api/ev/backup-comparison'?await liveServices.evBackupComparison(input):url.pathname==='/api/ev/backup-preview'?liveServices.evBackup(input):url.pathname==='/api/ev/arrival-preview'?liveServices.evArrival(input):url.pathname==='/api/fuel-purchase-plan'?liveServices.fuelPurchasePlan(input):url.pathname==='/api/journey-trip'?liveServices.journeyTrip(input):url.pathname==='/api/energy-trip'?liveServices.energyTrip(input):url.pathname==='/api/trip-estimates'?await liveServices.estimate(input,options):url.pathname==='/api/trip-stops'?liveServices.stops(input):url.pathname==='/api/ev/session-estimates'?await liveServices.evEstimate(input,options):url.pathname==='/api/hotels/detail'?await liveServices.hotelDetail(input,options):await liveServices.hotelSearch(input,options);
+          operation?.recordEnergy(url.pathname,input,result);return json(res,200,observe(result));
         } catch(error) {
           if(error instanceof PlanningLimitError||error instanceof RequestError)throw error;
           checkRequest(options);
@@ -292,7 +302,7 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
         checkRequest(options);
         if (result.status === 'busy') res.setHeader('Retry-After', '1');
         if(operation&&result.status==='ready')operation.preflightRoad();
-        const registered=liveServices.register(result,input);if(operation&&registered.status==='ready')operation.registerRoad(registered,input);return json(res,200,registered);
+        const registered=liveServices.register(result,input,operation?.sourceExpiresAt??Infinity);if(operation&&registered.status==='ready')operation.registerRoad(registered,input);return json(res,200,registered);
       }
       if (url.pathname === '/api/charging') {
         if(req.method !== 'GET')return fail(res,405,'METHOD_NOT_ALLOWED','Use GET for charging discovery.');
@@ -327,7 +337,7 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
       }
       if (url.pathname.startsWith('/api/')) return fail(res, 404, 'NOT_FOUND', 'This endpoint is not available.');
       if (!['GET', 'HEAD'].includes(req.method)) return fail(res, 405, 'METHOD_NOT_ALLOWED', 'Use GET for this page.');
-      const fuelMath=['/shared/fuel-split.mjs','/shared/fuel-purchases.mjs','/shared/road-stops.mjs','/shared/road-sphere.mjs'].includes(url.pathname);
+      const fuelMath=['/shared/fuel-split.mjs','/shared/fuel-purchases.mjs','/shared/road-stops.mjs','/shared/road-sphere.mjs','/shared/stay-dining.mjs'].includes(url.pathname);
       const root = await realpath(fuelMath?path.resolve(publicDir,'../shared'):publicDir);
       const filename = fuelMath?url.pathname.slice('/shared/'.length):url.pathname === '/' ? 'index.html' : rawPath.slice(1);
       const candidate = path.resolve(root, filename);
@@ -362,7 +372,7 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
     const budgetDrain=/** @type {{close?:()=>Promise<void>}} */(liveServices.budget).close?.();
     const httpClosed=new Promise((resolve,reject)=>server.close(error=>error&&/** @type {NodeJS.ErrnoException} */(error).code!=='ERR_SERVER_NOT_RUNNING'?reject(error):resolve(undefined)));
     server.closeIdleConnections();
-    const completion=Promise.allSettled([httpClosed,operationDrain,budgetDrain]);
+    const completion=Promise.allSettled([httpClosed,operationDrain,budgetDrain,googleVenues.close()]);
     shutdownPromise=(async()=>{
       const results=await completion;
       while(handlers.size)await Promise.allSettled([...handlers]);

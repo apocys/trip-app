@@ -3,13 +3,15 @@ import assert from 'node:assert/strict';
 import {chmod,link,mkdir,mkdtemp,readFile,rm,symlink,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
-import {createGoogleVenues} from '../server/google-venues.mjs';
+import {initializeGoogleVenueAdmissions} from '../server/google-venue-admissions.mjs';
+import {createGoogleVenues as rawGoogleVenues} from '../server/google-venues.mjs';
 
+function createGoogleVenues(options){const p=rawGoogleVenues(options);return {...p,prepare:(input,request={})=>p.prepare(input,{principal:'TEST ONLY direct',...request}),consume:(token,request={})=>p.consume(token,{principal:'TEST ONLY direct',...request})};}
 const CLOCK=Date.parse('2026-10-03T12:00:00.000Z'),KEY='AIza'+'A'.repeat(35),YEAR=365*86400000;
 const venue=(namespace='restaurant-osm')=>({namespace,id:'TEST_ONLY_osm-node-123',name:'TEST ONLY Café',address:'12 TEST ONLY Road',coordinates:[2.35,48.85]});
 const mapping=(namespace='restaurant-osm')=>({...venue(namespace),placeId:'TEST_ONLY_NOT_A_GOOGLE_PLACE_ID',verifiedAt:new Date(CLOCK-86400000).toISOString()});
 async function setup(t,{namespace='restaurant-osm'}={}){
- const directory=await mkdtemp(path.join(tmpdir(),'miloroute-google-venues-'));await chmod(directory,0o700);const filename=path.join(directory,'venues.json'),env={TRIP_GOOGLE_VENUES_ENABLED:'true',TRIP_GOOGLE_VENUES_APPROVED:'true',TRIP_GOOGLE_BROWSER_KEY:KEY,TRIP_GOOGLE_VENUE_MAPPINGS_FILE:filename};let clock=CLOCK;
+ const directory=await mkdtemp(path.join(tmpdir(),'miloroute-google-venues-'));await chmod(directory,0o700);const filename=path.join(directory,'venues.json'),env={TRIP_GOOGLE_VENUES_ENABLED:'true',TRIP_GOOGLE_VENUES_APPROVED:'true',TRIP_GOOGLE_BROWSER_KEY:KEY,TRIP_GOOGLE_VENUE_MAPPINGS_FILE:filename};let clock=CLOCK;env.TRIP_GOOGLE_VENUE_ADMISSION_FILE=path.join(directory,'views.json');env.TRIP_GOOGLE_VENUE_DAILY_LIMIT='2000';env.TRIP_GOOGLE_VENUE_MONTHLY_LIMIT='3000';env.TRIP_GOOGLE_VENUE_PRINCIPAL_DAILY_LIMIT='2000';assert.equal(await initializeGoogleVenueAdmissions(env.TRIP_GOOGLE_VENUE_ADMISSION_FILE,{now:()=>clock}),true);
  const write=async payload=>writeFile(filename,typeof payload==='string'?payload:JSON.stringify(payload),{mode:0o600});await write({version:1,venues:[mapping(namespace)]});t.after(()=>rm(directory,{recursive:true,force:true}));return {directory,filename,env,write,provider:createGoogleVenues({env,now:()=>clock}),setClock:value=>{clock=value;}};
 }
 test('feature defaults disabled and sanitized capabilities expose no secret or file path',async t=>{
@@ -47,7 +49,7 @@ test('concurrent consume releases browser configuration once and tokens are not 
  const f=await setup(t),prepared=await f.provider.prepare(venue()),results=await Promise.all([f.provider.consume(prepared.frameToken),f.provider.consume(prepared.frameToken)]);assert.equal(results.filter(Boolean).length,1);assert.equal(await createGoogleVenues({env:f.env,now:()=>CLOCK}).consume(prepared.frameToken),null);
 });
 test('pending token cap1000 rejects overflow and frees slots after consumption or original expiry',async t=>{
- const f=await setup(t),results=await Promise.all(Array.from({length:1001},()=>f.provider.prepare(venue()))),ready=results.filter(row=>row.status==='ready');assert.equal(ready.length,1000);assert.equal(new Set(ready.map(row=>row.frameToken)).size,1000);assert.equal(results.filter(row=>row.status==='unavailable').length,1);assert.ok(await f.provider.consume(ready[0].frameToken));assert.equal((await f.provider.prepare(venue())).status,'ready');f.setClock(CLOCK+120000);assert.equal((await f.provider.prepare(venue())).status,'ready');assert.equal(await f.provider.consume(ready[1].frameToken),null);
+ const f=await setup(t),results=[];for(let offset=0;offset<1001;offset+=100)results.push(...await Promise.all(Array.from({length:Math.min(100,1001-offset)},()=>f.provider.prepare(venue()))));const ready=results.filter(row=>row.status==='ready');assert.equal(ready.length,1000);assert.equal(new Set(ready.map(row=>row.frameToken)).size,1000);assert.equal(results.filter(row=>row.status==='unavailable').length,1);assert.ok(await f.provider.consume(ready[0].frameToken));assert.equal((await f.provider.prepare(venue())).status,'ready');f.setClock(CLOCK+120000);assert.equal((await f.provider.prepare(venue())).status,'ready');assert.equal(await f.provider.consume(ready[1].frameToken),null);
 });
 test('approval, key or reviewed mapping changes before consume revoke old frame authority',async t=>{
  const f=await setup(t);for(const mutate of [async()=>{f.env.TRIP_GOOGLE_VENUES_APPROVED='false';},async()=>{f.env.TRIP_GOOGLE_BROWSER_KEY='AIza'+'B'.repeat(35);},async()=>{await f.write({version:1,venues:[{...mapping(),placeId:'OTHER_TEST_ONLY_PLACE'}]});},async()=>{await chmod(f.filename,0o644);}]){f.env.TRIP_GOOGLE_VENUES_APPROVED='true';f.env.TRIP_GOOGLE_BROWSER_KEY=KEY;await chmod(f.filename,0o600);await f.write({version:1,venues:[mapping()]});const prepared=await f.provider.prepare(venue());assert.equal(prepared.status,'ready');await mutate();assert.equal(await f.provider.consume(prepared.frameToken),null);assert.equal(await f.provider.consume(prepared.frameToken),null);}

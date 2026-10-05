@@ -202,3 +202,9 @@ test('basic overnight batches discard all plans on expiry, cancellation or chang
   assert.equal(calls,2);assert.deepEqual(value,before);
  }
 });
+test('retained joint routing may preserve explicitly declared zero hotel fees; legacy and paid or energy-owning targets stay locked',async()=>{
+ const value=current(),{result,choices,hotelRecords}=setup();value.energyDraft.stops[1].cost='0';value.journey.energy.stops[1].costs[0].cents=0;
+ assert.deepEqual(overnightStaySlots(value,result,query,{now:time}),[]);assert.deepEqual(overnightStaySlots(value,result,query,{now:time,allowDeclaredZeroFees:true}).map(row=>row.id),['stay']);
+ const [plan]=await prepareOvernightAlternatives(value,{stopId:'stay',choices:[choices[0]],hotelRecords},{...deps(async request=>roadResult(request)),allowDeclaredZeroFees:true});assert.equal(plan.energyDraft.stops[1].cost,'0');assert.equal(plan.journey.energy.stops[1].costs[0].cents,0);
+ for(const change of [v=>v.energyDraft.stops[1].cost='1',v=>v.journey.energy.stops[1].costs[0].cents=1,v=>v.journey.energy.stops[1].energyRequired=true,v=>v.snapshot.stops[1].reservation='confirmed']){const forged=structuredClone(value);change(forged);assert.deepEqual(overnightStaySlots(forged,result,query,{now:time,allowDeclaredZeroFees:true}),[]);}
+});

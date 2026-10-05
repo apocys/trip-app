@@ -4,7 +4,7 @@ import {cp, mkdir, mkdtemp, readFile, writeFile, access} from 'node:fs/promises'
 import {execFileSync} from 'node:child_process';
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
-import {sha256,verifyCommand,verifyNodeSummary,verifySuite,verifyStableSources,verifyBuildParity,runCommand} from './release-gate-lib.mjs';
+import {sha256,isReleaseSource,releaseSuiteSettings,verifyCommand,verifyNodeSummary,verifySuite,verifyStableSources,verifyBuildParity,runCommand} from './release-gate-lib.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const mode=process.argv[2]??'full';
@@ -18,13 +18,13 @@ const interruption=new AbortController();for(const signal of ['SIGINT','SIGTERM'
 const env=Object.fromEntries(['PATH','HOME','TMPDIR','TEMP','TMP','SystemRoot','LANG','LC_ALL','TZ','TYPECHECK_TSC','TYPECHECK_TYPE_ROOTS','PLAYWRIGHT_MODULE','QA_CHROMIUM_EXECUTABLE_PATH'].filter(key=>process.env[key]!==undefined).map(key=>[key,process.env[key]]));
 const receipt={schemaVersion:1,status:'running',mode,automatedGatePassed:false,fullProductReady:false,productionReady:false,productionDeployed:false,testOnlySuppliers:true,checkedAt:new Date().toISOString(),sourceRevision:git('rev-parse','HEAD'),dirty:git('status','--porcelain').length>0,toolchain:{node:process.versions.node,platform:process.platform,architecture:process.arch},commands:[],browserReports:[],manualGates:manifest.manualGates.map(gate=>({...gate,status:'not-accepted'}))};
 async function sources(){
-  const files=execFileSync('git',['ls-files','--cached','--others','--exclude-standard','-z'],{cwd:root,encoding:'utf8'}).split('\0').filter(file=>/^(public|server|shared|scripts|tests|native|\.github)\//.test(file)||['package.json','jsconfig.json','jsconfig.sw.json','.gitignore'].includes(file));
+  const files=execFileSync('git',['ls-files','--cached','--others','--exclude-standard','-z'],{cwd:root,encoding:'utf8'}).split('\0').filter(isReleaseSource);
   return Object.fromEntries(await Promise.all([...new Set(files)].sort().map(async file=>[file,sha256(await readFile(path.join(root,file)))])));
 }
-async function command(name,args,cwd=root,extra={}){
+async function command(name,args,cwd=root,extra={},timeoutMs=300000){
   assert.ok(!interruption.signal.aborted,'Release run interrupted');
   console.log(`CHECK ${name}`);
-  const log=path.join(output,`${name}.log`),result=await runCommand(process.execPath,args,{cwd,env:{...env,...extra},timeoutMs:300000,log,abortSignal:interruption.signal});
+  const log=path.join(output,`${name}.log`),result=await runCommand(process.execPath,args,{cwd,env:{...env,...extra},timeoutMs,log,abortSignal:interruption.signal});
   receipt.commands.push({name,...result,log:path.relative(output,log),logSha256:sha256(await readFile(log))});verifyCommand(result);return result;
 }
 async function preflight(){
@@ -71,6 +71,7 @@ async function buildAndServe(snapshot){
 }
 try{
   await preflight();const before=await sources();receipt.sourceHashes=before;
+  receipt.deployment={sourceHashes:Object.fromEntries(Object.entries(before).filter(([file])=>file.startsWith('deployment/'))),containerVerified:false,hostedVerified:false};
   const testFiles=Object.keys(before).filter(file=>/^tests\/[^/]+\.test\.mjs$/.test(file));assert.ok(testFiles.length>0);
   await command('node-tests',['--test',...testFiles]);receipt.nodeTests=verifyNodeSummary(await readFile(path.join(output,'node-tests.log'),'utf8'));
   await command('lint',['scripts/check.mjs']);
@@ -78,7 +79,8 @@ try{
   await buildAndServe(before);
   if(mode==='full')for(const suite of manifest.browserSuites){
     const suiteOutput=path.join(output,`browser-${suite.name}`);await mkdir(suiteOutput);
-    const result=await command(`browser-${suite.name}`,[`scripts/${suite.script}-browser-check.mjs`],root,{QA_OUTPUT_DIR:suiteOutput});
+    const settings=releaseSuiteSettings(suite);
+    const result=await command(`browser-${suite.name}`,[`scripts/${suite.script}-browser-check.mjs`],root,{...settings.environment,QA_OUTPUT_DIR:suiteOutput},settings.timeoutMs);
     const reportFile=path.join(suiteOutput,suite.report),bytes=await readFile(reportFile),report=JSON.parse(bytes.toString());
     receipt.browserReports.push({name:suite.name,groups:verifySuite(result,report,before,suite.minimumChecks),report:path.relative(output,reportFile),sha256:sha256(bytes),scope:report.scope??'Controlled served browser regression'});
   }

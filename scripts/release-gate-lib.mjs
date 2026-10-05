@@ -6,6 +6,17 @@ import {readdir, readFile} from 'node:fs/promises';
 import path from 'node:path';
 
 export const sha256=value=>createHash('sha256').update(value).digest('hex');
+export const isReleaseSource=file=>/^(public|server|shared|scripts|tests|native|deployment|\.github)\//.test(file)||['package.json','jsconfig.json','jsconfig.sw.json','.gitignore','.dockerignore'].includes(file);
+/** Reviewed fixture knobs only; longer reading suites keep a separate bounded command deadline. */
+export function releaseSuiteSettings(suite){
+  const timeoutMs=suite.timeoutMs??300000;
+  assert.ok(Number.isSafeInteger(timeoutMs)&&timeoutMs>=1000&&timeoutMs<=900000,'Invalid suite deadline');
+  const environment=suite.environment??{};
+  const allowed=['QA_ENERGY_KIND','QA_READING_MS','QA_MEALS','QA_EARLY_LUNCH','QA_NOON_RECOVERY','QA_CONFIRMED','QA_ROOM'];
+  assert.ok(environment&&typeof environment==='object'&&!Array.isArray(environment)&&Object.entries(environment).every(([key,value])=>allowed.includes(key)&&typeof value==='string'&&value.length<=30),'Invalid suite fixture environment');
+  if(environment.QA_READING_MS!==undefined){const reading=Number(environment.QA_READING_MS);assert.ok(/^\d+$/.test(environment.QA_READING_MS)&&Number.isSafeInteger(reading)&&reading>=0&&reading+30000<timeoutMs,'Reading must fit inside the suite deadline');}
+  return {timeoutMs,environment};
+}
 export function verifyCommand(result){
   assert.ok(result && result.exitCode===0 && !result.signal && !result.timedOut && !result.error,'Release command failed, timed out or was interrupted');
 }

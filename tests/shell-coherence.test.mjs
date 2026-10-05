@@ -31,16 +31,17 @@ test('other documents, API, data and external-frame requests remain outside the 
  const f=fixture();for(const path of ['/api/route','/data/places.json','/google-venue.html','/TEST-ONLY-away.html'])assert.equal(await f.fetch(path,'navigate'),null);
 });
 
-function installer({fault=null,existing=false}={}){
+function installer({fault=null,existing=false,beforeAssetFetch=null,beforePut=null}={}){
  const body={'/index.html':'<!doctype html>A','/app.js':'export const release="A";'},hash=bytes=>globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(bytes)).then(bytes=>Buffer.from(bytes).toString('hex'));
  return (async()=>{
   const manifest=JSON.stringify({schemaVersion:1,assets:Object.fromEntries(await Promise.all(Object.entries(body).map(async([url,text])=>[url,await hash(text)])))}),release=await hash(manifest),handlers={},stored=new Map(),removed=[],requests=[];
-  const cache={put:async(url,value)=>stored.set(url,await value.text())};
-  const caches={keys:async()=>existing?['test-candidate']:[],open:async()=>cache,delete:async name=>{removed.push(name);return true;}};
+  const cache={put:async(url,value)=>{await beforePut?.(url);stored.set(url,await value.text());}};
+  const caches={keys:async()=>existing?['test-candidate']:[],open:async()=>cache,delete:async name=>{removed.push(name);stored.clear();return true;}};
   const self={location:{origin:'https://trip.test'},addEventListener:(name,handler)=>handlers[name]=handler};
   const fetch=async request=>{
    requests.push({path:new URL(request.url).pathname,cache:request.cache});const url=new URL(request.url).pathname;
    if(url==='/shell-manifest.json')return new Response(manifest+(fault==='manifest'?' ':''));
+   await beforeAssetFetch?.(url);
    if(url==='/app.js'&&fault==='network')throw Error('TEST ONLY disconnect');
    const mime=url.endsWith('.js')?'text/javascript':'text/html';
    const response=new Response(body[url]+(url==='/app.js'&&fault==='bytes'?'changed':''),{status:url==='/app.js'&&fault==='missing'?404:200,headers:{'Content-Type':url==='/app.js'&&fault==='mime'?'text/html':mime}});
@@ -56,6 +57,20 @@ test('installer accepts only a whole hash-bound document/module candidate and by
 });
 for(const fault of ['manifest','bytes','mime','missing','network','redirect'])test(`installer rejects ${fault} without leaving a candidate cache`,async()=>{
  const f=await installer({fault});await assert.rejects(f.run());if(fault==='manifest'){assert.deepEqual(f.removed,[]);assert.equal(f.requests.length,1);}else assert.deepEqual(f.removed,['test-candidate']);
+});
+for(const heldPhase of ['fetch','put'])test(`failed installer drains a pending sibling ${heldPhase} before rejecting and deleting its candidate`,async()=>{
+ let release,markStarted,finished=false;
+ const held=new Promise(resolve=>release=resolve),started=new Promise(resolve=>markStarted=resolve);
+ const hold=async url=>{if(url==='/index.html'){markStarted();await held;}};
+ const f=await installer({fault:'network',beforeAssetFetch:async url=>{if(heldPhase==='fetch')await hold(url);if(url==='/app.js')await started;},beforePut:heldPhase==='put'?hold:null});
+ const result=f.run().then(()=>{finished=true;return null;},error=>{finished=true;return error;});
+ try{
+  await started;await new Promise(resolve=>setImmediate(resolve));
+  assert.deepEqual(f.removed,[],'The failed candidate must survive until every sibling operation has drained');
+  assert.equal(finished,false,'Installation must remain pending while a sibling can still write');
+ }finally{release();await result;}
+ assert.match(String(await result),/TEST ONLY disconnect/);
+ assert.deepEqual(f.removed,['test-candidate']);assert.deepEqual([...f.stored],[],'Cleanup after the last write must leave no failed candidate entries');
 });
 test('failed same-release reinstall never removes the existing active cache',async()=>{
  const f=await installer({fault:'network',existing:true});await assert.rejects(f.run());assert.deepEqual(f.removed,[]);

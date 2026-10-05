@@ -35,7 +35,7 @@ test('usable corridor intervals exclude declared breaks and leg endpoints',()=>{
 
 test('meal corridor does not turn an overnight gap into usable road time',()=>{
  const source=route([5400,14400]),stops=[stop('hotel',[1,0],'stay')],raw=context(stops);raw.schedule.stops[0].nextDepartureLocal='2026-10-04T11:00';
- const first=deriveMealRoadAreas(source,raw,WINDOW),next=deriveMealRoadAreas(source,raw,'2026-10-04:lunch');assert.equal(first.status,'ready');assert.ok(first.areas.every(area=>area.legIndex===0&&area.localDate==='2026-10-03'));assert.equal(next.status,'ready');assert.ok(next.areas.every(area=>area.legIndex===1&&area.localDate==='2026-10-04'));assert.ok(next.areas.every(area=>area.elapsedSeconds>0&&area.elapsedSeconds<14400));
+ const first=deriveMealRoadAreas(source,raw,WINDOW),next=deriveMealRoadAreas(source,raw,'2026-10-04:lunch');assert.equal(first.status,'ready');assert.equal(first.areas.length,1);assert.equal(first.areas[0].planningBasis,'hotel-stay-proximity');assert.equal(first.areas[0].hostStopId,'hotel');assert.deepEqual(first.areas[0].point,stops[0].point);assert.equal(first.areas[0].localDate,'2026-10-03');assert.equal(first.areas[0].entranceVerified,false);assert.equal(Object.hasOwn(first.areas[0],'legIndex'),false);assert.equal(next.status,'ready');assert.ok(next.areas.every(area=>area.legIndex===1&&area.localDate==='2026-10-04'));assert.ok(next.areas.every(area=>area.elapsedSeconds>0&&area.elapsedSeconds<14400));
 });
 
 test('unknown stop timing retains only known driving prefix and labels sampling limited',()=>{

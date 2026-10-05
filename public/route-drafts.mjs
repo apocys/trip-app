@@ -2,9 +2,10 @@ import { validPoint } from './locations.mjs';
 import {normalizeTripStops,tripWaypointPoints} from './trip-stops.mjs';
 import {normalizeTripSchedule} from './trip-schedule.mjs';
 import {normalizeTripExpenses} from './trip-expenses.mjs';
-import {normalizeTripMeals} from './trip-meals.mjs';
+import {normalizeTripMeals,tripMealsForStorage} from './trip-meals.mjs';
 import {normalizeNavigationProgress} from './navigation-progress.mjs';
 import {normalizeMealPreferences} from './meal-agenda.mjs';
+import {locationHistoryForStorage} from './location-history.mjs';
 const key='miloroute.road-drafts.v1',MAX_ROAD_DRAFTS=10,MAX_HISTORY_CHARS=4500000;
 export function validRoadSnapshot(snapshot) {
   try {
@@ -33,7 +34,7 @@ function expensesForStorage(snapshot) {
   try{return Object.hasOwn(snapshot,'expenses')?{expenses:normalizeTripExpenses(snapshot.expenses)}:{};}catch{return {};}
 }
 function mealsForStorage(snapshot,stops) {
-  try{return Object.hasOwn(snapshot,'meals')?{meals:normalizeTripMeals(snapshot.meals,stops)}:{};}catch{return {};}
+  try{return Object.hasOwn(snapshot,'meals')?{meals:tripMealsForStorage(snapshot.meals,stops)}:{};}catch{return {};}
 }
 function mealPreferencesForStorage(snapshot) {
   try{return Object.hasOwn(snapshot,'mealPreferences')?{mealPreferences:normalizeMealPreferences(snapshot.mealPreferences)}:{};}catch{return {};}
@@ -42,7 +43,7 @@ function mealPreferencesForStorage(snapshot) {
 /** @param {any} snapshot @param {{departureDate?:string}} options */
 export function roadSnapshotForStorage(snapshot,{departureDate}={}) {
   if(!validRoadSnapshot(snapshot))throw new TypeError('Invalid road snapshot.');
-  const point=value=>({label:value.label,coordinates:[...value.coordinates],...(typeof value.id==='string'&&value.id.length<=100?{id:value.id}:{}),...(value.source&&typeof value.source.name==='string'&&publicSourceUrl(value.source.url)?{source:{name:value.source.name.slice(0,240),url:publicSourceUrl(value.source.url)}}:{})});
+  const point=value=>{const locationHistory=locationHistoryForStorage(value);return {label:value.label,coordinates:[...value.coordinates],...(locationHistory?{locationHistory}:{}),...(typeof value.id==='string'&&value.id.length<=100?{id:value.id}:{}),...(value.source&&typeof value.source.name==='string'&&publicSourceUrl(value.source.url)?{source:{name:value.source.name.slice(0,240),url:publicSourceUrl(value.source.url)}}:{})};};
   const stops=normalizeTripStops(snapshot.stops??[]),result=snapshot.result;
   const navigationProgress=departureDate===undefined?null:normalizeNavigationProgress(snapshot.navigationProgress,snapshot,departureDate);
   const source={};
