@@ -1,0 +1,18 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Country declaration must present country names rather than a raw two-letter text field.
+
+'INPUT' !== 'SELECT'
+
+    at file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/easy-country-next/candidate/scripts/easy-country-browser-check.mjs:42:9 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'INPUT',
+  expected: 'SELECT',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.1

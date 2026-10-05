@@ -1,0 +1,34 @@
+{
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n'' !== 'AF'\n",
+  "checks": [],
+  "errors": [],
+  "counts": {
+    "roads": 1,
+    "restaurants": 0,
+    "hotels": 0,
+    "comparison": 0,
+    "fuel": 0,
+    "charging": 0,
+    "evQuotes": 0,
+    "advanced": 0
+  },
+  "dialog": "Find your stops\nTEST ONLY — Place Bellecour, Lyon\nTEST ONLY — Allées provençales, Montélimar\n\n2 · 2026-10-07\n\nStays\n2\nFind fuel stations\nE10\nRefill not planned\nTravellers\nGuest nationality\nChoose a country\nAfghanistan\nÅland Islands\nAlbania\nAlgeria\nAmerican Samoa\nAndorra\nAngola\nAnguilla\nAntarctica\nAntigua & Barbuda\nArgentina\nArmenia\nAruba\nAustralia\nAustria\nAzerbaijan\nBahamas\nBahrain\nBangladesh\nBarbados\nBelarus\nBelgium\nBelize\nBenin\nBermuda\nBhutan\nBolivia\nBosnia & Herzegovina\nBotswana\nBouvet Island\nBrazil\nBritish Indian Ocean Territory\nBritish Virgin Islands\nBrunei\nBulgaria\nBurkina Faso\nBurundi\nCambodia\nCameroon\nCanada\nCape Verde\nCaribbean Netherlands\nCayman Islands\nCentral African Republic\nChad\nChile\nChina\nChristmas Island\nCocos (Keeling) Islands\nColombia\nComoros\nCongo - Brazzaville\nCongo - Kinshasa\nCook Islands\nCosta Rica\nCôte d’Ivoire\nCroatia\nCuba\nCuraçao\nCyprus\nCzechia\nDenmark\nDjibouti\nDominica\nDominican Republic\nEcuador\nEgypt\nEl Salvador\nEquatorial Guinea\nEritrea\nEstonia\nEswatini\nEthiopia\nFalkland Islands (Islas Malvinas)\nFaroe Islands\nFiji\nFinland\nFrance\nFrench Guiana\nFrench Polynesia\nFrench Southern Territories\nGabon\nGambia\nGeorgia\nGermany\nGhana\nGibraltar\nGreece\nGreenland\nGrenada\nGuadeloupe\nGuam\nGuatemala\nGuernsey\nGuinea\nGuinea-Bissau\nGuyana\nHaiti\nHeard & McDonald Islands\nHonduras\nHong Kong\nHungary\nIceland\nIndia\nIndonesia\nIran\nIraq\nIreland\nIsle of Man\nIsrael\nItaly\nJamaica\nJapan\nJersey\nJordan\nKazakhstan\nKenya\nKiribati\nKuwait\nKyrgyzstan\nLaos\nLatvia\nLebanon\nLesotho\nLiberia\nLibya\nLiechtenstein\nLithuania\nLuxembourg\nMacao\nMadagascar\nMalawi\nMalaysia\nMaldives\nMali\nMalta\nMarshall Islands\nMartinique\nMauritania\nMauritius\nMayotte\nMexico\nMicronesia\nMoldova\nMonaco\nMongolia\nMontenegro\nMontserrat\nMorocco\nMozambique\nMyanmar (Burma)\nNamibia\nNauru\nNepal\nNetherlands\nNew Caledonia\nNew Zealand\nNicaragua\nNiger\nNigeria\nNiue\nNorfolk Island\nNorth Korea\nNorth Macedonia\nNorthern Mariana Islands\nNorway\nOman\nPakistan\nPalau\nPalestine\nPanama\nPapua New Guinea\nParaguay\nPeru\nPhilippines\nPitcairn Islands\nPoland\nPortugal\nPuerto Rico\nQatar\nRéunion\nRomania\nRussia\nRwanda\nSamoa\nSan Marino\nSão Tomé & Príncipe\nSaudi Arabia\nSenegal\nSerbia\nSeychelles\nSierra Leone\nSingapore\nSint Maarten\nSlovakia\nSlovenia\nSolomon Islands\nSomalia\nSouth Africa\nSouth Georgia & South Sandwich Islands\nSouth Korea\nSouth Sudan\nSpain\nSri Lanka\nSt. Barthélemy\nSt. Helena\nSt. Kitts & Nevis\nSt. Lucia\nSt. Martin\nSt. Pierre & Miquelon\nSt. Vincent & Grenadines\nSudan\nSuriname\nSvalbard & Jan Mayen\nSweden\nSwitzerland\nSyria\nTaiwan\nTajikistan\nTanzania\nThailand\nTimor-Leste\nTogo\nTokelau\nTonga\nTrinidad & Tobago\nTunisia\nTürkiye\nTurkmenistan\nTurks & Caicos Islands\nTuvalu\nU.S. Outlying Islands\nU.S. Virgin Islands\nUganda\nUkraine\nUnited Arab Emirates\nUnited Kingdom\nUnited States\nUruguay\nUzbekistan\nVanuatu\nVatican City\nVenezuela\nVietnam\nWallis & Futuna\nWestern Sahara\nYemen\nZambia\nZimbabwe\nChoose a country to check hotel prices.\nDepartures after each new stay\nNext departure · 2026-10-08\nNext departure · 2026-10-09\n\nCheck the highlighted guest details.\n\nFix\nFind options\nCancel\n\nBounded search · no booking\n\nSources & limits",
+  "sourceHashes": {
+    "scripts/browser-navigation.mjs": "bd48966b358a7295ffe2f0e63c254c24153ef82d09b6287b07dae450de19e27b",
+    "public/app.js": "e7117abdb19fac15eaf8f989790bac40512bc4a6eb0b004aafbbb3628a0422a1",
+    "public/sw.js": "eb46e34b00b91ab532052ef62e1f2b7a8d86ae45ea88c1026d70062ce042c19f",
+    "public/easy-trip-drafts.mjs": "300cb288494cf7b5aec80b413df019187a3c597eadbc9e286684f7a1de6d7804",
+    "public/easy-hotel-drafts.mjs": "b4d5713d98857a4790fdd60d691cf8777f41ea4d67ca36f58bc664349d7da293",
+    "public/overnight-journeys.mjs": "5412364e07ef04f8635416db6d62cfec187300a63f5983ce04a1f708288d4c93",
+    "public/trip-source-preparation-ui.mjs": "d773551fba39235c935494cfbaa4af5083f109bfc576b37cb13efe851126e6e5",
+    "public/trip-source-preparation-i18n.mjs": "f9f1a5ca33741fb50529014e06153a0d2626e8560c710f6d3c3d4422072d85a2",
+    "public/guest-countries.mjs": "0f175f9528760890595b442403a3f7c86ea2e67483a8e0355e61a654a6cd9044",
+    "public/trip-source-preparation.css": "faa59f043209bc05b0e3dc5998608b39d977cd72a71c6636fad318b0d47e3dca",
+    "public/itinerary-comparison-ui.mjs": "096c420067a18cf5e962e15cc9c4b104728d925d87baecf83f3d312a9548a621",
+    "public/meal-source-preparation.mjs": "3e0a2d41016b183ea9b6eb754f7466e4e436dcdf739e3544a4a395cbb065dff0",
+    "public/trip-schedule.mjs": "a6b917802ecf9846823a714b6f10e5113f57b4b5b37cd5758d3d7d715946120b",
+    "server/itinerary-comparison.mjs": "df99fb919a55e8b1dfb730f5f039d7fdf5cfbd122e2148dcf527fa328b156b0f",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "6a5810209f25bb9015d7c852fc472a0862378de773eb368e8b1c4f17a85ee9aa",
+    "scripts/easy-country-browser-check.mjs": "caacbd529358e26ee47f5d9536815d81ae9358b3c877294f33805a8dee7681d2"
+  }
+}

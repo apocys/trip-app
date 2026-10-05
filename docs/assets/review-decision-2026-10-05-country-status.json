@@ -1,0 +1,37 @@
+{
+  "status": "pending-unaccepted",
+  "scope": "A16 isolated Easy guest nationality country-name selection",
+  "unitTests": {
+    "tests": 65,
+    "passed": 65,
+    "failed": 0,
+    "log": "green-unit.log"
+  },
+  "servedRed": {
+    "expectedFailure": "Country declaration is INPUT, expected SELECT",
+    "log": "red-browser.log",
+    "report": "red-browser/easy-country-failure.json"
+  },
+  "servedCandidate": {
+    "status": "failed",
+    "assertion": "Native select keyboard sequence Home/ArrowDown expected immediate AF, actual empty value; option commitment has not yet been verified.",
+    "log": "green-browser.log",
+    "report": "green-browser/easy-country-failure.json"
+  },
+  "notRun": [
+    "Both typechecks",
+    "Final coherent shell/hygiene",
+    "Complete served country regression",
+    "Existing served helpers regression",
+    "Final visual verdict",
+    "Parent integration or full gate"
+  ],
+  "parentWrites": false,
+  "supplierScope": "Synthetic fixture only; no booking or authentic/native acceptance",
+  "pendingIssues": [
+    "Country select keyboard commitment needs test diagnosis and real verification before acceptance.",
+    "Full two-night exact outbound ISO2, language focus, unknown raw declaration correction/Cancel and 320/390 fit assertions are present but were not reached after the first keyboard assertion.",
+    "Candidate rejects reserved/deprecated/unknown declarations (including ZZ) rather than silently inferring country. Server manual provider form remains regex-only by design of bounded scope.",
+    "Country options are full 249 assigned ISO2 values; runtime localized names are not hotel-provider market coverage. Browser Intl compatibility/native picker and traveller acceptance remain unverified."
+  ]
+}

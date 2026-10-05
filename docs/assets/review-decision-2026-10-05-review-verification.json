@@ -1,0 +1,21 @@
+{
+  "status": "pass",
+  "rankedRows": 48,
+  "unresolved": 35,
+  "controlledScopes": 13,
+  "localLinksChecked": 356,
+  "sourceHashesUnchanged": 610,
+  "artifactHashesChecked": 71,
+  "commandLogsChecked": 31,
+  "browserReportsChecked": 27,
+  "productionDeployed": false,
+  "reviewOnly": true,
+  "lint": "pass - 485 files",
+  "bothTypechecks": "pass",
+  "runtimeChangedByReview": false,
+  "docs": {
+    "docs/PROJECT-REVIEW.md": "4f2c9196d87805b906e984dd3c2a6ea2db6bf683aa29906cb78e9485675469f4",
+    "docs/EXPERIENCE-ROADMAP.md": "c1cf3be0bbbcaf96fc462f01a725e5bcf7b70fae7fe0c83225c63bfbf42afc91",
+    "docs/RELEASE-GATE.md": "88ca708d4d9e01efe5121c8ef9bde52d51024e90f7a1843f45c9771c311d815f"
+  }
+}

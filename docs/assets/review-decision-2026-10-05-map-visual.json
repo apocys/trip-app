@@ -1,0 +1,11 @@
+{
+  "score": 94,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "The captured correction link wraps within the existing credit gutter on FR320; IGN stays on its own line.",
+    "Provider-specific credits replace the old guessed OSM line, with no added panel or changed navigation hierarchy."
+  ],
+  "suggestions": [],
+  "reasoning": "Root inspected final integrated FR320 normal and EN320 replay against previous served references. Both credits remain clear of controls; original Milo branding, pins and replay car remain visible. External map tiles are blocked in this synthetic check."
+}

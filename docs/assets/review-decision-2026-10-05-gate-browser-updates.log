@@ -1,0 +1,10 @@
+PASS First installation stays quiet
+PASS Installed update waits without reloading or changing an unsaved trip
+PASS Waiting banner EN/FR320/390 is touch-sized and keeps trip fields
+PASS Late second tab observes waiting and keeps the old worker active
+PASS Closing every app tab activates the waiting release
+PASS Activated public shell and update observer work offline
+PASS A failed shell installation preserves the active client/cache
+PASS Unexpected external activation cannot trigger an automatic app reload
+PASS A running legacy app receives the current release without reloading
+PASS Native back/forward restoration resynchronizes a waiting update

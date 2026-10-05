@@ -1,0 +1,27 @@
+# A18 isolated lifecycle WIP review — paused 5 October 2026
+
+The fresh versioned candidate is preserved for review. Nothing is merged into the parent or deployed. A18 remains open.
+
+## Working evidence
+
+- Versioned generation, process-local review handle, original family spend and source ceilings, one bounded explicit choice action, exact private family-observed hotel membership, actual server comparison registration, atomic server candidate version publication and known-preview discard have been implemented.
+- Private descendant roads are clamped to the action/source horizon at authoritative publication; lineage tombstones also retain their actual issuer horizon after original-family pruning. Legacy/v2 descendant-root starts fail closed.
+- The latest served short-idle run passes nine groups: both generated hotel replacements, preserved six fixed meals and all other drafts, actual HTTP forgery/mixed-version/descendant rejection, held-route Cancel/focus, Apply/Save. Source hashes match before, after and current candidate bytes.
+- A separate served original-confirmed-stay run passes nine groups including visible Booked stay · kept and replacement of only the missing night. Its bytes predate the final private meal-policy registration validator, so repeat that acceptance on final bytes when work resumes.
+- Ten targeted lifecycle unit cases and four transport cases passed at an earlier source snapshot. The broader related suite passed781 tests at an earlier snapshot. Neither is a final current-byte gate.
+- Typecheck was green twice earlier. The latest run failed on a test tuple message type; String(name) was corrected afterward but typecheck has not been rerun. Shell refresh succeeded in the owned candidate; final lint/build/full gate were not run.
+
+## Ordered remaining issues
+
+1. **P1 — Cancel during prepared-response delivery is not fully fenced server-side.** Explicit discard handles a known private preview. If server /prepare succeeds and Cancel arrives before local preview assignment, empty ordinary retirement preserves a pending server nonce. Add action-owned pending proof and explicit successful-check retirement acknowledgement, distinguishing it from default canceled retirement. Test held prepare response, Cancel, new Check and late cleanup. Old cleanup must never discard a newer action.
+2. **P1 — Use response loss can diverge private server/UI review versions.** Server publication may succeed while the browser cancels or loses its acknowledgement and keeps the old baseline. Keep idempotent publication, add deliberate reconciliation or truthful recovery, and test a held response/offline/Cancel after atomic server update. No silent source refresh or new family.
+3. **P1 — Real three/five-minute reading acceptance is pending.** A fake-clock minute-five server test passes; actual served runs used a 10ms development idle. The browser script defaults to300000ms, but no real minute-five run was launched before the review pause. Verify zero idle API calls, original issuer times, same family counters and bounded fresh action.
+4. **P1 — Genuine fixed-stop fuel/EV requalification remains unavailable.** Controls intentionally remain basic roads/stays only. Existing private fuel/EV branch proof is coupled to old abort guards and old hotel ownership. Mint a retained private seam while generation is valid; size owned fuel purchases on the exact new final road, rederive EV prefix SOC/clock and every affected fixed session, preserve restaurants/stays/declarations and original quotas/TTLs. No old quantities/sessions or cloned pseudo-proof are reusable authority.
+5. **P1 — Final quality gates and late failure matrix are incomplete.** Rerun both typechecks, current related unit/HTTP suites and lint, add cancellation/drain/replay/capacity/private-source-expiry/clock/registration ownership tests against current bytes. Final authentic provider spend acceptance, process/replica failure, old-server/rollback and deployed compatibility remain unverified. No full release claim.
+6. **P2 — Hotel target restrictions remain inherited.** Fee/window/energy-bound targets are still withheld by the existing overnight helper. Source unknowns stay unknown and full cost/booking remains unconfirmed. Expand safely only with exact declaration/cash/timing proof.
+7. **P2 — Choice quality and usability need authentic supply/user evidence.** Current compact EN/FR layout is coherent, with short names, addresses, room/full-party prices, icons and map/call links. Synthetic pools usually yield only one alternative per night; photographs, broader offers and independent travellers have not been assessed here. The long eight-stop review still presents many repeated venue/review actions.
+8. **P2 — Known-preview Cancel/dispose cleanup is best effort while offline.** A lost discard request cannot revoke remote process state immediately; local capabilities are removed and expire at original source times. Explain/reconcile online recovery without claiming price expiry or renewing private authority.
+
+## Product and privacy boundaries
+
+All provider fixtures, routes, quotes and declared confirmed reservations here are TEST ONLY synthetic data. There is no room hold/booking, authentic occupancy or production service. Review/preview handles remain in private in-memory closures/registries and are absent from saved/exported drafts. No new dependency, provider cap increase, arbitrary24-attempt default, commit, push or parent write was made. Current maxRetained/active/drain/source bounds still apply.

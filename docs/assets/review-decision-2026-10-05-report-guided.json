@@ -1,0 +1,117 @@
+{
+  "status": "pass",
+  "checkedAt": "2026-10-05T03:11:38.298Z",
+  "testOnlySuppliers": true,
+  "productionDeployed": false,
+  "fullProductReady": false,
+  "checks": [
+    {
+      "name": "Primary Easy action opens matching stop planning without a separate Find stops action",
+      "result": "pass"
+    },
+    {
+      "name": "Compact alternatives keep incomplete costs and disabled unreviewed Apply visible",
+      "result": "pass"
+    },
+    {
+      "name": "Native details retain reviewed itinerary on acknowledgement redraw",
+      "result": "pass"
+    },
+    {
+      "name": "EN/FR compact results fit 320/390px with accessible 44px actions and retained details",
+      "result": "pass"
+    },
+    {
+      "name": "Expanded sources stay bounded and keyboard-closeable on a narrow phone",
+      "result": "pass"
+    },
+    {
+      "name": "Reviewed plan applies once, saves and exports ordered stops; receiving apps remain untested",
+      "result": "pass"
+    },
+    {
+      "name": "Missing departure time keeps useful road and focuses visible input without silent planning",
+      "result": "pass"
+    },
+    {
+      "name": "Cancel during road search prevents late source dialog and silent Apply",
+      "result": "pass"
+    },
+    {
+      "name": "Input edit while waiting revokes the old continuation",
+      "result": "pass"
+    },
+    {
+      "name": "Road failure produces explicit scoped feedback without supplier retry",
+      "result": "pass"
+    },
+    {
+      "name": "Invalid saved expense reveals the exact field without road or supplier work",
+      "result": "pass"
+    }
+  ],
+  "screenshots": [
+    "guided-trip-entry-en-390.png",
+    "guided-trip-summary-en-320.png",
+    "guided-trip-summary-en-390.png",
+    "guided-trip-results-en-320.png",
+    "guided-trip-results-en-390.png",
+    "guided-trip-results-fr-320.png",
+    "guided-trip-results-fr-390.png"
+  ],
+  "requests": [
+    "/api/geocode",
+    "/api/geocode",
+    "/api/route",
+    "/api/trip-stops",
+    "/api/planning-operations",
+    "/api/meal-corridor/batch",
+    "/api/route",
+    "/api/route",
+    "/api/route",
+    "/api/itinerary-comparison",
+    "/api/planning-operations/retire",
+    "/api/trip-stops",
+    "/api/geocode",
+    "/api/geocode",
+    "/api/route",
+    "/api/trip-stops",
+    "/api/geocode",
+    "/api/geocode",
+    "/api/route",
+    "/api/geocode",
+    "/api/geocode",
+    "/api/route",
+    "/api/geocode",
+    "/api/geocode",
+    "/api/route",
+    "/api/geocode",
+    "/api/geocode"
+  ],
+  "gps": 0,
+  "errors": [],
+  "sourceHashes": {
+    "scripts/browser-navigation.mjs": "bd48966b358a7295ffe2f0e63c254c24153ef82d09b6287b07dae450de19e27b",
+    "public/app.js": "e7117abdb19fac15eaf8f989790bac40512bc4a6eb0b004aafbbb3628a0422a1",
+    "public/index.html": "ffca8743befa9a8b0638c0478f44d7c660230a9a0dc03d7281387a521032030b",
+    "public/guided-trip-flow.mjs": "833ee88fedcaf667d569b056cbcfc51df19129f46642064ab616a3eec99df0d3",
+    "public/guided-trip-i18n.mjs": "ffa0281f94ff4c1dbe539324bcf63e5a5f5cda79255b9207c312d6fd7622ede1",
+    "public/trip-interface.css": "073779b6738a21ab15b943f50ac03820b1cfc3dbb3f7a35ee9f81acbb744d175",
+    "public/trip-source-preparation-ui.mjs": "11840489832f26be24bdbf6f631157afeb7c2749059b81ee572e7055f67057c4",
+    "public/trip-source-preparation-i18n.mjs": "9fc167086b2abca47e1f2cded7167d835dbde7f46ed73fd9a66ddf0839fffc6a",
+    "public/trip-source-preparation.css": "faa59f043209bc05b0e3dc5998608b39d977cd72a71c6636fad318b0d47e3dca",
+    "public/sw.js": "6e2759a627f0bfb689c3b87060adc5af5d13cd9fee4a57fbeaf7bc02035d77d1"
+  },
+  "verifiedSourceHashes": {
+    "scripts/browser-navigation.mjs": "bd48966b358a7295ffe2f0e63c254c24153ef82d09b6287b07dae450de19e27b",
+    "public/app.js": "e7117abdb19fac15eaf8f989790bac40512bc4a6eb0b004aafbbb3628a0422a1",
+    "public/index.html": "ffca8743befa9a8b0638c0478f44d7c660230a9a0dc03d7281387a521032030b",
+    "public/guided-trip-flow.mjs": "833ee88fedcaf667d569b056cbcfc51df19129f46642064ab616a3eec99df0d3",
+    "public/guided-trip-i18n.mjs": "ffa0281f94ff4c1dbe539324bcf63e5a5f5cda79255b9207c312d6fd7622ede1",
+    "public/trip-interface.css": "073779b6738a21ab15b943f50ac03820b1cfc3dbb3f7a35ee9f81acbb744d175",
+    "public/trip-source-preparation-ui.mjs": "11840489832f26be24bdbf6f631157afeb7c2749059b81ee572e7055f67057c4",
+    "public/trip-source-preparation-i18n.mjs": "9fc167086b2abca47e1f2cded7167d835dbde7f46ed73fd9a66ddf0839fffc6a",
+    "public/trip-source-preparation.css": "faa59f043209bc05b0e3dc5998608b39d977cd72a71c6636fad318b0d47e3dca",
+    "public/sw.js": "6e2759a627f0bfb689c3b87060adc5af5d13cd9fee4a57fbeaf7bc02035d77d1"
+  }
+}
