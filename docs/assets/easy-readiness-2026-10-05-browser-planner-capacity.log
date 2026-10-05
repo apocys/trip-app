@@ -1,0 +1,34 @@
+PASS Road rate limit en preserves selected road and inputs without retry fanout
+PASS Preparation rate limit en preserves private declarations and explicit retry
+PASS Road rate limit fr preserves selected road and inputs without retry fanout
+PASS Preparation rate limit fr preserves private declarations and explicit retry
+PASS Road capacity en 320px preserves selected road and exact inputs
+PASS Preparation capacity en 320px preserves trip and retries successfully
+PASS Live hotel capacity en 320px keeps dates, guests and road available for retry
+PASS Easy generation route capacity en 320px preserves the original itinerary
+PASS Road capacity en 390px preserves selected road and exact inputs
+PASS Preparation capacity en 390px preserves trip and retries successfully
+PASS Live hotel capacity en 390px keeps dates, guests and road available for retry
+PASS Easy generation route capacity en 390px preserves the original itinerary
+PASS Road capacity fr 320px preserves selected road and exact inputs
+PASS Preparation capacity fr 320px preserves trip and retries successfully
+PASS Live hotel capacity fr 320px keeps dates, guests and road available for retry
+PASS Easy generation route capacity fr 320px preserves the original itinerary
+PASS Road capacity fr 390px preserves selected road and exact inputs
+PASS Preparation capacity fr 390px preserves trip and retries successfully
+PASS Live hotel capacity fr 390px keeps dates, guests and road available for retry
+PASS Easy generation route capacity fr 390px preserves the original itinerary
+PASS Preparation fuel capacity en has honest busy feedback and usable retry
+PASS Preparation charging capacity en has honest busy feedback and usable retry
+PASS Meal preparation capacity en remains distinct from partial meal coverage
+PASS Easy EV session capacity en keeps declarations instead of showing EV incomplete
+PASS Easy fuel sizing capacity en preserves declarations and publishes no candidate
+PASS Late capacity after cancel en cannot leak into the next visible operation
+PASS Late capacity after pagehide en cannot leak into the next visible operation
+PASS Preparation fuel capacity fr has honest busy feedback and usable retry
+PASS Preparation charging capacity fr has honest busy feedback and usable retry
+PASS Meal preparation capacity fr remains distinct from partial meal coverage
+PASS Easy EV session capacity fr keeps declarations instead of showing EV incomplete
+PASS Easy fuel sizing capacity fr preserves declarations and publishes no candidate
+PASS Late capacity after cancel fr cannot leak into the next visible operation
+PASS Late capacity after pagehide fr cannot leak into the next visible operation

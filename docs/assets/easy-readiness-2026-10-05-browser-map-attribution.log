@@ -1,0 +1,8 @@
+PASS Actual TomTom adapter source replaces guessed OSM route copyright
+PASS Map redraw preserves focused attribution link
+PASS Actual adapter switch retains exact OSRM/FOSSGIS attribution/link; EN/FR320/390 credit fits and links are reachable
+PASS Actual app secondary replay uses captured OSRM credit and scope, stopping restores chosen road; no GPS
+PASS Actual save/open failed recheck retains historical captured source without fresh/provider rights claim
+PASS Actual driving controller start/reroute/stop passes captured new TomTom source after OSRM; one synthetic GPS watch, no real GPS
+PASS Actual Reset clears road credit and preserves approved IGN base-map attribution
+PASS Actual map omits unsafe, unknown, sample, absent and TomTom fix links; historical captured OSRM retains original only; clear removes both

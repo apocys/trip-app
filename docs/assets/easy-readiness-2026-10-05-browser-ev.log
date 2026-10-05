@@ -1,0 +1,22 @@
+RUN prepare 1 08:00 30 false
+PASS Explicit human vehicle, target, connector and directpayment controls ENFR320/390
+PASS No-charge baseline and two fresh whole-session alternatives retain setup separately from rest in private assessment
+PASS charged exact private Apply, saved addresses, road pins and ordered navigation
+RUN prepare 5 10:30 20 true
+PASS Final meal roads recompute exact arrivalSOC and dated charging minute before publish
+PASS with-meal exact private Apply, saved addresses, road pins and ordered navigation
+RUN prepare 10 08:00 30 true
+PASS Final overnight meal timing failure cannot authorize Apply
+RUN prepare 5 08:00 30 false
+PASS Dated hotel declarations and packed meal preferences participate in fresh charging alternatives
+PASS overnight exact private Apply, saved addresses, road pins and ordered navigation
+RUN prepare 1 08:00 50 false
+PASS no-charge exact private Apply, saved addresses, road pins and ordered navigation
+RUN prepare 2 08:00 20 false
+PASS Two sequential private whole sessions rescue a range-infeasible single-charge trip
+PASS two-session exact private Apply, saved addresses, road pins and ordered navigation
+RUN prepare 1 08:00 30 false
+PASS Unstable modeled durations cannot publish or Apply a charging alternative
+RUN prepare 1 08:00 30 false
+PASS Held tariff cancellation cannot add or publish a late trip
+13 freshEV served groups passed.

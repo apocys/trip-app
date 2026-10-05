@@ -1,0 +1,607 @@
+{
+  "status": "pass",
+  "checkedAt": "2026-10-05T04:56:14.533Z",
+  "scope": "TEST ONLY faithful hotel/fuel/EV supplier fixtures with real served orchestration/private source registries. No live supplier, automatic selection/assessment, booking, physical GPS or receiving navigation application proof.",
+  "checks": [
+    {
+      "name": "start phone layouts EN/FR320/390",
+      "result": "pass",
+      "evidence": "Page/dialog fit the viewport, guest fields16px, actual pointer targets44px, keyboard focus preserved, no opaque source tokens or raw coordinates in the user flow."
+    },
+    {
+      "name": "results phone layouts EN/FR320/390",
+      "result": "pass",
+      "evidence": "Page/dialog fit the viewport, guest fields16px, actual pointer targets44px, keyboard focus preserved, no opaque source tokens or raw coordinates in the user flow."
+    },
+    {
+      "name": "One-night source action returns current hotel and fuel choices",
+      "result": "pass",
+      "evidence": "One hotel request and one sampled fuel corridor (three source areas), exact child age/nationality, original undeclared energy/timing untouched, no automatic choice, quote, route detour or assessment."
+    },
+    {
+      "name": "Fuel review opens existing unconfirmed source collector",
+      "result": "pass",
+      "evidence": "All reported pool rows are available without choosing a station, asserting compatibility, filling fees or adding stops."
+    },
+    {
+      "name": "Prepared hotel records are reused and reviewed in original night selector",
+      "result": "pass",
+      "evidence": "All two hotel offers remain reviewable, none selected, no second provider search to reopen retained quotes."
+    },
+    {
+      "name": "Same-day energy preparation needs no hotel guest declarations",
+      "result": "pass",
+      "evidence": "A genuine zero-night road remains eligible for one fuel pool request, then opens the actual trip-input review without assessment."
+    },
+    {
+      "name": "Two missing nights prepare both complete finite source pools",
+      "result": "pass",
+      "evidence": "Exactly two sequential hotel-rate requests, four choices retained, each actual night selector lists both venues and no choice is applied."
+    },
+    {
+      "name": "Child age remains required and bounded before any source call",
+      "result": "pass",
+      "evidence": "Blank,18 and nonnumeric are rejected locally, focus the actual field and preserve all trip declarations."
+    },
+    {
+      "name": "Guest nationality is explicit even without children",
+      "result": "pass",
+      "evidence": "Blank nationality cannot become an inferred residence/account country; zero source calls."
+    },
+    {
+      "name": "EV directory sources do not invent arrival SOC, tariffs or compatible sessions",
+      "result": "pass",
+      "evidence": "One real registered corridor exposes both reported charging locations; zero paid EV quote calls and no session source, compatibility/eligibility or automatic stop."
+    },
+    {
+      "name": "Confirmed stay survives preparation and only missing night is searched",
+      "result": "pass",
+      "evidence": "Reservation, exact point/name/dates/party and source payload remain byte-for-byte in the saved road; one missing-night rate request."
+    },
+    {
+      "name": "Chosen energy source is never refreshed behind the user",
+      "result": "pass",
+      "evidence": "Explicit chosen source, compatible checkbox,10min service/15min break and€2.50 declared fees stay; fresh energy lookup is disabled while one missing-night hotel pool is prepared."
+    },
+    {
+      "name": "Partial corridor remains explicit without a current planning ticket",
+      "result": "pass",
+      "evidence": "Some upstream source samples fail; response preserves partial coverage, reported rows remain visible while every detour button is disabled and there is no planning source or assessment."
+    },
+    {
+      "name": "Disabled stay provider does not conceal successful fuel preparation",
+      "result": "pass",
+      "evidence": "Honest incomplete batch retains successful fuel pool, publishes no fabricated hotel rates, makes no retry and no assessment."
+    },
+    {
+      "name": "Unsupported optimizer grade permits only explicit hotel preparation",
+      "result": "pass",
+      "evidence": "Actual GPLc discovery setting turns energy preparation off and disables it; one valid hotel-only search remains possible with no fuel request."
+    },
+    {
+      "name": "Forged unsupported energy selection blocks every paid source stage",
+      "result": "pass",
+      "evidence": "Even a direct form submission with a programmatically checked disabled GPLc control makes zero hotel/fuel/EV calls."
+    },
+    {
+      "name": "Cancel during a real hotel request revokes all later delivery",
+      "result": "pass",
+      "evidence": "Held actual supplier completion cannot publish hotels/energy, add stops, call assessment, or begin the next source stage after cancellation/context/offline/real expiry."
+    },
+    {
+      "name": "Budget edit during a real hotel request prevents late delivery",
+      "result": "pass",
+      "evidence": "Held actual supplier completion cannot publish hotels/energy, add stops, call assessment, or begin the next source stage after cancellation/context/offline/real expiry."
+    },
+    {
+      "name": "Offline during a real hotel request prevents late delivery",
+      "result": "pass",
+      "evidence": "Held actual supplier completion cannot publish hotels/energy, add stops, call assessment, or begin the next source stage after cancellation/context/offline/real expiry."
+    },
+    {
+      "name": "Original road deadline expires during a real hotel request",
+      "result": "pass",
+      "evidence": "Held actual supplier completion cannot publish hotels/energy, add stops, call assessment, or begin the next source stage after cancellation/context/offline/real expiry."
+    },
+    {
+      "name": "Cancel during real charging discovery revokes late delivery",
+      "result": "pass",
+      "evidence": "Held actual supplier completion cannot publish hotels/energy, add stops, call assessment, or begin the next source stage after cancellation/context/offline/real expiry."
+    },
+    {
+      "name": "Original hotel quote expiry during energy work revokes whole batch",
+      "result": "pass",
+      "evidence": "A real one-second hotel-source deadline passes while fuel is held; neither previously completed hotel nor fresh fuel is delivered."
+    }
+  ],
+  "screenshots": [
+    "trip-source-start-en-320.png",
+    "trip-source-start-en-390.png",
+    "trip-source-start-fr-320.png",
+    "trip-source-start-fr-390.png",
+    "trip-source-results-en-320.png",
+    "trip-source-results-en-390.png",
+    "trip-source-results-fr-320.png",
+    "trip-source-results-fr-390.png",
+    "trip-source-fuel-review.png",
+    "trip-source-ev-review.png"
+  ],
+  "touchChecks": [
+    {
+      "selector": "[data-source-field=\"nationality\"]",
+      "language": "en",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 46
+    },
+    {
+      "selector": "[data-source-field=\"age-0\"]",
+      "language": "en",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 46
+    },
+    {
+      "selector": "[data-source-search]",
+      "language": "en",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "selector": "[data-source-close]",
+      "language": "en",
+      "width": 320,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "selector": ".source-footer [data-source-close]",
+      "language": "en",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "selector": ".source-disclosure summary",
+      "language": "en",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "selector": "label stays",
+      "language": "en",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 70
+    },
+    {
+      "selector": "label energy",
+      "language": "en",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 80
+    },
+    {
+      "selector": "[data-source-field=\"nationality\"]",
+      "language": "en",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 46
+    },
+    {
+      "selector": "[data-source-field=\"age-0\"]",
+      "language": "en",
+      "width": 390,
+      "widthPx": 144,
+      "heightPx": 46
+    },
+    {
+      "selector": "[data-source-search]",
+      "language": "en",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    },
+    {
+      "selector": "[data-source-close]",
+      "language": "en",
+      "width": 390,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "selector": ".source-footer [data-source-close]",
+      "language": "en",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    },
+    {
+      "selector": ".source-disclosure summary",
+      "language": "en",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    },
+    {
+      "selector": "label stays",
+      "language": "en",
+      "width": 390,
+      "widthPx": 160,
+      "heightPx": 118
+    },
+    {
+      "selector": "label energy",
+      "language": "en",
+      "width": 390,
+      "widthPx": 160,
+      "heightPx": 118
+    },
+    {
+      "selector": "[data-source-field=\"nationality\"]",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 46
+    },
+    {
+      "selector": "[data-source-field=\"age-0\"]",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 46
+    },
+    {
+      "selector": "[data-source-search]",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "selector": "[data-source-close]",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "selector": ".source-footer [data-source-close]",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "selector": ".source-disclosure summary",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "selector": "label stays",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 70
+    },
+    {
+      "selector": "label energy",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 80
+    },
+    {
+      "selector": "[data-source-field=\"nationality\"]",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 46
+    },
+    {
+      "selector": "[data-source-field=\"age-0\"]",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 144,
+      "heightPx": 46
+    },
+    {
+      "selector": "[data-source-search]",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    },
+    {
+      "selector": "[data-source-close]",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "selector": ".source-footer [data-source-close]",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    },
+    {
+      "selector": ".source-disclosure summary",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    },
+    {
+      "selector": "label stays",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 160,
+      "heightPx": 118
+    },
+    {
+      "selector": "label energy",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 160,
+      "heightPx": 118
+    },
+    {
+      "selector": "[data-source-review=\"nights\"]",
+      "language": "en",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "selector": "[data-source-review=\"fuel\"]",
+      "language": "en",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "selector": "[data-source-review=\"inputs\"]",
+      "language": "en",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "selector": "[data-source-close]",
+      "language": "en",
+      "width": 320,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "selector": ".source-footer [data-source-close]",
+      "language": "en",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "selector": ".source-disclosure summary",
+      "language": "en",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "selector": "[data-source-review=\"nights\"]",
+      "language": "en",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "selector": "[data-source-review=\"fuel\"]",
+      "language": "en",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "selector": "[data-source-review=\"inputs\"]",
+      "language": "en",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "selector": "[data-source-close]",
+      "language": "en",
+      "width": 390,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "selector": ".source-footer [data-source-close]",
+      "language": "en",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    },
+    {
+      "selector": ".source-disclosure summary",
+      "language": "en",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    },
+    {
+      "selector": "[data-source-review=\"nights\"]",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "selector": "[data-source-review=\"fuel\"]",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 63
+    },
+    {
+      "selector": "[data-source-review=\"inputs\"]",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 230,
+      "heightPx": 44
+    },
+    {
+      "selector": "[data-source-close]",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "selector": ".source-footer [data-source-close]",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "selector": ".source-disclosure summary",
+      "language": "fr",
+      "width": 320,
+      "widthPx": 260,
+      "heightPx": 44
+    },
+    {
+      "selector": "[data-source-review=\"nights\"]",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "selector": "[data-source-review=\"fuel\"]",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "selector": "[data-source-review=\"inputs\"]",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "selector": "[data-source-close]",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "selector": ".source-footer [data-source-close]",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    },
+    {
+      "selector": ".source-disclosure summary",
+      "language": "fr",
+      "width": 390,
+      "widthPx": 330,
+      "heightPx": 44
+    }
+  ],
+  "counts": {
+    "roads": 21,
+    "fuel": 14,
+    "charging": 4,
+    "quotes": 0,
+    "hotels": 12,
+    "assessments": 0,
+    "fuelCorridor": 5,
+    "chargingCorridor": 2
+  },
+  "gps": 0,
+  "errors": [],
+  "unexpectedSuppliers": 0,
+  "sourceHashes": {
+    "public/planning-operation-request.mjs": "d4a2bcb537237b2e695d9a4b396957cadc9df1a2cf4dc3991e5cf2a488143161",
+    "server/planning-operations.mjs": "4a3772c5a5b194b23548a29cb04c521f6c0a1fbae677a36c4220bdc2efbf3a25",
+    "server/request-lifetime.mjs": "8aa290c93ee72e1d91f581a26fe49b2ca3f016ddb42711ed27dcee7090784973",
+    "server/provider-budget.mjs": "fd49193551d5f4ded39c311933a9dad08259b6dadc7588825e81e0afee2ae2af",
+    "public/app.js": "19c093f6ebd3effd66dec7e8e9e1aae6ccf762bd656da5c5fe735155d9992c96",
+    "public/index.html": "0c7f65036d8cb94b3cc0a45e814d33ca1d16e72ca05edd732107012438b7e3e8",
+    "public/sw.js": "802e6aa22ab444a154f3a4295ebdddc3a3cae266efd15d2893cd7eb41defdec8",
+    "public/live-planner.mjs": "cc16054eb6494ff508574741dbb70ce5bbd8ac4f742723c081b0b489e60c506f",
+    "public/fuel-ui.mjs": "d094873a78c79247ff2f8a63597abc646c6ada3d4f27e57a8d32501beecd914c",
+    "public/overnight-journeys-ui.mjs": "0647bf2946a8a8ad048e6a3ea757e46b0003139208e504a5137944a797a6f6b2",
+    "public/energy-source-preparation.mjs": "0a99f8f22aeec2ffb6cefd0e4b406d8ea44f7c6e89b532927c28faebb88963be",
+    "public/stay-source-preparation.mjs": "e5b941bd8a510615e0d750b966955113cab2e4d7ff2121972277d3a91a018be6",
+    "public/trip-source-preparation-ui.mjs": "774a485cac2383a0ec06e58b4e0b4ba2c128fff0bbb34ee07ccb29d0e4cae9e3",
+    "public/trip-source-preparation-i18n.mjs": "f9f1a5ca33741fb50529014e06153a0d2626e8560c710f6d3c3d4422072d85a2",
+    "public/trip-source-preparation.css": "faa59f043209bc05b0e3dc5998608b39d977cd72a71c6636fad318b0d47e3dca",
+    "public/fuel-journeys-ui.mjs": "68f259e2d45fe8763d0123b127e14a1024ea59f69cb9f8aaaaca88657ded83f0",
+    "public/charging-journeys-ui.mjs": "11a13b28330fa6681899d244a0a4631c53ad9d6d107387438ff9ff6dafc1ed17",
+    "public/charging-search.mjs": "73bedd8daa154a8a91ad9d9c2b97569c77a2f163e2e823a3fa8082c611084d42",
+    "public/fuel-energy.mjs": "1b35b05d266feae492d29e3d428c5c14e509c72472d6fa5056d8a07fedbec197",
+    "public/energy-plan-ui.mjs": "ebcf1a5fc703cf5d3c815b385609d08d96ad45d99704fc55d1f231f6c22bf03a",
+    "public/trip-input-review-ui.mjs": "bcdc60e8411f8e1e824fd49f4e9cbb4001e4f914abfed2fcf221d9b26c88cafd",
+    "public/trip-stops-ui.mjs": "c875fcb048bc87ddfded03c98c1e3cf9ea8504a394a67594804a9e9517db13f2",
+    "public/map.mjs": "b01faabcb9dafb83ee88fe95d8071c618f1dead9612ce5758f6d3bc9e170ada9",
+    "server/live-trip.mjs": "2134dc24370e13926d1f754eb089fea1d5c6a037e59ea21fce2b791c806ffe62",
+    "server/app.mjs": "45795e9d63bfbabf3c28d16a5e92dab3bdcf9451362171d4313a6c890243a508",
+    "server/fuel-corridor.mjs": "850ff53879e15471025910f8137acefbb67cc0ec7a410789d0bf53fc0e8de23e",
+    "server/charging-corridor.mjs": "91a1a934d46181bfff697a1b64477a08cdf088dcd97c04c831f692c7f8b80417",
+    "scripts/fixtures/trip-source-preparation-e2e.mjs": "a4f1d437631808f9e9074dd303934bc80bb2a1047e6cf716a6571e7f9b246292",
+    "scripts/trip-source-preparation-browser-check.mjs": "87bf6a8a3335039493343231fc4e75cd585bcb3d1d42bf7e7ef48e59218c329f"
+  },
+  "verifiedSourceHashes": {
+    "public/planning-operation-request.mjs": "d4a2bcb537237b2e695d9a4b396957cadc9df1a2cf4dc3991e5cf2a488143161",
+    "server/planning-operations.mjs": "4a3772c5a5b194b23548a29cb04c521f6c0a1fbae677a36c4220bdc2efbf3a25",
+    "server/request-lifetime.mjs": "8aa290c93ee72e1d91f581a26fe49b2ca3f016ddb42711ed27dcee7090784973",
+    "server/provider-budget.mjs": "fd49193551d5f4ded39c311933a9dad08259b6dadc7588825e81e0afee2ae2af",
+    "public/app.js": "19c093f6ebd3effd66dec7e8e9e1aae6ccf762bd656da5c5fe735155d9992c96",
+    "public/index.html": "0c7f65036d8cb94b3cc0a45e814d33ca1d16e72ca05edd732107012438b7e3e8",
+    "public/sw.js": "802e6aa22ab444a154f3a4295ebdddc3a3cae266efd15d2893cd7eb41defdec8",
+    "public/live-planner.mjs": "cc16054eb6494ff508574741dbb70ce5bbd8ac4f742723c081b0b489e60c506f",
+    "public/fuel-ui.mjs": "d094873a78c79247ff2f8a63597abc646c6ada3d4f27e57a8d32501beecd914c",
+    "public/overnight-journeys-ui.mjs": "0647bf2946a8a8ad048e6a3ea757e46b0003139208e504a5137944a797a6f6b2",
+    "public/energy-source-preparation.mjs": "0a99f8f22aeec2ffb6cefd0e4b406d8ea44f7c6e89b532927c28faebb88963be",
+    "public/stay-source-preparation.mjs": "e5b941bd8a510615e0d750b966955113cab2e4d7ff2121972277d3a91a018be6",
+    "public/trip-source-preparation-ui.mjs": "774a485cac2383a0ec06e58b4e0b4ba2c128fff0bbb34ee07ccb29d0e4cae9e3",
+    "public/trip-source-preparation-i18n.mjs": "f9f1a5ca33741fb50529014e06153a0d2626e8560c710f6d3c3d4422072d85a2",
+    "public/trip-source-preparation.css": "faa59f043209bc05b0e3dc5998608b39d977cd72a71c6636fad318b0d47e3dca",
+    "public/fuel-journeys-ui.mjs": "68f259e2d45fe8763d0123b127e14a1024ea59f69cb9f8aaaaca88657ded83f0",
+    "public/charging-journeys-ui.mjs": "11a13b28330fa6681899d244a0a4631c53ad9d6d107387438ff9ff6dafc1ed17",
+    "public/charging-search.mjs": "73bedd8daa154a8a91ad9d9c2b97569c77a2f163e2e823a3fa8082c611084d42",
+    "public/fuel-energy.mjs": "1b35b05d266feae492d29e3d428c5c14e509c72472d6fa5056d8a07fedbec197",
+    "public/energy-plan-ui.mjs": "ebcf1a5fc703cf5d3c815b385609d08d96ad45d99704fc55d1f231f6c22bf03a",
+    "public/trip-input-review-ui.mjs": "bcdc60e8411f8e1e824fd49f4e9cbb4001e4f914abfed2fcf221d9b26c88cafd",
+    "public/trip-stops-ui.mjs": "c875fcb048bc87ddfded03c98c1e3cf9ea8504a394a67594804a9e9517db13f2",
+    "public/map.mjs": "b01faabcb9dafb83ee88fe95d8071c618f1dead9612ce5758f6d3bc9e170ada9",
+    "server/live-trip.mjs": "2134dc24370e13926d1f754eb089fea1d5c6a037e59ea21fce2b791c806ffe62",
+    "server/app.mjs": "45795e9d63bfbabf3c28d16a5e92dab3bdcf9451362171d4313a6c890243a508",
+    "server/fuel-corridor.mjs": "850ff53879e15471025910f8137acefbb67cc0ec7a410789d0bf53fc0e8de23e",
+    "server/charging-corridor.mjs": "91a1a934d46181bfff697a1b64477a08cdf088dcd97c04c831f692c7f8b80417",
+    "scripts/fixtures/trip-source-preparation-e2e.mjs": "a4f1d437631808f9e9074dd303934bc80bb2a1047e6cf716a6571e7f9b246292",
+    "scripts/trip-source-preparation-browser-check.mjs": "87bf6a8a3335039493343231fc4e75cd585bcb3d1d42bf7e7ef48e59218c329f"
+  },
+  "externalImageryBlocked": [
+    "data.geopf.fr",
+    "static.wixstatic.com",
+    "www.hotel-les-negociants.com",
+    "www.hotel-montpellier-eurociel.fr",
+    "cdn.prod.website-files.com",
+    "www.autogrill.fr",
+    "www.shell.com"
+  ]
+}

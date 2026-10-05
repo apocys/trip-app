@@ -1,25 +1,29 @@
 # Hermes account and deployment handoff
 
-**Current local handoff:** [captured road-credit delivery](MAP-ATTRIBUTION.md), [ranked roadmap](EXPERIENCE-ROADMAP.md). **2,812 Node tests / 464 browser groups / all 27 mandatory suites**, with lint, both typechecks, build and 610 unchanged executable fingerprints.
+**Current local handoff:** [readable setup and honest partial plans](EASY-READINESS.md), [ranked roadmap](EXPERIENCE-ROADMAP.md). **2,868 Node tests / 487 browser groups / all 30 mandatory suites**, lint across 497 files, both typechecks and matching build/served bytes. Accepted Git source parity is 623; the raw receipt was captured on dirty base ecac02b, not a clean-clone rerun.
 
 ```text
 Worktree: /Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app
 Branch: main
-Accepted executable: 75a58d921a7cb16eb7fa2a45eb85d5a26267e9a3
-Receipt: docs/assets/map-attribution-release-verification.json
-SHA256: 3d4fdc6747f0db60f3680298aa0a8aa40fbb55c4c2634a45df797faf25427334
-Read docs/MAP-ATTRIBUTION.md, docs/CAPABILITIES.md and docs/EXPERIENCE-ROADMAP.md.
-Keep captured provider credit separate from IGN; retain source/saved/replay scope,
-primary correction, exact dated timing, required stops, original clocks and spend.
-Supply approved restricted account configuration privately. Repeat full 27-suite
-gate on exact proposed release bytes. Separately accept authentic complete trip
-costs/entrances/hours/EV backup, supplier rights/account quotas, signed phones and
-receiving navigation, traveller accessibility, hosted migration/drain/privacy/
-restore and rollback. Stop all instances before deliberate ledger migration and
-preserve spent counters. Credentials alone do not accept these gates.
-Report exact artifacts/commit, PASS/FAIL evidence, spend/blockers and deployment.
+Accepted executable: 064a66f79c856595979d27e3e6d2afd7392f86ae
+Receipt: docs/assets/easy-readiness-2026-10-05-release-verification.json
+SHA256: 90ac5754f96e5b24f076298b6e63e5ab9cac063bc884dc28f5a1eef3a65819d1
+Read docs/EASY-READINESS.md, docs/CAPABILITIES.md, docs/PRODUCTION.md and roadmap.
+Retain visible defaults, assigned country correction and actionable incomplete
+trip states. Do not persist private review authority or renew source deadlines.
+Use /api/health for cheap liveness; deploymentConfigured is null there.
+Use /api/readiness and /api/providers for fresh configuration/capabilities;
+shared physical ledger work returns 503 + Retry-After while occupied, including
+after disconnect/deadline. Preserve original clocks, spent counters and drains.
+Supply approved account configuration privately. Repeat the full 30-suite release gate gate on
+exact proposed release bytes. Separately accept authentic complete cash/access/
+hours/EV backup, supplier rights and quotas, signed phone GPS/alerts/fold/IME/
+lifecycle and receiving-map order/return, traveller accessibility, hosted
+migration/drain/privacy/restore/rollback. Stop all instances before deliberate
+ledger migration and preserve spent counters. Credentials do not accept gates.
+Report exact commit/artifact hashes, PASS/FAIL evidence, spend, blockers,
+origin/signing/receiving app and deployment state. No production is deployed.
 ```
-
 
 **Previous local handoff (historical clarity scope):** [scope](EASY-CLARITY.md), [ordered roadmap](EXPERIENCE-ROADMAP.md), [receipt](assets/easy-clarity-release-verification.json). **2,804 Node tests / 456 browser groups / all 26 mandatory suites**, with lint, both typechecks, build and 609 unchanged executable fingerprints.
 
@@ -312,7 +316,7 @@ docker compose --env-file deployment/.env -f deployment/compose.managed.yaml con
 docker compose --env-file deployment/.env -f deployment/compose.managed.yaml up -d --build
 ```
 
-5. Inspect `GET /api/health`, `/api/readiness` and `/api/providers`. These expose capabilities and configuration/budget state; they do not make paid external probes or prove upstream health. Readiness may pass for the road-planner-with-external-navigation scope while `fullProductReady`/`productionReady` remain false. Run the configuration-only preflight within the configured container:
+5. Inspect `GET /api/health`, `/api/readiness` and `/api/providers`. Health is cheap liveness with deploymentConfigured:null; readiness/providers expose fresh configuration/capability state through one shared physical ledger-read slot. Busy returns 503 + Retry-After and remains occupied after caller cancellation until actual settlement. They do not make paid external probes or prove upstream health. Readiness may pass for the road-planner-with-external-navigation scope while `fullProductReady`/`productionReady` remain false. Run the configuration-only preflight within the configured container:
 
 ```sh
 docker compose --env-file deployment/.env -f deployment/compose.managed.yaml exec app node scripts/provider-preflight.mjs

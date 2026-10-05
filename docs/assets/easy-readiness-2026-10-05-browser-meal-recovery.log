@@ -1,0 +1,17 @@
+PASS en busy actual bounded failure/ready recovery
+PASS en disabled actual bounded failure/ready recovery
+PASS en budget-exhausted actual bounded failure/ready recovery
+PASS en unavailable actual bounded failure/ready recovery
+PASS en deadline actual bounded failure/ready recovery
+PASS en ready actual bounded failure/ready recovery
+PASS fr busy actual bounded failure/ready recovery
+PASS fr disabled actual bounded failure/ready recovery
+PASS fr budget-exhausted actual bounded failure/ready recovery
+PASS fr unavailable actual bounded failure/ready recovery
+PASS fr deadline actual bounded failure/ready recovery
+PASS fr ready actual bounded failure/ready recovery
+PASS en timing Fix preserves compatible declarations and Cancel clears them
+PASS en explicit busy Retry conserves original clocks and inputs
+PASS fr timing Fix preserves compatible declarations and Cancel clears them
+PASS fr explicit busy Retry conserves original clocks and inputs
+16 meal failure recovery groups passed.

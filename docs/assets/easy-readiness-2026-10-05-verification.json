@@ -1,0 +1,21 @@
+{
+  "status": "pass",
+  "acceptedExecutable": "064a66f79c856595979d27e3e6d2afd7392f86ae",
+  "rawSourceRevision": "ecac02bad0a3a577337f9c9ce668f7249d4446be",
+  "rawDirty": true,
+  "cleanCloneRerun": false,
+  "verifiedExecutableHashes": 623,
+  "verifiedArtifacts": 77,
+  "identicalRankedRows": 48,
+  "open": 33,
+  "partial": 1,
+  "controlled": 14,
+  "existingLocalLinks": 712,
+  "nodeTests": 2868,
+  "browserGroups": 487,
+  "mandatorySuites": 30,
+  "fullGate": "terminal pass",
+  "manualGates": "all four not-accepted",
+  "productionReady": false,
+  "productionDeployed": false
+}

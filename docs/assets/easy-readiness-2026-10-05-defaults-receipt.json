@@ -1,0 +1,124 @@
+{
+  "status": "bounded-pass-root-full-gate-pending",
+  "checkedAt": "2026-10-05T04:55:09.546987+00:00",
+  "scope": "Mobile defaults occlusion only: delete sticky CTA positioning, preserve useful44px target, one-column summary only under actual large-text marker. No field/price/authority changes.",
+  "changedPaths": [
+    "public/trip-interface.css",
+    "public/app-shell.css",
+    "scripts/easy-defaults-browser-check.mjs"
+  ],
+  "changedHashes": {
+    "public/trip-interface.css": {
+      "before": "073779b6738a21ab15b943f50ac03820b1cfc3dbb3f7a35ee9f81acbb744d175",
+      "after": "7fa79266a3c82d5f275219e19edcce4c94d4c920bea86de8a1add7bccde5a6cd"
+    },
+    "public/app-shell.css": {
+      "before": "31e04707a98ab01300e02222524a152343ed7023a3bde355a810302ad51bfecf",
+      "after": "34060ac15124c93915a1232f9462959dcb6aad4629c2e6c4364f13eda65f5875"
+    },
+    "scripts/easy-defaults-browser-check.mjs": {
+      "before": "7fef9cbef8e035782567c0fc7ec80c961cf86f2ff86ebcc87566508c43269d35",
+      "after": "a4822286c47e82181fa34dca408899dd4ecdb2ccf300c60f9eae1920f6c70c54"
+    }
+  },
+  "patchSha256": "fa0a84721b34cd96ba5e5002dbff06930bd6687503bbef539eaecd8b5f04d282",
+  "sourceHashes": {
+    "public/app.js": "19c093f6ebd3effd66dec7e8e9e1aae6ccf762bd656da5c5fe735155d9992c96",
+    "public/index.html": "0c7f65036d8cb94b3cc0a45e814d33ca1d16e72ca05edd732107012438b7e3e8",
+    "public/app-shell.css": "34060ac15124c93915a1232f9462959dcb6aad4629c2e6c4364f13eda65f5875",
+    "public/trip-interface.css": "7fa79266a3c82d5f275219e19edcce4c94d4c920bea86de8a1add7bccde5a6cd",
+    "public/i18n.mjs": "f9c61dc431aada7259a284e23d1758125f12a94cace2656d6b325d697a51267d",
+    "public/icons.mjs": "9d7b5a63ae281b238393f084be41484b64bc2354f478ff46e0e3647ff68d6ac4",
+    "public/trip-interface-ui.mjs": "3db3e7b028cbf8c141713647330d6c270eed836fe9ba08f7c504a1b3f5585257",
+    "public/traveller-profile-ui.mjs": "47e72066bd9ede61acdf662c75c110847280f52f87010db36d39f7808e3d1a6f",
+    "scripts/easy-defaults-browser-check.mjs": "a4822286c47e82181fa34dca408899dd4ecdb2ccf300c60f9eae1920f6c70c54",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "6a5810209f25bb9015d7c852fc472a0862378de773eb368e8b1c4f17a85ee9aa"
+  },
+  "currentByteParity": true,
+  "shellRelease": "38eb7ee20fb150cd5be5b0653095fad76e62792b7b809cc93a3d96cef3c8d414",
+  "served": {
+    "groups": 6,
+    "report": "occlusion-green-final/easy-defaults-report.json",
+    "visibilityRecords": 92,
+    "lineHitAssertions": 118,
+    "cases": "Firstentry and nativefocus EN/FR320/390 at844px; individually scrollable short560px and actual mobile CSS200%text at730px; deliberate profile/save/apply/native reset and invalidbudget retain existing tests.",
+    "largeText": {
+      "beforeGlyph": 16,
+      "afterGlyph": 33,
+      "mobileBrowserContext": true,
+      "physicalOSScaling": false
+    },
+    "screenshots": [
+      "entry-en-320.png",
+      "entry-en-390.png",
+      "entry-fr-320.png",
+      "entry-fr-390.png",
+      "after-en-320.png",
+      "after-en-390.png",
+      "after-fr-320.png",
+      "after-fr-390.png",
+      "proof-short-viewport-en320.png",
+      "short-en-320.png",
+      "proof-short-viewport-en390.png",
+      "short-en-390.png",
+      "proof-short-viewport-fr320.png",
+      "short-fr-320.png",
+      "proof-short-viewport-fr390.png",
+      "short-fr-390.png",
+      "proof-200-text-en320.png",
+      "large-en-320.png",
+      "proof-200-text-en390.png",
+      "large-en-390.png",
+      "proof-200-text-fr320.png",
+      "large-fr-320.png",
+      "proof-200-text-fr390.png",
+      "large-fr-390.png"
+    ],
+    "gpsAndSupplierCounts": {
+      "roads": 0,
+      "hotels": 0,
+      "fuel": 0,
+      "restaurants": 0,
+      "charging": 0,
+      "evQuotes": 0,
+      "comparisons": 0,
+      "gps": 0
+    },
+    "errors": []
+  },
+  "visual": {
+    "score": 94,
+    "verdict": "pass",
+    "category_match": true,
+    "differences": [
+      "The mobile primary action now remains in normal form flow instead of covering summary text. Actual large-text mode uses one column so the all-room cap qualifier stays readable."
+    ],
+    "suggestions": [],
+    "reasoning": "Final normal FR320, short EN320 and actual200% FR320 budget captures preserve Miloroute identity and show readable facts with no primary-action overlap. Strict line-level viewport/hit assertions and keyboard CTA reachability passed across EN/FR320/390."
+  },
+  "typechecks": {
+    "ownedRun": "Both passed occlusion-typecheck.log before final CSS/helper-only refinements",
+    "rootExactPreflight": "Root reported both current-TC preflight terminalPASS at final38eb7ee refresh; root owns those logs"
+  },
+  "hygiene": {
+    "status": "pass",
+    "log": "occlusion-lint-final.log",
+    "output": "Syntax, JSON and source-hygiene checks passed for 497 files."
+  },
+  "preserved": {
+    "red": "occlusion-red/easy-defaults-failure.json proves budget/qualifier hit CTA",
+    "firstGreen": "occlusion-green-first/ proves clear facts then oldmobileCTA<44 fails",
+    "secondGreen": "occlusion-green-second/ desktop context cannot produce mobile200%text marker; helper corrected to existing real-mobile pattern without weakening hit assertions",
+    "mobileGreen": "occlusion-green-mobile/ sixPASS; visual89 large qualifier fragmentation led to onecolumn refinement"
+  },
+  "remainingRisks": [
+    "Root full30 integrated gate is running/pending and owns broader acceptance.",
+    "200% is measured browser CSS text-size stress, not physical OS font scaling acceptance.",
+    "Signed Android/iOS, screen reader and uncoached traveller acceptance not performed by this slice."
+  ],
+  "noDependencies": true,
+  "noSourceCalls": true,
+  "publicAndHelperFrozen": true,
+  "productionReady": false,
+  "deployed": false
+}

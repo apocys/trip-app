@@ -1,0 +1,7 @@
+PASS Default party, rooms, all-room nightly cap, vehicle and maximum driving are visible before search
+PASS Custom edits update immediately without stealing focus or changing search authority
+PASS EN/FR320/390 preserve custom values and fit the existing planner with reduced motion
+PASS Applying a real saved traveller profile refreshes every visible assumption
+PASS Reset summary follows actual retained declarations and native form defaults
+PASS Missing or invalid typed budget stays explicit without inventing a price
+6 Easy defaults browser groups passed. /Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-bJ4uJ2/browser-easy-defaults

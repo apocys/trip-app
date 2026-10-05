@@ -1,0 +1,10 @@
+{
+  "score": 94,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "The mobile primary action now remains in normal form flow instead of covering summary text. Actual large-text mode uses one column so the all-room cap qualifier stays readable."
+  ],
+  "suggestions": [],
+  "reasoning": "Final normal FR320, short EN320 and actual200% FR320 budget captures preserve Miloroute identity and show readable facts with no primary-action overlap. Strict line-level viewport/hit assertions and keyboard CTA reachability passed across EN/FR320/390."
+}

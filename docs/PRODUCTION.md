@@ -51,7 +51,7 @@ Use `deployment/compose.managed.yaml` for the app and Caddy with optional manage
 
 Before staging, run the [actual reverse-proxy boundary acceptance](PROXY-ACCEPTANCE.md) using explicitly cached local images. Both Compose recipes share the Caddyfile: the exact itinerary-comparison path accepts 65,536 bytes; ordinary requests retain 16,384 bytes. Local fixture acceptance does not establish public TLS, credentials or supplier availability.
 
-Run Node 22 or newer. `HOST` defaults to `127.0.0.1`; `PORT` defaults to `4173`. Container defaults bind `0.0.0.0` only on a private network. The application uses no installed Node dependencies. SIGTERM drains idle connections and bounds shutdown to ten seconds.
+Run Node 22 or newer. `HOST` defaults to `127.0.0.1`; `PORT` defaults to `4173`. Container defaults bind `0.0.0.0` only on a private network. The application uses no installed Node dependencies. SIGTERM closes new admission and drains owned HTTP, supplier, planning-operation and ledger work before a successful exit; shutdown remains bounded to ten seconds. Timeout or ledger lock-release failure exits unsuccessfully. Local real-child tests cover the protocol; rehearse the actual hosted deadline/crash/restore/rollback separately.
 
 | Setting | Effect |
 | --- | --- |
@@ -65,7 +65,7 @@ Run Node 22 or newer. `HOST` defaults to `127.0.0.1`; `PORT` defaults to `4173`.
 | `TRIP_PRIVACY_APPROVED=true` | Operator attests completed deployment-specific privacy review. |
 | `TRIP_TRUST_PROXY=true` | Trusts a valid `X-Miloroute-Client-IP` for rate limiting. Enable only behind the supplied private proxy, which overwrites the header; never expose the app port publicly. |
 
-`GET /api/health` is process liveness, with provider capabilities. It performs no paid or external probes. `productionReady` remains false while the full product gates remain open; `deploymentConfigured` reflects operator configuration. `GET /api/readiness` returns 503 for missing configuration/rights/privacy gates, 200 when those declarations are supplied. `upstreamHealth: not-probed` makes clear that this endpoint does not prove routing coverage, freshness or third-party availability. Monitor upstream behavior with an explicit staging synthetic route, not high-rate liveness checks.
+`GET /api/health` is cheap process liveness (`schemaVersion:1`, `scope:process-liveness`), with no ledger read, provider capability computation or external probe. `deploymentConfigured:null` means unknown here; migrate consumers to `/api/readiness` for fresh configuration/budget gates and `/api/providers` for sanitized capabilities. Both latter endpoints share one physical ledger-read slot across callers, held until the actual read settles after disconnect/deadline. While occupied, they return HTTP503 with `status:busy` and `Retry-After:1`, without a cached Ready result. Use a deliberate bounded retry; do not treat contention as fresh upstream evidence. Readiness returns503 for missing gates and200 for a configured road-planner-with-external-navigation scope. `productionReady:false`, `fullProductReady:false` and `upstreamHealth:not-probed` remain explicit. These endpoints do not prove coverage, freshness, booking or upstream availability. [Contract and actual HTTP evidence](EASY-READINESS.md).
 
 ## Address and selected pin contract
 

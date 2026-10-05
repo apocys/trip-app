@@ -1,0 +1,6 @@
+PASS Country names, keyboard selection and one effective correction retain exact ISO2 without supplier work
+PASS EN/FR country-name rendering preserves nationality and focus at phone widths
+PASS Country-name choice reaches both real private hotel searches and bound two-night assessment
+PASS Unknown legacy country remains explicit through language/correction/Cancel
+PASS Missing departure focuses its one effective Review before later nationality fields
+5 Easy country browser groups passed. /Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-bJ4uJ2/browser-easy-country

@@ -1,0 +1,713 @@
+{
+  "status": "pass",
+  "testOnly": true,
+  "checkedAt": "2026-10-05T05:15:47.870Z",
+  "scope": "EN/FR Chromium 320/390px, workers blocked, synthetic roads/storage. Mixed-history repair is an explicit test-only external operation before Retry; the product never repairs or rewrites it automatically.",
+  "checks": [
+    {
+      "name": "mixed · en served road history",
+      "result": "pass",
+      "evidence": "Failed Save/Delete/progress retain exact bytes/name/current road; unavailable is distinct from empty, deliberate Clear remains explicit, and applicable Retry restores inventory/focus without product writes."
+    },
+    {
+      "name": "mixed · fr served road history",
+      "result": "pass",
+      "evidence": "Failed Save/Delete/progress retain exact bytes/name/current road; unavailable is distinct from empty, deliberate Clear remains explicit, and applicable Retry restores inventory/focus without product writes."
+    },
+    {
+      "name": "over-limit · en served road history",
+      "result": "pass",
+      "evidence": "Failed Save/Delete/progress retain exact bytes/name/current road; unavailable is distinct from empty, deliberate Clear remains explicit, and applicable Retry restores inventory/focus without product writes."
+    },
+    {
+      "name": "over-limit · fr served road history",
+      "result": "pass",
+      "evidence": "Failed Save/Delete/progress retain exact bytes/name/current road; unavailable is distinct from empty, deliberate Clear remains explicit, and applicable Retry restores inventory/focus without product writes."
+    },
+    {
+      "name": "getItem · en served road history",
+      "result": "pass",
+      "evidence": "Failed Save/Delete/progress retain exact bytes/name/current road; unavailable is distinct from empty, deliberate Clear remains explicit, and applicable Retry restores inventory/focus without product writes."
+    },
+    {
+      "name": "getItem · fr served road history",
+      "result": "pass",
+      "evidence": "Failed Save/Delete/progress retain exact bytes/name/current road; unavailable is distinct from empty, deliberate Clear remains explicit, and applicable Retry restores inventory/focus without product writes."
+    },
+    {
+      "name": "getter · en served road history",
+      "result": "pass",
+      "evidence": "Failed Save/Delete/progress retain exact bytes/name/current road; unavailable is distinct from empty, deliberate Clear remains explicit, and applicable Retry restores inventory/focus without product writes."
+    },
+    {
+      "name": "getter · fr served road history",
+      "result": "pass",
+      "evidence": "Failed Save/Delete/progress retain exact bytes/name/current road; unavailable is distinct from empty, deliberate Clear remains explicit, and applicable Retry restores inventory/focus without product writes."
+    },
+    {
+      "name": "corrupt · en served road history",
+      "result": "pass",
+      "evidence": "Failed Save/Delete/progress retain exact bytes/name/current road; unavailable is distinct from empty, deliberate Clear remains explicit, and applicable Retry restores inventory/focus without product writes."
+    },
+    {
+      "name": "corrupt · fr served road history",
+      "result": "pass",
+      "evidence": "Failed Save/Delete/progress retain exact bytes/name/current road; unavailable is distinct from empty, deliberate Clear remains explicit, and applicable Retry restores inventory/focus without product writes."
+    },
+    {
+      "name": "non-array · en served road history",
+      "result": "pass",
+      "evidence": "Failed Save/Delete/progress retain exact bytes/name/current road; unavailable is distinct from empty, deliberate Clear remains explicit, and applicable Retry restores inventory/focus without product writes."
+    },
+    {
+      "name": "non-array · fr served road history",
+      "result": "pass",
+      "evidence": "Failed Save/Delete/progress retain exact bytes/name/current road; unavailable is distinct from empty, deliberate Clear remains explicit, and applicable Retry restores inventory/focus without product writes."
+    },
+    {
+      "name": "oversize · en served road history",
+      "result": "pass",
+      "evidence": "Failed Save/Delete/progress retain exact bytes/name/current road; unavailable is distinct from empty, deliberate Clear remains explicit, and applicable Retry restores inventory/focus without product writes."
+    },
+    {
+      "name": "oversize · fr served road history",
+      "result": "pass",
+      "evidence": "Failed Save/Delete/progress retain exact bytes/name/current road; unavailable is distinct from empty, deliberate Clear remains explicit, and applicable Retry restores inventory/focus without product writes."
+    },
+    {
+      "name": "setItem · en served road history",
+      "result": "pass",
+      "evidence": "Failed Save/Delete/progress retain exact bytes/name/current road; unavailable is distinct from empty, deliberate Clear remains explicit, and applicable Retry restores inventory/focus without product writes."
+    },
+    {
+      "name": "setItem · fr served road history",
+      "result": "pass",
+      "evidence": "Failed Save/Delete/progress retain exact bytes/name/current road; unavailable is distinct from empty, deliberate Clear remains explicit, and applicable Retry restores inventory/focus without product writes."
+    },
+    {
+      "name": "normal · en served road history",
+      "result": "pass",
+      "evidence": "Normal Save/Delete/progress and deliberate Clear succeed; the selected synthetic road remains."
+    },
+    {
+      "name": "normal · fr served road history",
+      "result": "pass",
+      "evidence": "Normal Save/Delete/progress and deliberate Clear succeed; the selected synthetic road remains."
+    },
+    {
+      "name": "Scope and source stability",
+      "result": "pass",
+      "evidence": "Actual served phone controls, synthetic geocoding/road only, no automatic GPS, supplier fanout, receiving-map launch or mid-run source changes."
+    }
+  ],
+  "observations": [
+    {
+      "mode": "mixed",
+      "language": "en",
+      "action": "delete",
+      "originalLength": 2748,
+      "originalHash": "c666199f090e68ba707c2c36c32aafee1f1847e21a975b60d88394a4fd3ebc40",
+      "afterHash": "c666199f090e68ba707c2c36c32aafee1f1847e21a975b60d88394a4fd3ebc40",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "mixed",
+      "language": "en",
+      "action": "save",
+      "originalHash": "c666199f090e68ba707c2c36c32aafee1f1847e21a975b60d88394a4fd3ebc40",
+      "afterHash": "c666199f090e68ba707c2c36c32aafee1f1847e21a975b60d88394a4fd3ebc40",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "mixed",
+      "language": "en",
+      "action": "progress",
+      "originalHash": "c666199f090e68ba707c2c36c32aafee1f1847e21a975b60d88394a4fd3ebc40",
+      "afterHash": "c666199f090e68ba707c2c36c32aafee1f1847e21a975b60d88394a4fd3ebc40",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "mixed",
+      "language": "en",
+      "action": "retry",
+      "externalRepair": true,
+      "beforeRetryHash": "30296b8c45d6298189c5ac39725504ca404739962c796e6a53a44d3d2e934c4b",
+      "afterHash": "30296b8c45d6298189c5ac39725504ca404739962c796e6a53a44d3d2e934c4b",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "mixed",
+      "language": "fr",
+      "action": "delete",
+      "originalLength": 2748,
+      "originalHash": "2bcdaa6bd3573f154d44d3be58e2e996ae00c5021414ccb9aaff176acd47699e",
+      "afterHash": "2bcdaa6bd3573f154d44d3be58e2e996ae00c5021414ccb9aaff176acd47699e",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "mixed",
+      "language": "fr",
+      "action": "save",
+      "originalHash": "2bcdaa6bd3573f154d44d3be58e2e996ae00c5021414ccb9aaff176acd47699e",
+      "afterHash": "2bcdaa6bd3573f154d44d3be58e2e996ae00c5021414ccb9aaff176acd47699e",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "mixed",
+      "language": "fr",
+      "action": "progress",
+      "originalHash": "2bcdaa6bd3573f154d44d3be58e2e996ae00c5021414ccb9aaff176acd47699e",
+      "afterHash": "2bcdaa6bd3573f154d44d3be58e2e996ae00c5021414ccb9aaff176acd47699e",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "mixed",
+      "language": "fr",
+      "action": "retry",
+      "externalRepair": true,
+      "beforeRetryHash": "e9fe7252d49da882b346d041ca1b5e7a591700f2302cc91ce19dfe2cbb3359c2",
+      "afterHash": "e9fe7252d49da882b346d041ca1b5e7a591700f2302cc91ce19dfe2cbb3359c2",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "over-limit",
+      "language": "en",
+      "action": "delete",
+      "originalLength": 24645,
+      "originalHash": "7d8a944bd13870fae294ab21c39c0cc07562c55c8c5bd428540f0f8a1e277fc9",
+      "afterHash": "7d8a944bd13870fae294ab21c39c0cc07562c55c8c5bd428540f0f8a1e277fc9",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "over-limit",
+      "language": "en",
+      "action": "save",
+      "originalHash": "7d8a944bd13870fae294ab21c39c0cc07562c55c8c5bd428540f0f8a1e277fc9",
+      "afterHash": "7d8a944bd13870fae294ab21c39c0cc07562c55c8c5bd428540f0f8a1e277fc9",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "over-limit",
+      "language": "en",
+      "action": "progress",
+      "originalHash": "7d8a944bd13870fae294ab21c39c0cc07562c55c8c5bd428540f0f8a1e277fc9",
+      "afterHash": "7d8a944bd13870fae294ab21c39c0cc07562c55c8c5bd428540f0f8a1e277fc9",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "over-limit",
+      "language": "fr",
+      "action": "delete",
+      "originalLength": 24645,
+      "originalHash": "b538065b988cad16598446eb6d9f00c0d0995f804fae5f31bd7a885e064173e3",
+      "afterHash": "b538065b988cad16598446eb6d9f00c0d0995f804fae5f31bd7a885e064173e3",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "over-limit",
+      "language": "fr",
+      "action": "save",
+      "originalHash": "b538065b988cad16598446eb6d9f00c0d0995f804fae5f31bd7a885e064173e3",
+      "afterHash": "b538065b988cad16598446eb6d9f00c0d0995f804fae5f31bd7a885e064173e3",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "over-limit",
+      "language": "fr",
+      "action": "progress",
+      "originalHash": "b538065b988cad16598446eb6d9f00c0d0995f804fae5f31bd7a885e064173e3",
+      "afterHash": "b538065b988cad16598446eb6d9f00c0d0995f804fae5f31bd7a885e064173e3",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "getItem",
+      "language": "en",
+      "action": "delete",
+      "originalLength": 2254,
+      "originalHash": "191d7e583e45074f6b7428f3eda4ab427a05e4884e027dc6ed3525c333517bc1",
+      "afterHash": "191d7e583e45074f6b7428f3eda4ab427a05e4884e027dc6ed3525c333517bc1",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "getItem",
+      "language": "en",
+      "action": "save",
+      "originalHash": "191d7e583e45074f6b7428f3eda4ab427a05e4884e027dc6ed3525c333517bc1",
+      "afterHash": "191d7e583e45074f6b7428f3eda4ab427a05e4884e027dc6ed3525c333517bc1",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "getItem",
+      "language": "en",
+      "action": "progress",
+      "originalHash": "191d7e583e45074f6b7428f3eda4ab427a05e4884e027dc6ed3525c333517bc1",
+      "afterHash": "191d7e583e45074f6b7428f3eda4ab427a05e4884e027dc6ed3525c333517bc1",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "getItem",
+      "language": "en",
+      "action": "retry",
+      "externalRepair": false,
+      "beforeRetryHash": "191d7e583e45074f6b7428f3eda4ab427a05e4884e027dc6ed3525c333517bc1",
+      "afterHash": "191d7e583e45074f6b7428f3eda4ab427a05e4884e027dc6ed3525c333517bc1",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "getItem",
+      "language": "en",
+      "action": "retry-empty",
+      "externalReset": true,
+      "afterHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "getItem",
+      "language": "fr",
+      "action": "delete",
+      "originalLength": 2254,
+      "originalHash": "a9078bb5472d98ecc1d8d2bdc6d08d443864512572f30f65915c5eac0d9aa295",
+      "afterHash": "a9078bb5472d98ecc1d8d2bdc6d08d443864512572f30f65915c5eac0d9aa295",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "getItem",
+      "language": "fr",
+      "action": "save",
+      "originalHash": "a9078bb5472d98ecc1d8d2bdc6d08d443864512572f30f65915c5eac0d9aa295",
+      "afterHash": "a9078bb5472d98ecc1d8d2bdc6d08d443864512572f30f65915c5eac0d9aa295",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "getItem",
+      "language": "fr",
+      "action": "progress",
+      "originalHash": "a9078bb5472d98ecc1d8d2bdc6d08d443864512572f30f65915c5eac0d9aa295",
+      "afterHash": "a9078bb5472d98ecc1d8d2bdc6d08d443864512572f30f65915c5eac0d9aa295",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "getItem",
+      "language": "fr",
+      "action": "retry",
+      "externalRepair": false,
+      "beforeRetryHash": "a9078bb5472d98ecc1d8d2bdc6d08d443864512572f30f65915c5eac0d9aa295",
+      "afterHash": "a9078bb5472d98ecc1d8d2bdc6d08d443864512572f30f65915c5eac0d9aa295",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "getItem",
+      "language": "fr",
+      "action": "retry-empty",
+      "externalReset": true,
+      "afterHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "getter",
+      "language": "en",
+      "action": "delete",
+      "originalLength": 2254,
+      "originalHash": "c642909871fda72a5a4930beb3069810cd26aa55ab49a5396bcf987d387f98b4",
+      "afterHash": "c642909871fda72a5a4930beb3069810cd26aa55ab49a5396bcf987d387f98b4",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "getter",
+      "language": "en",
+      "action": "save",
+      "originalHash": "c642909871fda72a5a4930beb3069810cd26aa55ab49a5396bcf987d387f98b4",
+      "afterHash": "c642909871fda72a5a4930beb3069810cd26aa55ab49a5396bcf987d387f98b4",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "getter",
+      "language": "en",
+      "action": "progress",
+      "originalHash": "c642909871fda72a5a4930beb3069810cd26aa55ab49a5396bcf987d387f98b4",
+      "afterHash": "c642909871fda72a5a4930beb3069810cd26aa55ab49a5396bcf987d387f98b4",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "getter",
+      "language": "fr",
+      "action": "delete",
+      "originalLength": 2254,
+      "originalHash": "b9f8eadfcc44cc0a02acaec8eed93ff86eff6aa980a536b3cc9b4a9a8fd33438",
+      "afterHash": "b9f8eadfcc44cc0a02acaec8eed93ff86eff6aa980a536b3cc9b4a9a8fd33438",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "getter",
+      "language": "fr",
+      "action": "save",
+      "originalHash": "b9f8eadfcc44cc0a02acaec8eed93ff86eff6aa980a536b3cc9b4a9a8fd33438",
+      "afterHash": "b9f8eadfcc44cc0a02acaec8eed93ff86eff6aa980a536b3cc9b4a9a8fd33438",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "getter",
+      "language": "fr",
+      "action": "progress",
+      "originalHash": "b9f8eadfcc44cc0a02acaec8eed93ff86eff6aa980a536b3cc9b4a9a8fd33438",
+      "afterHash": "b9f8eadfcc44cc0a02acaec8eed93ff86eff6aa980a536b3cc9b4a9a8fd33438",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "corrupt",
+      "language": "en",
+      "action": "delete",
+      "originalLength": 15,
+      "originalHash": "53641601b87a5fc58d637618ec061c7919fa63b3689ac5dbc30196e914859643",
+      "afterHash": "53641601b87a5fc58d637618ec061c7919fa63b3689ac5dbc30196e914859643",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "corrupt",
+      "language": "en",
+      "action": "save",
+      "originalHash": "53641601b87a5fc58d637618ec061c7919fa63b3689ac5dbc30196e914859643",
+      "afterHash": "53641601b87a5fc58d637618ec061c7919fa63b3689ac5dbc30196e914859643",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "corrupt",
+      "language": "en",
+      "action": "progress",
+      "originalHash": "53641601b87a5fc58d637618ec061c7919fa63b3689ac5dbc30196e914859643",
+      "afterHash": "53641601b87a5fc58d637618ec061c7919fa63b3689ac5dbc30196e914859643",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "corrupt",
+      "language": "fr",
+      "action": "delete",
+      "originalLength": 15,
+      "originalHash": "53641601b87a5fc58d637618ec061c7919fa63b3689ac5dbc30196e914859643",
+      "afterHash": "53641601b87a5fc58d637618ec061c7919fa63b3689ac5dbc30196e914859643",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "corrupt",
+      "language": "fr",
+      "action": "save",
+      "originalHash": "53641601b87a5fc58d637618ec061c7919fa63b3689ac5dbc30196e914859643",
+      "afterHash": "53641601b87a5fc58d637618ec061c7919fa63b3689ac5dbc30196e914859643",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "corrupt",
+      "language": "fr",
+      "action": "progress",
+      "originalHash": "53641601b87a5fc58d637618ec061c7919fa63b3689ac5dbc30196e914859643",
+      "afterHash": "53641601b87a5fc58d637618ec061c7919fa63b3689ac5dbc30196e914859643",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "non-array",
+      "language": "en",
+      "action": "delete",
+      "originalLength": 23,
+      "originalHash": "09d1a8147fccf140f88eb8d7435617af8880f5b1ba59dbb6e2469062693cb580",
+      "afterHash": "09d1a8147fccf140f88eb8d7435617af8880f5b1ba59dbb6e2469062693cb580",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "non-array",
+      "language": "en",
+      "action": "save",
+      "originalHash": "09d1a8147fccf140f88eb8d7435617af8880f5b1ba59dbb6e2469062693cb580",
+      "afterHash": "09d1a8147fccf140f88eb8d7435617af8880f5b1ba59dbb6e2469062693cb580",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "non-array",
+      "language": "en",
+      "action": "progress",
+      "originalHash": "09d1a8147fccf140f88eb8d7435617af8880f5b1ba59dbb6e2469062693cb580",
+      "afterHash": "09d1a8147fccf140f88eb8d7435617af8880f5b1ba59dbb6e2469062693cb580",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "non-array",
+      "language": "fr",
+      "action": "delete",
+      "originalLength": 23,
+      "originalHash": "09d1a8147fccf140f88eb8d7435617af8880f5b1ba59dbb6e2469062693cb580",
+      "afterHash": "09d1a8147fccf140f88eb8d7435617af8880f5b1ba59dbb6e2469062693cb580",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "non-array",
+      "language": "fr",
+      "action": "save",
+      "originalHash": "09d1a8147fccf140f88eb8d7435617af8880f5b1ba59dbb6e2469062693cb580",
+      "afterHash": "09d1a8147fccf140f88eb8d7435617af8880f5b1ba59dbb6e2469062693cb580",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "non-array",
+      "language": "fr",
+      "action": "progress",
+      "originalHash": "09d1a8147fccf140f88eb8d7435617af8880f5b1ba59dbb6e2469062693cb580",
+      "afterHash": "09d1a8147fccf140f88eb8d7435617af8880f5b1ba59dbb6e2469062693cb580",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "oversize",
+      "language": "en",
+      "action": "delete",
+      "originalLength": 4502278,
+      "originalHash": "8bc895fc45318c0cebf7d225281b324f2efaffbc401f0f2dbc5ea192e6e2c4de",
+      "afterHash": "8bc895fc45318c0cebf7d225281b324f2efaffbc401f0f2dbc5ea192e6e2c4de",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "oversize",
+      "language": "en",
+      "action": "save",
+      "originalHash": "8bc895fc45318c0cebf7d225281b324f2efaffbc401f0f2dbc5ea192e6e2c4de",
+      "afterHash": "8bc895fc45318c0cebf7d225281b324f2efaffbc401f0f2dbc5ea192e6e2c4de",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "oversize",
+      "language": "en",
+      "action": "progress",
+      "originalHash": "8bc895fc45318c0cebf7d225281b324f2efaffbc401f0f2dbc5ea192e6e2c4de",
+      "afterHash": "8bc895fc45318c0cebf7d225281b324f2efaffbc401f0f2dbc5ea192e6e2c4de",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "oversize",
+      "language": "fr",
+      "action": "delete",
+      "originalLength": 4502278,
+      "originalHash": "6d202e4a2cf5db39db6c2a456fc2e075b6a1efd13e6ed9a006530b2aa7009bb1",
+      "afterHash": "6d202e4a2cf5db39db6c2a456fc2e075b6a1efd13e6ed9a006530b2aa7009bb1",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "oversize",
+      "language": "fr",
+      "action": "save",
+      "originalHash": "6d202e4a2cf5db39db6c2a456fc2e075b6a1efd13e6ed9a006530b2aa7009bb1",
+      "afterHash": "6d202e4a2cf5db39db6c2a456fc2e075b6a1efd13e6ed9a006530b2aa7009bb1",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "oversize",
+      "language": "fr",
+      "action": "progress",
+      "originalHash": "6d202e4a2cf5db39db6c2a456fc2e075b6a1efd13e6ed9a006530b2aa7009bb1",
+      "afterHash": "6d202e4a2cf5db39db6c2a456fc2e075b6a1efd13e6ed9a006530b2aa7009bb1",
+      "attempts": 0,
+      "writes": 0
+    },
+    {
+      "mode": "setItem",
+      "language": "en",
+      "action": "delete",
+      "originalLength": 2256,
+      "originalHash": "135b6418f5559fa1df03be3ed0bcc9eb403d64d6bc90d5470d6c2cab328823a2",
+      "afterHash": "135b6418f5559fa1df03be3ed0bcc9eb403d64d6bc90d5470d6c2cab328823a2",
+      "attempts": 1,
+      "writes": 0
+    },
+    {
+      "mode": "setItem",
+      "language": "en",
+      "action": "save",
+      "originalHash": "135b6418f5559fa1df03be3ed0bcc9eb403d64d6bc90d5470d6c2cab328823a2",
+      "afterHash": "135b6418f5559fa1df03be3ed0bcc9eb403d64d6bc90d5470d6c2cab328823a2",
+      "attempts": 2,
+      "writes": 0
+    },
+    {
+      "mode": "setItem",
+      "language": "en",
+      "action": "progress",
+      "originalHash": "135b6418f5559fa1df03be3ed0bcc9eb403d64d6bc90d5470d6c2cab328823a2",
+      "afterHash": "135b6418f5559fa1df03be3ed0bcc9eb403d64d6bc90d5470d6c2cab328823a2",
+      "attempts": 3,
+      "writes": 0
+    },
+    {
+      "mode": "setItem",
+      "language": "fr",
+      "action": "delete",
+      "originalLength": 2256,
+      "originalHash": "a29a1554f0eb3c3d5432e9b0bcc1c86d88177921b1b1ad2b05a4cc1377bcf43a",
+      "afterHash": "a29a1554f0eb3c3d5432e9b0bcc1c86d88177921b1b1ad2b05a4cc1377bcf43a",
+      "attempts": 1,
+      "writes": 0
+    },
+    {
+      "mode": "setItem",
+      "language": "fr",
+      "action": "save",
+      "originalHash": "a29a1554f0eb3c3d5432e9b0bcc1c86d88177921b1b1ad2b05a4cc1377bcf43a",
+      "afterHash": "a29a1554f0eb3c3d5432e9b0bcc1c86d88177921b1b1ad2b05a4cc1377bcf43a",
+      "attempts": 2,
+      "writes": 0
+    },
+    {
+      "mode": "setItem",
+      "language": "fr",
+      "action": "progress",
+      "originalHash": "a29a1554f0eb3c3d5432e9b0bcc1c86d88177921b1b1ad2b05a4cc1377bcf43a",
+      "afterHash": "a29a1554f0eb3c3d5432e9b0bcc1c86d88177921b1b1ad2b05a4cc1377bcf43a",
+      "attempts": 3,
+      "writes": 0
+    },
+    {
+      "mode": "normal",
+      "language": "en",
+      "action": "delete",
+      "originalLength": 2256,
+      "originalHash": "51593c508fa7a679e72ee00ead233c73ffee116c6f3e1f8e665eb82ae21bb098",
+      "afterHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "attempts": 1,
+      "writes": 1
+    },
+    {
+      "mode": "normal",
+      "language": "en",
+      "action": "save",
+      "originalHash": "51593c508fa7a679e72ee00ead233c73ffee116c6f3e1f8e665eb82ae21bb098",
+      "afterHash": "c805bd2a81a998ca8c89fe8a3c426022e53511c078d9db224e351be254c8db48",
+      "attempts": 2,
+      "writes": 2
+    },
+    {
+      "mode": "normal",
+      "language": "en",
+      "action": "progress",
+      "originalHash": "51593c508fa7a679e72ee00ead233c73ffee116c6f3e1f8e665eb82ae21bb098",
+      "afterHash": "2445fa6f707d3821f0d3047237d09ab517d9f5990623747b6af7530d1050210c",
+      "attempts": 3,
+      "writes": 3
+    },
+    {
+      "mode": "normal",
+      "language": "fr",
+      "action": "delete",
+      "originalLength": 2256,
+      "originalHash": "ed96dc6382ce9a6b6485b5be534c1548772232132daf6caa4059887cc82dcc3c",
+      "afterHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "attempts": 1,
+      "writes": 1
+    },
+    {
+      "mode": "normal",
+      "language": "fr",
+      "action": "save",
+      "originalHash": "ed96dc6382ce9a6b6485b5be534c1548772232132daf6caa4059887cc82dcc3c",
+      "afterHash": "f15f08b3d16be42a2c9a050c71a2752990abc3ea554a46b1544ba5123aba0085",
+      "attempts": 2,
+      "writes": 2
+    },
+    {
+      "mode": "normal",
+      "language": "fr",
+      "action": "progress",
+      "originalHash": "ed96dc6382ce9a6b6485b5be534c1548772232132daf6caa4059887cc82dcc3c",
+      "afterHash": "7560ccfdb878f68914ae676eb2d856fed4e5be98bb21281446e97aebdc77f548",
+      "attempts": 3,
+      "writes": 3
+    }
+  ],
+  "screenshots": [
+    "road-save-mixed-en.png",
+    "road-unavailable-mixed-en.png",
+    "road-recovered-mixed-en.png",
+    "road-save-mixed-fr.png",
+    "road-unavailable-mixed-fr.png",
+    "road-recovered-mixed-fr.png",
+    "road-save-getItem-en.png",
+    "road-unavailable-getItem-en.png",
+    "road-recovered-getItem-en.png",
+    "road-recovered-empty-en.png",
+    "road-save-getItem-fr.png",
+    "road-unavailable-getItem-fr.png",
+    "road-recovered-getItem-fr.png",
+    "road-recovered-empty-fr.png"
+  ],
+  "errors": [],
+  "calls": {
+    "geocode": 36,
+    "roads": 18,
+    "reverse": 0
+  },
+  "sourceHashes": {
+    "public/route-drafts.mjs": "12d556163ca925bd6fcd3e5b5a9478d04af925439bf28477cbcc7a1ae213e93a",
+    "public/app.js": "19c093f6ebd3effd66dec7e8e9e1aae6ccf762bd656da5c5fe735155d9992c96",
+    "public/index.html": "0c7f65036d8cb94b3cc0a45e814d33ca1d16e72ca05edd732107012438b7e3e8",
+    "public/i18n.mjs": "f9c61dc431aada7259a284e23d1758125f12a94cace2656d6b325d697a51267d",
+    "public/navigation-journey-ui.mjs": "e2ff2f736b2872a299067ec79162572c8fbd5671d0e2788053488bd40b476bd9",
+    "public/navigation-progress.mjs": "a88c578f86c4f3a5cfb5cdc553b21531e0bd283873ae07a38dd2dd3067ab571b",
+    "public/planner-response.mjs": "910b6ec6425243f41c4ae96f29effe5da55fff24bfb9446a4b78597149ae443e",
+    "scripts/road-history-integrity-browser-check.mjs": "9d3e01a55a0622213fe6feef81ca6a881478342b5620fed9424294ce81d32333",
+    "scripts/fixtures/navigation-phone.mjs": "f5275a001da4d0fbc40e0b90cbf56577e79a19db4e41b06baaf5a6d3bf2d1448",
+    "server/app.mjs": "45795e9d63bfbabf3c28d16a5e92dab3bdcf9451362171d4313a6c890243a508"
+  },
+  "verifiedSourceHashes": {
+    "public/route-drafts.mjs": "12d556163ca925bd6fcd3e5b5a9478d04af925439bf28477cbcc7a1ae213e93a",
+    "public/app.js": "19c093f6ebd3effd66dec7e8e9e1aae6ccf762bd656da5c5fe735155d9992c96",
+    "public/index.html": "0c7f65036d8cb94b3cc0a45e814d33ca1d16e72ca05edd732107012438b7e3e8",
+    "public/i18n.mjs": "f9c61dc431aada7259a284e23d1758125f12a94cace2656d6b325d697a51267d",
+    "public/navigation-journey-ui.mjs": "e2ff2f736b2872a299067ec79162572c8fbd5671d0e2788053488bd40b476bd9",
+    "public/navigation-progress.mjs": "a88c578f86c4f3a5cfb5cdc553b21531e0bd283873ae07a38dd2dd3067ab571b",
+    "public/planner-response.mjs": "910b6ec6425243f41c4ae96f29effe5da55fff24bfb9446a4b78597149ae443e",
+    "scripts/road-history-integrity-browser-check.mjs": "9d3e01a55a0622213fe6feef81ca6a881478342b5620fed9424294ce81d32333",
+    "scripts/fixtures/navigation-phone.mjs": "f5275a001da4d0fbc40e0b90cbf56577e79a19db4e41b06baaf5a6d3bf2d1448",
+    "server/app.mjs": "45795e9d63bfbabf3c28d16a5e92dab3bdcf9451362171d4313a6c890243a508"
+  }
+}
