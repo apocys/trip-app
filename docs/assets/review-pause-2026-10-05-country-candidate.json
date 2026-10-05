@@ -1,0 +1,73 @@
+{
+  "status": "packaged-unintegrated-review-pause",
+  "checkedAt": "2026-10-05T04:14:59.046668+00:00",
+  "scope": "A16 isolated country-name native select only; parent owns integration and mandatory combined gate",
+  "changedPaths": 20,
+  "minimalPatchPaths": 19,
+  "patches": {
+    "source.patch": "f36787ddfd6015e2f5da5e0c6b3cb6f2c80012e4ac8b46bee2ec05d9d39b5d6e",
+    "candidate.patch": "3f1f8177df5830e26ddfa4d51d6329eed976902720f814614894ede202d3fbb5"
+  },
+  "currentByteCountryBrowser": {
+    "status": "pass",
+    "groups": 5,
+    "report": "green-country-final-description/easy-country-report.json",
+    "exactHashMatches": true,
+    "errors": []
+  },
+  "earlierValidation": {
+    "unit": {
+      "pass": 65,
+      "fail": 0,
+      "log": "unit-accepted.log",
+      "scope": "Pure country/source/planning modules unchanged after run"
+    },
+    "typecheck": {
+      "browser": "pass",
+      "server": "pass",
+      "log": "typecheck-final-accessible.log",
+      "limitation": "Both passed before last valid-country aria-describedby/text cleanup; no final rerun after review stop"
+    },
+    "hygiene": {
+      "status": "pass",
+      "files": 488,
+      "log": "lint-final-accessible.log",
+      "limitation": "Before last valid-country description cleanup"
+    },
+    "affectedServed": {
+      "passGroups": 84,
+      "suites": {
+        "fresh-hotel-easy": 10,
+        "meal-batch": 9,
+        "trip-source-preparation": 22,
+        "easy-fuel-drafts": 43
+      },
+      "receipt": "affected-browser/bounded-results.json",
+      "limitation": "Before last valid-country description cleanup; remaining helper suites intentionally not launched"
+    },
+    "narrowBootstrap": {
+      "status": "pass",
+      "cases": 3,
+      "report": "narrow-bootstrap/narrow-bootstrap-report.json",
+      "causeEstablished": false
+    }
+  },
+  "parentPatchPreconditions": "All original changed parent hashes match before.json at packaging; read-only git apply --check passed",
+  "preservedFailure": "affected-browser-boot-stall/easy-fuel-drafts-browser-check/ (partial app boot, cause unproven)",
+  "noParentWrites": true,
+  "integrated": false,
+  "productionReady": false,
+  "deployed": false,
+  "nativeDeviceAccepted": false,
+  "travellerAccepted": false,
+  "realProviderAccepted": false,
+  "remainingRisks": [
+    "Original partial-boot stall remains unexplained: later 43-group and narrow 3-case passes do not establish cause or repair.",
+    "249 assigned countries are available UI choices, not a promise of hotel-provider country coverage; verify authentic country pricing/restrictions.",
+    "Country contract still needs clarity for mixed-nationality parties, lead guest nationality vs residence; existing semantic field is preserved.",
+    "Unknown legacy values deliberately block until corrected; manual provider input remains regex-only outside this narrow scope.",
+    "Browser trusted typeahead/Tab and 320/390 fit passed; physical Android/iOS picker arrows, screen reader and uncoached traveller acceptance remain untested.",
+    "Intl.DisplayNames/Collator labels and ordering vary with platform CLDR; older mobile runtime compatibility not accepted.",
+    "Both typechecks/hygiene and broader helpers need exact integrated-byte final gate after review approval."
+  ]
+}

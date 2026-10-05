@@ -1,0 +1,203 @@
+{
+  "status": "paused-for-user-review-isolated-WIP-not-acceptance",
+  "patch": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/lifecycle-implementation/review-final.patch",
+  "patch_sha256": "0dcae59473dc02a9f34fadd70ede1af5bdf070018ee2c823729909a416c345bd",
+  "files": [
+    {
+      "path": "public/app.js",
+      "before": "e7117abdb19fac15eaf8f989790bac40512bc4a6eb0b004aafbbb3628a0422a1",
+      "after": "b55bf7b862b67a8f1f414aa8facdd18bb8dc1af24a96e461e6b5f0b510a771d3",
+      "bytes": 139256
+    },
+    {
+      "path": "public/easy-stop-replacement.mjs",
+      "before": null,
+      "after": "598cf713ec02d100edd5ea48a662a14f8ecba148607436003a2e87ae29272864",
+      "bytes": 15672
+    },
+    {
+      "path": "public/overnight-journeys-ui.mjs",
+      "before": "0647bf2946a8a8ad048e6a3ea757e46b0003139208e504a5137944a797a6f6b2",
+      "after": "639fd9482a063f8d1d54d8df14f43c18f4a850a7d8951cd190b25d7faa4f5e38",
+      "bytes": 41569
+    },
+    {
+      "path": "public/planning-operation-request.mjs",
+      "before": "d4a2bcb537237b2e695d9a4b396957cadc9df1a2cf4dc3991e5cf2a488143161",
+      "after": "e76b07643fb9a5cfb3bdc80a55f9c369db8fe8dd79f2910d7eca9b3ac01ed27f",
+      "bytes": 9853
+    },
+    {
+      "path": "public/shell-manifest.json",
+      "before": "56b1678cb168d99da250ec411cb4b05724e7ea2e49c0a1f2ad00a712fae9bcab",
+      "after": "b9c2a3edbbee6054072310a8a201180fada6ebb4041f3ab39d75df46820f39b8",
+      "bytes": 16948
+    },
+    {
+      "path": "public/sw.js",
+      "before": "6e2759a627f0bfb689c3b87060adc5af5d13cd9fee4a57fbeaf7bc02035d77d1",
+      "after": "48dd1504f20b2c20a420e26f648ce5c84cf4aa15eaf564ec47c94049a65736e9",
+      "bytes": 18945
+    },
+    {
+      "path": "public/trip-source-preparation-i18n.mjs",
+      "before": "9fc167086b2abca47e1f2cded7167d835dbde7f46ed73fd9a66ddf0839fffc6a",
+      "after": "b4b41b56ff2c850d8289d79717977a8c14a869856f46e51c16164a88c776187e",
+      "bytes": 22277
+    },
+    {
+      "path": "public/trip-source-preparation-ui.mjs",
+      "before": "11840489832f26be24bdbf6f631157afeb7c2749059b81ee572e7055f67057c4",
+      "after": "8c8856eb24becb0f1c293b0eeb5017a480764d9895f8a4f50b10a57b62dea55a",
+      "bytes": 81800
+    },
+    {
+      "path": "public/trip-source-preparation.css",
+      "before": "faa59f043209bc05b0e3dc5998608b39d977cd72a71c6636fad318b0d47e3dca",
+      "after": "78205221fa390e72e73a1728408d8e09dfe0f65c859dbe6702f21a2594dfc6c5",
+      "bytes": 13104
+    },
+    {
+      "path": "scripts/fixtures/trip-source-preparation-e2e.mjs",
+      "before": "a4f1d437631808f9e9074dd303934bc80bb2a1047e6cf716a6571e7f9b246292",
+      "after": "bcd76ffc088293378f8d7b1b4479a5d53afecac305c69f7d9e44cb919472f0a1",
+      "bytes": 14866
+    },
+    {
+      "path": "scripts/hotel-replacement-browser-check.mjs",
+      "before": null,
+      "after": "813dfb6ac73ae2ad2bb87e66e23cde3d9db5a618fa61df0fadb12cde97cf8b25",
+      "bytes": 27538
+    },
+    {
+      "path": "server/app.mjs",
+      "before": "08d5aa448fce5ea1280c2908e031df6fab5e59d5a31b71ba7af88e4eb37eae08",
+      "after": "87cb1a15a927d779d1fd55df9bad440da9a3a63573cb66713d24ac57c6c91785",
+      "bytes": 34324
+    },
+    {
+      "path": "server/live-trip.mjs",
+      "before": "eced51cd6c73c759b1f357b51a1ff4a117cddeddf7dec80254ec8beafaf8a362",
+      "after": "7b253f0422a6c96fec8f1fac84379d2894fdeec3e1056cb61ef7cc4b9c6ac063",
+      "bytes": 26912
+    },
+    {
+      "path": "server/planning-operations.mjs",
+      "before": "9345c0aadcd4f85860d04c494c8ad8813e2769b4e2e2a6285a9aa3a9d27d5ee8",
+      "after": "3226390cd693bb7a0fb442deb3647d0847179beb97266001688bb1b2770ea171",
+      "bytes": 31477
+    },
+    {
+      "path": "tests/easy-stop-replacement.test.mjs",
+      "before": null,
+      "after": "8831b2e03889c2ef644ae61def74afa8883bf3a1565163ac059fb2a657386764",
+      "bytes": 17122
+    },
+    {
+      "path": "tests/planning-choice-request.test.mjs",
+      "before": null,
+      "after": "ba031a426a1c9d866a0fa611a4df1d278cdd3acf4808a0d4460685d2e7259bc5",
+      "bytes": 4317
+    },
+    {
+      "path": "tests/planning-review-lifecycle.test.mjs",
+      "before": null,
+      "after": "6ca39454debf870228659a3036342ce9eec40cf24af2f5f9faa52d2c5afdcded",
+      "bytes": 13064
+    }
+  ],
+  "currentServed": {
+    "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/lifecycle-implementation/browser-membership-room-second/hotel-replacement-report.json",
+    "sha256": "6196ee74d94ff28c6606d09421fa7878a97cad608976351df559308bb5c038eb",
+    "status": "pass",
+    "checks": 12,
+    "sourceBeforeAfterParity": true,
+    "currentByteParity": true,
+    "idleMs": 12,
+    "HTTPNegativeCases": 7,
+    "errors": [],
+    "GPS": 0
+  },
+  "previousGates": {
+    "bothTC": "membership-typecheck-final.log PASS before final room-label edit",
+    "related802": "membership-related-final.log802/802 PASS before final room-label edit",
+    "lint490": "membership-lint-final.log PASS before final room-label edit",
+    "build": "race-build-final.log PASS on prior race stage"
+  },
+  "generatedShellMismatches": [
+    {
+      "path": "public/easy-stop-replacement.mjs",
+      "declared": "361efd90dcffdde90556f736be60dbcfeda194907b99246b803269cb804eb25e",
+      "actual": "598cf713ec02d100edd5ea48a662a14f8ecba148607436003a2e87ae29272864"
+    },
+    {
+      "path": "public/trip-source-preparation-ui.mjs",
+      "declared": "0d6823a72805cd3a6e31db32292a05451c532071694df4e0eff997d9226a6b60",
+      "actual": "8c8856eb24becb0f1c293b0eeb5017a480764d9895f8a4f50b10a57b62dea55a"
+    }
+  ],
+  "earlierFrozenRealIdle": "race-stage-receipt.json:180003ms confirmed stay and300004ms all3drafts;11checks/sourceparity/zeroidleAPIcalls; pre-membership",
+  "orderedRisks": [
+    {
+      "priority": "P1",
+      "issue": "Full A18 joint fuel/EV hotel replacement remains gated, undelivered.",
+      "next": "Mint private original pool/branch review evidence while generation valid, resize final-road fuel and rederive EV prefix/SOC/session/timing; register exact joint comparisons without moving any meals/stays. See energy-seam-contract.md.",
+      "order": 1
+    },
+    {
+      "priority": "P1",
+      "issue": "Latest candidate final acceptance incomplete; two stale shell asset digests.",
+      "next": "Refresh shell after continuation; repeat final bothTC/lint/build plus real3/5minute membership/room idle. Current room-label edit follows previous802/TC/lint PASS; current served12checks use12msidle.",
+      "order": 2
+    },
+    {
+      "priority": "P1",
+      "issue": "Two stays plus six meal stops consume all8slots before energy.",
+      "next": "Combined-stop intent design or separate coordinated limits; never silently drop obligations. Fewer-obligation joint fixture is scoped proof only.",
+      "order": 3
+    },
+    {
+      "priority": "P2",
+      "issue": "Cancel after uncertain atomic Use keeps recovery panel visible.",
+      "next": "Clarify reconcile versus discard-review actions. Current Cancel keeps baseline/blocksApply but does not dismiss uncertainty; header Close discards drafts. Never silently undo accepted server version.",
+      "order": 4
+    },
+    {
+      "priority": "P2",
+      "issue": "Dense room alternatives and eight-stop details require scrolling/repeat venue links.",
+      "next": "User-test real long names, keyboard/screen reader and compact hierarchy. Old/new room now explicit; samepoint source-owned room is proved.",
+      "order": 5
+    },
+    {
+      "priority": "P2",
+      "issue": "Review authority is process/session-only and original supplier TTL bounded.",
+      "next": "Clear reload/cold-server/expiry recovery. Explicit fresh search cannot refund spend/pending or revive proof; opaque authority must stay out of saved/exported data.",
+      "order": 6
+    },
+    {
+      "priority": "P2",
+      "issue": "Synthetic acceptance does not establish live booking/rate inventory, native device or paid invoices.",
+      "next": "Provider/account and physical-device acceptance with sample/unconfirmed labels. Existing local budget tests prove controls locally only.",
+      "order": 7
+    }
+  ],
+  "scope": {
+    "parentEdits": false,
+    "commitPushDeploy": false,
+    "newDependencies": false,
+    "fullParentGate": false,
+    "energyImplementationStarted": false
+  },
+  "preservedFailures": [
+    "race-red.log",
+    "race-basic-green.log",
+    "race-typecheck-first.log",
+    "race-typecheck-second.log",
+    "race-typecheck-final.log",
+    "race-related-final.log",
+    "browser-races-short.log",
+    "idle-first-interrupted.json",
+    "membership-red.log",
+    "review-package-failures.txt"
+  ]
+}

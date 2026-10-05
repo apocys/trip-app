@@ -1,0 +1,20 @@
+{
+  "status": "pass",
+  "identicalOrderedRows": 48,
+  "open": 34,
+  "partial": 1,
+  "controlled": 13,
+  "priorities": {
+    "P0": 6,
+    "P1": 35,
+    "P2": 7
+  },
+  "unchangedExecutableHashes": 617,
+  "verifiedArtifactHashes": 18,
+  "existingLocalLinks": 336,
+  "pendingExecutablePaths": 15,
+  "currentLint": "fail; preserved, no implementation repair during review",
+  "fullGate": "not run on pending bytes",
+  "productionReady": false,
+  "productionDeployed": false
+}

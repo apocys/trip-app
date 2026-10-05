@@ -1,0 +1,13 @@
+{
+  "scope": "Read-only controller reproduction of pending readiness getter failure; not a served browser or navigation launch",
+  "before": {
+    "hidden": false,
+    "state": "road-preview",
+    "empty": false
+  },
+  "after": {
+    "hidden": true,
+    "state": null,
+    "empty": true
+  }
+}

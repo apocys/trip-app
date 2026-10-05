@@ -1,0 +1,190 @@
+TAP version 13
+# Subtest: SIGTERM drains disconnected actual supplier work before exit
+ok 1 - SIGTERM drains disconnected actual supplier work before exit
+  ---
+  duration_ms: 254.946291
+  type: 'test'
+  ...
+# Subtest: SIGTERM drains disconnected actual sync work before exit
+ok 2 - SIGTERM drains disconnected actual sync work before exit
+  ---
+  duration_ms: 260.501834
+  type: 'test'
+  ...
+# Subtest: SIGTERM drains disconnected actual rename work before exit
+ok 3 - SIGTERM drains disconnected actual rename work before exit
+  ---
+  duration_ms: 248.297583
+  type: 'test'
+  ...
+# Subtest: SIGTERM drains disconnected actual directory-sync work before exit
+ok 4 - SIGTERM drains disconnected actual directory-sync work before exit
+  ---
+  duration_ms: 251.711875
+  type: 'test'
+  ...
+# Subtest: SIGTERM drains disconnected actual lock-release work before exit
+ok 5 - SIGTERM drains disconnected actual lock-release work before exit
+  ---
+  duration_ms: 261.931708
+  type: 'test'
+  ...
+# Subtest: SIGTERM deadline reports failure rather than physical completion for hung supplier
+ok 6 - SIGTERM deadline reports failure rather than physical completion for hung supplier
+  ---
+  duration_ms: 424.702542
+  type: 'test'
+  ...
+# Subtest: operation close rejects new authority and awaits registered physical drain
+ok 7 - operation close rejects new authority and awaits registered physical drain
+  ---
+  duration_ms: 23.538709
+  type: 'test'
+  ...
+# Subtest: budget close is idempotent and rejects new reservations without refund
+ok 8 - budget close is idempotent and rejects new reservations without refund
+  ---
+  duration_ms: 20.923833
+  type: 'test'
+  ...
+# Subtest: ordinary HTTP close still allows an admitted request to complete
+ok 9 - ordinary HTTP close still allows an admitted request to complete
+  ---
+  duration_ms: 3035.039125
+  type: 'test'
+  ...
+# Subtest: hung ledger persistence exits failure with original ledger and explicit unfinished evidence
+ok 10 - hung ledger persistence exits failure with original ledger and explicit unfinished evidence
+  ---
+  duration_ms: 3414.006834
+  type: 'test'
+  ...
+# Subtest: explicit shutdown cancels active HTTP and rejects later admission while actual adapter drains
+ok 11 - explicit shutdown cancels active HTTP and rejects later admission while actual adapter drains
+  ---
+  duration_ms: 44.403833
+  type: 'test'
+  ...
+# Subtest: failed physical rename-fail reports shutdown failure with durable evidence
+ok 12 - failed physical rename-fail reports shutdown failure with durable evidence
+  ---
+  duration_ms: 148.998541
+  type: 'test'
+  ...
+# Subtest: failed physical lock-fail reports shutdown failure with durable evidence
+ok 13 - failed physical lock-fail reports shutdown failure with durable evidence
+  ---
+  duration_ms: 171.75825
+  type: 'test'
+  ...
+# Subtest: completed health status read keeps API semantics but failed owned-lock release makes SIGTERM exit failure
+ok 14 - completed health status read keeps API semantics but failed owned-lock release makes SIGTERM exit failure
+  ---
+  duration_ms: 129.06075
+  type: 'test'
+  ...
+# Subtest: road existence never implies a reviewed or departure-ready trip
+ok 15 - road existence never implies a reviewed or departure-ready trip
+  ---
+  duration_ms: 20.090459
+  type: 'test'
+  ...
+# Subtest: reviewed witness is memory-only exact choice, with partial status and unresolved essentials
+ok 16 - reviewed witness is memory-only exact choice, with partial status and unresolved essentials
+  ---
+  duration_ms: 1.775542
+  type: 'test'
+  ...
+# Subtest: party revokes reviewed presentation without mutating useful trip
+ok 17 - party revokes reviewed presentation without mutating useful trip
+  ---
+  duration_ms: 1.230375
+  type: 'test'
+  ...
+# Subtest: date revokes reviewed presentation without mutating useful trip
+ok 18 - date revokes reviewed presentation without mutating useful trip
+  ---
+  duration_ms: 9.280583
+  type: 'test'
+  ...
+# Subtest: timing revokes reviewed presentation without mutating useful trip
+ok 19 - timing revokes reviewed presentation without mutating useful trip
+  ---
+  duration_ms: 9.813917
+  type: 'test'
+  ...
+# Subtest: energy revokes reviewed presentation without mutating useful trip
+ok 20 - energy revokes reviewed presentation without mutating useful trip
+  ---
+  duration_ms: 1.074125
+  type: 'test'
+  ...
+# Subtest: expenses revokes reviewed presentation without mutating useful trip
+ok 21 - expenses revokes reviewed presentation without mutating useful trip
+  ---
+  duration_ms: 0.886875
+  type: 'test'
+  ...
+# Subtest: road revokes reviewed presentation without mutating useful trip
+ok 22 - road revokes reviewed presentation without mutating useful trip
+  ---
+  duration_ms: 0.564416
+  type: 'test'
+  ...
+# Subtest: offline revokes reviewed presentation without mutating useful trip
+ok 23 - offline revokes reviewed presentation without mutating useful trip
+  ---
+  duration_ms: 0.693667
+  type: 'test'
+  ...
+# Subtest: expiry revokes reviewed presentation without mutating useful trip
+ok 24 - expiry revokes reviewed presentation without mutating useful trip
+  ---
+  duration_ms: 0.754125
+  type: 'test'
+  ...
+# Subtest: historical revokes reviewed presentation without mutating useful trip
+ok 25 - historical revokes reviewed presentation without mutating useful trip
+  ---
+  duration_ms: 0.544541
+  type: 'test'
+  ...
+# Subtest: offline then online and changed then reverted cannot resurrect reviewed witness
+ok 26 - offline then online and changed then reverted cannot resurrect reviewed witness
+  ---
+  duration_ms: 2.174625
+  type: 'test'
+  ...
+# Subtest: saved/historical route retains useful partial presentation without source readiness
+ok 27 - saved/historical route retains useful partial presentation without source readiness
+  ---
+  duration_ms: 0.064708
+  type: 'test'
+  ...
+# Subtest: malformed and absent road do not manufacture usable readiness
+ok 28 - malformed and absent road do not manufacture usable readiness
+  ---
+  duration_ms: 0.129791
+  type: 'test'
+  ...
+# Subtest: exact declared energy stop remains unqualified and detached annotation is omitted
+ok 29 - exact declared energy stop remains unqualified and detached annotation is omitted
+  ---
+  duration_ms: 1.431417
+  type: 'test'
+  ...
+# Subtest: user reported stay reservation does not qualify access, price or readiness
+ok 30 - user reported stay reservation does not qualify access, price or readiness
+  ---
+  duration_ms: 0.168417
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8753.023667

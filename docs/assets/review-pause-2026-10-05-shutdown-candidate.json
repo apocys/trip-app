@@ -1,0 +1,94 @@
+{
+  "scope": "isolated A06 owned shutdown drain; not integrated/production accepted",
+  "baseline": "75a58d921a7cb16eb7fa2a45eb85d5a26267e9a3",
+  "changedFiles": [
+    "server/index.mjs",
+    "server/app.mjs",
+    "server/planning-operations.mjs",
+    "server/provider-budget.mjs",
+    "server/request-lifetime.mjs",
+    "server/live-trip.mjs",
+    "tests/shutdown-drain.test.mjs",
+    "tests/fixtures/shutdown-preload.mjs"
+  ],
+  "patchSha256": "b3786460d57e921b1f294e76b549660b86521f6f3316b3023b8f92e89a6ad7f2",
+  "tests": {
+    "originalRed": {
+      "tests": 9,
+      "pass": 1,
+      "fail": 8,
+      "log": "red.log",
+      "reproduced": "Actual entrypoint SIGTERM exits0 before held supplier/sync/rename/directory-sync/lock-release completes"
+    },
+    "final": {
+      "tests": 226,
+      "pass": 226,
+      "fail": 0,
+      "lifecycleTests": 14,
+      "log": "focused-status-final.log"
+    },
+    "lifecycle": {
+      "tests": 14,
+      "pass": 14,
+      "fail": 0,
+      "log": "focused-status-final.log",
+      "scope": "14 lifecycle cases among226 focused checks"
+    },
+    "lint": {
+      "files": 487,
+      "log": "lint-status-final.log"
+    },
+    "bothTypechecks": {
+      "passed": true,
+      "log": "typecheck-status-final.log"
+    },
+    "statusReleaseRed": {
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "log": "status-release-red.log",
+      "reproduced": "HTTP200/statusok then SIGTERM exit0 after owned health-read lock release failure"
+    }
+  },
+  "evidenceBoundaries": {
+    "routing": "actual TomTom adapter with synthetic upstream",
+    "paidProviderCalls": 0,
+    "physicalLedger": "actual private filesystem and version2 fairness; TEST ONLY holds at real sync/rename/directory sync/owned lock removal",
+    "childProcess": "actual server/index.mjs with SIGTERM",
+    "deadlineClock": "TEST ONLY preloader reduces unchanged10second deadline to250ms",
+    "recovery": "new budget instance fails closed on leftover owned lock; operator cleanup is explicit TEST ONLY after child terminal, not automated production recovery",
+    "fullGate": "not run",
+    "manualProviderNativeHostedAcceptance": "not accepted"
+  },
+  "processes": "all child processes terminal; every test cleanup closes owned server; no persistent candidate process",
+  "overlap": [
+    "server/app.mjs",
+    "server/planning-operations.mjs",
+    "server/live-trip.mjs may overlap separate hotel candidate"
+  ],
+  "parentHashMatch": {
+    "server/index.mjs": true,
+    "server/app.mjs": true,
+    "server/planning-operations.mjs": true,
+    "server/provider-budget.mjs": true,
+    "server/request-lifetime.mjs": true,
+    "server/live-trip.mjs": true
+  },
+  "artifactHashes": {
+    "candidate.patch": "b3786460d57e921b1f294e76b549660b86521f6f3316b3023b8f92e89a6ad7f2",
+    "file-hashes.json": "6281636b5866fc57096bee64abab25e1d81f2f0415d3b3bf17852af8d7885971",
+    "red.log": "022043b00730962e11671605ee4096efec1e348a776cac8062b008ebc29acd7b",
+    "status-release-red.log": "99f23174e6648662029e54aa698840973f54a7c7bd1b365a89b6a5be9ca87bbc",
+    "focused-status-final.log": "312e0381b282064d5ee329d2005c0a817c0d464000fa7cd8c31f2de6ad7fe503",
+    "lint-status-final.log": "41b79ce7e0b9a8773effd27286188b5a3feefb5fe31a40063410def11ed47de3",
+    "typecheck-status-final.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "apply-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "PLAN.md": "b4045471c2dffabea6fd8b12c426f9c80fd0895a0194038df73e91cd9085445c",
+    "HANDOFF.md": "49b5d3a1ad19b07b7a81b14375865cbabaed17d06f7ac686455c11649a29a9de"
+  },
+  "commands": {
+    "node": "/Users/apocys/.SentinelOS/node/bin/node",
+    "typecheck": "TYPECHECK_TSC=/opt/homebrew/lib/node_modules/openclaw/node_modules/typescript/lib/tsc.js TYPECHECK_TYPE_ROOTS=/opt/homebrew/lib/node_modules/openclaw/node_modules/@types node scripts/typecheck.mjs",
+    "lint": "node scripts/check.mjs"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "status": "local-candidate-pass",
+  "base": "97c43fb",
+  "patchSha256": "0610f12fb8ddda469eb6153e23117aca6f75e7bc432946a6e2cd00a60209127e",
+  "changedFiles": [
+    "public/app.js",
+    "public/index.html",
+    "public/sw.js",
+    "public/shell-manifest.json",
+    "public/trip-readiness-ui.mjs",
+    "public/trip-readiness-i18n.mjs",
+    "public/trip-readiness.css",
+    "tests/trip-readiness.test.mjs",
+    "scripts/trip-readiness-browser-check.mjs"
+  ],
+  "verification": {
+    "relatedUnitTests": "54/54",
+    "actualServedBrowserGroups": "11/11",
+    "browserRed": "Actual served baseline app/index override, SW blocked: missing readiness element assertion fails 0 != 1. Baseline fixture infrastructure reused; not a whole baseline shell release test.",
+    "lint": "489 files, exit 0",
+    "typecheck": "jsconfig.json and jsconfig.sw.json, exit 0",
+    "shell": "80d2c0618b08f6d0f64eafd15fb3968f3912a8bf20ebe6decfff849c63fb9bf9, exit 0",
+    "patchCheck": "git apply --check against original touched files, exit 0",
+    "visual": "92, pass; current Milo before-choice vs EN/FR compact/detail screenshots",
+    "mobile": "320/390px Chromium viewport, native keyboard disclosure and reduced motion; component large text synthetic 2x typography stress only"
+  },
+  "semantics": [
+    "Road preview never Ready. Deliberate source draft Apply establishes a private exact-input choice witness only.",
+    "Selected choice always incomplete; three caution chips with energy presence distinguished from range/tariff/availability qualification.",
+    "Existing fresh road and timeline projection, assessed timetable and exact joint-energy annotations reused.",
+    "Declared bookings and reached progress cannot verify essential gates.",
+    "Save and map export remain available; save/history never retain witness. Exact drift, offline or expiry revokes witness permanently.",
+    "Collapsed checks cover energy, full-cost unknown, dated hours/access, user-reported bookings, timing and unverified offline maps/contacts."
+  ],
+  "integration": [
+    "app.js overlaps with hotel lane: imports, tripReadiness declaration, source onApplyDraft wrapper, expense onChange, renderNavigation creation and getTimelineInput wrapper. Preserve other lane edits.",
+    "index.html inserts card after results-header and before navigation-actions.",
+    "Register three new public files in parent sw.js SHELL and refresh parent shell after integration; candidate release hash is only isolated base."
+  ],
+  "notTested": [
+    "Live provider or production readiness/price accuracy",
+    "Native map reception, physical driving or GPS",
+    "Physical Z Fold and OS accessibility font scaling",
+    "All possible provider/source families; served source draft uses actual controllers with synthetic supplier fixtures"
+  ],
+  "knownOpen": [
+    "Departure-ready product and authentic energy/booking/access/cost/offline acceptance gates remain open.",
+    "Full cost remains unknown because no complete authoritative retained cost package exists.",
+    "This presentation change does not qualify or persist a provider proof."
+  ]
+}
