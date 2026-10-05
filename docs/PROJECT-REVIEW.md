@@ -1,5 +1,7 @@
 # Miloroute — current project review
 
+**Phone usability pilot:** [A/B test lab and protocol](PHONE-BETA-AB-TEST.md) compares existing Easy/Simple with Customize/Personnaliser using the same synthetic trip and a blank scorecard. All four phone-width/language flows pass six browser groups; the separate lab preserves all 670 prior accepted source fingerprints. The public Android beta remains the native GPS/reminder/navigation test path. Current physical/traveller outcomes remain unaccepted; no ranked issue or live launch gate is closed by preparing this pilot.
+
 **The direction is sound: make long trips easier to plan around good places to eat, rest, sleep and recharge, then hand driving to an established navigation app. The foundation is substantial; the everyday journey still needs to become simpler and more complete.** Prioritize a supported trip that travellers understand and can use over additional optimizer branches or native map SDKs.
 
 Current implementation status: [highest-priority repairs and acceptance](HIGH-PRIORITY-FIXES-2026-10-05.md). The ranked rows below include the accepted bounded repairs; authentic supplier, full signed-device, hosted and traveller acceptance remain open.

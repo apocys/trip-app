@@ -1,0 +1,30 @@
+{
+  "status": "pass",
+  "checkedAt": "2026-10-05T13:01:45.691Z",
+  "lab": "https://surgeon-hampton-adware-comparative.trycloudflare.com",
+  "nativeBeta": "https://cite-scene-until-cattle.trycloudflare.com",
+  "testOnlySuppliers": true,
+  "productionReady": false,
+  "physicalDeviceTested": false,
+  "checks": [
+    {
+      "url": "/app.js",
+      "sha256": "f9d3c1554dea7b4940868385cf8176415c8400c2a9f4880f7229c8ecc248d5be"
+    },
+    {
+      "url": "/__lab/lab.js",
+      "sha256": "b926d0de73127864906187397d9ec1175a9646a6289c3a35652e42a5442fae9d"
+    },
+    {
+      "url": "/__lab/lab.css",
+      "sha256": "25312d282440e9b801363e6a52092bfb418be71e87523f562ee5d3450781d5a2"
+    },
+    {
+      "url": "/__lab/scorecard.csv",
+      "sha256": "8ada397c8e16400f0ed6569aef1c87aef69ffacffeb8c2ae2264a339259cf40f"
+    }
+  ],
+  "flow": "HTTPS A exact point confirmation, three alternatives, review Apply Save; B fresh reset; canonical native beta still reachable",
+  "errors": [],
+  "external": []
+}

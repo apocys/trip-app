@@ -1,0 +1,14 @@
+{
+  "score": 91,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "The lab home uses the existing forest-green identity in a single-column phone task card rather than the map workspace.",
+    "Instructions place Start below the synthetic-data disclosure, so a phone user scrolls before choosing an arm."
+  ],
+  "suggestions": [
+    "Retain the same task and labels across arms.",
+    "Start now stays disabled until handlers are ready; measure primary-action discovery with uncoached participants."
+  ],
+  "reasoning": "The390px lab home and320px French trial retain the forest-green identity, readable typography and separated44px-or-larger actions without visible overlap. Public HTTPS planning/Save/reset now passes after the early-tap repair; physical-device and uncoached traveller acceptance remain separate."
+}

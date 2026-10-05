@@ -1,0 +1,51 @@
+{
+  "status": "pass",
+  "checkedAt": "2026-10-05T13:01:24.452Z",
+  "testOnlySuppliers": true,
+  "productionDeployed": false,
+  "physicalDeviceTested": false,
+  "checks": [
+    {
+      "name": "Isolated labelled lab rejects unlabelled/invalid trials, offline install and network-path proxy targets; product modules match accepted bytes",
+      "result": "pass"
+    },
+    {
+      "name": "A en390: fresh storage, same inputs, no SW/GPS, actual address confirmation, three alternatives, reviewed Apply and Save",
+      "result": "pass"
+    },
+    {
+      "name": "B en390: fresh storage, same inputs, no SW/GPS, actual address confirmation, three alternatives, reviewed Apply and Save",
+      "result": "pass"
+    },
+    {
+      "name": "A fr320: fresh storage, same inputs, no SW/GPS, actual address confirmation, three alternatives, reviewed Apply and Save",
+      "result": "pass"
+    },
+    {
+      "name": "B fr320: fresh storage, same inputs, no SW/GPS, actual address confirmation, three alternatives, reviewed Apply and Save",
+      "result": "pass"
+    },
+    {
+      "name": "Synthetic phone and external-navigation links cannot launch from decorated trials",
+      "result": "pass"
+    }
+  ],
+  "screenshots": [
+    "lab-a-en-390-entry.png",
+    "lab-b-en-390-entry.png",
+    "lab-a-fr-320-entry.png",
+    "lab-b-fr-320-entry.png"
+  ],
+  "errors": [],
+  "sourceHashes": {
+    "scripts/phone-beta-lab.mjs": "70c5e3332c080cdbdddc11ff556019db65ca5e92a1faae35221ffdb8232b26a2",
+    "scripts/fixtures/phone-beta-lab.html": "b9f75b8d9cf8b5ed9104852d6376e4baf763dad222a6271a7320b34bb1de217e",
+    "scripts/fixtures/phone-beta-lab.js": "b926d0de73127864906187397d9ec1175a9646a6289c3a35652e42a5442fae9d",
+    "scripts/fixtures/phone-beta-lab.css": "25312d282440e9b801363e6a52092bfb418be71e87523f562ee5d3450781d5a2",
+    "scripts/phone-beta-lab-browser-check.mjs": "5f1bcef516a758f2ed5c7801c5df260fd1d382cd0f9a39670ff8fd911ccf85fd",
+    "public/app.js": "f9d3c1554dea7b4940868385cf8176415c8400c2a9f4880f7229c8ecc248d5be",
+    "public/index.html": "0c7f65036d8cb94b3cc0a45e814d33ca1d16e72ca05edd732107012438b7e3e8",
+    "public/sw.js": "85d9bbd5eaf5892e073522adb427725f910346f9bd4cacdb3f3cf66aeaa8990e",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "19f8c1d47a94900247a47dd53f1ac62b1ad93853398d50173684366497d76ac0"
+  }
+}
