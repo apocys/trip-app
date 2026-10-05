@@ -1,0 +1,2 @@
+scripts/joint-hotel-replacement-browser-check.mjs(54,668): error TS2722: Cannot invoke an object which is possibly 'undefined'.
+scripts/joint-hotel-replacement-browser-check.mjs(58,669): error TS2722: Cannot invoke an object which is possibly 'undefined'.

@@ -1,0 +1,174 @@
+{
+  "scope": "TEST ONLY actual finite service/private synthetic selectors; no supplier calls or source edits",
+  "clock": 1791007200000,
+  "sourceHashes": {
+    "public/trip-source-preparation-ui.mjs": "385404ff7e0f6a5be67382d9de7fa5227e2ec359edb9ae59a3092f155125a9aa",
+    "public/itinerary-comparison-ui.mjs": "096c420067a18cf5e962e15cc9c4b104728d925d87baecf83f3d312a9548a621",
+    "server/itinerary-comparison.mjs": "df99fb919a55e8b1dfb730f5f039d7fdf5cfbd122e2148dcf527fa328b156b0f",
+    "tests/fixtures/selected-itinerary-fixture.mjs": "7415fa6329a8c0a6bae091592b9aa77f9c2733adc9db850d5dc64268451f712b"
+  },
+  "verifiedSourceHashes": {
+    "public/trip-source-preparation-ui.mjs": "385404ff7e0f6a5be67382d9de7fa5227e2ec359edb9ae59a3092f155125a9aa",
+    "public/itinerary-comparison-ui.mjs": "096c420067a18cf5e962e15cc9c4b104728d925d87baecf83f3d312a9548a621",
+    "server/itinerary-comparison.mjs": "df99fb919a55e8b1dfb730f5f039d7fdf5cfbd122e2148dcf527fa328b156b0f",
+    "tests/fixtures/selected-itinerary-fixture.mjs": "7415fa6329a8c0a6bae091592b9aa77f9c2733adc9db850d5dc64268451f712b"
+  },
+  "results": [
+    {
+      "ledger": false,
+      "differentTariff": false,
+      "status": "pass",
+      "expectedCashCents": 10,
+      "actualDelta": {
+        "cashCents": 10,
+        "timeSeconds": 0
+      },
+      "coverageEqual": true,
+      "cashCoverage": [
+        "[[\"energy\",[\"stop:meal-break/offer:selected/arrival-tariff\",\"[0,\\\"meal-break\\\",\\\"break\\\",{\\\"label\\\":\\\"TEST ONLY meal stop\\\",\\\"coordinates\\\":[2.4,48]},null,null,null,null]\",[\"selected\",\"ev-session\",null,{\"sessionToken\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"stationId\":\"charger-one\",\"tariffId\":\"aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee\",\"vehicleId\":\"11111111-2222-4333-8444-555555555555\",\"vehicleLabel\":\"TEST ONLY EV\",\"point\":{\"label\":\"TEST ONLY meal stop\",\"coordinates\":[2.4,48]},\"plug\":\"ccs\",\"powerKw\":50,\"socStart\":40,\"socEnd\":60,\"startTimeMinutes\":540,\"purchaseMilliUnits\":2000,\"durationSeconds\":600,\"sessionCents\":100,\"observedAt\":\"2026-10-03T06:00:00.000Z\",\"expiresAt\":1791007500000,\"sourceUrl\":\"https://chargeprice.github.io/chargeprice-api-docs/api/v1/charge_prices/\",\"stopKind\":\"break\"},\"2\",\"4\",\"10\",\"2026-10-03T07:00:00.000Z\"]]],[\"excluded\",\"meals\",\"[]\"],[\"excluded\",\"parking\",null],[\"fees\",[\"stop:meal-break/offer:selected/charging-fees\",\"[0,\\\"meal-break\\\",\\\"break\\\",{\\\"label\\\":\\\"TEST ONLY meal stop\\\",\\\"coordinates\\\":[2.4,48]},null,null,null,null]\",[\"selected\",\"ev-session\",null,{\"sessionToken\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"stationId\":\"charger-one\",\"tariffId\":\"aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee\",\"vehicleId\":\"11111111-2222-4333-8444-555555555555\",\"vehicleLabel\":\"TEST ONLY EV\",\"point\":{\"label\":\"TEST ONLY meal stop\",\"coordinates\":[2.4,48]},\"plug\":\"ccs\",\"powerKw\":50,\"socStart\":40,\"socEnd\":60,\"startTimeMinutes\":540,\"purchaseMilliUnits\":2000,\"durationSeconds\":600,\"sessionCents\":100,\"observedAt\":\"2026-10-03T06:00:00.000Z\",\"expiresAt\":1791007500000,\"sourceUrl\":\"https://chargeprice.github.io/chargeprice-api-docs/api/v1/charge_prices/\",\"stopKind\":\"break\"},\"2\",\"4\",\"10\",\"2026-10-03T07:00:00.000Z\"]]],[\"tolls\",[\"cost:toll-estimate\",null]]]",
+        "[[\"energy\",[\"stop:meal-break/offer:selected/arrival-tariff\",\"[0,\\\"meal-break\\\",\\\"break\\\",{\\\"label\\\":\\\"TEST ONLY meal stop\\\",\\\"coordinates\\\":[2.4,48]},null,null,null,null]\",[\"selected\",\"ev-session\",null,{\"sessionToken\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"stationId\":\"charger-one\",\"tariffId\":\"aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee\",\"vehicleId\":\"11111111-2222-4333-8444-555555555555\",\"vehicleLabel\":\"TEST ONLY EV\",\"point\":{\"label\":\"TEST ONLY meal stop\",\"coordinates\":[2.4,48]},\"plug\":\"ccs\",\"powerKw\":50,\"socStart\":40,\"socEnd\":60,\"startTimeMinutes\":540,\"purchaseMilliUnits\":2000,\"durationSeconds\":600,\"sessionCents\":100,\"observedAt\":\"2026-10-03T06:00:00.000Z\",\"expiresAt\":1791007500000,\"sourceUrl\":\"https://chargeprice.github.io/chargeprice-api-docs/api/v1/charge_prices/\",\"stopKind\":\"break\"},\"2\",\"4\",\"10\",\"2026-10-03T07:00:00.000Z\"]]],[\"excluded\",\"meals\",\"[]\"],[\"excluded\",\"parking\",null],[\"fees\",[\"stop:meal-break/offer:selected/charging-fees\",\"[0,\\\"meal-break\\\",\\\"break\\\",{\\\"label\\\":\\\"TEST ONLY meal stop\\\",\\\"coordinates\\\":[2.4,48]},null,null,null,null]\",[\"selected\",\"ev-session\",null,{\"sessionToken\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"stationId\":\"charger-one\",\"tariffId\":\"aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee\",\"vehicleId\":\"11111111-2222-4333-8444-555555555555\",\"vehicleLabel\":\"TEST ONLY EV\",\"point\":{\"label\":\"TEST ONLY meal stop\",\"coordinates\":[2.4,48]},\"plug\":\"ccs\",\"powerKw\":50,\"socStart\":40,\"socEnd\":60,\"startTimeMinutes\":540,\"purchaseMilliUnits\":2000,\"durationSeconds\":600,\"sessionCents\":100,\"observedAt\":\"2026-10-03T06:00:00.000Z\",\"expiresAt\":1791007500000,\"sourceUrl\":\"https://chargeprice.github.io/chargeprice-api-docs/api/v1/charge_prices/\",\"stopKind\":\"break\"},\"2\",\"4\",\"10\",\"2026-10-03T07:00:00.000Z\"]]],[\"tolls\",[\"cost:toll-estimate\",null]]]"
+      ],
+      "tariffs": [
+        "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee",
+        "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee"
+      ],
+      "unknownComponents": [
+        [
+          "candidate:review-0/cost:toll-estimate",
+          "candidate:review-0/stop:meal-break/offer:selected/arrival-tariff",
+          "candidate:review-0/stop:meal-break/offer:selected/charging-fees"
+        ],
+        [
+          "candidate:review-1/cost:toll-estimate",
+          "candidate:review-1/stop:meal-break/offer:selected/arrival-tariff",
+          "candidate:review-1/stop:meal-break/offer:selected/charging-fees"
+        ]
+      ],
+      "knownSubtotals": [
+        105,
+        115
+      ],
+      "factsAccepted": [
+        true,
+        true
+      ]
+    },
+    {
+      "ledger": false,
+      "differentTariff": true,
+      "status": "pass",
+      "expectedCashCents": null,
+      "actualDelta": {
+        "cashCents": null,
+        "timeSeconds": 0
+      },
+      "coverageEqual": false,
+      "cashCoverage": [
+        "[[\"energy\",[\"stop:meal-break/offer:selected/arrival-tariff\",\"[0,\\\"meal-break\\\",\\\"break\\\",{\\\"label\\\":\\\"TEST ONLY meal stop\\\",\\\"coordinates\\\":[2.4,48]},null,null,null,null]\",[\"selected\",\"ev-session\",null,{\"sessionToken\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"stationId\":\"charger-one\",\"tariffId\":\"aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee\",\"vehicleId\":\"11111111-2222-4333-8444-555555555555\",\"vehicleLabel\":\"TEST ONLY EV\",\"point\":{\"label\":\"TEST ONLY meal stop\",\"coordinates\":[2.4,48]},\"plug\":\"ccs\",\"powerKw\":50,\"socStart\":40,\"socEnd\":60,\"startTimeMinutes\":540,\"purchaseMilliUnits\":2000,\"durationSeconds\":600,\"sessionCents\":100,\"observedAt\":\"2026-10-03T06:00:00.000Z\",\"expiresAt\":1791007500000,\"sourceUrl\":\"https://chargeprice.github.io/chargeprice-api-docs/api/v1/charge_prices/\",\"stopKind\":\"break\"},\"2\",\"4\",\"10\",\"2026-10-03T07:00:00.000Z\"]]],[\"excluded\",\"meals\",\"[]\"],[\"excluded\",\"parking\",null],[\"fees\",[\"stop:meal-break/offer:selected/charging-fees\",\"[0,\\\"meal-break\\\",\\\"break\\\",{\\\"label\\\":\\\"TEST ONLY meal stop\\\",\\\"coordinates\\\":[2.4,48]},null,null,null,null]\",[\"selected\",\"ev-session\",null,{\"sessionToken\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"stationId\":\"charger-one\",\"tariffId\":\"aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee\",\"vehicleId\":\"11111111-2222-4333-8444-555555555555\",\"vehicleLabel\":\"TEST ONLY EV\",\"point\":{\"label\":\"TEST ONLY meal stop\",\"coordinates\":[2.4,48]},\"plug\":\"ccs\",\"powerKw\":50,\"socStart\":40,\"socEnd\":60,\"startTimeMinutes\":540,\"purchaseMilliUnits\":2000,\"durationSeconds\":600,\"sessionCents\":100,\"observedAt\":\"2026-10-03T06:00:00.000Z\",\"expiresAt\":1791007500000,\"sourceUrl\":\"https://chargeprice.github.io/chargeprice-api-docs/api/v1/charge_prices/\",\"stopKind\":\"break\"},\"2\",\"4\",\"10\",\"2026-10-03T07:00:00.000Z\"]]],[\"tolls\",[\"cost:toll-estimate\",null]]]",
+        "[[\"energy\",[\"stop:meal-break/offer:selected/arrival-tariff\",\"[0,\\\"meal-break\\\",\\\"break\\\",{\\\"label\\\":\\\"TEST ONLY meal stop\\\",\\\"coordinates\\\":[2.4,48]},null,null,null,null]\",[\"selected\",\"ev-session\",null,{\"sessionToken\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"stationId\":\"charger-one\",\"tariffId\":\"22222222-3333-4444-8555-666666666666\",\"vehicleId\":\"11111111-2222-4333-8444-555555555555\",\"vehicleLabel\":\"TEST ONLY EV\",\"point\":{\"label\":\"TEST ONLY meal stop\",\"coordinates\":[2.4,48]},\"plug\":\"ccs\",\"powerKw\":50,\"socStart\":40,\"socEnd\":60,\"startTimeMinutes\":540,\"purchaseMilliUnits\":2000,\"durationSeconds\":600,\"sessionCents\":100,\"observedAt\":\"2026-10-03T06:00:00.000Z\",\"expiresAt\":1791007500000,\"sourceUrl\":\"https://chargeprice.github.io/chargeprice-api-docs/api/v1/charge_prices/\",\"stopKind\":\"break\"},\"2\",\"4\",\"10\",\"2026-10-03T07:00:00.000Z\"]]],[\"excluded\",\"meals\",\"[]\"],[\"excluded\",\"parking\",null],[\"fees\",[\"stop:meal-break/offer:selected/charging-fees\",\"[0,\\\"meal-break\\\",\\\"break\\\",{\\\"label\\\":\\\"TEST ONLY meal stop\\\",\\\"coordinates\\\":[2.4,48]},null,null,null,null]\",[\"selected\",\"ev-session\",null,{\"sessionToken\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"stationId\":\"charger-one\",\"tariffId\":\"22222222-3333-4444-8555-666666666666\",\"vehicleId\":\"11111111-2222-4333-8444-555555555555\",\"vehicleLabel\":\"TEST ONLY EV\",\"point\":{\"label\":\"TEST ONLY meal stop\",\"coordinates\":[2.4,48]},\"plug\":\"ccs\",\"powerKw\":50,\"socStart\":40,\"socEnd\":60,\"startTimeMinutes\":540,\"purchaseMilliUnits\":2000,\"durationSeconds\":600,\"sessionCents\":100,\"observedAt\":\"2026-10-03T06:00:00.000Z\",\"expiresAt\":1791007500000,\"sourceUrl\":\"https://chargeprice.github.io/chargeprice-api-docs/api/v1/charge_prices/\",\"stopKind\":\"break\"},\"2\",\"4\",\"10\",\"2026-10-03T07:00:00.000Z\"]]],[\"tolls\",[\"cost:toll-estimate\",null]]]"
+      ],
+      "tariffs": [
+        "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee",
+        "22222222-3333-4444-8555-666666666666"
+      ],
+      "unknownComponents": [
+        [
+          "candidate:review-0/cost:toll-estimate",
+          "candidate:review-0/stop:meal-break/offer:selected/arrival-tariff",
+          "candidate:review-0/stop:meal-break/offer:selected/charging-fees"
+        ],
+        [
+          "candidate:review-1/cost:toll-estimate",
+          "candidate:review-1/stop:meal-break/offer:selected/arrival-tariff",
+          "candidate:review-1/stop:meal-break/offer:selected/charging-fees"
+        ]
+      ],
+      "knownSubtotals": [
+        105,
+        115
+      ],
+      "factsAccepted": [
+        true,
+        true
+      ]
+    },
+    {
+      "ledger": true,
+      "differentTariff": false,
+      "status": "pass",
+      "expectedCashCents": 10,
+      "actualDelta": {
+        "cashCents": 10,
+        "timeSeconds": 0
+      },
+      "coverageEqual": true,
+      "cashCoverage": [
+        "[[\"energy-purchase\",0,true,\"[0,\\\"meal-break\\\",\\\"break\\\",{\\\"label\\\":\\\"TEST ONLY meal stop\\\",\\\"coordinates\\\":[2.4,48]},null,null,null,null]\",[[\"stop:meal-break/offer:selected/arrival-tariff\",\"[0,\\\"meal-break\\\",\\\"break\\\",{\\\"label\\\":\\\"TEST ONLY meal stop\\\",\\\"coordinates\\\":[2.4,48]},null,null,null,null]\",[\"selected\",\"ev-session\",null,{\"sessionToken\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"stationId\":\"charger-one\",\"tariffId\":\"aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee\",\"vehicleId\":\"11111111-2222-4333-8444-555555555555\",\"vehicleLabel\":\"TEST ONLY EV\",\"point\":{\"label\":\"TEST ONLY meal stop\",\"coordinates\":[2.4,48]},\"plug\":\"ccs\",\"powerKw\":50,\"socStart\":40,\"socEnd\":60,\"startTimeMinutes\":540,\"purchaseMilliUnits\":2000,\"durationSeconds\":600,\"sessionCents\":100,\"observedAt\":\"2026-10-03T06:00:00.000Z\",\"expiresAt\":1791007500000,\"sourceUrl\":\"https://chargeprice.github.io/chargeprice-api-docs/api/v1/charge_prices/\",\"stopKind\":\"break\"},\"2\",\"4\",\"10\",\"2026-10-03T07:00:00.000Z\"]],[\"stop:meal-break/offer:selected/charging-fees\",\"[0,\\\"meal-break\\\",\\\"break\\\",{\\\"label\\\":\\\"TEST ONLY meal stop\\\",\\\"coordinates\\\":[2.4,48]},null,null,null,null]\",[\"selected\",\"ev-session\",null,{\"sessionToken\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"stationId\":\"charger-one\",\"tariffId\":\"aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee\",\"vehicleId\":\"11111111-2222-4333-8444-555555555555\",\"vehicleLabel\":\"TEST ONLY EV\",\"point\":{\"label\":\"TEST ONLY meal stop\",\"coordinates\":[2.4,48]},\"plug\":\"ccs\",\"powerKw\":50,\"socStart\":40,\"socEnd\":60,\"startTimeMinutes\":540,\"purchaseMilliUnits\":2000,\"durationSeconds\":600,\"sessionCents\":100,\"observedAt\":\"2026-10-03T06:00:00.000Z\",\"expiresAt\":1791007500000,\"sourceUrl\":\"https://chargeprice.github.io/chargeprice-api-docs/api/v1/charge_prices/\",\"stopKind\":\"break\"},\"2\",\"4\",\"10\",\"2026-10-03T07:00:00.000Z\"]]]],[\"meals\",null,true,null,[]],[\"other\",null,true,null,[]],[\"parking\",null,true,null,[]],[\"stop-extra\",0,true,null,[]],[\"tolls\",null,false,null,[[\"cost:toll-estimate\",null]]]]",
+        "[[\"energy-purchase\",0,true,\"[0,\\\"meal-break\\\",\\\"break\\\",{\\\"label\\\":\\\"TEST ONLY meal stop\\\",\\\"coordinates\\\":[2.4,48]},null,null,null,null]\",[[\"stop:meal-break/offer:selected/arrival-tariff\",\"[0,\\\"meal-break\\\",\\\"break\\\",{\\\"label\\\":\\\"TEST ONLY meal stop\\\",\\\"coordinates\\\":[2.4,48]},null,null,null,null]\",[\"selected\",\"ev-session\",null,{\"sessionToken\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"stationId\":\"charger-one\",\"tariffId\":\"aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee\",\"vehicleId\":\"11111111-2222-4333-8444-555555555555\",\"vehicleLabel\":\"TEST ONLY EV\",\"point\":{\"label\":\"TEST ONLY meal stop\",\"coordinates\":[2.4,48]},\"plug\":\"ccs\",\"powerKw\":50,\"socStart\":40,\"socEnd\":60,\"startTimeMinutes\":540,\"purchaseMilliUnits\":2000,\"durationSeconds\":600,\"sessionCents\":100,\"observedAt\":\"2026-10-03T06:00:00.000Z\",\"expiresAt\":1791007500000,\"sourceUrl\":\"https://chargeprice.github.io/chargeprice-api-docs/api/v1/charge_prices/\",\"stopKind\":\"break\"},\"2\",\"4\",\"10\",\"2026-10-03T07:00:00.000Z\"]],[\"stop:meal-break/offer:selected/charging-fees\",\"[0,\\\"meal-break\\\",\\\"break\\\",{\\\"label\\\":\\\"TEST ONLY meal stop\\\",\\\"coordinates\\\":[2.4,48]},null,null,null,null]\",[\"selected\",\"ev-session\",null,{\"sessionToken\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"stationId\":\"charger-one\",\"tariffId\":\"aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee\",\"vehicleId\":\"11111111-2222-4333-8444-555555555555\",\"vehicleLabel\":\"TEST ONLY EV\",\"point\":{\"label\":\"TEST ONLY meal stop\",\"coordinates\":[2.4,48]},\"plug\":\"ccs\",\"powerKw\":50,\"socStart\":40,\"socEnd\":60,\"startTimeMinutes\":540,\"purchaseMilliUnits\":2000,\"durationSeconds\":600,\"sessionCents\":100,\"observedAt\":\"2026-10-03T06:00:00.000Z\",\"expiresAt\":1791007500000,\"sourceUrl\":\"https://chargeprice.github.io/chargeprice-api-docs/api/v1/charge_prices/\",\"stopKind\":\"break\"},\"2\",\"4\",\"10\",\"2026-10-03T07:00:00.000Z\"]]]],[\"meals\",null,true,null,[]],[\"other\",null,true,null,[]],[\"parking\",null,true,null,[]],[\"stop-extra\",0,true,null,[]],[\"tolls\",null,false,null,[[\"cost:toll-estimate\",null]]]]"
+      ],
+      "tariffs": [
+        "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee",
+        "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee"
+      ],
+      "unknownComponents": [
+        [
+          "candidate:review-0/cost:toll-estimate",
+          "candidate:review-0/stop:meal-break/offer:selected/arrival-tariff",
+          "candidate:review-0/stop:meal-break/offer:selected/charging-fees"
+        ],
+        [
+          "candidate:review-1/cost:toll-estimate",
+          "candidate:review-1/stop:meal-break/offer:selected/arrival-tariff",
+          "candidate:review-1/stop:meal-break/offer:selected/charging-fees"
+        ]
+      ],
+      "knownSubtotals": [
+        105,
+        115
+      ],
+      "factsAccepted": [
+        true,
+        true
+      ]
+    },
+    {
+      "ledger": true,
+      "differentTariff": true,
+      "status": "pass",
+      "expectedCashCents": null,
+      "actualDelta": {
+        "cashCents": null,
+        "timeSeconds": 0
+      },
+      "coverageEqual": false,
+      "cashCoverage": [
+        "[[\"energy-purchase\",0,true,\"[0,\\\"meal-break\\\",\\\"break\\\",{\\\"label\\\":\\\"TEST ONLY meal stop\\\",\\\"coordinates\\\":[2.4,48]},null,null,null,null]\",[[\"stop:meal-break/offer:selected/arrival-tariff\",\"[0,\\\"meal-break\\\",\\\"break\\\",{\\\"label\\\":\\\"TEST ONLY meal stop\\\",\\\"coordinates\\\":[2.4,48]},null,null,null,null]\",[\"selected\",\"ev-session\",null,{\"sessionToken\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"stationId\":\"charger-one\",\"tariffId\":\"aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee\",\"vehicleId\":\"11111111-2222-4333-8444-555555555555\",\"vehicleLabel\":\"TEST ONLY EV\",\"point\":{\"label\":\"TEST ONLY meal stop\",\"coordinates\":[2.4,48]},\"plug\":\"ccs\",\"powerKw\":50,\"socStart\":40,\"socEnd\":60,\"startTimeMinutes\":540,\"purchaseMilliUnits\":2000,\"durationSeconds\":600,\"sessionCents\":100,\"observedAt\":\"2026-10-03T06:00:00.000Z\",\"expiresAt\":1791007500000,\"sourceUrl\":\"https://chargeprice.github.io/chargeprice-api-docs/api/v1/charge_prices/\",\"stopKind\":\"break\"},\"2\",\"4\",\"10\",\"2026-10-03T07:00:00.000Z\"]],[\"stop:meal-break/offer:selected/charging-fees\",\"[0,\\\"meal-break\\\",\\\"break\\\",{\\\"label\\\":\\\"TEST ONLY meal stop\\\",\\\"coordinates\\\":[2.4,48]},null,null,null,null]\",[\"selected\",\"ev-session\",null,{\"sessionToken\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"stationId\":\"charger-one\",\"tariffId\":\"aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee\",\"vehicleId\":\"11111111-2222-4333-8444-555555555555\",\"vehicleLabel\":\"TEST ONLY EV\",\"point\":{\"label\":\"TEST ONLY meal stop\",\"coordinates\":[2.4,48]},\"plug\":\"ccs\",\"powerKw\":50,\"socStart\":40,\"socEnd\":60,\"startTimeMinutes\":540,\"purchaseMilliUnits\":2000,\"durationSeconds\":600,\"sessionCents\":100,\"observedAt\":\"2026-10-03T06:00:00.000Z\",\"expiresAt\":1791007500000,\"sourceUrl\":\"https://chargeprice.github.io/chargeprice-api-docs/api/v1/charge_prices/\",\"stopKind\":\"break\"},\"2\",\"4\",\"10\",\"2026-10-03T07:00:00.000Z\"]]]],[\"meals\",null,true,null,[]],[\"other\",null,true,null,[]],[\"parking\",null,true,null,[]],[\"stop-extra\",0,true,null,[]],[\"tolls\",null,false,null,[[\"cost:toll-estimate\",null]]]]",
+        "[[\"energy-purchase\",0,true,\"[0,\\\"meal-break\\\",\\\"break\\\",{\\\"label\\\":\\\"TEST ONLY meal stop\\\",\\\"coordinates\\\":[2.4,48]},null,null,null,null]\",[[\"stop:meal-break/offer:selected/arrival-tariff\",\"[0,\\\"meal-break\\\",\\\"break\\\",{\\\"label\\\":\\\"TEST ONLY meal stop\\\",\\\"coordinates\\\":[2.4,48]},null,null,null,null]\",[\"selected\",\"ev-session\",null,{\"sessionToken\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"stationId\":\"charger-one\",\"tariffId\":\"22222222-3333-4444-8555-666666666666\",\"vehicleId\":\"11111111-2222-4333-8444-555555555555\",\"vehicleLabel\":\"TEST ONLY EV\",\"point\":{\"label\":\"TEST ONLY meal stop\",\"coordinates\":[2.4,48]},\"plug\":\"ccs\",\"powerKw\":50,\"socStart\":40,\"socEnd\":60,\"startTimeMinutes\":540,\"purchaseMilliUnits\":2000,\"durationSeconds\":600,\"sessionCents\":100,\"observedAt\":\"2026-10-03T06:00:00.000Z\",\"expiresAt\":1791007500000,\"sourceUrl\":\"https://chargeprice.github.io/chargeprice-api-docs/api/v1/charge_prices/\",\"stopKind\":\"break\"},\"2\",\"4\",\"10\",\"2026-10-03T07:00:00.000Z\"]],[\"stop:meal-break/offer:selected/charging-fees\",\"[0,\\\"meal-break\\\",\\\"break\\\",{\\\"label\\\":\\\"TEST ONLY meal stop\\\",\\\"coordinates\\\":[2.4,48]},null,null,null,null]\",[\"selected\",\"ev-session\",null,{\"sessionToken\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"stationId\":\"charger-one\",\"tariffId\":\"22222222-3333-4444-8555-666666666666\",\"vehicleId\":\"11111111-2222-4333-8444-555555555555\",\"vehicleLabel\":\"TEST ONLY EV\",\"point\":{\"label\":\"TEST ONLY meal stop\",\"coordinates\":[2.4,48]},\"plug\":\"ccs\",\"powerKw\":50,\"socStart\":40,\"socEnd\":60,\"startTimeMinutes\":540,\"purchaseMilliUnits\":2000,\"durationSeconds\":600,\"sessionCents\":100,\"observedAt\":\"2026-10-03T06:00:00.000Z\",\"expiresAt\":1791007500000,\"sourceUrl\":\"https://chargeprice.github.io/chargeprice-api-docs/api/v1/charge_prices/\",\"stopKind\":\"break\"},\"2\",\"4\",\"10\",\"2026-10-03T07:00:00.000Z\"]]]],[\"meals\",null,true,null,[]],[\"other\",null,true,null,[]],[\"parking\",null,true,null,[]],[\"stop-extra\",0,true,null,[]],[\"tolls\",null,false,null,[[\"cost:toll-estimate\",null]]]]"
+      ],
+      "tariffs": [
+        "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee",
+        "22222222-3333-4444-8555-666666666666"
+      ],
+      "unknownComponents": [
+        [
+          "candidate:review-0/cost:toll-estimate",
+          "candidate:review-0/stop:meal-break/offer:selected/arrival-tariff",
+          "candidate:review-0/stop:meal-break/offer:selected/charging-fees"
+        ],
+        [
+          "candidate:review-1/cost:toll-estimate",
+          "candidate:review-1/stop:meal-break/offer:selected/arrival-tariff",
+          "candidate:review-1/stop:meal-break/offer:selected/charging-fees"
+        ]
+      ],
+      "knownSubtotals": [
+        105,
+        115
+      ],
+      "factsAccepted": [
+        true,
+        true
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "status": "pass",
+  "scope": "Documentation-only review; no new runtime test execution",
+  "verifiedUnchangedExecutableHashes": 623,
+  "identicalOrderedRows": 48,
+  "open": 33,
+  "partial": 1,
+  "controlledLocalScopes": 14,
+  "existingLocalLinks": 365,
+  "newArtifactHashes": 11,
+  "reviewSHA256": "07bb3e88f785bedbeb8eb9fffae13fc38d612468b68a8800ab4617e6b5451b9f",
+  "roadmapSHA256": "9807925eaacbe4fa6a9ed7b0dbe966ce062113ff4fda969fe8fa3c6eeb0b724f",
+  "lineageSHA256": "2ebcbc317cbae72ec35f395c842e7a9ba387caaa3f1eb0e2f0af143bf134be06",
+  "oldEvidenceModified": false,
+  "runtimeChanges": 0,
+  "productionDeployed": false,
+  "independentPublicationReview": "Scoped actual EV reproduction and RED/GREEN receipts are published beside the technical summary; original imported candidate snapshot remains local."
+}

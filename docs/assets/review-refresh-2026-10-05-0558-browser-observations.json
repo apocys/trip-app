@@ -1,0 +1,40 @@
+{
+  "scope": "Read-only CUA observations of an owned loopback preview of the frozen accepted build; existing origin storage and worker preserved",
+  "acceptedExecutable": "064a66f79c856595979d27e3e6d2afd7392f86ae",
+  "serverBuild": "work/release-gates/full-bJ4uJ2/build-workspace/dist",
+  "existingSession": {
+    "url": "http://127.0.0.1:4173/?revision=064a66f#workspace",
+    "primaryAction": "Find routes",
+    "summary": "6 h/day \u00b7 Petrol"
+  },
+  "separateOrigin": {
+    "url": "http://localhost:4173/?revision=064a66f#workspace",
+    "primaryAction": "Plan my trip",
+    "summary": "2 adults \u00b7 0 children; 1 room; Petrol; EUR140 max/night, all rooms; <=6 h/day"
+  },
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "separateOriginAction": {
+    "top": 670.4296875,
+    "bottom": 717.4296875,
+    "centerHitsAction": false,
+    "scrollContainer": {
+      "class": "journey-sidebar",
+      "top": 86,
+      "bottom": 634,
+      "clientHeight": 548,
+      "scrollHeight": 927
+    }
+  },
+  "interpretation": "Interface divergence observed across two origins on the same owned server. Exact worker version/update root cause not inspected. Current action requires sidebar scrolling; this is a usability observation, not the previously repaired sticky-default occlusion.",
+  "limits": [
+    "No GPS acquisition or permissions",
+    "No user data cleared or modified",
+    "No route/paid supplier request",
+    "No forced worker update",
+    "No native/traveller/production acceptance",
+    "No screenshot artifact exported; facts recorded from read-only DOM and screenshot observation"
+  ]
+}

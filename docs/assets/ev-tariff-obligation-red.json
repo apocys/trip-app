@@ -1,0 +1,174 @@
+{
+  "scope": "TEST ONLY actual finite service/private synthetic selectors; no supplier calls or source edits",
+  "clock": 1791007200000,
+  "sourceHashes": {
+    "public/trip-source-preparation-ui.mjs": "951983866d6219dfaccdbb770987f5c0cb24ae29c9cf5fb14bc4dcb0bfcb33cf",
+    "public/itinerary-comparison-ui.mjs": "096c420067a18cf5e962e15cc9c4b104728d925d87baecf83f3d312a9548a621",
+    "server/itinerary-comparison.mjs": "df99fb919a55e8b1dfb730f5f039d7fdf5cfbd122e2148dcf527fa328b156b0f",
+    "tests/fixtures/selected-itinerary-fixture.mjs": "7415fa6329a8c0a6bae091592b9aa77f9c2733adc9db850d5dc64268451f712b"
+  },
+  "verifiedSourceHashes": {
+    "public/trip-source-preparation-ui.mjs": "951983866d6219dfaccdbb770987f5c0cb24ae29c9cf5fb14bc4dcb0bfcb33cf",
+    "public/itinerary-comparison-ui.mjs": "096c420067a18cf5e962e15cc9c4b104728d925d87baecf83f3d312a9548a621",
+    "server/itinerary-comparison.mjs": "df99fb919a55e8b1dfb730f5f039d7fdf5cfbd122e2148dcf527fa328b156b0f",
+    "tests/fixtures/selected-itinerary-fixture.mjs": "7415fa6329a8c0a6bae091592b9aa77f9c2733adc9db850d5dc64268451f712b"
+  },
+  "results": [
+    {
+      "ledger": false,
+      "differentTariff": false,
+      "status": "pass",
+      "expectedCashCents": 10,
+      "actualDelta": {
+        "cashCents": 10,
+        "timeSeconds": 0
+      },
+      "coverageEqual": true,
+      "cashCoverage": [
+        "[[\"energy\",\"energy\"],[\"excluded\",\"meals\",\"[]\"],[\"excluded\",\"parking\",null],[\"fees\",\"fees\"],[\"tolls\",\"tolls\"]]",
+        "[[\"energy\",\"energy\"],[\"excluded\",\"meals\",\"[]\"],[\"excluded\",\"parking\",null],[\"fees\",\"fees\"],[\"tolls\",\"tolls\"]]"
+      ],
+      "tariffs": [
+        "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee",
+        "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee"
+      ],
+      "unknownComponents": [
+        [
+          "candidate:review-0/cost:toll-estimate",
+          "candidate:review-0/stop:meal-break/offer:selected/arrival-tariff",
+          "candidate:review-0/stop:meal-break/offer:selected/charging-fees"
+        ],
+        [
+          "candidate:review-1/cost:toll-estimate",
+          "candidate:review-1/stop:meal-break/offer:selected/arrival-tariff",
+          "candidate:review-1/stop:meal-break/offer:selected/charging-fees"
+        ]
+      ],
+      "knownSubtotals": [
+        105,
+        115
+      ],
+      "factsAccepted": [
+        true,
+        true
+      ]
+    },
+    {
+      "ledger": false,
+      "differentTariff": true,
+      "status": "fail",
+      "expectedCashCents": null,
+      "actualDelta": {
+        "cashCents": 10,
+        "timeSeconds": 0
+      },
+      "coverageEqual": true,
+      "cashCoverage": [
+        "[[\"energy\",\"energy\"],[\"excluded\",\"meals\",\"[]\"],[\"excluded\",\"parking\",null],[\"fees\",\"fees\"],[\"tolls\",\"tolls\"]]",
+        "[[\"energy\",\"energy\"],[\"excluded\",\"meals\",\"[]\"],[\"excluded\",\"parking\",null],[\"fees\",\"fees\"],[\"tolls\",\"tolls\"]]"
+      ],
+      "tariffs": [
+        "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee",
+        "22222222-3333-4444-8555-666666666666"
+      ],
+      "unknownComponents": [
+        [
+          "candidate:review-0/cost:toll-estimate",
+          "candidate:review-0/stop:meal-break/offer:selected/arrival-tariff",
+          "candidate:review-0/stop:meal-break/offer:selected/charging-fees"
+        ],
+        [
+          "candidate:review-1/cost:toll-estimate",
+          "candidate:review-1/stop:meal-break/offer:selected/arrival-tariff",
+          "candidate:review-1/stop:meal-break/offer:selected/charging-fees"
+        ]
+      ],
+      "knownSubtotals": [
+        105,
+        115
+      ],
+      "factsAccepted": [
+        true,
+        true
+      ]
+    },
+    {
+      "ledger": true,
+      "differentTariff": false,
+      "status": "pass",
+      "expectedCashCents": 10,
+      "actualDelta": {
+        "cashCents": 10,
+        "timeSeconds": 0
+      },
+      "coverageEqual": true,
+      "cashCoverage": [
+        "[[\"energy-purchase\",0,true,\"[0,\\\"break\\\",[2.4,48],\\\"TEST ONLY meal stop\\\"]\",[\"stop:0/offer:selected/arrival-tariff\",\"stop:0/offer:selected/charging-fees\"]],[\"meals\",null,true,null,[]],[\"other\",null,true,null,[]],[\"parking\",null,true,null,[]],[\"stop-extra\",0,true,null,[]],[\"tolls\",null,false,null,[\"cost:toll-estimate\"]]]",
+        "[[\"energy-purchase\",0,true,\"[0,\\\"break\\\",[2.4,48],\\\"TEST ONLY meal stop\\\"]\",[\"stop:0/offer:selected/arrival-tariff\",\"stop:0/offer:selected/charging-fees\"]],[\"meals\",null,true,null,[]],[\"other\",null,true,null,[]],[\"parking\",null,true,null,[]],[\"stop-extra\",0,true,null,[]],[\"tolls\",null,false,null,[\"cost:toll-estimate\"]]]"
+      ],
+      "tariffs": [
+        "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee",
+        "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee"
+      ],
+      "unknownComponents": [
+        [
+          "candidate:review-0/cost:toll-estimate",
+          "candidate:review-0/stop:meal-break/offer:selected/arrival-tariff",
+          "candidate:review-0/stop:meal-break/offer:selected/charging-fees"
+        ],
+        [
+          "candidate:review-1/cost:toll-estimate",
+          "candidate:review-1/stop:meal-break/offer:selected/arrival-tariff",
+          "candidate:review-1/stop:meal-break/offer:selected/charging-fees"
+        ]
+      ],
+      "knownSubtotals": [
+        105,
+        115
+      ],
+      "factsAccepted": [
+        true,
+        true
+      ]
+    },
+    {
+      "ledger": true,
+      "differentTariff": true,
+      "status": "fail",
+      "expectedCashCents": null,
+      "actualDelta": {
+        "cashCents": 10,
+        "timeSeconds": 0
+      },
+      "coverageEqual": true,
+      "cashCoverage": [
+        "[[\"energy-purchase\",0,true,\"[0,\\\"break\\\",[2.4,48],\\\"TEST ONLY meal stop\\\"]\",[\"stop:0/offer:selected/arrival-tariff\",\"stop:0/offer:selected/charging-fees\"]],[\"meals\",null,true,null,[]],[\"other\",null,true,null,[]],[\"parking\",null,true,null,[]],[\"stop-extra\",0,true,null,[]],[\"tolls\",null,false,null,[\"cost:toll-estimate\"]]]",
+        "[[\"energy-purchase\",0,true,\"[0,\\\"break\\\",[2.4,48],\\\"TEST ONLY meal stop\\\"]\",[\"stop:0/offer:selected/arrival-tariff\",\"stop:0/offer:selected/charging-fees\"]],[\"meals\",null,true,null,[]],[\"other\",null,true,null,[]],[\"parking\",null,true,null,[]],[\"stop-extra\",0,true,null,[]],[\"tolls\",null,false,null,[\"cost:toll-estimate\"]]]"
+      ],
+      "tariffs": [
+        "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee",
+        "22222222-3333-4444-8555-666666666666"
+      ],
+      "unknownComponents": [
+        [
+          "candidate:review-0/cost:toll-estimate",
+          "candidate:review-0/stop:meal-break/offer:selected/arrival-tariff",
+          "candidate:review-0/stop:meal-break/offer:selected/charging-fees"
+        ],
+        [
+          "candidate:review-1/cost:toll-estimate",
+          "candidate:review-1/stop:meal-break/offer:selected/arrival-tariff",
+          "candidate:review-1/stop:meal-break/offer:selected/charging-fees"
+        ]
+      ],
+      "knownSubtotals": [
+        105,
+        115
+      ],
+      "factsAccepted": [
+        true,
+        true
+      ]
+    }
+  ]
+}

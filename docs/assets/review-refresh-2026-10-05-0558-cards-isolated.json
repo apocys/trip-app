@@ -1,0 +1,64 @@
+{
+  "status": "pass-isolated-only",
+  "scope": "Bounded A18 decision cards; parent untouched, no production/authentic provider/traffic/GPS/booking/traveller acceptance claim",
+  "snapshotBaseHead": "ecac02bad0a3a577337f9c9ce668f7249d4446be",
+  "sourceFiles": {
+    "public/trip-source-preparation-ui.mjs": "385404ff7e0f6a5be67382d9de7fa5227e2ec359edb9ae59a3092f155125a9aa",
+    "public/trip-source-preparation-i18n.mjs": "ab912424c77f0dbc2480137dc40e5fbca70214e384a387e86b0a14005e4dabd0",
+    "public/trip-source-preparation.css": "9fecbd3f834809b38a17a2270e53a0a12443f2ec35a5a84f9cf631707b7a22ae",
+    "tests/easy-hotel-drafts.test.mjs": "3213c306307066cf3c0c42612eb78903b8e7b5d94a02f68b81263cdb6203c3e9",
+    "tests/easy-joint-drafts.test.mjs": "0262afed11207f1f13dccabd0b3303c1a0276fe0e66440036ba0fce351a897b2",
+    "scripts/decision-cards-browser-check.mjs": "6cd26d046eeba73c99801cf5edc0c70f6fb7c52c74d143b624e36626f4538bec",
+    "scripts/decision-cards-joint-browser-check.mjs": "cc69af43aad336f6e270e3ceae785d6951e66dec9343400ea53ec430d2ee28b1"
+  },
+  "baselineFiles": {
+    "public/trip-source-preparation-ui.mjs": "774a485cac2383a0ec06e58b4e0b4ba2c128fff0bbb34ee07ccb29d0e4cae9e3",
+    "public/trip-source-preparation-i18n.mjs": "f9f1a5ca33741fb50529014e06153a0d2626e8560c710f6d3c3d4422072d85a2",
+    "public/trip-source-preparation.css": "faa59f043209bc05b0e3dc5998608b39d977cd72a71c6636fad318b0d47e3dca",
+    "tests/easy-hotel-drafts.test.mjs": "f9bf9ad5cc4e0d488975c52c599b3529beed5238b94845d33bc2aeb08bf298e0",
+    "tests/easy-joint-drafts.test.mjs": "4c3d9f577f43bf15415fb616e62b90aea3392d492a9f836c6efb7a83f9f92448"
+  },
+  "patchSha256": "bbcc085013b9143824e0ad95a52f69c09d801519253f2353a6368f19da1ea1d2",
+  "freezeSha256": "6649c55e7b0a68d592f8fe7de4e0684145aa1af07b3279ca735ab2cbf1b54738",
+  "shellRelease": "51a72871b8e1b78707d4fec80e3dc8528859715bcd282ee0028c80d0debe476f",
+  "checks": {
+    "unit": "71/71 relevant actual-private-source unit tests; actual matching/different EV tariff and station/ticket/stop/offer controls in both cash schemas",
+    "typecheck": "Both JS/SW projects pass",
+    "lint": "499 files pass",
+    "basicServedGroups": 5,
+    "jointServedGroups": 2,
+    "visualScore": 92
+  },
+  "reports": {
+    "red": "red/decision-cards-failure.json",
+    "basic": "post-ev-basic/decision-cards-report.json",
+    "joint": "post-ev-joint/decision-cards-joint-report.json",
+    "units": "units-post-ev.log",
+    "typecheck": "typecheck-post-ev.log",
+    "lint": "lint-post-ev.log",
+    "visual": ".omx/state/decision-cards/ralph-progress.json",
+    "actualEvGeneratorRed": "ev-coverage-red.log",
+    "actualEvGeneratorGreen": "ev-coverage-green.log"
+  },
+  "generatedCandidateOnlyExcluded": [
+    "public/sw.js",
+    "public/shell-manifest.json"
+  ],
+  "remainingLimits": [
+    "No evidence-based hard-needs/preference-fit recommendation when the source lacks that evidence; explicitly unknown.",
+    "One-night and two-night synthetic hotel/meals and joint admitted timing/Apply served; retained petrol/EV energy option identities and unchosen purchase variants have unit proof, not a new served EV variant scenario.",
+    "Uncoached traveller usability, physical OS accessibility/screen reader/foldable, external native reception, real traffic/GPS/booking/availability remain unverified.",
+    "Parent integration and whole mandatory gate remain root-owned."
+  ],
+  "correction": "Initial evidence packaging put public baselines under candidate/implementation; corrected baseline location and regenerated minimal patch. All tested source bytes unchanged. Supersedes patch84718212.",
+  "patchApplyCheck": "PASS: read-only git apply --check against current parent after EV coverage repair; no parent writes",
+  "checkedAt": "2026-10-05T05:41:31.704430+00:00",
+  "integrityRepair": {
+    "issue": "P1/A18 original category-only unknown coverage collapsed distinct actual EV tariffs in BOTH cash schemas",
+    "preservedPriorArtifacts": "pre-ev-coverage-review (85 artifacts; manifest rechecked unchanged)",
+    "meaningfulControls": "Actual private finite service comparisons, no post-hoc fact mutation: same exact source/unknown obligations preserve +10 cents; distinct tariff/station/ticket/stop/offer unknown obligations suppress cash; separate assessment groups still suppress both deltas",
+    "independentReview": "technical-review/ev-tariff-obligation-green.json: exact four-case issuer reproduction GREEN, current UI hash matches",
+    "supersededPatchSHA256": "51fe4281aa9f0364d11386d8964aae2bedddb39d31e9411ca14f31020b06c415",
+    "testCleanup": "Removed remaining artificial basic cashCoverage mutation assertion; actual source-generated cases now verify unknown obligation eligibility."
+  }
+}

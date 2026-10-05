@@ -1,0 +1,50 @@
+{
+  "checkedAt": "2026-10-05T05:53:46.684686+00:00",
+  "scope": "Requested documentation-only whole-project review; no runtime integration or deployment",
+  "repositoryBase": "037621696c11aa8a520fbe7679b9fc8b2ef8691b",
+  "acceptedExecutable": "064a66f79c856595979d27e3e6d2afd7392f86ae",
+  "verifiedUnchangedExecutableHashes": 623,
+  "acceptedReceipt": "docs/assets/easy-readiness-2026-10-05-release-verification.json",
+  "acceptedReceiptSHA256": "90ac5754f96e5b24f076298b6e63e5ab9cac063bc884dc28f5a1eef3a65819d1",
+  "newFullRun": false,
+  "cleanCloneRerun": false,
+  "rankedItems": 48,
+  "open": 33,
+  "partial": 1,
+  "controlledLocalScopes": 14,
+  "priorities": {
+    "P0": 6,
+    "P1": 35,
+    "P2": 7
+  },
+  "isolatedCandidatesIntegrated": false,
+  "productionReady": false,
+  "productionDeployed": false,
+  "artifactHashes": {
+    "docs/assets/review-refresh-2026-10-05-0558-cards-isolated.json": "66eb6e56b857cbc25d616aba1a17d87381c57bbc90c8cf054fb62a1e74cc0fe8",
+    "docs/assets/review-refresh-2026-10-05-0558-gps-isolated.json": "a499d29d927536b992deae107b96fa9fb03e3d14eef50228487cfc154df6fdbf",
+    "docs/assets/review-refresh-2026-10-05-0558-technical.md": "6d77a22c61f2a0ad1963146042fc41dc473da8bbf95ff193c1741e2cfd33a421",
+    "docs/assets/review-refresh-2026-10-05-0558-ev-meal-prefix-red.log": "4c56b3dcd63e8e4156dbbe82252284484a71ad2c23279c0b0d977f3d1db4baa0",
+    "docs/assets/review-refresh-2026-10-05-0558-replacement-isolated.json": "00ed5fb82c9273e96ae18691c4cf91b06a6d133d121b7df6068228c3fc800255",
+    "docs/assets/review-refresh-2026-10-05-0558-replacement-review.md": "b09b0135eada82d1766e9a70bff5b563bc6d8fe25f41a470b8fc88ed5ea52959",
+    "docs/assets/review-refresh-2026-10-05-0558-replacement-typecheck-failed.log": "9cc191639a14adb39e51986cf2db0647e3c5114198322af49a00f20f91a70ad7",
+    "docs/assets/review-refresh-2026-10-05-0558-browser-observations.json": "0f605469603ad497187136bd73d96b7b3badc3a95be944a0b4b5af140d784add",
+    "docs/assets/ev-tariff-obligation-repro.mjs": "4567bb08fcbeeaae01952742fe02724411b59b399c872774c0d61a1b85aa62ff",
+    "docs/assets/ev-tariff-obligation-red.json": "97250fb781f623ef300aef266d7987a4c0a342b2a394d61ff7719c69b48c209f",
+    "docs/assets/ev-tariff-obligation-green.json": "21094d0d89cd65a8a0b0a7025a68f4ca0e11a490438adf2c67738b15e1e94acc"
+  },
+  "artifactOrigins": {
+    "cards-isolated.json": "work/decision-cards-next/implementation/receipt.json",
+    "gps-isolated.json": "work/gps-history-next/implementation/receipt.json",
+    "technical.md": "work/decision-cards-next/technical-review/parent-review-refresh.md",
+    "ev-meal-prefix-red.log": "work/stop-replacement-next/lifecycle-implementation/joint-generated-meal-prefix-red.log",
+    "replacement-isolated.json": "work/stop-replacement-next/lifecycle-implementation/joint-resume-review-receipt.json",
+    "replacement-review.md": "work/stop-replacement-next/lifecycle-implementation/joint-resume-review.md",
+    "replacement-typecheck-failed.log": "work/stop-replacement-next/lifecycle-implementation/joint-meal-eligibility-typecheck.log",
+    "browser-observations.json": "Read-only CUA observations recorded in this review",
+    "ev-tariff-obligation-repro.mjs": "work/decision-cards-next/technical-review/ev-tariff-obligation-repro.mjs",
+    "ev-tariff-obligation-red.json": "work/decision-cards-next/technical-review/ev-tariff-obligation-red.json",
+    "ev-tariff-obligation-green.json": "work/decision-cards-next/technical-review/ev-tariff-obligation-green.json"
+  },
+  "publishedEvidenceLimit": "Checkpoint receipts/reviews, two replacement failures and the exact isolated EV reproduction with RED/GREEN receipts are published. Other isolated source, raw reports and screenshots remain in the named local work directories. The captured reproduction imports the original work/decision-cards-next/candidate snapshot; the docs/assets copy is evidence, not a standalone runner. Relative references inside copied reviews refer to their original evidence locations unless explicitly published beside them."
+}

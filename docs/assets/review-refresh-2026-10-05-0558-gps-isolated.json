@@ -1,0 +1,37 @@
+{
+  "status": "candidate-frozen-unintegrated",
+  "parent": "037621696c11aa8a520fbe7679b9fc8b2ef8691b",
+  "candidatePath": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/gps-history-next/candidate",
+  "evidencePath": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/gps-history-next/implementation",
+  "sourceHashes": {
+    "public/location-history.mjs": "ca6563b544e3cb726d64473ba214f1bc70da167b17f04fa823c689e889430b50",
+    "public/route-drafts.mjs": "59de90fd12e563221c47a0fc410d7332c69e5d5fcb3a0a9f3f613aec096f6e46",
+    "public/locations.mjs": "bf8ed102815426450a477308e9c46393ba5e30032a4a5ee13c528fc992258cae",
+    "public/location-i18n.mjs": "c6169e8388bbad9755678b6a3c6793c5a94bfc4a1414d1b0519ad56859323e74",
+    "public/app-shell.css": "aaf6af64a5ee898859f280c415fa99b3dc12376ee363a01e2034de9bfd109820",
+    "public/sw.js": "4cd4f69f69d2a5a637b30b898edac0144b04d1844e9266f87b5f2c3200192e6b",
+    "public/shell-manifest.json": "956824e428e3a53db8be91a764ac101b14dc1f27f0321da241605e3c35ca047b",
+    "tests/location-history.test.mjs": "c99565598775400b41d49b070b628c3f41d9f1c884568f0af647e49cc8654581",
+    "scripts/gps-history-browser-check.mjs": "cf32e3d046f9ac2e4e3d98062c70b13fb6801a835cfc956015a1c314d51f702b"
+  },
+  "regression": {
+    "red": "storage-red.log, actual Save/read before storage projection edits: 1 pass / 3 fail",
+    "green": "storage-green.log: 71 pass / 0 fail (5 new tests plus existing history integrity/location regressions)",
+    "served": "ui-final/report.json: EN320 approximate, FR390 approximate, EN390 reported25m, FR320 reported25m; actual explicit mocked GPS tap\u2192Save\u2192page reload\u2192Open, correction and future metadata"
+  },
+  "checks": {
+    "typecheck": "canonical TypeScript6.0.3 + Node22.23.1, exit0",
+    "lint": "500 source/syntax/JSON files, exit0",
+    "shell": "956824e428e3a53db8be91a764ac101b14dc1f27f0321da241605e3c35ca047b, exit0",
+    "visual": "visual-final.json, 94/pass"
+  },
+  "limits": [
+    "No parent source or docs edits, no commits, no integration",
+    "No live device GPS acquisition or permissions validation; only synthetic device fix",
+    "No trustworthy acquisition timestamp exists in source; none invented",
+    "Stored accuracy remains historical reported uncertainty, not current location/verified entrance",
+    "Older binary projection strips optional locationHistory during Save/Delete/progress rewrite; rollback provenance migration remains open",
+    "No real provider spend or deployment",
+    "Full release/browser matrix not run for this candidate; root currently requested review/roadmap only"
+  ]
+}
