@@ -1,0 +1,80 @@
+PASS mixed · en served road history
+PASS mixed · fr served road history
+PASS over-limit · en served road history
+PASS over-limit · fr served road history
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator('#navigation-actions [data-next-undo]')
+    - locator resolved to <button type="button" data-next-undo="" class="secondary-button">…</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <span id="toast-text">Progress is in this tab; saving on this device fa…</span> from <div id="toast" class="toast" role="status">…</div> subtree intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <span id="toast-text">Progress is in this tab; saving on this device fa…</span> from <div id="toast" class="toast" role="status">…</div> subtree intercepts pointer events
+    - retrying click action
+      - waiting 100ms
+    6 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <span id="toast-text">Progress is in this tab; saving on this device fa…</span> from <div id="toast" class="toast" role="status">…</div> subtree intercepts pointer events
+    - retrying click action
+      - waiting 500ms
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - performing click action
+    - click action done
+    - waiting for scheduled navigations to finish
+
+    at /Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/road-history-integrity-browser-check.mjs:37:714 {
+  log: [
+    "  - waiting for locator('#navigation-actions [data-next-undo]')",
+    '    - locator resolved to <button type="button" data-next-undo="" class="secondary-button">…</button>',
+    '  - attempting click action',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <span id="toast-text">Progress is in this tab; saving on this device fa…</span> from <div id="toast" class="toast" role="status">…</div> subtree intercepts pointer events',
+    '    - retrying click action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <span id="toast-text">Progress is in this tab; saving on this device fa…</span> from <div id="toast" class="toast" role="status">…</div> subtree intercepts pointer events',
+    '    - retrying click action',
+    '      - waiting 100ms',
+    '    6 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <span id="toast-text">Progress is in this tab; saving on this device fa…</span> from <div id="toast" class="toast" role="status">…</div> subtree intercepts pointer events',
+    '    - retrying click action',
+    '      - waiting 500ms',
+    '    - waiting for element to be visible, enabled and stable',
+    '    - element is visible, enabled and stable',
+    '    - scrolling into view if needed',
+    '    - done scrolling',
+    '    - performing click action',
+    '    - click action done',
+    '    - waiting for scheduled navigations to finish'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.23.1

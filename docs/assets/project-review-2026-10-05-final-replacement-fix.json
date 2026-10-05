@@ -1,0 +1,353 @@
+{
+  "status": "isolated-P1-requalification-fixed-verified-not-integrated-broader-A18-open",
+  "checkedAt": "2026-10-05T07:00:20.712263+00:00",
+  "parent_mutated": false,
+  "base": "preserved joint-final 36-file candidate; incremental delta only",
+  "patch": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/lifecycle-implementation/requalification-fix.patch",
+  "patch_sha256": "e32291dad50c09ce16d372b48cf9ef1858361a42990fa5077cf3822d4fba5438",
+  "source_snapshot": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/lifecycle-implementation/requalification-fix-source",
+  "files": [
+    {
+      "path": "server/app.mjs",
+      "before": "075defaf8754642cc90253945dee3d1832fcd3f5087a6c23d1b2de47c8a02b99",
+      "after": "a86ca59cc0eb39f6a5c18f2c2a773fb5ca6f613e42dee898b10d0fb1525f3928",
+      "bytes": 34521
+    },
+    {
+      "path": "server/planning-operations.mjs",
+      "before": "955524520afd333c40db7e7941ba7db3e4c37ace8b14ba3e3594e2f8d5f8324c",
+      "after": "79c4e249b5cf76cc9b7e587b09b5f166f55f4fa23ddf8b3813bf3d021c59875f",
+      "bytes": 40268
+    },
+    {
+      "path": "tests/planning-review-lifecycle.test.mjs",
+      "before": "32e50580ccfbb95ea3c64f9a6d0bfe139d405eca35a52aee7fc8ab883ab946d6",
+      "after": "bb44943d0fa3f0a0a663f7787b26f2921ad02728409a07861171907ea4482986",
+      "bytes": 15533
+    },
+    {
+      "path": "tests/planning-joint-review.test.mjs",
+      "before": "b723ea23cad807cf5eab29aab42fd3163d82fc381ff2783bf3bdbd49fbdadad1",
+      "after": "1ff938b0a31dc6f829f249697aa6c8121560da1c898dd3b833997222efeb4fff",
+      "bytes": 18154
+    },
+    {
+      "path": "scripts/hotel-requalification-browser-check.mjs",
+      "before": null,
+      "after": "c2fdbdbb9108cd27b3cc953a25afd06cdf3411c8ac18b447af2c7d943a7304db",
+      "bytes": 27914
+    }
+  ],
+  "review": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/lifecycle-implementation/requalification-fix-handoff.md",
+  "review_sha256": "76049dec75e6342774affcbca2616b69afc365cd34c5d785bb9b7e4a6f9cf711",
+  "reports": [
+    {
+      "path": "requalification-fix-served-final/hotel-requalification-report.json",
+      "sha256": "665b3e4f512094297c2e42f1ec62e92da03a4204e0df6c7e254420c9952f3c5e",
+      "status": "pass",
+      "sourceParity": true,
+      "checks": 0,
+      "scope": "Actual source-generated valid baseline; fresh owned road/fuel sizing; rejected changed meal cannot prepare or Use; unchanged version0 and no recovery provider work"
+    },
+    {
+      "path": "requalification-fix-valid-petrol/joint-replacement-report.json",
+      "sha256": "3e139a97e25e12466c495c650bb66613bf555be059c696415e7312a846efa6db",
+      "status": "pass",
+      "sourceParity": true,
+      "checks": 8,
+      "scope": "TEST ONLY actual served private ownership; synthetic providers; one generated night, explicitly packed or scoped lunch obligation; not general two-night/six-meal acceptance"
+    },
+    {
+      "path": "requalification-fix-valid-ev/joint-replacement-report.json",
+      "sha256": "0ede114b512ba4f86b9aacf013da376ee4f81d2126eebf9d6607b6af75141d32",
+      "status": "pass",
+      "sourceParity": true,
+      "checks": 8,
+      "scope": "TEST ONLY actual served private ownership; synthetic providers; one generated night, explicitly packed or scoped lunch obligation; not general two-night/six-meal acceptance"
+    },
+    {
+      "path": "requalification-fix-valid-confirmed/hotel-replacement-report.json",
+      "sha256": "4d257c54e33269b6718826588cfd657aebe7d6c0897787ba52e41e5b4795b59c",
+      "status": "pass",
+      "sourceParity": true,
+      "checks": 11,
+      "scope": null
+    }
+  ],
+  "http_red": [
+    {
+      "path": "/api/planning-reviews/choice",
+      "status": 200,
+      "requestedVersion": 0,
+      "returnedVersion": null
+    },
+    {
+      "path": "/api/planning-reviews/prepare",
+      "status": 200,
+      "requestedVersion": null,
+      "returnedVersion": 0
+    },
+    {
+      "path": "/api/planning-reviews/use",
+      "status": 200,
+      "requestedVersion": 0,
+      "returnedVersion": 1
+    }
+  ],
+  "http_green": [
+    {
+      "path": "/api/planning-reviews/choice",
+      "status": 200,
+      "requestedVersion": 0,
+      "returnedVersion": null
+    },
+    {
+      "path": "/api/planning-reviews/prepare",
+      "status": 410,
+      "requestedVersion": null,
+      "returnedVersion": null
+    },
+    {
+      "path": "/api/planning-reviews/use",
+      "status": 410,
+      "requestedVersion": 0,
+      "returnedVersion": null
+    },
+    {
+      "path": "/api/planning-reviews/choice",
+      "status": 200,
+      "requestedVersion": 0,
+      "returnedVersion": null
+    }
+  ],
+  "recovery_provider_work": 0,
+  "tests": {
+    "focused_joint_lifecycle_pass": 24,
+    "related_pass": 396,
+    "related_fail": 0,
+    "main_and_worker_typechecks": "pass",
+    "lint": "pass 496 files",
+    "build": "pass",
+    "owned_shell": "unchanged; verify passes with lint/build",
+    "current_long_idle_reading": "not repeated; old 36-byte evidence retained"
+  },
+  "remaining": [
+    "Normal hotel/rest dining",
+    "Two-night meal/energy composition at eight stops",
+    "Parent reconciliation/full gate",
+    "Uncertified positive hotel fees and legacy energy provenance",
+    "Production accounts/native navigation/complete cent cost"
+  ],
+  "evidence": [
+    {
+      "path": "requalification-fix-build-final.log",
+      "sha256": "de3fe5ab1dab2c3d2d8c4719ef777276482105f4ebbb1ecd8149dad98872e4f5",
+      "bytes": 76
+    },
+    {
+      "path": "requalification-fix-lint-closure.log",
+      "sha256": "ad2257b517c2c06af7e645b2df7745a19179a07f61d445efa794f4bf4896038b",
+      "bytes": 61
+    },
+    {
+      "path": "requalification-fix-lint-final.log",
+      "sha256": "ad2257b517c2c06af7e645b2df7745a19179a07f61d445efa794f4bf4896038b",
+      "bytes": 61
+    },
+    {
+      "path": "requalification-fix-related-final.log",
+      "sha256": "0eef3e140e1134adee0c45da5648022bfed1b05b9c8a7cc8ebd2250a752294c3",
+      "bytes": 101635
+    },
+    {
+      "path": "requalification-fix-served-final/hotel-requalification-observation.json",
+      "sha256": "2bcc384c9b7cfde18af87f03e4e050abbc6654e22a3b4d3b1b05498162aa7e2c",
+      "bytes": 186810
+    },
+    {
+      "path": "requalification-fix-served-final/hotel-requalification-report.json",
+      "sha256": "665b3e4f512094297c2e42f1ec62e92da03a4204e0df6c7e254420c9952f3c5e",
+      "bytes": 187957
+    },
+    {
+      "path": "requalification-fix-served-final.log",
+      "sha256": "afe8005fea6fc6415fa91e7b8158eaa42a21529e2cd69bbae6e94b155141e5ea",
+      "bytes": 294
+    },
+    {
+      "path": "requalification-fix-served-green/hotel-requalification-report.json",
+      "sha256": "5155715a3e27e6a21aa247d51c09626f9900eb9a0462d5af5036387a0e63f394",
+      "bytes": 186810
+    },
+    {
+      "path": "requalification-fix-served-green-final/hotel-requalification-report.json",
+      "sha256": "841d019ed544bdf1429b3f70743fa34abbed44eb344298d796ace1f105bca4cd",
+      "bytes": 186810
+    },
+    {
+      "path": "requalification-fix-served-green-final.log",
+      "sha256": "afe8005fea6fc6415fa91e7b8158eaa42a21529e2cd69bbae6e94b155141e5ea",
+      "bytes": 294
+    },
+    {
+      "path": "requalification-fix-served-green.log",
+      "sha256": "861658743b667c0c9b132cdbb26135ba46bd46ed3962ed0bcde20ec27a79b7df",
+      "bytes": 34598
+    },
+    {
+      "path": "requalification-fix-served-red/focused-failure.json",
+      "sha256": "c1c8aac1a7559a2e64c8b2b8cfe5ecf8fdbab0779492cd7fabbca321a4c166ac",
+      "bytes": 445727
+    },
+    {
+      "path": "requalification-fix-served-red/hotel-requalification-report.json",
+      "sha256": "4198efb41bc89bbebbe2703c01397812ca4596d673cf5ae1ac0cc840606814d3",
+      "bytes": 186897
+    },
+    {
+      "path": "requalification-fix-served-red.log",
+      "sha256": "c03e60e3f3d2d496bb232497c91dcf53c662b3c7e41957ce4d2a94350e8b6a71",
+      "bytes": 34964
+    },
+    {
+      "path": "requalification-fix-typecheck-closure.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "requalification-fix-typecheck-final.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "requalification-fix-typecheck-first.log",
+      "sha256": "8883a792755c00ffb6c8b5a01d63be61708a30c273772701d65534bc23ca53af",
+      "bytes": 453
+    },
+    {
+      "path": "requalification-fix-unit-green-first.log",
+      "sha256": "48ee53e66ee0efe947db7979c314e7a8acf7f3fb1c4532be53a20fad8ed92bea",
+      "bytes": 6798
+    },
+    {
+      "path": "requalification-fix-unit-hotel-gap.log",
+      "sha256": "459d28820770605662376cd2c51b9cfd10b25fdc2ce4a2bb400e563e34f04c6b",
+      "bytes": 7129
+    },
+    {
+      "path": "requalification-fix-unit-red.log",
+      "sha256": "30defef3da0d177eae3a317cf5fcf4e26879944e145ad5de4828604b0daab78c",
+      "bytes": 4500
+    },
+    {
+      "path": "requalification-fix-valid-confirmed/confirmed-stay-locked.png",
+      "sha256": "760e8d43e67a8d978be039c5bd1a066321e4129dcea659b6fce06051971962e9",
+      "bytes": 292233
+    },
+    {
+      "path": "requalification-fix-valid-confirmed/hotel-choice-en-390.png",
+      "sha256": "93e3426ad43bac9f80ebbff6a465c10dc7d2bd71f5321ccaeee3c02e66e25511",
+      "bytes": 77525
+    },
+    {
+      "path": "requalification-fix-valid-confirmed/hotel-choice-fr-320.png",
+      "sha256": "9ce412bebb521bdeefb33890bf48162526bd3ac2c59006b49f562a72a548d129",
+      "bytes": 62826
+    },
+    {
+      "path": "requalification-fix-valid-confirmed/hotel-preview-1-en-390.png",
+      "sha256": "c8a0db5b9fdbc01ba3435fa63fd349de3ae2e7e752446393b5a819f651724d52",
+      "bytes": 70116
+    },
+    {
+      "path": "requalification-fix-valid-confirmed/hotel-replacement-before.png",
+      "sha256": "99eebb004f872a659230b4d59097e66562145362bb8dfffefbe45bbc531bde6e",
+      "bytes": 271334
+    },
+    {
+      "path": "requalification-fix-valid-confirmed/hotel-replacement-report.json",
+      "sha256": "4d257c54e33269b6718826588cfd657aebe7d6c0897787ba52e41e5b4795b59c",
+      "bytes": 320221
+    },
+    {
+      "path": "requalification-fix-valid-confirmed/hotel-use-reconciliation.png",
+      "sha256": "974d7c0fdb64d7bb32a61d0834d94a8e358d31fcc62cd3ee377245d9bf79739d",
+      "bytes": 71446
+    },
+    {
+      "path": "requalification-fix-valid-confirmed.log",
+      "sha256": "34ad45296982a5238b9728bc5fdfcb730b754412b5089eacd06e1006483de8d1",
+      "bytes": 784
+    },
+    {
+      "path": "requalification-fix-valid-ev/easy-ev-replacement-ev-applied-map.png",
+      "sha256": "3473a8ba71418677b739f8115842de30fecf0ba1e9b12ffb48e2fe9ea95a79ff",
+      "bytes": 148419
+    },
+    {
+      "path": "requalification-fix-valid-ev/easy-ev-replacement-ev-navigation.png",
+      "sha256": "ba996700f1cbf51c9f44903afec197b57f54371e1256c1b51ba6fae8d0ca51af",
+      "bytes": 271433
+    },
+    {
+      "path": "requalification-fix-valid-ev/joint-ev-choice-en-390.png",
+      "sha256": "ccf899487e6334f40e5efeae7d770d5618ccf597f55af18e1c4a2f78835470cb",
+      "bytes": 80103
+    },
+    {
+      "path": "requalification-fix-valid-ev/joint-ev-choice-fr-320.png",
+      "sha256": "49052ec93be47f73ca16a5566613e439859c07c46ab77b67863c38d2abcf678e",
+      "bytes": 62464
+    },
+    {
+      "path": "requalification-fix-valid-ev/joint-ev-preview.png",
+      "sha256": "8b6f0df02a5641d0117c2869d7f40ab4f6093d21e7bad92bb3d57884df8e04fc",
+      "bytes": 269173
+    },
+    {
+      "path": "requalification-fix-valid-ev/joint-replacement-report.json",
+      "sha256": "0ede114b512ba4f86b9aacf013da376ee4f81d2126eebf9d6607b6af75141d32",
+      "bytes": 1155705
+    },
+    {
+      "path": "requalification-fix-valid-ev.log",
+      "sha256": "da5f7df6ca609aafe91d1b45799ebda3ea83538b9cfdf6c71e61a3f2595bbc83",
+      "bytes": 696
+    },
+    {
+      "path": "requalification-fix-valid-petrol/easy-ev-replacement-petrol-applied-map.png",
+      "sha256": "7e07f909580ab31f105be1d04b511211717457fe4f630a01dc1818e8c4fde57a",
+      "bytes": 152805
+    },
+    {
+      "path": "requalification-fix-valid-petrol/easy-ev-replacement-petrol-navigation.png",
+      "sha256": "e0639985aa584af11e0de9c37f9b284c37e274c53e613649fdf5a846177770a7",
+      "bytes": 287415
+    },
+    {
+      "path": "requalification-fix-valid-petrol/joint-petrol-choice-en-390.png",
+      "sha256": "ccf899487e6334f40e5efeae7d770d5618ccf597f55af18e1c4a2f78835470cb",
+      "bytes": 80103
+    },
+    {
+      "path": "requalification-fix-valid-petrol/joint-petrol-choice-fr-320.png",
+      "sha256": "49052ec93be47f73ca16a5566613e439859c07c46ab77b67863c38d2abcf678e",
+      "bytes": 62464
+    },
+    {
+      "path": "requalification-fix-valid-petrol/joint-petrol-preview.png",
+      "sha256": "b3364c9c118e0cefff5a4b959759d6a870c6e9f218b64f471213b6673c7252c9",
+      "bytes": 269357
+    },
+    {
+      "path": "requalification-fix-valid-petrol/joint-replacement-report.json",
+      "sha256": "3e139a97e25e12466c495c650bb66613bf555be059c696415e7312a846efa6db",
+      "bytes": 689775
+    },
+    {
+      "path": "requalification-fix-valid-petrol.log",
+      "sha256": "c6e6d4bc1c54f18223a3bafb490bd70537563c9ae53d48ee920beb6b1ced9090",
+      "bytes": 708
+    }
+  ]
+}

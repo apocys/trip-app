@@ -1,0 +1,18 @@
+{
+  "sourceCommit": "064a66f79c856595979d27e3e6d2afd7392f86ae",
+  "sourceFiles": 623,
+  "acceptedReceipt": "docs/assets/easy-readiness-2026-10-05-release-verification.json",
+  "apkSha256": "001c193ff02c58c7689fb9a278a20f47338e47f8d6d93e189215ea87def98470",
+  "signatureVerified": true,
+  "nondebuggable": true,
+  "installedOn": "Samsung SM-F946B",
+  "launchVerified": true,
+  "gpsVerified": false,
+  "notificationsVerified": false,
+  "nativeNavigationVerified": false,
+  "nativeChecks": 92,
+  "origin": "https://cite-scene-until-cattle.trycloudflare.com",
+  "hosting": "temporary account-free tunnel; Mac must remain running",
+  "productionReady": false,
+  "candidateExcluded": "full-e3l7Xc failed"
+}

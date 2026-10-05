@@ -1,0 +1,79 @@
+{
+  "scope": "Isolated A38 source-field error associations; no parent integration or physical screen-reader acceptance.",
+  "base": "d0bff6333b66e6a0dccdace1268ce0e87c3ceb30",
+  "rootOverlayFiles": 629,
+  "ownedFiles": {
+    "public/trip-source-preparation-ui.mjs": {
+      "before": "2a1bfa6b2531d9c3109c682dd4eef432c29c1aa1775546e342d9896a8cb200ea",
+      "after": "ae055860547e99ffc3b0efa6a6fcbe73b1f4f0c4fff96bdb2bf3c1969b73d420"
+    },
+    "public/trip-source-preparation-i18n.mjs": {
+      "before": "f6990cd271c5dac75d5d92ee121da1520e0a028a97b7fa2ab4fa73889307b5be",
+      "after": "8a1608c9c99fd01c958a01fae2f34537335ec1f36f2a6aa4179e273a1820a57e"
+    },
+    "tests/trip-source-preparation-ui.test.mjs": {
+      "before": "2ce41a00ef6a23e9e1f69861f9f143b1c5ad49aefc092d5a2bed6bb031aa735f",
+      "after": "becb64418410b56a06adc94c0e8422a22db3f9235867c73e4fd36ace5e5ee9d2"
+    },
+    "tests/easy-ev-source-ui.test.mjs": {
+      "before": "74ce5d00e0a596d2339ab33ecab51c0d056e953b6d5cfa341672887f5f6e54df",
+      "after": "64b2d66e75fc93d0afab242d5bfdb9c9224ccda2eab7c2a569b9047e73dadf13"
+    },
+    "scripts/source-field-errors-browser-check.mjs": {
+      "before": null,
+      "after": "f88f991d16de45f451bb7878fd4ab2eafd1f51aaef33040b3c62b818577d3b7d"
+    }
+  },
+  "patchSha256": "429b3d630fb122ae7e9388909aeb96ae0b10247fe034a4072b2ce9f03e039b16",
+  "sourceBeforeSha256": "baed527d15d44a38160bac9182f1d09ff7de5d5b7619c1e84163e83a95fc9d49",
+  "candidateFreezeSha256": "b177c6a6121e9d32c9f4963c838f196365ac0fcc213984cb68f3ed4e253fa9f4",
+  "checks": {
+    "unitRed": {
+      "pass": 0,
+      "fail": 16,
+      "logSha256": "0fed3fa3e1d522074d75de1dc8ca240aebd2de327958fb98114c0dc47c9ba25a"
+    },
+    "servedRed": {
+      "status": "failed-specific-field-association",
+      "receiptSha256": "1dab1eadd44b398f16af86d26b55f4c811648d3274f34b603e36b410b9dff6c5"
+    },
+    "unitGreen": {
+      "pass": 236,
+      "fail": 0,
+      "logSha256": "75072917adf70a3d1f2c6696994d345916e201b9e3b027cf349be7cdefcee7d4"
+    },
+    "typechecks": {
+      "projects": [
+        "jsconfig.json",
+        "jsconfig.sw.json"
+      ],
+      "status": "pass",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lint": {
+      "files": 504,
+      "status": "pass",
+      "logSha256": "b3174b531f3ac723600471806168bcc1b1da88ee54f9f86b71a14f45056264c0"
+    },
+    "shell": "50b8b59f87bb9b4c68a8b1f678ea87f1f4ea729fd2604311a242235fcf8d5243",
+    "servedGreen": {
+      "groups": 5,
+      "fieldsPerLocaleWidth": 8,
+      "status": "pass",
+      "gps": 0,
+      "errors": [],
+      "receiptSha256": "a8e429754817ce86a710acccdebef90cb11086c621cfb9afcb703c4abf1407bb"
+    },
+    "visual": {
+      "score": 93,
+      "verdictSha256": "5a7511af378136362e0656c3a8febe927f22a2f6eb075afea379defd086ea35b"
+    },
+    "parentPatchApplicability": "git apply --check passed"
+  },
+  "remaining": [
+    "Physical screen-reader / signed-phone OS text scaling and IME acceptance remain open.",
+    "EV select/checkbox explanation associations are outside this numeric-field scope.",
+    "DST cause uses existing resolveScheduleLocal; served fixture tests ordinary dated clock correction rather than authentic DST journeys.",
+    "Integration, generated root shell refresh and final combined gate belong to root."
+  ]
+}
