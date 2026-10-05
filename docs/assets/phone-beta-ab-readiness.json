@@ -294,5 +294,20 @@
     "Uncoached traveller pilot observations",
     "Authentic provider accounts and licensed data",
     "Owned persistent hosting and operations acceptance"
-  ]
+  ],
+  "qualificationRevision": "f48cc7d88fe5595bfcf18882f11c9bf563a938a0",
+  "incomingQaIntegration": {
+    "revision": "10c4f1e6c4c1ad1514180ab68db4e3c2a6a8baaf",
+    "mergeRevision": "f4734f4e81f17a5bbf2ed194dc8cde73e7daa19e",
+    "portableTestsPassed": 4,
+    "mergedLintFiles": 544,
+    "mergedTypechecksPassed": true,
+    "linuxPlatformSuite": "not-run on macOS",
+    "onlyBaselinePathChanged": "package.json: two QA npm script entries, no dependency/runtime changes",
+    "frozenLabAndNativeOrigins": "unchanged",
+    "packageScriptAdditions": {
+      "test:network-isolated:portable": "node --test tests/network-isolated-runner.test.mjs",
+      "test:network-isolated:platform": "node --test tests/platform/network-isolated-runner.platform.mjs"
+    }
+  }
 }
