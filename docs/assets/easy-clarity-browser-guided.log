@@ -1,0 +1,12 @@
+PASS Primary Easy action opens matching stop planning without a separate Find stops action
+PASS Compact alternatives keep incomplete costs and disabled unreviewed Apply visible
+PASS Native details retain reviewed itinerary on acknowledgement redraw
+PASS EN/FR compact results fit 320/390px with accessible 44px actions and retained details
+PASS Expanded sources stay bounded and keyboard-closeable on a narrow phone
+PASS Reviewed plan applies once, saves and exports ordered stops; receiving apps remain untested
+PASS Missing departure time keeps useful road and focuses visible input without silent planning
+PASS Cancel during road search prevents late source dialog and silent Apply
+PASS Input edit while waiting revokes the old continuation
+PASS Road failure produces explicit scoped feedback without supplier retry
+PASS Invalid saved expense reveals the exact field without road or supplier work
+11 guided browser groups passed. /Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-3D1GgY/browser-guided

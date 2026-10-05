@@ -1,0 +1,130 @@
+PASS Actual reviewed private itinerary Apply displays chosen hotel, two dates, driving legs and next morning restart in Easy
+PASS Timeline→map→exact stop details selection agrees and performs no supplier request or stop mutation
+PASS Reported reservation badge is qualified; existing guarded Remove remains intact and declined removal preserves it
+PASS EN/FR 320/390px full journey retains exact selection with 44px controls, visible map and no horizontal overflow
+PASS Explicit full journey and Edit trip switch presentation without supplier work or changing addresses
+PASS Existing Edit timing opens declared controls; missing overnight departure clears downstream clocks without changing the road
+PASS Offline presentation keeps chosen human addresses while revoking projected clocks and driving metrics
+PASS Reopened saved journey stays historical offline with the same exact stop and no authority revival
+PASS Clock expiry cannot revive historical estimates; no automatic GPS, unexpected supplier or runtime error
+PASS Actual OSRM adapter labels future dated EN/FR clocks with lookup-only road basis and observation; no automatic refetch
+page.click: Timeout 15000ms exceeded.
+Call log:
+[2m  - waiting for locator('#save-road')[22m
+[2m    - locator resolved to <button type="button" id="save-road" class="secondary-button">…</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <summary data-i18n="littleThings">Les détails qui comptent</summary> from <aside class="journey-panel">…</aside> subtree intercepts pointer events[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <summary data-i18n="littleThings">Les détails qui comptent</summary> from <aside class="journey-panel">…</aside> subtree intercepts pointer events[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    29 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <summary data-i18n="littleThings">Les détails qui comptent</summary> from <aside class="journey-panel">…</aside> subtree intercepts pointer events[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+    at providerTimingChecks (/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/trip-timeline-browser-check.mjs:92:21)
+    at async file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/trip-timeline-browser-check.mjs:32:2 {
+  log: [
+    "  - waiting for locator('#save-road')",
+    '    - locator resolved to <button type="button" id="save-road" class="secondary-button">…</button>',
+    '  - attempting click action',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <summary data-i18n="littleThings">Les détails qui comptent</summary> from <aside class="journey-panel">…</aside> subtree intercepts pointer events',
+    '    - retrying click action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <summary data-i18n="littleThings">Les détails qui comptent</summary> from <aside class="journey-panel">…</aside> subtree intercepts pointer events',
+    '    - retrying click action',
+    '      - waiting 100ms',
+    '    29 × waiting for element to be visible, enabled and stable',
+    '       - element is visible, enabled and stable',
+    '       - scrolling into view if needed',
+    '       - done scrolling',
+    '       - <summary data-i18n="littleThings">Les détails qui comptent</summary> from <aside class="journey-panel">…</aside> subtree intercepts pointer events',
+    '     - retrying click action',
+    '       - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.click: Timeout 15000ms exceeded.
+Call log:
+[2m  - waiting for locator('#save-road')[22m
+[2m    - locator resolved to <button type="button" id="save-road" class="secondary-button">…</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <summary data-i18n="littleThings">Les détails qui comptent</summary> from <aside class="journey-panel">…</aside> subtree intercepts pointer events[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <summary data-i18n="littleThings">Les détails qui comptent</summary> from <aside class="journey-panel">…</aside> subtree intercepts pointer events[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    29 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <summary data-i18n="littleThings">Les détails qui comptent</summary> from <aside class="journey-panel">…</aside> subtree intercepts pointer events[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+    at providerTimingChecks (/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/trip-timeline-browser-check.mjs:92:21)
+    at async file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/trip-timeline-browser-check.mjs:32:2 {
+  log: [
+    "  - waiting for locator('#save-road')",
+    '    - locator resolved to <button type="button" id="save-road" class="secondary-button">…</button>',
+    '  - attempting click action',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <summary data-i18n="littleThings">Les détails qui comptent</summary> from <aside class="journey-panel">…</aside> subtree intercepts pointer events',
+    '    - retrying click action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <summary data-i18n="littleThings">Les détails qui comptent</summary> from <aside class="journey-panel">…</aside> subtree intercepts pointer events',
+    '    - retrying click action',
+    '      - waiting 100ms',
+    '    29 × waiting for element to be visible, enabled and stable',
+    '       - element is visible, enabled and stable',
+    '       - scrolling into view if needed',
+    '       - done scrolling',
+    '       - <summary data-i18n="littleThings">Les détails qui comptent</summary> from <aside class="journey-panel">…</aside> subtree intercepts pointer events',
+    '     - retrying click action',
+    '       - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.23.1

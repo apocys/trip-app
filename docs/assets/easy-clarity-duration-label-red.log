@@ -1,0 +1,54 @@
+TAP version 13
+# Subtest: qualified basic duration is labelled planned while unknown costs and energy remain explicit · en
+not ok 1 - qualified basic duration is labelled planned while unknown costs and energy remain explicit · en
+  ---
+  duration_ms: 35.138792
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:613:35'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(h.dialog.innerHTML.includes(language==='en'?'Planned duration':'Durée prévue'))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:614:351)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: qualified basic duration is labelled planned while unknown costs and energy remain explicit · fr
+not ok 2 - qualified basic duration is labelled planned while unknown costs and energy remain explicit · fr
+  ---
+  duration_ms: 7.187708
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:613:35'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(h.dialog.innerHTML.includes(language==='en'?'Planned duration':'Durée prévue'))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:614:351)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 110.885625

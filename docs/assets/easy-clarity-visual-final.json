@@ -1,0 +1,16 @@
+{
+  "score": 93,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "The FR320 compact card preserves Milo hierarchy while displaying qualified58h30 versus27h driving and visible unknown cash/energy.",
+    "Sources details now visibly disclose lookup-only TomTom traffic and localised observation on phone; the primary itinerary remains concise.",
+    "Compact decisions still hide venue differences and preference reasons; provider map attribution needs a separately qualified fix."
+  ],
+  "suggestions": [
+    "Retain this compact metric/action hierarchy and collapsed source details.",
+    "Add meaningful changed venues and direct sourced replacement underA18/A21.",
+    "Correct exact provider route-map attribution underA05 before enabling that supplier, and accept signed-device/accessibility/traveller states."
+  ],
+  "reasoning": "Actual FR320 result and EN/FR390 provider-detail captures retain the established styling and readable controls. The phone editing-return test passes; these synthetic screenshots do not establish provider rights, novice usability or signed-phone acceptance."
+}

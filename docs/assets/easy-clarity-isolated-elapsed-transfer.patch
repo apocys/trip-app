@@ -1,0 +1,145 @@
+--- a/server/itinerary-comparison.mjs
++++ b/server/itinerary-comparison.mjs
+@@ -5,7 +5,7 @@
+ import {prepareSourceBoundJourney} from './journey-trip.mjs';
+ import {boundedResponse,projectWholeTripBudget,projectEstimatedTripBudget,ENERGY_TRIP_SEARCH_LIMITS,prepareSourceBoundRoad} from './energy-trip.mjs';
+ import {normalizeTripStops} from '../public/trip-stops.mjs';
+-import {normalizeTripSchedule} from '../public/trip-schedule.mjs';
++import {normalizeTripSchedule,assessTripSchedule} from '../public/trip-schedule.mjs';
+ import {normalizeTripMeals,tripMealPolicy,assessTripMeals} from '../public/trip-meals.mjs';
+ import {HOTEL_SOURCE} from './hotels.mjs';
+ import {TOLL_SOURCE} from './tolls.mjs';
+@@ -166,8 +166,12 @@
+   const ledger=Object.hasOwn(rows[0].input,'expenses');
+   const plans=rows.map((row,index)=>{
+     const route=row.prepared.selected[0].route;
++    // Derive the declared dated duration from the exact private road. Missing
++    // or conflicting clocks remain unknown; this does not assess feasibility.
++    const schedule=assessTripSchedule(route,row.context.stops,row.context.schedule,{departureDate:row.context.departureDate});
++    const elapsedSeconds=schedule.status==='estimated'&&schedule.issues.length===0&&integer(schedule.elapsedSeconds,0,366*86400)?schedule.elapsedSeconds:null;
+     const mealTiming=Object.hasOwn(row.context,'meals')?assessTripMeals(route,row.context.stops,row.context.schedule,row.context.meals,{departureDate:row.context.departureDate}):null;
+-    return {planId:`roads-stays-${index+1}`,candidateId:row.input.id,routeId:route.id,distanceMeters:route.distanceMeters,drivingSeconds:route.durationSeconds,knownSubtotalCents:row.stayEvidence.reduce((sum,quote)=>sum+(quote.priceCents??0),0)+(ledger?tripExpensesKnownSubtotal(row.input.expenses):0),cashCostCents:null,totalTripCostCents:null,elapsedSeconds:null,unknownComponents:ledger?basicCashBreakdown(row).flatMap(cost=>cost.unknownComponents):['energy','tolls','parking','meals',...row.stayEvidence.filter(quote=>quote.status!=='ready').map(quote=>'stay:'+quote.stopId)],constraintsComplete:false,...(mealTiming?{mealTiming,mealsEligible:mealTiming.rows.every(meal=>meal.status==='fits')}:{}),...(ledger?{cashBreakdown:basicCashBreakdown(row),estimatedTripCashCents:null}:{})};
++    return {planId:`roads-stays-${index+1}`,candidateId:row.input.id,routeId:route.id,distanceMeters:route.distanceMeters,drivingSeconds:route.durationSeconds,knownSubtotalCents:row.stayEvidence.reduce((sum,quote)=>sum+(quote.priceCents??0),0)+(ledger?tripExpensesKnownSubtotal(row.input.expenses):0),cashCostCents:null,totalTripCostCents:null,elapsedSeconds,unknownComponents:ledger?basicCashBreakdown(row).flatMap(cost=>cost.unknownComponents):['energy','tolls','parking','meals',...row.stayEvidence.filter(quote=>quote.status!=='ready').map(quote=>'stay:'+quote.stopId)],constraintsComplete:false,...(mealTiming?{mealTiming,mealsEligible:mealTiming.rows.every(meal=>meal.status==='fits')}:{}),...(ledger?{cashBreakdown:basicCashBreakdown(row),estimatedTripCashCents:null}:{})};
+   });
+   const maxCashCostCents=rows[0].context.totalBudgetCents;
+   return (ledger?projectEstimatedTripBudget:projectWholeTripBudget)({mode:'roads-stays',status:'incomplete',plans,completeComparable:false,constraintsComplete:false,recommendedPlanId:null,cheapestPlanId:null,totalTripCostCents:null,energyStatus:'unknown',energyDataMode:'unknown',fullProductReady:false,recommendationScope:'selected-roads-and-stay-quotes-only',pricingScope:'selected-whole-stay-quotes-only',assessedAt:new Date(assessedAt).toISOString(),quoteExpiresAt:new Date(Math.min(...expiries)).toISOString(),candidateContexts:rows.map((row,index)=>({candidateId:row.input.id,...row.prepared.metadata,departureDate:row.context.departureDate,schedule:structuredClone(row.context.schedule),party:party(row.context.party),...(Object.hasOwn(row.context,'meals')?{meals:structuredClone(row.context.meals)}:{}),energyDataMode:'unknown',stayQuotes:row.stayEvidence,...(ledger?{expenses:normalizeTripExpenses(row.input.expenses),knownSubtotalCents:plans[index].knownSubtotalCents,quotedStaysCents:row.stayEvidence.reduce((sum,quote)=>sum+(quote.priceCents??0),0)}:{}),...(maxCashCostCents===null||maxCashCostCents===undefined?{}:{quotedStaysCents:row.stayEvidence.reduce((sum,quote)=>sum+(quote.priceCents??0),0),budgetStatus:plans[index].knownSubtotalCents>maxCashCostCents?'exceeded':'unverified'}),tolls:unknownToll('not-requested'),contextIssues:[{code:'energy-unassessed',stopId:null}],tollTimingStatus:row.stayStops.length?'multi-day-unverified':'unchecked'})),bookingVerification:'not-booked',arrivalWindowVerification:'not-provider-verified',excludedCostComponents:ledger?['energy','tolls']:['energy','tolls','parking','meals'],...(ledger?{cashAccountingScope:'declared-trip-expenses-and-source-estimates',payableQuote:false}:{}),disclosure:ledger?'Driving and selected stay source estimates plus additional declared trip payments. Energy, tolls, range, driving/rest constraints and arrival feasibility remain unassessed. Null expense declarations and unmatched stay rates remain unknown. This is not a payable price or booking.':'Driving estimates and selected whole-stay supplier quotes only. Energy, tolls, parking, meals, range, driving/rest constraints and arrival feasibility remain unassessed. Missing or unmatched stay rates remain unknown. Applying a trip does not hold or book a room.'},maxCashCostCents);
+--- a/public/itinerary-comparison-ui.mjs
++++ b/public/itinerary-comparison-ui.mjs
+@@ -3,7 +3,7 @@
+ import {journeyRequestFromDraft,declaredJourneyActivity} from './energy-plan-ui.mjs';
+ import {normalizeTripStops,tripWaypointPoints} from './trip-stops.mjs';
+ import {mealsForStops,normalizeTripMeals,emptyTripMeals,tripMealPolicy,assessTripMeals} from './trip-meals.mjs';
+-import {normalizeTripSchedule,resolveScheduleLocal} from './trip-schedule.mjs';
++import {normalizeTripSchedule,resolveScheduleLocal,assessTripSchedule} from './trip-schedule.mjs';
+ import {normalizeTripExpenses,tripExpenseCosts,tripExpensesKnownSubtotal} from './trip-expenses.mjs';
+ import {tripExpensesMessages} from './trip-expenses-i18n.mjs';
+ import {itineraryComparisonMessages} from './itinerary-comparison-i18n.mjs';
+@@ -354,7 +354,12 @@
+    const rows=result.plans.filter(row=>row.candidateId===plan.id),contexts=result.candidateContexts.filter(row=>row.candidateId===plan.id),route=plan.snapshot.result.routes.find(row=>row.id===plan.snapshot.selectedRouteId);
+    if(rows.length!==1||contexts.length!==1)return false;
+    const row=rows[0],context=contexts[0],road=context.roads?.[0];
+-   if(typeof row.planId!=='string'||!row.planId||planIds.has(row.planId)||candidateIds.has(row.candidateId)||row.routeId!==route.id||row.distanceMeters!==route.distanceMeters||row.drivingSeconds!==route.durationSeconds||!Number.isFinite(row.distanceMeters)||row.distanceMeters<0||!Number.isFinite(row.drivingSeconds)||row.drivingSeconds<0||!Number.isSafeInteger(row.knownSubtotalCents)||row.knownSubtotalCents<0||row.cashCostCents!==null||row.totalTripCostCents!==null||row.elapsedSeconds!==null||row.constraintsComplete!==false||!Array.isArray(row.unknownComponents)||row.unknownComponents.some(value=>typeof value!=='string')||!row.unknownComponents.includes('energy')||!row.unknownComponents.includes('tolls'))return false;
++   if(!sameJson(plan.snapshot.stops,plan.journey.context.stops)||!sameJson(plan.schedule,plan.journey.context.schedule))return false;
++   // Replay the same canonical dated assumptions against the captured road,
++   // including missing clocks and fixed overnight departures.
++   const schedule=assessTripSchedule(route,plan.snapshot.stops,plan.schedule,{departureDate:plan.journey.context.departureDate});
++   const elapsedSeconds=schedule.status==='estimated'&&schedule.issues.length===0&&Number.isSafeInteger(schedule.elapsedSeconds)&&schedule.elapsedSeconds>=0&&schedule.elapsedSeconds<=366*86400?schedule.elapsedSeconds:null;
++   if(typeof row.planId!=='string'||!row.planId||planIds.has(row.planId)||candidateIds.has(row.candidateId)||row.routeId!==route.id||row.distanceMeters!==route.distanceMeters||row.drivingSeconds!==route.durationSeconds||!Number.isFinite(row.distanceMeters)||row.distanceMeters<0||!Number.isFinite(row.drivingSeconds)||row.drivingSeconds<0||!Number.isSafeInteger(row.knownSubtotalCents)||row.knownSubtotalCents<0||row.cashCostCents!==null||row.totalTripCostCents!==null||row.elapsedSeconds!==elapsedSeconds||row.constraintsComplete!==false||!Array.isArray(row.unknownComponents)||row.unknownComponents.some(value=>typeof value!=='string')||!row.unknownComponents.includes('energy')||!row.unknownComponents.includes('tolls'))return false;
+    if(context.departureDate!==plan.journey.context.departureDate||JSON.stringify(context.schedule)!==JSON.stringify(plan.journey.context.schedule)||JSON.stringify(context.party)!==JSON.stringify(plan.journey.context.party)||context.roadDataMode!=='provider-reference'||context.energyDataMode!=='unknown'||context.roadFetchedAt!==plan.snapshot.result.fetchedAt||!Array.isArray(context.roads)||context.roads.length!==1||road.id!==route.id||road.originLabel!==plan.snapshot.origin.label||road.destinationLabel!==plan.snapshot.destination.label||JSON.stringify(road.stopLabels)!==JSON.stringify(plan.snapshot.stops.map(stop=>stop.point.label))||road.distanceMeters!==route.distanceMeters||road.durationSeconds!==route.durationSeconds||context.tolls?.status!=='unknown'||!Array.isArray(context.stayQuotes)||context.stayQuotes.length!==plan.stays.length)return false;
+    let subtotal=0;
+    for(let index=0;index<plan.stays.length;index++){
+--- a/tests/roads-stays-comparison.test.mjs
++++ b/tests/roads-stays-comparison.test.mjs
+@@ -113,3 +113,38 @@
+   for(const route of [entry.routes[0],entry.result.routes[0]]){route.legs=[{distanceMeters:100000,durationSeconds:3600},{distanceMeters:100000,durationSeconds:3600},{distanceMeters:200000,durationSeconds:7200}];route.geometry.coordinates.splice(2,0,clone(missing.point.coordinates));}
+   const result=await current.api().compare(current.input);assert.equal(result.plans[0].knownSubtotalCents,10400);assert.equal(result.plans[0].cashCostCents,null);assert.ok(result.plans[0].unknownComponents.includes('stay:night-two'));assert.equal(result.plans[0].budgetStatus,'exceeded');assert.equal(result.budget.status,'exceeded');assert.equal(result.candidateContexts[0].quotedStaysCents,10400);assert.equal(result.candidateContexts[0].budgetStatus,'exceeded');assert.equal(result.recommendedPlanId,null);assert.equal(current.tolls.length,0);assert.equal(current.rates.length,2);
+ });
++
++// The private source owns these exact ordered legs; hotel dates are declared,
++// not a fabricated overnight duration or a promise of supplier availability.
++function datedFixture({eightStops=false}={}) {
++ const f=fixture(1),candidate=f.input.candidates[0],context=candidate.journey.context;
++ context.schedule.departureTime=eightStops?'10:30':'09:00';
++ context.schedule.stops[0].nextDepartureLocal='2026-10-04T09:00';
++ if(eightStops){
++  context.stops=Array.from({length:8},(_,i)=>{const isStay=i===2||i===5,day=i<3?3:i<6?4:5;return {id:'dated-'+i,point:{label:'TEST ONLY dated stop '+i,coordinates:[2.6+i*.2,48-i*.2]},kind:isStay?'stay':'break',reservation:'planned',checkin:isStay?'2026-10-0'+day:null,checkout:isStay?'2026-10-0'+(day+1):null,phone:null,sourceUrl:null,party:isStay?clone(party):null};});
++  context.schedule.stops=context.stops.map(stop=>({stopId:stop.id,breakMinutes:stop.kind==='break'?45:null,nextDepartureLocal:stop.kind==='stay'?stop.checkout+'T10:30':null}));candidate.stays=context.stops.filter(stop=>stop.kind==='stay').map(stop=>({stopId:stop.id,quote:null}));
++ }
++ const entry=[...f.entries.values()][0],points=[entry.request.origin,...context.stops.map(stop=>stop.point),entry.request.destination],legCount=points.length-1;
++ entry.request.waypoints=context.stops.map(stop=>clone(stop.point));entry.result.waypoints=clone(entry.request.waypoints);
++ for(const route of [entry.routes[0],entry.result.routes[0]]){route.legs=Array.from({length:legCount},()=>({distanceMeters:10000,durationSeconds:eightStops?10800:7200}));route.distanceMeters=10000*legCount;route.durationSeconds=route.legs.reduce((sum,leg)=>sum+leg.durationSeconds,0);route.geometry.coordinates=points.map(point=>clone(point.coordinates));}
++ return f;
++}
++test('basic qualified duration includes declared overnight departure and keeps cost and feasibility incomplete',async()=>{
++ const f=datedFixture(),before=clone({input:f.input,entries:[...f.entries]}),result=await f.api().compare(f.input);
++ assert.equal(result.plans[0].elapsedSeconds,26*3600);assert.equal(result.plans[0].drivingSeconds,4*3600);assert.equal(result.quoteExpiresAt,new Date(CLOCK+600000).toISOString());assert.equal(result.plans[0].cashCostCents,null);assert.equal(result.plans[0].constraintsComplete,false);assert.equal(result.energyStatus,'unknown');assert.equal(result.recommendedPlanId,null);assert.deepEqual({input:f.input,entries:[...f.entries]},before);
++ f.input.candidates[0].journey.context.schedule.stops[0].nextDepartureLocal='2026-10-04T11:00';assert.equal((await f.api().compare(f.input)).plans[0].elapsedSeconds,28*3600);
++});
++test('eight exact stops include two fixed overnight departures and six meals rather than driving plus pauses',async()=>{
++ const f=datedFixture({eightStops:true}),result=await f.api().compare(f.input);assert.equal(result.plans[0].elapsedSeconds,210600);assert.equal(result.plans[0].drivingSeconds,97200);assert.notEqual(result.plans[0].elapsedSeconds,97200+6*2700);assert.equal(result.plans[0].constraintsComplete,false);assert.equal(result.plans[0].cashCostCents,null);
++});
++test('basic same-day duration includes break and declared activity without assuming rest or waiting',async()=>{
++ const f=datedFixture(),candidate=f.input.candidates[0],context=candidate.journey.context,stop=context.stops[0];Object.assign(stop,{kind:'break',party:null,checkin:null,checkout:null});candidate.stays=[];context.schedule.stops=[{stopId:stop.id,breakMinutes:30,nextDepartureLocal:null,activitySeconds:600}];
++ context.meals={version:1,meals:[{stopId:stop.id,point:clone(stop.point),intent:{meal:'lunch',localDate:context.departureDate,timeZone:context.schedule.timeZone,start:'12:00',end:'14:00',minimumMinutes:30}}]};const result=await f.api().compare(f.input);assert.equal(result.plans[0].elapsedSeconds,16800);assert.equal(result.plans[0].mealsEligible,false,'a declared outside-window meal stays ineligible; no waiting is invented');assert.equal(f.rates.length,0);
++});
++test('missing, conflicting, DST and privately admitted rounding-boundary clocks remain unknown',async()=>{
++ for(const edit of [c=>c.schedule.departureTime=null,c=>c.schedule.stops[0].nextDepartureLocal=null,c=>c.schedule.stops[0].activitySeconds=null,c=>c.stops[0].checkin='2026-10-02',c=>c.schedule.stops[0].nextDepartureLocal='2026-10-03T08:00',c=>{c.departureDate='2026-10-25';c.schedule.departureTime='02:30';},c=>{c.departureDate='2026-03-29';c.schedule.departureTime='02:30';},c=>{c.stops[0].kind='break';c.stops[0].checkin=null;c.stops[0].checkout=null;c.stops[0].party=null;c.schedule.stops[0].nextDepartureLocal=null;}]){
++  const f=datedFixture(),candidate=f.input.candidates[0];edit(candidate.journey.context);if(candidate.journey.context.stops[0].kind==='break')candidate.stays=[];
++  const result=await f.api().compare(f.input);assert.equal(result.plans[0].elapsedSeconds,null);
++ }
++ const f=datedFixture();for(const route of [[...f.entries.values()][0].routes[0],[...f.entries.values()][0].result.routes[0]])route.durationSeconds+=3;const result=await f.api().compare(f.input);assert.equal(result.plans[0].elapsedSeconds,null,'two legs accept discrepancy three privately, but dated schedule remains unqualified');
++});
+--- a/tests/itinerary-comparison-ui.test.mjs
++++ b/tests/itinerary-comparison-ui.test.mjs
+@@ -388,3 +388,20 @@
+   state.online=false;assert.equal(ui.applyPreparedPlan(plan),false);assert.equal(state.applied,null);state.online=true;state.at=now+600000;assert.equal(ui.applyPreparedPlan(plan),false);assert.equal(state.applied,null);assert.equal(state.calls.length,0);
+  });
+ });
++
++function qualifiedBasicCurrent(){const value=budgetCurrent(20000,{basic:true});value.snapshot.result.routes[0].legs=[{distanceMeters:100000,durationSeconds:3600},{distanceMeters:100000,durationSeconds:3600}];return value;}
++test('basic response replays qualified dated duration and rejects forged amount or a complete clock called unknown',()=>{
++ const value=qualifiedBasicCurrent(),plan=capture(value),reply=basicBudgetResponse(plan);reply.plans[0].elapsedSeconds=90000;assert.equal(itineraryComparisonResponseCurrent(reply,[plan],{now}),true);
++ for(const amount of [null,7200,90001,-1,0.5,'90000',Infinity,367*86400]){const bad=structuredClone(reply);bad.plans[0].elapsedSeconds=amount;assert.equal(itineraryComparisonResponseCurrent(bad,[plan],{now}),false);}
++ const later=qualifiedBasicCurrent();later.schedule.stops[0].nextDepartureLocal='2026-10-03T11:00';const laterPlan=capture(later),laterReply=basicBudgetResponse(laterPlan);laterReply.plans[0].elapsedSeconds=97200;assert.equal(itineraryComparisonResponseCurrent(laterReply,[laterPlan],{now}),true);assert.equal(itineraryComparisonResponseCurrent(reply,[laterPlan],{now}),false);
++ for(const edit of [r=>r.candidateContexts[0].departureDate='2026-10-03',r=>r.candidateContexts[0].schedule.departureTime='10:00',r=>r.candidateContexts[0].roads[0].id='changed',r=>r.quoteExpiresAt=iso(900001)]){const bad=structuredClone(reply);edit(bad);assert.equal(itineraryComparisonResponseCurrent(bad,[plan],{now}),false);}assert.equal(itineraryComparisonResponseCurrent(reply,[plan],{now:now+900000}),false);
++});
++test('basic duration remains null when timing is missing, conflicting or source leg assessment is unqualified',()=>{
++ for(const edit of [v=>v.schedule.departureTime=null,v=>v.schedule.stops[0].nextDepartureLocal=null,v=>v.schedule.stops[0].activitySeconds=null,v=>v.snapshot.result.routes[0].durationSeconds+=3,v=>{v.schedule.stops[0].nextDepartureLocal='2026-10-02T08:00';}]){const value=qualifiedBasicCurrent();edit(value);const plan=capture(value),reply=basicBudgetResponse(plan);assert.equal(itineraryComparisonResponseCurrent(reply,[plan],{now}),true);reply.plans[0].elapsedSeconds=90000;assert.equal(itineraryComparisonResponseCurrent(reply,[plan],{now}),false);}
++});
++
++test('basic duration cannot bless a restore snapshot or schedule detached from its canonical request context',()=>{
++ const plan=capture(qualifiedBasicCurrent());
++ for(const edit of [p=>p.schedule.stops[0].nextDepartureLocal='2026-10-03T11:00',p=>p.snapshot.stops[0].checkin='2026-10-01']){const detached=structuredClone(plan);edit(detached);const reply=basicBudgetResponse(plan);reply.plans[0].elapsedSeconds=detached.schedule.stops[0].nextDepartureLocal.endsWith('11:00')?97200:null;assert.equal(itineraryComparisonResponseCurrent(reply,[detached],{now}),false);}
++ const changed=structuredClone(plan);changed.snapshot.result.routes[0].legs[1].durationSeconds++;const reply=basicBudgetResponse(plan);reply.plans[0].elapsedSeconds=90000;assert.equal(itineraryComparisonResponseCurrent(reply,[changed],{now}),false);
++});
+--- a/tests/easy-trip-drafts.test.mjs
++++ b/tests/easy-trip-drafts.test.mjs
+@@ -135,7 +135,7 @@
+ }
+ test('actual private basic assessment is conservatively bound to discovery lifetime before full response validation',async()=>{
+  const {value,drafts,raw}=await assessmentFixture(),before=clone({drafts,raw});
+- assert.ok(Date.parse(raw.quoteExpiresAt)>drafts.expiry);assert.equal(itineraryComparisonResponseCurrent(raw,drafts.plans,{now:value.clock}),false);
++ assert.ok(raw.plans.every(plan=>Number.isSafeInteger(plan.elapsedSeconds)&&plan.elapsedSeconds>plan.drivingSeconds));assert.ok(Date.parse(raw.quoteExpiresAt)>drafts.expiry);assert.equal(itineraryComparisonResponseCurrent(raw,drafts.plans,{now:value.clock}),false);
+  const bound=bindEasyTripAssessment(raw,drafts,{now:value.clock});assert.equal(bound.expiry,drafts.expiry);assert.equal(bound.assessment.quoteExpiresAt,iso(drafts.expiry));assert.equal(itineraryComparisonResponseCurrent(bound.assessment,drafts.plans,{now:value.clock}),true);assert.ok(Object.isFrozen(bound)&&Object.isFrozen(bound.assessment.plans));assert.deepEqual({drafts,raw},before);
+  const shorter=clone(raw);shorter.quoteExpiresAt=iso(value.clock+500);const conservative=bindEasyTripAssessment(shorter,drafts,{now:value.clock});assert.equal(conservative.expiry,value.clock+500);
+ });
+@@ -170,7 +170,7 @@
+ }
+ test('actual private basic comparison validates scheduled quotes and meals on each side of the retained night',async()=>{
+  const value=await fixture({stayCount:1,selectedStay:true,hours:8}),drafts=await prepareEasyTripDrafts(value.input,value.prepared,value.deps),raw=await assessDrafts(value,drafts,{hotel:true}),bound=bindEasyTripAssessment(raw,drafts,{now:value.clock});
+- assert.equal(bound.expiry,CLOCK+300000);assert.ok(bound.assessment.plans.every(plan=>plan.mealsEligible));assert.ok(bound.assessment.candidateContexts.every(row=>row.stayQuotes[0].status==='ready'&&row.stayQuotes[0].priceCents===9000));assert.equal(itineraryComparisonResponseCurrent(bound.assessment,drafts.plans,{now:value.clock}),true);
++ assert.equal(bound.expiry,CLOCK+300000);assert.ok(bound.assessment.plans.every(plan=>Number.isSafeInteger(plan.elapsedSeconds)&&plan.elapsedSeconds>24*3600));assert.ok(bound.assessment.plans.every(plan=>plan.mealsEligible));assert.ok(bound.assessment.candidateContexts.every(row=>row.stayQuotes[0].status==='ready'&&row.stayQuotes[0].priceCents===9000));assert.equal(itineraryComparisonResponseCurrent(bound.assessment,drafts.plans,{now:value.clock}),true);
+ });
+ test('two retained stays outside empty/sparse source anchors remain mandatory even with unknown lodging prices',async()=>{
+  for(const anchors of [false,true]){
+--- a/tests/easy-hotel-drafts.test.mjs
++++ b/tests/easy-hotel-drafts.test.mjs
+@@ -206,7 +206,7 @@
+  const before=clone({input:value.input,prepared:value.prepared}),batch=await prepareEasyHotelDrafts(value.input,value.prepared,value.deps);assert.equal(batch.plans.length,1);assert.equal(batch.mealQueryCount,6);assert.equal(batch.mealCallLimit,18);assert.equal(batch.mealWindowLimit,6);assert.equal(value.routeCalls,2);assert.deepEqual(batch.hotelPoolCounts.map(row=>row.offerCount),[1,1]);assert.deepEqual({input:value.input,prepared:value.prepared},before);
+  const plan=batch.plans[0];assert.equal(plan.snapshot.stops.length,8);assert.deepEqual(plan.snapshot.meals.meals.map(row=>[row.intent.localDate,row.intent.meal]),['2026-10-03','2026-10-04','2026-10-05'].flatMap(date=>[[date,'lunch'],[date,'dinner']]));assert.deepEqual(plan.snapshot.stops.map(row=>row.kind),['break','break','stay','break','break','stay','break','break']);assert.deepEqual(retainPreparedItineraries([],batch.plans,{hotelRecords:value.prepared.stays.records,now:value.clock}),batch.plans);
+  assert.equal(value.providerQueries.length,18);assert.ok(value.providerQueries.every(row=>row.status==='ready'));assert.equal(value.providerLanes.requests,value.providerQueries.filter(row=>!row.fromCache).length);assert.ok(value.providerLanes.requests<=18);assert.equal(value.providerLanes.requests+value.providerQueries.filter(row=>row.fromCache).length,18);assert.ok(value.providerLanes.requests<=40);assert.ok(value.providerLanes.bytes<=5_000_000);t.diagnostic(JSON.stringify({corridors:value.queryCalls,sampledFeeds:value.providerQueries.length,upstreamDispatches:value.providerLanes.requests,sourceCacheHits:value.providerQueries.filter(row=>row.fromCache).length,reservedBytes:value.providerLanes.bytes,requestLimit:40,byteLimit:5_000_000}));
+- const raw=await value.api.itineraryComparison(itineraryComparisonRequest(batch.plans,{now:value.clock})),bound=bindEasyTripAssessment(raw,batch,{now:value.clock});assert.equal(raw.mode,'roads-stays');assert.equal(raw.plans.length,1);assert.equal(raw.plans[0].mealsEligible,true);assert.equal(raw.plans[0].mealTiming.rows.length,6);assert.equal(raw.plans[0].cashCostCents,null);assert.equal(raw.recommendedPlanId,null);assert.ok(raw.candidateContexts[0].stayQuotes.every(stay=>stay.status==='ready'));assert.ok(itineraryComparisonResponseCurrent(bound.assessment,batch.plans,{now:value.clock}));
++ const raw=await value.api.itineraryComparison(itineraryComparisonRequest(batch.plans,{now:value.clock})),bound=bindEasyTripAssessment(raw,batch,{now:value.clock});assert.equal(raw.mode,'roads-stays');assert.equal(raw.plans.length,1);assert.equal(raw.plans[0].elapsedSeconds,210600);assert.equal(raw.plans[0].mealsEligible,true);assert.equal(raw.plans[0].mealTiming.rows.length,6);assert.equal(raw.plans[0].cashCostCents,null);assert.equal(raw.recommendedPlanId,null);assert.ok(raw.candidateContexts[0].stayQuotes.every(stay=>stay.status==='ready'));assert.ok(itineraryComparisonResponseCurrent(bound.assessment,batch.plans,{now:value.clock}));
+  const saved=Object.getOwnPropertyDescriptor(globalThis,'HTMLElement');globalThis.HTMLElement=class{};const container={hidden:false,innerHTML:'',classList:{add(){}},dataset:{},contains:()=>false,querySelector:()=>null,querySelectorAll:()=>[],addEventListener(){},removeEventListener(){},replaceChildren(){}};let live=value.input.current,controller;
+  try{controller=createItineraryComparison({container,getLanguage:()=> 'en',getCurrentPlan:()=>live,onApplyPlan:next=>{live=clone(next);return true;}});for(const record of value.prepared.stays.records)controller.setHotelQuotes(record.result,record.query);assert.equal(controller.applyPreparedPlan(plan),true);assert.equal(live.snapshot.stops.length,8);assert.equal(live.snapshot.meals.meals.length,6);assert.deepEqual(live.snapshot.stops,plan.snapshot.stops);}finally{controller?.destroy();if(saved)Object.defineProperty(globalThis,'HTMLElement',saved);else delete globalThis.HTMLElement;}
+  // Basic assessment checks road meals and private stay tickets; continuous-driving/energy feasibility remains unassessed.

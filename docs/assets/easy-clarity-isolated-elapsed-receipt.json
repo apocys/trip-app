@@ -1,0 +1,100 @@
+{
+  "status": "isolated-candidate-passed-not-integrated",
+  "sourceRoot": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/easy-clarity-next/elapsed-candidate",
+  "parentRoot": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app",
+  "parentRevisionAtTransfer": "10aab7b23e0431debcbff782072b96daa61edabf",
+  "files": [
+    {
+      "path": "server/itinerary-comparison.mjs",
+      "parentBeforeSha256": "3bdc0e801948093f63965c6568066e2730a3940f53213bd657483ee02a93b0fe",
+      "candidateSha256": "df99fb919a55e8b1dfb730f5f039d7fdf5cfbd122e2148dcf527fa328b156b0f"
+    },
+    {
+      "path": "public/itinerary-comparison-ui.mjs",
+      "parentBeforeSha256": "2772b696e0b489683458d41d30a2f82df20894964776278b627d361d8de77058",
+      "candidateSha256": "096c420067a18cf5e962e15cc9c4b104728d925d87baecf83f3d312a9548a621"
+    },
+    {
+      "path": "tests/roads-stays-comparison.test.mjs",
+      "parentBeforeSha256": "0d27a49bceb9d24f2e607f2e106f0f305e5b5c496ae46c6088540dddf237e806",
+      "candidateSha256": "8924fb08f02e79f16e7d5c6e17cf8ceb8aab75cc0726713b56ce186e03dc4a25"
+    },
+    {
+      "path": "tests/itinerary-comparison-ui.test.mjs",
+      "parentBeforeSha256": "6b07d7a7210245bc8e76505d3fcda44741ddb4e22c5e5b5953a74098aeda1709",
+      "candidateSha256": "38af54285672a3d6e6796b0eb19013f67b911734c39fd17843600d421b8ee4ca"
+    },
+    {
+      "path": "tests/easy-trip-drafts.test.mjs",
+      "parentBeforeSha256": "1c490c373b78244fa1cba9a7277d9610191ea47edc38b3bd614ae199915fc182",
+      "candidateSha256": "d5848003dac2aff14386b2d982082a1aec5f708b0f7a5be076471c03ea5c2eff"
+    },
+    {
+      "path": "tests/easy-hotel-drafts.test.mjs",
+      "parentBeforeSha256": "c3c6fe9cdedf1f8714c170aeb9143db2fc46b76df02f7998d1dc763a526aa458",
+      "candidateSha256": "f9bf9ad5cc4e0d488975c52c599b3529beed5238b94845d33bc2aeb08bf298e0"
+    }
+  ],
+  "meaningfulRed": {
+    "durationAndBinding": {
+      "log": "red-final.log",
+      "tests": 128,
+      "pass": 121,
+      "fail": 7
+    },
+    "canonicalSnapshotReplay": {
+      "log": "canonical-red.log",
+      "tests": 1,
+      "pass": 0,
+      "fail": 1
+    }
+  },
+  "verification": {
+    "focused": {
+      "log": "green-final.log",
+      "tests": 129,
+      "pass": 129,
+      "fail": 0
+    },
+    "allNode": {
+      "log": "related-final.log",
+      "tests": 2794,
+      "pass": 2794,
+      "fail": 0
+    },
+    "typecheck": {
+      "log": "typecheck-final.log",
+      "exitCode": 0,
+      "projects": [
+        "jsconfig.json",
+        "jsconfig.sw.json"
+      ]
+    },
+    "sixOwnedSyntaxChecks": {
+      "log": "syntax.log",
+      "exitCode": 0
+    },
+    "patchAppliesToCurrentParent": true,
+    "lint": {
+      "log": "lint.log",
+      "exitCode": 1,
+      "reason": "Expected public shell manifest mismatch from owned public code change; parent owns shell refresh and final release gate. No manifest, service worker or labels modified in candidate."
+    }
+  },
+  "transferPatch": "transfer.patch",
+  "transferPatchSha256": "a72ce59feea7e9b2a7d62f202910ff87dc90817e5f7a57d471224e997939d0f7",
+  "invariants": [
+    "Exact source-private ordered road and canonical schedule replay; issue-free estimated safe integer from 0 through 366 days only.",
+    "Dated two-night/six-meal fixture is 210600 seconds, 97200 driving; not driving plus pauses.",
+    "Same-day break and activity are included; outside-window meal remains ineligible without invented waiting.",
+    "Missing date/departure/break/activity/hotel next departure, date conflicts, invalid or ambiguous DST remain null.",
+    "Privately accepted duration versus summed-leg discrepancy legCount+1 remains unqualified/null.",
+    "Cash/energy feasibility and constraintsComplete remain unknown/false; no source ticket, quote expiry, clocks, allowances or booking/Apply rules renewed.",
+    "Advanced fuel and EV duration engines unchanged."
+  ],
+  "notTested": [
+    "Final parent integration and refreshed shell manifest.",
+    "Served EN390/FR320 planned-duration labels/disclosures or screenshots; root owns this stage.",
+    "Hosted provider or signed device production acceptance."
+  ]
+}

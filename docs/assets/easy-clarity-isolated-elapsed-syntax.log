@@ -1,0 +1,6 @@
+server/itinerary-comparison.mjs syntax passed
+public/itinerary-comparison-ui.mjs syntax passed
+tests/roads-stays-comparison.test.mjs syntax passed
+tests/itinerary-comparison-ui.test.mjs syntax passed
+tests/easy-trip-drafts.test.mjs syntax passed
+tests/easy-hotel-drafts.test.mjs syntax passed

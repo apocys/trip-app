@@ -1,0 +1,14 @@
+{
+  "score": 83,
+  "verdict": "revise",
+  "category_match": true,
+  "differences": [
+    "The busy modal keeps the Milo palette, typography and icons, but three stacked actions compete and hide more of the form.",
+    "The energy choice says Fuel while a separate inclusion toggle controls whether a refill is planned."
+  ],
+  "suggestions": [
+    "Make the corrective action the sole green primary action; retain manual exploration as secondary.",
+    "Name station discovery and trip energy inclusion explicitly with concise EN/FR labels."
+  ],
+  "reasoning": "Compared with the accepted Milo modal, identity is consistent but the action hierarchy and energy scope do not support a clear next step."
+}

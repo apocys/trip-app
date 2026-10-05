@@ -1,0 +1,46 @@
+{
+  "status": "pass",
+  "scope": "Only saved-meal-policy served helper correction; actual visible primary Review retains all prior obligations. Synthetic suppliers, no authentic/native/deployment acceptance.",
+  "ownedPath": "scripts/saved-meal-policy-browser-check.mjs",
+  "beforeSha256": "cebc3c4775fdfb80ce205d280170a63f1e1c33044948b40f56735e832ebf9135",
+  "afterSha256": "a6aee0e8da627ab22b456a5d3f95a13fff99935bfe47041fb838555b8f14ada2",
+  "servedChecks": 24,
+  "mobileVisibilityCases": 8,
+  "routingReopens": 17,
+  "gpsCalls": 0,
+  "runtimeErrors": [],
+  "sourceHashesFrozen": true,
+  "reportSha256": "0260a15f5b973dff03cec35b89bd2423901af22c29d3c5b212cec53aeb302ccb",
+  "logSha256": "c0a49fd595fcf71e3efdcdd62297694d8ef8747c5f0247e9a87b48f534061a02",
+  "diffSha256": "f850fd8ece584e8f8e54208b84bd9d01c2e675bc7610efc08963aca6f74163c1",
+  "exitCode": 0,
+  "syntaxExitCode": 0,
+  "diffCheckExitCode": 0,
+  "toolchain": {
+    "nodePath": "/Users/apocys/.SentinelOS/node/bin/node",
+    "node": "22.23.1",
+    "playwrightModule": "/Users/apocys/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs"
+  },
+  "preservedFailure": {
+    "gate": "work/release-gates/full-akjypI/release-verification.json",
+    "log": "work/release-gates/full-akjypI/browser-saved-meal-policy.log",
+    "report": "work/release-gates/full-akjypI/browser-saved-meal-policy/saved-meal-policy-failure.json",
+    "logSha256": "46571700f05e7fe87b1fc6534e06111943d6ebbf37e88c74fb2ce256d5961ac7",
+    "reportSha256": "c0b8081e278ae30f4d019f85c3d274814ac68f1cc8fd361056391778769f32f9"
+  },
+  "readOnlyAudit": {
+    "mandatorySuites": 26,
+    "remainingLikelyStaleAssertions": [],
+    "details": [
+      "road-history-integrity and installed-repair have no source review/generate or old traffic assertions.",
+      "next-stop-context supplies missing overnight declarations before Generate; actual unknown-metadata traffic assertion matches updated model.",
+      "planner-capacity uses data-source-fix for generation retries and preserves declared values/counters.",
+      "meal-batch and meal-recovery explicitly check single primary correction, hidden duplicate Generate/timing and original clocks.",
+      "source preparation post-result inputs review remains visible; missing departure case only counts this element."
+    ],
+    "optionalFollowups": [
+      "Optional trip-meal-preparation-browser-check.mjs:66 clicks now-hidden inputs Review; outside mandatory26 manifest.",
+      "next-stop-context-browser-check.mjs:58 evidence description says no-live-traffic while actual assertion correctly says traffic unconfirmed; copy-only follow-up."
+    ]
+  }
+}

@@ -1,0 +1,1424 @@
+TAP version 13
+# Subtest: generation capacity retains editable refill declarations for explicit retry · en
+not ok 1 - generation capacity retains editable refill declarations for explicit retry · en
+  ---
+  duration_ms: 55.368667
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:79:35'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:86:9)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: generation capacity retains editable refill declarations for explicit retry · fr
+not ok 2 - generation capacity retains editable refill declarations for explicit retry · fr
+  ---
+  duration_ms: 23.913
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:79:35'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:86:9)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: rate cooldown retains refill declarations and permits only deliberate retry · en
+not ok 3 - rate cooldown retains refill declarations and permits only deliberate retry · en
+  ---
+  duration_ms: 20.988125
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:89:35'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:99:9)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: rate cooldown retains refill declarations and permits only deliberate retry · fr
+not ok 4 - rate cooldown retains refill declarations and permits only deliberate retry · fr
+  ---
+  duration_ms: 18.200291
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:89:35'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:99:9)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: fresh Easy refill fuel-service  blocks source work
+ok 5 - fresh Easy refill fuel-service  blocks source work
+  ---
+  duration_ms: 8.406958
+  type: 'test'
+  ...
+# Subtest: fresh Easy refill fuel-service 61 blocks source work
+ok 6 - fresh Easy refill fuel-service 61 blocks source work
+  ---
+  duration_ms: 7.942875
+  type: 'test'
+  ...
+# Subtest: fresh Easy refill fuel-break 1441 blocks source work
+ok 7 - fresh Easy refill fuel-break 1441 blocks source work
+  ---
+  duration_ms: 7.788
+  type: 'test'
+  ...
+# Subtest: fresh Easy refill fuel-fee not a price blocks source work
+ok 8 - fresh Easy refill fuel-fee not a price blocks source work
+  ---
+  duration_ms: 8.172709
+  type: 'test'
+  ...
+# Subtest: fresh Easy refill fuel-compatible false blocks source work
+ok 9 - fresh Easy refill fuel-compatible false blocks source work
+  ---
+  duration_ms: 8.979167
+  type: 'test'
+  ...
+# Subtest: fresh Easy refill declaration is explicit while ordinary source search stays unchanged
+ok 10 - fresh Easy refill declaration is explicit while ordinary source search stays unchanged
+  ---
+  duration_ms: 22.601292
+  type: 'test'
+  ...
+# Subtest: valid registered corridor prepares options without selecting or rewriting detailed trip declarations
+ok 11 - valid registered corridor prepares options without selecting or rewriting detailed trip declarations
+  ---
+  duration_ms: 2.117791
+  type: 'test'
+  ...
+# Subtest: completed ticket expiry keeps pure input correction reachable without restoring source authority
+ok 12 - completed ticket expiry keeps pure input correction reachable without restoring source authority
+  ---
+  duration_ms: 2.051417
+  type: 'test'
+  ...
+# Subtest: trip input changed during a held request prevents publication
+ok 13 - trip input changed during a held request prevents publication
+  ---
+  duration_ms: 1.507084
+  type: 'test'
+  ...
+# Subtest: raw collector guard changed during a held request prevents publication
+ok 14 - raw collector guard changed during a held request prevents publication
+  ---
+  duration_ms: 1.269708
+  type: 'test'
+  ...
+# Subtest: cancel aborts held request and prevents any late publication or reopening
+ok 15 - cancel aborts held request and prevents any late publication or reopening
+  ---
+  duration_ms: 1.118625
+  type: 'test'
+  ...
+# Subtest: host preflight rejection never advertises a successful source batch
+ok 16 - host preflight rejection never advertises a successful source batch
+  ---
+  duration_ms: 1.823709
+  type: 'test'
+  ...
+# Subtest: deadline crossing during synchronous host publication cannot leave ready result cards
+ok 17 - deadline crossing during synchronous host publication cannot leave ready result cards
+  ---
+  duration_ms: 1.55375
+  type: 'test'
+  ...
+# Subtest: reported rows without price authority review read-only fuel discovery
+ok 18 - reported rows without price authority review read-only fuel discovery
+  ---
+  duration_ms: 1.599917
+  type: 'test'
+  ...
+# Subtest: unsupported declared fuel cannot trigger a source batch even if its disabled control is altered
+ok 19 - unsupported declared fuel cannot trigger a source batch even if its disabled control is altered
+  ---
+  duration_ms: 0.68625
+  type: 'test'
+  ...
+# Subtest: lost previous energy choices stay explicit and never advertise kept current sources
+ok 20 - lost previous energy choices stay explicit and never advertise kept current sources
+  ---
+  duration_ms: 0.582584
+  type: 'test'
+  ...
+# Subtest: closing expired sources restores an enabled route action when the original entry is disabled
+ok 21 - closing expired sources restores an enabled route action when the original entry is disabled
+  ---
+  duration_ms: 0.91625
+  type: 'test'
+  ...
+# Subtest: missing meal departure time opens actual timing review without any discovery request
+ok 22 - missing meal departure time opens actual timing review without any discovery request
+  ---
+  duration_ms: 1.088958
+  type: 'test'
+  ...
+# Subtest: skip preferences do not offer or infer an unnecessary restaurant search
+ok 23 - skip preferences do not offer or infer an unnecessary restaurant search
+  ---
+  duration_ms: 0.816334
+  type: 'test'
+  ...
+# Subtest: explicit same-day generation accepts unchanged draft without supplier requests or automatic Apply
+ok 24 - explicit same-day generation accepts unchanged draft without supplier requests or automatic Apply
+  ---
+  duration_ms: 5.890833
+  type: 'test'
+  ...
+# Subtest: meal draft Apply needs its own explicit location and opening-hours acknowledgement
+ok 25 - meal draft Apply needs its own explicit location and opening-hours acknowledgement
+  ---
+  duration_ms: 4.98075
+  type: 'test'
+  ...
+# Subtest: held draft generation cannot publish or Apply after close
+ok 26 - held draft generation cannot publish or Apply after close
+  ---
+  duration_ms: 4.065125
+  type: 'test'
+  ...
+# Subtest: held draft generation cannot publish or Apply after offline
+ok 27 - held draft generation cannot publish or Apply after offline
+  ---
+  duration_ms: 3.768458
+  type: 'test'
+  ...
+# Subtest: held draft generation cannot publish or Apply after trip changed
+ok 28 - held draft generation cannot publish or Apply after trip changed
+  ---
+  duration_ms: 4.392209
+  type: 'test'
+  ...
+# Subtest: held draft generation cannot publish or Apply after raw source changed
+ok 29 - held draft generation cannot publish or Apply after raw source changed
+  ---
+  duration_ms: 3.843333
+  type: 'test'
+  ...
+# Subtest: held draft generation cannot publish or Apply after source expired
+ok 30 - held draft generation cannot publish or Apply after source expired
+  ---
+  duration_ms: 3.65575
+  type: 'test'
+  ...
+# Subtest: source publication is rebased before generation and later source changes still revoke drafts
+ok 31 - source publication is rebased before generation and later source changes still revoke drafts
+  ---
+  duration_ms: 4.879417
+  type: 'test'
+  ...
+# Subtest: each candidate needs its own acknowledgement and changing a check preserves focus
+ok 32 - each candidate needs its own acknowledgement and changing a check preserves focus
+  ---
+  duration_ms: 4.135583
+  type: 'test'
+  ...
+# Subtest: draft acknowledgement and language redraw preserve review scroll but reopening starts at the top
+ok 33 - draft acknowledgement and language redraw preserve review scroll but reopening starts at the top
+  ---
+  duration_ms: 5.295875
+  type: 'test'
+  ...
+# Subtest: meal timing blocks Apply even after explicit review
+ok 34 - meal timing blocks Apply even after explicit review
+  ---
+  duration_ms: 3.857833
+  type: 'test'
+  ...
+# Subtest: exceeded budget blocks Apply even after explicit review
+ok 35 - exceeded budget blocks Apply even after explicit review
+  ---
+  duration_ms: 3.905708
+  type: 'test'
+  ...
+# Subtest: bundle expiry is checked on Apply without relying on timers
+ok 36 - bundle expiry is checked on Apply without relying on timers
+  ---
+  duration_ms: 3.612875
+  type: 'test'
+  ...
+# Subtest: refused Apply leaves reviewed choices open and does not report success
+ok 37 - refused Apply leaves reviewed choices open and does not report success
+  ---
+  duration_ms: 3.6275
+  type: 'test'
+  ...
+# Subtest: missing meal timing blocks forged Easy submit before source work
+ok 38 - missing meal timing blocks forged Easy submit before source work
+  ---
+  duration_ms: 4.08175
+  type: 'test'
+  ...
+# Subtest: unchecking an unmet suggested meal blocks generation before any source query
+ok 39 - unchecking an unmet suggested meal blocks generation before any source query
+  ---
+  duration_ms: 55.085708
+  type: 'test'
+  ...
+# Subtest: fulfilled mandatory meal remains intact and generates without a restaurant lookup
+ok 40 - fulfilled mandatory meal remains intact and generates without a restaurant lookup
+  ---
+  duration_ms: 9.639958
+  type: 'test'
+  ...
+# Subtest: advanced mode does not expose Easy generation
+ok 41 - advanced mode does not expose Easy generation
+  ---
+  duration_ms: 1.127709
+  type: 'test'
+  ...
+# Subtest: chosen scheduled stay permits Easy generation and preserves reservation and contacts on Apply
+ok 42 - chosen scheduled stay permits Easy generation and preserves reservation and contacts on Apply
+  ---
+  duration_ms: 16.967084
+  type: 'test'
+  ...
+# Subtest: chosen stay with no remaining source anchors still permits complete scheduled drafts
+ok 43 - chosen stay with no remaining source anchors still permits complete scheduled drafts
+  ---
+  duration_ms: 8.8285
+  type: 'test'
+  ...
+# Subtest: Easy stay and meal reviews use their retained points without Google matching or supplier calls
+ok 44 - Easy stay and meal reviews use their retained points without Google matching or supplier calls
+  ---
+  duration_ms: 28.859916
+  type: 'test'
+  ...
+# Subtest: missing overnight departure withholds Easy before providers even without meal preferences
+ok 45 - missing overnight departure withholds Easy before providers even without meal preferences
+  ---
+  duration_ms: 5.628792
+  type: 'test'
+  ...
+# Subtest: checkout conflict withholds Easy before providers even without meal preferences
+ok 46 - checkout conflict withholds Easy before providers even without meal preferences
+  ---
+  duration_ms: 14.84225
+  type: 'test'
+  ...
+# Subtest: unknown break duration withholds Easy before providers even without meal preferences
+ok 47 - unknown break duration withholds Easy before providers even without meal preferences
+  ---
+  duration_ms: 5.640958
+  type: 'test'
+  ...
+# Subtest: unknown departure withholds Easy before providers even without meal preferences
+ok 48 - unknown departure withholds Easy before providers even without meal preferences
+  ---
+  duration_ms: 4.633333
+  type: 'test'
+  ...
+# Subtest: invalid or ambiguous DST stay departure cannot consume source calls
+ok 49 - invalid or ambiguous DST stay departure cannot consume source calls
+  ---
+  duration_ms: 21.169333
+  type: 'test'
+  ...
+# Subtest: invalid or ambiguous DST stay departure cannot consume source calls
+ok 50 - invalid or ambiguous DST stay departure cannot consume source calls
+  ---
+  duration_ms: 17.005459
+  type: 'test'
+  ...
+# Subtest: more than two retained stays keeps Easy outside its bounded scope
+ok 51 - more than two retained stays keeps Easy outside its bounded scope
+  ---
+  duration_ms: 2.827708
+  type: 'test'
+  ...
+# Subtest: uncovered source night keeps manual hotel preparation while Easy requires explicit inputs
+ok 52 - uncovered source night keeps manual hotel preparation while Easy requires explicit inputs
+  ---
+  duration_ms: 1.930666
+  type: 'test'
+  ...
+# Subtest: scheduled meal draft shows its dated intent and scoped EN/FR labels
+ok 53 - scheduled meal draft shows its dated intent and scoped EN/FR labels
+  ---
+  duration_ms: 9.738417
+  type: 'test'
+  ...
+# Subtest: stay price uses only its matching assessment ready evidence
+ok 54 - stay price uses only its matching assessment ready evidence
+  ---
+  duration_ms: 9.410958
+  type: 'test'
+  ...
+# Subtest: stay price uses only its matching assessment unknown evidence
+ok 55 - stay price uses only its matching assessment unknown evidence
+  ---
+  duration_ms: 8.9715
+  type: 'test'
+  ...
+# Subtest: stay price uses only its matching assessment foreign candidate evidence
+ok 56 - stay price uses only its matching assessment foreign candidate evidence
+  ---
+  duration_ms: 8.478709
+  type: 'test'
+  ...
+# Subtest: bundle scope must match whether the captured trip has scheduled stays
+ok 57 - bundle scope must match whether the captured trip has scheduled stays
+  ---
+  duration_ms: 7.703458
+  type: 'test'
+  ...
+# Subtest: bundle scope must match whether the captured trip has scheduled stays
+ok 58 - bundle scope must match whether the captured trip has scheduled stays
+  ---
+  duration_ms: 3.124875
+  type: 'test'
+  ...
+# Subtest: invalid or unmatched bundle cannot render an applicable draft
+ok 59 - invalid or unmatched bundle cannot render an applicable draft
+  ---
+  duration_ms: 3.290417
+  type: 'test'
+  ...
+# Subtest: invalid or unmatched bundle cannot render an applicable draft
+ok 60 - invalid or unmatched bundle cannot render an applicable draft
+  ---
+  duration_ms: 3.896334
+  type: 'test'
+  ...
+# Subtest: invalid or unmatched bundle cannot render an applicable draft
+ok 61 - invalid or unmatched bundle cannot render an applicable draft
+  ---
+  duration_ms: 3.169916
+  type: 'test'
+  ...
+# Subtest: invalid or unmatched bundle cannot render an applicable draft
+ok 62 - invalid or unmatched bundle cannot render an applicable draft
+  ---
+  duration_ms: 3.18375
+  type: 'test'
+  ...
+# Subtest: fresh hotel 1 nights require explicit clocks and defer original meal searches
+ok 63 - fresh hotel 1 nights require explicit clocks and defer original meal searches
+  ---
+  duration_ms: 28.028584
+  type: 'test'
+  ...
+# Subtest: fresh hotel 2 nights require explicit clocks and defer original meal searches
+ok 64 - fresh hotel 2 nights require explicit clocks and defer original meal searches
+  ---
+  duration_ms: 35.392958
+  type: 'test'
+  ...
+# Subtest: fresh hotel stays inclusion is required before any supplier
+ok 65 - fresh hotel stays inclusion is required before any supplier
+  ---
+  duration_ms: 12.912209
+  type: 'test'
+  ...
+# Subtest: fresh hotel meals inclusion is required before any supplier
+ok 66 - fresh hotel meals inclusion is required before any supplier
+  ---
+  duration_ms: 13.112792
+  type: 'test'
+  ...
+# Subtest: ordinary hotel Find options does not require Easy next departure clocks or meal input
+ok 67 - ordinary hotel Find options does not require Easy next departure clocks or meal input
+  ---
+  duration_ms: 10.378083
+  type: 'test'
+  ...
+# Subtest: fresh hotel Generate with missing meal input cannot query hotels
+ok 68 - fresh hotel Generate with missing meal input cannot query hotels
+  ---
+  duration_ms: 5.626334
+  type: 'test'
+  ...
+# Subtest: editing a fresh hotel clock during its held supplier call discards all work
+ok 69 - editing a fresh hotel clock during its held supplier call discards all work
+  ---
+  duration_ms: 22.249958
+  type: 'test'
+  ...
+# Subtest: fresh hotel partial coverage remains explicit and cannot select or Apply automatically
+ok 70 - fresh hotel partial coverage remains explicit and cannot select or Apply automatically
+  ---
+  duration_ms: 27.814125
+  type: 'test'
+  ...
+# Subtest: fresh hotel original departure blocks supplier work
+ok 71 - fresh hotel original departure blocks supplier work
+  ---
+  duration_ms: 5.965042
+  type: 'test'
+  ...
+# Subtest: fresh hotel original break blocks supplier work
+ok 72 - fresh hotel original break blocks supplier work
+  ---
+  duration_ms: 5.660041
+  type: 'test'
+  ...
+# Subtest: fresh hotel invalid meal preferences blocks supplier work
+ok 73 - fresh hotel invalid meal preferences blocks supplier work
+  ---
+  duration_ms: 7.272041
+  type: 'test'
+  ...
+# Subtest: fresh hotel detached meal timetable blocks supplier work
+ok 74 - fresh hotel detached meal timetable blocks supplier work
+  ---
+  duration_ms: 15.776208
+  type: 'test'
+  ...
+# Subtest: fresh hotel invalid radius blocks supplier work
+ok 75 - fresh hotel invalid radius blocks supplier work
+  ---
+  duration_ms: 6.348625
+  type: 'test'
+  ...
+# Subtest: fresh hotel ambiguous or invalid DST departure cannot trigger suppliers
+ok 76 - fresh hotel ambiguous or invalid DST departure cannot trigger suppliers
+  ---
+  duration_ms: 44.055667
+  type: 'test'
+  ...
+# Subtest: fresh hotel ambiguous or invalid DST departure cannot trigger suppliers
+ok 77 - fresh hotel ambiguous or invalid DST departure cannot trigger suppliers
+  ---
+  duration_ms: 42.453083
+  type: 'test'
+  ...
+# Subtest: packed and skipped fresh hotel meals need no original meal query but still require hotel acknowledgement
+ok 78 - packed and skipped fresh hotel meals need no original meal query but still require hotel acknowledgement
+  ---
+  duration_ms: 20.413583
+  type: 'test'
+  ...
+# Subtest: raw disabled clock edits without DOM events are still rejected at supplier await boundary
+ok 79 - raw disabled clock edits without DOM events are still rejected at supplier await boundary
+  ---
+  duration_ms: 14.654042
+  type: 'test'
+  ...
+# Subtest: next departure edits during detached generation revoke already published sources and discard drafts
+ok 80 - next departure edits during detached generation revoke already published sources and discard drafts
+  ---
+  duration_ms: 22.629917
+  type: 'test'
+  ...
+# Subtest: fresh hotel bundle cannot claim the existing scheduled-stay or same-day scope
+ok 81 - fresh hotel bundle cannot claim the existing scheduled-stay or same-day scope
+  ---
+  duration_ms: 18.51625
+  type: 'test'
+  ...
+# Subtest: fresh hotel meal dates, stay contacts and explicit departures survive EN/FR review
+ok 82 - fresh hotel meal dates, stay contacts and explicit departures survive EN/FR review
+  ---
+  duration_ms: 19.857166
+  type: 'test'
+  ...
+# Subtest: manual fresh hotel search with missing departure keeps unsupported meals off and prepares only selected hotels and fuel
+ok 83 - manual fresh hotel search with missing departure keeps unsupported meals off and prepares only selected hotels and fuel
+  ---
+  duration_ms: 11.757792
+  type: 'test'
+  ...
+# Subtest: manual fresh hotel search with missing provider guidance keeps unsupported meals off and prepares only selected hotels and fuel
+ok 84 - manual fresh hotel search with missing provider guidance keeps unsupported meals off and prepares only selected hotels and fuel
+  ---
+  duration_ms: 19.019333
+  type: 'test'
+  ...
+# Subtest: manual Find options does not query future meals when timed original road has no current meal window
+ok 85 - manual Find options does not query future meals when timed original road has no current meal window
+  ---
+  duration_ms: 59.920209
+  type: 'test'
+  ...
+# Subtest: forged unsupported manual meal selection with malformed preferences blocks all supplier work
+ok 86 - forged unsupported manual meal selection with malformed preferences blocks all supplier work
+  ---
+  duration_ms: 7.192333
+  type: 'test'
+  ...
+# Subtest: future-only meal inclusion cannot enable ordinary Find options without a current source query
+ok 87 - future-only meal inclusion cannot enable ordinary Find options without a current source query
+  ---
+  duration_ms: 11.845709
+  type: 'test'
+  ...
+# Subtest: fresh refill requires future meal consent even when the original road misses lunch
+ok 88 - fresh refill requires future meal consent even when the original road misses lunch
+  ---
+  duration_ms: 24.847666
+  type: 'test'
+  ...
+# Subtest: single loading feedback lives with actions during held source en
+ok 89 - single loading feedback lives with actions during held source en
+  ---
+  duration_ms: 4.13225
+  type: 'test'
+  ...
+# Subtest: single loading feedback lives with actions during held generation en
+ok 90 - single loading feedback lives with actions during held generation en
+  ---
+  duration_ms: 4.034791
+  type: 'test'
+  ...
+# Subtest: single loading feedback lives with actions during held source fr
+ok 91 - single loading feedback lives with actions during held source fr
+  ---
+  duration_ms: 4.550667
+  type: 'test'
+  ...
+# Subtest: single loading feedback lives with actions during held generation fr
+ok 92 - single loading feedback lives with actions during held generation fr
+  ---
+  duration_ms: 3.925833
+  type: 'test'
+  ...
+# Subtest: operation-bound loading stages stay translated and cancellable without resetting scroll · en
+ok 93 - operation-bound loading stages stay translated and cancellable without resetting scroll · en
+  ---
+  duration_ms: 6.130625
+  type: 'test'
+  ...
+# Subtest: operation-bound loading stages stay translated and cancellable without resetting scroll · fr
+ok 94 - operation-bound loading stages stay translated and cancellable without resetting scroll · fr
+  ---
+  duration_ms: 6.021625
+  type: 'test'
+  ...
+# Subtest: operation-bound hotel discovery identifies held stays and cancels safely · en
+ok 95 - operation-bound hotel discovery identifies held stays and cancels safely · en
+  ---
+  duration_ms: 3.992167
+  type: 'test'
+  ...
+# Subtest: operation-bound hotel discovery identifies held stays and cancels safely · fr
+ok 96 - operation-bound hotel discovery identifies held stays and cancels safely · fr
+  ---
+  duration_ms: 4.271167
+  type: 'test'
+  ...
+# Subtest: mixed meal groups show separate genuine rows and Apply only the selected private group
+ok 97 - mixed meal groups show separate genuine rows and Apply only the selected private group
+  ---
+  duration_ms: 38.3205
+  type: 'test'
+  ...
+# Subtest: mixed meal bundle rejects duplicate candidate membership without rendering an applicable card
+ok 98 - mixed meal bundle rejects duplicate candidate membership without rendering an applicable card
+  ---
+  duration_ms: 14.281417
+  type: 'test'
+  ...
+# Subtest: mixed meal bundle rejects omitted candidate without rendering an applicable card
+ok 99 - mixed meal bundle rejects omitted candidate without rendering an applicable card
+  ---
+  duration_ms: 12.220334
+  type: 'test'
+  ...
+# Subtest: mixed meal bundle rejects detached candidate declaration without rendering an applicable card
+ok 100 - mixed meal bundle rejects detached candidate declaration without rendering an applicable card
+  ---
+  duration_ms: 12.365292
+  type: 'test'
+  ...
+# Subtest: mixed meal bundle rejects incompatible group without rendering an applicable card
+ok 101 - mixed meal bundle rejects incompatible group without rendering an applicable card
+  ---
+  duration_ms: 12.545458
+  type: 'test'
+  ...
+# Subtest: mixed meal bundle rejects expired group without rendering an applicable card
+ok 102 - mixed meal bundle rejects expired group without rendering an applicable card
+  ---
+  duration_ms: 11.686125
+  type: 'test'
+  ...
+# Subtest: mixed meal bundle rejects nonminimum global expiry without rendering an applicable card
+ok 103 - mixed meal bundle rejects nonminimum global expiry without rendering an applicable card
+  ---
+  duration_ms: 11.353125
+  type: 'test'
+  ...
+# Subtest: mixed meal bundle rejects foreign private response without rendering an applicable card
+ok 104 - mixed meal bundle rejects foreign private response without rendering an applicable card
+  ---
+  duration_ms: 11.453458
+  type: 'test'
+  ...
+# Subtest: generated Google details requires an explicit click and passes only the exact display source without changing review or purchase choices
+ok 105 - generated Google details requires an explicit click and passes only the exact display source without changing review or purchase choices
+  ---
+  duration_ms: 37.078625
+  type: 'test'
+  ...
+# Subtest: Google details return resolver finds the exact replacement trigger after EN/FR redraw when drafts share one venue
+ok 106 - Google details return resolver finds the exact replacement trigger after EN/FR redraw when drafts share one venue
+  ---
+  duration_ms: 21.79175
+  type: 'test'
+  ...
+# Subtest: Google details return resolver safely falls back after expired
+ok 107 - Google details return resolver safely falls back after expired
+  ---
+  duration_ms: 16.333208
+  type: 'test'
+  ...
+# Subtest: Google details return resolver safely falls back after offline
+ok 108 - Google details return resolver safely falls back after offline
+  ---
+  duration_ms: 16.0885
+  type: 'test'
+  ...
+# Subtest: Google details return resolver safely falls back after closed
+ok 109 - Google details return resolver safely falls back after closed
+  ---
+  duration_ms: 15.43375
+  type: 'test'
+  ...
+# Subtest: generated Google details action stays absent when no details callback is configured
+ok 110 - generated Google details action stays absent when no details callback is configured
+  ---
+  duration_ms: 16.043334
+  type: 'test'
+  ...
+# Subtest: collapsed draft exposes decision facts and safeguards while preserving exact stop contact details
+ok 111 - collapsed draft exposes decision facts and safeguards while preserving exact stop contact details
+  ---
+  duration_ms: 3.349125
+  type: 'test'
+  ...
+# Subtest: itinerary and source disclosures preserve expansion and summary focus across current language and review redraws
+ok 112 - itinerary and source disclosures preserve expansion and summary focus across current language and review redraws
+  ---
+  duration_ms: 4.321875
+  type: 'test'
+  ...
+# Subtest: disclosure expansion is revoked at expiry without weakening Apply
+ok 113 - disclosure expansion is revoked at expiry without weakening Apply
+  ---
+  duration_ms: 3.891917
+  type: 'test'
+  ...
+# Subtest: disclosure expansion is revoked at input without weakening Apply
+ok 114 - disclosure expansion is revoked at input without weakening Apply
+  ---
+  duration_ms: 3.353792
+  type: 'test'
+  ...
+# Subtest: disclosure expansion is revoked at guard without weakening Apply
+ok 115 - disclosure expansion is revoked at guard without weakening Apply
+  ---
+  duration_ms: 3.478834
+  type: 'test'
+  ...
+# Subtest: disclosure expansion is revoked at offline without weakening Apply
+ok 116 - disclosure expansion is revoked at offline without weakening Apply
+  ---
+  duration_ms: 3.898584
+  type: 'test'
+  ...
+# Subtest: cancel and replacement search cannot transfer expanded state to a reused draft id
+ok 117 - cancel and replacement search cannot transfer expanded state to a reused draft id
+  ---
+  duration_ms: 5.889583
+  type: 'test'
+  ...
+# Subtest: purchase choice redraw preserves itinerary expansion but resets its explicit review
+ok 118 - purchase choice redraw preserves itinerary expansion but resets its explicit review
+  ---
+  duration_ms: 24.373875
+  type: 'test'
+  ...
+# Subtest: exact search counters are disclosed while the no-booking search limit stays visible
+ok 119 - exact search counters are disclosed while the no-booking search limit stays visible
+  ---
+  duration_ms: 0.487584
+  type: 'test'
+  ...
+# Subtest: the actual expiry callback closes source disclosure before rendering the expired stage
+ok 120 - the actual expiry callback closes source disclosure before rendering the expired stage
+  ---
+  duration_ms: 3.885292
+  type: 'test'
+  ...
+# Subtest: native toggle events do not reopen stale or detached disclosures
+ok 121 - native toggle events do not reopen stale or detached disclosures
+  ---
+  duration_ms: 3.678625
+  type: 'test'
+  ...
+# Subtest: shortest driving badge compares only feasible supplied roads and is removed when stale
+ok 122 - shortest driving badge compares only feasible supplied roads and is removed when stale
+  ---
+  duration_ms: 3.56475
+  type: 'test'
+  ...
+# Subtest: EV summary counts only the selected assessed purchases and distinguishes no selection from no charge
+ok 123 - EV summary counts only the selected assessed purchases and distinguishes no selection from no charge
+  ---
+  duration_ms: 10.375917
+  type: 'test'
+  ...
+# Subtest: generated choices lead the result view while preparation reviews remain in source disclosure
+ok 124 - generated choices lead the result view while preparation reviews remain in source disclosure
+  ---
+  duration_ms: 3.675292
+  type: 'test'
+  ...
+# Subtest: manual prepared-source review still shows its original cards and primary input review
+ok 125 - manual prepared-source review still shows its original cards and primary input review
+  ---
+  duration_ms: 1.890084
+  type: 'test'
+  ...
+# Subtest: operation identity binds the captured normalized meal sidecar even when the road snapshot omits it
+ok 126 - operation identity binds the captured normalized meal sidecar even when the road snapshot omits it
+  ---
+  duration_ms: 8.271541
+  type: 'test'
+  ...
+# Subtest: validated meal busy keeps declarations and shows accurate deliberate recovery · en
+not ok 127 - validated meal busy keeps declarations and shows accurate deliberate recovery · en
+  ---
+  duration_ms: 23.540333
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:520:85'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:522:494)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: validated meal disabled keeps declarations and shows accurate deliberate recovery · en
+not ok 128 - validated meal disabled keeps declarations and shows accurate deliberate recovery · en
+  ---
+  duration_ms: 24.104333
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:520:85'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:522:494)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: validated meal budget-exhausted keeps declarations and shows accurate deliberate recovery · en
+not ok 129 - validated meal budget-exhausted keeps declarations and shows accurate deliberate recovery · en
+  ---
+  duration_ms: 22.488083
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:520:85'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:522:494)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: validated meal unavailable keeps declarations and shows accurate deliberate recovery · en
+not ok 130 - validated meal unavailable keeps declarations and shows accurate deliberate recovery · en
+  ---
+  duration_ms: 23.311917
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:520:85'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:522:494)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: validated meal deadline keeps declarations and shows accurate deliberate recovery · en
+not ok 131 - validated meal deadline keeps declarations and shows accurate deliberate recovery · en
+  ---
+  duration_ms: 23.169375
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:520:85'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:522:494)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: validated meal busy keeps declarations and shows accurate deliberate recovery · fr
+not ok 132 - validated meal busy keeps declarations and shows accurate deliberate recovery · fr
+  ---
+  duration_ms: 23.415958
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:520:85'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:522:494)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: validated meal disabled keeps declarations and shows accurate deliberate recovery · fr
+not ok 133 - validated meal disabled keeps declarations and shows accurate deliberate recovery · fr
+  ---
+  duration_ms: 23.529
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:520:85'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:522:494)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: validated meal budget-exhausted keeps declarations and shows accurate deliberate recovery · fr
+not ok 134 - validated meal budget-exhausted keeps declarations and shows accurate deliberate recovery · fr
+  ---
+  duration_ms: 22.685
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:520:85'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:522:494)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: validated meal unavailable keeps declarations and shows accurate deliberate recovery · fr
+not ok 135 - validated meal unavailable keeps declarations and shows accurate deliberate recovery · fr
+  ---
+  duration_ms: 23.214958
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:520:85'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:522:494)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: validated meal deadline keeps declarations and shows accurate deliberate recovery · fr
+not ok 136 - validated meal deadline keeps declarations and shows accurate deliberate recovery · fr
+  ---
+  duration_ms: 23.352833
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:520:85'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:522:494)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: conserved PLANNING_DEADLINE points to trip review without promising unchanged retry · en
+ok 137 - conserved PLANNING_DEADLINE points to trip review without promising unchanged retry · en
+  ---
+  duration_ms: 22.653334
+  type: 'test'
+  ...
+# Subtest: conserved PLANNING_ALLOWANCE points to trip review without promising unchanged retry · en
+ok 138 - conserved PLANNING_ALLOWANCE points to trip review without promising unchanged retry · en
+  ---
+  duration_ms: 23.235292
+  type: 'test'
+  ...
+# Subtest: conserved PLANNING_OPERATION points to trip review without promising unchanged retry · en
+ok 139 - conserved PLANNING_OPERATION points to trip review without promising unchanged retry · en
+  ---
+  duration_ms: 23.62025
+  type: 'test'
+  ...
+# Subtest: conserved PLANNING_DEADLINE points to trip review without promising unchanged retry · fr
+ok 140 - conserved PLANNING_DEADLINE points to trip review without promising unchanged retry · fr
+  ---
+  duration_ms: 22.673
+  type: 'test'
+  ...
+# Subtest: conserved PLANNING_ALLOWANCE points to trip review without promising unchanged retry · fr
+ok 141 - conserved PLANNING_ALLOWANCE points to trip review without promising unchanged retry · fr
+  ---
+  duration_ms: 22.185792
+  type: 'test'
+  ...
+# Subtest: conserved PLANNING_OPERATION points to trip review without promising unchanged retry · fr
+ok 142 - conserved PLANNING_OPERATION points to trip review without promising unchanged retry · fr
+  ---
+  duration_ms: 22.842583
+  type: 'test'
+  ...
+# Subtest: actual meal expired still fails closed as source expiry without recoverable-cause disclosure
+ok 143 - actual meal expired still fails closed as source expiry without recoverable-cause disclosure
+  ---
+  duration_ms: 16.6885
+  type: 'test'
+  ...
+# Subtest: actual meal source still fails closed as source expiry without recoverable-cause disclosure
+ok 144 - actual meal source still fails closed as source expiry without recoverable-cause disclosure
+  ---
+  duration_ms: 17.122709
+  type: 'test'
+  ...
+# Subtest: correction proposal first missing Generate prerequisite is persistent and Fix is reachable · en
+ok 145 - correction proposal first missing Generate prerequisite is persistent and Fix is reachable · en
+  ---
+  duration_ms: 10.480875
+  type: 'test'
+  ...
+# Subtest: correction proposal first missing Generate prerequisite is persistent and Fix is reachable · fr
+ok 146 - correction proposal first missing Generate prerequisite is persistent and Fix is reachable · fr
+  ---
+  duration_ms: 10.195916
+  type: 'test'
+  ...
+# Subtest: correction proposal Review/reopen preserves raw night and nationality while destroying authority
+ok 147 - correction proposal Review/reopen preserves raw night and nationality while destroying authority
+  ---
+  duration_ms: 23.774625
+  type: 'test'
+  ...
+# Subtest: correction proposal incompatible cancel never restores declarations
+ok 148 - correction proposal incompatible cancel never restores declarations
+  ---
+  duration_ms: 8.574083
+  type: 'test'
+  ...
+# Subtest: correction proposal incompatible other-trip never restores declarations
+ok 149 - correction proposal incompatible other-trip never restores declarations
+  ---
+  duration_ms: 5.351292
+  type: 'test'
+  ...
+# Subtest: correction proposal incompatible changed-night never restores declarations
+ok 150 - correction proposal incompatible changed-night never restores declarations
+  ---
+  duration_ms: 6.149625
+  type: 'test'
+  ...
+# Subtest: correction proposal incompatible changed-party never restores declarations
+ok 151 - correction proposal incompatible changed-party never restores declarations
+  ---
+  duration_ms: 9.291208
+  type: 'test'
+  ...
+# Subtest: correction proposal compatible refill declarations survive Review/reopen
+ok 152 - correction proposal compatible refill declarations survive Review/reopen
+  ---
+  duration_ms: 9.438875
+  type: 'test'
+  ...
+# Subtest: correction proposal first timing blocker directs the exact schedule correction without source work
+ok 153 - correction proposal first timing blocker directs the exact schedule correction without source work
+  ---
+  duration_ms: 3.612333
+  type: 'test'
+  ...
+# Subtest: correction proposal EV declaration continuation honors changed profile false
+ok 154 - correction proposal EV declaration continuation honors changed profile false
+  ---
+  duration_ms: 5.882292
+  type: 'test'
+  ...
+# Subtest: correction proposal EV declaration continuation honors changed profile true
+ok 155 - correction proposal EV declaration continuation honors changed profile true
+  ---
+  duration_ms: 5.515709
+  type: 'test'
+  ...
+# Subtest: correction proposal detached state is consumed once; subsequent Cancel clears it
+ok 156 - correction proposal detached state is consumed once; subsequent Cancel clears it
+  ---
+  duration_ms: 12.981292
+  type: 'test'
+  ...
+# Subtest: correction proposal pure review remains reachable for offline and restores no expired authority
+ok 157 - correction proposal pure review remains reachable for offline and restores no expired authority
+  ---
+  duration_ms: 17.567834
+  type: 'test'
+  ...
+# Subtest: correction proposal pure review remains reachable for expired and restores no expired authority
+ok 158 - correction proposal pure review remains reachable for expired and restores no expired authority
+  ---
+  duration_ms: 17.299917
+  type: 'test'
+  ...
+# Subtest: correction proposal Escape discards detached declarations exactly like Cancel
+ok 159 - correction proposal Escape discards detached declarations exactly like Cancel
+  ---
+  duration_ms: 6.546583
+  type: 'test'
+  ...
+# Subtest: correction proposal joint night activity rest and fee retain only dated compatible declarations
+ok 160 - correction proposal joint night activity rest and fee retain only dated compatible declarations
+  ---
+  duration_ms: 16.585084
+  type: 'test'
+  ...
+# Subtest: correction proposal changed grade clears incompatible scope without starting sources
+ok 161 - correction proposal changed grade clears incompatible scope without starting sources
+  ---
+  duration_ms: 17.195667
+  type: 'test'
+  ...
+# Subtest: correction proposal changed vehicle clears incompatible scope without starting sources
+ok 162 - correction proposal changed vehicle clears incompatible scope without starting sources
+  ---
+  duration_ms: 16.641917
+  type: 'test'
+  ...
+# Subtest: correction proposal changed connector clears incompatible scope without starting sources
+ok 163 - correction proposal changed connector clears incompatible scope without starting sources
+  ---
+  duration_ms: 17.146834
+  type: 'test'
+  ...
+# Subtest: correction proposal changed time-zone clears incompatible scope without starting sources
+ok 164 - correction proposal changed time-zone clears incompatible scope without starting sources
+  ---
+  duration_ms: 56.542292
+  type: 'test'
+  ...
+# Subtest: correction proposal changed history clears incompatible scope without starting sources
+ok 165 - correction proposal changed history clears incompatible scope without starting sources
+  ---
+  duration_ms: 13.254
+  type: 'test'
+  ...
+# Subtest: correction proposal draft review carries no result quote acknowledgement or Apply authority
+ok 166 - correction proposal draft review carries no result quote acknowledgement or Apply authority
+  ---
+  duration_ms: 24.887917
+  type: 'test'
+  ...
+# Subtest: correction proposal retained invalid values revalidate and first Fix updates in place during typing
+ok 167 - correction proposal retained invalid values revalidate and first Fix updates in place during typing
+  ---
+  duration_ms: 13.434042
+  type: 'test'
+  ...
+# Subtest: correction proposal numeric initial child age 7 is safely normalized and revalidated
+ok 168 - correction proposal numeric initial child age 7 is safely normalized and revalidated
+  ---
+  duration_ms: 12.934167
+  type: 'test'
+  ...
+# Subtest: correction proposal numeric initial child age 20 is safely normalized and revalidated
+ok 169 - correction proposal numeric initial child age 20 is safely normalized and revalidated
+  ---
+  duration_ms: 12.375625
+  type: 'test'
+  ...
+# Subtest: correction proposal oversized raw values refuse detached retention rather than truncate into validity
+ok 170 - correction proposal oversized raw values refuse detached retention rather than truncate into validity
+  ---
+  duration_ms: 8.978583
+  type: 'test'
+  ...
+# Subtest: correction EV model scope honors independent selected model change false
+ok 171 - correction EV model scope honors independent selected model change false
+  ---
+  duration_ms: 7.200625
+  type: 'test'
+  ...
+# Subtest: correction EV model scope honors independent selected model change true
+ok 172 - correction EV model scope honors independent selected model change true
+  ---
+  duration_ms: 9.126
+  type: 'test'
+  ...
+# Subtest: one recovery action retains original generate intent after a busy failure · en
+not ok 173 - one recovery action retains original generate intent after a busy failure · en
+  ---
+  duration_ms: 23.063708
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:603:35'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'secondary-button'
+    - 'primary-button'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'primary-button'
+  actual: 'secondary-button'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:604:519)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: one recovery action retains original generate intent after a busy failure · fr
+not ok 174 - one recovery action retains original generate intent after a busy failure · fr
+  ---
+  duration_ms: 23.25875
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:603:35'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'secondary-button'
+    - 'primary-button'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'primary-button'
+  actual: 'secondary-button'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:604:519)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: field correction restores a visible forward action without submitting · en
+not ok 175 - field correction restores a visible forward action without submitting · en
+  ---
+  duration_ms: 7.29225
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:606:35'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'secondary-button'
+    - 'primary-button'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'primary-button'
+  actual: 'secondary-button'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:607:169)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: field correction restores a visible forward action without submitting · fr
+not ok 176 - field correction restores a visible forward action without submitting · fr
+  ---
+  duration_ms: 6.762917
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:606:35'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'secondary-button'
+    - 'primary-button'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'primary-button'
+  actual: 'secondary-button'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:607:169)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: station discovery stays distinct from including refill or charge · en
+not ok 177 - station discovery stays distinct from including refill or charge · en
+  ---
+  duration_ms: 11.073334
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:609:35'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(h.dialog.innerHTML.includes(language==='en'?'Find fuel stations':'Trouver des stations'))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:610:442)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: station discovery stays distinct from including refill or charge · fr
+not ok 178 - station discovery stays distinct from including refill or charge · fr
+  ---
+  duration_ms: 9.302833
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:609:35'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(h.dialog.innerHTML.includes(language==='en'?'Find fuel stations':'Trouver des stations'))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/trip-source-preparation-ui.test.mjs:610:442)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..178
+# tests 178
+# suites 0
+# pass 158
+# fail 20
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2362.967542

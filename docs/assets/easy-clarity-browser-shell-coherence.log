@@ -1,0 +1,12 @@
+PASS First document remains uncontrolled
+PASS Incompatible B waits without touching A
+PASS Mismatch witness is genuinely incompatible
+PASS Reload and query URLs stay A/A
+PASS Second tab holds A active
+PASS Offline waiting restart remains A/A
+PASS Natural activation starts B/B and preserves unrelated cache
+PASS Offline activated restart remains B/B
+PASS Install-time asset drift fails closed
+PASS Manifest drift fails closed
+PASS Bound missing asset rejects installation
+PASS Missing active asset never substitutes D

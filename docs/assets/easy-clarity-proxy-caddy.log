@@ -1,0 +1,14 @@
+{"level":"info","ts":1791162494.7962546,"msg":"maxprocs: Leaving GOMAXPROCS=14: CPU quota undefined"}
+{"level":"info","ts":1791162494.7962723,"msg":"GOMEMLIMIT is updated","GOMEMLIMIT":7488858931,"previous":9223372036854775807}
+{"level":"info","ts":1791162494.7962747,"msg":"using config from file","file":"/etc/caddy/Caddyfile"}
+{"level":"info","ts":1791162494.7962756,"msg":"adapted config to JSON","adapter":"caddyfile"}
+{"level":"warn","ts":1791162494.7962763,"msg":"Caddyfile input is not formatted; run 'caddy fmt --overwrite' to fix inconsistencies","adapter":"caddyfile","file":"/etc/caddy/Caddyfile","line":2}
+{"level":"info","ts":1791162494.7983024,"logger":"admin","msg":"admin endpoint started","address":"localhost:2019","enforce_origin":false,"origins":["//[::1]:2019","//127.0.0.1:2019","//localhost:2019"]}
+{"level":"info","ts":1791162494.7985163,"logger":"tls.cache.maintenance","msg":"started background certificate maintenance","cache":"0x1601d55f0f80"}
+{"level":"warn","ts":1791162494.801058,"logger":"http","msg":"HTTP/2 skipped because it requires TLS","network":"tcp","addr":":8080"}
+{"level":"warn","ts":1791162494.8010705,"logger":"http","msg":"HTTP/3 skipped because it requires TLS","network":"tcp","addr":":8080"}
+{"level":"info","ts":1791162494.8010716,"logger":"http.log","msg":"server running","name":"srv0","protocols":["h1","h2","h3"]}
+{"level":"info","ts":1791162494.8011074,"msg":"autosaved config (load with --resume flag)","file":"/config/caddy/autosave.json"}
+{"level":"info","ts":1791162494.8011136,"msg":"serving initial configuration"}
+{"level":"info","ts":1791162494.8012233,"logger":"tls","msg":"cleaning storage unit","storage":"FileStorage:/data/caddy"}
+{"level":"info","ts":1791162494.8012714,"logger":"tls","msg":"finished cleaning storage units"}

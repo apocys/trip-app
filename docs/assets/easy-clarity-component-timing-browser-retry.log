@@ -1,0 +1,34 @@
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ ''
+- 'Road estimate and entered stop times. Traffic basis is unconfirmed.'
+
+    at file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/trip-timeline-browser-check.mjs:22:418 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '',
+  expected: 'Road estimate and entered stop times. Traffic basis is unconfirmed.',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ ''
+- 'Road estimate and entered stop times. Traffic basis is unconfirmed.'
+
+    at file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/trip-timeline-browser-check.mjs:22:418 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '',
+  expected: 'Road estimate and entered stop times. Traffic basis is unconfirmed.',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.1

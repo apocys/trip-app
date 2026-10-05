@@ -1,0 +1,65 @@
+PASS Actual reviewed private itinerary Apply displays chosen hotel, two dates, driving legs and next morning restart in Easy
+PASS Timeline→map→exact stop details selection agrees and performs no supplier request or stop mutation
+PASS Reported reservation badge is qualified; existing guarded Remove remains intact and declined removal preserves it
+PASS EN/FR 320/390px full journey retains exact selection with 44px controls, visible map and no horizontal overflow
+PASS Explicit full journey and Edit trip switch presentation without supplier work or changing addresses
+PASS Existing Edit timing opens declared controls; missing overnight departure clears downstream clocks without changing the road
+PASS Offline presentation keeps chosen human addresses while revoking projected clocks and driving metrics
+PASS Reopened saved journey stays historical offline with the same exact stop and no authority revival
+PASS Clock expiry cannot revive historical estimates; no automatic GPS, unexpected supplier or runtime error
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /no traffic/i. Input:
+
+'Timing & sources\n' +
+  '\n' +
+  'Times use your declarations and the chosen road estimate. Check opening, access and reservations directly.\n' +
+  '\n' +
+  'OSRM road estimate without traffic. Stop times are entered by you.\n' +
+  '\n' +
+  'Road observed · 5 Oct 2026, 03:11'
+
+    at providerTimingChecks (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/trip-timeline-browser-check.mjs:85:313)
+    at async file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/trip-timeline-browser-check.mjs:32:2 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'Timing & sources\n' +
+    '\n' +
+    'Times use your declarations and the chosen road estimate. Check opening, access and reservations directly.\n' +
+    '\n' +
+    'OSRM road estimate without traffic. Stop times are entered by you.\n' +
+    '\n' +
+    'Road observed · 5 Oct 2026, 03:11',
+  expected: /no traffic/i,
+  operator: 'match',
+  diff: 'simple'
+}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /no traffic/i. Input:
+
+'Timing & sources\n' +
+  '\n' +
+  'Times use your declarations and the chosen road estimate. Check opening, access and reservations directly.\n' +
+  '\n' +
+  'OSRM road estimate without traffic. Stop times are entered by you.\n' +
+  '\n' +
+  'Road observed · 5 Oct 2026, 03:11'
+
+    at providerTimingChecks (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/trip-timeline-browser-check.mjs:85:313)
+    at async file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/trip-timeline-browser-check.mjs:32:2 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'Timing & sources\n' +
+    '\n' +
+    'Times use your declarations and the chosen road estimate. Check opening, access and reservations directly.\n' +
+    '\n' +
+    'OSRM road estimate without traffic. Stop times are entered by you.\n' +
+    '\n' +
+    'Road observed · 5 Oct 2026, 03:11',
+  expected: /no traffic/i,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v22.23.1

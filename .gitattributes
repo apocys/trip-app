@@ -61,3 +61,10 @@ docs/assets/meal-composition-admission-adapter-fixture-red.log whitespace=-blank
 docs/assets/meal-composition-admission-adapter-fixture-related-capability-red.log whitespace=-blank-at-eol
 docs/assets/meal-composition-admission-fallback-projection-red-final.log whitespace=-blank-at-eol
 docs/assets/meal-composition-admission-retained-retry-provenance-red.log whitespace=-blank-at-eol
+
+# Preserve these exact raw Node TAP failure captures; executable checks stay unchanged.
+docs/assets/easy-clarity-duration-label-red.log whitespace=-blank-at-eol
+docs/assets/easy-clarity-isolated-elapsed-canonical-red.log whitespace=-blank-at-eol
+docs/assets/easy-clarity-isolated-elapsed-red-final.log whitespace=-blank-at-eol
+docs/assets/easy-clarity-timing-basis-red.log whitespace=-blank-at-eol
+docs/assets/easy-clarity-unit-red-final.log whitespace=-blank-at-eol

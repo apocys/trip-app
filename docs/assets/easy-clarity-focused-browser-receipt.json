@@ -1,0 +1,137 @@
+{
+  "status": "pass",
+  "scope": "TEST ONLY actual served EN390/FR320 cause-specific correction hierarchy and explicit retry continuity. Synthetic suppliers and browser viewports; no authentic data, device GPS, booking, native or production acceptance.",
+  "redReceipt": "red-receipt.json",
+  "redMeaningful": true,
+  "green": {
+    "batch": {
+      "exitCode": 0,
+      "report": "work/easy-clarity-next/browser/green-batch/meal-batch-browser-report.json",
+      "groups": 8,
+      "screenshots": [
+        "source-fix-nationality-en-390.png",
+        "source-fix-nationality-fr-320.png",
+        "meal-composition-busy-en-390.png",
+        "meal-composition-busy-fr-320.png",
+        "meal-batch-six-window-en-390.png",
+        "meal-batch-six-window-fr-320.png"
+      ],
+      "sourceHashes": {
+        "scripts/meal-batch-browser-check.mjs": "36c5c18d6226068775dd0c4de0bb32fc500a1db0725f2f77544bb202a3aa918d",
+        "scripts/fixtures/trip-source-preparation-e2e.mjs": "a4f1d437631808f9e9074dd303934bc80bb2a1047e6cf716a6571e7f9b246292",
+        "public/app.js": "3626ceec66ed4d77c70d8672506c43b0f70f8acd246c7bb78565e8152c1fa60e",
+        "public/sw.js": "47cdafece6fff0cabb30cf9c79351b85013ad12eaddc17e9f83acb4d7d2d77db",
+        "public/easy-trip-drafts.mjs": "300cb288494cf7b5aec80b413df019187a3c597eadbc9e286684f7a1de6d7804",
+        "public/easy-hotel-drafts.mjs": "b4d5713d98857a4790fdd60d691cf8777f41ea4d67ca36f58bc664349d7da293",
+        "public/easy-joint-drafts.mjs": "1898156dfa85c39741507907b8fc553f09e46283a2b372654a5298f95f48b2ff",
+        "public/trip-source-preparation-ui.mjs": "749723c4ef5dd2b146ee1177898c3b96f5f775eedaa19ef8972a4e30ece17116",
+        "public/trip-source-preparation-i18n.mjs": "97935a6703e6026f15399272c699d0d991cb69994ba8049ba1492041993b2b61",
+        "public/styles.css": "789ff924d0db4a4763f8f48a76cb33f8f88381fbe21835a4f570df9f99cfdbc2",
+        "public/trip-source-preparation.css": "faa59f043209bc05b0e3dc5998608b39d977cd72a71c6636fad318b0d47e3dca",
+        "public/planning-operation-request.mjs": "d4a2bcb537237b2e695d9a4b396957cadc9df1a2cf4dc3991e5cf2a488143161",
+        "public/meal-source-preparation.mjs": "3e0a2d41016b183ea9b6eb754f7466e4e436dcdf739e3544a4a395cbb065dff0",
+        "public/trip-meals.mjs": "d600ecf5482a73072e7fcda8e5a63884ed1ae7ff6e743eaa569d766f282caf6b",
+        "server/app.mjs": "08d5aa448fce5ea1280c2908e031df6fab5e59d5a31b71ba7af88e4eb37eae08",
+        "server/planning-operations.mjs": "9345c0aadcd4f85860d04c494c8ad8813e2769b4e2e2a6285a9aa3a9d27d5ee8",
+        "server/live-trip.mjs": "eced51cd6c73c759b1f357b51a1ff4a117cddeddf7dec80254ec8beafaf8a362",
+        "server/meal-corridor.mjs": "71a8cd4b9551b0e61ddb825b229809ecad5b45438573523b1d9d29ae42127358",
+        "server/meal-timetable.mjs": "445048ca8db7ca615b3b258419cd89353aa815b7f99b77dffbc2816b8528368c",
+        "server/meal-road-search.mjs": "4ee5b67ecb9cf4320ee93f2b71e8239b3b8c82a9394b035f3560af6b7a809cda",
+        "server/restaurants.mjs": "5d25edf1e79f395aa7dde917ead1b2923bf99b2d33c41d90072619a67e927838",
+        "server/provider-budget.mjs": "0a5a26b22247c365a7b74ef95632f61ef2d7ddb567d46a280cf58f6573fc46ae",
+        "server/itinerary-comparison.mjs": "3bdc0e801948093f63965c6568066e2730a3940f53213bd657483ee02a93b0fe"
+      },
+      "verifiedSourceHashes": {
+        "scripts/meal-batch-browser-check.mjs": "36c5c18d6226068775dd0c4de0bb32fc500a1db0725f2f77544bb202a3aa918d",
+        "scripts/fixtures/trip-source-preparation-e2e.mjs": "a4f1d437631808f9e9074dd303934bc80bb2a1047e6cf716a6571e7f9b246292",
+        "public/app.js": "3626ceec66ed4d77c70d8672506c43b0f70f8acd246c7bb78565e8152c1fa60e",
+        "public/sw.js": "47cdafece6fff0cabb30cf9c79351b85013ad12eaddc17e9f83acb4d7d2d77db",
+        "public/easy-trip-drafts.mjs": "300cb288494cf7b5aec80b413df019187a3c597eadbc9e286684f7a1de6d7804",
+        "public/easy-hotel-drafts.mjs": "b4d5713d98857a4790fdd60d691cf8777f41ea4d67ca36f58bc664349d7da293",
+        "public/easy-joint-drafts.mjs": "1898156dfa85c39741507907b8fc553f09e46283a2b372654a5298f95f48b2ff",
+        "public/trip-source-preparation-ui.mjs": "749723c4ef5dd2b146ee1177898c3b96f5f775eedaa19ef8972a4e30ece17116",
+        "public/trip-source-preparation-i18n.mjs": "97935a6703e6026f15399272c699d0d991cb69994ba8049ba1492041993b2b61",
+        "public/styles.css": "789ff924d0db4a4763f8f48a76cb33f8f88381fbe21835a4f570df9f99cfdbc2",
+        "public/trip-source-preparation.css": "faa59f043209bc05b0e3dc5998608b39d977cd72a71c6636fad318b0d47e3dca",
+        "public/planning-operation-request.mjs": "d4a2bcb537237b2e695d9a4b396957cadc9df1a2cf4dc3991e5cf2a488143161",
+        "public/meal-source-preparation.mjs": "3e0a2d41016b183ea9b6eb754f7466e4e436dcdf739e3544a4a395cbb065dff0",
+        "public/trip-meals.mjs": "d600ecf5482a73072e7fcda8e5a63884ed1ae7ff6e743eaa569d766f282caf6b",
+        "server/app.mjs": "08d5aa448fce5ea1280c2908e031df6fab5e59d5a31b71ba7af88e4eb37eae08",
+        "server/planning-operations.mjs": "9345c0aadcd4f85860d04c494c8ad8813e2769b4e2e2a6285a9aa3a9d27d5ee8",
+        "server/live-trip.mjs": "eced51cd6c73c759b1f357b51a1ff4a117cddeddf7dec80254ec8beafaf8a362",
+        "server/meal-corridor.mjs": "71a8cd4b9551b0e61ddb825b229809ecad5b45438573523b1d9d29ae42127358",
+        "server/meal-timetable.mjs": "445048ca8db7ca615b3b258419cd89353aa815b7f99b77dffbc2816b8528368c",
+        "server/meal-road-search.mjs": "4ee5b67ecb9cf4320ee93f2b71e8239b3b8c82a9394b035f3560af6b7a809cda",
+        "server/restaurants.mjs": "5d25edf1e79f395aa7dde917ead1b2923bf99b2d33c41d90072619a67e927838",
+        "server/provider-budget.mjs": "0a5a26b22247c365a7b74ef95632f61ef2d7ddb567d46a280cf58f6573fc46ae",
+        "server/itinerary-comparison.mjs": "3bdc0e801948093f63965c6568066e2730a3940f53213bd657483ee02a93b0fe"
+      }
+    },
+    "recovery": {
+      "exitCode": 0,
+      "report": "work/easy-clarity-next/browser/green-recovery/meal-failure-recovery-report.json",
+      "groups": 16,
+      "screenshots": [
+        "meal-recovery-primary-retry-en-390.png",
+        "meal-recovery-disabled-en-390.png",
+        "meal-recovery-deadline-en-390.png",
+        "meal-recovery-primary-retry-fr-320.png",
+        "meal-recovery-disabled-fr-320.png",
+        "meal-recovery-deadline-fr-320.png",
+        "source-fix-timing-en-390.png",
+        "source-fix-timing-fr-320.png"
+      ],
+      "sourceHashes": {
+        "scripts/meal-failure-recovery-browser-check.mjs": "48447e87d0e359c0171713667d92bd4ec39cfa6f2fb97defbf2c064358a66c17",
+        "public/app.js": "3626ceec66ed4d77c70d8672506c43b0f70f8acd246c7bb78565e8152c1fa60e",
+        "public/trip-source-preparation-ui.mjs": "749723c4ef5dd2b146ee1177898c3b96f5f775eedaa19ef8972a4e30ece17116",
+        "public/trip-source-preparation-i18n.mjs": "97935a6703e6026f15399272c699d0d991cb69994ba8049ba1492041993b2b61",
+        "public/styles.css": "789ff924d0db4a4763f8f48a76cb33f8f88381fbe21835a4f570df9f99cfdbc2",
+        "public/trip-source-preparation.css": "faa59f043209bc05b0e3dc5998608b39d977cd72a71c6636fad318b0d47e3dca",
+        "public/meal-source-preparation.mjs": "3e0a2d41016b183ea9b6eb754f7466e4e436dcdf739e3544a4a395cbb065dff0",
+        "public/meal-road-search.mjs": "ab79741b56c6768366e1b6ea4c8bb1fd2fc895499a0b760eb8ba5f97d28f0140",
+        "public/planning-operation-request.mjs": "d4a2bcb537237b2e695d9a4b396957cadc9df1a2cf4dc3991e5cf2a488143161",
+        "server/app.mjs": "08d5aa448fce5ea1280c2908e031df6fab5e59d5a31b71ba7af88e4eb37eae08",
+        "server/live-trip.mjs": "eced51cd6c73c759b1f357b51a1ff4a117cddeddf7dec80254ec8beafaf8a362",
+        "server/meal-road-search.mjs": "4ee5b67ecb9cf4320ee93f2b71e8239b3b8c82a9394b035f3560af6b7a809cda",
+        "server/meal-corridor.mjs": "71a8cd4b9551b0e61ddb825b229809ecad5b45438573523b1d9d29ae42127358",
+        "server/meal-timetable.mjs": "445048ca8db7ca615b3b258419cd89353aa815b7f99b77dffbc2816b8528368c",
+        "server/restaurants.mjs": "5d25edf1e79f395aa7dde917ead1b2923bf99b2d33c41d90072619a67e927838",
+        "server/planning-operations.mjs": "9345c0aadcd4f85860d04c494c8ad8813e2769b4e2e2a6285a9aa3a9d27d5ee8"
+      },
+      "verifiedSourceHashes": {
+        "scripts/meal-failure-recovery-browser-check.mjs": "48447e87d0e359c0171713667d92bd4ec39cfa6f2fb97defbf2c064358a66c17",
+        "public/app.js": "3626ceec66ed4d77c70d8672506c43b0f70f8acd246c7bb78565e8152c1fa60e",
+        "public/trip-source-preparation-ui.mjs": "749723c4ef5dd2b146ee1177898c3b96f5f775eedaa19ef8972a4e30ece17116",
+        "public/trip-source-preparation-i18n.mjs": "97935a6703e6026f15399272c699d0d991cb69994ba8049ba1492041993b2b61",
+        "public/styles.css": "789ff924d0db4a4763f8f48a76cb33f8f88381fbe21835a4f570df9f99cfdbc2",
+        "public/trip-source-preparation.css": "faa59f043209bc05b0e3dc5998608b39d977cd72a71c6636fad318b0d47e3dca",
+        "public/meal-source-preparation.mjs": "3e0a2d41016b183ea9b6eb754f7466e4e436dcdf739e3544a4a395cbb065dff0",
+        "public/meal-road-search.mjs": "ab79741b56c6768366e1b6ea4c8bb1fd2fc895499a0b760eb8ba5f97d28f0140",
+        "public/planning-operation-request.mjs": "d4a2bcb537237b2e695d9a4b396957cadc9df1a2cf4dc3991e5cf2a488143161",
+        "server/app.mjs": "08d5aa448fce5ea1280c2908e031df6fab5e59d5a31b71ba7af88e4eb37eae08",
+        "server/live-trip.mjs": "eced51cd6c73c759b1f357b51a1ff4a117cddeddf7dec80254ec8beafaf8a362",
+        "server/meal-road-search.mjs": "4ee5b67ecb9cf4320ee93f2b71e8239b3b8c82a9394b035f3560af6b7a809cda",
+        "server/meal-corridor.mjs": "71a8cd4b9551b0e61ddb825b229809ecad5b45438573523b1d9d29ae42127358",
+        "server/meal-timetable.mjs": "445048ca8db7ca615b3b258419cd89353aa815b7f99b77dffbc2816b8528368c",
+        "server/restaurants.mjs": "5d25edf1e79f395aa7dde917ead1b2923bf99b2d33c41d90072619a67e927838",
+        "server/planning-operations.mjs": "9345c0aadcd4f85860d04c494c8ad8813e2769b4e2e2a6285a9aa3a9d27d5ee8"
+      }
+    }
+  },
+  "commands": {
+    "batch": "QA_OUTPUT_DIR=work/easy-clarity-next/browser/green-batch PLAYWRIGHT_MODULE=/Users/apocys/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs QA_CHROMIUM_EXECUTABLE_PATH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' /Users/apocys/.SentinelOS/node/bin/node scripts/meal-batch-browser-check.mjs",
+    "recovery": "QA_OUTPUT_DIR=work/easy-clarity-next/browser/green-recovery PLAYWRIGHT_MODULE=/Users/apocys/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs QA_CHROMIUM_EXECUTABLE_PATH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' /Users/apocys/.SentinelOS/node/bin/node scripts/meal-failure-recovery-browser-check.mjs"
+  },
+  "changedFiles": [
+    "scripts/meal-batch-browser-check.mjs",
+    "scripts/meal-failure-recovery-browser-check.mjs"
+  ],
+  "preserved": "All original failure/cancellation/focus/saved itinerary/authority and eight-stop six-window Apply/Save assertions retained. Retry conserves original hotel quotes, family deadline and source expiry; no automatic work and no extra hotel lookup.",
+  "notTested": [
+    "Actual Android/iOS hardware keyboard or GPS",
+    "Authentic provider traffic/prices/tariffs/booking",
+    "Hosted TLS or production deployment",
+    "First-time human comprehension"
+  ]
+}

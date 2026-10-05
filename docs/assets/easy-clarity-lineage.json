@@ -1,0 +1,816 @@
+{
+  "scope": "Locally accepted primary correction, explicit station discovery/inclusion, source-bound basic dated duration and provider-specific timing presentation; synthetic suppliers only",
+  "executableCommit": "79a0d71bd3974de6b4f8a5f3bbc4aec5f59f1aa3",
+  "rawReceiptBase": "20025ddd4b92888047b228061e5d3b6801fd8087",
+  "rawReceiptDirty": true,
+  "byteParity": "All frozen executable hashes match integrated commit; no clean-clone rerun implied",
+  "nodeTests": {
+    "tests": 2804,
+    "pass": 2804,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "browserGroups": 456,
+  "browserSuites": 26,
+  "providerTimingBudget": "Actual routing adapter reservation calls recorded by a test double; this component does not prove persistent quota enforcement or account billing",
+  "componentEvidenceBoundary": "Earlier isolated/focused receipts certify only their recorded component bytes. The final full gate certifies integrated executable hashes. Historical failures are unchanged.",
+  "artifacts": {
+    "docs/assets/easy-clarity-release-verification.json": {
+      "source": "work/release-gates/full-3D1GgY/release-verification.json",
+      "sha256": "d92592e8cb002650c965e0353849c25d0472aa6e25a61c8d4feb683e63a65a59"
+    },
+    "docs/assets/easy-clarity-node-tests.log": {
+      "source": "work/release-gates/full-3D1GgY/node-tests.log",
+      "sha256": "fd538cf5aa4e0e90708c5b201f6f6ea2c34b6b0dceef74c655c69057ba18a603"
+    },
+    "docs/assets/easy-clarity-lint.log": {
+      "source": "work/release-gates/full-3D1GgY/lint.log",
+      "sha256": "ea6547e7a7c6950cb5e2d9905cbf70fe78c14493f8d604b55fe695f33c2742cc"
+    },
+    "docs/assets/easy-clarity-typecheck.log": {
+      "source": "work/release-gates/full-3D1GgY/typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/assets/easy-clarity-build.log": {
+      "source": "work/release-gates/full-3D1GgY/build.log",
+      "sha256": "de3fe5ab1dab2c3d2d8c4719ef777276482105f4ebbb1ecd8149dad98872e4f5"
+    },
+    "docs/assets/easy-clarity-browser-guided.log": {
+      "source": "work/release-gates/full-3D1GgY/browser-guided.log",
+      "sha256": "d47a06aca6b3565b27f9984540933551dd70e94a795076d7c83bf6afc5634b25"
+    },
+    "docs/assets/easy-clarity-browser-profile.log": {
+      "source": "work/release-gates/full-3D1GgY/browser-profile.log",
+      "sha256": "129a17bf3594d210d2ad2aadb5074b4422d830c2af72fe17612dd37d93016b6e"
+    },
+    "docs/assets/easy-clarity-browser-sources.log": {
+      "source": "work/release-gates/full-3D1GgY/browser-sources.log",
+      "sha256": "531318b64babac8b0d9f03cfb3f1a8d042bd840eba5e217b779f985a4d744804"
+    },
+    "docs/assets/easy-clarity-browser-easy-basic.log": {
+      "source": "work/release-gates/full-3D1GgY/browser-easy-basic.log",
+      "sha256": "0c4a0245408b904ee93c53645726fa280843c958487b96c2deda03d18383de0a"
+    },
+    "docs/assets/easy-clarity-browser-joint.log": {
+      "source": "work/release-gates/full-3D1GgY/browser-joint.log",
+      "sha256": "9d872b4082024b3458a579441944f6946efa154de668baeab294a754143907ae"
+    },
+    "docs/assets/easy-clarity-browser-fuel.log": {
+      "source": "work/release-gates/full-3D1GgY/browser-fuel.log",
+      "sha256": "5a42236588968ad664ab7b6dd7543ab22185df27f6565f8c7e06a95ae1af0747"
+    },
+    "docs/assets/easy-clarity-browser-ev.log": {
+      "source": "work/release-gates/full-3D1GgY/browser-ev.log",
+      "sha256": "397de84737afaea94e0c0b81f3ce57918efc44d0bbf901d956b6895883761820"
+    },
+    "docs/assets/easy-clarity-browser-google.log": {
+      "source": "work/release-gates/full-3D1GgY/browser-google.log",
+      "sha256": "da2bc9782d18048585bceb28ed88c8b342434323893c15a12f2db5045b4155b4"
+    },
+    "docs/assets/easy-clarity-browser-change.log": {
+      "source": "work/release-gates/full-3D1GgY/browser-change.log",
+      "sha256": "8b44769ec5631b6e9a6930f399c5bbab373af8d6fe62db9e6ec77b60558f4ef4"
+    },
+    "docs/assets/easy-clarity-browser-recheck.log": {
+      "source": "work/release-gates/full-3D1GgY/browser-recheck.log",
+      "sha256": "3e5243aaf6b0455871492db28ee705b8e3d6a4305eba8634bfb105bf26056fbb"
+    },
+    "docs/assets/easy-clarity-browser-timeline.log": {
+      "source": "work/release-gates/full-3D1GgY/browser-timeline.log",
+      "sha256": "17dea938739534db236ba2865719f9da48ab24d1996f35708f9ea3d81a4d7c29"
+    },
+    "docs/assets/easy-clarity-browser-interface.log": {
+      "source": "work/release-gates/full-3D1GgY/browser-interface.log",
+      "sha256": "9cbf6dc0171733a617752d2e7a16f6f457d7b6dec8af2fab6bab6ae46223f82e"
+    },
+    "docs/assets/easy-clarity-browser-navigation.log": {
+      "source": "work/release-gates/full-3D1GgY/browser-navigation.log",
+      "sha256": "12dccbd4965aea2d6b165f02d4e728597f733e020571523ac7c04ea3b5ea877f"
+    },
+    "docs/assets/easy-clarity-browser-navigation-accessibility.log": {
+      "source": "work/release-gates/full-3D1GgY/browser-navigation-accessibility.log",
+      "sha256": "8bd3f11e683685cd96b81b6abda9f67eab63d6df831c6ce8b82d0ba661c0ee30"
+    },
+    "docs/assets/easy-clarity-browser-gps.log": {
+      "source": "work/release-gates/full-3D1GgY/browser-gps.log",
+      "sha256": "127e7e158a45e53755263b76924f4b0ea7440e2ad4dfd6c32a872849e5b6f895"
+    },
+    "docs/assets/easy-clarity-browser-updates.log": {
+      "source": "work/release-gates/full-3D1GgY/browser-updates.log",
+      "sha256": "565279417630068d0c37911f5d89e136ab4e0085eca10855c30c25afe32db0b8"
+    },
+    "docs/assets/easy-clarity-browser-storage-access.log": {
+      "source": "work/release-gates/full-3D1GgY/browser-storage-access.log",
+      "sha256": "79cd6b17f8c244ae966bb04f0668d53530f881988ba5bf4b9362a7adeaf0a0bc"
+    },
+    "docs/assets/easy-clarity-browser-shell-coherence.log": {
+      "source": "work/release-gates/full-3D1GgY/browser-shell-coherence.log",
+      "sha256": "8103078c9077a61e73cca424593dfd63303205ff55818cd3b92c2b3442939457"
+    },
+    "docs/assets/easy-clarity-browser-sample-history.log": {
+      "source": "work/release-gates/full-3D1GgY/browser-sample-history.log",
+      "sha256": "e0f5520662ab153c53dccb683e736b46c6b39c15ef7e5c17d388eb577ad802f1"
+    },
+    "docs/assets/easy-clarity-browser-saved-meal-policy.log": {
+      "source": "work/release-gates/full-3D1GgY/browser-saved-meal-policy.log",
+      "sha256": "c0a49fd595fcf71e3efdcdd62297694d8ef8747c5f0247e9a87b48f534061a02"
+    },
+    "docs/assets/easy-clarity-browser-road-history-integrity.log": {
+      "source": "work/release-gates/full-3D1GgY/browser-road-history-integrity.log",
+      "sha256": "e008816e4704f30626bdf18ad5a73df2cc83bc7b04387abcd8c151ed11d52cc1"
+    },
+    "docs/assets/easy-clarity-browser-planner-capacity.log": {
+      "source": "work/release-gates/full-3D1GgY/browser-planner-capacity.log",
+      "sha256": "4690b9869bfb3aafc296f7992e6e3a5edbc8d26a85a61f20fea8a56557c8af16"
+    },
+    "docs/assets/easy-clarity-browser-next-stop-context.log": {
+      "source": "work/release-gates/full-3D1GgY/browser-next-stop-context.log",
+      "sha256": "d51396043ec7d2bb30115224ed0482057ef868a21818db10d44288f70b870a59"
+    },
+    "docs/assets/easy-clarity-browser-installed-repair.log": {
+      "source": "work/release-gates/full-3D1GgY/browser-installed-repair.log",
+      "sha256": "7a3fbd966e87b565c9f64b4d1a386a235221dbc21a4d569e15a76d1c647f6ee0"
+    },
+    "docs/assets/easy-clarity-browser-meal-batch.log": {
+      "source": "work/release-gates/full-3D1GgY/browser-meal-batch.log",
+      "sha256": "95d54363e9d7a5e47eaad23450b87b465922a201d604db6fbbd0d42793cd7153"
+    },
+    "docs/assets/easy-clarity-browser-meal-recovery.log": {
+      "source": "work/release-gates/full-3D1GgY/browser-meal-recovery.log",
+      "sha256": "8c0436b838570b90434987e42d0dfd72944ec5a8862f4bc8d50159b43151b7a6"
+    },
+    "docs/assets/easy-clarity-browser-guided.json": {
+      "source": "work/release-gates/full-3D1GgY/browser-guided/guided-trip-report.json",
+      "sha256": "c1223cc57ff3409893e7836971cd0e6de077378e0d5a1ae7b57e787ae8e68688"
+    },
+    "docs/assets/easy-clarity-browser-profile.json": {
+      "source": "work/release-gates/full-3D1GgY/browser-profile/guided-profile-report.json",
+      "sha256": "d0e1bf990a18d40ef8a525795be33d41f1883abf18801bcb746b6f224cc5ddd0"
+    },
+    "docs/assets/easy-clarity-browser-sources.json": {
+      "source": "work/release-gates/full-3D1GgY/browser-sources/trip-source-preparation-report.json",
+      "sha256": "e167765a0dd5db49369769c4e3110ca992c08356feed05ebad83f59af0e2c3e0"
+    },
+    "docs/assets/easy-clarity-browser-easy-basic.json": {
+      "source": "work/release-gates/full-3D1GgY/browser-easy-basic/easy-trip-drafts-report.json",
+      "sha256": "0825e5db6d98e8a36ee6fa4a4335a13bbe6108bc906bf872e12a5a8d8d743d71"
+    },
+    "docs/assets/easy-clarity-browser-joint.json": {
+      "source": "work/release-gates/full-3D1GgY/browser-joint/easy-joint-report.json",
+      "sha256": "1dc114ec431c5dfe7f90e6aa48996959e529e447ae4f085bd1086513aec75baf"
+    },
+    "docs/assets/easy-clarity-browser-fuel.json": {
+      "source": "work/release-gates/full-3D1GgY/browser-fuel/easy-fuel-report.json",
+      "sha256": "e6e8411d1e66ab29c85916c9d1eabb250ad93b4caf72bc129dc3ed0ac5731e87"
+    },
+    "docs/assets/easy-clarity-browser-ev.json": {
+      "source": "work/release-gates/full-3D1GgY/browser-ev/easy-ev-report.json",
+      "sha256": "12fc0eb39732b9eea32631400f9f8c7854488dc36eba0973d135acdf706b515e"
+    },
+    "docs/assets/easy-clarity-browser-google.json": {
+      "source": "work/release-gates/full-3D1GgY/browser-google/google-venues-report.json",
+      "sha256": "38b8414475fd1fefc3996d53031980f82d7f6057be8cd0486a635c9b5d952239"
+    },
+    "docs/assets/easy-clarity-browser-change.json": {
+      "source": "work/release-gates/full-3D1GgY/browser-change/trip-stop-change-verification.json",
+      "sha256": "28a81d53a2bdaac69e9a64108aef3aa2957019d6f57fd76ad3f065b737f1931d"
+    },
+    "docs/assets/easy-clarity-browser-recheck.json": {
+      "source": "work/release-gates/full-3D1GgY/browser-recheck/trip-recheck-verification.json",
+      "sha256": "42a2fba12adab391f42e7fbe1a86f0d7844ab4fc483467bbeeb441164855e0c1"
+    },
+    "docs/assets/easy-clarity-browser-timeline.json": {
+      "source": "work/release-gates/full-3D1GgY/browser-timeline/trip-timeline-verification.json",
+      "sha256": "1caf1883a5a87ff22bd9e1619c415796f5782b0660111ed5a3ddef1ce8b4ea2f"
+    },
+    "docs/assets/easy-clarity-browser-interface.json": {
+      "source": "work/release-gates/full-3D1GgY/browser-interface/trip-interface-report.json",
+      "sha256": "15797bd74cd90b79c7ae37ffee6e5a68aed6377658cd537f5999f8e82c2dda8f"
+    },
+    "docs/assets/easy-clarity-browser-navigation.json": {
+      "source": "work/release-gates/full-3D1GgY/browser-navigation/navigation-phone-browser-report.json",
+      "sha256": "e4d9d3c279db30bc7aa0548bd80459b664d9d16e9e0b68bee3f0965fcafea158"
+    },
+    "docs/assets/easy-clarity-browser-navigation-accessibility.json": {
+      "source": "work/release-gates/full-3D1GgY/browser-navigation-accessibility/navigation-accessibility-report.json",
+      "sha256": "9fba52647b2281f118c25b6cf7357250e6676de6d5b99dc0b89a2829fd4999f5"
+    },
+    "docs/assets/easy-clarity-browser-gps.json": {
+      "source": "work/release-gates/full-3D1GgY/browser-gps/gps-browser-report.json",
+      "sha256": "ac515055b1c94e9773dc7ae460d8d05b48569e7347e4191fe232aeecf8410b76"
+    },
+    "docs/assets/easy-clarity-browser-updates.json": {
+      "source": "work/release-gates/full-3D1GgY/browser-updates/app-updates-verification.json",
+      "sha256": "b122a7713a11442ef2b1875f09db0ee45868392b78fce2acc486d9886205aac9"
+    },
+    "docs/assets/easy-clarity-browser-storage-access.json": {
+      "source": "work/release-gates/full-3D1GgY/browser-storage-access/storage-access-browser-report.json",
+      "sha256": "e7ebdb6b0a07fe80cee7a4a8327cab5c53af48fcdcfe3b0ad27c5026deae1689"
+    },
+    "docs/assets/easy-clarity-browser-shell-coherence.json": {
+      "source": "work/release-gates/full-3D1GgY/browser-shell-coherence/shell-coherence-browser-report.json",
+      "sha256": "94f1b8943fd2a919e2e72c60462800437fc9450d4514ca228e501a65678b3dd0"
+    },
+    "docs/assets/easy-clarity-browser-sample-history.json": {
+      "source": "work/release-gates/full-3D1GgY/browser-sample-history/sample-storage-browser-report.json",
+      "sha256": "cdb75af883703dc70d50baf63f921060b332dfe38aff4919d93f04fdbf72c4a4"
+    },
+    "docs/assets/easy-clarity-browser-saved-meal-policy.json": {
+      "source": "work/release-gates/full-3D1GgY/browser-saved-meal-policy/saved-meal-policy-report.json",
+      "sha256": "ace28cc6eb8bb45d993232b1c464ce22a329b601fc9dcf845b6198a780bad6fb"
+    },
+    "docs/assets/easy-clarity-browser-road-history-integrity.json": {
+      "source": "work/release-gates/full-3D1GgY/browser-road-history-integrity/road-history-integrity-browser-report.json",
+      "sha256": "771a211d2ad5a2ff6c76a898f34259ea2b30b9cdc73588decf4f0dcb8b1e617d"
+    },
+    "docs/assets/easy-clarity-browser-planner-capacity.json": {
+      "source": "work/release-gates/full-3D1GgY/browser-planner-capacity/planner-capacity-report.json",
+      "sha256": "51a767d3907c0a518ed10119425e407e16589153cbef9e3e6cc5bc940018c07a"
+    },
+    "docs/assets/easy-clarity-browser-next-stop-context.json": {
+      "source": "work/release-gates/full-3D1GgY/browser-next-stop-context/next-stop-context-browser-report.json",
+      "sha256": "85c9a302b0e31259899a9a18f6066b4f24672fab010696506c562de81a89848d"
+    },
+    "docs/assets/easy-clarity-browser-installed-repair.json": {
+      "source": "work/release-gates/full-3D1GgY/browser-installed-repair/installed-repair-browser-report.json",
+      "sha256": "c80d908cdbb54674ba8d920358b6d707d5681fda9c788f6d7d1a32e97e1ed34a"
+    },
+    "docs/assets/easy-clarity-browser-meal-batch.json": {
+      "source": "work/release-gates/full-3D1GgY/browser-meal-batch/meal-batch-browser-report.json",
+      "sha256": "51f7c8d89ea563e931c17c853b6f8b7bce042e82fef26b51f8523e8181055445"
+    },
+    "docs/assets/easy-clarity-browser-meal-recovery.json": {
+      "source": "work/release-gates/full-3D1GgY/browser-meal-recovery/meal-failure-recovery-report.json",
+      "sha256": "2ce0bef432b07a5fa950e7c916bfa5989b34da05c7258c36a80081557cf8067b"
+    },
+    "docs/assets/easy-clarity-source-fix-nationality-en-390.png": {
+      "source": "work/release-gates/full-3D1GgY/browser-meal-batch/source-fix-nationality-en-390.png",
+      "sha256": "6ae50cdbac45e8d992d9136d70739e5997e9e1f3da0f1dc7763716c0dca5a91c"
+    },
+    "docs/assets/easy-clarity-source-fix-nationality-fr-320.png": {
+      "source": "work/release-gates/full-3D1GgY/browser-meal-batch/source-fix-nationality-fr-320.png",
+      "sha256": "0dac56462e48e96754367c5972c89568cf206686375fd81be69fc84c1338da67"
+    },
+    "docs/assets/easy-clarity-meal-composition-busy-en-390.png": {
+      "source": "work/release-gates/full-3D1GgY/browser-meal-batch/meal-composition-busy-en-390.png",
+      "sha256": "116bb3269b5ffae4c1a2df65f90d370b8d9fa5843ae34b151b1a583d652d25a4"
+    },
+    "docs/assets/easy-clarity-meal-composition-busy-fr-320.png": {
+      "source": "work/release-gates/full-3D1GgY/browser-meal-batch/meal-composition-busy-fr-320.png",
+      "sha256": "67b51ffdc6f91c6c578fe60ec2bab953204a3283efff9767800e2bb3170d521b"
+    },
+    "docs/assets/easy-clarity-meal-batch-six-window-en-390.png": {
+      "source": "work/release-gates/full-3D1GgY/browser-meal-batch/meal-batch-six-window-en-390.png",
+      "sha256": "e35c35fb0da6dd6e4e714f9ca9486de880bc7ee5a15b107b324e8b62600bfc81"
+    },
+    "docs/assets/easy-clarity-meal-batch-six-window-fr-320.png": {
+      "source": "work/release-gates/full-3D1GgY/browser-meal-batch/meal-batch-six-window-fr-320.png",
+      "sha256": "7e82232170eccea0c806e5a26fbf50e0e8a383b678e57170baa5d6e2468287e6"
+    },
+    "docs/assets/easy-clarity-meal-recovery-primary-retry-en-390.png": {
+      "source": "work/release-gates/full-3D1GgY/browser-meal-recovery/meal-recovery-primary-retry-en-390.png",
+      "sha256": "5a30fc67baff08a5869c68b29f49d56e152ba10d5d233b255d2b76dd375136dd"
+    },
+    "docs/assets/easy-clarity-meal-recovery-disabled-en-390.png": {
+      "source": "work/release-gates/full-3D1GgY/browser-meal-recovery/meal-recovery-disabled-en-390.png",
+      "sha256": "aa847e9de062bd5eaf8982ecdac2b849408c49b8f34f037e3bf24f29d53fbf5f"
+    },
+    "docs/assets/easy-clarity-meal-recovery-deadline-en-390.png": {
+      "source": "work/release-gates/full-3D1GgY/browser-meal-recovery/meal-recovery-deadline-en-390.png",
+      "sha256": "643ba98cb379f91c91fba6f50cd64dbf3aee74391023a38b9bde8151c9e79ef9"
+    },
+    "docs/assets/easy-clarity-meal-recovery-primary-retry-fr-320.png": {
+      "source": "work/release-gates/full-3D1GgY/browser-meal-recovery/meal-recovery-primary-retry-fr-320.png",
+      "sha256": "5922ecf55055201913d5044352b9b1666f4dee09bd8c1d093212112a91fb3fbd"
+    },
+    "docs/assets/easy-clarity-meal-recovery-disabled-fr-320.png": {
+      "source": "work/release-gates/full-3D1GgY/browser-meal-recovery/meal-recovery-disabled-fr-320.png",
+      "sha256": "b8081b00264e89c01bb24a1787214e74c1e80054d374a134302e5c692121beff"
+    },
+    "docs/assets/easy-clarity-meal-recovery-deadline-fr-320.png": {
+      "source": "work/release-gates/full-3D1GgY/browser-meal-recovery/meal-recovery-deadline-fr-320.png",
+      "sha256": "fa0b52091231031a3693e95a193a88740bd14df507128c466402e352186ef023"
+    },
+    "docs/assets/easy-clarity-source-fix-timing-en-390.png": {
+      "source": "work/release-gates/full-3D1GgY/browser-meal-recovery/source-fix-timing-en-390.png",
+      "sha256": "ab43d8551ed1674580bf46036a7f7b6b520857e4162ee69d92bd96228c01445c"
+    },
+    "docs/assets/easy-clarity-source-fix-timing-fr-320.png": {
+      "source": "work/release-gates/full-3D1GgY/browser-meal-recovery/source-fix-timing-fr-320.png",
+      "sha256": "9aa659d62d726e51cc668c83d93c14b8f572f7628eceda05c0221c1d6bcc06b3"
+    },
+    "docs/assets/easy-clarity-trip-timeline-en-320-700.png": {
+      "source": "work/release-gates/full-3D1GgY/browser-timeline/trip-timeline-en-320-700.png",
+      "sha256": "681fc07768a575920d48a785196a87d7148483e7b1c7501e90397026993986ac"
+    },
+    "docs/assets/easy-clarity-trip-timeline-night-en-320-700.png": {
+      "source": "work/release-gates/full-3D1GgY/browser-timeline/trip-timeline-night-en-320-700.png",
+      "sha256": "52445ec50baba5aa4c7334f9bdd770c3656a364106fa28d78eb0fd5cbd3758ec"
+    },
+    "docs/assets/easy-clarity-trip-timeline-en-320-844.png": {
+      "source": "work/release-gates/full-3D1GgY/browser-timeline/trip-timeline-en-320-844.png",
+      "sha256": "bc9d7b5c8d86ba7ad421fd999de66ab41923e12aec69b5b5e182d96634333f01"
+    },
+    "docs/assets/easy-clarity-trip-timeline-night-en-320-844.png": {
+      "source": "work/release-gates/full-3D1GgY/browser-timeline/trip-timeline-night-en-320-844.png",
+      "sha256": "6a80ab95bededdbac9512515c1fd5b52f39964e308b1f3445290b6caefbcd2e7"
+    },
+    "docs/assets/easy-clarity-trip-timeline-en-390-844.png": {
+      "source": "work/release-gates/full-3D1GgY/browser-timeline/trip-timeline-en-390-844.png",
+      "sha256": "396bd923fd5b7707fd4c955c53c228aa5d608de77aff31624c18c1c78406c12b"
+    },
+    "docs/assets/easy-clarity-trip-timeline-night-en-390-844.png": {
+      "source": "work/release-gates/full-3D1GgY/browser-timeline/trip-timeline-night-en-390-844.png",
+      "sha256": "ad2bb394703f79c690b587397e96e118d3ce7dfc969f257c93da45eff97c37a2"
+    },
+    "docs/assets/easy-clarity-trip-timeline-fr-320-700.png": {
+      "source": "work/release-gates/full-3D1GgY/browser-timeline/trip-timeline-fr-320-700.png",
+      "sha256": "69583705b92b2a97f76826cb1b163d0cce0cda4c43a8699d2d4998d818882ad2"
+    },
+    "docs/assets/easy-clarity-trip-timeline-night-fr-320-700.png": {
+      "source": "work/release-gates/full-3D1GgY/browser-timeline/trip-timeline-night-fr-320-700.png",
+      "sha256": "169db523e9d7aa465fcec282368a836089e770481e366ffaa93555d044232fa9"
+    },
+    "docs/assets/easy-clarity-trip-timeline-fr-320-844.png": {
+      "source": "work/release-gates/full-3D1GgY/browser-timeline/trip-timeline-fr-320-844.png",
+      "sha256": "5aec12c02e2c5adc12ba164d108c793b992f53edc1e00a0c02b072d493ab63eb"
+    },
+    "docs/assets/easy-clarity-trip-timeline-night-fr-320-844.png": {
+      "source": "work/release-gates/full-3D1GgY/browser-timeline/trip-timeline-night-fr-320-844.png",
+      "sha256": "655cd95f35aa4e4b058f24261fc40dd62bd7759410d2600e77fe6b85c49101e7"
+    },
+    "docs/assets/easy-clarity-trip-timeline-fr-390-844.png": {
+      "source": "work/release-gates/full-3D1GgY/browser-timeline/trip-timeline-fr-390-844.png",
+      "sha256": "faee13ff1f9e259db7d3d3b28ab8a4013aa23dc1b8da25c18c102262c120bad4"
+    },
+    "docs/assets/easy-clarity-trip-timeline-night-fr-390-844.png": {
+      "source": "work/release-gates/full-3D1GgY/browser-timeline/trip-timeline-night-fr-390-844.png",
+      "sha256": "d0b63ad2392d48d101b376a5637a7d3c1d3b10cb5402f6b26193c9172c5c0303"
+    },
+    "docs/assets/easy-clarity-trip-timeline-editing-open-osrm-390.png": {
+      "source": "work/release-gates/full-3D1GgY/browser-timeline/trip-timeline-editing-open-osrm-390.png",
+      "sha256": "0474f8034399e39843145c28db92d3f58d174c593a6f2b0da2987b3866a3b010"
+    },
+    "docs/assets/easy-clarity-trip-timeline-basis-osrm-en-390.png": {
+      "source": "work/release-gates/full-3D1GgY/browser-timeline/trip-timeline-basis-osrm-en-390.png",
+      "sha256": "793a9d14c64f499e23c98bfa151cd089331c0763999467c70d1d1be2bdc86cfc"
+    },
+    "docs/assets/easy-clarity-trip-timeline-basis-osrm-fr-390.png": {
+      "source": "work/release-gates/full-3D1GgY/browser-timeline/trip-timeline-basis-osrm-fr-390.png",
+      "sha256": "46e903bda117581250bc2bfdf4498e0b66c2946284b32cf2411efb74c8218ff9"
+    },
+    "docs/assets/easy-clarity-trip-timeline-editing-open-tomtom-390.png": {
+      "source": "work/release-gates/full-3D1GgY/browser-timeline/trip-timeline-editing-open-tomtom-390.png",
+      "sha256": "0474f8034399e39843145c28db92d3f58d174c593a6f2b0da2987b3866a3b010"
+    },
+    "docs/assets/easy-clarity-trip-timeline-basis-tomtom-en-390.png": {
+      "source": "work/release-gates/full-3D1GgY/browser-timeline/trip-timeline-basis-tomtom-en-390.png",
+      "sha256": "51917ba22470000e73ee8dd18fbc74b2744e001c74b00309e02a4e87cbb58bf2"
+    },
+    "docs/assets/easy-clarity-trip-timeline-basis-tomtom-fr-390.png": {
+      "source": "work/release-gates/full-3D1GgY/browser-timeline/trip-timeline-basis-tomtom-fr-390.png",
+      "sha256": "5655a5e17363dbbb34f4bfd59b75580c877d22be2a8b5f19c5b8d56f0b23b640"
+    },
+    "docs/assets/easy-clarity-unit-red-final.log": {
+      "source": "work/easy-clarity-next/unit-red-final.log",
+      "sha256": "4a315a6e55544bdf1c4df1ba8b15aad2103188f7bd153f5b29cae225ec2db086"
+    },
+    "docs/assets/easy-clarity-red-source-hashes-final.json": {
+      "source": "work/easy-clarity-next/red-source-hashes-final.json",
+      "sha256": "bebf690447d7ca8521d6dfc91c69377d9f4620783e8f3f266a7975b28cfd8a5d"
+    },
+    "docs/assets/easy-clarity-unit-green.log": {
+      "source": "work/easy-clarity-next/unit-green.log",
+      "sha256": "17f6f53a2a766930578be88143fbbe7d32d027a6e9a38db5f60c69aca639259f"
+    },
+    "docs/assets/easy-clarity-related-green-final.log": {
+      "source": "work/easy-clarity-next/related-green-final.log",
+      "sha256": "81123a465281a06a7cdd371c29f762976e2c1a5c712182a5f51ac6c6db1bc359"
+    },
+    "docs/assets/easy-clarity-visual-before.json": {
+      "source": "work/easy-clarity-next/visual-before.json",
+      "sha256": "b2ef0314a2638a3fa755344cd24c73b18c449f224a2a298b104990e84e2ba7b6"
+    },
+    "docs/assets/easy-clarity-visual-after.json": {
+      "source": "work/easy-clarity-next/visual-after.json",
+      "sha256": "cd543b529b4f55c6c1eb5f1ff4a70fb2ff0afdd3b8ae94467b60d9f420c1616f"
+    },
+    "docs/assets/easy-clarity-visual-final.json": {
+      "source": "work/easy-clarity-next/visual-final.json",
+      "sha256": "2f71348a133724ac367c2b6c7cc0488cb0736d4abe9d24e107cd6a45fc400fc2"
+    },
+    "docs/assets/easy-clarity-duration-label-red.log": {
+      "source": "work/easy-clarity-next/duration-label-red.log",
+      "sha256": "96423bd6ca580a165c2e3b332c76b2f7a8ea9acff1f229c9c429717f669d8311"
+    },
+    "docs/assets/easy-clarity-integrated-green.log": {
+      "source": "work/easy-clarity-next/integrated-green.log",
+      "sha256": "69f8fda9b4392252edc50ba17d830bfa1b73f8d79d05ddc5f34ce8103d349575"
+    },
+    "docs/assets/easy-clarity-final-related-green.log": {
+      "source": "work/easy-clarity-next/final-related-green.log",
+      "sha256": "253dcbad727a687a2ea73664ed02ef6bb86e2eef48f6c024305963c8d2fe941d"
+    },
+    "docs/assets/easy-clarity-timing-basis-red.log": {
+      "source": "work/easy-clarity-next/timing-basis-red.log",
+      "sha256": "d32e66d6312b1e43b245ab4b56f7cc485a0361e6e8bb63670226535ebd85b309"
+    },
+    "docs/assets/easy-clarity-timing-basis-green.log": {
+      "source": "work/easy-clarity-next/timing-basis-green.log",
+      "sha256": "a837ae2c127a536f8e3aa5d7a44a474ecdabbe80a258effbee42c65fc6153ea9"
+    },
+    "docs/assets/easy-clarity-timing-typecheck.log": {
+      "source": "work/easy-clarity-next/timing-typecheck.log",
+      "sha256": "9c36a73e33404fbacbe39fbfa6727678a0ce19cf13989fdee2190b0e648b480c"
+    },
+    "docs/assets/easy-clarity-timing-typecheck-final.log": {
+      "source": "work/easy-clarity-next/timing-typecheck-final.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/assets/easy-clarity-timing-lint.log": {
+      "source": "work/easy-clarity-next/timing-lint.log",
+      "sha256": "ea6547e7a7c6950cb5e2d9905cbf70fe78c14493f8d604b55fe695f33c2742cc"
+    },
+    "docs/assets/easy-clarity-isolated-elapsed-receipt.json": {
+      "source": "work/easy-clarity-next/elapsed-implementation/receipt.json",
+      "sha256": "effc1ecd3877e6c28c3a672c66f343907ed38026bd4b062152991281140b544b"
+    },
+    "docs/assets/easy-clarity-isolated-elapsed-red-final.log": {
+      "source": "work/easy-clarity-next/elapsed-implementation/red-final.log",
+      "sha256": "3e4bd9061f9921a1f9071e3730bb1809c9e3423b365eab7950a9642b4b872372"
+    },
+    "docs/assets/easy-clarity-isolated-elapsed-canonical-red.log": {
+      "source": "work/easy-clarity-next/elapsed-implementation/canonical-red.log",
+      "sha256": "35f6d17ebe2786ae73ebaaaf595539f60ab7b7f94b962e21c1a90d0500e82cb2"
+    },
+    "docs/assets/easy-clarity-isolated-elapsed-green-final.log": {
+      "source": "work/easy-clarity-next/elapsed-implementation/green-final.log",
+      "sha256": "b3d6ddb6cb13eddda0ae61df8230ab6944a14c57b9d8d11d064e4310b908d940"
+    },
+    "docs/assets/easy-clarity-isolated-elapsed-related-final.log": {
+      "source": "work/easy-clarity-next/elapsed-implementation/related-final.log",
+      "sha256": "118283049f6b1e18bf682a826f35150e60de511c8d58fb96e23544557dd9c270"
+    },
+    "docs/assets/easy-clarity-isolated-elapsed-transfer.patch": {
+      "source": "work/easy-clarity-next/elapsed-implementation/transfer.patch",
+      "sha256": "a72ce59feea7e9b2a7d62f202910ff87dc90817e5f7a57d471224e997939d0f7"
+    },
+    "docs/assets/easy-clarity-isolated-elapsed-typecheck-final.log": {
+      "source": "work/easy-clarity-next/elapsed-implementation/typecheck-final.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/assets/easy-clarity-isolated-elapsed-syntax.log": {
+      "source": "work/easy-clarity-next/elapsed-implementation/syntax.log",
+      "sha256": "6efcf27ce3d4feb50c41faeae810a6828bf0ee9cc7a3eed66785aa2ead0ea1da"
+    },
+    "docs/assets/easy-clarity-isolated-elapsed-lint.log": {
+      "source": "work/easy-clarity-next/elapsed-implementation/lint.log",
+      "sha256": "a7946183861844264bc8f24a5da9e834e21411abc815af42109185da8eeee29b"
+    },
+    "docs/assets/easy-clarity-focused-browser-receipt.json": {
+      "source": "work/easy-clarity-next/browser/receipt.json",
+      "sha256": "ed1b762e99e90600664bcf4378f757931c446013c128d755efe8768581b0c392"
+    },
+    "docs/assets/easy-clarity-served-red-receipt.json": {
+      "source": "work/easy-clarity-next/browser/red-receipt.json",
+      "sha256": "08c32f87b491b200d7b565260ca8c350555cd44d158f7b2cbccac68f24657db4"
+    },
+    "docs/assets/easy-clarity-served-red-failure.json": {
+      "source": "work/easy-clarity-next/browser/red-batch/meal-batch-failure.json",
+      "sha256": "9ac733e067c836c56487823c54381b647800c2c560882f8defadd679e4243ff1"
+    },
+    "docs/assets/easy-clarity-served-red-failure.png": {
+      "source": "work/easy-clarity-next/browser/red-batch/meal-batch-failure.png",
+      "sha256": "13968b34aca68f4dbffb23e0c9b7e0ba5366b396fc2f0bc82d9f4a6cf5d4bc8a"
+    },
+    "docs/assets/easy-clarity-earlier-failed-full-gate.json": {
+      "source": "work/release-gates/full-yoiq9U/release-verification.json",
+      "sha256": "6938090f6734e5059d9af2705ca041fafac131d1b6fffa58a75d5d0fb155fa0f"
+    },
+    "docs/assets/easy-clarity-earlier-failed-change.log": {
+      "source": "work/release-gates/full-yoiq9U/browser-change.log",
+      "sha256": "20ecc49b19f79f2ecd632c2ffc726a8f8d33e68c4a45383f8739feb484d18819"
+    },
+    "docs/assets/easy-clarity-timing-label-failed-full-gate.json": {
+      "source": "work/release-gates/full-8BtNY3/release-verification.json",
+      "sha256": "2615d1d6901b17c3a11690576f5ae232eacf77248b751a59a996aa69008fa046"
+    },
+    "docs/assets/easy-clarity-timing-label-failed-recheck.log": {
+      "source": "work/release-gates/full-8BtNY3/browser-recheck.log",
+      "sha256": "601f6c113f60b3cd9bb190874e9c0110a22088ea8f2c218cb30622a700417976"
+    },
+    "docs/assets/easy-clarity-timing-label-failed-recheck.png": {
+      "source": "work/release-gates/full-8BtNY3/browser-recheck/failure.png",
+      "sha256": "d75d7df8d4067eba4d47de60a88a09dbe74fbd39c121c9c319b65b347ca55864"
+    },
+    "docs/assets/easy-clarity-primary-review-failed-full-gate.json": {
+      "source": "work/release-gates/full-akjypI/release-verification.json",
+      "sha256": "92f93bb00d44ca77b67a046749ed492c9eb6459972877f46924300c44d7dab4b"
+    },
+    "docs/assets/easy-clarity-primary-review-failed-saved-policy.log": {
+      "source": "work/release-gates/full-akjypI/browser-saved-meal-policy.log",
+      "sha256": "46571700f05e7fe87b1fc6534e06111943d6ebbf37e88c74fb2ce256d5961ac7"
+    },
+    "docs/assets/easy-clarity-primary-review-failed-saved-policy.json": {
+      "source": "work/release-gates/full-akjypI/browser-saved-meal-policy/saved-meal-policy-failure.json",
+      "sha256": "c0b8081e278ae30f4d019f85c3d274814ac68f1cc8fd361056391778769f32f9"
+    },
+    "docs/assets/easy-clarity-primary-review-failed-saved-policy.png": {
+      "source": "work/release-gates/full-akjypI/browser-saved-meal-policy/saved-meal-policy-failure.png",
+      "sha256": "a2d45f46621ef128ccde145d1d7d9355554da09d28c9b07e559759434d0a3463"
+    },
+    "docs/assets/easy-clarity-component-timing-browser-accepted.log": {
+      "source": "work/easy-clarity-next/timing-browser-accepted.log",
+      "sha256": "46cc3a12990d7e28162150d1c2e404eeb69c46c4cb9af52eefe286db760dae58"
+    },
+    "docs/assets/easy-clarity-component-timing-browser-adapter-green.log": {
+      "source": "work/easy-clarity-next/timing-browser-adapter-green.log",
+      "sha256": "ec1c9ff12fd7bec1d1fb0ca77f33767fce1b6d4207014135f9cb64b924caf192"
+    },
+    "docs/assets/easy-clarity-component-timing-browser-complete.log": {
+      "source": "work/easy-clarity-next/timing-browser-complete.log",
+      "sha256": "98f6091279e7a5263262ffdb2443b8517f9654d7246e46028d512c00de7ceb45"
+    },
+    "docs/assets/easy-clarity-component-timing-browser-easy-green.log": {
+      "source": "work/easy-clarity-next/timing-browser-easy-green.log",
+      "sha256": "b6c287622b88547e593ed73de3699362ac782a2c077e72a2d2017cfb95d12dec"
+    },
+    "docs/assets/easy-clarity-component-timing-browser-final-green.log": {
+      "source": "work/easy-clarity-next/timing-browser-final-green.log",
+      "sha256": "36f49dfe3b2862b5c0f29520aaaaf27e6b65579413bb11b262c36a86b5309321"
+    },
+    "docs/assets/easy-clarity-component-timing-browser-final.log": {
+      "source": "work/easy-clarity-next/timing-browser-final.log",
+      "sha256": "34c82a0dca17d846e7114b55346c24e28e5e4a144784cf338d7418b6625c8217"
+    },
+    "docs/assets/easy-clarity-component-timing-browser-green.log": {
+      "source": "work/easy-clarity-next/timing-browser-green.log",
+      "sha256": "85952d5338e9d5e47f6312f70806f131abe4a4f09cf9f73d020c6ee6c19d3ced"
+    },
+    "docs/assets/easy-clarity-component-timing-browser-phone-return-typecheck.log": {
+      "source": "work/easy-clarity-next/timing-browser-phone-return-typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/assets/easy-clarity-component-timing-browser-phone-return.log": {
+      "source": "work/easy-clarity-next/timing-browser-phone-return.log",
+      "sha256": "17dea938739534db236ba2865719f9da48ab24d1996f35708f9ea3d81a4d7c29"
+    },
+    "docs/assets/easy-clarity-component-timing-browser-qualified.log": {
+      "source": "work/easy-clarity-next/timing-browser-qualified.log",
+      "sha256": "c3600c9d4462467aa3c6d1252b82af5c39163998c659535bf67d87fba8df0b9f"
+    },
+    "docs/assets/easy-clarity-component-timing-browser-retry.log": {
+      "source": "work/easy-clarity-next/timing-browser-retry.log",
+      "sha256": "d252894dca0d22c5d1f3e8fb91b5412e3367cea069c9f56e940aab0aee664529"
+    },
+    "docs/assets/easy-clarity-component-timing-browser-typecheck-final.log": {
+      "source": "work/easy-clarity-next/timing-browser-typecheck-final.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/assets/easy-clarity-component-timing-browser-typecheck.log": {
+      "source": "work/easy-clarity-next/timing-browser-typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/assets/easy-clarity-component-timing-browser.log": {
+      "source": "work/easy-clarity-next/timing-browser.log",
+      "sha256": "2917a8b599fd34c5a1fd904f7e9970457073433bfb156b9cbf68fc23f2f07071"
+    },
+    "docs/assets/easy-clarity-historical-timing-browser-failure.png": {
+      "source": "work/easy-clarity-next/timing-browser/failure.png",
+      "sha256": "e6d7c810ce80483fa24cbb3f209ade945fb039111a7f91fdcb8311e3d084a629"
+    },
+    "docs/assets/easy-clarity-historical-timing-browser-accepted-failure-basis-osrm.png": {
+      "source": "work/easy-clarity-next/timing-browser-accepted/failure-basis-osrm.png",
+      "sha256": "18b6e00238a351687e73f9686c9dbc48e0bdf7e779870acd766d38ca488280a7"
+    },
+    "docs/assets/easy-clarity-historical-timing-browser-accepted-failure.png": {
+      "source": "work/easy-clarity-next/timing-browser-accepted/failure.png",
+      "sha256": "bbaef52f6faca32e31df339b2222af27b9cbabb13b9a918a4e257dead536f297"
+    },
+    "docs/assets/easy-clarity-historical-timing-browser-adapter-green-failure-basis-osrm.png": {
+      "source": "work/easy-clarity-next/timing-browser-adapter-green/failure-basis-osrm.png",
+      "sha256": "5e8aaa99efc67b8f5b2ceebd0e7b456b99ea7d3fadc20df4c4d9e11e3b69136d"
+    },
+    "docs/assets/easy-clarity-historical-timing-browser-adapter-green-failure.png": {
+      "source": "work/easy-clarity-next/timing-browser-adapter-green/failure.png",
+      "sha256": "3a1331de2fe6d04ce4333521ec78b8b4a85853380b18ff86aad2bfcc10667cf4"
+    },
+    "docs/assets/easy-clarity-historical-timing-browser-complete-failure-basis-osrm.png": {
+      "source": "work/easy-clarity-next/timing-browser-complete/failure-basis-osrm.png",
+      "sha256": "6d0329dd8f703153fa9b5ff8d24ea2beaf8661c74a44c881f83227380b627a06"
+    },
+    "docs/assets/easy-clarity-historical-timing-browser-complete-failure.png": {
+      "source": "work/easy-clarity-next/timing-browser-complete/failure.png",
+      "sha256": "bbaef52f6faca32e31df339b2222af27b9cbabb13b9a918a4e257dead536f297"
+    },
+    "docs/assets/easy-clarity-historical-timing-browser-easy-green-failure-basis-osrm.png": {
+      "source": "work/easy-clarity-next/timing-browser-easy-green/failure-basis-osrm.png",
+      "sha256": "a373b5e8a40051af51d4584fe3e95eeb1a4a945c1eb090a753b055d721ef20fd"
+    },
+    "docs/assets/easy-clarity-historical-timing-browser-easy-green-failure.png": {
+      "source": "work/easy-clarity-next/timing-browser-easy-green/failure.png",
+      "sha256": "bbaef52f6faca32e31df339b2222af27b9cbabb13b9a918a4e257dead536f297"
+    },
+    "docs/assets/easy-clarity-historical-timing-browser-final-failure.png": {
+      "source": "work/easy-clarity-next/timing-browser-final/failure.png",
+      "sha256": "bbaef52f6faca32e31df339b2222af27b9cbabb13b9a918a4e257dead536f297"
+    },
+    "docs/assets/easy-clarity-historical-timing-browser-final-green-failure-basis-osrm.png": {
+      "source": "work/easy-clarity-next/timing-browser-final-green/failure-basis-osrm.png",
+      "sha256": "a373b5e8a40051af51d4584fe3e95eeb1a4a945c1eb090a753b055d721ef20fd"
+    },
+    "docs/assets/easy-clarity-historical-timing-browser-final-green-failure.png": {
+      "source": "work/easy-clarity-next/timing-browser-final-green/failure.png",
+      "sha256": "88601856dccd743c72f4975d0014309b98a0a0e7735f8fcb7763613903a3afeb"
+    },
+    "docs/assets/easy-clarity-historical-timing-browser-green-failure-basis-osrm.png": {
+      "source": "work/easy-clarity-next/timing-browser-green/failure-basis-osrm.png",
+      "sha256": "0455898a033040a22188716d77936a152b98e013f83d064c3d7896373ccd0cc6"
+    },
+    "docs/assets/easy-clarity-historical-timing-browser-green-failure.png": {
+      "source": "work/easy-clarity-next/timing-browser-green/failure.png",
+      "sha256": "bbaef52f6faca32e31df339b2222af27b9cbabb13b9a918a4e257dead536f297"
+    },
+    "docs/assets/easy-clarity-historical-timing-browser-retry-failure.png": {
+      "source": "work/easy-clarity-next/timing-browser-retry/failure.png",
+      "sha256": "e6d7c810ce80483fa24cbb3f209ade945fb039111a7f91fdcb8311e3d084a629"
+    },
+    "docs/assets/easy-clarity-component-final-label-next-stop-context.log": {
+      "source": "work/easy-clarity-next/final-label-next-stop-context.log",
+      "sha256": "d51396043ec7d2bb30115224ed0482057ef868a21818db10d44288f70b870a59"
+    },
+    "docs/assets/easy-clarity-component-final-label-trip-recheck-corrected.log": {
+      "source": "work/easy-clarity-next/final-label-trip-recheck-corrected.log",
+      "sha256": "3e5243aaf6b0455871492db28ee705b8e3d6a4305eba8634bfb105bf26056fbb"
+    },
+    "docs/assets/easy-clarity-component-final-label-trip-recheck.log": {
+      "source": "work/easy-clarity-next/final-label-trip-recheck.log",
+      "sha256": "2680d2b0453e304371c28e2374cfdaef6aeed199faad52c34dc455ea8accdd89"
+    },
+    "docs/assets/easy-clarity-component-final-label-typecheck.log": {
+      "source": "work/easy-clarity-next/final-label-typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/assets/easy-clarity-component-final-label-next-stop-context-next-stop-context-browser-report.json": {
+      "source": "work/easy-clarity-next/final-label-next-stop-context/next-stop-context-browser-report.json",
+      "sha256": "86460da6d7c4146d15233183dcec960cbcbbda2f40bc89271e0616f74d85c1e2"
+    },
+    "docs/assets/easy-clarity-historical-final-label-trip-recheck-failure.png": {
+      "source": "work/easy-clarity-next/final-label-trip-recheck/failure.png",
+      "sha256": "9e57fd9dd26cc8bbc22ea107611caeb3966143c0eeb9aa748ec4345340e32108"
+    },
+    "docs/assets/easy-clarity-component-final-label-trip-recheck-corrected-trip-recheck-verification.json": {
+      "source": "work/easy-clarity-next/final-label-trip-recheck-corrected/trip-recheck-verification.json",
+      "sha256": "42a2fba12adab391f42e7fbe1a86f0d7844ab4fc483467bbeeb441164855e0c1"
+    },
+    "docs/assets/easy-clarity-component-preflight-installed-repair.log": {
+      "source": "work/easy-clarity-next/preflight-installed-repair.log",
+      "sha256": "7a3fbd966e87b565c9f64b4d1a386a235221dbc21a4d569e15a76d1c647f6ee0"
+    },
+    "docs/assets/easy-clarity-component-preflight-meal-batch.log": {
+      "source": "work/easy-clarity-next/preflight-meal-batch.log",
+      "sha256": "0e2baf2b00a0fce696ff2f0e761168ce809fd7186f80782e46fba9c4b3b60c8c"
+    },
+    "docs/assets/easy-clarity-component-preflight-meal-recovery.log": {
+      "source": "work/easy-clarity-next/preflight-meal-recovery.log",
+      "sha256": "8c0436b838570b90434987e42d0dfd72944ec5a8862f4bc8d50159b43151b7a6"
+    },
+    "docs/assets/easy-clarity-component-preflight-next-stop-context.log": {
+      "source": "work/easy-clarity-next/preflight-next-stop-context.log",
+      "sha256": "d51396043ec7d2bb30115224ed0482057ef868a21818db10d44288f70b870a59"
+    },
+    "docs/assets/easy-clarity-component-preflight-planner-capacity.log": {
+      "source": "work/easy-clarity-next/preflight-planner-capacity.log",
+      "sha256": "4690b9869bfb3aafc296f7992e6e3a5edbc8d26a85a61f20fea8a56557c8af16"
+    },
+    "docs/assets/easy-clarity-component-preflight-road-history-integrity.log": {
+      "source": "work/easy-clarity-next/preflight-road-history-integrity.log",
+      "sha256": "e008816e4704f30626bdf18ad5a73df2cc83bc7b04387abcd8c151ed11d52cc1"
+    },
+    "docs/assets/easy-clarity-component-preflight-installed-repair-installed-repair-browser-report.json": {
+      "source": "work/easy-clarity-next/preflight-installed-repair/installed-repair-browser-report.json",
+      "sha256": "1cd9f1d86b90545650013243a3d4cb9b360122d2415909d67d04459530405c96"
+    },
+    "docs/assets/easy-clarity-component-preflight-meal-batch-meal-batch-browser-report.json": {
+      "source": "work/easy-clarity-next/preflight-meal-batch/meal-batch-browser-report.json",
+      "sha256": "1a0b6fabf9e76ad5ae49e8b5a9c10ed055097c2c480286af3f366520a80187b6"
+    },
+    "docs/assets/easy-clarity-component-preflight-meal-recovery-meal-failure-recovery-report.json": {
+      "source": "work/easy-clarity-next/preflight-meal-recovery/meal-failure-recovery-report.json",
+      "sha256": "2ce0bef432b07a5fa950e7c916bfa5989b34da05c7258c36a80081557cf8067b"
+    },
+    "docs/assets/easy-clarity-component-preflight-next-stop-context-next-stop-context-browser-report.json": {
+      "source": "work/easy-clarity-next/preflight-next-stop-context/next-stop-context-browser-report.json",
+      "sha256": "668c13433c9ed94399bfac63139450847cfb6b2734a3e4115578a7a3dc98c4bb"
+    },
+    "docs/assets/easy-clarity-component-preflight-planner-capacity-planner-capacity-report.json": {
+      "source": "work/easy-clarity-next/preflight-planner-capacity/planner-capacity-report.json",
+      "sha256": "a91b141e585eea96295622ee1c4a9f94314991cac55068b93c755f0f22ea12fc"
+    },
+    "docs/assets/easy-clarity-component-preflight-road-history-integrity-road-history-integrity-browser-report.json": {
+      "source": "work/easy-clarity-next/preflight-road-history-integrity/road-history-integrity-browser-report.json",
+      "sha256": "12f2fe261167ce46e4baa75c62ff0ed65c6fd576ce6320d8450af4a133c133e5"
+    },
+    "docs/assets/easy-clarity-component-saved-policy-check.log": {
+      "source": "work/easy-clarity-next/saved-policy-final/check.log",
+      "sha256": "c0a49fd595fcf71e3efdcdd62297694d8ef8747c5f0247e9a87b48f534061a02"
+    },
+    "docs/assets/easy-clarity-component-saved-policy-helper.diff": {
+      "source": "work/easy-clarity-next/saved-policy-final/helper.diff",
+      "sha256": "f850fd8ece584e8f8e54208b84bd9d01c2e675bc7610efc08963aca6f74163c1"
+    },
+    "docs/assets/easy-clarity-component-saved-policy-receipt.json": {
+      "source": "work/easy-clarity-next/saved-policy-final/receipt.json",
+      "sha256": "9aa86fd2335297d1389a4fba4efa13239a5ab94ca2986b3a51c0f072a9448810"
+    },
+    "docs/assets/easy-clarity-component-saved-policy-saved-meal-policy-report.json": {
+      "source": "work/easy-clarity-next/saved-policy-final/saved-meal-policy-report.json",
+      "sha256": "0260a15f5b973dff03cec35b89bd2423901af22c29d3c5b212cec53aeb302ccb"
+    },
+    "docs/assets/easy-clarity-last-helper-typecheck.log": {
+      "source": "work/easy-clarity-next/last-helper-typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/assets/easy-clarity-proxy-verification.json": {
+      "source": "work/planning-proxy/verification.json",
+      "sha256": "f295d974145db9a81c5d4be6813500805c236dafc61a37b4fa31842e0e5770c7"
+    },
+    "docs/assets/easy-clarity-proxy-source-before.json": {
+      "source": "work/planning-proxy/source-before.json",
+      "sha256": "9e340f20d36c800a42cd273f9c5b828f46ff85e29fca0a17d0b802fec5c0d4fe"
+    },
+    "docs/assets/easy-clarity-proxy-deadline-response.json": {
+      "source": "work/planning-proxy/deadline-response.json",
+      "sha256": "7ecbdda1422fd1cdae936cfea9aa511568a8a050c630827672970ebc28f7a841"
+    },
+    "docs/assets/easy-clarity-proxy-late-fixture-report.json": {
+      "source": "work/planning-proxy/late-fixture-report.json",
+      "sha256": "64f0201342f75401a9a5f0577835efe12237f99fea586d89d7ba7e327fad9470"
+    },
+    "docs/assets/easy-clarity-proxy-app.log": {
+      "source": "work/planning-proxy/app.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/assets/easy-clarity-proxy-caddy.log": {
+      "source": "work/planning-proxy/caddy.log",
+      "sha256": "fc2c7ffd81616ada62f2530acb7c8a3a86e43069ef948ac8dd45f050b051be3e"
+    }
+  },
+  "proxy": {
+    "checks": 3,
+    "matchingHashes": 236,
+    "cleanup": "owned containers/network removed",
+    "tlsVerified": false
+  },
+  "manualGates": [
+    {
+      "id": "authentic-trip",
+      "roadmap": [
+        "R05",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11"
+      ],
+      "requirement": "Licensed authentic meal, stay, energy and toll evidence for a complete reviewed itinerary, including contact fallback and missing/expired rates.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "signed-phones",
+      "roadmap": [
+        "R16",
+        "R17",
+        "R18"
+      ],
+      "requirement": "Exact signed Android/iOS artifact and HTTPS origin: physical GPS/consent, notifications, fold/IME/lifecycle, offline scope and receiving-map destination/order/return.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "operations",
+      "roadmap": [
+        "R19",
+        "R20",
+        "R21",
+        "R22"
+      ],
+      "requirement": "Approved hosting, TLS, privacy, measured budgets/load, provider outage, restore and rollback acceptance.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "traveller",
+      "roadmap": [
+        "R02",
+        "R03",
+        "R24",
+        "R25"
+      ],
+      "requirement": "Uncoached supported-trip completion, correct understanding of price/booking uncertainty, accessibility and visual rights.",
+      "status": "not-accepted"
+    }
+  ],
+  "productionReady": false,
+  "productionDeployed": false
+}

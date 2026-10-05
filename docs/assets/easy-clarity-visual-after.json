@@ -1,0 +1,14 @@
+{
+  "score": 92,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Compared with accepted Milo modals, the same typography, green/white palette and line icons remain; busy/correction now has one green primary action.",
+    "Station cards explicitly show discovery and unplanned energy; field correction preserves the focused 44px+ controls."
+  ],
+  "suggestions": [
+    "Continue progressive declarations and country-name selection in a later A16 stage.",
+    "Validate first-trip comprehension with travellers; these synthetic screenshots establish layout and identity only."
+  ],
+  "reasoning": "Actual EN390 timing and FR320 busy/field-correction screens retain the established visual style while removing competing Generate actions. This accepts visual consistency and observed hierarchy, not native or novice usability."
+}

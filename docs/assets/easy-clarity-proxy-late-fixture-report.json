@@ -1,0 +1,14 @@
+{
+  "testOnly": true,
+  "routeCalls": 1,
+  "routeReturned": true,
+  "routeAborted": true,
+  "abortElapsedMs": 28025,
+  "routeElapsedMs": 37001,
+  "registrationCalls": 0,
+  "externalProviderAttempts": 0,
+  "holdMs": 37000,
+  "seededRoads": 99,
+  "uid": 1000,
+  "nodeVersion": "v22.23.3"
+}

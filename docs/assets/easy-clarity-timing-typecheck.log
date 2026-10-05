@@ -1,0 +1,2 @@
+scripts/trip-timeline-browser-check.mjs(71,128): error TS2339: Property 'label' does not exist on type 'string | { label: string; coordinates: number[]; }'.
+  Property 'label' does not exist on type 'string'.

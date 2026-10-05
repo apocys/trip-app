@@ -1,0 +1,15 @@
+PASS Actual reviewed private itinerary Apply displays chosen hotel, two dates, driving legs and next morning restart in Easy
+PASS Timeline→map→exact stop details selection agrees and performs no supplier request or stop mutation
+PASS Reported reservation badge is qualified; existing guarded Remove remains intact and declined removal preserves it
+PASS EN/FR 320/390px full journey retains exact selection with 44px controls, visible map and no horizontal overflow
+PASS Explicit full journey and Edit trip switch presentation without supplier work or changing addresses
+PASS Existing Edit timing opens declared controls; missing overnight departure clears downstream clocks without changing the road
+PASS Offline presentation keeps chosen human addresses while revoking projected clocks and driving metrics
+PASS Reopened saved journey stays historical offline with the same exact stop and no authority revival
+PASS Clock expiry cannot revive historical estimates; no automatic GPS, unexpected supplier or runtime error
+PASS Actual OSRM adapter labels future dated EN/FR clocks with lookup-only road basis and observation; no automatic refetch
+PASS OSRM actual phone preferences open/close and Customize→Easy return preserve declarations; Full journey and Save remain reachable
+PASS OSRM expiry and saved offline history revoke timing basis/observation without reusing a fresh traffic claim
+PASS Actual TOMTOM adapter labels future dated EN/FR clocks with lookup-only road basis and observation; no automatic refetch
+PASS TOMTOM actual phone preferences open/close and Customize→Easy return preserve declarations; Full journey and Save remain reachable
+PASS TOMTOM expiry and saved offline history revoke timing basis/observation without reusing a fresh traffic claim

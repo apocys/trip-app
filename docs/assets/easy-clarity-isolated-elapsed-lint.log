@@ -1,0 +1,9 @@
+file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/easy-clarity-next/elapsed-candidate/scripts/shell-release-lib.mjs:35
+ if(!worker.match(/const CACHE = '[^']+'/)?.[0].includes(digest(actual))||actual!==expected||worker.match(/const RELEASE = '([^']+)'/)?.[1]!==digest(actual))throw Error('Public shell changed. Run npm run shell:refresh before verification/build.');
+                                                                                                                                                                   ^
+
+Error: Public shell changed. Run npm run shell:refresh before verification/build.
+    at verifyShell (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/easy-clarity-next/elapsed-candidate/scripts/shell-release-lib.mjs:35:164)
+    at async file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/easy-clarity-next/elapsed-candidate/scripts/check.mjs:2:1
+
+Node.js v22.23.1

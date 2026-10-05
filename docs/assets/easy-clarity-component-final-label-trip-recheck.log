@@ -1,0 +1,153 @@
+PASS Opening makes no request; detached fresh road preview/Cancel preserves chosen stops, meals, timing and reported reservation without supplier fan-out
+PASS EN phone preview stays readable with 44px controls, reduced motion and explicit Apply at 320/390 widths
+PASS Reviewed Apply keeps exact reservation/dates/party/order and selected pin with no booking or extra route call
+PASS French explicit refresh, preview, remaining checks and reservation status are localized
+PASS Closing a held routing request prevents late reopening or mutation
+PASS Escape restores the recreated exact itinerary action after a language redraw without applying the preview
+PASS Offline revokes returned preview and Apply; Cancel retains chosen declarations
+PASS Actual EV Apply clears old starting inventory/driving history for new confirmation while retaining manual offer, required charging and reservation
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Horaires prévus · trafic non confirmé/. Input:
+
+'Votre voyage\n' +
+  'Voir le voyage\n' +
+  '\n' +
+  'Horaires prévus · trafic inconnu · Europe/Paris\n' +
+  '\n' +
+  'Revérifier le voyage\n' +
+  'Modifier le trajet\n' +
+  'Modifier les horaires\n' +
+  'mer. 7 oct.\n' +
+  'Départ · 10:30\n' +
+  'TEST ONLY — Place Bellecour, Lyon\n' +
+  '2h 20 · 39,4 km\n' +
+  'Déjeuner · Recharge prévue\n' +
+  'TEST ONLY — Sample 1 Restaurant · TEST ONLY — 20 food avenue\n' +
+  'Arrivée 12:50\n' +
+  'Départ 13:50\n' +
+  'Pause · 30 min\n' +
+  'Activité · 30 min\n' +
+  'Plan énergie · tarif et disponibilité non confirmés\n' +
+  'Voir sur la carte\n' +
+  'Détails de l’étape\n' +
+  'Changer\n' +
+  '2h 20 · 22 km\n' +
+  'Nuitée\n' +
+  'TEST ONLY — Night 1 Garden\n' +
+  'Arrivée 16:10\n' +
+  'Départ Horaire inconnu\n' +
+  'Réservation déclarée par vous\n' +
+  'Voir sur la carte\n' +
+  'Détails de l’étape\n' +
+  'Changer\n' +
+  'Horaires à compléter\n' +
+  '2h 20 · 98,6 km\n' +
+  'Destination · Horaire inconnu\n' +
+  'TEST ONLY — Allées provençales, Montélimar\n' +
+  'Horaires et sources'
+
+    at file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/trip-recheck-browser-check.mjs:31:792 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'Votre voyage\n' +
+    'Voir le voyage\n' +
+    '\n' +
+    'Horaires prévus · trafic inconnu · Europe/Paris\n' +
+    '\n' +
+    'Revérifier le voyage\n' +
+    'Modifier le trajet\n' +
+    'Modifier les horaires\n' +
+    'mer. 7 oct.\n' +
+    'Départ · 10:30\n' +
+    '...',
+  expected: /Horaires prévus · trafic non confirmé/,
+  operator: 'match',
+  diff: 'simple'
+}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Horaires prévus · trafic non confirmé/. Input:
+
+'Votre voyage\n' +
+  'Voir le voyage\n' +
+  '\n' +
+  'Horaires prévus · trafic inconnu · Europe/Paris\n' +
+  '\n' +
+  'Revérifier le voyage\n' +
+  'Modifier le trajet\n' +
+  'Modifier les horaires\n' +
+  'mer. 7 oct.\n' +
+  'Départ · 10:30\n' +
+  'TEST ONLY — Place Bellecour, Lyon\n' +
+  '2h 20 · 39,4 km\n' +
+  'Déjeuner · Recharge prévue\n' +
+  'TEST ONLY — Sample 1 Restaurant · TEST ONLY — 20 food avenue\n' +
+  'Arrivée 12:50\n' +
+  'Départ 13:50\n' +
+  'Pause · 30 min\n' +
+  'Activité · 30 min\n' +
+  'Plan énergie · tarif et disponibilité non confirmés\n' +
+  'Voir sur la carte\n' +
+  'Détails de l’étape\n' +
+  'Changer\n' +
+  '2h 20 · 22 km\n' +
+  'Nuitée\n' +
+  'TEST ONLY — Night 1 Garden\n' +
+  'Arrivée 16:10\n' +
+  'Départ Horaire inconnu\n' +
+  'Réservation déclarée par vous\n' +
+  'Voir sur la carte\n' +
+  'Détails de l’étape\n' +
+  'Changer\n' +
+  'Horaires à compléter\n' +
+  '2h 20 · 98,6 km\n' +
+  'Destination · Horaire inconnu\n' +
+  'TEST ONLY — Allées provençales, Montélimar\n' +
+  'Horaires et sources'
+
+    at file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/scripts/trip-recheck-browser-check.mjs:31:792 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'Votre voyage\n' +
+    'Voir le voyage\n' +
+    '\n' +
+    'Horaires prévus · trafic inconnu · Europe/Paris\n' +
+    '\n' +
+    'Revérifier le voyage\n' +
+    'Modifier le trajet\n' +
+    'Modifier les horaires\n' +
+    'mer. 7 oct.\n' +
+    'Départ · 10:30\n' +
+    'TEST ONLY — Place Bellecour, Lyon\n' +
+    '2h 20 · 39,4 km\n' +
+    'Déjeuner · Recharge prévue\n' +
+    'TEST ONLY — Sample 1 Restaurant · TEST ONLY — 20 food avenue\n' +
+    'Arrivée 12:50\n' +
+    'Départ 13:50\n' +
+    'Pause · 30 min\n' +
+    'Activité · 30 min\n' +
+    'Plan énergie · tarif et disponibilité non confirmés\n' +
+    'Voir sur la carte\n' +
+    'Détails de l’étape\n' +
+    'Changer\n' +
+    '2h 20 · 22 km\n' +
+    'Nuitée\n' +
+    'TEST ONLY — Night 1 Garden\n' +
+    'Arrivée 16:10\n' +
+    'Départ Horaire inconnu\n' +
+    'Réservation déclarée par vous\n' +
+    'Voir sur la carte\n' +
+    'Détails de l’étape\n' +
+    'Changer\n' +
+    'Horaires à compléter\n' +
+    '2h 20 · 98,6 km\n' +
+    'Destination · Horaire inconnu\n' +
+    'TEST ONLY — Allées provençales, Montélimar\n' +
+    'Horaires et sources',
+  expected: /Horaires prévus · trafic non confirmé/,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v22.23.1

@@ -1,37 +1,34 @@
 # Hermes account and deployment handoff
 
-**Current actual-branch meal admission/retry handoff, 5 October 2026:** use [delivery scope](MEAL-COMPOSITION-ADMISSION.md), [search-controls migration](PLANNING-SEARCH-LIMITS.md), [frozen receipt](assets/meal-composition-admission-release-verification.json) and [ranked roadmap](EXPERIENCE-ROADMAP.md). All 26 local suites pass on exact committed executable bytes. Broader composition/binding, Easy clarity, authentic suppliers, signed phones and hosted rollout remain open. Credentials alone do not establish production readiness.
+**Current local handoff:** [scope](EASY-CLARITY.md), [ordered roadmap](EXPERIENCE-ROADMAP.md), [receipt](assets/easy-clarity-release-verification.json). **2,804 Node tests / 456 browser groups / all 26 mandatory suites**, with lint, both typechecks, build and 609 unchanged executable fingerprints.
 
 Copy-paste follow-up for Hermes:
 
 ```text
-Work in /Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app,
-branch main. Integrated executable commit: fa72474baa3be0dd3f9ef5541a0febbce431465f.
-Read docs/MEAL-COMPOSITION-ADMISSION.md, docs/PLANNING-SEARCH-LIMITS.md,
-docs/CAPABILITIES.md and the current 48-item docs/EXPERIENCE-ROADMAP.md.
-Evidence: docs/assets/meal-composition-admission-release-verification.json
-SHA256 91f341a81f1a39e6d6c1ff007b5331445b3871febc39f44e88835af12010ee8e.
-Byte lineage: docs/assets/meal-composition-admission-lineage.json.
-Actual local Caddy: docs/assets/meal-composition-admission-proxy-verification.json.
-Use approved provider accounts/restricted credentials in private configuration.
-Stop all instances before deliberate v1-to-v2 budget migration; preserve the
-latest counters and use a v2-compatible rollback. Never reset spent usage.
-Repeat the frozen full gate on exact proposed staging/release bytes.
-Retain actual physical restaurant accounting, all required meal obligations,
-original expiry/spending and complete branch admission; no cap increases.
-Accept authentic petrol/EV party costs, directed entrances/dated hours,
-contact fallback/charging backup, exact signed phones/receiving navigation,
-initial installed migration and hosted shutdown/drain/privacy/restore/rollback.
-Keep unresolved composition/binding/UX/traveller gates explicit.
-Report exact commit/artifacts, commands and PASS/FAIL evidence, spend,
-remaining blockers and whether anything was actually deployed.
+Work in /Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app, branch main.
+Integrated executable commit: 79a0d71bd3974de6b4f8a5f3bbc4aec5f59f1aa3.
+Receipt: docs/assets/easy-clarity-release-verification.json
+SHA256 d92592e8cb002650c965e0353849c25d0472aa6e25a61c8d4feb683e63a65a59
+Read docs/EASY-CLARITY.md, docs/CAPABILITIES.md, docs/PLANNING-SEARCH-LIMITS.md
+and the current 48-item docs/EXPERIENCE-ROADMAP.md.
+Retain primary correction, explicit energy inclusion, qualified dated duration,
+provider timing basis, source clocks, spending and all required alternatives/meals.
+Supply approved restricted provider credentials in private configuration.
+Repeat the full gate on exact proposed staging/release bytes; then separately
+accept authentic party costs, entrances/hours/EV backup, signed receiving-map
+navigation/lifecycle, initial migration and hosted drain/privacy/restore/rollback.
+Stop all instances before deliberate budget migration; preserve spent counters.
+Run uncoached traveller acceptance; complete comparison and sourced one-stop
+replacement remain implementation gates. Credentials alone are not acceptance.
+Report exact commit/artifacts, commands, PASS/FAIL evidence, spend, blockers
+and whether anything was actually deployed.
 ```
 
 Before staging acceptance, run [the full automated release gate](RELEASE-GATE.md) with its recorded external toolchain. It installs no packages and strips provider credentials from fixture subprocesses. Keep authentic account/price, signed physical phone and operational evidence separate; core CI alone cannot approve release.
 
 [Native text-size continuity](NATIVE-TEXT-ACCESSIBILITY.md) now handles Android font changes without recreating the open page and propagates iOS Dynamic Type through absolute text adjustment. The actual Android planner retains unsaved input through a system-font change/background return; genuine iOS WKWebView fixture checks retain input/focus at the largest category. Repeat on the real planner, exact signed artifacts and physical phones. One body-relative scale is not every native text-style curve; browser stress and simulator checks do not approve store readiness. [Earlier short-phone navigation coverage](NAVIGATION-ACCESSIBILITY.md) remains scoped to its recorded revision.
 
-**Current handoff, 3 October 2026:** consult the [capability matrix](CAPABILITIES.md) before configuration or release decisions. User approval resumed implementation of the review backlog; authentic source, signed-device and production acceptance remain open. The earlier stage notes below preserve historical scopes/counts and do not supersede that matrix. No account activation or deployment is established by this update.
+**Historical handoff, 3 October 2026:** consult the [capability matrix](CAPABILITIES.md) before configuration or release decisions. User approval resumed implementation of the review backlog; authentic source, signed-device and production acceptance remain open. The earlier stage notes below preserve historical scopes/counts and do not supersede that matrix. No account activation or deployment is established by this update.
 
 [First guided Easy stage](GUIDED-TRIP.md) now connects the primary plan action to matching stop preparation and compact reviewed choices. Repeat the guided served check with authentic sources and signed phones; full profile/traveller acceptance remains open.
 

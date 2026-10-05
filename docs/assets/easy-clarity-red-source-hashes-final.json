@@ -1,0 +1,6 @@
+{
+  "public/trip-source-preparation-ui.mjs": "2e19c9f4ff3d526ff42cf1979e3a81d80c827c1faa1fa2783abc273bad2bb2cf",
+  "public/trip-source-preparation-i18n.mjs": "0f0f15b8f4b584e7b0d11ad5c24609117963f7c10956eebeab035e181ddac54b",
+  "public/trip-source-preparation.css": "c78f012ff279a2db5a95a1766c64a3da3cfb7c9a59c3008912a1f4de9b502795",
+  "tests/trip-source-preparation-ui.test.mjs": "b1531567db16e3b2c8b47fe8fe7ffc3d8b305f38a4aee3027b485e92bb44fb49"
+}
