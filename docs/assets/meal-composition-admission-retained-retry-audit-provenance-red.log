@@ -1,0 +1,71 @@
+{
+  "audit": "raw-truncated-publication-to-explicit-retained-retry",
+  "sourceHashes": {
+    "public/easy-hotel-drafts.mjs": "b4d5713d98857a4790fdd60d691cf8777f41ea4d67ca36f58bc664349d7da293",
+    "public/stay-source-preparation.mjs": "e5b941bd8a510615e0d750b966955113cab2e4d7ff2121972277d3a91a018be6",
+    "public/overnight-journeys-ui.mjs": "c1f5f46f29d8af0d1d471f1feba3a4a9964664ff9f7d44fd37f7a958b4424c93",
+    "public/itinerary-comparison-ui.mjs": "2772b696e0b489683458d41d30a2f82df20894964776278b627d361d8de77058",
+    "server/live-trip.mjs": "eced51cd6c73c759b1f357b51a1ff4a117cddeddf7dec80254ec8beafaf8a362",
+    "tests/easy-hotel-drafts.test.mjs": "c3c6fe9cdedf1f8714c170aeb9143db2fc46b76df02f7998d1dc763a526aa458"
+  }
+}
+{
+  "initial": {
+    "status": "incomplete",
+    "reason": "partial",
+    "issues": [
+      [
+        "truncated"
+      ],
+      [
+        "truncated"
+      ]
+    ],
+    "rawTruncated": [
+      true,
+      true
+    ],
+    "retainedTruncated": [
+      null,
+      null
+    ]
+  },
+  "retry": {
+    "status": "incomplete",
+    "reason": "retained-coverage-unknown",
+    "issues": [
+      [
+        "retained-coverage-unknown"
+      ],
+      [
+        "retained-coverage-unknown"
+      ]
+    ]
+  },
+  "result": {
+    "status": "accepted",
+    "plans": 3,
+    "routeCalls": 3,
+    "mealCalls": 0
+  }
+}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: known original supplier truncation must not become eligible on explicit retry
++ actual - expected
+
++ 'accepted'
+- 'rejected'
+
+    at file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/retained-hotel-retry/audit-provenance-red.mjs:30:8 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'accepted',
+  expected: 'rejected',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.1

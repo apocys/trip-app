@@ -1,22 +1,24 @@
 # Hermes account and deployment handoff
 
-**Current meal-timetable/correction handoff, 5 October 2026:** use [delivery scope](MEAL-TIMETABLE-RECOVERY.md), [search-controls migration](PLANNING-SEARCH-LIMITS.md), [frozen receipt](assets/meal-timetable-correction-release-verification.json) and [ranked roadmap](EXPERIENCE-ROADMAP.md). All 26 local suites pass on exact committed executable bytes. Whole-composition admission, broader input binding, authentic suppliers, signed phones and hosted rollout remain open. Preserve original deadlines/spend; provider credentials alone do not establish production readiness.
+**Current actual-branch meal admission/retry handoff, 5 October 2026:** use [delivery scope](MEAL-COMPOSITION-ADMISSION.md), [search-controls migration](PLANNING-SEARCH-LIMITS.md), [frozen receipt](assets/meal-composition-admission-release-verification.json) and [ranked roadmap](EXPERIENCE-ROADMAP.md). All 26 local suites pass on exact committed executable bytes. Broader composition/binding, Easy clarity, authentic suppliers, signed phones and hosted rollout remain open. Credentials alone do not establish production readiness.
 
 Copy-paste follow-up for Hermes:
 
 ```text
 Work in /Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app,
-branch main. Integrated executable commit: 48497692b4e32c0541ed3c39be4fc55d508f32dc.
-Read docs/MEAL-TIMETABLE-RECOVERY.md, docs/PLANNING-SEARCH-LIMITS.md,
-docs/CAPABILITIES.md and the current 47-item docs/EXPERIENCE-ROADMAP.md.
-Evidence: docs/assets/meal-timetable-correction-release-verification.json
-SHA256 1470dee41ed7076d7edb0d11170bda4a0fd18a78e0a48c9e81b366e32090f91f.
-Byte lineage: docs/assets/meal-timetable-correction-lineage.json.
-Actual local Caddy: docs/assets/meal-timetable-correction-proxy-verification.json.
+branch main. Integrated executable commit: fa72474baa3be0dd3f9ef5541a0febbce431465f.
+Read docs/MEAL-COMPOSITION-ADMISSION.md, docs/PLANNING-SEARCH-LIMITS.md,
+docs/CAPABILITIES.md and the current 48-item docs/EXPERIENCE-ROADMAP.md.
+Evidence: docs/assets/meal-composition-admission-release-verification.json
+SHA256 91f341a81f1a39e6d6c1ff007b5331445b3871febc39f44e88835af12010ee8e.
+Byte lineage: docs/assets/meal-composition-admission-lineage.json.
+Actual local Caddy: docs/assets/meal-composition-admission-proxy-verification.json.
 Use approved provider accounts/restricted credentials in private configuration.
 Stop all instances before deliberate v1-to-v2 budget migration; preserve the
 latest counters and use a v2-compatible rollback. Never reset spent usage.
 Repeat the frozen full gate on exact proposed staging/release bytes.
+Retain actual physical restaurant accounting, all required meal obligations,
+original expiry/spending and complete branch admission; no cap increases.
 Accept authentic petrol/EV party costs, directed entrances/dated hours,
 contact fallback/charging backup, exact signed phones/receiving navigation,
 initial installed migration and hosted shutdown/drain/privacy/restore/rollback.

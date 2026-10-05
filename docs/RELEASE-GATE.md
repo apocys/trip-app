@@ -95,3 +95,7 @@ The mandatory manifest now includes the 13-group storage-access suite. It covers
 ## Cache-aware meal pacing acceptance — 4 October 2026
 
 **2,551 Node tests and 425 browser groups across all 24 mandatory suites**, lint, both typechecks and isolated source/build/served parity passed. All 600 executable fingerprints remained frozen; 232 runtime files and 174 served shell URLs matched. [Scope](MEAL-SEARCH-PACING.md), [terminal receipt](assets/meal-pacing-release-verification.json), [exact retained lineage](assets/meal-pacing-lineage.json). Matching local Caddy passes. The eleven new focused cases preserve original authority/spend and supplier spacing. Long-trip composition, authentic suppliers, signed devices, hosted release and traveller acceptance remain open.
+
+## Actual-branch meal admission/retry acceptance — 5 October 2026
+
+**2,781 Node tests and 448 browser groups across all 26 mandatory suites**; lint, both typechecks and isolated build pass. All **609 executable fingerprints** stayed frozen; **233 runtime files and 174 served shell URLs** matched. [Terminal receipt](assets/meal-composition-admission-release-verification.json), [exact lineage](assets/meal-composition-admission-lineage.json). [Scope](MEAL-COMPOSITION-ADMISSION.md). Matching local Caddy passes; all manual gates remain unaccepted. Failed source snapshots stay immutable; no authentic/signed/hosted or production readiness is implied.

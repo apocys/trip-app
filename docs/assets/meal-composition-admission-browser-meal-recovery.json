@@ -1,0 +1,130 @@
+{
+  "status": "pass",
+  "scope": "TEST ONLY real same-origin server/client/UI with synthetic restaurant adapter; actual EN/FR correction, declaration continuity, explicit retry and original clocks; short150ms local corridor deadline on held join. No authentic providers/GPS/device/booking/production.",
+  "checks": [
+    {
+      "name": "en busy actual bounded failure/ready recovery",
+      "result": "pass",
+      "evidence": "Original server manifest/expiry, one deliberate batch, no automatic retry, saved trip and ordered break preserved."
+    },
+    {
+      "name": "en disabled actual bounded failure/ready recovery",
+      "result": "pass",
+      "evidence": "Original server manifest/expiry, one deliberate batch, no automatic retry, saved trip and ordered break preserved."
+    },
+    {
+      "name": "en budget-exhausted actual bounded failure/ready recovery",
+      "result": "pass",
+      "evidence": "Original server manifest/expiry, one deliberate batch, no automatic retry, saved trip and ordered break preserved."
+    },
+    {
+      "name": "en unavailable actual bounded failure/ready recovery",
+      "result": "pass",
+      "evidence": "Original server manifest/expiry, one deliberate batch, no automatic retry, saved trip and ordered break preserved."
+    },
+    {
+      "name": "en deadline actual bounded failure/ready recovery",
+      "result": "pass",
+      "evidence": "Original server manifest/expiry, one deliberate batch, no automatic retry, saved trip and ordered break preserved."
+    },
+    {
+      "name": "en ready actual bounded failure/ready recovery",
+      "result": "pass",
+      "evidence": "Original server manifest/expiry, one deliberate batch, no automatic retry, saved trip and ordered break preserved."
+    },
+    {
+      "name": "fr busy actual bounded failure/ready recovery",
+      "result": "pass",
+      "evidence": "Original server manifest/expiry, one deliberate batch, no automatic retry, saved trip and ordered break preserved."
+    },
+    {
+      "name": "fr disabled actual bounded failure/ready recovery",
+      "result": "pass",
+      "evidence": "Original server manifest/expiry, one deliberate batch, no automatic retry, saved trip and ordered break preserved."
+    },
+    {
+      "name": "fr budget-exhausted actual bounded failure/ready recovery",
+      "result": "pass",
+      "evidence": "Original server manifest/expiry, one deliberate batch, no automatic retry, saved trip and ordered break preserved."
+    },
+    {
+      "name": "fr unavailable actual bounded failure/ready recovery",
+      "result": "pass",
+      "evidence": "Original server manifest/expiry, one deliberate batch, no automatic retry, saved trip and ordered break preserved."
+    },
+    {
+      "name": "fr deadline actual bounded failure/ready recovery",
+      "result": "pass",
+      "evidence": "Original server manifest/expiry, one deliberate batch, no automatic retry, saved trip and ordered break preserved."
+    },
+    {
+      "name": "fr ready actual bounded failure/ready recovery",
+      "result": "pass",
+      "evidence": "Original server manifest/expiry, one deliberate batch, no automatic retry, saved trip and ordered break preserved."
+    },
+    {
+      "name": "en timing Fix preserves compatible declarations and Cancel clears them",
+      "result": "pass",
+      "evidence": "Actual served exact-field focus, no hidden work/authority restoration, saved trip unchanged."
+    },
+    {
+      "name": "en explicit busy Retry conserves original clocks and inputs",
+      "result": "pass",
+      "evidence": "Two deliberate operations in one original family; one retry batch, no routing, same source expiry and saved itinerary."
+    },
+    {
+      "name": "fr timing Fix preserves compatible declarations and Cancel clears them",
+      "result": "pass",
+      "evidence": "Actual served exact-field focus, no hidden work/authority restoration, saved trip unchanged."
+    },
+    {
+      "name": "fr explicit busy Retry conserves original clocks and inputs",
+      "result": "pass",
+      "evidence": "Two deliberate operations in one original family; one retry batch, no routing, same source expiry and saved itinerary."
+    }
+  ],
+  "screenshots": [
+    "meal-recovery-disabled-en-390.png",
+    "meal-recovery-deadline-en-390.png",
+    "meal-recovery-disabled-fr-320.png",
+    "meal-recovery-deadline-fr-320.png",
+    "source-fix-timing-en-390.png",
+    "source-fix-timing-fr-320.png"
+  ],
+  "focusScope": "EN footer and FR header Cancel retained from actual held meal-source stage through publication; unit tests additionally cover stays/energy/meals/route/comparison and candidate-progress renders. No served route/comparison focus claim.",
+  "errors": [],
+  "gps": 0,
+  "sourceHashes": {
+    "scripts/meal-failure-recovery-browser-check.mjs": "6580e117709ced69d9ec239b16f658dc567df05a6800257e250a1a31e5863218",
+    "public/app.js": "3626ceec66ed4d77c70d8672506c43b0f70f8acd246c7bb78565e8152c1fa60e",
+    "public/trip-source-preparation-ui.mjs": "2e19c9f4ff3d526ff42cf1979e3a81d80c827c1faa1fa2783abc273bad2bb2cf",
+    "public/trip-source-preparation-i18n.mjs": "0f0f15b8f4b584e7b0d11ad5c24609117963f7c10956eebeab035e181ddac54b",
+    "public/meal-source-preparation.mjs": "3e0a2d41016b183ea9b6eb754f7466e4e436dcdf739e3544a4a395cbb065dff0",
+    "public/meal-road-search.mjs": "ab79741b56c6768366e1b6ea4c8bb1fd2fc895499a0b760eb8ba5f97d28f0140",
+    "public/planning-operation-request.mjs": "d4a2bcb537237b2e695d9a4b396957cadc9df1a2cf4dc3991e5cf2a488143161",
+    "server/app.mjs": "08d5aa448fce5ea1280c2908e031df6fab5e59d5a31b71ba7af88e4eb37eae08",
+    "server/live-trip.mjs": "eced51cd6c73c759b1f357b51a1ff4a117cddeddf7dec80254ec8beafaf8a362",
+    "server/meal-road-search.mjs": "4ee5b67ecb9cf4320ee93f2b71e8239b3b8c82a9394b035f3560af6b7a809cda",
+    "server/meal-corridor.mjs": "71a8cd4b9551b0e61ddb825b229809ecad5b45438573523b1d9d29ae42127358",
+    "server/meal-timetable.mjs": "445048ca8db7ca615b3b258419cd89353aa815b7f99b77dffbc2816b8528368c",
+    "server/restaurants.mjs": "5d25edf1e79f395aa7dde917ead1b2923bf99b2d33c41d90072619a67e927838",
+    "server/planning-operations.mjs": "9345c0aadcd4f85860d04c494c8ad8813e2769b4e2e2a6285a9aa3a9d27d5ee8"
+  },
+  "verifiedSourceHashes": {
+    "scripts/meal-failure-recovery-browser-check.mjs": "6580e117709ced69d9ec239b16f658dc567df05a6800257e250a1a31e5863218",
+    "public/app.js": "3626ceec66ed4d77c70d8672506c43b0f70f8acd246c7bb78565e8152c1fa60e",
+    "public/trip-source-preparation-ui.mjs": "2e19c9f4ff3d526ff42cf1979e3a81d80c827c1faa1fa2783abc273bad2bb2cf",
+    "public/trip-source-preparation-i18n.mjs": "0f0f15b8f4b584e7b0d11ad5c24609117963f7c10956eebeab035e181ddac54b",
+    "public/meal-source-preparation.mjs": "3e0a2d41016b183ea9b6eb754f7466e4e436dcdf739e3544a4a395cbb065dff0",
+    "public/meal-road-search.mjs": "ab79741b56c6768366e1b6ea4c8bb1fd2fc895499a0b760eb8ba5f97d28f0140",
+    "public/planning-operation-request.mjs": "d4a2bcb537237b2e695d9a4b396957cadc9df1a2cf4dc3991e5cf2a488143161",
+    "server/app.mjs": "08d5aa448fce5ea1280c2908e031df6fab5e59d5a31b71ba7af88e4eb37eae08",
+    "server/live-trip.mjs": "eced51cd6c73c759b1f357b51a1ff4a117cddeddf7dec80254ec8beafaf8a362",
+    "server/meal-road-search.mjs": "4ee5b67ecb9cf4320ee93f2b71e8239b3b8c82a9394b035f3560af6b7a809cda",
+    "server/meal-corridor.mjs": "71a8cd4b9551b0e61ddb825b229809ecad5b45438573523b1d9d29ae42127358",
+    "server/meal-timetable.mjs": "445048ca8db7ca615b3b258419cd89353aa815b7f99b77dffbc2816b8528368c",
+    "server/restaurants.mjs": "5d25edf1e79f395aa7dde917ead1b2923bf99b2d33c41d90072619a67e927838",
+    "server/planning-operations.mjs": "9345c0aadcd4f85860d04c494c8ad8813e2769b4e2e2a6285a9aa3a9d27d5ee8"
+  },
+  "upstreamAttempts": 6
+}

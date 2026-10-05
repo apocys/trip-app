@@ -1,0 +1,4940 @@
+{
+  "status": "pass",
+  "durationMs": 239297,
+  "checkedAt": "2026-10-05T00:07:30.093Z",
+  "testOnly": true,
+  "scope": "Served public-address planner with synthetic route, all external requests blocked; full header/footer/actions, non-overlapping map text, 196px road band and pins after normal Fit, real touch scrolling to the editor, collapsed/restored layout and short-height focused address, five hit points, measured 175%, 200% and 311.764706% CSS browser text growth. No physical system-font, real supplier, GPS or receiving-map acceptance.",
+  "checks": [
+    {
+      "name": "fr customize 320×730 full navigation target",
+      "result": "pass",
+      "evidence": {
+        "rect": {
+          "left": 30,
+          "top": 559.6875,
+          "right": 290,
+          "bottom": 603.6875,
+          "width": 260,
+          "height": 44
+        },
+        "visible": {
+          "left": 1,
+          "top": 505,
+          "right": 319,
+          "bottom": 665
+        },
+        "hits": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "editableTextScroll": false,
+        "unclippedText": true
+      }
+    },
+    {
+      "name": "fr customize 390×730 full navigation target",
+      "result": "pass",
+      "evidence": {
+        "rect": {
+          "left": 32,
+          "top": 562.296875,
+          "right": 358,
+          "bottom": 606.296875,
+          "width": 326,
+          "height": 44
+        },
+        "visible": {
+          "left": 1,
+          "top": 509,
+          "right": 389,
+          "bottom": 665
+        },
+        "hits": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "editableTextScroll": false,
+        "unclippedText": true
+      }
+    },
+    {
+      "name": "fr easy 320×730 full navigation target",
+      "result": "pass",
+      "evidence": {
+        "rect": {
+          "left": 30,
+          "top": 559.6875,
+          "right": 290,
+          "bottom": 603.6875,
+          "width": 260,
+          "height": 44
+        },
+        "visible": {
+          "left": 1,
+          "top": 505,
+          "right": 319,
+          "bottom": 665
+        },
+        "hits": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "editableTextScroll": false,
+        "unclippedText": true
+      }
+    },
+    {
+      "name": "fr easy 390×730 full navigation target",
+      "result": "pass",
+      "evidence": {
+        "rect": {
+          "left": 32,
+          "top": 562.296875,
+          "right": 358,
+          "bottom": 606.296875,
+          "width": 326,
+          "height": 44
+        },
+        "visible": {
+          "left": 1,
+          "top": 509,
+          "right": 389,
+          "bottom": 665
+        },
+        "hits": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "editableTextScroll": false,
+        "unclippedText": true
+      }
+    },
+    {
+      "name": "en customize 320×730 full navigation target",
+      "result": "pass",
+      "evidence": {
+        "rect": {
+          "left": 30,
+          "top": 559.6875,
+          "right": 290,
+          "bottom": 603.6875,
+          "width": 260,
+          "height": 44
+        },
+        "visible": {
+          "left": 1,
+          "top": 505,
+          "right": 319,
+          "bottom": 665
+        },
+        "hits": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "editableTextScroll": false,
+        "unclippedText": true
+      }
+    },
+    {
+      "name": "en customize 390×730 full navigation target",
+      "result": "pass",
+      "evidence": {
+        "rect": {
+          "left": 32,
+          "top": 562.296875,
+          "right": 358,
+          "bottom": 606.296875,
+          "width": 326,
+          "height": 44
+        },
+        "visible": {
+          "left": 1,
+          "top": 509,
+          "right": 389,
+          "bottom": 665
+        },
+        "hits": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "editableTextScroll": false,
+        "unclippedText": true
+      }
+    },
+    {
+      "name": "en easy 320×730 full navigation target",
+      "result": "pass",
+      "evidence": {
+        "rect": {
+          "left": 30,
+          "top": 559.6875,
+          "right": 290,
+          "bottom": 603.6875,
+          "width": 260,
+          "height": 44
+        },
+        "visible": {
+          "left": 1,
+          "top": 505,
+          "right": 319,
+          "bottom": 665
+        },
+        "hits": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "editableTextScroll": false,
+        "unclippedText": true
+      }
+    },
+    {
+      "name": "en easy 390×730 full navigation target",
+      "result": "pass",
+      "evidence": {
+        "rect": {
+          "left": 32,
+          "top": 562.296875,
+          "right": 358,
+          "bottom": 606.296875,
+          "width": 326,
+          "height": 44
+        },
+        "visible": {
+          "left": 1,
+          "top": 509,
+          "right": 389,
+          "bottom": 665
+        },
+        "hits": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "editableTextScroll": false,
+        "unclippedText": true
+      }
+    },
+    {
+      "name": "fr customize 320×730 175% browser text, full actions, Cancel/Undo/Escape and readable unread bell",
+      "result": "pass",
+      "evidence": {
+        "before": 18,
+        "after": 31,
+        "geometry": {
+          "rect": {
+            "left": 42,
+            "top": 304.203125,
+            "right": 278,
+            "bottom": 396.453125,
+            "width": 236,
+            "height": 92.25
+          },
+          "visible": {
+            "left": 0,
+            "top": 58,
+            "right": 320,
+            "bottom": 643.09375
+          },
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "editableTextScroll": false,
+          "unclippedText": true
+        },
+        "chrome": {
+          "header": {
+            "left": 0,
+            "top": 0,
+            "right": 320,
+            "bottom": 58,
+            "width": 320,
+            "height": 58
+          },
+          "nav": {
+            "left": 0,
+            "top": 643.09375,
+            "right": 320,
+            "bottom": 730,
+            "width": 320,
+            "height": 86.90625
+          },
+          "map": {
+            "left": 0,
+            "top": 58,
+            "right": 320,
+            "bottom": 432,
+            "width": 320,
+            "height": 374
+          },
+          "status": {
+            "left": 12,
+            "top": 72,
+            "right": 255,
+            "bottom": 157.5,
+            "width": 243,
+            "height": 85.5
+          },
+          "attribution": {
+            "left": 12,
+            "top": 380,
+            "right": 255,
+            "bottom": 424,
+            "width": 243,
+            "height": 44
+          },
+          "pins": [
+            {
+              "name": "A",
+              "left": 23.95740509033203,
+              "top": 264.48992919921875,
+              "right": 51.95740509033203,
+              "bottom": 292.48992919921875,
+              "circle": {
+                "left": 23.95740509033203,
+                "top": 264.48992919921875,
+                "right": 51.95740509033203,
+                "bottom": 292.48992919921875
+              },
+              "glyph": {
+                "left": 33.50428009033203,
+                "top": 270.6899108886719,
+                "right": 42.41053009033203,
+                "bottom": 285.6899108886719
+              }
+            },
+            {
+              "name": "B",
+              "left": 268.0426025390625,
+              "top": 245.0100860595703,
+              "right": 296.0426025390625,
+              "bottom": 273.01007080078125,
+              "circle": {
+                "left": 268.0426025390625,
+                "top": 245.0100860595703,
+                "right": 296.0426025390625,
+                "bottom": 273.01007080078125
+              },
+              "glyph": {
+                "left": 277.8472900390625,
+                "top": 251.2100830078125,
+                "right": 286.2379150390625,
+                "bottom": 266.2100830078125
+              }
+            }
+          ],
+          "controls": {
+            "left": 264,
+            "top": 128,
+            "right": 308,
+            "bottom": 221,
+            "width": 44,
+            "height": 93
+          },
+          "locate": {
+            "left": 264,
+            "top": 84,
+            "right": 308,
+            "bottom": 128,
+            "width": 44,
+            "height": 44
+          },
+          "headerMeasured": 58,
+          "navMeasured": 87,
+          "readableCredits": {
+            "top": 328,
+            "bottom": 372,
+            "visibleTop": 58,
+            "visibleBottom": 643.09375,
+            "textFits": true
+          }
+        },
+        "notification": {
+          "button": {
+            "left": 261,
+            "top": 7,
+            "right": 310,
+            "bottom": 51,
+            "width": 49,
+            "height": 44
+          },
+          "bell": {
+            "left": 265,
+            "top": 19,
+            "right": 285,
+            "bottom": 39,
+            "width": 20,
+            "height": 20
+          },
+          "badge": {
+            "left": 289,
+            "top": 15.875,
+            "right": 306,
+            "bottom": 42.125,
+            "width": 17,
+            "height": 26.25
+          },
+          "glyph": {
+            "left": 292.421875,
+            "top": 16.875,
+            "right": 302.578125,
+            "bottom": 40.875,
+            "width": 10.15625,
+            "height": 24
+          },
+          "count": "1",
+          "visible": true
+        }
+      }
+    },
+    {
+      "name": "fr easy 320×730 175% browser text, full actions, Cancel/Undo/Escape and readable unread bell",
+      "result": "pass",
+      "evidence": {
+        "before": 18,
+        "after": 31,
+        "geometry": {
+          "rect": {
+            "left": 42,
+            "top": 304.703125,
+            "right": 278,
+            "bottom": 396.953125,
+            "width": 236,
+            "height": 92.25
+          },
+          "visible": {
+            "left": 0,
+            "top": 58,
+            "right": 320,
+            "bottom": 643.09375
+          },
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "editableTextScroll": false,
+          "unclippedText": true
+        },
+        "chrome": {
+          "header": {
+            "left": 0,
+            "top": 0,
+            "right": 320,
+            "bottom": 58,
+            "width": 320,
+            "height": 58
+          },
+          "nav": {
+            "left": 0,
+            "top": 643.09375,
+            "right": 320,
+            "bottom": 730,
+            "width": 320,
+            "height": 86.90625
+          },
+          "map": {
+            "left": 0,
+            "top": 58,
+            "right": 320,
+            "bottom": 432,
+            "width": 320,
+            "height": 374
+          },
+          "status": {
+            "left": 12,
+            "top": 72,
+            "right": 255,
+            "bottom": 157.5,
+            "width": 243,
+            "height": 85.5
+          },
+          "attribution": {
+            "left": 12,
+            "top": 380,
+            "right": 255,
+            "bottom": 424,
+            "width": 243,
+            "height": 44
+          },
+          "pins": [
+            {
+              "name": "A",
+              "left": 23.95740509033203,
+              "top": 264.48992919921875,
+              "right": 51.95740509033203,
+              "bottom": 292.48992919921875,
+              "circle": {
+                "left": 23.95740509033203,
+                "top": 264.48992919921875,
+                "right": 51.95740509033203,
+                "bottom": 292.48992919921875
+              },
+              "glyph": {
+                "left": 33.50428009033203,
+                "top": 270.6899108886719,
+                "right": 42.41053009033203,
+                "bottom": 285.6899108886719
+              }
+            },
+            {
+              "name": "B",
+              "left": 268.0426025390625,
+              "top": 245.0100860595703,
+              "right": 296.0426025390625,
+              "bottom": 273.01007080078125,
+              "circle": {
+                "left": 268.0426025390625,
+                "top": 245.0100860595703,
+                "right": 296.0426025390625,
+                "bottom": 273.01007080078125
+              },
+              "glyph": {
+                "left": 277.8472900390625,
+                "top": 251.2100830078125,
+                "right": 286.2379150390625,
+                "bottom": 266.2100830078125
+              }
+            }
+          ],
+          "controls": {
+            "left": 264,
+            "top": 128,
+            "right": 308,
+            "bottom": 221,
+            "width": 44,
+            "height": 93
+          },
+          "locate": {
+            "left": 264,
+            "top": 84,
+            "right": 308,
+            "bottom": 128,
+            "width": 44,
+            "height": 44
+          },
+          "headerMeasured": 58,
+          "navMeasured": 87,
+          "readableCredits": {
+            "top": 328,
+            "bottom": 372,
+            "visibleTop": 58,
+            "visibleBottom": 643.09375,
+            "textFits": true
+          }
+        },
+        "notification": {
+          "button": {
+            "left": 261,
+            "top": 7,
+            "right": 310,
+            "bottom": 51,
+            "width": 49,
+            "height": 44
+          },
+          "bell": {
+            "left": 265,
+            "top": 19,
+            "right": 285,
+            "bottom": 39,
+            "width": 20,
+            "height": 20
+          },
+          "badge": {
+            "left": 289,
+            "top": 15.875,
+            "right": 306,
+            "bottom": 42.125,
+            "width": 17,
+            "height": 26.25
+          },
+          "glyph": {
+            "left": 292.421875,
+            "top": 16.875,
+            "right": 302.578125,
+            "bottom": 40.875,
+            "width": 10.15625,
+            "height": 24
+          },
+          "count": "1",
+          "visible": true
+        }
+      }
+    },
+    {
+      "name": "fr customize 390×730 175% browser text, full actions, Cancel/Undo/Escape and readable unread bell",
+      "result": "pass",
+      "evidence": {
+        "before": 18,
+        "after": 31,
+        "geometry": {
+          "rect": {
+            "left": 44,
+            "top": 314.90625,
+            "right": 346,
+            "bottom": 407.15625,
+            "width": 302,
+            "height": 92.25
+          },
+          "visible": {
+            "left": 0,
+            "top": 58,
+            "right": 390,
+            "bottom": 664.09375
+          },
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "editableTextScroll": false,
+          "unclippedText": true
+        },
+        "chrome": {
+          "header": {
+            "left": 0,
+            "top": 0,
+            "right": 390,
+            "bottom": 58,
+            "width": 390,
+            "height": 58
+          },
+          "nav": {
+            "left": 0,
+            "top": 664.09375,
+            "right": 390,
+            "bottom": 730,
+            "width": 390,
+            "height": 65.90625
+          },
+          "map": {
+            "left": 0,
+            "top": 58,
+            "right": 390,
+            "bottom": 407,
+            "width": 390,
+            "height": 349
+          },
+          "status": {
+            "left": 12,
+            "top": 72,
+            "right": 325,
+            "bottom": 133,
+            "width": 313,
+            "height": 61
+          },
+          "attribution": {
+            "left": 12,
+            "top": 355,
+            "right": 325,
+            "bottom": 399,
+            "width": 313,
+            "height": 44
+          },
+          "pins": [
+            {
+              "name": "A",
+              "left": 58.95740509033203,
+              "top": 239.7399139404297,
+              "right": 86.95740509033203,
+              "bottom": 267.73992919921875,
+              "circle": {
+                "left": 58.95740509033203,
+                "top": 239.7399139404297,
+                "right": 86.95740509033203,
+                "bottom": 267.73992919921875
+              },
+              "glyph": {
+                "left": 68.50428009033203,
+                "top": 245.93991088867188,
+                "right": 77.41053009033203,
+                "bottom": 260.9399108886719
+              }
+            },
+            {
+              "name": "B",
+              "left": 303.0426025390625,
+              "top": 220.2600860595703,
+              "right": 331.0426025390625,
+              "bottom": 248.2600860595703,
+              "circle": {
+                "left": 303.0426025390625,
+                "top": 220.2600860595703,
+                "right": 331.0426025390625,
+                "bottom": 248.2600860595703
+              },
+              "glyph": {
+                "left": 312.8472900390625,
+                "top": 226.4600830078125,
+                "right": 321.2379150390625,
+                "bottom": 241.4600830078125
+              }
+            }
+          ],
+          "controls": {
+            "left": 334,
+            "top": 128,
+            "right": 378,
+            "bottom": 221,
+            "width": 44,
+            "height": 93
+          },
+          "locate": {
+            "left": 334,
+            "top": 84,
+            "right": 378,
+            "bottom": 128,
+            "width": 44,
+            "height": 44
+          },
+          "headerMeasured": 58,
+          "navMeasured": 66,
+          "readableCredits": {
+            "top": 339,
+            "bottom": 383,
+            "visibleTop": 58,
+            "visibleBottom": 664.09375,
+            "textFits": true
+          }
+        },
+        "notification": {
+          "button": {
+            "left": 326,
+            "top": 7,
+            "right": 375,
+            "bottom": 51,
+            "width": 49,
+            "height": 44
+          },
+          "bell": {
+            "left": 330,
+            "top": 19,
+            "right": 350,
+            "bottom": 39,
+            "width": 20,
+            "height": 20
+          },
+          "badge": {
+            "left": 354,
+            "top": 15.875,
+            "right": 371,
+            "bottom": 42.125,
+            "width": 17,
+            "height": 26.25
+          },
+          "glyph": {
+            "left": 357.421875,
+            "top": 16.875,
+            "right": 367.578125,
+            "bottom": 40.875,
+            "width": 10.15625,
+            "height": 24
+          },
+          "count": "1",
+          "visible": true
+        }
+      }
+    },
+    {
+      "name": "fr easy 390×730 175% browser text, full actions, Cancel/Undo/Escape and readable unread bell",
+      "result": "pass",
+      "evidence": {
+        "before": 18,
+        "after": 31,
+        "geometry": {
+          "rect": {
+            "left": 44,
+            "top": 314.40625,
+            "right": 346,
+            "bottom": 406.65625,
+            "width": 302,
+            "height": 92.25
+          },
+          "visible": {
+            "left": 0,
+            "top": 58,
+            "right": 390,
+            "bottom": 664.09375
+          },
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "editableTextScroll": false,
+          "unclippedText": true
+        },
+        "chrome": {
+          "header": {
+            "left": 0,
+            "top": 0,
+            "right": 390,
+            "bottom": 58,
+            "width": 390,
+            "height": 58
+          },
+          "nav": {
+            "left": 0,
+            "top": 664.09375,
+            "right": 390,
+            "bottom": 730,
+            "width": 390,
+            "height": 65.90625
+          },
+          "map": {
+            "left": 0,
+            "top": 58,
+            "right": 390,
+            "bottom": 407,
+            "width": 390,
+            "height": 349
+          },
+          "status": {
+            "left": 12,
+            "top": 72,
+            "right": 325,
+            "bottom": 133,
+            "width": 313,
+            "height": 61
+          },
+          "attribution": {
+            "left": 12,
+            "top": 355,
+            "right": 325,
+            "bottom": 399,
+            "width": 313,
+            "height": 44
+          },
+          "pins": [
+            {
+              "name": "A",
+              "left": 58.95740509033203,
+              "top": 239.7399139404297,
+              "right": 86.95740509033203,
+              "bottom": 267.73992919921875,
+              "circle": {
+                "left": 58.95740509033203,
+                "top": 239.7399139404297,
+                "right": 86.95740509033203,
+                "bottom": 267.73992919921875
+              },
+              "glyph": {
+                "left": 68.50428009033203,
+                "top": 245.93991088867188,
+                "right": 77.41053009033203,
+                "bottom": 260.9399108886719
+              }
+            },
+            {
+              "name": "B",
+              "left": 303.0426025390625,
+              "top": 220.2600860595703,
+              "right": 331.0426025390625,
+              "bottom": 248.2600860595703,
+              "circle": {
+                "left": 303.0426025390625,
+                "top": 220.2600860595703,
+                "right": 331.0426025390625,
+                "bottom": 248.2600860595703
+              },
+              "glyph": {
+                "left": 312.8472900390625,
+                "top": 226.4600830078125,
+                "right": 321.2379150390625,
+                "bottom": 241.4600830078125
+              }
+            }
+          ],
+          "controls": {
+            "left": 334,
+            "top": 128,
+            "right": 378,
+            "bottom": 221,
+            "width": 44,
+            "height": 93
+          },
+          "locate": {
+            "left": 334,
+            "top": 84,
+            "right": 378,
+            "bottom": 128,
+            "width": 44,
+            "height": 44
+          },
+          "headerMeasured": 58,
+          "navMeasured": 66,
+          "readableCredits": {
+            "top": 339,
+            "bottom": 383,
+            "visibleTop": 58,
+            "visibleBottom": 664.09375,
+            "textFits": true
+          }
+        },
+        "notification": {
+          "button": {
+            "left": 326,
+            "top": 7,
+            "right": 375,
+            "bottom": 51,
+            "width": 49,
+            "height": 44
+          },
+          "bell": {
+            "left": 330,
+            "top": 19,
+            "right": 350,
+            "bottom": 39,
+            "width": 20,
+            "height": 20
+          },
+          "badge": {
+            "left": 354,
+            "top": 15.875,
+            "right": 371,
+            "bottom": 42.125,
+            "width": 17,
+            "height": 26.25
+          },
+          "glyph": {
+            "left": 357.421875,
+            "top": 16.875,
+            "right": 367.578125,
+            "bottom": 40.875,
+            "width": 10.15625,
+            "height": 24
+          },
+          "count": "1",
+          "visible": true
+        }
+      }
+    },
+    {
+      "name": "en customize 320×730 175% browser text, full actions, Cancel/Undo/Escape and readable unread bell",
+      "result": "pass",
+      "evidence": {
+        "before": 18,
+        "after": 31,
+        "geometry": {
+          "rect": {
+            "left": 42,
+            "top": 314.578125,
+            "right": 278,
+            "bottom": 406.828125,
+            "width": 236,
+            "height": 92.25
+          },
+          "visible": {
+            "left": 0,
+            "top": 58,
+            "right": 320,
+            "bottom": 664.09375
+          },
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "editableTextScroll": false,
+          "unclippedText": true
+        },
+        "chrome": {
+          "header": {
+            "left": 0,
+            "top": 0,
+            "right": 320,
+            "bottom": 58,
+            "width": 320,
+            "height": 58
+          },
+          "nav": {
+            "left": 0,
+            "top": 664.09375,
+            "right": 320,
+            "bottom": 730,
+            "width": 320,
+            "height": 65.90625
+          },
+          "map": {
+            "left": 0,
+            "top": 58,
+            "right": 320,
+            "bottom": 432,
+            "width": 320,
+            "height": 374
+          },
+          "status": {
+            "left": 12,
+            "top": 72,
+            "right": 255,
+            "bottom": 157.5,
+            "width": 243,
+            "height": 85.5
+          },
+          "attribution": {
+            "left": 12,
+            "top": 380,
+            "right": 255,
+            "bottom": 424,
+            "width": 243,
+            "height": 44
+          },
+          "pins": [
+            {
+              "name": "A",
+              "left": 23.95740509033203,
+              "top": 264.48992919921875,
+              "right": 51.95740509033203,
+              "bottom": 292.48992919921875,
+              "circle": {
+                "left": 23.95740509033203,
+                "top": 264.48992919921875,
+                "right": 51.95740509033203,
+                "bottom": 292.48992919921875
+              },
+              "glyph": {
+                "left": 33.50428009033203,
+                "top": 270.6899108886719,
+                "right": 42.41053009033203,
+                "bottom": 285.6899108886719
+              }
+            },
+            {
+              "name": "B",
+              "left": 268.0426025390625,
+              "top": 245.0100860595703,
+              "right": 296.0426025390625,
+              "bottom": 273.01007080078125,
+              "circle": {
+                "left": 268.0426025390625,
+                "top": 245.0100860595703,
+                "right": 296.0426025390625,
+                "bottom": 273.01007080078125
+              },
+              "glyph": {
+                "left": 277.8472900390625,
+                "top": 251.2100830078125,
+                "right": 286.2379150390625,
+                "bottom": 266.2100830078125
+              }
+            }
+          ],
+          "controls": {
+            "left": 264,
+            "top": 128,
+            "right": 308,
+            "bottom": 221,
+            "width": 44,
+            "height": 93
+          },
+          "locate": {
+            "left": 264,
+            "top": 84,
+            "right": 308,
+            "bottom": 128,
+            "width": 44,
+            "height": 44
+          },
+          "headerMeasured": 58,
+          "navMeasured": 66,
+          "readableCredits": {
+            "top": 339,
+            "bottom": 383,
+            "visibleTop": 58,
+            "visibleBottom": 664.09375,
+            "textFits": true
+          }
+        },
+        "notification": {
+          "button": {
+            "left": 261,
+            "top": 7,
+            "right": 310,
+            "bottom": 51,
+            "width": 49,
+            "height": 44
+          },
+          "bell": {
+            "left": 265,
+            "top": 19,
+            "right": 285,
+            "bottom": 39,
+            "width": 20,
+            "height": 20
+          },
+          "badge": {
+            "left": 289,
+            "top": 15.875,
+            "right": 306,
+            "bottom": 42.125,
+            "width": 17,
+            "height": 26.25
+          },
+          "glyph": {
+            "left": 292.421875,
+            "top": 16.875,
+            "right": 302.578125,
+            "bottom": 40.875,
+            "width": 10.15625,
+            "height": 24
+          },
+          "count": "1",
+          "visible": true
+        }
+      }
+    },
+    {
+      "name": "en easy 320×730 175% browser text, full actions, Cancel/Undo/Escape and readable unread bell",
+      "result": "pass",
+      "evidence": {
+        "before": 18,
+        "after": 31,
+        "geometry": {
+          "rect": {
+            "left": 42,
+            "top": 315.078125,
+            "right": 278,
+            "bottom": 407.328125,
+            "width": 236,
+            "height": 92.25
+          },
+          "visible": {
+            "left": 0,
+            "top": 58,
+            "right": 320,
+            "bottom": 664.09375
+          },
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "editableTextScroll": false,
+          "unclippedText": true
+        },
+        "chrome": {
+          "header": {
+            "left": 0,
+            "top": 0,
+            "right": 320,
+            "bottom": 58,
+            "width": 320,
+            "height": 58
+          },
+          "nav": {
+            "left": 0,
+            "top": 664.09375,
+            "right": 320,
+            "bottom": 730,
+            "width": 320,
+            "height": 65.90625
+          },
+          "map": {
+            "left": 0,
+            "top": 58,
+            "right": 320,
+            "bottom": 432,
+            "width": 320,
+            "height": 374
+          },
+          "status": {
+            "left": 12,
+            "top": 72,
+            "right": 255,
+            "bottom": 157.5,
+            "width": 243,
+            "height": 85.5
+          },
+          "attribution": {
+            "left": 12,
+            "top": 380,
+            "right": 255,
+            "bottom": 424,
+            "width": 243,
+            "height": 44
+          },
+          "pins": [
+            {
+              "name": "A",
+              "left": 23.95740509033203,
+              "top": 264.48992919921875,
+              "right": 51.95740509033203,
+              "bottom": 292.48992919921875,
+              "circle": {
+                "left": 23.95740509033203,
+                "top": 264.48992919921875,
+                "right": 51.95740509033203,
+                "bottom": 292.48992919921875
+              },
+              "glyph": {
+                "left": 33.50428009033203,
+                "top": 270.6899108886719,
+                "right": 42.41053009033203,
+                "bottom": 285.6899108886719
+              }
+            },
+            {
+              "name": "B",
+              "left": 268.0426025390625,
+              "top": 245.0100860595703,
+              "right": 296.0426025390625,
+              "bottom": 273.01007080078125,
+              "circle": {
+                "left": 268.0426025390625,
+                "top": 245.0100860595703,
+                "right": 296.0426025390625,
+                "bottom": 273.01007080078125
+              },
+              "glyph": {
+                "left": 277.8472900390625,
+                "top": 251.2100830078125,
+                "right": 286.2379150390625,
+                "bottom": 266.2100830078125
+              }
+            }
+          ],
+          "controls": {
+            "left": 264,
+            "top": 128,
+            "right": 308,
+            "bottom": 221,
+            "width": 44,
+            "height": 93
+          },
+          "locate": {
+            "left": 264,
+            "top": 84,
+            "right": 308,
+            "bottom": 128,
+            "width": 44,
+            "height": 44
+          },
+          "headerMeasured": 58,
+          "navMeasured": 66,
+          "readableCredits": {
+            "top": 339,
+            "bottom": 383,
+            "visibleTop": 58,
+            "visibleBottom": 664.09375,
+            "textFits": true
+          }
+        },
+        "notification": {
+          "button": {
+            "left": 261,
+            "top": 7,
+            "right": 310,
+            "bottom": 51,
+            "width": 49,
+            "height": 44
+          },
+          "bell": {
+            "left": 265,
+            "top": 19,
+            "right": 285,
+            "bottom": 39,
+            "width": 20,
+            "height": 20
+          },
+          "badge": {
+            "left": 289,
+            "top": 15.875,
+            "right": 306,
+            "bottom": 42.125,
+            "width": 17,
+            "height": 26.25
+          },
+          "glyph": {
+            "left": 292.421875,
+            "top": 16.875,
+            "right": 302.578125,
+            "bottom": 40.875,
+            "width": 10.15625,
+            "height": 24
+          },
+          "count": "1",
+          "visible": true
+        }
+      }
+    },
+    {
+      "name": "en customize 390×730 175% browser text, full actions, Cancel/Undo/Escape and readable unread bell",
+      "result": "pass",
+      "evidence": {
+        "before": 18,
+        "after": 31,
+        "geometry": {
+          "rect": {
+            "left": 44,
+            "top": 331.65625,
+            "right": 346,
+            "bottom": 389.78125,
+            "width": 302,
+            "height": 58.125
+          },
+          "visible": {
+            "left": 0,
+            "top": 58,
+            "right": 390,
+            "bottom": 664.09375
+          },
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "editableTextScroll": false,
+          "unclippedText": true
+        },
+        "chrome": {
+          "header": {
+            "left": 0,
+            "top": 0,
+            "right": 390,
+            "bottom": 58,
+            "width": 390,
+            "height": 58
+          },
+          "nav": {
+            "left": 0,
+            "top": 664.09375,
+            "right": 390,
+            "bottom": 730,
+            "width": 390,
+            "height": 65.90625
+          },
+          "map": {
+            "left": 0,
+            "top": 58,
+            "right": 390,
+            "bottom": 407,
+            "width": 390,
+            "height": 349
+          },
+          "status": {
+            "left": 12,
+            "top": 72,
+            "right": 325,
+            "bottom": 133,
+            "width": 313,
+            "height": 61
+          },
+          "attribution": {
+            "left": 12,
+            "top": 355,
+            "right": 325,
+            "bottom": 399,
+            "width": 313,
+            "height": 44
+          },
+          "pins": [
+            {
+              "name": "A",
+              "left": 58.95740509033203,
+              "top": 239.7399139404297,
+              "right": 86.95740509033203,
+              "bottom": 267.73992919921875,
+              "circle": {
+                "left": 58.95740509033203,
+                "top": 239.7399139404297,
+                "right": 86.95740509033203,
+                "bottom": 267.73992919921875
+              },
+              "glyph": {
+                "left": 68.50428009033203,
+                "top": 245.93991088867188,
+                "right": 77.41053009033203,
+                "bottom": 260.9399108886719
+              }
+            },
+            {
+              "name": "B",
+              "left": 303.0426025390625,
+              "top": 220.2600860595703,
+              "right": 331.0426025390625,
+              "bottom": 248.2600860595703,
+              "circle": {
+                "left": 303.0426025390625,
+                "top": 220.2600860595703,
+                "right": 331.0426025390625,
+                "bottom": 248.2600860595703
+              },
+              "glyph": {
+                "left": 312.8472900390625,
+                "top": 226.4600830078125,
+                "right": 321.2379150390625,
+                "bottom": 241.4600830078125
+              }
+            }
+          ],
+          "controls": {
+            "left": 334,
+            "top": 128,
+            "right": 378,
+            "bottom": 221,
+            "width": 44,
+            "height": 93
+          },
+          "locate": {
+            "left": 334,
+            "top": 84,
+            "right": 378,
+            "bottom": 128,
+            "width": 44,
+            "height": 44
+          },
+          "headerMeasured": 58,
+          "navMeasured": 66,
+          "readableCredits": {
+            "top": 339,
+            "bottom": 383,
+            "visibleTop": 58,
+            "visibleBottom": 664.09375,
+            "textFits": true
+          }
+        },
+        "notification": {
+          "button": {
+            "left": 326,
+            "top": 7,
+            "right": 375,
+            "bottom": 51,
+            "width": 49,
+            "height": 44
+          },
+          "bell": {
+            "left": 330,
+            "top": 19,
+            "right": 350,
+            "bottom": 39,
+            "width": 20,
+            "height": 20
+          },
+          "badge": {
+            "left": 354,
+            "top": 15.875,
+            "right": 371,
+            "bottom": 42.125,
+            "width": 17,
+            "height": 26.25
+          },
+          "glyph": {
+            "left": 357.421875,
+            "top": 16.875,
+            "right": 367.578125,
+            "bottom": 40.875,
+            "width": 10.15625,
+            "height": 24
+          },
+          "count": "1",
+          "visible": true
+        }
+      }
+    },
+    {
+      "name": "en easy 390×730 175% browser text, full actions, Cancel/Undo/Escape and readable unread bell",
+      "result": "pass",
+      "evidence": {
+        "before": 18,
+        "after": 31,
+        "geometry": {
+          "rect": {
+            "left": 44,
+            "top": 332.15625,
+            "right": 346,
+            "bottom": 390.28125,
+            "width": 302,
+            "height": 58.125
+          },
+          "visible": {
+            "left": 0,
+            "top": 58,
+            "right": 390,
+            "bottom": 664.09375
+          },
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "editableTextScroll": false,
+          "unclippedText": true
+        },
+        "chrome": {
+          "header": {
+            "left": 0,
+            "top": 0,
+            "right": 390,
+            "bottom": 58,
+            "width": 390,
+            "height": 58
+          },
+          "nav": {
+            "left": 0,
+            "top": 664.09375,
+            "right": 390,
+            "bottom": 730,
+            "width": 390,
+            "height": 65.90625
+          },
+          "map": {
+            "left": 0,
+            "top": 58,
+            "right": 390,
+            "bottom": 407,
+            "width": 390,
+            "height": 349
+          },
+          "status": {
+            "left": 12,
+            "top": 72,
+            "right": 325,
+            "bottom": 133,
+            "width": 313,
+            "height": 61
+          },
+          "attribution": {
+            "left": 12,
+            "top": 355,
+            "right": 325,
+            "bottom": 399,
+            "width": 313,
+            "height": 44
+          },
+          "pins": [
+            {
+              "name": "A",
+              "left": 58.95740509033203,
+              "top": 239.7399139404297,
+              "right": 86.95740509033203,
+              "bottom": 267.73992919921875,
+              "circle": {
+                "left": 58.95740509033203,
+                "top": 239.7399139404297,
+                "right": 86.95740509033203,
+                "bottom": 267.73992919921875
+              },
+              "glyph": {
+                "left": 68.50428009033203,
+                "top": 245.93991088867188,
+                "right": 77.41053009033203,
+                "bottom": 260.9399108886719
+              }
+            },
+            {
+              "name": "B",
+              "left": 303.0426025390625,
+              "top": 220.2600860595703,
+              "right": 331.0426025390625,
+              "bottom": 248.2600860595703,
+              "circle": {
+                "left": 303.0426025390625,
+                "top": 220.2600860595703,
+                "right": 331.0426025390625,
+                "bottom": 248.2600860595703
+              },
+              "glyph": {
+                "left": 312.8472900390625,
+                "top": 226.4600830078125,
+                "right": 321.2379150390625,
+                "bottom": 241.4600830078125
+              }
+            }
+          ],
+          "controls": {
+            "left": 334,
+            "top": 128,
+            "right": 378,
+            "bottom": 221,
+            "width": 44,
+            "height": 93
+          },
+          "locate": {
+            "left": 334,
+            "top": 84,
+            "right": 378,
+            "bottom": 128,
+            "width": 44,
+            "height": 44
+          },
+          "headerMeasured": 58,
+          "navMeasured": 66,
+          "readableCredits": {
+            "top": 339,
+            "bottom": 383,
+            "visibleTop": 58,
+            "visibleBottom": 664.09375,
+            "textFits": true
+          }
+        },
+        "notification": {
+          "button": {
+            "left": 326,
+            "top": 7,
+            "right": 375,
+            "bottom": 51,
+            "width": 49,
+            "height": 44
+          },
+          "bell": {
+            "left": 330,
+            "top": 19,
+            "right": 350,
+            "bottom": 39,
+            "width": 20,
+            "height": 20
+          },
+          "badge": {
+            "left": 354,
+            "top": 15.875,
+            "right": 371,
+            "bottom": 42.125,
+            "width": 17,
+            "height": 26.25
+          },
+          "glyph": {
+            "left": 357.421875,
+            "top": 16.875,
+            "right": 367.578125,
+            "bottom": 40.875,
+            "width": 10.15625,
+            "height": 24
+          },
+          "count": "1",
+          "visible": true
+        }
+      }
+    },
+    {
+      "name": "fr customize 320×730 200% browser text, full actions, Cancel/Undo/Escape and readable unread bell",
+      "result": "pass",
+      "evidence": {
+        "before": 18,
+        "after": 36,
+        "geometry": {
+          "rect": {
+            "left": 42,
+            "top": 276.0625,
+            "right": 278,
+            "bottom": 417.0625,
+            "width": 236,
+            "height": 141
+          },
+          "visible": {
+            "left": 0,
+            "top": 58,
+            "right": 320,
+            "bottom": 635.6875
+          },
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "editableTextScroll": false,
+          "unclippedText": true
+        },
+        "chrome": {
+          "header": {
+            "left": 0,
+            "top": 0,
+            "right": 320,
+            "bottom": 58,
+            "width": 320,
+            "height": 58
+          },
+          "nav": {
+            "left": 0,
+            "top": 635.6875,
+            "right": 320,
+            "bottom": 730,
+            "width": 320,
+            "height": 94.3125
+          },
+          "map": {
+            "left": 0,
+            "top": 58,
+            "right": 320,
+            "bottom": 472,
+            "width": 320,
+            "height": 414
+          },
+          "status": {
+            "left": 12,
+            "top": 72,
+            "right": 255,
+            "bottom": 168,
+            "width": 243,
+            "height": 96
+          },
+          "attribution": {
+            "left": 12,
+            "top": 390,
+            "right": 255,
+            "bottom": 464,
+            "width": 243,
+            "height": 74
+          },
+          "pins": [
+            {
+              "name": "A",
+              "left": 23.95740509033203,
+              "top": 274.73992919921875,
+              "right": 51.95740509033203,
+              "bottom": 302.73992919921875,
+              "circle": {
+                "left": 23.95740509033203,
+                "top": 274.73992919921875,
+                "right": 51.95740509033203,
+                "bottom": 302.73992919921875
+              },
+              "glyph": {
+                "left": 33.50428009033203,
+                "top": 280.9399108886719,
+                "right": 42.41053009033203,
+                "bottom": 295.9399108886719
+              }
+            },
+            {
+              "name": "B",
+              "left": 268.0426025390625,
+              "top": 255.2600860595703,
+              "right": 296.0426025390625,
+              "bottom": 283.26007080078125,
+              "circle": {
+                "left": 268.0426025390625,
+                "top": 255.2600860595703,
+                "right": 296.0426025390625,
+                "bottom": 283.26007080078125
+              },
+              "glyph": {
+                "left": 277.8472900390625,
+                "top": 261.4600830078125,
+                "right": 286.2379150390625,
+                "bottom": 276.4600830078125
+              }
+            }
+          ],
+          "controls": {
+            "left": 264,
+            "top": 128,
+            "right": 308,
+            "bottom": 221,
+            "width": 44,
+            "height": 93
+          },
+          "locate": {
+            "left": 264,
+            "top": 84,
+            "right": 308,
+            "bottom": 128,
+            "width": 44,
+            "height": 44
+          },
+          "headerMeasured": 58,
+          "navMeasured": 95,
+          "readableCredits": {
+            "top": 309,
+            "bottom": 383,
+            "visibleTop": 58,
+            "visibleBottom": 635.6875,
+            "textFits": true
+          }
+        },
+        "notification": {
+          "button": {
+            "left": 260.390625,
+            "top": 7,
+            "right": 310,
+            "bottom": 51,
+            "width": 49.609375,
+            "height": 44
+          },
+          "bell": {
+            "left": 264.390625,
+            "top": 19,
+            "right": 284.390625,
+            "bottom": 39,
+            "width": 20,
+            "height": 20
+          },
+          "badge": {
+            "left": 288.390625,
+            "top": 14,
+            "right": 306,
+            "bottom": 44,
+            "width": 17.609375,
+            "height": 30
+          },
+          "glyph": {
+            "left": 291.390625,
+            "top": 15,
+            "right": 303,
+            "bottom": 42,
+            "width": 11.609375,
+            "height": 27
+          },
+          "count": "1",
+          "visible": true
+        }
+      }
+    },
+    {
+      "name": "fr easy 320×730 200% browser text, full actions, Cancel/Undo/Escape and readable unread bell",
+      "result": "pass",
+      "evidence": {
+        "before": 18,
+        "after": 36,
+        "geometry": {
+          "rect": {
+            "left": 42,
+            "top": 276.0625,
+            "right": 278,
+            "bottom": 417.0625,
+            "width": 236,
+            "height": 141
+          },
+          "visible": {
+            "left": 0,
+            "top": 58,
+            "right": 320,
+            "bottom": 635.6875
+          },
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "editableTextScroll": false,
+          "unclippedText": true
+        },
+        "chrome": {
+          "header": {
+            "left": 0,
+            "top": 0,
+            "right": 320,
+            "bottom": 58,
+            "width": 320,
+            "height": 58
+          },
+          "nav": {
+            "left": 0,
+            "top": 635.6875,
+            "right": 320,
+            "bottom": 730,
+            "width": 320,
+            "height": 94.3125
+          },
+          "map": {
+            "left": 0,
+            "top": 58,
+            "right": 320,
+            "bottom": 472,
+            "width": 320,
+            "height": 414
+          },
+          "status": {
+            "left": 12,
+            "top": 72,
+            "right": 255,
+            "bottom": 168,
+            "width": 243,
+            "height": 96
+          },
+          "attribution": {
+            "left": 12,
+            "top": 390,
+            "right": 255,
+            "bottom": 464,
+            "width": 243,
+            "height": 74
+          },
+          "pins": [
+            {
+              "name": "A",
+              "left": 23.95740509033203,
+              "top": 274.73992919921875,
+              "right": 51.95740509033203,
+              "bottom": 302.73992919921875,
+              "circle": {
+                "left": 23.95740509033203,
+                "top": 274.73992919921875,
+                "right": 51.95740509033203,
+                "bottom": 302.73992919921875
+              },
+              "glyph": {
+                "left": 33.50428009033203,
+                "top": 280.9399108886719,
+                "right": 42.41053009033203,
+                "bottom": 295.9399108886719
+              }
+            },
+            {
+              "name": "B",
+              "left": 268.0426025390625,
+              "top": 255.2600860595703,
+              "right": 296.0426025390625,
+              "bottom": 283.26007080078125,
+              "circle": {
+                "left": 268.0426025390625,
+                "top": 255.2600860595703,
+                "right": 296.0426025390625,
+                "bottom": 283.26007080078125
+              },
+              "glyph": {
+                "left": 277.8472900390625,
+                "top": 261.4600830078125,
+                "right": 286.2379150390625,
+                "bottom": 276.4600830078125
+              }
+            }
+          ],
+          "controls": {
+            "left": 264,
+            "top": 128,
+            "right": 308,
+            "bottom": 221,
+            "width": 44,
+            "height": 93
+          },
+          "locate": {
+            "left": 264,
+            "top": 84,
+            "right": 308,
+            "bottom": 128,
+            "width": 44,
+            "height": 44
+          },
+          "headerMeasured": 58,
+          "navMeasured": 95,
+          "readableCredits": {
+            "top": 309,
+            "bottom": 383,
+            "visibleTop": 58,
+            "visibleBottom": 635.6875,
+            "textFits": true
+          }
+        },
+        "notification": {
+          "button": {
+            "left": 260.390625,
+            "top": 7,
+            "right": 310,
+            "bottom": 51,
+            "width": 49.609375,
+            "height": 44
+          },
+          "bell": {
+            "left": 264.390625,
+            "top": 19,
+            "right": 284.390625,
+            "bottom": 39,
+            "width": 20,
+            "height": 20
+          },
+          "badge": {
+            "left": 288.390625,
+            "top": 14,
+            "right": 306,
+            "bottom": 44,
+            "width": 17.609375,
+            "height": 30
+          },
+          "glyph": {
+            "left": 291.390625,
+            "top": 15,
+            "right": 303,
+            "bottom": 42,
+            "width": 11.609375,
+            "height": 27
+          },
+          "count": "1",
+          "visible": true
+        }
+      }
+    },
+    {
+      "name": "fr customize 390×730 200% browser text, full actions, Cancel/Undo/Escape and readable unread bell",
+      "result": "pass",
+      "evidence": {
+        "before": 18,
+        "after": 36,
+        "geometry": {
+          "rect": {
+            "left": 44,
+            "top": 295.78125,
+            "right": 346,
+            "bottom": 397.78125,
+            "width": 302,
+            "height": 102
+          },
+          "visible": {
+            "left": 0,
+            "top": 58,
+            "right": 390,
+            "bottom": 635.984375
+          },
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "editableTextScroll": false,
+          "unclippedText": true
+        },
+        "chrome": {
+          "header": {
+            "left": 0,
+            "top": 0,
+            "right": 390,
+            "bottom": 58,
+            "width": 390,
+            "height": 58
+          },
+          "nav": {
+            "left": 0,
+            "top": 635.984375,
+            "right": 390,
+            "bottom": 730,
+            "width": 390,
+            "height": 94.015625
+          },
+          "map": {
+            "left": 0,
+            "top": 58,
+            "right": 390,
+            "bottom": 448,
+            "width": 390,
+            "height": 390
+          },
+          "status": {
+            "left": 12,
+            "top": 72,
+            "right": 325,
+            "bottom": 168,
+            "width": 313,
+            "height": 96
+          },
+          "attribution": {
+            "left": 12,
+            "top": 390,
+            "right": 325,
+            "bottom": 440,
+            "width": 313,
+            "height": 50
+          },
+          "pins": [
+            {
+              "name": "A",
+              "left": 58.95740509033203,
+              "top": 274.73992919921875,
+              "right": 86.95740509033203,
+              "bottom": 302.73992919921875,
+              "circle": {
+                "left": 58.95740509033203,
+                "top": 274.73992919921875,
+                "right": 86.95740509033203,
+                "bottom": 302.73992919921875
+              },
+              "glyph": {
+                "left": 68.50428009033203,
+                "top": 280.9399108886719,
+                "right": 77.41053009033203,
+                "bottom": 295.9399108886719
+              }
+            },
+            {
+              "name": "B",
+              "left": 303.0426025390625,
+              "top": 255.2600860595703,
+              "right": 331.0426025390625,
+              "bottom": 283.26007080078125,
+              "circle": {
+                "left": 303.0426025390625,
+                "top": 255.2600860595703,
+                "right": 331.0426025390625,
+                "bottom": 283.26007080078125
+              },
+              "glyph": {
+                "left": 312.8472900390625,
+                "top": 261.4600830078125,
+                "right": 321.2379150390625,
+                "bottom": 276.4600830078125
+              }
+            }
+          ],
+          "controls": {
+            "left": 334,
+            "top": 128,
+            "right": 378,
+            "bottom": 221,
+            "width": 44,
+            "height": 93
+          },
+          "locate": {
+            "left": 334,
+            "top": 84,
+            "right": 378,
+            "bottom": 128,
+            "width": 44,
+            "height": 44
+          },
+          "headerMeasured": 58,
+          "navMeasured": 95,
+          "readableCredits": {
+            "top": 321,
+            "bottom": 371,
+            "visibleTop": 58,
+            "visibleBottom": 635.984375,
+            "textFits": true
+          }
+        },
+        "notification": {
+          "button": {
+            "left": 325.390625,
+            "top": 7,
+            "right": 375,
+            "bottom": 51,
+            "width": 49.609375,
+            "height": 44
+          },
+          "bell": {
+            "left": 329.390625,
+            "top": 19,
+            "right": 349.390625,
+            "bottom": 39,
+            "width": 20,
+            "height": 20
+          },
+          "badge": {
+            "left": 353.390625,
+            "top": 14,
+            "right": 371,
+            "bottom": 44,
+            "width": 17.609375,
+            "height": 30
+          },
+          "glyph": {
+            "left": 356.390625,
+            "top": 15,
+            "right": 368,
+            "bottom": 42,
+            "width": 11.609375,
+            "height": 27
+          },
+          "count": "1",
+          "visible": true
+        }
+      }
+    },
+    {
+      "name": "fr easy 390×730 200% browser text, full actions, Cancel/Undo/Escape and readable unread bell",
+      "result": "pass",
+      "evidence": {
+        "before": 18,
+        "after": 36,
+        "geometry": {
+          "rect": {
+            "left": 44,
+            "top": 295.78125,
+            "right": 346,
+            "bottom": 397.78125,
+            "width": 302,
+            "height": 102
+          },
+          "visible": {
+            "left": 0,
+            "top": 58,
+            "right": 390,
+            "bottom": 635.984375
+          },
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "editableTextScroll": false,
+          "unclippedText": true
+        },
+        "chrome": {
+          "header": {
+            "left": 0,
+            "top": 0,
+            "right": 390,
+            "bottom": 58,
+            "width": 390,
+            "height": 58
+          },
+          "nav": {
+            "left": 0,
+            "top": 635.984375,
+            "right": 390,
+            "bottom": 730,
+            "width": 390,
+            "height": 94.015625
+          },
+          "map": {
+            "left": 0,
+            "top": 58,
+            "right": 390,
+            "bottom": 448,
+            "width": 390,
+            "height": 390
+          },
+          "status": {
+            "left": 12,
+            "top": 72,
+            "right": 325,
+            "bottom": 168,
+            "width": 313,
+            "height": 96
+          },
+          "attribution": {
+            "left": 12,
+            "top": 390,
+            "right": 325,
+            "bottom": 440,
+            "width": 313,
+            "height": 50
+          },
+          "pins": [
+            {
+              "name": "A",
+              "left": 58.95740509033203,
+              "top": 274.73992919921875,
+              "right": 86.95740509033203,
+              "bottom": 302.73992919921875,
+              "circle": {
+                "left": 58.95740509033203,
+                "top": 274.73992919921875,
+                "right": 86.95740509033203,
+                "bottom": 302.73992919921875
+              },
+              "glyph": {
+                "left": 68.50428009033203,
+                "top": 280.9399108886719,
+                "right": 77.41053009033203,
+                "bottom": 295.9399108886719
+              }
+            },
+            {
+              "name": "B",
+              "left": 303.0426025390625,
+              "top": 255.2600860595703,
+              "right": 331.0426025390625,
+              "bottom": 283.26007080078125,
+              "circle": {
+                "left": 303.0426025390625,
+                "top": 255.2600860595703,
+                "right": 331.0426025390625,
+                "bottom": 283.26007080078125
+              },
+              "glyph": {
+                "left": 312.8472900390625,
+                "top": 261.4600830078125,
+                "right": 321.2379150390625,
+                "bottom": 276.4600830078125
+              }
+            }
+          ],
+          "controls": {
+            "left": 334,
+            "top": 128,
+            "right": 378,
+            "bottom": 221,
+            "width": 44,
+            "height": 93
+          },
+          "locate": {
+            "left": 334,
+            "top": 84,
+            "right": 378,
+            "bottom": 128,
+            "width": 44,
+            "height": 44
+          },
+          "headerMeasured": 58,
+          "navMeasured": 95,
+          "readableCredits": {
+            "top": 321,
+            "bottom": 371,
+            "visibleTop": 58,
+            "visibleBottom": 635.984375,
+            "textFits": true
+          }
+        },
+        "notification": {
+          "button": {
+            "left": 325.390625,
+            "top": 7,
+            "right": 375,
+            "bottom": 51,
+            "width": 49.609375,
+            "height": 44
+          },
+          "bell": {
+            "left": 329.390625,
+            "top": 19,
+            "right": 349.390625,
+            "bottom": 39,
+            "width": 20,
+            "height": 20
+          },
+          "badge": {
+            "left": 353.390625,
+            "top": 14,
+            "right": 371,
+            "bottom": 44,
+            "width": 17.609375,
+            "height": 30
+          },
+          "glyph": {
+            "left": 356.390625,
+            "top": 15,
+            "right": 368,
+            "bottom": 42,
+            "width": 11.609375,
+            "height": 27
+          },
+          "count": "1",
+          "visible": true
+        }
+      }
+    },
+    {
+      "name": "en customize 320×730 200% browser text, full actions, Cancel/Undo/Escape and readable unread bell",
+      "result": "pass",
+      "evidence": {
+        "before": 18,
+        "after": 36,
+        "geometry": {
+          "rect": {
+            "left": 42,
+            "top": 307.0625,
+            "right": 278,
+            "bottom": 409.0625,
+            "width": 236,
+            "height": 102
+          },
+          "visible": {
+            "left": 0,
+            "top": 58,
+            "right": 320,
+            "bottom": 659.6875
+          },
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "editableTextScroll": false,
+          "unclippedText": true
+        },
+        "chrome": {
+          "header": {
+            "left": 0,
+            "top": 0,
+            "right": 320,
+            "bottom": 58,
+            "width": 320,
+            "height": 58
+          },
+          "nav": {
+            "left": 0,
+            "top": 659.6875,
+            "right": 320,
+            "bottom": 730,
+            "width": 320,
+            "height": 70.3125
+          },
+          "map": {
+            "left": 0,
+            "top": 58,
+            "right": 320,
+            "bottom": 472,
+            "width": 320,
+            "height": 414
+          },
+          "status": {
+            "left": 12,
+            "top": 72,
+            "right": 255,
+            "bottom": 168,
+            "width": 243,
+            "height": 96
+          },
+          "attribution": {
+            "left": 12,
+            "top": 390,
+            "right": 255,
+            "bottom": 464,
+            "width": 243,
+            "height": 74
+          },
+          "pins": [
+            {
+              "name": "A",
+              "left": 23.95740509033203,
+              "top": 274.73992919921875,
+              "right": 51.95740509033203,
+              "bottom": 302.73992919921875,
+              "circle": {
+                "left": 23.95740509033203,
+                "top": 274.73992919921875,
+                "right": 51.95740509033203,
+                "bottom": 302.73992919921875
+              },
+              "glyph": {
+                "left": 33.50428009033203,
+                "top": 280.9399108886719,
+                "right": 42.41053009033203,
+                "bottom": 295.9399108886719
+              }
+            },
+            {
+              "name": "B",
+              "left": 268.0426025390625,
+              "top": 255.2600860595703,
+              "right": 296.0426025390625,
+              "bottom": 283.26007080078125,
+              "circle": {
+                "left": 268.0426025390625,
+                "top": 255.2600860595703,
+                "right": 296.0426025390625,
+                "bottom": 283.26007080078125
+              },
+              "glyph": {
+                "left": 277.8472900390625,
+                "top": 261.4600830078125,
+                "right": 286.2379150390625,
+                "bottom": 276.4600830078125
+              }
+            }
+          ],
+          "controls": {
+            "left": 264,
+            "top": 128,
+            "right": 308,
+            "bottom": 221,
+            "width": 44,
+            "height": 93
+          },
+          "locate": {
+            "left": 264,
+            "top": 84,
+            "right": 308,
+            "bottom": 128,
+            "width": 44,
+            "height": 44
+          },
+          "headerMeasured": 58,
+          "navMeasured": 71,
+          "readableCredits": {
+            "top": 321,
+            "bottom": 395,
+            "visibleTop": 58,
+            "visibleBottom": 659.6875,
+            "textFits": true
+          }
+        },
+        "notification": {
+          "button": {
+            "left": 260.390625,
+            "top": 7,
+            "right": 310,
+            "bottom": 51,
+            "width": 49.609375,
+            "height": 44
+          },
+          "bell": {
+            "left": 264.390625,
+            "top": 19,
+            "right": 284.390625,
+            "bottom": 39,
+            "width": 20,
+            "height": 20
+          },
+          "badge": {
+            "left": 288.390625,
+            "top": 14,
+            "right": 306,
+            "bottom": 44,
+            "width": 17.609375,
+            "height": 30
+          },
+          "glyph": {
+            "left": 291.390625,
+            "top": 15,
+            "right": 303,
+            "bottom": 42,
+            "width": 11.609375,
+            "height": 27
+          },
+          "count": "1",
+          "visible": true
+        }
+      }
+    },
+    {
+      "name": "en easy 320×730 200% browser text, full actions, Cancel/Undo/Escape and readable unread bell",
+      "result": "pass",
+      "evidence": {
+        "before": 18,
+        "after": 36,
+        "geometry": {
+          "rect": {
+            "left": 42,
+            "top": 307.0625,
+            "right": 278,
+            "bottom": 409.0625,
+            "width": 236,
+            "height": 102
+          },
+          "visible": {
+            "left": 0,
+            "top": 58,
+            "right": 320,
+            "bottom": 659.6875
+          },
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "editableTextScroll": false,
+          "unclippedText": true
+        },
+        "chrome": {
+          "header": {
+            "left": 0,
+            "top": 0,
+            "right": 320,
+            "bottom": 58,
+            "width": 320,
+            "height": 58
+          },
+          "nav": {
+            "left": 0,
+            "top": 659.6875,
+            "right": 320,
+            "bottom": 730,
+            "width": 320,
+            "height": 70.3125
+          },
+          "map": {
+            "left": 0,
+            "top": 58,
+            "right": 320,
+            "bottom": 472,
+            "width": 320,
+            "height": 414
+          },
+          "status": {
+            "left": 12,
+            "top": 72,
+            "right": 255,
+            "bottom": 168,
+            "width": 243,
+            "height": 96
+          },
+          "attribution": {
+            "left": 12,
+            "top": 390,
+            "right": 255,
+            "bottom": 464,
+            "width": 243,
+            "height": 74
+          },
+          "pins": [
+            {
+              "name": "A",
+              "left": 23.95740509033203,
+              "top": 274.73992919921875,
+              "right": 51.95740509033203,
+              "bottom": 302.73992919921875,
+              "circle": {
+                "left": 23.95740509033203,
+                "top": 274.73992919921875,
+                "right": 51.95740509033203,
+                "bottom": 302.73992919921875
+              },
+              "glyph": {
+                "left": 33.50428009033203,
+                "top": 280.9399108886719,
+                "right": 42.41053009033203,
+                "bottom": 295.9399108886719
+              }
+            },
+            {
+              "name": "B",
+              "left": 268.0426025390625,
+              "top": 255.2600860595703,
+              "right": 296.0426025390625,
+              "bottom": 283.26007080078125,
+              "circle": {
+                "left": 268.0426025390625,
+                "top": 255.2600860595703,
+                "right": 296.0426025390625,
+                "bottom": 283.26007080078125
+              },
+              "glyph": {
+                "left": 277.8472900390625,
+                "top": 261.4600830078125,
+                "right": 286.2379150390625,
+                "bottom": 276.4600830078125
+              }
+            }
+          ],
+          "controls": {
+            "left": 264,
+            "top": 128,
+            "right": 308,
+            "bottom": 221,
+            "width": 44,
+            "height": 93
+          },
+          "locate": {
+            "left": 264,
+            "top": 84,
+            "right": 308,
+            "bottom": 128,
+            "width": 44,
+            "height": 44
+          },
+          "headerMeasured": 58,
+          "navMeasured": 71,
+          "readableCredits": {
+            "top": 321,
+            "bottom": 395,
+            "visibleTop": 58,
+            "visibleBottom": 659.6875,
+            "textFits": true
+          }
+        },
+        "notification": {
+          "button": {
+            "left": 260.390625,
+            "top": 7,
+            "right": 310,
+            "bottom": 51,
+            "width": 49.609375,
+            "height": 44
+          },
+          "bell": {
+            "left": 264.390625,
+            "top": 19,
+            "right": 284.390625,
+            "bottom": 39,
+            "width": 20,
+            "height": 20
+          },
+          "badge": {
+            "left": 288.390625,
+            "top": 14,
+            "right": 306,
+            "bottom": 44,
+            "width": 17.609375,
+            "height": 30
+          },
+          "glyph": {
+            "left": 291.390625,
+            "top": 15,
+            "right": 303,
+            "bottom": 42,
+            "width": 11.609375,
+            "height": 27
+          },
+          "count": "1",
+          "visible": true
+        }
+      }
+    },
+    {
+      "name": "en customize 390×730 200% browser text, full actions, Cancel/Undo/Escape and readable unread bell",
+      "result": "pass",
+      "evidence": {
+        "before": 18,
+        "after": 36,
+        "geometry": {
+          "rect": {
+            "left": 44,
+            "top": 307.78125,
+            "right": 346,
+            "bottom": 409.78125,
+            "width": 302,
+            "height": 102
+          },
+          "visible": {
+            "left": 0,
+            "top": 58,
+            "right": 390,
+            "bottom": 659.6875
+          },
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "editableTextScroll": false,
+          "unclippedText": true
+        },
+        "chrome": {
+          "header": {
+            "left": 0,
+            "top": 0,
+            "right": 390,
+            "bottom": 58,
+            "width": 390,
+            "height": 58
+          },
+          "nav": {
+            "left": 0,
+            "top": 659.6875,
+            "right": 390,
+            "bottom": 730,
+            "width": 390,
+            "height": 70.3125
+          },
+          "map": {
+            "left": 0,
+            "top": 58,
+            "right": 390,
+            "bottom": 420,
+            "width": 390,
+            "height": 362
+          },
+          "status": {
+            "left": 12,
+            "top": 72,
+            "right": 325,
+            "bottom": 140,
+            "width": 313,
+            "height": 68
+          },
+          "attribution": {
+            "left": 12,
+            "top": 362,
+            "right": 325,
+            "bottom": 412,
+            "width": 313,
+            "height": 50
+          },
+          "pins": [
+            {
+              "name": "A",
+              "left": 58.95740509033203,
+              "top": 246.7399139404297,
+              "right": 86.95740509033203,
+              "bottom": 274.73992919921875,
+              "circle": {
+                "left": 58.95740509033203,
+                "top": 246.7399139404297,
+                "right": 86.95740509033203,
+                "bottom": 274.73992919921875
+              },
+              "glyph": {
+                "left": 68.50428009033203,
+                "top": 252.93991088867188,
+                "right": 77.41053009033203,
+                "bottom": 267.9399108886719
+              }
+            },
+            {
+              "name": "B",
+              "left": 303.0426025390625,
+              "top": 227.2600860595703,
+              "right": 331.0426025390625,
+              "bottom": 255.2600860595703,
+              "circle": {
+                "left": 303.0426025390625,
+                "top": 227.2600860595703,
+                "right": 331.0426025390625,
+                "bottom": 255.2600860595703
+              },
+              "glyph": {
+                "left": 312.8472900390625,
+                "top": 233.4600830078125,
+                "right": 321.2379150390625,
+                "bottom": 248.4600830078125
+              }
+            }
+          ],
+          "controls": {
+            "left": 334,
+            "top": 128,
+            "right": 378,
+            "bottom": 221,
+            "width": 44,
+            "height": 93
+          },
+          "locate": {
+            "left": 334,
+            "top": 84,
+            "right": 378,
+            "bottom": 128,
+            "width": 44,
+            "height": 44
+          },
+          "headerMeasured": 58,
+          "navMeasured": 71,
+          "readableCredits": {
+            "top": 333,
+            "bottom": 383,
+            "visibleTop": 58,
+            "visibleBottom": 659.6875,
+            "textFits": true
+          }
+        },
+        "notification": {
+          "button": {
+            "left": 325.390625,
+            "top": 7,
+            "right": 375,
+            "bottom": 51,
+            "width": 49.609375,
+            "height": 44
+          },
+          "bell": {
+            "left": 329.390625,
+            "top": 19,
+            "right": 349.390625,
+            "bottom": 39,
+            "width": 20,
+            "height": 20
+          },
+          "badge": {
+            "left": 353.390625,
+            "top": 14,
+            "right": 371,
+            "bottom": 44,
+            "width": 17.609375,
+            "height": 30
+          },
+          "glyph": {
+            "left": 356.390625,
+            "top": 15,
+            "right": 368,
+            "bottom": 42,
+            "width": 11.609375,
+            "height": 27
+          },
+          "count": "1",
+          "visible": true
+        }
+      }
+    },
+    {
+      "name": "en easy 390×730 200% browser text, full actions, Cancel/Undo/Escape and readable unread bell",
+      "result": "pass",
+      "evidence": {
+        "before": 18,
+        "after": 36,
+        "geometry": {
+          "rect": {
+            "left": 44,
+            "top": 307.78125,
+            "right": 346,
+            "bottom": 409.78125,
+            "width": 302,
+            "height": 102
+          },
+          "visible": {
+            "left": 0,
+            "top": 58,
+            "right": 390,
+            "bottom": 659.6875
+          },
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "editableTextScroll": false,
+          "unclippedText": true
+        },
+        "chrome": {
+          "header": {
+            "left": 0,
+            "top": 0,
+            "right": 390,
+            "bottom": 58,
+            "width": 390,
+            "height": 58
+          },
+          "nav": {
+            "left": 0,
+            "top": 659.6875,
+            "right": 390,
+            "bottom": 730,
+            "width": 390,
+            "height": 70.3125
+          },
+          "map": {
+            "left": 0,
+            "top": 58,
+            "right": 390,
+            "bottom": 420,
+            "width": 390,
+            "height": 362
+          },
+          "status": {
+            "left": 12,
+            "top": 72,
+            "right": 325,
+            "bottom": 140,
+            "width": 313,
+            "height": 68
+          },
+          "attribution": {
+            "left": 12,
+            "top": 362,
+            "right": 325,
+            "bottom": 412,
+            "width": 313,
+            "height": 50
+          },
+          "pins": [
+            {
+              "name": "A",
+              "left": 58.95740509033203,
+              "top": 246.7399139404297,
+              "right": 86.95740509033203,
+              "bottom": 274.73992919921875,
+              "circle": {
+                "left": 58.95740509033203,
+                "top": 246.7399139404297,
+                "right": 86.95740509033203,
+                "bottom": 274.73992919921875
+              },
+              "glyph": {
+                "left": 68.50428009033203,
+                "top": 252.93991088867188,
+                "right": 77.41053009033203,
+                "bottom": 267.9399108886719
+              }
+            },
+            {
+              "name": "B",
+              "left": 303.0426025390625,
+              "top": 227.2600860595703,
+              "right": 331.0426025390625,
+              "bottom": 255.2600860595703,
+              "circle": {
+                "left": 303.0426025390625,
+                "top": 227.2600860595703,
+                "right": 331.0426025390625,
+                "bottom": 255.2600860595703
+              },
+              "glyph": {
+                "left": 312.8472900390625,
+                "top": 233.4600830078125,
+                "right": 321.2379150390625,
+                "bottom": 248.4600830078125
+              }
+            }
+          ],
+          "controls": {
+            "left": 334,
+            "top": 128,
+            "right": 378,
+            "bottom": 221,
+            "width": 44,
+            "height": 93
+          },
+          "locate": {
+            "left": 334,
+            "top": 84,
+            "right": 378,
+            "bottom": 128,
+            "width": 44,
+            "height": 44
+          },
+          "headerMeasured": 58,
+          "navMeasured": 71,
+          "readableCredits": {
+            "top": 333,
+            "bottom": 383,
+            "visibleTop": 58,
+            "visibleBottom": 659.6875,
+            "textFits": true
+          }
+        },
+        "notification": {
+          "button": {
+            "left": 325.390625,
+            "top": 7,
+            "right": 375,
+            "bottom": 51,
+            "width": 49.609375,
+            "height": 44
+          },
+          "bell": {
+            "left": 329.390625,
+            "top": 19,
+            "right": 349.390625,
+            "bottom": 39,
+            "width": 20,
+            "height": 20
+          },
+          "badge": {
+            "left": 353.390625,
+            "top": 14,
+            "right": 371,
+            "bottom": 44,
+            "width": 17.609375,
+            "height": 30
+          },
+          "glyph": {
+            "left": 356.390625,
+            "top": 15,
+            "right": 368,
+            "bottom": 42,
+            "width": 11.609375,
+            "height": 27
+          },
+          "count": "1",
+          "visible": true
+        }
+      }
+    },
+    {
+      "name": "fr customize 320×730 311.764706% browser text, full actions, Cancel/Undo/Escape and readable unread bell",
+      "result": "pass",
+      "evidence": {
+        "before": 18,
+        "after": 56,
+        "geometry": {
+          "rect": {
+            "left": 42,
+            "top": 183.984375,
+            "right": 278,
+            "bottom": 451.171875,
+            "width": 236,
+            "height": 267.1875
+          },
+          "visible": {
+            "left": 0,
+            "top": 78.109375,
+            "right": 320,
+            "bottom": 558.375
+          },
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "editableTextScroll": false,
+          "unclippedText": true
+        },
+        "chrome": {
+          "header": {
+            "left": 0,
+            "top": 0,
+            "right": 320,
+            "bottom": 78.109375,
+            "width": 320,
+            "height": 78.109375
+          },
+          "nav": {
+            "left": 0,
+            "top": 558.375,
+            "right": 320,
+            "bottom": 730,
+            "width": 320,
+            "height": 171.625
+          },
+          "map": {
+            "left": 0,
+            "top": 78.109375,
+            "right": 320,
+            "bottom": 785.109375,
+            "width": 320,
+            "height": 707
+          },
+          "status": {
+            "left": 12,
+            "top": 92.109375,
+            "right": 255,
+            "bottom": 365.953125,
+            "width": 243,
+            "height": 273.84375
+          },
+          "attribution": {
+            "left": 12,
+            "top": 588.078125,
+            "right": 255,
+            "bottom": 777.109375,
+            "width": 243,
+            "height": 189.03125
+          },
+          "pins": [
+            {
+              "name": "A",
+              "left": 23.95740509033203,
+              "top": 457.9039611816406,
+              "right": 51.95740509033203,
+              "bottom": 485.9039611816406,
+              "circle": {
+                "left": 23.95740509033203,
+                "top": 457.9039611816406,
+                "right": 51.95740509033203,
+                "bottom": 485.9039611816406
+              },
+              "glyph": {
+                "left": 33.50428009033203,
+                "top": 464.1039733886719,
+                "right": 42.41053009033203,
+                "bottom": 479.1039733886719
+              }
+            },
+            {
+              "name": "B",
+              "left": 268.0426025390625,
+              "top": 438.4241638183594,
+              "right": 296.0426025390625,
+              "bottom": 466.4241638183594,
+              "circle": {
+                "left": 268.0426025390625,
+                "top": 438.4241638183594,
+                "right": 296.0426025390625,
+                "bottom": 466.4241638183594
+              },
+              "glyph": {
+                "left": 277.8472900390625,
+                "top": 444.6241760253906,
+                "right": 286.2379150390625,
+                "bottom": 459.6241760253906
+              }
+            }
+          ],
+          "controls": {
+            "left": 264,
+            "top": 148.109375,
+            "right": 308,
+            "bottom": 241.109375,
+            "width": 44,
+            "height": 93
+          },
+          "locate": {
+            "left": 264,
+            "top": 104.109375,
+            "right": 308,
+            "bottom": 148.109375,
+            "width": 44,
+            "height": 44
+          },
+          "headerMeasured": 79,
+          "navMeasured": 172,
+          "readableCredits": {
+            "top": 223.078125,
+            "bottom": 412.109375,
+            "visibleTop": 78.109375,
+            "visibleBottom": 558.375,
+            "textFits": true
+          }
+        },
+        "notification": {
+          "button": {
+            "left": 253.90625,
+            "top": 11.671875,
+            "right": 310,
+            "bottom": 66.421875,
+            "width": 56.09375,
+            "height": 54.75
+          },
+          "bell": {
+            "left": 257.90625,
+            "top": 29.046875,
+            "right": 277.90625,
+            "bottom": 49.046875,
+            "width": 20,
+            "height": 20
+          },
+          "badge": {
+            "left": 281.90625,
+            "top": 15.671875,
+            "right": 306,
+            "bottom": 62.421875,
+            "width": 24.09375,
+            "height": 46.75
+          },
+          "glyph": {
+            "left": 284.90625,
+            "top": 17.671875,
+            "right": 303,
+            "bottom": 59.671875,
+            "width": 18.09375,
+            "height": 42
+          },
+          "count": "1",
+          "visible": true
+        }
+      }
+    },
+    {
+      "name": "fr easy 320×730 311.764706% browser text, full actions, Cancel/Undo/Escape and readable unread bell",
+      "result": "pass",
+      "evidence": {
+        "before": 18,
+        "after": 56,
+        "geometry": {
+          "rect": {
+            "left": 42,
+            "top": 184.25,
+            "right": 278,
+            "bottom": 451.4375,
+            "width": 236,
+            "height": 267.1875
+          },
+          "visible": {
+            "left": 0,
+            "top": 78.109375,
+            "right": 320,
+            "bottom": 558.375
+          },
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "editableTextScroll": false,
+          "unclippedText": true
+        },
+        "chrome": {
+          "header": {
+            "left": 0,
+            "top": 0,
+            "right": 320,
+            "bottom": 78.109375,
+            "width": 320,
+            "height": 78.109375
+          },
+          "nav": {
+            "left": 0,
+            "top": 558.375,
+            "right": 320,
+            "bottom": 730,
+            "width": 320,
+            "height": 171.625
+          },
+          "map": {
+            "left": 0,
+            "top": 78.109375,
+            "right": 320,
+            "bottom": 785.109375,
+            "width": 320,
+            "height": 707
+          },
+          "status": {
+            "left": 12,
+            "top": 92.109375,
+            "right": 255,
+            "bottom": 365.953125,
+            "width": 243,
+            "height": 273.84375
+          },
+          "attribution": {
+            "left": 12,
+            "top": 588.078125,
+            "right": 255,
+            "bottom": 777.109375,
+            "width": 243,
+            "height": 189.03125
+          },
+          "pins": [
+            {
+              "name": "A",
+              "left": 23.95740509033203,
+              "top": 457.9039611816406,
+              "right": 51.95740509033203,
+              "bottom": 485.9039611816406,
+              "circle": {
+                "left": 23.95740509033203,
+                "top": 457.9039611816406,
+                "right": 51.95740509033203,
+                "bottom": 485.9039611816406
+              },
+              "glyph": {
+                "left": 33.50428009033203,
+                "top": 464.1039733886719,
+                "right": 42.41053009033203,
+                "bottom": 479.1039733886719
+              }
+            },
+            {
+              "name": "B",
+              "left": 268.0426025390625,
+              "top": 438.4241638183594,
+              "right": 296.0426025390625,
+              "bottom": 466.4241638183594,
+              "circle": {
+                "left": 268.0426025390625,
+                "top": 438.4241638183594,
+                "right": 296.0426025390625,
+                "bottom": 466.4241638183594
+              },
+              "glyph": {
+                "left": 277.8472900390625,
+                "top": 444.6241760253906,
+                "right": 286.2379150390625,
+                "bottom": 459.6241760253906
+              }
+            }
+          ],
+          "controls": {
+            "left": 264,
+            "top": 148.109375,
+            "right": 308,
+            "bottom": 241.109375,
+            "width": 44,
+            "height": 93
+          },
+          "locate": {
+            "left": 264,
+            "top": 104.109375,
+            "right": 308,
+            "bottom": 148.109375,
+            "width": 44,
+            "height": 44
+          },
+          "headerMeasured": 79,
+          "navMeasured": 172,
+          "readableCredits": {
+            "top": 223.078125,
+            "bottom": 412.109375,
+            "visibleTop": 78.109375,
+            "visibleBottom": 558.375,
+            "textFits": true
+          }
+        },
+        "notification": {
+          "button": {
+            "left": 253.90625,
+            "top": 11.671875,
+            "right": 310,
+            "bottom": 66.421875,
+            "width": 56.09375,
+            "height": 54.75
+          },
+          "bell": {
+            "left": 257.90625,
+            "top": 29.046875,
+            "right": 277.90625,
+            "bottom": 49.046875,
+            "width": 20,
+            "height": 20
+          },
+          "badge": {
+            "left": 281.90625,
+            "top": 15.671875,
+            "right": 306,
+            "bottom": 62.421875,
+            "width": 24.09375,
+            "height": 46.75
+          },
+          "glyph": {
+            "left": 284.90625,
+            "top": 17.671875,
+            "right": 303,
+            "bottom": 59.671875,
+            "width": 18.09375,
+            "height": 42
+          },
+          "count": "1",
+          "visible": true
+        }
+      }
+    },
+    {
+      "name": "fr customize 390×730 311.764706% browser text, full actions, Cancel/Undo/Escape and readable unread bell",
+      "result": "pass",
+      "evidence": {
+        "before": 18,
+        "after": 56,
+        "geometry": {
+          "rect": {
+            "left": 44,
+            "top": 184.125,
+            "right": 346,
+            "bottom": 451.3125,
+            "width": 302,
+            "height": 267.1875
+          },
+          "visible": {
+            "left": 0,
+            "top": 78.109375,
+            "right": 390,
+            "bottom": 558.375
+          },
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "editableTextScroll": false,
+          "unclippedText": true
+        },
+        "chrome": {
+          "header": {
+            "left": 0,
+            "top": 0,
+            "right": 390,
+            "bottom": 78.109375,
+            "width": 390,
+            "height": 78.109375
+          },
+          "nav": {
+            "left": 0,
+            "top": 558.375,
+            "right": 390,
+            "bottom": 730,
+            "width": 390,
+            "height": 171.625
+          },
+          "map": {
+            "left": 0,
+            "top": 78.109375,
+            "right": 390,
+            "bottom": 623.109375,
+            "width": 390,
+            "height": 545
+          },
+          "status": {
+            "left": 12,
+            "top": 92.109375,
+            "right": 325,
+            "bottom": 278.671875,
+            "width": 313,
+            "height": 186.5625
+          },
+          "attribution": {
+            "left": 12,
+            "top": 500.890625,
+            "right": 325,
+            "bottom": 615.109375,
+            "width": 313,
+            "height": 114.21875
+          },
+          "pins": [
+            {
+              "name": "A",
+              "left": 58.95740509033203,
+              "top": 385.5211486816406,
+              "right": 86.95740509033203,
+              "bottom": 413.5211486816406,
+              "circle": {
+                "left": 58.95740509033203,
+                "top": 385.5211486816406,
+                "right": 86.95740509033203,
+                "bottom": 413.5211486816406
+              },
+              "glyph": {
+                "left": 68.50428009033203,
+                "top": 391.7211608886719,
+                "right": 77.41053009033203,
+                "bottom": 406.7211608886719
+              }
+            },
+            {
+              "name": "B",
+              "left": 303.0426025390625,
+              "top": 366.0413513183594,
+              "right": 331.0426025390625,
+              "bottom": 394.0413513183594,
+              "circle": {
+                "left": 303.0426025390625,
+                "top": 366.0413513183594,
+                "right": 331.0426025390625,
+                "bottom": 394.0413513183594
+              },
+              "glyph": {
+                "left": 312.8472900390625,
+                "top": 372.2413635253906,
+                "right": 321.2379150390625,
+                "bottom": 387.2413635253906
+              }
+            }
+          ],
+          "controls": {
+            "left": 334,
+            "top": 148.109375,
+            "right": 378,
+            "bottom": 241.109375,
+            "width": 44,
+            "height": 93
+          },
+          "locate": {
+            "left": 334,
+            "top": 104.109375,
+            "right": 378,
+            "bottom": 148.109375,
+            "width": 44,
+            "height": 44
+          },
+          "headerMeasured": 79,
+          "navMeasured": 172,
+          "readableCredits": {
+            "top": 260.890625,
+            "bottom": 375.109375,
+            "visibleTop": 78.109375,
+            "visibleBottom": 558.375,
+            "textFits": true
+          }
+        },
+        "notification": {
+          "button": {
+            "left": 318.90625,
+            "top": 11.671875,
+            "right": 375,
+            "bottom": 66.421875,
+            "width": 56.09375,
+            "height": 54.75
+          },
+          "bell": {
+            "left": 322.90625,
+            "top": 29.046875,
+            "right": 342.90625,
+            "bottom": 49.046875,
+            "width": 20,
+            "height": 20
+          },
+          "badge": {
+            "left": 346.90625,
+            "top": 15.671875,
+            "right": 371,
+            "bottom": 62.421875,
+            "width": 24.09375,
+            "height": 46.75
+          },
+          "glyph": {
+            "left": 349.90625,
+            "top": 17.671875,
+            "right": 368,
+            "bottom": 59.671875,
+            "width": 18.09375,
+            "height": 42
+          },
+          "count": "1",
+          "visible": true
+        }
+      }
+    },
+    {
+      "name": "fr easy 390×730 311.764706% browser text, full actions, Cancel/Undo/Escape and readable unread bell",
+      "result": "pass",
+      "evidence": {
+        "before": 18,
+        "after": 56,
+        "geometry": {
+          "rect": {
+            "left": 44,
+            "top": 183.59375,
+            "right": 346,
+            "bottom": 450.78125,
+            "width": 302,
+            "height": 267.1875
+          },
+          "visible": {
+            "left": 0,
+            "top": 78.109375,
+            "right": 390,
+            "bottom": 558.375
+          },
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "editableTextScroll": false,
+          "unclippedText": true
+        },
+        "chrome": {
+          "header": {
+            "left": 0,
+            "top": 0,
+            "right": 390,
+            "bottom": 78.109375,
+            "width": 390,
+            "height": 78.109375
+          },
+          "nav": {
+            "left": 0,
+            "top": 558.375,
+            "right": 390,
+            "bottom": 730,
+            "width": 390,
+            "height": 171.625
+          },
+          "map": {
+            "left": 0,
+            "top": 78.109375,
+            "right": 390,
+            "bottom": 623.109375,
+            "width": 390,
+            "height": 545
+          },
+          "status": {
+            "left": 12,
+            "top": 92.109375,
+            "right": 325,
+            "bottom": 278.671875,
+            "width": 313,
+            "height": 186.5625
+          },
+          "attribution": {
+            "left": 12,
+            "top": 500.890625,
+            "right": 325,
+            "bottom": 615.109375,
+            "width": 313,
+            "height": 114.21875
+          },
+          "pins": [
+            {
+              "name": "A",
+              "left": 58.95740509033203,
+              "top": 385.5211486816406,
+              "right": 86.95740509033203,
+              "bottom": 413.5211486816406,
+              "circle": {
+                "left": 58.95740509033203,
+                "top": 385.5211486816406,
+                "right": 86.95740509033203,
+                "bottom": 413.5211486816406
+              },
+              "glyph": {
+                "left": 68.50428009033203,
+                "top": 391.7211608886719,
+                "right": 77.41053009033203,
+                "bottom": 406.7211608886719
+              }
+            },
+            {
+              "name": "B",
+              "left": 303.0426025390625,
+              "top": 366.0413513183594,
+              "right": 331.0426025390625,
+              "bottom": 394.0413513183594,
+              "circle": {
+                "left": 303.0426025390625,
+                "top": 366.0413513183594,
+                "right": 331.0426025390625,
+                "bottom": 394.0413513183594
+              },
+              "glyph": {
+                "left": 312.8472900390625,
+                "top": 372.2413635253906,
+                "right": 321.2379150390625,
+                "bottom": 387.2413635253906
+              }
+            }
+          ],
+          "controls": {
+            "left": 334,
+            "top": 148.109375,
+            "right": 378,
+            "bottom": 241.109375,
+            "width": 44,
+            "height": 93
+          },
+          "locate": {
+            "left": 334,
+            "top": 104.109375,
+            "right": 378,
+            "bottom": 148.109375,
+            "width": 44,
+            "height": 44
+          },
+          "headerMeasured": 79,
+          "navMeasured": 172,
+          "readableCredits": {
+            "top": 260.890625,
+            "bottom": 375.109375,
+            "visibleTop": 78.109375,
+            "visibleBottom": 558.375,
+            "textFits": true
+          }
+        },
+        "notification": {
+          "button": {
+            "left": 318.90625,
+            "top": 11.671875,
+            "right": 375,
+            "bottom": 66.421875,
+            "width": 56.09375,
+            "height": 54.75
+          },
+          "bell": {
+            "left": 322.90625,
+            "top": 29.046875,
+            "right": 342.90625,
+            "bottom": 49.046875,
+            "width": 20,
+            "height": 20
+          },
+          "badge": {
+            "left": 346.90625,
+            "top": 15.671875,
+            "right": 371,
+            "bottom": 62.421875,
+            "width": 24.09375,
+            "height": 46.75
+          },
+          "glyph": {
+            "left": 349.90625,
+            "top": 17.671875,
+            "right": 368,
+            "bottom": 59.671875,
+            "width": 18.09375,
+            "height": 42
+          },
+          "count": "1",
+          "visible": true
+        }
+      }
+    },
+    {
+      "name": "en customize 320×730 311.764706% browser text, full actions, Cancel/Undo/Escape and readable unread bell",
+      "result": "pass",
+      "evidence": {
+        "before": 18,
+        "after": 56,
+        "geometry": {
+          "rect": {
+            "left": 42,
+            "top": 232.6875,
+            "right": 278,
+            "bottom": 439.078125,
+            "width": 236,
+            "height": 206.390625
+          },
+          "visible": {
+            "left": 0,
+            "top": 78.109375,
+            "right": 320,
+            "bottom": 595.78125
+          },
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "editableTextScroll": false,
+          "unclippedText": true
+        },
+        "chrome": {
+          "header": {
+            "left": 0,
+            "top": 0,
+            "right": 320,
+            "bottom": 78.109375,
+            "width": 320,
+            "height": 78.109375
+          },
+          "nav": {
+            "left": 0,
+            "top": 595.78125,
+            "right": 320,
+            "bottom": 730,
+            "width": 320,
+            "height": 134.21875
+          },
+          "map": {
+            "left": 0,
+            "top": 78.109375,
+            "right": 320,
+            "bottom": 742.109375,
+            "width": 320,
+            "height": 664
+          },
+          "status": {
+            "left": 12,
+            "top": 92.109375,
+            "right": 255,
+            "bottom": 322.3125,
+            "width": 243,
+            "height": 230.203125
+          },
+          "attribution": {
+            "left": 12,
+            "top": 545.078125,
+            "right": 255,
+            "bottom": 734.109375,
+            "width": 243,
+            "height": 189.03125
+          },
+          "pins": [
+            {
+              "name": "A",
+              "left": 23.95740509033203,
+              "top": 429.4352111816406,
+              "right": 51.95740509033203,
+              "bottom": 457.4352111816406,
+              "circle": {
+                "left": 23.95740509033203,
+                "top": 429.4352111816406,
+                "right": 51.95740509033203,
+                "bottom": 457.4352111816406
+              },
+              "glyph": {
+                "left": 33.50428009033203,
+                "top": 435.6352233886719,
+                "right": 42.41053009033203,
+                "bottom": 450.6352233886719
+              }
+            },
+            {
+              "name": "B",
+              "left": 268.0426025390625,
+              "top": 409.9554138183594,
+              "right": 296.0426025390625,
+              "bottom": 437.9554138183594,
+              "circle": {
+                "left": 268.0426025390625,
+                "top": 409.9554138183594,
+                "right": 296.0426025390625,
+                "bottom": 437.9554138183594
+              },
+              "glyph": {
+                "left": 277.8472900390625,
+                "top": 416.1554260253906,
+                "right": 286.2379150390625,
+                "bottom": 431.1554260253906
+              }
+            }
+          ],
+          "controls": {
+            "left": 264,
+            "top": 148.109375,
+            "right": 308,
+            "bottom": 241.109375,
+            "width": 44,
+            "height": 93
+          },
+          "locate": {
+            "left": 264,
+            "top": 104.109375,
+            "right": 308,
+            "bottom": 148.109375,
+            "width": 44,
+            "height": 44
+          },
+          "headerMeasured": 79,
+          "navMeasured": 135,
+          "readableCredits": {
+            "top": 242.078125,
+            "bottom": 431.109375,
+            "visibleTop": 78.109375,
+            "visibleBottom": 595.78125,
+            "textFits": true
+          }
+        },
+        "notification": {
+          "button": {
+            "left": 253.90625,
+            "top": 11.671875,
+            "right": 310,
+            "bottom": 66.421875,
+            "width": 56.09375,
+            "height": 54.75
+          },
+          "bell": {
+            "left": 257.90625,
+            "top": 29.046875,
+            "right": 277.90625,
+            "bottom": 49.046875,
+            "width": 20,
+            "height": 20
+          },
+          "badge": {
+            "left": 281.90625,
+            "top": 15.671875,
+            "right": 306,
+            "bottom": 62.421875,
+            "width": 24.09375,
+            "height": 46.75
+          },
+          "glyph": {
+            "left": 284.90625,
+            "top": 17.671875,
+            "right": 303,
+            "bottom": 59.671875,
+            "width": 18.09375,
+            "height": 42
+          },
+          "count": "1",
+          "visible": true
+        }
+      }
+    },
+    {
+      "name": "en easy 320×730 311.764706% browser text, full actions, Cancel/Undo/Escape and readable unread bell",
+      "result": "pass",
+      "evidence": {
+        "before": 18,
+        "after": 56,
+        "geometry": {
+          "rect": {
+            "left": 42,
+            "top": 233.046875,
+            "right": 278,
+            "bottom": 439.4375,
+            "width": 236,
+            "height": 206.390625
+          },
+          "visible": {
+            "left": 0,
+            "top": 78.109375,
+            "right": 320,
+            "bottom": 595.78125
+          },
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "editableTextScroll": false,
+          "unclippedText": true
+        },
+        "chrome": {
+          "header": {
+            "left": 0,
+            "top": 0,
+            "right": 320,
+            "bottom": 78.109375,
+            "width": 320,
+            "height": 78.109375
+          },
+          "nav": {
+            "left": 0,
+            "top": 595.78125,
+            "right": 320,
+            "bottom": 730,
+            "width": 320,
+            "height": 134.21875
+          },
+          "map": {
+            "left": 0,
+            "top": 78.109375,
+            "right": 320,
+            "bottom": 742.109375,
+            "width": 320,
+            "height": 664
+          },
+          "status": {
+            "left": 12,
+            "top": 92.109375,
+            "right": 255,
+            "bottom": 322.3125,
+            "width": 243,
+            "height": 230.203125
+          },
+          "attribution": {
+            "left": 12,
+            "top": 545.078125,
+            "right": 255,
+            "bottom": 734.109375,
+            "width": 243,
+            "height": 189.03125
+          },
+          "pins": [
+            {
+              "name": "A",
+              "left": 23.95740509033203,
+              "top": 429.4352111816406,
+              "right": 51.95740509033203,
+              "bottom": 457.4352111816406,
+              "circle": {
+                "left": 23.95740509033203,
+                "top": 429.4352111816406,
+                "right": 51.95740509033203,
+                "bottom": 457.4352111816406
+              },
+              "glyph": {
+                "left": 33.50428009033203,
+                "top": 435.6352233886719,
+                "right": 42.41053009033203,
+                "bottom": 450.6352233886719
+              }
+            },
+            {
+              "name": "B",
+              "left": 268.0426025390625,
+              "top": 409.9554138183594,
+              "right": 296.0426025390625,
+              "bottom": 437.9554138183594,
+              "circle": {
+                "left": 268.0426025390625,
+                "top": 409.9554138183594,
+                "right": 296.0426025390625,
+                "bottom": 437.9554138183594
+              },
+              "glyph": {
+                "left": 277.8472900390625,
+                "top": 416.1554260253906,
+                "right": 286.2379150390625,
+                "bottom": 431.1554260253906
+              }
+            }
+          ],
+          "controls": {
+            "left": 264,
+            "top": 148.109375,
+            "right": 308,
+            "bottom": 241.109375,
+            "width": 44,
+            "height": 93
+          },
+          "locate": {
+            "left": 264,
+            "top": 104.109375,
+            "right": 308,
+            "bottom": 148.109375,
+            "width": 44,
+            "height": 44
+          },
+          "headerMeasured": 79,
+          "navMeasured": 135,
+          "readableCredits": {
+            "top": 242.078125,
+            "bottom": 431.109375,
+            "visibleTop": 78.109375,
+            "visibleBottom": 595.78125,
+            "textFits": true
+          }
+        },
+        "notification": {
+          "button": {
+            "left": 253.90625,
+            "top": 11.671875,
+            "right": 310,
+            "bottom": 66.421875,
+            "width": 56.09375,
+            "height": 54.75
+          },
+          "bell": {
+            "left": 257.90625,
+            "top": 29.046875,
+            "right": 277.90625,
+            "bottom": 49.046875,
+            "width": 20,
+            "height": 20
+          },
+          "badge": {
+            "left": 281.90625,
+            "top": 15.671875,
+            "right": 306,
+            "bottom": 62.421875,
+            "width": 24.09375,
+            "height": 46.75
+          },
+          "glyph": {
+            "left": 284.90625,
+            "top": 17.671875,
+            "right": 303,
+            "bottom": 59.671875,
+            "width": 18.09375,
+            "height": 42
+          },
+          "count": "1",
+          "visible": true
+        }
+      }
+    },
+    {
+      "name": "en customize 390×730 311.764706% browser text, full actions, Cancel/Undo/Escape and readable unread bell",
+      "result": "pass",
+      "evidence": {
+        "before": 18,
+        "after": 56,
+        "geometry": {
+          "rect": {
+            "left": 44,
+            "top": 282.078125,
+            "right": 346,
+            "bottom": 427.671875,
+            "width": 302,
+            "height": 145.59375
+          },
+          "visible": {
+            "left": 0,
+            "top": 78.109375,
+            "right": 390,
+            "bottom": 633.1875
+          },
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "editableTextScroll": false,
+          "unclippedText": true
+        },
+        "chrome": {
+          "header": {
+            "left": 0,
+            "top": 0,
+            "right": 390,
+            "bottom": 78.109375,
+            "width": 390,
+            "height": 78.109375
+          },
+          "nav": {
+            "left": 0,
+            "top": 633.1875,
+            "right": 390,
+            "bottom": 730,
+            "width": 390,
+            "height": 96.8125
+          },
+          "map": {
+            "left": 0,
+            "top": 78.109375,
+            "right": 390,
+            "bottom": 623.109375,
+            "width": 390,
+            "height": 545
+          },
+          "status": {
+            "left": 12,
+            "top": 92.109375,
+            "right": 325,
+            "bottom": 278.671875,
+            "width": 313,
+            "height": 186.5625
+          },
+          "attribution": {
+            "left": 12,
+            "top": 500.890625,
+            "right": 325,
+            "bottom": 615.109375,
+            "width": 313,
+            "height": 114.21875
+          },
+          "pins": [
+            {
+              "name": "A",
+              "left": 58.95740509033203,
+              "top": 385.5211486816406,
+              "right": 86.95740509033203,
+              "bottom": 413.5211486816406,
+              "circle": {
+                "left": 58.95740509033203,
+                "top": 385.5211486816406,
+                "right": 86.95740509033203,
+                "bottom": 413.5211486816406
+              },
+              "glyph": {
+                "left": 68.50428009033203,
+                "top": 391.7211608886719,
+                "right": 77.41053009033203,
+                "bottom": 406.7211608886719
+              }
+            },
+            {
+              "name": "B",
+              "left": 303.0426025390625,
+              "top": 366.0413513183594,
+              "right": 331.0426025390625,
+              "bottom": 394.0413513183594,
+              "circle": {
+                "left": 303.0426025390625,
+                "top": 366.0413513183594,
+                "right": 331.0426025390625,
+                "bottom": 394.0413513183594
+              },
+              "glyph": {
+                "left": 312.8472900390625,
+                "top": 372.2413635253906,
+                "right": 321.2379150390625,
+                "bottom": 387.2413635253906
+              }
+            }
+          ],
+          "controls": {
+            "left": 334,
+            "top": 148.109375,
+            "right": 378,
+            "bottom": 241.109375,
+            "width": 44,
+            "height": 93
+          },
+          "locate": {
+            "left": 334,
+            "top": 104.109375,
+            "right": 378,
+            "bottom": 148.109375,
+            "width": 44,
+            "height": 44
+          },
+          "headerMeasured": 79,
+          "navMeasured": 97,
+          "readableCredits": {
+            "top": 297.890625,
+            "bottom": 412.109375,
+            "visibleTop": 78.109375,
+            "visibleBottom": 633.1875,
+            "textFits": true
+          }
+        },
+        "notification": {
+          "button": {
+            "left": 318.90625,
+            "top": 11.671875,
+            "right": 375,
+            "bottom": 66.421875,
+            "width": 56.09375,
+            "height": 54.75
+          },
+          "bell": {
+            "left": 322.90625,
+            "top": 29.046875,
+            "right": 342.90625,
+            "bottom": 49.046875,
+            "width": 20,
+            "height": 20
+          },
+          "badge": {
+            "left": 346.90625,
+            "top": 15.671875,
+            "right": 371,
+            "bottom": 62.421875,
+            "width": 24.09375,
+            "height": 46.75
+          },
+          "glyph": {
+            "left": 349.90625,
+            "top": 17.671875,
+            "right": 368,
+            "bottom": 59.671875,
+            "width": 18.09375,
+            "height": 42
+          },
+          "count": "1",
+          "visible": true
+        }
+      }
+    },
+    {
+      "name": "en easy 390×730 311.764706% browser text, full actions, Cancel/Undo/Escape and readable unread bell",
+      "result": "pass",
+      "evidence": {
+        "before": 18,
+        "after": 56,
+        "geometry": {
+          "rect": {
+            "left": 44,
+            "top": 282.4375,
+            "right": 346,
+            "bottom": 428.03125,
+            "width": 302,
+            "height": 145.59375
+          },
+          "visible": {
+            "left": 0,
+            "top": 78.109375,
+            "right": 390,
+            "bottom": 633.1875
+          },
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "editableTextScroll": false,
+          "unclippedText": true
+        },
+        "chrome": {
+          "header": {
+            "left": 0,
+            "top": 0,
+            "right": 390,
+            "bottom": 78.109375,
+            "width": 390,
+            "height": 78.109375
+          },
+          "nav": {
+            "left": 0,
+            "top": 633.1875,
+            "right": 390,
+            "bottom": 730,
+            "width": 390,
+            "height": 96.8125
+          },
+          "map": {
+            "left": 0,
+            "top": 78.109375,
+            "right": 390,
+            "bottom": 623.109375,
+            "width": 390,
+            "height": 545
+          },
+          "status": {
+            "left": 12,
+            "top": 92.109375,
+            "right": 325,
+            "bottom": 278.671875,
+            "width": 313,
+            "height": 186.5625
+          },
+          "attribution": {
+            "left": 12,
+            "top": 500.890625,
+            "right": 325,
+            "bottom": 615.109375,
+            "width": 313,
+            "height": 114.21875
+          },
+          "pins": [
+            {
+              "name": "A",
+              "left": 58.95740509033203,
+              "top": 385.5211486816406,
+              "right": 86.95740509033203,
+              "bottom": 413.5211486816406,
+              "circle": {
+                "left": 58.95740509033203,
+                "top": 385.5211486816406,
+                "right": 86.95740509033203,
+                "bottom": 413.5211486816406
+              },
+              "glyph": {
+                "left": 68.50428009033203,
+                "top": 391.7211608886719,
+                "right": 77.41053009033203,
+                "bottom": 406.7211608886719
+              }
+            },
+            {
+              "name": "B",
+              "left": 303.0426025390625,
+              "top": 366.0413513183594,
+              "right": 331.0426025390625,
+              "bottom": 394.0413513183594,
+              "circle": {
+                "left": 303.0426025390625,
+                "top": 366.0413513183594,
+                "right": 331.0426025390625,
+                "bottom": 394.0413513183594
+              },
+              "glyph": {
+                "left": 312.8472900390625,
+                "top": 372.2413635253906,
+                "right": 321.2379150390625,
+                "bottom": 387.2413635253906
+              }
+            }
+          ],
+          "controls": {
+            "left": 334,
+            "top": 148.109375,
+            "right": 378,
+            "bottom": 241.109375,
+            "width": 44,
+            "height": 93
+          },
+          "locate": {
+            "left": 334,
+            "top": 104.109375,
+            "right": 378,
+            "bottom": 148.109375,
+            "width": 44,
+            "height": 44
+          },
+          "headerMeasured": 79,
+          "navMeasured": 97,
+          "readableCredits": {
+            "top": 297.890625,
+            "bottom": 412.109375,
+            "visibleTop": 78.109375,
+            "visibleBottom": 633.1875,
+            "textFits": true
+          }
+        },
+        "notification": {
+          "button": {
+            "left": 318.90625,
+            "top": 11.671875,
+            "right": 375,
+            "bottom": 66.421875,
+            "width": 56.09375,
+            "height": 54.75
+          },
+          "bell": {
+            "left": 322.90625,
+            "top": 29.046875,
+            "right": 342.90625,
+            "bottom": 49.046875,
+            "width": 20,
+            "height": 20
+          },
+          "badge": {
+            "left": 346.90625,
+            "top": 15.671875,
+            "right": 371,
+            "bottom": 62.421875,
+            "width": 24.09375,
+            "height": 46.75
+          },
+          "glyph": {
+            "left": 349.90625,
+            "top": 17.671875,
+            "right": 368,
+            "bottom": 59.671875,
+            "width": 18.09375,
+            "height": 42
+          },
+          "count": "1",
+          "visible": true
+        }
+      }
+    },
+    {
+      "name": "fr largest-text real touch, short focused input, collapsed/restored map and focused planned-route reflow",
+      "result": "pass",
+      "evidence": {
+        "input": {
+          "rect": {
+            "left": 0,
+            "top": 149.328125,
+            "right": 141,
+            "bottom": 240.140625,
+            "width": 141,
+            "height": 90.8125
+          },
+          "visible": {
+            "left": 0,
+            "top": 0,
+            "right": 320,
+            "bottom": 390
+          },
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "editableTextScroll": true,
+          "unclippedText": true
+        },
+        "restored": {
+          "clearance": 208,
+          "header": 58,
+          "nav": 65,
+          "controlsBottom": 432,
+          "sheetTop": 465,
+          "workspace": "hidden"
+        },
+        "touch": {
+          "beforeScroll": 0,
+          "afterScroll": 892,
+          "swipes": 7,
+          "gestures": [
+            {
+              "before": {
+                "top": 78.109375,
+                "bottom": 258.375,
+                "inputTop": 1030.4375,
+                "inputBottom": 1121.25
+              },
+              "distance": 144.265625,
+              "start": 240.375,
+              "end": 96.109375,
+              "after": {
+                "top": 901.4375,
+                "bottom": 992.25
+              }
+            },
+            {
+              "before": {
+                "top": 78.109375,
+                "bottom": 258.375,
+                "inputTop": 901.4375,
+                "inputBottom": 992.25
+              },
+              "distance": 144.265625,
+              "start": 240.375,
+              "end": 96.109375,
+              "after": {
+                "top": 771.4375,
+                "bottom": 862.25
+              }
+            },
+            {
+              "before": {
+                "top": 78.109375,
+                "bottom": 258.375,
+                "inputTop": 771.4375,
+                "inputBottom": 862.25
+              },
+              "distance": 144.265625,
+              "start": 240.375,
+              "end": 96.109375,
+              "after": {
+                "top": 642.4375,
+                "bottom": 733.25
+              }
+            },
+            {
+              "before": {
+                "top": 78.109375,
+                "bottom": 258.375,
+                "inputTop": 642.4375,
+                "inputBottom": 733.25
+              },
+              "distance": 144.265625,
+              "start": 240.375,
+              "end": 96.109375,
+              "after": {
+                "top": 513.4375,
+                "bottom": 604.25
+              }
+            },
+            {
+              "before": {
+                "top": 78.109375,
+                "bottom": 258.375,
+                "inputTop": 513.4375,
+                "inputBottom": 604.25
+              },
+              "distance": 144.265625,
+              "start": 240.375,
+              "end": 96.109375,
+              "after": {
+                "top": 384.4375,
+                "bottom": 475.25
+              }
+            },
+            {
+              "before": {
+                "top": 78.109375,
+                "bottom": 258.375,
+                "inputTop": 384.4375,
+                "inputBottom": 475.25
+              },
+              "distance": 144.265625,
+              "start": 240.375,
+              "end": 96.109375,
+              "after": {
+                "top": 254.4375,
+                "bottom": 345.25
+              }
+            },
+            {
+              "before": {
+                "top": 78.109375,
+                "bottom": 258.375,
+                "inputTop": 254.4375,
+                "inputBottom": 345.25
+              },
+              "distance": 131.6015625,
+              "start": 240.375,
+              "end": 108.7734375,
+              "after": {
+                "top": 138.4375,
+                "bottom": 229.25
+              }
+            }
+          ],
+          "reached": {
+            "top": 138.4375,
+            "bottom": 229.25,
+            "visibleTop": 78.109375,
+            "visibleBottom": 258.375
+          }
+        },
+        "transition": {
+          "top": 327.328125,
+          "bottom": 418.140625,
+          "left": 51,
+          "right": 192,
+          "visibleTop": 0,
+          "visibleBottom": 430,
+          "focused": true,
+          "value": "TEST ONLY · Tour Eiffel, Paris"
+        }
+      }
+    },
+    {
+      "name": "en largest-text real touch, short focused input, collapsed/restored map and focused planned-route reflow",
+      "result": "pass",
+      "evidence": {
+        "input": {
+          "rect": {
+            "left": 51,
+            "top": 149.328125,
+            "right": 192,
+            "bottom": 240.140625,
+            "width": 141,
+            "height": 90.8125
+          },
+          "visible": {
+            "left": 0,
+            "top": 0,
+            "right": 320,
+            "bottom": 390
+          },
+          "hits": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "editableTextScroll": true,
+          "unclippedText": true
+        },
+        "restored": {
+          "clearance": 344,
+          "header": 58,
+          "nav": 65,
+          "controlsBottom": 568,
+          "sheetTop": 601,
+          "workspace": "hidden"
+        },
+        "touch": {
+          "beforeScroll": 0,
+          "afterScroll": 831,
+          "swipes": 5,
+          "gestures": [
+            {
+              "before": {
+                "top": 78.109375,
+                "bottom": 295.78125,
+                "inputTop": 987.4375,
+                "inputBottom": 1078.25
+              },
+              "distance": 181.671875,
+              "start": 277.78125,
+              "end": 96.109375,
+              "after": {
+                "top": 820.4375,
+                "bottom": 911.25
+              }
+            },
+            {
+              "before": {
+                "top": 78.109375,
+                "bottom": 295.78125,
+                "inputTop": 820.4375,
+                "inputBottom": 911.25
+              },
+              "distance": 181.671875,
+              "start": 277.78125,
+              "end": 96.109375,
+              "after": {
+                "top": 654.4375,
+                "bottom": 745.25
+              }
+            },
+            {
+              "before": {
+                "top": 78.109375,
+                "bottom": 295.78125,
+                "inputTop": 654.4375,
+                "inputBottom": 745.25
+              },
+              "distance": 181.671875,
+              "start": 277.78125,
+              "end": 96.109375,
+              "after": {
+                "top": 487.4375,
+                "bottom": 578.25
+              }
+            },
+            {
+              "before": {
+                "top": 78.109375,
+                "bottom": 295.78125,
+                "inputTop": 487.4375,
+                "inputBottom": 578.25
+              },
+              "distance": 181.671875,
+              "start": 277.78125,
+              "end": 96.109375,
+              "after": {
+                "top": 320.4375,
+                "bottom": 411.25
+              }
+            },
+            {
+              "before": {
+                "top": 78.109375,
+                "bottom": 295.78125,
+                "inputTop": 320.4375,
+                "inputBottom": 411.25
+              },
+              "distance": 178.8984375,
+              "start": 277.78125,
+              "end": 98.8828125,
+              "after": {
+                "top": 156.4375,
+                "bottom": 247.25
+              }
+            }
+          ],
+          "reached": {
+            "top": 156.4375,
+            "bottom": 247.25,
+            "visibleTop": 78.109375,
+            "visibleBottom": 295.78125
+          }
+        },
+        "transition": {
+          "top": 327.328125,
+          "bottom": 418.140625,
+          "left": 51,
+          "right": 192,
+          "visibleTop": 0,
+          "visibleBottom": 430,
+          "focused": true,
+          "value": "TEST ONLY · Tour Eiffel, Paris"
+        }
+      }
+    },
+    {
+      "name": "Stable source and constrained fixture",
+      "result": "pass",
+      "evidence": {
+        "errors": [],
+        "calls": {
+          "geocode": 2,
+          "roads": 1,
+          "reverse": 0
+        }
+      }
+    }
+  ],
+  "screenshots": [
+    "navigation-accessibility-fr-customize-320.png",
+    "navigation-accessibility-fr-customize-390.png",
+    "navigation-accessibility-fr-easy-320.png",
+    "navigation-accessibility-fr-easy-390.png",
+    "navigation-accessibility-en-customize-320.png",
+    "navigation-accessibility-en-customize-390.png",
+    "navigation-accessibility-en-easy-320.png",
+    "navigation-accessibility-en-easy-390.png",
+    "navigation-accessibility-fr-customize-320-175-chrome.png",
+    "navigation-accessibility-fr-customize-320-175-credits.png",
+    "navigation-accessibility-fr-customize-320-175-action.png",
+    "navigation-accessibility-fr-customize-320-175-confirm.png",
+    "navigation-accessibility-fr-customize-320-175-notification.png",
+    "navigation-accessibility-fr-easy-320-175-chrome.png",
+    "navigation-accessibility-fr-easy-320-175-credits.png",
+    "navigation-accessibility-fr-easy-320-175-action.png",
+    "navigation-accessibility-fr-easy-320-175-confirm.png",
+    "navigation-accessibility-fr-easy-320-175-notification.png",
+    "navigation-accessibility-fr-customize-390-175-chrome.png",
+    "navigation-accessibility-fr-customize-390-175-credits.png",
+    "navigation-accessibility-fr-customize-390-175-action.png",
+    "navigation-accessibility-fr-customize-390-175-confirm.png",
+    "navigation-accessibility-fr-customize-390-175-notification.png",
+    "navigation-accessibility-fr-easy-390-175-chrome.png",
+    "navigation-accessibility-fr-easy-390-175-credits.png",
+    "navigation-accessibility-fr-easy-390-175-action.png",
+    "navigation-accessibility-fr-easy-390-175-confirm.png",
+    "navigation-accessibility-fr-easy-390-175-notification.png",
+    "navigation-accessibility-en-customize-320-175-chrome.png",
+    "navigation-accessibility-en-customize-320-175-credits.png",
+    "navigation-accessibility-en-customize-320-175-action.png",
+    "navigation-accessibility-en-customize-320-175-confirm.png",
+    "navigation-accessibility-en-customize-320-175-notification.png",
+    "navigation-accessibility-en-easy-320-175-chrome.png",
+    "navigation-accessibility-en-easy-320-175-credits.png",
+    "navigation-accessibility-en-easy-320-175-action.png",
+    "navigation-accessibility-en-easy-320-175-confirm.png",
+    "navigation-accessibility-en-easy-320-175-notification.png",
+    "navigation-accessibility-en-customize-390-175-chrome.png",
+    "navigation-accessibility-en-customize-390-175-credits.png",
+    "navigation-accessibility-en-customize-390-175-action.png",
+    "navigation-accessibility-en-customize-390-175-confirm.png",
+    "navigation-accessibility-en-customize-390-175-notification.png",
+    "navigation-accessibility-en-easy-390-175-chrome.png",
+    "navigation-accessibility-en-easy-390-175-credits.png",
+    "navigation-accessibility-en-easy-390-175-action.png",
+    "navigation-accessibility-en-easy-390-175-confirm.png",
+    "navigation-accessibility-en-easy-390-175-notification.png",
+    "navigation-accessibility-fr-customize-320-200-chrome.png",
+    "navigation-accessibility-fr-customize-320-200-credits.png",
+    "navigation-accessibility-fr-customize-320-200-action.png",
+    "navigation-accessibility-fr-customize-320-200-confirm.png",
+    "navigation-accessibility-fr-customize-320-200-notification.png",
+    "navigation-accessibility-fr-easy-320-200-chrome.png",
+    "navigation-accessibility-fr-easy-320-200-credits.png",
+    "navigation-accessibility-fr-easy-320-200-action.png",
+    "navigation-accessibility-fr-easy-320-200-confirm.png",
+    "navigation-accessibility-fr-easy-320-200-notification.png",
+    "navigation-accessibility-fr-customize-390-200-chrome.png",
+    "navigation-accessibility-fr-customize-390-200-credits.png",
+    "navigation-accessibility-fr-customize-390-200-action.png",
+    "navigation-accessibility-fr-customize-390-200-confirm.png",
+    "navigation-accessibility-fr-customize-390-200-notification.png",
+    "navigation-accessibility-fr-easy-390-200-chrome.png",
+    "navigation-accessibility-fr-easy-390-200-credits.png",
+    "navigation-accessibility-fr-easy-390-200-action.png",
+    "navigation-accessibility-fr-easy-390-200-confirm.png",
+    "navigation-accessibility-fr-easy-390-200-notification.png",
+    "navigation-accessibility-en-customize-320-200-chrome.png",
+    "navigation-accessibility-en-customize-320-200-credits.png",
+    "navigation-accessibility-en-customize-320-200-action.png",
+    "navigation-accessibility-en-customize-320-200-confirm.png",
+    "navigation-accessibility-en-customize-320-200-notification.png",
+    "navigation-accessibility-en-easy-320-200-chrome.png",
+    "navigation-accessibility-en-easy-320-200-credits.png",
+    "navigation-accessibility-en-easy-320-200-action.png",
+    "navigation-accessibility-en-easy-320-200-confirm.png",
+    "navigation-accessibility-en-easy-320-200-notification.png",
+    "navigation-accessibility-en-customize-390-200-chrome.png",
+    "navigation-accessibility-en-customize-390-200-credits.png",
+    "navigation-accessibility-en-customize-390-200-action.png",
+    "navigation-accessibility-en-customize-390-200-confirm.png",
+    "navigation-accessibility-en-customize-390-200-notification.png",
+    "navigation-accessibility-en-easy-390-200-chrome.png",
+    "navigation-accessibility-en-easy-390-200-credits.png",
+    "navigation-accessibility-en-easy-390-200-action.png",
+    "navigation-accessibility-en-easy-390-200-confirm.png",
+    "navigation-accessibility-en-easy-390-200-notification.png",
+    "navigation-accessibility-fr-customize-320-311.764706-chrome.png",
+    "navigation-accessibility-fr-customize-320-311.764706-credits.png",
+    "navigation-accessibility-fr-customize-320-311.764706-action.png",
+    "navigation-accessibility-fr-customize-320-311.764706-confirm.png",
+    "navigation-accessibility-fr-customize-320-311.764706-notification.png",
+    "navigation-accessibility-fr-easy-320-311.764706-chrome.png",
+    "navigation-accessibility-fr-easy-320-311.764706-credits.png",
+    "navigation-accessibility-fr-easy-320-311.764706-action.png",
+    "navigation-accessibility-fr-easy-320-311.764706-confirm.png",
+    "navigation-accessibility-fr-easy-320-311.764706-notification.png",
+    "navigation-accessibility-fr-customize-390-311.764706-chrome.png",
+    "navigation-accessibility-fr-customize-390-311.764706-credits.png",
+    "navigation-accessibility-fr-customize-390-311.764706-action.png",
+    "navigation-accessibility-fr-customize-390-311.764706-confirm.png",
+    "navigation-accessibility-fr-customize-390-311.764706-notification.png",
+    "navigation-accessibility-fr-easy-390-311.764706-chrome.png",
+    "navigation-accessibility-fr-easy-390-311.764706-credits.png",
+    "navigation-accessibility-fr-easy-390-311.764706-action.png",
+    "navigation-accessibility-fr-easy-390-311.764706-confirm.png",
+    "navigation-accessibility-fr-easy-390-311.764706-notification.png",
+    "navigation-accessibility-en-customize-320-311.764706-chrome.png",
+    "navigation-accessibility-en-customize-320-311.764706-credits.png",
+    "navigation-accessibility-en-customize-320-311.764706-action.png",
+    "navigation-accessibility-en-customize-320-311.764706-confirm.png",
+    "navigation-accessibility-en-customize-320-311.764706-notification.png",
+    "navigation-accessibility-en-easy-320-311.764706-chrome.png",
+    "navigation-accessibility-en-easy-320-311.764706-credits.png",
+    "navigation-accessibility-en-easy-320-311.764706-action.png",
+    "navigation-accessibility-en-easy-320-311.764706-confirm.png",
+    "navigation-accessibility-en-easy-320-311.764706-notification.png",
+    "navigation-accessibility-en-customize-390-311.764706-chrome.png",
+    "navigation-accessibility-en-customize-390-311.764706-credits.png",
+    "navigation-accessibility-en-customize-390-311.764706-action.png",
+    "navigation-accessibility-en-customize-390-311.764706-confirm.png",
+    "navigation-accessibility-en-customize-390-311.764706-notification.png",
+    "navigation-accessibility-en-easy-390-311.764706-chrome.png",
+    "navigation-accessibility-en-easy-390-311.764706-credits.png",
+    "navigation-accessibility-en-easy-390-311.764706-action.png",
+    "navigation-accessibility-en-easy-390-311.764706-confirm.png",
+    "navigation-accessibility-en-easy-390-311.764706-notification.png",
+    "navigation-accessibility-fr-312-short-focus.png",
+    "navigation-accessibility-fr-312-focused-transition.png",
+    "navigation-accessibility-en-312-short-focus.png",
+    "navigation-accessibility-en-312-focused-transition.png"
+  ],
+  "sourceHashes": {
+    "public/map.mjs": "2b4b32c2f374a9f40ebda4ac06dbe5de7b32def8f48051f4b3f65775f9fe6a04",
+    "public/navigation-journey.css": "bd0637cda1f25e0dabe7b506bb8e57751d6871b4ef2b2687fc90d2942bdef8b7",
+    "public/navigation-journey-ui.mjs": "e2ff2f736b2872a299067ec79162572c8fbd5671d0e2788053488bd40b476bd9",
+    "public/app-shell.css": "158e4329219ce94e1b27d7a451469687491a1bff426484b088b3391b2844fb97",
+    "public/trip-interface.css": "073779b6738a21ab15b943f50ac03820b1cfc3dbb3f7a35ee9f81acbb744d175",
+    "public/app.js": "3626ceec66ed4d77c70d8672506c43b0f70f8acd246c7bb78565e8152c1fa60e",
+    "public/index.html": "ffca8743befa9a8b0638c0478f44d7c660230a9a0dc03d7281387a521032030b",
+    "public/sw.js": "301f4a350dd775d47b734477bb21a5edb3dcaadca964e6a18183badc8e638756",
+    "scripts/fixtures/navigation-phone.mjs": "f5275a001da4d0fbc40e0b90cbf56577e79a19db4e41b06baaf5a6d3bf2d1448",
+    "scripts/navigation-accessibility-browser-check.mjs": "47838af6d826188318bfcaeca7d22e95c8699ca65619ebfa66c59e414b602caa"
+  },
+  "verifiedSourceHashes": {
+    "public/map.mjs": "2b4b32c2f374a9f40ebda4ac06dbe5de7b32def8f48051f4b3f65775f9fe6a04",
+    "public/navigation-journey.css": "bd0637cda1f25e0dabe7b506bb8e57751d6871b4ef2b2687fc90d2942bdef8b7",
+    "public/navigation-journey-ui.mjs": "e2ff2f736b2872a299067ec79162572c8fbd5671d0e2788053488bd40b476bd9",
+    "public/app-shell.css": "158e4329219ce94e1b27d7a451469687491a1bff426484b088b3391b2844fb97",
+    "public/trip-interface.css": "073779b6738a21ab15b943f50ac03820b1cfc3dbb3f7a35ee9f81acbb744d175",
+    "public/app.js": "3626ceec66ed4d77c70d8672506c43b0f70f8acd246c7bb78565e8152c1fa60e",
+    "public/index.html": "ffca8743befa9a8b0638c0478f44d7c660230a9a0dc03d7281387a521032030b",
+    "public/sw.js": "301f4a350dd775d47b734477bb21a5edb3dcaadca964e6a18183badc8e638756",
+    "scripts/fixtures/navigation-phone.mjs": "f5275a001da4d0fbc40e0b90cbf56577e79a19db4e41b06baaf5a6d3bf2d1448",
+    "scripts/navigation-accessibility-browser-check.mjs": "47838af6d826188318bfcaeca7d22e95c8699ca65619ebfa66c59e414b602caa"
+  },
+  "errors": []
+}

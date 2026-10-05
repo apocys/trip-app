@@ -1,0 +1,35 @@
+PASS fr customize 320×730 full navigation target
+PASS fr customize 390×730 full navigation target
+PASS fr easy 320×730 full navigation target
+PASS fr easy 390×730 full navigation target
+PASS en customize 320×730 full navigation target
+PASS en customize 390×730 full navigation target
+PASS en easy 320×730 full navigation target
+PASS en easy 390×730 full navigation target
+PASS fr customize 320×730 175% browser text, full actions, Cancel/Undo/Escape and readable unread bell
+PASS fr easy 320×730 175% browser text, full actions, Cancel/Undo/Escape and readable unread bell
+PASS fr customize 390×730 175% browser text, full actions, Cancel/Undo/Escape and readable unread bell
+PASS fr easy 390×730 175% browser text, full actions, Cancel/Undo/Escape and readable unread bell
+PASS en customize 320×730 175% browser text, full actions, Cancel/Undo/Escape and readable unread bell
+PASS en easy 320×730 175% browser text, full actions, Cancel/Undo/Escape and readable unread bell
+PASS en customize 390×730 175% browser text, full actions, Cancel/Undo/Escape and readable unread bell
+PASS en easy 390×730 175% browser text, full actions, Cancel/Undo/Escape and readable unread bell
+PASS fr customize 320×730 200% browser text, full actions, Cancel/Undo/Escape and readable unread bell
+PASS fr easy 320×730 200% browser text, full actions, Cancel/Undo/Escape and readable unread bell
+PASS fr customize 390×730 200% browser text, full actions, Cancel/Undo/Escape and readable unread bell
+PASS fr easy 390×730 200% browser text, full actions, Cancel/Undo/Escape and readable unread bell
+PASS en customize 320×730 200% browser text, full actions, Cancel/Undo/Escape and readable unread bell
+PASS en easy 320×730 200% browser text, full actions, Cancel/Undo/Escape and readable unread bell
+PASS en customize 390×730 200% browser text, full actions, Cancel/Undo/Escape and readable unread bell
+PASS en easy 390×730 200% browser text, full actions, Cancel/Undo/Escape and readable unread bell
+PASS fr customize 320×730 311.764706% browser text, full actions, Cancel/Undo/Escape and readable unread bell
+PASS fr easy 320×730 311.764706% browser text, full actions, Cancel/Undo/Escape and readable unread bell
+PASS fr customize 390×730 311.764706% browser text, full actions, Cancel/Undo/Escape and readable unread bell
+PASS fr easy 390×730 311.764706% browser text, full actions, Cancel/Undo/Escape and readable unread bell
+PASS en customize 320×730 311.764706% browser text, full actions, Cancel/Undo/Escape and readable unread bell
+PASS en easy 320×730 311.764706% browser text, full actions, Cancel/Undo/Escape and readable unread bell
+PASS en customize 390×730 311.764706% browser text, full actions, Cancel/Undo/Escape and readable unread bell
+PASS en easy 390×730 311.764706% browser text, full actions, Cancel/Undo/Escape and readable unread bell
+PASS fr largest-text real touch, short focused input, collapsed/restored map and focused planned-route reflow
+PASS en largest-text real touch, short focused input, collapsed/restored map and focused planned-route reflow
+PASS Stable source and constrained fixture

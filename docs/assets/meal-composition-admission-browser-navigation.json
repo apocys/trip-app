@@ -1,0 +1,110 @@
+{
+  "status": "pass",
+  "checkedAt": "2026-10-05T00:03:30.687Z",
+  "testOnly": true,
+  "scope": "TEST ONLY served next-stop progression, saved Open and app preference; synthetic local road and native bridge, blocked external requests, no GPS. Physical receiving-app evidence is separate.",
+  "checks": [
+    {
+      "name": "Public addresses retain a chosen stop in the real planner",
+      "result": "pass",
+      "evidence": "Normal address selection, Add break and explicit road recheck produce three map pins and exact ordered public Google parameters; Waze/Organic remain two distinct legs. No app state is injected or receiving app launched."
+    },
+    {
+      "name": "Short roads show bilingual day-trip choices without inventing hotel needs",
+      "result": "pass",
+      "evidence": "EN390, FR320 and foldable690 Customize layouts expose the actual day-trip vehicle/timing review. Hotel Build is absent, automatic comparison stays disabled before required declarations, and the selected break is unchanged."
+    },
+    {
+      "name": "Preferred Waze app and exact next destination; launch and return never declare arrival",
+      "result": "pass",
+      "evidence": "Actual radio action stores only the enum. The external request is blocked in this fixture and its popup closed; progress remains zero. No receiving app acceptance claimed."
+    },
+    {
+      "name": "Unavailable and late Organic native responses retain the trip and actionable fallback",
+      "result": "pass",
+      "evidence": "TEST ONLY external bridge receives the exact canonical two-point URL. Failure gives an install/another-app message; changing provider revokes late feedback without advancing progress."
+    },
+    {
+      "name": "Arrival needs explicit confirmation; saved road retains only bounded manual progress",
+      "result": "pass",
+      "evidence": "Cancel stays at the first stop; explicit Yes moves to the destination. Save records one reached place, with no quote token or launch/GPS authority."
+    },
+    {
+      "name": "Reload/Open, Undo and final destination retain the exact saved trip and preferred app",
+      "result": "pass",
+      "evidence": "Normal saved Open and road refresh preserve explicit count; Reached/Undo update that saved record. Final completion offers no next launch; Undo recovers the destination."
+    },
+    {
+      "name": "Same-address road refresh preserves progress; changed departure date resets only the new journey",
+      "result": "pass",
+      "evidence": "Immediate date input reset needs no blur or new road; normal controls create no arrival inference and leave the preceding saved record intact."
+    },
+    {
+      "name": "Default Easy and Customize retain reachable navigation on short phones",
+      "result": "pass",
+      "evidence": "Actual mode controls, closed Trip options and ordinary Navigate taps at 320/390×730; editable search scrolls independently and sticky-sheet clearance preserves a full touch target."
+    },
+    {
+      "name": "EN/FR compact phone/foldable views have human addresses, large controls and Escape focus recovery",
+      "result": "pass",
+      "evidence": "390×844, 320×700 and 690×750; reduced-motion layout; radio state retained, no coordinate text, no horizontal overflow."
+    },
+    {
+      "name": "Source stability and scope",
+      "result": "pass",
+      "evidence": "No reverse/GPS input, external supplier, booking or receiving map launch; final source hashes match."
+    }
+  ],
+  "screenshots": [
+    "navigation-next-en-390.png",
+    "navigation-phone-handoffs-en-390.png",
+    "navigation-short-road-en-390.png",
+    "navigation-short-road-fr-320.png",
+    "navigation-short-road-en-690.png",
+    "navigation-next-easy-320-short.png",
+    "navigation-next-easy-390-short.png",
+    "navigation-next-customize-320-short.png",
+    "navigation-next-customize-390-short.png",
+    "navigation-next-en-390.png",
+    "navigation-next-fr-320.png",
+    "navigation-next-fr-690.png"
+  ],
+  "sourceHashes": {
+    "public/app.js": "3626ceec66ed4d77c70d8672506c43b0f70f8acd246c7bb78565e8152c1fa60e",
+    "public/navigation.mjs": "672dea08fea78cac28fe14c12db43947a42654f61518d3b2208baad4b56b0e65",
+    "public/navigation-progress.mjs": "a88c578f86c4f3a5cfb5cdc553b21531e0bd283873ae07a38dd2dd3067ab571b",
+    "public/navigation-journey-ui.mjs": "e2ff2f736b2872a299067ec79162572c8fbd5671d0e2788053488bd40b476bd9",
+    "public/navigation-journey.css": "bd0637cda1f25e0dabe7b506bb8e57751d6871b4ef2b2687fc90d2942bdef8b7",
+    "public/app-shell.css": "158e4329219ce94e1b27d7a451469687491a1bff426484b088b3391b2844fb97",
+    "public/trip-interface.css": "073779b6738a21ab15b943f50ac03820b1cfc3dbb3f7a35ee9f81acbb744d175",
+    "public/route-drafts.mjs": "12d556163ca925bd6fcd3e5b5a9478d04af925439bf28477cbcc7a1ae213e93a",
+    "public/index.html": "ffca8743befa9a8b0638c0478f44d7c660230a9a0dc03d7281387a521032030b",
+    "public/overnight-journeys-ui.mjs": "0647bf2946a8a8ad048e6a3ea757e46b0003139208e504a5137944a797a6f6b2",
+    "public/overnight-journeys-i18n.mjs": "4c5458332064474bc7cf48d366202004713d85db64a502f2b5e2503de79d65a9",
+    "public/sw.js": "301f4a350dd775d47b734477bb21a5edb3dcaadca964e6a18183badc8e638756",
+    "scripts/fixtures/navigation-phone.mjs": "f5275a001da4d0fbc40e0b90cbf56577e79a19db4e41b06baaf5a6d3bf2d1448",
+    "scripts/navigation-phone-browser-check.mjs": "eee8bc4461676c2d61b1f7909b199531adfd0b452c922b74152c4b1338dff1b3"
+  },
+  "verifiedSourceHashes": {
+    "public/app.js": "3626ceec66ed4d77c70d8672506c43b0f70f8acd246c7bb78565e8152c1fa60e",
+    "public/navigation.mjs": "672dea08fea78cac28fe14c12db43947a42654f61518d3b2208baad4b56b0e65",
+    "public/navigation-progress.mjs": "a88c578f86c4f3a5cfb5cdc553b21531e0bd283873ae07a38dd2dd3067ab571b",
+    "public/navigation-journey-ui.mjs": "e2ff2f736b2872a299067ec79162572c8fbd5671d0e2788053488bd40b476bd9",
+    "public/navigation-journey.css": "bd0637cda1f25e0dabe7b506bb8e57751d6871b4ef2b2687fc90d2942bdef8b7",
+    "public/app-shell.css": "158e4329219ce94e1b27d7a451469687491a1bff426484b088b3391b2844fb97",
+    "public/trip-interface.css": "073779b6738a21ab15b943f50ac03820b1cfc3dbb3f7a35ee9f81acbb744d175",
+    "public/route-drafts.mjs": "12d556163ca925bd6fcd3e5b5a9478d04af925439bf28477cbcc7a1ae213e93a",
+    "public/index.html": "ffca8743befa9a8b0638c0478f44d7c660230a9a0dc03d7281387a521032030b",
+    "public/overnight-journeys-ui.mjs": "0647bf2946a8a8ad048e6a3ea757e46b0003139208e504a5137944a797a6f6b2",
+    "public/overnight-journeys-i18n.mjs": "4c5458332064474bc7cf48d366202004713d85db64a502f2b5e2503de79d65a9",
+    "public/sw.js": "301f4a350dd775d47b734477bb21a5edb3dcaadca964e6a18183badc8e638756",
+    "scripts/fixtures/navigation-phone.mjs": "f5275a001da4d0fbc40e0b90cbf56577e79a19db4e41b06baaf5a6d3bf2d1448",
+    "scripts/navigation-phone-browser-check.mjs": "eee8bc4461676c2d61b1f7909b199531adfd0b452c922b74152c4b1338dff1b3"
+  },
+  "errors": [],
+  "calls": {
+    "geocode": 3,
+    "roads": 4,
+    "reverse": 0
+  }
+}

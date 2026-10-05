@@ -1,0 +1,214 @@
+TAP version 13
+# Subtest: unknown query-only repeated branches project every physical dispatch and preserve paid allowance
+ok 1 - unknown query-only repeated branches project every physical dispatch and preserve paid allowance
+  ---
+  duration_ms: 71.464083
+  type: 'test'
+  ...
+# Subtest: unknown query-only repeated samples within dated windows retain every physical dispatch
+ok 2 - unknown query-only repeated samples within dated windows retain every physical dispatch
+  ---
+  duration_ms: 4.021708
+  type: 'test'
+  ...
+# Subtest: unknown query-only repeated branches reject insufficient original attempt and pacing lifetime
+ok 3 - unknown query-only repeated branches reject insufficient original attempt and pacing lifetime
+  ---
+  duration_ms: 3.119875
+  type: 'test'
+  ...
+# Subtest: a recognized cold hint without an explicit cache contract cannot suppress repeated fallback calls
+ok 4 - a recognized cold hint without an explicit cache contract cannot suppress repeated fallback calls
+  ---
+  duration_ms: 4.9465
+  type: 'test'
+  ...
+# Subtest: unknown batched work retains one attempt per branch without inventing future cached reuse
+ok 5 - unknown batched work retains one attempt per branch without inventing future cached reuse
+  ---
+  duration_ms: 1.953959
+  type: 'test'
+  ...
+# Subtest: declared successful cache retention expires on its prospective original clock before repeated fallback work
+ok 6 - declared successful cache retention expires on its prospective original clock before repeated fallback work
+  ---
+  duration_ms: 1.22525
+  type: 'test'
+  ...
+# Subtest: invalid retention declarations do not create successful cold reuse and warm hints keep their exact expiry
+ok 7 - invalid retention declarations do not create successful cold reuse and warm hints keep their exact expiry
+  ---
+  duration_ms: 8.147708
+  type: 'test'
+  ...
+# Subtest: composition admission derives all three six-window branches without source work or authority issuance
+ok 8 - composition admission derives all three six-window branches without source work or authority issuance
+  ---
+  duration_ms: 132.329875
+  type: 'test'
+  ...
+# Subtest: duplicate branches simulate owned reuse and physical query subset reuse without rewriting any token
+ok 9 - duplicate branches simulate owned reuse and physical query subset reuse without rewriting any token
+  ---
+  duration_ms: 49.705916
+  type: 'test'
+  ...
+# Subtest: cumulative private area count rejects before work while each branch independently fits
+ok 10 - cumulative private area count rejects before work while each branch independently fits
+  ---
+  duration_ms: 78.256708
+  type: 'test'
+  ...
+# Subtest: admission preserves foreign ownership and original road clocks and detects immutable source stamp changes
+ok 11 - admission preserves foreign ownership and original road clocks and detects immutable source stamp changes
+  ---
+  duration_ms: 33.42775
+  type: 'test'
+  ...
+# Subtest: exhausted cold family rejects prospective work but existing warm source permits admission without renewed expiry
+ok 12 - exhausted cold family rejects prospective work but existing warm source permits admission without renewed expiry
+  ---
+  duration_ms: 31.314083
+  type: 'test'
+  ...
+# Subtest: prospective composition lifetime is cumulative, while warm branches retain original deadline
+ok 13 - prospective composition lifetime is cumulative, while warm branches retain original deadline
+  ---
+  duration_ms: 41.387083
+  type: 'test'
+  ...
+# Subtest: malformed, sparse, oversize and unauthorized compositions reject before source work
+ok 14 - malformed, sparse, oversize and unauthorized compositions reject before source work
+  ---
+  duration_ms: 0.450917
+  type: 'test'
+  ...
+# Subtest: admission is a snapshot: a later capacity race remains guarded by actual issuance
+ok 15 - admission is a snapshot: a later capacity race remains guarded by actual issuance
+  ---
+  duration_ms: 21.32225
+  type: 'test'
+  ...
+# Subtest: known active lane and logically cancelled unknown physical drain refuse snapshot admission
+ok 16 - known active lane and logically cancelled unknown physical drain refuse snapshot admission
+  ---
+  duration_ms: 15.547417
+  type: 'test'
+  ...
+# Subtest: query-only cold admission counts unique inputs across exact duplicate and genuine subset manifests
+ok 17 - query-only cold admission counts unique inputs across exact duplicate and genuine subset manifests
+  ---
+  duration_ms: 20.736208
+  type: 'test'
+  ...
+# Subtest: cumulative exact byte accounting retains listings and rejects combined branches which each fit
+ok 18 - cumulative exact byte accounting retains listings and rejects combined branches which each fit
+  ---
+  duration_ms: 88.017458
+  type: 'test'
+  ...
+# Subtest: actual HTTP validates every owned nested binding and branch bound before capacity or source work
+ok 19 - actual HTTP validates every owned nested binding and branch bound before capacity or source work
+  ---
+  duration_ms: 165.056833
+  type: 'test'
+  ...
+# Subtest: expired original cache clocks cannot suppress cold batch work or bypass exhausted allowance
+ok 20 - expired original cache clocks cannot suppress cold batch work or bypass exhausted allowance
+  ---
+  duration_ms: 20.348875
+  type: 'test'
+  ...
+# Subtest: warm future branch cache which expires during projected earlier work is counted cold
+ok 21 - warm future branch cache which expires during projected earlier work is counted cold
+  ---
+  duration_ms: 35.949916
+  type: 'test'
+  ...
+# Subtest: three physical batches reuse elapsed supplier start pacing and fit twenty-four remaining seconds
+ok 22 - three physical batches reuse elapsed supplier start pacing and fit twenty-four remaining seconds
+  ---
+  duration_ms: 37.683708
+  type: 'test'
+  ...
+# Subtest: current provider cooldown is one absolute earliest start rather than repeated branch delay
+ok 23 - current provider cooldown is one absolute earliest start rather than repeated branch delay
+  ---
+  duration_ms: 38.328042
+  type: 'test'
+  ...
+# Subtest: restaurant work hints validate exact queries and observe cache expiry without calls or mutations
+ok 24 - restaurant work hints validate exact queries and observe cache expiry without calls or mutations
+  ---
+  duration_ms: 14.127583
+  type: 'test'
+  ...
+# Subtest: an advancing clock keeps hint expiry on the original observation while cache eligibility stays unchanged
+ok 25 - an advancing clock keeps hint expiry on the original observation while cache eligibility stays unchanged
+  ---
+  duration_ms: 0.5855
+  type: 'test'
+  ...
+# Subtest: live same-key work is joinable but an aborted physical drainer remains busy until drained
+ok 26 - live same-key work is joinable but an aborted physical drainer remains busy until drained
+  ---
+  duration_ms: 0.748666
+  type: 'test'
+  ...
+# Subtest: private meal area work hints validate road authority and retain original source expiry
+ok 27 - private meal area work hints validate road authority and retain original source expiry
+  ---
+  duration_ms: 56.028875
+  type: 'test'
+  ...
+# Subtest: actual cold meal starts stay paced while valid cached corridor rows add no padding or expiry
+ok 28 - actual cold meal starts stay paced while valid cached corridor rows add no padding or expiry
+  ---
+  duration_ms: 3.647875
+  type: 'test'
+  ...
+# Subtest: mixed cached and cold meal areas wait only for the next supplier admission
+ok 29 - mixed cached and cold meal areas wait only for the next supplier admission
+  ---
+  duration_ms: 3.301666
+  type: 'test'
+  ...
+# Subtest: slow source responses consume start spacing without extending the original twenty-five second corridor cap
+ok 30 - slow source responses consume start spacing without extending the original twenty-five second corridor cap
+  ---
+  duration_ms: 2.390125
+  type: 'test'
+  ...
+# Subtest: pure work hints and a warm query never reserve a supplier attempt or an exhausted allowance
+ok 31 - pure work hints and a warm query never reserve a supplier attempt or an exhausted allowance
+  ---
+  duration_ms: 0.484583
+  type: 'test'
+  ...
+# Subtest: legacy providers retain the existing spacing fallback even when their returned rows are cached
+ok 32 - legacy providers retain the existing spacing fallback even when their returned rows are cached
+  ---
+  duration_ms: 1.708542
+  type: 'test'
+  ...
+# Subtest: work hints cannot bypass the shared corridor lane or typed cancellation and late-cache guards
+ok 33 - work hints cannot bypass the shared corridor lane or typed cancellation and late-cache guards
+  ---
+  duration_ms: 0.843458
+  type: 'test'
+  ...
+# Subtest: real runtime keeps cold supplier starts two seconds apart and repeated cache rows finish without padding
+ok 34 - real runtime keeps cold supplier starts two seconds apart and repeated cache rows finish without padding
+  ---
+  duration_ms: 4004.597708
+  type: 'test'
+  ...
+1..34
+# tests 34
+# suites 0
+# pass 34
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4139.170459

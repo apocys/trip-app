@@ -1,0 +1,53 @@
+{
+  "scope": "meal-composition-admission-server",
+  "status": "PASS",
+  "tests": {
+    "focused": 16,
+    "related": 132,
+    "failed": 0
+  },
+  "typecheck": "PASS both projects",
+  "sourceHashes": {
+    "server/app.mjs": "08d5aa448fce5ea1280c2908e031df6fab5e59d5a31b71ba7af88e4eb37eae08",
+    "server/live-trip.mjs": "eced51cd6c73c759b1f357b51a1ff4a117cddeddf7dec80254ec8beafaf8a362",
+    "server/meal-corridor.mjs": "71a8cd4b9551b0e61ddb825b229809ecad5b45438573523b1d9d29ae42127358",
+    "server/meal-road-search.mjs": "4ee5b67ecb9cf4320ee93f2b71e8239b3b8c82a9394b035f3560af6b7a809cda",
+    "server/meal-timetable.mjs": "b9d88eef9616261d7daffb4494405acbd67edbafa61392c591eb87916ae8cd6d",
+    "tests/meal-composition-admission.test.mjs": "48dd07d9bd8fd0455f27fef94244d2f234e25eb8c8548de32ec07d0f13697c75"
+  },
+  "evidence": [
+    "red.log",
+    "stale-hint-red-2.log",
+    "stale-hint-green.log",
+    "related-green-final.log",
+    "typecheck-final.log",
+    "negative-control-red-final.log",
+    "pacing-boundary-red.log",
+    "pacing-boundary-green.log"
+  ],
+  "unchangedLimits": {
+    "branches": 3,
+    "singleBranchRequestBytes": 16384,
+    "aggregateRequestBytes": 49216,
+    "restaurantAttempts": 12,
+    "familyMs": 90000,
+    "areaEntries": 100,
+    "areaBytes": 524288,
+    "supplierReplyBytes": 131072,
+    "selectedPoints": 128
+  },
+  "notAccepted": [
+    "future actual listing bytes",
+    "future cache eviction or unsuccessful earlier work",
+    "energy branch convergence",
+    "authentic supplier account",
+    "production deployment",
+    "phone release"
+  ],
+  "notes": [
+    "Admission allocates only private placeholder records, not authority.",
+    "Prospective physical counts condition on successful earlier discovery and retain original warm source deadlines.",
+    "Actual publication, budget and lifetime guards recheck races after admission.",
+    "Prospective supplier start pacing is modeled once;3cold batches fit24s and reject21s remaining."
+  ]
+}

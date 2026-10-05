@@ -1,0 +1,84 @@
+{
+  "stage": "retained-hotel-retry-with-monotonic-truncation",
+  "status": "focused-pass-integrated-unaccepted",
+  "files": [
+    {
+      "path": "public/easy-hotel-drafts.mjs",
+      "sha256": "b4d5713d98857a4790fdd60d691cf8777f41ea4d67ca36f58bc664349d7da293"
+    },
+    {
+      "path": "public/overnight-journeys-ui.mjs",
+      "sha256": "0647bf2946a8a8ad048e6a3ea757e46b0003139208e504a5137944a797a6f6b2"
+    },
+    {
+      "path": "tests/easy-hotel-drafts.test.mjs",
+      "sha256": "c3c6fe9cdedf1f8714c170aeb9143db2fc46b76df02f7998d1dc763a526aa458"
+    },
+    {
+      "path": "tests/overnight-journeys-ui.test.mjs",
+      "sha256": "c748bf61774d4c3ff75f38155bc02402efe64e4f85cdf830771c39c7724c6b4e"
+    },
+    {
+      "path": "tests/stay-source-preparation.test.mjs",
+      "sha256": "a6470953378282f00b55f2787dbbf5c84fc56f5c868b500800bcf0a52ff05a9e"
+    }
+  ],
+  "red": {
+    "path": "work/retained-hotel-retry/red.log",
+    "tests": 29,
+    "pass": 28,
+    "fail": 1
+  },
+  "provenanceRed": {
+    "path": "work/retained-hotel-retry/provenance-red.log",
+    "tests": 84,
+    "pass": 80,
+    "fail": 4
+  },
+  "focused": {
+    "path": "work/retained-hotel-retry/hotel-green-final.log",
+    "tests": 31,
+    "pass": 31,
+    "fail": 0
+  },
+  "provenance": {
+    "path": "work/retained-hotel-retry/provenance-green.log",
+    "tests": 84,
+    "pass": 84,
+    "fail": 0
+  },
+  "related": {
+    "path": "work/retained-hotel-retry/related-green-final.log",
+    "tests": 137,
+    "pass": 137,
+    "fail": 0
+  },
+  "typecheck": {
+    "path": "work/retained-hotel-retry/typecheck-final.log",
+    "exitCode": 0,
+    "projects": [
+      "jsconfig.json",
+      "jsconfig.sw.json"
+    ]
+  },
+  "diffCheck": {
+    "exitCode": 0
+  },
+  "independentReview": {
+    "red": "work/retained-hotel-retry/audit-provenance-red.log",
+    "green": "work/retained-hotel-retry/audit-provenance-green.log",
+    "result": "raw and retained known truncated preserved; retry rejected before routing or meal discovery"
+  },
+  "invariants": [
+    "Global retained source discovery remains incomplete.",
+    "Only original bound fresh limited shortlists with sole retained-coverage-unknown may retry.",
+    "Observed truncation is monotonic across collector publication and same-token updates.",
+    "False or omitted truncation does not establish exhaustive coverage.",
+    "Original source/family/point deadlines are not renewed; no hidden refresh."
+  ],
+  "remainingRisks": [
+    "Final served retry and full release gate pending parent verification.",
+    "Unknown historical supplier coverage remains unknown and shortlist coverage remains limited.",
+    "No complete trip energy/cost feasibility, authentic supplier production, signed phone or hosted production claim."
+  ]
+}

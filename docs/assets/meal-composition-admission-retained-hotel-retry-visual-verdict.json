@@ -1,0 +1,15 @@
+{
+  "score": 93,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Final ready screens use the established Milo typography, cream/green palette, icons and modal geometry; content differs from the reference recovery state.",
+    "Expanded English details repeat source/contact controls; French compact card correctly keeps unresolved cost and elapsed time visible.",
+    "Retry/search actions and complete elapsed-time comparison remain separately tracked A16/A18 limitations."
+  ],
+  "suggestions": [
+    "Keep one primary recovery intent in the later A16 UX stage.",
+    "For A18 show changed stops and complete elapsed-time/known-cash differences before expanded source controls."
+  ],
+  "reasoning": "Final frozen-gate EN390 ready and FR320 busy screenshots retain the established typography, green palette, line icons and modal geometry. Touch actions are legible, but Retry competes with Generate/Find options and expanded stop rows repeat contact controls. Score judges identity consistency only; A16/A18 and uncoached usability remain open."
+}

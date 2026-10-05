@@ -1,0 +1,12 @@
+PASS Opening makes no request; detached fresh road preview/Cancel preserves chosen stops, meals, timing and reported reservation without supplier fan-out
+PASS EN phone preview stays readable with 44px controls, reduced motion and explicit Apply at 320/390 widths
+PASS Reviewed Apply keeps exact reservation/dates/party/order and selected pin with no booking or extra route call
+PASS French explicit refresh, preview, remaining checks and reservation status are localized
+PASS Closing a held routing request prevents late reopening or mutation
+PASS Escape restores the recreated exact itinerary action after a language redraw without applying the preview
+PASS Offline revokes returned preview and Apply; Cancel retains chosen declarations
+PASS Actual EV Apply clears old starting inventory/driving history for new confirmation while retaining manual offer, required charging and reservation
+PASS Historical Undo recovers through the same deliberate Recheck without reviving old authority or changing the confirmed hotel
+PASS Saved-road Open clears energy/history/session declarations from the preceding trip while preserving stored stops, reservations, meals and timetable
+PASS Recheck takes over a pending guided stop-context continuation without stacking a late source dialog or triggering suppliers
+PASS No automatic GPS, unexpected supplier work, runtime errors or source edits during verification

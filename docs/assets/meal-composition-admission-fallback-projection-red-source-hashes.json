@@ -1,0 +1,6 @@
+{
+  "server/meal-timetable.mjs": "b9d88eef9616261d7daffb4494405acbd67edbafa61392c591eb87916ae8cd6d",
+  "server/restaurants.mjs": "372e45e208f7e72c8468b75d723f3a2e39203518cd624c1671171a1d34f1abb1",
+  "tests/meal-composition-admission.test.mjs": "9de446a4e2123afbe92a9b7342826b78c14ec57ea20ae299a7af7da31372a40f",
+  "tests/meal-work-hints.test.mjs": "148e52c2a6f5e16511d0dead298c5462ce2b751cb6eca21c12e87d567e74ce5b"
+}

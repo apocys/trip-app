@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: opt-in real adapter spends three physical attempts for eighteen logical samples and warm reuse preserves original clocks
+not ok 1 - opt-in real adapter spends three physical attempts for eighteen logical samples and warm reuse preserves original clocks
+  ---
+  duration_ms: 4065.948375
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/trip-meal-adapter/negative-control/fixture.test.mjs:10:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 3
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 3
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/trip-meal-adapter/negative-control/fixture.test.mjs:13:9)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: actual HTTP admits all three complete two-window manifests, preserving six samples per branch and original private deadlines
+ok 2 - actual HTTP admits all three complete two-window manifests, preserving six samples per branch and original private deadlines
+  ---
+  duration_ms: 4106.18875
+  type: 'test'
+  ...
+# Subtest: scenario reset waits for a cancelled physical hold to drain and cannot publish late cache or refund family spend
+not ok 3 - scenario reset waits for a cancelled physical hold to drain and cannot publish late cache or refund family spend
+  ---
+  duration_ms: 8.123542
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/trip-meal-adapter/negative-control/fixture.test.mjs:26:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/trip-meal-adapter/negative-control/fixture.test.mjs:28:133)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: batch modes use real disabled/empty and atomic malformed-frame failure while legacy mode remains explicit
+not ok 4 - batch modes use real disabled/empty and atomic malformed-frame failure while legacy mode remains explicit
+  ---
+  duration_ms: 1.911208
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/trip-meal-adapter/negative-control/fixture.test.mjs:31:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/trip-meal-adapter/negative-control/fixture.test.mjs:33:138)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: controlled source age is reflected in actual adapter observation and warm original expiry without renewal
+not ok 5 - controlled source age is reflected in actual adapter observation and warm original expiry without renewal
+  ---
+  duration_ms: 1.716
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/trip-meal-adapter/negative-control/fixture.test.mjs:37:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/trip-meal-adapter/negative-control/fixture.test.mjs:40:305)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 1
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8247.679375

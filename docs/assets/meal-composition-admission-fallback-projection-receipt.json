@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "status": "pass",
+  "scope": "Bounded A23 unknown query-only fallback physical-attempt projection; synthetic private roads/suppliers, real adapter and owned family accounting; no authentic providers, phone, hosted or integrated release acceptance",
+  "frozen": true,
+  "sourceHashes": {
+    "server/meal-timetable.mjs": "445048ca8db7ca615b3b258419cd89353aa815b7f99b77dffbc2816b8528368c",
+    "server/restaurants.mjs": "5d25edf1e79f395aa7dde917ead1b2923bf99b2d33c41d90072619a67e927838",
+    "tests/meal-composition-admission.test.mjs": "3539607ecc4ff209479e37c29d21548346d6c16ea95b2c53cb42ae89f199f550",
+    "tests/meal-work-hints.test.mjs": "148e52c2a6f5e16511d0dead298c5462ce2b751cb6eca21c12e87d567e74ce5b"
+  },
+  "checks": [
+    {
+      "name": "meaningful-red",
+      "exitCode": 1,
+      "tests": 33,
+      "passed": 26,
+      "failed": 7,
+      "log": "red-final.log",
+      "sourceHashes": {
+        "server/meal-timetable.mjs": "b9d88eef9616261d7daffb4494405acbd67edbafa61392c591eb87916ae8cd6d",
+        "server/restaurants.mjs": "372e45e208f7e72c8468b75d723f3a2e39203518cd624c1671171a1d34f1abb1",
+        "tests/meal-composition-admission.test.mjs": "9de446a4e2123afbe92a9b7342826b78c14ec57ea20ae299a7af7da31372a40f",
+        "tests/meal-work-hints.test.mjs": "148e52c2a6f5e16511d0dead298c5462ce2b751cb6eca21c12e87d567e74ce5b"
+      }
+    },
+    {
+      "name": "focused-green",
+      "exitCode": 0,
+      "tests": 34,
+      "passed": 34,
+      "failed": 0,
+      "log": "focused-green.log"
+    },
+    {
+      "name": "related-green",
+      "exitCode": 0,
+      "tests": 221,
+      "passed": 221,
+      "failed": 0,
+      "log": "related-green.log"
+    },
+    {
+      "name": "typecheck",
+      "exitCode": 0,
+      "projects": [
+        "jsconfig.json",
+        "jsconfig.sw.json"
+      ],
+      "log": "typecheck.log"
+    },
+    {
+      "name": "lint",
+      "exitCode": 0,
+      "files": 484,
+      "log": "lint.log"
+    },
+    {
+      "name": "owned-diff-check",
+      "exitCode": 0
+    }
+  ],
+  "artifactHashes": {
+    "red-final.log": "e20d7f8babf02c0a9bceb2ed5fa1eadf59ee34c972f2618e79b121b26d1d9daf",
+    "red-source-hashes.json": "f725c72394343d3aca7822407d03bf2b595abddf2176fa5b3d1037c379956828",
+    "focused-green.log": "8febccb30f1cafc2702738988aa45323a6e2319bb84c0fd7faa97819fe072f1f",
+    "related-green.log": "adb6d4c06297c6e0900d40012ee87e7cd04b18c5f559f081b427421d4991ba26",
+    "typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lint.log": "ea6547e7a7c6950cb5e2d9905cbf70fe78c14493f8d604b55fe695f33c2742cc"
+  },
+  "notes": [
+    "Final invalid-retention/warm-hint regression is supplementary GREEN-only; the preceding six new composition regressions and capability assertion have meaningful RED.",
+    "red.log/red-contract.log/green.log are preliminary attempts with an incorrect zero-window test setup; they do not establish defect or completion evidence. red-final.log is the corrected meaningful RED.",
+    "Future successful-cache projection requires explicit positive finite cacheRetentionMs plus recognized authoritative hint; projected expiry is bounded by original road expiry and prospective observation retention. Warm hints retain their exact original expiry.",
+    "Unknown or cache-less fallback selectors each consume a projected physical dispatch and minimum spacing; unknown queryMany still takes one attempt per actual cold branch.",
+    "Actual provider admission, family clocks and publication guards remain authoritative. No budget escape is claimed; snapshot races, cache eviction, supplier latency, response bytes and whole-trip completion remain open."
+  ],
+  "productionReady": false,
+  "productionDeployed": false
+}

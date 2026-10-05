@@ -1,0 +1,55 @@
+{
+  "audit": "raw-truncated-publication-to-explicit-retained-retry",
+  "sourceHashes": {
+    "public/easy-hotel-drafts.mjs": "b4d5713d98857a4790fdd60d691cf8777f41ea4d67ca36f58bc664349d7da293",
+    "public/stay-source-preparation.mjs": "e5b941bd8a510615e0d750b966955113cab2e4d7ff2121972277d3a91a018be6",
+    "public/overnight-journeys-ui.mjs": "0647bf2946a8a8ad048e6a3ea757e46b0003139208e504a5137944a797a6f6b2",
+    "public/itinerary-comparison-ui.mjs": "2772b696e0b489683458d41d30a2f82df20894964776278b627d361d8de77058",
+    "server/live-trip.mjs": "eced51cd6c73c759b1f357b51a1ff4a117cddeddf7dec80254ec8beafaf8a362",
+    "tests/easy-hotel-drafts.test.mjs": "c3c6fe9cdedf1f8714c170aeb9143db2fc46b76df02f7998d1dc763a526aa458"
+  }
+}
+{
+  "initial": {
+    "status": "incomplete",
+    "reason": "partial",
+    "issues": [
+      [
+        "truncated"
+      ],
+      [
+        "truncated"
+      ]
+    ],
+    "rawTruncated": [
+      true,
+      true
+    ],
+    "retainedTruncated": [
+      true,
+      true
+    ]
+  },
+  "retry": {
+    "status": "incomplete",
+    "reason": "truncated",
+    "issues": [
+      [
+        "truncated",
+        "retained-coverage-unknown"
+      ],
+      [
+        "truncated",
+        "retained-coverage-unknown"
+      ]
+    ]
+  },
+  "result": {
+    "status": "rejected",
+    "reason": "missing-stays",
+    "plans": 0,
+    "routeCalls": 0,
+    "mealCalls": 0
+  }
+}
+PASS: known truncation survives original collector publication; explicit retry rejects before draft, route or meal work.

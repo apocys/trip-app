@@ -1,0 +1,341 @@
+TAP version 13
+# Subtest: unknown query-only repeated branches project every physical dispatch and preserve paid allowance
+not ok 1 - unknown query-only repeated branches project every physical dispatch and preserve paid allowance
+  ---
+  duration_ms: 63.25925
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/meal-composition-admission.test.mjs:45:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    3 !== 6
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 6
+  actual: 3
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/meal-composition-admission.test.mjs:48:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: unknown query-only repeated samples within dated windows retain every physical dispatch
+not ok 2 - unknown query-only repeated samples within dated windows retain every physical dispatch
+  ---
+  duration_ms: 2.355167
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/meal-composition-admission.test.mjs:53:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 3
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 3
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/meal-composition-admission.test.mjs:58:77)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: unknown query-only repeated branches reject insufficient original attempt and pacing lifetime
+not ok 3 - unknown query-only repeated branches reject insufficient original attempt and pacing lifetime
+  ---
+  duration_ms: 1.674333
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/meal-composition-admission.test.mjs:61:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    code: 'PLANNING_ALLOWANCE'
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/meal-composition-admission.test.mjs:63:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a recognized cold hint without an explicit cache contract cannot suppress repeated fallback calls
+not ok 4 - a recognized cold hint without an explicit cache contract cannot suppress repeated fallback calls
+  ---
+  duration_ms: 1.923584
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/meal-composition-admission.test.mjs:68:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    3 !== 6
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 6
+  actual: 3
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/meal-composition-admission.test.mjs:71:81)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: unknown batched work retains one attempt per branch without inventing future cached reuse
+not ok 5 - unknown batched work retains one attempt per branch without inventing future cached reuse
+  ---
+  duration_ms: 2.67675
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/meal-composition-admission.test.mjs:74:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 3
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 3
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/meal-composition-admission.test.mjs:76:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: declared successful cache retention expires on its prospective original clock before repeated fallback work
+not ok 6 - declared successful cache retention expires on its prospective original clock before repeated fallback work
+  ---
+  duration_ms: 1.46425
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/meal-composition-admission.test.mjs:78:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    3 !== 6
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 6
+  actual: 3
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/meal-composition-admission.test.mjs:80:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: composition admission derives all three six-window branches without source work or authority issuance
+ok 7 - composition admission derives all three six-window branches without source work or authority issuance
+  ---
+  duration_ms: 142.089792
+  type: 'test'
+  ...
+# Subtest: duplicate branches simulate owned reuse and physical query subset reuse without rewriting any token
+ok 8 - duplicate branches simulate owned reuse and physical query subset reuse without rewriting any token
+  ---
+  duration_ms: 49.659791
+  type: 'test'
+  ...
+# Subtest: cumulative private area count rejects before work while each branch independently fits
+ok 9 - cumulative private area count rejects before work while each branch independently fits
+  ---
+  duration_ms: 76.656583
+  type: 'test'
+  ...
+# Subtest: admission preserves foreign ownership and original road clocks and detects immutable source stamp changes
+ok 10 - admission preserves foreign ownership and original road clocks and detects immutable source stamp changes
+  ---
+  duration_ms: 35.195917
+  type: 'test'
+  ...
+# Subtest: exhausted cold family rejects prospective work but existing warm source permits admission without renewed expiry
+ok 11 - exhausted cold family rejects prospective work but existing warm source permits admission without renewed expiry
+  ---
+  duration_ms: 35.762792
+  type: 'test'
+  ...
+# Subtest: prospective composition lifetime is cumulative, while warm branches retain original deadline
+ok 12 - prospective composition lifetime is cumulative, while warm branches retain original deadline
+  ---
+  duration_ms: 43.65325
+  type: 'test'
+  ...
+# Subtest: malformed, sparse, oversize and unauthorized compositions reject before source work
+ok 13 - malformed, sparse, oversize and unauthorized compositions reject before source work
+  ---
+  duration_ms: 0.468709
+  type: 'test'
+  ...
+# Subtest: admission is a snapshot: a later capacity race remains guarded by actual issuance
+ok 14 - admission is a snapshot: a later capacity race remains guarded by actual issuance
+  ---
+  duration_ms: 22.46975
+  type: 'test'
+  ...
+# Subtest: known active lane and logically cancelled unknown physical drain refuse snapshot admission
+ok 15 - known active lane and logically cancelled unknown physical drain refuse snapshot admission
+  ---
+  duration_ms: 15.697792
+  type: 'test'
+  ...
+# Subtest: query-only cold admission counts unique inputs across exact duplicate and genuine subset manifests
+ok 16 - query-only cold admission counts unique inputs across exact duplicate and genuine subset manifests
+  ---
+  duration_ms: 21.6855
+  type: 'test'
+  ...
+# Subtest: cumulative exact byte accounting retains listings and rejects combined branches which each fit
+ok 17 - cumulative exact byte accounting retains listings and rejects combined branches which each fit
+  ---
+  duration_ms: 87.300583
+  type: 'test'
+  ...
+# Subtest: actual HTTP validates every owned nested binding and branch bound before capacity or source work
+ok 18 - actual HTTP validates every owned nested binding and branch bound before capacity or source work
+  ---
+  duration_ms: 167.505792
+  type: 'test'
+  ...
+# Subtest: expired original cache clocks cannot suppress cold batch work or bypass exhausted allowance
+ok 19 - expired original cache clocks cannot suppress cold batch work or bypass exhausted allowance
+  ---
+  duration_ms: 20.522542
+  type: 'test'
+  ...
+# Subtest: warm future branch cache which expires during projected earlier work is counted cold
+ok 20 - warm future branch cache which expires during projected earlier work is counted cold
+  ---
+  duration_ms: 36.592292
+  type: 'test'
+  ...
+# Subtest: three physical batches reuse elapsed supplier start pacing and fit twenty-four remaining seconds
+ok 21 - three physical batches reuse elapsed supplier start pacing and fit twenty-four remaining seconds
+  ---
+  duration_ms: 37.101583
+  type: 'test'
+  ...
+# Subtest: current provider cooldown is one absolute earliest start rather than repeated branch delay
+ok 22 - current provider cooldown is one absolute earliest start rather than repeated branch delay
+  ---
+  duration_ms: 37.804125
+  type: 'test'
+  ...
+# Subtest: restaurant work hints validate exact queries and observe cache expiry without calls or mutations
+not ok 23 - restaurant work hints validate exact queries and observe cache expiry without calls or mutations
+  ---
+  duration_ms: 2.91575
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/meal-work-hints.test.mjs:33:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    successful cold reuse requires an explicit original observation retention contract
+    + actual - expected
+    
+    + undefined
+    - 900000
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 900000
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/meal-work-hints.test.mjs:35:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: an advancing clock keeps hint expiry on the original observation while cache eligibility stays unchanged
+ok 24 - an advancing clock keeps hint expiry on the original observation while cache eligibility stays unchanged
+  ---
+  duration_ms: 11.516375
+  type: 'test'
+  ...
+# Subtest: live same-key work is joinable but an aborted physical drainer remains busy until drained
+ok 25 - live same-key work is joinable but an aborted physical drainer remains busy until drained
+  ---
+  duration_ms: 1.057167
+  type: 'test'
+  ...
+# Subtest: private meal area work hints validate road authority and retain original source expiry
+ok 26 - private meal area work hints validate road authority and retain original source expiry
+  ---
+  duration_ms: 57.000333
+  type: 'test'
+  ...
+# Subtest: actual cold meal starts stay paced while valid cached corridor rows add no padding or expiry
+ok 27 - actual cold meal starts stay paced while valid cached corridor rows add no padding or expiry
+  ---
+  duration_ms: 3.331834
+  type: 'test'
+  ...
+# Subtest: mixed cached and cold meal areas wait only for the next supplier admission
+ok 28 - mixed cached and cold meal areas wait only for the next supplier admission
+  ---
+  duration_ms: 3.243709
+  type: 'test'
+  ...
+# Subtest: slow source responses consume start spacing without extending the original twenty-five second corridor cap
+ok 29 - slow source responses consume start spacing without extending the original twenty-five second corridor cap
+  ---
+  duration_ms: 2.524125
+  type: 'test'
+  ...
+# Subtest: pure work hints and a warm query never reserve a supplier attempt or an exhausted allowance
+ok 30 - pure work hints and a warm query never reserve a supplier attempt or an exhausted allowance
+  ---
+  duration_ms: 0.512291
+  type: 'test'
+  ...
+# Subtest: legacy providers retain the existing spacing fallback even when their returned rows are cached
+ok 31 - legacy providers retain the existing spacing fallback even when their returned rows are cached
+  ---
+  duration_ms: 1.817458
+  type: 'test'
+  ...
+# Subtest: work hints cannot bypass the shared corridor lane or typed cancellation and late-cache guards
+ok 32 - work hints cannot bypass the shared corridor lane or typed cancellation and late-cache guards
+  ---
+  duration_ms: 0.859166
+  type: 'test'
+  ...
+# Subtest: real runtime keeps cold supplier starts two seconds apart and repeated cache rows finish without padding
+ok 33 - real runtime keeps cold supplier starts two seconds apart and repeated cache rows finish without padding
+  ---
+  duration_ms: 4008.86475
+  type: 'test'
+  ...
+1..33
+# tests 33
+# suites 0
+# pass 26
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4146.459375

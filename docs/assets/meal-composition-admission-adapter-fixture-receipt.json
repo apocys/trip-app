@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "scope": "TEST ONLY opt-in actual bounded restaurant adapter fixture",
+  "checkedAt": "2026-10-04T23:49:21.089016+00:00",
+  "focusedTests": 5,
+  "relatedTests": 51,
+  "typecheck": "both projects PASS",
+  "sourceHashes": {
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "6a5810209f25bb9015d7c852fc472a0862378de773eb368e8b1c4f17a85ee9aa",
+    "tests/trip-meal-adapter-fixture.test.mjs": "6d0844677d428a9b5f400f094eb7a14d1367024e9527761d86c1fdf8dd717a5b"
+  },
+  "evidence": [
+    "red.log",
+    "green-initial.log",
+    "related-capability-red.log",
+    "related-green-final.log",
+    "typecheck-final.log",
+    "no-allowance-control-red.log"
+  ],
+  "negativeControl": {
+    "mutation": "only discard real queryMany allowance option in isolated fixture copy",
+    "tests": 5,
+    "pass": 1,
+    "expectedFailures": 4,
+    "reason": "spend assertions detect old logical-stub budget bypass"
+  },
+  "verified": [
+    "18logical samples use3actual supplier fetches and3family-spent attempts",
+    "actualHTTP3complete two-window manifests and warm exact token/source clock reuse",
+    "original node/way coordinates and Sample names preserved",
+    "5second original aged source expiry is retained in warm cache",
+    "cancelled physical hold prevents scenario reset until real drain",
+    "late cancelled response publishes no cached authority and family spend remains conserved",
+    "disabled/empty/malformed physical frames use actual provider controls",
+    "default legacy partial-sample behavior remains unchanged"
+  ],
+  "resetPolicy": "Explicit fresh browser scenario only, after navigation cancels old logical work and all held physical work drains; counters and stable identities retained. No Generate/retry/cancel reset.",
+  "unchangedLimits": {
+    "familyRestaurantAttempts": 12,
+    "familyMilliseconds": 90000,
+    "physicalIntervalMilliseconds": 2000,
+    "physicalTimeoutMilliseconds": 7000,
+    "supplierReplyBytes": 131072,
+    "processDailyRequests": 40,
+    "processDailyResponseBytes": 5000000,
+    "processCacheEntries": 50,
+    "sourceCacheMilliseconds": 900000
+  },
+  "notAccepted": [
+    "authentic provider service or prices",
+    "hosted deployment",
+    "phone or native navigation",
+    "broader complete composition claims beyond these synthetic manifests"
+  ],
+  "notes": [
+    "The historical51test run encountered another lane transient RED for cacheRetentionMs; retained separately and superseded by matching51PASS.",
+    "Provider capabilities are forwarded unchanged, including explicit cacheRetentionMs."
+  ]
+}

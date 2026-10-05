@@ -1,0 +1,512 @@
+{
+  "scope": "Locally accepted actual-seed meal admission, retained-hotel retry and bounded physical accounting; synthetic sources only",
+  "integratedExecutableCommit": "fa72474baa3be0dd3f9ef5541a0febbce431465f",
+  "rawReceiptDocumentationBase": "b2baa674eaa7d16f293479ca1c1429135832f799",
+  "rawReceiptDirty": true,
+  "acceptance": "Exact executable bytes match the frozen terminal receipt and integrated commit; no clean-clone rerun implied",
+  "nodeTests": {
+    "tests": 2781,
+    "pass": 2781,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "browserGroups": 448,
+  "browserSuites": 26,
+  "executableHashes": 609,
+  "artifacts": {
+    "docs/assets/meal-composition-admission-release-verification.json": {
+      "source": "work/release-gates/full-7zDJP6/release-verification.json",
+      "sha256": "91f341a81f1a39e6d6c1ff007b5331445b3871febc39f44e88835af12010ee8e",
+      "bytes": 143867
+    },
+    "docs/assets/meal-composition-admission-node-tests.log": {
+      "source": "work/release-gates/full-7zDJP6/node-tests.log",
+      "sha256": "d172380280064f021529af90b738acde951e1ad0a31733303d2fb28d6614a3d2",
+      "bytes": 678886
+    },
+    "docs/assets/meal-composition-admission-lint.log": {
+      "source": "work/release-gates/full-7zDJP6/lint.log",
+      "sha256": "ea6547e7a7c6950cb5e2d9905cbf70fe78c14493f8d604b55fe695f33c2742cc",
+      "bytes": 61
+    },
+    "docs/assets/meal-composition-admission-typecheck.log": {
+      "source": "work/release-gates/full-7zDJP6/typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "docs/assets/meal-composition-admission-build.log": {
+      "source": "work/release-gates/full-7zDJP6/build.log",
+      "sha256": "de3fe5ab1dab2c3d2d8c4719ef777276482105f4ebbb1ecd8149dad98872e4f5",
+      "bytes": 76
+    },
+    "docs/assets/meal-composition-admission-browser-guided.log": {
+      "source": "work/release-gates/full-7zDJP6/browser-guided.log",
+      "sha256": "eb11f50a9452b4d1c4cb472fbf80d84cda5d2b0d5ed28782a5bd99e0014fbe90",
+      "bytes": 1036
+    },
+    "docs/assets/meal-composition-admission-browser-profile.log": {
+      "source": "work/release-gates/full-7zDJP6/browser-profile.log",
+      "sha256": "129a17bf3594d210d2ad2aadb5074b4422d830c2af72fe17612dd37d93016b6e",
+      "bytes": 1927
+    },
+    "docs/assets/meal-composition-admission-browser-sources.log": {
+      "source": "work/release-gates/full-7zDJP6/browser-sources.log",
+      "sha256": "a7089d840a9b6585188430aeff38940a52ef8d5af1b5955c0d1a3872492788e1",
+      "bytes": 1596
+    },
+    "docs/assets/meal-composition-admission-browser-easy-basic.log": {
+      "source": "work/release-gates/full-7zDJP6/browser-easy-basic.log",
+      "sha256": "896ab6930f31b49b32a085c7a79f9ee4cf129f2afb8bb4c61aae525f22fb91e4",
+      "bytes": 921
+    },
+    "docs/assets/meal-composition-admission-browser-joint.log": {
+      "source": "work/release-gates/full-7zDJP6/browser-joint.log",
+      "sha256": "9d872b4082024b3458a579441944f6946efa154de668baeab294a754143907ae",
+      "bytes": 1301
+    },
+    "docs/assets/meal-composition-admission-browser-fuel.log": {
+      "source": "work/release-gates/full-7zDJP6/browser-fuel.log",
+      "sha256": "5a42236588968ad664ab7b6dd7543ab22185df27f6565f8c7e06a95ae1af0747",
+      "bytes": 4032
+    },
+    "docs/assets/meal-composition-admission-browser-ev.log": {
+      "source": "work/release-gates/full-7zDJP6/browser-ev.log",
+      "sha256": "397de84737afaea94e0c0b81f3ce57918efc44d0bbf901d956b6895883761820",
+      "bytes": 1387
+    },
+    "docs/assets/meal-composition-admission-browser-google.log": {
+      "source": "work/release-gates/full-7zDJP6/browser-google.log",
+      "sha256": "d8551bb0150ed6cc417208e5c8b39aa252ff175c0ada0934ea936e28e64436e9",
+      "bytes": 1425
+    },
+    "docs/assets/meal-composition-admission-browser-change.log": {
+      "source": "work/release-gates/full-7zDJP6/browser-change.log",
+      "sha256": "8b44769ec5631b6e9a6930f399c5bbab373af8d6fe62db9e6ec77b60558f4ef4",
+      "bytes": 1372
+    },
+    "docs/assets/meal-composition-admission-browser-recheck.log": {
+      "source": "work/release-gates/full-7zDJP6/browser-recheck.log",
+      "sha256": "3e5243aaf6b0455871492db28ee705b8e3d6a4305eba8634bfb105bf26056fbb",
+      "bytes": 1401
+    },
+    "docs/assets/meal-composition-admission-browser-timeline.log": {
+      "source": "work/release-gates/full-7zDJP6/browser-timeline.log",
+      "sha256": "cebdb7b6d2d9c57a8f9353110f73a013c24f7514bb388dbb8d5c0decab6d4886",
+      "bytes": 1023
+    },
+    "docs/assets/meal-composition-admission-browser-interface.log": {
+      "source": "work/release-gates/full-7zDJP6/browser-interface.log",
+      "sha256": "e84bbac9af891008e7348f268636a836d175eafaa7b3099b94cbc9ac97ef8701",
+      "bytes": 669
+    },
+    "docs/assets/meal-composition-admission-browser-navigation.log": {
+      "source": "work/release-gates/full-7zDJP6/browser-navigation.log",
+      "sha256": "12dccbd4965aea2d6b165f02d4e728597f733e020571523ac7c04ea3b5ea877f",
+      "bytes": 819
+    },
+    "docs/assets/meal-composition-admission-browser-navigation-accessibility.log": {
+      "source": "work/release-gates/full-7zDJP6/browser-navigation-accessibility.log",
+      "sha256": "8bd3f11e683685cd96b81b6abda9f67eab63d6df831c6ce8b82d0ba661c0ee30",
+      "bytes": 3135
+    },
+    "docs/assets/meal-composition-admission-browser-gps.log": {
+      "source": "work/release-gates/full-7zDJP6/browser-gps.log",
+      "sha256": "127e7e158a45e53755263b76924f4b0ea7440e2ad4dfd6c32a872849e5b6f895",
+      "bytes": 69
+    },
+    "docs/assets/meal-composition-admission-browser-updates.log": {
+      "source": "work/release-gates/full-7zDJP6/browser-updates.log",
+      "sha256": "565279417630068d0c37911f5d89e136ab4e0085eca10855c30c25afe32db0b8",
+      "bytes": 652
+    },
+    "docs/assets/meal-composition-admission-browser-storage-access.log": {
+      "source": "work/release-gates/full-7zDJP6/browser-storage-access.log",
+      "sha256": "79cd6b17f8c244ae966bb04f0668d53530f881988ba5bf4b9362a7adeaf0a0bc",
+      "bytes": 414
+    },
+    "docs/assets/meal-composition-admission-browser-shell-coherence.log": {
+      "source": "work/release-gates/full-7zDJP6/browser-shell-coherence.log",
+      "sha256": "8103078c9077a61e73cca424593dfd63303205ff55818cd3b92c2b3442939457",
+      "bytes": 518
+    },
+    "docs/assets/meal-composition-admission-browser-sample-history.log": {
+      "source": "work/release-gates/full-7zDJP6/browser-sample-history.log",
+      "sha256": "e0f5520662ab153c53dccb683e736b46c6b39c15ef7e5c17d388eb577ad802f1",
+      "bytes": 1032
+    },
+    "docs/assets/meal-composition-admission-browser-saved-meal-policy.log": {
+      "source": "work/release-gates/full-7zDJP6/browser-saved-meal-policy.log",
+      "sha256": "c0a49fd595fcf71e3efdcdd62297694d8ef8747c5f0247e9a87b48f534061a02",
+      "bytes": 2257
+    },
+    "docs/assets/meal-composition-admission-browser-road-history-integrity.log": {
+      "source": "work/release-gates/full-7zDJP6/browser-road-history-integrity.log",
+      "sha256": "e008816e4704f30626bdf18ad5a73df2cc83bc7b04387abcd8c151ed11d52cc1",
+      "bytes": 738
+    },
+    "docs/assets/meal-composition-admission-browser-planner-capacity.log": {
+      "source": "work/release-gates/full-7zDJP6/browser-planner-capacity.log",
+      "sha256": "4690b9869bfb3aafc296f7992e6e3a5edbc8d26a85a61f20fea8a56557c8af16",
+      "bytes": 2668
+    },
+    "docs/assets/meal-composition-admission-browser-next-stop-context.log": {
+      "source": "work/release-gates/full-7zDJP6/browser-next-stop-context.log",
+      "sha256": "d51396043ec7d2bb30115224ed0482057ef868a21818db10d44288f70b870a59",
+      "bytes": 1888
+    },
+    "docs/assets/meal-composition-admission-browser-installed-repair.log": {
+      "source": "work/release-gates/full-7zDJP6/browser-installed-repair.log",
+      "sha256": "7a3fbd966e87b565c9f64b4d1a386a235221dbc21a4d569e15a76d1c647f6ee0",
+      "bytes": 1131
+    },
+    "docs/assets/meal-composition-admission-browser-meal-batch.log": {
+      "source": "work/release-gates/full-7zDJP6/browser-meal-batch.log",
+      "sha256": "6e36fd4fec0ee874cec54b4203939458f83bd210ac7eee6e668603c32f96f0d3",
+      "bytes": 683
+    },
+    "docs/assets/meal-composition-admission-browser-meal-recovery.log": {
+      "source": "work/release-gates/full-7zDJP6/browser-meal-recovery.log",
+      "sha256": "8c0436b838570b90434987e42d0dfd72944ec5a8862f4bc8d50159b43151b7a6",
+      "bytes": 990
+    },
+    "docs/assets/meal-composition-admission-browser-guided.json": {
+      "source": "work/release-gates/full-7zDJP6/browser-guided/guided-trip-report.json",
+      "sha256": "568f836f1589098520dcde20820363bd7358a99312746bbc8313972fe1f810b3",
+      "bytes": 4623
+    },
+    "docs/assets/meal-composition-admission-browser-profile.json": {
+      "source": "work/release-gates/full-7zDJP6/browser-profile/guided-profile-report.json",
+      "sha256": "84212bdb298aef4be807e6bb880b9c31827ac07933447cd542ca4a9ab8a027da",
+      "bytes": 5435
+    },
+    "docs/assets/meal-composition-admission-browser-sources.json": {
+      "source": "work/release-gates/full-7zDJP6/browser-sources/trip-source-preparation-report.json",
+      "sha256": "1f08b4deb9dfaf89051b891db3b4c91e578169469c162fe4fe2180c6ca0ba41c",
+      "bytes": 21726
+    },
+    "docs/assets/meal-composition-admission-browser-easy-basic.json": {
+      "source": "work/release-gates/full-7zDJP6/browser-easy-basic/easy-trip-drafts-report.json",
+      "sha256": "489decb81154c8e411dac6d7255b7c9a70d376105cc3492598a5e59609017fb8",
+      "bytes": 15265
+    },
+    "docs/assets/meal-composition-admission-browser-joint.json": {
+      "source": "work/release-gates/full-7zDJP6/browser-joint/easy-joint-report.json",
+      "sha256": "1ac657b3c163e6dbc14ceb38cb595333de4c224b07a14b7caffa9e75c8505638",
+      "bytes": 19857
+    },
+    "docs/assets/meal-composition-admission-browser-fuel.json": {
+      "source": "work/release-gates/full-7zDJP6/browser-fuel/easy-fuel-report.json",
+      "sha256": "10abf501ec3d2a03729a92b078438b6a832f3bddfd4d5d49f8dbf85dac5a11cc",
+      "bytes": 1124599
+    },
+    "docs/assets/meal-composition-admission-browser-ev.json": {
+      "source": "work/release-gates/full-7zDJP6/browser-ev/easy-ev-report.json",
+      "sha256": "26004af0d0eecbdbe9bd78bbe33bdd6fbc5f76c373b5c43053512893ce2edd79",
+      "bytes": 49735
+    },
+    "docs/assets/meal-composition-admission-browser-google.json": {
+      "source": "work/release-gates/full-7zDJP6/browser-google/google-venues-report.json",
+      "sha256": "7db184451db4df44b04448c73f8dfdedf4e35f7d5071e1cb0600ead255fc3fd5",
+      "bytes": 21110
+    },
+    "docs/assets/meal-composition-admission-browser-change.json": {
+      "source": "work/release-gates/full-7zDJP6/browser-change/trip-stop-change-verification.json",
+      "sha256": "0ff18824a7201d612d0b49d314c4351d10f302e7bb1e0e9c9d809dcbec7ae0ec",
+      "bytes": 4195
+    },
+    "docs/assets/meal-composition-admission-browser-recheck.json": {
+      "source": "work/release-gates/full-7zDJP6/browser-recheck/trip-recheck-verification.json",
+      "sha256": "5932729370c881a1b301a224eabff9cf71fdc56ce1e7a43ccb4bbc9bc3d6a165",
+      "bytes": 4076
+    },
+    "docs/assets/meal-composition-admission-browser-timeline.json": {
+      "source": "work/release-gates/full-7zDJP6/browser-timeline/trip-timeline-verification.json",
+      "sha256": "3c6b191b7594e231073d24d0638e49a0e57d05aa6d05e155e6eff0e183a1592c",
+      "bytes": 3126
+    },
+    "docs/assets/meal-composition-admission-browser-interface.json": {
+      "source": "work/release-gates/full-7zDJP6/browser-interface/trip-interface-report.json",
+      "sha256": "d283baf62960002b6903be4c9c90b5b74e9119d8a61950826e082ad6da6283c6",
+      "bytes": 9678
+    },
+    "docs/assets/meal-composition-admission-browser-navigation.json": {
+      "source": "work/release-gates/full-7zDJP6/browser-navigation/navigation-phone-browser-report.json",
+      "sha256": "99a7e582c39be7d589cdc44451842fcd53ef9bca2587fe4d0a1486aaa5001a9a",
+      "bytes": 6987
+    },
+    "docs/assets/meal-composition-admission-browser-navigation-accessibility.json": {
+      "source": "work/release-gates/full-7zDJP6/browser-navigation-accessibility/navigation-accessibility-report.json",
+      "sha256": "04aa621b6c3bba2a1c3a132c78bd505d8b2d879a4aad131a63a4f3a3b39974a3",
+      "bytes": 136281
+    },
+    "docs/assets/meal-composition-admission-browser-gps.json": {
+      "source": "work/release-gates/full-7zDJP6/browser-gps/gps-browser-report.json",
+      "sha256": "4b8ae39a9c553b9be5c243619ac5fc5534fbce5ec5bca7bbed7a332a85bac90b",
+      "bytes": 5352
+    },
+    "docs/assets/meal-composition-admission-browser-updates.json": {
+      "source": "work/release-gates/full-7zDJP6/browser-updates/app-updates-verification.json",
+      "sha256": "1fe130d88eae413b7d9c929faa5e43f7baa8974468fceb31b8ea0c0b88859dfa",
+      "bytes": 7595
+    },
+    "docs/assets/meal-composition-admission-browser-storage-access.json": {
+      "source": "work/release-gates/full-7zDJP6/browser-storage-access/storage-access-browser-report.json",
+      "sha256": "3710f45cb89b976b1485d63f9c6c182f6a7cfb5d69e44d7fb739ebbcca1f7627",
+      "bytes": 5413
+    },
+    "docs/assets/meal-composition-admission-browser-shell-coherence.json": {
+      "source": "work/release-gates/full-7zDJP6/browser-shell-coherence/shell-coherence-browser-report.json",
+      "sha256": "fea5aa5c73b856c235a856e4c9e2e4e68a53ce69c3ab0b2fd44fbabcebcc8f50",
+      "bytes": 4607
+    },
+    "docs/assets/meal-composition-admission-browser-sample-history.json": {
+      "source": "work/release-gates/full-7zDJP6/browser-sample-history/sample-storage-browser-report.json",
+      "sha256": "04761d9cc40cc29be699df04d1a6301351274e6551a43cc2dc7bc6df5ba2d9fa",
+      "bytes": 22452
+    },
+    "docs/assets/meal-composition-admission-browser-saved-meal-policy.json": {
+      "source": "work/release-gates/full-7zDJP6/browser-saved-meal-policy/saved-meal-policy-report.json",
+      "sha256": "4f6a963ae06fcdf8075be731c75519bd539d434038693d7edab8c5789ca00122",
+      "bytes": 19164
+    },
+    "docs/assets/meal-composition-admission-browser-road-history-integrity.json": {
+      "source": "work/release-gates/full-7zDJP6/browser-road-history-integrity/road-history-integrity-browser-report.json",
+      "sha256": "8b463015791a155e993fb2b53503aa1ddb83a88bbe16bef3b8b59d2e198dd0fa",
+      "bytes": 27534
+    },
+    "docs/assets/meal-composition-admission-browser-planner-capacity.json": {
+      "source": "work/release-gates/full-7zDJP6/browser-planner-capacity/planner-capacity-report.json",
+      "sha256": "f286d3fe2b389483bf6ac1f5635947d3f5456aa98d27e7129fd3616955cbe229",
+      "bytes": 33867
+    },
+    "docs/assets/meal-composition-admission-browser-next-stop-context.json": {
+      "source": "work/release-gates/full-7zDJP6/browser-next-stop-context/next-stop-context-browser-report.json",
+      "sha256": "43cba03c199a9ed402273ebd6b03ea4dc615e37d9b7860693a80a7a339f30837",
+      "bytes": 16455
+    },
+    "docs/assets/meal-composition-admission-browser-installed-repair.json": {
+      "source": "work/release-gates/full-7zDJP6/browser-installed-repair/installed-repair-browser-report.json",
+      "sha256": "0e29d7fe85805643fff5d74dfe7e27cdb59a8abb8ecd7aecbe3aef15da738b47",
+      "bytes": 18170
+    },
+    "docs/assets/meal-composition-admission-browser-meal-batch.json": {
+      "source": "work/release-gates/full-7zDJP6/browser-meal-batch/meal-batch-browser-report.json",
+      "sha256": "e3eb5ba0bbfae4f8101946689c157c385b6b5092b37e389525514843fe6ce3d5",
+      "bytes": 59246
+    },
+    "docs/assets/meal-composition-admission-browser-meal-recovery.json": {
+      "source": "work/release-gates/full-7zDJP6/browser-meal-recovery/meal-failure-recovery-report.json",
+      "sha256": "af4195b19f5e5bd5fec7f91a69b30114a635af760ad7f66b0ae899280500b764",
+      "bytes": 7721
+    },
+    "docs/assets/meal-composition-admission-meal-composition-busy-en-390.png": {
+      "source": "work/release-gates/full-7zDJP6/browser-meal-batch/meal-composition-busy-en-390.png",
+      "sha256": "13968b34aca68f4dbffb23e0c9b7e0ba5366b396fc2f0bc82d9f4a6cf5d4bc8a",
+      "bytes": 54869
+    },
+    "docs/assets/meal-composition-admission-meal-composition-busy-fr-320.png": {
+      "source": "work/release-gates/full-7zDJP6/browser-meal-batch/meal-composition-busy-fr-320.png",
+      "sha256": "e4bb08a6d4df023b2972c0a46502dd1e7e78cfd1d2779d01224ebf77b79b2778",
+      "bytes": 52017
+    },
+    "docs/assets/meal-composition-admission-meal-batch-six-window-en-390.png": {
+      "source": "work/release-gates/full-7zDJP6/browser-meal-batch/meal-batch-six-window-en-390.png",
+      "sha256": "b3473849106e8e101c803e19cfd032bdf8ec7f6695498f775a3dfa40952bd0b0",
+      "bytes": 72483
+    },
+    "docs/assets/meal-composition-admission-meal-batch-six-window-fr-320.png": {
+      "source": "work/release-gates/full-7zDJP6/browser-meal-batch/meal-batch-six-window-fr-320.png",
+      "sha256": "dc3da3c2a4ba432fc5642998638090928e443ba66eeb45acf8321f7d3abf3733",
+      "bytes": 61829
+    },
+    "docs/assets/meal-composition-admission-easy-fuel-hotel-fuel-applied-map.png": {
+      "source": "work/release-gates/full-7zDJP6/browser-fuel/easy-fuel-hotel-fuel-applied-map.png",
+      "sha256": "01f7f55b5801d80cc0ecf1cd25c6f4a8d63fdd9f3e2bda8608e0aac65fc9b45b",
+      "bytes": 158149
+    },
+    "docs/assets/meal-composition-admission-easy-ev-with-meal-applied-map.png": {
+      "source": "work/release-gates/full-7zDJP6/browser-ev/easy-ev-with-meal-applied-map.png",
+      "sha256": "7610ce4ac0274109caf0fbb37b8d864d37989f9e9c10e9b5675703513d410671",
+      "bytes": 145107
+    },
+    "docs/assets/meal-composition-admission-proxy-verification.json": {
+      "source": "work/composition-admission/proxy-adapter-final-verification.json",
+      "sha256": "49c5041c6ba617294c7c8d4de780cbb6d0cb19c25ffd452e57fd4f9dfdeab66a",
+      "bytes": 51199
+    },
+    "docs/assets/meal-composition-admission-fallback-projection-receipt.json": {
+      "source": "work/composition-admission/fallback-projection/receipt.json",
+      "sha256": "c299288728f50e20c87976bc3243700cb589750c6c3ad6c18e19c7b1d7fddf7c",
+      "bytes": 3734
+    },
+    "docs/assets/meal-composition-admission-fallback-projection-red-final.log": {
+      "source": "work/composition-admission/fallback-projection/red-final.log",
+      "sha256": "e20d7f8babf02c0a9bceb2ed5fa1eadf59ee34c972f2618e79b121b26d1d9daf",
+      "bytes": 14425
+    },
+    "docs/assets/meal-composition-admission-fallback-projection-red-source-hashes.json": {
+      "source": "work/composition-admission/fallback-projection/red-source-hashes.json",
+      "sha256": "f725c72394343d3aca7822407d03bf2b595abddf2176fa5b3d1037c379956828",
+      "bytes": 417
+    },
+    "docs/assets/meal-composition-admission-fallback-projection-focused-green.log": {
+      "source": "work/composition-admission/fallback-projection/focused-green.log",
+      "sha256": "8febccb30f1cafc2702738988aa45323a6e2319bb84c0fd7faa97819fe072f1f",
+      "bytes": 8980
+    },
+    "docs/assets/meal-composition-admission-fallback-projection-related-green.log": {
+      "source": "work/composition-admission/fallback-projection/related-green.log",
+      "sha256": "adb6d4c06297c6e0900d40012ee87e7cd04b18c5f559f081b427421d4991ba26",
+      "bytes": 50847
+    },
+    "docs/assets/meal-composition-admission-fallback-projection-typecheck.log": {
+      "source": "work/composition-admission/fallback-projection/typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "docs/assets/meal-composition-admission-fallback-projection-helper-green.log": {
+      "source": "work/composition-admission/fallback-projection/helper-green.log",
+      "sha256": "a6659ed4b0b364121e91fbc0d242c01297bdded93990ea1c8ae607921e8bc0cc",
+      "bytes": 102
+    },
+    "docs/assets/meal-composition-admission-adapter-fixture-receipt.json": {
+      "source": "work/trip-meal-adapter/receipt.json",
+      "sha256": "ad2f5ece51492e417d40bbf65fb4238f54160b952f65e02bf724f69861e3f613",
+      "bytes": 2574
+    },
+    "docs/assets/meal-composition-admission-adapter-fixture-red.log": {
+      "source": "work/trip-meal-adapter/red.log",
+      "sha256": "4366f12ee9d30656708978fb888ff7c6dd7079afea08701051df97c57caae58c",
+      "bytes": 4098
+    },
+    "docs/assets/meal-composition-admission-adapter-fixture-related-capability-red.log": {
+      "source": "work/trip-meal-adapter/related-capability-red.log",
+      "sha256": "c7beaf2d6b252a3b05435171e5ab62247bd9ae5a70907a64656a85f8e4c762b4",
+      "bytes": 12596
+    },
+    "docs/assets/meal-composition-admission-adapter-fixture-related-green-final.log": {
+      "source": "work/trip-meal-adapter/related-green-final.log",
+      "sha256": "3481bf49754df0ed2f925e98da53f79477a59616c51221892efa548762c53dfc",
+      "bytes": 11807
+    },
+    "docs/assets/meal-composition-admission-adapter-fixture-typecheck-final.log": {
+      "source": "work/trip-meal-adapter/typecheck-final.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "docs/assets/meal-composition-admission-adapter-fixture-no-allowance-control-red.log": {
+      "source": "work/trip-meal-adapter/no-allowance-control-red.log",
+      "sha256": "da6c3a5cccfd98627191811446a30b2bb98e7c784d40163dd165ebc3c3e3a0c5",
+      "bytes": 4381
+    },
+    "docs/assets/meal-composition-admission-retained-retry-receipt-final.json": {
+      "source": "work/retained-hotel-retry/receipt-final.json",
+      "sha256": "96f27c7426518892879c319ef0f15066921b9bfeca8a5e7b397ff4a5b1eef735",
+      "bytes": 2749
+    },
+    "docs/assets/meal-composition-admission-retained-retry-red.log": {
+      "source": "work/retained-hotel-retry/red.log",
+      "sha256": "008564115105c5de63bc2cd5b3b5d774a85a5c67a0686e32d6af4504cabe981f",
+      "bytes": 8992
+    },
+    "docs/assets/meal-composition-admission-retained-retry-hotel-green-final.log": {
+      "source": "work/retained-hotel-retry/hotel-green-final.log",
+      "sha256": "5afd39a07cc21cb9fec905327dbe65bb9c2da657b0b3fef6dea68bd407b7b19a",
+      "bytes": 8840
+    },
+    "docs/assets/meal-composition-admission-retained-retry-provenance-red.log": {
+      "source": "work/retained-hotel-retry/provenance-red.log",
+      "sha256": "816fd4cb9d8b36ee38db66e20f065aebcbd7cad0ce6c3de0d4060e1544c8ca40",
+      "bytes": 25448
+    },
+    "docs/assets/meal-composition-admission-retained-retry-provenance-green.log": {
+      "source": "work/retained-hotel-retry/provenance-green.log",
+      "sha256": "d3b38af11cdf760f35e71c6145ea93fe322250e6830025e851d6226e26544077",
+      "bytes": 22308
+    },
+    "docs/assets/meal-composition-admission-retained-retry-related-green-final.log": {
+      "source": "work/retained-hotel-retry/related-green-final.log",
+      "sha256": "2fb37f783d347a310ec6864d02ea1254ef4a0319c580212e75ddea13305e5a48",
+      "bytes": 36324
+    },
+    "docs/assets/meal-composition-admission-retained-retry-typecheck-final.log": {
+      "source": "work/retained-hotel-retry/typecheck-final.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "docs/assets/meal-composition-admission-retained-retry-audit-provenance-red.log": {
+      "source": "work/retained-hotel-retry/audit-provenance-red.log",
+      "sha256": "667d4ff9d02f190cc93360e1dd64b529a7d52cdd341ae6681fd0ce2fdd3b6e59",
+      "bytes": 1848
+    },
+    "docs/assets/meal-composition-admission-retained-retry-audit-provenance-green.log": {
+      "source": "work/retained-hotel-retry/audit-provenance-green.log",
+      "sha256": "1fd5d37ae604885fdda60c52838f7a6f9c0e1af9eb7714e77d30fcddd22ef6e4",
+      "bytes": 1505
+    },
+    "docs/assets/meal-composition-admission-composition-admission-receipt.json": {
+      "source": "work/composition-admission/receipt.json",
+      "sha256": "c258f380476ae9e43b9cedd762df88284bccde65b9242436ecab61d259e4e537",
+      "bytes": 1981
+    },
+    "docs/assets/meal-composition-admission-retained-hotel-retry-visual-verdict.json": {
+      "source": "work/retained-hotel-retry/visual-verdict.json",
+      "sha256": "77769cd966c74217e17e06b9f1195e3b3db27cb15f3bcaf31129f5be45824d69",
+      "bytes": 1072
+    }
+  },
+  "preservedEarlierFailure": "docs/assets/review-current-2026-10-05-failed-full-gate.json",
+  "earlierRetryFailure": "docs/assets/review-refresh-2026-10-05-retry-failure.json",
+  "componentBoundary": "Original initial-admission receipt predates fallback projection repair; final frozen full gate covers the integrated endpoint/registry and repaired physical forecasting. All original clocks/caps remain unchanged.",
+  "manualGates": [
+    {
+      "id": "authentic-trip",
+      "roadmap": [
+        "R05",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11"
+      ],
+      "requirement": "Licensed authentic meal, stay, energy and toll evidence for a complete reviewed itinerary, including contact fallback and missing/expired rates.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "signed-phones",
+      "roadmap": [
+        "R16",
+        "R17",
+        "R18"
+      ],
+      "requirement": "Exact signed Android/iOS artifact and HTTPS origin: physical GPS/consent, notifications, fold/IME/lifecycle, offline scope and receiving-map destination/order/return.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "operations",
+      "roadmap": [
+        "R19",
+        "R20",
+        "R21",
+        "R22"
+      ],
+      "requirement": "Approved hosting, TLS, privacy, measured budgets/load, provider outage, restore and rollback acceptance.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "traveller",
+      "roadmap": [
+        "R02",
+        "R03",
+        "R24",
+        "R25"
+      ],
+      "requirement": "Uncoached supported-trip completion, correct understanding of price/booking uncertainty, accessibility and visual rights.",
+      "status": "not-accepted"
+    }
+  ],
+  "productionReady": false,
+  "productionDeployed": false
+}

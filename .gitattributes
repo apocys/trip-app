@@ -54,3 +54,10 @@ docs/assets/review-refresh-2026-10-05-source-easy-hotel-drafts.txt whitespace=-b
 docs/assets/review-refresh-2026-10-05-source-meal-timetable.txt whitespace=-blank-at-eol
 docs/assets/review-refresh-2026-10-05-source-stay-source-preparation.txt whitespace=-blank-at-eol
 docs/assets/review-refresh-2026-10-05-source-trip-source-preparation-ui.txt whitespace=-blank-at-eol
+
+# Preserve only these byte-exact Node TAP failure captures.
+docs/assets/meal-composition-admission-adapter-fixture-no-allowance-control-red.log whitespace=-blank-at-eol
+docs/assets/meal-composition-admission-adapter-fixture-red.log whitespace=-blank-at-eol
+docs/assets/meal-composition-admission-adapter-fixture-related-capability-red.log whitespace=-blank-at-eol
+docs/assets/meal-composition-admission-fallback-projection-red-final.log whitespace=-blank-at-eol
+docs/assets/meal-composition-admission-retained-retry-provenance-red.log whitespace=-blank-at-eol

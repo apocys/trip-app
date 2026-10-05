@@ -1,0 +1,14 @@
+PASS start EN/FR320/390 layouts
+PASS One action builds three complete same-day meal drafts and one private comparison
+PASS results EN/FR320/390 layouts
+PASS Only the separately reviewed candidate applies, with no extra provider work
+PASS Applied draft is ready for Google Maps, Waze and Organic Maps handoff
+PASS Cancel generated route revokes late delivery
+PASS Edited departure revokes generated routes
+PASS Offline revokes generated routes
+PASS Incomplete meal source coverage cannot masquerade as a complete draft
+PASS Missing departure clock prevents Easy generation before provider work
+PASS Trip outside meal windows retains its unchanged road
+PASS Final rerouted meal clocks govern application
+PASS Trips needing new stays require declared departures before generation
+13 Easy draft browser groups passed. /Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/release-gates/full-7zDJP6/browser-easy-basic

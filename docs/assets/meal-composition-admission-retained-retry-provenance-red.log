@@ -1,0 +1,589 @@
+TAP version 13
+# Subtest: actual original hotel tickets and dated restaurant corridors form three bounded private-assessable trips
+ok 1 - actual original hotel tickets and dated restaurant corridors form three bounded private-assessable trips
+  ---
+  duration_ms: 666.975375
+  type: 'test'
+  ...
+# Subtest: packed road meals make only the three hotel routes and preserve mandatory reservations and declarations
+ok 2 - packed road meals make only the three hotel routes and preserve mandatory reservations and declarations
+  ---
+  duration_ms: 123.429917
+  type: 'test'
+  ...
+# Subtest: hotel choices come from original validated records rather than aggregate display candidates
+ok 3 - hotel choices come from original validated records rather than aggregate display candidates
+  ---
+  duration_ms: 88.599542
+  type: 'test'
+  ...
+# Subtest: deliberate hotel retry composes an actual fresh bound retained shortlist without promoting its unknown coverage or renewing deadlines
+ok 4 - deliberate hotel retry composes an actual fresh bound retained shortlist without promoting its unknown coverage or renewing deadlines
+  ---
+  duration_ms: 79.37625
+  type: 'test'
+  ...
+# Subtest: published raw truncated hotel response cannot become an admissible retained shortlist on a deliberate retry
+not ok 5 - published raw truncated hotel response cannot become an admissible retained shortlist on a deliberate retry
+  ---
+  duration_ms: 13.987125
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-hotel-drafts.test.mjs:74:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(value.prepared.stays.nights.every(row=>row.issues.includes('truncated')))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/easy-hotel-drafts.test.mjs:77:64)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: retained retry never broadens unbound legacy records, other coverage issues, incomplete display claims or invalid guests and points
+ok 6 - retained retry never broadens unbound legacy records, other coverage issues, incomplete display claims or invalid guests and points
+  ---
+  duration_ms: 136.08475
+  type: 'test'
+  ...
+# Subtest: fresh retained hotel retry still rejects cancellation, host or raw edits and each original source expiry before routing
+ok 7 - fresh retained hotel retry still rejects cancellation, host or raw edits and each original source expiry before routing
+  ---
+  duration_ms: 69.0185
+  type: 'test'
+  ...
+# Subtest: independent retained source revalidation cannot conceal a concurrent edit, cancellation or expired original point
+ok 8 - independent retained source revalidation cannot conceal a concurrent edit, cancellation or expired original point
+  ---
+  duration_ms: 45.32825
+  type: 'test'
+  ...
+# Subtest: wrong mode, source identity, guests, declarations and unsupported anchor clocks make no route or restaurant calls
+ok 9 - wrong mode, source identity, guests, declarations and unsupported anchor clocks make no route or restaurant calls
+  ---
+  duration_ms: 89.838042
+  type: 'test'
+  ...
+# Subtest: complete route timing is required even when meals are packed and no default departure is invented
+ok 10 - complete route timing is required even when meals are packed and no default departure is invented
+  ---
+  duration_ms: 8.212083
+  type: 'test'
+  ...
+# Subtest: cumulative per-day source driving targets place both nights against original legs with an exact tie before the checkpoint
+ok 11 - cumulative per-day source driving targets place both nights against original legs with an exact tie before the checkpoint
+  ---
+  duration_ms: 110.361334
+  type: 'test'
+  ...
+# Subtest: late cancellation, source expiry, input edits and host changes discard every prior branch at each asynchronous boundary
+ok 12 - late cancellation, source expiry, input edits and host changes discard every prior branch at each asynchronous boundary
+  ---
+  duration_ms: 518.871542
+  type: 'test'
+  ...
+# Subtest: a later provider failure or malformed road never publishes a smaller apparently complete batch
+ok 13 - a later provider failure or malformed road never publishes a smaller apparently complete batch
+  ---
+  duration_ms: 217.986666
+  type: 'test'
+  ...
+# Subtest: each original source deadline is independently binding and a ready energy pool cannot hide an expired authority
+ok 14 - each original source deadline is independently binding and a ready energy pool cannot hide an expired authority
+  ---
+  duration_ms: 427.881834
+  type: 'test'
+  ...
+# Subtest: three dated meal obligations remain complete across every hotel branch and actual private assessment
+ok 15 - three dated meal obligations remain complete across every hotel branch and actual private assessment
+  ---
+  duration_ms: 376.6405
+  type: 'test'
+  ...
+# Subtest: a short newly returned road cannot renew itself while waiting on later alternatives
+ok 16 - a short newly returned road cannot renew itself while waiting on later alternatives
+  ---
+  duration_ms: 14.022792
+  type: 'test'
+  ...
+# Subtest: different provider hotel IDs sharing one reported point do not consume complete road shortlist slots
+ok 17 - different provider hotel IDs sharing one reported point do not consume complete road shortlist slots
+  ---
+  duration_ms: 116.452417
+  type: 'test'
+  ...
+# Subtest: explicit optional night declarations enter every detached hotel timetable before restaurant searches
+ok 18 - explicit optional night declarations enter every detached hotel timetable before restaurant searches
+  ---
+  duration_ms: 244.989084
+  type: 'test'
+  ...
+# Subtest: explicit night declaration schema rejects missing, guessed or changed anchors before any route or meal provider
+ok 19 - explicit night declaration schema rejects missing, guessed or changed anchors before any route or meal provider
+  ---
+  duration_ms: 47.326208
+  type: 'test'
+  ...
+# Subtest: an explicit new hotel activity that crosses its fixed departure blocks restaurant discovery
+ok 20 - an explicit new hotel activity that crosses its fixed departure blocks restaurant discovery
+  ---
+  duration_ms: 26.037042
+  type: 'test'
+  ...
+# Subtest: hotel branch reuse refuses sparse, out-of-range or dropped source selections before meal or transform work
+ok 21 - hotel branch reuse refuses sparse, out-of-range or dropped source selections before meal or transform work
+  ---
+  duration_ms: 140.769
+  type: 'test'
+  ...
+# Subtest: hotel branch selections are detached before asynchronous transform work
+ok 22 - hotel branch selections are detached before asynchronous transform work
+  ---
+  duration_ms: 106.809542
+  type: 'test'
+  ...
+# Subtest: hotel branch selections reject sparse arrays padded by named properties
+ok 23 - hotel branch selections reject sparse arrays padded by named properties
+  ---
+  duration_ms: 26.942917
+  type: 'test'
+  ...
+# Subtest: six dated road meals and two original private stays fit eight stops and actual basic controller Apply within provider quota
+ok 24 - six dated road meals and two original private stays fit eight stops and actual basic controller Apply within provider quota
+  ---
+  duration_ms: 614.125375
+  type: 'test'
+  ...
+# {"corridors":6,"sampledFeeds":18,"upstreamDispatches":18,"sourceCacheHits":0,"reservedBytes":2359296,"requestLimit":40,"byteLimit":5000000}
+# Subtest: six dated meals cannot discard a committed ninth stop and reject before restaurant discovery
+ok 25 - six dated meals cannot discard a committed ninth stop and reject before restaurant discovery
+  ---
+  duration_ms: 49.457792
+  type: 'test'
+  ...
+# Subtest: a supplied complete meal batch is used on each hotel road without falling back to per-window dispatch
+ok 26 - a supplied complete meal batch is used on each hotel road without falling back to per-window dispatch
+  ---
+  duration_ms: 116.289208
+  type: 'test'
+  ...
+# Subtest: complete six-window batch retains all eighteen samples across three hotel alternatives within logical limits
+ok 27 - complete six-window batch retains all eighteen samples across three hotel alternatives within logical limits
+  ---
+  duration_ms: 583.306542
+  type: 'test'
+  ...
+# Subtest: all detached hotel seeds are transformed before the first restaurant discovery
+ok 28 - all detached hotel seeds are transformed before the first restaurant discovery
+  ---
+  duration_ms: 236.0305
+  type: 'test'
+  ...
+# Subtest: a later invalid hotel seed and the aggregate logical allowance reject before any restaurant discovery
+ok 29 - a later invalid hotel seed and the aggregate logical allowance reject before any restaurant discovery
+  ---
+  duration_ms: 68.664959
+  type: 'test'
+  ...
+# Subtest: complete initial hotel admission is explicit and a rejection spends no restaurant request
+ok 30 - complete initial hotel admission is explicit and a rejection spends no restaurant request
+  ---
+  duration_ms: 62.54025
+  type: 'test'
+  ...
+# Subtest: hotel admission guards cancellation, captured edits, host changes and original expiry
+ok 31 - hotel admission guards cancellation, captured edits, host changes and original expiry
+  ---
+  duration_ms: 235.872209
+  type: 'test'
+  ...
+# Subtest: source areas support zero-to-two complete nights without placeholder stays or energy data
+ok 32 - source areas support zero-to-two complete nights without placeholder stays or energy data
+  ---
+  duration_ms: 22.88975
+  type: 'test'
+  ...
+# Subtest: exact existing stay is read only; outside, overlapping or party-mismatched stays are refused
+ok 33 - exact existing stay is read only; outside, overlapping or party-mismatched stays are refused
+  ---
+  duration_ms: 1.113875
+  type: 'test'
+  ...
+# Subtest: searching second night retains exact original first-night ticket, strict anchor and source lifetime
+ok 34 - searching second night retains exact original first-night ticket, strict anchor and source lifetime
+  ---
+  duration_ms: 1.973
+  type: 'test'
+  ...
+# Subtest: collector refuses wrong anchor, dates, guests, nationality, sandbox and quote provenance before any retention
+ok 35 - collector refuses wrong anchor, dates, guests, nationality, sandbox and quote provenance before any retention
+  ---
+  duration_ms: 3.625792
+  type: 'test'
+  ...
+# Subtest: same-ticket detail fill never renews rates or adopts a changed price, offer or property point
+ok 36 - same-ticket detail fill never renews rates or adopts a changed price, offer or property point
+  ---
+  duration_ms: 1.514583
+  type: 'test'
+  ...
+# Subtest: collector preserves known supplier truncation without turning omitted or false coverage into completeness
+not ok 37 - collector preserves known supplier truncation without turning omitted or false coverage into completeness
+  ---
+  duration_ms: 1.108458
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/overnight-journeys-ui.test.mjs:54:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/overnight-journeys-ui.test.mjs:56:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: same-ticket omitted or false detail coverage never clears known truncation or renews its original deadlines
+not ok 38 - same-ticket omitted or false detail coverage never clears known truncation or renews its original deadlines
+  ---
+  duration_ms: 0.604542
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/overnight-journeys-ui.test.mjs:59:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/overnight-journeys-ui.test.mjs:64:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: editing timetable or road context purges all retained nights without retimestamping
+ok 39 - editing timetable or road context purges all retained nights without retimestamping
+  ---
+  duration_ms: 0.402291
+  type: 'test'
+  ...
+# Subtest: UI explicit two-night selection makes zero route requests until Build and preserves first-night choice
+ok 40 - UI explicit two-night selection makes zero route requests until Build and preserves first-night choice
+  ---
+  duration_ms: 50.023417
+  type: 'test'
+  ...
+# Subtest: context edits and page hide clear both selected nights and cancel preparation without partial publication
+ok 41 - context edits and page hide clear both selected nights and cancel preparation without partial publication
+  ---
+  duration_ms: 9.966833
+  type: 'test'
+  ...
+# Subtest: UI renders bilingual concise messages and avoids coordinate text or a full-cost recommendation
+ok 42 - UI renders bilingual concise messages and avoids coordinate text or a full-cost recommendation
+  ---
+  duration_ms: 0.331667
+  type: 'test'
+  ...
+# Subtest: held route cancelled by button, edit, source expiry or page hide publishes no partial trip
+ok 43 - held route cancelled by button, edit, source expiry or page hide publishes no partial trip
+  ---
+  duration_ms: 51.545792
+  type: 'test'
+  ...
+# Subtest: an existing stop requires explicit insertion positions and versions have no hidden hotel defaults
+ok 44 - an existing stop requires explicit insertion positions and versions have no hidden hotel defaults
+  ---
+  duration_ms: 24.950208
+  type: 'test'
+  ...
+# Subtest: fresh child-age or nationality search clears previous-night selections; same-ticket rebinding is rejected
+ok 45 - fresh child-age or nationality search clears previous-night selections; same-ticket rebinding is rejected
+  ---
+  duration_ms: 6.094333
+  type: 'test'
+  ...
+# Subtest: guest input change cancels a held road and clears all prior offers while retaining source areas
+ok 46 - guest input change cancels a held road and clears all prior offers while retaining source areas
+  ---
+  duration_ms: 10.287666
+  type: 'test'
+  ...
+# Subtest: expiry of an unused older ticket retains selected fresh night offers and insertion choices
+ok 47 - expiry of an unused older ticket retains selected fresh night offers and insertion choices
+  ---
+  duration_ms: 7.400333
+  type: 'test'
+  ...
+# Subtest: a short road with no overnight anchors does not claim stays are already present
+ok 48 - a short road with no overnight anchors does not claim stays are already present
+  ---
+  duration_ms: 0.304833
+  type: 'test'
+  ...
+# Subtest: a fully covered required night still reports the existing stay is kept
+ok 49 - a fully covered required night still reports the existing stay is kept
+  ---
+  duration_ms: 0.251042
+  type: 'test'
+  ...
+# Subtest: advanced nights require explicit timing and preserve unknown fees with no hidden defaults
+ok 50 - advanced nights require explicit timing and preserve unknown fees with no hidden defaults
+  ---
+  duration_ms: 18.868416
+  type: 'test'
+  ...
+# Subtest: combined build requires ordered placements and guards changed fuel snapshot while pending
+ok 51 - combined build requires ordered placements and guards changed fuel snapshot while pending
+  ---
+  duration_ms: 25.685833
+  type: 'test'
+  ...
+# Subtest: advanced inputs reject missing, excessive or imprecise durations and invalid clocks or fees
+ok 52 - advanced inputs reject missing, excessive or imprecise durations and invalid clocks or fees
+  ---
+  duration_ms: 31.556167
+  type: 'test'
+  ...
+# Subtest: combined placements have no defaults and cannot reverse the chosen station order
+ok 53 - combined placements have no defaults and cannot reverse the chosen station order
+  ---
+  duration_ms: 21.922708
+  type: 'test'
+  ...
+# Subtest: night or placement edits abort a held combined build and publish no partial plan
+ok 54 - night or placement edits abort a held combined build and publish no partial plan
+  ---
+  duration_ms: 65.401459
+  type: 'test'
+  ...
+# Subtest: day-trip action uses zero-night authority without hotel controls or unrequested sources
+ok 55 - day-trip action uses zero-night authority without hotel controls or unrequested sources
+  ---
+  duration_ms: 4.025917
+  type: 'test'
+  ...
+# Subtest: day-trip action refuses missing vehicle assumptions and invalid or expired area authority
+ok 56 - day-trip action refuses missing vehicle assumptions and invalid or expired area authority
+  ---
+  duration_ms: 4.06575
+  type: 'test'
+  ...
+# Subtest: automatic search displays its reviewed pool but an incomplete proof cannot be kept
+ok 57 - automatic search displays its reviewed pool but an incomplete proof cannot be kept
+  ---
+  duration_ms: 27.450209
+  type: 'test'
+  ...
+# Subtest: invalid fuel pool blocks automatic search rather than silently searching zero refills
+ok 58 - invalid fuel pool blocks automatic search rather than silently searching zero refills
+  ---
+  duration_ms: 25.79475
+  type: 'test'
+  ...
+# Subtest: held automatic result rejects a changed source pool and never retains a partial search
+ok 59 - held automatic result rejects a changed source pool and never retains a partial search
+  ---
+  duration_ms: 24.793583
+  type: 'test'
+  ...
+# Subtest: automatic search rejects partial census and stale reviewed results rather than keeping them
+ok 60 - automatic search rejects partial census and stale reviewed results rather than keeping them
+  ---
+  duration_ms: 110.442833
+  type: 'test'
+  ...
+# Subtest: unknown cash budget may be reviewed but exceeded cash and failed constraints may not
+ok 61 - unknown cash budget may be reviewed but exceeded cash and failed constraints may not
+  ---
+  duration_ms: 35.669042
+  type: 'test'
+  ...
+# Subtest: the complete-universe deadline clears cards before a retained candidate source expires
+ok 62 - the complete-universe deadline clears cards before a retained candidate source expires
+  ---
+  duration_ms: 21.038
+  type: 'test'
+  ...
+# Subtest: automatic shortlist uses assessed frontiers and source order without guessing from a lower subtotal
+ok 63 - automatic shortlist uses assessed frontiers and source order without guessing from a lower subtotal
+  ---
+  duration_ms: 21.982042
+  type: 'test'
+  ...
+# Subtest: automatic results show compact whole-trip elapsed days rather than a long minute count
+ok 64 - automatic results show compact whole-trip elapsed days rather than a long minute count
+  ---
+  duration_ms: 24.664083
+  type: 'test'
+  ...
+# Subtest: a completed census with no feasible choices reports no option rather than ready to review
+ok 65 - a completed census with no feasible choices reports no option rather than ready to review
+  ---
+  duration_ms: 26.049584
+  type: 'test'
+  ...
+# Subtest: EV automatic search uses only charging pool, displays whole-session caveat and hides liquid placements
+ok 66 - EV automatic search uses only charging pool, displays whole-session caveat and hides liquid placements
+  ---
+  duration_ms: 29.709584
+  type: 'test'
+  ...
+# Subtest: invalid or lost EV selection gates automatic search and changed pool cancels a held road
+ok 67 - invalid or lost EV selection gates automatic search and changed pool cancels a held road
+  ---
+  duration_ms: 29.834
+  type: 'test'
+  ...
+# Subtest: automatic direct Apply and Keep materialize real chosen evidence with no extra search
+ok 68 - automatic direct Apply and Keep materialize real chosen evidence with no extra search
+  ---
+  duration_ms: 150.18275
+  type: 'test'
+  ...
+# Subtest: zero-night preparation errors point to vehicle and timing rather than hotel selection
+ok 69 - zero-night preparation errors point to vehicle and timing rather than hotel selection
+  ---
+  duration_ms: 17.001792
+  type: 'test'
+  ...
+# Subtest: guided review reads original automatic prerequisites without queries or bypassing night/source choices
+ok 70 - guided review reads original automatic prerequisites without queries or bypassing night/source choices
+  ---
+  duration_ms: 15.103042
+  type: 'test'
+  ...
+# Subtest: programmatic guided generation cannot replace an in-flight automatic search
+ok 71 - programmatic guided generation cannot replace an in-flight automatic search
+  ---
+  duration_ms: 15.73125
+  type: 'test'
+  ...
+# Subtest: actual private registered areas and production hotel tickets prepare both nights sequentially without truncating choices
+ok 72 - actual private registered areas and production hotel tickets prepare both nights sequentially without truncating choices
+  ---
+  duration_ms: 55.5405
+  type: 'test'
+  ...
+# Subtest: zero and all locked nights need neither guest inference nor provider calls
+ok 73 - zero and all locked nights need neither guest inference nor provider calls
+  ---
+  duration_ms: 12.962041
+  type: 'test'
+  ...
+# Subtest: confirmed stays are retained exactly and only the missing night is queried
+ok 74 - confirmed stays are retained exactly and only the missing night is queried
+  ---
+  duration_ms: 4.159208
+  type: 'test'
+  ...
+# Subtest: explicit missing or invalid guests produce incomplete with no requests
+ok 75 - explicit missing or invalid guests produce incomplete with no requests
+  ---
+  duration_ms: 7.167041
+  type: 'test'
+  ...
+# Subtest: original fresh retained records and all their choices are reused without source renewal
+ok 76 - original fresh retained records and all their choices are reused without source renewal
+  ---
+  duration_ms: 13.0085
+  type: 'test'
+  ...
+# Subtest: raw truncated supplier observation remains incomplete after publication and actual retained preparation without a refresh
+not ok 77 - raw truncated supplier observation remains incomplete after publication and actual retained preparation without a refresh
+  ---
+  duration_ms: 10.168042
+  type: 'test'
+  location: '/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/stay-source-preparation.test.mjs:61:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(prepared.records.every(row=>row.result.truncated===true))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/tests/stay-source-preparation.test.mjs:63:124)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: provider failures permit explicit incomplete batches with successful observations, never complete claims
+ok 78 - provider failures permit explicit incomplete batches with successful observations, never complete claims
+  ---
+  duration_ms: 15.758417
+  type: 'test'
+  ...
+# Subtest: missing points, truncated pools and wrong echoed dates/guests remain explicit incomplete states
+ok 79 - missing points, truncated pools and wrong echoed dates/guests remain explicit incomplete states
+  ---
+  duration_ms: 14.834584
+  type: 'test'
+  ...
+# Subtest: late context changes, original mutation, abort and expiry revoke the entire result
+ok 80 - late context changes, original mutation, abort and expiry revoke the entire result
+  ---
+  duration_ms: 17.183583
+  type: 'test'
+  ...
+# Subtest: source mismatches, unsupported nights and zero-night stay bypass make no requests
+ok 81 - source mismatches, unsupported nights and zero-night stay bypass make no requests
+  ---
+  duration_ms: 4.581792
+  type: 'test'
+  ...
+# Subtest: an original point or quote expiry during later work revokes all completed observations
+ok 82 - an original point or quote expiry during later work revokes all completed observations
+  ---
+  duration_ms: 4.135083
+  type: 'test'
+  ...
+# Subtest: retention capacity is checked before new searches and existing records stay byte-for-byte unchanged
+ok 83 - retention capacity is checked before new searches and existing records stay byte-for-byte unchanged
+  ---
+  duration_ms: 39.384916
+  type: 'test'
+  ...
+# Subtest: legacy retained source DTOs survive another night observation unchanged without coverage assumptions
+ok 84 - legacy retained source DTOs survive another night observation unchanged without coverage assumptions
+  ---
+  duration_ms: 3.576917
+  type: 'test'
+  ...
+1..84
+# tests 84
+# suites 0
+# pass 80
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5871.391
