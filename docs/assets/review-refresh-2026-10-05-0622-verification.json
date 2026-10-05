@@ -1,0 +1,56 @@
+{
+  "status": "pass",
+  "rankedRows": 48,
+  "mirroredTablesExact": true,
+  "priorities": {
+    "P0": 6,
+    "P1": 35,
+    "P2": 7
+  },
+  "statuses": {
+    "open": 33,
+    "partial": 1,
+    "controlled": 14
+  },
+  "checkedLocalLinks": 421,
+  "unchangedCurrentSourceFingerprints": 628,
+  "rawEvidenceFilesVerified": 23,
+  "priorEvidenceRewritten": false,
+  "newFullGate": false,
+  "productionReady": false,
+  "productionDeployed": false,
+  "commands": [
+    {
+      "name": "lint",
+      "exitCode": 0,
+      "files": 502,
+      "log": "docs/assets/review-refresh-2026-10-05-0622-lint.log"
+    },
+    {
+      "name": "both canonical typechecks",
+      "exitCode": 0,
+      "log": "docs/assets/review-refresh-2026-10-05-0622-typecheck.log"
+    },
+    {
+      "name": "release-gate regression tests",
+      "exitCode": 0,
+      "pass": 10,
+      "fail": 0,
+      "log": "docs/assets/review-refresh-2026-10-05-0622-release-gate-tests.log"
+    }
+  ],
+  "confirmedCandidateReproduction": {
+    "status": "reproduced",
+    "constraint": "meal-after-window",
+    "normalClientBlocks": true,
+    "directHttpPrepare": 200,
+    "acknowledge": 204,
+    "use": 200,
+    "publishedPlanVersion": 1
+  },
+  "documentationSHA256": {
+    "docs/PROJECT-REVIEW.md": "2bb1e85480a6cbf16c278d91fb9fa0380d12a5ce518055c6faecbe99181d4b60",
+    "docs/EXPERIENCE-ROADMAP.md": "eb16ef4bfcbc65c2d4ee78020f2d5bcf6cec17135775cd4038d20a568fe4c0d3",
+    "docs/PROJECT-REVIEW-2026-10-05-0558.md": "a8437b3ff65e7f0ead3e1998a177cf70a0cbd9269f4cad8b28c2bda312e7c407"
+  }
+}

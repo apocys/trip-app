@@ -1,0 +1,31 @@
+{
+  "status": "integrated-pending-parent-verification",
+  "baseHead": "c729da8bfe9a60658012db2d55b8ca9825f84b7d",
+  "cardPatchSHA256": "bbcc085013b9143824e0ad95a52f69c09d801519253f2353a6368f19da1ea1d2",
+  "gpsPatchSHA256": "ce91ae401a776d37a7481223bc5617b1d85c478d53518a811f8826c7367f0be4",
+  "exactBeforeCopySourceChecks": 14,
+  "mandatorySuitesBefore": 30,
+  "mandatorySuitesAfter": 33,
+  "oldMandatoryChecksUnchanged": true,
+  "manualGatesUnchanged": true,
+  "notAccepted": [
+    "parent frozen full gate",
+    "authentic providers",
+    "signed devices",
+    "hosted operations",
+    "uncoached travellers"
+  ],
+  "focusedNodeTests": 76,
+  "typecheck": "both canonical projects pass",
+  "lintFiles": 502,
+  "freshBrowserGroups": {
+    "basic": 5,
+    "joint": 2,
+    "gps": 4
+  },
+  "freshBrowserSourceParity": true,
+  "visualScore": 93,
+  "preservedHarnessFailure": "browser-basic/decision-cards-failure.json: expected literal space where native innerText used a newline; product singular label correct, assertion now accepts whitespace without accepting plural.",
+  "parentReleaseGate": "not run yet; historical helper pending",
+  "productionReady": false
+}

@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: a failing child cannot be rescued by a successful receipt
+ok 1 - a failing child cannot be rescued by a successful receipt
+  ---
+  duration_ms: 0.837667
+  type: 'test'
+  ...
+# Subtest: missing, malformed, empty, incomplete and failed receipts fail closed
+ok 2 - missing, malformed, empty, incomplete and failed receipts fail closed
+  ---
+  duration_ms: 0.813625
+  type: 'test'
+  ...
+# Subtest: all supported receipt hash maps must match actual frozen source
+ok 3 - all supported receipt hash maps must match actual frozen source
+  ---
+  duration_ms: 0.371958
+  type: 'test'
+  ...
+# Subtest: source changes, deletion and insertion invalidate the complete run
+ok 4 - source changes, deletion and insertion invalidate the complete run
+  ---
+  duration_ms: 0.784333
+  type: 'test'
+  ...
+# Subtest: interruption during the final asynchronous source scan prevents acceptance
+ok 5 - interruption during the final asynchronous source scan prevents acceptance
+  ---
+  duration_ms: 2.027667
+  type: 'test'
+  ...
+# Subtest: Node exit zero needs complete TAP totals with no skipped or failed tests
+ok 6 - Node exit zero needs complete TAP totals with no skipped or failed tests
+  ---
+  duration_ms: 0.363709
+  type: 'test'
+  ...
+# Subtest: build verification rejects missing, changed and unexpected runtime assets
+ok 7 - build verification rejects missing, changed and unexpected runtime assets
+  ---
+  duration_ms: 10.588625
+  type: 'test'
+  ...
+# Subtest: actual subprocess exit, timeout and signal are recorded before report validation
+ok 8 - actual subprocess exit, timeout and signal are recorded before report validation
+  ---
+  duration_ms: 2129.417875
+  type: 'test'
+  ...
+# Subtest: timeout escalation still kills an ignoring descendant after its parent exits
+ok 9 - timeout escalation still kills an ignoring descendant after its parent exits
+  ---
+  duration_ms: 2445.872042
+  type: 'test'
+  ...
+# Subtest: an interrupted run terminates its command and cannot publish a pass
+ok 10 - an interrupted run terminates its command and cannot publish a pass
+  ---
+  duration_ms: 2084.179875
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6716.046333

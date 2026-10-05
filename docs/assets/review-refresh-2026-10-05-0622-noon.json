@@ -1,0 +1,4025 @@
+{
+  "status": "pass",
+  "scope": "Exact unsupported obligation recovery; default noon plan NOT qualified; no omission or cap increase",
+  "kind": "petrol",
+  "checks": [
+    {
+      "name": "Default noon unsupported meal names exact dated window and offers deliberate meal-settings recovery without provider work or applying a draft",
+      "result": "pass"
+    }
+  ],
+  "sourceHashes": {
+    "public/planner-response.mjs": "9454ff0ec4f35a89109dfb4137d01f43ff631b193c27b21442f622cc7550ad84",
+    "public/overnight-alternatives.mjs": "eacc5d5355d904d00ced1759e3c354497741c803535035e0f8c311790c05a132",
+    "scripts/joint-hotel-replacement-browser-check.mjs": "9380f16d7a564e149966166dbb325aec3a6eba6e3f8ed5abd3753c2e6ad49450",
+    "public/easy-energy-review.mjs": "2aa3712e9490ba7856ca59a89b37bd85156af6cdd49d91d380a98e027e6ae36c",
+    "public/easy-stop-replacement.mjs": "75ea907f8ef903d4cd35c840c83d176e9004b028bffbd2c3bf539a8789ec5a64",
+    "public/easy-fuel-drafts.mjs": "974afa366154fbb5ba5315f335d66ec559f064efa042be719a6e6aa0249eb742",
+    "server/planning-operations.mjs": "955524520afd333c40db7e7941ba7db3e4c37ace8b14ba3e3594e2f8d5f8324c",
+    "server/planning-review-energy.mjs": "f8a1f98ccef5ebc31e82a72bfcfedf9042bfd2085001f90b818df24d310b1656",
+    "server/live-trip.mjs": "3152fa332149000bfb4a3d3d157739861ab79acfde372633f506e4c4c4ad3366",
+    "server/app.mjs": "075defaf8754642cc90253945dee3d1832fcd3f5087a6c23d1b2de47c8a02b99",
+    "server/restaurants.mjs": "5d25edf1e79f395aa7dde917ead1b2923bf99b2d33c41d90072619a67e927838",
+    "server/meal-timetable.mjs": "445048ca8db7ca615b3b258419cd89353aa815b7f99b77dffbc2816b8528368c",
+    "server/meal-road-search.mjs": "4ee5b67ecb9cf4320ee93f2b71e8239b3b8c82a9394b035f3560af6b7a809cda",
+    "server/request-lifetime.mjs": "aad055e458d5cd9f0dcedbfb1fb4cd7651879d2c6ec5a2ced241a9abff4749c7",
+    "scripts/browser-navigation.mjs": "bd48966b358a7295ffe2f0e63c254c24153ef82d09b6287b07dae450de19e27b",
+    "public/app.js": "cdc784d571d53b7f81e6c0bd223b1b0ff39902646c2f3cfece14482b3a167a5d",
+    "public/ev-quotes.mjs": "e3f92f233a13014c2312d330a67d47332e52dc5454519c478cd940ddd579e305",
+    "public/easy-ev-drafts.mjs": "a20c64903cea4bd691016f2e313780433b5cb0270468503e869feba2d8a13b93",
+    "public/easy-ev-trip-drafts.mjs": "47e2649ee2978f11166677f07bf902dfc28939cc9bc3efb18ac139c75d102bab",
+    "public/trip-source-preparation.css": "f5c8ac2a303a9e11a38cf2cf414a7a905f2329b25eead53d6177feb00fefd230",
+    "public/ev-energy-i18n.mjs": "e4bda923277e86bf662d8544d1a0bfb0838a93748377710b5179737a1687991c",
+    "public/easy-joint-drafts.mjs": "fbfd9cbd851683c162ba149a67fe1d0387479293aacb5ce64b4650cf4f04f5a3",
+    "public/easy-hotel-drafts.mjs": "b4d5713d98857a4790fdd60d691cf8777f41ea4d67ca36f58bc664349d7da293",
+    "public/trip-source-preparation-ui.mjs": "305a8fede07e87898018b9875b9bd3e707e450f1b90fa2808d4195c00b445c83",
+    "public/trip-source-preparation-i18n.mjs": "e50aa13142c98a30f91241db209e473f41355029040e4de0f04b4de6c866f910",
+    "public/ev-arrival-preview.mjs": "88cb555694b2be95b07f88b6d37df44c319d61967ce4baecbceca63d5d11139e",
+    "public/ev-energy.mjs": "6bedb7459310cfe943ac998c240d090acf151ff6a6692f456b9666b30fe517e6",
+    "public/energy-plan-ui.mjs": "ebcf1a5fc703cf5d3c815b385609d08d96ad45d99704fc55d1f231f6c22bf03a",
+    "public/itinerary-comparison-ui.mjs": "096c420067a18cf5e962e15cc9c4b104728d925d87baecf83f3d312a9548a621",
+    "public/sw.js": "71b6be57bdfc6cb76a081a5ea84ead50abbab5b08aa52caea9349a8eb61e51ba",
+    "scripts/easy-ev-drafts-browser-check.mjs": "0a29192f8d949810286f15312e048fc7f72637fac88c14a7f084ff521a05496f",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "19f8c1d47a94900247a47dd53f1ac62b1ad93853398d50173684366497d76ac0",
+    "server/ev-arrival.mjs": "fb5d69fcfd4d6952f6986cdeeaf03c0aa80528871a64b357b09d2d3da7d3606e",
+    "server/ev-sessions.mjs": "5ec92d7abb9812660cbaf4fcf626b3f2617900a2fe39519d74103fa08ef495ee",
+    "shared/journey-itinerary.mjs": "6fb0e033f379edee7ff60eddd41ec984fc6ad15ec41d5a1ef4ec40d51b3f8147"
+  },
+  "verifiedSourceHashes": {
+    "public/planner-response.mjs": "9454ff0ec4f35a89109dfb4137d01f43ff631b193c27b21442f622cc7550ad84",
+    "public/overnight-alternatives.mjs": "eacc5d5355d904d00ced1759e3c354497741c803535035e0f8c311790c05a132",
+    "scripts/joint-hotel-replacement-browser-check.mjs": "9380f16d7a564e149966166dbb325aec3a6eba6e3f8ed5abd3753c2e6ad49450",
+    "public/easy-energy-review.mjs": "2aa3712e9490ba7856ca59a89b37bd85156af6cdd49d91d380a98e027e6ae36c",
+    "public/easy-stop-replacement.mjs": "75ea907f8ef903d4cd35c840c83d176e9004b028bffbd2c3bf539a8789ec5a64",
+    "public/easy-fuel-drafts.mjs": "974afa366154fbb5ba5315f335d66ec559f064efa042be719a6e6aa0249eb742",
+    "server/planning-operations.mjs": "955524520afd333c40db7e7941ba7db3e4c37ace8b14ba3e3594e2f8d5f8324c",
+    "server/planning-review-energy.mjs": "f8a1f98ccef5ebc31e82a72bfcfedf9042bfd2085001f90b818df24d310b1656",
+    "server/live-trip.mjs": "3152fa332149000bfb4a3d3d157739861ab79acfde372633f506e4c4c4ad3366",
+    "server/app.mjs": "075defaf8754642cc90253945dee3d1832fcd3f5087a6c23d1b2de47c8a02b99",
+    "server/restaurants.mjs": "5d25edf1e79f395aa7dde917ead1b2923bf99b2d33c41d90072619a67e927838",
+    "server/meal-timetable.mjs": "445048ca8db7ca615b3b258419cd89353aa815b7f99b77dffbc2816b8528368c",
+    "server/meal-road-search.mjs": "4ee5b67ecb9cf4320ee93f2b71e8239b3b8c82a9394b035f3560af6b7a809cda",
+    "server/request-lifetime.mjs": "aad055e458d5cd9f0dcedbfb1fb4cd7651879d2c6ec5a2ced241a9abff4749c7",
+    "scripts/browser-navigation.mjs": "bd48966b358a7295ffe2f0e63c254c24153ef82d09b6287b07dae450de19e27b",
+    "public/app.js": "cdc784d571d53b7f81e6c0bd223b1b0ff39902646c2f3cfece14482b3a167a5d",
+    "public/ev-quotes.mjs": "e3f92f233a13014c2312d330a67d47332e52dc5454519c478cd940ddd579e305",
+    "public/easy-ev-drafts.mjs": "a20c64903cea4bd691016f2e313780433b5cb0270468503e869feba2d8a13b93",
+    "public/easy-ev-trip-drafts.mjs": "47e2649ee2978f11166677f07bf902dfc28939cc9bc3efb18ac139c75d102bab",
+    "public/trip-source-preparation.css": "f5c8ac2a303a9e11a38cf2cf414a7a905f2329b25eead53d6177feb00fefd230",
+    "public/ev-energy-i18n.mjs": "e4bda923277e86bf662d8544d1a0bfb0838a93748377710b5179737a1687991c",
+    "public/easy-joint-drafts.mjs": "fbfd9cbd851683c162ba149a67fe1d0387479293aacb5ce64b4650cf4f04f5a3",
+    "public/easy-hotel-drafts.mjs": "b4d5713d98857a4790fdd60d691cf8777f41ea4d67ca36f58bc664349d7da293",
+    "public/trip-source-preparation-ui.mjs": "305a8fede07e87898018b9875b9bd3e707e450f1b90fa2808d4195c00b445c83",
+    "public/trip-source-preparation-i18n.mjs": "e50aa13142c98a30f91241db209e473f41355029040e4de0f04b4de6c866f910",
+    "public/ev-arrival-preview.mjs": "88cb555694b2be95b07f88b6d37df44c319d61967ce4baecbceca63d5d11139e",
+    "public/ev-energy.mjs": "6bedb7459310cfe943ac998c240d090acf151ff6a6692f456b9666b30fe517e6",
+    "public/energy-plan-ui.mjs": "ebcf1a5fc703cf5d3c815b385609d08d96ad45d99704fc55d1f231f6c22bf03a",
+    "public/itinerary-comparison-ui.mjs": "096c420067a18cf5e962e15cc9c4b104728d925d87baecf83f3d312a9548a621",
+    "public/sw.js": "71b6be57bdfc6cb76a081a5ea84ead50abbab5b08aa52caea9349a8eb61e51ba",
+    "scripts/easy-ev-drafts-browser-check.mjs": "0a29192f8d949810286f15312e048fc7f72637fac88c14a7f084ff521a05496f",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "19f8c1d47a94900247a47dd53f1ac62b1ad93853398d50173684366497d76ac0",
+    "server/ev-arrival.mjs": "fb5d69fcfd4d6952f6986cdeeaf03c0aa80528871a64b357b09d2d3da7d3606e",
+    "server/ev-sessions.mjs": "5ec92d7abb9812660cbaf4fcf626b3f2617900a2fe39519d74103fa08ef495ee",
+    "shared/journey-itinerary.mjs": "6fb0e033f379edee7ff60eddd41ec984fc6ad15ec41d5a1ef4ec40d51b3f8147"
+  },
+  "apiResults": [
+    {
+      "pathname": "/api/geocode",
+      "request": null,
+      "body": {
+        "status": "ready",
+        "source": {
+          "name": "OSRM · FOSSGIS reference server",
+          "url": "https://routing.openstreetmap.de/about.html",
+          "attribution": "© OpenStreetMap contributors · OSRM · FOSSGIS",
+          "fixMapUrl": "https://www.openstreetmap.org/fixthemap"
+        },
+        "candidates": [
+          {
+            "label": "TEST ONLY — Place Bellecour, Lyon",
+            "coordinates": [
+              4.8357,
+              45.764
+            ],
+            "id": "test-only-point",
+            "source": {
+              "name": "OSRM · FOSSGIS reference server",
+              "url": "https://routing.openstreetmap.de/about.html",
+              "attribution": "© OpenStreetMap contributors · OSRM · FOSSGIS",
+              "fixMapUrl": "https://www.openstreetmap.org/fixthemap"
+            }
+          }
+        ]
+      },
+      "status": 200
+    },
+    {
+      "pathname": "/api/geocode",
+      "request": null,
+      "body": {
+        "status": "ready",
+        "source": {
+          "name": "OSRM · FOSSGIS reference server",
+          "url": "https://routing.openstreetmap.de/about.html",
+          "attribution": "© OpenStreetMap contributors · OSRM · FOSSGIS",
+          "fixMapUrl": "https://www.openstreetmap.org/fixthemap"
+        },
+        "candidates": [
+          {
+            "label": "TEST ONLY — Allées provençales, Montélimar",
+            "coordinates": [
+              4.75,
+              44.559
+            ],
+            "id": "test-only-point",
+            "source": {
+              "name": "OSRM · FOSSGIS reference server",
+              "url": "https://routing.openstreetmap.de/about.html",
+              "attribution": "© OpenStreetMap contributors · OSRM · FOSSGIS",
+              "fixMapUrl": "https://www.openstreetmap.org/fixthemap"
+            }
+          }
+        ]
+      },
+      "status": 200
+    },
+    {
+      "pathname": "/api/route",
+      "request": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        }
+      },
+      "body": {
+        "status": "ready",
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [],
+        "source": {
+          "name": "OSRM · FOSSGIS reference server",
+          "url": "https://routing.openstreetmap.de/about.html",
+          "attribution": "© OpenStreetMap contributors · OSRM · FOSSGIS",
+          "fixMapUrl": "https://www.openstreetmap.org/fixthemap"
+        },
+        "providerMode": "reference",
+        "dataMode": "provider-reference",
+        "fetchedAt": "2026-10-05T06:14:09.844Z",
+        "routes": [
+          {
+            "id": "test-only-fuel-road-1",
+            "distanceMeters": 160000,
+            "durationSeconds": 18000,
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [
+                  4.8357,
+                  45.764
+                ],
+                [
+                  4.75,
+                  44.559
+                ]
+              ]
+            },
+            "legs": [
+              {
+                "distanceMeters": 160000,
+                "durationSeconds": 18000
+              }
+            ],
+            "guidance": {
+              "status": "ready",
+              "provider": "TEST ONLY",
+              "steps": [
+                {
+                  "distanceMeters": 160000,
+                  "durationSeconds": 18000,
+                  "legIndex": 0,
+                  "stepIndex": 0,
+                  "name": "TEST ONLY road",
+                  "ref": "",
+                  "destinations": "",
+                  "geometry": {
+                    "type": "LineString",
+                    "coordinates": [
+                      [
+                        4.8357,
+                        45.764
+                      ],
+                      [
+                        4.75,
+                        44.559
+                      ]
+                    ]
+                  },
+                  "maneuver": {
+                    "type": "depart",
+                    "modifier": null,
+                    "location": [
+                      4.8357,
+                      45.764
+                    ],
+                    "bearingBefore": 180,
+                    "bearingAfter": 180,
+                    "exit": null
+                  },
+                  "lanes": []
+                },
+                {
+                  "distanceMeters": 0,
+                  "durationSeconds": 0,
+                  "legIndex": 0,
+                  "stepIndex": 1,
+                  "name": "TEST ONLY arrival",
+                  "geometry": {
+                    "type": "LineString",
+                    "coordinates": [
+                      [
+                        4.75,
+                        44.559
+                      ],
+                      [
+                        4.75,
+                        44.559
+                      ]
+                    ]
+                  },
+                  "maneuver": {
+                    "type": "arrive",
+                    "location": [
+                      4.75,
+                      44.559
+                    ]
+                  },
+                  "lanes": []
+                }
+              ]
+            }
+          }
+        ],
+        "quoteToken": "L67dt8sPda75mzLH3xZpHubA44Quar3C",
+        "quoteExpiresAt": "2026-10-05T06:29:09.844Z"
+      },
+      "status": 200
+    },
+    {
+      "pathname": "/api/trip-stops",
+      "request": {
+        "quoteToken": "L67dt8sPda75mzLH3xZpHubA44Quar3C",
+        "routeId": "test-only-fuel-road-1",
+        "maxDailyDrivingHours": 4,
+        "departureDate": "2026-10-07"
+      },
+      "body": {
+        "status": "ready",
+        "anchors": [
+          {
+            "day": 1,
+            "kind": "overnight-anchor",
+            "coordinates": [
+              4.792396842006851,
+              45.16150801057321
+            ],
+            "checkin": "2026-10-07",
+            "checkout": "2026-10-08",
+            "planningBasis": "provider-step-time",
+            "estimatedDrivingSeconds": 9000,
+            "detourStatus": "unverified",
+            "approximate": true,
+            "anchorToken": "nnc15oxhQLsLYjCfeIqNJhT5h3_sh8of",
+            "anchorExpiresAt": "2026-10-05T06:29:09.844Z"
+          },
+          {
+            "day": 2,
+            "kind": "destination",
+            "coordinates": [
+              4.75,
+              44.559
+            ],
+            "checkin": "2026-10-08",
+            "checkout": "2026-10-09",
+            "planningBasis": "provider-step-time",
+            "estimatedDrivingSeconds": 9000,
+            "detourStatus": "unverified",
+            "approximate": true,
+            "anchorToken": "XJgyd6pNsO7F3MZaOrsPgUVaAXAyZVzc",
+            "anchorExpiresAt": "2026-10-05T06:29:09.844Z"
+          }
+        ],
+        "disclosure": "Approximate areas balanced by reported step driving time. Within-step times are interpolated; traffic, hotel detours, rest stops and arrival hours are not verified."
+      },
+      "status": 200
+    },
+    {
+      "pathname": "/api/planning-operations",
+      "request": {
+        "root": {
+          "quoteToken": "L67dt8sPda75mzLH3xZpHubA44Quar3C",
+          "routeId": "test-only-fuel-road-1"
+        },
+        "binding": {
+          "settings": {
+            "routeId": "paris-barcelona",
+            "origin": "Paris",
+            "destination": "Barcelona",
+            "departureDate": "2026-10-07",
+            "dataMode": "demo",
+            "party": {
+              "adults": 2,
+              "children": 0,
+              "rooms": 1
+            },
+            "vehicle": {
+              "kind": "petrol",
+              "consumptionPer100": 6.5,
+              "fuelPriceCentsPerUnit": 190,
+              "startingEnergyPercent": 80
+            },
+            "preferences": {
+              "totalBudgetCents": 50000,
+              "maxDailyDrivingHours": 4,
+              "maxContinuousDrivingMinutes": 150,
+              "overnightBudgetCents": 14000,
+              "foodPreferences": [],
+              "requiredAmenities": [],
+              "requireEvCharging": false
+            },
+            "selectedStays": []
+          },
+          "schedule": {
+            "version": 1,
+            "timeZone": "Europe/Paris",
+            "departureTime": "08:00",
+            "stops": []
+          },
+          "energyDraft": {
+            "capacity": "25",
+            "initial": "12",
+            "reserve": "1",
+            "consumption": "6",
+            "minimum": "5",
+            "timeValue": "10",
+            "maxExtra": "",
+            "inventoryPrice": "",
+            "mode": "equal-inventory",
+            "joint": true,
+            "priorContinuous": "0",
+            "priorDaily": "0",
+            "minimumBreak": "15",
+            "minimumOvernight": "480",
+            "destinationWindow": {
+              "required": false,
+              "earliest": "",
+              "latest": "",
+              "allowWait": false,
+              "open": false
+            },
+            "stops": []
+          },
+          "mealsPolicy": {
+            "version": 1,
+            "minimumMinutes": 30,
+            "lunch": {
+              "mode": "suggest",
+              "start": "12:00",
+              "end": "14:00"
+            },
+            "dinner": {
+              "mode": "packed",
+              "start": "19:00",
+              "end": "21:00"
+            }
+          },
+          "guestNationality": "FR",
+          "childAges": [],
+          "nightDepartures": [
+            {
+              "anchorToken": "nnc15oxhQLsLYjCfeIqNJhT5h3_sh8of",
+              "nextDepartureTime": "08:00"
+            }
+          ],
+          "options": {
+            "tripMeals": {
+              "version": 1,
+              "meals": []
+            },
+            "generate": true,
+            "stays": true,
+            "energy": true,
+            "meals": true,
+            "fuelPlan": true,
+            "evPlan": false,
+            "fuelGrade": "E10",
+            "chargingFilters": {
+              "connector": "any",
+              "minPowerKw": 0
+            },
+            "fuelDeclaration": {
+              "fuelGrade": "E10",
+              "compatible": true,
+              "serviceMinutes": 5,
+              "breakMinutes": 30,
+              "extraCost": "0"
+            },
+            "evDeclaration": null,
+            "nightDeclarations": [
+              {
+                "anchorToken": "nnc15oxhQLsLYjCfeIqNJhT5h3_sh8of",
+                "activityMinutes": 30,
+                "restMinutes": 480,
+                "extraCost": "0"
+              }
+            ]
+          },
+          "originalStops": []
+        },
+        "version": 2,
+        "attemptId": "J4ZIpGYoqjUtdYyV5CVig7AKm9vuAiLa"
+      },
+      "body": {
+        "token": "RopcqKlfIgg0NzX351m9Bm4tRThbctWI",
+        "remainingMs": 89999,
+        "expiresAt": "2026-10-05T06:15:40.717Z",
+        "limits": {
+          "restaurants": 12,
+          "hotels": 6,
+          "tolls": 24,
+          "ev": 9,
+          "routing": 15,
+          "fuel": 3,
+          "charging": 4,
+          "geocoding": 8,
+          "catalog": 1
+        }
+      },
+      "status": 200
+    },
+    {
+      "pathname": "/api/hotels/search",
+      "request": {
+        "anchorToken": "nnc15oxhQLsLYjCfeIqNJhT5h3_sh8of",
+        "checkin": "2026-10-07",
+        "checkout": "2026-10-08",
+        "adults": 2,
+        "rooms": 1,
+        "children": [],
+        "guestNationality": "FR"
+      },
+      "body": {
+        "coordinates": [
+          4.792396842006851,
+          45.16150801057321
+        ],
+        "radiusKm": 10,
+        "checkin": "2026-10-07",
+        "checkout": "2026-10-08",
+        "nights": 1,
+        "currency": "EUR",
+        "guestNationality": "FR",
+        "occupancies": [
+          {
+            "adults": 2,
+            "children": []
+          }
+        ],
+        "status": "ready",
+        "environment": "production",
+        "sandbox": false,
+        "fetchedAt": "2026-10-05T06:14:10.753Z",
+        "sourceUrl": "https://docs.liteapi.travel/reference/post_hotels-rates",
+        "recommendation": null,
+        "truncated": false,
+        "hotels": [
+          {
+            "id": "test-only-joint-night-0-hotel-0",
+            "name": "TEST ONLY — Night 1 Garden",
+            "address": "TEST ONLY — 10 overnight avenue, area 1",
+            "coordinates": [
+              4.86,
+              45.3
+            ],
+            "phone": "+33123456780",
+            "sourceUrl": "https://docs.liteapi.travel/reference/get_data-hotel",
+            "sandbox": false,
+            "photos": [],
+            "offers": [
+              {
+                "id": "test-only-joint-offer-0-0",
+                "roomName": "TEST ONLY — Family room",
+                "checkin": "2026-10-07",
+                "checkout": "2026-10-08",
+                "nights": 1,
+                "occupancies": [
+                  {
+                    "adults": 2,
+                    "children": []
+                  }
+                ],
+                "occupancyConfirmed": true,
+                "sandbox": false,
+                "refundableTag": "RFN",
+                "cancellationPolicies": [],
+                "price": {
+                  "complete": true,
+                  "status": "complete-provider-quote",
+                  "currency": "EUR",
+                  "basis": "whole-stay-all-requested-rooms",
+                  "totalCents": 10000,
+                  "retailTotalCents": 10000,
+                  "publicPriceCents": 10000,
+                  "providerPublicSubtotalCents": 10000,
+                  "excludedTaxesAndFeesCents": 0,
+                  "taxesAndFees": []
+                }
+              }
+            ]
+          },
+          {
+            "id": "test-only-joint-night-0-hotel-1",
+            "name": "TEST ONLY — Night 1 Riverside",
+            "address": "TEST ONLY — 11 overnight avenue, area 1",
+            "coordinates": [
+              4.862,
+              45.3
+            ],
+            "phone": "+33123456781",
+            "sourceUrl": "https://docs.liteapi.travel/reference/get_data-hotel",
+            "sandbox": false,
+            "photos": [],
+            "offers": [
+              {
+                "id": "test-only-joint-offer-0-1",
+                "roomName": "TEST ONLY — Family room",
+                "checkin": "2026-10-07",
+                "checkout": "2026-10-08",
+                "nights": 1,
+                "occupancies": [
+                  {
+                    "adults": 2,
+                    "children": []
+                  }
+                ],
+                "occupancyConfirmed": true,
+                "sandbox": false,
+                "refundableTag": "RFN",
+                "cancellationPolicies": [],
+                "price": {
+                  "complete": true,
+                  "status": "complete-provider-quote",
+                  "currency": "EUR",
+                  "basis": "whole-stay-all-requested-rooms",
+                  "totalCents": 13000,
+                  "retailTotalCents": 13000,
+                  "publicPriceCents": 13000,
+                  "providerPublicSubtotalCents": 13000,
+                  "excludedTaxesAndFeesCents": 0,
+                  "taxesAndFees": []
+                }
+              }
+            ]
+          }
+        ],
+        "quoteToken": "KiS_hu-WoYLfFuMQz3_9wmVK4TfRZ_gg",
+        "quoteExpiresAt": "2026-10-05T06:24:10.753Z",
+        "detailToken": "rg_9WdWukhf9URMJD3GcoK-mu_vOwY18",
+        "detailExpiresAt": "2026-10-05T06:24:10.753Z",
+        "roadExpiresAt": "2026-10-05T06:29:09.844Z",
+        "detourStatus": "unverified"
+      },
+      "status": 200
+    },
+    {
+      "pathname": "/api/fuel-corridor",
+      "request": {
+        "quoteToken": "L67dt8sPda75mzLH3xZpHubA44Quar3C",
+        "routeId": "test-only-fuel-road-1",
+        "fuel": "E10"
+      },
+      "body": {
+        "searchMode": "corridor",
+        "scope": "sampled-road-areas",
+        "sortScope": "route-progress",
+        "coverageComplete": false,
+        "sourceUrl": "https://www.prix-carburants.gouv.fr/rubrique/opendata/",
+        "reportedPricesOnly": true,
+        "routeId": "test-only-fuel-road-1",
+        "fuel": "E10",
+        "routeReachability": "unknown",
+        "stationAccess": "unverified",
+        "maxStations": 20,
+        "stations": [
+          {
+            "id": "test-only-fuel-garden",
+            "address": "TEST ONLY — Garden refill avenue",
+            "city": "TEST ONLY fixture town",
+            "postalCode": "26000",
+            "coordinates": {
+              "lon": 4.813,
+              "lat": 45.46
+            },
+            "fuel": "E10",
+            "priceMilliEurosPerLitre": 1703,
+            "pricePerLitre": 1.703,
+            "observedAt": "2026-10-05T06:14:08.752Z",
+            "fetchedAt": "2026-10-05T06:14:10.803Z",
+            "freshness": "reported-within-24h",
+            "stockStatus": "unknown",
+            "sourceUrl": "https://www.prix-carburants.gouv.fr/rubrique/opendata/",
+            "distanceFromRouteMeters": 57,
+            "distanceAlongRouteMeters": 33849,
+            "routeReachability": "unknown",
+            "stationAccess": "unverified"
+          },
+          {
+            "id": "test-only-fuel-hill",
+            "address": "TEST ONLY — Hill refill avenue",
+            "city": "TEST ONLY fixture town",
+            "postalCode": "26000",
+            "coordinates": {
+              "lon": 4.813,
+              "lat": 45.451
+            },
+            "fuel": "E10",
+            "priceMilliEurosPerLitre": 1681,
+            "pricePerLitre": 1.681,
+            "observedAt": "2026-10-05T06:14:08.752Z",
+            "fetchedAt": "2026-10-05T06:14:10.803Z",
+            "freshness": "reported-within-24h",
+            "stockStatus": "unknown",
+            "sourceUrl": "https://www.prix-carburants.gouv.fr/rubrique/opendata/",
+            "distanceFromRouteMeters": 7,
+            "distanceAlongRouteMeters": 34849,
+            "routeReachability": "unknown",
+            "stationAccess": "unverified"
+          },
+          {
+            "id": "test-only-fuel-river",
+            "address": "TEST ONLY — River refill avenue",
+            "city": "TEST ONLY fixture town",
+            "postalCode": "26000",
+            "coordinates": {
+              "lon": 4.813,
+              "lat": 45.44
+            },
+            "fuel": "E10",
+            "priceMilliEurosPerLitre": 1649,
+            "pricePerLitre": 1.649,
+            "observedAt": "2026-10-05T06:14:08.752Z",
+            "fetchedAt": "2026-10-05T06:14:10.803Z",
+            "freshness": "reported-within-24h",
+            "stockStatus": "unknown",
+            "sourceUrl": "https://www.prix-carburants.gouv.fr/rubrique/opendata/",
+            "distanceFromRouteMeters": 55,
+            "distanceAlongRouteMeters": 36070,
+            "routeReachability": "unknown",
+            "stationAccess": "unverified"
+          }
+        ],
+        "queryCount": 3,
+        "sampledAreas": [
+          {
+            "progress": 0.25,
+            "radiusKm": 10,
+            "status": "ready",
+            "fetchedAt": "2026-10-05T06:14:10.803Z",
+            "totalReportedMatches": null,
+            "truncated": false
+          },
+          {
+            "progress": 0.5,
+            "radiusKm": 10,
+            "status": "ready",
+            "fetchedAt": "2026-10-05T06:14:10.804Z",
+            "totalReportedMatches": null,
+            "truncated": false
+          },
+          {
+            "progress": 0.75,
+            "radiusKm": 10,
+            "status": "ready",
+            "fetchedAt": "2026-10-05T06:14:10.804Z",
+            "totalReportedMatches": null,
+            "truncated": false
+          }
+        ],
+        "fetchedAt": "2026-10-05T06:14:10.803Z",
+        "truncated": false,
+        "disclosure": "Three sampled road areas at most. Approximate distance to the road only; coverage, legal station access, arrival stock, opening and whole-trip savings are unverified.",
+        "status": "ready",
+        "fuelToken": "Qow9yw5WDQe7gnc9Uwf0LvN5pQXi2WpQ",
+        "fuelExpiresAt": "2026-10-05T06:24:10.803Z",
+        "eligibleStationIds": [
+          "test-only-fuel-garden",
+          "test-only-fuel-hill",
+          "test-only-fuel-river"
+        ]
+      },
+      "status": 200
+    },
+    {
+      "pathname": "/api/route",
+      "request": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Night 1 Garden",
+            "coordinates": [
+              4.86,
+              45.3
+            ]
+          }
+        ]
+      },
+      "body": {
+        "status": "ready",
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Night 1 Garden",
+            "coordinates": [
+              4.86,
+              45.3
+            ]
+          }
+        ],
+        "source": {
+          "name": "OSRM · FOSSGIS reference server",
+          "url": "https://routing.openstreetmap.de/about.html",
+          "attribution": "© OpenStreetMap contributors · OSRM · FOSSGIS",
+          "fixMapUrl": "https://www.openstreetmap.org/fixthemap"
+        },
+        "providerMode": "reference",
+        "dataMode": "provider-reference",
+        "fetchedAt": "2026-10-05T06:14:11.013Z",
+        "routes": [
+          {
+            "id": "test-only-fuel-road-2",
+            "distanceMeters": 160000,
+            "durationSeconds": 18000,
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [
+                  4.8357,
+                  45.764
+                ],
+                [
+                  4.86,
+                  45.3
+                ],
+                [
+                  4.75,
+                  44.559
+                ]
+              ]
+            },
+            "legs": [
+              {
+                "distanceMeters": 61427,
+                "durationSeconds": 9000
+              },
+              {
+                "distanceMeters": 98573,
+                "durationSeconds": 9000
+              }
+            ],
+            "guidance": {
+              "status": "ready",
+              "provider": "TEST ONLY",
+              "steps": [
+                {
+                  "distanceMeters": 61427,
+                  "durationSeconds": 9000,
+                  "legIndex": 0,
+                  "stepIndex": 0,
+                  "name": "TEST ONLY road",
+                  "ref": "",
+                  "destinations": "",
+                  "geometry": {
+                    "type": "LineString",
+                    "coordinates": [
+                      [
+                        4.8357,
+                        45.764
+                      ],
+                      [
+                        4.86,
+                        45.3
+                      ]
+                    ]
+                  },
+                  "maneuver": {
+                    "type": "depart",
+                    "modifier": null,
+                    "location": [
+                      4.8357,
+                      45.764
+                    ],
+                    "bearingBefore": 180,
+                    "bearingAfter": 180,
+                    "exit": null
+                  },
+                  "lanes": []
+                },
+                {
+                  "distanceMeters": 0,
+                  "durationSeconds": 0,
+                  "legIndex": 0,
+                  "stepIndex": 1,
+                  "name": "TEST ONLY arrival",
+                  "geometry": {
+                    "type": "LineString",
+                    "coordinates": [
+                      [
+                        4.86,
+                        45.3
+                      ],
+                      [
+                        4.86,
+                        45.3
+                      ]
+                    ]
+                  },
+                  "maneuver": {
+                    "type": "arrive",
+                    "location": [
+                      4.86,
+                      45.3
+                    ]
+                  },
+                  "lanes": []
+                },
+                {
+                  "distanceMeters": 98573,
+                  "durationSeconds": 9000,
+                  "legIndex": 1,
+                  "stepIndex": 0,
+                  "name": "TEST ONLY road",
+                  "ref": "",
+                  "destinations": "",
+                  "geometry": {
+                    "type": "LineString",
+                    "coordinates": [
+                      [
+                        4.86,
+                        45.3
+                      ],
+                      [
+                        4.75,
+                        44.559
+                      ]
+                    ]
+                  },
+                  "maneuver": {
+                    "type": "depart",
+                    "modifier": null,
+                    "location": [
+                      4.86,
+                      45.3
+                    ],
+                    "bearingBefore": 180,
+                    "bearingAfter": 180,
+                    "exit": null
+                  },
+                  "lanes": []
+                },
+                {
+                  "distanceMeters": 0,
+                  "durationSeconds": 0,
+                  "legIndex": 1,
+                  "stepIndex": 1,
+                  "name": "TEST ONLY arrival",
+                  "geometry": {
+                    "type": "LineString",
+                    "coordinates": [
+                      [
+                        4.75,
+                        44.559
+                      ],
+                      [
+                        4.75,
+                        44.559
+                      ]
+                    ]
+                  },
+                  "maneuver": {
+                    "type": "arrive",
+                    "location": [
+                      4.75,
+                      44.559
+                    ]
+                  },
+                  "lanes": []
+                }
+              ]
+            }
+          }
+        ],
+        "quoteToken": "XwPfZlyyfUQLCOKIOn88qQwi2soRvBL_",
+        "quoteExpiresAt": "2026-10-05T06:29:09.844Z"
+      },
+      "status": 200
+    },
+    {
+      "pathname": "/api/route",
+      "request": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Night 1 Riverside",
+            "coordinates": [
+              4.862,
+              45.3
+            ]
+          }
+        ]
+      },
+      "body": {
+        "status": "ready",
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Night 1 Riverside",
+            "coordinates": [
+              4.862,
+              45.3
+            ]
+          }
+        ],
+        "source": {
+          "name": "OSRM · FOSSGIS reference server",
+          "url": "https://routing.openstreetmap.de/about.html",
+          "attribution": "© OpenStreetMap contributors · OSRM · FOSSGIS",
+          "fixMapUrl": "https://www.openstreetmap.org/fixthemap"
+        },
+        "providerMode": "reference",
+        "dataMode": "provider-reference",
+        "fetchedAt": "2026-10-05T06:14:12.065Z",
+        "routes": [
+          {
+            "id": "test-only-fuel-road-3",
+            "distanceMeters": 160000,
+            "durationSeconds": 18000,
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [
+                  4.8357,
+                  45.764
+                ],
+                [
+                  4.862,
+                  45.3
+                ],
+                [
+                  4.75,
+                  44.559
+                ]
+              ]
+            },
+            "legs": [
+              {
+                "distanceMeters": 61424,
+                "durationSeconds": 9000
+              },
+              {
+                "distanceMeters": 98576,
+                "durationSeconds": 9000
+              }
+            ],
+            "guidance": {
+              "status": "ready",
+              "provider": "TEST ONLY",
+              "steps": [
+                {
+                  "distanceMeters": 61424,
+                  "durationSeconds": 9000,
+                  "legIndex": 0,
+                  "stepIndex": 0,
+                  "name": "TEST ONLY road",
+                  "ref": "",
+                  "destinations": "",
+                  "geometry": {
+                    "type": "LineString",
+                    "coordinates": [
+                      [
+                        4.8357,
+                        45.764
+                      ],
+                      [
+                        4.862,
+                        45.3
+                      ]
+                    ]
+                  },
+                  "maneuver": {
+                    "type": "depart",
+                    "modifier": null,
+                    "location": [
+                      4.8357,
+                      45.764
+                    ],
+                    "bearingBefore": 180,
+                    "bearingAfter": 180,
+                    "exit": null
+                  },
+                  "lanes": []
+                },
+                {
+                  "distanceMeters": 0,
+                  "durationSeconds": 0,
+                  "legIndex": 0,
+                  "stepIndex": 1,
+                  "name": "TEST ONLY arrival",
+                  "geometry": {
+                    "type": "LineString",
+                    "coordinates": [
+                      [
+                        4.862,
+                        45.3
+                      ],
+                      [
+                        4.862,
+                        45.3
+                      ]
+                    ]
+                  },
+                  "maneuver": {
+                    "type": "arrive",
+                    "location": [
+                      4.862,
+                      45.3
+                    ]
+                  },
+                  "lanes": []
+                },
+                {
+                  "distanceMeters": 98576,
+                  "durationSeconds": 9000,
+                  "legIndex": 1,
+                  "stepIndex": 0,
+                  "name": "TEST ONLY road",
+                  "ref": "",
+                  "destinations": "",
+                  "geometry": {
+                    "type": "LineString",
+                    "coordinates": [
+                      [
+                        4.862,
+                        45.3
+                      ],
+                      [
+                        4.75,
+                        44.559
+                      ]
+                    ]
+                  },
+                  "maneuver": {
+                    "type": "depart",
+                    "modifier": null,
+                    "location": [
+                      4.862,
+                      45.3
+                    ],
+                    "bearingBefore": 180,
+                    "bearingAfter": 180,
+                    "exit": null
+                  },
+                  "lanes": []
+                },
+                {
+                  "distanceMeters": 0,
+                  "durationSeconds": 0,
+                  "legIndex": 1,
+                  "stepIndex": 1,
+                  "name": "TEST ONLY arrival",
+                  "geometry": {
+                    "type": "LineString",
+                    "coordinates": [
+                      [
+                        4.75,
+                        44.559
+                      ],
+                      [
+                        4.75,
+                        44.559
+                      ]
+                    ]
+                  },
+                  "maneuver": {
+                    "type": "arrive",
+                    "location": [
+                      4.75,
+                      44.559
+                    ]
+                  },
+                  "lanes": []
+                }
+              ]
+            }
+          }
+        ],
+        "quoteToken": "bosQolKuwP29kHvjFn98KxzuGwNLSLON",
+        "quoteExpiresAt": "2026-10-05T06:29:09.844Z"
+      },
+      "status": 200
+    },
+    {
+      "pathname": "/api/route",
+      "request": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Garden refill avenue, TEST ONLY fixture town",
+            "coordinates": [
+              4.813,
+              45.46
+            ]
+          },
+          {
+            "label": "TEST ONLY — Night 1 Riverside",
+            "coordinates": [
+              4.862,
+              45.3
+            ]
+          }
+        ]
+      },
+      "body": {
+        "status": "ready",
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Garden refill avenue, TEST ONLY fixture town",
+            "coordinates": [
+              4.813,
+              45.46
+            ]
+          },
+          {
+            "label": "TEST ONLY — Night 1 Riverside",
+            "coordinates": [
+              4.862,
+              45.3
+            ]
+          }
+        ],
+        "source": {
+          "name": "OSRM · FOSSGIS reference server",
+          "url": "https://routing.openstreetmap.de/about.html",
+          "attribution": "© OpenStreetMap contributors · OSRM · FOSSGIS",
+          "fixMapUrl": "https://www.openstreetmap.org/fixthemap"
+        },
+        "providerMode": "reference",
+        "dataMode": "provider-reference",
+        "fetchedAt": "2026-10-05T06:14:13.115Z",
+        "routes": [
+          {
+            "id": "test-only-fuel-road-4",
+            "distanceMeters": 170000,
+            "durationSeconds": 18000,
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [
+                  4.8357,
+                  45.764
+                ],
+                [
+                  4.813,
+                  45.46
+                ],
+                [
+                  4.862,
+                  45.3
+                ],
+                [
+                  4.75,
+                  44.559
+                ]
+              ]
+            },
+            "legs": [
+              {
+                "distanceMeters": 42652,
+                "durationSeconds": 6000
+              },
+              {
+                "distanceMeters": 22930,
+                "durationSeconds": 6000
+              },
+              {
+                "distanceMeters": 104418,
+                "durationSeconds": 6000
+              }
+            ],
+            "guidance": {
+              "status": "ready",
+              "provider": "TEST ONLY",
+              "steps": [
+                {
+                  "distanceMeters": 42652,
+                  "durationSeconds": 6000,
+                  "legIndex": 0,
+                  "stepIndex": 0,
+                  "name": "TEST ONLY road",
+                  "ref": "",
+                  "destinations": "",
+                  "geometry": {
+                    "type": "LineString",
+                    "coordinates": [
+                      [
+                        4.8357,
+                        45.764
+                      ],
+                      [
+                        4.813,
+                        45.46
+                      ]
+                    ]
+                  },
+                  "maneuver": {
+                    "type": "depart",
+                    "modifier": null,
+                    "location": [
+                      4.8357,
+                      45.764
+                    ],
+                    "bearingBefore": 180,
+                    "bearingAfter": 180,
+                    "exit": null
+                  },
+                  "lanes": []
+                },
+                {
+                  "distanceMeters": 0,
+                  "durationSeconds": 0,
+                  "legIndex": 0,
+                  "stepIndex": 1,
+                  "name": "TEST ONLY arrival",
+                  "geometry": {
+                    "type": "LineString",
+                    "coordinates": [
+                      [
+                        4.813,
+                        45.46
+                      ],
+                      [
+                        4.813,
+                        45.46
+                      ]
+                    ]
+                  },
+                  "maneuver": {
+                    "type": "arrive",
+                    "location": [
+                      4.813,
+                      45.46
+                    ]
+                  },
+                  "lanes": []
+                },
+                {
+                  "distanceMeters": 22930,
+                  "durationSeconds": 6000,
+                  "legIndex": 1,
+                  "stepIndex": 0,
+                  "name": "TEST ONLY road",
+                  "ref": "",
+                  "destinations": "",
+                  "geometry": {
+                    "type": "LineString",
+                    "coordinates": [
+                      [
+                        4.813,
+                        45.46
+                      ],
+                      [
+                        4.862,
+                        45.3
+                      ]
+                    ]
+                  },
+                  "maneuver": {
+                    "type": "depart",
+                    "modifier": null,
+                    "location": [
+                      4.813,
+                      45.46
+                    ],
+                    "bearingBefore": 180,
+                    "bearingAfter": 180,
+                    "exit": null
+                  },
+                  "lanes": []
+                },
+                {
+                  "distanceMeters": 0,
+                  "durationSeconds": 0,
+                  "legIndex": 1,
+                  "stepIndex": 1,
+                  "name": "TEST ONLY arrival",
+                  "geometry": {
+                    "type": "LineString",
+                    "coordinates": [
+                      [
+                        4.862,
+                        45.3
+                      ],
+                      [
+                        4.862,
+                        45.3
+                      ]
+                    ]
+                  },
+                  "maneuver": {
+                    "type": "arrive",
+                    "location": [
+                      4.862,
+                      45.3
+                    ]
+                  },
+                  "lanes": []
+                },
+                {
+                  "distanceMeters": 104418,
+                  "durationSeconds": 6000,
+                  "legIndex": 2,
+                  "stepIndex": 0,
+                  "name": "TEST ONLY road",
+                  "ref": "",
+                  "destinations": "",
+                  "geometry": {
+                    "type": "LineString",
+                    "coordinates": [
+                      [
+                        4.862,
+                        45.3
+                      ],
+                      [
+                        4.75,
+                        44.559
+                      ]
+                    ]
+                  },
+                  "maneuver": {
+                    "type": "depart",
+                    "modifier": null,
+                    "location": [
+                      4.862,
+                      45.3
+                    ],
+                    "bearingBefore": 180,
+                    "bearingAfter": 180,
+                    "exit": null
+                  },
+                  "lanes": []
+                },
+                {
+                  "distanceMeters": 0,
+                  "durationSeconds": 0,
+                  "legIndex": 2,
+                  "stepIndex": 1,
+                  "name": "TEST ONLY arrival",
+                  "geometry": {
+                    "type": "LineString",
+                    "coordinates": [
+                      [
+                        4.75,
+                        44.559
+                      ],
+                      [
+                        4.75,
+                        44.559
+                      ]
+                    ]
+                  },
+                  "maneuver": {
+                    "type": "arrive",
+                    "location": [
+                      4.75,
+                      44.559
+                    ]
+                  },
+                  "lanes": []
+                }
+              ]
+            }
+          }
+        ],
+        "quoteToken": "VAADBaC9TM6ZmnUz5Je_zsqAybrwBxAJ",
+        "quoteExpiresAt": "2026-10-05T06:29:09.844Z"
+      },
+      "status": 200
+    },
+    {
+      "pathname": "/api/route",
+      "request": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Hill refill avenue, TEST ONLY fixture town",
+            "coordinates": [
+              4.813,
+              45.451
+            ]
+          },
+          {
+            "label": "TEST ONLY — Night 1 Riverside",
+            "coordinates": [
+              4.862,
+              45.3
+            ]
+          }
+        ]
+      },
+      "body": {
+        "status": "ready",
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Hill refill avenue, TEST ONLY fixture town",
+            "coordinates": [
+              4.813,
+              45.451
+            ]
+          },
+          {
+            "label": "TEST ONLY — Night 1 Riverside",
+            "coordinates": [
+              4.862,
+              45.3
+            ]
+          }
+        ],
+        "source": {
+          "name": "OSRM · FOSSGIS reference server",
+          "url": "https://routing.openstreetmap.de/about.html",
+          "attribution": "© OpenStreetMap contributors · OSRM · FOSSGIS",
+          "fixMapUrl": "https://www.openstreetmap.org/fixthemap"
+        },
+        "providerMode": "reference",
+        "dataMode": "provider-reference",
+        "fetchedAt": "2026-10-05T06:14:14.148Z",
+        "routes": [
+          {
+            "id": "test-only-fuel-road-5",
+            "distanceMeters": 170000,
+            "durationSeconds": 18000,
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [
+                  4.8357,
+                  45.764
+                ],
+                [
+                  4.813,
+                  45.451
+                ],
+                [
+                  4.862,
+                  45.3
+                ],
+                [
+                  4.75,
+                  44.559
+                ]
+              ]
+            },
+            "legs": [
+              {
+                "distanceMeters": 43904,
+                "durationSeconds": 6000
+              },
+              {
+                "distanceMeters": 21696,
+                "durationSeconds": 6000
+              },
+              {
+                "distanceMeters": 104400,
+                "durationSeconds": 6000
+              }
+            ],
+            "guidance": {
+              "status": "ready",
+              "provider": "TEST ONLY",
+              "steps": [
+                {
+                  "distanceMeters": 43904,
+                  "durationSeconds": 6000,
+                  "legIndex": 0,
+                  "stepIndex": 0,
+                  "name": "TEST ONLY road",
+                  "ref": "",
+                  "destinations": "",
+                  "geometry": {
+                    "type": "LineString",
+                    "coordinates": [
+                      [
+                        4.8357,
+                        45.764
+                      ],
+                      [
+                        4.813,
+                        45.451
+                      ]
+                    ]
+                  },
+                  "maneuver": {
+                    "type": "depart",
+                    "modifier": null,
+                    "location": [
+                      4.8357,
+                      45.764
+                    ],
+                    "bearingBefore": 180,
+                    "bearingAfter": 180,
+                    "exit": null
+                  },
+                  "lanes": []
+                },
+                {
+                  "distanceMeters": 0,
+                  "durationSeconds": 0,
+                  "legIndex": 0,
+                  "stepIndex": 1,
+                  "name": "TEST ONLY arrival",
+                  "geometry": {
+                    "type": "LineString",
+                    "coordinates": [
+                      [
+                        4.813,
+                        45.451
+                      ],
+                      [
+                        4.813,
+                        45.451
+                      ]
+                    ]
+                  },
+                  "maneuver": {
+                    "type": "arrive",
+                    "location": [
+                      4.813,
+                      45.451
+                    ]
+                  },
+                  "lanes": []
+                },
+                {
+                  "distanceMeters": 21696,
+                  "durationSeconds": 6000,
+                  "legIndex": 1,
+                  "stepIndex": 0,
+                  "name": "TEST ONLY road",
+                  "ref": "",
+                  "destinations": "",
+                  "geometry": {
+                    "type": "LineString",
+                    "coordinates": [
+                      [
+                        4.813,
+                        45.451
+                      ],
+                      [
+                        4.862,
+                        45.3
+                      ]
+                    ]
+                  },
+                  "maneuver": {
+                    "type": "depart",
+                    "modifier": null,
+                    "location": [
+                      4.813,
+                      45.451
+                    ],
+                    "bearingBefore": 180,
+                    "bearingAfter": 180,
+                    "exit": null
+                  },
+                  "lanes": []
+                },
+                {
+                  "distanceMeters": 0,
+                  "durationSeconds": 0,
+                  "legIndex": 1,
+                  "stepIndex": 1,
+                  "name": "TEST ONLY arrival",
+                  "geometry": {
+                    "type": "LineString",
+                    "coordinates": [
+                      [
+                        4.862,
+                        45.3
+                      ],
+                      [
+                        4.862,
+                        45.3
+                      ]
+                    ]
+                  },
+                  "maneuver": {
+                    "type": "arrive",
+                    "location": [
+                      4.862,
+                      45.3
+                    ]
+                  },
+                  "lanes": []
+                },
+                {
+                  "distanceMeters": 104400,
+                  "durationSeconds": 6000,
+                  "legIndex": 2,
+                  "stepIndex": 0,
+                  "name": "TEST ONLY road",
+                  "ref": "",
+                  "destinations": "",
+                  "geometry": {
+                    "type": "LineString",
+                    "coordinates": [
+                      [
+                        4.862,
+                        45.3
+                      ],
+                      [
+                        4.75,
+                        44.559
+                      ]
+                    ]
+                  },
+                  "maneuver": {
+                    "type": "depart",
+                    "modifier": null,
+                    "location": [
+                      4.862,
+                      45.3
+                    ],
+                    "bearingBefore": 180,
+                    "bearingAfter": 180,
+                    "exit": null
+                  },
+                  "lanes": []
+                },
+                {
+                  "distanceMeters": 0,
+                  "durationSeconds": 0,
+                  "legIndex": 2,
+                  "stepIndex": 1,
+                  "name": "TEST ONLY arrival",
+                  "geometry": {
+                    "type": "LineString",
+                    "coordinates": [
+                      [
+                        4.75,
+                        44.559
+                      ],
+                      [
+                        4.75,
+                        44.559
+                      ]
+                    ]
+                  },
+                  "maneuver": {
+                    "type": "arrive",
+                    "location": [
+                      4.75,
+                      44.559
+                    ]
+                  },
+                  "lanes": []
+                }
+              ]
+            }
+          }
+        ],
+        "quoteToken": "RGMkRFTU1iOv5b2XSf_fexGKR3g31w7-",
+        "quoteExpiresAt": "2026-10-05T06:29:09.844Z"
+      },
+      "status": 200
+    },
+    {
+      "pathname": "/api/fuel-purchase-plan",
+      "request": {
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-8ef6005d-0f25-451f-a581-59fc2e7a5973",
+            "offerId": "reported-fill",
+            "fuelToken": "Qow9yw5WDQe7gnc9Uwf0LvN5pQXi2WpQ",
+            "stationId": "test-only-fuel-garden",
+            "fuel": "E10",
+            "compatible": true,
+            "extraCostCents": 0
+          }
+        ],
+        "quoteToken": "VAADBaC9TM6ZmnUz5Je_zsqAybrwBxAJ",
+        "routeIds": [
+          "test-only-fuel-road-4"
+        ],
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 25000,
+          "initialMilliUnits": 12000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "stops": [
+          {
+            "id": "fuel-journey-8ef6005d-0f25-451f-a581-59fc2e7a5973",
+            "point": {
+              "label": "TEST ONLY — Garden refill avenue, TEST ONLY fixture town",
+              "coordinates": [
+                4.813,
+                45.46
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": true,
+            "energyOffers": [
+              {
+                "id": "reported-fill",
+                "purchaseMilliUnits": 1,
+                "fromMilliUnits": null,
+                "durationSeconds": 300,
+                "costCents": null,
+                "unknownComponents": []
+              }
+            ]
+          },
+          {
+            "id": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+            "point": {
+              "label": "TEST ONLY — Night 1 Riverside",
+              "coordinates": [
+                4.862,
+                45.3
+              ]
+            },
+            "elapsedSeconds": 1800,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": 0
+              }
+            ],
+            "energyRequired": false,
+            "energyOffers": []
+          }
+        ],
+        "terminal": {
+          "minimumMilliUnits": 5000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "ranking": {
+          "valueOfTimeCentsPerHour": 1000,
+          "maxExtraSeconds": null,
+          "maxCashCostCents": 50000
+        }
+      },
+      "body": {
+        "status": "ready",
+        "pricingScope": "selected-one-stop-reported-pump-estimate",
+        "quoteToken": "VAADBaC9TM6ZmnUz5Je_zsqAybrwBxAJ",
+        "routeId": "test-only-fuel-road-4",
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 25000,
+          "initialMilliUnits": 12000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "terminal": {
+          "minimumMilliUnits": 5000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "quoteExpiresAt": "2026-10-05T06:24:10.803Z",
+        "assessedAt": "2026-10-05T06:14:14.621Z",
+        "purchases": [
+          {
+            "stopId": "fuel-journey-8ef6005d-0f25-451f-a581-59fc2e7a5973",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-garden",
+            "fuel": "E10",
+            "purchaseMilliUnits": 3202,
+            "pumpCostCents": 545
+          }
+        ],
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-8ef6005d-0f25-451f-a581-59fc2e7a5973",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-garden",
+            "fuel": "E10",
+            "status": "estimated",
+            "priceMilliEurosPerLitre": 1703,
+            "purchaseMilliUnits": 3202,
+            "pumpCostCents": 545,
+            "extraCostCents": 0,
+            "costCents": 545,
+            "unknownComponents": [],
+            "reason": null,
+            "observedAt": "2026-10-05T06:14:08.752Z",
+            "fetchedAt": "2026-10-05T06:14:10.803Z",
+            "quoteExpiresAt": "2026-10-05T06:24:10.803Z",
+            "source": {
+              "name": "French reported fuel prices",
+              "url": "https://www.prix-carburants.gouv.fr/rubrique/opendata/"
+            },
+            "compatibility": "user-confirmed",
+            "pricing": "reported-pump-estimate",
+            "payableQuote": false
+          }
+        ],
+        "totalPumpCostCents": 545,
+        "terminalMilliUnits": 5000,
+        "search": {
+          "complete": true,
+          "evaluatedStates": 1,
+          "feasibleStates": 1,
+          "algorithm": "single-terminal-deficit"
+        },
+        "payableQuote": false,
+        "fullProductReady": false
+      },
+      "status": 200
+    },
+    {
+      "pathname": "/api/fuel-purchase-plan",
+      "request": {
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-724add47-f1e8-42c4-a4ea-b1db916f8afc",
+            "offerId": "reported-fill",
+            "fuelToken": "Qow9yw5WDQe7gnc9Uwf0LvN5pQXi2WpQ",
+            "stationId": "test-only-fuel-hill",
+            "fuel": "E10",
+            "compatible": true,
+            "extraCostCents": 0
+          }
+        ],
+        "quoteToken": "RGMkRFTU1iOv5b2XSf_fexGKR3g31w7-",
+        "routeIds": [
+          "test-only-fuel-road-5"
+        ],
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 25000,
+          "initialMilliUnits": 12000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "stops": [
+          {
+            "id": "fuel-journey-724add47-f1e8-42c4-a4ea-b1db916f8afc",
+            "point": {
+              "label": "TEST ONLY — Hill refill avenue, TEST ONLY fixture town",
+              "coordinates": [
+                4.813,
+                45.451
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": true,
+            "energyOffers": [
+              {
+                "id": "reported-fill",
+                "purchaseMilliUnits": 1,
+                "fromMilliUnits": null,
+                "durationSeconds": 300,
+                "costCents": null,
+                "unknownComponents": []
+              }
+            ]
+          },
+          {
+            "id": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+            "point": {
+              "label": "TEST ONLY — Night 1 Riverside",
+              "coordinates": [
+                4.862,
+                45.3
+              ]
+            },
+            "elapsedSeconds": 1800,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": 0
+              }
+            ],
+            "energyRequired": false,
+            "energyOffers": []
+          }
+        ],
+        "terminal": {
+          "minimumMilliUnits": 5000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "ranking": {
+          "valueOfTimeCentsPerHour": 1000,
+          "maxExtraSeconds": null,
+          "maxCashCostCents": 50000
+        }
+      },
+      "body": {
+        "status": "ready",
+        "pricingScope": "selected-one-stop-reported-pump-estimate",
+        "quoteToken": "RGMkRFTU1iOv5b2XSf_fexGKR3g31w7-",
+        "routeId": "test-only-fuel-road-5",
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 25000,
+          "initialMilliUnits": 12000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "terminal": {
+          "minimumMilliUnits": 5000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "quoteExpiresAt": "2026-10-05T06:24:10.803Z",
+        "assessedAt": "2026-10-05T06:14:14.772Z",
+        "purchases": [
+          {
+            "stopId": "fuel-journey-724add47-f1e8-42c4-a4ea-b1db916f8afc",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-hill",
+            "fuel": "E10",
+            "purchaseMilliUnits": 3201,
+            "pumpCostCents": 538
+          }
+        ],
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-724add47-f1e8-42c4-a4ea-b1db916f8afc",
+            "offerId": "reported-fill",
+            "stationId": "test-only-fuel-hill",
+            "fuel": "E10",
+            "status": "estimated",
+            "priceMilliEurosPerLitre": 1681,
+            "purchaseMilliUnits": 3201,
+            "pumpCostCents": 538,
+            "extraCostCents": 0,
+            "costCents": 538,
+            "unknownComponents": [],
+            "reason": null,
+            "observedAt": "2026-10-05T06:14:08.752Z",
+            "fetchedAt": "2026-10-05T06:14:10.803Z",
+            "quoteExpiresAt": "2026-10-05T06:24:10.803Z",
+            "source": {
+              "name": "French reported fuel prices",
+              "url": "https://www.prix-carburants.gouv.fr/rubrique/opendata/"
+            },
+            "compatibility": "user-confirmed",
+            "pricing": "reported-pump-estimate",
+            "payableQuote": false
+          }
+        ],
+        "totalPumpCostCents": 538,
+        "terminalMilliUnits": 5000,
+        "search": {
+          "complete": true,
+          "evaluatedStates": 1,
+          "feasibleStates": 1,
+          "algorithm": "single-terminal-deficit"
+        },
+        "payableQuote": false,
+        "fullProductReady": false
+      },
+      "status": 200
+    },
+    {
+      "pathname": "/api/itinerary-comparison",
+      "request": {
+        "candidates": [
+          {
+            "id": "easy-365a6fdc-bfa9-4732-baef-1de972c35c27",
+            "journey": {
+              "energy": {
+                "quoteToken": "XwPfZlyyfUQLCOKIOn88qQwi2soRvBL_",
+                "routeIds": [
+                  "test-only-fuel-road-2"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 25000,
+                  "initialMilliUnits": 12000,
+                  "reserveMilliUnits": 1000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                    "elapsedSeconds": 1800,
+                    "energyRequired": false,
+                    "point": {
+                      "label": "TEST ONLY — Night 1 Garden",
+                      "coordinates": [
+                        4.86,
+                        45.3
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": 0
+                      }
+                    ],
+                    "energyOffers": []
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "equal-inventory",
+                  "inventoryPriceMilliEurosPerUnit": null
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null,
+                  "maxCashCostCents": 50000
+                }
+              },
+              "context": {
+                "departureDate": "2026-10-07",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "08:00",
+                  "stops": [
+                    {
+                      "stopId": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                      "breakMinutes": null,
+                      "nextDepartureLocal": "2026-10-08T08:00",
+                      "activitySeconds": 1800
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 2,
+                  "children": 0,
+                  "rooms": 1
+                },
+                "stops": [
+                  {
+                    "id": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                    "point": {
+                      "label": "TEST ONLY — Night 1 Garden",
+                      "coordinates": [
+                        4.86,
+                        45.3
+                      ]
+                    },
+                    "kind": "stay",
+                    "reservation": "planned",
+                    "checkin": "2026-10-07",
+                    "checkout": "2026-10-08",
+                    "phone": "+33123456780",
+                    "sourceUrl": "https://docs.liteapi.travel/reference/get_data-hotel",
+                    "party": {
+                      "adults": 2,
+                      "children": 0,
+                      "rooms": 1
+                    }
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 14400,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                    "seconds": 28800
+                  }
+                ],
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                      "required": false,
+                      "earliestLocal": null,
+                      "latestLocal": null,
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": false,
+                    "earliestLocal": null,
+                    "latestLocal": null,
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [
+              {
+                "stopId": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                "quote": {
+                  "quoteToken": "KiS_hu-WoYLfFuMQz3_9wmVK4TfRZ_gg",
+                  "hotelId": "test-only-joint-night-0-hotel-0",
+                  "offerId": "test-only-joint-offer-0-0",
+                  "childAges": [],
+                  "guestNationality": "FR"
+                }
+              }
+            ],
+            "tolls": "unknown"
+          },
+          {
+            "id": "easy-c3903a17-9654-405f-a485-8a9e85cd66c5",
+            "journey": {
+              "energy": {
+                "quoteToken": "VAADBaC9TM6ZmnUz5Je_zsqAybrwBxAJ",
+                "routeIds": [
+                  "test-only-fuel-road-4"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 25000,
+                  "initialMilliUnits": 12000,
+                  "reserveMilliUnits": 1000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "fuel-journey-8ef6005d-0f25-451f-a581-59fc2e7a5973",
+                    "elapsedSeconds": 0,
+                    "energyRequired": true,
+                    "point": {
+                      "label": "TEST ONLY — Garden refill avenue, TEST ONLY fixture town",
+                      "coordinates": [
+                        4.813,
+                        45.46
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": null
+                      }
+                    ],
+                    "energyOffers": [
+                      {
+                        "id": "reported-fill",
+                        "purchaseMilliUnits": 3202,
+                        "fromMilliUnits": null,
+                        "durationSeconds": 300,
+                        "costCents": null,
+                        "unknownComponents": []
+                      }
+                    ]
+                  },
+                  {
+                    "id": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                    "elapsedSeconds": 1800,
+                    "energyRequired": false,
+                    "point": {
+                      "label": "TEST ONLY — Night 1 Riverside",
+                      "coordinates": [
+                        4.862,
+                        45.3
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": 0
+                      }
+                    ],
+                    "energyOffers": []
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "equal-inventory",
+                  "inventoryPriceMilliEurosPerUnit": null
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null,
+                  "maxCashCostCents": 50000
+                },
+                "fuelPrices": [
+                  {
+                    "stopId": "fuel-journey-8ef6005d-0f25-451f-a581-59fc2e7a5973",
+                    "offerId": "reported-fill",
+                    "fuelToken": "Qow9yw5WDQe7gnc9Uwf0LvN5pQXi2WpQ",
+                    "stationId": "test-only-fuel-garden",
+                    "fuel": "E10",
+                    "compatible": true,
+                    "extraCostCents": 0
+                  }
+                ]
+              },
+              "context": {
+                "departureDate": "2026-10-07",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "08:00",
+                  "stops": [
+                    {
+                      "stopId": "fuel-journey-8ef6005d-0f25-451f-a581-59fc2e7a5973",
+                      "breakMinutes": 30,
+                      "nextDepartureLocal": null,
+                      "activitySeconds": 300
+                    },
+                    {
+                      "stopId": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                      "breakMinutes": null,
+                      "nextDepartureLocal": "2026-10-08T08:00",
+                      "activitySeconds": 1800
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 2,
+                  "children": 0,
+                  "rooms": 1
+                },
+                "stops": [
+                  {
+                    "id": "fuel-journey-8ef6005d-0f25-451f-a581-59fc2e7a5973",
+                    "point": {
+                      "label": "TEST ONLY — Garden refill avenue, TEST ONLY fixture town",
+                      "coordinates": [
+                        4.813,
+                        45.46
+                      ]
+                    },
+                    "kind": "break",
+                    "reservation": "planned",
+                    "checkin": null,
+                    "checkout": null,
+                    "phone": null,
+                    "sourceUrl": "https://www.prix-carburants.gouv.fr/rubrique/opendata/",
+                    "party": null
+                  },
+                  {
+                    "id": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                    "point": {
+                      "label": "TEST ONLY — Night 1 Riverside",
+                      "coordinates": [
+                        4.862,
+                        45.3
+                      ]
+                    },
+                    "kind": "stay",
+                    "reservation": "planned",
+                    "checkin": "2026-10-07",
+                    "checkout": "2026-10-08",
+                    "phone": "+33123456781",
+                    "sourceUrl": "https://docs.liteapi.travel/reference/get_data-hotel",
+                    "party": {
+                      "adults": 2,
+                      "children": 0,
+                      "rooms": 1
+                    }
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 14400,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "fuel-journey-8ef6005d-0f25-451f-a581-59fc2e7a5973",
+                    "seconds": 1800
+                  },
+                  {
+                    "stopId": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                    "seconds": 28800
+                  }
+                ],
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "fuel-journey-8ef6005d-0f25-451f-a581-59fc2e7a5973",
+                      "required": false,
+                      "earliestLocal": null,
+                      "latestLocal": null,
+                      "allowWait": false
+                    },
+                    {
+                      "stopId": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                      "required": false,
+                      "earliestLocal": null,
+                      "latestLocal": null,
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": false,
+                    "earliestLocal": null,
+                    "latestLocal": null,
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [
+              {
+                "stopId": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                "quote": {
+                  "quoteToken": "KiS_hu-WoYLfFuMQz3_9wmVK4TfRZ_gg",
+                  "hotelId": "test-only-joint-night-0-hotel-1",
+                  "offerId": "test-only-joint-offer-0-1",
+                  "childAges": [],
+                  "guestNationality": "FR"
+                }
+              }
+            ],
+            "tolls": "unknown"
+          },
+          {
+            "id": "easy-38a18975-8987-4736-a2ee-494a5d6c0c27",
+            "journey": {
+              "energy": {
+                "quoteToken": "RGMkRFTU1iOv5b2XSf_fexGKR3g31w7-",
+                "routeIds": [
+                  "test-only-fuel-road-5"
+                ],
+                "vehicle": {
+                  "kind": "petrol",
+                  "capacityMilliUnits": 25000,
+                  "initialMilliUnits": 12000,
+                  "reserveMilliUnits": 1000,
+                  "consumptionMilliUnitsPer100Km": 6000
+                },
+                "stops": [
+                  {
+                    "id": "fuel-journey-724add47-f1e8-42c4-a4ea-b1db916f8afc",
+                    "elapsedSeconds": 0,
+                    "energyRequired": true,
+                    "point": {
+                      "label": "TEST ONLY — Hill refill avenue, TEST ONLY fixture town",
+                      "coordinates": [
+                        4.813,
+                        45.451
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": null
+                      }
+                    ],
+                    "energyOffers": [
+                      {
+                        "id": "reported-fill",
+                        "purchaseMilliUnits": 3201,
+                        "fromMilliUnits": null,
+                        "durationSeconds": 300,
+                        "costCents": null,
+                        "unknownComponents": []
+                      }
+                    ]
+                  },
+                  {
+                    "id": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                    "elapsedSeconds": 1800,
+                    "energyRequired": false,
+                    "point": {
+                      "label": "TEST ONLY — Night 1 Riverside",
+                      "coordinates": [
+                        4.862,
+                        45.3
+                      ]
+                    },
+                    "costs": [
+                      {
+                        "id": "other-stop",
+                        "cents": 0
+                      }
+                    ],
+                    "energyOffers": []
+                  }
+                ],
+                "terminal": {
+                  "minimumMilliUnits": 5000,
+                  "comparisonMode": "equal-inventory",
+                  "inventoryPriceMilliEurosPerUnit": null
+                },
+                "ranking": {
+                  "valueOfTimeCentsPerHour": 1000,
+                  "maxExtraSeconds": null,
+                  "maxCashCostCents": 50000
+                },
+                "fuelPrices": [
+                  {
+                    "stopId": "fuel-journey-724add47-f1e8-42c4-a4ea-b1db916f8afc",
+                    "offerId": "reported-fill",
+                    "fuelToken": "Qow9yw5WDQe7gnc9Uwf0LvN5pQXi2WpQ",
+                    "stationId": "test-only-fuel-hill",
+                    "fuel": "E10",
+                    "compatible": true,
+                    "extraCostCents": 0
+                  }
+                ]
+              },
+              "context": {
+                "departureDate": "2026-10-07",
+                "schedule": {
+                  "version": 1,
+                  "timeZone": "Europe/Paris",
+                  "departureTime": "08:00",
+                  "stops": [
+                    {
+                      "stopId": "fuel-journey-724add47-f1e8-42c4-a4ea-b1db916f8afc",
+                      "breakMinutes": 30,
+                      "nextDepartureLocal": null,
+                      "activitySeconds": 300
+                    },
+                    {
+                      "stopId": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                      "breakMinutes": null,
+                      "nextDepartureLocal": "2026-10-08T08:00",
+                      "activitySeconds": 1800
+                    }
+                  ]
+                },
+                "party": {
+                  "adults": 2,
+                  "children": 0,
+                  "rooms": 1
+                },
+                "stops": [
+                  {
+                    "id": "fuel-journey-724add47-f1e8-42c4-a4ea-b1db916f8afc",
+                    "point": {
+                      "label": "TEST ONLY — Hill refill avenue, TEST ONLY fixture town",
+                      "coordinates": [
+                        4.813,
+                        45.451
+                      ]
+                    },
+                    "kind": "break",
+                    "reservation": "planned",
+                    "checkin": null,
+                    "checkout": null,
+                    "phone": null,
+                    "sourceUrl": "https://www.prix-carburants.gouv.fr/rubrique/opendata/",
+                    "party": null
+                  },
+                  {
+                    "id": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                    "point": {
+                      "label": "TEST ONLY — Night 1 Riverside",
+                      "coordinates": [
+                        4.862,
+                        45.3
+                      ]
+                    },
+                    "kind": "stay",
+                    "reservation": "planned",
+                    "checkin": "2026-10-07",
+                    "checkout": "2026-10-08",
+                    "phone": "+33123456781",
+                    "sourceUrl": "https://docs.liteapi.travel/reference/get_data-hotel",
+                    "party": {
+                      "adults": 2,
+                      "children": 0,
+                      "rooms": 1
+                    }
+                  }
+                ],
+                "rules": {
+                  "maxContinuousDrivingSeconds": 9000,
+                  "maxDailyDrivingSeconds": 14400,
+                  "minimumBreakSeconds": 900,
+                  "minimumOvernightRestSeconds": 28800
+                },
+                "initialContinuousDrivingSeconds": 0,
+                "initialDailyDrivingSeconds": 0,
+                "restSeconds": [
+                  {
+                    "stopId": "fuel-journey-724add47-f1e8-42c4-a4ea-b1db916f8afc",
+                    "seconds": 1800
+                  },
+                  {
+                    "stopId": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                    "seconds": 28800
+                  }
+                ],
+                "arrivalWindows": {
+                  "version": 1,
+                  "stops": [
+                    {
+                      "stopId": "fuel-journey-724add47-f1e8-42c4-a4ea-b1db916f8afc",
+                      "required": false,
+                      "earliestLocal": null,
+                      "latestLocal": null,
+                      "allowWait": false
+                    },
+                    {
+                      "stopId": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                      "required": false,
+                      "earliestLocal": null,
+                      "latestLocal": null,
+                      "allowWait": false
+                    }
+                  ],
+                  "destination": {
+                    "required": false,
+                    "earliestLocal": null,
+                    "latestLocal": null,
+                    "allowWait": false
+                  }
+                }
+              }
+            },
+            "stays": [
+              {
+                "stopId": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                "quote": {
+                  "quoteToken": "KiS_hu-WoYLfFuMQz3_9wmVK4TfRZ_gg",
+                  "hotelId": "test-only-joint-night-0-hotel-1",
+                  "offerId": "test-only-joint-offer-0-1",
+                  "childAges": [],
+                  "guestNationality": "FR"
+                }
+              }
+            ],
+            "tolls": "unknown"
+          }
+        ]
+      },
+      "body": {
+        "status": "ready",
+        "scope": "finite-declared-journey-constraints",
+        "timeZone": "Europe/Paris",
+        "departureInstant": "2026-10-07T06:00:00.000Z",
+        "destinationInstant": null,
+        "plans": [
+          {
+            "planId": "journey-plan-1",
+            "candidateId": "easy-38a18975-8987-4736-a2ee-494a5d6c0c27",
+            "legs": [
+              {
+                "index": 0,
+                "distanceMeters": 43904,
+                "durationSeconds": 6000,
+                "consumedMilliUnits": 2635,
+                "remainingMilliUnits": 9365
+              },
+              {
+                "index": 1,
+                "distanceMeters": 21696,
+                "durationSeconds": 6000,
+                "consumedMilliUnits": 1302,
+                "remainingMilliUnits": 11264
+              },
+              {
+                "index": 2,
+                "distanceMeters": 104400,
+                "durationSeconds": 6000,
+                "consumedMilliUnits": 6264,
+                "remainingMilliUnits": 5000
+              }
+            ],
+            "actions": [
+              {
+                "stopId": "fuel-journey-724add47-f1e8-42c4-a4ea-b1db916f8afc",
+                "offerId": "reported-fill",
+                "purchaseMilliUnits": 3201,
+                "fromMilliUnits": 9365,
+                "toMilliUnits": 12566,
+                "durationSeconds": 300,
+                "costCents": 538,
+                "unknownComponents": [],
+                "startInstant": "2026-10-07T07:40:00.000Z",
+                "endInstant": "2026-10-07T07:45:00.000Z",
+                "stopLabel": "TEST ONLY — Hill refill avenue, TEST ONLY fixture town"
+              }
+            ],
+            "terminalMilliUnits": 5000,
+            "elapsedSeconds": 92400,
+            "knownSubtotalCents": 13538,
+            "cashCostCents": null,
+            "unknownComponents": [
+              "candidate:easy-38a18975-8987-4736-a2ee-494a5d6c0c27/cost:toll-estimate",
+              "candidate:easy-38a18975-8987-4736-a2ee-494a5d6c0c27/stop:fuel-journey-724add47-f1e8-42c4-a4ea-b1db916f8afc/cost:other-stop"
+            ],
+            "terminalInventoryValueCents": null,
+            "adjustedCostCents": null,
+            "comparisonCostCents": null,
+            "timePenaltyCents": 25667,
+            "extraSeconds": 0,
+            "eligible": false,
+            "budgetStatus": "unverified",
+            "departureInstant": "2026-10-07T06:00:00.000Z",
+            "destinationInstant": "2026-10-08T07:40:00.000Z",
+            "timingRows": [
+              {
+                "stopId": "fuel-journey-724add47-f1e8-42c4-a4ea-b1db916f8afc",
+                "arrivalInstant": "2026-10-07T07:40:00.000Z",
+                "activityStartInstant": "2026-10-07T07:40:00.000Z",
+                "departureInstant": "2026-10-07T08:15:00.000Z",
+                "restSeconds": 1800,
+                "purchaseSeconds": 300,
+                "waitingSeconds": 0,
+                "arrivalContinuousDrivingSeconds": 6000,
+                "arrivalDailyDrivingSeconds": 6000,
+                "continuousDrivingSeconds": 0,
+                "dailyDrivingSeconds": 6000,
+                "issues": [],
+                "stopLabel": "TEST ONLY — Hill refill avenue, TEST ONLY fixture town"
+              },
+              {
+                "stopId": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                "arrivalInstant": "2026-10-07T09:55:00.000Z",
+                "activityStartInstant": "2026-10-07T09:55:00.000Z",
+                "departureInstant": "2026-10-08T06:00:00.000Z",
+                "restSeconds": 28800,
+                "purchaseSeconds": 0,
+                "waitingSeconds": 41700,
+                "arrivalContinuousDrivingSeconds": 6000,
+                "arrivalDailyDrivingSeconds": 12000,
+                "continuousDrivingSeconds": 0,
+                "dailyDrivingSeconds": 0,
+                "issues": [],
+                "stopLabel": "TEST ONLY — Night 1 Riverside"
+              },
+              {
+                "stopId": null,
+                "arrivalInstant": "2026-10-08T07:40:00.000Z",
+                "activityStartInstant": "2026-10-08T07:40:00.000Z",
+                "departureInstant": null,
+                "restSeconds": 0,
+                "purchaseSeconds": 0,
+                "waitingSeconds": 0,
+                "arrivalContinuousDrivingSeconds": 6000,
+                "arrivalDailyDrivingSeconds": 6000,
+                "continuousDrivingSeconds": 6000,
+                "dailyDrivingSeconds": 6000,
+                "issues": [],
+                "stopLabel": "TEST ONLY — Allées provençales, Montélimar"
+              }
+            ],
+            "finalContinuousDrivingSeconds": 6000,
+            "finalDailyDrivingSeconds": 6000,
+            "constraintsComplete": true,
+            "unknownConstraints": [],
+            "constraintIssues": [],
+            "quotedStaysEnergyAndDeclaredCostCents": null,
+            "totalTripCostCents": null
+          },
+          {
+            "planId": "journey-plan-2",
+            "candidateId": "easy-c3903a17-9654-405f-a485-8a9e85cd66c5",
+            "legs": [
+              {
+                "index": 0,
+                "distanceMeters": 42652,
+                "durationSeconds": 6000,
+                "consumedMilliUnits": 2560,
+                "remainingMilliUnits": 9440
+              },
+              {
+                "index": 1,
+                "distanceMeters": 22930,
+                "durationSeconds": 6000,
+                "consumedMilliUnits": 1376,
+                "remainingMilliUnits": 11266
+              },
+              {
+                "index": 2,
+                "distanceMeters": 104418,
+                "durationSeconds": 6000,
+                "consumedMilliUnits": 6266,
+                "remainingMilliUnits": 5000
+              }
+            ],
+            "actions": [
+              {
+                "stopId": "fuel-journey-8ef6005d-0f25-451f-a581-59fc2e7a5973",
+                "offerId": "reported-fill",
+                "purchaseMilliUnits": 3202,
+                "fromMilliUnits": 9440,
+                "toMilliUnits": 12642,
+                "durationSeconds": 300,
+                "costCents": 545,
+                "unknownComponents": [],
+                "startInstant": "2026-10-07T07:40:00.000Z",
+                "endInstant": "2026-10-07T07:45:00.000Z",
+                "stopLabel": "TEST ONLY — Garden refill avenue, TEST ONLY fixture town"
+              }
+            ],
+            "terminalMilliUnits": 5000,
+            "elapsedSeconds": 92400,
+            "knownSubtotalCents": 13545,
+            "cashCostCents": null,
+            "unknownComponents": [
+              "candidate:easy-c3903a17-9654-405f-a485-8a9e85cd66c5/cost:toll-estimate",
+              "candidate:easy-c3903a17-9654-405f-a485-8a9e85cd66c5/stop:fuel-journey-8ef6005d-0f25-451f-a581-59fc2e7a5973/cost:other-stop"
+            ],
+            "terminalInventoryValueCents": null,
+            "adjustedCostCents": null,
+            "comparisonCostCents": null,
+            "timePenaltyCents": 25667,
+            "extraSeconds": 0,
+            "eligible": false,
+            "budgetStatus": "unverified",
+            "departureInstant": "2026-10-07T06:00:00.000Z",
+            "destinationInstant": "2026-10-08T07:40:00.000Z",
+            "timingRows": [
+              {
+                "stopId": "fuel-journey-8ef6005d-0f25-451f-a581-59fc2e7a5973",
+                "arrivalInstant": "2026-10-07T07:40:00.000Z",
+                "activityStartInstant": "2026-10-07T07:40:00.000Z",
+                "departureInstant": "2026-10-07T08:15:00.000Z",
+                "restSeconds": 1800,
+                "purchaseSeconds": 300,
+                "waitingSeconds": 0,
+                "arrivalContinuousDrivingSeconds": 6000,
+                "arrivalDailyDrivingSeconds": 6000,
+                "continuousDrivingSeconds": 0,
+                "dailyDrivingSeconds": 6000,
+                "issues": [],
+                "stopLabel": "TEST ONLY — Garden refill avenue, TEST ONLY fixture town"
+              },
+              {
+                "stopId": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                "arrivalInstant": "2026-10-07T09:55:00.000Z",
+                "activityStartInstant": "2026-10-07T09:55:00.000Z",
+                "departureInstant": "2026-10-08T06:00:00.000Z",
+                "restSeconds": 28800,
+                "purchaseSeconds": 0,
+                "waitingSeconds": 41700,
+                "arrivalContinuousDrivingSeconds": 6000,
+                "arrivalDailyDrivingSeconds": 12000,
+                "continuousDrivingSeconds": 0,
+                "dailyDrivingSeconds": 0,
+                "issues": [],
+                "stopLabel": "TEST ONLY — Night 1 Riverside"
+              },
+              {
+                "stopId": null,
+                "arrivalInstant": "2026-10-08T07:40:00.000Z",
+                "activityStartInstant": "2026-10-08T07:40:00.000Z",
+                "departureInstant": null,
+                "restSeconds": 0,
+                "purchaseSeconds": 0,
+                "waitingSeconds": 0,
+                "arrivalContinuousDrivingSeconds": 6000,
+                "arrivalDailyDrivingSeconds": 6000,
+                "continuousDrivingSeconds": 6000,
+                "dailyDrivingSeconds": 6000,
+                "issues": [],
+                "stopLabel": "TEST ONLY — Allées provençales, Montélimar"
+              }
+            ],
+            "finalContinuousDrivingSeconds": 6000,
+            "finalDailyDrivingSeconds": 6000,
+            "constraintsComplete": true,
+            "unknownConstraints": [],
+            "constraintIssues": [],
+            "quotedStaysEnergyAndDeclaredCostCents": null,
+            "totalTripCostCents": null
+          }
+        ],
+        "frontiers": [
+          {
+            "terminalMilliUnits": 5000,
+            "planIds": [
+              "journey-plan-1",
+              "journey-plan-2"
+            ]
+          }
+        ],
+        "recommendedPlanId": null,
+        "cheapestPlanId": null,
+        "completeComparable": false,
+        "constraintsComplete": true,
+        "unknownCandidateIds": [
+          "easy-38a18975-8987-4736-a2ee-494a5d6c0c27",
+          "easy-c3903a17-9654-405f-a485-8a9e85cd66c5"
+        ],
+        "recommendationBasis": "cash-budget-unverified",
+        "constraintIssues": [],
+        "constraintRejections": [
+          {
+            "code": "terminal-reserve",
+            "candidateId": "easy-365a6fdc-bfa9-4732-baef-1de972c35c27",
+            "stopId": null,
+            "legIndex": 1
+          }
+        ],
+        "search": {
+          "labels": 18,
+          "transitions": 16,
+          "plans": 2,
+          "exhaustive": true,
+          "limits": {
+            "maxLabels": 10000,
+            "maxTransitions": 100000,
+            "maxPlans": 128
+          }
+        },
+        "candidateContexts": [
+          {
+            "candidateId": "easy-365a6fdc-bfa9-4732-baef-1de972c35c27",
+            "roads": [
+              {
+                "id": "test-only-fuel-road-2",
+                "originLabel": "TEST ONLY — Place Bellecour, Lyon",
+                "destinationLabel": "TEST ONLY — Allées provençales, Montélimar",
+                "stopLabels": [
+                  "TEST ONLY — Night 1 Garden"
+                ],
+                "distanceMeters": 160000,
+                "durationSeconds": 18000
+              }
+            ],
+            "routeSource": {
+              "name": "OSRM · FOSSGIS reference server",
+              "url": "https://routing.openstreetmap.de/about.html",
+              "attribution": "© OpenStreetMap contributors · OSRM · FOSSGIS",
+              "fixMapUrl": "https://www.openstreetmap.org/fixthemap"
+            },
+            "roadFetchedAt": "2026-10-05T06:14:11.013Z",
+            "roadDataMode": "provider-reference",
+            "energyDataMode": "user-assumptions",
+            "stayQuotes": [
+              {
+                "stopId": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                "stopLabel": "TEST ONLY — Night 1 Garden",
+                "status": "ready",
+                "priceCents": 10000,
+                "currency": "EUR",
+                "reasons": [],
+                "fetchedAt": "2026-10-05T06:14:10.753Z",
+                "quoteExpiresAt": "2026-10-05T06:24:10.753Z",
+                "source": {
+                  "name": "Nuitee Connect / LiteAPI",
+                  "url": "https://docs.liteapi.travel/reference/post_hotels-rates"
+                }
+              }
+            ],
+            "tolls": {
+              "status": "unknown",
+              "tollCents": null,
+              "currency": "EUR",
+              "reason": "not-requested",
+              "fetchedAt": null,
+              "quoteExpiresAt": null,
+              "source": null,
+              "departureAt": null,
+              "paymentMethod": "cash",
+              "timingScope": "initial-departure-whole-polyline-estimate"
+            },
+            "contextIssues": [],
+            "windowStatuses": {
+              "stops": [
+                {
+                  "stopId": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                  "status": "not-required"
+                }
+              ],
+              "destination": {
+                "status": "not-required"
+              }
+            },
+            "tollTimingStatus": "multi-day-unverified"
+          },
+          {
+            "candidateId": "easy-c3903a17-9654-405f-a485-8a9e85cd66c5",
+            "roads": [
+              {
+                "id": "test-only-fuel-road-4",
+                "originLabel": "TEST ONLY — Place Bellecour, Lyon",
+                "destinationLabel": "TEST ONLY — Allées provençales, Montélimar",
+                "stopLabels": [
+                  "TEST ONLY — Garden refill avenue, TEST ONLY fixture town",
+                  "TEST ONLY — Night 1 Riverside"
+                ],
+                "distanceMeters": 170000,
+                "durationSeconds": 18000
+              }
+            ],
+            "routeSource": {
+              "name": "OSRM · FOSSGIS reference server",
+              "url": "https://routing.openstreetmap.de/about.html",
+              "attribution": "© OpenStreetMap contributors · OSRM · FOSSGIS",
+              "fixMapUrl": "https://www.openstreetmap.org/fixthemap"
+            },
+            "roadFetchedAt": "2026-10-05T06:14:13.115Z",
+            "roadDataMode": "provider-reference",
+            "energyDataMode": "reported-fuel-prices-and-user-assumptions",
+            "fuelPrices": [
+              {
+                "stopId": "fuel-journey-8ef6005d-0f25-451f-a581-59fc2e7a5973",
+                "offerId": "reported-fill",
+                "stationId": "test-only-fuel-garden",
+                "fuel": "E10",
+                "status": "estimated",
+                "priceMilliEurosPerLitre": 1703,
+                "purchaseMilliUnits": 3202,
+                "pumpCostCents": 545,
+                "extraCostCents": 0,
+                "costCents": 545,
+                "unknownComponents": [],
+                "reason": null,
+                "observedAt": "2026-10-05T06:14:08.752Z",
+                "fetchedAt": "2026-10-05T06:14:10.803Z",
+                "quoteExpiresAt": "2026-10-05T06:24:10.803Z",
+                "source": {
+                  "name": "French reported fuel prices",
+                  "url": "https://www.prix-carburants.gouv.fr/rubrique/opendata/"
+                },
+                "compatibility": "user-confirmed",
+                "pricing": "reported-pump-estimate",
+                "payableQuote": false
+              }
+            ],
+            "fuelPriceExpiresAt": "2026-10-05T06:24:10.803Z",
+            "quoteExpiresAt": "2026-10-05T06:24:10.803Z",
+            "stayQuotes": [
+              {
+                "stopId": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                "stopLabel": "TEST ONLY — Night 1 Riverside",
+                "status": "ready",
+                "priceCents": 13000,
+                "currency": "EUR",
+                "reasons": [],
+                "fetchedAt": "2026-10-05T06:14:10.753Z",
+                "quoteExpiresAt": "2026-10-05T06:24:10.753Z",
+                "source": {
+                  "name": "Nuitee Connect / LiteAPI",
+                  "url": "https://docs.liteapi.travel/reference/post_hotels-rates"
+                }
+              }
+            ],
+            "tolls": {
+              "status": "unknown",
+              "tollCents": null,
+              "currency": "EUR",
+              "reason": "not-requested",
+              "fetchedAt": null,
+              "quoteExpiresAt": null,
+              "source": null,
+              "departureAt": null,
+              "paymentMethod": "cash",
+              "timingScope": "initial-departure-whole-polyline-estimate"
+            },
+            "contextIssues": [],
+            "windowStatuses": {
+              "stops": [
+                {
+                  "stopId": "fuel-journey-8ef6005d-0f25-451f-a581-59fc2e7a5973",
+                  "status": "not-required"
+                },
+                {
+                  "stopId": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                  "status": "not-required"
+                }
+              ],
+              "destination": {
+                "status": "not-required"
+              }
+            },
+            "tollTimingStatus": "multi-day-unverified"
+          },
+          {
+            "candidateId": "easy-38a18975-8987-4736-a2ee-494a5d6c0c27",
+            "roads": [
+              {
+                "id": "test-only-fuel-road-5",
+                "originLabel": "TEST ONLY — Place Bellecour, Lyon",
+                "destinationLabel": "TEST ONLY — Allées provençales, Montélimar",
+                "stopLabels": [
+                  "TEST ONLY — Hill refill avenue, TEST ONLY fixture town",
+                  "TEST ONLY — Night 1 Riverside"
+                ],
+                "distanceMeters": 170000,
+                "durationSeconds": 18000
+              }
+            ],
+            "routeSource": {
+              "name": "OSRM · FOSSGIS reference server",
+              "url": "https://routing.openstreetmap.de/about.html",
+              "attribution": "© OpenStreetMap contributors · OSRM · FOSSGIS",
+              "fixMapUrl": "https://www.openstreetmap.org/fixthemap"
+            },
+            "roadFetchedAt": "2026-10-05T06:14:14.148Z",
+            "roadDataMode": "provider-reference",
+            "energyDataMode": "reported-fuel-prices-and-user-assumptions",
+            "fuelPrices": [
+              {
+                "stopId": "fuel-journey-724add47-f1e8-42c4-a4ea-b1db916f8afc",
+                "offerId": "reported-fill",
+                "stationId": "test-only-fuel-hill",
+                "fuel": "E10",
+                "status": "estimated",
+                "priceMilliEurosPerLitre": 1681,
+                "purchaseMilliUnits": 3201,
+                "pumpCostCents": 538,
+                "extraCostCents": 0,
+                "costCents": 538,
+                "unknownComponents": [],
+                "reason": null,
+                "observedAt": "2026-10-05T06:14:08.752Z",
+                "fetchedAt": "2026-10-05T06:14:10.803Z",
+                "quoteExpiresAt": "2026-10-05T06:24:10.803Z",
+                "source": {
+                  "name": "French reported fuel prices",
+                  "url": "https://www.prix-carburants.gouv.fr/rubrique/opendata/"
+                },
+                "compatibility": "user-confirmed",
+                "pricing": "reported-pump-estimate",
+                "payableQuote": false
+              }
+            ],
+            "fuelPriceExpiresAt": "2026-10-05T06:24:10.803Z",
+            "quoteExpiresAt": "2026-10-05T06:24:10.803Z",
+            "stayQuotes": [
+              {
+                "stopId": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                "stopLabel": "TEST ONLY — Night 1 Riverside",
+                "status": "ready",
+                "priceCents": 13000,
+                "currency": "EUR",
+                "reasons": [],
+                "fetchedAt": "2026-10-05T06:14:10.753Z",
+                "quoteExpiresAt": "2026-10-05T06:24:10.753Z",
+                "source": {
+                  "name": "Nuitee Connect / LiteAPI",
+                  "url": "https://docs.liteapi.travel/reference/post_hotels-rates"
+                }
+              }
+            ],
+            "tolls": {
+              "status": "unknown",
+              "tollCents": null,
+              "currency": "EUR",
+              "reason": "not-requested",
+              "fetchedAt": null,
+              "quoteExpiresAt": null,
+              "source": null,
+              "departureAt": null,
+              "paymentMethod": "cash",
+              "timingScope": "initial-departure-whole-polyline-estimate"
+            },
+            "contextIssues": [],
+            "windowStatuses": {
+              "stops": [
+                {
+                  "stopId": "fuel-journey-724add47-f1e8-42c4-a4ea-b1db916f8afc",
+                  "status": "not-required"
+                },
+                {
+                  "stopId": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                  "status": "not-required"
+                }
+              ],
+              "destination": {
+                "status": "not-required"
+              }
+            },
+            "tollTimingStatus": "multi-day-unverified"
+          }
+        ],
+        "assessedAt": "2026-10-05T06:14:15.034Z",
+        "quoteExpiresAt": "2026-10-05T06:24:10.753Z",
+        "pricingScope": "selected-stay-quotes-energy-assumptions-and-declared-costs-with-toll-estimates",
+        "recommendationScope": "selected-finite-itineraries-and-entered-constraints-only",
+        "excludedCostComponents": [
+          "parking",
+          "meals"
+        ],
+        "energyDataMode": "reported-fuel-prices-and-user-assumptions",
+        "fuelPriceExpiresAt": "2026-10-05T06:24:10.803Z",
+        "bookingVerification": "not-booked",
+        "arrivalWindowVerification": "not-provider-verified",
+        "totalTripCostCents": null,
+        "fullProductReady": false,
+        "disclosure": "Comparison covers only the selected finite provider roads, current whole-stay EUR rate evidence, entered energy purchases and additional declared stop obligations. Missing or unmatched quotes and tolls remain unknown. Energy purchases are counted once; consumed energy is not charged again. A complete-route toll estimate at the initial departure does not establish later-day tariffs: overnight candidates retain an unknown toll-timing obligation. Parking and meals are excluded. Entered driving, rest and arrival windows are assumptions. No room is held or booked, and no whole-trip payable price or complete feasibility guarantee is established. Selected reported pump prices estimate only the entered purchase quantities; compatibility and additional fees are user declarations. This is not a payable or guaranteed future fuel price.",
+        "budget": {
+          "maxCashCostCents": 50000,
+          "status": "unverified",
+          "scope": "whole-trip-cash"
+        }
+      },
+      "status": 200
+    },
+    {
+      "pathname": "/api/planning-reviews/register",
+      "request": {
+        "version": 2,
+        "comparisons": [
+          {
+            "candidates": [
+              {
+                "id": "easy-365a6fdc-bfa9-4732-baef-1de972c35c27",
+                "journey": {
+                  "energy": {
+                    "quoteToken": "XwPfZlyyfUQLCOKIOn88qQwi2soRvBL_",
+                    "routeIds": [
+                      "test-only-fuel-road-2"
+                    ],
+                    "vehicle": {
+                      "kind": "petrol",
+                      "capacityMilliUnits": 25000,
+                      "initialMilliUnits": 12000,
+                      "reserveMilliUnits": 1000,
+                      "consumptionMilliUnitsPer100Km": 6000
+                    },
+                    "stops": [
+                      {
+                        "id": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                        "elapsedSeconds": 1800,
+                        "energyRequired": false,
+                        "point": {
+                          "label": "TEST ONLY — Night 1 Garden",
+                          "coordinates": [
+                            4.86,
+                            45.3
+                          ]
+                        },
+                        "costs": [
+                          {
+                            "id": "other-stop",
+                            "cents": 0
+                          }
+                        ],
+                        "energyOffers": []
+                      }
+                    ],
+                    "terminal": {
+                      "minimumMilliUnits": 5000,
+                      "comparisonMode": "equal-inventory",
+                      "inventoryPriceMilliEurosPerUnit": null
+                    },
+                    "ranking": {
+                      "valueOfTimeCentsPerHour": 1000,
+                      "maxExtraSeconds": null,
+                      "maxCashCostCents": 50000
+                    }
+                  },
+                  "context": {
+                    "departureDate": "2026-10-07",
+                    "schedule": {
+                      "version": 1,
+                      "timeZone": "Europe/Paris",
+                      "departureTime": "08:00",
+                      "stops": [
+                        {
+                          "stopId": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                          "breakMinutes": null,
+                          "nextDepartureLocal": "2026-10-08T08:00",
+                          "activitySeconds": 1800
+                        }
+                      ]
+                    },
+                    "party": {
+                      "adults": 2,
+                      "children": 0,
+                      "rooms": 1
+                    },
+                    "stops": [
+                      {
+                        "id": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                        "point": {
+                          "label": "TEST ONLY — Night 1 Garden",
+                          "coordinates": [
+                            4.86,
+                            45.3
+                          ]
+                        },
+                        "kind": "stay",
+                        "reservation": "planned",
+                        "checkin": "2026-10-07",
+                        "checkout": "2026-10-08",
+                        "phone": "+33123456780",
+                        "sourceUrl": "https://docs.liteapi.travel/reference/get_data-hotel",
+                        "party": {
+                          "adults": 2,
+                          "children": 0,
+                          "rooms": 1
+                        }
+                      }
+                    ],
+                    "rules": {
+                      "maxContinuousDrivingSeconds": 9000,
+                      "maxDailyDrivingSeconds": 14400,
+                      "minimumBreakSeconds": 900,
+                      "minimumOvernightRestSeconds": 28800
+                    },
+                    "initialContinuousDrivingSeconds": 0,
+                    "initialDailyDrivingSeconds": 0,
+                    "restSeconds": [
+                      {
+                        "stopId": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                        "seconds": 28800
+                      }
+                    ],
+                    "arrivalWindows": {
+                      "version": 1,
+                      "stops": [
+                        {
+                          "stopId": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                          "required": false,
+                          "earliestLocal": null,
+                          "latestLocal": null,
+                          "allowWait": false
+                        }
+                      ],
+                      "destination": {
+                        "required": false,
+                        "earliestLocal": null,
+                        "latestLocal": null,
+                        "allowWait": false
+                      }
+                    }
+                  }
+                },
+                "stays": [
+                  {
+                    "stopId": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                    "quote": {
+                      "quoteToken": "KiS_hu-WoYLfFuMQz3_9wmVK4TfRZ_gg",
+                      "hotelId": "test-only-joint-night-0-hotel-0",
+                      "offerId": "test-only-joint-offer-0-0",
+                      "childAges": [],
+                      "guestNationality": "FR"
+                    }
+                  }
+                ],
+                "tolls": "unknown"
+              },
+              {
+                "id": "easy-c3903a17-9654-405f-a485-8a9e85cd66c5",
+                "journey": {
+                  "energy": {
+                    "quoteToken": "VAADBaC9TM6ZmnUz5Je_zsqAybrwBxAJ",
+                    "routeIds": [
+                      "test-only-fuel-road-4"
+                    ],
+                    "vehicle": {
+                      "kind": "petrol",
+                      "capacityMilliUnits": 25000,
+                      "initialMilliUnits": 12000,
+                      "reserveMilliUnits": 1000,
+                      "consumptionMilliUnitsPer100Km": 6000
+                    },
+                    "stops": [
+                      {
+                        "id": "fuel-journey-8ef6005d-0f25-451f-a581-59fc2e7a5973",
+                        "elapsedSeconds": 0,
+                        "energyRequired": true,
+                        "point": {
+                          "label": "TEST ONLY — Garden refill avenue, TEST ONLY fixture town",
+                          "coordinates": [
+                            4.813,
+                            45.46
+                          ]
+                        },
+                        "costs": [
+                          {
+                            "id": "other-stop",
+                            "cents": null
+                          }
+                        ],
+                        "energyOffers": [
+                          {
+                            "id": "reported-fill",
+                            "purchaseMilliUnits": 3202,
+                            "fromMilliUnits": null,
+                            "durationSeconds": 300,
+                            "costCents": null,
+                            "unknownComponents": []
+                          }
+                        ]
+                      },
+                      {
+                        "id": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                        "elapsedSeconds": 1800,
+                        "energyRequired": false,
+                        "point": {
+                          "label": "TEST ONLY — Night 1 Riverside",
+                          "coordinates": [
+                            4.862,
+                            45.3
+                          ]
+                        },
+                        "costs": [
+                          {
+                            "id": "other-stop",
+                            "cents": 0
+                          }
+                        ],
+                        "energyOffers": []
+                      }
+                    ],
+                    "terminal": {
+                      "minimumMilliUnits": 5000,
+                      "comparisonMode": "equal-inventory",
+                      "inventoryPriceMilliEurosPerUnit": null
+                    },
+                    "ranking": {
+                      "valueOfTimeCentsPerHour": 1000,
+                      "maxExtraSeconds": null,
+                      "maxCashCostCents": 50000
+                    },
+                    "fuelPrices": [
+                      {
+                        "stopId": "fuel-journey-8ef6005d-0f25-451f-a581-59fc2e7a5973",
+                        "offerId": "reported-fill",
+                        "fuelToken": "Qow9yw5WDQe7gnc9Uwf0LvN5pQXi2WpQ",
+                        "stationId": "test-only-fuel-garden",
+                        "fuel": "E10",
+                        "compatible": true,
+                        "extraCostCents": 0
+                      }
+                    ]
+                  },
+                  "context": {
+                    "departureDate": "2026-10-07",
+                    "schedule": {
+                      "version": 1,
+                      "timeZone": "Europe/Paris",
+                      "departureTime": "08:00",
+                      "stops": [
+                        {
+                          "stopId": "fuel-journey-8ef6005d-0f25-451f-a581-59fc2e7a5973",
+                          "breakMinutes": 30,
+                          "nextDepartureLocal": null,
+                          "activitySeconds": 300
+                        },
+                        {
+                          "stopId": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                          "breakMinutes": null,
+                          "nextDepartureLocal": "2026-10-08T08:00",
+                          "activitySeconds": 1800
+                        }
+                      ]
+                    },
+                    "party": {
+                      "adults": 2,
+                      "children": 0,
+                      "rooms": 1
+                    },
+                    "stops": [
+                      {
+                        "id": "fuel-journey-8ef6005d-0f25-451f-a581-59fc2e7a5973",
+                        "point": {
+                          "label": "TEST ONLY — Garden refill avenue, TEST ONLY fixture town",
+                          "coordinates": [
+                            4.813,
+                            45.46
+                          ]
+                        },
+                        "kind": "break",
+                        "reservation": "planned",
+                        "checkin": null,
+                        "checkout": null,
+                        "phone": null,
+                        "sourceUrl": "https://www.prix-carburants.gouv.fr/rubrique/opendata/",
+                        "party": null
+                      },
+                      {
+                        "id": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                        "point": {
+                          "label": "TEST ONLY — Night 1 Riverside",
+                          "coordinates": [
+                            4.862,
+                            45.3
+                          ]
+                        },
+                        "kind": "stay",
+                        "reservation": "planned",
+                        "checkin": "2026-10-07",
+                        "checkout": "2026-10-08",
+                        "phone": "+33123456781",
+                        "sourceUrl": "https://docs.liteapi.travel/reference/get_data-hotel",
+                        "party": {
+                          "adults": 2,
+                          "children": 0,
+                          "rooms": 1
+                        }
+                      }
+                    ],
+                    "rules": {
+                      "maxContinuousDrivingSeconds": 9000,
+                      "maxDailyDrivingSeconds": 14400,
+                      "minimumBreakSeconds": 900,
+                      "minimumOvernightRestSeconds": 28800
+                    },
+                    "initialContinuousDrivingSeconds": 0,
+                    "initialDailyDrivingSeconds": 0,
+                    "restSeconds": [
+                      {
+                        "stopId": "fuel-journey-8ef6005d-0f25-451f-a581-59fc2e7a5973",
+                        "seconds": 1800
+                      },
+                      {
+                        "stopId": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                        "seconds": 28800
+                      }
+                    ],
+                    "arrivalWindows": {
+                      "version": 1,
+                      "stops": [
+                        {
+                          "stopId": "fuel-journey-8ef6005d-0f25-451f-a581-59fc2e7a5973",
+                          "required": false,
+                          "earliestLocal": null,
+                          "latestLocal": null,
+                          "allowWait": false
+                        },
+                        {
+                          "stopId": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                          "required": false,
+                          "earliestLocal": null,
+                          "latestLocal": null,
+                          "allowWait": false
+                        }
+                      ],
+                      "destination": {
+                        "required": false,
+                        "earliestLocal": null,
+                        "latestLocal": null,
+                        "allowWait": false
+                      }
+                    }
+                  }
+                },
+                "stays": [
+                  {
+                    "stopId": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                    "quote": {
+                      "quoteToken": "KiS_hu-WoYLfFuMQz3_9wmVK4TfRZ_gg",
+                      "hotelId": "test-only-joint-night-0-hotel-1",
+                      "offerId": "test-only-joint-offer-0-1",
+                      "childAges": [],
+                      "guestNationality": "FR"
+                    }
+                  }
+                ],
+                "tolls": "unknown"
+              },
+              {
+                "id": "easy-38a18975-8987-4736-a2ee-494a5d6c0c27",
+                "journey": {
+                  "energy": {
+                    "quoteToken": "RGMkRFTU1iOv5b2XSf_fexGKR3g31w7-",
+                    "routeIds": [
+                      "test-only-fuel-road-5"
+                    ],
+                    "vehicle": {
+                      "kind": "petrol",
+                      "capacityMilliUnits": 25000,
+                      "initialMilliUnits": 12000,
+                      "reserveMilliUnits": 1000,
+                      "consumptionMilliUnitsPer100Km": 6000
+                    },
+                    "stops": [
+                      {
+                        "id": "fuel-journey-724add47-f1e8-42c4-a4ea-b1db916f8afc",
+                        "elapsedSeconds": 0,
+                        "energyRequired": true,
+                        "point": {
+                          "label": "TEST ONLY — Hill refill avenue, TEST ONLY fixture town",
+                          "coordinates": [
+                            4.813,
+                            45.451
+                          ]
+                        },
+                        "costs": [
+                          {
+                            "id": "other-stop",
+                            "cents": null
+                          }
+                        ],
+                        "energyOffers": [
+                          {
+                            "id": "reported-fill",
+                            "purchaseMilliUnits": 3201,
+                            "fromMilliUnits": null,
+                            "durationSeconds": 300,
+                            "costCents": null,
+                            "unknownComponents": []
+                          }
+                        ]
+                      },
+                      {
+                        "id": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                        "elapsedSeconds": 1800,
+                        "energyRequired": false,
+                        "point": {
+                          "label": "TEST ONLY — Night 1 Riverside",
+                          "coordinates": [
+                            4.862,
+                            45.3
+                          ]
+                        },
+                        "costs": [
+                          {
+                            "id": "other-stop",
+                            "cents": 0
+                          }
+                        ],
+                        "energyOffers": []
+                      }
+                    ],
+                    "terminal": {
+                      "minimumMilliUnits": 5000,
+                      "comparisonMode": "equal-inventory",
+                      "inventoryPriceMilliEurosPerUnit": null
+                    },
+                    "ranking": {
+                      "valueOfTimeCentsPerHour": 1000,
+                      "maxExtraSeconds": null,
+                      "maxCashCostCents": 50000
+                    },
+                    "fuelPrices": [
+                      {
+                        "stopId": "fuel-journey-724add47-f1e8-42c4-a4ea-b1db916f8afc",
+                        "offerId": "reported-fill",
+                        "fuelToken": "Qow9yw5WDQe7gnc9Uwf0LvN5pQXi2WpQ",
+                        "stationId": "test-only-fuel-hill",
+                        "fuel": "E10",
+                        "compatible": true,
+                        "extraCostCents": 0
+                      }
+                    ]
+                  },
+                  "context": {
+                    "departureDate": "2026-10-07",
+                    "schedule": {
+                      "version": 1,
+                      "timeZone": "Europe/Paris",
+                      "departureTime": "08:00",
+                      "stops": [
+                        {
+                          "stopId": "fuel-journey-724add47-f1e8-42c4-a4ea-b1db916f8afc",
+                          "breakMinutes": 30,
+                          "nextDepartureLocal": null,
+                          "activitySeconds": 300
+                        },
+                        {
+                          "stopId": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                          "breakMinutes": null,
+                          "nextDepartureLocal": "2026-10-08T08:00",
+                          "activitySeconds": 1800
+                        }
+                      ]
+                    },
+                    "party": {
+                      "adults": 2,
+                      "children": 0,
+                      "rooms": 1
+                    },
+                    "stops": [
+                      {
+                        "id": "fuel-journey-724add47-f1e8-42c4-a4ea-b1db916f8afc",
+                        "point": {
+                          "label": "TEST ONLY — Hill refill avenue, TEST ONLY fixture town",
+                          "coordinates": [
+                            4.813,
+                            45.451
+                          ]
+                        },
+                        "kind": "break",
+                        "reservation": "planned",
+                        "checkin": null,
+                        "checkout": null,
+                        "phone": null,
+                        "sourceUrl": "https://www.prix-carburants.gouv.fr/rubrique/opendata/",
+                        "party": null
+                      },
+                      {
+                        "id": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                        "point": {
+                          "label": "TEST ONLY — Night 1 Riverside",
+                          "coordinates": [
+                            4.862,
+                            45.3
+                          ]
+                        },
+                        "kind": "stay",
+                        "reservation": "planned",
+                        "checkin": "2026-10-07",
+                        "checkout": "2026-10-08",
+                        "phone": "+33123456781",
+                        "sourceUrl": "https://docs.liteapi.travel/reference/get_data-hotel",
+                        "party": {
+                          "adults": 2,
+                          "children": 0,
+                          "rooms": 1
+                        }
+                      }
+                    ],
+                    "rules": {
+                      "maxContinuousDrivingSeconds": 9000,
+                      "maxDailyDrivingSeconds": 14400,
+                      "minimumBreakSeconds": 900,
+                      "minimumOvernightRestSeconds": 28800
+                    },
+                    "initialContinuousDrivingSeconds": 0,
+                    "initialDailyDrivingSeconds": 0,
+                    "restSeconds": [
+                      {
+                        "stopId": "fuel-journey-724add47-f1e8-42c4-a4ea-b1db916f8afc",
+                        "seconds": 1800
+                      },
+                      {
+                        "stopId": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                        "seconds": 28800
+                      }
+                    ],
+                    "arrivalWindows": {
+                      "version": 1,
+                      "stops": [
+                        {
+                          "stopId": "fuel-journey-724add47-f1e8-42c4-a4ea-b1db916f8afc",
+                          "required": false,
+                          "earliestLocal": null,
+                          "latestLocal": null,
+                          "allowWait": false
+                        },
+                        {
+                          "stopId": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                          "required": false,
+                          "earliestLocal": null,
+                          "latestLocal": null,
+                          "allowWait": false
+                        }
+                      ],
+                      "destination": {
+                        "required": false,
+                        "earliestLocal": null,
+                        "latestLocal": null,
+                        "allowWait": false
+                      }
+                    }
+                  }
+                },
+                "stays": [
+                  {
+                    "stopId": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+                    "quote": {
+                      "quoteToken": "KiS_hu-WoYLfFuMQz3_9wmVK4TfRZ_gg",
+                      "hotelId": "test-only-joint-night-0-hotel-1",
+                      "offerId": "test-only-joint-offer-0-1",
+                      "childAges": [],
+                      "guestNationality": "FR"
+                    }
+                  }
+                ],
+                "tolls": "unknown"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "id": "ef04f4db-fe89-43b0-b152-840324bcfdac",
+            "planId": "easy-365a6fdc-bfa9-4732-baef-1de972c35c27",
+            "stopId": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+            "quote": {
+              "quoteToken": "KiS_hu-WoYLfFuMQz3_9wmVK4TfRZ_gg",
+              "hotelId": "test-only-joint-night-0-hotel-0",
+              "offerId": "test-only-joint-offer-0-0",
+              "childAges": [],
+              "guestNationality": "FR",
+              "point": {
+                "label": "TEST ONLY — Night 1 Garden",
+                "coordinates": [
+                  4.86,
+                  45.3
+                ]
+              },
+              "checkin": "2026-10-07",
+              "checkout": "2026-10-08",
+              "party": {
+                "adults": 2,
+                "children": 0,
+                "rooms": 1
+              }
+            }
+          },
+          {
+            "id": "4e63725f-0f35-4a42-b57d-ae2b1e53c565",
+            "planId": "easy-365a6fdc-bfa9-4732-baef-1de972c35c27",
+            "stopId": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+            "quote": {
+              "quoteToken": "KiS_hu-WoYLfFuMQz3_9wmVK4TfRZ_gg",
+              "hotelId": "test-only-joint-night-0-hotel-1",
+              "offerId": "test-only-joint-offer-0-1",
+              "childAges": [],
+              "guestNationality": "FR",
+              "point": {
+                "label": "TEST ONLY — Night 1 Riverside",
+                "coordinates": [
+                  4.862,
+                  45.3
+                ]
+              },
+              "checkin": "2026-10-07",
+              "checkout": "2026-10-08",
+              "party": {
+                "adults": 2,
+                "children": 0,
+                "rooms": 1
+              }
+            }
+          },
+          {
+            "id": "547f521a-af1d-4eb0-893f-b8edd5f8b7b5",
+            "planId": "easy-c3903a17-9654-405f-a485-8a9e85cd66c5",
+            "stopId": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+            "quote": {
+              "quoteToken": "KiS_hu-WoYLfFuMQz3_9wmVK4TfRZ_gg",
+              "hotelId": "test-only-joint-night-0-hotel-0",
+              "offerId": "test-only-joint-offer-0-0",
+              "childAges": [],
+              "guestNationality": "FR",
+              "point": {
+                "label": "TEST ONLY — Night 1 Garden",
+                "coordinates": [
+                  4.86,
+                  45.3
+                ]
+              },
+              "checkin": "2026-10-07",
+              "checkout": "2026-10-08",
+              "party": {
+                "adults": 2,
+                "children": 0,
+                "rooms": 1
+              }
+            }
+          },
+          {
+            "id": "63bbcc4e-3fa4-4587-b9cf-61dda211828a",
+            "planId": "easy-c3903a17-9654-405f-a485-8a9e85cd66c5",
+            "stopId": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+            "quote": {
+              "quoteToken": "KiS_hu-WoYLfFuMQz3_9wmVK4TfRZ_gg",
+              "hotelId": "test-only-joint-night-0-hotel-1",
+              "offerId": "test-only-joint-offer-0-1",
+              "childAges": [],
+              "guestNationality": "FR",
+              "point": {
+                "label": "TEST ONLY — Night 1 Riverside",
+                "coordinates": [
+                  4.862,
+                  45.3
+                ]
+              },
+              "checkin": "2026-10-07",
+              "checkout": "2026-10-08",
+              "party": {
+                "adults": 2,
+                "children": 0,
+                "rooms": 1
+              }
+            }
+          },
+          {
+            "id": "4486dca8-7464-4149-8b4a-0441bb218cb8",
+            "planId": "easy-38a18975-8987-4736-a2ee-494a5d6c0c27",
+            "stopId": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+            "quote": {
+              "quoteToken": "KiS_hu-WoYLfFuMQz3_9wmVK4TfRZ_gg",
+              "hotelId": "test-only-joint-night-0-hotel-0",
+              "offerId": "test-only-joint-offer-0-0",
+              "childAges": [],
+              "guestNationality": "FR",
+              "point": {
+                "label": "TEST ONLY — Night 1 Garden",
+                "coordinates": [
+                  4.86,
+                  45.3
+                ]
+              },
+              "checkin": "2026-10-07",
+              "checkout": "2026-10-08",
+              "party": {
+                "adults": 2,
+                "children": 0,
+                "rooms": 1
+              }
+            }
+          },
+          {
+            "id": "6dea20d4-0072-488f-ad94-c1249d2f4539",
+            "planId": "easy-38a18975-8987-4736-a2ee-494a5d6c0c27",
+            "stopId": "journey-stay-e5286fd0-e319-4e0f-801f-b64945f9fb37",
+            "quote": {
+              "quoteToken": "KiS_hu-WoYLfFuMQz3_9wmVK4TfRZ_gg",
+              "hotelId": "test-only-joint-night-0-hotel-1",
+              "offerId": "test-only-joint-offer-0-1",
+              "childAges": [],
+              "guestNationality": "FR",
+              "point": {
+                "label": "TEST ONLY — Night 1 Riverside",
+                "coordinates": [
+                  4.862,
+                  45.3
+                ]
+              },
+              "checkin": "2026-10-07",
+              "checkout": "2026-10-08",
+              "party": {
+                "adults": 2,
+                "children": 0,
+                "rooms": 1
+              }
+            }
+          }
+        ]
+      },
+      "body": {
+        "error": {
+          "code": "MEAL_OBLIGATION_UNSUPPORTED",
+          "message": "A required meal has no qualified stop in its declared window.",
+          "fields": [
+            {
+              "meal": "lunch",
+              "localDate": "2026-10-07",
+              "timeZone": "Europe/Paris",
+              "start": "12:00",
+              "end": "14:00",
+              "minimumMinutes": 30
+            }
+          ]
+        }
+      },
+      "status": 400
+    }
+  ],
+  "counts": {
+    "roads": 5,
+    "food": 0,
+    "restaurantFetches": 0,
+    "fuel": 3,
+    "charging": 0,
+    "quotes": 0,
+    "hotels": 1,
+    "comparison": 1
+  },
+  "screenshots": [
+    "joint-noon-recovery-en-390.png",
+    "joint-noon-recovery-fr-320.png"
+  ],
+  "errors": [],
+  "gps": 0
+}

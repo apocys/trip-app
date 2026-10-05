@@ -1,0 +1,236 @@
+{
+  "status": "pass",
+  "sourceHashes": {
+    "scripts/browser-navigation.mjs": "bd48966b358a7295ffe2f0e63c254c24153ef82d09b6287b07dae450de19e27b",
+    "public/app.js": "19c093f6ebd3effd66dec7e8e9e1aae6ccf762bd656da5c5fe735155d9992c96",
+    "public/google-reviews.mjs": "47aaae848ce91f1ca9932f864fc978f7d0f9a82ff82ed1e7cdd6b647e40c299a",
+    "public/sw.js": "2b7060237e84cd303e8bc5b995efd839b60ba62045623eb9175eab750aa400b2",
+    "public/navigation.mjs": "672dea08fea78cac28fe14c12db43947a42654f61518d3b2208baad4b56b0e65",
+    "public/easy-trip-drafts.mjs": "300cb288494cf7b5aec80b413df019187a3c597eadbc9e286684f7a1de6d7804",
+    "public/easy-hotel-drafts.mjs": "b4d5713d98857a4790fdd60d691cf8777f41ea4d67ca36f58bc664349d7da293",
+    "public/easy-joint-drafts.mjs": "1898156dfa85c39741507907b8fc553f09e46283a2b372654a5298f95f48b2ff",
+    "public/overnight-journeys.mjs": "5412364e07ef04f8635416db6d62cfec187300a63f5983ce04a1f708288d4c93",
+    "public/trip-source-preparation-ui.mjs": "2a1bfa6b2531d9c3109c682dd4eef432c29c1aa1775546e342d9896a8cb200ea",
+    "public/trip-source-preparation-i18n.mjs": "f6990cd271c5dac75d5d92ee121da1520e0a028a97b7fa2ab4fa73889307b5be",
+    "public/trip-source-preparation.css": "9fecbd3f834809b38a17a2270e53a0a12443f2ec35a5a84f9cf631707b7a22ae",
+    "public/itinerary-comparison-ui.mjs": "096c420067a18cf5e962e15cc9c4b104728d925d87baecf83f3d312a9548a621",
+    "public/meal-source-preparation.mjs": "3e0a2d41016b183ea9b6eb754f7466e4e436dcdf739e3544a4a395cbb065dff0",
+    "public/meal-road-search-ui.mjs": "3be7d5c61887cf4d8bafd47e539955e022054a91b1823257c4d4153d117d8d01",
+    "public/trip-schedule.mjs": "a6b917802ecf9846823a714b6f10e5113f57b4b5b37cd5758d3d7d715946120b",
+    "public/energy-plan-ui.mjs": "ebcf1a5fc703cf5d3c815b385609d08d96ad45d99704fc55d1f231f6c22bf03a",
+    "public/overnight-journeys-ui.mjs": "0647bf2946a8a8ad048e6a3ea757e46b0003139208e504a5137944a797a6f6b2",
+    "public/stay-source-preparation.mjs": "e5b941bd8a510615e0d750b966955113cab2e4d7ff2121972277d3a91a018be6",
+    "server/live-trip.mjs": "2134dc24370e13926d1f754eb089fea1d5c6a037e59ea21fce2b791c806ffe62",
+    "server/meal-corridor.mjs": "71a8cd4b9551b0e61ddb825b229809ecad5b45438573523b1d9d29ae42127358",
+    "server/itinerary-comparison.mjs": "df99fb919a55e8b1dfb730f5f039d7fdf5cfbd122e2148dcf527fa328b156b0f",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "6a5810209f25bb9015d7c852fc472a0862378de773eb368e8b1c4f17a85ee9aa",
+    "scripts/decision-cards-joint-browser-check.mjs": "cc69af43aad336f6e270e3ceae785d6951e66dec9343400ea53ec430d2ee28b1",
+    "public/app-shell.css": "aaf6af64a5ee898859f280c415fa99b3dc12376ee363a01e2034de9bfd109820",
+    "public/i18n.mjs": "f9c61dc431aada7259a284e23d1758125f12a94cace2656d6b325d697a51267d",
+    "public/index.html": "0c7f65036d8cb94b3cc0a45e814d33ca1d16e72ca05edd732107012438b7e3e8",
+    "public/icons.mjs": "9d7b5a63ae281b238393f084be41484b64bc2354f478ff46e0e3647ff68d6ac4"
+  },
+  "checks": [
+    {
+      "name": "Joint card uses exact admitted activity/rest destination timing and source room identity",
+      "result": "pass",
+      "evidence": "Thu 8 Oct, 16:00; full cost/booking/access/preferences remain unconfirmed."
+    },
+    {
+      "name": "Joint reviewed Apply preserves the exact assessed destination without provider work",
+      "result": "pass",
+      "evidence": "Exact activity and entered overnight timing, original range/driving constraints; no automatic booking or new authority."
+    }
+  ],
+  "screenshots": [
+    "easy-joint-hotels-results-en-320.png",
+    "easy-joint-hotels-results-en-390.png",
+    "easy-joint-hotels-review-en-390.png",
+    "easy-joint-hotels-results-fr-320.png",
+    "easy-joint-hotels-results-fr-390.png",
+    "easy-joint-hotels-review-fr-390.png"
+  ],
+  "touchChecks": [
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 238,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 238,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 238,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 238,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 124,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "widthPx": 124,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 159,
+      "heightPx": 44
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "widthPx": 159,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 238,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 238,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 238,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 238,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 124,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "widthPx": 124,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 44,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 300,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 159,
+      "heightPx": 44
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "widthPx": 159,
+      "heightPx": 44
+    }
+  ],
+  "counts": {
+    "roads": 5,
+    "restaurants": 12,
+    "hotels": 1,
+    "comparison": 1,
+    "fuel": 0,
+    "charging": 0,
+    "evQuotes": 0,
+    "advanced": 0
+  },
+  "gps": 0,
+  "errors": [],
+  "scope": "TEST ONLY actual served private joint hotel/meal comparison, exact admitted clock and Apply. Synthetic providers, no traffic/GPS/booking/physical navigation."
+}

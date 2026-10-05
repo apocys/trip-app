@@ -1,0 +1,57 @@
+{
+  "status": "review-reproduced-p1-not-accepted",
+  "frozen_patch_sha256": "b24ff85e84f55d72bd93530751c304839ac76b29548c66307533664e6f7e8640",
+  "freeze_files_count": 36,
+  "candidate_files_match_freeze": true,
+  "reproduction_files": {
+    "meal-requalification-reproduction.mjs": "0be2d26d0c3ea7b2546f9c9100ad1b4233b069e3c7a9b1ad9378b5a3fa471525",
+    "meal-requalification-reproduction.json": "95ff6d07598420737fa905199c17e367d0aa504cbc4c7f62f4cbdda9c256cae6",
+    "meal-requalification-reproduction-third.log": "62d847965d4b3d0dee9be57a2f7e2e9b8ae5b632c4d27e1172adae3ebeb47359"
+  },
+  "reproduction_matches_freeze": {
+    "public/app.js": true,
+    "public/easy-energy-review.mjs": true,
+    "public/easy-ev-drafts.mjs": true,
+    "public/easy-ev-trip-drafts.mjs": true,
+    "public/easy-fuel-drafts.mjs": true,
+    "public/easy-joint-drafts.mjs": true,
+    "public/easy-stop-replacement.mjs": true,
+    "public/overnight-alternatives.mjs": true,
+    "public/planner-response.mjs": true,
+    "public/sw.js": true,
+    "public/trip-source-preparation-i18n.mjs": true,
+    "public/trip-source-preparation-ui.mjs": true,
+    "public/trip-source-preparation.css": true,
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": true,
+    "scripts/joint-hotel-replacement-browser-check.mjs": true,
+    "server/app.mjs": true,
+    "server/live-trip.mjs": true,
+    "server/planning-operations.mjs": true,
+    "server/planning-review-energy.mjs": true
+  },
+  "parent_live_trip_sha256": "2134dc24370e13926d1f754eb089fea1d5c6a037e59ea21fce2b791c806ffe62",
+  "known_current_source_evidence": {
+    "browser-joint-final-petrol-three": {
+      "sha256": "f0a33469e28ca96c5caf3e3e7c2d45477fb37a6e6fe8f2adb0a916247d7b7d5f",
+      "status": "pass",
+      "readingMs": 180000,
+      "freeze_overlap_files": 19,
+      "all_overlap_matches": true
+    },
+    "browser-joint-final-ev-five": {
+      "sha256": "c4ef8544f31de0ba539ff2a10613d10ca52d7c75a4191794b726ff910f96f6bd",
+      "status": "pass",
+      "readingMs": 300000,
+      "freeze_overlap_files": 19,
+      "all_overlap_matches": true
+    },
+    "browser-joint-final-noon": {
+      "sha256": "361a0999ad0c0218892bc0505d4b489b1880d0aceb312ba63de685e0c337b90d",
+      "status": "pass",
+      "readingMs": null,
+      "freeze_overlap_files": 19,
+      "all_overlap_matches": true
+    }
+  },
+  "review_report_sha256": "f5007e6121789494b351bdca6eca126c5819d466115d9e32a31ddd1bd008c1a0"
+}
