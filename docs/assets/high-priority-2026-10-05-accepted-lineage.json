@@ -1,0 +1,92 @@
+{
+  "status": "pass",
+  "nodeTests": 3012,
+  "browserGroups": 564,
+  "browserSuites": 43,
+  "sourceFiles": 670,
+  "lintFiles": 537,
+  "containerChecks": 3,
+  "proxyChecks": 67,
+  "receiptSha256": "e65e3f8d3125af0c9c8be1fcd5d6f2d6007fccafcb78cd0a8631145176916fd4",
+  "containerReceiptSha256": "f4123fa2f17ae7a43ba74d46bc60309d19232abcfbe1c6f85fa7ecdf156e3bfe",
+  "proxyReceiptSha256": "80dde27c79106e41dc04200f8b9934ceb8bd342a2b30a81e4a2b14bd7c31e0fa",
+  "manualGates": [
+    {
+      "id": "authentic-trip",
+      "roadmap": [
+        "R05",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11"
+      ],
+      "requirement": "Licensed authentic meal, stay, energy and toll evidence for a complete reviewed itinerary, including contact fallback and missing/expired rates.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "signed-phones",
+      "roadmap": [
+        "R16",
+        "R17",
+        "R18"
+      ],
+      "requirement": "Exact signed Android/iOS artifact and HTTPS origin: physical GPS/consent, notifications, fold/IME/lifecycle, offline scope and receiving-map destination/order/return.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "operations",
+      "roadmap": [
+        "R19",
+        "R20",
+        "R21",
+        "R22"
+      ],
+      "requirement": "Approved hosting, TLS, privacy, measured budgets/load, provider outage, restore and rollback acceptance.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "traveller",
+      "roadmap": [
+        "R02",
+        "R03",
+        "R24",
+        "R25"
+      ],
+      "requirement": "Uncoached supported-trip completion, correct understanding of price/booking uncertainty, accessibility and visual rights.",
+      "status": "not-accepted"
+    }
+  ],
+  "productionDeployed": false,
+  "acceptedExecutable": "955f20cf7c797c7be55af2aa8acd4fca44bb2ba2",
+  "rawReceiptBaseRevision": "23b679df32bd8b438b3c1a4302f787c5cc145b7e",
+  "rawReceiptCapturedOnDirtyBase": true,
+  "cleanCloneFullGateRerun": false,
+  "gitArchiveSourceParity": {
+    "files": 670,
+    "allMatch": true
+  },
+  "releaseTag": "v0.3.0-beta.2",
+  "unchangedNativeWrapper": {
+    "version": "0.3.0-beta.1",
+    "versionCode": 20261005,
+    "sha256": "001c193ff02c58c7689fb9a278a20f47338e47f8d6d93e189215ea87def98470",
+    "bytes": 955067,
+    "nativeAndPackageUnchangedFromAccepted064a66f7": true,
+    "currentWebPhysicalDeviceMatrixAccepted": false
+  },
+  "controlledEvidenceZip": {
+    "releaseAsset": "Miloroute-beta2-controlled-evidence.zip",
+    "sha256": "0d07a317f3a84d946a777abe506f8056cbbfbb620c153cc2e11b824508486895",
+    "bytes": 47296524,
+    "files": 762,
+    "buildWorkspaceAndPrivateSigningStateExcluded": true
+  },
+  "deliveryScope": "Temporary sample/unverified-data web beta; no provider activation or production deployment. Source commit and metadata-only descendants must retain all670 fingerprints.",
+  "optionalWhitespaceDiagnostic": {
+    "file": "scripts/joint-hotel-replacement-browser-check.mjs",
+    "line": 50,
+    "scope": "One space-only blank line; mandatory537-file source hygiene passed. Frozen tested bytes retained; remove during a future qualified source edit.",
+    "gitCachedWhitespaceCheckPassed": false
+  }
+}

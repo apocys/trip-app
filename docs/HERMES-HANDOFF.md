@@ -1,6 +1,69 @@
 # Hermes account and deployment handoff
 
-**Current local handoff:** [readable setup and honest partial plans](EASY-READINESS.md), [ranked roadmap](EXPERIENCE-ROADMAP.md). **2,868 Node tests / 487 browser groups / all 30 mandatory suites**, lint across 497 files, both typechecks and matching build/served bytes. Accepted Git source parity is 623; the raw receipt was captured on dirty base ecac02b, not a clean-clone rerun.
+**Current verified handoff — 5 October 2026:** [Highest-priority repairs](HIGH-PRIORITY-FIXES-2026-10-05.md), [remaining ordered roadmap](EXPERIENCE-ROADMAP.md), [source lineage](assets/high-priority-2026-10-05-accepted-lineage.json). **3,012 Node tests / 564 browser groups / all 43 suites**, lint across 537 files, both typechecks, 670 exact Git-archive fingerprints; actual Docker 3 checks / Caddy 67 checks. Four manual gate families and all six broad P0 gates remain open. No production service is deployed.
+
+Copy-paste follow-up for Hermes:
+
+```text
+Repository: https://github.com/apocys/trip-app
+Worktree: /Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app
+Branch: main
+Accepted executable: 955f20cf7c797c7be55af2aa8acd4fca44bb2ba2
+Release: v0.3.0-beta.2 (web/runtime qualification)
+Receipt: docs/assets/high-priority-2026-10-05-accepted-release-verification.json
+Receipt SHA256: e65e3f8d3125af0c9c8be1fcd5d6f2d6007fccafcb78cd0a8631145176916fd4
+Evidence ZIP: Miloroute-beta2-controlled-evidence.zip
+ZIP SHA256: 0d07a317f3a84d946a777abe506f8056cbbfbb620c153cc2e11b824508486895
+Android asset: Miloroute-0.3.0-beta.1.apk, unchanged wrapper20261005
+APK SHA256: 001c193ff02c58c7689fb9a278a20f47338e47f8d6d93e189215ea87def98470
+Temporary beta origin: https://cite-scene-until-cattle.trycloudflare.com
+This Mac/tunnel must stay running. No owned production origin is configured.
+Native/package bytes are unchanged from064a66f7. Signed GPS/reminder/tap proof
+covers that prior web runtime; current-web/iOS/receiving-map matrix remains open.
+
+Read HIGH-PRIORITY-FIXES-2026-10-05.md, CAPABILITIES.md, PRODUCTION.md,
+GOOGLE-VENUE-DETAILS.md, RELEASE-GATE.md and BETA-2026-10-05.md.
+Use the managed EU-host recipe first; add OSRM only after measured need/coverage.
+Local tested base images (review/update digests for the chosen staging host):
+node@sha256:6c74791e557ce11fc957704f6d4fe134a7bc8d6f5ca4403205b2966bd488f6b3
+caddy@sha256:6aeddd44c3078b0f9a35206472a11420648a79c184603ef95957d0a20044cb2b
+Supply an owned trusted HTTPS origin and restricted approved provider accounts
+privately. Start with providers disabled and zero caps; no automatic subscription,
+booking/payment or paid probes. Record supplier/display/identity/privacy rights.
+Stop ALL app instances before deliberate initial migration. Preserve spent
+provider counters. Separate private Google mappings and view-admission sidecar
+from billing state; app runtime UID1000 owns directory0700/files0600. Initialize
+only a genuinely missing sidecar, as runtime UID, with:
+node scripts/init-google-venue-admissions.mjs /state/google-views.json --instances-stopped
+Do not replace/reset existing state. Google console billing quotas and browser
+key/referrer restrictions are required; iframe admissions do not measure every
+billable SDK event. Run provider-preflight.mjs with private configuration: missing
+or exhausted sidecars must fail closed without spending.
+
+Use /api/health for cheap liveness200; readiness503 is expected for unmet gates.
+/api/providers and /api/readiness share bounded physical ledger reads; honor
+busy503/Retry-After and physical drains. Do not extend source clocks, reset spent
+attempts, invent taxes/fees, omit meals or count dining as overnight rest.
+For any functional source/configuration change, repeat the full43-suite gate on
+exact proposed bytes, including REAL180000/300000ms reading. Keep failed receipts.
+Retain source/build/served parity, typed numeric corrections, stable stop identities,
+separate walking handoffs and failed-charger qualification through main-app Apply.
+One optional whitespace diagnostic at joint-hotel helper50 is recorded in lineage;
+remove during the next qualified source edit without altering assertions.
+
+Separately accept authentic complete party cash/timing, legal entrances/hours/hard
+needs, genuine availability/tariffs/reachable EV backup and licensed Google details;
+exact signed Android/iOS origins, GPS/alerts/fold/IME/process loss/cold taps and all
+receiving-map parts/order/return; hosted TLS/hung work/load/privacy/restore/compatible
+rollback preserving counters; uncoached supported and unsupported-shape travellers.
+True two-night during-stay dining and fresh changed-host/restaurant cases stay open.
+Rebuild/sign Android for the owned origin before broader distribution; protect
+upload/beta keys privately. Provider credentials alone do not accept launch gates.
+Report exact Git/artifact/host/signing/receiving-app identities, commands, PASS/FAIL,
+spend/counter continuity, remaining blockers and whether anything was deployed.
+```
+
+**Previous local handoff — historical setup scope:** [readable setup and honest partial plans](EASY-READINESS.md), [ranked roadmap](EXPERIENCE-ROADMAP.md). **2,868 Node tests / 487 browser groups / all 30 mandatory suites**, lint across 497 files, both typechecks and matching build/served bytes. Accepted Git source parity is 623; the raw receipt was captured on dirty base ecac02b, not a clean-clone rerun.
 
 ```text
 Worktree: /Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app
