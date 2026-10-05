@@ -1,0 +1,102 @@
+{
+  "scope": "Residual A33 provider-capability physical bound; direct parent owned hunks, not full stage acceptance",
+  "head": "ecac02bad0a3a577337f9c9ce668f7249d4446be",
+  "ownedFiles": [
+    "server/app.mjs",
+    "tests/liveness-readiness.test.mjs"
+  ],
+  "sourceHashes": {
+    "server/app.mjs": "45795e9d63bfbabf3c28d16a5e92dab3bdcf9451362171d4313a6c890243a508",
+    "tests/liveness-readiness.test.mjs": "b2c72ee2a807bcea2d01c8d1257f31ddb3d950bf39cd00f57665c201043f63fa"
+  },
+  "ownedPatchSha256": "996fabdfa61a3a540397233e93cd3a09fc06785e8a4f1396f586c25596ef09fc",
+  "baselineAppSha256": "461f1e438ef6a5f15d8d1ea0e0f1f5287ded15825660edf2613b6ad59309ed8d",
+  "baselineOriginalSixTestsSha256": "485300afc5b909c9c8d5456a8fd18b16e30e37b83059e5b67ba7adc3197557d2",
+  "preservation": {
+    "readinessAndHealthHandlersUnchanged": true,
+    "shutdownSectionUnchanged": true,
+    "originalSixTestsUnchanged": true,
+    "ownedPatchSha256": "996fabdfa61a3a540397233e93cd3a09fc06785e8a4f1396f586c25596ef09fc",
+    "shutdownSectionSha256": "ea06ac152907e51886ea078ae02588924084ebc0b0c8c1d8f99e65beb77f8640"
+  },
+  "verification": {
+    "initialRuntimeRed": {
+      "log": "red.log",
+      "tests": 12,
+      "pass": 7,
+      "fail": 5,
+      "existingSixPass": true
+    },
+    "actualPrivateLedgerRed": {
+      "log": "real-ledger-red.log",
+      "tests": 3,
+      "pass": 0,
+      "fail": 3,
+      "sourceInventory": "real-ledger-red-source-hashes.json",
+      "scope": "Original app runtime copied into ignored test tree; actual private budget and test-owned directory lock, HTTP concurrency/deadline/disconnect. No parent runtime reversion."
+    },
+    "green": {
+      "log": "green-real-ledger.log",
+      "tests": 15,
+      "pass": 15,
+      "fail": 0
+    },
+    "focused": {
+      "log": "focused-final-with-real-ledger.log",
+      "tests": 253,
+      "pass": 253,
+      "fail": 0,
+      "realShutdownCases": 14
+    },
+    "bothTypechecks": {
+      "pass": true,
+      "log": "typecheck-final-with-real-ledger.log",
+      "projects": [
+        "jsconfig.json",
+        "jsconfig.sw.json"
+      ]
+    },
+    "lint": {
+      "pass": true,
+      "files": 497,
+      "log": "lint-final-with-real-ledger.log"
+    }
+  },
+  "boundaries": {
+    "physicalStatus": "At most one shared producer across public readiness/capability handlers and principals; occupied until actual status settles after cancellation/deadline. Normal admission/origin rules unchanged.",
+    "busy": "503 + Retry-After:1, no budget/gates/capability value or stale Ready, explicit productionReady/fullProductReady false and upstreamHealth not-probed",
+    "health": "Static liveness and original readiness/health handler bytes preserved",
+    "budget": "Actual private-ledger tests verify exact durable bytes unchanged; zero reservations and supplier calls",
+    "scope": "Public introspection reads only; supplier reservation work is separately governed by existing lifetime/budget contracts",
+    "fullGate": "Not run by this agent; root owns exact final integration gate",
+    "productionSupplierHostedNative": "Not activated/accepted",
+    "processes": "All owned Node tests/typecheck/lint and existing child tests terminal; no persistent candidate process"
+  },
+  "toolchain": {
+    "node": "/Users/apocys/.SentinelOS/node/bin/node",
+    "typescript": "/opt/homebrew/lib/node_modules/openclaw/node_modules/typescript/lib/tsc.js",
+    "typeRoots": "/opt/homebrew/lib/node_modules/openclaw/node_modules/@types"
+  },
+  "artifactHashes": {
+    "HANDOFF.md": "f97bc1be81a38227e02ba686ad2094eadcda0090b9cec9336f9e4f83f4a521b1",
+    "PLAN.md": "9c36f10d813ba52809a451bb1d9177ef3bf591aa58f9f587cd05666a299c981b",
+    "app-before.mjs": "461f1e438ef6a5f15d8d1ea0e0f1f5287ded15825660edf2613b6ad59309ed8d",
+    "baseline-hashes.json": "089ad4613123c21d50333852b458e2ad48434683f9f99e25cf4c25077e683337",
+    "file-hashes.json": "d1d9dc4f3be67c0856f650360656153db8fa01c064a012a5176f5afcb2078bf7",
+    "focused-final-with-real-ledger.log": "71f92b1a4a5ffb9d4b1e1c002e10e90ac970305e7542d0ea4203c55ace80ab37",
+    "focused-final.log": "d394992b6ffe1f2ce19bae71997b21afdcf47752a32274fd0ff15715fbad0e99",
+    "green-first.log": "c2cb86ad9e5f3bf62293ed9f62ff8ce0ca12fc915a5064dd89d0f2af47a3d37c",
+    "green-real-ledger.log": "a09f5d03dfc9a6822c1ef8d9260e5689406da0379bde7474e89805fc2edc6a9b",
+    "lint-final-with-real-ledger.log": "306bc37ca14f3b892bb539d18514038b1c9033be6c2ed4e14b54a6c9a1ea2ac1",
+    "lint-final.log": "ad2257b517c2c06af7e645b2df7745a19179a07f61d445efa794f4bf4896038b",
+    "owned-change.patch": "996fabdfa61a3a540397233e93cd3a09fc06785e8a4f1396f586c25596ef09fc",
+    "real-ledger-red-source-hashes.json": "5f93ac0ca671a4028b15bdb74a00065f76928da94c7818e50128dbad673b8575",
+    "real-ledger-red.log": "3dfb1c78f393a42c5191b4a16bba9614e83b5a2d9a4f12a57e5038459b68bde4",
+    "red.log": "ec6dabd3fcc8438e0076c7c41783b7d954dc87ae634b0fae0a1587ae711038bf",
+    "scope-proof.json": "c3cad8eb957e0511cd834fab686cad0ee8a7f7e17d6193e93fa65072954a9da2",
+    "tests-before.mjs": "485300afc5b909c9c8d5456a8fd18b16e30e37b83059e5b67ba7adc3197557d2",
+    "toolchain-path-failure.log": "eb6a57708e0772dd0441d2ff5bb5fa5627122a2cd770ca2d51db114ebf352298",
+    "typecheck-final-with-real-ledger.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "typecheck-final.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

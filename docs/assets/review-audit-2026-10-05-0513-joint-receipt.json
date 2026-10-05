@@ -1,0 +1,306 @@
+{
+  "status": "isolated-WIP-review-not-acceptance",
+  "checkedAt": "2026-10-05T05:13:56.872683+00:00",
+  "parent_mutated": false,
+  "scope": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/lifecycle-candidate",
+  "patch": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/lifecycle-implementation/joint-current-review.patch",
+  "patch_sha256": "1218a08dc85d85483ce13a321ae7ed4ac2c315c25a045a07dd8ecbd86a852a14",
+  "source_snapshot": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/lifecycle-implementation/joint-current-review-source",
+  "files": [
+    {
+      "path": "public/app.js",
+      "before": "e7117abdb19fac15eaf8f989790bac40512bc4a6eb0b004aafbbb3628a0422a1",
+      "after": "cdc784d571d53b7f81e6c0bd223b1b0ff39902646c2f3cfece14482b3a167a5d",
+      "bytes": 139379
+    },
+    {
+      "path": "public/easy-energy-review.mjs",
+      "before": null,
+      "after": "2aa3712e9490ba7856ca59a89b37bd85156af6cdd49d91d380a98e027e6ae36c",
+      "bytes": 5818
+    },
+    {
+      "path": "public/easy-ev-drafts.mjs",
+      "before": "a1f71b356320067d01b30172f9ada5db670f3b392813861e6d4ca43be3b0e4d5",
+      "after": "5a9ed7852b5e3cfd2ff18255f53e3628f2d6467ea76bf677a5dc76d4dc9c9fa4",
+      "bytes": 30391
+    },
+    {
+      "path": "public/easy-ev-trip-drafts.mjs",
+      "before": "cae69be60a430239963f755a7e3c5c42c8903cceb35a27344a7bf524f2c19cdb",
+      "after": "47e2649ee2978f11166677f07bf902dfc28939cc9bc3efb18ac139c75d102bab",
+      "bytes": 4217
+    },
+    {
+      "path": "public/easy-fuel-drafts.mjs",
+      "before": "335555eafc7fdc424dd6eec2e9060d800b1cd4568ff3eca02c77365d2b7bd561",
+      "after": "974afa366154fbb5ba5315f335d66ec559f064efa042be719a6e6aa0249eb742",
+      "bytes": 20301
+    },
+    {
+      "path": "public/easy-joint-drafts.mjs",
+      "before": "1898156dfa85c39741507907b8fc553f09e46283a2b372654a5298f95f48b2ff",
+      "after": "01486aaf633194ad41987a4f5fa02e6385f739a005eb68662975a9d2d88a420b",
+      "bytes": 31018
+    },
+    {
+      "path": "public/easy-stop-replacement.mjs",
+      "before": null,
+      "after": "2cb6223dbeea2a4e70b5a6c0e72e54972263247df1ab10dc92074fbe8269ebd0",
+      "bytes": 18323
+    },
+    {
+      "path": "public/overnight-journeys-ui.mjs",
+      "before": "0647bf2946a8a8ad048e6a3ea757e46b0003139208e504a5137944a797a6f6b2",
+      "after": "639fd9482a063f8d1d54d8df14f43c18f4a850a7d8951cd190b25d7faa4f5e38",
+      "bytes": 41569
+    },
+    {
+      "path": "public/planning-operation-request.mjs",
+      "before": "d4a2bcb537237b2e695d9a4b396957cadc9df1a2cf4dc3991e5cf2a488143161",
+      "after": "e76b07643fb9a5cfb3bdc80a55f9c369db8fe8dd79f2910d7eca9b3ac01ed27f",
+      "bytes": 9853
+    },
+    {
+      "path": "public/shell-manifest.json",
+      "before": "56b1678cb168d99da250ec411cb4b05724e7ea2e49c0a1f2ad00a712fae9bcab",
+      "after": "b9c2a3edbbee6054072310a8a201180fada6ebb4041f3ab39d75df46820f39b8",
+      "bytes": 16948
+    },
+    {
+      "path": "public/sw.js",
+      "before": "6e2759a627f0bfb689c3b87060adc5af5d13cd9fee4a57fbeaf7bc02035d77d1",
+      "after": "48dd1504f20b2c20a420e26f648ce5c84cf4aa15eaf564ec47c94049a65736e9",
+      "bytes": 18945
+    },
+    {
+      "path": "public/trip-source-preparation-i18n.mjs",
+      "before": "9fc167086b2abca47e1f2cded7167d835dbde7f46ed73fd9a66ddf0839fffc6a",
+      "after": "b4b41b56ff2c850d8289d79717977a8c14a869856f46e51c16164a88c776187e",
+      "bytes": 22277
+    },
+    {
+      "path": "public/trip-source-preparation-ui.mjs",
+      "before": "11840489832f26be24bdbf6f631157afeb7c2749059b81ee572e7055f67057c4",
+      "after": "63b6c0e7127739df94cbbacf41dfe4bf954f46719b1961d9fe9ba2ecd9feda7d",
+      "bytes": 81818
+    },
+    {
+      "path": "public/trip-source-preparation.css",
+      "before": "faa59f043209bc05b0e3dc5998608b39d977cd72a71c6636fad318b0d47e3dca",
+      "after": "78205221fa390e72e73a1728408d8e09dfe0f65c859dbe6702f21a2594dfc6c5",
+      "bytes": 13104
+    },
+    {
+      "path": "scripts/fixtures/trip-source-preparation-e2e.mjs",
+      "before": "a4f1d437631808f9e9074dd303934bc80bb2a1047e6cf716a6571e7f9b246292",
+      "after": "bcd76ffc088293378f8d7b1b4479a5d53afecac305c69f7d9e44cb919472f0a1",
+      "bytes": 14866
+    },
+    {
+      "path": "scripts/hotel-replacement-browser-check.mjs",
+      "before": null,
+      "after": "813dfb6ac73ae2ad2bb87e66e23cde3d9db5a618fa61df0fadb12cde97cf8b25",
+      "bytes": 27538
+    },
+    {
+      "path": "server/app.mjs",
+      "before": "08d5aa448fce5ea1280c2908e031df6fab5e59d5a31b71ba7af88e4eb37eae08",
+      "after": "075defaf8754642cc90253945dee3d1832fcd3f5087a6c23d1b2de47c8a02b99",
+      "bytes": 34375
+    },
+    {
+      "path": "server/live-trip.mjs",
+      "before": "eced51cd6c73c759b1f357b51a1ff4a117cddeddf7dec80254ec8beafaf8a362",
+      "after": "19cb7c55220336a996e99bbc5e8eb0bc566168e942d8fcfbfbff4a0122a1c59b",
+      "bytes": 29326
+    },
+    {
+      "path": "server/planning-operations.mjs",
+      "before": "9345c0aadcd4f85860d04c494c8ad8813e2769b4e2e2a6285a9aa3a9d27d5ee8",
+      "after": "c69ea7855053a3ab91931b2d411c0951907900f79bd0d1fa583495154edb1ce7",
+      "bytes": 37366
+    },
+    {
+      "path": "server/planning-review-energy.mjs",
+      "before": null,
+      "after": "c6b3046a07917af3274a9953678d18460bc3e14f746d37e51152c87d7dcb502f",
+      "bytes": 6239
+    },
+    {
+      "path": "tests/easy-ev-drafts.test.mjs",
+      "before": "cdef1e052bbec86425e8aaea8904f86b0fb4780043b5ec5200359cb8d7b0cc9e",
+      "after": "1992006cf5be2e20d35fd47686aedf05e0abdfeb059aaf6a86804a7e40a3da93",
+      "bytes": 28013
+    },
+    {
+      "path": "tests/easy-ev-joint-drafts.test.mjs",
+      "before": "67ec93b709eb3d06fa6bf058dd85ffe1a20ab7655e4c1ae94908b379e6b40063",
+      "after": "ba124b85d811be934edab38225d5ee89cbf0a824f241138227c6e39835b04d72",
+      "bytes": 37236
+    },
+    {
+      "path": "tests/easy-fuel-drafts.test.mjs",
+      "before": "7455b676d6989455c6dc253435375b352282b6c6b86a1b98a5f22230e0919808",
+      "after": "5a4cfc9670890109598f345585f0b1061579ec2535ffcf0711f0ab019b6da3b0",
+      "bytes": 30496
+    },
+    {
+      "path": "tests/easy-joint-drafts.test.mjs",
+      "before": "4c3d9f577f43bf15415fb616e62b90aea3392d492a9f836c6efb7a83f9f92448",
+      "after": "9288410712e031928ec905e3adb8720464eb43d3db38a954b7593cb3e3416a5f",
+      "bytes": 59932
+    },
+    {
+      "path": "tests/easy-stop-replacement.test.mjs",
+      "before": null,
+      "after": "8831b2e03889c2ef644ae61def74afa8883bf3a1565163ac059fb2a657386764",
+      "bytes": 17122
+    },
+    {
+      "path": "tests/joint-energy-http.test.mjs",
+      "before": null,
+      "after": "f1db0606303c29bc844230ee5ccf327dd83bec59b9c1b4a2efbd0fccbeeec6e6",
+      "bytes": 8973
+    },
+    {
+      "path": "tests/planning-choice-request.test.mjs",
+      "before": null,
+      "after": "ba031a426a1c9d866a0fa611a4df1d278cdd3acf4808a0d4460685d2e7259bc5",
+      "bytes": 4317
+    },
+    {
+      "path": "tests/planning-review-lifecycle.test.mjs",
+      "before": null,
+      "after": "32e50580ccfbb95ea3c64f9a6d0bfe139d405eca35a52aee7fc8ab883ab946d6",
+      "bytes": 15121
+    }
+  ],
+  "verification": {
+    "both_typechecks": "pass; joint-app-typecheck-first.log",
+    "related_units_http": "351 pass, 0 fail; joint-vertical-related-first.log",
+    "actual_http": "private arrival/session guard and immutable globals RED\u2192GREEN; synthetic providers",
+    "served_joint_vertical": "not run",
+    "final_lint_build_shell": "pending",
+    "current_real_3_5_minute_idle": "not run",
+    "confirmed_reservations_final_bytes": "not run",
+    "production": "not deployed"
+  },
+  "evidence": [
+    {
+      "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/lifecycle-implementation/joint-fuel-red-actual.log",
+      "sha256": "58503bdef879802f084327eb5694e1042cdf3f4751e770710f16c544ac91c7e0"
+    },
+    {
+      "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/lifecycle-implementation/joint-fuel-green-second.log",
+      "sha256": "ec9a2108ea90f6b96d158302af9c3cf1855162f80a7a37ca07d02cf08f959050"
+    },
+    {
+      "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/lifecycle-implementation/joint-ev-red-actual.log",
+      "sha256": "207ec61743e0c39612afd967202a901032bccef3b1ea24366407b09c676c6f0d"
+    },
+    {
+      "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/lifecycle-implementation/joint-engines-green-second.log",
+      "sha256": "f3f9e34eec7fb85ffd1aad2d9b971a7c0b146d6c458bf8cf37c77f3320d80cd2"
+    },
+    {
+      "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/lifecycle-implementation/joint-private-composition-first.log",
+      "sha256": "3565267a2fdf2fb00a578848cfe686362b3b7374c1520365cb9239c74453a09c"
+    },
+    {
+      "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/lifecycle-implementation/joint-server-ev-red.log",
+      "sha256": "82b02d8335739d2c6743f5df650b63f99bc085440b653276a830f5b024738d0e"
+    },
+    {
+      "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/lifecycle-implementation/joint-energy-http-first.log",
+      "sha256": "3c7673b4bc09657abe8306251700de3338149836fe8235eab6f873e2dd1a0454"
+    },
+    {
+      "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/lifecycle-implementation/joint-energy-globals-http-red.log",
+      "sha256": "714428ec0fa064ae1b556dea2d42b61d3f08d48497671649154a429fa880b54b"
+    },
+    {
+      "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/lifecycle-implementation/joint-energy-globals-http-green.log",
+      "sha256": "3c390acff2ee1f86804d938dabaf3a9067b660b1fba9365f34199b9e9e68e338"
+    },
+    {
+      "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/lifecycle-implementation/joint-owned-energy-first.log",
+      "sha256": "ee3b97ff141779f90835030816fd9dfbab022df9f8800413f2f8b136300ff071"
+    },
+    {
+      "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/lifecycle-implementation/joint-baseline-composition-first.log",
+      "sha256": "a4efa231b2cfdaa4c5361cbff1da6a761996f51632b9306da15103daacdf79c2"
+    },
+    {
+      "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/lifecycle-implementation/joint-controller-basic-first.log",
+      "sha256": "9171ff0af62871783db6f3ec85b562b078a2428dbb5ec5700c2d56c0343d8056"
+    },
+    {
+      "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/lifecycle-implementation/joint-app-typecheck-first.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/apocys/Documents/Codex/2026-10-01/i/work/trip-app/work/stop-replacement-next/lifecycle-implementation/joint-vertical-related-first.log",
+      "sha256": "8c507fcab502aa9f1b6c0b3f4d78d7d1a1221a9dddcdef1bc8b60013d1e6a0ec"
+    }
+  ],
+  "ordered_issues": [
+    {
+      "rank": 1,
+      "priority": "P1",
+      "title": "Full combined hotel replacement is not accepted",
+      "status": "open",
+      "detail": "New grouped joint review registration and controller are connected in isolation but lack served genuine petrol and EV Change \u2192 Check \u2192 Use \u2192 Apply \u2192 Save. Existing 351 related tests do not prove this new vertical path. Do not promote A18 or enable parent code from this receipt.",
+      "acceptance": "Actual served petrol and EV source generation, fresh checked hotel change, use, apply, save and navigation with preserved all candidates and fixed meals/stays/reservations; exact final-road fuel quantities / EV prefix SOC, minute, session and elapsed/cash proof."
+    },
+    {
+      "rank": 2,
+      "priority": "P1",
+      "title": "EV review expiry must include actual arrival proof horizon",
+      "status": "open-code-review-finding",
+      "detail": "server/planning-review-energy.mjs rejects expired arrival proofs at registration but returns expiry from session packets alone. A session can have a later expiry than its qualifying arrival packet. Clamp retained proof expiry to both packet and arrival horizons and verify source/preview/use reject at earliest horizon. No supplier TTL renewal."
+    },
+    {
+      "rank": 3,
+      "priority": "P1",
+      "title": "Combined review group authority and race checks need direct adversarial proof",
+      "status": "open-verification",
+      "detail": "New 1\u20133 actual comparison-group registration, private owned slots and fresh prepare/use need direct joint tests: submitted unobserved groups, other candidate/stop changes, forged quantities/session, stale/disposed original proof, exact no-op, cancel/drain, replay and competing action publication. Prior basic lifecycle tests are useful but do not exercise the combined branch."
+    },
+    {
+      "rank": 4,
+      "priority": "P1",
+      "title": "Current final-byte cache and real reading-time acceptance is pending",
+      "status": "open-verification",
+      "detail": "Current shell manifest intentionally remains stale until implementation finishes. Latest current-byte typechecks and 351 related tests pass; final shell refresh/lint/build, current-byte actual 3/5-minute 0-idle-provider-work browser tests and confirmed reservation preservation have not run. Older basic browser receipts are not evidence for current joint bytes."
+    },
+    {
+      "rank": 5,
+      "priority": "P1",
+      "title": "Two nights plus meal and energy obligations can exceed hard eight-stop limit",
+      "status": "open-product-contract",
+      "detail": "Eight-stop capacity is preserved. Six meals plus two hotels leaves no fuel/charger slot; preserve requested obligations and reject clearly rather than silently omit or raise limits. A fewer-meal fixture would be a scoped proof, not general road-trip acceptance. A22/A23 combination/co-location policy remains separate."
+    },
+    {
+      "rank": 6,
+      "priority": "P2",
+      "title": "Existing retained fuel/EV selections do not yet have fresh owned replacement proof",
+      "status": "gated",
+      "detail": "Freshly generated genuine owned energy finalizers mint memory-only retained capabilities; legacy selected energy branches without that private finalizer remain gated. Need an explicit original generation proof seam for those cases, never reconstructed public JSON, copied authority or revived disposed transport."
+    },
+    {
+      "rank": 7,
+      "priority": "P2",
+      "title": "Combined hotel choice UI needs fresh phone-size visual and interaction review",
+      "status": "open-UX-verification",
+      "detail": "Existing named hotel/room/party prices and Check/Use/Cancel are basic browser tested. New energy delta and all-group state need EN/FR 320/390 screenshots, focus recovery, canceled preview, unresolved Use reconciliation and locked confirmed-stay/contact checks. A drawer with numerous declarations plus choice/preview can be cognitively heavy; measure steps and ensure Easy mode clearly reports only decisions requiring action."
+    },
+    {
+      "rank": 8,
+      "priority": "P2",
+      "title": "Optimise-to-the-cent claims require complete trustworthy pricing",
+      "status": "open-product-limitation",
+      "detail": "Known hotel/pump/EV deltas are only scoped known cash. Missing tolls, fees, inventory valuation or availability keep whole-trip recommendation/total unknown. Show this explicitly; do not infer cent precision or live booking/availability from synthetic tests. Providers remain sample/integration stages."
+    }
+  ]
+}

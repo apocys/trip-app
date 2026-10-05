@@ -1,0 +1,54 @@
+{
+  "checkedAt": "2026-10-05T04:55:40.675Z",
+  "scope": "A13 immutable EV declaration binding only",
+  "red": {
+    "exitCode": 1,
+    "tests": 4,
+    "pass": 2,
+    "fail": 2,
+    "control": "Isolated final-test revalidation with only owned guard reverted; private corridor and operation, synthetic upstream, real initialized fairness ledger"
+  },
+  "green": {
+    "exitCode": 0,
+    "tests": 36,
+    "pass": 36,
+    "fail": 0
+  },
+  "typechecks": [
+    {
+      "command": "env TYPECHECK_TSC=/opt/homebrew/lib/node_modules/openclaw/node_modules/typescript/lib/tsc.js TYPECHECK_TYPE_ROOTS=/opt/homebrew/lib/node_modules/openclaw/node_modules/@types /Users/apocys/.SentinelOS/node/bin/node scripts/typecheck.mjs",
+      "node": "22.23.1",
+      "typescript": "6.0.3",
+      "exitCode": 0
+    },
+    {
+      "command": "env TYPECHECK_TSC=/Users/apocys/.cache/opencode/bin/vscode-eslint/node_modules/typescript/lib/tsc.js TYPECHECK_TYPE_ROOTS=/Users/apocys/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/@types node scripts/typecheck.mjs",
+      "node": "22.23.1",
+      "typescript": "5.8.3",
+      "exitCode": 2,
+      "error": "public/sw.js(125,18): URLSearchParams.keys absent from selected WebWorker library"
+    }
+  ],
+  "toolchainCause": "TypeScript6.0.3 lib.webworker.d.ts15428-15433 includes URLSearchParams iterator keys; TypeScript5.8.3 lib.webworker.d.ts6143 URLSearchParams does not. jsconfig.sw.json selects WebWorker with no external types. Not caused by owned source or Node version. No SW edits.",
+  "artifactHashes": {
+    "plan.md": "01388e41e2f761351fc4adbd108da942d2cd59bebb26f3977eae9c82da73225a",
+    "owned.patch": "bb5cbf9f187bd9324f2f3aad22f8473e15342a550c806ada91c1923a5850e877",
+    "source-manifest.json": "ffb664c7a60347fa66053675f244750585c68650b68cb1148746fcec75349002",
+    "red.log": "393cc89710ca4fa5141881083dcccc627121fb97cf62f270b98625592332c794",
+    "green.log": "c7dce1e951b0defb142d7f7b7a8da8a123977aa4307bb258e71d99b34c552c4a",
+    "typecheck-canonical.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "typecheck-legacy.log": "5d51beb76fbf8f561cad78bd3ad498871e26345d95f3e5818c1ebc06f1cc1e52",
+    "baseline/server/live-trip.mjs": "78c0cf3d372fccba90b3beed61d9b2f0e8b160e46c851b417c6aeebdab59bcd9",
+    "baseline/tests/planning-ev-binding-http.test.mjs": "8e2c001960a4360108a24b33976de161f524056851ba7e414f9f949f97913ea9"
+  },
+  "sourceHashes": {
+    "server/live-trip.mjs": "2134dc24370e13926d1f754eb089fea1d5c6a037e59ea21fce2b791c806ffe62",
+    "tests/planning-ev-binding-http.test.mjs": "8e2c001960a4360108a24b33976de161f524056851ba7e414f9f949f97913ea9"
+  },
+  "sourceUnchangedAfterVerification": true,
+  "limits": [
+    "Derived-prefix SOC and clock qualification remains open",
+    "No real supplier spend",
+    "No deployment"
+  ]
+}

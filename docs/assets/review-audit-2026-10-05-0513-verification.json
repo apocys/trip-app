@@ -1,0 +1,23 @@
+{
+  "status": "pass",
+  "identicalRankedRows": 48,
+  "open": 34,
+  "partial": 1,
+  "controlled": 13,
+  "priorities": {
+    "P0": 6,
+    "P1": 35,
+    "P2": 7
+  },
+  "unchangedExecutableHashes": 623,
+  "verifiedArtifactHashes": 14,
+  "isolatedFrozenHashesVerified": 28,
+  "existingLocalLinks": 356,
+  "pendingExecutablePaths": 43,
+  "nodeTestsPassed": 2868,
+  "lintFiles": 497,
+  "bothTypechecks": "pass on unchanged source",
+  "fullGate": "running at immutable cutoff; no terminal acceptance claimed",
+  "productionReady": false,
+  "productionDeployed": false
+}
