@@ -9,7 +9,6 @@ app.listen(port, host, () => console.log(`Miloroute listening on port ${port}. P
 let shuttingDown = false;
 for (const signal of ['SIGTERM', 'SIGINT']) process.on(signal, () => {
   if (shuttingDown) return; shuttingDown = true;
-  const deadline = setTimeout(() => { app.closeAllConnections(); process.exit(1); }, 10000); deadline.unref();
-  app.close(() => { clearTimeout(deadline); process.exit(0); });
-  app.closeIdleConnections();
+  const deadline = setTimeout(() => { console.error('Shutdown deadline reached; physical work may remain.'); app.closeAllConnections(); process.exit(1); }, 10000);
+  void app.shutdown().then(()=>{clearTimeout(deadline);process.exit(0);},()=>{clearTimeout(deadline);console.error('Shutdown failed; physical work may remain.');app.closeAllConnections();process.exit(1);});
 });

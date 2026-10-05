@@ -169,6 +169,24 @@
       "script": "meal-failure-recovery",
       "report": "meal-failure-recovery-report.json",
       "minimumChecks": 16
+    },
+    {
+      "name": "easy-country",
+      "script": "easy-country",
+      "report": "easy-country-report.json",
+      "minimumChecks": 5
+    },
+    {
+      "name": "trip-readiness",
+      "script": "trip-readiness",
+      "report": "trip-readiness-report.json",
+      "minimumChecks": 12
+    },
+    {
+      "name": "easy-defaults",
+      "script": "easy-defaults",
+      "report": "easy-defaults-report.json",
+      "minimumChecks": 6
     }
   ],
   "manualGates": [

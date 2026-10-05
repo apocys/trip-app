@@ -1,6 +1,6 @@
 /** @typedef {'PLANNING_DEADLINE'|'PLANNING_ALLOWANCE'|'PLANNING_OPERATION'} PlanningLimitCode */
 /** @typedef {{check():void, admit(provider:string):{commit():void, release():void}, trackDrain?:(promise:Promise<void>)=>void}} PlanningAllowance */
-/** @typedef {{signal?: AbortSignal, check?: ()=>void, allowance?: PlanningAllowance, principal?:string}} RequestOptions */
+/** @typedef {{signal?: AbortSignal, check?: ()=>void, allowance?: PlanningAllowance, principal?:string, trackDrain?:(promise:Promise<void>)=>void}} RequestOptions */
 export class PlanningLimitError extends Error {
   /** @param {PlanningLimitCode} code @param {number} [status] @param {string} [message] */
   constructor(code = 'PLANNING_OPERATION', status = code === 'PLANNING_DEADLINE' ? 504 : code === 'PLANNING_ALLOWANCE' ? 429 : 410, message = code === 'PLANNING_DEADLINE' ? 'Planning deadline reached.' : code === 'PLANNING_ALLOWANCE' ? 'Planning allowance reached.' : 'Planning operation unavailable.') {
@@ -177,7 +177,7 @@ export function createRequestCoalescer({ pending = new Map(), maxPending = 2, cl
       } };
       const cancel = () => { const reason = options.signal ? signalError(options.signal) : abortError(); subscriber.settle(false, reason); if (!subscribed.subscribers.size) subscribed.controller.abort(reason); };
       subscribed.subscribers.add(subscriber);
-      try { options.allowance?.trackDrain?.(subscribed.drain); }
+      try { options.trackDrain?.(subscribed.drain); options.allowance?.trackDrain?.(subscribed.drain); }
       catch (error) { subscriber.settle(false,error); if (!subscribed.subscribers.size) subscribed.controller.abort(error); return; }
       options.signal?.addEventListener('abort', cancel, { once: true });
       if (options.signal?.aborted) cancel();

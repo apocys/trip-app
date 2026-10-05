@@ -43,6 +43,7 @@ const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 export function createPlanningOperations({now=Date.now,monotonicNow=()=>performance.now(),timeoutMs=90000,maxActive=64,maxPerPrincipal=3,maxRetained=256,limits=DEFAULT_LIMITS}={}){
  if(!Number.isSafeInteger(timeoutMs)||timeoutMs<1||timeoutMs>300000||!Number.isSafeInteger(maxActive)||maxActive<1||maxActive>256||!Number.isSafeInteger(maxPerPrincipal)||maxPerPrincipal<1||maxPerPrincipal>maxActive||!Number.isSafeInteger(maxRetained)||maxRetained<1||maxRetained>4096||!plain(limits)||Object.keys(limits).some(key=>!PROVIDERS.has(key)||!Number.isSafeInteger(limits[key])||limits[key]<0||limits[key]>128))throw new TypeError('Invalid planning operation configuration.');
  const caps=Object.freeze({...limits}),operations=new Map(),families=new Map();
+ let closing=false,closePromise;
  const time=()=>{const utc=now(),mono=monotonicNow();if(!Number.isFinite(utc)||!Number.isFinite(mono))invalid();return {utc,mono};};
  function stopFamily(family){for(const entry of family.entries){entry.controller.abort(family.reason);clearTimeout(entry.timer);}}
  function checkFamily(family){
@@ -52,6 +53,7 @@ export function createPlanningOperations({now=Date.now,monotonicNow=()=>performa
   if(family.reason){stopFamily(family);throw family.reason;}
  }
  function checkEntry(entry,generation=entry.generation){
+  if(closing)invalid();
   if(generation!==entry.generation||entry.retired)invalid();checkFamily(entry.family);
   if(entry.controller.signal.aborted)throw entry.controller.signal.reason??deadline();
  }
@@ -72,6 +74,7 @@ export function createPlanningOperations({now=Date.now,monotonicNow=()=>performa
   const generation=entry.generation,clock=time();entry.timer=setTimeout(()=>{if(entry.generation!==generation||entry.retired)return;entry.family.reason??=deadline();stopFamily(entry.family);},Math.max(1,Math.min(entry.family.deadline-clock.mono,entry.sourceExpiresAt-clock.utc)));entry.timer.unref?.();
  }
  function begin(raw,principal,/** @type {{request?:any,expiresAt?:number}} */ {request,expiresAt}={}){
+  if(closing)invalid();
   if(!exact(raw,['root','binding',...(Object.hasOwn(raw??{},'attemptId')?['attemptId']:[])])||Object.hasOwn(raw,'attemptId')&&!token(raw.attemptId)||!exact(raw.root,['quoteToken','routeId'])||!token(raw.root.quoteToken)||!routeId(raw.root.routeId)||typeof principal!=='string'||!principal||principal.length>256||!plain(raw.binding))invalid();
   const clock=time();if(!Number.isFinite(expiresAt)||expiresAt<=clock.utc)throw deadline();
   // The client nonce distinguishes deliberate attempts, never their authority or family ceiling.
@@ -147,6 +150,14 @@ export function createPlanningOperations({now=Date.now,monotonicNow=()=>performa
   function assertBinding(raw){check();if(!plain(raw)||!Object.keys(raw).length)invalid();const normalized=canonical(raw);for(const [key,value] of Object.entries(normalized))if(!Object.hasOwn(entry.binding,key)||!same(value,entry.binding[key]))invalid();}
   const handle={token:id,signal,get principal(){return entry.principal;},get root(){return structuredClone(entry.root);},get binding(){return structuredClone(entry.binding);},get allowance(){return handle;},check,remainingMs:()=>remaining(entry,generation),snapshotAllowance,admit,trackDrain,authorizeRoute,preflightRoad,registerRoad,assertRoad,observe,addPoint,assertBinding};return handle;
  }
- function dispose(){for(const entry of operations.values()){clearTimeout(entry.timer);entry.controller.abort(new PlanningLimitError('PLANNING_OPERATION',410,'Start a current trip search.'));}operations.clear();families.clear();}
- return {begin,acquire,retire,admitRetirement,dispose};
+ function abortAll(){closing=true;for(const entry of operations.values()){clearTimeout(entry.timer);entry.controller.abort(new PlanningLimitError('PLANNING_OPERATION',410,'Start a current trip search.'));}}
+ function dispose(){abortAll();operations.clear();families.clear();}
+ function close(){
+  if(closePromise)return closePromise;
+  abortAll();
+  const drains=[...operations.values()].flatMap(entry=>[...entry.drains]);
+  closePromise=Promise.allSettled(drains).then(()=>{operations.clear();families.clear();});
+  return closePromise;
+ }
+ return {begin,acquire,retire,admitRetirement,dispose,close};
 }

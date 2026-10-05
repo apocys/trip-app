@@ -139,7 +139,7 @@ async function withLock(filename, operation, options={}) {
         } catch (error) { owned = error.code === 'ENOENT'; }
         if (owned) { try { await unlink(owner); } catch (error) { if (error.code !== 'ENOENT') throw error; } await rmdir(lock); }
       }
-    } catch { /* A failed release leaves a fail-closed lock for operator recovery. */ }
+    } catch { options.onReleaseFailure?.(); /* A failed release leaves a fail-closed lock for operator recovery. */ }
   }
 }
 
@@ -200,8 +200,15 @@ export function createProviderBudget({ env = process.env, now = () => Date.now()
   }));
   const configured = provider => limits[provider].dailyLimit > 0 && limits[provider].monthlyLimit > 0;
   const production=env.NODE_ENV==='production';
+  let closing=false,closePromise,persistenceFailed=false;
+  const outstanding=new Set();
+  const own=promise=>{const actual=Promise.resolve(promise);outstanding.add(actual);void actual.then(()=>outstanding.delete(actual),()=>outstanding.delete(actual));return actual;};
   /** @param {string} provider @param {{signal?:AbortSignal,check?:()=>unknown,principal?:string}} options */
-  async function reserve(provider,options={}) {
+  function reserve(provider,options={}) {
+    if(closing)return Promise.resolve(false);
+    return own(reserveOwned(provider,options));
+  }
+  async function reserveOwned(provider,options) {
     if (!PROVIDERS.includes(provider) || !filename || !configured(provider)||!options||typeof options!=='object'||options.check!==undefined&&typeof options.check!=='function') return false;
     const principal=options.principal,requiresFairness=production||principal!==undefined;if(requiresFairness&&!validPrincipal(principal))return false;
     try {
@@ -220,15 +227,16 @@ export function createProviderBudget({ env = process.env, now = () => Date.now()
         if(Buffer.byteLength(JSON.stringify(ledger),'utf8')>MAX_LEDGER_BYTES)return false;
         checkAdmission(options);
         // Once persistence starts, drain sync/rename/release even if the caller aborts. Spent reservations stay spent.
-        await persistLedger(filename, ledger);
+        try{await persistLedger(filename, ledger);}catch(error){persistenceFailed=true;throw error;}
         return true;
-      },options);
+      },{...options,onReleaseFailure:()=>{persistenceFailed=true;}});
     } catch { return false; }
   }
-  async function status() {
+  function status(){return own(statusOwned());}
+  async function statusOwned() {
     const providers = Object.fromEntries(PROVIDERS.map(provider => [provider, { ...limits[provider], enabled: false, dailyUsed: null, monthlyUsed: null }]));
     const fairness={required:production,configured:false,ready:false,dailyLimits:{...PRINCIPAL_LIMITS},principalLimit:MAX_PRINCIPALS,principalCount:null,callerCapacityAvailable:false,byteCapacityAvailable:false,serializedLedgerBytes:null,ledgerByteLimit:MAX_LEDGER_BYTES};
-    if (!filename) return { enabled: false, reason: 'state-unconfigured', providers,fairness };
+    if (closing||!filename) return { enabled: false, reason: closing?'state-closing':'state-unconfigured', providers,fairness };
     try {
       return await withLock(filename, async () => {
         const ledger = await readLedger(filename); const period = utcPeriod(now);
@@ -240,12 +248,18 @@ export function createProviderBudget({ env = process.env, now = () => Date.now()
         }
         const reason=fairness.configured&&!fairness.callerCapacityAvailable?'caller-capacity':fairness.configured&&!fairness.byteCapacityAvailable?'ledger-capacity':production&&!fairness.configured?'fairness-unavailable':null;
         return { enabled: Object.values(providers).some(provider => provider.enabled), providers,fairness,...(reason?{reason}:{}),day: period.day, month: period.month };
-      });
+      },{onReleaseFailure:()=>{persistenceFailed=true;}});
     } catch (error) {
       const reason = ['state-invalid', 'lock-busy', 'clock-rollback', 'invalid-clock'].includes(error.message) ? error.message : 'state-unavailable';
       fairness.ready=false;for(const provider of Object.values(providers))provider.enabled=false;
       return { enabled: false, reason, providers,fairness };
     }
   }
-  return { reserve, status };
+  function close(){
+    if(closePromise)return closePromise;
+    closing=true;
+    closePromise=(async()=>{while(outstanding.size)await Promise.allSettled([...outstanding]);if(persistenceFailed)throw new Error('Provider ledger shutdown requires operator recovery.');})();
+    return closePromise;
+  }
+  return { reserve, status, close };
 }

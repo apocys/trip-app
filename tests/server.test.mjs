@@ -229,7 +229,7 @@ test('readiness reports missing production gates and health does not claim upstr
   const response = await fetch(`${url}/api/readiness`); assert.equal(response.status, 503);
   const report = await response.json(); assert.equal(report.gates.configuredRouting, true); assert.equal(report.gates.addressUsage, false); assert.equal(report.fullProductReady, false); assert.equal(report.upstreamHealth, 'not-probed');
   assert.match(response.headers.get('strict-transport-security'), /max-age=31536000/);
-  const health = await (await fetch(`${url}/api/health`)).json(); assert.equal(health.productionReady, false);
+  const health = await (await fetch(`${url}/api/health`)).json(); assert.equal(health.productionReady, false);assert.equal(health.fullProductReady,false);assert.equal(health.deploymentConfigured,null);assert.equal(health.readinessEndpoint,'/api/readiness');assert.equal(health.scope,'process-liveness');assert.equal(health.capabilities,undefined);
   const ready = await fixture(t, { geographyProvider, env: { NODE_ENV: 'production', TRIP_IGN_USAGE_APPROVED: 'true', TRIP_VISUAL_RIGHTS_APPROVED: 'true', TRIP_PRIVACY_APPROVED: 'true' } });
   const approved = await fetch(`${ready.url}/api/readiness`); assert.equal(approved.status, 200); assert.equal((await approved.json()).fullProductReady, false);
 });

@@ -39,7 +39,7 @@ export function approvedHotelImageOrigins(env=process.env) {
   if(hosts.length>8||hosts.some(host=>host.length>253||!host.includes('.')||!/^([a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,63}$/.test(host)||/(?:^|\.)(?:localhost|local|internal|invalid|test)$/.test(host)))return [];
   return [...new Set(hosts)].map(host=>`https://${host}`);
 }
-export function createLiveTripServices({env=process.env,now=()=>Date.now(),budget=createProviderBudget({env,now}),hotels=createHotelProvider({env,now,budget}),tolls=createTollProvider({env,now,budget}),evPrices=createEvPriceProvider({env,now,budget}),vehicleCatalog=createEvVehicleCatalog({env,now}),restaurants=createRestaurantProvider({env,now,budget})}={}) {
+export function createLiveTripServices({env=process.env,now=()=>Date.now(),budget=/** @type {Omit<ReturnType<typeof createProviderBudget>,'close'> & {close?:()=>Promise<void>}} */(createProviderBudget({env,now})),hotels=createHotelProvider({env,now,budget}),tolls=createTollProvider({env,now,budget}),evPrices=createEvPriceProvider({env,now,budget}),vehicleCatalog=createEvVehicleCatalog({env,now}),restaurants=createRestaurantProvider({env,now,budget})}={}) {
   const routes=new Map(),anchors=new Map(),hotelSearches=new Map(),stations=new Map(),stayQuotes=createStayQuoteRegistry({now});
   const put=(store,value,expiresAt,limits)=>{const token=randomBytes(24).toString('base64url');publishTickets(store,[[token,{...value,expiresAt}]],limits,now());return token;};
   const imageOrigins=approvedHotelImageOrigins(env);
@@ -226,7 +226,18 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
       const entry=stations.get(input?.stationToken);if(!entry||entry.expiresAt<=now()||!entry.corridorRoad)deny();
       road(entry.corridorRoad.quoteToken,entry.corridorRoad.routeId);
       const declaration=binding.options?.evDeclaration;
-      if(declaration?.vehicleId!==undefined)checkField(input.vehicleId,declaration.vehicleId);
+      if(!declaration||typeof declaration!=='object'||Array.isArray(declaration))deny();
+      // Reuse the provider's existing defaults and tariff-set normalization.
+      // Arrival SOC and start time remain separately derived per road prefix;
+      // this immutable-declaration guard does not qualify those derived values.
+      let requested,declared;
+      try{
+        const {stationToken,...query}=input;
+        requested=validateEvPriceQuery(query);
+        declared=validateEvPriceQuery({stationId:'planning-declaration',vehicleId:declaration.vehicleId,socStart:0,socEnd:declaration.targetSoc,startTimeMinutes:0,tariffIds:declaration.tariffIds,maxMonthlyFees:declaration.maxMonthlyFees,language:declaration.language});
+      }catch{deny();}
+      if('missing' in requested||'missing' in declared)deny();
+      for(const field of ['vehicleId','socEnd','tariffIds','maxMonthlyFees','language'])checkField(requested[field],declared[field]);
       return;
     }
     if(pathname==='/api/itinerary-comparison'){

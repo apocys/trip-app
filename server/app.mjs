@@ -75,11 +75,13 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
   const production = env.NODE_ENV === 'production';
   const imageOrigins=approvedHotelImageOrigins(env);
   const publicBudget=async()=>{const state=await liveServices.budget.status(),fairness=state.fairness?.required!==true||state.fairness.ready===true;return {enabled:state.enabled&&fairness,reason:state.reason,providers:Object.fromEntries(Object.entries(state.providers??{}).map(([name,value])=>[name,{enabled:value.enabled&&fairness}]))};};
+  // Both public introspection routes share the actual ledger-read capacity.
+  let readinessPending=false;
   const readiness = async() => {
     const capabilities = geographyProvider.capabilities?.() ?? { geocoding: 'unknown', reverseGeocoding: 'unknown', routing: 'unknown' };
     const budget=await publicBudget();
     const gates = { configuredRouting: capabilities.routing === 'configured', routingBudget: capabilities.routingProvider!=='tomtom'||budget.providers.routing?.enabled===true, addressUsage: capabilities.geocoding === 'enabled' && (!production || env.TRIP_IGN_USAGE_APPROVED === 'true'), visualRights: env.TRIP_VISUAL_RIGHTS_APPROVED === 'true', privacyReview: env.TRIP_PRIVACY_APPROVED === 'true' };
-    return { status: Object.values(gates).every(Boolean) ? 'ready' : 'not-ready', deploymentScope: 'road-planner-with-external-navigation', gates, capabilities, fullProductReady: false, remaining: ['hotel-inventory-and-booking', 'toll-and-energy-cost-provider', 'whole-trip-stop-energy-optimizer', 'external-navigation-device-validation', 'native-device-release-validation'], upstreamHealth: 'not-probed' };
+    return { status: Object.values(gates).every(Boolean) ? 'ready' : 'not-ready', deploymentScope: 'road-planner-with-external-navigation', gates, capabilities, productionReady: false, fullProductReady: false, remaining: ['hotel-inventory-and-booking', 'toll-and-energy-cost-provider', 'whole-trip-stop-energy-optimizer', 'external-navigation-device-validation', 'native-device-release-validation'], upstreamHealth: 'not-probed' };
   };
   const allowApi = req => {
     const key=principalFor(req);const time=now();
@@ -87,11 +89,20 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
     if (!clients.has(key)) { if (clients.size >= 10000) return false; clients.set(key, { at: time, count: 0 }); }
     const value = clients.get(key); value.count++; return value.count <= apiLimit;
   };
-  const server = http.createServer(async (req, res) => {
+  const shutdownController=new AbortController(),physical=new Set(),handlers=new Set();
+  let closing=false,shutdownPromise;
+  const trackDrain=promise=>{const actual=Promise.resolve(promise);physical.add(actual);void actual.then(()=>physical.delete(actual),()=>physical.delete(actual));};
+  const server = http.createServer((req,res)=>{
+    if(closing){securityHeaders(res,production,imageOrigins);return fail(res,503,'SERVER_SHUTDOWN','Server is shutting down. Retry shortly.');}
+    let completed;
+    const handler=new Promise(resolve=>{completed=resolve;});handlers.add(handler);
+    void handle(req,res).finally(()=>{handlers.delete(handler);completed();});
+  });
+  async function handle(req,res){
     securityHeaders(res, production, imageOrigins);
-    const connection=new AbortController(),lifetime=createRequestLifetime({signal:connection.signal,timeoutMs:httpDeadlineMs});
+    const connection=new AbortController(),lifetime=createRequestLifetime({signal:AbortSignal.any([connection.signal,shutdownController.signal]),timeoutMs:httpDeadlineMs});
     let disconnectedTransport=false,operation=null;
-    const options={signal:lifetime.signal,check:lifetime.check,principal:principalFor(req),allowance:undefined};
+    const options={signal:lifetime.signal,check:lifetime.check,principal:principalFor(req),allowance:undefined,trackDrain};
     const disconnected=()=>{if(!res.writableEnded){disconnectedTransport=true;connection.abort();}};
     const deadlineResponse=()=>{if(!disconnectedTransport&&options.signal.reason instanceof PlanningLimitError)fail(res,options.signal.reason.status,options.signal.reason.code,options.signal.reason.message);};
     const cleanup=()=>{lifetime.dispose();res.removeListener('close',disconnected);req.removeListener('aborted',disconnected);options.signal.removeEventListener('abort',deadlineResponse);};
@@ -109,7 +120,7 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
         return fail(res, 403, 'PATH_NOT_ALLOWED', 'This path is not available.');
       }
       const url = new URL(req.url, 'http://127.0.0.1');
-      if (url.pathname.startsWith('/api/') && !['/api/health', '/api/readiness'].includes(url.pathname)) {
+      if (url.pathname.startsWith('/api/') && url.pathname!=='/api/health') {
         const origin = req.headers.origin;
         if (req.headers['sec-fetch-site'] === 'cross-site' || (origin && origin !== `http://${req.headers.host}` && origin !== `https://${req.headers.host}`)) return fail(res, 403, 'ORIGIN_NOT_ALLOWED', 'This origin cannot use the API.');
         const ownedRetirement=url.pathname==='/api/planning-operations/retire'&&req.method==='POST'&&!url.search&&operations.admitRetirement(req.headers['x-miloroute-planning-operation'],options.principal);
@@ -152,15 +163,23 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
       }
       if (url.pathname === '/api/readiness') {
         if (req.method !== 'GET') return fail(res, 405, 'METHOD_NOT_ALLOWED', 'Use GET for readiness.');
-        const report = await readiness(); return json(res, report.status === 'ready' ? 200 : 503, report);
+        if(readinessPending){res.setHeader('Retry-After','1');return json(res,503,{status:'busy',deploymentScope:'road-planner-with-external-navigation',productionReady:false,fullProductReady:false,upstreamHealth:'not-probed'});}
+        // Capacity belongs to the actual ledger read, including after caller cancellation.
+        // A fresh request computes fresh gates; no previous Ready result is cached.
+        readinessPending=true;
+        try{const report=await readiness();checkRequest(options);return json(res,report.status==='ready'?200:503,report);}
+        finally{readinessPending=false;}
       }
       if (url.pathname === '/api/health') {
         if (req.method !== 'GET') return fail(res, 405, 'METHOD_NOT_ALLOWED', 'Use GET for this endpoint.');
-        return json(res, 200, { status: 'ok', schemaVersion: 1, planningMode: 'demo', liveFuel: 'optional-reported-price-feed', capabilities: geographyProvider.capabilities?.() ?? {}, productionReady: false, deploymentConfigured: (await readiness()).status === 'ready' });
+        return json(res,200,{status:'ok',schemaVersion:1,scope:'process-liveness',planningMode:'demo',liveFuel:'optional-reported-price-feed',productionReady:false,fullProductReady:false,deploymentConfigured:null,readinessEndpoint:'/api/readiness',upstreamHealth:'not-probed'});
       }
       if (url.pathname === '/api/providers') {
         if(req.method!=='GET'||url.search)return fail(res,400,'INVALID_PROVIDER_REQUEST','Use GET without parameters for provider capabilities.');
-        return json(res,200,{...liveServices.capabilities(),googleVenues:googleVenues.capabilities(),routing:geographyProvider.capabilities?.(),budget:await publicBudget(),productionReady:false});
+        if(readinessPending){res.setHeader('Retry-After','1');return json(res,503,{status:'busy',productionReady:false,fullProductReady:false,upstreamHealth:'not-probed'});}
+        readinessPending=true;
+        try{const budget=await publicBudget();checkRequest(options);return json(res,200,{...liveServices.capabilities(),googleVenues:googleVenues.capabilities(),routing:geographyProvider.capabilities?.(),budget,productionReady:false});}
+        finally{readinessPending=false;}
       }
       if(url.pathname==='/api/ev/vehicles') {
         if(req.method!=='GET')return fail(res,405,'METHOD_NOT_ALLOWED','Use GET for the vehicle list.');
@@ -331,12 +350,31 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
       // Do not leak filesystem paths, tokens, provider responses, or stack traces.
       return fail(res, 500, 'REQUEST_FAILED', 'This request could not be completed. Try again.');
     } finally {cleanup();}
-  });
-  server.once('close',()=>operations.dispose());
+  }
+  server.once('close',()=>{if(!closing)operations.dispose();});
+  // Explicit shutdown owns cancellation and physical work after HTTP disconnect.
+  // Ordinary server.close keeps its existing graceful HTTP semantics.
+  function shutdown(){
+    if(shutdownPromise)return shutdownPromise;
+    closing=true;
+    shutdownController.abort(new PlanningLimitError('PLANNING_OPERATION',503,'Server is shutting down. Retry shortly.'));
+    const operationDrain=operations.close();
+    const budgetDrain=/** @type {{close?:()=>Promise<void>}} */(liveServices.budget).close?.();
+    const httpClosed=new Promise((resolve,reject)=>server.close(error=>error&&/** @type {NodeJS.ErrnoException} */(error).code!=='ERR_SERVER_NOT_RUNNING'?reject(error):resolve(undefined)));
+    server.closeIdleConnections();
+    const completion=Promise.allSettled([httpClosed,operationDrain,budgetDrain]);
+    shutdownPromise=(async()=>{
+      const results=await completion;
+      while(handlers.size)await Promise.allSettled([...handlers]);
+      while(physical.size)await Promise.allSettled([...physical]);
+      const failure=results.find(result=>result.status==='rejected');if(failure?.status==='rejected')throw failure.reason;
+    })();
+    return shutdownPromise;
+  }
   server.maxHeadersCount = 60;
   server.keepAliveTimeout = 5000;
   server.maxRequestsPerSocket = 200;
   server.requestTimeout = 15000;
   server.headersTimeout = 10000;
-  return server;
+  return Object.assign(server,{shutdown});
 }

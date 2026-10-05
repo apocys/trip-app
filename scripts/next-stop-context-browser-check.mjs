@@ -35,7 +35,7 @@ async function fresh(){
  await page.fill('#guided-trip-time','10:30');await page.locator('#guided-trip-zone').selectOption('Europe/Paris');
  await choose('origin',origin);await choose('destination',destination);await page.click('.plan-submit');
  await source.locator('[data-source-fix]').waitFor();assert.equal(await source.locator('[data-source-generate]').isHidden(),true);assert.equal(await source.locator('[data-source-generate]').isDisabled(),true);await source.locator('[data-source-field="energy"]').uncheck();
- if(await source.locator('[data-source-field="nationality"]').count())await source.locator('[data-source-field="nationality"]').fill('FR');
+ if(await source.locator('[data-source-field="nationality"]').count())await source.locator('[data-source-field="nationality"]').selectOption('FR');
  for(const field of await source.locator('[data-source-field^="night-"]').all())await field.fill('08:00');
  for(const field of await source.locator('[data-source-field^="activity-"]').all())await field.fill('0');
  await source.locator('[data-source-generate]').click();const card=source.locator('[data-easy-draft]').first();await card.waitFor();
