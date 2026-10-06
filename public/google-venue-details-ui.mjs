@@ -31,8 +31,9 @@ export function createGoogleVenueDetails({dialog,getLanguage,request=prepare}){
  const body=doc.createElement('div');body.className='google-venue-body';
  const name=doc.createElement('h3'),address=doc.createElement('p');name.setAttribute('data-google-venue-name','');address.className='google-venue-address';address.setAttribute('data-google-venue-address','');
  const state=doc.createElement('div');state.className='google-venue-status';state.setAttribute('data-google-venue-status','');state.setAttribute('role','status');state.setAttribute('aria-live','polite');
+ const source=doc.createElement('p');source.className='google-venue-source';source.setAttribute('data-google-venue-source','');
  const host=doc.createElement('div');host.className='google-venue-frame-host';host.setAttribute('data-google-venue-frame-host','');
- body.append(name,address,state,host);
+ body.append(name,address,source,state,host);
  const footer=doc.createElement('footer');footer.className='google-venue-footer';
  const fallback=doc.createElement('a');fallback.className='secondary-button';fallback.target='_blank';fallback.rel='noopener noreferrer';fallback.setAttribute('data-google-venue-fallback','');
  const searchNote=doc.createElement('p'),scope=doc.createElement('p');searchNote.className=scope.className='google-venue-note';footer.append(fallback,searchNote,scope);dialog.replaceChildren(header,body,footer);
@@ -42,14 +43,16 @@ export function createGoogleVenueDetails({dialog,getLanguage,request=prepare}){
   if(destroyed)return;
   title.textContent=t('title');close.setAttribute('aria-label',t('close'));name.textContent=venue?.name??'';address.textContent=venue?.address??'';
   name.hidden=address.hidden=!venue;fallback.href=googleReviewSearchLink(venue?{name:venue.name,address:venue.address,coords:venue.coordinates}:{})??'https://www.google.com/maps/';fallback.textContent=t('fallback');fallback.hidden=!venue;searchNote.hidden=!venue;searchNote.textContent=t('searchNote');scope.textContent=t('scope');
+  source.textContent=t('source');source.hidden=status!=='ready';
   state.setAttribute('data-google-venue-state',status);
+  state.setAttribute('data-google-rating-state',status==='ready'?'provider-view':status==='unmatched'?'unmatched':status==='disabled'?'not-connected':status==='loading'?'loading':'unavailable');
   if(status==='loading'){
    if(!state.querySelector('[data-milo]')){releaseMilo(state);state.innerHTML='<img data-milo src="/assets/mascot/think.png" alt="" width="52" height="52"><span></span>';hydrateMilo(state);setMiloState(state.querySelector('[data-milo]'),'think');}
    state.querySelector('span').textContent=t('loading');
   }else{releaseMilo(state);state.textContent=t(status)||t('unavailable');}
   if(frame)frame.title=t('title');
  }
- function closed(){cancelRequest();release();venue=null;status='empty';let target=returnFocus;const resolve=returnResolver;returnFocus=returnResolver=null;if(resolve){try{target=resolve();}catch{target=null;}}if(target?.isConnected!==false)target?.focus?.({preventScroll:true});}
+ function closed(){cancelRequest();release();venue=null;status='empty';let target=returnFocus;const resolve=returnResolver;returnFocus=returnResolver=null;if(resolve){try{target=resolve();}catch{target=null;}}const restore=()=>{if(target?.isConnected!==false&&!target?.closest?.('dialog[data-surface-suspended]'))target?.focus?.({preventScroll:true});};if(target?.closest?.('dialog[data-surface-suspended]'))requestAnimationFrame(restore);else restore();}
  function nativeClosed(){if(!dialog.open)closed();}
  function dismiss(){if(dialog.open)dialog.close();closed();}
  function cancelled(event){event.preventDefault();dismiss();}

@@ -13,3 +13,11 @@ export async function showItineraryExport(page){
  const details=page.locator('#navigation-actions .navigation-export');
  if(!await details.evaluate(node=>node.open))await details.locator('summary').click();
 }
+/** User-visible stage navigation. Legacy checks must enter the setup/review
+ * surface through the same buttons as travellers, never hidden-control clicks. */
+export async function showTripStage(page,stage){
+ if(!['trip','choose','ready'].includes(stage))throw new TypeError('trip-stage');
+ const button=page.locator(`button[data-trip-stage="${stage}"]`);
+ await button.click();
+ await page.waitForFunction(value=>document.body.dataset.tripStage===value,stage);
+}

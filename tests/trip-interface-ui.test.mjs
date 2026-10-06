@@ -58,8 +58,8 @@ test('EN/FR labels expose matching keys',()=>assert.deepEqual(Object.keys(tripIn
 test('CSS hides only requested precise Easy panels and keeps simple tools and Explore available',async()=>{
  const css=await readFile(new URL('../public/trip-interface.css',import.meta.url),'utf8'),hiddenRule=css.match(/body\[data-planning-mode="precise"\]\[data-trip-interface="easy"\]\s*:is\(([^)]*)\)\s*\{([^}]*)\}/);assert.ok(hiddenRule);assert.match(hiddenRule[2],/display:\s*none\s*!important/);assert.deepEqual(hiddenRule[1].split(',').map(value=>value.trim()).sort(),['#trip-input-checks','#trip-expenses','#energy-planning','#itinerary-comparison','#live-planning','#overnight-alternatives','#overnight-journeys','#real-stays'].sort());assert.match(css,/min-height:\s*44px/);assert.match(css,/min-width:\s*44px/);assert.match(css,/prefers-reduced-motion:\s*reduce/);assert.match(css,/body\[data-planning-mode="sample"\]\s*#trip-interface\s*\{\s*display:\s*none/);
 });
-test('host mounts a single empty interface inside the existing heading and outside the journey form',async()=>{
- const html=await readFile(new URL('../public/index.html',import.meta.url),'utf8');assert.equal([...html.matchAll(/id="trip-interface"/g)].length,1);assert.match(html,/<link rel="stylesheet" href="\/trip-interface.css">/);assert.match(html,/<div class="panel-heading"><h1[^>]*>[^<]*<\/h1><div id="trip-interface"><\/div><button[^>]*id="reset-form"[^>]*>.*?<\/button><\/div>\s*<form id="journey-form">/);
+test('host mounts a single mode interface with trip steps outside the journey form',async()=>{
+ const html=await readFile(new URL('../public/index.html',import.meta.url),'utf8');assert.equal([...html.matchAll(/id="trip-interface"/g)].length,1);assert.match(html,/<link rel="stylesheet" href="\/trip-interface.css">/);assert.match(html,/<div id="trip-flow-navigation"><div class="trip-mode-bar"><div id="trip-interface"><\/div><\/div><div id="trip-flow-steps"><\/div><\/div>/);assert.ok(html.indexOf('id="trip-interface"')<html.indexOf('id="journey-form"'));
 });
 
 test('compact precise header keeps heading accessible and mode/reset actions reachable after road selection',async()=>{

@@ -35,14 +35,14 @@ class ContainerStub extends ElementStub {
   querySelectorAll(selector){if(selector==='[data-live-input]')return this.inputs;if(selector==='[data-live-hotel]'){const html=this.nodes.get('[data-live-hotel-results]')?.html??'';return [...html.matchAll(/data-live-hotel="([^"]+)"/g)].map(match=>{const article=new ElementStub();article.dataset.liveHotel=match[1];article.querySelector=()=>this.querySelector(`[data-live-detail="${match[1]}"]`);return article;});}return [];}
   querySelector(selector){if(selector==='img')return null;if(!this.nodes.has(selector))this.nodes.set(selector,new ElementStub());return this.nodes.get(selector);}
 }
-function harness(context,{road=snapshot(),online=true,onPreparationChange=(_planner)=>{}}={}){
+function harness(context,{road=snapshot(),online=true,onPreparationChange=(_planner)=>{},getTollDepartureAt=null}={}){
   context.mock.timers.enable({apis:['Date','setTimeout'],now:START});
   const globals=['fetch','navigator','Element','HTMLInputElement','HTMLSelectElement','HTMLFormElement','HTMLButtonElement','addEventListener','removeEventListener'],original=new Map(globals.map(name=>[name,Object.getOwnPropertyDescriptor(globalThis,name)]));
   const events=new EventTarget(),navigator={onLine:online},container=new ContainerStub(),calls=[],quotes=[],feedback=[],actions=[];let collector=[];
   const replies={'/api/trip-stops':()=>({status:'ready',anchors:[anchor()]}),'/api/hotels/search':()=>rates(),'/api/hotels/detail':()=>({status:'ready',hotel:{id:'hotel-one',phone:'+33123456789'}})};
   const fetch=async(path,options)=>{const record={path,body:JSON.parse(options.body),signal:options.signal};calls.push(record);const data=await replies[path](record);return {ok:true,json:async()=>data};};
   for(const [name,value]of Object.entries({fetch,navigator,Element:ElementStub,HTMLInputElement:InputStub,HTMLSelectElement:SelectStub,HTMLFormElement:FormStub,HTMLButtonElement:ButtonStub,addEventListener:events.addEventListener.bind(events),removeEventListener:events.removeEventListener.bind(events)}))Object.defineProperty(globalThis,name,{configurable:true,writable:true,value});
-  const planner=createLivePlanner({container,t:key=>key,getLanguage:()=> 'en',getPreferences:()=>({departureDate:'2026-10-02',party:{adults:2,children:0,rooms:1},preferences:{maxDailyDrivingHours:6}}),getVehicleKind:()=> 'petrol',onPreparationChange:()=>onPreparationChange(planner),onFeedback:value=>feedback.push(value),onHotelQuotes:(data,query)=>{quotes.push({data,query});collector=retainItineraryHotelQuotes(collector,data,query);},onAddStay:value=>actions.push(value),onNavigateStop:value=>actions.push(value),onCompareStay:value=>actions.push(value)});
+  const planner=createLivePlanner({getTollDepartureAt,container,t:key=>key,getLanguage:()=> 'en',getPreferences:()=>({departureDate:'2026-10-02',party:{adults:2,children:0,rooms:1},preferences:{maxDailyDrivingHours:6}}),getVehicleKind:()=> 'petrol',onPreparationChange:()=>onPreparationChange(planner),onFeedback:value=>feedback.push(value),onHotelQuotes:(data,query)=>{quotes.push({data,query});collector=retainItineraryHotelQuotes(collector,data,query);},onAddStay:value=>actions.push(value),onNavigateStop:value=>actions.push(value),onCompareStay:value=>actions.push(value)});
   context.after(()=>{planner.destroy();for(const [name,descriptor]of original)if(descriptor)Object.defineProperty(globalThis,name,descriptor);else delete globalThis[name];});
   const field=(name,value)=>{const input=container.inputs.find(node=>node.dataset.liveInput===name);assert.ok(input,`field ${name} exists`);input.value=value;};
   const submit=()=>{field('checkin','2026-10-02');field('checkout','2026-10-03');field('adults','2');field('rooms','1');field('nationality','FR');const form=new FormStub();form.dataset.liveForm='hotels';container.emit('submit',form);};
@@ -175,4 +175,49 @@ test('stay publication can be fully preflighted without changing guest values or
  assert.equal(typeof prepare,'function');assert.equal(h.quotes.length,before);assert.equal(h.container.querySelector('#live-nationality').value,'');assert.equal(h.calls.length,calls);
  batch.observations[0].result.hotels[0].name='MUTATED';prepare();assert.equal(h.quotes.length,before+1);assert.equal(h.container.querySelector('#live-nationality').value,'FR');assert.doesNotMatch(h.container.querySelector('[data-live-hotel-results]').html,/MUTATED/);assert.equal(h.calls.length,calls);
  const expired={...batch,expiry:START};assert.equal(h.planner.prepareStaySourceAcceptance(expired,{guestNationality:'DE',childAges:[]}),null);assert.equal(h.container.querySelector('#live-nationality').value,'FR');assert.equal(h.quotes.length,before+1);
+});
+
+function tollEstimate({status='ready',cents=3200}={}){return {status:'ready',fetchedAt:iso(START),comparison:{},routes:[{id:'road',cost:{knownSubtotalCents:status==='ready'?cents:0,totalEstimateCents:null,energyEstimateCents:null,tollEstimateCents:status==='ready'?cents:null},tollSource:{status,provider:'tollguru',quoteKind:'provider-estimate',vehicleType:'2AxlesAuto',currency:'EUR',paymentMethod:'cash',tollCents:status==='ready'?cents:null,sourceUrl:'https://tollguru.com/toll-api-docs',observedAt:status==='ready'?iso(START):null}}]};}
+test('cost summary exposes road-bound toll estimate, distinct missing-price state and detached values',async context=>{
+ const h=harness(context);await settle();h.replies['/api/trip-estimates']=()=>tollEstimate();h.container.inputs.find(node=>node.dataset.liveInput==='consumption').value='6';await h.planner.estimate();
+ const summary=h.planner.getCostSummary();assert.equal(summary.tolls.cents,3200);assert.equal(summary.tolls.state,'estimate');assert.equal(summary.current,true);summary.cost.knownSubtotalCents=9999;assert.equal(h.planner.getCostSummary().cost.knownSubtotalCents,3200);
+ assert.match(h.container.querySelector('[data-live-cost-results]').html,/TollGuru|Two-axle passenger car/);
+ h.replies['/api/trip-estimates']=()=>tollEstimate({status:'not-configured'});await h.planner.estimate();assert.equal(h.planner.getCostSummary().tolls.state,'disabled');assert.equal(h.planner.getCostSummary().tolls.cents,null);assert.match(h.container.querySelector('[data-live-cost-results]').html,/Provider not connected/);
+});
+test('road expiry and in-place edits revoke old cost summaries and suppress late cost replies',async context=>{
+ const h=harness(context);await settle();h.replies['/api/trip-estimates']=()=>tollEstimate();h.container.inputs.find(node=>node.dataset.liveInput==='consumption').value='6';await h.planner.estimate();
+ h.road.result.routes[0].geometry.coordinates[0][0]+=0.1;assert.equal(h.planner.getCostSummary().current,false);assert.equal(h.planner.getCostSummary().tolls.cents,null);
+ h.planner.setSnapshot(h.road);await settle();const held=deferred();h.replies['/api/trip-estimates']=()=>held.promise;const request=h.planner.estimate();await settle();h.road.result.source.name='Different';held.resolve(tollEstimate());await request;assert.equal(h.planner.getCostSummary().current,false);assert.equal(h.planner.getCostSummary().cost,null);
+ h.planner.setSnapshot(h.road);await settle();h.replies['/api/trip-estimates']=()=>tollEstimate();await h.planner.estimate();assert.equal(h.planner.getCostSummary().tolls.cents,3200);context.mock.timers.tick(10000);assert.equal(h.planner.getCostSummary().tolls.cents,null);assert.equal(h.container.querySelector('[data-live-cost-results]').html,'');
+});
+
+test('an old original toll source cannot survive in the displayed subtotal through a new outer timestamp',async context=>{
+ const h=harness(context);await settle();h.replies['/api/trip-estimates']=()=>{const result=tollEstimate();result.routes[0].tollSource.observedAt=iso(START-899900);return result;};h.container.inputs.find(node=>node.dataset.liveInput==='consumption').value='6';await h.planner.estimate();assert.equal(h.planner.getCostSummary().cost.knownSubtotalCents,3200);
+ context.mock.timers.tick(100);const summary=h.planner.getCostSummary();assert.equal(summary.current,true);assert.equal(summary.tolls.cents,null);assert.equal(summary.tolls.state,'expired');assert.equal(summary.cost.knownSubtotalCents,0);assert.equal(summary.cost.tollEstimateCents,null);assert.equal(summary.cost.totalEstimateCents,null);h.planner.render();assert.doesNotMatch(h.container.querySelector('[data-live-cost-results]').html,/32\.00/);
+});
+
+test('supplier hotel category stars cannot be confused with a Google guest rating',async context=>{
+ const h=harness(context);await settle();h.replies['/api/hotels/search']=()=>{const result=rates();result.hotels[0].starRating=4;return result;};h.submit();await settle();const html=h.container.querySelector('[data-live-hotel-results]').html;assert.match(html,/liveHotelCategory · 4/);assert.match(html,/Google rating &amp; reviews/);assert.doesNotMatch(html,/Google[^<]*4/);
+});
+
+test('explicit toll-only action works with empty consumption and passes exact trip timing without fabricated energy',async context=>{
+ const h=harness(context);await settle();h.replies['/api/trip-estimates']=()=>({...tollEstimate({status:'disabled'}),mode:'tolls-only',comparison:null,routes:[{...tollEstimate({status:'disabled'}).routes[0],cost:null}]});h.container.inputs.find(node=>node.dataset.liveInput==='consumption').value='';
+ await h.planner.estimateTolls({departureAt:'2026-10-17T06:30:00.000Z'});const request=h.calls.find(row=>row.path==='/api/trip-estimates');assert.deepEqual(request.body,{mode:'tolls-only',quoteToken:'r'.repeat(32),routeId:'road',departureAt:'2026-10-17T06:30:00.000Z',paymentMethod:'cash'});assert.equal(h.planner.getCostSummary().cost,null);assert.equal(h.planner.getCostSummary().tolls.state,'disabled');assert.doesNotMatch(h.container.querySelector('[data-live-cost-results]').html,/liveEnergy|liveSubtotal/);
+});
+test('toll-only rejects unresolved timing and never publishes a late response after a road mutation',async context=>{
+ const h=harness(context);await settle();await h.planner.estimateTolls();await h.planner.estimateTolls({departureAt:'invalid'});assert.equal(h.calls.filter(row=>row.path==='/api/trip-estimates').length,0);
+ const held=deferred();h.replies['/api/trip-estimates']=()=>held.promise;const pending=h.planner.estimateTolls({departureAt:'2026-10-17T06:30:00.000Z'});await settle();h.road.result.source.name='Changed';held.resolve({...tollEstimate(),mode:'tolls-only'});await pending;assert.equal(h.planner.getCostSummary().current,false);assert.equal(h.planner.getCostSummary().tolls.cents,null);
+});
+
+test('resolved departure drift revokes a toll-only price and aborts pending old-time work',async context=>{
+ let departure='2026-10-17T06:30:00.000Z';const h=harness(context,{getTollDepartureAt:()=>departure});await settle();
+ const reply=()=>({...tollEstimate(),mode:'tolls-only',comparison:null,routes:[{...tollEstimate().routes[0],cost:null}]});h.replies['/api/trip-estimates']=reply;
+ await h.planner.estimateTolls({departureAt:departure});assert.equal(h.planner.getCostSummary().tolls.cents,3200);
+ departure='2026-10-17T07:00:00.000Z';assert.equal(h.planner.getCostSummary().current,false);assert.equal(h.planner.getCostSummary().tolls.cents,null);h.planner.syncTollDeparture();assert.equal(h.container.querySelector('[data-live-cost-results]').html,'');
+ const held=deferred();h.replies['/api/trip-estimates']=()=>held.promise;const pending=h.planner.estimateTolls({departureAt:departure});await settle();const request=h.calls.at(-1);departure=null;h.planner.syncTollDeparture();assert.equal(request.signal.aborted,true);held.resolve(reply());await pending;assert.equal(h.planner.getCostSummary().tolls.cents,null);assert.equal(h.planner.getCostSummary().busy,false);
+});
+test('late toll-only response after an unnotified departure change cannot publish, including a changed zone instant',async context=>{
+ let departure='2026-10-17T06:30:00.000Z';const h=harness(context,{getTollDepartureAt:()=>departure});await settle();const held=deferred();h.replies['/api/trip-estimates']=()=>held.promise;
+ const pending=h.planner.estimateTolls({departureAt:departure});await settle();departure='2026-10-17T08:30:00.000Z';held.resolve({...tollEstimate(),mode:'tolls-only',routes:[{...tollEstimate().routes[0],cost:null}]});await pending;assert.equal(h.planner.getCostSummary().current,false);assert.equal(h.planner.getCostSummary().tolls.cents,null);
+ const count=h.calls.length;await h.planner.estimateTolls({departureAt:'2026-10-17T06:30:00.000Z'});assert.equal(h.calls.length,count);
 });

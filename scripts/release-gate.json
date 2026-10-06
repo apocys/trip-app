@@ -5,7 +5,7 @@
     "typescript": "6.0.3",
     "nodeTypes": "26.4.1",
     "playwright": "1.62.1",
-    "fullChrome": "154.0.8037.95"
+    "fullChrome": "154.0.8037.98"
   },
   "browserSuites": [
     {
@@ -289,6 +289,12 @@
       "script": "scheduled-easy-trip",
       "report": "scheduled-easy-trip-report.json",
       "minimumChecks": 10
+    },
+    {
+      "name": "trip-simplicity",
+      "script": "trip-simplicity",
+      "report": "trip-simplicity-report.json",
+      "minimumChecks": 11
     }
   ],
   "manualGates": [

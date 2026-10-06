@@ -641,10 +641,10 @@ export function createRouteMap(container, options = {}) {
     const pins = active?[[origin, 'A'], ...stops.map((point,index)=>/** @type {[Place,string]} */([point,String(index+1)])), [destination, 'B']]:[];
     const visiblePins=pins.filter(([point])=>point&&validCoordinates(point.coordinates));
     const rect=viewport.getBoundingClientRect();
-    const overlays=[...document.querySelectorAll('.journey-sidebar,.journey-panel,.journey-content,.bottom-nav')].filter(node=>!/** @type {HTMLElement} */(node).hidden).map(node=>node.getBoundingClientRect());
+    const overlays=[...document.querySelectorAll('.journey-sidebar,.journey-panel,.journey-content,.bottom-nav,#trip-flow-navigation')].filter(node=>!/** @type {HTMLElement} */(node).hidden).map(node=>node.getBoundingClientRect());
     const insets=safeMapInsets(rect,overlays);
     const bounds={left:insets.left-camera.left,top:insets.top-camera.top,right:viewportWidth-insets.right-camera.left,bottom:viewportHeight-insets.bottom-camera.top};
-    const furniture=[...document.querySelectorAll('.journey-sidebar,.journey-panel,.journey-content,.bottom-nav,.route-map__attribution,.route-map__controls,.route-map__status,.map-category-bar,.map-locate,.map-milo')].filter(node=>!/** @type {HTMLElement} */(node).hidden).map(node=>node.getBoundingClientRect()).filter(box=>box.width>0&&box.height>0).map(box=>({left:box.left-rect.left-camera.left,right:box.right-rect.left-camera.left,top:box.top-rect.top-camera.top,bottom:box.bottom-rect.top-camera.top}));
+    const furniture=[...document.querySelectorAll('.journey-sidebar,.journey-panel,.journey-content,.bottom-nav,#trip-flow-navigation,.route-map__attribution,.route-map__controls,.route-map__status,.map-category-bar,.map-locate,.map-milo')].filter(node=>!/** @type {HTMLElement} */(node).hidden).map(node=>node.getBoundingClientRect()).filter(box=>box.width>0&&box.height>0).map(box=>({left:box.left-rect.left-camera.left,right:box.right-rect.left-camera.left,top:box.top-rect.top-camera.top,bottom:box.bottom-rect.top-camera.top}));
     // During driving pins retain exact anchors; collision offsets are for the overview only.
     const anchors=visiblePins.map(([point])=>screenPoint(point.coordinates,width,height));
     // Give the explicitly selected stop first use of the safe window, without
@@ -700,9 +700,9 @@ export function createRouteMap(container, options = {}) {
     set('--app-header-height',measure('.site-header'));
     set('--app-nav-height',measure('.bottom-nav'));
     set('--app-sheet-handle-height',measure('#sheet-toggle'));
-    const title=document.querySelector('#sheet-title');
+    const title=['#sheet-title','#preferences-summary'].map(selector=>document.querySelector(selector)).find(node=>node&&node.getBoundingClientRect().height>0);
     if(title){
-      const range=document.createRange();range.selectNodeContents(title);
+      const range=document.createRange(),walker=document.createTreeWalker(title,NodeFilter.SHOW_TEXT);let text=walker.nextNode();while(text&&!text.textContent.trim())text=walker.nextNode();range.selectNodeContents(text??title);
       const lineHeight=Math.max(0,...Array.from(range.getClientRects(),box=>box.height));
       // Detect actual glyph growth, including WebKit's text-size-adjust where
       // computed font-size can still report the unadjusted CSS value.
@@ -732,7 +732,7 @@ export function createRouteMap(container, options = {}) {
     const stopFit=!pickTarget&&stops.find(item=>item.stopId===focusedStopId);
     const points = (active?(discoveryPoints??(stopFit?[stopFit.coordinates]:!pickTarget&&discoveries.length?(discoveryFit?[discoveryFit.coordinates]:discoveries.map(item=>item.coordinates)):[origin?.coordinates, ...stops.map(point=>point.coordinates), destination?.coordinates, ...routes.flatMap(route => route.geometry?.type === 'LineString' ? route.geometry.coordinates : [])])):[]).filter(validCoordinates);
     const rect=viewport.getBoundingClientRect();
-    const overlays=[...document.querySelectorAll('.journey-sidebar,.journey-panel,.journey-content,.bottom-nav')].filter(node=>!/** @type {HTMLElement} */(node).hidden).map(node=>node.getBoundingClientRect());
+    const overlays=[...document.querySelectorAll('.journey-sidebar,.journey-panel,.journey-content,.bottom-nav,#trip-flow-navigation')].filter(node=>!/** @type {HTMLElement} */(node).hidden).map(node=>node.getBoundingClientRect());
     if(document.documentElement?.dataset?.largeText==='true'){
       document.querySelectorAll('.route-map__status,.route-map__attribution,.map-category-bar').forEach(node=>overlays.push(node.getBoundingClientRect()));
     }
@@ -824,7 +824,7 @@ export function createRouteMap(container, options = {}) {
   // Bottom-sheet max-height animates after the click's animation frame. Its
   // actual size, rather than the requested state, determines the safe window.
   const overlayObserver=new ResizeObserver(()=>fit());
-  document.querySelectorAll('.site-header,.journey-panel,.journey-content,.bottom-nav,#sheet-toggle,.route-map__status,.route-map__attribution,.map-category-bar').forEach(node=>overlayObserver.observe(node));
+  document.querySelectorAll('.site-header,#trip-flow-navigation,.journey-panel,.journey-content,.bottom-nav,#sheet-toggle,.route-map__status,.route-map__attribution,.map-category-bar').forEach(node=>overlayObserver.observe(node));
   schedule();
   return {
     refreshLabels:()=>schedule(),

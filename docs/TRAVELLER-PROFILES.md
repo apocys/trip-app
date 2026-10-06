@@ -47,3 +47,7 @@ Focused tests cover strict persistence/privacy, old profiles, actual energy-cont
 [Phone entry](assets/traveller-profile-entry-fr-320.png) · [French profile](assets/traveller-profile-reuse-fr-390.png) · [Saved energy review](assets/traveller-profile-energy-review-en-320.png).
 
 [French default editor](assets/profile-defaults-edit-fr-390.png) · [French reviewed defaults](assets/profile-defaults-review-fr-320.png) · [Collapsed reuse card](assets/profile-defaults-reuse-en-390.png) · [Visual verdict 94/pass](assets/profile-defaults-visual-verdict.json). No live supplier or physical-device acceptance is implied.
+
+## Trip-specific departure and local stop feedback — 6 October 2026
+
+[The simpler flow](TRIP-SIMPLICITY-2026-10-06.md) adds a departure-energy prompt. It reuses declared vehicle assumptions but clears current fuel/SOC on profile reuse and saved-trip loading; a prior trip is not a current reading. Local favourites/personal ratings use a separate `miloroute.personal-stops.v1` inventory with per-entry edit/delete and Clear controls in Saved. They are private soft preferences, separate from Google ratings; they do not override fresh feasibility checks.

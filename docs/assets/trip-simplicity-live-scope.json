@@ -1,0 +1,94 @@
+{
+  "status": "bounded-live-observation",
+  "checkedAt": "2026-10-06T13:06:30.935881+00:00",
+  "performedThroughAppUI": true,
+  "requests": [
+    {
+      "providerHost": "data.geopf.fr",
+      "status": 200,
+      "receivedAt": "2026-10-06T11:10:36.881Z",
+      "responseSha256": "8ecd5b8e2bea8bf8552014c0597e60aebf82984c6a7c567c8273ec2700d6d0dd",
+      "bytes": 542
+    },
+    {
+      "providerHost": "data.geopf.fr",
+      "status": 200,
+      "receivedAt": "2026-10-06T11:11:31.787Z",
+      "responseSha256": "ac50bd7d1cc0ab5b3ab860798610ee9ee99260c9dec21e1d15909f92cc28aa44",
+      "bytes": 1017
+    },
+    {
+      "providerHost": "routing.openstreetmap.de",
+      "status": 200,
+      "receivedAt": "2026-10-06T11:12:11.852Z",
+      "responseSha256": "48c753d208708a1091e24d4949a24ca4fc94be7241d756ff4fc7a3d19f04566d",
+      "bytes": 970199
+    },
+    {
+      "providerHost": "overpass-api.de",
+      "status": 200,
+      "receivedAt": "2026-10-06T11:14:18.461Z",
+      "responseSha256": "c11bee27e12bd6b71f7e1fdb556049d52f9f81be1c54739e0255900ad9e06d17",
+      "bytes": 6077
+    }
+  ],
+  "scope": "Actual app-only desktop and assisted unfolded installed-phone observations; source clocks/digests only. Personal raw responses, precise coordinates and screenshots remain private. No payable price, legal entrance, dated opening, complete meals, driving/GPS, physical fold, uncoached traveller, production or departure-readiness acceptance.",
+  "desktopObserved": {
+    "exactAddressChoices": true,
+    "roadAlternatives": 2,
+    "motorwayCandidates": 4,
+    "firstReviewReason": "reported food preference fit; not Google rating",
+    "tollState": "provider not connected",
+    "startingFuel": "unknown, not invented",
+    "googleRatings": "unknown; no account activation",
+    "navigationLaunched": false
+  },
+  "installedPhone": {
+    "package": "app.miloroute",
+    "version": "0.3.0-beta.3",
+    "device": "Samsung Z Fold5",
+    "android": 16,
+    "physicalState": "unfolded",
+    "displayPixels": [
+      1812,
+      2176
+    ],
+    "systemFontScale": 1.0,
+    "assisted": true,
+    "performedThroughAppUI": true,
+    "startingFuel": "unknown",
+    "realRoadAlternatives": 2,
+    "saveOpen": "observed",
+    "shellUpdate": "natural activation observed; saved data retained",
+    "mapEndpoints": "both visible after fix",
+    "motorwaySearch": "source unavailable: two original attempts and one preview mirror attempt",
+    "tolls": "provider not connected",
+    "googleRatings": "unknown; no configured account",
+    "googleMaps": {
+      "nextStop": "exact destination pin received; Location disabled, immediate navigation not proven",
+      "fullJourney": "origin/destination driving route and alternatives received",
+      "turnByTurn": "receiver preview observed, not driving",
+      "return": "Miloroute resumed; reached count remained zero",
+      "appliedMotorwayStops": 0,
+      "destinationEntrance": "not verified; receiver reverse-geocodes a street point to a house number"
+    },
+    "physicalFold": "not observed",
+    "uncoachedTraveller": "not performed",
+    "requests": [
+      {
+        "providerHost": "routing.openstreetmap.de",
+        "status": 200,
+        "receivedAt": "2026-10-06T12:47:22.693Z",
+        "responseSha256": "48c753d208708a1091e24d4949a24ca4fc94be7241d756ff4fc7a3d19f04566d",
+        "bytes": 970199
+      },
+      {
+        "providerHost": "routing.openstreetmap.de",
+        "status": 200,
+        "receivedAt": "2026-10-06T13:05:44.895Z",
+        "responseSha256": "48c753d208708a1091e24d4949a24ca4fc94be7241d756ff4fc7a3d19f04566d",
+        "bytes": 970199
+      }
+    ]
+  }
+}

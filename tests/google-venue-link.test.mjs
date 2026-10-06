@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {googleVenueButton} from '../public/google-venue-link.mjs';
 const venue={namespace:'restaurant-osm',id:'osm-node-123',name:'TEST ONLY — Cafe',address:'TEST ONLY — Food avenue',coordinates:[4.8,45.7]};
 test('Google venue control carries exact source identity with safe human labels, not a Google place ID or rating',()=>{
- const html=googleVenueButton(venue,'fr');assert.match(html,/Infos Google/);assert.match(html,/type="button"/);assert.match(html,/restaurant-osm/);assert.doesNotMatch(html,/>[^<]*4\.8|rating|placeId/);
+ const html=googleVenueButton(venue,'fr');assert.match(html,/Note et avis Google/);assert.match(html,/type="button"/);assert.match(html,/restaurant-osm/);assert.doesNotMatch(html,/>[^<]*4\.8|rating|placeId/);
 });
 test('Google venue descriptors normalize identity text and escape attributes without executable markup',()=>{
  const html=googleVenueButton({...venue,name:'  Cafe  "<unsafe>" ',address:' Food  avenue '});assert.match(html,/&lt;unsafe&gt;/);const encoded=html.match(/data-google-venue="([^"]+)"/)[1];const decoded=encoded.replace(/&(amp|lt|gt|quot|#39);/g,(_match,key)=>({amp:'&',lt:'<',gt:'>',quot:'"','#39':"'"}[key]));assert.equal(JSON.parse(decoded).name,'Cafe "<unsafe>"');assert.doesNotMatch(html,/<unsafe>/);assert.match(html,/Food avenue/);

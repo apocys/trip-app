@@ -7,3 +7,5 @@
 .live-offer-price{max-width:55%;text-align:right;flex-shrink:0}.live-price-line{display:flex;justify-content:flex-end;align-items:center;gap:6px;flex-wrap:wrap}.live-price-test{white-space:nowrap}
 
 @media(max-width:360px){.live-date{grid-column:1/-1}}
+
+.trip-toll-summary{grid-column:1/-1;border-top:1px solid var(--line,#dce6df);padding-top:10px;min-width:0}.trip-toll-line{display:flex;align-items:center;gap:7px;font-size:14px}.trip-toll-line strong{margin-left:auto;font-size:16px;overflow-wrap:anywhere;text-align:right}.trip-toll-state,.trip-toll-scope{font-size:13px;line-height:1.5;margin:5px 0;color:var(--muted,#607466);overflow-wrap:anywhere}.trip-toll-source{display:inline-block;font-size:12px;line-height:1.5;color:var(--green,#246448);overflow-wrap:anywhere}.live-cost-card dl{grid-template-columns:repeat(2,minmax(0,1fr))}.live-cost-card dt,.live-cost-card dd{font-size:13px;line-height:1.5}

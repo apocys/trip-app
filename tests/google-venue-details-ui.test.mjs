@@ -120,3 +120,12 @@ test('nested details focus resolution tolerates a removed parent or an unavailab
  const f=dom(t),old=new f.Node('button'),view=createGoogleVenueDetails({dialog:f.dialog,getLanguage:()=> 'en',request:async()=>ready()});t.after(()=>view.destroy());
  for(const restoreFocus of [()=>null,()=>{throw new Error('parent gone');}]){await view.open(venue(),old,{restoreFocus});old.isConnected=false;f.dialog.querySelector('[data-google-venue-close]').fire('click');assert.equal(f.dialog.open,false);assert.equal(f.frames().length,0);}
 });
+
+test('rating view identifies source without inventing stars and distinguishes connection from exact match',async t=>{
+ const f=dom(t);let response={status:'disabled'},language='en';
+ const view=createGoogleVenueDetails({dialog:f.dialog,getLanguage:()=>language,request:async()=>response});t.after(()=>view.destroy());
+ await view.open(venue());const state=f.dialog.querySelector('[data-google-venue-status]'),source=f.dialog.querySelector('[data-google-venue-source]');assert.equal(state.getAttribute('data-google-rating-state'),'not-connected');assert.equal(source.hidden,true);assert.match(state.textContent,/No rating has been loaded/);
+ response={status:'unmatched'};await view.open(venue());assert.equal(state.getAttribute('data-google-rating-state'),'unmatched');assert.equal(source.hidden,true);assert.match(state.textContent,/not matched/);
+ response=ready();await view.open(venue());assert.equal(state.getAttribute('data-google-rating-state'),'provider-view');assert.equal(source.hidden,false);assert.equal(source.textContent,googleVenueDetailsMessages.en.source);assert.match(state.textContent,/when available/);assert.doesNotMatch(state.textContent,/\d[.,]\d|★/);
+ language='fr';view.render();assert.equal(source.textContent,googleVenueDetailsMessages.fr.source);assert.match(state.textContent,/si disponibles/);assert.equal(f.frames().length,1);
+});

@@ -22,3 +22,7 @@ html.google-venue-provider-frame,html.google-venue-provider-frame body{margin:0;
 .google-venue-provider-frame .google-venue-provider-status{font-size:14px;line-height:1.5;margin:0 0 12px}
 .google-venue-provider-frame .google-venue-provider-fallback{display:inline-flex;align-items:center;min-height:44px;font-size:16px;line-height:1.4;color:#1555a8}
 .google-venue-provider-frame gmp-place-details{display:block;width:100%;min-width:250px;max-width:400px;min-height:300px;margin:0 auto}
+
+.google-venue-source{margin:0 0 12px;font-size:14px;font-weight:700;line-height:1.5;color:var(--ink,#173d32);overflow-wrap:anywhere}
+.google-venue-source[hidden]{display:none}
+.google-venue-open{white-space:normal;line-height:1.4;min-height:44px}

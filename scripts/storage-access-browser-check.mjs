@@ -1,5 +1,6 @@
 /** TEST ONLY: actual planner startup and explicit persistence under denied browser storage. */
 import assert from 'node:assert/strict';
+import {showTripStage} from './browser-navigation.mjs';
 import {mkdir,readFile,writeFile,cp} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
@@ -65,7 +66,7 @@ try{
      await page.reload();await page.waitForFunction(()=>(/** @type {HTMLInputElement|null} */(document.querySelector('#location-origin')))?.disabled===false);
      if(await page.locator('html').getAttribute('lang')!==language)await page.click('#language-switch');
      await page.click('button[data-view="saved"]');assert.equal(await page.locator('[data-open-road]').count(),1);
-     await page.locator('[data-open-road]').click();await page.locator('#navigate-route').waitFor();
+     await page.locator('[data-open-road]').click();if(await page.locator('body').getAttribute('data-trip-interface')==='easy')await showTripStage(page,'ready');await page.locator('#navigate-route').waitFor();
      await page.click('button[data-view="saved"]');
      await page.evaluate(()=>{Storage.prototype.setItem=()=>{throw new DOMException('TEST ONLY sample deletion blocked','SecurityError');};});
      page.once('dialog',dialog=>dialog.accept());await page.click('#clear-trips');

@@ -1,0 +1,359 @@
+{
+  "schemaVersion": 1,
+  "status": "pass",
+  "mode": "full",
+  "checkedAt": "2026-10-06T12:35:57.620Z",
+  "finishedAt": "2026-10-06T13:09:40.302Z",
+  "sourceRevision": "87c99c8eb532a8dc68e8c1b270f2d8e14b5a5c22",
+  "dirty": true,
+  "toolchain": {
+    "node": "22.23.1",
+    "platform": "darwin",
+    "architecture": "arm64",
+    "bundledChromium": "151.0.7922.34",
+    "fullChrome": "154.0.8037.98",
+    "typescript": "6.0.3",
+    "nodeTypes": "26.4.1",
+    "playwright": "1.62.1",
+    "compilerSha256": "2cffde0b8c6760dfb0b5b0382bbb7e00ba6a8b2d981b9205b256a700a481d983"
+  },
+  "nodeTests": {
+    "tests": 3096,
+    "pass": 3096,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "typecheck": "pass",
+  "browserGroups": 575,
+  "automatedGatePassed": true,
+  "fullProductReady": false,
+  "productionReady": false,
+  "productionDeployed": false,
+  "testOnlySuppliers": true,
+  "scope": "Automated source contracts, typed code, selected TEST ONLY browser journeys and isolated build/served parity. Manual release gates remain open.",
+  "manualGates": [
+    {
+      "id": "authentic-trip",
+      "roadmap": [
+        "R05",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11"
+      ],
+      "requirement": "Licensed authentic meal, stay, energy and toll evidence for a complete reviewed itinerary, including contact fallback and missing/expired rates.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "signed-phones",
+      "roadmap": [
+        "R16",
+        "R17",
+        "R18"
+      ],
+      "requirement": "Exact signed Android/iOS artifact and HTTPS origin: physical GPS/consent, notifications, fold/IME/lifecycle, offline scope and receiving-map destination/order/return.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "operations",
+      "roadmap": [
+        "R19",
+        "R20",
+        "R21",
+        "R22"
+      ],
+      "requirement": "Approved hosting, TLS, privacy, measured budgets/load, provider outage, restore and rollback acceptance.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "traveller",
+      "roadmap": [
+        "R02",
+        "R03",
+        "R24",
+        "R25"
+      ],
+      "requirement": "Uncoached supported-trip completion, correct understanding of price/booking uncertainty, accessibility and visual rights.",
+      "status": "not-accepted"
+    }
+  ],
+  "receiptSha256": "df281cf18837610975f265efdb99772cedcbffe97248a8f2a5a30e687a180f6c",
+  "sourceManifestSha256": "947d1b277701b8c6ab47813f645002af70967a6073ad6876d42e87621e5d6619",
+  "sourceFiles": 703,
+  "browserSuites": 44,
+  "browserReports": [
+    {
+      "name": "guided",
+      "groups": 11,
+      "sha256": "609994022612fd913b94e53786895cde02ac6d68286077805ac757361fee9b34",
+      "scope": "Controlled served browser regression"
+    },
+    {
+      "name": "profile",
+      "groups": 20,
+      "sha256": "388867a19988933c6e93b6ed32e7fa797bc0211cd28e6d8f177f186b70d163ce",
+      "scope": "TEST ONLY local profile, visible declarations and actual private assessment; no authentic prices, GPS, booking or navigation app"
+    },
+    {
+      "name": "sources",
+      "groups": 22,
+      "sha256": "0cab0d9c8e7d937e7726f5ede683cb8bc3be2dec0952c173f42f49c21ce32556",
+      "scope": "TEST ONLY faithful hotel/fuel/EV supplier fixtures with real served orchestration/private source registries. No live supplier, automatic selection/assessment, booking, physical GPS or receiving navigation application proof."
+    },
+    {
+      "name": "easy-basic",
+      "groups": 13,
+      "sha256": "f2e0d19c6f0a4d6ea5b5889035fff0ec88782502c9965b45d45ce26966d2b39c",
+      "scope": "TEST ONLY synthetic suppliers through real served private routing, mealcorridors and basicassessment. Same-day source-shortlist drafts; no live booking, availability, traffic, physical GPS, native app reception or costoptimality proof."
+    },
+    {
+      "name": "joint",
+      "groups": 16,
+      "sha256": "3393204761a625749a2bdb90dd1515669b13de9858e7d6ee184b6b7fd29d6b25",
+      "scope": "TEST ONLY synthetic suppliers through actual served source preparation, private joint assessment and Apply. No live tariffs/availability, booking, traffic, GPS or external app reception."
+    },
+    {
+      "name": "fuel",
+      "groups": 43,
+      "sha256": "3c6c95aea9ef894e72f85553d1cbbfe36baceabbc7127bd8759f3758e890bc55",
+      "scope": "TEST ONLY synthetic suppliers through real private routes, batched restaurant adapter/physical accounting, fuel sizing and comparison; no booking or external app reception."
+    },
+    {
+      "name": "ev",
+      "groups": 13,
+      "sha256": "64cbff7c1e72f3d6bf20a0a0af00231e115eb4b74a6dec3eeb16443f9fecbee0",
+      "scope": "TEST ONLY actual app/private road, actual batched restaurant adapter/physical accounting, forecast, session and assessment registries. Synthetic suppliers; no authentic tariff/availability, GPS, physical phone, receiving-map-app or production acceptance."
+    },
+    {
+      "name": "google",
+      "groups": 17,
+      "sha256": "25316fae740b8034ff270e4219c5f979b06975245f77fd87abc38bfc2571f104",
+      "scope": "TEST ONLY actual source UI, private mappings, ephemeral serverframe and sandbox adapter. SDKintercepted, all realexternalrequests blocked; no liveGoogle/availability/booking/GPS/native/device/deployment acceptance."
+    },
+    {
+      "name": "change",
+      "groups": 12,
+      "sha256": "46cf82d7b2205f1018a1b7c275088054da5fa5a47df01c093530f6f67ac609f5",
+      "scope": "TEST ONLY synthetic served web/PWA. Real reviewed chosen Apply, address-change preview/Apply/Undo and reservation guard. No authentic prices, live booking, native device or production acceptance."
+    },
+    {
+      "name": "recheck",
+      "groups": 12,
+      "sha256": "f45800335c97d71664b50acc74517e19cb5a1c61827159a8f24d2a1aea82e36e",
+      "scope": "TEST ONLY served web/PWA. Detached road refresh, reviewed Apply, retained declarations/reservations and historical recovery; no authentic supplier prices, booking, native or production acceptance."
+    },
+    {
+      "name": "timeline",
+      "groups": 15,
+      "sha256": "96c44e1b4018aeda71d794576e1c76b0c30125d7dbff6897a22f529b3525e9c4",
+      "scope": "TEST ONLY synthetic served app; actual private assessed Apply, canonical stop controls and actual OSRM/TomTom adapters with synthetic upstream. No authentic supplier, booking, native device or production deployment."
+    },
+    {
+      "name": "interface",
+      "groups": 8,
+      "sha256": "6c2430befe6cdf67d2b097e4d83f3b33fb3ef423d9d7dcdab330c67404419ccd",
+      "scope": "TEST ONLY Easy/Customize presentation and actual source/apply/save/navigation controllers with synthetic suppliers. No live ratings, booking, availability, traffic, GPS or native reception."
+    },
+    {
+      "name": "navigation",
+      "groups": 10,
+      "sha256": "7f5d828438653841bf2afb38ef18ea5942087f1676f5beffaea05e151a2fece1",
+      "scope": "TEST ONLY served next-stop progression, saved Open and app preference; synthetic local road and native bridge, blocked external requests, no GPS. Physical receiving-app evidence is separate."
+    },
+    {
+      "name": "navigation-accessibility",
+      "groups": 35,
+      "sha256": "4e1076ce867428de705b714245d200ae3690460d569dd6b54eb35e6031014d2b",
+      "scope": "Served public-address planner with synthetic route, all external requests blocked; full header/footer/actions, non-overlapping map text, 196px road band and pins after normal Fit, real touch scrolling to the editor, collapsed/restored layout and short-height focused address, five hit points, measured 175%, 200% and 311.764706% CSS browser text growth. No physical system-font, real supplier, GPS or receiving-map acceptance."
+    },
+    {
+      "name": "map-attribution",
+      "groups": 8,
+      "sha256": "419ac44fadc9602f7e2a4ddebd3ffe434a1444bf4ba9533e3adccd3574807346",
+      "scope": "Synthetic upstream through actual adapters; no rights, paid API, production, native map or real GPS acceptance"
+    },
+    {
+      "name": "gps",
+      "groups": 8,
+      "sha256": "14929a13cc0eef006ca2d79acc4f2c340f9d2ee872f0377e3d5e4e4cc66de8fb",
+      "scope": "Actual app; explicit native/clock fixtures. No physical fix or OS permission proof."
+    },
+    {
+      "name": "updates",
+      "groups": 10,
+      "sha256": "bade6c3eff4fb4859a72d2aadfc75f3bb3fd63cb26522d4753f4e44509d006c1",
+      "scope": "Controlled served browser regression"
+    },
+    {
+      "name": "storage-access",
+      "groups": 13,
+      "sha256": "769e4d97efc2ba662e19404cbeca0d5e1db2c2bafaa810b6ee0a51d8f4649964",
+      "scope": "Actual served EN/FR 320/390 phone planner with synthetic roads and storage faults. Worker installation is blocked in this suite; the separate update suite owns installed-worker behavior."
+    },
+    {
+      "name": "shell-coherence",
+      "groups": 12,
+      "sha256": "ca941dc56f7ff6cd7dea856e0af37283404b38b3280779522e6b913c222bc222",
+      "scope": "Owned mirror: startup-required DOM/module incompatibility, waiting/multiple tabs/query URLs, natural activation, offline restart and candidate byte drift. Legacy compatibility bridge and signed/hosted acceptance remain separate."
+    },
+    {
+      "name": "sample-history",
+      "groups": 21,
+      "sha256": "31a9c2c7db518456bfea6556e5085f183c977491a25eedde352ebe68dc04617c",
+      "scope": "Actual served EN/FR sample planner; 320/390px; workers blocked, storage failures synthetic."
+    },
+    {
+      "name": "saved-meal-policy",
+      "groups": 24,
+      "sha256": "8b9bf37dd667eef05729c7c11074e4d717405ebc95947587ffdc7c6ad35901eb",
+      "scope": "TEST ONLY actual served Save/Open/Recheck/private generation; no authentic suppliers, device, GPS or booking"
+    },
+    {
+      "name": "road-history-integrity",
+      "groups": 19,
+      "sha256": "2cb6f67d2a6dfb16c4645d4c3189d83fb41272ed9a6bf21983851c928e3f283f",
+      "scope": "EN/FR Chromium 320/390px, workers blocked, synthetic roads/storage. Mixed-history repair is an explicit test-only external operation before Retry; the product never repairs or rewrites it automatically."
+    },
+    {
+      "name": "planner-capacity",
+      "groups": 34,
+      "sha256": "589cd35ef31055e2d73af5d1842f506d4a66dab67374751659d13e6c37f31de5",
+      "scope": "TEST ONLY served controls, syntheticHTTP429, owned loopback suppliers; no paid services, GPS, physical devices or deployment."
+    },
+    {
+      "name": "next-stop-context",
+      "groups": 21,
+      "sha256": "bfd01a262e8fb7d05482f84e763f100bea77746359ee7e10dff5b333bb07b990",
+      "scope": "Actual served private assessed Apply, Stop details reservation declaration, manual navigation progression, EN/FR phone/large-text modal, timer expiry and canonical offline saved contact variants. Synthetic suppliers; no authentic booking, GPS, signed device, receiving map application or production acceptance."
+    },
+    {
+      "name": "installed-repair",
+      "groups": 22,
+      "sha256": "f5bcd0e3f7a782d965d3bad7c4bca072e1508cbaaa5c9f9c662fa38a5766f51b",
+      "scope": "Owned mirror installed same-release worker recovery, deliberate POST/reopen, verified failure/retry, private saved bytes and healthy-tab preservation. Hosted release retention, legacy workers, signed phones and production remain separate."
+    },
+    {
+      "name": "meal-batch",
+      "groups": 9,
+      "sha256": "d504ba8daee84b945375398ce15a9f6e612cd83a2441714a1d824576556f6841",
+      "scope": "TEST ONLY actual served six-window basic Apply/Save with synthetic suppliers, real Overpass adapter and private registries; no providers/GPS/booking/native/deployment"
+    },
+    {
+      "name": "meal-recovery",
+      "groups": 16,
+      "sha256": "99b05461fb24bd3564d563da1711856f034d6629bc65e3920703dc603b7d1e48",
+      "scope": "TEST ONLY real same-origin server/client/UI with synthetic restaurant adapter; actual EN/FR correction, declaration continuity, explicit retry and original clocks; short150ms local corridor deadline on held join. No authentic providers/GPS/device/booking/production."
+    },
+    {
+      "name": "easy-country",
+      "groups": 5,
+      "sha256": "c4fddcc506c999799647f8df5092f8bd2a5f83dcf5358e53b60decc7dd477ff3",
+      "scope": "TEST ONLY served two-night controller and real private adapters with synthetic suppliers. Country naming/correction only; no provider coverage, native or traveller acceptance."
+    },
+    {
+      "name": "trip-readiness",
+      "groups": 12,
+      "sha256": "d9c6053ab1dbbc97e4fd4059daf01f521e0931c600dda9c653f1e7e68435667c",
+      "scope": "Actual served partial-plan presentation with synthetic providers; no real booking, prices, GPS, native navigation, physical device or OS accessibility acceptance."
+    },
+    {
+      "name": "easy-defaults",
+      "groups": 6,
+      "sha256": "4b6d161686e96a9eae10d2c06e6d789cb72fb791252abf10fc8787c95f51a4fe",
+      "scope": "TEST ONLY actual served form and saved profile; synthetic suppliers. Display only; no native-device or uncoached acceptance."
+    },
+    {
+      "name": "decision-cards",
+      "groups": 7,
+      "sha256": "97305e3855c84c1e1123323ff1a6014084e6745159d3269a36a411f4942a42ab",
+      "scope": "TEST ONLY private assessment and synthetic hotel/meal sources; no live booking, traffic, GPS or authentic preference fit."
+    },
+    {
+      "name": "decision-cards-joint",
+      "groups": 2,
+      "sha256": "bfc5e63cc0bd27f982194f644f3d676577bfdb953d612318fd21156513287fe7",
+      "scope": "TEST ONLY actual served private joint hotel/meal comparison, exact admitted clock and Apply. Synthetic providers, no traffic/GPS/booking/physical navigation."
+    },
+    {
+      "name": "gps-history",
+      "groups": 4,
+      "sha256": "2699e74c0efb3e419159fc86d1124c0d271aa75c3b721e7349e1564e1c2f2528",
+      "scope": "Controlled served browser regression"
+    },
+    {
+      "name": "installed-version",
+      "groups": 9,
+      "sha256": "8162b307307605a3dbed841ec14d8c1cf1421a8f4e5a627eb2e830f7c0aa4407",
+      "scope": "Synthetic isolated profile, authentic historical/current static archives, actual sample Save and natural worker activation; no production/original-profile diagnosis or supplier/manual acceptance."
+    },
+    {
+      "name": "source-field-errors",
+      "groups": 5,
+      "sha256": "19bab3f0d4da84826da7eeb7703da2aee7b0aa326dd861999d04a7cd80a4667f",
+      "scope": "TEST ONLY served synthetic trip. DOM associations and keyboard/layout only; no physical screen-reader, GPS, booking or live provider acceptance."
+    },
+    {
+      "name": "stop-checks",
+      "groups": 5,
+      "sha256": "ce8208fbd00691ebd8b5e6ab8c9a6d90fb64900e99a72ceb1e67890c98666aee",
+      "scope": "Actual served source-generated synthetic meal plus address-selected break and local Save/Open. No authentic supplier/legal-access/hours/hard-needs, GPS, physical signed device or native acceptance."
+    },
+    {
+      "name": "replacement-confirmed",
+      "groups": 11,
+      "sha256": "6164acbd4c1bb34565f7275c5f141f29b6bae751973a5883d30c1a18901e32f0",
+      "scope": "Controlled served browser regression"
+    },
+    {
+      "name": "replacement-petrol-reading",
+      "groups": 8,
+      "sha256": "61ea91023ea597a376069835d100012d4024d3a514fb460a21a25a22e06dad99",
+      "scope": "TEST ONLY actual served private ownership; synthetic providers; one generated night, explicitly packed or scoped lunch obligation; not general two-night/six-meal acceptance"
+    },
+    {
+      "name": "replacement-ev-reading",
+      "groups": 8,
+      "sha256": "6e31049f793797dd246aa6803a6960099c88fffcc6212f4e0d767716ab0bbd88",
+      "scope": "TEST ONLY actual served private ownership; synthetic providers; one generated night, explicitly packed or scoped lunch obligation; not general two-night/six-meal acceptance"
+    },
+    {
+      "name": "replacement-requalification",
+      "groups": 4,
+      "sha256": "6c0b39a8d45367c804f44f8120ece0d4c5b7fcb7a4ee7e1bf7a9cc2c9c951c5b",
+      "scope": "Actual source-generated valid baseline; fresh owned road/fuel sizing; rejected changed meal cannot prepare or Use; unchanged version0 and no recovery provider work"
+    },
+    {
+      "name": "ev-backup",
+      "groups": 2,
+      "sha256": "9683fdae734b70f331617ebef4da0949a791cf89aa2472687fb315f1f36e655b",
+      "scope": "Controlled served browser regression"
+    },
+    {
+      "name": "ev-backup-app",
+      "groups": 2,
+      "sha256": "b3cd0ad4a8dc3d17c8c145de23ed1f1b7ec551e46b2b55f49cd11f2a2152c509",
+      "scope": "Controlled served browser regression"
+    },
+    {
+      "name": "scheduled-easy",
+      "groups": 10,
+      "sha256": "293e608fc08acb08590b40004c8805655d66e03955524eafda00ff833c198f77",
+      "scope": "TEST ONLY chosen scheduled hotel, two and four dated meals through actual private registries/controllers with synthetic suppliers. No booking, live traffic, physical GPS or full cost optimum."
+    },
+    {
+      "name": "trip-simplicity",
+      "groups": 11,
+      "sha256": "5949eb02de4301973a87287d45cec0639c3aa5743e7e9f50c8efdff24825bc69",
+      "scope": "Synthetic provider interaction/layout acceptance. No authentic Google/tolls or physical phone/navigation acceptance."
+    }
+  ],
+  "build": {
+    "sourceBuildServedMatch": true,
+    "runtimeFiles": 259,
+    "shellAssets": 196,
+    "cache": "miloroute-shell-v134-f62b9f68def12f3177967f85a1e9059c1da8607bc428cd75fd0355b97a88829a"
+  }
+}

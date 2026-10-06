@@ -100,3 +100,18 @@ test('whole-trip retained review names a requested noon meal during hotel rest; 
  assert.throws(()=>api.reviewCandidate({check(){},binding},candidate),error=>error.code==='MEAL_OBLIGATION_UNSUPPORTED'&&error.fields[0].localDate==='2026-10-02'&&error.fields[0].meal==='lunch'&&error.fields[0].timeZone==='Europe/Paris');
  binding.mealsPolicy.lunch.mode='packed';assert.doesNotThrow(()=>api.reviewCandidate({check(){},binding},candidate));
 });
+
+test('tolls-only lookup binds one registered road and exact departure without an energy profile or total',async()=>{
+ tollCalls.length=0;const api=services(),preview=api.register({status:'ready',routes:structuredClone(routes)}),departureAt='2026-10-17T06:30:00.000Z';
+ const result=await api.estimate({mode:'tolls-only',quoteToken:preview.quoteToken,routeId:'cheap',departureAt,paymentMethod:'cash'});
+ assert.equal(result.mode,'tolls-only');assert.equal(result.routes.length,1);assert.equal(result.routes[0].id,'cheap');assert.equal(result.routes[0].cost,null);assert.equal(result.comparison,null);assert.equal(tollCalls.length,1);assert.deepEqual(tollCalls[0],{route:routes[1].geometry,departureAt,paymentMethod:'cash'});assert.equal(result.routes[0].tollSource.status,'disabled');
+});
+test('tolls-only rejects missing timing, forged geometry/route, added profile and expired ticket before provider calls',async()=>{
+ tollCalls.length=0;let time=Date.parse('2026-10-06T10:00:00Z');const api=services(()=>time),preview=api.register({status:'ready',routes:structuredClone(routes)}),input={mode:'tolls-only',quoteToken:preview.quoteToken,departureAt:'2026-10-17T06:30:00.000Z'};
+ for(const patch of [{departureAt:undefined},{departureAt:'invalid'},{departureAt:'2026-10-17T06:30:00Z'},{routeId:'forged'},{profile},{geometry:routes[0].geometry},{paymentMethod:'guessed'},{valueOfTimeCentsPerHour:100}])await assert.rejects(()=>api.estimate({...input,...patch}),error=>error.code==='INVALID_PROVIDER_REQUEST');assert.equal(tollCalls.length,0);
+ time+=900000;await assert.rejects(()=>api.estimate(input),error=>error.code==='INVALID_PROVIDER_REQUEST');assert.equal(tollCalls.length,0);
+});
+test('tolls-only HTTP still uses the existing same-origin controlled estimate endpoint',async()=>{
+ const api=services(),preview=api.register({status:'ready',routes:structuredClone(routes)}),server=createApp({env:{},liveServices:api});await new Promise(resolve=>server.listen(0,'127.0.0.1',()=>resolve(undefined)));const base=`http://127.0.0.1:${server.address().port}`,input={mode:'tolls-only',quoteToken:preview.quoteToken,routeId:'fast',departureAt:'2026-10-17T06:30:00.000Z'};
+ try{const post=origin=>fetch(base+'/api/trip-estimates',{method:'POST',headers:{'content-type':'application/json',...(origin?{origin}:{})},body:JSON.stringify(input)}),response=await post();assert.equal(response.status,200);const result=await response.json();assert.equal(result.mode,'tolls-only');assert.equal(result.routes[0].cost,null);assert.equal((await post('https://foreign.example')).status,403);}finally{server.closeAllConnections();await new Promise(resolve=>server.close(()=>resolve(undefined)));}
+});

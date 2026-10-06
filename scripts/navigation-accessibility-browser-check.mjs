@@ -1,5 +1,6 @@
 /** TEST ONLY: served navigation geometry and browser text enlargement; no native font claim. */
 import assert from 'node:assert/strict';
+import {showTripStage} from './browser-navigation.mjs';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import path from 'node:path';
@@ -85,7 +86,7 @@ try{
  for(const locale of ['fr','en'])for(const mode of ['customize','easy'])for(const width of [320,390]){
   await page.setViewportSize({width,height:730});
   if(await page.locator('html').getAttribute('lang')!==locale)await page.click('#language-switch');
-  await page.locator(`[data-trip-interface-mode="${mode}"]`).click();await expand();
+  await page.locator(`[data-trip-interface-mode="${mode}"]`).click();if(mode==='easy')await showTripStage(page,'ready');await expand();
   await wholeControl('#navigation-actions [data-next-reached]');
   const geometry=await wholeControl('#navigate-route');await shot(`navigation-accessibility-${locale}-${mode}-${width}.png`);
   await page.locator('#navigate-route').tap();await page.locator('#navigation-dialog[open]').waitFor();
@@ -99,7 +100,7 @@ try{
  for(const percentage of [175,200,311.764706])for(const locale of ['fr','en'])for(const width of [320,390])for(const mode of ['customize','easy']){
   await page.setViewportSize({width,height:730});
   if(await page.locator('html').getAttribute('lang')!==locale)await page.click('#language-switch');
-  await page.locator(`[data-trip-interface-mode="${mode}"]`).click();await expand();
+  await page.locator(`[data-trip-interface-mode="${mode}"]`).click();if(mode==='easy')await showTripStage(page,'ready');await expand();
   await textStyle.evaluate(node=>node.textContent='html{-webkit-text-size-adjust:100%;text-size-adjust:100%}');
   const before=await glyphHeight();
   await textStyle.evaluate((node,value)=>node.textContent=`html{-webkit-text-size-adjust:${value}%;text-size-adjust:${value}%}`,percentage);

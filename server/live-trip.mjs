@@ -181,22 +181,26 @@ export function createLiveTripServices({env=process.env,now=()=>Date.now(),budge
   }
   async function estimate(input,options={}) {
     checkRequest(options);
-    exactKeys(input,['quoteToken','profile','departureAt','paymentMethod','valueOfTimeCentsPerHour','maxExtraMinutes']);
-    const entry=structuredClone(routeEntry(input)),saved=entry.routes;input=structuredClone(input);if(!validateCostProfile(input.profile))error('Choose valid energy consumption and prices.');const profile=input.profile;
+    const tollsOnly=input?.mode==='tolls-only';
+    exactKeys(input,tollsOnly?['quoteToken','mode','routeId','departureAt','paymentMethod']:['quoteToken','profile','departureAt','paymentMethod','valueOfTimeCentsPerHour','maxExtraMinutes']);
+    const entry=structuredClone(routeEntry(input)),saved=entry.routes;input=structuredClone(input);if(!tollsOnly&&!validateCostProfile(input.profile))error('Choose valid energy consumption and prices.');const profile=input.profile;
     if(input.departureAt!==undefined&&(typeof input.departureAt!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(input.departureAt)||!Number.isFinite(Date.parse(input.departureAt))))error('Choose a valid departure time.');
+    if(tollsOnly&&(input.departureAt===undefined||new Date(Date.parse(input.departureAt)).toISOString()!==input.departureAt))error('Use an exact trip departure instant for toll estimates.');
+    if(tollsOnly&&input.routeId!==undefined&&!saved.some(route=>route.id===input.routeId))error('Choose a road from the current preview.');
     if(input.paymentMethod!==undefined&&!['cash','tag'].includes(input.paymentMethod))error('Choose cash or tag toll payment.');
     for(const [key,max] of [['valueOfTimeCentsPerHour',100000],['maxExtraMinutes',1440]])if(input[key]!==undefined&&(!Number.isSafeInteger(input[key])||input[key]<0||input[key]>max))error('Choose a valid time preference.');
     const lifetime={...options,signal:options.signal,check:()=>{checkRequest(options);if(!Number.isFinite(now())||!Number.isFinite(entry.expiresAt)||entry.expiresAt<=now())error('The road preview expired. Recheck it before requesting estimates.');}};
     // Sequential requests keep concurrency, retries and invoice exposure bounded.
     const estimates=[];
-    for(const route of saved.slice(0,3)) {
+    for(const route of (tollsOnly&&input.routeId!==undefined?saved.filter(route=>route.id===input.routeId):saved).slice(0,3)) {
       checkRequest(lifetime);
       const toll=await tolls.query({route:structuredClone(route.geometry),departureAt:input.departureAt,paymentMethod:input.paymentMethod??'cash'},lifetime);
       checkRequest(lifetime);
       const withToll={...route,tolls:{status:toll.status==='ready'?'estimated':'unknown',costCents:toll.tollCents??toll.costCents??null,currency:toll.currency}};
-      estimates.push({...withToll,tollSource:toll,cost:calculateRouteCost(withToll,profile)});
+      estimates.push({...withToll,tollSource:toll,cost:tollsOnly?null:calculateRouteCost(withToll,profile)});
     }
     checkRequest(lifetime);
+    if(tollsOnly)return {status:'ready',mode:'tolls-only',routes:estimates.map(route=>({id:route.id,distanceMeters:route.distanceMeters,durationSeconds:route.durationSeconds,tollSource:route.tollSource,cost:null})),comparison:null,fetchedAt:new Date(now()).toISOString(),disclosure:'Toll provider estimates only for the supplied departure instant and server-owned road. Energy consumption and trip totals are not assessed; current tariffs and vehicle/payment eligibility need confirmation.'};
     const comparison=rankRouteCosts(estimates,profile,{valueOfTimeCentsPerHour:input.valueOfTimeCentsPerHour,maxExtraMinutes:input.maxExtraMinutes});
     return {status:'ready',routes:estimates.map(route=>({id:route.id,distanceMeters:route.distanceMeters,durationSeconds:route.durationSeconds,tollSource:route.tollSource,cost:route.cost})),comparison,fetchedAt:new Date(now()).toISOString(),disclosure:'Road and energy estimates only. Hotels, parking, detours, meals and actual charging sessions are excluded. Unknown components prevent a cheapest-total claim.'};
   }

@@ -12,5 +12,5 @@ export function googleVenueDescriptor(input){
 /** Source identity only; a button is not a Google place match or rating. */
 export function googleVenueButton(input,language='en'){
  const descriptor=googleVenueDescriptor(input);if(!descriptor)return '';
- return `<button type="button" class="secondary-button google-venue-open" data-google-venue="${escape(JSON.stringify(descriptor))}">${icon('star')}${language==='fr'?'Infos Google':'Google details'}</button>`;
+ return `<button type="button" class="secondary-button google-venue-open" data-google-venue="${escape(JSON.stringify(descriptor))}">${icon('star')}${escape(language==='fr'?'Note et avis Google':'Google rating & reviews')}</button>`;
 }
