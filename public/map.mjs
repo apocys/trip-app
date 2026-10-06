@@ -155,10 +155,15 @@ export function safeMapInsets(viewport,overlays) {
     if(width<viewport.width*.65&&height>viewport.height*.5){
       if(left<viewport.left+viewport.width*.2)insets.left=Math.max(insets.left,right-viewport.left+16);
       else if(right>viewport.right-viewport.width*.2)insets.right=Math.max(insets.right,viewport.right-left+16);
-    }else if(width>viewport.width*.7&&height<viewport.height*.65){
+    }else if(width>viewport.width*.7){
       horizontal.push({top,bottom});
-      if(top<viewport.top+viewport.height*.2)insets.top=Math.max(insets.top,bottom-viewport.top+12);
-      else if(bottom>viewport.bottom-viewport.height*.2)insets.bottom=Math.max(insets.bottom,viewport.bottom-top+12);
+      // A tall expanded sheet can begin near the top while belonging to the
+      // bottom band. Let edge connectivity below establish its side instead
+      // of excluding it or misclassifying it as an address panel.
+      if(height<viewport.height*.65){
+        if(top<viewport.top+viewport.height*.2)insets.top=Math.max(insets.top,bottom-viewport.top+12);
+        else if(bottom>viewport.bottom-viewport.height*.2)insets.bottom=Math.max(insets.bottom,viewport.bottom-top+12);
+      }
     }
   }
   // A short landscape map can have a sheet above a footer that itself uses

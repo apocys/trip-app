@@ -13,6 +13,7 @@ import { createChargingProvider } from './charging.mjs';
 import { createGeographyProvider, validateGeocodeQuery, validateReverseQuery, validateRouteRequest } from './geography.mjs';
 import { createLiveTripServices,approvedHotelImageOrigins } from './live-trip.mjs';
 import {createEvVehicleCatalog} from './ev-vehicles.mjs';
+import {createMotorwayAreasProvider} from './motorway-areas.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BODY_LIMIT = 16384;
@@ -65,6 +66,7 @@ async function loadPlaces(routeId) {
 }
 
 export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider = createFuelProvider(), placesProvider = loadPlaces, geographyProvider = /** @type {{geocode:(value:any,options?:any)=>Promise<any>, route:(value:any,options?:any)=>Promise<any>, reverse?:(value:any,options?:any)=>Promise<any>, capabilities?:()=>any}|null} */ (null), chargingProvider = createChargingProvider(), env = process.env, now = () => Date.now(), apiLimit = env.NODE_ENV === 'production' ? 60 : 240, liveServices = /** @type {ReturnType<typeof createLiveTripServices>|null} */ (null),vehicleCatalog=createEvVehicleCatalog({env,now}),httpDeadlineMs=28000,planningDeadlineMs=90000 } = {}) {
+  const motorwayAreas = createMotorwayAreasProvider({env,now});
   liveServices ??= createLiveTripServices({env,now,vehicleCatalog});
   geographyProvider ??= createGeographyProvider({env,now,budget:liveServices.budget});
   const operations=createPlanningOperations({now,timeoutMs:planningDeadlineMs});
@@ -271,6 +273,16 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
         if (origin && origin !== `http://${req.headers.host}` && origin !== `https://${req.headers.host}`) return fail(res, 403, 'ORIGIN_NOT_ALLOWED', 'This origin cannot submit a plan.');
         const input = await body(req,BODY_LIMIT,options);
         return json(res, 200, planTrip(input));
+      }
+      if (url.pathname === '/api/motorway-areas') {
+        if (req.method !== 'POST') return fail(res,405,'METHOD_NOT_ALLOWED','Use POST for motorway area discovery.');
+        if (url.search) return fail(res,400,'INVALID_QUERY','Area discovery does not accept URL parameters.');
+        if (!/^application\/json(?:;|$)/i.test(req.headers['content-type'] ?? '')) return fail(res,415,'JSON_REQUIRED','Send JSON.');
+        const origin=req.headers.origin;
+        if(origin && origin !== `http://${req.headers.host}` && origin !== `https://${req.headers.host}`) return fail(res,403,'ORIGIN_NOT_ALLOWED','This origin cannot search areas.');
+        const result=await motorwayAreas.query(await body(req,BODY_LIMIT,options),options);
+        checkRequest(options);
+        return json(res,200,result);
       }
       if (url.pathname === '/api/geocode') {
         if (req.method !== 'GET') return fail(res, 405, 'METHOD_NOT_ALLOWED', 'Use GET to search for a location.');

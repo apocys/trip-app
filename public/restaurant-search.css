@@ -11,10 +11,10 @@
 @media(prefers-reduced-motion:reduce){.restaurant-search *{animation:none!important;transition:none!important}}[data-motion-paused="true"] .restaurant-search *{animation:none!important;transition:none!important}
 /* Open venue choices get room to read on a phone; closing/collapsing restores the map search. */
 @media(max-width:800px) and (min-height:421px){
- body[data-view="planner"][data-route-ready="true"]:has(:is(#restaurant-search [data-restaurant-panel],#meal-road-search [data-meal-road-panel])[open]):has(#trip-sheet:not(.sheet-collapsed)) .journey-panel{display:none}
- body[data-view="planner"][data-route-ready="true"]:has(:is(#restaurant-search [data-restaurant-panel],#meal-road-search [data-meal-road-panel])[open]) #trip-sheet:not(.sheet-collapsed){max-height:72dvh!important}
- body[data-view="planner"][data-route-ready="true"]:has(:is(#restaurant-search [data-restaurant-panel],#meal-road-search [data-meal-road-panel])[open]):has(#trip-sheet:not(.sheet-collapsed)) :is(.route-map__controls,.map-locate){top:16px;bottom:auto}
- body[data-view="planner"][data-route-ready="true"]:has(:is(#restaurant-search [data-restaurant-panel],#meal-road-search [data-meal-road-panel])[open]):has(#trip-sheet:not(.sheet-collapsed)) .map-locate{right:74px}
- body[data-view="planner"][data-route-ready="true"]:has(:is(#restaurant-search [data-restaurant-panel],#meal-road-search [data-meal-road-panel])[open]):has(#trip-sheet:not(.sheet-collapsed)) .route-map__attribution{top:5px;bottom:auto;left:12px;right:130px}
+ body[data-view="planner"][data-route-ready="true"]:has(:is(#restaurant-search [data-restaurant-panel],#meal-road-search [data-meal-road-panel],#motorway-discovery [data-motorway-panel])[open]):has(#trip-sheet:not(.sheet-collapsed)) .journey-panel{display:none}
+ body[data-view="planner"][data-route-ready="true"]:has(:is(#restaurant-search [data-restaurant-panel],#meal-road-search [data-meal-road-panel],#motorway-discovery [data-motorway-panel])[open]) #trip-sheet:not(.sheet-collapsed){max-height:72dvh!important}
+ body[data-view="planner"][data-route-ready="true"]:has(:is(#restaurant-search [data-restaurant-panel],#meal-road-search [data-meal-road-panel],#motorway-discovery [data-motorway-panel])[open]):has(#trip-sheet:not(.sheet-collapsed)) :is(.route-map__controls,.map-locate){top:16px;bottom:auto}
+ body[data-view="planner"][data-route-ready="true"]:has(:is(#restaurant-search [data-restaurant-panel],#meal-road-search [data-meal-road-panel],#motorway-discovery [data-motorway-panel])[open]):has(#trip-sheet:not(.sheet-collapsed)) .map-locate{right:74px}
+ body[data-view="planner"][data-route-ready="true"]:has(:is(#restaurant-search [data-restaurant-panel],#meal-road-search [data-meal-road-panel],#motorway-discovery [data-motorway-panel])[open]):has(#trip-sheet:not(.sheet-collapsed)) .route-map__attribution{top:5px;bottom:auto;left:12px;right:130px}
 }
 [data-meal-road-areas] button[aria-pressed="true"]{background:#edf4e6;color:#365f45;border-color:#86a07c;box-shadow:inset 0 0 0 1px #86a07c}

@@ -183,6 +183,15 @@ test('compact map reserves the complete edge-connected sheet and footer without 
  assert.deepEqual(safeMapInsets(viewport,[{left:300,right:440,top:199,bottom:255},footer]),{left:0,right:0,top:0,bottom:77});
 });
 
+test('a tall mobile sheet joins the footer without being mistaken for a top panel',async()=>{
+ const {safeMapInsets}=await import('../public/map.mjs');
+ const viewport={left:0,right:434,top:58,bottom:1134,width:434,height:1076};
+ const sheet={left:0,right:434,top:252.53125,bottom:1069},footer={left:0,right:434,top:1069,bottom:1134};
+ for(const overlays of [[sheet,footer],[footer,sheet]])assert.deepEqual(safeMapInsets(viewport,overlays),{left:0,right:0,top:0,bottom:893.46875});
+ // A tall floating panel does not establish an edge-connected band alone.
+ assert.deepEqual(safeMapInsets(viewport,[sheet]),{left:0,right:0,top:0,bottom:0});
+});
+
 test('close marker labels separate deterministically while their geographic screen anchors remain exact',async()=>{
  const {layoutMapMarkers}=await import('../public/map.mjs');
  const anchors=[[257,344],[259,348],[272,370]];

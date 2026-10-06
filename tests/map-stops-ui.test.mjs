@@ -24,6 +24,27 @@ const point=(stopId,label='Hotel Central',coordinates=[2.35,48.85])=>({stopId,la
 const marker=(dom,number)=>dom.nodes.get('svg').children.find(node=>node.attributes.get('data-marker')===number);
 const anchor=node=>[Number(node.attributes.get('data-anchor-x')),Number(node.attributes.get('data-anchor-y'))];
 
+test('full-route fitting keeps geographic anchors above an expanded tall mobile sheet',()=>{
+ const dom=mapDom();
+ try{
+  const map=createRouteMap(dom.container),viewport=dom.nodes.get('.route-map__viewport');
+  viewport.clientWidth=434;viewport.clientHeight=1076;viewport.box={left:0,right:434,top:58,bottom:1134,width:434,height:1076};
+  const sheet=new dom.Node(),footer=new dom.Node();
+  sheet.box={left:0,right:434,top:252.53125,bottom:1069,width:434,height:816.46875};
+  footer.className='bottom-nav';footer.box={left:0,right:434,top:1069,bottom:1134,width:434,height:65};
+  dom.overlays.push(sheet,footer);
+  const origin={label:'TEST ONLY start',coordinates:[6.1,45.9]},stop=point('test-break','TEST ONLY break',[4.8,47]),destination={label:'TEST ONLY end',coordinates:[2.8,48.9]};
+  map.setPoints(origin,destination);map.setStops([stop]);map.setRoutes([{id:'test-road',geometry:{type:'LineString',coordinates:[origin.coordinates,stop.coordinates,destination.coordinates]}}],'test-road');
+  const assertVisible=()=>{dom.flush();for(const name of ['A','1','B']){const [x,y]=anchor(marker(dom,name));assert.ok(x>=24&&x<=434-24,`${name} geographic anchor outside horizontal fit`);assert.ok(y>=24&&y<=sheet.box.top-58-24,`${name} geographic anchor ${y} is hidden under the sheet`);}assert.equal(dom.buttons()[0].hidden,false);};
+  assertVisible();
+  // Inspecting another place and an explicit Fit route must return to the same usable window.
+  map.focusStop('test-break');dom.flush();
+  const fit=new dom.Node();fit.dataset.map='fit';fit.closest=()=>fit;dom.container.fire('click',{target:fit});assertVisible();
+  dom.resize();assertVisible();
+  assert.deepEqual(stop.coordinates,[4.8,47]);map.destroy();
+ }finally{dom.restore();}
+});
+
 test('stable stop buttons select exact ID locally, keep addresses accessible and isolate gestures',()=>{
  const dom=mapDom(),selected=[];
  try{
