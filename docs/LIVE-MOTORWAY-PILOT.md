@@ -1,5 +1,7 @@
 # Live motorway planning pilot — 6 October 2026
 
+Follow-up: [Simpler screens, visible quality, departure energy and personal favourites](UX-SIMPLICITY-ROADMAP-2026-10-06.md). The pilot offered multiple mapped candidates based on reported dietary fit and driving context; it did **not** select a highest Google-rated area. The follow-up adds acceptance work, not new delivered capabilities.
+
 This pilot exercises planning through Miloroute's own interface and actual provider adapters. Precise addresses, road alternatives, motorway discovery, reported diesel prices, reviewed stops, saving and navigation links belong to the app workflow. Outside official-source research can compare a result; it must not supply a hidden, manually assembled itinerary presented as the app's recommendation.
 
 The new motorway provider is a bounded **development reference** service. It remains disabled in production. This pilot does not establish complete payable trip costs, future availability, a deployed production service or signed-phone acceptance.
