@@ -301,6 +301,12 @@
       "script": "milo-motion",
       "report": "report.json",
       "minimumChecks": 6
+    },
+    {
+      "name": "just-in-time",
+      "script": "just-in-time",
+      "report": "report.json",
+      "minimumChecks": 9
     }
   ],
   "manualGates": [

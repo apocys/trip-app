@@ -302,3 +302,7 @@ The explicit two-charge Easy shortlist now supports genuine sequential private s
 ## Charging estimate clock qualification
 
 [Per-plan charging clocks](EV-SESSION-CLOCK.md) now qualify source session prices during finite search and reconcile selected cash ledgers. Repeat matching/mismatched timing, waits, setup, overnight departures and DST with approved provider data. Matching a time of day does not close future tariffs, fee completeness, receipts, availability, signed-device or hosting acceptance.
+
+## Just-in-time trip setup
+
+[Progressive questions and optional profiles](JUST-IN-TIME-TRIP.md) reduce entry to From/To, then introduce timing, party/preferences and vehicle after a road preview. Questions can be skipped or revisited; a confirmed final arrival invites profile creation/update without blocking the trip. The tab draft is temporary and historical roads require recheck. Validate on physical phones/foldables and with an uncoached traveller before closing simplicity acceptance. Existing authentic-provider and release gates remain open.

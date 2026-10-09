@@ -38,7 +38,7 @@ Acceptance: through the app, select a real supported area and its restaurant, ho
 
 ## 2. Replace overlapping layers with three simple stages
 
-1. **Your trip:** exact departure/destination, departure time, travellers and vehicle. Reuse visible profile defaults; reveal additional preferences on demand. One primary action: find my trip.
+1. **Your trip:** start only with exact departure/destination and Show route. Once the road provides value, ask departure timing, travellers/preferences and vehicle in separate optional questions. Back and Skip preserve work. Profile setup is optional; profile reuse stays deliberate. See the [just-in-time implementation and acceptance boundary](JUST-IN-TIME-TRIP.md).
 2. **Choose your stops:** a road overview and concise stop cards. One recommended plan, alternatives and a clear action to use the selection. Editing a stop replaces the active surface; Close/Back restores the previous context.
 3. **Ready to go:** selected itinerary, expected arrival, cost summary, remaining checks and one navigation action. Keep the established external navigation handoff.
 
@@ -111,3 +111,7 @@ Before enabling, benchmark at least 100 EN/FR utterances covering corrections, n
 ## Delivery boundaries
 
 This remains the full simplification and capability queue; consult the linked implementation report for delivered local scope. It preserves current source validity, explicit unknowns and external-navigation strategy. The immediate sequence is real cost/quality acceptance alongside simpler screens, starting-energy planning, understandable alternatives and personal preferences. Voice follows if traveller evidence shows useful additional value. Provider credentials alone do not prove permitted Google ranking, future prices, live availability, signed-phone acceptance or production readiness.
+
+## Just-in-time refinement — 9 October 2026
+
+The initial two-place entry, skippable questions, optional reusable-profile onboarding and confirmed-arrival profile invitation are implemented locally. A bounded tab draft preserves work across reload without retaining provider authority or starting energy. The new served-browser acceptance covers EN/FR 320/390/690 layouts and explicit completion semantics. Keep physical-device, uncoached-human, authentic-provider and deployed-build acceptance open; do not close register gates on these fixture results.

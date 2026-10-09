@@ -1,0 +1,340 @@
+{
+  "scope": "Local TEST ONLY synthetic suppliers; browser map tiles blocked. No physical-device or human acceptance claim.",
+  "finalShellHash": "35049473e54aeba7aeaf9b22440edb0f284105056f63993aed16e30184c9ae61",
+  "justInTime": {
+    "status": "pass",
+    "testOnlySuppliers": true,
+    "physicalDeviceVerified": false,
+    "humanAcceptanceVerified": false,
+    "checks": [
+      {
+        "name": "First visit only asks From/To with a road CTA and optional profile link",
+        "result": "pass"
+      },
+      {
+        "name": "Skipping optional onboarding never creates an assumed vehicle profile or launches a road request",
+        "result": "pass"
+      },
+      {
+        "name": "Typed labels cannot substitute for confirmed addresses",
+        "result": "pass"
+      },
+      {
+        "name": "Road value precedes skippable timing, party and unknown vehicle questions; Back preserves answers",
+        "result": "pass"
+      },
+      {
+        "name": "Reload retains the sanitized road and answers without routing or claiming a completed trip",
+        "result": "pass"
+      },
+      {
+        "name": "Unknown vehicle still permits stop alternatives without energy discovery, inferred range or silent Apply",
+        "result": "pass"
+      },
+      {
+        "name": "Optional onboarding creates a reviewed local profile and preserves partial name after closing",
+        "result": "pass"
+      },
+      {
+        "name": "Only confirmed final arrival invites profile creation/update; Not now keeps the completed trip",
+        "result": "pass"
+      },
+      {
+        "name": "Completed trip progress and dismissed invitation survive a tab reload",
+        "result": "pass"
+      }
+    ],
+    "screenshots": [
+      "entry-en-320.png",
+      "entry-en-390.png",
+      "entry-en-690.png",
+      "entry-fr-320.png",
+      "entry-fr-390.png",
+      "entry-fr-690.png",
+      "timing-en-320.png",
+      "timing-en-390.png",
+      "timing-en-690.png",
+      "timing-fr-320.png",
+      "timing-fr-390.png",
+      "timing-fr-690.png",
+      "party-en-320.png",
+      "party-en-390.png",
+      "party-en-690.png",
+      "party-fr-320.png",
+      "party-fr-390.png",
+      "party-fr-690.png",
+      "vehicle-en-320.png",
+      "vehicle-en-390.png",
+      "vehicle-en-690.png",
+      "vehicle-fr-320.png",
+      "vehicle-fr-390.png",
+      "vehicle-fr-690.png",
+      "road-en-320.png",
+      "road-en-390.png",
+      "road-en-690.png",
+      "road-fr-320.png",
+      "road-fr-390.png",
+      "road-fr-690.png",
+      "completed-en-320.png",
+      "completed-en-390.png",
+      "completed-en-690.png",
+      "completed-fr-320.png",
+      "completed-fr-390.png",
+      "completed-fr-690.png"
+    ],
+    "errors": [],
+    "sourceHashes": {
+      "public/app.js": "7f79b363ba6802dc997e8a451111b8cc6927840e02624172d45e6eb7b8d6a25a",
+      "public/index.html": "a2300df04d356f294e9d43d6383a1d59721bf566c39414a79cf6e8da8692544f",
+      "public/trip-questions.mjs": "553d3e23d6292afc4f1f2d2c82087d60f2534abe094f043cc75378f9d70c8253",
+      "public/trip-session.mjs": "cf24f58ba9f350e50399b7ca9aa82c82c844b305b82270420f463c54b8b25467",
+      "public/traveller-profile-ui.mjs": "67a829886f28e2f0bf3d585089ea50b0596162d89bf587ba0ed21d712255224d",
+      "public/trip-flow.mjs": "b0412426fb9c44dfc1820eeab624313fef53bb41c75e7ecbf9f68e2623e14dc2",
+      "public/trip-flow.css": "2ec95d71a9c43dec9b82af4c4143b4c376e7407d49aad368e2de6af482c7d3fa",
+      "public/app-shell.css": "cef1ee64b6e95aaa836278df7258215c918bc809a1bb5dbfa331fdabe25f5a4b",
+      "public/sw.js": "8e7c439e1a1a15ce7b4ca6123170de5af74c215061e50a9910a827c69097218b",
+      "scripts/just-in-time-browser-check.mjs": "5a202c84e0330e8581854453a48067863baf8411e8cfb48a4e0eff8a32036e62"
+    },
+    "verifiedSourceHashes": {
+      "public/app.js": "7f79b363ba6802dc997e8a451111b8cc6927840e02624172d45e6eb7b8d6a25a",
+      "public/index.html": "a2300df04d356f294e9d43d6383a1d59721bf566c39414a79cf6e8da8692544f",
+      "public/trip-questions.mjs": "553d3e23d6292afc4f1f2d2c82087d60f2534abe094f043cc75378f9d70c8253",
+      "public/trip-session.mjs": "cf24f58ba9f350e50399b7ca9aa82c82c844b305b82270420f463c54b8b25467",
+      "public/traveller-profile-ui.mjs": "67a829886f28e2f0bf3d585089ea50b0596162d89bf587ba0ed21d712255224d",
+      "public/trip-flow.mjs": "b0412426fb9c44dfc1820eeab624313fef53bb41c75e7ecbf9f68e2623e14dc2",
+      "public/trip-flow.css": "2ec95d71a9c43dec9b82af4c4143b4c376e7407d49aad368e2de6af482c7d3fa",
+      "public/app-shell.css": "cef1ee64b6e95aaa836278df7258215c918bc809a1bb5dbfa331fdabe25f5a4b",
+      "public/sw.js": "8e7c439e1a1a15ce7b4ca6123170de5af74c215061e50a9910a827c69097218b",
+      "scripts/just-in-time-browser-check.mjs": "5a202c84e0330e8581854453a48067863baf8411e8cfb48a4e0eff8a32036e62"
+    }
+  },
+  "guidedProfile": {
+    "status": "pass",
+    "checks": [
+      {
+        "name": "Explicit saved-profile reuse returns to one fresh Easy review with exact places/time and no supplier request",
+        "result": "pass"
+      },
+      {
+        "name": "Reused profile cannot substitute starting energy or driving history for this departure",
+        "result": "pass"
+      },
+      {
+        "name": "Returning traveller continues through actual private assessment, three alternatives and explicit Apply",
+        "result": "pass"
+      },
+      {
+        "name": "Short 320x700 progressive questions and optional stop action remain reachable",
+        "result": "pass"
+      },
+      {
+        "name": "EN/FR 320/390 returned review keeps reusable fields, fresh starting energy and 44px controls",
+        "result": "pass"
+      },
+      {
+        "name": "Cancelled profile opening cannot resume review on unrelated later reuse",
+        "result": "pass"
+      },
+      {
+        "name": "Saving reusable preferences alone does not apply them or resume trip planning",
+        "result": "pass"
+      },
+      {
+        "name": "Changed stored profile requires another deliberate Use before returning with its reviewed declarations",
+        "result": "pass"
+      },
+      {
+        "name": "Offline profile reuse does not regain authority to continue source planning",
+        "result": "pass"
+      },
+      {
+        "name": "Same-kind profile reuse clears saved and unsaved starting energy while preserving this trip committed history",
+        "result": "pass"
+      },
+      {
+        "name": "Fuel to EV reuse returns with new units and cleared incompatible departure/history assumptions",
+        "result": "pass"
+      },
+      {
+        "name": "Changed road inputs revoke the profile-return intent without a new road or supplier request",
+        "result": "pass"
+      },
+      {
+        "name": "Native Escape cancels the return intent and later ordinary profile reuse stays ordinary",
+        "result": "pass"
+      },
+      {
+        "name": "Held profile-triggered stop refresh returns after changed party/driving limits without supplier fan-out",
+        "result": "pass"
+      },
+      {
+        "name": "Held profile-triggered stop refresh revokes return on cancel without supplier fan-out",
+        "result": "pass"
+      },
+      {
+        "name": "Held profile-triggered stop refresh revokes return on changed without supplier fan-out",
+        "result": "pass"
+      },
+      {
+        "name": "Held profile-triggered stop refresh revokes return on offline without supplier fan-out",
+        "result": "pass"
+      },
+      {
+        "name": "Held profile-triggered stop refresh revokes return on reopened without supplier fan-out",
+        "result": "pass"
+      },
+      {
+        "name": "Held profile-triggered stop refresh revokes return on view without supplier fan-out",
+        "result": "pass"
+      },
+      {
+        "name": "Held profile-triggered stop refresh revokes return on expired without supplier fan-out",
+        "result": "pass"
+      }
+    ],
+    "sourceHashes": {
+      "public/trip-flow.mjs": "b0412426fb9c44dfc1820eeab624313fef53bb41c75e7ecbf9f68e2623e14dc2",
+      "public/trip-flow.css": "2ec95d71a9c43dec9b82af4c4143b4c376e7407d49aad368e2de6af482c7d3fa",
+      "public/departure-energy-ui.mjs": "ba3479911041744419572baaedadc82aaf77721cc475db220a94d919cbc887a1",
+      "scripts/browser-navigation.mjs": "b013984c67417dad8f36e8e9f790ab8465f9ca63e8b1980f24b4b77deab239e9",
+      "public/app.js": "fd303e5b30ee0b1c57d04ec182ab31c0317e800c6943e17f03c8233c05f727c5",
+      "public/trip-input-review-ui.mjs": "bcdc60e8411f8e1e824fd49f4e9cbb4001e4f914abfed2fcf221d9b26c88cafd",
+      "public/traveller-profile-ui.mjs": "67a829886f28e2f0bf3d585089ea50b0596162d89bf587ba0ed21d712255224d",
+      "public/traveller-profile-i18n.mjs": "4897abdd6977d4f9a1d653617a73e0727bb100b2c244f547b70af9f625b88b7a",
+      "public/traveller-profile.css": "fefb08626410add4b8bdeed22690d920c6add1e77ca4b1e691cbdb3b4d326e4d",
+      "public/traveller-profiles.mjs": "d797cbb5a6cff01057b48857e77fa31bd311d502da9c744485e55808652bf302",
+      "public/energy-plan-ui.mjs": "ebcf1a5fc703cf5d3c815b385609d08d96ad45d99704fc55d1f231f6c22bf03a",
+      "public/sw.js": "5e2ab08307870aa493978352728033338db82340e358f20d4b5475c4f41e3dc0",
+      "public/trip-interface.css": "7fa79266a3c82d5f275219e19edcce4c94d4c920bea86de8a1add7bccde5a6cd",
+      "scripts/guided-profile-browser-check.mjs": "785896b606a0488c90f3bf1a4d5eced13535e62c22e253f34f18d2af507d6e41"
+    },
+    "verifiedSourceHashes": {
+      "public/trip-flow.mjs": "b0412426fb9c44dfc1820eeab624313fef53bb41c75e7ecbf9f68e2623e14dc2",
+      "public/trip-flow.css": "2ec95d71a9c43dec9b82af4c4143b4c376e7407d49aad368e2de6af482c7d3fa",
+      "public/departure-energy-ui.mjs": "ba3479911041744419572baaedadc82aaf77721cc475db220a94d919cbc887a1",
+      "scripts/browser-navigation.mjs": "b013984c67417dad8f36e8e9f790ab8465f9ca63e8b1980f24b4b77deab239e9",
+      "public/app.js": "fd303e5b30ee0b1c57d04ec182ab31c0317e800c6943e17f03c8233c05f727c5",
+      "public/trip-input-review-ui.mjs": "bcdc60e8411f8e1e824fd49f4e9cbb4001e4f914abfed2fcf221d9b26c88cafd",
+      "public/traveller-profile-ui.mjs": "67a829886f28e2f0bf3d585089ea50b0596162d89bf587ba0ed21d712255224d",
+      "public/traveller-profile-i18n.mjs": "4897abdd6977d4f9a1d653617a73e0727bb100b2c244f547b70af9f625b88b7a",
+      "public/traveller-profile.css": "fefb08626410add4b8bdeed22690d920c6add1e77ca4b1e691cbdb3b4d326e4d",
+      "public/traveller-profiles.mjs": "d797cbb5a6cff01057b48857e77fa31bd311d502da9c744485e55808652bf302",
+      "public/energy-plan-ui.mjs": "ebcf1a5fc703cf5d3c815b385609d08d96ad45d99704fc55d1f231f6c22bf03a",
+      "public/sw.js": "5e2ab08307870aa493978352728033338db82340e358f20d4b5475c4f41e3dc0",
+      "public/trip-interface.css": "7fa79266a3c82d5f275219e19edcce4c94d4c920bea86de8a1add7bccde5a6cd",
+      "scripts/guided-profile-browser-check.mjs": "785896b606a0488c90f3bf1a4d5eced13535e62c22e253f34f18d2af507d6e41"
+    },
+    "scope": "20 groups passed immediately before the isolated completed-invitation scroll-into-view change; final JIT run covers that visibility change."
+  },
+  "independentVisualReview": {
+    "score": 91,
+    "verdict": "pass",
+    "category_match": true,
+    "differences": [
+      "First visit contains two location fields, one route action and an optional profile link.",
+      "The Choose screen now separates the primary stop search from secondary trip review.",
+      "Question controls remain visible at the reviewed phone width."
+    ],
+    "suggestions": [
+      "Confirm wording and flow with uncoached travellers and physical foldable testing."
+    ],
+    "reasoning": "The current screenshots substantially reduce initial decisions and preserve one focused question at a time. This is a scoped visual judgement, not production or human-usability certification.",
+    "next_actions": [
+      "Physical keyboard/folded and uncoached traveller acceptance remain open"
+    ],
+    "reviewed_images": [
+      "work/qa-just-in-time/entry-en-390.png",
+      "work/qa-just-in-time/timing-en-390.png",
+      "work/qa-just-in-time/road-en-390.png"
+    ]
+  },
+  "publishedScreenshots": [
+    "docs/assets/just-in-time-entry-en-390.png",
+    "docs/assets/just-in-time-road-en-390.png",
+    "docs/assets/just-in-time-completed-fr-690.png"
+  ],
+  "parentIntegration": {
+    "status": "pass",
+    "fullNode": {
+      "tests": 3109,
+      "passed": 3109,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "durationMs": 164132.221125
+    },
+    "browser": {
+      "tripSimplicity": {
+        "groups": 11,
+        "errors": [],
+        "sourceHashes": {
+          "public/trip-questions.mjs": "553d3e23d6292afc4f1f2d2c82087d60f2534abe094f043cc75378f9d70c8253",
+          "public/trip-session.mjs": "cf24f58ba9f350e50399b7ca9aa82c82c844b305b82270420f463c54b8b25467",
+          "public/app.js": "7f79b363ba6802dc997e8a451111b8cc6927840e02624172d45e6eb7b8d6a25a",
+          "public/map.mjs": "bba67a9506b6fe94195df6022c10cb8c110778e271cafe857e54d7da430ca06a",
+          "public/index.html": "a2300df04d356f294e9d43d6383a1d59721bf566c39414a79cf6e8da8692544f",
+          "public/trip-flow.mjs": "b0412426fb9c44dfc1820eeab624313fef53bb41c75e7ecbf9f68e2623e14dc2",
+          "public/trip-flow.css": "2ec95d71a9c43dec9b82af4c4143b4c376e7407d49aad368e2de6af482c7d3fa",
+          "public/departure-energy-ui.mjs": "ba3479911041744419572baaedadc82aaf77721cc475db220a94d919cbc887a1",
+          "public/departure-energy.mjs": "7eca152d86d8854e43d97fd0d97fde59b811863b44f014a34a6f98d0f5d341c3",
+          "public/personal-stops.mjs": "e6c65b19bf38e99edd04ee339b55d07de0867878744afd5b9f56b411ef08f4d8",
+          "public/personal-stops-ui.mjs": "f40d4c976627782bd71eae6804cccd166c34f7d7faebd6abcbff5c05fb017c8d",
+          "public/motorway-areas-ui.mjs": "de63d891b6e606f4855e23aa5fa15d54b20eb379531a269c6a96ba3486ec4e8a",
+          "public/fuel-detour-ui.mjs": "2e9d0231ad1442610830ea2e4a8a51c40472f27ee96d30aabdab700feeedb724",
+          "public/fuel-reachability.mjs": "bd2a313cc355eab459ce22d47d288b73077bdd51452ee598df11b94595cecec3",
+          "public/trip-cost-summary.mjs": "da679153ebe510587e5ba999930ec9ba8ea3f41da027ac1f5299fa58615fc769",
+          "public/live-planner.mjs": "db9dd1658c6a3b878b9766ee3d4e2147abaa2a0a7c4c4d6b121371002f45a5b2",
+          "server/live-trip.mjs": "71751c8a7e5593029080a4062790b5932fdcbddff667749966812f73df88dc83",
+          "scripts/trip-simplicity-browser-check.mjs": "9fb3f63fb060f5bc1da6014b9192cc72510199ff05393598ac4dc60f3bd93d4f"
+        }
+      },
+      "travellerProfile": {
+        "groups": 8,
+        "errors": [],
+        "sourceHashes": {
+          "public/trip-questions.mjs": "553d3e23d6292afc4f1f2d2c82087d60f2534abe094f043cc75378f9d70c8253",
+          "public/trip-session.mjs": "cf24f58ba9f350e50399b7ca9aa82c82c844b305b82270420f463c54b8b25467",
+          "public/trip-interface-ui.mjs": "3db3e7b028cbf8c141713647330d6c270eed836fe9ba08f7c504a1b3f5585257",
+          "public/trip-interface-i18n.mjs": "0ccb2dc1d5317b41040b66bbcc94c13ff8b1ed38267162a8584cc294687c898a",
+          "public/trip-interface.css": "7fa79266a3c82d5f275219e19edcce4c94d4c920bea86de8a1add7bccde5a6cd",
+          "public/map.mjs": "bba67a9506b6fe94195df6022c10cb8c110778e271cafe857e54d7da430ca06a",
+          "public/locations.mjs": "3e56d495f1f16713590acff89b4f694a420ec0b58d71fa9e458eff39507336ee",
+          "public/sw.js": "8e7c439e1a1a15ce7b4ca6123170de5af74c215061e50a9910a827c69097218b",
+          "public/app.js": "7f79b363ba6802dc997e8a451111b8cc6927840e02624172d45e6eb7b8d6a25a",
+          "public/index.html": "a2300df04d356f294e9d43d6383a1d59721bf566c39414a79cf6e8da8692544f",
+          "public/energy-plan-ui.mjs": "ebcf1a5fc703cf5d3c815b385609d08d96ad45d99704fc55d1f231f6c22bf03a",
+          "public/fuel-ui.mjs": "77e3a8af0e52dea99186e894b770604dbf00b922de55d51895f8f2355a4aed26",
+          "public/meal-agenda-ui.mjs": "6e0a96298b0d7dffef8c09ef35c954b68ca6d27a7a46dfb69b1f512eb3846c0f",
+          "public/trip-schedule-ui.mjs": "789c36b6c9e060a24e068fb7949aed4e4c9f5a198494febe54c6d4c75f3247e7",
+          "public/traveller-profiles.mjs": "d797cbb5a6cff01057b48857e77fa31bd311d502da9c744485e55808652bf302",
+          "public/traveller-profile-ui.mjs": "67a829886f28e2f0bf3d585089ea50b0596162d89bf587ba0ed21d712255224d",
+          "public/traveller-profile-i18n.mjs": "4897abdd6977d4f9a1d653617a73e0727bb100b2c244f547b70af9f625b88b7a",
+          "public/traveller-profile.css": "fefb08626410add4b8bdeed22690d920c6add1e77ca4b1e691cbdb3b4d326e4d",
+          "scripts/traveller-profile-browser-check.mjs": "e3208ea588d8c2fd9d320db94cc98ce1fa276384a48cf4f4bae53b20153606a0"
+        }
+      }
+    },
+    "lint": {
+      "files": 574,
+      "status": "pass"
+    },
+    "typecheck": "pass (both projects)",
+    "build": "pass",
+    "shellVerification": "pass",
+    "diffCheck": "pass",
+    "execution": "Sequential; no parallel browser fleet"
+  },
+  "physicalDeviceVerified": false,
+  "humanAcceptanceVerified": false,
+  "fullReleaseGateVerified": false,
+  "physicalEntryObservation": {
+    "device": "Samsung Z Fold5",
+    "surface": "Chrome on unfolded physical device via USB localhost forwarding",
+    "entryRendered": true,
+    "liveMapTilesVisible": true,
+    "keyboardVerified": false,
+    "reason": "Device disconnected before keyboard interaction",
+    "nativePackageUpdated": false,
+    "screenshotPublished": false
+  }
+}

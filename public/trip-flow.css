@@ -55,3 +55,36 @@ body[data-trip-interface=easy][data-choice-review=area][data-view=breaks] .simpl
  html:not([data-large-text=true]) body[data-trip-interface=easy][data-route-ready=true][data-view=planner]:not([data-driving=true]):has(#trip-sheet.sheet-collapsed) .route-map__controls{top:144px;bottom:auto}
  html:not([data-large-text=true]) body[data-trip-interface=easy][data-route-ready=true][data-view=planner]:not([data-driving=true]):has(#trip-sheet.sheet-collapsed) .map-locate{top:256px;bottom:auto}
 }
+
+/* The first decision is the road. Optional questions keep their own small surface. */
+body[data-trip-interface=easy][data-planning-mode=precise] .journey-panel :is(#trip-preferences,#guided-trip-controls,.pin-actions,.location-source,#departure-energy-prompt){display:none}
+body[data-trip-interface=easy][data-planning-mode=precise] .journey-panel #trip-preferences[open]{display:block}
+body[data-trip-interface=easy][data-planning-mode=precise][data-route-ready=false] #trip-flow-navigation{display:none}
+body[data-trip-interface=easy][data-planning-mode=precise] .journey-panel>.panel-heading{display:none!important}
+body[data-trip-interface=easy][data-planning-mode=precise] #profile-onboarding{width:100%;font-size:12px;min-height:44px;justify-content:center}
+body:not([data-trip-interface=easy]) :is(#profile-onboarding,#trip-questions,#revisit-trip-questions){display:none!important}
+body[data-trip-interface=easy]:not([data-question-step=""]):has(#trip-questions:not([hidden])) .journey-panel :is(#precise-fields,.plan-submit,#profile-onboarding,#trip-preferences){display:none!important}
+body[data-trip-interface=easy][data-question-step=vehicle] .journey-panel #departure-energy-prompt{display:block}
+.trip-questions[hidden],.trip-profile-invitation[hidden]{display:none}
+.trip-questions h2{font-size:22px;line-height:1.25;margin:8px 0}.trip-questions>p{font-size:13px;color:var(--muted);line-height:1.5;margin:8px 0 14px}.trip-questions .question-eyebrow{color:var(--green);font-size:11px;margin-bottom:4px}
+.question-road{display:grid;gap:6px;background:var(--green-soft);border-radius:12px;padding:12px;margin-bottom:18px;font-size:13px}.question-road small{font-size:11px;color:var(--muted);line-height:1.4}
+.question-fields{display:grid;gap:12px}.question-fields label{display:grid;gap:6px;font-size:13px;color:var(--muted)}.question-fields :is(input,select){width:100%;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--paper);color:var(--ink);font:inherit;font-size:16px}
+.question-actions{display:flex;gap:8px;justify-content:space-between;margin-top:12px}.question-actions button{min-height:44px;white-space:normal;line-height:1.35}.question-actions .primary-button{flex:1;justify-content:center}.question-actions .text-button{font-size:12px}
+#revisit-trip-questions{margin-bottom:12px;min-height:44px;width:100%;justify-content:center}.trip-profile-invitation{padding:14px;background:var(--green-soft);border-radius:14px;margin-bottom:12px}.trip-profile-invitation h3{margin:0 0 8px}.trip-profile-invitation p{font-size:13px;line-height:1.5}.trip-profile-invitation button{min-height:44px}
+@media(max-width:800px){
+ body[data-trip-interface=easy][data-planning-mode=precise][data-route-ready=false] .journey-panel{top:12px!important;max-height:calc(100% - 24px - var(--app-nav-height,65px))!important}
+ body[data-trip-interface=easy][data-planning-mode=precise] .journey-panel{scroll-padding-bottom:20px}
+ body[data-trip-interface=easy][data-planning-mode=precise][data-route-ready=false] .map-category-bar{display:none}
+}
+body[data-trip-interface=easy][data-planning-mode=precise]:not([data-route-ready=true]) #trip-flow-navigation{display:none}
+body[data-trip-interface=easy]:not([data-vehicle-confirmed=true]) .journey-panel #departure-energy-prompt{display:none!important}
+.question-zone summary{font-size:12px;color:var(--muted);min-height:44px;display:flex;align-items:center;cursor:pointer}
+body[data-trip-interface=easy][data-trip-stage=choose]:not([data-explore-stops=true]) :is(#motorway-discovery,#restaurant-search,#meal-road-search,#trip-stops,#meal-agenda,#trip-schedule,#trip-source-preparation,#trip-cost-summary){display:none!important}
+#simple-stop-actions{display:grid;gap:8px;margin:12px 0}#simple-stop-actions button{min-height:44px;justify-content:center;width:100%}
+body:not([data-trip-stage=choose]) #simple-stop-actions,body[data-trip-interface=customize] #simple-stop-actions{display:none}
+@media(max-width:800px){body[data-trip-interface=easy][data-planning-mode=precise]:not([data-route-ready=true]) .journey-panel{top:12px!important;max-height:calc(100% - 24px - var(--app-nav-height,65px))!important}body[data-trip-interface=easy][data-planning-mode=precise]:not([data-route-ready=true]) :is(.map-category-bar,.map-milo){display:none}}
+body[data-trip-interface=easy][data-trip-stage=trip] .map-milo{display:none!important}
+#trip-flow-actions .secondary-button{width:100%;min-height:48px;justify-content:center}
+body[data-trip-interface=easy]:not([data-has-trip-draft=true]) #reset-form{display:none}
+body[data-trip-interface=easy] #reset-form{width:100%;min-height:44px;justify-content:center;font-size:12px}
+body[data-trip-interface=easy]:has(#trip-questions:not([hidden])) #reset-form{display:none}

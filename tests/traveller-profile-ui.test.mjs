@@ -7,13 +7,13 @@ import {travellerProfileMessages} from '../public/traveller-profile-i18n.mjs';
 
 const key='miloroute.traveller-profile.v1';
 const base=()=>normalizeTravellerProfile({name:'Family',party:{adults:2,children:0,rooms:1},vehicle:{kind:'ev',energy:{}},preferences:{totalBudgetCents:null,maxDailyDrivingHours:6,maxContinuousDrivingMinutes:120,overnightBudgetCents:14000,foodPreferences:[],requiredAmenities:[],requireEvCharging:false}});
-function setup(t,profile,{saved=null,onApply}={}){
+function setup(t,profile,{saved=null,onApply,isVehicleConfirmed=()=>true}={}){
  const global=(key,value)=>{const descriptor=Object.getOwnPropertyDescriptor(globalThis,key);Object.defineProperty(globalThis,key,{configurable:true,writable:true,value});t.after(()=>{if(descriptor)Object.defineProperty(globalThis,key,descriptor);else delete globalThis[key];});};
  const values=new Map(),storage={getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v),removeItem:k=>values.delete(k)};global('localStorage',storage);global('document',{activeElement:null});
  if(saved)saveTravellerProfile(saved,storage);
  class Node{constructor(attributes={}){this.attributes=attributes;this.handlers=new Map();this.value='';this.checked=false;this.open=false;this.focuses=0;}hasAttribute(key){return Object.hasOwn(this.attributes,key);}getAttribute(key){return this.attributes[key]??null;}setAttribute(key,value){this.attributes[key]=value;}closest(){return this;}addEventListener(key,handler){this.handlers.set(key,handler);}removeEventListener(key){this.handlers.delete(key);}focus(){this.focuses++;document.activeElement=this;}fire(key,event={}){this.handlers.get(key)?.({target:this,...event});}}
  global('Element',Node);const nodes=new Map(),button=new Node(),dialog=new Node();dialog.querySelector=selector=>nodes.get(selector)??null;dialog.contains=node=>[...nodes.values()].includes(node);dialog.replaceChildren=()=>{nodes.clear();dialog.innerHTML='';};dialog.showModal=()=>{dialog.open=true;};dialog.close=()=>{dialog.open=false;};
- let language='en',applied=0;const feedback=[],controller=createTravellerProfile({buttons:[button],dialog,getLanguage:()=>language,getCurrent:()=>structuredClone(profile),onApply:profile=>{applied++;return onApply?onApply(profile):true;},onEditOptions:()=>{},onFeedback:text=>feedback.push(text)});
+ let language='en',applied=0;const feedback=[],controller=createTravellerProfile({buttons:[button],dialog,isVehicleConfirmed,getLanguage:()=>language,getCurrent:()=>structuredClone(profile),onApply:profile=>{applied++;return onApply?onApply(profile):true;},onEditOptions:()=>{},onFeedback:text=>feedback.push(text)});
  const field=(path,value)=>{const node=new Node({'data-profile-default':path});node.value=value;nodes.set(`[data-profile-default="${path}"]`,node);return node;};
  const toggle=(name,checked)=>{const node=new Node({'data-profile-default-enabled':name});node.checked=checked;nodes.set(`[data-profile-default-enabled="${name}"]`,node);return node;};
  const submit=()=>dialog.fire('submit',{target:{matches:selector=>selector==='[data-profile-form]'},preventDefault(){}});
@@ -82,4 +82,18 @@ test('a successful continuation may open a new profile session despite the queue
  const current=base(),f=setup(t,current,{saved:current});let first=0,second=0;
  f.controller.open({onApplied:()=>{first++;assert.equal(f.dialog.open,false);f.controller.open({onApplied:()=>second++});}});action(f,'use');assert.equal(first,1);assert.equal(f.dialog.open,true);
  f.dialog.fire('close');action(f,'use');assert.equal(first,1);assert.equal(second,1);f.controller.destroy();
+});
+
+
+test('closing retains the partial profile editor only while its source context is unchanged',t=>{
+ const current=base(),f=setup(t,current);f.controller.open();f.name('Unfinished name');action(f,'close');f.controller.open();assert.match(f.dialog.innerHTML,/value="Unfinished name"/);
+ action(f,'close');current.party.adults=3;f.controller.open();assert.doesNotMatch(f.dialog.innerHTML,/value="Unfinished name"/);f.controller.destroy();
+});
+test('skipped vehicle cannot silently save a default petrol or EV profile',t=>{
+ const f=setup(t,base(),{isVehicleConfirmed:()=>false});f.controller.open();f.name('Unknown vehicle');assert.match(f.dialog.innerHTML,/data-profile-kind required/);f.submit();assert.equal(readTravellerProfile(f.storage),null);assert.equal(f.dialog.open,true);
+ const kind=new Element({'data-profile-kind':''});kind.value='diesel';f.nodes.set('[data-profile-kind]',kind);f.dialog.fire('change',{target:kind});f.name('Known diesel');f.submit();assert.equal(readTravellerProfile(f.storage).vehicle.kind,'diesel');f.controller.destroy();
+});
+
+test('direct profile submission after a vehicle kind change cannot copy old-unit DOM energy fields',t=>{
+ const current=base();current.vehicle.energy={capacity:'70',consumption:'18'};current.vehicle.charging={connector:'ccs',minPowerKw:150};const f=setup(t,current,{isVehicleConfirmed:()=>false});f.controller.open();f.name('Diesel');f.energy('capacity','70');f.energy('consumption','18');f.toggle('charging',true);f.field('charging.connector','ccs');f.field('charging.minPowerKw','150');const kind=new Element({'data-profile-kind':''});kind.value='diesel';f.nodes.set('[data-profile-kind]',kind);f.submit();const result=readTravellerProfile(f.storage);assert.equal(result.vehicle.kind,'diesel');assert.equal(result.vehicle.energy.capacity,'');assert.equal(result.vehicle.energy.consumption,'');assert.equal(Object.hasOwn(result.vehicle,'charging'),false);f.controller.destroy();
 });
