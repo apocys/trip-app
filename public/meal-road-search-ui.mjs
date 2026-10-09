@@ -1,3 +1,4 @@
+import {miloScene} from './milo-scenes.mjs';
 import {readPlannerResponse,plannerResponseError} from './planner-response.mjs';
 import {icon} from './icons.mjs';
 import {restaurantCards} from './restaurant-cards.mjs';
@@ -53,7 +54,7 @@ export function createMealRoadSearch({container,getLanguage,getSnapshot,getSched
   const groups=q('[data-meal-road-groups]');if(groups){const html=corridorMarkup();if(groups.innerHTML!==html)groups.innerHTML=html;}
   const position=q('[data-meal-road-position]');if(position){const html=areaMarkup();if(position.innerHTML!==html)position.innerHTML=html;}
   for(const button of container.querySelectorAll('[data-meal-road-find],[data-meal-road-corridor]')){button.disabled=Boolean(controller)||!current();button.setAttribute('aria-busy',String(Boolean(controller)));}
-  const box=q('[data-meal-road-status]');if(box){const html=controller?`<div class="restaurant-loading"><img data-milo src="/assets/mascot/think.png" alt="" width="44" height="44"><span>${escape(t(phase==='area'?'locating':phase==='corridor'?'exploring':'searching'))}</span><button type="button" data-meal-road-cancel>${icon('close')}${escape(t('cancel'))}</button></div>`:`<p class="restaurant-note">${escape(t(status||(!current()?'recheck':'window')))}</p>`;if(box.innerHTML!==html){releaseMilo(box);box.innerHTML=html;if(controller){hydrateMilo(box);setMiloState(box.querySelector('img'),'think');}}}
+  const box=q('[data-meal-road-status]');if(box){const html=controller?`<div class="restaurant-loading">${miloScene('food',44)}<span>${escape(t(phase==='area'?'locating':phase==='corridor'?'exploring':'searching'))}</span><button type="button" data-meal-road-cancel>${icon('close')}${escape(t('cancel'))}</button></div>`:`<p class="restaurant-note">${escape(t(status||(!current()?'recheck':'window')))}</p>`;if(box.innerHTML!==html){releaseMilo(box);box.innerHTML=html;if(controller){hydrateMilo(box);setMiloState(box.querySelector('img'),'think');}}}
   const output=q('[data-meal-road-results]');if(output){const choices=activeResult(),html=choices?restaurantCards(choices,{language:language(),selectedId,stopCount:getSnapshot()?.stops?.length??0,discoveryPrefix:'meal-food:'}):'';if(output.innerHTML!==html)output.innerHTML=html;}
   if(focusKey&&focused&&!focused.isConnected){const selector=focusKey[1]===null?`[${focusKey[0]}]`:`[${focusKey[0]}="${CSS.escape(focusKey[1])}"]`;q(selector)?.focus({preventScroll:true});}
  }

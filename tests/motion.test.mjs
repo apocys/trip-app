@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { MILO_CLIPS, hydrateMilo, setMiloState, resetMilo, releaseMilo, playMiloWelcome } from '../public/motion.mjs';
+import { MILO_CLIPS, hydrateMilo, setMiloState, resetMilo, releaseMilo, playMiloWelcome, setMiloPaused } from '../public/motion.mjs';
 
 class ImageStub extends EventTarget {
   dataset = {};
@@ -130,4 +130,28 @@ test('released or detached markup cannot receive pending animation callbacks', (
   frame();
   assert.equal(detached.dataset.miloPlaying, 'false');
   cleanup(detached);
+});
+
+test('confirmation is brief, typing cancels it, and stale image events cannot restart it', context => {
+  context.mock.timers.enable({apis:['setTimeout']});
+  const image=new ImageStub();
+  assert.equal(setMiloState(image,'confirm'),true);
+  frame();image.dispatchEvent(new Event('load'));
+  assert.equal(image.dataset.miloPlaying,'true');
+  const stale=image.handlers.load;resetMilo(image);stale();
+  assert.equal(image.dataset.miloState,'idle');assert.equal(image.dataset.miloPlaying,'false');
+  setMiloState(image,'warning');frame();image.dispatchEvent(new Event('load'));
+  context.mock.timers.tick(900);assert.equal(image.dataset.miloPlaying,'false');
+  assert.equal(image.src,'/assets/mascot/idle.png');cleanup(image);
+});
+
+
+test('manual pause stops a pending request and gestures; fallback cannot replay stale motion', () => {
+ const image=new ImageStub();setMiloState(image,'think');frame();image.dispatchEvent(new Event('load'));
+ setMiloPaused(true);assert.equal(image.dataset.miloPlaying,'false');assert.equal(image.src,'/assets/mascot/think.png');
+ setMiloPaused(false);frame();assert.equal(image.src,'/assets/mascot/think-256.webp');
+ image.dispatchEvent(new Event('error'));assert.equal(image.src,'/assets/mascot/think.png');
+ image.dispatchEvent(new Event('error'));assert.equal(image.src,'/assets/milo.png');
+ setMiloState(image,'confirm');frame();image.dispatchEvent(new Event('load'));setMiloPaused(true);setMiloPaused(false);frame();
+ assert.equal(image.dataset.miloPlaying,'false');assert.equal(image.src,'/assets/mascot/idle.png');cleanup(image);
 });

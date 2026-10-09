@@ -1,5 +1,9 @@
 /** Supplied rendered motion; the source Blender/GLB kit is archived in design/mascot. */
 export const MILO_CLIPS = Object.freeze({
+  confirm: Object.freeze({ durationMs: 720, loop: false }),
+  notice: Object.freeze({ durationMs: 850, loop: false }),
+  warning: Object.freeze({ durationMs: 900, loop: false }),
+  error: Object.freeze({ durationMs: 900, loop: false }),
   idle: Object.freeze({ durationMs: 3000, loop: false }),
   hello: Object.freeze({ durationMs: 2500, loop: false }),
   think: Object.freeze({ durationMs: 3000, loop: true }),
@@ -22,9 +26,10 @@ let listening = false;
 let manuallyPaused = false;
 
 /** @param {MiloState} state */
-const poster = (state) => `/assets/mascot/${state}.png`;
+const gesture = state => ['confirm','notice','warning','error'].includes(state);
+const poster = (state) => `/assets/mascot/${gesture(state)?'idle':state}.png`;
 /** @param {MiloState} state */
-const animation = (state) => `/assets/mascot/${state}-256.webp`;
+const animation = (state) => gesture(state)?poster(state):`/assets/mascot/${state}-256.webp`;
 
 /** @param {HTMLImageElement} image */
 function inView(image) {

@@ -48,6 +48,8 @@ Use licensed place photos when available, otherwise existing brand illustrations
 
 Micro-interactions should communicate state: pressed/selected cards, brief loading progress, cancellation, selection confirmation and reversible undo. Milo can animate while searching, with reduced-motion support and truthful progress text. Never suggest a booking or provider answer succeeded while it is still pending.
 
+The targeted Milo motion slice is locally implemented as of 9 October: existing character clips plus restrained map/menu/suitcase/gauge/plug/rest props on real requests; brief confirmed-address and semantic notification gestures; typing, cancellation, visibility and reduced-motion guards. See [motion evidence](MILO-MOTION-2026-10-09.md). These browser checks do not close physical-phone or live-provider acceptance.
+
 Acceptance: EN/FR at 320/390px and on folded/unfolded Z Fold, with keyboard, large OS text and screen reader. Zero covered primary actions, no competing modal focus, no lost input on Back and no unexpected searches on presentation changes. Common planning should need at most these three main stages; advanced details remain optional. These are targets, not current test results.
 
 ## 3. Ask for actual starting energy before departure

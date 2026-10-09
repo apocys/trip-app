@@ -1,3 +1,4 @@
+import {miloScene} from './milo-scenes.mjs';
 import {fuelDiscoveryMarkers} from './discovery-results.mjs';
 import {icon} from './icons.mjs';
 import {humanPlaceLabel} from './map.mjs';
@@ -33,7 +34,7 @@ export function createFuelSearch({container,controls,button,t,getLanguage,getCon
     button.disabled=Boolean(controller)||current.vehicle==='ev'||(!current.sample&&(selected==='corridor'?!current.road:!current.points.length));
     button.setAttribute('aria-busy',String(Boolean(controller)));
     if(current.vehicle==='ev'){container.innerHTML=`<p class="field-note">${escape(t('fuelNoEv'))}</p>`;return;}
-    if(controller){container.innerHTML=`<div class="fuel-search-status" role="status"><img data-milo src="/assets/mascot/think.png" alt="" width="40" height="40"><span>${escape(t('fuelLoading'))}</span><button type="button" class="text-button" data-fuel-cancel>${escape(t('fuelCancel'))}</button></div>`;hydrateMilo(container);setMiloState(container.querySelector('[data-milo]'),'think');return;}
+    if(controller){container.innerHTML=`<div class="fuel-search-status" role="status">${miloScene('fuel',40)}<span>${escape(t('fuelLoading'))}</span><button type="button" class="text-button" data-fuel-cancel>${escape(t('fuelCancel'))}</button></div>`;hydrateMilo(container);setMiloState(container.querySelector('[data-milo]'),'think');return;}
     if(!data){container.innerHTML=status?`<p class="field-note" role="status">${escape(t(status))}</p>`:(!current.sample&&selected==='corridor'&&!current.road?`<p class="field-note">${escape(t('fuelRoadMissing'))}</p>`:!current.sample&&!current.points.length?`<p class="field-note">${escape(t('fuelPickPoint'))}</p>`:'');return;}
     const stations=rows(),corridor=data.searchMode==='corridor',format=new Intl.NumberFormat(getLanguage()==='fr'?'fr-FR':'en-IE',{minimumFractionDigits:3,maximumFractionDigits:3});
     container.innerHTML=`<p class="fuel-area-label">${icon(corridor?'route':'pin')}${escape(corridor?t('fuelAlongRoad'):current.sample?t('fuelSampleArea'):`${t('fuelAround')} ${searchLabel}`)}</p>${corridor?`<p class="fuel-corridor-note">${icon('route')}${escape(t('fuelCorridorNote'))}</p>`:''}${data.status==='partial'?`<p class="inline-notice">${escape(t('fuelCorridorPartial'))}</p>`:''}${data.status==='stale-cache'?`<p class="inline-notice">${escape(t('fuelStale'))}</p>`:''}<div class="fuel-results">${stations.map((station,index)=>{

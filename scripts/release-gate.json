@@ -295,6 +295,12 @@
       "script": "trip-simplicity",
       "report": "trip-simplicity-report.json",
       "minimumChecks": 11
+    },
+    {
+      "name": "milo-motion",
+      "script": "milo-motion",
+      "report": "report.json",
+      "minimumChecks": 6
     }
   ],
   "manualGates": [
