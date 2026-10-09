@@ -155,3 +155,17 @@ test('manual pause stops a pending request and gestures; fallback cannot replay 
  setMiloState(image,'confirm');frame();image.dispatchEvent(new Event('load'));setMiloPaused(true);setMiloPaused(false);frame();
  assert.equal(image.dataset.miloPlaying,'false');assert.equal(image.src,'/assets/mascot/idle.png');cleanup(image);
 });
+
+// Exact end boundaries catch controller/CSS drift that could truncate a pose or leave it running.
+for (const [state,durationMs] of Object.entries({confirm:250,notice:250,warning:300,error:350})) {
+ test(`${state} settles once at its short feedback boundary`, async context => {
+  context.mock.timers.enable({apis:['setTimeout']});
+  const image=new ImageStub();setMiloState(image,state);frame();image.dispatchEvent(new Event('load'));
+  context.mock.timers.tick(durationMs-1);assert.equal(image.dataset.miloPlaying,'true');
+  context.mock.timers.tick(1);assert.equal(image.dataset.miloPlaying,'false');
+  const css=await readFile(new URL('../public/milo-motion.css',import.meta.url),'utf8');
+  const declaration=css.match(new RegExp('\\[data-milo-state='+state+'\\]\\{animation:[^}]+'))?.[0];
+  assert.ok(declaration?.includes(` ${durationMs}ms `),'CSS and playback deadline must agree');
+  cleanup(image);
+ });
+}

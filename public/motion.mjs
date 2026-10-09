@@ -1,9 +1,9 @@
 /** Supplied rendered motion; the source Blender/GLB kit is archived in design/mascot. */
 export const MILO_CLIPS = Object.freeze({
-  confirm: Object.freeze({ durationMs: 720, loop: false }),
-  notice: Object.freeze({ durationMs: 850, loop: false }),
-  warning: Object.freeze({ durationMs: 900, loop: false }),
-  error: Object.freeze({ durationMs: 900, loop: false }),
+  confirm: Object.freeze({ durationMs: 250, loop: false }),
+  notice: Object.freeze({ durationMs: 250, loop: false }),
+  warning: Object.freeze({ durationMs: 300, loop: false }),
+  error: Object.freeze({ durationMs: 350, loop: false }),
   idle: Object.freeze({ durationMs: 3000, loop: false }),
   hello: Object.freeze({ durationMs: 2500, loop: false }),
   think: Object.freeze({ durationMs: 3000, loop: true }),

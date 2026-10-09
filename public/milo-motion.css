@@ -16,12 +16,14 @@ span.milo-scene[data-milo-size="154"]{--milo-size:154px}
 .milo-scene[data-milo-context=fuel] .milo-prop{color:#8b674d}
 .milo-scene[data-milo-context=rest] .milo-prop{color:#79644c;transform:rotate(0)}
 .milo-scene[data-milo-context=notice] .milo-prop{width:36%;height:36%;padding:2px;border:1px solid #d9d9cd;border-radius:50%;background:#f5f2e9;color:#736d52}
-.milo-scene>img[data-milo-state=think][data-milo-playing=true]+.milo-prop{animation:milo-prop-consider 2400ms ease-in-out infinite}
+.milo-scene>img[data-milo-state=think][data-milo-playing=true]+.milo-prop{animation:milo-prop-consider 3000ms cubic-bezier(.37,0,.63,1) 120ms infinite backwards}
 .milo-scene[data-milo-context=food]>img[data-milo-playing=true]+.milo-prop{animation-name:milo-menu-open}
-.milo-scene[data-milo-context=rest]>img[data-milo-playing=true]+.milo-prop{animation:none}
-.milo-scene>img[data-milo-playing=true]+.milo-prop .milo-steam{animation:milo-steam 2200ms ease-in-out infinite}
-.milo-scene>img[data-milo-playing=true]+.milo-prop .milo-gauge-needle{transform-origin:32px 38px;animation:milo-gauge 2200ms ease-in-out infinite}
-.milo-scene>img[data-milo-playing=true]+.milo-prop .milo-plug{animation:milo-plug 2200ms ease-in-out infinite}
+.milo-scene[data-milo-context=rest]>img[data-milo-playing=true]+.milo-prop,
+.milo-scene[data-milo-context=fuel]>img[data-milo-playing=true]+.milo-prop,
+.milo-scene[data-milo-context=charging]>img[data-milo-playing=true]+.milo-prop{animation:none}
+.milo-scene>img[data-milo-playing=true]+.milo-prop .milo-steam{animation:milo-steam 3000ms cubic-bezier(.37,0,.63,1) 120ms infinite backwards}
+.milo-scene>img[data-milo-playing=true]+.milo-prop .milo-gauge-needle{transform-origin:32px 38px;animation:milo-gauge 3000ms cubic-bezier(.37,0,.63,1) 120ms infinite backwards}
+.milo-scene>img[data-milo-playing=true]+.milo-prop .milo-plug{animation:milo-plug 3000ms cubic-bezier(.37,0,.63,1) 120ms infinite backwards}
 @keyframes milo-prop-consider{0%,100%{transform:rotate(-8deg)}50%{transform:translateY(-2px) rotate(1deg)}}
 @keyframes milo-menu-open{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-5deg) scaleX(.94)}}
 @keyframes milo-steam{0%,100%{opacity:.4;transform:translateY(1px)}50%{opacity:.9;transform:translateY(-2px)}}
@@ -41,14 +43,14 @@ span.milo-scene[data-milo-size="154"]{--milo-size:154px}
 .toast[data-kind=warning] .milo-prop{color:#805b20;background:#fff1d4}
 .toast[data-kind=error] .milo-prop{color:#8d433a;background:#f9e9e5}
 /* Gestures use the idle artwork. Existing WebP clips are never double-animated. */
-img[data-milo-playing=true][data-milo-state=confirm]{animation:milo-confirm 720ms cubic-bezier(.2,.7,.3,1) both}
-img[data-milo-playing=true][data-milo-state=notice]{animation:milo-notice 850ms cubic-bezier(.2,.7,.3,1) both}
-img[data-milo-playing=true][data-milo-state=warning]{animation:milo-attend 900ms ease-in-out both}
-img[data-milo-playing=true][data-milo-state=error]{animation:milo-concern 900ms ease-in-out both}
-@keyframes milo-confirm{0%,100%{transform:none}25%{transform:rotate(-4deg)}52%{transform:translateY(2px) rotate(3deg)}76%{transform:translateY(-1px)}}
-@keyframes milo-notice{0%,100%{transform:none}32%{transform:translateX(3px) rotate(-5deg)}64%{transform:rotate(2deg)}}
-@keyframes milo-attend{0%,100%{transform:none}40%,65%{transform:rotate(-6deg)}}
-@keyframes milo-concern{0%,100%{transform:none}35%,65%{transform:translateY(2px) rotate(4deg)}}
+img[data-milo-playing=true][data-milo-state=confirm]{animation:milo-confirm 250ms cubic-bezier(.65,0,.35,1) both}
+img[data-milo-playing=true][data-milo-state=notice]{animation:milo-notice 250ms cubic-bezier(.65,0,.35,1) both}
+img[data-milo-playing=true][data-milo-state=warning]{animation:milo-attend 300ms cubic-bezier(.65,0,.35,1) both}
+img[data-milo-playing=true][data-milo-state=error]{animation:milo-concern 350ms cubic-bezier(.65,0,.35,1) both}
+@keyframes milo-confirm{0%,100%{transform:none}40%{transform:translateY(2px) rotate(3deg)}}
+@keyframes milo-notice{0%,100%{transform:none}40%{transform:translateX(2px) rotate(-3deg)}}
+@keyframes milo-attend{0%,100%{transform:none}40%,65%{transform:rotate(-4deg)}}
+@keyframes milo-concern{0%,100%{transform:none}35%,65%{transform:translateY(2px) rotate(3deg)}}
 @media(prefers-reduced-motion:reduce){.milo-scene *{animation:none!important}}
 
 [data-motorway-status]:has(.milo-scene){display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:6px 10px;margin:12px 0}

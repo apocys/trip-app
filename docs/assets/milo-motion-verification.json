@@ -1,52 +1,39 @@
 {
-  "schemaVersion": 1,
-  "checkedAt": "2026-10-09T08:01:23.164128+00:00",
+  "schemaVersion": 2,
+  "checkedAt": "2026-10-09T10:24:06.440Z",
   "status": "pass",
-  "scope": "Targeted UI motion, source integrity and controlled browser interaction; no general AAA, physical phone, authentic supplier or production acceptance.",
-  "baseline": "a9634bd",
-  "implementationModel": "gpt-6-astra",
-  "reviews": {
-    "astraVisualScore": 92,
-    "independentVisualScore": 91,
-    "independentCriteriaOutOf10": {
-      "characterConsistency": 10,
-      "contextClarity": 8.5,
-      "composition": 9,
-      "restrainedTiming": 9,
-      "interactionAndFallbacks": 9
-    },
-    "scope": "Design judgements on inspected frames/screens and reviewed lifecycle code, not human usability certification."
+  "scope": "Current bounded skill correction: scoped tests, synthetic browser and deterministic frame review. No full-product, live-provider, physical-phone or production acceptance.",
+  "baseline": "5277f85",
+  "skills": {
+    "lottie": "f9a8a041b85185ee4881b3471d3415e939aac772",
+    "claudeMotion": "b2a30afc54830a3b85405232473e0dad447f40e5",
+    "remotion": "32b241b97f4e0e4ab61fe9a41b05e6e64503f8c5",
+    "remotionEngineUsed": false
   },
   "nodeTests": {
-    "pass": 3099,
+    "pass": 73,
     "fail": 0,
     "skipped": 0,
     "cancelled": 0,
-    "concurrency": 1
-  },
-  "affectedNodeTests": {
-    "pass": 360,
-    "subsetOfFullNodeSuite": true
+    "concurrency": 1,
+    "scope": "motion, notifications, motorway UI, stay comparison, restaurant search, locations, release gate"
   },
   "browser": {
     "motionGroups": 6,
-    "tripSimplicityGroups": 11,
     "runtimeErrors": 0,
+    "sourceCount": 24,
     "testOnlySuppliers": true,
-    "mandatoryManifestSuites": 45,
     "full45SuiteBrowserGateRun": false
   },
-  "releaseGateTests": 12,
-  "lint": "pass",
+  "reviews": {
+    "implementerScore": 92,
+    "independentScore": 92,
+    "scope": "All tiles of both current sheets inspected; subjective bounded judgement."
+  },
+  "lint": "pass (570 files)",
   "typechecks": "pass",
   "build": "pass",
-  "newRuntimeSourceBuildServedParity": "pass",
-  "phone": {
-    "connected": true,
-    "locked": true,
-    "physicalMotionAccepted": false
-  },
-  "productionDeployed": false,
+  "shell": "pass",
   "sourceHashes": {
     "public/app.js": "209b7093b380ae6cb7c1e408109e44bfeefe526d4c0d9eb1779989081a38af22",
     "public/charging-comparison-ui.mjs": "8c3ea3258ab59b8ff85b066f46fa1525e8d5907bb9a6688a45ac1a3e12d9edb7",
@@ -56,28 +43,52 @@
     "public/index.html": "0bb69399f6d556609c5a2e125e18ae302c89a4a154e634206c342c8142a2d525",
     "public/locations.mjs": "3e56d495f1f16713590acff89b4f694a420ec0b58d71fa9e458eff39507336ee",
     "public/meal-road-search-ui.mjs": "ef2d7fb47020cd8eb4f67de1a0773347745d88470b99445f927c9d6ef0b3098c",
-    "public/milo-motion.css": "88f9eec7f1b5542cad4ad8671f804e0abd9078ebdc2e87e1545feda48897a4f1",
+    "public/milo-motion.css": "c440c4267d59ca11b58473bbdcfd138b997f5a1f34909cfe1f101575e35cff30",
     "public/milo-notifications.mjs": "b21f28d57135a775ac8b3911522901746c07b64cc351d1b686070d369d5f7dd2",
     "public/milo-scenes.mjs": "9deba39dc64193fff645c42859f8a08d781823cca7032e2ab733ee333abc994c",
-    "public/motion.mjs": "4e7b777ad156e654c92c8a2676a86a4d40cc9de81e34a1cc18110b20f04ffa43",
+    "public/motion.mjs": "fe291152d0772642260a738e88b0be92b23f7b6e33f65b84154de74fd6e5547e",
     "public/motorway-areas-ui.mjs": "de63d891b6e606f4855e23aa5fa15d54b20eb379531a269c6a96ba3486ec4e8a",
     "public/overnight-alternatives-ui.mjs": "2007de0ad7111afc352e038c44957f642a93bfd2e9be3d5cc38e29ff8adcc2eb",
     "public/restaurant-search-ui.mjs": "fe007ad60ed05ffe7629ad86b7945c9a7767742c9a5b9fcf0f70559efbb87622",
-    "public/shell-manifest.json": "d3c0be6c643468d7f4ceee3327070293e1963c9b7711b25d3df781e18a37c9cc",
+    "public/shell-manifest.json": "b4aee6dbccd34290911f68ce727b9d5e3badc48f56f158645f5c67784768974b",
     "public/stay-comparison-ui.mjs": "880e5d58f2d3bf435f3e2c8f7034f5a73a6a094e70054f6ac3166bd3428ea4e1",
-    "public/sw.js": "75e2b774a0dea295332da18a249155cd66f986e2f7237b10ba3496ff2ccfb80b",
+    "public/sw.js": "4310d810c670c4225e752510987bc9b5e53fa8037b1c1807d886ff1f25483168",
     "public/trip-source-preparation-ui.mjs": "0437bab2bdccd8c1c2d4daa9c6798e0bf16b74148be062eb2490592732d135e1",
-    "scripts/milo-motion-browser-check.mjs": "7ccbdc2c7bc4957b143d61c5321c255a795dd2d4f6af3ebe20739ee323d39909",
+    "scripts/fixtures/navigation-phone.mjs": "f5275a001da4d0fbc40e0b90cbf56577e79a19db4e41b06baaf5a6d3bf2d1448",
+    "scripts/milo-motion-browser-check.mjs": "830fce5fe9e775f8a045d96355a273835c9625a121a489e4183bd27a4b8afca6",
+    "scripts/milo-motion-contact-sheet.mjs": "a725d384385de4ddd4d8ab3f8ac27ee29f98ad87dcd096d4c0afd4a6d9c042be",
     "scripts/release-gate.json": "6fa94e30d4552b6c76353268a72eef8b40e0dbf6920aa90c7ddf3bbe00c89b04",
-    "tests/motion-notifications.test.mjs": "75389fee8a4a262aa1cabd72dd1351bcdae9d441963bb9e65ae4af04b94780c6",
-    "tests/motion.test.mjs": "8e6eacd36d9c5246030ff4bdffb26a35be670ed12c8c187389ad703ccc1bc4c6",
-    "tests/motorway-areas-ui.test.mjs": "6dcf12dfdd628637a56c224002c9a2fd7c932b25f2d4d1b8516b565b9becbd26"
+    "server/app.mjs": "a96721e6b186e585a15eb0b226ab1a2390d19cf0fb8ba8bf8e7c92e46b50602e"
   },
-  "evidenceHashes": {
-    "work/milo-context-2026-10-09/full-unit.log": "3c236e4bab194ba0565565e8d321fe689b1c359b0f20771e4fdf6fca1510f209",
-    "work/milo-context-2026-10-09/trip-regression/trip-simplicity-report.json": "c5b62046e8bbe1f505187524de85592728de060815a7d92b7b9fde15026417e3",
-    "work/milo-motion/report.json": "2b23523d5c8306e1c93818818b49033d90f9d819e490eed97ef6e04a7aa322eb",
-    "work/milo-motion/release-suite-verification.json": "8cfc8d35f63278cad4ba4772c37c8aef1b6724756d1411d525d1e7c39b67d516",
-    "work/milo-context-2026-10-09/build-parity.json": "7f541a25b97b45dbf505d6417ba38c6b74084079ab51b611b92ac0d4247a1f7f"
-  }
+  "sourceAssets": {
+    "public/assets/mascot/think-256.webp": "f93f7f9d0fde1ea34e137540b0b7efb6c09fc7c5e6886ce49af72f3d47a78347",
+    "public/assets/mascot/idle.png": "5f10233feff5702963d97d15a9b81ebed9acdff75c54e03d09a54f7bdb8d6363"
+  },
+  "contactSheets": [
+    {
+      "kind": "gestures",
+      "filename": "gestures-contact-sheet.png",
+      "sha256": "981ae9b4c609effe8e673071560250f6be128eb34fbbe42f56895fac3cfa31eb"
+    },
+    {
+      "kind": "contexts",
+      "filename": "contexts-contact-sheet.png",
+      "sha256": "4811b19484f92b53354cb70df678d03a024535127a2ad5af0adc1ce417323726"
+    }
+  ],
+  "temporalMetadataSha256": "5f28dfdde8c64015b9e1efc9ab69dc3a0d9c3d34eb72335bbadc33f8a9af8a80",
+  "historicalVerification": {
+    "baseline": "5277f85",
+    "checkedAt": "2026-10-09T08:01:23.164128+00:00",
+    "nodeTests": {
+      "pass": 3099,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "concurrency": 1
+    },
+    "tripSimplicityGroups": 11,
+    "currentCorrectionRerun": false
+  },
+  "productionDeployed": false
 }
