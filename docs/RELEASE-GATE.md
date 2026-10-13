@@ -1,6 +1,6 @@
 # Reproducible automated checks
 
-**Current Friday review — 13 October 2026:** [Ordered findings, repairs, 9/10 release bar and 16 October go/no-go](FRIDAY-RELEASE-REVIEW-2026-10-13.md). Runtime recovery and simplification are under current-source verification. Authentic production motorway discovery, provider acceptance, signed phone and hosting evidence remain open. Earlier dated checkpoints below apply only to their recorded source hashes.
+**Current Friday review — 13 October 2026:** [Ordered findings, repairs, 9/10 release bar and 16 October go/no-go](FRIDAY-RELEASE-REVIEW-2026-10-13.md). Clean runtime `aab345d` passed 3,131 Node tests, 593 browser groups / all 46 mandatory suites, lint, both typechecks and build/served parity. Authentic production motorway discovery, provider acceptance, signed phone and hosting evidence remain open. Earlier dated checkpoints below apply only to their recorded source hashes.
 
 **Historical evidence — 5 October 2026:** locally accepted captured road-credit executable `75a58d92` passes [2,812 tests / 464 browser groups / all 27 suites](assets/map-attribution-release-verification.json), lint, both typechecks and build on 610 exact source hashes. [Exact lineage](assets/map-attribution-lineage.json) preserves the raw dirty receipt base and integrated commit parity. The [earlier clarity receipt](assets/easy-clarity-release-verification.json) remains historical on its original bytes. Isolated country/hotel work, authentic trips, signed phones, travellers and hosted production remain unaccepted.
 

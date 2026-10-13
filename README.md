@@ -2,6 +2,8 @@
 
 **Friday 16 October release candidate:** start with the [13 October review and ordered release queue](docs/FRIDAY-RELEASE-REVIEW-2026-10-13.md) and [current Hermes handoff](docs/HERMES-HANDOFF.md). Enter From/To, get a road, then answer optional questions when useful. Profile setup is skippable; edited trip declarations survive a tab reload. Production acceptance remains open. Counts and receipts below describe their dated historical versions.
 
+Automated candidate `aab345d`: **3,131 Node tests, 593 browser groups / all 46 suites**, lint, typechecks and build/served parity passed. Live providers, signed phones, hosted operations and uncoached traveller acceptance remain open; no production deployment is claimed.
+
 Historical verification is indexed in the [capability and evidence matrix](docs/CAPABILITIES.md). A previous test count is not acceptance of the current release.
 
 **Installed-shell bridge:** [one coherent installed release](docs/SHELL-COHERENCE.md) verifies candidate hashes and pins controlled documents/modules to one active cache. Initial network loading, legacy migration, signed phones and hosted acceptance remain open.

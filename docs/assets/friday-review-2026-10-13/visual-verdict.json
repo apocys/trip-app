@@ -1,23 +1,27 @@
 {
   "score": 90,
   "verdict": "pass",
+  "scope": "Internal visual review of selected controlled browser captures only; not an overall production grade or WCAG certification",
   "category_match": true,
   "differences": [
-    "Entry correction now describes the visible address-search controls.",
-    "Completed state says Completed/Termin\u00e9, retains estimate disclosure, and follows declared progress and Undo.",
-    "Earlier shared44px, completion8px gap and transient language corrections remain verified."
+    "From/To and one primary action at entry; profile setup remains optional.",
+    "Actionable error advice, skippable timing and completed-trip wording match the current step.",
+    "Saved-meal recovery and compact loading retain visible actions above navigation."
   ],
   "suggestions": [
-    "Complete authentic source, signed-device and uncoached acceptance before assigning an overall production score."
+    "Accept authentic suppliers, signed physical phones, hosted operations and uncoached travellers before assigning an overall production score."
   ],
-  "reasoning": "Final synthetic captures resolve the independent visual reviewer's actionable copy mismatches without adding screens or controls. This is a scoped internal visual judgement; screenshots do not certify accessibility or production.",
+  "reasoning": "Final frozen-suite screenshots inspected after the targeted repairs. Automated geometry checks cover further viewport, language and enlarged-text cases.",
   "threshold": 90,
   "passed": true,
   "next_actions": [
-    "Freeze and run full gate",
-    "Complete manual release gates"
+    "Complete the four manual release gate families"
   ],
-  "scope": "Synthetic served-browser visual review only",
-  "source_report": "work/friday-review/final-jit-accepted/report.json",
-  "shell": "e2d9e90bfcb97133974a6fd054bf8f8d44727ff399fa3c6ff804ae38f83bceda"
+  "sourceRevision": "aab345dabfad5cbd3a636d4e5370b3597e2cc7c9",
+  "sourceReports": [
+    "browser-just-in-time/report.json",
+    "browser-saved-meal-policy/saved-meal-policy-report.json",
+    "browser-fuel/easy-fuel-report.json"
+  ],
+  "shell": "575a4d4c4c8bd6368c333298285b720e936665b2a0eaaa64955cab90c3699382"
 }

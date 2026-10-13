@@ -1,0 +1,57 @@
+{
+  "sourceRevision": "aab345dabfad5cbd3a636d4e5370b3597e2cc7c9",
+  "automatedGatePassed": true,
+  "productionAccepted": false,
+  "runtimeUnchangedAfterVerification": true,
+  "sourceFiles": 714,
+  "receiptSha256": "f669c5c9fb2c428eb158c7268188154b21ff35487c4a9e21691903787c55808e",
+  "archiveSha256": "70f044b32686406a7ded0936061f91855af90785fd385b2c85cfb603e941696b",
+  "archiveScope": "All command logs, the full receipt and all46 source-bound browser JSON reports, plus6 selected captures. Other generated screenshots remain local; their report names are retained.",
+  "manualGates": [
+    {
+      "id": "authentic-trip",
+      "roadmap": [
+        "R05",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11"
+      ],
+      "requirement": "Licensed authentic meal, stay, energy and toll evidence for a complete reviewed itinerary, including contact fallback and missing/expired rates.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "signed-phones",
+      "roadmap": [
+        "R16",
+        "R17",
+        "R18"
+      ],
+      "requirement": "Exact signed Android/iOS artifact and HTTPS origin: physical GPS/consent, notifications, fold/IME/lifecycle, offline scope and receiving-map destination/order/return.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "operations",
+      "roadmap": [
+        "R19",
+        "R20",
+        "R21",
+        "R22"
+      ],
+      "requirement": "Approved hosting, TLS, privacy, measured budgets/load, provider outage, restore and rollback acceptance.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "traveller",
+      "roadmap": [
+        "R02",
+        "R03",
+        "R24",
+        "R25"
+      ],
+      "requirement": "Uncoached supported-trip completion, correct understanding of price/booking uncertainty, accessibility and visual rights.",
+      "status": "not-accepted"
+    }
+  ]
+}

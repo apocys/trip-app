@@ -1,6 +1,8 @@
 # Simpler trips, better stops — 6 October 2026
 
 **Current Friday review — 13 October 2026:** [Ordered findings, repairs, 9/10 release bar and 16 October go/no-go](FRIDAY-RELEASE-REVIEW-2026-10-13.md). Runtime recovery and simplification are under current-source verification. Authentic production motorway discovery, provider acceptance, signed phone and hosting evidence remain open. Earlier dated checkpoints below apply only to their recorded source hashes.
+Automated candidate `aab345d` passed **3,131 Node tests and 593 browser groups / all 46 mandatory suites**. The Friday review records repaired findings and the four remaining manual release gate families; production is not accepted.
+
 
 ## Decision and current evidence
 
