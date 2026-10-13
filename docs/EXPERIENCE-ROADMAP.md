@@ -1,6 +1,8 @@
 # Miloroute experience roadmap
 
 **Current Friday review — 13 October 2026:** [Ordered findings, repairs, 9/10 release bar and 16 October go/no-go](FRIDAY-RELEASE-REVIEW-2026-10-13.md). Runtime recovery and simplification are under current-source verification. Authentic production motorway discovery, provider acceptance, signed phone and hosting evidence remain open. Earlier dated checkpoints below apply only to their recorded source hashes.
+Hosted CI account gate: GitHub rejected dispatch with HTTP422 because Actions is disabled for the user. Hermes/account owner must restore it and run the exact candidate; no hosted CI pass is claimed.
+
 Automated candidate `aab345d` passed **3,131 Node tests and 593 browser groups / all 46 mandatory suites**. The Friday review records repaired findings and the four remaining manual release gate families; production is not accepted.
 
 
