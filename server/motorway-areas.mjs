@@ -70,11 +70,14 @@ function groups(payload) {
   return { areas: result[0], food: result[1], truncated };
 }
 
-/** Bounded reference discovery. Nearby food means proximity, never same-carriageway access. */
-export function createMotorwayAreasProvider({ env = process.env, fetchImpl = globalThis.fetch, now = () => Date.now(), lanes = sharedLane } = {}) {
+/** Bounded discovery with shared restaurant attempt admission in production.
+ * Nearby food means proximity, never same-carriageway access. */
+export function createMotorwayAreasProvider({ env = process.env, fetchImpl = globalThis.fetch, now = () => Date.now(), lanes = sharedLane, budget = null } = {}) {
   const config = restaurantConfiguration(env);
-  // This new reference slice has no persistent production attempt ledger yet.
-  const enabled = config.enabled && env.NODE_ENV !== 'production';
+  const production = env.NODE_ENV === 'production', optedIn = env.TRIP_MOTORWAY_AREAS_ENABLED === 'true';
+  const budgetReady = typeof budget?.reserve === 'function';
+  const enabled = config.enabled && (!production || optedIn && budgetReady);
+  const disabledReason = production && !optedIn ? 'not-enabled' : !config.enabled ? 'source-disabled' : production && !budgetReady ? 'persistent-budget-unavailable' : null;
   lanes.cache ??= new Map(); lanes.pending ??= new Map(); lanes.active ??= false; lanes.lastStart ??= -Infinity; lanes.day ??= ''; lanes.requests ??= 0;
   const coalescer = createRequestCoalescer({ pending: lanes.pending, maxPending: 1 });
   const base = () => ({ candidates: [], dataMode: 'reported-motorway-areas', source: RESTAURANT_SOURCE, coverage: 'limited', proximityOnly: true, fetchedAt: null, expiresAt: null, fromCache: false, truncated: false });
@@ -90,11 +93,15 @@ export function createMotorwayAreasProvider({ env = process.env, fetchImpl = glo
       lifetime.check(); const day = new Date(now()).toISOString().slice(0, 10);
       if (lanes.day !== day) { lanes.day = day; lanes.requests = 0; }
       if (lanes.requests >= LIMITS.dailyRequests) return { ...empty, status: 'budget-exhausted' };
-      lanes.active = true; lanes.lastStart = now(); lanes.requests++;
+      lanes.active = true; lanes.lastStart = now();
       try {
+        // The restaurants ledger caps combined 128 KiB attempts before any outbound work.
+        if (await lifetime.admit('restaurants', production ? budget : undefined) !== true) return { ...empty, status: 'budget-exhausted' };
+        lifetime.check(); lanes.requests++;
         const parsed = await lifetime.timeout(LIMITS.timeoutMs, async attempt => {
           const [lon, lat] = request.coordinates;
           const text = `[out:json][timeout:5];nwr["highway"~"^(services|rest_area)$"]["name"](around:15000,${lat},${lon})->.areas;.areas out body center 20;.areas out count;nwr(around.areas:500)["amenity"~"^(restaurant|fast_food|cafe)$"]["name"]->.food;.food out body center 120;.food out count;`;
+          lanes.lastStart = now(); attempt.check();
           const response = await attempt.wait(fetchImpl(config.endpoint, { method: 'POST', redirect: 'error', signal: attempt.signal,
             headers: { accept: 'application/json', 'content-type': 'application/x-www-form-urlencoded', 'user-agent': 'Miloroute-Motorway-Preview/0.1 (+https://github.com/apocys/trip-app)' }, body: new URLSearchParams({ data: text }).toString() }));
           return groups(await attempt.readJson(response, LIMITS.responseBytes));
@@ -108,5 +115,6 @@ export function createMotorwayAreasProvider({ env = process.env, fetchImpl = glo
       } catch (error) { if (error instanceof PlanningLimitError) throw error; lifetime.check(); return { ...empty, status: 'unavailable' }; }
     }, busy, { onDrain: () => { lanes.active = false; } });
   }
-  return { query, capabilities: () => ({ enabled, mode: config.mode, radiusMeters: LIMITS.radiusMeters, maximumResponseBytes: LIMITS.responseBytes, maximumDailyRequests: LIMITS.dailyRequests, minimumIntervalMs: LIMITS.intervalMs, productionReady: false }) };
+  return { query, capabilities: () => ({ enabled, disabledReason, mode: config.mode, persistentBudgetRequired: production, persistentBudgetControlled: production && budgetReady, budgetProvider: 'restaurants',
+    limitScope: production ? 'shared restaurant single-host persistent attempts; separate motorway process pacing' : 'process-local development reference limits', radiusMeters: LIMITS.radiusMeters, maximumResponseBytes: LIMITS.responseBytes, maximumDailyRequests: LIMITS.dailyRequests, minimumIntervalMs: LIMITS.intervalMs, productionReady: false }) };
 }

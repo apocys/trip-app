@@ -1,6 +1,6 @@
 /** TEST ONLY: served navigation geometry and browser text enlargement; no native font claim. */
 import assert from 'node:assert/strict';
-import {showTripStage} from './browser-navigation.mjs';
+import {showTripCustomization,showTripStage} from './browser-navigation.mjs';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import path from 'node:path';
@@ -11,7 +11,7 @@ const startedAt=Date.now();
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright');
 const output=path.resolve(process.env.QA_OUTPUT_DIR??'work/navigation-accessibility-browser');
 await mkdir(output,{recursive:true});
-const files=['public/map.mjs','public/navigation-journey.css','public/navigation-journey-ui.mjs','public/app-shell.css','public/trip-interface.css','public/app.js','public/index.html','public/sw.js','scripts/fixtures/navigation-phone.mjs','scripts/navigation-accessibility-browser-check.mjs'];
+const files=['scripts/browser-navigation.mjs','public/map.mjs','public/navigation-journey.css','public/navigation-journey-ui.mjs','public/app-shell.css','public/trip-interface.css','public/app.js','public/index.html','public/sw.js','scripts/fixtures/navigation-phone.mjs','scripts/navigation-accessibility-browser-check.mjs'];
 const hashes=async()=>Object.fromEntries(await Promise.all(files.map(async file=>[file,createHash('sha256').update(await readFile(file)).digest('hex')])));
 const sourceHashes=await hashes();
 const {geographyProvider,calls}=navigationPhoneProvider();
@@ -77,7 +77,7 @@ async function wholeControl(selector,{editableTextScroll=false}={}){
 try{
  await page.goto(base);
  await page.waitForFunction(()=>(/** @type {HTMLInputElement|null} */(document.querySelector('#location-origin')))?.disabled===false);
- await page.locator('[data-trip-interface-mode="customize"]').click();
+ await showTripCustomization(page,{origin:{label:'Eiffel'},destination:{label:'Louvre'}});
  for(const [which,label]of [['origin','Eiffel'],['destination','Louvre']]){
   await page.fill('#location-'+which,label);await page.click(`[data-lookup-point="${which}"]`);await page.locator('#'+which+'-matches .location-match').first().click();
  }
@@ -171,7 +171,7 @@ try{
  for(const locale of ['fr','en']){
   await page.setViewportSize({width:320,height:730});
   if(await page.locator('html').getAttribute('lang')!==locale)await page.click('#language-switch');
-  await page.locator('[data-trip-interface-mode="customize"]').click();
+  await showTripCustomization(page,{origin:{label:'Eiffel'},destination:{label:'Louvre'}});
   await textStyle.evaluate(node=>node.textContent='html{-webkit-text-size-adjust:311.764706%;text-size-adjust:311.764706%}');
   await page.waitForFunction(()=>document.documentElement.dataset.largeText==='true');
   await page.setViewportSize({width:320,height:430});

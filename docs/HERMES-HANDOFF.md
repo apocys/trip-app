@@ -1,6 +1,17 @@
 # Hermes account and deployment handoff
 
-**Current verified handoff — 5 October 2026:** [Highest-priority repairs](HIGH-PRIORITY-FIXES-2026-10-05.md), [remaining ordered roadmap](EXPERIENCE-ROADMAP.md), [source lineage](assets/high-priority-2026-10-05-accepted-lineage.json). **3,012 Node tests / 564 browser groups / all 43 suites**, lint across 537 files, both typechecks, 670 exact Git-archive fingerprints; actual Docker 3 checks / Caddy 67 checks. Four manual gate families and all six broad P0 gates remain open. No production service is deployed.
+**Current handoff — Friday 16 October candidate.** Start from the [13 October review](FRIDAY-RELEASE-REVIEW-2026-10-13.md), not the older APK/tunnel records below. Final source and checks are still being verified; no current owned production origin or signed package is accepted by this review.
+
+1. Fetch `apocys/trip-app` main and pin the reviewed candidate SHA. Repeat `scripts/release-gate.mjs full` using the recorded toolchain; do not substitute old receipts. The runner now serializes Node files to bound local RAM, and browser suites remain sequential.
+2. Use the existing managed deployment recipe only after supplying the owned HTTPS domain, restricted approved provider credentials, exact Google venue mappings and hard spend caps privately. Do not put secrets in commits or browser bundles.
+3. Motorway production discovery now reuses the durable restaurant attempt ledger and remains off by default. After source rights/capacity and the persistent quota are accepted, explicitly set `TRIP_MOTORWAY_AREAS_ENABLED=true` and check its `/api/providers` capability plus private `provider-preflight.mjs` output. Restaurant and motorway calls share the ledger but have separate process pacing lanes: source approval must allow their combined concurrency. Restart/rollback must preserve counters. Verify authentic results, complete supported toll/energy scope and missing-data behavior; configuration is not live acceptance.
+4. Keep persistent billing/admission state across restart and rollback. Follow the initialization permissions and preflight below only for genuinely missing sidecars; never reset spent counters to recover service.
+5. Build/sign for the actual HTTPS origin; record SHA and artifact hash. Accept the final physical Z Fold GPS/keyboard/fold/process-loss/notification/Maps workflow and uncoached usability. Capture the privately supplied real itinerary through the app with real providers; keep personal itinerary evidence separate from public receipts.
+6. Publish exact source/served/artifact/host identities, pass/fail receipts and remaining gates. Friday is go only after applicable P0 gates close, no unresolved P1 correctness defects remain, and all applicable live/device/operations gates are accepted. No automatic booking/payment is authorized by this handoff.
+
+## Historical handoffs — do not deploy these old tunnel/package references
+
+**Historical verified handoff — 5 October 2026:** [Highest-priority repairs](HIGH-PRIORITY-FIXES-2026-10-05.md), [remaining ordered roadmap](EXPERIENCE-ROADMAP.md), [source lineage](assets/high-priority-2026-10-05-accepted-lineage.json). **3,012 Node tests / 564 browser groups / all 43 suites**, lint across 537 files, both typechecks, 670 exact Git-archive fingerprints; actual Docker 3 checks / Caddy 67 checks. Four manual gate families and all six broad P0 gates remain open. No production service is deployed.
 
 Copy-paste follow-up for Hermes:
 

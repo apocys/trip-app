@@ -97,3 +97,11 @@ test('skipped vehicle cannot silently save a default petrol or EV profile',t=>{
 test('direct profile submission after a vehicle kind change cannot copy old-unit DOM energy fields',t=>{
  const current=base();current.vehicle.energy={capacity:'70',consumption:'18'};current.vehicle.charging={connector:'ccs',minPowerKw:150};const f=setup(t,current,{isVehicleConfirmed:()=>false});f.controller.open();f.name('Diesel');f.energy('capacity','70');f.energy('consumption','18');f.toggle('charging',true);f.field('charging.connector','ccs');f.field('charging.minPowerKw','150');const kind=new Element({'data-profile-kind':''});kind.value='diesel';f.nodes.set('[data-profile-kind]',kind);f.submit();const result=readTravellerProfile(f.storage);assert.equal(result.vehicle.kind,'diesel');assert.equal(result.vehicle.energy.capacity,'');assert.equal(result.vehicle.energy.consumption,'');assert.equal(Object.hasOwn(result.vehicle,'charging'),false);f.controller.destroy();
 });
+
+test('saving a reviewed candidate does not confirm a different current-trip vehicle on reopen',t=>{
+ const current=base();current.vehicle.kind='petrol';const f=setup(t,current,{isVehicleConfirmed:()=>false});
+ f.controller.open();f.name('EV profile');const kind=new Element({'data-profile-kind':''});kind.value='ev';f.nodes.set('[data-profile-kind]',kind);f.dialog.fire('change',{target:kind});f.submit();
+ assert.equal(readTravellerProfile(f.storage).vehicle.kind,'ev');
+ f.controller.open();assert.match(f.dialog.innerHTML,/data-profile-kind required/);f.name('Edited name');f.submit();
+ assert.equal(readTravellerProfile(f.storage).vehicle.kind,'ev');assert.equal(f.dialog.open,true);f.controller.destroy();
+});

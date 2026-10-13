@@ -5,7 +5,7 @@
     "typescript": "6.0.3",
     "nodeTypes": "26.4.1",
     "playwright": "1.62.1",
-    "fullChrome": "154.0.8037.98"
+    "fullChrome": "155.0.8059.40"
   },
   "browserSuites": [
     {
@@ -186,7 +186,7 @@
       "name": "easy-defaults",
       "script": "easy-defaults",
       "report": "easy-defaults-report.json",
-      "minimumChecks": 6
+      "minimumChecks": 7
     },
     {
       "name": "decision-cards",
@@ -306,7 +306,7 @@
       "name": "just-in-time",
       "script": "just-in-time",
       "report": "report.json",
-      "minimumChecks": 9
+      "minimumChecks": 11
     }
   ],
   "manualGates": [

@@ -1,6 +1,6 @@
 /** TEST ONLY: actual planner startup and explicit persistence under denied browser storage. */
 import assert from 'node:assert/strict';
-import {showTripStage} from './browser-navigation.mjs';
+import {showTripCustomization,showTripStage} from './browser-navigation.mjs';
 import {mkdir,readFile,writeFile,cp} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
@@ -10,7 +10,7 @@ import {navigationPhoneProvider} from './fixtures/navigation-phone.mjs';
 import {messages} from '../public/i18n.mjs';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright');
 const output=path.resolve(process.env.QA_OUTPUT_DIR??'work/storage-access-browser');await mkdir(output,{recursive:true});
-const files=['public/route-drafts.mjs','public/app.js','public/index.html','public/sw.js','public/i18n.mjs','public/app-shell.css','scripts/storage-access-browser-check.mjs','scripts/fixtures/navigation-phone.mjs'];
+const files=['scripts/browser-navigation.mjs','public/route-drafts.mjs','public/app.js','public/index.html','public/sw.js','public/i18n.mjs','public/app-shell.css','scripts/storage-access-browser-check.mjs','scripts/fixtures/navigation-phone.mjs'];
 const hashes=async()=>Object.fromEntries(await Promise.all(files.map(async file=>[file,createHash('sha256').update(await readFile(file)).digest('hex')]))),sourceHashes=await hashes();
 let publicDir=path.resolve('public');
 if(process.env.QA_STORAGE_BASELINE==='1'){
@@ -40,7 +40,7 @@ try{
    if(language==='fr')await page.click('#language-switch');
    assert.equal(await page.locator('html').getAttribute('lang'),language);
    await page.click('button[data-view="saved"]');assert.equal(await page.locator('#saved-view').isVisible(),true);
-   await page.click('button[data-view="planner"]');await page.locator('[data-trip-interface-mode="customize"]').click();
+   await page.click('button[data-view="planner"]');await showTripCustomization(page,{origin:{label:'Eiffel'},destination:{label:'Louvre'}});
    for(const [which,label]of [['origin','Eiffel'],['destination','Louvre']]){await page.fill('#location-'+which,label);await page.click(`[data-lookup-point="${which}"]`);await page.locator('#'+which+'-matches .location-match').first().click();}
    await page.click('.plan-submit');await page.locator('[data-road-id]').first().waitFor();
    if(await page.locator('#sheet-toggle').getAttribute('aria-expanded')!=='true')await page.click('#sheet-toggle');

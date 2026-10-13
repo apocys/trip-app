@@ -1,3 +1,4 @@
+import {showTripCustomization} from './browser-navigation.mjs';
 /** TEST ONLY: served road Save/Delete/progress/Retry/Clear; synthetic roads and storage faults. */
 import assert from 'node:assert/strict';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
@@ -8,7 +9,7 @@ import {navigationPhoneProvider} from './fixtures/navigation-phone.mjs';
 import {messages} from '../public/i18n.mjs';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright');
 const output=path.resolve(process.env.QA_OUTPUT_DIR??'work/road-history-integrity-browser');await mkdir(output,{recursive:true});
-const files=['public/route-drafts.mjs','public/app.js','public/index.html','public/i18n.mjs','public/navigation-journey-ui.mjs','public/navigation-progress.mjs','public/planner-response.mjs','scripts/road-history-integrity-browser-check.mjs','scripts/fixtures/navigation-phone.mjs','server/app.mjs'];
+const files=['scripts/browser-navigation.mjs','public/route-drafts.mjs','public/app.js','public/index.html','public/i18n.mjs','public/navigation-journey-ui.mjs','public/navigation-progress.mjs','public/planner-response.mjs','scripts/road-history-integrity-browser-check.mjs','scripts/fixtures/navigation-phone.mjs','server/app.mjs'];
 const hash=value=>createHash('sha256').update(value).digest('hex'),hashes=async()=>Object.fromEntries(await Promise.all(files.map(async file=>[file,hash(await readFile(file))]))),sourceHashes=await hashes();
 const {geographyProvider,calls}=navigationPhoneProvider(),app=createApp({env:{},apiLimit:1000,geographyProvider,placesProvider:async()=>[],fuelProvider:{query:async()=>({status:'unavailable',stations:[]})},chargingProvider:{query:async()=>({status:'unavailable',stations:[]})}});
 await new Promise(resolve=>app.listen(0,'127.0.0.1',()=>resolve(undefined)));
@@ -23,7 +24,7 @@ try{
   try{
    await context.route('**/*',route=>new URL(route.request().url()).origin===base?route.continue():route.abort());
    await context.addInitScript(()=>{const storage=window.localStorage,get=Storage.prototype.getItem.bind(storage),set=Storage.prototype.setItem.bind(storage);const qa={get,set,attempts:0,writes:0,gps:0};(/** @type {any} */(window)).__roadHistoryQA=qa;Object.defineProperty(navigator,'geolocation',{value:{getCurrentPosition(){qa.gps++;}}});});
-   page=await context.newPage();page.setDefaultTimeout(10000);page.on('pageerror',error=>errors.push(error.message));page.on('dialog',async dialog=>dialog.accept());await page.goto(base);await page.locator('#traveller-profile-button svg').waitFor();if(language==='fr')await page.click('#language-switch');await page.click('[data-trip-interface-mode="customize"]');
+   page=await context.newPage();page.setDefaultTimeout(10000);page.on('pageerror',error=>errors.push(error.message));page.on('dialog',async dialog=>dialog.accept());await page.goto(base);await page.locator('#traveller-profile-button svg').waitFor({state:'attached'});if(language==='fr')await page.click('#language-switch');await showTripCustomization(page,{origin:{label:'Eiffel'},destination:{label:'Louvre'}});
    for(const [which,label]of [['origin','Eiffel'],['destination','Louvre']]){await page.fill('#location-'+which,label);await page.click(`[data-lookup-point="${which}"]`);await page.locator('#'+which+'-matches .location-match').first().click();}
    await page.click('.plan-submit');await page.locator('[data-road-id]').first().waitFor();const roadId=await page.locator('[data-road-id][aria-pressed="true"]').getAttribute('data-road-id'),locations=await page.locator('#precise-fields').innerText();await page.click('#save-road');await page.fill('#trip-name',`TEST ONLY retained road ${language}`);await page.click('#save-form button[type="submit"]');await page.locator('#save-dialog').waitFor({state:'hidden'});
    await page.click('button[data-view="saved"]');const row=page.locator('[data-delete-road]').first();await row.waitFor();const id=await row.getAttribute('data-delete-road');const suppliersBefore={...calls};

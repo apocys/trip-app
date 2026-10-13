@@ -1,4 +1,4 @@
-import {showTripStage} from './browser-navigation.mjs';
+import {answerTripQuestions,showTripStage,showStopTools} from './browser-navigation.mjs';
 /** TEST ONLY served next-stop context. Synthetic suppliers; no booking, GPS or receiving-app claim. */
 import assert from 'node:assert/strict';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
@@ -8,7 +8,7 @@ import {startTripMealFixture,dates,origin,destination} from './fixtures/trip-mea
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright');
 const output=path.resolve(process.env.QA_OUTPUT_DIR??'work/qa-next-stop-context');
 await mkdir(output,{recursive:true});
-const files=['public/app.js','public/index.html','public/navigation-stop-context.mjs','public/navigation-journey-ui.mjs','public/navigation-journey.css','public/navigation-progress.mjs','public/trip-timeline.mjs','public/trip-timeline-ui.mjs','public/trip-stops-ui.mjs','public/route-drafts.mjs','public/sw.js','public/shell-manifest.json','scripts/fixtures/trip-meal-preparation-e2e.mjs','scripts/next-stop-context-browser-check.mjs'];
+const files=['scripts/browser-navigation.mjs','public/app.js','public/index.html','public/navigation-stop-context.mjs','public/navigation-journey-ui.mjs','public/navigation-journey.css','public/navigation-progress.mjs','public/trip-timeline.mjs','public/trip-timeline-ui.mjs','public/trip-stops-ui.mjs','public/route-drafts.mjs','public/sw.js','public/shell-manifest.json','scripts/fixtures/trip-meal-preparation-e2e.mjs','scripts/next-stop-context-browser-check.mjs'];
 const hashes=async()=>Object.fromEntries(await Promise.all(files.map(async file=>[file,createHash('sha256').update(await readFile(file)).digest('hex')])));
 const sourceHashes=await hashes(),fixture=await startTripMealFixture();
 const browser=await chromium.launch({headless:true});
@@ -23,7 +23,7 @@ await context.exposeBinding('testOnlyNextStopGps',()=>gps++);
 await context.addInitScript(()=>Object.defineProperty(navigator,'geolocation',{configurable:true,value:{getCurrentPosition(){window['testOnlyNextStopGps']();},watchPosition(){window['testOnlyNextStopGps']();return 1;},clearWatch(){}}}));
 const source=page.locator('#trip-source-dialog'),timeline=page.locator('#trip-timeline'),panel=page.locator('#navigation-links');
 const key='miloroute.road-drafts.v1';
-async function visibleStage(value){if(await page.locator('body').getAttribute('data-trip-interface')==='easy')await showTripStage(page,value);}
+async function visibleStage(value){if(await page.locator('body').getAttribute('data-trip-interface')==='easy'){if(value==='choose')await showStopTools(page);else await showTripStage(page,value);}}
 const counts=()=>Object.fromEntries(['roads','restaurants','hotels','fuel','charging','evQuotes','comparisons'].map(name=>[name,fixture.calls[name].length]));
 async function choose(which,point){await page.fill(`#location-${which}`,point.label);await page.click(`[data-lookup-point="${which}"]`);await page.locator(`#${which}-matches .location-match`).first().click();}
 async function expand(){if(await page.locator('#sheet-toggle').getAttribute('aria-expanded')!=='true')await page.click('#sheet-toggle');}
@@ -32,11 +32,9 @@ async function close(){if(await page.locator('#navigation-dialog').evaluate(node
 async function save(){await visibleStage('ready');await page.click('#save-road');await page.fill('#trip-name','TEST ONLY next-stop context');await page.locator('#save-form button[type="submit"]').click();await page.locator('#save-dialog').waitFor({state:'hidden'});return page.evaluate(k=>JSON.parse(localStorage.getItem(k))[0],key);}
 async function fresh(){
  await context.setOffline(false);fixture.state.hours=7;
- await page.goto(fixture.base);await page.locator('#traveller-profile-button svg').waitFor();
+ await page.goto(fixture.base);await page.locator('#traveller-profile-button svg').waitFor({state:'attached'});
  if(await page.locator('html').getAttribute('lang')!=='en')await page.click('#language-switch');
- await page.click('#guided-trip-date');await page.fill('#departure-date',dates.departure);await page.locator('#trip-preferences > summary').click();
- await page.fill('#guided-trip-time','10:30');await page.locator('#guided-trip-zone').selectOption('Europe/Paris');
- await choose('origin',origin);await choose('destination',destination);await page.click('.plan-submit');
+ await choose('origin',origin);await choose('destination',destination);await page.click('.plan-submit');await answerTripQuestions(page,{date:dates.departure,time:'10:30',vehicle:'petrol'});await page.click('#question-find-stops');
  await source.locator('[data-source-fix]').waitFor();assert.equal(await source.locator('[data-source-generate]').isHidden(),true);assert.equal(await source.locator('[data-source-generate]').isDisabled(),true);await source.locator('[data-source-field="energy"]').uncheck();
  if(await source.locator('[data-source-field="nationality"]').count())await source.locator('[data-source-field="nationality"]').selectOption('FR');
  for(const field of await source.locator('[data-source-field^="night-"]').all())await field.fill('08:00');
@@ -44,7 +42,7 @@ async function fresh(){
  for(const field of await source.locator('[data-source-field^="rest-"]').all())await field.fill('480');
  for(const [kind,value]of Object.entries({outbound:'10',return:'10',restStartTime:'21:00',lunchTime:'12:40',dinnerTime:'19:00'}))for(const field of await source.locator(`[data-source-field^="dining-${kind}-"]`).all())await field.fill(value);
  await source.locator('[data-source-generate]').click();const card=source.locator('[data-easy-draft]').first();await card.waitFor({timeout:30000});
- await card.locator('[data-easy-review]').check();await card.locator('[data-easy-apply]').click();await timeline.locator('[data-timeline-stop]').first().waitFor();
+ await card.locator('[data-easy-review]').check();await card.locator('[data-easy-apply]').click();await showTripStage(page,'ready');await timeline.locator('[data-timeline-stop]').first().waitFor();
  const initial=await save(),stayIndex=initial.snapshot.stops.findIndex(stop=>stop.kind==='stay');assert.ok(stayIndex>=0);if(stayIndex){await open();for(let i=0;i<stayIndex;i++){await panel.locator('[data-next-reached]').click();await panel.locator('[data-next-confirm]').click();}await close();}return save();
 }
 async function banner(){await page.evaluate(()=>{if(document.querySelector('[data-next-stop-test-banner]'))return;const node=document.createElement('div');node.dataset.nextStopTestBanner='';node.textContent='TEST ONLY · synthetic trip · no GPS or booking';node.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99999;background:#fff3d9;color:#593c18;font:11px system-ui;padding:4px;text-align:center;pointer-events:none';document.body.append(node);});}

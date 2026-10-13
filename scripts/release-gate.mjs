@@ -73,7 +73,7 @@ try{
   await preflight();const before=await sources();receipt.sourceHashes=before;
   receipt.deployment={sourceHashes:Object.fromEntries(Object.entries(before).filter(([file])=>file.startsWith('deployment/'))),containerVerified:false,hostedVerified:false};
   const testFiles=Object.keys(before).filter(file=>/^tests\/[^/]+\.test\.mjs$/.test(file));assert.ok(testFiles.length>0);
-  await command('node-tests',['--test',...testFiles]);receipt.nodeTests=verifyNodeSummary(await readFile(path.join(output,'node-tests.log'),'utf8'));
+  await command('node-tests',['--test','--test-concurrency=1',...testFiles]);receipt.nodeTests=verifyNodeSummary(await readFile(path.join(output,'node-tests.log'),'utf8'));
   await command('lint',['scripts/check.mjs']);
   if(mode==='full')await command('typecheck',['scripts/typecheck.mjs']);
   await buildAndServe(before);

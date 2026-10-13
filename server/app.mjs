@@ -66,8 +66,8 @@ async function loadPlaces(routeId) {
 }
 
 export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider = createFuelProvider(), placesProvider = loadPlaces, geographyProvider = /** @type {{geocode:(value:any,options?:any)=>Promise<any>, route:(value:any,options?:any)=>Promise<any>, reverse?:(value:any,options?:any)=>Promise<any>, capabilities?:()=>any}|null} */ (null), chargingProvider = createChargingProvider(), env = process.env, now = () => Date.now(), apiLimit = env.NODE_ENV === 'production' ? 60 : 240, liveServices = /** @type {ReturnType<typeof createLiveTripServices>|null} */ (null),vehicleCatalog=createEvVehicleCatalog({env,now}),httpDeadlineMs=28000,planningDeadlineMs=90000 } = {}) {
-  const motorwayAreas = createMotorwayAreasProvider({env,now});
   liveServices ??= createLiveTripServices({env,now,vehicleCatalog});
+  const motorwayAreas = createMotorwayAreasProvider({env,now,budget:liveServices.budget});
   geographyProvider ??= createGeographyProvider({env,now,budget:liveServices.budget});
   const operations=createPlanningOperations({now,timeoutMs:planningDeadlineMs});
   const planningPaths=new Set(['/api/hotels/search','/api/fuel-corridor','/api/charging-corridor','/api/meal-corridor/search','/api/meal-corridor/batch','/api/meal-corridor/admit','/api/route','/api/fuel-purchase-plan','/api/ev/arrival-preview','/api/ev/session-estimates','/api/itinerary-comparison','/api/planning-reviews/register','/api/planning-reviews/prepare']);
@@ -190,7 +190,7 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
         if(req.method!=='GET'||url.search)return fail(res,400,'INVALID_PROVIDER_REQUEST','Use GET without parameters for provider capabilities.');
         if(readinessPending){res.setHeader('Retry-After','1');return json(res,503,{status:'busy',productionReady:false,fullProductReady:false,upstreamHealth:'not-probed'});}
         readinessPending=true;
-        try{const budget=await publicBudget();checkRequest(options);return json(res,200,{...liveServices.capabilities(),googleVenues:googleVenues.capabilities(),routing:geographyProvider.capabilities?.(),budget,productionReady:false});}
+        try{const budget=await publicBudget();checkRequest(options);return json(res,200,{...liveServices.capabilities(),motorwayAreas:motorwayAreas.capabilities(),googleVenues:googleVenues.capabilities(),routing:geographyProvider.capabilities?.(),budget,productionReady:false});}
         finally{readinessPending=false;}
       }
       if(url.pathname==='/api/ev/vehicles') {

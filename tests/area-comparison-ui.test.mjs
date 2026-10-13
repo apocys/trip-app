@@ -32,7 +32,7 @@ class ContainerStub extends NodeStub {
  id='test-areas';nodes=new Map();headingsFocused=[];scrolls=[];scrollTop=100;closestSelector='';closest(selector){this.closestSelector=selector;return this;}getBoundingClientRect(){return {top:50};}scrollTo(options){this.scrolls.push(options);}
  contains(node){return [...this.nodes.values()].includes(node);}
  querySelectorAll(selector){return [...this.nodes.values()].filter(node=>selector==='[data-stay-focus]'?node.hasAttribute('data-stay-focus'):false);}
- set innerHTML(value){this.html=value;this.nodes.clear();for(const tag of value.match(/<(?:input|select|details|div|h4)\b[^>]*>/g)??[]){const heading=/data-area-result-heading="([^"]+)"/.exec(tag)?.[1];if(heading){const node=new NodeStub();node.focus=options=>this.headingsFocused.push({id:heading,options});node.getBoundingClientRect=()=>({top:800});this.nodes.set(`[data-area-result-heading="${heading}"]`,node);continue;}const meal=/data-area-meal-minutes="([^"]+)"/.exec(tag)?.[1];if(meal){const node=new InputStub();node.dataset.areaMealMinutes=meal;node.value=/value="([^"]*)"/.exec(tag)?.[1]??'';node.setAttribute('data-stay-focus',`meal-${meal}`);this.nodes.set(`[data-area-meal-minutes="${meal}"]`,node);continue;}const key=/\b(data-stay-(?:query|limit|insertion|panel|status))\b/.exec(tag)?.[1];if(!key)continue;const node=tag.startsWith('<input')?new InputStub():tag.startsWith('<select')?new SelectStub():new NodeStub();node.value=/value="([^"]*)"/.exec(tag)?.[1]??'0';node.open=/\sopen(?:\s|>)/.test(tag);this.nodes.set(`[${key}]`,node);}}
+ set innerHTML(value){this.html=value;this.nodes.clear();for(const tag of value.match(/<select\b[^>]*>[\s\S]*?<\/select>|<(?:input|details|div|h4)\b[^>]*>/g)??[]){const heading=/data-area-result-heading="([^"]+)"/.exec(tag)?.[1];if(heading){const node=new NodeStub();node.focus=options=>this.headingsFocused.push({id:heading,options});node.getBoundingClientRect=()=>({top:800});this.nodes.set(`[data-area-result-heading="${heading}"]`,node);continue;}const meal=/data-area-meal-minutes="([^"]+)"/.exec(tag)?.[1];if(meal){const node=new InputStub();node.dataset.areaMealMinutes=meal;node.value=/value="([^"]*)"/.exec(tag)?.[1]??'';node.setAttribute('data-stay-focus',`meal-${meal}`);this.nodes.set(`[data-area-meal-minutes="${meal}"]`,node);continue;}const key=/\b(data-stay-(?:query|limit|insertion|panel|status))\b/.exec(tag)?.[1];if(!key)continue;const node=tag.startsWith('<input')?new InputStub():tag.startsWith('<select')?new SelectStub():new NodeStub();node.value=tag.startsWith('<select')?(/<option value="([^"]*)" selected/.exec(tag)?.[1]??'0'):(/value="([^"]*)"/.exec(tag)?.[1]??'0');node.open=/\sopen(?:\s|>)/.test(tag);this.nodes.set(`[${key}]`,node);}}
  get innerHTML(){return this.html;}querySelector(selector){return this.nodes.get(selector)??null;}
 }
 const settle=async()=>{for(let n=0;n<12;n++)await Promise.resolve();};
@@ -105,4 +105,28 @@ test('timed intent does not attach to a different label at the same coordinates'
 });
 test('edited civic query removes pending timed intent before a new lookup',async context=>{
  const h=harness(context);h.controller.prepareBreak({address:place.label,timedMeal});const input=h.container.querySelector('[data-stay-query]');input.value='Different restaurant address';input.setAttribute('data-stay-query','');h.container.emit('input',input);h.setGeocodes([place]);await h.submit('search');h.click('stayMatch','0');h.acknowledge();await h.submit('compare');h.click('stayAdd',h.selectedId());assert.deepEqual(h.added[0].position,{index:0});
+});
+
+function addRoadPause(h){
+ const pause={id:'earlier-pause',point:point('Earlier pause',[3.5,47.8]),kind:'break',reservation:'planned',checkin:null,checkout:null,phone:null,sourceUrl:null,party:null};
+ h.road.stops=[pause];h.road.result.waypoints=[pause.point];
+ return {quoteToken:h.road.result.quoteToken,routeId:h.road.selectedRouteId,insertionAfterStop:1};
+}
+test('road-bound break choice replaces the previous comparison position with its searched leg',async context=>{
+ const h=harness(context),comparisonContext=addRoadPause(h);
+ await selectPrepared(h,{...candidate,comparisonContext});
+ assert.equal(h.container.querySelector('[data-stay-insertion]').value,'1');
+ await h.submit('compare');assert.equal(JSON.parse(h.calls[0].options.body).insertionAfterStop,1);
+ h.click('stayAdd',h.selectedId());assert.equal(h.added[0].position.index,1);
+ h.controller.prepareBreak({...candidate,comparisonContext:{...comparisonContext,insertionAfterStop:0}});
+ assert.equal(h.container.querySelector('[data-stay-insertion]').value,'0');
+});
+test('break preparation rejects stale, offline, changed-route and out-of-range insertion context',context=>{
+ const h=harness(context),comparisonContext=addRoadPause(h);
+ for(const change of [{quoteToken:'x'.repeat(32)},{routeId:'another-road'},{insertionAfterStop:-1},{insertionAfterStop:2},{insertionAfterStop:0.5}]){
+  assert.equal(h.controller.prepareBreak({...candidate,comparisonContext:{...comparisonContext,...change}}),false);
+ }
+ h.online.onLine=false;assert.equal(h.controller.prepareBreak({...candidate,comparisonContext}),false);
+ h.online.onLine=true;context.mock.timers.tick(10001);assert.equal(h.controller.prepareBreak({...candidate,comparisonContext}),false);
+ assert.equal(h.calls.length,0);assert.equal(h.added.length,0);
 });

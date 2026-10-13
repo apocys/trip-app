@@ -1,5 +1,7 @@
 # Live motorway planning pilot — 6 October 2026
 
+**Historical pilot.** The [13 October review](FRIDAY-RELEASE-REVIEW-2026-10-13.md) adds opt-in production admission through the persistent restaurant ledger and correct later-leg insertion. The development-only statements below describe this pilot's original source. Production source approval, real hosted results and phone acceptance remain open; see [current configuration](PRODUCTION.md).
+
 Follow-up: [Simpler screens, visible quality, departure energy and personal favourites](UX-SIMPLICITY-ROADMAP-2026-10-06.md). The pilot offered multiple mapped candidates based on reported dietary fit and driving context; it did **not** select a highest Google-rated area. The follow-up adds acceptance work, not new delivered capabilities.
 
 This pilot exercises planning through Miloroute's own interface and actual provider adapters. Precise addresses, road alternatives, motorway discovery, reported diesel prices, reviewed stops, saving and navigation links belong to the app workflow. Outside official-source research can compare a result; it must not supply a hidden, manually assembled itinerary presented as the app's recommendation.

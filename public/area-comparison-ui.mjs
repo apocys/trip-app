@@ -10,7 +10,7 @@ export function areaCandidate(value){
 /** Reuse the bounded road comparison controller with separate break semantics. */
 export function createAreaComparison({container,getLanguage,getSnapshot,onAddBreak,onFeedback=message=>{}}){
  const comparison=createStayComparison({container,getLanguage,getSnapshot,onAddStay:onAddBreak,onFeedback,kind:'break'});
- return {prepareBreak:value=>comparison.prepareStay({name:value?.name,query:value?.query,address:value?.address,point:value?.point,phone:value?.phone,sourceUrl:value?.sourceUrl,listedDirection:value?.listedDirection,mealIntent:normalizeBreakMealIntent(value?.mealIntent),timedMeal:timedIntent(value?.timedMeal)}),render:comparison.render,sync:comparison.sync,destroy:comparison.destroy};
+ return {prepareBreak:value=>comparison.prepareStay({comparisonContext:value?.comparisonContext,name:value?.name,query:value?.query,address:value?.address,point:value?.point,phone:value?.phone,sourceUrl:value?.sourceUrl,listedDirection:value?.listedDirection,mealIntent:normalizeBreakMealIntent(value?.mealIntent),timedMeal:timedIntent(value?.timedMeal)}),render:comparison.render,sync:comparison.sync,destroy:comparison.destroy};
 }
 
 function timedIntent(value){try{return normalizeMealIntent(value);}catch{return null;}}

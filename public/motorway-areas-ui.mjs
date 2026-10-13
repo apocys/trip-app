@@ -43,7 +43,7 @@ export function createMotorwayAreasSearch({container,getLanguage,getSnapshot,get
   if(destroyed||globalThis.navigator?.onLine===false)return null;
   const snapshot=getSnapshot();if(!freshMemoryRoad(snapshot,snapshot?.stops??[]))return null;
   const route=snapshot.result.routes.find(item=>item.id===snapshot.selectedRouteId),position=roadPositionAtLegTime(route,{legIndex,elapsedSeconds:minutes*60});if(!position)return null;
-  return {coordinates:position.coordinates,identity:JSON.stringify([snapshot.result.quoteToken,snapshot.selectedRouteId,snapshot.origin,snapshot.destination,snapshot.stops,legIndex,minutes,getFoodPreferences(),preference]),expiry:Math.min(Date.parse(snapshot.result.quoteExpiresAt),Date.parse(snapshot.result.fetchedAt)+900000)};
+  return {comparisonContext:{quoteToken:snapshot.result.quoteToken,routeId:snapshot.selectedRouteId,insertionAfterStop:legIndex},coordinates:position.coordinates,identity:JSON.stringify([snapshot.result.quoteToken,snapshot.selectedRouteId,snapshot.origin,snapshot.destination,snapshot.stops,legIndex,minutes,getFoodPreferences(),preference]),expiry:Math.min(Date.parse(snapshot.result.quoteExpiresAt),Date.parse(snapshot.result.fetchedAt)+900000)};
  }
  function clear(message=''){generation++;controller?.abort();controller=null;result=null;captured=null;status=message;showAll=false;clearTimeout(expiryTimer);}
  const valid=()=>Boolean(result&&captured&&context()?.identity===captured.identity&&replyValid(result,Date.now()));
@@ -91,8 +91,9 @@ export function createMotorwayAreasSearch({container,getLanguage,getSnapshot,get
   if(!button.dataset.motorwayChoose)return;
   if(!valid()){clear('expired');render();return;}
   const item=result.candidates.find(candidate=>candidate.id===button.dataset.motorwayChoose);if(!item||(getSnapshot()?.stops?.length??0)>=8)return;
+  const comparisonContext={...captured.comparisonContext};
   open=false;render();
-  onChoose({name:item.name,point:{label:item.name,coordinates:item.coordinates.slice()},phone:item.phone,sourceUrl:item.sourceUrl,listedDirection:null});
+  onChoose({comparisonContext,name:item.name,point:{label:item.name,coordinates:item.coordinates.slice()},phone:item.phone,sourceUrl:item.sourceUrl,listedDirection:null});
  }
  function onChange(event){const target=event.target;if(!(target instanceof HTMLSelectElement))return;if(target.hasAttribute('data-motorway-time'))minutes=Number(target.value);else if(target.hasAttribute('data-motorway-leg'))legIndex=Number(target.value);else return;clear();render();}
  function onToggle(event){if(event.target instanceof HTMLDetailsElement&&event.target.hasAttribute('data-motorway-panel'))open=event.target.open;}

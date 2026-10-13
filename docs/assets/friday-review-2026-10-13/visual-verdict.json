@@ -1,0 +1,23 @@
+{
+  "score": 90,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Entry correction now describes the visible address-search controls.",
+    "Completed state says Completed/Termin\u00e9, retains estimate disclosure, and follows declared progress and Undo.",
+    "Earlier shared44px, completion8px gap and transient language corrections remain verified."
+  ],
+  "suggestions": [
+    "Complete authentic source, signed-device and uncoached acceptance before assigning an overall production score."
+  ],
+  "reasoning": "Final synthetic captures resolve the independent visual reviewer's actionable copy mismatches without adding screens or controls. This is a scoped internal visual judgement; screenshots do not certify accessibility or production.",
+  "threshold": 90,
+  "passed": true,
+  "next_actions": [
+    "Freeze and run full gate",
+    "Complete manual release gates"
+  ],
+  "scope": "Synthetic served-browser visual review only",
+  "source_report": "work/friday-review/final-jit-accepted/report.json",
+  "shell": "e2d9e90bfcb97133974a6fd054bf8f8d44727ff399fa3c6ff804ae38f83bceda"
+}

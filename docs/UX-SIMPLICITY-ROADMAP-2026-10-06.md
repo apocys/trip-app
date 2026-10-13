@@ -1,5 +1,7 @@
 # Simpler trips, better stops — 6 October 2026
 
+**Current Friday review — 13 October 2026:** [Ordered findings, repairs, 9/10 release bar and 16 October go/no-go](FRIDAY-RELEASE-REVIEW-2026-10-13.md). Runtime recovery and simplification are under current-source verification. Authentic production motorway discovery, provider acceptance, signed phone and hosting evidence remain open. Earlier dated checkpoints below apply only to their recorded source hashes.
+
 ## Decision and current evidence
 
 Keep Miloroute focused on choosing comfortable, affordable stops and handing driving to Google Maps, Waze or the supported Organic Maps handoff. The experience is the right differentiator. The interface currently asks travellers to understand too much of the planning machinery.

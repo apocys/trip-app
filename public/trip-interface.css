@@ -27,5 +27,3 @@ body[data-planning-mode="precise"][data-route-ready="true"][data-view="planner"]
 .guided-trip-vehicle[hidden]{display:none}.guided-trip-vehicle .icon{width:17px;height:17px;flex-shrink:0}.guided-trip-vehicle .icon:last-child{margin-left:auto}
 .guided-trip-controls:has(.guided-trip-vehicle:not([hidden])) .guided-trip-date{grid-column:1;gap:6px;padding:7px 8px;font-size:12px}
 .guided-trip-controls:has(.guided-trip-vehicle:not([hidden])) .guided-trip-vehicle{grid-column:2;grid-row:1;gap:6px;padding:7px 8px;font-size:12px}
-
-@media(max-width:800px){body[data-planning-mode="precise"][data-trip-interface="easy"] .journey-panel .plan-submit{min-height:44px}}

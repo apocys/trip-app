@@ -55,3 +55,14 @@ test('malformed coordinates, source links, dates and overstated ratings are reje
  for(const change of [value=>{value.candidates[0].coordinates=[181,48];},value=>{value.candidates[0].sourceUrl='javascript:alert(1)';},value=>{value.source.url='https://example.com/copyright';},value=>{value.fetchedAt='2026-02-30T09:00:00.000Z';},value=>{value.candidates[0].rating=4.9;}]){const value=reply();change(value);h.setReply(value);await h.find();assert.match(h.container.innerHTML,/source could not respond/);assert.doesNotMatch(h.container.innerHTML,/data-motorway-choose=/);}
  assert.equal(h.chosen.length,0);
 });
+
+test('later-leg motorway choice carries the fresh road identity and insertion position',async context=>{
+ const h=harness(context),route=h.snapshot.result.routes[0],middle={label:'TEST ONLY earlier pause',coordinates:[2.5,48]},end=h.snapshot.destination.coordinates;
+ h.snapshot.stops=[{id:'pause',point:middle,kind:'break',reservation:'planned',checkin:null,checkout:null,phone:null,sourceUrl:null,party:null}];h.snapshot.result.waypoints=[middle];
+ route.distanceMeters=200000;route.durationSeconds=43200;route.legs=[{distanceMeters:100000,durationSeconds:21600},{distanceMeters:100000,durationSeconds:21600}];route.geometry.coordinates=[h.snapshot.origin.coordinates,middle.coordinates,end];
+ route.guidance.steps=route.legs.flatMap((leg,legIndex)=>{const a=route.geometry.coordinates[legIndex],b=route.geometry.coordinates[legIndex+1];return [{...leg,legIndex,stepIndex:0,geometry:{type:'LineString',coordinates:[a,b]},maneuver:{type:'depart'}},{distanceMeters:0,durationSeconds:0,legIndex,stepIndex:1,geometry:{type:'LineString',coordinates:[b,b]},maneuver:{type:'arrive'}}];});
+ h.ui.sync();const selector=new Select('select',{'data-motorway-leg':''});selector.value='1';h.container.emit('change',selector);
+ await h.find();assert.equal(h.requests.length,1);h.click('data-motorway-choose','osm-node-1');
+ assert.deepEqual(h.chosen[0].comparisonContext,{quoteToken:h.snapshot.result.quoteToken,routeId:route.id,insertionAfterStop:1});
+ h.snapshot.selectedRouteId='changed-road';h.click('data-motorway-choose','osm-node-1');assert.equal(h.chosen.length,1);
+});
