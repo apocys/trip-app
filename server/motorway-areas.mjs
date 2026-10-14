@@ -35,6 +35,13 @@ function phone(value) {
   const text = clean(value, 80).replace(/[\s().-]/g, '');
   return /^\+[1-9]\d{7,14}$/.test(text) ? text : null;
 }
+function reportedAddress(tags) {
+  const full = clean(tags['addr:full'], 500);
+  if (full) return full;
+  const street = [clean(tags['addr:housenumber'], 30), clean(tags['addr:street'], 120)].filter(Boolean).join(' ');
+  const locality = [clean(tags['addr:postcode'], 30), clean(tags['addr:city'], 80)].filter(Boolean).join(' ');
+  return [street, locality].filter(Boolean).join(', ') || null;
+}
 const diet = value => ['yes', 'only', 'no'].includes(value) ? value : null;
 function place(element, request, area) {
   const tags = element?.tags, type = element?.type, id = element?.id;
@@ -44,7 +51,7 @@ function place(element, request, area) {
   if (!name || !(area ? ['services', 'rest_area'] : ['restaurant', 'fast_food', 'cafe']).includes(kind) || !validCoordinates(coordinates)) return null;
   const meters = distance(request.coordinates, coordinates);
   if (area && meters > request.radiusMeters) return null;
-  return { id: `osm-${type}-${id}`, name, kind, coordinates, pointBasis: type === 'node' ? 'mapped-node' : 'geometry-center',
+  return { id: `osm-${type}-${id}`, name, address: reportedAddress(tags), kind, coordinates, pointBasis: type === 'node' ? 'mapped-node' : 'geometry-center',
     sourceUrl: `https://www.openstreetmap.org/${type}/${id}`, distanceMeters: Math.round(meters),
     phone: phone(tags['contact:phone']) ?? phone(tags.phone), website: website(tags['contact:website']) ?? website(tags.website), openingHours: clean(tags.opening_hours) || null,
     reportedDiet: { vegetarian: diet(tags['diet:vegetarian']), vegan: diet(tags['diet:vegan']) }, dietaryEvidence: 'reported-osm-tags', dietarySuitability: 'unknown',

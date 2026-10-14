@@ -7,7 +7,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const PUBLIC=path.resolve(fileURLToPath(new URL('../public',import.meta.url))),MAX_BYTES=256*1024,MAX_PENDING=1000,TTL=120000,MAX_REVIEW_AGE=365*86400000;
-const kinds={'hotel-directory':'hotel','hotel-liteapi':'hotel','restaurant-osm':'restaurant','charging-irve':'charging'};
+const kinds={'hotel-directory':'hotel','hotel-liteapi':'hotel','restaurant-osm':'restaurant','charging-irve':'charging','motorway-osm':'motorway'};
 const exact=(value,keys)=>value&&typeof value==='object'&&!Array.isArray(value)&&[Object.prototype,null].includes(Object.getPrototypeOf(value))&&Reflect.ownKeys(value).length===keys.length&&Reflect.ownKeys(value).every(key=>typeof key==='string'&&keys.includes(key));
 const inside=(filename,directory)=>filename===directory||filename.startsWith(directory+path.sep);
 const insidePublic=filename=>inside(filename,PUBLIC);

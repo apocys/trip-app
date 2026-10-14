@@ -27,12 +27,12 @@ function harness(context){
  context.mock.timers.enable({apis:['Date','setTimeout'],now:START});
  const values={document:{activeElement:null},navigator:{onLine:true},HTMLElement:Node,Element:Node,HTMLSelectElement:Select,HTMLDetailsElement:Node},saved=new Map([...Object.keys(values),'fetch'].map(name=>[name,Object.getOwnPropertyDescriptor(globalThis,name)]));
  for(const [name,value]of Object.entries(values))Object.defineProperty(globalThis,name,{configurable:true,writable:true,value});
- const snapshot=road(),container=new Node(),requests=[],chosen=[];let food=[],response=reply(),held=null;
+ const snapshot=road(),container=new Node(),requests=[],chosen=[];let food=[],response=reply(),held=null,invalidated=()=>{};
  Object.defineProperty(globalThis,'fetch',{configurable:true,writable:true,value:async(path,options)=>{requests.push({path,options});return held?await held:{ok:true,json:async()=>structuredClone(response)};}});
- const ui=createMotorwayAreasSearch({container,getLanguage:()=> 'en',getSnapshot:()=>snapshot,getContinuousMinutes:()=>150,getFoodPreferences:()=>food,onChoose:value=>chosen.push(value)});ui.sync();
+ const ui=createMotorwayAreasSearch({container,getLanguage:()=> 'en',getSnapshot:()=>snapshot,getContinuousMinutes:()=>150,getFoodPreferences:()=>food,onChoose:value=>chosen.push(value),onReviewInvalidated:()=>invalidated()});ui.sync();
  context.after(()=>{ui.destroy();for(const [name,descriptor]of saved)if(descriptor)Object.defineProperty(globalThis,name,descriptor);else delete globalThis[name];});
  const click=(attribute,value='')=>container.emit('click',new Node('button',{[attribute]:value}));
- return {ui,container,snapshot,requests,chosen,click,setFood:value=>{food=value;},setReply:value=>{response=value;},setHeld:value=>{held=value;},find:async()=>{click('data-motorway-find');await new Promise(resolve=>setImmediate(resolve));}};
+ return {ui,container,snapshot,requests,chosen,click,setInvalidated:value=>{invalidated=value;},setFood:value=>{food=value;},setReply:value=>{response=value;},setHeld:value=>{held=value;},find:async()=>{click('data-motorway-find');await new Promise(resolve=>setImmediate(resolve));}};
 }
 test('an explicit search uses step timing and choice forwards an unverified area for road comparison',async context=>{
  const h=harness(context);assert.equal(h.requests.length,0);await h.find();assert.equal(h.requests.length,1);assert.equal(h.requests[0].path,'/api/motorway-areas');
@@ -65,4 +65,43 @@ test('later-leg motorway choice carries the fresh road identity and insertion po
  await h.find();assert.equal(h.requests.length,1);h.click('data-motorway-choose','osm-node-1');
  assert.deepEqual(h.chosen[0].comparisonContext,{quoteToken:h.snapshot.result.quoteToken,routeId:route.id,insertionAfterStop:1});
  h.snapshot.selectedRouteId='changed-road';h.click('data-motorway-choose','osm-node-1');assert.equal(h.chosen.length,1);
+});
+
+
+test('reported area and food addresses enable exact views with fresh-source binding and search fallback',async context=>{
+ const h=harness(context),value=reply(),area=value.candidates[0];area.address='12 TEST ONLY road';
+ area.nearbyFood=[{...area,id:'osm-node-2',name:'TEST ONLY cafe',kind:'cafe',address:'14 TEST ONLY road',sourceUrl:'https://www.openstreetmap.org/node/2',proximityOnly:true,distanceToAreaMeters:20}];
+ h.setReply(value);await h.find();
+ assert.match(h.container.innerHTML,/data-google-venue=/);assert.match(h.container.innerHTML,/motorway-osm/);assert.match(h.container.innerHTML,/restaurant-osm/);
+ const descriptor={namespace:'motorway-osm',id:area.id,name:area.name,address:area.address,coordinates:area.coordinates};
+ assert.equal(h.ui.acceptsGoogleVenue(descriptor),true);
+ assert.equal(h.ui.acceptsGoogleVenue({...descriptor,address:'Guessed address'}),false);
+ h.snapshot.selectedRouteId='changed-road';assert.equal(h.ui.acceptsGoogleVenue(descriptor),false);
+ h.ui.sync();assert.doesNotMatch(h.container.innerHTML,/data-google-venue=/);
+});
+test('missing source address retains external search without an exact view',async context=>{
+ const h=harness(context);await h.find();assert.doesNotMatch(h.container.innerHTML,/data-google-venue=/);assert.match(h.container.innerHTML,/google.com/);
+});
+
+
+test('conflicting nearby food identities cannot offer an exact view and cancellation revokes accepted identity',async context=>{
+ const h=harness(context),value=reply(),area=value.candidates[0];area.address='12 TEST ONLY road';
+ const food={...area,id:'osm-node-2',name:'TEST ONLY cafe',kind:'cafe',address:'14 TEST ONLY road',sourceUrl:'https://www.openstreetmap.org/node/2',proximityOnly:true,distanceToAreaMeters:20};
+ area.nearbyFood=[food,{...food,address:'Conflicting TEST ONLY address'}];h.setReply(value);await h.find();
+ assert.doesNotMatch(h.container.innerHTML,/restaurant-osm/);
+ assert.equal(h.ui.acceptsGoogleVenue({namespace:'restaurant-osm',id:food.id,name:food.name,address:food.address,coordinates:food.coordinates}),false);
+ const descriptor={namespace:'motorway-osm',id:area.id,name:area.name,address:area.address,coordinates:area.coordinates};
+ assert.equal(h.ui.acceptsGoogleVenue(descriptor),true);h.ui.cancel();assert.equal(h.ui.acceptsGoogleVenue(descriptor),false);
+});
+test('expiry revokes a motorway exact view even before a redraw',async context=>{
+ const h=harness(context),value=reply(),area=value.candidates[0];area.address='12 TEST ONLY road';h.setReply(value);await h.find();
+ const descriptor={namespace:'motorway-osm',id:area.id,name:area.name,address:area.address,coordinates:area.coordinates};
+ assert.equal(h.ui.acceptsGoogleVenue(descriptor),true);context.mock.timers.tick(1001);assert.equal(h.ui.acceptsGoogleVenue(descriptor),false);assert.doesNotMatch(h.container.innerHTML,/data-google-venue=/);
+});
+
+
+test('invalidation callback observes already-revoked identity',async context=>{
+ const h=harness(context),value=reply(),area=value.candidates[0];area.address='12 TEST ONLY road';h.setReply(value);await h.find();
+ const descriptor={namespace:'motorway-osm',id:area.id,name:area.name,address:area.address,coordinates:area.coordinates};let observed=[];
+ h.setInvalidated(()=>observed.push(h.ui.acceptsGoogleVenue(descriptor)));h.ui.cancel();assert.deepEqual(observed,[false]);
 });

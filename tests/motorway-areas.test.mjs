@@ -101,3 +101,15 @@ test('cancelled request cannot publish late source data or populate its cache', 
   await new Promise(resolve => setImmediate(resolve)); clock += 2000;
   const fresh = await source.query(request); assert.equal(fresh.status, 'ready'); assert.equal(fresh.fromCache, false); assert.equal(calls, 2);
 });
+
+
+test('area and nearby food addresses contain only their own reported OSM address tags', async () => {
+  const result = await provider({fetchImpl: async () => Response.json(payload(
+    [area(1, {'addr:housenumber':'12', 'addr:street':'Rue Test', 'addr:postcode':'75000', 'addr:city':'Ville Test'})],
+    [food(2, {'addr:full':'Reported food address'}), food(3)]
+  ))}).query(request);
+  assert.equal(result.candidates[0].address, '12 Rue Test, 75000 Ville Test');
+  assert.equal(result.candidates[0].nearbyFood[0].address, 'Reported food address');
+  assert.equal(result.candidates[0].nearbyFood[1].address, null);
+  assert.equal((await provider().query(request)).candidates[0].address, null);
+});

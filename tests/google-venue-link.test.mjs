@@ -15,3 +15,8 @@ test('No venue request button for unknown point, source namespace, incomplete ad
 test('sparse descriptor coordinates padded by a named property never render a request',()=>{
  const coordinates=[,45.7];coordinates.extra=true;assert.equal(googleVenueButton({...venue,coordinates}),'');
 });
+
+test('motorway source identity supports an explicit exact view only with its reported address',()=>{
+ assert.match(googleVenueButton({...venue,namespace:'motorway-osm'}),/motorway-osm/);
+ assert.equal(googleVenueButton({...venue,namespace:'motorway-osm',address:null}),'');
+});

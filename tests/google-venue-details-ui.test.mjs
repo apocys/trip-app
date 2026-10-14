@@ -129,3 +129,22 @@ test('rating view identifies source without inventing stars and distinguishes co
  response=ready();await view.open(venue());assert.equal(state.getAttribute('data-google-rating-state'),'provider-view');assert.equal(source.hidden,false);assert.equal(source.textContent,googleVenueDetailsMessages.en.source);assert.match(state.textContent,/when available/);assert.doesNotMatch(state.textContent,/\d[.,]\d|★/);
  language='fr';view.render();assert.equal(source.textContent,googleVenueDetailsMessages.fr.source);assert.match(state.textContent,/si disponibles/);assert.equal(f.frames().length,1);
 });
+
+
+test('motorway exact view requires matching motorway response kind and remains isolated',async t=>{
+ const f=dom(t),source={...venue(),namespace:'motorway-osm'},response={...ready(),venue:{...ready().venue,kind:'motorway'}};
+ const controller=createGoogleVenueDetails({dialog:f.dialog,getLanguage:()=> 'en',request:async()=>response});t.after(()=>controller.destroy());
+ assert.equal(await controller.open(source),true);assert.equal(f.frames().length,1);
+ response.venue.kind='restaurant';assert.equal(await controller.open(source),false);assert.equal(f.frames().length,0);
+});
+
+
+test('source validity blocks initial lookup, delayed response and mounted frame via passive sync',async t=>{
+ const f=dom(t);let current=false,calls=0,signal;const pending=deferred();
+ const controller=createGoogleVenueDetails({dialog:f.dialog,getLanguage:()=> 'en',request:async(_value,options)=>{calls++;signal=options.signal;return pending.promise;}});t.after(()=>controller.destroy());
+ assert.equal(await controller.open(venue(),null,{isCurrent:()=>current}),false);assert.equal(calls,0);assert.equal(f.dialog.open,false);
+ current=true;const lookup=controller.open(venue(),null,{isCurrent:()=>current});current=false;pending.resolve(ready());assert.equal(await lookup,false);assert.equal(f.frames().length,0);assert.equal(f.dialog.open,false);
+ current=true;assert.equal(await controller.open(venue(),null,{isCurrent:()=>current}),true);current=false;controller.sync();assert.equal(f.frames().length,0);assert.equal(f.dialog.open,false);
+ current=true;const held=deferred(),second=createGoogleVenueDetails({dialog:f.dialog,getLanguage:()=> 'en',request:async(_value,options)=>{signal=options.signal;return held.promise;}});t.after(()=>second.destroy());
+ const work=second.open(venue(),null,{isCurrent:()=>current});current=false;second.sync();assert.equal(signal.aborted,true);held.resolve(ready());assert.equal(await work,false);assert.equal(f.frames().length,0);
+});

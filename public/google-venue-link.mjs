@@ -1,5 +1,5 @@
 import {icon} from './icons.mjs';
-const namespaces=new Set(['hotel-directory','hotel-liteapi','restaurant-osm','charging-irve']);
+const namespaces=new Set(['hotel-directory','hotel-liteapi','restaurant-osm','charging-irve','motorway-osm']);
 const control=/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/;
 const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /** Shared bounded source descriptor; no Google identity or rating is inferred. */

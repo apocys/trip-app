@@ -1,5 +1,6 @@
 import {showTripStage,showTripCustomization,showStopTools} from './browser-navigation.mjs';
 /** TEST ONLY: real served controllers and private registries, synthetic suppliers. */
+import {createMotorwayAreasProvider} from '../server/motorway-areas.mjs';
 import {initializeGoogleVenueAdmissions} from '../server/google-venue-admissions.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -11,11 +12,11 @@ import {startTripMealFixture,dates,party,origin,destination,evVehicleId,charging
 
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright');
 const output=path.resolve(process.env.QA_OUTPUT_DIR??'work/qa-google-venues');await mkdir(output,{recursive:true});
-const files=['scripts/browser-navigation.mjs','server/google-venue-admissions.mjs','scripts/init-google-venue-admissions.mjs','server/google-venues.mjs','server/google-venue-page.mjs','server/app.mjs','public/google-venue-link.mjs','public/easy-venue-sources.mjs','public/easy-joint-drafts.mjs','public/easy-hotel-drafts.mjs','public/charging-search.mjs','public/ev-energy.mjs','public/google-venue-details-ui.mjs','public/google-venue-details-i18n.mjs','public/google-venue-details.css','public/google-venue-frame.js','public/restaurant-cards.mjs','public/live-planner.mjs','public/index.html','public/trip-interface-ui.mjs','public/trip-interface-i18n.mjs','public/trip-interface.css','public/app.js','public/sw.js','public/easy-trip-drafts.mjs','public/trip-source-preparation-ui.mjs','public/trip-source-preparation-i18n.mjs','public/trip-source-preparation.css','public/meal-source-preparation.mjs','public/meal-road-search.mjs','public/trip-meals.mjs','public/trip-schedule.mjs','public/itinerary-comparison-ui.mjs','server/app.mjs','server/itinerary-comparison.mjs','server/meal-corridor.mjs','scripts/fixtures/trip-meal-preparation-e2e.mjs','scripts/google-venues-browser-check.mjs'];
+const files=['public/motorway-areas-ui.mjs','server/motorway-areas.mjs','scripts/browser-navigation.mjs','server/google-venue-admissions.mjs','scripts/init-google-venue-admissions.mjs','server/google-venues.mjs','server/google-venue-page.mjs','server/app.mjs','public/google-venue-link.mjs','public/easy-venue-sources.mjs','public/easy-joint-drafts.mjs','public/easy-hotel-drafts.mjs','public/charging-search.mjs','public/ev-energy.mjs','public/google-venue-details-ui.mjs','public/google-venue-details-i18n.mjs','public/google-venue-details.css','public/google-venue-frame.js','public/restaurant-cards.mjs','public/live-planner.mjs','public/index.html','public/trip-interface-ui.mjs','public/trip-interface-i18n.mjs','public/trip-interface.css','public/app.js','public/sw.js','public/easy-trip-drafts.mjs','public/trip-source-preparation-ui.mjs','public/trip-source-preparation-i18n.mjs','public/trip-source-preparation.css','public/meal-source-preparation.mjs','public/meal-road-search.mjs','public/trip-meals.mjs','public/trip-schedule.mjs','public/itinerary-comparison-ui.mjs','server/app.mjs','server/itinerary-comparison.mjs','server/meal-corridor.mjs','scripts/fixtures/trip-meal-preparation-e2e.mjs','scripts/google-venues-browser-check.mjs'];
 const hashes=async()=>Object.fromEntries(await Promise.all(files.map(async file=>[file,createHash('sha256').update(await readFile(file)).digest('hex')]))),sourceHashes=await hashes();
 const privateDir=await mkdtemp(path.join(os.tmpdir(),'test-only-google-browser-'));await chmod(privateDir,0o700);const mappingFile=path.join(privateDir,'venues.json'),browserKey='AIza'+'T'.repeat(35);await writeFile(mappingFile,JSON.stringify({version:1,venues:[]}),{mode:0o600});const admissionFile=path.join(privateDir,'google-views.json');assert.equal(await initializeGoogleVenueAdmissions(admissionFile),true);const googleEnv={TRIP_GOOGLE_VENUE_ADMISSION_FILE:admissionFile,TRIP_GOOGLE_VENUE_DAILY_LIMIT:'1000',TRIP_GOOGLE_VENUE_MONTHLY_LIMIT:'2000',TRIP_GOOGLE_VENUE_PRINCIPAL_DAILY_LIMIT:'1000',TRIP_GOOGLE_VENUES_ENABLED:'true',TRIP_GOOGLE_VENUES_APPROVED:'true',TRIP_GOOGLE_BROWSER_KEY:browserKey,TRIP_GOOGLE_VENUE_MAPPINGS_FILE:mappingFile};
 const fixture=await startTripMealFixture({googleEnv,restaurantAdapter:'batch'}),browser=await chromium.launch({headless:true}),context=await browser.newContext({viewport:{width:1440,height:1100},hasTouch:true,reducedMotion:'reduce'}),page=await context.newPage();page.setDefaultTimeout(15000);
-const generatedChecks=[],checks=[],errors=[],requests=[],assessments=[],roadReplies=[],screenshots=[],touchChecks=[],external=[];let gps=0;
+const motorwayChecks=[],generatedChecks=[],checks=[],errors=[],requests=[],assessments=[],roadReplies=[],screenshots=[],touchChecks=[],external=[];let gps=0;
 const pass=(name,evidence)=>{checks.push({name,result:'pass',evidence});console.log('PASS '+name);};
 async function visibleStage(value){if(await page.locator('body').getAttribute('data-trip-interface')==='easy')await showTripStage(page,value);}
 const counts=()=>({roads:fixture.calls.roads.length,restaurants:fixture.calls.restaurants.length,fuel:fixture.calls.fuel.length,hotels:fixture.calls.hotels.length,charging:fixture.calls.charging.length,evQuotes:fixture.calls.evQuotes.length,comparison:requests.filter(row=>row.path==='/api/itinerary-comparison').length,advanced:requests.filter(row=>['/api/itinerary-search','/api/fuel-purchases','/api/journey-trip','/api/energy-trip'].includes(row.path)).length});
@@ -108,6 +109,74 @@ async function missingGeneratedDescriptor(){
  generatedChecks.push({scope:'missing-restaurant-address',negativeFixture:'Actual batch response candidate addresses made null; original manifest, clocks, source points and private assessment unchanged.',interceptions,noGeneratedGoogleAction:true,externalSearchPreserved:true,noAutomaticPrepare:true});pass('Missing generated source address retains external search without a guessed Google identity','The actual batch response was intercepted and changed; private routes/assessment still produce drafts, with no guessed Google action or preparation.');
 }
 
+
+// TEST ONLY supplier transport: use the real motorway normalizer, never Overpass.
+async function motorwayVenueFlow(){
+ const sourceReplies=[],sourceQueries=[];
+ await page.route('**/api/motorway-areas',async route=>{
+  const input=route.request().postDataJSON();sourceQueries.push(structuredClone(input));
+  const [lon,lat]=input.coordinates,count={type:'count',tags:{nodes:'1',ways:'0',relations:'0',total:'1'}};
+  const provider=createMotorwayAreasProvider({env:{},lanes:{},fetchImpl:async()=>Response.json({elements:[
+   {type:'node',id:99001,lon,lat,tags:{highway:'services',name:'TEST ONLY motorway area','addr:full':'TEST ONLY 1 area road'}},count,
+   {type:'node',id:99002,lon:lon+.0001,lat:lat+.0001,tags:{amenity:'cafe',name:'TEST ONLY nearby cafe','addr:full':'TEST ONLY 2 cafe road'}},count
+  ]})});
+  const body=await provider.query(input);assert.equal(body.status,'ready');sourceReplies.push(structuredClone(body));await route.fulfill({status:200,json:body});
+ });
+ const prepareCount=()=>requests.filter(row=>row.path==='/api/google-venues/prepare').length;
+ const buttonFor=namespace=>page.locator(`#motorway-discovery [data-google-venue*="${namespace}"]`);
+ async function discover(){
+  await fresh();await page.locator('[data-trip-interface-mode="customize"]').click();await open('[data-motorway-panel]');
+  const before=prepareCount(),sdkBefore=sdkCalls.length;
+  await page.locator('[data-motorway-find]').click();await buttonFor('motorway-osm').waitFor({state:'attached'});
+  await open('#motorway-discovery .motorway-card > details.motorway-evidence');
+  assert.equal(await buttonFor('motorway-osm').count(),1);assert.equal(await buttonFor('restaurant-osm').count(),1);
+  assert.equal(prepareCount(),before);assert.equal(sdkCalls.length,sdkBefore);
+ }
+ async function exactSource(namespace){
+  const button=buttonFor(namespace),descriptor=await mapping(button),area=sourceReplies.at(-1).candidates[0],item=namespace==='motorway-osm'?area:area.nearbyFood[0];
+  assert.deepEqual(descriptor,{namespace,id:item.id,name:item.name,address:item.address,coordinates:item.coordinates});return {button,descriptor};
+ }
+ async function invalidateRoad(){
+  // The modal makes the parent inert; dispatch a real location-input event to
+  // reproduce an external route edit through the production invalidation path.
+  await background('#location-destination','TEST ONLY changed destination');
+  await venueDialog.waitFor({state:'hidden'});assert.equal(await venueDialog.locator('iframe').count(),0);
+  assert.equal(await page.locator('#motorway-discovery [data-google-venue]').count(),0);
+ }
+ try{
+  await discover();const before=counts(),declarationsBefore=await declarations();
+  for(const namespace of ['motorway-osm','restaurant-osm']){
+   const {button,descriptor}=await exactSource(namespace),prepares=prepareCount(),sdkBefore=sdkCalls.length;
+   // A genuine DOM click must reach app.js's document listener.
+   await button.click();const frame=await providerFrame();
+   assert.equal(prepareCount(),prepares+1);assert.deepEqual(requests.filter(row=>row.path==='/api/google-venues/prepare').at(-1).body,descriptor);
+   assert.equal(sdkCalls.length,sdkBefore+1);assert.equal(await frame.locator('gmp-place-details-place-request').getAttribute('place'),'TEST_ONLY_PLACE_ID');
+   assert.equal(await frame.locator('gmp-place-rating').count(),1);assert.equal(await frame.locator('gmp-place-attribution').count(),1);
+   assert.equal(await venueDialog.locator('[data-google-venue-name]').innerText(),descriptor.name);
+   assert.equal(await venueDialog.locator('[data-google-venue-address]').innerText(),descriptor.address);
+   assert.deepEqual(await declarations(),declarationsBefore);assert.deepEqual(counts(),before);
+   if(namespace==='motorway-osm')await dismissVenue();else{await invalidateRoad();assert.equal(sdkCalls.length,sdkBefore+1);}
+  }
+  motorwayChecks.push({source:'TEST ONLY OSM transport through real motorway provider',namespaces:['motorway-osm','restaurant-osm'],documentClickHandler:true,exactPrivateMapping:true,noAutomaticLookup:true,mountedFrameRevokedOnRouteEdit:true});
+  pass('Motorway area and nearby food use their exact source identities through the served app click handler','Real motorway normalizer, app DOM clicks, Google prepare endpoint and private mapping; intercepted TEST ONLY SDK. Route edit removes the mounted nearby-food view.');
+
+  await discover();const {button,descriptor}=await exactSource('motorway-osm'),sdkBefore=sdkCalls.length,prepares=prepareCount();
+  let release=()=>{},fetchedResolve=()=>{},finishedResolve=()=>{};
+  const held=new Promise(resolve=>{release=()=>resolve(undefined);}),fetched=new Promise(resolve=>{fetchedResolve=()=>resolve(undefined);}),finished=new Promise(resolve=>{finishedResolve=()=>resolve(undefined);});
+  await page.route('**/api/google-venues/prepare',async route=>{
+   try{const response=await route.fetch();assert.equal(response.status(),200);assert.equal((await response.json()).status,'ready');fetchedResolve();await held;await route.fulfill({response}).catch(()=>{});}finally{finishedResolve();}
+  });
+  try{
+   await button.click();await venueDialog.locator('[data-google-venue-state="loading"]').waitFor();await Promise.race([fetched,finished.then(()=>{throw new Error('TEST ONLY held Google preparation failed before ready');})]);
+   assert.equal(prepareCount(),prepares+1);assert.deepEqual(requests.filter(row=>row.path==='/api/google-venues/prepare').at(-1).body,descriptor);
+   await invalidateRoad();release();await finished;await page.waitForTimeout(150);
+   assert.equal(await venueDialog.evaluate(node=>node.open),false);assert.equal(await venueDialog.locator('iframe').count(),0);assert.equal(sdkCalls.length,sdkBefore);
+  }finally{release();await page.unroute('**/api/google-venues/prepare');}
+  motorwayChecks.push({pendingReadyResponseHeld:true,routeInputInvalidation:true,noLateFrame:true,noLateSdk:true,sourceQueries:sourceQueries.length});
+  pass('Route invalidation cancels a pending motorway Google view and rejects its late ready reply','Real exact mapping preparation held after the server response; production location-input invalidation closes the modal and no SDK starts after release.');
+ }finally{await page.unroute('**/api/motorway-areas');}
+}
+
 async function conflictingChargingDescriptor(){
  await fresh({hours:2,time:'08:00',kind:'ev'});await page.locator('[data-trip-interface-mode="customize"]').click();await page.route('**/api/charging*',async route=>{const response=await route.fetch(),body=await response.json();if(body.status==='ready'&&body.stations?.length){const conflicting=structuredClone(body.stations[0]);conflicting.name+=' conflicting operator row';conflicting.address+=' conflicting address';body.stations.push(conflicting);}await route.fulfill({response,json:body});});
  const preparations=requests.filter(row=>row.path==='/api/google-venues/prepare').length;try{await retainedEV();await enter();await generate();assert.ok(await dialog.locator('[data-easy-draft]').count()>0,await dialog.innerText());assert.equal(await dialog.locator('[data-easy-draft] [data-google-venue]').count(),0);assert.ok(await dialog.locator('[data-easy-reviews]').count()>0);assert.equal(requests.filter(row=>row.path==='/api/google-venues/prepare').length,preparations);assert.ok(fixture.calls.comparisons.at(-1).candidates.some(candidate=>candidate.journey.energy.stops.some(stop=>stop.energyOffers.length)));await cancel();}finally{await page.unroute('**/api/charging*');}
@@ -115,6 +184,7 @@ async function conflictingChargingDescriptor(){
 }
 
 try{
+ if(process.env.QA_MOTORWAY_VENUES_ONLY==='1')await motorwayVenueFlow();else{
  if(process.env.QA_EASY_VENUES_RED==='1'){await fresh();await enter();await generate();assert.ok(await dialog.locator('[data-easy-draft] [data-google-venue]').count()>0,'Generated Easy restaurant card must expose its exact source-backed Google details action');}else{
  if(process.env.QA_EASY_VENUES_ONLY!=='1'){
  await fresh();assert.equal(sdkCalls.length,0);await enter();await generate();await dialog.locator('[data-source-disclosure-summary]').click();await dialog.locator('[data-source-review="meals"]').first().click();const restaurant=page.locator('#meal-road-search [data-google-venue]').first();await restaurant.waitFor();const untouched=await declarations(),callsBefore=counts();assert.equal(sdkCalls.length,0);const descriptor=await mapping(restaurant);await restaurant.click();await venueDialog.locator('iframe').waitFor();const frame=await providerFrame();assert.equal(sdkCalls.length,1);assert.equal(await frame.locator('gmp-place-details-place-request').getAttribute('place'),'TEST_ONLY_PLACE_ID');assert.equal(await frame.locator('gmp-place-rating').count(),1);assert.equal(await frame.locator('gmp-place-attribution').count(),1);assert.equal(await frame.evaluate(()=>{try{void parent.document.body;return false;}catch{return true;}}),true);assert.equal(await page.locator('iframe').getAttribute('sandbox'),'allow-scripts allow-popups allow-popups-to-escape-sandbox');assert.deepEqual(await declarations(),untouched);assert.deepEqual(counts(),callsBefore);
@@ -138,8 +208,9 @@ try{
  googleEnv.TRIP_GOOGLE_VENUES_ENABLED='false';await charger.click();await venueDialog.locator('[data-google-venue-state="disabled"]').waitFor();assert.equal(await venueDialog.locator('iframe').count(),0);assert.equal(sdkCalls.length,chargingSdk+1);await dismissVenue();
  pass('Disabled optional provider retains usable external search','Configuration revocation yields no component or SDK request; existing station actions remain available.');
  }
- googleEnv.TRIP_GOOGLE_VENUES_ENABLED='true';await generatedVenue('restaurant');await generatedVenue('hotel');await generatedVenue('ev');await generatedRevocation('offline');await generatedRevocation('expiry');await missingGeneratedDescriptor();await conflictingChargingDescriptor();
+ googleEnv.TRIP_GOOGLE_VENUES_ENABLED='true';await generatedVenue('restaurant');await generatedVenue('hotel');await generatedVenue('ev');await generatedRevocation('offline');await generatedRevocation('expiry');await missingGeneratedDescriptor();await conflictingChargingDescriptor();await motorwayVenueFlow();
+ }
  }
  const admitted=JSON.parse(await readFile(admissionFile,'utf8'));assert.ok(admitted.dailyUsed>=sdkCalls.length);assert.equal(admitted.scope,'google-venue-view-admissions');assert.equal(JSON.stringify(admitted).includes('127.0.0.1'),false);assert.equal(JSON.stringify(admitted).includes(browserKey),false);
- assert.equal(gps,0);assert.deepEqual(errors,[]);assert.equal(fixture.calls.unexpected,0);assert.ok(!(await page.evaluate(()=>JSON.stringify(localStorage))).includes('TEST_ONLY_PLACE_ID'));const verifiedSourceHashes=await hashes();assert.deepEqual(verifiedSourceHashes,sourceHashes);await writeFile(path.join(output,'google-venues-report.json'),JSON.stringify({status:'pass',checkedAt:new Date().toISOString(),scope:'TEST ONLY actual source UI, private mappings, ephemeral serverframe and sandbox adapter. SDKintercepted, all realexternalrequests blocked; no liveGoogle/availability/booking/GPS/native/device/deployment acceptance.',checks,generatedChecks,screenshots,touchChecks,sourceHashes,verifiedSourceHashes,errors,gps,sdkCalls,viewAdmissions:{dailyUsed:admitted.dailyUsed,monthlyUsed:admitted.monthlyUsed,scope:admitted.scope,accountSpendControlled:false},counts:counts()},null,2)+'\n');console.log(`${checks.length} Google venue browser groups passed. ${output}`);
+ assert.equal(gps,0);assert.deepEqual(errors,[]);assert.equal(fixture.calls.unexpected,0);assert.ok(!(await page.evaluate(()=>JSON.stringify(localStorage))).includes('TEST_ONLY_PLACE_ID'));const verifiedSourceHashes=await hashes();assert.deepEqual(verifiedSourceHashes,sourceHashes);await writeFile(path.join(output,'google-venues-report.json'),JSON.stringify({status:'pass',checkedAt:new Date().toISOString(),scope:'TEST ONLY actual source UI, private mappings, ephemeral serverframe and sandbox adapter. SDKintercepted, all realexternalrequests blocked; no liveGoogle/availability/booking/GPS/native/device/deployment acceptance.',checks,generatedChecks,motorwayChecks,screenshots,touchChecks,sourceHashes,verifiedSourceHashes,errors,gps,sdkCalls,viewAdmissions:{dailyUsed:admitted.dailyUsed,monthlyUsed:admitted.monthlyUsed,scope:admitted.scope,accountSpendControlled:false},counts:counts()},null,2)+'\n');console.log(`${checks.length} Google venue browser groups passed. ${output}`);
 }catch(error){console.error(error);await writeFile(path.join(output,'google-venue-failure.json'),JSON.stringify({error:String(error),checks,errors,sourceHashes,requests,activeElement:await page.evaluate(()=>document.activeElement?.outerHTML),body:(await page.locator('body').innerText()).slice(-10000)},null,2)+'\n');await page.screenshot({path:path.join(output,'google-venue-failure.png'),timeout:5000}).catch(()=>{});throw error;}finally{await browser.close();await fixture.close();await rm(privateDir,{recursive:true,force:true});}
