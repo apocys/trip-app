@@ -1,12 +1,18 @@
 # Optional Google venue details
 
-Hotels, reported restaurants and charging stations can open a separate **Google details / Infos Google** sheet. This adapter is implemented and disabled by default. No Google account, key, live place match or paid SDK call was used for acceptance. Account-ready does not mean live Google content works yet.
+Hotels, reported restaurants, mapped motorway areas and charging stations can open a separate **Google details / Infos Google** sheet. This adapter is implemented and disabled by default. No Google account, key, live place match or paid SDK call was used for acceptance. Account-ready does not mean live Google content works yet.
 
 The existing source cards keep their own facts. Hotel property classification is not a Google review score. Restaurant ratings stay unknown until a permitted Google view supplies them; a station review does not establish an individual connector's occupancy, access, compatibility or tariff. Address-only directory entries keep external Google search and contact links; they do not gain guessed coordinates or a matched Google identity.
 
 Generated Easy stay, meal and qualified EV-session rows now offer the same optional **Google details** action when their exact original source identity is available. Original names, addresses, IDs and points remain display metadata outside private assessment and Apply. Hotel identity comes from the selected current quote; restaurants retain their independently reported descriptor; charging requires the original station catalogue and qualified session. Missing, conflicting or expired source identity keeps external search/contact without a guessed match.
 
 Closing nested details returns to the exact plan and stop, including after an EN/FR redraw. Expired or offline drafts return focus to Close; a closed parent returns to its entry action. Viewing details does not select an option, acknowledge its review, alter its private assessment or enable Apply.
+
+## Motorway source identity
+
+Fresh motorway search cards offer the same explicit Google view for an area (`motorway-osm`, detail kind `motorway`) or nearby food (`restaurant-osm`, detail kind `restaurant`) only when the original source supplies an address. Addresses use that element's `addr:full`, or its reported house number/street and postcode/city tags. No route label, nearby locality or area address is substituted for a missing food address. Missing addresses retain the independent external search link. Conflicting copies of the same source identity cannot open exact details.
+
+The motorway search rechecks its current road, preferences, expiry and exact original descriptor before accepting an action. The private mapping must still independently approve the exact namespace, ID, name, address and coordinates. A mapped motorway area does not establish the identity of a restaurant within it. Area cards keep unknown Google ratings: any provider rating remains in the isolated Google component, outside optimizer ranking. Real restricted credentials and authentic staging acceptance are still required; this integration does not enable Google by default.
 
 ## Display and factual boundaries
 

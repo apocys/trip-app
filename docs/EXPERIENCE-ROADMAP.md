@@ -1,5 +1,7 @@
 # Miloroute experience roadmap
 
+**14 October authentic-provider update:** [Live public-source proof, motorway Google identity integration, ordered gaps and minimal Hermes activation](AUTHENTIC-PROVIDERS-2026-10-14.md). Actual app controls reached IGN, OSRM, Overpass and the French government fuel feed. Commercial toll/Google credentials and production acceptance remain missing. This runtime update supersedes the prior runtime for these changes; the earlier full-gate receipt remains historical.
+
 **Current Friday review — 13 October 2026:** [Ordered findings, repairs, 9/10 release bar and 16 October go/no-go](FRIDAY-RELEASE-REVIEW-2026-10-13.md). Runtime recovery and simplification are under current-source verification. Authentic production motorway discovery, provider acceptance, signed phone and hosting evidence remain open. Earlier dated checkpoints below apply only to their recorded source hashes.
 Hosted CI account gate: GitHub rejected dispatch with HTTP422 because Actions is disabled for the user. Hermes/account owner must restore it and run the exact candidate; no hosted CI pass is claimed.
 
