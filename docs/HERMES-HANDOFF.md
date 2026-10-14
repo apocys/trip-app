@@ -1,5 +1,7 @@
 # Hermes account and deployment handoff
 
+**Current execution packet — 14 October:** [Hermes Friday mission: account state, ordered work, commands, acceptance and private companion](HERMES-FRIDAY-MISSION-2026-10-14.md). Use this entry point to finish the Friday 16 October beta; the account blockers and toolchain drift are current, while the older package/tunnel records below remain historical.
+
 **14 October authentic-provider update:** [Live public-source proof, motorway Google identity integration, ordered gaps and minimal Hermes activation](AUTHENTIC-PROVIDERS-2026-10-14.md). Actual app controls reached IGN, OSRM, Overpass and the French government fuel feed. Commercial toll/Google credentials and production acceptance remain missing. This runtime update supersedes the prior runtime for these changes; the earlier full-gate receipt remains historical.
 
 **Current handoff — Friday 16 October candidate.** Start from the [13 October review](FRIDAY-RELEASE-REVIEW-2026-10-13.md), not the older APK/tunnel records below. The full automated gate passed on clean runtime `aab345dabfad5cbd3a636d4e5370b3597e2cc7c9`: 3,131 Node tests and 593 browser groups across all 46 suites. [Receipt and checksums](assets/friday-review-2026-10-13/lineage.json). No current owned production origin or signed package is accepted by this review.
