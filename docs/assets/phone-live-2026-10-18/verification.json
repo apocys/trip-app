@@ -1,0 +1,52 @@
+{
+  "status": "pass",
+  "sourceParent": "d0a508e91bc33350fd13c9295373f7a1fd02219e",
+  "physicalPhoneBaseline": "d0a508e (before question-controller repair)",
+  "versionName": "0.3.0-beta.4",
+  "versionCode": 20261018,
+  "physicalGPS": true,
+  "genuinePhoneRoad": true,
+  "activeGoogleMapsNavigation": true,
+  "phoneLeftInGoogleMaps": true,
+  "physicalDateInteractionRetested": false,
+  "foldMatrixRetested": false,
+  "actualDrivingOrArrivalVerified": false,
+  "commercialProvidersConfigured": false,
+  "productionAccepted": false,
+  "full46SuiteGateRerun": false,
+  "checks": {
+    "questionUnitTests": 4,
+    "progressiveBrowserGroups": 11,
+    "typecheckProjects": 2,
+    "nodeSuite": {
+      "passed": 3145,
+      "failed": 0,
+      "durationMs": 166243.159584
+    },
+    "googleVenueBrowser": {
+      "passed": 19,
+      "testOnlySuppliers": true,
+      "authenticGoogleSDKVerified": false
+    },
+    "lintFiles": 576,
+    "shellVerified": true,
+    "matchingBuildFiles": 263,
+    "sourceServedParity": {
+      "trip-questions.mjs": true,
+      "sw.js": true,
+      "shell-manifest.json": true
+    }
+  },
+  "sourceHashes": {
+    "public/trip-questions.mjs": "36b859136337cd5105f518820880d0b44ee4c88fd2c6ebbd2d307e19ca7f6af3",
+    "public/sw.js": "58f64972cb4a6b5ead792226745e246fe700949a5ea8c758c47ae6f9af84a9ea",
+    "public/shell-manifest.json": "87975725306dbf5ce79a8541bd64d33a3b915e828515f3790160bd8f1827253f",
+    "scripts/google-venues-browser-check.mjs": "5ad2ef18d3f8063461b3bebe69628e51100e03bcc1ed9d7edc5960d0a0d5f44f",
+    "tests/trip-questions-interaction.test.mjs": "f4b64cb23f43ce9ec781ff198b41b3e3b62ff3decfdff53b570927c0fb0c40e3"
+  },
+  "scope": "bounded-code-validation-and-baseline-physical-phone-check",
+  "logHashes": {
+    "node-tests.log": "22e1df9ea085acca51b7d1d8246719c2525dcf9cdbba8ed99c23c59f767ee251",
+    "questions-regression/report.json": "ee71a8ec91fa0c5081ad1a2c3a99613475ef6a98efb2858284ecde6e95d36d4f"
+  }
+}

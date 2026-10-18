@@ -1,5 +1,7 @@
 # Miloroute experience roadmap
 
+**18 October signed-phone check:** [Actual GPS, real road and active Google Maps navigation; question-control repair and remaining gates](PHONE-LIVE-2026-10-18.md). Beta4 is installed on the Z Fold and the app launched the real receiver. A departure-date interaction problem remains open for physical retest; related passive DOM replacement and duplicate answers are repaired under regression checks. Commercial providers and production are still unaccepted.
+
 **Friday execution handover — 14 October:** [Ordered Hermes mission and acceptance checklist](HERMES-FRIDAY-MISSION-2026-10-14.md). Close account access, authentic Google/toll proof, real-trip suitability, Explore/map context gaps, current full gate, signed Z Fold and hosted operations in that order. Chrome/toolchain drift needs verification before rerunning. Preparation does not close any existing release or roadmap gate.
 
 **14 October authentic-provider update:** [Live public-source proof, motorway Google identity integration, ordered gaps and minimal Hermes activation](AUTHENTIC-PROVIDERS-2026-10-14.md). Actual app controls reached IGN, OSRM, Overpass and the French government fuel feed. Commercial toll/Google credentials and production acceptance remain missing. This runtime update supersedes the prior runtime for these changes; the earlier full-gate receipt remains historical.

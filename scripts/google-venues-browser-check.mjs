@@ -116,7 +116,7 @@ async function motorwayVenueFlow(){
  await page.route('**/api/motorway-areas',async route=>{
   const input=route.request().postDataJSON();sourceQueries.push(structuredClone(input));
   const [lon,lat]=input.coordinates,count={type:'count',tags:{nodes:'1',ways:'0',relations:'0',total:'1'}};
-  const provider=createMotorwayAreasProvider({env:{},lanes:{},fetchImpl:async()=>Response.json({elements:[
+  const provider=createMotorwayAreasProvider({env:{},lanes:{active:false,lastStart:-Infinity,day:'',requests:0,cache:new Map(),pending:new Map()},fetchImpl:async()=>Response.json({elements:[
    {type:'node',id:99001,lon,lat,tags:{highway:'services',name:'TEST ONLY motorway area','addr:full':'TEST ONLY 1 area road'}},count,
    {type:'node',id:99002,lon:lon+.0001,lat:lat+.0001,tags:{amenity:'cafe',name:'TEST ONLY nearby cafe','addr:full':'TEST ONLY 2 cafe road'}},count
   ]})});
