@@ -36,6 +36,7 @@ export function createPrecisePlanner({t,getLanguage,getPreferences,onBusy,onChan
   /** @type {{origin:Point|null,destination:Point|null}} */
   const points={origin:null,destination:null};
   const lookups={origin:null,destination:null};
+  const editing=new Set();
   let generation=0,controller=null,result=null,selectedId='',pickTarget=null,restoredUnverified=false,retryUntil=0,retryTimer=null;
   const map=createRouteMap(document.getElementById('road-map'),{getLabel:t,onDrivingFollowChanged,onDiscoverySelected,onStopSelected,onPointSelected:point=>{
     if(!pickTarget)return;
@@ -75,6 +76,7 @@ export function createPrecisePlanner({t,getLanguage,getPreferences,onBusy,onChan
   }
   function setPoint(key,point,acknowledge=true) {
     if(!(key in points)||!validPoint(point))return;
+    editing.delete(key);
     lookups[key]?.abort();points[key]=structuredClone(point);points[key].label=humanPlaceLabel(point.label,t('mapPin'));/** @type {HTMLInputElement} */(inputs[key]).value=points[key].label;stopPicking();
     lists[key].replaceChildren();lists[key].hidden=true;invalidate();renderPoint(key);map.setPoints(points.origin,points.destination);onFeedback('');if(acknowledge)onPointConfirmed();
   }
@@ -110,7 +112,11 @@ export function createPrecisePlanner({t,getLanguage,getPreferences,onBusy,onChan
     finally {if(lookups[key]===lookupController)lookups[key]=null;}
   }
   Object.entries(inputs).forEach(([key,node])=>{
-    node.addEventListener('input',()=>{stopPicking();lookups[key]?.abort();points[key]=null;lists[key].hidden=true;renderPoint(key);invalidate();map.setPoints(points.origin,points.destination);onFeedback(t('locationChanged'));});
+    node.addEventListener('input',()=>{
+      lookups[key]?.abort();lists[key].hidden=true;node.setAttribute('aria-expanded','false');
+      if(editing.has(key)&&!points[key]&&!result&&!pickTarget){generation++;controller?.abort();return;}
+      editing.add(key);stopPicking();points[key]=null;renderPoint(key);invalidate();map.setPoints(points.origin,points.destination);onFeedback(t('locationChanged'));
+    });
     node.addEventListener('keydown',event=>{if(/** @type {KeyboardEvent} */(event).key==='Enter'){event.preventDefault();void lookup(key);}});
   });
   document.querySelectorAll('[data-lookup-point]').forEach(button=>button.addEventListener('click',()=>{void lookup(/** @type {HTMLElement} */(button).dataset.lookupPoint);}));
@@ -169,10 +175,11 @@ export function createPrecisePlanner({t,getLanguage,getPreferences,onBusy,onChan
   function snapshot() {return result&&chosenRoute()?{origin:structuredClone(points.origin),destination:structuredClone(points.destination),result:structuredClone(result),selectedRouteId:selectedId,stops:normalizeTripStops(getStops()),historical:restoredUnverified}:null;}
   function restore(draft,{fromFreshMemory=false}={}) {if(!validPoint(draft.origin)||!validPoint(draft.destination))throw new Error('draft');setPoint('origin',draft.origin,false);setPoint('destination',draft.destination,false);if(draft.result?.routes?.length){result=structuredClone(draft.result);restoredUnverified=!(fromFreshMemory&&freshMemoryRoad(draft,getStops()));selectedId=draft.selectedRouteId;map.setRoutes(result.routes,selectedId,{source:result.source,dataMode:result.dataMode,historical:restoredUnverified});render();}}
   function swap() {
+    editing.clear();
     for(const key of ['origin','destination'])lookups[key]?.abort();
     stopPicking();[points.origin,points.destination]=[points.destination,points.origin];
     for(const key of ['origin','destination']){inputs[key].value=points[key]?.label??'';lists[key].replaceChildren();lists[key].hidden=true;renderPoint(key);}
     invalidate();map.setPoints(points.origin,points.destination);onFeedback('');onPointConfirmed();
   }
-  return {isRateLimited:()=>retryUntil>Date.now(),focusStop:(id,options={})=>map.focusStop(id,options),clearStopSelection:()=>map.clearStopSelection(),setDiscoveries:(items,options)=>map.setDiscoveries(items,options),focusDiscovery:(id,options={})=>map.focusDiscovery(id,options),setDrivingState:value=>map.setDrivingState(value),focusDriving:()=>map.focusDriving(),setDrivingRoute:(route,context={})=>{map.setRoutes(route?[route]:result?.routes??[],route?.id??selectedId,route?context:{source:result?.source,dataMode:result?.dataMode,historical:restoredUnverified});},refreshStops:({invalidateRoad=true}={})=>{if(invalidateRoad)invalidate();map.setStops(plannedStopMapPoints(getStops()));if(!invalidateRoad)render();},setActive:active=>{if(!active)stopPicking();map.setActive(active);},swap,focusUserLocation:(point,accuracyMeters)=>map.focusUserLocation(point,accuracyMeters),setUserLocation:(point,accuracyMeters)=>map.setUserLocation(point,accuracyMeters),plan,render,snapshot,restore,getPoint:key=>points[key]?structuredClone(points[key]):null,setPoint,refresh:({fit=true}={})=>{renderPoint('origin');renderPoint('destination');render();map.refreshLabels();if(fit)map.fit();},cancel:()=>{generation++;controller?.abort();},reset:()=>{stopPicking();map.setUserLocation(null);for(const key of ['origin','destination']){lookups[key]?.abort();points[key]=null;/** @type {HTMLInputElement} */(inputs[key]).value='';lists[key].hidden=true;renderPoint(key);}invalidate();map.setPoints(null,null);},fit:()=>map.fit()};
+  return {isRateLimited:()=>retryUntil>Date.now(),focusStop:(id,options={})=>map.focusStop(id,options),clearStopSelection:()=>map.clearStopSelection(),setDiscoveries:(items,options)=>map.setDiscoveries(items,options),focusDiscovery:(id,options={})=>map.focusDiscovery(id,options),setDrivingState:value=>map.setDrivingState(value),focusDriving:()=>map.focusDriving(),setDrivingRoute:(route,context={})=>{map.setRoutes(route?[route]:result?.routes??[],route?.id??selectedId,route?context:{source:result?.source,dataMode:result?.dataMode,historical:restoredUnverified});},refreshStops:({invalidateRoad=true}={})=>{if(invalidateRoad)invalidate();map.setStops(plannedStopMapPoints(getStops()));if(!invalidateRoad)render();},setActive:active=>{if(!active)stopPicking();map.setActive(active);},swap,focusUserLocation:(point,accuracyMeters)=>map.focusUserLocation(point,accuracyMeters),setUserLocation:(point,accuracyMeters)=>map.setUserLocation(point,accuracyMeters),plan,render,snapshot,restore,getPoint:key=>points[key]?structuredClone(points[key]):null,setPoint,refresh:({fit=true}={})=>{renderPoint('origin');renderPoint('destination');render();map.refreshLabels();if(fit)map.fit();},cancel:()=>{generation++;controller?.abort();},reset:()=>{editing.clear();stopPicking();map.setUserLocation(null);for(const key of ['origin','destination']){lookups[key]?.abort();points[key]=null;/** @type {HTMLInputElement} */(inputs[key]).value='';lists[key].hidden=true;renderPoint(key);}invalidate();map.setPoints(null,null);},fit:()=>map.fit()};
 }

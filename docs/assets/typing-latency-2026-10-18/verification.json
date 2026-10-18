@@ -1,0 +1,162 @@
+{
+  "checkedAt": "2026-10-18T19:31:17.893236+00:00",
+  "scope": "Bounded address typing repair; browser tests use synthetic suppliers. Not physical phone, live provider, all-field or production acceptance.",
+  "sourceHashes": {
+    "public/locations.mjs": "909b623a2821b09ab97bcd50ebb1699c4f5003a925ec8f3aeb9c5a2b4f2a3c92",
+    "public/sw.js": "fb140ae6344015c4268c1533b9a9cf6946fc21d2343029da36b60f3007a8fb57",
+    "public/shell-manifest.json": "ba9804486a8c2bb09f5357edd1c709372027415f3b331e50431daa52c80d74ca",
+    "tests/locations.test.mjs": "22746b05221d62c38d488366dfa5c3e6fb26071c38f63e4955918b0aa1a746c9",
+    "scripts/location-typing-browser-check.mjs": "85c2ee3624ba5e799d814401dab8e920bd00b271deefed9315fdcab2db198a0f"
+  },
+  "localServedLocationsMatchesSource": true,
+  "nodeTests": {
+    "passed": 35,
+    "failed": 0,
+    "files": [
+      "tests/locations.test.mjs",
+      "tests/trip-session.test.mjs",
+      "tests/trip-questions-interaction.test.mjs"
+    ]
+  },
+  "locationComponent": {
+    "status": "pass",
+    "checkedAt": "2026-10-18T19:30:23.680Z",
+    "scope": "TEST ONLY production locations.mjs with map stub, synthetic fetch and Chromium; no device or real provider",
+    "checks": [
+      {
+        "name": "Twenty initial characters cause at most one full invalidation",
+        "status": "pass",
+        "evidence": {
+          "invalidations": 1,
+          "mapResets": 1
+        }
+      },
+      {
+        "name": "First edit immediately clears a confirmed road; later characters do no teardown",
+        "status": "pass",
+        "evidence": {
+          "first": {
+            "point": null,
+            "snapshot": null,
+            "invalidations": 1,
+            "mapResets": 1,
+            "roadRows": 0
+          },
+          "later": {
+            "invalidations": 1,
+            "mapResets": 1
+          }
+        }
+      },
+      {
+        "name": "Typing while already dirty aborts explicit lookup and rejects its late reply",
+        "status": "pass",
+        "evidence": "Late geocoder response ignored despite TEST ONLY fetch ignoring abort"
+      },
+      {
+        "name": "Editing during road lookup aborts and rejects a late road result",
+        "status": "pass",
+        "evidence": "Late road result cannot restore invalidated route"
+      },
+      {
+        "name": "Explicit place search, confirmation and repeated edits still work",
+        "status": "pass",
+        "evidence": "Reconfirming re-arms immediate invalidation"
+      },
+      {
+        "name": "Browser runtime has no uncaught exceptions",
+        "status": "pass",
+        "evidence": []
+      }
+    ]
+  },
+  "justInTime": {
+    "status": "pass",
+    "testOnlySuppliers": true,
+    "checks": [
+      {
+        "name": "First visit only asks From/To with a road CTA and optional profile link",
+        "result": "pass"
+      },
+      {
+        "name": "Skipping optional onboarding never creates an assumed vehicle profile or launches a road request",
+        "result": "pass"
+      },
+      {
+        "name": "Typed labels cannot substitute for confirmed addresses and show visible correction",
+        "result": "pass"
+      },
+      {
+        "name": "Road value precedes skippable timing, party and unknown vehicle questions; Back preserves answers",
+        "result": "pass"
+      },
+      {
+        "name": "Reload retains the sanitized road and answers without routing or claiming a completed trip",
+        "result": "pass"
+      },
+      {
+        "name": "Unknown vehicle still permits stop alternatives without energy discovery, inferred range or silent Apply",
+        "result": "pass"
+      },
+      {
+        "name": "Optional onboarding creates a reviewed local profile and preserves partial name after closing",
+        "result": "pass"
+      },
+      {
+        "name": "Completed-trip actions have space and a language switch removes the previous-language toast",
+        "result": "pass"
+      },
+      {
+        "name": "Only confirmed final arrival invites profile creation/update; Not now keeps the completed trip",
+        "result": "pass"
+      },
+      {
+        "name": "Completed trip progress and dismissed invitation survive a tab reload",
+        "result": "pass"
+      },
+      {
+        "name": "Reload during route invalidation retains selected stops, confirmed endpoints and timing without automatic routing",
+        "result": "pass"
+      }
+    ],
+    "errors": []
+  },
+  "diagnosticComparison": {
+    "cpuThrottle": 6,
+    "viewport": [
+      390,
+      844
+    ],
+    "caveat": "Single local before/after diagnostic, not a physical device or controlled fleet benchmark. Measured before final aria-expanded-only adjustment.",
+    "measurements": {
+      "before": {
+        "addressInputEvents": 27,
+        "totalAddressHandlerMs": 818.5,
+        "maxAddressHandlerMs": 130.3,
+        "typingWallMsIncluding400msSettle": 1810,
+        "longTasks": [
+          149,
+          65
+        ]
+      },
+      "after": {
+        "addressInputEvents": 27,
+        "totalAddressHandlerMs": 34,
+        "maxAddressHandlerMs": 33.8,
+        "typingWallMsIncluding400msSettle": 654,
+        "longTasks": []
+      }
+    }
+  },
+  "gates": {
+    "typecheckBothProjects": "pass",
+    "sourceHygieneFiles": 577,
+    "build": "pass",
+    "shellBindingVerification": "pass",
+    "diffWhitespace": "pass",
+    "fullReleaseGate": "not rerun",
+    "physicalPhone": "disconnected; not verified",
+    "installedPhoneDelivery": "not delivered; temporary hardcoded origin expired",
+    "settingsAndStorageOptimization": "open"
+  }
+}

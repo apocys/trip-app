@@ -108,6 +108,24 @@ function plannerDom() {
  let renderFrame=null;globalThis.requestAnimationFrame=callback=>{renderFrame=callback;return 1;};globalThis.cancelAnimationFrame=()=>{};const observers=[];globalThis.ResizeObserver=class{constructor(callback){this.callback=callback;this.observed=[];observers.push(this);}observe(node){this.observed.push(node);}disconnect(){}};globalThis.matchMedia=()=>({matches:true});
  return {ids,pickButtons,lookupButtons,overlays,dialog,alerts,resizeOverlays(){for(const observer of observers)if(observer.observed.some(node=>overlays.includes(node)))observer.callback();},viewport:mapNodes.get('.route-map__viewport'),svg:mapNodes.get('svg'),flush(){const callback=renderFrame;renderFrame=null;callback?.();},restore(){for(const [key,descriptor]of originals){if(descriptor)Object.defineProperty(globalThis,key,descriptor);else delete globalThis[key];}}};
 }
+test('address typing invalidates once until confirmation or reset and closes late suggestions',async()=>{
+ const dom=plannerDom();
+ try{
+  const {createPrecisePlanner}=await import('../public/locations.mjs'),changes=[];
+  const planner=createPrecisePlanner({t:key=>key,getLanguage:()=> 'en',getPreferences:()=>({maxDailyDrivingHours:6}),onBusy(){},onChange:value=>changes.push(value),onFeedback(){},onReady(){}});
+  const input=dom.ids.get('location-origin');
+  for(const character of 'Twenty character query'){input.value+=character;input.fire('input');}
+  assert.deepEqual(changes,[null]);
+  planner.restore(snapshot());changes.length=0;
+  input.value+='x';input.fire('input');assert.equal(planner.snapshot(),null);assert.deepEqual(changes,[null]);
+  for(const character of 'more input'){input.value+=character;input.fire('input');}
+  input.setAttribute('aria-expanded','true');input.fire('input');
+  assert.deepEqual(changes,[null]);assert.equal(input.attributes.get('aria-expanded'),'false');
+  planner.setPoint('origin',snapshot().origin);changes.length=0;input.fire('input');assert.deepEqual(changes,[null]);
+  planner.reset();changes.length=0;input.fire('input');assert.deepEqual(changes,[null]);
+ }finally{dom.restore();}
+});
+
 test('Escape cancels either endpoint picker without changing its ready road or requesting providers',async()=>{
  const dom=plannerDom(),requests=[];
  try{

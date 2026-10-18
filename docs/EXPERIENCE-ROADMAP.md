@@ -1,5 +1,7 @@
 # Miloroute experience roadmap
 
+**18 October input-latency investigation:** [Measured address-handler work, immediate first-edit invalidation repair and open settings/storage paths](TYPING-LATENCY-2026-10-18.md). Repeated per-character teardown is repaired under local regression checks; physical/all-field latency is not accepted. The temporary beta tunnel has expired despite the local service remaining healthy: stable hosting and a signed origin update are a separate P0 delivery gate.
+
 **18 October signed-phone check:** [Actual GPS, real road and active Google Maps navigation; question-control repair and remaining gates](PHONE-LIVE-2026-10-18.md). Beta4 is installed on the Z Fold and the app launched the real receiver. A departure-date interaction problem remains open for physical retest; related passive DOM replacement and duplicate answers are repaired under regression checks. Commercial providers and production are still unaccepted.
 
 **Friday execution handover — 14 October:** [Ordered Hermes mission and acceptance checklist](HERMES-FRIDAY-MISSION-2026-10-14.md). Close account access, authentic Google/toll proof, real-trip suitability, Explore/map context gaps, current full gate, signed Z Fold and hosted operations in that order. Chrome/toolchain drift needs verification before rerunning. Preparation does not close any existing release or roadmap gate.
