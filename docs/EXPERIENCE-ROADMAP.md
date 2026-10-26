@@ -1,5 +1,7 @@
 # Miloroute experience roadmap
 
+**26 October core/emulator delivery:** [Road-first setup, targeted input work, actual open-provider roads, Android navigation proof and ordered remaining gates](CORE-EMULATOR-2026-10-26.md). Default flow is From/To → Choose stops → Ready; optional setup no longer blocks the first road. **3,176 Node tests / 62 core browser groups** pass. Actual emulator budget typing measured 233–466 ms; physical smoothness, commercial providers, stable hosting and the full release gate remain open.
+
 **18 October input-latency investigation:** [Measured address-handler work, immediate first-edit invalidation repair and open settings/storage paths](TYPING-LATENCY-2026-10-18.md). Repeated per-character teardown is repaired under local regression checks; physical/all-field latency is not accepted. The temporary beta tunnel has expired despite the local service remaining healthy: stable hosting and a signed origin update are a separate P0 delivery gate.
 
 **18 October signed-phone check:** [Actual GPS, real road and active Google Maps navigation; question-control repair and remaining gates](PHONE-LIVE-2026-10-18.md). Beta4 is installed on the Z Fold and the app launched the real receiver. A departure-date interaction problem remains open for physical retest; related passive DOM replacement and duplicate answers are repaired under regression checks. Commercial providers and production are still unaccepted.

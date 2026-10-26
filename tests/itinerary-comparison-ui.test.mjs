@@ -405,3 +405,15 @@ test('basic duration cannot bless a restore snapshot or schedule detached from i
  for(const edit of [p=>p.schedule.stops[0].nextDepartureLocal='2026-10-03T11:00',p=>p.snapshot.stops[0].checkin='2026-10-01']){const detached=structuredClone(plan);edit(detached);const reply=basicBudgetResponse(plan);reply.plans[0].elapsedSeconds=detached.schedule.stops[0].nextDepartureLocal.endsWith('11:00')?97200:null;assert.equal(itineraryComparisonResponseCurrent(reply,[detached],{now}),false);}
  const changed=structuredClone(plan);changed.snapshot.result.routes[0].legs[1].durationSeconds++;const reply=basicBudgetResponse(plan);reply.plans[0].elapsedSeconds=90000;assert.equal(itineraryComparisonResponseCurrent(reply,[changed],{now}),false);
 });
+
+test('rendering a long-road comparison validates current inputs without cloning or freezing a retained plan',async context=>{
+ await withSinglePlanAssessment(async({state,ui,container})=>{
+  state.value.snapshot.result.routes[0].geometry={type:'LineString',coordinates:Array.from({length:20000},(_,i)=>[2+i/100000,48])};
+  const before=structuredClone(state.value),originalClone=globalThis.structuredClone,originalFreeze=Object.freeze;let geometryCopies=0,geometryFreezes=0;
+  const longRoad=value=>Boolean(value?.result?.routes?.some(row=>row.geometry?.coordinates?.length===20000)||value?.snapshot?.result?.routes?.some(row=>row.geometry?.coordinates?.length===20000));
+  context.mock.method(globalThis,'structuredClone',value=>{if(longRoad(value))geometryCopies++;return originalClone(value);});
+  context.mock.method(Object,'freeze',value=>{if(Array.isArray(value)&&value.length===20000)geometryFreezes++;return originalFreeze(value);});
+  ui.render();ui.render();assert.equal(geometryCopies,0,'presentation must not construct a detached stored road');assert.equal(geometryFreezes,0,'presentation must not freeze all geometry coordinates');assert.deepEqual(state.value,before);assert.equal(Object.isFrozen(state.value.snapshot.result.routes[0].geometry.coordinates),false);assert.match(container.innerHTML,/data-itinerary-keep/);
+  const plan=capture(state.value);assert.ok(geometryCopies>0,'explicit capture remains detached');assert.ok(geometryFreezes>0,'explicit capture remains deeply immutable');assert.equal(Object.isFrozen(plan.snapshot.result.routes[0].geometry.coordinates[0]),true);state.value.snapshot.result.routes[0].geometry.coordinates[0][0]=99;assert.equal(plan.snapshot.result.routes[0].geometry.coordinates[0][0],2);assert.throws(()=>{plan.snapshot.result.routes[0].geometry.coordinates[0][0]=1;},TypeError);
+ });
+});

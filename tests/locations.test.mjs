@@ -362,3 +362,58 @@ test('planner preserves captured route credit through fresh selection, restore, 
   planner.restore(saved);dom.flush();assert.match(text(),/Saved.*© TomTom/);planner.reset();dom.flush();assert.equal(credit().hidden,true);
  }finally{dom.restore();}
 });
+
+test('synchronous snapshot batches share one frozen long road and ordinary callers remain detached',async context=>{
+ const dom=plannerDom();
+ try{
+  const {createPrecisePlanner}=await import('../public/locations.mjs');
+  const planner=createPrecisePlanner({t:key=>key,getLanguage:()=> 'en',getPreferences:()=>({maxDailyDrivingHours:6}),onBusy(){},onChange(){},onFeedback(){},onReady(){}}),draft=snapshot();
+  draft.result.routes[0].geometry.coordinates=Array.from({length:20000},(_,i)=>[2+i/100000,48]);planner.restore(draft);
+  const original=globalThis.structuredClone;let copies=0;
+  context.mock.method(globalThis,'structuredClone',value=>{if(Array.isArray(value?.routes)&&value.routes[0]?.geometry?.coordinates.length===20000)copies++;return original(value);});
+  let shared;
+  planner.withSnapshotBatch(()=>{
+   shared=planner.snapshot();for(let i=0;i<20;i++)assert.equal(planner.snapshot(),shared);
+   planner.withSnapshotBatch(()=>assert.equal(planner.snapshot(),shared));
+   assert.equal(Object.isFrozen(shared.result.routes[0].geometry.coordinates[0]),true);
+   assert.throws(()=>{shared.result.routes[0].geometry.coordinates[0][0]=999;},TypeError);
+  });
+  assert.equal(copies,1,'a refresh batch copies the road once');
+  const a=planner.snapshot(),b=planner.snapshot();assert.notEqual(a,b);assert.notEqual(a.result,b.result);assert.equal(Object.isFrozen(a.result),false);a.result.routes[0].geometry.coordinates[0][0]=100;assert.notEqual(planner.snapshot().result.routes[0].geometry.coordinates[0][0],100);assert.equal(copies,4);
+ }finally{dom.restore();}
+});
+test('snapshot batch cleanup survives exceptions and does not cache across an async boundary',async()=>{
+ const dom=plannerDom();
+ try{
+  const {createPrecisePlanner}=await import('../public/locations.mjs');const planner=createPrecisePlanner({t:key=>key,getLanguage:()=> 'en',getPreferences:()=>({maxDailyDrivingHours:6}),onBusy(){},onChange(){},onFeedback(){},onReady(){}});planner.restore(snapshot());
+  assert.throws(()=>planner.withSnapshotBatch(()=>{planner.snapshot();throw new Error('test boundary');}),/test boundary/);assert.equal(Object.isFrozen(planner.snapshot()),false);
+  let shared;const ordinary=await planner.withSnapshotBatch(async()=>{shared=planner.snapshot();await Promise.resolve();return planner.snapshot();});assert.notEqual(ordinary,shared);assert.equal(Object.isFrozen(ordinary),false);
+ }finally{dom.restore();}
+});
+test('snapshot batches detect source invalidation, replacement and changed stops immediately',async()=>{
+ const dom=plannerDom();let stops=[];
+ try{
+  const {createPrecisePlanner}=await import('../public/locations.mjs');const planner=createPrecisePlanner({t:key=>key,getLanguage:()=> 'en',getPreferences:()=>({maxDailyDrivingHours:6}),getStops:()=>stops,onBusy(){},onChange(){},onFeedback(){},onReady(){}});planner.restore(snapshot());
+  planner.withSnapshotBatch(()=>{
+   const initial=planner.snapshot();stops=[stay()];const changed=planner.snapshot();assert.notEqual(changed,initial);assert.deepEqual(changed.stops,stops);
+   planner.setPoint('destination',{label:'Changed point',coordinates:[5,44]});assert.equal(planner.snapshot(),null);
+   stops=[];const next=snapshot();next.result.routes[0].geometry.coordinates[0]=[1,47];planner.restore(next);const replaced=planner.snapshot();assert.notEqual(replaced,initial);assert.deepEqual(replaced.result.routes[0].geometry.coordinates[0],[1,47]);
+  });
+ }finally{dom.restore();}
+});
+
+test('unchanged screen batches reuse one frozen projection while source, stops, pins and expiry stay live',async()=>{
+ const dom=plannerDom();let stops=[];
+ try{
+  const {createPrecisePlanner}=await import('../public/locations.mjs'),{roadSearchIdentity}=await import('../public/road-search.mjs');
+  const planner=createPrecisePlanner({t:key=>key,getLanguage:()=> 'en',getPreferences:()=>({maxDailyDrivingHours:6}),getStops:()=>stops,onBusy(){},onChange(){},onFeedback(){},onReady(){}});
+  const clock=Date.now(),draft=snapshot();draft.historical=false;draft.stops=[];Object.assign(draft.result,{status:'ready',providerMode:'reference',quoteToken:'r'.repeat(32),fetchedAt:new Date(clock).toISOString(),quoteExpiresAt:new Date(clock+1000).toISOString(),origin:draft.origin,destination:draft.destination,waypoints:[]});
+  planner.restore(draft,{fromFreshMemory:true});const read=()=>planner.withSnapshotBatch(()=>planner.snapshot());
+  const first=read();assert.equal(read(),first,'a later synchronous refresh reuses immutable data');assert.equal(roadSearchIdentity(first,{now:clock+999}).routeId,'road-1');assert.equal(roadSearchIdentity(read(),{now:clock+1000}),null,'memoization never extends the provider lifetime');assert.equal(roadSearchIdentity(read(),{now:clock,online:false}),null);
+  const ordinary=planner.snapshot();ordinary.result.routes[0].geometry.coordinates[0][0]=77;assert.equal(read(),first);assert.notEqual(first.result.routes[0].geometry.coordinates[0][0],77);
+  stops=[stay()];const changedStops=read();assert.notEqual(changedStops,first);assert.deepEqual(changedStops.stops,stops);
+  stops=[];const replacement=structuredClone(draft);replacement.result.routes[0].geometry.coordinates[0]=[1,47];planner.restore(replacement,{fromFreshMemory:true});const changedSource=read();assert.notEqual(changedSource,first);assert.equal(changedSource.result.quoteToken,first.result.quoteToken);assert.deepEqual(changedSource.result.routes[0].geometry.coordinates[0],[1,47]);
+  const renamed=structuredClone(replacement);renamed.origin.label='New origin label';renamed.result.origin.label=renamed.origin.label;planner.restore(renamed,{fromFreshMemory:true});assert.equal(read().origin.label,'New origin label');assert.notEqual(read(),changedSource);
+  planner.reset();assert.equal(read(),null);planner.restore(draft,{fromFreshMemory:true});assert.notEqual(read(),first,'cleared road projections are never reused');
+ }finally{dom.restore();}
+});

@@ -12,6 +12,7 @@ import {createTripRecheck} from './trip-recheck-ui.mjs';
 import {createTripTimeline} from './trip-timeline-ui.mjs';
 import {createTripQuestions} from './trip-questions.mjs';
 import {readTripSession,saveTripSession,clearTripSession} from './trip-session.mjs';
+import {createDeferredSave} from './deferred-save.mjs';
 import {projectNavigationJourney} from './navigation-progress.mjs';
 import {createGuidedTripFlow} from './guided-trip-flow.mjs';
 import {guidedTripMessages} from './guided-trip-i18n.mjs';
@@ -117,7 +118,8 @@ let breakReminder;
 let travellerProfile,tripInputReview,tripSourcePreparation,tripInterface,googleVenueDetails,guidedTripFlow,profileReviewReturn=null,tripTimeline,tripStopChange,tripRecheck;
 let guidedTripState='idle';
 let stopsFingerprint=tripStopsFingerprint([]);
-let tripQuestions,vehicleConfirmed=false,restoringTripSession=false,sessionReady=false,completedProfileInvitation=null,dismissedProfileInvitation=null,questionPlanning=0,tripSessionTimer=null,tripSessionStorageFailed=false;
+let tripQuestions,vehicleConfirmed=false,restoringTripSession=false,sessionReady=false,completedProfileInvitation=null,dismissedProfileInvitation=null,questionPlanning=0,tripSessionStorageFailed=false;
+const tripSessionSave=createDeferredSave(persistTripSession);
 let motorwaySearch,tripFlow,departureEnergy,personalStopManager;
 let livePlanner,evQuotes,tripStops,tripSchedule,energyPlanner,fuelSearch,fuelDetours,driving,stayComparison,areaComparison,itineraryComparison,chargingComparison,overnightAlternatives,overnightJourneys,fuelJourneys,chargingJourneys,tripExpenses,restaurantSearch,mealRoadSearch;
 let navigationJourney,navigationRoadId=null,tripReadiness;
@@ -412,7 +414,7 @@ function renderGuidedTripControls(){
   document.body.dataset.hasTripDraft=String(Boolean(value('locationOrigin')||value('locationDestination')));
   element('reset-form').querySelector('[data-reset-label]').textContent=language==='fr'?'Recommencer':'Start again';
   element('profile-onboarding').textContent=language==='fr'?'Préparer mon profil (facultatif)':'Set up my profile (optional)';
-  const revisit=element('revisit-trip-questions');if(revisit){revisit.hidden=!precisePlanner?.snapshot();revisit.textContent=language==='fr'?'Revoir mes réponses':'Review my answers';}
+  const revisit=element('revisit-trip-questions');if(revisit){revisit.hidden=!precisePlanner?.snapshot();revisit.textContent=language==='fr'?'Détails du trajet':'Trip details';}
   element('question-find-stops').textContent=language==='fr'?'Trouver des arrêts (facultatif)':'Find stops (optional)';
   element('question-explore-stops').textContent=language==='fr'?'Explorer les lieux moi-même':'Explore places myself';
   renderCompletedProfileInvitation();
@@ -545,10 +547,22 @@ async function loadCharging() {
   } catch(error) {if(!controller.signal.aborted&&generation===chargingGeneration){releaseMilo(container);container.textContent=t(error.code==='PLANNER_CAPACITY'?'planningBusy':error.code==='RATE_LIMITED'?'planningRateLimited':'chargingUnavailable');}}
   finally {if(chargingController===controller){chargingController=null;button.disabled=chargingSearchDisabled();button.setAttribute('aria-busy','false');}}
 }
-function refreshEnergyContext() {tripFlow?.sync();livePlanner?.syncTollDeparture();renderSimpleCosts();fuelDetours?.sync();navigationJourney?.render();renderGuidedTripControls();guidedTripFlow?.refresh();tripSchedule?.clearAssessedJourney();tripSchedule?.render();restaurantSearch?.sync();mealRoadSearch?.sync();motorwaySearch?.sync();energyPlanner?.setSnapshot(planningMode==='precise'?precisePlanner?.snapshot():null);stayComparison?.sync();areaComparison?.sync();chargingComparison?.refresh();itineraryComparison?.sync();overnightAlternatives?.sync();overnightJourneys?.sync();tripInputReview?.render();tripSourcePreparation?.render();fuelJourneys?.sync();chargingJourneys?.syncSelection();evBackup?.render();evQuotes?.sync();}
+function refreshEnergyContext() {
+  const refresh=()=>{tripFlow?.sync();livePlanner?.syncPreferences();livePlanner?.syncTollDeparture();renderSimpleCosts();fuelDetours?.sync();navigationJourney?.render();renderGuidedTripControls();guidedTripFlow?.refresh();tripSchedule?.clearAssessedJourney();tripSchedule?.render();restaurantSearch?.sync();mealRoadSearch?.sync();motorwaySearch?.sync();energyPlanner?.render();stayComparison?.sync();areaComparison?.sync();chargingComparison?.refresh();itineraryComparison?.sync();overnightAlternatives?.sync();overnightJourneys?.sync();tripInputReview?.render();tripSourcePreparation?.render();fuelJourneys?.sync();chargingJourneys?.syncSelection();evBackup?.render();evQuotes?.sync();};
+  if(precisePlanner)return precisePlanner.withSnapshotBatch(refresh);
+  refresh();
+}
+function refreshTripBudgetContext() {
+  // A cash cap changes assessments and their review witnesses, not the road,
+  // opening hours, meals, source tariffs or the driver's navigation progress.
+  const refresh=()=>{energyPlanner?.clearAssessment();guidedTripFlow?.refresh();stayComparison?.sync();areaComparison?.sync();itineraryComparison?.sync();overnightAlternatives?.sync();overnightJourneys?.sync();tripInputReview?.render();tripSourcePreparation?.render();fuelJourneys?.sync();evBackup?.render();evQuotes?.sync();tripReadiness?.render();};
+  if(precisePlanner)return precisePlanner.withSnapshotBatch(refresh);
+  refresh();
+}
+
 function energyPlanningContext() {
   const request=formRequest();
-  return {departureDate:request.departureDate,schedule:tripSchedule.getSettings(),party:request.party,preferences:request.preferences,stops:tripStops.getStops()};
+  return {budgetInput:value('tripBudget'),departureDate:request.departureDate,schedule:tripSchedule.getSettings(),party:request.party,preferences:request.preferences,stops:tripStops.getStops()};
 }
 function editTripTiming() {
   tripFlow?.setStage('choose');
@@ -561,6 +575,12 @@ function tripReviewInput() {
   return {snapshot:precisePlanner.snapshot(),kind:value('vehicle'),stops:tripStops.getStops(),draft:energyPlanner.snapshotDraft(),context:energyPlanningContext()};
 }
 function tripSourceGuard(){return {nightRevision:overnightJourneys?.getAutomaticRevision(),fuel:fuelJourneys?.getReviewKey(),charging:chargingJourneys?.getReviewKey(),discovery:chargingGeneration,meals:mealRoadSearch?.getPreparationGuard()};}
+function tripSourceEntryInput(){
+  if(planningMode!=='precise'||tripSchedule.requiresMealPreferencesReview())return null;
+  const current=currentItineraryPlan();if(!current)return null;
+  const stay=livePlanner.getPreparationContext(),collector=value('vehicle')==='ev'?chargingJourneys:fuelJourneys;
+  return {current:{snapshot:current.snapshot},areas:stay.areas,sourceBusy:stay.busy||Boolean(mealRoadSearch?.getPreparationState().busy)||collector?.isBusy()||Boolean(chargingController)||Boolean(fuelSearch?.getPreparationState().busy)};
+}
 function tripSourceInput(){
   if(planningMode!=='precise'||tripSchedule.requiresMealPreferencesReview())return null;
   const current=currentItineraryPlan();if(!current)return null;
@@ -660,7 +680,7 @@ function currentItineraryPlan() {
   // planning binds roads and stays without inventing a vehicle or range model.
   const basic=!energyDraft.joint,expenses=tripExpenses?.getExpenses();
   const journey=basic?{road:{quoteToken:snapshot.result.quoteToken,routeId:snapshot.selectedRouteId},context:{...(settings.preferences.totalBudgetCents!==null?{totalBudgetCents:settings.preferences.totalBudgetCents}:{}),departureDate:settings.departureDate,schedule:structuredClone(schedule),party:structuredClone(settings.party),stops:structuredClone(snapshot.stops)}}:energyPlanner.getJourneyRequest();
-  return {...(basic?{mode:'roads-stays'}:{}),...(expenses===undefined?{}:{expenses}),journey,snapshot:{...structuredClone(snapshot),meals:tripSchedule.getMeals()},settings,schedule,sourceExpiry:snapshot.result.quoteExpiresAt,...(basic?{}:{fuelExpiry:energyPlanner.getFuelExpiry(),evExpiry:energyPlanner.getEvExpiry()}),energyDraft,staySelections:itineraryComparison?.getStaySelections()??{}};
+  return {...(basic?{mode:'roads-stays'}:{}),...(expenses===undefined?{}:{expenses}),journey,snapshot:{...snapshot,meals:tripSchedule.getMeals()},settings,schedule,sourceExpiry:snapshot.result.quoteExpiresAt,...(basic?{}:{fuelExpiry:energyPlanner.getFuelExpiry(),evExpiry:energyPlanner.getEvExpiry()}),energyDraft,staySelections:itineraryComparison?.getStaySelections()??{}};
 }
 function validateTripExpenses(){
   try{tripExpenses?.getExpenses();return true;}catch{
@@ -737,14 +757,14 @@ function initializePreciseExperience() {
   chargingJourneys=createChargingJourneys({container:element('charging-journeys'),getLanguage:()=>language,getCurrent:currentItineraryPlan,onChange:()=>{overnightJourneys?.sync();evBackup?.render();}});chargingJourneys.render();
   const backupContainer=document.createElement('section');backupContainer.id='ev-backup';element('charging-journeys').after(backupContainer);
   const backupNotice=document.createElement('p');backupNotice.id='ev-backup-applied-note';backupNotice.className='field-note';backupNotice.hidden=true;backupNotice.setAttribute('role','status');element('trip-stops').after(backupNotice);
-  evBackup=createEvBackupUi({container:backupContainer,noticeContainer:backupNotice,getCurrent:currentItineraryPlan,getSelection:()=>chargingJourneys.getAutomaticSelection(),getHotelOptions:()=>itineraryComparison.getHotelOptions(),getLanguage:()=>language,route:async(body,{signal})=>readPlannerResponse(await fetch('/api/route',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal})),request:async(path,body,{signal})=>readPlannerResponse(await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal})),onApply:(plan,result,plans,options)=>itineraryComparison.applyAssessedPreparedPlan(plan,result,plans,options)});
+  evBackup=createEvBackupUi({container:backupContainer,noticeContainer:backupNotice,getKind:()=>value('vehicle'),getCurrent:currentItineraryPlan,getSelection:()=>chargingJourneys.getAutomaticSelection(),getHotelOptions:()=>itineraryComparison.getHotelOptions(),getLanguage:()=>language,route:async(body,{signal})=>readPlannerResponse(await fetch('/api/route',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal})),request:async(path,body,{signal})=>readPlannerResponse(await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal})),onApply:(plan,result,plans,options)=>itineraryComparison.applyAssessedPreparedPlan(plan,result,plans,options)});
   tripInputReview=createTripInputReview({container:element('trip-input-checks'),dialog:/** @type {HTMLDialogElement} */(element('trip-input-review-dialog')),getLanguage:()=>language,getInput:tripReviewInput,getGuard:()=>({presentation:[planningMode,tripInterface?.getMode(),currentView],preparation:livePlanner.getPreparationContext(),automatic:overnightJourneys?.getAutomaticState(),revision:overnightJourneys?.getAutomaticRevision(),fuel:fuelJourneys?.getAutomaticSelection(),charging:chargingJourneys?.getAutomaticSelection(),fuelKey:fuelJourneys?.getReviewKey(),chargingKey:chargingJourneys?.getReviewKey()}),getAutomaticState:()=>{try{tripExpenses?.getExpenses();}catch{return {ready:false,reason:'expenses'};}return overnightJourneys?.getAutomaticState()??{ready:false,reason:'road'};},onSave:(prepared,original)=>{
     if(JSON.stringify(tripReviewInput())!==JSON.stringify(original)||navigator.onLine===false)return false;
     // Both detached declarations were validated before either controller changes.
     energyPlanner.restoreDraft(prepared.draft);tripSchedule.setSettings(prepared.schedule);refreshEnergyContext();return true;
   },getFreshState:freshTripReviewState,onFreshContinue:()=>{if(freshTripReviewState().ready)tripSourcePreparation.open();},onFindOptions:()=>{showView('planner');setSheetExpanded(true);const target=revealTripTool('overnight-journeys'),details=/** @type {HTMLDetailsElement|null} */(target.querySelector('details'));if(details)details.open=true;target.scrollIntoView({block:'start',behavior:'auto'});void overnightJourneys.findAutomatic();},onEdit:editTripReview,onProfile:openTripReviewProfile});
 
-  tripSourcePreparation=createTripSourcePreparation({container:element('trip-source-preparation'),dialog:/** @type {HTMLDialogElement} */(element('trip-source-dialog')),getLanguage:()=>language,getInput:tripSourceInput,getGuard:tripSourceGuard,getBlockedReview:()=>planningMode==='precise'&&precisePlanner.snapshot()&&tripSchedule.requiresMealPreferencesReview()?'meal-settings':null,beginOperation:async(body,{signal})=>(await import('./planning-operation-request.mjs')).beginPlanningOperation(body,{signal,protocolVersion:body.binding.originalStops?2:1}),loadEvModels:async({signal})=>{const response=await fetch('/api/ev/vehicles',{signal});return readPlannerResponse(response);},request:async(path,body,{signal})=>{const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal});return readPlannerResponse(response,'source');},onPrepared:(prepared,original)=>{
+  tripSourcePreparation=createTripSourcePreparation({container:element('trip-source-preparation'),dialog:/** @type {HTMLDialogElement} */(element('trip-source-dialog')),getLanguage:()=>language,getInput:tripSourceInput,getEntryInput:tripSourceEntryInput,getGuard:tripSourceGuard,getBlockedReview:()=>planningMode==='precise'&&precisePlanner.snapshot()&&tripSchedule.requiresMealPreferencesReview()?'meal-settings':null,beginOperation:async(body,{signal})=>(await import('./planning-operation-request.mjs')).beginPlanningOperation(body,{signal,protocolVersion:body.binding.originalStops?2:1}),loadEvModels:async({signal})=>{const response=await fetch('/api/ev/vehicles',{signal});return readPlannerResponse(response);},request:async(path,body,{signal})=>{const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal});return readPlannerResponse(response,'source');},onPrepared:(prepared,original)=>{
     const inputsCurrent=()=>navigator.onLine!==false&&JSON.stringify(tripSourceInput())===JSON.stringify(original)&&prepared.expiry>Date.now();
     if(!inputsCurrent())return false;
     const acceptStays=prepared.stays?livePlanner.prepareStaySourceAcceptance(prepared.stays,prepared.guests):null;
@@ -815,9 +835,23 @@ function initializePreciseExperience() {
   element('find-charging').addEventListener('click',()=>{void loadCharging();});element('charging-location').addEventListener('change',()=>{clearCharging();refreshChargingContext();});
   for(const id of ['charging-connector','charging-power'])element(id).addEventListener('change',()=>{if(chargingController&&chargingIsCorridor())clearCharging();renderCharging();updateChargingQuoteStations();});
   element('charging-options').addEventListener('click',event=>{const button=event.target instanceof Element?event.target.closest('button'):null;if(!(button instanceof HTMLButtonElement))return;if(button.dataset.discoveryShow){showDiscoveryOnMap(button.dataset.discoveryShow);return;}if(button.hasAttribute('data-charging-cancel')){clearCharging();return;}if(button.dataset.chargingCompare!==undefined){const station=filteredChargingStations()[Number(button.dataset.chargingCompare)];if(station){setSheetExpanded(true);chargingComparison?.selectStation(station,{requireInsertion:chargingData?.searchMode==='corridor'});}return;}if(button.dataset.chargingAdd!==undefined){const station=filteredChargingStations()[Number(button.dataset.chargingAdd)];if(planningMode!=='precise'||chargingData?.searchMode==='corridor'||!station||!canAddChargingStop(station,tripStops.getStops(),chargingFilters()))return;const added=tripStops.addBreak({point:chargingStationPoint(station),sourceUrl:chargingStationSource(station)});if(added){showView('planner');toast(t('chargingStopAdded'),'success');element('trip-stops').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}}});
+  const contextInputValues=new WeakMap();
   form.addEventListener('reset',()=>queueMicrotask(updateRange));
-  form.addEventListener('input',event=>{if((event.target instanceof HTMLInputElement||event.target instanceof HTMLSelectElement)&&['adults','children','rooms','vehicle','dailyHours','nightBudget'].includes(event.target.name))updateRange();if(event.target instanceof HTMLInputElement&&['dailyHours','continuousMinutes','adults','children','rooms','departureDate','vehicle','tripBudget'].includes(event.target.name)){if(event.target.name==='tripBudget')validateTripBudget();refreshEnergyContext();}});
-  form.addEventListener('change',event=>{tripSchedule.clearAssessedJourney();if(event.target instanceof HTMLInputElement&&event.target.name==='tripBudget'){validateTripBudget();refreshEnergyContext();return;}updateRange();precisePlanner.render();tripStops.render();tripSchedule.render();energyPlanner.setSnapshot(planningMode==='precise'?precisePlanner.snapshot():null);stayComparison.sync();areaComparison?.sync();chargingComparison?.refresh();itineraryComparison?.sync();overnightAlternatives?.sync();overnightJourneys?.sync();tripInputReview?.render();tripSourcePreparation?.render();fuelJourneys?.sync();chargingJourneys?.syncSelection();evBackup?.render();fuelSearch.refreshContext();fuelDetours?.sync();restaurantSearch?.sync();mealRoadSearch?.sync();motorwaySearch?.sync();renderPlaces();renderServices();});
+  form.addEventListener('input',event=>{
+    const field=event.target;if(!(field instanceof HTMLInputElement||field instanceof HTMLSelectElement))return;
+    if(['adults','children','rooms','vehicle','dailyHours','nightBudget'].includes(field.name))updateRange();
+    if(['dailyHours','continuousMinutes','adults','children','rooms','departureDate','vehicle','tripBudget'].includes(field.name)){
+      if(field.name==='tripBudget'){validateTripBudget();refreshTripBudgetContext();}
+      else{if(field.name==='dailyHours'&&planningMode==='precise'){precisePlanner?.render({notify:false});tripStops?.render();}refreshEnergyContext();if(field.name==='vehicle')refreshChargingContext();}
+      contextInputValues.set(field,field.value);
+    }
+  });
+  form.addEventListener('change',event=>{
+    const field=event.target,handled=field instanceof HTMLInputElement||field instanceof HTMLSelectElement?contextInputValues.get(field)===field.value:false;
+    if(field instanceof HTMLInputElement||field instanceof HTMLSelectElement)contextInputValues.delete(field);
+    if(field instanceof HTMLInputElement&&field.name==='tripBudget'){validateTripBudget();if(!handled)refreshTripBudgetContext();return;}
+    updateRange();if(!handled||!(field instanceof HTMLInputElement)||field.name!=='dailyHours'){precisePlanner.render({notify:false});tripStops.render();}if(!handled){refreshEnergyContext();if((field instanceof HTMLInputElement||field instanceof HTMLSelectElement)&&field.name==='vehicle')refreshChargingContext();}fuelSearch.refreshContext();renderPlaces();renderServices();
+  });
   element('motion-toggle').addEventListener('click',()=>{motionPaused=!motionPaused;document.documentElement.dataset.motionPaused=String(motionPaused);setMiloPaused(motionPaused);element('motion-toggle').setAttribute('aria-pressed',String(motionPaused));updateModeLabels();});
   hydrateIcons();hydrateMilo();translate();playMiloWelcome();
   setInterval(()=>{if(!document.hidden){if(chargingData)ageChargingReports();fuelSearch?.ageMarkers();}},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){ageChargingReports();fuelSearch?.ageMarkers();}});
@@ -833,7 +867,6 @@ form.addEventListener('submit',event => {
   if (request.selectedStays.some(stay => stay.booked) && response && (request.departureDate !== response.request.departureDate || request.routeId !== response.request.routeId || JSON.stringify(request.party) !== JSON.stringify(response.request.party))) { feedback(t('bookingChanged')); return; }
   void search(request);
 });
-control('dailyHours').addEventListener('input',()=>{updateRange();if(planningMode==='precise'){precisePlanner?.render({notify:false});tripStops?.render();}});
 element('reset-form').addEventListener('click',() => {
   if(planningMode === 'precise'){if(tripStops.getStops().some(stop=>stop.reservation==='confirmed')&&!confirm(t('stopConfirmReset')))return;questionPlanning++;tripQuestions?.close();completedProfileInvitation=null;dismissedProfileInvitation=null;vehicleConfirmed=false;clearTripSession();navigationRoadId=null;navigationJourney?.reset();tripStops.setStops([],{notify:true});tripSchedule.reset();tripExpenses?.reset();energyPlanner.reset();departureEnergy?.sync();itineraryComparison?.reset();overnightAlternatives?.reset();overnightJourneys?.reset();fuelJourneys?.reset();chargingJourneys?.syncSelection();evBackup?.render();precisePlanner.reset();feedback('');return;}
   if (response?.request.selectedStays.some(stay => stay.booked)) { feedback(t('bookingChanged')); return; }
@@ -930,7 +963,7 @@ updateRange(); renderSaved();
 void loadPlaces();
 initializePreciseExperience();
 tripInterface=createTripInterface({container:element('trip-interface'),root:document.body,getLanguage:()=>language,onChange:()=>{cancelProfileReviewReturn('changed');guidedTripFlow?.cancel();updateModeLabels();tripFlow?.render();}});
-tripFlow=createTripFlow({container:element('trip-flow-steps'),summary:element('trip-flow-summary'),actions:element('trip-flow-actions'),getLanguage:()=>language,getSnapshot:()=>planningMode==='precise'?precisePlanner.snapshot():null,getCompleted:()=>navigationJourney?.isComplete()??false,onStage:()=>{delete document.body.dataset.journeyFocus;setSheetExpanded(true);requestAnimationFrame(()=>precisePlanner.fit());},onMap:()=>{setSheetExpanded(false);precisePlanner.fit();}});tripFlow.sync();
+tripFlow=createTripFlow({container:element('trip-flow-steps'),summary:element('trip-flow-summary'),actions:element('trip-flow-actions'),getLanguage:()=>language,getSnapshot:()=>planningMode==='precise'?precisePlanner.snapshot():null,getCompleted:()=>navigationJourney?.isComplete()??false,onStage:()=>{delete document.body.dataset.journeyFocus;setSheetExpanded(true);element('trip-sheet').scrollTop=0;requestAnimationFrame(()=>precisePlanner.fit());},onMap:()=>{setSheetExpanded(false);precisePlanner.fit();}});tripFlow.sync();
 createSingleSurface({notifications:element('notifications-panel'),notificationToggle:element('notifications-toggle')});
 departureEnergy=createDepartureEnergyPrompt({container:element('departure-energy-prompt'),getKind:()=>value('vehicle'),getLanguage:()=>language,getEnergyDraft:()=>energyPlanner.snapshotDraft(),onApply:patch=>{energyPlanner.restoreDraft({...energyPlanner.snapshotDraft(),...patch});refreshEnergyContext();},onChange:()=>{energyPlanner.restoreDraft({...energyPlanner.snapshotDraft(),initial:''});refreshEnergyContext();}});
 personalStopManager=createPersonalStops({container:element('personal-stop-manager'),getLanguage:()=>language,onChange:()=>{renderSaved();motorwaySearch?.render();}});
@@ -1092,9 +1125,9 @@ function tripAlert(item) {mobile?.notify(item);if(mobile)void mobile.showSystemN
 
 // Progressive questions edit the established trip model; the road remains useful when skipped.
 function questionValues(){return {date:value('departureDate'),time:tripSchedule.getSettings().departureTime??'',zone:tripSchedule.getSettings().timeZone,adults:value('adults'),children:value('children'),rooms:value('rooms'),food:value('food'),vehicle:vehicleConfirmed?value('vehicle'):''};}
-function queueTripSession(){document.body.dataset.hasTripDraft=String(Boolean(value('locationOrigin')||value('locationDestination')));clearTimeout(tripSessionTimer);tripSessionTimer=setTimeout(persistTripSession,200);}
+function queueTripSession(){document.body.dataset.hasTripDraft=String(Boolean(value('locationOrigin')||value('locationDestination')));tripSessionSave.queue();}
 function persistTripSession(){
- clearTimeout(tripSessionTimer);
+ tripSessionSave.cancel();
  if(!sessionReady||restoringTripSession||planningMode!=='precise')return;
  const snapshot=precisePlanner.snapshot();
  let expenses;try{expenses=tripExpenses.getExpenses();}catch{}
@@ -1107,7 +1140,7 @@ function persistTripSession(){
 async function startQuestionRoad(){
  const generation=++questionPlanning;guidedTripFlow.cancel();tripQuestions.close();
  const status=await precisePlanner.plan();
- if(status==='success'&&generation===questionPlanning){tripFlow.setStage('trip');tripQuestions.start();renderGuidedTripControls();persistTripSession();}
+ if(status==='success'&&generation===questionPlanning){tripFlow.setStage('choose',{focus:true});renderGuidedTripControls();setSheetExpanded(true);persistTripSession();}
 }
 function renderCompletedProfileInvitation(){
  const box=document.getElementById('trip-profile-invitation');if(!box)return;

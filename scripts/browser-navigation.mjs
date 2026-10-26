@@ -27,6 +27,8 @@ export async function showTripStage(page,stage){
  * @param {{date?:string,time?:string,zone?:string,vehicle?:string}} [answers]
  */
 export async function answerTripQuestions(page,{date,time='10:30',zone='Europe/Paris',vehicle}={}){
+ await page.waitForFunction(()=>document.body.dataset.routeReady==='true');
+ if(!await page.locator('#trip-questions').isVisible()){await showTripStage(page,'choose');await page.click('#revisit-trip-questions');}
  await page.locator('[data-question="time"]').waitFor();
  if(date!==undefined)await page.fill('[data-question="date"]',date);
  await page.fill('[data-question="time"]',time);
@@ -60,8 +62,7 @@ export async function showTripCustomization(page,{origin,destination}){
    await page.locator(`#${which}-matches .location-match`).first().click();
   }
   await page.click('.plan-submit');
-  await page.locator('[data-question="time"]').waitFor();
-  await page.click('[data-question-action="close"]');
+  await page.waitForFunction(()=>document.body.dataset.routeReady==='true'&&document.body.dataset.tripStage==='choose');
  }
  await customize.click();
 }

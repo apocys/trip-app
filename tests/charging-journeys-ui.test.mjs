@@ -13,10 +13,10 @@ const current=()=>({snapshot:{origin:{label:'Start',coordinates:[2,48]},destinat
 class Container {constructor(){this.listeners=new Map();this.classList={add(){}};this.innerHTML='';}addEventListener(name,fn){this.listeners.set(name,fn);}removeEventListener(name){this.listeners.delete(name);}querySelectorAll(){return [];}querySelector(){return null;}contains(){return false;}replaceChildren(){this.innerHTML='';}}
 class Input {constructor(attrs,value='',checked=false){this.attrs=attrs;this.value=value;this.checked=checked;this.disabled=false;}hasAttribute(name){return Object.hasOwn(this.attrs,name);}getAttribute(name){return this.attrs[name]??null;}}
 async function harness(run){
- const globals=['Element','HTMLInputElement','addEventListener','removeEventListener'],saved=Object.fromEntries(globals.map(name=>[name,globalThis[name]])),oldNow=Date.now,events=new Map();let clock=time,value=current(),changes=0,lang='en';Date.now=()=>clock;
+ const globals=['Element','HTMLInputElement','addEventListener','removeEventListener'],saved=Object.fromEntries(globals.map(name=>[name,globalThis[name]])),oldNow=Date.now,events=new Map();let planReads=0,clock=time,value=current(),changes=0,lang='en';Date.now=()=>clock;
  globalThis.Element=Input;globalThis.HTMLInputElement=Input;globalThis.addEventListener=(name,fn)=>events.set(name,fn);globalThis.removeEventListener=name=>events.delete(name);
- const container=new Container(),ui=createChargingJourneys({container,t:()=>'',getLanguage:()=>lang,getCurrent:()=>value,onChange:()=>changes++});
- try{await run({ui,container,events,get changes(){return changes;},get value(){return value;},set value(next){value=next;},set clock(next){clock=next;},set lang(next){lang=next;}});}finally{ui.destroy();Date.now=oldNow;for(const name of globals){if(saved[name]===undefined)delete globalThis[name];else globalThis[name]=saved[name];}}
+ const container=new Container(),ui=createChargingJourneys({container,t:()=>'',getLanguage:()=>lang,getCurrent:()=>{planReads++;return value;},onChange:()=>changes++});
+ try{await run({ui,container,events,get planReads(){return planReads;},get changes(){return changes;},get value(){return value;},set value(next){value=next;},set clock(next){clock=next;},set lang(next){lang=next;}});}finally{ui.destroy();Date.now=oldNow;for(const name of globals){if(saved[name]===undefined)delete globalThis[name];else globalThis[name]=saved[name];}}
 }
 const change=(container,attribute,key,checked=true)=>container.listeners.get('change')({target:new Input({[attribute]:key},'',checked)});
 const input=(container,field,key,value)=>container.listeners.get('input')({target:new Input({['data-charging-journeys-'+field]:'','data-source':key},value)});
@@ -82,4 +82,9 @@ test('review key binds raw EV declarations while incomplete profile masks normal
  const unavailable=state.ui.getAutomaticSelection(),before=state.ui.getReviewKey();assert.equal(unavailable.status,'unavailable');assert.equal(state.ui.getReviewKey(),before);
  change(state.container,'data-charging-journeys-compatible',id,false);assert.deepEqual(state.ui.getAutomaticSelection(),unavailable);assert.notEqual(state.ui.getReviewKey(),before);
  const after=state.ui.getReviewKey();input(state.container,'fees',id,'0');assert.notEqual(state.ui.getReviewKey(),after);
+}));
+
+test('empty charging pool avoids itinerary reads while preserving an empty ready selection',async()=>harness(async state=>{
+ const before=state.planReads;for(let i=0;i<5;i++){state.ui.render();assert.deepEqual(state.ui.getAutomaticSelection(),{status:'ready',selection:null});assert.equal(JSON.parse(state.ui.getReviewKey()).records.length,0);assert.equal(state.ui.isBusy(),false);}
+ assert.equal(state.planReads,before);
 }));

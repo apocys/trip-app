@@ -52,6 +52,7 @@ export function createFuelJourneys({container,getLanguage,getCurrentPlan,getSnap
   if(times.length)expiryTimer=setTimeout(()=>{if(!destroyed)render();},Math.min(2147483647,Math.max(1,Math.min(...times)-Date.now()+1)));
  }
  function checkCurrent(){
+  if(!record&&!selected.size&&!controller){baseKey='';contextKey='';clearTimeout(expiryTimer);return current();}
   const nextBase=baseContext(),nextContext=fullContext();
   if(baseKey&&nextBase!==baseKey){automaticSelectionLost ||= selected.size>0;invalidate();record=null;selected.clear();compatible=false;draft.insertion='__origin';status='changed';}
   else if(contextKey&&nextContext!==contextKey){invalidate();status='changed';}
@@ -80,11 +81,12 @@ export function createFuelJourneys({container,getLanguage,getCurrentPlan,getSnap
   onSelectionChange();
  }
  function getSelection(){
-  if(destroyed)return null;capture();checkCurrent();if(controller||!pair()||!canBuild())return null;
+  if(destroyed||controller||!pair()||!selected.size)return null;capture();checkCurrent();if(controller||!canBuild())return null;
   return clone({fuelRecord:record,stationIds:[...selected],...declarations(),hotelOptions:hotels(),existingPlans:existing()});
  }
  function getAutomaticSelection(){
   if(destroyed||controller||!online())return {status:'unavailable',reason:'fuel-pool-invalid'};
+  if(!record&&!selected.size)return automaticSelectionLost?{status:'unavailable',reason:'expired'}:{status:'ready',selection:null};
   capture();const value=checkCurrent();if(automaticSelectionLost)return {status:'unavailable',reason:'expired'};
   if(!selected.size)return {status:'ready',selection:null};
   if(selected.size>2)return {status:'unavailable',reason:'fuel-pool-limit'};
@@ -129,6 +131,6 @@ export function createFuelJourneys({container,getLanguage,getCurrentPlan,getSnap
  globalThis.addEventListener?.('offline',onOffline);globalThis.addEventListener?.('online',onOnline);globalThis.addEventListener?.('pagehide',onPageHide);
  function reset(){automaticSelectionLost=false;invalidate();clearTimeout(expiryTimer);record=null;selected.clear();compatible=false;draft=defaults();mode='one-stop';status='';baseKey='';contextKey='';render({captureInputs:false});}
  function destroy(){destroyed=true;invalidate();clearTimeout(expiryTimer);releaseMilo(container);container.removeEventListener('input',onInput);container.removeEventListener('change',onChange);container.removeEventListener('click',onClick);container.removeEventListener('toggle',onToggle,true);globalThis.removeEventListener?.('offline',onOffline);globalThis.removeEventListener?.('online',onOnline);globalThis.removeEventListener?.('pagehide',onPageHide);}
- function getReviewKey(){capture();checkCurrent();return serialized({mode,record,selected:[...selected],draft,compatible,lost:automaticSelectionLost,busy:Boolean(controller),destroyed});}
- render();return {render,sync:()=>render(),getSelection,getAutomaticSelection,getReviewKey,setFuelResult,reset,destroy};
+ function getReviewKey(){capture();if(record||selected.size||controller)checkCurrent();return serialized({mode,record,selected:[...selected],draft,compatible,lost:automaticSelectionLost,busy:Boolean(controller),destroyed});}
+ render();return {render,sync:()=>render(),getSelection,getAutomaticSelection,getReviewKey,isBusy:()=>Boolean(controller),setFuelResult,reset,destroy};
 }

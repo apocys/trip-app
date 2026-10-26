@@ -1,0 +1,329 @@
+{
+  "checkedAt": "2026-10-26T20:34:54.193837+00:00",
+  "scope": "Core flow and input work in a dedicated local Android emulator; no production release acceptance",
+  "baseCommit": "f6ca1567795761e3754dc6d7ca16051df5e61b13",
+  "shellSha256": "dbdea4d196118bd72670900bada917ad9dd4783e067f71557dad27887b4a551b",
+  "sourceHashes": {
+    "public/app.js": "393b9282ae72692a2412888b006b19bfe4aa8802e844b03b0104e271c8394b01",
+    "public/locations.mjs": "8b8f3c3e7661e08cc3427de2ca16a9d1e1f023f92e6b3f9ff589afd137985307",
+    "public/energy-plan-ui.mjs": "d60f2252edb5f1908474a8828993b5330338138fa64e20ebf3618952b4fbb54f",
+    "public/itinerary-comparison-ui.mjs": "527e589514b8190a74035308c00ecf2c7b22fa229faa4109ca1baf8a5185654c",
+    "public/live-planner.mjs": "a2b0bb70a9b8533a1f3e097ac211aa23fdc41a8731cf963523b857bb5968af6a",
+    "public/deferred-save.mjs": "2e331e669a0b75c01ad10cc2cd0b70dcb1976baaf57ac0580eef7258ab29e686",
+    "public/trip-input-review-ui.mjs": "3e621a02e660538be756131999030a7444a33912c4ed3fb7961e3395ef722f7f",
+    "public/trip-source-preparation-ui.mjs": "ff762548c0c3a4e5727253a72b83f6d4fa98a5fcde8232cb8d727b9c423dbb6b",
+    "public/ev-backup-ui.mjs": "12acf2812c3acae5531f5ad8660e21031303edb6e886ce005b7ed46550dab3f0",
+    "public/fuel-journeys-ui.mjs": "92f4e7bab2dc6e5bdf658e75126ac8647cef9b4c34adc1f27b915fc756966183",
+    "public/charging-journeys-ui.mjs": "be36b71d2822ce0f7df5aa0b9d0c7657b5e8ee8792f65276386cb18336251a87",
+    "public/overnight-journeys-ui.mjs": "8779b7ae1c97f9d8820e49ab848593c56180e2603c9e18b06ea4500748fbf709",
+    "public/index.html": "64a1cb0ea8cc2794b1b8cca1a49d982b2d9151d091c4ee17a95a5056e7c5310e",
+    "public/trip-flow.css": "76c60dc3bb2f196fea1867bd59479ef901807307d1118d9b4881c46adf3770cf",
+    "public/sw.js": "fd6c1c01e1f076ca878a8fabc0a967a599a266ca86f385a8d155a258f8ce9676",
+    "public/shell-manifest.json": "dbdea4d196118bd72670900bada917ad9dd4783e067f71557dad27887b4a551b",
+    "native/android/app/src/main/AndroidManifest.xml": "906beccc2401bf04f53c2a579f80ad285c5eb07e9b620d1e6dad8a11a7d974bc",
+    "native/android/scripts/test.mjs": "96982ccccd5c264ac9fc463b18cf21629cbb8eac06376fba4e81a0b257618169"
+  },
+  "parsedWebViewModules": {
+    "app.js": {
+      "loaded": "393b9282ae72692a2412888b006b19bfe4aa8802e844b03b0104e271c8394b01",
+      "local": "393b9282ae72692a2412888b006b19bfe4aa8802e844b03b0104e271c8394b01",
+      "matches": true
+    },
+    "locations.mjs": {
+      "loaded": "8b8f3c3e7661e08cc3427de2ca16a9d1e1f023f92e6b3f9ff589afd137985307",
+      "local": "8b8f3c3e7661e08cc3427de2ca16a9d1e1f023f92e6b3f9ff589afd137985307",
+      "matches": true
+    },
+    "live-planner.mjs": {
+      "loaded": "a2b0bb70a9b8533a1f3e097ac211aa23fdc41a8731cf963523b857bb5968af6a",
+      "local": "a2b0bb70a9b8533a1f3e097ac211aa23fdc41a8731cf963523b857bb5968af6a",
+      "matches": true
+    },
+    "deferred-save.mjs": {
+      "loaded": "2e331e669a0b75c01ad10cc2cd0b70dcb1976baaf57ac0580eef7258ab29e686",
+      "local": "2e331e669a0b75c01ad10cc2cd0b70dcb1976baaf57ac0580eef7258ab29e686",
+      "matches": true
+    },
+    "trip-input-review-ui.mjs": {
+      "loaded": "3e621a02e660538be756131999030a7444a33912c4ed3fb7961e3395ef722f7f",
+      "local": "3e621a02e660538be756131999030a7444a33912c4ed3fb7961e3395ef722f7f",
+      "matches": true
+    },
+    "ev-backup-ui.mjs": {
+      "loaded": "12acf2812c3acae5531f5ad8660e21031303edb6e886ce005b7ed46550dab3f0",
+      "local": "12acf2812c3acae5531f5ad8660e21031303edb6e886ce005b7ed46550dab3f0",
+      "matches": true
+    },
+    "trip-source-preparation-ui.mjs": {
+      "loaded": "ff762548c0c3a4e5727253a72b83f6d4fa98a5fcde8232cb8d727b9c423dbb6b",
+      "local": "ff762548c0c3a4e5727253a72b83f6d4fa98a5fcde8232cb8d727b9c423dbb6b",
+      "matches": true
+    },
+    "fuel-journeys-ui.mjs": {
+      "loaded": "92f4e7bab2dc6e5bdf658e75126ac8647cef9b4c34adc1f27b915fc756966183",
+      "local": "92f4e7bab2dc6e5bdf658e75126ac8647cef9b4c34adc1f27b915fc756966183",
+      "matches": true
+    },
+    "charging-journeys-ui.mjs": {
+      "loaded": "be36b71d2822ce0f7df5aa0b9d0c7657b5e8ee8792f65276386cb18336251a87",
+      "local": "be36b71d2822ce0f7df5aa0b9d0c7657b5e8ee8792f65276386cb18336251a87",
+      "matches": true
+    },
+    "overnight-journeys-ui.mjs": {
+      "loaded": "8779b7ae1c97f9d8820e49ab848593c56180e2603c9e18b06ea4500748fbf709",
+      "local": "8779b7ae1c97f9d8820e49ab848593c56180e2603c9e18b06ea4500748fbf709",
+      "matches": true
+    },
+    "itinerary-comparison-ui.mjs": {
+      "loaded": "527e589514b8190a74035308c00ecf2c7b22fa229faa4109ca1baf8a5185654c",
+      "local": "527e589514b8190a74035308c00ecf2c7b22fa229faa4109ca1baf8a5185654c",
+      "matches": true
+    },
+    "energy-plan-ui.mjs": {
+      "loaded": "d60f2252edb5f1908474a8828993b5330338138fa64e20ebf3618952b4fbb54f",
+      "local": "d60f2252edb5f1908474a8828993b5330338138fa64e20ebf3618952b4fbb54f",
+      "matches": true
+    }
+  },
+  "automated": {
+    "node": {
+      "pass": 3176,
+      "fail": 0,
+      "concurrency": 2
+    },
+    "browser": {
+      "groups": 62,
+      "pageExceptions": 0,
+      "suites": {
+        "justInTime": 12,
+        "guidedTrip": 11,
+        "tripSimplicity": 11,
+        "guidedProfile": 20,
+        "travellerProfile": 8
+      },
+      "mode": "Synthetic provider regressions, source and manifest hashes checked"
+    },
+    "typecheckProjects": 2,
+    "sourceHygieneFiles": 582,
+    "build": "pass",
+    "shell": "pass",
+    "nativeUrlPolicy": 67,
+    "androidBuildRejections": 17,
+    "manifest": 9,
+    "fullReleaseGateRerun": false
+  },
+  "native": {
+    "avd": "miloroute_core_api35",
+    "serial": "emulator-5580",
+    "androidApi": 35,
+    "abi": "arm64-v8a",
+    "baseCssViewport": [
+      412,
+      818
+    ],
+    "gpu": "swiftshader software, Vulkan disabled",
+    "apk": {
+      "mode": "local-debug",
+      "productionSigned": false,
+      "serviceOrigin": "https://10.0.2.2:4444",
+      "configured": true,
+      "fixtureCA": true,
+      "instrumentation": false,
+      "keyboardInstrumentation": false,
+      "minSdk": 26,
+      "targetSdk": 36,
+      "versionCode": 20261028,
+      "versionName": "0.3.0-core.3",
+      "sha256": "62cc2e2c8c3436c0ad136cebbef1cf1790d23dab89eb7cf7b4b1d6b1da6a738f"
+    },
+    "allParsedModulesMatch": true,
+    "savedTripSurvivedAppRestart": true,
+    "historicalRoadRechecked": true,
+    "optionalTimingOnRequest": true,
+    "readyNavigationWithoutScroll": true,
+    "softwareKeyboard": {
+      "value": "Emulator trip",
+      "focus": "trip-name",
+      "viewport": [
+        412,
+        506
+      ]
+    },
+    "layoutChecks": [
+      {
+        "name": "large-text",
+        "budget": "351.25",
+        "viewport": [
+          412,
+          818
+        ],
+        "stage": "ready",
+        "noHorizontalOverflow": true,
+        "navigate": {
+          "x": 31.142858505249023,
+          "y": 394.5357360839844,
+          "width": 349.71429443359375,
+          "height": 47.71428680419922,
+          "visible": true
+        },
+        "progress": true,
+        "contextRetained": true
+      },
+      {
+        "name": "wide",
+        "budget": "351.25",
+        "viewport": [
+          686,
+          923
+        ],
+        "stage": "ready",
+        "noHorizontalOverflow": true,
+        "navigate": {
+          "x": 31.142858505249023,
+          "y": 394.5357360839844,
+          "width": 624,
+          "height": 47.71428680419922,
+          "visible": true
+        },
+        "progress": true,
+        "contextRetained": true
+      }
+    ],
+    "receivingMap": {
+      "package": "com.google.android.apps.maps",
+      "launchFromActualAppButton": true,
+      "activeNavigationVisuallyVerified": true,
+      "position": "Simulated public origin only, no physical GPS proof",
+      "locationRuntimePermissions": "Granted only on the disposable emulator for receiving Maps",
+      "displayedDistanceKm": 562,
+      "displayedTime": "5 hr 49 min",
+      "milorouteProgressAfterReturn": "0/1 reached",
+      "tripRetainedOnReturn": true
+    },
+    "physicalPhone": false,
+    "ios": false,
+    "parsedWebViewModules": {
+      "app.js": {
+        "loaded": "393b9282ae72692a2412888b006b19bfe4aa8802e844b03b0104e271c8394b01",
+        "local": "393b9282ae72692a2412888b006b19bfe4aa8802e844b03b0104e271c8394b01",
+        "matches": true
+      },
+      "locations.mjs": {
+        "loaded": "8b8f3c3e7661e08cc3427de2ca16a9d1e1f023f92e6b3f9ff589afd137985307",
+        "local": "8b8f3c3e7661e08cc3427de2ca16a9d1e1f023f92e6b3f9ff589afd137985307",
+        "matches": true
+      },
+      "live-planner.mjs": {
+        "loaded": "a2b0bb70a9b8533a1f3e097ac211aa23fdc41a8731cf963523b857bb5968af6a",
+        "local": "a2b0bb70a9b8533a1f3e097ac211aa23fdc41a8731cf963523b857bb5968af6a",
+        "matches": true
+      },
+      "deferred-save.mjs": {
+        "loaded": "2e331e669a0b75c01ad10cc2cd0b70dcb1976baaf57ac0580eef7258ab29e686",
+        "local": "2e331e669a0b75c01ad10cc2cd0b70dcb1976baaf57ac0580eef7258ab29e686",
+        "matches": true
+      },
+      "trip-input-review-ui.mjs": {
+        "loaded": "3e621a02e660538be756131999030a7444a33912c4ed3fb7961e3395ef722f7f",
+        "local": "3e621a02e660538be756131999030a7444a33912c4ed3fb7961e3395ef722f7f",
+        "matches": true
+      },
+      "ev-backup-ui.mjs": {
+        "loaded": "12acf2812c3acae5531f5ad8660e21031303edb6e886ce005b7ed46550dab3f0",
+        "local": "12acf2812c3acae5531f5ad8660e21031303edb6e886ce005b7ed46550dab3f0",
+        "matches": true
+      },
+      "trip-source-preparation-ui.mjs": {
+        "loaded": "ff762548c0c3a4e5727253a72b83f6d4fa98a5fcde8232cb8d727b9c423dbb6b",
+        "local": "ff762548c0c3a4e5727253a72b83f6d4fa98a5fcde8232cb8d727b9c423dbb6b",
+        "matches": true
+      },
+      "fuel-journeys-ui.mjs": {
+        "loaded": "92f4e7bab2dc6e5bdf658e75126ac8647cef9b4c34adc1f27b915fc756966183",
+        "local": "92f4e7bab2dc6e5bdf658e75126ac8647cef9b4c34adc1f27b915fc756966183",
+        "matches": true
+      },
+      "charging-journeys-ui.mjs": {
+        "loaded": "be36b71d2822ce0f7df5aa0b9d0c7657b5e8ee8792f65276386cb18336251a87",
+        "local": "be36b71d2822ce0f7df5aa0b9d0c7657b5e8ee8792f65276386cb18336251a87",
+        "matches": true
+      },
+      "overnight-journeys-ui.mjs": {
+        "loaded": "8779b7ae1c97f9d8820e49ab848593c56180e2603c9e18b06ea4500748fbf709",
+        "local": "8779b7ae1c97f9d8820e49ab848593c56180e2603c9e18b06ea4500748fbf709",
+        "matches": true
+      },
+      "itinerary-comparison-ui.mjs": {
+        "loaded": "527e589514b8190a74035308c00ecf2c7b22fa229faa4109ca1baf8a5185654c",
+        "local": "527e589514b8190a74035308c00ecf2c7b22fa229faa4109ca1baf8a5185654c",
+        "matches": true
+      },
+      "energy-plan-ui.mjs": {
+        "loaded": "d60f2252edb5f1908474a8828993b5330338138fa64e20ebf3618952b4fbb54f",
+        "local": "d60f2252edb5f1908474a8828993b5330338138fa64e20ebf3618952b4fbb54f",
+        "matches": true
+      }
+    },
+    "resizeContextAndUnsavedBudgetRetained": true,
+    "resizeRegressionReproducedBeforeFix": true,
+    "resizeLimits": "Real Android font scale 1.3 and window resize at constant density; no physical folding, density-change or process-death acceptance",
+    "earlierResizeFailure": "smallestScreenSize caused Activity/WebView recreation; repaired in core.3 and retested with a page witness plus unsaved budget",
+    "receiptLimits": "Assisted real-app emulator observations, including real Android taps; not an unattended native instrumentation pass."
+  },
+  "actualPublicProviders": {
+    "viaActualAppControls": true,
+    "manuallyResearchedItineraryInjected": false,
+    "geocoder": "IGN Geoplateforme BAN / BD TOPO",
+    "routing": "OSRM / FOSSGIS reference service",
+    "fetchedAt": "2026-10-26T20:38:46.982Z",
+    "selected": {
+      "distanceMeters": 552136,
+      "durationSeconds": 21716,
+      "geometryPoints": 11062
+    },
+    "alternative": {
+      "distanceMeters": 590386,
+      "durationSeconds": 22917,
+      "geometryPoints": 8444
+    },
+    "traffic": false,
+    "commercialPricesAndRatingsVerified": false
+  },
+  "inputDiagnostic": {
+    "field": "tripBudget",
+    "value": "350.50",
+    "samplesMs": [
+      305.10000000009313,
+      466.29999999981374,
+      379.89999999990687,
+      316.29999999981374,
+      250.20000000018626,
+      232.70000000018626
+    ],
+    "medianMs": 310.69999999995343,
+    "geometryPoints": [
+      11062,
+      8444
+    ],
+    "focusRetained": true,
+    "method": "Input events in actual Android WebView to next animation frame; not a physical software-keyboard latency benchmark",
+    "concurrentBrowserOrFullTestRuns": false,
+    "controlledBeforeAfter": false,
+    "sub100msClaim": false,
+    "providerFetchedAt": "2026-10-26T20:26:32.808Z"
+  },
+  "localEvidenceDirectory": "work/core-finish-20261026/ (ignored; personal itinerary images and raw provider/session evidence retained locally)",
+  "publicImage": {
+    "path": "google-maps-simulated.png",
+    "sha256": "d1574d7b25444062f920c5c12df11dd3076f96fbc8fffdc50fbb4514d5235e2f",
+    "caption": "Actual receiving Google Maps navigation in the owned emulator, using simulated GPS at a public origin."
+  },
+  "remainingGates": [
+    "Stable HTTPS and signed phone beta origin",
+    "Commercial Google/toll/hotel/EV provider acceptance",
+    "Physical Z Fold keyboard, folds, OS text size and input latency",
+    "Uncoached traveller usability",
+    "Authentic multi-stop and multi-day provider cases",
+    "Full release gate and iOS/other receiving apps"
+  ]
+}

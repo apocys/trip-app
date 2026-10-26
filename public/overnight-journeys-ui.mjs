@@ -19,6 +19,7 @@ const escape=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<'
 
 /** Source areas and existing nights are checked without creating placeholder stops. */
 export function overnightJourneyContext(current,areas,{now=Date.now()}={}) {
+  if(!areas)return {reason:'need',nights:[]};
   const basic=current?.mode==='roads-stays'&&current?.energyDraft?.joint===false,advanced=current?.mode===undefined&&current?.energyDraft?.joint===true&&current?.journey?.energy?.vehicle;
   if(!basic&&!advanced)return {reason:'need',nights:[]};
   const road=liveHotelRoadContext(current.snapshot,{now});
@@ -141,6 +142,7 @@ export function createOvernightJourneys({container,getLanguage,getCurrentPlan,ge
   const automaticReady=view=>online()&&advanced(view.value)&&typeof prepareAutomatic==='function'&&(view.dayTrip?(capacity()>0||typeof onApplyPlan==='function'):capacity()>0&&nightsReady(view)&&nightAssumptions(view.context)!==null)&&energyPool().status==='ready';
   function getAutomaticState(){
     if(destroyed)return {ready:false,busy:false,reason:'road'};
+    if(!areas&&!controller&&!records.length&&!automaticResult)return {ready:false,busy:false,reason:online()?'road':'offline'};
     const view=checkCurrent(),pool=energyPool(),ready=automaticReady(view);
     const reason=controller?'busy':!online()?'offline':!areas?'road':!advanced(view.value)?'inputs':view.context.reason&&!view.dayTrip&&view.context.reason!=='noNewNight'?'road':pool.status!=='ready'?(electric(view.value)?'charging':'fuel'):!capacity()&&!(view.dayTrip&&typeof onApplyPlan==='function')?'limit':!ready?'nights':'ready';
     return {ready:ready&&!controller,busy:Boolean(controller),reason};
@@ -166,6 +168,7 @@ export function createOvernightJourneys({container,getLanguage,getCurrentPlan,ge
   }
   function render(){
     if(destroyed)return;
+    if(!areas&&!controller&&!records.length&&!automaticResult){container.hidden=true;releaseMilo(container);container.replaceChildren();return;}
     const panel=container.querySelector('[data-overnight-journeys-panel]'),fuelPanel=container.querySelector('[data-overnight-journeys-fuel-panel]');if(panel)open=panel.open;if(fuelPanel)fuelOpen=fuelPanel.open;
     const view=checkCurrent(),busy=Boolean(controller),focused=typeof document==='undefined'?null:document.activeElement,focusKey=typeof HTMLElement!=='undefined'&&focused instanceof HTMLElement&&container.contains(focused)?focused.getAttribute('data-overnight-journeys-focus'):null,selection=typeof HTMLInputElement!=='undefined'&&focused instanceof HTMLInputElement&&typeof focused.selectionStart==='number'?[focused.selectionStart,focused.selectionEnd]:null;
     container.hidden=!areas;container.classList.add('overnight-journeys');releaseMilo(container);
@@ -224,7 +227,7 @@ export function createOvernightJourneys({container,getLanguage,getCurrentPlan,ge
   function setStayAreas(value){if(destroyed)return;const next=serialized(value);if(next!==serialized(areas)){invalidate();areas=value?clone(value):null;records=[];clearSelection();status='';contextKey=serialized(current());}render();}
   function setHotelQuotes(value,query){if(destroyed)return;checkCurrent();const next=collectOvernightJourneyQuotes(records,value,query,areas,current());if(serialized(next)!==serialized(records)){invalidate();records=clone(next);status='';}render();}
   container.addEventListener('click',click);container.addEventListener('change',change);container.addEventListener('input',input);container.addEventListener('toggle',toggle,true);globalThis.addEventListener?.('offline',clearWork);globalThis.addEventListener?.('pagehide',clearWork);render();
-  return {getAutomaticState,getSourceRecords(){checkCurrent();return clone(records);},getAutomaticRevision(){checkCurrent();return generation;},findAutomatic,setStayAreas,setHotelQuotes,clearGuestQuotes,syncFuelSelection:render,sync:render,render,reset,destroy(){destroyed=true;invalidate();clearTimeout(expiryTimer);releaseMilo(container);container.removeEventListener('click',click);container.removeEventListener('change',change);container.removeEventListener('input',input);container.removeEventListener('toggle',toggle,true);globalThis.removeEventListener?.('offline',clearWork);globalThis.removeEventListener?.('pagehide',clearWork);container.replaceChildren();}};
+  return {getAutomaticState,getSourceRecords(){if(!records.length&&!controller)return [];checkCurrent();return clone(records);},getAutomaticRevision(){if(areas||controller||records.length||automaticResult)checkCurrent();return generation;},findAutomatic,setStayAreas,setHotelQuotes,clearGuestQuotes,syncFuelSelection:render,sync:render,render,reset,destroy(){destroyed=true;invalidate();clearTimeout(expiryTimer);releaseMilo(container);container.removeEventListener('click',click);container.removeEventListener('change',change);container.removeEventListener('input',input);container.removeEventListener('toggle',toggle,true);globalThis.removeEventListener?.('offline',clearWork);globalThis.removeEventListener?.('pagehide',clearWork);container.replaceChildren();}};
 }
 
 // Display-only collector prices are separate from private quote selectors.

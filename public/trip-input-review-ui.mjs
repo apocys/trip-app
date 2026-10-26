@@ -33,11 +33,12 @@ export function createTripInputReview({container,dialog,getLanguage,getInput,get
  }
  function render(){
   if(destroyed)return;
-  const input=read(),result=review(input);
+  const input=read();
   container.hidden=!input?.snapshot;container.classList.add('trip-input-checks');
   const entry=container.hidden?'':`<button type="button" class="trip-review-entry" data-trip-review-open>${icon('check')}<span><b>${escape(t('entry'))}</b><small>${escape(t('entryNote'))}</small></span>${icon('chevron')}</button>`;
   if(container.innerHTML!==entry)container.innerHTML=entry;
   if(!dialog.open||!captured)return;
+  const result=review(input);
   const focused=/** @type {HTMLInputElement|null} */(dialog.contains(globalThis.document?.activeElement)?globalThis.document.activeElement:null),focusKey=focused?.getAttribute('data-trip-review-field'),selection=typeof focused?.selectionStart==='number'?[focused.selectionStart,focused.selectionEnd]:null;
   captureFields();
   const stale=!current(),blocked=stale||result.status==='blocked',automatic=planningState(),unit=t(captured.kind==='ev'?'kwh':'litres');

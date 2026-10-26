@@ -49,7 +49,11 @@ console.log(`Android build configuration: ${invalidConfigurations.length} reject
 const manifest = readFileSync(join(repo, 'native/android/app/src/main/AndroidManifest.xml'), 'utf8');
 const permissions = [...manifest.matchAll(/<uses-permission android:name="([^"]+)"/g)].map((match) => match[1]).sort();
 const expectedPermissions = ['android.permission.INTERNET', 'android.permission.ACCESS_COARSE_LOCATION', 'android.permission.ACCESS_FINE_LOCATION', 'android.permission.POST_NOTIFICATIONS'].sort();
+const mainActivity = manifest.match(/<activity\b[^>]*android:name="\.MainActivity"[^>]*>/)?.[0] ?? '';
+const handledChanges = new Set((mainActivity.match(/android:configChanges="([^"]+)"/)?.[1] ?? '').split('|'));
+const expectedChanges = ['orientation', 'screenSize', 'smallestScreenSize', 'screenLayout', 'keyboardHidden', 'fontScale'];
 const manifestChecks = [
+  [expectedChanges.every(change => handledChanges.has(change)), 'launcher retains its WebView across fold/resize, rotation, keyboard and font changes'],
   [JSON.stringify(permissions) === JSON.stringify(expectedPermissions), 'only foreground location, Internet and local notification permissions'],
   [manifest.includes('android:minSdkVersion="26"') && manifest.includes('android:targetSdkVersion="36"'), 'explicit SDK support bounds'],
   [manifest.includes('android:usesCleartextTraffic="false"'), 'cleartext traffic disabled'],

@@ -28,7 +28,7 @@ async function fresh(){
  const file='guided-trip-entry-en-390.png';await page.screenshot({path:path.join(output,file)});if(!screenshots.includes(file))screenshots.push(file);
 }
 async function roadAndQuestions({time='10:30'}={}){
- await page.click('.plan-submit');await page.locator('[data-question="time"]').waitFor();
+ await page.click('.plan-submit');await page.waitForFunction(()=>document.body.dataset.routeReady==='true'&&document.body.dataset.tripStage==='choose');assert.equal(await page.locator('#trip-questions').isVisible(),false);await page.click('#question-find-stops');await page.locator('[data-question="time"]').waitFor();
  assert.equal(await dialog.evaluate(node=>node.open),false);
  await page.fill('[data-question="date"]',dates.departure);await page.fill('[data-question="time"]',time);
  await page.locator('.question-zone > summary').click();await page.selectOption('[data-question="zone"]','Europe/Paris');
@@ -42,7 +42,7 @@ async function generateDrafts(){
  await dialog.locator('[data-source-generate]').click();await dialog.locator('[data-easy-draft]').first().waitFor();
 }
 try{
- await fresh();assert.equal(await page.locator('#submit-label').innerText(),'Show route');await roadAndQuestions();assert.equal(await page.locator('body').getAttribute('data-trip-interface'),'easy');assert.equal(await page.locator('[data-trip-stop-id]').count(),0);assert.equal(await dialog.evaluate(node=>node.open),false);pass('Show route presents optional questions and keeps stop planning an explicit Find stops action');
+ await fresh();assert.equal(await page.locator('#submit-label').innerText(),'Show route');await roadAndQuestions();assert.equal(await page.locator('body').getAttribute('data-trip-interface'),'easy');assert.equal(await page.locator('[data-trip-stop-id]').count(),0);assert.equal(await dialog.evaluate(node=>node.open),false);pass('Show route keeps questions hidden until an explicit Find stops action');
  await generateDrafts();assert.equal(await dialog.locator('[data-easy-draft]').count(),3);const first=dialog.locator('[data-easy-draft]').first();assert.equal(await first.locator('[data-easy-details]').evaluate(node=>node.open),false);assert.equal(await first.locator('[data-easy-cost-status]').isVisible(),true);assert.equal(await first.locator('[data-easy-apply]').isDisabled(),true);assert.equal(await page.locator('[data-trip-stop-id]').count(),0);pass('Compact alternatives keep incomplete costs and disabled unreviewed Apply visible');
  for(const width of [320,390]){await page.setViewportSize({width,height:844});await page.locator('#trip-source-dialog .source-body').evaluate(node=>node.scrollTop=0);const file=`guided-trip-summary-en-${width}.png`;await page.screenshot({path:path.join(output,file)});screenshots.push(file);}
  await first.locator('[data-easy-details-summary]').click();assert.ok((await first.innerText()).includes('TEST ONLY'));await first.locator('[data-easy-review]').check();assert.equal(await first.locator('[data-easy-details]').evaluate(node=>node.open),true);assert.equal(await first.locator('[data-easy-apply]').isEnabled(),true);pass('Native details retain reviewed itinerary on acknowledgement redraw');

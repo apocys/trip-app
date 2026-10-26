@@ -181,3 +181,10 @@ for(const purpose of ['fresh','retained'])test(`saved preferences handoff preser
  h.dialog.listeners.get('click')({target:new Button()});
  assert.deepEqual(received,{purpose});assert.equal(closed,true);assert.equal(h.saved.length,0);assert.equal(h.freshCalls,0);assert.equal(h.findCalls,0);assert.equal(h.networkCalls,0);
 });
+
+test('a closed input-review entry does not validate or copy the full road until explicitly opened',context=>{
+ const h=harness(context);h.dialog.close();const original=globalThis.structuredClone;let validations=0;
+ context.mock.method(globalThis,'structuredClone',value=>{if(value===h.input)validations++;return original(value);});
+ for(let i=0;i<5;i++)h.ui.render();assert.equal(validations,0,'closed entry needs only road presence');
+ h.ui.open();assert.ok(validations>0,'opening still captures and validates current provider facts');assert.equal(h.dialog.open,true);
+});
