@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-10-26T20:34:54.193837+00:00",
+  "checkedAt": "2026-10-26T20:45:52.454135+00:00",
   "scope": "Core flow and input work in a dedicated local Android emulator; no production release acceptance",
   "baseCommit": "f6ca1567795761e3754dc6d7ca16051df5e61b13",
   "shellSha256": "dbdea4d196118bd72670900bada917ad9dd4783e067f71557dad27887b4a551b",
@@ -196,9 +196,13 @@
       "position": "Simulated public origin only, no physical GPS proof",
       "locationRuntimePermissions": "Granted only on the disposable emulator for receiving Maps",
       "displayedDistanceKm": 562,
-      "displayedTime": "5 hr 49 min",
+      "displayedTime": "5 hr 52 min",
       "milorouteProgressAfterReturn": "0/1 reached",
-      "tripRetainedOnReturn": true
+      "tripRetainedOnReturn": true,
+      "verifiedApkVersion": "0.3.0-core.3",
+      "coldLaunchVerified": true,
+      "warmResumeAfterEmulatorResizeAccepted": false,
+      "testRecovery": "Receiving Google Maps process restarted after the emulator resize before the successful final cold launch; no phone or production behavior changed."
     },
     "physicalPhone": false,
     "ios": false,
@@ -315,7 +319,7 @@
   "localEvidenceDirectory": "work/core-finish-20261026/ (ignored; personal itinerary images and raw provider/session evidence retained locally)",
   "publicImage": {
     "path": "google-maps-simulated.png",
-    "sha256": "d1574d7b25444062f920c5c12df11dd3076f96fbc8fffdc50fbb4514d5235e2f",
+    "sha256": "504f2b3d092b17bca09853a0ec1e9533ae3a870d6ca57a035dcf7986df610a1c",
     "caption": "Actual receiving Google Maps navigation in the owned emulator, using simulated GPS at a public origin."
   },
   "remainingGates": [
