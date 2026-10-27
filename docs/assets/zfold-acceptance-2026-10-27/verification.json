@@ -1,0 +1,517 @@
+{
+  "status": "partial-ordinary-phone-evidence-location-and-human-fold-required",
+  "date": "2026-10-27",
+  "scope": "Physical Samsung Z Fold5 profiling and final ordinary signed beta5 acceptance. Scaffold only; no phone acceptance claimed.",
+  "devicePreflight": {
+    "source": "Reported by acquisition owner; not a completed acceptance result.",
+    "model": "Samsung SM-F946B",
+    "androidApi": 36,
+    "connectedReported": true,
+    "unlockedReported": true,
+    "existingBeta": "beta4",
+    "existingVersionCode": 20261018,
+    "compatibleBetaSignerAvailableReported": true,
+    "initialOpenedGeometry": {
+      "pixels": [
+        1812,
+        2176
+      ],
+      "densityDpi": 420,
+      "fontScale": 1.0,
+      "source": "Actual acquisition-owner observation, not hinge acceptance."
+    },
+    "currentActualIme": {
+      "name": "Gboard",
+      "package": "com.google.android.inputmethod.latin",
+      "keepExistingImeUnchanged": true,
+      "recordGeometryPerObservedPosture": true
+    },
+    "existingBetaScope": "Historical device state before QA and ordinary updates."
+  },
+  "expectedRuntime": {
+    "revision": "afaf824",
+    "appSha256": "90d8832cea578d0097c8a6698feaa9a74f3c8e1dd8e9d26d26f7672024587a05",
+    "motionSha256": "8b9a8a000c48aa337a3dc1a415faa681c4f9367a60470749103a33a2afd4af35",
+    "shellManifestSha256": "41dedbc33fd7ae4193187dae5814db850191c96bf6065d89c5af4b5b8a0242df",
+    "sameDevelopmentServiceAndProviderConfigurationRequired": true,
+    "developmentOriginPublished": false
+  },
+  "artifacts": {
+    "privateProfilingVariant": {
+      "status": "historically-installed-for-profiling-replaced-by-ordinary",
+      "apkSha256": "a259ac855c9aeb6dd9aa700f8a1d3a766054c633935980cf7e9c0c03714ca25f",
+      "versionCode": 20261027,
+      "quantitativeTimingScope": "This debuggable profiling variant only.",
+      "label": "beta5 QA",
+      "inPlaceUpdateSucceeded": true,
+      "uninstallOrDataClearUsed": false,
+      "versionName": "0.3.0-beta.5-qa",
+      "installedDuringAcquisition": true,
+      "currentlyInstalled": false,
+      "replacedByOrdinary": true
+    },
+    "ordinarySignedBeta5": {
+      "status": "installed-ordinary-behavior-acceptance-pending",
+      "apkSha256": "97e2d920c80ec1dbbed64943eee76a781353ea15496228a47eda8ddae2f8132b",
+      "versionCode": 20261028,
+      "debuggable": false,
+      "installedLast": true,
+      "higherVersionCodeRequired": true,
+      "installed": true,
+      "versionName": "0.3.0-beta.5",
+      "inPlaceUpdateSucceeded": true,
+      "uninstalled": false,
+      "clearedData": false,
+      "installReceiptSha256": "be4e42911d5fed392e471fd284693e4d0e87ea7b501f818c7ea74009025e9dfa",
+      "installedIdentityReceiptSha256": "fb0f9eb4941740db06cdf576dd67c1d93bb7404ac50d4991cb377c66b93a4d87",
+      "locationAndNotificationGrantsRetained": true,
+      "currentlyInstalled": true,
+      "directCdpInspectionAvailable": false,
+      "runtimeBindingScope": "Separate signed-artifact and development-service binding, not direct parsed-module inspection."
+    }
+  },
+  "acceptance": {
+    "signedUpdateAndDataRetention": {
+      "status": "ordinary-in-place-install-and-retained-saved-ui-observed",
+      "uninstallOrDataClearPermitted": false
+    },
+    "loadedSourceParity": {
+      "status": "observed-private-profiling-only",
+      "checkedAt": "2026-10-27T18:36:02.107Z",
+      "moduleCount": 17,
+      "allMatch": true,
+      "sourceReceiptSha256": "a1d2e890f3b2c121975dfc7f9825c3cad862c075ff36dc7af7ae1f8b537e2113",
+      "ordinaryDirectCdpInspectionAvailable": false,
+      "ordinaryArtifactServiceBindingSeparate": true
+    },
+    "dateTimeBackSkip": {
+      "status": "date-time-and-final-aggregate-observed-individual-back-skip-coverage-open"
+    },
+    "humanHingeTransition": {
+      "status": "pending",
+      "humanPhysicalFoldRequired": true,
+      "adbPostureOrWindowOverridesAccepted": false
+    },
+    "passiveMapsResume": {
+      "status": "handoff-received-gps-navigation-and-human-fold-resume-pending",
+      "oneInitialNavigationIntentRequired": true,
+      "resentNavigationIntentAccepted": false,
+      "receiverRestartAccepted": false
+    },
+    "ordinaryFinalArtifactRetest": {
+      "status": "installed-ui-observed-keyboard-hinge-navigation-still-pending",
+      "nonDebuggableRequired": true,
+      "uiKeyboardHingeHandoffRetestRequired": true
+    },
+    "actualPhoneImeTiming": {
+      "status": "partial-opened-observations-with-strict-fuel-failures",
+      "latencyBudgetMs": 100,
+      "thresholdMustRemainUnchanged": true,
+      "programmaticTextSubstitutionAccepted": false,
+      "metric": "Input event to next animation frame, not screen paint or touch-to-photon.",
+      "genuineCurrentPhoneImeTapsRequired": true,
+      "currentIme": "Gboard",
+      "package": "com.google.android.inputmethod.latin",
+      "keepExistingImeUnchanged": true,
+      "geometryPerObservedPostureRequired": true
+    }
+  },
+  "manualGates": [
+    {
+      "id": "authentic-trip",
+      "status": "not-accepted"
+    },
+    {
+      "id": "signed-phones",
+      "status": "not-accepted"
+    },
+    {
+      "id": "operations",
+      "status": "not-accepted"
+    },
+    {
+      "id": "traveller",
+      "status": "not-accepted"
+    }
+  ],
+  "productionReady": false,
+  "productionDeployed": false,
+  "privacy": {
+    "rawSerialPublished": false,
+    "keyPathOrPasswordPublished": false,
+    "developmentHostnamePublished": false,
+    "preciseGpsPublished": false,
+    "privateVenueCapturesPublished": false,
+    "rawEvidenceLocation": "Ignored local acquisition only."
+  },
+  "limitations": [
+    "No phone acceptance claimed by this scaffold.",
+    "Private profiling metrics cannot be presented as direct measurements of the final ordinary non-debuggable WebView.",
+    "Human hinge transitions are required; emulator, posture and window overrides are not physical-fold proof.",
+    "Temporary development HTTPS does not establish production hosting.",
+    "Commercial providers, iOS, broader lifecycle and uncoached traveller gates remain open."
+  ],
+  "privateQaObservations": {
+    "status": "partial-opened-observations-only",
+    "notFinalAcceptance": true,
+    "combinedInputEvents": 51,
+    "observations": [
+      {
+        "field": "departure",
+        "status": "preliminary-private-QA-observation-not-final-acceptance",
+        "checkedAt": "2026-10-27T18:42:15.829Z",
+        "sourceReceiptSha256": "9cd0142656b91b0cbad47eade20ef214ddd2e0e548e32dc6f142cdbe370c13d4",
+        "posture": "opened",
+        "physicalPixels": [
+          1812,
+          2176
+        ],
+        "ime": "Gboard",
+        "primaryMetric": {
+          "name": "input-event timestamp to next requestAnimationFrame",
+          "includesDispatchDelay": true,
+          "count": 26,
+          "medianMs": 8.6,
+          "p95Ms": 16.8,
+          "maxMs": 27.5,
+          "thresholdMs": 100
+        },
+        "listenerToFrameMetric": {
+          "name": "input listener execution to next requestAnimationFrame",
+          "medianMs": 7.8,
+          "p95Ms": 15.6,
+          "maxMs": 26.3,
+          "differentStartPointFromPrimaryMetric": true
+        },
+        "longTaskCount": 0,
+        "coverage": {
+          "expectedEvents": 26,
+          "actualEvents": 26,
+          "droppedEvents": 0,
+          "extraEvents": 0,
+          "firstReplacement": true,
+          "burst": true,
+          "resumedAfter750ms": true,
+          "exactlyOneEventPerTap": true
+        },
+        "backspaceCorrectionIncluded": true,
+        "allEventsTrusted": true,
+        "frameValueRecorded": false,
+        "paintMeasured": false
+      },
+      {
+        "field": "destination",
+        "status": "preliminary-private-QA-observation-not-final-acceptance",
+        "checkedAt": "2026-10-27T18:43:31.368Z",
+        "sourceReceiptSha256": "192a38acaa5b21d3626055b1007d456e5a605f5e286f3efba289f21d4d1bc631",
+        "posture": "opened",
+        "physicalPixels": [
+          1812,
+          2176
+        ],
+        "ime": "Gboard",
+        "primaryMetric": {
+          "name": "input-event timestamp to next requestAnimationFrame",
+          "includesDispatchDelay": true,
+          "count": 25,
+          "medianMs": 9.1,
+          "p95Ms": 19,
+          "maxMs": 23.1,
+          "thresholdMs": 100
+        },
+        "listenerToFrameMetric": {
+          "name": "input listener execution to next requestAnimationFrame",
+          "medianMs": 8.5,
+          "p95Ms": 18.6,
+          "maxMs": 22.4,
+          "differentStartPointFromPrimaryMetric": true
+        },
+        "longTaskCount": 0,
+        "coverage": {
+          "expectedEvents": 25,
+          "actualEvents": 25,
+          "droppedEvents": 0,
+          "extraEvents": 0,
+          "firstReplacement": true,
+          "burst": true,
+          "resumedAfter750ms": true,
+          "exactlyOneEventPerTap": true
+        },
+        "backspaceCorrectionIncluded": false,
+        "allEventsTrusted": true,
+        "frameValueRecorded": false,
+        "paintMeasured": false
+      }
+    ],
+    "sourceIdentity": {
+      "appSha256": "90d8832cea578d0097c8a6698feaa9a74f3c8e1dd8e9d26d26f7672024587a05",
+      "motionSha256": "8b9a8a000c48aa337a3dc1a415faa681c4f9367a60470749103a33a2afd4af35",
+      "shellSha256": "41dedbc33fd7ae4193187dae5814db850191c96bf6065d89c5af4b5b8a0242df"
+    },
+    "frameValueLimitation": "First51 captures do not record frameValue; render opportunity is not actual text paint. Later diagnostic helpers may add that guard without product changes."
+  },
+  "routeObservation": {
+    "status": "reported-actual-app-response-full-flow-acceptance-pending",
+    "geocoder": "IGN",
+    "routeResponseHttpStatus": 200,
+    "primary": {
+      "distanceMeters": 552136,
+      "durationSeconds": 21716,
+      "geometryPoints": 11062
+    },
+    "alternative": {
+      "distanceMeters": 590386,
+      "durationSeconds": 22917,
+      "geometryPoints": 8444
+    },
+    "preciseLocationsPublished": false
+  },
+  "nativeDateTimeObservation": {
+    "status": "native-date-time-and-final-aggregate-observed-individual-back-skip-not-accepted",
+    "qaDate": "2026-10-31",
+    "time": "08:30",
+    "backAndSkipAccepted": false,
+    "finalAggregatePassRecorded": true,
+    "aggregateReceiptSha256": "d1305cf3f80b179fbb9dd261d27d4d0c2eacc12285565e4d808dafa48b4e603d",
+    "individualBackSkipPathsIndependentlyEstablished": false
+  },
+  "privateQaFuelObservations": {
+    "status": "strict-failures-present-acceptance-pending",
+    "attempts": [
+      {
+        "attempt": "starting level",
+        "rawStatus": "FAIL",
+        "statusScope": "Preliminary private QA only; strict failure is retained even when all input frames are below100ms.",
+        "checkedAt": "2026-10-27T18:54:44.226Z",
+        "sourceReceiptSha256": "a07410fd36f156bf28618c23377bc17c0328df31a12ff2588cc1b2ab58a93e38",
+        "inputs": 4,
+        "primaryMetric": {
+          "name": "input-event timestamp to next requestAnimationFrame",
+          "medianMs": 10.0,
+          "p95Ms": 15.7,
+          "maxMs": 15.7,
+          "thresholdMs": 100
+        },
+        "longTaskDurationsMs": [
+          73
+        ],
+        "coverage": {
+          "expectedEvents": 4,
+          "actualEvents": 4,
+          "droppedEvents": 0,
+          "extraEvents": 0,
+          "firstReplacement": true,
+          "burst": true,
+          "resumedAfter750ms": true,
+          "exactlyOneEventPerTap": true
+        },
+        "frameValueRecorded": true,
+        "paintMeasured": false,
+        "longTaskTimingContext": {
+          "durationMs": 73,
+          "endedBeforeThirdInputMs": 98.9,
+          "inReportedPause": true,
+          "causalAttribution": "Unconfirmed; timing does not invalidate the strict failure."
+        }
+      },
+      {
+        "attempt": "starting level retry",
+        "rawStatus": "FAIL",
+        "statusScope": "Preliminary private QA only; strict failure is retained even when all input frames are below100ms.",
+        "checkedAt": "2026-10-27T18:55:25.271Z",
+        "sourceReceiptSha256": "ba8fb6a39124a62331d857501f5ed20a1c8671ec348eed4f0cddbe8cd1aecaa7",
+        "inputs": 4,
+        "primaryMetric": {
+          "name": "input-event timestamp to next requestAnimationFrame",
+          "medianMs": 10.8,
+          "p95Ms": 18.6,
+          "maxMs": 18.6,
+          "thresholdMs": 100
+        },
+        "longTaskDurationsMs": [
+          66
+        ],
+        "coverage": {
+          "expectedEvents": 4,
+          "actualEvents": 4,
+          "droppedEvents": 0,
+          "extraEvents": 0,
+          "firstReplacement": true,
+          "burst": true,
+          "resumedAfter750ms": true,
+          "exactlyOneEventPerTap": true
+        },
+        "frameValueRecorded": true,
+        "paintMeasured": false
+      },
+      {
+        "attempt": "capacity retry",
+        "rawStatus": "PASS",
+        "statusScope": "Preliminary private QA only; strict failure is retained even when all input frames are below100ms.",
+        "checkedAt": "2026-10-27T18:55:32.615Z",
+        "sourceReceiptSha256": "044d4a67439e95d4aa0726780fcd23f09305f15bff6cc70c118508f3d9787e56",
+        "inputs": 4,
+        "primaryMetric": {
+          "name": "input-event timestamp to next requestAnimationFrame",
+          "medianMs": 12.7,
+          "p95Ms": 14,
+          "maxMs": 14,
+          "thresholdMs": 100
+        },
+        "longTaskDurationsMs": [],
+        "coverage": {
+          "expectedEvents": 4,
+          "actualEvents": 4,
+          "droppedEvents": 0,
+          "extraEvents": 0,
+          "firstReplacement": true,
+          "burst": true,
+          "resumedAfter750ms": true,
+          "exactlyOneEventPerTap": true
+        },
+        "frameValueRecorded": true,
+        "paintMeasured": false
+      },
+      {
+        "attempt": "consumption retry",
+        "rawStatus": "FAIL",
+        "statusScope": "Preliminary private QA only; strict failure is retained even when all input frames are below100ms.",
+        "checkedAt": "2026-10-27T18:55:40.399Z",
+        "sourceReceiptSha256": "80d3fe720dc171e0b5cd3facd2a26e97a987747445c75f5a67eb1410b2bec027",
+        "inputs": 3,
+        "primaryMetric": {
+          "name": "input-event timestamp to next requestAnimationFrame",
+          "medianMs": 11.3,
+          "p95Ms": 12.3,
+          "maxMs": 12.3,
+          "thresholdMs": 100
+        },
+        "longTaskDurationsMs": [
+          68
+        ],
+        "coverage": {
+          "expectedEvents": 3,
+          "actualEvents": 3,
+          "droppedEvents": 0,
+          "extraEvents": 0,
+          "firstReplacement": true,
+          "burst": true,
+          "resumedAfter750ms": true,
+          "exactlyOneEventPerTap": true
+        },
+        "frameValueRecorded": true,
+        "paintMeasured": false
+      },
+      {
+        "attempt": "reserve retry",
+        "rawStatus": "FAIL",
+        "statusScope": "Preliminary private QA only; strict failure is retained even when all input frames are below100ms.",
+        "checkedAt": "2026-10-27T18:55:48.182Z",
+        "sourceReceiptSha256": "3de1ae928bddfe9f1773273e2a3bc0619eb9849946954adc2263473e6b1ccc85",
+        "inputs": 3,
+        "primaryMetric": {
+          "name": "input-event timestamp to next requestAnimationFrame",
+          "medianMs": 10.8,
+          "p95Ms": 12,
+          "maxMs": 12,
+          "thresholdMs": 100
+        },
+        "longTaskDurationsMs": [
+          55
+        ],
+        "coverage": {
+          "expectedEvents": 3,
+          "actualEvents": 3,
+          "droppedEvents": 0,
+          "extraEvents": 0,
+          "firstReplacement": true,
+          "burst": true,
+          "resumedAfter750ms": true,
+          "exactlyOneEventPerTap": true
+        },
+        "frameValueRecorded": true,
+        "paintMeasured": false
+      }
+    ],
+    "allInputFramesBelow100ms": true,
+    "strictFailuresRetained": true,
+    "failuresNotRescoredAsPass": true,
+    "cause": "Main-thread Long Tasks observed within capture windows, between sampled input-to-frame windows; source and cause unconfirmed.",
+    "overlapSampledInputToFrameWindows": false
+  },
+  "ordinarySavedUiObservation": {
+    "status": "observed-not-complete-behavior-acceptance",
+    "savedTripRetained": true,
+    "restoredRoadSummary": "590km /6h22",
+    "readyNextStop": "existing manually selected motorway waypoint",
+    "qaPlannedArrival": "2026-10-31T10:40",
+    "liveEtaAccepted": false,
+    "progress": "0/2 reached",
+    "privateScreenshotsCommitted": false,
+    "newUpstreamRoadRecheckEstablishedByTheseImages": false
+  },
+  "privateQaBudgetObservation": {
+    "status": "preliminary-private-QA-only",
+    "rawStatus": "PASS",
+    "sourceReceiptSha256": "d76907cadf610d295967b589571ce28641505fb5fac4d4ff0f7ab2c14b9df309",
+    "inputs": 6,
+    "metric": "input-event timestamp to next requestAnimationFrame",
+    "medianMs": 12.65,
+    "p95Ms": 23.7,
+    "maxMs": 23.7,
+    "longTaskCount": 0,
+    "paintMeasured": false
+  },
+  "privateQaAggregate": {
+    "status": "frames-below-limit-with-four-strict-failures-not-clean-pass",
+    "inputs": 75,
+    "maxInputEventToFrameMs": 27.5,
+    "latencyBudgetMs": 100,
+    "strictLongTaskFailures": 4,
+    "longTaskDurationsMs": [
+      73,
+      66,
+      68,
+      55
+    ],
+    "allFailedAttemptsRetained": true,
+    "ordinaryNonDebuggableMetricsDirectlyMeasured": false
+  },
+  "highestPriorityPhoneFollowup": {
+    "hypothesis": "Unapplied fuel prompt may schedule avoidable full-road autosaves; source/cause of observed main-thread Long Tasks is unconfirmed.",
+    "causalStackProofAvailable": false,
+    "causeEstablishedForLongTasks": false,
+    "status": "investigation-required",
+    "requirements": [
+      "Preserve strict failed attempts",
+      "Capture actual scheduling/call-stack relationship",
+      "Retain legitimate persistence and immediate cancellation behavior",
+      "Do not treat sub100ms input frames as a clean-window pass"
+    ]
+  },
+  "ordinaryGoogleHandoff": {
+    "status": "received-intent-only-navigation-not-accepted",
+    "provider": "Google Maps",
+    "externalDrivingNavigationRequestReceived": true,
+    "selectedNextStopDestinationMatchedPrivately": true,
+    "intentReceiptSha256": "898fb90267798757726e6d9746fe4253c6e1de442057d40227df1e2e9d4f0111",
+    "receiverScreen": "pin only; no route or active navigation",
+    "systemLocationEnabled": false,
+    "locationStateReceiptSha256": "6955b53931efe5baa4931e8f0563f967735c803d937b139b97d5e4ffb025ceeb",
+    "combinedLocationAndGoogleAccuracyPrompt": "declined",
+    "appPermissionGrantsDoNotEstablishSystemLocationEnabled": true,
+    "rawUriHostAndCoordinatesPublished": false,
+    "gpsNavigationAccepted": false,
+    "foldAccepted": false,
+    "passiveResumeAccepted": false,
+    "privatePinOnlyCaptureSha256": "e56bf1836a27c70fd8218e3082ed66c507a93475e8775eebae6a58520797a0d6"
+  },
+  "remainingPhysicalActions": {
+    "locationEnableRequestedFromUser": true,
+    "genuineHumanFoldRequested": true,
+    "systemLocationEnabledObserved": false,
+    "humanHingeTransitionAccepted": false,
+    "activeNavigationAccepted": false,
+    "passiveResumeAccepted": false
+  }
+}

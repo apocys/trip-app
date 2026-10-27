@@ -1,0 +1,73 @@
+# Z Fold acceptance — 27 October 2026
+
+**Status: partial observations; full phone acceptance pending.** The ordinary signed beta5 is now installed and retained saved-trip UI has been observed. Keyboard clean-window, human hinge and Maps acceptance remain open. The [sanitized receipt](assets/zfold-acceptance-2026-10-27/verification.json) records completed and open checks separately for the private profiling variant and ordinary signed beta5.
+
+Acquisition began with a connected, unlocked Samsung Z Fold5 (SM-F946B), Android API 36, running beta4. Its compatible beta signing identity was retained for the updates. The updates use an in-place path without uninstall or data clear. The private QA timings do not directly measure the ordinary artifact. The ordinary update and retained saved-trip UI are now observed; remaining behavior checks are pending. No device serial, signing-key path, password, development hostname, precise GPS or private venue capture belongs in public evidence.
+
+## Candidate and evidence boundaries
+
+The intended runtime is revision `afaf824`: app `90d8832c`, motion `8b9a8a00`, shell `41dedbc3`. Both variants must use the same verified temporary HTTPS development service and provider configuration. This is development hosting, not production acceptance. The private beta5 QA update (version code `20261027`) was installed for profiling, then replaced by ordinary beta5; it is not currently installed. Its update used no uninstall or data clear. The ordinary signed **0.3.0-beta.5**, version code **20261028**, is now installed in place and verified **non-debuggable**. Its APK SHA-256 is `97e2d920c80ec1dbbed64943eee76a781353ea15496228a47eda8ddae2f8132b`. Installation succeeded without uninstall/data clear, and existing location/notification grants were retained. Remaining behavioral acceptance is pending. The initial opened phone geometry is 1812×2176 pixels at density 420 and font scale 1.0; each genuinely observed posture needs its own geometry record.
+
+- **Private profiling variant:** temporary debugging verified **17/17 loaded modules** and enabled input-event-to-frame measurement before this variant was replaced. Its quantitative results belong to this variant.
+- **Ordinary signed beta5:** the final higher-code update must be non-debuggable. Its installation, retained value, UI, keyboard, navigation handoff and real fold behavior require a separate retest. Profiling observations do not become direct measurements of its non-debuggable WebView. Direct ordinary-build CDP inspection is unavailable; its signed artifact and service binding are separate evidence.
+
+## Ordinary signed beta5 — installation observed
+
+The retained saved-trip list, restored trip summary (**590 km / 6h22**) and Ready screen are captured locally on the ordinary build. Ready shows the existing manually selected motorway stop, a **31 October 10:40 planned arrival** and **0/2 reached**. This is observed saved-value/UI retention, not a newly verified live ETA or a completed trip. Private venue screenshots remain off Git.
+
+Human hardware folding and Maps GPS navigation/resume have **not** yet been accepted; the received handoff is recorded separately below. The ordinary build's UI/keyboard/fold/navigation retest remains incomplete; the numeric profiling results below belong to the private QA variant.
+
+### Google Maps handoff — received, navigation unaccepted
+
+The ordinary build sent an external driving/navigation request for the selected next stop, and the installed Google Maps receiving activity received it. The destination binding was checked privately. The observed receiving screen contains a **pin only**, not a route or active navigation, so this establishes handoff receipt only.
+
+Android system Location is reported **off**. The combined provider prompt to activate Location and Google accuracy was declined; permission grants retained by the app are not evidence that the system location service is enabled. No phone GPS navigation, hardware fold or passive resume is accepted. Enabling Location and genuinely folding the phone have been requested from the user and remain awaiting observation. The raw handoff URI, host and coordinates stay private.
+
+## Private QA observations collected — final acceptance pending
+
+The opened phone has recorded these genuine Gboard observations on the private profiling variant:
+
+| Field | Input events | Median | p95 | Maximum |
+| --- | --- | --- | --- | --- |
+| Departure | 26 | 8.6 ms | 16.8 ms | 27.5 ms |
+| Destination | 25 | 9.1 ms | 19.0 ms | 23.1 ms |
+
+All 51 events were recorded with zero observed Long Tasks, dropped events or extras. Departure includes a backspace correction; both runs include first, burst and resumed input. The **primary metric starts at the input-event timestamp**, including dispatch delay before the listener. Listener-to-frame observations remain separately labelled and must not be silently compared with this metric. These first captures do not record the field value at the animation frame; they establish a rendering opportunity, not measured text paint. Later acquisition may add that diagnostic check without changing the product.
+
+The acquisition owner also reports actual app IGN selection and an HTTP 200 road response: **552.136 km / 21,716 seconds / 11,062 points**, with a **590.386 km / 22,917-second / 8,444-point** alternative. Native calendar and time-picker taps selected the 31 October QA date and 08:30. A later final aggregate check is recorded, but does not independently prove each Back/Skip path. Complete-flow review, Back/Skip, clean fuel observation windows, genuine hardware fold and Maps resume remain **pending**. The final ordinary artifact is installed, but its behavioral retest is incomplete. These preliminary observations do not accept those stages or the non-debuggable final build.
+
+### Fuel observations — strict failures retained
+
+Further opened-phone QA attempts have input-to-frame results below 100 ms, but several **fail the strict acquisition check because a main-thread Long Task occurred within the observation window, between sampled input frames**. They are not clean passes and are retained alongside the successful capacity attempt.
+
+| Attempt | Inputs | Median / maximum | Observed Long Task | Raw result |
+| --- | --- | --- | --- | --- |
+| Starting level | 4 | 10.0 / 15.7 ms | 73 ms | **Fail** |
+| Starting level, retry | 4 | 10.8 / 18.6 ms | 66 ms | **Fail** |
+| Capacity, retry | 4 | 12.7 / 14.0 ms | None | Pass, preliminary QA only |
+| Consumption, retry | 3 | 11.3 / 12.3 ms | 68 ms | **Fail** |
+| Reserve, retry | 3 | 10.8 / 12.0 ms | 55 ms | **Fail** |
+
+The initial level attempt's 73 ms main-thread task occurred during the pause and ended about 98.9 ms before the third input. The recorded Long Tasks do not overlap the sampled input-to-frame windows; their source remains unconfirmed. This timing context does not identify its cause or excuse the strict failure. A sub-100-ms input frame does not erase another recorded main-thread stall, prove paint or establish overall phone responsiveness. Across all current QA fields, **75 genuine inputs** remain below the 100 ms frame limit (27.5 ms maximum), including a six-input budget observation. The four strict failures above remain failures. Further acquisition and final ordinary-build behavior acceptance remain pending.
+
+## Required physical checks
+
+| Check | Required evidence | Status |
+| --- | --- | --- |
+| Signed update and data retention | Ordinary beta5 installed in place, verified non-debuggable; grants and saved-trip UI retained | Observed; remaining behavior pending |
+| Runtime parity | Private QA loaded bytes match 17/17 modules; ordinary direct CDP is unavailable and artifact/service binding is separate | Observed for private QA only |
+| Current physical-phone IME input | Genuine observed taps on the phone's existing **Gboard** (`com.google.android.inputmethod.latin`), exact text/focus retention, first/burst/resumed input, unchanged **100 ms** limit; no emulator or programmatic-text substitution | Pending |
+| Date/time, Back and Skip | Native date/time and final aggregate observed; individual Back/Skip coverage not independently established | Partial |
+| Human fold/unfold | A person physically changes the hinge; capture opened and folded layouts, keyboard/focus, retained trip and visible primary action | Pending |
+| Existing Maps navigation resume | Handoff receipt observed; system Location off and pin-only receiver. Genuine active navigation and human-fold passive resume still required | Pending |
+| Final ordinary beta5 retest | Non-debuggable signed artifact installed last; repeat UI, keyboard, hinge, handoff and return checks on that artifact | Pending |
+
+Keep the phone's existing Gboard IME unchanged. Record actual keyboard geometry in each posture rather than reusing emulator or previous-posture coordinates. ADB posture or window-size overrides do not prove a human hinge transition. Input-event-to-animation-frame describes a rendering opportunity, not physical screen paint or touch-to-photon latency. Raw acquisition remains in ignored local evidence; public screenshots must omit precise locations and private venues.
+
+## Highest-priority phone investigation
+
+Investigate whether an **unapplied fuel prompt schedules avoidable full-road autosaves**. This is a hypothesis candidate for unnecessary work, not a demonstrated cause of the 55–73 ms Long Tasks. Capture the scheduling/call-stack relationship before attributing or changing it. Preserve the failed windows and legitimate persistence/cancellation behavior; sub-100-ms frames alone do not close clean responsiveness acceptance.
+
+## Remaining release gates
+
+Overall phone acceptance remains pending despite the observed ordinary installation and retained UI. Authentic commercial tolls, attributed venue ratings, hotel prices and live EV data, production hosting/operations, iOS, broader lifecycle recovery and uncoached traveller acceptance remain open. A successful local signed Android check would close only the specific device/build behaviors actually demonstrated.
