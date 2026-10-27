@@ -69,6 +69,31 @@ test('hydration reserves layout and welcomes once without preloading animation c
   cleanup(image);
 });
 
+test('repeated idle resets do not measure layout or restart poster decoding', () => {
+  const image = new ImageStub();
+  let layoutReads = 0, sourceWrites = 0, stateWrites = 0, source = '';
+  const bounds = image.getBoundingClientRect.bind(image);
+  image.getBoundingClientRect = () => { layoutReads++; return bounds(); };
+  Object.defineProperty(image, 'src', { get: () => source, set: value => { sourceWrites++; source = value; } });
+  image.dataset = new Proxy(image.dataset, { set(target, key, value) { stateWrites++; target[key] = value; return true; } });
+  setMiloState(image, 'think');
+  frame();
+  const lateLoad = image.handlers.load;
+  resetMilo(image);
+  const settled = { layoutReads, sourceWrites, stateWrites };
+  for (let key = 0; key < 12; key++) assert.equal(resetMilo(image), true);
+  lateLoad();
+  assert.deepEqual({ layoutReads, sourceWrites, stateWrites }, settled);
+  assert.equal(image.src, '/assets/mascot/idle.png');
+  assert.equal(image.dataset.miloPlaying, 'false');
+  assert.equal(frames.size, 0);
+  setMiloState(image, 'confirm');
+  frame();
+  image.dispatchEvent(new Event('load'));
+  assert.equal(image.dataset.miloPlaying, 'true', 'a later real event can still play');
+  cleanup(image);
+});
+
 test('completed events return to a still and stale loads cannot restart a settled query', context => {
   context.mock.timers.enable({ apis: ['setTimeout'] });
   const image = new ImageStub();

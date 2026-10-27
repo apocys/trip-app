@@ -162,6 +162,9 @@ export function hydrateMilo(root = document) {
 export function setMiloState(image, state) {
   if (!image || !Object.hasOwn(MILO_CLIPS, state)) return false;
   const mount = mountMilo(image);
+  // Typing repeatedly requests idle. Keep its settled poster without measuring
+  // layout or restarting image decoding; real animation events still restart.
+  if (state === 'idle' && mount.state === 'idle') return true;
   mount.state = state;
   mount.inViewport = inView(image);
   mount.completed = !MILO_CLIPS[state].loop && (document.hidden || !!motionPreference?.matches || manuallyPaused || !mount.inViewport);

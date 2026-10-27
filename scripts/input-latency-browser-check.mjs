@@ -10,7 +10,7 @@ import {showTripStage} from './browser-navigation.mjs';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright');
 const output=path.resolve(process.env.QA_OUTPUT_DIR??'work/qa-input-latency');
 await mkdir(output,{recursive:true});
-const files=['public/app.js','public/locations.mjs','public/map.mjs','public/itinerary-comparison-ui.mjs','public/deferred-save.mjs','public/deferred-presentation.mjs','public/energy-plan-ui.mjs','public/trip-questions.mjs','public/trip-schedule-ui.mjs','public/trip-source-preparation-ui.mjs','public/trip-input-review-ui.mjs','public/traveller-profile-ui.mjs','public/departure-energy-ui.mjs','public/index.html','public/sw.js','public/shell-manifest.json','scripts/fixtures/trip-meal-preparation-e2e.mjs','scripts/input-latency-browser-check.mjs'];
+const files=['public/app.js','public/locations.mjs','public/map.mjs','public/motion.mjs','public/itinerary-comparison-ui.mjs','public/deferred-save.mjs','public/deferred-presentation.mjs','public/energy-plan-ui.mjs','public/trip-questions.mjs','public/trip-schedule-ui.mjs','public/trip-source-preparation-ui.mjs','public/trip-input-review-ui.mjs','public/traveller-profile-ui.mjs','public/departure-energy-ui.mjs','public/index.html','public/sw.js','public/shell-manifest.json','scripts/fixtures/trip-meal-preparation-e2e.mjs','scripts/input-latency-browser-check.mjs'];
 const hashes=async()=>Object.fromEntries(await Promise.all(files.map(async file=>[file,createHash('sha256').update(await readFile(file)).digest('hex')])));
 const sourceHashes=await hashes(),checks=[],metrics=[],errors=[],screenshots=[],releases=new Set();
 const budgetMs=100;
