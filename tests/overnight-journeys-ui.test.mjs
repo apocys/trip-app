@@ -295,3 +295,8 @@ test('overnight tools with no search or authority do not read the full itinerary
  const before=state.planReads;for(let i=0;i<5;i++){state.ui.render();assert.deepEqual(state.ui.getAutomaticState(),{ready:false,busy:false,reason:'road'});assert.deepEqual(state.ui.getSourceRecords(),[]);state.ui.getAutomaticRevision();}
  assert.equal(state.planReads,before);assert.equal(state.container.hidden,true);
 }));
+
+test('budget revocation drops old overnight quote authority without reading a road projection',()=>controllerTest(async s=>{
+ s.ui.setStayAreas(areas(s.value));s.ui.setHotelQuotes(rates(),query());assert.equal(s.ui.getSourceRecords().length,1);const before=s.planReads;
+ s.ui.revokeContext();assert.equal(s.planReads,before);assert.equal(s.container.hidden,true);assert.deepEqual(s.ui.getSourceRecords(),[]);assert.equal(s.planReads,before);assert.equal(s.automaticResults.length,0);assert.equal(s.published,0);
+}));

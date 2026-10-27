@@ -8,7 +8,7 @@ const numeric=(value,maximum)=>typeof value==='number'&&Number.isFinite(value)&&
 /** Quotes are explicit, memory-only requests for the current discovered stations. */
 export function createEvQuotes({container,t,getLanguage,onData=data=>{},onBusy=value=>{},getArrivalInput=()=>null}) {
  let stations=[],stationToken='',controller=null,generation=0,result=null,status='',busy=false,destroyed=false;
- let arrivalController=null,arrivalGeneration=0,arrivalCapture=null,arrivalValues=null,arrivalStatus='',arrivalTimer=null;
+ let arrivalController=null,arrivalGeneration=0,arrivalCapture=null,arrivalValues=null,arrivalStatus='',arrivalTimer=null,contextBusyChanged=false;
  let vehicles=[],catalogStatus='idle',catalogAttempted=false,catalogController=null;
  let values={stationId:'',vehicleId:'',socStart:'20',socEnd:'80',startTime:'',tariffIds:'',maxMonthlyFees:'0'};
  const selected=key=>container.querySelector(`[data-ev-input="${key}"]`);
@@ -17,9 +17,9 @@ export function createEvQuotes({container,t,getLanguage,onData=data=>{},onBusy=v
  function arrivalInput(){try{return getArrivalInput();}catch{return null;}}
  function captureArrival(){const matches=stations.filter(station=>station.id===values.stationId);return matches.length===1?captureEvArrival(arrivalInput(),matches[0]):null;}
  function arrivalIdentity(capture){return capture?JSON.stringify([capture.fingerprint,capture.stationFingerprint,values.stationId,values.vehicleId,stationToken]):'';}
- function clearArrival({clearFields=false,preserveKey=''}={}){arrivalGeneration++;arrivalController?.abort();arrivalController=null;clearTimeout(arrivalTimer);arrivalTimer=null;if(clearFields&&arrivalValues){for(const key of ['socStart','startTime'])if(key!==preserveKey){values[key]='';const input=selected(key);if(input)input.value='';}}arrivalCapture=null;arrivalValues=null;arrivalStatus='';notifyBusy();}
- function sync(){if(destroyed)return;readInputs();if(arrivalCapture){const next=captureArrival();if(!next||arrivalCapture.identity!==arrivalIdentity(next)||arrivalCapture.expiresAt<=Date.now()||arrivalValues?.expiresAt<=Date.now()){clearArrival({clearFields:true});invalidate();arrivalStatus='changed';renderResult();}}}
- function invalidate(){generation++;controller?.abort();controller=null;result=null;status='';if(busy){busy=false;notifyBusy();}}
+ function clearArrival({clearFields=false,preserveKey='',notify=true}={}){arrivalGeneration++;arrivalController?.abort();arrivalController=null;clearTimeout(arrivalTimer);arrivalTimer=null;if(clearFields&&arrivalValues){for(const key of ['socStart','startTime'])if(key!==preserveKey){values[key]='';const input=selected(key);if(input)input.value='';}}arrivalCapture=null;arrivalValues=null;arrivalStatus='';if(notify)notifyBusy();}
+ function sync(){if(destroyed)return;if(contextBusyChanged){contextBusyChanged=false;notifyBusy();renderResult();}readInputs();if(arrivalCapture){const next=captureArrival();if(!next||arrivalCapture.identity!==arrivalIdentity(next)||arrivalCapture.expiresAt<=Date.now()||arrivalValues?.expiresAt<=Date.now()){clearArrival({clearFields:true});invalidate();arrivalStatus='changed';renderResult();}}}
+ function invalidate(notify=true){generation++;controller?.abort();controller=null;result=null;status='';if(busy){busy=false;if(notify)notifyBusy();}}
  const money=value=>Number.isInteger(value)&&value>=0?new Intl.NumberFormat(getLanguage()==='fr'?'fr-FR':'en-GB',{style:'currency',currency:'EUR'}).format(value/100):t('evQuoteUnknownValue');
  const number=value=>new Intl.NumberFormat(getLanguage()==='fr'?'fr-FR':'en-GB',{maximumFractionDigits:1}).format(value);
  function label(key,translation,type='text',attributes=''){
@@ -51,8 +51,9 @@ export function createEvQuotes({container,t,getLanguage,onData=data=>{},onBusy=v
   const requestController=new AbortController(),requestGeneration=arrivalGeneration;arrivalController=requestController;arrivalCapture={...capture,identity:arrivalIdentity(capture)};arrivalStatus='loading';notifyBusy();renderResult();
   try{
    const response=await fetch('/api/ev/arrival-preview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(capture.request),signal:requestController.signal});
-   const data=await response.json();readInputs();const next=captureArrival();
+   const data=await response.json();
    if(destroyed||requestController.signal.aborted||arrivalGeneration!==requestGeneration)return;
+   readInputs();const next=captureArrival();
    if(!next||arrivalCapture.identity!==arrivalIdentity(next)){clearArrival({clearFields:true});arrivalStatus='changed';renderResult();return;}
    if(response.status===429&&['PLANNER_CAPACITY','RATE_LIMITED'].includes(data?.error?.code)){arrivalCapture=null;arrivalStatus=data.error.code==='PLANNER_CAPACITY'?'capacity':'rate-limit';return;}
    const validated=response.ok?validateEvArrival(data,capture):null;
@@ -75,7 +76,8 @@ export function createEvQuotes({container,t,getLanguage,onData=data=>{},onBusy=v
   try{
    const response=await fetch('/api/ev/session-estimates',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(request),signal:requestController.signal});
    const data=await response.json();
-   sync();if(destroyed||requestController.signal.aborted||generation!==requestGeneration||quoteArrivalIdentity!==(arrivalCapture?.identity??null))return;
+   if(destroyed||requestController.signal.aborted||generation!==requestGeneration)return;
+   sync();if(quoteArrivalIdentity!==(arrivalCapture?.identity??null))return;
    if(!response.ok){status=response.status===429&&data?.error?.code==='PLANNER_CAPACITY'?'capacity':response.status===429&&data?.error?.code==='RATE_LIMITED'?'rate-limit':response.status===400||response.status===409?'station-expired':'unavailable';result=null;}
    else{result=data;status=typeof data?.status==='string'?data.status:'unavailable';if(status==='ready')onData(data);}
   }catch{if(!requestController.signal.aborted&&generation===requestGeneration){status='unavailable';result=null;}}
@@ -112,5 +114,5 @@ export function createEvQuotes({container,t,getLanguage,onData=data=>{},onBusy=v
  }
  const lostContext=()=>{clearArrival({clearFields:true});invalidate();arrivalStatus='changed';renderResult();};
  globalThis.addEventListener?.('offline',lostContext);globalThis.addEventListener?.('pagehide',lostContext);
- return {getVehicleOptions(){readInputs();return {vehicleId:values.vehicleId,vehicles:structuredClone(vehicles)};},sync,setStations(nextStations,token=''){readInputs();clearArrival({clearFields:true});invalidate();stationToken=typeof token==='string'?token:'';stations=Array.isArray(nextStations)?nextStations.filter(station=>station&&typeof station.id==='string'&&typeof station.name==='string').slice(0,50):[];if(!stations.some(station=>station.id===values.stationId))values.stationId='';render();},render,destroy(){destroyed=true;catalogController?.abort();clearArrival();invalidate();globalThis.removeEventListener?.('offline',lostContext);globalThis.removeEventListener?.('pagehide',lostContext);container.replaceChildren();}};
+ return {getVehicleOptions(){readInputs();return {vehicleId:values.vehicleId,vehicles:structuredClone(vehicles)};},sync,revokeContext(){if(destroyed||!arrivalCapture&&!arrivalController)return;clearArrival({clearFields:true,notify:false});invalidate(false);arrivalStatus='changed';contextBusyChanged=true;const output=container.querySelector('[data-ev-results]');if(output)output.textContent='';const button=container.querySelector('[data-ev-submit]');if(button)button.disabled=true;},setStations(nextStations,token=''){readInputs();clearArrival({clearFields:true});invalidate();stationToken=typeof token==='string'?token:'';stations=Array.isArray(nextStations)?nextStations.filter(station=>station&&typeof station.id==='string'&&typeof station.name==='string').slice(0,50):[];if(!stations.some(station=>station.id===values.stationId))values.stationId='';render();},render,destroy(){destroyed=true;catalogController?.abort();clearArrival();invalidate();globalThis.removeEventListener?.('offline',lostContext);globalThis.removeEventListener?.('pagehide',lostContext);container.replaceChildren();}};
 }

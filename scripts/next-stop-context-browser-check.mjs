@@ -49,7 +49,9 @@ async function banner(){await page.evaluate(()=>{if(document.querySelector('[dat
 async function screenshot(name){await banner();await page.screenshot({path:path.join(output,name)});screenshots.push(name);}
 async function assertDestination(stop){const url=new URL(await panel.locator('[data-next-launch]').getAttribute('href'));assert.equal(url.hostname,'www.google.com');assert.equal(url.searchParams.get('destination'),`${stop.point.coordinates[1]},${stop.point.coordinates[0]}`);assert.equal(url.searchParams.has('origin'),false);}
 try{
- await page.clock.install({time:new Date()});
+ // Use the browser's current clock; a Node timestamp captured before CDP can
+ // lag freshly issued server quotes and fabricate a future-observation rejection.
+ await page.clock.install();
  const saved=await fresh(),hotelIndex=saved.snapshot.stops.findIndex(stop=>stop.kind==='stay'),stop=saved.snapshot.stops[hotelIndex],hotel=timeline.locator(`[data-timeline-stop="${stop.id}"]`);
  assert.equal(stop.kind,'stay');assert.ok(stop.phone&&stop.sourceUrl);const expectedClock=await hotel.locator('.timeline-clocks b').first().innerText(),dateLabel=date=>new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'}).format(new Date(`${date}T12:00:00Z`));
  const before=counts();await open();assert.match(await panel.locator('[data-next-arrival]').innerText(),new RegExp(expectedClock.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));

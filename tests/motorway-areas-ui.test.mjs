@@ -105,3 +105,7 @@ test('invalidation callback observes already-revoked identity',async context=>{
  const descriptor={namespace:'motorway-osm',id:area.id,name:area.name,address:area.address,coordinates:area.coordinates};let observed=[];
  h.setInvalidated(()=>observed.push(h.ui.acceptsGoogleVenue(descriptor)));h.ui.cancel();assert.deepEqual(observed,[false]);
 });
+
+test('typing revocation aborts held motorway discovery without review callbacks or accepting its late reply',async context=>{
+ const h=harness(context);let release,callbacks=0;h.setInvalidated(()=>callbacks++);h.setHeld(new Promise(resolve=>release=resolve));h.click('data-motorway-find');const before=callbacks;h.ui.revokeContext();assert.equal(h.requests[0].options.signal.aborted,true);assert.equal(callbacks,before);assert.equal(h.container.hidden,true);release({ok:true,json:async()=>reply()});await new Promise(resolve=>setImmediate(resolve));assert.equal(callbacks,before);h.click('data-motorway-choose','osm-node-1');assert.equal(h.chosen.length,0);
+});

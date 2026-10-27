@@ -14,7 +14,7 @@ export function createTripStopChange({dialog,getState,getLanguage,onApply,onDeta
  const status=key=>{const node=q('[data-change-status]');if(node)node.textContent=text(key);};
  function cancel(){generation++;controller?.abort();controller=null;clearTimeout(expiryTimer);prepared=null;}
  function close(){cancel();if(dialog.open)dialog.close();if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});onReturnFocus(target);}
- function current(){try{return binding===stopChangeIdentity(getState());}catch{return false;}}
+ function current(){try{return binding!==null&&binding===stopChangeIdentity(getState());}catch{return false;}}
  function open(id){
   let state;try{state=getState();}catch{return false;}
   const stop=state?.snapshot?.stops?.find(row=>row.id===id);if(!stop)return false;
@@ -70,5 +70,5 @@ export function createTripStopChange({dialog,getState,getLanguage,onApply,onDeta
  dialog.addEventListener('click',event=>{const button=event.target?.closest?.('button');if(!button||button.disabled)return;if(button.hasAttribute('data-change-close'))close();else if(button.hasAttribute('data-change-apply'))apply();else if(button.hasAttribute('data-change-details')){const id=target;close();onDetails(id);}});
  dialog.addEventListener('cancel',cancel);dialog.addEventListener('close',cancel);
  globalThis.addEventListener?.('offline',()=>{cancel();if(dialog.open){q('[data-change-apply]')?.setAttribute('disabled','');status('road');}onUndoChange();});
- return {open,canUndo,undoLast,cancel};
+ return {revokeContext(){binding=null;cancel();q('[data-change-apply]')?.setAttribute('disabled','');status('changed');},open,canUndo,undoLast,cancel};
 }

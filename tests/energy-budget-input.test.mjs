@@ -39,3 +39,54 @@ test('cash-cap assessment clearing aborts held work, clears published results an
  globalThis.fetch=async()=>{requests++;return {ok:true,json:async()=>result};};assess();await settle();assert.equal(container.querySelector('[data-energy-summary]').textContent,'0 energyCount');ui.clearAssessment();assert.equal(container.querySelector('[data-energy-summary]').textContent,'energySet');assert.equal(container.querySelector('[data-energy-results]').innerHTML,'');assert.equal(container.innerHTML,markup);assert.equal(field.value,'55');
  cap=NaN;const before=requests;assess();await settle();assert.equal(requests,before,'explicit assess still validates the latest cash cap before a request');
 });
+
+
+test('assessment revocation does no source or planning work while preserving current controls',context=>{
+ const globals=['document'],originals=new Map(globals.map(name=>[name,Object.getOwnPropertyDescriptor(globalThis,name)]));
+ Object.defineProperty(globalThis,'document',{configurable:true,writable:true,value:{activeElement:null}});
+ let forbidReads=false,forbiddenReads=0;const read=()=>{if(forbidReads){forbiddenReads++;throw new Error('Typing must not read road, stop or planning context');}};
+ const container=new Container(),ui=createEnergyPlanner({container,t:key=>key,getLanguage:()=> 'en',getKind:()=> 'petrol',getStops:()=>{read();return [];},getPlanningContext:()=>{read();return null;}});
+ context.after(()=>{ui.destroy();for(const [name,descriptor]of originals)if(descriptor)Object.defineProperty(globalThis,name,descriptor);else delete globalThis[name];});
+ ui.restoreDraft(assumptions());ui.setSnapshot(road());const initial=container.querySelector('[data-energy-path="initial"]');initial.value='20';const markup=container.innerHTML;
+ forbidReads=true;ui.clearAssessment();ui.clearStartingEnergy();assert.equal(initial.value,'');assert.equal(container.querySelector('[data-energy-path="initial"]'),initial);assert.equal(container.innerHTML,markup);assert.equal(ui.snapshotDraft().initial,'');assert.equal(ui.snapshotDraft().capacity,'55');
+ assert.equal(container.querySelector('[data-energy-results]').innerHTML,'');assert.equal(forbiddenReads,0);
+});
+
+
+test('draft typing aborts held assessment before cheap notification and late replies cannot revive edit-revert results',async context=>{
+ class Input extends Node{constructor(path,value){super();this.dataset={energyPath:path};this.value=value;}hasAttribute(name){return name==='data-energy-path';}}
+ let held,resolve,reads=0,draftInputs=0;const reply=new Promise(done=>resolve=done),globals=['fetch','document','Element','HTMLButtonElement','HTMLInputElement','HTMLSelectElement'],originals=new Map(globals.map(name=>[name,Object.getOwnPropertyDescriptor(globalThis,name)]));
+ for(const [name,value]of Object.entries({document:{activeElement:null,querySelector:()=>null},Element:Node,HTMLButtonElement:Node,HTMLInputElement:Input,HTMLSelectElement:class extends Input{},fetch:async(path,options)=>{held={path,...options};return reply;}}))Object.defineProperty(globalThis,name,{configurable:true,writable:true,value});
+ const container=new Container(),ui=createEnergyPlanner({container,t:key=>key,getLanguage:()=> 'en',getKind:()=> 'petrol',getStops:()=>[],getPlanningContext:()=>{reads++;return null;},onDraftInput(){assert.equal(held.signal.aborted,true,'Authority must be revoked before host notification');draftInputs++;},onContextChange(){throw new Error('Typing cannot invoke the full host refresh');}});
+ context.after(()=>{ui.destroy();for(const [name,descriptor]of originals)if(descriptor)Object.defineProperty(globalThis,name,descriptor);else delete globalThis[name];});
+ ui.restoreDraft(assumptions());ui.setSnapshot(road());const assess=()=>container.listeners.get('click')({target:new Node()});assess();assert.ok(held);const beforeReads=reads,field=new Input('initial','21');
+ container.listeners.get('input')({type:'input',target:field});assert.equal(ui.snapshotDraft().initial,'21');assert.equal(draftInputs,1);assert.equal(reads,beforeReads);
+ field.value='20';container.listeners.get('input')({type:'input',target:field});assert.equal(draftInputs,2);assert.equal(reads,beforeReads);container.listeners.get('change')({type:'change',target:field});assert.equal(draftInputs,2);
+ resolve({ok:true,json:async()=>({status:'ready',plans:[],recommendationBasis:'complete'})});for(let i=0;i<8;i++)await Promise.resolve();assert.equal(container.querySelector('[data-energy-summary]').textContent,'energySet');assert.equal(container.querySelector('[data-energy-results]').innerHTML,'');
+ field.value='.';container.listeners.get('input')({type:'input',target:field});assert.equal(ui.snapshotDraft().initial,'.','Raw incomplete input is retained and cannot silently reuse old inventory');const previous=held;assess();assert.equal(held,previous,'Explicit Assess still rejects incomplete declarations before sending');
+});
+
+
+for(const [from,to]of [['petrol','ev'],['diesel','ev'],['ev','petrol'],['ev','diesel'],['petrol','diesel'],['diesel','petrol']])test(`${from} to ${to} cannot assess or expose old units before deferred rendering`,async context=>{
+ let kind=from,requests=0;const globals=['fetch','document','Element','HTMLButtonElement'],originals=new Map(globals.map(name=>[name,Object.getOwnPropertyDescriptor(globalThis,name)]));
+ for(const [name,value]of Object.entries({document:{activeElement:null,querySelector:()=>null},Element:Node,HTMLButtonElement:Node,fetch:async()=>{requests++;return {ok:true,json:async()=>({status:'ready',plans:[],recommendationBasis:'complete'})};}}))Object.defineProperty(globalThis,name,{configurable:true,writable:true,value});
+ const planning={departureDate:'2026-10-27',schedule:{version:1,timeZone:'Europe/Paris',departureTime:'08:00',stops:[]},party:{adults:2,children:0,rooms:1},preferences:{maxContinuousDrivingMinutes:120,maxDailyDrivingHours:6},stops:[]};
+ const container=new Container(),ui=createEnergyPlanner({container,t:key=>key,getLanguage:()=> 'en',getKind:()=>kind,getStops:()=>[],getPlanningContext:()=>planning,onDraftInput:()=>{}});
+ context.after(()=>{ui.destroy();for(const [name,descriptor]of originals)if(descriptor)Object.defineProperty(globalThis,name,descriptor);else delete globalThis[name];});
+ ui.restoreDraft({...assumptions(),joint:true});ui.setSnapshot(road());assert.equal(ui.getJourneyRequest().energy.vehicle.kind,from);
+ kind=to;ui.clearAssessment();assert.equal(container.querySelector('[data-energy-compare]').disabled,true,'Old controls cannot offer Assess while waiting for render');
+ container.listeners.get('click')({target:new Node()});assert.equal(requests,0,'Immediate click must not send old vehicle kind');assert.throws(()=>ui.getJourneyRequest(),/source|vehicle|timing|assumptions/);
+ const raw=ui.snapshotDraft();assert.equal(raw.initial,'');assert.equal(raw.capacity,'');assert.equal(raw.consumption,'');
+ ui.render();const reset=ui.snapshotDraft();assert.equal(reset.initial,'');assert.equal(reset.capacity,'');container.listeners.get('click')({target:new Node()});for(let i=0;i<8;i++)await Promise.resolve();assert.equal(requests,0,'New units require fresh declarations after render');
+});
+
+
+test('an assessment response cannot publish against an externally changed vehicle before render',async context=>{
+ let kind='diesel',resolve;const reply=new Promise(done=>resolve=done),globals=['fetch','document','Element','HTMLButtonElement'],originals=new Map(globals.map(name=>[name,Object.getOwnPropertyDescriptor(globalThis,name)]));
+ for(const [name,value]of Object.entries({document:{activeElement:null,querySelector:()=>null},Element:Node,HTMLButtonElement:Node,fetch:async()=>reply}))Object.defineProperty(globalThis,name,{configurable:true,writable:true,value});
+ const container=new Container(),ui=createEnergyPlanner({container,t:key=>key,getLanguage:()=> 'en',getKind:()=>kind,getStops:()=>[],onDraftInput:()=>{}});
+ context.after(()=>{ui.destroy();for(const [name,descriptor]of originals)if(descriptor)Object.defineProperty(globalThis,name,descriptor);else delete globalThis[name];});
+ ui.restoreDraft(assumptions());ui.setSnapshot(road());container.listeners.get('click')({target:new Node()});kind='ev';
+ resolve({ok:true,json:async()=>({status:'ready',plans:[],recommendationBasis:'complete'})});for(let i=0;i<8;i++)await Promise.resolve();
+ assert.equal(container.querySelector('[data-energy-summary]').textContent,'energySet');assert.equal(container.querySelector('[data-energy-results]').innerHTML,'');assert.equal(container.querySelector('[data-energy-compare]').disabled,true);
+});

@@ -19,3 +19,9 @@ test('host can direct missing timing to input review without claiming source rea
 test('EN/FR guided controls have matching keys',()=>assert.deepEqual(Object.keys(guidedTripMessages.en).sort(),Object.keys(guidedTripMessages.fr).sort()));
 
 test('unreadable retained input is an input recovery task, not a supplier outage',async()=>{const h=fixture(),started=h.flow.start();h.setSources(null);h.road.resolve('success');await started;assert.equal(h.continued,0);assert.equal(h.states.at(-1),'inputs');});
+
+test('cheap budget revocation blocks late continuation without calling context or presentation callbacks',async()=>{
+ const road=deferred();let reads=0,callbacks=0,continued=0;
+ const flow=createGuidedTripFlow({getContext:()=>{reads++;return {budget:null};},getSources:()=>{throw new Error('No source traversal during editing');},planRoad:()=>road.promise,onContinue:()=>continued++,onState:()=>callbacks++});
+ const pending=flow.start(),before={reads,callbacks};assert.equal(flow.revokeContext(),true);flow.refresh();assert.deepEqual({reads,callbacks},before);road.resolve('success');await pending;assert.deepEqual({reads,callbacks},before);assert.equal(continued,0);assert.equal(flow.revokeContext(),false);flow.destroy();
+});

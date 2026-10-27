@@ -46,7 +46,7 @@ export function createMotorwayAreasSearch({container,getLanguage,getSnapshot,get
   const route=snapshot.result.routes.find(item=>item.id===snapshot.selectedRouteId),position=roadPositionAtLegTime(route,{legIndex,elapsedSeconds:minutes*60});if(!position)return null;
   return {comparisonContext:{quoteToken:snapshot.result.quoteToken,routeId:snapshot.selectedRouteId,insertionAfterStop:legIndex},coordinates:position.coordinates,identity:JSON.stringify([snapshot.result.quoteToken,snapshot.selectedRouteId,snapshot.origin,snapshot.destination,snapshot.stops,legIndex,minutes,getFoodPreferences(),preference]),expiry:Math.min(Date.parse(snapshot.result.quoteExpiresAt),Date.parse(snapshot.result.fetchedAt)+900000)};
  }
- function clear(message=''){generation++;controller?.abort();controller=null;result=null;captured=null;status=message;showAll=false;clearTimeout(expiryTimer);onReviewInvalidated();}
+ function clear(message='',notify=true){generation++;controller?.abort();controller=null;result=null;captured=null;status=message;showAll=false;clearTimeout(expiryTimer);if(notify)onReviewInvalidated();}
  const valid=()=>Boolean(result&&captured&&context()?.identity===captured.identity&&replyValid(result,Date.now()));
  function venueDescriptor(item){return googleVenueDescriptor({namespace:['services','rest_area'].includes(item.kind)?'motorway-osm':'restaurant-osm',id:item.id,name:item.name,address:item.address,coordinates:item.coordinates});}
  function acceptsGoogleVenue(value){
@@ -112,5 +112,5 @@ export function createMotorwayAreasSearch({container,getLanguage,getSnapshot,get
  function onToggle(event){if(event.target instanceof HTMLDetailsElement&&event.target.hasAttribute('data-motorway-panel'))open=event.target.open;}
  function cancel(){if(destroyed)return;clear('cancelled');render();}
  container.addEventListener('click',onClick);container.addEventListener('change',onChange);container.addEventListener('toggle',onToggle,true);
- return {sync:render,render,cancel,acceptsGoogleVenue,destroy(){releaseMilo(container);personal.destroy();clear();destroyed=true;container.removeEventListener('click',onClick);container.removeEventListener('change',onChange);container.removeEventListener('toggle',onToggle,true);container.replaceChildren();}};
+ return {revokeContext(){if(destroyed)return;clear('changed',false);container.hidden=true;},sync:render,render,cancel,acceptsGoogleVenue,destroy(){releaseMilo(container);personal.destroy();clear();destroyed=true;container.removeEventListener('click',onClick);container.removeEventListener('change',onChange);container.removeEventListener('toggle',onToggle,true);container.replaceChildren();}};
 }

@@ -34,7 +34,7 @@ export function createTripReadiness({container,getInput,getLanguage,onFixExpense
  let witnessed=null,timer=null,destroyed=false,rendered='',stopBindings=new Map();
  const read=()=>{try{return getInput();}catch{return null;}};
  const binding=input=>{try{if(!input)return null;const {now:_now,online:_online,...bound}=input;return JSON.stringify(bound,(_key,value)=>{if(typeof value==='number'&&!Number.isFinite(value))throw new TypeError('readiness binding');return value;});}catch{return null;}};
- function model(){const input=read(),key=binding(input),base=projectTripReadiness(input?{...input,now:now()}:null);if(!base||base.state==='needs-review'||base.expensesInvalid||key!==witnessed)witnessed=null;return projectTripReadiness(input?{...input,now:now()}:null,{reviewed:witnessed!==null&&key===witnessed});}
+ function model(){const input=read(),key=witnessed===null?null:binding(input),base=projectTripReadiness(input?{...input,now:now()}:null);if(!base||base.state==='needs-review'||base.expensesInvalid||key!==witnessed)witnessed=null;return projectTripReadiness(input?{...input,now:now()}:null,{reviewed:witnessed!==null&&key===witnessed});}
  function render(){
   if(destroyed)return;clearTimeout(timer);timer=null;
   const value=model();container.hidden=!value;if(!value){container.replaceChildren();rendered='';return;}
@@ -66,5 +66,5 @@ export function createTripReadiness({container,getInput,getLanguage,onFixExpense
  };
  container.addEventListener?.('click',fix);
  globalThis.addEventListener?.('offline',render);globalThis.addEventListener?.('online',render);
- render();return {render,markReviewed,getModel:model,destroy(){destroyed=true;clearTimeout(timer);container.removeEventListener?.('click',fix);globalThis.removeEventListener?.('offline',render);globalThis.removeEventListener?.('online',render);container.replaceChildren();}};
+ render();return {render,markReviewed,revokeContext(){if(destroyed)return;witnessed=null;clearTimeout(timer);timer=null;rendered='';container.hidden=true;},getModel:model,destroy(){destroyed=true;clearTimeout(timer);container.removeEventListener?.('click',fix);globalThis.removeEventListener?.('offline',render);globalThis.removeEventListener?.('online',render);container.replaceChildren();}};
 }

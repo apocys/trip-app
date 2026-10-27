@@ -1,0 +1,38 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+import {retainEvEnergyResults,evEnergySourceMatches,selectEvEnergySource,EV_ENERGY_SOURCE} from '../public/ev-energy.mjs';
+import {googleVenueDescriptor} from '../public/google-venue-link.mjs';
+import {chargingStationSource,CHARGING_DIRECTORY_SOURCE} from '../public/charging-search.mjs';
+import {easyVenueSource} from '../public/easy-venue-sources.mjs';
+const source=readFileSync(new URL('../public/app.js',import.meta.url),'utf8'),NOW=Date.parse('2026-10-03T08:00:00Z'),iso=value=>new Date(value).toISOString();
+function fixture(){
+ const point={label:'TEST ONLY Charging Place · 1 Charger Street',coordinates:[2.3,48.8]},stop={id:'charge-one',kind:'break',point},data={status:'ready',sourceUrl:EV_ENERGY_SOURCE,sessionToken:'e'.repeat(32),stationId:'IRVE:2.3:48.8',vehicleId:'11111111-2222-4333-8444-555555555555',sessionVehicleLabel:'TEST ONLY EV',sessionPoint:structuredClone(point),socStart:40,socEnd:60,startTimeMinutes:540,observedAt:iso(NOW),sessionExpiresAt:iso(NOW+600000),offers:[{tariffId:'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee',currency:'EUR',startTimeMinutes:540,pointEstimates:[{plug:'ccs',powerKw:50,energyKwh:2,durationMinutes:10,sessionCents:100,sessionEstimateAvailable:true,isAveragePrice:false}]}]},selected=selectEvEnergySource(retainEvEnergyResults([],data,{now:NOW})[0].sources[0],stop,'ev',{now:NOW}),plan={id:'plan-one',expiry:NOW+300000,snapshot:{stops:[stop]},energyDraft:{stops:[{id:stop.id,offers:[{sourceMode:'ev-session',evSource:selected}]}]}};
+ const catalogue={status:'ready',fetchedAt:iso(NOW),stations:[{id:data.stationId,name:'TEST ONLY Charging Place',address:'1 Charger Street',coordinates:[...point.coordinates],sourceUrl:CHARGING_DIRECTORY_SOURCE,availability:'available',priceCents:999,points:[{powerKw:50}]}]};
+ return {stop,data,plan,catalogue};
+}
+function harness(catalogue){
+ const start=source.indexOf('function rememberChargingVenueSources('),end=source.indexOf('\nfunction tripSourceInput()',start);assert.ok(start>=0&&end>start,'private qualified charging identity boundary exists');
+ const scope={chargingData:catalogue,chargingVenueIdentities:[],retainEvEnergyResults,evEnergySourceMatches,googleVenueDescriptor,chargingStationSource,structuredClone,Date:class extends Date{static now(){return NOW;}}};vm.runInNewContext(source.slice(start,end),scope);return scope;
+}
+test('qualified EV identity survives discovery clearing with no availability or price retained',()=>{
+ const f=fixture(),before=structuredClone(f.catalogue),h=harness(f.catalogue);h.rememberChargingVenueSources(f.data);assert.deepEqual(f.catalogue,before);h.chargingData=null;const rows=h.currentChargingVenueSources(f.plan);assert.equal(rows.length,1);assert.deepEqual(JSON.parse(JSON.stringify(easyVenueSource({plan:f.plan,stop:f.stop,chargingSources:rows},{now:NOW}))),{namespace:'charging-irve',id:f.data.stationId,name:'TEST ONLY Charging Place',address:'1 Charger Street',coordinates:[2.3,48.8]});assert.equal(JSON.stringify(rows).includes('available'),false);assert.equal(JSON.stringify(rows).includes('priceCents'),false);assert.equal(JSON.stringify(rows).includes('powerKw'),false);assert.ok(Object.isFrozen(h.chargingVenueIdentities[0]));assert.ok(Object.isFrozen(h.chargingVenueIdentities[0].rows));assert.ok(Object.isFrozen(h.chargingVenueIdentities[0].rows[0].coordinates));rows[0].name='Changed';assert.equal(h.currentChargingVenueSources(f.plan)[0].name,'TEST ONLY Charging Place');
+});
+test('retained identity requires a current selected canonical ticket, exact stop and original expiry',()=>{
+ for(const edit of [f=>f.plan.energyDraft.stops[0].offers[0].evSource={...f.plan.energyDraft.stops[0].offers[0].evSource,sessionToken:'x'.repeat(32)},f=>f.plan.energyDraft.stops[0].offers[0].evSource={...f.plan.energyDraft.stops[0].offers[0].evSource,expiresAt:NOW},f=>f.plan.snapshot.stops[0].point.coordinates[0]+=.01,f=>f.plan.energyDraft.stops[0].offers[0].sourceMode='manual']){const f=fixture(),h=harness(f.catalogue);h.rememberChargingVenueSources(f.data);h.chargingData=null;edit(f);assert.equal(h.currentChargingVenueSources(f.plan).length,0);}
+});
+test('conflicting original catalogue rows remain conflicting and invalid sessions do not capture identity',()=>{
+ const f=fixture();f.catalogue.stations.push({...structuredClone(f.catalogue.stations[0]),name:'Conflicting operator',address:'Other address'});const h=harness(f.catalogue);h.rememberChargingVenueSources(f.data);h.chargingData=null;assert.equal(easyVenueSource({plan:f.plan,stop:f.stop,chargingSources:h.currentChargingVenueSources(f.plan)},{now:NOW}),null);const invalid=fixture(),bad=harness(invalid.catalogue);invalid.data.sessionExpiresAt=iso(NOW);bad.rememberChargingVenueSources(invalid.data);bad.chargingData=null;assert.equal(bad.currentChargingVenueSources(invalid.plan).length,0);
+});
+
+test('acceptance captures identity before host publication can clear discovery, once and within its original deadline',()=>{
+ const f=fixture(),h=harness(f.catalogue),start=source.indexOf('onData:data=>{rememberChargingVenueSources(data);'),end=source.indexOf(',onBusy:',start);assert.ok(start>=0&&end>start);h.energyPlanner={setEvResult(){h.chargingData=null;}};h.chargingJourneys={setEvResult(){}};vm.runInNewContext('accept='+source.slice(start+'onData:'.length,end),h);h.accept(f.data);assert.equal(h.currentChargingVenueSources(f.plan)[0].name,'TEST ONLY Charging Place');h.chargingData={...f.catalogue,stations:[{...f.catalogue.stations[0],name:'Changed later'}]};h.rememberChargingVenueSources(f.data);h.chargingData=null;assert.equal(h.currentChargingVenueSources(f.plan)[0].name,'TEST ONLY Charging Place');h.Date.now=()=>NOW+600000;assert.equal(h.currentChargingVenueSources(f.plan).length,0);assert.equal(h.chargingVenueIdentities.length,0);
+});
+test('identity memory stays bounded and conflicting selected station identities cannot create a Google descriptor',()=>{
+ const f=fixture(),h=harness(f.catalogue);for(let index=0;index<30;index++)h.rememberChargingVenueSources({...f.data,sessionToken:String(index).padStart(32,'s')});assert.equal(h.chargingVenueIdentities.length,24);assert.ok(h.chargingVenueIdentities.reduce((total,row)=>total+row.rows.length,0)<=200);const selected=fixture(),s=harness(selected.catalogue);s.rememberChargingVenueSources(selected.data);s.chargingData=null;selected.plan.energyDraft.stops[0].offers.push({sourceMode:'ev-session',evSource:{...selected.plan.energyDraft.stops[0].offers[0].evSource,stationId:'other'}});assert.equal(easyVenueSource({plan:selected.plan,stop:selected.stop,chargingSources:s.currentChargingVenueSources(selected.plan)},{now:NOW}),null);
+});
+
+test('an unrelated ready discovery preserves a selected qualified identity and conflicting ready rows fail closed',()=>{
+ const f=fixture(),h=harness(f.catalogue);h.rememberChargingVenueSources(f.data);h.chargingData={status:'ready',fetchedAt:iso(NOW),stations:[{...structuredClone(f.catalogue.stations[0]),id:'IRVE:other',name:'Other area',coordinates:[3,49]}]};const rows=h.currentChargingVenueSources(f.plan);assert.ok(rows.length<=400);assert.equal(easyVenueSource({plan:f.plan,stop:f.stop,chargingSources:rows},{now:NOW})?.id,f.data.stationId,'a separate ready search must not hide the selected station identity');h.chargingData={...f.catalogue,stations:[{...f.catalogue.stations[0],name:'Conflicting operator',address:'Other address'}]};assert.equal(easyVenueSource({plan:f.plan,stop:f.stop,chargingSources:h.currentChargingVenueSources(f.plan)},{now:NOW}),null,'conflicting exact current and retained station identities must remain ambiguous');
+});

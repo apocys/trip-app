@@ -12,7 +12,8 @@ export function createRestaurantSearch({container,getLanguage,getSnapshot,getFoo
  let at='destination',index=0,radiusMeters=1000,result=null,captured=null,controller=null,generation=0,status='',signature='',expiryTimer=null,open=false,selectedId='';
  const language=()=>getLanguage()==='fr'?'fr':'en',t=key=>restaurantSearchMessages[language()][key]??key,q=selector=>container.querySelector(selector);
  const current=()=>restaurantSearchContext(getSnapshot(),{at,index,radiusMeters,foodPreferences:getFoodPreferences(),online:globalThis.navigator?.onLine!==false});
- function clear(message=''){generation++;controller?.abort();controller=null;result=null;captured=null;status=message;selectedId='';clearTimeout(expiryTimer);onDiscoveries([]);}
+ let discoveryClearPending=false;
+ function clear(message='',notify=true){generation++;controller?.abort();controller=null;result=null;captured=null;status=message;selectedId='';clearTimeout(expiryTimer);if(notify)onDiscoveries([]);}
  function valid(){const next=current();return next&&captured&&next.identity===captured.identity&&restaurantSearchReplyValid(result,next);}
  function publish(){onDiscoveries(valid()?result.candidates.map(item=>({id:`food:${item.id}`,kind:'food',label:item.name,coordinates:item.coordinates,badge:''})):[]);}
  const targetKey=()=>at==='waypoint'?`waypoint:${index}`:at;
@@ -60,5 +61,5 @@ export function createRestaurantSearch({container,getLanguage,getSnapshot,getFoo
   if(target.dataset.restaurantChoose){const point=restaurantBreakCandidate(item);if(point&&(getSnapshot()?.stops?.length??0)<8){selectedId=item.id;onChoose(point);}}
   else if(target.dataset.restaurantMap){selectedId=item.id;onShowMap(`food:${item.id}`);}
  });
- return {sync:render,searchAt(stopId){const snapshot=getSnapshot(),position=snapshot?.stops?.findIndex(stop=>stop.id===stopId);if(!Number.isInteger(position)||position<0)return false;at='waypoint';index=position;open=true;signature='';return search();},cancel(){clear('cancelled');render();},destroy(){clear();releaseMilo(container);},getSelection(){return valid()?selectedId:null;}};
+ return {revokeContext(){clear('changed',false);discoveryClearPending=true;container.hidden=true;},sync(){if(discoveryClearPending){discoveryClearPending=false;onDiscoveries([]);}render();},searchAt(stopId){const snapshot=getSnapshot(),position=snapshot?.stops?.findIndex(stop=>stop.id===stopId);if(!Number.isInteger(position)||position<0)return false;at='waypoint';index=position;open=true;signature='';return search();},cancel(){clear('cancelled');render();},destroy(){clear();releaseMilo(container);},getSelection(){return valid()?selectedId:null;}};
 }

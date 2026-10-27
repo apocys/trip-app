@@ -13,7 +13,7 @@ export function createTripRecheck({dialog,getState,getLanguage,onApply,onFeedbac
  let captured=null,binding=null,prepared=null,controller=null,generation=0,timer=null,mutating=false,returnFocus=null;
  const text=key=>(recheckMessages[getLanguage()==='fr'?'fr':'en'][key]??''),q=selector=>dialog.querySelector(selector),online=()=>globalThis.navigator?.onLine!==false;
  const status=key=>{const node=q('[data-recheck-status]');if(node)node.textContent=text(key);};
- function current(){try{return binding===stopChangeIdentity(getState());}catch{return false;}}
+ function current(){try{return binding!==null&&binding===stopChangeIdentity(getState());}catch{return false;}}
  function cancel(){generation++;controller?.abort();controller=null;clearTimeout(timer);prepared=null;releaseMilo(dialog);}
  function close(){cancel();if(dialog.open)dialog.close();if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});onReturnFocus();}
  function open(){
@@ -49,5 +49,5 @@ export function createTripRecheck({dialog,getState,getLanguage,onApply,onFeedbac
  globalThis.addEventListener?.('offline',()=>{cancel();if(dialog.open){q('[data-recheck-apply]')?.setAttribute('disabled','');q('[data-recheck-refresh]')?.setAttribute('disabled','');status('offline');}});
  globalThis.addEventListener?.('online',()=>{if(dialog.open){q('[data-recheck-refresh]')?.toggleAttribute('disabled',!current());status(current()?'':'changed');}});
  globalThis.addEventListener?.('pagehide',close);
- return {open,cancel,sync};
+ return {revokeContext(){binding=null;cancel();q('[data-recheck-apply]')?.setAttribute('disabled','');status('changed');},open,cancel,sync};
 }

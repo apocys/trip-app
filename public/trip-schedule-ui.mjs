@@ -61,10 +61,10 @@ export function prepareAssessedJourney(plan,{now=Date.now(),online=true}={}) {
 /** Explicit device-local assumptions; this controller never requests a provider or device.
  * Activity sidecars update the read-only elapsed-time view. Absent entries preserve
  * saved assumptions; explicit unknown entries block later clock projections. */
-export function createTripSchedule({container,t,getLanguage,getStops,getDepartureDate,onDepartureDate,onChange=()=>{},getActivitySeconds=()=>[],mealContainer=null,getFoodPreferences=()=>[],onShowMealStop=()=>{},onFindRestaurants=_id=>{},onFindMealRoad=_id=>{},onFindMealCorridor=_id=>{},onMealPreferencesChange=()=>{},onBrowseFood=()=>{},onEditTiming=()=>{},onAssessmentChange=()=>{}}) {
+export function createTripSchedule({container,t,getLanguage,getStops,getDepartureDate,onDepartureDate,onChange=()=>{},onDraftInput=null,getActivitySeconds=()=>[],mealContainer=null,getFoodPreferences=()=>[],onShowMealStop=()=>{},onFindRestaurants=_id=>{},onFindMealRoad=_id=>{},onFindMealCorridor=_id=>{},onMealPreferencesChange=()=>{},onBrowseFood=()=>{},onEditTiming=()=>{},onAssessmentChange=()=>{}}) {
  let snapshot=null,settings=emptyTripSchedule(),mealNotes=emptyTripMeals(),signature='',inputIssues=new Map(),changeIdentity='',assessedJourney=null,assessedTimer=null;
  const meals=mealContainer?createMealAgenda({container:mealContainer,getLanguage,getFoodPreferences,onShowMap:onShowMealStop,onFindRestaurants,onFindAlongRoad:onFindMealRoad,onExploreWindow:onFindMealCorridor,onPreferencesChange:()=>{clearAssessedJourney();renderResult();notify();onMealPreferencesChange();},onBrowseFood,onEditTiming,onEditMealStop:id=>{const index=stops().findIndex(stop=>stop.id===id);const panel=q('[data-schedule-panel]');if(panel)panel.open=true;const field=q(`[data-schedule-break="${index}"]`);field?.scrollIntoView({block:'center',behavior:'auto'});field?.focus({preventScroll:true});}}):null;
- function notify(){const next=JSON.stringify([getDepartureDate(),current(),[...inputIssues],meals?.getPreferences()??null,meals?.requiresReview()??false]);if(next!==changeIdentity){changeIdentity=next;onChange();}}
+ function notify(draftInput=false){const next=JSON.stringify([getDepartureDate(),current(),[...inputIssues],meals?.getPreferences()??null,meals?.requiresReview()??false]);if(next!==changeIdentity){changeIdentity=next;(draftInput&&onDraftInput?onDraftInput:onChange)();}}
  const q=selector=>container.querySelector(selector);
  const stops=()=>normalizeTripStops(getStops());
  function current(){
@@ -117,7 +117,7 @@ export function createTripSchedule({container,t,getLanguage,getStops,getDepartur
  }
  function warning(code){return `<span class="schedule-warning" data-schedule-issue="${escape(code)}">${icon('info')}${escape(t(issueKeys[code]??'scheduleUnknown'))}</span>`;}
  function renderResult(){
-  const result=assessment(),output=q('[data-schedule-results]');
+  const result=assessment(),output=q('[data-schedule-results]');if(output)output.hidden=false;
   meals?.setContext(snapshot?{snapshot,stops:stops(),settings:current(),meals:mealNotes,departureDate:getDepartureDate(),assessment:assessedTimetable()}:null);onAssessmentChange();if(!output)return;
   const date=q('[data-schedule-date]');if(date&&date!==document.activeElement)date.value=getDepartureDate();
   const summary=q('[data-schedule-summary]');if(summary)summary.textContent=result?.status==='estimated'?`${t('scheduleArrival')} · ${timeLabel(result.destinationInstant)}`:t(result?.status==='conflict'?'scheduleConflict':result?.departureInstant?'scheduleMissing':'scheduleSet');
@@ -154,12 +154,14 @@ export function createTripSchedule({container,t,getLanguage,getStops,getDepartur
   // The blur change event often repeats the preceding input event. Replacing
   // meal actions here would detach the button between pointerdown and click.
   if(before===JSON.stringify([getDepartureDate(),settings,[...inputIssues]]))return;
-  renderResult();notify();
+  if(onDraftInput){clearAssessedJourney();const output=q('[data-schedule-results]');if(output)output.hidden=true;notify(true);}else{renderResult();notify();}
  }
  container.addEventListener('input',input);container.addEventListener('change',input);
  const offline=()=>{clearAssessedJourney();renderResult();};globalThis.addEventListener?.('offline',offline);
  container.addEventListener('click',event=>{const button=event.target instanceof Element?event.target.closest('[data-schedule-clear]'):null;if(!button)return;settings=emptyTripSchedule(stops());inputIssues.clear();signature='';render();notify();q('[data-schedule-time]')?.focus();});
  return {
+  revokeContext(){clearAssessedJourney();const output=q('[data-schedule-results]');if(output)output.hidden=true;},
+  setDraftSettings(value){inputIssues.clear();try{settings=normalizeTripSchedule(value,stops());}catch{settings=emptyTripSchedule(stops());}signature='';clearAssessedJourney();notify(true);},
   prepareAssessedJourney:prepareJourney,installPreparedJourney,setAssessedJourney,clearAssessedJourney,
   /** Detached presentation only; historical/offline roads never regain current clocks. */
   getTimelineAssessment(){

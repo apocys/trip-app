@@ -29,5 +29,5 @@ export function createGuidedTripFlow({getContext,getSources,planRoad,onContinue,
   if(result!=='success'){finish(result==='cancelled'?'idle':'unavailable');return false;}
   active.phase='stops';onState('stops');refresh();return true;
  }
- return {start,refresh,cancel,destroy(){cancel();destroyed=true;}};
+ return {start,refresh,cancel,revokeContext(){const active=Boolean(pending);sequence++;pending=null;return active;},destroy(){cancel();destroyed=true;}};
 }

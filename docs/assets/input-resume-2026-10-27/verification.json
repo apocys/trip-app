@@ -1,0 +1,860 @@
+{
+  "status": "native-emulator-scope-pass-broader-release-gate-failed",
+  "date": "2026-10-27",
+  "scope": "Input responsiveness, complete trip flow and warm external navigation after emulator resizing. This receipt does not establish production or signed physical-phone acceptance.",
+  "candidate": {
+    "status": "Exact source accepted for measured emulator typing, repeated warm Maps handoff and passive existing-navigation PiP resume; broader automated release gate remains failed/open.",
+    "publicAppSha256": "90d8832cea578d0097c8a6698feaa9a74f3c8e1dd8e9d26d26f7672024587a05",
+    "shellManifestSha256": "67f4e3dda67116911123e44448535d179d344c0964c728fa9327e97fefa92b05",
+    "sourcePreparationSha256": "0979b6fda90c22a22cb11a465e4a7d0fb102b82068a5292657a65743cccb3eb0",
+    "checkedLoadedModules": 16,
+    "allLoadedModulesMatch": true
+  },
+  "desktopInputMatrix": {
+    "status": "pass",
+    "scope": "Bounded unchanged-source retry, separate from the failed full release gate.",
+    "checkedAt": "2026-10-27T16:46:06.139Z",
+    "groups": 9,
+    "fieldFamilies": 20,
+    "observations": 162,
+    "geometryPointScenarios": [
+      20000,
+      2
+    ],
+    "latencyBudgetMs": 100,
+    "maxRecordedEventToNextFrameMs": 31.5,
+    "browserErrors": [],
+    "violations": [],
+    "providerMode": "synthetic suppliers",
+    "metric": "Input-event start to next requestAnimationFrame; not actual screen paint or Android IME latency",
+    "sourceReportSha256": "129691d94f00c789187d89b3964903cfbb72ae6b1ad57e4b8206e37f29ffc2b7",
+    "sameProductSourceAsFailedFullRun": true,
+    "sourceHashes": {
+      "public/app.js": "90d8832cea578d0097c8a6698feaa9a74f3c8e1dd8e9d26d26f7672024587a05",
+      "public/locations.mjs": "8b8f3c3e7661e08cc3427de2ca16a9d1e1f023f92e6b3f9ff589afd137985307",
+      "public/map.mjs": "ec7b027a3ce4f0e9dbe740ff58044cd76c370f05e0d288b8ea186161a7686bca",
+      "public/itinerary-comparison-ui.mjs": "bfc82b331f732ac4e27be659f1047a9f3fee830518e7d771195a9e5a836986a7",
+      "public/deferred-save.mjs": "2e331e669a0b75c01ad10cc2cd0b70dcb1976baaf57ac0580eef7258ab29e686",
+      "public/deferred-presentation.mjs": "beb672ef346b618c2ca6bfb3fcf8cf0c8ce63f21b9e4801297bedd6584742591",
+      "public/energy-plan-ui.mjs": "fcbf401e4122a9486763e877b1d95df3cf32850bafabd89c4888787198de118b",
+      "public/trip-questions.mjs": "36b859136337cd5105f518820880d0b44ee4c88fd2c6ebbd2d307e19ca7f6af3",
+      "public/trip-schedule-ui.mjs": "260dbbda70049a200ad2f25c603b897b61d8f65c7c7e15249f653ebef55372d6",
+      "public/trip-source-preparation-ui.mjs": "0979b6fda90c22a22cb11a465e4a7d0fb102b82068a5292657a65743cccb3eb0",
+      "public/trip-input-review-ui.mjs": "51f141ee8195eed2cec8afbe80bf16d5e232d84d5c320acdbc44470ff58d7ef5",
+      "public/traveller-profile-ui.mjs": "0d32c3b5ca7448b881f72eab943de3c2ca3f72af001a438b6bb119a33ada4e3b",
+      "public/departure-energy-ui.mjs": "16adcead6827de3dd73aed2c4fc28893d27a699c1b9836736cea12acb8bae3ef",
+      "public/index.html": "64a1cb0ea8cc2794b1b8cca1a49d982b2d9151d091c4ee17a95a5056e7c5310e",
+      "public/sw.js": "bd79a838bdaf79ec3ed220538ece0f8ba7fbd9497a17677b82a8c4eda8c5c176",
+      "public/shell-manifest.json": "67f4e3dda67116911123e44448535d179d344c0964c728fa9327e97fefa92b05"
+    },
+    "metrics": [
+      {
+        "field": "dense initial address",
+        "interaction": "sequential trusted keystrokes",
+        "phases": {
+          "first": {
+            "count": 1,
+            "p95Ms": 5.200000017881393,
+            "maxMs": 5.200000017881393
+          },
+          "burst": {
+            "count": 15,
+            "p95Ms": 12,
+            "maxMs": 12
+          },
+          "resumed": {
+            "count": 1,
+            "p95Ms": 0.19999998807907104,
+            "maxMs": 0.19999998807907104
+          }
+        }
+      },
+      {
+        "field": "dense departure date",
+        "interaction": "native date/time fill (not per-character OS picker timing)",
+        "phases": {
+          "first": {
+            "count": 1,
+            "p95Ms": 2.199999988079071,
+            "maxMs": 2.199999988079071
+          },
+          "burst": {
+            "count": 1,
+            "p95Ms": 2.5,
+            "maxMs": 2.5
+          },
+          "resumed": {
+            "count": 1,
+            "p95Ms": 2.199999988079071,
+            "maxMs": 2.199999988079071
+          }
+        }
+      },
+      {
+        "field": "dense departure time",
+        "interaction": "native date/time fill (not per-character OS picker timing)",
+        "phases": {
+          "first": {
+            "count": 1,
+            "p95Ms": 2,
+            "maxMs": 2
+          },
+          "burst": {
+            "count": 1,
+            "p95Ms": 2.4000000059604645,
+            "maxMs": 2.4000000059604645
+          },
+          "resumed": {
+            "count": 1,
+            "p95Ms": 1.9000000059604645,
+            "maxMs": 1.9000000059604645
+          }
+        }
+      },
+      {
+        "field": "dense vehicle",
+        "interaction": "native select change",
+        "phases": {
+          "first": {
+            "count": 1,
+            "p95Ms": 14.900000005960464,
+            "maxMs": 14.900000005960464
+          },
+          "burst": {
+            "count": 1,
+            "p95Ms": 10.799999982118607,
+            "maxMs": 10.799999982118607
+          },
+          "resumed": {
+            "count": 1,
+            "p95Ms": 4.5,
+            "maxMs": 4.5
+          }
+        }
+      },
+      {
+        "field": "dense starting fuel",
+        "interaction": "sequential trusted keystrokes",
+        "phases": {
+          "first": {
+            "count": 1,
+            "p95Ms": 13.400000005960464,
+            "maxMs": 13.400000005960464
+          },
+          "burst": {
+            "count": 1,
+            "p95Ms": 15.099999994039536,
+            "maxMs": 15.099999994039536
+          },
+          "resumed": {
+            "count": 2,
+            "p95Ms": 9,
+            "maxMs": 9
+          }
+        }
+      },
+      {
+        "field": "dense budget",
+        "interaction": "sequential trusted keystrokes",
+        "phases": {
+          "first": {
+            "count": 1,
+            "p95Ms": 3.800000011920929,
+            "maxMs": 3.800000011920929
+          },
+          "burst": {
+            "count": 3,
+            "p95Ms": 12.799999982118607,
+            "maxMs": 12.799999982118607
+          },
+          "resumed": {
+            "count": 3,
+            "p95Ms": 6,
+            "maxMs": 6
+          }
+        }
+      },
+      {
+        "field": "dense profile name",
+        "interaction": "sequential trusted keystrokes",
+        "phases": {
+          "first": {
+            "count": 1,
+            "p95Ms": 5.799999982118607,
+            "maxMs": 5.799999982118607
+          },
+          "burst": {
+            "count": 17,
+            "p95Ms": 7.0999999940395355,
+            "maxMs": 7.0999999940395355
+          },
+          "resumed": {
+            "count": 1,
+            "p95Ms": 0.10000002384185791,
+            "maxMs": 0.10000002384185791
+          }
+        }
+      },
+      {
+        "field": "dense break duration",
+        "interaction": "sequential trusted keystrokes",
+        "phases": {
+          "first": {
+            "count": 1,
+            "p95Ms": 3.699999988079071,
+            "maxMs": 3.699999988079071
+          },
+          "burst": {
+            "count": 1,
+            "p95Ms": 10.699999988079071,
+            "maxMs": 10.699999988079071
+          },
+          "resumed": {
+            "count": 1,
+            "p95Ms": 1.899999976158142,
+            "maxMs": 1.899999976158142
+          }
+        }
+      },
+      {
+        "field": "dense overnight departure",
+        "interaction": "native date/time fill (not per-character OS picker timing)",
+        "phases": {
+          "first": {
+            "count": 1,
+            "p95Ms": 16.400000005960464,
+            "maxMs": 16.400000005960464
+          },
+          "burst": {
+            "count": 1,
+            "p95Ms": 2.5,
+            "maxMs": 2.5
+          },
+          "resumed": {
+            "count": 1,
+            "p95Ms": 2.5999999940395355,
+            "maxMs": 2.5999999940395355
+          }
+        }
+      },
+      {
+        "field": "dense road address edit",
+        "interaction": "sequential trusted keystrokes",
+        "phases": {
+          "first": {
+            "count": 1,
+            "p95Ms": 31.5,
+            "maxMs": 31.5
+          },
+          "burst": {
+            "count": 17,
+            "p95Ms": 14,
+            "maxMs": 14
+          },
+          "resumed": {
+            "count": 1,
+            "p95Ms": 0.4000000059604645,
+            "maxMs": 0.4000000059604645
+          }
+        }
+      },
+      {
+        "field": "ordinary initial address",
+        "interaction": "sequential trusted keystrokes",
+        "phases": {
+          "first": {
+            "count": 1,
+            "p95Ms": 5.0999999940395355,
+            "maxMs": 5.0999999940395355
+          },
+          "burst": {
+            "count": 15,
+            "p95Ms": 13.199999988079071,
+            "maxMs": 13.199999988079071
+          },
+          "resumed": {
+            "count": 1,
+            "p95Ms": 0.19999998807907104,
+            "maxMs": 0.19999998807907104
+          }
+        }
+      },
+      {
+        "field": "ordinary departure date",
+        "interaction": "native date/time fill (not per-character OS picker timing)",
+        "phases": {
+          "first": {
+            "count": 1,
+            "p95Ms": 3.800000011920929,
+            "maxMs": 3.800000011920929
+          },
+          "burst": {
+            "count": 1,
+            "p95Ms": 5.199999988079071,
+            "maxMs": 5.199999988079071
+          },
+          "resumed": {
+            "count": 1,
+            "p95Ms": 2.2999999821186066,
+            "maxMs": 2.2999999821186066
+          }
+        }
+      },
+      {
+        "field": "ordinary departure time",
+        "interaction": "native date/time fill (not per-character OS picker timing)",
+        "phases": {
+          "first": {
+            "count": 1,
+            "p95Ms": 1.9000000059604645,
+            "maxMs": 1.9000000059604645
+          },
+          "burst": {
+            "count": 1,
+            "p95Ms": 1.9000000059604645,
+            "maxMs": 1.9000000059604645
+          },
+          "resumed": {
+            "count": 1,
+            "p95Ms": 2.300000011920929,
+            "maxMs": 2.300000011920929
+          }
+        }
+      },
+      {
+        "field": "ordinary vehicle",
+        "interaction": "native select change",
+        "phases": {
+          "first": {
+            "count": 1,
+            "p95Ms": 3.7000000178813934,
+            "maxMs": 3.7000000178813934
+          },
+          "burst": {
+            "count": 1,
+            "p95Ms": 10.599999994039536,
+            "maxMs": 10.599999994039536
+          },
+          "resumed": {
+            "count": 1,
+            "p95Ms": 4.200000017881393,
+            "maxMs": 4.200000017881393
+          }
+        }
+      },
+      {
+        "field": "ordinary starting fuel",
+        "interaction": "sequential trusted keystrokes",
+        "phases": {
+          "first": {
+            "count": 1,
+            "p95Ms": 1.5,
+            "maxMs": 1.5
+          },
+          "burst": {
+            "count": 1,
+            "p95Ms": 13.699999988079071,
+            "maxMs": 13.699999988079071
+          },
+          "resumed": {
+            "count": 2,
+            "p95Ms": 6.799999982118607,
+            "maxMs": 6.799999982118607
+          }
+        }
+      },
+      {
+        "field": "ordinary budget",
+        "interaction": "sequential trusted keystrokes",
+        "phases": {
+          "first": {
+            "count": 1,
+            "p95Ms": 12,
+            "maxMs": 12
+          },
+          "burst": {
+            "count": 3,
+            "p95Ms": 13.599999994039536,
+            "maxMs": 13.599999994039536
+          },
+          "resumed": {
+            "count": 3,
+            "p95Ms": 7,
+            "maxMs": 7
+          }
+        }
+      },
+      {
+        "field": "ordinary profile name",
+        "interaction": "sequential trusted keystrokes",
+        "phases": {
+          "first": {
+            "count": 1,
+            "p95Ms": 2,
+            "maxMs": 2
+          },
+          "burst": {
+            "count": 17,
+            "p95Ms": 7.800000011920929,
+            "maxMs": 7.800000011920929
+          },
+          "resumed": {
+            "count": 1,
+            "p95Ms": 0.09999999403953552,
+            "maxMs": 0.09999999403953552
+          }
+        }
+      },
+      {
+        "field": "ordinary break duration",
+        "interaction": "sequential trusted keystrokes",
+        "phases": {
+          "first": {
+            "count": 1,
+            "p95Ms": 7.199999988079071,
+            "maxMs": 7.199999988079071
+          },
+          "burst": {
+            "count": 1,
+            "p95Ms": 12.599999994039536,
+            "maxMs": 12.599999994039536
+          },
+          "resumed": {
+            "count": 1,
+            "p95Ms": 2.199999988079071,
+            "maxMs": 2.199999988079071
+          }
+        }
+      },
+      {
+        "field": "ordinary overnight departure",
+        "interaction": "native date/time fill (not per-character OS picker timing)",
+        "phases": {
+          "first": {
+            "count": 1,
+            "p95Ms": 10.799999982118607,
+            "maxMs": 10.799999982118607
+          },
+          "burst": {
+            "count": 1,
+            "p95Ms": 5.5999999940395355,
+            "maxMs": 5.5999999940395355
+          },
+          "resumed": {
+            "count": 1,
+            "p95Ms": 2.2999999821186066,
+            "maxMs": 2.2999999821186066
+          }
+        }
+      },
+      {
+        "field": "ordinary road address edit",
+        "interaction": "sequential trusted keystrokes",
+        "phases": {
+          "first": {
+            "count": 1,
+            "p95Ms": 28.700000017881393,
+            "maxMs": 28.700000017881393
+          },
+          "burst": {
+            "count": 17,
+            "p95Ms": 13.700000017881393,
+            "maxMs": 13.700000017881393
+          },
+          "resumed": {
+            "count": 1,
+            "p95Ms": 0.4000000059604645,
+            "maxMs": 0.4000000059604645
+          }
+        }
+      }
+    ],
+    "limitations": [
+      "Advanced energy authority setup and stop timing use the explicitly recorded desktop viewport; mobile Customize overlap was reported separately.",
+      "Native date/time fills measure controller event processing, not OS picker keystroke latency.",
+      "Source-declaration latency is not measured here; the existing mandatory source suites retain functional and stale-Apply coverage.",
+      "No emulator/IME/physical-paint or authentic-provider acceptance."
+    ]
+  },
+  "androidFinalCandidate": {
+    "status": "measured-emulator-input-warm-handoff-and-passive-pip-resume-pass",
+    "appSha256": "90d8832cea578d0097c8a6698feaa9a74f3c8e1dd8e9d26d26f7672024587a05",
+    "shellManifestSha256": "67f4e3dda67116911123e44448535d179d344c0964c728fa9327e97fefa92b05",
+    "loadedModuleCount": 16,
+    "allRecordedAndCurrentModulesMatch": true,
+    "typing": {
+      "status": "pass",
+      "checkedAt": "2026-10-27T15:59:28.666Z",
+      "exclusiveAfterBrowsersClosed": true,
+      "count": 12,
+      "medianMs": 8.15,
+      "displayMedianMs": 8.2,
+      "p95Ms": 15.8,
+      "maxMs": 15.8,
+      "samplesMs": [
+        5.3,
+        4.8,
+        2.9,
+        15.2,
+        12.3,
+        10.6,
+        3.4,
+        11.9,
+        1.9,
+        11.6,
+        5.7,
+        15.8
+      ],
+      "allTrusted": true,
+      "longTasks": 0,
+      "retainedFocus": true,
+      "retainedValue": true,
+      "geometryPoints": [
+        8477
+      ],
+      "viewportCss": [
+        412,
+        550
+      ],
+      "transport": "Genuine Android Gboard key taps",
+      "metric": "Input event to next animation frame, not physical paint or physical-device keystroke timing",
+      "latencyBudgetMs": 100,
+      "maxFollowingFrameMs": 31.9,
+      "maxDispatchDelayMs": 0.8
+    },
+    "warmMaps": {
+      "reviewedAt": "2026-10-27T15:45:54.816Z",
+      "status": "Repeated warm handoff accepted within recorded emulator scope; not passive Recents/PiP resumption.",
+      "sameProcess": true,
+      "sameActivity": true,
+      "sameTask": true,
+      "mapsPid": "5915",
+      "mapsActivityRecord": "6d5c24f",
+      "mapsTask": "39",
+      "milorouteActivityRecord": "94f3774",
+      "milorouteTask": "36",
+      "forceStoppedReceiverInsideSequence": false,
+      "sizesPx": [
+        "720x1600",
+        "1200x1800",
+        "720x1600",
+        "1200x1800",
+        "720x1600"
+      ],
+      "fontScales": [
+        1.0,
+        1.3,
+        1.0,
+        1.3,
+        1.0
+      ],
+      "tripWitnessRetained": true,
+      "unsavedBudgetRetained": true,
+      "readyStageRetained": true,
+      "progressRetained": "0/2 reached",
+      "allAcceptedFrames": {
+        "roads3D": true,
+        "purpleRoute": true,
+        "blueCurrentPosition": true,
+        "maneuver": true,
+        "eta": true
+      },
+      "blueNavigationTriangle": "Visible in accepted baseline only, not claimed for resized/restored frames.",
+      "settledCaptureWaitMs": 20000,
+      "earlierTransient": "An earlier blank maneuver banner during Google reroute is preserved and excluded from settled acceptance.",
+      "simulatedGps": {
+        "positionCount": 8,
+        "pathMeters": 149,
+        "source": "Actual OSRM road returned via app",
+        "scope": "QA simulation, not physical driving or Google/OSRM road equivalence."
+      },
+      "acceptedCaptureHashes": [
+        {
+          "name": "09-google-maps-active-final",
+          "sha256": "ff8df47ab18a9918ee062bd64f2eb0b77f7df70b681638c5815f7981b847d118",
+          "width": 720,
+          "height": 1600
+        },
+        {
+          "name": "16-google-resized-settled",
+          "sha256": "24f06d25e253ccaf2fea2cffea502acb1e49a486897f4a7614c285414f80f91e",
+          "width": 1200,
+          "height": 1800
+        },
+        {
+          "name": "18-google-restored-settled",
+          "sha256": "14da546f5259fee5bb74a2da0cf598a8df38d93839795c632a6d915d4352a1be",
+          "width": 720,
+          "height": 1600
+        }
+      ],
+      "limitations": [
+        "API35 emulator with simulated public-location GPS; no physical road travel or phone performance claim.",
+        "Blue current position is visible in final16/18. A blue car/navigation triangle is only claimed for baseline09 where it is actually visible.",
+        "Google recalculated different routes/readouts182km,203km,181km during simulation; no claim of identical Google and OSRM route or cost/ETA preservation.",
+        "Target is next stop Aire de Service du Jura; no claim the whole trip or all waypoints were driven.",
+        "Settled screenshots follow Google confirmation and20s waits; they do not prove immediate reroute rendering or touch-to-photon latency.",
+        "UIXML and any stale/idle-error dump are excluded from visual acceptance; actual PNGs plus native activity dumps were inspected.",
+        "Previous runs and rejected early home/blank frames are not substituted for this candidate.",
+        "No product native source edits by reviewer; no production deployment/release or general no-ANR certification."
+      ],
+      "navigationIntentResentForEachLaunch": true,
+      "passiveResumeEstablishedByThisSequence": false
+    },
+    "screenshots": "Personal route screenshots stay in ignored local evidence; their hashes identify the independently reviewed captures.",
+    "passiveMapsResume": {
+      "status": "accepted within recorded emulator scope",
+      "reviewedAt": "2026-10-27T16:27:27.896Z",
+      "method": "Expand existing Android PiP after app resize; no repeated navigation intent.",
+      "mapsPid": "7757",
+      "mapsActivityRecord": "814157c",
+      "mapsTask": "40",
+      "separateFromEarlierWarmHandoffSequence": true,
+      "initialNavigationIntentCount": 1,
+      "navigationIntentResentAfterResize": false,
+      "receiverRestartedOrForceStoppedInsideSequence": false,
+      "sameMapsProcessActivityTask": true,
+      "allMapsResumedDrawnFullscreen": true,
+      "sizesPx": [
+        "720x1600",
+        "1200x1800",
+        "720x1600"
+      ],
+      "fontScales": [
+        1.0,
+        1.3,
+        1.0
+      ],
+      "sameMilorouteActivity": true,
+      "onceCreatedPageWitnessRetained": true,
+      "budgetRetained": true,
+      "progressRetained": "0/2 reached",
+      "allThreeAcceptedFrames": {
+        "roads3D": true,
+        "purpleRoute": true,
+        "blueNavigationTriangle": true,
+        "maneuver": true,
+        "distanceAndEta": true
+      },
+      "simulatedGps": "Static inherited QA GPS, not new movement or physical driving.",
+      "expiredPlannedArrival": "Unknown displayed instead of stale timing.",
+      "scope": "Passive PiP expansion, not every Recents or lifecycle permutation.",
+      "sourceReceiptSha256": "85f7451080c955ddae37e9d23481d6eba78e1156aaf3693a569903b0358058f5",
+      "acceptedCaptures": [
+        {
+          "name": "20-passive-baseline",
+          "sha256": "fac75a83bf3551412bd39154f2a91ed119fea59247cf235c4920658e79dc5b03",
+          "activityDumpSha256": "dfd63ea373b2f5ace9a9a4213d6bb88b378338bbb227a31b35225cce508ffd5b",
+          "width": 720,
+          "height": 1600
+        },
+        {
+          "name": "22-passive-maps-resized",
+          "sha256": "93ea56e4a02e41fd3cc4242477cde010ede75b69fb0232e7b51837d367cc5a61",
+          "activityDumpSha256": "d97cf585b14a5d8f4eab58983334cb49ef3936dad6cb4f3a57e504dbe6fb6ca3",
+          "width": 1200,
+          "height": 1800
+        },
+        {
+          "name": "24-passive-maps-restored",
+          "sha256": "c649db499dd55803801e776f951593b625e601970ae807b723c97f60c3e889da",
+          "activityDumpSha256": "cd33ea832b56d9f71f1da6056d6c6cdc6676909a9eac4bc59949619d9e12fd27",
+          "width": 720,
+          "height": 1600
+        }
+      ],
+      "initialDriverFailure": "A PiP control double-tap enlarged PiP instead of returning Maps fullscreen; foreground assertion failed on Launcher. Corrected menu interval650ms and fresh observed PiP coordinates. Same receiving process/activity retained; no production fix or Maps reset used.",
+      "limits": [
+        "This closes passive resume after resize for an existing Maps navigation, distinct from earlier proofs that resent the navigation intent.",
+        "The one-intent count is supported by the reviewed helper source and acquisition declaration; reviewer did not collect a fresh runtime Intent event trace.",
+        "Nonce is assigned once before the baseline and read after both resizes. Its presence plus unchanged native Milo activity supports page retention; the baseline nonce value was not separately serialized.",
+        "Static simulated GPS inherited from prior QA; no new movement, physical travel, phone behavior or background GPS test.",
+        "PiP native tap coordinates are environment-specific; the screenshots and activity dumps establish this completed run, not portability of those coordinates.",
+        "Maps screenshots were taken after20s settling waits. No immediate-resume latency or touch-to-photon claim.",
+        "Google route203km and ETA are receiving-provider results, not proof of identical OSRM geometry, toll costs or trip optimization.",
+        "Full trip remains0/2 reached; no completed-trip, production deployment, provider coverage, global stability or AAA UI/UX certification.",
+        "No product source edits by reviewer. Future source or runtime changes need new provenance checks."
+      ]
+    }
+  },
+  "fullReleaseGate": {
+    "status": "fail",
+    "automatedGatePassed": false,
+    "fullProductReady": false,
+    "productionReady": false,
+    "productionDeployed": false,
+    "checkedAt": "2026-10-27T16:03:21.499Z",
+    "finishedAt": "2026-10-27T16:43:10.126Z",
+    "requiredSuites": 47,
+    "minimumBrowserGroups": 593,
+    "passedSuites": 46,
+    "passedBrowserGroups": 596,
+    "sourceReceiptSha256": "fed7add46809aaf05aa27acd03e9138afa35a1aed7656b3a6b134dab1754a6ce",
+    "testOnlySuppliers": true,
+    "allSourceFreezeRequired": true,
+    "nodeTests": {
+      "tests": 3230,
+      "pass": 3230,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "inputMatrixFailure": {
+      "status": "fail",
+      "checkedAt": "2026-10-27T16:43:09.993Z",
+      "sourceReportSha256": "a3495cdaee9aa3a3282cb92686313e1890d65359f6b75973f6c66de92ab1ea87",
+      "field": "dense budget",
+      "phase": "burst",
+      "recordedP95AndMaxMs": 106.4,
+      "limitMs": 100,
+      "browserErrors": [],
+      "cause": "Unconfirmed. No overlapping >=50ms Long Task identified; shorter tasks, scheduling and graphics delays are not ruled out."
+    },
+    "note": "46/47 suites passed. The final matrix exceeded its 100 ms threshold. The unchanged bounded retry passed 9 groups at 31.5 ms maximum; these runs are not a composite clean 47-suite result."
+  },
+  "comparisonLimitations": [
+    "The 26 October 233-466 ms observations used software graphics. New host-GPU measurements are not a controlled code-only before/after comparison.",
+    "The emulator hardware/backend and software-keyboard path affect frame delivery.",
+    "No physical-phone, actual driving, commercial-provider or production-hosting acceptance."
+  ],
+  "remainingGates": [
+    "P1 input-outlier investigation and regression stability; original 106.4 ms failure remains visible alongside passing unchanged retry",
+    "Full mandatory release gate",
+    "Stable hosting and production-signed physical-phone candidate",
+    "Commercial tolls, attributed exact-venue Google ratings, stays and live EV acceptance",
+    "Uncoached physical-phone usability",
+    "Observed returning-to-Trip scroll and open-discovery Edit-trip follow-ups"
+  ],
+  "frozenCandidateChecks": {
+    "scope": "Exact final product source, with broader automated release gate failed/open.",
+    "nodeTests": {
+      "tests": 3230,
+      "pass": 3230,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "lint": "pass",
+    "typechecks": "both pass",
+    "build": "pass",
+    "servedSourceParity": "pass"
+  },
+  "actualTripEvidence": {
+    "providers": [
+      "IGN geocoding",
+      "OSRM road service"
+    ],
+    "roadWithManualAppWaypoint": {
+      "distanceKm": 590.413,
+      "durationSeconds": 22947,
+      "geometryPoints": 8477,
+      "legs": 2,
+      "fetchedAt": "2026-10-27T15:51:30.386Z"
+    },
+    "optionalSetup": {
+      "travellersVegetarian": 3,
+      "vehicle": "diesel",
+      "declaredFuelLitres": 20,
+      "tankLitres": 55,
+      "consumptionLitresPer100Km": 6,
+      "reserveLitres": 5,
+      "approximateRangeKm": 250
+    },
+    "motorwayAutomaticDiscovery": {
+      "attempts": 2,
+      "status": "unavailable",
+      "candidates": 0
+    },
+    "limits": [
+      "The waypoint was manually selected through the app; it was not a verified best-rated or dietary-qualified recommendation.",
+      "No commercial toll, meal, stay, Google rating or EV price/availability acceptance.",
+      "Simulated GPS only; no physical driving."
+    ],
+    "savedOpen": {
+      "status": "pass",
+      "checkedAt": "2026-10-27T15:51:30.125Z",
+      "retained": [
+        "addresses",
+        "budget",
+        "party",
+        "diet",
+        "vehicle",
+        "waypoint"
+      ],
+      "historicalRoadWarning": true,
+      "realProviderRoadRechecked": true,
+      "startingFuelClearedThenReconfirmed": true,
+      "sourceReceiptSha256": "745d7b81e4a3cd9e9a4889c45ad79ec7513ba2ebbeefa36155e36aca76e1e5f1"
+    },
+    "postProofCleanup": {
+      "status": "normal navigation exit and real road recheck",
+      "at": "2026-10-27T16:26:40.771Z",
+      "fetchedAt": "2026-10-27T16:26:39.505Z",
+      "stage": "ready",
+      "distanceMeters": 590413,
+      "durationSeconds": 22947,
+      "geometryPoints": 8477,
+      "rangeKm": 250,
+      "scope": "Separate cleanup; does not substitute for accepted timing/navigation evidence."
+    }
+  },
+  "usabilityFollowups": [
+    {
+      "priority": "P1",
+      "issue": "Same-source full-gate input matrix recorded a 106.4 ms dense-budget burst above 100 ms; unchanged bounded retry maximum 31.5 ms. Cause unconfirmed.",
+      "acceptance": "Investigate frame-delay cause and establish stable supported-field measurements plus a clean full 47-suite gate. Keep the original failure; do not compose separate runs into a clean gate."
+    },
+    {
+      "priority": "P2",
+      "issue": "Easy Trip can retain the journey-form scroll after Customize editing, placing From/To above the viewport.",
+      "acceptance": "Return to Trip with From/To and next action visible across narrow and keyboard layouts."
+    },
+    {
+      "priority": "P2",
+      "issue": "An expanded discovery panel can keep the Edit trip form hidden until the panel is closed.",
+      "acceptance": "Edit trip reveals one active address form and useful focus without an unrelated close action."
+    }
+  ],
+  "independentEvidenceReview": {
+    "reviewedAt": "2026-10-27T16:09:49.045Z",
+    "verdict": "accepted within final emulator evidence scope",
+    "scope": "Independent filesystem-only arithmetic,source/hash and screenshot review. No device actions,browser sessions or tests run by reviewer.",
+    "sourceReceiptSha256": "aea565601d951cab5a03d0e40eff37334031085e5f86206b7b86ae74c59ed006",
+    "recomputedStatisticsMatch": true,
+    "all16LoadedRecordedAndCurrentModulesMatch": true,
+    "acceptedCaptureHashesUnchanged": true,
+    "savedOpenAndFreshRecheckConsistent": true,
+    "rangeArithmeticKm": 250,
+    "limits": [
+      "File-based evidence review; reviewer did not operate the device or rerun tests.",
+      "Native timing is twelve budget-field input events, not all fields or physical touch-to-pixel latency.",
+      "Contact sheet is static evidence, not a continuous trip recording.",
+      "The active keyboard field label is above the screenshot crop; no blanket AAA usability acceptance.",
+      "No commercial-provider, physical-phone or production acceptance."
+    ]
+  },
+  "manualGates": [
+    {
+      "id": "authentic-trip",
+      "status": "not-accepted",
+      "requirement": "Licensed authentic meal, stay, energy and toll evidence for a complete reviewed itinerary, including contact fallback and missing/expired rates."
+    },
+    {
+      "id": "signed-phones",
+      "status": "not-accepted",
+      "requirement": "Exact signed Android/iOS artifact and HTTPS origin: physical GPS/consent, notifications, fold/IME/lifecycle, offline scope and receiving-map destination/order/return."
+    },
+    {
+      "id": "operations",
+      "status": "not-accepted",
+      "requirement": "Approved hosting, TLS, privacy, measured budgets/load, provider outage, restore and rollback acceptance."
+    },
+    {
+      "id": "traveller",
+      "status": "not-accepted",
+      "requirement": "Uncoached supported-trip completion, correct understanding of price/booking uncertainty, accessibility and visual rights."
+    }
+  ]
+}

@@ -30,5 +30,5 @@ export function createEvBackupUi({container,getCurrent,getSelection,getHotelOpti
   const checked=result,failed=current()?.snapshot?.stops.find(stop=>stop.id===selectedId);
   if(checked&&failed&&fingerprint()===identity&&Date.parse(checked.qualification.quoteExpiresAt)>Date.now()&&onApply(checked.plan,checked.comparison,[checked.plan],{planId:checked.planId})!==false){applied={key:appliedKey(current()),label:failed.point.label,attempt,rest};invalidate();render();}else{invalidate();status='changed';render();}
  }}
- container.addEventListener('input',input);container.addEventListener('change',input);container.addEventListener('click',click);render();return {render,destroy(){invalidate();container.removeEventListener('input',input);container.removeEventListener('change',input);container.removeEventListener('click',click);container.replaceChildren();noticeContainer?.replaceChildren();}};
+ container.addEventListener('input',input);container.addEventListener('change',input);container.addEventListener('click',click);render();return {render,revokeContext(){invalidate();container.hidden=true;},destroy(){invalidate();container.removeEventListener('input',input);container.removeEventListener('change',input);container.removeEventListener('click',click);container.replaceChildren();noticeContainer?.replaceChildren();}};
 }

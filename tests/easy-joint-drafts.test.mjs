@@ -400,3 +400,19 @@ test('actual distinct EV tariff unknowns suppress the ten-cent cash difference i
 test('actual unknown EV station, source ticket, stop and selected offer identities cannot collapse in either cash schema',async t=>{
  for(const ledger of [false,true])for(const change of ['station','ticket','offer','stop']){const value=await actualEvDecisionPair(t,{ledger,change});assert.equal(value.delta.cashCents,null,`${ledger}:${change} must retain exact unknown source/offer identity`);assert.notEqual(value.facts[0].cashCoverage,value.facts[1].cashCoverage);}
 });
+
+test('fresh qualified joint Apply refreshes an inactive tool after input without a presentation render',async t=>{
+ const f=fixture(t,{source:true,single:true}),saved=Object.getOwnPropertyDescriptor(globalThis,'HTMLElement');globalThis.HTMLElement=class{};
+ f.input.current.fuelExpiry=f.privateFixture.current.fuelExpiry;
+ const container={hidden:false,innerHTML:'',classList:{add(){}},dataset:{},contains:()=>false,querySelector:()=>null,querySelectorAll:()=>[],addEventListener(){},removeEventListener(){},replaceChildren(){}};let applied=null,controller;
+ try{
+  controller=createItineraryComparison({container,getLanguage:()=> 'en',getCurrentPlan:()=>f.input.current,onApplyPlan:plan=>{applied=plan;return true;}});
+  f.input.current.energyDraft.initial='6';f.input.current.journey=journeyRequestFromDraft(f.input.current.snapshot,'petrol',f.input.current.snapshot.stops,f.input.current.energyDraft,{...f.input.current.settings,schedule:f.input.current.schedule,stops:f.input.current.snapshot.stops},{now:f.clock});f.input.current.journey.energy.routeIds=[f.input.current.snapshot.selectedRouteId];
+  controller.revokeContext();controller.syncAfterInput();
+  const batch=await prepareEasyJointDrafts(f.input,f.prepared,f.deps),{result}=await f.privateFixture.assess(batch.plans[0]),bound=bindEasyJointAssessment(result,batch,{now:f.clock}),selected=bound.assessment.plans.find(row=>row.actions.some(action=>action.offerId==='selected'));
+  assert.ok(selected);assert.equal(itineraryComparisonResponseCurrent(bound.assessment,batch.plans,{now:f.clock}),true);
+  assert.equal(controller.applyAssessedPreparedPlan(batch.plans[0],bound.assessment,batch.plans,{planId:selected.planId}),true,'a fresh independently reviewed draft must not depend on an inactive panel render');assert.ok(applied?.appliedJourney);assert.equal(applied.energyDraft.initial,'6');
+  applied=null;f.input.current.energyDraft.initial='7';f.input.current.journey=journeyRequestFromDraft(f.input.current.snapshot,'petrol',f.input.current.snapshot.stops,f.input.current.energyDraft,{...f.input.current.settings,schedule:f.input.current.schedule,stops:f.input.current.snapshot.stops},{now:f.clock});f.input.current.journey.energy.routeIds=[f.input.current.snapshot.selectedRouteId];controller.revokeContext();controller.syncAfterInput();assert.equal(controller.applyAssessedPreparedPlan(batch.plans[0],bound.assessment,batch.plans,{planId:selected.planId}),false,'an actual changed global energy assumption still rejects the old draft');assert.equal(applied,null);
+  f.input.current.energyDraft.initial='6';f.input.current.journey=journeyRequestFromDraft(f.input.current.snapshot,'petrol',f.input.current.snapshot.stops,f.input.current.energyDraft,{...f.input.current.settings,schedule:f.input.current.schedule,stops:f.input.current.snapshot.stops},{now:f.clock});f.input.current.journey.energy.routeIds=[f.input.current.snapshot.selectedRouteId];f.input.current.fuelExpiry=f.clock;controller.revokeContext();controller.syncAfterInput();assert.equal(controller.applyAssessedPreparedPlan(batch.plans[0],bound.assessment,batch.plans,{planId:selected.planId}),false,'an expired current qualified source still rejects the draft');assert.equal(applied,null);
+ }finally{controller?.destroy();if(saved)Object.defineProperty(globalThis,'HTMLElement',saved);else delete globalThis.HTMLElement;}
+});

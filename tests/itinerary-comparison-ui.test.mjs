@@ -417,3 +417,12 @@ test('rendering a long-road comparison validates current inputs without cloning 
   const plan=capture(state.value);assert.ok(geometryCopies>0,'explicit capture remains detached');assert.ok(geometryFreezes>0,'explicit capture remains deeply immutable');assert.equal(Object.isFrozen(plan.snapshot.result.routes[0].geometry.coordinates[0]),true);state.value.snapshot.result.routes[0].geometry.coordinates[0][0]=99;assert.equal(plan.snapshot.result.routes[0].geometry.coordinates[0][0],2);assert.throws(()=>{plan.snapshot.result.routes[0].geometry.coordinates[0][0]=1;},TypeError);
  });
 });
+
+test('budget revocation aborts held comparison and blocks stale Apply before presentation runs',async()=>{
+ await withSinglePlanAssessment(async({state,ui,container,click,settle})=>{
+  const plan=capture();ui.retainPreparedPlans([plan]);let release;state.respond=()=>new Promise(resolve=>release=resolve);click({'data-itinerary-compare':true});await settle();const request=state.calls[0];
+  try{ui.revokeContext();assert.equal(request.options.signal.aborted,true);assert.equal(container.hidden,true);click({apply:plan.id,result:'kernel-1'});assert.equal(state.applied,null);}
+  finally{release({ok:true,json:async()=>response([plan])});await settle();}
+  assert.equal(state.applied,null);assert.equal(container.hidden,true,'late response cannot reshow revoked output');
+ });
+});

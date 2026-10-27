@@ -230,3 +230,15 @@ for(const field of ['party','date','vehicle','daily'])test(`preference-only ${fi
  h.planner.syncPreferences();assert.equal(pending.signal.aborted,true);assert.equal(h.quotes.at(-1).data,null);assert.equal(h.container.querySelector('[data-live-hotel-results]').html,'');
  held.resolve(rates());await settle();assert.equal(h.quotes.filter(row=>row.data?.status==='ready').length,published,'stale hotel response cannot republish its quote');assert.equal(h.container.querySelector('[data-live-hotel-results]').html,'');
 });
+
+test('typing revocation cancels held hotel work without provider-context reads or host fanout',async context=>{
+ let prefReads=0,callbacks=0;const h=harness(context,{getPreferences:()=>{prefReads++;return {departureDate:'2026-10-02',party:{adults:2,children:0,rooms:1},preferences:{maxDailyDrivingHours:6}};},onPreparationChange:()=>callbacks++});await settle();const held=deferred();h.replies['/api/hotels/search']=()=>held.promise;h.submit();await settle();const request=h.calls.at(-1),before={prefReads,callbacks,quotes:h.quotes.length};h.planner.revokeContext();assert.equal(request.signal.aborted,true);assert.deepEqual({prefReads,callbacks,quotes:h.quotes.length},before);held.resolve(rates());await settle();assert.deepEqual({prefReads,callbacks,quotes:h.quotes.length},before);assert.equal(h.container.querySelector('[data-live-hotel-results]').html,'');
+});
+
+test('a canceled initial anchor lookup resumes after the typing pause without paid hotel requests',async context=>{
+ const h=harness(context),initial=h.calls[0];h.planner.revokeContext();assert.equal(initial.signal.aborted,true);await settle();assert.equal(h.planner.getPreparationContext().areas,null);h.planner.syncPreferences();await settle();assert.equal(h.calls.filter(row=>row.path==='/api/trip-stops').length,2);assert.equal(h.calls.filter(row=>row.path==='/api/hotels/search').length,0);assert.ok(h.planner.getPreparationContext().areas);
+});
+
+test('immediate estimate after a vehicle switch cannot reinterpret old fuel declarations as EV units',async context=>{
+ let kind='diesel';const h=harness(context,{getVehicleKind:()=>kind});await settle();for(const [name,value]of [['consumption','6.5'],['price','1.9']])h.container.inputs.find(node=>node.dataset.liveInput===name).value=value;kind='ev';h.planner.revokeContext();await h.planner.estimate();assert.equal(h.calls.filter(row=>row.path==='/api/trip-estimates').length,0);assert.equal(h.feedback.at(-1),'liveInvalid');assert.equal(h.container.inputs.find(node=>node.dataset.liveInput==='consumption').value,'18');assert.equal(h.container.inputs.find(node=>node.dataset.liveInput==='price').value,'');
+});

@@ -188,3 +188,7 @@ test('a closed input-review entry does not validate or copy the full road until 
  for(let i=0;i<5;i++)h.ui.render();assert.equal(validations,0,'closed entry needs only road presence');
  h.ui.open();assert.ok(validations>0,'opening still captures and validates current provider facts');assert.equal(h.dialog.open,true);
 });
+
+test('budget revocation permanently blocks a captured input review even after the budget is reverted',context=>{
+ const h=harness(context),before=structuredClone(h.input);h.ui.revokeContext();assert.deepEqual(h.input,before);h.dialog.submit();assert.equal(h.saved.length,0);assert.equal(h.findCalls,0);h.ui.render();h.dialog.submit();assert.equal(h.saved.length,0,'rendering unchanged inputs must not revive a revoked approval');h.ui.open();h.dialog.submit();assert.equal(h.saved.length,1,'a deliberate reopening captures fresh facts');
+});

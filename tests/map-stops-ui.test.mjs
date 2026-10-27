@@ -24,6 +24,42 @@ const point=(stopId,label='Hotel Central',coordinates=[2.35,48.85])=>({stopId,la
 const marker=(dom,number)=>dom.nodes.get('svg').children.find(node=>node.attributes.get('data-marker')===number);
 const anchor=node=>[Number(node.attributes.get('data-anchor-x')),Number(node.attributes.get('data-anchor-y'))];
 
+test('layout notifications defer measurements and never revisit full road geometry',()=>{
+ const dom=mapDom();let geometryReads=0,layoutReads=0;
+ try{
+  const map=createRouteMap(dom.container),viewport=dom.nodes.get('.route-map__viewport');
+  const coordinates=Array.from({length:19506},(_,index)=>[6-index/10000,46+index/10000]);
+  const geometry={type:'LineString',get coordinates(){geometryReads++;return coordinates;}};
+  map.setRoutes([{id:'large-road',geometry}],'large-road');dom.observers[0].callback();dom.flush();dom.flush();
+  const svg=dom.nodes.get('svg'),path=()=>svg.children.find(node=>node.attributes.get('class')?.startsWith('route-map__route'));
+  const firstPath=path(),measure=viewport.getBoundingClientRect.bind(viewport);viewport.getBoundingClientRect=()=>{layoutReads++;return measure();};
+  geometryReads=0;
+  for(let index=0;index<10;index++)dom.observers[1].callback();
+  assert.equal(layoutReads,0,'ResizeObserver delivery must not force synchronous layout');
+  assert.equal(geometryReads,0,'Observer delivery must not walk the road');
+  dom.flush();assert.equal(geometryReads,0,'Layout-only fitting and rendering reuse prepared road geometry');
+  assert.equal(path(),firstPath,'An unchanged layout keeps the rendered road path');
+  viewport.clientHeight=600;dom.resize();dom.flush();
+  assert.equal(geometryReads,0,'A real viewport resize also reuses prepared geometry');
+  const resizedPath=path();assert.ok(resizedPath);assert.notEqual(resizedPath.attributes.get('d'),firstPath.attributes.get('d'),'Changed camera dimensions update the road');
+  map.setRoutes([{id:'replacement',geometry:{type:'LineString',coordinates:[[179,0],[-179,1]]}}],'replacement');dom.flush();
+  assert.notEqual(path().attributes.get('d'),resizedPath.attributes.get('d'),'Explicit road replacement invalidates the projection');
+  map.destroy();const reads=layoutReads;dom.observers[1].callback();dom.flush();assert.equal(layoutReads,reads,'Late layout callbacks after destroy are inert');
+ }finally{dom.restore();}
+});
+
+test('a queued layout fit cannot overwrite a newer deliberate camera command',()=>{
+ const dom=mapDom();
+ try{
+  const map=createRouteMap(dom.container),viewport=dom.nodes.get('.route-map__viewport');
+  map.setPoints({label:'Start',coordinates:[2,48]},{label:'End',coordinates:[4,46]});dom.observers[0].callback();dom.flush();dom.flush();
+  const before=anchor(marker(dom,'A'));
+  dom.observers[1].callback();viewport.fire('keydown',{key:'ArrowDown'});dom.flush();
+  const after=anchor(marker(dom,'A'));assert.ok(Math.abs(after[1]-(before[1]-80))<.001,'The latest user pan wins over the queued fit');
+  map.destroy();
+ }finally{dom.restore();}
+});
+
 test('full-route fitting keeps geographic anchors above an expanded tall mobile sheet',()=>{
  const dom=mapDom();
  try{

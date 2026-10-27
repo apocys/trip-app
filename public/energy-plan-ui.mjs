@@ -153,9 +153,10 @@ export function journeyRequestFromDraft(snapshot,kind,stops,draft,planningContex
 }
 
 /** In-memory finite transaction assumptions. Only the explicit assess button sends a request. */
-export function createEnergyPlanner({container,t,getLanguage,getKind,getStops,getPlanningContext=()=>null,onEditTiming=()=>{},onFeedback=message=>{},onContextChange=()=>{}}){
+export function createEnergyPlanner({container,t,getLanguage,getKind,getStops,getPlanningContext=()=>null,onEditTiming=()=>{},onFeedback=message=>{},onContextChange=()=>{},onDraftInput=onContextChange}){
  let snapshot=null,draft=emptyDraft(),kind=getKind(),identity='',renderIdentity='',result=null,status='',controller=null,generation=0,destroyed=false,fuelRecords=[],fuelExpiryTimer=null,evRecords=[],evExpiryTimer=null,visible=3,offerSequence=0,preserveOpen=false,expiryTimer=null,pointSequence=0,destinationIdentity='',destinationVersion=0;
- let projectionDepth=0;
+ let projectionDepth=0,sourceAvailable=false;
+ const deferredDraftFeedback=onDraftInput!==onContextChange;
  const ft=key=>fuelEnergyMessages[getLanguage()==='fr'?'fr':'en'][key];
  const et=key=>evEnergyMessages[getLanguage()==='fr'?'fr':'en'][key];
  const q=selector=>container.querySelector(selector),unit=()=>t(kind==='ev'?'energyKwh':'energyLitres');
@@ -166,13 +167,43 @@ export function createEnergyPlanner({container,t,getLanguage,getKind,getStops,ge
  function syncStops(){const list=stops();draft.stops=list.map(stop=>{const row=draft.stops.find(item=>item.id===stop.id),pointIdentity=JSON.stringify(stop.point);if(!row||row.pointIdentity!==pointIdentity)return {...blankStop(stop.id),pointIdentity,pointVersion:++pointSequence,stopKind:stop.kind};return row.stopKind===stop.kind?row:{...row,stopKind:stop.kind,pause:'',rest:'',window:blankWindow()};});return list;}
  // Planning callbacks can read this draft while its replacement DOM is being built.
  // The old controls must not overwrite an explicit source switch or draft restore.
- function capture(){if(projectionDepth)return;for(const panel of container.querySelectorAll('[data-energy-window]')){const key=panel.getAttribute('data-energy-window'),row=draft.stops.find(item=>`stop:${item.id}`===key);if(key==='destination'&&panel.getAttribute('data-energy-window-version')===String(destinationVersion))draft.destinationWindow.open=/** @type {HTMLDetailsElement} */(panel).open;else if(row&&panel.getAttribute('data-energy-window-version')===String(row.pointVersion)&&panel.getAttribute('data-energy-window-kind')===row.stopKind)row.window.open=/** @type {HTMLDetailsElement} */(panel).open;}for(const field of container.querySelectorAll('[data-energy-path]')){
-  const input=/** @type {HTMLInputElement|HTMLSelectElement} */(field),path=input.dataset.energyPath;
-  if(path==='joint')draft.joint=/** @type {HTMLInputElement} */(input).checked;
-  else if(path.startsWith('destinationWindow.')){if(input.closest('[data-energy-window]')?.getAttribute('data-energy-window-version')!==String(destinationVersion))continue;const key=path.split('.')[1];draft.destinationWindow[key]=['required','allowWait'].includes(key)?/** @type {HTMLInputElement} */(input).checked:input.value;}
-  else if(profileFields.includes(path)||path==='mode')draft[path]=input.value;
-  else {const parts=path.split('.'),row=draft.stops.find(item=>item.id===input.closest('[data-energy-stop-id]')?.getAttribute('data-energy-stop-id'));if(!row||String(row.pointVersion)!==input.closest('[data-energy-stop-id]')?.getAttribute('data-energy-stop-version'))continue;if(['pause','rest','window'].includes(parts[2])&&row.stopKind!==input.closest('[data-energy-stop-id]')?.getAttribute('data-energy-stop-kind'))continue;if(parts[2]==='window'){row.window[parts[3]]=['required','allowWait'].includes(parts[3])?/** @type {HTMLInputElement} */(input).checked:input.value;}else if(parts[2]==='offer'){const offer=row.offers.find(item=>item.id===input.closest('[data-energy-offer]')?.getAttribute('data-energy-offer'));if(offer)offer[parts[4]]=['compatible','eligible'].includes(parts[4])?/** @type {HTMLInputElement} */(input).checked:input.value;}else row[parts[2]]=parts[2]==='required'?/** @type {HTMLInputElement} */(input).checked:input.value;}
- }}
+ function captureField(input){
+  const path=input.dataset.energyPath;
+  const assign=(owner,key,value)=>{const changed=owner[key]!==value;owner[key]=value;return changed;};
+  if(path==='joint')return assign(draft,'joint',/** @type {HTMLInputElement} */(input).checked);
+  if(path.startsWith('destinationWindow.')){
+   if(input.closest('[data-energy-window]')?.getAttribute('data-energy-window-version')!==String(destinationVersion))return false;
+   const key=path.split('.')[1];return assign(draft.destinationWindow,key,['required','allowWait'].includes(key)?/** @type {HTMLInputElement} */(input).checked:input.value);
+  }
+  if(profileFields.includes(path)||path==='mode')return assign(draft,path,input.value);
+  const parts=path.split('.'),node=input.closest('[data-energy-stop-id]'),row=draft.stops.find(item=>item.id===node?.getAttribute('data-energy-stop-id'));
+  if(!row||String(row.pointVersion)!==node?.getAttribute('data-energy-stop-version'))return false;
+  if(['pause','rest','window'].includes(parts[2])&&row.stopKind!==node?.getAttribute('data-energy-stop-kind'))return false;
+  if(parts[2]==='window')return assign(row.window,parts[3],['required','allowWait'].includes(parts[3])?/** @type {HTMLInputElement} */(input).checked:input.value);
+  if(parts[2]==='offer'){
+   const offer=row.offers.find(item=>item.id===input.closest('[data-energy-offer]')?.getAttribute('data-energy-offer'));
+   return offer?assign(offer,parts[4],['compatible','eligible'].includes(parts[4])?/** @type {HTMLInputElement} */(input).checked:input.value):false;
+  }
+  return assign(row,parts[2],parts[2]==='required'?/** @type {HTMLInputElement} */(input).checked:input.value);
+ }
+ function capture(){
+  if(projectionDepth)return;
+  for(const panel of container.querySelectorAll('[data-energy-window]')){
+   const key=panel.getAttribute('data-energy-window'),row=draft.stops.find(item=>`stop:${item.id}`===key);
+   if(key==='destination'&&panel.getAttribute('data-energy-window-version')===String(destinationVersion))draft.destinationWindow.open=/** @type {HTMLDetailsElement} */(panel).open;
+   else if(row&&panel.getAttribute('data-energy-window-version')===String(row.pointVersion)&&panel.getAttribute('data-energy-window-kind')===row.stopKind)row.window.open=/** @type {HTMLDetailsElement} */(panel).open;
+  }
+  for(const field of container.querySelectorAll('[data-energy-path]'))captureField(/** @type {HTMLInputElement|HTMLSelectElement} */(field));
+ }
+ // Revocation must not project source geometry or replace the edited controls.
+ function clearOutput(){
+  const output=q('[data-energy-results]'),statusNode=q('[data-energy-status]'),summary=q('[data-energy-summary]'),cancel=q('[data-energy-cancel]'),compare=q('[data-energy-compare]');
+  output?.replaceChildren();if(statusNode)statusNode.textContent=status?t(status):'';if(summary)summary.textContent=t('energySet');if(cancel)cancel.hidden=true;
+  // The explicit handler still validates the current source before sending.
+  if(compare)compare.disabled=!sourceAvailable||kind!==getKind();
+ }
+
+ function rejectStaleKind(){if(kind===getKind())return false;invalidate('energyResetUnits');clearOutput();return true;}
  function invalidate(nextStatus=''){generation++;controller?.abort();controller=null;result=null;visible=3;status=nextStatus;}
  function field(path,label,value,{optional=false,places=3}={}){const id=`${container.id||'energy'}-${path.replace(/\./g,'-')}`;return `<label for="${escape(id)}">${escape(label)}<input id="${escape(id)}" data-energy-path="${escape(path)}" type="text" inputmode="${places?'decimal':'numeric'}" autocomplete="off" maxlength="16" ${optional?`placeholder="${escape(t('energyOptional'))}"`:''} value="${escape(value)}"></label>`;}
  function stopMarkup(stop,index){const row=draft.stops[index],prefix=`stop.${index}`;return `<li class="energy-stop" data-energy-stop="${index}" data-energy-stop-id="${escape(stop.id)}" data-energy-stop-kind="${escape(stop.kind)}" data-energy-stop-version="${row.pointVersion}"><div class="energy-place">${icon(stop.kind==='stay'?'bed':'pin')}<strong>${escape(stop.point.label)}</strong></div><div class="energy-grid">${draft.joint&&stop.kind==='break'?`<p class="energy-note energy-wide">${escape(t('energyInheritedPause'))} · ${escape(getPlanningContext()?.schedule?.stops?.find(item=>item.stopId===stop.id)?.breakMinutes??t('energyTimeUnknown'))} ${escape(t('energyMinutes'))}</p>`:field(`${prefix}.pause`,t(draft.joint?'energyActivity':'energyPause'),row.pause,{places:0})}${stop.kind==='break'&&Object.hasOwn(row,'service')?field(`${prefix}.service`,et('preparation'),row.service,{places:0}):''}${draft.joint&&stop.kind==='stay'?field(`${prefix}.rest`,t('energyStayRest'),row.rest,{places:0}):''}${field(`${prefix}.cost`,t('energyStopCost'),row.cost,{optional:true,places:2})}</div><p class="energy-note">${escape(t(draft.joint?'energySeparateRest':'energyPauseNote'))} ${escape(t('energyUnknownHint'))}</p>${draft.joint?windowMarkup(`${prefix}.window`,row.window,`stop:${stop.id}`,row.pointVersion,stop.kind):''}<label class="energy-required"><input type="checkbox" data-energy-path="${prefix}.required" ${row.required?'checked':''}><span>${escape(t('energyRequired'))}</span></label><div class="energy-options">${row.offers.map((offer,offerIndex)=>{const key=`${prefix}.offer.${offerIndex}`;return `<section class="energy-offer" data-energy-offer="${escape(offer.id)}"><div class="energy-offer-head"><strong>${escape(t('energyOption'))} ${offerIndex+1}</strong><button type="button" class="energy-button" data-energy-remove="${index}:${offerIndex}" aria-label="${escape(t('energyRemove'))} ${offerIndex+1}">${icon('close')}</button></div><div class="energy-grid">${field(`${key}.quantity`,`${t('energyQuantity')} · ${unit()}`,offer.quantity)}${kind==='ev'?field(`${key}.from`,`${t('energyFrom')} · ${unit()}`,offer.from):''}${['reported','ev-session'].includes(offer.sourceMode)?field(`${key}.extraCost`,offer.sourceMode==='ev-session'?et('extra'):ft('extra'),offer.extraCost??'',{optional:true,places:2}):field(`${key}.price`,t('energyTransaction'),offer.price,{optional:true,places:2})}${field(`${key}.duration`,t('energyDuration'),offer.duration,{places:0})}</div>${kind==='ev'?evMarkup(stop,offer,key):fuelMarkup(stop,offer,key)}</section>`;}).join('')}</div><button type="button" class="energy-button" data-energy-add="${index}" ${row.offers.length>=32?'disabled':''}>${icon(kind==='ev'?'bolt':'fuel')}${escape(t('energyAdd'))}</button></li>`;}
@@ -226,7 +257,7 @@ export function createEnergyPlanner({container,t,getLanguage,getKind,getStops,ge
  }
  function renderOutput(){
   if(destroyed)return;const output=q('[data-energy-results]'),statusNode=q('[data-energy-status]'),summary=q('[data-energy-summary]'),compare=q('[data-energy-compare]'),cancel=q('[data-energy-cancel]');if(!output)return;
-  updateFuelValidity();updateEvValidity();statusNode.textContent=status==='fuelUnavailable'?ft('unavailable'):status==='evUnavailable'?et('unavailable'):status?t(status):'';compare.disabled=Boolean(controller)||!sourceContext(snapshot,kind,stops());cancel.hidden=!controller;
+  updateFuelValidity();updateEvValidity();statusNode.textContent=status==='fuelUnavailable'?ft('unavailable'):status==='evUnavailable'?et('unavailable'):status?t(status):'';sourceAvailable=kind===getKind()&&Boolean(sourceContext(snapshot,kind,stops()));compare.disabled=Boolean(controller)||!sourceAvailable;cancel.hidden=!controller;
   summary.textContent=result?`${result.plans?.length??0} ${t('energyCount')}`:t('energySet');
   if(!result){output.replaceChildren();return;}
   const plans=Array.isArray(result.plans)?result.plans:[],message=result.budget?issueKeys[result.recommendationBasis]:result.status==='incomplete'?'energyJointIncomplete':result.status==='no-feasible'?(draft.joint?'energyJointNoFeasible':'energyNoFeasible'):result.status==='search-limit'?'energySearchLimit':issueKeys[result.recommendationBasis];
@@ -256,6 +287,7 @@ export function createEnergyPlanner({container,t,getLanguage,getKind,getStops,ge
   }finally{projectionDepth--;}
  }
  async function assess(){
+  if(rejectStaleKind()){onFeedback(t('energyResetUnits'));return;}
   capture();let request;
   container.querySelectorAll('[aria-invalid]').forEach(node=>node.removeAttribute('aria-invalid'));
   try{request=draft.joint?journeyRequestFromDraft(snapshot,kind,stops(),draft,getPlanningContext()):energyRequestFromDraft(snapshot,kind,stops(),draft,{maxCashCostCents:getPlanningContext()?.preferences?.totalBudgetCents});}catch(error){status=error.message==='ev-source'?'evUnavailable':error.message==='fuel-source'?'fuelUnavailable':error.message==='source'?'energySource':error.message==='timing'?'energyTimingRequired':'energyInvalid';for(const path of error.fields??[])q(`[data-energy-path="${path}"]`)?.setAttribute('aria-invalid','true');renderOutput();const budgetField=(error.fields??[]).includes('tripBudget')?document.querySelector('#trip-budget'):null;if(budgetField){budgetField.setAttribute('aria-invalid','true');const preferences=document.querySelector('#trip-preferences');if(preferences)/** @type {HTMLDetailsElement} */(preferences).open=true;}const first=budgetField??q('[aria-invalid=true]'),window=first?.closest('[data-energy-window]');if(window)/** @type {HTMLDetailsElement} */(window).open=true;first?.focus();onFeedback(status==='fuelUnavailable'?ft('unavailable'):status==='evUnavailable'?et('unavailable'):t(status));return;}
@@ -264,13 +296,35 @@ export function createEnergyPlanner({container,t,getLanguage,getKind,getStops,ge
    const response=await fetch(draft.joint?'/api/journey-trip':'/api/energy-trip',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(request),signal:active.signal});
    if(!response.ok)throw Object.assign(new Error('assessment'),{feedbackKey:response.status===400?'energyCheckSource':response.status===413?'energyTooLarge':response.status===429?'energyRetry':'energyFailure'});
    const data=await response.json();
-   if(destroyed||version!==generation||active.signal.aborted)return;
+   if(destroyed||version!==generation||active.signal.aborted||kind!==getKind())return;
    if(!['ready','no-feasible','search-limit','incomplete'].includes(data.status)||!Array.isArray(data.plans)||data.plans.length>2000||!energyBudgetResponseCurrent(data,'energy' in request?request.energy.ranking.maxCashCostCents:request.ranking.maxCashCostCents))throw new Error('failed');
    result=data;status='';
   }catch(error){if(!destroyed&&version===generation&&!active.signal.aborted)status=error.feedbackKey??'energyFailure';}
   finally{if(controller===active){controller=null;renderOutput();}}
  }
- function input(event){const target=event.target;if(!(target instanceof HTMLInputElement||target instanceof HTMLSelectElement)||!target.hasAttribute('data-energy-path'))return;const previous=JSON.stringify(draft);capture();if(event.type==='change'&&previous===JSON.stringify(draft))return;target.removeAttribute('aria-invalid');if(target.dataset.energyPath.endsWith('.sourceChoice')){const parts=target.dataset.energyPath.split('.'),row=draft.stops[Number(parts[1])],offer=row?.offers[Number(parts[3])],stop=stops()[Number(parts[1])];if(!offer||!stop)return;if(target.value==='manual'){offer.sourceMode='manual';offer.fuelSource=null;offer.evSource=null;offer.compatible=false;offer.eligible=false;offer.extraCost='';}else if(kind==='ev'){const source=evEnergyOptions(evRecords,stop,kind).find(row=>evEnergySourceKey(row)===target.value);if(!source)return;offer.sourceMode='ev-session';offer.evSource=selectEvEnergySource(source,stop,kind);offer.compatible=false;offer.eligible=false;offer.extraCost='';}else{const source=fuelEnergyOptions(fuelRecords,stop,kind).find(row=>fuelEnergySourceKey(row)===target.value);if(!source)return;offer.sourceMode='reported';offer.fuelSource=selectFuelEnergySource(source,stop,kind);offer.compatible=false;offer.extraCost='';}renderIdentity='';invalidate('energyEdited');render(false);onContextChange();return;}invalidate('energyEdited');onContextChange();if(target.dataset.energyPath.endsWith('.required')&&target.closest('[data-energy-window]')){const fields=target.closest('[data-energy-window]').querySelector('[data-energy-window-fields]');if(fields)/** @type {HTMLElement} */(fields).hidden=!/** @type {HTMLInputElement} */(target).checked;const summary=target.closest('[data-energy-window]').querySelector('summary small');if(summary)summary.textContent=t(/** @type {HTMLInputElement} */(target).checked?'energyWindowEnforced':'energyOptional');}if(target.dataset.energyPath==='joint'||target.dataset.energyPath.endsWith('.sourceChoice')){renderIdentity='';render();return;}const valuation=q('[data-energy-valuation]');if(valuation)valuation.hidden=draft.mode==='equal-inventory';renderOutput();}
+ function input(event){
+  if(destroyed)return;
+  const target=event.target;
+  if(!(target instanceof HTMLInputElement||target instanceof HTMLSelectElement)||!target.hasAttribute('data-energy-path'))return;
+  const changed=captureField(target);if(event.type==='change'&&!changed)return;
+  target.removeAttribute('aria-invalid');
+  if(target.dataset.energyPath.endsWith('.sourceChoice')){
+   const parts=target.dataset.energyPath.split('.'),row=draft.stops[Number(parts[1])],offer=row?.offers[Number(parts[3])],stop=stops()[Number(parts[1])];if(!offer||!stop)return;
+   if(target.value==='manual'){offer.sourceMode='manual';offer.fuelSource=null;offer.evSource=null;offer.compatible=false;offer.eligible=false;offer.extraCost='';}
+   else if(kind==='ev'){const source=evEnergyOptions(evRecords,stop,kind).find(row=>evEnergySourceKey(row)===target.value);if(!source)return;offer.sourceMode='ev-session';offer.evSource=selectEvEnergySource(source,stop,kind);offer.compatible=false;offer.eligible=false;offer.extraCost='';}
+   else{const source=fuelEnergyOptions(fuelRecords,stop,kind).find(row=>fuelEnergySourceKey(row)===target.value);if(!source)return;offer.sourceMode='reported';offer.fuelSource=selectFuelEnergySource(source,stop,kind);offer.compatible=false;offer.extraCost='';}
+   renderIdentity='';invalidate('energyEdited');render(false);onDraftInput();return;
+  }
+  invalidate('energyEdited');clearOutput();onDraftInput();
+  if(target.dataset.energyPath.endsWith('.required')&&target.closest('[data-energy-window]')){
+   const fields=target.closest('[data-energy-window]').querySelector('[data-energy-window-fields]');if(fields)/** @type {HTMLElement} */(fields).hidden=!/** @type {HTMLInputElement} */(target).checked;
+   const summary=target.closest('[data-energy-window]').querySelector('summary small');if(summary)summary.textContent=t(/** @type {HTMLInputElement} */(target).checked?'energyWindowEnforced':'energyOptional');
+  }
+  if(target.dataset.energyPath==='joint'){renderIdentity='';render();return;}
+  const valuation=q('[data-energy-valuation]');if(valuation)valuation.hidden=draft.mode==='equal-inventory';
+  if(!deferredDraftFeedback)renderOutput();
+ }
+
  function click(event){const button=event.target instanceof Element?event.target.closest('button'):null;if(!(button instanceof HTMLButtonElement)||!container.contains(button))return;
   if(button.hasAttribute('data-energy-edit-timing')){onEditTiming();return;}
   if(button.hasAttribute('data-energy-compare')){void assess();return;}
@@ -308,5 +362,5 @@ export function createEnergyPlanner({container,t,getLanguage,getKind,getStops,ge
   draft.initial='';invalidate('energyEdited');renderIdentity='';container.replaceChildren();render();onContextChange();
  }
 
- return {clearAssessment(){if(destroyed)return;invalidate();renderOutput();},applyProfile,setEvResult(value){if(destroyed)return;capture();evRecords=retainEvEnergyResults(evRecords,value);renderIdentity='';render();},getEvExpiry(){capture();return evEnergyDraftExpiry(draft);},setFuelResult(value){if(destroyed)return;capture();fuelRecords=retainFuelEnergyResults(fuelRecords,value);renderIdentity='';render();},getFuelExpiry(){capture();return fuelEnergyDraftExpiry(draft);},getJourneyRequest(){capture();if(!draft.joint)throw new TypeError('timing');const request=journeyRequestFromDraft(snapshot,kind,stops(),draft,getPlanningContext());request.energy.routeIds=[snapshot.selectedRouteId];return structuredClone(request);},snapshotDraft(){capture();return structuredClone(draft);},restoreDraft(value){invalidate();container.replaceChildren();kind=getKind();draft=structuredClone(value);renderIdentity='';render();},setSnapshot(value){if(destroyed)return;clearTimeout(expiryTimer);snapshot=value;render();const expires=Date.parse(value?.result?.quoteExpiresAt??'');if(Number.isFinite(expires)&&expires>Date.now())expiryTimer=setTimeout(()=>{invalidate('energySource');renderOutput();},Math.min(expires-Date.now()+5,2147483647));},render,reset,destroy(){destroyed=true;clearTimeout(expiryTimer);clearTimeout(fuelExpiryTimer);clearTimeout(evExpiryTimer);invalidate();container.removeEventListener('input',input);container.removeEventListener('change',input);container.removeEventListener('click',click);container.replaceChildren();}};
+ return {clearAssessment(){if(destroyed)return;invalidate();clearOutput();},clearStartingEnergy(){if(destroyed)return;capture();draft.initial='';const initial=/** @type {HTMLInputElement} */(q('[data-energy-path="initial"]'));if(initial)initial.value='';invalidate('energyEdited');clearOutput();},applyProfile,setEvResult(value){if(destroyed)return;capture();evRecords=retainEvEnergyResults(evRecords,value);renderIdentity='';render();},getEvExpiry(){capture();return evEnergyDraftExpiry(draft);},setFuelResult(value){if(destroyed)return;capture();fuelRecords=retainFuelEnergyResults(fuelRecords,value);renderIdentity='';render();},getFuelExpiry(){capture();return fuelEnergyDraftExpiry(draft);},getJourneyRequest(){if(rejectStaleKind())throw new TypeError('source');capture();if(!draft.joint)throw new TypeError('timing');const request=journeyRequestFromDraft(snapshot,kind,stops(),draft,getPlanningContext());request.energy.routeIds=[snapshot.selectedRouteId];return structuredClone(request);},snapshotDraft(){if(rejectStaleKind())return emptyDraft();capture();return structuredClone(draft);},restoreDraft(value){invalidate();container.replaceChildren();kind=getKind();draft=structuredClone(value);renderIdentity='';render();},setSnapshot(value){if(destroyed)return;clearTimeout(expiryTimer);snapshot=value;render();const expires=Date.parse(value?.result?.quoteExpiresAt??'');if(Number.isFinite(expires)&&expires>Date.now())expiryTimer=setTimeout(()=>{invalidate('energySource');renderOutput();},Math.min(expires-Date.now()+5,2147483647));},render,reset,destroy(){destroyed=true;clearTimeout(expiryTimer);clearTimeout(fuelExpiryTimer);clearTimeout(evExpiryTimer);invalidate();container.removeEventListener('input',input);container.removeEventListener('change',input);container.removeEventListener('click',click);container.replaceChildren();}};
 }

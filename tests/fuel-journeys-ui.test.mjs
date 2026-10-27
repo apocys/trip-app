@@ -131,3 +131,11 @@ test('review key binds raw source choices even when an incomplete profile masks 
  const before=state.planReads;for(let i=0;i<5;i++){assert.equal(state.ui.getSelection(),null);assert.deepEqual(state.ui.getAutomaticSelection(),{status:'ready',selection:null});assert.equal(JSON.parse(state.ui.getReviewKey()).record,null);assert.equal(state.ui.isBusy(),false);}
  assert.equal(state.planReads,before);
 }));
+
+test('budget revocation aborts held fuel work with no plan traversal and preserves reusable station choices',()=>exercise(async s=>{
+ ready(s);let resolve,signal;s.route=(request,options)=>{signal=options.signal;return new Promise(done=>resolve=()=>done(road(request,1)));};
+ press(s.container,'build');await flush();const before=s.planReads;
+ s.ui.revokeContext();assert.equal(signal.aborted,true);assert.equal(s.planReads,before);assert.equal(s.container.hidden,true);
+ resolve();await flush();assert.equal(s.published,0);assert.equal(s.planReads,before,'aborted completion does not serialize the road');
+ s.ui.sync();assert.equal(s.container.hidden,false);assert.match(s.container.innerHTML,/TEST ONLY Station 1/);
+}));

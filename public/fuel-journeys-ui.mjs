@@ -15,7 +15,7 @@ const defaults=()=>({purchaseLitres:'',extraFees:'',serviceMinutes:'',breakMinut
 
 /** Explicit source-bound proposals. Only the comparison panel owns applying a trip. */
 export function createFuelJourneys({container,getLanguage,getCurrentPlan,getSnapshot,getKind,getExistingPlans,getHotelOptions=()=>[],onPreparedPlans,onSelectionChange=()=>{},onEditProfile=()=>{},onFeedback=message=>{},route=null,planFuelPurchases=null}){
- let mode='one-stop',record=null,selected=new Set(),draft=defaults(),compatible=false,status='',open=false,baseKey='',contextKey='',controller=null,generation=0,expiryTimer=null,destroyed=false,automaticSelectionLost=false;
+ let mode='one-stop',record=null,selected=new Set(),draft=defaults(),compatible=false,status='',open=false,baseKey='',contextKey='',controller=null,generation=0,expiryTimer=null,destroyed=false,automaticSelectionLost=false,presentationPaused=false;
  const language=()=>getLanguage()==='fr'?'fr':'en',t=key=>fuelJourneysMessages[language()][key]??'';
  const online=()=>globalThis.navigator?.onLine!==false;
  const current=()=>{try{return getCurrentPlan();}catch{return null;}};
@@ -69,6 +69,7 @@ export function createFuelJourneys({container,getLanguage,getCurrentPlan,getSnap
   return `<label class="fuel-journeys-field" for="fuel-journeys-${name}"><span>${escape(t(label))}${pair()?` <small>${escape(t('perStation'))}</small>`:''}</span><span class="fuel-journeys-unit"><input id="fuel-journeys-${name}" data-fuel-journeys-input="${name}" data-fuel-journeys-focus="${name}" type="text" inputmode="${['serviceMinutes','breakMinutes'].includes(name)?'numeric':'decimal'}" value="${escape(draft[name])}" ${['serviceMinutes','breakMinutes'].includes(name)?'required':''} ${controller?'disabled':''} aria-describedby="fuel-journeys-${name}-hint"><small>${escape(unit)}</small></span>${hint?`<small id="fuel-journeys-${name}-hint">${escape(t(hint))}</small>`:`<small id="fuel-journeys-${name}-hint"></small>`}</label>`;
  }
  function render({captureInputs=true}={}){
+  if(presentationPaused){presentationPaused=false;container.hidden=false;}
   if(destroyed)return;const panel=container.querySelector('[data-fuel-journeys-panel]');if(panel)open=panel.open;if(captureInputs)capture();
   const focused=globalThis.document?.activeElement,focusKey=focused&&container.contains(focused)?focused.getAttribute('data-fuel-journeys-focus'):null,selection=focused instanceof HTMLInputElement&&typeof focused.selectionStart==='number'?[focused.selectionStart,focused.selectionEnd]:null;
   const value=checkCurrent(),stations=choices(),busy=Boolean(controller),kind=getKind(),roadReady=readyRoad(),profileReady=readyProfile(value);
@@ -132,5 +133,5 @@ export function createFuelJourneys({container,getLanguage,getCurrentPlan,getSnap
  function reset(){automaticSelectionLost=false;invalidate();clearTimeout(expiryTimer);record=null;selected.clear();compatible=false;draft=defaults();mode='one-stop';status='';baseKey='';contextKey='';render({captureInputs:false});}
  function destroy(){destroyed=true;invalidate();clearTimeout(expiryTimer);releaseMilo(container);container.removeEventListener('input',onInput);container.removeEventListener('change',onChange);container.removeEventListener('click',onClick);container.removeEventListener('toggle',onToggle,true);globalThis.removeEventListener?.('offline',onOffline);globalThis.removeEventListener?.('online',onOnline);globalThis.removeEventListener?.('pagehide',onPageHide);}
  function getReviewKey(){capture();if(record||selected.size||controller)checkCurrent();return serialized({mode,record,selected:[...selected],draft,compatible,lost:automaticSelectionLost,busy:Boolean(controller),destroyed});}
- render();return {render,sync:()=>render(),getSelection,getAutomaticSelection,getReviewKey,isBusy:()=>Boolean(controller),setFuelResult,reset,destroy};
+ render();return {render,sync:()=>render(),revokeContext(){if(destroyed)return;invalidate();clearTimeout(expiryTimer);status='changed';presentationPaused=true;container.hidden=true;},getSelection,getAutomaticSelection,getReviewKey,isBusy:()=>Boolean(controller),setFuelResult,reset,destroy};
 }

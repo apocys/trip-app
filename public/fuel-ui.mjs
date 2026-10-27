@@ -93,5 +93,5 @@ export function createFuelSearch({container,controls,button,t,getLanguage,getCon
     const detached=structuredClone(value);return ()=>{refreshContext();cancel();selected='corridor';data=detached;status='';scheduleEvidenceExpiry();refreshContext();};
   }
 
-  return {getPreparationState:()=>({busy:Boolean(controller),contextKey,selected,grade,revision:generation}),prepareResultAcceptance,getProfileDefaults,applyProfileDefaults,refreshContext,ageMarkers:()=>{if(selected==='corridor'&&data&&!context().road){invalidate('fuelRoadExpired');refreshContext();}else onResults(data&&!controller?fuelDiscoveryMarkers(data.stations,{grade,sample:context().sample,language:getLanguage(),status:data.status}):[]);},cancel:()=>invalidate()};
+  return {revokeContext(){cancel();clearTimeout(expiryTimer);data=null;status='';container.textContent='';},getPreparationState:()=>({busy:Boolean(controller),contextKey,selected,grade,revision:generation}),prepareResultAcceptance,getProfileDefaults,applyProfileDefaults,refreshContext,ageMarkers:()=>{if(selected==='corridor'&&data&&!context().road){invalidate('fuelRoadExpired');refreshContext();}else onResults(data&&!controller?fuelDiscoveryMarkers(data.stations,{grade,sample:context().sample,language:getLanguage(),status:data.status}):[]);},cancel:()=>invalidate()};
 }

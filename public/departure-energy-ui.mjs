@@ -5,8 +5,8 @@ import {departureEnergyMessages} from './departure-energy-i18n.mjs';
 const escape=value=>String(value??'').replace(/[&<>"']/g,character=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
 /** Inline trip-only prompt. The parent applies validated input through its existing
  * energy controller; this component never calls providers or persists the tank.
- * @param {{container:HTMLElement,getKind:()=>string,getLanguage:()=>string,getEnergyDraft?:()=>any,onApply?:(value:any)=>void,onChange?:()=>void}} options */
-export function createDepartureEnergyPrompt({container,getKind,getLanguage,getEnergyDraft=()=>({}),onApply=()=>{},onChange=()=>{}}){
+ * @param {{container:HTMLElement,getKind:()=>string,getLanguage:()=>string,getEnergyDraft?:()=>any,onApply?:(value:any)=>void,onChange?:()=>void,onDraftInput?:()=>void}} options */
+export function createDepartureEnergyPrompt({container,getKind,getLanguage,getEnergyDraft=()=>({}),onApply=()=>{},onChange=()=>{},onDraftInput=onChange}){
  let state=departureEnergyForKind(getKind(),getEnergyDraft()),destroyed=false,applied=false,renderedMode=null;
  const messages=()=>departureEnergyMessages[getLanguage()==='fr'?'fr':'en'];
  const field=(key,label)=>`<label>${escape(label)}<input data-departure-field="${key}" type="text" inputmode="decimal" maxlength="14" autocomplete="off" value="${escape(state[key])}"></label>`;
@@ -35,7 +35,7 @@ export function createDepartureEnergyPrompt({container,getKind,getLanguage,getEn
   const key=target.dataset.departureField;if(event.type==='change'&&state[key]===target.value)return;
   state[key]=target.value;applied=false;
   if(key==='mode'){state.level='';render();/** @type {HTMLElement} */(container.querySelector('[data-departure-field="level"]')??container.querySelector('[data-departure-field="mode"]'))?.focus({preventScroll:true});}else updateSummary();
-  onChange();
+  onDraftInput();
  }
  function click(event){
   if(destroyed)return;

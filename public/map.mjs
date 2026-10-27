@@ -127,19 +127,27 @@ function tileSizeFor(width, height) {
 
 /** Fit geographic points without loading tiles or making provider requests. */
 export function fitCoordinates(coordinates, width, height, padding = 48, tileSize = tileSizeFor(width,height)) {
-  const points = coordinates.filter(validCoordinates).map(project);
-  if (!points.length) return { center: project([2.35, 46.6]), zoom: 5 };
+  return fitProjectedBounds(projectedBounds(coordinates.filter(validCoordinates).map(project)),width,height,padding,tileSize);
+}
+
+function projectedBounds(points) {
+  if (!points.length) return null;
   // Keep points crossing the antimeridian together rather than fitting the entire world.
   const referenceX = points[0][0];
-  for (const point of points) point[0] += Math.round(referenceX - point[0]);
   let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-  for (const [x, y] of points) { minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y); }
+  for (const [rawX, y] of points) { const x=rawX+Math.round(referenceX-rawX);minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y); }
+  return {minX,maxX,minY,maxY,count:points.length};
+}
+
+function fitProjectedBounds(bounds, width, height, padding, tileSize) {
+  if (!bounds) return { center: project([2.35, 46.6]), zoom: 5 };
+  const {minX,maxX,minY,maxY,count}=bounds;
   const size = tileSize;
   const xScale = Math.max(1, width - padding * 2) / Math.max(0.000001, maxX - minX);
   const yScale = Math.max(1, height - padding * 2) / Math.max(0.000001, maxY - minY);
   return {
     center: [(minX + maxX) / 2, (minY + maxY) / 2],
-    zoom: Math.max(MIN_ZOOM, Math.min(points.length === 1 ? 13 : MAX_ZOOM, Math.floor(Math.log2(Math.min(xScale, yScale) / size))))
+    zoom: Math.max(MIN_ZOOM, Math.min(count === 1 ? 13 : MAX_ZOOM, Math.floor(Math.log2(Math.min(xScale, yScale) / size))))
   };
 }
 
@@ -307,6 +315,11 @@ export function createRouteMap(container, options = {}) {
   /** @type {Place|null} */ let userLocation = null;
   let userAccuracy = null;
   /** @type {Route[]} */ let routes = [];
+  // Display projections only: explicit road/point changes invalidate these;
+  // layout, keyboard and font changes never re-read provider geometry.
+  let projectedRoutes=[],overviewBounds=null,overviewBoundsReady=false;
+  let routeRevision=0,routeDrawingKey='',routePaths=[];
+  let observerFitRequested=false,layoutOnlyFrame=false,lastLayoutKey='';
   let selectedId = '';
   /** @type {{source?:{url?:string,attribution?:string,fixMapUrl?:string},dataMode?:string,historical?:boolean,replay?:boolean}} */ let routeContext = {};
   let center = project([2.35, 46.6]);
@@ -331,7 +344,7 @@ export function createRouteMap(container, options = {}) {
   function focusDriving() {
     if(!driving.active||!validCoordinates(driving.coordinates))return;
     driving.follow=true;center=project(driving.coordinates);zoom=16;
-    options.onDrivingFollowChanged?.(true);schedule();
+    options.onDrivingFollowChanged?.(true);scheduleCamera();
   }
   function resetDriving() {
     driving={active:false,coordinates:null,headingDegrees:null,follow:false,tilted:false};
@@ -339,7 +352,26 @@ export function createRouteMap(container, options = {}) {
     fit();
   }
 
-  function schedule() { if (!frame && !destroyed) frame = requestAnimationFrame(render); }
+  function schedule(layoutOnly=false) {
+    if(destroyed)return;
+    if(!frame){layoutOnlyFrame=layoutOnly;frame=requestAnimationFrame(render);}
+    else if(!layoutOnly)layoutOnlyFrame=false;
+  }
+  function scheduleLayout(refit=true) {
+    if(destroyed)return;
+    observerFitRequested=observerFitRequested||refit;
+    schedule(true);
+  }
+  // A layout frame queued earlier must not undo a newer deliberate camera move.
+  function scheduleCamera(){observerFitRequested=false;schedule();}
+  function invalidateOverview(){overviewBounds=null;overviewBoundsReady=false;}
+  function routeOverviewBounds(){
+    if(!overviewBoundsReady){
+      const pins=[origin?.coordinates,...stops.map(point=>point.coordinates),destination?.coordinates].filter(validCoordinates).map(project);
+      overviewBounds=projectedBounds([...pins,...projectedRoutes.flatMap(route=>route.points)]);overviewBoundsReady=true;
+    }
+    return overviewBounds;
+  }
   function updateStatus() {
     const previousText=status.textContent;
     if (pickTarget) status.textContent = label(pickTarget === 'origin' ? 'mapPickOrigin' : 'mapPickDestination');
@@ -582,6 +614,8 @@ export function createRouteMap(container, options = {}) {
   function render() {
     frame = 0;
     if (destroyed) return;
+    const layoutOnly=layoutOnlyFrame;layoutOnlyFrame=false;
+    if(observerFitRequested){observerFitRequested=false;updateFit();}
     renderRouteCredit();
     if(driving.active){
       const instruction=document.querySelector?.('.drive-top')?.getBoundingClientRect();
@@ -592,6 +626,14 @@ export function createRouteMap(container, options = {}) {
     const camera=driving.active?drivingMapFrame(viewportWidth,viewportHeight,perspective):{width:viewportWidth,height:viewportHeight,left:0,top:0};
     const {width,height}=camera;
     const rotation=driving.active&&driving.follow?(driving.headingDegrees??0):0;
+    const rect=viewport.getBoundingClientRect();
+    const overlays=[...document.querySelectorAll('.journey-sidebar,.journey-panel,.journey-content,.bottom-nav,#trip-flow-navigation')].filter(node=>!/** @type {HTMLElement} */(node).hidden).map(node=>node.getBoundingClientRect());
+    const insets=safeMapInsets(rect,overlays);
+    const bounds={left:insets.left-camera.left,top:insets.top-camera.top,right:viewportWidth-insets.right-camera.left,bottom:viewportHeight-insets.bottom-camera.top};
+    const furniture=[...document.querySelectorAll('.journey-sidebar,.journey-panel,.journey-content,.bottom-nav,#trip-flow-navigation,.route-map__attribution,.route-map__controls,.route-map__status,.map-category-bar,.map-locate,.map-milo')].filter(node=>!/** @type {HTMLElement} */(node).hidden).map(node=>node.getBoundingClientRect()).filter(box=>box.width>0&&box.height>0).map(box=>({left:box.left-rect.left-camera.left,right:box.right-rect.left-camera.left,top:box.top-rect.top-camera.top,bottom:box.bottom-rect.top-camera.top}));
+    const layoutKey=JSON.stringify([width,height,camera.left,camera.top,center,zoom,bounds,furniture]);
+    if(layoutOnly&&layoutKey===lastLayoutKey)return;
+    lastLayoutKey=layoutKey;
     const cameraStyle=driving.active?`width:${width}px;height:${height}px;left:${camera.left}px;top:${camera.top}px;transform:${perspective?'perspective(1000px) rotateX(35deg) ':''}rotate(${-rotation}deg);transform-origin:50% 50%`:'';
     /** @type {HTMLElement} */(tilesLayer).style.cssText=cameraStyle;
     /** @type {SVGSVGElement} */(svg).style.cssText=cameraStyle;
@@ -615,18 +657,22 @@ export function createRouteMap(container, options = {}) {
     }
     for (const [key, node] of tileNodes) if (!keys.has(key)) { node.remove(); tileNodes.delete(key); }
     svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
-    svg.replaceChildren();
-    const orderedRoutes = (active?[...routes]:[]).sort((a, b) => Number(a.id === selectedId) - Number(b.id === selectedId));
-    for (const route of orderedRoutes) {
-      if (route.geometry?.type !== 'LineString') continue;
-      const points = route.geometry.coordinates.filter(validCoordinates);
-      if (points.length < 2) continue;
-      const stride = Math.max(1, Math.ceil(points.length / 2500));
-      const reduced = points.filter((_, index) => index % stride === 0 || index === points.length - 1);
-      const d = reduced.map((point, index) => `${index ? 'L' : 'M'}${screenPoint(point, width, height).map(number => number.toFixed(1)).join(',')}`).join(' ');
-      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      path.setAttribute('d', d); path.setAttribute('class', route.id === selectedId ? 'route-map__route route-map__route--selected' : 'route-map__route'); svg.append(path);
+    const drawingKey=JSON.stringify([routeRevision,active,selectedId,center,zoom,width,height,currentTileSize]);
+    if(drawingKey!==routeDrawingKey){
+      routeDrawingKey=drawingKey;routePaths=[];
+      const scale=currentTileSize*2**zoom;
+      const orderedRoutes=(active?[...projectedRoutes]:[]).sort((a,b)=>Number(a.id===selectedId)-Number(b.id===selectedId));
+      for(const route of orderedRoutes){
+        if(route.reduced.length<2)continue;
+        const d=route.reduced.map(([rawX,y],index)=>{
+          const x=rawX+Math.round(center[0]-rawX);
+          return `${index?'L':'M'}${((x-center[0])*scale+width/2).toFixed(1)},${((y-center[1])*scale+height/2).toFixed(1)}`;
+        }).join(' ');
+        const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+        path.setAttribute('d',d);path.setAttribute('class',route.id===selectedId?'route-map__route route-map__route--selected':'route-map__route');routePaths.push(path);
+      }
     }
+    svg.replaceChildren(...routePaths);
     if(active&&userLocation&&!driving.active){
       const [x,y]=screenPoint(userLocation.coordinates,width,height);
       const radius=accuracyRadius(userAccuracy,userLocation.coordinates[1],zoom,currentTileSize);
@@ -640,11 +686,6 @@ export function createRouteMap(container, options = {}) {
     /** @type {[Place|null,string][]} */
     const pins = active?[[origin, 'A'], ...stops.map((point,index)=>/** @type {[Place,string]} */([point,String(index+1)])), [destination, 'B']]:[];
     const visiblePins=pins.filter(([point])=>point&&validCoordinates(point.coordinates));
-    const rect=viewport.getBoundingClientRect();
-    const overlays=[...document.querySelectorAll('.journey-sidebar,.journey-panel,.journey-content,.bottom-nav,#trip-flow-navigation')].filter(node=>!/** @type {HTMLElement} */(node).hidden).map(node=>node.getBoundingClientRect());
-    const insets=safeMapInsets(rect,overlays);
-    const bounds={left:insets.left-camera.left,top:insets.top-camera.top,right:viewportWidth-insets.right-camera.left,bottom:viewportHeight-insets.bottom-camera.top};
-    const furniture=[...document.querySelectorAll('.journey-sidebar,.journey-panel,.journey-content,.bottom-nav,#trip-flow-navigation,.route-map__attribution,.route-map__controls,.route-map__status,.map-category-bar,.map-locate,.map-milo')].filter(node=>!/** @type {HTMLElement} */(node).hidden).map(node=>node.getBoundingClientRect()).filter(box=>box.width>0&&box.height>0).map(box=>({left:box.left-rect.left-camera.left,right:box.right-rect.left-camera.left,top:box.top-rect.top-camera.top,bottom:box.bottom-rect.top-camera.top}));
     // During driving pins retain exact anchors; collision offsets are for the overview only.
     const anchors=visiblePins.map(([point])=>screenPoint(point.coordinates,width,height));
     // Give the explicitly selected stop first use of the safe window, without
@@ -725,12 +766,14 @@ export function createRouteMap(container, options = {}) {
     set('--map-attribution-height',attributionHeight);
     set('--large-map-height',Math.max(220,measure('.route-map__status')+attributionHeight+measure('.map-category-bar')+244));
   }
-  function fit(force=false,discoveryPoints=null,minZoom=MIN_ZOOM) {
+  function updateFit(force=false,discoveryPoints=null,minZoom=MIN_ZOOM) {
+    if(destroyed)return;
     measureShell();
-    if(driving.active&&!force){schedule();return;}
+    if(driving.active&&!force)return;
     const discoveryFit=discoveries.find(item=>item.id===focusedDiscoveryId);
     const stopFit=!pickTarget&&stops.find(item=>item.stopId===focusedStopId);
-    const points = (active?(discoveryPoints??(stopFit?[stopFit.coordinates]:!pickTarget&&discoveries.length?(discoveryFit?[discoveryFit.coordinates]:discoveries.map(item=>item.coordinates)):[origin?.coordinates, ...stops.map(point=>point.coordinates), destination?.coordinates, ...routes.flatMap(route => route.geometry?.type === 'LineString' ? route.geometry.coordinates : [])])):[]).filter(validCoordinates);
+    const points=active?(discoveryPoints??(force?null:stopFit?[stopFit.coordinates]:!pickTarget&&discoveries.length?(discoveryFit?[discoveryFit.coordinates]:discoveries.map(item=>item.coordinates)):null)):[];
+    const projected=points===null?routeOverviewBounds():projectedBounds(points.filter(validCoordinates).map(project));
     const rect=viewport.getBoundingClientRect();
     const overlays=[...document.querySelectorAll('.journey-sidebar,.journey-panel,.journey-content,.bottom-nav,#trip-flow-navigation')].filter(node=>!/** @type {HTMLElement} */(node).hidden).map(node=>node.getBoundingClientRect());
     if(document.documentElement?.dataset?.largeText==='true'){
@@ -746,11 +789,12 @@ export function createRouteMap(container, options = {}) {
     /** @type {HTMLElement} */(layoutHost).style?.setProperty?.('--map-search-bottom',`${searchBottom}px`);
     const width=viewport.clientWidth,height=viewport.clientHeight,camera=driving.active?drivingMapFrame(width,height,false):{width,height};
     const size=tileSizeFor(camera.width,camera.height);
-    const bounds = fitCoordinates(points,Math.max(96,width-insets.left-insets.right),Math.max(96,height-insets.top-insets.bottom),24,size);
+    const bounds = fitProjectedBounds(projected,Math.max(96,width-insets.left-insets.right),Math.max(96,height-insets.top-insets.bottom),24,size);
     zoom=Math.min(MAX_ZOOM,Math.max(bounds.zoom,minZoom));const scale=size*2**zoom;
-    center=[bounds.center[0]-(insets.left-insets.right)/(2*scale),bounds.center[1]-(insets.top-insets.bottom)/(2*scale)];schedule();
+    center=[bounds.center[0]-(insets.left-insets.right)/(2*scale),bounds.center[1]-(insets.top-insets.bottom)/(2*scale)];
   }
-  function changeZoom(delta) { pauseDrivingFollow();zoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, zoom + delta)); schedule(); }
+  function fit(force=false,discoveryPoints=null,minZoom=MIN_ZOOM){observerFitRequested=false;updateFit(force,discoveryPoints,minZoom);schedule();}
+  function changeZoom(delta) { pauseDrivingFollow();zoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, zoom + delta)); scheduleCamera(); }
   function pick(x, y) {
     if (!pickTarget) return;
     const rect = viewport.getBoundingClientRect(), scale = currentTileSize * 2 ** zoom;
@@ -759,7 +803,7 @@ export function createRouteMap(container, options = {}) {
   function onControl(event) {
     const button = event.target.closest('[data-map]');
     if (!button) return;
-    if (button.dataset.map === 'fit') {pauseDrivingFollow();clearStopSelection();pendingDiscoveryFocus=null;focusedDiscoveryId='';fit(true,[origin?.coordinates,...stops.map(point=>point.coordinates),destination?.coordinates,...routes.flatMap(route=>route.geometry?.type==='LineString'?route.geometry.coordinates:[])]);} else changeZoom(button.dataset.map === 'in' ? 1 : -1);
+    if (button.dataset.map === 'fit') {pauseDrivingFollow();clearStopSelection();pendingDiscoveryFocus=null;focusedDiscoveryId='';fit(true);} else changeZoom(button.dataset.map === 'in' ? 1 : -1);
   }
   function localPointers() {
     const rect=viewport.getBoundingClientRect();
@@ -778,14 +822,14 @@ export function createRouteMap(container, options = {}) {
     pointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
     if(pinch&&pointers.size===2){
       const next=pinchView(pinch,localPointers(),viewport.clientWidth,viewport.clientHeight,driving.active?currentTileSize:undefined);
-      center=next.center;zoom=next.zoom;schedule();return;
+      center=next.center;zoom=next.zoom;scheduleCamera();return;
     }
     if(!drag||drag.pointerId!==event.pointerId)return;
     const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
     if(Math.hypot(dx,dy)>5)drag.moved=true;
     if(drag.moved){
       pauseDrivingFollow();const scale=currentTileSize*2**zoom;
-      center=[drag.center[0]-dx/scale,Math.max(0,Math.min(1,drag.center[1]-dy/scale))];schedule();
+      center=[drag.center[0]-dx/scale,Math.max(0,Math.min(1,drag.center[1]-dy/scale))];scheduleCamera();
     }
   }
   function onPointerUp(event) {
@@ -810,7 +854,7 @@ export function createRouteMap(container, options = {}) {
     else if (event.key === 'ArrowDown') center[1] = Math.min(1, center[1] + shift);
     else if (event.key === 'Enter' && pickTarget) { const rect = viewport.getBoundingClientRect(); pick(rect.left + rect.width / 2, rect.top + rect.height / 2); }
     else return;
-    event.preventDefault(); schedule();
+    event.preventDefault(); scheduleCamera();
   }
   container.addEventListener('click', onControl);
   viewport.addEventListener('pointerdown', onPointerDown);
@@ -819,11 +863,11 @@ export function createRouteMap(container, options = {}) {
   viewport.addEventListener('pointercancel', onPointerUp);
   viewport.addEventListener('lostpointercapture', onPointerUp);
   viewport.addEventListener('keydown', onKey);
-  const observer = new ResizeObserver(() => { if (initialFit||focusedDiscoveryId||focusedStopId) { fit(); initialFit = false; } else schedule(); });
+  const observer = new ResizeObserver(() => {scheduleLayout(Boolean(initialFit||focusedDiscoveryId||focusedStopId));initialFit=false;});
   observer.observe(viewport);
   // Bottom-sheet max-height animates after the click's animation frame. Its
   // actual size, rather than the requested state, determines the safe window.
-  const overlayObserver=new ResizeObserver(()=>fit());
+  const overlayObserver=new ResizeObserver(()=>scheduleLayout());
   document.querySelectorAll('.site-header,#trip-flow-navigation,.journey-panel,.journey-content,.bottom-nav,#sheet-toggle,.route-map__status,.route-map__attribution,.map-category-bar').forEach(node=>overlayObserver.observe(node));
   schedule();
   return {
@@ -847,18 +891,25 @@ export function createRouteMap(container, options = {}) {
       pendingDiscoveryFocus=focusButton?{id,initiator:document.activeElement}:null;
       selectedDiscoveryId=id;focusedDiscoveryId=id;fit(false,[item.coordinates]);
     },
-    setPoints(from, to) { origin = from && validCoordinates(from.coordinates) ? from : null; destination = to && validCoordinates(to.coordinates) ? to : null; fit(); },
-    setStops(points) {stops=normalizeMapStops(points);syncStops();fit();},focusStop,clearStopSelection,
-    setRoutes(nextRoutes, selected, context={}) { routes = Array.isArray(nextRoutes) ? nextRoutes : []; selectedId = selected || routes[0]?.id || ''; routeContext=structuredClone(context??{});renderRouteCredit();fit(); },
+    setPoints(from, to) { origin = from && validCoordinates(from.coordinates) ? from : null; destination = to && validCoordinates(to.coordinates) ? to : null;invalidateOverview();fit(); },
+    setStops(points) {stops=normalizeMapStops(points);invalidateOverview();syncStops();fit();},focusStop,clearStopSelection,
+    setRoutes(nextRoutes, selected, context={}) {
+      routes=Array.isArray(nextRoutes)?nextRoutes:[];
+      projectedRoutes=routes.filter(route=>route.geometry?.type==='LineString').map(route=>{
+        const points=route.geometry.coordinates.filter(validCoordinates).map(project),stride=Math.max(1,Math.ceil(points.length/2500));
+        return {id:route.id,points,reduced:points.filter((_,index)=>index%stride===0||index===points.length-1)};
+      });
+      routeRevision++;invalidateOverview();selectedId=selected||routes[0]?.id||'';routeContext=structuredClone(context??{});renderRouteCredit();fit();
+    },
     focusUserLocation(point,accuracyMeters=null) {
       if(!point||!validCoordinates(point.coordinates))return;
       userLocation=point;userAccuracy=Number.isFinite(accuracyMeters)&&accuracyMeters>=0?accuracyMeters:null;
-      if(!driving.active){center=project(point.coordinates);zoom=13;}schedule();
+      if(!driving.active){center=project(point.coordinates);zoom=13;scheduleCamera();}else schedule();
     },
     setUserLocation(point,accuracyMeters=null) {
       userLocation=point&&validCoordinates(point.coordinates)?point:null;
       userAccuracy=Number.isFinite(accuracyMeters)&&accuracyMeters>=0?accuracyMeters:null;
-      if(!driving.active&&userLocation&&!origin&&!destination&&!routes.length){center=project(userLocation.coordinates);zoom=13;}
+      if(!driving.active&&userLocation&&!origin&&!destination&&!routes.length){center=project(userLocation.coordinates);zoom=13;observerFitRequested=false;}
       schedule();
     },
     selectRoute(id) { selectedId = id; schedule(); }, fit,
@@ -868,7 +919,7 @@ export function createRouteMap(container, options = {}) {
       pendingStopFocus=null;pendingDiscoveryFocus=null;
       driving={active:true,coordinates:validCoordinates(value.coordinates)?[...value.coordinates]:null,headingDegrees:normalizeDrivingHeading(value.headingDegrees),follow:Boolean(value.follow),tilted:Boolean(value.tilted)};
       pickTarget=null;container.classList.remove('route-map--picking');
-      if(driving.follow&&driving.coordinates){center=project(driving.coordinates);if(started)zoom=16;}
+      if(driving.follow&&driving.coordinates){center=project(driving.coordinates);if(started)zoom=16;observerFitRequested=false;}
       schedule();
     },focusDriving,resetDriving,
     setPickTarget(target) { pickTarget = active&&!driving.active&&(target === 'origin' || target === 'destination') ? target : null;if(pickTarget){pendingStopFocus=null;pendingDiscoveryFocus=null;} container.classList.toggle('route-map--picking', Boolean(pickTarget)); schedule(); },

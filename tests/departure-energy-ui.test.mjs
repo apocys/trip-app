@@ -28,13 +28,13 @@ class Container{
   for(const key of ['summary','feedback','apply','assumptions']){const node=new Element({['data-departure-'+key]:''});if(key==='assumptions')node.open=/<details data-departure-assumptions open>/.test(html);this.nodes.set(`[data-departure-${key}]`,node);}
  }
 }
-function exercise(run){
+function exercise(run,{draftInput=false}={}){
  const globals={Element,HTMLElement:Element,HTMLInputElement:Input,HTMLSelectElement:Select,document:{activeElement:null}},saved=Object.fromEntries(Object.keys(globals).map(key=>[key,Object.getOwnPropertyDescriptor(globalThis,key)]));
  for(const [key,value]of Object.entries(globals))Object.defineProperty(globalThis,key,{configurable:true,writable:true,value});
- const container=new Container();let kind='diesel',language='en',draft={initial:'30',capacity:'60',reserve:'6',consumption:'6',minimum:'6',stops:[]},published=[],changes=0;
- const ui=createDepartureEnergyPrompt({container,getKind:()=>kind,getLanguage:()=>language,getEnergyDraft:()=>draft,onChange(){changes++;draft={...draft,initial:''};},onApply(value){published.push(structuredClone(value));draft={...draft,...value};}});
+ const container=new Container();let kind='diesel',language='en',draft={initial:'30',capacity:'60',reserve:'6',consumption:'6',minimum:'6',stops:[]},published=[],changes=0,draftInputs=0;
+ const ui=createDepartureEnergyPrompt({container,getKind:()=>kind,getLanguage:()=>language,getEnergyDraft:()=>draft,onChange(){changes++;draft={...draft,initial:''};},...(draftInput?{onDraftInput(){draftInputs++;draft={...draft,initial:''};}}:{}),onApply(value){published.push(structuredClone(value));draft={...draft,...value};}});
  const field=key=>container.querySelector(`[data-departure-field="${key}"]`),input=(key,value,type='input')=>{const node=field(key);assert.ok(node,key);node.value=value;container.listeners.get(type)?.({type,target:node});},apply=()=>container.listeners.get('click')?.({target:container.querySelector('[data-departure-apply]')});
- try{run({ui,container,field,input,apply,get draft(){return draft;},set draft(value){draft=value;},get published(){return published;},get changes(){return changes;},set kind(value){kind=value;},set language(value){language=value;}});}finally{ui.destroy();for(const key of Object.keys(globals)){if(saved[key])Object.defineProperty(globalThis,key,saved[key]);else delete globalThis[key];}}
+ try{run({ui,container,field,input,apply,get draft(){return draft;},set draft(value){draft=value;},get published(){return published;},get changes(){return changes;},get draftInputs(){return draftInputs;},set kind(value){kind=value;},set language(value){language=value;}});}finally{ui.destroy();for(const key of Object.keys(globals)){if(saved[key])Object.defineProperty(globalThis,key,saved[key]);else delete globalThis[key];}}
 }
 test('editing a quantity revokes old authoritative inventory until explicit Apply',()=>exercise(s=>{
  s.input('level','20');assert.equal(s.draft.initial,'');assert.equal(s.published.length,0);assert.equal(s.ui.snapshot().level,'20');assert.equal(s.changes,1);
@@ -86,3 +86,10 @@ test('destroy removes listeners and late callbacks cannot publish or rebuild the
  assert.equal(s.container.listeners.size,0);assert.equal(s.container.innerHTML,'');level.value='10';input({target:level,type:'input'});click({target:button});s.ui.render();s.ui.sync();s.ui.reset();
  assert.equal(s.published.length,0);assert.equal(s.changes,0);assert.equal(s.container.innerHTML,'');
 }));
+
+test('typed departure feedback uses the cheap callback without replacing the focused control',()=>exercise(s=>{
+ const field=s.field('level');field.focus();field.setSelectionRange(1,1);const markup=s.container.innerHTML;
+ s.input('level','25');assert.equal(s.draftInputs,1);assert.equal(s.changes,0);assert.equal(s.draft.initial,'');assert.equal(s.ui.snapshot().level,'25');assert.equal(s.field('level'),field);assert.equal(globalThis.document.activeElement,field);assert.equal(s.container.innerHTML,markup);assert.match(s.container.querySelector('[data-departure-summary]').textContent,/316 km/);
+ s.input('level','30');assert.equal(s.draftInputs,2);s.input('level','30','change');assert.equal(s.draftInputs,2);assert.equal(s.published.length,0);
+ s.apply();assert.equal(s.published.at(-1).initial,'30');
+},{draftInput:true}));

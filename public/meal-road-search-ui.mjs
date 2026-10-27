@@ -15,7 +15,8 @@ export function createMealRoadSearch({container,getLanguage,getSnapshot,getSched
  let windowId='',radiusMeters=1000,captured=null,areaReply=null,result=null,controller=null,generation=0,expiryTimer=null,status='',phase='',signature='',selectedId='',open=true,corridor=null,activeAreaIndex=0,preparedWindows=[],preparedExpiry=null,destroyed=false;
  const language=()=>getLanguage()==='fr'?'fr':'en',t=key=>mealRoadSearchMessages[language()][key]??key,q=selector=>container.querySelector(selector);
  const current=()=>destroyed?null:mealRoadContext(getSnapshot(),{departureDate:getDepartureDate(),schedule:getSchedule(),mealPreferences:getMealPreferences(),foodPreferences:getFoodPreferences(),online:globalThis.navigator?.onLine!==false});
- function clear(message=''){generation++;controller?.abort();controller=null;captured=null;areaReply=null;result=null;corridor=null;activeAreaIndex=0;selectedId='';phase='';status=message;preparedWindows=[];preparedExpiry=null;clearTimeout(expiryTimer);onDiscoveries([]);onPreparationChange();}
+ let discoveryClearPending=false;
+ function clear(message='',notify=true){generation++;controller?.abort();controller=null;captured=null;areaReply=null;result=null;corridor=null;activeAreaIndex=0;selectedId='';phase='';status=message;preparedWindows=[];preparedExpiry=null;clearTimeout(expiryTimer);if(notify){onDiscoveries([]);onPreparationChange();}}
  function freshArea(){const context=current();return context&&captured?.identity===context.identity&&mealAreaReplyValid(areaReply,context,windowId);}
  function preparedValid(context=current()){return !preparedWindows.length||context&&preparedExpiry>Date.now()&&preparedWindows.every(row=>mealCorridorReplyValid(row.result,context,row.windowId,radiusMeters));}
  function corridorValid(){const context=current();return context&&captured?.identity===context.identity&&preparedValid(context)&&mealCorridorReplyValid(corridor,context,windowId,radiusMeters);}
@@ -125,5 +126,5 @@ export function createMealRoadSearch({container,getLanguage,getSnapshot,getSched
   if(target.dataset.restaurantChoose){const point=restaurantBreakCandidate(item);if(point&&(getSnapshot()?.stops?.length??0)<8){const area=corridor?corridor.areas[activeAreaIndex]:areaReply.area;let timedMeal;try{timedMeal=mealIntentFromArea(area);}catch{return;}selectedId=item.id;onChoose({...point,timedMeal});onPreparationChange();}}
   else if(target.dataset.restaurantMap){selectedId=item.id;onShowMap(`meal-food:${item.id}`);onPreparationChange();}
  });
- return {sync:render,searchWindow:search,searchCorridor,getPreparationState,getPreparationGuard,prepareSourceAcceptance,cancel(){clear('cancelled');render();},destroy(){destroyed=true;clear();releaseMilo(container);}};
+ return {isBusy:()=>Boolean(controller),revokeContext(){if(destroyed)return;clear('changed',false);discoveryClearPending=true;container.hidden=true;},sync(){if(discoveryClearPending){discoveryClearPending=false;onDiscoveries([]);}render();},searchWindow:search,searchCorridor,getPreparationState,getPreparationGuard,prepareSourceAcceptance,cancel(){clear('cancelled');render();},destroy(){destroyed=true;clear();releaseMilo(container);}};
 }

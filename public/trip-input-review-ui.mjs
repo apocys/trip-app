@@ -10,7 +10,7 @@ const startFields=['initial','priorContinuous','priorDaily'];
 /** Local declarations only. Each explicit opening captures its planning purpose.
  * Host controllers own readiness, requests, assessment, review cards and Apply. */
 export function createTripInputReview({container,dialog,getLanguage,getInput,getAutomaticState=()=>({ready:false,reason:'road'}),getFreshState=()=>({ready:false,reason:'inputs'}),onFreshContinue=()=>{},getGuard=()=>/** @type {any} */(''),onSave,onFindOptions=()=>{},onEdit=(_panel,_path=null)=>{},onProfile=null}) {
- let captured=null,capturedKey='',guard='',values=null,errors=[],status='',vehicleOpen=false,expiryTimer=null,destroyed=false,returnFocus=null,purpose='retained',captureId=0;
+ let captured=null,capturedKey='',guard='',values=null,errors=[],status='',vehicleOpen=false,expiryTimer=null,destroyed=false,returnFocus=null,purpose='retained',captureId=0,captureRevoked=false;
  const language=()=>getLanguage()==='fr'?'fr':'en',t=name=>tripInputReviewMessages[language()][name]??'',online=()=>globalThis.navigator?.onLine!==false;
  const read=()=>{try{return getInput();}catch{return null;}};
  const planningState=()=>{try{return (purpose==='fresh'?getFreshState():getAutomaticState())??{ready:false,reason:'inputs'};}catch{return {ready:false,reason:'inputs'};}};
@@ -22,7 +22,7 @@ export function createTripInputReview({container,dialog,getLanguage,getInput,get
   }
   vehicleOpen=dialog.querySelector('[data-trip-review-vehicle]')?.open??vehicleOpen;
  }
- function current(){return captured&&key(read())===capturedKey&&key(getGuard())===guard;}
+ function current(){return !captureRevoked&&captured&&key(read())===capturedKey&&key(getGuard())===guard;}
  function externalChecks(result){
   const checks=[];
   const timing=path=>path.startsWith('schedule.')||path.endsWith('.breakMinutes')||path.endsWith('.nextDepartureLocal');
@@ -57,7 +57,7 @@ export function createTripInputReview({container,dialog,getLanguage,getInput,get
  }
  function close(){captureId++;purpose='retained';clearTimeout(expiryTimer);dialog.close();captured=null;values=null;errors=[];status='';(returnFocus?.isConnected?returnFocus:container.querySelector('[data-trip-review-open]'))?.focus?.({preventScroll:true});returnFocus=null;}
  function open({purpose:requestedPurpose='retained'}={}){
-  if(destroyed)return;captured=read();if(!captured)return;
+  if(destroyed)return;captured=read();if(!captured)return;captureRevoked=false;
   captureId++;purpose=requestedPurpose==='fresh'?'fresh':'retained';
   captured=structuredClone(captured);capturedKey=key(captured);guard=key(getGuard());values={energy:Object.fromEntries(TRIP_REVIEW_ENERGY_FIELDS.map(name=>[name,captured.draft?.[name]??''])),departureTime:captured.context?.schedule?.departureTime??''};errors=[];status='';vehicleOpen=false;
   returnFocus=globalThis.document?.activeElement;dialog.replaceChildren();dialog.showModal();render();dialog.querySelector('[data-trip-review-field="departureTime"]')?.focus();
@@ -93,5 +93,5 @@ export function createTripInputReview({container,dialog,getLanguage,getInput,get
  const input=event=>{const field=event.target;if(field?.hasAttribute('data-trip-review-field')){field.removeAttribute('aria-invalid');errors=errors.filter(name=>name!==field.getAttribute('data-trip-review-field'));status='';}};
  const cancel=event=>{event.preventDefault();close();},boundary=()=>{if(dialog.open)render();};
  container.addEventListener('click',click);dialog.addEventListener('click',click);dialog.addEventListener('submit',submit);dialog.addEventListener('input',input);dialog.addEventListener('cancel',cancel);globalThis.addEventListener?.('offline',boundary);globalThis.addEventListener?.('online',boundary);render();
- return {open,render,destroy(){destroyed=true;captureId++;purpose='retained';clearTimeout(expiryTimer);container.removeEventListener('click',click);dialog.removeEventListener('click',click);dialog.removeEventListener('submit',submit);dialog.removeEventListener('input',input);dialog.removeEventListener('cancel',cancel);globalThis.removeEventListener?.('offline',boundary);globalThis.removeEventListener?.('online',boundary);dialog.close();container.replaceChildren();}};
+ return {open,render,revokeContext(){if(destroyed||!captured)return;captureRevoked=true;captureId++;status='changed';clearTimeout(expiryTimer);const submit=dialog.querySelector('[data-trip-review-submit]');if(submit)submit.disabled=true;},destroy(){destroyed=true;captureId++;purpose='retained';clearTimeout(expiryTimer);container.removeEventListener('click',click);dialog.removeEventListener('click',click);dialog.removeEventListener('submit',submit);dialog.removeEventListener('input',input);dialog.removeEventListener('cancel',cancel);globalThis.removeEventListener?.('offline',boundary);globalThis.removeEventListener?.('online',boundary);dialog.close();container.replaceChildren();}};
 }
