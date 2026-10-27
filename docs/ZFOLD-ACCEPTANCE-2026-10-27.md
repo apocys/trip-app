@@ -15,13 +15,19 @@ The intended runtime is revision `afaf824`: app `90d8832c`, motion `8b9a8a00`, s
 
 The retained saved-trip list, restored trip summary (**590 km / 6h22**) and Ready screen are captured locally on the ordinary build. Ready shows the existing manually selected motorway stop, a **31 October 10:40 planned arrival** and **0/2 reached**. This is observed saved-value/UI retention, not a newly verified live ETA or a completed trip. Private venue screenshots remain off Git.
 
-Human hardware folding and Maps GPS navigation/resume have **not** yet been accepted; the received handoff is recorded separately below. The ordinary build's UI/keyboard/fold/navigation retest remains incomplete; the numeric profiling results below belong to the private QA variant.
+Human hardware folding and Maps resume remain **unaccepted**. A new ordinary-build run now has system Location enabled and active receiving-app navigation observed, as recorded below. The ordinary build's UI/keyboard/fold/navigation retest remains incomplete; the numeric profiling results below belong to the private QA variant.
 
-### Google Maps handoff — received, navigation unaccepted
+### Earlier Google Maps attempt — Location off, pin only
 
 The ordinary build sent an external driving/navigation request for the selected next stop, and the installed Google Maps receiving activity received it. The destination binding was checked privately. The observed receiving screen contains a **pin only**, not a route or active navigation, so this establishes handoff receipt only.
 
-Android system Location is reported **off**. The combined provider prompt to activate Location and Google accuracy was declined; permission grants retained by the app are not evidence that the system location service is enabled. No phone GPS navigation, hardware fold or passive resume is accepted. Enabling Location and genuinely folding the phone have been requested from the user and remain awaiting observation. The raw handoff URI, host and coordinates stay private.
+Android system Location is reported **off**. The combined provider prompt to activate Location and Google accuracy was declined; permission grants retained by the app are not evidence that the system location service is enabled. No phone GPS navigation, hardware fold or passive resume is accepted. At that checkpoint, Location enablement and a genuine human fold were pending. The new controlled run below supersedes the current Location/navigation state, while preserving this earlier failed attempt. The raw handoff URI, host and coordinates stay private.
+
+### New controlled Maps run — active navigation observed, fold/resume pending
+
+System Location is now **on**, enabled through the device Location setting only. Google accuracy was not activated and GPS mocking was not used. The earlier Maps activity was gone and is excluded from this run's identity/continuity evidence. One new actual app handoff was received for the selected next stop, and the ordinary build's receiving Maps screen now shows **active navigation**, including the navigation time/close controls, turn instruction, car/roads and ETA.
+
+This establishes a new active-navigation baseline, not physical driving or successful folding/resume. A genuine human hinge transition has been requested and remains pending, followed by a passive return to the same navigation without another intent. Private coordinates, handoff URI/host and the receiving screenshots remain off Git. The earlier Location-off pin-only attempt and all four strict performance failures remain retained.
 
 ## Private QA observations collected — final acceptance pending
 
@@ -59,7 +65,7 @@ The initial level attempt's 73 ms main-thread task occurred during the pause and
 | Current physical-phone IME input | Genuine observed taps on the phone's existing **Gboard** (`com.google.android.inputmethod.latin`), exact text/focus retention, first/burst/resumed input, unchanged **100 ms** limit; no emulator or programmatic-text substitution | Pending |
 | Date/time, Back and Skip | Native date/time and final aggregate observed; individual Back/Skip coverage not independently established | Partial |
 | Human fold/unfold | A person physically changes the hinge; capture opened and folded layouts, keyboard/focus, retained trip and visible primary action | Pending |
-| Existing Maps navigation resume | Handoff receipt observed; system Location off and pin-only receiver. Genuine active navigation and human-fold passive resume still required | Pending |
+| Existing Maps navigation resume | New ordinary run has Location on and active navigation observed; genuine human-fold passive resume still required | Partial |
 | Final ordinary beta5 retest | Non-debuggable signed artifact installed last; repeat UI, keyboard, hinge, handoff and return checks on that artifact | Pending |
 
 Keep the phone's existing Gboard IME unchanged. Record actual keyboard geometry in each posture rather than reusing emulator or previous-posture coordinates. ADB posture or window-size overrides do not prove a human hinge transition. Input-event-to-animation-frame describes a rendering opportunity, not physical screen paint or touch-to-photon latency. Raw acquisition remains in ignored local evidence; public screenshots must omit precise locations and private venues.

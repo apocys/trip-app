@@ -1,5 +1,5 @@
 {
-  "status": "partial-ordinary-phone-evidence-location-and-human-fold-required",
+  "status": "partial-ordinary-active-navigation-observed-phone-acceptance-open",
   "date": "2026-10-27",
   "scope": "Physical Samsung Z Fold5 profiling and final ordinary signed beta5 acceptance. Scaffold only; no phone acceptance claimed.",
   "devicePreflight": {
@@ -93,7 +93,7 @@
       "adbPostureOrWindowOverridesAccepted": false
     },
     "passiveMapsResume": {
-      "status": "handoff-received-gps-navigation-and-human-fold-resume-pending",
+      "status": "ordinary-active-navigation-observed-human-fold-resume-pending",
       "oneInitialNavigationIntentRequired": true,
       "resentNavigationIntentAccepted": false,
       "receiverRestartAccepted": false
@@ -490,7 +490,7 @@
     ]
   },
   "ordinaryGoogleHandoff": {
-    "status": "received-intent-only-navigation-not-accepted",
+    "status": "earlier-received-intent-only-no-navigation",
     "provider": "Google Maps",
     "externalDrivingNavigationRequestReceived": true,
     "selectedNextStopDestinationMatchedPrivately": true,
@@ -504,14 +504,40 @@
     "gpsNavigationAccepted": false,
     "foldAccepted": false,
     "passiveResumeAccepted": false,
-    "privatePinOnlyCaptureSha256": "e56bf1836a27c70fd8218e3082ed66c507a93475e8775eebae6a58520797a0d6"
+    "privatePinOnlyCaptureSha256": "e56bf1836a27c70fd8218e3082ed66c507a93475e8775eebae6a58520797a0d6",
+    "attemptScope": "Earlier Location-off pin-only attempt, preserved as historical evidence."
   },
   "remainingPhysicalActions": {
     "locationEnableRequestedFromUser": true,
     "genuineHumanFoldRequested": true,
-    "systemLocationEnabledObserved": false,
+    "systemLocationEnabledObserved": true,
     "humanHingeTransitionAccepted": false,
-    "activeNavigationAccepted": false,
-    "passiveResumeAccepted": false
+    "passiveResumeAccepted": false,
+    "activeNavigationObserved": true,
+    "activeNavigationBaselineObserved": true
+  },
+  "ordinaryGoogleNavigationControlledRun": {
+    "status": "active-navigation-baseline-observed-human-fold-and-resume-pending",
+    "earlierMapsActivityExcluded": true,
+    "systemLocationEnabled": true,
+    "systemLocationBefore": false,
+    "locationChangeMethod": "Device Location setting only",
+    "googleAccuracyActivated": false,
+    "gpsMockingUsed": false,
+    "initialAppHandoffReceived": true,
+    "initialNavigationIntentCount": 1,
+    "selectedNextStopDestinationMatchedPrivately": true,
+    "activeNavigationObserved": true,
+    "navigationTimeControlPresent": true,
+    "closeNavigationControlPresent": true,
+    "turnInstructionPresent": true,
+    "carRoadsAndEtaObserved": true,
+    "hardwareFoldAccepted": false,
+    "passiveResumeAccepted": false,
+    "physicalDrivingAccepted": false,
+    "locationReceiptSha256": "d2508c41bd05b6946713131de9ed9f1e42ddb04b29ecebdd6c57a8ccc5c49e2e",
+    "handoffReceiptSha256": "cbc438b8b2e46cf1512761b918bd87219750972381ff67375f51618fcbe20fb7",
+    "navigationBaselineReceiptSha256": "f453fcaaae629d0e2eba9f708c434e9a6549de5c318fc5576f7a193b3803728e",
+    "rawCoordinatesUriHostAndScreenshotsPublished": false
   }
 }
