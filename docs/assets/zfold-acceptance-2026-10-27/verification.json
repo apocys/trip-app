@@ -88,12 +88,12 @@
       "status": "date-time-and-final-aggregate-observed-individual-back-skip-coverage-open"
     },
     "humanHingeTransition": {
-      "status": "pending",
+      "status": "human-closed-posture-observed-unfold-and-roundtrip-pending",
       "humanPhysicalFoldRequired": true,
       "adbPostureOrWindowOverridesAccepted": false
     },
     "passiveMapsResume": {
-      "status": "ordinary-active-navigation-observed-human-fold-resume-pending",
+      "status": "folded-existing-session-and-passive-return-observed-unfold-pending",
       "oneInitialNavigationIntentRequired": true,
       "resentNavigationIntentAccepted": false,
       "receiverRestartAccepted": false
@@ -514,7 +514,11 @@
     "humanHingeTransitionAccepted": false,
     "passiveResumeAccepted": false,
     "activeNavigationObserved": true,
-    "activeNavigationBaselineObserved": true
+    "activeNavigationBaselineObserved": true,
+    "humanFoldedStateObserved": true,
+    "humanUnfoldObserved": false,
+    "fullHumanHingeRoundTripAccepted": false,
+    "foldedPassiveMapsReturnObserved": true
   },
   "ordinaryGoogleNavigationControlledRun": {
     "status": "active-navigation-baseline-observed-human-fold-and-resume-pending",
@@ -532,12 +536,61 @@
     "closeNavigationControlPresent": true,
     "turnInstructionPresent": true,
     "carRoadsAndEtaObserved": true,
-    "hardwareFoldAccepted": false,
     "passiveResumeAccepted": false,
     "physicalDrivingAccepted": false,
     "locationReceiptSha256": "d2508c41bd05b6946713131de9ed9f1e42ddb04b29ecebdd6c57a8ccc5c49e2e",
     "handoffReceiptSha256": "cbc438b8b2e46cf1512761b918bd87219750972381ff67375f51618fcbe20fb7",
     "navigationBaselineReceiptSha256": "f453fcaaae629d0e2eba9f708c434e9a6549de5c318fc5576f7a193b3803728e",
-    "rawCoordinatesUriHostAndScreenshotsPublished": false
+    "rawCoordinatesUriHostAndScreenshotsPublished": false,
+    "physicalClosedPostureObserved": true,
+    "humanUnfoldPending": true,
+    "fullFoldUnfoldRoundTripAccepted": false,
+    "foldedPassiveReturnObserved": true
+  },
+  "humanFoldedObservation": {
+    "status": "closed-posture-and-folded-return-observed-unfold-pending",
+    "humanPhysicalCloseReported": true,
+    "nativeBaseAndCommittedPosture": "CLOSED",
+    "physicalPixels": [
+      904,
+      2316
+    ],
+    "densityDpi": 420,
+    "sizeOrDensityOverrideUsed": false,
+    "sameExistingMapsSessionAfterClose": true,
+    "guidanceAndEtaObserved": true,
+    "milorouteReadyRetained": true,
+    "manualNextStopRetained": true,
+    "qaPlannedArrival": "2026-10-31T10:40",
+    "progressRetained": "0/2 reached",
+    "mapsPipObservedOnMiloroute": true,
+    "foldedPassiveMapsReturnObserved": true,
+    "navigationIntentResentAfterClose": false,
+    "manualMapsRecenterUsed": true,
+    "automaticCameraRestorationAccepted": false,
+    "humanUnfoldObserved": false,
+    "fullRoundTripAccepted": false,
+    "excludedAutomationAttemptsRetained": [
+      "Fast Recents gesture stayed in Maps",
+      "PiP expansion attempted before control readiness did not return fullscreen"
+    ],
+    "excludedAttemptsDiagnosedAsProductBug": false,
+    "sourceReceiptDigests": {
+      "resume-maps-folded-check.json": "1316b1175e49318c082386ed30a1ca749e1167ae32b9c399c74f121efb85510a",
+      "resume-maps-folded-controls.json": "4823403ca9215c89e763a19effa8f77fe7b572956d7915340f9a3c3a89dd1c16",
+      "resume-milo-folded-overview-return.json": "af5423cd122c5823c88a7adc32fba545138e02b63b8945443f801fd0e425655a",
+      "resume-milo-folded-ready.json": "b85056f922b19c3e9b38bd5671613afac38014c3dbac037c7d4d6c8ac9fd07b6",
+      "resume-maps-folded-passive-return.json": "96284e7b56bbe20a8b702cbc373d4d9a7dfa95a2b560e86adb67e7075a43ab44"
+    }
+  },
+  "foldedUiObservation": {
+    "status": "observed-usability-risk-not-full-ux-acceptance",
+    "mapsPipOverlays": "bottom-right Saved navigation and lower trip content",
+    "primaryNavigateActionVisible": true,
+    "productControlOfOsWindowPlacementEstablished": false,
+    "sdkRecommendationEstablished": false,
+    "aaaOrFixedQualityGradeClaimed": false,
+    "privateScreenshotPublished": false,
+    "privateScreenshotSha256": "4f7ca38c0905a4258a10f31b75678b9388fd02416f718d56f36d9f7ad6cbdcd3"
   }
 }

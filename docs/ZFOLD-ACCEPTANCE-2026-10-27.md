@@ -15,7 +15,7 @@ The intended runtime is revision `afaf824`: app `90d8832c`, motion `8b9a8a00`, s
 
 The retained saved-trip list, restored trip summary (**590 km / 6h22**) and Ready screen are captured locally on the ordinary build. Ready shows the existing manually selected motorway stop, a **31 October 10:40 planned arrival** and **0/2 reached**. This is observed saved-value/UI retention, not a newly verified live ETA or a completed trip. Private venue screenshots remain off Git.
 
-Human hardware folding and Maps resume remain **unaccepted**. A new ordinary-build run now has system Location enabled and active receiving-app navigation observed, as recorded below. The ordinary build's UI/keyboard/fold/navigation retest remains incomplete; the numeric profiling results below belong to the private QA variant.
+The complete human fold/unfold and Maps-resume cycle remains **unaccepted**; the closed half is observed below. A new ordinary-build run now has system Location enabled and active receiving-app navigation observed, as recorded below. The ordinary build's UI/keyboard/fold/navigation retest remains incomplete; the numeric profiling results below belong to the private QA variant.
 
 ### Earlier Google Maps attempt — Location off, pin only
 
@@ -27,7 +27,17 @@ Android system Location is reported **off**. The combined provider prompt to act
 
 System Location is now **on**, enabled through the device Location setting only. Google accuracy was not activated and GPS mocking was not used. The earlier Maps activity was gone and is excluded from this run's identity/continuity evidence. One new actual app handoff was received for the selected next stop, and the ordinary build's receiving Maps screen now shows **active navigation**, including the navigation time/close controls, turn instruction, car/roads and ETA.
 
-This establishes a new active-navigation baseline, not physical driving or successful folding/resume. A genuine human hinge transition has been requested and remains pending, followed by a passive return to the same navigation without another intent. Private coordinates, handoff URI/host and the receiving screenshots remain off Git. The earlier Location-off pin-only attempt and all four strict performance failures remain retained.
+That record establishes an active-navigation baseline; the folded observations below extend it, without proving physical driving or a complete round trip. A genuine human close and folded passive return are now recorded below; the matching human unfold remains pending. Private coordinates, handoff URI/host and the receiving screenshots remain off Git. The earlier Location-off pin-only attempt and all four strict performance failures remain retained.
+
+### Human-closed posture — observed; unfold still pending
+
+A genuine human close is now recorded: native base and committed posture are **CLOSED**, with the physical **904×2316** outer display at density **420** and no size/density override. Existing Maps guidance and ETA remain visible, and the same receiving session survives the transition.
+
+The ordinary app was then brought forward on the folded phone. Its manual next stop, **31 October 10:40 planned arrival** and **0/2 Ready progress** remained visible with Maps PiP. A subsequent passive PiP expansion returned to the same existing navigation without another navigation intent. A manual Maps **Recentrer** action was used; automatic camera restoration is not established. Earlier automation gestures that stayed in Maps or tried PiP expansion before readiness are preserved but excluded from the successful return and are not diagnosed as app bugs.
+
+The folded app capture also shows Android Maps PiP covering the bottom-right **Saved navigation/lower trip content**. The primary Navigate action remains visible. This is an observed usability follow-up, not proof that the product controls OS window placement or a full UX/AAA acceptance. No map-SDK recommendation follows from this observation alone.
+
+A genuine human **unfold** and the remaining round-trip checks are still pending. Folded-state observations do not accept the entire fold/unfold cycle or erase the four strict performance failures.
 
 ## Private QA observations collected — final acceptance pending
 
@@ -64,8 +74,8 @@ The initial level attempt's 73 ms main-thread task occurred during the pause and
 | Runtime parity | Private QA loaded bytes match 17/17 modules; ordinary direct CDP is unavailable and artifact/service binding is separate | Observed for private QA only |
 | Current physical-phone IME input | Genuine observed taps on the phone's existing **Gboard** (`com.google.android.inputmethod.latin`), exact text/focus retention, first/burst/resumed input, unchanged **100 ms** limit; no emulator or programmatic-text substitution | Pending |
 | Date/time, Back and Skip | Native date/time and final aggregate observed; individual Back/Skip coverage not independently established | Partial |
-| Human fold/unfold | A person physically changes the hinge; capture opened and folded layouts, keyboard/focus, retained trip and visible primary action | Pending |
-| Existing Maps navigation resume | New ordinary run has Location on and active navigation observed; genuine human-fold passive resume still required | Partial |
+| Human fold/unfold | Human CLOSED posture and folded retained UI observed without overrides; matching unfold/round-trip checks remain required | Partial |
+| Existing Maps navigation resume | Same session and successful passive return observed while human-folded; unfolded return remains required | Partial |
 | Final ordinary beta5 retest | Non-debuggable signed artifact installed last; repeat UI, keyboard, hinge, handoff and return checks on that artifact | Pending |
 
 Keep the phone's existing Gboard IME unchanged. Record actual keyboard geometry in each posture rather than reusing emulator or previous-posture coordinates. ADB posture or window-size overrides do not prove a human hinge transition. Input-event-to-animation-frame describes a rendering opportunity, not physical screen paint or touch-to-photon latency. Raw acquisition remains in ignored local evidence; public screenshots must omit precise locations and private venues.
