@@ -1,5 +1,5 @@
 {
-  "status": "partial-ordinary-active-navigation-observed-phone-acceptance-open",
+  "status": "scoped-physical-checks-completed-overall-phone-acceptance-open",
   "date": "2026-10-27",
   "scope": "Physical Samsung Z Fold5 profiling and final ordinary signed beta5 acceptance. Scaffold only; no phone acceptance claimed.",
   "devicePreflight": {
@@ -51,7 +51,7 @@
       "replacedByOrdinary": true
     },
     "ordinarySignedBeta5": {
-      "status": "installed-ordinary-behavior-acceptance-pending",
+      "status": "currently-installed-scoped-ordinary-checks-completed-broader-acceptance-open",
       "apkSha256": "97e2d920c80ec1dbbed64943eee76a781353ea15496228a47eda8ddae2f8132b",
       "versionCode": 20261028,
       "debuggable": false,
@@ -88,20 +88,22 @@
       "status": "date-time-and-final-aggregate-observed-individual-back-skip-coverage-open"
     },
     "humanHingeTransition": {
-      "status": "human-closed-posture-observed-unfold-and-roundtrip-pending",
+      "status": "scoped-pass-genuine-physical-open-close-open-maps-continuity",
       "humanPhysicalFoldRequired": true,
       "adbPostureOrWindowOverridesAccepted": false
     },
     "passiveMapsResume": {
-      "status": "folded-existing-session-and-passive-return-observed-unfold-pending",
+      "status": "scoped-pass-existing-navigation-physical-cycle-no-resent-intent",
       "oneInitialNavigationIntentRequired": true,
       "resentNavigationIntentAccepted": false,
       "receiverRestartAccepted": false
     },
     "ordinaryFinalArtifactRetest": {
-      "status": "installed-ui-observed-keyboard-hinge-navigation-still-pending",
+      "status": "scoped-ordinary-budget-refresh-ready-and-maps-cycle-checks-complete-broader-coverage-open",
       "nonDebuggableRequired": true,
-      "uiKeyboardHingeHandoffRetestRequired": true
+      "uiKeyboardHingeHandoffRetestRequired": true,
+      "allFieldOrdinaryLatencyAccepted": false,
+      "individualQuestionnaireBackSkipAccepted": false
     },
     "actualPhoneImeTiming": {
       "status": "partial-opened-observations-with-strict-fuel-failures",
@@ -251,7 +253,7 @@
     "frameValueLimitation": "First51 captures do not record frameValue; render opportunity is not actual text paint. Later diagnostic helpers may add that guard without product changes."
   },
   "routeObservation": {
-    "status": "reported-actual-app-response-full-flow-acceptance-pending",
+    "status": "historical-private-QA-initial-road-response-observed",
     "geocoder": "IGN",
     "routeResponseHttpStatus": 200,
     "primary": {
@@ -273,10 +275,13 @@
     "backAndSkipAccepted": false,
     "finalAggregatePassRecorded": true,
     "aggregateReceiptSha256": "d1305cf3f80b179fbb9dd261d27d4d0c2eacc12285565e4d808dafa48b4e603d",
-    "individualBackSkipPathsIndependentlyEstablished": false
+    "individualBackSkipPathsIndependentlyEstablished": false,
+    "ordinaryRetainedDepartureDateObserved": "2026-10-31",
+    "ordinaryRetainedStartTimeObserved": "08:30",
+    "individualQuestionnaireBackSkipAccepted": false
   },
   "privateQaFuelObservations": {
-    "status": "strict-failures-present-acceptance-pending",
+    "status": "strict-failures-recorded-clean-window-acceptance-open",
     "attempts": [
       {
         "attempt": "starting level",
@@ -507,21 +512,8 @@
     "privatePinOnlyCaptureSha256": "e56bf1836a27c70fd8218e3082ed66c507a93475e8775eebae6a58520797a0d6",
     "attemptScope": "Earlier Location-off pin-only attempt, preserved as historical evidence."
   },
-  "remainingPhysicalActions": {
-    "locationEnableRequestedFromUser": true,
-    "genuineHumanFoldRequested": true,
-    "systemLocationEnabledObserved": true,
-    "humanHingeTransitionAccepted": false,
-    "passiveResumeAccepted": false,
-    "activeNavigationObserved": true,
-    "activeNavigationBaselineObserved": true,
-    "humanFoldedStateObserved": true,
-    "humanUnfoldObserved": false,
-    "fullHumanHingeRoundTripAccepted": false,
-    "foldedPassiveMapsReturnObserved": true
-  },
   "ordinaryGoogleNavigationControlledRun": {
-    "status": "active-navigation-baseline-observed-human-fold-and-resume-pending",
+    "status": "scoped-physical-open-close-open-maps-continuity-observed-pass",
     "earlierMapsActivityExcluded": true,
     "systemLocationEnabled": true,
     "systemLocationBefore": false,
@@ -536,19 +528,24 @@
     "closeNavigationControlPresent": true,
     "turnInstructionPresent": true,
     "carRoadsAndEtaObserved": true,
-    "passiveResumeAccepted": false,
+    "passiveResumeAccepted": true,
     "physicalDrivingAccepted": false,
     "locationReceiptSha256": "d2508c41bd05b6946713131de9ed9f1e42ddb04b29ecebdd6c57a8ccc5c49e2e",
     "handoffReceiptSha256": "cbc438b8b2e46cf1512761b918bd87219750972381ff67375f51618fcbe20fb7",
     "navigationBaselineReceiptSha256": "f453fcaaae629d0e2eba9f708c434e9a6549de5c318fc5576f7a193b3803728e",
     "rawCoordinatesUriHostAndScreenshotsPublished": false,
     "physicalClosedPostureObserved": true,
-    "humanUnfoldPending": true,
-    "fullFoldUnfoldRoundTripAccepted": false,
-    "foldedPassiveReturnObserved": true
+    "humanUnfoldPending": false,
+    "fullFoldUnfoldRoundTripAccepted": true,
+    "foldedPassiveReturnObserved": true,
+    "humanUnfoldObserved": true,
+    "acceptedScope": "Same existing Maps navigation through genuine physical open-close-open; separate ordinary budget/return/refresh check complete, broader all-field/setup acceptance open.",
+    "stationaryTestNavigationEndedNormallyAfterAcceptedCaptures": true,
+    "navigationEndMethod": "native Close navigation control",
+    "currentlyActiveNavigationClaimed": false
   },
   "humanFoldedObservation": {
-    "status": "closed-posture-and-folded-return-observed-unfold-pending",
+    "status": "physical-open-close-open-maps-continuity-scoped-pass",
     "humanPhysicalCloseReported": true,
     "nativeBaseAndCommittedPosture": "CLOSED",
     "physicalPixels": [
@@ -568,8 +565,8 @@
     "navigationIntentResentAfterClose": false,
     "manualMapsRecenterUsed": true,
     "automaticCameraRestorationAccepted": false,
-    "humanUnfoldObserved": false,
-    "fullRoundTripAccepted": false,
+    "humanUnfoldObserved": true,
+    "fullRoundTripAccepted": true,
     "excludedAutomationAttemptsRetained": [
       "Fast Recents gesture stayed in Maps",
       "PiP expansion attempted before control readiness did not return fullscreen"
@@ -580,8 +577,26 @@
       "resume-maps-folded-controls.json": "4823403ca9215c89e763a19effa8f77fe7b572956d7915340f9a3c3a89dd1c16",
       "resume-milo-folded-overview-return.json": "af5423cd122c5823c88a7adc32fba545138e02b63b8945443f801fd0e425655a",
       "resume-milo-folded-ready.json": "b85056f922b19c3e9b38bd5671613afac38014c3dbac037c7d4d6c8ac9fd07b6",
-      "resume-maps-folded-passive-return.json": "96284e7b56bbe20a8b702cbc373d4d9a7dfa95a2b560e86adb67e7075a43ab44"
-    }
+      "resume-maps-folded-passive-return.json": "96284e7b56bbe20a8b702cbc373d4d9a7dfa95a2b560e86adb67e7075a43ab44",
+      "resume-maps-unfolded-check.json": "42e55c5883ec6a81bba9b01729bddae458d741ce904c2394098d954491f8085e",
+      "resume-maps-unfolded-controls.json": "e4005a22c841833710aed8b56648f826facc0c2c119adbb3ff9315330ff830a4"
+    },
+    "fullRoundTripAcceptedScope": "Maps continuity only; folded retention and separate final ordinary budget/return observed, broader keyboard/layout/setup coverage open.",
+    "unfoldedPhysicalPixels": [
+      1812,
+      2176
+    ],
+    "unfoldedNativeBaseAndCommittedPosture": "OPENED",
+    "postureSequence": [
+      "OPENED",
+      "CLOSED",
+      "OPENED"
+    ],
+    "sameExistingMapsSessionAfterUnfold": true,
+    "navigationIntentResentDuringCycle": false,
+    "receiverRestartedDuringCycle": false,
+    "unfoldedGuidanceEtaAndCloseControlsPresent": true,
+    "independentUnfoldedImageReviewReported": true
   },
   "foldedUiObservation": {
     "status": "observed-usability-risk-not-full-ux-acceptance",
@@ -592,5 +607,134 @@
     "aaaOrFixedQualityGradeClaimed": false,
     "privateScreenshotPublished": false,
     "privateScreenshotSha256": "4f7ca38c0905a4258a10f31b75678b9388fd02416f718d56f36d9f7ad6cbdcd3"
+  },
+  "postNavigationReturnObservation": {
+    "status": "ready-return-retained-settings-budget-visual-correction-and-refresh-observed",
+    "ordinaryReadyReturned": true,
+    "existingManualNextStopRetained": true,
+    "progress": "0/2 reached",
+    "arrivalClock": "Unknown",
+    "quoteAgePast15MinutesObserved": true,
+    "departureDateConfirmedOnNativeControl": "2026-10-31",
+    "budgetConfirmedBeforeLaterKeyboardAttempt": "450.50",
+    "quoteExpiryExplanationScope": "Consistent with elapsed quote lifetime; no loss of stored departure date established.",
+    "finalCurrentEditedValueAccepted": true,
+    "finalOrdinaryKeyboardAccepted": true,
+    "freshRoadAccepted": true,
+    "preEditNativeControlsReceiptSha256": "b02e4192dd0837de6f352d401a5d741071e4445ed6e086dcca73a1e6ce152249",
+    "finalValueAcceptanceScope": "450.50 budget value/focus and IME Back only",
+    "finalOrdinaryKeyboardAcceptanceScope": "Budget value/focus/IME Back only, not timing or broader fields",
+    "freshRoadAcceptanceScope": "App UI provider-response refresh and restored planned clock; not uncached upstream proof"
+  },
+  "ordinaryBudgetKeyboardCheck": {
+    "status": "pass-with-budget-only-visual-value-focus-ime-back-scope",
+    "ordinaryBuild": true,
+    "actualGboardDigitTapped": true,
+    "addedValue": "450.505",
+    "correctedValue": "450.50",
+    "focusRetainedWhileTyping": true,
+    "valueRetainedAfterAndroidBack": "450.50",
+    "imeHiddenAfterBack": true,
+    "directLatencyMeasured": false,
+    "allOrdinaryFieldsOrFirstBurstResumedCoverageAccepted": false,
+    "questionnaireBackSkipAccepted": false,
+    "sourceReceiptDigests": {
+      "resume-release-keyboard-final.json": "054a58d493a63ca8bac635f128592d7b3f3d5964ba99668d7502595cded2da50",
+      "resume-release-keyboard-final-digit.json": "58ea7096cc5204f761c54a9e20f476af9d7c1215f32bd90c4051b72a288656ae",
+      "resume-release-keyboard-final-correction.json": "2d0b739708687bd7e6fa38d79ab1b5bddfb5cbdf0c258e014d3da74002ae66ec"
+    },
+    "earlierCtrlAAndUsbAcquisitionFailureRetained": true,
+    "earlierFailureDiagnosedAsProductBug": false
+  },
+  "ordinaryAppRefresh": {
+    "status": "observed-app-only-trip-choose-review-ready-refresh",
+    "flow": [
+      "Trip",
+      "Show route",
+      "Choose stops",
+      "Review my trip",
+      "Ready"
+    ],
+    "reportedProviderResponseAt": "2026-10-27T21:08:53.453Z",
+    "reportedRoadSummary": "590.4km /6h22",
+    "startTime": "08:30",
+    "timeZone": "Europe/Paris",
+    "trafficIncluded": false,
+    "qaPlannedArrival": "2026-10-31T10:40",
+    "progressRetained": "0/2 reached",
+    "manualStopRetained": true,
+    "earlierQuoteResponseAt": "2026-10-27T20:18:52.378Z",
+    "earlierUnknownClearedAfterRefresh": true,
+    "departureSettingsChangedForRefresh": false,
+    "expiryExplanation": "Consistent with earlier quote being older than its15-minute lifetime; no stored-setting loss established.",
+    "futureLiveEtaAccepted": false,
+    "uncachedUpstreamRetrievalEstablished": false,
+    "sourceReceiptDigests": {
+      "resume-release-refresh-provider-nodes.json": "4e9437b4e7ac98e0d570e9478a995f6d4cd4369820c7496775ca469854e420ee",
+      "resume-release-refreshed-ready.json": "9933a61b4b087ff1569b7638231b0c466d8f93f28421a3dd0fad61f88126fe70"
+    }
+  },
+  "finalOrdinaryBinding": {
+    "status": "verified-final-ordinary-artifact-foreground-ready",
+    "checkedAt": "2026-10-27T21:10:26.372Z",
+    "sourceReceiptSha256": "c6e9e63089243d46f12a95cbabb174dc052579479526a03f57fec17126304532",
+    "versionName": "0.3.0-beta.5",
+    "versionCode": 20261028,
+    "debuggable": false,
+    "installedApkSha256": "97e2d920c80ec1dbbed64943eee76a781353ea15496228a47eda8ddae2f8132b",
+    "source": {
+      "appSha256": "90d8832cea578d0097c8a6698feaa9a74f3c8e1dd8e9d26d26f7672024587a05",
+      "motionSha256": "8b9a8a000c48aa337a3dc1a415faa681c4f9367a60470749103a33a2afd4af35",
+      "shellSha256": "41dedbc33fd7ae4193187dae5814db850191c96bf6065d89c5af4b5b8a0242df"
+    },
+    "ordinaryDirectCdpInspectionAvailable": false,
+    "bindingScope": "Installed signed artifact plus frozen runtime/service identity, not direct ordinary parsed-module inspection.",
+    "foregroundAppVerified": true,
+    "physicalPosture": "OPENED",
+    "physicalPixels": [
+      1812,
+      2176
+    ],
+    "sizeOrDensityOverrideUsed": false,
+    "locationEnabled": true,
+    "imeShown": false,
+    "manualStopRetained": true,
+    "qaPlannedArrival": "2026-10-31T10:40",
+    "progress": "0/2 reached",
+    "stationaryNavigationEndedNormally": true,
+    "privateFinalReadyCaptureSha256": "50093255d6acc9c67ca2a312422ccd2ad3219bb95200766723551359a20a2bfe",
+    "privateCapturePublished": false
+  },
+  "retainedAutomatedEvidence": {
+    "matchingWebRuntime47SuiteGateRetained": true,
+    "rerunForDocumentationOnlyPhoneReport": false,
+    "freshHygieneFiles": 587,
+    "freshTypeScript6ProjectsPassed": 2,
+    "productDiffSinceRevision": "afaf824",
+    "productDiffEmptyReported": true
+  },
+  "physicalAcquisitionStatus": {
+    "locationEnableRequestedFromUser": true,
+    "genuineHumanFoldRequested": true,
+    "systemLocationEnabledObserved": true,
+    "passiveResumeAccepted": true,
+    "activeNavigationObserved": true,
+    "activeNavigationBaselineObserved": true,
+    "humanFoldedStateObserved": true,
+    "humanUnfoldObserved": true,
+    "fullHumanHingeRoundTripAccepted": true,
+    "foldedPassiveMapsReturnObserved": true,
+    "fullHumanHingeRoundTripAcceptedScope": "Maps continuity only",
+    "finalOrdinaryKeyboardUiRetestPending": false,
+    "scopedOrdinaryBudgetUiCheckCompleted": true,
+    "broaderOrdinaryAddressFuelTypingCoveragePending": true,
+    "allFieldOrdinaryNumericTimingAccepted": false,
+    "individualQuestionnaireBackSkipCoverageAccepted": false,
+    "acquisitionComplete": true,
+    "awaitingDeviceAction": false
+  },
+  "fuelInventoryRetention": {
+    "accepted": false,
+    "scope": "Saved-trip Open deliberately clears starting inventory; no ordinary inventory-retention claim is made."
   }
 }
