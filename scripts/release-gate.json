@@ -5,7 +5,7 @@
     "typescript": "6.0.3",
     "nodeTypes": "25.9.5",
     "playwright": "1.62.1",
-    "fullChrome": "156.0.8078.48"
+    "fullChrome": "156.0.8078.49"
   },
   "browserSuites": [
     {
