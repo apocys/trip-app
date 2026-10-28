@@ -1,0 +1,562 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-28",
+  "status": "strict-automated-gate-and-scoped-native-fuel-windows-pass-physical-update-open",
+  "scope": "Unapplied fuel-prompt autosave fix; native API35 emulator uses a TEST ONLY dense 20000-point provider fixture. Not physical-phone, live-provider or production acceptance.",
+  "candidate": {
+    "fixCommit": "6f4b80e",
+    "toolchainMetadataCommit": "2318022d77a840378c2ee91f3cbc34dd05abc03c",
+    "sourceDirtyAtGate": false,
+    "appSha256": "a542b3a19687e60ad87c84b26905d6639ae65309f050e073ebf6a27b1c530510",
+    "motionSha256": "8b9a8a000c48aa337a3dc1a415faa681c4f9367a60470749103a33a2afd4af35",
+    "shellManifestSha256": "1138348ff46ed5955c24d0cca948cafec61faa9532a27f70494a12bdcdb81df6",
+    "chromeRecordedVersion": "156.0.8078.49"
+  },
+  "change": {
+    "summary": "Exclude transient unapplied departure-fuel controls from generic full-session autosave.",
+    "detachedTargetHandling": "Event.composedPath",
+    "preservedBehavior": [
+      "explicit Apply",
+      "direct persisted controls",
+      "already pending saves",
+      "pagehide"
+    ],
+    "newDependencies": false
+  },
+  "strictReleaseGate": {
+    "status": "pass",
+    "automatedGatePassed": true,
+    "receiptId": "release-verification.json",
+    "receiptSha256": "135e2e6ffdd2f94dea06bdd04ccaa5688a3a2e5db1dcffb81bffdb2553602626",
+    "finishedAt": "2026-10-28T09:38:51.460Z",
+    "passedSuites": 47,
+    "requiredSuites": 47,
+    "browserGroups": 609,
+    "nodeTests": {
+      "tests": 3231,
+      "pass": 3231,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "successfulCommands": 51,
+    "totalCommands": 51,
+    "intentionalReadingWaitsMs": [
+      180013,
+      300015
+    ],
+    "inputMatrix": {
+      "receiptSha256": "dc35d975c722be86c4631984a7163be75df13a209d059d019a349f74f613825a",
+      "groups": 13,
+      "fieldFamilies": 20,
+      "observations": 162,
+      "maxInputToNextFrameMs": 37.80000001192093,
+      "latencyBudgetMs": 100,
+      "violations": [],
+      "errors": [],
+      "scope": "Synthetic served browser tests, separate from native IME measurements."
+    }
+  },
+  "nativeFuelWindows": {
+    "status": "PASS",
+    "receiptId": "emulator-fuel-summary.json",
+    "receiptSha256": "b26074d594da878078c59eb0aad279e12436dc00df9f8e1dac3f717b7dec1701",
+    "observedAt": "2026-10-28T09:45:39.983Z",
+    "artifact": {
+      "versionCode": 20261029,
+      "versionName": "0.3.0-beta.6-qa",
+      "debuggable": true,
+      "sha256": "e4936b05d87a8d8777e7553417901e6c75689a9e4f611d542637d35fbfab208c",
+      "purpose": "Separate emulator QA artifact and fixture; not the ordinary phone artifact."
+    },
+    "androidApi": 35,
+    "screenPixels": {
+      "width": 720,
+      "height": 1600
+    },
+    "densityDpi": 280,
+    "keyboardVisibleCssViewport": {
+      "width": 412,
+      "height": 550
+    },
+    "inputMethodPackage": "com.google.android.inputmethod.latin",
+    "realNativeKeyTaps": true,
+    "metric": "input-event timestamp to next requestAnimationFrame; includes observed event dispatch delay",
+    "events": 18,
+    "medianMs": 10.650000000008731,
+    "p95Ms": 38.5,
+    "maxMs": 38.5,
+    "latencyBudgetMs": 100,
+    "maxEventDispatchDelayMs": 0.8999999999650754,
+    "maxInputToFollowingFrameMs": 67.40000000002328,
+    "passedWindows": 5,
+    "requiredWindows": 5,
+    "reportedLongTasks": 0,
+    "windows": [
+      {
+        "name": "Starting fuel, first window",
+        "receiptId": "emulator-level-1.json",
+        "receiptSha256": "802db40f716592b57eb01961d52081e177a35b21e37dc31dbcddfd18f7be10ab",
+        "status": "PASS",
+        "observedAt": "2026-10-28T09:45:12.161Z",
+        "events": 4,
+        "expectedValue": "20.0",
+        "metric": "input-event timestamp to next requestAnimationFrame",
+        "medianMs": 9.199999999982538,
+        "p95Ms": 12.5,
+        "maxMs": 12.5,
+        "observationWindowMs": 1888.0999999999767,
+        "longTasks": 0,
+        "observerSupported": true,
+        "actualGboardShownBeforeAndAfter": true,
+        "selectionReplacementObserved": true,
+        "coverage": {
+          "expectedEvents": 4,
+          "actualEvents": 4,
+          "droppedEvents": 0,
+          "extraEvents": 0,
+          "firstReplacement": true,
+          "burst": true,
+          "resumedAfter750ms": true,
+          "exactlyOneEventPerTap": true
+        },
+        "resumedGapBeforeTapMs": [
+          852.462125
+        ],
+        "allSamplesTrusted": true,
+        "allSamplesRetainNodeFocusAndExactFrameValue": true,
+        "finalValueAndFocusCorrect": true,
+        "inputToFrameSamplesMs": [
+          8.299999999988358,
+          10.099999999976717,
+          6.699999999982538,
+          12.5
+        ]
+      },
+      {
+        "name": "Starting fuel, repeated window",
+        "receiptId": "emulator-level-2.json",
+        "receiptSha256": "08f72e13299b88950137d331ecd151e1b2f868ef500d4415e6b2a4a951d57191",
+        "status": "PASS",
+        "observedAt": "2026-10-28T09:45:17.818Z",
+        "events": 4,
+        "expectedValue": "20.0",
+        "metric": "input-event timestamp to next requestAnimationFrame",
+        "medianMs": 13.85000000000582,
+        "p95Ms": 38.5,
+        "maxMs": 38.5,
+        "observationWindowMs": 1988.7000000000116,
+        "longTasks": 0,
+        "observerSupported": true,
+        "actualGboardShownBeforeAndAfter": true,
+        "selectionReplacementObserved": true,
+        "coverage": {
+          "expectedEvents": 4,
+          "actualEvents": 4,
+          "droppedEvents": 0,
+          "extraEvents": 0,
+          "firstReplacement": true,
+          "burst": true,
+          "resumedAfter750ms": true,
+          "exactlyOneEventPerTap": true
+        },
+        "resumedGapBeforeTapMs": [
+          883.3002499999984
+        ],
+        "allSamplesTrusted": true,
+        "allSamplesRetainNodeFocusAndExactFrameValue": true,
+        "finalValueAndFocusCorrect": true,
+        "inputToFrameSamplesMs": [
+          17.10000000000582,
+          10.60000000000582,
+          38.5,
+          10.10000000000582
+        ]
+      },
+      {
+        "name": "Consumption",
+        "receiptId": "emulator-consumption.json",
+        "receiptSha256": "2b4e26761ab1820b691d7c665817b6e8fc6198cbf0661d425d45161dc6f8d4c0",
+        "status": "PASS",
+        "observedAt": "2026-10-28T09:45:22.991Z",
+        "events": 3,
+        "expectedValue": "6.0",
+        "metric": "input-event timestamp to next requestAnimationFrame",
+        "medianMs": 10.700000000011642,
+        "p95Ms": 17.599999999976717,
+        "maxMs": 17.599999999976717,
+        "observationWindowMs": 1651.3000000000466,
+        "longTasks": 0,
+        "observerSupported": true,
+        "actualGboardShownBeforeAndAfter": true,
+        "selectionReplacementObserved": true,
+        "coverage": {
+          "expectedEvents": 3,
+          "actualEvents": 3,
+          "droppedEvents": 0,
+          "extraEvents": 0,
+          "firstReplacement": true,
+          "burst": true,
+          "resumedAfter750ms": true,
+          "exactlyOneEventPerTap": true
+        },
+        "resumedGapBeforeTapMs": [
+          831.127916999998
+        ],
+        "allSamplesTrusted": true,
+        "allSamplesRetainNodeFocusAndExactFrameValue": true,
+        "finalValueAndFocusCorrect": true,
+        "inputToFrameSamplesMs": [
+          10.700000000011642,
+          17.599999999976717,
+          8.299999999988358
+        ]
+      },
+      {
+        "name": "Reserve",
+        "receiptId": "emulator-reserve.json",
+        "receiptSha256": "c8c883cb5c53ae34861047e0c320fd30af6cd8b1f2bd3bab23007a42ff97292b",
+        "status": "PASS",
+        "observedAt": "2026-10-28T09:45:28.524Z",
+        "events": 3,
+        "expectedValue": "5.0",
+        "metric": "input-event timestamp to next requestAnimationFrame",
+        "medianMs": 11.299999999988358,
+        "p95Ms": 15.199999999953434,
+        "maxMs": 15.199999999953434,
+        "observationWindowMs": 1763.9000000000233,
+        "longTasks": 0,
+        "observerSupported": true,
+        "actualGboardShownBeforeAndAfter": true,
+        "selectionReplacementObserved": true,
+        "coverage": {
+          "expectedEvents": 3,
+          "actualEvents": 3,
+          "droppedEvents": 0,
+          "extraEvents": 0,
+          "firstReplacement": true,
+          "burst": true,
+          "resumedAfter750ms": true,
+          "exactlyOneEventPerTap": true
+        },
+        "resumedGapBeforeTapMs": [
+          894.3420000000006
+        ],
+        "allSamplesTrusted": true,
+        "allSamplesRetainNodeFocusAndExactFrameValue": true,
+        "finalValueAndFocusCorrect": true,
+        "inputToFrameSamplesMs": [
+          11.299999999988358,
+          15.199999999953434,
+          7
+        ]
+      },
+      {
+        "name": "Tank capacity control",
+        "receiptId": "emulator-capacity.json",
+        "receiptSha256": "5578005d932dc233676c63093120fe85f12171b54c20842fe0004607bf74bdfe",
+        "status": "PASS",
+        "observedAt": "2026-10-28T09:45:34.137Z",
+        "events": 4,
+        "expectedValue": "55.0",
+        "metric": "input-event timestamp to next requestAnimationFrame",
+        "medianMs": 10.89999999999418,
+        "p95Ms": 12.900000000023283,
+        "maxMs": 12.900000000023283,
+        "observationWindowMs": 1904.2999999999884,
+        "longTasks": 0,
+        "observerSupported": true,
+        "actualGboardShownBeforeAndAfter": true,
+        "selectionReplacementObserved": true,
+        "coverage": {
+          "expectedEvents": 4,
+          "actualEvents": 4,
+          "droppedEvents": 0,
+          "extraEvents": 0,
+          "firstReplacement": true,
+          "burst": true,
+          "resumedAfter750ms": true,
+          "exactlyOneEventPerTap": true
+        },
+        "resumedGapBeforeTapMs": [
+          873.5661250000012
+        ],
+        "allSamplesTrusted": true,
+        "allSamplesRetainNodeFocusAndExactFrameValue": true,
+        "finalValueAndFocusCorrect": true,
+        "inputToFrameSamplesMs": [
+          11.900000000023283,
+          12.900000000023283,
+          9.099999999976717,
+          9.899999999965075
+        ]
+      }
+    ],
+    "loadedSourceParity": {
+      "status": "pass",
+      "moduleCount": 17,
+      "binding": "Each parsed loaded module hash directly equals the completed strict-gate sourceHashes entry.",
+      "modules": {
+        "app.js": {
+          "sha256": "a542b3a19687e60ad87c84b26905d6639ae65309f050e073ebf6a27b1c530510",
+          "matchesStrictGateSource": true
+        },
+        "motion.mjs": {
+          "sha256": "8b9a8a000c48aa337a3dc1a415faa681c4f9367a60470749103a33a2afd4af35",
+          "matchesStrictGateSource": true
+        },
+        "locations.mjs": {
+          "sha256": "8b8f3c3e7661e08cc3427de2ca16a9d1e1f023f92e6b3f9ff589afd137985307",
+          "matchesStrictGateSource": true
+        },
+        "live-planner.mjs": {
+          "sha256": "11aca4956a2853424825ee20aaa46486bf87238ace544b557c52d030a55946dd",
+          "matchesStrictGateSource": true
+        },
+        "deferred-save.mjs": {
+          "sha256": "2e331e669a0b75c01ad10cc2cd0b70dcb1976baaf57ac0580eef7258ab29e686",
+          "matchesStrictGateSource": true
+        },
+        "deferred-presentation.mjs": {
+          "sha256": "beb672ef346b618c2ca6bfb3fcf8cf0c8ce63f21b9e4801297bedd6584742591",
+          "matchesStrictGateSource": true
+        },
+        "map.mjs": {
+          "sha256": "ec7b027a3ce4f0e9dbe740ff58044cd76c370f05e0d288b8ea186161a7686bca",
+          "matchesStrictGateSource": true
+        },
+        "departure-energy-ui.mjs": {
+          "sha256": "16adcead6827de3dd73aed2c4fc28893d27a699c1b9836736cea12acb8bae3ef",
+          "matchesStrictGateSource": true
+        },
+        "trip-schedule-ui.mjs": {
+          "sha256": "260dbbda70049a200ad2f25c603b897b61d8f65c7c7e15249f653ebef55372d6",
+          "matchesStrictGateSource": true
+        },
+        "trip-input-review-ui.mjs": {
+          "sha256": "51f141ee8195eed2cec8afbe80bf16d5e232d84d5c320acdbc44470ff58d7ef5",
+          "matchesStrictGateSource": true
+        },
+        "ev-backup-ui.mjs": {
+          "sha256": "15b70d3af4ba00c715bc7f097c08d9241313ad77c5b8994f82f0dccff20e0f02",
+          "matchesStrictGateSource": true
+        },
+        "trip-source-preparation-ui.mjs": {
+          "sha256": "0979b6fda90c22a22cb11a465e4a7d0fb102b82068a5292657a65743cccb3eb0",
+          "matchesStrictGateSource": true
+        },
+        "fuel-journeys-ui.mjs": {
+          "sha256": "2da62c256e89fd7beef9bee269aa7f6661bfeeea5149c8841afca025e87f4953",
+          "matchesStrictGateSource": true
+        },
+        "charging-journeys-ui.mjs": {
+          "sha256": "55b6bad1c65a5446805fe44543754cc8ca17686228036dc7e0e99188c3abd968",
+          "matchesStrictGateSource": true
+        },
+        "overnight-journeys-ui.mjs": {
+          "sha256": "53c15c68bfdbce8eda8060c4fad2ef1335153cba5eba316c1769f5c20fbf3dc8",
+          "matchesStrictGateSource": true
+        },
+        "itinerary-comparison-ui.mjs": {
+          "sha256": "bfc82b331f732ac4e27be659f1047a9f3fee830518e7d771195a9e5a836986a7",
+          "matchesStrictGateSource": true
+        },
+        "energy-plan-ui.mjs": {
+          "sha256": "fcbf401e4122a9486763e877b1d95df3cf32850bafabd89c4888787198de118b",
+          "matchesStrictGateSource": true
+        }
+      }
+    },
+    "setupFailure": {
+      "retained": true,
+      "receiptSha256": "24b964736dd724cd728e4d7b241649b15aac7076397e63fbbd9fa9b92cad866b",
+      "phase": "Before any measured native typing",
+      "kind": "Harness SyntaxError in timing wait",
+      "correctedBeforeMeasuredRun": true
+    },
+    "successfulMeasuredRuns": 1,
+    "nativeTimingRetries": 0,
+    "applied": {
+      "initialFuelLitres": 20,
+      "capacityLitres": 55,
+      "consumptionLitresPer100Km": 6,
+      "reserveLitres": 5,
+      "approximateRangeKm": 250,
+      "explicitApplyFeedbackObserved": true,
+      "reachableStationOrLivePriceConfirmed": false
+    },
+    "limitations": [
+      "The next-rAF callback is a rendering opportunity, not measured paint or touch-to-photon.",
+      "Zero reported Long Tasks applies only to the five declared observation windows, not all idle time.",
+      "The emulator uses synthetic provider data and a separate QA artifact; no physical phone or authentic provider acceptance."
+    ]
+  },
+  "preservedRegressionLineage": [
+    {
+      "stage": "original-red",
+      "appSha256": "90d8832cea578d0097c8a6698feaa9a74f3c8e1dd8e9d26d26f7672024587a05",
+      "status": "fail",
+      "observedSessionWrites": 8,
+      "expectedSessionWrites": 6,
+      "receiptSha256": "bfd71ad5d5c9b06b24798a672a3bdd076e4d61b02420bbdaee65f4abfc26be4b"
+    },
+    {
+      "stage": "intermediate-detached-target-red",
+      "appSha256": "3363d8f0d77d224051b7d9e6cde32fca1655cbec4895c6d0af7d1fcb4fcae7c5",
+      "status": "fail",
+      "observedSessionWrites": 7,
+      "expectedSessionWrites": 6,
+      "receiptSha256": "1a3f83b1b8f98b24410a180157108b879d0339861e575b2c9709496509861e86"
+    }
+  ],
+  "controlledCpuDiagnostic": {
+    "scope": "Diagnostic desktop Chromium, 6x CPU, TEST ONLY 20000-point road; not physical or native acceptance",
+    "before": {
+      "appSha256": "90d8832cea578d0097c8a6698feaa9a74f3c8e1dd8e9d26d26f7672024587a05",
+      "receiptSha256": "cc5da459bf8984d605d73532adc2a1e9ad30dfa78f8fb329890a49c84169b45b",
+      "sessionSaves": 7,
+      "reportedSerializedLengthPerSave": 767387,
+      "lengthUnit": "Diagnostic string length, not independently measured bytes",
+      "saveWindowTaskRangeMs": [
+        75,
+        83
+      ]
+    },
+    "intermediateAfter": {
+      "appSha256": "3363d8f0d77d224051b7d9e6cde32fca1655cbec4895c6d0af7d1fcb4fcae7c5",
+      "receiptSha256": "d34133fd868d1dbf773fc9cd335c86b78cdb53c6faedd88d1623805b63c203a4",
+      "finalCandidate": false,
+      "sessionSaves": 0,
+      "retainedLongTaskMs": 50,
+      "acceptedAsFinalGreen": false
+    },
+    "finalAfter": {
+      "appSha256": "a542b3a19687e60ad87c84b26905d6639ae65309f050e073ebf6a27b1c530510",
+      "receiptSha256": "1ca3585e05f6163d2832f272a0c76be0e881670c4723e37480c0721701578867",
+      "windows": 4,
+      "sessionSaves": 0,
+      "maxInputToNextFrameMs": 20.5,
+      "windowsWithoutReportedLongTask": 3,
+      "retainedTaskMs": 51,
+      "retainedTaskDelayAfterLastKeyMs": 1138.3,
+      "allGreenStressAcceptance": false,
+      "attribution": {
+        "receiptSha256": "06d58d933dea67cd601295e054528675b5d73ca85ece142e0090d5ff15e475dd",
+        "finding": "Strong sampled-profile attribution to deferred fuel presentation refreshing energy/fuel journeys and overnight context.",
+        "candidateSampledSpanMs": 50.638,
+        "clockAlignment": "Inferred from chronological input groups; no recorded shared-clock anchor.",
+        "inferredOffsetSpreadMs": 1.629,
+        "certaintyLimit": "Sampled timing boundaries and profiler inflation are uncertain. This is application work; it cannot honestly be dismissed as tool overhead.",
+        "historicalPhoneFourLongTaskCauseProven": false,
+        "followUp": "Guard unchanged presentation-only publication while preserving source withdrawal, expiry/context/cancellation invalidation and explicit action checks.",
+        "followUpImplemented": false
+      }
+    }
+  },
+  "screenshots": [
+    {
+      "file": "emulator-level-2-after.png",
+      "sha256": "57c5edf1434f6838f7309997d43b53ea6b4aa8a258e39c18e31206a5d874bfa5",
+      "width": 720,
+      "height": 1600,
+      "scope": "Repeated starting-fuel replacement with actual Gboard visible",
+      "syntheticFixture": true
+    },
+    {
+      "file": "emulator-fuel-applied.png",
+      "sha256": "df4d842de0d9a5fc4aabbef1993b76f4fd16a2c215465fb586a46f400dc6ebb3",
+      "width": 720,
+      "height": 1600,
+      "scope": "Explicit Apply feedback and approximate 250 km range",
+      "syntheticFixture": true
+    }
+  ],
+  "physicalPhone": {
+    "status": "artifacts-built-device-untouched-update-and-retest-pending",
+    "queriedThisRun": false,
+    "installedThisRun": false,
+    "reason": "User is using the phone.",
+    "artifactReceiptSha256": "c68a5b2401ff9dbc42d76c48bea685602091a3dbac21fae03aa9ccb1252c651b",
+    "ordinaryBeta6": {
+      "versionCode": 20261030,
+      "versionName": "0.3.0-beta.6",
+      "debuggable": false,
+      "sha256": "f1982f6c13d6a36ae0d9b11c6dcefffeb8ad93d3f3302003357bfa9d97a02aa1"
+    },
+    "privateQaBeta6": {
+      "versionCode": 20261029,
+      "versionName": "0.3.0-beta.6-qa",
+      "debuggable": true,
+      "sha256": "92d31e98ecd1fc3c702e5ef07a183a35766cf73973cef346837321858a8193af"
+    },
+    "existingBetaSignerAndPhoneServiceConfigurationPreserved": true,
+    "historicalFourStrictWindowFailuresRemainInDatedReport": true
+  },
+  "hosting": {
+    "emulatorQaUsesSeparateTemporaryFixture": true,
+    "emulatorCaValidityDays": 45,
+    "emulatorTlsLeafValidityDays": 30,
+    "originalPhoneGatewayOrOriginChanged": false,
+    "newEmulatorCaRepairsPhoneGateway": false,
+    "phoneTlsLifecycleAndProductionHostingAcceptance": "open"
+  },
+  "manualGates": [
+    {
+      "id": "authentic-trip",
+      "roadmap": [
+        "R05",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11"
+      ],
+      "requirement": "Licensed authentic meal, stay, energy and toll evidence for a complete reviewed itinerary, including contact fallback and missing/expired rates.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "signed-phones",
+      "roadmap": [
+        "R16",
+        "R17",
+        "R18"
+      ],
+      "requirement": "Exact signed Android/iOS artifact and HTTPS origin: physical GPS/consent, notifications, fold/IME/lifecycle, offline scope and receiving-map destination/order/return.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "operations",
+      "roadmap": [
+        "R19",
+        "R20",
+        "R21",
+        "R22"
+      ],
+      "requirement": "Approved hosting, TLS, privacy, measured budgets/load, provider outage, restore and rollback acceptance.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "traveller",
+      "roadmap": [
+        "R02",
+        "R03",
+        "R24",
+        "R25"
+      ],
+      "requirement": "Uncoached supported-trip completion, correct understanding of price/booking uncertainty, accessibility and visual rights.",
+      "status": "not-accepted"
+    }
+  ],
+  "productionReady": false,
+  "productionDeployed": false,
+  "privacy": {
+    "rawSerialIncluded": false,
+    "processOrTaskIdentifiersIncluded": false,
+    "privateOriginOrHostIncluded": false,
+    "privatePathsOrKeyMaterialIncluded": false,
+    "preciseGpsIncluded": false,
+    "rawCpuProfilesIncluded": false,
+    "privateVenueCapturesIncluded": false
+  }
+}
