@@ -1188,7 +1188,14 @@ function tripAlert(item) {mobile?.notify(item);if(mobile)void mobile.showSystemN
 
 // Progressive questions edit the established trip model; the road remains useful when skipped.
 function questionValues(){return {date:value('departureDate'),time:tripSchedule.getSettings().departureTime??'',zone:tripSchedule.getSettings().timeZone,adults:value('adults'),children:value('children'),rooms:value('rooms'),food:value('food'),vehicle:vehicleConfirmed?value('vehicle'):''};}
-function queueTripSession(){document.body.dataset.hasTripDraft=String(Boolean(value('locationOrigin')||value('locationDestination')));tripSessionSave.queue();}
+/** @param {Event} [event] */
+function queueTripSession(event){
+ // Mode changes replace their control before bubbling. The original event path
+ // still identifies this unsaved prompt. Keep earlier pending saves and Apply.
+ const path=event?.composedPath()??[];
+ if(path.includes(element('departure-energy-prompt'))&&!(event?.type==='click'&&path.some(node=>node instanceof Element&&node.hasAttribute('data-departure-apply'))))return;
+ document.body.dataset.hasTripDraft=String(Boolean(value('locationOrigin')||value('locationDestination')));tripSessionSave.queue();
+}
 function persistTripSession(){
  tripSessionSave.cancel();
  if(!sessionReady||restoringTripSession||planningMode!=='precise')return;
@@ -1242,6 +1249,6 @@ function initializeTripQuestions(){
  }catch{clearTripSession();}finally{restoringTripSession=false;}}
  sessionReady=true;renderGuidedTripControls();
  for(const event of ['input','change'])document.addEventListener(event,queueTripSession);
- document.addEventListener('click',event=>{if(event.target instanceof Element&&event.target.closest('#trip-sheet,#journey-form,#trip-flow-navigation,#navigation-dialog,#trip-input-review-dialog'))queueTripSession();});
+ document.addEventListener('click',event=>{if(event.target instanceof Element&&event.target.closest('#trip-sheet,#journey-form,#trip-flow-navigation,#navigation-dialog,#trip-input-review-dialog'))queueTripSession(event);});
  window.addEventListener('pagehide',persistTripSession);
 }

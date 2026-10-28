@@ -25,8 +25,23 @@ const p95=values=>values.slice().sort((a,b)=>a-b)[Math.max(0,Math.ceil(values.le
 
 async function installProbe(context){
  await context.addInitScript(()=>{
-  const state={active:null,samples:[],requests:[],longTasks:[],deviceCalls:0},eventRows=new WeakMap();
+  const state={active:null,samples:[],requests:[],longTasks:[],deviceCalls:0,sessionSaveCount:0,sessionSaves:[]},eventRows=new WeakMap();
   window['__inputMatrix']=state;
+  const sessionFacts=raw=>{
+   if(raw===null)return null;
+   const value=JSON.parse(raw),energy=value.energy??{};
+   return {form:{vehicle:value.form?.vehicle,tripBudget:value.form?.tripBudget},energy:{capacity:energy.capacity,consumption:energy.consumption,reserve:energy.reserve,hasInitial:Object.hasOwn(energy,'initial')},routePoints:(value.snapshot?.result?.routes??[]).reduce((count,route)=>count+(route.geometry?.coordinates?.length??0),0)};
+  };
+  window['__readInputSession']=()=>sessionFacts(sessionStorage.getItem('miloroute.trip-session.v1'));
+  const originalSetItem=Storage.prototype.setItem;
+  Storage.prototype.setItem=function(key,raw){
+   const result=originalSetItem.call(this,key,raw);
+   if(this===sessionStorage&&key==='miloroute.trip-session.v1'){
+    state.sessionSaveCount++;state.sessionSaves.push({at:performance.now(),...sessionFacts(raw)});
+    if(state.sessionSaves.length>64)state.sessionSaves.shift();
+   }
+   return result;
+  };
   Object.defineProperty(navigator,'geolocation',{configurable:true,value:{getCurrentPosition(){state.deviceCalls++;},watchPosition(){state.deviceCalls++;return 1;},clearWatch(){}}});
   const originalFetch=window.fetch;
   window.fetch=function(input,options){
@@ -79,6 +94,8 @@ async function choose(page,which,point){await page.fill('#location-'+which,point
 async function expand(page,selector){const panel=page.locator(selector);if(!await panel.evaluate(node=>node.open))await panel.locator('summary').first().click();}
 async function plan(page,pointCount){const reply=page.waitForResponse(response=>new URL(response.url()).pathname==='/api/route');await page.click('.plan-submit');const data=await(await reply).json();await page.waitForFunction(()=>document.body.dataset.routeReady==='true');assert.equal(data.routes[0].geometry.coordinates.length,pointCount);}
 async function customize(page){if(await page.locator('body').getAttribute('data-trip-interface')==='easy')await page.click('[data-trip-interface-mode="customize"]');}
+const sessionSaveCount=page=>page.evaluate(()=>window['__inputMatrix'].sessionSaveCount);
+async function sessionSavedAfter(page,before){await page.waitForFunction(count=>window['__inputMatrix'].sessionSaveCount>count,before);return page.evaluate(()=>window['__inputMatrix'].sessionSaves.at(-1));}
 
 
 
@@ -95,13 +112,32 @@ async function scenario({label,geometryPoints}){
  await nativeTrace(page,'[data-question="time"]',label+' departure time',['08:30','10:00','10:30']);await expand(page,'.question-zone');await page.selectOption('[data-question="zone"]','Europe/Paris');
  await page.click('[data-question-action="next"]');await page.click('[data-question-action="skip"]');
  await nativeTrace(page,'[data-question="vehicle"]',label+' vehicle',['petrol','ev','diesel'],{select:true});
+ const pendingVehicleSave=await sessionSaveCount(page);
  await page.selectOption('[data-departure-field="mode"]','units');
+ await page.locator('[data-departure-field="level"]').click();
+ const earlierSave=await sessionSavedAfter(page,pendingVehicleSave);
+ await page.waitForTimeout(2500);
+ assert.equal(await sessionSaveCount(page),pendingVehicleSave+1,label+' prompt interaction must retain exactly one earlier legitimate pending trip save');
+ assert.equal(earlierSave.routePoints,geometryPoints||2);
+ const fuelWritesBefore=await sessionSaveCount(page);
+ await page.selectOption('[data-departure-field="mode"]','fraction');await page.selectOption('[data-departure-field="mode"]','units');
+ await page.locator('[data-departure-assumptions] > summary').click();await page.locator('[data-departure-assumptions] > summary').click();
+ await page.locator('[data-departure-field="level"]').click();
  await textTrace(page,'[data-departure-field="level"]',label+' starting fuel',{first:'4',burst:'0',resumed:'.5'});
+ await page.keyboard.press('Tab');
  await expand(page,'[data-departure-assumptions]');for(const [key,value]of Object.entries({capacity:'60',consumption:'6',reserve:'5'}))await page.fill(`[data-departure-field="${key}"]`,value);
- await page.click('[data-departure-apply]');await page.click('[data-question-action="next"]');
+ await page.keyboard.press('Tab');await page.waitForTimeout(2500);
+ assert.equal(await sessionSaveCount(page),fuelWritesBefore,label+' unapplied prompt focus, mode, details, input and change must not schedule session persistence');
+ await page.click('[data-departure-apply]');const appliedSave=await sessionSavedAfter(page,fuelWritesBefore);
+ assert.deepEqual(appliedSave.energy,{capacity:'60',consumption:'6',reserve:'5',hasInitial:false},label+' Apply persists reusable assumptions without the starting tank');
+ pass(label+' local fuel edits preserve pending trip work and persist reusable assumptions only on Apply',{pendingBefore:pendingVehicleSave,pendingAfter:fuelWritesBefore,applied:appliedSave});
+ await page.click('[data-question-action="next"]');
  pass(label+' visible questions and starting inventory retain their controls without implicit provider search',{geometryPoints:geometryPoints||2});
  await customize(page);await expand(page,'#trip-preferences');
+ const ordinarySaveBefore=await sessionSaveCount(page);
  await textTrace(page,'#trip-budget',label+' budget',{first:'1',burst:'250',resumed:'.00'});
+ await page.waitForFunction(count=>window['__inputMatrix'].sessionSaveCount>count&&window['__inputMatrix'].sessionSaves.at(-1)?.form.tripBudget==='1250.00',ordinarySaveBefore);
+ const ordinarySaved=await page.evaluate(()=>window['__inputMatrix'].sessionSaves.at(-1));
  // Advanced authority setup uses a desktop layout. The actual 390px Customize
  // sidebar overlap is reported separately, never bypassed with force clicks.
  await page.locator('#trip-budget').blur();if(await page.locator('#trip-preferences').evaluate(node=>node.open))await page.locator('#trip-preferences > summary').click();if(await page.locator('[data-departure-assumptions]').evaluate(node=>node.open))await page.locator('[data-departure-assumptions] > summary').click();await page.setViewportSize({width:1440,height:1000});await expand(page,'#trip-preferences');
@@ -127,9 +163,15 @@ async function scenario({label,geometryPoints}){
  await textTrace(page,'#location-destination',label+' road address edit',{first:'T',burst:'EST ONLY changed ',resumed:'x'});assert.equal(await page.locator('body').getAttribute('data-route-ready'),'false');assert.equal(await page.locator('[data-easy-apply]:enabled').count(),0);assert.equal(await page.locator('[data-trip-stop-id]').count(),2);
  pass(label+' editing the road withdraws readiness and preserves selected stops');
  const name=label+'-edited.png';await page.screenshot({path:path.join(output,name)});screenshots.push(name);
- const probe=await page.evaluate(()=>({requests:window['__inputMatrix'].requests,longTasks:window['__inputMatrix'].longTasks,deviceCalls:window['__inputMatrix'].deviceCalls}));assert.equal(probe.deviceCalls,0);assert.equal(fixture.calls.unexpected,0);
+ const probe=await page.evaluate(()=>({requests:window['__inputMatrix'].requests,longTasks:window['__inputMatrix'].longTasks,deviceCalls:window['__inputMatrix'].deviceCalls,sessionSaveCount:window['__inputMatrix'].sessionSaveCount,sessionSaves:window['__inputMatrix'].sessionSaves}));assert.equal(probe.deviceCalls,0);assert.equal(fixture.calls.unexpected,0);
+ await expand(page,'#trip-preferences');await page.fill('#trip-budget','1375.42');
+ assert.notEqual((await page.evaluate(()=>window['__readInputSession']()))?.form.tripBudget,'1375.42','The final form edit is still pending before a real pagehide');
+ await page.goto(fixture.base+'/api/health');const pagehideSaved=await page.evaluate(()=>window['__readInputSession']());
+ assert.equal(pagehideSaved?.form.tripBudget,'1375.42',label+' real pagehide flushes the pending ordinary form edit');
+ assert.equal(pagehideSaved.energy.hasInitial,false);assert.equal(pagehideSaved.routePoints,0,'Pagehide preserves the edited draft without reviving invalidated road authority');
+ pass(label+' ordinary form autosave and real pagehide retain recoverable trip work',{ordinarySaved,pagehideSaved});
  await context.close();activePage=null;activeContext=null;await fixture.close();activeFixture=null;
- return {label,geometryPoints:geometryPoints||2,...probe};
+ return {label,geometryPoints:geometryPoints||2,...probe,pagehideSaved};
 }
 
 const scenarios=[];
