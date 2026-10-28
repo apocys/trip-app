@@ -60,6 +60,8 @@ export async function showTripCustomization(page,{origin,destination}){
    await page.fill(`#location-${which}`,point.label);
    await page.click(`[data-lookup-point="${which}"]`);
    await page.locator(`#${which}-matches .location-match`).first().click();
+   // The real IGN adapter requires 100 ms between distinct address lookups.
+   if(which==='origin')await page.waitForTimeout(125);
   }
   await page.click('.plan-submit');
   await page.waitForFunction(()=>document.body.dataset.routeReady==='true'&&document.body.dataset.tripStage==='choose');
