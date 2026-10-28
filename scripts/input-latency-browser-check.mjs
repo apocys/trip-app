@@ -10,7 +10,7 @@ import {showTripStage} from './browser-navigation.mjs';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright');
 const output=path.resolve(process.env.QA_OUTPUT_DIR??'work/qa-input-latency');
 await mkdir(output,{recursive:true});
-const files=['public/app.js','public/locations.mjs','public/map.mjs','public/motion.mjs','public/itinerary-comparison-ui.mjs','public/deferred-save.mjs','public/deferred-presentation.mjs','public/energy-plan-ui.mjs','public/trip-questions.mjs','public/trip-schedule-ui.mjs','public/trip-source-preparation-ui.mjs','public/trip-input-review-ui.mjs','public/traveller-profile-ui.mjs','public/departure-energy-ui.mjs','public/index.html','public/sw.js','public/shell-manifest.json','scripts/fixtures/trip-meal-preparation-e2e.mjs','scripts/input-latency-browser-check.mjs'];
+const files=['public/app.js','public/locations.mjs','public/map.mjs','public/motion.mjs','public/fuel-ui.mjs','public/navigation-stop-context.mjs','public/restaurant-search-ui.mjs','public/itinerary-comparison-ui.mjs','public/deferred-save.mjs','public/deferred-presentation.mjs','public/energy-plan-ui.mjs','public/trip-questions.mjs','public/trip-schedule-ui.mjs','public/trip-source-preparation-ui.mjs','public/trip-input-review-ui.mjs','public/traveller-profile-ui.mjs','public/departure-energy-ui.mjs','public/index.html','public/sw.js','public/shell-manifest.json','scripts/fixtures/trip-meal-preparation-e2e.mjs','scripts/input-latency-browser-check.mjs'];
 const hashes=async()=>Object.fromEntries(await Promise.all(files.map(async file=>[file,createHash('sha256').update(await readFile(file)).digest('hex')])));
 const sourceHashes=await hashes(),checks=[],metrics=[],errors=[],screenshots=[],releases=new Set();
 const budgetMs=100;
@@ -120,6 +120,7 @@ async function scenario({label,geometryPoints}){
  assert.equal(await sessionSaveCount(page),pendingVehicleSave+1,label+' prompt interaction must retain exactly one earlier legitimate pending trip save');
  assert.equal(earlierSave.routePoints,geometryPoints||2);
  const fuelWritesBefore=await sessionSaveCount(page);
+ await page.evaluate(()=>{window['__fuelEnergyControl']=document.querySelector('[data-energy-path="capacity"]');if(!window['__fuelEnergyControl'])throw Error('Mounted energy control required before fuel editing');});
  await page.selectOption('[data-departure-field="mode"]','fraction');await page.selectOption('[data-departure-field="mode"]','units');
  await page.locator('[data-departure-assumptions] > summary').click();await page.locator('[data-departure-assumptions] > summary').click();
  await page.locator('[data-departure-field="level"]').click();
@@ -128,6 +129,8 @@ async function scenario({label,geometryPoints}){
  await expand(page,'[data-departure-assumptions]');for(const [key,value]of Object.entries({capacity:'60',consumption:'6',reserve:'5'}))await page.fill(`[data-departure-field="${key}"]`,value);
  await page.keyboard.press('Tab');await page.waitForTimeout(2500);
  assert.equal(await sessionSaveCount(page),fuelWritesBefore,label+' unapplied prompt focus, mode, details, input and change must not schedule session persistence');
+ assert.equal(await page.evaluate(()=>document.querySelector('[data-energy-path="capacity"]')===window['__fuelEnergyControl']),true,label+' unchanged empty fuel presentation must not rebuild the downstream energy form');
+ pass(label+' empty fuel presentation preserves the mounted energy form through the idle tail',{idleWaitMs:2500});
  await page.click('[data-departure-apply]');const appliedSave=await sessionSavedAfter(page,fuelWritesBefore);
  assert.deepEqual(appliedSave.energy,{capacity:'60',consumption:'6',reserve:'5',hasInitial:false},label+' Apply persists reusable assumptions without the starting tank');
  pass(label+' local fuel edits preserve pending trip work and persist reusable assumptions only on Apply',{pendingBefore:pendingVehicleSave,pendingAfter:fuelWritesBefore,applied:appliedSave});

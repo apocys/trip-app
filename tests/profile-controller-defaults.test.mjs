@@ -4,6 +4,8 @@ import {createMealAgenda} from '../public/meal-agenda-ui.mjs';
 import {defaultMealPreferences} from '../public/meal-agenda.mjs';
 import {createTripSchedule} from '../public/trip-schedule-ui.mjs';
 import {createFuelSearch} from '../public/fuel-ui.mjs';
+import {createRestaurantSearch} from '../public/restaurant-search-ui.mjs';
+import {FUEL_SOURCE_URL} from '../public/fuel-search.mjs';
 import {declaredJourneyActivity} from '../public/energy-plan-ui.mjs';
 import {itineraryPlanForApply} from '../public/itinerary-comparison-ui.mjs';
 import {selectedItineraryFixture,SELECTED_ITINERARY_CLOCK} from './fixtures/selected-itinerary-fixture.mjs';
@@ -25,6 +27,15 @@ async function environment(run){
  try{await run({dispose:fn=>cleanup.push(fn),get calls(){return calls;},set request(value){request=value;}});}finally{for(const dispose of cleanup)dispose();for(const [name,descriptor]of saved){if(descriptor)Object.defineProperty(globalThis,name,descriptor);else delete globalThis[name];}}
 }
 const customPreferences=()=>({version:1,minimumMinutes:45,lunch:{mode:'packed',start:'11:30',end:'13:30'},dinner:{mode:'skip',start:'18:00',end:'20:00'}});
+
+test('empty restaurant selection skips source context before and after revocation',async()=>environment(async env=>{
+ const reads={snapshot:0,food:0},ui=createRestaurantSearch({container:new Node(),getLanguage:()=> 'en',getSnapshot:()=>{reads.snapshot++;return null;},getFoodPreferences:()=>{reads.food++;return [];}});
+ env.dispose(()=>ui.destroy());
+ assert.equal(ui.getSelection(),null);assert.deepEqual(reads,{snapshot:0,food:0},'No captured restaurant result needs a source context');
+ ui.revokeContext();
+ assert.equal(ui.getSelection(),null);assert.deepEqual(reads,{snapshot:0,food:0},'Revocation leaves an empty selection without reading the road or profile');
+ assert.equal(env.calls,0);
+}));
 
 test('meal profile preferences validate atomically, detach values and rebuild mounted controls without requests',async()=>environment(async env=>{
  const container=new Node();let changes=0;const ui=createMealAgenda({container,getLanguage:()=> 'en',onPreferencesChange:()=>changes++});
@@ -48,10 +59,10 @@ test('schedule meal defaults revoke retained clocks while preserving trip date, 
  preferences.lunch.start='10:00';assert.equal(ui.getMealPreferences().lunch.start,'11:30');assert.equal(env.calls,0);ui.destroy();
 }));
 
-function fuelFixture(){
- const container=new Node(),controls=new Node(),button=new Button(),publications=[];let current={vehicle:'petrol',sample:false,destination:{label:'TEST ONLY destination',coordinates:[2,48]},stops:[]};
- const ui=createFuelSearch({container,controls,button,t:key=>key,getLanguage:()=> 'en',getContext:()=>current,onAddBreak:()=>false,onFeedback:()=>{},onData:data=>publications.push(data)});
- return {ui,container,controls,button,publications,set vehicle(value){current={...current,vehicle:value};}};
+function fuelFixture(overrides={},onData=_data=>{}){
+ const container=new Node(),controls=new Node(),button=new Button(),publications=[],comparisons=[];let current={vehicle:'petrol',sample:false,destination:{label:'TEST ONLY destination',coordinates:[2,48]},stops:[],...overrides};
+ const ui=createFuelSearch({container,controls,button,t:key=>key,getLanguage:()=> 'en',getContext:()=>current,onAddBreak:()=>false,onFeedback:()=>{},onData:data=>{publications.push(data);onData(data);},onCompareStation:id=>{comparisons.push(id);return true;}});
+ return {ui,container,controls,button,publications,comparisons,set vehicle(value){current={...current,vehicle:value};},set snapshot(value){current={...current,snapshot:value};}};
 }
 test('fuel defaults only retain compatible grades, reject malformed values atomically and survive vehicle reset',async()=>environment(async env=>{
  const f=fuelFixture();assert.deepEqual(f.ui.getProfileDefaults(),{fuelGrade:'E10'});const before=f.controls.innerHTML,count=f.publications.length;
@@ -69,4 +80,45 @@ test('applying a fuel profile clears source data and prevents an older lookup fr
 test('settled reported source results clear on fuel profile apply without triggering a replacement query',async()=>environment(async env=>{
  const f=fuelFixture(),reply={status:'ready',stations:[],fetchedAt:new Date().toISOString()};env.request=async()=>({ok:true,json:async()=>reply});f.button.listeners.get('click')();await new Promise(done=>setImmediate(done));assert.equal(f.publications.at(-1),reply);
  f.ui.applyProfileDefaults({fuelGrade:'SP95'});assert.equal(f.publications.at(-1),null);assert.equal(env.calls,1);assert.equal(f.button.disabled,false);assert.match(f.controls.innerHTML,/<option value="SP95" selected>/);f.ui.cancel();
+}));
+
+const FUEL_CLOCK=Date.parse('2026-10-28T09:00:00Z');
+function fuelRoad(){return {historical:false,selectedRouteId:'test-only-road',result:{status:'ready',dataMode:'provider-reference',providerMode:'configured',quoteToken:'r'.repeat(32),fetchedAt:new Date(FUEL_CLOCK).toISOString(),quoteExpiresAt:new Date(FUEL_CLOCK+600000).toISOString(),routes:[{id:'test-only-road',geometry:{type:'LineString',coordinates:[[2,48],[3,48]]}}]}};}
+function fuelEvidence({now=Date.now(),token='f',lifetime=5000}={}){
+ const stamp=new Date(now).toISOString(),station={id:'test-only-fuel',address:'TEST ONLY fuel avenue',city:'TEST ONLY town',coordinates:{lon:2.5,lat:48},fuel:'E10',sourceUrl:FUEL_SOURCE_URL,priceMilliEurosPerLitre:1700,pricePerLitre:1.7,observedAt:stamp,fetchedAt:stamp,freshness:'reported-within-24h',stockStatus:'unknown'};
+ return {status:'ready',searchMode:'corridor',scope:'sampled-road-areas',coverageComplete:false,reportedPricesOnly:true,sourceUrl:FUEL_SOURCE_URL,routeId:'test-only-road',fuel:'E10',fuelToken:token.repeat(32),fuelExpiresAt:new Date(now+lifetime).toISOString(),fetchedAt:stamp,eligibleStationIds:[station.id],stations:[station]};
+}
+function acceptFuel(f,data){const accept=f.ui.prepareResultAcceptance(data);assert.equal(typeof accept,'function','A bounded fresh private fuel source remains acceptable');accept();return f.publications.at(-1);}
+function fuelSelect(f,id,value){f.controls.listeners.get('change')({target:Object.assign(new Select({},value),{id})});}
+function compareFuel(f){f.container.listeners.get('click')({target:new Button({'data-fuel-compare':'0'})});}
+
+test('empty fuel presentation publishes initial absence once and suppresses duplicate refresh, cancel and revoke cascades',async()=>environment(async env=>{
+ const f=fuelFixture();assert.deepEqual(f.publications,[null],'Initial absence must still reach downstream controllers exactly once');
+ for(const action of [()=>f.ui.refreshContext(),()=>f.ui.refreshContext(),()=>f.ui.cancel(),()=>{f.ui.revokeContext();f.ui.refreshContext();},()=>f.ui.cancel()]){action();assert.deepEqual(f.publications,[null]);}
+ assert.equal(env.calls,0);assert.equal(f.button.disabled,false);f.ui.cancel();
+}));
+
+test('fresh accepted fuel data still republishes the same object on every explicit context refresh',async t=>environment(async env=>{
+ t.mock.timers.enable({apis:['Date','setTimeout'],now:FUEL_CLOCK});const f=fuelFixture({snapshot:fuelRoad()}),reply=fuelEvidence(),published=acceptFuel(f,reply);
+ assert.deepEqual(published,reply);assert.notEqual(published,reply,'Accepted source ownership stays detached');
+ const before=f.publications.length;f.ui.refreshContext();f.ui.refreshContext();assert.equal(f.publications.length,before+2);assert.ok(f.publications.slice(before).every(value=>value===published));compareFuel(f);assert.deepEqual(f.comparisons,['test-only-fuel']);assert.equal(env.calls,0);f.ui.cancel();
+}));
+
+test('reentrant fresh acceptance during withdrawal cannot suppress the later source withdrawal',async t=>environment(async env=>{
+ t.mock.timers.enable({apis:['Date','setTimeout'],now:FUEL_CLOCK});let reenter=false,accepted=0;const replacement=fuelEvidence({token:'g'});
+ const f=fuelFixture({snapshot:fuelRoad()},data=>{if(data===null&&reenter){reenter=false;accepted++;acceptFuel(f,replacement);}});acceptFuel(f,fuelEvidence());
+ reenter=true;f.ui.cancel();assert.equal(accepted,1,'The downstream callback accepts fresh evidence exactly once');assert.equal(f.publications.at(-1).fuelToken,replacement.fuelToken);compareFuel(f);assert.deepEqual(f.comparisons,['test-only-fuel']);const before=f.publications.length;
+ f.ui.cancel();assert.deepEqual(f.publications.slice(before),[null],'The nested fresh publication must not be overwritten by the outer withdrawal flag');compareFuel(f);assert.equal(f.comparisons.length,1);f.ui.refreshContext();assert.equal(f.publications.length,before+1);assert.equal(env.calls,0);
+}));
+
+for(const cause of ['cancel','route','grade','expiry'])test(`fuel ${cause} publishes the first source withdrawal once while a later fresh result and station action remain available`,async t=>environment(async env=>{
+ t.mock.timers.enable({apis:['Date','setTimeout'],now:FUEL_CLOCK});const road=fuelRoad(),f=fuelFixture({snapshot:road});acceptFuel(f,fuelEvidence());compareFuel(f);assert.deepEqual(f.comparisons,['test-only-fuel']);const before=f.publications.length;
+ if(cause==='cancel')f.ui.cancel();
+ if(cause==='route'){f.snapshot={...road,selectedRouteId:'changed-road',result:{...road.result,routes:[{id:'changed-road'}]}};f.ui.refreshContext();}
+ if(cause==='grade')fuelSelect(f,'fuel-grade','SP95');
+ if(cause==='expiry')t.mock.timers.tick(5001);
+ assert.deepEqual(f.publications.slice(before),[null],'The first withdrawal must propagate exactly once');compareFuel(f);assert.equal(f.comparisons.length,1,'A stale station action cannot survive withdrawal');
+ f.ui.refreshContext();f.ui.cancel();assert.equal(f.publications.length,before+1,'Repeated absence must not rerender downstream controllers');
+ if(cause==='route')f.snapshot=road;if(cause==='grade')fuelSelect(f,'fuel-grade','E10');f.ui.refreshContext();const after=f.publications.length;
+ const reply=fuelEvidence({token:'g'}),fresh=acceptFuel(f,reply);assert.deepEqual(fresh,reply);assert.ok(f.publications.length>after,'New source evidence must publish after withdrawal');compareFuel(f);assert.equal(f.comparisons.length,2);assert.equal(env.calls,0);f.ui.cancel();
 }));

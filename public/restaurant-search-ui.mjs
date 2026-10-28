@@ -14,7 +14,7 @@ export function createRestaurantSearch({container,getLanguage,getSnapshot,getFoo
  const current=()=>restaurantSearchContext(getSnapshot(),{at,index,radiusMeters,foodPreferences:getFoodPreferences(),online:globalThis.navigator?.onLine!==false});
  let discoveryClearPending=false;
  function clear(message='',notify=true){generation++;controller?.abort();controller=null;result=null;captured=null;status=message;selectedId='';clearTimeout(expiryTimer);if(notify)onDiscoveries([]);}
- function valid(){const next=current();return next&&captured&&next.identity===captured.identity&&restaurantSearchReplyValid(result,next);}
+ function valid(){if(!captured||!result)return false;const next=current();return next&&next.identity===captured.identity&&restaurantSearchReplyValid(result,next);}
  function publish(){onDiscoveries(valid()?result.candidates.map(item=>({id:`food:${item.id}`,kind:'food',label:item.name,coordinates:item.coordinates,badge:''})):[]);}
  const targetKey=()=>at==='waypoint'?`waypoint:${index}`:at;
  function targets(){const snapshot=getSnapshot();return [{key:'origin',label:t('origin')+' · '+humanPlaceLabel(snapshot?.origin?.label,t('origin'))},...(snapshot?.stops??[]).map((stop,i)=>({key:`waypoint:${i}`,label:`${i+1} · ${humanPlaceLabel(stop.point.label,t('point'))}`})),{key:'destination',label:t('destination')+' · '+humanPlaceLabel(snapshot?.destination?.label,t('destination'))}];}

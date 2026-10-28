@@ -15,7 +15,7 @@ export function projectNavigationStopContext(journey,timelineInput){
   if(!timelineInput)return context;
   try{
    // Reject detached context even when its stop ID happens to match this journey.
-   if(timelineInput.departureDate!==departureDate||navigationJourneyIdentity({...timelineInput.snapshot,stops:timelineInput.stops},timelineInput.departureDate)!==expected.itineraryKey||timelineInput.snapshot?.selectedRouteId!==snapshot.selectedRouteId||JSON.stringify(timelineInput.snapshot?.result)!==JSON.stringify(snapshot.result)||timelineInput.origin&&pointKey(timelineInput.origin)!==pointKey(snapshot.origin)||timelineInput.destination&&pointKey(timelineInput.destination)!==pointKey(snapshot.destination))return context;
+   if(timelineInput.departureDate!==departureDate||navigationJourneyIdentity({...timelineInput.snapshot,stops:timelineInput.stops},timelineInput.departureDate)!==expected.itineraryKey||timelineInput.snapshot?.selectedRouteId!==snapshot.selectedRouteId||timelineInput.snapshot?.result!==snapshot.result&&JSON.stringify(timelineInput.snapshot?.result)!==JSON.stringify(snapshot.result)||timelineInput.origin&&pointKey(timelineInput.origin)!==pointKey(snapshot.origin)||timelineInput.destination&&pointKey(timelineInput.destination)!==pointKey(snapshot.destination))return context;
    const timeline=projectTripTimeline({...timelineInput,snapshot,departureDate}),row=timeline.days.flatMap(day=>day.rows).find(row=>expected.stopId?row.type==='stop'&&row.stopId===expected.stopId:row.type==='destination');
    if(timeline.source==='estimated'&&row?.instant){context.arrivalInstant=row.instant;context.timeZone=timeline.timeZone;context.expiresAt=timeline.expiresAt;}
   }catch{/* Unknown timing keeps useful, strictly validated public stop context. */}

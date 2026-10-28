@@ -9,7 +9,7 @@ const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 
 /** Explicit, cancellable reported-price lookup; no automatic paid routing or cost adoption. */
 export function createFuelSearch({container,controls,button,t,getLanguage,getContext,onAddBreak,onFeedback,onCompareStation=id=>false,onResults=items=>{},onData=data=>{},onSearch=()=>{},onShowMap=id=>{}}) {
-  let contextKey='',selected='destination',grade='E10',vehicle='',data=null,status='',controller=null,generation=0,searchLabel='',expiryTimer=null,evidenceTimer=null;
+  let contextKey='',selected='destination',grade='E10',vehicle='',data=null,status='',controller=null,generation=0,searchLabel='',expiryTimer=null,evidenceTimer=null,publishedEmpty=false;
   const stamp=value=>{const date=new Date(value);return value&&Number.isFinite(date.getTime())?new Intl.DateTimeFormat(getLanguage()==='fr'?'fr-FR':'en-GB',{dateStyle:'short',timeStyle:'short'}).format(date):t('unknown');};
   const number=value=>new Intl.NumberFormat(getLanguage()==='fr'?'fr-FR':'en-GB',{maximumFractionDigits:0}).format(value);
   const context=()=>{const current=getContext();return {...current,points:fuelSearchPoints(current),road:!current.sample?fuelCorridorRequest(current.snapshot,grade):null};};
@@ -30,7 +30,10 @@ export function createFuelSearch({container,controls,button,t,getLanguage,getCon
   function renderResults(){
     releaseMilo(container);
     const current=context(),markers=data&&!controller?fuelDiscoveryMarkers(data.stations,{grade,sample:current.sample,language:getLanguage(),status:data.status}):[];
-    onResults(markers);onData(data&&!controller&&!current.sample?data:null);
+    onResults(markers);
+    // Keep first withdrawal and every result; repeated absence adds no source data.
+    const result=data&&!controller&&!current.sample?data:null;
+    if(result!==null||!publishedEmpty){publishedEmpty=result===null;onData(result);}
     button.disabled=Boolean(controller)||current.vehicle==='ev'||(!current.sample&&(selected==='corridor'?!current.road:!current.points.length));
     button.setAttribute('aria-busy',String(Boolean(controller)));
     if(current.vehicle==='ev'){container.innerHTML=`<p class="field-note">${escape(t('fuelNoEv'))}</p>`;return;}

@@ -17,6 +17,21 @@ test('canonical next stop publishes declared estimated arrival and independent p
  const input=fixture(),before=structuredClone(input),model=projectNavigationStopContext(journey(input),input);
  assert.equal(model.label,'TEST ONLY lunch address');assert.equal(model.stopId,'lunch');assert.equal(model.arrivalInstant,'2026-10-06T10:00:00.000Z');assert.equal(model.timeZone,'Europe/Paris');assert.equal(model.expiresAt,now+60000);assert.equal(model.phone,'+33123456789');assert.equal(model.sourceUrl,null);assert.equal(model.stay,null);assert.deepEqual(input,before);assert.doesNotMatch(JSON.stringify(model),/quoteToken|coordinates|costCents|booking|availability/);
 });
+test('canonical shared road result qualifies its clock without serializing the result for context equality',t=>{
+ const input=fixture(),current=journey(input),stringify=JSON.stringify;let serializations=0;
+ t.mock.method(JSON,'stringify',function(value,...args){if(value===input.snapshot.result)serializations++;return Reflect.apply(stringify,this,[value,...args]);});
+ const model=projectNavigationStopContext(current,input);assert.equal(model.arrivalInstant,'2026-10-06T10:00:00.000Z');assert.equal(model.expiresAt,now+60000);assert.equal(serializations,0,'The identical canonical result needs no full-result equality serialization');
+});
+test('detached equal road evidence still qualifies the same planned clock',()=>{
+ const input=fixture(),current=journey(input),detached=structuredClone(input);assert.notEqual(detached.snapshot.result,input.snapshot.result);
+ const model=projectNavigationStopContext(current,detached);assert.equal(model.arrivalInstant,'2026-10-06T10:00:00.000Z');assert.equal(model.timeZone,'Europe/Paris');assert.equal(model.expiresAt,now+60000);
+});
+test('same-ticket detached geometry or provider provenance changes cannot borrow the canonical clock',()=>{
+ const input=fixture();Object.assign(input.snapshot.result,{source:{name:'TEST ONLY routing provider',url:'https://example.test/reference'}});Object.assign(input.snapshot.result.routes[0],{geometry:{type:'LineString',coordinates:[[2,48],[3,48],[4,48],[5,48],[6,48]]}});const current=journey(input);
+ for(const [label,mutate]of [['geometry',value=>value.routes[0].geometry.coordinates[1][0]+=.01],['provenance',value=>value.source.url='https://example.test/changed-provider']]){
+  const detached=structuredClone(input);mutate(detached.snapshot.result);assert.equal(detached.snapshot.result.quoteToken,input.snapshot.result.quoteToken);const model=projectNavigationStopContext(current,detached);assert.equal(model.arrivalInstant,null,label);assert.equal(model.expiresAt,null,label);assert.equal(model.phone,'+33123456789',label);
+ }
+});
 test('next-day resume and destination keep planned chronology rather than rebasing to reached time',()=>{
  const input=fixture(),hotel=projectNavigationStopContext(journey(input,1),input),charge=projectNavigationStopContext(journey(input,2),input),end=projectNavigationStopContext(journey(input,3),input);
  assert.deepEqual(hotel.stay,{checkin:'2026-10-06',checkout:'2026-10-08',nights:2,reservation:'confirmed'});assert.equal(hotel.phone,null);assert.equal(hotel.sourceUrl,'https://example.test/hotel');assert.equal(charge.arrivalInstant,'2026-10-08T07:00:00.000Z');assert.equal(end.stopId,null);assert.equal(end.label,'TEST ONLY final address');assert.equal(end.arrivalInstant,'2026-10-08T08:00:00.000Z');assert.equal(end.phone,null);assert.equal(end.sourceUrl,null);assert.equal(projectNavigationStopContext(journey(input,4),input),null);
