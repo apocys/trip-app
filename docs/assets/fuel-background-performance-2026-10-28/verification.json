@@ -1,0 +1,840 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-28",
+  "status": "scoped-stress-native-fuel-windows-and-strict-gate-pass-physical-candidate-open",
+  "scope": "Three presentation/context reductions on a TEST ONLY dense20000-point provider fixture. Not authentic provider, physical-phone, Maps/fold, all-idle or production acceptance.",
+  "candidate": {
+    "commit": "aed7796caba84a16328e5a8ba35e56453c8ee755",
+    "sourceHashes": {
+      "app.js": "a542b3a19687e60ad87c84b26905d6639ae65309f050e073ebf6a27b1c530510",
+      "fuel-ui.mjs": "867db0ad047cba85174ab79b3961fc3680ed08b5bb21fb177986e97839c67b29",
+      "navigation-stop-context.mjs": "e4d34a328d6008e852fe5ff88c2d81d079137ab6c88600f936b425b4bbda482c",
+      "restaurant-search-ui.mjs": "80a17f67164be3d77a4a9ba9cc884946a2ee86c85d5e44ab23460f0053cb2be1",
+      "motion.mjs": "8b9a8a000c48aa337a3dc1a415faa681c4f9367a60470749103a33a2afd4af35",
+      "sw.js": "0171663123ac579325768fbaf73653e0d071fd3533106129ccb4b988fe28e0be",
+      "shell-manifest.json": "7550b0964e86698458589b3c5cdfec519bed9c162a683a2db40cc2f97a89ad39"
+    },
+    "browserHelperCommit": "c22d162",
+    "gateCommit": "c22d16217de89f21767a580810459316d23fcd1a"
+  },
+  "change": {
+    "nullOnlyFuelPublicationDedup": true,
+    "dedupStateRecordedBeforeCallbacks": true,
+    "nonNullResultsNormallyPublished": true,
+    "navigationSameResultReferenceShortcut": true,
+    "distinctResultDeepComparisonPreserved": true,
+    "restaurantMissingResultEarlyOut": true,
+    "sourceWithdrawalExpiryContextAndActionChecksPreserved": true,
+    "newDependencies": false,
+    "navigationShortcutComparesSameCanonicalJsonReference": true,
+    "objectFreezeMechanismAddedOrVerified": false
+  },
+  "historicalPriorReport": {
+    "file": "FUEL-INPUT-PERFORMANCE-2026-10-28.md",
+    "sha256": "8e43a18f07a353528587edc91cbaf4c1dbe3b8157b3dffa62b47d418c5a67074",
+    "unchanged": true,
+    "retainedStressTaskMs": 51,
+    "historicalPhoneFourLongTaskCausesProven": false
+  },
+  "redRegressions": [
+    {
+      "receiptId": "profile-controller-defaults.log",
+      "receiptSha256": "fae98bcfc7195a278a8172da5634dcac53f451f3ad01dcc902e72cb7e180e01e",
+      "status": "preserved-failure",
+      "purpose": "Initial empty publication, duplicate null refresh and source withdrawal behavior"
+    },
+    {
+      "receiptId": "reentrant.log",
+      "receiptSha256": "b30dddd004ae5e0a7a7b59d237ba9cfdf1c6ac20642006cfbfddb85dec341200",
+      "status": "preserved-failure",
+      "purpose": "Reentrant fresh acceptance does not suppress a later withdrawal"
+    },
+    {
+      "receiptId": "navigation-context.log",
+      "receiptSha256": "ba884cc4b75b5e235f8ade51e9a2c67c5f9a52b71fff1d74c8d0b84c8fecab00",
+      "status": "preserved-failure",
+      "purpose": "Shared canonical result skips result serialization"
+    },
+    {
+      "receiptId": "restaurant-empty.log",
+      "receiptSha256": "fb6da459710e3622f20ce6c90cd10dee7e0d61e04d7cc70c3c9b4f40e3c4e1ac",
+      "status": "preserved-failure",
+      "purpose": "Empty/revoked restaurant selection skips unnecessary validity context"
+    },
+    {
+      "receiptId": "input-latency-failure.json",
+      "receiptSha256": "fc3f7d057c096defcaf8b4e1b39328d3711179d12b457372ae26715095d89ab6",
+      "status": "preserved-failure",
+      "purpose": "Dense empty-fuel presentation does not rebuild downstream energy form"
+    }
+  ],
+  "firstCandidate": {
+    "status": "fail",
+    "diagnosticReceiptSha256": "b063eefdb28757b68be23b2193d2d08b8c379984230276ba731e0ea790e078c0",
+    "summary": {
+      "windows": 4,
+      "inputs": 14,
+      "sessionWrites": 0,
+      "longTasks": 2,
+      "maxInputToFrameMs": 16.5
+    },
+    "cpuAttributionReceiptSha256": "b734b45df73e12bf810b2f5cc0a2be14934b4fa8f0d94f303686b1c52f31738e",
+    "retainedLongTaskDurationsMs": [
+      50,
+      50
+    ],
+    "finding": "Existing profiles associate the two tasks with canonical-result serialization during navigation projection and redundant restaurant validity context.",
+    "clockAlignment": "Inferred from sampled input handlers; not an explicit shared-clock marker.",
+    "inferredOffsetSpreadMs": 0.227,
+    "samplingAndProfilerInflationRemainUncertain": true,
+    "acceptedAsFinalGreen": false
+  },
+  "finalControlledDiagnostic": {
+    "status": "pass",
+    "receiptSha256": "ecfa42c4f84895c98139cf1f0c1d7425fd0385082bba415ace4e442a7c59c5f9",
+    "scope": "Diagnostic desktop Chromium, 6x CPU, TEST ONLY 20000-point road; not physical or native acceptance",
+    "sourceHashes": {
+      "app.js": "a542b3a19687e60ad87c84b26905d6639ae65309f050e073ebf6a27b1c530510",
+      "fuel-ui.mjs": "867db0ad047cba85174ab79b3961fc3680ed08b5bb21fb177986e97839c67b29",
+      "navigation-stop-context.mjs": "e4d34a328d6008e852fe5ff88c2d81d079137ab6c88600f936b425b4bbda482c",
+      "restaurant-search-ui.mjs": "80a17f67164be3d77a4a9ba9cc884946a2ee86c85d5e44ab23460f0053cb2be1",
+      "motion.mjs": "8b9a8a000c48aa337a3dc1a415faa681c4f9367a60470749103a33a2afd4af35",
+      "sw.js": "0171663123ac579325768fbaf73653e0d071fd3533106129ccb4b988fe28e0be",
+      "shell-manifest.json": "7550b0964e86698458589b3c5cdfec519bed9c162a683a2db40cc2f97a89ad39"
+    },
+    "configuration": {
+      "cpuThrottleRate": 6,
+      "geometryPoints": 20000,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "postSequenceIdleMs": 1200,
+      "latencyThresholdMs": 100,
+      "allowedLongTasks": 0
+    },
+    "summary": {
+      "windows": 4,
+      "inputs": 14,
+      "sessionWrites": 0,
+      "longTasks": 0,
+      "maxInputToFrameMs": 17.700000047683716
+    },
+    "windows": [
+      {
+        "name": "level-0",
+        "inputs": 4,
+        "maxInputToNextFrameMs": 17.100000023841858,
+        "sessionWrites": 0,
+        "reportedLongTasks": 0,
+        "exactFrameValues": true,
+        "allInputsTrusted": true
+      },
+      {
+        "name": "level-1",
+        "inputs": 4,
+        "maxInputToNextFrameMs": 17,
+        "sessionWrites": 0,
+        "reportedLongTasks": 0,
+        "exactFrameValues": true,
+        "allInputsTrusted": true
+      },
+      {
+        "name": "consumption-2",
+        "inputs": 3,
+        "maxInputToNextFrameMs": 17.700000047683716,
+        "sessionWrites": 0,
+        "reportedLongTasks": 0,
+        "exactFrameValues": true,
+        "allInputsTrusted": true
+      },
+      {
+        "name": "reserve-3",
+        "inputs": 3,
+        "maxInputToNextFrameMs": 15.199999988079071,
+        "sessionWrites": 0,
+        "reportedLongTasks": 0,
+        "exactFrameValues": true,
+        "allInputsTrusted": true
+      }
+    ],
+    "scopeLimit": "Declared6x desktop stress windows, including1200ms tail; not physical or native acceptance."
+  },
+  "focusedTests": {
+    "status": "pass",
+    "tests": 88,
+    "failures": 0,
+    "skips": 0,
+    "receiptSha256": "6125dde08d66cea47ff231484841feeca75b9f6181595282de596b003712ecac"
+  },
+  "intermediateBrowserGreen": {
+    "status": "pass",
+    "receiptSha256": "d2eb594f167b24736f92f751f1d6a734adb583b97f8357fefa2b9f7c47571cf1",
+    "groups": 15,
+    "fieldFamilies": 20,
+    "samples": 162,
+    "maxInputToNextFrameMs": 34.5,
+    "finalCandidate": false,
+    "reason": "Predates final navigation and restaurant reductions; not final strict-gate input matrix."
+  },
+  "strictGateLineage": {
+    "priorAttempt": {
+      "status": "fail",
+      "receiptSha256": "555d983b0a0a78dd6ad02e2f300cd5cc048dc31600bd94fa9ed80a3850ffab6e",
+      "sourceRevision": "aed7796caba84a16328e5a8ba35e56453c8ee755",
+      "sourceDirty": false,
+      "nodeTests": {
+        "tests": 3242,
+        "pass": 3242,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "passedBrowserSuites": 10,
+      "passedBrowserGroups": 181,
+      "failureStage": "Timeline setup received an actual IGN provider-busy response.",
+      "timedOut": false,
+      "preserved": true
+    },
+    "adapterSpacingProof": {
+      "status": "pass",
+      "receiptSha256": "321d227459338ca5e2a69dc308d91d56bda652dd65ce853d2b8474a074b7fa16",
+      "scope": "Actual adapter pacing with synthetic upstream, no browser and no network. The prior browser failed with a provider-busy message; exact prior request timestamps were not recorded.",
+      "calls": [
+        {
+          "offsetMs": 0,
+          "status": "ready",
+          "retryAfterMs": null,
+          "fromCache": false
+        },
+        {
+          "offsetMs": 0,
+          "status": "busy",
+          "retryAfterMs": 100,
+          "fromCache": false
+        },
+        {
+          "offsetMs": 99,
+          "status": "busy",
+          "retryAfterMs": 100,
+          "fromCache": false
+        },
+        {
+          "offsetMs": 125,
+          "status": "ready",
+          "retryAfterMs": null,
+          "fromCache": false
+        }
+      ],
+      "upstreamStubInvocationsAtMs": [
+        0,
+        125
+      ],
+      "realNetworkRequests": 0,
+      "priorExactRequestIntervalRecorded": false
+    },
+    "helperCorrection": {
+      "commit": "c22d162",
+      "selectionSpacingMs": 125,
+      "runtimeCodeChanged": false,
+      "timeoutsChanged": false,
+      "retriesAdded": false,
+      "assertionsChanged": false,
+      "performanceLimitsChanged": false
+    },
+    "isolatedTimelineGreen": {
+      "status": "passed",
+      "groups": 15,
+      "receiptSha256": "eef2f8df3e1a40f5d289f72daf908cbcb3460d0ee882b37ce399e2dfc36ace67",
+      "successfulRuns": 1,
+      "fullGateAcceptance": false
+    }
+  },
+  "strictFullReleaseGate": {
+    "status": "pass",
+    "receiptId": "full-Mt6zUC/release-verification.json",
+    "receiptSha256": "fde9769e30b7c49d7aa1e439124d74e8c7a4f2c99eda094a10cc63ea5001e42e",
+    "sourceRevision": "c22d16217de89f21767a580810459316d23fcd1a",
+    "sourceDirty": false,
+    "runtimeCommit": "aed7796caba84a16328e5a8ba35e56453c8ee755",
+    "requiredSuites": 47,
+    "passedSuites": 47,
+    "browserGroups": 611,
+    "nodeTests": {
+      "tests": 3242,
+      "pass": 3242,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "successfulCommands": 51,
+    "totalCommands": 51,
+    "finishedAt": "2026-10-28T20:15:07.923Z",
+    "automatedGatePassed": true,
+    "coreContractsPassed": true,
+    "typecheck": "pass",
+    "buildSourceServedMatch": true,
+    "intentionalReadingWaitsMs": [
+      180017,
+      300022
+    ],
+    "terminalPassClaimed": true,
+    "inputMatrix": {
+      "receiptSha256": "b5a894ec1736ca61deffa5d5e6864e4ad6e543dc4e3d1237a01031d9290380ac",
+      "status": "pass",
+      "groups": 15,
+      "fieldFamilies": 20,
+      "samples": 162,
+      "medianInputToFrameMs": 8.199999988079071,
+      "p95InputToFrameMs": 13.400000035762787,
+      "maxInputToFrameMs": 42.10000002384186,
+      "latencyBudgetMs": 100,
+      "violations": [],
+      "errors": [],
+      "scope": "TEST ONLY real served input controllers and held energy assessment with synthetic suppliers. Existing release suites cover reviewed Apply and late-source authority. event-to-next-rAF is not measured paint, emulator IME, physical device or authentic provider acceptance.",
+      "wholeScenarioLongTaskTelemetry": [
+        {
+          "scenario": "dense",
+          "recordedLongTasks": 6,
+          "maxDurationMs": 438,
+          "scope": "Complete browser scenario including setup, route and Apply; separate from isolated fuel-input windows."
+        },
+        {
+          "scenario": "ordinary",
+          "recordedLongTasks": 2,
+          "maxDurationMs": 58,
+          "scope": "Complete browser scenario including setup, route and Apply; separate from isolated fuel-input windows."
+        }
+      ],
+      "wholeScenarioZeroLongTasks": false,
+      "mountedFormIdleTailChecks": [
+        {
+          "name": "dense empty fuel presentation preserves the mounted energy form through the idle tail",
+          "status": "pass",
+          "waitMs": 2500
+        },
+        {
+          "name": "ordinary empty fuel presentation preserves the mounted energy form through the idle tail",
+          "status": "pass",
+          "waitMs": 2500
+        }
+      ],
+      "allIdleZeroLongTasksClaimed": false
+    },
+    "manualGates": [
+      {
+        "id": "authentic-trip",
+        "roadmap": [
+          "R05",
+          "R07",
+          "R08",
+          "R09",
+          "R10",
+          "R11"
+        ],
+        "requirement": "Licensed authentic meal, stay, energy and toll evidence for a complete reviewed itinerary, including contact fallback and missing/expired rates.",
+        "status": "not-accepted"
+      },
+      {
+        "id": "signed-phones",
+        "roadmap": [
+          "R16",
+          "R17",
+          "R18"
+        ],
+        "requirement": "Exact signed Android/iOS artifact and HTTPS origin: physical GPS/consent, notifications, fold/IME/lifecycle, offline scope and receiving-map destination/order/return.",
+        "status": "not-accepted"
+      },
+      {
+        "id": "operations",
+        "roadmap": [
+          "R19",
+          "R20",
+          "R21",
+          "R22"
+        ],
+        "requirement": "Approved hosting, TLS, privacy, measured budgets/load, provider outage, restore and rollback acceptance.",
+        "status": "not-accepted"
+      },
+      {
+        "id": "traveller",
+        "roadmap": [
+          "R02",
+          "R03",
+          "R24",
+          "R25"
+        ],
+        "requirement": "Uncoached supported-trip completion, correct understanding of price/booking uncertainty, accessibility and visual rights.",
+        "status": "not-accepted"
+      }
+    ],
+    "fullProductReady": false,
+    "productionReady": false,
+    "productionDeployed": false
+  },
+  "nativeFuelWindows": {
+    "status": "PASS",
+    "receiptId": "emulator-fuel-summary.json",
+    "receiptSha256": "b4771d80b2a45794c123708548c48bde25cb1621ab2b5a2b9331931d878a7941",
+    "observedAt": "2026-10-28T20:19:10.728Z",
+    "artifact": {
+      "sha256": "fc05fbe82509666334a6fd4c28b066a9c676e930b66fcc489c42ae2f7a5e2895",
+      "debuggable": true,
+      "versionCode": 20261031,
+      "versionName": "0.3.0-beta.7-qa",
+      "scope": "Emulator-only isolated synthetic fixture; no physical phone packaging or actions"
+    },
+    "buildReceiptSha256": "cfb76530897fec970ccff3734a2f2af396ca36934a8dddc2e46ddfd63100ba53",
+    "androidApi": 35,
+    "screenPixels": {
+      "width": 720,
+      "height": 1600
+    },
+    "densityDpi": 280,
+    "keyboardVisibleCssViewport": {
+      "width": 412,
+      "height": 550
+    },
+    "inputMethodPackage": "com.google.android.inputmethod.latin",
+    "nativeKeyTaps": true,
+    "metric": "input-event timestamp to next requestAnimationFrame, including observed event dispatch delay",
+    "events": 18,
+    "medianMs": 15.60000000000582,
+    "p95Ms": 76.10000000000582,
+    "maxMs": 76.10000000000582,
+    "latencyBudgetMs": 100,
+    "maxInputToFollowingFrameMs": 83.20000000001164,
+    "maxEventDispatchDelayMs": 12.800000000017462,
+    "requiredWindows": 5,
+    "passedWindows": 5,
+    "reportedLongTasks": 0,
+    "postSequenceIdleMs": 1200,
+    "windows": [
+      {
+        "name": "Starting fuel, first",
+        "receiptId": "emulator-level-1.json",
+        "receiptSha256": "2b5a8a3c52d369bef5f75011cd24abd8c7a1bbee8e66c60e640e7fe15f8d135a",
+        "status": "PASS",
+        "observedAt": "2026-10-28T20:18:30.383Z",
+        "events": 4,
+        "expectedValue": "20.0",
+        "medianMs": 29.04999999998836,
+        "p95Ms": 76.10000000000582,
+        "maxMs": 76.10000000000582,
+        "inputToFrameSamplesMs": [
+          26.199999999982538,
+          76.10000000000582,
+          31.89999999999418,
+          12.5
+        ],
+        "observationWindowMs": 3258.600000000006,
+        "observationConfiguration": {
+          "settleBeforeMs": 1200,
+          "postSequenceIdleMs": 1200,
+          "minimumResumedGapMs": 750,
+          "maxInputToFrameMs": 100,
+          "allowedLongTasks": 0
+        },
+        "observerSupported": true,
+        "reportedLongTasks": 0,
+        "gboardShownBeforeAndAfter": true,
+        "selectionReplacementObserved": true,
+        "coverage": {
+          "expectedEvents": 4,
+          "actualEvents": 4,
+          "droppedEvents": 0,
+          "extraEvents": 0,
+          "firstReplacement": true,
+          "burst": true,
+          "resumedAfter750ms": true,
+          "exactlyOneEventPerTap": true
+        },
+        "actualResumedGapBeforeTapMs": [
+          1154.8448329999992
+        ],
+        "allSamplesTrustedAndExactAtNextFrame": true,
+        "originalNodeAndFocusRetained": true,
+        "appMotionShellHashesMatchBeforeAndAfter": true
+      },
+      {
+        "name": "Starting fuel, repeated",
+        "receiptId": "emulator-level-2.json",
+        "receiptSha256": "32d3b40f102cb63d1df5ec94ee40021a2c44ba1ef4d4bd9eb472bab2ea1cfd4d",
+        "status": "PASS",
+        "observedAt": "2026-10-28T20:18:41.515Z",
+        "events": 4,
+        "expectedValue": "20.0",
+        "medianMs": 17.15000000000873,
+        "p95Ms": 23.10000000000582,
+        "maxMs": 23.10000000000582,
+        "inputToFrameSamplesMs": [
+          22.60000000000582,
+          11.700000000011642,
+          23.10000000000582,
+          8.800000000017462
+        ],
+        "observationWindowMs": 2590.8000000000175,
+        "observationConfiguration": {
+          "settleBeforeMs": 1200,
+          "postSequenceIdleMs": 1200,
+          "minimumResumedGapMs": 750,
+          "maxInputToFrameMs": 100,
+          "allowedLongTasks": 0
+        },
+        "observerSupported": true,
+        "reportedLongTasks": 0,
+        "gboardShownBeforeAndAfter": true,
+        "selectionReplacementObserved": true,
+        "coverage": {
+          "expectedEvents": 4,
+          "actualEvents": 4,
+          "droppedEvents": 0,
+          "extraEvents": 0,
+          "firstReplacement": true,
+          "burst": true,
+          "resumedAfter750ms": true,
+          "exactlyOneEventPerTap": true
+        },
+        "actualResumedGapBeforeTapMs": [
+          818.7665419999976
+        ],
+        "allSamplesTrustedAndExactAtNextFrame": true,
+        "originalNodeAndFocusRetained": true,
+        "appMotionShellHashesMatchBeforeAndAfter": true
+      },
+      {
+        "name": "Consumption",
+        "receiptId": "emulator-consumption.json",
+        "receiptSha256": "c04a006b9c451c649512345874f8831f36d414d2a99979e225ff30245070a5d1",
+        "status": "PASS",
+        "observedAt": "2026-10-28T20:18:47.709Z",
+        "events": 3,
+        "expectedValue": "6.0",
+        "medianMs": 19.699999999982538,
+        "p95Ms": 30,
+        "maxMs": 30,
+        "inputToFrameSamplesMs": [
+          30,
+          19.699999999982538,
+          12.200000000011642
+        ],
+        "observationWindowMs": 2541.399999999994,
+        "observationConfiguration": {
+          "settleBeforeMs": 1200,
+          "postSequenceIdleMs": 1200,
+          "minimumResumedGapMs": 750,
+          "maxInputToFrameMs": 100,
+          "allowedLongTasks": 0
+        },
+        "observerSupported": true,
+        "reportedLongTasks": 0,
+        "gboardShownBeforeAndAfter": true,
+        "selectionReplacementObserved": true,
+        "coverage": {
+          "expectedEvents": 3,
+          "actualEvents": 3,
+          "droppedEvents": 0,
+          "extraEvents": 0,
+          "firstReplacement": true,
+          "burst": true,
+          "resumedAfter750ms": true,
+          "exactlyOneEventPerTap": true
+        },
+        "actualResumedGapBeforeTapMs": [
+          875.189875
+        ],
+        "allSamplesTrustedAndExactAtNextFrame": true,
+        "originalNodeAndFocusRetained": true,
+        "appMotionShellHashesMatchBeforeAndAfter": true
+      },
+      {
+        "name": "Reserve",
+        "receiptId": "emulator-reserve.json",
+        "receiptSha256": "61708631328acc4045433abde04f2886d8135142dd48d2d4369044ca680af25c",
+        "status": "PASS",
+        "observedAt": "2026-10-28T20:18:54.088Z",
+        "events": 3,
+        "expectedValue": "5.0",
+        "medianMs": 11.300000000017462,
+        "p95Ms": 17.300000000017462,
+        "maxMs": 17.300000000017462,
+        "inputToFrameSamplesMs": [
+          10.299999999988358,
+          11.300000000017462,
+          17.300000000017462
+        ],
+        "observationWindowMs": 2683.7000000000116,
+        "observationConfiguration": {
+          "settleBeforeMs": 1200,
+          "postSequenceIdleMs": 1200,
+          "minimumResumedGapMs": 750,
+          "maxInputToFrameMs": 100,
+          "allowedLongTasks": 0
+        },
+        "observerSupported": true,
+        "reportedLongTasks": 0,
+        "gboardShownBeforeAndAfter": true,
+        "selectionReplacementObserved": true,
+        "coverage": {
+          "expectedEvents": 3,
+          "actualEvents": 3,
+          "droppedEvents": 0,
+          "extraEvents": 0,
+          "firstReplacement": true,
+          "burst": true,
+          "resumedAfter750ms": true,
+          "exactlyOneEventPerTap": true
+        },
+        "actualResumedGapBeforeTapMs": [
+          852.9348330000066
+        ],
+        "allSamplesTrustedAndExactAtNextFrame": true,
+        "originalNodeAndFocusRetained": true,
+        "appMotionShellHashesMatchBeforeAndAfter": true
+      },
+      {
+        "name": "Capacity control",
+        "receiptId": "emulator-capacity.json",
+        "receiptSha256": "10a4829f48210554cd910cf72a8b5947c601d587331347e81cbbf7ff12ef7f1c",
+        "status": "PASS",
+        "observedAt": "2026-10-28T20:19:02.311Z",
+        "events": 4,
+        "expectedValue": "55.0",
+        "medianMs": 12.69999999999709,
+        "p95Ms": 21.79999999998836,
+        "maxMs": 21.79999999998836,
+        "inputToFrameSamplesMs": [
+          13.89999999999418,
+          11.5,
+          7.300000000017462,
+          21.79999999998836
+        ],
+        "observationWindowMs": 2977.2999999999884,
+        "observationConfiguration": {
+          "settleBeforeMs": 1200,
+          "postSequenceIdleMs": 1200,
+          "minimumResumedGapMs": 750,
+          "maxInputToFrameMs": 100,
+          "allowedLongTasks": 0
+        },
+        "observerSupported": true,
+        "reportedLongTasks": 0,
+        "gboardShownBeforeAndAfter": true,
+        "selectionReplacementObserved": true,
+        "coverage": {
+          "expectedEvents": 4,
+          "actualEvents": 4,
+          "droppedEvents": 0,
+          "extraEvents": 0,
+          "firstReplacement": true,
+          "burst": true,
+          "resumedAfter750ms": true,
+          "exactlyOneEventPerTap": true
+        },
+        "actualResumedGapBeforeTapMs": [
+          935.7122499999969
+        ],
+        "allSamplesTrustedAndExactAtNextFrame": true,
+        "originalNodeAndFocusRetained": true,
+        "appMotionShellHashesMatchBeforeAndAfter": true
+      }
+    ],
+    "loadedSourceParity": {
+      "status": "pass",
+      "receiptSha256": "c162e4357ef4add908b3b5519e56328c22307ac7b4b6346f0de73cb4c7338426",
+      "retainedReceiptStage": "post-run",
+      "moduleCount": 20,
+      "modules": {
+        "fuel-ui.mjs": {
+          "sha256": "867db0ad047cba85174ab79b3961fc3680ed08b5bb21fb177986e97839c67b29",
+          "matchesGateSource": true
+        },
+        "navigation-stop-context.mjs": {
+          "sha256": "e4d34a328d6008e852fe5ff88c2d81d079137ab6c88600f936b425b4bbda482c",
+          "matchesGateSource": true
+        },
+        "restaurant-search-ui.mjs": {
+          "sha256": "80a17f67164be3d77a4a9ba9cc884946a2ee86c85d5e44ab23460f0053cb2be1",
+          "matchesGateSource": true
+        },
+        "app.js": {
+          "sha256": "a542b3a19687e60ad87c84b26905d6639ae65309f050e073ebf6a27b1c530510",
+          "matchesGateSource": true
+        },
+        "motion.mjs": {
+          "sha256": "8b9a8a000c48aa337a3dc1a415faa681c4f9367a60470749103a33a2afd4af35",
+          "matchesGateSource": true
+        },
+        "locations.mjs": {
+          "sha256": "8b8f3c3e7661e08cc3427de2ca16a9d1e1f023f92e6b3f9ff589afd137985307",
+          "matchesGateSource": true
+        },
+        "live-planner.mjs": {
+          "sha256": "11aca4956a2853424825ee20aaa46486bf87238ace544b557c52d030a55946dd",
+          "matchesGateSource": true
+        },
+        "deferred-save.mjs": {
+          "sha256": "2e331e669a0b75c01ad10cc2cd0b70dcb1976baaf57ac0580eef7258ab29e686",
+          "matchesGateSource": true
+        },
+        "deferred-presentation.mjs": {
+          "sha256": "beb672ef346b618c2ca6bfb3fcf8cf0c8ce63f21b9e4801297bedd6584742591",
+          "matchesGateSource": true
+        },
+        "map.mjs": {
+          "sha256": "ec7b027a3ce4f0e9dbe740ff58044cd76c370f05e0d288b8ea186161a7686bca",
+          "matchesGateSource": true
+        },
+        "departure-energy-ui.mjs": {
+          "sha256": "16adcead6827de3dd73aed2c4fc28893d27a699c1b9836736cea12acb8bae3ef",
+          "matchesGateSource": true
+        },
+        "trip-schedule-ui.mjs": {
+          "sha256": "260dbbda70049a200ad2f25c603b897b61d8f65c7c7e15249f653ebef55372d6",
+          "matchesGateSource": true
+        },
+        "trip-input-review-ui.mjs": {
+          "sha256": "51f141ee8195eed2cec8afbe80bf16d5e232d84d5c320acdbc44470ff58d7ef5",
+          "matchesGateSource": true
+        },
+        "ev-backup-ui.mjs": {
+          "sha256": "15b70d3af4ba00c715bc7f097c08d9241313ad77c5b8994f82f0dccff20e0f02",
+          "matchesGateSource": true
+        },
+        "trip-source-preparation-ui.mjs": {
+          "sha256": "0979b6fda90c22a22cb11a465e4a7d0fb102b82068a5292657a65743cccb3eb0",
+          "matchesGateSource": true
+        },
+        "fuel-journeys-ui.mjs": {
+          "sha256": "2da62c256e89fd7beef9bee269aa7f6661bfeeea5149c8841afca025e87f4953",
+          "matchesGateSource": true
+        },
+        "charging-journeys-ui.mjs": {
+          "sha256": "55b6bad1c65a5446805fe44543754cc8ca17686228036dc7e0e99188c3abd968",
+          "matchesGateSource": true
+        },
+        "overnight-journeys-ui.mjs": {
+          "sha256": "53c15c68bfdbce8eda8060c4fad2ef1335153cba5eba316c1769f5c20fbf3dc8",
+          "matchesGateSource": true
+        },
+        "itinerary-comparison-ui.mjs": {
+          "sha256": "bfc82b331f732ac4e27be659f1047a9f3fee830518e7d771195a9e5a836986a7",
+          "matchesGateSource": true
+        },
+        "energy-plan-ui.mjs": {
+          "sha256": "fcbf401e4122a9486763e877b1d95df3cf32850bafabd89c4888787198de118b",
+          "matchesGateSource": true
+        }
+      },
+      "binding": "All20 parsed loaded module hashes directly equal the completed strict-gate sourceHashes entries.",
+      "preRunParityGuardExecuted": true,
+      "separateCompletePreRunModuleObjectRetained": false,
+      "appMotionShellHashesHeldAcrossAllFiveWindows": true
+    },
+    "setupFailure": {
+      "retained": true,
+      "receiptSha256": "001a7e0dfb21576cd51179b003651bbc84ff42abff392d78f7594a2f43f97e84",
+      "status": "FAIL",
+      "phase": "unmeasured-setup",
+      "failure": "Native setup tap missed the fuel input;20-second unmeasured focus wait expired.",
+      "measuredWindowsStarted": 0,
+      "correctedBeforeMeasurement": true,
+      "sourceOrThresholdChangedForCorrection": false
+    },
+    "successfulMeasuredRuns": 1,
+    "nativeTimingRetries": 0,
+    "applied": {
+      "initialFuelLitres": 20,
+      "capacityLitres": 55,
+      "consumptionLitresPer100Km": 6,
+      "reserveLitres": 5,
+      "approximateRangeKm": 250,
+      "explicitApplyFeedbackObserved": true,
+      "reachableStationOrLivePriceConfirmed": false
+    },
+    "limitations": [
+      "Input-event-to-next-rAF is a rendering opportunity, not physical paint or touch-to-photon.",
+      "Zero reported Long Tasks applies only to the five declared fuel windows, including their1200ms tails.",
+      "This run is not a controlled code-only latency comparison with earlier emulator or phone runs."
+    ]
+  },
+  "screenshots": [
+    {
+      "file": "emulator-level-2-after.png",
+      "sha256": "8dfb2a23c24d7b0e317da7ab08d6acc1f214f26d56ae219eefcabac2d115050d",
+      "width": 720,
+      "height": 1600,
+      "syntheticFixture": true
+    },
+    {
+      "file": "emulator-fuel-applied.png",
+      "sha256": "27833092ec6fbf879bd4619b9519da537d9be82a0a9d304e0627c10bbc3b83cb",
+      "width": 720,
+      "height": 1600,
+      "syntheticFixture": true
+    }
+  ],
+  "physicalPhone": {
+    "status": "untouched-this-candidate-not-accepted",
+    "queriesThisRun": 0,
+    "actionsThisRun": 0,
+    "packagedThisCandidate": false,
+    "installedThisRun": false,
+    "ordinaryCandidatePackagingInstallationAndRetest": "pending",
+    "priorBeta6ArtifactsDoNotAcceptThisCandidate": true,
+    "priorMapsFoldProofNotRepeatedForThisCandidate": true
+  },
+  "ownedCleanup": {
+    "receiptSha256": "7966ddc0f5bf038e738ce5ee004650dc8407bc38a7381fa3435fcfce063137ba",
+    "ownedEmulatorExited": true,
+    "ownedFixtureExited": true,
+    "ownedForwardRemoved": true,
+    "physicalDeviceActions": 0,
+    "unrelatedProcessesUntouched": true
+  },
+  "manualGates": {
+    "authenticProviders": "not-accepted",
+    "productionOperations": "not-accepted",
+    "phoneHostingTlsLifecycle": "open",
+    "ios": "not-accepted",
+    "uncoachedTravellers": "not-accepted"
+  },
+  "productionReady": false,
+  "productionDeployed": false,
+  "privacy": {
+    "rawOriginsOrHostsIncluded": false,
+    "serialsIncluded": false,
+    "processOrTaskIdentifiersIncluded": false,
+    "privatePathsOrKeyMaterialIncluded": false,
+    "preciseGpsIncluded": false,
+    "rawCpuProfilesIncluded": false
+  },
+  "changedFiles": {
+    "runtime": [
+      "public/fuel-ui.mjs",
+      "public/navigation-stop-context.mjs",
+      "public/restaurant-search-ui.mjs"
+    ],
+    "regressionTests": [
+      "tests/profile-controller-defaults.test.mjs",
+      "tests/navigation-stop-context.test.mjs"
+    ],
+    "browserChecksAndSetup": [
+      "scripts/input-latency-browser-check.mjs",
+      "scripts/browser-navigation.mjs"
+    ],
+    "cache": [
+      "public/sw.js",
+      "public/shell-manifest.json"
+    ],
+    "documentation": [
+      "docs/EXPERIENCE-ROADMAP.md",
+      "docs/FUEL-BACKGROUND-PERFORMANCE-2026-10-28.md",
+      "docs/assets/fuel-background-performance-2026-10-28/verification.json",
+      "docs/assets/fuel-background-performance-2026-10-28/emulator-level-2-after.png",
+      "docs/assets/fuel-background-performance-2026-10-28/emulator-fuel-applied.png"
+    ]
+  }
+}
