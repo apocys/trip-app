@@ -168,7 +168,7 @@
       "name": "meal-recovery",
       "script": "meal-failure-recovery",
       "report": "meal-failure-recovery-report.json",
-      "minimumChecks": 16
+      "minimumChecks": 18
     },
     {
       "name": "easy-country",
