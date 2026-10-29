@@ -11,6 +11,15 @@ const count = rows => ({ type: 'count', id: 0, tags: { nodes: String(rows.filter
 const payload = (areas = [area()], venues = [food()]) => ({ elements: [...areas, count(areas), ...venues, count(venues)] });
 const provider = options => createMotorwayAreasProvider({ env: {}, lanes: {}, now: () => Date.parse('2026-10-06T12:00:00Z'), fetchImpl: async () => Response.json(payload()), ...options });
 
+test('France restaurant catalogue selection cannot redirect motorway QL to a records API', async () => {
+ let seen;
+ const source=provider({env:{TRIP_RESTAURANT_FORMAT:'ods-france'},fetchImpl:async(url,init)=>{seen={url,init};return Response.json(payload());}});
+ assert.equal((await source.query(request)).status,'ready');
+ assert.equal(seen.url,RESTAURANT_ENDPOINT);
+ assert.equal(seen.init.method,'POST');
+ assert.match(new URLSearchParams(seen.init.body).get('data'),/out body center/);
+});
+
 test('motorway input rejects extra keys, getters, sparse arrays and variable radii before fetching', async () => {
   assert.deepEqual(validateMotorwayAreasQuery(request), request);
   let calls = 0;

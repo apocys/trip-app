@@ -1,5 +1,7 @@
 # Meal-search recovery — 29 October 2026
 
+**Later source checkpoint:** [Restaurant source restoration](MEAL-SOURCE-RESTORATION-2026-10-29.md) records an actual restaurant returned through the ordinary Android app using an explicitly selected monthly France catalogue. The failures below remain historical; they are not the final source status. Complete itinerary qualification and production readiness remain open.
+
 **Recovery controls and a Google area-pin fallback are delivered; authentic meal-provider recovery remains open.** Seven frozen-baseline supplier attempts failed; two further public-web searches and the later native initial/Retry searches were also unavailable. No authentic restaurant shortlist or added meal is accepted. The earlier diagnostic/browser checkpoint left the phone untouched; the ordinary-native follow-up below supersedes that device status.
 
 ## Reproduction and provider evidence

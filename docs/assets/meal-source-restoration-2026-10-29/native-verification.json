@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-10-29T23:02:46.713Z",
+  "status": "source-retrieval-and-final-native-flow-pass",
+  "scope": "Ordinary signed Android beta in owned API35 emulator; actual app controls and real providers; no physical-phone acceptance",
+  "native": {
+    "package": "app.miloroute",
+    "versionName": "0.3.0-beta.7",
+    "versionCode": 20261032,
+    "apkSha256": "674bd10cab4e126bc3e4b199aaffd66c7ebf0d2994b80f69d5fb6732a74adbdd",
+    "debuggable": false,
+    "fixtureCA": false,
+    "physicalPhone": "disconnected-not-modified"
+  },
+  "firstAcceptedRun": {
+    "shell": "22b36bad825733a6597325dac58fb949566a19e4a6d3fc31fa6a57e8ac18b9a4",
+    "addresses": "Public pool in Annecy to public street in Chessy selected through IGN controls",
+    "roads": {
+      "provider": "OSRM-FOSSGIS",
+      "kilometers": 552.1,
+      "minutes": 362,
+      "alternatives": 2
+    },
+    "departure": {
+      "date": "2026-10-30",
+      "time": "09:00",
+      "zone": "Europe/Paris"
+    },
+    "travellers": 3,
+    "diet": "vegetarian-declared-not-verified",
+    "dailyDrivingHours": 8,
+    "mealSamples": [
+      {
+        "localTime": "12:00",
+        "count": 1
+      },
+      {
+        "localTime": "12:45",
+        "count": 0
+      },
+      {
+        "localTime": "13:30",
+        "count": 0
+      }
+    ],
+    "returnedVenue": {
+      "name": "Chez Lucotte",
+      "municipality": "Vandenesse-en-Auxois",
+      "pointBasis": "dataset-point",
+      "dietarySuitability": "unconfirmed",
+      "rating": "unconfirmed",
+      "entrance": "unverified"
+    },
+    "reviewOpened": true,
+    "shortlisted": true,
+    "accessAttestation": false,
+    "mealInserted": false,
+    "booking": false,
+    "returnedToBaseTrip": true,
+    "savedTripConfirmed": true
+  },
+  "provider": {
+    "format": "ods-france",
+    "mode": "explicit-development-preview",
+    "endpoint": "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/osm-france-food-service/records",
+    "cadence": "monthly",
+    "dataProcessed": "2026-10-06T15:25:21+00:00",
+    "supplierHttpStatus": 200,
+    "supplierHeadersMs": 368.7110829999874,
+    "localMealBatchMs": 619.7702920000011,
+    "claims": "Real catalogue request; not live inventory, menus, rating, motorway access or production SLA"
+  },
+  "interimTimingObservation": {
+    "shell": "a9cc76c5e66d22d6c2248975319865c81c3e3e8ebe4238716ce7c798b3bcca43",
+    "mealBatchMs": 198.56395799992606,
+    "supplierCache": "prior-real-response",
+    "operationStartToMealStartMs": 5594,
+    "mealFinishToRetireStartMs": 14599,
+    "uiCapture": "not-accepted-adb-guest-shell-became-unresponsive",
+    "controlledSpeedComparison": false
+  },
+  "finalRuntime": {
+    "shell": "300d564119ae490b239d562a7b8042e5bdbefdf4ffe0db6c2b8e4a48f0fcfe8e",
+    "sourceUI": "ae16791fe4edb9df997688425cdd563479a38e1f91b6292c17853c78b3b76b5a",
+    "nativeRerun": "pass",
+    "emulator": {
+      "api": 35,
+      "display": "720x1600",
+      "ramConfiguredMiB": 2048,
+      "cores": 2,
+      "renderer": "swiftshader",
+      "headless": true,
+      "stoppedAfterChecks": true
+    },
+    "actualAppActions": {
+      "savedTripReopened": true,
+      "roadsRefreshed": true,
+      "mealsOnly": true,
+      "oneOptionReady": true,
+      "venue": "Chez Lucotte, Vandenesse-en-Auxois",
+      "monthlyAttributionVisible": true,
+      "reviewOpened": true,
+      "shortlisted": true,
+      "accessAttestation": false,
+      "compareDrivingEnabled": false,
+      "mealInserted": false,
+      "readyAfterSearch": true,
+      "plannedArrival": "2026-10-30T15:02 Europe/Paris",
+      "navigateEnabled": true,
+      "navigationLaunched": false
+    },
+    "waitingUpdateNotice": false,
+    "resultObservedByMsAfterNativeTap": 13862,
+    "timingScope": "Upper bound includes scheduling, UIAutomator dump and screenshot; not a measured paint duration, supplier duration or controlled before/after speed comparison",
+    "screenshots": [
+      {
+        "file": "native-final-result.png",
+        "sha256": "2d5416c65875faec9e0664e2d86387843506fd3338b83a67068b9eb3d562afa2",
+        "scope": "Final ordinary native emulator flow; real app provider calls; software renderer, no fixtures"
+      },
+      {
+        "file": "native-final-venue-card.png",
+        "sha256": "50ed1d607fecd907e3767c7ec4965c9036f42b64b1d1a19cfeb3059d6e8d8efc",
+        "scope": "Final ordinary native emulator flow; real app provider calls; software renderer, no fixtures"
+      },
+      {
+        "file": "native-final-monthly-source.png",
+        "sha256": "f6b63748c484ba769a7046b758016b2251cc03be7bf56d5cfc79d06df47ba42f",
+        "scope": "Final ordinary native emulator flow; real app provider calls; software renderer, no fixtures"
+      },
+      {
+        "file": "native-final-shortlist-keyboard.png",
+        "sha256": "1890a41563095bfddfc919ccd26359a8080813432f8c1513f925cdf40afe595f",
+        "scope": "Final native shortlist with keyboard visible; access/disabled Compare state verified in accessibility dump, not visible in this frame"
+      },
+      {
+        "file": "native-final-ready-confirmed.png",
+        "sha256": "3d716e62db038219b9192b87dbeb763da1c3004fc357f039942168333e2376a5",
+        "scope": "Final ordinary native emulator flow; real app provider calls; software renderer, no fixtures"
+      }
+    ],
+    "runtimeAttribution": "Ordinary app reopened after updates; no waiting-update notice; actual beta served files match final source hashes. No WebView debug instrumentation."
+  },
+  "productionReady": false,
+  "productionDeployed": false,
+  "fullRelease47": "not-run",
+  "environmentInterruptions": {
+    "guestShellConnection": "Earlier host-renderer emulator sessions became unresponsive to all guest shell commands; preserved evidence, no app cause established",
+    "recovery": "Existing emulator user data retained; restarted headless with software renderer; final app flow completed",
+    "controlledPerformanceComparison": false
+  }
+}

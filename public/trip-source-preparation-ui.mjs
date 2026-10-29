@@ -134,17 +134,30 @@ export function createTripSourcePreparation({container,dialog,getInput,getEntryI
  let unsupportedMeal=null;
  let captured=null,captureKey='',guard='',values=null,controller=null,generation=0,expiryTimer=null,status='',result=null,errors=[],destroyed=false,returnFocus=null,publishing=false,pendingExpiry=null,drafts=null,reviewed=new Set(),variants=new Map(),expanded=new Set(),sourcesExpanded=false,progress=null,generating=false,renderedStage='',submissionKey=null,evModels=[],modelController=null,retryUntil=0,retryTimer=null,stage=null,continuation=null,lastGenerate=false,replacement=null,replacementController=null,contextRevoked=false;
  let inputNeedsRender=false,inputNeedsModels=false;
+ let presentation=null;
+ // Reuse only captured display projections during one synchronous presentation.
+ // Live input/currentness checks still run each time; nothing survives an await.
+ function present(callback){
+  if(presentation)return callback();
+  return withSnapshotBatch(()=>{presentation={captured,values:new Map()};try{return callback();}finally{presentation=null;}});
+ }
+ function projected(name,read){
+  if(!presentation)return read();
+  if(presentation.captured!==captured){presentation.captured=captured;presentation.values.clear();}
+  if(!presentation.values.has(name))presentation.values.set(name,read());
+  return presentation.values.get(name);
+ }
  const inputPresentation=deferInputPresentation?createDeferredPresentation([()=>{if(destroyed||!dialog.open)return;withSnapshotBatch(()=>{if(inputNeedsRender){inputNeedsRender=false;render();}else refreshReadiness();if(inputNeedsModels){inputNeedsModels=false;if(freshEv())void loadModels();}});} ]):null;
  function queueInputPresentation(){for(const selector of ['[data-source-search]','[data-source-generate]']){const button=dialog.querySelector(selector);if(button)button.disabled=true;}for(const button of dialog.querySelectorAll('[data-easy-apply]'))button.disabled=true;inputPresentation?.queue();}
  const t=name=>tripSourceMessages[getLanguage()==='fr'?'fr':'en'][name]??'',online=()=>globalThis.navigator?.onLine!==false;
- const read=()=>{try{return getInput();}catch{return null;}};
+ const read=()=>{try{return withSnapshotBatch(()=>getInput());}catch{return null;}};
  const readEntry=()=>{try{return getEntryInput();}catch{return null;}};
  const current=()=>!contextRevoked&&!destroyed&&online()&&captured&&key(read())===captureKey&&key(getGuard())===guard&&captured.areas?.expiry>Date.now()&&(!result||Number.isFinite(result.expiry)&&result.expiry>Date.now())&&(!drafts||drafts.expiry>Date.now());
  // A retained publication can reconcile after discovery refresh, but only with
  // the exact original traveller declarations, road, vehicle and meal intent.
  const recoveryCurrent=()=>{if(contextRevoked)return false;const value=read();return !destroyed&&online()&&captured&&value&&['current','mealInput','kind','fuelGrade','chargingFilters','retainedEnergy','energyChoicesLost'].every(field=>key(value[field])===key(captured[field]))&&result?.expiry>Date.now()&&drafts?.expiry>Date.now();};
- const context=()=>overnightJourneyContext(captured?.current,captured?.areas);
- const mealPreview=()=>captured?.mealInput?getMealPreparationContext(captured.mealInput):null;
+ const context=()=>projected('overnight',()=>overnightJourneyContext(captured?.current,captured?.areas));
+ const mealPreview=()=>projected('meals',()=>captured?.mealInput?getMealPreparationContext(captured.mealInput):null);
  const rateLimited=()=>retryUntil>Date.now();
  function scheduleRetry(){clearTimeout(retryTimer);if(!rateLimited())return;retryTimer=setTimeout(()=>{retryTimer=null;if(!dialog.open||destroyed)return;const focused=globalThis.document?.activeElement?.getAttribute?.('data-source-field');if(status==='rateLimited')status='retryReady';render();if(focused)dialog.querySelector(`[data-source-field="${CSS.escape(focused)}"]`)?.focus({preventScroll:true});},Math.max(1,retryUntil-Date.now()+1));}
  const missing=()=>context().nights.filter(row=>!row.stay).length;
@@ -276,7 +289,8 @@ export function createTripSourcePreparation({container,dialog,getInput,getEntryI
   if(!fallback||link.getAttribute('data-source-meal-map')!==fallback.windowId||link.getAttribute('href')!==fallback.href){event.preventDefault();render();}
   return true;
  }
- function refreshReadiness(){
+ function refreshReadiness(){return present(renderReadiness);}
+ function renderReadiness(){
   refreshFieldErrors();
   const blocker=firstBlocker(),action=correctiveAction(),message=dialog.querySelector('[data-source-blocker]'),fix=dialog.querySelector('[data-source-fix]'),button=dialog.querySelector('[data-source-generate]');
   const sourceFailure=['mealUnavailable','mealDisabled','mealBudget'].includes(status);
@@ -440,7 +454,8 @@ export function createTripSourcePreparation({container,dialog,getInput,getEntryI
   sourcesExpanded=dialog.querySelector('[data-source-disclosure]')?.open===true;
  }
  const sourceLabel=value=>value==='ready'?'ready':value==='no-data'?'empty':value==='budget-exhausted'?'budget':['disabled','partial','unsupported','source'].includes(value)?value:'unavailable';
- function render(){
+ function render(){return present(renderView);}
+ function renderView(){
   if(destroyed||publishing)return;const inactive=!dialog.open&&!captured&&!controller&&!replacementController&&!modelController,input=inactive&&getEntryInput?readEntry():read(),mealReview=!input&&getBlockedReview()==='meal-settings';container.hidden=!input?.current?.snapshot&&!mealReview;container.classList.add('trip-source-entry');
   const entry=container.hidden?'':mealReview?`<button type="button" class="trip-review-entry" data-source-review-blocked>${icon('food')}<span><b>${escape(t('blockedMealReview'))}</b><small>${escape(t('blockedMealNote'))}</small></span>${icon('chevron')}</button>`:`<button type="button" class="trip-review-entry" data-source-open ${!input.areas||input.sourceBusy?'disabled':''}>${icon('route')}<span><b>${escape(t('entry'))}</b><small>${escape(t('entryNote'))}</small></span>${icon('chevron')}</button>`;
   if(container.innerHTML!==entry)container.innerHTML=entry;
@@ -551,5 +566,5 @@ export function createTripSourcePreparation({container,dialog,getInput,getEntryI
  const inputChange=event=>{if(!event.target?.hasAttribute?.('data-source-field'))return;captureFields();if(inputPresentation){if(modelController)cancelModels();if(controller&&submissionKey!==key(values)){revoke('changed');inputNeedsRender=true;}queueInputPresentation();return;}if(modelController&&(!current()||!freshEv()))cancelModels();if(controller&&submissionKey!==key(values)){revoke('changed');render();return;}refreshReadiness();};
  const toggle=event=>{const node=event.target;if(!node?.isConnected||!node.hasAttribute?.('data-easy-details')&&!node.hasAttribute?.('data-source-disclosure'))return;if(!current()){expanded.clear();sourcesExpanded=false;node.open=false;return;}captureDisclosures();};
  container.addEventListener('click',click);dialog.addEventListener('click',click);dialog.addEventListener('auxclick',mealMapClick);dialog.addEventListener('submit',submit);dialog.addEventListener('change',change);dialog.addEventListener('input',inputChange);dialog.addEventListener('cancel',cancel);dialog.addEventListener('toggle',toggle,true);globalThis.addEventListener?.('online',render);globalThis.addEventListener?.('offline',boundary);globalThis.addEventListener?.('pagehide',boundary);render();
- return {open,render,syncAfterInput(){if(dialog.open&&captured&&!inputNeedsRender&&!inputNeedsModels&&!controller&&!replacementController&&!modelController&&!result&&!drafts&&current()){refreshReadiness();return;}render();},revokeContext(){if(destroyed||!captured)return;contextRevoked=true;inputPresentation?.cancel();clearTimeout(expiryTimer);clearTimeout(retryTimer);revoke('changed');for(const button of dialog.querySelectorAll('[data-source-submit],[data-source-generate],[data-easy-apply],[data-replacement-use]'))button.disabled=true;},destroy(){destroyed=true;close();container.removeEventListener('click',click);dialog.removeEventListener('click',click);dialog.removeEventListener('auxclick',mealMapClick);dialog.removeEventListener('submit',submit);dialog.removeEventListener('change',change);dialog.removeEventListener('input',inputChange);dialog.removeEventListener('cancel',cancel);dialog.removeEventListener('toggle',toggle,true);globalThis.removeEventListener?.('online',render);globalThis.removeEventListener?.('offline',boundary);globalThis.removeEventListener?.('pagehide',boundary);container.replaceChildren();}};
+ return {open,render,syncAfterInput(){return present(()=>{if(dialog.open&&captured&&!inputNeedsRender&&!inputNeedsModels&&!controller&&!replacementController&&!modelController&&!result&&!drafts&&current()){refreshReadiness();return;}render();});},revokeContext(){if(destroyed||!captured)return;contextRevoked=true;inputPresentation?.cancel();clearTimeout(expiryTimer);clearTimeout(retryTimer);revoke('changed');for(const button of dialog.querySelectorAll('[data-source-submit],[data-source-generate],[data-easy-apply],[data-replacement-use]'))button.disabled=true;},destroy(){destroyed=true;close();container.removeEventListener('click',click);dialog.removeEventListener('click',click);dialog.removeEventListener('auxclick',mealMapClick);dialog.removeEventListener('submit',submit);dialog.removeEventListener('change',change);dialog.removeEventListener('input',inputChange);dialog.removeEventListener('cancel',cancel);dialog.removeEventListener('toggle',toggle,true);globalThis.removeEventListener?.('online',render);globalThis.removeEventListener?.('offline',boundary);globalThis.removeEventListener?.('pagehide',boundary);container.replaceChildren();}};
 }

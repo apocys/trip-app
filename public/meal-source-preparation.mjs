@@ -1,3 +1,4 @@
+import {restaurantSourceValid} from './restaurant-source.mjs';
 import {PLANNING_FAILURE_CODES} from './planner-response.mjs';
 import {liveHotelRoadContext} from './live-planner.mjs';
 import {freshMemoryRoad} from './locations.mjs';
@@ -42,7 +43,7 @@ function mealBatchFailureCause(reply,context,windowIds,radiusMeters,time){
     const retry=Object.hasOwn(source,'retryAfterMs')?['retryAfterMs']:[];
     if(retry.length&&(source.status!=='busy'||!Number.isFinite(source.retryAfterMs)||source.retryAfterMs<100))return null;
     if(!exact(source,[...keys,...retry])){
-     if(!exact(source,[...keys,...reported,...retry])||source.dataMode!=='reported-places'||source.coverage!=='limited'||source.truncated!==false||source.osmBaseAt!==null||source.fromCache!==false||!exact(source.source,['name','url','attribution'])||source.source.name!=='OpenStreetMap'||source.source.url!=='https://www.openstreetmap.org/copyright'||source.source.attribution!=='© OpenStreetMap contributors · ODbL')return null;
+     if(!exact(source,[...keys,...reported,...retry])||source.dataMode!=='reported-places'||source.coverage!=='limited'||source.truncated!==false||source.osmBaseAt!==null||source.fromCache!==false||!exact(source.source,['name','url','attribution'])||!restaurantSourceValid(source.source))return null;
     }
     if(source.status!=='not-searched')queried++;
    }

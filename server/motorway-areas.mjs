@@ -80,7 +80,8 @@ function groups(payload) {
 /** Bounded discovery with shared restaurant attempt admission in production.
  * Nearby food means proximity, never same-carriageway access. */
 export function createMotorwayAreasProvider({ env = process.env, fetchImpl = globalThis.fetch, now = () => Date.now(), lanes = sharedLane, budget = null } = {}) {
-  const config = restaurantConfiguration(env);
+  // This adapter speaks Overpass QL. The optional France meal catalogue has no motorway-area protocol.
+  const config = restaurantConfiguration({...env,TRIP_RESTAURANT_FORMAT:'overpass'});
   const production = env.NODE_ENV === 'production', optedIn = env.TRIP_MOTORWAY_AREAS_ENABLED === 'true';
   const budgetReady = typeof budget?.reserve === 'function';
   const enabled = config.enabled && (!production || optedIn && budgetReady);

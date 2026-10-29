@@ -53,7 +53,7 @@ class Surface {
  click(selector){const target=this.querySelector(selector);assert.ok(target,selector);const event={target,defaultPrevented:false,preventDefault(){this.defaultPrevented=true;}};this.listeners.get('click')(event);return event;}
 }
 function deferred(){let resolve;const promise=new Promise(done=>{resolve=done;});return {promise,resolve};}
-function harness(context,{hold=false,noTicket=false,missingNights=0,guidance=missingNights>0,overnight=false,partialHotels=false,onPublish=()=>true,onGenerate,onApplyDraft,onVenueDetails,withOperation=false,onDispose=null,deferInputs=false,children=null}={}){
+function harness(context,{hold=false,noTicket=false,missingNights=0,guidance=missingNights>0,overnight=false,partialHotels=false,onPublish=()=>true,onGenerate,onApplyDraft,onVenueDetails,withOperation=false,onDispose=null,deferInputs=false,children=null,withSnapshotBatch=run=>run(),onInputRead=()=>{}}={}){
  const originalNow=Date.now,originals=new Map(['document','navigator','Element','CSS','setTimeout','clearTimeout'].map(name=>[name,Object.getOwnPropertyDescriptor(globalThis,name)]));
  let clock=CLOCK,guard='TEST ONLY raw collector revision',timerSequence=0,sourceCalls=0,hotelCalls=0,holding=false,language='en';
  const timers=new Map(),requests=[],publications=[],reviews=[],held=deferred(),operationStarts=[],boundRequests=[],reviewOptions=[];let operationDisposals=0,inputReads=0;
@@ -73,7 +73,7 @@ function harness(context,{hold=false,noTicket=false,missingNights=0,guidance=mis
  const feed=async search=>{sourceCalls++;return {status:'ready',searchMode:'coordinates',coordinates:search.coordinates,radiusKm:10,reportedPricesOnly:true,sourceUrl:FUEL_SOURCE,fuel:'E10',fetchedAt:new Date(CLOCK).toISOString(),totalReportedMatches:1,truncated:false,stations:[{id:'test-fuel-'+sourceCalls,address:'10 TEST ONLY road',city:'Test city',fuel:'E10',sourceUrl:FUEL_SOURCE,observedAt:new Date(noTicket?CLOCK-86400001:CLOCK).toISOString(),fetchedAt:new Date(CLOCK).toISOString(),stockStatus:'unknown',priceMilliEurosPerLitre:1700,coordinates:{lon:search.coordinates[0],lat:search.coordinates[1]}}]};};
  const container=new Surface(),dialog=new Surface();
  const sourceRequest=async(path,body,{signal})=>{requests.push({path,body:structuredClone(body),signal});assert.ok(['/api/fuel-corridor','/api/hotels/search'].includes(path),'unexpected discovery '+path);const payload=path==='/api/hotels/search'?await api.hotelSearch(body):await api.fuelCorridor(body,{queryFuel:feed,signal});if(hold){holding=true;await held.promise;}return payload;};
- const ui=createTripSourcePreparation({deferInputPresentation:deferInputs,container,dialog,getInput:()=>{inputReads++;return input;},getGuard:()=>guard,getLanguage:()=>language,request:sourceRequest,beginOperation:withOperation?async(body,{signal})=>{operationStarts.push({body:structuredClone(body),signal});return {signal,throwIfStopped(){if(signal.aborted)throw new TypeError('cancelled');},request:(path,body,options)=>{boundRequests.push({path,signal:options.signal});return sourceRequest(path,body,options);},dispose(){operationDisposals++;return onDispose?.(operationDisposals);}};}:null,onPrepared:(prepared,original)=>{publications.push({prepared:structuredClone(prepared),original:structuredClone(original)});return onPublish(prepared,input,value=>{clock=value;});},onReview:(panel,options)=>{reviews.push(panel);reviewOptions.push(options);},onGenerate,onApplyDraft,onVenueDetails});
+ const ui=createTripSourcePreparation({deferInputPresentation:deferInputs,withSnapshotBatch,container,dialog,getInput:()=>{inputReads++;onInputRead();return input;},getGuard:()=>guard,getLanguage:()=>language,request:sourceRequest,beginOperation:withOperation?async(body,{signal})=>{operationStarts.push({body:structuredClone(body),signal});return {signal,throwIfStopped(){if(signal.aborted)throw new TypeError('cancelled');},request:(path,body,options)=>{boundRequests.push({path,signal:options.signal});return sourceRequest(path,body,options);},dispose(){operationDisposals++;return onDispose?.(operationDisposals);}};}:null,onPrepared:(prepared,original)=>{publications.push({prepared:structuredClone(prepared),original:structuredClone(original)});return onPublish(prepared,input,value=>{clock=value;});},onReview:(panel,options)=>{reviews.push(panel);reviewOptions.push(options);},onGenerate,onApplyDraft,onVenueDetails});
  context.after(()=>{ui.destroy();Date.now=originalNow;for(const [name,descriptor]of originals)if(descriptor)Object.defineProperty(globalThis,name,descriptor);else delete globalThis[name];});ui.open();
  return {ui,input,get inputReads(){return inputReads;},container,dialog,requests,publications,reviews,reviewOptions,timers,held,operationStarts,boundRequests,get operationDisposals(){return operationDisposals;},get holding(){return holding;},get sourceCalls(){return sourceCalls;},get hotelCalls(){return hotelCalls;},setClock:value=>{clock=value;},setGuard:value=>{guard=value;},setLanguage:value=>{language=value;}};
 }
@@ -753,4 +753,36 @@ test('an explicit source correction render consumes queued structure so later ty
 test('host queued source presentation preserves the current corrected declaration node and renders real context revocation',context=>{
  const h=harness(context,{deferInputs:true,missingNights:1,onGenerate:async()=>null}),name='night-'+h.input.areas.anchors[0].anchorToken,field=h.dialog.querySelector(`[data-source-field="${name}"]`);assert.ok(field);field.focus();field.value='10:30';h.dialog.listeners.get('input')({target:field});h.ui.syncAfterInput();assert.equal(h.dialog.querySelector(`[data-source-field="${name}"]`),field,'the outer trip presentation queue must preserve an unchanged local declaration input');assert.equal(globalThis.document.activeElement,field);assert.equal(field.isConnected,true);assert.equal(field.value,'10:30');assert.equal(h.requests.length,0);
  h.input.current.settings.party.adults=3;h.ui.syncAfterInput();assert.equal(h.dialog.querySelector(`[data-source-field="${name}"]`).disabled,true,'a genuinely changed current trip still renders its blocked captured form');assert.match(h.dialog.innerHTML,/Trip changed/);assert.equal(h.requests.length,0);
+});
+
+test('ordinary source render and immediate readiness share only synchronous snapshot batches',context=>{
+ let depth=0,batches=0,unbatchedReads=0;
+ const h=harness(context,{missingNights:1,withSnapshotBatch:run=>{if(depth)return run();batches++;depth++;try{return run();}finally{depth--; }},onInputRead:()=>{if(!depth)unbatchedReads++;}});
+ batches=0;unbatchedReads=0;h.ui.render();assert.equal(batches,1,'one ordinary render owns one synchronous snapshot batch');assert.equal(unbatchedReads,0,'all presentation input reads reuse the detached road snapshot');assert.equal(depth,0);
+ batches=0;unbatchedReads=0;const field=h.dialog.querySelector('[data-source-field="nationality"]');field.value='FR';h.dialog.listeners.get('input')({target:field});assert.equal(batches,1,'standalone readiness also batches its own synchronous reads');assert.equal(unbatchedReads,0);assert.equal(depth,0);assert.equal(h.dialog.querySelector('[data-source-field="nationality"]'),field);assert.equal(h.requests.length,0);
+ batches=0;unbatchedReads=0;h.ui.syncAfterInput();assert.equal(batches,1,'host readiness and its entry predicate share the same batch');assert.equal(unbatchedReads,0);assert.equal(depth,0);assert.equal(h.dialog.querySelector('[data-source-field="nationality"]'),field);
+});
+
+function countCapturedPresentation(run){
+ const stringify=JSON.stringify;let mealProjections=0,roadEncodings=0;
+ JSON.stringify=(value,...options)=>{if(value?.road?.quoteToken&&value.selected&&value.historical===false)roadEncodings++;if(Array.isArray(value)&&value.length===3&&typeof value[0]==='string'&&value[1]?.mealPreferences&&Array.isArray(value[2]))mealProjections++;return stringify(value,...options);};
+ try{run();return {mealProjections,roadEncodings};}finally{JSON.stringify=stringify;}
+}
+test('a source render computes captured meal and overnight projections once without caching currentness',async context=>{
+ const h=harness(context,{missingNights:1,onGenerate:async()=>null}),before=structuredClone(h.input);
+ const rendered=countCapturedPresentation(()=>h.ui.render());assert.equal(rendered.mealProjections,1,'repeated cards and readiness reuse one captured meal projection');assert.equal(rendered.roadEncodings,3,'one overnight projection and one meal projection retain their independent road checks');assert.deepEqual(h.input,before);
+ const field=h.dialog.querySelector('[data-source-field="nationality"]');field.value='FR';const readiness=countCapturedPresentation(()=>h.dialog.listeners.get('input')({target:field}));assert.equal(readiness.mealProjections,1);assert.equal(readiness.roadEncodings,3);assert.equal(h.dialog.querySelector('[data-source-field="nationality"]'),field);
+ h.setGuard('TEST ONLY changed immediately after a presentation');await h.dialog.submit('[data-source-search]');assert.equal(h.requests.length,0);assert.match(h.dialog.innerHTML,/Trip changed/);
+});
+
+test('presentation projection reuse ends on return and cleans up after a failed batch',context=>{
+ let fail=false,depth=0;const h=harness(context,{missingNights:1,onGenerate:async()=>null,withSnapshotBatch:run=>{depth++;try{const result=run();if(fail)throw Error('TEST ONLY presentation failure');return result;}finally{depth--;}}});
+ fail=true;assert.throws(()=>h.ui.render(),/TEST ONLY presentation failure/);assert.equal(depth,0);fail=false;
+ h.setClock(CLOCK+900000);h.ui.render();assert.equal(depth,0);assert.equal(h.dialog.querySelector('[data-source-search]').disabled,true);assert.match(h.dialog.innerHTML,/Sources expired/);assert.equal(h.requests.length,0);
+});
+
+test('source submission and publication guards batch road copies while freshly reading each input boundary',async context=>{
+ let depth=0,unbatchedReads=0;const h=harness(context,{hold:true,withOperation:true,withSnapshotBatch:run=>{if(depth)return run();depth++;try{return run();}finally{depth--; }},onInputRead:()=>{if(!depth)unbatchedReads++;}});
+ unbatchedReads=0;const before=h.inputReads,pending=h.dialog.submit('[data-source-search]');await awaitRequest(h);assert.ok(h.inputReads>before,'submission must evaluate the current input');assert.equal(unbatchedReads,0,'request-time guards reuse only the immutable road copy');assert.equal(depth,0,'the batch must end before the provider await');
+ const heldReads=h.inputReads;h.input.current.settings.party.adults=3;h.held.resolve();await pending;assert.ok(h.inputReads>heldReads,'completion must read the changed trip again');assert.equal(unbatchedReads,0);assert.equal(depth,0);assert.equal(h.publications.length,0);assert.equal(h.dialog.querySelector('[data-easy-apply]'),null);assert.match(h.dialog.innerHTML,/Trip changed/);
 });

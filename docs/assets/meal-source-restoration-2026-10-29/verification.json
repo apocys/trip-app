@@ -1,0 +1,301 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-10-29T22:59:30.178Z",
+  "scope": "Three targeted synthetic browser suites; not a full release gate, authentic-provider proof, native IME/paint or physical-device acceptance",
+  "core": {
+    "status": "pass",
+    "tests": 3342,
+    "passed": 3342,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "lint": "pass",
+    "build": "pass",
+    "servedSourceBuildMatch": true,
+    "receipt": "work/release-gates/core-QDFVDI/release-verification.json"
+  },
+  "typecheck": {
+    "status": "pass",
+    "command": "scripts/typecheck.mjs",
+    "runtime": "TypeScript6.0.3 with configured Node types",
+    "scope": "Both checked projects; unchanged limits"
+  },
+  "targetedBrowsers": {
+    "scope": "Three targeted synthetic browser suites; not a full release gate, authentic-provider proof, native IME/paint or physical-device acceptance",
+    "suites": {
+      "preparation": {
+        "report": "work/meal-source-20261029/browser-preparation-final-rerun/trip-source-preparation-report.json",
+        "status": "pass",
+        "exitCode": 0,
+        "groups": 22,
+        "errors": [],
+        "sourceStable": true
+      },
+      "recovery": {
+        "report": "work/meal-source-20261029/browser-recovery-final/meal-failure-recovery-report.json",
+        "status": "pass",
+        "exitCode": 0,
+        "groups": 18,
+        "errors": [],
+        "sourceStable": true
+      },
+      "input": {
+        "report": "work/meal-source-20261029/input-final/input-latency-report.json",
+        "status": "pass",
+        "exitCode": 0,
+        "groups": 15,
+        "errors": [],
+        "sourceStable": true
+      }
+    },
+    "input": {
+      "latencyBudgetMs": 100,
+      "families": 20,
+      "samples": 162,
+      "medianMs": 7.900000035762787,
+      "p95Ms": 13.700000047683716,
+      "maxMs": 40.69999998807907,
+      "violations": [],
+      "familyMetrics": [
+        {
+          "field": "dense initial address",
+          "count": 17,
+          "maxMs": 12.799999952316284
+        },
+        {
+          "field": "dense departure date",
+          "count": 3,
+          "maxMs": 12.300000011920929
+        },
+        {
+          "field": "dense departure time",
+          "count": 3,
+          "maxMs": 40.69999998807907
+        },
+        {
+          "field": "dense vehicle",
+          "count": 3,
+          "maxMs": 7
+        },
+        {
+          "field": "dense starting fuel",
+          "count": 4,
+          "maxMs": 12
+        },
+        {
+          "field": "dense budget",
+          "count": 7,
+          "maxMs": 10.900000035762787
+        },
+        {
+          "field": "dense profile name",
+          "count": 19,
+          "maxMs": 15.599999964237213
+        },
+        {
+          "field": "dense break duration",
+          "count": 3,
+          "maxMs": 11.600000023841858
+        },
+        {
+          "field": "dense overnight departure",
+          "count": 3,
+          "maxMs": 9.400000035762787
+        },
+        {
+          "field": "dense road address edit",
+          "count": 19,
+          "maxMs": 33.90000003576279
+        },
+        {
+          "field": "ordinary initial address",
+          "count": 17,
+          "maxMs": 13.899999976158142
+        },
+        {
+          "field": "ordinary departure date",
+          "count": 3,
+          "maxMs": 10.400000035762787
+        },
+        {
+          "field": "ordinary departure time",
+          "count": 3,
+          "maxMs": 6.300000011920929
+        },
+        {
+          "field": "ordinary vehicle",
+          "count": 3,
+          "maxMs": 7.900000035762787
+        },
+        {
+          "field": "ordinary starting fuel",
+          "count": 4,
+          "maxMs": 12.200000047683716
+        },
+        {
+          "field": "ordinary budget",
+          "count": 7,
+          "maxMs": 16.100000023841858
+        },
+        {
+          "field": "ordinary profile name",
+          "count": 19,
+          "maxMs": 10.5
+        },
+        {
+          "field": "ordinary break duration",
+          "count": 3,
+          "maxMs": 10
+        },
+        {
+          "field": "ordinary overnight departure",
+          "count": 3,
+          "maxMs": 13.700000047683716
+        },
+        {
+          "field": "ordinary road address edit",
+          "count": 19,
+          "maxMs": 34.39999997615814
+        }
+      ],
+      "scenarioLongTasks": [
+        {
+          "index": 0,
+          "count": 5,
+          "maxMs": 438
+        },
+        {
+          "index": 1,
+          "count": 1,
+          "maxMs": 59
+        }
+      ],
+      "limitations": [
+        "Advanced energy authority setup and stop timing use the explicitly recorded desktop viewport; mobile Customize overlap was reported separately.",
+        "Native date/time fills measure controller event processing, not OS picker keystroke latency.",
+        "Source-declaration latency is not measured here; the existing mandatory source suites retain functional and stale-Apply coverage.",
+        "No emulator/IME/physical-paint or authentic-provider acceptance."
+      ]
+    },
+    "sourceHashes": {
+      "public/app.js": "a542b3a19687e60ad87c84b26905d6639ae65309f050e073ebf6a27b1c530510",
+      "public/shell-manifest.json": "300d564119ae490b239d562a7b8042e5bdbefdf4ffe0db6c2b8e4a48f0fcfe8e",
+      "public/trip-source-preparation-ui.mjs": "ae16791fe4edb9df997688425cdd563479a38e1f91b6292c17853c78b3b76b5a",
+      "public/restaurant-cards.mjs": "df6bc0b07c4aa8c9c6658e01cd69ca2d2da24a44314d42f810767b8cf6c2dd92",
+      "public/restaurant-source.mjs": "de2b484a5a69f259c78365858320aa5b06fa1e1f755de3980e283d71a224259d"
+    },
+    "preservedEarlierFailure": {
+      "path": "work/meal-source-20261029/browser-preparation-final/interruption-receipt.json",
+      "status": "fail",
+      "cause": "unconfirmed; failure screenshot masked preceding error",
+      "diagnostic": "work/meal-source-20261029/browser-preparation-diagnostic/trip-source-preparation-report.json",
+      "cleanOriginalRerun": "work/meal-source-20261029/browser-preparation-final-rerun/trip-source-preparation-report.json"
+    },
+    "cleanup": {
+      "remainingOwnedRunners": 0,
+      "capturedOwnedBrowserPidsExited": true,
+      "noUnrelatedProcessesTerminated": true
+    }
+  },
+  "served": {
+    "files": [
+      {
+        "path": "/sw.js",
+        "status": 200,
+        "sha256": "6189087eae8f94151ce8b1dde77dbc80b54cb4294661e3f2dccaebf5dcfde822",
+        "localSha256": "6189087eae8f94151ce8b1dde77dbc80b54cb4294661e3f2dccaebf5dcfde822",
+        "match": true
+      },
+      {
+        "path": "/shell-manifest.json",
+        "status": 200,
+        "sha256": "300d564119ae490b239d562a7b8042e5bdbefdf4ffe0db6c2b8e4a48f0fcfe8e",
+        "localSha256": "300d564119ae490b239d562a7b8042e5bdbefdf4ffe0db6c2b8e4a48f0fcfe8e",
+        "match": true
+      },
+      {
+        "path": "/trip-source-preparation-ui.mjs",
+        "status": 200,
+        "sha256": "ae16791fe4edb9df997688425cdd563479a38e1f91b6292c17853c78b3b76b5a",
+        "localSha256": "ae16791fe4edb9df997688425cdd563479a38e1f91b6292c17853c78b3b76b5a",
+        "match": true
+      },
+      {
+        "path": "/restaurant-source.mjs",
+        "status": 200,
+        "sha256": "de2b484a5a69f259c78365858320aa5b06fa1e1f755de3980e283d71a224259d",
+        "localSha256": "de2b484a5a69f259c78365858320aa5b06fa1e1f755de3980e283d71a224259d",
+        "match": true
+      },
+      {
+        "path": "/restaurant-search.mjs",
+        "status": 200,
+        "sha256": "a450b99777a182539f740b593663698c0c00c52a97926254a6724a1adcbb2189",
+        "localSha256": "a450b99777a182539f740b593663698c0c00c52a97926254a6724a1adcbb2189",
+        "match": true
+      },
+      {
+        "path": "/restaurant-cards.mjs",
+        "status": 200,
+        "sha256": "df6bc0b07c4aa8c9c6658e01cd69ca2d2da24a44314d42f810767b8cf6c2dd92",
+        "localSha256": "df6bc0b07c4aa8c9c6658e01cd69ca2d2da24a44314d42f810767b8cf6c2dd92",
+        "match": true
+      },
+      {
+        "path": "/restaurant-search-i18n.mjs",
+        "status": 200,
+        "sha256": "35d552bf964ac409749bbda8e2a2dc44d3e9208592949ba2ddcb21047922fa87",
+        "localSha256": "35d552bf964ac409749bbda8e2a2dc44d3e9208592949ba2ddcb21047922fa87",
+        "match": true
+      },
+      {
+        "path": "/meal-source-preparation.mjs",
+        "status": 200,
+        "sha256": "33479f50dbed493a18cb6f530f54e78c8b4bf0633168ae56bf10cebe41398cce",
+        "localSha256": "33479f50dbed493a18cb6f530f54e78c8b4bf0633168ae56bf10cebe41398cce",
+        "match": true
+      }
+    ],
+    "allMatch": true,
+    "restaurantCapability": {
+      "enabled": true,
+      "mode": "development-ods-france",
+      "source": {
+        "name": "OpenStreetMap via Huwise · France · monthly extract",
+        "url": "https://public.opendatasoft.com/explore/dataset/osm-france-food-service/",
+        "attribution": "© OpenStreetMap contributors · ODbL · Huwise monthly extract"
+      },
+      "dataMode": "reported-places",
+      "coverage": "limited",
+      "processLocalLimits": true,
+      "persistentBudgetRequired": false,
+      "persistentBudgetControlled": false,
+      "limitScope": "process-local development reference limits",
+      "minimumIntervalMs": 2000,
+      "maxDailyRequests": 40,
+      "maxDailyResponseBytes": 5000000,
+      "maxResponseBytes": 131072,
+      "cacheRetentionMs": 900000,
+      "maxCandidates": 12,
+      "radiusOptions": [
+        500,
+        1000,
+        2000
+      ],
+      "ratings": false,
+      "prices": false,
+      "availability": false,
+      "entrancesVerified": false
+    }
+  },
+  "fullRelease47": "not-run",
+  "nativeIME": "not-measured",
+  "physicalPhone": "not-connected",
+  "productionReady": false,
+  "productionDeployed": false,
+  "sourceStability": {
+    "checkedAt": "2026-10-29T23:03:59.809Z",
+    "files": 732,
+    "mismatches": []
+  }
+}

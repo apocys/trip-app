@@ -2,6 +2,8 @@ import {checkRequest, createRequestCoalescer, PlanningLimitError} from './reques
 import { isIP } from 'node:net';
 import { RequestError } from '../shared/planner.mjs';
 import { validCoordinates } from './geography.mjs';
+import {RESTAURANT_ODS_SOURCE} from '../public/restaurant-source.mjs';
+import {RESTAURANT_ODS_ENDPOINT,restaurantOdsUrl,parseRestaurantOds} from './restaurant-ods.mjs';
 
 export const RESTAURANT_ENDPOINT = 'https://overpass-api.de/api/interpreter';
 export const RESTAURANT_SOURCE = Object.freeze({ name: 'OpenStreetMap', url: 'https://www.openstreetmap.org/copyright', attribution: '© OpenStreetMap contributors · ODbL' });
@@ -26,13 +28,19 @@ function serviceUrl(raw) {
 
 export function restaurantConfiguration(env = process.env) {
   const production = env.NODE_ENV === 'production';
+  const format=env.TRIP_RESTAURANT_FORMAT===undefined||env.TRIP_RESTAURANT_FORMAT===''?'overpass':env.TRIP_RESTAURANT_FORMAT;
+  if(!['overpass','ods-france'].includes(format))throw new Error('TRIP_RESTAURANT_FORMAT must be overpass or ods-france.');
   const configured = typeof env.TRIP_RESTAURANT_ENDPOINT === 'string' && Boolean(env.TRIP_RESTAURANT_ENDPOINT.trim());
+  if(format==='ods-france'){
+    if(configured)throw new Error('The ODS France preview uses its fixed dataset endpoint; do not configure TRIP_RESTAURANT_ENDPOINT.');
+    return {format,endpoint:RESTAURANT_ODS_ENDPOINT,configured:false,mode:'development-ods-france',enabled:!production&&env.TRIP_RESTAURANTS_ENABLED!=='false'};
+  }
   const endpoint = serviceUrl(configured ? env.TRIP_RESTAURANT_ENDPOINT.trim() : RESTAURANT_ENDPOINT);
-  const publicHosts = ['overpass.kumi.systems', 'overpass.private.coffee', 'overpass.osm.ch', 'overpass.nchc.org.tw', 'overpass.openstreetmap.ru', 'overpass.openstreetmap.fr', 'overpass.osm.jp', 'overpass.osm.rambler.ru', 'overpass.osm.vi-di.fr'];
-  if (production && configured && (endpoint.hostname === 'overpass-api.de' || endpoint.hostname.endsWith('.overpass-api.de') || publicHosts.includes(endpoint.hostname))) {
+  const publicHosts = ['overpass.kumi.systems', 'overpass.private.coffee', 'overpass.osm.ch', 'overpass.nchc.org.tw', 'overpass.openstreetmap.ru', 'overpass.openstreetmap.fr', 'overpass.osm.jp', 'overpass.osm.rambler.ru', 'overpass.osm.vi-di.fr', 'maps.mail.ru'];
+  if (production && configured && (endpoint.hostname === 'overpass-api.de' || endpoint.hostname.endsWith('.overpass-api.de') || publicHosts.some(host=>endpoint.hostname===host||endpoint.hostname.endsWith('.'+host)))) {
     throw new Error('Shared public Overpass servers cannot be configured as a production restaurant backend.');
   }
-  return { endpoint: endpoint.href, configured, mode: configured ? 'configured' : 'development-reference',
+  return { format, endpoint: endpoint.href, configured, mode: configured ? 'configured' : 'development-reference',
     enabled: production ? configured && env.TRIP_RESTAURANTS_ENABLED === 'true' && env.TRIP_RESTAURANT_SOURCE_APPROVED === 'true' : env.TRIP_RESTAURANTS_ENABLED !== 'false' };
 }
 
@@ -133,6 +141,7 @@ export function createRestaurantProvider({ env = process.env, fetchImpl = global
   intervalMs = LIMITS.intervalMs, lanes = sharedLane, dailyRequestLimit = LIMITS.dailyRequests, dailyByteLimit = LIMITS.dailyBytes, budget = null } = {}) {
   const config = restaurantConfiguration(env);
   const production = env.NODE_ENV === 'production';
+  const source=config.format==='ods-france'?RESTAURANT_ODS_SOURCE:RESTAURANT_SOURCE;
   const budgetReady = typeof budget?.reserve === 'function';
   const enabled = config.enabled && (!production || budgetReady);
   const timeout = Number.isFinite(timeoutMs) ? Math.max(1, Math.min(LIMITS.timeoutMs, timeoutMs)) : LIMITS.timeoutMs;
@@ -143,8 +152,23 @@ export function createRestaurantProvider({ env = process.env, fetchImpl = global
   lanes.active ??= false; lanes.lastStart ??= -Infinity;
   lanes.day ??= ''; lanes.requests ??= 0; lanes.bytes ??= 0;
   const requests = createRequestCoalescer({pending: lanes.pending, maxPending: 1, clone: structuredClone});
-  const queryKey = request => `${config.endpoint}:${request.radiusMeters}:${request.coordinates.join(',')}`;
-  const listingBase=()=>({candidates:[],dataMode:'reported-places',source:RESTAURANT_SOURCE,coverage:'limited',truncated:false,fetchedAt:null,osmBaseAt:null,fromCache:false});
+  const queryKey = request => `${config.format}:${config.endpoint}:${request.radiusMeters}:${request.coordinates.join(',')}`;
+  const listingBase=()=>({candidates:[],dataMode:'reported-places',source,coverage:'limited',truncated:false,fetchedAt:null,osmBaseAt:null,fromCache:false});
+  async function readSource(attempt,queries,batched,onDispatch=()=>{}){
+    let url=config.endpoint;
+    /** @type {RequestInit} */
+    let init;
+    const headers={accept:'application/json','user-agent':'Miloroute-Restaurant-Preview/0.1 (+https://github.com/apocys/trip-app)'};
+    if(config.format==='ods-france'){
+      url=restaurantOdsUrl(queries);init={method:'GET',redirect:'error',signal:attempt.signal,headers};
+    }else{
+      const queryText=batched?'[out:json][timeout:5];'+queries.map(({coordinates:[lon,lat],radiusMeters},index)=>`nwr["amenity"~"^(restaurant|fast_food|cafe)$"](around:${radiusMeters},${lat},${lon})->.q${index};.q${index} out body center 80;.q${index} out count;`).join(''):`[out:json][timeout:5];nwr["amenity"~"^(restaurant|fast_food|cafe)$"](around:${queries[0].radiusMeters},${queries[0].coordinates[1]},${queries[0].coordinates[0]});out body center 80;`;
+      init={method:'POST',redirect:'error',signal:attempt.signal,headers:{...headers,'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({data:queryText}).toString()};
+    }
+    lanes.lastStart=now();attempt.check();onDispatch();
+    const response=await attempt.wait(fetchImpl(url,init)),payload=await attempt.readJson(response,LIMITS.responseBytes);
+    return config.format==='ods-france'?parseRestaurantOds(payload,queries,parsePlaces):batched?parseBatchPlaces(payload,queries):[parsePlaces(payload,queries[0])];
+  }
   const originalExpiry=cached=>Math.min(cached.at,Date.parse(cached.data.fetchedAt))+LIMITS.cacheMs;
   const fresh=(cached,clock)=>cached&&clock>=cached.at&&clock-cached.at<LIMITS.cacheMs&&Date.parse(cached.data.fetchedAt)<=clock&&originalExpiry(cached)>clock;
   function batchState(inputs){
@@ -184,14 +208,9 @@ export function createRestaurantProvider({ env = process.env, fetchImpl = global
       lanes.active=true;lanes.lastStart=now();let supplierAttempts=0;
       try{
         if(await lifetime.admit('restaurants',production?budget:undefined)!==true)return failed('budget-exhausted');lifetime.check();lanes.requests++;lanes.bytes+=LIMITS.responseBytes;
-        const parsed=await lifetime.timeout(timeout,async attempt=>{
-          const queryText='[out:json][timeout:5];'+state.cold.map(({request},index)=>{const [lon,lat]=request.coordinates;return `nwr["amenity"~"^(restaurant|fast_food|cafe)$"](around:${request.radiusMeters},${lat},${lon})->.q${index};.q${index} out body center 80;.q${index} out count;`;}).join('');
-          lanes.lastStart=now();attempt.check();supplierAttempts=1;
-          const response=await attempt.wait(fetchImpl(config.endpoint,{method:'POST',redirect:'error',signal:attempt.signal,headers:{accept:'application/json','content-type':'application/x-www-form-urlencoded','user-agent':'Miloroute-Restaurant-Preview/0.1 (+https://github.com/apocys/trip-app)'},body:new URLSearchParams({data:queryText}).toString()}));
-          return parseBatchPlaces(await attempt.readJson(response,LIMITS.responseBytes),state.cold.map(row=>row.request));
-        });
-        lifetime.check();const fetchedAt=new Date(now()).toISOString(),rows=state.cold.map(({key},index)=>{const result=parsed[index];return [key,{...listingBase(),...result,fetchedAt,osmBaseAt:result.osmBaseAt&&Date.parse(result.osmBaseAt)<=Date.parse(fetchedAt)?result.osmBaseAt:null}];});
-        const stored=rows.map(([key,data])=>[key,structuredClone(data)]);lifetime.check();const at=now();if(at<Date.parse(fetchedAt)||at>=Date.parse(fetchedAt)+LIMITS.cacheMs)throw new Error('restaurant-response-expired');
+        const parsed=await lifetime.timeout(timeout,attempt=>readSource(attempt,state.cold.map(row=>row.request),true,()=>{supplierAttempts=1;}));
+        lifetime.check();const fetchedAt=new Date(now()).toISOString(),rows=state.cold.map(({key},index)=>{const result=parsed[index],observed=['ready','no-data'].includes(result.status);return [key,{...listingBase(),...result,fetchedAt:observed?fetchedAt:null,osmBaseAt:observed&&result.osmBaseAt&&Date.parse(result.osmBaseAt)<=Date.parse(fetchedAt)?result.osmBaseAt:null}];});
+        const stored=rows.filter(([,data])=>['ready','no-data'].includes(data.status)).map(([key,data])=>[key,structuredClone(data)]);lifetime.check();const at=now();if(at<Date.parse(fetchedAt)||at>=Date.parse(fetchedAt)+LIMITS.cacheMs)throw new Error('restaurant-response-expired');
         // All frames, bytes, observations and lifetime checks pass before any cache entry changes.
         for(const [key,data] of stored){if(!lanes.cache.has(key)&&lanes.cache.size>=LIMITS.cacheEntries)lanes.cache.delete(lanes.cache.keys().next().value);lanes.cache.set(key,{at,data});}
         return {rows,supplierAttempts};
@@ -200,7 +219,7 @@ export function createRestaurantProvider({ env = process.env, fetchImpl = global
     return finish(new Map(reply.rows.map(([key,row])=>[key,row])),reply.supplierAttempts,joined);
   }
   function capabilities() {
-    return { enabled, mode: config.mode, source: RESTAURANT_SOURCE, dataMode: 'reported-places', coverage: 'limited',
+    return { enabled, mode: config.mode, source, dataMode: 'reported-places', coverage: 'limited',
       processLocalLimits: true, persistentBudgetRequired: production, persistentBudgetControlled: production && budgetReady,
       limitScope: production ? 'single-host persistent attempts; process-local pacing and response limits' : 'process-local development reference limits', minimumIntervalMs: spacing,
       maxDailyRequests: maxRequests, maxDailyResponseBytes: maxBytes, maxResponseBytes: LIMITS.responseBytes,
@@ -222,7 +241,7 @@ export function createRestaurantProvider({ env = process.env, fetchImpl = global
   async function query(input, /** @type {import('./request-lifetime.mjs').RequestOptions} */ options = {}) {
     checkRequest(options);
     const request = validateRestaurantQuery(input);
-    const base = { candidates: [], dataMode: 'reported-places', source: RESTAURANT_SOURCE, coverage: 'limited', truncated: false,
+    const base = { candidates: [], dataMode: 'reported-places', source, coverage: 'limited', truncated: false,
       fetchedAt: null, osmBaseAt: null, fromCache: false };
     if (!enabled) return { ...base, status: 'disabled' };
     const key = queryKey(request);
@@ -242,18 +261,9 @@ export function createRestaurantProvider({ env = process.env, fetchImpl = global
         if (await lifetime.admit('restaurants', production ? budget : undefined) !== true) return { ...base, status: 'budget-exhausted' };
         lifetime.check();
         lanes.requests++; lanes.bytes += LIMITS.responseBytes;
-        const result = await lifetime.timeout(timeout, async attempt => {
-          const [lon, lat] = request.coordinates;
-          // `out tags` omits node coordinates. Body retains mapped nodes; center supplies only unverified way/relation bounding-box centers.
-          const queryText = `[out:json][timeout:5];nwr["amenity"~"^(restaurant|fast_food|cafe)$"](around:${request.radiusMeters},${lat},${lon});out body center 80;`;
-          lanes.lastStart = now();
-          attempt.check();
-          const response = await attempt.wait(fetchImpl(config.endpoint, { method: 'POST', redirect: 'error', signal: attempt.signal,
-            headers: { accept: 'application/json', 'content-type': 'application/x-www-form-urlencoded', 'user-agent': 'Miloroute-Restaurant-Preview/0.1 (+https://github.com/apocys/trip-app)' },
-            body: new URLSearchParams({ data: queryText }).toString() }));
-          return parsePlaces(await attempt.readJson(response, LIMITS.responseBytes), request);
-        });
+        const result = (await lifetime.timeout(timeout,attempt=>readSource(attempt,[request],false)))[0];
         lifetime.check();
+        if(!['ready','no-data'].includes(result.status))return {...base,...result,fetchedAt:null,osmBaseAt:null};
         const fetchedAt = new Date(now()).toISOString();
         const data = { ...base, ...result, fetchedAt, osmBaseAt: result.osmBaseAt && Date.parse(result.osmBaseAt) <= Date.parse(fetchedAt) ? result.osmBaseAt : null };
         lifetime.check();
