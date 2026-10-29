@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-29",
+  "status": "temporary-browser-address-and-road-recovery-observed-phone-install-and-stable-hosting-open",
+  "observedAt": "2026-10-29T08:03:48.189282+00:00",
+  "sourceRevision": "0de383b829083793a72ba3f034e95aa22f59ab01",
+  "scope": "Actual app controls using authentic IGN address lookup and OSRM road responses. No mocked geocoding or routing. No current phone query or installation acceptance.",
+  "incident": {
+    "userReported": "Mobile address search unavailable",
+    "basis": "Last recorded ordinary beta5 service configuration; current installed artifact was not queried.",
+    "recordedOldOriginDnsUnavailable": true,
+    "oldLocalGatewayStopped": true,
+    "oldDevelopmentCaAndLeafExpired": true,
+    "expiryDateUtc": "2026-10-28",
+    "currentPhoneConfigurationReverified": false
+  },
+  "temporaryRecovery": {
+    "healthHttpStatus": 200,
+    "httpsTlsVerified": true,
+    "newOriginTemporary": true,
+    "stableHostingConfigured": false,
+    "serviceAndTunnelIntentionallyRetainedForBrowserUse": true,
+    "requiresMacAndLocalServiceTunnelProcessesAlive": true,
+    "durableInstalledAppRepairAccepted": false,
+    "recoveryProofReceiptSha256": "aca8abf403df5799b356b92faa3d5e4fc96422796622295c8b5f6ead2fa6ec48"
+  },
+  "providerProof": {
+    "allViaActualAppControls": true,
+    "fixturesUsed": false,
+    "originLookup": "Public place returned by IGN and selected in app",
+    "destinationLookup": "Street destination returned by IGN and selected in app",
+    "roadProvider": "OSRM / FOSSGIS / OpenStreetMap",
+    "roadDistanceKm": 552.1,
+    "estimatedDriving": "6h02m",
+    "roadAlternatives": 2,
+    "mapRendered": true,
+    "privateRouteLabelsAndCoordinatesExcluded": true,
+    "privateEvidenceHashes": {
+      "originSelectionCapture": "15e7288f766f0fb4363d0168ff31ece20a3f8ea0efb7dbbdf81da7aa068d51c6",
+      "destinationSelectionCapture": "56470b7dc7e167995ad5fa3e3e5323f39d7c027ad1da48f4c692e99974477e7c",
+      "routeCapture": "a3a158259c04894875a2485f3d13bd531f1d148fc4e9950a5137f063c46ac68f",
+      "routeAccessibilityCapture": "837023b286dd168cdce896d0e01b90023f0637cbfb72679d1f17141cbf06970c"
+    },
+    "capturesPublished": false,
+    "accessibilityCaptureScope": {
+      "completeCapture": true,
+      "diffingDisabled": true,
+      "completeCaptureBytes": 3599,
+      "originalIncompleteDeltaRetained": true,
+      "originalIncompleteDeltaSha256": "a5e24a287e581d1d55ef4db22ee69e2a251889a26bae7c677c1a1663f5ebf01d",
+      "originalDeltaAcceptedAsCompleteCapture": false,
+      "bodyPublished": false
+    }
+  },
+  "servedSourceParity": {
+    "checkedFiles": 7,
+    "allMatchLastFullGate": true,
+    "files": [
+      {
+        "file": "public/app.js",
+        "httpStatus": 200,
+        "sha256": "a542b3a19687e60ad87c84b26905d6639ae65309f050e073ebf6a27b1c530510",
+        "matchesLastFullGate": true
+      },
+      {
+        "file": "public/locations.mjs",
+        "httpStatus": 200,
+        "sha256": "8b8f3c3e7661e08cc3427de2ca16a9d1e1f023f92e6b3f9ff589afd137985307",
+        "matchesLastFullGate": true
+      },
+      {
+        "file": "public/fuel-ui.mjs",
+        "httpStatus": 200,
+        "sha256": "867db0ad047cba85174ab79b3961fc3680ed08b5bb21fb177986e97839c67b29",
+        "matchesLastFullGate": true
+      },
+      {
+        "file": "public/navigation-stop-context.mjs",
+        "httpStatus": 200,
+        "sha256": "e4d34a328d6008e852fe5ff88c2d81d079137ab6c88600f936b425b4bbda482c",
+        "matchesLastFullGate": true
+      },
+      {
+        "file": "public/restaurant-search-ui.mjs",
+        "httpStatus": 200,
+        "sha256": "80a17f67164be3d77a4a9ba9cc884946a2ee86c85d5e44ab23460f0053cb2be1",
+        "matchesLastFullGate": true
+      },
+      {
+        "file": "public/sw.js",
+        "httpStatus": 200,
+        "sha256": "0171663123ac579325768fbaf73653e0d071fd3533106129ccb4b988fe28e0be",
+        "matchesLastFullGate": true
+      },
+      {
+        "file": "public/shell-manifest.json",
+        "httpStatus": 200,
+        "sha256": "7550b0964e86698458589b3c5cdfec519bed9c162a683a2db40cc2f97a89ad39",
+        "matchesLastFullGate": true
+      }
+    ],
+    "lastFullGateReceiptSha256": "fde9769e30b7c49d7aa1e439124d74e8c7a4f2c99eda094a10cc63ea5001e42e",
+    "fullGateRerunForRecovery": false,
+    "applicationRuntimeCodeChanged": false,
+    "newPhoneOriginAcceptedByPriorGate": false
+  },
+  "preparedAndroidUpdate": {
+    "versionCode": 20261032,
+    "versionName": "0.3.0-beta.7",
+    "apkSha256": "674bd10cab4e126bc3e4b199aaffd66c7ebf0d2994b80f69d5fb6732a74adbdd",
+    "sameBetaSigner": true,
+    "debuggable": false,
+    "fixtureCaIncluded": false,
+    "instrumentation": false,
+    "keyboardInstrumentation": false,
+    "artifactReceiptSha256": "08b667f0d47b54fd42018ee40593b284eb97a3d95e1b62e955714bff97fabf83",
+    "temporaryDevelopmentOrigin": true,
+    "stableHosting": false,
+    "phoneQueries": 0,
+    "phoneActions": 0,
+    "installed": false,
+    "installedPhoneAcceptance": false
+  },
+  "originDataMigration": {
+    "originChanged": true,
+    "oldOriginTripsAndProfileAutomaticallyMigrated": false,
+    "oldOriginTripsAndProfileProvenUsableOnNewOrigin": false,
+    "status": "not-implemented-or-accepted",
+    "sameSignerDoesNotEstablishOriginDataMigration": true
+  },
+  "openGates": [
+    {
+      "id": "stable-service",
+      "status": "open",
+      "requirement": "Always-on service on a stable hostname with automated TLS lifecycle and a real address-search probe."
+    },
+    {
+      "id": "origin-data-migration",
+      "status": "open",
+      "requirement": "Supported export/import or migration of old-origin trips/profile, with verification and clear recovery UX."
+    },
+    {
+      "id": "signed-phone-recovery",
+      "status": "open",
+      "requirement": "Install the exact recovery artifact and verify address lookup, route and data continuity on the physical phone."
+    }
+  ],
+  "externalReference": {
+    "title": "Cloudflare Quick Tunnels",
+    "url": "https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/",
+    "checkedDate": "2026-10-29",
+    "supportedClaims": [
+      "Testing/development scope",
+      "No uptime guarantee",
+      "Hostname changes for each tunnel",
+      "URL stops working when tunnel process stops"
+    ]
+  },
+  "productionReady": false,
+  "productionDeployed": false,
+  "physicalDeviceActions": 0,
+  "privacy": {
+    "privateOriginsOrHostsPublished": false,
+    "serialsOrProcessIdentifiersPublished": false,
+    "privatePathsKeysOrGpsPublished": false,
+    "preciseUserTripLabelsPublished": false,
+    "privateScreenshotsCopied": false
+  }
+}
