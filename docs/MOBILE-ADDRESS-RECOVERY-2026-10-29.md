@@ -1,5 +1,11 @@
 # Mobile address recovery — 29 October 2026
 
+**Later 29 October — limited ordinary-native recovery verified:** same-signer beta7/code 20261032 replaced inaccessible beta5 using `adb install -r`, without uninstall/data clear or QA build. Native Miloroute selected IGN addresses and two OSRM roads (552.1 km/6h02). Both meal searches remained unavailable; Retry/Close worked. Native Google Maps received the exact area pin; Android Back returned to Miloroute, then Close→Ready retained 15:02 planned arrival. A **new** trip was saved/visually confirmed with Navigate enabled. [Native verification](assets/meal-search-recovery-2026-10-29/native-verification.json).
+
+The endpoint is still temporary. Old-origin records were not cleared, but migration/reuse is unverified. Maps reported Location off; no settings changed. This proves limited native functionality, not GPS/driving, fold, typing, full-release or production acceptance. See [meal recovery](MEAL-SEARCH-RECOVERY-2026-10-29.md) for limits.
+
+## Earlier browser-only checkpoint — historical
+
 **Live address search and road planning work through a temporary browser recovery service. The installed phone app has not been repaired or verified yet.** A signed recovery update is prepared, with no phone queries or installation performed.
 
 ## Incident and scope
